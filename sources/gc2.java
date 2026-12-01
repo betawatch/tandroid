@@ -1,223 +1,1507 @@
 // default package
 
-import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.Rect;
 import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.os.Build;
+import android.os.Bundle;
+import android.text.Spannable;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.StaticLayout;
+import android.text.TextUtils;
+import android.text.style.CharacterStyle;
+import android.text.style.ClickableSpan;
+import android.util.SparseArray;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.view.accessibility.AccessibilityNodeProvider;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Locale;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_keyboard;
+import org.telegram.ui.Components.CheckBoxBase;
+import org.telegram.ui.Components.RadialProgress2;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class gc2 {
-    public final fc2 a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
-    public boolean e;
-    public int f = 0;
-    public ArrayList g;
-    public boolean h;
+public final class gc2 extends AccessibilityNodeProvider {
+    public final yc2 a;
+    private Path b = new Path();
+    public final RectF c = new RectF();
+    public final Rect d = new Rect();
 
-    public gc2(fc2 fc2Var) {
-        this.a = fc2Var;
+    public gc2(yc2 yc2Var) {
+        this.a = yc2Var;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void a() {
-        int i;
-        boolean z;
-        fc2 fc2Var = this.a;
-        fc2Var.B0(0);
-        if (this.b) {
-            boolean z2 = this.d;
-            if (this.c) {
-                boolean z3 = (z2 ? 1 : 0) | 2;
-                i = (z2 ? 1 : 0) + 1;
-                z = z3;
-            } else {
-                i = z2 ? 1 : 0;
-                z = z2;
+    public final ClickableSpan a(int i, boolean z) {
+        if (i == 5000) {
+            return null;
+        }
+        yc2 yc2Var = this.a;
+        if (z) {
+            int i2 = i - 3000;
+            CharSequence charSequence = yc2Var.Q5.z;
+            if (!(charSequence instanceof Spannable) || i2 < 0) {
+                return null;
             }
-            boolean z4 = z;
-            if (this.e) {
-                i++;
-                z4 = (z ? 1 : 0) | 4;
+            Spannable spannable = (Spannable) charSequence;
+            ClickableSpan[] clickableSpanArr = (ClickableSpan[]) spannable.getSpans(0, spannable.length(), ClickableSpan.class);
+            if (clickableSpanArr.length > i2) {
+                return clickableSpanArr[i2];
             }
-            if (i == 0) {
-                this.g = null;
-                this.f = 0;
-                return;
-            }
-            fc2Var.v0 = hl.M(60.0f) + fc2Var.v0;
-            if (z4 != this.f) {
-                this.f = 0;
-                int D = tn8.D(75.0f, fc2Var.b7, i);
-                float O = (fc2Var.b7 - hl.O(37.0f)) / i;
-                ArrayList arrayList = this.g;
-                if (arrayList == null) {
-                    this.g = new ArrayList(i);
-                } else {
-                    arrayList.clear();
+            return null;
+        }
+        int i3 = i - 2000;
+        CharSequence charSequence2 = yc2Var.Q5.v;
+        if (!(charSequence2 instanceof Spannable) || i3 < 0) {
+            return null;
+        }
+        Spannable spannable2 = (Spannable) charSequence2;
+        ClickableSpan[] clickableSpanArr2 = (ClickableSpan[]) spannable2.getSpans(0, spannable2.length(), ClickableSpan.class);
+        if (clickableSpanArr2.length > i3) {
+            return clickableSpanArr2[i3];
+        }
+        return null;
+    }
+
+    public final vo9 b(int[] iArr, int i) {
+        zp9 zp9Var;
+        a87 a87Var = this.a.Q5;
+        if (a87Var == null || (zp9Var = a87Var.y2) == null) {
+            return null;
+        }
+        ArrayList arrayList = zp9Var.g;
+        int i2 = i - 6000;
+        if (i2 < 0) {
+            return null;
+        }
+        int i3 = 0;
+        for (int i4 = 0; i4 < arrayList.size(); i4++) {
+            vo9 vo9Var = (vo9) arrayList.get(i4);
+            if (vo9Var.T()) {
+                int D = vo9Var.D() + (vo9Var.r == null ? 0 : 1) + i3;
+                if (i2 < D) {
+                    iArr[0] = i2 - i3;
+                    return vo9Var;
                 }
-                if (this.d) {
-                    this.f |= 1;
-                    this.g.add(fc2.x0(5, xd6.M0(2131743200, "ViewContact"), D, O));
-                }
-                if (this.c) {
-                    this.f |= 2;
-                    this.g.add(fc2.x0(30, xd6.M0(2131745137, "SharedContactMessage"), D, O));
-                }
-                if (this.e) {
-                    this.f |= 4;
-                    this.g.add(fc2.x0(31, xd6.M0(2131745138, "SharedContactAdd"), D, O));
-                }
+                i3 = D;
             }
         }
+        return null;
     }
 
-    public final void b(Canvas canvas) {
-        float f;
+    /* JADX WARN: Removed duplicated region for block: B:102:0x085a A[LOOP:3: B:101:0x0858->B:102:0x085a, LOOP_END] */
+    /* JADX WARN: Removed duplicated region for block: B:106:0x0872  */
+    /* JADX WARN: Removed duplicated region for block: B:113:0x088c A[LOOP:4: B:112:0x088a->B:113:0x088c, LOOP_END] */
+    /* JADX WARN: Removed duplicated region for block: B:117:0x08a4  */
+    /* JADX WARN: Removed duplicated region for block: B:122:0x08b5  */
+    /* JADX WARN: Removed duplicated region for block: B:134:0x08e0  */
+    /* JADX WARN: Removed duplicated region for block: B:166:0x0937  */
+    /* JADX WARN: Removed duplicated region for block: B:169:0x0941  */
+    /* JADX WARN: Removed duplicated region for block: B:173:0x094d  */
+    /* JADX WARN: Removed duplicated region for block: B:176:0x0956  */
+    /* JADX WARN: Removed duplicated region for block: B:181:0x0964  */
+    /* JADX WARN: Removed duplicated region for block: B:198:0x0994  */
+    /* JADX WARN: Removed duplicated region for block: B:19:0x0054  */
+    /* JADX WARN: Removed duplicated region for block: B:203:0x09b2  */
+    /* JADX WARN: Removed duplicated region for block: B:219:0x072a  */
+    /* JADX WARN: Removed duplicated region for block: B:220:0x06ac  */
+    /* JADX WARN: Removed duplicated region for block: B:22:0x005f  */
+    /* JADX WARN: Removed duplicated region for block: B:240:0x0102  */
+    /* JADX WARN: Removed duplicated region for block: B:263:0x013a  */
+    /* JADX WARN: Removed duplicated region for block: B:314:0x029d  */
+    /* JADX WARN: Removed duplicated region for block: B:316:0x02a3  */
+    /* JADX WARN: Removed duplicated region for block: B:319:0x02d5  */
+    /* JADX WARN: Removed duplicated region for block: B:31:0x06a1  */
+    /* JADX WARN: Removed duplicated region for block: B:322:0x0351  */
+    /* JADX WARN: Removed duplicated region for block: B:336:0x03a8  */
+    /* JADX WARN: Removed duplicated region for block: B:346:0x03de  */
+    /* JADX WARN: Removed duplicated region for block: B:349:0x0416  */
+    /* JADX WARN: Removed duplicated region for block: B:35:0x06bb  */
+    /* JADX WARN: Removed duplicated region for block: B:365:0x0538  */
+    /* JADX WARN: Removed duplicated region for block: B:386:0x05e2  */
+    /* JADX WARN: Removed duplicated region for block: B:38:0x06e6  */
+    /* JADX WARN: Removed duplicated region for block: B:403:0x064e  */
+    /* JADX WARN: Removed duplicated region for block: B:406:0x0676 A[LOOP:11: B:405:0x0674->B:406:0x0676, LOOP_END] */
+    /* JADX WARN: Removed duplicated region for block: B:409:0x0664  */
+    /* JADX WARN: Removed duplicated region for block: B:429:0x04db  */
+    /* JADX WARN: Removed duplicated region for block: B:430:0x03eb  */
+    /* JADX WARN: Removed duplicated region for block: B:435:0x030c  */
+    /* JADX WARN: Removed duplicated region for block: B:445:0x01fc  */
+    /* JADX WARN: Removed duplicated region for block: B:471:0x007c  */
+    /* JADX WARN: Removed duplicated region for block: B:472:0x0057  */
+    /* JADX WARN: Removed duplicated region for block: B:51:0x0757  */
+    /* JADX WARN: Removed duplicated region for block: B:54:0x076a  */
+    /* JADX WARN: Removed duplicated region for block: B:58:0x0788  */
+    /* JADX WARN: Removed duplicated region for block: B:68:0x07b7  */
+    /* JADX WARN: Removed duplicated region for block: B:74:0x07dc  */
+    /* JADX WARN: Removed duplicated region for block: B:79:0x07e9  */
+    @Override // android.view.accessibility.AccessibilityNodeProvider
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final AccessibilityNodeInfo createAccessibilityNodeInfo(int i) {
         boolean z;
         boolean z2;
-        float f2;
-        w41 w41Var;
-        fc2 fc2Var = this.a;
-        Drawable[] drawableArr = fc2Var.J2;
-        nl nlVar = fc2Var.U0;
-        qe9 qe9Var = fc2Var.q8;
-        if (qe9Var == null) {
-            qe9Var = new qe9(fc2Var);
-            fc2Var.q8 = qe9Var;
-        }
-        int a = qe9Var.a(fc2Var.Q5, fc2Var.wa, fc2Var.xa, fc2Var.dc, 4);
-        if (fc2Var.Ta == null) {
-            fc2Var.Ta = new w41(fc2Var, 2.0f, 2.0f);
-        }
-        int M = (int) (nlVar.L0 - hl.M(13.0f));
-        int M2 = fc2Var.e7 - hl.M(62.0f);
-        l89 l89Var = fc2Var.O;
-        if (!l89Var.p) {
-            M2 -= l89Var.n;
-        }
-        if (fc2Var.x7) {
-            M2 -= hl.M(fc2Var.I3() ? 39.3f : 41.0f);
-        }
-        int i = M2;
-        if (fc2Var.v2 == null) {
-            fc2Var.v2 = new RectF();
-        }
-        float backgroundDrawableRight = (fc2Var.getBackgroundDrawableRight() - (hl.M(10.0f) + ((!fc2Var.Q5.O3() || fc2Var.C6 || fc2Var.K) ? 0 : hl.M(6.0f)))) - fc2Var.getExtraTextX();
-        mc2 mc2Var = fc2Var.vb;
-        if (mc2Var.x0) {
-            backgroundDrawableRight += mc2Var.i0;
-        }
-        fc2Var.v2.set(M, nlVar.M0 - hl.M(9.0f), backgroundDrawableRight, hl.M(38.0f) + i);
-        float a2 = fc2Var.Ta.a(0.0125f);
-        boolean z3 = a2 != 1.0f;
-        if (z3) {
-            canvas.save();
-            canvas.scale(a2, a2, fc2Var.v2.centerX(), fc2Var.v2.centerY());
-        }
-        Drawable drawable = drawableArr[0];
-        if (drawable != null) {
-            fc2Var.L2[0] = 0;
-            f = 2.0f;
-            drawable.setBounds(M, (int) (nlVar.M0 - hl.M(9.0f)), (int) backgroundDrawableRight, hl.M(38.0f) + i);
-            if (fc2Var.I2 != xrb.p1(0.1f, fc2Var.q8.h())) {
-                Drawable drawable2 = drawableArr[0];
-                int p1 = xrb.p1(0.1f, fc2Var.q8.h());
-                fc2Var.I2 = p1;
-                xrb.F1(drawable2, p1, true);
+        String str;
+        int i2;
+        String S;
+        ArrayList arrayList;
+        String str2;
+        int i3;
+        boolean z3;
+        ArrayList arrayList2;
+        boolean z4;
+        char c;
+        boolean z5;
+        long j;
+        SpannableStringBuilder spannableStringBuilder;
+        ArrayList arrayList3;
+        StaticLayout[] staticLayoutArr;
+        ArrayList arrayList4;
+        AccessibilityNodeInfo accessibilityNodeInfo;
+        ArrayList arrayList5;
+        long j2;
+        TLRPC.Document document;
+        zp9 zp9Var;
+        TLRPC.TL_messageReactions tL_messageReactions;
+        int i4;
+        ArrayList<TLRPC.ReactionCount> arrayList6;
+        boolean z6;
+        TLRPC.MessagePeerReaction messagePeerReaction;
+        String str3;
+        int i5;
+        String M0;
+        byte b;
+        String str4;
+        int i6;
+        StaticLayout staticLayout;
+        String t;
+        AccessibilityNodeInfo accessibilityNodeInfo2;
+        AccessibilityNodeInfo.CollectionItemInfo collectionItemInfo;
+        ArrayList arrayList7;
+        int size;
+        int i7;
+        int size2;
+        int i8;
+        zc2 zc2Var;
+        byte b2;
+        a87 a87Var;
+        zp9 zp9Var2;
+        int i9;
+        RectF rectF;
+        ArrayList arrayList8;
+        int size3;
+        int i10;
+        int[] iArr = {0, 0};
+        yc2 yc2Var = this.a;
+        yc2Var.getLocationOnScreen(iArr);
+        ArrayList arrayList9 = yc2Var.Q4;
+        ArrayList arrayList10 = yc2Var.I5;
+        StaticLayout[] staticLayoutArr2 = yc2Var.D9;
+        SparseArray sparseArray = yc2Var.Kb;
+        if (i != -1) {
+            AccessibilityNodeInfo obtain = AccessibilityNodeInfo.obtain();
+            obtain.setSource(yc2Var, i);
+            obtain.setParent(yc2Var);
+            obtain.setPackageName(yc2Var.getContext().getPackageName());
+            Rect rect = this.d;
+            if (i == 5000) {
+                TLRPC.User user = yc2Var.wa;
+                if (user != null) {
+                    obtain.setText(ogc.r(user));
+                    float f = yc2Var.t9;
+                    int i11 = (int) f;
+                    float f2 = yc2Var.u9;
+                    rect.set(i11, (int) f2, (int) (f + yc2Var.r9), (int) (f2 + (yc2Var.h9 != null ? r4.getHeight() : 10)));
+                    obtain.setBoundsInParent(rect);
+                    if (sparseArray.get(i) == null) {
+                        sparseArray.put(i, new Rect(rect));
+                    }
+                    rect.offset(iArr[0], iArr[1]);
+                    obtain.setBoundsInScreen(rect);
+                    obtain.setClassName("android.widget.TextView");
+                    obtain.setEnabled(true);
+                    obtain.setClickable(true);
+                    obtain.setLongClickable(true);
+                    obtain.addAction(16);
+                    obtain.addAction(32);
+                    z2 = true;
+                }
+                return null;
             }
-            drawableArr[0].draw(canvas);
-        } else {
-            f = 2.0f;
+            if (i >= 6000) {
+                int[] iArr2 = {0};
+                vo9 b3 = b(iArr2, i);
+                if (b3 != null) {
+                    obtain.setText(b3.y(iArr2[0]));
+                    b3.x(iArr2[0], rect);
+                    rect.offset(yc2Var.o0, yc2Var.u0);
+                    obtain.setBoundsInParent(rect);
+                    if (sparseArray.get(i) == null) {
+                        sparseArray.put(i, new Rect(rect));
+                    }
+                    rect.offset(iArr[0], iArr[1]);
+                    obtain.setBoundsInScreen(rect);
+                    int i12 = iArr2[0];
+                    boolean z7 = b3.r != null && i12 == 0;
+                    if (z7) {
+                        obtain.setClassName("android.widget.CheckBox");
+                    } else if (b3.Q(i12)) {
+                        obtain.setClassName("android.widget.TextView");
+                    } else {
+                        obtain.setClassName("android.widget.ImageView");
+                    }
+                    obtain.setEnabled(true);
+                    if (z7) {
+                        obtain.setCheckable(true);
+                        c = 0;
+                        obtain.setChecked(b3.O(iArr2[0]));
+                    } else {
+                        c = 0;
+                    }
+                    boolean P = b3.P(iArr2[c]);
+                    obtain.setClickable(P);
+                    if (P) {
+                        obtain.addAction(16);
+                    }
+                    z2 = true;
+                }
+                return null;
+            }
+            RectF rectF2 = this.c;
+            if (i >= 3000) {
+                CharSequence charSequence = yc2Var.Q5.z;
+                if ((charSequence instanceof Spannable) && yc2Var.m3 != null) {
+                    Spannable spannable = (Spannable) charSequence;
+                    ClickableSpan a = a(i, false);
+                    if (a != null) {
+                        int[] Z1 = yc2.Z1(spannable, a);
+                        obtain.setText(spannable.subSequence(Z1[0], Z1[1]).toString());
+                        ArrayList arrayList11 = yc2Var.m3.e;
+                        int size4 = arrayList11.size();
+                        int i13 = 0;
+                        while (true) {
+                            if (i13 >= size4) {
+                                z4 = true;
+                                break;
+                            }
+                            Object obj = arrayList11.get(i13);
+                            i13++;
+                            x77 x77Var = (x77) obj;
+                            int length = x77Var.e.getText().length();
+                            int i14 = x77Var.n;
+                            int[] iArr3 = iArr;
+                            int i15 = Z1[0];
+                            if (i14 <= i15) {
+                                int i16 = length + i14;
+                                int i17 = Z1[1];
+                                if (i16 >= i17) {
+                                    x77Var.e.getSelectionPath(i15 - i14, i17 - i14, this.b);
+                                    this.b.computeBounds(rectF2, true);
+                                    rect.set((int) rectF2.left, (int) rectF2.top, (int) rectF2.right, (int) rectF2.bottom);
+                                    rect.offset(0, (int) x77Var.r(yc2Var.m3.e, yc2Var.vb));
+                                    rect.offset(yc2Var.o0, yc2Var.u0);
+                                    obtain.setBoundsInParent(rect);
+                                    if (sparseArray.get(i) == null) {
+                                        sparseArray.put(i, new Rect(rect));
+                                    }
+                                    z4 = true;
+                                    rect.offset(iArr3[0], iArr3[1]);
+                                    obtain.setBoundsInScreen(rect);
+                                }
+                            }
+                            iArr = iArr3;
+                        }
+                        obtain.setClassName("android.widget.TextView");
+                        obtain.setEnabled(z4);
+                        obtain.setClickable(z4);
+                        obtain.setLongClickable(z4);
+                        obtain.addAction(16);
+                        obtain.addAction(32);
+                        z2 = true;
+                    }
+                }
+                return null;
+            }
+            if (i >= 2000) {
+                CharSequence charSequence2 = yc2Var.Q5.v;
+                if (charSequence2 instanceof Spannable) {
+                    Spannable spannable2 = (Spannable) charSequence2;
+                    ClickableSpan a2 = a(i, false);
+                    if (a2 != null) {
+                        int[] Z12 = yc2.Z1(spannable2, a2);
+                        obtain.setText(spannable2.subSequence(Z12[0], Z12[1]).toString());
+                        ArrayList arrayList12 = yc2Var.Q5.B2;
+                        int size5 = arrayList12.size();
+                        int i18 = 0;
+                        while (true) {
+                            if (i18 >= size5) {
+                                z3 = true;
+                                break;
+                            }
+                            Object obj2 = arrayList12.get(i18);
+                            i18++;
+                            x77 x77Var2 = (x77) obj2;
+                            int length2 = x77Var2.e.getText().length();
+                            int i19 = x77Var2.n;
+                            int i20 = Z12[0];
+                            if (i19 <= i20) {
+                                int i21 = length2 + i19;
+                                arrayList2 = arrayList12;
+                                int i22 = Z12[1];
+                                if (i21 >= i22) {
+                                    x77Var2.e.getSelectionPath(i20 - i19, i22 - i19, this.b);
+                                    this.b.computeBounds(rectF2, true);
+                                    rect.set((int) rectF2.left, (int) rectF2.top, (int) rectF2.right, (int) rectF2.bottom);
+                                    rect.offset(0, (int) x77Var2.r(yc2Var.Q5.B2, yc2Var.vb));
+                                    rect.offset(yc2Var.o0, yc2Var.u0);
+                                    obtain.setBoundsInParent(rect);
+                                    if (sparseArray.get(i) == null) {
+                                        sparseArray.put(i, new Rect(rect));
+                                    }
+                                    z3 = true;
+                                    rect.offset(iArr[0], iArr[1]);
+                                    obtain.setBoundsInScreen(rect);
+                                }
+                            } else {
+                                arrayList2 = arrayList12;
+                            }
+                            arrayList12 = arrayList2;
+                        }
+                        obtain.setClassName("android.widget.TextView");
+                        obtain.setEnabled(z3);
+                        obtain.setClickable(z3);
+                        obtain.setLongClickable(z3);
+                        obtain.addAction(16);
+                        obtain.addAction(32);
+                        z2 = true;
+                    }
+                }
+                return null;
+            }
+            if (i >= 1000) {
+                int i23 = i - 1000;
+                if (i23 < arrayList10.size()) {
+                    hp0 hp0Var = (hp0) arrayList10.get(i23);
+                    if (!hp0Var.b) {
+                        obtain.setText(hp0Var.h.i());
+                        obtain.setClassName("android.widget.Button");
+                        obtain.setEnabled(true);
+                        obtain.setClickable(true);
+                        obtain.addAction(16);
+                        float f3 = hp0Var.c;
+                        float f4 = yc2Var.K5;
+                        int i24 = hp0Var.d;
+                        rect.set((int) (f3 * f4), i24, (int) ((f3 + hp0Var.e) * f4), hp0Var.f + i24);
+                        rect.offset(yc2Var.Q5.O3() ? (yc2Var.getMeasuredWidth() - yc2Var.getWidthForButtons()) - gl.M(10.0f) : yc2Var.N6 + gl.M(yc2Var.C6 ? 1.0f : 7.0f), yc2Var.e7);
+                        obtain.setBoundsInParent(rect);
+                        if (sparseArray.get(i) == null) {
+                            sparseArray.put(i, new Rect(rect));
+                        }
+                        rect.offset(iArr[0], iArr[1]);
+                        obtain.setBoundsInScreen(rect);
+                        z2 = true;
+                    }
+                }
+                return null;
+            }
+            if (i >= 500) {
+                int i25 = i - 500;
+                if (i25 < arrayList9.size()) {
+                    xc2 xc2Var = (xc2) arrayList9.get(i25);
+                    StringBuilder sb = new StringBuilder(xc2Var.p.getText());
+                    if (yc2Var.W4) {
+                        obtain.setSelected(xc2Var.i);
+                        sb.append(", ");
+                        sb.append(xc2Var.d);
+                        sb.append("%");
+                        TLRPC.Poll poll = yc2Var.j5;
+                        if (poll != null && poll.quiz && (xc2Var.i || xc2Var.l)) {
+                            sb.append(", ");
+                            if (xc2Var.l) {
+                                str2 = "AccDescrQuizCorrectAnswer";
+                                i3 = 2131754791;
+                            } else {
+                                str2 = "AccDescrQuizIncorrectAnswer";
+                                i3 = 2131754789;
+                            }
+                            sb.append(ve6.M0(i3, str2));
+                        }
+                    } else {
+                        obtain.setClassName("android.widget.Button");
+                    }
+                    obtain.setText(sb);
+                    obtain.setEnabled(true);
+                    obtain.addAction(16);
+                    int i26 = xc2Var.b + yc2Var.hb;
+                    int M = yc2Var.b7 - gl.M(76.0f);
+                    int i27 = xc2Var.a;
+                    rect.set(i27, i26, M + i27, xc2Var.c + i26);
+                    obtain.setBoundsInParent(rect);
+                    if (sparseArray.get(i) == null) {
+                        sparseArray.put(i, new Rect(rect));
+                    }
+                    z = true;
+                    rect.offset(iArr[0], iArr[1]);
+                    obtain.setBoundsInScreen(rect);
+                    obtain.setClickable(true);
+                }
+                return null;
+            }
+            z = true;
+            if (i == 495) {
+                obtain.setClassName("android.widget.Button");
+                obtain.setEnabled(true);
+                obtain.setText(ve6.L0(2131754790));
+                obtain.addAction(16);
+                rect.set(yc2Var.o5 - gl.M(8.0f), yc2Var.p5 - gl.M(8.0f), gl.M(32.0f) + yc2Var.o5, gl.M(32.0f) + yc2Var.p5);
+                obtain.setBoundsInParent(rect);
+                if (sparseArray.get(i) == null || !((Rect) sparseArray.get(i)).equals(rect)) {
+                    sparseArray.put(i, new Rect(rect));
+                }
+                z = true;
+                rect.offset(iArr[0], iArr[1]);
+                obtain.setBoundsInScreen(rect);
+                obtain.setClickable(true);
+            } else if (i == 499) {
+                obtain.setClassName("android.widget.Button");
+                obtain.setEnabled(true);
+                StaticLayout staticLayout2 = yc2Var.r2;
+                if (staticLayout2 != null) {
+                    obtain.setText(staticLayout2.getText());
+                }
+                obtain.addAction(16);
+                yc2Var.M2.round(rect);
+                obtain.setBoundsInParent(rect);
+                if (sparseArray.get(i) == null || !((Rect) sparseArray.get(i)).equals(rect)) {
+                    sparseArray.put(i, new Rect(rect));
+                }
+                z = true;
+                rect.offset(iArr[0], iArr[1]);
+                obtain.setBoundsInScreen(rect);
+                obtain.setClickable(true);
+            } else if (i == 492) {
+                obtain.setClassName("android.widget.Button");
+                obtain.setEnabled(true);
+                StaticLayout staticLayout3 = yc2Var.o2;
+                if (staticLayout3 != null) {
+                    obtain.setText(staticLayout3.getText());
+                }
+                obtain.addAction(16);
+                yc2Var.v2.round(rect);
+                zc2 zc2Var2 = yc2Var.w2;
+                if (zc2Var2 != null && (arrayList = zc2Var2.g) != null && arrayList.size() > 1) {
+                    uc2 uc2Var = (uc2) yc2Var.w2.g.get(0);
+                    if (!uc2Var.e.isEmpty()) {
+                        rect.set(rect.left, rect.top, rect.right, (int) (rect.bottom - uc2Var.e.height()));
+                    }
+                }
+                obtain.setBoundsInParent(rect);
+                if (sparseArray.get(i) == null || !((Rect) sparseArray.get(i)).equals(rect)) {
+                    sparseArray.put(i, new Rect(rect));
+                }
+                z = true;
+                rect.offset(iArr[0], iArr[1]);
+                obtain.setBoundsInScreen(rect);
+                obtain.setClickable(true);
+            } else {
+                int i28 = 491;
+                if (i != 491) {
+                    if (i == 490 || i == 489) {
+                        i28 = 491;
+                    } else if (i == 498) {
+                        obtain.setClassName("android.widget.ImageButton");
+                        obtain.setEnabled(true);
+                        if (yc2Var.I2(yc2Var.Q5)) {
+                            obtain.setContentDescription(ve6.M0(2131754814, "AccDescrOpenChat"));
+                        } else {
+                            obtain.setContentDescription(ve6.M0(2131745179, "ShareFile"));
+                        }
+                        obtain.addAction(16);
+                        int i29 = (int) yc2Var.d9;
+                        rect.set(i29, (int) yc2Var.e9, gl.M(40.0f) + i29, gl.M(32.0f) + ((int) yc2Var.e9));
+                        obtain.setBoundsInParent(rect);
+                        if (sparseArray.get(i) == null || !((Rect) sparseArray.get(i)).equals(rect)) {
+                            sparseArray.put(i, new Rect(rect));
+                        }
+                        z = true;
+                        rect.offset(iArr[0], iArr[1]);
+                        obtain.setBoundsInScreen(rect);
+                        obtain.setClickable(true);
+                    } else if (i == 497) {
+                        obtain.setEnabled(true);
+                        StringBuilder sb2 = new StringBuilder(ve6.M0(2131745982, "Reply"));
+                        sb2.append(", ");
+                        StaticLayout staticLayout4 = yc2Var.Q7;
+                        if (staticLayout4 != null) {
+                            sb2.append(staticLayout4.getText());
+                            sb2.append(", ");
+                        }
+                        StaticLayout staticLayout5 = yc2Var.R7;
+                        if (staticLayout5 != null) {
+                            sb2.append(staticLayout5.getText());
+                        }
+                        obtain.setContentDescription(sb2.toString());
+                        obtain.addAction(16);
+                        int i30 = yc2Var.U7;
+                        rect.set(i30, yc2Var.V7, Math.max(yc2Var.X7, yc2Var.Z7) + i30, yc2Var.V7 + ((int) yc2Var.W7));
+                        obtain.setBoundsInParent(rect);
+                        if (sparseArray.get(i) == null || !((Rect) sparseArray.get(i)).equals(rect)) {
+                            sparseArray.put(i, new Rect(rect));
+                        }
+                        z = true;
+                        rect.offset(iArr[0], iArr[1]);
+                        obtain.setBoundsInScreen(rect);
+                        obtain.setClickable(true);
+                    } else if (i == 494) {
+                        obtain.setEnabled(true);
+                        StringBuilder sb3 = new StringBuilder();
+                        if (staticLayoutArr2[0] != null && staticLayoutArr2[1] != null) {
+                            int i31 = 0;
+                            while (i31 < 2) {
+                                sb3.append(staticLayoutArr2[i31].getText());
+                                sb3.append(i31 == 0 ? " " : "\n");
+                                i31++;
+                            }
+                        }
+                        obtain.setContentDescription(sb3.toString());
+                        obtain.addAction(16);
+                        float f5 = yc2Var.G9;
+                        float[] fArr = yc2Var.J9;
+                        int min = (int) Math.min(f5 - fArr[0], f5 - fArr[1]);
+                        int i32 = yc2Var.H9;
+                        rect.set(min, i32, yc2Var.E9 + min, yc2Var.I9 + i32);
+                        obtain.setBoundsInParent(rect);
+                        if (sparseArray.get(i) == null || !((Rect) sparseArray.get(i)).equals(rect)) {
+                            sparseArray.put(i, new Rect(rect));
+                        }
+                        z = true;
+                        rect.offset(iArr[0], iArr[1]);
+                        obtain.setBoundsInScreen(rect);
+                        obtain.setClickable(true);
+                    } else if (i == 496) {
+                        obtain.setClassName("android.widget.Button");
+                        obtain.setEnabled(true);
+                        int repliesCount = yc2Var.getRepliesCount();
+                        a87 a87Var2 = yc2Var.Q5;
+                        if (a87Var2 == null || a87Var2.O5() || yc2Var.Q5.G2()) {
+                            S = (yc2Var.u6 || repliesCount <= 0) ? null : ve6.S(null, repliesCount);
+                        } else if (yc2Var.u6) {
+                            S = ve6.M0(2131743196, "ViewInChat");
+                        } else {
+                            S = repliesCount == 0 ? ve6.M0(2131748754, "LeaveAComment") : ve6.G(repliesCount, "CommentsCount", new Object[0]);
+                        }
+                        if (S != null) {
+                            obtain.setText(S);
+                        }
+                        obtain.addAction(16);
+                        rect.set(yc2Var.y7);
+                        obtain.setBoundsInParent(rect);
+                        if (sparseArray.get(i) == null || !((Rect) sparseArray.get(i)).equals(rect)) {
+                            sparseArray.put(i, new Rect(rect));
+                        }
+                        z = true;
+                        rect.offset(iArr[0], iArr[1]);
+                        obtain.setBoundsInScreen(rect);
+                        obtain.setClickable(true);
+                    } else if (i == 493) {
+                        obtain.setClassName("android.widget.Button");
+                        obtain.setEnabled(true);
+                        if (yc2Var.Q5.S4()) {
+                            str = "AccActionCloseTranscription";
+                            i2 = 2131754935;
+                        } else {
+                            str = "AccActionOpenTranscription";
+                            i2 = 2131754927;
+                        }
+                        obtain.setText(ve6.M0(i2, str));
+                        obtain.addAction(16);
+                        if (yc2Var.J4 != null) {
+                            rect.set((int) yc2Var.F1().b, (int) yc2Var.F1().c, (int) (yc2Var.F1().b + yc2Var.J4.G()), (int) (yc2Var.F1().c + yc2Var.J4.j()));
+                        }
+                        obtain.setBoundsInParent(rect);
+                        z = true;
+                        rect.offset(iArr[0], iArr[1]);
+                        obtain.setBoundsInScreen(rect);
+                        obtain.setClickable(true);
+                    }
+                }
+                byte b4 = i == i28 ? (byte) 5 : i == 490 ? (byte) 31 : (byte) 30;
+                int i33 = 0;
+                while (true) {
+                    zc2 zc2Var3 = yc2Var.w2;
+                    if (zc2Var3 == null || i33 >= zc2Var3.g.size()) {
+                        break;
+                    }
+                    uc2 uc2Var2 = (uc2) yc2Var.w2.g.get(i33);
+                    if (uc2Var2.a == b4) {
+                        obtain.setClassName("android.widget.Button");
+                        obtain.setEnabled(true);
+                        StaticLayout staticLayout6 = uc2Var2.d;
+                        if (staticLayout6 != null) {
+                            obtain.setText(staticLayout6.getText());
+                        }
+                        obtain.addAction(16);
+                        uc2Var2.e.round(rect);
+                        obtain.setBoundsInParent(rect);
+                        if (sparseArray.get(i) == null || !((Rect) sparseArray.get(i)).equals(rect)) {
+                            sparseArray.put(i, new Rect(rect));
+                        }
+                        z2 = true;
+                        rect.offset(iArr[0], iArr[1]);
+                        obtain.setBoundsInScreen(rect);
+                        obtain.setClickable(true);
+                    } else {
+                        i33++;
+                    }
+                }
+                z2 = true;
+            }
+            z2 = z;
+            obtain.setFocusable(z2);
+            obtain.setVisibleToUser(z2);
+            return obtain;
         }
-        float floor = (float) Math.floor(qia.U0 / 3.0f);
-        int i2 = (int) floor;
-        float f3 = 1.0f;
-        fc2Var.q8.c(floor, floor, floor, 1.0f, canvas, fc2Var.v2);
-        fc2Var.q8.f(canvas, fc2Var.v2, 1.0f);
-        xrb.R2.setColor(a);
-        xrb.S2.setColor(xrb.v0(xrb.Xd, fc2Var.dc));
-        if (fc2Var.Q5.O3()) {
-            xrb.S2.setColor(xrb.v0(xrb.Wc, fc2Var.dc));
-        } else {
-            xrb.S2.setColor(xrb.v0(xrb.Vc, fc2Var.dc));
-        }
-        if (fc2Var.o2 != null) {
-            canvas.save();
-            canvas.translate(nlVar.L0 + nlVar.N0 + hl.M(9.0f), hl.M(27.0f) + fc2Var.hb);
-            hta.g(canvas, fc2Var.o2);
-            canvas.restore();
-        }
-        if (fc2Var.e3 != null) {
-            canvas.save();
-            canvas.translate(nlVar.L0 + nlVar.N0 + hl.M(9.0f), hl.M(50.0f) + fc2Var.hb);
-            hta.g(canvas, fc2Var.e3);
-            canvas.restore();
-        }
-        ArrayList arrayList = this.g;
-        if (arrayList != null && arrayList.size() > 0) {
-            xrb.M2.setColor(a);
-            xrb.Y1.setColor(xrb.p1(0.1f, a));
-            int alpha = xrb.M2.getAlpha();
-            xrb.M2.setAlpha((int) (alpha * 0.18f));
-            canvas.drawRect(fc2Var.v2.left + hl.M(10.0f), hl.M(f) + i, fc2Var.v2.right - hl.M(7.0f), Math.max(1, hl.M(0.66f)) + hl.M(f) + i, xrb.M2);
-            xrb.M2.setAlpha(alpha);
-            int M3 = hl.M(f) + i;
-            float M4 = hl.M(3.0f) + M;
-            ArrayList arrayList2 = this.g;
-            boolean z4 = arrayList2 != null && arrayList2.size() > 1;
-            int i3 = fc2Var.q8.x;
-            int i4 = 0;
-            while (i4 < this.g.size()) {
-                bc2 bc2Var = (bc2) this.g.get(i4);
-                float f4 = bc2Var.b;
-                RectF rectF = bc2Var.e;
-                float min = Math.min(f4 + M4, fc2Var.v2.right);
-                rectF.set(M4, M3, min, hl.M(36.0f) + M3);
-                if (z4 && bc2Var.g == null) {
-                    fc2Var.eb = i3;
-                    z = false;
-                    hf0 a0 = xrb.a0(i3, 0, 0, i4 == this.g.size() - 1 ? i2 : 0, 0);
-                    bc2Var.g = a0;
-                    a0.setCallback(fc2Var);
+        AccessibilityNodeInfo obtain2 = AccessibilityNodeInfo.obtain(yc2Var);
+        yc2Var.onInitializeAccessibilityNodeInfo(obtain2);
+        a87 a87Var3 = yc2Var.Q5;
+        if (a87Var3 != null && a87Var3.N3()) {
+            a87 a87Var4 = yc2Var.Q5;
+            if (!a87Var4.r1 && a87Var4.E4()) {
+                z5 = true;
+                a87 a87Var5 = yc2Var.Q5;
+                boolean z8 = a87Var5 == null && a87Var5.R2();
+                a87 a87Var6 = yc2Var.Q5;
+                j = a87Var6 == null ? a87Var6.H0 : 0L;
+                spannableStringBuilder = yc2Var.P2;
+                if (spannableStringBuilder == null) {
+                    staticLayoutArr = staticLayoutArr2;
+                    if (yc2Var.Q2 == z5 && yc2Var.R2 == z8) {
+                        arrayList4 = arrayList9;
+                        arrayList3 = arrayList10;
+                        if (yc2Var.S2 == j) {
+                            accessibilityNodeInfo = obtain2;
+                            arrayList5 = arrayList4;
+                            if (Build.VERSION.SDK_INT < 24) {
+                                accessibilityNodeInfo2 = accessibilityNodeInfo;
+                                accessibilityNodeInfo2.setContentDescription(spannableStringBuilder.toString());
+                            } else {
+                                accessibilityNodeInfo2 = accessibilityNodeInfo;
+                                accessibilityNodeInfo2.setText(spannableStringBuilder);
+                            }
+                            accessibilityNodeInfo2.setEnabled(true);
+                            collectionItemInfo = accessibilityNodeInfo2.getCollectionItemInfo();
+                            if (collectionItemInfo != null) {
+                                accessibilityNodeInfo2.setCollectionItemInfo(AccessibilityNodeInfo.CollectionItemInfo.obtain(collectionItemInfo.getRowIndex(), 1, 0, 1, false));
+                            }
+                            accessibilityNodeInfo2.addAction(new AccessibilityNodeInfo.AccessibilityAction(R.id.acc_action_msg_options, ve6.M0(2131754932, "AccActionMessageOptions")));
+                            int iconForCurrentState = yc2Var.getIconForCurrentState();
+                            accessibilityNodeInfo2.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, iconForCurrentState != 0 ? iconForCurrentState != 1 ? iconForCurrentState != 2 ? iconForCurrentState != 3 ? iconForCurrentState != 5 ? yc2Var.Q5.D == 16 ? ve6.M0(2131752606, "CallAgain") : null : ve6.M0(2131754929, "AccActionOpenFile") : ve6.M0(2131754937, "AccActionCancelDownload") : ve6.M0(2131754934, "AccActionDownload") : ve6.M0(2131754926, "AccActionPause") : ve6.M0(2131754925, "AccActionPlay")));
+                            accessibilityNodeInfo2.addAction(new AccessibilityNodeInfo.AccessibilityAction(32, ve6.M0(2131754933, "AccActionEnterSelectionMode")));
+                            if (yc2Var.getMiniIconForCurrentState() == 2) {
+                                accessibilityNodeInfo2.addAction(new AccessibilityNodeInfo.AccessibilityAction(R.id.acc_action_small_button, ve6.M0(2131754934, "AccActionDownload")));
+                            }
+                            if (!yc2Var.V8 || yc2Var.s8) {
+                                accessibilityNodeInfo2.addAction(new AccessibilityNodeInfo.AccessibilityAction(R.id.acc_action_summarize, ve6.M0(2131743973, "SummaryTitle")));
+                            }
+                            arrayList7 = yc2Var.Q5.B2;
+                            if (arrayList7 != null) {
+                                int size6 = arrayList7.size();
+                                int i34 = 0;
+                                while (true) {
+                                    if (i34 >= size6) {
+                                        break;
+                                    }
+                                    Object obj3 = arrayList7.get(i34);
+                                    i34++;
+                                    if (((x77) obj3).O) {
+                                        accessibilityNodeInfo2.addAction(new AccessibilityNodeInfo.AccessibilityAction(R.id.acc_action_copy_code, ve6.M0(2131751722, "CopyCode")));
+                                        break;
+                                    }
+                                }
+                            }
+                            if ((!yc2Var.Q5.O4() || yc2Var.Q5.g4() || yc2Var.Q5.I3()) && MediaController.z().H(yc2Var.Q5)) {
+                                yc2Var.F4.f(accessibilityNodeInfo2);
+                            }
+                            if (yc2Var.I4 && yc2Var.J4 != null) {
+                                accessibilityNodeInfo2.addChild(yc2Var, 493);
+                            }
+                            if (Build.VERSION.SDK_INT < 24) {
+                                if (yc2Var.f6 && yc2Var.wa != null && !yc2Var.Q5.N3()) {
+                                    accessibilityNodeInfo2.addChild(yc2Var, 5000);
+                                }
+                                CharSequence charSequence3 = yc2Var.Q5.v;
+                                if (charSequence3 instanceof Spannable) {
+                                    Spannable spannable3 = (Spannable) charSequence3;
+                                    int i35 = 0;
+                                    for (CharacterStyle characterStyle : (CharacterStyle[]) spannable3.getSpans(0, spannable3.length(), ClickableSpan.class)) {
+                                        accessibilityNodeInfo2.addChild(yc2Var, i35 + 2000);
+                                        i35++;
+                                    }
+                                }
+                                CharSequence charSequence4 = yc2Var.Q5.z;
+                                if ((charSequence4 instanceof Spannable) && yc2Var.m3 != null) {
+                                    Spannable spannable4 = (Spannable) charSequence4;
+                                    int i36 = 0;
+                                    for (CharacterStyle characterStyle2 : (CharacterStyle[]) spannable4.getSpans(0, spannable4.length(), ClickableSpan.class)) {
+                                        accessibilityNodeInfo2.addChild(yc2Var, i36 + 3000);
+                                        i36++;
+                                    }
+                                }
+                            }
+                            size = arrayList3.size();
+                            int i37 = 0;
+                            i7 = 0;
+                            while (i7 < size) {
+                                Object obj4 = arrayList3.get(i7);
+                                i7++;
+                                accessibilityNodeInfo2.addChild(yc2Var, i37 + 1000);
+                                i37++;
+                            }
+                            if (yc2Var.r5 && yc2Var.o5 != -1 && yc2Var.Q5.S3()) {
+                                accessibilityNodeInfo2.addChild(yc2Var, 495);
+                            }
+                            size2 = arrayList5.size();
+                            int i38 = 0;
+                            i8 = 0;
+                            while (i8 < size2) {
+                                Object obj5 = arrayList5.get(i8);
+                                i8++;
+                                accessibilityNodeInfo2.addChild(yc2Var, i38 + 500);
+                                i38++;
+                            }
+                            if (yc2Var.u2 && !yc2Var.M2.isEmpty()) {
+                                accessibilityNodeInfo2.addChild(yc2Var, 499);
+                            }
+                            zc2Var = yc2Var.w2;
+                            if (zc2Var != null && zc2Var.b && (rectF = yc2Var.v2) != null && !rectF.isEmpty()) {
+                                accessibilityNodeInfo2.addChild(yc2Var, 492);
+                                arrayList8 = yc2Var.w2.g;
+                                if (arrayList8 != null && arrayList8.size() > 1) {
+                                    ArrayList arrayList13 = yc2Var.w2.g;
+                                    size3 = arrayList13.size();
+                                    i10 = 0;
+                                    while (i10 < size3) {
+                                        Object obj6 = arrayList13.get(i10);
+                                        i10++;
+                                        uc2 uc2Var3 = (uc2) obj6;
+                                        if (yc2Var.w2.d && uc2Var3.a == 5 && !uc2Var3.e.isEmpty()) {
+                                            accessibilityNodeInfo2.addChild(yc2Var, 491);
+                                        }
+                                        if (yc2Var.w2.e && uc2Var3.a == 31 && !uc2Var3.e.isEmpty()) {
+                                            accessibilityNodeInfo2.addChild(yc2Var, 490);
+                                        }
+                                        if (yc2Var.w2.c && uc2Var3.a == 30 && !uc2Var3.e.isEmpty()) {
+                                            accessibilityNodeInfo2.addChild(yc2Var, 489);
+                                        }
+                                    }
+                                }
+                            }
+                            if (yc2Var.n7 != null) {
+                                accessibilityNodeInfo2.addChild(yc2Var, 496);
+                            }
+                            b2 = yc2Var.R8;
+                            if (b2 != 1 || b2 == 2) {
+                                accessibilityNodeInfo2.addChild(yc2Var, 498);
+                            }
+                            if (yc2Var.Q7 != null) {
+                                accessibilityNodeInfo2.addChild(yc2Var, 497);
+                            }
+                            a87Var = yc2Var.Q5;
+                            if (a87Var != null && (zp9Var2 = a87Var.y2) != null) {
+                                int i39 = 0;
+                                for (i9 = 0; i9 < zp9Var2.g.size(); i9++) {
+                                    vo9 vo9Var = (vo9) zp9Var2.g.get(i9);
+                                    if (vo9Var.T()) {
+                                        int D = vo9Var.D() + (vo9Var.r == null ? 0 : 1);
+                                        for (int i40 = 0; i40 < D; i40++) {
+                                            accessibilityNodeInfo2.addChild(yc2Var, i39 + 6000 + i40);
+                                        }
+                                        i39 += D;
+                                    }
+                                }
+                            }
+                            if (staticLayoutArr[0] != null && staticLayoutArr[1] != null) {
+                                accessibilityNodeInfo2.addAction(new AccessibilityNodeInfo.AccessibilityAction(R.id.acc_action_open_forwarded_origin, ve6.M0(2131754928, "AccActionOpenForwardedOrigin")));
+                            }
+                            if (yc2Var.k1 && yc2Var.getBackground() == null) {
+                                return accessibilityNodeInfo2;
+                            }
+                            accessibilityNodeInfo2.setSelected(true);
+                            return accessibilityNodeInfo2;
+                        }
+                    } else {
+                        arrayList4 = arrayList9;
+                        arrayList3 = arrayList10;
+                    }
                 } else {
-                    z = false;
+                    arrayList3 = arrayList10;
+                    staticLayoutArr = staticLayoutArr2;
+                    arrayList4 = arrayList9;
                 }
-                hf0 hf0Var = bc2Var.g;
-                float f5 = f3;
-                if (hf0Var != null) {
-                    hf0Var.setBounds((int) M4, M3, (int) min, hl.M(36.0f) + M3);
-                    bc2Var.g.draw(canvas);
-                }
-                if (z3 || (w41Var = bc2Var.f) == null) {
-                    z2 = z;
-                    f2 = f5;
+                spannableStringBuilder = new SpannableStringBuilder();
+                if (yc2Var.f6 || yc2Var.wa == null || yc2Var.Q5.N3()) {
+                    accessibilityNodeInfo = obtain2;
+                    arrayList5 = arrayList4;
+                    j2 = j;
                 } else {
-                    f2 = w41Var.a(0.02f);
-                    z2 = f2 != f5 ? true : z;
+                    spannableStringBuilder.append((CharSequence) ogc.r(yc2Var.wa));
+                    accessibilityNodeInfo = obtain2;
+                    arrayList5 = arrayList4;
+                    spannableStringBuilder.setSpan(new fc2(this, yc2Var.wa), 0, spannableStringBuilder.length(), 33);
+                    CharSequence adminAccessibilityText = yc2Var.getAdminAccessibilityText();
+                    if (TextUtils.isEmpty(adminAccessibilityText)) {
+                        j2 = j;
+                    } else if (yc2Var.l9) {
+                        j2 = j;
+                        spannableStringBuilder.append(' ').append((CharSequence) ve6.Z(yc2Var.j9 ? 2131754722 : 2131754721, adminAccessibilityText));
+                    } else {
+                        j2 = j;
+                        spannableStringBuilder.append((CharSequence) ", ").append(adminAccessibilityText);
+                    }
+                    spannableStringBuilder.append('\n');
                 }
-                if (z2) {
-                    canvas.save();
-                    canvas.scale(f2, f2, rectF.centerX(), rectF.centerY());
+                if (yc2Var.F9) {
+                    int i41 = 0;
+                    while (i41 < 2) {
+                        StaticLayout staticLayout7 = staticLayoutArr[i41];
+                        if (staticLayout7 != null && staticLayout7.getText() != null) {
+                            spannableStringBuilder.append(staticLayoutArr[i41].getText());
+                            spannableStringBuilder.append(i41 == 0 ? " " : "\n");
+                        }
+                        i41++;
+                    }
                 }
-                if (bc2Var.d != null) {
-                    canvas.save();
-                    canvas.translate(bc2Var.c + M4, hl.M(10.5f) + M3);
-                    bc2Var.d.draw(canvas);
-                    canvas.restore();
+                document = yc2Var.N1;
+                if (document != null && yc2Var.M1 == 1) {
+                    t = vd4.t(document);
+                    if (t.indexOf(46) != -1) {
+                        spannableStringBuilder.append((CharSequence) ve6.Z(2131754885, t.substring(t.lastIndexOf(46) + 1).toUpperCase(Locale.ROOT)));
+                    }
                 }
-                if (z2) {
-                    canvas.restore();
+                zp9Var = yc2Var.Q5.y2;
+                if (zp9Var == null && !zp9Var.g.isEmpty()) {
+                    ArrayList arrayList14 = yc2Var.Q5.y2.g;
+                    int size7 = arrayList14.size();
+                    int i42 = 0;
+                    while (i42 < size7) {
+                        Object obj7 = arrayList14.get(i42);
+                        i42++;
+                        vo9 vo9Var2 = (vo9) obj7;
+                        if (vo9Var2.T()) {
+                            int length3 = spannableStringBuilder.length();
+                            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
+                            vo9Var2.m(spannableStringBuilder2);
+                            ArrayList arrayList15 = arrayList14;
+                            CharSequence z9 = vo9Var2.z();
+                            int i43 = size7;
+                            CharSequence text = (!vo9Var2.x || (staticLayout = vo9Var2.d) == null) ? null : staticLayout.getText();
+                            if (!TextUtils.isEmpty(text)) {
+                                spannableStringBuilder.append(text);
+                                if (!TextUtils.isEmpty(z9) || spannableStringBuilder2.length() > 0) {
+                                    spannableStringBuilder.append(' ');
+                                }
+                            }
+                            if (!TextUtils.isEmpty(z9)) {
+                                spannableStringBuilder.append(z9);
+                                if (spannableStringBuilder2.length() > 0) {
+                                    spannableStringBuilder.append((CharSequence) ", ");
+                                }
+                            }
+                            spannableStringBuilder.append((CharSequence) spannableStringBuilder2);
+                            if (spannableStringBuilder.length() > length3 && spannableStringBuilder.charAt(spannableStringBuilder.length() - 1) != '\n') {
+                                spannableStringBuilder.append('\n');
+                            }
+                            arrayList14 = arrayList15;
+                            size7 = i43;
+                        }
+                    }
+                } else if (!TextUtils.isEmpty(yc2Var.Q5.v)) {
+                    CharSequence charSequence5 = yc2Var.Q5.v;
+                    if (charSequence5 instanceof Spanned) {
+                        Spanned spanned = (Spanned) charSequence5;
+                        ml2[] ml2VarArr = (ml2[]) spanned.getSpans(0, spanned.length(), ml2.class);
+                        if (ml2VarArr != null && ml2VarArr.length > 0) {
+                            SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder(charSequence5);
+                            Arrays.sort(ml2VarArr, new ec2(spanned, (byte) 0));
+                            int length4 = ml2VarArr.length;
+                            int i44 = 0;
+                            while (i44 < length4) {
+                                ml2 ml2Var = ml2VarArr[i44];
+                                int i45 = length4;
+                                int spanStart = spanned.getSpanStart(ml2Var);
+                                Spanned spanned2 = spanned;
+                                if (spanStart >= 0) {
+                                    spannableStringBuilder3.insert(spanStart, (CharSequence) (((Object) (TextUtils.isEmpty(ml2Var.a) ? ve6.L0(2131754893) : ve6.Z(2131754892, x77.b(ml2Var.a)))) + ". "));
+                                }
+                                i44++;
+                                length4 = i45;
+                                spanned = spanned2;
+                            }
+                            charSequence5 = spannableStringBuilder3;
+                        }
+                    }
+                    spannableStringBuilder.append(charSequence5);
                 }
-                M4 += bc2Var.b;
-                i4++;
-                f3 = f5;
+                if (yc2Var.N1 != null && (((b = yc2Var.M1) == 1 || b == 2 || b == 4) && yc2Var.O3 == 1 && yc2Var.A3 != null)) {
+                    spannableStringBuilder.append((CharSequence) "\n");
+                    if (yc2Var.Q5.n4()) {
+                        str4 = "AccDescrDownloadProgress";
+                        i6 = 2131754884;
+                    } else {
+                        str4 = "AccDescrUploadProgress";
+                        i6 = 2131754737;
+                    }
+                    spannableStringBuilder.append((CharSequence) ve6.Y(i6, str4, gl.j0(yc2Var.Q5.H0, false, false), gl.j0(yc2Var.A1, false, false)));
+                }
+                if (!yc2Var.Q5.I3()) {
+                    spannableStringBuilder.append((CharSequence) "\n");
+                    spannableStringBuilder.append((CharSequence) ve6.Y(2131754827, "AccDescrMusicInfo", yc2Var.Q5.w1(true), yc2Var.Q5.y1(true)));
+                    spannableStringBuilder.append((CharSequence) ", ");
+                    spannableStringBuilder.append((CharSequence) ve6.z((int) yc2Var.Q5.L0()));
+                } else if (yc2Var.Q5.O4() || yc2Var.Lb) {
+                    spannableStringBuilder.append((CharSequence) ", ");
+                    spannableStringBuilder.append((CharSequence) ve6.z((int) yc2Var.Q5.L0()));
+                    spannableStringBuilder.append((CharSequence) ", ");
+                    if (yc2Var.Q5.R2()) {
+                        spannableStringBuilder.append((CharSequence) ve6.M0(2131754833, "AccDescrMsgNotPlayed"));
+                    } else {
+                        spannableStringBuilder.append((CharSequence) ve6.M0(2131754832, "AccDescrMsgPlayed"));
+                    }
+                }
+                if (yc2Var.j5 != null) {
+                    spannableStringBuilder.append((CharSequence) ", ");
+                    spannableStringBuilder.append((CharSequence) yc2Var.j5.question.text);
+                    spannableStringBuilder.append((CharSequence) ", ");
+                    if (yc2Var.X4) {
+                        M0 = ve6.M0(2131750647, "FinalResults");
+                    } else {
+                        TLRPC.Poll poll2 = yc2Var.j5;
+                        boolean z10 = poll2.quiz;
+                        boolean z11 = poll2.public_voters;
+                        M0 = z10 ? z11 ? ve6.M0(2131746164, "QuizPoll") : ve6.M0(2131754233, "AnonymousQuizPoll") : z11 ? ve6.M0(2131746307, "PublicPoll") : ve6.M0(2131754234, "AnonymousPoll");
+                    }
+                    spannableStringBuilder.append((CharSequence) M0);
+                }
+                if (yc2Var.N1 != null) {
+                    if (yc2Var.M1 == 4) {
+                        spannableStringBuilder.append((CharSequence) ", ");
+                        spannableStringBuilder.append((CharSequence) ve6.z((int) yc2Var.Q5.L0()));
+                    }
+                    if (yc2Var.O3 == 0 || yc2Var.M1 == 1) {
+                        spannableStringBuilder.append((CharSequence) ", ");
+                        spannableStringBuilder.append((CharSequence) gl.j0(yc2Var.N1.size, false, false));
+                    }
+                }
+                if (!yc2Var.Q5.S4()) {
+                    spannableStringBuilder.append((CharSequence) "\n");
+                    spannableStringBuilder.append(yc2Var.Q5.i2());
+                } else if (a87.n1(yc2Var.Q5.k) != null && !TextUtils.isEmpty(yc2Var.Q5.z)) {
+                    spannableStringBuilder.append((CharSequence) "\n");
+                    spannableStringBuilder.append(yc2Var.Q5.z);
+                }
+                if (yc2Var.Q5.N3()) {
+                    spannableStringBuilder.append((CharSequence) "\n");
+                    spannableStringBuilder.append((CharSequence) ve6.Y(2131754784, "AccDescrReceivedDate", ve6.M0(2131743757, "TodayAt") + " " + ((Object) yc2Var.R9)));
+                } else if (yc2Var.Q5.p4()) {
+                    spannableStringBuilder.append((CharSequence) "\n");
+                    if (yc2Var.Q5.r1) {
+                        spannableStringBuilder.append((CharSequence) ve6.Y(2131754776, "AccDescrScheduledDate", yc2Var.R9));
+                    } else {
+                        spannableStringBuilder.append((CharSequence) ve6.Y(2131754760, "AccDescrSentDate", ve6.M0(2131743757, "TodayAt") + " " + ((Object) yc2Var.R9)));
+                        spannableStringBuilder.append((CharSequence) ", ");
+                        if (yc2Var.Q5.E4()) {
+                            str3 = "AccDescrMsgUnread";
+                            i5 = 2131754828;
+                        } else {
+                            str3 = "AccDescrMsgRead";
+                            i5 = 2131754831;
+                        }
+                        spannableStringBuilder.append((CharSequence) ve6.M0(i5, str3));
+                    }
+                } else if (yc2Var.Q5.n4()) {
+                    spannableStringBuilder.append((CharSequence) "\n");
+                    spannableStringBuilder.append((CharSequence) ve6.M0(2131754830, "AccDescrMsgSending"));
+                    RadialProgress2 radialProgress2 = yc2Var.Q0;
+                    float f6 = (radialProgress2.c ? radialProgress2.j : radialProgress2.i).w;
+                    if (f6 > 0.0f) {
+                        spannableStringBuilder.append((CharSequence) Integer.toString(Math.round(f6 * 100.0f))).append((CharSequence) "%");
+                    }
+                } else if (yc2Var.Q5.m4()) {
+                    spannableStringBuilder.append((CharSequence) "\n");
+                    spannableStringBuilder.append((CharSequence) ve6.M0(2131754829, "AccDescrMsgSendingError"));
+                }
+                if (yc2Var.getRepliesCount() > 0 && !yc2Var.x7) {
+                    spannableStringBuilder.append((CharSequence) "\n");
+                    spannableStringBuilder.append((CharSequence) ve6.G(yc2Var.getRepliesCount(), "AccDescrNumberOfReplies", new Object[0]));
+                }
+                tL_messageReactions = yc2Var.Q5.k.reactions;
+                if (tL_messageReactions != null && (arrayList6 = tL_messageReactions.results) != null) {
+                    String str5 = "";
+                    if (arrayList6.size() != 1) {
+                        TLRPC.ReactionCount reactionCount = yc2Var.Q5.k.reactions.results.get(0);
+                        TLRPC.Reaction reaction = reactionCount.reaction;
+                        String str6 = reaction instanceof TLRPC.TL_reactionEmoji ? ((TLRPC.TL_reactionEmoji) reaction).emoticon : "";
+                        int i46 = reactionCount.count;
+                        if (i46 == 1) {
+                            spannableStringBuilder.append((CharSequence) "\n");
+                            ArrayList<TLRPC.MessagePeerReaction> arrayList16 = yc2Var.Q5.k.reactions.recent_reactions;
+                            if (arrayList16 == null || arrayList16.size() != 1 || (messagePeerReaction = yc2Var.Q5.k.reactions.recent_reactions.get(0)) == null) {
+                                z6 = false;
+                            } else {
+                                TLRPC.User X1 = fg7.s1(yc2Var.a6).X1(Long.valueOf(a87.B1(messagePeerReaction.peer_id)));
+                                z6 = ogc.D(X1);
+                                if (X1 != null) {
+                                    str5 = ogc.j(X1);
+                                }
+                            }
+                            if (z6) {
+                                spannableStringBuilder.append((CharSequence) ve6.Y(2131754720, "AccDescrYouReactedWith", str6));
+                            } else {
+                                spannableStringBuilder.append((CharSequence) ve6.Y(2131754786, "AccDescrReactedWith", str5, str6));
+                            }
+                        } else if (i46 > 1) {
+                            spannableStringBuilder.append((CharSequence) "\n");
+                            spannableStringBuilder.append((CharSequence) ve6.G(reactionCount.count, "AccDescrNumberOfPeopleReactions", str6));
+                        }
+                    } else {
+                        spannableStringBuilder.append((CharSequence) ve6.M0(2131746106, "Reactions")).append((CharSequence) ": ");
+                        int size8 = yc2Var.Q5.k.reactions.results.size();
+                        int i47 = 0;
+                        while (i47 < size8) {
+                            TLRPC.ReactionCount reactionCount2 = yc2Var.Q5.k.reactions.results.get(i47);
+                            TLRPC.Reaction reaction2 = reactionCount2.reaction;
+                            spannableStringBuilder.append((CharSequence) (reaction2 instanceof TLRPC.TL_reactionEmoji ? ((TLRPC.TL_reactionEmoji) reaction2).emoticon : "")).append((CharSequence) " ").append((CharSequence) (reactionCount2.count + ""));
+                            i47++;
+                            if (i47 < size8) {
+                                spannableStringBuilder.append((CharSequence) ", ");
+                            }
+                        }
+                        spannableStringBuilder.append((CharSequence) "\n");
+                    }
+                }
+                if ((yc2Var.Q5.k.flags & 1024) == 0) {
+                    spannableStringBuilder.append((CharSequence) "\n");
+                    i4 = 0;
+                    spannableStringBuilder.append((CharSequence) ve6.G(yc2Var.Q5.k.views, "AccDescrNumberOfViews", new Object[0]));
+                } else {
+                    i4 = 0;
+                }
+                spannableStringBuilder.append((CharSequence) "\n");
+                for (CharacterStyle characterStyle3 : (CharacterStyle[]) spannableStringBuilder.getSpans(i4, spannableStringBuilder.length(), ClickableSpan.class)) {
+                    int spanStart2 = spannableStringBuilder.getSpanStart(characterStyle3);
+                    int spanEnd = spannableStringBuilder.getSpanEnd(characterStyle3);
+                    spannableStringBuilder.removeSpan(characterStyle3);
+                    spannableStringBuilder.setSpan(new r1((Object) this, (Object) characterStyle3, (byte) 5), spanStart2, spanEnd, 33);
+                }
+                yc2Var.P2 = spannableStringBuilder;
+                yc2Var.Q2 = z5;
+                yc2Var.R2 = z8;
+                yc2Var.S2 = j2;
+                if (Build.VERSION.SDK_INT < 24) {
+                }
+                accessibilityNodeInfo2.setEnabled(true);
+                collectionItemInfo = accessibilityNodeInfo2.getCollectionItemInfo();
+                if (collectionItemInfo != null) {
+                }
+                accessibilityNodeInfo2.addAction(new AccessibilityNodeInfo.AccessibilityAction(R.id.acc_action_msg_options, ve6.M0(2131754932, "AccActionMessageOptions")));
+                int iconForCurrentState2 = yc2Var.getIconForCurrentState();
+                accessibilityNodeInfo2.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, iconForCurrentState2 != 0 ? iconForCurrentState2 != 1 ? iconForCurrentState2 != 2 ? iconForCurrentState2 != 3 ? iconForCurrentState2 != 5 ? yc2Var.Q5.D == 16 ? ve6.M0(2131752606, "CallAgain") : null : ve6.M0(2131754929, "AccActionOpenFile") : ve6.M0(2131754937, "AccActionCancelDownload") : ve6.M0(2131754934, "AccActionDownload") : ve6.M0(2131754926, "AccActionPause") : ve6.M0(2131754925, "AccActionPlay")));
+                accessibilityNodeInfo2.addAction(new AccessibilityNodeInfo.AccessibilityAction(32, ve6.M0(2131754933, "AccActionEnterSelectionMode")));
+                if (yc2Var.getMiniIconForCurrentState() == 2) {
+                }
+                if (!yc2Var.V8) {
+                }
+                accessibilityNodeInfo2.addAction(new AccessibilityNodeInfo.AccessibilityAction(R.id.acc_action_summarize, ve6.M0(2131743973, "SummaryTitle")));
+                arrayList7 = yc2Var.Q5.B2;
+                if (arrayList7 != null) {
+                }
+                if (!yc2Var.Q5.O4()) {
+                }
+                yc2Var.F4.f(accessibilityNodeInfo2);
+                if (yc2Var.I4) {
+                    accessibilityNodeInfo2.addChild(yc2Var, 493);
+                }
+                if (Build.VERSION.SDK_INT < 24) {
+                }
+                size = arrayList3.size();
+                int i372 = 0;
+                i7 = 0;
+                while (i7 < size) {
+                }
+                if (yc2Var.r5) {
+                    accessibilityNodeInfo2.addChild(yc2Var, 495);
+                }
+                size2 = arrayList5.size();
+                int i382 = 0;
+                i8 = 0;
+                while (i8 < size2) {
+                }
+                if (yc2Var.u2) {
+                    accessibilityNodeInfo2.addChild(yc2Var, 499);
+                }
+                zc2Var = yc2Var.w2;
+                if (zc2Var != null) {
+                    accessibilityNodeInfo2.addChild(yc2Var, 492);
+                    arrayList8 = yc2Var.w2.g;
+                    if (arrayList8 != null) {
+                        ArrayList arrayList132 = yc2Var.w2.g;
+                        size3 = arrayList132.size();
+                        i10 = 0;
+                        while (i10 < size3) {
+                        }
+                    }
+                }
+                if (yc2Var.n7 != null) {
+                }
+                b2 = yc2Var.R8;
+                if (b2 != 1) {
+                }
+                accessibilityNodeInfo2.addChild(yc2Var, 498);
+                if (yc2Var.Q7 != null) {
+                }
+                a87Var = yc2Var.Q5;
+                if (a87Var != null) {
+                    int i392 = 0;
+                    while (i9 < zp9Var2.g.size()) {
+                    }
+                }
+                if (staticLayoutArr[0] != null) {
+                    accessibilityNodeInfo2.addAction(new AccessibilityNodeInfo.AccessibilityAction(R.id.acc_action_open_forwarded_origin, ve6.M0(2131754928, "AccActionOpenForwardedOrigin")));
+                }
+                if (yc2Var.k1) {
+                }
+                accessibilityNodeInfo2.setSelected(true);
+                return accessibilityNodeInfo2;
             }
         }
-        if (z3) {
-            canvas.restore();
+        z5 = false;
+        a87 a87Var52 = yc2Var.Q5;
+        if (a87Var52 == null) {
         }
+        a87 a87Var62 = yc2Var.Q5;
+        if (a87Var62 == null) {
+        }
+        spannableStringBuilder = yc2Var.P2;
+        if (spannableStringBuilder == null) {
+        }
+        spannableStringBuilder = new SpannableStringBuilder();
+        if (yc2Var.f6) {
+        }
+        accessibilityNodeInfo = obtain2;
+        arrayList5 = arrayList4;
+        j2 = j;
+        if (yc2Var.F9) {
+        }
+        document = yc2Var.N1;
+        if (document != null) {
+            t = vd4.t(document);
+            if (t.indexOf(46) != -1) {
+            }
+        }
+        zp9Var = yc2Var.Q5.y2;
+        if (zp9Var == null) {
+        }
+        if (!TextUtils.isEmpty(yc2Var.Q5.v)) {
+        }
+        if (yc2Var.N1 != null) {
+            spannableStringBuilder.append((CharSequence) "\n");
+            if (yc2Var.Q5.n4()) {
+            }
+            spannableStringBuilder.append((CharSequence) ve6.Y(i6, str4, gl.j0(yc2Var.Q5.H0, false, false), gl.j0(yc2Var.A1, false, false)));
+        }
+        if (!yc2Var.Q5.I3()) {
+        }
+        if (yc2Var.j5 != null) {
+        }
+        if (yc2Var.N1 != null) {
+        }
+        if (!yc2Var.Q5.S4()) {
+        }
+        if (yc2Var.Q5.N3()) {
+        }
+        if (yc2Var.getRepliesCount() > 0) {
+            spannableStringBuilder.append((CharSequence) "\n");
+            spannableStringBuilder.append((CharSequence) ve6.G(yc2Var.getRepliesCount(), "AccDescrNumberOfReplies", new Object[0]));
+        }
+        tL_messageReactions = yc2Var.Q5.k.reactions;
+        if (tL_messageReactions != null) {
+            String str52 = "";
+            if (arrayList6.size() != 1) {
+            }
+        }
+        if ((yc2Var.Q5.k.flags & 1024) == 0) {
+        }
+        spannableStringBuilder.append((CharSequence) "\n");
+        while (r6 < r5) {
+        }
+        yc2Var.P2 = spannableStringBuilder;
+        yc2Var.Q2 = z5;
+        yc2Var.R2 = z8;
+        yc2Var.S2 = j2;
+        if (Build.VERSION.SDK_INT < 24) {
+        }
+        accessibilityNodeInfo2.setEnabled(true);
+        collectionItemInfo = accessibilityNodeInfo2.getCollectionItemInfo();
+        if (collectionItemInfo != null) {
+        }
+        accessibilityNodeInfo2.addAction(new AccessibilityNodeInfo.AccessibilityAction(R.id.acc_action_msg_options, ve6.M0(2131754932, "AccActionMessageOptions")));
+        int iconForCurrentState22 = yc2Var.getIconForCurrentState();
+        accessibilityNodeInfo2.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, iconForCurrentState22 != 0 ? iconForCurrentState22 != 1 ? iconForCurrentState22 != 2 ? iconForCurrentState22 != 3 ? iconForCurrentState22 != 5 ? yc2Var.Q5.D == 16 ? ve6.M0(2131752606, "CallAgain") : null : ve6.M0(2131754929, "AccActionOpenFile") : ve6.M0(2131754937, "AccActionCancelDownload") : ve6.M0(2131754934, "AccActionDownload") : ve6.M0(2131754926, "AccActionPause") : ve6.M0(2131754925, "AccActionPlay")));
+        accessibilityNodeInfo2.addAction(new AccessibilityNodeInfo.AccessibilityAction(32, ve6.M0(2131754933, "AccActionEnterSelectionMode")));
+        if (yc2Var.getMiniIconForCurrentState() == 2) {
+        }
+        if (!yc2Var.V8) {
+        }
+        accessibilityNodeInfo2.addAction(new AccessibilityNodeInfo.AccessibilityAction(R.id.acc_action_summarize, ve6.M0(2131743973, "SummaryTitle")));
+        arrayList7 = yc2Var.Q5.B2;
+        if (arrayList7 != null) {
+        }
+        if (!yc2Var.Q5.O4()) {
+        }
+        yc2Var.F4.f(accessibilityNodeInfo2);
+        if (yc2Var.I4) {
+        }
+        if (Build.VERSION.SDK_INT < 24) {
+        }
+        size = arrayList3.size();
+        int i3722 = 0;
+        i7 = 0;
+        while (i7 < size) {
+        }
+        if (yc2Var.r5) {
+        }
+        size2 = arrayList5.size();
+        int i3822 = 0;
+        i8 = 0;
+        while (i8 < size2) {
+        }
+        if (yc2Var.u2) {
+        }
+        zc2Var = yc2Var.w2;
+        if (zc2Var != null) {
+        }
+        if (yc2Var.n7 != null) {
+        }
+        b2 = yc2Var.R8;
+        if (b2 != 1) {
+        }
+        accessibilityNodeInfo2.addChild(yc2Var, 498);
+        if (yc2Var.Q7 != null) {
+        }
+        a87Var = yc2Var.Q5;
+        if (a87Var != null) {
+        }
+        if (staticLayoutArr[0] != null) {
+        }
+        if (yc2Var.k1) {
+        }
+        accessibilityNodeInfo2.setSelected(true);
+        return accessibilityNodeInfo2;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:134:0x0177, code lost:
+    
+        if ((r9 != null ? r9.reply_to_top_id : 0) != 0) goto L134;
+     */
+    @Override // android.view.accessibility.AccessibilityNodeProvider
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean performAction(int i, int i2, Bundle bundle) {
+        sc2 sc2Var;
+        hc2 hc2Var;
+        TLRPC.Message message;
+        TLRPC.MessageReplyHeader messageReplyHeader;
+        boolean V;
+        CharSequence E;
+        yc2 yc2Var = this.a;
+        if (i == -1) {
+            yc2Var.performAccessibilityAction(i2, bundle);
+            return true;
+        }
+        if (i2 == 64) {
+            yc2Var.l3(i, 32768, null);
+            return true;
+        }
+        if (i2 == 16) {
+            if (i == 5000) {
+                sc2 sc2Var2 = yc2Var.fb;
+                if (sc2Var2 != null) {
+                    sc2Var2.W(yc2Var, yc2Var.wa, 0.0f, 0.0f);
+                    return true;
+                }
+            } else if (i >= 6000) {
+                int[] iArr = {0};
+                vo9 b = b(iArr, i);
+                if (b != null) {
+                    int i3 = iArr[0];
+                    CheckBoxBase checkBoxBase = b.r;
+                    if (checkBoxBase == null || i3 != 0) {
+                        V = b.V(i3 - (checkBoxBase == null ? 0 : 1), yc2Var);
+                    } else if (b.p()) {
+                        b.f0();
+                        V = true;
+                    } else {
+                        V = false;
+                    }
+                    if (V) {
+                        yc2Var.l3(i, 1, null);
+                        int i4 = iArr[0];
+                        if (b.r == null || i4 != 0) {
+                            E = b.E();
+                        } else {
+                            E = ve6.M0(b.H() ? 2131754898 : 2131754825, null);
+                        }
+                        gl.h2(E);
+                        return true;
+                    }
+                }
+            } else if (i >= 3000) {
+                ClickableSpan a = a(i, true);
+                if (a != null) {
+                    yc2Var.fb.M(yc2Var, a, false);
+                    yc2Var.l3(i, 1, null);
+                    return true;
+                }
+            } else {
+                if (i < 2000) {
+                    if (i >= 1000) {
+                        int i5 = i - 1000;
+                        if (i5 < yc2Var.I5.size()) {
+                            hp0 hp0Var = (hp0) yc2Var.I5.get(i5);
+                            sc2 sc2Var3 = yc2Var.fb;
+                            if (sc2Var3 != null && !hp0Var.m) {
+                                tq0 tq0Var = hp0Var.j;
+                                if (tq0Var != null) {
+                                    sc2Var3.B1(yc2Var, tq0Var);
+                                } else {
+                                    TL_keyboard.KeyboardInlineButton keyboardInlineButton = hp0Var.i;
+                                    if (keyboardInlineButton != null) {
+                                        sc2Var3.L0(yc2Var, keyboardInlineButton);
+                                    }
+                                }
+                            }
+                            yc2Var.l3(i, 1, null);
+                            return true;
+                        }
+                    } else if (i >= 500) {
+                        int i6 = i - 500;
+                        if (i6 < yc2Var.Q4.size()) {
+                            xc2 xc2Var = (xc2) yc2Var.Q4.get(i6);
+                            if (yc2Var.fb != null) {
+                                ArrayList arrayList = new ArrayList();
+                                arrayList.add(xc2Var.s);
+                                yc2Var.fb.b1(yc2Var, arrayList, -1, 0, 0);
+                            }
+                            yc2Var.l3(i, 1, null);
+                            return true;
+                        }
+                    } else {
+                        if (i == 495) {
+                            yc2Var.G0();
+                            return true;
+                        }
+                        if (i == 499) {
+                            sc2 sc2Var4 = yc2Var.fb;
+                            if (sc2Var4 != null) {
+                                sc2Var4.t1(yc2Var, yc2Var.y2);
+                                return true;
+                            }
+                        } else if (i == 492) {
+                            sc2 sc2Var5 = yc2Var.fb;
+                            if (sc2Var5 != null) {
+                                sc2Var5.t1(yc2Var, 5);
+                                return true;
+                            }
+                        } else if (i == 491) {
+                            sc2 sc2Var6 = yc2Var.fb;
+                            if (sc2Var6 != null) {
+                                sc2Var6.t1(yc2Var, 5);
+                                return true;
+                            }
+                        } else if (i == 490) {
+                            sc2 sc2Var7 = yc2Var.fb;
+                            if (sc2Var7 != null) {
+                                sc2Var7.t1(yc2Var, 31);
+                                return true;
+                            }
+                        } else if (i == 489) {
+                            sc2 sc2Var8 = yc2Var.fb;
+                            if (sc2Var8 != null) {
+                                sc2Var8.t1(yc2Var, 30);
+                                return true;
+                            }
+                        } else if (i == 498) {
+                            sc2 sc2Var9 = yc2Var.fb;
+                            if (sc2Var9 != null) {
+                                sc2Var9.Z0(yc2Var);
+                                return true;
+                            }
+                        } else if (i == 497) {
+                            if (yc2Var.fb != null) {
+                                if (yc2Var.o6 && !yc2Var.m6) {
+                                    TLRPC.MessageReplyHeader messageReplyHeader2 = yc2Var.Q5.k.reply_to;
+                                }
+                                if (yc2Var.Q5.B2() || yc2Var.M7 || ((message = yc2Var.Q5.k) != null && (messageReplyHeader = message.reply_to) != null && messageReplyHeader.reply_from != null)) {
+                                    yc2Var.fb.H(yc2Var, yc2Var.Q5.N1(), 0.0f, 0.0f, false);
+                                    return true;
+                                }
+                            }
+                        } else if (i == 494) {
+                            sc2 sc2Var10 = yc2Var.fb;
+                            if (sc2Var10 != null) {
+                                TLRPC.Chat chat = yc2Var.Ha;
+                                if (chat != null) {
+                                    sc2Var10.W1(yc2Var, chat, yc2Var.Q5.k.fwd_from.channel_post, yc2Var.h1, yc2Var.i1, false);
+                                    return true;
+                                }
+                                TLRPC.User user = yc2Var.Fa;
+                                if (user != null) {
+                                    sc2Var10.W(yc2Var, user, yc2Var.h1, yc2Var.i1);
+                                    return true;
+                                }
+                                if (yc2Var.Ia != null) {
+                                    sc2Var10.Q0(yc2Var);
+                                    return true;
+                                }
+                            }
+                        } else if (i == 496) {
+                            sc2 sc2Var11 = yc2Var.fb;
+                            if (sc2Var11 != null) {
+                                if (yc2Var.u6) {
+                                    sc2Var11.Z0(yc2Var);
+                                    return true;
+                                }
+                                sc2Var11.F0(yc2Var);
+                                return true;
+                            }
+                        } else if (i == 493 && (hc2Var = yc2Var.J4) != null) {
+                            hc2Var.t();
+                            return true;
+                        }
+                    }
+                    return false;
+                }
+                ClickableSpan a2 = a(i, false);
+                if (a2 != null) {
+                    yc2Var.fb.M(yc2Var, a2, false);
+                    yc2Var.l3(i, 1, null);
+                    return true;
+                }
+            }
+        } else if (i2 == 32) {
+            ClickableSpan a3 = a(i, i >= 3000);
+            if (a3 != null && (sc2Var = yc2Var.fb) != null) {
+                sc2Var.M(yc2Var, a3, true);
+                yc2Var.l3(i, 2, null);
+            }
+        }
+        return true;
     }
 }

@@ -1,17 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class f70 implements cu7 {
-    public static final f70 a = new f70();
-    public static final ub4 b = new ub4("eventsDroppedCount", b00.n(b00.m(c09.class, new vx(1))));
-    public static final ub4 c = new ub4("reason", b00.n(b00.m(c09.class, new vx(3))));
-
-    @Override // x34
-    public final void a(Object obj, Object obj2) {
-        mg6 mg6Var = (mg6) obj;
-        du7 du7Var = (du7) obj2;
-        du7Var.g(b, mg6Var.a);
-        du7Var.a(c, mg6Var.b);
-    }
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class f70 extends y69 {
+    public boolean d;
+    public int e;
 }

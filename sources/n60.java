@@ -1,22 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class n60 implements cu7 {
+public final class n60 implements gv7 {
     public static final n60 a = new n60();
-    public static final ub4 b = ub4.c("rolloutVariant");
-    public static final ub4 c = ub4.c("parameterKey");
-    public static final ub4 d = ub4.c("parameterValue");
-    public static final ub4 e = ub4.c("templateVersion");
+    public static final qc4 b = qc4.c("baseAddress");
+    public static final qc4 c = qc4.c("size");
+    public static final qc4 d = qc4.c("name");
+    public static final qc4 e = qc4.c("uuid");
 
-    @Override // x34
+    @Override // u44
     public final void a(Object obj, Object obj2) {
-        g03 g03Var = (g03) obj;
-        du7 du7Var = (du7) obj2;
-        du7Var.a(b, ((i90) g03Var).a);
-        i90 i90Var = (i90) g03Var;
-        du7Var.a(c, i90Var.b);
-        du7Var.a(d, i90Var.c);
-        du7Var.g(e, i90Var.d);
+        o03 o03Var = (o03) obj;
+        hv7 hv7Var = (hv7) obj2;
+        hv7Var.g(b, ((h90) o03Var).a);
+        h90 h90Var = (h90) o03Var;
+        hv7Var.g(c, h90Var.b);
+        hv7Var.a(d, h90Var.c);
+        String str = h90Var.d;
+        hv7Var.a(e, str != null ? str.getBytes(f13.a) : null);
     }
 }

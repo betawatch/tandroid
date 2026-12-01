@@ -1,186 +1,107 @@
 // default package
 
-import android.content.ClipData;
-import android.content.ClipboardManager;
 import android.content.Context;
-import android.text.TextUtils;
-import android.view.KeyEvent;
-import android.view.View;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
+import android.text.SpannableStringBuilder;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tgnet.tl.TL_payments;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class rg1 implements fa9 {
-    public final /* synthetic */ byte a = 1;
+public final /* synthetic */ class rg1 implements shc {
+    public final /* synthetic */ byte a = 0;
     public final /* synthetic */ long b;
-    public final /* synthetic */ Context c;
-    public final /* synthetic */ KeyEvent.Callback d;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ int d;
     public final /* synthetic */ Object e;
     public final /* synthetic */ Object f;
+    public final /* synthetic */ Object g;
 
-    public /* synthetic */ rg1(vg1 vg1Var, Context context, long j, trb trbVar, q5b q5bVar) {
-        this.d = vg1Var;
+    public /* synthetic */ rg1(int i, long j, yx0 yx0Var, ysb ysbVar, Context context, TL_payments.connectedBotStarRef connectedbotstarref) {
+        this.d = i;
+        this.f = connectedbotstarref;
+        this.g = yx0Var;
         this.c = context;
         this.b = j;
-        this.e = trbVar;
-        this.f = q5bVar;
+        this.e = ysbVar;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:92:0x01cf, code lost:
-    
-        if (r14.user_id < 0) goto L76;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:51:0x0105  */
-    @Override // fa9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void d(int i, View view) {
-        long j;
-        String str;
-        TLRPC.TL_chatInviteExported tL_chatInviteExported;
-        TLObject tLObject = null;
-        switch (this.a) {
+    @Override // shc
+    public final void a(Object obj) {
+        int i;
+        SpannableStringBuilder T2;
+        byte b = this.a;
+        long j = this.b;
+        Object obj2 = this.e;
+        Object obj3 = this.c;
+        Object obj4 = this.g;
+        Object obj5 = this.f;
+        switch (b) {
             case 0:
-                vg1 vg1Var = (vg1) this.d;
-                Context context = this.c;
+                TL_payments.connectedBotStarRef connectedbotstarref = (TL_payments.connectedBotStarRef) obj5;
+                yx0 yx0Var = (yx0) obj4;
+                Context context = (Context) obj3;
+                ysb ysbVar = (ysb) obj2;
+                TL_payments.connectedBotStarRef connectedbotstarref2 = (TL_payments.connectedBotStarRef) obj;
+                int i2 = this.d;
                 long j2 = this.b;
-                trb trbVar = (trb) this.e;
-                q5b q5bVar = (q5b) this.f;
-                if (view instanceof rz4) {
-                    rz4 rz4Var = (rz4) view;
-                    TL_stories.Boost boost = rz4Var.getBoost();
-                    boolean z = boost.giveaway;
-                    if (!z || boost.stars <= 0) {
-                        boolean z2 = boost.gift;
-                        if (z2 || z) {
-                            j = -1;
-                            break;
-                        } else {
-                            j = -1;
-                        }
-                        if (!boost.unclaimed) {
-                            if (z && boost.user_id == j) {
-                                d21 d21Var = new d21(q5bVar.getParentActivity(), q5bVar.getResourceProvider());
-                                d21Var.g(R.raw.chats_infotip, 36, 36, new String[0]);
-                                d21Var.b.setText(xd6.M0(2131753288, null));
-                                d21Var.b.setSingleLine(false);
-                                d21Var.b.setMaxLines(2);
-                                w21.g(q5bVar, d21Var, 2750).j();
-                            } else if (!z2 && !z) {
-                                q5bVar.presentFragment(ProfileActivity.P2(rz4Var.getDialogId()));
-                            }
-                        }
-                        TLRPC.TL_payments_checkedGiftCode tL_payments_checkedGiftCode = new TLRPC.TL_payments_checkedGiftCode();
-                        tL_payments_checkedGiftCode.giveaway_msg_id = boost.giveaway_msg_id;
-                        tL_payments_checkedGiftCode.to_id = boost.user_id;
-                        tL_payments_checkedGiftCode.from_id = ef7.s1(wec.t0).y1(-vg1Var.J.id);
-                        int i2 = boost.date;
-                        tL_payments_checkedGiftCode.date = i2;
-                        tL_payments_checkedGiftCode.via_giveaway = boost.giveaway;
-                        int i3 = boost.expires - i2;
-                        tL_payments_checkedGiftCode.days = i3 / 86400;
-                        tL_payments_checkedGiftCode.months = (i3 / 30) / 86400;
-                        if (boost.unclaimed) {
-                            tL_payments_checkedGiftCode.to_id = j;
-                            tL_payments_checkedGiftCode.flags = -1;
-                        } else {
-                            tL_payments_checkedGiftCode.boost = boost;
-                        }
-                        new lx4(q5bVar, tL_payments_checkedGiftCode, boost.used_gift_slug).show();
-                    } else {
-                        h3b.h1(context, vg1Var.b, j2, boost, trbVar);
+                if (connectedbotstarref2 != null) {
+                    yx0Var.dismiss();
+                    bh1.J0(context, i2, connectedbotstarref2, j2, ysbVar);
+                    break;
+                } else {
+                    TLRPC.User X1 = fg7.s1(i2).X1(Long.valueOf(connectedbotstarref.bot_id));
+                    if (X1 != null) {
+                        fg7.s1(i2).f3(X1, 0, true, new pg1(yx0Var, context, i2, j2, ysbVar, (byte) 1));
+                        break;
                     }
                 }
-                if (view instanceof pob) {
-                    dn0.E0(q5bVar, trbVar, j2, null);
-                }
-                if (view instanceof uz4) {
-                    dn0.E0(q5bVar, trbVar, j2, ((uz4) view).getPrepaidGiveaway());
-                }
-                if (((ug1) vg1Var.y.get(i)).a == 9) {
-                    vg1Var.c(Boolean.valueOf(vg1Var.E == 1));
+                break;
+            case 1:
+                zg7 zg7Var = (zg7) obj5;
+                Context context2 = (Context) obj3;
+                ysb ysbVar2 = (ysb) obj2;
+                p31 p31Var = (p31) obj4;
+                String str = (String) obj;
+                if (str != null) {
+                    cx7.g(j);
+                    zg7Var.run();
+                    px7.t(context2, this.d, ysbVar2, p31Var, str, null);
                     break;
                 }
                 break;
             default:
-                ov5 ov5Var = (ov5) this.d;
-                long j3 = this.b;
-                e eVar = (e) this.e;
-                ik6 ik6Var = (ik6) this.f;
-                Context context2 = this.c;
-                xa9 adapter = ov5Var.n1.getAdapter();
-                kv5 kv5Var = ov5Var.Q1;
-                if (adapter == kv5Var) {
-                    int size = kv5Var.c.size();
-                    int size2 = ov5Var.Q1.e.e.size();
-                    int size3 = ov5Var.Q1.e.d.size();
-                    int i4 = i - 1;
-                    if (i4 >= 0 && i4 < size) {
-                        tLObject = (TLObject) ov5Var.Q1.c.get(i4);
-                    } else if (i4 >= size && i4 < size3 + size) {
-                        tLObject = (TLObject) ov5Var.Q1.e.d.get(i4 - size);
-                    } else if (i4 > size + size3 && i4 <= size2 + size + size3) {
-                        tLObject = (TLObject) ov5Var.Q1.e.e.get(((i4 - size) - size3) - 1);
-                    }
-                    if (ov5Var.g2 != null) {
-                        hl.u1(ov5Var.v1.L);
-                    }
-                } else if (i == ov5Var.R1) {
-                    TLRPC.Chat M0 = ef7.s1(ov5Var.a).M0(Long.valueOf(j3));
-                    TLRPC.ChatFull N0 = ef7.s1(ov5Var.a).N0(j3);
-                    if (M0 != null) {
-                        String K = gd2.K(M0, false);
-                        if (!TextUtils.isEmpty(K)) {
-                            str = uv6.p(ef7.s1(ov5Var.a).N2, "/", K, new StringBuilder("https://"));
-                            if (str == null) {
-                                ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", str));
-                                ov5Var.dismiss();
-                                e31.j(eVar).j();
-                            }
-                        }
-                    }
-                    if (N0 == null || (tL_chatInviteExported = N0.exported_invite) == null) {
-                        if (!ov5Var.s2) {
-                            ov5Var.s2 = true;
-                            TLRPC.TL_messages_exportChatInvite tL_messages_exportChatInvite = new TLRPC.TL_messages_exportChatInvite();
-                            tL_messages_exportChatInvite.legacy_revoke_permanent = true;
-                            tL_messages_exportChatInvite.peer = ef7.s1(ov5Var.a).j1(-ov5Var.p2);
-                            ConnectionsManager.getInstance(ov5Var.a).sendRequest(tL_messages_exportChatInvite, new o35(ov5Var, (byte) 5));
-                        }
-                        str = null;
-                    } else {
-                        str = tL_chatInviteExported.link;
-                    }
-                    if (str == null) {
-                    }
-                } else if (i >= ov5Var.S1 && i < ov5Var.T1) {
-                    tLObject = ((iv5) ov5Var.p1).E(i);
+                TLRPC.TL_messages_invitedUsers tL_messages_invitedUsers = (TLRPC.TL_messages_invitedUsers) obj4;
+                int[] iArr = (int[]) obj3;
+                ArrayList arrayList = (ArrayList) obj2;
+                TLRPC.TL_messages_invitedUsers tL_messages_invitedUsers2 = (TLRPC.TL_messages_invitedUsers) obj;
+                w4c w4cVar = ((h4c) obj5).b;
+                if (tL_messages_invitedUsers2 != null) {
+                    tL_messages_invitedUsers.missing_invitees.addAll(tL_messages_invitedUsers2.missing_invitees);
                 }
-                if (tLObject != null) {
-                    long j4 = tLObject instanceof TLRPC.User ? ((TLRPC.User) tLObject).id : tLObject instanceof TLRPC.Chat ? -((TLRPC.Chat) tLObject).id : 0L;
-                    if (ik6Var == null || ik6Var.h(j4) < 0) {
-                        if (j4 != 0) {
-                            if (ov5Var.Z1.h(j4) >= 0) {
-                                bf5 bf5Var = (bf5) ov5Var.Z1.f(j4);
-                                ov5Var.Z1.l(j4);
-                                ov5Var.O1.b(bf5Var);
-                            } else {
-                                bf5 bf5Var2 = new bf5(context2, tLObject);
-                                bf5Var2.setOnClickListener(ov5Var.l2);
-                                ov5Var.Z1.k(j4, bf5Var2);
-                                ov5Var.O1.a(bf5Var2, true);
-                            }
+                int i3 = iArr[0] + 1;
+                iArr[0] = i3;
+                if (i3 == this.d) {
+                    if (!tL_messages_invitedUsers.missing_invitees.isEmpty()) {
+                        TLRPC.Chat M0 = w4cVar.getMessagesController().M0(Long.valueOf(j));
+                        i = ((e) w4cVar).currentAccount;
+                        ij.f(i, M0, tL_messages_invitedUsers);
+                        break;
+                    } else {
+                        p31 b0 = p31.b0(w4cVar);
+                        TLRPC.Chat M02 = w4cVar.getMessagesController().M0(Long.valueOf(j));
+                        b0.getClass();
+                        if (arrayList.size() == 0) {
+                            T2 = null;
+                        } else if (arrayList.size() != 1) {
+                            T2 = ae2.V(M02) ? gl.T2(ve6.G(arrayList.size(), "AddedMembersToChannel", new Object[0])) : gl.T2(ve6.G(arrayList.size(), "AddedSubscribersToChannel", new Object[0]));
+                        } else if (ae2.V(M02)) {
+                            T2 = gl.T2(ve6.a0("HasBeenAddedToChannel", null, 2131749110, "**" + ogc.k((TLRPC.User) arrayList.get(0), true) + "**"));
+                        } else {
+                            T2 = gl.T2(ve6.a0("HasBeenAddedToGroup", null, 2131749109, "**" + ogc.k((TLRPC.User) arrayList.get(0), true) + "**"));
                         }
-                        ov5Var.O0(true);
-                        hl.W3(ov5Var.n1);
+                        b0.V(arrayList, T2, null, null).j();
                         break;
                     }
                 }
@@ -188,11 +109,21 @@ public final /* synthetic */ class rg1 implements fa9 {
         }
     }
 
-    public /* synthetic */ rg1(ov5 ov5Var, long j, e eVar, ik6 ik6Var, Context context) {
-        this.d = ov5Var;
+    public /* synthetic */ rg1(long j, zg7 zg7Var, Context context, int i, ysb ysbVar, p31 p31Var) {
         this.b = j;
-        this.e = eVar;
-        this.f = ik6Var;
+        this.f = zg7Var;
         this.c = context;
+        this.d = i;
+        this.e = ysbVar;
+        this.g = p31Var;
+    }
+
+    public /* synthetic */ rg1(h4c h4cVar, TLRPC.TL_messages_invitedUsers tL_messages_invitedUsers, int[] iArr, int i, ArrayList arrayList, long j) {
+        this.f = h4cVar;
+        this.g = tL_messages_invitedUsers;
+        this.c = iArr;
+        this.d = i;
+        this.e = arrayList;
+        this.b = j;
     }
 }

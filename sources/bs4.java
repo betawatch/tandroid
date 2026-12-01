@@ -1,31 +1,48 @@
 // default package
 
 import android.util.Log;
+import java.util.ArrayList;
+import java.util.concurrent.CopyOnWriteArrayList;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class bs4 {
-    public static final as4 a = as4.a;
+public final class bs4 {
+    public boolean a = false;
+    public final CopyOnWriteArrayList b = new CopyOnWriteArrayList();
+    public rt4 c;
+    public final /* synthetic */ js4 d;
 
-    public static as4 a(jq4 jq4Var) {
-        while (jq4Var != null) {
-            if (jq4Var.t()) {
-                jq4Var.p();
+    public bs4(js4 js4Var) {
+        this.d = js4Var;
+    }
+
+    public final void a() {
+        boolean K = js4.K(3);
+        js4 js4Var = this.d;
+        if (K) {
+            Log.d("FragmentManager", "handleOnBackCancelled. PREDICTIVE_BACK = true fragment manager " + js4Var);
+        }
+        if (js4.K(3)) {
+            Log.d("FragmentManager", "cancelBackStackTransition for transition " + js4Var.h);
+        }
+        ud0 ud0Var = js4Var.h;
+        if (ud0Var != null) {
+            ud0Var.r = false;
+            ud0Var.d();
+            ud0 ud0Var2 = js4Var.h;
+            ql4 ql4Var = new ql4(js4Var, (byte) 8);
+            ArrayList arrayList = ud0Var2.p;
+            if (arrayList == null) {
+                arrayList = new ArrayList();
+                ud0Var2.p = arrayList;
             }
-            jq4Var = jq4Var.N;
+            arrayList.add(ql4Var);
+            js4Var.h.e(false, true);
+            js4Var.i = true;
+            js4Var.A(true);
+            js4Var.E();
+            js4Var.i = false;
+            js4Var.h = null;
         }
-        return a;
-    }
-
-    public static void b(rr4 rr4Var) {
-        if (mr4.K(3)) {
-            Log.d("FragmentManager", "StrictMode violation in ".concat(rr4Var.a.getClass().getName()), rr4Var);
-        }
-    }
-
-    public static final void c(jq4 jq4Var, String str) {
-        str.getClass();
-        b(new rr4(jq4Var, "Attempting to reuse fragment " + jq4Var + " with previous ID " + str));
-        a(jq4Var).getClass();
     }
 }

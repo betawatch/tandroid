@@ -1,123 +1,21 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class t49 implements ValueAnimator.AnimatorUpdateListener {
-    public final w49 a;
-    public final fc2 b;
-    public final ImageReceiver c;
-    public final long d;
-    public al0 e;
-    public al0 f;
-    public Paint g;
-    public final StaticLayout h;
-    public float i;
-    public float j;
-    public ValueAnimator k;
-    public float l;
-    public boolean m;
-    public ValueAnimator n;
-    public float o;
-    public boolean p;
-
-    public t49(w49 w49Var, long j) {
-        ImageReceiver imageReceiver;
-        String str;
-        String str2;
-        rb0 rb0Var = new rb0((trb) null);
-        int i = wec.t0;
-        this.l = 1.0f;
-        this.m = true;
-        this.o = 0.0f;
-        this.p = false;
-        ImageReceiver imageReceiver2 = new ImageReceiver(w49Var.a);
-        this.c = imageReceiver2;
-        this.a = w49Var;
-        fc2 fc2Var = w49Var.E;
-        this.b = fc2Var;
-        this.d = j;
-        rb0Var.p = 1.0f;
-        if (ig3.D(j)) {
-            TLRPC.User X1 = ef7.s1(i).X1(Long.valueOf(j));
-            rb0Var.q(X1);
-            if (jfc.D(X1)) {
-                str2 = xd6.M0(2131745621, null);
-                rb0Var.f(1);
-                rb0Var.p = 0.75f;
-                imageReceiver = imageReceiver2;
-                imageReceiver.Z(null, null, null, null, rb0Var, 0L, null, X1, 0);
-                imageReceiver.q0(hl.M(21.0f));
-                imageReceiver.i0(0.0f, 0.0f, hl.M(42.0f), hl.M(42.0f));
-                Paint c2 = fc2Var.c2("paintChatActionText");
-                if (str2 != null || c2 == null) {
-                }
-                int M = hl.q.x - hl.M(48.0f);
-                TextPaint textPaint = new TextPaint(c2);
-                this.h = new StaticLayout(TextUtils.ellipsize(str2, textPaint, M, TextUtils.TruncateAt.END), textPaint, (int) Math.ceil(textPaint.measureText(r5, 0, r5.length())), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-                return;
-            }
-            imageReceiver = imageReceiver2;
-            str = X1 != null ? wv2.m(0, X1.first_name, X1.last_name) : "";
-            imageReceiver.U(X1, rb0Var, null);
-        } else {
-            imageReceiver = imageReceiver2;
-            TLRPC.Chat M0 = ef7.s1(i).M0(Long.valueOf(-j));
-            str = M0 != null ? M0.title : "";
-            rb0Var.p(M0);
-            imageReceiver.U(M0, rb0Var, null);
-        }
-        str2 = str;
-        imageReceiver.q0(hl.M(21.0f));
-        imageReceiver.i0(0.0f, 0.0f, hl.M(42.0f), hl.M(42.0f));
-        Paint c22 = fc2Var.c2("paintChatActionText");
-        if (str2 != null) {
-        }
-    }
-
-    public static float b(float f, float f2, float f3, float f4) {
-        float f5 = f2 / 2.0f;
-        float f6 = f - f5;
-        float f7 = f + f5;
-        float f8 = f4 - f3;
-        if (f2 <= f8) {
-            return f6 < f3 ? f3 + f5 : f7 > f4 ? f4 - f5 : f;
-        }
-        float f9 = (f3 + f4) / 2.0f;
-        float f10 = f2 - f8;
-        float max = Math.max(0.0f, f3 - f6);
-        float max2 = Math.max(0.0f, f7 - f4);
-        float f11 = max + max2;
-        return f11 < 0.1f ? f9 : b00.B(f10, 2.0f, (max - max2) / f11, f9);
-    }
-
-    public final void a(float f, float f2, float f3, float f4, Canvas canvas) {
-        canvas.save();
-        canvas.translate(f - f3, f2 - f3);
-        canvas.scale(f3 / hl.M(21.0f), f3 / hl.M(21.0f));
-        float f5 = ((this.l * 0.25f) + 0.75f) * f4;
-        ImageReceiver imageReceiver = this.c;
-        imageReceiver.setAlpha(f5);
-        imageReceiver.h(canvas, null);
-        canvas.restore();
-    }
-
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        if (valueAnimator == this.n) {
-            this.o = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-        } else if (valueAnimator == this.k) {
-            this.l = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-        }
-        this.a.invalidateSelf();
-    }
+public final class t49 {
+    public final long[] a = new long[TLObject.FLAG_12];
+    public final boolean[] b = new boolean[TLObject.FLAG_12];
+    public final float[] c = new float[TLObject.FLAG_12];
+    public final float[] d = new float[TLObject.FLAG_12];
+    public final float[] e = new float[TLObject.FLAG_12];
+    public final float[] f = new float[TLObject.FLAG_12];
+    public final float[] g = new float[TLObject.FLAG_12];
+    public final float[] h = new float[TLObject.FLAG_12];
+    public final float[] i = new float[TLObject.FLAG_12];
+    public final float[] j = new float[TLObject.FLAG_12];
+    public final int[] k = new int[TLObject.FLAG_12];
+    public final int[] l = new int[TLObject.FLAG_12];
+    public int m;
 }

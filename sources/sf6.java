@@ -1,70 +1,45 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class sf6 extends FrameLayout implements qrb {
-    public final trb a;
-    public final FrameLayout b;
-    public int c;
-    public boolean d;
+public final class sf6 extends View {
+    public final Drawable a;
+    public final ImageReceiver b;
 
-    public sf6(Context context, trb trbVar) {
+    public sf6(ag6 ag6Var, Context context) {
         super(context);
-        this.a = trbVar;
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.b = frameLayout;
-        frameLayout.setBackground(prb.e(xrb.v0(xrb.Fi, trbVar), 8.0f));
-        addView(frameLayout, rwe.d(-1, 48.0f, 51, 16.0f, 10.0f, 16.0f, 0.0f));
-        xpa xpaVar = new xpa(context);
-        xpaVar.setPadding(hl.M(34.0f), 0, hl.M(34.0f), 0);
-        xpaVar.setGravity(17);
-        xpaVar.setDrawablePadding(hl.M(8.0f));
-        vsb.W(xpaVar, xrb.Ji, trbVar);
-        xpaVar.setTextSize(14);
-        xpaVar.l(xd6.M0(2131751393, null), false);
-        xpaVar.setLeftDrawable(R.drawable.filled_directions);
-        xpaVar.setTypeface(hl.o());
-        frameLayout.addView(xpaVar, rwe.c(-1.0f, -1));
-        frameLayout.setOutlineProvider(xlc.b);
-        frameLayout.setClipToOutline(true);
-        c3f.b(frameLayout, 0.02f, 1.2f);
+        this.a = getContext().getResources().getDrawable(R.drawable.map_pin_photo).mutate();
+        bc0 bc0Var = new bc0((ysb) null);
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.b = imageReceiver;
+        bc0Var.q(ag6Var.getUserConfig().f());
+        imageReceiver.U(ag6Var.getUserConfig().f(), bc0Var, null);
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        int M = gl.M(62.0f);
+        int M2 = gl.M(85.0f);
+        Drawable drawable = this.a;
+        drawable.setBounds(0, 0, M, M2);
+        drawable.draw(canvas);
+        int M3 = gl.M(62.0f);
+        ImageReceiver imageReceiver = this.b;
+        imageReceiver.q0(M3);
+        imageReceiver.i0(gl.M(6.0f), gl.M(6.0f), gl.M(50.0f), gl.M(50.0f));
+        imageReceiver.h(canvas, null);
+    }
+
+    @Override // android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hl.M(73.0f), TLObject.FLAG_30));
-    }
-
-    public void setOnButtonClick(View.OnClickListener onClickListener) {
-        this.b.setOnClickListener(onClickListener);
-    }
-
-    @Override // qrb
-    public final void updateColors() {
-        try {
-            int v0 = xrb.v0(xrb.Fi, this.a);
-            FrameLayout frameLayout = this.b;
-            if (frameLayout != null && (v0 != this.c || this.d != xrb.I.o())) {
-                this.d = xrb.I.o();
-                this.c = v0;
-                xrb.F1(frameLayout.getBackground(), v0, false);
-                xrb.F1(frameLayout.getBackground(), prb.b(v0), true);
-                frameLayout.invalidate();
-            }
-            invalidate();
-        } catch (Exception e) {
-            ed4.g(e, true);
-        }
-    }
-
-    @Override // qrb
-    public final void addColorKeys(HashSet hashSet) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(gl.M(62.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(85.0f), TLObject.FLAG_30));
     }
 }

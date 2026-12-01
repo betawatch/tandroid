@@ -1,101 +1,173 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Color;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.animation.AlphaAnimation;
-import android.widget.ArrayAdapter;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import androidx.mediarouter.app.MediaRouteVolumeSlider;
-import androidx.mediarouter.app.OverlayListView;
+import android.os.Looper;
+import android.util.SparseIntArray;
+import com.google.android.gms.cast.MediaInfo;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+import j$.util.DesugarCollections;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.HashSet;
-import org.telegram.messenger.beta.R;
+import java.util.Iterator;
+import java.util.Set;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class gx6 extends ArrayAdapter {
-    public final float a;
-    public final /* synthetic */ hx6 b;
+public final class gx6 {
+    public long b;
+    public final oe9 c;
+    public final klf f;
+    public BasePendingResult k;
+    public BasePendingResult l;
+    public final Set m = DesugarCollections.synchronizedSet(new HashSet());
+    public final ph6 a = new ph6("MediaQueue", null);
+    public ArrayList d = new ArrayList();
+    public final SparseIntArray e = new SparseIntArray();
+    public final ArrayList g = new ArrayList();
+    public final ArrayDeque h = new ArrayDeque(20);
+    public final ud9 i = new ud9(Looper.getMainLooper(), (byte) 3);
+    public final fy3 j = new fy3(this, 4);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gx6(hx6 hx6Var, Context context, ArrayList arrayList) {
-        super(context, 0, arrayList);
-        this.b = hx6Var;
-        this.a = hye.c(context);
+    public gx6(oe9 oe9Var) {
+        this.c = oe9Var;
+        oe9Var.p(new jlf(this, (byte) 1));
+        this.f = new klf(this);
+        this.b = d();
+        c();
     }
 
-    @Override // android.widget.ArrayAdapter, android.widget.Adapter
-    public final View getView(int i, View view, ViewGroup viewGroup) {
-        hx6 hx6Var = this.b;
-        if (view == null) {
-            view = LayoutInflater.from(viewGroup.getContext()).inflate(R.layout.mr_controller_volume_item, viewGroup, false);
+    public static /* bridge */ /* synthetic */ void a(gx6 gx6Var) {
+        SparseIntArray sparseIntArray = gx6Var.e;
+        sparseIntArray.clear();
+        for (int i = 0; i < gx6Var.d.size(); i++) {
+            sparseIntArray.put(((Integer) gx6Var.d.get(i)).intValue(), i);
+        }
+    }
+
+    public final void b() {
+        h();
+        this.d.clear();
+        this.e.clear();
+        this.f.evictAll();
+        this.g.clear();
+        this.i.removeCallbacks(this.j);
+        this.h.clear();
+        BasePendingResult basePendingResult = this.l;
+        if (basePendingResult != null) {
+            basePendingResult.c();
+            this.l = null;
+        }
+        BasePendingResult basePendingResult2 = this.k;
+        if (basePendingResult2 != null) {
+            basePendingResult2.c();
+            this.k = null;
+        }
+        f();
+        e();
+    }
+
+    public final void c() {
+        BasePendingResult basePendingResult;
+        BasePendingResult basePendingResult2;
+        w1f.e("Must be called from the main thread.");
+        if (this.b == 0 || (basePendingResult = this.l) != null) {
+            return;
+        }
+        if (basePendingResult != null) {
+            basePendingResult.c();
+            this.l = null;
+        }
+        BasePendingResult basePendingResult3 = this.k;
+        if (basePendingResult3 != null) {
+            basePendingResult3.c();
+            this.k = null;
+        }
+        oe9 oe9Var = this.c;
+        oe9Var.getClass();
+        w1f.e("Must be called from the main thread.");
+        if (oe9Var.w()) {
+            igd igdVar = new igd(oe9Var);
+            oe9.x(igdVar);
+            basePendingResult2 = igdVar;
         } else {
-            hx6.o(hx6Var.f0, (LinearLayout) view.findViewById(R.id.volume_item_container));
-            View findViewById = view.findViewById(R.id.mr_volume_item_icon);
-            ViewGroup.LayoutParams layoutParams = findViewById.getLayoutParams();
-            int i2 = hx6Var.e0;
-            layoutParams.width = i2;
-            layoutParams.height = i2;
-            findViewById.setLayoutParams(layoutParams);
+            basePendingResult2 = oe9.t();
         }
-        oy6 oy6Var = (oy6) getItem(i);
-        if (oy6Var != null) {
-            boolean z = oy6Var.g;
-            TextView textView = (TextView) view.findViewById(R.id.mr_name);
-            textView.setEnabled(z);
-            textView.setText(oy6Var.d);
-            MediaRouteVolumeSlider mediaRouteVolumeSlider = (MediaRouteVolumeSlider) view.findViewById(R.id.mr_volume_slider);
-            Context context = viewGroup.getContext();
-            OverlayListView overlayListView = hx6Var.V;
-            int b = hye.b(context);
-            int alpha = Color.alpha(b);
-            int i3 = lq7.d4;
-            if (alpha != 255) {
-                b = fn2.k(b, ((Integer) overlayListView.getTag()).intValue());
-            }
-            mediaRouteVolumeSlider.a(b, b);
-            mediaRouteVolumeSlider.setTag(oy6Var);
-            hx6Var.i0.put(oy6Var, mediaRouteVolumeSlider);
-            mediaRouteVolumeSlider.b(!z);
-            mediaRouteVolumeSlider.setEnabled(z);
-            if (z) {
-                if (hx6Var.P) {
-                    if (((!oy6Var.e() || qy6.g()) ? oy6Var.o : 0) == 1) {
-                        mediaRouteVolumeSlider.setMax(oy6Var.q);
-                        mediaRouteVolumeSlider.setProgress(oy6Var.p);
-                        mediaRouteVolumeSlider.setOnSeekBarChangeListener(hx6Var.c0);
-                    }
-                }
-                mediaRouteVolumeSlider.setMax(100);
-                mediaRouteVolumeSlider.setProgress(100);
-                mediaRouteVolumeSlider.setEnabled(false);
-            }
-            ImageView imageView = (ImageView) view.findViewById(R.id.mr_volume_item_icon);
-            if (!z) {
-                i3 = (int) (this.a * 255.0f);
-            }
-            imageView.setAlpha(i3);
-            ((LinearLayout) view.findViewById(R.id.volume_item_container)).setVisibility(hx6Var.a0.contains(oy6Var) ? 4 : 0);
-            HashSet hashSet = hx6Var.Y;
-            if (hashSet != null && hashSet.contains(oy6Var)) {
-                AlphaAnimation alphaAnimation = new AlphaAnimation(0.0f, 0.0f);
-                alphaAnimation.setDuration(0L);
-                alphaAnimation.setFillEnabled(true);
-                alphaAnimation.setFillAfter(true);
-                view.clearAnimation();
-                view.startAnimation(alphaAnimation);
-            }
-        }
-        return view;
+        this.l = basePendingResult2;
+        basePendingResult2.i(new sff(this, (byte) 0));
     }
 
-    @Override // android.widget.BaseAdapter, android.widget.ListAdapter
-    public final boolean isEnabled(int i) {
-        return false;
+    public final long d() {
+        n37 e = this.c.e();
+        if (e == null) {
+            return 0L;
+        }
+        MediaInfo mediaInfo = e.a;
+        int i = mediaInfo == null ? -1 : mediaInfo.b;
+        int i2 = e.e;
+        int i3 = e.f;
+        int i4 = e.x;
+        if (i2 == 1) {
+            if (i3 != 1) {
+                if (i3 != 2) {
+                    if (i3 != 3) {
+                        return 0L;
+                    }
+                } else if (i != 2) {
+                    return 0L;
+                }
+            }
+            if (i4 == 0) {
+                return 0L;
+            }
+        }
+        return e.b;
+    }
+
+    public final void e() {
+        synchronized (this.m) {
+            Iterator it = this.m.iterator();
+            if (it.hasNext()) {
+                if (it.next() != null) {
+                    throw new ClassCastException();
+                }
+                throw null;
+            }
+        }
+    }
+
+    public final void f() {
+        synchronized (this.m) {
+            Iterator it = this.m.iterator();
+            if (it.hasNext()) {
+                if (it.next() != null) {
+                    throw new ClassCastException();
+                }
+                throw null;
+            }
+        }
+    }
+
+    public final void g() {
+        synchronized (this.m) {
+            Iterator it = this.m.iterator();
+            if (it.hasNext()) {
+                if (it.next() != null) {
+                    throw new ClassCastException();
+                }
+                throw null;
+            }
+        }
+    }
+
+    public final void h() {
+        synchronized (this.m) {
+            Iterator it = this.m.iterator();
+            if (it.hasNext()) {
+                if (it.next() != null) {
+                    throw new ClassCastException();
+                }
+                throw null;
+            }
+        }
     }
 }

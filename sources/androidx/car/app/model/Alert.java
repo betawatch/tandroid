@@ -4,12 +4,12 @@ import j$.util.Objects;
 import java.util.ArrayList;
 import java.util.List;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
 public final class Alert {
     private static final int MAX_ACTION_COUNT = 2;
     private final List<Action> mActions;
-    private final oc mCallbackDelegate;
+    private final nc mCallbackDelegate;
     private final long mDuration;
     private final CarIcon mIcon;
     private final int mId;
@@ -37,7 +37,7 @@ public final class Alert {
         return this.mActions;
     }
 
-    public oc getCallbackDelegate() {
+    public nc getCallbackDelegate() {
         return this.mCallbackDelegate;
     }
 
@@ -69,7 +69,7 @@ public final class Alert {
         return "[id: " + this.mId + ", title: " + this.mTitle + ", icon: " + this.mIcon + "]";
     }
 
-    public Alert(mc mcVar) {
+    public Alert(lc lcVar) {
         throw null;
     }
 }

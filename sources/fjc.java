@@ -1,49 +1,44 @@
 // default package
 
-import android.net.Uri;
-import java.util.Map;
-import org.telegram.messenger.secretmedia.ExtendedDefaultDataSource;
+import android.graphics.Point;
+import android.view.View;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class fjc implements t73 {
-    public final ExtendedDefaultDataSource a;
-    public final long b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final class fjc implements View.OnLayoutChangeListener {
+    public Boolean a;
+    public boolean b;
+    public final /* synthetic */ gs9 c;
 
-    public fjc(ExtendedDefaultDataSource extendedDefaultDataSource, long j) {
-        this.a = extendedDefaultDataSource;
-        this.b = j;
+    public fjc(gs9 gs9Var, View view) {
+        this.c = gs9Var;
+        tua tuaVar = new tua((Object) view, (um4) tua.p, 0.0f);
+        gs9Var.c = tuaVar;
+        tuaVar.m.a(1.0f);
+        ((tua) gs9Var.c).m.b(350.0f);
     }
 
-    @Override // t73
-    public final void addTransferListener(t6c t6cVar) {
-        this.a.addTransferListener(t6cVar);
-    }
-
-    @Override // t73
-    public final void close() {
-        this.a.close();
-    }
-
-    @Override // t73
-    public final Map getResponseHeaders() {
-        return this.a.getResponseHeaders();
-    }
-
-    @Override // t73
-    public final Uri getUri() {
-        return this.a.getUri();
-    }
-
-    @Override // t73
-    public final long open(z73 z73Var) {
-        y73 a = z73Var.a();
-        a.e = z73Var.e + this.b;
-        return this.a.open(a.a());
-    }
-
-    @Override // l73
-    public final int read(byte[] bArr, int i, int i2) {
-        return this.a.read(bArr, i, i2);
+    @Override // android.view.View.OnLayoutChangeListener
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        Point point = gl.q;
+        boolean z = point.x > point.y;
+        Boolean bool = this.a;
+        if (bool == null || bool.booleanValue() != z) {
+            this.a = Boolean.valueOf(z);
+            this.b = true;
+        }
+        if (i6 == 0 || i6 == i2 || this.b) {
+            this.b = false;
+            return;
+        }
+        gs9 gs9Var = this.c;
+        ((tua) gs9Var.c).d();
+        if (view.getVisibility() != 0) {
+            view.setTranslationY(0.0f);
+            return;
+        }
+        ((tua) gs9Var.c).m.i = 0.0d;
+        view.setTranslationY((i6 - i2) + 0.0f);
+        ((tua) gs9Var.c).h();
     }
 }

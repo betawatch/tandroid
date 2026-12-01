@@ -1,46 +1,27 @@
 // default package
 
-import java.math.RoundingMode;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class fk6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dl3 b;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public abstract /* synthetic */ class fk6 {
-    public static final /* synthetic */ int[] a;
+    public /* synthetic */ fk6(dl3 dl3Var, byte b) {
+        this.a = b;
+        this.b = dl3Var;
+    }
 
-    static {
-        int[] iArr = new int[RoundingMode.values().length];
-        a = iArr;
-        try {
-            iArr[RoundingMode.UNNECESSARY.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
-        }
-        try {
-            a[RoundingMode.DOWN.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
-        try {
-            a[RoundingMode.FLOOR.ordinal()] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
-        try {
-            a[RoundingMode.UP.ordinal()] = 4;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            a[RoundingMode.CEILING.ordinal()] = 5;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            a[RoundingMode.HALF_DOWN.ordinal()] = 6;
-        } catch (NoSuchFieldError unused6) {
-        }
-        try {
-            a[RoundingMode.HALF_UP.ordinal()] = 7;
-        } catch (NoSuchFieldError unused7) {
-        }
-        try {
-            a[RoundingMode.HALF_EVEN.ordinal()] = 8;
-        } catch (NoSuchFieldError unused8) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        dl3 dl3Var = this.b;
+        switch (b) {
+            case 0:
+                gl.d3(new fk6(dl3Var, (byte) 1));
+                break;
+            default:
+                dl3Var.a("CANCELLED");
+                break;
         }
     }
 }

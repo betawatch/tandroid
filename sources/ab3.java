@@ -1,24 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class ab3 extends qg0 {
-    public final za3 d;
+public abstract class ab3 extends i11 {
+    public boolean shouldBeSkipped;
+    public int skippedOutputBufferCount;
+    public long timeUs;
 
-    public ab3(za3 za3Var, long j, long j2) {
-        super(j, j2);
-        this.d = za3Var;
+    @Override // i11
+    public void clear() {
+        super.clear();
+        this.timeUs = 0L;
+        this.skippedOutputBufferCount = 0;
+        this.shouldBeSkipped = false;
     }
 
-    @Override // no6
-    public final long a() {
-        b();
-        return this.d.e(this.c);
-    }
-
-    @Override // no6
-    public final long g() {
-        b();
-        return this.d.d(this.c);
-    }
+    public abstract void release();
 }

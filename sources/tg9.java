@@ -1,37 +1,18 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class tg9 extends a8 {
-    public final int W;
-    public long a0;
-    public rg9 b0;
+public final class tg9 {
+    public final boolean a;
+    public final CharSequence b;
 
-    public tg9(int i, trb trbVar, Context context) {
-        super(0, trbVar, context, false, false);
-        this.W = i;
-        setPadding(hl.M(18.0f), 0, hl.M(18.0f), 0);
-        int i2 = xrb.E8;
-        int i3 = xrb.F8;
-        c(i2, i3);
-        g(xrb.v0(i3, trbVar), PorterDuff.Mode.SRC_IN);
-        this.c.setTranslationX(hl.M(2.0f));
-        a(2);
-        setBackground(null);
-        this.c.addOnAttachStateChangeListener(new xc(this, (byte) 16));
+    /* JADX WARN: Multi-variable type inference failed */
+    public tg9(int i, CharSequence charSequence) {
+        this.b = charSequence;
+        this.a = i;
     }
 
-    @Override // a8, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
-            size = hl.M(250.0f);
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), i2);
+    public static tg9 a(CharSequence charSequence) {
+        return new tg9(0, charSequence);
     }
 }

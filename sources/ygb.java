@@ -1,25 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class ygb implements lz5 {
-    public static final ygb a = new ygb();
-    public static final bq8 b = new bq8("kotlin.String", aq8.f);
+import android.animation.ValueAnimator;
 
-    @Override // lz5
-    public final void b(c30 c30Var, Object obj) {
-        String str = (String) obj;
-        str.getClass();
-        c30Var.k(str);
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ygb implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bhb b;
+
+    public /* synthetic */ ygb(bhb bhbVar, byte b) {
+        this.a = b;
+        this.b = bhbVar;
     }
 
-    @Override // lz5
-    public final Object c(npf npfVar) {
-        return npfVar.m();
-    }
-
-    @Override // lz5
-    public final hca d() {
-        return b;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        bhb bhbVar = this.b;
+        switch (b) {
+            case 0:
+                nhb nhbVar = bhbVar.y0;
+                nhbVar.Y = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                nhbVar.V();
+                break;
+            default:
+                nhb nhbVar2 = bhbVar.y0;
+                nhbVar2.X = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                nhbVar2.V();
+                break;
+        }
     }
 }

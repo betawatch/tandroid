@@ -1,38 +1,31 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.ui.Components.ThemeEditorView;
-import org.telegram.ui.Components.s;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class ysb extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ThemeEditorView b;
+public interface ysb {
+    boolean b();
 
-    public /* synthetic */ ysb(ThemeEditorView themeEditorView, byte b) {
-        this.a = b;
-        this.b = themeEditorView;
-    }
+    void c(float f, float f2, int i, int i2);
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        ThemeEditorView themeEditorView = this.b;
-        switch (b) {
-            case 0:
-                s sVar = themeEditorView.c;
-                if (sVar != null) {
-                    sVar.setBackground(null);
-                    themeEditorView.j.removeView(themeEditorView.c);
-                    break;
-                }
-                break;
-            default:
-                xrb.v1(themeEditorView.o, true, false, false);
-                themeEditorView.a();
-                break;
-        }
-    }
+    ColorFilter d();
+
+    Paint e(String str);
+
+    boolean f();
+
+    int g(int i);
+
+    Drawable getDrawable(String str);
+
+    boolean h();
+
+    int i(int i);
+
+    void j(int i, int i2);
+
+    int k(int i);
 }

@@ -5,7 +5,7 @@ import android.text.TextWatcher;
 import org.telegram.messenger.Utilities;
 import org.telegram.ui.Components.ThemeEditorView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
 public final class a0 implements TextWatcher {
     public final /* synthetic */ int a;
@@ -28,10 +28,10 @@ public final class a0 implements TextWatcher {
         b0 b0Var = this.b;
         EditTextBoldCursor[] editTextBoldCursorArr = b0Var.n;
         ThemeEditorView.EditorAlert editorAlert = b0Var.J;
-        if (editorAlert.E1) {
+        if (editorAlert.A1) {
             return;
         }
-        editorAlert.E1 = true;
+        editorAlert.A1 = true;
         int intValue = Utilities.z(editable.toString()).intValue();
         int i4 = this.a;
         if (intValue < 0) {
@@ -48,32 +48,32 @@ public final class a0 implements TextWatcher {
         int b = b0Var.b();
         if (i4 == 2) {
             i = b & (-256);
-            i2 = intValue & lq7.d4;
+            i2 = intValue & nr7.d4;
         } else if (i4 == 1) {
             i = b & (-65281);
-            i2 = (intValue & lq7.d4) << 8;
+            i2 = (intValue & nr7.d4) << 8;
         } else {
             if (i4 != 0) {
                 if (i4 == 3) {
                     i = b & 16777215;
-                    i2 = (intValue & lq7.d4) << 24;
+                    i2 = (intValue & nr7.d4) << 24;
                 }
                 b0Var.c(b);
                 for (i3 = 0; i3 < ThemeEditorView.this.e.size(); i3++) {
-                    ((xsb) ThemeEditorView.this.e.get(i3)).e(b0Var.b(), false, true);
+                    ((cub) ThemeEditorView.this.e.get(i3)).e(b0Var.b(), false, true);
                 }
                 ThemeEditorView.this.c();
-                editorAlert.E1 = false;
+                editorAlert.A1 = false;
             }
             i = b & (-16711681);
-            i2 = (intValue & lq7.d4) << 16;
+            i2 = (intValue & nr7.d4) << 16;
         }
         b = i | i2;
         b0Var.c(b);
         while (i3 < ThemeEditorView.this.e.size()) {
         }
         ThemeEditorView.this.c();
-        editorAlert.E1 = false;
+        editorAlert.A1 = false;
     }
 
     @Override // android.text.TextWatcher

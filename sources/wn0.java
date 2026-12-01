@@ -1,39 +1,30 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import java.util.Comparator;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wn0 implements ngc {
-    public final /* synthetic */ ao0 a;
-    public final /* synthetic */ TL_stories.TL_prepaidStarsGiveaway b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ TL_stories.PrepaidGiveaway e;
+public final /* synthetic */ class wn0 implements Comparator {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Comparator b;
 
-    public /* synthetic */ wn0(ao0 ao0Var, TL_stories.TL_prepaidStarsGiveaway tL_prepaidStarsGiveaway, long j, long j2, TL_stories.PrepaidGiveaway prepaidGiveaway) {
-        this.a = ao0Var;
-        this.b = tL_prepaidStarsGiveaway;
-        this.c = j;
-        this.d = j2;
-        this.e = prepaidGiveaway;
+    public /* synthetic */ wn0(Comparator comparator, byte b) {
+        this.a = b;
+        this.b = comparator;
     }
 
-    @Override // ngc
-    public final void a(Object obj) {
-        ao0 ao0Var = this.a;
-        ao0Var.dismiss();
-        if (this.b == null) {
-            hl.e3(new z20(ao0Var, this.e, (byte) 13), 220L);
-            return;
-        }
-        e S = LaunchActivity.S();
-        if (S != null) {
-            cv1 fa = cv1.fa(this.c);
-            fa.whenFullyVisible(new xn0(fa, this.d, (byte) 0));
-            S.presentFragment(fa);
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        byte b = this.a;
+        Comparator comparator = this.b;
+        switch (b) {
+            case 0:
+                return comparator.compare(((TLRPC.TL_help_country) obj).default_name, ((TLRPC.TL_help_country) obj2).default_name);
+            case 1:
+                return comparator.compare(((TLRPC.TL_help_country) obj).default_name, ((TLRPC.TL_help_country) obj2).default_name);
+            default:
+                return comparator.compare(((kz2) obj).a, ((kz2) obj2).a);
         }
     }
 }

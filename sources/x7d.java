@@ -1,32 +1,44 @@
 // default package
 
-import android.content.Context;
+import android.view.DisplayCutout;
+import android.view.WindowInsets;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class x7d {
-    public static final x7d b;
-    public vj0 a;
-
-    static {
-        x7d x7dVar = new x7d();
-        x7dVar.a = null;
-        b = x7dVar;
+public class x7d extends w7d {
+    public x7d(e8d e8dVar, WindowInsets windowInsets) {
+        super(e8dVar, windowInsets);
     }
 
-    public static vj0 a(Context context) {
-        vj0 vj0Var;
-        x7d x7dVar = b;
-        synchronized (x7dVar) {
-            vj0Var = x7dVar.a;
-            if (vj0Var == null) {
-                if (context.getApplicationContext() != null) {
-                    context = context.getApplicationContext();
-                }
-                vj0Var = new vj0(context, 0);
-                x7dVar.a = vj0Var;
-            }
+    @Override // b8d
+    public e8d a() {
+        return e8d.h(null, this.c.consumeDisplayCutout());
+    }
+
+    @Override // b8d
+    public jq3 e() {
+        DisplayCutout displayCutout = this.c.getDisplayCutout();
+        if (displayCutout == null) {
+            return null;
         }
-        return vj0Var;
+        return new jq3(displayCutout);
+    }
+
+    @Override // v7d, b8d
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof x7d)) {
+            return false;
+        }
+        x7d x7dVar = (x7d) obj;
+        return Objects.equals(this.c, x7dVar.c) && Objects.equals(this.g, x7dVar.g) && v7d.B(this.h, x7dVar.h);
+    }
+
+    @Override // b8d
+    public int hashCode() {
+        return this.c.hashCode();
     }
 }

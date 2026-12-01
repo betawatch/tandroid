@@ -1,138 +1,33 @@
 // default package
 
-import android.R;
-import android.content.Context;
-import android.view.ActionMode;
-import android.view.Menu;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class f72 extends kl8 {
-    public final /* synthetic */ s20 G;
+public final /* synthetic */ class f72 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ b82 b;
+    public final /* synthetic */ int c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public f72(s20 s20Var, Context context, int i, b72 b72Var, trb trbVar) {
-        super(context, i, b72Var, trbVar);
-        this.G = s20Var;
-        ((h72) s20Var.e).s.getChildCount();
+    public /* synthetic */ f72(b82 b82Var, int i, byte b) {
+        this.a = b;
+        this.b = b82Var;
+        this.c = i;
     }
 
-    @Override // kl8
-    public final boolean f() {
-        h72 h72Var = (h72) this.G.e;
-        nsb nsbVar = h72Var.s;
-        View G = nsbVar.G(this);
-        ub9 U = G == null ? null : nsbVar.U(G);
-        if (U != null) {
-            int b = U.b();
-            int i = h72Var.N;
-            if (i == h72Var.K && b == (h72Var.u0 + i) - 1) {
-                return false;
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        b82 b82Var = this.b;
+        switch (b) {
+            case 0:
+                b82Var.v0(i, null);
+                break;
+            case 1:
+                b82Var.r0(i);
+                break;
+            default:
+                b82Var.v0(i, null);
+                break;
         }
-        return true;
-    }
-
-    @Override // kl8
-    public final boolean g(kl8 kl8Var) {
-        int b;
-        h72 h72Var = (h72) this.G.e;
-        nsb nsbVar = h72Var.s;
-        View G = nsbVar.G(kl8Var);
-        ub9 U = G == null ? null : nsbVar.U(G);
-        if (U == null || (b = U.b()) == -1) {
-            return false;
-        }
-        return h72Var.M[b - h72Var.u0];
-    }
-
-    @Override // kl8
-    public final void h(py pyVar, ActionMode actionMode) {
-        h72 h72Var = (h72) this.G.e;
-        if (h72Var.n && pyVar.isFocused() && pyVar.hasSelection()) {
-            Menu menu = actionMode.getMenu();
-            if (menu.findItem(R.id.copy) != null) {
-                cv1.D6(menu, ((cv1) h72Var.b.Z1).h, false, true, true, true);
-            }
-        }
-    }
-
-    @Override // kl8
-    public final void i(kl8 kl8Var, boolean z) {
-        int b;
-        h72 h72Var = (h72) this.G.e;
-        if (z && h72Var.d0 && !h72Var.c0) {
-            Arrays.fill(h72Var.M, false);
-            for (int i = h72Var.u0; i < h72Var.u0 + h72Var.N; i++) {
-                ub9 L = h72Var.s.L(i);
-                if (L != null) {
-                    View view = L.a;
-                    if (view instanceof kl8) {
-                        ((kl8) view).r.a(false, true);
-                    }
-                }
-            }
-        }
-        super.i(kl8Var, z);
-        nsb nsbVar = h72Var.s;
-        View G = nsbVar.G(kl8Var);
-        ub9 U = G == null ? null : nsbVar.U(G);
-        if (U != null && (b = U.b()) != -1) {
-            h72Var.M[b - h72Var.u0] = z;
-        }
-        h72Var.S();
-    }
-
-    @Override // kl8
-    public final void j(boolean z) {
-        ((h72) this.G.e).b0(this, z);
-    }
-
-    @Override // kl8
-    public final void k(kl8 kl8Var) {
-        ((h72) this.G.e).c0(kl8Var);
-    }
-
-    @Override // kl8
-    public final void l(py pyVar) {
-        ((h72) this.G.e).b.d1(pyVar, true);
-    }
-
-    @Override // kl8
-    public final boolean m(ArrayList arrayList) {
-        h72 h72Var = (h72) this.G.e;
-        if (!arrayList.isEmpty()) {
-            h72Var.s.getClass();
-            int S = RecyclerView.S(this) - h72Var.u0;
-            if (S >= 0) {
-                py pyVar = this.d;
-                pyVar.getText().replace(pyVar.getSelectionStart(), pyVar.getSelectionEnd(), (CharSequence) arrayList.remove(0));
-                int i = S + 1;
-                while (!arrayList.isEmpty() && i < h72Var.K) {
-                    for (int length = h72Var.L.length - 1; length > i; length--) {
-                        CharSequence[] charSequenceArr = h72Var.L;
-                        charSequenceArr[length] = charSequenceArr[length - 1];
-                    }
-                    h72Var.L[i] = (CharSequence) arrayList.remove(0);
-                    h72Var.N++;
-                    i++;
-                }
-                h72Var.n0();
-                h72Var.l0 = (h72Var.u0 + i) - 1;
-                h72Var.s.setItemAnimator(h72Var.w);
-                h72Var.r.f();
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override // kl8
-    public final boolean p() {
-        return ((h72) this.G.e).d0;
     }
 }

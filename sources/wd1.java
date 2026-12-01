@@ -1,173 +1,246 @@
 // default package
 
-import android.text.Layout;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.text.style.ForegroundColorSpan;
-import android.text.style.StyleSpan;
-import android.text.style.UnderlineSpan;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.net.ConnectivityManager;
+import android.net.LinkProperties;
+import android.net.Network;
+import android.net.NetworkRequest;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.os.RemoteException;
+import android.text.TextUtils;
+import android.util.Log;
+import j$.util.DesugarCollections;
+import java.lang.reflect.InvocationTargetException;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import org.telegram.messenger.chromecast.ChromecastOptionsProvider;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
 public final class wd1 {
-    public final ArrayList a;
-    public final ArrayList b;
-    public final StringBuilder c;
-    public int d;
-    public int e;
-    public int f;
-    public byte g;
-    public byte h;
+    public static final ph6 l = new ph6("CastContext", null);
+    public static final Object m = new Object();
+    public static volatile wd1 n;
+    public final Context a;
+    public final xhd b;
+    public final yea c;
+    public final hgd d;
+    public final zd1 e;
+    public final oc4 f;
+    public final ahd g;
+    public final cld h;
+    public final List i;
+    public final iod j;
+    public final phd k;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public wd1(int i, int i2) {
-        ArrayList arrayList = new ArrayList();
-        this.a = arrayList;
-        ArrayList arrayList2 = new ArrayList();
-        this.b = arrayList2;
-        StringBuilder sb = new StringBuilder();
-        this.c = sb;
-        this.g = i;
-        arrayList.clear();
-        arrayList2.clear();
-        sb.setLength(0);
-        this.d = 15;
-        this.e = 0;
-        this.f = 0;
-        this.h = i2;
-    }
-
-    public final void a(char c) {
-        StringBuilder sb = this.c;
-        if (sb.length() < 32) {
-            sb.append(c);
+    public wd1(Context context, zd1 zd1Var, List list, and andVar, oc4 oc4Var) {
+        bjd bjdVar;
+        ykd ykdVar;
+        LinkProperties linkProperties;
+        this.a = context;
+        this.e = zd1Var;
+        this.f = oc4Var;
+        this.i = list;
+        this.h = new cld(context);
+        this.j = andVar.e;
+        if (TextUtils.isEmpty(zd1Var.a)) {
+            this.k = null;
+        } else {
+            this.k = new phd(context, zd1Var, andVar);
         }
-    }
-
-    public final void b() {
-        StringBuilder sb = this.c;
-        int length = sb.length();
-        if (length > 0) {
-            sb.delete(length - 1, length);
-            ArrayList arrayList = this.a;
-            for (int size = arrayList.size() - 1; size >= 0; size--) {
-                vd1 vd1Var = (vd1) arrayList.get(size);
-                int i = vd1Var.c;
-                if (i != length) {
-                    return;
+        HashMap hashMap = new HashMap();
+        phd phdVar = this.k;
+        if (phdVar != null) {
+            hashMap.put(phdVar.b, phdVar.c);
+        }
+        byte b = 1;
+        if (list != null) {
+            Iterator it = list.iterator();
+            while (it.hasNext()) {
+                phd phdVar2 = (phd) it.next();
+                w1f.i(phdVar2, "Additional SessionProvider must not be null.");
+                String str = phdVar2.b;
+                w1f.g(str, "Category for SessionProvider must not be null or empty string.");
+                w1f.a("SessionProvider for category " + str + " already added", !hashMap.containsKey(str));
+                hashMap.put(str, phdVar2.c);
+            }
+        }
+        zd1Var.G = new w6f(1);
+        try {
+            xhd a = ehd.a(context, zd1Var, andVar, hashMap);
+            this.b = a;
+            try {
+                nhd nhdVar = (nhd) a;
+                byte b2 = 6;
+                Parcel T = nhdVar.T(nhdVar.R(), 6);
+                IBinder readStrongBinder = T.readStrongBinder();
+                if (readStrongBinder == null) {
+                    bjdVar = null;
+                } else {
+                    IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.cast.framework.IDiscoveryManager");
+                    bjdVar = queryLocalInterface instanceof bjd ? (bjd) queryLocalInterface : new bjd(readStrongBinder, "com.google.android.gms.cast.framework.IDiscoveryManager", (byte) 3);
                 }
-                vd1Var.c = i - 1;
+                T.recycle();
+                this.d = new hgd(bjdVar);
+                try {
+                    nhd nhdVar2 = (nhd) a;
+                    Parcel T2 = nhdVar2.T(nhdVar2.R(), 5);
+                    IBinder readStrongBinder2 = T2.readStrongBinder();
+                    if (readStrongBinder2 == null) {
+                        ykdVar = null;
+                    } else {
+                        IInterface queryLocalInterface2 = readStrongBinder2.queryLocalInterface("com.google.android.gms.cast.framework.ISessionManager");
+                        ykdVar = queryLocalInterface2 instanceof ykd ? (ykd) queryLocalInterface2 : new ykd(readStrongBinder2, "com.google.android.gms.cast.framework.ISessionManager", (byte) 3);
+                    }
+                    T2.recycle();
+                    yea yeaVar = new yea(ykdVar, context);
+                    this.c = yeaVar;
+                    w1f.g("PrecacheManager", "The log tag cannot be null or empty.");
+                    iod iodVar = this.j;
+                    if (iodVar != null) {
+                        iodVar.f = yeaVar;
+                        iodVar.c.post(new und(iodVar, b));
+                    }
+                    ExecutorService newFixedThreadPool = Executors.newFixedThreadPool(3);
+                    xyd xydVar = new xyd(context, newFixedThreadPool instanceof umf ? (umf) newFixedThreadPool : newFixedThreadPool instanceof ScheduledExecutorService ? new hnf((ScheduledExecutorService) newFixedThreadPool) : new umf(newFixedThreadPool));
+                    w1f.g("BaseNetUtils", "The log tag cannot be null or empty.");
+                    ConnectivityManager connectivityManager = xydVar.c;
+                    xyd.j.b("Start monitoring connectivity changes", new Object[0]);
+                    if (!xydVar.f && connectivityManager != null && qr.b(xydVar.g, "android.permission.ACCESS_NETWORK_STATE") == 0) {
+                        Network activeNetwork = connectivityManager.getActiveNetwork();
+                        if (activeNetwork != null && (linkProperties = connectivityManager.getLinkProperties(activeNetwork)) != null) {
+                            xydVar.a(activeNetwork, linkProperties);
+                        }
+                        connectivityManager.registerNetworkCallback(new NetworkRequest.Builder().addTransportType(1).build(), xydVar.b);
+                        xydVar.f = true;
+                    }
+                    ahd ahdVar = new ahd();
+                    this.g = ahdVar;
+                    try {
+                        nhd nhdVar3 = (nhd) a;
+                        Parcel R = nhdVar3.R();
+                        sqd.d(R, ahdVar);
+                        nhdVar3.V(R, 3);
+                        ahdVar.b.add(this.h.a);
+                        if (!DesugarCollections.unmodifiableList(zd1Var.x).isEmpty()) {
+                            ph6 ph6Var = l;
+                            Log.i(ph6Var.a, ph6Var.d("Setting Route Discovery for appIds: ".concat(String.valueOf(DesugarCollections.unmodifiableList(this.e.x))), new Object[0]));
+                            cld cldVar = this.h;
+                            List unmodifiableList = DesugarCollections.unmodifiableList(this.e.x);
+                            cldVar.getClass();
+                            cld.f.b(of4.o(unmodifiableList.size(), "SetRouteDiscovery for ", " IDs"), new Object[0]);
+                            LinkedHashSet<String> linkedHashSet = new LinkedHashSet();
+                            Iterator it2 = unmodifiableList.iterator();
+                            while (it2.hasNext()) {
+                                linkedHashSet.add(zbf.a((String) it2.next()));
+                            }
+                            cld.f.b("resetting routes. appIdToRouteInfo has these appId route keys: ".concat(String.valueOf(cldVar.c.keySet())), new Object[0]);
+                            HashMap hashMap2 = new HashMap();
+                            synchronized (cldVar.c) {
+                                for (String str2 : linkedHashSet) {
+                                    tkd tkdVar = (tkd) cldVar.c.get(zbf.a(str2));
+                                    if (tkdVar != null) {
+                                        hashMap2.put(str2, tkdVar);
+                                    }
+                                }
+                                cldVar.c.clear();
+                                cldVar.c.putAll(hashMap2);
+                            }
+                            cld.f.b("Routes reset. appIdToRouteInfo has these appId route keys: ".concat(String.valueOf(cldVar.c.keySet())), new Object[0]);
+                            synchronized (cldVar.d) {
+                                cldVar.d.clear();
+                                cldVar.d.addAll(linkedHashSet);
+                            }
+                            cldVar.m();
+                        }
+                        oc4Var.m(new String[]{"com.google.android.gms.cast.FLAG_CLIENT_SESSION_ANALYTICS_ENABLED", "com.google.android.gms.cast.FLAG_CLIENT_SESSION_ANALYTICS_MODE", "com.google.android.gms.cast.FLAG_FIRELOG_UPLOAD_MODE", "com.google.android.gms.cast.FLAG_ANALYTICS_LOGGING_BUCKET_SIZE", "com.google.android.gms.cast.FLAG_CLIENT_FEATURE_USAGE_ANALYTICS_ENABLED"}).addOnSuccessListener(new u3e(this));
+                        zob b3 = apb.b();
+                        b3.a = new yed(oc4Var, new String[]{"com.google.android.gms.cast.MAP_CAST_STATUS_CODES_TO_CAST_REASON_CODES"}, b2);
+                        b3.c = new ha4[]{vod.d};
+                        b3.b = false;
+                        b3.d = (char) 8427;
+                        oc4Var.e(0, b3.a()).addOnSuccessListener(new kfd(this));
+                    } catch (RemoteException e) {
+                        et3.f("Failed to call addAppVisibilityListener", e);
+                        throw null;
+                    }
+                } catch (RemoteException e2) {
+                    et3.f("Failed to call getSessionManagerImpl", e2);
+                    throw null;
+                }
+            } catch (RemoteException e3) {
+                et3.f("Failed to call getDiscoveryManagerImpl", e3);
+                throw null;
             }
+        } catch (RemoteException e4) {
+            et3.f("Failed to call newCastContextImpl", e4);
+            throw null;
         }
     }
 
-    public final x43 c(int i) {
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i2 >= arrayList.size()) {
-                break;
+    public static wd1 c(Context context) {
+        w1f.e("Must be called from the main thread.");
+        if (n == null) {
+            synchronized (m) {
+                if (n == null) {
+                    Context applicationContext = context.getApplicationContext();
+                    ChromecastOptionsProvider d = d(applicationContext);
+                    zd1 castOptions = d.getCastOptions(applicationContext);
+                    oc4 oc4Var = new oc4(applicationContext, oc4.u, vn.g, w25.c);
+                    try {
+                        n = new wd1(applicationContext, castOptions, d.getAdditionalSessionProviders(applicationContext), new and(applicationContext, pz6.d(applicationContext), castOptions, oc4Var), oc4Var);
+                    } catch (lk7 e) {
+                        throw new RuntimeException(e);
+                    }
+                }
             }
-            spannableStringBuilder.append((CharSequence) arrayList.get(i2));
-            spannableStringBuilder.append('\n');
-            i2++;
         }
-        spannableStringBuilder.append((CharSequence) d());
-        if (spannableStringBuilder.length() == 0) {
+        return n;
+    }
+
+    public static ChromecastOptionsProvider d(Context context) {
+        try {
+            b43 a = a9d.a(context);
+            Bundle bundle = a.a.getPackageManager().getApplicationInfo(context.getPackageName(), 128).metaData;
+            if (bundle == null) {
+                l.c(new Object[0]);
+            }
+            String string = bundle.getString("com.google.android.gms.cast.framework.OPTIONS_PROVIDER_CLASS_NAME");
+            if (string != null) {
+                return (ChromecastOptionsProvider) Class.forName(string).asSubclass(ChromecastOptionsProvider.class).getDeclaredConstructor(null).newInstance(null);
+            }
+            throw new IllegalStateException("The fully qualified name of the implementation of OptionsProvider must be provided as a metadata in the AndroidManifest.xml with key com.google.android.gms.cast.framework.OPTIONS_PROVIDER_CLASS_NAME.");
+        } catch (PackageManager.NameNotFoundException | ClassNotFoundException | IllegalAccessException | InstantiationException | NoSuchMethodException | NullPointerException | InvocationTargetException e) {
+            et3.f("Failed to initialize CastContext.", e);
             return null;
         }
-        int i3 = this.e + this.f;
-        int length = (32 - i3) - spannableStringBuilder.length();
-        int i4 = i3 - length;
-        int i5 = i;
-        if (i5 == Integer.MIN_VALUE) {
-            i5 = (this.g != 2 || (Math.abs(i4) >= 3 && length >= 0)) ? (this.g != 2 || i4 <= 0) ? 0 : 2 : 1;
-        }
-        float B = i5 != 1 ? i5 != 2 ? b00.B(i3, 32.0f, 0.8f, 0.1f) : b00.B(32 - length, 32.0f, 0.8f, 0.1f) : 0.5f;
-        int i6 = this.d;
-        if (i6 > 7) {
-            i6 -= 17;
-        } else if (this.g == 1) {
-            i6 -= this.h - 1;
-        }
-        return new x43(spannableStringBuilder, Layout.Alignment.ALIGN_NORMAL, null, null, i6, 1, TLObject.FLAG_31, B, i5, TLObject.FLAG_31, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, false, -16777216, TLObject.FLAG_31, 0.0f, 0);
     }
 
-    public final SpannableString d() {
-        int i;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(this.c);
-        int length = spannableStringBuilder.length();
-        int i2 = -1;
-        int i3 = -1;
-        int i4 = -1;
-        int i5 = -1;
-        int i6 = 0;
-        int i7 = 0;
-        boolean z = false;
-        while (true) {
-            ArrayList arrayList = this.a;
-            if (i6 >= arrayList.size()) {
-                break;
-            }
-            vd1 vd1Var = (vd1) arrayList.get(i6);
-            boolean z2 = vd1Var.b;
-            int i8 = vd1Var.a;
-            if (i8 != 8) {
-                if (i8 == 7) {
-                    z = true;
-                } else {
-                    i5 = xd1.B[i8];
-                    z = false;
-                }
-            }
-            int i9 = vd1Var.c;
-            i6++;
-            if (i9 != (i6 < arrayList.size() ? ((vd1) arrayList.get(i6)).c : length)) {
-                if (i2 == -1) {
-                    i = 33;
-                    if (z2) {
-                        i2 = i9;
-                    }
-                } else if (z2) {
-                    i = 33;
-                } else {
-                    i = 33;
-                    spannableStringBuilder.setSpan(new UnderlineSpan(), i2, i9, 33);
-                    i2 = -1;
-                }
-                if (i3 != -1) {
-                    if (!z) {
-                        spannableStringBuilder.setSpan(new StyleSpan(2), i3, i9, i);
-                        i3 = -1;
-                    }
-                } else if (z) {
-                    i3 = i9;
-                }
-                if (i5 != i4) {
-                    if (i4 != -1) {
-                        spannableStringBuilder.setSpan(new ForegroundColorSpan(i4), i7, i9, 33);
-                    }
-                    i4 = i5;
-                    i7 = i9;
-                }
-            }
+    public final hz6 a() {
+        w1f.e("Must be called from the main thread.");
+        try {
+            nhd nhdVar = (nhd) this.b;
+            Parcel T = nhdVar.T(nhdVar.R(), 1);
+            Bundle bundle = (Bundle) sqd.a(T, Bundle.CREATOR);
+            T.recycle();
+            return hz6.b(bundle);
+        } catch (RemoteException e) {
+            l.a(e, "Unable to call %s on %s.", "getMergedSelectorAsBundle", xhd.class.getSimpleName());
+            return null;
         }
-        if (i2 != -1 && i2 != length) {
-            spannableStringBuilder.setSpan(new UnderlineSpan(), i2, length, 33);
-        }
-        if (i3 != -1 && i3 != length) {
-            spannableStringBuilder.setSpan(new StyleSpan(2), i3, length, 33);
-        }
-        if (i7 != length && i4 != -1) {
-            spannableStringBuilder.setSpan(new ForegroundColorSpan(i4), i7, length, 33);
-        }
-        return new SpannableString(spannableStringBuilder);
     }
 
-    public final boolean e() {
-        return this.a.isEmpty() && this.b.isEmpty() && this.c.length() == 0;
+    public final yea b() {
+        w1f.e("Must be called from the main thread.");
+        return this.c;
     }
 }

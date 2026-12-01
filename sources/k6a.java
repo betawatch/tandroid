@@ -1,24 +1,31 @@
 // default package
 
-import android.content.Context;
+import android.os.Build;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class k6a extends t6a {
-    public final /* synthetic */ l6a L;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class k6a implements h15, g15 {
+    public final /* synthetic */ l6a a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public k6a(l6a l6aVar, Context context, trb trbVar) {
-        super(context, trbVar);
-        this.L = l6aVar;
+    public /* synthetic */ k6a(l6a l6aVar) {
+        this.a = l6aVar;
     }
 
-    @Override // android.widget.ScrollView, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        int M = hl.M(78.0f) + getMeasuredHeight();
-        l6a l6aVar = this.L;
-        l6aVar.k2 = M;
-        l6aVar.j2.G();
+    @Override // h15
+    public final int g() {
+        return ctb.v0(ctb.d6, this.a.H0);
+    }
+
+    @Override // g15
+    public final void o(int i) {
+        l6a l6aVar = this.a;
+        bs3 bs3Var = l6aVar.c2;
+        if (Build.VERSION.SDK_INT < 31 || bs3Var == null) {
+            return;
+        }
+        if (azd.a(i, 4)) {
+            bs3Var.h(l6aVar.V0.e());
+        }
+        bs3Var.e(l6aVar.e2, l6aVar.b.getWidth(), l6aVar.b.getHeight());
     }
 }

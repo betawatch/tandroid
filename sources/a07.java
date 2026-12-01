@@ -1,17 +1,23 @@
 // default package
 
-import android.os.Handler;
-import android.os.Looper;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class a07 extends Handler {
-    public ij6 a;
-    public final /* synthetic */ d07 b;
+public interface a07 {
+    void a(int i, eea eeaVar);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a07(d07 d07Var, Looper looper) {
-        super(looper);
-        this.b = d07Var;
-    }
+    void b(int i);
+
+    void c(int i, int i2, int i3);
+
+    void d(int i, x56 x56Var);
+
+    void e();
+
+    void f(int i, nk8 nk8Var);
+
+    void g(int i, dfa dfaVar);
+
+    void h(int i, yk8 yk8Var, nk8 nk8Var, boolean z, boolean z2);
+
+    void i(int i, afa afaVar, boolean z, boolean z2, int i2);
 }

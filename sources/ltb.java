@@ -1,15 +1,42 @@
 // default package
 
-import android.view.MotionEvent;
+import android.content.Intent;
+import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class ltb extends zqa {
-    @Override // zqa, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (getParent() != null) {
-            getParent().requestDisallowInterceptTouchEvent(true);
+public final /* synthetic */ class ltb implements eb9, ed {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ThemeActivity b;
+
+    public /* synthetic */ ltb(ThemeActivity themeActivity, byte b) {
+        this.a = b;
+        this.b = themeActivity;
+    }
+
+    @Override // ed
+    public final void r(hd hdVar, int i) {
+        byte b = this.a;
+        ThemeActivity themeActivity = this.b;
+        switch (b) {
+            case 1:
+                ij.T(themeActivity, 0, null, null);
+                break;
+            default:
+                if (themeActivity.getParentActivity() != null) {
+                    try {
+                        themeActivity.getParentActivity().startActivity(new Intent("android.settings.LOCATION_SOURCE_SETTINGS"));
+                        break;
+                    } catch (Exception unused) {
+                        return;
+                    }
+                }
+                break;
         }
-        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override // eb9
+    public final int run() {
+        return this.b.z0();
     }
 }

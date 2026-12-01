@@ -1,156 +1,85 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.graphics.Rect;
-import android.util.Property;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ScrollView;
-import java.util.ArrayList;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.RadialGradient;
+import android.graphics.Shader;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public class xr4 extends ScrollView {
-    public final int a;
-    public final ik6 b;
-    public final ArrayList c;
-    public final wr4 d;
-    public int e;
-    public ur4 f;
-    public boolean h;
-    public int n;
+public final class xr4 {
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public RadialGradient g;
+    public final int i;
+    public int j;
+    public int k;
+    public int l;
+    public float a = -1.0f;
+    public float b = -1.0f;
+    public final Matrix h = new Matrix();
+    public final int m = ctb.Oh;
+    public final int n = ctb.Ph;
+    public final int o = ctb.Qh;
+    public final int p = ctb.Rh;
+    public final int q = ctb.Zh;
+    public final int r = ctb.ai;
+    public final int s = ctb.bi;
 
-    public xr4(Context context, int i) {
-        super(context);
-        this.b = new ik6();
-        this.c = new ArrayList();
-        this.a = i;
-        wr4 wr4Var = new wr4(this, context);
-        this.d = wr4Var;
-        setVerticalScrollBarEnabled(false);
-        addView(wr4Var, rwe.c(-2.0f, -1));
+    public xr4(int i) {
+        this.i = i;
+        a();
     }
 
-    public void a(bf5 bf5Var) {
-        wr4 wr4Var = this.d;
-        ArrayList arrayList = wr4Var.c;
-        xr4 xr4Var = wr4Var.r;
-        xr4Var.c.add(bf5Var);
-        if (!bf5Var.d) {
-            xr4Var.b.k(bf5Var.getUid(), bf5Var);
+    public final void a() {
+        int i = this.i;
+        if (i == 0) {
+            int w0 = ctb.w0(null, this.m, false);
+            this.j = w0;
+            int w02 = ctb.w0(null, this.n, false);
+            this.k = w02;
+            this.g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{w0, w02}, (float[]) null, Shader.TileMode.CLAMP);
+            return;
         }
-        AnimatorSet animatorSet = wr4Var.a;
-        if (animatorSet != null && animatorSet.isRunning()) {
-            wr4Var.a.setupEndValues();
-            wr4Var.a.cancel();
+        if (i == 1) {
+            int w03 = ctb.w0(null, this.o, false);
+            this.j = w03;
+            int w04 = ctb.w0(null, this.p, false);
+            this.k = w04;
+            this.g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{w03, w04}, (float[]) null, Shader.TileMode.CLAMP);
+            return;
         }
-        wr4Var.b = false;
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        wr4Var.a = animatorSet2;
-        animatorSet2.addListener(new vr4(wr4Var, (byte) 1));
-        wr4Var.a.setDuration(150L);
-        wr4Var.d = bf5Var;
-        arrayList.clear();
-        arrayList.add(ObjectAnimator.ofFloat(wr4Var.d, (Property<bf5, Float>) View.SCALE_X, 0.01f, 1.0f));
-        arrayList.add(ObjectAnimator.ofFloat(wr4Var.d, (Property<bf5, Float>) View.SCALE_Y, 0.01f, 1.0f));
-        arrayList.add(ObjectAnimator.ofFloat(wr4Var.d, (Property<bf5, Float>) View.ALPHA, 0.0f, 1.0f));
-        wr4Var.addView(bf5Var);
+        if (i == 3) {
+            int w05 = ctb.w0(null, this.q, false);
+            this.j = w05;
+            int w06 = ctb.w0(null, this.s, false);
+            this.l = w06;
+            int w07 = ctb.w0(null, this.r, false);
+            this.k = w07;
+            this.g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{w05, w06, w07}, new float[]{0.0f, 0.6f, 1.0f}, Shader.TileMode.CLAMP);
+        }
     }
 
-    public void b() {
-        wr4 wr4Var = this.d;
-        ArrayList arrayList = wr4Var.c;
-        xr4 xr4Var = wr4Var.r;
-        xr4Var.h = true;
-        ArrayList arrayList2 = xr4Var.c;
-        ArrayList arrayList3 = new ArrayList(arrayList2);
-        arrayList2.clear();
-        ArrayList arrayList4 = wr4Var.e;
-        arrayList4.clear();
-        arrayList4.addAll(arrayList3);
-        for (int i = 0; i < arrayList3.size(); i++) {
-            ((bf5) arrayList3.get(i)).setOnClickListener(null);
+    public final void b(Paint paint) {
+        int i = this.i;
+        if (i != 0 && i != 1 && i != 3) {
+            paint.setShader(null);
+            paint.setColor(ctb.w0(null, ctb.Sh, false));
+        } else {
+            if (mb6.e(512)) {
+                paint.setShader(this.g);
+                return;
+            }
+            paint.setShader(null);
+            int i2 = this.j;
+            int i3 = this.k;
+            if (i == 3) {
+                paint.setColor(yn2.f(0.5f, yn2.f(0.5f, i2, i3), this.l));
+            } else {
+                paint.setColor(yn2.f(0.5f, i2, i3));
+            }
         }
-        AnimatorSet animatorSet = wr4Var.a;
-        if (animatorSet != null && animatorSet.isRunning()) {
-            wr4Var.a.setupEndValues();
-            wr4Var.a.cancel();
-        }
-        wr4Var.b = false;
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        wr4Var.a = animatorSet2;
-        animatorSet2.addListener(new v5(wr4Var, arrayList3, (byte) 23));
-        arrayList.clear();
-        for (int i2 = 0; i2 < arrayList3.size(); i2++) {
-            bf5 bf5Var = (bf5) arrayList3.get(i2);
-            arrayList.add(ObjectAnimator.ofFloat(bf5Var, (Property<bf5, Float>) View.SCALE_X, 1.0f, 0.01f));
-            arrayList.add(ObjectAnimator.ofFloat(bf5Var, (Property<bf5, Float>) View.SCALE_Y, 1.0f, 0.01f));
-            arrayList.add(ObjectAnimator.ofFloat(bf5Var, (Property<bf5, Float>) View.ALPHA, 1.0f, 0.0f));
-        }
-        wr4Var.requestLayout();
-    }
-
-    public void c(bf5 bf5Var) {
-        wr4 wr4Var = this.d;
-        ArrayList arrayList = wr4Var.e;
-        ArrayList arrayList2 = wr4Var.c;
-        xr4 xr4Var = wr4Var.r;
-        xr4Var.h = true;
-        if (!bf5Var.d) {
-            xr4Var.b.l(bf5Var.getUid());
-        }
-        xr4Var.c.remove(bf5Var);
-        bf5Var.setOnClickListener(null);
-        AnimatorSet animatorSet = wr4Var.a;
-        if (animatorSet != null) {
-            animatorSet.setupEndValues();
-            wr4Var.a.cancel();
-        }
-        wr4Var.b = false;
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        wr4Var.a = animatorSet2;
-        animatorSet2.addListener(new v5(wr4Var, bf5Var, (byte) 22));
-        wr4Var.a.setDuration(150L);
-        arrayList.clear();
-        arrayList.add(bf5Var);
-        arrayList2.clear();
-        arrayList2.add(ObjectAnimator.ofFloat(bf5Var, (Property<bf5, Float>) View.SCALE_X, 1.0f, 0.01f));
-        arrayList2.add(ObjectAnimator.ofFloat(bf5Var, (Property<bf5, Float>) View.SCALE_Y, 1.0f, 0.01f));
-        arrayList2.add(ObjectAnimator.ofFloat(bf5Var, (Property<bf5, Float>) View.ALPHA, 1.0f, 0.0f));
-        wr4Var.requestLayout();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        int action = motionEvent.getAction();
-        float f = this.e;
-        float y = motionEvent.getY();
-        if (action != 0 || y <= f) {
-            return super.dispatchTouchEvent(motionEvent);
-        }
-        return false;
-    }
-
-    public ViewGroup getSpansContainer() {
-        return this.d;
-    }
-
-    @Override // android.widget.ScrollView, android.view.ViewGroup, android.view.ViewParent
-    public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
-        if (this.h) {
-            this.h = false;
-            return false;
-        }
-        rect.offset(view.getLeft() - view.getScrollX(), view.getTop() - view.getScrollY());
-        rect.top = jl9.v(20.0f, this.n, rect.top);
-        rect.bottom = jl9.v(50.0f, this.n, rect.bottom);
-        return super.requestChildRectangleOnScreen(view, rect, z);
-    }
-
-    public void setDelegate(ur4 ur4Var) {
-        this.f = ur4Var;
     }
 }

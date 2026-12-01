@@ -1,33 +1,53 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_bots;
+import org.telegram.tgnet.tl.TL_payments;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ob implements ngc {
+public final /* synthetic */ class ob implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ cc b;
+    public final /* synthetic */ bc b;
 
-    public /* synthetic */ ob(cc ccVar, byte b) {
+    public /* synthetic */ ob(bc bcVar, byte b) {
         this.a = b;
-        this.b = ccVar;
+        this.b = bcVar;
     }
 
-    @Override // ngc
-    public final void a(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        cc ccVar = this.b;
+        byte b2 = 1;
+        bc bcVar = this.b;
         switch (b) {
             case 0:
-                hl.d3(new ff2(ccVar, (TLRPC.UserFull) obj, (byte) 22));
+                y01.u(bcVar.getParentActivity(), ve6.M0((bcVar.Z || bcVar.b0.end_date != 0) ? 2131754299 : 2131754312, null));
                 break;
             case 1:
-                ccVar.b0.commission_permille = ((Integer) obj).intValue();
-                ccVar.K0();
+                bcVar.W.g(bcVar.b0.end_date != 0 ? z7a.f((r3 - bcVar.getConnectionsManager().getCurrentTime()) * 1000) : null, true);
+                if (bcVar.b0.end_date != 0 && bcVar.e0) {
+                    gl.e3(bcVar.Y, 1000L);
+                    break;
+                }
                 break;
             default:
-                ccVar.b0.duration_months = ((Integer) ccVar.d0.get(((Integer) obj).intValue())).intValue();
-                ccVar.K0();
+                TL_bots.updateStarRefProgram updatestarrefprogram = new TL_bots.updateStarRefProgram();
+                updatestarrefprogram.bot = bcVar.getMessagesController().o1(bcVar.S);
+                TL_payments.starRefProgram starrefprogram = bcVar.b0;
+                updatestarrefprogram.commission_permille = starrefprogram.commission_permille;
+                int i = starrefprogram.duration_months;
+                updatestarrefprogram.duration_months = i;
+                int i2 = updatestarrefprogram.flags;
+                if (i > 0) {
+                    updatestarrefprogram.flags = i2 | 1;
+                    starrefprogram.duration_months = i | 1;
+                } else {
+                    updatestarrefprogram.flags = i2 & (-2);
+                    starrefprogram.duration_months = i & (-2);
+                }
+                hd hdVar = new hd(3, null, bcVar.getParentActivity());
+                hdVar.q(150L);
+                bcVar.getConnectionsManager().sendRequest(updatestarrefprogram, new pb(bcVar, hdVar, b2));
                 break;
         }
     }

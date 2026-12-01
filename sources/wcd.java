@@ -1,19 +1,19 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
+import com.google.android.gms.common.api.Scope;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class wcd extends jn5 {
-    public final /* synthetic */ TaskCompletionSource b;
+public abstract class wcd {
+    public static final su5 a;
+    public static final yn b;
 
-    public wcd(TaskCompletionSource taskCompletionSource) {
-        this.b = taskCompletionSource;
-    }
-
-    @Override // jn5
-    public final void T(Status status) {
-        n4f.a(status, null, this.b);
+    static {
+        wn wnVar = new wn();
+        su5 su5Var = new su5((byte) 2);
+        a = su5Var;
+        new Scope(1, "profile");
+        new Scope(1, "email");
+        b = new yn("SignIn.API", su5Var, wnVar);
     }
 }

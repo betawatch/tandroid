@@ -1,20 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class qm6 {
-    public static pm6 a(Object obj, Object obj2) {
-        pm6 pm6Var = (pm6) obj;
-        pm6 pm6Var2 = (pm6) obj2;
-        if (!pm6Var2.isEmpty()) {
-            if (!pm6Var.a) {
-                pm6Var = pm6Var.c();
-            }
-            pm6Var.b();
-            if (!pm6Var2.isEmpty()) {
-                pm6Var.putAll(pm6Var2);
-            }
+import android.content.Context;
+import android.graphics.Canvas;
+import org.telegram.tgnet.tl.TL_stories;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class qm6 extends ne0 {
+    public final /* synthetic */ ysb H;
+    public final /* synthetic */ sm6 I;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qm6(sm6 sm6Var, Context context, ysb ysbVar) {
+        super(context);
+        this.I = sm6Var;
+        this.H = ysbVar;
+    }
+
+    @Override // ne0, android.view.View
+    public final void onDraw(Canvas canvas) {
+        sm6 sm6Var = this.I;
+        qbb qbbVar = sm6Var.O;
+        if (sm6Var.r == null) {
+            super.onDraw(canvas);
+            return;
         }
-        return pm6Var;
+        float M = gl.M(1.0f);
+        qbbVar.F.set(M, M, getMeasuredWidth() - r2, getMeasuredHeight() - r2);
+        qbbVar.a = false;
+        qbbVar.b = false;
+        qbbVar.v = true;
+        qbbVar.o = false;
+        qbbVar.J = this.H;
+        TL_stories.StoryItem storyItem = sm6Var.r;
+        qbbVar.d = storyItem;
+        tbb.h(storyItem.dialogId, canvas, this.a, qbbVar);
     }
 }

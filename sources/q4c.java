@@ -1,136 +1,108 @@
 // default package
 
-import android.content.Context;
-import android.net.ConnectivityManager;
-import android.net.NetworkInfo;
-import android.os.PowerManager;
-import android.util.Log;
-import java.io.IOException;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class q4c implements Runnable {
-    public static final Object f = new Object();
-    public static Boolean h;
-    public static Boolean n;
-    public final Context a;
-    public final ei7 b;
-    public final PowerManager.WakeLock c;
-    public final o4c d;
-    public final long e;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class q4c extends sb9 {
+    public final /* synthetic */ s4c c;
 
-    public q4c(o4c o4cVar, Context context, ei7 ei7Var, long j) {
-        this.d = o4cVar;
-        this.a = context;
-        this.e = j;
-        this.b = ei7Var;
-        this.c = ((PowerManager) context.getSystemService("power")).newWakeLock(1, "wake:com.google.firebase.messaging");
+    public q4c(s4c s4cVar) {
+        this.c = s4cVar;
     }
 
-    public static boolean a(Context context) {
-        boolean booleanValue;
-        synchronized (f) {
-            Boolean bool = n;
-            Boolean valueOf = Boolean.valueOf(bool == null ? b(context, "android.permission.ACCESS_NETWORK_STATE", bool) : bool.booleanValue());
-            n = valueOf;
-            booleanValue = valueOf.booleanValue();
-        }
-        return booleanValue;
+    @Override // sb9
+    public final boolean D(yc9 yc9Var) {
+        int i = yc9Var.f;
+        return i == 3 || i == 2;
     }
 
-    public static boolean b(Context context, String str, Boolean bool) {
-        if (bool != null) {
-            return bool.booleanValue();
+    @Override // bc9
+    public final int b() {
+        s4c s4cVar = this.c;
+        if (s4cVar.o0) {
+            return 0;
         }
-        boolean z = context.checkCallingOrSelfPermission(str) == 0;
-        if (!z && Log.isLoggable("FirebaseMessaging", 3)) {
-            Log.d("FirebaseMessaging", "Missing Permission: " + str + ". This permission should normally be included by the manifest merger, but may needed to be manually added to your manifest");
-        }
-        return z;
+        return s4cVar.n0;
     }
 
-    public static boolean c(Context context) {
-        boolean booleanValue;
-        synchronized (f) {
-            Boolean bool = h;
-            Boolean valueOf = Boolean.valueOf(bool == null ? b(context, "android.permission.WAKE_LOCK", bool) : bool.booleanValue());
-            h = valueOf;
-            booleanValue = valueOf.booleanValue();
+    @Override // bc9
+    public final int d(int i) {
+        s4c s4cVar = this.c;
+        if (i == s4cVar.k0 || i == s4cVar.h0) {
+            return 1;
         }
-        return booleanValue;
+        if (i < s4cVar.i0 || i >= s4cVar.j0) {
+            return (i < s4cVar.l0 || i >= s4cVar.m0) ? 0 : 3;
+        }
+        return 2;
     }
 
-    public final synchronized boolean d() {
-        boolean z;
-        ConnectivityManager connectivityManager = (ConnectivityManager) this.a.getSystemService("connectivity");
-        NetworkInfo activeNetworkInfo = connectivityManager != null ? connectivityManager.getActiveNetworkInfo() : null;
-        if (activeNetworkInfo != null) {
-            z = activeNetworkInfo.isConnected();
-        }
-        return z;
-    }
-
-    /* JADX WARN: Finally extract failed */
-    @Override // java.lang.Runnable
-    public final void run() {
-        o4c o4cVar = this.d;
-        Context context = this.a;
-        boolean c = c(context);
-        PowerManager.WakeLock wakeLock = this.c;
-        if (c) {
-            wakeLock.acquire(180000L);
-        }
-        try {
-            try {
-                try {
-                    o4cVar.c(true);
-                    if (!this.b.e()) {
-                        o4cVar.c(false);
-                        if (!c(context)) {
-                            return;
-                        }
-                    } else {
-                        if (!a(context) || d()) {
-                            if (o4cVar.d()) {
-                                o4cVar.c(false);
-                            } else {
-                                o4cVar.e(this.e);
-                            }
-                            if (c(context)) {
-                                wakeLock.release();
-                                return;
-                            }
-                            return;
-                        }
-                        new p4c(this, this).a();
-                        if (!c(context)) {
-                            return;
-                        }
-                    }
-                    try {
-                        wakeLock.release();
-                    } catch (RuntimeException unused) {
-                        Log.i("FirebaseMessaging", "TopicsSyncTask's wakelock was already released due to timeout.");
-                    }
-                } catch (IOException e) {
-                    Log.e("FirebaseMessaging", "Failed to sync topics. Won't retry sync. " + e.getMessage());
-                    o4cVar.c(false);
-                    if (c(context)) {
-                        wakeLock.release();
-                    }
-                }
-            } catch (Throwable th) {
-                if (c(context)) {
-                    try {
-                        wakeLock.release();
-                    } catch (RuntimeException unused2) {
-                        Log.i("FirebaseMessaging", "TopicsSyncTask's wakelock was already released due to timeout.");
-                    }
-                }
-                throw th;
+    @Override // bc9
+    public final void t(yc9 yc9Var, int i) {
+        int i2;
+        View view = yc9Var.a;
+        s4c s4cVar = this.c;
+        w4c w4cVar = s4cVar.w0;
+        if (d(i) == 1) {
+            n85 n85Var = (n85) view;
+            if (i == s4cVar.h0) {
+                n85Var.setText(ve6.M0(2131743643, null));
             }
-        } catch (RuntimeException unused3) {
-            Log.i("FirebaseMessaging", "TopicsSyncTask's wakelock was already released due to timeout.");
+            if (i == s4cVar.k0) {
+                n85Var.setText(ve6.M0(2131745476, null));
+            }
         }
+        if (d(i) == 2) {
+            e3c e3cVar = (e3c) view;
+            e3cVar.setTopic((TLRPC.TL_forumTopic) s4cVar.f0.get(i - s4cVar.i0));
+            e3cVar.d = i != s4cVar.j0 - 1;
+        }
+        if (d(i) == 3) {
+            a87 a87Var = (a87) s4cVar.g0.get(i - s4cVar.l0);
+            t4c t4cVar = (t4c) view;
+            t4cVar.b5 = i != s4cVar.m0 - 1;
+            i2 = ((e) w4cVar).currentAccount;
+            long b2 = a87.b2(i2, a87Var.k, true, false);
+            if (b2 == 0) {
+                b2 = 1;
+            }
+            TLRPC.TL_forumTopic f = w4cVar.s.f(w4cVar.a, b2);
+            if (f != null) {
+                t4cVar.g0(f, a87.B0(a87Var.k), a87Var, false, false);
+                t4cVar.setTopicIcon(f);
+            } else {
+                ae4.b("cant find topic " + b2);
+            }
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r5v4, types: [t4c, tg3] */
+    @Override // bc9
+    public final yc9 x(ViewGroup viewGroup, int i) {
+        FrameLayout frameLayout;
+        boolean z;
+        w4c w4cVar = this.c.w0;
+        if (i == 1) {
+            frameLayout = new n85(viewGroup.getContext(), null);
+        } else if (i == 2) {
+            frameLayout = new e3c(viewGroup.getContext());
+        } else {
+            if (i != 3) {
+                kk4.j("unsupported view type");
+                return null;
+            }
+            ?? t4cVar = new t4c(w4cVar, viewGroup.getContext(), true);
+            z = ((e) w4cVar).inPreviewMode;
+            t4cVar.l0 = z;
+            frameLayout = t4cVar;
+        }
+        frameLayout.setLayoutParams(new kc9(-1, -2));
+        return new db9(frameLayout);
     }
 }

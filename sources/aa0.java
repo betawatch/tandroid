@@ -1,40 +1,62 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import java.util.HashMap;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
 public final class aa0 {
-    public final String a;
-    public final String b;
+    public Object a;
+    public Object b;
+    public Object c;
+    public Object d;
+    public Object e = new zwb();
+    public Object f;
+    public Object g;
+    public Object h;
+    public Object i;
+    public Object j;
 
-    public aa0(String str, String str2) {
-        this.a = str;
-        if (str2 != null) {
-            this.b = str2;
+    public aa0(z74 z74Var, u74 u74Var, xlb xlbVar, int i, int i2, int i3, int i4) {
+        this.a = z74Var;
+        this.c = u74Var;
+        this.d = xlbVar;
+        this.f = xlbVar.a(z74Var.t, new xp3(this, (byte) 2));
+        this.g = new xib(this, i);
+        this.h = new yib(this, i2);
+        this.i = new zib(this, i3);
+        this.j = new ajb(this, i4);
+        l30 l30Var = new l30(this, (byte) 3);
+        this.b = l30Var;
+        z74Var.m.a(l30Var);
+    }
+
+    public final void a(String str, String str2) {
+        HashMap hashMap = (HashMap) this.h;
+        if (hashMap != null) {
+            hashMap.put(str, str2);
         } else {
-            p4d.j("Null version");
-            throw null;
+            qmb.g("Property \"autoMetadata\" has not been set");
         }
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final ba0 b() {
+        String str = ((String) this.a) == null ? " transportName" : "";
+        if (((s44) this.e) == null) {
+            str = str.concat(" encodedPayload");
         }
-        if (!(obj instanceof aa0)) {
-            return false;
+        if (((Long) this.f) == null) {
+            str = str.concat(" eventMillis");
         }
-        aa0 aa0Var = (aa0) obj;
-        return this.a.equals(aa0Var.a) && this.b.equals(aa0Var.b);
-    }
-
-    public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("LibraryVersion{libraryName=");
-        sb.append(this.a);
-        sb.append(", version=");
-        return b00.k(sb, this.b, "}");
+        if (((Long) this.g) == null) {
+            str = str.concat(" uptimeMillis");
+        }
+        if (((HashMap) this.h) == null) {
+            str = str.concat(" autoMetadata");
+        }
+        if (str.isEmpty()) {
+            return new ba0((String) this.a, (Integer) this.c, (s44) this.e, ((Long) this.f).longValue(), ((Long) this.g).longValue(), (HashMap) this.h, (Integer) this.d, (String) this.b, (byte[]) this.i, (byte[]) this.j);
+        }
+        qmb.g("Missing required properties:".concat(str));
+        return null;
     }
 }

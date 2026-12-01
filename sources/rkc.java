@@ -1,33 +1,34 @@
 // default package
 
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.VideoSink;
-import org.webrtc.VideoTrack;
+import org.telegram.messenger.video.VideoPlayerHolderBase;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class rkc implements NativeLifecycleLock.NativePointerRunnable {
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class rkc implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ VideoTrack b;
-    public final /* synthetic */ VideoSink c;
+    public final /* synthetic */ VideoPlayerHolderBase b;
+    public final /* synthetic */ float c;
 
-    public /* synthetic */ rkc(VideoTrack videoTrack, VideoSink videoSink, byte b) {
+    public /* synthetic */ rkc(VideoPlayerHolderBase videoPlayerHolderBase, float f, byte b) {
         this.a = b;
-        this.b = videoTrack;
-        this.c = videoSink;
+        this.b = videoPlayerHolderBase;
+        this.c = f;
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
-    public final void run(long j) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        VideoSink videoSink = this.c;
-        VideoTrack videoTrack = this.b;
+        float f = this.c;
+        VideoPlayerHolderBase videoPlayerHolderBase = this.b;
         switch (b) {
             case 0:
-                videoTrack.lambda$removeSink$1(videoSink, j);
+                videoPlayerHolderBase.lambda$setSpeed$5(f);
+                break;
+            case 1:
+                videoPlayerHolderBase.lambda$play$7(f);
                 break;
             default:
-                videoTrack.lambda$addSink$0(videoSink, j);
+                videoPlayerHolderBase.lambda$setVolume$10(f);
                 break;
         }
     }

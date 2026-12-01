@@ -1,38 +1,38 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Canvas;
 import android.view.View;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class x14 implements View.OnClickListener {
-    public final /* synthetic */ boolean[] a;
-    public final /* synthetic */ pdd b;
-    public final /* synthetic */ g6 c;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class x14 extends FrameLayout {
+    public final /* synthetic */ x34 a;
 
-    public x14(g6 g6Var, boolean[] zArr, pdd pddVar) {
-        this.c = g6Var;
-        this.a = zArr;
-        this.b = pddVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public x14(x34 x34Var, Context context) {
+        super(context);
+        this.a = x34Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        a24 a24Var = (a24) this.c.b;
-        boolean[] zArr = this.a;
-        if (zArr[0]) {
-            return;
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        x34 x34Var = this.a;
+        c24 c24Var = x34Var.J;
+        x04 x04Var = x34Var.W;
+        k24 k24Var = x34Var.Q;
+        if (view != k24Var && view != x04Var) {
+            return super.drawChild(canvas, view, j);
         }
-        zArr[0] = true;
-        id[] idVarArr = {new id(3, null, a24Var.G.getContext())};
-        TLRPC.TL_messages_getEmojiURL tL_messages_getEmojiURL = new TLRPC.TL_messages_getEmojiURL();
-        a34 a34Var = a24Var.G;
-        String str = a24Var.x;
-        if (str == null) {
-            str = a34Var.X0[0];
+        canvas.save();
+        float y = c24Var.getY() + c24Var.getMeasuredHeight() + 1.0f;
+        if (view == k24Var && x04Var != null) {
+            y = Math.max(y, x04Var.getY() + x04Var.getMeasuredHeight() + 1.0f);
         }
-        tL_messages_getEmojiURL.lang_code = str;
-        hl.e3(new lh7((Object) this, (Object) idVarArr, ConnectionsManager.getInstance(a34Var.d1).sendRequest(tL_messages_getEmojiURL, new fn0((Object) this, (Object) idVarArr, (Object) this.b, (byte) 23)), (byte) 24), 1000L);
+        canvas.clipRect(0.0f, y - (gl.M(16.0f) * x34Var.b.e), getMeasuredWidth(), getMeasuredHeight());
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.restore();
+        return drawChild;
     }
 }

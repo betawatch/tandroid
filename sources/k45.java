@@ -1,33 +1,27 @@
 // default package
 
-import org.telegram.ui.Wallet.c;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class k45 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ o45 b;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class k45 implements Runnable {
-    public volatile boolean a;
-    public Runnable b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ String e;
-    public final /* synthetic */ byte[] f;
-    public final /* synthetic */ ggc h;
-    public final /* synthetic */ c n;
-
-    public k45(c cVar, String str, long j, String str2, byte[] bArr, ggc ggcVar) {
-        this.n = cVar;
-        this.c = str;
-        this.d = j;
-        this.e = str2;
-        this.f = bArr;
-        this.h = ggcVar;
+    public /* synthetic */ k45(o45 o45Var, byte b) {
+        this.a = b;
+        this.b = o45Var;
     }
 
     @Override // java.lang.Runnable
-    public final synchronized void run() {
-        if (this.a) {
-            return;
+    public final void run() {
+        byte b = this.a;
+        o45 o45Var = this.b;
+        switch (b) {
+            case 0:
+                p45.d(o45Var);
+                break;
+            default:
+                p45.d(o45Var);
+                break;
         }
-        this.b = this.n.b.emulateSend(this.c, this.d, this.e, this.f, new af2((Object) this, (Object) this.h, (byte) 20));
     }
 }

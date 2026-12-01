@@ -1,29 +1,84 @@
 // default package
 
-import android.content.BroadcastReceiver;
-import android.content.Context;
-import android.content.Intent;
-import java.util.Iterator;
-import java.util.concurrent.atomic.AtomicReference;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class lj4 extends BroadcastReceiver {
-    public static final AtomicReference b = new AtomicReference();
-    public final Context a;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class lj4 extends FrameLayout implements vsb {
+    public dra a;
+    public ImageView b;
+    public co2 c;
+    public int d;
+    public int e;
 
-    public lj4(Context context) {
-        this.a = context;
+    @Override // vsb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(ctb.N6));
+        hashSet.add(Integer.valueOf(ctb.k7));
     }
 
-    @Override // android.content.BroadcastReceiver
-    public final void onReceive(Context context, Intent intent) {
-        synchronized (mj4.k) {
-            Iterator it = ((js) mj4.l.values()).iterator();
-            while (it.hasNext()) {
-                ((mj4) it.next()).e();
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int M;
+        ImageView imageView = this.b;
+        int i5 = i3 - i;
+        dra draVar = this.a;
+        int textHeight = ((i4 - i2) - draVar.getTextHeight()) / 2;
+        if (ve6.a0) {
+            M = (getMeasuredWidth() - draVar.getMeasuredWidth()) - gl.M(imageView.getVisibility() == 0 ? 64.0f : 23.0f);
+        } else {
+            M = gl.M(imageView.getVisibility() == 0 ? 64.0f : 23.0f);
+        }
+        draVar.layout(M, textHeight, draVar.getMeasuredWidth() + M, draVar.getMeasuredHeight() + textHeight);
+        int M2 = !ve6.a0 ? gl.M(20.0f) : (i5 - imageView.getMeasuredWidth()) - gl.M(20.0f);
+        imageView.layout(M2, 0, imageView.getMeasuredWidth() + M2, imageView.getMeasuredHeight());
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        Typeface typeface = gl.a;
+        this.a.measure(yo8.f(94.0f, size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(gl.M(20.0f), TLObject.FLAG_30));
+        this.b.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(gl.M(50.0f), TLObject.FLAG_30));
+        setMeasuredDimension(size, gl.M(50.0f));
+    }
+
+    @Override // vsb
+    public final void updateColors() {
+        ImageView imageView = this.b;
+        if (imageView != null) {
+            try {
+                if (imageView.getDrawable() instanceof co2) {
+                    co2 co2Var = (co2) imageView.getDrawable();
+                    int w0 = ctb.w0(null, ctb.N6, false);
+                    int w02 = ctb.w0(null, ctb.k7, false);
+                    if (co2Var == this.c && w0 == this.d && w02 == this.e) {
+                        return;
+                    }
+                    this.c = co2Var;
+                    this.d = w0;
+                    this.e = w02;
+                    Drawable drawable = co2Var.a;
+                    if (drawable != null) {
+                        drawable.setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.MULTIPLY));
+                    }
+                    Drawable drawable2 = co2Var.b;
+                    if (drawable2 != null) {
+                        drawable2.setColorFilter(new PorterDuffColorFilter(w02, PorterDuff.Mode.MULTIPLY));
+                    }
+                    imageView.invalidate();
+                }
+            } catch (Exception e) {
+                ae4.g(e, true);
             }
         }
-        this.a.unregisterReceiver(this);
     }
 }

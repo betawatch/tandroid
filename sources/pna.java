@@ -1,127 +1,178 @@
 // default package
 
-import android.util.Log;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
 import java.util.ArrayList;
-import java.util.Map;
+import java.util.HashSet;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class pna extends vjb implements kt4 {
-    public final /* synthetic */ byte a;
-    public /* synthetic */ Object b;
-    public final /* synthetic */ rna c;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class pna extends sb9 {
+    public final Context c;
+    public final gy9 d;
+    public boolean h;
+    public jla s;
+    public final /* synthetic */ eoa y;
+    public final ArrayList e = new ArrayList();
+    public final ArrayList f = new ArrayList();
+    public final w0a n = new w0a(this, 28);
+    public final qc9 r = new qc9();
+    public final ox5 w = new ox5(new c20(this, 7));
+    public final HashSet x = new HashSet();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ pna(rna rnaVar, kx2 kx2Var, byte b) {
-        super(2, kx2Var);
-        this.a = b;
-        this.c = rnaVar;
-    }
-
-    @Override // qf0
-    public final kx2 create(Object obj, kx2 kx2Var) {
-        byte b = this.a;
-        rna rnaVar = this.c;
-        switch (b) {
-            case 0:
-                pna pnaVar = new pna(rnaVar, kx2Var, (byte) 0);
-                pnaVar.b = obj;
-                return pnaVar;
-            default:
-                pna pnaVar2 = new pna(rnaVar, kx2Var, (byte) 1);
-                pnaVar2.b = obj;
-                return pnaVar2;
+    public pna(eoa eoaVar, Context context) {
+        this.y = eoaVar;
+        this.c = context;
+        gy9 F1 = eoaVar.y1.getMessagesController().F1();
+        this.d = F1;
+        if (eoaVar.h0()) {
+            F1.g(false);
         }
+        C(true);
+        F(false);
     }
 
-    @Override // kt4
-    public final Object invoke(Object obj, Object obj2) {
-        byte b = this.a;
-        edc edcVar = edc.a;
-        hda hdaVar = (hda) obj;
-        kx2 kx2Var = (kx2) obj2;
-        switch (b) {
-        }
-        return ((pna) create(hdaVar, kx2Var)).invokeSuspend(edcVar);
+    @Override // sb9
+    public final boolean D(yc9 yc9Var) {
+        return true;
     }
 
-    @Override // qf0
-    public final Object invokeSuspend(Object obj) {
-        boolean z;
-        byte b = this.a;
-        rna rnaVar = this.c;
-        switch (b) {
-            case 0:
-                e2f.b(obj);
-                hda hdaVar = (hda) this.b;
-                rnaVar.d.getClass();
-                return hda.a(hdaVar, null, pvb.a(), null, 5);
-            default:
-                e2f.b(obj);
-                hda hdaVar2 = (hda) this.b;
-                yr8 yr8Var = rnaVar.f;
-                boolean d = rnaVar.d(hdaVar2);
-                Map map = hdaVar2.c;
-                if (map != null) {
-                    yr8Var.getClass();
-                    z = false;
-                    if (!yr8Var.f) {
-                        ArrayList c = t4.c(yr8Var.a);
-                        ArrayList arrayList = new ArrayList();
-                        int size = c.size();
-                        int i = 0;
-                        while (i < size) {
-                            Object obj2 = c.get(i);
-                            i++;
-                            as8 as8Var = (as8) obj2;
-                            wr8 wr8Var = (wr8) map.get(as8Var.a);
-                            v08 v08Var = wr8Var != null ? new v08(as8Var, wr8Var) : null;
-                            if (v08Var != null) {
-                                arrayList.add(v08Var);
-                            }
-                        }
-                        if (!arrayList.isEmpty()) {
-                            int size2 = arrayList.size();
-                            int i2 = 0;
-                            while (i2 < size2) {
-                                Object obj3 = arrayList.get(i2);
-                                i2++;
-                                v08 v08Var2 = (v08) obj3;
-                                as8 as8Var2 = (as8) v08Var2.a;
-                                wr8 wr8Var2 = (wr8) v08Var2.b;
-                                boolean a = xt5.a(yr8Var.a(), as8Var2.a);
-                                int i3 = as8Var2.b;
-                                if (a) {
-                                    if (i3 == wr8Var2.a && xt5.a((String) yr8Var.d.getValue(), wr8Var2.b)) {
-                                    }
-                                } else if (i3 != wr8Var2.a) {
-                                }
-                            }
-                        }
-                        z = true;
-                    }
-                    if (z) {
-                        Log.d("FirebaseSessions", "Cold app start detected");
-                    }
+    public final void E(View view) {
+        ArrayList arrayList;
+        fy9 fy9Var;
+        if (view instanceof tg3) {
+            tg3 tg3Var = (tg3) view;
+            long dialogId = tg3Var.getDialogId();
+            int i = 0;
+            while (true) {
+                arrayList = this.f;
+                if (i >= arrayList.size()) {
+                    fy9Var = null;
+                    break;
                 } else {
-                    Log.d("FirebaseSessions", "No process data map");
-                    z = true;
+                    if (((fy9) arrayList.get(i)).a == dialogId) {
+                        fy9Var = (fy9) arrayList.get(i);
+                        break;
+                    }
+                    i++;
                 }
-                boolean c2 = rnaVar.c(hdaVar2);
-                if (z) {
-                    map = yr8Var.b(k34.a);
-                } else if (c2) {
-                    map = yr8Var.b(map);
+            }
+            if (fy9Var == null) {
+                return;
+            }
+            Long valueOf = Long.valueOf(fy9Var.a);
+            HashSet hashSet = this.x;
+            boolean contains = hashSet.contains(valueOf);
+            long j = fy9Var.a;
+            eoa eoaVar = this.y;
+            if (contains) {
+                hashSet.remove(Long.valueOf(j));
+                if (hashSet.size() <= 0 && eoaVar.F1) {
+                    eoaVar.l1(false);
                 }
-                lda ldaVar = z ? null : hdaVar2.a;
-                if (!d && !z) {
-                    return c2 ? hda.a(hdaVar2, null, null, yr8Var.b(map), 3) : hdaVar2;
+            } else {
+                hashSet.add(Long.valueOf(j));
+                if (hashSet.size() > 0 && !eoaVar.F1) {
+                    eoaVar.l1(true);
+                    r7 r7Var = eoaVar.x0;
+                    if (r7Var != null) {
+                        r7Var.setVisibility(8);
+                    }
+                    r7 r7Var2 = eoaVar.w0;
+                    if (r7Var2 != null) {
+                        r7Var2.setVisibility(8);
+                    }
                 }
-                lda a2 = rnaVar.b.a(ldaVar);
-                rda rdaVar = rnaVar.c;
-                czd.b(yie.a(rdaVar.e), new pda(rdaVar, a2, null));
-                yr8Var.f = true;
-                return new hda(a2, null, map);
+            }
+            eoaVar.j1(hashSet.size(), true);
+            boolean z = hashSet.size() > 0;
+            Iterator it = hashSet.iterator();
+            while (it.hasNext()) {
+                long longValue = ((Long) it.next()).longValue();
+                int i2 = 0;
+                while (true) {
+                    if (i2 >= arrayList.size()) {
+                        break;
+                    }
+                    fy9 fy9Var2 = (fy9) arrayList.get(i2);
+                    if (fy9Var2.a != longValue) {
+                        i2++;
+                    } else if (!fy9Var2.b) {
+                        z = false;
+                    }
+                }
+                if (!z) {
+                    break;
+                }
+            }
+            r7 r7Var3 = eoaVar.y0;
+            if (r7Var3 != null) {
+                r7Var3.setVisibility(z ? 8 : 0);
+            }
+            r7 r7Var4 = eoaVar.z0;
+            if (r7Var4 != null) {
+                r7Var4.setVisibility(z ? 0 : 8);
+            }
+            tg3Var.d0(hashSet.contains(Long.valueOf(fy9Var.a)), true);
         }
+    }
+
+    public final void F(boolean z) {
+        ArrayList arrayList = this.e;
+        arrayList.clear();
+        ArrayList arrayList2 = this.f;
+        arrayList.addAll(arrayList2);
+        arrayList2.clear();
+        arrayList2.addAll(this.d.j);
+        if (z) {
+            f();
+        }
+    }
+
+    @Override // bc9
+    public final int b() {
+        return this.f.size();
+    }
+
+    @Override // bc9
+    public final long c(int i) {
+        if (i >= 0) {
+            ArrayList arrayList = this.f;
+            if (i < arrayList.size()) {
+                return ((fy9) arrayList.get(i)).a;
+            }
+        }
+        return i;
+    }
+
+    @Override // bc9
+    public final int d(int i) {
+        return 13;
+    }
+
+    @Override // bc9
+    public final void t(yc9 yc9Var, int i) {
+        View view = yc9Var.a;
+        if (view instanceof tg3) {
+            tg3 tg3Var = (tg3) view;
+            ArrayList arrayList = this.f;
+            fy9 fy9Var = (fy9) arrayList.get(i);
+            tg3Var.e0(fy9Var.a, fy9Var.d, fy9Var.c(), false, false);
+            tg3Var.t0 = true;
+            tg3Var.d0(this.x.contains(Long.valueOf(fy9Var.a)), false);
+            tg3Var.t2 = i + 1 < arrayList.size();
+        }
+    }
+
+    @Override // bc9
+    public final yc9 x(ViewGroup viewGroup, int i) {
+        ona onaVar = new ona(this, this.c);
+        eoa eoaVar = this.y;
+        onaVar.setDialogCellDelegate(eoaVar);
+        onaVar.s0 = true;
+        aub.h(ctb.d6, eoaVar.I1, onaVar);
+        return new db9(onaVar);
     }
 }

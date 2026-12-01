@@ -1,182 +1,19 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
-import java.util.Locale;
-import java.util.Map;
-import java.util.Set;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class jq8 {
+    public final byte a;
+    public final int b;
+    public final String c;
+    public final String d;
+    public int e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class jq8 implements AutoCloseable {
-    public long e;
-    public boolean f;
-    public nk2 h;
-    public Throwable n;
-    public volatile Set r;
-    public final Object a = new Object();
-    public final LinkedHashMap c = new LinkedHashMap(16, 0.75f, true);
-    public final HashMap d = new HashMap();
-    public final ExecutorService b = Executors.newSingleThreadExecutor(new x20((byte) 4));
-
-    public jq8(h22 h22Var, h22 h22Var2) {
-    }
-
-    public static String b(String str) {
-        String lowerCase;
-        if (str == null) {
-            return "";
-        }
-        lowerCase = str.trim().toLowerCase(Locale.ROOT);
-        lowerCase.getClass();
-        switch (lowerCase) {
-            case "c#":
-                return "csharp";
-            case "fc":
-                return "func";
-            case "c++":
-                return "cpp";
-            case "fif":
-                return "fift";
-            case "tl-b":
-                return "tlb";
-            default:
-                return lowerCase;
-        }
-    }
-
-    public final boolean a() {
-        synchronized (this.a) {
-            if (this.f) {
-                return false;
-            }
-            if (this.h != null) {
-                return true;
-            }
-            if (this.n == null) {
-                try {
-                    try {
-                        nk2 a = h22.a();
-                        try {
-                            LinkedHashSet linkedHashSet = new LinkedHashSet();
-                            Collections.addAll(linkedHashSet, a.a.a());
-                            if (linkedHashSet.contains("func")) {
-                                linkedHashSet.add("fc");
-                            }
-                            if (linkedHashSet.contains("fift")) {
-                                linkedHashSet.add("fif");
-                            }
-                            if (linkedHashSet.contains("tlb")) {
-                                linkedHashSet.add("tl-b");
-                            }
-                            this.r = DesugarCollections.unmodifiableSet(linkedHashSet);
-                            this.h = a;
-                            return true;
-                        } catch (Error | RuntimeException e) {
-                            a.close();
-                            throw e;
-                        }
-                    } catch (Exception e2) {
-                        e = e2;
-                        this.n = e;
-                        try {
-                            ed4.g(e, true);
-                        } catch (LinkageError | RuntimeException unused) {
-                        }
-                        return false;
-                    }
-                } catch (LinkageError e3) {
-                    e = e3;
-                    this.n = e;
-                    ed4.g(e, true);
-                    return false;
-                } catch (OutOfMemoryError e4) {
-                    e = e4;
-                    this.n = e;
-                    ed4.g(e, true);
-                    return false;
-                }
-            }
-            return false;
-        }
-    }
-
-    public final void c(hq8 hq8Var, wn4 wn4Var) {
-        fq8 fq8Var = new fq8(hq8Var, wn4Var);
-        long j = fq8Var.b;
-        if (j > 8388608) {
-            return;
-        }
-        LinkedHashMap linkedHashMap = this.c;
-        linkedHashMap.put(hq8Var, fq8Var);
-        this.e += j;
-        while (true) {
-            if (linkedHashMap.size() <= 256 && this.e <= 8388608) {
-                return;
-            }
-            Map.Entry entry = (Map.Entry) linkedHashMap.entrySet().iterator().next();
-            this.e -= ((fq8) entry.getValue()).b;
-            linkedHashMap.remove(entry.getKey());
-        }
-    }
-
-    @Override // java.lang.AutoCloseable
-    public final void close() {
-        synchronized (this.a) {
-            if (this.f) {
-                return;
-            }
-            this.f = true;
-            Iterator it = this.d.values().iterator();
-            while (true) {
-                int i = 0;
-                if (!it.hasNext()) {
-                    this.d.clear();
-                    this.c.clear();
-                    this.e = 0L;
-                    this.b.execute(new eq8(this, (byte) 0));
-                    this.b.shutdown();
-                    return;
-                }
-                ArrayList arrayList = (ArrayList) it.next();
-                int size = arrayList.size();
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    ((iq8) obj).a = null;
-                }
-            }
-        }
-    }
-
-    public final iq8 d(String str, String str2, gq8 gq8Var) {
-        if (str == null) {
-            throw null;
-        }
-        hq8 hq8Var = new hq8(str, b(str2));
-        iq8 iq8Var = new iq8();
-        iq8Var.a = gq8Var;
-        synchronized (this.a) {
-            if (this.f) {
-                throw new IllegalStateException("Service is closed");
-            }
-            ArrayList arrayList = (ArrayList) this.d.get(hq8Var);
-            if (arrayList != null) {
-                arrayList.add(iq8Var);
-                return iq8Var;
-            }
-            ArrayList arrayList2 = new ArrayList();
-            arrayList2.add(iq8Var);
-            this.d.put(hq8Var, arrayList2);
-            this.b.execute(new i58(this, hq8Var, (byte) 27));
-            return iq8Var;
-        }
+    /* JADX WARN: Multi-variable type inference failed */
+    public jq8(int i, int i2, String str, String str2) {
+        this.a = i;
+        this.b = i2;
+        this.c = str;
+        this.d = str2;
     }
 }

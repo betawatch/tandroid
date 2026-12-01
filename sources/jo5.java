@@ -1,96 +1,223 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.util.Log;
-import com.google.android.gms.tasks.Task;
-import java.io.Closeable;
-import java.io.InputStream;
-import java.net.URL;
-import java.net.URLConnection;
-import java.util.ArrayDeque;
-import java.util.concurrent.Future;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
+import android.os.IBinder;
+import android.os.Parcel;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class jo5 implements Closeable {
-    public final URL a;
-    public volatile Future b;
-    public Task c;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final class jo5 implements ko5 {
+    public IBinder a;
 
-    public jo5(URL url) {
-        this.a = url;
-    }
-
-    public final Bitmap a() {
-        byte[] a;
-        boolean isLoggable = Log.isLoggable("FirebaseMessaging", 4);
-        URL url = this.a;
-        if (isLoggable) {
-            Log.i("FirebaseMessaging", "Starting download of: " + url);
-        }
-        URLConnection openConnection = url.openConnection();
-        if (openConnection.getContentLength() > 1048576) {
-            js3.e("Content-Length exceeds max size of 1048576");
-            return null;
-        }
-        InputStream inputStream = openConnection.getInputStream();
+    @Override // ko5
+    public final void A(long j, boolean z) {
+        Parcel obtain = Parcel.obtain();
         try {
-            j51 j51Var = new j51(inputStream);
-            ArrayDeque arrayDeque = new ArrayDeque(20);
-            int i = 128;
-            int i2 = 0;
-            loop0: while (true) {
-                if (i2 < 2147483639) {
-                    int min = Math.min(i, 2147483639 - i2);
-                    byte[] bArr = new byte[min];
-                    arrayDeque.add(bArr);
-                    int i3 = 0;
-                    while (i3 < min) {
-                        int read = j51Var.read(bArr, i3, min - i3);
-                        if (read == -1) {
-                            a = nzd.a(arrayDeque, i2);
-                            break loop0;
-                        }
-                        i3 += read;
-                        i2 += read;
-                    }
-                    long j = i * (i < 4096 ? 4 : 2);
-                    i = j > 2147483647L ? ConnectionsManager.DEFAULT_DATACENTER_ID : j < -2147483648L ? TLObject.FLAG_31 : (int) j;
-                } else {
-                    if (j51Var.read() != -1) {
-                        throw new OutOfMemoryError("input is too large to fit in a byte array");
-                    }
-                    a = nzd.a(arrayDeque, 2147483639);
-                }
-            }
-            if (inputStream != null) {
-                inputStream.close();
-            }
-            if (Log.isLoggable("FirebaseMessaging", 2)) {
-                Log.v("FirebaseMessaging", "Downloaded " + a.length + " bytes from " + url);
-            }
-            if (a.length > 1048576) {
-                js3.e("Image exceeds max size of 1048576");
-                return null;
-            }
-            Bitmap decodeByteArray = BitmapFactory.decodeByteArray(a, 0, a.length);
-            if (decodeByteArray == null) {
-                bg.f(url, "Failed to decode image: ");
-                return null;
-            }
-            if (Log.isLoggable("FirebaseMessaging", 3)) {
-                Log.d("FirebaseMessaging", "Successfully downloaded image: " + url);
-            }
-            return decodeByteArray;
+            obtain.writeInterfaceToken("org.telegram.utils.twidget.IWidgetEngine");
+            obtain.writeLong(j);
+            obtain.writeInt(z ? 1 : 0);
+            this.a.transact(3, obtain, null, 1);
         } finally {
+            obtain.recycle();
         }
     }
 
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-        this.b.cancel(true);
+    @Override // ko5
+    public final void D(long j, float f) {
+        Parcel obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("org.telegram.utils.twidget.IWidgetEngine");
+            obtain.writeLong(j);
+            obtain.writeFloat(f);
+            this.a.transact(5, obtain, null, 1);
+        } finally {
+            obtain.recycle();
+        }
+    }
+
+    @Override // ko5
+    public final long G(byte[] bArr, byte[] bArr2, float f, float f2, int i, byte[] bArr3, byte[] bArr4, byte[] bArr5, byte[] bArr6, boolean z, mo5 mo5Var) {
+        Parcel obtain = Parcel.obtain();
+        Parcel obtain2 = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("org.telegram.utils.twidget.IWidgetEngine");
+            obtain.writeByteArray(bArr);
+            obtain.writeByteArray(bArr2);
+            obtain.writeFloat(f);
+            obtain.writeFloat(f2);
+            obtain.writeInt(i);
+            obtain.writeByteArray(bArr3);
+            obtain.writeByteArray(bArr4);
+            obtain.writeByteArray(bArr5);
+            obtain.writeByteArray(bArr6);
+            obtain.writeInt(z ? 1 : 0);
+            obtain.writeStrongInterface(mo5Var);
+            this.a.transact(1, obtain, obtain2, 0);
+            obtain2.readException();
+            return obtain2.readLong();
+        } finally {
+            obtain2.recycle();
+            obtain.recycle();
+        }
+    }
+
+    @Override // ko5
+    public final void H(long j) {
+        Parcel obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("org.telegram.utils.twidget.IWidgetEngine");
+            obtain.writeLong(j);
+            this.a.transact(9, obtain, null, 1);
+        } finally {
+            obtain.recycle();
+        }
+    }
+
+    @Override // ko5
+    public final void K(long j, int i, float f, float f2, int i2) {
+        Parcel obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("org.telegram.utils.twidget.IWidgetEngine");
+            obtain.writeLong(j);
+            obtain.writeInt(i);
+            obtain.writeFloat(f);
+            obtain.writeFloat(f2);
+            obtain.writeInt(i2);
+            this.a.transact(12, obtain, null, 1);
+        } finally {
+            obtain.recycle();
+        }
+    }
+
+    @Override // ko5
+    public final void L() {
+        Parcel obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("org.telegram.utils.twidget.IWidgetEngine");
+            this.a.transact(13, obtain, null, 1);
+        } finally {
+            obtain.recycle();
+        }
+    }
+
+    @Override // ko5
+    public final void M(long j, byte[] bArr) {
+        Parcel obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("org.telegram.utils.twidget.IWidgetEngine");
+            obtain.writeLong(j);
+            obtain.writeByteArray(bArr);
+            this.a.transact(7, obtain, null, 1);
+        } finally {
+            obtain.recycle();
+        }
+    }
+
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this.a;
+    }
+
+    @Override // ko5
+    public final void k(long j, float f, boolean z, boolean z2, boolean z3) {
+        Parcel obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("org.telegram.utils.twidget.IWidgetEngine");
+            obtain.writeLong(j);
+            obtain.writeFloat(f);
+            obtain.writeInt(z ? 1 : 0);
+            obtain.writeInt(z2 ? 1 : 0);
+            obtain.writeInt(z3 ? 1 : 0);
+            this.a.transact(10, obtain, null, 1);
+        } finally {
+            obtain.recycle();
+        }
+    }
+
+    @Override // ko5
+    public final void l(long j, long j2, int i, byte[] bArr) {
+        Parcel obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("org.telegram.utils.twidget.IWidgetEngine");
+            obtain.writeLong(j);
+            obtain.writeLong(j2);
+            obtain.writeInt(i);
+            obtain.writeByteArray(bArr);
+            this.a.transact(8, obtain, null, 1);
+        } finally {
+            obtain.recycle();
+        }
+    }
+
+    @Override // ko5
+    public final void r(long j) {
+        Parcel obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("org.telegram.utils.twidget.IWidgetEngine");
+            obtain.writeLong(j);
+            this.a.transact(2, obtain, null, 1);
+        } finally {
+            obtain.recycle();
+        }
+    }
+
+    @Override // ko5
+    public final void s(long j, byte[] bArr) {
+        Parcel obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("org.telegram.utils.twidget.IWidgetEngine");
+            obtain.writeLong(j);
+            obtain.writeByteArray(bArr);
+            this.a.transact(6, obtain, null, 1);
+        } finally {
+            obtain.recycle();
+        }
+    }
+
+    @Override // ko5
+    public final void u(long j, byte[] bArr) {
+        Parcel obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("org.telegram.utils.twidget.IWidgetEngine");
+            obtain.writeLong(j);
+            obtain.writeByteArray(bArr);
+            this.a.transact(4, obtain, null, 1);
+        } finally {
+            obtain.recycle();
+        }
+    }
+
+    @Override // ko5
+    public final void v(IBinder iBinder) {
+        Parcel obtain = Parcel.obtain();
+        Parcel obtain2 = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("org.telegram.utils.twidget.IWidgetEngine");
+            obtain.writeStrongBinder(iBinder);
+            this.a.transact(14, obtain, obtain2, 0);
+            obtain2.readException();
+        } finally {
+            obtain2.recycle();
+            obtain.recycle();
+        }
+    }
+
+    @Override // ko5
+    public final void x(long j, int i, float f, float f2, int i2, boolean z, boolean z2, int i3, int i4) {
+        Parcel obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("org.telegram.utils.twidget.IWidgetEngine");
+            obtain.writeLong(j);
+            obtain.writeInt(i);
+            obtain.writeFloat(f);
+            obtain.writeFloat(f2);
+            obtain.writeInt(i2);
+            obtain.writeInt(z ? 1 : 0);
+            obtain.writeInt(z2 ? 1 : 0);
+            obtain.writeInt(i3);
+            obtain.writeInt(i4);
+            this.a.transact(11, obtain, null, 1);
+        } finally {
+            obtain.recycle();
+        }
     }
 }

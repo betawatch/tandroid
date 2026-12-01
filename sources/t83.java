@@ -1,72 +1,95 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import android.net.Uri;
+import j$.util.DesugarCollections;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class t83 extends vjb implements ws4 {
-    public Throwable a;
-    public byte b;
-    public final /* synthetic */ a93 c;
+public final class t83 {
+    public static final /* synthetic */ int i = 0;
+    public final Uri a;
+    public final byte b;
+    public final byte[] c;
+    public final Map d;
+    public final long e;
+    public final long f;
+    public final String g;
+    public final byte h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public t83(a93 a93Var, kx2 kx2Var) {
-        super(1, kx2Var);
-        this.c = a93Var;
+    static {
+        kw6.a("media3.datasource");
     }
 
-    @Override // qf0
-    public final kx2 create(kx2 kx2Var) {
-        return new t83(this.c, kx2Var);
+    /* JADX WARN: Multi-variable type inference failed */
+    public t83(Uri uri, int i2, byte[] bArr, Map map, long j, long j2, String str, int i3) {
+        x1f.f(j >= 0);
+        x1f.f(j >= 0);
+        x1f.f(j2 > 0 || j2 == -1);
+        uri.getClass();
+        this.a = uri;
+        this.b = i2;
+        this.c = (bArr == null || bArr.length == 0) ? null : bArr;
+        this.d = DesugarCollections.unmodifiableMap(new HashMap(map));
+        this.e = j;
+        this.f = j2;
+        this.g = str;
+        this.h = i3;
     }
 
-    @Override // ws4
-    public final Object invoke(Object obj) {
-        return ((t83) create((kx2) obj)).invokeSuspend(edc.a);
+    public final s83 a() {
+        s83 s83Var = new s83();
+        s83Var.a = this.a;
+        s83Var.b = this.b;
+        s83Var.c = this.c;
+        s83Var.d = this.d;
+        s83Var.e = this.e;
+        s83Var.f = this.f;
+        s83Var.g = this.g;
+        s83Var.h = this.h;
+        return s83Var;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:18:0x0028, code lost:
-    
-        if (r7 != r4) goto L14;
-     */
-    @Override // qf0
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object invokeSuspend(Object obj) {
-        Throwable th;
-        c4b c4bVar;
+    public final t83 b(long j) {
+        long j2 = this.f;
+        long j3 = j2 != -1 ? j2 - j : -1L;
+        if (j == 0 && j2 == j3) {
+            return this;
+        }
+        return new t83(this.a, this.b, this.c, this.d, this.e + j, j3, this.g, this.h);
+    }
+
+    public final String toString() {
+        String str;
+        StringBuilder sb = new StringBuilder("DataSpec[");
         byte b = this.b;
-        a93 a93Var = this.c;
-        gy2 gy2Var = gy2.a;
-        try {
-        } catch (Throwable th2) {
-            qt5 c = a93Var.c();
-            this.a = th2;
-            this.b = (byte) 2;
-            Object b2 = c.b(this);
-            if (b2 != gy2Var) {
-                obj = b2;
-                th = th2;
-            }
-            return gy2Var;
-        }
-        if (b == 0) {
-            e2f.b(obj);
-            this.b = (byte) 1;
-            obj = a93Var.h(true, this);
+        if (b == 1) {
+            str = "GET";
+        } else if (b == 2) {
+            str = "POST";
         } else {
-            if (b != 1) {
-                if (b != 2) {
-                    llb.g("call to 'resume' before 'invoke' with coroutine");
-                    return null;
-                }
-                th = this.a;
-                e2f.b(obj);
-                c4bVar = new o89(((Number) obj).intValue(), th);
-                return new v08(c4bVar, Boolean.TRUE);
+            if (b != 3) {
+                qmb.c();
+                return null;
             }
-            e2f.b(obj);
+            str = "HEAD";
         }
-        c4bVar = (c4b) obj;
-        return new v08(c4bVar, Boolean.TRUE);
+        sb.append(str);
+        sb.append(" ");
+        sb.append(this.a);
+        sb.append(", ");
+        sb.append(this.e);
+        sb.append(", ");
+        sb.append(this.f);
+        sb.append(", ");
+        sb.append(this.g);
+        sb.append(", ");
+        return mm9.k(sb, this.h, "]");
+    }
+
+    public t83(long j, Uri uri) {
+        this(uri, 1, null, Collections.EMPTY_MAP, j, -1L, null, 0);
     }
 }

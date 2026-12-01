@@ -1,55 +1,29 @@
 // default package
 
+import android.media.session.MediaSessionManager;
 import android.text.TextUtils;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class m07 implements u07 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ v07 b;
-    public final /* synthetic */ Object c;
-
-    public /* synthetic */ m07(v07 v07Var, Object obj, byte b) {
-        this.a = b;
-        this.b = v07Var;
-        this.c = obj;
+public class m07 extends i07 {
+    @Override // i07
+    public final w17 c() {
+        MediaSessionManager.RemoteUserInfo currentControllerInfo = this.a.getCurrentControllerInfo();
+        w17 w17Var = new w17();
+        String packageName = currentControllerInfo.getPackageName();
+        if (packageName == null) {
+            s5d.j("package shouldn't be null");
+            return null;
+        }
+        if (TextUtils.isEmpty(packageName)) {
+            ue6.j("packageName should be nonempty");
+            return null;
+        }
+        w17Var.a = new z17(currentControllerInfo.getPackageName(), currentControllerInfo.getPid(), currentControllerInfo.getUid());
+        return w17Var;
     }
 
-    @Override // u07
-    public final void a(cz6 cz6Var) {
-        byte b = this.a;
-        Object obj = this.c;
-        v07 v07Var = this.b;
-        switch (b) {
-            case 0:
-                d07 d07Var = v07Var.j;
-                d07Var.t();
-                ((ln2) obj).e(d07Var.t);
-                break;
-            default:
-                String str = ((tu6) obj).a;
-                if (TextUtils.isEmpty(str)) {
-                    xjd.f("MediaSessionLegacyStub", "onRemoveQueueItem(): Media ID shouldn't be null");
-                    break;
-                } else {
-                    d07 d07Var2 = v07Var.j;
-                    d07Var2.t();
-                    yj8 yj8Var = d07Var2.t;
-                    if (yj8Var.m0(17)) {
-                        xvb y0 = yj8Var.y0();
-                        wvb wvbVar = new wvb();
-                        for (int i = 0; i < y0.o(); i++) {
-                            if (TextUtils.equals(y0.m(i, wvbVar, 0L).b.a, str)) {
-                                yj8Var.O(i);
-                                break;
-                            }
-                        }
-                        break;
-                    } else {
-                        xjd.f("MediaSessionLegacyStub", "Can't remove item by ID without COMMAND_GET_TIMELINE being available");
-                        break;
-                    }
-                }
-        }
+    @Override // i07
+    public final void e(w17 w17Var) {
     }
 }

@@ -1,127 +1,36 @@
 // default package
 
-import android.content.Context;
-import android.view.KeyEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.ViewParent;
-import androidx.appcompat.widget.Toolbar;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class c1c implements f57 {
-    public l47 a;
-    public p47 b;
-    public final /* synthetic */ Toolbar c;
-
-    public c1c(Toolbar toolbar) {
-        this.c = toolbar;
+public enum c1c extends v1c {
+    public c1c() {
+        super("AfterDoctypeName", 53);
     }
 
-    @Override // f57
-    public final boolean b(xhb xhbVar) {
-        return false;
-    }
-
-    @Override // f57
-    public final boolean c() {
-        return false;
-    }
-
-    @Override // f57
-    public final boolean e(p47 p47Var) {
-        Toolbar toolbar = this.c;
-        KeyEvent.Callback callback = toolbar.r;
-        if (callback instanceof wl2) {
-            ((wl2) callback).onActionViewCollapsed();
+    @Override // v1c
+    public final void c(fzb fzbVar, wk1 wk1Var) {
+        boolean j = wk1Var.j();
+        qzb qzbVar = v1c.a;
+        if (j) {
+            fzbVar.l(this);
+            fzbVar.j();
+            fzbVar.c = qzbVar;
+            return;
         }
-        toolbar.removeView(toolbar.r);
-        toolbar.removeView(toolbar.n);
-        toolbar.r = null;
-        ArrayList arrayList = toolbar.V;
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            toolbar.addView((View) arrayList.get(size));
+        if (wk1Var.n('\t', '\n', '\r', '\f', ' ')) {
+            wk1Var.a();
+            return;
         }
-        arrayList.clear();
-        this.b = null;
-        toolbar.requestLayout();
-        p47Var.C = false;
-        p47Var.n.p(false);
-        toolbar.t();
-        return true;
-    }
-
-    @Override // f57
-    public final boolean i(p47 p47Var) {
-        Toolbar toolbar = this.c;
-        toolbar.c();
-        ViewParent parent = toolbar.n.getParent();
-        if (parent != toolbar) {
-            if (parent instanceof ViewGroup) {
-                ((ViewGroup) parent).removeView(toolbar.n);
-            }
-            toolbar.addView(toolbar.n);
+        if (wk1Var.m('>')) {
+            fzbVar.j();
+            fzbVar.a(qzbVar);
+        } else if (wk1Var.l("PUBLIC")) {
+            fzbVar.c = v1c.s0;
+        } else if (wk1Var.l("SYSTEM")) {
+            fzbVar.c = v1c.y0;
+        } else {
+            fzbVar.m(this);
+            fzbVar.a(v1c.D0);
         }
-        View actionView = p47Var.getActionView();
-        toolbar.r = actionView;
-        this.b = p47Var;
-        ViewParent parent2 = actionView.getParent();
-        if (parent2 != toolbar) {
-            if (parent2 instanceof ViewGroup) {
-                ((ViewGroup) parent2).removeView(toolbar.r);
-            }
-            d1c h = Toolbar.h();
-            h.a = (toolbar.E & lq7.w1) | 8388611;
-            h.b = (byte) 2;
-            toolbar.r.setLayoutParams(h);
-            toolbar.addView(toolbar.r);
-        }
-        for (int childCount = toolbar.getChildCount() - 1; childCount >= 0; childCount--) {
-            View childAt = toolbar.getChildAt(childCount);
-            if (((d1c) childAt.getLayoutParams()).b != 2 && childAt != toolbar.a) {
-                toolbar.removeViewAt(childCount);
-                toolbar.V.add(childAt);
-            }
-        }
-        toolbar.requestLayout();
-        p47Var.C = true;
-        p47Var.n.p(false);
-        KeyEvent.Callback callback = toolbar.r;
-        if (callback instanceof wl2) {
-            ((wl2) callback).onActionViewExpanded();
-        }
-        toolbar.t();
-        return true;
-    }
-
-    @Override // f57
-    public final void j() {
-        if (this.b != null) {
-            l47 l47Var = this.a;
-            if (l47Var != null) {
-                int size = l47Var.f.size();
-                for (int i = 0; i < size; i++) {
-                    if (this.a.getItem(i) == this.b) {
-                        return;
-                    }
-                }
-            }
-            e(this.b);
-        }
-    }
-
-    @Override // f57
-    public final void k(Context context, l47 l47Var) {
-        p47 p47Var;
-        l47 l47Var2 = this.a;
-        if (l47Var2 != null && (p47Var = this.b) != null) {
-            l47Var2.d(p47Var);
-        }
-        this.a = l47Var;
-    }
-
-    @Override // f57
-    public final void f(l47 l47Var, boolean z) {
     }
 }

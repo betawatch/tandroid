@@ -1,70 +1,105 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.LinearGradient;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Shader;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.os.Build;
 import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class pb5 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ View f;
+public final class pb5 implements x89 {
+    private final Path a = new Path();
+    public final Paint b;
+    public final /* synthetic */ jc5 c;
 
-    public /* synthetic */ pb5(View view, int i, int i2, int i3, int i4, byte b) {
-        this.a = b;
-        this.f = view;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
+    public pb5(jc5 jc5Var) {
+        this.c = jc5Var;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        paint.setColor(-14603467);
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        int i = this.e;
-        int i2 = this.d;
-        int i3 = this.c;
-        int i4 = this.b;
-        View view = this.f;
-        switch (b) {
-            case 0:
-                qb5 qb5Var = (qb5) view;
-                qb5Var.M = fn2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i4, i3);
-                qb5Var.N = fn2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i);
-                qb5Var.G.setColorFilter(new PorterDuffColorFilter(qb5Var.M, PorterDuff.Mode.MULTIPLY));
-                qb5Var.F.setColor(qb5Var.M);
-                qb5Var.r.setColor(qb5Var.N);
-                qb5Var.K.d(fn2.o(qb5Var.N, 38));
-                qb5Var.invalidate();
-                break;
-            case 1:
-                mc5 mc5Var = (mc5) view;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                mc5Var.B0 = fn2.f(floatValue, i4, i3);
-                int f = fn2.f(floatValue, i2, i);
-                mc5Var.D0 = f;
-                mc5Var.T.setColor(f);
-                if (mc5Var.S > 0.0f) {
-                    mc5Var.invalidate();
-                    break;
-                }
-                break;
-            default:
-                v3b v3bVar = (v3b) view;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                v3bVar.r = fn2.f(floatValue2, i4, i3);
-                v3bVar.s = fn2.f(floatValue2, i2, i);
-                v3bVar.E = new LinearGradient(0.0f, 0.0f, 255.0f, 0.0f, new int[]{v3bVar.r, v3bVar.s}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-                v3bVar.invalidate();
-                break;
+    @Override // x89
+    public final void j(View view, m99 m99Var, boolean z, boolean z2) {
+        TLRPC.TL_messageEntityCustomEmoji tL_messageEntityCustomEmoji = new TLRPC.TL_messageEntityCustomEmoji();
+        String str = m99Var.f;
+        if (str == null) {
+            str = "👍";
         }
+        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
+        tL_textWithEntities.text = str;
+        long j = m99Var.g;
+        if (j != 0) {
+            tL_messageEntityCustomEmoji.document_id = j;
+            tL_messageEntityCustomEmoji.offset = 0;
+            tL_messageEntityCustomEmoji.length = str.length();
+            tL_textWithEntities.entities.add(tL_messageEntityCustomEmoji);
+        }
+        jc5 jc5Var = this.c;
+        jc5Var.o1(tL_textWithEntities);
+        pa5 pa5Var = jc5Var.w1;
+        if (pa5Var.o()) {
+            pa5Var.k();
+        } else {
+            pa5Var.l();
+        }
+        k63 reactionsWindow = jc5Var.z1.getReactionsWindow();
+        if (reactionsWindow == null || reactionsWindow.r) {
+            return;
+        }
+        jc5Var.z1.getReactionsWindow().e();
+        jc5Var.z1.k();
+    }
+
+    @Override // x89
+    public final boolean k() {
+        return false;
+    }
+
+    @Override // x89
+    public final boolean l() {
+        return false;
+    }
+
+    @Override // x89
+    public final void q(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
+        Paint paint = this.b;
+        if (f > 0.0f) {
+            canvas.drawRoundRect(rectF, f, f, paint);
+        } else {
+            canvas.drawRect(rectF, paint);
+        }
+        if (Build.VERSION.SDK_INT < 29 || !canvas.isHardwareAccelerated()) {
+            return;
+        }
+        jc5 jc5Var = this.c;
+        if (jc5Var.C4 != null) {
+            canvas.save();
+            if (f > 0.0f) {
+                this.a.rewind();
+                this.a.addRoundRect(rectF, f, f, Path.Direction.CW);
+                this.a.close();
+                canvas.clipPath(this.a);
+            } else {
+                canvas.clipRect(rectF);
+            }
+            canvas.translate(-jc5Var.z1.getX(), -jc5Var.z1.getY());
+            float f4 = jc5Var.D4;
+            canvas.scale(f4, f4);
+            canvas.drawRenderNode(jc5Var.C4);
+            canvas.restore();
+        }
+    }
+
+    @Override // x89
+    public final boolean t() {
+        return true;
+    }
+
+    @Override // x89
+    public final void r() {
     }
 }

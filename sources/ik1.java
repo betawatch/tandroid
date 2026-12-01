@@ -1,43 +1,37 @@
 // default package
 
-import java.util.Iterator;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class ik1 implements Iterator {
-    public final int a;
-    public boolean b;
-    public int c;
+public final class ik1 extends xo5 {
+    public final String b;
+    public final boolean c;
+    public final boolean d;
+    public final String[] e;
+    public final xo5[] f;
 
-    public ik1(char c, char c2) {
-        this.a = c2;
-        boolean z = xt5.b(c, c2) <= 0;
-        this.b = z;
-        this.c = z ? c : c2;
+    public ik1(String str, boolean z, boolean z2, String[] strArr, xo5[] xo5VarArr) {
+        super("CTOC");
+        this.b = str;
+        this.c = z;
+        this.d = z2;
+        this.e = strArr;
+        this.f = xo5VarArr;
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return this.b;
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        int i = this.c;
-        if (i != this.a) {
-            this.c = i + 1;
-        } else {
-            if (!this.b) {
-                d85.m();
-                return null;
-            }
-            this.b = false;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return Character.valueOf((char) i);
+        if (obj == null || ik1.class != obj.getClass()) {
+            return false;
+        }
+        ik1 ik1Var = (ik1) obj;
+        return this.c == ik1Var.c && this.d == ik1Var.d && this.b.equals(ik1Var.b) && Arrays.equals(this.e, ik1Var.e) && Arrays.equals(this.f, ik1Var.f);
     }
 
-    @Override // java.util.Iterator
-    public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    public final int hashCode() {
+        return this.b.hashCode() + ((((527 + (this.c ? 1 : 0)) * 31) + (this.d ? 1 : 0)) * 31);
     }
 }

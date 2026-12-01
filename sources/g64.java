@@ -1,26 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class g64 {
-    public final char a;
-    public final String b;
-    public final byte c;
-    public final int d;
+public abstract class g64 extends ty2 {
+    public static final /* synthetic */ int f = 0;
+    public long c;
+    public boolean d;
+    public js e;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public g64(String str, int i, int i2) {
-        this.b = str;
-        this.a = i;
-        this.c = i2;
-        this.d = -1;
+    public final void f(boolean z) {
+        long j = this.c - (z ? 4294967296L : 1L);
+        this.c = j;
+        if (j > 0 || !this.d) {
+            return;
+        }
+        shutdown();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public g64(int i, int i2, int i3, String str) {
-        this.b = str;
-        this.a = i;
-        this.c = i2;
-        this.d = i3;
+    public final void g(boolean z) {
+        this.c = (z ? 4294967296L : 1L) + this.c;
+        if (z) {
+            return;
+        }
+        this.d = true;
     }
+
+    public abstract long h();
+
+    public final boolean i() {
+        js jsVar = this.e;
+        if (jsVar == null) {
+            return false;
+        }
+        hq3 hq3Var = (hq3) (jsVar.isEmpty() ? null : jsVar.removeFirst());
+        if (hq3Var == null) {
+            return false;
+        }
+        hq3Var.run();
+        return true;
+    }
+
+    public abstract void shutdown();
 }

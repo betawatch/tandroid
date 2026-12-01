@@ -1,126 +1,48 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import org.telegram.ui.Components.RadialProgress2;
+import android.util.SparseBooleanArray;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class mk8 extends Drawable {
-    public final TextPaint a;
-    public final TextPaint b;
-    public RadialProgress2 c;
-    public boolean d;
-    public StaticLayout g;
-    public StaticLayout h;
-    public String e = "";
-    public CharSequence f = "";
-    public int m = -1;
-    public final int i = hl.M(64.0f);
-    public final int j = hl.M(10.66f);
-    public final int k = hl.M(12.0f);
-    public final int l = hl.M(4.0f);
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class mk8 {
+    public static final km4 b;
+    public static final km4 c;
+    public final z31 a;
+
+    static {
+        SparseBooleanArray sparseBooleanArray = new SparseBooleanArray();
+        for (int i : new int[]{16, 17, 18, 21, 22, 23, 28, 30}) {
+            x1f.p(!false);
+            sparseBooleanArray.append(i, true);
+        }
+        x1f.p(!false);
+        b = new km4(sparseBooleanArray);
+        SparseBooleanArray sparseBooleanArray2 = new SparseBooleanArray();
+        for (int i2 : new int[]{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 19, 31, 20, 24, 25, 33, 26, 34, 35, 27, 29, 32}) {
+            x1f.p(!false);
+            sparseBooleanArray2.append(i2, true);
+        }
+        x1f.p(!false);
+        c = new km4(sparseBooleanArray2);
+    }
+
+    public mk8(nk8 nk8Var) {
+        z31 z31Var = new z31();
+        this.a = z31Var;
+        z31Var.c(nk8Var.a);
+    }
+
+    public final void a(int i, boolean z) {
+        if (z) {
+            this.a.b(i);
+        }
+    }
+
+    public final nk8 b() {
+        return new nk8(this.a.f());
+    }
 
     public mk8() {
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        textPaint.setTextSize(hl.M(15.0f));
-        textPaint.setTypeface(hl.o());
-        TextPaint textPaint2 = new TextPaint(1);
-        this.b = textPaint2;
-        textPaint2.setTextSize(hl.M(13.0f));
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        boolean z = this.d;
-        TextPaint textPaint = this.b;
-        TextPaint textPaint2 = this.a;
-        if (z) {
-            int alpha = textPaint2.getAlpha();
-            int alpha2 = textPaint.getAlpha();
-            textPaint2.setColor(xrb.w0(null, xrb.G6, false));
-            textPaint2.setAlpha(alpha);
-            textPaint.setColor(xrb.w0(null, xrb.y6, false));
-            textPaint.setAlpha(alpha2);
-        }
-        int width = getBounds().width();
-        int i = this.i;
-        if (width > 0 && (width != this.m || this.g == null || this.h == null)) {
-            this.m = width;
-            int i2 = (width - i) - this.k;
-            if (i2 <= 0) {
-                this.g = null;
-                this.h = null;
-            } else {
-                float f = i2;
-                CharSequence ellipsize = TextUtils.ellipsize(this.e, textPaint2, f, TextUtils.TruncateAt.MIDDLE);
-                CharSequence ellipsize2 = TextUtils.ellipsize(this.f, textPaint, f, TextUtils.TruncateAt.END);
-                Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
-                this.g = new StaticLayout(ellipsize, textPaint2, i2, alignment, 1.0f, 0.0f, false);
-                this.h = new StaticLayout(ellipsize2, textPaint, i2, alignment, 1.0f, 0.0f, false);
-            }
-        }
-        if (this.g == null || this.h == null) {
-            return;
-        }
-        Rect bounds = getBounds();
-        float f2 = bounds.left + i;
-        float f3 = bounds.top + this.j;
-        this.c.p(hl.M(10.0f) + bounds.left, hl.M(9.0f) + bounds.top, hl.M(42.0f) + hl.M(10.0f) + bounds.left, hl.M(42.0f) + hl.M(9.0f) + bounds.top);
-        canvas.save();
-        canvas.translate(f2, f3);
-        this.g.draw(canvas);
-        canvas.restore();
-        canvas.save();
-        canvas.translate(f2, this.g.getHeight() + f3 + this.l);
-        this.h.draw(canvas);
-        canvas.restore();
-        this.c.draw(canvas);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        Paint.FontMetricsInt fontMetricsInt = this.a.getFontMetricsInt();
-        int i = fontMetricsInt.descent - fontMetricsInt.ascent;
-        int i2 = this.j;
-        int i3 = i + i2 + this.l;
-        Paint.FontMetricsInt fontMetricsInt2 = this.b.getFontMetricsInt();
-        return (fontMetricsInt2.descent - fontMetricsInt2.ascent) + i3 + i2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        this.m = -1;
-        this.g = null;
-        this.h = null;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.c.E = i / 255.0f;
-        this.a.setAlpha(i);
-        this.b.setAlpha(i);
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
-        this.b.setColorFilter(colorFilter);
-        invalidateSelf();
+        this.a = new z31();
     }
 }

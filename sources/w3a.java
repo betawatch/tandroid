@@ -1,600 +1,239 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.PorterDuff;
+import android.graphics.ColorFilter;
+import android.graphics.CornerPathEffect;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.HashSet;
+import java.util.Locale;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class w3a extends FrameLayout implements qrb {
-    public ShapeDrawable E;
-    public int F;
-    public final /* synthetic */ f5a G;
-    public final /* synthetic */ f5a H;
-    public final FrameLayout a;
-    public final ImageView b;
-    public final ImageView c;
-    public final rj3 d;
-    public final View e;
-    public final uz9 f;
-    public final py h;
-    public t4a n;
-    public float r;
-    public ValueAnimator s;
-    public q0a w;
-    public boolean x;
-    public boolean y;
+public final class w3a extends Drawable {
+    public final boolean a;
+    public final Runnable b;
+    public final Paint c = new Paint(1);
+    public final Paint d;
+    public r69 e;
+    private final Path f;
+    public final spb g;
+    private final Path h;
+    private final Path i;
+    public boolean j;
+    public int k;
+    public final lm l;
+    public final lm m;
+    public final lm n;
+    public final lm o;
+    public final tl4 p;
+    public boolean q;
+    public final RectF r;
+    public final RectF s;
+    public float t;
+    public long u;
+    public float v;
+    public boolean w;
+    public final w0a x;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public w3a(f5a f5aVar, Context context, boolean z) {
-        super(context);
-        trb trbVar = f5aVar.a1;
-        this.H = f5aVar;
-        this.G = f5aVar;
-        final byte b = 0;
-        this.x = false;
-        final byte b2 = 1;
-        setClickable(true);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.a = frameLayout;
-        if (z) {
-            vsb.h(xrb.G8, trbVar, this);
-        }
-        int M = hl.M(18.0f);
-        int i = xrb.zf;
-        Drawable b0 = xrb.b0(M, xrb.v0(i, trbVar));
-        rsb M2 = vsb.M(i);
-        frameLayout.setBackground(b0);
-        vsb.j(frameLayout, b0, M2, null, trbVar);
-        frameLayout.setClipToOutline(true);
-        float M3 = hl.M(18.0f);
-        yi yiVar = xlc.a;
-        frameLayout.setOutlineProvider(new vlc(0, M3));
-        addView(frameLayout, rwe.d(-1, 36.0f, 55, 8.0f, 12.0f, 8.0f, 8.0f));
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
-        imageView.setScaleType(scaleType);
-        uz9 uz9Var = new uz9();
-        this.f = uz9Var;
-        uz9Var.c(0, false, false);
-        int i2 = xrb.Bf;
-        uz9Var.a(xrb.v0(i2, trbVar));
-        imageView.setImageDrawable(uz9Var);
-        imageView.setOnClickListener(new View.OnClickListener(this) { // from class: q4a
-            public final /* synthetic */ w3a b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b3 = b;
-                w3a w3aVar = this.b;
-                switch (b3) {
-                    case 0:
-                        py pyVar = w3aVar.h;
-                        if (w3aVar.f.k == 1) {
-                            pyVar.setText("");
-                            w3aVar.G.v(null, true, false);
-                            t4a t4aVar = w3aVar.n;
-                            if (t4aVar != null) {
-                                t4aVar.L1(null);
-                                w3aVar.n.M1(true, true);
-                                w3aVar.n.J1();
-                            }
-                            pyVar.clearAnimation();
-                            pyVar.animate().translationX(0.0f).setInterpolator(v43.h).start();
-                            w3aVar.b(false);
-                            break;
-                        }
-                        break;
-                    case 1:
-                        f5a f5aVar2 = w3aVar.G;
-                        if (!f5aVar2.t()) {
-                            f5aVar2.p();
-                            w3aVar.h.requestFocus();
-                            f5aVar2.u(0, 0);
-                            break;
-                        }
-                        break;
-                    default:
-                        py pyVar2 = w3aVar.h;
-                        pyVar2.setText("");
-                        w3aVar.G.v(null, true, false);
-                        t4a t4aVar2 = w3aVar.n;
-                        if (t4aVar2 != null) {
-                            t4aVar2.L1(null);
-                            w3aVar.n.M1(true, true);
-                        }
-                        pyVar2.clearAnimation();
-                        pyVar2.animate().translationX(0.0f).setInterpolator(v43.h).start();
-                        w3aVar.b(false);
-                        break;
-                }
-            }
-        });
-        imageView.setClickable(false);
-        imageView.setImportantForAccessibility(2);
-        frameLayout.addView(imageView, rwe.e(36, 36, 51));
-        rj3 rj3Var = new rj3(this, context, z);
-        this.d = rj3Var;
-        frameLayout.addView(rj3Var, rwe.d(-1, -1.0f, lq7.D1, 36.0f, 0.0f, 0.0f, 0.0f));
-        py pyVar = new py(this, context, trbVar, (byte) 3);
-        this.h = pyVar;
-        pyVar.addTextChangedListener(new xj6(this, (byte) 10));
-        pyVar.setBackground(null);
-        pyVar.setPadding(0, 0, hl.M(4.0f), 0);
-        pyVar.setTextSize(1, 16.0f);
-        pyVar.setHint(xd6.M0(2131745556, null));
-        vsb.D(pyVar, i2, trbVar);
-        vsb.X(pyVar, xrb.G6, trbVar);
-        pyVar.setImeOptions(268435459);
-        vsb.l(pyVar, 30, xrb.Di, trbVar);
-        pyVar.setCursorSize(hl.M(20.0f));
-        pyVar.setGravity(19);
-        pyVar.setCursorWidth(1.5f);
-        pyVar.setMaxLines(1);
-        pyVar.setSingleLine(true);
-        pyVar.setLines(1);
-        pyVar.setTranslationY(hl.M(-1.0f));
-        rj3Var.addView(pyVar, rwe.d(-1, -1.0f, lq7.D1, 0.0f, 0.0f, 32.0f, 0.0f));
-        if (z) {
-            View view = new View(context);
-            this.e = view;
-            Drawable e = b00.e(context, R.drawable.gradient_right);
-            vsb.x(this, e, i, trbVar, PorterDuff.Mode.MULTIPLY);
-            view.setBackground(e);
-            view.setAlpha(0.0f);
-            rj3Var.addView(view, rwe.e(18, -1, 3));
-        }
-        setOnClickListener(new View.OnClickListener(this) { // from class: q4a
-            public final /* synthetic */ w3a b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view2) {
-                byte b3 = b2;
-                w3a w3aVar = this.b;
-                switch (b3) {
-                    case 0:
-                        py pyVar2 = w3aVar.h;
-                        if (w3aVar.f.k == 1) {
-                            pyVar2.setText("");
-                            w3aVar.G.v(null, true, false);
-                            t4a t4aVar = w3aVar.n;
-                            if (t4aVar != null) {
-                                t4aVar.L1(null);
-                                w3aVar.n.M1(true, true);
-                                w3aVar.n.J1();
-                            }
-                            pyVar2.clearAnimation();
-                            pyVar2.animate().translationX(0.0f).setInterpolator(v43.h).start();
-                            w3aVar.b(false);
-                            break;
-                        }
-                        break;
-                    case 1:
-                        f5a f5aVar2 = w3aVar.G;
-                        if (!f5aVar2.t()) {
-                            f5aVar2.p();
-                            w3aVar.h.requestFocus();
-                            f5aVar2.u(0, 0);
-                            break;
-                        }
-                        break;
-                    default:
-                        py pyVar22 = w3aVar.h;
-                        pyVar22.setText("");
-                        w3aVar.G.v(null, true, false);
-                        t4a t4aVar2 = w3aVar.n;
-                        if (t4aVar2 != null) {
-                            t4aVar2.L1(null);
-                            w3aVar.n.M1(true, true);
-                        }
-                        pyVar22.clearAnimation();
-                        pyVar22.animate().translationX(0.0f).setInterpolator(v43.h).start();
-                        w3aVar.b(false);
-                        break;
-                }
-            }
-        });
-        ImageView imageView2 = new ImageView(context);
-        this.c = imageView2;
-        imageView2.setScaleType(scaleType);
-        imageView2.setImageDrawable(new d7(this));
-        int i3 = xrb.i6;
-        hf0 f0 = xrb.f0(xrb.v0(i3, trbVar), 1, hl.M(15.0f));
-        rsb M4 = vsb.M(i3);
-        imageView2.setBackground(f0);
-        vsb.j(imageView2, f0, null, M4, trbVar);
-        imageView2.setAlpha(0.0f);
-        final byte b3 = 2;
-        imageView2.setOnClickListener(new View.OnClickListener(this) { // from class: q4a
-            public final /* synthetic */ w3a b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view2) {
-                byte b32 = b3;
-                w3a w3aVar = this.b;
-                switch (b32) {
-                    case 0:
-                        py pyVar2 = w3aVar.h;
-                        if (w3aVar.f.k == 1) {
-                            pyVar2.setText("");
-                            w3aVar.G.v(null, true, false);
-                            t4a t4aVar = w3aVar.n;
-                            if (t4aVar != null) {
-                                t4aVar.L1(null);
-                                w3aVar.n.M1(true, true);
-                                w3aVar.n.J1();
-                            }
-                            pyVar2.clearAnimation();
-                            pyVar2.animate().translationX(0.0f).setInterpolator(v43.h).start();
-                            w3aVar.b(false);
-                            break;
-                        }
-                        break;
-                    case 1:
-                        f5a f5aVar2 = w3aVar.G;
-                        if (!f5aVar2.t()) {
-                            f5aVar2.p();
-                            w3aVar.h.requestFocus();
-                            f5aVar2.u(0, 0);
-                            break;
-                        }
-                        break;
-                    default:
-                        py pyVar22 = w3aVar.h;
-                        pyVar22.setText("");
-                        w3aVar.G.v(null, true, false);
-                        t4a t4aVar2 = w3aVar.n;
-                        if (t4aVar2 != null) {
-                            t4aVar2.L1(null);
-                            w3aVar.n.M1(true, true);
-                        }
-                        pyVar22.clearAnimation();
-                        pyVar22.animate().translationX(0.0f).setInterpolator(v43.h).start();
-                        w3aVar.b(false);
-                        break;
-                }
-            }
-        });
-        frameLayout.addView(imageView2, rwe.e(36, 36, 53));
-        if (uk5.d) {
-            return;
-        }
-        a();
+    public w3a(Runnable runnable, boolean z) {
+        Paint paint = new Paint(1);
+        this.d = paint;
+        Path path = new Path();
+        this.f = path;
+        this.g = new spb(ve6.M0(2131745401, null), 14.0f, null);
+        Path path2 = new Path();
+        this.h = path2;
+        Path path3 = new Path();
+        this.i = path3;
+        this.k = 1;
+        this.r = new RectF();
+        this.s = new RectF();
+        this.x = new w0a(this, (byte) 8);
+        this.b = runnable;
+        this.a = z;
+        q53 q53Var = q53.h;
+        lm lmVar = new lm(runnable, 360L, q53Var, 0);
+        this.l = lmVar;
+        lmVar.e(true, 0.0f);
+        this.m = new lm(runnable, 320L, q53Var, 0);
+        this.n = new lm(runnable, 200L, q53Var, 0);
+        lm lmVar2 = new lm(runnable, 360L, q53Var, 0);
+        this.o = lmVar2;
+        lmVar2.e(true, 0.0f);
+        tl4 tl4Var = new tl4(runnable);
+        this.p = tl4Var;
+        tl4Var.B = 0.3f;
+        tl4Var.m(0.4f, 650L, 1.6f, q53Var);
+        tl4Var.x(gl.o1("fonts/num.otf"));
+        tl4Var.w(gl.M(16.0f));
+        c(false, 2.0f);
+        tl4Var.u(-1);
+        tl4Var.b = 17;
+        paint.setPathEffect(new CornerPathEffect(gl.M(1.66f)));
+        path2.moveTo(gl.M(8.66f), -gl.M(6.33f));
+        path2.lineTo(0.0f, 0.0f);
+        path2.lineTo(gl.M(8.66f), gl.M(6.33f));
+        path2.close();
+        path3.moveTo(0.0f, -gl.M(6.33f));
+        path3.lineTo(gl.M(8.66f), 0.0f);
+        path3.lineTo(0.0f, gl.M(6.33f));
+        path3.close();
+        this.q = (z || fg7.e1().getBoolean("seekSpeedHintShowed", false)) ? false : true;
+        path.moveTo(-gl.M(6.5f), 0.0f);
+        path.lineTo(0.0f, -gl.M(6.33f));
+        path.lineTo(gl.M(6.5f), 0.0f);
+        path.close();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:28:0x0046  */
-    /* JADX WARN: Removed duplicated region for block: B:31:0x0049  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a() {
-        f5a f5aVar = this.G;
-        int i = f5aVar.a0;
-        if (this.n != null || getContext() == null) {
-            return;
-        }
-        int i2 = 2;
-        final byte b = 1;
-        if (i == 1 || i == 11 || i == 2 || i == 0 || i == 12 || i == 4 || i == 10 || i == 9 || i == 14) {
-            final byte b2 = 0;
-            if (i != 0) {
-                if (i != 4) {
-                    if (i != 12) {
-                        i2 = 0;
-                    }
-                }
-                t4a t4aVar = new t4a(this, getContext(), i2, f5aVar.a1);
-                this.n = t4aVar;
-                t4aVar.setShownButtonsAtStart(i != 4 ? 6.5f : 4.5f);
-                t4a t4aVar2 = this.n;
-                py pyVar = this.h;
-                t4aVar2.setDontOccupyWidth((int) pyVar.getPaint().measureText(((Object) pyVar.getHint()) + ""));
-                this.n.setOnScrollIntoOccupiedWidth(new ngc(this) { // from class: r4a
-                    public final /* synthetic */ w3a b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override // ngc
-                    public final void a(Object obj) {
-                        byte b3 = b2;
-                        w3a w3aVar = this.b;
-                        switch (b3) {
-                            case 0:
-                                Integer num = (Integer) obj;
-                                w3aVar.h.setTranslationX(-Math.max(0, num.intValue()));
-                                w3aVar.b(num.intValue() > 0);
-                                w3aVar.d(false);
-                                break;
-                            default:
-                                l6b l6bVar = (l6b) obj;
-                                l6b selectedCategory = w3aVar.n.getSelectedCategory();
-                                f5a f5aVar2 = w3aVar.G;
-                                if (selectedCategory != l6bVar) {
-                                    f5aVar2.v(l6bVar.a, false, false);
-                                    w3aVar.n.L1(l6bVar);
-                                    break;
-                                } else {
-                                    f5aVar2.v(null, false, false);
-                                    w3aVar.n.L1(null);
-                                    break;
-                                }
-                        }
-                    }
-                });
-                this.n.setOnCategoryClick(new ngc(this) { // from class: r4a
-                    public final /* synthetic */ w3a b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override // ngc
-                    public final void a(Object obj) {
-                        byte b3 = b;
-                        w3a w3aVar = this.b;
-                        switch (b3) {
-                            case 0:
-                                Integer num = (Integer) obj;
-                                w3aVar.h.setTranslationX(-Math.max(0, num.intValue()));
-                                w3aVar.b(num.intValue() > 0);
-                                w3aVar.d(false);
-                                break;
-                            default:
-                                l6b l6bVar = (l6b) obj;
-                                l6b selectedCategory = w3aVar.n.getSelectedCategory();
-                                f5a f5aVar2 = w3aVar.G;
-                                if (selectedCategory != l6bVar) {
-                                    f5aVar2.v(l6bVar.a, false, false);
-                                    w3aVar.n.L1(l6bVar);
-                                    break;
-                                } else {
-                                    f5aVar2.v(null, false, false);
-                                    w3aVar.n.L1(null);
-                                    break;
-                                }
-                        }
-                    }
-                });
-                this.a.addView(this.n, rwe.d(-1, -1.0f, lq7.D1, 36.0f, 0.0f, 0.0f, 0.0f));
-            }
-            i2 = 1;
-            t4a t4aVar3 = new t4a(this, getContext(), i2, f5aVar.a1);
-            this.n = t4aVar3;
-            t4aVar3.setShownButtonsAtStart(i != 4 ? 6.5f : 4.5f);
-            t4a t4aVar22 = this.n;
-            py pyVar2 = this.h;
-            t4aVar22.setDontOccupyWidth((int) pyVar2.getPaint().measureText(((Object) pyVar2.getHint()) + ""));
-            this.n.setOnScrollIntoOccupiedWidth(new ngc(this) { // from class: r4a
-                public final /* synthetic */ w3a b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // ngc
-                public final void a(Object obj) {
-                    byte b3 = b2;
-                    w3a w3aVar = this.b;
-                    switch (b3) {
-                        case 0:
-                            Integer num = (Integer) obj;
-                            w3aVar.h.setTranslationX(-Math.max(0, num.intValue()));
-                            w3aVar.b(num.intValue() > 0);
-                            w3aVar.d(false);
-                            break;
-                        default:
-                            l6b l6bVar = (l6b) obj;
-                            l6b selectedCategory = w3aVar.n.getSelectedCategory();
-                            f5a f5aVar2 = w3aVar.G;
-                            if (selectedCategory != l6bVar) {
-                                f5aVar2.v(l6bVar.a, false, false);
-                                w3aVar.n.L1(l6bVar);
-                                break;
-                            } else {
-                                f5aVar2.v(null, false, false);
-                                w3aVar.n.L1(null);
-                                break;
-                            }
-                    }
-                }
-            });
-            this.n.setOnCategoryClick(new ngc(this) { // from class: r4a
-                public final /* synthetic */ w3a b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // ngc
-                public final void a(Object obj) {
-                    byte b3 = b;
-                    w3a w3aVar = this.b;
-                    switch (b3) {
-                        case 0:
-                            Integer num = (Integer) obj;
-                            w3aVar.h.setTranslationX(-Math.max(0, num.intValue()));
-                            w3aVar.b(num.intValue() > 0);
-                            w3aVar.d(false);
-                            break;
-                        default:
-                            l6b l6bVar = (l6b) obj;
-                            l6b selectedCategory = w3aVar.n.getSelectedCategory();
-                            f5a f5aVar2 = w3aVar.G;
-                            if (selectedCategory != l6bVar) {
-                                f5aVar2.v(l6bVar.a, false, false);
-                                w3aVar.n.L1(l6bVar);
-                                break;
-                            } else {
-                                f5aVar2.v(null, false, false);
-                                w3aVar.n.L1(null);
-                                break;
-                            }
-                    }
-                }
-            });
-            this.a.addView(this.n, rwe.d(-1, -1.0f, lq7.D1, 36.0f, 0.0f, 0.0f, 0.0f));
-        }
-    }
-
-    @Override // qrb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(xrb.E8));
+    public final boolean a() {
+        return this.j || this.l.c > 0.0f;
     }
 
     public final void b(boolean z) {
-        if (z == this.x) {
+        this.j = z;
+        this.b.run();
+        r69 r69Var = this.e;
+        if (r69Var == null || !this.q) {
             return;
         }
-        this.x = z;
-        ValueAnimator valueAnimator = this.s;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
+        if (z) {
+            r69Var.C(false);
+        } else {
+            r69Var.stop();
         }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.r, z ? 1.0f : 0.0f);
-        this.s = ofFloat;
-        ofFloat.addUpdateListener(new q79(this, (byte) 18));
-        this.s.setDuration(120L);
-        this.s.setInterpolator(v43.h);
-        this.s.start();
     }
 
-    public final void c(boolean z) {
-        q0a q0aVar = this.w;
+    public final void c(boolean z, float f) {
+        if (Math.floor(this.v * 10.0f) != Math.floor(10.0f * f)) {
+            tl4 tl4Var = this.p;
+            tl4Var.a();
+            tl4Var.t(String.format(Locale.US, "%.1fx", Float.valueOf(Math.abs(f))), z, true);
+            this.v = f;
+        }
+        int i = f > 0.0f ? 1 : -1;
+        this.k = i;
         if (!z) {
-            if (q0aVar != null) {
-                hl.r(q0aVar);
-                this.w = null;
-            }
-            hl.Q3(this.c, false, true);
+            this.m.e(true, i);
+        }
+        this.b.run();
+        if (!this.q || Math.abs(f) <= 3.0f || this.w) {
             return;
         }
-        if (q0aVar == null) {
-            q0a q0aVar2 = new q0a(this, (byte) 7);
-            this.w = q0aVar2;
-            hl.e3(q0aVar2, 340L);
-        }
+        this.w = true;
+        gl.e3(this.x, 2500L);
+        fg7.e1().edit().putBoolean("seekSpeedHintShowed", true).apply();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r6v2 */
-    /* JADX WARN: Type inference failed for: r6v3, types: [boolean, int] */
-    /* JADX WARN: Type inference failed for: r6v5 */
-    public final void d(boolean z) {
-        t4a t4aVar;
-        t4a t4aVar2;
-        uz9 uz9Var = this.f;
-        byte b = uz9Var.k;
-        py pyVar = this.h;
-        if (b != 2 || ((pyVar.length() == 0 && ((t4aVar2 = this.n) == null || t4aVar2.getSelectedCategory() == null)) || z)) {
-            ?? r6 = (pyVar.length() > 0 || ((t4aVar = this.n) != null && t4aVar.w3 > 0.5f && (t4aVar.r3 || t4aVar.getSelectedCategory() != null))) ? 1 : 0;
-            uz9Var.b(r6);
-            ImageView imageView = this.b;
-            imageView.setClickable(r6);
-            imageView.setContentDescription(r6 != 0 ? xd6.M0(2131754874, null) : null);
-            imageView.setImportantForAccessibility(r6 != 0 ? 1 : 2);
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        f5a f5aVar = this.H;
-        xu8 xu8Var = f5aVar.h0;
-        w3a w3aVar = f5aVar.g0;
-        f4a f4aVar = f5aVar.V;
-        if (f4aVar != null) {
-            int measuredWidth = getMeasuredWidth();
-            int measuredHeight = getMeasuredHeight();
-            float x = xu8Var.getX() + w3aVar.getX();
-            float y = xu8Var.getY() + w3aVar.getY();
-            x72 x72Var = (x72) f4aVar;
-            p53 p53Var = (p53) x72Var.b;
-            o53 o53Var = p53Var.a;
-            w79 w79Var = (w79) x72Var.c;
-            RectF rectF = hl.P;
-            rectF.set(0.0f, 0.0f, measuredWidth, measuredHeight);
-            w79Var.getDelegate().j(canvas, rectF, 0.0f, o53Var.getX() + x, (p53Var.z == 1 ? o53Var.getY() - hl.m : o53Var.getY() + p53Var.c.getY()) + y, lq7.d4, true);
-        }
-        super.dispatchDraw(canvas);
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        if (uk5.b(this)) {
-            return;
-        }
-        super.invalidate();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.M(52.0f), TLObject.FLAG_30));
-    }
-
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        if (f != getTranslationY()) {
-            super.setTranslationY(f);
-            if (this.H.V != null) {
-                invalidate();
-            }
-        }
-    }
-
-    @Override // qrb
-    public final void updateColors() {
-        FrameLayout frameLayout;
-        trb trbVar = this.G.a1;
-        try {
-            uz9 uz9Var = this.f;
-            if (uz9Var != null) {
-                uz9Var.a(xrb.v0(xrb.Bf, trbVar));
-            }
-        } catch (Exception e) {
-            ed4.g(e, true);
-        }
-        if (!this.y || (frameLayout = this.a) == null) {
-            return;
-        }
-        int p1 = xrb.p1(0.06f, xrb.v0(xrb.E8, trbVar));
-        if (this.E != null) {
-            Drawable background = frameLayout.getBackground();
-            ShapeDrawable shapeDrawable = this.E;
-            if (background == shapeDrawable) {
-                if (p1 != this.F) {
-                    xrb.A1(p1, shapeDrawable);
-                    frameLayout.invalidate();
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        float c = this.p.c() + gl.M(46.0f);
+        float d = this.l.d(this.j);
+        float e = this.m.e(false, this.k);
+        if (d > 0.0f) {
+            float e2 = this.n.e(false, Math.abs(this.v));
+            long currentTimeMillis = System.currentTimeMillis();
+            float min = Math.min(0.016f, (currentTimeMillis - this.u) / 1000.0f);
+            this.u = currentTimeMillis;
+            this.t = (Math.min(e2, 4.0f) * 1.5f * min) + this.t;
+            this.b.run();
+            float f = c / 2.0f;
+            this.r.set(bounds.centerX() - f, gl.M(9.0f) + bounds.top, bounds.centerX() + f, gl.M(37.0f) + bounds.top);
+            canvas.save();
+            float f2 = d * 0.4f;
+            float f3 = 0.6f + f2;
+            if (bounds.width() < gl.q.x * 0.7f) {
+                f3 *= 0.75f;
+                if (this.a) {
+                    canvas.translate(-gl.M(45.0f), 0.0f);
                 }
-                this.F = p1;
+            }
+            canvas.scale(f3, f3, this.r.centerX(), this.r.top);
+            canvas.translate(0.0f, (1.0f - d) * (-gl.M(15.0f)));
+            canvas.clipRect(this.r);
+            this.c.setColor(ctb.p1(f2, -16777216));
+            RectF rectF = this.r;
+            canvas.drawRoundRect(rectF, rectF.height() / 2.0f, this.r.height() / 2.0f, this.c);
+            this.p.p(this.r);
+            canvas.save();
+            float f4 = -e;
+            canvas.translate(((this.r.centerX() - f) + gl.M(9.0f)) - ((1.0f - Math.max(0.0f, f4)) * gl.M(30.0f)), this.r.centerY());
+            this.d.setColor(ctb.p1(((((((float) Math.sin(this.t * 3.141592653589793d)) / 2.0f) + 1.0f) * 0.75f) + 0.2f) * Math.max(0.0f, f4) * d, -1));
+            canvas.drawPath(this.h, this.d);
+            canvas.translate(gl.M(10.66f), 0.0f);
+            this.d.setColor(ctb.p1(((((((float) Math.sin((this.t + 0.17f) * 3.141592653589793d)) / 2.0f) + 1.0f) * 0.75f) + 0.2f) * Math.max(0.0f, f4) * d, -1));
+            canvas.drawPath(this.h, this.d);
+            canvas.restore();
+            canvas.save();
+            canvas.translate(((-gl.M(28.0f)) / 2.0f) * e, 0.0f);
+            tl4 tl4Var = this.p;
+            tl4Var.C = (int) (d * 255.0f);
+            tl4Var.draw(canvas);
+            canvas.restore();
+            canvas.save();
+            canvas.translate(((1.0f - Math.max(0.0f, e)) * gl.M(30.0f)) + ((this.r.centerX() + f) - gl.M(30.0f)), this.r.centerY());
+            this.d.setColor(ctb.p1(((((((float) Math.sin(this.t * 3.141592653589793d)) / 2.0f) + 1.0f) * 0.75f) + 0.2f) * Math.max(0.0f, e) * d, -1));
+            canvas.drawPath(this.i, this.d);
+            canvas.translate(gl.M(10.66f), 0.0f);
+            this.d.setColor(ctb.p1(((((((float) Math.sin((this.t - 0.17f) * 3.141592653589793d)) / 2.0f) + 1.0f) * 0.75f) + 0.2f) * Math.max(0.0f, e) * d, -1));
+            canvas.drawPath(this.i, this.d);
+            canvas.restore();
+            canvas.restore();
+            float d2 = this.o.d(this.q && this.j);
+            if (d2 > 0.0f) {
+                if (this.e == null) {
+                    r69 r69Var = new r69(R.raw.seek_speed_hint, gl.M(24.0f), gl.M(24.0f), true, null);
+                    this.e = r69Var;
+                    r69Var.E(true);
+                    this.e.setCallback(new in(this, (byte) 10));
+                    this.e.F(1);
+                    this.e.start();
+                }
+                float M = this.g.c + gl.M(54.0f);
+                float M2 = gl.M(32.0f);
+                RectF rectF2 = this.s;
+                float f5 = M / 2.0f;
+                float centerX = bounds.centerX() - f5;
+                RectF rectF3 = this.r;
+                float height = (rectF3.height() * d) + rectF3.top + gl.M(11.0f);
+                float centerX2 = bounds.centerX() + f5;
+                RectF rectF4 = this.r;
+                rectF2.set(centerX, height, centerX2, (rectF4.height() * d) + rectF4.top + gl.M(11.0f) + M2);
+                canvas.save();
+                float f6 = (0.25f * d2) + 0.75f;
+                canvas.scale(f6, f6, this.s.centerX(), this.s.top);
+                this.c.setColor(ctb.p1(d2 * 0.4f, -16777216));
+                canvas.save();
+                canvas.translate(this.s.centerX(), this.s.top);
+                canvas.drawPath(this.f, this.c);
+                canvas.restore();
+                canvas.drawRoundRect(this.s, gl.M(8.0f), gl.M(8.0f), this.c);
+                this.e.setBounds(gl.M(11.0f) + ((int) this.s.left), ((int) this.s.centerY()) - (gl.M(24.0f) / 2), gl.M(35.0f) + ((int) this.s.left), (gl.M(24.0f) / 2) + ((int) this.s.centerY()));
+                this.e.setAlpha((int) (255.0f * d2));
+                if (!this.e.l0) {
+                    this.e.C(true);
+                }
+                this.e.draw(canvas);
+                this.g.c(this.s.left + gl.M(39.0f), this.s.centerY(), d2, -1, canvas);
+                canvas.restore();
             }
         }
-        ShapeDrawable b0 = xrb.b0(hl.M(18.0f), p1);
-        this.E = b0;
-        frameLayout.setBackground(b0);
-        this.F = p1;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

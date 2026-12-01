@@ -1,30 +1,30 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-final class zzao extends vjb implements kt4 {
+final class zzao extends alb implements hu4 {
     int zza;
     final /* synthetic */ zzar zzb;
     final /* synthetic */ String zzc;
     private /* synthetic */ Object zzd;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzao(zzar zzarVar, String str, kx2 kx2Var) {
-        super(2, kx2Var);
+    public zzao(zzar zzarVar, String str, dy2 dy2Var) {
+        super(2, dy2Var);
         this.zzb = zzarVar;
         this.zzc = str;
     }
 
-    @Override // qf0
-    public final kx2 create(Object obj, kx2 kx2Var) {
-        zzao zzaoVar = new zzao(this.zzb, this.zzc, kx2Var);
+    @Override // ag0
+    public final dy2 create(Object obj, dy2 dy2Var) {
+        zzao zzaoVar = new zzao(this.zzb, this.zzc, dy2Var);
         zzaoVar.zzd = obj;
         return zzaoVar;
     }
 
-    @Override // kt4
+    @Override // hu4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzao) create((zzhk) obj, (kx2) obj2)).invokeSuspend(edc.a);
+        return ((zzao) create((zzhk) obj, (dy2) obj2)).invokeSuspend(jec.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:15:0x0038, code lost:
@@ -39,13 +39,13 @@ final class zzao extends vjb implements kt4 {
     
         if (r8 != r2) goto L17;
      */
-    @Override // qf0
+    @Override // ag0
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Object invokeSuspend(Object obj) {
         int i = this.zza;
-        gy2 gy2Var = gy2.a;
+        zy2 zy2Var = zy2.a;
         try {
         } catch (Exception e) {
             zzar zzarVar = this.zzb;
@@ -53,7 +53,7 @@ final class zzao extends vjb implements kt4 {
             obj = zzarVar.zzg(e, this);
         }
         if (i == 0) {
-            e2f.b(obj);
+            l3f.b(obj);
             zzhk zzhkVar = (zzhk) this.zzd;
             zzar zzarVar2 = this.zzb;
             int zza = zzarVar2.zza();
@@ -62,10 +62,10 @@ final class zzao extends vjb implements kt4 {
             obj = new zzhf(37, zzanVar, new Integer(zza)).zza(zzhkVar, this);
         } else {
             if (i != 1) {
-                e2f.b(obj);
+                l3f.b(obj);
                 return (zzat) obj;
             }
-            e2f.b(obj);
+            l3f.b(obj);
         }
         return (zzat) obj;
     }

@@ -1,46 +1,135 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import j$.util.Objects;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public abstract class og0 extends la {
-    public final boolean d;
-    public final boolean e;
-    public final ArrayList f = new ArrayList();
-    public String h;
-    public ng0 n;
-    public mg0 r;
-    public int s;
-    public boolean w;
+public final /* synthetic */ class og0 implements zl5 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    public og0(boolean z, boolean z2) {
-        this.d = z;
-        this.e = z2;
+    public /* synthetic */ og0(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = obj2;
     }
 
-    public final void F() {
-        if (this.r != null) {
-            Utilities.g.a(this.r);
-            this.r = null;
-        }
-        this.s++;
+    @Override // zl5
+    public final void a(tjb tjbVar, RectF rectF) {
+        byte b = this.a;
+        tjbVar.b = true;
     }
 
-    public final void G(String str) {
-        F();
-        if (TextUtils.isEmpty(str)) {
-            this.f.clear();
-            this.w = false;
-            f();
-        } else {
-            this.w = true;
-            gp3 gp3Var = Utilities.g;
-            mg0 mg0Var = new mg0((ff6) this, str, (byte) 0);
-            this.r = mg0Var;
-            gp3Var.d(mg0Var, 400L);
+    @Override // zl5
+    public final void e(Canvas canvas, RectF rectF) {
+        RectF rectF2;
+        RectF rectF3 = rectF;
+        byte b = this.a;
+        Object obj = this.b;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                h3a h3aVar = (h3a) obj2;
+                fl0.a(h3aVar, canvas, rectF3, h3aVar, (FrameLayout) obj);
+                break;
+            case 1:
+                tb9 tb9Var = (tb9) obj2;
+                fl0.a(tb9Var, canvas, rectF3, tb9Var, (FrameLayout) obj);
+                break;
+            case 2:
+                ((mt0) obj2).f.d(canvas, rectF3, (jd) obj);
+                break;
+            case 3:
+                ((l71) obj2).c0.d(canvas, rectF3, (ng0) obj);
+                break;
+            case 4:
+                ga3 ga3Var = (ga3) obj2;
+                b6 b6Var = (b6) obj;
+                int childCount = ga3Var.a.getChildCount();
+                for (int i = 0; i < childCount; i++) {
+                    View childAt = ga3Var.a.getChildAt(i);
+                    if (childAt instanceof tb9) {
+                        tb9 tb9Var2 = (tb9) childAt;
+                        fl0.a(tb9Var2, canvas, rectF3, tb9Var2, b6Var);
+                    }
+                }
+                break;
+            case 5:
+                ((uh5) obj2).n.v(canvas, rectF3, (FrameLayout) obj);
+                break;
+            case 6:
+                ((kp6) obj2).S.v(canvas, rectF3, (g56) obj);
+                break;
+            case 7:
+                gq7 gq7Var = (gq7) obj2;
+                g56 g56Var = (g56) obj;
+                dq7[] dq7VarArr = gq7Var.b;
+                int length = dq7VarArr.length;
+                int i2 = 0;
+                while (i2 < length) {
+                    dq7 dq7Var = dq7VarArr[i2];
+                    cq7 cq7Var = dq7Var.f;
+                    if (cq7Var != null && cq7Var.H && cq7Var.getVisibility() == 0 && cq7Var.getAlpha() > 0.0f) {
+                        float alpha = cq7Var.getAlpha();
+                        if (dq7Var != dq7VarArr[2]) {
+                            if (gq7Var.w.getVisibility() == 0 && gq7Var.w.getAlpha() > 0.0f) {
+                                alpha *= gq7Var.w.getAlpha();
+                            }
+                        }
+                        rectF2 = rectF3;
+                        fl0.b(cq7Var, canvas, rectF2, cq7Var, g56Var, (int) (Math.min(1.0f, alpha) * 255.0f));
+                        i2++;
+                        rectF3 = rectF2;
+                    }
+                    rectF2 = rectF3;
+                    i2++;
+                    rectF3 = rectF2;
+                }
+                break;
+            case 8:
+                ProfileActivity profileActivity = (ProfileActivity) obj2;
+                omc omcVar = (omc) obj;
+                RectF rectF4 = ProfileActivity.Z6;
+                Paint paint = profileActivity.T6;
+                ViewGroup viewGroup = (ViewGroup) profileActivity.fragmentView;
+                yv8 yv8Var = profileActivity.O;
+                float f = (yv8Var == null || yv8Var.getParent() != profileActivity.a) ? 0.0f : profileActivity.W5;
+                if (f < 1.0f) {
+                    ax8 ax8Var = profileActivity.d1;
+                    RectF rectF5 = ProfileActivity.Z6;
+                    if (aoc.c(ax8Var, viewGroup, rectF5) && RectF.intersects(rectF5, rectF3)) {
+                        fl0.a(new xr0(profileActivity, (byte) 8), canvas, rectF3, profileActivity.d1, viewGroup);
+                    }
+                    ru8 ru8Var = profileActivity.a;
+                    Objects.requireNonNull(ru8Var);
+                    fl0.a(new xr0(ru8Var, (byte) 9), canvas, rectF3, profileActivity.a, viewGroup);
+                    omcVar.e(canvas, rectF3);
+                }
+                if (f > 0.0f) {
+                    float y = f < 1.0f ? profileActivity.O.getY() + profileActivity.a.getY() : Float.MAX_VALUE;
+                    paint.setColor(ctb.v0(ctb.a7, profileActivity.A0));
+                    paint.setAlpha((int) (f * 255.0f));
+                    canvas.drawRect(rectF3.left, rectF3.top, rectF3.right, Math.min(rectF3.bottom, y), paint);
+                }
+                profileActivity.O.v(canvas, rectF3, viewGroup);
+                ProfileActivity.E1(profileActivity.u0, canvas, rectF3, viewGroup);
+                ProfileActivity.E1(profileActivity.o0, canvas, rectF3, viewGroup);
+                ProfileActivity.E1(profileActivity.n0, canvas, rectF3, viewGroup);
+                break;
+            case 9:
+                ((l4b) obj2).V.d(canvas, rectF3, (i3b) obj);
+                break;
+            default:
+                ((vmb) obj2).V.d(canvas, rectF3, (i3b) obj);
+                break;
         }
     }
 }

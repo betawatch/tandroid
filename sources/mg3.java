@@ -1,35 +1,46 @@
 // default package
 
-import android.content.Context;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class mg3 extends FrameLayout {
-    public e a;
-    public FrameLayout b;
-    public a c;
-    public ra9 d;
-    public yz9 e;
-    public int f;
-    public final /* synthetic */ ng3 h;
+public final class mg3 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ tg3 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mg3(ng3 ng3Var, Context context) {
-        super(context);
-        this.h = ng3Var;
+    public /* synthetic */ mg3(tg3 tg3Var, byte b) {
+        this.a = b;
+        this.b = tg3Var;
     }
 
-    @Override // android.view.View
-    public final void setTranslationX(float f) {
-        mg3 mg3Var;
-        super.setTranslationX(f);
-        ng3 ng3Var = this.h;
-        mg3[] mg3VarArr = ng3Var.f;
-        if (ng3Var.n && (mg3Var = mg3VarArr[0]) == this) {
-            ng3Var.e.i(Math.abs(mg3Var.getTranslationX()) / mg3VarArr[0].getMeasuredWidth(), mg3VarArr[1].f);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        tg3 tg3Var = this.b;
+        switch (b) {
+            case 0:
+                tg3Var.W3 = 1.0f;
+                tg3Var.Z3 = null;
+                tg3Var.a4 = null;
+                tg3Var.b4 = null;
+                tg3Var.invalidate();
+                break;
+            case 1:
+                tg3Var.X3 = 1.0f;
+                tg3Var.invalidate();
+                break;
+            default:
+                int i = (tg3Var.T2 ? 1 : 0) + (tg3Var.R2 ? 2 : 0) + (tg3Var.S2 ? 4 : 0);
+                int i2 = tg3Var.w4;
+                if (i2 != i) {
+                    tg3Var.G(i2, i);
+                } else {
+                    tg3Var.A4 = false;
+                    tg3Var.y4 = i2;
+                }
+                tg3Var.invalidate();
+                break;
         }
     }
 }

@@ -1,53 +1,65 @@
 // default package
 
+import android.view.KeyEvent;
 import android.view.View;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class qy1 implements hj, fd {
-    public final /* synthetic */ String a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object h;
+public final /* synthetic */ class qy1 implements View.OnKeyListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ oy4 b;
 
-    public /* synthetic */ qy1(ty1 ty1Var, View view, Object obj, String str, Object obj2, uq6 uq6Var, boolean z) {
-        this.c = ty1Var;
-        this.d = view;
-        this.e = obj;
-        this.a = str;
-        this.f = obj2;
-        this.h = uq6Var;
-        this.b = z;
+    public /* synthetic */ qy1(oy4 oy4Var, byte b) {
+        this.a = b;
+        this.b = oy4Var;
     }
 
-    @Override // fd
-    public final void u(id idVar, int i) {
-        lg2 lg2Var = (lg2) this.c;
-        TLRPC.User user = (TLRPC.User) this.d;
-        TLObject tLObject = (TLObject) this.e;
-        TLRPC.TL_chatAdminRights tL_chatAdminRights = (TLRPC.TL_chatAdminRights) this.f;
-        TLRPC.TL_chatBannedRights tL_chatBannedRights = (TLRPC.TL_chatBannedRights) this.h;
-        lg2Var.getClass();
-        lg2Var.w0(user.id, tLObject, tL_chatAdminRights, tL_chatBannedRights, this.a, this.b, lg2Var.e1 == 1 ? 0 : 1, false);
-    }
-
-    @Override // hj
-    public final void y(int i, int i2, boolean z) {
-        ((ty1) this.c).B((View) this.d, this.e, this.a, this.f, z, i, i2, (uq6) this.h, this.b);
-    }
-
-    public /* synthetic */ qy1(lg2 lg2Var, TLRPC.User user, TLObject tLObject, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str, boolean z) {
-        this.c = lg2Var;
-        this.d = user;
-        this.e = tLObject;
-        this.f = tL_chatAdminRights;
-        this.h = tL_chatBannedRights;
-        this.a = str;
-        this.b = z;
+    @Override // android.view.View.OnKeyListener
+    public final boolean onKey(View view, int i, KeyEvent keyEvent) {
+        byte b = this.a;
+        oy4 oy4Var = this.b;
+        switch (b) {
+            case 0:
+                if (i == 4) {
+                    if (keyEvent.getAction() == 1 && !oy4Var.d()) {
+                        oy4Var.c(null);
+                    }
+                    break;
+                }
+                break;
+            case 1:
+                if (i == 4) {
+                    if (keyEvent.getAction() == 1 && !oy4Var.d()) {
+                        oy4Var.c(null);
+                    }
+                    break;
+                }
+                break;
+            case 2:
+                if (i == 4) {
+                    if (keyEvent.getAction() == 1 && !oy4Var.d()) {
+                        oy4Var.c(null);
+                    }
+                    break;
+                }
+                break;
+            case 3:
+                if (i == 4) {
+                    if (keyEvent.getAction() == 1) {
+                        oy4Var.c(null);
+                    }
+                    break;
+                }
+                break;
+            default:
+                if (i == 4) {
+                    if (keyEvent.getAction() == 1) {
+                        oy4Var.c(null);
+                    }
+                    break;
+                }
+                break;
+        }
+        return true;
     }
 }

@@ -1,40 +1,30 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.util.function.LongSupplier;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class it2 extends c4 {
-    public static final Parcelable.Creator<it2> CREATOR = new xqe((byte) 24);
-    public final sq9 a;
-    public final boolean b;
-    public final boolean c;
-    public final int[] d;
-    public final int e;
-    public final int[] f;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class it2 extends ys2 {
+    public long d;
+    public long e;
+    public long f;
 
-    public it2(sq9 sq9Var, boolean z, boolean z2, int[] iArr, int i, int[] iArr2) {
-        this.a = sq9Var;
-        this.b = z;
-        this.c = z2;
-        this.d = iArr;
-        this.e = i;
-        this.f = iArr2;
+    public final jt2 u(mt2 mt2Var) {
+        long j = this.d;
+        r(j >= this.e && j <= this.f, Long.valueOf(j));
+        final long j2 = this.d;
+        jt2 jt2Var = new jt2(s(), new LongSupplier() { // from class: ht2
+            @Override // java.util.function.LongSupplier
+            public final long getAsLong() {
+                return j2;
+            }
+        }, this.e, this.f, this.a);
+        q(mt2Var, jt2Var);
+        return jt2Var;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.k(parcel, 1, this.a, i);
-        u2f.q(parcel, 2, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        u2f.q(parcel, 3, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        u2f.g(parcel, 4, this.d);
-        u2f.q(parcel, 5, 4);
-        parcel.writeInt(this.e);
-        u2f.g(parcel, 6, this.f);
-        u2f.s(parcel, r);
+    public final void v() {
+        this.e = 0L;
+        this.f = Long.MAX_VALUE;
     }
 }

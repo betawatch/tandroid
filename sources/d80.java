@@ -1,40 +1,21 @@
 // default package
 
-import java.io.File;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class d80 {
-    public final c80 a;
-    public final String b;
-    public final File c;
+public final class d80 implements gv7 {
+    public static final d80 a = new d80();
+    public static final qc4 b = qc4.c("processName");
+    public static final qc4 c = qc4.c("pid");
+    public static final qc4 d = qc4.c("importance");
+    public static final qc4 e = qc4.c("defaultProcess");
 
-    public d80(c80 c80Var, String str, File file) {
-        this.a = c80Var;
-        if (str == null) {
-            p4d.j("Null sessionId");
-            throw null;
-        }
-        this.b = str;
-        this.c = file;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof d80)) {
-            return false;
-        }
-        d80 d80Var = (d80) obj;
-        return this.a.equals(d80Var.a) && this.b.equals(d80Var.b) && this.c.equals(d80Var.c);
-    }
-
-    public final int hashCode() {
-        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode();
-    }
-
-    public final String toString() {
-        return "CrashlyticsReportWithSessionId{report=" + this.a + ", sessionId=" + this.b + ", reportFile=" + this.c + "}";
+    @Override // u44
+    public final void a(Object obj, Object obj2) {
+        et8 et8Var = (et8) obj;
+        hv7 hv7Var = (hv7) obj2;
+        hv7Var.a(b, et8Var.a);
+        hv7Var.e(c, et8Var.b);
+        hv7Var.e(d, et8Var.c);
+        hv7Var.d(e, et8Var.d);
     }
 }

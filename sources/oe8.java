@@ -1,552 +1,234 @@
 // default package
 
-import android.app.Activity;
-import android.content.Intent;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
 import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.RectF;
 import android.graphics.SurfaceTexture;
-import android.view.TextureView;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.util.Property;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.WindowManager;
-import java.util.ArrayList;
-import org.telegram.messenger.BringAppForegroundService;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.a;
-import org.telegram.ui.LaunchActivity;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
 import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.z;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class oe8 implements o7, th8 {
-    public final /* synthetic */ PhotoViewer a;
+public final /* synthetic */ class oe8 implements shc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ PhotoViewer b;
 
-    public /* synthetic */ oe8(PhotoViewer photoViewer) {
-        this.a = photoViewer;
+    public /* synthetic */ oe8(PhotoViewer photoViewer, byte b) {
+        this.a = b;
+        this.b = photoViewer;
     }
 
-    @Override // th8
-    public final boolean D() {
-        return (a() && this.a.g0.c()) ? false : true;
-    }
-
-    @Override // th8
-    public final boolean F(boolean z, float f, u2a u2aVar) {
-        boolean a = a();
-        PhotoViewer photoViewer = this.a;
-        if (a) {
-            photoViewer.c4.startRewind(photoViewer.g0, z, f, photoViewer.u1, u2aVar);
-            return true;
-        }
-        jjc jjcVar = photoViewer.G2;
-        if (jjcVar == null) {
-            return false;
-        }
-        photoViewer.c4.startRewind(jjcVar, z, f, photoViewer.u1, u2aVar);
-        return true;
-    }
-
-    @Override // th8
-    public final boolean G() {
-        return this.a.c4.rewinding;
-    }
-
-    @Override // th8
-    public final void I(Rect rect) {
-        ig8 ig8Var;
-        PhotoViewer photoViewer = this.a;
-        RectF rectF = photoViewer.Z8;
-        if (!photoViewer.a9 || (ig8Var = photoViewer.f0) == null || !ig8Var.isAttachedToWindow()) {
-            rect.setEmpty();
-            return;
-        }
-        photoViewer.f0.getLocationOnScreen(new int[2]);
-        rect.set(Math.round(rectF.left + r1[0]), Math.round(rectF.top + r1[1]), Math.round(rectF.right + r1[0]), Math.round(rectF.bottom + r1[1]));
-    }
-
-    @Override // th8
-    public final View J(LaunchActivity launchActivity) {
-        return null;
-    }
-
-    @Override // o7
-    public final void L() {
-        PhotoViewer photoViewer = this.a;
-        if (photoViewer.l3 && photoViewer.P3) {
-            hl.r(photoViewer.y2);
-        }
-    }
-
-    @Override // th8
-    public final View O() {
-        if (a()) {
-            return this.a.g0.getWebView();
-        }
-        return null;
-    }
-
-    @Override // th8
-    public final boolean P() {
-        z zVar;
-        PhotoViewer photoViewer = PhotoViewer.k9;
-        PhotoViewer photoViewer2 = this.a;
-        if (photoViewer != photoViewer2 || !photoViewer2.e || photoViewer2.J3 || photoViewer2.X8 || (zVar = photoViewer2.h0) == null || zVar.getParent() == null) {
-            return false;
-        }
-        PhotoViewer photoViewer3 = this.a;
-        return !photoViewer3.B3 && photoViewer3.m4 == 0;
-    }
-
-    @Override // th8
-    public final void Q(xh8 xh8Var) {
-        PhotoViewer photoViewer = this.a;
-        photoViewer.X8 = true;
-        if (photoViewer.E2) {
-            jjc jjcVar = photoViewer.G2;
-            if (jjcVar != null) {
-                jjcVar.y0(null);
-                photoViewer.G2.z0(null);
-                photoViewer.G2.z0(xh8Var);
-            }
-        } else if (photoViewer.C2 != null) {
-            jjc jjcVar2 = photoViewer.G2;
-            if (jjcVar2 != null) {
-                jjcVar2.z0(null);
-            }
-            hl.C2(photoViewer.C2);
-            jjc jjcVar3 = photoViewer.G2;
-            if (jjcVar3 != null) {
-                jjcVar3.z0(xh8Var);
-            }
-        }
-        try {
-            z zVar = photoViewer.h0;
-            if (zVar == null || zVar.getParent() == null) {
-                return;
-            }
-            ((WindowManager) photoViewer.E.getSystemService("window")).removeViewImmediate(photoViewer.h0);
-        } catch (Exception e) {
-            ed4.g(e, true);
-        }
-    }
-
-    @Override // th8
-    public final int R() {
-        return 0;
-    }
-
-    @Override // th8
-    public final void S() {
-        this.a.c4.cancelRewind();
-    }
-
-    @Override // th8
-    public final int T() {
-        boolean a = a();
-        PhotoViewer photoViewer = this.a;
-        if (a) {
-            return photoViewer.g0.getEmbedWidth();
-        }
-        lf8 lf8Var = photoViewer.z2;
-        return (lf8Var == null || lf8Var.getAspectRatio() <= 0.0f) ? photoViewer.V : Math.round(photoViewer.z2.getAspectRatio() * 1000.0f);
-    }
-
-    @Override // th8
-    public final void U(float f) {
-        this.a.c4.setX(f);
-    }
-
-    @Override // th8
-    public final boolean W() {
-        PhotoViewer photoViewer = this.a;
-        return photoViewer.s2 && i() && !photoViewer.s4;
-    }
-
-    @Override // th8
-    public final boolean X() {
-        return false;
-    }
-
-    @Override // th8
-    public final nj8 Z() {
-        jjc jjcVar;
-        if (a() || (jjcVar = this.a.G2) == null) {
-            return null;
-        }
-        return jjcVar.d;
-    }
-
-    public final boolean a() {
-        PhotoViewer photoViewer = this.a;
-        return photoViewer.s4 && photoViewer.g0 != null;
-    }
-
-    @Override // th8
-    public final void b() {
-        boolean a = a();
-        PhotoViewer photoViewer = this.a;
-        if (a) {
-            photoViewer.g0.e();
-            return;
-        }
-        jjc jjcVar = photoViewer.G2;
-        if (jjcVar != null) {
-            jjcVar.f0();
-        }
-    }
-
-    @Override // th8
-    public final boolean b0() {
-        return false;
-    }
-
-    @Override // th8
-    public final void e0() {
-        this.a.V8 = null;
-        PhotoViewer photoViewer = PhotoViewer.l9;
-        PhotoViewer photoViewer2 = this.a;
-        if (photoViewer == photoViewer2) {
-            photoViewer2.L();
-            MediaController.z().J0();
-            return;
-        }
-        PhotoViewer photoViewer3 = PhotoViewer.k9;
-        PhotoViewer photoViewer4 = this.a;
-        if (photoViewer3 == photoViewer4) {
-            if (photoViewer4.X8) {
-                photoViewer4.X8 = false;
+    @Override // shc
+    public final void a(Object obj) {
+        boolean z;
+        boolean z2;
+        int i;
+        byte b = this.a;
+        byte b2 = 6;
+        boolean z3 = true;
+        PhotoViewer photoViewer = this.b;
+        switch (b) {
+            case 0:
+                i8b i8bVar = (i8b) obj;
+                Drawable[] drawableArr = PhotoViewer.e9;
                 try {
-                    z zVar = photoViewer4.h0;
-                    if (zVar != null && zVar.getParent() == null) {
-                        WindowManager windowManager = (WindowManager) this.a.E.getSystemService("window");
-                        PhotoViewer photoViewer5 = this.a;
-                        windowManager.addView(photoViewer5.h0, photoViewer5.e0);
-                    }
+                    boolean isEmpty = TextUtils.isEmpty(((lr6) photoViewer.g7.get(photoViewer.O4)).i);
+                    l8b l8bVar = photoViewer.o5;
+                    l8bVar.M = true;
+                    l8bVar.F = i8bVar;
+                    Bitmap n = photoViewer.B4.n();
+                    int i2 = photoViewer.B4.V;
+                    i8b i8bVar2 = l8bVar.F;
+                    photoViewer.B4.f0(i8bVar2 == null ? l8bVar.J : (isEmpty || n == null) ? i8bVar2.e() : l8bVar.f(n));
+                    photoViewer.s5.setUndoCutState(true);
+                    photoViewer.k2(true, true);
+                    photoViewer.s5.post(new ie8(photoViewer, b2));
+                    break;
                 } catch (Exception e) {
-                    ed4.g(e, true);
+                    ae4.g(e, true);
+                    return;
                 }
-            }
-            this.a.z(false, false);
-        }
-    }
-
-    @Override // th8
-    public final void g(long j) {
-        boolean a = a();
-        PhotoViewer photoViewer = this.a;
-        if (a) {
-            photoViewer.g0.i(j);
-            return;
-        }
-        jjc jjcVar = photoViewer.G2;
-        if (jjcVar != null) {
-            jjcVar.o0(j);
-        }
-    }
-
-    @Override // th8
-    public final long getDuration() {
-        boolean a = a();
-        PhotoViewer photoViewer = this.a;
-        if (a) {
-            return photoViewer.g0.getVideoDuration();
-        }
-        jjc jjcVar = photoViewer.G2;
-        if (jjcVar != null) {
-            return jjcVar.U();
-        }
-        return 0L;
-    }
-
-    @Override // th8
-    public final boolean i() {
-        boolean a = a();
-        PhotoViewer photoViewer = this.a;
-        if (a) {
-            return photoViewer.g0.H;
-        }
-        jjc jjcVar = photoViewer.G2;
-        return jjcVar != null && jjcVar.c0();
-    }
-
-    @Override // th8
-    public final void j() {
-        boolean a = a();
-        PhotoViewer photoViewer = this.a;
-        if (a) {
-            photoViewer.g0.f();
-            return;
-        }
-        jjc jjcVar = photoViewer.G2;
-        if (jjcVar != null) {
-            jjcVar.g0();
-        }
-    }
-
-    @Override // th8
-    public final long k() {
-        boolean a = a();
-        PhotoViewer photoViewer = this.a;
-        if (a) {
-            return photoViewer.g0.getCurrentPosition();
-        }
-        jjc jjcVar = photoViewer.G2;
-        if (jjcVar != null) {
-            return jjcVar.S();
-        }
-        return 0L;
-    }
-
-    @Override // th8
-    public final void n0() {
-        PhotoViewer photoViewer = this.a;
-        if (photoViewer.J3) {
-            if (PhotoViewer.k9 != null) {
-                PhotoViewer.k9.z(false, true);
-            }
-            vf8 vf8Var = photoViewer.g0;
-            if (vf8Var != null && vf8Var.f != null) {
-                if (a.x) {
-                    try {
-                        vf8Var.getContext().startService(new Intent(a.b, (Class<?>) BringAppForegroundService.class));
-                    } catch (Throwable th) {
-                        ed4.g(th, true);
+            case 1:
+                Drawable[] drawableArr2 = PhotoViewer.e9;
+                p31.F(photoViewer.f0, true).j();
+                break;
+            case 2:
+                Drawable[] drawableArr3 = PhotoViewer.e9;
+                photoViewer.M1.b2 = photoViewer.L1.c();
+                photoViewer.f0.invalidate();
+                int max = Math.max(((Integer) obj).intValue(), photoViewer.M1.d2);
+                float M = (!(photoViewer.M1.I0 instanceof vqb) || max <= 0) ? 0.0f : ((gl.q.y - max) - gl.M(80.0f)) - photoViewer.M1.getSelectedEntityBottom();
+                ValueAnimator valueAnimator = photoViewer.y7;
+                if (valueAnimator != null) {
+                    valueAnimator.cancel();
+                    photoViewer.y7 = null;
+                }
+                if (photoViewer.t4 != 3) {
+                    M = 0.0f;
+                }
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(photoViewer.Y5, M);
+                photoViewer.y7 = ofFloat;
+                ofFloat.addUpdateListener(new ge8(photoViewer, (byte) 9));
+                photoViewer.y7.setDuration(320L);
+                ValueAnimator valueAnimator2 = photoViewer.y7;
+                q53 q53Var = q53.h;
+                valueAnimator2.setInterpolator(q53Var);
+                photoViewer.y7.start();
+                AnimatorSet animatorSet = photoViewer.K1;
+                if (animatorSet != null) {
+                    animatorSet.cancel();
+                }
+                ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
+                ofFloat2.addUpdateListener(new ge8(photoViewer, b2));
+                AnimatorSet animatorSet2 = new AnimatorSet();
+                photoViewer.K1 = animatorSet2;
+                o18 o18Var = photoViewer.M1.b1;
+                Property property = View.TRANSLATION_Y;
+                ObjectAnimator ofFloat3 = ObjectAnimator.ofFloat(o18Var, (Property<o18, Float>) property, (-max) / 2.5f);
+                ObjectAnimator ofFloat4 = ObjectAnimator.ofFloat(photoViewer.M1.S0, (Property<v16, Float>) property, Math.min(0, gl.M(40.0f) + r15));
+                f7 f7Var = photoViewer.M1.V0;
+                Property property2 = View.ALPHA;
+                animatorSet2.playTogether(ofFloat3, ofFloat4, ObjectAnimator.ofFloat(f7Var, (Property<f7, Float>) property2, max > gl.M(20.0f) ? 0.0f : 1.0f), ObjectAnimator.ofFloat(photoViewer.M1.q0, (Property<kz7, Float>) property2, max > gl.M(20.0f) ? 0.0f : 1.0f), ObjectAnimator.ofFloat(photoViewer.M1.r0, (Property<pz7, Float>) property2, max > gl.M(20.0f) ? 0.0f : 1.0f), ofFloat2);
+                animatorSet2.setDuration(320L);
+                animatorSet2.setInterpolator(q53Var);
+                animatorSet2.start();
+                tg8 tg8Var = photoViewer.M1;
+                uz7 uz7Var = tg8Var.k1;
+                if (uz7Var != null) {
+                    if (tg8Var.b2) {
+                        uz7Var.a(R.drawable.input_smile);
+                    } else if (tg8Var.a2) {
+                        uz7Var.a(R.drawable.input_keyboard);
+                    } else {
+                        uz7Var.a(R.drawable.msg_add);
                     }
                 }
-                vf8Var.h.setVisibility(0);
-                ViewGroup viewGroup = (ViewGroup) vf8Var.f.getParent();
-                if (viewGroup != null) {
-                    viewGroup.removeView(vf8Var.f);
+                TextView textView = tg8Var.o1;
+                if (tg8Var.b2 || tg8Var.a2) {
+                    z = false;
+                    z2 = false;
+                } else {
+                    z = true;
+                    z2 = false;
                 }
-                vf8Var.addView(vf8Var.f, 0, rwe.e(-1, -1, 51));
-                wh8 wh8Var = vf8Var.b.V8;
-                if (wh8Var != null) {
-                    wh8Var.a(new bm0((byte) 20));
+                gl.P3(1.0f, textView, z, z2);
+                gl.P3(1.0f, tg8Var.m1, (tg8Var.b2 || tg8Var.a2) ? z2 : true, z2);
+                gl.P3(1.0f, tg8Var.q1, (tg8Var.b2 || tg8Var.a2) ? true : z2, z2);
+                TextView textView2 = tg8Var.p1;
+                if (!tg8Var.b2 && !tg8Var.a2) {
+                    z3 = z2;
                 }
-            }
-            PhotoViewer.k9 = PhotoViewer.l9;
-            PhotoViewer.l9 = null;
-            if (photoViewer.g0 == null) {
-                photoViewer.L3 = true;
-                Bitmap bitmap = photoViewer.C3;
-                if (bitmap != null) {
-                    bitmap.recycle();
-                    photoViewer.C3 = null;
+                gl.P3(1.0f, textView2, z3, z2);
+                break;
+            case 3:
+                SurfaceTexture surfaceTexture = (SurfaceTexture) obj;
+                Drawable[] drawableArr4 = PhotoViewer.e9;
+                okc okcVar = photoViewer.G2;
+                if (okcVar != null && photoViewer.C2 != null) {
+                    if (photoViewer.L3) {
+                        photoViewer.G3 = (byte) 2;
+                    }
+                    okcVar.z0(null);
+                    photoViewer.G2.z0(photoViewer.C2);
+                    photoViewer.C2.setVisibility(0);
+                    photoViewer.F3 = false;
+                    photoViewer.f0.invalidate();
+                    if (photoViewer.G2.c0()) {
+                        gl.e3(new ie8(photoViewer, (byte) 17), 500L);
+                    } else {
+                        photoViewer.Y8 = true;
+                        photoViewer.q(false);
+                    }
                 }
-                photoViewer.F3 = true;
-            }
-            photoViewer.J3 = false;
-            View view = photoViewer.E2 ? photoViewer.D2 : photoViewer.C2;
-            if (photoViewer.g0 == null && view != null) {
-                hl.C2(view);
-                view.setVisibility(4);
-                photoViewer.z2.addView(view);
-            }
-            if (a.x) {
-                try {
-                    photoViewer.E.startService(new Intent(a.b, (Class<?>) BringAppForegroundService.class));
-                } catch (Throwable th2) {
-                    ed4.g(th2, true);
+                if (surfaceTexture != null) {
+                    surfaceTexture.release();
+                    break;
                 }
-            }
-            if (photoViewer.g0 != null) {
-                photoViewer.l6 = 0.0f;
-            } else if (view != null) {
-                photoViewer.B3 = true;
-                o99 u0 = photoViewer.u0(false);
-                float f = u0.c / photoViewer.x3.getLayoutParams().width;
-                photoViewer.x3.setScaleX(f);
-                photoViewer.x3.setScaleY(f);
-                photoViewer.x3.setTranslationX(u0.a);
-                photoViewer.x3.setTranslationY(u0.b);
-                view.setScaleX(f);
-                view.setScaleY(f);
-                view.setTranslationX(u0.a - photoViewer.z2.getX());
-                view.setTranslationY(u0.b - photoViewer.z2.getY());
-                hg8 hg8Var = photoViewer.F2;
-                if (hg8Var != null) {
-                    hg8Var.setScaleX(f);
-                    photoViewer.F2.setScaleY(f);
-                    photoViewer.F2.setTranslationX(view.getTranslationX());
-                    photoViewer.F2.setTranslationY(view.getTranslationY());
+                break;
+            case 4:
+                sr6 sr6Var = (sr6) obj;
+                Drawable[] drawableArr5 = PhotoViewer.e9;
+                if (!photoViewer.p5.b.R && (i = photoViewer.O4) >= 0 && i < photoViewer.g7.size() && (photoViewer.g7.get(photoViewer.O4) instanceof sr6)) {
+                    xh8 xh8Var = photoViewer.p5;
+                    hw4 hw4Var = xh8Var.h;
+                    if (hw4Var != null) {
+                        hw4Var.dismiss();
+                        xh8Var.h = null;
+                    }
+                    photoViewer.p5.b.setLoading(true);
+                    Utilities.e.c(new s17(photoViewer, sr6Var, (sr6) photoViewer.g7.get(photoViewer.O4), PhotoViewer.x0(), (byte) 21));
+                    break;
                 }
-                photoViewer.X = 0.0f;
-                cf8 cf8Var = new cf8(photoViewer, f, (byte) 1);
-                view.setOutlineProvider(cf8Var);
-                view.setClipToOutline(true);
-                photoViewer.x3.setOutlineProvider(cf8Var);
-                photoViewer.x3.setClipToOutline(true);
-                hg8 hg8Var2 = photoViewer.F2;
-                if (hg8Var2 != null) {
-                    hg8Var2.setOutlineProvider(cf8Var);
-                    photoViewer.F2.setClipToOutline(true);
+                break;
+            case 5:
+                Integer num = (Integer) obj;
+                Drawable[] drawableArr6 = PhotoViewer.e9;
+                Object obj2 = photoViewer.g7.get(photoViewer.O4);
+                if (obj2 instanceof sr6) {
+                    ((sr6) obj2).x = num.intValue();
+                } else if (obj2 instanceof wr6) {
+                    ((wr6) obj2).x = num.intValue();
                 }
-            }
-            try {
-                photoViewer.e = true;
-                photoViewer.f = true;
-                ((WindowManager) photoViewer.E.getSystemService("window")).addView(photoViewer.h0, photoViewer.e0);
-                Activity activity = photoViewer.E;
-                if (activity instanceof LaunchActivity) {
-                    ((LaunchActivity) activity).a1.add(photoViewer.t1);
+                if (num.intValue() != 0 && !photoViewer.d.w(photoViewer.O4)) {
+                    photoViewer.V1();
                 }
-                ng8 ng8Var = photoViewer.c5;
-                if (ng8Var != null && !ng8Var.s) {
-                    ng8Var.a.v0(false, false);
+                photoViewer.W1.setTimer(num.intValue());
+                break;
+            case 6:
+                Integer num2 = (Integer) obj;
+                Drawable[] drawableArr7 = PhotoViewer.e9;
+                FrameLayout frameLayout = photoViewer.X7;
+                if (frameLayout != null && frameLayout.getVisibility() != 8) {
+                    photoViewer.X7.setTranslationY(photoViewer.Q0.getTranslationY() - (photoViewer.V1.getAlpha() * m00.d(46.0f, photoViewer.V1.getEditTextHeight(), 0)));
                 }
-            } catch (Exception e) {
-                ed4.g(e, true);
-            }
-            if (photoViewer.E2) {
-                d74 d74Var = photoViewer.G2.d;
-                if (d74Var != null) {
-                    d74Var.s1(null);
+                photoViewer.f1.setTranslationY(photoViewer.V1.getAlpha() * (-m00.d(46.0f, num2.intValue(), 0)));
+                photoViewer.g1.setTranslationY(photoViewer.V1.getAlpha() * (-m00.d(46.0f, num2.intValue(), 0)));
+                photoViewer.h1.setTranslationY(photoViewer.V1.getAlpha() * (-m00.d(46.0f, num2.intValue(), 0)));
+                zb1 zb1Var = photoViewer.V1.N;
+                if (zb1Var != null) {
+                    zb1Var.setTranslationY((-num2.intValue()) - gl.M(14.0f));
+                    break;
                 }
-                photoViewer.G2.y0(photoViewer.D2);
-                photoViewer.D2.setVisibility(4);
-                photoViewer.G3 = (byte) 2;
-                photoViewer.F3 = false;
-                photoViewer.f0.invalidate();
-            }
-            photoViewer.v3 = 4;
+                break;
+            case 7:
+                Integer num3 = (Integer) obj;
+                Drawable[] drawableArr8 = PhotoViewer.e9;
+                Object obj3 = photoViewer.g7.get(photoViewer.O4);
+                if (obj3 instanceof sr6) {
+                    ((sr6) obj3).x = num3.intValue();
+                } else if (obj3 instanceof wr6) {
+                    ((wr6) obj3).x = num3.intValue();
+                }
+                if (num3.intValue() != 0 && !photoViewer.d.w(photoViewer.O4)) {
+                    photoViewer.V1();
+                }
+                photoViewer.V1.setTimer(num3.intValue());
+                break;
+            case 8:
+                Integer num4 = (Integer) obj;
+                Drawable[] drawableArr9 = PhotoViewer.e9;
+                zb1 zb1Var2 = photoViewer.W1.N;
+                if (zb1Var2 != null) {
+                    zb1Var2.setTranslationY(num4.intValue());
+                    break;
+                }
+                break;
+            case 9:
+                Drawable[] drawableArr10 = PhotoViewer.e9;
+                photoViewer.u(0, false);
+                break;
+            default:
+                Drawable[] drawableArr11 = PhotoViewer.e9;
+                photoViewer.u(0, false);
+                break;
         }
-    }
-
-    @Override // th8
-    public final int o0() {
-        boolean a = a();
-        PhotoViewer photoViewer = this.a;
-        if (a) {
-            return photoViewer.g0.getEmbedHeight();
-        }
-        lf8 lf8Var = photoViewer.z2;
-        if (lf8Var == null || lf8Var.getAspectRatio() <= 0.0f) {
-            return photoViewer.W;
-        }
-        return 1000;
-    }
-
-    @Override // th8
-    public final float p0() {
-        boolean a = a();
-        PhotoViewer photoViewer = this.a;
-        if (a) {
-            return photoViewer.g0.getBufferedPosition();
-        }
-        jjc jjcVar = photoViewer.G2;
-        return (jjcVar == null || jjcVar.U() <= 0) ? photoViewer.W8 : Math.max(photoViewer.W8, photoViewer.G2.N() / photoViewer.G2.U());
-    }
-
-    @Override // th8
-    public final int q() {
-        return 0;
-    }
-
-    @Override // th8
-    public final void r(SurfaceTexture surfaceTexture, Bitmap bitmap) {
-        PhotoViewer photoViewer = this.a;
-        photoViewer.X8 = false;
-        try {
-            z zVar = photoViewer.h0;
-            if (zVar != null && zVar.getParent() == null) {
-                ((WindowManager) photoViewer.E.getSystemService("window")).addView(photoViewer.h0, photoViewer.e0);
-            }
-        } catch (Exception e) {
-            ed4.g(e, true);
-        }
-        boolean z = photoViewer.E2;
-        jjc jjcVar = photoViewer.G2;
-        if (z) {
-            if (jjcVar != null) {
-                jjcVar.z0(null);
-                photoViewer.G2.y0(photoViewer.D2);
-            }
-            surfaceTexture.release();
-            return;
-        }
-        if (jjcVar != null) {
-            jjcVar.z0(null);
-        }
-        surfaceTexture.release();
-        TextureView textureView = photoViewer.C2;
-        if (textureView == null || photoViewer.z2 == null) {
-            return;
-        }
-        hl.C2(textureView);
-        photoViewer.z2.addView(photoViewer.C2, 0, rwe.e(-1, -1, 17));
-        jjc jjcVar2 = photoViewer.G2;
-        if (jjcVar2 != null) {
-            jjcVar2.z0(photoViewer.C2);
-            if (bitmap == null || photoViewer.G2.c0() || photoViewer.x3 == null || photoViewer.z2 == null) {
-                return;
-            }
-            Bitmap bitmap2 = photoViewer.C3;
-            if (bitmap2 != null && bitmap2 != bitmap) {
-                bitmap2.recycle();
-            }
-            photoViewer.C3 = bitmap;
-            photoViewer.Y8 = true;
-            photoViewer.x3.setScaleX(1.0f);
-            photoViewer.x3.setScaleY(1.0f);
-            photoViewer.x3.setTranslationX(photoViewer.z2.getX());
-            photoViewer.x3.setTranslationY(photoViewer.z2.getY());
-            photoViewer.x3.setImageBitmap(bitmap);
-            photoViewer.x3.setVisibility(0);
-        }
-    }
-
-    @Override // th8
-    public final boolean v() {
-        return false;
-    }
-
-    @Override // th8
-    public final void v0(Canvas canvas, int i, int i2) {
-        this.a.b4.draw(canvas, i, i2);
-    }
-
-    @Override // th8
-    public final boolean y0() {
-        return true;
-    }
-
-    @Override // o7
-    public final void z() {
-        PhotoViewer photoViewer = this.a;
-        if (photoViewer.l3 && photoViewer.P3) {
-            photoViewer.A1();
-        }
-    }
-
-    @Override // th8
-    public final boolean z0() {
-        return !a() || this.a.g0.y;
-    }
-
-    @Override // th8
-    public final void B0(int i) {
-    }
-
-    @Override // th8
-    public final void K(View view) {
-    }
-
-    @Override // th8
-    public final void M(View view) {
-    }
-
-    @Override // th8
-    public final void l(View view) {
-    }
-
-    @Override // th8
-    public final void m0(View view) {
-    }
-
-    @Override // th8
-    public final void r0(int i, ArrayList arrayList) {
     }
 }

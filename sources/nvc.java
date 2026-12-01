@@ -1,115 +1,32 @@
 // default package
 
 import android.content.Context;
-import android.hardware.Sensor;
-import android.hardware.SensorEvent;
-import android.hardware.SensorEventListener;
-import android.hardware.SensorManager;
-import android.os.Handler;
-import android.os.Looper;
-import android.view.View;
-import android.view.WindowManager;
-import java.util.Iterator;
-import java.util.WeakHashMap;
+import android.graphics.Canvas;
+import android.graphics.drawable.ShapeDrawable;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes3.dex */
-public final class nvc implements SensorEventListener {
-    public static nvc H;
-    public float E;
-    public float F;
-    public final SensorManager a;
-    public final Sensor b;
-    public final WindowManager c;
-    public boolean r;
-    public boolean s;
-    public float w;
-    public float x;
-    public final Handler d = new Handler(Looper.getMainLooper());
-    public final WeakHashMap e = new WeakHashMap();
-    public final float[] f = new float[9];
-    public final float[] h = new float[9];
-    public final float[] n = new float[3];
-    public int y = -1;
-    public final mvc G = new mvc(this);
+public final class nvc extends bl3 {
+    public final ShapeDrawable H;
+    public final /* synthetic */ cwc I;
 
-    public nvc(Context context) {
-        SensorManager sensorManager = (SensorManager) context.getSystemService("sensor");
-        this.a = sensorManager;
-        this.c = (WindowManager) context.getSystemService("window");
-        Sensor defaultSensor = sensorManager == null ? null : sensorManager.getDefaultSensor(15);
-        if (defaultSensor == null && sensorManager != null) {
-            defaultSensor = sensorManager.getDefaultSensor(11);
-        }
-        this.b = defaultSensor;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public nvc(cwc cwcVar, Context context) {
+        super(context);
+        this.I = cwcVar;
+        this.H = ctb.b0(gl.M(22.0f), cwcVar.getThemedColor(ctb.d6));
     }
 
-    public final void a() {
-        if (this.r) {
-            this.a.unregisterListener(this);
+    @Override // bl3, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        int ceil = (int) Math.ceil(getMetadata().g.a);
+        if (ceil > 0) {
+            ShapeDrawable shapeDrawable = this.H;
+            shapeDrawable.getPaint().setColor(this.I.getThemedColor(ctb.d6));
+            shapeDrawable.setBounds(0, 0, getWidth(), ceil);
+            shapeDrawable.setAlpha((int) (getMetadata().c.a * 255.0f));
+            shapeDrawable.draw(canvas);
         }
-        this.s = false;
-        this.r = false;
-        this.d.removeCallbacks(this.G);
-        this.F = 0.0f;
-        this.E = 0.0f;
-    }
-
-    @Override // android.hardware.SensorEventListener
-    public final void onSensorChanged(SensorEvent sensorEvent) {
-        int i;
-        float[] fArr = sensorEvent.values;
-        float[] fArr2 = this.f;
-        SensorManager.getRotationMatrixFromVector(fArr2, fArr);
-        int rotation = this.c.getDefaultDisplay().getRotation();
-        int i2 = this.y;
-        if (i2 != rotation) {
-            this.s = false;
-            this.y = rotation;
-        } else {
-            rotation = i2;
-        }
-        int i3 = lq7.M1;
-        if (rotation == 1) {
-            i = 129;
-            i3 = 2;
-        } else {
-            i = lq7.N1;
-            if (rotation != 2) {
-                if (rotation == 3) {
-                    i3 = 130;
-                    i = 1;
-                } else {
-                    i = 2;
-                    i3 = 1;
-                }
-            }
-        }
-        float[] fArr3 = this.h;
-        SensorManager.remapCoordinateSystem(fArr2, i3, i, fArr3);
-        float[] fArr4 = this.n;
-        SensorManager.getOrientation(fArr3, fArr4);
-        if (Float.isNaN(fArr4[1]) || Float.isNaN(fArr4[2])) {
-            return;
-        }
-        if (!this.s) {
-            this.w = fArr4[1];
-            this.x = fArr4[2];
-            this.s = true;
-        }
-        float x = uv6.x((float) Math.IEEEremainder(fArr4[2] - this.x, 6.283185307179586d), 0.45f, 1.0f, -1.0f);
-        float x2 = uv6.x((float) Math.IEEEremainder(fArr4[1] - this.w, 6.283185307179586d), 0.45f, 1.0f, -1.0f);
-        float f = this.E;
-        this.E = se4.A(x, f, 0.12f, f);
-        float f2 = this.F;
-        this.F = se4.A(x2, f2, 0.12f, f2);
-        Iterator it = this.e.keySet().iterator();
-        while (it.hasNext()) {
-            ((View) it.next()).invalidate();
-        }
-    }
-
-    @Override // android.hardware.SensorEventListener
-    public final void onAccuracyChanged(Sensor sensor, int i) {
+        super.dispatchDraw(canvas);
     }
 }

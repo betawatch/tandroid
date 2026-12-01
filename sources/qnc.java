@@ -1,63 +1,46 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import android.opengl.EGL14;
-import android.opengl.GLES20;
+import android.view.View;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class qnc implements Runnable {
-    public SurfaceTexture a;
-    public final boolean b;
-    public final /* synthetic */ rnc c;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class qnc implements ib9, jb9 {
+    public final /* synthetic */ wnc a;
 
-    public qnc(rnc rncVar, boolean z) {
-        this.c = rncVar;
-        this.b = z;
+    public /* synthetic */ qnc(wnc wncVar) {
+        this.a = wncVar;
     }
 
-    public final synchronized void a(SurfaceTexture surfaceTexture) {
-        this.a = surfaceTexture;
+    @Override // jb9
+    public final boolean c(int i, View view) {
+        mhc mhcVar = this.a.b;
+        if (mhcVar == null) {
+            return false;
+        }
+        return ((Boolean) mhcVar.g(Integer.valueOf(((unc) view).a.a), view)).booleanValue();
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:32:0x0023, code lost:
-    
-        if (r1.hasSurface() == false) goto L18;
-     */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final synchronized void run() {
-        mnc mncVar;
-        if (this.a != null && (mncVar = this.c.r) != null) {
-            if (this.b) {
-                if (!(mncVar.e != EGL14.EGL_NO_SURFACE)) {
-                    SurfaceTexture surfaceTexture = this.a;
-                    if (!tn8.A(surfaceTexture)) {
-                        throw new IllegalStateException("Invalid surface: " + this.a);
-                    }
-                    boolean z = this.b;
-                    mnc mncVar2 = this.c.r;
-                    if (z) {
-                        mncVar2.b(surfaceTexture, true);
-                    } else {
-                        mncVar2.b(surfaceTexture, false);
-                    }
-                    boolean z2 = this.b;
-                    mnc mncVar3 = this.c.r;
-                    if (z2) {
-                        mncVar3.c(mncVar3.e);
-                        GLES20.glPixelStorei(3317, 1);
-                        if (this.c.r.hasSurface()) {
-                            this.c.r.makeCurrent();
-                        }
-                    } else {
-                        mncVar3.makeCurrent();
-                        GLES20.glPixelStorei(3317, 1);
-                    }
+    @Override // ib9
+    public final boolean f0(View view) {
+        return false;
+    }
+
+    @Override // ib9
+    public final void h(float f, float f2, int i, View view) {
+        wnc wncVar = this.a;
+        vnc vncVar = wncVar.E;
+        if (vncVar == null || vncVar.b()) {
+            unc uncVar = (unc) view;
+            if (i != wncVar.G || wncVar.E == null) {
+                mhc mhcVar = wncVar.m0;
+                if (mhcVar == null || !((Boolean) mhcVar.g(Integer.valueOf(uncVar.a.a), Integer.valueOf(i))).booleanValue()) {
+                    wncVar.e(uncVar.a.a, i);
                 }
             }
         }
+    }
+
+    @Override // ib9
+    public final void H(View view, float f, float f2) {
     }
 }

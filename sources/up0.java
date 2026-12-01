@@ -1,13 +1,144 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class up0 {
-    public final long a;
-    public final int b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.widget.ImageView;
+import org.telegram.messenger.beta.R;
 
-    public up0(long j, int i) {
-        this.a = j;
-        this.b = i;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final class up0 extends Drawable {
+    public final ImageView a;
+    public final Paint b;
+    public final RectF c;
+    public final long d;
+    public final Drawable e;
+    public boolean f;
+    public float g;
+    public boolean h;
+    public final lm i;
+    public final lm j;
+    public final lm k;
+    public r69 l;
+
+    public up0(Context context, ImageView imageView) {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.c = new RectF();
+        this.h = false;
+        rz rzVar = new rz(this, (byte) 21);
+        q53 q53Var = q53.h;
+        this.i = new lm(rzVar, 320L, q53Var, 0);
+        this.j = new lm(new rz(this, (byte) 21), 320L, q53Var, 0);
+        this.k = new lm(new rz(this, (byte) 21), 320L, q53Var, 0);
+        this.a = imageView;
+        this.d = System.currentTimeMillis();
+        this.e = m00.e(context, R.drawable.search_files_filled);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(gl.M(2.0f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        float f;
+        float f2;
+        r69 r69Var;
+        Canvas canvas2 = canvas;
+        Rect bounds = getBounds();
+        int centerX = bounds.centerX();
+        int centerY = bounds.centerY();
+        float d = this.k.d(this.h);
+        float f3 = 0.0f;
+        char c = 2;
+        if (d < 1.0f) {
+            float f4 = 1.0f - d;
+            float f5 = (0.4f * f4) + 0.6f;
+            canvas2.save();
+            float f6 = centerX;
+            float f7 = centerY;
+            canvas2.scale(f5, f5, f6, f7);
+            Drawable drawable = this.e;
+            drawable.setBounds(pp1.A(2, centerX, drawable), pp1.y(2, centerY, drawable), pp1.w(2, centerX, drawable), pp1.i(2, centerY, drawable));
+            drawable.setAlpha((int) (f4 * 255.0f));
+            drawable.draw(canvas2);
+            float M = gl.M(14.0f);
+            int p1 = ctb.p1(0.2f * f4, -1);
+            Paint paint = this.b;
+            paint.setColor(p1);
+            canvas2.drawCircle(f6, f7, M, paint);
+            float f8 = f4 * 1.0f;
+            paint.setColor(ctb.p1(f8, -1));
+            float f9 = f6 - M;
+            f2 = 255.0f;
+            float f10 = f7 - M;
+            float f11 = f6 + M;
+            float f12 = f7 + M;
+            RectF rectF = this.c;
+            rectF.set(f9, f10, f11, f12);
+            float d2 = this.i.d(this.f);
+            paint.setColor(ctb.p1((1.0f - d2) * f4 * 0.15f, -1));
+            long currentTimeMillis = System.currentTimeMillis();
+            long j = this.d;
+            canvas2.drawArc(rectF, (-(((((currentTimeMillis - j) % 600) / 600.0f) - 1.0f) * 360.0f)) - 90.0f, -90.0f, false, paint);
+            float currentTimeMillis2 = ((System.currentTimeMillis() - j) * 0.45f) % 5400.0f;
+            float max = Math.max(0.0f, ((1520.0f * currentTimeMillis2) / 5400.0f) - 20.0f);
+            int i = 0;
+            while (i < 4) {
+                ea4 ea4Var = fj2.h;
+                float f13 = f3;
+                ea4Var.getInterpolation((currentTimeMillis2 - (i * 1350)) / 667.0f);
+                max += ea4Var.getInterpolation((currentTimeMillis2 - (r10 + 667)) / 667.0f) * 250.0f;
+                i++;
+                f3 = f13;
+                c = c;
+            }
+            f = f3;
+            paint.setColor(ctb.p1(f8, -1));
+            canvas2 = canvas;
+            canvas2.drawArc(rectF, (-90.0f) - max, Math.max(0.02f, this.j.e(false, this.g)) * (-360.0f) * d2, false, paint);
+            invalidateSelf();
+            canvas2.restore();
+        } else {
+            f = 0.0f;
+            f2 = 255.0f;
+        }
+        if (d <= f || (r69Var = this.l) == null) {
+            return;
+        }
+        int i2 = r69Var.b / 2;
+        int i3 = r69Var.c / 2;
+        r69Var.setBounds(centerX - i2, centerY - i3, i2 + centerX, i3 + centerY);
+        this.l.setAlpha((int) (d * f2));
+        this.l.draw(canvas2);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return gl.M(40.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return gl.M(40.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

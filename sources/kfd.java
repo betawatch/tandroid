@@ -1,43 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import android.os.Bundle;
+import android.util.Log;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class kfd extends ngd {
-    public final transient Object[] e;
+public final /* synthetic */ class kfd implements wr2, OnSuccessListener, OnFailureListener {
+    public final /* synthetic */ byte a;
 
-    public kfd(Object[] objArr) {
-        super((byte) 6);
-        this.e = objArr;
+    public /* synthetic */ kfd(wd1 wd1Var) {
+        this.a = (byte) 3;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:7:0x001b A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x001c A[RETURN] */
-    @Override // ngd, java.util.Map
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object get(Object obj) {
-        Object obj2;
-        if (obj != null) {
-            Object[] objArr = this.e;
-            Object obj3 = objArr[0];
-            obj3.getClass();
-            if (obj3.equals(obj)) {
-                obj2 = objArr[1];
-                obj2.getClass();
-                if (obj2 != null) {
-                    return null;
-                }
-                return obj2;
-            }
-        }
-        obj2 = null;
-        if (obj2 != null) {
+    @Override // wr2
+    public final Object X(dn2 dn2Var) {
+        switch (this.a) {
+            case 0:
+                return new dk7((byte) 0);
+            default:
+                return new re9(dn2Var.H(qe9.class));
         }
     }
 
-    @Override // java.util.Map
-    public final int size() {
-        return 1;
+    @Override // com.google.android.gms.tasks.OnFailureListener
+    public final void onFailure(Exception exc) {
+        Log.e("OptionalModuleUtils", "Failed to request modules install request", exc);
+    }
+
+    @Override // com.google.android.gms.tasks.OnSuccessListener
+    public final void onSuccess(Object obj) {
+        s9f.a("com.google.android.gms.cast.MAP_CAST_STATUS_CODES_TO_CAST_REASON_CODES", (Bundle) obj);
+    }
+
+    public /* synthetic */ kfd(byte b) {
+        this.a = b;
     }
 }

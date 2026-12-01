@@ -3,7 +3,7 @@
 import android.view.ViewTreeObserver;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
 public final class z implements ViewTreeObserver.OnPreDrawListener {
     public final /* synthetic */ byte a;
@@ -24,54 +24,54 @@ public final class z implements ViewTreeObserver.OnPreDrawListener {
         switch (b) {
             case 0:
                 b1 b1Var = (b1) obj;
-                ra9 ra9Var = b1Var.n1;
-                ni5 ni5Var = (ni5) obj2;
-                if (b1Var.y2 == ni5Var && ni5Var.getParent() != null) {
-                    b1Var.k1(false);
-                } else if (ra9Var.getViewTreeObserver().isAlive()) {
-                    ra9Var.getViewTreeObserver().removeOnPreDrawListener(this);
+                tb9 tb9Var = b1Var.j1;
+                lj5 lj5Var = (lj5) obj2;
+                if (b1Var.u2 == lj5Var && lj5Var.getParent() != null) {
+                    b1Var.e1(false);
+                } else if (tb9Var.getViewTreeObserver().isAlive()) {
+                    tb9Var.getViewTreeObserver().removeOnPreDrawListener(this);
                 }
                 return true;
             case 1:
-                ni5 ni5Var2 = (ni5) obj2;
+                lj5 lj5Var2 = (lj5) obj2;
                 ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj;
-                if (ni5Var2.getParent() != null) {
+                if (lj5Var2.getParent() != null) {
                     int i = ChatActivityEnterView.X7;
-                    chatActivityEnterView.w1(ni5Var2);
+                    chatActivityEnterView.w1(lj5Var2);
                 } else if (chatActivityEnterView.getViewTreeObserver().isAlive()) {
                     chatActivityEnterView.getViewTreeObserver().removeOnPreDrawListener(this);
                 }
                 return true;
             case 2:
-                ((oi3) obj).a.f0[0].a.getViewTreeObserver().removeOnPreDrawListener(this);
-                hl.e3((jua) obj2, 100L);
+                ((hj3) obj).a.f0[0].a.getViewTreeObserver().removeOnPreDrawListener(this);
+                gl.e3((nva) obj2, 100L);
                 return false;
             case 3:
-                lb5 lb5Var = (lb5) obj;
-                lb5Var.J1.getViewTreeObserver().removeOnPreDrawListener(this);
-                lb5Var.i4 = null;
-                lb5Var.T3.h((fd2) obj2);
-                hl.W3(lb5Var.e4);
-                lb5Var.b.requestLayout();
+                jc5 jc5Var = (jc5) obj;
+                jc5Var.F1.getViewTreeObserver().removeOnPreDrawListener(this);
+                jc5Var.e4 = null;
+                jc5Var.P3.h((zd2) obj2);
+                gl.W3(jc5Var.a4);
+                jc5Var.b.requestLayout();
                 return false;
             default:
                 ((ViewTreeObserver) obj2).removeOnPreDrawListener(this);
-                w49 w49Var = (w49) obj;
-                d21 d21Var = w49Var.X;
-                if (d21Var != null) {
-                    int[] iArr = w49.e0;
-                    d21Var.getLocationInWindow(iArr);
+                y59 y59Var = (y59) obj;
+                o21 o21Var = y59Var.X;
+                if (o21Var != null) {
+                    int[] iArr = y59.e0;
+                    o21Var.getLocationInWindow(iArr);
                     float f = iArr[0];
-                    float translationY = iArr[1] - w49Var.X.getTranslationY();
-                    d21 d21Var2 = w49Var.X;
-                    float topOffset = translationY + (d21Var2.top ? d21Var2.getTopOffset() : -d21Var2.getBottomOffset());
-                    w49Var.a.getLocationInWindow(iArr);
+                    float translationY = iArr[1] - y59Var.X.getTranslationY();
+                    o21 o21Var2 = y59Var.X;
+                    float topOffset = translationY + (o21Var2.top ? o21Var2.getTopOffset() : -o21Var2.getBottomOffset());
+                    y59Var.a.getLocationInWindow(iArr);
                     float f2 = iArr[0];
                     float f3 = iArr[1];
-                    w49Var.Y = (w49Var.X.a.getMeasuredWidth() / 2.0f) + (f - f2) + w49Var.X.a.getLeft();
-                    w49Var.Z = (w49Var.X.a.getMeasuredHeight() / 2.0f) + (topOffset - f3) + w49Var.X.a.getTop();
+                    y59Var.Y = (y59Var.X.a.getMeasuredWidth() / 2.0f) + (f - f2) + y59Var.X.a.getLeft();
+                    y59Var.Z = (y59Var.X.a.getMeasuredHeight() / 2.0f) + (topOffset - f3) + y59Var.X.a.getTop();
                 }
-                w49Var.d();
+                y59Var.d();
                 return true;
         }
     }

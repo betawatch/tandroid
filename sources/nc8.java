@@ -1,65 +1,39 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Path;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class nc8 implements hb8 {
-    public final /* synthetic */ s20 a;
+public class nc8 extends Path {
+    public int a;
+    public int b;
+    public int c;
 
-    public nc8(s20 s20Var) {
-        this.a = s20Var;
-    }
-
-    public final void a() {
-        cv1 cv1Var;
-        TLRPC.Chat chat;
-        qc8 qc8Var = (qc8) this.a.e;
-        if (!qc8Var.J || (cv1Var = qc8Var.V) == null || (chat = cv1Var.e) == null || gd2.N(chat) || !chat.slowmode_enabled || qc8Var.X == 2) {
+    public final void a(int i, int i2, int i3) {
+        if (this.a == i && this.b == i2 && this.c == i3) {
             return;
         }
-        jj.r0(qc8Var, xd6.M0(2131745030, null), xd6.M0(2131745023, null), null);
-        if (qc8Var.X == 1) {
-            qc8Var.X = (byte) 2;
-        }
-    }
-
-    @Override // hb8
-    public final void c(ib8 ib8Var) {
-        boolean z;
-        int intValue = ((Integer) ib8Var.getTag()).intValue();
-        qc8 qc8Var = (qc8) this.a.e;
-        kq6 kq6Var = qc8Var.K;
-        int i = -1;
-        if (kq6Var != null) {
-            uq6 uq6Var = (uq6) kq6Var.e.get(intValue);
-            boolean containsKey = qc8Var.b.containsKey(Integer.valueOf(uq6Var.C));
-            z = !containsKey;
-            if (!containsKey && qc8Var.I > 0 && qc8Var.b.size() >= qc8Var.I) {
-                a();
-                return;
-            }
-            if (qc8Var.e && !containsKey) {
-                i = qc8Var.c.size();
-            }
-            ib8Var.b(i, z, true);
-            qc8Var.a0(intValue, uq6Var);
-        } else {
-            hl.u1(qc8Var.getParentActivity().getCurrentFocus());
-            yq6 yq6Var = (yq6) qc8Var.f.get(intValue);
-            boolean containsKey2 = qc8Var.b.containsKey(yq6Var.B);
-            z = !containsKey2;
-            if (!containsKey2 && qc8Var.I > 0 && qc8Var.b.size() >= qc8Var.I) {
-                a();
-                return;
-            }
-            if (qc8Var.e && !containsKey2) {
-                i = qc8Var.c.size();
-            }
-            ib8Var.b(i, z, true);
-            qc8Var.a0(intValue, yq6Var);
-        }
-        qc8Var.m0(z ? 1 : 2);
-        qc8Var.t0.k();
+        rewind();
+        RectF rectF = gl.P;
+        float f = i - i3;
+        float f2 = i2 + i3;
+        rectF.set(f, i2 - i3, i + i3, f2);
+        arcTo(rectF, -180.0f, 270.0f, false);
+        float f3 = i3 / 81.0f;
+        float f4 = i;
+        float f5 = f2 - (3.0f * f3);
+        cubicTo(f4 - (13.0f * f3), f2, f4 - (25.0f * f3), f5, f4 - (36.0f * f3), f2 - (8.42f * f3));
+        float f6 = f2 - f3;
+        cubicTo(f4 - (52.0f * f3), f6, f4 - (56.5f * f3), f6, f4 - (78.02f * f3), f6);
+        cubicTo(f4 - (80.0f * f3), f6, f4 - (81.0f * f3), f5, f4 - (79.52f * f3), f2 - (4.5f * f3));
+        float f7 = f4 - (63.73f * f3);
+        cubicTo(f4 - (78.0f * f3), f2 - (6.0f * f3), f7, f2 - (15.0f * f3), f7, f2 - (31.0f * f3));
+        float f8 = i2;
+        cubicTo(f4 - (74.5f * f3), f2 - (44.75f * f3), f, (f3 * 18.87f) + f8, f, f8);
+        close();
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
     }
 }

@@ -1,31 +1,33 @@
 // default package
 
-import android.graphics.Bitmap;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gf2 implements Runnable {
+public final /* synthetic */ class gf2 implements rvb {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ Bitmap c;
+    public final /* synthetic */ j22 b;
+    public final /* synthetic */ oh1 c;
 
-    public /* synthetic */ gf2(long j, Bitmap bitmap, byte b) {
+    public /* synthetic */ gf2(j22 j22Var, oh1 oh1Var, byte b) {
         this.a = b;
-        this.b = j;
-        this.c = bitmap;
+        this.b = j22Var;
+        this.c = oh1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // rvb
+    public final void a(TLRPC.WallPaper wallPaper) {
         byte b = this.a;
-        Bitmap bitmap = this.c;
-        long j = this.b;
+        oh1 oh1Var = this.c;
+        j22 j22Var = this.b;
         switch (b) {
             case 0:
-                n7f.d(n7f.c(j), bitmap);
+                j22Var.d();
+                oh1Var.a(wallPaper);
                 break;
             default:
-                n7f.d("thumb_" + j, bitmap);
+                j22Var.d();
+                oh1Var.a(wallPaper);
                 break;
         }
     }

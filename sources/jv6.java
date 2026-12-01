@@ -1,15 +1,49 @@
 // default package
 
-import android.net.Uri;
+import org.telegram.messenger.MediaController;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
 public final class jv6 {
-    public Uri a;
-    public String b;
-    public String c;
-    public int d;
-    public int e;
-    public String f;
-    public String g;
+    public String a;
+    public long b;
+    public int c;
+    public long d;
+    public long e;
+    public short[] f;
+    public boolean g;
+    public float h = 0.0f;
+    public float i = 1.0f;
+
+    public static jv6 a(MediaController mediaController, String str, boolean z) {
+        TLRPC.TL_document tL_document = mediaController.g1;
+        if (tL_document == null) {
+            return null;
+        }
+        jv6 jv6Var = new jv6();
+        jv6Var.a = str;
+        jv6Var.b = mediaController.w1;
+        jv6Var.c = mediaController.m1;
+        jv6Var.d = mediaController.l1;
+        jv6Var.e = tL_document.id;
+        jv6Var.f = mediaController.v1;
+        jv6Var.g = z;
+        jv6Var.h = 0.0f;
+        jv6Var.i = 1.0f;
+        return jv6Var;
+    }
+
+    public final String toString() {
+        char[] cArr = new char[this.f.length];
+        int i = 0;
+        while (true) {
+            short[] sArr = this.f;
+            if (i >= sArr.length) {
+                return "@" + this.a + "\n" + this.b + "\n" + this.c + "\n" + this.d + "\n" + (this.g ? 1 : 0) + ";" + this.h + ";" + this.i + "\n" + new String(cArr);
+            }
+            cArr[i] = (char) sArr[i];
+            i++;
+        }
+    }
 }

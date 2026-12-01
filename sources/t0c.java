@@ -1,73 +1,39 @@
 // default package
 
-import android.text.TextUtils;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.Components.EditTextBoldCursor;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class t0c extends n7 {
-    public boolean a = false;
-    public final /* synthetic */ y0c b;
-
-    public t0c(y0c y0cVar) {
-        this.b = y0cVar;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public enum t0c extends v1c {
+    public t0c() {
+        super("CommentStartDash", 45);
     }
 
-    @Override // n7
-    public final void h() {
-        y0c y0cVar = this.b;
-        byte b = 0;
-        if (y0cVar.a.getVisibility() != 0) {
-            y0cVar.a.setVisibility(0);
-            y0cVar.a.setAlpha(0.0f);
-        }
-        y0cVar.r.setVisibility(8);
-        y0cVar.d.f();
-        y0cVar.a.animate().alpha(1.0f).setDuration(150L).setListener(null).start();
-        y0cVar.s.animate().alpha(0.0f).setDuration(150L).setListener(new s0c(this, b)).start();
-        this.a = false;
-    }
-
-    @Override // n7
-    public final void l(EditTextBoldCursor editTextBoldCursor) {
-        String obj = editTextBoldCursor.getText().toString();
-        x0c x0cVar = this.b.e;
-        if (x0cVar.e != null) {
-            Utilities.g.a(x0cVar.e);
-            x0cVar.e = null;
-        }
-        byte b = 0;
-        byte b2 = 1;
-        if (TextUtils.isEmpty(obj)) {
-            x0cVar.c.clear();
-            x0cVar.d.clear();
-            x0cVar.f();
-            x0cVar.h.r.setVisibility(8);
-        } else {
-            int i = x0cVar.f + 1;
-            x0cVar.f = i;
-            gp3 gp3Var = Utilities.g;
-            w0c w0cVar = new w0c(x0cVar, obj, i, b);
-            x0cVar.e = w0cVar;
-            gp3Var.d(w0cVar, 300L);
-        }
-        if (this.a || TextUtils.isEmpty(obj)) {
-            if (this.a && TextUtils.isEmpty(obj)) {
-                h();
-                return;
-            }
+    @Override // v1c
+    public final void c(fzb fzbVar, wk1 wk1Var) {
+        vyb vybVar = fzbVar.n;
+        char d = wk1Var.d();
+        u0c u0cVar = v1c.k0;
+        if (d == 0) {
+            fzbVar.m(this);
+            vybVar.e.append((char) 65533);
+            fzbVar.c = u0cVar;
             return;
         }
-        if (this.b.s.getVisibility() != 0) {
-            this.b.s.setVisibility(0);
-            this.b.s.setAlpha(0.0f);
+        if (d == '-') {
+            fzbVar.c = v1c.j0;
+            return;
         }
-        this.b.a.animate().alpha(0.0f).setDuration(150L).setListener(new s0c(this, b2)).start();
-        this.b.e.d.clear();
-        this.b.e.c.clear();
-        this.b.e.f();
-        this.b.s.animate().setListener(null).alpha(1.0f).setDuration(150L).start();
-        this.a = true;
+        qzb qzbVar = v1c.a;
+        if (d == '>') {
+            fzbVar.m(this);
+            fzbVar.i();
+            fzbVar.c = qzbVar;
+        } else if (d != 65535) {
+            vybVar.e.append(d);
+            fzbVar.c = u0cVar;
+        } else {
+            fzbVar.l(this);
+            fzbVar.i();
+            fzbVar.c = qzbVar;
+        }
     }
 }

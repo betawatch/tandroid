@@ -1,116 +1,51 @@
 // default package
 
-import java.util.Arrays;
-import java.util.Iterator;
-import java.util.Set;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class xde extends q8d implements Set, j$.util.Set {
-    public static final /* synthetic */ int r = 0;
-    public transient bde n;
+public final class xde extends dee {
+    public final transient int r;
+    public final transient int s;
+    public final /* synthetic */ dee w;
 
-    public static int y(int i) {
-        int max = Math.max(i, 2);
-        if (max < 751619276) {
-            int highestOneBit = Integer.highestOneBit(max - 1);
-            do {
-                highestOneBit <<= 1;
-            } while (highestOneBit * 0.7d < max);
-            return highestOneBit;
-        }
-        if (max < 1073741824) {
-            return TLObject.FLAG_30;
-        }
-        wd6.i("collection too large");
-        return 0;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xde(dee deeVar, int i, int i2) {
+        super((byte) 5);
+        this.w = deeVar;
+        this.r = i;
+        this.s = i2;
     }
 
-    public static xde z(int i, Object... objArr) {
-        if (i == 0) {
-            return mge.G;
-        }
-        if (i == 1) {
-            Object obj = objArr[0];
-            obj.getClass();
-            return new yge(obj);
-        }
-        int y = y(i);
-        Object[] objArr2 = new Object[y];
-        int i2 = y - 1;
-        int i3 = 0;
-        int i4 = 0;
-        for (int i5 = 0; i5 < i; i5++) {
-            Object obj2 = objArr[i5];
-            if (obj2 == null) {
-                p4d.j(jl9.j(i5, "at index "));
-                return null;
-            }
-            int hashCode = obj2.hashCode();
-            int a = fbf.a(hashCode);
-            while (true) {
-                int i6 = a & i2;
-                Object obj3 = objArr2[i6];
-                if (obj3 == null) {
-                    objArr[i4] = obj2;
-                    objArr2[i6] = obj2;
-                    i3 += hashCode;
-                    i4++;
-                    break;
-                }
-                if (!obj3.equals(obj2)) {
-                    a++;
-                }
-            }
-        }
-        Arrays.fill(objArr, i4, i, (Object) null);
-        if (i4 == 1) {
-            Object obj4 = objArr[0];
-            obj4.getClass();
-            return new yge(obj4);
-        }
-        if (y(i4) < y / 2) {
-            return z(i4, objArr);
-        }
-        int length = objArr.length;
-        if (i4 < (length >> 1) + (length >> 2)) {
-            objArr = Arrays.copyOf(objArr, i4);
-        }
-        return new mge(i3, i2, i4, objArr, objArr2);
+    @Override // java.util.List
+    public final Object get(int i) {
+        ccf.a(i, this.s);
+        return this.w.get(i + this.r);
     }
 
-    @Override // java.util.Collection, java.util.Set
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if ((obj instanceof xde) && (this instanceof mge) && (((xde) obj) instanceof mge) && hashCode() != obj.hashCode()) {
-            return false;
-        }
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (size() == set.size()) {
-                    return containsAll(set);
-                }
-            } catch (ClassCastException | NullPointerException unused) {
-            }
-        }
-        return false;
+    @Override // t9d
+    public final int q() {
+        return this.w.s() + this.r + this.s;
     }
 
-    @Override // java.util.Collection, java.util.Set
-    public int hashCode() {
-        Iterator it = iterator();
-        int i = 0;
-        while (it.hasNext()) {
-            Object next = it.next();
-            i += next != null ? next.hashCode() : 0;
-        }
-        return i;
+    @Override // t9d
+    public final int s() {
+        return this.w.s() + this.r;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.s;
+    }
+
+    @Override // t9d
+    public final Object[] x() {
+        return this.w.x();
+    }
+
+    @Override // dee, java.util.List
+    /* renamed from: y, reason: merged with bridge method [inline-methods] */
+    public final dee subList(int i, int i2) {
+        ccf.c(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

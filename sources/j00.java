@@ -1,29 +1,121 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import android.util.JsonReader;
+import android.util.Log;
+import j$.util.DesugarArrays;
+import j$.util.Optional;
+import j$.util.function.Function$-CC;
+import java.io.File;
+import java.io.IOException;
+import java.io.StringReader;
+import java.util.function.Function;
+import java.util.regex.Pattern;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.voip.ConferenceCall;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class j00 {
-    public boolean a;
-    public boolean b;
-    public boolean c;
+public final /* synthetic */ class j00 implements Function {
+    public final /* synthetic */ byte a;
 
-    public j00() {
-        this.a = false;
-        this.b = false;
-        this.c = false;
+    public /* synthetic */ j00(byte b) {
+        this.a = b;
     }
 
-    public final k00 a() {
-        if (this.a || !(this.b || this.c)) {
-            return new k00(this);
+    public final /* synthetic */ Function andThen(Function function) {
+        byte b = this.a;
+        return Function$-CC.$default$andThen(this, function);
+    }
+
+    @Override // java.util.function.Function
+    public final Object apply(Object obj) {
+        String lambda$poll$9;
+        long j;
+        int[] array;
+        switch (this.a) {
+            case 0:
+                return Integer.valueOf(Integer.bitCount(((Integer) obj).intValue()));
+            case 1:
+                return Long.valueOf(bh3.n((TLRPC.Peer) obj));
+            case 2:
+                return Long.valueOf(((a87) obj).Z0());
+            case 3:
+                lambda$poll$9 = ConferenceCall.lambda$poll$9((ConferenceCall.CallParticipant) obj);
+                return lambda$poll$9;
+            case 4:
+                String name = ((File) obj).getName();
+                name.getClass();
+                if (name.equals("trigger-type-anomaly")) {
+                    return 8;
+                }
+                return !name.equals("trigger-type-oom") ? 0 : 7;
+            case 5:
+                File file = (File) obj;
+                try {
+                    h13 h13Var = j13.g;
+                    String f = j13.f(file);
+                    h13Var.getClass();
+                    try {
+                        JsonReader jsonReader = new JsonReader(new StringReader(f));
+                        try {
+                            u80 h = h13.h(jsonReader);
+                            jsonReader.close();
+                            return Optional.of(h);
+                        } catch (Throwable th) {
+                            try {
+                                jsonReader.close();
+                            } catch (Throwable th2) {
+                                th.addSuppressed(th2);
+                            }
+                            throw th;
+                        }
+                    } catch (IllegalStateException e) {
+                        throw new IOException(e);
+                    }
+                } catch (IOException e2) {
+                    Log.w("FirebaseCrashlytics", "Unable to read the Profiling Manager file ", e2);
+                    return Optional.empty();
+                }
+            case 6:
+                return Integer.valueOf(((a87) obj).e1());
+            case 7:
+                TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) obj;
+                if (channelParticipant == null) {
+                    return null;
+                }
+                return channelParticipant.banned_rights;
+            case 8:
+                return Long.valueOf(bh3.n(((TLRPC.GroupCallParticipant) obj).peer));
+            case 9:
+                return Long.valueOf(bh3.n(((TLRPC.GroupCallParticipant) obj).peer));
+            case 10:
+                return ((kz2) obj).a;
+            case 11:
+                String str = (String) obj;
+                Pattern pattern = Utilities.a;
+                try {
+                    j = Long.parseLong(str);
+                } catch (Exception unused) {
+                    j = 0;
+                }
+                return Long.valueOf(j);
+            case 12:
+                array = DesugarArrays.stream(((String) obj).split(",")).mapToInt(new mm((byte) 8)).toArray();
+                return array;
+            case 13:
+                return String.valueOf((Long) obj);
+            case 14:
+                return fg7.V2((int[]) obj);
+            case 15:
+                return ((kz2) obj).a;
+            default:
+                return ((w9c) obj).b;
         }
-        llb.g("Secondary offload attribute fields are true but primary isFormatSupported is false");
-        return null;
     }
 
-    public /* synthetic */ j00(boolean z, boolean z2, boolean z3) {
-        this.a = z;
-        this.b = z2;
-        this.c = z3;
+    public final /* synthetic */ Function compose(Function function) {
+        byte b = this.a;
+        return Function$-CC.$default$compose(this, function);
     }
 }

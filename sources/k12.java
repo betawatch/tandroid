@@ -1,193 +1,115 @@
 // default package
 
-import android.content.Context;
 import android.text.Editable;
-import android.view.MotionEvent;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import android.text.style.ImageSpan;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public abstract class k12 extends FrameLayout {
-    public final trb a;
-    public final s12 b;
-    public ra9 c;
-    public ra9 d;
-    public int e;
-    public boolean f;
-    public boolean h;
+public final class k12 implements TextWatcher {
+    public boolean a;
+    public boolean b;
+    public final /* synthetic */ e c;
+    public final /* synthetic */ j22 d;
 
-    public k12(s12 s12Var, trb trbVar, Context context) {
-        super(context);
-        this.a = trbVar;
-        this.b = s12Var;
+    public k12(j22 j22Var, e eVar) {
+        this.d = j22Var;
+        this.c = eVar;
     }
 
-    public abstract void C(int i, int i2);
-
-    public boolean G(int i) {
-        return false;
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        boolean z;
+        int i;
+        j22 j22Var = this.d;
+        ysb ysbVar = j22Var.a;
+        hn hnVar = j22Var.A0;
+        j12 j12Var = j22Var.Y1;
+        int i2 = j22Var.N2;
+        hn hnVar2 = j22Var.B0;
+        if (this.b != TextUtils.isEmpty(editable)) {
+            x12 x12Var = j22Var.H1;
+            if (x12Var != null) {
+                x12Var.P(x12Var.getSelectedItemsCount());
+            }
+            this.b = !this.b;
+        }
+        boolean z2 = false;
+        if (this.a) {
+            for (ImageSpan imageSpan : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
+                editable.removeSpan(imageSpan);
+            }
+            zw3.l(editable, j12Var.getEditText().getPaint().getFontMetricsInt(), false);
+            this.a = false;
+        }
+        int codePointCount = Character.codePointCount(editable, 0, editable.length());
+        j22Var.M0 = codePointCount;
+        j22Var.v0.a(codePointCount > 0, true);
+        int i3 = j22Var.L0;
+        if (i3 <= 0 || (i = i3 - j22Var.M0) > 100) {
+            hnVar2.animate().alpha(0.0f).scaleX(0.5f).scaleY(0.5f).setDuration(100L).setListener(new n81(this, (byte) 14));
+            hnVar.setAlpha(0.0f);
+            z = true;
+        } else {
+            if (i < -9999) {
+                i = -9999;
+            }
+            long j = i;
+            hnVar2.c(ve6.E(j, ','), hnVar2.getVisibility() == 0, true);
+            if (hnVar2.getVisibility() != 0) {
+                hnVar2.setVisibility(0);
+                hnVar2.setAlpha(0.0f);
+                hnVar2.setScaleX(0.5f);
+                hnVar2.setScaleY(0.5f);
+            }
+            hnVar2.animate().setListener(null).cancel();
+            hnVar2.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(100L).start();
+            if (i < 0) {
+                aub.U(hnVar2, ctb.p7, ysbVar);
+                z = false;
+            } else {
+                aub.U(hnVar2, ctb.y6, ysbVar);
+                z = true;
+            }
+            hnVar.c(ve6.E(j, ','), false, true);
+            hnVar.setAlpha(1.0f);
+        }
+        if (j22Var.d2 != z) {
+            j22Var.d2 = z;
+            j22Var.R1.invalidate();
+        }
+        if (!j22Var.i3 && !fg7.s1(i2).M3() && !bgc.h(i2).p() && j22Var.M0 > fg7.s1(i2).l4.p1.f() && j22Var.M0 < fg7.s1(i2).l4.q1.f()) {
+            j22Var.i3 = true;
+            j22Var.b1(this.c);
+        }
+        if (j22Var.h1) {
+            if (j12Var.getEditText().getLineCount() > 2 && !TextUtils.isEmpty(j12Var.getText().toString().trim())) {
+                z2 = true;
+            }
+            j22Var.Z0(z2);
+        }
+        j22Var.P(true);
     }
 
-    public boolean L(boolean z, int i, int i2, long j, boolean z2) {
-        return false;
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        if (i3 - i2 >= 1) {
+            this.a = true;
+        }
+        j22 j22Var = this.d;
+        if (j22Var.G4 == null) {
+            j22Var.U();
+        }
+        if (j22Var.G4.getAdapter() != null) {
+            j22Var.G4.setReversed(true);
+            j22Var.G4.getAdapter().U(charSequence, j22Var.Y1.getEditText().getSelectionStart(), null, false, false);
+            j22Var.l1();
+        }
     }
 
-    public boolean M() {
-        return !(this instanceof x42);
-    }
-
-    public boolean N() {
-        return true;
-    }
-
-    public boolean b() {
-        return true;
-    }
-
-    public boolean c() {
-        return true;
-    }
-
-    public boolean e() {
-        return this instanceof m42;
-    }
-
-    public boolean f() {
-        return this instanceof m42;
-    }
-
-    public boolean g() {
-        return false;
-    }
-
-    public int getButtonsHideOffset() {
-        return hl.M(j() != 0 ? 12.0f : 17.0f);
-    }
-
-    public int getCurrentItemTop() {
-        return 0;
-    }
-
-    public int getCustomActionBarBackground() {
-        return 0;
-    }
-
-    public int getCustomBackground() {
-        return 0;
-    }
-
-    public int getFirstOffset() {
-        return 0;
-    }
-
-    public int getListTopPadding() {
-        return 0;
-    }
-
-    public int getSelectedItemsCount() {
-        return 0;
-    }
-
-    public ArrayList<xsb> getThemeDescriptions() {
-        return null;
-    }
-
-    public boolean h() {
-        return this instanceof m42;
-    }
-
-    public boolean i() {
-        return false;
-    }
-
-    public int j() {
-        return 0;
-    }
-
-    public boolean k() {
-        return false;
-    }
-
-    public void n(float f, float f2) {
-        m(f);
-    }
-
-    public boolean o(MotionEvent motionEvent) {
-        return false;
-    }
-
-    public boolean q() {
-        return false;
-    }
-
-    public boolean s() {
-        return true;
-    }
-
-    public void setBlur3Capture(ra9 ra9Var) {
-        int i = s12.G4;
-        this.b.X0.b(ra9Var);
-        this.c = ra9Var;
-    }
-
-    public void A() {
-    }
-
-    public void D() {
-    }
-
-    public void E(int i) {
-    }
-
-    public void H(k12 k12Var) {
-    }
-
-    public void I() {
-    }
-
-    public void J() {
-    }
-
-    public void a(Editable editable) {
-    }
-
-    public void d() {
-    }
-
-    public void l() {
-    }
-
-    public void m(float f) {
-    }
-
-    public void p() {
-    }
-
-    public void r(int i) {
-    }
-
-    public void t() {
-    }
-
-    public void u() {
-    }
-
-    public void v(float f) {
-    }
-
-    public void w(int i) {
-    }
-
-    public void x() {
-    }
-
-    public void y() {
-    }
-
-    public void F(float f, float f2) {
-    }
-
-    public void z(int i, boolean z) {
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

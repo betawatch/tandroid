@@ -1,93 +1,125 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
 import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import java.util.Timer;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class gv5 extends tfc {
-    public float f;
-    public float h;
-    public final Paint n;
-    public float r;
-    public er9 s;
-    public final /* synthetic */ ov5 w;
+public final class gv5 extends sb9 {
+    public final Context c;
+    public ArrayList d = new ArrayList();
+    public ArrayList e = new ArrayList();
+    public Timer f;
+    public boolean h;
+    public final /* synthetic */ jv5 n;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gv5(ov5 ov5Var, Context context) {
-        super(ov5Var, context);
-        this.w = ov5Var;
-        this.n = new Paint();
+    public gv5(jv5 jv5Var, Context context) {
+        this.n = jv5Var;
+        this.c = context;
     }
 
-    @Override // tfc, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        ov5 ov5Var = this.w;
-        ov5Var.P1.setTranslationY(hl.M(64.0f) + hl.M(6.0f) + (ov5Var.x1 - ov5Var.t0));
-        float f = ov5Var.i2 + ov5Var.o2;
-        u6b u6bVar = ov5Var.t1;
-        if (u6bVar.getVisibility() != 0) {
-            this.f = f;
-            this.h = f;
+    @Override // bc9
+    public final void A(yc9 yc9Var) {
+        View view = yc9Var.a;
+        if (view instanceof ow5) {
+            ((ow5) view).a.getImageReceiver().c();
+        }
+    }
+
+    @Override // sb9
+    public final boolean D(yc9 yc9Var) {
+        return yc9Var.f != 2;
+    }
+
+    public final void E(String str) {
+        byte b = 1;
+        try {
+            Timer timer = this.f;
+            if (timer != null) {
+                timer.cancel();
+            }
+        } catch (Exception e) {
+            ae4.g(e, true);
+        }
+        if (str == null) {
+            this.d.clear();
+            this.e.clear();
+            f();
         } else {
-            float f2 = this.h;
-            if (f2 != f) {
-                this.h = f;
-                this.r = (f - this.f) * 0.10666667f;
+            Timer timer2 = new Timer();
+            this.f = timer2;
+            timer2.schedule(new mz2(this, str, b), 200L, 300L);
+        }
+    }
+
+    @Override // bc9
+    public final int b() {
+        return this.h ? this.d.size() : this.n.w.size() + 2;
+    }
+
+    @Override // bc9
+    public final int d(int i) {
+        if (this.h) {
+            return 0;
+        }
+        if (i == 0) {
+            return 1;
+        }
+        return i == 1 ? 2 : 0;
+    }
+
+    @Override // bc9
+    public final void f() {
+        super.f();
+        jv5 jv5Var = this.n;
+        gv5 gv5Var = jv5Var.s;
+        if (gv5Var == null || jv5Var.y) {
+            return;
+        }
+        jv5Var.r.setVisibility(gv5Var.b() == 2 ? 0 : 4);
+    }
+
+    @Override // bc9
+    public final void t(yc9 yc9Var, int i) {
+        mw2 mw2Var;
+        CharSequence charSequence;
+        if (yc9Var.f == 0) {
+            ow5 ow5Var = (ow5) yc9Var.a;
+            boolean z = this.h;
+            jv5 jv5Var = this.n;
+            if (z) {
+                mw2Var = (mw2) this.d.get(i);
+                charSequence = (CharSequence) this.e.get(i);
             } else {
-                f = f2;
+                mw2Var = (mw2) jv5Var.w.get(i - 2);
+                charSequence = null;
+            }
+            ow5Var.a(mw2Var, charSequence);
+            boolean containsKey = jv5Var.E.containsKey(mw2Var.b);
+            qh2 qh2Var = ow5Var.e;
+            if (qh2Var != null) {
+                qh2Var.a(containsKey, false);
             }
         }
-        float f3 = this.f;
-        if (f3 != f) {
-            float f4 = this.r;
-            float f5 = f3 + f4;
-            this.f = f5;
-            if (f4 > 0.0f && f5 > f) {
-                this.f = f;
-            } else if (f4 >= 0.0f || f5 >= f) {
-                invalidate();
-            } else {
-                this.f = f;
-            }
-        }
-        u6bVar.setTranslationY(ov5Var.x1 + this.f);
-        super.dispatchDraw(canvas);
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        ov5 ov5Var = this.w;
-        if (view != ov5Var.P1) {
-            return super.drawChild(canvas, view, j);
+    @Override // bc9
+    public final yc9 x(ViewGroup viewGroup, int i) {
+        View view;
+        Context context = this.c;
+        if (i == 1) {
+            vpb vpbVar = new vpb(context);
+            int i2 = ctb.G6;
+            vpbVar.g(i2, i2);
+            vpbVar.u(ve6.M0(2131745147, null), "", false, R.drawable.msg_shareout, false);
+            view = vpbVar;
+        } else {
+            view = i == 2 ? new oha(context, (mm9) null) : new ow5(context, true);
         }
-        canvas.save();
-        canvas.clipRect(0.0f, view.getY() - hl.M(4.0f), getMeasuredWidth(), view.getY() + ov5Var.e2 + 1.0f);
-        canvas.drawColor(fn2.o(xrb.w0(null, xrb.d6, false), (int) (ov5Var.b2 * 255.0f)));
-        int o = fn2.o(xrb.w0(null, xrb.d7, false), (int) (ov5Var.b2 * 255.0f));
-        Paint paint = this.n;
-        paint.setColor(o);
-        canvas.drawRect(0.0f, view.getY() + ov5Var.e2, getMeasuredWidth(), view.getY() + ov5Var.e2 + 1.0f, paint);
-        boolean drawChild = super.drawChild(canvas, view, j);
-        canvas.restore();
-        return drawChild;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        er9 er9Var = this.s;
-        if (er9Var != null) {
-            ((aic) er9Var.b).b = true;
-        }
-    }
-
-    @Override // android.view.ViewGroup
-    public final void onViewAdded(View view) {
-        if (view == this.w.n2 && this.s == null) {
-            this.s = new er9(view);
-        }
+        return new db9(view);
     }
 }

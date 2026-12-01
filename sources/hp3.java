@@ -1,137 +1,52 @@
 // default package
 
-import android.os.Handler;
-import android.os.Looper;
-import android.os.Message;
-import android.os.Process;
 import android.os.SystemClock;
-import java.util.concurrent.CountDownLatch;
+import org.telegram.ui.Dictation.DictationLid;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public class hp3 extends Thread {
-    private static final int THREAD_PRIORITY_DEFAULT = -1000;
-    private static int indexPointer;
-    public final int index;
-    private long lastTaskTime;
-    private int threadPriority;
-    private volatile Handler handler = null;
-    private CountDownLatch syncLatch = new CountDownLatch(1);
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class hp3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jp3 b;
 
-    public hp3(String str, boolean z) {
-        int i = indexPointer;
-        indexPointer = i + 1;
-        this.index = i;
-        this.threadPriority = THREAD_PRIORITY_DEFAULT;
-        setName(str);
-        if (z) {
-            start();
+    public /* synthetic */ hp3(jp3 jp3Var, byte b) {
+        this.a = b;
+        this.b = jp3Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                jp3 jp3Var = this.b;
+                if (!jp3Var.h && !jp3Var.g) {
+                    jp3Var.e.postDelayed(this, 700L);
+                    if (!jp3Var.r && DictationLid.c != 0) {
+                        int c = jp3Var.k.c();
+                        if (c - jp3Var.u >= 16000) {
+                            jp3Var.u = c;
+                            jp3Var.r = true;
+                            byte[] b = jp3Var.k.b(0, c);
+                            DictationLid.a.execute(new bi3(b, new gy1(this, b, (byte) 14), (byte) 19));
+                            break;
+                        }
+                    }
+                }
+                break;
+            default:
+                jp3 jp3Var2 = this.b;
+                if (!jp3Var2.h) {
+                    long elapsedRealtime = SystemClock.elapsedRealtime();
+                    double d = elapsedRealtime - jp3Var2.D;
+                    float sin = (((float) Math.sin(d / 90.0d)) * 0.03f) + 0.04f;
+                    if (elapsedRealtime < jp3Var2.B) {
+                        sin = (((float) Math.random()) * 0.12f) + (((float) Math.sin(d / 61.0d)) * 0.28f * ((float) Math.sin((d / 173.0d) + 1.3d))) + 0.45f;
+                    }
+                    jp3Var2.c.e(Math.max(0.0f, Math.min(1.0f, sin)));
+                    jp3Var2.e.postDelayed(this, 50L);
+                    break;
+                }
+                break;
         }
-    }
-
-    public void cancelRunnable(Runnable runnable) {
-        try {
-            this.syncLatch.await();
-            this.handler.removeCallbacks(runnable);
-        } catch (Exception e) {
-            ed4.g(e, false);
-        }
-    }
-
-    public void cancelRunnables(Runnable[] runnableArr) {
-        try {
-            this.syncLatch.await();
-            for (Runnable runnable : runnableArr) {
-                this.handler.removeCallbacks(runnable);
-            }
-        } catch (Exception e) {
-            ed4.g(e, false);
-        }
-    }
-
-    public void cleanupQueue() {
-        try {
-            this.syncLatch.await();
-            this.handler.removeCallbacksAndMessages(null);
-        } catch (Exception e) {
-            ed4.g(e, false);
-        }
-    }
-
-    public Handler getHandler() {
-        return this.handler;
-    }
-
-    public long getLastTaskTime() {
-        return this.lastTaskTime;
-    }
-
-    public boolean isReady() {
-        return this.syncLatch.getCount() == 0;
-    }
-
-    public boolean postRunnable(Runnable runnable, long j) {
-        try {
-            this.syncLatch.await();
-        } catch (Exception e) {
-            ed4.g(e, false);
-        }
-        Handler handler = this.handler;
-        return j <= 0 ? handler.post(runnable) : handler.postDelayed(runnable, j);
-    }
-
-    public boolean postToFrontRunnable(Runnable runnable) {
-        try {
-            this.syncLatch.await();
-        } catch (Exception e) {
-            ed4.g(e, false);
-        }
-        return this.handler.postAtFrontOfQueue(runnable);
-    }
-
-    public void recycle() {
-        this.handler.getLooper().quit();
-    }
-
-    @Override // java.lang.Thread, java.lang.Runnable
-    public void run() {
-        Looper.prepare();
-        this.handler = new Handler(Looper.myLooper(), new dp3(this, (byte) 0));
-        this.syncLatch.countDown();
-        int i = this.threadPriority;
-        if (i != THREAD_PRIORITY_DEFAULT) {
-            Process.setThreadPriority(i);
-        }
-        Looper.loop();
-    }
-
-    public void sendMessage(Message message, int i) {
-        try {
-            this.syncLatch.await();
-            Handler handler = this.handler;
-            if (i <= 0) {
-                handler.sendMessage(message);
-            } else {
-                handler.sendMessageDelayed(message, i);
-            }
-        } catch (Exception unused) {
-        }
-    }
-
-    public void handleMessage(Message message) {
-    }
-
-    public boolean postRunnable(Runnable runnable) {
-        this.lastTaskTime = SystemClock.elapsedRealtime();
-        return postRunnable(runnable, 0L);
-    }
-
-    public hp3(String str, int i) {
-        int i2 = indexPointer;
-        indexPointer = i2 + 1;
-        this.index = i2;
-        this.threadPriority = i;
-        setName(str);
-        start();
     }
 }

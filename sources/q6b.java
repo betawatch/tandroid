@@ -1,149 +1,74 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.os.Build;
-import android.text.SpannableStringBuilder;
-import android.view.ContextThemeWrapper;
-import android.view.View;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import java.util.Locale;
+import org.telegram.tgnet.tl.TL_stats;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public abstract class q6b extends d51 {
-    public final xl0 m0;
-    public final RectF n0;
-    public byte o0;
-    public final g7b p0;
-    public final trb q0;
-    public int r0;
-    public boolean s0;
+public final class q6b {
+    public String A;
+    public boolean B;
+    public boolean C;
+    public String D;
+    public String E;
+    public String F;
+    public boolean G;
+    public boolean H;
+    public String a;
+    public String b;
+    public String c;
+    public boolean d;
+    public String e;
+    public String f;
+    public String g;
+    public boolean h;
+    public String i;
+    public String j;
+    public String k;
+    public boolean l;
+    public String m;
+    public String n;
+    public String o;
+    public String p;
+    public String q;
+    public boolean r;
+    public boolean s;
+    public String t;
+    public String u;
+    public String v;
+    public boolean w;
+    public boolean x;
+    public String y;
+    public String z;
 
-    public q6b(g7b g7bVar, ContextThemeWrapper contextThemeWrapper, trb trbVar, tl0 tl0Var) {
-        super(trbVar, contextThemeWrapper, false);
-        this.n0 = new RectF();
-        this.r0 = 8;
-        this.q0 = trbVar;
-        this.p0 = g7bVar;
-        this.m0 = new xl0(tl0Var, this, 0, true);
-        setWillNotDraw(false);
-        setTextColor(-1);
-        setFlickeringLoading(true);
-        this.d.x(hl.o());
-        removeView(this.r);
-        setForeground(xrb.Y(xrb.p1(0.08f, -1), 8, 8));
-        setPadding(hl.M(24.0f), 0, hl.M(24.0f), 0);
-    }
-
-    @Override // d51, android.view.View
-    public void onDraw(Canvas canvas) {
-        boolean z = this.i0;
-        RectF rectF = this.n0;
-        if (z) {
-            float c = this.d.c() + getPaddingLeft() + getPaddingRight();
-            rectF.set((getMeasuredWidth() - c) / 2.0f, 0.0f, (getMeasuredWidth() + c) / 2.0f, getMeasuredHeight());
-        } else {
-            rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+    public static d4d a(TL_stats.TL_statsAbsValueAndPrev tL_statsAbsValueAndPrev) {
+        String str;
+        double d = tL_statsAbsValueAndPrev.current;
+        double d2 = tL_statsAbsValueAndPrev.previous;
+        int i = (int) (d - d2);
+        float abs = d2 == 0.0d ? 0.0f : Math.abs((i / ((float) d2)) * 100.0f);
+        String p0 = gl.p0((int) tL_statsAbsValueAndPrev.current, 0);
+        boolean z = true;
+        if (i != 0 && abs != 0.0f) {
+            int i2 = (int) abs;
+            if (abs == i2) {
+                Locale locale = Locale.ENGLISH;
+                str = ((i > 0 ? "+" : "") + gl.p0(i, 0)) + " (" + i2 + "%)";
+            } else {
+                str = String.format(Locale.ENGLISH, "%s (%.1f%s)", (i > 0 ? "+" : "") + gl.p0(i, 0), Float.valueOf(abs), "%");
+            }
         }
-        super.onDraw(canvas);
-    }
-
-    @Override // d51, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        if (this.s0) {
-            i = View.MeasureSpec.makeMeasureSpec(getPaddingRight() + getPaddingLeft() + ((int) this.d.c()), TLObject.FLAG_30);
+        boolean z2 = i >= 0;
+        if (i == 0 && tL_statsAbsValueAndPrev.current == 0.0d) {
+            z = false;
         }
-        super.onMeasure(i, i2);
-    }
-
-    @Override // android.view.View
-    public void setAlpha(float f) {
-        d7b[] d7bVarArr;
-        g7b g7bVar = this.p0;
-        if (!g7bVar.E || (d7bVarArr = g7bVar.I) == null || d7bVarArr.length <= 0) {
-            f = 0.0f;
-        }
-        super.setAlpha(f);
-    }
-
-    public void setCancelState(boolean z) {
-        this.o0 = (byte) 2;
-        i(xd6.M0(2131752562, null), z, true);
-    }
-
-    public void setCutOutState(boolean z) {
-        this.o0 = (byte) 0;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
-        gn2 gn2Var = new gn2(R.drawable.media_magic_cut, 0);
-        gn2Var.c(hl.M(22.0f));
-        gn2Var.r = hl.M(1.0f);
-        gn2Var.s = hl.M(2.0f);
-        gn2Var.H = 1.2f;
-        spannableStringBuilder.setSpan(gn2Var, 0, 1, 0);
-        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) xd6.M0(2131745400, null));
-        i(spannableStringBuilder, z, true);
-    }
-
-    public void setEraseState(boolean z) {
-        this.o0 = (byte) 3;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
-        gn2 gn2Var = new gn2(R.drawable.media_button_erase, 0);
-        gn2Var.c(hl.M(20.0f));
-        gn2Var.r = hl.M(-3.0f);
-        spannableStringBuilder.setSpan(gn2Var, 0, 1, 0);
-        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) xd6.M0(2131745398, null));
-        i(spannableStringBuilder, z, true);
-    }
-
-    public void setOutlineState(boolean z) {
-        this.o0 = (byte) 6;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
-        gn2 gn2Var = new gn2(R.drawable.media_sticker_stroke, 0);
-        gn2Var.c(hl.M(20.0f));
-        gn2Var.r = hl.M(-3.0f);
-        spannableStringBuilder.setSpan(gn2Var, 0, 1, 0);
-        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) xd6.M0(2131745397, null));
-        i(spannableStringBuilder, z, true);
-    }
-
-    public void setRad(int i) {
-        this.r0 = i;
-        setForeground(xrb.Y(xrb.v0(xrb.i6, this.q0), i, i));
-    }
-
-    public void setRestoreState(boolean z) {
-        this.o0 = (byte) 4;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
-        gn2 gn2Var = new gn2(R.drawable.media_button_restore, 0);
-        gn2Var.c(hl.M(20.0f));
-        gn2Var.r = hl.M(-3.0f);
-        spannableStringBuilder.setSpan(gn2Var, 0, 1, 0);
-        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) xd6.M0(2131745396, null));
-        i(spannableStringBuilder, z, true);
-    }
-
-    public void setUndoCutState(boolean z) {
-        this.o0 = (byte) 1;
-    }
-
-    public void setUndoState(boolean z) {
-        this.o0 = (byte) 5;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
-        gn2 gn2Var = new gn2(R.drawable.photo_undo2, 0);
-        gn2Var.c(hl.M(20.0f));
-        gn2Var.r = hl.M(-3.0f);
-        spannableStringBuilder.setSpan(gn2Var, 0, 1, 0);
-        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) xd6.M0(2131745394, null));
-        i(spannableStringBuilder, z, true);
-    }
-
-    @Override // android.view.View
-    public void setVisibility(int i) {
-        if (Build.VERSION.SDK_INT < 24) {
-            super.setVisibility(8);
-        } else {
-            super.setVisibility(i);
-        }
+        Boolean valueOf = Boolean.valueOf(z2);
+        Boolean valueOf2 = Boolean.valueOf(z);
+        d4d d4dVar = new d4d((byte) 15, false);
+        d4dVar.b = p0;
+        d4dVar.c = str;
+        d4dVar.d = valueOf;
+        d4dVar.e = valueOf2;
+        return d4dVar;
     }
 }

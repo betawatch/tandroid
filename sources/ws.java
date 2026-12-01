@@ -1,41 +1,97 @@
 // default package
 
-import android.view.KeyEvent;
-import android.view.View;
+import android.view.WindowManager;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.a;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ws implements lh8, ha9, k8 {
-    public final /* synthetic */ o a;
+public final /* synthetic */ class ws implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ o b;
 
-    public /* synthetic */ ws(o oVar) {
-        this.a = oVar;
+    public /* synthetic */ ws(o oVar, byte b) {
+        this.a = b;
+        this.b = oVar;
     }
 
-    @Override // lh8
-    public final void a(float[] fArr) {
-        o oVar = this.a;
-        fArr[0] = oVar.K0;
-        fArr[1] = oVar.v0[0].b.getMeasuredHeight();
-    }
-
-    @Override // ha9
-    public final boolean d(int i, View view) {
-        if (!(view instanceof iv)) {
-            return false;
-        }
-        zw zwVar = ((iv) view).n;
-        this.a.X(zwVar.a.articles.get(zwVar.b).url);
-        return true;
-    }
-
-    @Override // k8
-    public final void q(KeyEvent keyEvent) {
-        o oVar;
-        m8 m8Var;
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (m8Var = (oVar = this.a).I) != null && m8Var.isShowing()) {
-            oVar.I.d(true);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 10;
+        o oVar = this.b;
+        switch (b) {
+            case 0:
+                float currentProgress = 0.7f - oVar.i0.e0.getCurrentProgress();
+                if (currentProgress > 0.0f) {
+                    float f = currentProgress < 0.25f ? 0.01f : 0.02f;
+                    r76 r76Var = oVar.i0.e0;
+                    r76Var.a(true, r76Var.getCurrentProgress() + f);
+                    gl.e3(oVar.k0, 100L);
+                    break;
+                }
+                break;
+            case 1:
+                gl.d3(new ws(oVar, b2));
+                break;
+            case 2:
+                oVar.L.a(true);
+                break;
+            case 3:
+                oVar.L.a(true);
+                break;
+            case 4:
+                gl.d3(new ws(oVar, b2));
+                break;
+            case 5:
+                oVar.a0();
+                break;
+            case 6:
+                a aVar = oVar.h0;
+                if (aVar != null) {
+                    aVar.setLayerType(0, null);
+                    oVar.a0 = (byte) 0;
+                    oVar.K();
+                    break;
+                }
+                break;
+            case 7:
+                oVar.f0();
+                break;
+            case 8:
+                e S = LaunchActivity.S();
+                if (S != null) {
+                    lg0 lg0Var = new lg0();
+                    lg0Var.a = true;
+                    S.showAsSheet(new a3d(new ts(oVar, (byte) 3)), lg0Var);
+                    break;
+                }
+                break;
+            case 9:
+                a aVar2 = oVar.h0;
+                if (aVar2 != null && oVar.g0 != null) {
+                    aVar2.setLayerType(0, null);
+                    oVar.a0 = (byte) 0;
+                    gl.u1(oVar.M.getCurrentFocus());
+                    break;
+                }
+                break;
+            case 10:
+                oVar.d0();
+                break;
+            default:
+                try {
+                    if (oVar.g0.getParent() != null) {
+                        ((WindowManager) oVar.M.getSystemService("window")).removeView(oVar.g0);
+                        break;
+                    }
+                } catch (Exception e) {
+                    ae4.g(e, true);
+                    return;
+                }
+                break;
         }
     }
 }

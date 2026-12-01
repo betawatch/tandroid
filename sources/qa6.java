@@ -1,54 +1,127 @@
 // default package
 
-import android.text.TextUtils;
+import android.content.Context;
+import android.content.ContextWrapper;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.WindowManager;
+import android.widget.AdapterView;
+import androidx.appcompat.view.menu.ExpandedMenuView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class qa6 extends ka {
-    public final String c;
-    public final int d;
-    public final int e;
-    public final boolean f;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class qa6 implements e67, AdapterView.OnItemClickListener {
+    public Context a;
+    public LayoutInflater b;
+    public k57 c;
+    public ExpandedMenuView d;
+    public d67 e;
+    public pa6 f;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public qa6(int i, int i2, int i3, int i4, String str) {
-        super(i, false);
-        this.c = str;
-        this.d = i2;
-        this.e = i3;
-        this.f = i4;
+    public qa6(ContextWrapper contextWrapper) {
+        this.a = contextWrapper;
+        this.b = LayoutInflater.from(contextWrapper);
     }
 
-    public static qa6 b(int i, String str) {
-        return new qa6(4, 0, i, 0, str);
-    }
-
-    public static qa6 c(int i, int i2, String str) {
-        return new qa6(3, i, i2, 0, str);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
+    @Override // e67
+    public final boolean b(cjb cjbVar) {
+        boolean hasVisibleItems = cjbVar.hasVisibleItems();
+        Context context = cjbVar.a;
+        if (!hasVisibleItems) {
+            return false;
+        }
+        l57 l57Var = new l57();
+        l57Var.a = cjbVar;
+        dd ddVar = new dd(context, (byte) 0);
+        pc pcVar = (pc) ddVar.c;
+        qa6 qa6Var = new qa6(pcVar.a);
+        l57Var.c = qa6Var;
+        qa6Var.e = l57Var;
+        cjbVar.b(qa6Var, context);
+        qa6 qa6Var2 = l57Var.c;
+        pa6 pa6Var = qa6Var2.f;
+        if (pa6Var == null) {
+            pa6Var = new pa6(qa6Var2);
+            qa6Var2.f = pa6Var;
+        }
+        pcVar.i = pa6Var;
+        pcVar.j = l57Var;
+        View view = cjbVar.o;
+        if (view != null) {
+            pcVar.e = view;
+        } else {
+            pcVar.c = cjbVar.n;
+            pcVar.d = cjbVar.m;
+        }
+        pcVar.h = l57Var;
+        id b0 = ddVar.b0();
+        l57Var.b = b0;
+        b0.setOnDismissListener(l57Var);
+        WindowManager.LayoutParams attributes = l57Var.b.getWindow().getAttributes();
+        attributes.type = 1003;
+        attributes.flags |= 131072;
+        l57Var.b.show();
+        d67 d67Var = this.e;
+        if (d67Var == null) {
             return true;
         }
-        if (!(obj instanceof qa6)) {
-            return false;
+        d67Var.L(cjbVar);
+        return true;
+    }
+
+    @Override // e67
+    public final boolean c() {
+        return false;
+    }
+
+    @Override // e67
+    public final boolean d(o57 o57Var) {
+        return false;
+    }
+
+    @Override // e67
+    public final void f(k57 k57Var, boolean z) {
+        d67 d67Var = this.e;
+        if (d67Var != null) {
+            d67Var.f(k57Var, z);
         }
-        qa6 qa6Var = (qa6) obj;
-        int i = qa6Var.a;
-        int i2 = this.a;
-        if (i != i2) {
-            return false;
+    }
+
+    @Override // e67
+    public final void g(d67 d67Var) {
+        throw null;
+    }
+
+    @Override // e67
+    public final boolean i(o57 o57Var) {
+        return false;
+    }
+
+    @Override // e67
+    public final void j() {
+        pa6 pa6Var = this.f;
+        if (pa6Var != null) {
+            pa6Var.notifyDataSetChanged();
         }
-        if (i2 == 3 && qa6Var.d != this.d) {
-            return false;
+    }
+
+    @Override // e67
+    public final void k(Context context, k57 k57Var) {
+        if (this.a != null) {
+            this.a = context;
+            if (this.b == null) {
+                this.b = LayoutInflater.from(context);
+            }
         }
-        if (i2 == 5 && qa6Var.f != this.f) {
-            return false;
+        this.c = k57Var;
+        pa6 pa6Var = this.f;
+        if (pa6Var != null) {
+            pa6Var.notifyDataSetChanged();
         }
-        if ((i2 == 3 || i2 == 4) && qa6Var.e != this.e) {
-            return false;
-        }
-        return !(i2 == 0 || i2 == 2 || i2 == 3 || i2 == 4 || i2 == 5) || TextUtils.equals(qa6Var.c, this.c);
+    }
+
+    @Override // android.widget.AdapterView.OnItemClickListener
+    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
+        this.c.q(this.f.getItem(i), this, 0);
     }
 }

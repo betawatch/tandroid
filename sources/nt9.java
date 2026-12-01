@@ -1,25 +1,100 @@
 // default package
 
-import org.telegram.messenger.voip.NativeInstance;
+import android.os.SystemClock;
+import java.io.File;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class nt9 implements g01, NativeInstance.BroadcastStateCallback {
-    public final /* synthetic */ ut9 a;
-    public final /* synthetic */ NativeInstance b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class nt9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ cu9 b;
 
-    public /* synthetic */ nt9(ut9 ut9Var, NativeInstance nativeInstance) {
-        this.a = ut9Var;
-        this.b = nativeInstance;
+    public /* synthetic */ nt9(cu9 cu9Var, byte b) {
+        this.a = b;
+        this.b = cu9Var;
     }
 
-    @Override // org.telegram.messenger.voip.NativeInstance.BroadcastStateCallback
-    public final void onBroadcastStateChanged(boolean z, boolean z2) {
-        hl.d3(new da1((Object) this.a, (Object) this.b, z2, z, (byte) 5));
-    }
-
-    @Override // g01
-    public final void onRejoinRequested() {
-        hl.d3(new fp9(this.a, this.b, (byte) 10));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = 2;
+        switch (this.a) {
+            case 0:
+                cu9 cu9Var = this.b;
+                ws9 ws9Var = cu9Var.V;
+                File file = cu9Var.W;
+                if (ws9Var != null) {
+                    try {
+                        synchronized (ws9Var) {
+                            ws9Var.x = true;
+                            try {
+                                ws9Var.g();
+                            } finally {
+                                ws9Var.x = false;
+                            }
+                        }
+                    } catch (IOException unused) {
+                    }
+                    t3f.c(ws9Var.a);
+                }
+                if (file != null) {
+                    t3f.c(file);
+                    return;
+                }
+                return;
+            case 1:
+                cu9 cu9Var2 = this.b;
+                if (cu9Var2.b0 == 3) {
+                    cu9Var2.q();
+                    return;
+                }
+                return;
+            case 2:
+                cu9 cu9Var3 = this.b;
+                int i = cu9Var3.b0;
+                if (i == 2 || i == 6) {
+                    cu9Var3.K = SystemClock.elapsedRealtime();
+                    cu9Var3.m.b("recording started: retainedDurationMs=" + cu9Var3.J);
+                    cu9Var3.x(3);
+                    long j = ((long) cu9Var3.r) - cu9Var3.J;
+                    if (j > 0 && !cu9Var3.E) {
+                        cu9Var3.i.postDelayed(cu9Var3.Y, j);
+                        return;
+                    } else {
+                        cu9Var3.E = false;
+                        cu9Var3.q();
+                        return;
+                    }
+                }
+                return;
+            default:
+                cu9 cu9Var4 = this.b;
+                cu9Var4.F = false;
+                cu9Var4.m.b("recording segment stopped: state=" + mm9.A(cu9Var4.b0) + ", retainedDurationMs=" + cu9Var4.J);
+                if (cu9Var4.D) {
+                    cu9Var4.D = false;
+                    cu9Var4.i();
+                    return;
+                }
+                if (cu9Var4.B) {
+                    cu9Var4.B = false;
+                    cu9Var4.j.execute(new we7((Object) cu9Var4, (Object) cu9Var4.V, cu9Var4.C, (Object) cu9Var4.U, (byte) 12));
+                    return;
+                }
+                if (cu9Var4.b0 == 4) {
+                    try {
+                        File d = cu9Var4.d("round_video_preview_");
+                        cu9Var4.W = d;
+                        cu9Var4.O = System.nanoTime();
+                        cu9Var4.m.b("preview snapshot started: file=" + d.getName());
+                        cu9Var4.j.execute(new os9(cu9Var4, cu9Var4.V, d, b));
+                        return;
+                    } catch (IOException e) {
+                        cu9Var4.h(e);
+                        return;
+                    }
+                }
+                return;
+        }
     }
 }

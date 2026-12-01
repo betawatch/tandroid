@@ -1,83 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract /* synthetic */ class esd {
-    public static final /* synthetic */ int a = 0;
+public final class esd extends m9d {
+    public final phf b;
 
-    static {
-        int i = jsd.D;
-    }
-
-    public static String a(Exception exc) {
-        if (exc == null) {
-            return null;
-        }
-        try {
-            String simpleName = exc.getClass().getSimpleName();
-            String message = exc.getMessage();
-            if (message == null) {
-                message = "";
-            }
-            String str = simpleName + ":" + message;
-            int i = dqd.a;
-            return str.length() > 40 ? str.substring(0, 40) : str;
-        } catch (Throwable th) {
-            dqd.i("BillingLogger", "Unable to get truncated exception info", th);
-            return null;
-        }
-    }
-
-    public static lqe b(int i, int i2, gi0 gi0Var, String str, kte kteVar) {
-        try {
-            sre s = lse.s();
-            int i3 = gi0Var.a;
-            s.b();
-            lse.r((lse) s.b, i3);
-            String str2 = gi0Var.c;
-            s.b();
-            lse.o((lse) s.b, str2);
-            int i4 = gi0Var.b;
-            if (i4 != 0) {
-                s.b();
-                lse.p((lse) s.b, i4);
-            }
-            if (i != 0) {
-                s.b();
-                lse.q((lse) s.b, i);
-            }
-            if (str != null) {
-                s.b();
-                lse.n((lse) s.b, str);
-            }
-            zpe u = lqe.u();
-            u.c(s);
-            u.b();
-            lqe.t((lqe) u.b, i2);
-            if (!kteVar.equals(kte.b)) {
-                u.b();
-                lqe.p((lqe) u.b, kteVar);
-            }
-            return (lqe) u.a();
-        } catch (Throwable th) {
-            dqd.i("BillingLogger", "Unable to create logging payload", th);
-            return null;
-        }
-    }
-
-    public static lre c(int i, kte kteVar) {
-        try {
-            tqe s = lre.s();
-            s.b();
-            lre.r((lre) s.b, i);
-            if (!kteVar.equals(kte.b)) {
-                s.b();
-                lre.o((lre) s.b, kteVar);
-            }
-            return (lre) s.a();
-        } catch (Exception e) {
-            dqd.i("BillingLogger", "Unable to create logging payload", e);
-            return null;
-        }
+    public esd(phf phfVar) {
+        super((byte) 3, false);
+        attachInterface(this, "com.google.android.apps.play.billingtestcompanion.aidl.IBillingOverrideServiceCallback");
+        this.b = phfVar;
     }
 }

@@ -1,38 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class b60 implements cu7 {
+public final class b60 implements gv7 {
     public static final b60 a = new b60();
-    public static final ub4 b = ub4.c("generator");
-    public static final ub4 c = ub4.c("identifier");
-    public static final ub4 d = ub4.c("appQualitySessionId");
-    public static final ub4 e = ub4.c("startedAt");
-    public static final ub4 f = ub4.c("endedAt");
-    public static final ub4 g = ub4.c("crashed");
-    public static final ub4 h = ub4.c("app");
-    public static final ub4 i = ub4.c("user");
-    public static final ub4 j = ub4.c("os");
-    public static final ub4 k = ub4.c("device");
-    public static final ub4 l = ub4.c("events");
-    public static final ub4 m = ub4.c("generatorType");
+    public static final qc4 b = qc4.c("pid");
+    public static final qc4 c = qc4.c("processName");
+    public static final qc4 d = qc4.c("reasonCode");
+    public static final qc4 e = qc4.c("importance");
+    public static final qc4 f = qc4.c("pss");
+    public static final qc4 g = qc4.c("rss");
+    public static final qc4 h = qc4.c("timestamp");
+    public static final qc4 i = qc4.c("traceFile");
+    public static final qc4 j = qc4.c("buildIdMappingForArch");
 
-    @Override // x34
+    @Override // u44
     public final void a(Object obj, Object obj2) {
-        l03 l03Var = (l03) obj;
-        du7 du7Var = (du7) obj2;
-        du7Var.a(b, ((n80) l03Var).a);
-        n80 n80Var = (n80) l03Var;
-        du7Var.a(c, n80Var.b.getBytes(m03.a));
-        du7Var.a(d, n80Var.c);
-        du7Var.g(e, n80Var.d);
-        du7Var.a(f, n80Var.e);
-        du7Var.d(g, n80Var.f);
-        du7Var.a(h, n80Var.g);
-        du7Var.a(i, n80Var.h);
-        du7Var.a(j, n80Var.i);
-        du7Var.a(k, n80Var.j);
-        du7Var.a(l, n80Var.k);
-        du7Var.e(m, n80Var.l);
+        f03 f03Var = (f03) obj;
+        hv7 hv7Var = (hv7) obj2;
+        hv7Var.e(b, ((p80) f03Var).a);
+        p80 p80Var = (p80) f03Var;
+        hv7Var.a(c, p80Var.b);
+        hv7Var.e(d, p80Var.c);
+        hv7Var.e(e, p80Var.d);
+        hv7Var.g(f, p80Var.e);
+        hv7Var.g(g, p80Var.f);
+        hv7Var.g(h, p80Var.g);
+        hv7Var.a(i, p80Var.h);
+        hv7Var.a(j, p80Var.i);
     }
 }

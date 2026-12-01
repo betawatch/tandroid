@@ -1,138 +1,129 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.view.View;
-import org.telegram.messenger.beta.R;
-import org.telegram.messenger.voip.VoIPService;
+import android.content.Context;
+import android.content.Intent;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import org.json.JSONObject;
+import org.telegram.messenger.voip.VoIPPreNotificationService;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.Wallet.c;
+import org.telegram.utils.twidget.z;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class lqc extends View {
-    public StaticLayout a;
-    public final RectF b;
-    public final Paint c;
-    public final Paint d;
-    public String e;
-    public final TextPaint f;
-    public int h;
-    public boolean n;
-    public final Drawable r;
-    public final zoc s;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class lqc implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object h;
 
-    public lqc(Activity activity) {
-        super(activity);
-        this.b = new RectF();
-        Paint paint = new Paint(1);
-        this.c = paint;
-        Paint paint2 = new Paint(1);
-        this.d = paint2;
-        TextPaint textPaint = new TextPaint(1);
-        this.f = textPaint;
-        this.h = 4;
-        this.n = false;
-        this.s = new zoc(this, (byte) 7);
-        textPaint.setTextSize(hl.M(15.0f));
-        textPaint.setColor(-1);
-        paint.setColor(fn2.o(-1, 229));
-        paint2.setColor(fn2.o(-1, lq7.m1));
-        Drawable drawable = activity.getDrawable(R.drawable.calls_decline);
-        this.r = drawable;
-        drawable.setBounds(0, 0, hl.M(24.0f), hl.M(24.0f));
+    public /* synthetic */ lqc(Intent intent, TL_phone.PhoneCall phoneCall, Context context, int i, long j, boolean z) {
+        this.e = intent;
+        this.f = phoneCall;
+        this.h = context;
+        this.b = i;
+        this.c = j;
+        this.d = z;
     }
 
-    public final void a() {
-        zoc zocVar = this.s;
-        removeCallbacks(zocVar);
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (sharedInstance == null) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        j6d j6dVar;
+        TLRPC.User user;
+        switch (this.a) {
+            case 0:
+                VoIPPreNotificationService.lambda$show$1((Intent) this.e, (TL_phone.PhoneCall) this.f, (Context) this.h, this.b, this.c, this.d);
+                break;
+            default:
+                z zVar = (z) this.e;
+                int i = this.b;
+                long j = this.c;
+                JSONObject jSONObject = (JSONObject) this.f;
+                String str = (String) this.h;
+                boolean z = this.d;
+                if (!zVar.A && (j6dVar = zVar.R) != null) {
+                    byte b = 19;
+                    if (i != 19) {
+                        q9f q9fVar = j6dVar.d;
+                        if (q9fVar == null) {
+                            j6dVar.b(3, null, j);
+                            break;
+                        } else {
+                            q9fVar.getClass();
+                            z5d g = d6d.g(j6dVar);
+                            if (g != null && g.i && (!z || d6d.G(g))) {
+                                TLRPC.TL_widgetQueryTypeData tL_widgetQueryTypeData = new TLRPC.TL_widgetQueryTypeData();
+                                tL_widgetQueryTypeData.with_wallet = z;
+                                d6d.x(g, j6dVar, j, tL_widgetQueryTypeData, str.getBytes(StandardCharsets.UTF_8));
+                                break;
+                            } else {
+                                j6dVar.b(3, null, j);
+                                break;
+                            }
+                        }
+                    } else if (j6dVar.d == null) {
+                        j6dVar.b(3, null, j);
+                        break;
+                    } else {
+                        z5d g2 = d6d.g(j6dVar);
+                        if (g2 != null) {
+                            long j2 = g2.n;
+                            if (j2 != 0) {
+                                user = fg7.s1(g2.b).X1(Long.valueOf(j2));
+                                e S = LaunchActivity.S();
+                                if (g2 != null || !d6d.G(g2) || user == null || !user.bot) {
+                                    j6dVar.b(5, null, j);
+                                    break;
+                                } else if (S != null && S.getContext() != null) {
+                                    byte[] bytes = jSONObject.optString("data").getBytes(StandardCharsets.UTF_8);
+                                    Context context = S.getContext();
+                                    int i2 = g2.b;
+                                    ysb resourceProvider = S.getResourceProvider();
+                                    y5d y5dVar = new y5d(g2, j6dVar, j, bytes);
+                                    ArrayList arrayList = m85.a;
+                                    j85 j85Var = new j85(new boolean[]{false}, y5dVar);
+                                    c D = c.D(i2);
+                                    boolean[] zArr = {false};
+                                    qt qtVar = new qt((Object) zArr, (Object) context, i2, (Object) user, (Object) jSONObject, (Object) resourceProvider, (Object) j85Var, (byte) 7);
+                                    if (!D.P()) {
+                                        m85.a.add(qtVar);
+                                        D.D0(qtVar);
+                                        gl.e3(new ug4(qtVar, zArr, j85Var, b), 10000L);
+                                        break;
+                                    } else {
+                                        qtVar.run();
+                                        break;
+                                    }
+                                } else {
+                                    j6dVar.b(3, null, j);
+                                    break;
+                                }
+                            }
+                        }
+                        user = null;
+                        e S2 = LaunchActivity.S();
+                        if (g2 != null) {
+                        }
+                        j6dVar.b(5, null, j);
+                    }
+                }
+                break;
         }
-        String h0 = hl.h0((int) (sharedInstance.getCallDuration() / 1000), true, false);
-        String str = this.e;
-        if (str == null || !str.equals(h0)) {
-            this.e = h0;
-            if (this.a == null) {
-                requestLayout();
-            }
-            String str2 = this.e;
-            TextPaint textPaint = this.f;
-            this.a = new StaticLayout(str2, textPaint, (int) textPaint.measureText(str2), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-        }
-        postDelayed(zocVar, 300L);
-        invalidate();
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        StaticLayout staticLayout = this.a;
-        int i = 0;
-        int M = staticLayout == null ? 0 : hl.M(21.0f) + staticLayout.getWidth();
-        canvas.save();
-        canvas.translate((getMeasuredWidth() - M) / 2.0f, 0.0f);
-        canvas.save();
-        if (this.n) {
-            canvas.translate(-hl.M(7.0f), -hl.M(3.0f));
-            this.r.draw(canvas);
-        } else {
-            canvas.translate(0.0f, (getMeasuredHeight() - hl.M(11.0f)) / 2.0f);
-            while (i < 4) {
-                int i2 = i + 1;
-                Paint paint = i2 > this.h ? this.d : this.c;
-                float f = i;
-                float O = hl.O(4.16f) * f;
-                float O2 = hl.O(2.75f) * (3 - i);
-                float O3 = hl.O(2.75f) + (hl.O(4.16f) * f);
-                float M2 = hl.M(11.0f);
-                RectF rectF = this.b;
-                rectF.set(O, O2, O3, M2);
-                canvas.drawRoundRect(rectF, hl.O(0.7f), hl.O(0.7f), paint);
-                i = i2;
-            }
-        }
-        canvas.restore();
-        if (staticLayout != null) {
-            canvas.translate(hl.M(21.0f), 0.0f);
-            staticLayout.draw(canvas);
-        }
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        StaticLayout staticLayout = this.a;
-        if (staticLayout != null) {
-            setMeasuredDimension(View.MeasureSpec.getSize(i), staticLayout.getHeight());
-        } else {
-            setMeasuredDimension(View.MeasureSpec.getSize(i), hl.M(15.0f));
-        }
-    }
-
-    public void setSignalBarCount(int i) {
-        this.h = i;
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public void setVisibility(int i) {
-        if (getVisibility() != i) {
-            if (i == 0) {
-                this.e = "00:00";
-                String str = this.e;
-                TextPaint textPaint = this.f;
-                this.a = new StaticLayout(str, textPaint, (int) textPaint.measureText(str), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-                a();
-            } else {
-                this.e = null;
-                this.a = null;
-            }
-        }
-        super.setVisibility(i);
+    public /* synthetic */ lqc(z zVar, int i, long j, JSONObject jSONObject, String str, boolean z) {
+        this.e = zVar;
+        this.b = i;
+        this.c = j;
+        this.f = jSONObject;
+        this.h = str;
+        this.d = z;
     }
 }

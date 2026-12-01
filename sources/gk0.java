@@ -1,203 +1,62 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import java.util.Random;
+import android.content.Context;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public class gk0 {
-    public float a;
-    public float b;
-    private Path c;
-    public final Paint d;
-    public final float[] e;
-    public final float[] f;
-    public final float[] g;
-    public final float[] h;
-    public final float[] i;
-    public final float[] j;
-    public final float[] k;
-    public final float[] l;
-    public final Random m;
-    public final float n;
-    public final float o;
-    public final float p;
-    public final Matrix q;
-    public final int r;
-    public float s;
-    public float t;
-    public float u;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class gk0 {
+    public Context a;
 
-    public gk0(int i, int i2) {
-        this.c = new Path();
-        this.d = new Paint(1);
-        this.k = new float[4];
-        this.l = new float[4];
-        this.m = new Random();
-        this.p = 1.0f;
-        this.q = new Matrix();
-        this.n = i;
-        this.o = (float) (Math.tan(3.141592653589793d / (r0 * 2.0f)) * 1.3333333333333333d);
-        this.e = new float[i];
-        this.f = new float[i];
-        this.g = new float[i];
-        this.h = new float[i];
-        this.i = new float[i];
-        this.j = new float[i];
-        for (int i3 = 0; i3 < this.n; i3++) {
-            c(this.e, this.f, i3);
-            c(this.g, this.h, i3);
-            this.i[i3] = 0.0f;
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    /* JADX WARN: Code restructure failed: missing block: B:30:0x006a, code lost:
+    
+        if (android.os.Build.VERSION.SDK_INT >= 26) goto L37;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:32:0x0071, code lost:
+    
+        if (android.os.Build.VERSION.SDK_INT >= 34) goto L37;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static int b(kq4 kq4Var) {
+        String str = kq4Var.t;
+        if (str == null || !pj7.k(str)) {
+            return sw6.a(0, 0, 0, 0);
         }
-        this.r = i2;
+        String str2 = kq4Var.t;
+        String str3 = jhc.a;
+        str2.getClass();
+        switch (str2) {
+            case "image/jpeg":
+            case "image/webp":
+            case "image/bmp":
+            case "image/png":
+                return sw6.a(4, 0, 0, 0);
+        }
+        return sw6.a(1, 0, 0, 0);
     }
 
-    public final void a(float f, float f2, Canvas canvas, Paint paint) {
-        int i = this.r;
-        if (i >= 0 && !oa6.e(i)) {
-            return;
+    public final a73 a() {
+        Context context = this.a;
+        if (context == null) {
+            throw new IllegalStateException(Context.class.getCanonicalName() + " must be set");
         }
-        this.c.reset();
-        int i2 = 0;
-        while (true) {
-            float f3 = i2;
-            float f4 = this.n;
-            if (f3 >= f4) {
-                canvas.save();
-                canvas.drawPath(this.c, paint);
-                canvas.restore();
-                return;
-            }
-            float[] fArr = this.i;
-            float f5 = fArr[i2];
-            int i3 = i2 + 1;
-            int i4 = ((float) i3) < f4 ? i3 : 0;
-            float f6 = fArr[i4];
-            float[] fArr2 = this.e;
-            float f7 = 1.0f - f5;
-            float f8 = fArr2[i2] * f7;
-            float[] fArr3 = this.g;
-            float f9 = (fArr3[i2] * f5) + f8;
-            float f10 = 1.0f - f6;
-            float f11 = (fArr3[i4] * f6) + (fArr2[i4] * f10);
-            float[] fArr4 = this.f;
-            float f12 = fArr4[i2] * f7;
-            float[] fArr5 = this.h;
-            float f13 = (fArr5[i2] * f5) + f12;
-            float f14 = (fArr5[i4] * f6) + (fArr4[i4] * f10);
-            float max = (((Math.max(f9, f11) - Math.min(f9, f11)) / 2.0f) + Math.min(f9, f11)) * this.o * this.p;
-            Matrix matrix = this.q;
-            matrix.reset();
-            matrix.setRotate(f13, f, f2);
-            float[] fArr6 = this.k;
-            fArr6[0] = f;
-            float f15 = f2 - f9;
-            fArr6[1] = f15;
-            fArr6[2] = f + max;
-            fArr6[3] = f15;
-            matrix.mapPoints(fArr6);
-            float[] fArr7 = this.l;
-            fArr7[0] = f;
-            float f16 = f2 - f11;
-            fArr7[1] = f16;
-            fArr7[2] = f - max;
-            fArr7[3] = f16;
-            matrix.reset();
-            matrix.setRotate(f14, f, f2);
-            matrix.mapPoints(fArr7);
-            if (i2 == 0) {
-                this.c.moveTo(fArr6[0], fArr6[1]);
-            }
-            this.c.cubicTo(fArr6[2], fArr6[3], fArr7[2], fArr7[3], fArr7[0], fArr7[1]);
-            i2 = i3;
-        }
-    }
-
-    public final void b() {
-        for (int i = 0; i < this.n; i++) {
-            c(this.e, this.f, i);
-            c(this.g, this.h, i);
-            this.i[i] = 0.0f;
-        }
-    }
-
-    public final void c(float[] fArr, float[] fArr2, int i) {
-        float f = this.n;
-        float f2 = this.b;
-        float f3 = this.a;
-        Random random = this.m;
-        fArr[i] = (Math.abs((random.nextInt() % 100.0f) / 100.0f) * (f2 - f3)) + f3;
-        fArr2[i] = (((random.nextInt() % 100.0f) / 100.0f) * (360.0f / f) * 0.05f) + ((360.0f / f) * i);
-        this.j[i] = (float) (((Math.abs(random.nextInt() % 100.0f) / 100.0f) * 0.003d) + 0.017d);
-    }
-
-    public final void d(boolean z, float f) {
-        this.s = f;
-        int i = this.r;
-        if (i < 0 || oa6.e(i)) {
-            float f2 = this.s;
-            float f3 = this.t;
-            if (z) {
-                float f4 = f2 - f3;
-                if (f2 > f3) {
-                    this.u = f4 / 205.0f;
-                    return;
-                } else {
-                    this.u = f4 / 275.0f;
-                    return;
-                }
-            }
-            float f5 = f2 - f3;
-            if (f2 > f3) {
-                this.u = f5 / 320.0f;
-            } else {
-                this.u = f5 / 375.0f;
-            }
-        }
-    }
-
-    public final void e(float f, float f2) {
-        int i = this.r;
-        if (i < 0 || oa6.e(i)) {
-            for (int i2 = 0; i2 < this.n; i2++) {
-                float[] fArr = this.i;
-                float f3 = fArr[i2];
-                float f4 = this.j[i2];
-                float f5 = (f4 * f * 8.2f * f2) + (0.8f * f4) + f3;
-                fArr[i2] = f5;
-                if (f5 >= 1.0f) {
-                    fArr[i2] = 0.0f;
-                    float[] fArr2 = this.g;
-                    this.e[i2] = fArr2[i2];
-                    float[] fArr3 = this.h;
-                    this.f[i2] = fArr3[i2];
-                    c(fArr2, fArr3, i2);
-                }
-            }
-        }
-    }
-
-    public final void f(long j) {
-        float f = this.s;
-        float f2 = this.t;
-        if (f != f2) {
-            float f3 = this.u;
-            float f4 = (j * f3) + f2;
-            this.t = f4;
-            if (f3 > 0.0f) {
-                if (f4 > f) {
-                    this.t = f;
-                }
-            } else if (f4 < f) {
-                this.t = f;
-            }
-        }
-    }
-
-    public gk0(int i) {
-        this(i, 512);
+        a73 a73Var = new a73();
+        a73Var.a = yq3.a(sjd.a);
+        pt5 pt5Var = new pt5(context);
+        a73Var.b = pt5Var;
+        a73Var.c = yq3.a(new ap4((Object) pt5Var, (Object) new f33(pt5Var, (byte) 0), (byte) 11));
+        pt5 pt5Var2 = a73Var.b;
+        a73Var.d = new f33(pt5Var2, (byte) 2);
+        m19 a = yq3.a(new jl4(a73Var.d, yq3.a(new f33(pt5Var2, (byte) 1)), (byte) 23));
+        a73Var.e = a;
+        qcf qcfVar = new qcf((byte) 25);
+        pt5 pt5Var3 = a73Var.b;
+        gs9 gs9Var = new gs9((Object) pt5Var3, (Object) a, (Object) qcfVar, (byte) 3);
+        m19 m19Var = a73Var.a;
+        m19 m19Var2 = a73Var.c;
+        a73Var.f = yq3.a(new gs9((Object) new dn2(m19Var, m19Var2, gs9Var, a, a, (byte) 4), (Object) new t2c(pt5Var3, m19Var2, a, gs9Var, m19Var, a, a), (Object) new d4d(m19Var, a, gs9Var, a, (byte) 19), (byte) 10));
+        return a73Var;
     }
 }

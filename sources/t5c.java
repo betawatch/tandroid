@@ -1,183 +1,128 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.util.Date;
+import android.content.Context;
+import android.os.Build;
+import android.util.Log;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import com.google.firebase.messaging.FirebaseMessaging;
+import java.io.IOException;
+import java.util.ArrayDeque;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class t5c extends h2 {
-    public static final /* synthetic */ yj3 F;
-    public static final /* synthetic */ yj3 G;
-    public static final /* synthetic */ yj3 H;
-    public static final /* synthetic */ yj3 I;
-    public static final /* synthetic */ yj3 J;
-    public static final /* synthetic */ yj3 K;
-    public static final /* synthetic */ yj3 L;
-    public static final /* synthetic */ yj3 M;
-    public static final /* synthetic */ yj3 N;
-    public static final /* synthetic */ yj3 O;
-    public static final /* synthetic */ yj3 P;
-    public static final /* synthetic */ yj3 Q;
-    public static final /* synthetic */ yj3 R;
-    public static final /* synthetic */ yj3 S;
-    public static final /* synthetic */ yj3 T;
-    public static final /* synthetic */ yj3 U;
-    public static final /* synthetic */ yj3 V;
-    public static final /* synthetic */ yj3 W;
-    public static final /* synthetic */ yj3 X;
-    public static final /* synthetic */ yj3 Y;
-    public static final /* synthetic */ yj3 Z;
-    public static final /* synthetic */ yj3 a0;
-    public static final /* synthetic */ yj3 b0;
-    public static final /* synthetic */ yj3 c0;
-    public double E;
-    public Date e;
-    public Date f;
-    public long h;
-    public long n;
-    public int r;
-    public int s;
-    public float w;
-    public wn6 x;
-    public double y;
+public final class t5c {
+    public final Context a;
+    public final fj7 b;
+    public final gs9 c;
+    public final ScheduledThreadPoolExecutor e;
+    public final r5c g;
+    public final os d = new os(0);
+    public boolean f = false;
 
-    static {
-        f94 f94Var = new f94(t5c.class, "TrackHeaderBox.java");
-        F = f94Var.e(f94Var.d("getCreationTime", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "java.util.Date"));
-        G = f94Var.e(f94Var.d("getModificationTime", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "java.util.Date"));
-        O = f94Var.e(f94Var.d("getContent", "com.coremedia.iso.boxes.TrackHeaderBox", "java.nio.ByteBuffer", "byteBuffer", "void"));
-        P = f94Var.e(f94Var.d("toString", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "java.lang.String"));
-        Q = f94Var.e(f94Var.d("setCreationTime", "com.coremedia.iso.boxes.TrackHeaderBox", "java.util.Date", "creationTime", "void"));
-        R = f94Var.e(f94Var.d("setModificationTime", "com.coremedia.iso.boxes.TrackHeaderBox", "java.util.Date", "modificationTime", "void"));
-        S = f94Var.e(f94Var.d("setTrackId", "com.coremedia.iso.boxes.TrackHeaderBox", "long", "trackId", "void"));
-        T = f94Var.e(f94Var.d("setDuration", "com.coremedia.iso.boxes.TrackHeaderBox", "long", "duration", "void"));
-        U = f94Var.e(f94Var.d("setLayer", "com.coremedia.iso.boxes.TrackHeaderBox", "int", "layer", "void"));
-        V = f94Var.e(f94Var.d("setAlternateGroup", "com.coremedia.iso.boxes.TrackHeaderBox", "int", "alternateGroup", "void"));
-        W = f94Var.e(f94Var.d("setVolume", "com.coremedia.iso.boxes.TrackHeaderBox", "float", "volume", "void"));
-        X = f94Var.e(f94Var.d("setMatrix", "com.coremedia.iso.boxes.TrackHeaderBox", "com.googlecode.mp4parser.util.Matrix", "matrix", "void"));
-        H = f94Var.e(f94Var.d("getTrackId", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "long"));
-        Y = f94Var.e(f94Var.d("setWidth", "com.coremedia.iso.boxes.TrackHeaderBox", "double", "width", "void"));
-        Z = f94Var.e(f94Var.d("setHeight", "com.coremedia.iso.boxes.TrackHeaderBox", "double", "height", "void"));
-        f94Var.e(f94Var.d("isEnabled", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "boolean"));
-        f94Var.e(f94Var.d("isInMovie", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "boolean"));
-        f94Var.e(f94Var.d("isInPreview", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "boolean"));
-        f94Var.e(f94Var.d("isInPoster", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "boolean"));
-        a0 = f94Var.e(f94Var.d("setEnabled", "com.coremedia.iso.boxes.TrackHeaderBox", "boolean", "enabled", "void"));
-        b0 = f94Var.e(f94Var.d("setInMovie", "com.coremedia.iso.boxes.TrackHeaderBox", "boolean", "inMovie", "void"));
-        c0 = f94Var.e(f94Var.d("setInPreview", "com.coremedia.iso.boxes.TrackHeaderBox", "boolean", "inPreview", "void"));
-        f94Var.e(f94Var.d("setInPoster", "com.coremedia.iso.boxes.TrackHeaderBox", "boolean", "inPoster", "void"));
-        I = f94Var.e(f94Var.d("getDuration", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "long"));
-        J = f94Var.e(f94Var.d("getLayer", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "int"));
-        K = f94Var.e(f94Var.d("getAlternateGroup", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "int"));
-        L = f94Var.e(f94Var.d("getVolume", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "float"));
-        f94Var.e(f94Var.d("getMatrix", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "com.googlecode.mp4parser.util.Matrix"));
-        M = f94Var.e(f94Var.d("getWidth", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "double"));
-        N = f94Var.e(f94Var.d("getHeight", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "double"));
+    public t5c(fj7 fj7Var, r5c r5cVar, gs9 gs9Var, Context context, ScheduledThreadPoolExecutor scheduledThreadPoolExecutor) {
+        this.b = fj7Var;
+        this.g = r5cVar;
+        this.c = gs9Var;
+        this.a = context;
+        this.e = scheduledThreadPoolExecutor;
     }
 
-    @Override // h2, z1
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        if (e() == 1) {
-            this.e = gme.b(tue.h(byteBuffer));
-            this.f = gme.b(tue.h(byteBuffer));
-            this.h = tue.g(byteBuffer);
-            tue.g(byteBuffer);
-            long j = byteBuffer.getLong();
-            this.n = j;
-            if (j < -1) {
-                oj4.i("The tracks duration is bigger than Long.MAX_VALUE");
-                return;
+    public static boolean a() {
+        if (Log.isLoggable("FirebaseMessaging", 3)) {
+            return true;
+        }
+        return Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3);
+    }
+
+    public final void b(d3c d3cVar) {
+        synchronized (this.d) {
+            String str = d3cVar.c;
+            if (this.d.containsKey(str)) {
+                ArrayDeque arrayDeque = (ArrayDeque) this.d.get(str);
+                TaskCompletionSource taskCompletionSource = (TaskCompletionSource) arrayDeque.poll();
+                if (taskCompletionSource != null) {
+                    taskCompletionSource.setResult(null);
+                }
+                if (arrayDeque.isEmpty()) {
+                    this.d.remove(str);
+                }
             }
-        } else {
-            this.e = gme.b(tue.g(byteBuffer));
-            this.f = gme.b(tue.g(byteBuffer));
-            this.h = tue.g(byteBuffer);
-            tue.g(byteBuffer);
-            this.n = tue.g(byteBuffer);
         }
-        tue.g(byteBuffer);
-        tue.g(byteBuffer);
-        this.r = tue.f(byteBuffer);
-        this.s = tue.f(byteBuffer);
-        this.w = tue.e(byteBuffer);
-        tue.f(byteBuffer);
-        this.x = wn6.a(byteBuffer);
-        this.y = tue.d(byteBuffer);
-        this.E = tue.d(byteBuffer);
     }
 
-    @Override // h2, z1
-    public final void getContent(ByteBuffer byteBuffer) {
-        a3d c = f94.c(O, this, this, byteBuffer);
-        qf9.a().getClass();
-        qf9.b(c);
-        i(byteBuffer);
-        int e = e();
-        Date date = this.e;
-        if (e == 1) {
-            byteBuffer.putLong(gme.a(date));
-            byteBuffer.putLong(gme.a(this.f));
-            byteBuffer.putInt((int) this.h);
-            byteBuffer.putInt(0);
-            byteBuffer.putLong(this.n);
-        } else {
-            byteBuffer.putInt((int) gme.a(date));
-            byteBuffer.putInt((int) gme.a(this.f));
-            byteBuffer.putInt((int) this.h);
-            byteBuffer.putInt(0);
-            byteBuffer.putInt((int) this.n);
+    public final synchronized void c(boolean z) {
+        this.f = z;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:22:0x00ce A[Catch: IOException -> 0x00ec, TRY_LEAVE, TryCatch #1 {IOException -> 0x00ec, blocks: (B:8:0x0026, B:12:0x0036, B:14:0x003e, B:16:0x006c, B:20:0x00c8, B:22:0x00ce, B:25:0x007f, B:27:0x0087, B:29:0x00b5), top: B:7:0x0026 }] */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x00e2 A[SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean d() {
+        d3c a;
+        while (true) {
+            synchronized (this) {
+                a = this.g.a();
+                if (a == null) {
+                    break;
+                }
+            }
+            gs9 gs9Var = this.c;
+            try {
+                String str = a.b;
+                String str2 = a.a;
+                int hashCode = str.hashCode();
+                if (hashCode != 83) {
+                    if (hashCode == 85 && str.equals("U")) {
+                        qk4 qk4Var = (qk4) ((rk4) gs9Var.b);
+                        String str3 = ((ja0) gs9.d(qk4Var.f())).a;
+                        ((FirebaseMessaging) gs9Var.d).a();
+                        gs9Var.v(str2, str3, (String) gs9.d(qk4Var.e()), "unsubscribe");
+                        if (a()) {
+                            Log.d("FirebaseMessaging", "Unsubscribe from topic: " + str2 + " succeeded.");
+                        }
+                    }
+                    if (!a()) {
+                        Log.d("FirebaseMessaging", "Unknown topic operation" + a + ".");
+                    }
+                } else {
+                    if (str.equals("S")) {
+                        qk4 qk4Var2 = (qk4) ((rk4) gs9Var.b);
+                        String str4 = ((ja0) gs9.d(qk4Var2.f())).a;
+                        ((FirebaseMessaging) gs9Var.d).a();
+                        gs9Var.v(str2, str4, (String) gs9.d(qk4Var2.e()), "subscribe");
+                        if (a()) {
+                            Log.d("FirebaseMessaging", "Subscribe to topic: " + str2 + " succeeded.");
+                        }
+                    }
+                    if (!a()) {
+                    }
+                }
+                this.g.c(a);
+                b(a);
+            } catch (IOException e) {
+                if (!"SERVICE_NOT_AVAILABLE".equals(e.getMessage()) && !"INTERNAL_SERVER_ERROR".equals(e.getMessage())) {
+                    if (e.getMessage() != null) {
+                        throw e;
+                    }
+                    Log.e("FirebaseMessaging", "Topic operation failed without exception message. Will retry Topic operation.");
+                    return false;
+                }
+                Log.e("FirebaseMessaging", "Topic operation failed: " + e.getMessage() + ". Will retry Topic operation.");
+                return false;
+            }
         }
-        byteBuffer.putInt(0);
-        byteBuffer.putInt(0);
-        uue.d(this.r, byteBuffer);
-        uue.d(this.s, byteBuffer);
-        uue.c(byteBuffer, this.w);
-        uue.d(0, byteBuffer);
-        this.x.b(byteBuffer);
-        uue.b(byteBuffer, this.y);
-        uue.b(byteBuffer, this.E);
+        if (a()) {
+            Log.d("FirebaseMessaging", "topic sync succeeded");
+        }
+        return true;
     }
 
-    @Override // z1
-    public final long getContentSize() {
-        return (e() == 1 ? 36L : 24L) + 60;
-    }
-
-    public final String toString() {
-        a3d b = f94.b(P, this, this);
-        qf9.a().getClass();
-        qf9.b(b);
-        StringBuilder sb = new StringBuilder("TrackHeaderBox[creationTime=");
-        dp1.r(f94.b(F, this, this));
-        sb.append(this.e);
-        sb.append(";modificationTime=");
-        dp1.r(f94.b(G, this, this));
-        sb.append(this.f);
-        sb.append(";trackId=");
-        dp1.r(f94.b(H, this, this));
-        sb.append(this.h);
-        sb.append(";duration=");
-        dp1.r(f94.b(I, this, this));
-        sb.append(this.n);
-        sb.append(";layer=");
-        dp1.r(f94.b(J, this, this));
-        sb.append(this.r);
-        sb.append(";alternateGroup=");
-        dp1.r(f94.b(K, this, this));
-        sb.append(this.s);
-        sb.append(";volume=");
-        dp1.r(f94.b(L, this, this));
-        sb.append(this.w);
-        sb.append(";matrix=");
-        sb.append(this.x);
-        sb.append(";width=");
-        dp1.r(f94.b(M, this, this));
-        sb.append(this.y);
-        sb.append(";height=");
-        dp1.r(f94.b(N, this, this));
-        sb.append(this.E);
-        sb.append("]");
-        return sb.toString();
+    public final void e(long j) {
+        this.e.schedule(new v5c(this, this.a, this.b, Math.min(Math.max(30L, j << 1), 28800L)), j, TimeUnit.SECONDS);
+        c(true);
     }
 }

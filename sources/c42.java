@@ -1,84 +1,86 @@
 // default package
 
-import android.text.InputFilter;
-import android.text.Spanned;
-import android.text.TextUtils;
-import java.math.BigDecimal;
+import android.content.Context;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class c42 implements InputFilter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class c42 extends z7b {
+    public final /* synthetic */ byte L = 1;
+    public final /* synthetic */ Object M;
 
-    public /* synthetic */ c42(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public c42(w4c w4cVar, Context context, sm4 sm4Var) {
+        super(context, sm4Var, 0, null);
+        this.M = w4cVar;
     }
 
-    @Override // android.text.InputFilter
-    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                break;
-            case 1:
-                tj9 tj9Var = (tj9) obj;
-                if (tj9Var.n2 && !tj9Var.j2) {
-                    sj9 sj9Var = tj9Var.f2;
-                    if (sj9Var != null && charSequence != null && i2 > i && i3 == i4) {
-                        sj9Var.K(charSequence.subSequence(i, i2));
-                    }
-                    break;
-                }
-                break;
+    @Override // z7b
+    public final void e(boolean z, boolean z2) {
+        switch (this.L) {
             case 2:
-                s8b s8bVar = (s8b) obj;
-                if (charSequence.length() > 0 && Character.isWhitespace(charSequence.charAt(0))) {
-                    if (TextUtils.isEmpty(s8bVar.getText()) || i3 == 0) {
-                    }
-                }
-                break;
-            default:
-                kyc kycVar = (kyc) obj;
-                String str = spanned.subSequence(0, i3).toString() + ((Object) charSequence.subSequence(i, i2)) + ((Object) spanned.subSequence(i4, spanned.length()));
-                int i5 = 9;
-                BigDecimal valueOf = BigDecimal.valueOf(Long.MAX_VALUE, 9);
-                if (kycVar.l0) {
-                    BigDecimal i0 = kycVar.i0();
-                    valueOf = valueOf.multiply(i0);
-                    i5 = kyc.h0(i0);
-                }
-                int max = Math.max(str.indexOf(46), str.indexOf(44));
-                if (max < 0 || (str.length() - max) - 1 <= i5) {
-                    if (kyc.t0(str).compareTo(valueOf) > 0) {
-                        break;
-                    } else if (i != i2) {
-                        boolean z = false;
-                        for (int i6 = 0; i6 < str.length(); i6++) {
-                            char charAt = str.charAt(i6);
-                            if (charAt == '.' || charAt == ',') {
-                                if (z) {
-                                    break;
-                                } else {
-                                    z = true;
-                                }
-                            }
-                        }
-                        if (i3 != 0 || (!str.startsWith(".") && !str.startsWith(","))) {
-                            if (str.startsWith("00")) {
-                                break;
-                            }
-                        } else {
-                            break;
-                        }
-                    }
+                super.e(z, z2);
+                w4c w4cVar = (w4c) this.M;
+                z2c z2cVar = w4cVar.n;
+                if (!z2) {
+                    ((TextView) z2cVar.d).animate().cancel();
+                    ((TextView) w4cVar.n.d).setAlpha(z ? 0.0f : 1.0f);
+                    break;
                 } else {
+                    ((TextView) z2cVar.d).animate().alpha(z ? 0.0f : 1.0f).start();
                     break;
                 }
+            default:
+                super.e(z, z2);
                 break;
         }
-        return spanned.subSequence(i3, i4);
+    }
+
+    @Override // android.view.View
+    public final float getTranslationY() {
+        switch (this.L) {
+            case 0:
+                return super.getTranslationY() - ((p42) this.M).b0;
+            default:
+                return super.getTranslationY();
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.L) {
+            case 1:
+                u8a u8aVar = ((q8a) this.M).d;
+                super.onMeasure(i, yo8.f(u8aVar.e, u8aVar.n - u8aVar.r.getPaddingTop(), TLObject.FLAG_30));
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        switch (this.L) {
+            case 0:
+                super.setTranslationY(f + ((p42) this.M).b0);
+                break;
+            default:
+                super.setTranslationY(f);
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public c42(int i, d73 d73Var, q8a q8aVar, Context context) {
+        super(context, null, i, d73Var);
+        this.M = q8aVar;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public c42(p42 p42Var, Context context, sm4 sm4Var, ysb ysbVar) {
+        super(context, sm4Var, 1, ysbVar);
+        this.M = p42Var;
     }
 }

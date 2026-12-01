@@ -1,11 +1,56 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public abstract class jlc {
-    public static final /* synthetic */ int a = 0;
+import android.view.Surface;
+import java.util.List;
 
-    static {
-        a7d.b.g();
-    }
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public interface jlc {
+    boolean a();
+
+    void b(tq3 tq3Var);
+
+    Surface c();
+
+    void d(Surface surface, qra qraVar);
+
+    void e(float f);
+
+    void f();
+
+    void g();
+
+    void h(kq4 kq4Var, long j, int i, List list);
+
+    void i(long j);
+
+    void j();
+
+    void k(int i);
+
+    void l();
+
+    boolean m(long j, eq6 eq6Var);
+
+    boolean n(kq4 kq4Var);
+
+    void o(boolean z);
+
+    void p(List list);
+
+    void q(long j, long j2);
+
+    void r(boolean z);
+
+    void release();
+
+    boolean s(boolean z);
+
+    void t(wjc wjcVar);
+
+    void u();
+
+    boolean v();
+
+    void w();
 }

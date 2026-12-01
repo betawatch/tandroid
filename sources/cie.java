@@ -1,23 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class cie {
-    public static vx2 a(vx2 vx2Var, wx2 wx2Var) {
-        wx2Var.getClass();
-        if (xt5.a(vx2Var.getKey(), wx2Var)) {
-            return vx2Var;
+public final class cie implements gv7 {
+    public static final cie a = new cie();
+
+    static {
+        nsb.z(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, new mhd(1)), 2)), 3)));
+    }
+
+    @Override // u44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return null;
-    }
-
-    public static xx2 b(vx2 vx2Var, wx2 wx2Var) {
-        wx2Var.getClass();
-        return xt5.a(vx2Var.getKey(), wx2Var) ? g34.a : vx2Var;
-    }
-
-    public static xx2 c(vx2 vx2Var, xx2 xx2Var) {
-        xx2Var.getClass();
-        return xx2Var == g34.a ? vx2Var : (xx2) xx2Var.fold(vx2Var, new hn2((byte) 1));
+        throw null;
     }
 }

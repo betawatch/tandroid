@@ -1,44 +1,89 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.UndoView;
+import android.content.Context;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class jp1 implements z60 {
-    public final /* synthetic */ cv1 a;
+public final /* synthetic */ class jp1 implements khc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    public jp1(cv1 cv1Var) {
-        this.a = cv1Var;
+    public /* synthetic */ jp1(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    @Override // z60
-    public final void A(int i, int i2) {
-        cv1 cv1Var = this.a;
-        cv1Var.getMessagesController().V4(i, cv1Var.l6);
-        if (cv1Var.t8 == null && cv1Var.s8 == null) {
-            return;
+    /* JADX WARN: Removed duplicated region for block: B:20:0x0047  */
+    /* JADX WARN: Removed duplicated region for block: B:23:? A[RETURN, SYNTHETIC] */
+    @Override // khc
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object run() {
+        View view;
+        byte b = this.a;
+        int i = 0;
+        Object obj = this.c;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                return ((ov1) obj2).D8((Context) obj);
+            case 1:
+                v6b v6bVar = (v6b) obj2;
+                h6b h6bVar = (h6b) obj;
+                int childCount = v6bVar.T.getChildCount();
+                while (true) {
+                    u5b u5bVar = v6bVar.T;
+                    if (i >= childCount) {
+                        u5bVar.setItemAnimator(null);
+                        v6bVar.C0.e();
+                        return null;
+                    }
+                    View childAt = u5bVar.getChildAt(i);
+                    if (childAt instanceof g6b) {
+                        g6b g6bVar = (g6b) childAt;
+                        if (g6bVar.r == h6bVar) {
+                            return g6bVar;
+                        }
+                    }
+                    i++;
+                }
+            default:
+                oec oecVar = (oec) obj2;
+                Object obj3 = ((fdc) obj).H;
+                tb9 tb9Var = oecVar.d;
+                int i2 = 0;
+                while (true) {
+                    if (i2 < oecVar.E.size()) {
+                        fdc G = oecVar.G(i2);
+                        if (G == null || G.H != obj3) {
+                            i2++;
+                        }
+                    } else {
+                        i2 = -1;
+                    }
+                }
+                if (i2 != -1) {
+                    while (i < tb9Var.getChildCount()) {
+                        view = tb9Var.getChildAt(i);
+                        int S = RecyclerView.S(view);
+                        if (S != -1 && S == i2) {
+                            if (view instanceof t6b) {
+                                return null;
+                            }
+                            return (t6b) view;
+                        }
+                        i++;
+                    }
+                }
+                view = null;
+                if (view instanceof t6b) {
+                }
+                break;
         }
-        cv1Var.h6();
-        UndoView undoView = cv1Var.N3;
-        if (undoView == null) {
-            return;
-        }
-        long j = cv1Var.l6;
-        TLRPC.User user = cv1Var.f;
-        TLRPC.UserFull userFull = cv1Var.t8;
-        undoView.k(j, i2, user, Integer.valueOf(userFull != null ? userFull.ttl_period : cv1Var.s8.ttl_period), null, null);
-    }
-
-    @Override // z60
-    public final void dismiss() {
-        m8 m8Var = this.a.i9;
-        if (m8Var != null) {
-            m8Var.dismiss();
-        }
-    }
-
-    @Override // z60
-    public final void G() {
     }
 }

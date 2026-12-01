@@ -2,88 +2,70 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
 import android.view.View;
-import java.util.HashSet;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public class i22 extends View implements qrb {
-    public final upa a;
-    public final Paint b;
-    public float c;
-    public pta d;
-    public final trb e;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final class i22 extends View {
+    public final int a;
+    public final d73 b;
+    public final d45 c;
+    public final d45 d;
+    public int e;
+    public int f;
 
-    public i22(Context context, trb trbVar) {
+    public i22(Context context, int i, d73 d73Var) {
         super(context);
-        upa upaVar = new upa(new h22((byte) 0), new h22((byte) 1));
-        upaVar.c = 100.0f;
-        this.a = upaVar;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.e = trbVar;
-        paint.setColor(xrb.v0(xrb.Fi, trbVar));
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(hl.M(2.0f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
+        this.c = new d45(2);
+        this.d = new d45(2);
+        this.e = -1;
+        this.f = -1;
+        this.b = d73Var;
+        this.a = i;
     }
 
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        super.draw(canvas);
-        if (this.c > 0.0f) {
-            float height = getHeight();
-            Paint paint = this.b;
-            float strokeWidth = height - (paint.getStrokeWidth() / 2.0f);
-            canvas.drawLine(0.0f, strokeWidth, getWidth() * this.c, strokeWidth, paint);
-        }
+    private int getStatusBarInset() {
+        WeakHashMap weakHashMap = lmc.a;
+        e8d a = emc.a(this);
+        return a != null ? gl.I0(a, false).b : gl.m;
     }
 
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        pta ptaVar = new pta(this, this.a);
-        qta qtaVar = new qta();
-        qtaVar.b(400.0f);
-        qtaVar.a(1.0f);
-        ptaVar.m = qtaVar;
-        this.d = ptaVar;
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.d.d();
-        this.d = null;
-    }
-
-    public void setLoadProgress(float f) {
-        this.c = f;
-        invalidate();
-    }
-
-    public void setLoadProgressAnimated(float f) {
-        pta ptaVar = this.d;
-        if (ptaVar == null) {
-            setLoadProgress(f);
+    public final void a() {
+        int width = getWidth();
+        int statusBarInset = getStatusBarInset();
+        if (width == this.e && statusBarInset == this.f) {
             return;
         }
-        ptaVar.m.i = f * 100.0f;
-        ptaVar.h();
+        this.e = width;
+        this.f = statusBarInset;
+        int M = gl.M(12.0f) + statusBarInset;
+        d45 d45Var = this.c;
+        d45Var.c(M, 0);
+        d45Var.setBounds(0, 0, width, gl.M(52.0f) + statusBarInset);
+        d45 d45Var2 = this.d;
+        d45Var2.c(statusBarInset / 3, 0);
+        d45Var2.setBounds(0, 0, width, statusBarInset);
     }
 
-    @Override // qrb
-    public final void updateColors() {
-        try {
-            this.b.setColor(xrb.v0(xrb.Fi, this.e));
-            invalidate();
-        } catch (Exception e) {
-            ed4.g(e, true);
-        }
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        a();
+        int i = this.a;
+        d73 d73Var = this.b;
+        int p1 = ctb.p1(0.5f, ctb.v0(i, d73Var));
+        d45 d45Var = this.c;
+        d45Var.b(p1);
+        d45Var.draw(canvas);
+        int p12 = ctb.p1(0.95f, ctb.v0(i, d73Var));
+        d45 d45Var2 = this.d;
+        d45Var2.b(p12);
+        d45Var2.draw(canvas);
     }
 
-    @Override // qrb
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        a();
     }
 }

@@ -1,54 +1,24 @@
 // default package
 
-import android.text.TextUtils;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class e93 extends ka {
-    public final int c;
-    public final int d;
-    public final int e;
-    public final CharSequence f;
-    public final String g;
-    public final int h;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class e93 extends ey2 {
+    public /* synthetic */ Object a;
+    public int b;
+    public final /* synthetic */ f93 c;
 
-    public e93(int i, int i2, int i3, int i4, CharSequence charSequence, String str) {
-        super(2, false);
-        this.h = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
-        this.f = charSequence;
-        this.g = str;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public e93(f93 f93Var, dy2 dy2Var) {
+        super(dy2Var);
+        this.c = f93Var;
     }
 
-    public static e93 b(CharSequence charSequence, String str) {
-        return new e93(-1, 0, 0, 0, charSequence, str);
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof e93)) {
-            return false;
-        }
-        e93 e93Var = (e93) obj;
-        CharSequence charSequence = e93Var.f;
-        int i = e93Var.a;
-        int i2 = this.a;
-        if (i != i2) {
-            return false;
-        }
-        CharSequence charSequence2 = this.f;
-        if (i2 == 1 || i2 == 4 || i2 == 3 || i2 == 5) {
-            return TextUtils.equals(charSequence2, charSequence);
-        }
-        if (i2 == 2) {
-            return e93Var.h == this.h && TextUtils.equals(charSequence2, charSequence) && e93Var.d == this.d && e93Var.e == this.e && e93Var.c == this.c;
-        }
-        return true;
-    }
-
-    public e93(int i, String str) {
-        super(i, false);
-        this.f = str;
+    @Override // ag0
+    public final Object invokeSuspend(Object obj) {
+        this.a = obj;
+        this.b |= TLObject.FLAG_31;
+        return this.c.c(null, this);
     }
 }

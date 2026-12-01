@@ -1,14 +1,53 @@
 // default package
 
-import dalvik.system.DelegateLastClassLoader;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_payments;
+import org.telegram.ui.ActionBar.e;
+import org.webrtc.DtmfSender;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnection;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public abstract /* synthetic */ class ft3 {
-    public static /* synthetic */ DelegateLastClassLoader a(ClassLoader classLoader, String str) {
-        return new DelegateLastClassLoader(str, classLoader);
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ft3 implements NativeLifecycleLock.NativePointerCallable, ed, NativeLifecycleLock.NativeCallable {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
+
+    public /* synthetic */ ft3(int i, int i2, Object obj) {
+        this.c = obj;
+        this.a = i;
+        this.b = i2;
     }
 
-    public static /* synthetic */ void b() {
+    @Override // org.webrtc.NativeLifecycleLock.NativeCallable
+    public final Object call() {
+        Boolean lambda$startRtcEventLog$39;
+        lambda$startRtcEventLog$39 = ((PeerConnection) this.c).lambda$startRtcEventLog$39(this.a, this.b);
+        return lambda$startRtcEventLog$39;
+    }
+
+    @Override // ed
+    public final void r(hd hdVar, int i) {
+        e eVar = (e) this.c;
+        x01 g = hdVar.g(-1, true, true);
+        g.d();
+        TL_payments.TL_resolveStarGiftOffer tL_resolveStarGiftOffer = new TL_payments.TL_resolveStarGiftOffer();
+        tL_resolveStarGiftOffer.offer_msg_id = this.a;
+        int i2 = this.b;
+        ConnectionsManager.getInstance(i2).sendRequestTyped(tL_resolveStarGiftOffer, new f(i2, eVar, g, hdVar));
+    }
+
+    public /* synthetic */ ft3(int i, int i2, e eVar) {
+        this.a = i;
+        this.b = i2;
+        this.c = eVar;
+    }
+
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
+    public final Object call(long j) {
+        Boolean lambda$insertDtmf$1;
+        lambda$insertDtmf$1 = DtmfSender.lambda$insertDtmf$1((String) this.c, this.a, this.b, j);
+        return lambda$insertDtmf$1;
     }
 }

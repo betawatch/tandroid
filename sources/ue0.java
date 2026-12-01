@@ -1,30 +1,53 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class ue0 extends c4 {
-    public static final Parcelable.Creator<ue0> CREATOR = new xqe((byte) 2);
-    public String a;
-    public String b;
-    public String c;
-    public String d;
-    public String e;
-    public String f;
-    public String h;
+public final class ue0 extends ws5 {
+    public final /* synthetic */ byte e;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.l(parcel, 2, this.a);
-        u2f.l(parcel, 3, this.b);
-        u2f.l(parcel, 4, this.c);
-        u2f.l(parcel, 5, this.d);
-        u2f.l(parcel, 6, this.e);
-        u2f.l(parcel, 7, this.f);
-        u2f.l(parcel, 8, this.h);
-        u2f.s(parcel, r);
+    @Override // ws5
+    public final fm6 b() {
+        switch (this.e) {
+            case 0:
+                int i = this.d + 1;
+                this.d = i;
+                mo6 mo6Var = this.a;
+                mo6Var.g = i;
+                if (mo6Var.d() != '[') {
+                    return null;
+                }
+                this.d++;
+                tpb e = e("![");
+                mo6 mo6Var2 = this.a;
+                mz0 mz0Var = mo6Var2.i;
+                mz0 mz0Var2 = new mz0(e, i, mz0Var, mo6Var2.h, true);
+                if (mz0Var != null) {
+                    mz0Var.d = true;
+                }
+                mo6Var2.i = mz0Var2;
+                return e;
+            default:
+                int i2 = this.d;
+                this.d = i2 + 1;
+                tpb e2 = e("[");
+                mo6 mo6Var3 = this.a;
+                mz0 mz0Var3 = mo6Var3.i;
+                mz0 mz0Var4 = new mz0(e2, i2, mz0Var3, mo6Var3.h, false);
+                if (mz0Var3 != null) {
+                    mz0Var3.d = true;
+                }
+                mo6Var3.i = mz0Var4;
+                return e2;
+        }
+    }
+
+    @Override // ws5
+    public final char c() {
+        switch (this.e) {
+            case 0:
+                return '!';
+            default:
+                return '[';
+        }
     }
 }

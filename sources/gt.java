@@ -1,31 +1,70 @@
 // default package
 
-import android.animation.ValueAnimator;
 import org.telegram.ui.o;
+import org.telegram.ui.web.HttpGetFileTask;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gt implements ValueAnimator.AnimatorUpdateListener {
+public final /* synthetic */ class gt implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ o b;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ Object c;
 
-    public /* synthetic */ gt(o oVar, byte b) {
+    public /* synthetic */ gt(Object obj, float f, byte b) {
         this.a = b;
-        this.b = oVar;
+        this.c = obj;
+        this.b = f;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        o oVar = this.b;
+        float f = this.b;
+        Object obj = this.c;
         switch (b) {
             case 0:
-                oVar.V(((Integer) valueAnimator.getAnimatedValue()).intValue());
+                ((o) obj).i0.N.c(true, f);
+                break;
+            case 1:
+                x11 x11Var = (x11) obj;
+                if (x11Var.a.getTranslationX() == f) {
+                    x11Var.E.b();
+                    break;
+                }
+                break;
+            case 2:
+                ((HttpGetFileTask) obj).lambda$doInBackground$0(f);
+                break;
+            case 3:
+                us8 us8Var = (us8) obj;
+                mpc mpcVar = us8Var.c;
+                int i = mpcVar.x;
+                if (f > 0.0f) {
+                    if (i < 2) {
+                        mpcVar.c(i + 1, true);
+                    }
+                } else if (i > 0) {
+                    mpcVar.c(i - 1, true);
+                }
+                us8Var.b = false;
+                break;
+            case 4:
+                xv9 xv9Var = ((mv9) obj).a;
+                if (xv9Var.t0 != f) {
+                    xv9Var.t0 = f;
+                    xv9Var.r();
+                    xv9Var.f.requestLayout();
+                    break;
+                }
                 break;
             default:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                oVar.a1 = floatValue;
-                oVar.r0.setTranslationY(((1.0f - floatValue) * hl.M(51.0f)) + oVar.q0);
+                lw9 lw9Var = (lw9) obj;
+                lw9Var.i = f;
+                z74 z74Var = lw9Var.f;
+                if (z74Var != null) {
+                    z74Var.R(f);
+                    break;
+                }
                 break;
         }
     }

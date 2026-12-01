@@ -1,36 +1,55 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
+import android.os.SystemClock;
+import org.telegram.ui.Components.r;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public abstract class st5 {
-    public static final Charset a;
-    public static final byte[] b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class st5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ r b;
 
-    static {
-        Charset.forName("US-ASCII");
-        a = Charset.forName("UTF-8");
-        Charset.forName("ISO-8859-1");
-        byte[] bArr = new byte[0];
-        b = bArr;
-        ByteBuffer.wrap(bArr);
-        try {
-            new dl2(bArr, 0, 0, false).e(0);
-        } catch (eu5 e) {
-            throw new IllegalArgumentException(e);
-        }
+    public /* synthetic */ st5(r rVar, byte b) {
+        this.a = b;
+        this.b = rVar;
     }
 
-    public static void a(Object obj, String str) {
-        if (obj != null) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        bu9 bu9Var;
+        byte b = this.a;
+        r rVar = this.b;
+        switch (b) {
+            case 0:
+                bu9 bu9Var2 = rVar.S;
+                if (bu9Var2 != null && bu9Var2.a == 3) {
+                    long elapsedRealtimeNanos = SystemClock.elapsedRealtimeNanos();
+                    long j = rVar.I0;
+                    if (j == 0 || elapsedRealtimeNanos - j >= 70000000) {
+                        rVar.B();
+                        break;
+                    }
+                }
+                break;
+            case 1:
+                int i = r.N0;
+                rVar.k();
+                break;
+            default:
+                int i2 = r.N0;
+                cu9 cu9Var = rVar.Q;
+                if (cu9Var != null && (bu9Var = rVar.S) != null) {
+                    if (bu9Var.a != 3) {
+                        if (bu9Var.e) {
+                            cu9Var.p();
+                            break;
+                        }
+                    } else {
+                        rVar.r();
+                        break;
+                    }
+                }
+                break;
         }
-        p4d.j(str);
-    }
-
-    public static int b(long j) {
-        return (int) (j ^ (j >>> 32));
     }
 }

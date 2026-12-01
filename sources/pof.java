@@ -1,51 +1,58 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import java.lang.ref.WeakReference;
+import java.util.concurrent.Executor;
+import java.util.concurrent.TimeUnit;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class pof extends lgf {
-    public static final pof r = new pof(0, new Object[0]);
-    public final transient Object[] h;
-    public final transient int n;
+public final class pof implements hxd {
+    public final WeakReference a;
+    public final bnf b = new bnf(this);
 
-    public pof(int i, Object[] objArr) {
-        super((byte) 2);
-        this.h = objArr;
-        this.n = i;
+    public pof(phf phfVar) {
+        this.a = new WeakReference(phfVar);
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        abf.a(i, this.n);
-        Object obj = this.h[i];
-        obj.getClass();
-        return obj;
+    @Override // hxd
+    public final void c(Runnable runnable, Executor executor) {
+        this.b.c(runnable, executor);
     }
 
-    @Override // lgf, fid
-    public final int h(Object[] objArr) {
-        Object[] objArr2 = this.h;
-        int i = this.n;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
+    @Override // java.util.concurrent.Future
+    public final boolean cancel(boolean z) {
+        phf phfVar = (phf) this.a.get();
+        boolean cancel = this.b.cancel(z);
+        if (!cancel || phfVar == null) {
+            return cancel;
+        }
+        phfVar.a = null;
+        phfVar.b = null;
+        phfVar.c.i(null);
+        return true;
     }
 
-    @Override // fid
-    public final int i() {
-        return this.n;
+    @Override // java.util.concurrent.Future
+    public final Object get() {
+        return this.b.get();
     }
 
-    @Override // fid
-    public final int j() {
-        return 0;
+    @Override // java.util.concurrent.Future
+    public final boolean isCancelled() {
+        return this.b.a instanceof p3e;
     }
 
-    @Override // fid
-    public final Object[] k() {
-        return this.h;
+    @Override // java.util.concurrent.Future
+    public final boolean isDone() {
+        return this.b.isDone();
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.n;
+    public final String toString() {
+        return this.b.toString();
+    }
+
+    @Override // java.util.concurrent.Future
+    public final Object get(long j, TimeUnit timeUnit) {
+        return this.b.get(j, timeUnit);
     }
 }

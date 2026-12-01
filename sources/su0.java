@@ -1,37 +1,54 @@
 // default package
 
-import android.os.Bundle;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class su0 extends gk3 {
-    public final /* synthetic */ boolean[] I4;
-    public final /* synthetic */ pv0 J4;
-    public final /* synthetic */ rv0 K4;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class su0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ String[] b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ yv0 d;
+    public final /* synthetic */ aw0 e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public su0(rv0 rv0Var, Bundle bundle, boolean[] zArr, pv0 pv0Var) {
-        super(bundle);
-        this.K4 = rv0Var;
-        this.I4 = zArr;
-        this.J4 = pv0Var;
+    public /* synthetic */ su0(String[] strArr, int i, yv0 yv0Var, aw0 aw0Var, byte b) {
+        this.a = b;
+        this.b = strArr;
+        this.c = i;
+        this.d = yv0Var;
+        this.e = aw0Var;
     }
 
-    @Override // gk3, org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        JSONObject jSONObject;
-        super.onFragmentDestroy();
-        boolean[] zArr = this.I4;
-        if (zArr[0]) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        aw0 aw0Var = this.e;
+        yv0 yv0Var = this.d;
+        int i = this.c;
+        String[] strArr = this.b;
+        switch (b) {
+            case 0:
+                if (strArr[0] != null) {
+                    try {
+                        JSONObject jSONObject = new JSONObject();
+                        jSONObject.put("status", strArr[0]);
+                        cw0.t(i, yv0Var, aw0Var, "phone_requested", jSONObject);
+                        break;
+                    } catch (Exception e) {
+                        ae4.g(e, true);
+                    }
+                }
+                break;
+            default:
+                try {
+                    JSONObject jSONObject2 = new JSONObject();
+                    jSONObject2.put("status", strArr[0]);
+                    cw0.t(i, yv0Var, aw0Var, "write_access_requested", jSONObject2);
+                    break;
+                } catch (Exception e2) {
+                    ae4.g(e2, true);
+                    return;
+                }
         }
-        zArr[0] = true;
-        try {
-            jSONObject = new JSONObject();
-        } catch (Exception unused) {
-            jSONObject = null;
-        }
-        this.K4.u(this.J4, "requested_chat_failed", jSONObject);
     }
 }

@@ -1,62 +1,176 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class wcc extends ay9 {
-    public final ThreadLocal f;
-    private volatile boolean threadLocalIsSet;
+import android.content.Context;
+import android.content.res.Resources;
+import android.graphics.Typeface;
+import android.os.ParcelFileDescriptor;
+import android.system.ErrnoException;
+import android.system.Os;
+import android.system.OsConstants;
+import android.util.Log;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.lang.reflect.Array;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
 
-    /* JADX WARN: Illegal instructions before constructor call */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public class wcc extends o7f {
+    public static Class a = null;
+    public static Constructor b = null;
+    public static Method c = null;
+    public static Method d = null;
+    public static boolean e = false;
+
+    public static boolean f(Object obj, String str, int i, boolean z) {
+        g();
+        try {
+            return ((Boolean) c.invoke(obj, str, Integer.valueOf(i), Boolean.valueOf(z))).booleanValue();
+        } catch (IllegalAccessException | InvocationTargetException e2) {
+            qmb.h(e2);
+            return false;
+        }
+    }
+
+    public static void g() {
+        Method method;
+        Class<?> cls;
+        Method method2;
+        if (e) {
+            return;
+        }
+        e = true;
+        Constructor<?> constructor = null;
+        try {
+            cls = Class.forName("android.graphics.FontFamily");
+            Constructor<?> constructor2 = cls.getConstructor(null);
+            method2 = cls.getMethod("addFontWeightStyle", String.class, Integer.TYPE, Boolean.TYPE);
+            method = Typeface.class.getMethod("createFromFamiliesWithDefault", Array.newInstance(cls, 1).getClass());
+            constructor = constructor2;
+        } catch (ClassNotFoundException | NoSuchMethodException e2) {
+            Log.e("TypefaceCompatApi21Impl", e2.getClass().getName(), e2);
+            method = null;
+            cls = null;
+            method2 = null;
+        }
+        b = constructor;
+        a = cls;
+        c = method2;
+        d = method;
+    }
+
+    @Override // o7f
+    public Typeface a(Context context, cq4 cq4Var, Resources resources, int i) {
+        g();
+        try {
+            Object newInstance = b.newInstance(null);
+            for (dq4 dq4Var : cq4Var.a) {
+                File c2 = r7f.c(context);
+                if (c2 == null) {
+                    return null;
+                }
+                try {
+                    if (r7f.a(c2, resources, dq4Var.f) && f(newInstance, c2.getPath(), dq4Var.b, dq4Var.c)) {
+                        c2.delete();
+                    }
+                } catch (RuntimeException unused) {
+                } catch (Throwable th) {
+                    c2.delete();
+                    throw th;
+                }
+                c2.delete();
+                return null;
+            }
+            g();
+            try {
+                Object newInstance2 = Array.newInstance((Class<?>) a, 1);
+                Array.set(newInstance2, 0, newInstance);
+                return (Typeface) d.invoke(null, newInstance2);
+            } catch (IllegalAccessException | InvocationTargetException e2) {
+                qmb.h(e2);
+                return null;
+            }
+        } catch (IllegalAccessException | InstantiationException | InvocationTargetException e3) {
+            qmb.h(e3);
+            return null;
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:30:0x0065 A[EXC_TOP_SPLITTER, SYNTHETIC] */
+    @Override // o7f
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public wcc(kx2 kx2Var, xx2 xx2Var) {
-        super(kx2Var, xx2Var.get(r0) == null ? xx2Var.plus(r0) : xx2Var);
-        xcc xccVar = xcc.a;
-        this.f = new ThreadLocal();
-        if (kx2Var.getContext().get(ak2.b) instanceof ay2) {
-            return;
-        }
-        Object c = smd.c(xx2Var, null);
-        smd.a(xx2Var, c);
-        T(xx2Var, c);
-    }
-
-    public final boolean S() {
-        boolean z = this.threadLocalIsSet && this.f.get() == null;
-        this.f.remove();
-        return !z;
-    }
-
-    public final void T(xx2 xx2Var, Object obj) {
-        this.threadLocalIsSet = true;
-        this.f.set(new v08(xx2Var, obj));
-    }
-
-    @Override // ay9, wx5
-    public final void g(Object obj) {
-        if (this.threadLocalIsSet) {
-            v08 v08Var = (v08) this.f.get();
-            if (v08Var != null) {
-                smd.a((xx2) v08Var.a, v08Var.b);
+    public Typeface b(Context context, gq4[] gq4VarArr, int i) {
+        File file;
+        File c2;
+        Typeface createFromFile;
+        String readlink;
+        if (gq4VarArr.length >= 1) {
+            try {
+                ParcelFileDescriptor openFileDescriptor = context.getContentResolver().openFileDescriptor(o7f.e(gq4VarArr, i).a, "r", null);
+                if (openFileDescriptor != null) {
+                    try {
+                        try {
+                            readlink = Os.readlink("/proc/self/fd/" + openFileDescriptor.getFd());
+                        } finally {
+                        }
+                    } catch (ErrnoException unused) {
+                    }
+                    try {
+                        if (OsConstants.S_ISREG(Os.stat(readlink).st_mode)) {
+                            file = new File(readlink);
+                            if (file == null && file.canRead()) {
+                                Typeface createFromFile2 = Typeface.createFromFile(file);
+                                openFileDescriptor.close();
+                                return createFromFile2;
+                            }
+                            FileInputStream fileInputStream = new FileInputStream(openFileDescriptor.getFileDescriptor());
+                            c2 = r7f.c(context);
+                            if (c2 != null) {
+                                try {
+                                } catch (RuntimeException unused2) {
+                                } catch (Throwable th) {
+                                    c2.delete();
+                                    throw th;
+                                }
+                                if (r7f.b(c2, fileInputStream)) {
+                                    createFromFile = Typeface.createFromFile(c2.getPath());
+                                    c2.delete();
+                                    fileInputStream.close();
+                                    openFileDescriptor.close();
+                                    return createFromFile;
+                                }
+                                c2.delete();
+                            }
+                            createFromFile = null;
+                            fileInputStream.close();
+                            openFileDescriptor.close();
+                            return createFromFile;
+                        }
+                        c2 = r7f.c(context);
+                        if (c2 != null) {
+                        }
+                        createFromFile = null;
+                        fileInputStream.close();
+                        openFileDescriptor.close();
+                        return createFromFile;
+                    } finally {
+                    }
+                    file = null;
+                    if (file == null) {
+                    }
+                    FileInputStream fileInputStream2 = new FileInputStream(openFileDescriptor.getFileDescriptor());
+                } else if (openFileDescriptor != null) {
+                    openFileDescriptor.close();
+                    return null;
+                }
+            } catch (IOException unused3) {
             }
-            this.f.remove();
         }
-        Object a = d3e.a(obj);
-        kx2 kx2Var = this.e;
-        xx2 context = kx2Var.getContext();
-        Object c = smd.c(context, null);
-        wcc c2 = c != smd.a ? iie.c(kx2Var, context, c) : null;
-        try {
-            this.e.resumeWith(a);
-            if (c2 == null || c2.S()) {
-                smd.a(context, c);
-            }
-        } catch (Throwable th) {
-            if (c2 == null || c2.S()) {
-                smd.a(context, c);
-            }
-            throw th;
-        }
+        return null;
     }
 }

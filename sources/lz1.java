@@ -1,182 +1,420 @@
 // default package
 
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.beta.R;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.net.Uri;
+import android.text.TextUtils;
+import android.view.ActionMode;
+import android.view.KeyEvent;
+import android.view.Menu;
+import android.view.MotionEvent;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputConnection;
+import android.webkit.MimeTypeMap;
+import java.io.File;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public class lz1 extends s59 {
-    public final mm E;
-    public final iz1 F;
-    public jz1 r;
-    public kz1 s;
-    public final byte w;
-    public boolean x;
-    public Drawable y;
+public abstract class lz1 extends gv3 {
+    public nb1 f2;
+    public final /* synthetic */ ChatActivityEnterView g2;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public lz1(Context context, int i) {
-        super(context);
-        this.E = new mm(this, 0L, 320L, v43.h);
-        this.F = new iz1(this, (byte) 0);
-        this.w = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lz1(ChatActivityEnterView chatActivityEnterView, Context context, ysb ysbVar) {
+        super(context, ysbVar);
+        this.g2 = chatActivityEnterView;
     }
 
-    public jz1 getCurrentState() {
-        return this.r;
+    @Override // gv3
+    public final void E() {
+        mz1 mz1Var = this.g2.O3;
+        if (mz1Var != null) {
+            mz1Var.s1();
+        }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:32:0x00b9  */
-    /* JADX WARN: Removed duplicated region for block: B:37:0x00c8  */
+    @Override // gv3
+    public final void F() {
+        mz1 mz1Var = this.g2.O3;
+        if (mz1Var != null) {
+            mz1Var.e();
+        }
+    }
+
+    public final void J(Uri uri, String str) {
+        ov1 ov1Var = this.g2.E3;
+        Utilities.e.c(new co1(this, uri, gl.r0(MimeTypeMap.getSingleton().getExtensionFromMimeType(str), ov1Var != null && ov1Var.y()), (byte) 12));
+    }
+
+    public final void K(File file, ArrayList arrayList) {
+        ChatActivityEnterView chatActivityEnterView = this.g2;
+        ov1 ov1Var = chatActivityEnterView.E3;
+        if (ov1Var == null || ov1Var.getParentActivity() == null) {
+            return;
+        }
+        byte b = 0;
+        sr6 sr6Var = (sr6) arrayList.get(0);
+        if (chatActivityEnterView.o3) {
+            gl.u1(this);
+            gl.e3(new jz1(this, arrayList, file, b), 100L);
+        } else {
+            PhotoViewer.r0().T1(null, ov1Var, chatActivityEnterView.K4);
+            PhotoViewer.r0().o1(arrayList, 0, 2, false, new kz1(this, sr6Var, file), chatActivityEnterView.E3);
+        }
+    }
+
+    public final void L(uh4 uh4Var, boolean z, int i, int i2) {
+        a87 threadMessage;
+        a87 threadMessage2;
+        ChatActivityEnterView chatActivityEnterView = this.g2;
+        ov1 ov1Var = chatActivityEnterView.E3;
+        aa7 aa7Var = chatActivityEnterView.M0;
+        if (aa7Var != null) {
+            aa7Var.f(true);
+            chatActivityEnterView.M0 = null;
+        }
+        dv1 dv1Var = chatActivityEnterView.K3;
+        if (dv1Var != null && ov1Var != null && dv1Var.f) {
+            ov1Var.sc();
+            return;
+        }
+        it5 it5Var = (it5) uh4Var.b;
+        boolean hasMimeType = it5Var.getDescription().hasMimeType("image/gif");
+        k5 k5Var = chatActivityEnterView.S;
+        if (hasMimeType) {
+            Uri g = it5Var.g();
+            long j = chatActivityEnterView.F3;
+            a87 a87Var = chatActivityEnterView.I3;
+            threadMessage2 = chatActivityEnterView.getThreadMessage();
+            nca.S(k5Var, null, null, g, null, "image/gif", j, a87Var, threadMessage2, null, chatActivityEnterView.K3, z, uh4Var, ov1Var != null ? ov1Var.W6() : null);
+        } else {
+            Uri g2 = it5Var.g();
+            long j2 = chatActivityEnterView.F3;
+            a87 a87Var2 = chatActivityEnterView.I3;
+            threadMessage = chatActivityEnterView.getThreadMessage();
+            nca.X(k5Var, g2, j2, a87Var2, threadMessage, uh4Var, null, z, 0, ov1Var != null ? ov1Var.W6() : null);
+        }
+        mz1 mz1Var = chatActivityEnterView.O3;
+        if (mz1Var != null) {
+            mz1Var.w(null, true, i, i2, 0L);
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:25:0x0063 A[ADDED_TO_REGION] */
+    /* JADX WARN: Removed duplicated region for block: B:29:0x0071  */
+    /* JADX WARN: Removed duplicated region for block: B:31:0x0076  */
+    @Override // android.view.View
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void j(jz1 jz1Var, boolean z) {
-        kz1 kz1Var;
-        int ordinal;
-        kz1 kz1Var2;
-        kz1 kz1Var3;
-        if (z && jz1Var == this.r) {
-            return;
+    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
+        int i;
+        boolean z = false;
+        if (this.g2.b0) {
+            return false;
         }
-        jz1 jz1Var2 = this.r;
-        this.r = jz1Var;
-        iz1 iz1Var = this.F;
-        if (z && jz1Var2 != null) {
-            kz1[] values = kz1.values();
-            int length = values.length;
-            int i = 0;
-            while (true) {
-                if (i >= length) {
-                    kz1Var2 = null;
-                    break;
+        if (keyEvent.getAction() == 0 && keyEvent.isCtrlPressed() && !keyEvent.isAltPressed()) {
+            int i2 = 4;
+            if (keyEvent.isShiftPressed()) {
+                int keyCode = keyEvent.getKeyCode();
+                if (keyCode != 41) {
+                    if (keyCode != 44) {
+                        if (keyCode == 47 || keyCode == 52) {
+                            i = 8;
+                        }
+                        i = 0;
+                    } else {
+                        i = 256;
+                    }
+                    if (!z) {
+                    }
+                    if (z) {
+                    }
                 }
-                kz1Var2 = values[i];
-                if (kz1Var2.a == jz1Var2 && kz1Var2.b == jz1Var) {
-                    break;
+                i = 4;
+                if (!z) {
+                }
+                if (z) {
+                }
+            } else {
+                int keyCode2 = keyEvent.getKeyCode();
+                if (keyCode2 != 30) {
+                    if (keyCode2 != 33) {
+                        if (keyCode2 == 37) {
+                            i = 2;
+                        } else if (keyCode2 != 39) {
+                            if (keyCode2 == 49) {
+                                i = 16;
+                            }
+                            i = 0;
+                        } else {
+                            i = 0;
+                            z = true;
+                        }
+                    }
+                    i = 4;
                 } else {
-                    i++;
+                    i = 1;
+                }
+                if ((!z || i != 0) && getSelectionStart() != getSelectionEnd()) {
+                    if (z) {
+                        D(null);
+                        return true;
+                    }
+                    if (getText() != null) {
+                        int selectionStart = getSelectionStart();
+                        int selectionEnd = getSelectionEnd();
+                        if (selectionStart >= 0 && selectionEnd >= 0) {
+                            if (selectionStart > selectionEnd) {
+                                selectionEnd = selectionStart;
+                                selectionStart = selectionEnd;
+                            }
+                            if (selectionStart < selectionEnd) {
+                                if ((c(selectionStart, selectionEnd) & i) == 0) {
+                                    if (i == 4) {
+                                        i2 = 49435;
+                                    } else if (i == 16384) {
+                                        i2 = 32772;
+                                    } else if (i == 32768) {
+                                        i2 = 16388;
+                                    }
+                                    b(i2, selectionStart, selectionEnd);
+                                    a(i, selectionStart, selectionEnd);
+                                    return true;
+                                }
+                                b(i, selectionStart, selectionEnd);
+                            }
+                        }
+                    }
+                    return true;
                 }
             }
-            if (kz1Var2 != null) {
-                jz1 jz1Var3 = this.r;
-                kz1[] values2 = kz1.values();
-                int length2 = values2.length;
-                int i2 = 0;
-                while (true) {
-                    if (i2 >= length2) {
-                        kz1Var3 = null;
-                        break;
-                    }
-                    kz1Var3 = values2[i2];
-                    if (kz1Var3.a == jz1Var2 && kz1Var3.b == jz1Var3) {
-                        break;
-                    } else {
-                        i2++;
-                    }
-                }
-                if (kz1Var3 != this.s) {
-                    this.s = kz1Var3;
-                    p59 p59Var = (p59) iz1Var.get(kz1Var3);
-                    p59Var.stop();
-                    if (kz1Var3 == kz1.e) {
-                        p59Var.K(30);
-                        p59Var.O(false, 0.0f);
-                    } else if (kz1Var3 == kz1.d) {
-                        p59Var.K(60);
-                        p59Var.O(false, 0.5f);
-                    } else {
-                        p59Var.O(false, 0.0f);
-                    }
-                    p59Var.F(0);
-                    p59Var.u0 = new io1(this, (byte) 17);
-                    setAnimation(p59Var);
-                    hl.d3(new bl1(p59Var, (byte) 8));
-                    ordinal = jz1Var.ordinal();
-                    if (ordinal != 0) {
-                        setContentDescription(xd6.M0(2131754729, null));
-                        return;
-                    } else {
-                        if (ordinal != 1) {
-                            return;
-                        }
-                        setContentDescription(xd6.M0(2131754731, null));
-                        return;
-                    }
-                }
+        }
+        return super.dispatchKeyEvent(keyEvent);
+    }
+
+    @Override // org.telegram.ui.Components.EditTextBoldCursor
+    public final ysb getResourcesProvider() {
+        return this.g2.K4;
+    }
+
+    @Override // org.telegram.ui.Components.EditTextBoldCursor
+    public final void o(ActionMode actionMode, Menu menu) {
+        ChatActivityEnterView chatActivityEnterView = this.g2;
+        ov1 ov1Var = chatActivityEnterView.E3;
+        if (ov1Var != null) {
+            ov1Var.extendActionMode(menu);
+        } else {
+            chatActivityEnterView.F0(menu);
+        }
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final InputConnection onCreateInputConnection(EditorInfo editorInfo) {
+        ChatActivityEnterView chatActivityEnterView = this.g2;
+        InputConnection onCreateInputConnection = super.onCreateInputConnection(editorInfo);
+        if (onCreateInputConnection == null) {
+            return null;
+        }
+        try {
+            int i = ChatActivityEnterView.X7;
+            if ((chatActivityEnterView.Q2 != null) || chatActivityEnterView.T7) {
+                dw3.b(editorInfo, null);
+            } else {
+                dw3.b(editorInfo, new String[]{"image/gif", "image/*", "image/jpg", "image/png", "image/webp"});
+            }
+            return qve.a(onCreateInputConnection, editorInfo, new fe1((Object) this, (byte) 14));
+        } catch (Throwable th) {
+            ae4.g(th, true);
+            return onCreateInputConnection;
+        }
+    }
+
+    @Override // gv3, org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
+    public void onMeasure(int i, int i2) {
+        boolean z = getMeasuredWidth() == 0 && getMeasuredHeight() == 0;
+        ChatActivityEnterView chatActivityEnterView = this.g2;
+        chatActivityEnterView.T = z;
+        super.onMeasure(i, i2);
+        if (chatActivityEnterView.T) {
+            int lineCount = getLineCount();
+            chatActivityEnterView.U = lineCount;
+            chatActivityEnterView.d2(lineCount > 2 && !TextUtils.isEmpty(getText().toString().trim()));
+            chatActivityEnterView.k2(chatActivityEnterView.U > 2 && !TextUtils.isEmpty(getText().toString().trim()));
+        }
+        chatActivityEnterView.T = false;
+    }
+
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
+    public final void onScrollChanged(int i, int i2, int i3, int i4) {
+        super.onScrollChanged(i, i2, i3, i4);
+        mz1 mz1Var = this.g2.O3;
+        if (mz1Var != null) {
+            mz1Var.I();
+        }
+    }
+
+    @Override // kv3, android.widget.TextView
+    public final void onSelectionChanged(int i, int i2) {
+        ix5 ix5Var;
+        iy1 iy1Var;
+        super.onSelectionChanged(i, i2);
+        ChatActivityEnterView chatActivityEnterView = this.g2;
+        mz1 mz1Var = chatActivityEnterView.O3;
+        if (mz1Var != null) {
+            mz1Var.v();
+        }
+        ix1 ix1Var = chatActivityEnterView.R0;
+        if (ix1Var != null) {
+            boolean z = (chatActivityEnterView.E3 == null || (iy1Var = chatActivityEnterView.F0) == null || iy1Var.getSelectionEnd() == chatActivityEnterView.F0.getSelectionStart()) ? false : true;
+            if (ix1Var.x != z) {
+                ix1Var.x = z;
+                ix1Var.invalidate();
+            }
+            if (z || (ix5Var = chatActivityEnterView.x7) == null) {
                 return;
             }
-        }
-        jz1 jz1Var4 = this.r;
-        kz1[] values3 = kz1.values();
-        int length3 = values3.length;
-        int i3 = 0;
-        while (true) {
-            if (i3 >= length3) {
-                kz1Var = null;
-                break;
-            }
-            kz1Var = values3[i3];
-            if (kz1Var.a == jz1Var4) {
-                break;
-            } else {
-                i3++;
-            }
-        }
-        p59 p59Var2 = (p59) iz1Var.get(kz1Var);
-        p59Var2.stop();
-        p59Var2.O(false, jz1Var != jz1.a ? 0.0f : 0.5f);
-        setAnimation(p59Var2);
-        ordinal = jz1Var.ordinal();
-        if (ordinal != 0) {
+            ix5Var.v();
+            chatActivityEnterView.x7 = null;
         }
     }
 
-    @Override // android.widget.ImageView, android.view.View
-    public void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float d = this.E.d(this.x);
-        float width = getWidth() / 2.0f;
-        float height = getHeight() / 2.0f;
-        if (d < 1.0f) {
-            if (d > 0.0f) {
-                canvas2 = canvas;
-                canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - d) * 255.0f), 31);
-            } else {
-                canvas2 = canvas;
-                canvas2.save();
+    @Override // gv3, android.widget.EditText, android.widget.TextView
+    public boolean onTextContextMenuItem(int i) {
+        if (i == 16908322) {
+            ChatActivityEnterView chatActivityEnterView = this.g2;
+            chatActivityEnterView.M2 = true;
+            ClipData primaryClip = ((ClipboardManager) getContext().getSystemService("clipboard")).getPrimaryClip();
+            if (primaryClip != null && primaryClip.getItemCount() == 1 && primaryClip.getDescription().hasMimeType("image/*") && chatActivityEnterView.Q2 == null) {
+                J(primaryClip.getItemAt(0).getUri(), primaryClip.getDescription().getMimeType(0));
             }
-            float A = se4.A(1.0f, d, 0.6f, 0.4f);
-            canvas2.scale(A, A, width, height);
-            super.onDraw(canvas);
-            canvas2.restore();
-        } else {
-            canvas2 = canvas;
         }
-        if (d > 0.0f) {
-            Drawable drawable = this.y;
-            if (drawable == null) {
-                drawable = getContext().getResources().getDrawable(R.drawable.msg_edit).mutate();
-                this.y = drawable;
-            }
-            int intrinsicWidth = drawable.getIntrinsicWidth() / 2;
-            int intrinsicHeight = this.y.getIntrinsicHeight() / 2;
-            int i = (int) width;
-            int i2 = (int) height;
-            this.y.setBounds(i - intrinsicWidth, i2 - intrinsicHeight, i + intrinsicWidth, i2 + intrinsicHeight);
-            this.y.setColorFilter(getColorFilter());
-            this.y.setAlpha((int) (255.0f * d));
-            canvas2.save();
-            float f = (d * 0.6f) + 0.4f;
-            canvas2.scale(f, f, width, height);
-            this.y.draw(canvas2);
-            canvas2.restore();
-        }
+        return super.onTextContextMenuItem(i);
     }
 
-    public lz1(Context context) {
-        this(context, 32);
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
+    public boolean onTouchEvent(MotionEvent motionEvent) {
+        ChatActivityEnterView chatActivityEnterView = this.g2;
+        final byte b = 0;
+        if (!chatActivityEnterView.t4 && chatActivityEnterView.q4 == null) {
+            if (!chatActivityEnterView.A0 && !chatActivityEnterView.T0()) {
+                nb1 nb1Var = this.f2;
+                if (nb1Var == null) {
+                    nb1Var = new nb1(this);
+                    this.f2 = nb1Var;
+                    nb1Var.h = new Runnable(this) { // from class: iz1
+                        public final /* synthetic */ lz1 b;
+
+                        {
+                            this.b = this;
+                        }
+
+                        @Override // java.lang.Runnable
+                        public final void run() {
+                            byte b2 = b;
+                            lz1 lz1Var = this.b;
+                            switch (b2) {
+                                case 0:
+                                    ChatActivityEnterView chatActivityEnterView2 = lz1Var.g2;
+                                    int i = ChatActivityEnterView.X7;
+                                    chatActivityEnterView2.j2();
+                                    break;
+                                default:
+                                    ChatActivityEnterView chatActivityEnterView3 = lz1Var.g2;
+                                    chatActivityEnterView3.a4 = false;
+                                    chatActivityEnterView3.p1();
+                                    break;
+                            }
+                        }
+                    };
+                }
+                int measuredWidth = getMeasuredWidth();
+                int measuredHeight = getMeasuredHeight();
+                RectF rectF = gl.P;
+                rectF.set(0.0f, 0.0f, measuredWidth, measuredHeight);
+                nb1Var.i = false;
+                nb1Var.c = 0;
+                nb1Var.a(rectF);
+                return this.f2.b(motionEvent);
+            }
+            final byte b2 = 1;
+            if (chatActivityEnterView.U0() && motionEvent.getAction() == 0) {
+                if (chatActivityEnterView.G2 != 0) {
+                    chatActivityEnterView.Z1(0, false);
+                    chatActivityEnterView.V0.r(false);
+                    requestFocus();
+                }
+                chatActivityEnterView.i2(gl.D ? 0 : 2, 0, true, true);
+                if (!chatActivityEnterView.o4) {
+                    chatActivityEnterView.p1();
+                    return true;
+                }
+                chatActivityEnterView.a2(false, true, false, true);
+                chatActivityEnterView.a4 = true;
+                gl.e3(new Runnable(this) { // from class: iz1
+                    public final /* synthetic */ lz1 b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b22 = b2;
+                        lz1 lz1Var = this.b;
+                        switch (b22) {
+                            case 0:
+                                ChatActivityEnterView chatActivityEnterView2 = lz1Var.g2;
+                                int i = ChatActivityEnterView.X7;
+                                chatActivityEnterView2.j2();
+                                break;
+                            default:
+                                ChatActivityEnterView chatActivityEnterView3 = lz1Var.g2;
+                                chatActivityEnterView3.a4 = false;
+                                chatActivityEnterView3.p1();
+                                break;
+                        }
+                    }
+                }, 200L);
+                return true;
+            }
+            try {
+                return super.onTouchEvent(motionEvent);
+            } catch (Exception e) {
+                ae4.g(e, true);
+            }
+        }
+        return false;
+    }
+
+    @Override // android.view.View
+    public final boolean requestFocus(int i, Rect rect) {
+        ChatActivityEnterView chatActivityEnterView = this.g2;
+        if (chatActivityEnterView.A0 || chatActivityEnterView.T0()) {
+            return super.requestFocus(i, rect);
+        }
+        return false;
+    }
+
+    @Override // android.view.View
+    public final boolean requestRectangleOnScreen(Rect rect) {
+        rect.bottom = gl.M(1000.0f) + rect.bottom;
+        return super.requestRectangleOnScreen(rect);
+    }
+
+    @Override // kv3
+    public void setOffsetY(float f) {
+        super.setOffsetY(f);
+        vra vraVar = this.g2.b2;
+        if (vraVar.getForeground() != null) {
+            vraVar.invalidateDrawable(vraVar.getForeground());
+        }
     }
 }

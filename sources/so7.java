@@ -1,29 +1,67 @@
 // default package
 
-import android.view.View;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class so7 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ep7 b;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class so7 {
+    public static final SparseArray a;
+    public static final /* synthetic */ so7[] b;
 
-    public /* synthetic */ so7(ep7 ep7Var, byte b) {
-        this.a = b;
-        this.b = ep7Var;
+    /* JADX INFO: Fake field, exist only in values array */
+    so7 EF0;
+
+    static {
+        so7 so7Var = new so7("MOBILE", 0);
+        so7 so7Var2 = new so7("WIFI", 1);
+        so7 so7Var3 = new so7("MOBILE_MMS", 2);
+        so7 so7Var4 = new so7("MOBILE_SUPL", 3);
+        so7 so7Var5 = new so7("MOBILE_DUN", 4);
+        so7 so7Var6 = new so7("MOBILE_HIPRI", 5);
+        so7 so7Var7 = new so7("WIMAX", 6);
+        so7 so7Var8 = new so7("BLUETOOTH", 7);
+        so7 so7Var9 = new so7("DUMMY", 8);
+        so7 so7Var10 = new so7("ETHERNET", 9);
+        so7 so7Var11 = new so7("MOBILE_FOTA", 10);
+        so7 so7Var12 = new so7("MOBILE_IMS", 11);
+        so7 so7Var13 = new so7("MOBILE_CBS", 12);
+        so7 so7Var14 = new so7("WIFI_P2P", 13);
+        so7 so7Var15 = new so7("MOBILE_IA", 14);
+        so7 so7Var16 = new so7("MOBILE_EMERGENCY", 15);
+        so7 so7Var17 = new so7("PROXY", 16);
+        so7 so7Var18 = new so7("VPN", 17);
+        so7 so7Var19 = new so7("NONE", 18);
+        b = new so7[]{so7Var, so7Var2, so7Var3, so7Var4, so7Var5, so7Var6, so7Var7, so7Var8, so7Var9, so7Var10, so7Var11, so7Var12, so7Var13, so7Var14, so7Var15, so7Var16, so7Var17, so7Var18, so7Var19};
+        SparseArray sparseArray = new SparseArray();
+        a = sparseArray;
+        sparseArray.put(0, so7Var);
+        sparseArray.put(1, so7Var2);
+        sparseArray.put(2, so7Var3);
+        sparseArray.put(3, so7Var4);
+        sparseArray.put(4, so7Var5);
+        sparseArray.put(5, so7Var6);
+        sparseArray.put(6, so7Var7);
+        sparseArray.put(7, so7Var8);
+        sparseArray.put(8, so7Var9);
+        sparseArray.put(9, so7Var10);
+        sparseArray.put(10, so7Var11);
+        sparseArray.put(11, so7Var12);
+        sparseArray.put(12, so7Var13);
+        sparseArray.put(13, so7Var14);
+        sparseArray.put(14, so7Var15);
+        sparseArray.put(15, so7Var16);
+        sparseArray.put(16, so7Var17);
+        sparseArray.put(17, so7Var18);
+        sparseArray.put(-1, so7Var19);
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        ep7 ep7Var = this.b;
-        switch (b) {
-            case 0:
-                ep7Var.finishPreviewFragment();
-                break;
-            default:
-                ep7Var.T0();
-                break;
-        }
+    public static so7 valueOf(String str) {
+        return (so7) Enum.valueOf(so7.class, str);
+    }
+
+    public static so7[] values() {
+        return (so7[]) b.clone();
     }
 }

@@ -1,42 +1,57 @@
 // default package
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Map;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class mgf implements Iterator {
-    public Map.Entry a;
-    public final /* synthetic */ Iterator b;
-
-    public mgf(d9f d9fVar, Iterator it) {
-        this.b = it;
-    }
-
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return this.b.hasNext();
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        Map.Entry entry = (Map.Entry) this.b.next();
-        this.a = entry;
-        return entry.getKey();
-    }
-
-    @Override // java.util.Iterator
-    public final void remove() {
-        Map.Entry entry = this.a;
-        if (!(entry != null)) {
-            llb.g("no calls to next() since the last call to remove()");
-            return;
+public abstract class mgf {
+    public static String a(String str, Object... objArr) {
+        int length;
+        int indexOf;
+        StringBuilder sb = new StringBuilder(str.length() + (objArr.length << 4));
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            length = objArr.length;
+            if (i >= length || (indexOf = str.indexOf("%s", i2)) == -1) {
+                break;
+            }
+            sb.append((CharSequence) str, i2, indexOf);
+            sb.append(b(objArr[i]));
+            i2 = indexOf + 2;
+            i++;
         }
-        Collection collection = (Collection) entry.getValue();
-        this.b.remove();
-        collection.size();
-        collection.clear();
-        this.a = null;
+        sb.append((CharSequence) str, i2, str.length());
+        if (i < length) {
+            String str2 = " [";
+            while (i < objArr.length) {
+                sb.append(str2);
+                sb.append(b(objArr[i]));
+                i++;
+                str2 = ", ";
+            }
+            sb.append(']');
+        }
+        return sb.toString();
+    }
+
+    public static String b(Object obj) {
+        if (obj == null) {
+            return "null";
+        }
+        try {
+            return obj.toString();
+        } catch (Exception e) {
+            String name = obj.getClass().getName();
+            String hexString = Integer.toHexString(System.identityHashCode(obj));
+            String p = sw6.p(name, "@", hexString, new StringBuilder(name.length() + 1 + String.valueOf(hexString).length()));
+            Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(p), (Throwable) e);
+            String name2 = e.getClass().getName();
+            StringBuilder sb = new StringBuilder(p.length() + 8 + name2.length() + 1);
+            sw6.v(sb, "<", p, " threw ", name2);
+            sb.append(">");
+            return sb.toString();
+        }
     }
 }

@@ -1,68 +1,30 @@
 // default package
 
-import android.text.SpannableStringBuilder;
-import android.text.TextPaint;
-import android.text.TextUtils;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class eh4 {
-    public int a;
-    public CharSequence b;
-    public int c;
-    public int d;
-    public boolean e;
-    public boolean f;
-    public boolean g;
-    public final /* synthetic */ ih4 h;
+public final /* synthetic */ class eh4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gh4 b;
 
-    public eh4(ih4 ih4Var, int i, CharSequence charSequence, boolean z) {
-        this.h = ih4Var;
-        this.a = i;
-        this.b = charSequence;
-        this.g = z;
+    public /* synthetic */ eh4(gh4 gh4Var, byte b) {
+        this.a = b;
+        this.b = gh4Var;
     }
 
-    public final int a(boolean z) {
-        int i;
-        int i2;
-        CharSequence charSequence = this.b;
-        ih4 ih4Var = this.h;
-        int ceil = (int) Math.ceil(ni5.h(charSequence, ih4Var.b));
-        this.c = ceil;
-        int i3 = 0;
-        if (z) {
-            i = ih4Var.K.p(this.a);
-            if (i < 0) {
-                i = 0;
-            }
-            if (z) {
-                this.d = i;
-            }
-        } else {
-            i = this.d;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        gh4 gh4Var = this.b;
+        switch (b) {
+            case 0:
+                gh4Var.d();
+                break;
+            case 1:
+                gh4Var.a();
+                break;
+            default:
+                gh4Var.b(gh4Var.E);
+                break;
         }
-        if (i > 0) {
-            i2 = hl.M(-2.0f) + hl.M(10.0f) + Math.max(hl.M(7.333f), (int) Math.ceil(ih4Var.c.measureText(String.format("%d", Integer.valueOf(i)))));
-        } else {
-            if (!this.e && ih4Var.n) {
-                i3 = hl.M(12.333f);
-            }
-            i2 = i3;
-        }
-        return Math.max(hl.M(16.0f), ceil + i2);
-    }
-
-    public final void b(String str) {
-        TextPaint textPaint = this.h.b;
-        if (TextUtils.equals(this.b, str)) {
-            return;
-        }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str);
-        this.b = spannableStringBuilder;
-        CharSequence m = bw3.m(spannableStringBuilder, textPaint.getFontMetricsInt(), false, null, 0);
-        this.b = m;
-        this.b = a77.A5(m, null, textPaint.getFontMetricsInt(), false);
-        this.g = false;
     }
 }

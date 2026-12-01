@@ -1,101 +1,60 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class bhd extends k8d implements mhd {
-    public final Bundle Z(String str, String str2, Bundle bundle) {
-        Parcel X = X();
-        X.writeInt(9);
-        X.writeString(str);
-        X.writeString(str2);
-        int i = jid.a;
-        X.writeInt(1);
-        bundle.writeToParcel(X, 0);
-        Parcel Y = Y(X, 12);
-        Parcelable.Creator creator = Bundle.CREATOR;
-        Bundle bundle2 = (Bundle) jid.a(Y);
-        Y.recycle();
-        return bundle2;
+public final class bhd extends lhd {
+    public final transient lhd r;
+
+    public bhd(lhd lhdVar) {
+        super((byte) 3);
+        this.r = lhdVar;
     }
 
-    public final Bundle a0(String str, String str2, String str3) {
-        Parcel X = X();
-        X.writeInt(3);
-        X.writeString(str);
-        X.writeString(str2);
-        X.writeString(str3);
-        X.writeString(null);
-        Parcel Y = Y(X, 3);
-        Parcelable.Creator creator = Bundle.CREATOR;
-        Bundle bundle = (Bundle) jid.a(Y);
-        Y.recycle();
-        return bundle;
+    @Override // lhd, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean contains(Object obj) {
+        return this.r.contains(obj);
     }
 
-    public final Bundle b0(int i, String str, String str2, String str3, Bundle bundle) {
-        Parcel X = X();
-        X.writeInt(i);
-        X.writeString(str);
-        X.writeString(str2);
-        X.writeString(str3);
-        X.writeString(null);
-        int i2 = jid.a;
-        X.writeInt(1);
-        bundle.writeToParcel(X, 0);
-        Parcel Y = Y(X, 8);
-        Parcelable.Creator creator = Bundle.CREATOR;
-        Bundle bundle2 = (Bundle) jid.a(Y);
-        Y.recycle();
-        return bundle2;
+    @Override // java.util.List
+    public final Object get(int i) {
+        lhd lhdVar = this.r;
+        qef.a(i, lhdVar.size());
+        return lhdVar.get((lhdVar.size() - 1) - i);
     }
 
-    public final Bundle c0(String str, String str2, String str3) {
-        Parcel X = X();
-        X.writeInt(3);
-        X.writeString(str);
-        X.writeString(str2);
-        X.writeString(str3);
-        Parcel Y = Y(X, 4);
-        Parcelable.Creator creator = Bundle.CREATOR;
-        Bundle bundle = (Bundle) jid.a(Y);
-        Y.recycle();
-        return bundle;
+    @Override // lhd, java.util.List
+    public final int indexOf(Object obj) {
+        int lastIndexOf = this.r.lastIndexOf(obj);
+        if (lastIndexOf >= 0) {
+            return (r1.size() - 1) - lastIndexOf;
+        }
+        return -1;
     }
 
-    public final Bundle d0(int i, String str, String str2, String str3, Bundle bundle) {
-        Parcel X = X();
-        X.writeInt(i);
-        X.writeString(str);
-        X.writeString(str2);
-        X.writeString(str3);
-        int i2 = jid.a;
-        X.writeInt(1);
-        bundle.writeToParcel(X, 0);
-        Parcel Y = Y(X, 11);
-        Parcelable.Creator creator = Bundle.CREATOR;
-        Bundle bundle2 = (Bundle) jid.a(Y);
-        Y.recycle();
-        return bundle2;
+    @Override // lhd, java.util.List
+    public final int lastIndexOf(Object obj) {
+        int indexOf = this.r.indexOf(obj);
+        if (indexOf >= 0) {
+            return (r1.size() - 1) - indexOf;
+        }
+        return -1;
     }
 
-    public final Bundle e0(int i, String str, String str2, Bundle bundle, Bundle bundle2) {
-        Parcel X = X();
-        X.writeInt(i);
-        X.writeString(str);
-        X.writeString(str2);
-        int i2 = jid.a;
-        X.writeInt(1);
-        bundle.writeToParcel(X, 0);
-        X.writeInt(1);
-        bundle2.writeToParcel(X, 0);
-        Parcel Y = Y(X, 901);
-        Parcelable.Creator creator = Bundle.CREATOR;
-        Bundle bundle3 = (Bundle) jid.a(Y);
-        Y.recycle();
-        return bundle3;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.r.size();
+    }
+
+    @Override // lhd
+    public final lhd y() {
+        return this.r;
+    }
+
+    @Override // lhd, java.util.List
+    /* renamed from: z */
+    public final lhd subList(int i, int i2) {
+        lhd lhdVar = this.r;
+        qef.b(i, i2, lhdVar.size());
+        return lhdVar.subList(lhdVar.size() - i2, lhdVar.size() - i).y();
     }
 }

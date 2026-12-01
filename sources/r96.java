@@ -1,77 +1,102 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.BaseAdapter;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.Layout;
+import android.text.SpannableString;
+import android.text.style.CharacterStyle;
+import android.text.style.ClickableSpan;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class r96 extends BaseAdapter {
-    public int a = -1;
-    public final /* synthetic */ s96 b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class r96 extends dra {
+    public final ysb N0;
+    public final q96 O0;
+    public u96 P0;
 
-    public r96(s96 s96Var) {
-        this.b = s96Var;
-        a();
+    public r96(Context context, ysb ysbVar) {
+        super(context);
+        this.O0 = new q96(this);
+        this.N0 = ysbVar;
     }
 
-    public final void a() {
-        l47 l47Var = this.b.c;
-        p47 p47Var = l47Var.v;
-        if (p47Var != null) {
-            l47Var.i();
-            ArrayList arrayList = l47Var.j;
-            int size = arrayList.size();
-            for (int i = 0; i < size; i++) {
-                if (((p47) arrayList.get(i)) == p47Var) {
-                    this.a = i;
-                    return;
+    @Override // dra, android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        canvas.save();
+        canvas.translate(getLayoutX(), getLayoutY());
+        if (this.O0.g(canvas)) {
+            invalidate();
+        }
+        canvas.restore();
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:25:0x00b4  */
+    /* JADX WARN: Removed duplicated region for block: B:37:0x00d4  */
+    @Override // dra, android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        ClickableSpan clickableSpan;
+        CharacterStyle characterStyle;
+        q96 q96Var = this.O0;
+        if (q96Var != null) {
+            Layout layout = getLayout();
+            int x = (int) motionEvent.getX();
+            int y = (int) motionEvent.getY();
+            Layout layout2 = getLayout();
+            if (layout2 != null) {
+                int layoutX = (int) (x - getLayoutX());
+                int layoutY = (int) (y - getLayoutY());
+                int lineForVertical = layout2.getLineForVertical(layoutY);
+                float f = layoutX;
+                int offsetForHorizontal = layout2.getOffsetForHorizontal(lineForVertical, f);
+                float lineLeft = layout2.getLineLeft(lineForVertical);
+                if (lineLeft <= f && layout2.getLineWidth(lineForVertical) + lineLeft >= f && layoutY >= 0 && layoutY <= layout2.getHeight()) {
+                    ClickableSpan[] clickableSpanArr = (ClickableSpan[]) new SpannableString(layout2.getText()).getSpans(offsetForHorizontal, offsetForHorizontal, ClickableSpan.class);
+                    if (clickableSpanArr.length != 0 && !gl.B1()) {
+                        clickableSpan = clickableSpanArr[0];
+                        if (clickableSpan == null && motionEvent.getAction() == 0) {
+                            u96 u96Var = new u96(clickableSpan, this.N0, motionEvent.getX(), motionEvent.getY(), 0);
+                            this.P0 = u96Var;
+                            q96Var.a(u96Var, null);
+                            SpannableString spannableString = new SpannableString(layout.getText());
+                            int spanStart = spannableString.getSpanStart(this.P0.i);
+                            int spanEnd = spannableString.getSpanEnd(this.P0.i);
+                            j96 b = this.P0.b();
+                            b.d(layout, spanStart, 0.0f);
+                            layout.getSelectionPath(spanStart, spanEnd, b);
+                            return true;
+                        }
+                        if (motionEvent.getAction() == 1) {
+                            q96Var.e(true);
+                            u96 u96Var2 = this.P0;
+                            if (u96Var2 != null && (characterStyle = u96Var2.i) == clickableSpan) {
+                                if (characterStyle instanceof ClickableSpan) {
+                                    ((ClickableSpan) characterStyle).onClick(this);
+                                }
+                                this.P0 = null;
+                                return true;
+                            }
+                            this.P0 = null;
+                        }
+                        if (motionEvent.getAction() == 3) {
+                            q96Var.e(true);
+                            this.P0 = null;
+                        }
+                    }
                 }
             }
+            clickableSpan = null;
+            if (clickableSpan == null) {
+            }
+            if (motionEvent.getAction() == 1) {
+            }
+            if (motionEvent.getAction() == 3) {
+            }
         }
-        this.a = -1;
-    }
-
-    @Override // android.widget.Adapter
-    /* renamed from: b, reason: merged with bridge method [inline-methods] */
-    public final p47 getItem(int i) {
-        l47 l47Var = this.b.c;
-        l47Var.i();
-        ArrayList arrayList = l47Var.j;
-        int i2 = this.a;
-        if (i2 >= 0 && i >= i2) {
-            i++;
-        }
-        return (p47) arrayList.get(i);
-    }
-
-    @Override // android.widget.Adapter
-    public final int getCount() {
-        l47 l47Var = this.b.c;
-        l47Var.i();
-        int size = l47Var.j.size();
-        return this.a < 0 ? size : size - 1;
-    }
-
-    @Override // android.widget.Adapter
-    public final long getItemId(int i) {
-        return i;
-    }
-
-    @Override // android.widget.Adapter
-    public final View getView(int i, View view, ViewGroup viewGroup) {
-        if (view == null) {
-            view = this.b.b.inflate(R.layout.abc_list_menu_item_layout, viewGroup, false);
-        }
-        ((h57) view).a(getItem(i));
-        return view;
-    }
-
-    @Override // android.widget.BaseAdapter
-    public final void notifyDataSetChanged() {
-        a();
-        super.notifyDataSetChanged();
+        return this.P0 != null || super.onTouchEvent(motionEvent);
     }
 }

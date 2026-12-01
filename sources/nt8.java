@@ -1,150 +1,60 @@
 // default package
 
-import android.content.Context;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.VelocityTracker;
-import android.view.View;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
+import java.util.ArrayList;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class nt8 extends ra9 implements fab {
-    public final /* synthetic */ ProfileActivity f3;
-    public VelocityTracker g3;
-    public final /* synthetic */ ProfileActivity h3;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class nt8 {
+    public final String a;
+    public final gz6 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nt8(ProfileActivity profileActivity, Context context, trb trbVar) {
-        super(context, trbVar);
-        this.h3 = profileActivity;
-        this.f3 = profileActivity;
-    }
-
-    @Override // ra9
-    public final boolean I0(View view) {
-        return view != this.h3.O;
-    }
-
-    @Override // ra9
-    public final boolean K0(View view, float f, float f2) {
-        return !(view instanceof t1);
-    }
-
-    @Override // fab
-    public final void b(int[] iArr) {
-        a aVar;
-        aVar = ((e) this.f3).actionBar;
-        iArr[0] = aVar.getMeasuredHeight();
-        iArr[1] = getMeasuredHeight() - getPaddingBottom();
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        super.invalidate();
-        View view = this.h3.fragmentView;
-        if (view != null) {
-            view.invalidate();
-        }
-    }
-
-    @Override // ra9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        ProfileActivity profileActivity = this.h3;
-        vu8 vu8Var = profileActivity.O;
-        if (vu8Var != null) {
-            if (vu8Var.p()) {
-                vu8 vu8Var2 = profileActivity.O;
-                if (vu8Var2.F1 && vu8Var2.getClosestTab() == 13) {
-                    return false;
+    public nt8(JSONObject jSONObject) {
+        jSONObject.optString("basePlanId");
+        jSONObject.optString("offerId").getClass();
+        this.a = jSONObject.getString("offerIdToken");
+        JSONArray jSONArray = jSONObject.getJSONArray("pricingPhases");
+        gz6 gz6Var = new gz6();
+        ArrayList arrayList = new ArrayList();
+        if (jSONArray != null) {
+            for (int i = 0; i < jSONArray.length(); i++) {
+                JSONObject optJSONObject = jSONArray.optJSONObject(i);
+                if (optJSONObject != null) {
+                    arrayList.add(new mt8(optJSONObject));
                 }
             }
-            if (profileActivity.O.p()) {
-                vu8 vu8Var3 = profileActivity.O;
-                if (vu8Var3.F1 && (vu8Var3.getClosestTab() == 8 || yma.t0(profileActivity.O.getClosestTab()))) {
-                    return false;
-                }
-            }
-            wja wjaVar = profileActivity.O.b0;
-            if (wjaVar != null && wjaVar.g()) {
-                return false;
-            }
-            zja zjaVar = profileActivity.O.c0;
-            if (zjaVar != null && zjaVar.f) {
-                return false;
+        }
+        gz6Var.a = arrayList;
+        this.b = gz6Var;
+        JSONObject optJSONObject2 = jSONObject.optJSONObject("installmentPlanDetails");
+        if (optJSONObject2 != null) {
+            optJSONObject2.getInt("commitmentPaymentsCount");
+            optJSONObject2.optInt("subsequentCommitmentPaymentsCount");
+        }
+        JSONObject optJSONObject3 = jSONObject.optJSONObject("transitionPlanDetails");
+        if (optJSONObject3 != null) {
+            optJSONObject3.getString("productId");
+            optJSONObject3.optString("title");
+            optJSONObject3.optString("name");
+            optJSONObject3.optString("description");
+            optJSONObject3.optString("basePlanId");
+            JSONObject optJSONObject4 = optJSONObject3.optJSONObject("pricingPhase");
+            if (optJSONObject4 != null) {
+                optJSONObject4.optString("billingPeriod");
+                optJSONObject4.optString("priceCurrencyCode");
+                optJSONObject4.optString("formattedPrice");
+                optJSONObject4.optLong("priceAmountMicros");
+                optJSONObject4.optInt("recurrenceMode");
+                optJSONObject4.optInt("billingCycleCount");
             }
         }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override // ra9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        RectF rectF = ProfileActivity.Z6;
-        this.h3.I3();
-    }
-
-    @Override // ra9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        VelocityTracker velocityTracker;
-        View m;
-        a aVar;
-        int W1;
-        int action = motionEvent.getAction();
-        ProfileActivity profileActivity = this.h3;
-        if (action == 0) {
-            VelocityTracker velocityTracker2 = this.g3;
-            if (velocityTracker2 == null) {
-                this.g3 = VelocityTracker.obtain();
-            } else {
-                velocityTracker2.clear();
-            }
-            this.g3.addMovement(motionEvent);
-        } else if (action == 2) {
-            VelocityTracker velocityTracker3 = this.g3;
-            if (velocityTracker3 != null) {
-                velocityTracker3.addMovement(motionEvent);
-                this.g3.computeCurrentVelocity(1000);
-                profileActivity.j2 = this.g3.getYVelocity(motionEvent.getPointerId(motionEvent.getActionIndex()));
-            }
-        } else if ((action == 1 || action == 3) && (velocityTracker = this.g3) != null) {
-            if (action == 1) {
-                velocityTracker.addMovement(motionEvent);
-                this.g3.computeCurrentVelocity(1000);
-                profileActivity.j2 = this.g3.getYVelocity(motionEvent.getPointerId(motionEvent.getActionIndex()));
-            }
-            this.g3.recycle();
-            this.g3 = null;
-        }
-        boolean onTouchEvent = super.onTouchEvent(motionEvent);
-        if (action == 2) {
-            int currentActionBarHeight = a.getCurrentActionBarHeight();
-            aVar = ((e) profileActivity).actionBar;
-            int i = currentActionBarHeight + (aVar.getOccupyStatusBar() ? hl.m : 0);
-            if (!profileActivity.o2 || profileActivity.J0) {
-                i = profileActivity.a.getMeasuredWidth();
-                W1 = profileActivity.W1();
-            } else {
-                W1 = profileActivity.c2();
-            }
-            if (profileActivity.Q1 >= (W1 + i) - 1.0f) {
-                profileActivity.Z2(true);
-                onTouchEvent = false;
+        ArrayList arrayList2 = new ArrayList();
+        JSONArray optJSONArray = jSONObject.optJSONArray("offerTags");
+        if (optJSONArray != null) {
+            for (int i2 = 0; i2 < optJSONArray.length(); i2++) {
+                arrayList2.add(optJSONArray.getString(i2));
             }
         }
-        if ((action == 1 || action == 3) && (m = profileActivity.c.m(0)) != null) {
-            if (profileActivity.O1) {
-                profileActivity.O1 = false;
-                profileActivity.a.P0 = true;
-            }
-            profileActivity.z3(m, profileActivity.j2);
-        }
-        return onTouchEvent;
-    }
-
-    @Override // androidx.recyclerview.widget.RecyclerView
-    public final void u0(View view, View view2) {
     }
 }

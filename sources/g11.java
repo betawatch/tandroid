@@ -1,94 +1,102 @@
 // default package
 
-import android.os.Build;
-import j$.util.Objects;
-import java.lang.Thread;
-import java.util.ArrayList;
-import java.util.Iterator;
-import org.telegram.messenger.a;
+import java.util.Arrays;
+import java.util.List;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public abstract class g11 {
-    public static boolean a = true;
-    public static final boolean b;
-    public static final String c;
-    public static final byte d;
-    public static final String e;
-    public static final String f;
-    public static final String g;
-    public static String h;
-    public static final boolean i;
-    public static final boolean j;
-    public static Boolean k;
+public final class g11 extends h11 {
+    public static final List c = Arrays.asList(new g11(2), new g11(3), new g11(4), new g11(1), new g11(0));
+    public final /* synthetic */ byte b;
 
-    static {
-        b = Build.VERSION.SDK_INT <= 29;
-        c = "13.4.1";
-        d = (byte) 4;
-        e = "014b35b6184100b085b0d0572f9b5103";
-        f = "AIzaSyDqt8P-7F7CPCseMkOiVRgb1LY8RN1bvH8";
-        g = "https://play.google.com/store/apps/details?id=org.telegram.messenger";
-        h = "760348033671-81kmi3pi84p11ub8hp9a1funsv0rn2p9.apps.googleusercontent.com";
-        i = true;
-        j = true;
-        if (a.b != null) {
-            a.b.getSharedPreferences("systemConfig", 0);
-            a = true;
-            final Thread.UncaughtExceptionHandler defaultUncaughtExceptionHandler = Thread.getDefaultUncaughtExceptionHandler();
-            Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() { // from class: f11
-                @Override // java.lang.Thread.UncaughtExceptionHandler
-                public final void uncaughtException(Thread thread, Throwable th) {
-                    ed4.i(th, false);
-                    Thread.UncaughtExceptionHandler uncaughtExceptionHandler = defaultUncaughtExceptionHandler;
-                    if (uncaughtExceptionHandler != null) {
-                        uncaughtExceptionHandler.uncaughtException(thread, th);
-                    }
-                }
-            });
+    public /* synthetic */ g11(byte b) {
+        this.b = b;
+    }
+
+    public static g11 o(int i) {
+        List list = c;
+        if (i >= 0 && i <= list.size()) {
+            return (g11) list.get(i);
+        }
+        b95.j("Shape type must be in range from 0 to ", list.size() - 1, ", but got ", i);
+        return null;
+    }
+
+    @Override // h11
+    public final float a() {
+        return 1.0f;
+    }
+
+    @Override // h11
+    public final int d() {
+        switch (this.b) {
+            case 0:
+                return R.drawable.photo_arrowshape;
+            case 1:
+                return R.drawable.msg_msgbubble;
+            case 2:
+                return R.drawable.photo_circle;
+            case 3:
+                return R.drawable.photo_rectangle;
+            default:
+                return R.drawable.photo_star;
         }
     }
 
-    public static boolean a() {
-        Boolean bool = k;
-        if (bool == null) {
-            bool = Boolean.valueOf(a.b != null && "org.telegram.messenger.beta".equals(a.b.getPackageName()));
-            k = bool;
+    @Override // h11
+    public final String h(int i) {
+        if (i == 0 || i == 1) {
+            return "shape";
         }
-        return bool.booleanValue();
+        if (i != 2) {
+            return null;
+        }
+        return "brush";
     }
 
-    public static boolean b() {
-        ls8 ls8Var;
-        if (di0.n) {
-            return true;
+    public final int l() {
+        switch (this.b) {
+            case 0:
+                return R.drawable.photo_arrowshape;
+            case 1:
+                return R.drawable.msg_msgbubble2;
+            case 2:
+                return R.drawable.photo_circle_fill;
+            case 3:
+                return R.drawable.photo_rectangle_fill;
+            default:
+                return R.drawable.photo_star_fill;
         }
-        a.t();
-        a();
-        a.q();
-        if (di0.h().j() && (ls8Var = di0.l) != null) {
-            ArrayList arrayList = ls8Var.h;
-            int size = arrayList.size();
-            int i2 = 0;
-            while (i2 < size) {
-                Object obj = arrayList.get(i2);
-                i2++;
-                ArrayList arrayList2 = ((ks8) obj).b.a;
-                int size2 = arrayList2.size();
-                int i3 = 0;
-                while (i3 < size2) {
-                    Object obj2 = arrayList2.get(i3);
-                    i3++;
-                    js8 js8Var = (js8) obj2;
-                    Iterator it = ef7.s1(wec.t0).l4.J3.f.iterator();
-                    while (it.hasNext()) {
-                        if (Objects.equals(js8Var.c, (String) it.next())) {
-                            return true;
-                        }
-                    }
-                }
-            }
+    }
+
+    public final String m() {
+        switch (this.b) {
+            case 0:
+                return ve6.M0(2131747395, null);
+            case 1:
+                return ve6.M0(2131747393, null);
+            case 2:
+                return ve6.M0(2131747392, null);
+            case 3:
+                return ve6.M0(2131747381, null);
+            default:
+                return ve6.M0(2131747380, null);
         }
-        return false;
+    }
+
+    public final int n() {
+        switch (this.b) {
+            case 0:
+                return 4;
+            case 1:
+                return 3;
+            case 2:
+                return 0;
+            case 3:
+                return 1;
+            default:
+                return 2;
+        }
     }
 }

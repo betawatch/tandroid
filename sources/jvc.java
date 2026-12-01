@@ -1,62 +1,53 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes3.dex */
-public final class jvc extends gn2 {
-    public final /* synthetic */ lvc M;
+public final class jvc implements View.OnAttachStateChangeListener {
+    public final /* synthetic */ cj5 a;
+    public final /* synthetic */ TL_wallet.walletTransaction[] b;
+    public final /* synthetic */ ivc c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ lhc e;
+    public final /* synthetic */ wo7[] f;
+    public final /* synthetic */ String[] h;
+    public final /* synthetic */ boolean[] n;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jvc(lvc lvcVar) {
-        super(R.drawable.wallet_gram_large, 0);
-        this.M = lvcVar;
+    public jvc(cj5 cj5Var, TL_wallet.walletTransaction[] wallettransactionArr, ivc ivcVar, int i, lhc lhcVar, wo7[] wo7VarArr, String[] strArr, boolean[] zArr) {
+        this.a = cj5Var;
+        this.b = wallettransactionArr;
+        this.c = ivcVar;
+        this.d = i;
+        this.e = lhcVar;
+        this.f = wo7VarArr;
+        this.h = strArr;
+        this.n = zArr;
     }
 
-    @Override // gn2, android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        lvc lvcVar = this.M;
-        FrameLayout.LayoutParams layoutParams = lvcVar.Q;
-        if (lvcVar.j0) {
-            return;
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewAttachedToWindow(View view) {
+        this.a.a(this.b[0]);
+        ivc ivcVar = this.c;
+        if (ivcVar != null) {
+            int i = this.d;
+            nr7.f(i).b(ivcVar, nr7.c4);
+            nr7.f(i).b(ivcVar, nr7.d4);
         }
-        this.x = 1.0f;
-        if (lvcVar.a) {
-            float max = Math.max(0.0f, Math.min(1.0f, lvcVar.U));
-            if (max == 0.0f) {
-                float intrinsicWidth = this.c.getIntrinsicWidth() * lvcVar.b;
-                float intrinsicHeight = this.c.getIntrinsicHeight();
-                float f2 = lvcVar.b;
-                float f3 = intrinsicHeight * f2;
-                float f4 = (f2 * f) + layoutParams.leftMargin;
-                float height = ((lvcVar.O.getHeight() / 2.0f) - (f3 / 2.0f)) + layoutParams.topMargin;
-                lvcVar.f.set(f4, height, intrinsicWidth + f4, f3 + height);
-            }
-            if (max < 1.0f) {
-                if (lvcVar.i0 == null) {
-                    lvcVar.i0 = new uvc(this.c.getIntrinsicWidth(), this.c.getIntrinsicHeight());
-                    lvcVar.m();
-                }
-                Drawable drawable = this.c;
-                lvcVar.i0.setBounds(drawable.getBounds());
-                uvc uvcVar = lvcVar.i0;
-                uvcVar.i = lvcVar.g0.c;
-                this.c = uvcVar;
-                this.d = false;
-                this.x = 1.0f - max;
-                super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
-                this.c = drawable;
-                this.d = true;
-            }
-            this.x = max;
-            if (max == 0.0f) {
-                return;
-            }
+        lhc lhcVar = this.e;
+        if (lhcVar != null) {
+            this.f[0].n(new jyb(lhcVar, this.h, this.n, (byte) 26));
         }
-        super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
+    }
+
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewDetachedFromWindow(View view) {
+        ivc ivcVar = this.c;
+        if (ivcVar != null) {
+            int i = this.d;
+            nr7.f(i).n(ivcVar, nr7.c4);
+            nr7.f(i).n(ivcVar, nr7.d4);
+        }
     }
 }

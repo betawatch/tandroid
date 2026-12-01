@@ -9,7 +9,7 @@ import org.telegram.messenger.voip.VoIPService;
 import org.webrtc.ContextUtils;
 import org.webrtc.VideoSink;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
 public class NativeInstance {
     private static volatile boolean ownAudioCapture;
@@ -34,28 +34,28 @@ public class NativeInstance {
     private final HashMap<String, VideoSink> incomingSinks = new HashMap<>();
     private final HashMap<Long, String> incomingSinkEndpoints = new HashMap<>();
 
-    /* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+    /* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
     public interface AudioLevelsCallback {
         void run(int[] iArr, float[] fArr, boolean[] zArr);
     }
 
-    /* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+    /* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
     public interface BroadcastStateCallback {
         void onBroadcastStateChanged(boolean z, boolean z2);
     }
 
-    /* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+    /* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
     public interface PayloadCallback {
         void run(int i, String str);
     }
 
-    /* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+    /* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
     public static class SsrcGroup {
         public String semantics;
         public int[] ssrcs;
     }
 
-    /* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+    /* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
     public interface VideoSourcesCallback {
         void run(long j, int[] iArr);
     }
@@ -97,18 +97,18 @@ public class NativeInstance {
 
     public static NativeInstance make(String str, Instance.Config config, String str2, Instance.Endpoint[] endpointArr, Instance.Proxy proxy, int i, Instance.EncryptionKey encryptionKey, VideoSink videoSink, long j, AudioLevelsCallback audioLevelsCallback, int i2, String str3) {
         String str4;
-        if (g11.a) {
+        if (r11.a) {
             StringBuilder sb = new StringBuilder("create new tgvoip instance, version ");
             str4 = str;
             sb.append(str4);
-            ed4.b(sb.toString());
+            ae4.b(sb.toString());
         } else {
             str4 = str;
         }
         NativeInstance nativeInstance = new NativeInstance();
         nativeInstance.persistentStateFilePath = str2;
         nativeInstance.audioLevelsCallback = audioLevelsCallback;
-        Point point = hl.q;
+        Point point = gl.q;
         nativeInstance.nativePtr = makeNativeInstance(str4, nativeInstance, config, str2, endpointArr, proxy, i, encryptionKey, videoSink, j, Math.min(point.x, point.y) / Math.max(point.x, point.y), i2, str3);
         return nativeInstance;
     }
@@ -120,7 +120,7 @@ public class NativeInstance {
         nativeInstance.audioLevelsCallback = audioLevelsCallback;
         nativeInstance.unknownParticipantsCallback = videoSourcesCallback;
         nativeInstance.isGroup = true;
-        nativeInstance.nativePtr = makeGroupNativeInstance(nativeInstance, str, qia.U, j, z, z2, z3, i, z4, groupSettings.weightsPath, groupSettings.fixedPacketLossPercent, groupSettings.receiveEnabled);
+        nativeInstance.nativePtr = makeGroupNativeInstance(nativeInstance, str, vja.U, j, z, z2, z3, i, z4, groupSettings.weightsPath, groupSettings.fixedPacketLossPercent, groupSettings.receiveEnabled);
         return nativeInstance;
     }
 
@@ -158,7 +158,7 @@ public class NativeInstance {
         if (this.isGroup && iArr != null && iArr.length == 0) {
             return;
         }
-        hl.d3(new t07(this, iArr, fArr, zArr, (byte) 12));
+        gl.d3(new s17(this, iArr, fArr, zArr, (byte) 12));
     }
 
     private void onBroadcastStateChanged(boolean z, boolean z2) {
@@ -170,15 +170,15 @@ public class NativeInstance {
 
     private void onEmitJoinPayload(String str, int i) {
         try {
-            hl.d3(new m85((Object) this, i, (Object) str, (byte) 15));
+            gl.d3(new k95((Object) this, i, (Object) str, (byte) 15));
         } catch (Exception e) {
-            ed4.g(e, true);
+            ae4.g(e, true);
         }
     }
 
     private void onNetworkStateUpdated(boolean z, boolean z2) {
         if (this.onStateUpdatedListener != null) {
-            hl.d3(new yz3(this, z, z2, (byte) 1));
+            gl.d3(new v04(this, z, z2, (byte) 1));
         }
     }
 
@@ -186,7 +186,7 @@ public class NativeInstance {
         if (this.unknownParticipantsCallback == null) {
             return;
         }
-        hl.d3(new is6((Object) this, j, (Object) iArr, (byte) 21));
+        gl.d3(new gt6((Object) this, j, (Object) iArr, (byte) 21));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -269,7 +269,7 @@ public class NativeInstance {
 
     private static synchronized void updateRecordedSamplesCallback() {
         synchronized (NativeInstance.class) {
-            CallAudioDevice.setOnRecordedSamples((ownAudioCapture || ownAudioLevelMeter) ? new j17((byte) 28) : null);
+            CallAudioDevice.setOnRecordedSamples((ownAudioCapture || ownAudioLevelMeter) ? new i27((byte) 28) : null);
         }
     }
 
@@ -399,7 +399,7 @@ public class NativeInstance {
         try {
             this.stopBarrier.await();
         } catch (Exception e) {
-            ed4.g(e, true);
+            ae4.g(e, true);
         }
         return this.finalState;
     }

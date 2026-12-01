@@ -1,61 +1,90 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.os.Build;
+import java.io.File;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class d09 {
-    public static final d09 c = new d09();
-    public final ConcurrentHashMap b = new ConcurrentHashMap();
-    public final pdd a = new pdd((byte) 1);
+public abstract class d09 {
+    public static final ni9 a = new ni9();
+    public static final Object b = new Object();
+    public static dk7 c = null;
 
-    public final wx9 a(Class cls) {
-        h84 h84Var;
-        wx9 w;
-        Class cls2;
-        st5.a(cls, "messageType");
-        ConcurrentHashMap concurrentHashMap = this.b;
-        wx9 wx9Var = (wx9) concurrentHashMap.get(cls);
-        if (wx9Var != null) {
-            return wx9Var;
-        }
-        Class cls3 = zx9.a;
-        if (!bw4.class.isAssignableFrom(cls) && (cls2 = zx9.a) != null && !cls2.isAssignableFrom(cls)) {
-            wd6.i("Message classes must extend GeneratedMessage or GeneratedMessageLite");
-            return null;
-        }
-        j69 a = ((mm6) this.a.b).a(cls);
-        if ((a.d & 2) == 2) {
-            if (bw4.class.isAssignableFrom(cls)) {
-                w = new a97(zx9.c, i84.a, a.a);
-            } else {
-                rdc rdcVar = zx9.b;
-                h84 h84Var2 = i84.b;
-                if (h84Var2 == null) {
-                    llb.g("Protobuf runtime is not correctly loaded.");
-                    return null;
+    public static long a(Context context) {
+        PackageManager packageManager = context.getApplicationContext().getPackageManager();
+        return Build.VERSION.SDK_INT >= 33 ? b09.a(packageManager, context).lastUpdateTime : packageManager.getPackageInfo(context.getPackageName(), 0).lastUpdateTime;
+    }
+
+    public static dk7 b() {
+        dk7 dk7Var = new dk7((byte) 24);
+        c = dk7Var;
+        a.k(dk7Var);
+        return c;
+    }
+
+    public static void c(Context context, boolean z) {
+        c09 a2;
+        int i;
+        if (z || c == null) {
+            synchronized (b) {
+                if (!z) {
+                    if (c != null) {
+                        return;
+                    }
                 }
-                w = new a97(rdcVar, h84Var2, a.a);
-            }
-        } else if (bw4.class.isAssignableFrom(cls)) {
-            w = e87.w(a, go7.b, o96.b, zx9.c, tn8.F(a.a()) != 1 ? i84.a : null, rm6.b);
-        } else {
-            fo7 fo7Var = go7.a;
-            n96 n96Var = o96.a;
-            rdc rdcVar2 = zx9.b;
-            if (tn8.F(a.a()) != 1) {
-                h84 h84Var3 = i84.b;
-                if (h84Var3 == null) {
-                    llb.g("Protobuf runtime is not correctly loaded.");
-                    return null;
+                int i2 = Build.VERSION.SDK_INT;
+                if (i2 < 28 || i2 == 30) {
+                    b();
+                    return;
                 }
-                h84Var = h84Var3;
-            } else {
-                h84Var = null;
+                File file = new File(new File("/data/misc/profiles/ref/", context.getPackageName()), "primary.prof");
+                long length = file.length();
+                int i3 = 0;
+                boolean z2 = file.exists() && length > 0;
+                File file2 = new File(new File("/data/misc/profiles/cur/0/", context.getPackageName()), "primary.prof");
+                long length2 = file2.length();
+                boolean z3 = file2.exists() && length2 > 0;
+                try {
+                    long a3 = a(context);
+                    File file3 = new File(context.getFilesDir(), "profileInstalled");
+                    if (file3.exists()) {
+                        try {
+                            a2 = c09.a(file3);
+                        } catch (IOException unused) {
+                            b();
+                            return;
+                        }
+                    } else {
+                        a2 = null;
+                    }
+                    if (a2 != null && a2.c == a3 && (i = a2.b) != 2) {
+                        i3 = i;
+                    } else if (z2) {
+                        i3 = 1;
+                    } else if (z3) {
+                        i3 = 2;
+                    }
+                    if (z && z3 && i3 != 1) {
+                        i3 = 2;
+                    }
+                    if (a2 != null && a2.b == 2 && i3 == 1 && length < a2.d) {
+                        i3 = 3;
+                    }
+                    c09 c09Var = new c09(1, i3, a3, length2);
+                    if (a2 == null || !a2.equals(c09Var)) {
+                        try {
+                            c09Var.b(file3);
+                        } catch (IOException unused2) {
+                        }
+                    }
+                    b();
+                } catch (PackageManager.NameNotFoundException unused3) {
+                    b();
+                }
             }
-            w = e87.w(a, fo7Var, n96Var, rdcVar2, h84Var, rm6.a);
         }
-        wx9 wx9Var2 = (wx9) concurrentHashMap.putIfAbsent(cls, w);
-        return wx9Var2 != null ? wx9Var2 : w;
     }
 }

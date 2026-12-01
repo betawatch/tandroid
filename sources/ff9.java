@@ -1,32 +1,45 @@
 // default package
 
-import android.app.Activity;
-import android.app.FragmentManager;
-import android.os.Build;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public abstract class ff9 {
-    /* JADX WARN: Multi-variable type inference failed */
-    public static void a(Activity activity, d56 d56Var) {
-        d56Var.getClass();
-        if (activity instanceof n56) {
-            p56 m = ((n56) activity).m();
-            if (tn8.A(m)) {
-                m.e(d56Var);
-            }
-        }
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ff9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gf9 b;
+
+    public /* synthetic */ ff9(gf9 gf9Var, byte b) {
+        this.a = b;
+        this.b = gf9Var;
     }
 
-    public static void b(Activity activity) {
-        if (Build.VERSION.SDK_INT >= 29) {
-            a.Companion.getClass();
-            gf9.a(activity);
-        }
-        FragmentManager fragmentManager = activity.getFragmentManager();
-        if (fragmentManager.findFragmentByTag("androidx.lifecycle.LifecycleDispatcher.report_fragment_tag") == null) {
-            fragmentManager.beginTransaction().add(new hf9(), "androidx.lifecycle.LifecycleDispatcher.report_fragment_tag").commit();
-            fragmentManager.executePendingTransactions();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        gf9 gf9Var = this.b;
+        switch (b) {
+            case 0:
+                g87 g87Var = gf9Var.x;
+                ff9 ff9Var = gf9Var.s;
+                if (ff9Var != null) {
+                    gf9Var.cancelRunnable(ff9Var);
+                    gf9Var.s = null;
+                }
+                gf9Var.cancelRunnable(g87Var);
+                gf9Var.postRunnable(g87Var);
+                break;
+            case 1:
+                gf9Var.finish();
+                Looper myLooper = Looper.myLooper();
+                if (myLooper != null) {
+                    myLooper.quit();
+                    break;
+                }
+                break;
+            default:
+                gf9Var.s = null;
+                gf9Var.x.run();
+                break;
         }
     }
 }

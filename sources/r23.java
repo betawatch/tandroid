@@ -1,47 +1,44 @@
 // default package
 
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class r23 implements s23, OnCompleteListener {
-    public final /* synthetic */ xa1 a;
+public final /* synthetic */ class r23 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ v23 b;
+    public final /* synthetic */ z13 c;
 
-    public /* synthetic */ r23(xa1 xa1Var) {
-        this.a = xa1Var;
+    public /* synthetic */ r23(v23 v23Var, z13 z13Var, byte b) {
+        this.a = b;
+        this.b = v23Var;
+        this.c = z13Var;
     }
 
-    @Override // s23
-    public final void a(Object obj) {
-        g13 g13Var = (g13) obj;
-        g13Var.getClass();
-        xa1 xa1Var = this.a;
-        if (xa1Var.r() instanceof up7) {
-            xa1Var.resumeWith(new xh9(g13Var));
-        }
-    }
-
-    @Override // com.google.android.gms.tasks.OnCompleteListener
-    public final void onComplete(Task task) {
-        Exception exception = task.getException();
-        xa1 xa1Var = this.a;
-        if (exception != null) {
-            xa1Var.resumeWith(new xh9(exception));
-        } else if (task.isCanceled()) {
-            xa1Var.m(null);
-        } else {
-            xa1Var.resumeWith(task.getResult());
-        }
-    }
-
-    @Override // s23
-    public final void onResult(Object obj) {
-        n13 n13Var = (n13) obj;
-        n13Var.getClass();
-        xa1 xa1Var = this.a;
-        if (xa1Var.r() instanceof up7) {
-            xa1Var.resumeWith(n13Var);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Object obj = this.c;
+        v23 v23Var = this.b;
+        switch (b) {
+            case 0:
+                l33 l33Var = v23Var.f;
+                if (l33Var != null) {
+                    l33Var.a(obj);
+                    return;
+                } else {
+                    vu5.e("callback");
+                    throw null;
+                }
+            default:
+                l33 l33Var2 = v23Var.f;
+                if (l33Var2 == null) {
+                    vu5.e("callback");
+                    throw null;
+                }
+                if (obj == null) {
+                    obj = new y13("No provider data returned", (byte) 2);
+                }
+                l33Var2.a(obj);
+                return;
         }
     }
 }

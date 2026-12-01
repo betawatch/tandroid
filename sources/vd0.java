@@ -1,20 +1,108 @@
 // default package
 
-import android.view.ViewGroup;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.text.TextUtils;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class vd0 extends gxd {
-    public final /* synthetic */ ViewGroup a;
-    public final /* synthetic */ yd0 b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class vd0 implements Parcelable {
+    public static final Parcelable.Creator<vd0> CREATOR = new s31((byte) 4);
+    public final boolean E;
+    public final int[] a;
+    public final ArrayList b;
+    public final int[] c;
+    public final int[] d;
+    public final int e;
+    public final String f;
+    public final int h;
+    public final int n;
+    public final CharSequence r;
+    public final int s;
+    public final CharSequence w;
+    public final ArrayList x;
+    public final ArrayList y;
 
-    public vd0(yd0 yd0Var, ViewGroup viewGroup) {
-        this.b = yd0Var;
-        this.a = viewGroup;
+    public vd0(ud0 ud0Var) {
+        int size = ud0Var.a.size();
+        this.a = new int[size * 6];
+        if (!ud0Var.g) {
+            qmb.g("Not on back stack");
+            throw null;
+        }
+        this.b = new ArrayList(size);
+        this.c = new int[size];
+        this.d = new int[size];
+        int i = 0;
+        for (int i2 = 0; i2 < size; i2++) {
+            zs4 zs4Var = (zs4) ud0Var.a.get(i2);
+            int i3 = i + 1;
+            this.a[i] = zs4Var.a;
+            ArrayList arrayList = this.b;
+            gr4 gr4Var = zs4Var.b;
+            arrayList.add(gr4Var != null ? gr4Var.e : null);
+            int[] iArr = this.a;
+            iArr[i3] = zs4Var.c ? 1 : 0;
+            iArr[i + 2] = zs4Var.d;
+            iArr[i + 3] = zs4Var.e;
+            int i4 = i + 5;
+            iArr[i + 4] = zs4Var.f;
+            i += 6;
+            iArr[i4] = zs4Var.g;
+            this.c[i2] = zs4Var.h.ordinal();
+            this.d[i2] = zs4Var.i.ordinal();
+        }
+        this.e = ud0Var.f;
+        this.f = ud0Var.h;
+        this.h = ud0Var.s;
+        this.n = ud0Var.i;
+        this.r = ud0Var.j;
+        this.s = ud0Var.k;
+        this.w = ud0Var.l;
+        this.x = ud0Var.m;
+        this.y = ud0Var.n;
+        this.E = ud0Var.o;
     }
 
-    @Override // gxd
-    public final void a() {
-        this.a.invalidate();
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeIntArray(this.a);
+        parcel.writeStringList(this.b);
+        parcel.writeIntArray(this.c);
+        parcel.writeIntArray(this.d);
+        parcel.writeInt(this.e);
+        parcel.writeString(this.f);
+        parcel.writeInt(this.h);
+        parcel.writeInt(this.n);
+        TextUtils.writeToParcel(this.r, parcel, 0);
+        parcel.writeInt(this.s);
+        TextUtils.writeToParcel(this.w, parcel, 0);
+        parcel.writeStringList(this.x);
+        parcel.writeStringList(this.y);
+        parcel.writeInt(this.E ? 1 : 0);
+    }
+
+    public vd0(Parcel parcel) {
+        this.a = parcel.createIntArray();
+        this.b = parcel.createStringArrayList();
+        this.c = parcel.createIntArray();
+        this.d = parcel.createIntArray();
+        this.e = parcel.readInt();
+        this.f = parcel.readString();
+        this.h = parcel.readInt();
+        this.n = parcel.readInt();
+        Parcelable.Creator creator = TextUtils.CHAR_SEQUENCE_CREATOR;
+        this.r = (CharSequence) creator.createFromParcel(parcel);
+        this.s = parcel.readInt();
+        this.w = (CharSequence) creator.createFromParcel(parcel);
+        this.x = parcel.createStringArrayList();
+        this.y = parcel.createStringArrayList();
+        this.E = parcel.readInt() != 0;
     }
 }

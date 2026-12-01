@@ -1,23 +1,28 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class sr5 extends c4 {
-    public static final Parcelable.Creator<sr5> CREATOR = new w7e((byte) 0);
+public final class sr5 {
+    public final Object a;
+    public final Object b;
+    public final Object c;
 
-    public final boolean equals(Object obj) {
-        return this == obj || (obj instanceof sr5);
+    public sr5(Object obj, Object obj2, Object obj3) {
+        this.a = obj;
+        this.b = obj2;
+        this.c = obj3;
     }
 
-    public final int hashCode() {
-        return 0;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        u2f.s(parcel, u2f.r(parcel, 20293));
+    public final IllegalArgumentException a() {
+        StringBuilder sb = new StringBuilder("Multiple entries with same key: ");
+        Object obj = this.a;
+        sb.append(obj);
+        sb.append("=");
+        sb.append(this.b);
+        sb.append(" and ");
+        sb.append(obj);
+        sb.append("=");
+        sb.append(this.c);
+        return new IllegalArgumentException(sb.toString());
     }
 }

@@ -1,9 +1,11 @@
 // default package
 
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public interface hw9 extends Parcelable {
-    public static final String NULL = "SAFE_PARCELABLE_NULL_STRING";
+public final class hw9 extends qp6 {
+    @Override // qp6, wp6
+    public final cb3 M(tp6 tp6Var, kq4 kq4Var, kq4 kq4Var2, boolean z) {
+        cb3 M = super.M(tp6Var, kq4Var, kq4Var2, z);
+        return M.d == 1 ? new cb3(tp6Var.a, kq4Var, kq4Var2, 3, 0) : M;
+    }
 }

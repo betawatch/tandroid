@@ -1,19 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class gyd implements cu7 {
-    public static final gyd a = new gyd();
-
-    static {
-        irb.z(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, new jgd(1)), 2)), 3)));
+public final class gyd extends cxd {
+    @Override // cxd
+    public final void a(long j, Object obj) {
+        ((okd) ((wud) dae.l(j, obj))).a = false;
     }
 
-    @Override // x34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // cxd
+    public final void b(ftd ftdVar, ftd ftdVar2, long j) {
+        wud wudVar = (wud) dae.l(j, ftdVar);
+        wud wudVar2 = (wud) dae.l(j, ftdVar2);
+        int size = wudVar.size();
+        int size2 = wudVar2.size();
+        if (size > 0 && size2 > 0) {
+            if (!((okd) wudVar).a) {
+                wudVar = wudVar.f(size2 + size);
+            }
+            wudVar.addAll(wudVar2);
         }
-        throw null;
+        if (size > 0) {
+            wudVar2 = wudVar;
+        }
+        dae.d(j, ftdVar, wudVar2);
     }
 }

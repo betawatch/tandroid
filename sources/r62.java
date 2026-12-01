@@ -1,36 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import java.lang.ref.WeakReference;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class r62 extends gg8 {
-    public boolean a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ h72 c;
+public final class r62 implements nw4 {
+    public final WeakReference a;
 
-    public r62(h72 h72Var, int i) {
-        this.c = h72Var;
-        this.b = i;
+    public r62(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout) {
+        this.a = new WeakReference(chatAttachAlertPhotoLayout);
     }
 
-    @Override // gg8, mg8
-    public final void C() {
-        if (this.a) {
-            this.c.d0(this.b);
+    @Override // nw4
+    public final void a(kw4 kw4Var, int[] iArr) {
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) this.a.get();
+        if (chatAttachAlertPhotoLayout == null) {
+            ow4.a().c(this);
+            return;
         }
-    }
-
-    @Override // gg8, mg8
-    public final void I() {
-        this.c.h0(this.b, null);
-    }
-
-    @Override // gg8, mg8
-    public final void W() {
-        this.a = true;
-    }
-
-    @Override // gg8, mg8
-    public final boolean y() {
-        return false;
+        boolean z = ChatAttachAlertPhotoLayout.J1;
+        if (chatAttachAlertPhotoLayout.S != null) {
+            if (kw4Var == chatAttachAlertPhotoLayout.i1 && chatAttachAlertPhotoLayout.j1 == null) {
+                return;
+            }
+            chatAttachAlertPhotoLayout.j1 = kw4Var;
+            gl.r(chatAttachAlertPhotoLayout.k1);
+            chatAttachAlertPhotoLayout.g0();
+        }
     }
 }

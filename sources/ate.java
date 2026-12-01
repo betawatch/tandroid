@@ -1,19 +1,165 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import java.io.Serializable;
+import java.util.Iterator;
+import java.util.Locale;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class ate implements cu7 {
-    public static final ate a = new ate();
+public class ate implements Serializable, Iterable {
+    public static final ate c = new ate(pye.b);
+    public static final wre d;
+    public int a = 0;
+    public final byte[] b;
 
     static {
-        irb.z(irb.r(qtd.class, irb.v(irb.r(qtd.class, new isd(1)), 2)));
+        d = roe.a() ? new qgd((byte) 3) : new pgd();
     }
 
-    @Override // x34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public ate(byte[] bArr) {
+        bArr.getClass();
+        this.b = bArr;
+    }
+
+    public static ate j(int i, int i2, byte[] bArr) {
+        l(i, i + i2, bArr.length);
+        return new ate(d.b(i, i2, bArr));
+    }
+
+    public static int l(int i, int i2, int i3) {
+        int i4 = i2 - i;
+        if ((i | i2 | i4 | (i3 - i2)) >= 0) {
+            return i4;
         }
-        throw null;
+        if (i < 0) {
+            StringBuilder sb = new StringBuilder(32);
+            sb.append("Beginning index: ");
+            sb.append(i);
+            sb.append(" < 0");
+            throw new IndexOutOfBoundsException(sb.toString());
+        }
+        if (i2 < i) {
+            StringBuilder sb2 = new StringBuilder(66);
+            sb2.append("Beginning index larger than ending index: ");
+            sb2.append(i);
+            sb2.append(", ");
+            sb2.append(i2);
+            throw new IndexOutOfBoundsException(sb2.toString());
+        }
+        StringBuilder sb3 = new StringBuilder(37);
+        sb3.append("End index: ");
+        sb3.append(i2);
+        sb3.append(" >= ");
+        sb3.append(i3);
+        throw new IndexOutOfBoundsException(sb3.toString());
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof ate) || i() != ((ate) obj).i()) {
+            return false;
+        }
+        if (i() == 0) {
+            return true;
+        }
+        if (!(obj instanceof ate)) {
+            return obj.equals(this);
+        }
+        ate ateVar = (ate) obj;
+        int i = this.a;
+        int i2 = ateVar.a;
+        if (i != 0 && i2 != 0 && i != i2) {
+            return false;
+        }
+        int i3 = i();
+        if (i3 > ateVar.i()) {
+            int i4 = i();
+            StringBuilder sb = new StringBuilder(40);
+            sb.append("Length too large: ");
+            sb.append(i3);
+            sb.append(i4);
+            throw new IllegalArgumentException(sb.toString());
+        }
+        if (i3 > ateVar.i()) {
+            int i5 = ateVar.i();
+            StringBuilder sb2 = new StringBuilder(59);
+            sb2.append("Ran off end of other: 0, ");
+            sb2.append(i3);
+            sb2.append(", ");
+            sb2.append(i5);
+            throw new IllegalArgumentException(sb2.toString());
+        }
+        byte[] bArr = ateVar.b;
+        int m = m() + i3;
+        int m2 = m();
+        int m3 = ateVar.m();
+        while (m2 < m) {
+            if (this.b[m2] != bArr[m3]) {
+                return false;
+            }
+            m2++;
+            m3++;
+        }
+        return true;
+    }
+
+    public byte h(int i) {
+        return this.b[i];
+    }
+
+    public final int hashCode() {
+        int i = this.a;
+        if (i != 0) {
+            return i;
+        }
+        int i2 = i();
+        int m = m();
+        int i3 = i2;
+        for (int i4 = m; i4 < m + i2; i4++) {
+            i3 = (i3 * 31) + this.b[i4];
+        }
+        if (i3 == 0) {
+            i3 = 1;
+        }
+        this.a = i3;
+        return i3;
+    }
+
+    public int i() {
+        return this.b.length;
+    }
+
+    @Override // java.lang.Iterable
+    public final /* synthetic */ Iterator iterator() {
+        return new w51(this);
+    }
+
+    public byte k(int i) {
+        return this.b[i];
+    }
+
+    public int m() {
+        return 0;
+    }
+
+    public final String toString() {
+        String concat;
+        Locale locale = Locale.ROOT;
+        String hexString = Integer.toHexString(System.identityHashCode(this));
+        int i = i();
+        if (i() <= 50) {
+            concat = zdf.a(this);
+        } else {
+            int l = l(0, 47, i());
+            concat = zdf.a(l == 0 ? c : new hre(this.b, m(), l)).concat("...");
+        }
+        StringBuilder sb = new StringBuilder("<ByteString@");
+        sb.append(hexString);
+        sb.append(" size=");
+        sb.append(i);
+        sb.append(" contents=\"");
+        return m00.k(sb, concat, "\">");
     }
 }

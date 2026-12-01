@@ -1,6 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public interface zs4 extends lt4 {
+public final class zs4 {
+    public int a;
+    public gr4 b;
+    public boolean c = false;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public c66 h;
+    public c66 i;
+
+    public zs4(int i, gr4 gr4Var) {
+        this.a = i;
+        this.b = gr4Var;
+        c66 c66Var = c66.e;
+        this.h = c66Var;
+        this.i = c66Var;
+    }
+
+    public zs4(int i, gr4 gr4Var, int i2) {
+        this.a = i;
+        this.b = gr4Var;
+        c66 c66Var = c66.e;
+        this.h = c66Var;
+        this.i = c66Var;
+    }
 }

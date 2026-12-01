@@ -1,36 +1,62 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.graphics.RectF;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ky implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Context b;
-    public final /* synthetic */ trb c;
+public final class ky {
+    public float B;
+    public int C;
+    public float D;
+    public float E;
+    public float F;
+    public float G;
+    public float H;
+    public int K;
+    public Object M;
+    public Object N;
+    public int a;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public int i;
+    public float j;
+    public float l;
+    public boolean m;
+    public float n;
+    public float o;
+    public float p;
+    public float q;
+    public boolean r;
+    public float s;
+    public float t;
+    public float u;
+    public float v;
+    public int w;
+    public boolean x;
+    public float z;
+    public final int[] b = new int[2];
+    public final float[] k = new float[2];
+    public final RectF y = new RectF();
+    public final RectF A = new RectF();
+    public float[] I = new float[48];
+    public float[] J = new float[48];
+    public int L = -1;
 
-    public /* synthetic */ ky(Context context, trb trbVar, byte b) {
-        this.a = b;
-        this.b = context;
-        this.c = trbVar;
-    }
-
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        switch (this.a) {
-            case 0:
-                new y2b(this.b, this.c).show();
-                break;
-            case 1:
-                new y2b(this.b, this.c).show();
-                break;
-            case 2:
-                new y2b(this.b, this.c).show();
-                break;
-            default:
-                new y2b(this.b, this.c).show();
-                break;
+    public final void a(float f) {
+        int i = this.K;
+        float[] fArr = this.I;
+        if (i == fArr.length) {
+            this.I = Arrays.copyOf(fArr, i << 1);
+            this.J = Arrays.copyOf(this.J, this.K << 1);
         }
+        float[] fArr2 = this.I;
+        int i2 = this.K;
+        this.K = i2 + 1;
+        fArr2[i2] = f;
     }
 }

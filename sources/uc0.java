@@ -1,41 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class uc0 implements pc0 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
 
-    public uc0(int i, int i2, int i3, int i4, int i5, int i6) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
-        this.f = i6;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class uc0 implements da6, bg3 {
+    public final ImageReceiver a;
+    public final bc0 b;
+    public long c;
+    public boolean d;
+    public final /* synthetic */ vc0 e;
+
+    public uc0(vc0 vc0Var, View view) {
+        this.e = vc0Var;
+        ImageReceiver imageReceiver = new ImageReceiver(view);
+        this.a = imageReceiver;
+        imageReceiver.q0(vc0Var.e / 2);
+        bc0 bc0Var = new bc0((ysb) null);
+        this.b = bc0Var;
+        bc0Var.s(gl.M(22.0f));
     }
 
-    public final int a() {
-        int i = this.a;
-        if (i == 1935960438) {
-            return 2;
+    @Override // bg3
+    public final void a() {
+        if (this.d) {
+            this.d = false;
+            this.a.K();
         }
-        if (i == 1935963489) {
-            return 1;
-        }
-        if (i == 1937012852) {
-            return 3;
-        }
-        xjd.f("AviStreamHeaderChunk", "Found unsupported streamType fourCC: " + Integer.toHexString(i));
-        return -1;
+        this.c = 0L;
     }
 
-    @Override // pc0
-    public final int getType() {
-        return 1752331379;
+    @Override // da6
+    public final int b(boolean z) {
+        if (z) {
+            return 0;
+        }
+        return -this.e.f;
+    }
+
+    public final boolean equals(Object obj) {
+        return (obj instanceof uc0) && this.c == ((uc0) obj).c;
+    }
+
+    @Override // da6
+    public final int getHeight() {
+        return this.e.e;
+    }
+
+    @Override // da6
+    public final int getWidth() {
+        return this.e.e;
     }
 }

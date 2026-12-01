@@ -1,48 +1,28 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class a58 extends c4 {
-    public static final Parcelable.Creator<a58> CREATOR = new bed((byte) 9);
-    public boolean a;
-    public boolean b;
-    public ed1 c;
-    public boolean d;
-    public xna e;
-    public ArrayList f;
-    public j68 h;
-    public k6c n;
-    public boolean r;
-    public String s;
-    public Bundle w;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class a58 extends ClickableSpan {
+    public final /* synthetic */ j58 a;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        boolean z = this.a;
-        u2f.q(parcel, 1, 4);
-        parcel.writeInt(z ? 1 : 0);
-        boolean z2 = this.b;
-        u2f.q(parcel, 2, 4);
-        parcel.writeInt(z2 ? 1 : 0);
-        u2f.k(parcel, 3, this.c, i);
-        boolean z3 = this.d;
-        u2f.q(parcel, 4, 4);
-        parcel.writeInt(z3 ? 1 : 0);
-        u2f.k(parcel, 5, this.e, i);
-        u2f.h(parcel, 6, this.f);
-        u2f.k(parcel, 7, this.h, i);
-        u2f.k(parcel, 8, this.n, i);
-        boolean z4 = this.r;
-        u2f.q(parcel, 9, 4);
-        parcel.writeInt(z4 ? 1 : 0);
-        u2f.l(parcel, 10, this.s);
-        u2f.b(parcel, 11, this.w);
-        u2f.s(parcel, r);
+    public a58(j58 j58Var) {
+        this.a = j58Var;
+    }
+
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        j58 j58Var = this.a;
+        y01.u(j58Var.getParentActivity(), j58Var.E.privacy_policy_url);
+    }
+
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        super.updateDrawState(textPaint);
+        textPaint.setUnderlineText(true);
+        textPaint.setTypeface(gl.o());
     }
 }

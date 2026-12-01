@@ -1,41 +1,108 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableString;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.Components.RadioButton;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class a0b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ e1b b;
-    public final /* synthetic */ TLRPC.TL_payments_paymentResult c;
+public final class a0b extends FrameLayout {
+    public final RadioButton a;
+    public final Drawable b;
+    public final Drawable c;
+    public final hn d;
+    public final hn e;
+    public final TextView f;
+    public final SpannableString h;
+    public final SpannableString n;
+    public TL_stars.TL_starsGiveawayOption r;
+    public int s;
+    public final lm w;
 
-    public /* synthetic */ a0b(e1b e1bVar, TLRPC.TL_payments_paymentResult tL_payments_paymentResult, byte b) {
-        this.a = b;
-        this.b = e1bVar;
-        this.c = tL_payments_paymentResult;
+    public a0b(Context context, ysb ysbVar) {
+        super(context);
+        this.w = new lm(this, 0L, 500L, q53.h);
+        Drawable e = m00.e(context, R.drawable.star_small_outline);
+        this.b = e;
+        aub.x(this, e, ctb.h5, ysbVar, PorterDuff.Mode.SRC_IN);
+        this.c = m00.e(context, R.drawable.star_small_inner);
+        setWillNotDraw(false);
+        hn hnVar = new hn(context, false, false, false);
+        this.d = hnVar;
+        aub.U(hnVar, ctb.G6, ysbVar);
+        hnVar.setTypeface(gl.o());
+        hnVar.setTextSize(gl.M(16.0f));
+        addView(hnVar, uxe.d(-1, 20.0f, 51, 64.0f, 8.0f, 80.0f, 0.0f));
+        SpannableString spannableString = new SpannableString("x");
+        this.h = spannableString;
+        spannableString.setSpan(new ee6(gl.M(90.0f), hnVar), 0, 1, 33);
+        hn hnVar2 = new hn(context, false, true, true);
+        this.e = hnVar2;
+        int i = ctb.z6;
+        aub.U(hnVar2, i, ysbVar);
+        hnVar2.setTextSize(gl.M(13.0f));
+        addView(hnVar2, uxe.d(-1, 14.0f, 51, 64.0f, 31.0f, 80.0f, 0.0f));
+        SpannableString spannableString2 = new SpannableString("x");
+        this.n = spannableString2;
+        spannableString2.setSpan(new ee6(gl.M(70.0f), hnVar2), 0, 1, 33);
+        TextView textView = new TextView(context);
+        this.f = textView;
+        aub.X(textView, i, ysbVar);
+        textView.setTextSize(1, 16.0f);
+        textView.setGravity(5);
+        addView(textView, uxe.d(-2, -2.0f, 21, 0.0f, 0.0f, 19.0f, 0.0f));
+        RadioButton radioButton = new RadioButton(context);
+        this.a = radioButton;
+        radioButton.setSize(gl.M(20.0f));
+        aub.O(radioButton, ctb.j7, ctb.E5, ysbVar);
+        addView(radioButton, uxe.d(20, 20.0f, 19, 22.0f, 0.0f, 0.0f, 0.0f));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_payments_paymentResult tL_payments_paymentResult = this.c;
-        e1b e1bVar = this.b;
-        switch (b) {
-            case 0:
-                ef7.s1(e1bVar.a).Y3(tL_payments_paymentResult.updates, false);
-                break;
-            case 1:
-                ef7.s1(e1bVar.a).Y3(tL_payments_paymentResult.updates, false);
-                break;
-            case 2:
-                ef7.s1(e1bVar.a).Y3(tL_payments_paymentResult.updates, false);
-                break;
-            case 3:
-                ef7.s1(e1bVar.a).Y3(tL_payments_paymentResult.updates, false);
-                break;
-            default:
-                ef7.s1(e1bVar.a).Y3(tL_payments_paymentResult.updates, false);
-                break;
+    public TL_stars.TL_starsGiveawayOption getOption() {
+        return this.r;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        float e = this.w.e(false, this.s);
+        float M = gl.M(24.0f);
+        float M2 = gl.M(24.0f);
+        float M3 = gl.M(2.5f);
+        float M4 = gl.M(64.0f);
+        float M5 = gl.M(8.0f);
+        for (int ceil = ((int) Math.ceil(e)) - 1; ceil >= 0; ceil--) {
+            float i = Utilities.i(e - ceil, 1.0f, 0.0f);
+            float f = (((ceil - 1) - (1.0f - i)) * M3 * 1.0f) + M4;
+            int i2 = (int) f;
+            int i3 = (int) M5;
+            int i4 = (int) (f + M);
+            int i5 = (int) (M5 + M2);
+            Drawable drawable = this.b;
+            drawable.setBounds(i2, i3, i4, i5);
+            int i6 = (int) (i * 255.0f);
+            drawable.setAlpha(i6);
+            drawable.draw(canvas);
+            Drawable drawable2 = this.c;
+            drawable2.setBounds(i2, i3, i4, i5);
+            drawable2.setAlpha(i6);
+            drawable2.draw(canvas);
         }
+        this.d.setTranslationX((M3 * e) + gl.M(22.0f));
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(56.0f), TLObject.FLAG_30));
     }
 }

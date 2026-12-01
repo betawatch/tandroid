@@ -1,63 +1,62 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.os.SystemClock;
-import com.google.android.gms.tasks.Task;
-import java.util.HashMap;
-import org.telegram.tgnet.ConnectionsManager;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class ms5 {
-    public volatile Bitmap a;
-    public final int b;
+public final class ms5 implements y3a {
+    public final long a;
+    public final long b;
     public final int c;
-    public final int d;
+    public final ls5 d;
 
-    public ms5(int i, Bitmap bitmap) {
-        r0f.h(bitmap);
-        this.a = bitmap;
-        this.b = bitmap.getWidth();
-        this.c = bitmap.getHeight();
-        boolean z = true;
-        if (i != 0 && i != 90 && i != 180 && i != 270) {
-            z = false;
-        }
-        r0f.a("Invalid rotation. Only 0, 90, 180, 270 are supported currently.", z);
-        this.d = i;
+    public ms5(long j, long j2, long j3) {
+        this.d = new ls5(j, new long[]{j2}, new long[]{0});
+        this.a = j2;
+        this.b = j3;
+        this.c = a0f.a(j3 - j2, j);
     }
 
-    public static ms5 a(int i, Bitmap bitmap) {
-        laf b;
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        ms5 ms5Var = new ms5(i, bitmap);
-        int height = bitmap.getHeight();
-        int width = bitmap.getWidth();
-        int allocationByteCount = bitmap.getAllocationByteCount();
-        synchronized (fbf.class) {
-            b = fbf.b(new q9f());
+    @Override // y3a
+    public final long a() {
+        return this.b;
+    }
+
+    @Override // y3a
+    public final long b() {
+        return this.a;
+    }
+
+    @Override // t3a
+    public final boolean c() {
+        return this.d.c();
+    }
+
+    @Override // t3a
+    public final boolean d() {
+        return false;
+    }
+
+    @Override // t3a
+    public final s3a e(long j) {
+        return this.d.e(j);
+    }
+
+    @Override // y3a
+    public final long f(long j) {
+        ls5 ls5Var = this.d;
+        dd ddVar = ls5Var.b;
+        if (ddVar.b == 0) {
+            return -9223372036854775807L;
         }
-        long elapsedRealtime2 = SystemClock.elapsedRealtime() - elapsedRealtime;
-        bve bveVar = bve.b;
-        Task task = b.e;
-        long elapsedRealtime3 = SystemClock.elapsedRealtime();
-        HashMap hashMap = b.i;
-        if (hashMap.get(bveVar) != null && elapsedRealtime3 - ((Long) hashMap.get(bveVar)).longValue() <= 30000) {
-            return ms5Var;
-        }
-        hashMap.put(bveVar, Long.valueOf(elapsedRealtime3));
-        hr2 hr2Var = new hr2();
-        hr2Var.c = use.b;
-        hr2Var.b = vte.b;
-        hr2Var.d = Integer.valueOf(allocationByteCount & ConnectionsManager.DEFAULT_DATACENTER_ID);
-        hr2Var.f = Integer.valueOf(height & ConnectionsManager.DEFAULT_DATACENTER_ID);
-        hr2Var.e = Integer.valueOf(width & ConnectionsManager.DEFAULT_DATACENTER_ID);
-        hr2Var.a = Long.valueOf(elapsedRealtime2 & Long.MAX_VALUE);
-        hr2Var.h = Integer.valueOf(i & ConnectionsManager.DEFAULT_DATACENTER_ID);
-        eue eueVar = new eue(hr2Var);
-        jwd jwdVar = new jwd((byte) 8);
-        jwdVar.d = eueVar;
-        irb.c(1, new xy1(b, new ylc(jwdVar), task.isSuccessful() ? (String) task.getResult() : a56.c.a(b.g)));
-        return ms5Var;
+        return ddVar.h0(jhc.c(ls5Var.a, j));
+    }
+
+    @Override // y3a
+    public final int g() {
+        return this.c;
+    }
+
+    @Override // t3a
+    public final long h() {
+        return this.d.c;
     }
 }

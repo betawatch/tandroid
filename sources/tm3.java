@@ -1,104 +1,77 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.concurrent.Callable;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.Future;
-import java.util.concurrent.TimeUnit;
-import org.telegram.ui.Dictation.DictationAsr;
+import android.content.Context;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class tm3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ an3 c;
+public class tm3 extends sb9 {
+    public final Context c;
+    public final int d;
+    public final boolean e;
+    public final boolean f;
+    public final ysb h;
 
-    public /* synthetic */ tm3(boolean z, an3 an3Var, byte b) {
-        this.a = b;
-        this.b = z;
-        this.c = an3Var;
+    public tm3(int i, ysb ysbVar, Context context, boolean z, boolean z2) {
+        this.e = z;
+        this.c = context;
+        this.d = i;
+        this.f = z2;
+        this.h = ysbVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        int i;
-        CountDownLatch e;
-        int i2 = 0;
-        boolean z = false;
-        boolean z2 = false;
-        switch (this.a) {
-            case 0:
-                boolean z3 = this.b;
-                an3 an3Var = this.c;
-                an3[] an3VarArr = DictationAsr.a;
-                if (z3 == (an3Var.f != 0)) {
-                    ArrayList arrayList = new ArrayList(an3Var.l);
-                    an3Var.l.clear();
-                    int size = arrayList.size();
-                    while (i2 < size) {
-                        Object obj = arrayList.get(i2);
-                        i2++;
-                        ((bn3) obj).a(z3);
-                    }
-                    break;
+    @Override // sb9
+    public final boolean D(yc9 yc9Var) {
+        return true;
+    }
+
+    @Override // bc9
+    public final int b() {
+        return ov6.d0(this.d).j1.size();
+    }
+
+    @Override // bc9
+    public void t(yc9 yc9Var, int i) {
+        TLRPC.Chat chat;
+        fj5 fj5Var = (fj5) yc9Var.a;
+        int i2 = this.d;
+        TLRPC.TL_topPeer tL_topPeer = (TLRPC.TL_topPeer) ov6.d0(i2).j1.get(i);
+        new TLRPC.TL_dialog();
+        TLRPC.Peer peer = tL_topPeer.peer;
+        long j = peer.user_id;
+        TLRPC.User user = null;
+        if (j != 0) {
+            user = fg7.s1(i2).X1(Long.valueOf(tL_topPeer.peer.user_id));
+            chat = null;
+        } else {
+            long j2 = peer.channel_id;
+            if (j2 != 0) {
+                j = -j2;
+                chat = fg7.s1(i2).M0(Long.valueOf(tL_topPeer.peer.channel_id));
+            } else {
+                long j3 = peer.chat_id;
+                if (j3 != 0) {
+                    j = -j3;
+                    chat = fg7.s1(i2).M0(Long.valueOf(tL_topPeer.peer.chat_id));
+                } else {
+                    j = 0;
+                    chat = null;
                 }
-                break;
-            default:
-                final boolean z4 = this.b;
-                an3 an3Var2 = this.c;
-                DictationAsr.s().mkdirs();
-                if (do3.d() && (e = do3.e()) != null) {
-                    try {
-                        e.await(20000L, TimeUnit.MILLISECONDS);
-                    } catch (InterruptedException unused) {
-                    }
-                }
-                final ArrayList a = do3.a();
-                Future submit = DictationAsr.f.submit(new Callable() { // from class: ym3
-                    @Override // java.util.concurrent.Callable
-                    public final Object call() {
-                        ArrayList arrayList2 = a;
-                        boolean z5 = z4;
-                        an3[] an3VarArr2 = DictationAsr.a;
-                        return Integer.valueOf(DictationAsr.v("silero_vad.onnx", do3.f(arrayList2, "silero-vad"), null, z5));
-                    }
-                });
-                int v = DictationAsr.v(an3Var2.b(), do3.f(a, an3Var2.c), an3Var2, z4);
-                try {
-                    i = ((Integer) submit.get()).intValue();
-                } catch (Exception unused2) {
-                    i = -1;
-                }
-                int[] iArr = {i, v};
-                int i3 = 0;
-                boolean z5 = false;
-                boolean z6 = true;
-                while (i3 < 2) {
-                    int i4 = iArr[i3];
-                    boolean z7 = z6;
-                    if (i4 < 0) {
-                        z7 = false;
-                    }
-                    if (i4 > 0) {
-                        z5 = true;
-                    }
-                    i3++;
-                    z6 = z7;
-                    z5 = z5;
-                }
-                an3Var2.j = false;
-                if (z6) {
-                    ef7.e1().edit().putLong("tinyasr_checked_" + an3Var2.a, System.currentTimeMillis()).apply();
-                }
-                if (DictationAsr.z(an3Var2) && (z5 || an3Var2.f == 0)) {
-                    an3Var2.i = true;
-                    DictationAsr.d.execute(new xm3(an3Var2, (byte) 1));
-                } else if (!DictationAsr.z(an3Var2)) {
-                    hl.d3(new tm3(z2 ? 1 : 0, an3Var2, z ? 1 : 0));
-                }
-                DictationAsr.o();
-                break;
+            }
         }
+        fj5Var.setTag(Long.valueOf(j));
+        fj5Var.a(j, true, user != null ? ogc.k(user, true) : chat != null ? chat.monoforum ? rq4.j(i2, chat, false) : chat.title : "");
+    }
+
+    @Override // bc9
+    public final yc9 x(ViewGroup viewGroup, int i) {
+        fj5 fj5Var = new fj5(this.h, this.c, this.e);
+        if (this.f && !fj5Var.y) {
+            fj5Var.y = true;
+            nr7.f(fj5Var.h).h(fj5Var, nr7.j3, new dl3(fj5Var, (byte) 17));
+        }
+        fj5Var.setLayoutParams(new kc9(gl.M(80.0f), gl.M(86.0f)));
+        return new db9(fj5Var);
     }
 }

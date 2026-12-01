@@ -1,44 +1,27 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.Set;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class kt2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ConnectionsManager b;
-    public final /* synthetic */ int c;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class kt2 extends ys2 {
+    public Object d;
 
-    public /* synthetic */ kt2(ConnectionsManager connectionsManager, int i, byte b) {
-        this.a = b;
-        this.b = connectionsManager;
-        this.c = i;
+    public final lt2 u(mt2 mt2Var) {
+        lt2 lt2Var = new lt2(s(), (Set) this.d, this.a);
+        q(mt2Var, lt2Var);
+        return lt2Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        ConnectionsManager connectionsManager = this.b;
-        switch (b) {
-            case 0:
-                connectionsManager.lambda$failNotRunningRequest$1(i);
-                break;
-            case 1:
-                connectionsManager.lambda$cancelRequestsForGuid$11(i);
-                break;
-            case 2:
-                connectionsManager.cancelRequest(i, true);
-                break;
-            case 3:
-                connectionsManager.cancelRequest(i, true);
-                break;
-            case 4:
-                connectionsManager.cancelRequest(i, true);
-                break;
-            default:
-                connectionsManager.cancelRequest(i, true);
-                break;
-        }
+    public final nt2 v(mt2 mt2Var) {
+        nt2 nt2Var = new nt2(this.a, s(), (String) this.d);
+        q(mt2Var, nt2Var);
+        return nt2Var;
+    }
+
+    public final ot2 w(mt2 mt2Var) {
+        ot2 ot2Var = new ot2(s(), (Set) this.d, this.a);
+        q(mt2Var, ot2Var);
+        return ot2Var;
     }
 }

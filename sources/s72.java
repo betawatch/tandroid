@@ -1,44 +1,43 @@
 // default package
 
-import android.text.Editable;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class s72 implements w42, z12 {
-    public final /* synthetic */ c82 a;
-    public final /* synthetic */ s12 b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class s72 extends c86 {
+    public final /* synthetic */ l32 r;
 
-    public /* synthetic */ s72(c82 c82Var, s12 s12Var) {
-        this.a = c82Var;
-        this.b = s12Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public s72(l32 l32Var, Context context) {
+        super(context);
+        this.r = l32Var;
     }
 
-    @Override // w42
-    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
-        s12 s12Var = this.b;
-        if (messageMedia == null || messageMedia.geo == null) {
-            s12Var.a(true);
-            return;
+    @Override // c86
+    public final int k(int i, View view) {
+        int i2;
+        b82 b82Var = (b82) this.r.V;
+        if (b82Var.h1) {
+            i = -1;
         }
-        TL_iv.pageBlockMap pageblockmap = new TL_iv.pageBlockMap();
-        pageblockmap.geo = messageMedia.geo;
-        pageblockmap.zoom = 15;
-        pageblockmap.w = 600;
-        pageblockmap.h = 400;
-        c82 c82Var = this.a;
-        c82Var.r.Q1(pageblockmap);
-        c82Var.Z(true);
-        s12Var.a(true);
+        int k = super.k(i, view);
+        if (b82Var.h1) {
+            k += gl.M(160.0f);
+        }
+        if (!b82Var.h1) {
+            k = mm9.f(7.0f, b82Var.d1 - b82Var.d.T.c, k);
+        }
+        if (b82Var.h1 && k == 0 && (i2 = b82Var.i1) >= 0) {
+            b82Var.y0(i2);
+            b82Var.i1 = -1;
+        }
+        b82Var.h1 = false;
+        return k;
     }
 
-    @Override // z12
-    public final void f(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
-        if (!arrayList.isEmpty()) {
-            this.a.r.Z1((a77) arrayList.get(0));
-        }
-        this.b.a(true);
+    @Override // c86
+    public final int m(int i) {
+        return super.m(i) << 1;
     }
 }

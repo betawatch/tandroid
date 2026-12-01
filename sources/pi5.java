@@ -1,90 +1,119 @@
 // default package
 
-import android.content.SharedPreferences;
-import org.telegram.messenger.Utilities;
+import java.io.Serializable;
+import java.util.ArrayList;
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class pi5 {
-    public static final pi5 d;
-    public static final pi5 e;
-    public static final pi5 f;
-    public static final pi5 h;
-    public static final pi5 n;
-    public static final pi5 r;
-    public static final pi5 s;
-    public static final pi5 w;
-    public static final pi5 x;
-    public static final /* synthetic */ pi5[] y;
-    public final String a;
-    public final byte b;
-    public final float c;
-
-    static {
-        pi5 pi5Var = new pi5("RoundHint2", 0, "needShowRoundHint2", 3, 0.2f);
-        d = pi5Var;
-        pi5 pi5Var2 = new pi5("RoundHintChannel2", 1, "needShowRoundHintChannel2", 3, 0.2f);
-        e = pi5Var2;
-        pi5 pi5Var3 = new pi5("ChannelSuggestHint", 2, "channelsuggesthint", 3, 0.2f);
-        f = pi5Var3;
-        pi5 pi5Var4 = new pi5("ChannelGiftHint", 3, "channelgifthint", 3, 0.2f);
-        h = pi5Var4;
-        pi5 pi5Var5 = new pi5("GroupEmojiPackHintShown", 4, "groupEmojiPackShownHint", 1, 1.0f);
-        n = pi5Var5;
-        pi5 pi5Var6 = new pi5("AccountSwitchHint", 5, "accountswitchhint", 3, 1.0f);
-        r = pi5Var6;
-        pi5 pi5Var7 = new pi5("GiftMessageHint", 6, "giftMessaheHint", 3, 1.0f);
-        s = pi5Var7;
-        pi5 pi5Var8 = new pi5("PlaybackSpeedHint", 7, "playbackspeedhint", 3, 0.2f);
-        w = pi5Var8;
-        pi5 pi5Var9 = new pi5();
-        x = pi5Var9;
-        y = new pi5[]{pi5Var, pi5Var2, pi5Var3, pi5Var4, pi5Var5, pi5Var6, pi5Var7, pi5Var8, pi5Var9};
-    }
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class pi5 extends y1 {
+    public final /* synthetic */ byte a;
+    public final sk0 b;
+    public final Serializable c;
 
     public pi5() {
-        this.a = "hints_controller_" + this;
-        this.b = (byte) 3;
-        this.c = 1.0f;
+        this.a = (byte) 1;
+        this.b = new ks5();
+        this.c = new ArrayList();
     }
 
-    public static pi5 valueOf(String str) {
-        return (pi5) Enum.valueOf(pi5.class, str);
-    }
-
-    public static pi5[] values() {
-        return (pi5[]) y.clone();
-    }
-
-    public final void a() {
-        ef7.e1().edit().putInt(this.a, this.b).apply();
-    }
-
-    public final void b() {
-        SharedPreferences e1 = ef7.e1();
-        String str = this.a;
-        ef7.e1().edit().putInt(str, e1.getInt(str, 0) + 1).apply();
-    }
-
-    public final boolean c() {
-        if (ef7.e1().getInt(this.a, 0) < this.b) {
-            float f2 = this.c;
-            if (f2 >= 1.0f) {
-                return true;
-            }
-            if (f2 > 0.0f && Utilities.c.nextFloat() < f2) {
-                return true;
-            }
+    @Override // y1
+    public final void a(CharSequence charSequence) {
+        switch (this.a) {
+            case 1:
+                ((ArrayList) this.c).add(charSequence);
+                break;
         }
-        return false;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public pi5(String str, int i, String str2, int i2, float f2) {
-        this.a = str2;
-        this.b = i2;
-        this.c = f2;
+    /* JADX WARN: Removed duplicated region for block: B:21:0x003f A[LOOP:2: B:19:0x003b->B:21:0x003f, LOOP_END] */
+    @Override // y1
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void d() {
+        int i;
+        int i2;
+        switch (this.a) {
+            case 1:
+                ArrayList arrayList = (ArrayList) this.c;
+                int size = arrayList.size();
+                do {
+                    size--;
+                    if (size >= 0) {
+                        CharSequence charSequence = (CharSequence) arrayList.get(size);
+                        int length = charSequence.length();
+                        i2 = 0;
+                        while (true) {
+                            if (i2 < length) {
+                                char charAt = charSequence.charAt(i2);
+                                if (charAt != ' ') {
+                                    switch (charAt) {
+                                    }
+                                }
+                                i2++;
+                            } else {
+                                i2 = -1;
+                            }
+                        }
+                    }
+                    StringBuilder sb = new StringBuilder();
+                    for (i = 0; i < size + 1; i++) {
+                        sb.append((CharSequence) arrayList.get(i));
+                        sb.append('\n');
+                    }
+                    ((ks5) this.b).g = sb.toString();
+                    break;
+                } while (i2 == -1);
+                StringBuilder sb2 = new StringBuilder();
+                while (i < size + 1) {
+                }
+                ((ks5) this.b).g = sb2.toString();
+                break;
+        }
+    }
+
+    @Override // y1
+    public final sk0 e() {
+        byte b = this.a;
+        sk0 sk0Var = this.b;
+        switch (b) {
+            case 0:
+                return (oi5) sk0Var;
+            default:
+                return (ks5) sk0Var;
+        }
+    }
+
+    @Override // y1
+    public final void g(ts5 ts5Var) {
+        switch (this.a) {
+            case 0:
+                ts5Var.a((String) this.c, (oi5) this.b);
+                break;
+        }
+    }
+
+    @Override // y1
+    public final tl2 h(uq3 uq3Var) {
+        switch (this.a) {
+            case 0:
+                return null;
+            default:
+                if (uq3Var.g >= 4) {
+                    return new tl2(-1, uq3Var.c + 4, false);
+                }
+                if (uq3Var.h) {
+                    return tl2.a(uq3Var.e);
+                }
+                return null;
+        }
+    }
+
+    public pi5(int i, String str) {
+        this.a = (byte) 0;
+        oi5 oi5Var = new oi5();
+        this.b = oi5Var;
+        oi5Var.g = i;
+        this.c = str;
     }
 }

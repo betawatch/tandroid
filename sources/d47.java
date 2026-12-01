@@ -1,67 +1,79 @@
 // default package
 
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
+import android.graphics.drawable.BitmapDrawable;
+import android.view.KeyEvent;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class d47 extends gg8 {
-    public final /* synthetic */ h47 a;
+public final /* synthetic */ class d47 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ float d;
+    public final /* synthetic */ float e;
+    public final /* synthetic */ int f;
+    public final /* synthetic */ KeyEvent.Callback g;
 
-    public d47(h47 h47Var) {
-        this.a = h47Var;
+    public /* synthetic */ d47(KeyEvent.Callback callback, float f, float f2, float f3, float f4, int i, byte b) {
+        this.a = b;
+        this.g = callback;
+        this.b = f;
+        this.c = f2;
+        this.d = f3;
+        this.e = f4;
+        this.f = i;
     }
 
-    @Override // gg8, mg8
-    public final void L(int i, nic nicVar, boolean z, int i2, int i3, boolean z2) {
-        if (i >= 0) {
-            h47 h47Var = this.a;
-            if (i < h47Var.R.size()) {
-                h47Var.y.v((TLRPC.BotInlineResult) h47Var.R.get(i), z, i2);
-            }
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:13:0x0065 A[LOOP:0: B:6:0x001d->B:13:0x0065, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x003c A[SYNTHETIC] */
-    @Override // gg8, mg8
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final ng8 M(a77 a77Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        ImageReceiver imageReceiver;
-        if (i >= 0) {
-            h47 h47Var = this.a;
-            if (i < h47Var.R.size()) {
-                int childCount = h47Var.getListView().getChildCount();
-                Object obj = h47Var.R.get(i);
-                for (int i2 = 0; i2 < childCount; i2++) {
-                    View childAt = h47Var.getListView().getChildAt(i2);
-                    if (childAt instanceof gx2) {
-                        gx2 gx2Var = (gx2) childAt;
-                        if (gx2Var.getResult() == obj) {
-                            imageReceiver = gx2Var.getPhotoImage();
-                            if (imageReceiver == null) {
-                                int[] iArr = new int[2];
-                                childAt.getLocationInWindow(iArr);
-                                ng8 ng8Var = new ng8();
-                                ng8Var.b = iArr[0];
-                                ng8Var.c = iArr[1];
-                                ng8Var.d = h47Var.getListView();
-                                ng8Var.a = imageReceiver;
-                                ng8Var.e = imageReceiver.p();
-                                ng8Var.h = imageReceiver.z();
-                                return ng8Var;
-                            }
-                        }
-                    }
-                    imageReceiver = null;
-                    if (imageReceiver == null) {
-                    }
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        int i = this.f;
+        float f = this.e;
+        float f2 = this.d;
+        float f3 = this.c;
+        float f4 = this.b;
+        KeyEvent.Callback callback = this.g;
+        switch (b) {
+            case 0:
+                i47 i47Var = (i47) callback;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                i47Var.y = floatValue;
+                float A = of4.A(1.0f, f4, floatValue, f4);
+                h47 h47Var = i47Var.E;
+                h47Var.setScaleX(A);
+                h47Var.setScaleY(A);
+                h47Var.setTranslationX((1.0f - i47Var.y) * f3);
+                h47Var.setTranslationY((1.0f - i47Var.y) * f2);
+                int i2 = (int) ((1.0f - i47Var.y) * f);
+                i47Var.h.N(i2, i2);
+                float a = aze.a((i47Var.y * 2.0f) - 1.0f, 0.0f, 1.0f);
+                i47Var.c.setAlpha((int) (a * 255.0f));
+                i47Var.d.setAlpha(a);
+                i47Var.e.setAlpha(a);
+                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = i47Var.f;
+                actionBarPopupWindow$ActionBarPopupWindowLayout.setTranslationY((1.0f - i47Var.y) * i);
+                actionBarPopupWindow$ActionBarPopupWindowLayout.setAlpha(a);
+                BitmapDrawable bitmapDrawable = i47Var.x;
+                if (bitmapDrawable != null) {
+                    bitmapDrawable.setAlpha((int) (i47Var.y * 255.0f));
                 }
-            }
+                i47Var.n.setAlpha(a);
+                break;
+            default:
+                mzc mzcVar = (mzc) callback;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                q53 q53Var = q53.h;
+                float interpolation = q53Var.getInterpolation(floatValue2);
+                float interpolation2 = q53Var.getInterpolation(Math.min(1.0f, (floatValue2 * 320.0f) / 120.0f));
+                mzcVar.d.setAlpha(((f3 - f4) * interpolation2) + f4);
+                mzcVar.f.setAlpha(((f - f2) * interpolation2) + f2);
+                FrameLayout frameLayout = mzcVar.e;
+                frameLayout.getLayoutParams().width = Math.round(((mzcVar.E - i) * interpolation) + i);
+                frameLayout.requestLayout();
+                break;
         }
-        return null;
     }
 }

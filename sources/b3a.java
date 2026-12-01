@@ -1,34 +1,48 @@
 // default package
 
-import java.util.ArrayList;
+import android.view.View;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class b3a extends a3a {
-    public final ArrayList j;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class b3a implements uv7, ed {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e3a b;
 
-    public b3a(b69 b69Var, long j, long j2, long j3, long j4, ArrayList arrayList, long j5, ArrayList arrayList2, long j6, long j7) {
-        super(b69Var, j, j2, j3, j4, arrayList, j5, j6, j7);
-        this.j = arrayList2;
+    public /* synthetic */ b3a(e3a e3aVar, byte b) {
+        this.a = b;
+        this.b = e3aVar;
     }
 
-    @Override // f3a
-    public final f3a a() {
-        return new b3a(this.a, this.b, 0L, this.d, this.e, this.f, this.i, this.j, this.g, this.h);
+    @Override // uv7
+    public final e8d q0(View view, e8d e8dVar) {
+        lt5 I0 = gl.I0(e8dVar, false);
+        e3a e3aVar = this.b;
+        e3aVar.e = I0;
+        e3aVar.c.setPadding(I0.a, I0.b, I0.c, I0.d);
+        e3aVar.b.requestLayout();
+        return e8d.b;
     }
 
-    @Override // a3a
-    public final long e(long j) {
-        return this.j.size();
-    }
-
-    @Override // a3a
-    public final b69 i(jf9 jf9Var, long j) {
-        return (b69) this.j.get((int) (j - this.d));
-    }
-
-    @Override // a3a
-    public final boolean j() {
-        return true;
+    @Override // ed
+    public final void r(hd hdVar, int i) {
+        byte b = this.a;
+        e3a e3aVar = this.b;
+        switch (b) {
+            case 1:
+                hd hdVar2 = e3aVar.d0;
+                if (hdVar2 != null) {
+                    hdVar2.dismiss();
+                    break;
+                }
+                break;
+            default:
+                hd hdVar3 = e3aVar.d0;
+                if (hdVar3 != null) {
+                    hdVar3.dismiss();
+                    e3aVar.d0 = null;
+                }
+                e3aVar.dismiss();
+                break;
+        }
     }
 }

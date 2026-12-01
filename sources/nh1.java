@@ -1,58 +1,61 @@
 // default package
 
-import android.app.Activity;
-import android.view.ViewGroup;
-import java.util.ArrayList;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class nh1 extends qa9 {
-    public final /* synthetic */ Activity c;
-    public final /* synthetic */ trb d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ ph1 f;
+public final /* synthetic */ class nh1 implements nhc {
+    public final /* synthetic */ ki1 a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ View c;
 
-    public nh1(ph1 ph1Var, Activity activity, trb trbVar, int i) {
-        this.f = ph1Var;
-        this.c = activity;
-        this.d = trbVar;
-        this.e = i;
+    public /* synthetic */ nh1(ki1 ki1Var, int i, View view) {
+        this.a = ki1Var;
+        this.b = i;
+        this.c = view;
     }
 
-    @Override // qa9
-    public final boolean D(ub9 ub9Var) {
-        return true;
-    }
-
-    @Override // xa9
-    public final int b() {
-        ve7 ve7Var = ef7.s1(this.e).F3;
-        if (ve7Var == null) {
-            return 0;
-        }
-        return ve7Var.c.size();
-    }
-
-    @Override // xa9
-    public final void t(ub9 ub9Var, int i) {
-        oh1 oh1Var = (oh1) ub9Var.a;
-        vsb.h(xrb.d6, this.d, oh1Var);
-        boolean z = i == this.f.e;
-        oh1Var.s = z;
-        oh1Var.w.f(z, true);
-        oh1Var.invalidate();
-        ve7 ve7Var = ef7.s1(this.e).F3;
-        if (ve7Var != null) {
-            ArrayList arrayList = ve7Var.c;
-            if (i < 0 || i >= arrayList.size()) {
-                return;
+    @Override // nhc
+    public final void a(Object obj, Object obj2, Object obj3) {
+        Long l = (Long) obj;
+        Integer num = (Integer) obj2;
+        TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) obj3;
+        ki1 ki1Var = this.a;
+        int i = ki1Var.V;
+        int i2 = this.b;
+        if (i2 == i) {
+            ki1Var.n = l.longValue();
+            ki1Var.g1(true);
+        } else if (i2 == ki1Var.d0) {
+            ki1Var.x = l.longValue();
+            ki1Var.h1();
+        } else if (i2 == ki1Var.g0) {
+            if (l.longValue() == 0) {
+                ki1Var.E = null;
+            } else if (tL_starGiftUnique != null) {
+                TLRPC.TL_emojiStatusCollectible p0 = fg7.p0(tL_starGiftUnique);
+                if (num != null) {
+                    p0.flags |= 1;
+                    p0.until = num.intValue();
+                }
+                ki1Var.E = p0;
+                ki1Var.s = -1;
+                ki1Var.x = 0L;
+            } else {
+                TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
+                tL_emojiStatus.document_id = l.longValue();
+                if (num != null) {
+                    tL_emojiStatus.flags |= 1;
+                    tL_emojiStatus.until = num.intValue();
+                }
+                ki1Var.E = tL_emojiStatus;
             }
-            oh1Var.a((ue7) arrayList.get(i));
+            ki1Var.h1();
         }
-    }
-
-    @Override // xa9
-    public final ub9 x(ViewGroup viewGroup, int i) {
-        return new ba9(new oh1(this.f, this.c));
+        ki1Var.d1(true);
+        ((yh1) this.c).c(l.longValue(), tL_starGiftUnique != null, true);
+        ki1Var.f1(true);
     }
 }

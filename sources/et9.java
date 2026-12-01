@@ -1,177 +1,122 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import android.opengl.EGL14;
-import android.opengl.EGLConfig;
-import android.opengl.EGLContext;
-import android.opengl.EGLDisplay;
-import android.opengl.EGLSurface;
-import android.opengl.GLES20;
-import android.os.Handler;
-import android.os.HandlerThread;
-import android.view.Surface;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.nio.FloatBuffer;
-import org.webrtc.EglBase;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class et9 {
-    public static final float[] n = {-1.0f, -1.0f, 0.0f, 0.0f, 1.0f, -1.0f, 1.0f, 0.0f, -1.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f};
-    public final short a;
-    public final FloatBuffer d;
-    public final HandlerThread e;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class et9 extends Drawable {
+    public long a;
+    public boolean b;
+    public Paint c;
+    public float d;
+    public float e;
+    public float f;
+    public int g;
+    public int h;
     public int i;
-    public int j;
-    public SurfaceTexture k;
-    public Surface l;
-    public boolean m;
-    public final Object b = new Object();
-    public final float[] c = new float[16];
-    public EGLDisplay f = EGL14.EGL_NO_DISPLAY;
-    public EGLContext g = EGL14.EGL_NO_CONTEXT;
-    public EGLSurface h = EGL14.EGL_NO_SURFACE;
+    public yc2 j;
+    public float k;
+    public int l;
+    public int m;
+    public ysb n;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public et9(Surface surface, int i) {
-        this.a = i;
-        FloatBuffer asFloatBuffer = ByteBuffer.allocateDirect(64).order(ByteOrder.nativeOrder()).asFloatBuffer();
-        this.d = asFloatBuffer;
-        asFloatBuffer.put(n).position(0);
-        HandlerThread handlerThread = new HandlerThread("RoundVideoTranscoderFrames");
-        this.e = handlerThread;
-        handlerThread.start();
-        try {
-            c(surface);
-            this.i = b();
-            int[] iArr = new int[1];
-            GLES20.glGenTextures(1, iArr, 0);
-            int i2 = iArr[0];
-            this.j = i2;
-            GLES20.glBindTexture(36197, i2);
-            GLES20.glTexParameteri(36197, 10241, 9729);
-            GLES20.glTexParameteri(36197, 10240, 9729);
-            GLES20.glTexParameteri(36197, 10242, 33071);
-            GLES20.glTexParameteri(36197, 10243, 33071);
-            SurfaceTexture surfaceTexture = new SurfaceTexture(this.j);
-            this.k = surfaceTexture;
-            surfaceTexture.setOnFrameAvailableListener(new ra1(this, (byte) 2), new Handler(handlerThread.getLooper()));
-            this.l = new Surface(this.k);
-        } catch (RuntimeException e) {
-            d();
-            throw e;
-        }
-    }
-
-    public static int a(int i, String str) {
-        int glCreateShader = GLES20.glCreateShader(i);
-        GLES20.glShaderSource(glCreateShader, str);
-        GLES20.glCompileShader(glCreateShader);
-        int[] iArr = new int[1];
-        GLES20.glGetShaderiv(glCreateShader, 35713, iArr, 0);
-        if (iArr[0] != 0) {
-            return glCreateShader;
-        }
-        String glGetShaderInfoLog = GLES20.glGetShaderInfoLog(glCreateShader);
-        GLES20.glDeleteShader(glCreateShader);
-        llb.g(b00.i("Unable to compile shader: ", glGetShaderInfoLog));
-        return 0;
-    }
-
-    public static int b() {
-        int a = a(35633, "uniform mat4 uTextureMatrix;\nattribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = (uTextureMatrix * aTextureCoord).xy;\n}\n");
-        int a2 = a(35632, "#extension GL_OES_EGL_image_external : require\nprecision mediump float;\nvarying vec2 vTextureCoord;\nuniform samplerExternalOES sTexture;\nvoid main() {\n    gl_FragColor = texture2D(sTexture, vTextureCoord);\n}\n");
-        int glCreateProgram = GLES20.glCreateProgram();
-        GLES20.glAttachShader(glCreateProgram, a);
-        GLES20.glAttachShader(glCreateProgram, a2);
-        GLES20.glLinkProgram(glCreateProgram);
-        GLES20.glDeleteShader(a);
-        GLES20.glDeleteShader(a2);
-        int[] iArr = new int[1];
-        GLES20.glGetProgramiv(glCreateProgram, 35714, iArr, 0);
-        if (iArr[0] != 0) {
-            return glCreateProgram;
-        }
-        String glGetProgramInfoLog = GLES20.glGetProgramInfoLog(glCreateProgram);
-        GLES20.glDeleteProgram(glCreateProgram);
-        llb.g(b00.i("Unable to link program: ", glGetProgramInfoLog));
-        return 0;
-    }
-
-    public final void c(Surface surface) {
-        EGLDisplay eglGetDisplay = EGL14.eglGetDisplay(0);
-        this.f = eglGetDisplay;
-        int[] iArr = new int[2];
-        if (eglGetDisplay == EGL14.EGL_NO_DISPLAY || !EGL14.eglInitialize(eglGetDisplay, iArr, 0, iArr, 1)) {
-            llb.g("Unable to initialize EGL");
+    public final void a() {
+        if (this.b) {
             return;
         }
-        EGLConfig[] eGLConfigArr = new EGLConfig[1];
-        int[] iArr2 = new int[1];
-        if (!EGL14.eglChooseConfig(this.f, new int[]{12324, 8, 12323, 8, 12322, 8, 12321, 8, 12352, 4, EglBase.EGL_RECORDABLE_ANDROID, 1, 12344}, 0, eGLConfigArr, 0, 1, iArr2, 0) || iArr2[0] == 0) {
-            llb.g("Unable to choose EGL config");
-            return;
-        }
-        EGLContext eglCreateContext = EGL14.eglCreateContext(this.f, eGLConfigArr[0], EGL14.EGL_NO_CONTEXT, new int[]{12440, 2, 12344}, 0);
-        this.g = eglCreateContext;
-        if (eglCreateContext == EGL14.EGL_NO_CONTEXT) {
-            llb.g("Unable to create EGL context");
-            return;
-        }
-        EGLSurface eglCreateWindowSurface = EGL14.eglCreateWindowSurface(this.f, eGLConfigArr[0], surface, new int[]{12344}, 0);
-        this.h = eglCreateWindowSurface;
-        if (eglCreateWindowSurface == EGL14.EGL_NO_SURFACE) {
-            llb.g("Unable to create EGL surface");
-        } else {
-            if (EGL14.eglMakeCurrent(this.f, eglCreateWindowSurface, eglCreateWindowSurface, this.g)) {
-                return;
-            }
-            llb.g("Unable to make EGL context current");
+        this.a = System.currentTimeMillis();
+        this.b = true;
+        this.j.invalidate();
+    }
+
+    public final void b() {
+        if (this.b) {
+            this.b = false;
         }
     }
 
-    public final void d() {
-        EGLDisplay eGLDisplay = this.f;
-        if (eGLDisplay != EGL14.EGL_NO_DISPLAY) {
-            EGLSurface eGLSurface = this.h;
-            EGL14.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, this.g);
-            int i = this.i;
-            if (i != 0) {
-                GLES20.glDeleteProgram(i);
-            }
-            int i2 = this.j;
-            if (i2 != 0) {
-                GLES20.glDeleteTextures(1, new int[]{i2}, 0);
-            }
-            EGLDisplay eGLDisplay2 = this.f;
-            EGLSurface eGLSurface2 = EGL14.EGL_NO_SURFACE;
-            EGL14.eglMakeCurrent(eGLDisplay2, eGLSurface2, eGLSurface2, EGL14.EGL_NO_CONTEXT);
-            EGLSurface eGLSurface3 = this.h;
-            if (eGLSurface3 != EGL14.EGL_NO_SURFACE) {
-                EGL14.eglDestroySurface(this.f, eGLSurface3);
-            }
-            EGLContext eGLContext = this.g;
-            if (eGLContext != EGL14.EGL_NO_CONTEXT) {
-                EGL14.eglDestroyContext(this.f, eGLContext);
-            }
-            EGL14.eglReleaseThread();
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Paint paint = this.c;
+        paint.setColor(yn2.f(this.k, ctb.v0(ctb.Zc, this.n), this.l));
+        int i = this.m;
+        if (i != 255) {
+            paint.setAlpha((int) ((paint.getAlpha() / 255.0f) * i));
         }
-        this.f = EGL14.EGL_NO_DISPLAY;
-        this.g = EGL14.EGL_NO_CONTEXT;
-        this.h = EGL14.EGL_NO_SURFACE;
-        this.i = 0;
-        this.j = 0;
-        Surface surface = this.l;
-        if (surface != null) {
-            surface.release();
-            this.l = null;
+        int i2 = getBounds().left;
+        int i3 = getBounds().top;
+        int i4 = 0;
+        while (i4 < 3) {
+            Canvas canvas2 = canvas;
+            canvas2.drawRect(gl.M(2.0f) + i2, gl.M((this.d * 7.0f) + 2.0f) + i3, gl.M(4.0f) + i2, gl.M(10.0f) + i3, paint);
+            canvas2.drawRect(gl.M(5.0f) + i2, gl.M((this.e * 7.0f) + 2.0f) + i3, gl.M(7.0f) + i2, gl.M(10.0f) + i3, paint);
+            canvas2.drawRect(gl.M(8.0f) + i2, gl.M((this.f * 7.0f) + 2.0f) + i3, gl.M(10.0f) + i2, gl.M(10.0f) + i3, paint);
+            i4++;
+            canvas = canvas2;
         }
-        SurfaceTexture surfaceTexture = this.k;
-        if (surfaceTexture != null) {
-            surfaceTexture.release();
-            this.k = null;
+        if (this.b) {
+            long currentTimeMillis = System.currentTimeMillis();
+            long j = currentTimeMillis - this.a;
+            this.a = currentTimeMillis;
+            if (j > 50) {
+                j = 50;
+            }
+            float f = j;
+            float f2 = ((f / 300.0f) * this.g) + this.d;
+            this.d = f2;
+            if (f2 > 1.0f) {
+                this.g = -1;
+                this.d = 1.0f;
+            } else if (f2 < 0.0f) {
+                this.g = 1;
+                this.d = 0.0f;
+            }
+            float f3 = ((f / 310.0f) * this.h) + this.e;
+            this.e = f3;
+            if (f3 > 1.0f) {
+                this.h = -1;
+                this.e = 1.0f;
+            } else if (f3 < 0.0f) {
+                this.h = 1;
+                this.e = 0.0f;
+            }
+            float f4 = ((f / 320.0f) * this.i) + this.f;
+            this.f = f4;
+            if (f4 > 1.0f) {
+                this.i = -1;
+                this.f = 1.0f;
+            } else if (f4 < 0.0f) {
+                this.i = 1;
+                this.f = 0.0f;
+            }
+            this.j.invalidate();
         }
-        this.e.quitSafely();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return gl.M(12.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return gl.M(12.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.m = i;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

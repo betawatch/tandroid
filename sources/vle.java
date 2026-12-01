@@ -1,23 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class vle implements cu7 {
+public final class vle implements gv7 {
     public static final vle a = new vle();
-    public static final ub4 b = new ub4("inferenceCommonLogEvent", b00.n(irb.r(qtd.class, new isd(1))));
-    public static final ub4 c = new ub4("options", b00.n(irb.r(qtd.class, new isd(2))));
-    public static final ub4 d = new ub4("imageInfo", b00.n(irb.r(qtd.class, new isd(3))));
-    public static final ub4 e = new ub4("labelCount", b00.n(irb.r(qtd.class, new isd(4))));
-    public static final ub4 f = new ub4("highestConfidence", b00.n(irb.r(qtd.class, new isd(5))));
 
-    @Override // x34
-    public final void a(Object obj, Object obj2) {
-        w5f w5fVar = (w5f) obj;
-        du7 du7Var = (du7) obj2;
-        du7Var.a(b, w5fVar.a);
-        du7Var.a(c, w5fVar.b);
-        du7Var.a(d, w5fVar.c);
-        du7Var.a(e, null);
-        du7Var.a(f, null);
+    static {
+        nsb.z(nsb.r(uud.class, nsb.v(nsb.r(uud.class, nsb.v(nsb.r(uud.class, nsb.v(nsb.r(uud.class, nsb.v(nsb.r(uud.class, nsb.v(nsb.r(uud.class, new mtd(1)), 2)), 3)), 4)), 5)), 6)));
+    }
+
+    @Override // u44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

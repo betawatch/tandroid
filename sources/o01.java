@@ -1,36 +1,43 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
+import java.util.Iterator;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
+import org.webrtc.VideoSource;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class o01 extends TLObject {
-    public long a;
-    public long b;
-    public String c;
-    public l2d d;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class o01 implements VideoSink {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.a = inputSerializedData.readInt64(z);
-        this.b = inputSerializedData.readInt64(z);
-        this.c = inputSerializedData.readString(z);
-        l2d l2dVar = new l2d();
-        this.d = l2dVar;
-        l2dVar.readParams(inputSerializedData, z);
+    public /* synthetic */ o01(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt64(this.a);
-        outputSerializedData.writeInt64(this.b);
-        String str = this.c;
-        if (str == null) {
-            str = "";
+    @Override // org.webrtc.VideoSink
+    public final void onFrame(VideoFrame videoFrame) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                p01 p01Var = (p01) obj;
+                VideoSink incomingVideoSink = p01Var.v.a.getIncomingVideoSink(p01Var.a);
+                if (incomingVideoSink != null) {
+                    incomingVideoSink.onFrame(videoFrame);
+                    break;
+                }
+                break;
+            case 1:
+                Iterator it = ((mw9) obj).a.iterator();
+                while (it.hasNext()) {
+                    ((VideoSink) it.next()).onFrame(videoFrame);
+                }
+                break;
+            default:
+                ((VideoSource) obj).lambda$setVideoProcessor$3(videoFrame);
+                break;
         }
-        outputSerializedData.writeString(str);
-        this.d.serializeToStream(outputSerializedData);
     }
 }

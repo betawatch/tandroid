@@ -1,36 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import java.util.Map;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class tc3 implements jjb {
+public final /* synthetic */ class tc3 implements fo8 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
 
-    public /* synthetic */ tc3(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override // jjb
-    public final Object get() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
+    @Override // fo8
+    public final boolean apply(Object obj) {
+        switch (this.a) {
             case 0:
-                try {
-                    return (z17) ((Class) obj).getConstructor(null).newInstance(null);
-                } catch (Exception e) {
-                    qja.k(e);
-                    return null;
+                if (((Map.Entry) obj).getKey() != null) {
+                    break;
                 }
+                break;
             case 1:
-                return (qc3) obj;
-            case 2:
-                return (xd3) obj;
-            case 3:
-                return (ad3) obj;
+                if (((String) obj) != null) {
+                    break;
+                }
+                break;
             default:
-                return (gv9) obj;
+                ru5 ru5Var = (ru5) obj;
+                if (ru5Var.b.equals("com.apple.iTunes") && ru5Var.c.equals("iTunSMPB")) {
+                    break;
+                }
+                break;
         }
+        return true;
     }
 }

@@ -1,48 +1,112 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.RectF;
-import org.telegram.ui.ProfileActivity;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.json.JSONArray;
+import org.json.JSONObject;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class ot8 extends lc3 {
-    public int F = -1;
-    public final /* synthetic */ ProfileActivity G;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class ot8 {
+    public final String a;
+    public final JSONObject b;
+    public final String c;
+    public final String d;
+    public final String e;
+    public final String f;
+    public final String g;
+    public final ArrayList h;
+    public final ArrayList i;
 
-    public ot8(ProfileActivity profileActivity) {
-        this.G = profileActivity;
-    }
-
-    @Override // lc3
-    public final long K(long j, long j2, long j3) {
-        return 0L;
-    }
-
-    @Override // lc3
-    public final void N() {
-        hl.d3(new hk8(this, (byte) 7));
-    }
-
-    @Override // lc3
-    public final void P(ub9 ub9Var) {
-        RectF rectF = ProfileActivity.Z6;
-        this.G.I3();
-    }
-
-    @Override // lc3, cb9
-    public final void m() {
-        boolean isEmpty = this.p.isEmpty();
-        boolean isEmpty2 = this.r.isEmpty();
-        boolean isEmpty3 = this.s.isEmpty();
-        boolean isEmpty4 = this.q.isEmpty();
-        if (!isEmpty || !isEmpty2 || !isEmpty4 || !isEmpty3) {
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            ofFloat.addUpdateListener(new p18(this, (byte) 15));
-            ofFloat.setDuration(this.e);
-            ofFloat.start();
-            this.F = this.G.getNotificationCenter().p(null, this.F, true);
+    public ot8(String str) {
+        this.a = str;
+        JSONObject jSONObject = new JSONObject(str);
+        this.b = jSONObject;
+        String optString = jSONObject.optString("productId");
+        this.c = optString;
+        String optString2 = jSONObject.optString(TeXSymbolParser.TYPE_ATTR);
+        this.d = optString2;
+        if (TextUtils.isEmpty(optString)) {
+            ue6.j("Product id cannot be empty.");
+            throw null;
         }
-        super.m();
+        if (TextUtils.isEmpty(optString2)) {
+            ue6.j("Product type cannot be empty.");
+            throw null;
+        }
+        this.e = jSONObject.optString("title");
+        jSONObject.optString("name");
+        jSONObject.optString("description");
+        jSONObject.optString("packageDisplayName");
+        jSONObject.optString("iconUrl");
+        this.f = jSONObject.optString("skuDetailsToken");
+        this.g = jSONObject.optString("serializedDocid");
+        JSONArray optJSONArray = jSONObject.optJSONArray("subscriptionOfferDetails");
+        if (optJSONArray != null) {
+            ArrayList arrayList = new ArrayList();
+            for (int i = 0; i < optJSONArray.length(); i++) {
+                arrayList.add(new nt8(optJSONArray.getJSONObject(i)));
+            }
+            this.h = arrayList;
+        } else {
+            this.h = (optString2.equals("subs") || optString2.equals("play_pass_subs")) ? new ArrayList() : null;
+        }
+        JSONObject optJSONObject = this.b.optJSONObject("oneTimePurchaseOfferDetails");
+        JSONArray optJSONArray2 = this.b.optJSONArray("oneTimePurchaseOfferDetailsList");
+        ArrayList arrayList2 = new ArrayList();
+        if (optJSONArray2 != null) {
+            for (int i2 = 0; i2 < optJSONArray2.length(); i2++) {
+                arrayList2.add(new lt8(optJSONArray2.getJSONObject(i2)));
+            }
+            this.i = arrayList2;
+            return;
+        }
+        if (optJSONObject == null) {
+            this.i = null;
+        } else {
+            arrayList2.add(new lt8(optJSONObject));
+            this.i = arrayList2;
+        }
+    }
+
+    public final lt8 a() {
+        ArrayList arrayList = this.i;
+        if (arrayList == null || arrayList.isEmpty()) {
+            return null;
+        }
+        return (lt8) arrayList.get(0);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof ot8) {
+            return TextUtils.equals(this.a, ((ot8) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        String obj = this.b.toString();
+        String valueOf = String.valueOf(this.h);
+        StringBuilder sb = new StringBuilder("ProductDetails{jsonString='");
+        sw6.v(sb, this.a, "', parsedJson=", obj, ", productId='");
+        sb.append(this.c);
+        sb.append("', productType='");
+        sb.append(this.d);
+        sb.append("', title='");
+        sb.append(this.e);
+        sb.append("', productDetailsToken='");
+        sb.append(this.f);
+        sb.append("', subscriptionOfferDetails=");
+        sb.append(valueOf);
+        sb.append("}");
+        return sb.toString();
     }
 }

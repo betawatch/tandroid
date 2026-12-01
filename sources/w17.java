@@ -1,90 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import android.os.Build;
+import android.text.TextUtils;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class w17 extends xvb {
-    public final xvb e;
-    public final iq5 f;
-    public final iq5 g;
+public final class w17 {
+    public a27 a;
 
-    public w17(xvb xvbVar, iq5 iq5Var, iq5 iq5Var2) {
-        this.e = xvbVar;
-        this.f = iq5Var;
-        this.g = iq5Var2;
-    }
-
-    @Override // xvb
-    public final int a(boolean z) {
-        return this.e.a(z);
-    }
-
-    @Override // xvb
-    public final int b(Object obj) {
-        Object obj2;
-        boolean z = obj instanceof String;
-        xvb xvbVar = this.e;
-        return (!z || (obj2 = ((xc9) this.g).n.get(obj)) == null) ? xvbVar.b(obj) : xvbVar.b(obj2);
-    }
-
-    @Override // xvb
-    public final int c(boolean z) {
-        return this.e.c(z);
-    }
-
-    @Override // xvb
-    public final int e(int i, int i2, boolean z) {
-        return this.e.e(i, i2, z);
-    }
-
-    @Override // xvb
-    public final uvb f(int i, uvb uvbVar, boolean z) {
-        String str;
-        String str2;
-        this.e.f(i, uvbVar, z);
-        if (z) {
-            Object obj = uvbVar.a;
-            iq5 iq5Var = this.g;
-            if (obj != null && (str2 = (String) iq5Var.get(obj)) != null) {
-                uvbVar.a = str2;
-            }
-            Object obj2 = uvbVar.b;
-            if (obj2 != null && (str = (String) iq5Var.get(obj2)) != null) {
-                uvbVar.b = str;
-            }
+    public w17(String str, int i, int i2) {
+        if (str == null) {
+            s5d.j("package shouldn't be null");
+            throw null;
         }
-        return uvbVar;
-    }
-
-    @Override // xvb
-    public final int h() {
-        return this.e.h();
-    }
-
-    @Override // xvb
-    public final int k(int i, int i2, boolean z) {
-        return this.e.k(i, i2, z);
-    }
-
-    @Override // xvb
-    public final Object l(int i) {
-        Object l = this.e.l(i);
-        String str = (String) this.g.get(l);
-        return str == null ? l : str;
-    }
-
-    @Override // xvb
-    public final wvb m(int i, wvb wvbVar, long j) {
-        String str;
-        this.e.m(i, wvbVar, j);
-        Object obj = wvbVar.a;
-        if (obj != null && (str = (String) this.f.get(obj)) != null) {
-            wvbVar.a = str;
+        if (TextUtils.isEmpty(str)) {
+            ue6.j("packageName should be nonempty");
+            throw null;
         }
-        return wvbVar;
+        if (Build.VERSION.SDK_INT < 28) {
+            this.a = new a27(str, i, i2);
+            return;
+        }
+        z17 z17Var = new z17(str, i, i2);
+        k65.b(i, i2, str);
+        this.a = z17Var;
     }
 
-    @Override // xvb
-    public final int o() {
-        return this.e.o();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof w17) {
+            return this.a.equals(((w17) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

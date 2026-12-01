@@ -1,95 +1,67 @@
 // default package
 
-import android.content.Context;
-import android.media.AudioManager;
-import android.os.Handler;
-import android.os.Looper;
+import android.os.Build;
+import j$.util.Objects;
+import java.util.Set;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
 public final class c00 {
-    public final jjb a;
-    public final Handler b;
-    public n74 c;
-    public nz d;
-    public byte f;
-    public f00 h;
-    public float g = 1.0f;
-    public byte e = 0;
+    public static final c00 d;
+    public final int a;
+    public final int b;
+    public final bs5 c;
 
-    public c00(Context context, Looper looper, n74 n74Var) {
-        this.a = g4f.a(new a00(context, (byte) 0));
-        this.c = n74Var;
-        this.b = new Handler(looper);
-    }
-
-    public final void a() {
-        byte b = this.e;
-        if (b == 1 || b == 0 || this.h == null) {
-            return;
-        }
-        i00.a((AudioManager) this.a.get(), this.h);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void b(int i) {
-        if (this.e != i) {
-            this.e = i;
-            float f = i == 4 ? 0.2f : 1.0f;
-            if (this.g != f) {
-                this.g = f;
-                n74 n74Var = this.c;
-                if (n74Var != null) {
-                    n74Var.h.h(34);
-                }
+    static {
+        c00 c00Var;
+        if (Build.VERSION.SDK_INT >= 33) {
+            as5 as5Var = new as5(4);
+            for (int i = 1; i <= 10; i++) {
+                as5Var.c(Integer.valueOf(jhc.t(i)));
             }
-        }
-    }
-
-    public final int c(int i, boolean z) {
-        byte b;
-        d00 d00Var;
-        byte b2 = 0;
-        if (i == 1 || (b = this.f) != 1) {
-            a();
-            b(0);
-            return 1;
-        }
-        byte b3 = this.e;
-        if (z) {
-            if (b3 != 2) {
-                f00 f00Var = this.h;
-                if (f00Var == null) {
-                    if (f00Var == null) {
-                        d00Var = new d00();
-                        nz nzVar = nz.i;
-                        d00Var.a = b;
-                    } else {
-                        d00 d00Var2 = new d00();
-                        d00Var2.a = f00Var.a;
-                        d00Var = d00Var2;
-                    }
-                    nz nzVar2 = this.d;
-                    boolean z2 = nzVar2 != null && nzVar2.a == 1;
-                    nzVar2.getClass();
-                    this.h = new f00(d00Var.a, new zz(this, b2), this.b, nzVar2, z2, true);
-                }
-                int i2 = i00.i((AudioManager) this.a.get(), this.h);
-                if (i2 == 1 || i2 == 2) {
-                    b(2);
-                    return 1;
-                }
-                b(1);
-                return -1;
-            }
+            c00Var = new c00(2, as5Var.g());
         } else {
-            if (b3 == 1) {
-                return -1;
-            }
-            if (b3 == 3) {
-                return 0;
-            }
+            c00Var = new c00(2, 10);
         }
-        return 1;
+        d = c00Var;
+    }
+
+    public c00(int i, Set set) {
+        this.a = i;
+        bs5 q = bs5.q(set);
+        this.c = q;
+        yec it = q.iterator();
+        int i2 = 0;
+        while (it.hasNext()) {
+            i2 = Math.max(i2, Integer.bitCount(((Integer) it.next()).intValue()));
+        }
+        this.b = i2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof c00)) {
+            return false;
+        }
+        c00 c00Var = (c00) obj;
+        return this.a == c00Var.a && this.b == c00Var.b && Objects.equals(this.c, c00Var.c);
+    }
+
+    public final int hashCode() {
+        int i = ((this.a * 31) + this.b) * 31;
+        bs5 bs5Var = this.c;
+        return i + (bs5Var == null ? 0 : bs5Var.hashCode());
+    }
+
+    public final String toString() {
+        return "AudioProfile[format=" + this.a + ", maxChannelCount=" + this.b + ", channelMasks=" + this.c + "]";
+    }
+
+    public c00(int i, int i2) {
+        this.a = i;
+        this.b = i2;
+        this.c = null;
     }
 }

@@ -1,147 +1,89 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public class va9 extends umc {
-    public final poa W;
-    public boolean a0;
-    public View b0;
-    public View c0;
+public abstract class va9 extends sb9 {
+    public boolean c;
+    public boolean d;
+    public ArrayList e;
+    public ArrayList f;
 
-    public va9(Context context, trb trbVar, poa poaVar) {
-        super(context, trbVar);
-        this.W = poaVar;
-        setClipChildren(false);
-        setClipToPadding(false);
-    }
-
-    @Override // umc
-    public final void B(int i) {
-        poa poaVar = this.W;
-        poaVar.g("PAGER_TAB_END");
-        poaVar.s();
-    }
-
-    @Override // umc
-    public final boolean C(MotionEvent motionEvent) {
-        boolean z = this.I;
-        boolean C = super.C(motionEvent);
-        if (z && !this.I && motionEvent != null && motionEvent.getActionMasked() == 2) {
-            View[] viewPages = getViewPages();
-            View view = viewPages[0];
-            View view2 = viewPages[1];
-            if (view != null && view2 != null && view.getTranslationX() == 0.0f && view.getMeasuredWidth() > 0 && Math.abs(view2.getTranslationX()) >= view.getMeasuredWidth()) {
-                this.b0 = view;
-                this.c0 = view2;
-                poa poaVar = this.W;
-                poaVar.g("PAGER_DRAG_ABORTED");
-                poaVar.s();
-            }
-        }
-        return C;
-    }
-
-    @Override // umc
-    public final void G(View view, float f) {
-        if (view.getTranslationX() == f) {
+    public final void E() {
+        this.c = false;
+        if (!this.d && this.e.isEmpty() && this.f.isEmpty()) {
             return;
         }
-        super.G(view, f);
-        invalidate();
+        ((xt1) this).J(false);
     }
 
-    public final void M(View view) {
-        this.b0 = null;
-        this.c0 = null;
-        poa poaVar = this.W;
-        poaVar.f("PAGE_BOUND", view, 0, 0, true);
-        if (poaVar.P == null) {
+    @Override // bc9
+    public void f() {
+        if (this.c) {
+            this.d = true;
+        } else {
+            super.f();
+        }
+    }
+
+    @Override // bc9
+    public void g(int i) {
+        if (this.c) {
             return;
         }
-        if (poaVar.e0) {
-            poaVar.i("page_bound");
-        }
-        RecyclerView i = poaVar.P.i(view);
-        poaVar.b(i);
-        poaVar.P.q(i);
-        poaVar.s();
+        super.g(i);
     }
 
-    public final void N(MotionEvent motionEvent) {
-        if (motionEvent == null || motionEvent.getActionMasked() != 0) {
+    @Override // bc9
+    public void i(int i) {
+        ArrayList arrayList = this.e;
+        if (!this.c) {
+            super.i(i);
+        } else {
+            arrayList.add(Integer.valueOf(i));
+            arrayList.add(1);
+        }
+    }
+
+    @Override // bc9
+    public void l(int i, int i2) {
+        if (this.c) {
             return;
         }
-        float x = motionEvent.getX();
-        float y = motionEvent.getY();
-        poa poaVar = this.W;
-        boolean o = poaVar.o(x, y);
-        this.a0 = o;
-        poaVar.g(o ? "PAGER_DOWN_COMMON" : "PAGER_DOWN_PAGE");
+        super.l(i, i2);
     }
 
-    @Override // umc
-    public final boolean c(MotionEvent motionEvent) {
-        return !this.a0 && this.W.c();
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        int save = canvas.save();
-        float x = view.getX();
-        poa poaVar = this.W;
-        canvas.clipRect(x, -poaVar.getTopBleed(), view.getX() + view.getWidth(), poaVar.getBottomBleed() + getHeight());
-        boolean drawChild = super.drawChild(canvas, view, j);
-        canvas.restoreToCount(save);
-        return drawChild;
-    }
-
-    @Override // umc
-    public float getAvailableTranslationX() {
-        return Math.max(1, getMeasuredWidth());
-    }
-
-    @Override // umc, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        N(motionEvent);
-        return !this.a0 && super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override // umc, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        poa poaVar = this.W;
-        if (motionEvent == null) {
-            poaVar.g("PAGER_CANCEL_NULL");
-            this.a0 = false;
-            return C(null);
+    @Override // bc9
+    public void p(int i, int i2) {
+        ArrayList arrayList = this.e;
+        if (!this.c) {
+            super.p(i, i2);
+        } else {
+            arrayList.add(Integer.valueOf(i));
+            arrayList.add(Integer.valueOf(i2));
         }
-        N(motionEvent);
-        if (motionEvent.getActionMasked() == 1 || motionEvent.getActionMasked() == 3) {
-            poaVar.g(motionEvent.getActionMasked() == 1 ? "PAGER_UP" : "PAGER_CANCEL");
+    }
+
+    @Override // bc9
+    public void q(int i, int i2) {
+        ArrayList arrayList = this.f;
+        if (!this.c) {
+            super.q(i, i2);
+        } else {
+            arrayList.add(Integer.valueOf(i));
+            arrayList.add(Integer.valueOf(i2));
         }
-        return !this.a0 && C(motionEvent);
     }
 
-    @Override // umc
-    public final void v() {
-        poa poaVar = this.W;
-        poaVar.g("PAGER_SCROLL_END");
-        poaVar.s();
-    }
-
-    @Override // umc
-    public final void w() {
-        this.b0 = null;
-        this.c0 = null;
-    }
-
-    @Override // umc
-    public final void x(boolean z) {
-        this.W.s();
+    @Override // bc9
+    public void s(int i) {
+        ArrayList arrayList = this.f;
+        if (!this.c) {
+            super.s(i);
+        } else {
+            arrayList.add(Integer.valueOf(i));
+            arrayList.add(1);
+        }
     }
 }

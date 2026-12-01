@@ -1,40 +1,43 @@
 // default package
 
-import android.os.Build;
-import android.view.View;
-import android.view.WindowInsets;
-import java.util.WeakHashMap;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class ykc implements View.OnApplyWindowInsetsListener {
-    public a7d a = null;
-    public final /* synthetic */ View b;
-    public final /* synthetic */ qu7 c;
+public final /* synthetic */ class ykc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ whb b;
+    public final /* synthetic */ va3 c;
 
-    public ykc(View view, qu7 qu7Var) {
-        this.b = view;
-        this.c = qu7Var;
+    public /* synthetic */ ykc(whb whbVar, va3 va3Var, byte b) {
+        this.a = b;
+        this.b = whbVar;
+        this.c = va3Var;
     }
 
-    @Override // android.view.View.OnApplyWindowInsetsListener
-    public WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
-        a7d h = a7d.h(view, windowInsets);
-        int i = Build.VERSION.SDK_INT;
-        qu7 qu7Var = this.c;
-        if (i < 30) {
-            zkc.a(windowInsets, this.b);
-            if (h.equals(this.a)) {
-                return qu7Var.O(view, h).g();
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                whb whbVar = this.b;
+                va3 va3Var = this.c;
+                zkc zkcVar = (zkc) whbVar.c;
+                String str = jhc.a;
+                kb3 kb3Var = ((u74) zkcVar).a.s;
+                tj U = kb3Var.U();
+                kb3Var.V(U, 1015, new gb3(U, va3Var, (byte) 24));
+                break;
+            default:
+                whb whbVar2 = this.b;
+                va3 va3Var2 = this.c;
+                synchronized (va3Var2) {
+                }
+                zkc zkcVar2 = (zkc) whbVar2.c;
+                String str2 = jhc.a;
+                z74 z74Var = ((u74) zkcVar2).a;
+                kb3 kb3Var2 = z74Var.s;
+                tj R = kb3Var2.R((z27) kb3Var2.d.e);
+                kb3Var2.V(R, 1020, new ku2(R, va3Var2, (byte) 17));
+                z74Var.S = null;
+                break;
         }
-        this.a = h;
-        a7d O = qu7Var.O(view, h);
-        if (i >= 30) {
-            return O.g();
-        }
-        WeakHashMap weakHashMap = hlc.a;
-        xkc.c(view);
-        return O.g();
     }
 }

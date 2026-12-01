@@ -1,15 +1,15 @@
 // default package
 
-import android.graphics.Paint;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public class eua extends v66 {
-    public eua(pk1 pk1Var) {
-        super(pk1Var, false, null);
-        this.c.setStyle(Paint.Style.FILL);
-        if (pf0.B1) {
-            this.c.setAntiAlias(false);
-        }
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class eua extends aua {
+    public final List a;
+
+    public eua(ArrayList arrayList) {
+        this.a = DesugarCollections.unmodifiableList(arrayList);
     }
 }

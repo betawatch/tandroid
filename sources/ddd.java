@@ -1,38 +1,32 @@
 // default package
 
-import android.os.BadParcelableException;
 import android.os.Parcel;
 import android.os.Parcelable;
+import com.google.android.gms.common.api.Status;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class ddd {
-    public static final /* synthetic */ int a = 0;
+public final class ddd extends c4 implements dj9 {
+    public static final Parcelable.Creator<ddd> CREATOR = new kbd((byte) 10);
+    public final ArrayList a;
+    public final String b;
 
-    static {
-        ddd.class.getClassLoader();
+    public ddd(String str, ArrayList arrayList) {
+        this.a = arrayList;
+        this.b = str;
     }
 
-    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() == 0) {
-            return null;
-        }
-        return (Parcelable) creator.createFromParcel(parcel);
+    @Override // dj9
+    public final Status a() {
+        return this.b != null ? Status.e : Status.r;
     }
 
-    public static void b(Parcel parcel) {
-        int dataAvail = parcel.dataAvail();
-        if (dataAvail > 0) {
-            throw new BadParcelableException(jl9.j(dataAvail, "Parcel data not fully consumed, unread size: "));
-        }
-    }
-
-    public static void c(Parcel parcel, Parcelable parcelable) {
-        if (parcelable == null) {
-            parcel.writeInt(0);
-        } else {
-            parcel.writeInt(1);
-            parcelable.writeToParcel(parcel, 0);
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        x3f.n(parcel, 1, this.a);
+        x3f.l(parcel, 2, this.b);
+        x3f.s(parcel, r);
     }
 }

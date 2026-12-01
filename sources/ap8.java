@@ -1,21 +1,32 @@
 // default package
 
-import org.telegram.ui.PremiumPreviewFragment;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class ap8 extends v4a {
-    public final /* synthetic */ PremiumPreviewFragment e;
+public final class ap8 extends lr {
+    public c0b e;
+    public Paint f;
+    public float h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ap8(PremiumPreviewFragment premiumPreviewFragment, zo8 zo8Var) {
-        super(zo8Var);
-        this.e = premiumPreviewFragment;
-    }
-
-    @Override // v4a, android.widget.PopupWindow
-    public final void dismiss() {
-        super.dismiss();
-        this.e.v0 = null;
+    @Override // lr, android.view.View
+    public final void draw(Canvas canvas) {
+        int M = gl.M(10.0f);
+        c0b c0bVar = this.e;
+        c0bVar.c.set(gl.M(5.0f), gl.M(5.0f), getMeasuredWidth() - gl.M(5.0f), getMeasuredHeight() - gl.M(5.0f));
+        float f = -M;
+        c0bVar.a.set(f, f, getWidth() + M, getHeight() + M);
+        canvas.save();
+        float f2 = 1.0f - this.h;
+        canvas.scale(f2, f2, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
+        c0bVar.d(canvas);
+        canvas.restore();
+        invalidate();
+        RectF rectF = gl.P;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        canvas.drawRoundRect(rectF, gl.M(18.0f), gl.M(18.0f), this.f);
+        super.draw(canvas);
     }
 }

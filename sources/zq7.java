@@ -1,23 +1,29 @@
 // default package
 
-import android.app.Notification;
-import android.os.Build;
-import android.support.v4.media.session.MediaSessionCompat$Token;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class zq7 extends hr7 {
-    public int[] e;
-    public MediaSessionCompat$Token f;
+public final class zq7 extends c4 {
+    public static final Parcelable.Creator<zq7> CREATOR = new eqf((byte) 9);
+    public final String a;
+    public final int b;
+    public final String c;
 
-    @Override // hr7
-    public final void b(r31 r31Var) {
-        int i = Build.VERSION.SDK_INT;
-        Notification.Builder builder = (Notification.Builder) r31Var.c;
-        if (i >= 34) {
-            oq7.d(builder, oq7.b(pq7.a(oq7.a(), null, 0, null, Boolean.FALSE), this.e, this.f));
-        } else {
-            oq7.d(builder, oq7.b(oq7.a(), this.e, this.f));
-        }
+    public zq7(String str, int i, String str2) {
+        this.a = str;
+        this.b = i;
+        this.c = str2;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        x3f.l(parcel, 2, this.a);
+        x3f.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        x3f.l(parcel, 4, this.c);
+        x3f.s(parcel, r);
     }
 }

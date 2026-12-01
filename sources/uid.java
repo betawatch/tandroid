@@ -1,47 +1,33 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class uid extends c4 {
-    public static final Parcelable.Creator<uid> CREATOR = new rid((byte) 3);
-    public final float a;
-    public final float b;
-    public final float c;
+public final class uid extends mq2 {
+    public final /* synthetic */ byte f;
+    public final /* synthetic */ oq2 h;
 
-    public uid(float f, float f2, float f3) {
-        this.a = f;
-        this.b = f2;
-        this.c = f3;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ uid(oq2 oq2Var, byte b) {
+        super(oq2Var, (char) 0);
+        this.f = b;
+        this.h = oq2Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // mq2
+    public final Object b(int i) {
+        byte b = this.f;
+        oq2 oq2Var = this.h;
+        switch (b) {
+            case 0:
+                Object[] objArr = oq2Var.d;
+                objArr.getClass();
+                return objArr[i];
+            case 1:
+                return new tjd(oq2Var, i);
+            default:
+                Object[] objArr2 = oq2Var.e;
+                objArr2.getClass();
+                return objArr2[i];
         }
-        if (!(obj instanceof uid)) {
-            return false;
-        }
-        uid uidVar = (uid) obj;
-        return this.a == uidVar.a && this.b == uidVar.b && this.c == uidVar.c;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Float.valueOf(this.a), Float.valueOf(this.b), Float.valueOf(this.c)});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.q(parcel, 2, 4);
-        parcel.writeFloat(this.a);
-        u2f.q(parcel, 3, 4);
-        parcel.writeFloat(this.b);
-        u2f.q(parcel, 4, 4);
-        parcel.writeFloat(this.c);
-        u2f.s(parcel, r);
     }
 }

@@ -1,51 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class f33 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ g33 b;
-    public final /* synthetic */ g13 c;
+import android.content.Context;
 
-    public /* synthetic */ f33(g33 g33Var, g13 g13Var, byte b) {
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class f33 implements m19 {
+    public final /* synthetic */ byte a;
+    public final pt5 b;
+
+    public /* synthetic */ f33(pt5 pt5Var, byte b) {
         this.a = b;
-        this.b = g33Var;
-        this.c = g13Var;
+        this.b = pt5Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // m19
+    public final Object get() {
         byte b = this.a;
-        g13 g13Var = this.c;
-        g33 g33Var = this.b;
+        pt5 pt5Var = this.b;
         switch (b) {
             case 0:
-                s23 s23Var = g33Var.f;
-                if (s23Var != null) {
-                    s23Var.a(g13Var);
-                    return;
-                } else {
-                    xt5.e("callback");
-                    throw null;
-                }
+                return new v07((Context) pt5Var.a, new mge(), new qcf((byte) 28), false, (byte) 26);
             case 1:
-                s23 s23Var2 = g33Var.f;
-                if (s23Var2 != null) {
-                    s23Var2.a(g13Var);
-                    return;
-                } else {
-                    xt5.e("callback");
-                    throw null;
+                String packageName = ((Context) pt5Var.a).getPackageName();
+                if (packageName != null) {
+                    return packageName;
                 }
+                s5d.j("Cannot return null from a non-@Nullable @Provides method");
+                return null;
             default:
-                s23 s23Var3 = g33Var.f;
-                if (s23Var3 != null) {
-                    s23Var3.a(g13Var);
-                    return;
-                } else {
-                    xt5.e("callback");
-                    throw null;
-                }
+                return new az9(az9.d, (Context) pt5Var.a, "com.google.android.datatransport.events");
         }
     }
 }

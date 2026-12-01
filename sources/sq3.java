@@ -1,162 +1,110 @@
 // default package
 
-import android.app.Activity;
-import android.net.Uri;
-import android.os.Build;
-import android.view.ViewPropertyAnimator;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.io.File;
-import org.telegram.messenger.Utilities;
+import android.graphics.Paint;
+import android.graphics.Path;
+import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class sq3 extends ImageView {
-    public int a;
-    public FrameLayout b;
-    public boolean c;
-    public boolean d;
-    public boolean e;
-    public mi2 f;
-    public aeb h;
-    public rq3 n;
-    public zbb r;
-    public pq3 s;
-    public Uri w;
-    public boolean x;
-    public boolean y;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public abstract class sq3 {
+    public static ilb a(int i) {
+        try {
+            ilb ilbVar = new ilb();
+            blb blbVar = new blb(256.0f, 256.0f, 204.8f);
+            ilbVar.a.add(blbVar);
+            ilbVar.b.put(blbVar, new Paint(1));
+            ilbVar.e = 512;
+            ilbVar.f = 512;
+            ilbVar.e(i, null, 0.65f, false);
+            return ilbVar;
+        } catch (Exception e) {
+            ae4.g(e, true);
+            return null;
+        }
+    }
 
-    public final void a() {
-        aeb aebVar = this.h;
-        int i = Build.VERSION.SDK_INT;
-        if ((i <= 28 || g11.b) && getContext().checkSelfPermission("android.permission.WRITE_EXTERNAL_STORAGE") != 0) {
-            Activity X = hl.X(getContext());
-            if (X != null) {
-                X.requestPermissions(new String[]{"android.permission.WRITE_EXTERNAL_STORAGE"}, lq7.x1);
-                return;
+    public static ilb b(int i) {
+        Path path = new Path();
+        path.addRect(0.0f, 0.0f, 512.0f, 512.0f, Path.Direction.CW);
+        path.close();
+        ilb ilbVar = new ilb();
+        ilbVar.a.add(path);
+        ilbVar.b.put(path, new Paint(1));
+        ilbVar.e = 512;
+        ilbVar.f = 512;
+        ilbVar.e(i, null, 1.0f, false);
+        return ilbVar;
+    }
+
+    public static ilb c(float f, int i) {
+        ilb g = jlb.g(R.raw.map_placeholder, -65536);
+        if (g != null) {
+            g.e(i, null, f, false);
+        }
+        return g;
+    }
+
+    public static ilb d(ArrayList arrayList, int i, float f, boolean z) {
+        int size = arrayList.size();
+        int i2 = 512;
+        int i3 = 512;
+        TLRPC.TL_photoPathSize tL_photoPathSize = null;
+        for (int i4 = 0; i4 < size; i4++) {
+            TLRPC.PhotoSize photoSize = (TLRPC.PhotoSize) arrayList.get(i4);
+            if (photoSize instanceof TLRPC.TL_photoPathSize) {
+                tL_photoPathSize = (TLRPC.TL_photoPathSize) photoSize;
+            } else if ((photoSize instanceof TLRPC.TL_photoSize) && z) {
+                i2 = photoSize.w;
+                i3 = photoSize.h;
             }
-            return;
         }
-        if (this.c || this.r == null) {
-            return;
+        if (tL_photoPathSize == null || i2 == 0 || i3 == 0) {
+            return null;
         }
-        if (this.w != null) {
-            if (i >= 30) {
-                getContext().getContentResolver().delete(this.w, null);
-                this.w = null;
-            } else if (i < 29) {
-                try {
-                    new File(this.w.toString()).delete();
-                } catch (Exception e) {
-                    ed4.g(e, true);
+        ilb i5 = jlb.i(i2, i3, tL_photoPathSize.svgPath);
+        if (i5 != null) {
+            i5.e(i, null, f, false);
+        }
+        return i5;
+    }
+
+    public static ilb e(TLRPC.Document document, int i, float f) {
+        return f(document, i, f, null);
+    }
+
+    public static ilb f(TLRPC.Document document, int i, float f, ysb ysbVar) {
+        int i2;
+        int i3;
+        if (document == null) {
+            return null;
+        }
+        int size = document.thumbs.size();
+        for (int i4 = 0; i4 < size; i4++) {
+            TLRPC.PhotoSize photoSize = document.thumbs.get(i4);
+            if (photoSize instanceof TLRPC.TL_photoPathSize) {
+                int size2 = document.attributes.size();
+                for (int i5 = 0; i5 < size2; i5++) {
+                    TLRPC.DocumentAttribute documentAttribute = document.attributes.get(i5);
+                    if ((documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute instanceof TLRPC.TL_documentAttributeVideo)) {
+                        i2 = documentAttribute.w;
+                        i3 = documentAttribute.h;
+                        break;
+                    }
                 }
-                this.w = null;
+                i2 = 512;
+                i3 = 512;
+                if (i2 == 0 || i3 == 0) {
+                    return null;
+                }
+                ilb i6 = jlb.i((int) (i2 * 1.0f), (int) (i3 * 1.0f), ((TLRPC.TL_photoPathSize) photoSize).svgPath);
+                if (i6 != null) {
+                    i6.e(i, ysbVar, f, false);
+                }
+                return i6;
             }
         }
-        this.c = true;
-        rq3 rq3Var = this.n;
-        if (rq3Var != null) {
-            rq3Var.a();
-            this.n = null;
-        }
-        pq3 pq3Var = this.s;
-        if (pq3Var != null) {
-            pq3Var.a(true);
-            this.s = null;
-        }
-        if (aebVar != null) {
-            this.e = true;
-            aebVar.a(new mq3(this, (byte) 0));
-        }
-        d();
-        if (aebVar == null) {
-            b();
-        }
-    }
-
-    public final void b() {
-        zbb zbbVar;
-        if (!this.e || (zbbVar = this.r) == null) {
-            return;
-        }
-        byte b = 0;
-        this.e = false;
-        byte b2 = 1;
-        if (zbbVar.D()) {
-            this.d = true;
-            rq3 rq3Var = new rq3(getContext());
-            this.n = rq3Var;
-            rq3Var.setOnCancelListener(new mq3(this, (byte) 1));
-            this.b.addView(this.n);
-            File t0 = hl.t0(false);
-            this.s = new pq3(this.a, this.r, t0, new nq3(this, t0, b), new oq3(this, (byte) 0), new mq3(this, (byte) 2));
-        } else {
-            this.d = false;
-            File r0 = hl.r0("png", false);
-            if (r0 == null) {
-                this.n.b(R.raw.error, 3500, xd6.N0("UnknownError"));
-                this.c = false;
-                d();
-                return;
-            }
-            Utilities.i.c(new nq3(this, r0, b2));
-        }
-        d();
-    }
-
-    public final void c(String str) {
-        rq3 rq3Var = this.n;
-        if (rq3Var != null) {
-            rq3Var.a();
-            this.n = null;
-        }
-        rq3 rq3Var2 = new rq3(getContext());
-        this.n = rq3Var2;
-        rq3Var2.b(R.raw.error, 3500, str);
-        this.b.addView(this.n);
-    }
-
-    public final void d() {
-        boolean z = this.x;
-        boolean z2 = this.c;
-        boolean z3 = false;
-        if (z != (z2 && !this.d)) {
-            boolean z4 = z2 && !this.d;
-            this.x = z4;
-            if (z4) {
-                hl.N3(this, this.f);
-            } else {
-                hl.M3(this, R.drawable.media_download);
-            }
-        }
-        if (this.y != (this.c && this.d)) {
-            clearAnimation();
-            ViewPropertyAnimator animate = animate();
-            if (this.c && this.d) {
-                z3 = true;
-            }
-            this.y = z3;
-            animate.alpha(z3 ? 0.4f : 1.0f).start();
-        }
-    }
-
-    public void setEntry(zbb zbbVar) {
-        this.w = null;
-        this.r = zbbVar;
-        pq3 pq3Var = this.s;
-        if (pq3Var != null) {
-            pq3Var.a(true);
-            this.s = null;
-        }
-        rq3 rq3Var = this.n;
-        if (rq3Var != null) {
-            rq3Var.a();
-            this.n = null;
-        }
-        if (zbbVar == null) {
-            this.c = false;
-            d();
-        }
+        return null;
     }
 }

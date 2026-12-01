@@ -11,7 +11,7 @@ import android.view.View;
 import java.util.ArrayList;
 import java.util.Locale;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
 public class NumberTextView extends View {
     public final ArrayList a;
@@ -75,8 +75,8 @@ public class NumberTextView extends View {
         arrayList2.clear();
         if (this.h) {
             Locale locale = Locale.US;
-            valueOf = jl9.j(this.f, "#");
-            valueOf2 = jl9.j(i, "#");
+            valueOf = mm9.j(this.f, "#");
+            valueOf2 = mm9.j(i, "#");
         } else {
             Locale locale2 = Locale.US;
             valueOf = String.valueOf(this.f);
@@ -121,7 +121,7 @@ public class NumberTextView extends View {
             ObjectAnimator ofFloat = ObjectAnimator.ofFloat(this, "progress", z2 ? -1.0f : 1.0f, f3);
             this.d = ofFloat;
             ofFloat.setDuration(this.h ? 180L : 150L);
-            this.d.addListener(new cf5((Object) this, (byte) 20));
+            this.d.addListener(new gd5((Object) this, (byte) 22));
             this.d.start();
         }
         invalidate();
@@ -148,7 +148,7 @@ public class NumberTextView extends View {
             return;
         }
         float height = ((StaticLayout) arrayList.get(0)).getHeight();
-        float M = this.h ? hl.M(4.0f) : height;
+        float M = this.h ? gl.M(4.0f) : height;
         if (this.n) {
             f = (getMeasuredWidth() - this.r) / 2.0f;
             f2 = ((getMeasuredWidth() - this.s) / 2.0f) - f;
@@ -180,7 +180,7 @@ public class NumberTextView extends View {
                         canvas.translate(0.0f, this.e * M);
                     }
                 } else {
-                    textPaint.setAlpha(lq7.d4);
+                    textPaint.setAlpha(nr7.d4);
                 }
             } else if (f3 < 0.0f) {
                 if (staticLayout != null) {
@@ -195,17 +195,17 @@ public class NumberTextView extends View {
                         textPaint.setAlpha((int) ((this.e + 1.0f) * 255.0f));
                         canvas.translate(0.0f, this.e * M);
                     } else {
-                        textPaint.setAlpha(lq7.d4);
+                        textPaint.setAlpha(nr7.d4);
                     }
                 }
             } else if (staticLayout2 != null) {
-                textPaint.setAlpha(lq7.d4);
+                textPaint.setAlpha(nr7.d4);
             }
             if (staticLayout2 != null) {
                 staticLayout2.draw(canvas);
             }
             canvas.restore();
-            canvas.translate(staticLayout2 != null ? staticLayout2.getLineWidth(0) : staticLayout.getLineWidth(0) + hl.M(1.0f), 0.0f);
+            canvas.translate(staticLayout2 != null ? staticLayout2.getLineWidth(0) : staticLayout.getLineWidth(0) + gl.M(1.0f), 0.0f);
             if (staticLayout2 != null && staticLayout != null) {
                 f2 = (staticLayout.getLineWidth(0) - staticLayout2.getLineWidth(0)) + f2;
             }
@@ -232,7 +232,7 @@ public class NumberTextView extends View {
     }
 
     public void setTextSize(int i) {
-        this.c.setTextSize(hl.M(i));
+        this.c.setTextSize(gl.M(i));
         this.b.clear();
         this.a.clear();
         a(this.f, false);
@@ -245,6 +245,6 @@ public class NumberTextView extends View {
         a(this.f, false);
     }
 
-    public void setOnTextWidthProgressChangedListener(lt7 lt7Var) {
+    public void setOnTextWidthProgressChangedListener(pu7 pu7Var) {
     }
 }

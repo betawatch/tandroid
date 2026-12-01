@@ -1,105 +1,103 @@
 // default package
 
-import android.R;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
+import android.media.session.PlaybackState;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class gk8 extends wk8 implements d94 {
-    public final fm0 d;
-    public final int[] e;
-    public final Drawable f;
-    public final TextPaint h;
-    public StaticLayout n;
-    public int r;
-    public int s;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class gk8 implements Parcelable {
+    public static final Parcelable.Creator<gk8> CREATOR = new q07((byte) 9);
+    public final int a;
+    public final long b;
+    public final long c;
+    public final float d;
+    public final long e;
+    public final int f;
+    public final CharSequence h;
+    public final long n;
+    public final List r;
+    public final long s;
+    public final Bundle w;
+    public PlaybackState x;
 
-    public gk8(Context context, trb trbVar) {
-        super(trbVar);
-        this.d = new fm0(0, this, v43.h, 320L, false);
-        this.e = new int[]{R.attr.state_enabled, R.attr.state_pressed};
-        this.f = b00.e(context, org.telegram.messenger.beta.R.drawable.outline_poll_add_24);
-        this.h = new TextPaint(xrb.P2);
-        int v0 = xrb.v0(xrb.i6, trbVar);
-        if (this.b != v0) {
-            xrb.F1(this.a, v0, false);
-            this.b = v0;
+    public gk8(Parcel parcel) {
+        this.a = parcel.readInt();
+        this.b = parcel.readLong();
+        this.d = parcel.readFloat();
+        this.n = parcel.readLong();
+        this.c = parcel.readLong();
+        this.e = parcel.readLong();
+        this.h = (CharSequence) TextUtils.CHAR_SEQUENCE_CREATOR.createFromParcel(parcel);
+        List createTypedArrayList = parcel.createTypedArrayList(fk8.CREATOR);
+        if (createTypedArrayList == null) {
+            nr5 nr5Var = pr5.b;
+            createTypedArrayList = ce9.e;
         }
-        b();
-        c();
+        this.r = createTypedArrayList;
+        this.s = parcel.readLong();
+        this.w = parcel.readBundle(u07.class.getClassLoader());
+        this.f = parcel.readInt();
     }
 
-    @Override // d94
-    public final void B(int i, float f, float f2, e94 e94Var) {
-        b();
-        c();
-        invalidateSelf();
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
     }
 
-    @Override // wk8
-    public final void a(int i) {
-        this.a.setAlpha(i);
-        b();
-        c();
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("PlaybackState {state=");
+        sb.append(this.a);
+        sb.append(", position=");
+        sb.append(this.b);
+        sb.append(", buffered position=");
+        sb.append(this.c);
+        sb.append(", speed=");
+        sb.append(this.d);
+        sb.append(", updated=");
+        sb.append(this.n);
+        sb.append(", actions=");
+        sb.append(this.e);
+        sb.append(", error code=");
+        sb.append(this.f);
+        sb.append(", error message=");
+        sb.append(this.h);
+        sb.append(", custom actions=");
+        sb.append(this.r);
+        sb.append(", active item id=");
+        return sw6.q(sb, this.s, "}");
     }
 
-    public final void b() {
-        this.f.setAlpha((int) ((1.0f - this.d.e) * this.c));
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeInt(this.a);
+        parcel.writeLong(this.b);
+        parcel.writeFloat(this.d);
+        parcel.writeLong(this.n);
+        parcel.writeLong(this.c);
+        parcel.writeLong(this.e);
+        TextUtils.writeToParcel(this.h, parcel, i);
+        parcel.writeTypedList(this.r);
+        parcel.writeLong(this.s);
+        parcel.writeBundle(this.w);
+        parcel.writeInt(this.f);
     }
 
-    public final void c() {
-        this.h.setAlpha((int) ((1.0f - this.d.e) * this.c));
-    }
-
-    public final void d(boolean z, boolean z2) {
-        this.d.a(z, z2);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        this.a.draw(canvas);
-        or3.b(canvas, this.f, 1.0f - this.d.e);
-        if (this.n != null) {
-            canvas.save();
-            canvas.translate(hl.M(44.0f) + bounds.left, hl.M(13.66f) + bounds.top);
-            this.n.draw(canvas);
-            canvas.restore();
-        }
-    }
-
-    public final void e(int i) {
-        if (this.s != i) {
-            this.s = i;
-            this.h.setColor(i);
-            this.f.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
-            c();
-        }
-    }
-
-    @Override // wk8, android.graphics.drawable.Drawable
-    public final void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        float exactCenterY = rect.exactCenterY();
-        float M = hl.M(22.33f) + rect.left;
-        hl.M(27.0f);
-        or3.d(this.f, M, exactCenterY, 17);
-        int width = rect.width() - hl.M(56.0f);
-        if (this.n == null || this.r != width) {
-            this.r = width;
-            this.n = new StaticLayout(xd6.M0(2131746903, null), this.h, width, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-        }
-    }
-
-    @Override // d94
-    public final void X(float f, int i) {
+    public gk8(int i, long j, long j2, float f, long j3, int i2, CharSequence charSequence, long j4, ArrayList arrayList, long j5, Bundle bundle) {
+        this.a = i;
+        this.b = j;
+        this.c = j2;
+        this.d = f;
+        this.e = j3;
+        this.f = i2;
+        this.h = charSequence;
+        this.n = j4;
+        this.r = new ArrayList(arrayList);
+        this.s = j5;
+        this.w = bundle;
     }
 }

@@ -1,15 +1,35 @@
 // default package
 
-import android.widget.AbsListView;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public abstract class fs3 {
-    public static boolean a(AbsListView absListView) {
-        return absListView.isSelectedChildViewEnabled();
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class fs3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ shc b;
+    public final /* synthetic */ ArrayList c;
+
+    public /* synthetic */ fs3(shc shcVar, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = shcVar;
+        this.c = arrayList;
     }
 
-    public static void b(AbsListView absListView, boolean z) {
-        absListView.setSelectedChildViewEnabled(z);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ArrayList arrayList = this.c;
+        shc shcVar = this.b;
+        switch (b) {
+            case 0:
+                shcVar.a(arrayList);
+                break;
+            default:
+                if (shcVar != null) {
+                    shcVar.a(arrayList);
+                    break;
+                }
+                break;
+        }
     }
 }

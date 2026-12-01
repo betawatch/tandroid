@@ -1,126 +1,241 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.SweepGradient;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
+import android.graphics.Typeface;
+import android.graphics.fonts.Font;
+import android.graphics.fonts.SystemFonts;
+import android.os.Build;
+import android.text.TextUtils;
+import java.io.File;
+import java.io.RandomAccessFile;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class d08 extends FrameLayout {
-    public float a;
-    public float b;
-    private Path c;
-    public final /* synthetic */ fa8 d;
-    public final /* synthetic */ ueb e;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class d08 {
+    public static final d08 e;
+    public static final List f;
+    public static final List g;
+    public static ArrayList h;
+    public static boolean i;
+    public final String a;
+    public final String b;
+    public final String c;
+    public final ap4 d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d08(ueb uebVar, Context context, fa8 fa8Var) {
-        super(context);
-        this.e = uebVar;
-        this.d = fa8Var;
-        this.c = new Path();
-        setWillNotDraw(false);
-        Paint paint = uebVar.n1;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(hl.M(2.0f));
+    static {
+        d08 d08Var = new d08("roboto", "PhotoEditorTypefaceRoboto", new ap4((b08) new at7((byte) 12)));
+        e = d08Var;
+        f = Arrays.asList(d08Var, new d08("italic", "PhotoEditorTypefaceItalic", new ap4((b08) new at7((byte) 13))), new d08("serif", "PhotoEditorTypefaceSerif", new ap4((b08) new at7((byte) 14))), new d08("condensed", "PhotoEditorTypefaceCondensed", new ap4((b08) new at7((byte) 15))), new d08("mono", "PhotoEditorTypefaceMono", new ap4((b08) new at7((byte) 16))), new d08("mw_bold", "PhotoEditorTypefaceMerriweather", new ap4((b08) new at7((byte) 17))));
+        g = Arrays.asList("Google Sans", "Dancing Script", "Carrois Gothic SC", "Cutive Mono", "Droid Sans Mono", "Coming Soon");
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        ViewGroup barView;
-        Canvas canvas2;
-        super.onDraw(canvas);
-        ueb uebVar = this.e;
-        fkb fkbVar = uebVar.q1;
-        Paint paint = uebVar.o1;
-        Paint paint2 = uebVar.n1;
-        Paint paint3 = uebVar.p1;
-        barView = uebVar.getBarView();
-        RectF rectF = hl.P;
-        int left = barView.getLeft();
-        rz7 rz7Var = uebVar.m1;
-        rectF.set(hl.V1(uebVar.t1, left, rz7Var.getLeft()), hl.V1(uebVar.t1, barView.getTop(), rz7Var.getTop()), hl.V1(uebVar.t1, barView.getRight(), rz7Var.getRight()), hl.V1(uebVar.t1, barView.getBottom(), rz7Var.getBottom()));
-        float V1 = hl.V1(uebVar.t1, hl.M(32.0f), hl.M(24.0f));
-        canvas.drawRoundRect(rectF, V1, V1, uebVar.u1);
-        if (barView.getChildCount() < 1 || uebVar.t1 == 1.0f) {
-            return;
+    public d08(final Font font, String str) {
+        this.a = str;
+        this.c = str;
+        this.b = null;
+        this.d = new ap4(new b08() { // from class: yz7
+            @Override // b08
+            public final Typeface a() {
+                Typeface createFromFile;
+                createFromFile = Typeface.createFromFile(font.getFile());
+                return createFromFile;
+            }
+        });
+    }
+
+    public static List a() {
+        ArrayList arrayList = h;
+        if (arrayList != null) {
+            return arrayList;
         }
-        canvas.save();
-        canvas.translate(barView.getLeft(), barView.getTop());
-        View childAt = barView.getChildAt(0);
-        if (barView instanceof qy7) {
-            childAt = ((qy7) barView).getColorClickableView();
+        if (arrayList == null && !i) {
+            i = true;
+            Utilities.i.c(new xj6((byte) 11));
         }
-        if (childAt.getAlpha() != 0.0f) {
-            canvas.scale(childAt.getScaleX(), childAt.getScaleY(), childAt.getPivotX(), childAt.getPivotY());
-            paint2.setAlpha((int) (childAt.getAlpha() * (1.0f - uebVar.t1) * 255.0f));
-            int width = (childAt.getWidth() - childAt.getPaddingLeft()) - childAt.getPaddingRight();
-            int height = (childAt.getHeight() - childAt.getPaddingTop()) - childAt.getPaddingBottom();
-            float x = (width / 2.0f) + childAt.getX() + childAt.getPaddingLeft();
-            float y = (height / 2.0f) + childAt.getY() + childAt.getPaddingTop();
-            int i = fkbVar.a;
-            int i2 = uebVar.P0;
-            View view = childAt;
-            if (i2 != -1) {
-                ViewGroup viewGroup = i2 == 0 ? uebVar.a1 : i2 == 2 ? uebVar.b1 : null;
-                View childAt2 = (viewGroup == null ? barView : viewGroup).getChildAt(0);
-                if (viewGroup instanceof qy7) {
-                    childAt2 = ((qy7) viewGroup).getColorClickableView();
+        return f;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:42:0x00d4, code lost:
+    
+        if (r8 == null) goto L37;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static void c() {
+        a08 a08Var;
+        RandomAccessFile randomAccessFile;
+        ArrayList arrayList = new ArrayList(f);
+        if (Build.VERSION.SDK_INT >= 29) {
+            Iterator<Font> it = SystemFonts.getAvailableFonts().iterator();
+            HashMap hashMap = new HashMap();
+            while (true) {
+                a08 a08Var2 = null;
+                a08Var2 = null;
+                a08Var2 = null;
+                a08Var2 = null;
+                RandomAccessFile randomAccessFile2 = null;
+                if (!it.hasNext()) {
+                    break;
                 }
-                x = hl.S1(x, (((childAt2.getWidth() - childAt2.getPaddingLeft()) - childAt2.getPaddingRight()) / 2.0f) + childAt2.getX() + childAt2.getPaddingLeft(), uebVar.Q0);
-                y = hl.S1(y, (((childAt2.getHeight() - childAt2.getPaddingTop()) - childAt2.getPaddingBottom()) / 2.0f) + childAt2.getY() + childAt2.getPaddingTop(), uebVar.Q0);
+                Font h2 = at7.h(it.next());
+                if (!h2.getFile().getName().contains("Noto")) {
+                    File file = h2.getFile();
+                    if (file != null) {
+                        try {
+                            randomAccessFile = new RandomAccessFile(file, "r");
+                            try {
+                                try {
+                                    int readInt = randomAccessFile.readInt();
+                                    if (readInt == 65536 || readInt == 1330926671) {
+                                        int readUnsignedShort = randomAccessFile.readUnsignedShort();
+                                        randomAccessFile.skipBytes(6);
+                                        int i2 = 0;
+                                        while (true) {
+                                            if (i2 < readUnsignedShort) {
+                                                int readInt2 = randomAccessFile.readInt();
+                                                randomAccessFile.skipBytes(4);
+                                                int readInt3 = randomAccessFile.readInt();
+                                                randomAccessFile.readInt();
+                                                if (readInt2 == 1851878757) {
+                                                    randomAccessFile.seek(readInt3 + 2);
+                                                    int readUnsignedShort2 = randomAccessFile.readUnsignedShort();
+                                                    int readUnsignedShort3 = randomAccessFile.readUnsignedShort();
+                                                    HashMap hashMap2 = new HashMap();
+                                                    for (int i3 = 0; i3 < readUnsignedShort2; i3++) {
+                                                        c08 c08Var = new c08(randomAccessFile);
+                                                        hashMap2.put(Integer.valueOf(c08Var.b), c08Var);
+                                                    }
+                                                    a08 a08Var3 = new a08();
+                                                    a08Var3.a = h2;
+                                                    int i4 = readInt3 + readUnsignedShort3;
+                                                    a08Var3.b = e(randomAccessFile, i4, (c08) hashMap2.get(1));
+                                                    a08Var3.c = e(randomAccessFile, i4, (c08) hashMap2.get(2));
+                                                    try {
+                                                        randomAccessFile.close();
+                                                    } catch (Exception unused) {
+                                                    }
+                                                    a08Var2 = a08Var3;
+                                                } else {
+                                                    i2++;
+                                                }
+                                            }
+                                        }
+                                    }
+                                } catch (Exception e2) {
+                                    e = e2;
+                                    ae4.g(e, true);
+                                }
+                            } catch (Throwable th) {
+                                th = th;
+                                randomAccessFile2 = randomAccessFile;
+                                if (randomAccessFile2 != null) {
+                                    try {
+                                        randomAccessFile2.close();
+                                    } catch (Exception unused2) {
+                                    }
+                                }
+                                throw th;
+                            }
+                        } catch (Exception e3) {
+                            e = e3;
+                            randomAccessFile = null;
+                        } catch (Throwable th2) {
+                            th = th2;
+                        }
+                        try {
+                            randomAccessFile.close();
+                            break;
+                        } catch (Exception unused3) {
+                        }
+                    }
+                    if (a08Var2 != null) {
+                        zz7 zz7Var = (zz7) hashMap.get(a08Var2.b);
+                        if (zz7Var == null) {
+                            zz7Var = new zz7();
+                            zz7Var.a = new ArrayList();
+                            hashMap.put(a08Var2.b, zz7Var);
+                        }
+                        zz7Var.a.add(a08Var2);
+                    }
+                }
             }
-            if (rz7Var != null && rz7Var.getChildCount() > 0) {
-                View childAt3 = rz7Var.getChildAt(0);
-                x = hl.S1(x, (childAt3.getWidth() / 2.0f) + childAt3.getX() + (rz7Var.getX() - barView.getLeft()), uebVar.t1);
-                y = hl.S1(y, (childAt3.getHeight() / 2.0f) + childAt3.getY() + (rz7Var.getY() - barView.getTop()), uebVar.t1);
-                i = fn2.f(uebVar.t1, fkbVar.a, this.d.b(0));
+            Iterator it2 = g.iterator();
+            while (it2.hasNext()) {
+                zz7 zz7Var2 = (zz7) hashMap.get((String) it2.next());
+                if (zz7Var2 != null) {
+                    ArrayList arrayList2 = zz7Var2.a;
+                    int i5 = 0;
+                    while (true) {
+                        if (i5 >= arrayList2.size()) {
+                            a08Var = null;
+                            break;
+                        } else {
+                            if ("Bold".equalsIgnoreCase(((a08) arrayList2.get(i5)).c)) {
+                                a08Var = (a08) arrayList2.get(i5);
+                                break;
+                            }
+                            i5++;
+                        }
+                    }
+                    if (a08Var == null) {
+                        int i6 = 0;
+                        while (true) {
+                            if (i6 >= arrayList2.size()) {
+                                a08Var = null;
+                                break;
+                            } else {
+                                if ("Regular".equalsIgnoreCase(((a08) arrayList2.get(i6)).c)) {
+                                    a08Var = (a08) arrayList2.get(i6);
+                                    break;
+                                }
+                                i6++;
+                            }
+                        }
+                        if (a08Var == null && !arrayList2.isEmpty()) {
+                            a08Var = (a08) arrayList2.get(0);
+                        }
+                    }
+                    if (a08Var != null) {
+                        arrayList.add(new d08(a08Var.a, ("Regular".equals(a08Var.c) || TextUtils.isEmpty(a08Var.c)) ? a08Var.b : a08Var.b + " " + a08Var.c));
+                    }
+                }
             }
-            if (x != this.a || y != this.b) {
-                this.a = x;
-                this.b = y;
-                paint2.setShader(new SweepGradient(x, y, new int[]{-1356981, -1146130, -10452764, -16711681, -7352832, -256, -23296, -1356981}, (float[]) null));
-            }
-            float min = (Math.min(width, height) / 2.0f) - hl.M(0.5f);
-            if (rz7Var != null && rz7Var.getChildCount() > 0) {
-                View childAt4 = rz7Var.getChildAt(0);
-                min = hl.S1(min, (Math.min((childAt4.getWidth() - childAt4.getPaddingLeft()) - childAt4.getPaddingRight(), (childAt4.getHeight() - childAt4.getPaddingTop()) - childAt4.getPaddingBottom()) / 2.0f) - hl.M(2.0f), uebVar.t1);
-            }
-            float f = min;
-            rectF.set(x - f, y - f, x + f, y + f);
-            canvas2 = canvas;
-            canvas2.drawArc(rectF, 0.0f, 360.0f, false, paint2);
-            paint.setColor(i);
-            paint.setAlpha((int) (view.getAlpha() * paint.getAlpha()));
-            paint3.setColor(i);
-            paint3.setAlpha((int) (view.getAlpha() * 255.0f));
-            float M = f - hl.M(3.0f);
-            if (rz7Var != null && rz7Var.getSelectedColorIndex() != 0) {
-                M = hl.S1(f - hl.M(3.0f), hl.M(2.0f) + f, uebVar.t1);
-            }
-            jy7.D1(x, y, M, paint.getColor(), canvas2);
-            if (rz7Var != null && rz7Var.getSelectedColorIndex() == 0) {
-                paint3.setAlpha((int) (view.getAlpha() * paint3.getAlpha() * uebVar.t1));
-                canvas2.drawCircle(x, y, uv6.B(1.0f, uebVar.t1, paint3.getStrokeWidth() + hl.M(3.0f), f), paint3);
-            }
-        } else {
-            canvas2 = canvas;
         }
-        canvas2.restore();
+        gl.d3(new re(arrayList, (byte) 8));
     }
 
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        qz7 qz7Var = this.e.K0;
-        if (qz7Var != null) {
-            qz7Var.invalidate();
+    public static String e(RandomAccessFile randomAccessFile, int i2, c08 c08Var) {
+        if (c08Var == null) {
+            return null;
         }
+        randomAccessFile.seek(i2 + c08Var.d);
+        byte[] bArr = new byte[c08Var.c];
+        randomAccessFile.read(bArr);
+        return new String(bArr, c08Var.a == 1 ? StandardCharsets.UTF_16BE : StandardCharsets.UTF_8);
+    }
+
+    public final Typeface b() {
+        ap4 ap4Var = this.d;
+        Typeface typeface = (Typeface) ap4Var.c;
+        if (typeface != null) {
+            return typeface;
+        }
+        Typeface a = ((b08) ap4Var.b).a();
+        ap4Var.c = a;
+        return a;
+    }
+
+    public d08(String str, String str2, ap4 ap4Var) {
+        this.a = str;
+        this.b = str2;
+        this.c = null;
+        this.d = ap4Var;
     }
 }

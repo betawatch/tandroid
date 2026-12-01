@@ -1,105 +1,43 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes3.dex */
-public final class acb extends FrameLayout implements qrb {
-    public final Paint a;
-    public final Paint b;
-    public final TextView c;
-    public final TextView d;
-    public final TextView e;
-    public final j63 f;
+public final /* synthetic */ class acb implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hcb b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ float d;
 
-    public acb(Context context, j63 j63Var) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        Paint paint2 = new Paint(1);
-        this.b = paint2;
-        this.f = j63Var;
-        paint.setColor(xrb.v0(xrb.q7, j63Var));
-        paint2.setColor(-1);
-        setWillNotDraw(false);
-        TextView textView = new TextView(context);
-        this.c = textView;
-        ls2.q(14.0f, 1, 2131744314, textView, null);
-        textView.setTextColor(-1);
-        addView(textView, rwe.d(-2, -2.0f, 19, 44.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.d = textView2;
-        textView2.setTextSize(1, 8.0f);
-        textView2.setTextColor(xrb.p1(0.5f, -1));
-        textView2.setVisibility(8);
-        textView2.setTranslationY(hl.M(9.0f));
-        addView(textView2, rwe.d(-2, -2.0f, 19, 44.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView3 = new TextView(context);
-        this.e = textView3;
-        textView3.setPadding(hl.M(13.0f), 0, hl.M(13.0f), 0);
-        int M = hl.M(16.0f);
-        textView3.setBackground(xrb.i0(M, M, M, M, 536870911, 956301311, 956301311));
-        textView3.setTypeface(hl.o());
-        se4.v(14.0f, 2131743590, 1, textView3, null);
-        textView3.setTextColor(-1);
-        textView3.setGravity(17);
-        addView(textView3, rwe.d(-2, 32.0f, 21, 0.0f, 0.0f, 12.0f, 0.0f));
+    public /* synthetic */ acb(hcb hcbVar, float f, float f2, byte b) {
+        this.a = b;
+        this.b = hcbVar;
+        this.c = f;
+        this.d = f2;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        float M = hl.M(23.0f);
-        float height = getHeight() / 2.0f;
-        canvas.drawCircle(M, height, hl.M(10.0f), this.a);
-        RectF rectF = hl.P;
-        rectF.set(M - hl.M(1.0f), height - hl.O(4.6f), hl.M(1.0f) + M, hl.O(1.6f) + height);
-        float M2 = hl.M(3.0f);
-        float M3 = hl.M(3.0f);
-        Paint paint = this.b;
-        canvas.drawRoundRect(rectF, M2, M3, paint);
-        rectF.set(M - hl.M(1.0f), hl.O(2.6f) + height, M + hl.M(1.0f), hl.O(4.6f) + height);
-        canvas.drawRoundRect(rectF, hl.M(3.0f), hl.M(3.0f), paint);
-    }
-
-    public void set(TLRPC.TL_error tL_error) {
-        TextView textView = this.c;
-        TextView textView2 = this.d;
-        if (tL_error == null || TextUtils.isEmpty(tL_error.text)) {
-            textView.setTranslationY(0.0f);
-            textView2.setVisibility(8);
-        } else {
-            textView.setTranslationY(-hl.O(5.33f));
-            textView2.setText(tL_error.text);
-            textView2.setVisibility(0);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        float f = this.d;
+        float f2 = this.c;
+        hcb hcbVar = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hcbVar.setScrollY((int) gl.S1(f2, 0.0f, floatValue));
+                gcb gcbVar = hcbVar.b0;
+                gcbVar.x = gl.S1(f, 0.0f, floatValue);
+                gcbVar.invalidate();
+                break;
+            default:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hcbVar.setScrollY((int) gl.S1(f2, Math.min((hcbVar.getMeasuredHeight() - hcbVar.u0) - gl.M(64.0f), hcbVar.r0.getBottom() - hcbVar.getMeasuredHeight()), floatValue2));
+                gcb gcbVar2 = hcbVar.b0;
+                gcbVar2.x = gl.S1(f, 1.0f, floatValue2);
+                gcbVar2.invalidate();
+                break;
         }
-    }
-
-    @Override // android.view.View
-    public void setOnClickListener(View.OnClickListener onClickListener) {
-        this.e.setOnClickListener(onClickListener);
-    }
-
-    @Override // qrb
-    public final void updateColors() {
-        try {
-            this.a.setColor(xrb.v0(xrb.q7, this.f));
-            invalidate();
-        } catch (Exception e) {
-            ed4.g(e, true);
-        }
-    }
-
-    @Override // qrb
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

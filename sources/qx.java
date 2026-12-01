@@ -1,491 +1,316 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.graphics.Shader;
 import android.media.MediaCodec;
 import android.media.MediaCrypto;
 import android.media.MediaFormat;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
 import android.os.HandlerThread;
 import android.os.Trace;
-import android.text.TextPaint;
-import android.text.TextUtils;
 import android.view.Surface;
-import android.view.View;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import j$.util.Objects;
-import java.io.ByteArrayOutputStream;
-import java.io.File;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.io.UnsupportedEncodingException;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.zip.Deflater;
-import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class qx implements po6, hd9 {
-    public final /* synthetic */ byte a;
-    public boolean b;
-    public Object c;
-    public Object d;
+public final class qx implements pp6 {
+    public final MediaCodec a;
+    public final tx b;
+    public final rp6 c;
+    public final ml6 d;
+    public boolean e;
+    public byte f = 0;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public qx(ByteBuffer byteBuffer, int i, RectF rectF) {
-        this.a = (byte) 9;
-        this.c = rectF;
-        this.b = i;
-        try {
-            this.d = File.createTempFile("paint", ".bin", a.b.getCacheDir());
-        } catch (Exception e) {
-            ed4.g(e, true);
-        }
-        if (((File) this.d) != null) {
-            try {
-                byte[] array = byteBuffer.array();
-                FileOutputStream fileOutputStream = new FileOutputStream((File) this.d);
-                Deflater deflater = new Deflater(1, true);
-                deflater.setInput(array, byteBuffer.arrayOffset(), byteBuffer.remaining());
-                deflater.finish();
-                byte[] bArr = new byte[1024];
-                while (!deflater.finished()) {
-                    fileOutputStream.write(bArr, 0, deflater.deflate(bArr));
-                }
-                deflater.end();
-                fileOutputStream.close();
-            } catch (Exception e2) {
-                ed4.g(e2, true);
-            }
-        }
+    public qx(MediaCodec mediaCodec, HandlerThread handlerThread, rp6 rp6Var, ml6 ml6Var) {
+        this.a = mediaCodec;
+        this.b = new tx(handlerThread);
+        this.c = rp6Var;
+        this.d = ml6Var;
     }
 
-    @Override // hd9
-    public final void accept(Object obj, Object obj2) {
-        ea6 ea6Var;
-        boolean z;
-        xwd xwdVar = (xwd) obj;
-        TaskCompletionSource taskCompletionSource = (TaskCompletionSource) obj2;
-        synchronized (this) {
-            ea6Var = ((ga6) this.c).b;
-            z = this.b;
-            ((ga6) this.c).b = null;
-        }
-        if (ea6Var == null) {
-            taskCompletionSource.setResult(Boolean.FALSE);
+    public static String o(int i, String str) {
+        StringBuilder sb = new StringBuilder(str);
+        if (i == 1) {
+            sb.append("Audio");
+        } else if (i == 2) {
+            sb.append("Video");
         } else {
-            jnf.U3(xwdVar, ea6Var, z, taskCompletionSource);
+            sb.append("Unknown(");
+            sb.append(i);
+            sb.append(")");
+        }
+        return sb.toString();
+    }
+
+    @Override // pp6
+    public final void a(int i, m53 m53Var, long j, int i2) {
+        this.c.a(i, m53Var, j, i2);
+    }
+
+    @Override // pp6
+    public final void b(int i, int i2, int i3, long j) {
+        this.c.b(i, i2, i3, j);
+    }
+
+    @Override // pp6
+    public final void c(int i) {
+        this.a.releaseOutputBuffer(i, false);
+    }
+
+    @Override // pp6
+    public final void d() {
+        this.a.detachOutputSurface();
+    }
+
+    @Override // pp6
+    public final void e(int i, long j) {
+        this.a.releaseOutputBuffer(i, j);
+    }
+
+    @Override // pp6
+    public final int f() {
+        this.c.e();
+        tx txVar = this.b;
+        synchronized (txVar.a) {
+            txVar.b();
+            int i = -1;
+            if (txVar.l > 0 || txVar.m) {
+                return -1;
+            }
+            on onVar = txVar.d;
+            int i2 = onVar.c;
+            int i3 = onVar.d;
+            if (!(i2 == i3)) {
+                if (i2 == i3) {
+                    throw new ArrayIndexOutOfBoundsException();
+                }
+                i = onVar.b[i2];
+                onVar.c = (i2 + 1) & onVar.e;
+            }
+            return i;
         }
     }
 
-    public final void b(int i) {
-        boolean z = this.b;
-        if (i == z) {
-            return;
+    @Override // pp6
+    public final void flush() {
+        this.c.flush();
+        this.a.flush();
+        tx txVar = this.b;
+        synchronized (txVar.a) {
+            txVar.l++;
+            Handler handler = txVar.c;
+            String str = jhc.a;
+            handler.post(new c1(txVar, (byte) 26));
         }
-        StringBuilder sb = new StringBuilder("Wrong data accessor type detected. ");
-        sb.append(z ? !z ? "Unknown" : "ArrayBuffer" : "String");
-        sb.append(" expected, but got ");
-        sb.append(i != 0 ? i != 1 ? "Unknown" : "ArrayBuffer" : "String");
-        throw new IllegalStateException(sb.toString());
+        this.a.start();
     }
 
-    @Override // po6
-    /* renamed from: c, reason: merged with bridge method [inline-methods] */
-    public final rx a(ep epVar) {
-        MediaCodec mediaCodec;
-        so6 txVar;
-        int i;
-        rx rxVar;
-        String str = ((uo6) epVar.a).a;
-        rx rxVar2 = null;
+    @Override // pp6
+    public final int g(MediaCodec.BufferInfo bufferInfo) {
+        this.c.e();
+        tx txVar = this.b;
+        synchronized (txVar.a) {
+            txVar.b();
+            if (txVar.l > 0 || txVar.m) {
+                return -1;
+            }
+            on onVar = txVar.e;
+            int i = onVar.c;
+            int i2 = onVar.d;
+            if (i == i2) {
+                return -1;
+            }
+            if (i == i2) {
+                throw new ArrayIndexOutOfBoundsException();
+            }
+            int i3 = onVar.b[i];
+            onVar.c = (i + 1) & onVar.e;
+            if (i3 >= 0) {
+                txVar.h.getClass();
+                MediaCodec.BufferInfo bufferInfo2 = (MediaCodec.BufferInfo) txVar.f.remove();
+                bufferInfo.set(bufferInfo2.offset, bufferInfo2.size, bufferInfo2.presentationTimeUs, bufferInfo2.flags);
+            } else if (i3 == -2) {
+                txVar.h = (MediaFormat) txVar.g.remove();
+            }
+            return i3;
+        }
+    }
+
+    @Override // pp6
+    public final ByteBuffer getInputBuffer(int i) {
+        return this.a.getInputBuffer(i);
+    }
+
+    @Override // pp6
+    public final ByteBuffer getOutputBuffer(int i) {
+        return this.a.getOutputBuffer(i);
+    }
+
+    @Override // pp6
+    public final MediaFormat getOutputFormat() {
+        MediaFormat mediaFormat;
+        tx txVar = this.b;
+        synchronized (txVar.a) {
+            mediaFormat = txVar.h;
+            if (mediaFormat == null) {
+                throw new IllegalStateException();
+            }
+        }
+        return mediaFormat;
+    }
+
+    @Override // pp6
+    public final void h(lwb lwbVar) {
+        tx txVar = this.b;
+        synchronized (txVar.a) {
+            txVar.b();
+            this.c.e();
+            lwbVar.run();
+        }
+    }
+
+    @Override // pp6
+    public final void i(int i) {
+        this.a.setVideoScalingMode(i);
+    }
+
+    @Override // pp6
+    public final boolean j(fo3 fo3Var) {
+        tx txVar = this.b;
+        synchronized (txVar.a) {
+            txVar.o = fo3Var;
+        }
+        return true;
+    }
+
+    @Override // pp6
+    public final void k(Surface surface) {
+        this.a.setOutputSurface(surface);
+    }
+
+    @Override // pp6
+    public final void l(ArrayList arrayList) {
+        this.a.subscribeToVendorParameters(arrayList);
+    }
+
+    @Override // pp6
+    public final void m(gq6 gq6Var, Handler handler) {
+        this.a.setOnFrameRenderedListener(new nx(this, gq6Var, (byte) 0), handler);
+    }
+
+    @Override // pp6
+    public final void n(ArrayList arrayList) {
+        this.a.unsubscribeFromVendorParameters(arrayList);
+    }
+
+    public final void p(MediaFormat mediaFormat, Surface surface, MediaCrypto mediaCrypto, int i) {
+        ml6 ml6Var;
+        tx txVar = this.b;
+        HandlerThread handlerThread = txVar.b;
+        x1f.p(txVar.c == null);
+        handlerThread.start();
+        Handler handler = new Handler(handlerThread.getLooper());
+        MediaCodec mediaCodec = this.a;
+        mediaCodec.setCallback(txVar, handler);
+        txVar.c = handler;
+        Trace.beginSection("configureCodec");
+        mediaCodec.configure(mediaFormat, surface, mediaCrypto, i);
+        Trace.endSection();
+        this.c.start();
+        Trace.beginSection("startCodec");
+        mediaCodec.start();
+        Trace.endSection();
+        if (Build.VERSION.SDK_INT >= 35 && (ml6Var = this.d) != null) {
+            ml6Var.a(mediaCodec);
+        }
+        this.f = (byte) 1;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:37:0x0051, code lost:
+    
+        if (r1 != null) goto L51;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:38:0x0081, code lost:
+    
+        r1.c(r7.a);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:60:0x007f, code lost:
+    
+        if (r1 != null) goto L51;
+     */
+    @Override // pp6
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void release() {
+        ml6 ml6Var;
+        ml6 ml6Var2;
+        ml6 ml6Var3;
         try {
-            Trace.beginSection("createCodec:" + str);
-            mediaCodec = MediaCodec.createByCodecName(str);
+            if (this.f == 1) {
+                this.c.shutdown();
+                tx txVar = this.b;
+                synchronized (txVar.a) {
+                    try {
+                        txVar.m = true;
+                        txVar.b.quit();
+                        txVar.a();
+                    } finally {
+                    }
+                }
+            }
+            this.f = (byte) 2;
+            if (this.e) {
+                return;
+            }
             try {
-                if (!this.b || Build.VERSION.SDK_INT < 36) {
-                    txVar = new tx(mediaCodec, (HandlerThread) ((px) this.d).get());
-                    i = 0;
-                } else {
-                    txVar = new du8((Object) mediaCodec, (byte) 18);
-                    i = 4;
+                int i = Build.VERSION.SDK_INT;
+                if (i >= 30 && i < 33) {
+                    this.a.stop();
                 }
-                rxVar = new rx(mediaCodec, (HandlerThread) ((px) this.c).get(), txVar, (ok6) epVar.f);
-            } catch (Exception e) {
-                e = e;
-            }
-        } catch (Exception e2) {
-            e = e2;
-            mediaCodec = null;
-        }
-        try {
-            Trace.endSection();
-            Surface surface = (Surface) epVar.d;
-            if (surface == null && ((uo6) epVar.a).h && Build.VERSION.SDK_INT >= 35) {
-                i |= 8;
-            }
-            rxVar.p((MediaFormat) epVar.b, surface, (MediaCrypto) epVar.e, i);
-            return rxVar;
-        } catch (Exception e3) {
-            e = e3;
-            rxVar2 = rxVar;
-            if (rxVar2 != null) {
-                rxVar2.release();
-            } else if (mediaCodec != null) {
-                mediaCodec.release();
-            }
-            throw e;
-        }
-    }
-
-    public final void d(Canvas canvas, float f, float f2, float f3, float f4, int i, Shader shader, int i2) {
-        vk4 vk4Var = (vk4) this.c;
-        float f5 = ((mm) this.d).c;
-        if (f5 <= 0.0f || f2 <= f) {
-            return;
-        }
-        TextPaint textPaint = vk4Var.a;
-        TextPaint textPaint2 = vk4Var.a;
-        if (Math.abs(textPaint.getTextSize() - f4) > 0.1f) {
-            vk4Var.w(f4);
-        }
-        vk4Var.u(i);
-        float c = vk4Var.c();
-        if (c > 0.0f) {
-            float min = Math.min(1.0f, (f2 - f) / c);
-            int ceil = (int) Math.ceil(f4);
-            if (xd6.a0) {
-                f = f2 - (c * min);
-            }
-            canvas.save();
-            canvas.translate(f, f3);
-            canvas.scale(min, min);
-            vk4Var.setBounds(0, -ceil, hl.M(4000.0f), ceil);
-            vk4Var.C = (int) (i2 * f5);
-            Shader shader2 = textPaint2.getShader();
-            if (shader != null) {
-                textPaint2.setShader(shader);
-            }
-            vk4Var.draw(canvas);
-            if (shader != null) {
-                textPaint2.setShader(shader2);
-            }
-            canvas.restore();
-        }
-    }
-
-    public final void e() {
-        switch (this.a) {
-            case 6:
-                this.b = false;
-                break;
-            default:
-                this.b = false;
-                break;
-        }
-    }
-
-    public final void f() {
-        mx9 mx9Var = (mx9) this.c;
-        p56 m = mx9Var.m();
-        if (m.b != e56.b) {
-            llb.g("Restarter must be created only during owner's initialization stage");
-            return;
-        }
-        m.a(new n99(mx9Var, (byte) 0));
-        final oo ooVar = (oo) this.d;
-        if (ooVar.c) {
-            llb.g("SavedStateRegistry was already attached.");
-            return;
-        }
-        m.a(new k56() { // from class: jx9
-            @Override // k56
-            public final void b(n56 n56Var, d56 d56Var) {
-                d56 d56Var2 = d56.ON_START;
-                oo ooVar2 = oo.this;
-                if (d56Var == d56Var2) {
-                    ooVar2.e = true;
-                } else if (d56Var == d56.ON_STOP) {
-                    ooVar2.e = false;
+                if (i >= 35 && (ml6Var3 = this.d) != null) {
+                    ml6Var3.c(this.a);
                 }
+                this.a.release();
+                this.e = true;
+            } catch (Throwable th) {
+                th = th;
+                if (Build.VERSION.SDK_INT >= 35) {
+                    ml6Var = this.d;
+                }
+                this.a.release();
+                this.e = true;
+                throw th;
             }
-        });
-        ooVar.c = true;
-        this.b = true;
-    }
-
-    public final void g(Bundle bundle) {
-        if (!this.b) {
-            f();
-        }
-        p56 m = ((mx9) this.c).m();
-        if (m.b.compareTo(e56.d) >= 0) {
-            throw new IllegalStateException(("performRestore cannot be called when owner is " + m.b).toString());
-        }
-        oo ooVar = (oo) this.d;
-        if (!ooVar.c) {
-            llb.g("You must call performAttach() before calling performRestore(Bundle).");
-        } else if (ooVar.d) {
-            llb.g("SavedStateRegistry was already restored.");
-        } else {
-            ooVar.a = bundle != null ? bundle.getBundle("androidx.lifecycle.BundlableSavedStateRegistry.key") : null;
-            ooVar.d = true;
-        }
-    }
-
-    public final void h(Bundle bundle) {
-        oo ooVar = (oo) this.d;
-        Bundle bundle2 = new Bundle();
-        Bundle bundle3 = (Bundle) ooVar.a;
-        if (bundle3 != null) {
-            bundle2.putAll(bundle3);
-        }
-        fw9 fw9Var = (fw9) ooVar.f;
-        dw9 dw9Var = new dw9(fw9Var);
-        fw9Var.c.put(dw9Var, Boolean.FALSE);
-        while (dw9Var.hasNext()) {
-            Map.Entry entry = (Map.Entry) dw9Var.next();
-            bundle2.putBundle((String) entry.getKey(), ((lx9) entry.getValue()).c());
-        }
-        if (bundle2.isEmpty()) {
-            return;
-        }
-        bundle.putBundle("androidx.lifecycle.BundlableSavedStateRegistry.key", bundle2);
-    }
-
-    public final void i(CharSequence charSequence, boolean z) {
-        vk4 vk4Var = (vk4) this.c;
-        boolean isEmpty = TextUtils.isEmpty(charSequence);
-        boolean z2 = !isEmpty;
-        if (!isEmpty) {
-            vk4Var.t(charSequence, z && this.b && !xd6.a0, true);
-        }
-        if (this.b != z2) {
-            this.b = z2;
-            if (!z) {
-                ((mm) this.d).f(z2, true);
-            }
-        }
-        vk4Var.invalidateSelf();
-    }
-
-    public final synchronized ga6 j() {
-        return (ga6) this.c;
-    }
-
-    public final byte[] k() {
-        whd whdVar;
-        cu7 cu7Var;
-        ztd ztdVar;
-        cu7 cu7Var2;
-        vrd vrdVar;
-        cu7 cu7Var3;
-        switch (this.a) {
-            case 13:
-                o8f o8fVar = o8f.h;
-                nca ncaVar = (nca) this.c;
-                ((w1f) this.d).h = false;
-                w1f w1fVar = (w1f) this.d;
-                w1fVar.f = Boolean.FALSE;
-                ncaVar.a = new i2f(w1fVar);
+        } catch (Throwable th2) {
+            if (!this.e) {
                 try {
-                    o8f.p();
-                    nre nreVar = new nre(ncaVar);
-                    g09 g09Var = new g09((byte) 1);
-                    o8fVar.e(g09Var);
-                    HashMap hashMap = new HashMap(g09Var.b);
-                    HashMap hashMap2 = new HashMap(g09Var.c);
-                    ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-                    try {
-                        whdVar = new whd(byteArrayOutputStream, hashMap, hashMap2);
-                        cu7Var = (cu7) hashMap.get(nre.class);
-                    } catch (IOException unused) {
+                    int i2 = Build.VERSION.SDK_INT;
+                    if (i2 >= 30 && i2 < 33) {
+                        this.a.stop();
                     }
-                    if (cu7Var == null) {
-                        throw new a44("No encoder for ".concat(String.valueOf(nre.class)));
+                    if (i2 >= 35 && (ml6Var2 = this.d) != null) {
+                        ml6Var2.c(this.a);
                     }
-                    cu7Var.a(nreVar, whdVar);
-                    return byteArrayOutputStream.toByteArray();
-                } catch (UnsupportedEncodingException e) {
-                    throw new UnsupportedOperationException("Failed to covert logging to UTF-8 byte array", e);
+                    this.a.release();
+                    this.e = true;
+                } catch (Throwable th3) {
+                    th = th3;
+                    if (Build.VERSION.SDK_INT >= 35) {
+                        ml6Var = this.d;
+                    }
+                    this.a.release();
+                    this.e = true;
+                    throw th;
                 }
-            case 14:
-                sh5 sh5Var = sh5.r;
-                ep epVar = (ep) this.c;
-                ((w1f) this.d).h = false;
-                w1f w1fVar2 = (w1f) this.d;
-                w1fVar2.f = Boolean.FALSE;
-                epVar.a = new jaf(w1fVar2);
-                try {
-                    uef.D0();
-                    w2f w2fVar = new w2f(epVar);
-                    g09 g09Var2 = new g09((byte) 3);
-                    sh5Var.e(g09Var2);
-                    HashMap hashMap3 = new HashMap(g09Var2.b);
-                    HashMap hashMap4 = new HashMap(g09Var2.c);
-                    ByteArrayOutputStream byteArrayOutputStream2 = new ByteArrayOutputStream();
-                    try {
-                        ztdVar = new ztd(byteArrayOutputStream2, hashMap3, hashMap4);
-                        cu7Var2 = (cu7) hashMap3.get(w2f.class);
-                    } catch (IOException unused2) {
-                    }
-                    if (cu7Var2 == null) {
-                        throw new a44("No encoder for ".concat(String.valueOf(w2f.class)));
-                    }
-                    cu7Var2.a(w2fVar, ztdVar);
-                    return byteArrayOutputStream2.toByteArray();
-                } catch (UnsupportedEncodingException e2) {
-                    throw new UnsupportedOperationException("Failed to covert logging to UTF-8 byte array", e2);
-                }
-            default:
-                hof hofVar = hof.E;
-                ie4 ie4Var = (ie4) this.c;
-                ((w1f) this.d).h = false;
-                w1f w1fVar3 = (w1f) this.d;
-                w1fVar3.f = Boolean.FALSE;
-                ie4Var.a = new gmf(w1fVar3);
-                try {
-                    hof.R();
-                    xef xefVar = new xef(ie4Var);
-                    g09 g09Var3 = new g09((byte) 2);
-                    hofVar.x(g09Var3);
-                    HashMap hashMap5 = new HashMap(g09Var3.b);
-                    HashMap hashMap6 = new HashMap(g09Var3.c);
-                    ByteArrayOutputStream byteArrayOutputStream3 = new ByteArrayOutputStream();
-                    try {
-                        vrdVar = new vrd(byteArrayOutputStream3, hashMap5, hashMap6);
-                        cu7Var3 = (cu7) hashMap5.get(xef.class);
-                    } catch (IOException unused3) {
-                    }
-                    if (cu7Var3 == null) {
-                        throw new a44("No encoder for ".concat(String.valueOf(xef.class)));
-                    }
-                    cu7Var3.a(xefVar, vrdVar);
-                    return byteArrayOutputStream3.toByteArray();
-                } catch (UnsupportedEncodingException e3) {
-                    throw new UnsupportedOperationException("Failed to covert logging to UTF-8 byte array", e3);
-                }
+            }
+            throw th2;
         }
     }
 
-    public qx(sb4 sb4Var, ga6 ga6Var) {
-        this.a = (byte) 12;
-        this.d = sb4Var;
-        this.b = true;
-        this.c = ga6Var;
-    }
-
-    public /* synthetic */ qx(sqa sqaVar, Object obj, byte b) {
-        this.a = b;
-        this.d = sqaVar;
-        this.c = obj;
-    }
-
-    public qx(String str, String str2, boolean z) {
-        this.a = (byte) 15;
-        this.d = str;
-        this.c = str2;
-        this.b = z;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public qx(ep epVar, int i) {
-        this.a = (byte) 14;
-        this.d = new w1f();
-        this.c = epVar;
-        uef.D0();
-        this.b = i;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public qx(ie4 ie4Var, int i) {
-        this.a = (byte) 16;
-        this.d = new w1f();
-        this.c = ie4Var;
-        hof.R();
-        this.b = i;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public qx(nca ncaVar, int i) {
-        this.a = (byte) 13;
-        this.d = new w1f();
-        this.c = ncaVar;
-        o8f.p();
-        this.b = i;
-    }
-
-    public /* synthetic */ qx() {
-        this.a = (byte) 5;
-    }
-
-    public qx(View view) {
-        this.a = (byte) 3;
-        vk4 vk4Var = new vk4(view);
-        this.c = vk4Var;
-        vk4Var.K = false;
-        vk4Var.N = hl.M(4000.0f);
-        vk4Var.L = true;
-        mm mmVar = new mm(view, 0L, 220L, v43.h);
-        this.d = mmVar;
-        mmVar.e(true, 0.0f);
-    }
-
-    public qx(mx9 mx9Var) {
-        this.a = (byte) 8;
-        this.c = mx9Var;
-        this.d = new oo();
-    }
-
-    public qx(xq2 xq2Var, qq2 qq2Var) {
-        this.a = (byte) 4;
-        this.c = new Object();
-        this.d = new ArrayList();
-    }
-
-    public qx(rg0 rg0Var) {
-        this.a = (byte) 2;
-        rg0Var.getClass();
-        this.c = rg0Var;
-        this.d = new zu6();
-    }
-
-    public qx(String str) {
-        this.a = (byte) 11;
-        this.c = str;
-        this.d = null;
-        this.b = false;
-    }
-
-    public qx(px pxVar, px pxVar2) {
-        this.a = (byte) 0;
-        this.c = pxVar;
-        this.d = pxVar2;
-        this.b = true;
-    }
-
-    public qx(byte[] bArr) {
-        this.a = (byte) 11;
-        Objects.requireNonNull(bArr);
-        this.d = bArr;
-        this.c = null;
-        this.b = true;
-    }
-
-    public qx(ev1 ev1Var, fm0 fm0Var) {
-        this.a = (byte) 1;
-        this.c = ev1Var;
-        this.d = fm0Var;
-    }
-
-    public qx(orc orcVar) {
-        this.a = (byte) 10;
-        this.d = orcVar;
-        this.c = new int[2];
+    @Override // pp6
+    public final void setParameters(Bundle bundle) {
+        this.c.setParameters(bundle);
     }
 }

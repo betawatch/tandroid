@@ -1,83 +1,148 @@
 // default package
 
-import java.util.Iterator;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.FragmentContextView;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.util.SparseArray;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class oq4 implements m7, le9, fd, vna {
-    public final /* synthetic */ FragmentContextView a;
+public final class oq4 extends Drawable {
+    public static ilb j;
+    public static final int[] k = {7322096, 16766590, 13338331, 9367192, 16749490, 16478047};
+    public static final SparseArray l;
+    public final ilb a;
+    public LinearGradient b;
+    public int e;
+    public final Paint f;
+    public final Paint g;
+    public int[] h;
+    public final Matrix c = new Matrix();
+    public final ArrayList d = new ArrayList();
+    public int i = -1;
 
-    public /* synthetic */ oq4(FragmentContextView fragmentContextView) {
-        this.a = fragmentContextView;
+    static {
+        SparseArray sparseArray = new SparseArray();
+        l = sparseArray;
+        sparseArray.put(7322096, new int[]{-16687423, -11814913});
+        sparseArray.put(16766590, new int[]{-1419264, -9380});
+        sparseArray.put(13338331, new int[]{-6014789, -1737985});
+        sparseArray.put(9367192, new int[]{-15617007, -6823116});
+        sparseArray.put(16749490, new int[]{-1826470, -34407});
+        sparseArray.put(16478047, new int[]{-3795707, -36532});
     }
 
-    @Override // vna
-    public final void a(qf6 qf6Var) {
-        float[] fArr = FragmentContextView.W0;
-        this.a.k(qf6Var);
-    }
-
-    @Override // le9
-    public final void e(me9 me9Var) {
-        float[] fArr = FragmentContextView.W0;
-        FragmentContextView fragmentContextView = this.a;
-        me9 me9Var2 = fragmentContextView.U0;
-        float f = 1.0f - me9Var2.a.d.c.a;
-        fragmentContextView.d.setAlpha(f);
-        fragmentContextView.d.setScaleX(hl.S1(0.7f, 1.0f, f));
-        fragmentContextView.d.setScaleY(hl.S1(0.7f, 1.0f, f));
-        Iterator it = me9Var2.iterator();
-        while (it.hasNext()) {
-            e96 e96Var = (e96) it.next();
-            float c = e96Var.c();
-            Object obj = e96Var.a;
-            float S1 = hl.S1(0.7f, 1.0f, c);
-            yq4 yq4Var = (yq4) obj;
-            yb5 yb5Var = yq4Var.b;
-            yb5 yb5Var2 = yq4Var.b;
-            yb5Var.setAlpha(e96Var.c());
-            yb5Var2.setScaleX(S1);
-            yb5Var2.setScaleY(S1);
+    public oq4(int i) {
+        ilb ilbVar = j;
+        if (ilbVar == null) {
+            ilbVar = jlb.g(R.raw.topic_bubble, -1);
+            j = ilbVar;
         }
+        ilb clone = ilbVar.clone();
+        SparseArray sparseArray = clone.r;
+        this.a = clone;
+        ArrayList arrayList = clone.a;
+        arrayList.add(arrayList.get(0));
+        Paint paint = new Paint(1);
+        this.g = paint;
+        Paint paint2 = new Paint(1);
+        this.f = paint2;
+        paint2.setStrokeWidth(gl.M(1.0f));
+        paint2.setStyle(Paint.Style.STROKE);
+        sparseArray.put(1, paint);
+        sparseArray.put(2, paint2);
+        b(i);
     }
 
-    @Override // m7
-    public final void m(int i) {
-        float[] fArr = FragmentContextView.W0;
-        if (i >= 0) {
-            float[] fArr2 = FragmentContextView.W0;
-            if (i < 6) {
-                MediaController z = MediaController.z();
-                FragmentContextView fragmentContextView = this.a;
-                float A = z.A(fragmentContextView.W);
-                float f = fArr2[i];
-                MediaController.z().o0(fragmentContextView.W, f);
-                if (A != f) {
-                    fragmentContextView.l(A, f, false);
-                }
-            }
-        }
+    public static int a(int i, int i2) {
+        return Math.abs(Color.blue(i) - Color.blue(i2)) + Math.abs(Color.green(i) - Color.green(i2)) + Math.abs(Color.red(i) - Color.red(i2));
     }
 
-    @Override // fd
-    public final void u(id idVar, int i) {
-        FragmentContextView fragmentContextView = this.a;
-        float[] fArr = FragmentContextView.W0;
-        e eVar = fragmentContextView.h;
-        if (!(eVar instanceof gk3)) {
-            rf6.f(eVar.getCurrentAccount()).k(fragmentContextView.n.a());
+    public final void b(int i) {
+        int i2 = this.i;
+        if (i2 == i && i2 == -1) {
             return;
         }
-        for (int i2 = 0; i2 < 4; i2++) {
-            Utilities.d.c(new if6(rf6.f(i2), (byte) 5));
+        this.i = i;
+        int[] iArr = k;
+        int a = a(iArr[0], i);
+        this.e = 0;
+        for (int i3 = 0; i3 < 6; i3++) {
+            int a2 = a(iArr[i3], i);
+            if (a2 < a) {
+                this.e = i3;
+                a = a2;
+            }
+        }
+        int[] iArr2 = (int[]) l.get(iArr[this.e]);
+        int[] iArr3 = ctb.I.o() ? new int[]{yn2.f(0.2f, iArr2[0], -1), yn2.f(0.2f, iArr2[1], -1)} : iArr2;
+        this.h = iArr3;
+        Paint paint = new Paint(1);
+        LinearGradient linearGradient = new LinearGradient(0.0f, 100.0f, 0.0f, 0.0f, iArr3, (float[]) null, Shader.TileMode.CLAMP);
+        this.b = linearGradient;
+        linearGradient.setLocalMatrix(this.c);
+        paint.setShader(this.b);
+        this.a.r.put(0, paint);
+        this.g.setColor(yn2.f(0.1f, iArr3[1], -1));
+        this.f.setColor(yn2.f(0.1f, iArr3[0], -16777216));
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Matrix matrix = this.c;
+        matrix.reset();
+        matrix.setScale(1.0f, getBounds().height() / 100.0f);
+        this.b.setLocalMatrix(matrix);
+        Rect bounds = getBounds();
+        ilb ilbVar = this.a;
+        ilbVar.setBounds(bounds);
+        ilbVar.draw(canvas);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return gl.M(24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return gl.M(24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void invalidateSelf() {
+        super.invalidateSelf();
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.d;
+            if (i >= arrayList.size()) {
+                return;
+            }
+            ((View) arrayList.get(i)).invalidate();
+            i++;
         }
     }
 
-    @Override // le9
-    public final void c() {
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

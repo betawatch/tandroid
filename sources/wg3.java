@@ -1,12 +1,41 @@
 // default package
 
-import android.view.View;
+import android.app.Dialog;
+import android.content.DialogInterface;
+import android.widget.ImageView;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class wg3 extends lc3 {
-    @Override // lc3
-    public final float A(View view) {
-        return 0.6f;
+public final class wg3 implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+
+    public /* synthetic */ wg3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                yg3 yg3Var = (yg3) obj;
+                Dialog dialog = yg3Var.w0;
+                if (dialog != null) {
+                    yg3Var.onDismiss(dialog);
+                    break;
+                }
+                break;
+            default:
+                ImageView imageView = ((PhotoViewer) obj).E3;
+                if (imageView != null) {
+                    imageView.animate().alpha(0.0f).withEndAction(new a78(this, (byte) 14)).setDuration(150L).start();
+                    break;
+                }
+                break;
+        }
     }
 }

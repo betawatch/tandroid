@@ -1,25 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class gg0 implements fg0 {
-    public final /* synthetic */ qoa a;
-
-    public gg0(qoa qoaVar) {
-        this.a = qoaVar;
+public final class gg0 extends hg0 {
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public gg0(String str, String str2) {
+        super(new eg0(str, r3), (Character) '=');
+        char[] charArray = str2.toCharArray();
+        x1f.f(charArray.length == 64);
     }
 
-    @Override // fg0
-    public final void a(gt2 gt2Var) {
-        boolean c = gt2Var.c();
-        qoa qoaVar = this.a;
-        if (c) {
-            qoaVar.j(null, qoaVar.E);
-            return;
+    @Override // hg0
+    public final void b(StringBuilder sb, byte[] bArr, int i) {
+        int i2 = 0;
+        x1f.n(0, i, bArr.length);
+        for (int i3 = i; i3 >= 3; i3 -= 3) {
+            int i4 = i2 + 2;
+            int i5 = ((bArr[i2] & 255) << 16) | ((bArr[i2 + 1] & 255) << 8);
+            i2 += 3;
+            int i6 = i5 | (bArr[i4] & 255);
+            eg0 eg0Var = this.a;
+            char[] cArr = eg0Var.b;
+            char[] cArr2 = eg0Var.b;
+            sb.append(cArr[i6 >>> 18]);
+            sb.append(cArr2[(i6 >>> 12) & 63]);
+            sb.append(cArr2[(i6 >>> 6) & 63]);
+            sb.append(cArr2[i6 & 63]);
         }
-        d39 d39Var = qoaVar.u;
-        if (d39Var != null) {
-            ((c25) d39Var.b).onConnectionFailed(gt2Var);
+        if (i2 < i) {
+            a(i2, i - i2, sb, bArr);
         }
     }
 }

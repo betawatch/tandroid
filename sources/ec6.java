@@ -1,132 +1,107 @@
 // default package
 
+import android.view.View;
 import java.util.ArrayList;
+import java.util.HashSet;
 import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.tgnet.tl.TL_update;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ec6 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fc6 b;
-    public final /* synthetic */ int c;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ec6 implements ib9, mhc {
+    public final /* synthetic */ k98 a;
 
-    public /* synthetic */ ec6(fc6 fc6Var, int i, byte b) {
-        this.a = b;
-        this.b = fc6Var;
-        this.c = i;
+    public /* synthetic */ ec6(k98 k98Var) {
+        this.a = k98Var;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:36:0x00cd A[LOOP:3: B:35:0x00cb->B:36:0x00cd, LOOP_END] */
-    @Override // org.telegram.tgnet.RequestDelegate
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        int size;
-        int i;
-        TLRPC.GroupCall groupCall;
-        switch (this.a) {
-            case 0:
-                fc6 fc6Var = this.b;
-                int i2 = this.c;
-                fc6Var.getClass();
-                hl.d3(new d66((Object) fc6Var, i2, (Object) tLObject, (Object) tL_error, (byte) 1));
+    @Override // ib9
+    public final boolean f0(View view) {
+        return false;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // mhc
+    public final Object g(Integer num, Object obj) {
+        return this.a.f((Long) obj);
+    }
+
+    @Override // ib9
+    public final void h(float f, float f2, int i, View view) {
+        int i2;
+        int i3;
+        int i4;
+        k98 k98Var = this.a;
+        eu euVar = k98Var.c;
+        ArrayList arrayList = k98Var.r;
+        uc6 uc6Var = ((sc6) view).f;
+        int i5 = k98Var.O;
+        int currentTime = ConnectionsManager.getInstance(i5).getCurrentTime();
+        HashSet hashSet = new HashSet();
+        int i6 = 0;
+        int i7 = 0;
+        while (true) {
+            if (i7 >= uc6Var.f.size()) {
                 break;
-            default:
-                fc6 fc6Var2 = this.b;
-                int i3 = this.c;
-                byte b = 0;
-                fc6Var2.F = false;
-                if (!(tLObject instanceof TLRPC.Updates)) {
-                    if (tL_error != null) {
-                        if (!"GROUPCALL_INVALID".equalsIgnoreCase(tL_error.text)) {
-                            fc6Var2.w(tL_error);
-                            break;
-                        } else {
-                            hl.d3(new dc6(fc6Var2, (byte) 4));
-                            break;
-                        }
-                    }
-                } else {
-                    TLRPC.Updates updates = (TLRPC.Updates) tLObject;
-                    ef7.s1(fc6Var2.e).j4(updates.users, false);
-                    ef7.s1(fc6Var2.e).c4(updates.chats, false);
-                    ArrayList y0 = ef7.y0(updates, TL_update.TL_updateGroupCall.class);
-                    int size2 = y0.size();
-                    int i4 = 0;
-                    while (i4 < size2) {
-                        Object obj = y0.get(i4);
-                        i4++;
-                        fc6Var2.s = ((TL_update.TL_updateGroupCall) obj).call;
-                    }
-                    hl.d3(new f66(fc6Var2, ef7.z0(updates, TL_update.TL_updateGroupCallMessage.class), (byte) 9));
-                    ef7.s1(fc6Var2.e).Y3(updates, false);
-                    boolean z = fc6Var2.q() || ((groupCall = fc6Var2.s) != null && groupCall.rtmp_stream);
-                    ArrayList y02 = ef7.y0(updates, TL_update.TL_updateGroupCallParticipants.class);
-                    int size3 = y02.size();
-                    int i5 = 0;
-                    while (i5 < size3) {
-                        Object obj2 = y02.get(i5);
-                        i5++;
-                        TL_update.TL_updateGroupCallParticipants tL_updateGroupCallParticipants = (TL_update.TL_updateGroupCallParticipants) obj2;
-                        if (tL_updateGroupCallParticipants.call.id == fc6Var2.j() && !z) {
-                            int i6 = 0;
-                            while (true) {
-                                if (i6 < tL_updateGroupCallParticipants.participants.size()) {
-                                    if (ig3.n(tL_updateGroupCallParticipants.participants.get(i6).peer) == fc6Var2.b) {
-                                        fc6Var2.y = tL_updateGroupCallParticipants.participants.get(i6);
-                                    } else {
-                                        i6++;
-                                    }
-                                }
-                            }
-                            if (fc6Var2.y != null) {
-                                ArrayList y03 = ef7.y0(updates, TL_update.TL_updateGroupCallConnection.class);
-                                size = y03.size();
-                                TLRPC.TL_dataJSON tL_dataJSON = null;
-                                i = 0;
-                                while (i < size) {
-                                    Object obj3 = y03.get(i);
-                                    i++;
-                                    tL_dataJSON = ((TL_update.TL_updateGroupCallConnection) obj3).params;
-                                }
-                                tn8.q(fc6Var2.f.id, new StringBuilder("[LivePlayer] joined call "));
-                                fc6Var2.x = true;
-                                if (!fc6Var2.w || !fc6Var2.c()) {
-                                    TL_phone.leaveGroupCall leavegroupcall = new TL_phone.leaveGroupCall();
-                                    leavegroupcall.call = fc6Var2.f;
-                                    leavegroupcall.source = i3;
-                                    ConnectionsManager.getInstance(fc6Var2.e).sendRequest(leavegroupcall, new cc6(fc6Var2, b));
-                                    break;
-                                } else {
-                                    fc6Var2.y(tL_dataJSON, z);
-                                    hl.d3(new dc6(fc6Var2, (byte) 0));
-                                    break;
-                                }
-                            }
-                        }
-                    }
-                    ArrayList y032 = ef7.y0(updates, TL_update.TL_updateGroupCallConnection.class);
-                    size = y032.size();
-                    TLRPC.TL_dataJSON tL_dataJSON2 = null;
-                    i = 0;
-                    while (i < size) {
-                    }
-                    tn8.q(fc6Var2.f.id, new StringBuilder("[LivePlayer] joined call "));
-                    fc6Var2.x = true;
-                    if (!fc6Var2.w) {
-                    }
-                    TL_phone.leaveGroupCall leavegroupcall2 = new TL_phone.leaveGroupCall();
-                    leavegroupcall2.call = fc6Var2.f;
-                    leavegroupcall2.source = i3;
-                    ConnectionsManager.getInstance(fc6Var2.e).sendRequest(leavegroupcall2, new cc6(fc6Var2, b));
-                }
-                break;
+            }
+            tc6 tc6Var = (tc6) uc6Var.f.get(i7);
+            long j = tc6Var.g;
+            if (j > 0 && currentTime - tc6Var.d <= ej5.b(i5, (int) j, 0)) {
+                hashSet.add(Integer.valueOf(tc6Var.a));
+            }
+            i7++;
         }
+        dd6 dd6Var = k98Var.Q;
+        long m = dd6Var != null ? dd6Var.m() : 0L;
+        int i8 = 0;
+        int i9 = 0;
+        while (true) {
+            i2 = -1;
+            if (i8 >= arrayList.size()) {
+                i3 = -1;
+                break;
+            }
+            tc6 tc6Var2 = (tc6) arrayList.get(i8);
+            if (tc6Var2.b || !tc6Var2.e || tc6Var2.g >= m) {
+                if (!hashSet.contains(Integer.valueOf(tc6Var2.a)) || (k98Var.x == uc6Var.b && (i4 = k98Var.y) != 0 && tc6Var2.a >= i4)) {
+                    i9++;
+                }
+            }
+            i8++;
+        }
+        if (i3 < 0) {
+            int i10 = 0;
+            while (true) {
+                if (i6 >= arrayList.size()) {
+                    break;
+                }
+                tc6 tc6Var3 = (tc6) arrayList.get(i6);
+                if (tc6Var3.b || !tc6Var3.e || tc6Var3.g >= m) {
+                    if (hashSet.contains(Integer.valueOf(tc6Var3.a))) {
+                        i2 = tc6Var3.a;
+                        break;
+                    }
+                    i10++;
+                }
+                i6++;
+            }
+            i9 = i10;
+        } else {
+            i2 = i3;
+        }
+        if (i2 < 0) {
+            return;
+        }
+        k98Var.x = uc6Var.b;
+        k98Var.y = i2;
+        k98Var.E = true;
+        gc9 itemAnimator = euVar.getItemAnimator();
+        euVar.setItemAnimator(null);
+        k98Var.d.h1(i9, euVar.getHeight() / 2, true);
+        k98Var.e.g(i9);
+        euVar.setItemAnimator(itemAnimator);
+    }
+
+    @Override // ib9
+    public final void H(View view, float f, float f2) {
     }
 }

@@ -1,217 +1,188 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.text.TextUtils;
-import java.io.File;
+import android.os.Bundle;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class g36 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ TLObject b;
-    public final /* synthetic */ int c;
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ LaunchActivity b;
+    public final /* synthetic */ byte[] c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ Integer e;
+    public final /* synthetic */ String f;
+    public final /* synthetic */ int h;
+    public final /* synthetic */ long n;
+    public final /* synthetic */ Object r;
+    public final /* synthetic */ Object s;
+    public final /* synthetic */ Object w;
 
-    public /* synthetic */ g36(int i, TLObject tLObject) {
-        this.a = (byte) 2;
-        this.c = i;
-        this.b = tLObject;
+    public /* synthetic */ g36(LaunchActivity launchActivity, Bundle bundle, byte[] bArr, int i, Integer num, String str, int i2, long j, ut utVar, e eVar) {
+        this.b = launchActivity;
+        this.r = bundle;
+        this.c = bArr;
+        this.d = i;
+        this.e = num;
+        this.f = str;
+        this.h = i2;
+        this.n = j;
+        this.s = utVar;
+        this.w = eVar;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:109:0x01c2  */
-    /* JADX WARN: Removed duplicated region for block: B:116:0x01f4 A[SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:35:0x00d0  */
+    /* JADX WARN: Removed duplicated region for block: B:37:0x0111  */
     @Override // java.lang.Runnable
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void run() {
-        boolean z;
-        String q0;
-        wrb wrbVar;
-        TLRPC.WallPaperSettings wallPaperSettings;
-        switch (this.a) {
+        TLRPC.Message message;
+        byte b = this.a;
+        Object obj = this.w;
+        Object obj2 = this.s;
+        Object obj3 = this.r;
+        switch (b) {
             case 0:
-                TLObject tLObject = this.b;
-                int i = this.c;
+                TLObject tLObject = (TLObject) obj3;
+                Integer num = (Integer) obj2;
+                Runnable runnable = (Runnable) obj;
                 String str = LaunchActivity.C1;
-                if (tLObject instanceof TLRPC.TL_boolTrue) {
-                    qu6.d0(i).H0(false, true, null);
-                    break;
+                if (tLObject instanceof TLRPC.messages_Messages) {
+                    ArrayList<TLRPC.Message> arrayList = ((TLRPC.messages_Messages) tLObject).messages;
+                    for (int i = 0; i < arrayList.size(); i++) {
+                        if (arrayList.get(i) != null && arrayList.get(i).id == this.e.intValue()) {
+                            message = arrayList.get(i);
+                            LaunchActivity launchActivity = this.b;
+                            long j = this.n;
+                            if (message == null) {
+                                int i2 = launchActivity.P;
+                                Integer valueOf = Integer.valueOf(message.id);
+                                int i3 = launchActivity.P;
+                                launchActivity.z0(i2, null, valueOf, null, Long.valueOf(a87.b2(i3, message, fg7.s1(i3).v2(a87.B0(message)), false)), num, this.c, fg7.s1(launchActivity.P).M0(Long.valueOf(-j)), runnable, this.f, this.d, this.h);
+                                break;
+                            } else {
+                                Bundle bundle = new Bundle();
+                                bundle.putLong("chat_id", -j);
+                                launchActivity.t0(w4c.F0(launchActivity, bundle));
+                                if (runnable != null) {
+                                    runnable.run();
+                                    break;
+                                }
+                            }
+                        }
+                    }
                 }
-                break;
-            case 1:
-                TLObject tLObject2 = this.b;
-                int i2 = this.c;
-                String str2 = LaunchActivity.C1;
-                if (tLObject2 instanceof TLRPC.TL_boolTrue) {
-                    qu6.d0(i2).H0(false, true, null);
-                    break;
+                message = null;
+                LaunchActivity launchActivity2 = this.b;
+                long j2 = this.n;
+                if (message == null) {
                 }
                 break;
             default:
-                int i3 = this.c;
-                TLObject tLObject3 = this.b;
-                xrb.C[i3] = false;
-                if (tLObject3 instanceof TL_account.TL_themes) {
-                    TL_account.TL_themes tL_themes = (TL_account.TL_themes) tLObject3;
-                    xrb.E[i3] = tL_themes.hash;
-                    xrb.D[i3] = (int) (System.currentTimeMillis() / 1000);
-                    ArrayList arrayList = new ArrayList();
-                    ArrayList arrayList2 = new ArrayList();
-                    int size = xrb.F.size();
-                    for (int i4 = 0; i4 < size; i4++) {
-                        wrb wrbVar2 = (wrb) xrb.F.get(i4);
-                        if (wrbVar2.G != null && wrbVar2.F == i3) {
-                            arrayList2.add(wrbVar2);
-                        } else if (wrbVar2.c0 != null) {
-                            for (int i5 = 0; i5 < wrbVar2.c0.size(); i5++) {
-                                vrb vrbVar = (vrb) wrbVar2.c0.get(i5);
-                                if (vrbVar.r != null && vrbVar.t == i3) {
-                                    arrayList2.add(vrbVar);
-                                }
-                            }
-                        }
-                    }
-                    int size2 = tL_themes.themes.size();
-                    boolean z2 = false;
-                    for (int i6 = 0; i6 < size2; i6++) {
-                        TLRPC.TL_theme tL_theme = tL_themes.themes.get(i6);
-                        if (tL_theme != null) {
-                            if (tL_theme.isDefault) {
-                                arrayList.add(tL_theme);
-                            }
-                            ArrayList<TLRPC.ThemeSettings> arrayList3 = tL_theme.settings;
-                            if (arrayList3 == null || arrayList3.size() <= 0) {
-                                String str3 = "remote" + tL_theme.id;
-                                HashMap hashMap = xrb.H;
-                                wrb wrbVar3 = (wrb) hashMap.get(str3);
-                                if (wrbVar3 == null) {
-                                    wrbVar3 = new wrb();
-                                    wrbVar3.F = i3;
-                                    wrbVar3.b = new File(a.h(), str3.concat(".attheme")).getAbsolutePath();
-                                    xrb.F.add(wrbVar3);
-                                    xrb.G.add(wrbVar3);
-                                    z2 = true;
-                                } else {
-                                    arrayList2.remove(wrbVar3);
-                                }
-                                wrbVar3.a = tL_theme.title;
-                                wrbVar3.G = tL_theme;
-                                hashMap.put(wrbVar3.k(), wrbVar3);
-                            } else {
-                                for (int i7 = 0; i7 < tL_theme.settings.size(); i7++) {
-                                    TLRPC.ThemeSettings themeSettings = tL_theme.settings.get(i7);
-                                    if (themeSettings != null && (q0 = xrb.q0(themeSettings)) != null && (wrbVar = (wrb) xrb.H.get(q0)) != null && wrbVar.c0 != null) {
-                                        vrb vrbVar2 = (vrb) wrbVar.d0.get(tL_theme.id);
-                                        if (vrbVar2 != null) {
-                                            if (!wrb.a(vrbVar2, themeSettings)) {
-                                                wrb.g(vrbVar2, themeSettings);
-                                                wrb wrbVar4 = xrb.I;
-                                                if (wrbVar4 == wrbVar && wrbVar4.Z == vrbVar2.a) {
-                                                    xrb.r1(false, false);
-                                                    wrb wrbVar5 = xrb.I;
-                                                    xrb.I1(wrbVar5, xrb.J == wrbVar5, -1, null);
+                final Bundle bundle2 = (Bundle) obj3;
+                final ut utVar = (ut) obj2;
+                final e eVar = (e) obj;
+                String str2 = LaunchActivity.C1;
+                final LaunchActivity launchActivity3 = this.b;
+                launchActivity3.getClass();
+                final ov1 ov1Var = new ov1(bundle2);
+                final byte[] bArr = this.c;
+                final int i4 = this.d;
+                final Integer num2 = this.e;
+                final String str3 = this.f;
+                final int i5 = this.h;
+                if (bArr != null) {
+                    ov1Var.k8 = bArr;
+                    ov1Var.e8 = i4;
+                } else if (num2 != null) {
+                    ov1Var.j8 = num2;
+                    ov1Var.e8 = i4;
+                } else {
+                    ov1Var.Kb(i4, i5, str3);
+                }
+                if (!((ActionBarLayout) (gl.P1() ? launchActivity3.r0 : launchActivity3.N())).S(ov1Var)) {
+                    final long j3 = this.n;
+                    if (j3 < 0) {
+                        TLRPC.TL_channels_getChannels tL_channels_getChannels = new TLRPC.TL_channels_getChannels();
+                        TLRPC.TL_inputChannel tL_inputChannel = new TLRPC.TL_inputChannel();
+                        tL_inputChannel.channel_id = -j3;
+                        tL_channels_getChannels.id.add(tL_inputChannel);
+                        utVar.b = new lm3(launchActivity3, ConnectionsManager.getInstance(launchActivity3.P).sendRequest(tL_channels_getChannels, new RequestDelegate() { // from class: c46
+                            @Override // org.telegram.tgnet.RequestDelegate
+                            public final void run(final TLObject tLObject2, TLRPC.TL_error tL_error) {
+                                String str4 = LaunchActivity.C1;
+                                final LaunchActivity launchActivity4 = LaunchActivity.this;
+                                launchActivity4.getClass();
+                                final ut utVar2 = utVar;
+                                final long j4 = j3;
+                                final int i6 = i4;
+                                final Integer num3 = num2;
+                                final byte[] bArr2 = bArr;
+                                final e eVar2 = eVar;
+                                final Bundle bundle3 = bundle2;
+                                final ov1 ov1Var2 = ov1Var;
+                                final String str5 = str3;
+                                final int i7 = i5;
+                                gl.d3(new Runnable() { // from class: d46
+                                    @Override // java.lang.Runnable
+                                    public final void run() {
+                                        String str6 = LaunchActivity.C1;
+                                        LaunchActivity launchActivity5 = LaunchActivity.this;
+                                        launchActivity5.getClass();
+                                        utVar2.c(false);
+                                        TLObject tLObject3 = tLObject2;
+                                        if (tLObject3 instanceof TLRPC.TL_messages_chats) {
+                                            TLRPC.TL_messages_chats tL_messages_chats = (TLRPC.TL_messages_chats) tLObject3;
+                                            if (!tL_messages_chats.chats.isEmpty()) {
+                                                fg7.s1(launchActivity5.P).c4(tL_messages_chats.chats, false);
+                                                TLRPC.Chat chat = tL_messages_chats.chats.get(0);
+                                                int i8 = i6;
+                                                if (chat != null && chat.forum) {
+                                                    launchActivity5.l0(-j4, Integer.valueOf(i8), null, num3, bArr2, null, 0, -1);
                                                 }
-                                                z2 = true;
+                                                e eVar3 = eVar2;
+                                                Bundle bundle4 = bundle3;
+                                                if (eVar3 == null || fg7.s1(launchActivity5.P).C(bundle4, eVar3, null, null)) {
+                                                    ov1 ov1Var3 = new ov1(bundle4);
+                                                    ov1Var2.Kb(i8, i7, str5);
+                                                    ((ActionBarLayout) launchActivity5.N()).S(ov1Var3);
+                                                    return;
+                                                }
+                                                return;
                                             }
-                                            TLRPC.WallPaper wallPaper = themeSettings.wallpaper;
-                                            vrbVar2.q = (wallPaper == null || (wallPaperSettings = wallPaper.settings) == null || !wallPaperSettings.motion) ? false : true;
-                                            arrayList2.remove(vrbVar2);
-                                        } else {
-                                            vrbVar2 = wrbVar.d(tL_theme, i3, i7);
-                                            TextUtils.isEmpty(vrbVar2.o);
                                         }
-                                        vrbVar2.z = tL_theme.isDefault;
+                                        launchActivity5.F0(ij.E(launchActivity5, ve6.M0(2131751411, null), ve6.M0(2131748641, null)));
                                     }
-                                }
+                                });
                             }
-                        }
-                    }
-                    int size3 = arrayList2.size();
-                    for (int i8 = 0; i8 < size3; i8++) {
-                        Object obj = arrayList2.get(i8);
-                        if (obj instanceof wrb) {
-                            wrb wrbVar6 = (wrb) obj;
-                            wrbVar6.s();
-                            xrb.G.remove(wrbVar6);
-                            HashMap hashMap2 = xrb.H;
-                            hashMap2.remove(wrbVar6.a);
-                            srb srbVar = wrbVar6.j0;
-                            if (srbVar != null) {
-                                srbVar.a();
-                            }
-                            xrb.F.remove(wrbVar6);
-                            new File(wrbVar6.b).delete();
-                            if (xrb.K == wrbVar6) {
-                                xrb.K = xrb.L;
-                            } else if (xrb.J == wrbVar6) {
-                                xrb.J = (wrb) hashMap2.get("Dark Blue");
-                                z = true;
-                                if (xrb.I == wrbVar6) {
-                                    xrb.t(z ? xrb.J : xrb.K, true, z);
-                                }
-                            }
-                            z = false;
-                            if (xrb.I == wrbVar6) {
-                            }
-                        } else if (obj instanceof vrb) {
-                            vrb vrbVar3 = (vrb) obj;
-                            if (xrb.j0(vrbVar3.b, vrbVar3, false) && xrb.I == vrbVar3.b) {
-                                xrb.r1(false, false);
-                                wrb wrbVar7 = xrb.I;
-                                xrb.I1(wrbVar7, xrb.J == wrbVar7, -1, null);
-                            }
-                        }
-                    }
-                    xrb.w1(true, false);
-                    Collections.sort(xrb.F, new ara((byte) 7));
-                    if (z2) {
-                        lq7.e().k(lq7.r4, new Object[0]);
-                    }
-                    qu6 d0 = qu6.d0(i3);
-                    SharedPreferences.Editor edit = a.b.getSharedPreferences("emojithemes_config_" + i3, 0).edit();
-                    edit.putInt("count", arrayList.size());
-                    for (int i9 = 0; i9 < arrayList.size(); i9++) {
-                        TLRPC.TL_theme tL_theme2 = (TLRPC.TL_theme) arrayList.get(i9);
-                        SerializedData serializedData = new SerializedData(tL_theme2.getObjectSize());
-                        tL_theme2.serializeToStream(serializedData);
-                        edit.putString("theme_" + i9, Utilities.f(serializedData.toByteArray()));
-                    }
-                    edit.apply();
-                    if (arrayList.isEmpty()) {
-                        d0.B0.clear();
-                        lq7.e().k(lq7.X4, new Object[0]);
-                        break;
-                    } else {
-                        ArrayList arrayList4 = new ArrayList();
-                        arrayList4.add(new xe2(qz3.b(i3)));
-                        for (int i10 = 0; i10 < arrayList.size(); i10++) {
-                            qz3 c = qz3.c(i3, (TLRPC.TL_theme) arrayList.get(i10));
-                            xe2 xe2Var = new xe2(c);
-                            if (c.f.size() >= 4) {
-                                arrayList4.add(xe2Var);
-                            }
-                        }
-                        kf2.s.c(new jq(d0, arrayList4, i3));
+                        }), (byte) 18);
                         break;
                     }
                 }
+                utVar.c(false);
                 break;
         }
     }
 
-    public /* synthetic */ g36(TLObject tLObject, int i, byte b) {
-        this.a = b;
-        this.b = tLObject;
-        this.c = i;
+    public /* synthetic */ g36(LaunchActivity launchActivity, TLObject tLObject, Integer num, Integer num2, byte[] bArr, long j, Runnable runnable, String str, int i, int i2) {
+        this.b = launchActivity;
+        this.r = tLObject;
+        this.e = num;
+        this.s = num2;
+        this.c = bArr;
+        this.n = j;
+        this.w = runnable;
+        this.f = str;
+        this.d = i;
+        this.h = i2;
     }
 }

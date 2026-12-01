@@ -1,38 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class dff extends aof {
-    private static final dff zzb;
-    private int zzd;
-    private int zze = 0;
-    private Object zzf;
-    private long zzg;
+public enum dff implements csd {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(0),
+    b(1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF23(2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF31(3);
 
-    static {
-        dff dffVar = new dff();
-        zzb = dffVar;
-        aof.e(dff.class, dffVar);
+    public final byte a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    dff(int i) {
+        this.a = i;
     }
 
-    @Override // aof
-    public final Object h(int i, aof aofVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new xpf(zzb, "\u0001\u0004\u0001\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001စ\u0000\u0002:\u0000\u00035\u0000\u00048\u0000", new Object[]{"zzf", "zze", "zzd", "zzg"});
-        }
-        if (i2 == 3) {
-            return new dff();
-        }
-        if (i2 == 4) {
-            return new bie(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+    @Override // csd
+    public final int zza() {
+        return this.a;
     }
 }

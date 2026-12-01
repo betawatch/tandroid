@@ -1,77 +1,56 @@
 // default package
 
-import android.util.DisplayMetrics;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
+import android.os.Build;
+import android.util.SparseBooleanArray;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class km4 extends GestureDetector.SimpleOnGestureListener {
-    public float a;
-    public float b;
-    public final /* synthetic */ mm4 c;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class km4 {
+    public final SparseBooleanArray a;
 
-    public km4(mm4 mm4Var) {
-        this.c = mm4Var;
+    public km4(SparseBooleanArray sparseBooleanArray) {
+        this.a = sparseBooleanArray;
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onDown(MotionEvent motionEvent) {
-        return true;
+    public final int a(int i) {
+        SparseBooleanArray sparseBooleanArray = this.a;
+        x1f.j(i, sparseBooleanArray.size());
+        return sparseBooleanArray.keyAt(i);
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        DisplayMetrics displayMetrics;
-        float f3;
-        mm4 mm4Var = this.c;
-        if (!mm4Var.f || mm4Var.n) {
-            return false;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        qta qtaVar = mm4Var.c.m;
-        if ((f / 7.0f) + ((float) qtaVar.i) >= mm4Var.getWidth() / 2.0f) {
-            displayMetrics = mm4Var.getResources().getDisplayMetrics();
-            f3 = 2.1474836E9f;
-        } else {
-            displayMetrics = mm4Var.getResources().getDisplayMetrics();
-            f3 = -2.1474836E9f;
+        if (obj instanceof km4) {
+            km4 km4Var = (km4) obj;
+            SparseBooleanArray sparseBooleanArray = km4Var.a;
+            int i = Build.VERSION.SDK_INT;
+            SparseBooleanArray sparseBooleanArray2 = this.a;
+            if (i >= 24) {
+                return sparseBooleanArray2.equals(sparseBooleanArray);
+            }
+            if (sparseBooleanArray2.size() == sparseBooleanArray.size()) {
+                for (int i2 = 0; i2 < sparseBooleanArray2.size(); i2++) {
+                    if (a(i2) == km4Var.a(i2)) {
+                    }
+                }
+                return true;
+            }
         }
-        qtaVar.i = mm4.a(displayMetrics, f3);
-        mm4Var.d.m.i = mm4.b(mm4Var.getResources().getDisplayMetrics(), (f2 / 10.0f) + ((float) mm4Var.d.m.i));
-        mm4Var.c.h();
-        mm4Var.d.h();
-        mm4Var.h = true;
-        return true;
+        return false;
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        mm4 mm4Var = this.c;
-        int i = mm4Var.G;
-        if (!mm4Var.n) {
-            hl.r(mm4Var.r);
+    public final int hashCode() {
+        int i = Build.VERSION.SDK_INT;
+        SparseBooleanArray sparseBooleanArray = this.a;
+        if (i >= 24) {
+            return sparseBooleanArray.hashCode();
         }
-        if (!mm4Var.f && (Math.abs(f) >= i || Math.abs(f2) >= i)) {
-            this.a = (float) mm4Var.c.m.i;
-            this.b = (float) mm4Var.d.m.i;
-            mm4Var.f = true;
+        int size = sparseBooleanArray.size();
+        for (int i2 = 0; i2 < sparseBooleanArray.size(); i2++) {
+            size = (size * 31) + a(i2);
         }
-        if (mm4Var.f && !mm4Var.n) {
-            mm4Var.c.m.i = (motionEvent2.getRawX() + this.a) - motionEvent.getRawX();
-            mm4Var.d.m.i = (motionEvent2.getRawY() + this.b) - motionEvent.getRawY();
-            mm4Var.c.h();
-            mm4Var.d.h();
-        }
-        return mm4Var.f;
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onSingleTapUp(MotionEvent motionEvent) {
-        mm4 mm4Var = this.c;
-        if (mm4Var.n || mm4Var.s) {
-            return false;
-        }
-        mm4Var.c(true);
-        return true;
+        return size;
     }
 }

@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-final class zzgd extends vjb implements kt4 {
+final class zzgd extends alb implements hu4 {
     Object zza;
     double zzb;
     int zzc;
@@ -11,22 +11,22 @@ final class zzgd extends vjb implements kt4 {
     private /* synthetic */ Object zzf;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzgd(zzge zzgeVar, long j, kx2 kx2Var) {
-        super(2, kx2Var);
+    public zzgd(zzge zzgeVar, long j, dy2 dy2Var) {
+        super(2, dy2Var);
         this.zzd = zzgeVar;
         this.zze = j;
     }
 
-    @Override // qf0
-    public final kx2 create(Object obj, kx2 kx2Var) {
-        zzgd zzgdVar = new zzgd(this.zzd, this.zze, kx2Var);
+    @Override // ag0
+    public final dy2 create(Object obj, dy2 dy2Var) {
+        zzgd zzgdVar = new zzgd(this.zzd, this.zze, dy2Var);
         zzgdVar.zzf = obj;
         return zzgdVar;
     }
 
-    @Override // kt4
+    @Override // hu4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzgd) create((zzhk) obj, (kx2) obj2)).invokeSuspend(edc.a);
+        return ((zzgd) create((zzhk) obj, (dy2) obj2)).invokeSuspend(jec.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:15:0x00bb, code lost:
@@ -37,7 +37,7 @@ final class zzgd extends vjb implements kt4 {
     
         if (r14 == r6) goto L35;
      */
-    @Override // qf0
+    @Override // ag0
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -57,19 +57,19 @@ final class zzgd extends vjb implements kt4 {
         zzfp zzfpVar2;
         zzds zzdsVar2;
         int i = this.zzc;
-        edc edcVar = edc.a;
-        gy2 gy2Var = gy2.a;
+        jec jecVar = jec.a;
+        zy2 zy2Var = zy2.a;
         try {
             if (i == 0) {
-                e2f.b(obj);
+                l3f.b(obj);
                 zzhkVar = (zzhk) this.zzf;
                 zzge zzgeVar = this.zzd;
                 zzdvVar = zzgeVar.zzb;
                 zzdsVar = zzdv.zzb;
-                if (!xt5.a(zzdvVar, zzdsVar)) {
+                if (!vu5.a(zzdvVar, zzdsVar)) {
                     zzdvVar2 = zzgeVar.zzb;
                     zzdrVar2 = zzdv.zzd;
-                    if (!xt5.a(zzdvVar2, zzdrVar2)) {
+                    if (!vu5.a(zzdvVar2, zzdrVar2)) {
                         zzdtVar = zzdv.zzc;
                         zzgeVar.zzb = zzdtVar;
                         double d3 = this.zze;
@@ -81,23 +81,23 @@ final class zzgd extends vjb implements kt4 {
                         this.zzb = d;
                         this.zzc = 1;
                         obj = zzfpVar.zzp((long) d4, this);
-                        if (obj != gy2Var) {
+                        if (obj != zy2Var) {
                             zzhkVar2 = zzhkVar;
                         }
-                        return gy2Var;
+                        return zy2Var;
                     }
                 }
-                return edcVar;
+                return jecVar;
             }
             if (i == 1) {
                 d = this.zzb;
                 zzhkVar = (zzhk) this.zza;
                 zzhkVar2 = (zzhk) this.zzf;
-                e2f.b(obj);
+                l3f.b(obj);
             } else if (i == 2) {
                 d2 = this.zzb;
                 zzhkVar3 = (zzhk) this.zzf;
-                e2f.b(obj);
+                l3f.b(obj);
                 zzxn zzxnVar = (zzxn) obj;
                 zzge zzgeVar2 = this.zzd;
                 zzgeVar2.zzc = zzxnVar;
@@ -107,14 +107,14 @@ final class zzgd extends vjb implements kt4 {
                 obj = zzfpVar2.zzn(zzxnVar, (long) d2, this);
             } else {
                 if (i != 3) {
-                    e2f.b(obj);
+                    l3f.b(obj);
                     zzge zzgeVar3 = this.zzd;
                     zzdsVar2 = zzdv.zzb;
                     zzgeVar3.zzb = zzdsVar2;
-                    return edcVar;
+                    return jecVar;
                 }
                 zzhkVar3 = (zzhk) this.zzf;
-                e2f.b(obj);
+                l3f.b(obj);
                 this.zzf = null;
                 this.zzc = 4;
             }
@@ -123,7 +123,7 @@ final class zzgd extends vjb implements kt4 {
             this.zzb = d;
             this.zzc = 2;
             obj = ((zzhf) obj).zza(zzhkVar, this);
-            if (obj != gy2Var) {
+            if (obj != zy2Var) {
                 zzhkVar3 = zzhkVar2;
                 d2 = d;
                 zzxn zzxnVar2 = (zzxn) obj;
@@ -134,7 +134,7 @@ final class zzgd extends vjb implements kt4 {
                 this.zzc = 3;
                 obj = zzfpVar2.zzn(zzxnVar2, (long) d2, this);
             }
-            return gy2Var;
+            return zy2Var;
         } catch (zzcg e) {
             zzge zzgeVar4 = this.zzd;
             zzdrVar = zzdv.zzd;

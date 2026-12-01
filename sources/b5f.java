@@ -1,22 +1,52 @@
 // default package
 
-import java.util.Date;
-import org.json.JSONObject;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
 public abstract class b5f {
-    public static er9 a(String str) {
-        JSONObject jSONObject = new JSONObject(str);
-        String a = a4f.a(jSONObject.getString("id"));
-        long j = jSONObject.getLong("created");
-        jSONObject.getBoolean("livemode");
-        String str2 = "card".equals(a4f.a(jSONObject.getString(TeXSymbolParser.TYPE_ATTR))) ? "card" : null;
-        Boolean valueOf = Boolean.valueOf(jSONObject.getBoolean("used"));
-        JSONObject jSONObject2 = jSONObject.getJSONObject("card");
-        bd1 bd1Var = new bd1(null, Integer.valueOf(jSONObject2.getInt("exp_month")), Integer.valueOf(jSONObject2.getInt("exp_year")), null, a4f.a(jSONObject2.optString("name")), a4f.a(jSONObject2.optString("address_line1")), a4f.a(jSONObject2.optString("address_line2")), a4f.a(jSONObject2.optString("address_city")), a4f.a(jSONObject2.optString("address_state")), a4f.a(jSONObject2.optString("address_zip")), a4f.a(jSONObject2.optString("address_country")), c4f.a(a4f.a(jSONObject2.optString("brand"))), a4f.a(jSONObject2.optString("last4")), a4f.a(jSONObject2.optString("fingerprint")), c4f.b(a4f.a(jSONObject2.optString("funding"))), a4f.a(jSONObject2.optString("country")), a4f.a(jSONObject2.optString("currency")));
-        new Date(j * 1000);
-        return new er9(a, valueOf, bd1Var, str2);
+    public static String a(String str, Object... objArr) {
+        int indexOf;
+        String sb;
+        String valueOf = String.valueOf(str);
+        int i = 0;
+        for (int i2 = 0; i2 < objArr.length; i2++) {
+            Object obj = objArr[i2];
+            if (obj == null) {
+                sb = "null";
+            } else {
+                try {
+                    sb = obj.toString();
+                } catch (Exception e) {
+                    String str2 = obj.getClass().getName() + '@' + Integer.toHexString(System.identityHashCode(obj));
+                    Logger.getLogger("com.google.common.base.Strings").log(Level.WARNING, "Exception during lenientFormat for ".concat(str2), (Throwable) e);
+                    StringBuilder p = yo8.p("<", str2, " threw ");
+                    p.append(e.getClass().getName());
+                    p.append(">");
+                    sb = p.toString();
+                }
+            }
+            objArr[i2] = sb;
+        }
+        StringBuilder sb2 = new StringBuilder(valueOf.length() + (objArr.length << 4));
+        int i3 = 0;
+        while (i < objArr.length && (indexOf = valueOf.indexOf("%s", i3)) != -1) {
+            sb2.append((CharSequence) valueOf, i3, indexOf);
+            sb2.append(objArr[i]);
+            i3 = indexOf + 2;
+            i++;
+        }
+        sb2.append((CharSequence) valueOf, i3, valueOf.length());
+        if (i < objArr.length) {
+            sb2.append(" [");
+            sb2.append(objArr[i]);
+            for (int i4 = i + 1; i4 < objArr.length; i4++) {
+                sb2.append(", ");
+                sb2.append(objArr[i4]);
+            }
+            sb2.append(']');
+        }
+        return sb2.toString();
     }
 }

@@ -1,83 +1,147 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Outline;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.os.Build;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class pl9 implements gn9 {
-    public final /* synthetic */ v27 a;
-    public final /* synthetic */ mk0 b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ em9 d;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class pl9 extends Drawable implements Drawable.Callback {
+    public final Drawable a;
+    public final Paint b;
+    private final Path c;
+    public final RectF d;
+    public final Outline e;
+    public boolean f;
+    public final boolean h;
+    public boolean n;
 
-    public pl9(em9 em9Var, v27 v27Var, mk0 mk0Var, String str) {
-        this.d = em9Var;
-        this.a = v27Var;
-        this.b = mk0Var;
-        this.c = str;
+    public pl9(Drawable drawable) {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.c = new Path();
+        this.d = new RectF();
+        this.e = new Outline();
+        this.f = true;
+        this.a = drawable;
+        drawable.setCallback(this);
+        paint.setColor(0);
+        this.h = true;
+        a(ctb.I.o());
     }
 
-    @Override // gn9
-    public final void a() {
-        v27 v27Var = this.a;
-        v27Var.a = (byte) 3;
-        em9 em9Var = this.d;
-        em9Var.h4.remove(v27Var);
-        em9Var.t3.remove(this.b);
-        em9Var.g3.O(true);
-        em9Var.p3.onContentChanged();
+    public final void a(boolean z) {
+        this.n = z;
+        this.b.setShadowLayer(gl.M(12.0f), 0.0f, gl.M(4.0f), ctb.p1(z ? 0.3f : 0.1f, -16777216));
     }
 
-    @Override // gn9
-    public final void e(TLRPC.Document document) {
-        String str = this.c;
-        document.localPath = str;
-        em9 em9Var = this.d;
-        zc4.H(em9Var.n3).f0(str, document);
-        v27 v27Var = this.a;
-        v27Var.h = document;
-        v27Var.a = (byte) 2;
-        TL_iv.PageBlock pageBlock = this.b.b;
-        if (pageBlock instanceof TL_iv.pageBlockDocument) {
-            ((TL_iv.pageBlockDocument) pageBlock).document_id = document.id;
+    /* JADX WARN: Removed duplicated region for block: B:13:0x0042  */
+    /* JADX WARN: Removed duplicated region for block: B:15:0x0048  */
+    @Override // android.graphics.drawable.Drawable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void draw(Canvas canvas) {
+        float radius;
+        if (this.h && this.n != ctb.I.o()) {
+            a(!this.n);
         }
-        em9Var.h4.remove(v27Var);
-        em9Var.g3.O(false);
-        em9Var.p3.onContentChanged();
-    }
-
-    @Override // gn9
-    public final void g(float f) {
-        this.a.f = f;
-        mk0 mk0Var = this.b;
-        em9 em9Var = this.d;
-        View F1 = em9Var.F1(mk0Var);
-        if (F1 instanceof nj9) {
-            nj9 nj9Var = (nj9) F1;
-            nj9Var.g(nj9Var.i());
-            nj9Var.m();
-            nj9Var.n(false);
-            nj9Var.requestLayout();
-            nj9Var.invalidate();
+        boolean z = this.f;
+        Drawable drawable = this.a;
+        if (z) {
+            Outline outline = this.e;
+            this.c.reset();
+            Rect bounds = getBounds();
+            RectF rectF = this.d;
+            rectF.set(bounds);
+            if (Build.VERSION.SDK_INT >= 24) {
+                try {
+                    drawable.getOutline(outline);
+                    radius = outline.getRadius();
+                } catch (Throwable unused) {
+                }
+                Path path = this.c;
+                if (radius <= 0.0f) {
+                    path.addRoundRect(rectF, radius, radius, Path.Direction.CW);
+                } else {
+                    path.addRect(rectF, Path.Direction.CW);
+                }
+                this.f = false;
+            }
+            radius = -1.0f;
+            Path path2 = this.c;
+            if (radius <= 0.0f) {
+            }
+            this.f = false;
         }
-        em9Var.p3.onContentChanged();
+        canvas.drawPath(this.c, this.b);
+        drawable.draw(canvas);
     }
 
-    @Override // gn9
-    public final void c(TLRPC.Photo photo) {
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -3;
     }
 
-    @Override // gn9
-    public final void d(TLRPC.Document document) {
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void invalidateDrawable(Drawable drawable) {
+        invalidateSelf();
     }
 
-    @Override // gn9
-    public final void f(TLRPC.Document document) {
+    @Override // android.graphics.drawable.Drawable
+    public final boolean isStateful() {
+        return this.a.isStateful();
     }
 
-    @Override // gn9
-    public final void b(int i, int i2) {
+    @Override // android.graphics.drawable.Drawable
+    public final void jumpToCurrentState() {
+        this.a.jumpToCurrentState();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void onBoundsChange(Rect rect) {
+        this.a.setBounds(rect);
+        this.f = true;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final boolean onStateChange(int[] iArr) {
+        return this.a.setState(iArr);
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
+        scheduleSelf(runnable, j);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setHotspot(float f, float f2) {
+        this.a.setHotspot(f, f2);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setHotspotBounds(int i, int i2, int i3, int i4) {
+        this.a.setHotspotBounds(i, i2, i3, i4);
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
+        unscheduleSelf(runnable);
     }
 }

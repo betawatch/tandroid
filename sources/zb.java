@@ -1,129 +1,35 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.TextUtils;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class zb extends FrameLayout {
-    public final trb a;
-    public final ImageView b;
-    public final FrameLayout.LayoutParams c;
-    public final FrameLayout.LayoutParams d;
-    public final TextView e;
-    public final TextView f;
-    public final TextView h;
-
-    public zb(Context context, trb trbVar) {
-        super(context);
-        this.a = trbVar;
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-        imageView.setColorFilter(new PorterDuffColorFilter(-1, mode));
-        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
-        imageView.setScaleType(scaleType);
-        FrameLayout.LayoutParams d = rwe.d(28, 28.0f, 51, 17.0f, 14.33f, 0.0f, 0.0f);
-        this.c = d;
-        addView(imageView, d);
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        FrameLayout.LayoutParams d2 = rwe.d(-1, -2.0f, 55, 62.0f, 10.0f, 40.0f, 8.66f);
-        this.d = d2;
-        addView(linearLayout, d2);
-        TextView textView = new TextView(context);
-        this.e = textView;
-        tn8.v(textView, 1, 15.0f);
-        vsb.X(textView, xrb.G6, trbVar);
-        TextView m = tn8.m(linearLayout, textView, rwe.t(-1, -2, 55, 0, 0, 0, 0), context);
-        this.f = m;
-        m.setTextSize(1, 14.0f);
-        vsb.X(m, xrb.z6, trbVar);
-        linearLayout.addView(m, rwe.t(-1, -2, 55, 0, 3, 0, 0));
-        ImageView imageView2 = new ImageView(context);
-        vsb.s(imageView2, xrb.M6, trbVar, mode);
-        imageView2.setImageResource(R.drawable.msg_arrowright);
-        imageView2.setScaleType(scaleType);
-        addView(imageView2, rwe.d(24, 24.0f, 21, 0.0f, 0.0f, 10.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.h = textView2;
-        textView2.setTextColor(-1);
-        int M = hl.M(4.0f);
-        int i = xrb.lk;
-        ShapeDrawable b0 = xrb.b0(M, xrb.v0(i, trbVar));
-        rsb M2 = vsb.M(i);
-        textView2.setBackground(b0);
-        vsb.j(textView2, b0, M2, null, trbVar);
-        textView2.setTextSize(1, 13.0f);
-        textView2.setTypeface(hl.o());
-        textView2.setPadding(hl.M(5.0f), 0, hl.M(4.0f), 0);
-        textView2.setGravity(17);
-        textView2.setVisibility(8);
-        addView(textView2, rwe.d(-2, 18.0f, 21, 0.0f, 0.0f, 35.33f, 0.0f));
+public final class zb extends edc {
+    static {
+        edc.h(new zb());
     }
 
-    public final void a(int i, int i2, CharSequence charSequence, CharSequence charSequence2) {
-        ImageView imageView = this.b;
-        imageView.setImageResource(i2);
-        ShapeDrawable b0 = xrb.b0(hl.M(9.0f), i);
-        int i3 = xrb.lk;
-        trb trbVar = this.a;
-        if (i == xrb.v0(i3, trbVar)) {
-            vsb.B(imageView, b0, vsb.M(i3), trbVar);
-        } else {
-            imageView.setBackground(b0);
-        }
-        TextView textView = this.e;
-        textView.setText(charSequence);
-        boolean isEmpty = TextUtils.isEmpty(charSequence2);
-        TextView textView2 = this.f;
-        FrameLayout.LayoutParams layoutParams = this.c;
-        FrameLayout.LayoutParams layoutParams2 = this.d;
-        if (isEmpty) {
-            layoutParams.topMargin = hl.M(10.0f);
-            layoutParams.bottomMargin = hl.M(10.0f);
-            textView.setTypeface(null);
-            textView.setTextSize(1, 16.0f);
-            layoutParams2.topMargin = 0;
-            layoutParams2.bottomMargin = 0;
-            layoutParams2.gravity = 23;
-            textView2.setVisibility(8);
-            return;
-        }
-        layoutParams.topMargin = hl.M(14.33f);
-        layoutParams.bottomMargin = hl.M(10.0f);
-        textView.setTypeface(hl.o());
-        textView.setTextSize(1, 15.0f);
-        layoutParams2.topMargin = hl.M(10.0f);
-        layoutParams2.bottomMargin = hl.M(8.66f);
-        layoutParams2.gravity = 55;
-        textView2.setText(charSequence2);
-        textView2.setVisibility(0);
+    public static fdc i(int i, String str, String str2) {
+        fdc L = fdc.L(zb.class);
+        L.k = i;
+        L.m = str;
+        L.n = str2;
+        return L;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    @Override // edc
+    public final void b(View view, fdc fdcVar, boolean z, oec oecVar, tec tecVar) {
+        ((ac) view).a(fdcVar.k, fdcVar.m, fdcVar.n);
     }
 
-    public void setPercent(CharSequence charSequence) {
-        boolean isEmpty = TextUtils.isEmpty(charSequence);
-        TextView textView = this.h;
-        if (isEmpty) {
-            textView.setVisibility(8);
-        } else {
-            textView.setVisibility(0);
-            textView.setText(charSequence);
-        }
+    @Override // edc
+    public final View d(Context context, tb9 tb9Var, int i, ysb ysbVar) {
+        return new ac(ysbVar, context, false);
+    }
+
+    @Override // edc
+    public final boolean f() {
+        return false;
     }
 }

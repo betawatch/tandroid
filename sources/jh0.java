@@ -1,24 +1,105 @@
 // default package
 
-import android.app.PendingIntent;
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.io.Closeable;
+import java.nio.channels.WritableByteChannel;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.NoSuchElementException;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class jh0 extends c4 {
-    public static final Parcelable.Creator<jh0> CREATOR = new had((byte) 18);
-    public final PendingIntent a;
+public abstract class jh0 implements uw2, Iterator, Closeable {
+    public static final ih0 c = new ih0("eof ");
+    public cz0 a;
+    public ArrayList b;
 
-    public jh0(PendingIntent pendingIntent) {
-        r0f.h(pendingIntent);
-        this.a = pendingIntent;
+    static {
+        oh6.a(jh0.class);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.k(parcel, 1, this.a, i);
-        u2f.s(parcel, r);
+    public final void a(cz0 cz0Var) {
+        if (cz0Var != null) {
+            this.b = new ArrayList(this.b);
+            cz0Var.setParent(this);
+            this.b.add(cz0Var);
+        }
+    }
+
+    public final long b() {
+        long j = 0;
+        for (int i = 0; i < this.b.size(); i++) {
+            j += ((cz0) this.b.get(i)).getSize();
+        }
+        return j;
+    }
+
+    public final void c(WritableByteChannel writableByteChannel) {
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((cz0) obj).getBox(writableByteChannel);
+        }
+    }
+
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
+        throw null;
+    }
+
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        cz0 cz0Var = this.a;
+        ih0 ih0Var = c;
+        if (cz0Var == ih0Var) {
+            return false;
+        }
+        if (cz0Var != null) {
+            return true;
+        }
+        try {
+            if (cz0Var == null || cz0Var == ih0Var) {
+                this.a = ih0Var;
+                throw new NoSuchElementException();
+            }
+            this.a = cz0Var;
+            return true;
+        } catch (NoSuchElementException unused) {
+            this.a = ih0Var;
+            return false;
+        }
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        cz0 cz0Var = this.a;
+        ih0 ih0Var = c;
+        if (cz0Var != null && cz0Var != ih0Var) {
+            this.a = null;
+            return cz0Var;
+        }
+        this.a = ih0Var;
+        b95.m();
+        return null;
+    }
+
+    @Override // java.util.Iterator
+    public final void remove() {
+        throw new UnsupportedOperationException();
+    }
+
+    public String toString() {
+        StringBuilder sb = new StringBuilder(getClass().getSimpleName());
+        sb.append("[");
+        for (int i = 0; i < this.b.size(); i++) {
+            if (i > 0) {
+                sb.append(";");
+            }
+            sb.append(((cz0) this.b.get(i)).toString());
+        }
+        sb.append("]");
+        return sb.toString();
     }
 }

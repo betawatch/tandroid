@@ -1,67 +1,49 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class z97 implements Runnable {
-    public final /* synthetic */ byte a = 2;
-    public final /* synthetic */ ef7 b;
-    public final /* synthetic */ ArrayList c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ long e;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class z97 extends yc2 {
+    public int Md;
+    public int Nd;
+    public int Od;
+    public final /* synthetic */ aa7 Pd;
 
-    public /* synthetic */ z97(ef7 ef7Var, long j, long j2, ArrayList arrayList) {
-        this.b = ef7Var;
-        this.d = j;
-        this.e = j2;
-        this.c = arrayList;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public z97(aa7 aa7Var, Context context, int i, ysb ysbVar) {
+        super(context, i, true, null, ysbVar);
+        this.Pd = aa7Var;
+        this.Md = ConnectionsManager.DEFAULT_DATACENTER_ID;
+        this.Nd = ConnectionsManager.DEFAULT_DATACENTER_ID;
+        this.Od = -1;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ef7 ef7Var = this.b;
-        switch (b) {
-            case 0:
-                uh7 messagesStorage = ef7Var.getMessagesStorage();
-                int i = (int) this.e;
-                long j = this.d;
-                ArrayList arrayList = this.c;
-                ef7Var.getMessagesStorage().T1(j, -j, arrayList, messagesStorage.P0(j, arrayList, false, true, 5, i));
-                break;
-            case 1:
-                ef7 ef7Var2 = this.b;
-                ArrayList arrayList2 = this.c;
-                long j2 = this.d;
-                hl.d3(new y97(ef7Var2, arrayList2, j2, (byte) 1));
-                uh7 messagesStorage2 = ef7Var2.getMessagesStorage();
-                long j3 = this.e;
-                messagesStorage2.F(arrayList2, j3);
-                ef7Var2.getMessagesStorage().T1(j3, j2, arrayList2, ef7Var2.getMessagesStorage().P0(j3, arrayList2, false, true, 0, 0));
-                break;
-            default:
-                p2c p2cVar = ef7Var.getMessagesController().h4;
-                long j4 = this.d;
-                long j5 = this.e;
-                p2cVar.B(0, j4, j5, false);
-                ef7Var.getMessagesStorage().j2(0, j4, j5, false);
-                ef7Var.getNotificationCenter().k(lq7.c5, Long.valueOf(j4), Long.valueOf(j5), 0, this.c);
-                break;
+    @Override // yc2
+    public final kua Y2() {
+        return kua.d(1, this, this.Pd.F);
+    }
+
+    @Override // android.view.View
+    public final boolean isPressed() {
+        return false;
+    }
+
+    @Override // yc2, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        if (!this.vb.x0 || i2 == 0 || this.Md == Integer.MAX_VALUE || i4 == 0 || this.Nd == Integer.MAX_VALUE) {
+            return;
         }
-    }
-
-    public /* synthetic */ z97(ef7 ef7Var, long j, ArrayList arrayList, long j2) {
-        this.b = ef7Var;
-        this.d = j;
-        this.c = arrayList;
-        this.e = j2;
-    }
-
-    public /* synthetic */ z97(ef7 ef7Var, ArrayList arrayList, long j, long j2) {
-        this.b = ef7Var;
-        this.c = arrayList;
-        this.d = j;
-        this.e = j2;
+        if (this.Od == (getMessageObject() == null ? 0 : getMessageObject().e1())) {
+            if (!this.Pd.A0) {
+                setTranslationY(-(i2 - this.Md));
+                animate().translationY(0.0f).setDuration(320L).setInterpolator(q53.h).start();
+            }
+            this.Md = getTop();
+            this.Nd = getBottom();
+            this.Od = getMessageObject() != null ? getMessageObject().e1() : 0;
+        }
     }
 }

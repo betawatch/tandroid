@@ -1,13 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class yo1 implements fgc {
-    public /* synthetic */ yo1(cv1 cv1Var) {
+public final /* synthetic */ class yo1 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ov1 b;
+    public final /* synthetic */ TLRPC.TL_attachMenuBot c;
+    public final /* synthetic */ TLRPC.User d;
+
+    public /* synthetic */ yo1(ov1 ov1Var, TLRPC.TL_attachMenuBot tL_attachMenuBot, TLRPC.User user, byte b) {
+        this.a = b;
+        this.b = ov1Var;
+        this.c = tL_attachMenuBot;
+        this.d = user;
     }
 
-    @Override // fgc
-    public final Object run() {
-        return Boolean.valueOf(frb.c() && oa6.e(65536));
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        TLRPC.User user = this.d;
+        TLRPC.TL_attachMenuBot tL_attachMenuBot = this.c;
+        ov1 ov1Var = this.b;
+        switch (b) {
+            case 0:
+                gl.d3(new fp1(ov1Var, tL_error, tL_attachMenuBot, user));
+                break;
+            default:
+                gl.d3(new fp1(ov1Var, tL_attachMenuBot, tL_error, user));
+                break;
+        }
     }
 }

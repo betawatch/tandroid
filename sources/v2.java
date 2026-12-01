@@ -2,15 +2,15 @@
 
 import java.util.ListIterator;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class v2 extends tdc implements ListIterator {
+public abstract class v2 extends yec implements ListIterator {
     public final int b;
     public int c;
 
     public v2(int i, int i2) {
         super((byte) 0);
-        u0f.m(i2, i);
+        x1f.m(i2, i);
         this.b = i;
         this.c = i2;
     }
@@ -35,7 +35,7 @@ public abstract class v2 extends tdc implements ListIterator {
     @Override // java.util.Iterator, java.util.ListIterator
     public final Object next() {
         if (!hasNext()) {
-            d85.m();
+            b95.m();
             return null;
         }
         int i = this.c;
@@ -51,7 +51,7 @@ public abstract class v2 extends tdc implements ListIterator {
     @Override // java.util.ListIterator
     public final Object previous() {
         if (!hasPrevious()) {
-            d85.m();
+            b95.m();
             return null;
         }
         int i = this.c - 1;

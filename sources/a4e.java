@@ -1,27 +1,82 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.wearable.ConnectionConfiguration;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class a4e extends c4 {
-    public static final Parcelable.Creator<a4e> CREATOR = new xyd((byte) 22);
-    public final int a;
-    public final ConnectionConfiguration[] b;
-
-    public a4e(int i, ConnectionConfiguration[] connectionConfigurationArr) {
-        this.a = i;
-        this.b = connectionConfigurationArr;
+public abstract class a4e {
+    public static Object a(int i) {
+        if (i >= 2 && i <= 1073741824 && Integer.highestOneBit(i) == i) {
+            return i <= 256 ? new byte[i] : i <= 65536 ? new short[i] : new int[i];
+        }
+        ue6.j(mm9.j(i, "must be power of 2 between 2^1 and 2^30: "));
+        return null;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        u2f.o(parcel, 3, this.b, i);
-        u2f.s(parcel, r);
+    public static int b(int i, int i2, int i3) {
+        return (i & (~i3)) | (i2 & i3);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:12:0x002a, code lost:
+    
+        r6 = r6 & r11;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:13:0x002b, code lost:
+    
+        if (r5 != (-1)) goto L16;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:14:0x002d, code lost:
+    
+        e(r1, r6, r12);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:15:0x0030, code lost:
+    
+        return r2;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:17:0x0031, code lost:
+    
+        r13[r5] = b(r13[r5], r6, r11);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:18:0x0039, code lost:
+    
+        return r2;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static int c(Object obj, Object obj2, int i, Object obj3, int[] iArr, Object[] objArr, Object[] objArr2) {
+        int b = aue.b(obj);
+        int i2 = b & i;
+        int d = d(i2, obj3);
+        if (d != 0) {
+            int i3 = ~i;
+            int i4 = b & i3;
+            int i5 = -1;
+            while (true) {
+                int i6 = d - 1;
+                int i7 = iArr[i6];
+                if ((i7 & i3) != i4 || !p0f.a(obj, objArr[i6]) || (objArr2 != null && !p0f.a(obj2, objArr2[i6]))) {
+                    int i8 = i7 & i;
+                    if (i8 == 0) {
+                        break;
+                    }
+                    i5 = i6;
+                    d = i8;
+                }
+            }
+        }
+        return -1;
+    }
+
+    public static int d(int i, Object obj) {
+        return obj instanceof byte[] ? ((byte[]) obj)[i] & 255 : obj instanceof short[] ? ((short[]) obj)[i] & 65535 : ((int[]) obj)[i];
+    }
+
+    public static void e(int i, int i2, Object obj) {
+        if (obj instanceof byte[]) {
+            ((byte[]) obj)[i] = (byte) i2;
+        } else if (obj instanceof short[]) {
+            ((short[]) obj)[i] = (short) i2;
+        } else {
+            ((int[]) obj)[i] = i2;
+        }
     }
 }

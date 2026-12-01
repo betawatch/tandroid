@@ -1,50 +1,63 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class z05 {
-    public final float a;
-    public final int b;
-    public final float c;
-    public final int d;
-    public final float e;
-    public final int f;
-    public final float g;
-    public final float h;
-    public final float i;
-    public final float j;
-    public final float k;
-    public final int l;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 
-    public z05(float f, int i, float f2, int i2, float f3, int i3, float f4, float f5, float f6, float f7, float f8, int i4) {
-        this.a = f;
-        this.b = i;
-        this.c = f2;
-        this.d = i2;
-        this.e = f3;
-        this.f = i3;
-        this.g = f4;
-        this.h = f5;
-        this.i = f6;
-        this.j = f7;
-        this.k = f8;
-        this.l = i4;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public abstract class z05 extends Drawable {
+    public final Rect a = new Rect();
+    public b25 b = k15.f();
+    public int c = nr7.d4;
+    public float d;
+    public float e;
+
+    public abstract void a();
+
+    public void b(Rect rect) {
+        rect.set(getBounds());
     }
 
-    public final boolean a() {
-        if (this.e <= 0.05f || (this.f >>> 24) == 0) {
-            return false;
+    public int c() {
+        return 0;
+    }
+
+    public int d() {
+        return 0;
+    }
+
+    public abstract boolean e();
+
+    public abstract void f(int i);
+
+    public abstract void g(b25 b25Var);
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getAlpha() {
+        return this.c;
+    }
+
+    public final void i(float f, float f2) {
+        if (this.d == f && this.e == f2) {
+            return;
         }
-        return this.g > 0.0f || this.h > 0.0f || this.i > 0.0f;
+        this.d = f;
+        this.e = f2;
+        h();
     }
 
-    public final boolean b() {
-        float f = this.g;
-        float f2 = this.i;
-        return f == f2 && this.h == f2;
+    public abstract boolean j();
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        if (this.c != i) {
+            this.c = i;
+            f(i);
+        }
     }
 
-    public z05(float f, int i, float f2, int i2, float f3, int i3, float f4, float f5, float f6, float f7) {
-        this(f, i, f2, i2, f3, i3, f4, f5, f6, f7, 0.0f, 0);
+    public abstract void updateColors();
+
+    public void h() {
     }
 }

@@ -1,37 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class wf0 extends xf0 {
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public wf0(String str, String str2) {
-        super(new uf0(str, r3), (Character) '=');
-        char[] charArray = str2.toCharArray();
-        u0f.f(charArray.length == 64);
+import android.animation.ValueAnimator;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class wf0 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zf0 b;
+
+    public /* synthetic */ wf0(zf0 zf0Var, byte b) {
+        this.a = b;
+        this.b = zf0Var;
     }
 
-    @Override // xf0
-    public final void b(StringBuilder sb, byte[] bArr, int i) {
-        int i2 = 0;
-        u0f.n(0, i, bArr.length);
-        for (int i3 = i; i3 >= 3; i3 -= 3) {
-            int i4 = i2 + 2;
-            int i5 = ((bArr[i2] & 255) << 16) | ((bArr[i2 + 1] & 255) << 8);
-            i2 += 3;
-            int i6 = i5 | (bArr[i4] & 255);
-            uf0 uf0Var = this.a;
-            char[] cArr = uf0Var.b;
-            char[] cArr2 = uf0Var.b;
-            sb.append(cArr[i6 >>> 18]);
-            sb.append(cArr2[(i6 >>> 12) & 63]);
-            sb.append(cArr2[(i6 >>> 6) & 63]);
-            sb.append(cArr2[i6 & 63]);
-        }
-        if (i2 < i) {
-            a(i2, i - i2, sb, bArr);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        zf0 zf0Var = this.b;
+        switch (b) {
+            case 0:
+                zf0Var.k0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zf0Var.I = true;
+                zf0Var.invalidate();
+                break;
+            case 1:
+                zf0Var.l0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zf0Var.I = true;
+                zf0Var.invalidate();
+                break;
+            default:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zf0Var.w0 = floatValue;
+                zf0Var.u0.setAlpha(floatValue);
+                zf0Var.invalidate();
+                break;
         }
     }
 }

@@ -1,38 +1,82 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class hi0 extends TLObject {
-    public int a;
-    public long b;
-    public TLRPC.InputStorePaymentPurpose c;
+public final /* synthetic */ class hi0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hd[] b;
 
-    public static hi0 a(int i, SerializedData serializedData) {
-        return (hi0) TLObject.TLdeserialize(hi0.class, i != 495638674 ? null : new hi0(), serializedData, i, true);
+    public /* synthetic */ hi0(hd[] hdVarArr, byte b) {
+        this.a = b;
+        this.b = hdVarArr;
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.a = inputSerializedData.readInt32(z);
-        this.b = inputSerializedData.readInt64(z);
-        if ((this.a & 1) != 0) {
-            this.c = TLRPC.InputStorePaymentPurpose.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(495638674);
-        outputSerializedData.writeInt32(this.a);
-        outputSerializedData.writeInt64(this.b);
-        if ((this.a & 1) != 0) {
-            this.c.serializeToStream(outputSerializedData);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        hd[] hdVarArr = this.b;
+        switch (b) {
+            case 0:
+                hd hdVar = new hd(3, null, a.b);
+                hdVarArr[0] = hdVar;
+                hdVar.q(500L);
+                break;
+            case 1:
+                hd hdVar2 = hdVarArr[0];
+                if (hdVar2 != null) {
+                    hdVar2.dismiss();
+                    break;
+                }
+                break;
+            case 2:
+                try {
+                    hdVarArr[0].dismiss();
+                } catch (Throwable unused) {
+                }
+                hdVarArr[0] = null;
+                break;
+            case 3:
+                try {
+                    hdVarArr[0].dismiss();
+                } catch (Throwable unused2) {
+                }
+                hdVarArr[0] = null;
+                break;
+            case 4:
+                gl.d3(new hi0(hdVarArr, (byte) 6));
+                break;
+            case 5:
+                gl.d3(new hi0(hdVarArr, (byte) 7));
+                break;
+            case 6:
+                hdVarArr[0].dismiss();
+                break;
+            case 7:
+                hdVarArr[0].dismiss();
+                break;
+            case 8:
+                hd hdVar3 = hdVarArr[0];
+                if (hdVar3 != null) {
+                    hdVar3.dismiss();
+                    break;
+                }
+                break;
+            case 9:
+                try {
+                    hdVarArr[0].dismiss();
+                } catch (Throwable unused3) {
+                }
+                hdVarArr[0] = null;
+                break;
+            default:
+                try {
+                    hdVarArr[0].dismiss();
+                } catch (Throwable unused4) {
+                }
+                hdVarArr[0] = null;
+                break;
         }
     }
 }

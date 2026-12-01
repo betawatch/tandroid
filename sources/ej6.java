@@ -1,47 +1,50 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ej6 implements Runnable {
+public final /* synthetic */ class ej6 implements ed {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ jj6 b;
+    public final /* synthetic */ kj6 b;
 
-    public /* synthetic */ ej6(jj6 jj6Var, byte b) {
+    public /* synthetic */ ej6(kj6 kj6Var, byte b) {
         this.a = b;
-        this.b = jj6Var;
+        this.b = kj6Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        int i;
+    @Override // ed
+    public final void r(hd hdVar, int i) {
         byte b = this.a;
-        jj6 jj6Var = this.b;
+        kj6 kj6Var = this.b;
         switch (b) {
             case 0:
-                jj6Var.o();
+                kj6Var.c(true);
+                kj6Var.Q.I1(0, true, null, true);
+                kj6Var.n();
                 break;
             case 1:
-                PremiumPreviewFragment premiumPreviewFragment = new PremiumPreviewFragment(0, "sms");
-                ak6 ak6Var = jj6Var.w;
-                i = ((e) ak6Var).currentAccount;
-                premiumPreviewFragment.setCurrentAccount(i);
-                ak6Var.presentFragment(premiumPreviewFragment);
+                kj6Var.Q.s0.popup = false;
+                kj6Var.h(null);
                 break;
             case 2:
-                ak6 ak6Var2 = jj6Var.w;
-                ak6Var2.I1(0, true, null, true);
-                ak6Var2.y1(xd6.M0(2131745790, null), xd6.M0(2131751978, null));
+                yk6 yk6Var = kj6Var.Q;
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(yk6Var.getParentActivity());
+                String M0 = ve6.M0(2131743843, "TermsOfService");
+                hd hdVar2 = alertDialog$Builder.a;
+                hdVar2.S = M0;
+                hdVar2.U = ve6.M0(2131743624, "TosDecline");
+                alertDialog$Builder.j(ve6.M0(2131745040, "SignUp"), new ej6(kj6Var, (byte) 3));
+                alertDialog$Builder.g(ve6.M0(2131751561, "Decline"), new ej6(kj6Var, (byte) 4));
+                yk6Var.showDialog(hdVar2);
                 break;
             case 3:
-                ak6 ak6Var3 = jj6Var.w;
-                ak6Var3.I1(0, true, null, true);
-                ak6Var3.y1(xd6.M0(2131745790, null), xd6.M0(2131751978, null));
+                kj6Var.Q.s0.popup = false;
+                kj6Var.h(null);
                 break;
             default:
-                jj6Var.b.setLoading(false);
+                kj6Var.c(true);
+                kj6Var.Q.I1(0, true, null, true);
                 break;
         }
     }

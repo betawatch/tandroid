@@ -1,78 +1,39 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.ArrayList;
+import android.text.SpannableStringBuilder;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes3.dex */
-public final class kl2 {
-    public static ArrayList f;
-    public final String a;
-    public final int b;
-    public final int c;
-    public final int[] d;
-    public final ArrayList e = new ArrayList();
+public final class kl2 extends jl2 {
+    public SpannableStringBuilder c;
 
-    public kl2(String str) {
-        str = str == null ? "." : str;
-        this.a = str;
-        String[] split = str.split("/");
-        int length = split.length;
-        this.c = length;
-        this.d = new int[length];
-        int i = 0;
-        for (int i2 = 0; i2 < split.length; i2++) {
-            this.d[i2] = split[i2].length();
-            i = Math.max(i, split[i2].length());
-        }
-        this.b = i;
-        for (int i3 = 0; i3 < split.length; i3++) {
-            for (int i4 = 0; i4 < split[i3].length(); i4++) {
-                this.e.add(new jl2(this, i4, i3));
-            }
-        }
+    @Override // jl2, android.text.SpannableString, android.text.Spanned
+    public final int getSpanEnd(Object obj) {
+        SpannableStringBuilder spannableStringBuilder;
+        return (this.a || (spannableStringBuilder = this.c) == null) ? super.getSpanEnd(obj) : spannableStringBuilder.getSpanEnd(obj);
     }
 
-    public static ArrayList a() {
-        if (f == null) {
-            ArrayList arrayList = new ArrayList();
-            f = arrayList;
-            arrayList.add(new kl2("./."));
-            f.add(new kl2(".."));
-            f.add(new kl2("../."));
-            f.add(new kl2("./.."));
-            f.add(new kl2("././."));
-            f.add(new kl2("..."));
-            f.add(new kl2("../.."));
-            f.add(new kl2("./../.."));
-            f.add(new kl2("../../."));
-            f.add(new kl2("../../.."));
-            boolean z = g11.a;
-        }
-        return f;
+    @Override // jl2, android.text.SpannableString, android.text.Spanned
+    public final int getSpanFlags(Object obj) {
+        SpannableStringBuilder spannableStringBuilder;
+        return (this.a || (spannableStringBuilder = this.c) == null) ? super.getSpanFlags(obj) : spannableStringBuilder.getSpanFlags(obj);
     }
 
-    public static int b() {
-        ArrayList a = a();
-        int size = a.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = a.get(i2);
-            i2++;
-            i = Math.max(i, ((kl2) obj).e.size());
-        }
-        return i;
+    @Override // jl2, android.text.SpannableString, android.text.Spanned
+    public final int getSpanStart(Object obj) {
+        SpannableStringBuilder spannableStringBuilder;
+        return (this.a || (spannableStringBuilder = this.c) == null) ? super.getSpanStart(obj) : spannableStringBuilder.getSpanStart(obj);
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof kl2)) {
-            return false;
-        }
-        return TextUtils.equals(this.a, ((kl2) obj).a);
+    @Override // jl2, android.text.SpannableString, android.text.Spanned
+    public final Object[] getSpans(int i, int i2, Class cls) {
+        SpannableStringBuilder spannableStringBuilder;
+        return (this.a || (spannableStringBuilder = this.c) == null) ? super.getSpans(i, i2, cls) : spannableStringBuilder.getSpans(i, i2, cls);
     }
 
-    public final String toString() {
-        return this.a;
+    @Override // jl2, android.text.SpannableString, android.text.Spanned
+    public final int nextSpanTransition(int i, int i2, Class cls) {
+        SpannableStringBuilder spannableStringBuilder;
+        return (this.a || (spannableStringBuilder = this.c) == null) ? super.nextSpanTransition(i, i2, cls) : spannableStringBuilder.nextSpanTransition(i, i2, cls);
     }
 }

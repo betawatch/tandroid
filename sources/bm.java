@@ -1,43 +1,40 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.graphics.Rect;
+import android.text.Layout;
+import android.view.View;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class bm extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hm b;
+public final class bm implements dm {
+    public final WeakReference a;
+    public final boolean b;
+    public Layout c;
+    public gm d;
+    public Rect e;
+    public vl f;
+    public vw3 h;
+    public boolean n;
+    public float r;
+    public float s;
+    public boolean w;
 
-    public /* synthetic */ bm(hm hmVar, byte b) {
-        this.a = b;
-        this.b = hmVar;
+    public bm(View view, boolean z) {
+        this.a = new WeakReference(view);
+        this.b = z;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        Runnable runnable;
-        Runnable runnable2;
-        byte b = this.a;
-        hm hmVar = this.b;
-        switch (b) {
-            case 0:
-                hmVar.scaleAnimator = null;
-                hm.lockPositionChanging = false;
-                break;
-            case 1:
-                hmVar.scaleAnimator = null;
-                runnable = hmVar.removedAction;
-                if (runnable != null) {
-                    runnable2 = hmVar.removedAction;
-                    runnable2.run();
-                    hmVar.removedAction = null;
-                    break;
-                }
-                break;
-            default:
-                hmVar.moveAnimator = null;
-                break;
+    @Override // dm
+    public final void invalidate() {
+        View view = (View) this.a.get();
+        if (view == null) {
+            return;
+        }
+        if (!this.b || view.getParent() == null) {
+            view.invalidate();
+        } else {
+            ((View) view.getParent()).invalidate();
         }
     }
 }

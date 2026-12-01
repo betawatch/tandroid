@@ -1,300 +1,142 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Point;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Stack;
-import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class jta {
-    public static jta q;
-    public Bitmap e;
-    public Canvas f;
-    public Paint g;
-    public long h;
-    public ArrayList i;
-    public boolean j;
-    public final int k;
-    public boolean l;
-    public boolean p;
-    public final hp3 a = new hp3("SpoilerEffectBitmapFactory", 3);
-    public final ed[] b = new ed[hta.C.length];
-    public final ao4[] c = new ao4[2];
-    public int d = 0;
-    public final Rect m = new Rect();
-    public final ls4 n = new ls4(this, (byte) 4);
-    public final Rect o = new Rect();
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class jta implements Cloneable {
+    public /* synthetic */ int[] a;
+    public /* synthetic */ Object[] b;
+    public /* synthetic */ int c;
 
     public jta() {
-        boolean z = false;
-        int M = hl.M(qia.o() == 2 ? 150.0f : 100.0f);
-        Point point = hl.q;
-        int min = (int) Math.min(Math.min(point.x, point.y) * 0.5f, M);
-        this.k = min < hl.M(80.0f) ? hl.M(80.0f) : min;
-        int i = 0;
-        while (true) {
-            ed[] edVarArr = this.b;
-            if (i >= edVarArr.length) {
-                return;
-            }
-            ed edVar = new ed((byte) 18, z);
-            edVar.c = new float[64];
-            edVar.b = 0;
-            edVarArr[i] = edVar;
-            i++;
-        }
-    }
-
-    public final void a(Canvas canvas, Rect rect) {
-        ArrayList arrayList;
         int i;
-        float[][] fArr;
-        int[] iArr;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        e8d e8dVar;
-        float f;
-        int i6;
-        jta jtaVar = this;
-        Rect rect2 = rect;
-        ed[] edVarArr = jtaVar.b;
-        int i7 = 0;
-        for (ed edVar : edVarArr) {
-            edVar.b = 0;
-        }
-        int i8 = 0;
+        int i2 = 4;
         while (true) {
-            arrayList = jtaVar.i;
-            if (i8 >= 100) {
+            i = 40;
+            if (i2 >= 32) {
                 break;
             }
-            hta htaVar = (hta) arrayList.get(i8);
-            if (Rect.intersects(htaVar.getBounds(), rect2)) {
-                float[][] fArr2 = hta.D;
-                int[] iArr2 = htaVar.f;
-                float[] fArr3 = htaVar.e;
-                int length = edVarArr.length;
-                float[] fArr4 = hta.C;
-                if (length == fArr4.length) {
-                    long currentTimeMillis = System.currentTimeMillis();
-                    int min = (int) Math.min(currentTimeMillis - htaVar.j, 34L);
-                    htaVar.j = currentTimeMillis;
-                    ArrayList arrayList2 = htaVar.h;
-                    Stack stack = htaVar.c;
-                    int i9 = htaVar.d;
-                    int length2 = fArr4.length;
-                    Rect bounds = htaVar.getBounds();
-                    float f2 = bounds.left;
-                    float f3 = bounds.top;
-                    float width = bounds.width();
-                    float height = bounds.height();
-                    RectF rectF = htaVar.z;
-                    i = i8;
-                    float f4 = rectF.left;
-                    float f5 = rectF.top;
-                    float f6 = rectF.right;
-                    float f7 = rectF.bottom;
-                    float O = hl.O(1.0f);
-                    float f8 = rect2.left - O;
-                    float f9 = rect2.top - O;
-                    float f10 = rect2.right + O;
-                    float f11 = rect2.bottom + O;
-                    float f12 = min;
-                    float f13 = f12 / 500.0f;
-                    int size = arrayList2.size();
-                    int i10 = 0;
-                    while (i10 < size) {
-                        int i11 = size;
-                        dta dtaVar = (dta) arrayList2.get(i10);
-                        float f14 = f6;
-                        float f15 = f12;
-                        float min2 = Math.min(dtaVar.g + f12, dtaVar.f);
-                        dtaVar.g = min2;
-                        float f16 = dtaVar.a;
-                        float f17 = dtaVar.b;
-                        boolean z = f16 < f4 || f16 > f14 || f17 < f5 || f17 > f7;
-                        if (min2 >= dtaVar.f || z) {
-                            if (stack.size() < i9) {
-                                stack.push(dtaVar);
-                            }
-                            int i12 = i11 - 1;
-                            if (i10 != i12) {
-                                arrayList2.set(i10, (dta) arrayList2.get(i12));
-                            }
-                            arrayList2.remove(i12);
-                            size = i11 - 1;
-                            i10--;
-                        } else {
-                            float f18 = dtaVar.e * f13;
-                            dtaVar.a = (dtaVar.c * f18) + f16;
-                            dtaVar.b = (dtaVar.d * f18) + f17;
-                            size = i11;
-                        }
-                        i10++;
-                        f6 = f14;
-                        f12 = f15;
-                    }
-                    float f19 = f6;
-                    int size2 = arrayList2.size();
-                    if (size2 < i9) {
-                        int i13 = i9 - size2;
-                        int i14 = 14;
-                        float f20 = -1.0f;
-                        Arrays.fill(fArr3, 0, Math.min(i13, 14), -1.0f);
-                        float f21 = f3;
-                        int i15 = 0;
-                        int i16 = 0;
-                        while (i15 < i13) {
-                            float f22 = fArr3[i16];
-                            if (f22 == f20) {
-                                f22 = Utilities.c.nextFloat();
-                                fArr3[i16] = f22;
-                            }
-                            float f23 = f22;
-                            int i17 = i16 + 1;
-                            i16 = i17 == i14 ? 0 : i17;
-                            dta dtaVar2 = !stack.isEmpty() ? (dta) stack.pop() : new dta();
-                            int i18 = 0;
-                            while (true) {
-                                e8dVar = Utilities.c;
-                                f = f21;
-                                dtaVar2.a = (e8dVar.nextFloat() * width) + f2;
-                                float nextFloat = (e8dVar.nextFloat() * height) + f;
-                                dtaVar2.b = nextFloat;
-                                int i19 = i18 + 1;
-                                i6 = i15;
-                                float f24 = dtaVar2.a;
-                                if ((f24 < f4 || f24 > f19 || nextFloat < f5 || nextFloat > f7) && i19 < 4) {
-                                    i15 = i6;
-                                    i18 = i19;
-                                    f21 = f;
-                                }
-                            }
-                            float[][] fArr5 = fArr2;
-                            double d = ((f23 * 3.141592653589793d) * 2.0d) - 3.141592653589793d;
-                            dtaVar2.c = (float) Math.cos(d);
-                            dtaVar2.d = (float) Math.sin(d);
-                            dtaVar2.g = 0.0f;
-                            dtaVar2.f = e8dVar.nextInt(2000) + 1000;
-                            dtaVar2.e = (f23 * 6.0f) + 4.0f;
-                            dtaVar2.h = e8dVar.nextInt(length2);
-                            arrayList2.add(dtaVar2);
-                            i15 = i6 + 1;
-                            iArr2 = iArr2;
-                            f21 = f;
-                            fArr2 = fArr5;
-                            i14 = 14;
-                            f20 = -1.0f;
-                        }
-                        fArr = fArr2;
-                        iArr = iArr2;
-                        size2 = arrayList2.size();
-                    } else {
-                        fArr = fArr2;
-                        iArr = iArr2;
-                    }
-                    for (int i20 = 0; i20 < length2; i20++) {
-                        iArr[i20] = 0;
-                    }
-                    int i21 = htaVar.x;
-                    int i22 = 0;
-                    while (i22 < size2) {
-                        dta dtaVar3 = (dta) arrayList2.get(i22);
-                        float f25 = dtaVar3.a;
-                        float f26 = dtaVar3.b;
-                        if (f25 >= f8 && f25 <= f10 && f26 >= f9 && f26 <= f11) {
-                            int i23 = dtaVar3.h;
-                            float[] fArr6 = fArr[i23];
-                            int i24 = iArr[i23];
-                            int i25 = i24 + 1;
-                            if (i25 < fArr6.length) {
-                                fArr6[i24] = f25;
-                                fArr6[i25] = f26;
-                                int i26 = i24 + 2;
-                                float f27 = htaVar.b[i23];
-                                if (f25 < f27 && (i5 = i24 + 3) < fArr6.length) {
-                                    fArr6[i26] = i21 + f25;
-                                    fArr6[i5] = f26;
-                                    i26 = i24 + 4;
-                                }
-                                float f28 = i21;
-                                float f29 = f28 - f27;
-                                if (f25 > f29) {
-                                    int i27 = i26 + 1;
-                                    i2 = size2;
-                                    if (i27 < fArr6.length) {
-                                        fArr6[i26] = f25 - f28;
-                                        fArr6[i27] = f26;
-                                        i26 += 2;
-                                    }
-                                } else {
-                                    i2 = size2;
-                                }
-                                if (f26 < f27 && (i4 = i26 + 1) < fArr6.length) {
-                                    fArr6[i26] = f25;
-                                    fArr6[i4] = f26 + f28;
-                                    i26 += 2;
-                                }
-                                if (f26 > f29 && (i3 = i26 + 1) < fArr6.length) {
-                                    fArr6[i26] = f25;
-                                    fArr6[i3] = f26 - f28;
-                                    i26 += 2;
-                                }
-                                iArr[i23] = i26;
-                                i22++;
-                                size2 = i2;
-                            }
-                        }
-                        i2 = size2;
-                        i22++;
-                        size2 = i2;
-                    }
-                    for (int i28 = 0; i28 < length2; i28++) {
-                        ed edVar2 = edVarArr[i28];
-                        float[] fArr7 = fArr[i28];
-                        int i29 = iArr[i28];
-                        int i30 = edVar2.b + i29;
-                        float[] fArr8 = (float[]) edVar2.c;
-                        if (i30 > fArr8.length) {
-                            fArr8 = Arrays.copyOf((float[]) edVar2.c, Math.max(i30, fArr8.length << 1));
-                            edVar2.c = fArr8;
-                        }
-                        System.arraycopy(fArr7, 0, fArr8, edVar2.b, i29);
-                        edVar2.b += i29;
-                    }
-                    i8 = i + 1;
-                    jtaVar = this;
-                    rect2 = rect;
-                    i7 = 0;
-                }
+            int i3 = (1 << i2) - 12;
+            if (40 <= i3) {
+                i = i3;
+                break;
             }
-            i = i8;
-            i8 = i + 1;
-            jtaVar = this;
-            rect2 = rect;
-            i7 = 0;
+            i2++;
         }
-        hta htaVar2 = (hta) arrayList.get(i7);
-        htaVar2.getClass();
-        float[] fArr9 = hta.C;
-        if (edVarArr.length == fArr9.length) {
-            for (int i31 = 0; i31 < fArr9.length; i31++) {
-                ed edVar3 = edVarArr[i31];
-                Paint paint = htaVar2.a[i31];
-                int i32 = edVar3.b;
-                if (i32 > 0) {
-                    canvas.drawPoints((float[]) edVar3.c, 0, i32, paint);
+        int i4 = i / 4;
+        this.a = new int[i4];
+        this.b = new Object[i4];
+    }
+
+    public final void a(int i, Object obj) {
+        int i2 = this.c;
+        if (i2 != 0 && i <= this.a[i2 - 1]) {
+            c(i, obj);
+            return;
+        }
+        if (i2 >= this.a.length) {
+            int i3 = (i2 + 1) << 2;
+            int i4 = 4;
+            while (true) {
+                if (i4 >= 32) {
+                    break;
                 }
+                int i5 = (1 << i4) - 12;
+                if (i3 <= i5) {
+                    i3 = i5;
+                    break;
+                }
+                i4++;
+            }
+            int i6 = i3 / 4;
+            this.a = Arrays.copyOf(this.a, i6);
+            this.b = Arrays.copyOf(this.b, i6);
+        }
+        this.a[i2] = i;
+        this.b[i2] = obj;
+        this.c = i2 + 1;
+    }
+
+    /* renamed from: b, reason: merged with bridge method [inline-methods] */
+    public final jta clone() {
+        Object clone = super.clone();
+        clone.getClass();
+        jta jtaVar = (jta) clone;
+        jtaVar.a = (int[]) this.a.clone();
+        jtaVar.b = (Object[]) this.b.clone();
+        return jtaVar;
+    }
+
+    public final void c(int i, Object obj) {
+        int a = xr3.a(this.c, i, this.a);
+        if (a >= 0) {
+            this.b[a] = obj;
+            return;
+        }
+        int i2 = ~a;
+        int i3 = this.c;
+        if (i2 < i3) {
+            Object[] objArr = this.b;
+            if (objArr[i2] == qnd.a) {
+                this.a[i2] = i;
+                objArr[i2] = obj;
+                return;
             }
         }
+        if (i3 >= this.a.length) {
+            int i4 = (i3 + 1) << 2;
+            int i5 = 4;
+            while (true) {
+                if (i5 >= 32) {
+                    break;
+                }
+                int i6 = (1 << i5) - 12;
+                if (i4 <= i6) {
+                    i4 = i6;
+                    break;
+                }
+                i5++;
+            }
+            int i7 = i4 / 4;
+            this.a = Arrays.copyOf(this.a, i7);
+            this.b = Arrays.copyOf(this.b, i7);
+        }
+        int i8 = this.c;
+        if (i8 - i2 != 0) {
+            int[] iArr = this.a;
+            int i9 = i2 + 1;
+            rs.b(i9, i2, i8, iArr, iArr);
+            Object[] objArr2 = this.b;
+            rs.c(i9, i2, this.c, objArr2, objArr2);
+        }
+        this.a[i2] = i;
+        this.b[i2] = obj;
+        this.c++;
+    }
+
+    public final String toString() {
+        int i = this.c;
+        if (i <= 0) {
+            return "{}";
+        }
+        StringBuilder sb = new StringBuilder(i * 28);
+        sb.append('{');
+        int i2 = this.c;
+        for (int i3 = 0; i3 < i2; i3++) {
+            if (i3 > 0) {
+                sb.append(", ");
+            }
+            sb.append(this.a[i3]);
+            sb.append('=');
+            Object obj = this.b[i3];
+            if (obj != this) {
+                sb.append(obj);
+            } else {
+                sb.append("(this Map)");
+            }
+        }
+        sb.append('}');
+        return sb.toString();
     }
 }

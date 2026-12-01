@@ -1,108 +1,110 @@
 // default package
 
+import java.util.Collection;
 import java.util.List;
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.Map;
+import java.util.Set;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class uc3 implements p84 {
-    public final /* synthetic */ byte a;
-    public final Object b;
+public final class uc3 extends xse implements Map {
+    public final Map b;
 
-    public uc3() {
-        this.a = (byte) 1;
-        this.b = new kk7(nib.B, 16);
+    public uc3(Map map) {
+        this.b = map;
     }
 
-    @Override // p84
-    public final p84 a() {
-        switch (this.a) {
-            case 0:
-                return this;
-            default:
-                return (kk7) this.b;
+    @Override // java.util.Map
+    public final void clear() {
+        this.b.clear();
+    }
+
+    @Override // java.util.Map
+    public final boolean containsKey(Object obj) {
+        return obj != null && this.b.containsKey(obj);
+    }
+
+    @Override // java.util.Map
+    public final boolean containsValue(Object obj) {
+        xn6 xn6Var = new xn6(entrySet().iterator());
+        if (obj == null) {
+            while (xn6Var.hasNext()) {
+                if (xn6Var.next() == null) {
+                    return true;
+                }
+            }
+            return false;
         }
-    }
-
-    @Override // p84
-    public final int b(q84 q84Var, w11 w11Var) {
-        switch (this.a) {
-            case 0:
-                return ((ob3) q84Var).l(ConnectionsManager.DEFAULT_DATACENTER_ID) != -1 ? 0 : -1;
-            default:
-                return ((kk7) this.b).b(q84Var, w11Var);
-        }
-    }
-
-    @Override // p84
-    public final boolean c(q84 q84Var) {
-        switch (this.a) {
-            case 0:
+        while (xn6Var.hasNext()) {
+            if (obj.equals(xn6Var.next())) {
                 return true;
-            default:
-                return ((kk7) this.b).c(q84Var);
+            }
         }
+        return false;
     }
 
-    @Override // p84
-    public final void d(long j, long j2) {
-        switch (this.a) {
-            case 0:
-                break;
-            default:
-                ((kk7) this.b).d(j, j2);
-                break;
+    @Override // xse
+    public final Object d() {
+        return this.b;
+    }
+
+    @Override // java.util.Map
+    public final Set entrySet() {
+        return n4f.b(this.b.entrySet(), new tc3((byte) 0));
+    }
+
+    @Override // java.util.Map
+    public final boolean equals(Object obj) {
+        return obj != null && vye.b(this, obj);
+    }
+
+    @Override // java.util.Map
+    public final Object get(Object obj) {
+        if (obj == null) {
+            return null;
         }
+        return (List) this.b.get(obj);
     }
 
-    @Override // p84
-    public final List e() {
-        switch (this.a) {
-            case 0:
-                qq5 qq5Var = sq5.b;
-                return yc9.e;
-            default:
-                return ((kk7) this.b).m;
-        }
+    @Override // java.util.Map
+    public final int hashCode() {
+        return n4f.c(entrySet());
     }
 
-    @Override // p84
-    public final void f(r84 r84Var) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                v5c e0 = r84Var.e0(0, 3);
-                r84Var.m0(new qc0(-9223372036854775807L));
-                r84Var.C();
-                np4 np4Var = (np4) obj;
-                mp4 a = np4Var.a();
-                a.s = oi7.n("text/x-unknown");
-                a.k = np4Var.t;
-                irb.w(a, e0);
-                break;
-            default:
-                ((kk7) obj).f(new eb9((Object) r84Var, (byte) 6));
-                break;
-        }
+    @Override // java.util.Map
+    public final boolean isEmpty() {
+        Map map = this.b;
+        return map.isEmpty() || (map.size() == 1 && map.containsKey(null));
     }
 
-    @Override // p84
-    public final void release() {
-        byte b = this.a;
+    @Override // java.util.Map
+    public final Set keySet() {
+        return n4f.b(this.b.keySet(), new tc3((byte) 1));
     }
 
-    public uc3(np4 np4Var) {
-        this.a = (byte) 0;
-        this.b = np4Var;
+    @Override // java.util.Map
+    public final Object put(Object obj, Object obj2) {
+        return this.b.put(obj, obj2);
     }
 
-    private final void g() {
+    @Override // java.util.Map
+    public final void putAll(Map map) {
+        this.b.putAll(map);
     }
 
-    private final void h() {
+    @Override // java.util.Map
+    public final Object remove(Object obj) {
+        return this.b.remove(obj);
     }
 
-    private final void i(long j, long j2) {
+    @Override // java.util.Map
+    public final int size() {
+        Map map = this.b;
+        return map.size() - (map.containsKey(null) ? 1 : 0);
+    }
+
+    @Override // java.util.Map
+    public final Collection values() {
+        return this.b.values();
     }
 }

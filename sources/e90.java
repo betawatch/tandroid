@@ -1,37 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import java.util.List;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
 public final class e90 {
-    public Double a;
-    public int b;
-    public boolean c;
-    public int d;
-    public long e;
-    public long f;
-    public byte g;
+    public g90 a;
+    public List b;
+    public List c;
+    public Boolean d;
+    public u03 e;
+    public List f;
+    public int g;
+    public byte h;
 
     public final f90 a() {
-        if (this.g == 31) {
-            return new f90(this.a, this.b, this.c, this.d, this.e, this.f);
+        g90 g90Var;
+        if (this.h == 1 && (g90Var = this.a) != null) {
+            return new f90(g90Var, this.b, this.c, this.d, this.e, this.f, this.g);
         }
         StringBuilder sb = new StringBuilder();
-        if ((this.g & 1) == 0) {
-            sb.append(" batteryVelocity");
+        if (this.a == null) {
+            sb.append(" execution");
         }
-        if ((this.g & 2) == 0) {
-            sb.append(" proximityOn");
+        if ((this.h & 1) == 0) {
+            sb.append(" uiOrientation");
         }
-        if ((this.g & 4) == 0) {
-            sb.append(" orientation");
-        }
-        if ((this.g & 8) == 0) {
-            sb.append(" ramUsed");
-        }
-        if ((this.g & 16) == 0) {
-            sb.append(" diskUsed");
-        }
-        llb.g(ls2.n("Missing required properties:", sb));
+        qmb.g(et2.n("Missing required properties:", sb));
         return null;
     }
 }

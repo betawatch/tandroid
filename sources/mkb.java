@@ -1,49 +1,128 @@
 // default package
 
-import java.nio.ByteBuffer;
+import android.graphics.RenderEffect;
+import android.graphics.RuntimeShader;
+import android.view.RoundedCorner;
+import android.view.View;
+import android.view.WindowInsets;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class mkb extends h2 {
-    public static final /* synthetic */ yj3 f;
-    public static final /* synthetic */ yj3 h;
-    public long[] e;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class mkb extends i33 {
+    public final ArrayList b;
+    public final RuntimeShader c;
+    public RenderEffect d;
+    public int e;
+    public int f;
+    public int g;
+    public float h;
+    public final float[] i;
+    public final float[] j;
+    public final float[] k;
+    public final float[] l;
 
-    static {
-        f94 f94Var = new f94(mkb.class, "SyncSampleBox.java");
-        f94Var.e(f94Var.d("getSampleNumber", "com.coremedia.iso.boxes.SyncSampleBox", "", "", "[J"));
-        f = f94Var.e(f94Var.d("toString", "com.coremedia.iso.boxes.SyncSampleBox", "", "", "java.lang.String"));
-        h = f94Var.e(f94Var.d("setSampleNumber", "com.coremedia.iso.boxes.SyncSampleBox", "[J", "sampleNumber", "void"));
+    public mkb(View view) {
+        super(view);
+        this.b = new ArrayList();
+        this.i = new float[7];
+        this.j = new float[7];
+        this.k = new float[7];
+        this.l = new float[7];
+        RuntimeShader b = mo3.b(gl.w2(null, R.raw.superripple_effect));
+        this.c = b;
+        h(true);
+        this.d = RenderEffect.createRuntimeShaderEffect(b, "img");
     }
 
-    @Override // h2, z1
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        int a = zzd.a(tue.g(byteBuffer));
-        this.e = new long[a];
-        for (int i = 0; i < a; i++) {
-            this.e[i] = tue.g(byteBuffer);
+    public final void h(boolean z) {
+        RoundedCorner roundedCorner;
+        RoundedCorner roundedCorner2;
+        RoundedCorner roundedCorner3;
+        RoundedCorner roundedCorner4;
+        View view = (View) this.a;
+        if (z || this.f != view.getWidth() || this.g != view.getHeight() || Math.abs(this.h - gl.p) > 0.01f) {
+            RuntimeShader runtimeShader = this.c;
+            int width = view.getWidth();
+            this.f = width;
+            int height = view.getHeight();
+            this.g = height;
+            runtimeShader.setFloatUniform("size", width, height);
+            RuntimeShader runtimeShader2 = this.c;
+            float f = gl.p;
+            this.h = f;
+            runtimeShader2.setFloatUniform("density", f);
+            WindowInsets rootWindowInsets = view.getRootWindowInsets();
+            if (rootWindowInsets == null) {
+                roundedCorner4 = null;
+                roundedCorner = null;
+                roundedCorner2 = null;
+                roundedCorner3 = null;
+            } else {
+                roundedCorner = rootWindowInsets.getRoundedCorner(0);
+                roundedCorner2 = rootWindowInsets.getRoundedCorner(1);
+                roundedCorner3 = rootWindowInsets.getRoundedCorner(3);
+                roundedCorner4 = rootWindowInsets.getRoundedCorner(2);
+            }
+            this.c.setFloatUniform("radius", (roundedCorner4 == null || (view != view.getRootView() && gl.n > 0)) ? 0.0f : roundedCorner4.getRadius(), roundedCorner2 == null ? 0.0f : roundedCorner2.getRadius(), (roundedCorner3 == null || (view != view.getRootView() && gl.n > 0)) ? 0.0f : roundedCorner3.getRadius(), roundedCorner != null ? roundedCorner.getRadius() : 0.0f);
         }
     }
 
-    @Override // h2, z1
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        byteBuffer.putInt(this.e.length);
-        for (long j : this.e) {
-            byteBuffer.putInt((int) j);
+    public final void i() {
+        float[] fArr;
+        float[] fArr2;
+        float[] fArr3;
+        float[] fArr4;
+        View view = (View) this.a;
+        ArrayList arrayList = this.b;
+        boolean z = false;
+        if (!arrayList.isEmpty()) {
+            boolean z2 = true;
+            boolean z3 = this.e != Math.min(7, arrayList.size());
+            this.e = Math.min(7, arrayList.size());
+            int i = 0;
+            while (true) {
+                int i2 = this.e;
+                fArr = this.l;
+                fArr2 = this.k;
+                fArr3 = this.j;
+                fArr4 = this.i;
+                if (i >= i2) {
+                    break;
+                }
+                lkb lkbVar = (lkb) arrayList.get(i);
+                boolean z4 = z3 || Math.abs(fArr4[i] - lkbVar.d) > 0.001f;
+                float f = lkbVar.d;
+                float f2 = lkbVar.c;
+                float f3 = lkbVar.b;
+                float f4 = lkbVar.a;
+                fArr4[i] = f;
+                boolean z5 = z4 || Math.abs(fArr3[i] - f4) > 0.001f;
+                fArr3[i] = f4;
+                boolean z6 = z5 || Math.abs(fArr2[i] - f3) > 0.001f;
+                fArr2[i] = f3;
+                z3 = z6 || Math.abs(fArr[i] - f2) > 0.001f;
+                fArr[i] = f2;
+                i++;
+            }
+            if (!z3 && this.f == view.getWidth() && this.g == view.getHeight() && Math.abs(this.h - gl.p) <= 0.01f) {
+                z2 = false;
+            }
+            if (z2) {
+                this.c.setIntUniform("count", this.e);
+                this.c.setFloatUniform("t", fArr4);
+                this.c.setFloatUniform("centerX", fArr3);
+                this.c.setFloatUniform("centerY", fArr2);
+                this.c.setFloatUniform("intensity", fArr);
+                h(false);
+                this.d = RenderEffect.createRuntimeShaderEffect(this.c, "img");
+            }
+            z = z2;
         }
-    }
-
-    @Override // z1
-    public final long getContentSize() {
-        return (this.e.length << 2) + 8;
-    }
-
-    public final String toString() {
-        a3d b = f94.b(f, this, this);
-        qf9.a().getClass();
-        qf9.b(b);
-        return jl9.k(new StringBuilder("SyncSampleBox[entryCount="), this.e.length, "]");
+        view.setRenderEffect(arrayList.isEmpty() ? null : this.d);
+        if (z) {
+            view.invalidate();
+        }
     }
 }

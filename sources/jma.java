@@ -1,178 +1,173 @@
 // default package
 
-import android.content.Context;
+import android.text.TextUtils;
 import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Iterator;
+import android.widget.ImageView;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class jma extends qa9 {
-    public final Context c;
-    public final ex9 d;
-    public boolean h;
-    public dka s;
-    public final /* synthetic */ yma y;
-    public final ArrayList e = new ArrayList();
-    public final ArrayList f = new ArrayList();
-    public final q0a n = new q0a(this, 26);
-    public final mb9 r = new mb9();
-    public final pw5 w = new pw5(new r10(this, 7));
-    public final HashSet x = new HashSet();
+public final class jma extends n7 {
+    public final /* synthetic */ eoa a;
 
-    public jma(yma ymaVar, Context context) {
-        this.y = ymaVar;
-        this.c = context;
-        ex9 F1 = ymaVar.y1.getMessagesController().F1();
-        this.d = F1;
-        if (ymaVar.h0()) {
-            F1.g(false);
+    public jma(eoa eoaVar) {
+        this.a = eoaVar;
+    }
+
+    @Override // n7
+    public final void g() {
+        this.a.q0.setTranslationX(((View) r2.getParent()).getMeasuredWidth() - r2.getRight());
+    }
+
+    @Override // n7
+    public final void h() {
+        eoa eoaVar = this.a;
+        yla ylaVar = eoaVar.M0;
+        ImageView imageView = eoaVar.u0;
+        eoaVar.Y0 = false;
+        eoaVar.Z0 = null;
+        r7 r7Var = eoaVar.p0;
+        if (r7Var != null) {
+            r7Var.setVisibility(0);
         }
-        C(true);
-        F(false);
-    }
-
-    @Override // qa9
-    public final boolean D(ub9 ub9Var) {
-        return true;
-    }
-
-    public final void E(View view) {
-        ArrayList arrayList;
-        dx9 dx9Var;
-        if (view instanceof ag3) {
-            ag3 ag3Var = (ag3) view;
-            long dialogId = ag3Var.getDialogId();
-            int i = 0;
-            while (true) {
-                arrayList = this.f;
-                if (i >= arrayList.size()) {
-                    dx9Var = null;
-                    break;
-                } else {
-                    if (((dx9) arrayList.get(i)).a == dialogId) {
-                        dx9Var = (dx9) arrayList.get(i);
-                        break;
-                    }
-                    i++;
-                }
+        if (imageView != null && eoaVar.U(0.0f) > 0.5f) {
+            imageView.setVisibility(0);
+        }
+        if (ylaVar != null) {
+            ylaVar.d.N(new q52((byte) 2));
+            ylaVar.h = 0L;
+            ylaVar.g(false);
+        }
+        mma mmaVar = eoaVar.W;
+        if (mmaVar != null) {
+            vv1 vv1Var = mmaVar.a;
+            fv1 fv1Var = vv1Var.nd;
+            if (fv1Var != null) {
+                fv1Var.h();
             }
-            if (dx9Var == null) {
+            vv1Var.H3 = false;
+            vv1Var.r0 = false;
+            vv1Var.Nc(false);
+            vv1Var.od();
+        }
+        eoaVar.X0 = false;
+        eoaVar.setSearchItemVisibility(0);
+        eoaVar.j0.G(null, true);
+        eoaVar.l0.G(null, true);
+        eoaVar.k0.G(null, true);
+        eoaVar.m0.F(null, true);
+        qna qnaVar = eoaVar.V;
+        if (qnaVar != null) {
+            qnaVar.E(null, null);
+        }
+        eoaVar.R0(false);
+        u69 u69Var = eoaVar.v0;
+        if (u69Var != null) {
+            u69Var.animate().scaleX(1.0f).scaleY(1.0f).alpha(1.0f).setDuration(320L).setInterpolator(q53.h).start();
+        }
+        if (eoaVar.C0) {
+            eoaVar.C0 = false;
+        } else {
+            eoaVar.z1(false);
+        }
+    }
+
+    @Override // n7
+    public final void i() {
+        eoa eoaVar = this.a;
+        eoaVar.Y0 = true;
+        yla ylaVar = eoaVar.M0;
+        if (ylaVar != null) {
+            ylaVar.g((eoaVar.getSelectedTab() == 11 || eoaVar.getSelectedTab() == 12) && ylaVar.a());
+        }
+        ImageView imageView = eoaVar.u0;
+        if (imageView != null) {
+            imageView.setVisibility(8);
+        }
+        r7 r7Var = eoaVar.p0;
+        if (r7Var != null) {
+            r7Var.setVisibility(8);
+        }
+        eoaVar.setSearchItemVisibility(8);
+        eoaVar.R0(true);
+        u69 u69Var = eoaVar.v0;
+        if (u69Var != null) {
+            u69Var.animate().scaleX(0.6f).scaleY(0.6f).alpha(0.0f).setDuration(320L).setInterpolator(q53.h).start();
+        }
+    }
+
+    @Override // n7
+    public final void k(EditTextBoldCursor editTextBoldCursor) {
+        mma mmaVar = this.a.W;
+        if (mmaVar != null) {
+            mmaVar.a.K7();
+        }
+    }
+
+    @Override // n7
+    public final void l(EditTextBoldCursor editTextBoldCursor) {
+        qna qnaVar;
+        String obj = editTextBoldCursor.getText().toString();
+        eoa eoaVar = this.a;
+        mma mmaVar = eoaVar.W;
+        if (mmaVar != null) {
+            vv1 vv1Var = mmaVar.a;
+            r7 r7Var = vv1Var.k0;
+            if (r7Var != null) {
+                vv1Var.I3 = obj;
+                r7Var.P(obj, false);
+            }
+            if (TextUtils.isEmpty(obj) && eoaVar.Z0 == null) {
+                vv1 vv1Var2 = mmaVar.a;
+                fv1 fv1Var = vv1Var2.nd;
+                if (fv1Var != null) {
+                    fv1Var.h();
+                }
+                vv1Var2.H3 = false;
+                vv1Var2.r0 = false;
+                vv1Var2.Nc(false);
+                vv1Var2.od();
+            }
+        }
+        eoaVar.setSearchItemVisibility(8);
+        eoaVar.X0 = (obj.length() == 0 && eoaVar.Z0 == null) ? false : true;
+        eoaVar.post(new w0a(this, (byte) 25));
+        int i = eoaVar.n0[0].F;
+        if (i == 1) {
+            bna bnaVar = eoaVar.j0;
+            if (bnaVar != null) {
+                bnaVar.G(obj, true);
                 return;
             }
-            Long valueOf = Long.valueOf(dx9Var.a);
-            HashSet hashSet = this.x;
-            boolean contains = hashSet.contains(valueOf);
-            long j = dx9Var.a;
-            yma ymaVar = this.y;
-            if (contains) {
-                hashSet.remove(Long.valueOf(j));
-                if (hashSet.size() <= 0 && ymaVar.F1) {
-                    ymaVar.l1(false);
-                }
-            } else {
-                hashSet.add(Long.valueOf(j));
-                if (hashSet.size() > 0 && !ymaVar.F1) {
-                    ymaVar.l1(true);
-                    r7 r7Var = ymaVar.x0;
-                    if (r7Var != null) {
-                        r7Var.setVisibility(8);
-                    }
-                    r7 r7Var2 = ymaVar.w0;
-                    if (r7Var2 != null) {
-                        r7Var2.setVisibility(8);
-                    }
-                }
-            }
-            ymaVar.j1(hashSet.size(), true);
-            boolean z = hashSet.size() > 0;
-            Iterator it = hashSet.iterator();
-            while (it.hasNext()) {
-                long longValue = ((Long) it.next()).longValue();
-                int i2 = 0;
-                while (true) {
-                    if (i2 >= arrayList.size()) {
-                        break;
-                    }
-                    dx9 dx9Var2 = (dx9) arrayList.get(i2);
-                    if (dx9Var2.a != longValue) {
-                        i2++;
-                    } else if (!dx9Var2.b) {
-                        z = false;
-                    }
-                }
-                if (!z) {
-                    break;
-                }
-            }
-            r7 r7Var3 = ymaVar.y0;
-            if (r7Var3 != null) {
-                r7Var3.setVisibility(z ? 8 : 0);
-            }
-            r7 r7Var4 = ymaVar.z0;
-            if (r7Var4 != null) {
-                r7Var4.setVisibility(z ? 0 : 8);
-            }
-            ag3Var.e0(hashSet.contains(Long.valueOf(dx9Var.a)), true);
+            return;
         }
-    }
-
-    public final void F(boolean z) {
-        ArrayList arrayList = this.e;
-        arrayList.clear();
-        ArrayList arrayList2 = this.f;
-        arrayList.addAll(arrayList2);
-        arrayList2.clear();
-        arrayList2.addAll(this.d.j);
-        if (z) {
-            f();
-        }
-    }
-
-    @Override // xa9
-    public final int b() {
-        return this.f.size();
-    }
-
-    @Override // xa9
-    public final long c(int i) {
-        if (i >= 0) {
-            ArrayList arrayList = this.f;
-            if (i < arrayList.size()) {
-                return ((dx9) arrayList.get(i)).a;
+        if (i == 3) {
+            bna bnaVar2 = eoaVar.l0;
+            if (bnaVar2 != null) {
+                bnaVar2.G(obj, true);
+                return;
             }
+            return;
         }
-        return i;
-    }
-
-    @Override // xa9
-    public final int d(int i) {
-        return 13;
-    }
-
-    @Override // xa9
-    public final void t(ub9 ub9Var, int i) {
-        View view = ub9Var.a;
-        if (view instanceof ag3) {
-            ag3 ag3Var = (ag3) view;
-            ArrayList arrayList = this.f;
-            dx9 dx9Var = (dx9) arrayList.get(i);
-            ag3Var.f0(dx9Var.a, dx9Var.d, dx9Var.c(), false, false);
-            ag3Var.t0 = true;
-            ag3Var.e0(this.x.contains(Long.valueOf(dx9Var.a)), false);
-            ag3Var.t2 = i + 1 < arrayList.size();
+        if (i == 4) {
+            bna bnaVar3 = eoaVar.k0;
+            if (bnaVar3 != null) {
+                bnaVar3.G(obj, true);
+                return;
+            }
+            return;
         }
-    }
-
-    @Override // xa9
-    public final ub9 x(ViewGroup viewGroup, int i) {
-        ima imaVar = new ima(this, this.c);
-        yma ymaVar = this.y;
-        imaVar.setDialogCellDelegate(ymaVar);
-        imaVar.s0 = true;
-        vsb.h(xrb.d6, ymaVar.I1, imaVar);
-        return new ba9(imaVar);
+        if (i == 7) {
+            xma xmaVar = eoaVar.m0;
+            if (xmaVar != null) {
+                xmaVar.F(obj, true);
+                return;
+            }
+            return;
+        }
+        if (i != 11 || (qnaVar = eoaVar.V) == null) {
+            return;
+        }
+        qnaVar.E(eoaVar.Z0, obj);
     }
 }

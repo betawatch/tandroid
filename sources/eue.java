@@ -1,23 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class eue {
-    public final Long a;
-    public final vte b;
-    public final use c;
-    public final Integer d;
-    public final Integer e;
-    public final Integer f;
-    public final Integer g;
+public final class eue extends lce {
+    private static final eue zzb;
 
-    public /* synthetic */ eue(hr2 hr2Var) {
-        this.a = (Long) hr2Var.a;
-        this.b = (vte) hr2Var.b;
-        this.c = (use) hr2Var.c;
-        this.d = (Integer) hr2Var.d;
-        this.e = (Integer) hr2Var.e;
-        this.f = (Integer) hr2Var.f;
-        this.g = (Integer) hr2Var.h;
+    static {
+        eue eueVar = new eue();
+        zzb = eueVar;
+        lce.k(eue.class, eueVar);
+    }
+
+    public static eue n() {
+        return zzb;
+    }
+
+    @Override // lce
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new dle(zzb, "\u0004\u0000", null);
+        }
+        if (i2 == 3) {
+            return new eue();
+        }
+        if (i2 == 4) {
+            return new mzd(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
     }
 }

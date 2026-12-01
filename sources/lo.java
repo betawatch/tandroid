@@ -6,176 +6,105 @@ import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
 import android.text.InputFilter;
 import android.util.AttributeSet;
-import android.view.ActionMode;
-import android.view.accessibility.AccessibilityEvent;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.Button;
+import android.widget.CheckBox;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class lo extends Button implements xwb {
-    public final sv4 a;
-    public final pq b;
-    public ip c;
+public final class lo extends CheckBox implements dyb {
+    public final no a;
+    public final pw4 b;
+    public final oq c;
+    public hp d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public lo(Context context, AttributeSet attributeSet) {
-        super(context, attributeSet, R.attr.buttonStyle);
-        vwb.a(context);
-        zub.a(getContext(), this);
-        sv4 sv4Var = new sv4(this);
-        this.a = sv4Var;
-        sv4Var.h(attributeSet, R.attr.buttonStyle);
-        pq pqVar = new pq(this);
-        this.b = pqVar;
-        pqVar.f(attributeSet, R.attr.buttonStyle);
-        pqVar.b();
-        getEmojiTextViewHelper().a(attributeSet, R.attr.buttonStyle);
+        super(context, attributeSet, R.attr.checkboxStyle);
+        byb.a(context);
+        ewb.a(getContext(), this);
+        no noVar = new no(this);
+        this.a = noVar;
+        noVar.e(attributeSet, R.attr.checkboxStyle);
+        pw4 pw4Var = new pw4(this);
+        this.b = pw4Var;
+        pw4Var.h(attributeSet, R.attr.checkboxStyle);
+        oq oqVar = new oq(this);
+        this.c = oqVar;
+        oqVar.f(attributeSet, R.attr.checkboxStyle);
+        getEmojiTextViewHelper().a(attributeSet, R.attr.checkboxStyle);
     }
 
-    private ip getEmojiTextViewHelper() {
-        ip ipVar = this.c;
-        if (ipVar != null) {
-            return ipVar;
+    private hp getEmojiTextViewHelper() {
+        hp hpVar = this.d;
+        if (hpVar != null) {
+            return hpVar;
         }
-        ip ipVar2 = new ip(this);
-        this.c = ipVar2;
-        return ipVar2;
+        hp hpVar2 = new hp(this);
+        this.d = hpVar2;
+        return hpVar2;
     }
 
-    @Override // android.widget.TextView, android.view.View
+    @Override // android.widget.CompoundButton, android.widget.TextView, android.view.View
     public final void drawableStateChanged() {
         super.drawableStateChanged();
-        sv4 sv4Var = this.a;
-        if (sv4Var != null) {
-            sv4Var.b();
+        pw4 pw4Var = this.b;
+        if (pw4Var != null) {
+            pw4Var.b();
         }
-        pq pqVar = this.b;
-        if (pqVar != null) {
-            pqVar.b();
+        oq oqVar = this.c;
+        if (oqVar != null) {
+            oqVar.b();
         }
     }
 
-    @Override // android.widget.TextView
-    public int getAutoSizeMaxTextSize() {
-        if (enc.b) {
-            return super.getAutoSizeMaxTextSize();
+    @Override // android.widget.CompoundButton, android.widget.TextView
+    public int getCompoundPaddingLeft() {
+        int compoundPaddingLeft = super.getCompoundPaddingLeft();
+        no noVar = this.a;
+        if (noVar != null) {
+            noVar.getClass();
         }
-        pq pqVar = this.b;
-        if (pqVar != null) {
-            return Math.round(pqVar.i.e);
-        }
-        return -1;
-    }
-
-    @Override // android.widget.TextView
-    public int getAutoSizeMinTextSize() {
-        if (enc.b) {
-            return super.getAutoSizeMinTextSize();
-        }
-        pq pqVar = this.b;
-        if (pqVar != null) {
-            return Math.round(pqVar.i.d);
-        }
-        return -1;
-    }
-
-    @Override // android.widget.TextView
-    public int getAutoSizeStepGranularity() {
-        if (enc.b) {
-            return super.getAutoSizeStepGranularity();
-        }
-        pq pqVar = this.b;
-        if (pqVar != null) {
-            return Math.round(pqVar.i.c);
-        }
-        return -1;
-    }
-
-    @Override // android.widget.TextView
-    public int[] getAutoSizeTextAvailableSizes() {
-        if (enc.b) {
-            return super.getAutoSizeTextAvailableSizes();
-        }
-        pq pqVar = this.b;
-        return pqVar != null ? pqVar.i.f : new int[0];
-    }
-
-    @Override // android.widget.TextView
-    public int getAutoSizeTextType() {
-        if (enc.b) {
-            return super.getAutoSizeTextType() == 1 ? 1 : 0;
-        }
-        pq pqVar = this.b;
-        if (pqVar != null) {
-            return pqVar.i.a;
-        }
-        return 0;
-    }
-
-    @Override // android.widget.TextView
-    public ActionMode.Callback getCustomSelectionActionModeCallback() {
-        return t4f.d(super.getCustomSelectionActionModeCallback());
+        return compoundPaddingLeft;
     }
 
     public ColorStateList getSupportBackgroundTintList() {
-        sv4 sv4Var = this.a;
-        if (sv4Var != null) {
-            return sv4Var.f();
+        pw4 pw4Var = this.b;
+        if (pw4Var != null) {
+            return pw4Var.f();
         }
         return null;
     }
 
     public PorterDuff.Mode getSupportBackgroundTintMode() {
-        sv4 sv4Var = this.a;
-        if (sv4Var != null) {
-            return sv4Var.g();
+        pw4 pw4Var = this.b;
+        if (pw4Var != null) {
+            return pw4Var.g();
+        }
+        return null;
+    }
+
+    public ColorStateList getSupportButtonTintList() {
+        no noVar = this.a;
+        if (noVar != null) {
+            return (ColorStateList) noVar.a;
+        }
+        return null;
+    }
+
+    public PorterDuff.Mode getSupportButtonTintMode() {
+        no noVar = this.a;
+        if (noVar != null) {
+            return (PorterDuff.Mode) noVar.b;
         }
         return null;
     }
 
     public ColorStateList getSupportCompoundDrawablesTintList() {
-        return this.b.d();
+        return this.c.d();
     }
 
     public PorterDuff.Mode getSupportCompoundDrawablesTintMode() {
-        return this.b.e();
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityEvent(AccessibilityEvent accessibilityEvent) {
-        super.onInitializeAccessibilityEvent(accessibilityEvent);
-        accessibilityEvent.setClassName(Button.class.getName());
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName(Button.class.getName());
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        pq pqVar = this.b;
-        if (pqVar == null || enc.b) {
-            return;
-        }
-        pqVar.i.a();
-    }
-
-    @Override // android.widget.TextView
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        super.onTextChanged(charSequence, i, i2, i3);
-        pq pqVar = this.b;
-        if (pqVar != null) {
-            zq zqVar = pqVar.i;
-            if (enc.b || !zqVar.f()) {
-                return;
-            }
-            zqVar.a();
-        }
+        return this.c.e();
     }
 
     @Override // android.widget.TextView
@@ -184,63 +113,54 @@ public final class lo extends Button implements xwb {
         getEmojiTextViewHelper().b(z);
     }
 
-    @Override // android.widget.TextView
-    public final void setAutoSizeTextTypeUniformWithConfiguration(int i, int i2, int i3, int i4) {
-        if (enc.b) {
-            super.setAutoSizeTextTypeUniformWithConfiguration(i, i2, i3, i4);
-            return;
-        }
-        pq pqVar = this.b;
-        if (pqVar != null) {
-            pqVar.i(i, i2, i3, i4);
-        }
-    }
-
-    @Override // android.widget.TextView
-    public final void setAutoSizeTextTypeUniformWithPresetSizes(int[] iArr, int i) {
-        if (enc.b) {
-            super.setAutoSizeTextTypeUniformWithPresetSizes(iArr, i);
-            return;
-        }
-        pq pqVar = this.b;
-        if (pqVar != null) {
-            pqVar.j(iArr, i);
-        }
-    }
-
-    @Override // android.widget.TextView
-    public void setAutoSizeTextTypeWithDefaults(int i) {
-        if (enc.b) {
-            super.setAutoSizeTextTypeWithDefaults(i);
-            return;
-        }
-        pq pqVar = this.b;
-        if (pqVar != null) {
-            pqVar.k(i);
-        }
-    }
-
     @Override // android.view.View
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
-        sv4 sv4Var = this.a;
-        if (sv4Var != null) {
-            sv4Var.i();
+        pw4 pw4Var = this.b;
+        if (pw4Var != null) {
+            pw4Var.i();
         }
     }
 
     @Override // android.view.View
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
-        sv4 sv4Var = this.a;
-        if (sv4Var != null) {
-            sv4Var.j(i);
+        pw4 pw4Var = this.b;
+        if (pw4Var != null) {
+            pw4Var.j(i);
+        }
+    }
+
+    @Override // android.widget.CompoundButton
+    public void setButtonDrawable(Drawable drawable) {
+        super.setButtonDrawable(drawable);
+        no noVar = this.a;
+        if (noVar != null) {
+            if (noVar.e) {
+                noVar.e = false;
+            } else {
+                noVar.e = true;
+                noVar.a();
+            }
         }
     }
 
     @Override // android.widget.TextView
-    public void setCustomSelectionActionModeCallback(ActionMode.Callback callback) {
-        super.setCustomSelectionActionModeCallback(t4f.e(callback, this));
+    public final void setCompoundDrawables(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
+        super.setCompoundDrawables(drawable, drawable2, drawable3, drawable4);
+        oq oqVar = this.c;
+        if (oqVar != null) {
+            oqVar.b();
+        }
+    }
+
+    @Override // android.widget.TextView
+    public final void setCompoundDrawablesRelative(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
+        super.setCompoundDrawablesRelative(drawable, drawable2, drawable3, drawable4);
+        oq oqVar = this.c;
+        if (oqVar != null) {
+            oqVar.b();
+        }
     }
 
     public void setEmojiCompatEnabled(boolean z) {
@@ -249,67 +169,57 @@ public final class lo extends Button implements xwb {
 
     @Override // android.widget.TextView
     public void setFilters(InputFilter[] inputFilterArr) {
-        super.setFilters(((uoe) getEmojiTextViewHelper().b.b).a(inputFilterArr));
-    }
-
-    public void setSupportAllCaps(boolean z) {
-        pq pqVar = this.b;
-        if (pqVar != null) {
-            pqVar.a.setAllCaps(z);
-        }
+        super.setFilters(((xpe) getEmojiTextViewHelper().b.a).a(inputFilterArr));
     }
 
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        sv4 sv4Var = this.a;
-        if (sv4Var != null) {
-            sv4Var.p(colorStateList);
+        pw4 pw4Var = this.b;
+        if (pw4Var != null) {
+            pw4Var.p(colorStateList);
         }
     }
 
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        sv4 sv4Var = this.a;
-        if (sv4Var != null) {
-            sv4Var.q(mode);
+        pw4 pw4Var = this.b;
+        if (pw4Var != null) {
+            pw4Var.q(mode);
         }
     }
 
-    @Override // xwb
+    public void setSupportButtonTintList(ColorStateList colorStateList) {
+        no noVar = this.a;
+        if (noVar != null) {
+            noVar.a = colorStateList;
+            noVar.c = true;
+            noVar.a();
+        }
+    }
+
+    public void setSupportButtonTintMode(PorterDuff.Mode mode) {
+        no noVar = this.a;
+        if (noVar != null) {
+            noVar.b = mode;
+            noVar.d = true;
+            noVar.a();
+        }
+    }
+
+    @Override // dyb
     public void setSupportCompoundDrawablesTintList(ColorStateList colorStateList) {
-        pq pqVar = this.b;
-        pqVar.l(colorStateList);
-        pqVar.b();
+        oq oqVar = this.c;
+        oqVar.l(colorStateList);
+        oqVar.b();
     }
 
-    @Override // xwb
+    @Override // dyb
     public void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode) {
-        pq pqVar = this.b;
-        pqVar.m(mode);
-        pqVar.b();
+        oq oqVar = this.c;
+        oqVar.m(mode);
+        oqVar.b();
     }
 
-    @Override // android.widget.TextView
-    public final void setTextAppearance(Context context, int i) {
-        super.setTextAppearance(context, i);
-        pq pqVar = this.b;
-        if (pqVar != null) {
-            pqVar.g(context, i);
-        }
-    }
-
-    @Override // android.widget.TextView
-    public final void setTextSize(int i, float f) {
-        boolean z = enc.b;
-        if (z) {
-            super.setTextSize(i, f);
-            return;
-        }
-        pq pqVar = this.b;
-        if (pqVar != null) {
-            zq zqVar = pqVar.i;
-            if (z || zqVar.f()) {
-                return;
-            }
-            zqVar.g(f, i);
-        }
+    @Override // android.widget.CompoundButton
+    public void setButtonDrawable(int i) {
+        setButtonDrawable(vwd.a(getContext(), i));
     }
 }

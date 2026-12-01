@@ -1,40 +1,23 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class pe1 extends qjb implements Comparable {
+    public long s;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class pe1 extends te1 {
-    public final /* synthetic */ byte K = 1;
-    public final /* synthetic */ qa9 L;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pe1(qe1 qe1Var, Activity activity, trb trbVar) {
-        super(activity, trbVar);
-        this.L = qe1Var;
-        this.a = true;
-    }
-
-    @Override // te1
-    public final String getUsernameEditable() {
-        byte b = this.K;
-        qa9 qa9Var = this.L;
-        switch (b) {
-            case 0:
-                return ((qe1) qa9Var).c.r;
-            default:
-                l7 l7Var = ((aa2) qa9Var).c.i3.b;
-                if (l7Var == null) {
-                    return null;
-                }
-                return l7Var.getText().toString();
+    @Override // java.lang.Comparable
+    public final int compareTo(Object obj) {
+        pe1 pe1Var = (pe1) obj;
+        if (isEndOfStream() != pe1Var.isEndOfStream()) {
+            return isEndOfStream() ? 1 : -1;
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pe1(aa2 aa2Var, Context context, trb trbVar) {
-        super(context, trbVar);
-        this.L = aa2Var;
+        long j = this.e - pe1Var.e;
+        if (j == 0) {
+            j = this.s - pe1Var.s;
+            if (j == 0) {
+                return 0;
+            }
+        }
+        return j > 0 ? 1 : -1;
     }
 }

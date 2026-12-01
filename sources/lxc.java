@@ -1,48 +1,41 @@
 // default package
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.widget.TextView;
-import org.telegram.ui.Wallet.c;
+import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes3.dex */
-public final class lxc extends zbc {
-    public static final /* synthetic */ int b = 0;
+public final /* synthetic */ class lxc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ WalletEngine2 b;
+    public final /* synthetic */ byte[] c;
+    public final /* synthetic */ x75 d;
+    public final /* synthetic */ String e;
+    public final /* synthetic */ lhc f;
 
-    static {
-        zbc.h(new lxc());
+    public /* synthetic */ lxc(WalletEngine2 walletEngine2, byte[] bArr, x75 x75Var, String str, lhc lhcVar, byte b) {
+        this.a = b;
+        this.b = walletEngine2;
+        this.c = bArr;
+        this.d = x75Var;
+        this.e = str;
+        this.f = lhcVar;
     }
 
-    @Override // zbc
-    public final void b(View view, acc accVar, boolean z, jdc jdcVar, odc odcVar) {
-        mxc mxcVar = (mxc) view;
-        String charSequence = accVar.m.toString();
-        long j = accVar.C;
-        int i = accVar.A;
-        boolean z2 = accVar.r;
-        TextView textView = mxcVar.c;
-        TextView textView2 = mxcVar.b;
-        textView2.setText(hxc.Z(charSequence));
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        if (j < 0) {
-            spannableStringBuilder.append((CharSequence) xd6.M0(2131748525, null));
-            spannableStringBuilder.setSpan(new gd6(hl.M(35.0f), textView), 0, spannableStringBuilder.length(), 33);
-        } else {
-            spannableStringBuilder.append((CharSequence) c.w(j, false));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        lhc lhcVar = this.f;
+        String str = this.e;
+        x75 x75Var = this.d;
+        byte[] bArr = this.c;
+        WalletEngine2 walletEngine2 = this.b;
+        switch (b) {
+            case 0:
+                walletEngine2.lambda$signMessage$14(bArr, x75Var, str, lhcVar);
+                break;
+            default:
+                walletEngine2.lambda$prepareTonConnectTransfer$5(bArr, x75Var, str, lhcVar);
+                break;
         }
-        if (i > 0) {
-            spannableStringBuilder = new SpannableStringBuilder(xd6.V(null, null, 2131742673, spannableStringBuilder, xd6.Q(i)));
-        }
-        textView.setText(spannableStringBuilder);
-        textView2.setAlpha(z2 ? 0.5f : 1.0f);
-        textView.setAlpha(z2 ? 0.5f : 1.0f);
-        mxcVar.d.setAlpha(z2 ? 0.5f : 1.0f);
-    }
-
-    @Override // zbc
-    public final View d(Context context, ra9 ra9Var, int i, trb trbVar) {
-        return new mxc(context, trbVar);
     }
 }

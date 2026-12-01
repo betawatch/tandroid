@@ -1,116 +1,92 @@
 // default package
 
-import java.util.ArrayList;
-import sun.misc.Unsafe;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class px5 implements kr5 {
-    public static final /* synthetic */ long b;
-    public static final /* synthetic */ long c;
-    public static final /* synthetic */ long d;
-    private volatile /* synthetic */ Object _exceptionsHolder$volatile;
-    private volatile /* synthetic */ int _isCompleting$volatile = 0;
-    private volatile /* synthetic */ Object _rootCause$volatile;
-    public final sp7 a;
+public final class px5 extends yec {
+    public int b;
+    public Object c;
+    public final /* synthetic */ byte d;
+    public final Iterator e;
+    public final /* synthetic */ Object f;
 
-    static {
-        Unsafe unsafe = ex.a;
-        c = unsafe.objectFieldOffset(px5.class.getDeclaredField("_isCompleting$volatile"));
-        d = unsafe.objectFieldOffset(px5.class.getDeclaredField("_rootCause$volatile"));
-        b = unsafe.objectFieldOffset(px5.class.getDeclaredField("_exceptionsHolder$volatile"));
+    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
+    public px5(zfa zfaVar) {
+        this();
+        this.d = (byte) 1;
+        this.f = zfaVar;
+        this.e = zfaVar.a.iterator();
     }
 
-    public px5(sp7 sp7Var, Throwable th) {
-        this.a = sp7Var;
-        this._rootCause$volatile = th;
-    }
-
-    public final void a(Throwable th) {
-        Throwable c2 = c();
-        if (c2 == null) {
-            ex.a.putObjectVolatile(this, d, th);
-            return;
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        Object next;
+        x1f.p(this.b != 4);
+        int F = yo8.F(this.b);
+        if (F == 0) {
+            return true;
         }
-        if (th != c2) {
-            Unsafe unsafe = ex.a;
-            long j = b;
-            Object objectVolatile = unsafe.getObjectVolatile(this, j);
-            if (objectVolatile == null) {
-                unsafe.putObjectVolatile(this, j, th);
-                return;
+        if (F != 2) {
+            this.b = 4;
+            byte b = this.d;
+            Object obj = null;
+            Object obj2 = this.f;
+            Iterator it = this.e;
+            switch (b) {
+                case 0:
+                    while (it.hasNext()) {
+                        next = it.next();
+                        if (((fo8) obj2).apply(next)) {
+                            obj = next;
+                            break;
+                        }
+                    }
+                    this.b = 3;
+                    break;
+                default:
+                    while (it.hasNext()) {
+                        next = it.next();
+                        if (((zfa) obj2).b.contains(next)) {
+                            obj = next;
+                            break;
+                        }
+                    }
+                    this.b = 3;
+                    break;
             }
-            if (!(objectVolatile instanceof Throwable)) {
-                if (objectVolatile instanceof ArrayList) {
-                    ((ArrayList) objectVolatile).add(th);
-                    return;
-                } else {
-                    d85.h(objectVolatile, "State is ");
-                    return;
-                }
+            this.c = obj;
+            if (this.b != 3) {
+                this.b = 1;
+                return true;
             }
-            if (th == objectVolatile) {
-                return;
-            }
-            ArrayList arrayList = new ArrayList(4);
-            arrayList.add(objectVolatile);
-            arrayList.add(th);
-            unsafe.putObjectVolatile(this, j, arrayList);
         }
+        return false;
     }
 
-    @Override // kr5
-    public final sp7 b() {
-        return this.a;
-    }
-
-    public final Throwable c() {
-        return (Throwable) ex.a.getObjectVolatile(this, d);
-    }
-
-    public final boolean d() {
-        return c() != null;
-    }
-
-    public final boolean e() {
-        return ex.a.getIntVolatile(this, c) != 0;
-    }
-
-    public final ArrayList f(Throwable th) {
-        ArrayList arrayList;
-        Unsafe unsafe = ex.a;
-        long j = b;
-        Object objectVolatile = unsafe.getObjectVolatile(this, j);
-        if (objectVolatile == null) {
-            arrayList = new ArrayList(4);
-        } else if (objectVolatile instanceof Throwable) {
-            ArrayList arrayList2 = new ArrayList(4);
-            arrayList2.add(objectVolatile);
-            arrayList = arrayList2;
-        } else {
-            if (!(objectVolatile instanceof ArrayList)) {
-                d85.h(objectVolatile, "State is ");
-                return null;
-            }
-            arrayList = (ArrayList) objectVolatile;
+    @Override // java.util.Iterator
+    public final Object next() {
+        if (!hasNext()) {
+            b95.m();
+            return null;
         }
-        Throwable c2 = c();
-        if (c2 != null) {
-            arrayList.add(0, c2);
-        }
-        if (th != null && !th.equals(c2)) {
-            arrayList.add(th);
-        }
-        unsafe.putObjectVolatile(this, j, sjd.e);
-        return arrayList;
+        this.b = 2;
+        Object obj = this.c;
+        this.c = null;
+        return obj;
     }
 
-    @Override // kr5
-    public final boolean isActive() {
-        return c() == null;
+    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
+    public px5(Iterator it, fo8 fo8Var) {
+        this();
+        this.d = (byte) 0;
+        this.e = it;
+        this.f = fo8Var;
     }
 
-    public final String toString() {
-        return "Finishing[cancelling=" + d() + ", completing=" + e() + ", rootCause=" + c() + ", exceptions=" + ex.a.getObjectVolatile(this, b) + ", list=" + this.a + ']';
+    public px5() {
+        super((byte) 0);
+        this.b = 2;
     }
 }

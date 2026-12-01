@@ -1,21 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class nv9 {
-    public static final String c;
-    public static final String d;
-    public final String a;
-    public final int b;
+import android.graphics.Outline;
+import android.view.View;
+import android.view.ViewOutlineProvider;
 
-    static {
-        String str = egc.a;
-        c = "0";
-        d = "1";
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class nv9 extends ViewOutlineProvider {
+    public final /* synthetic */ xv9 a;
+
+    public nv9(xv9 xv9Var) {
+        this.a = xv9Var;
     }
 
-    public nv9(String str, int i) {
-        this.a = str;
-        this.b = i;
+    @Override // android.view.ViewOutlineProvider
+    public final void getOutline(View view, Outline outline) {
+        outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), (1.0f - this.a.U) * gl.M(12.0f));
     }
 }

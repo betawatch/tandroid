@@ -1,11 +1,47 @@
 // default package
 
-import android.view.View;
+import android.os.Build;
+import android.os.Trace;
+import android.util.Log;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
 public abstract class d7f {
-    public static void a(View view, float f, float f2, float f3, float f4) {
-        view.setPadding(hl.M(f), hl.M(f2), hl.M(f3), hl.M(f4));
+    public static long a;
+    public static Method b;
+
+    public static void a(String str) {
+        if (str.length() > 127) {
+            str = str.substring(0, nr7.K1);
+        }
+        Trace.beginSection(str);
+    }
+
+    public static boolean b() {
+        if (Build.VERSION.SDK_INT >= 29) {
+            return p6c.a();
+        }
+        try {
+            Method method = b;
+            if (method == null) {
+                a = Trace.class.getField("TRACE_TAG_APP").getLong(null);
+                method = Trace.class.getMethod("isTagEnabled", Long.TYPE);
+                b = method;
+            }
+            return ((Boolean) method.invoke(null, Long.valueOf(a))).booleanValue();
+        } catch (Exception e) {
+            if (!(e instanceof InvocationTargetException)) {
+                Log.v("Trace", "Unable to call isTagEnabled via reflection", e);
+                return false;
+            }
+            Throwable cause = e.getCause();
+            if (cause instanceof RuntimeException) {
+                throw ((RuntimeException) cause);
+            }
+            qmb.h(cause);
+            return false;
+        }
     }
 }

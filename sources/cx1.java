@@ -1,55 +1,69 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class cx1 extends lz1 {
-    public final Rect G;
-    public final /* synthetic */ ChatActivityEnterView H;
+public final /* synthetic */ class cx1 implements shc {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ String g;
+    public final /* synthetic */ Object h;
+    public final /* synthetic */ Object i;
+    public final /* synthetic */ Object j;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cx1(ChatActivityEnterView chatActivityEnterView, Activity activity) {
-        super(activity, 24);
-        this.H = chatActivityEnterView;
-        this.G = new Rect();
+    public /* synthetic */ cx1(fz1 fz1Var, Object obj, sr6 sr6Var, boolean z, int i, int i2, boolean z2, String str, Object obj2) {
+        this.h = fz1Var;
+        this.b = obj;
+        this.i = sr6Var;
+        this.c = z;
+        this.d = i;
+        this.e = i2;
+        this.f = z2;
+        this.g = str;
+        this.j = obj2;
     }
 
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        int i = ChatActivityEnterView.X7;
-        ChatActivityEnterView chatActivityEnterView = this.H;
-        if (chatActivityEnterView.k0()) {
-            if (chatActivityEnterView.p1 == null) {
-                Drawable mutate = getResources().getDrawable(R.drawable.input_dictation).mutate();
-                chatActivityEnterView.p1 = mutate;
-                mutate.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-            }
-            int measuredWidth = getMeasuredWidth() / 2;
-            int measuredHeight = getMeasuredHeight() / 2;
-            int M = hl.M(12.0f);
-            chatActivityEnterView.p1.setBounds(measuredWidth - M, measuredHeight - M, measuredWidth + M, measuredHeight + M);
-            chatActivityEnterView.p1.draw(canvas);
-            return;
+    @Override // shc
+    public final void a(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.i;
+        Object obj3 = this.h;
+        switch (b) {
+            case 0:
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj3;
+                int i = ChatActivityEnterView.X7;
+                hw1 hw1Var = new hw1(chatActivityEnterView, (TLRPC.Document) obj2, this.g, (w77) this.j, this.c, this.d, this.e, this.b, (Long) obj, this.f);
+                if (!chatActivityEnterView.g2(hw1Var)) {
+                    hw1Var.run();
+                    break;
+                }
+                break;
+            default:
+                fz1 fz1Var = (fz1) obj3;
+                hw1 hw1Var2 = new hw1(fz1Var, this.b, (sr6) obj2, this.c, this.d, this.e, this.f, (Long) obj, this.g, this.j);
+                if (!fz1Var.a.g2(hw1Var2)) {
+                    hw1Var2.run();
+                    break;
+                }
+                break;
         }
-        if (!chatActivityEnterView.b1) {
-            super.draw(canvas);
-            return;
-        }
-        int measuredWidth2 = getMeasuredWidth();
-        int measuredHeight2 = getMeasuredHeight();
-        Rect rect = this.G;
-        rect.set(0, 0, measuredWidth2, measuredHeight2);
-        rect.inset(hl.M(7.5f), hl.M(7.5f));
-        Drawable drawable = getCurrentState() == jz1.b ? chatActivityEnterView.C4 : chatActivityEnterView.B4;
-        drawable.setBounds(rect);
-        drawable.draw(canvas);
+    }
+
+    public /* synthetic */ cx1(ChatActivityEnterView chatActivityEnterView, TLRPC.Document document, String str, w77 w77Var, boolean z, int i, int i2, Object obj, boolean z2) {
+        this.h = chatActivityEnterView;
+        this.i = document;
+        this.g = str;
+        this.j = w77Var;
+        this.c = z;
+        this.d = i;
+        this.e = i2;
+        this.b = obj;
+        this.f = z2;
     }
 }

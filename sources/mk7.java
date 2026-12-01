@@ -1,48 +1,89 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import java.util.List;
+import java.util.concurrent.AbstractExecutorService;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.RunnableFuture;
+import java.util.concurrent.TimeUnit;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class mk7 implements di7 {
-    public final long a;
-    public final long b;
-    public final long c;
+public class mk7 extends AbstractExecutorService implements AutoCloseable, ExecutorService {
+    public final ExecutorService a;
 
-    public mk7(long j, long j2, long j3) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
+    public mk7(ExecutorService executorService) {
+        executorService.getClass();
+        this.a = executorService;
     }
 
-    @Override // di7
-    public final np4 a() {
-        return null;
+    public final bb6 a(Callable callable) {
+        return (bb6) super.submit(callable);
     }
 
-    @Override // di7
-    public final byte[] c() {
-        return null;
+    @Override // java.util.concurrent.ExecutorService
+    public final boolean awaitTermination(long j, TimeUnit timeUnit) {
+        return this.a.awaitTermination(j, timeUnit);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof mk7)) {
-            return false;
-        }
-        mk7 mk7Var = (mk7) obj;
-        return this.a == mk7Var.a && this.b == mk7Var.b && this.c == mk7Var.c;
+    @Override // java.lang.AutoCloseable
+    public /* synthetic */ void close() {
+        a3.f(this);
     }
 
-    public final int hashCode() {
-        return pxe.b(this.c) + ((pxe.b(this.b) + ((pxe.b(this.a) + 527) * 31)) * 31);
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        this.a.execute(runnable);
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final boolean isShutdown() {
+        return this.a.isShutdown();
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final boolean isTerminated() {
+        return this.a.isTerminated();
+    }
+
+    @Override // java.util.concurrent.AbstractExecutorService
+    public final RunnableFuture newTaskFor(Runnable runnable, Object obj) {
+        return new kbc(Executors.callable(runnable, obj));
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final void shutdown() {
+        this.a.shutdown();
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final List shutdownNow() {
+        return this.a.shutdownNow();
+    }
+
+    @Override // java.util.concurrent.AbstractExecutorService, java.util.concurrent.ExecutorService
+    public final Future submit(Runnable runnable) {
+        return (bb6) super.submit(runnable);
     }
 
     public final String toString() {
-        return "Mp4Timestamp: creation time=" + this.a + ", modification time=" + this.b + ", timescale=" + this.c;
+        return super.toString() + "[" + this.a + "]";
     }
 
-    @Override // di7
-    public final void b(rv6 rv6Var) {
+    @Override // java.util.concurrent.AbstractExecutorService, java.util.concurrent.ExecutorService
+    public final Future submit(Runnable runnable, Object obj) {
+        return (bb6) super.submit(runnable, obj);
+    }
+
+    @Override // java.util.concurrent.AbstractExecutorService, java.util.concurrent.ExecutorService
+    public final Future submit(Callable callable) {
+        return (bb6) super.submit(callable);
+    }
+
+    @Override // java.util.concurrent.AbstractExecutorService
+    public final RunnableFuture newTaskFor(Callable callable) {
+        return new kbc(callable);
     }
 }

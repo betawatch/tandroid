@@ -1,79 +1,69 @@
 // default package
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_communities;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes3.dex */
-public final class oo2 extends zbc {
-    public static final /* synthetic */ int b = 0;
+public final /* synthetic */ class oo2 implements lhc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ to2 b;
 
-    static {
-        zbc.h(new oo2());
+    public /* synthetic */ oo2(to2 to2Var, byte b) {
+        this.a = b;
+        this.b = to2Var;
     }
 
-    @Override // zbc
-    public final void b(View view, acc accVar, boolean z, jdc jdcVar, odc odcVar) {
-        po2 po2Var = (po2) view;
-        no2 no2Var = (no2) accVar.H;
-        TLRPC.User user = no2Var.b;
-        long j = no2Var.a;
-        mo2 mo2Var = (mo2) accVar.I;
-        boolean z2 = no2Var.c;
-        boolean z3 = !accVar.j;
-        int i = po2.I;
-        TextView textView = po2Var.d;
-        po2Var.F = mo2Var;
-        po2Var.G = j;
-        po2Var.H = user.id;
-        int i2 = po2Var.b;
-        TLRPC.Chat M0 = ef7.s1(i2).M0(Long.valueOf(-j));
-        TLRPC.User X1 = ef7.s1(i2).X1(Long.valueOf(j));
-        po2Var.f.setText(ig3.k(wec.t0, j));
-        po2Var.h.setText(hl.N2(xd6.a0(null, null, X1 != null ? 2131751855 : gd2.V(M0) ? 2131751854 : 2131751853, ig3.t(user)), xrb.Zl, null, new kc((byte) 10), false));
-        if (X1 != null) {
-            textView.setVisibility(8);
-        } else if (M0 == null || M0.participants_count <= 0) {
-            textView.setVisibility(8);
-        } else {
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("* ");
-            spannableStringBuilder.setSpan(po2Var.s, 0, 1, 33);
-            long j2 = M0.participants_count;
-            spannableStringBuilder.append((CharSequence) (j2 < 1000000 ? xd6.E(j2, ',') : hl.p0((int) j2, 1000000)));
-            textView.setText(spannableStringBuilder);
-            textView.setVisibility(0);
+    @Override // lhc
+    public final void a(Object obj, Object obj2) {
+        String M0;
+        byte b = this.a;
+        to2 to2Var = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = (ArrayList) obj;
+                arrayList.add(fdc.l(0, to2Var.h));
+                fdc c = fdc.c(1, R.drawable.msg_groups_create, ve6.M0(2131751896, null));
+                c.r = true;
+                arrayList.add(c);
+                arrayList.add(fdc.F(2, gl.M(14.0f)));
+                ArrayList arrayList2 = to2Var.n;
+                if (arrayList2 != null && !arrayList2.isEmpty()) {
+                    arrayList.add(fdc.u(3, ve6.M0(2131751926, null)));
+                    ArrayList arrayList3 = to2Var.n;
+                    int size = arrayList3.size();
+                    int i = 0;
+                    while (i < size) {
+                        Object obj3 = arrayList3.get(i);
+                        i++;
+                        TLRPC.Chat chat = (TLRPC.Chat) obj3;
+                        TLRPC.ChatFull N0 = to2Var.getMessagesController().N0(chat.id);
+                        fdc x = fdc.x(chat);
+                        long j = chat.id;
+                        x.d = (int) (j ^ (j >>> 32));
+                        if (N0 != null) {
+                            ArrayList<TL_communities.CommunityPeer> arrayList4 = N0.linked_peers;
+                            M0 = ve6.G(arrayList4 != null ? arrayList4.size() : 0, "Chats", new Object[0]);
+                        } else {
+                            M0 = ve6.M0(2131748525, null);
+                        }
+                        x.n = M0;
+                        arrayList.add(x);
+                    }
+                    break;
+                }
+                break;
+            default:
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                if (tL_error == null) {
+                    jq2.d(0, to2Var.b, to2Var);
+                    break;
+                } else {
+                    p31.b0(to2Var).g0(tL_error, false);
+                    break;
+                }
         }
-        TextView textView2 = po2Var.n;
-        if (z2) {
-            textView2.setVisibility(0);
-        } else {
-            textView2.setVisibility(8);
-        }
-        po2Var.y = z3;
-        de0 de0Var = po2Var.c;
-        if (X1 != null) {
-            de0Var.g(X1, new rb0(0, X1));
-        } else {
-            de0Var.g(M0, new rb0(M0));
-        }
-        po2Var.e.g(user, new rb0(0, user));
-    }
-
-    @Override // zbc
-    public final View d(Context context, ra9 ra9Var, int i, trb trbVar) {
-        po2 po2Var = new po2(i, trbVar, context);
-        po2Var.setLayoutParams(new gb9(-1, -2));
-        po2Var.setClickable(false);
-        return po2Var;
-    }
-
-    @Override // zbc
-    public final boolean e(acc accVar, acc accVar2) {
-        no2 no2Var = (no2) accVar.H;
-        no2 no2Var2 = (no2) accVar2.H;
-        return no2Var.a == no2Var2.a && ig3.d(no2Var.b) == ig3.d(no2Var2.b);
     }
 }

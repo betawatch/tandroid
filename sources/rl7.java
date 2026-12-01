@@ -1,76 +1,22 @@
 // default package
 
-import java.io.Serializable;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-import java.util.NavigableMap;
-import java.util.RandomAccess;
-import java.util.Set;
-import java.util.SortedMap;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class rl7 extends r3 implements Serializable {
-    public final transient Map e;
-    public transient int f;
-    public transient ql7 h;
-
-    public rl7(Map map) {
-        u0f.f(map.isEmpty());
-        this.e = map;
-    }
-
-    @Override // r3
-    public final void b() {
-        Map map = this.e;
-        Iterator it = map.values().iterator();
-        while (it.hasNext()) {
-            ((Collection) it.next()).clear();
-        }
-        map.clear();
-        this.f = 0;
-    }
-
-    @Override // r3
-    public final Map d() {
-        Map map = this.e;
-        return map instanceof NavigableMap ? new g3(this, (NavigableMap) map) : map instanceof SortedMap ? new j3(this, (SortedMap) map) : new e3(this, map, (byte) 0);
-    }
-
-    @Override // r3
-    public final Set f() {
-        Map map = this.e;
-        return map instanceof NavigableMap ? new h3(this, (NavigableMap) map) : map instanceof SortedMap ? new k3(this, (SortedMap) map) : new f3(this, map);
-    }
-
-    @Override // r3
-    public final Collection g() {
-        return super.g();
-    }
-
-    @Override // r3
-    public final Iterator h() {
-        return new b3(this, (byte) 1);
-    }
-
-    @Override // r3
-    public final Collection i(Object obj) {
-        Collection collection = (Collection) this.e.get(obj);
-        if (collection == null) {
-            collection = m();
-        }
-        List list = (List) collection;
-        return list instanceof RandomAccess ? new i3(this, obj, list, null) : new m3(this, obj, list, (m3) null);
-    }
-
-    @Override // r3
-    public final int l() {
-        return this.f;
-    }
-
-    public final Collection m() {
-        return (List) this.h.get();
-    }
+public final class rl7 {
+    public byte a;
+    public String b;
+    public String c;
+    public String d;
+    public String e;
+    public int f;
+    public int g;
+    public int h;
+    public int i;
+    public int j;
+    public int k;
+    public String l;
+    public String m;
+    public int n;
+    public boolean o;
+    public String p;
 }

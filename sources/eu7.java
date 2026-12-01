@@ -1,58 +1,93 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-import java.lang.reflect.Field;
+import android.content.Context;
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Parcelable;
+import android.util.SparseArray;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class eu7 extends j8d implements dn5 {
-    public final Object b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class eu7 extends d6 {
+    public final /* synthetic */ Context a;
+    public final /* synthetic */ hu7 b;
 
-    public eu7(Object obj) {
-        super("com.google.android.gms.dynamic.IObjectWrapper", (byte) 6);
-        this.b = obj;
+    public eu7(hu7 hu7Var, Context context) {
+        this.b = hu7Var;
+        this.a = context;
     }
 
-    public static dn5 T(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
-        }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.dynamic.IObjectWrapper");
-        return queryLocalInterface instanceof dn5 ? (dn5) queryLocalInterface : new ykd(iBinder, "com.google.android.gms.dynamic.IObjectWrapper", (byte) 4);
-    }
-
-    public static Object U(dn5 dn5Var) {
-        if (dn5Var instanceof eu7) {
-            return ((eu7) dn5Var).b;
-        }
-        IBinder asBinder = dn5Var.asBinder();
-        Field[] declaredFields = asBinder.getClass().getDeclaredFields();
-        Field field = null;
-        int i = 0;
-        for (Field field2 : declaredFields) {
-            if (!field2.isSynthetic()) {
-                i++;
-                field = field2;
+    @Override // d6
+    public final void b(int i) {
+        int i2;
+        int i3;
+        kqa kqaVar;
+        hu7 hu7Var = this.b;
+        ysb ysbVar = hu7Var.f;
+        SparseArray sparseArray = hu7Var.J;
+        if (i == -1) {
+            kqaVar = ((e) hu7Var).simpleActionBar;
+            if (kqaVar.N()) {
+                hu7Var.c0();
+                return;
+            } else {
+                hu7Var.finishFragment();
+                return;
             }
         }
-        if (i != 1) {
-            int length = declaredFields.length;
-            p4d.d(String.valueOf(length).length() + 53, length, "Unexpected number of IObjectWrapper declared fields: ");
-            return null;
+        if (i == 1) {
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ysbVar, hu7Var.getParentActivity());
+            String G = ve6.G(sparseArray.size(), "DeleteTones", new Object[0]);
+            hd hdVar = alertDialog$Builder.a;
+            hdVar.S = G;
+            hdVar.U = gl.T2(ve6.G(sparseArray.size(), "DeleteTonesMessage", new Object[0]));
+            alertDialog$Builder.g(ve6.M0(2131752562, null), new at7((byte) 2));
+            alertDialog$Builder.j(ve6.M0(2131751555, null), new hp6(this, (byte) 23));
+            TextView textView = (TextView) alertDialog$Builder.o().c(-1);
+            if (textView != null) {
+                aub.X(textView, ctb.q7, ysbVar);
+                return;
+            }
+            return;
         }
-        r0f.h(field);
-        if (field.isAccessible()) {
-            wd6.i("IObjectWrapper declared field not private!");
-            return null;
-        }
-        field.setAccessible(true);
-        try {
-            return field.get(asBinder);
-        } catch (IllegalAccessException e) {
-            throw new IllegalArgumentException("Could not access the field in remoteBinder.", e);
-        } catch (NullPointerException e2) {
-            throw new IllegalArgumentException("Binder object is null.", e2);
+        if (i == 2) {
+            int size = sparseArray.size();
+            Context context = this.a;
+            if (size == 1) {
+                Intent intent = new Intent(context, (Class<?>) LaunchActivity.class);
+                intent.setAction("android.intent.action.SEND");
+                fu7 fu7Var = (fu7) sparseArray.valueAt(0);
+                i3 = ((e) hu7Var).currentAccount;
+                Uri a = fu7Var.a(i3);
+                if (a != null) {
+                    intent.putExtra("android.intent.extra.STREAM", a);
+                    context.startActivity(intent);
+                }
+            } else {
+                Intent intent2 = new Intent(context, (Class<?>) LaunchActivity.class);
+                intent2.setAction("android.intent.action.SEND_MULTIPLE");
+                ArrayList<? extends Parcelable> arrayList = new ArrayList<>();
+                for (int i4 = 0; i4 < sparseArray.size(); i4++) {
+                    fu7 fu7Var2 = (fu7) sparseArray.valueAt(i4);
+                    i2 = ((e) hu7Var).currentAccount;
+                    Uri a2 = fu7Var2.a(i2);
+                    if (a2 != null) {
+                        arrayList.add(a2);
+                    }
+                }
+                if (!arrayList.isEmpty()) {
+                    intent2.putParcelableArrayListExtra("android.intent.extra.STREAM", arrayList);
+                    context.startActivity(intent2);
+                }
+            }
+            hu7Var.c0();
+            hu7Var.h0();
+            hu7Var.e.f();
         }
     }
 }

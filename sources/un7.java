@@ -1,19 +1,34 @@
 // default package
 
-import android.telephony.TelephonyCallback;
-import android.telephony.TelephonyDisplayInfo;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class un7 extends TelephonyCallback implements TelephonyCallback.DisplayInfoListener {
-    public final jw2 a;
+public final class un7 {
+    public static final Pattern c = Pattern.compile("[ |\t]*([^/^ ^;^,]+/[^ ^;^,]+)", 2);
+    public static final Pattern d = Pattern.compile("[ |\t]*(charset)[ |\t]*=[ |\t]*['|\"]?([^\"^'^;^,]*)['|\"]?", 2);
+    public static final Pattern e = Pattern.compile("[ |\t]*(boundary)[ |\t]*=[ |\t]*['|\"]?([^\"^'^;^,]*)['|\"]?", 2);
+    public final String a;
+    public final String b;
 
-    public un7(jw2 jw2Var) {
-        this.a = jw2Var;
-    }
-
-    public final void onDisplayInfoChanged(TelephonyDisplayInfo telephonyDisplayInfo) {
-        int overrideNetworkType = telephonyDisplayInfo.getOverrideNetworkType();
-        this.a.i(overrideNetworkType == 3 || overrideNetworkType == 4 || overrideNetworkType == 5 ? 10 : 5);
+    public un7(String str) {
+        String str2;
+        this.a = str;
+        str2 = "";
+        if (str != null) {
+            Matcher matcher = c.matcher(str);
+            str2 = matcher.find() ? matcher.group(1) : "";
+            Matcher matcher2 = d.matcher(str);
+            this.b = matcher2.find() ? matcher2.group(2) : null;
+        } else {
+            this.b = "UTF-8";
+        }
+        if ("multipart/form-data".equalsIgnoreCase(str2)) {
+            Matcher matcher3 = e.matcher(str);
+            if (matcher3.find()) {
+                matcher3.group(2);
+            }
+        }
     }
 }

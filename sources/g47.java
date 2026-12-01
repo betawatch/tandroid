@@ -1,136 +1,101 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.KeyEvent;
 import android.view.View;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class g47 extends ra9 {
-    public boolean f3;
-    public boolean g3;
-    public int h3;
-    public int i3;
-    public final /* synthetic */ h47 j3;
+public final class g47 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ KeyEvent.Callback d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public g47(h47 h47Var, Context context, trb trbVar) {
-        super(context, trbVar);
-        this.j3 = h47Var;
-        setOnScrollListener(new dp2(this, (byte) 24));
-        i(new f47(this));
+    public /* synthetic */ g47(KeyEvent.Callback callback, boolean z, float f, byte b) {
+        this.a = b;
+        this.d = callback;
+        this.b = z;
+        this.c = f;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView
-    public final void o0(int i) {
-        h47 h47Var = this.j3;
-        h47Var.invalidate();
-        h47Var.b();
-    }
-
-    @Override // ra9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        h47 h47Var = this.j3;
-        x37 x37Var = h47Var.f;
-        xx7 xx7Var = h47Var.e;
-        boolean z = h47Var.c.t;
-        boolean z2 = this.g3;
-        if (!z ? z2 || xx7Var == null || xx7Var.e == null || !xx7Var.f || motionEvent.getY() >= xx7Var.e.getBottom() : z2 || xx7Var == null || xx7Var.e == null || !xx7Var.f || motionEvent.getY() <= xx7Var.e.getTop()) {
-            boolean z3 = !this.f3 && cx2.e().h(motionEvent, h47Var.b, null, this.o2);
-            if (((x37Var.N() && motionEvent.getAction() == 0) || motionEvent.getAction() == 2) && x37Var.N()) {
-                if (x37Var.o0 == null) {
-                    t04 t04Var = new t04(x37Var, x37Var.f, x37Var.n, x37Var.r, (byte) 1);
-                    x37Var.o0 = t04Var;
-                    t04Var.a();
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        boolean z = this.b;
+        KeyEvent.Callback callback = this.d;
+        switch (b) {
+            case 0:
+                super.onAnimationEnd(animator);
+                if (!z) {
+                    super/*android.app.Dialog*/.dismiss();
+                    break;
                 }
-                x37Var.o0.b();
-            }
-            if (super.onInterceptTouchEvent(motionEvent) || z3) {
-                return true;
-            }
+                break;
+            default:
+                qz9 qz9Var = (qz9) callback;
+                qtb qtbVar = qz9Var.e;
+                qz9Var.i0 = null;
+                qz9Var.j0 = z ? 1.0f : 0.0f;
+                for (int i = 0; i < qtbVar.getChildCount(); i++) {
+                    qtbVar.getChildAt(i).invalidate();
+                }
+                qtbVar.invalidate();
+                qz9Var.p();
+                if (!z) {
+                    float childCount = qz9Var.l0 * qtbVar.getChildCount();
+                    float scrollX = qz9Var.getScrollX();
+                    float f = this.c;
+                    float childCount2 = (scrollX + f) / (qz9Var.k0 * qtbVar.getChildCount());
+                    float measuredWidth = (childCount - qz9Var.getMeasuredWidth()) / childCount;
+                    if (childCount2 > measuredWidth) {
+                        f = 0.0f;
+                        childCount2 = measuredWidth;
+                    }
+                    float f2 = childCount * childCount2;
+                    if (f2 - f < 0.0f) {
+                        f2 = f;
+                    }
+                    qz9Var.m0 = (qz9Var.getScrollX() + f) - f2;
+                    int i2 = (int) (f2 - f);
+                    qz9Var.n0 = i2;
+                    if (i2 < 0) {
+                        qz9Var.n0 = 0;
+                    }
+                    for (int i3 = 0; i3 < qtbVar.getChildCount(); i3++) {
+                        View childAt = qtbVar.getChildAt(i3);
+                        if (childAt instanceof v8b) {
+                            ((v8b) childAt).setExpanded(false);
+                        }
+                        childAt.getLayoutParams().width = gl.M(33.0f);
+                    }
+                    qz9Var.h0 = false;
+                    qz9Var.getLayoutParams().height = gl.M(36.0f);
+                    qtbVar.requestLayout();
+                    break;
+                }
+                break;
         }
-        return false;
     }
 
-    @Override // ra9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        int i6 = i3 - i;
-        int i7 = i4 - i2;
-        h47 h47Var = this.j3;
-        boolean g = h47Var.g();
-        e76 currentLayoutManager = h47Var.getCurrentLayoutManager();
-        int K0 = g ? currentLayoutManager.K0() : currentLayoutManager.M0();
-        View m = currentLayoutManager.m(K0);
-        if (m != null) {
-            i5 = m.getTop() - (g ? 0 : this.i3 - i7);
-        } else {
-            i5 = 0;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                super.onAnimationStart(animator);
+                h47 h47Var = ((i47) this.d).E;
+                h47Var.setVisibility(0);
+                if (this.b) {
+                    float f = this.c;
+                    h47Var.setScaleX(f);
+                    h47Var.setScaleY(f);
+                    break;
+                }
+                break;
+            default:
+                super.onAnimationStart(animator);
+                break;
         }
-        super.onLayout(z, i, i2, i3, i4);
-        if (h47Var.J) {
-            h47Var.I = true;
-            currentLayoutManager.g1(0, 100000);
-            super.onLayout(false, i, i2, i3, i4);
-            h47Var.I = false;
-            h47Var.J = false;
-        } else if (K0 != -1 && i6 == this.h3 && i7 - this.i3 != 0) {
-            h47Var.I = true;
-            currentLayoutManager.h1(K0, i5, false);
-            super.onLayout(false, i, i2, i3, i4);
-            h47Var.I = false;
-        }
-        this.i3 = i7;
-        this.h3 = i6;
-    }
-
-    @Override // ra9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i2);
-        h47 h47Var = this.j3;
-        xx7 xx7Var = h47Var.e;
-        if (xx7Var != null) {
-            xx7Var.d = Integer.valueOf(size);
-            tb tbVar = xx7Var.e;
-            if (tbVar != null) {
-                tbVar.requestLayout();
-            }
-        }
-        float min = (int) Math.min(hl.M(126.0f), hl.q.y * 0.22f);
-        h47Var.w = min;
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size + ((int) min), TLObject.FLAG_30));
-    }
-
-    @Override // ra9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        h47 h47Var = this.j3;
-        xx7 xx7Var = h47Var.e;
-        boolean z = h47Var.c.t;
-        boolean z2 = this.g3;
-        if (z) {
-            if (!z2 && xx7Var != null && xx7Var.e != null && xx7Var.f && motionEvent.getY() > xx7Var.e.getTop()) {
-                return false;
-            }
-        } else if (!z2 && xx7Var != null && xx7Var.e != null && xx7Var.f && motionEvent.getY() < xx7Var.e.getBottom()) {
-            return false;
-        }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    @Override // ra9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.j3.I) {
-            return;
-        }
-        super.requestLayout();
-    }
-
-    @Override // ra9, android.view.View
-    public void setTranslationY(float f) {
-        super.setTranslationY(f);
-        h47 h47Var = this.j3;
-        h47Var.invalidate();
-        h47Var.b();
     }
 }

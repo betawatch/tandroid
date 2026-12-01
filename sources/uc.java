@@ -1,72 +1,64 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import android.view.View;
+import android.view.inputmethod.InputMethodManager;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class uc implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ id b;
+    public final /* synthetic */ View b;
 
-    public /* synthetic */ uc(id idVar, byte b) {
+    public /* synthetic */ uc(View view, byte b) {
         this.a = b;
-        this.b = idVar;
+        this.b = view;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        id idVar = this.b;
+        View view = this.b;
         switch (b) {
             case 0:
-                idVar.dismiss();
-                break;
-            case 1:
-                if (!idVar.isShowing()) {
-                    try {
-                        idVar.show();
+                if (view instanceof asb) {
+                    asb asbVar = (asb) view;
+                    if (!asbVar.a) {
+                        asbVar.a = true;
+                        asbVar.invalidate();
                         break;
-                    } catch (Exception unused) {
-                        return;
                     }
                 }
                 break;
-            case 2:
-                try {
-                    idVar.dismiss();
-                    break;
-                } catch (Exception e) {
-                    ed4.g(e, true);
-                    return;
-                }
-            case 3:
-                idVar.dismiss();
+            case 1:
+                view.setBackgroundDrawable(null);
                 break;
+            case 2:
             case 4:
-                idVar.dismiss();
+                view.callOnClick();
+                break;
+            case 3:
+                view.performClick();
                 break;
             case 5:
-                ConcurrentHashMap concurrentHashMap = MediaController.W1;
-                try {
-                    idVar.dismiss();
-                    break;
-                } catch (Exception e2) {
-                    ed4.g(e2, true);
-                    return;
-                }
+                gl.u1(view);
+                break;
+            case 6:
+                view.invalidate();
+                break;
+            case 7:
+                ((InputMethodManager) view.getContext().getSystemService("input_method")).showSoftInput(view, 0);
+                break;
+            case 8:
+                vja.H(0);
+                ((trb) view).c.c(ve6.M0(2131744046, null), true, true);
+                break;
+            case 9:
+                vja.H(1);
+                ((trb) view).c.c(ve6.M0(2131744045, null), true, true);
+                break;
             default:
-                idVar.dismiss();
-                e S = LaunchActivity.S();
-                if (S != null) {
-                    w21 Q = e31.b0(S).Q(R.raw.error, 36, xd6.M0(2131748298, null));
-                    Q.u = true;
-                    Q.j();
-                    break;
-                }
+                vja.H(2);
+                ((trb) view).c.c(ve6.M0(2131744044, null), true, true);
                 break;
         }
     }

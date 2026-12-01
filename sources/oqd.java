@@ -1,19 +1,19 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class oqd implements h2e, IInterface {
-    public final IBinder a;
+public final class oqd implements gv7 {
+    public static final oqd a = new oqd();
 
-    public oqd(IBinder iBinder) {
-        this.a = iBinder;
+    static {
+        nsb.z(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, new ogd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
     }
 
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        return this.a;
+    @Override // u44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

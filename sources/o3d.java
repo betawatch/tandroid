@@ -1,43 +1,111 @@
 // default package
 
-import android.content.pm.PackageInfo;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.os.Build;
-import java.lang.reflect.InvocationTargetException;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import android.text.TextUtils;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class o3d extends eo {
-    public final Pattern d;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final class o3d extends TLObject {
+    public long a = System.currentTimeMillis();
+    public String b;
+    public String c;
+    public String d;
+    public int e;
+    public int f;
+    public Bitmap i;
+    public byte[] j;
 
-    public o3d() {
-        super("ALGORITHMIC_DARKENING", "ALGORITHMIC_DARKENING");
-        this.d = Pattern.compile("\\A\\d+");
+    public static o3d a(yv0 yv0Var) {
+        o3d o3dVar = new o3d();
+        String K0 = gl.K0(yv0Var.getUrl(), true);
+        o3dVar.b = K0;
+        if (TextUtils.isEmpty(K0)) {
+            return null;
+        }
+        if (yv0Var.K) {
+            o3dVar.c = yv0Var.L;
+        }
+        o3dVar.d = yv0Var.r;
+        if (yv0Var.s) {
+            o3dVar.e = yv0Var.x;
+        }
+        if (yv0Var.w) {
+            o3dVar.f = yv0Var.y;
+        }
+        if (yv0Var.N) {
+            o3dVar.i = yv0Var.P;
+        }
+        return o3dVar;
     }
 
-    @Override // eo
-    public final boolean b() {
-        int i;
-        PackageInfo packageInfo;
-        boolean b = super.b();
-        if (!b || (i = Build.VERSION.SDK_INT) >= 29) {
-            return b;
-        }
-        boolean z = n3d.a;
-        if (i >= 26) {
-            packageInfo = ss5.c();
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.a = inputSerializedData.readInt64(z);
+        this.b = inputSerializedData.readString(z);
+        this.c = inputSerializedData.readString(z);
+        this.d = inputSerializedData.readString(z);
+        this.e = inputSerializedData.readInt32(z);
+        this.f = inputSerializedData.readInt32(z);
+        if (inputSerializedData.readInt32(z) == 1450380236) {
+            this.i = null;
         } else {
-            try {
-                packageInfo = n3d.b();
-            } catch (ClassNotFoundException | IllegalAccessException | NoSuchMethodException | InvocationTargetException unused) {
-                packageInfo = null;
-            }
+            this.j = inputSerializedData.readByteArray(z);
+            this.i = BitmapFactory.decodeStream(new ByteArrayInputStream(this.j));
         }
-        if (packageInfo == null) {
-            return false;
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        Bitmap.CompressFormat compressFormat;
+        outputSerializedData.writeInt64(this.a);
+        String str = this.b;
+        if (str == null) {
+            str = "";
         }
-        Matcher matcher = this.d.matcher(packageInfo.versionName);
-        return matcher.find() && Integer.parseInt(packageInfo.versionName.substring(matcher.start(), matcher.end())) >= 105;
+        outputSerializedData.writeString(str);
+        String str2 = this.c;
+        if (str2 == null) {
+            str2 = "";
+        }
+        outputSerializedData.writeString(str2);
+        String str3 = this.d;
+        outputSerializedData.writeString(str3 != null ? str3 : "");
+        outputSerializedData.writeInt32(this.e);
+        outputSerializedData.writeInt32(this.f);
+        if (this.i == null) {
+            outputSerializedData.writeInt32(TLRPC.TL_null.constructor);
+            return;
+        }
+        outputSerializedData.writeInt32(953850003);
+        byte[] bArr = this.j;
+        if (bArr != null) {
+            outputSerializedData.writeByteArray(bArr);
+            return;
+        }
+        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+        int i = Build.VERSION.SDK_INT;
+        Bitmap bitmap = this.i;
+        if (i >= 30) {
+            compressFormat = Bitmap.CompressFormat.WEBP_LOSSY;
+            bitmap.compress(compressFormat, 80, byteArrayOutputStream);
+        } else {
+            bitmap.compress(Bitmap.CompressFormat.WEBP, 80, byteArrayOutputStream);
+        }
+        byte[] byteArray = byteArrayOutputStream.toByteArray();
+        this.j = byteArray;
+        outputSerializedData.writeByteArray(byteArray);
+        try {
+            byteArrayOutputStream.close();
+        } catch (Exception e) {
+            ae4.g(e, true);
+        }
     }
 }

@@ -1,23 +1,20 @@
 // default package
 
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.ServiceConfigurationError;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class by2 {
-    public static final Collection a;
+public final class by2 implements yy2 {
+    public final qy2 a;
 
-    static {
-        try {
-            byte b = 1;
-            Iterator it = Arrays.asList(new ek()).iterator();
-            it.getClass();
-            a = dca.a(new ut2(new eca(it, b)));
-        } catch (Throwable th) {
-            throw new ServiceConfigurationError(th.getMessage(), th);
-        }
+    public by2(qy2 qy2Var) {
+        this.a = qy2Var;
+    }
+
+    @Override // yy2
+    public final qy2 c() {
+        return this.a;
+    }
+
+    public final String toString() {
+        return "CoroutineScope(coroutineContext=" + this.a + ')';
     }
 }

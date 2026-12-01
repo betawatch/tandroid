@@ -1,92 +1,93 @@
 // default package
 
-import java.util.ListIterator;
+import java.util.Arrays;
 
 /* loaded from: classes.dex */
-public final class m8e implements ListIterator {
-    public final /* synthetic */ byte a;
-    public ListIterator b;
+public final class m8e {
+    public static final m8e e = new m8e(0, new int[0], new Object[0], false);
+    public int a;
+    public int[] b;
+    public Object[] c;
+    public boolean d;
 
-    public m8e(jqf jqfVar, int i) {
-        this.a = (byte) 2;
-        this.b = jqfVar.a.listIterator(i);
+    public m8e(int i, int[] iArr, Object[] objArr, boolean z) {
+        this.a = i;
+        this.b = iArr;
+        this.c = objArr;
+        this.d = z;
     }
 
-    @Override // java.util.ListIterator
-    public final /* synthetic */ void add(Object obj) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
+    public static m8e b() {
+        return new m8e(0, new int[8], new Object[8], true);
     }
 
-    @Override // java.util.ListIterator, java.util.Iterator
-    public final boolean hasNext() {
-        switch (this.a) {
+    public final void a(int i, Object obj) {
+        if (!this.d) {
+            s5d.b();
+            return;
         }
-        return this.b.hasNext();
+        int i2 = this.a;
+        int[] iArr = this.b;
+        if (i2 == iArr.length) {
+            int i3 = i2 + (i2 < 4 ? 8 : i2 >> 1);
+            this.b = Arrays.copyOf(iArr, i3);
+            this.c = Arrays.copyOf(this.c, i3);
+        }
+        int[] iArr2 = this.b;
+        int i4 = this.a;
+        iArr2[i4] = i;
+        this.c[i4] = obj;
+        this.a = i4 + 1;
     }
 
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        switch (this.a) {
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return this.b.hasPrevious();
+        if (obj == null || !(obj instanceof m8e)) {
+            return false;
+        }
+        m8e m8eVar = (m8e) obj;
+        int i = this.a;
+        if (i == m8eVar.a) {
+            int[] iArr = this.b;
+            int[] iArr2 = m8eVar.b;
+            int i2 = 0;
+            while (true) {
+                if (i2 >= i) {
+                    Object[] objArr = this.c;
+                    Object[] objArr2 = m8eVar.c;
+                    int i3 = this.a;
+                    for (int i4 = 0; i4 < i3; i4++) {
+                        if (objArr[i4].equals(objArr2[i4])) {
+                        }
+                    }
+                    return true;
+                }
+                if (iArr[i2] != iArr2[i2]) {
+                    break;
+                }
+                i2++;
+            }
+        }
+        return false;
     }
 
-    @Override // java.util.ListIterator, java.util.Iterator
-    public final /* synthetic */ Object next() {
-        switch (this.a) {
+    public final int hashCode() {
+        int i = this.a;
+        int i2 = (i + 527) * 31;
+        int[] iArr = this.b;
+        int i3 = 17;
+        int i4 = 17;
+        for (int i5 = 0; i5 < i; i5++) {
+            i4 = (i4 * 31) + iArr[i5];
         }
-        return (String) this.b.next();
-    }
-
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        switch (this.a) {
+        int i6 = (i2 + i4) * 31;
+        Object[] objArr = this.c;
+        int i7 = this.a;
+        for (int i8 = 0; i8 < i7; i8++) {
+            i3 = (i3 * 31) + objArr[i8].hashCode();
         }
-        return this.b.nextIndex();
-    }
-
-    @Override // java.util.ListIterator
-    public final /* synthetic */ Object previous() {
-        switch (this.a) {
-        }
-        return (String) this.b.previous();
-    }
-
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        switch (this.a) {
-        }
-        return this.b.previousIndex();
-    }
-
-    @Override // java.util.ListIterator, java.util.Iterator
-    public final void remove() {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
-    }
-
-    @Override // java.util.ListIterator
-    public final /* synthetic */ void set(Object obj) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
+        return i6 + i3;
     }
 }

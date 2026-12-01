@@ -1,104 +1,66 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.drawable.BitmapDrawable;
-import java.util.ArrayList;
+import java.nio.ByteBuffer;
+import java.nio.charset.CharacterCodingException;
+import java.nio.charset.CharsetDecoder;
+import java.nio.charset.StandardCharsets;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class ro5 extends iq {
-    public final /* synthetic */ byte e;
-    public final /* synthetic */ lp5 f;
+public final class ro5 extends u4f {
+    public static final Pattern c = Pattern.compile("(.+?)='(.*?)';", 32);
+    public final CharsetDecoder a = StandardCharsets.UTF_8.newDecoder();
+    public final CharsetDecoder b = StandardCharsets.ISO_8859_1.newDecoder();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ro5(lp5 lp5Var) {
-        super(10485760);
-        this.e = (byte) 2;
-        this.f = lp5Var;
-    }
-
-    @Override // iq
-    public final void e(Object obj, Object obj2, String str) {
-        byte b = this.e;
-        lp5 lp5Var = this.f;
-        switch (b) {
-            case 0:
-                BitmapDrawable bitmapDrawable = (BitmapDrawable) obj;
-                String str2 = lp5Var.F;
-                if (str2 == null || !str2.equals(str)) {
-                    Integer num = (Integer) lp5Var.a.get(str);
-                    if (num == null || num.intValue() == 0) {
-                        Bitmap bitmap = bitmapDrawable.getBitmap();
-                        if (!bitmap.isRecycled()) {
-                            ArrayList arrayList = new ArrayList();
-                            arrayList.add(bitmap);
-                            hl.y2(arrayList);
-                            break;
-                        }
-                    }
-                }
-                break;
-            case 1:
-                BitmapDrawable bitmapDrawable2 = (BitmapDrawable) obj;
-                String str3 = lp5Var.F;
-                if (str3 == null || !str3.equals(str)) {
-                    Integer num2 = (Integer) lp5Var.a.get(str);
-                    if (num2 == null || num2.intValue() == 0) {
-                        Bitmap bitmap2 = bitmapDrawable2.getBitmap();
-                        if (!bitmap2.isRecycled()) {
-                            ArrayList arrayList2 = new ArrayList();
-                            arrayList2.add(bitmap2);
-                            hl.y2(arrayList2);
-                            break;
-                        }
-                    }
-                }
-                break;
-            default:
-                BitmapDrawable bitmapDrawable3 = (BitmapDrawable) obj;
-                Integer num3 = (Integer) lp5Var.a.get(str);
-                boolean z = bitmapDrawable3 instanceof lm;
-                if (z) {
-                    lp5Var.f.remove((lm) bitmapDrawable3);
-                }
-                if (num3 == null || num3.intValue() == 0) {
-                    if (z) {
-                        ((lm) bitmapDrawable3).u();
-                    }
-                    if (bitmapDrawable3 instanceof p59) {
-                        ((p59) bitmapDrawable3).x(false);
-                        break;
-                    }
-                }
-                break;
+    @Override // u4f
+    public final gj7 b(ij7 ij7Var, ByteBuffer byteBuffer) {
+        String str;
+        CharsetDecoder charsetDecoder = this.b;
+        CharsetDecoder charsetDecoder2 = this.a;
+        String str2 = null;
+        try {
+            str = charsetDecoder2.decode(byteBuffer).toString();
+        } catch (CharacterCodingException unused) {
+            try {
+                String charBuffer = charsetDecoder.decode(byteBuffer).toString();
+                charsetDecoder.reset();
+                byteBuffer.rewind();
+                str = charBuffer;
+            } catch (CharacterCodingException unused2) {
+                charsetDecoder.reset();
+                byteBuffer.rewind();
+                str = null;
+            } catch (Throwable th) {
+                charsetDecoder.reset();
+                byteBuffer.rewind();
+                throw th;
+            }
+        } finally {
+            charsetDecoder2.reset();
+            byteBuffer.rewind();
         }
-    }
-
-    @Override // iq
-    public final Object l(String str, Object obj) {
-        switch (this.e) {
-            case 2:
-                BitmapDrawable bitmapDrawable = (BitmapDrawable) obj;
-                if (bitmapDrawable instanceof lm) {
-                    this.f.f.add((lm) bitmapDrawable);
+        byte[] bArr = new byte[byteBuffer.limit()];
+        byteBuffer.get(bArr);
+        if (str == null) {
+            return new gj7(new to5(bArr, null, null));
+        }
+        Matcher matcher = c.matcher(str);
+        String str3 = null;
+        for (int i = 0; matcher.find(i); i = matcher.end()) {
+            String group = matcher.group(1);
+            String group2 = matcher.group(2);
+            if (group != null) {
+                String c2 = gxd.c(group);
+                c2.getClass();
+                if (c2.equals("streamurl")) {
+                    str3 = group2;
+                } else if (c2.equals("streamtitle")) {
+                    str2 = group2;
                 }
-                return (BitmapDrawable) super.l(str, bitmapDrawable);
-            default:
-                return super.l(str, obj);
+            }
         }
-    }
-
-    @Override // iq
-    public final int q(Object obj) {
-        switch (this.e) {
-        }
-        return lp5.Z((BitmapDrawable) obj);
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ro5(lp5 lp5Var, int i, byte b) {
-        super(i);
-        this.e = b;
-        this.f = lp5Var;
+        return new gj7(new to5(bArr, str2, str3));
     }
 }

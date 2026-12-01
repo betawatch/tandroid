@@ -1,63 +1,57 @@
 // default package
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.math.RoundingMode;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
 public abstract class ocf {
-    public static String a(String str, Object... objArr) {
-        int length;
-        int length2;
-        int indexOf;
-        String sb;
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            length = objArr.length;
-            if (i2 >= length) {
-                break;
-            }
-            Object obj = objArr[i2];
-            if (obj == null) {
-                sb = "null";
-            } else {
-                try {
-                    sb = obj.toString();
-                } catch (Exception e) {
-                    String str2 = obj.getClass().getName() + '@' + Integer.toHexString(System.identityHashCode(obj));
-                    Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(str2), (Throwable) e);
-                    StringBuilder p = tn8.p("<", str2, " threw ");
-                    p.append(e.getClass().getName());
-                    p.append(">");
-                    sb = p.toString();
+    public static int a(int i, int i2) {
+        RoundingMode roundingMode = RoundingMode.CEILING;
+        roundingMode.getClass();
+        if (i2 == 0) {
+            throw new ArithmeticException("/ by zero");
+        }
+        int i3 = i / i2;
+        int i4 = i - (i2 * i3);
+        if (i4 == 0) {
+            return i3;
+        }
+        int i5 = ((i ^ i2) >> 31) | 1;
+        switch (bie.a[roundingMode.ordinal()]) {
+            case 1:
+                throw new ArithmeticException("mode was UNNECESSARY, but rounding was necessary");
+            case 2:
+                return i3;
+            case 3:
+                if (i5 >= 0) {
+                    return i3;
                 }
-            }
-            objArr[i2] = sb;
-            i2++;
-        }
-        StringBuilder sb2 = new StringBuilder(str.length() + (length << 4));
-        int i3 = 0;
-        while (true) {
-            length2 = objArr.length;
-            if (i >= length2 || (indexOf = str.indexOf("%s", i3)) == -1) {
                 break;
-            }
-            sb2.append((CharSequence) str, i3, indexOf);
-            sb2.append(objArr[i]);
-            i++;
-            i3 = indexOf + 2;
+            case 4:
+                break;
+            case 5:
+                if (i5 <= 0) {
+                    return i3;
+                }
+                break;
+            case 6:
+            case 7:
+            case 8:
+                int abs = Math.abs(i4);
+                int abs2 = abs - (Math.abs(i2) - abs);
+                if (abs2 == 0) {
+                    RoundingMode roundingMode2 = RoundingMode.HALF_UP;
+                    RoundingMode roundingMode3 = RoundingMode.HALF_EVEN;
+                    return i3;
+                }
+                if (abs2 <= 0) {
+                    return i3;
+                }
+                break;
+            default:
+                b95.g();
+                return 0;
         }
-        sb2.append((CharSequence) str, i3, str.length());
-        if (i < length2) {
-            sb2.append(" [");
-            sb2.append(objArr[i]);
-            for (int i4 = i + 1; i4 < objArr.length; i4++) {
-                sb2.append(", ");
-                sb2.append(objArr[i4]);
-            }
-            sb2.append(']');
-        }
-        return sb2.toString();
+        return i3 + i5;
     }
 }

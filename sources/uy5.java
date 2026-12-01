@@ -1,62 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class uy5 {
-    public static final uy5 d = new uy5();
-    public final cn3 a = new cn3((byte) 14);
-    public final hof b = emd.a;
-    public final rq9 c = new rq9((byte) 27);
+public final /* synthetic */ class uy5 extends tu4 implements ju4 {
+    public static final uy5 a = new uy5(3, vy5.class, "registerSelectForOnJoin", "registerSelectForOnJoin(Lkotlinx/coroutines/selects/SelectInstance;Ljava/lang/Object;)V", 0);
 
-    public final Object a(lz5 lz5Var, String str) {
-        byte b;
-        lz5Var.getClass();
-        b6c b6cVar = new b6c(str);
-        Object l = new npf(this, a8d.c, b6cVar, lz5Var.d()).l(lz5Var);
-        String str2 = (String) b6cVar.f;
-        int i = b6cVar.b;
-        while (i != -1 && i < str2.length()) {
-            int i2 = i + 1;
-            char charAt = str2.charAt(i);
-            if (charAt != ' ' && charAt != '\n' && charAt != '\r' && charAt != '\t') {
-                b6cVar.b = i2;
-                b = lud.a(charAt);
-                break;
+    @Override // ju4
+    public final Object a(Object obj, Object obj2, Object obj3) {
+        Object v;
+        vy5 vy5Var = (vy5) obj;
+        if (obj2 != null) {
+            throw new ClassCastException();
+        }
+        int i = vy5.c;
+        do {
+            v = vy5Var.v();
+            if (!(v instanceof hs5)) {
+                throw null;
             }
-            i = i2;
-        }
-        b6cVar.b = str2.length();
-        b = 10;
-        if (b == 10) {
-            return l;
-        }
-        b6c.m(b6cVar, "Expected EOF after parsing, but had " + str.charAt(b6cVar.b - 1) + " instead", 0, 6);
+        } while (vy5Var.K(v) < 0);
+        ewe.c(vy5Var, true, new qy5());
         throw null;
-    }
-
-    public final String b(lz5 lz5Var, Object obj) {
-        char[] cArr;
-        lz5Var.getClass();
-        yj1 yj1Var = new yj1((byte) 1);
-        xj1 xj1Var = xj1.c;
-        synchronized (xj1Var) {
-            ks ksVar = xj1Var.a;
-            cArr = null;
-            char[] cArr2 = (char[]) (ksVar.isEmpty() ? null : ksVar.removeLast());
-            if (cArr2 != null) {
-                xj1Var.b -= cArr2.length;
-                cArr = cArr2;
-            }
-        }
-        if (cArr == null) {
-            cArr = new char[128];
-        }
-        yj1Var.b = cArr;
-        try {
-            new c30(new o31(yj1Var, (byte) 3), this, a8d.c, new c30[a8d.n.h()]).j(lz5Var, obj);
-            return yj1Var.toString();
-        } finally {
-            yj1Var.b();
-        }
     }
 }

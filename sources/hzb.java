@@ -1,65 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import java.util.Locale;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public enum hzb extends p0c {
+public enum hzb extends v1c {
     public hzb() {
-        super("AttributeValue_unquoted", 39);
+        super("RcdataLessthanSign", 10);
     }
 
-    @Override // p0c
-    public final void c(zxb zxbVar, kk1 kk1Var) {
-        String h = kk1Var.h(p0c.I0);
-        if (h.length() > 0) {
-            zxbVar.i.w(h);
-        }
-        char d = kk1Var.d();
-        if (d == 0) {
-            zxbVar.m(this);
-            zxbVar.i.v((char) 65533);
+    @Override // v1c
+    public final void c(fzb fzbVar, wk1 wk1Var) {
+        if (wk1Var.m('/')) {
+            fzbVar.e();
+            fzbVar.a(v1c.w);
             return;
         }
-        if (d != ' ') {
-            if (d != '\"' && d != '`') {
-                kyb kybVar = p0c.a;
-                if (d == 65535) {
-                    zxbVar.l(this);
-                    zxbVar.c = kybVar;
-                    return;
-                }
-                if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
-                    if (d == '&') {
-                        int[] c = zxbVar.c('>', true);
-                        uxb uxbVar = zxbVar.i;
-                        if (c != null) {
-                            uxbVar.x(c);
-                            return;
-                        } else {
-                            uxbVar.v('&');
-                            return;
-                        }
-                    }
-                    if (d != '\'') {
-                        switch (d) {
-                            case lq7.w0 /* 60 */:
-                            case lq7.x0 /* 61 */:
-                                break;
-                            case lq7.y0 /* 62 */:
-                                zxbVar.k();
-                                zxbVar.c = kybVar;
-                                break;
-                            default:
-                                zxbVar.i.v(d);
-                                break;
-                        }
-                        return;
-                    }
-                }
+        if (wk1Var.o() && fzbVar.o != null) {
+            String str = "</" + fzbVar.o;
+            Locale locale = Locale.ENGLISH;
+            String lowerCase = str.toLowerCase(locale);
+            String upperCase = str.toUpperCase(locale);
+            if (wk1Var.p(lowerCase) <= -1 && wk1Var.p(upperCase) <= -1) {
+                azb d = fzbVar.d(false);
+                String str2 = fzbVar.o;
+                d.e = str2;
+                d.f = str2 != null ? str2.toLowerCase(locale) : "";
+                fzbVar.i = d;
+                fzbVar.k();
+                wk1Var.q();
+                fzbVar.c = v1c.a;
+                return;
             }
-            zxbVar.m(this);
-            zxbVar.i.v(d);
-            return;
         }
-        zxbVar.c = p0c.X;
+        fzbVar.h("<");
+        fzbVar.c = v1c.c;
     }
 }

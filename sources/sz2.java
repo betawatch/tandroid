@@ -1,37 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public abstract class sz2 {
-    public static final float[][] a = {new float[]{0.401288f, 0.650173f, -0.051461f}, new float[]{-0.250268f, 1.204414f, 0.045854f}, new float[]{-0.002079f, 0.048952f, 0.953127f}};
-    public static final float[][] b = {new float[]{1.8620678f, -1.0112547f, 0.14918678f}, new float[]{0.38752654f, 0.62144744f, -0.00897398f}, new float[]{-0.0158415f, -0.03412294f, 1.0499644f}};
-    public static final float[] c = {95.047f, 100.0f, 108.883f};
-    public static final float[][] d = {new float[]{0.41233894f, 0.35762063f, 0.18051042f}, new float[]{0.2126f, 0.7152f, 0.0722f}, new float[]{0.01932141f, 0.11916382f, 0.9503448f}};
+import android.content.Context;
+import android.view.View;
+import java.util.HashMap;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-    public static int a(float f) {
-        if (f < 1.0f) {
-            return -16777216;
-        }
-        if (f > 99.0f) {
-            return -1;
-        }
-        float f2 = (f + 16.0f) / 116.0f;
-        float f3 = f > 8.0f ? f2 * f2 * f2 : f / 903.2963f;
-        float f4 = f2 * f2 * f2;
-        if (f4 <= 0.008856452f) {
-            f4 = ((f2 * 116.0f) - 16.0f) / 903.2963f;
-        }
-        float f5 = f4;
-        float[] fArr = c;
-        return fn2.e(f5 * fArr[0], f3 * fArr[1], f4 * fArr[2]);
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class sz2 implements hb9 {
+    public final /* synthetic */ ysb a;
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ vz2 c;
+
+    public sz2(vz2 vz2Var, ysb ysbVar, Context context) {
+        this.c = vz2Var;
+        this.a = ysbVar;
+        this.b = context;
     }
 
-    public static float b(int i) {
-        float f = i / 255.0f;
-        return (f <= 0.04045f ? f / 12.92f : (float) Math.pow((f + 0.055f) / 1.055f, 2.4000000953674316d)) * 100.0f;
-    }
-
-    public static float c() {
-        return ((float) Math.pow(0.5689655172413793d, 3.0d)) * 100.0f;
+    @Override // hb9
+    public final void c(int i, View view) {
+        TLRPC.TL_help_country tL_help_country;
+        vz2 vz2Var = this.c;
+        us4 us4Var = vz2Var.Y1;
+        HashMap hashMap = vz2Var.a2;
+        if (i == 0 || (tL_help_country = (TLRPC.TL_help_country) vz2Var.U1.G(i - 1).H) == null) {
+            return;
+        }
+        boolean z = false;
+        if (hashMap.containsKey(tL_help_country.iso2)) {
+            us4Var.c((ag5) hashMap.remove(tL_help_country.iso2));
+        } else {
+            int size = hashMap.size();
+            int i2 = vz2Var.d2;
+            if (size >= i2) {
+                m00.v(ve6.a0(null, null, 2131746831, Integer.valueOf(i2)), new p31(vz2Var.e2, this.a), R.raw.info, 36);
+                return;
+            }
+            ag5 ag5Var = new ag5(this.b, tL_help_country);
+            ag5Var.setOnClickListener(new pz2(vz2Var, (byte) 4));
+            us4Var.a(ag5Var);
+            hashMap.put(tL_help_country.iso2, ag5Var);
+            z = true;
+        }
+        if (view instanceof q7a) {
+            ((q7a) view).c(z, true);
+        }
+        vz2Var.U1.O(true);
+        vz2Var.V1.c(hashMap.size(), true);
     }
 }

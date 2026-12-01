@@ -1,27 +1,295 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class n81 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ k91 b;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import org.telegram.ui.Components.CheckBox;
+import org.telegram.ui.Components.r;
 
-    public /* synthetic */ n81(k91 k91Var, byte b) {
-        this.a = b;
-        this.b = k91Var;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class n81 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+
+    public n81(m42 m42Var, jc9 jc9Var) {
+        this.a = (byte) 28;
+        this.b = m42Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        k91 k91Var = this.b;
-        switch (b) {
-            case 0:
-                k91Var.k0(false);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        switch (this.a) {
+            case 18:
+                ((j62) this.b).a.d0 = null;
                 break;
             default:
-                k91Var.b0();
+                super.onAnimationCancel(animator);
                 break;
         }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 1:
+                ((za1) obj).x = null;
+                break;
+            case 2:
+                dc1 dc1Var = ((xb1) obj).h0;
+                if (dc1Var.g0 == animator) {
+                    dc1Var.g0 = null;
+                    dc1Var.f.getEditText().setScrollY(dc1Var.c0);
+                    break;
+                }
+                break;
+            case 3:
+                kg1 kg1Var = (kg1) ((y) obj).b;
+                if (animator.equals(kg1Var.S)) {
+                    kg1Var.S = null;
+                    break;
+                }
+                break;
+            case 4:
+                kg1 kg1Var2 = (kg1) obj;
+                if (animator.equals(kg1Var2.S)) {
+                    kg1Var2.S = null;
+                    break;
+                }
+                break;
+            case 5:
+                ((hh1) obj).I.setVisibility(8);
+                break;
+            case 6:
+                ki1 ki1Var = (ki1) obj;
+                uh1 uh1Var = ki1Var.n0;
+                if (uh1Var != null) {
+                    if (uh1Var.getParent() != null) {
+                        ((ViewGroup) ki1Var.n0.getParent()).removeView(ki1Var.n0);
+                    }
+                    ki1Var.n0 = null;
+                }
+                ki1Var.p0 = null;
+                super.onAnimationEnd(animator);
+                break;
+            case 7:
+                rp1 rp1Var = (rp1) obj;
+                if (rp1Var.a) {
+                    rp1Var.d.setTranslationY(0.0f);
+                }
+                if (rp1Var.b) {
+                    rp1Var.e.setTranslationY(0.0f);
+                }
+                if (rp1Var.f) {
+                    rp1Var.h.setTranslationY(0.0f);
+                }
+                ne0 ne0Var = rp1Var.c;
+                if (ne0Var != null) {
+                    ne0Var.setTranslationY(0.0f);
+                }
+                rp1Var.n.W2[1] = null;
+                break;
+            case 8:
+                as1 as1Var = (as1) obj;
+                as1Var.setAnimatedTop(0);
+                View view = as1Var.v2;
+                if (view != null && view.getVisibility() == 0) {
+                    as1Var.v2.setTranslationY(((1.0f - as1Var.getTopViewEnterProgress()) * as1Var.v2.getLayoutParams().height) + as1Var.I2);
+                }
+                as1Var.b8.O9 = null;
+                break;
+            case 9:
+                vt1 vt1Var = (vt1) ((v5) obj).c;
+                r rVar = vt1Var.c.R.q3;
+                if (rVar != null) {
+                    rVar.setIsMessageTransition(false);
+                    vt1Var.c.R.q3.m();
+                    vt1Var.c.R.q3.setVisibility(4);
+                    break;
+                }
+                break;
+            case 10:
+                vt1 vt1Var2 = (vt1) obj;
+                xt1 xt1Var = vt1Var2.c;
+                ArrayList arrayList = xt1Var.R.F6;
+                yc2 yc2Var = vt1Var2.b;
+                arrayList.remove(yc2Var);
+                View view2 = xt1Var.R.fragmentView;
+                if (view2 != null) {
+                    view2.invalidate();
+                    xt1Var.R.A0.invalidate();
+                }
+                yc2Var.setAlpha(1.0f);
+                yc2Var.getTransitionParams().y0 = false;
+                break;
+            case 11:
+                ((my1) obj).f.c0.setVisibility(8);
+                break;
+            case 12:
+                ((pz1) obj).g0 = 1.0f;
+                break;
+            case 13:
+                ((j22) ((h12) obj).d).A0.setVisibility(8);
+                break;
+            case 14:
+                ((k12) obj).d.B0.setVisibility(8);
+                break;
+            case 15:
+                ((e32) obj).T.setVisibility(8);
+                break;
+            case 16:
+                super.onAnimationEnd(animator);
+                p42 p42Var = (p42) obj;
+                p42Var.L.setVisibility(8);
+                p42Var.d.e.g();
+                p42Var.J = (byte) 0;
+                d42 d42Var = p42Var.K;
+                d42Var.setAlpha(1.0f);
+                d42Var.setScaleX(1.0f);
+                d42Var.setScaleY(1.0f);
+                d42Var.setTranslationX(0.0f);
+                d42Var.invalidate();
+                break;
+            case 17:
+                p42 p42Var2 = ((o42) obj).Y;
+                if (p42Var2.T.getTag() == null) {
+                    p42Var2.T.setVisibility(4);
+                }
+                p42Var2.U = null;
+                break;
+            case 18:
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((j62) obj).a;
+                if (animator.equals(chatAttachAlertPhotoLayout.d0)) {
+                    chatAttachAlertPhotoLayout.o0 = true;
+                    chatAttachAlertPhotoLayout.d0 = null;
+                    break;
+                }
+                break;
+            case 19:
+                b72 b72Var = (b72) obj;
+                c72 c72Var = b72Var.Q;
+                c72Var.V = null;
+                c72Var.W = false;
+                b72Var.invalidate();
+                break;
+            case 20:
+                z62 z62Var = (z62) obj;
+                z62Var.b.R = true;
+                z62Var.O.z.invalidate();
+                break;
+            case 21:
+                w82 w82Var = (w82) obj;
+                if (w82Var.c0 == animator) {
+                    w82Var.c0 = null;
+                    w82Var.a0 = false;
+                    w82Var.setListTopProgress(1.0f);
+                    break;
+                }
+                break;
+            case 22:
+                ((u92) obj).w.setVisibility(4);
+                break;
+            case 23:
+                u77 u77Var = (u77) obj;
+                u77Var.j = false;
+                u77Var.i = false;
+                break;
+            case 24:
+                de2 de2Var = (de2) obj;
+                de2Var.M = 0.0f;
+                de2Var.L = 1.0f;
+                jr1 jr1Var = de2Var.b0;
+                if (jr1Var != null) {
+                    jr1Var.invalidate();
+                }
+                de2Var.U.invalidate();
+                no1 no1Var = de2Var.Z;
+                if (no1Var != null) {
+                    no1Var.run();
+                    de2Var.Z = null;
+                    break;
+                }
+                break;
+            case 25:
+                ze2 ze2Var = (ze2) obj;
+                ze2Var.setVisibility(8);
+                ye2 ye2Var = ze2Var.b;
+                if (ye2Var != null) {
+                    ze2Var.removeView(ye2Var);
+                    ze2Var.b = null;
+                }
+                ze2Var.e = null;
+                break;
+            case 26:
+                rf2 rf2Var = (rf2) obj;
+                wvb wvbVar = rf2Var.G1;
+                if (wvbVar != null) {
+                    if (wvbVar.getParent() != null) {
+                        ((ViewGroup) rf2Var.G1.getParent()).removeView(rf2Var.G1);
+                    }
+                    rf2Var.G1 = null;
+                }
+                rf2Var.I1 = null;
+                super.onAnimationEnd(animator);
+                break;
+            case 27:
+                wvb wvbVar2 = (wvb) obj;
+                wvbVar2.c = null;
+                wvbVar2.a.setShader(null);
+                wvbVar2.n = null;
+                wvbVar2.r = null;
+                wvbVar2.setImageDrawable(null);
+                gl.C2(wvbVar2);
+                break;
+            case 28:
+                m42 m42Var = (m42) obj;
+                sm4 sm4Var = m42Var.b;
+                sm4Var.setAlpha(1.0f);
+                jc9.w0(sm4Var);
+                ((eh2) m42Var.d).c.removeView(sm4Var);
+                break;
+            case 29:
+                CheckBox checkBox = (CheckBox) obj;
+                if (animator.equals(checkBox.s)) {
+                    checkBox.s = null;
+                }
+                if (!checkBox.y) {
+                    checkBox.H = null;
+                    break;
+                }
+                break;
+            default:
+                super.onAnimationEnd(animator);
+                break;
+        }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                x81 x81Var = (x81) this.b;
+                for (int i = 0; i < x81Var.b.getChildCount(); i++) {
+                    u81 u81Var = (u81) x81Var.b.getChildAt(i);
+                    int i2 = x81Var.Q;
+                    int i3 = x81Var.R;
+                    int i4 = u81.E;
+                    u81Var.c(i2, i3);
+                }
+                break;
+            default:
+                super.onAnimationStart(animator);
+                break;
+        }
+    }
+
+    public /* synthetic */ n81(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

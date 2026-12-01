@@ -1,69 +1,176 @@
 // default package
 
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.TwoStepVerificationActivity;
-import org.telegram.ui.p;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class h58 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ p b;
-    public final /* synthetic */ TLRPC.TL_error c;
-    public final /* synthetic */ TLObject d;
+public final class h58 extends FrameLayout implements rr3 {
+    public final TextView a;
+    public final TextView b;
+    public final ne0 c;
+    public final w69 d;
+    public int e;
+    public i3a f;
+    public final int h;
+    public final /* synthetic */ j58 n;
 
-    public /* synthetic */ h58(p pVar, TLRPC.TL_error tL_error, TLObject tLObject, byte b) {
-        this.a = b;
-        this.b = pVar;
-        this.c = tL_error;
-        this.d = tLObject;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public h58(j58 j58Var, Activity activity) {
+        super(activity);
+        int i;
+        this.n = j58Var;
+        i = ((e) j58Var).currentAccount;
+        this.h = tr3.q(i).k();
+        this.d = new w69(this);
+        ne0 ne0Var = new ne0(activity);
+        this.c = ne0Var;
+        addView(ne0Var, uxe.d(48, 48.0f, (ve6.a0 ? 5 : 3) | 48, 21.0f, 8.0f, 21.0f, 0.0f));
+        TextView textView = new TextView(activity);
+        this.a = textView;
+        aub.X(textView, ctb.G6, null);
+        yo8.w(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setGravity((ve6.a0 ? 5 : 3) | 16);
+        boolean z = ve6.a0;
+        addView(textView, uxe.d(-2, -2.0f, (z ? 5 : 3) | 48, z ? 21 : 81, 10.0f, z ? 81 : 21, 0.0f));
+        TextView textView2 = new TextView(activity);
+        this.b = textView2;
+        aub.X(textView2, ctb.z6, null);
+        textView2.setTextSize(1, 13.0f);
+        textView2.setGravity(ve6.a0 ? 5 : 3);
+        textView2.setLines(1);
+        textView2.setMaxLines(1);
+        textView2.setSingleLine(true);
+        textView2.setPadding(0, 0, 0, 0);
+        boolean z2 = ve6.a0;
+        addView(textView2, uxe.d(-2, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 21 : 81, 35.0f, z2 ? 81 : 21, 0.0f));
+        setWillNotDraw(false);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLObject tLObject = this.d;
-        TLRPC.TL_error tL_error = this.c;
-        p pVar = this.b;
-        switch (b) {
-            case 0:
-                pVar.f0 = false;
-                if (tL_error == null) {
-                    TL_account.Password password = (TL_account.Password) tLObject;
-                    pVar.b0 = password;
-                    byte b2 = 1;
-                    if (!TwoStepVerificationActivity.a0(password, false)) {
-                        jj.u0(pVar.getParentActivity(), xd6.M0(2131743467, null), true);
-                        break;
-                    } else {
-                        TLRPC.PaymentForm paymentForm = pVar.D0;
-                        if (paymentForm != null && pVar.b0.has_password) {
-                            paymentForm.password_missing = false;
-                            paymentForm.can_save_credentials = true;
-                            pVar.P0();
-                        }
-                        TwoStepVerificationActivity.e0(pVar.b0);
-                        p pVar2 = pVar.g0;
-                        if (pVar2 != null) {
-                            pVar2.H0(pVar.b0);
-                        }
-                        if (!pVar.b0.has_password && pVar.e0 == null) {
-                            c58 c58Var = new c58(pVar, b2);
-                            pVar.e0 = c58Var;
-                            hl.e3(c58Var, 5000L);
-                            break;
-                        }
-                    }
-                }
-                break;
-            case 1:
-                pVar.v0(tLObject, tL_error);
-                break;
-            default:
-                pVar.y0(tLObject, tL_error);
-                break;
+    @Override // rr3
+    public final void B(boolean z) {
+        a(false);
+    }
+
+    @Override // rr3
+    public final void N(String str) {
+        this.d.e(true, 1.0f);
+        a(true);
+    }
+
+    public final void a(boolean z) {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        String s = vd4.s(null, this.f);
+        vd4.H(bgc.t0);
+        boolean exists = vd4.J(this.f).exists();
+        boolean isEmpty = TextUtils.isEmpty(s);
+        w69 w69Var = this.d;
+        if (isEmpty) {
+            w69Var.d(null, false, false);
+            return;
         }
+        i3a i3aVar = this.f;
+        String str = i3aVar.c;
+        j58 j58Var = this.n;
+        if (str != null) {
+            if (i3aVar.d != null) {
+                i4 = ((e) j58Var).currentAccount;
+                tr3.q(i4).v(this);
+                w69Var.d(null, false, z);
+                this.e = -1;
+                return;
+            }
+            i3 = ((e) j58Var).currentAccount;
+            tr3.q(i3).a(this.f.c, null, this);
+            this.e = 1;
+            Float s2 = iq5.z().s(this.f.c);
+            w69Var.d(getResources().getDrawable(R.drawable.circle), true, z);
+            w69Var.e(false, s2 != null ? s2.floatValue() : 0.0f);
+            invalidate();
+            return;
+        }
+        if (exists) {
+            i2 = ((e) j58Var).currentAccount;
+            tr3.q(i2).v(this);
+            this.e = -1;
+            w69Var.d(null, false, z);
+            invalidate();
+            return;
+        }
+        i = ((e) j58Var).currentAccount;
+        tr3.q(i).a(s, null, this);
+        this.e = 1;
+        Float s3 = iq5.z().s(s);
+        w69Var.d(getResources().getDrawable(R.drawable.circle), true, z);
+        w69Var.e(z, s3 != null ? s3.floatValue() : 0.0f);
+        invalidate();
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        boolean drawChild = super.drawChild(canvas, view, j);
+        if (view == this.c) {
+            this.d.a(canvas);
+        }
+        return drawChild;
+    }
+
+    @Override // rr3
+    public int getObserverTag() {
+        return this.h;
+    }
+
+    @Override // rr3
+    public final void h(long j, long j2) {
+        this.d.e(true, Math.min(1.0f, j / j2));
+        if (this.e != 1) {
+            a(false);
+        }
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        this.a.invalidate();
+    }
+
+    @Override // rr3
+    public final void l(long j, long j2) {
+        this.d.e(true, Math.min(1.0f, j / j2));
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        canvas.drawLine(ve6.a0 ? 0.0f : gl.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (ve6.a0 ? gl.M(20.0f) : 0), getMeasuredHeight() - 1, ctb.j0);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        ne0 ne0Var = this.c;
+        int measuredWidth = ((ne0Var.getMeasuredWidth() - gl.M(24.0f)) / 2) + ne0Var.getLeft();
+        int measuredHeight = ((ne0Var.getMeasuredHeight() - gl.M(24.0f)) / 2) + ne0Var.getTop();
+        this.d.f(measuredWidth, measuredHeight, gl.M(24.0f) + measuredWidth, gl.M(24.0f) + measuredHeight);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), yo8.E(64.0f, 1, TLObject.FLAG_30));
+    }
+
+    public void setValue(CharSequence charSequence) {
+        this.b.setText(charSequence);
     }
 }

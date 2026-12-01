@@ -1,78 +1,35 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class n5a implements TextWatcher {
-    public final q0a a = new q0a(this, 9);
-    public final /* synthetic */ u5a b;
+public final /* synthetic */ class n5a implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ q5a b;
 
-    public n5a(u5a u5aVar) {
-        this.b = u5aVar;
+    public /* synthetic */ n5a(q5a q5aVar, byte b) {
+        this.a = b;
+        this.b = q5aVar;
     }
 
-    public final void a() {
-        boolean z;
-        boolean z2;
-        TLRPC.TL_channelParticipantsSearch tL_channelParticipantsSearch = new TLRPC.TL_channelParticipantsSearch();
-        u5a u5aVar = this.b;
-        String obj = u5aVar.X1.getText().toString();
-        tL_channelParticipantsSearch.q = obj;
-        t5a t5aVar = u5aVar.b2;
-        TLRPC.ChannelParticipantsFilter channelParticipantsFilter = t5aVar.c;
-        if (channelParticipantsFilter instanceof TLRPC.TL_channelParticipantsSearch) {
-            z = !TextUtils.equals(channelParticipantsFilter.q, obj);
-            z2 = false;
-        } else {
-            z = true;
-            z2 = true;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        q5a q5aVar = this.b;
+        switch (b) {
+            case 0:
+                q5aVar.O = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                q5aVar.W.i0.invalidate();
+                break;
+            case 1:
+                q5aVar.O = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                q5aVar.W.i0.invalidate();
+                break;
+            default:
+                q5aVar.O = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                q5aVar.W.i0.invalidate();
+                break;
         }
-        t5aVar.c = tL_channelParticipantsSearch;
-        if (z) {
-            if (z2) {
-                t5aVar.r = false;
-                if (t5aVar.n >= 0) {
-                    ConnectionsManager.getInstance(t5aVar.a).cancelRequest(t5aVar.n, true);
-                    t5aVar.n = -1;
-                }
-                t5aVar.f = false;
-                t5aVar.d.clear();
-                t5aVar.h = false;
-            } else {
-                t5aVar.r = true;
-                t5aVar.h = false;
-            }
-            t5aVar.b();
-        }
-        jdc jdcVar = u5aVar.d2;
-        if (jdcVar != null) {
-            jdcVar.O(true);
-        }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        int length = editable.length();
-        q0a q0aVar = this.a;
-        if (length <= 0) {
-            hl.r(q0aVar);
-            a();
-        } else {
-            hl.r(q0aVar);
-            hl.e3(q0aVar, 300L);
-        }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

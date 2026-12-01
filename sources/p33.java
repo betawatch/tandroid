@@ -1,25 +1,19 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.Context;
+import android.os.CancellationSignal;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class p33 extends c4 {
-    public static final Parcelable.Creator<p33> CREATOR = new h31((byte) 14);
-    public final Bundle a;
+public interface p33 {
+    boolean isAvailableOnDevice();
 
-    public p33(Bundle bundle) {
-        bundle.getClass();
-        this.a = bundle;
-    }
+    void onCreateCredential(Context context, f23 f23Var, CancellationSignal cancellationSignal, Executor executor, l33 l33Var);
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = u2f.r(parcel, 20293);
-        u2f.b(parcel, 1, this.a);
-        u2f.s(parcel, r);
-    }
+    void onGetCredential(Context context, px4 px4Var, CancellationSignal cancellationSignal, Executor executor, l33 l33Var);
+
+    void onGetCredential(Context context, wq8 wq8Var, CancellationSignal cancellationSignal, Executor executor, l33 l33Var);
+
+    void onPrepareCredential(px4 px4Var, CancellationSignal cancellationSignal, Executor executor, l33 l33Var);
 }

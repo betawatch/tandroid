@@ -1,77 +1,11 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.PopupWindow;
-import java.util.WeakHashMap;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class ro extends cnc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-
-    public /* synthetic */ ro(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override // cnc, bnc
-    public final void b() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((qo) obj).b.E.setVisibility(0);
-                break;
-            case 1:
-                bp bpVar = (bp) obj;
-                bpVar.E.setVisibility(0);
-                if (bpVar.E.getParent() instanceof View) {
-                    View view = (View) bpVar.E.getParent();
-                    WeakHashMap weakHashMap = hlc.a;
-                    xkc.c(view);
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // bnc
-    public final void c() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                bp bpVar = ((qo) obj).b;
-                bpVar.E.setAlpha(1.0f);
-                bpVar.H.d(null);
-                bpVar.H = null;
-                break;
-            case 1:
-                bp bpVar2 = (bp) obj;
-                bpVar2.E.setAlpha(1.0f);
-                bpVar2.H.d(null);
-                bpVar2.H = null;
-                break;
-            default:
-                bp bpVar3 = (bp) ((uh2) obj).c;
-                bpVar3.E.setVisibility(8);
-                PopupWindow popupWindow = bpVar3.F;
-                if (popupWindow != null) {
-                    popupWindow.dismiss();
-                } else if (bpVar3.E.getParent() instanceof View) {
-                    View view = (View) bpVar3.E.getParent();
-                    WeakHashMap weakHashMap = hlc.a;
-                    xkc.c(view);
-                }
-                bpVar3.E.e();
-                bpVar3.H.d(null);
-                bpVar3.H = null;
-                ViewGroup viewGroup = bpVar3.K;
-                WeakHashMap weakHashMap2 = hlc.a;
-                xkc.c(viewGroup);
-                break;
-        }
+public abstract class ro {
+    public static String a(Locale locale) {
+        return locale.toLanguageTag();
     }
 }

@@ -1,117 +1,71 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.view.MotionEvent;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class f08 extends LinearLayout {
-    public final TextView a;
-    public final e08 b;
-    public ImageView c;
-    public ImageView d;
-    public float e;
-    public boolean f;
-    public ValueAnimator h;
-    public final ImageView n;
-    public final /* synthetic */ h08 r;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class f08 extends tb9 implements jr7 {
+    private Path f3;
+    public su2 g3;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public f08(h08 h08Var, Context context) {
-        super(context);
-        this.r = h08Var;
-        setOrientation(0);
-        int i = xrb.i6;
-        xm5 xm5Var = h08Var.w1;
-        setBackground(xrb.f0(xrb.v0(i, xm5Var), 2, -1));
-        e08 e08Var = new e08(this, context);
-        this.b = e08Var;
-        addView(e08Var, rwe.t(-2, -2, 19, 16, 0, 16, 0));
-        ImageView imageView = new ImageView(context);
-        this.c = imageView;
-        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
-        imageView.setScaleType(scaleType);
-        ImageView imageView2 = this.c;
-        int i2 = xrb.E8;
-        PorterDuff.Mode mode = PorterDuff.Mode.SRC_ATOP;
-        vsb.s(imageView2, i2, xm5Var, mode);
-        e08Var.addView(this.c, rwe.e(-2, -2, 17));
-        ImageView imageView3 = new ImageView(context);
-        this.d = imageView3;
-        imageView3.setScaleType(scaleType);
-        vsb.s(this.d, i2, xm5Var, mode);
-        this.d.setVisibility(8);
-        e08Var.addView(this.d, rwe.e(-2, -2, 17));
-        TextView textView = new TextView(context);
-        this.a = textView;
-        vsb.X(textView, i2, xm5Var);
-        textView.setTextSize(1, 16.0f);
-        addView(textView, rwe.t(-2, -2, 19, 0, 0, 16, 0));
-        ImageView imageView4 = new ImageView(context);
-        this.n = imageView4;
-        imageView4.setImageResource(R.drawable.msg_text_check);
-        imageView4.setScaleType(scaleType);
-        vsb.s(imageView4, xrb.h7, xm5Var, PorterDuff.Mode.MULTIPLY);
-        imageView4.setVisibility(8);
-        addView(imageView4, rwe.o(50, -1));
+    public f08(Context context) {
+        super(context, null);
+        this.f3 = new Path();
+        setWillNotDraw(false);
+        setLayoutManager(new b86());
+        setAdapter(new e08());
+        setPadding(0, gl.M(8.0f), 0, gl.M(8.0f));
+        setClipToPadding(false);
     }
 
-    public final void a(int i, boolean z, boolean z2) {
-        if (!z2) {
-            this.c.setImageResource(i);
-            return;
+    @Override // tb9
+    public final Integer a1(int i) {
+        return 285212671;
+    }
+
+    @Override // jr7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == nr7.F5) {
+            getAdapter().f();
         }
-        ValueAnimator valueAnimator = this.h;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.h = null;
-            a(i, false, false);
-            return;
+    }
+
+    @Override // androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void draw(Canvas canvas) {
+        su2 su2Var = this.g3;
+        if (su2Var != null) {
+            su2Var.accept(this.f3);
+            canvas.save();
+            canvas.clipPath(this.f3);
         }
-        this.f = z;
-        this.d.setImageResource(i);
-        this.d.setVisibility(0);
-        this.d.setAlpha(1.0f);
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        this.h = ofFloat;
-        ofFloat.addUpdateListener(new d20((byte) 7, this, z));
-        this.h.addListener(new cf5((Object) this, (byte) 22));
-        this.h.setInterpolator(v43.h);
-        this.h.setDuration(420L);
-        this.h.start();
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return true;
-    }
-
-    @Override // android.view.View
-    public final boolean performClick() {
-        h08 h08Var = this.r;
-        m8 m8Var = h08Var.x1;
-        if (m8Var != null && m8Var.isShowing()) {
-            h08Var.x1.d(true);
+        super.draw(canvas);
+        if (this.g3 != null) {
+            canvas.restore();
         }
-        return super.performClick();
     }
 
-    public void setIcon(int i) {
-        a(i, true, false);
+    @Override // tb9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        nr7.e().b(this, nr7.F5);
     }
 
-    @Override // android.view.View
-    public void setSelected(boolean z) {
-        this.n.setVisibility(z ? 0 : 8);
+    @Override // tb9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        nr7.e().n(this, nr7.F5);
     }
 
-    public void setText(CharSequence charSequence) {
-        this.a.setText(charSequence);
+    @Override // tb9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, yo8.E(16.0f, gl.M(48.0f) * Math.min(d08.a().size(), 6), TLObject.FLAG_30));
+    }
+
+    public void setMaskProvider(su2 su2Var) {
+        this.g3 = su2Var;
+        invalidate();
     }
 }

@@ -1,24 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class nx5 extends xa1 {
-    public final wx5 r;
+import androidx.recyclerview.widget.RecyclerView;
 
-    public nx5(kx2 kx2Var, wx5 wx5Var) {
-        super(1, kx2Var);
-        this.r = wx5Var;
-    }
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public abstract class nx5 extends lx5 {
+    public byte e;
 
-    @Override // xa1
-    public final Throwable p(wx5 wx5Var) {
-        Throwable c;
-        Object v = this.r.v();
-        return (!(v instanceof px5) || (c = ((px5) v).c()) == null) ? v instanceof iq2 ? ((iq2) v).a : wx5Var.getCancellationException() : c;
-    }
-
-    @Override // xa1
-    public final String y() {
-        return "AwaitContinuation";
+    @Override // lx5
+    public final int f(RecyclerView recyclerView, yc9 yc9Var) {
+        return lx5.m(yc9Var.f == 3 ? (byte) 0 : ((m9b) this).e, 0);
     }
 }

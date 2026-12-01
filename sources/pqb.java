@@ -1,80 +1,70 @@
 // default package
 
-import android.graphics.Typeface;
-import android.text.TextPaint;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.text.style.ReplacementSpan;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class pqb {
-    public int a;
+public final class pqb extends ReplacementSpan {
+    public ImageReceiver a;
     public int b;
     public int c;
-    public TLRPC.MessageEntity d;
-    public boolean e;
+    public final boolean d;
+    public final int e;
 
-    public pqb(pqb pqbVar) {
-        this.a = pqbVar.a;
-        this.b = pqbVar.b;
-        this.c = pqbVar.c;
-        this.d = pqbVar.d;
-        this.e = pqbVar.e;
+    public pqb(View view, Bitmap bitmap, int i, int i2, int i3, int i4) {
+        this.b = i;
+        this.c = i2;
+        ImageReceiver imageReceiver = new ImageReceiver(view);
+        this.a = imageReceiver;
+        imageReceiver.K0 = true;
+        imageReceiver.f0(bitmap);
+        imageReceiver.p1 = new PorterDuffColorFilter(i3, PorterDuff.Mode.SRC_IN);
+        this.e = i4;
+        this.d = true;
     }
 
-    public final void a(TextPaint textPaint) {
-        Typeface b = b();
-        if (b != null) {
-            textPaint.setTypeface(b);
-        }
-        if ((this.a & 16) != 0) {
-            textPaint.setFlags(textPaint.getFlags() | 8);
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        int i6 = this.b;
+        int i7 = this.c;
+        ImageReceiver imageReceiver = this.a;
+        canvas.save();
+        if (this.d) {
+            imageReceiver.i0((int) f, i4 - (i7 - this.e), i6, i7);
         } else {
-            textPaint.setFlags(textPaint.getFlags() & (-9));
+            imageReceiver.i0((int) f, yo8.g(sw6.y(4.0f, i5, i3), i7, 2, i3), i6, i7);
         }
-        int i = this.a;
-        if ((i & 8) == 0 && (i & TLObject.FLAG_13) == 0) {
-            textPaint.setFlags(textPaint.getFlags() & (-17));
-        } else {
-            textPaint.setFlags(textPaint.getFlags() | 16);
-        }
-        if ((this.a & 512) != 0) {
-            textPaint.bgColor = xrb.w0(null, xrb.R9, false);
-        }
-        int i2 = this.a;
-        if ((i2 & TLObject.FLAG_13) != 0) {
-            textPaint.setColor(xrb.w0(null, xrb.q7, false));
-        } else if ((i2 & TLObject.FLAG_12) != 0) {
-            textPaint.setColor(xrb.w0(null, xrb.Fi, false));
-        }
+        imageReceiver.h(canvas, null);
+        canvas.restore();
     }
 
-    public final Typeface b() {
-        boolean z = this.e;
-        int i = this.a;
-        if (z) {
-            return (i & 2) != 0 ? hl.o1("fonts/mw_bolditalic.ttf") : hl.o1("fonts/mw_bold.ttf");
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        int i3 = this.c;
+        if (fontMetricsInt != null) {
+            if (this.d) {
+                int i4 = this.e;
+                int i5 = -(i3 - i4);
+                fontMetricsInt.ascent = i5;
+                fontMetricsInt.top = i5;
+                fontMetricsInt.descent = i4;
+                fontMetricsInt.bottom = i4;
+            } else {
+                int M = ((-i3) / 2) - gl.M(4.0f);
+                fontMetricsInt.ascent = M;
+                fontMetricsInt.top = M;
+                int M2 = (i3 - (i3 / 2)) - gl.M(4.0f);
+                fontMetricsInt.descent = M2;
+                fontMetricsInt.bottom = M2;
+            }
         }
-        if ((i & 4) != 0 || (i & 2048) != 0) {
-            return Typeface.MONOSPACE;
-        }
-        int i2 = i & 1;
-        int i3 = i & 2;
-        if (i2 != 0) {
-            return i3 != 0 ? hl.o1("fonts/rmediumitalic.ttf") : hl.o();
-        }
-        if (i3 != 0) {
-            return hl.o1("fonts/ritalic.ttf");
-        }
-        return null;
-    }
-
-    public final void c(pqb pqbVar) {
-        TLRPC.MessageEntity messageEntity;
-        this.a |= pqbVar.a;
-        if (this.d != null || (messageEntity = pqbVar.d) == null) {
-            return;
-        }
-        this.d = messageEntity;
+        return this.b;
     }
 }

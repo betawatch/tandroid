@@ -1,238 +1,472 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Locale;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_communities;
+import j$.util.Objects;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class re3 implements ggc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ye3 b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class re3 extends qe3 {
+    public final int E;
+    public final int F;
+    public final int G;
+    public final boolean H;
+    public final int I;
+    public final boolean J;
+    public final byte K;
+    public final boolean L;
+    public final boolean M;
+    public final boolean N;
+    public final byte O;
+    public final boolean P;
+    public final String Q;
+    public final boolean e;
+    public final ne3 f;
+    public final boolean h;
+    public final boolean n;
+    public final boolean r;
+    public final int s;
+    public final int w;
+    public final int x;
+    public final int y;
 
-    public /* synthetic */ re3(ye3 ye3Var, byte b) {
-        this.a = b;
-        this.b = ye3Var;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:197:0x040e  */
-    @Override // ggc
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    /* JADX WARN: Removed duplicated region for block: B:108:0x0194  */
+    /* JADX WARN: Removed duplicated region for block: B:117:0x01b5  */
+    /* JADX WARN: Removed duplicated region for block: B:156:0x013f  */
+    /* JADX WARN: Removed duplicated region for block: B:157:0x0134  */
+    /* JADX WARN: Removed duplicated region for block: B:162:0x0119 A[EDGE_INSN: B:162:0x0119->B:84:0x0119 BREAK  A[LOOP:1: B:77:0x0104->B:160:0x0116], SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:163:0x00e9  */
+    /* JADX WARN: Removed duplicated region for block: B:166:0x00b8 A[SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:44:0x0083  */
+    /* JADX WARN: Removed duplicated region for block: B:49:0x0096  */
+    /* JADX WARN: Removed duplicated region for block: B:55:0x00a7  */
+    /* JADX WARN: Removed duplicated region for block: B:61:0x00c8 A[ADDED_TO_REGION] */
+    /* JADX WARN: Removed duplicated region for block: B:65:0x00d9  */
+    /* JADX WARN: Removed duplicated region for block: B:70:0x00e7  */
+    /* JADX WARN: Removed duplicated region for block: B:73:0x00fc  */
+    /* JADX WARN: Removed duplicated region for block: B:79:0x0108  */
+    /* JADX WARN: Removed duplicated region for block: B:86:0x0129 A[ADDED_TO_REGION] */
+    /* JADX WARN: Removed duplicated region for block: B:90:0x0132  */
+    /* JADX WARN: Removed duplicated region for block: B:93:0x013d  */
+    /* JADX WARN: Removed duplicated region for block: B:96:0x0147  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void a(Object obj, Object obj2) {
-        Object[] objArr;
-        byte b = this.a;
-        ye3 ye3Var = this.b;
-        byte b2 = 1;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = (ArrayList) obj;
-                jdc jdcVar = (jdc) obj2;
-                xe3 xe3Var = ye3Var.e2;
-                xe3 xe3Var2 = ye3Var.g2;
-                TLRPC.TL_chatBannedRights tL_chatBannedRights = ye3Var.r2;
-                TLRPC.TL_chatBannedRights tL_chatBannedRights2 = ye3Var.q2;
-                if (ye3Var.W1 != null) {
-                    arrayList.add(acc.D(hl.M(12.0f)));
-                    arrayList.add(acc.u(xd6.M0(2131751550, null)));
-                    ye3Var.a1(arrayList, ye3Var.d2);
-                    byte b3 = 0;
-                    if (ye3Var.u2) {
-                        xe3Var.i();
-                        int i = (ye3Var.x2 ? 1 : 0) + (ye3Var.y2 ? 1 : 0);
-                        String str = xe3Var.b;
-                        Locale locale = Locale.US;
-                        acc A = acc.A(i + "/2", str, 100);
-                        A.L(i == 2);
-                        A.f = ye3Var.w2;
-                        A.E = new ve3(ye3Var, jdcVar, b3);
-                        arrayList.add(A);
-                        if (!ye3Var.w2) {
-                            acc z = acc.z(101, xd6.M0(2131745778, null));
-                            z.L(ye3Var.x2);
-                            z.i = 1;
-                            arrayList.add(z);
-                            acc z2 = acc.z(lq7.m1, xd6.M0(2131745777, null));
-                            z2.L(ye3Var.y2);
-                            z2.i = 1;
-                            arrayList.add(z2);
-                        }
-                    } else {
-                        ye3Var.a1(arrayList, xe3Var);
-                        ye3Var.a1(arrayList, ye3Var.f2);
-                    }
-                    ye3Var.a1(arrayList, xe3Var2);
-                    if (!ye3Var.c2 && xe3Var2.e()) {
-                        if (ye3Var.b2) {
-                            arrayList.add(acc.C(null));
-                            if (xe3Var2.d()) {
-                                String G = xd6.G(xe3Var2.i, "UserRestrictionsCanDoUsers", new Object[0]);
-                                acc accVar = new acc(42);
-                                accVar.d = 0;
-                                accVar.p = G;
-                                arrayList.add(accVar);
+    public re3(int i, w6c w6cVar, int i2, ne3 ne3Var, int i3, String str, int i4, boolean z) {
+        super(i, w6cVar, i2);
+        boolean z2;
+        boolean z3;
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        String str2;
+        int i9;
+        int i10;
+        boolean z4;
+        byte b;
+        boolean z5;
+        boolean z6;
+        ne3 ne3Var2;
+        kq4 kq4Var;
+        boolean z7;
+        String c;
+        int i11;
+        kq4 kq4Var2;
+        int i12;
+        int i13;
+        float f;
+        int i14;
+        kq4 kq4Var3;
+        int i15;
+        int i16;
+        int i17;
+        this.f = ne3Var;
+        boolean z8 = ne3Var.x0;
+        ce9 ce9Var = ne3Var.m;
+        ce9 ce9Var2 = ne3Var.o;
+        int i18 = z8 ? 24 : 16;
+        byte b2 = 0;
+        this.J = false;
+        if (z && (((i15 = (kq4Var3 = this.d).A) == -1 || i15 <= ne3Var.a) && ((i16 = kq4Var3.B) == -1 || i16 <= ne3Var.b))) {
+            float f2 = kq4Var3.F;
+            if ((f2 == -1.0f || f2 <= ne3Var.c) && ((i17 = kq4Var3.k) == -1 || i17 <= ne3Var.d)) {
+                z2 = true;
+                this.e = z2;
+                if (z && (((i12 = (kq4Var2 = this.d).A) == -1 || i12 >= ne3Var.e) && ((i13 = kq4Var2.B) == -1 || i13 >= ne3Var.f))) {
+                    f = kq4Var2.F;
+                    if ((f != -1.0f || f >= ne3Var.g) && ((i14 = kq4Var2.k) == -1 || i14 >= ne3Var.h)) {
+                        z3 = true;
+                        this.h = z3;
+                        this.n = sw6.c(i3, false);
+                        kq4 kq4Var4 = this.d;
+                        float f3 = kq4Var4.F;
+                        this.r = f3 == -1.0f && f3 >= 10.0f;
+                        this.s = kq4Var4.k;
+                        int i19 = kq4Var4.A;
+                        this.w = (i19 != -1 || (i11 = kq4Var4.B) == -1) ? -1 : i19 * i11;
+                        i5 = 0;
+                        while (true) {
+                            i6 = ce9Var2.d;
+                            i7 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+                            if (i5 < i6) {
+                                i8 = 0;
+                                i5 = Integer.MAX_VALUE;
+                                break;
                             } else {
-                                String M0 = xd6.M0(2131743370, null);
-                                acc accVar2 = new acc(42);
-                                accVar2.d = 0;
-                                accVar2.p = M0;
-                                arrayList.add(accVar2);
-                            }
-                            acc F = acc.F(0, xd6.M0(2131743338, null));
-                            F.L((tL_chatBannedRights.send_plain || tL_chatBannedRights2.send_plain) ? false : true);
-                            F.u = tL_chatBannedRights2.send_plain;
-                            arrayList.add(F);
-                            int i2 = (tL_chatBannedRights.send_photos || tL_chatBannedRights2.send_photos) ? 0 : 1;
-                            if (!tL_chatBannedRights.send_videos && !tL_chatBannedRights2.send_videos) {
-                                i2++;
-                            }
-                            if (!tL_chatBannedRights.send_stickers && !tL_chatBannedRights2.send_stickers) {
-                                i2++;
-                            }
-                            if (!tL_chatBannedRights.send_audios && !tL_chatBannedRights2.send_audios) {
-                                i2++;
-                            }
-                            if (!tL_chatBannedRights.send_docs && !tL_chatBannedRights2.send_docs) {
-                                i2++;
-                            }
-                            if (!tL_chatBannedRights.send_voices && !tL_chatBannedRights2.send_voices) {
-                                i2++;
-                            }
-                            if (!tL_chatBannedRights.send_roundvideos && !tL_chatBannedRights2.send_roundvideos) {
-                                i2++;
-                            }
-                            if (!tL_chatBannedRights.embed_links && !tL_chatBannedRights2.embed_links && !tL_chatBannedRights.send_plain && !tL_chatBannedRights2.send_plain) {
-                                i2++;
-                            }
-                            if (!tL_chatBannedRights.send_polls && !tL_chatBannedRights2.send_polls) {
-                                i2++;
-                            }
-                            if (!tL_chatBannedRights.send_reactions && !tL_chatBannedRights2.send_reactions) {
-                                i2++;
-                            }
-                            String M02 = xd6.M0(2131743337, null);
-                            Locale locale2 = Locale.US;
-                            acc o = acc.o(1, M02, i2 + "/10");
-                            o.L(i2 > 0);
-                            o.u = ye3Var.Z0();
-                            o.f = ye3Var.t2;
-                            o.E = new ae((Object) ye3Var, i2, (Object) jdcVar, (byte) 6);
-                            arrayList.add(o);
-                            if (!ye3Var.t2) {
-                                acc z3 = acc.z(6, xd6.M0(2131745327, null));
-                                z3.L((tL_chatBannedRights.send_photos || tL_chatBannedRights2.send_photos) ? false : true);
-                                z3.u = tL_chatBannedRights2.send_photos;
-                                z3.i = 1;
-                                arrayList.add(z3);
-                                acc z4 = acc.z(7, xd6.M0(2131745324, null));
-                                z4.L((tL_chatBannedRights.send_videos || tL_chatBannedRights2.send_videos) ? false : true);
-                                z4.u = tL_chatBannedRights2.send_videos;
-                                z4.i = 1;
-                                arrayList.add(z4);
-                                acc z5 = acc.z(8, xd6.M0(2131745329, null));
-                                z5.L((tL_chatBannedRights.send_docs || tL_chatBannedRights2.send_docs) ? false : true);
-                                z5.u = tL_chatBannedRights2.send_docs;
-                                z5.i = 1;
-                                arrayList.add(z5);
-                                acc z6 = acc.z(9, xd6.M0(2131745328, null));
-                                z6.L((tL_chatBannedRights.send_audios || tL_chatBannedRights2.send_audios) ? false : true);
-                                z6.u = tL_chatBannedRights2.send_audios;
-                                z6.i = 1;
-                                arrayList.add(z6);
-                                acc z7 = acc.z(10, xd6.M0(2131745323, null));
-                                z7.L((tL_chatBannedRights.send_voices || tL_chatBannedRights2.send_voices) ? false : true);
-                                z7.u = tL_chatBannedRights2.send_voices;
-                                z7.i = 1;
-                                arrayList.add(z7);
-                                acc z8 = acc.z(11, xd6.M0(2131745326, null));
-                                z8.L((tL_chatBannedRights.send_roundvideos || tL_chatBannedRights2.send_roundvideos) ? false : true);
-                                z8.u = tL_chatBannedRights2.send_roundvideos;
-                                z8.i = 1;
-                                arrayList.add(z8);
-                                acc z9 = acc.z(12, xd6.M0(2131745325, null));
-                                z9.L((tL_chatBannedRights.send_stickers || tL_chatBannedRights2.send_stickers) ? false : true);
-                                z9.u = tL_chatBannedRights2.send_stickers;
-                                z9.i = 1;
-                                arrayList.add(z9);
-                                acc z10 = acc.z(13, xd6.M0(2131745322, null));
-                                z10.L((tL_chatBannedRights.send_polls || tL_chatBannedRights2.send_polls) ? false : true);
-                                z10.u = tL_chatBannedRights2.send_polls;
-                                z10.i = 1;
-                                arrayList.add(z10);
-                                acc z11 = acc.z(14, xd6.M0(2131743359, null));
-                                z11.L((tL_chatBannedRights.embed_links || tL_chatBannedRights2.embed_links || tL_chatBannedRights.send_plain || tL_chatBannedRights2.send_plain) ? false : true);
-                                z11.u = tL_chatBannedRights2.embed_links;
-                                z11.i = 1;
-                                arrayList.add(z11);
-                                acc z12 = acc.z(15, xd6.M0(2131743334, null));
-                                z12.L((tL_chatBannedRights.send_reactions || tL_chatBannedRights2.send_reactions) ? false : true);
-                                z12.u = tL_chatBannedRights2.send_reactions;
-                                z12.i = 1;
-                                arrayList.add(z12);
-                            }
-                            acc F2 = acc.F(2, xd6.M0(2131743358, null));
-                            F2.L((tL_chatBannedRights.invite_users || tL_chatBannedRights2.invite_users) ? false : true);
-                            F2.u = tL_chatBannedRights2.invite_users;
-                            arrayList.add(F2);
-                            acc F3 = acc.F(3, xd6.M0(2131743339, null));
-                            F3.L((tL_chatBannedRights.pin_messages || tL_chatBannedRights2.pin_messages) ? false : true);
-                            F3.u = tL_chatBannedRights2.pin_messages;
-                            arrayList.add(F3);
-                            acc F4 = acc.F(4, xd6.M0(2131743363, null));
-                            F4.L((tL_chatBannedRights.change_info || tL_chatBannedRights2.change_info) ? false : true);
-                            F4.u = tL_chatBannedRights2.change_info;
-                            arrayList.add(F4);
-                            if (ye3Var.V1) {
-                                acc F5 = acc.F(5, xd6.M0(2131751657, null));
-                                F5.L((tL_chatBannedRights.manage_topics || tL_chatBannedRights2.manage_topics) ? false : true);
-                                F5.u = tL_chatBannedRights2.manage_topics;
-                                arrayList.add(F5);
+                                i8 = se3.g(this.d, (String) ce9Var2.get(i5), false);
+                                if (i8 > 0) {
+                                    break;
+                                } else {
+                                    i5++;
+                                }
                             }
                         }
-                        if (ye3Var.j2) {
-                            boolean d = xe3Var2.d();
-                            boolean z13 = ye3Var.b2;
-                            String M03 = xd6.M0(!d ? z13 ? 2131751436 : 2131751434 : z13 ? 2131751435 : 2131751433, null);
-                            acc accVar3 = new acc(38);
-                            accVar3.d = 1;
-                            accVar3.p = M03;
-                            accVar3.f = !ye3Var.b2;
-                            accVar3.r = true;
-                            arrayList.add(accVar3);
-                            objArr = false;
-                            if (ye3Var.l2 == 0) {
-                                if (objArr != false) {
-                                    arrayList.add(acc.D(hl.M(12.0f)));
+                        this.y = i5;
+                        this.E = i8;
+                        int i20 = this.d.f;
+                        int i21 = ne3Var.p;
+                        ly7 ly7Var = se3.l;
+                        this.F = (i20 == 0 && i20 == i21) ? Integer.MAX_VALUE : Integer.bitCount(i20 & i21);
+                        int i22 = this.d.f;
+                        this.H = (i22 == 0 && (i22 & 1) == 0) ? false : true;
+                        this.I = se3.g(this.d, str, se3.h(str) != null);
+                        kq4 kq4Var5 = this.d;
+                        str2 = kq4Var5.t;
+                        i9 = i3 & 384;
+                        if (i9 == 256 && (c = cq6.c(kq4Var5)) != null) {
+                            str2 = c;
+                        }
+                        i10 = 0;
+                        while (true) {
+                            if (i10 < ce9Var.d) {
+                                if (str2 != null && str2.equals(ce9Var.get(i10))) {
+                                    i7 = i10;
+                                    break;
                                 }
-                                String M04 = xd6.M0(2131751920, null);
-                                acc accVar4 = new acc(39);
-                                accVar4.d = lq7.n1;
-                                accVar4.m = M04;
-                                accVar4.A = 0;
-                                accVar4.L(ye3Var.k2);
-                                arrayList.add(accVar4);
-                                TL_communities.ParticipantJoinedChats participantJoinedChats = ye3Var.m2;
-                                arrayList.add(acc.B(lq7.o1, hl.E2(hl.O2(xd6.G(participantJoinedChats != null ? participantJoinedChats.joined_chat_ids.size() : 1, "CommunityBanFromCommunityInfo", new Object[0]), -1, 0, new se3(ye3Var, b2), null), true)));
+                                i10++;
+                            } else {
                                 break;
                             }
                         }
-                    }
-                    objArr = true;
-                    if (ye3Var.l2 == 0) {
+                        this.x = i7;
+                        this.G = se3.f(this.d, ne3Var.n);
+                        this.L = i9 != 128 || i9 == 256;
+                        z4 = i9 != 128;
+                        this.M = z4;
+                        this.N = (i3 & 64) != 64;
+                        this.Q = str2;
+                        if (str2 != null) {
+                            b = 4;
+                            switch (str2.hashCode()) {
+                                case -1851077871:
+                                    if (str2.equals("video/dolby-vision")) {
+                                        z7 = false;
+                                        break;
+                                    }
+                                    z7 = -1;
+                                    break;
+                                case -1662735862:
+                                    if (str2.equals("video/av01")) {
+                                        z7 = true;
+                                        break;
+                                    }
+                                    z7 = -1;
+                                    break;
+                                case -1662541442:
+                                    if (str2.equals("video/hevc")) {
+                                        z7 = 2;
+                                        break;
+                                    }
+                                    z7 = -1;
+                                    break;
+                                case 1331836730:
+                                    if (str2.equals("video/avc")) {
+                                        z7 = 3;
+                                        break;
+                                    }
+                                    z7 = -1;
+                                    break;
+                                case 1599127257:
+                                    if (str2.equals("video/x-vnd.on2.vp9")) {
+                                        z7 = 4;
+                                        break;
+                                    }
+                                    z7 = -1;
+                                    break;
+                                default:
+                                    z7 = -1;
+                                    break;
+                            }
+                            switch (z7) {
+                                case false:
+                                    b = 5;
+                                    break;
+                                case true:
+                                    b = 3;
+                                    break;
+                                case true:
+                                    b = 1;
+                                    break;
+                                case true:
+                                    b = 2;
+                                    break;
+                            }
+                            this.O = b;
+                            if (z4) {
+                                en2 en2Var = this.d.L;
+                                if (en2Var != null) {
+                                    int i23 = en2Var.c;
+                                    if (i23 == 7 || i23 == 6) {
+                                        z5 = true;
+                                        this.P = z5;
+                                        z6 = this.e;
+                                        ne3Var2 = this.f;
+                                        kq4Var = this.d;
+                                        if ((kq4Var.f & TLObject.FLAG_14) == 0 && sw6.c(i3, ne3Var2.B0) && (z6 || ne3Var2.w0)) {
+                                            b2 = (sw6.c(i3, false) || !this.h || !z6 || kq4Var.k == -1 || ne3Var2.G || ne3Var2.F || (i3 & i18) == 0) ? (byte) 1 : (byte) 2;
+                                        }
+                                        this.K = b2;
+                                    }
+                                } else {
+                                    en2 en2Var2 = en2.h;
+                                }
+                            }
+                            z5 = false;
+                            this.P = z5;
+                            z6 = this.e;
+                            ne3Var2 = this.f;
+                            kq4Var = this.d;
+                            if ((kq4Var.f & TLObject.FLAG_14) == 0) {
+                                if (sw6.c(i3, false)) {
+                                }
+                            }
+                            this.K = b2;
+                        }
+                        b = 0;
+                        this.O = b;
+                        if (z4) {
+                        }
+                        z5 = false;
+                        this.P = z5;
+                        z6 = this.e;
+                        ne3Var2 = this.f;
+                        kq4Var = this.d;
+                        if ((kq4Var.f & TLObject.FLAG_14) == 0) {
+                        }
+                        this.K = b2;
                     }
                 }
-                break;
-            default:
-                TL_communities.ParticipantJoinedChats participantJoinedChats2 = (TL_communities.ParticipantJoinedChats) obj;
-                if (participantJoinedChats2 != null) {
-                    ye3Var.m2 = participantJoinedChats2;
-                    ye3Var.S1.O(true);
-                    break;
+                z3 = false;
+                this.h = z3;
+                this.n = sw6.c(i3, false);
+                kq4 kq4Var42 = this.d;
+                float f32 = kq4Var42.F;
+                this.r = f32 == -1.0f && f32 >= 10.0f;
+                this.s = kq4Var42.k;
+                int i192 = kq4Var42.A;
+                this.w = (i192 != -1 || (i11 = kq4Var42.B) == -1) ? -1 : i192 * i11;
+                i5 = 0;
+                while (true) {
+                    i6 = ce9Var2.d;
+                    i7 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+                    if (i5 < i6) {
+                    }
+                    i5++;
                 }
-                break;
+                this.y = i5;
+                this.E = i8;
+                int i202 = this.d.f;
+                int i212 = ne3Var.p;
+                ly7 ly7Var2 = se3.l;
+                this.F = (i202 == 0 && i202 == i212) ? Integer.MAX_VALUE : Integer.bitCount(i202 & i212);
+                int i222 = this.d.f;
+                this.H = (i222 == 0 && (i222 & 1) == 0) ? false : true;
+                this.I = se3.g(this.d, str, se3.h(str) != null);
+                kq4 kq4Var52 = this.d;
+                str2 = kq4Var52.t;
+                i9 = i3 & 384;
+                if (i9 == 256) {
+                    str2 = c;
+                }
+                i10 = 0;
+                while (true) {
+                    if (i10 < ce9Var.d) {
+                    }
+                    i10++;
+                }
+                this.x = i7;
+                this.G = se3.f(this.d, ne3Var.n);
+                this.L = i9 != 128 || i9 == 256;
+                if (i9 != 128) {
+                }
+                this.M = z4;
+                this.N = (i3 & 64) != 64;
+                this.Q = str2;
+                if (str2 != null) {
+                }
+                b = 0;
+                this.O = b;
+                if (z4) {
+                }
+                z5 = false;
+                this.P = z5;
+                z6 = this.e;
+                ne3Var2 = this.f;
+                kq4Var = this.d;
+                if ((kq4Var.f & TLObject.FLAG_14) == 0) {
+                }
+                this.K = b2;
+            }
         }
+        z2 = false;
+        this.e = z2;
+        if (z) {
+            f = kq4Var2.F;
+            if (f != -1.0f) {
+            }
+            z3 = true;
+            this.h = z3;
+            this.n = sw6.c(i3, false);
+            kq4 kq4Var422 = this.d;
+            float f322 = kq4Var422.F;
+            this.r = f322 == -1.0f && f322 >= 10.0f;
+            this.s = kq4Var422.k;
+            int i1922 = kq4Var422.A;
+            this.w = (i1922 != -1 || (i11 = kq4Var422.B) == -1) ? -1 : i1922 * i11;
+            i5 = 0;
+            while (true) {
+                i6 = ce9Var2.d;
+                i7 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+                if (i5 < i6) {
+                }
+                i5++;
+            }
+            this.y = i5;
+            this.E = i8;
+            int i2022 = this.d.f;
+            int i2122 = ne3Var.p;
+            ly7 ly7Var22 = se3.l;
+            this.F = (i2022 == 0 && i2022 == i2122) ? Integer.MAX_VALUE : Integer.bitCount(i2022 & i2122);
+            int i2222 = this.d.f;
+            this.H = (i2222 == 0 && (i2222 & 1) == 0) ? false : true;
+            this.I = se3.g(this.d, str, se3.h(str) != null);
+            kq4 kq4Var522 = this.d;
+            str2 = kq4Var522.t;
+            i9 = i3 & 384;
+            if (i9 == 256) {
+            }
+            i10 = 0;
+            while (true) {
+                if (i10 < ce9Var.d) {
+                }
+                i10++;
+            }
+            this.x = i7;
+            this.G = se3.f(this.d, ne3Var.n);
+            this.L = i9 != 128 || i9 == 256;
+            if (i9 != 128) {
+            }
+            this.M = z4;
+            this.N = (i3 & 64) != 64;
+            this.Q = str2;
+            if (str2 != null) {
+            }
+            b = 0;
+            this.O = b;
+            if (z4) {
+            }
+            z5 = false;
+            this.P = z5;
+            z6 = this.e;
+            ne3Var2 = this.f;
+            kq4Var = this.d;
+            if ((kq4Var.f & TLObject.FLAG_14) == 0) {
+            }
+            this.K = b2;
+        }
+        z3 = false;
+        this.h = z3;
+        this.n = sw6.c(i3, false);
+        kq4 kq4Var4222 = this.d;
+        float f3222 = kq4Var4222.F;
+        this.r = f3222 == -1.0f && f3222 >= 10.0f;
+        this.s = kq4Var4222.k;
+        int i19222 = kq4Var4222.A;
+        this.w = (i19222 != -1 || (i11 = kq4Var4222.B) == -1) ? -1 : i19222 * i11;
+        i5 = 0;
+        while (true) {
+            i6 = ce9Var2.d;
+            i7 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+            if (i5 < i6) {
+            }
+            i5++;
+        }
+        this.y = i5;
+        this.E = i8;
+        int i20222 = this.d.f;
+        int i21222 = ne3Var.p;
+        ly7 ly7Var222 = se3.l;
+        this.F = (i20222 == 0 && i20222 == i21222) ? Integer.MAX_VALUE : Integer.bitCount(i20222 & i21222);
+        int i22222 = this.d.f;
+        this.H = (i22222 == 0 && (i22222 & 1) == 0) ? false : true;
+        this.I = se3.g(this.d, str, se3.h(str) != null);
+        kq4 kq4Var5222 = this.d;
+        str2 = kq4Var5222.t;
+        i9 = i3 & 384;
+        if (i9 == 256) {
+        }
+        i10 = 0;
+        while (true) {
+            if (i10 < ce9Var.d) {
+            }
+            i10++;
+        }
+        this.x = i7;
+        this.G = se3.f(this.d, ne3Var.n);
+        this.L = i9 != 128 || i9 == 256;
+        if (i9 != 128) {
+        }
+        this.M = z4;
+        this.N = (i3 & 64) != 64;
+        this.Q = str2;
+        if (str2 != null) {
+        }
+        b = 0;
+        this.O = b;
+        if (z4) {
+        }
+        z5 = false;
+        this.P = z5;
+        z6 = this.e;
+        ne3Var2 = this.f;
+        kq4Var = this.d;
+        if ((kq4Var.f & TLObject.FLAG_14) == 0) {
+        }
+        this.K = b2;
+    }
+
+    public static int c(re3 re3Var, re3 re3Var2) {
+        sq2 c = sq2.a.c(re3Var.n, re3Var2.n);
+        Integer valueOf = Integer.valueOf(re3Var.y);
+        Integer valueOf2 = Integer.valueOf(re3Var2.y);
+        co7 co7Var = co7.c;
+        return c.b(valueOf, valueOf2, co7Var).a(re3Var.E, re3Var2.E).a(re3Var.F, re3Var2.F).b(Integer.valueOf(re3Var.G), Integer.valueOf(re3Var2.G), co7Var).c(re3Var.H, re3Var2.H).a(re3Var.I, re3Var2.I).c(re3Var.r, re3Var2.r).c(re3Var.e, re3Var2.e).c(re3Var.h, re3Var2.h).b(Integer.valueOf(re3Var.x), Integer.valueOf(re3Var2.x), co7Var).c(re3Var.L, re3Var2.L).c(re3Var.N, re3Var2.N).e();
+    }
+
+    @Override // qe3
+    public final int a() {
+        return this.K;
+    }
+
+    @Override // qe3
+    public final boolean b(qe3 qe3Var) {
+        re3 re3Var = (re3) qe3Var;
+        if (!this.J && !Objects.equals(this.Q, re3Var.Q)) {
+            return false;
+        }
+        this.f.getClass();
+        return this.L == re3Var.L && this.N == re3Var.N;
     }
 }

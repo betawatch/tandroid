@@ -1,38 +1,144 @@
 // default package
 
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class ff3 {
-    public final String a;
-    public final String b;
-    public final String c;
+public final /* synthetic */ class ff3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hf3 b;
+    public final /* synthetic */ Runnable c;
+    public final /* synthetic */ m25 d;
 
-    public ff3(String str, String str2, String str3) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
+    public /* synthetic */ ff3(hf3 hf3Var, Runnable runnable, m25 m25Var, byte b) {
+        this.a = b;
+        this.b = hf3Var;
+        this.c = runnable;
+        this.d = m25Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        final m25 m25Var = this.d;
+        final Runnable runnable = this.c;
+        hf3 hf3Var = this.b;
+        switch (b) {
+            case 0:
+                final byte b2 = 0;
+                hf3Var.a.execute(new Runnable() { // from class: df3
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        m25 m25Var2 = m25Var;
+                        Runnable runnable2 = runnable;
+                        switch (b3) {
+                            case 0:
+                                try {
+                                    runnable2.run();
+                                    return;
+                                } catch (Exception e) {
+                                    ((jf3) m25Var2.a).l(e);
+                                    throw e;
+                                }
+                            case 1:
+                                try {
+                                    runnable2.run();
+                                    return;
+                                } catch (Exception e2) {
+                                    ((jf3) m25Var2.a).l(e2);
+                                    return;
+                                }
+                            default:
+                                jf3 jf3Var = (jf3) m25Var2.a;
+                                try {
+                                    runnable2.run();
+                                    jf3Var.k(null);
+                                    return;
+                                } catch (Exception e3) {
+                                    jf3Var.l(e3);
+                                    return;
+                                }
+                        }
+                    }
+                });
+                break;
+            case 1:
+                final byte b3 = 2;
+                hf3Var.a.execute(new Runnable() { // from class: df3
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        m25 m25Var2 = m25Var;
+                        Runnable runnable2 = runnable;
+                        switch (b32) {
+                            case 0:
+                                try {
+                                    runnable2.run();
+                                    return;
+                                } catch (Exception e) {
+                                    ((jf3) m25Var2.a).l(e);
+                                    throw e;
+                                }
+                            case 1:
+                                try {
+                                    runnable2.run();
+                                    return;
+                                } catch (Exception e2) {
+                                    ((jf3) m25Var2.a).l(e2);
+                                    return;
+                                }
+                            default:
+                                jf3 jf3Var = (jf3) m25Var2.a;
+                                try {
+                                    runnable2.run();
+                                    jf3Var.k(null);
+                                    return;
+                                } catch (Exception e3) {
+                                    jf3Var.l(e3);
+                                    return;
+                                }
+                        }
+                    }
+                });
+                break;
+            default:
+                final byte b4 = 1;
+                hf3Var.a.execute(new Runnable() { // from class: df3
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b4;
+                        m25 m25Var2 = m25Var;
+                        Runnable runnable2 = runnable;
+                        switch (b32) {
+                            case 0:
+                                try {
+                                    runnable2.run();
+                                    return;
+                                } catch (Exception e) {
+                                    ((jf3) m25Var2.a).l(e);
+                                    throw e;
+                                }
+                            case 1:
+                                try {
+                                    runnable2.run();
+                                    return;
+                                } catch (Exception e2) {
+                                    ((jf3) m25Var2.a).l(e2);
+                                    return;
+                                }
+                            default:
+                                jf3 jf3Var = (jf3) m25Var2.a;
+                                try {
+                                    runnable2.run();
+                                    jf3Var.k(null);
+                                    return;
+                                } catch (Exception e3) {
+                                    jf3Var.l(e3);
+                                    return;
+                                }
+                        }
+                    }
+                });
+                break;
         }
-        if (obj != null && ff3.class == obj.getClass()) {
-            ff3 ff3Var = (ff3) obj;
-            if (Objects.equals(this.a, ff3Var.a) && Objects.equals(this.b, ff3Var.b) && Objects.equals(this.c, ff3Var.c)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int hashCode = this.a.hashCode() * 31;
-        String str = this.b;
-        int hashCode2 = (hashCode + (str != null ? str.hashCode() : 0)) * 31;
-        String str2 = this.c;
-        return hashCode2 + (str2 != null ? str2.hashCode() : 0);
     }
 }

@@ -1,46 +1,25 @@
 // default package
 
 import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 /* loaded from: classes.dex */
-public final class cxd extends zvd {
-    public static final Class c = DesugarCollections.unmodifiableList(Collections.EMPTY_LIST).getClass();
+public abstract class cxd {
+    public static final fyd a = new fyd();
+    public static final gyd b = new gyd();
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // zvd
-    public final void b(bsd bsdVar, bsd bsdVar2, long j) {
-        ArrayList arrayList;
-        List list = (List) b9e.l(j, bsdVar2);
-        int size = list.size();
-        List list2 = (List) b9e.l(j, bsdVar);
-        if (list2.isEmpty()) {
-            list2 = list2 instanceof uvd ? new jvd(size) : new ArrayList(size);
-            b9e.d(j, bsdVar, list2);
+    public void a(long j, Object obj) {
+        Object unmodifiableList;
+        List list = (List) dae.l(j, obj);
+        if (list instanceof xwd) {
+            unmodifiableList = ((xwd) list).g();
+        } else if (fyd.c.isAssignableFrom(list.getClass())) {
+            return;
         } else {
-            if (c.isAssignableFrom(list2.getClass())) {
-                ArrayList arrayList2 = new ArrayList(list2.size() + size);
-                arrayList2.addAll(list2);
-                arrayList = arrayList2;
-            } else if (list2 instanceof l8e) {
-                l8e l8eVar = (l8e) list2;
-                jvd jvdVar = new jvd(l8eVar.a.size() + size);
-                jvdVar.addAll(l8eVar);
-                arrayList = jvdVar;
-            }
-            b9e.d(j, bsdVar, arrayList);
-            list2 = arrayList;
+            unmodifiableList = DesugarCollections.unmodifiableList(list);
         }
-        int size2 = list2.size();
-        int size3 = list.size();
-        if (size2 > 0 && size3 > 0) {
-            list2.addAll(list);
-        }
-        if (size2 > 0) {
-            list = list2;
-        }
-        b9e.d(j, bsdVar, list);
+        dae.d(j, obj, unmodifiableList);
     }
+
+    public abstract void b(ftd ftdVar, ftd ftdVar2, long j);
 }

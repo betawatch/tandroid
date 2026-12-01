@@ -1,48 +1,58 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class zh1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ii1 b;
+import android.app.Activity;
+import android.view.ViewGroup;
+import java.util.ArrayList;
 
-    public /* synthetic */ zh1(ii1 ii1Var, byte b) {
-        this.a = b;
-        this.b = ii1Var;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class zh1 extends sb9 {
+    public final /* synthetic */ Activity c;
+    public final /* synthetic */ ysb d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ bi1 f;
+
+    public zh1(bi1 bi1Var, Activity activity, ysb ysbVar, int i) {
+        this.f = bi1Var;
+        this.c = activity;
+        this.d = ysbVar;
+        this.e = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ii1 ii1Var = this.b;
-        switch (b) {
-            case 0:
-                ii1Var.l0(true);
-                break;
-            case 1:
-                ii1Var.l0 = true;
-                ii1Var.m0();
-                break;
-            case 2:
-                ii1Var.E = null;
-                ii1Var.F = null;
-                ii1Var.n0 = null;
-                ii1Var.o0 = null;
-                ii1Var.q0 = null;
-                ii1Var.p0 = null;
-                ii1Var.r0 = 0.0d;
-                ii1Var.i0(false, true);
-                ii1Var.f.n(null, null, ii1Var.w, null);
-                ii1Var.n.setAnimation(ii1Var.L);
-                ii1Var.L.H(0);
-                break;
-            default:
-                ii1Var.l0 = true;
-                if (ii1Var.y.length() > 0) {
-                    ii1Var.d0(ii1Var.y.getText().toString());
-                }
-                ii1Var.m0();
-                break;
+    @Override // sb9
+    public final boolean D(yc9 yc9Var) {
+        return true;
+    }
+
+    @Override // bc9
+    public final int b() {
+        wf7 wf7Var = fg7.s1(this.e).F3;
+        if (wf7Var == null) {
+            return 0;
         }
+        return wf7Var.c.size();
+    }
+
+    @Override // bc9
+    public final void t(yc9 yc9Var, int i) {
+        ai1 ai1Var = (ai1) yc9Var.a;
+        aub.h(ctb.d6, this.d, ai1Var);
+        boolean z = i == this.f.e;
+        ai1Var.s = z;
+        ai1Var.w.f(z, true);
+        ai1Var.invalidate();
+        wf7 wf7Var = fg7.s1(this.e).F3;
+        if (wf7Var != null) {
+            ArrayList arrayList = wf7Var.c;
+            if (i < 0 || i >= arrayList.size()) {
+                return;
+            }
+            ai1Var.a((vf7) arrayList.get(i));
+        }
+    }
+
+    @Override // bc9
+    public final yc9 x(ViewGroup viewGroup, int i) {
+        return new db9(new ai1(this.f, this.c));
     }
 }

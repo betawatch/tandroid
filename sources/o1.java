@@ -1,13 +1,11 @@
 // default package
 
 import android.content.DialogInterface;
-import android.graphics.drawable.Drawable;
 import java.util.ArrayList;
 import org.telegram.ui.Components.FragmentContextView;
 import org.telegram.ui.ExternalActionActivity;
-import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class o1 implements DialogInterface.OnDismissListener {
     public final /* synthetic */ byte a;
@@ -20,28 +18,27 @@ public final /* synthetic */ class o1 implements DialogInterface.OnDismissListen
 
     @Override // android.content.DialogInterface.OnDismissListener
     public final void onDismiss(DialogInterface dialogInterface) {
-        uu0 uu0Var;
+        gv0 gv0Var;
         byte b = this.a;
-        byte b2 = 2;
         Object obj = this.b;
         switch (b) {
             case 0:
                 ((t1) ((p1) obj).b).e();
                 break;
             case 1:
-                ((id) obj).L = null;
+                ((hd) obj).L = null;
                 break;
             case 2:
-                hl.u1((ni) obj);
+                gl.u1((mi) obj);
                 break;
             case 3:
-                ((jm1) obj).run();
+                ((vm1) obj).run();
                 break;
             case 4:
-                hl.u1((ij) obj);
+                gl.u1((hj) obj);
                 break;
             case 5:
-                ((io0) obj).a.x0(false);
+                ((to0) obj).a.x0(false);
                 break;
             case 6:
                 Runnable[] runnableArr = (Runnable[]) obj;
@@ -53,155 +50,163 @@ public final /* synthetic */ class o1 implements DialogInterface.OnDismissListen
                 }
                 break;
             case 7:
-                rv0 rv0Var = ((av0) obj).e.R;
-                if (rv0Var != null && (uu0Var = rv0Var.c) != null) {
-                    uu0Var.z();
+                cw0 cw0Var = ((mv0) obj).e.R;
+                if (cw0Var != null && (gv0Var = cw0Var.c) != null) {
+                    gv0Var.z();
                     break;
                 }
                 break;
             case 8:
-                uu0 uu0Var2 = ((jv0) obj).b.e.R.c;
-                if (uu0Var2 != null) {
-                    uu0Var2.z();
+                gv0 gv0Var2 = ((uv0) obj).b.e.R.c;
+                if (gv0Var2 != null) {
+                    gv0Var2.z();
                     break;
                 }
                 break;
             case 9:
-                hl.u1((l41) obj);
+                gl.u1((w41) obj);
                 break;
             case 10:
-                ((ja1) obj).l1.onFragmentDestroy();
+                ((va1) obj).h1.onFragmentDestroy();
                 break;
             case 11:
-                ii1 ii1Var = (ii1) obj;
-                boolean g = ii1Var.x.g();
-                p59 p59Var = ii1Var.L;
+                ui1 ui1Var = (ui1) obj;
+                boolean g = ui1Var.x.g();
+                r69 r69Var = ui1Var.L;
                 if (!g) {
-                    p59Var.K(86);
-                    ii1Var.n.d();
+                    r69Var.K(86);
+                    ui1Var.n.d();
                     break;
                 } else {
-                    p59Var.I(0, false, false);
+                    r69Var.I(0, false, false);
                     break;
                 }
             case 12:
-                fc2 fc2Var = (fc2) obj;
-                if (fc2Var != null) {
-                    fc2Var.i3(-1);
+                yc2 yc2Var = (yc2) obj;
+                if (yc2Var != null) {
+                    yc2Var.i3(-1);
                     break;
                 }
                 break;
             case 13:
-                w21 w21Var = ((w21[]) obj)[0];
-                if (w21Var != null) {
-                    w21Var.b();
+                h31 h31Var = ((h31[]) obj)[0];
+                if (h31Var != null) {
+                    h31Var.b();
                     break;
                 }
                 break;
             case 14:
-                ((s12) obj).z4 = false;
-                break;
-            case 15:
-                m42 m42Var = (m42) obj;
-                m42Var.U0 = null;
-                m42Var.T.post(new f42(m42Var, b2));
-                break;
-            case 16:
-                ((c82) obj).P = null;
-                break;
-            case 17:
-                n92 n92Var = (n92) obj;
-                boolean g2 = n92Var.s.g();
-                p59 p59Var2 = n92Var.S0;
-                if (!g2) {
-                    p59Var2.K(86);
-                    n92Var.c0.e.d();
-                    break;
-                } else {
-                    p59Var2.I(0, false, false);
+                j22 j22Var = (j22) obj;
+                j22Var.D4 = false;
+                if (j22Var.E4 == dialogInterface) {
+                    j22Var.E4 = null;
                     break;
                 }
-            case 18:
-                lu3 lu3Var = (lu3) obj;
-                lu3Var.c2 = null;
-                lu3Var.requestFocus();
                 break;
+            case 15:
+                c52 c52Var = (c52) obj;
+                c52Var.e1 = null;
+                c52Var.h0.post(new r42(c52Var, (byte) 3));
+                break;
+            case 16:
+                b82 b82Var = (b82) obj;
+                if (b82Var.x1 == dialogInterface) {
+                    b82Var.x1 = null;
+                    break;
+                }
+                break;
+            case 17:
+                ((w82) obj).l0 = null;
+                break;
+            case 18:
+                ha2 ha2Var = (ha2) obj;
+                boolean g2 = ha2Var.s.g();
+                r69 r69Var2 = ha2Var.S0;
+                if (!g2) {
+                    r69Var2.K(86);
+                    ha2Var.c0.e.d();
+                    break;
+                } else {
+                    r69Var2.I(0, false, false);
+                    break;
+                }
             case 19:
+                gv3 gv3Var = (gv3) obj;
+                gv3Var.c2 = null;
+                gv3Var.requestFocus();
+                break;
+            case 20:
                 ExternalActionActivity externalActionActivity = (ExternalActionActivity) obj;
                 ArrayList arrayList = ExternalActionActivity.y;
                 externalActionActivity.setResult(0);
                 externalActionActivity.finish();
                 break;
-            case 20:
-                hl.u1((x84) obj);
-                break;
             case 21:
+                gl.u1((t94) obj);
+                break;
+            case 22:
                 float[] fArr = FragmentContextView.W0;
                 ((FragmentContextView) obj).c(false);
                 break;
-            case 22:
-                n75 n75Var = (n75) obj;
-                if (!n75Var.e) {
-                    n75Var.e = true;
-                    tl3 tl3Var = n75Var.h;
-                    if (tl3Var != null) {
-                        tl3Var.run();
+            case 23:
+                l85 l85Var = (l85) obj;
+                if (!l85Var.e) {
+                    l85Var.e = true;
+                    lm3 lm3Var = l85Var.h;
+                    if (lm3Var != null) {
+                        lm3Var.run();
                     }
-                    if (!n75Var.f) {
-                        n75Var.f = true;
-                        n75Var.b.c();
+                    if (!l85Var.f) {
+                        l85Var.f = true;
+                        l85Var.b.c();
                         break;
                     }
                 }
                 break;
-            case 23:
-                ze5 ze5Var = (ze5) obj;
-                boolean g3 = ze5Var.O.g();
-                p59 p59Var3 = ze5Var.S;
-                if (!g3) {
-                    p59Var3.K(86);
-                    ze5Var.f.d();
-                    break;
-                } else {
-                    p59Var3.I(0, false, false);
-                    break;
-                }
             case 24:
-                s66 s66Var = (s66) obj;
-                s66Var.a2 = false;
-                s66Var.s2.e0 = true;
-                s66Var.z2.invalidate();
-                s66Var.s2.invalidate();
-                break;
-            case 25:
-                mi6 mi6Var = (mi6) obj;
-                p59 p59Var4 = mi6Var.K;
-                boolean g4 = mi6Var.N.g();
-                fi1 fi1Var = mi6Var.n;
-                if (!g4) {
-                    fi1Var.setAnimation(p59Var4);
-                    p59Var4.K(86);
-                    fi1Var.setOnAnimationEndListener(new bh6(mi6Var, b2));
-                    fi1Var.d();
+                yf5 yf5Var = (yf5) obj;
+                boolean g3 = yf5Var.O.g();
+                r69 r69Var3 = yf5Var.S;
+                if (!g3) {
+                    r69Var3.K(86);
+                    yf5Var.f.d();
                     break;
                 } else {
-                    fi1Var.setAnimation(p59Var4);
-                    p59Var4.I(0, false, false);
-                    mi6Var.M = true;
+                    r69Var3.I(0, false, false);
                     break;
                 }
-            case 26:
-                ((k37) obj).s = null;
+            case 25:
+                p76 p76Var = (p76) obj;
+                p76Var.W1 = false;
+                p76Var.o2.e0 = true;
+                p76Var.v2.invalidate();
+                p76Var.o2.invalidate();
                 break;
+            case 26:
+                kj6 kj6Var = (kj6) obj;
+                r69 r69Var4 = kj6Var.K;
+                boolean g4 = kj6Var.N.g();
+                ri1 ri1Var = kj6Var.n;
+                if (!g4) {
+                    ri1Var.setAnimation(r69Var4);
+                    r69Var4.K(86);
+                    ri1Var.setOnAnimationEndListener(new zh6(kj6Var, (byte) 2));
+                    ri1Var.d();
+                    break;
+                } else {
+                    ri1Var.setAnimation(r69Var4);
+                    r69Var4.I(0, false, false);
+                    kj6Var.M = true;
+                    break;
+                }
             case 27:
-                ((nx0) obj).dismiss();
+                ((j47) obj).s = null;
                 break;
             case 28:
-                ((lqa) obj).run();
+                ((yx0) obj).dismiss();
                 break;
             default:
-                Drawable[] drawableArr = PhotoViewer.e9;
-                ((PhotoViewer) obj).Q1 = null;
+                ((ubb) obj).run();
                 break;
         }
     }

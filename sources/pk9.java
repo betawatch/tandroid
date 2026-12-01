@@ -1,31 +1,82 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes3.dex */
-public final class pk9 {
-    public final long a;
-    public final byte[] b;
-    public final int c;
-    public final int d;
-    public final boolean e;
-    public final boolean f;
-    public final boolean g;
-    public final v27 h;
-    public final ArrayList i;
-    public final ArrayList j;
+public final class pk9 extends edc {
+    public static final /* synthetic */ int b = 0;
 
-    public pk9(long j, byte[] bArr, int i, int i2, boolean z, boolean z2, boolean z3, v27 v27Var, ArrayList arrayList, ArrayList arrayList2) {
-        this.a = j;
-        this.b = bArr;
-        this.c = i;
-        this.d = i2;
-        this.e = z;
-        this.f = z2;
-        this.g = z3;
-        this.h = v27Var;
-        this.i = arrayList;
-        this.j = arrayList2;
+    static {
+        edc.h(new pk9());
+    }
+
+    @Override // edc
+    public final void b(View view, fdc fdcVar, boolean z, oec oecVar, tec tecVar) {
+        a87 a87Var;
+        u37 u37Var;
+        qk9 qk9Var = (qk9) view;
+        xk0 xk0Var = (xk0) fdcVar.H;
+        cn9 cn9Var = (cn9) fdcVar.I;
+        qk9Var.a = xk0Var;
+        qk9Var.T = cn9Var;
+        qk9Var.N = ve6.a0;
+        qk9Var.c(xk0Var);
+        qk9Var.G.b();
+        TLRPC.Document i = qk9Var.i();
+        if (qk9Var.V != i) {
+            qk9Var.V = i;
+            if (i == null) {
+                a87Var = null;
+            } else {
+                TLRPC.TL_message tL_message = new TLRPC.TL_message();
+                tL_message.out = true;
+                tL_message.id = -Long.valueOf(i.id).hashCode();
+                tL_message.peer_id = new TLRPC.TL_peerUser();
+                TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
+                tL_message.from_id = tL_peerUser;
+                TLRPC.Peer peer = tL_message.peer_id;
+                int i2 = qk9Var.n;
+                long e = bgc.h(i2).e();
+                peer.user_id = e;
+                tL_peerUser.user_id = e;
+                tL_message.date = (int) (System.currentTimeMillis() / 1000);
+                tL_message.message = "";
+                TLRPC.TL_messageMediaDocument tL_messageMediaDocument = new TLRPC.TL_messageMediaDocument();
+                tL_message.media = tL_messageMediaDocument;
+                tL_messageMediaDocument.flags |= 3;
+                tL_messageMediaDocument.document = i;
+                tL_message.flags |= 768;
+                xk0 xk0Var2 = qk9Var.a;
+                if (xk0Var2 != null && (u37Var = xk0Var2.g) != null && !TextUtils.isEmpty(u37Var.e)) {
+                    tL_message.attachPath = qk9Var.a.g.e;
+                }
+                a87Var = new a87(i2, tL_message, false, true);
+            }
+            qk9Var.U = a87Var;
+        }
+        qk9Var.g(i);
+        qk9Var.m();
+        if (qk9Var.O) {
+            qk9Var.n(false);
+        }
+        qk9Var.requestLayout();
+        qk9Var.invalidate();
+    }
+
+    @Override // edc
+    public final View d(Context context, tb9 tb9Var, int i, ysb ysbVar) {
+        qk9 qk9Var = new qk9(i, ysbVar, context);
+        qk9Var.setBackground(new nl9(ctb.v0(ctb.d6, ysbVar)));
+        qk9Var.a0 = true;
+        return qk9Var;
+    }
+
+    @Override // edc
+    public final boolean f() {
+        return false;
     }
 }

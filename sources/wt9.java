@@ -1,65 +1,30 @@
 // default package
 
-import j$.util.Objects;
-import org.telegram.messenger.a;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class wt9 {
+    public static final wt9 a;
+    public static final wt9 b;
+    public static final wt9 c;
+    public static final /* synthetic */ wt9[] d;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class wt9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bu9 b;
-
-    public /* synthetic */ wt9(bu9 bu9Var, byte b) {
-        this.a = b;
-        this.b = bu9Var;
+    static {
+        wt9 wt9Var = new wt9("HIGH", 0);
+        a = wt9Var;
+        wt9 wt9Var2 = new wt9("MEDIUM", 1);
+        b = wt9Var2;
+        wt9 wt9Var3 = new wt9("LOW", 2);
+        c = wt9Var3;
+        d = new wt9[]{wt9Var, wt9Var2, wt9Var3};
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        bu9 bu9Var = this.b;
-        switch (b) {
-            case 0:
-                bu9Var.Q = null;
-                bu9Var.J();
-                break;
-            default:
-                boolean z = bu9Var.w;
-                if (!z) {
-                    jv9 jv9Var = bu9Var.O;
-                    if (jv9Var == null) {
-                        bu9Var.P = false;
-                        if (!z && jv9Var == null) {
-                            byte b2 = 3;
-                            if (!bu9Var.G) {
-                                bu9Var.G = true;
-                                hl.d3(new dc6(bu9Var, b2));
-                            }
-                            jv9 jv9Var2 = new jv9(bu9Var.e, bu9Var.f, bu9Var.k(), new zt9(bu9Var));
-                            bu9Var.O = jv9Var2;
-                            iv9 iv9Var = bu9Var.U;
-                            au9 au9Var = iv9Var != null ? new au9(bu9Var, iv9Var) : null;
-                            bu9Var.V = au9Var;
-                            jv9Var2.l(au9Var, null);
-                            jv9 jv9Var3 = bu9Var.O;
-                            float f = bu9Var.H;
-                            jv9Var3.getClass();
-                            jv9Var3.b.post(new ht(jv9Var3, f, (byte) 5));
-                            bu9Var.O.k(a.o());
-                            jv9 jv9Var4 = bu9Var.O;
-                            jv9Var4.getClass();
-                            jv9Var4.b.post(new yt9(jv9Var4, b2));
-                            break;
-                        }
-                    } else if (bu9Var.P) {
-                        bu9Var.P = false;
-                        yz0 yz0Var = jv9Var.e;
-                        Objects.requireNonNull(yz0Var);
-                        jv9Var.b.post(new hz0(yz0Var, (byte) 7));
-                        break;
-                    }
-                }
-                break;
-        }
+    public static wt9 valueOf(String str) {
+        return (wt9) Enum.valueOf(wt9.class, str);
+    }
+
+    public static wt9[] values() {
+        return (wt9[]) d.clone();
     }
 }

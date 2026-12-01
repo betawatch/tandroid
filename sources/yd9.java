@@ -1,38 +1,207 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class yd9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ee9 b;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.ServiceConnection;
+import android.os.Build;
+import android.os.IBinder;
+import android.os.Messenger;
+import android.os.RemoteException;
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.List;
 
-    public /* synthetic */ yd9(ee9 ee9Var, byte b) {
-        this.a = b;
-        this.b = ee9Var;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class yd9 extends fz6 implements ServiceConnection {
+    public static final /* synthetic */ int H = 0;
+    public sd9 E;
+    public boolean F;
+    public d38 G;
+    public final ComponentName r;
+    public final ud9 s;
+    public final ArrayList w;
+    public boolean x;
+    public boolean y;
+
+    static {
+        Log.isLoggable("MediaRouteProviderProxy", 3);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ee9 ee9Var = this.b;
-        switch (b) {
-            case 0:
-                de9 de9Var = ee9Var.a;
-                if (de9Var != null) {
-                    de9Var.r();
-                    break;
-                }
-                break;
-            case 1:
-                ee9Var.c.a(ee9Var.r);
-                ce9 ce9Var = ee9Var.d;
-                ce9Var.getClass();
-                ce9Var.postRunnable(new be9(ce9Var, (byte) 1));
-                ee9Var.d = null;
-                break;
-            default:
-                ee9Var.c.q(ee9Var.y);
-                break;
+    public yd9(Context context, ComponentName componentName) {
+        super(context, new mi4((Object) componentName, (byte) 17));
+        this.w = new ArrayList();
+        this.r = componentName;
+        this.s = new ud9();
+    }
+
+    @Override // fz6
+    public final dz6 c(String str) {
+        if (str == null) {
+            ue6.j("initialMemberRouteId cannot be null.");
+            return null;
         }
+        fq4 fq4Var = (fq4) this.n;
+        if (fq4Var != null) {
+            List list = fq4Var.b;
+            int size = list.size();
+            for (int i = 0; i < size; i++) {
+                if (((iy6) list.get(i)).d().equals(str)) {
+                    wd9 wd9Var = new wd9(this, str);
+                    this.w.add(wd9Var);
+                    if (this.F) {
+                        wd9Var.b(this.E);
+                    }
+                    r();
+                    return wd9Var;
+                }
+            }
+        }
+        return null;
+    }
+
+    @Override // fz6
+    public final ez6 d(String str) {
+        if (str != null) {
+            return o(str, null);
+        }
+        ue6.j("routeId cannot be null");
+        return null;
+    }
+
+    @Override // fz6
+    public final ez6 e(String str, String str2) {
+        if (str == null) {
+            ue6.j("routeId cannot be null");
+            return null;
+        }
+        if (str2 != null) {
+            return o(str, str2);
+        }
+        ue6.j("routeGroupId cannot be null");
+        return null;
+    }
+
+    @Override // fz6
+    public final void f(ky6 ky6Var) {
+        if (this.F) {
+            sd9 sd9Var = this.E;
+            int i = sd9Var.d;
+            sd9Var.d = i + 1;
+            sd9Var.b(10, i, 0, ky6Var != null ? ky6Var.a : null, null);
+        }
+        r();
+    }
+
+    public final void n() {
+        if (this.y) {
+            return;
+        }
+        Intent intent = new Intent("android.media.MediaRouteProviderService");
+        intent.setComponent(this.r);
+        try {
+            this.y = this.a.bindService(intent, this, Build.VERSION.SDK_INT >= 29 ? 4097 : 1);
+        } catch (SecurityException unused) {
+        }
+    }
+
+    public final xd9 o(String str, String str2) {
+        fq4 fq4Var = (fq4) this.n;
+        if (fq4Var == null) {
+            return null;
+        }
+        List list = fq4Var.b;
+        int size = list.size();
+        for (int i = 0; i < size; i++) {
+            if (((iy6) list.get(i)).d().equals(str)) {
+                xd9 xd9Var = new xd9(this, str, str2);
+                this.w.add(xd9Var);
+                if (this.F) {
+                    xd9Var.b(this.E);
+                }
+                r();
+                return xd9Var;
+            }
+        }
+        return null;
+    }
+
+    @Override // android.content.ServiceConnection
+    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+        if (this.y) {
+            p();
+            Messenger messenger = iBinder != null ? new Messenger(iBinder) : null;
+            if (messenger != null) {
+                try {
+                    if (messenger.getBinder() != null) {
+                        sd9 sd9Var = new sd9(this, messenger);
+                        int i = sd9Var.d;
+                        sd9Var.d = i + 1;
+                        sd9Var.h = i;
+                        if (sd9Var.b(1, i, 4, null, null)) {
+                            try {
+                                sd9Var.a.getBinder().linkToDeath(sd9Var, 0);
+                                this.E = sd9Var;
+                                return;
+                            } catch (RemoteException unused) {
+                                sd9Var.binderDied();
+                                return;
+                            }
+                        }
+                        return;
+                    }
+                } catch (NullPointerException unused2) {
+                }
+            }
+            Log.e("MediaRouteProviderProxy", this + ": Service returned invalid messenger binder");
+        }
+    }
+
+    @Override // android.content.ServiceConnection
+    public final void onServiceDisconnected(ComponentName componentName) {
+        p();
+    }
+
+    public final void p() {
+        if (this.E != null) {
+            g(null);
+            this.F = false;
+            ArrayList arrayList = this.w;
+            int size = arrayList.size();
+            for (int i = 0; i < size; i++) {
+                ((td9) arrayList.get(i)).c();
+            }
+            sd9 sd9Var = this.E;
+            sd9Var.b(2, 0, 0, null, null);
+            sd9Var.b.b.clear();
+            sd9Var.a.getBinder().unlinkToDeath(sd9Var, 0);
+            sd9Var.r.s.post(new rd9(sd9Var, (byte) 0));
+            this.E = null;
+        }
+    }
+
+    public final void q() {
+        if (this.y) {
+            this.y = false;
+            p();
+            try {
+                this.a.unbindService(this);
+            } catch (IllegalArgumentException e) {
+                Log.e("MediaRouteProviderProxy", this + ": unbindService failed", e);
+            }
+        }
+    }
+
+    public final void r() {
+        if (!this.x || (((ky6) this.h) == null && this.w.isEmpty())) {
+            q();
+        } else {
+            n();
+        }
+    }
+
+    public final String toString() {
+        return "Service connection " + this.r.flattenToShortString();
     }
 }

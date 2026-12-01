@@ -1,19 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class l1e implements cu7 {
-    public static final l1e a = new l1e();
-
-    static {
-        irb.z(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, new jgd(1)), 2)), 3)), 4)));
-    }
-
-    @Override // x34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class l1e {
+    public static final Object a(qy2 qy2Var, Object obj, Object obj2, hu4 hu4Var, dy2 dy2Var) {
+        Object c = wnd.c(qy2Var, obj2);
+        try {
+            fva fvaVar = new fva(dy2Var, qy2Var);
+            ucc.a(2, hu4Var);
+            Object invoke = hu4Var.invoke(obj, fvaVar);
+            wnd.a(qy2Var, c);
+            if (invoke == zy2.a) {
+                dy2Var.getClass();
+            }
+            return invoke;
+        } catch (Throwable th) {
+            wnd.a(qy2Var, c);
+            throw th;
         }
-        throw null;
     }
 }

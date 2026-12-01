@@ -1,24 +1,20 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class q59 extends ImageReceiver {
-    public final /* synthetic */ s59 K1;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class q59 {
+    public int a;
+    public String b;
+    public int c;
+    public int d;
+    public a87 e;
+    public int f;
+    public boolean g;
+    public final HashSet h = new HashSet();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public q59(s59 s59Var) {
-        super(null);
-        this.K1 = s59Var;
-    }
-
-    @Override // org.telegram.messenger.ImageReceiver
-    public final boolean h0(Drawable drawable, String str, int i, boolean z, int i2) {
-        if (drawable != null) {
-            this.K1.c();
-        }
-        return super.h0(drawable, str, i, z, i2);
+    public final int a() {
+        return this.g ? this.h.size() : this.f;
     }
 }

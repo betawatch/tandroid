@@ -1,44 +1,38 @@
 // default package
 
-import android.view.DisplayCutout;
-import android.view.WindowInsets;
-import j$.util.Objects;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final class t6d {
+    public final v5d a;
+    public final u6d[] b;
+    public final double c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final a7d g;
+    public final boolean h;
+    public final boolean i;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public class t6d extends s6d {
-    public t6d(a7d a7dVar, WindowInsets windowInsets) {
-        super(a7dVar, windowInsets);
+    public t6d(v5d v5dVar, u6d[] u6dVarArr, double d, int i, int i2, float f, float f2, int i3, int i4, int i5, a7d a7dVar, boolean z, boolean z2) {
+        this.g = a7dVar;
+        this.h = z;
+        this.i = z2;
+        this.a = v5dVar;
+        this.b = u6dVarArr;
+        this.c = d;
+        this.d = i;
+        this.e = i2;
+        this.f = i5;
     }
 
-    @Override // x6d
-    public a7d a() {
-        return a7d.h(null, this.c.consumeDisplayCutout());
-    }
-
-    @Override // x6d
-    public pp3 e() {
-        DisplayCutout displayCutout = this.c.getDisplayCutout();
-        if (displayCutout == null) {
-            return null;
-        }
-        return new pp3(displayCutout);
-    }
-
-    @Override // r6d, x6d
-    public boolean equals(Object obj) {
-        if (this == obj) {
+    public final boolean a() {
+        if (this.a.e()) {
+            for (u6d u6dVar : this.b) {
+                if (u6dVar.a.e()) {
+                }
+            }
             return true;
         }
-        if (!(obj instanceof t6d)) {
-            return false;
-        }
-        t6d t6dVar = (t6d) obj;
-        return Objects.equals(this.c, t6dVar.c) && Objects.equals(this.g, t6dVar.g) && r6d.B(this.h, t6dVar.h);
-    }
-
-    @Override // x6d
-    public int hashCode() {
-        return this.c.hashCode();
+        return false;
     }
 }

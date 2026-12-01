@@ -1,43 +1,87 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.view.View;
-import android.widget.ImageView;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class q2b extends zbc {
-    public static final /* synthetic */ int b = 0;
+public final /* synthetic */ class q2b implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yx0[] b;
+    public final /* synthetic */ long c;
 
-    static {
-        zbc.h(new q2b());
+    public /* synthetic */ q2b(yx0[] yx0VarArr, long j, byte b) {
+        this.a = b;
+        this.b = yx0VarArr;
+        this.c = j;
     }
 
-    @Override // zbc
-    public final void b(View view, acc accVar, boolean z, jdc jdcVar, odc odcVar) {
-        r2b r2bVar = (r2b) view;
-        ImageView imageView = r2bVar.b;
-        in inVar = r2bVar.a;
-        int i = r2bVar.c;
-        int i2 = accVar.d;
-        boolean z2 = i == i2;
-        r2bVar.c = i2;
-        inVar.c(accVar.m, z2, true);
-        xrb.u0(accVar.r ? xrb.o6 : xrb.G6);
-        vsb.U(inVar, accVar.r ? xrb.o6 : xrb.G6, null);
-        vsb.s(imageView, accVar.r ? xrb.o6 : xrb.G6, null, PorterDuff.Mode.SRC_IN);
-        if (z2) {
-            imageView.animate().rotation(accVar.f ? 0.0f : 180.0f).setDuration(340L).setInterpolator(v43.h);
-        } else {
-            imageView.setRotation(accVar.f ? 0.0f : 180.0f);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        long j = this.c;
+        yx0[] yx0VarArr = this.b;
+        switch (b) {
+            case 0:
+                yx0VarArr[0].dismiss();
+                e S = LaunchActivity.S();
+                if (S != null) {
+                    S.presentFragment(ov1.fa(j));
+                    break;
+                }
+                break;
+            case 1:
+                yx0VarArr[0].dismiss();
+                e S2 = LaunchActivity.S();
+                if (S2 != null) {
+                    S2.presentFragment(new bc(j));
+                    break;
+                }
+                break;
+            case 2:
+                yx0VarArr[0].dismiss();
+                e S3 = LaunchActivity.S();
+                if (S3 != null) {
+                    S3.presentFragment(ProfileActivity.P2(j));
+                    break;
+                }
+                break;
+            case 3:
+                yx0VarArr[0].dismiss();
+                e S4 = LaunchActivity.S();
+                if (S4 != null) {
+                    S4.presentFragment(ProfileActivity.P2(j));
+                    break;
+                }
+                break;
+            case 4:
+                yx0VarArr[0].dismiss();
+                e S5 = LaunchActivity.S();
+                if (S5 != null) {
+                    S5.presentFragment(ProfileActivity.P2(j));
+                    break;
+                }
+                break;
+            case 5:
+                yx0VarArr[0].dismiss();
+                e S6 = LaunchActivity.S();
+                if (S6 != null) {
+                    S6.presentFragment(ov1.fa(j));
+                    break;
+                }
+                break;
+            default:
+                yx0 yx0Var = yx0VarArr[0];
+                if (yx0Var != null) {
+                    yx0Var.dismiss();
+                }
+                e S7 = LaunchActivity.S();
+                if (S7 != null) {
+                    S7.presentFragment(ov1.fa(j));
+                    break;
+                }
+                break;
         }
-        r2bVar.d = z;
-        r2bVar.setWillNotDraw(!z);
-    }
-
-    @Override // zbc
-    public final View d(Context context, ra9 ra9Var, int i, trb trbVar) {
-        return new r2b(context);
     }
 }

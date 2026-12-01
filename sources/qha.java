@@ -1,51 +1,47 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class qha extends Drawable {
-    public final Paint a = new Paint(1);
-    private final Path b = new Path();
-    public final /* synthetic */ dia c;
+public final class qha {
+    public final g11 a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public float h;
+    public float i;
+    public float j;
+    public float k;
+    public boolean l;
 
-    public qha(dia diaVar) {
-        this.c = diaVar;
+    public qha(g11 g11Var) {
+        this.a = g11Var;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        float M = hl.M(25.0f);
-        float f = bounds.top;
-        dia diaVar = this.c;
-        float min = Math.min(f, diaVar.r1 - diaVar.l1.getY());
-        int v0 = xrb.v0(xrb.h5, diaVar.J0);
-        Paint paint = this.a;
-        paint.setColor(v0);
-        this.b.rewind();
-        this.b.addRoundRect(bounds.left, min, bounds.right, bounds.bottom + M, M, M, Path.Direction.CW);
-        canvas.save();
-        canvas.clipRect(bounds);
-        canvas.drawPath(this.b, paint);
-        canvas.restore();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void a(RectF rectF) {
+        g11 g11Var = this.a;
+        if (g11Var.n() == 4) {
+            float f = this.b;
+            float f2 = this.k;
+            float f3 = this.c;
+            rectF.set(f - f2, f3 - f2, f + f2, f3 + f2);
+            rectF.union(this.d, this.e);
+            rectF.union(this.i, this.j);
+        } else {
+            float max = Math.max(Math.abs(this.d), Math.abs(this.e));
+            float f4 = this.b;
+            float f5 = max * 1.42f;
+            float f6 = this.c;
+            rectF.set(f4 - f5, f6 - f5, f4 + f5, f6 + f5);
+            if (g11Var.n() == 3) {
+                rectF.union(this.i, this.j);
+            }
+        }
+        float f7 = (-this.f) - 3.0f;
+        rectF.inset(f7, f7);
     }
 }

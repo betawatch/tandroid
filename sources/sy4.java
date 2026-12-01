@@ -1,35 +1,29 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import android.app.Activity;
+import android.view.Menu;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class sy4 extends zbc {
-    public static final /* synthetic */ int b = 0;
+public final class sy4 extends ChatActivityEnterView {
+    public final /* synthetic */ wy4 Y7;
 
-    static {
-        zbc.h(new sy4());
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sy4(wy4 wy4Var, Activity activity, ry4 ry4Var) {
+        super(activity, ry4Var, null, false, null);
+        this.Y7 = wy4Var;
     }
 
-    @Override // zbc
-    public final void b(View view, acc accVar, boolean z, jdc jdcVar, odc odcVar) {
-        w6a w6aVar = (w6a) view;
-        w6aVar.setUser((TLRPC.User) accVar.H);
-        CharSequence charSequence = accVar.n;
-        if (charSequence != null) {
-            w6aVar.setSubtitle(charSequence);
-            w6aVar.setSubtitleColorKey(xrb.r5);
-        }
-        w6aVar.setOptions(accVar.E);
-        w6aVar.setDivider(z);
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final void F0(Menu menu) {
+        ov1.D6(menu, null, false, false, false, false);
     }
 
-    @Override // zbc
-    public final View d(Context context, ra9 ra9Var, int i, trb trbVar) {
-        w6a w6aVar = new w6a(context, false, false, trbVar, false);
-        w6aVar.setCellBackgroundVisible(false);
-        return w6aVar;
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final void f1(float f) {
+        wy4 wy4Var = this.Y7;
+        wy4Var.l1.setInputBubbleHeight(f);
+        wy4Var.y0();
     }
 }

@@ -1,60 +1,80 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.graphics.Typeface;
+import android.text.TextPaint;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class urb extends Drawable {
-    public final float[] b;
-    private Path a = new Path();
-    public boolean c = true;
+public final class urb {
+    public int a;
+    public int b;
+    public int c;
+    public TLRPC.MessageEntity d;
+    public boolean e;
 
-    public urb(float f, float f2, float f3, float f4) {
-        this.b = new float[]{r2, r2, r2, r2, r2, r2, r2, r2};
-        float M = hl.M(f);
-        float M2 = hl.M(f2);
-        float M3 = hl.M(f3);
-        float M4 = hl.M(f4);
+    public urb(urb urbVar) {
+        this.a = urbVar.a;
+        this.b = urbVar.b;
+        this.c = urbVar.c;
+        this.d = urbVar.d;
+        this.e = urbVar.e;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        if (this.c) {
-            this.c = false;
-            this.a.reset();
-            RectF rectF = hl.P;
-            rectF.set(getBounds());
-            this.a.addRoundRect(rectF, this.b, Path.Direction.CW);
+    public final void a(TextPaint textPaint) {
+        Typeface b = b();
+        if (b != null) {
+            textPaint.setTypeface(b);
         }
-        canvas.drawPath(this.a, xrb.z);
+        if ((this.a & 16) != 0) {
+            textPaint.setFlags(textPaint.getFlags() | 8);
+        } else {
+            textPaint.setFlags(textPaint.getFlags() & (-9));
+        }
+        int i = this.a;
+        if ((i & 8) == 0 && (i & TLObject.FLAG_13) == 0) {
+            textPaint.setFlags(textPaint.getFlags() & (-17));
+        } else {
+            textPaint.setFlags(textPaint.getFlags() | 16);
+        }
+        if ((this.a & 512) != 0) {
+            textPaint.bgColor = ctb.w0(null, ctb.R9, false);
+        }
+        int i2 = this.a;
+        if ((i2 & TLObject.FLAG_13) != 0) {
+            textPaint.setColor(ctb.w0(null, ctb.q7, false));
+        } else if ((i2 & TLObject.FLAG_12) != 0) {
+            textPaint.setColor(ctb.w0(null, ctb.Fi, false));
+        }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return 0;
+    public final Typeface b() {
+        boolean z = this.e;
+        int i = this.a;
+        if (z) {
+            return (i & 2) != 0 ? gl.o1("fonts/mw_bolditalic.ttf") : gl.o1("fonts/mw_bold.ttf");
+        }
+        if ((i & 4) != 0 || (i & 2048) != 0) {
+            return Typeface.MONOSPACE;
+        }
+        int i2 = i & 1;
+        int i3 = i & 2;
+        if (i2 != 0) {
+            return i3 != 0 ? gl.o1("fonts/rmediumitalic.ttf") : gl.o();
+        }
+        if (i3 != 0) {
+            return gl.o1("fonts/ritalic.ttf");
+        }
+        return null;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void onBoundsChange(Rect rect) {
-        this.c = true;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-    }
-
-    public urb(float f, float f2) {
-        this.b = new float[]{r2, r2, r2, r2, r2, r2, r2, r2};
-        float M = hl.M(f);
-        float M2 = hl.M(f2);
+    public final void c(urb urbVar) {
+        TLRPC.MessageEntity messageEntity;
+        this.a |= urbVar.a;
+        if (this.d != null || (messageEntity = urbVar.d) == null) {
+            return;
+        }
+        this.d = messageEntity;
     }
 }

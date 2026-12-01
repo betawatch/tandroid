@@ -1,149 +1,222 @@
 // default package
 
+import java.io.Serializable;
+import java.lang.reflect.Array;
+import java.util.AbstractCollection;
+import java.util.Arrays;
 import java.util.Collection;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class ijd extends fid implements List, RandomAccess {
-    public static final sid f = new sid(and.r, 0);
+public abstract class ijd extends AbstractCollection implements Serializable {
+    public static final Object[] b = new Object[0];
+    public static final Object[] c = new Object[0];
+    public static final Object[] d = new Object[0];
+    public static final Object[] e = new Object[0];
+    public final /* synthetic */ byte a;
 
-    public static and m(int i, Object[] objArr) {
-        return i == 0 ? and.r : new and(i, objArr);
-    }
-
-    @Override // java.util.List
-    public final void add(int i, Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.List
-    public final boolean addAll(int i, Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean contains(Object obj) {
-        return indexOf(obj) >= 0;
-    }
-
-    @Override // java.util.Collection, java.util.List
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public final boolean add(Object obj) {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
+            case 1:
+                throw new UnsupportedOperationException();
+            case 2:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
         }
-        if (obj instanceof List) {
-            List list = (List) obj;
-            int size = size();
-            if (size == list.size()) {
-                if (list instanceof RandomAccess) {
-                    for (int i = 0; i < size; i++) {
-                        if (vaf.a(get(i), list.get(i))) {
-                        }
-                    }
-                    return true;
-                }
-                sid listIterator = listIterator(0);
-                Iterator it = list.iterator();
-                while (true) {
-                    if (listIterator.hasNext()) {
-                        if (!it.hasNext() || !vaf.a(listIterator.next(), it.next())) {
-                            break;
-                        }
-                    } else if (!it.hasNext()) {
-                        return true;
-                    }
-                }
-            }
-        }
-        return false;
     }
 
-    @Override // fid
-    public int h(Object[] objArr) {
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            objArr[i] = get(i);
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public final boolean addAll(Collection collection) {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
+            case 1:
+                throw new UnsupportedOperationException();
+            case 2:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
         }
-        return size;
     }
 
-    @Override // java.util.Collection, java.util.List
-    public final int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public final void clear() {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
+            case 1:
+                throw new UnsupportedOperationException();
+            case 2:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
         }
-        return i;
     }
 
-    @Override // java.util.List
-    public final int indexOf(Object obj) {
-        if (obj == null) {
-            return -1;
+    public abstract int h(Object[] objArr);
+
+    public int i() {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
+            case 1:
+                throw new UnsupportedOperationException();
+            case 2:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
         }
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            if (obj.equals(get(i))) {
-                return i;
-            }
-        }
-        return -1;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
-    public final /* synthetic */ Iterator iterator() {
-        return listIterator(0);
-    }
-
-    @Override // java.util.List
-    /* renamed from: l, reason: merged with bridge method [inline-methods] */
-    public ijd subList(int i, int i2) {
-        vbf.b(i, i2, size());
-        int i3 = i2 - i;
-        return i3 == size() ? this : i3 == 0 ? and.r : new gjd(this, i, i3);
-    }
-
-    @Override // java.util.List
-    public final int lastIndexOf(Object obj) {
-        if (obj == null) {
-            return -1;
+    public int j() {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
+            case 1:
+                throw new UnsupportedOperationException();
+            case 2:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
         }
-        for (int size = size() - 1; size >= 0; size--) {
-            if (obj.equals(get(size))) {
-                return size;
-            }
-        }
-        return -1;
     }
 
-    @Override // java.util.List
-    public final /* synthetic */ ListIterator listIterator() {
-        return listIterator(0);
-    }
-
-    @Override // java.util.List
-    /* renamed from: n, reason: merged with bridge method [inline-methods] */
-    public final sid listIterator(int i) {
-        int size = size();
-        if (i >= 0 && i <= size) {
-            return isEmpty() ? f : new sid(this, i);
-        }
-        js3.g(vbf.c(i, size, "index"));
+    public Object[] k() {
+        byte b2 = this.a;
         return null;
     }
 
-    @Override // java.util.List
-    public final Object remove(int i) {
-        throw new UnsupportedOperationException();
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public final boolean remove(Object obj) {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
+            case 1:
+                throw new UnsupportedOperationException();
+            case 2:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
+        }
     }
 
-    @Override // java.util.List
-    public final Object set(int i, Object obj) {
-        throw new UnsupportedOperationException();
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public final boolean removeAll(Collection collection) {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
+            case 1:
+                throw new UnsupportedOperationException();
+            case 2:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
+        }
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public final boolean retainAll(Collection collection) {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
+            case 1:
+                throw new UnsupportedOperationException();
+            case 2:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
+        }
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public final Object[] toArray(Object[] objArr) {
+        switch (this.a) {
+            case 0:
+                objArr.getClass();
+                int size = size();
+                int length = objArr.length;
+                if (length < size) {
+                    Object[] k = k();
+                    if (k != null) {
+                        break;
+                    } else {
+                        if (length != 0) {
+                            objArr = Arrays.copyOf(objArr, 0);
+                        }
+                        objArr = Arrays.copyOf(objArr, size);
+                    }
+                } else if (length > size) {
+                    objArr[size] = null;
+                }
+                h(objArr);
+                break;
+            case 1:
+                objArr.getClass();
+                int size2 = size();
+                int length2 = objArr.length;
+                if (length2 < size2) {
+                    Object[] k2 = k();
+                    if (k2 != null) {
+                        break;
+                    } else {
+                        objArr = (Object[]) Array.newInstance(objArr.getClass().getComponentType(), size2);
+                    }
+                } else if (length2 > size2) {
+                    objArr[size2] = null;
+                }
+                h(objArr);
+                break;
+            case 2:
+                objArr.getClass();
+                int size3 = size();
+                int length3 = objArr.length;
+                if (length3 < size3) {
+                    Object[] k3 = k();
+                    if (k3 != null) {
+                        break;
+                    } else {
+                        objArr = (Object[]) Array.newInstance(objArr.getClass().getComponentType(), size3);
+                    }
+                } else if (length3 > size3) {
+                    objArr[size3] = null;
+                }
+                h(objArr);
+                break;
+            default:
+                objArr.getClass();
+                int size4 = size();
+                int length4 = objArr.length;
+                if (length4 < size4) {
+                    Object[] k4 = k();
+                    if (k4 != null) {
+                        break;
+                    } else {
+                        objArr = (Object[]) Array.newInstance(objArr.getClass().getComponentType(), size4);
+                    }
+                } else if (length4 > size4) {
+                    objArr[size4] = null;
+                }
+                h(objArr);
+                break;
+        }
+        return objArr;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public final Object[] toArray() {
+        switch (this.a) {
+            case 0:
+                return toArray(b);
+            case 1:
+                return toArray(c);
+            case 2:
+                return toArray(d);
+            default:
+                return toArray(e);
+        }
     }
 }

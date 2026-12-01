@@ -1,19 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class ske implements cu7 {
-    public static final ske a = new ske();
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    static {
-        irb.z(irb.o(ogd.class, irb.s(irb.o(ogd.class, new lfd(1)), 2)));
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class ske extends c4 {
+    public static final Parcelable.Creator<ske> CREATOR = new z8e((byte) 16);
+    public final int a;
+    public final String b;
+
+    public ske(int i, String str) {
+        this.a = i;
+        this.b = str;
     }
 
-    @Override // x34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        x3f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        x3f.l(parcel, 3, this.b);
+        x3f.s(parcel, r);
     }
 }

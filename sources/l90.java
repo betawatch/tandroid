@@ -1,34 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
 public final class l90 {
-    public int a;
+    public long a;
     public String b;
     public String c;
-    public boolean d;
-    public byte e;
+    public long d;
+    public int e;
+    public byte f;
 
     public final m90 a() {
         String str;
-        String str2;
-        if (this.e == 3 && (str = this.b) != null && (str2 = this.c) != null) {
-            return new m90(this.a, str, str2, this.d);
+        if (this.f == 7 && (str = this.b) != null) {
+            return new m90(str, this.e, this.c, this.a, this.d);
         }
         StringBuilder sb = new StringBuilder();
-        if ((this.e & 1) == 0) {
-            sb.append(" platform");
+        if ((this.f & 1) == 0) {
+            sb.append(" pc");
         }
         if (this.b == null) {
-            sb.append(" version");
+            sb.append(" symbol");
         }
-        if (this.c == null) {
-            sb.append(" buildVersion");
+        if ((this.f & 2) == 0) {
+            sb.append(" offset");
         }
-        if ((this.e & 2) == 0) {
-            sb.append(" jailbroken");
+        if ((this.f & 4) == 0) {
+            sb.append(" importance");
         }
-        llb.g(ls2.n("Missing required properties:", sb));
+        qmb.g(et2.n("Missing required properties:", sb));
         return null;
     }
 }

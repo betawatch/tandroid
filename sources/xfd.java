@@ -1,77 +1,67 @@
 // default package
 
-import android.content.Context;
-import android.os.Looper;
 import android.os.Parcel;
-import android.util.Log;
-import j$.util.DesugarCollections;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Set;
+import android.os.Parcelable;
+import java.util.Arrays;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class xfd extends j8d {
-    public static final rg6 d = new rg6("AppVisibilityProxy", null);
-    public static final boolean e = true;
-    public final Set b;
-    public byte c;
+public final class xfd extends c4 {
+    public static final Parcelable.Creator<xfd> CREATOR = new efd(10);
+    public double a;
+    public boolean b;
+    public int c;
+    public vr d;
+    public int e;
+    public mkd f;
+    public double h;
 
-    public xfd() {
-        super("com.google.android.gms.cast.framework.IAppVisibilityListener", (byte) 4);
-        this.b = DesugarCollections.synchronizedSet(new HashSet());
-        this.c = e ? (byte) 1 : (byte) 0;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof xfd)) {
+            return false;
+        }
+        xfd xfdVar = (xfd) obj;
+        if (this.a == xfdVar.a && this.b == xfdVar.b && this.c == xfdVar.c && ee1.d(this.d, xfdVar.d) && this.e == xfdVar.e) {
+            mkd mkdVar = this.f;
+            if (ee1.d(mkdVar, mkdVar) && this.h == xfdVar.h) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override // j8d
-    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
-        if (i == 1) {
-            eu7 eu7Var = new eu7(this);
-            parcel2.writeNoException();
-            ppd.d(parcel2, eu7Var);
-            return true;
-        }
-        Set set = this.b;
-        rg6 rg6Var = d;
-        byte b = 0;
-        if (i == 2) {
-            Log.i(rg6Var.a, rg6Var.d("onAppEnteredForeground", new Object[0]));
-            this.c = (byte) 1;
-            Iterator it = set.iterator();
-            while (it.hasNext()) {
-                ((wjd) it.next()).a.m();
-            }
-            parcel2.writeNoException();
-            return true;
-        }
-        if (i != 3) {
-            if (i != 4) {
-                return false;
-            }
-            parcel2.writeNoException();
-            parcel2.writeInt(12451000);
-            return true;
-        }
-        Log.i(rg6Var.a, rg6Var.d("onAppEnteredBackground", new Object[0]));
-        this.c = (byte) 2;
-        Iterator it2 = set.iterator();
-        while (it2.hasNext()) {
-            zjd zjdVar = ((wjd) it2.next()).a;
-            zjd.f.b("Stopping RouteDiscovery.", new Object[0]);
-            zjdVar.c.clear();
-            if (Looper.myLooper() == Looper.getMainLooper()) {
-                gbb gbbVar = zjdVar.e;
-                qy6 qy6Var = (qy6) gbbVar.c;
-                if (qy6Var == null) {
-                    qy6Var = qy6.d((Context) gbbVar.b);
-                    gbbVar.c = qy6Var;
-                }
-                qy6Var.h(zjdVar);
-            } else {
-                new qc9(Looper.getMainLooper(), (byte) 3).post(new djd(zjdVar, b));
-            }
-        }
-        parcel2.writeNoException();
-        return true;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Double.valueOf(this.a), Boolean.valueOf(this.b), Integer.valueOf(this.c), this.d, Integer.valueOf(this.e), this.f, Double.valueOf(this.h)});
+    }
+
+    public final String toString() {
+        return String.format(Locale.ROOT, "volume=%f", Double.valueOf(this.a));
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        double d = this.a;
+        x3f.q(parcel, 2, 8);
+        parcel.writeDouble(d);
+        boolean z = this.b;
+        x3f.q(parcel, 3, 4);
+        parcel.writeInt(z ? 1 : 0);
+        int i2 = this.c;
+        x3f.q(parcel, 4, 4);
+        parcel.writeInt(i2);
+        x3f.k(parcel, 5, this.d, i);
+        int i3 = this.e;
+        x3f.q(parcel, 6, 4);
+        parcel.writeInt(i3);
+        x3f.k(parcel, 7, this.f, i);
+        double d2 = this.h;
+        x3f.q(parcel, 8, 8);
+        parcel.writeDouble(d2);
+        x3f.s(parcel, r);
     }
 }

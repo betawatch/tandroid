@@ -1,19 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class bse implements cu7 {
-    public static final bse a = new bse();
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    static {
-        irb.z(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, new hpd(1)), 2)), 3)), 4)), 5)));
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class bse extends c4 {
+    public static final Parcelable.Creator<bse> CREATOR = new zre((byte) 11);
+    public final byte a;
+    public final byte b;
+    public final String c;
+
+    public bse(byte b, byte b2, String str) {
+        this.a = b;
+        this.b = b2;
+        this.c = str;
     }
 
-    @Override // x34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        throw null;
+        if (obj == null || bse.class != obj.getClass()) {
+            return false;
+        }
+        bse bseVar = (bse) obj;
+        return this.a == bseVar.a && this.b == bseVar.b && this.c.equals(bseVar.c);
+    }
+
+    public final int hashCode() {
+        return this.c.hashCode() + ((((this.a + 31) * 31) + this.b) * 31);
+    }
+
+    public final String toString() {
+        return m00.k(et2.o("AmsEntityUpdateParcelable{, mEntityId=", this.a, ", mAttributeId=", this.b, ", mValue='"), this.c, "'}");
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        x3f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        x3f.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        x3f.l(parcel, 4, this.c);
+        x3f.s(parcel, r);
     }
 }

@@ -1,241 +1,244 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class asa {
-    public final int a;
-    public final int b;
-    public final float c;
-    public final float d;
-    public final float e;
-    public final int f;
-    public final int g;
-    public final int h;
-    public final yra i;
-    public int j;
-    public int k;
-    public int l;
-    public int m;
-    public int n;
-    public int o;
-    public int p;
-    public double q;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Rect;
+import android.os.Build;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.Arrays;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
 
-    public asa(int i, int i2, float f, float f2, int i3, boolean z) {
-        this.a = i;
-        this.b = i2;
-        this.c = f;
-        this.d = f2;
-        this.e = i / i3;
-        this.f = i / 400;
-        int i4 = i / 65;
-        this.g = i4;
-        this.h = i4 << 1;
-        this.i = z ? new xra(this) : new zra(this);
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class asa extends FrameLayout implements vsb {
+    public final ysb a;
+    public final hn b;
+    public final hn c;
+    public final hn d;
+    public final nz0 e;
+    public int f;
+    public int h;
+    public shc n;
+    public zra r;
+    public CharSequence s;
+    public float w;
+    public float x;
+    public ValueAnimator y;
+
+    public asa(Context context, ysb ysbVar) {
+        super(context);
+        this.h = TLObject.FLAG_31;
+        this.x = -1.0f;
+        this.a = ysbVar;
+        hn hnVar = new hn(context, true, true, true);
+        this.b = hnVar;
+        q53 q53Var = q53.h;
+        hnVar.b(0.3f, 220L, q53Var);
+        hnVar.setTextSize(gl.M(13.0f));
+        int i = ctb.y6;
+        aub.U(hnVar, i, ysbVar);
+        hnVar.setGravity(3);
+        hnVar.setEmojiCacheType(19);
+        hnVar.setEmojiColor(-1);
+        hnVar.setImportantForAccessibility(2);
+        addView(hnVar, uxe.d(-1, 25.0f, 48, 22.0f, 13.0f, 22.0f, 0.0f));
+        hn hnVar2 = new hn(context, false, true, true);
+        this.c = hnVar2;
+        hnVar2.b(0.3f, 220L, q53Var);
+        hnVar2.setTextSize(gl.M(13.0f));
+        hnVar2.setGravity(17);
+        aub.U(hnVar2, ctb.I6, ysbVar);
+        hnVar2.setEmojiColor(-1);
+        hnVar2.setEmojiCacheType(19);
+        hnVar2.setImportantForAccessibility(2);
+        addView(hnVar2, uxe.d(-1, 25.0f, 48, 22.0f, 13.0f, 22.0f, 0.0f));
+        hn hnVar3 = new hn(context, true, true, true);
+        this.d = hnVar3;
+        hnVar3.b(0.3f, 220L, q53Var);
+        hnVar3.setTextSize(gl.M(13.0f));
+        hnVar3.setGravity(5);
+        hnVar3.setTextColor(ctb.v0(i, ysbVar));
+        hnVar3.setEmojiColor(-1);
+        hnVar3.setEmojiCacheType(19);
+        hnVar3.setImportantForAccessibility(2);
+        addView(hnVar3, uxe.d(-1, 25.0f, 48, 22.0f, 13.0f, 22.0f, 0.0f));
+        nz0 nz0Var = new nz0(context, false, ysbVar, (byte) 2);
+        this.e = nz0Var;
+        nz0Var.setReportChanges(true);
+        nz0Var.setDelegate(new ac9((Object) this, (byte) 13));
+        addView(nz0Var, uxe.d(-1, 38.0f, 55, 6.0f, 30.0f, 6.0f, 0.0f));
     }
 
-    public final void a(int i, int i2) {
-        yra yraVar = this.i;
-        yraVar.i(i2);
-        Object g = yraVar.g();
-        int i3 = this.b;
-        System.arraycopy(g, i * i3, yraVar.h(), this.k * i3, i3 * i2);
-        this.k += i2;
+    public static int[] a(int[] iArr, int i) {
+        boolean z = false;
+        int i2 = 0;
+        for (int i3 : iArr) {
+            if (i3 <= i) {
+                i2++;
+                if (i3 == i) {
+                    z = true;
+                }
+            }
+        }
+        if (!z) {
+            i2++;
+        }
+        if (i2 == iArr.length) {
+            return iArr;
+        }
+        int[] iArr2 = new int[i2];
+        int i4 = 0;
+        for (int i5 : iArr) {
+            if (i5 <= i) {
+                iArr2[i4] = i5;
+                i4++;
+            }
+        }
+        if (!z) {
+            iArr2[i4] = i;
+        }
+        return iArr2;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void b() {
-        float f;
-        int i;
-        double d;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        long j;
-        long j2;
-        int i9;
-        int i10 = this.k;
-        float f2 = this.c;
-        float f3 = this.d;
-        double d2 = f2 / f3;
-        float f4 = this.e * f3;
-        int i11 = this.a;
-        int i12 = 1;
-        yra yraVar = this.i;
-        int i13 = this.b;
-        if (d2 > 1.0000100135803223d || d2 < 0.9999899864196777d) {
-            int i14 = this.j;
-            int i15 = this.h;
-            if (i14 >= i15) {
-                int i16 = 0;
-                while (true) {
-                    int i17 = this.o;
-                    if (i17 > 0) {
-                        int min = Math.min(i15, i17);
-                        a(i16, min);
-                        this.o -= min;
-                        i16 += min;
-                        f = f4;
-                        d = d2;
-                        i4 = i12;
-                        i2 = i15;
-                    } else {
-                        int i18 = i11 > 4000 ? i11 / 4000 : i12;
-                        int i19 = this.g;
-                        int i20 = this.f;
-                        if (i13 == i12 && i18 == i12) {
-                            i = yraVar.e(i16, i20, i19);
-                            f = f4;
-                        } else {
-                            yraVar.d(i16, i18);
-                            f = f4;
-                            int q = yraVar.q(i20 / i18, i19 / i18);
-                            if (i18 != i12) {
-                                int i21 = q * i18;
-                                int i22 = i18 << 2;
-                                int i23 = i21 - i22;
-                                int i24 = i21 + i22;
-                                if (i23 >= i20) {
-                                    i20 = i23;
-                                }
-                                if (i24 <= i19) {
-                                    i19 = i24;
-                                }
-                                if (i13 == i12) {
-                                    i = yraVar.e(i16, i20, i19);
-                                } else {
-                                    yraVar.d(i16, i12);
-                                    i = yraVar.q(i20, i19);
-                                }
-                            } else {
-                                i = q;
-                            }
-                        }
-                        int i25 = yraVar.j() ? this.p : i;
-                        yraVar.f();
-                        this.p = i;
-                        double d3 = this.q;
-                        if (d2 > 1.0d) {
-                            if (d2 >= 2.0d) {
-                                i5 = i12;
-                                double d4 = (i25 / (d2 - 1.0d)) + d3;
-                                i6 = (int) Math.round(d4);
-                                d = d2;
-                                this.q = d4 - i6;
-                                yraVar = yraVar;
-                            } else {
-                                d = d2;
-                                i5 = i12;
-                                double d5 = (((2.0d - d) * i25) / (d - 1.0d)) + d3;
-                                int round = (int) Math.round(d5);
-                                this.o = round;
-                                this.q = d5 - round;
-                                i6 = i25;
-                            }
-                            yraVar.i(i6);
-                            int i26 = i15;
-                            int i27 = i6;
-                            yraVar.m(i27, this.b, this.k, i16, i16 + i25);
-                            this.k += i27;
-                            i16 = i25 + i27 + i16;
-                            i2 = i26;
-                            i4 = i5;
-                        } else {
-                            d = d2;
-                            int i28 = i12;
-                            i2 = i15;
-                            if (d < 0.5d) {
-                                double d6 = ((i25 * d) / (1.0d - d)) + d3;
-                                i3 = (int) Math.round(d6);
-                                this.q = d6 - i3;
-                            } else {
-                                double d7 = ((((2.0d * d) - 1.0d) * i25) / (1.0d - d)) + d3;
-                                int round2 = (int) Math.round(d7);
-                                this.o = round2;
-                                this.q = d7 - round2;
-                                i3 = i25;
-                            }
-                            int i29 = i25 + i3;
-                            yraVar.i(i29);
-                            i4 = i28;
-                            System.arraycopy(yraVar.g(), i16 * i13, yraVar.h(), this.k * i13, i25 * i13);
-                            int i30 = i16;
-                            yraVar.m(i3, this.b, this.k + i25, i25 + i16, i30);
-                            this.k += i29;
-                            i16 = i30 + i3;
-                        }
-                    }
-                    if (i16 + i2 > i14) {
-                        break;
-                    }
-                    i15 = i2;
-                    f4 = f;
-                    i12 = i4;
-                    d2 = d;
+    public final float b(int i) {
+        zra zraVar = this.r;
+        if (zraVar.c != null) {
+            int i2 = 1;
+            while (true) {
+                zra zraVar2 = this.r;
+                int[] iArr = zraVar2.c;
+                if (i2 >= iArr.length) {
+                    zraVar = zraVar2;
+                    break;
                 }
-                int i31 = this.j - i16;
-                System.arraycopy(yraVar.g(), i16 * i13, yraVar.g(), 0, i31 * i13);
-                this.j = i31;
-                if (f != 1.0f || this.k == i10) {
+                int i3 = iArr[i2 - 1];
+                int i4 = iArr[i2];
+                if (i >= i3 && i <= i4) {
+                    return (1.0f / (iArr.length - 1)) * ((Math.round(((i - i3) / (i4 - i3)) * zraVar2.d) / this.r.d) + r4);
                 }
-                long j3 = (long) (i11 / f);
-                long j4 = i11;
-                while (j3 != 0 && j4 != 0 && j3 % 2 == 0 && j4 % 2 == 0) {
-                    j3 /= 2;
-                    j4 /= 2;
+                i2++;
+            }
+        }
+        return Utilities.l((i - zraVar.b()) / (this.r.a() - this.r.b()));
+    }
+
+    public final int c(int i) {
+        if (this.r.c != null) {
+            int i2 = 1;
+            while (true) {
+                int[] iArr = this.r.c;
+                if (i2 >= iArr.length) {
+                    break;
                 }
-                int i32 = this.k - i10;
-                yraVar.n(i32);
-                System.arraycopy(yraVar.h(), i10 * i13, yraVar.l(), this.l * i13, i32 * i13);
-                this.k = i10;
-                this.l += i32;
-                int i33 = 0;
-                while (true) {
-                    i7 = this.l - 1;
-                    if (i33 >= i7) {
-                        break;
-                    }
-                    while (true) {
-                        i8 = this.m + 1;
-                        j = i8;
-                        long j5 = j * j3;
-                        j2 = this.n;
-                        i9 = i4;
-                        if (j5 <= j2 * j4) {
-                            break;
-                        }
-                        yraVar.i(i9);
-                        yraVar.k(j4, i33, j3);
-                        this.n += i9;
-                        this.k += i9;
-                    }
-                    this.m = i8;
-                    if (j == j4) {
-                        this.m = 0;
-                        u0f.p(j2 == j3 ? i9 : 0);
-                        this.n = 0;
-                    }
-                    i33++;
-                    i4 = i9;
+                int i3 = i2 - 1;
+                int i4 = iArr[i3];
+                int i5 = iArr[i2];
+                if (i >= i4 && i <= i5) {
+                    return i3;
                 }
-                if (i7 != 0) {
-                    System.arraycopy(yraVar.l(), i7 * i13, yraVar.l(), 0, (this.l - i7) * i13);
-                    this.l -= i7;
-                    return;
-                }
+                i2++;
+            }
+        }
+        return i;
+    }
+
+    public final void d(int i, zra zraVar, shc shcVar) {
+        this.f = i;
+        this.r = zraVar;
+        this.n = shcVar;
+        this.e.e(false, b(i));
+        e(i, false);
+    }
+
+    public final void e(int i, boolean z) {
+        zra zraVar = this.r;
+        if (zraVar == null || zraVar.e == null) {
+            return;
+        }
+        hn hnVar = this.b;
+        hnVar.a();
+        hn hnVar2 = this.d;
+        hnVar2.a();
+        hn hnVar3 = this.c;
+        hnVar3.a();
+        hnVar3.c((CharSequence) this.r.e.g(0, Integer.valueOf(i)), z, true);
+        hnVar.c((CharSequence) this.r.e.g(-1, Integer.valueOf(this.r.b())), z, true);
+        hnVar2.c((CharSequence) this.r.e.g(1, Integer.valueOf(this.r.a())), z, true);
+        hnVar2.c.v(ctb.v0(i >= this.r.a() ? ctb.I6 : ctb.y6, this.a), z);
+        hnVar2.invalidate();
+        float f = i >= this.r.a() ? 1.0f : 0.0f;
+        if (Math.abs(this.x - f) >= 0.01f) {
+            ValueAnimator valueAnimator = this.y;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.y = null;
+            }
+            this.x = f;
+            if (z) {
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(this.w, f);
+                this.y = ofFloat;
+                ofFloat.addUpdateListener(new mia(this, (byte) 5));
+                this.y.addListener(new t7(this, f, (byte) 7));
+                this.y.setDuration(240L);
+                this.y.start();
                 return;
             }
-        } else {
-            a(0, this.j);
-            this.j = 0;
+            ColorMatrix colorMatrix = new ColorMatrix();
+            this.w = f;
+            colorMatrix.setSaturation(f);
+            if (ctb.I.o()) {
+                gl.h(colorMatrix, (1.0f - this.w) * (-0.3f));
+            }
+            hnVar2.setEmojiColorFilter(new ColorMatrixColorFilter(colorMatrix));
         }
-        f = f4;
-        i4 = 1;
-        if (f != 1.0f) {
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(75.0f), TLObject.FLAG_30));
+        if (Build.VERSION.SDK_INT >= 29) {
+            setSystemGestureExclusionRects(Arrays.asList(new Rect(0, 0, gl.M(80.0f), getMeasuredHeight()), new Rect(getMeasuredWidth() - gl.M(80.0f), 0, getMeasuredWidth(), getMeasuredHeight())));
         }
+    }
+
+    public void setLabel(CharSequence charSequence) {
+        this.s = charSequence;
+    }
+
+    public void setMinValueAllowed(int i) {
+        this.h = i;
+        if (this.f < i) {
+            this.f = i;
+        }
+        if (this.r == null) {
+            return;
+        }
+        this.e.setMinProgress(b(i));
+        e(this.f, false);
+        invalidate();
+    }
+
+    @Override // vsb
+    public final void updateColors() {
+        hn hnVar;
+        try {
+            zra zraVar = this.r;
+            if (zraVar == null || (hnVar = this.d) == null) {
+                return;
+            }
+            hnVar.c.v(ctb.v0(this.f >= zraVar.a() ? ctb.I6 : ctb.y6, this.a), false);
+            hnVar.invalidate();
+        } catch (Exception e) {
+            ae4.g(e, true);
+        }
+    }
+
+    @Override // vsb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

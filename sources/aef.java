@@ -1,47 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class aef extends aof {
+public final class aef extends cpf {
     private static final aef zzb;
     private int zzd;
     private int zze;
-    private int zzf;
 
     static {
         aef aefVar = new aef();
         zzb = aefVar;
-        aof.e(aef.class, aefVar);
+        cpf.e(aef.class, aefVar);
     }
 
-    public static ydf l() {
-        return (ydf) zzb.j();
-    }
-
-    public static /* synthetic */ void m(aef aefVar, int i) {
-        aefVar.zzd |= 2;
-        aefVar.zzf = i;
-    }
-
-    public static /* synthetic */ void n(aef aefVar, int i) {
-        aefVar.zze = i - 1;
-        aefVar.zzd |= 1;
-    }
-
-    @Override // aof
-    public final Object h(int i, aof aofVar) {
+    @Override // cpf
+    public final Object h(int i, cpf cpfVar) {
         int i2 = i - 1;
         if (i2 == 0) {
             return (byte) 1;
         }
         if (i2 == 2) {
-            return new xpf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001", new Object[]{"zzd", "zze", uef.y, "zzf"});
+            return new zqf(zzb, "\u0001\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", jpf.r});
         }
         if (i2 == 3) {
             return new aef();
         }
         if (i2 == 4) {
-            return new ydf(zzb);
+            return new dje(zzb);
         }
         if (i2 != 5) {
             return null;

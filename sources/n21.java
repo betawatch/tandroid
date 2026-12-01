@@ -1,29 +1,83 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import android.content.Context;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class n21 extends r11 {
-    public float a;
-    public m21 b;
-    public de0 c;
-    public in d;
-    public boolean e;
+public final class n21 extends t96 {
+    public final /* synthetic */ byte M;
 
-    @Override // a21
-    public CharSequence getAccessibilityText() {
-        return this.d.getText();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ n21(Context context, ysb ysbVar, byte b) {
+        super(context, ysbVar);
+        this.M = b;
     }
 
-    public void setProgress(float f) {
-        if (this.e != (f < 1.0f)) {
-            this.e = f < 1.0f;
-            this.c.animate().scaleX(this.e ? 0.78f : 1.0f).scaleY(this.e ? 0.78f : 1.0f).setDuration(320L).setInterpolator(v43.h).start();
+    @Override // t96
+    public final int a() {
+        switch (this.M) {
+            case 5:
+                return 3;
+            default:
+                return super.a();
         }
-        this.a = f;
-        this.b.invalidate();
     }
 
-    public void setTextColor(int i) {
-        this.d.setTextColor(i);
+    @Override // android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.M) {
+            case 3:
+                if (getAlpha() < 0.95f) {
+                    return false;
+                }
+                return super.dispatchTouchEvent(motionEvent);
+            case 4:
+                if (getAlpha() < 0.95f) {
+                    return false;
+                }
+                return super.dispatchTouchEvent(motionEvent);
+            case 5:
+            default:
+                return super.dispatchTouchEvent(motionEvent);
+            case 6:
+                if (getAlpha() < 0.9f) {
+                    return false;
+                }
+                return super.dispatchTouchEvent(motionEvent);
+        }
+    }
+
+    @Override // t96, android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.M) {
+            case 7:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
+        }
+    }
+
+    @Override // t96, android.widget.TextView
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        switch (this.M) {
+            case 0:
+                super.setText(zw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                break;
+            case 1:
+                super.setText(zw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                break;
+            case 2:
+                super.setText(zw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                break;
+            default:
+                super.setText(charSequence, bufferType);
+                break;
+        }
     }
 }

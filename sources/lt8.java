@@ -1,40 +1,93 @@
 // default package
 
-import android.graphics.RectF;
 import java.util.ArrayList;
-import java.util.Arrays;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
+import org.json.JSONArray;
+import org.json.JSONObject;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class lt8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ TLRPC.User b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class lt8 {
+    public final String a;
+    public final long b;
+    public final String c;
+    public final String d;
+    public final ArrayList e;
+    public final String f;
+    public final pgd g;
 
-    public /* synthetic */ lt8(TLRPC.User user, byte b) {
-        this.a = b;
-        this.b = user;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.User user = this.b;
-        switch (b) {
-            case 0:
-                RectF rectF = ProfileActivity.Z6;
-                hl.g("@" + jfc.p(user));
-                break;
-            case 1:
-                mp8.h1(new ArrayList(Arrays.asList(user)));
-                break;
-            case 2:
-                mp8.h1(new ArrayList(Arrays.asList(user)));
-                break;
-            default:
-                mp8.h1(new ArrayList(Arrays.asList(user)));
-                break;
+    public lt8(JSONObject jSONObject) {
+        this.a = jSONObject.optString("formattedPrice");
+        this.b = jSONObject.optLong("priceAmountMicros");
+        this.c = jSONObject.optString("priceCurrencyCode");
+        String optString = jSONObject.optString("offerIdToken");
+        pgd pgdVar = null;
+        this.d = true == optString.isEmpty() ? null : optString;
+        jSONObject.optString("offerId").getClass();
+        jSONObject.optString("purchaseOptionId").getClass();
+        jSONObject.optInt("offerType");
+        JSONArray optJSONArray = jSONObject.optJSONArray("offerTags");
+        this.e = new ArrayList();
+        if (optJSONArray != null) {
+            for (int i = 0; i < optJSONArray.length(); i++) {
+                this.e.add(optJSONArray.getString(i));
+            }
+        }
+        if (jSONObject.has("fullPriceMicros")) {
+            jSONObject.optLong("fullPriceMicros");
+        }
+        JSONObject optJSONObject = jSONObject.optJSONObject("discountDisplayInfo");
+        if (optJSONObject != null) {
+            if (optJSONObject.has("percentageDiscount")) {
+                optJSONObject.optInt("percentageDiscount");
+            }
+            JSONObject optJSONObject2 = optJSONObject.optJSONObject("discountAmount");
+            if (optJSONObject2 != null) {
+                optJSONObject2.optString("formattedDiscountAmount");
+                optJSONObject2.optLong("discountAmountMicros");
+                optJSONObject2.optString("discountAmountCurrencyCode");
+            }
+        }
+        JSONObject optJSONObject3 = jSONObject.optJSONObject("validTimeWindow");
+        if (optJSONObject3 != null) {
+            if (optJSONObject3.has("startTimeMillis")) {
+                optJSONObject3.optLong("startTimeMillis");
+            }
+            if (optJSONObject3.has("endTimeMillis")) {
+                optJSONObject3.optLong("endTimeMillis");
+            }
+        }
+        JSONObject optJSONObject4 = jSONObject.optJSONObject("limitedQuantityInfo");
+        if (optJSONObject4 != null) {
+            optJSONObject4.getInt("maximumQuantity");
+            optJSONObject4.getInt("remainingQuantity");
+        }
+        this.f = jSONObject.optString("serializedDocid");
+        JSONObject optJSONObject5 = jSONObject.optJSONObject("preorderDetails");
+        if (optJSONObject5 != null) {
+            optJSONObject5.getLong("preorderReleaseTimeMillis");
+            optJSONObject5.getLong("preorderPresaleEndTimeMillis");
+        }
+        JSONObject optJSONObject6 = jSONObject.optJSONObject("rentalDetails");
+        if (optJSONObject6 != null) {
+            optJSONObject6.getString("rentalPeriod");
+            optJSONObject6.optString("rentalExpirationPeriod").getClass();
+        }
+        JSONObject optJSONObject7 = jSONObject.optJSONObject("autoPayDetails");
+        if (optJSONObject7 != null) {
+            pgdVar = new pgd();
+            optJSONObject7.getString(TeXSymbolParser.TYPE_ATTR);
+        }
+        this.g = pgdVar;
+        JSONArray optJSONArray2 = jSONObject.optJSONArray("pricingPhases");
+        if (optJSONArray2 != null) {
+            ArrayList arrayList = new ArrayList();
+            for (int i2 = 0; i2 < optJSONArray2.length(); i2++) {
+                JSONObject optJSONObject8 = optJSONArray2.optJSONObject(i2);
+                if (optJSONObject8 != null) {
+                    arrayList.add(new mt8(optJSONObject8));
+                }
+            }
         }
     }
 }

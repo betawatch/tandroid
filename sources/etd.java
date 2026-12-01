@@ -1,7 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public interface etd {
-    int zza();
+public final class etd {
+    static {
+        int i = lpd.a;
+        Class cls = epd.a;
+        if (cls != null) {
+            try {
+                return;
+            } catch (Exception unused) {
+            }
+        }
+        int i2 = lpd.a;
+    }
 }

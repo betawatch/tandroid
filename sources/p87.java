@@ -1,48 +1,45 @@
 // default package
 
-import org.telegram.messenger.Utilities;
+import android.content.Context;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class p87 extends fw3 {
-    public final int[] O;
-    public final /* synthetic */ z87 P;
+public final class p87 extends a8 {
+    public final /* synthetic */ byte W;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public p87(z87 z87Var, o87 o87Var, int i) {
-        super(i, o87Var);
-        this.P = z87Var;
-        this.O = new int[2];
+    public /* synthetic */ p87(Context context, int i, boolean z, boolean z2, ysb ysbVar, byte b) {
+        super(i, ysbVar, context, z, z2);
+        this.W = b;
     }
 
-    @Override // fw3
-    public final void g(ew3 ew3Var) {
-        z87 z87Var = this.P;
-        v87 v87Var = z87Var.K;
-        if (ew3Var != null) {
-            if (z87Var.l0 != null) {
-                ew3Var.c = true;
-                float f = (fw3.f() * hl.p) / 1.3f;
-                float f2 = f / 3.0f;
-                ew3Var.d = f2;
-                ew3Var.e = f2;
-                ew3Var.a = Utilities.i(z87Var.l0.right - (0.75f * f), hl.q.x - f, 0.0f);
-                ew3Var.b = z87Var.l0.bottom - (f / 2.0f);
-                return;
-            }
-            fc2 fc2Var = z87Var.Q;
-            if (fc2Var == null || !fc2Var.isAttachedToWindow() || z87Var.Q.getMessageObject() == null || z87Var.Q.getMessageObject().e1() != z87Var.R) {
-                return;
-            }
-            z87Var.Q.getLocationOnScreen(this.O);
-            ew3Var.c = true;
-            float f3 = (fw3.f() * hl.p) / 1.3f;
-            float f4 = f3 / 3.0f;
-            ew3Var.d = f4;
-            ew3Var.e = f4;
-            float f5 = f3 / 2.0f;
-            ew3Var.a = Utilities.i(((v87Var.getScaleX() * z87Var.Q.getTimeX()) + r9[0]) - f5, hl.q.x - f3, 0.0f);
-            ew3Var.b = ((v87Var.getScaleY() * z87Var.Q.getTimeY()) + r9[1]) - f5;
+    @Override // a8
+    public final void l() {
+        switch (this.W) {
+            case 0:
+                setBackground(null);
+                break;
+            default:
+                setBackground(null);
+                break;
         }
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.W) {
+            case 0:
+                if (getVisibility() == 0 && getAlpha() >= 0.5f) {
+                    break;
+                }
+                break;
+            default:
+                if (getVisibility() == 0 && getAlpha() >= 0.5f) {
+                    break;
+                }
+                break;
+        }
+        return super.onTouchEvent(motionEvent);
     }
 }

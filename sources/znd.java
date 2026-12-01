@@ -1,96 +1,59 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class znd extends tfd {
-    public final /* synthetic */ god c;
+public abstract class znd {
+    public static final Object a = new Object();
+    public static wtc b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public znd(god godVar) {
-        super((byte) 1);
-        this.c = godVar;
-    }
-
-    @Override // tfd
-    public final void T(wr wrVar, String str, String str2, boolean z) {
-        god godVar = this.c;
-        godVar.u = wrVar;
-        godVar.v = str;
-        oif oifVar = new oif(new Status(0, null, null, null), wrVar, str, str2, z);
-        synchronized (godVar.s) {
-            TaskCompletionSource taskCompletionSource = godVar.p;
-            if (taskCompletionSource != null) {
-                taskCompletionSource.setResult(oifVar);
+    public static void a(Context context) {
+        if (b == null) {
+            wtc wtcVar = new wtc(context);
+            b = wtcVar;
+            synchronized (wtcVar.a) {
+                wtcVar.g = true;
             }
-            godVar.p = null;
         }
     }
 
-    @Override // tfd
-    public final void V(int i) {
-        this.c.i(i);
-    }
-
-    @Override // tfd
-    public final void W(int i) {
-        god godVar = this.c;
-        god.g(godVar, i);
-        if (godVar.E != null) {
-            god.k(godVar).post(new jnd(this, i, (byte) 2));
+    public static void b(Intent intent) {
+        synchronized (a) {
+            if (b != null && intent.getBooleanExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", false)) {
+                intent.putExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", false);
+                b.c();
+            }
         }
     }
 
-    @Override // tfd
-    public final void X(int i) {
-        god.g(this.c, i);
+    public static void c(Context context, x8d x8dVar, Intent intent) {
+        synchronized (a) {
+            a(context);
+            boolean booleanExtra = intent.getBooleanExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", false);
+            intent.putExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", true);
+            if (!booleanExtra) {
+                b.a();
+            }
+            x8dVar.b(intent).addOnCompleteListener(new yxb(intent, (byte) 15));
+        }
     }
 
-    @Override // tfd
-    public final void Y(ied iedVar) {
-        god.k(this.c).post(new zt4((Object) this, (Object) iedVar, (byte) 20));
-    }
-
-    @Override // tfd
-    public final void Z(int i) {
-        god.g(this.c, i);
-    }
-
-    @Override // tfd
-    public final void b0(int i) {
-        god.k(this.c).post(new jnd(this, i, (byte) 1));
-    }
-
-    @Override // tfd
-    public final void c0(ued uedVar) {
-        god.k(this.c).post(new avd(this, uedVar, (byte) 17));
-    }
-
-    @Override // tfd
-    public final void d0(int i) {
-        god.k(this.c).post(new jnd(this, i, (byte) 0));
-    }
-
-    @Override // tfd
-    public final void e0(long j) {
-        god.f(this.c, j, 0);
-    }
-
-    @Override // tfd
-    public final void f0(int i, long j) {
-        god.f(this.c, j, i);
-    }
-
-    @Override // tfd
-    public final void h0(int i) {
-        god.k(this.c).post(new jnd(this, i, (byte) 3));
-    }
-
-    @Override // tfd
-    public final void i0(String str, String str2) {
-        god.H.b("Receive (type=text, ns=%s) %s", str, str2);
-        god.k(this.c).post(new xy1(this, str, str2, false, (byte) 6));
+    public static ComponentName d(Context context, Intent intent) {
+        synchronized (a) {
+            a(context);
+            boolean booleanExtra = intent.getBooleanExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", false);
+            intent.putExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", true);
+            ComponentName startService = context.startService(intent);
+            if (startService == null) {
+                return null;
+            }
+            if (!booleanExtra) {
+                b.a();
+            }
+            return startService;
+        }
     }
 }

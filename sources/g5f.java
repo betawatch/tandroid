@@ -1,22 +1,88 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class g5f implements f7f {
+    public final yne a;
+    public final u9f b;
+    public final fve c;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public abstract class g5f {
-    public static int a(hof hofVar) {
-        hofVar.getClass();
-        return Math.max(1, (int) Math.ceil(0.5f * hl.p)) + (((int) Math.ceil(1.9f * hl.p)) << 1);
+    public g5f(u9f u9fVar, fve fveVar, yne yneVar) {
+        this.b = u9fVar;
+        fveVar.getClass();
+        this.c = fveVar;
+        this.a = yneVar;
     }
 
-    public static void b(Canvas canvas, Bitmap bitmap, int i, float f, float f2, int i2, int i3, Paint paint) {
-        int min = Math.min(i, bitmap.getWidth());
-        int i4 = (int) f;
-        int i5 = (int) f2;
-        canvas.drawBitmap(bitmap, new Rect(0, i2, min, i2 + i3), new Rect(i4, i5, min + i4, i3 + i5), paint);
+    @Override // f7f
+    public final boolean a(Object obj) {
+        this.c.getClass();
+        et2.t(obj);
+        throw null;
+    }
+
+    @Override // f7f
+    public final void b(Object obj) {
+        this.b.getClass();
+        ((wxe) obj).zzb.e = false;
+        this.c.getClass();
+        et2.t(obj);
+        throw null;
+    }
+
+    @Override // f7f
+    public final void c(Object obj, byte[] bArr, int i, int i2, dld dldVar) {
+        wxe wxeVar = (wxe) obj;
+        if (wxeVar.zzb == y9f.f) {
+            wxeVar.zzb = y9f.b();
+        }
+        obj.getClass();
+        throw new ClassCastException();
+    }
+
+    @Override // f7f
+    public final void d(wxe wxeVar, wxe wxeVar2) {
+        n7f.h(this.b, wxeVar, wxeVar2);
+    }
+
+    @Override // f7f
+    public final void e(Object obj, yed yedVar) {
+        this.c.getClass();
+        et2.t(obj);
+        throw null;
+    }
+
+    @Override // f7f
+    public final boolean f(wxe wxeVar, wxe wxeVar2) {
+        this.b.getClass();
+        return wxeVar.zzb.equals(wxeVar2.zzb);
+    }
+
+    @Override // f7f
+    public final int g(wxe wxeVar) {
+        this.b.getClass();
+        return wxeVar.zzb.hashCode();
+    }
+
+    @Override // f7f
+    public final Object zza() {
+        return ((sxe) ((wxe) this.a).d(5)).e();
+    }
+
+    @Override // f7f
+    public final int zzb(Object obj) {
+        this.b.getClass();
+        y9f y9fVar = ((wxe) obj).zzb;
+        int i = y9fVar.d;
+        if (i != -1) {
+            return i;
+        }
+        int i2 = 0;
+        for (int i3 = 0; i3 < y9fVar.a; i3++) {
+            int i4 = y9fVar.b[i3] >>> 3;
+            i2 += ute.i(3, (ate) y9fVar.c[i3]) + ute.s(2, i4) + (ute.t(8) << 1);
+        }
+        y9fVar.d = i2;
+        return i2;
     }
 }

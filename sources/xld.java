@@ -1,6 +1,15 @@
 // default package
 
+import java.util.concurrent.Callable;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public interface xld {
-    byte[] c(int i, int i2, byte[] bArr);
+public final /* synthetic */ class xld implements Callable {
+    public static final /* synthetic */ xld a = new xld();
+
+    @Override // java.util.concurrent.Callable
+    public final Object call() {
+        d23 d23Var = ak7.e;
+        return null;
+    }
 }

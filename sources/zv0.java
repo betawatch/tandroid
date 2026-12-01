@@ -1,41 +1,51 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import org.json.JSONObject;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class zv0 implements ngc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xw0 b;
+public final class zv0 {
+    public final String a;
+    public final String b;
+    public final int c;
 
-    public /* synthetic */ zv0(xw0 xw0Var, byte b) {
-        this.a = b;
-        this.b = xw0Var;
-    }
-
-    @Override // ngc
-    public final void a(Object obj) {
-        byte b = this.a;
-        xw0 xw0Var = this.b;
-        switch (b) {
-            case 0:
-                Boolean bool = (Boolean) obj;
-                pw0 pw0Var = xw0Var.E;
-                if (pw0Var != null) {
-                    if (!bool.booleanValue()) {
-                        pw0Var.Q = System.currentTimeMillis();
-                        pw0Var.v("secondary_button_pressed", null);
-                        break;
-                    } else {
-                        pw0Var.Q = System.currentTimeMillis();
-                        pw0Var.v("main_button_pressed", null);
-                        break;
-                    }
+    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue
+    java.lang.NullPointerException
+     */
+    public zv0(JSONObject jSONObject) {
+        this.c = -1;
+        this.a = jSONObject.getString("id");
+        String string = jSONObject.getString(TeXSymbolParser.TYPE_ATTR);
+        switch (string.hashCode()) {
+            case -1829997182:
+                if (string.equals("destructive")) {
+                    this.c = ctb.q7;
+                    break;
                 }
                 break;
-            default:
-                hl.d3(new z20(xw0Var, (TLRPC.UserFull) obj, (byte) 20));
+            case -1367724422:
+                if (string.equals("cancel")) {
+                    this.b = ve6.M0(2131752562, null);
+                    return;
+                }
+                break;
+            case 3548:
+                if (string.equals("ok")) {
+                    this.b = ve6.M0(2131747550, null);
+                    return;
+                }
+                break;
+            case 94756344:
+                if (string.equals("close")) {
+                    this.b = ve6.M0(2131751998, null);
+                    return;
+                }
+                break;
+            case 1544803905:
+                string.equals("default");
                 break;
         }
+        this.b = jSONObject.getString("text");
     }
 }

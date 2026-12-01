@@ -1,115 +1,30 @@
 // default package
 
-import java.io.File;
-import org.telegram.messenger.MediaController;
-import org.telegram.ui.Components.r;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class ps9 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ at9 b;
-    public final /* synthetic */ ws9 c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ File e;
-    public final /* synthetic */ boolean f;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ss9 b;
 
-    public /* synthetic */ ps9(at9 at9Var, ws9 ws9Var, long j, File file, boolean z) {
-        this.b = at9Var;
-        this.c = ws9Var;
-        this.d = j;
-        this.e = file;
-        this.f = z;
-    }
-
-    private final void a() {
-        at9 at9Var = this.b;
-        ws9 ws9Var = this.c;
-        File file = this.e;
-        long j = this.d;
-        boolean z = this.f;
-        synchronized (at9Var.g) {
-            if (at9Var.I || ws9Var.d || ws9Var.e) {
-                return;
-            }
-            ws9Var.e = true;
-            ((eob) at9Var.e).b(ws9Var.a, file.length(), file);
-            at9Var.i.post(new ps9(at9Var, ws9Var, j, file, z));
-        }
+    public /* synthetic */ ps9(ss9 ss9Var, byte b) {
+        this.a = b;
+        this.b = ss9Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        dob dobVar;
-        dob dobVar2;
-        switch (this.a) {
+        byte b = this.a;
+        ss9 ss9Var = this.b;
+        switch (b) {
             case 0:
-                a();
-                return;
+                if (ss9Var.W != 0) {
+                    ss9Var.V = true;
+                    break;
+                }
+                break;
             default:
-                at9 at9Var = this.b;
-                ws9 ws9Var = this.c;
-                long j = this.d;
-                File file = this.e;
-                boolean z = this.f;
-                int i = at9Var.b0;
-                if (i == 10 || i == 9) {
-                    return;
-                }
-                at9Var.x(8);
-                at9Var.m.b("output completed: generation=" + ws9Var.a + ", durationMs=" + j + ", size=" + file.length() + ", hasAudio=" + z);
-                at9Var.m("completed");
-                bj4 bj4Var = at9Var.d;
-                long j2 = ws9Var.a;
-                r rVar = (r) bj4Var.b;
-                zs5 zs5Var = rVar.W;
-                if (zs5Var != null) {
-                    rVar.W = null;
-                    rVar.m0 = true;
-                    eob eobVar = rVar.U;
-                    if (eobVar == null) {
-                        dobVar2 = null;
-                    } else {
-                        synchronized (eobVar) {
-                            cob cobVar = (cob) eobVar.c.get(Long.valueOf(j2));
-                            if (cobVar == null || cobVar.e) {
-                                dobVar = new dob(file.length(), null, null, null, null);
-                            } else {
-                                dobVar = new dob(Math.max(cobVar.c, file.length()), cobVar.f, cobVar.g, cobVar.h, cobVar.i);
-                            }
-                        }
-                        dobVar2 = dobVar;
-                    }
-                    nic i2 = rVar.i(file, j, dobVar2);
-                    i2.t = !z;
-                    uq6 uq6Var = new uq6(0, file.getAbsolutePath(), 0, true, 0, 0);
-                    uq6Var.x = zs5Var.c;
-                    uq6Var.y = zs5Var.d;
-                    rVar.f.F(uq6Var, i2, zs5Var.a, zs5Var.b, false, zs5Var.e);
-                    eob eobVar2 = rVar.U;
-                    if (eobVar2 != null) {
-                        eobVar2.d(false);
-                    }
-                    rVar.U = null;
-                    MediaController.z().b0(false);
-                    if (rVar.b0) {
-                        rVar.b0 = false;
-                        rVar.Q = null;
-                    }
-                }
-                if (at9Var.H) {
-                    at9Var.s();
-                    return;
-                }
-                return;
+                ss9Var.c();
+                break;
         }
-    }
-
-    public /* synthetic */ ps9(at9 at9Var, ws9 ws9Var, File file, long j, boolean z) {
-        this.b = at9Var;
-        this.c = ws9Var;
-        this.e = file;
-        this.d = j;
-        this.f = z;
     }
 }

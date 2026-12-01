@@ -1,40 +1,39 @@
 // default package
 
 import android.os.Parcel;
-import android.os.RemoteException;
-import android.util.Log;
-import java.util.ArrayList;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class cqf {
-    public static final rg6 a = new rg6("MediaSessionUtils", null);
+public final class cqf extends c4 {
+    public static final Parcelable.Creator<cqf> CREATOR = new eqf((byte) 0);
+    public final boolean a;
+    public final boolean b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
 
-    public static ArrayList a(k2e k2eVar) {
-        try {
-            Parcel T = k2eVar.T(k2eVar.R(), 3);
-            ArrayList createTypedArrayList = T.createTypedArrayList(xp7.CREATOR);
-            T.recycle();
-            return createTypedArrayList;
-        } catch (RemoteException e) {
-            Object[] objArr = {"getNotificationActions", k2e.class.getSimpleName()};
-            rg6 rg6Var = a;
-            Log.e(rg6Var.a, rg6Var.d("Unable to call %s on %s.", objArr), e);
-            return null;
-        }
+    public cqf(boolean z, boolean z2, boolean z3, boolean z4, boolean z5) {
+        this.a = z;
+        this.b = z2;
+        this.c = z3;
+        this.d = z4;
+        this.e = z5;
     }
 
-    public static int[] b(k2e k2eVar) {
-        try {
-            Parcel T = k2eVar.T(k2eVar.R(), 4);
-            int[] createIntArray = T.createIntArray();
-            T.recycle();
-            return createIntArray;
-        } catch (RemoteException e) {
-            Object[] objArr = {"getCompactViewActionIndices", k2e.class.getSimpleName()};
-            rg6 rg6Var = a;
-            Log.e(rg6Var.a, rg6Var.d("Unable to call %s on %s.", objArr), e);
-            return null;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        x3f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        x3f.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        x3f.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        x3f.q(parcel, 4, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        x3f.q(parcel, 5, 4);
+        parcel.writeInt(this.e ? 1 : 0);
+        x3f.s(parcel, r);
     }
 }

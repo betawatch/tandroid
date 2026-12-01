@@ -1,80 +1,65 @@
 // default package
 
-import android.graphics.Canvas;
-import android.view.View;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.tl.TL_stories;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes3.dex */
-public final class ngb extends kgb {
-    public final mgb a;
-    public final TL_stories.TL_mediaAreaWeather b;
-    public View c;
-    public final /* synthetic */ ogb d;
+public final class ngb extends pgb {
+    public final /* synthetic */ byte g;
+    public final /* synthetic */ Object h;
 
-    public ngb(ogb ogbVar, TL_stories.TL_mediaAreaWeather tL_mediaAreaWeather) {
-        this.d = ogbVar;
-        this.b = tL_mediaAreaWeather;
-        g1d g1dVar = new g1d();
-        g1dVar.c = tL_mediaAreaWeather.emoji;
-        g1dVar.d = (float) tL_mediaAreaWeather.temperature_c;
-        mgb mgbVar = new mgb(this, a.b, hl.p);
-        this.a = mgbVar;
-        mgbVar.setMaxWidth(hl.q.x);
-        mgbVar.setIsVideo(false);
-        mgbVar.d(wec.t0, g1dVar.c);
-        mgbVar.setText(g1dVar.a());
-        mgbVar.e(3, tL_mediaAreaWeather.color);
-        mgbVar.f();
+    public /* synthetic */ ngb(Object obj, byte b) {
+        this.g = b;
+        this.h = obj;
     }
 
-    @Override // kgb
-    public final void a(Canvas canvas, float f) {
-        ogb ogbVar = this.d;
-        double d = ogbVar.b;
-        double d2 = ogbVar.d;
-        TL_stories.TL_mediaAreaWeather tL_mediaAreaWeather = this.b;
-        TL_stories.MediaAreaCoordinates mediaAreaCoordinates = tL_mediaAreaWeather.coordinates;
-        float f2 = (float) (((mediaAreaCoordinates.x * d2) / 100.0d) + d);
-        double d3 = ogbVar.c;
-        double d4 = ogbVar.e;
-        float f3 = (float) (((mediaAreaCoordinates.y * d4) / 100.0d) + d3);
-        float f4 = (float) ((d2 * mediaAreaCoordinates.w) / 100.0d);
-        float f5 = (float) ((d4 * mediaAreaCoordinates.h) / 100.0d);
-        canvas.save();
-        canvas.translate(f2, f3);
-        mgb mgbVar = this.a;
-        float min = Math.min(f4 / ((mgbVar.getWidthInternal() - mgbVar.getPaddingLeft()) - mgbVar.getPaddingRight()), f5 / ((mgbVar.getHeightInternal() - mgbVar.getPaddingTop()) - mgbVar.getPaddingBottom()));
-        canvas.scale(min, min);
-        double d5 = tL_mediaAreaWeather.coordinates.rotation;
-        if (d5 != 0.0d) {
-            canvas.rotate((float) d5);
-        }
-        canvas.translate(((-r2) / 2.0f) - mgbVar.getPaddingLeft(), ((-r3) / 2.0f) - mgbVar.getPaddingTop());
-        mgbVar.a(canvas);
-        canvas.restore();
-    }
-
-    @Override // kgb
-    public final void b(boolean z) {
-        mgb mgbVar = this.a;
-        if (!z) {
-            mgbVar.L = false;
-            mgbVar.r.K();
-            mgbVar.s.K();
-        } else {
-            mgbVar.L = true;
-            if (mgbVar.M) {
-                mgbVar.s.I();
-            } else {
-                mgbVar.r.I();
-            }
+    @Override // pgb
+    public final void e() {
+        byte b = this.g;
+        Object obj = this.h;
+        switch (b) {
+            case 0:
+                av8 av8Var = (av8) obj;
+                av8Var.R = false;
+                av8Var.invalidate();
+                break;
+            case 1:
+                xa8 w = ((nhb) obj).w();
+                if (w != null) {
+                    w.c0(true);
+                    break;
+                }
+                break;
+            default:
+                ne0 ne0Var = (ne0) obj;
+                ne0Var.post(new ubb(ne0Var, (byte) 10));
+                break;
         }
     }
 
-    @Override // kgb
-    public final void c(View view) {
-        this.c = view;
+    @Override // pgb
+    public final void f(boolean z) {
+        byte b = this.g;
+        Object obj = this.h;
+        switch (b) {
+            case 0:
+                av8 av8Var = (av8) obj;
+                av8Var.R = true;
+                av8Var.invalidate();
+                break;
+            case 1:
+                xa8 w = ((nhb) obj).w();
+                if (w != null) {
+                    w.c0(false);
+                }
+                ca8 ca8Var = this.f;
+                if (ca8Var != null) {
+                    ca8Var.setTranslationX(0.0f);
+                    this.f.setTranslationY(0.0f);
+                    break;
+                }
+                break;
+            default:
+                ((ne0) obj).setVisibility(0);
+                break;
+        }
     }
 }

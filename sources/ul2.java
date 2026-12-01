@@ -1,1309 +1,1998 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Point;
-import android.graphics.RectF;
-import android.graphics.RenderEffect;
-import android.graphics.RenderNode;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-import android.os.Build;
-import android.view.MotionEvent;
-import android.view.TextureView;
-import android.view.View;
-import android.view.ViewConfiguration;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.camera.CameraView;
+import android.R;
+import android.util.Pair;
+import androidx.car.app.model.Action;
+import j$.util.Objects;
+import java.util.Locale;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public abstract class ul2 extends FrameLayout implements iw5 {
-    public final int E;
-    public final LinearGradient F;
-    public final Matrix G;
-    public final tl0 H;
-    public final ql2 I;
-    public final mm J;
-    public final mm[] K;
-    public final mm L;
-    public final float[] M;
-    public final float[] N;
-    public Object O;
-    public Object P;
-    public final RectF Q;
-    private final Path R;
-    public Drawable S;
-    public boolean T;
-    public Runnable U;
-    public boolean V;
-    public float W;
-    public final FrameLayout a;
-    public float a0;
-    public final j63 b;
-    public float b0;
-    public final c29 c;
-    public float c0;
-    public CameraView d;
-    public float d0;
-    public Object e;
-    public float e0;
-    public kl2 f;
-    public boolean f0;
-    public boolean g0;
-    public final ArrayList h;
-    public tl2 h0;
-    public tl2 i0;
-    public ql2 j0;
-    public tl2 k0;
-    public boolean l0;
-    public Runnable m0;
-    public final ArrayList n;
-    public Runnable n0;
-    public boolean o0;
-    public long p0;
-    public boolean q0;
-    public tl2 r;
-    public boolean r0;
-    public tl2 s;
-    public hwb s0;
-    public zp8 t0;
-    public boolean u0;
-    public long v0;
-    public final Paint w;
-    public boolean w0;
-    private final Path x;
-    public final ql2 x0;
-    public final float[] y;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public abstract class ul2 {
+    public static final byte[] a = {0, 0, 0, 1};
+    public static final String[] b = {"", "A", "B", "C"};
+    public static final Pattern c = Pattern.compile("^\\D?(\\d+)$");
+    public static final byte[] d = {-75, 0, -112, 0, 1};
 
-    public ul2(Activity activity, tl0 tl0Var, FrameLayout frameLayout, j63 j63Var) {
-        super(activity);
-        this.c = new c29(new ql2(this, (byte) 1));
-        this.f = new kl2(".");
-        ArrayList arrayList = new ArrayList();
-        this.h = arrayList;
-        this.n = new ArrayList();
-        Paint paint = new Paint(1);
-        this.w = paint;
-        this.x = new Path();
-        this.y = new float[8];
-        this.I = new ql2(this, (byte) 2);
-        v43 v43Var = v43.h;
-        this.J = new mm(this, 0L, 320L, v43Var);
-        this.K = new mm[]{new mm(this, 0L, 320L, v43Var), new mm(this, 0L, 320L, v43Var), new mm(this, 0L, 320L, v43Var), new mm(this, 0L, 320L, v43Var), new mm(this, 0L, 320L, v43Var)};
-        this.L = new mm(this, 0L, 320L, v43Var);
-        this.M = new float[5];
-        this.N = new float[5];
-        this.Q = new RectF();
-        this.R = new Path();
-        this.T = true;
-        this.r0 = true;
-        this.u0 = true;
-        this.x0 = new ql2(this, (byte) 3);
-        this.H = tl0Var;
-        this.a = frameLayout;
-        this.b = j63Var;
-        setBackgroundColor(-14737633);
-        tl2 tl2Var = new tl2(this);
-        tl2Var.b((jl2) this.f.e.get(0), false);
-        tl2Var.m = true;
-        if (this.l0) {
-            tl2Var.c.I();
+    public static String a(int i, int i2, int i3, int i4, boolean z, int[] iArr) {
+        Object[] objArr = {b[i], Integer.valueOf(i2), Integer.valueOf(i3), Character.valueOf(z ? 'H' : 'L'), Integer.valueOf(i4)};
+        String str = jhc.a;
+        StringBuilder sb = new StringBuilder(String.format(Locale.US, "hvc1.%s%d.%X.%c%d", objArr));
+        int length = iArr.length;
+        while (length > 0 && iArr[length - 1] == 0) {
+            length--;
         }
-        arrayList.add(tl2Var);
-        this.r = tl2Var;
-        this.s = null;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setColor(-1);
-        paint.setStrokeWidth(hl.M(8.0f));
-        int M = hl.M(300.0f);
-        this.E = M;
-        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, M, 0.0f, new int[]{0, -1, -1, 0}, new float[]{0.0f, 0.2f, 0.8f, 1.0f}, Shader.TileMode.CLAMP);
-        this.F = linearGradient;
-        this.G = new Matrix();
-        paint.setShader(linearGradient);
-        setWillNotDraw(false);
+        for (int i5 = 0; i5 < length; i5++) {
+            sb.append(String.format(".%02X", Integer.valueOf(iArr[i5])));
+        }
+        return sb.toString();
     }
 
-    public static void c(Canvas canvas, Drawable drawable, RectF rectF, float f) {
-        if (drawable == null) {
-            return;
-        }
-        int intrinsicWidth = drawable.getIntrinsicWidth();
-        int intrinsicHeight = drawable.getIntrinsicHeight();
-        float max = Math.max(rectF.width() / intrinsicWidth, rectF.height() / intrinsicHeight);
-        canvas.save();
-        canvas.translate(rectF.centerX(), rectF.centerY());
-        canvas.clipRect((-rectF.width()) / 2.0f, (-rectF.height()) / 2.0f, rectF.width() / 2.0f, rectF.height() / 2.0f);
-        canvas.scale(max, max);
-        canvas.translate((-intrinsicWidth) / 2.0f, (-intrinsicHeight) / 2.0f);
-        drawable.setBounds(0, 0, intrinsicWidth, intrinsicHeight);
-        drawable.draw(canvas);
-        if (f > 0.0f) {
-            canvas.drawColor(xrb.p1(drawable.getAlpha() * f, -16777216));
-        }
-        canvas.restore();
-    }
-
-    public final boolean a() {
-        if (this.h0 == null) {
-            return false;
-        }
-        this.h0 = null;
-        this.f0 = false;
-        invalidate();
-        ql2 ql2Var = this.j0;
-        if (ql2Var == null) {
-            return true;
-        }
-        hl.r(ql2Var);
-        this.j0 = null;
-        return true;
-    }
-
-    public final void b() {
-        ArrayList arrayList = this.h;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((tl2) obj).a(null);
-        }
-        q();
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:34:0x0095, code lost:
-    
-        if (r10.m == false) goto L31;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0056  */
-    /* JADX WARN: Removed duplicated region for block: B:22:0x013f  */
-    /* JADX WARN: Removed duplicated region for block: B:24:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:52:0x00bd  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void d(Canvas canvas, RectF rectF, tl2 tl2Var) {
+    public static Pair b(kq4 kq4Var) {
         boolean z;
-        ImageView imageView;
-        CameraView cameraView;
-        if (hl.m0 && tl2Var == this.k0) {
-            return;
-        }
-        if (tl2Var == this.i0) {
-            mm mmVar = this.L;
-            if (mmVar.c > 0.0f) {
-                canvas.save();
-                this.R.rewind();
-                RectF rectF2 = hl.P;
-                rectF2.set(rectF);
-                rectF2.inset(hl.M(10.0f) * mmVar.c, hl.M(10.0f) * mmVar.c);
-                float M = hl.M(12.0f) * mmVar.c;
-                this.R.addRoundRect(rectF2, M, M, Path.Direction.CW);
-                canvas.clipPath(this.R);
-                z = true;
-                if (tl2Var != null) {
-                    ImageReceiver imageReceiver = tl2Var.c;
-                    if (tl2Var.n != null) {
-                        TextureView textureView = tl2Var.e;
-                        if (textureView == null || !tl2Var.f) {
-                            imageReceiver.i0(rectF.left, rectF.top, rectF.width(), rectF.height());
-                            if (!imageReceiver.h(canvas, null)) {
-                                CameraView cameraView2 = this.d;
-                                if (cameraView2 == null && this.T) {
-                                    c(canvas, this.S, rectF, 0.0f);
-                                } else {
-                                    g(0.0f, canvas, rectF, cameraView2);
-                                }
-                            }
-                        } else {
-                            g(0.0f, canvas, rectF, textureView);
-                        }
-                        if (z) {
-                            return;
-                        }
-                        canvas.restore();
-                        return;
-                    }
-                }
-                if (!hl.m0) {
-                    setCameraNeedsBlur(!this.o0);
-                    if (this.e == null || Build.VERSION.SDK_INT < 29 || !canvas.isHardwareAccelerated()) {
-                        g(0.75f, canvas, rectF, this.d);
-                    } else {
-                        RenderNode g = rm0.g(this.e);
-                        float max = Math.max(rectF.width() / g.getWidth(), rectF.height() / g.getHeight());
-                        canvas.save();
-                        canvas.translate(rectF.left, rectF.top);
-                        canvas.clipRect(0.0f, 0.0f, rectF.width(), rectF.height());
-                        canvas.scale(max, max);
-                        canvas.drawRenderNode(g);
-                        canvas.drawColor(1677721600);
-                        canvas.restore();
-                    }
-                    CameraView cameraView3 = this.d;
-                    if (cameraView3 != null && (imageView = cameraView3.blurredStubView) != null && imageView.getVisibility() == 0 && this.d.blurredStubView.getAlpha() > 0.0f) {
-                        g(0.4f, canvas, rectF, this.d.blurredStubView);
-                    }
-                    if (z) {
-                    }
-                }
-                cameraView = this.d;
-                if (cameraView == null || !this.T) {
-                    g((tl2Var == null && tl2Var.m) ? 0.0f : 0.4f, canvas, rectF, cameraView);
-                } else {
-                    c(canvas, this.S, rectF, (tl2Var == null || !tl2Var.m) ? 0.4f : 0.0f);
-                }
-                if (z) {
-                }
-            }
-        }
-        z = false;
-        if (tl2Var != null) {
-        }
-        if (!hl.m0) {
-        }
-        cameraView = this.d;
-        if (cameraView == null) {
-        }
-        g((tl2Var == null && tl2Var.m) ? 0.0f : 0.4f, canvas, rectF, cameraView);
-        if (z) {
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        double d;
-        float[] fArr;
-        float[] fArr2;
-        float f;
-        ArrayList arrayList;
-        float f2;
-        float f3;
-        RectF rectF;
-        float f4;
-        tl0 tl0Var;
-        tl2 tl2Var;
-        int i;
-        if (this.O == null || Build.VERSION.SDK_INT < 29 || !canvas.isHardwareAccelerated()) {
-            canvas2 = canvas;
-        } else {
-            RenderNode g = rm0.g(this.O);
-            g.setPosition(0, 0, getWidth(), getHeight());
-            canvas2 = g.beginRecording();
-        }
-        super.dispatchDraw(canvas2);
-        boolean i2 = i();
-        mm mmVar = this.J;
-        mm[] mmVarArr = this.K;
-        float f5 = 0.0f;
-        if (!i2 && !this.g0 && !this.f0) {
-            float f6 = mmVar.c;
-            kl2 kl2Var = this.f;
-            if (f6 == kl2Var.c && mmVarArr[0].c == kl2Var.d[0]) {
-                c29 c29Var = this.c;
-                if (!c29Var.b && c29Var.d.c <= 0.0f) {
-                    setCameraNeedsBlur(false);
-                    h(canvas);
-                    return;
-                }
-            }
-        }
-        if (this.o0) {
-            setCameraNeedsBlur(false);
-        }
-        canvas2.drawColor(-14737633);
-        float d2 = this.L.d(this.f0);
-        float e = mmVar.e(false, this.f.c);
-        int i3 = 0;
-        while (true) {
-            double d3 = i3;
-            d = e;
-            double ceil = Math.ceil(d);
-            fArr = this.N;
-            fArr2 = this.M;
-            if (d3 >= ceil) {
-                break;
-            }
-            fArr2[i3] = getMeasuredWidth();
-            fArr[i3] = 0.0f;
-            i3++;
-        }
-        int i4 = this.f.c;
-        while (true) {
-            f = 1.0f;
-            if (i4 >= mmVarArr.length) {
-                break;
-            }
-            mmVarArr[i4].e(false, 1.0f);
-            i4++;
-        }
-        int i5 = 0;
-        boolean z = false;
-        float f7 = 0.0f;
-        while (true) {
-            arrayList = this.h;
-            f2 = f;
-            int size = arrayList.size();
-            f3 = f5;
-            rectF = this.Q;
-            if (i5 >= size) {
-                break;
-            }
-            tl2 tl2Var2 = (tl2) arrayList.get(i5);
-            jl2 jl2Var = tl2Var2.h;
-            int i6 = jl2Var.c;
-            float f8 = d2;
-            int i7 = jl2Var.b;
-            float f9 = e;
-            mm[] mmVarArr2 = mmVarArr;
-            float e2 = mmVarArr[i6].e(false, jl2Var.a.d[i6]);
-            if (this.g0 || this.f0) {
-                i = i6;
-                hl.W1(tl2Var2.l, tl2Var2.j, tl2Var2.k, rectF);
-            } else {
-                i = i6;
-                rectF.set((getMeasuredWidth() / e2) * i7, (getMeasuredHeight() / f9) * i6, (getMeasuredWidth() / e2) * (i7 + 1), (getMeasuredHeight() / f9) * (i + 1));
-            }
-            fArr2[i] = Math.min(fArr2[i], rectF.left);
-            fArr[i] = Math.max(fArr[i], rectF.right);
-            f7 = Math.max(f7, rectF.bottom);
-            if (f8 <= f3 || tl2Var2 != this.i0) {
-                if (this.o0 && tl2Var2.d != null) {
-                    z = true;
-                }
-                d(canvas2, rectF, tl2Var2);
-            }
-            i5++;
-            f = f2;
-            f5 = f3;
-            d2 = f8;
-            e = f9;
-            mmVarArr = mmVarArr2;
-        }
-        float f10 = d2;
-        float f11 = e;
-        mm[] mmVarArr3 = mmVarArr;
-        int i8 = 0;
-        while (true) {
-            ArrayList arrayList2 = this.n;
-            if (i8 >= arrayList2.size()) {
-                break;
-            }
-            tl2 tl2Var3 = (tl2) arrayList2.get(i8);
-            jl2 jl2Var2 = tl2Var3.h;
-            int i9 = jl2Var2.c;
-            int i10 = jl2Var2.b;
-            int i11 = i8;
-            float e3 = mmVarArr3[i9].e(false, i9 >= this.f.d.length ? f2 : r13[i9]);
-            rectF.set((getMeasuredWidth() / e3) * i10, (getMeasuredHeight() / f11) * i9, (getMeasuredWidth() / e3) * (i10 + 1), (i9 + 1) * (getMeasuredHeight() / f11));
-            fArr2[i9] = Math.min(fArr2[i9], rectF.left);
-            fArr[i9] = Math.max(fArr[i9], rectF.right);
-            f7 = Math.max(f7, rectF.bottom);
-            if (this.o0 && tl2Var3.d != null) {
-                z = true;
-            }
-            d(canvas2, rectF, tl2Var3);
-            i8 = i11 + 1;
-        }
-        if (this.f0) {
-            f4 = f3;
-        } else {
-            int i12 = 0;
-            while (i12 < Math.ceil(d)) {
-                if (fArr2[i12] >= f3) {
-                    rectF.set(f3, (getMeasuredHeight() / f11) * i12, fArr2[i12], (getMeasuredHeight() / f11) * (i12 + 1));
-                    d(canvas2, rectF, null);
-                }
-                if (fArr[i12] < getMeasuredWidth()) {
-                    rectF.set(fArr[i12], (getMeasuredHeight() / f11) * i12, getMeasuredWidth(), (getMeasuredHeight() / f11) * (i12 + 1));
-                    d(canvas2, rectF, null);
-                }
-                i12++;
-                f3 = 0.0f;
-            }
-            if (f7 < getMeasuredHeight()) {
-                f4 = 0.0f;
-                rectF.set(0.0f, f7, getMeasuredWidth(), getMeasuredHeight());
-                d(canvas2, rectF, null);
-            } else {
-                f4 = 0.0f;
-            }
-        }
-        if (f10 > f4 && (tl2Var = this.i0) != null) {
-            jl2 jl2Var3 = tl2Var.h;
-            int i13 = jl2Var3.c;
-            int i14 = jl2Var3.b;
-            float e4 = mmVarArr3[i13].e(false, this.f.d[i13]);
-            if (this.f0) {
-                hl.W1(tl2Var.l, tl2Var.j, tl2Var.k, rectF);
-            } else {
-                rectF.set((getMeasuredWidth() / e4) * i14, (getMeasuredHeight() / f11) * i13, (getMeasuredWidth() / e4) * (i14 + 1), (getMeasuredHeight() / f11) * (i13 + 1));
-            }
-            canvas2.save();
-            canvas2.translate(hl.S1(this.b0, this.d0, tl2Var.l) * f10, hl.S1(this.c0, this.e0, tl2Var.l) * f10);
-            d(canvas2, rectF, tl2Var);
-            canvas2.restore();
-        }
-        for (int i15 = 0; i15 < arrayList.size(); i15++) {
-            tl2 tl2Var4 = (tl2) arrayList.get(i15);
-            jl2 jl2Var4 = tl2Var4.h;
-            float e5 = tl2Var4.b.e(false, 0.0f);
-            if (e5 > 0.0f) {
-                int i16 = jl2Var4.c;
-                int i17 = jl2Var4.c;
-                int i18 = jl2Var4.b;
-                float e6 = mmVarArr3[i16].e(false, jl2Var4.a.d[i16]);
-                if (this.g0 || this.f0) {
-                    hl.W1(tl2Var4.l, tl2Var4.j, tl2Var4.k, rectF);
-                } else {
-                    rectF.set((getMeasuredWidth() / e6) * i18, (getMeasuredHeight() / f11) * i17, (getMeasuredWidth() / e6) * (i18 + 1), (getMeasuredHeight() / f11) * (i17 + 1));
-                }
-                RectF rectF2 = hl.P;
-                rectF2.set(rectF);
-                rectF2.inset(hl.M(4.0f), hl.M(4.0f));
-                Matrix matrix = this.G;
-                matrix.reset();
-                float f12 = rectF.left;
-                int i19 = this.E;
-                matrix.postTranslate(hl.S1(((float) Math.sqrt((i19 * i19) << 1)) * (-1.4f), (float) Math.sqrt((rectF.height() * rectF.height()) + (rectF.width() * rectF.width())), f2 - e5) + f12, 0.0f);
-                matrix.postRotate(-25.0f);
-                this.F.setLocalMatrix(matrix);
-                Paint paint = this.w;
-                paint.setAlpha(lq7.d4);
-                this.x.rewind();
-                jl2 jl2Var5 = tl2Var4.h;
-                float M = (jl2Var5.b == 0 && jl2Var5.c == 0) ? hl.M(8.0f) : 0.0f;
-                float[] fArr3 = this.y;
-                fArr3[1] = M;
-                fArr3[0] = M;
-                jl2 jl2Var6 = tl2Var4.h;
-                float M2 = (jl2Var6.b == jl2Var6.a.b + (-1) && jl2Var6.c == 0) ? hl.M(8.0f) : 0.0f;
-                fArr3[2] = M2;
-                fArr3[1] = M2;
-                jl2 jl2Var7 = tl2Var4.h;
-                int i20 = jl2Var7.b;
-                kl2 kl2Var2 = jl2Var7.a;
-                float M3 = (i20 == kl2Var2.b + (-1) && jl2Var7.c == kl2Var2.c + (-1)) ? hl.M(8.0f) : 0.0f;
-                fArr3[4] = M3;
-                fArr3[3] = M3;
-                jl2 jl2Var8 = tl2Var4.h;
-                float M4 = (jl2Var8.b == 0 && jl2Var8.c == jl2Var8.a.c + (-1)) ? hl.M(8.0f) : 0.0f;
-                fArr3[6] = M4;
-                fArr3[5] = M4;
-                this.x.addRoundRect(rectF2, fArr3, Path.Direction.CW);
-                canvas2.drawPath(this.x, paint);
-            }
-        }
-        if (z && (tl0Var = this.H) != null) {
-            tl0Var.d();
-        }
-        h(canvas);
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:85:0x0239, code lost:
-    
-        if (a() != false) goto L83;
-     */
-    @Override // android.view.ViewGroup, android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        ArrayList arrayList;
-        mm[] mmVarArr;
-        RectF rectF;
-        boolean z;
-        tl2 tl2Var;
-        ql2 ql2Var;
-        if (!i() || this.o0) {
-            a();
-            return false;
-        }
-        boolean z2 = true;
-        if (motionEvent.getPointerCount() > 1) {
-            a();
-            return false;
-        }
-        float x = motionEvent.getX();
-        float y = motionEvent.getY();
-        mm mmVar = this.J;
-        float f = mmVar.c;
-        int i = 0;
-        while (true) {
-            arrayList = this.h;
-            int size = arrayList.size();
-            mmVarArr = this.K;
-            rectF = this.Q;
-            if (i >= size) {
-                z = z2;
-                tl2Var = null;
-                break;
-            }
-            tl2Var = (tl2) arrayList.get(i);
-            jl2 jl2Var = tl2Var.h;
-            int i2 = jl2Var.c;
-            int i3 = jl2Var.b;
-            float f2 = mmVarArr[i2].c;
-            z = z2;
-            rectF.set((getMeasuredWidth() / f2) * i3, (getMeasuredHeight() / f) * i2, (getMeasuredWidth() / f2) * (i3 + 1), (getMeasuredHeight() / f) * (i2 + 1));
-            if (rectF.contains(x, y)) {
-                break;
-            }
-            i++;
-            z2 = z;
-        }
-        if (motionEvent.getAction() == 0) {
-            this.W = motionEvent.getX();
-            this.a0 = motionEvent.getY();
-            byte b = 0;
-            this.f0 = false;
-            this.d0 = 0.0f;
-            this.b0 = 0.0f;
-            this.e0 = 0.0f;
-            this.c0 = 0.0f;
-            this.h0 = tl2Var;
-            if (tl2Var != null) {
-                ql2 ql2Var2 = new ql2(this, b);
-                this.j0 = ql2Var2;
-                hl.e3(ql2Var2, ViewConfiguration.getLongPressTimeout());
-            }
-        } else if (motionEvent.getAction() == 2) {
-            if (vxe.a(motionEvent.getX(), motionEvent.getY(), this.W, this.a0) > hl.e * 1.2f && (ql2Var = this.j0) != null) {
-                hl.r(ql2Var);
-                this.j0 = null;
-            }
-            if (!this.f0 && getFilledProgress() >= 1.0f && this.h0 != null && tl2Var != null && vxe.a(motionEvent.getX(), motionEvent.getY(), this.W, this.a0) > hl.e * 1.2f) {
-                this.f0 = z;
-                this.i0 = this.h0;
-                this.d0 = 0.0f;
-                this.b0 = 0.0f;
-                this.e0 = 0.0f;
-                this.c0 = 0.0f;
-                invalidate();
-                ql2 ql2Var3 = this.j0;
-                if (ql2Var3 != null) {
-                    hl.r(ql2Var3);
-                    this.j0 = null;
-                }
-            } else if (this.f0 && this.i0 != null) {
-                float x2 = motionEvent.getX();
-                float y2 = motionEvent.getY();
-                float f3 = mmVar.c;
-                int i4 = 0;
-                while (true) {
-                    if (i4 >= arrayList.size()) {
-                        i4 = -1;
-                        break;
-                    }
-                    jl2 jl2Var2 = ((tl2) arrayList.get(i4)).h;
-                    int i5 = jl2Var2.c;
-                    int i6 = jl2Var2.b;
-                    float f4 = mmVarArr[i5].c;
-                    rectF.set((getMeasuredWidth() / f4) * i6, (getMeasuredHeight() / f3) * i5, (getMeasuredWidth() / f4) * (i6 + 1), (getMeasuredHeight() / f3) * (i5 + 1));
-                    if (rectF.contains(x2, y2)) {
-                        break;
-                    }
-                    i4++;
-                }
-                int indexOf = arrayList.indexOf(this.i0);
-                if (i4 >= 0 && indexOf >= 0 && i4 != indexOf) {
-                    Collections.swap(arrayList, indexOf, i4);
-                    o(this.f);
-                    this.g0 = true;
-                    invalidate();
-                    float f5 = this.f.c;
-                    jl2 jl2Var3 = this.i0.h;
-                    int i7 = jl2Var3.c;
-                    int i8 = jl2Var3.b;
-                    float f6 = mmVarArr[i7].c;
-                    rectF.set((getMeasuredWidth() / f6) * i8, (getMeasuredHeight() / f5) * i7, (getMeasuredWidth() / f6) * (i8 + 1), (getMeasuredHeight() / f5) * (i7 + 1));
-                    this.b0 = this.d0;
-                    this.c0 = this.e0;
-                    this.W = rectF.centerX();
-                    this.a0 = rectF.centerY();
-                }
-                this.d0 = motionEvent.getX() - this.W;
-                this.e0 = motionEvent.getY() - this.a0;
-                invalidate();
-            } else if (this.h0 != tl2Var) {
-                this.h0 = null;
-                ql2 ql2Var4 = this.j0;
-                if (ql2Var4 != null) {
-                    hl.r(ql2Var4);
-                    this.j0 = null;
-                    return true;
-                }
-            }
-        } else {
-            boolean z3 = z;
-            if (motionEvent.getAction() == z3) {
-                if (this.h0 != null) {
-                    this.h0 = null;
-                    this.f0 = false;
-                    invalidate();
-                    ql2 ql2Var5 = this.j0;
-                    if (ql2Var5 == null) {
-                        return z3;
-                    }
-                    hl.r(ql2Var5);
-                    this.j0 = null;
-                    return z3;
-                }
-            } else if (motionEvent.getAction() == 3) {
-            }
-        }
-        return this.h0 != null || super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view == this.d && hl.m0) {
-            return false;
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override // iw5
-    public final void e(RectF rectF) {
-        tl2 tl2Var = this.k0;
-        if (tl2Var == null) {
-            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-            return;
-        }
-        jl2 jl2Var = tl2Var.h;
-        kl2 kl2Var = jl2Var.a;
-        int i = jl2Var.b;
-        int i2 = jl2Var.c;
-        float f = kl2Var.c;
-        float e = this.K[i2].e(false, kl2Var.d[i2]);
-        rectF.set((getMeasuredWidth() / e) * i, (getMeasuredHeight() / f) * i2, (getMeasuredWidth() / e) * (i + 1), (getMeasuredHeight() / f) * (i2 + 1));
-    }
-
-    @Override // iw5
-    public final void f(Canvas canvas, float f) {
-        tl2 tl2Var = this.k0;
-        if (tl2Var != null) {
-            jl2 jl2Var = tl2Var.h;
-            kl2 kl2Var = jl2Var.a;
-            int i = jl2Var.b;
-            int i2 = jl2Var.c;
-            float f2 = kl2Var.c;
-            float e = this.K[i2].e(false, kl2Var.d[i2]);
-            float measuredWidth = (getMeasuredWidth() / e) * i;
-            float measuredHeight = (getMeasuredHeight() / f2) * i2;
-            float measuredWidth2 = (getMeasuredWidth() / e) * (i + 1);
-            float measuredHeight2 = (getMeasuredHeight() / f2) * (i2 + 1);
-            RectF rectF = this.Q;
-            rectF.set(measuredWidth, measuredHeight, measuredWidth2, measuredHeight2);
-            d(canvas, rectF, this.k0);
-        }
-    }
-
-    public final void g(float f, Canvas canvas, RectF rectF, View view) {
-        c29 c29Var;
-        Bitmap bitmap;
-        if (view != null) {
-            float max = Math.max(rectF.width() / view.getWidth(), rectF.height() / view.getHeight());
-            canvas.save();
-            canvas.translate(rectF.centerX(), rectF.centerY());
-            canvas.clipRect((-rectF.width()) / 2.0f, (-rectF.height()) / 2.0f, rectF.width() / 2.0f, rectF.height() / 2.0f);
-            canvas.scale(max, max);
-            canvas.translate((-view.getWidth()) / 2.0f, (-view.getHeight()) / 2.0f);
-            if (hl.m0) {
-                TextureView textureView = view instanceof TextureView ? (TextureView) view : view instanceof CameraView ? ((CameraView) view).getTextureView() : null;
-                if (textureView != null && (bitmap = textureView.getBitmap()) != null) {
-                    canvas.scale(view.getWidth() / bitmap.getWidth(), view.getHeight() / bitmap.getHeight());
-                    canvas.drawBitmap(bitmap, 0.0f, 0.0f, (Paint) null);
-                }
-            } else {
-                view.draw(canvas);
-            }
-            if (f > 0.0f) {
-                canvas.drawColor(xrb.p1(view.getAlpha() * f, -16777216));
-            }
-            canvas.restore();
-            if (view != this.d || (c29Var = this.c) == null) {
-                return;
-            }
-            c29Var.a(canvas, rectF);
-        }
-    }
-
-    public Object getBlurRenderNode() {
-        Shader.TileMode tileMode;
-        if (this.O == null && Build.VERSION.SDK_INT >= 31) {
-            this.O = new RenderNode("CameraViewRenderNode");
-            RenderNode renderNode = new RenderNode("CameraViewRenderNodeBlur");
-            this.P = renderNode;
-            float M = hl.M(32.0f);
-            float M2 = hl.M(32.0f);
-            tileMode = Shader.TileMode.DECAL;
-            renderNode.setRenderEffect(RenderEffect.createBlurEffect(M, M2, tileMode));
-        }
-        return this.P;
-    }
-
-    public ArrayList<zbb> getContent() {
-        ArrayList<zbb> arrayList = new ArrayList<>();
-        ArrayList arrayList2 = this.h;
-        int size = arrayList2.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList2.get(i);
-            i++;
-            zbb zbbVar = ((tl2) obj).n;
-            if (zbbVar != null) {
-                arrayList.add(zbbVar);
-            }
-        }
-        return arrayList;
-    }
-
-    public tl2 getCurrent() {
-        return this.r;
-    }
-
-    public long getDuration() {
-        tl2 mainPart;
-        zbb zbbVar;
-        if (!this.o0 || (mainPart = getMainPart()) == null || (zbbVar = mainPart.n) == null) {
-            return 1L;
-        }
-        return Math.max(Math.min((long) ((zbbVar.W - zbbVar.V) * zbbVar.h0), 59500L), 1L);
-    }
-
-    public int getFilledCount() {
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.h;
-            if (i >= arrayList.size()) {
-                return i2;
-            }
-            if (((tl2) arrayList.get(i)).n != null) {
-                i2++;
-            }
-            i++;
-        }
-    }
-
-    public float getFilledProgress() {
-        return getFilledCount() / getTotalCount();
-    }
-
-    public kl2 getLayout() {
-        return this.f;
-    }
-
-    public tl2 getMainPart() {
-        tl2 tl2Var = null;
-        if (!this.o0) {
+        tl2 d2 = d(kq4Var);
+        if (d2 == null || !(z = d2.c)) {
             return null;
         }
-        ArrayList arrayList = this.h;
-        int size = arrayList.size();
-        int i = 0;
-        long j = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            tl2 tl2Var2 = (tl2) obj;
-            zbb zbbVar = tl2Var2.n;
-            if (zbbVar != null && zbbVar.K) {
-                long j2 = zbbVar.h0;
-                sl2 sl2Var = tl2Var2.d;
-                if (sl2Var != null && sl2Var.getDuration() > 0) {
-                    j2 = tl2Var2.d.getDuration();
-                }
-                if (j2 > j) {
-                    tl2Var = tl2Var2;
-                    j = j2;
-                }
-            }
+        x1f.p(z);
+        Integer valueOf = Integer.valueOf(d2.a);
+        x1f.p(z);
+        return new Pair(valueOf, Integer.valueOf(d2.b));
+    }
+
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    /* JADX WARN: Code restructure failed: missing block: B:105:0x013e, code lost:
+    
+        if (r13.equals("L60") == false) goto L100;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static tl2 c(String str, String[] strArr, en2 en2Var) {
+        int i;
+        Integer num = null;
+        if (strArr.length < 4) {
+            pp1.s("Ignoring malformed HEVC codec string: ", str, "CodecSpecificDataUtil");
+            return null;
         }
+        Matcher matcher = c.matcher(strArr[1]);
+        if (!matcher.matches()) {
+            pp1.s("Ignoring malformed HEVC codec string: ", str, "CodecSpecificDataUtil");
+            return null;
+        }
+        String group = matcher.group(1);
+        boolean equals = "1".equals(group);
+        char c2 = 6;
+        tl2 tl2Var = tl2.d;
+        if (equals) {
+            i = 1;
+        } else {
+            if (!"2".equals(group)) {
+                pp1.s("Unknown HEVC profile string: ", group, "CodecSpecificDataUtil");
+                return tl2Var;
+            }
+            i = (en2Var == null || en2Var.c != 6) ? 2 : 4096;
+        }
+        String str2 = strArr[3];
+        str2.getClass();
+        switch (str2.hashCode()) {
+            case 70821:
+                if (str2.equals("H30")) {
+                    c2 = 0;
+                    break;
+                }
+                c2 = 65535;
+                break;
+            case 70914:
+                if (str2.equals("H60")) {
+                    c2 = 1;
+                    break;
+                }
+                c2 = 65535;
+                break;
+            case 70917:
+                if (str2.equals("H63")) {
+                    c2 = 2;
+                    break;
+                }
+                c2 = 65535;
+                break;
+            case 71007:
+                if (str2.equals("H90")) {
+                    c2 = 3;
+                    break;
+                }
+                c2 = 65535;
+                break;
+            case 71010:
+                if (str2.equals("H93")) {
+                    c2 = 4;
+                    break;
+                }
+                c2 = 65535;
+                break;
+            case 74665:
+                if (str2.equals("L30")) {
+                    c2 = 5;
+                    break;
+                }
+                c2 = 65535;
+                break;
+            case 74758:
+                break;
+            case 74761:
+                if (str2.equals("L63")) {
+                    c2 = 7;
+                    break;
+                }
+                c2 = 65535;
+                break;
+            case 74851:
+                if (str2.equals("L90")) {
+                    c2 = '\b';
+                    break;
+                }
+                c2 = 65535;
+                break;
+            case 74854:
+                if (str2.equals("L93")) {
+                    c2 = '\t';
+                    break;
+                }
+                c2 = 65535;
+                break;
+            case 2193639:
+                if (str2.equals("H120")) {
+                    c2 = '\n';
+                    break;
+                }
+                c2 = 65535;
+                break;
+            case 2193642:
+                if (str2.equals("H123")) {
+                    c2 = 11;
+                    break;
+                }
+                c2 = 65535;
+                break;
+            case 2193732:
+                if (str2.equals("H150")) {
+                    c2 = '\f';
+                    break;
+                }
+                c2 = 65535;
+                break;
+            case 2193735:
+                if (str2.equals("H153")) {
+                    c2 = '\r';
+                    break;
+                }
+                c2 = 65535;
+                break;
+            case 2193738:
+                if (str2.equals("H156")) {
+                    c2 = 14;
+                    break;
+                }
+                c2 = 65535;
+                break;
+            case 2193825:
+                if (str2.equals("H180")) {
+                    c2 = 15;
+                    break;
+                }
+                c2 = 65535;
+                break;
+            case 2193828:
+                if (str2.equals("H183")) {
+                    c2 = 16;
+                    break;
+                }
+                c2 = 65535;
+                break;
+            case 2193831:
+                if (str2.equals("H186")) {
+                    c2 = 17;
+                    break;
+                }
+                c2 = 65535;
+                break;
+            case 2312803:
+                if (str2.equals("L120")) {
+                    c2 = 18;
+                    break;
+                }
+                c2 = 65535;
+                break;
+            case 2312806:
+                if (str2.equals("L123")) {
+                    c2 = 19;
+                    break;
+                }
+                c2 = 65535;
+                break;
+            case 2312896:
+                if (str2.equals("L150")) {
+                    c2 = 20;
+                    break;
+                }
+                c2 = 65535;
+                break;
+            case 2312899:
+                if (str2.equals("L153")) {
+                    c2 = 21;
+                    break;
+                }
+                c2 = 65535;
+                break;
+            case 2312902:
+                if (str2.equals("L156")) {
+                    c2 = 22;
+                    break;
+                }
+                c2 = 65535;
+                break;
+            case 2312989:
+                if (str2.equals("L180")) {
+                    c2 = 23;
+                    break;
+                }
+                c2 = 65535;
+                break;
+            case 2312992:
+                if (str2.equals("L183")) {
+                    c2 = 24;
+                    break;
+                }
+                c2 = 65535;
+                break;
+            case 2312995:
+                if (str2.equals("L186")) {
+                    c2 = 25;
+                    break;
+                }
+                c2 = 65535;
+                break;
+            default:
+                c2 = 65535;
+                break;
+        }
+        switch (c2) {
+            case 0:
+                num = 2;
+                break;
+            case 1:
+                num = 8;
+                break;
+            case 2:
+                num = 32;
+                break;
+            case 3:
+                num = 128;
+                break;
+            case 4:
+                num = 512;
+                break;
+            case 5:
+                num = 1;
+                break;
+            case 6:
+                num = 4;
+                break;
+            case 7:
+                num = 16;
+                break;
+            case '\b':
+                num = 64;
+                break;
+            case '\t':
+                num = 256;
+                break;
+            case '\n':
+                num = 2048;
+                break;
+            case 11:
+                num = Integer.valueOf(TLObject.FLAG_13);
+                break;
+            case '\f':
+                num = 32768;
+                break;
+            case '\r':
+                num = 131072;
+                break;
+            case 14:
+                num = Integer.valueOf(TLObject.FLAG_19);
+                break;
+            case 15:
+                num = Integer.valueOf(TLObject.FLAG_21);
+                break;
+            case 16:
+                num = Integer.valueOf(TLObject.FLAG_23);
+                break;
+            case 17:
+                num = 33554432;
+                break;
+            case 18:
+                num = 1024;
+                break;
+            case 19:
+                num = Integer.valueOf(TLObject.FLAG_12);
+                break;
+            case 20:
+                num = Integer.valueOf(TLObject.FLAG_14);
+                break;
+            case 21:
+                num = 65536;
+                break;
+            case 22:
+                num = 262144;
+                break;
+            case 23:
+                num = Integer.valueOf(TLObject.FLAG_20);
+                break;
+            case 24:
+                num = Integer.valueOf(TLObject.FLAG_22);
+                break;
+            case 25:
+                num = 16777216;
+                break;
+        }
+        if (num != null) {
+            return new tl2(i, num.intValue(), true);
+        }
+        ald.f("CodecSpecificDataUtil", "Unknown HEVC level string: ".concat(str2));
         return tl2Var;
     }
 
-    public tl2 getNext() {
-        return this.s;
-    }
-
-    public ArrayList<Integer> getOrder() {
-        ArrayList<Integer> arrayList = new ArrayList<>();
-        int i = 0;
-        while (true) {
-            ArrayList arrayList2 = this.h;
-            if (i >= arrayList2.size()) {
-                return arrayList;
-            }
-            i = se4.g(((tl2) arrayList2.get(i)).a, i, 1, arrayList);
-        }
-    }
-
-    public long getPosition() {
-        if (!this.o0) {
-            return 0L;
-        }
-        if (!this.r0) {
-            return this.v0;
-        }
-        long currentTimeMillis = System.currentTimeMillis();
-        long j = currentTimeMillis - this.p0;
-        if (j > getDuration()) {
-            this.p0 = currentTimeMillis - (j % getDuration());
-        }
-        return j;
-    }
-
-    public long getPositionWithOffset() {
-        long j = 0;
-        if (!this.o0) {
-            return 0L;
-        }
-        getPosition();
-        tl2 mainPart = getMainPart();
-        if (mainPart != null) {
-            zbb zbbVar = mainPart.n;
-            j = zbbVar.X + ((long) (zbbVar.V * zbbVar.h0));
-        }
-        return getPosition() + j;
-    }
-
-    public int getTotalCount() {
-        return this.h.size();
-    }
-
-    public final void h(Canvas canvas) {
-        if (this.O == null || Build.VERSION.SDK_INT < 29 || !canvas.isHardwareAccelerated()) {
-            return;
-        }
-        RenderNode g = rm0.g(this.O);
-        g.endRecording();
-        canvas.drawRenderNode(g);
-        Object obj = this.P;
-        if (obj != null) {
-            RenderNode g2 = rm0.g(obj);
-            g2.setPosition(0, 0, getWidth(), getHeight());
-            g2.beginRecording().drawRenderNode(g);
-            g2.endRecording();
-        }
-    }
-
-    public final boolean i() {
-        return this.f.e.size() > 1;
-    }
-
-    public final void j(RectF rectF, jl2 jl2Var) {
-        int measuredWidth = getMeasuredWidth();
-        int measuredHeight = getMeasuredHeight();
-        if (measuredWidth <= 0 || measuredHeight <= 0) {
-            Point point = hl.q;
-            measuredWidth = point.x;
-            measuredHeight = point.y;
-        }
-        int[] iArr = jl2Var.a.d;
-        int i = jl2Var.c;
-        float f = measuredWidth / iArr[i];
-        float f2 = measuredHeight / r1.c;
-        rectF.set(jl2Var.b * f, i * f2, f * (r6 + 1), f2 * (i + 1));
-    }
-
-    public final void k(RectF rectF, jl2 jl2Var) {
-        int measuredWidth = getMeasuredWidth();
-        int measuredHeight = getMeasuredHeight();
-        if (measuredWidth <= 0 || measuredHeight <= 0) {
-            Point point = hl.q;
-            int i = point.x;
-            measuredHeight = point.y;
-            measuredWidth = i;
-        }
-        j(rectF, jl2Var);
-        float f = rectF.left;
-        boolean z = f <= 0.0f;
-        float f2 = rectF.top;
-        boolean z2 = f2 <= 0.0f;
-        float f3 = measuredWidth;
-        boolean z3 = rectF.right >= f3;
-        float f4 = measuredHeight;
-        boolean z4 = rectF.bottom >= f4;
-        if (z && z3 && !z2 && !z4) {
-            rectF.offset(0.0f, f4 - f2);
-            return;
-        }
-        if (z2 && z4 && !z && !z3) {
-            rectF.offset(0.0f, f3 - f);
-            return;
-        }
-        if (z3 && !z) {
-            rectF.offset(rectF.width(), 0.0f);
-        }
-        if (!z4 || z2) {
-            return;
-        }
-        rectF.offset(0.0f, rectF.height());
-    }
-
-    public final boolean l(zbb zbbVar) {
-        if (zbbVar.K) {
-            ArrayList arrayList = this.h;
-            int size = arrayList.size();
-            int i = 0;
-            while (true) {
-                if (i >= size) {
-                    break;
-                }
-                Object obj = arrayList.get(i);
-                i++;
-                zbb zbbVar2 = ((tl2) obj).n;
-                if (zbbVar2 != null && zbbVar2.K && zbbVar2.P > 0.0f) {
-                    zbbVar.P = 0.0f;
-                    break;
-                }
-            }
-        }
-        tl2 tl2Var = this.r;
-        if (tl2Var != null) {
-            tl2Var.a(zbbVar);
-        }
-        q();
-        requestLayout();
-        return this.r == null;
-    }
-
-    public final void m(long j, boolean z) {
-        if (this.o0) {
-            long k = Utilities.k(j, getDuration(), 0L);
-            if (!this.r0) {
-                this.v0 = k;
-            }
-            this.p0 = System.currentTimeMillis() - k;
-            this.q0 = z;
-            if (this.o0) {
-                ql2 ql2Var = this.x0;
-                hl.r(ql2Var);
-                ql2Var.run();
-            }
-        }
-    }
-
-    public final void n(zbb zbbVar) {
-        if (zbbVar == null || zbbVar.T == null) {
-            b();
-            return;
-        }
-        o(zbbVar.S);
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.h;
-            if (i >= arrayList.size()) {
-                return;
-            }
-            ((tl2) arrayList.get(i)).a((zbb) zbbVar.T.get(i));
-            i++;
-        }
-    }
-
-    public final void o(kl2 kl2Var) {
-        if (kl2Var == null) {
-            kl2Var = new kl2(".");
-        }
-        ArrayList arrayList = kl2Var.e;
-        this.f = kl2Var;
-        ql2 ql2Var = this.I;
-        hl.r(ql2Var);
-        int i = 0;
-        while (true) {
-            int size = arrayList.size();
-            ArrayList arrayList2 = this.h;
-            if (i >= Math.max(size, arrayList2.size())) {
-                q();
-                invalidate();
-                hl.e3(ql2Var, 360L);
-                return;
-            }
-            jl2 jl2Var = i < arrayList.size() ? (jl2) arrayList.get(i) : null;
-            tl2 tl2Var = i < arrayList2.size() ? (tl2) arrayList2.get(i) : null;
-            if (tl2Var == null && jl2Var != null) {
-                tl2 tl2Var2 = new tl2(this);
-                if (this.l0) {
-                    tl2Var2.c.I();
-                }
-                tl2Var2.b(jl2Var, true);
-                arrayList2.add(tl2Var2);
-            } else if (jl2Var != null) {
-                tl2Var.b(jl2Var, true);
-            } else if (tl2Var != null) {
-                this.n.add(tl2Var);
-                arrayList2.remove(tl2Var);
-                tl2Var.b(null, true);
-                i--;
-            }
-            i++;
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.h;
-            if (i >= arrayList.size()) {
-                this.l0 = true;
-                return;
-            } else {
-                ((tl2) arrayList.get(i)).c.I();
-                i++;
-            }
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.h;
-            if (i >= arrayList.size()) {
-                this.l0 = false;
-                hl.r(this.x0);
-                return;
-            } else {
-                ((tl2) arrayList.get(i)).c.K();
-                i++;
-            }
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        tl2 tl2Var;
-        zbb zbbVar;
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    /* JADX WARN: Code restructure failed: missing block: B:237:0x03e7, code lost:
+    
+        if (r1.equals("H83") != false) goto L255;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:420:0x0664, code lost:
+    
+        if (r1.equals("mp4a") == false) goto L464;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:298:0x0532  */
+    /* JADX WARN: Removed duplicated region for block: B:300:0x0538  */
+    /* JADX WARN: Removed duplicated region for block: B:397:0x0625 A[Catch: NumberFormatException -> 0x063d, TryCatch #3 {NumberFormatException -> 0x063d, blocks: (B:381:0x05d8, B:383:0x05ec, B:394:0x060a, B:397:0x0625, B:399:0x0635), top: B:380:0x05d8 }] */
+    /* JADX WARN: Removed duplicated region for block: B:399:0x0635 A[Catch: NumberFormatException -> 0x063d, TRY_LEAVE, TryCatch #3 {NumberFormatException -> 0x063d, blocks: (B:381:0x05d8, B:383:0x05ec, B:394:0x060a, B:397:0x0625, B:399:0x0635), top: B:380:0x05d8 }] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static tl2 d(kq4 kq4Var) {
+        char c2;
+        int i;
+        int i2;
         int i3;
         int i4;
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        setMeasuredDimension(size, size2);
-        for (int i5 = 0; i5 < getChildCount(); i5++) {
-            View childAt = getChildAt(i5);
-            if (childAt == this.d) {
-                childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
-            } else {
-                int i6 = 0;
-                while (true) {
-                    ArrayList arrayList = this.h;
-                    if (i6 >= arrayList.size()) {
-                        tl2Var = null;
+        int i5;
+        int i6;
+        int parseInt;
+        int parseInt2;
+        int i7;
+        int i8;
+        int i9;
+        int i10;
+        int i11;
+        int i12;
+        int i13;
+        int i14;
+        int i15;
+        char c3;
+        char c4;
+        Integer num;
+        char c5;
+        Integer num2 = 1024;
+        Integer valueOf = Integer.valueOf(TLObject.FLAG_12);
+        String str = kq4Var.l;
+        String str2 = kq4Var.l;
+        if (str == null) {
+            return null;
+        }
+        String[] split = str.split("\\.");
+        boolean equals = "video/dolby-vision".equals(kq4Var.t);
+        tl2 tl2Var = tl2.d;
+        char c6 = 3;
+        if (equals) {
+            if (split.length < 3) {
+                pp1.s("Ignoring malformed Dolby Vision codec string: ", str2, "CodecSpecificDataUtil");
+                return null;
+            }
+            Matcher matcher = c.matcher(split[1]);
+            if (!matcher.matches()) {
+                pp1.s("Ignoring malformed Dolby Vision codec string: ", str2, "CodecSpecificDataUtil");
+                return null;
+            }
+            String group = matcher.group(1);
+            group.getClass();
+            switch (group.hashCode()) {
+                case 1536:
+                    if (group.equals("00")) {
+                        c4 = 0;
                         break;
-                    } else {
-                        if (childAt == ((tl2) arrayList.get(i6)).e) {
-                            tl2Var = (tl2) arrayList.get(i6);
-                            break;
-                        }
-                        i6++;
                     }
-                }
-                if (tl2Var == null || (zbbVar = tl2Var.n) == null || (i3 = zbbVar.k0) <= 0 || (i4 = zbbVar.l0) <= 0) {
-                    childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
-                } else {
-                    if (zbbVar.Q % 90 == 1) {
-                        i4 = i3;
-                        i3 = i4;
+                    c4 = 65535;
+                    break;
+                case 1537:
+                    if (group.equals("01")) {
+                        c4 = 1;
+                        break;
                     }
-                    float f = i3;
-                    float f2 = i4;
-                    float min = Math.min(1.0f, Math.max(f / size, f2 / size2));
-                    childAt.measure(View.MeasureSpec.makeMeasureSpec((int) (f * min), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((int) (f2 * min), TLObject.FLAG_30));
-                }
+                    c4 = 65535;
+                    break;
+                case 1538:
+                    if (group.equals("02")) {
+                        c4 = 2;
+                        break;
+                    }
+                    c4 = 65535;
+                    break;
+                case 1539:
+                    if (group.equals("03")) {
+                        c4 = 3;
+                        break;
+                    }
+                    c4 = 65535;
+                    break;
+                case 1540:
+                    if (group.equals("04")) {
+                        c4 = 4;
+                        break;
+                    }
+                    c4 = 65535;
+                    break;
+                case 1541:
+                    if (group.equals("05")) {
+                        c4 = 5;
+                        break;
+                    }
+                    c4 = 65535;
+                    break;
+                case 1542:
+                    if (group.equals("06")) {
+                        c4 = 6;
+                        break;
+                    }
+                    c4 = 65535;
+                    break;
+                case 1543:
+                    if (group.equals("07")) {
+                        c4 = 7;
+                        break;
+                    }
+                    c4 = 65535;
+                    break;
+                case 1544:
+                    if (group.equals("08")) {
+                        c4 = '\b';
+                        break;
+                    }
+                    c4 = 65535;
+                    break;
+                case 1545:
+                    if (group.equals("09")) {
+                        c4 = '\t';
+                        break;
+                    }
+                    c4 = 65535;
+                    break;
+                case 1567:
+                    if (group.equals("10")) {
+                        c4 = '\n';
+                        break;
+                    }
+                    c4 = 65535;
+                    break;
+                default:
+                    c4 = 65535;
+                    break;
             }
-        }
-    }
-
-    public final void p() {
-        CameraView cameraView = this.d;
-        boolean z = cameraView != null && this.V;
-        if (z == (this.e != null)) {
-            return;
-        }
-        if (z) {
-            this.e = cameraView.getBlurRenderNode();
-        } else {
-            this.e = null;
-        }
-    }
-
-    public final void q() {
-        ArrayList arrayList;
-        this.r = null;
-        this.s = null;
-        int i = 0;
-        while (true) {
-            arrayList = this.h;
-            if (i >= arrayList.size()) {
-                break;
+            switch (c4) {
+                case 0:
+                    num = 1;
+                    break;
+                case 1:
+                    num = 2;
+                    break;
+                case 2:
+                    num = 4;
+                    break;
+                case 3:
+                    num = 8;
+                    break;
+                case 4:
+                    num = 16;
+                    break;
+                case 5:
+                    num = 32;
+                    break;
+                case 6:
+                    num = 64;
+                    break;
+                case 7:
+                    num = 128;
+                    break;
+                case '\b':
+                    num = 256;
+                    break;
+                case '\t':
+                    num = 512;
+                    break;
+                case '\n':
+                    num = num2;
+                    break;
+                default:
+                    num = null;
+                    break;
             }
-            tl2 tl2Var = (tl2) arrayList.get(i);
-            if (tl2Var.n == null) {
-                if (this.r != null) {
-                    this.s = tl2Var;
+            if (num == null) {
+                ald.f("CodecSpecificDataUtil", "Unknown Dolby Vision profile string: ".concat(group));
+                return tl2Var;
+            }
+            String str3 = split[2];
+            str3.getClass();
+            switch (str3.hashCode()) {
+                case 1537:
+                    if (str3.equals("01")) {
+                        c5 = 0;
+                        break;
+                    }
+                    c5 = 65535;
+                    break;
+                case 1538:
+                    if (str3.equals("02")) {
+                        c5 = 1;
+                        break;
+                    }
+                    c5 = 65535;
+                    break;
+                case 1539:
+                    if (str3.equals("03")) {
+                        c5 = 2;
+                        break;
+                    }
+                    c5 = 65535;
+                    break;
+                case 1540:
+                    if (str3.equals("04")) {
+                        c5 = 3;
+                        break;
+                    }
+                    c5 = 65535;
+                    break;
+                case 1541:
+                    if (str3.equals("05")) {
+                        c5 = 4;
+                        break;
+                    }
+                    c5 = 65535;
+                    break;
+                case 1542:
+                    if (str3.equals("06")) {
+                        c5 = 5;
+                        break;
+                    }
+                    c5 = 65535;
+                    break;
+                case 1543:
+                    if (str3.equals("07")) {
+                        c5 = 6;
+                        break;
+                    }
+                    c5 = 65535;
+                    break;
+                case 1544:
+                    if (str3.equals("08")) {
+                        c5 = 7;
+                        break;
+                    }
+                    c5 = 65535;
+                    break;
+                case 1545:
+                    if (str3.equals("09")) {
+                        c5 = '\b';
+                        break;
+                    }
+                    c5 = 65535;
+                    break;
+                case 1567:
+                    if (str3.equals("10")) {
+                        c5 = '\t';
+                        break;
+                    }
+                    c5 = 65535;
+                    break;
+                case 1568:
+                    if (str3.equals("11")) {
+                        c5 = '\n';
+                        break;
+                    }
+                    c5 = 65535;
+                    break;
+                case 1569:
+                    if (str3.equals("12")) {
+                        c5 = 11;
+                        break;
+                    }
+                    c5 = 65535;
+                    break;
+                case 1570:
+                    if (str3.equals("13")) {
+                        c5 = '\f';
+                        break;
+                    }
+                    c5 = 65535;
+                    break;
+                default:
+                    c5 = 65535;
+                    break;
+            }
+            switch (c5) {
+                case 0:
+                    num2 = 1;
+                    break;
+                case 1:
+                    num2 = 2;
+                    break;
+                case 2:
+                    num2 = 4;
+                    break;
+                case 3:
+                    num2 = 8;
+                    break;
+                case 4:
+                    num2 = 16;
+                    break;
+                case 5:
+                    num2 = 32;
+                    break;
+                case 6:
+                    num2 = 64;
+                    break;
+                case 7:
+                    num2 = 128;
+                    break;
+                case '\b':
+                    num2 = 256;
+                    break;
+                case '\t':
+                    num2 = 512;
+                    break;
+                case '\n':
+                    break;
+                case 11:
+                    num2 = 2048;
+                    break;
+                case '\f':
+                    num2 = valueOf;
+                    break;
+                default:
+                    num2 = null;
+                    break;
+            }
+            if (num2 != null) {
+                return new tl2(num.intValue(), num2.intValue(), true);
+            }
+            ald.f("CodecSpecificDataUtil", "Unknown Dolby Vision level string: ".concat(str3));
+            return null;
+        }
+        String str4 = split[0];
+        str4.getClass();
+        switch (str4.hashCode()) {
+            case 2986313:
+                if (str4.equals("ac-4")) {
+                    c2 = 0;
                     break;
                 }
-                this.r = tl2Var;
-            }
-            i++;
-        }
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            tl2 tl2Var2 = (tl2) arrayList.get(i2);
-            tl2Var2.m = tl2Var2 == this.r;
-        }
-    }
-
-    public void setCameraNeedsBlur(boolean z) {
-        if (this.V == z) {
-            return;
-        }
-        this.V = z;
-        p();
-    }
-
-    public void setCameraThumb(Drawable drawable) {
-        this.S = drawable;
-        invalidate();
-    }
-
-    public void setCameraThumbVisible(boolean z) {
-        this.T = z;
-        invalidate();
-    }
-
-    public void setCameraView(CameraView cameraView) {
-        CameraView cameraView2 = this.d;
-        byte b = 1;
-        if (cameraView2 != cameraView && cameraView2 != null) {
-            cameraView2.unlistenDraw(new ql2(this, b));
-            hl.C2(this.d);
-            this.d = null;
-            p();
-        }
-        this.d = cameraView;
-        if (cameraView != null) {
-            addView(cameraView, rwe.e(-1, -1, lq7.D1));
-        }
-        CameraView cameraView3 = this.d;
-        if (cameraView3 != null) {
-            cameraView3.unlistenDraw(new ql2(this, b));
-        }
-        this.d = cameraView;
-        if (cameraView != null) {
-            cameraView.listenDraw(new ql2(this, b));
-        }
-        p();
-        invalidate();
-    }
-
-    public void setCancelGestures(Runnable runnable) {
-        this.m0 = runnable;
-    }
-
-    public void setMuted(boolean z) {
-        if (this.w0 == z) {
-            return;
-        }
-        this.w0 = z;
-    }
-
-    public void setOnCameraThumbClick(Runnable runnable) {
-        this.U = runnable;
-    }
-
-    public void setPlaying(boolean z) {
-        boolean z2 = this.u0;
-        this.u0 = true;
-        if (this.r0 != z) {
-            this.r0 = z;
-            if (!z) {
-                this.v0 = getPosition();
-            } else if (z2) {
-                m(this.v0, false);
-            } else {
-                this.q0 = false;
-            }
-            if (this.o0) {
-                ql2 ql2Var = this.x0;
-                hl.r(ql2Var);
-                ql2Var.run();
-            }
-        }
-    }
-
-    public void setPreview(boolean z) {
-        if (this.o0 != z) {
-            this.o0 = z;
-            ArrayList arrayList = this.h;
-            int i = 0;
-            if (z) {
-                tl0 tl0Var = this.H;
-                if (tl0Var != null) {
-                    tl0Var.d();
+                c2 = 65535;
+                break;
+            case 3001066:
+                if (str4.equals("apv1")) {
+                    c2 = 1;
+                    break;
                 }
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    ((tl2) arrayList.get(i2)).a = i2;
+                c2 = 65535;
+                break;
+            case 3004662:
+                if (str4.equals("av01")) {
+                    c2 = 2;
+                    break;
                 }
-            }
-            this.q0 = false;
-            this.v0 = 0L;
-            int size = arrayList.size();
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                tl2 tl2Var = (tl2) obj;
-                sl2 sl2Var = tl2Var.d;
-                if (sl2Var != null) {
-                    sl2Var.setAudioEnabled(z, true);
-                    if (!z || this.r0) {
-                        tl2Var.d.play();
-                    } else {
-                        tl2Var.d.pause();
+                c2 = 65535;
+                break;
+            case 3006243:
+                if (str4.equals("avc1")) {
+                    c2 = 3;
+                    break;
+                }
+                c2 = 65535;
+                break;
+            case 3006244:
+                if (str4.equals("avc2")) {
+                    c2 = 4;
+                    break;
+                }
+                c2 = 65535;
+                break;
+            case 3199032:
+                if (str4.equals("hev1")) {
+                    c2 = 5;
+                    break;
+                }
+                c2 = 65535;
+                break;
+            case 3214780:
+                if (str4.equals("hvc1")) {
+                    c2 = 6;
+                    break;
+                }
+                c2 = 65535;
+                break;
+            case 3224753:
+                if (str4.equals("iamf")) {
+                    c2 = 7;
+                    break;
+                }
+                c2 = 65535;
+                break;
+            case 3356560:
+                if (str4.equals("mp4a")) {
+                    c2 = '\b';
+                    break;
+                }
+                c2 = 65535;
+                break;
+            case 3475740:
+                if (str4.equals("s263")) {
+                    c2 = '\t';
+                    break;
+                }
+                c2 = 65535;
+                break;
+            case 3624515:
+                if (str4.equals("vp09")) {
+                    c2 = '\n';
+                    break;
+                }
+                c2 = 65535;
+                break;
+            case 3631854:
+                if (str4.equals("vvc1")) {
+                    c2 = 11;
+                    break;
+                }
+                c2 = 65535;
+                break;
+            case 3632040:
+                if (str4.equals("vvi1")) {
+                    c2 = '\f';
+                    break;
+                }
+                c2 = 65535;
+                break;
+            default:
+                c2 = 65535;
+                break;
+        }
+        switch (c2) {
+            case 0:
+                int i16 = 8;
+                if (split.length != 4) {
+                    pp1.s("Ignoring malformed AC-4 codec string: ", str2, "CodecSpecificDataUtil");
+                    break;
+                } else {
+                    try {
+                        int parseInt3 = Integer.parseInt(split[1]);
+                        int parseInt4 = Integer.parseInt(split[2]);
+                        int parseInt5 = Integer.parseInt(split[3]);
+                        if (parseInt3 == 0) {
+                            if (parseInt4 == 0) {
+                                i = nr7.f4;
+                            }
+                            i = -1;
+                        } else if (parseInt3 != 1) {
+                            if (parseInt3 == 2) {
+                                if (parseInt4 == 1) {
+                                    i = 1026;
+                                } else if (parseInt4 == 2) {
+                                    i = 1028;
+                                }
+                            }
+                            i = -1;
+                        } else if (parseInt4 == 0) {
+                            i = 513;
+                        } else {
+                            if (parseInt4 == 1) {
+                                i = 514;
+                            }
+                            i = -1;
+                        }
+                        if (i != -1) {
+                            if (parseInt5 == 0) {
+                                i16 = 1;
+                            } else if (parseInt5 == 1) {
+                                i16 = 2;
+                            } else if (parseInt5 == 2) {
+                                i16 = 4;
+                            } else if (parseInt5 != 3) {
+                                i16 = parseInt5 != 4 ? -1 : 16;
+                            }
+                            if (i16 != -1) {
+                                break;
+                            } else {
+                                m00.p(parseInt5, "Unknown AC-4 level: ", "CodecSpecificDataUtil");
+                                break;
+                            }
+                        } else {
+                            ald.f("CodecSpecificDataUtil", "Unknown AC-4 profile: " + parseInt3 + "." + parseInt4);
+                            break;
+                        }
+                    } catch (NumberFormatException unused) {
+                        pp1.s("Ignoring malformed AC-4 codec string: ", str2, "CodecSpecificDataUtil");
+                        return null;
                     }
                 }
-            }
-            ql2 ql2Var = this.x0;
-            hl.r(ql2Var);
-            if (z) {
-                this.p0 = System.currentTimeMillis();
-                hl.e3(ql2Var, (long) (1000.0f / hl.r));
+            case 1:
+                if (split.length < 4) {
+                    pp1.s("Ignoring malformed APV codec string: ", str2, "CodecSpecificDataUtil");
+                    break;
+                } else {
+                    try {
+                        int parseInt6 = Integer.parseInt(split[1].substring(4));
+                        int parseInt7 = Integer.parseInt(split[2].substring(4));
+                        int parseInt8 = Integer.parseInt(split[3].substring(4));
+                        if (parseInt6 != 33) {
+                            if (parseInt6 != 44) {
+                                m00.p(parseInt6, "Unrecognized APV profile: ", "CodecSpecificDataUtil");
+                                break;
+                            } else {
+                                i2 = 8192;
+                            }
+                        } else {
+                            i2 = 1;
+                        }
+                        switch (parseInt7) {
+                            case nr7.S /* 30 */:
+                                if (parseInt8 == 0) {
+                                    i3 = nr7.f4;
+                                    break;
+                                } else if (parseInt8 == 1) {
+                                    i3 = nr7.g4;
+                                    break;
+                                } else if (parseInt8 == 2) {
+                                    i3 = nr7.i4;
+                                    break;
+                                } else if (parseInt8 == 3) {
+                                    i3 = nr7.m4;
+                                    break;
+                                } else {
+                                    m00.p(parseInt8, "Unrecognized APV band: ", "CodecSpecificDataUtil");
+                                    i3 = -1;
+                                    break;
+                                }
+                            case 33:
+                                if (parseInt8 == 0) {
+                                    i3 = 513;
+                                    break;
+                                } else if (parseInt8 == 1) {
+                                    i3 = 514;
+                                    break;
+                                } else if (parseInt8 == 2) {
+                                    i3 = 516;
+                                    break;
+                                } else if (parseInt8 == 3) {
+                                    i3 = 520;
+                                    break;
+                                } else {
+                                    m00.p(parseInt8, "Unrecognized APV band: ", "CodecSpecificDataUtil");
+                                    i3 = -1;
+                                    break;
+                                }
+                            case nr7.w0 /* 60 */:
+                                if (parseInt8 == 0) {
+                                    i3 = 1025;
+                                    break;
+                                } else if (parseInt8 == 1) {
+                                    i3 = 1026;
+                                    break;
+                                } else if (parseInt8 == 2) {
+                                    i3 = 1028;
+                                    break;
+                                } else if (parseInt8 == 3) {
+                                    i3 = 1032;
+                                    break;
+                                } else {
+                                    m00.p(parseInt8, "Unrecognized APV band: ", "CodecSpecificDataUtil");
+                                    i3 = -1;
+                                    break;
+                                }
+                            case nr7.z0 /* 63 */:
+                                if (parseInt8 == 0) {
+                                    i3 = 2049;
+                                    break;
+                                } else if (parseInt8 == 1) {
+                                    i3 = 2050;
+                                    break;
+                                } else if (parseInt8 == 2) {
+                                    i3 = 2052;
+                                    break;
+                                } else if (parseInt8 == 3) {
+                                    i3 = 2056;
+                                    break;
+                                } else {
+                                    m00.p(parseInt8, "Unrecognized APV band: ", "CodecSpecificDataUtil");
+                                    i3 = -1;
+                                    break;
+                                }
+                            case nr7.a1 /* 90 */:
+                                if (parseInt8 == 0) {
+                                    i3 = 4097;
+                                    break;
+                                } else if (parseInt8 == 1) {
+                                    i3 = 4098;
+                                    break;
+                                } else if (parseInt8 == 2) {
+                                    i3 = 4100;
+                                    break;
+                                } else if (parseInt8 == 3) {
+                                    i3 = 4104;
+                                    break;
+                                } else {
+                                    m00.p(parseInt8, "Unrecognized APV band: ", "CodecSpecificDataUtil");
+                                    i3 = -1;
+                                    break;
+                                }
+                            case nr7.d1 /* 93 */:
+                                if (parseInt8 == 0) {
+                                    i3 = 8193;
+                                    break;
+                                } else if (parseInt8 == 1) {
+                                    i3 = 8194;
+                                    break;
+                                } else if (parseInt8 == 2) {
+                                    i3 = 8196;
+                                    break;
+                                } else if (parseInt8 == 3) {
+                                    i3 = 8200;
+                                    break;
+                                } else {
+                                    m00.p(parseInt8, "Unrecognized APV band: ", "CodecSpecificDataUtil");
+                                    i3 = -1;
+                                    break;
+                                }
+                            case nr7.E1 /* 120 */:
+                                if (parseInt8 == 0) {
+                                    i3 = 16385;
+                                    break;
+                                } else if (parseInt8 == 1) {
+                                    i3 = 16386;
+                                    break;
+                                } else if (parseInt8 == 2) {
+                                    i3 = 16388;
+                                    break;
+                                } else if (parseInt8 == 3) {
+                                    i3 = 16392;
+                                    break;
+                                } else {
+                                    m00.p(parseInt8, "Unrecognized APV band: ", "CodecSpecificDataUtil");
+                                    i3 = -1;
+                                    break;
+                                }
+                            case nr7.G1 /* 123 */:
+                                if (parseInt8 == 0) {
+                                    i3 = 32769;
+                                    break;
+                                } else if (parseInt8 == 1) {
+                                    i3 = 32770;
+                                    break;
+                                } else if (parseInt8 == 2) {
+                                    i3 = 32772;
+                                    break;
+                                } else if (parseInt8 == 3) {
+                                    i3 = 32776;
+                                    break;
+                                } else {
+                                    m00.p(parseInt8, "Unrecognized APV band: ", "CodecSpecificDataUtil");
+                                    i3 = -1;
+                                    break;
+                                }
+                            case nr7.f2 /* 150 */:
+                                if (parseInt8 == 0) {
+                                    i3 = 65537;
+                                    break;
+                                } else if (parseInt8 == 1) {
+                                    i3 = 65538;
+                                    break;
+                                } else if (parseInt8 == 2) {
+                                    i3 = Action.TYPE_PAN;
+                                    break;
+                                } else if (parseInt8 == 3) {
+                                    i3 = 65544;
+                                    break;
+                                } else {
+                                    m00.p(parseInt8, "Unrecognized APV band: ", "CodecSpecificDataUtil");
+                                    i3 = -1;
+                                    break;
+                                }
+                            case nr7.i2 /* 153 */:
+                                if (parseInt8 == 0) {
+                                    i3 = 131073;
+                                    break;
+                                } else if (parseInt8 == 1) {
+                                    i3 = 131074;
+                                    break;
+                                } else if (parseInt8 == 2) {
+                                    i3 = 131076;
+                                    break;
+                                } else if (parseInt8 == 3) {
+                                    i3 = 131080;
+                                    break;
+                                } else {
+                                    m00.p(parseInt8, "Unrecognized APV band: ", "CodecSpecificDataUtil");
+                                    i3 = -1;
+                                    break;
+                                }
+                            case nr7.J2 /* 180 */:
+                                if (parseInt8 == 0) {
+                                    i3 = 262145;
+                                    break;
+                                } else if (parseInt8 == 1) {
+                                    i3 = 262146;
+                                    break;
+                                } else if (parseInt8 == 2) {
+                                    i3 = 262148;
+                                    break;
+                                } else if (parseInt8 == 3) {
+                                    i3 = 262152;
+                                    break;
+                                } else {
+                                    m00.p(parseInt8, "Unrecognized APV band: ", "CodecSpecificDataUtil");
+                                    i3 = -1;
+                                    break;
+                                }
+                            case nr7.M2 /* 183 */:
+                                if (parseInt8 == 0) {
+                                    i3 = 524289;
+                                    break;
+                                } else if (parseInt8 == 1) {
+                                    i3 = 524290;
+                                    break;
+                                } else if (parseInt8 == 2) {
+                                    i3 = 524292;
+                                    break;
+                                } else if (parseInt8 == 3) {
+                                    i3 = 524296;
+                                    break;
+                                } else {
+                                    m00.p(parseInt8, "Unrecognized APV band: ", "CodecSpecificDataUtil");
+                                    i3 = -1;
+                                    break;
+                                }
+                            case 210:
+                                if (parseInt8 == 0) {
+                                    i3 = 1048577;
+                                    break;
+                                } else if (parseInt8 == 1) {
+                                    i3 = 1048578;
+                                    break;
+                                } else if (parseInt8 == 2) {
+                                    i3 = 1048580;
+                                    break;
+                                } else if (parseInt8 == 3) {
+                                    i3 = 1048584;
+                                    break;
+                                } else {
+                                    m00.p(parseInt8, "Unrecognized APV band: ", "CodecSpecificDataUtil");
+                                    i3 = -1;
+                                    break;
+                                }
+                            case nr7.p3 /* 213 */:
+                                if (parseInt8 == 0) {
+                                    i3 = 2097153;
+                                    break;
+                                } else if (parseInt8 == 1) {
+                                    i3 = 2097154;
+                                    break;
+                                } else if (parseInt8 == 2) {
+                                    i3 = 2097156;
+                                    break;
+                                } else if (parseInt8 == 3) {
+                                    i3 = 2097160;
+                                    break;
+                                } else {
+                                    m00.p(parseInt8, "Unrecognized APV band: ", "CodecSpecificDataUtil");
+                                    i3 = -1;
+                                    break;
+                                }
+                            default:
+                                m00.p(parseInt7, "Unrecognized APV level index: ", "CodecSpecificDataUtil");
+                                i3 = -1;
+                                break;
+                        }
+                        if (i3 != -1) {
+                            break;
+                        }
+                    } catch (NumberFormatException e) {
+                        ald.g("CodecSpecificDataUtil", "Ignoring malformed APV codec string: " + str2, e);
+                        return null;
+                    }
+                }
+                break;
+            case 2:
+                en2 en2Var = kq4Var.L;
+                if (split.length < 4) {
+                    pp1.s("Ignoring malformed AV1 codec string: ", str2, "CodecSpecificDataUtil");
+                    break;
+                } else {
+                    try {
+                        int parseInt9 = Integer.parseInt(split[1]);
+                        int parseInt10 = Integer.parseInt(split[2].substring(0, 2));
+                        int parseInt11 = Integer.parseInt(split[3]);
+                        if (parseInt9 == 0) {
+                            int i17 = 8;
+                            if (parseInt11 == 8) {
+                                i4 = 1;
+                            } else if (parseInt11 != 10) {
+                                m00.p(parseInt11, "Unknown AV1 bit depth: ", "CodecSpecificDataUtil");
+                                break;
+                            } else {
+                                i4 = (en2Var == null || !(en2Var.d != null || (i5 = en2Var.c) == 7 || i5 == 6)) ? 2 : TLObject.FLAG_12;
+                            }
+                            switch (parseInt10) {
+                                case 0:
+                                    i17 = 1;
+                                    break;
+                                case 1:
+                                    i17 = 2;
+                                    break;
+                                case 2:
+                                    i17 = 4;
+                                    break;
+                                case 3:
+                                    break;
+                                case 4:
+                                    i17 = 16;
+                                    break;
+                                case 5:
+                                    i17 = 32;
+                                    break;
+                                case 6:
+                                    i17 = 64;
+                                    break;
+                                case 7:
+                                    i17 = 128;
+                                    break;
+                                case 8:
+                                    i17 = 256;
+                                    break;
+                                case 9:
+                                    i17 = 512;
+                                    break;
+                                case 10:
+                                    i17 = 1024;
+                                    break;
+                                case 11:
+                                    i17 = 2048;
+                                    break;
+                                case 12:
+                                    i17 = TLObject.FLAG_12;
+                                    break;
+                                case 13:
+                                    i17 = 8192;
+                                    break;
+                                case 14:
+                                    i17 = 16384;
+                                    break;
+                                case 15:
+                                    i17 = 32768;
+                                    break;
+                                case 16:
+                                    i17 = 65536;
+                                    break;
+                                case 17:
+                                    i17 = 131072;
+                                    break;
+                                case 18:
+                                    i17 = 262144;
+                                    break;
+                                case 19:
+                                    i17 = TLObject.FLAG_19;
+                                    break;
+                                case 20:
+                                    i17 = TLObject.FLAG_20;
+                                    break;
+                                case 21:
+                                    i17 = TLObject.FLAG_21;
+                                    break;
+                                case 22:
+                                    i17 = TLObject.FLAG_22;
+                                    break;
+                                case 23:
+                                    i17 = TLObject.FLAG_23;
+                                    break;
+                                default:
+                                    i17 = -1;
+                                    break;
+                            }
+                            if (i17 != -1) {
+                                break;
+                            } else {
+                                m00.p(parseInt10, "Unknown AV1 level: ", "CodecSpecificDataUtil");
+                                break;
+                            }
+                        } else {
+                            m00.p(parseInt9, "Unknown AV1 profile: ", "CodecSpecificDataUtil");
+                            break;
+                        }
+                    } catch (NumberFormatException unused2) {
+                        pp1.s("Ignoring malformed AV1 codec string: ", str2, "CodecSpecificDataUtil");
+                        return null;
+                    }
+                }
+            case 3:
+            case 4:
+                if (split.length < 2) {
+                    pp1.s("Ignoring malformed AVC codec string: ", str2, "CodecSpecificDataUtil");
+                    break;
+                } else {
+                    try {
+                        if (split[1].length() != 6) {
+                            i6 = 16;
+                            if (split.length < 3) {
+                                ald.f("CodecSpecificDataUtil", "Ignoring malformed AVC codec string: " + str2);
+                                break;
+                            } else {
+                                parseInt = Integer.parseInt(split[1]);
+                                parseInt2 = Integer.parseInt(split[2]);
+                            }
+                        } else {
+                            i6 = 16;
+                            parseInt = Integer.parseInt(split[1].substring(0, 2), 16);
+                            parseInt2 = Integer.parseInt(split[1].substring(4), 16);
+                        }
+                        int i18 = parseInt != 66 ? parseInt != 77 ? parseInt != 88 ? parseInt != 100 ? parseInt != 110 ? parseInt != 122 ? parseInt != 244 ? -1 : 64 : 32 : i6 : 8 : 4 : 2 : 1;
+                        if (i18 != -1) {
+                            switch (parseInt2) {
+                                case 10:
+                                    i6 = 1;
+                                    i7 = -1;
+                                    break;
+                                case 11:
+                                    i7 = -1;
+                                    i6 = 4;
+                                    break;
+                                case 12:
+                                    i7 = -1;
+                                    i6 = 8;
+                                    break;
+                                case 13:
+                                    i7 = -1;
+                                    break;
+                                default:
+                                    switch (parseInt2) {
+                                        case 20:
+                                            i7 = -1;
+                                            i6 = 32;
+                                            break;
+                                        case 21:
+                                            i7 = -1;
+                                            i6 = 64;
+                                            break;
+                                        case 22:
+                                            i7 = -1;
+                                            i6 = 128;
+                                            break;
+                                        default:
+                                            switch (parseInt2) {
+                                                case nr7.S /* 30 */:
+                                                    i7 = -1;
+                                                    i6 = 256;
+                                                    break;
+                                                case 31:
+                                                    i7 = -1;
+                                                    i6 = 512;
+                                                    break;
+                                                case 32:
+                                                    i7 = -1;
+                                                    i6 = 1024;
+                                                    break;
+                                                default:
+                                                    switch (parseInt2) {
+                                                        case 40:
+                                                            i7 = -1;
+                                                            i6 = 2048;
+                                                            break;
+                                                        case 41:
+                                                            i7 = -1;
+                                                            i6 = TLObject.FLAG_12;
+                                                            break;
+                                                        case 42:
+                                                            i6 = 8192;
+                                                            i7 = -1;
+                                                            break;
+                                                        default:
+                                                            switch (parseInt2) {
+                                                                case 50:
+                                                                    i6 = 16384;
+                                                                    i7 = -1;
+                                                                    break;
+                                                                case nr7.n0 /* 51 */:
+                                                                    i6 = 32768;
+                                                                    i7 = -1;
+                                                                    break;
+                                                                case nr7.o0 /* 52 */:
+                                                                    i6 = 65536;
+                                                                    i7 = -1;
+                                                                    break;
+                                                                default:
+                                                                    i7 = -1;
+                                                                    i6 = -1;
+                                                                    break;
+                                                            }
+                                                    }
+                                            }
+                                    }
+                            }
+                            if (i6 != i7) {
+                                break;
+                            } else {
+                                m00.p(parseInt2, "Unknown AVC level: ", "CodecSpecificDataUtil");
+                                break;
+                            }
+                        } else {
+                            m00.p(parseInt, "Unknown AVC profile: ", "CodecSpecificDataUtil");
+                            break;
+                        }
+                    } catch (NumberFormatException unused3) {
+                        pp1.s("Ignoring malformed AVC codec string: ", str2, "CodecSpecificDataUtil");
+                        return null;
+                    }
+                }
+            case 7:
+                if (split.length < 4) {
+                    pp1.s("Ignoring malformed IAMF codec string: ", str2, "CodecSpecificDataUtil");
+                    break;
+                } else {
+                    try {
+                        int parseInt12 = Integer.parseInt(split[1]);
+                        String str5 = split[3];
+                        str5.getClass();
+                        switch (str5.hashCode()) {
+                            case 2464863:
+                                if (str5.equals("Opus")) {
+                                    c6 = 0;
+                                    break;
+                                }
+                                c6 = 65535;
+                                break;
+                            case 3114792:
+                                if (str5.equals("fLaC")) {
+                                    c6 = 1;
+                                    break;
+                                }
+                                c6 = 65535;
+                                break;
+                            case 3238865:
+                                if (str5.equals("ipcm")) {
+                                    c6 = 2;
+                                    break;
+                                }
+                                c6 = 65535;
+                                break;
+                            case 3356560:
+                                break;
+                            default:
+                                c6 = 65535;
+                                break;
+                        }
+                        switch (c6) {
+                            case 0:
+                                if (parseInt12 == 0) {
+                                    i8 = R.attr.label;
+                                    break;
+                                } else if (parseInt12 == 1) {
+                                    i8 = R.id.checkbox;
+                                    break;
+                                } else if (parseInt12 == 2) {
+                                    i8 = R.string.copy;
+                                    break;
+                                } else {
+                                    m00.p(parseInt12, "Unrecognized IAMF Opus profile: ", "CodecSpecificDataUtil");
+                                    i8 = -1;
+                                    break;
+                                }
+                            case 1:
+                                if (parseInt12 == 0) {
+                                    i8 = R.attr.manageSpaceActivity;
+                                    break;
+                                } else if (parseInt12 == 1) {
+                                    i8 = R.id.empty;
+                                    break;
+                                } else if (parseInt12 == 2) {
+                                    i8 = R.string.defaultVoiceMailAlphaTag;
+                                    break;
+                                } else {
+                                    m00.p(parseInt12, "Unrecognized IAMF FLAC profile: ", "CodecSpecificDataUtil");
+                                    i8 = -1;
+                                    break;
+                                }
+                            case 2:
+                                if (parseInt12 == 0) {
+                                    i8 = R.attr.writePermission;
+                                    break;
+                                } else if (parseInt12 == 1) {
+                                    i8 = R.id.icon2;
+                                    break;
+                                } else if (parseInt12 == 2) {
+                                    i8 = R.string.httpErrorUnsupportedScheme;
+                                    break;
+                                } else {
+                                    m00.p(parseInt12, "Unrecognized IAMF PCM profile: ", "CodecSpecificDataUtil");
+                                    i8 = -1;
+                                    break;
+                                }
+                            case 3:
+                                if (parseInt12 == 0) {
+                                    i8 = R.attr.icon;
+                                    break;
+                                } else if (parseInt12 == 1) {
+                                    i8 = R.id.content;
+                                    break;
+                                } else if (parseInt12 == 2) {
+                                    i8 = R.string.copyUrl;
+                                    break;
+                                } else {
+                                    m00.p(parseInt12, "Unrecognized IAMF AAC profile: ", "CodecSpecificDataUtil");
+                                    i8 = -1;
+                                    break;
+                                }
+                            default:
+                                ald.f("CodecSpecificDataUtil", "Unrecognized codec identifier for IAMF auxiliary profile: ".concat(str5));
+                                i8 = -1;
+                                break;
+                        }
+                        if (i8 != -1) {
+                            break;
+                        }
+                    } catch (NumberFormatException e2) {
+                        ald.g("CodecSpecificDataUtil", "Ignoring malformed primary profile in IAMF codec string: " + split[1], e2);
+                        return null;
+                    }
+                }
+                break;
+            case '\b':
+                if (split.length == 3) {
+                    try {
+                        if ("audio/mp4a-latm".equals(pj7.e(Integer.parseInt(split[1], 16)))) {
+                            int parseInt13 = Integer.parseInt(split[2]);
+                            int i19 = 17;
+                            if (parseInt13 != 17) {
+                                if (parseInt13 != 20) {
+                                    i19 = 23;
+                                    if (parseInt13 != 23) {
+                                        i19 = 29;
+                                        if (parseInt13 != 29) {
+                                            i19 = 39;
+                                            if (parseInt13 != 39) {
+                                                i19 = 42;
+                                                if (parseInt13 != 42) {
+                                                    switch (parseInt13) {
+                                                        case 1:
+                                                            i19 = 1;
+                                                            break;
+                                                        case 2:
+                                                            i9 = -1;
+                                                            i19 = 2;
+                                                            break;
+                                                        case 3:
+                                                            i19 = 3;
+                                                            break;
+                                                        case 4:
+                                                            i9 = -1;
+                                                            i19 = 4;
+                                                            break;
+                                                        case 5:
+                                                            i19 = 5;
+                                                            break;
+                                                        case 6:
+                                                            i9 = -1;
+                                                            i19 = 6;
+                                                            break;
+                                                        default:
+                                                            i9 = -1;
+                                                            i19 = -1;
+                                                            break;
+                                                    }
+                                                    if (i19 == i9) {
+                                                        break;
+                                                    } else {
+                                                        ald.f("CodecSpecificDataUtil", "Unrecognized MP4A profile: " + i19);
+                                                        break;
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                } else {
+                                    i19 = 20;
+                                }
+                            }
+                            i9 = -1;
+                            if (i19 == i9) {
+                            }
+                        }
+                    } catch (NumberFormatException unused4) {
+                        pp1.s("Ignoring malformed MP4A codec string: ", str2, "CodecSpecificDataUtil");
+                        break;
+                    }
+                } else {
+                    pp1.s("Ignoring malformed MP4A codec string: ", str2, "CodecSpecificDataUtil");
+                    break;
+                }
+                break;
+            case '\t':
+                if (split.length < 3) {
+                    pp1.s("Ignoring malformed H263 codec string: ", str2, "CodecSpecificDataUtil");
+                    break;
+                } else {
+                    try {
+                        int parseInt14 = Integer.parseInt(split[1]);
+                        int parseInt15 = Integer.parseInt(split[2]);
+                        switch (parseInt14) {
+                            case 0:
+                                i10 = 1;
+                                break;
+                            case 1:
+                                i10 = 2;
+                                break;
+                            case 2:
+                                i10 = 4;
+                                break;
+                            case 3:
+                                i10 = 8;
+                                break;
+                            case 4:
+                                i10 = 16;
+                                break;
+                            case 5:
+                                i10 = 32;
+                                break;
+                            case 6:
+                                i10 = 64;
+                                break;
+                            case 7:
+                                i10 = 128;
+                                break;
+                            case 8:
+                                i10 = 256;
+                                break;
+                            default:
+                                i10 = -1;
+                                break;
+                        }
+                        if (i10 != -1) {
+                            if (parseInt15 == 10) {
+                                i11 = 1;
+                                i12 = -1;
+                            } else if (parseInt15 == 20) {
+                                i12 = -1;
+                                i11 = 2;
+                            } else if (parseInt15 == 30) {
+                                i12 = -1;
+                                i11 = 4;
+                            } else if (parseInt15 == 40) {
+                                i12 = -1;
+                                i11 = 8;
+                            } else if (parseInt15 == 45) {
+                                i12 = -1;
+                                i11 = 16;
+                            } else if (parseInt15 == 50) {
+                                i12 = -1;
+                                i11 = 32;
+                            } else if (parseInt15 != 60) {
+                                i12 = -1;
+                                i11 = parseInt15 != 70 ? -1 : 128;
+                            } else {
+                                i12 = -1;
+                                i11 = 64;
+                            }
+                            if (i11 != i12) {
+                                break;
+                            } else {
+                                m00.p(parseInt15, "Unknown H263 level: ", "CodecSpecificDataUtil");
+                                break;
+                            }
+                        } else {
+                            m00.p(parseInt14, "Unknown H263 profile: ", "CodecSpecificDataUtil");
+                            break;
+                        }
+                    } catch (NumberFormatException unused5) {
+                        pp1.s("Ignoring malformed H263 codec string: ", str2, "CodecSpecificDataUtil");
+                        return null;
+                    }
+                }
+            case '\n':
+                if (split.length < 3) {
+                    pp1.s("Ignoring malformed VP9 codec string: ", str2, "CodecSpecificDataUtil");
+                    break;
+                } else {
+                    try {
+                        int parseInt16 = Integer.parseInt(split[1]);
+                        int parseInt17 = Integer.parseInt(split[2]);
+                        int i20 = parseInt16 != 0 ? parseInt16 != 1 ? parseInt16 != 2 ? parseInt16 != 3 ? -1 : 8 : 4 : 2 : 1;
+                        if (i20 == -1) {
+                            m00.p(parseInt16, "Unknown VP9 profile: ", "CodecSpecificDataUtil");
+                            break;
+                        } else {
+                            if (parseInt17 != 10) {
+                                if (parseInt17 == 11) {
+                                    i14 = -1;
+                                    i13 = 2;
+                                } else if (parseInt17 == 20) {
+                                    i14 = -1;
+                                    i13 = 4;
+                                } else if (parseInt17 == 21) {
+                                    i14 = -1;
+                                    i13 = 8;
+                                } else if (parseInt17 == 30) {
+                                    i14 = -1;
+                                    i13 = 16;
+                                } else if (parseInt17 == 31) {
+                                    i14 = -1;
+                                    i13 = 32;
+                                } else if (parseInt17 == 40) {
+                                    i14 = -1;
+                                    i13 = 64;
+                                } else if (parseInt17 == 41) {
+                                    i14 = -1;
+                                    i13 = 128;
+                                } else if (parseInt17 == 50) {
+                                    i14 = -1;
+                                    i13 = 256;
+                                } else if (parseInt17 != 51) {
+                                    switch (parseInt17) {
+                                        case nr7.w0 /* 60 */:
+                                            i14 = -1;
+                                            i13 = 2048;
+                                            break;
+                                        case nr7.x0 /* 61 */:
+                                            i14 = -1;
+                                            i13 = TLObject.FLAG_12;
+                                            break;
+                                        case nr7.y0 /* 62 */:
+                                            i13 = 8192;
+                                            break;
+                                        default:
+                                            i14 = -1;
+                                            i13 = -1;
+                                            break;
+                                    }
+                                } else {
+                                    i14 = -1;
+                                    i13 = 512;
+                                }
+                                if (i13 == i14) {
+                                    break;
+                                } else {
+                                    m00.p(parseInt17, "Unknown VP9 level: ", "CodecSpecificDataUtil");
+                                    break;
+                                }
+                            } else {
+                                i13 = 1;
+                            }
+                            i14 = -1;
+                            if (i13 == i14) {
+                            }
+                        }
+                    } catch (NumberFormatException unused6) {
+                        pp1.s("Ignoring malformed VP9 codec string: ", str2, "CodecSpecificDataUtil");
+                        return null;
+                    }
+                }
+            case 11:
+            case '\f':
+                en2 en2Var2 = kq4Var.L;
+                if (split.length < 3) {
+                    pp1.s("Ignoring malformed VVC codec string: ", str2, "CodecSpecificDataUtil");
+                    break;
+                } else {
+                    try {
+                        int parseInt18 = Integer.parseInt(split[1]);
+                        if (parseInt18 != 1) {
+                            if (parseInt18 != 65) {
+                                ald.f("CodecSpecificDataUtil", "Unknown VVC profile IDC: " + split[1]);
+                                break;
+                            } else {
+                                i15 = 4;
+                            }
+                        } else {
+                            if (en2Var2 != null) {
+                                if (en2Var2.c == 6) {
+                                    i15 = TLObject.FLAG_12;
+                                } else if (en2Var2.e == 8) {
+                                    i15 = 1;
+                                }
+                            }
+                            i15 = 2;
+                        }
+                        String str6 = split[2];
+                        str6.getClass();
+                        switch (str6.hashCode()) {
+                            case 70918:
+                                if (str6.equals("H64")) {
+                                    c3 = 0;
+                                    break;
+                                }
+                                c3 = 65535;
+                                break;
+                            case 70921:
+                                if (str6.equals("H67")) {
+                                    c3 = 1;
+                                    break;
+                                }
+                                c3 = 65535;
+                                break;
+                            case 70976:
+                                if (str6.equals("H80")) {
+                                    c3 = 2;
+                                    break;
+                                }
+                                c3 = 65535;
+                                break;
+                            case 70979:
+                                break;
+                            case 70982:
+                                if (str6.equals("H86")) {
+                                    c3 = 4;
+                                    break;
+                                }
+                                c3 = 65535;
+                                break;
+                            case 71013:
+                                if (str6.equals("H96")) {
+                                    c3 = 5;
+                                    break;
+                                }
+                                c3 = 65535;
+                                break;
+                            case 74609:
+                                if (str6.equals("L16")) {
+                                    c3 = 6;
+                                    break;
+                                }
+                                c3 = 65535;
+                                break;
+                            case 74667:
+                                if (str6.equals("L32")) {
+                                    c3 = 7;
+                                    break;
+                                }
+                                c3 = 65535;
+                                break;
+                            case 74670:
+                                if (str6.equals("L35")) {
+                                    c3 = '\b';
+                                    break;
+                                }
+                                c3 = 65535;
+                                break;
+                            case 74704:
+                                if (str6.equals("L48")) {
+                                    c3 = '\t';
+                                    break;
+                                }
+                                c3 = 65535;
+                                break;
+                            case 74728:
+                                if (str6.equals("L51")) {
+                                    c3 = '\n';
+                                    break;
+                                }
+                                c3 = 65535;
+                                break;
+                            case 74762:
+                                if (str6.equals("L64")) {
+                                    c3 = 11;
+                                    break;
+                                }
+                                c3 = 65535;
+                                break;
+                            case 74765:
+                                if (str6.equals("L67")) {
+                                    c3 = '\f';
+                                    break;
+                                }
+                                c3 = 65535;
+                                break;
+                            case 74820:
+                                if (str6.equals("L80")) {
+                                    c6 = '\r';
+                                    c3 = c6;
+                                    break;
+                                }
+                                c3 = 65535;
+                                break;
+                            case 74823:
+                                if (str6.equals("L83")) {
+                                    c6 = 14;
+                                    c3 = c6;
+                                    break;
+                                }
+                                c3 = 65535;
+                                break;
+                            case 74826:
+                                if (str6.equals("L86")) {
+                                    c6 = 15;
+                                    c3 = c6;
+                                    break;
+                                }
+                                c3 = 65535;
+                                break;
+                            case 74857:
+                                if (str6.equals("L96")) {
+                                    c3 = 16;
+                                    break;
+                                }
+                                c3 = 65535;
+                                break;
+                            case 2193610:
+                                if (str6.equals("H112")) {
+                                    c6 = 17;
+                                    c3 = c6;
+                                    break;
+                                }
+                                c3 = 65535;
+                                break;
+                            case 2193647:
+                                if (str6.equals("H128")) {
+                                    c6 = 18;
+                                    c3 = c6;
+                                    break;
+                                }
+                                c3 = 65535;
+                                break;
+                            case 2193705:
+                                if (str6.equals("H144")) {
+                                    c6 = 19;
+                                    c3 = c6;
+                                    break;
+                                }
+                                c3 = 65535;
+                                break;
+                            case 2312774:
+                                if (str6.equals("L112")) {
+                                    c3 = 20;
+                                    break;
+                                }
+                                c3 = 65535;
+                                break;
+                            case 2312811:
+                                if (str6.equals("L128")) {
+                                    c6 = 21;
+                                    c3 = c6;
+                                    break;
+                                }
+                                c3 = 65535;
+                                break;
+                            case 2312869:
+                                if (str6.equals("L144")) {
+                                    c6 = 22;
+                                    c3 = c6;
+                                    break;
+                                }
+                                c3 = 65535;
+                                break;
+                            default:
+                                c3 = 65535;
+                                break;
+                        }
+                        switch (c3) {
+                            case 0:
+                                num2 = 64;
+                                break;
+                            case 1:
+                                num2 = 256;
+                                break;
+                            case 2:
+                                break;
+                            case 3:
+                                num2 = valueOf;
+                                break;
+                            case 4:
+                                num2 = Integer.valueOf(TLObject.FLAG_14);
+                                break;
+                            case 5:
+                                num2 = 65536;
+                                break;
+                            case 6:
+                                num2 = 1;
+                                break;
+                            case 7:
+                                num2 = 2;
+                                break;
+                            case '\b':
+                                num2 = 4;
+                                break;
+                            case '\t':
+                                num2 = 8;
+                                break;
+                            case '\n':
+                                num2 = 16;
+                                break;
+                            case 11:
+                                num2 = 32;
+                                break;
+                            case '\f':
+                                num2 = 128;
+                                break;
+                            case '\r':
+                                num2 = 512;
+                                break;
+                            case 14:
+                                num2 = 2048;
+                                break;
+                            case 15:
+                                num2 = Integer.valueOf(TLObject.FLAG_13);
+                                break;
+                            case 16:
+                                num2 = 32768;
+                                break;
+                            case 17:
+                                num2 = 262144;
+                                break;
+                            case 18:
+                                num2 = Integer.valueOf(TLObject.FLAG_20);
+                                break;
+                            case 19:
+                                num2 = Integer.valueOf(TLObject.FLAG_22);
+                                break;
+                            case 20:
+                                num2 = 131072;
+                                break;
+                            case 21:
+                                num2 = Integer.valueOf(TLObject.FLAG_19);
+                                break;
+                            case 22:
+                                num2 = Integer.valueOf(TLObject.FLAG_21);
+                                break;
+                            default:
+                                num2 = null;
+                                break;
+                        }
+                        if (num2 != null) {
+                            break;
+                        } else {
+                            ald.f("CodecSpecificDataUtil", "Unknown VVC level string: ".concat(str6));
+                            break;
+                        }
+                    } catch (NumberFormatException unused7) {
+                        pp1.s("Ignoring malformed VVC codec string: ", str2, "CodecSpecificDataUtil");
+                        return null;
+                    }
+                }
+        }
+        return null;
+        return null;
+    }
+
+    public static boolean e(kq4 kq4Var) {
+        int i;
+        if (Objects.equals(kq4Var.t, "application/x-itut-t35")) {
+            for (byte[] bArr : kq4Var.w) {
+                int length = bArr.length;
+                byte[] bArr2 = d;
+                if (length >= bArr2.length) {
+                    for (0; i < bArr2.length; i + 1) {
+                        i = bArr[i] == bArr2[i] ? i + 1 : 0;
+                    }
+                    return true;
+                }
             }
         }
-    }
-
-    public void setPreviewView(zp8 zp8Var) {
-        this.t0 = zp8Var;
-    }
-
-    public void setResetState(Runnable runnable) {
-        this.n0 = runnable;
-    }
-
-    @Override // iw5
-    public /* bridge */ /* synthetic */ void setScrimHidden(boolean z) {
-        se4.a(this, z);
-    }
-
-    public void setTimelineView(hwb hwbVar) {
-        this.s0 = hwbVar;
+        return false;
     }
 }

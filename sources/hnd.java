@@ -1,14 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public abstract class hnd {
-    public static final l94 a;
-    public static final l94[] b;
+import com.google.android.gms.common.api.Status;
 
-    static {
-        l94 l94Var = new l94("moduleinstall", 7L);
-        a = l94Var;
-        b = new l94[]{l94Var};
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class hnd implements dj9 {
+    public final /* synthetic */ byte a;
+    public final Status b;
+
+    public /* synthetic */ hnd(Status status, byte b) {
+        this.a = b;
+        this.b = status;
+    }
+
+    @Override // dj9
+    public final Status a() {
+        byte b = this.a;
+        return this.b;
     }
 }

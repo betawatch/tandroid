@@ -1,55 +1,55 @@
 // default package
 
-import java.util.Locale;
+import android.graphics.SurfaceTexture;
+import org.telegram.messenger.voip.VideoCapturerDevice;
+import org.webrtc.EglBase;
+import org.webrtc.EglRenderer;
+import org.webrtc.GlRectDrawer;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class yi8 {
-    public static final yi8 d = new yi8(1.0f);
-    public static final String e;
-    public static final String f;
-    public final float a;
-    public final float b;
-    public final int c;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final class yi8 implements VideoSink {
+    public final EglRenderer a;
+    public SurfaceTexture b;
+    public boolean c;
 
-    static {
-        String str = egc.a;
-        e = "0";
-        f = "1";
-    }
-
-    public yi8(float f2, float f3) {
-        u0f.f(f2 > 0.0f);
-        u0f.f(f3 > 0.0f);
-        this.a = f2;
-        this.b = f3;
-        this.c = Math.round(f2 * 1000.0f);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public yi8(bj8 bj8Var) {
+        EglRenderer eglRenderer = new EglRenderer("pip-egl");
+        this.a = eglRenderer;
+        eglRenderer.init(VideoCapturerDevice.getEglBase().getEglBaseContext(), EglBase.CONFIG_PLAIN, new GlRectDrawer());
+        bj8Var.setSurfaceTextureListener(new xu5(this, (byte) 1));
+        SurfaceTexture surfaceTexture = bj8Var.getSurfaceTexture();
+        if (surfaceTexture == null || bj8Var.a == null) {
+            return;
         }
-        if (obj != null && yi8.class == obj.getClass()) {
-            yi8 yi8Var = (yi8) obj;
-            if (this.a == yi8Var.a && this.b == yi8Var.b) {
-                return true;
-            }
+        int width = bj8Var.getWidth();
+        int height = bj8Var.getHeight();
+        if (this.c || this.b == surfaceTexture) {
+            return;
         }
-        return false;
+        this.b = surfaceTexture;
+        if (width > 0 && height > 0) {
+            eglRenderer.setLayoutAspectRatio(width / height);
+        }
+        eglRenderer.createEglSurface(surfaceTexture);
     }
 
-    public final int hashCode() {
-        return Float.floatToRawIntBits(this.b) + ((Float.floatToRawIntBits(this.a) + 527) * 31);
+    public final void a() {
+        if (this.c) {
+            return;
+        }
+        this.c = true;
+        this.a.release();
+        this.b = null;
     }
 
-    public final String toString() {
-        Object[] objArr = {Float.valueOf(this.a), Float.valueOf(this.b)};
-        String str = egc.a;
-        return String.format(Locale.US, "PlaybackParameters(speed=%.2f, pitch=%.2f)", objArr);
-    }
-
-    public yi8(float f2) {
-        this(f2, 1.0f);
+    @Override // org.webrtc.VideoSink
+    public final void onFrame(VideoFrame videoFrame) {
+        if (this.c) {
+            return;
+        }
+        this.a.onFrame(videoFrame);
     }
 }

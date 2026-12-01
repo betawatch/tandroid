@@ -1,120 +1,78 @@
 // default package
 
-import java.io.DataInputStream;
-import java.io.EOFException;
+import android.content.SharedPreferences;
+import java.util.function.LongSupplier;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public abstract class hl6 {
-    public final /* synthetic */ byte a;
-    public Object b;
-    public Object c;
-    public Object d;
-    public Object e;
-    public Object f;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public abstract class hl6 extends bt2 {
+    public final LongSupplier d;
+    public final long e;
+    public final long f;
+    public final int g;
+    public volatile boolean h;
+    public volatile long i;
 
-    public hl6(j51 j51Var, hl6 hl6Var, String str) {
-        this.a = (byte) 0;
-        this.b = j51Var;
-        this.c = hl6Var;
-        this.d = str;
-        this.e = new DataInputStream(j51Var);
+    public hl6(String str, LongSupplier longSupplier, long j, long j2, int i) {
+        super(str);
+        this.d = longSupplier;
+        this.e = j;
+        this.f = j2;
+        this.g = i;
     }
 
-    public void a(yud yudVar) {
-        yudVar.v(this);
-    }
-
-    public final void b(hl6 hl6Var) {
-        hl6Var.g();
-        hl6Var.e(this);
-        hl6 hl6Var2 = (hl6) this.d;
-        if (hl6Var2 == null) {
-            this.c = hl6Var;
-            this.d = hl6Var;
-        } else {
-            hl6Var2.f = hl6Var;
-            hl6Var.e = hl6Var2;
-            this.d = hl6Var;
+    @Override // bt2
+    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
+        if (!(jSONValue instanceof TLRPC.TL_jsonNumber)) {
+            return false;
         }
+        double d = ((TLRPC.TL_jsonNumber) jSONValue).value;
+        if (d != Math.rint(d) || d < -9.223372036854776E18d || d >= 9.223372036854776E18d) {
+            return false;
+        }
+        long max = Math.max(this.e, Math.min(this.f, (long) d));
+        if (max == f()) {
+            return false;
+        }
+        this.i = max;
+        this.h = true;
+        editor.putLong(e(), max);
+        return true;
     }
 
-    public final gl6 c() {
-        j51 j51Var = (j51) this.b;
-        DataInputStream dataInputStream = (DataInputStream) this.e;
-        gl6 gl6Var = (gl6) this.f;
-        if (gl6Var != null) {
-            while (gl6Var.i() > 0) {
-                if (((a69) ((j51) gl6Var.b)).skip(gl6Var.i()) == 0) {
-                    throw new EOFException("Cannot skip atom");
-                }
+    @Override // bt2
+    public final boolean c(SharedPreferences.Editor editor) {
+        if (this.g == 2 && this.h) {
+            long j = this.i;
+            this.h = false;
+            editor.remove(e());
+            if (j != f()) {
+                return true;
             }
         }
-        int readInt = dataInputStream.readInt();
-        byte[] bArr = new byte[4];
-        dataInputStream.readFully(bArr);
-        gl6 gl6Var2 = new gl6(readInt == 1 ? new a69(j51Var, 16L, dataInputStream.readLong() - 16) : new a69(j51Var, 8L, readInt - 8), this, new String(bArr, "ISO8859_1"), (byte) 0);
-        this.f = gl6Var2;
-        return gl6Var2;
+        return false;
     }
 
-    public final gl6 d(String str) {
-        gl6 c = c();
-        String str2 = (String) c.d;
-        if (str2.matches(str)) {
-            return c;
-        }
-        js3.e(se4.r("atom type mismatch, expected ", str, ", got ", str2));
-        return null;
-    }
-
-    public void e(hl6 hl6Var) {
-        this.b = hl6Var;
-    }
-
-    public String f() {
-        return "";
-    }
-
-    public final void g() {
-        hl6 hl6Var = (hl6) this.e;
-        if (hl6Var != null) {
-            hl6Var.f = (hl6) this.f;
-        } else {
-            hl6 hl6Var2 = (hl6) this.b;
-            if (hl6Var2 != null) {
-                hl6Var2.c = (hl6) this.f;
+    @Override // bt2
+    public final void d(SharedPreferences sharedPreferences) {
+        try {
+            if (!sharedPreferences.contains(e())) {
+                this.h = false;
+                return;
             }
-        }
-        hl6 hl6Var3 = (hl6) this.f;
-        if (hl6Var3 != null) {
-            hl6Var3.e = hl6Var;
-        } else {
-            hl6 hl6Var4 = (hl6) this.b;
-            if (hl6Var4 != null) {
-                hl6Var4.d = hl6Var;
-            }
-        }
-        this.b = null;
-        this.f = null;
-        this.e = null;
-    }
-
-    public String toString() {
-        switch (this.a) {
-            case 1:
-                return getClass().getSimpleName() + "{" + f() + "}";
-            default:
-                return super.toString();
+            this.i = Math.max(this.e, Math.min(this.f, sharedPreferences.getLong(e(), 0L)));
+            this.h = true;
+        } catch (ClassCastException e) {
+            ae4.g(e, true);
+            this.h = false;
         }
     }
 
-    public hl6() {
-        this.a = (byte) 1;
-        this.b = null;
-        this.c = null;
-        this.d = null;
-        this.e = null;
-        this.f = null;
+    public final long f() {
+        if (this.h) {
+            return this.i;
+        }
+        return Math.max(this.e, Math.min(this.f, this.d.getAsLong()));
     }
 }

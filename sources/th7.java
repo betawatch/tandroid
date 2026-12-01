@@ -1,38 +1,36 @@
 // default package
 
-import j$.util.Objects;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class th7 {
-    public long a;
-    public long b;
+public final /* synthetic */ class th7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vi7 b;
+    public final /* synthetic */ TLRPC.TL_chatFull c;
 
-    public static th7 a(long j, long j2) {
-        th7 th7Var = new th7();
-        th7Var.a = j;
-        th7Var.b = j2;
-        return th7Var;
+    public /* synthetic */ th7(vi7 vi7Var, TLRPC.TL_chatFull tL_chatFull, byte b) {
+        this.a = b;
+        this.b = vi7Var;
+        this.c = tL_chatFull;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_chatFull tL_chatFull = this.c;
+        vi7 vi7Var = this.b;
+        switch (b) {
+            case 0:
+                nr7 notificationCenter = vi7Var.getNotificationCenter();
+                Boolean bool = Boolean.FALSE;
+                notificationCenter.k(31, tL_chatFull, 0, bool, bool);
+                break;
+            default:
+                nr7 notificationCenter2 = vi7Var.getNotificationCenter();
+                Boolean bool2 = Boolean.FALSE;
+                notificationCenter2.k(31, tL_chatFull, 0, bool2, bool2);
+                break;
         }
-        if (obj != null && th7.class == obj.getClass()) {
-            th7 th7Var = (th7) obj;
-            if (this.a == th7Var.a && this.b == th7Var.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b));
-    }
-
-    public final String toString() {
-        return "TopicKey{dialogId=" + this.a + ", topicId=" + this.b + '}';
     }
 }

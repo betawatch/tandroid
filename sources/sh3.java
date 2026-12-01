@@ -2,30 +2,33 @@
 
 import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class sh3 implements ValueAnimator.AnimatorUpdateListener {
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class sh3 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ gk3 b;
-    public final /* synthetic */ float c;
+    public final /* synthetic */ th3 b;
 
-    public /* synthetic */ sh3(gk3 gk3Var, float f, byte b) {
+    public /* synthetic */ sh3(th3 th3Var, byte b) {
         this.a = b;
-        this.b = gk3Var;
-        this.c = f;
+        this.b = th3Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        float f = this.c;
-        gk3 gk3Var = this.b;
+        th3 th3Var = this.b;
         switch (b) {
             case 0:
-                gk3Var.e4(f, valueAnimator);
+                nj3 nj3Var = th3Var.c0;
+                ValueAnimator valueAnimator = nj3Var.k0;
+                if (valueAnimator != null) {
+                    valueAnimator.start();
+                }
+                nj3Var.l0 = null;
                 break;
             default:
-                gk3Var.S3(f, valueAnimator);
+                th3Var.x = false;
+                th3Var.invalidate();
                 break;
         }
     }

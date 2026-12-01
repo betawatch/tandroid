@@ -1,96 +1,48 @@
 // default package
 
-import java.nio.charset.Charset;
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public enum lk1 {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF12(new int[]{0, 2}, new String[0]),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF31(new int[]{1, 3}, "ISO-8859-1"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF45(4, "ISO-8859-2"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF59(5, "ISO-8859-3"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF73(6, "ISO-8859-4"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF87(7, "ISO-8859-5"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF106(8, "ISO-8859-6"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF125(9, "ISO-8859-7"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF144(10, "ISO-8859-8"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF163(11, "ISO-8859-9"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF180(12, "ISO-8859-10"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF197(13, "ISO-8859-11"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF218(15, "ISO-8859-13"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF237(16, "ISO-8859-14"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF256(17, "ISO-8859-15"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF277(18, "ISO-8859-16"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF296(20, "Shift_JIS"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF315(21, "windows-1250"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF334(22, "windows-1251"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF353(23, "windows-1252"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF372(24, "windows-1256"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF393(25, "UTF-16BE", "UnicodeBig"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF412(26, "UTF-8"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF437(new int[]{27, lq7.z2}, "US-ASCII"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF457(new int[]{28}, new String[0]),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF480(29, "GB2312", "EUC_CN", "GBK"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF499(30, "EUC-KR");
-
-    public static final HashMap c = new HashMap();
-    public static final HashMap d = new HashMap();
-    public final int[] a;
-    public final String[] b;
+public final class lk1 {
+    public static final char[] a = new char[nr7.B1];
+    public static final byte[] b = new byte[nr7.J1];
 
     static {
-        for (lk1 lk1Var : values()) {
-            if (Charset.isSupported(lk1Var.name())) {
-                for (int i : lk1Var.a) {
-                    c.put(Integer.valueOf(i), lk1Var);
-                }
-                d.put(lk1Var.name(), lk1Var);
-                for (String str : lk1Var.b) {
-                    d.put(str, lk1Var);
-                }
+        int i = 0;
+        for (int i2 = 0; i2 < 32; i2++) {
+        }
+        a('b', 8);
+        a('t', 9);
+        a('n', 10);
+        a('f', 12);
+        a('r', 13);
+        a('/', 47);
+        a('\"', 34);
+        a('\\', 92);
+        while (true) {
+            byte[] bArr = b;
+            if (i >= 33) {
+                bArr[9] = 3;
+                bArr[10] = 3;
+                bArr[13] = 3;
+                bArr[32] = 3;
+                bArr[44] = 4;
+                bArr[58] = 5;
+                bArr[123] = 6;
+                bArr[125] = 7;
+                bArr[91] = 8;
+                bArr[93] = 9;
+                bArr[34] = 1;
+                bArr[92] = 2;
+                return;
             }
+            bArr[i] = Byte.MAX_VALUE;
+            i++;
         }
     }
 
-    lk1(int i, String... strArr) {
-        this.a = new int[]{i};
-        this.b = strArr;
-    }
-
-    public static lk1 a(Charset charset) {
-        return (lk1) d.get(charset.name());
-    }
-
-    lk1(int[] iArr, String... strArr) {
-        this.a = iArr;
-        this.b = strArr;
+    public static void a(char c, int i) {
+        if (c != 'u') {
+            a[c] = (char) i;
+        }
     }
 }

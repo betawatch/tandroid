@@ -1,15 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class tnb {
-    public hd9 a;
-    public boolean b;
-    public l94[] c;
-    public char d;
+import org.telegram.tgnet.TLObject;
 
-    public final pbd a() {
-        r0f.a("execute parameter required", this.a != null);
-        return new pbd(this, this.c, this.b, this.d);
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public class tnb {
+    public int a;
+    public int b;
+    public int c;
+
+    public tnb() {
+        c();
+    }
+
+    public int a(cob cobVar, vnb vnbVar, onb onbVar, int i, boolean z) {
+        return this.a - onbVar.a(vnbVar, i);
+    }
+
+    public void b(int i, int i2) {
+        this.a = Math.max(this.a, i);
+        this.b = Math.max(this.b, i2);
+    }
+
+    public void c() {
+        this.a = TLObject.FLAG_31;
+        this.b = TLObject.FLAG_31;
+        this.c = 2;
+    }
+
+    public int d(boolean z) {
+        if (!z) {
+            int i = this.c;
+            onb onbVar = cob.U;
+            if ((i & 2) != 0) {
+                return 100000;
+            }
+        }
+        return this.a + this.b;
     }
 }

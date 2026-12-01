@@ -1,22 +1,23 @@
 // default package
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class ttd extends hwe {
-    public final /* synthetic */ TaskCompletionSource b;
+public final class ttd implements Runnable {
+    public final bzd a;
+    public final hxd b;
 
-    public ttd(TaskCompletionSource taskCompletionSource) {
-        this.b = taskCompletionSource;
+    public ttd(bzd bzdVar, hxd hxdVar) {
+        this.a = bzdVar;
+        this.b = hxdVar;
     }
 
-    @Override // n1f
-    public final void t(dfe dfeVar) {
-        n4f.a(dfeVar.a, Boolean.TRUE, this.b);
-    }
-
-    @Override // n1f
-    public final void zze() {
+    @Override // java.lang.Runnable
+    public final void run() {
+        if (this.a.a == this) {
+            hxd hxdVar = this.b;
+            if (kud.h.f(this.a, this, bzd.h(hxdVar))) {
+                bzd.j(this.a);
+            }
+        }
     }
 }

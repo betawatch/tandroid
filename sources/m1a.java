@@ -1,43 +1,62 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class m1a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ o1a b;
-    public final /* synthetic */ ArrayList c;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class m1a implements TextWatcher {
+    public final b20 a;
+    public final l7 b;
+    public String c;
+    public boolean d;
+    public boolean e;
 
-    public /* synthetic */ m1a(o1a o1aVar, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = o1aVar;
-        this.c = arrayList;
+    public m1a(l7 l7Var, b20 b20Var) {
+        this.a = b20Var;
+        this.b = l7Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.c;
-        o1a o1aVar = this.b;
-        switch (b) {
-            case 0:
-                for (int i = 0; i < arrayList.size(); i++) {
-                    a77 a77Var = new a77(o1aVar.currentAccount, (TLRPC.Message) arrayList.get(i), false, true);
-                    a77Var.C0 = true;
-                    o1aVar.getSendMessagesHelper().j0(0L, a77Var, true);
-                }
-                break;
-            default:
-                o1aVar.getClass();
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    a77 a77Var2 = (a77) o1aVar.getMessagesController().T.f(((Long) arrayList.get(i2)).longValue());
-                    if (a77Var2 != null) {
-                        a77Var2.Z = true;
-                    }
-                }
-                break;
+    public final void a() {
+        this.e = true;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        String obj = editable.toString();
+        boolean isEmpty = TextUtils.isEmpty(this.c);
+        boolean isEmpty2 = TextUtils.isEmpty(obj);
+        if (isEmpty && !isEmpty2) {
+            b(true);
         }
+        this.c = obj;
+        this.a.l(this.b);
+        if (isEmpty || !isEmpty2 || this.e) {
+            return;
+        }
+        b(false);
+    }
+
+    public final void b(boolean z) {
+        if (this.d != z) {
+            b20 b20Var = this.a;
+            if (b20Var.c()) {
+                if (z) {
+                    b20Var.i();
+                } else {
+                    b20Var.h();
+                }
+                this.d = z;
+            }
+        }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

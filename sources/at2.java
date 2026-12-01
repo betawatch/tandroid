@@ -1,51 +1,80 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.SharedPreferences;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class at2 extends l3d {
-    public final /* synthetic */ byte b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final class at2 extends bt2 {
+    public final double d;
+    public final double e;
+    public final double f;
+    public final double g;
+    public final int h;
+    public volatile double i;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ at2(String str, f3d f3dVar, int i, byte b) {
-        super(str, f3dVar, i);
-        this.b = b;
+    public at2(String str, double d, double d2, double d3, double d4, int i) {
+        super(str);
+        this.d = d;
+        this.e = d2;
+        this.f = d3;
+        this.g = d4;
+        this.h = i;
+        this.i = d;
     }
 
-    @Override // l3d
-    public final void a() {
-        byte b = this.b;
-        f3d f3dVar = this.a;
-        switch (b) {
-            case 0:
-                try {
-                    f3dVar.b();
-                    break;
-                } catch (g3d e) {
-                    zi4 zi4Var = f3dVar.d;
-                    zi4Var.d(e);
-                    ArrayList arrayList = (ArrayList) zi4Var.u();
-                    int size = arrayList.size();
-                    int i = 0;
-                    while (i < size) {
-                        Object obj = arrayList.get(i);
-                        i++;
-                        t55 t55Var = (t55) obj;
-                        try {
-                            try {
-                                hl.d3(new nr6((Object) t55Var.c, zi4Var.b, t55Var.a, (Object) "connect error: ".concat(u55.b(e)), (byte) 25));
-                            } catch (Throwable unused) {
-                            }
-                        } catch (Throwable unused2) {
-                            t55Var.getClass();
-                        }
-                    }
-                    return;
-                }
-            default:
-                f3dVar.d();
-                break;
+    @Override // bt2
+    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
+        if (!(jSONValue instanceof TLRPC.TL_jsonNumber)) {
+            return false;
         }
+        double d = ((TLRPC.TL_jsonNumber) jSONValue).value;
+        if (Double.isNaN(d) || Double.isInfinite(d)) {
+            return false;
+        }
+        double max = Math.max(this.e, Math.min(this.f, d));
+        if (max == this.i || Math.abs(max - this.i) < this.g) {
+            return false;
+        }
+        this.i = max;
+        editor.putLong(e(), Double.doubleToRawLongBits(max));
+        return true;
+    }
+
+    @Override // bt2
+    public final boolean c(SharedPreferences.Editor editor) {
+        if (this.h != 2) {
+            return false;
+        }
+        double d = this.i;
+        double d2 = this.d;
+        if (d == d2) {
+            return false;
+        }
+        this.i = d2;
+        editor.remove(e());
+        return true;
+    }
+
+    @Override // bt2
+    public final void d(SharedPreferences sharedPreferences) {
+        if (!sharedPreferences.contains(e())) {
+            this.i = this.d;
+            return;
+        }
+        try {
+            try {
+                this.i = Math.max(this.e, Math.min(this.f, Double.longBitsToDouble(sharedPreferences.getLong(e(), 0L))));
+            } catch (ClassCastException e) {
+                ae4.g(e, true);
+                this.i = this.d;
+            }
+        } catch (ClassCastException unused) {
+            this.i = Math.max(this.e, Math.min(this.f, sharedPreferences.getFloat(e(), (float) this.d)));
+        }
+    }
+
+    public final String toString() {
+        return this.a + "=" + this.i;
     }
 }

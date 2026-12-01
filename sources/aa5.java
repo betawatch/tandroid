@@ -1,46 +1,24 @@
 // default package
 
-import android.widget.LinearLayout;
+import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class aa5 extends LinearLayout {
-    public boolean a;
-    public final /* synthetic */ kt7 b;
-    public final /* synthetic */ w95 c;
-    public final /* synthetic */ x95 d;
+public final class aa5 extends UndoView {
+    public final /* synthetic */ jc5 k0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public aa5(LaunchActivity launchActivity, kt7 kt7Var, w95 w95Var, x95 x95Var) {
+    public aa5(jc5 jc5Var, LaunchActivity launchActivity) {
         super(launchActivity);
-        this.b = kt7Var;
-        this.c = w95Var;
-        this.d = x95Var;
-        this.a = false;
+        this.k0 = jc5Var;
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        this.a = true;
-        kt7 kt7Var = this.b;
-        kt7Var.setItemCount(5);
-        w95 w95Var = this.c;
-        w95Var.setItemCount(5);
-        x95 x95Var = this.d;
-        x95Var.setItemCount(5);
-        kt7Var.getLayoutParams().height = hl.M(54.0f) * 5;
-        w95Var.getLayoutParams().height = hl.M(54.0f) * 5;
-        x95Var.getLayoutParams().height = hl.M(54.0f) * 5;
-        this.a = false;
-        super.onMeasure(i, i2);
-    }
-
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.a) {
+    @Override // org.telegram.ui.Components.UndoView
+    public final void k(long j, int i, Object obj, Object obj2, Runnable runnable, Runnable runnable2) {
+        if (this.k0.p2 != null) {
             return;
         }
-        super.requestLayout();
+        super.k(j, i, obj, obj2, runnable, runnable2);
     }
 }

@@ -1,33 +1,25 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import org.telegram.messenger.voip.NativeInstance;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class pu9 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vu9 b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class pu9 implements r01, NativeInstance.BroadcastStateCallback {
+    public final /* synthetic */ wu9 a;
+    public final /* synthetic */ NativeInstance b;
 
-    public /* synthetic */ pu9(vu9 vu9Var, byte b) {
-        this.a = b;
-        this.b = vu9Var;
+    public /* synthetic */ pu9(wu9 wu9Var, NativeInstance nativeInstance) {
+        this.a = wu9Var;
+        this.b = nativeInstance;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        vu9 vu9Var = this.b;
-        switch (b) {
-            case 0:
-                vu9Var.Y = null;
-                break;
-            case 1:
-                vu9Var.V = null;
-                break;
-            default:
-                vu9Var.p0 = null;
-                break;
-        }
+    @Override // org.telegram.messenger.voip.NativeInstance.BroadcastStateCallback
+    public final void onBroadcastStateChanged(boolean z, boolean z2) {
+        gl.d3(new pa1((Object) this.a, (Object) this.b, z2, z, (byte) 5));
+    }
+
+    @Override // r01
+    public final void onRejoinRequested() {
+        gl.d3(new iq9(this.a, this.b, (byte) 10));
     }
 }

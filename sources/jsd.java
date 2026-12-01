@@ -1,11 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public interface jsd {
-    public static final /* synthetic */ int D = 0;
+public final class jsd {
+    public static final jsd a;
+    public static final /* synthetic */ jsd[] b;
 
     static {
-        wrd.c(3, new Object[]{"com.android.vending.billing.PURCHASES_UPDATED", kte.c, "com.android.vending.billing.LOCAL_BROADCAST_PURCHASES_UPDATED", kte.d, "com.android.vending.billing.ALTERNATIVE_BILLING", kte.e}, null);
+        jsd jsdVar = new jsd("DEFAULT", 0);
+        a = jsdVar;
+        b = new jsd[]{jsdVar, new jsd("SIGNED", 1), new jsd("FIXED", 2)};
+    }
+
+    public static jsd[] values() {
+        return (jsd[]) b.clone();
     }
 }

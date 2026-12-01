@@ -1,13 +1,55 @@
 // default package
 
-import android.view.accessibility.AccessibilityNodeInfo;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class ct1 extends fl1 {
-    @Override // fl1, android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setVisibleToUser(true);
+public final class ct1 extends ne0 {
+    public final lua H;
+    private Path I;
+    public final float[] J;
+
+    public ct1(Activity activity) {
+        super(activity);
+        this.H = new lua();
+        this.I = new Path();
+        this.J = new float[8];
+    }
+
+    @Override // ne0, android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.r) {
+            canvas.save();
+            RectF rectF = gl.P;
+            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+            int[] iArr = this.a.X0;
+            float f = iArr[0];
+            float[] fArr = this.J;
+            fArr[1] = f;
+            fArr[0] = f;
+            float f2 = iArr[1];
+            fArr[3] = f2;
+            fArr[2] = f2;
+            float f3 = iArr[2];
+            fArr[5] = f3;
+            fArr[4] = f3;
+            float f4 = iArr[3];
+            fArr[7] = f4;
+            fArr[6] = f4;
+            this.I.rewind();
+            this.I.addRoundRect(rectF, fArr, Path.Direction.CW);
+            canvas.clipPath(this.I);
+            int o = yn2.o(-1, 82);
+            lua luaVar = this.H;
+            luaVar.i(o);
+            luaVar.setBounds(0, 0, getWidth(), getHeight());
+            luaVar.draw(canvas);
+            canvas.restore();
+            invalidate();
+        }
     }
 }

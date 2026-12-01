@@ -1,29 +1,57 @@
 // default package
 
-import java.lang.ref.WeakReference;
+import android.view.ViewGroup;
+import java.util.WeakHashMap;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class po {
-    public static final int a = -100;
-    public static final rs b = new rs(0);
-    public static final Object c = new Object();
+public final class po implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ap b;
 
-    public static void b(bp bpVar) {
-        synchronized (c) {
-            rs rsVar = b;
-            rsVar.getClass();
-            ms msVar = new ms(rsVar);
-            while (msVar.hasNext()) {
-                po poVar = (po) ((WeakReference) msVar.next()).get();
-                if (poVar == bpVar || poVar == null) {
-                    msVar.remove();
-                }
-            }
-        }
+    public /* synthetic */ po(ap apVar, byte b) {
+        this.a = b;
+        this.b = apVar;
     }
 
-    public abstract void a();
-
-    public abstract boolean c(int i);
+    @Override // java.lang.Runnable
+    public final void run() {
+        ViewGroup viewGroup;
+        byte b = this.a;
+        ap apVar = this.b;
+        byte b2 = 0;
+        switch (b) {
+            case 0:
+                if ((apVar.j0 & 1) != 0) {
+                    apVar.j(0);
+                }
+                if ((apVar.j0 & TLObject.FLAG_12) != 0) {
+                    apVar.j(nr7.s1);
+                }
+                apVar.i0 = false;
+                apVar.j0 = 0;
+                break;
+            default:
+                apVar.F.showAtLocation(apVar.E, 55, 0, 0);
+                coc cocVar = apVar.H;
+                if (cocVar != null) {
+                    cocVar.b();
+                }
+                if (apVar.J && (viewGroup = apVar.K) != null) {
+                    WeakHashMap weakHashMap = lmc.a;
+                    if (viewGroup.isLaidOut()) {
+                        apVar.E.setAlpha(0.0f);
+                        coc a = lmc.a(apVar.E);
+                        a.a(1.0f);
+                        apVar.H = a;
+                        a.d(new qo(this, b2));
+                        break;
+                    }
+                }
+                apVar.E.setAlpha(1.0f);
+                apVar.E.setVisibility(0);
+                break;
+        }
+    }
 }

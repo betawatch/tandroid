@@ -1,156 +1,109 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.app.Activity;
-import android.view.View;
+import android.content.Context;
+import android.os.Bundle;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class dj3 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ gk3 c;
+public final class dj3 extends jl3 {
+    public final /* synthetic */ xk3 c0;
+    public final /* synthetic */ yk3 d0;
 
-    public /* synthetic */ dj3(gk3 gk3Var, boolean z, byte b) {
-        this.a = b;
-        this.c = gk3Var;
-        this.b = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public dj3(yk3 yk3Var, yk3 yk3Var2, Context context, int i, int i2, boolean z, ArrayList arrayList, int i3, TLRPC.RequestPeerType requestPeerType, xk3 xk3Var) {
+        super(yk3Var2, context, i, i2, z, arrayList, i3, requestPeerType);
+        this.d0 = yk3Var;
+        this.c0 = xk3Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 0:
-                gk3 gk3Var = this.c;
-                gk3Var.r3.e();
-                if (gk3Var.y1 == animator) {
-                    fk3[] fk3VarArr = gk3Var.f0;
-                    if (this.b) {
-                        fk3VarArr[0].a.g1();
-                    } else {
-                        ck3 ck3Var = fk3VarArr[0].a;
-                        if (ck3Var.h1) {
-                            ck3Var.h1 = false;
-                            ck3Var.N0(false);
-                        }
-                    }
-                    gk3Var.y1 = null;
-                    break;
-                }
-                break;
-            default:
-                super.onAnimationCancel(animator);
-                break;
+    @Override // jl3
+    public final void K() {
+        this.d0.presentFragment(new bs());
+    }
+
+    @Override // jl3
+    public final void L() {
+        yk3 yk3Var = this.d0;
+        hd hdVar = new hd(3, null, yk3Var.getParentActivity());
+        TLRPC.RequestPeerType requestPeerType = yk3Var.H;
+        if (requestPeerType instanceof TLRPC.TL_requestPeerTypeBroadcast) {
+            Bundle j = sw6.j(0, "step");
+            Boolean bool = yk3Var.H.has_username;
+            if (bool != null) {
+                j.putBoolean("forcePublic", bool.booleanValue());
+            }
+            ui1 ui1Var = new ui1(j);
+            ui1Var.v0 = new p((Object) yk3Var, (Object) ui1Var, (Object) hdVar, (byte) 8);
+            yk3Var.presentFragment(ui1Var);
+            return;
+        }
+        if (requestPeerType instanceof TLRPC.TL_requestPeerTypeChat) {
+            Bundle bundle = new Bundle();
+            Boolean bool2 = yk3Var.H.bot_participant;
+            bundle.putLongArray("result", (bool2 == null || !bool2.booleanValue()) ? new long[]{yk3Var.getUserConfig().e()} : new long[]{yk3Var.getUserConfig().e(), yk3Var.I});
+            Boolean bool3 = yk3Var.H.forum;
+            bundle.putInt("chatType", (bool3 == null || !bool3.booleanValue()) ? 4 : 5);
+            bundle.putBoolean("canToggleTopics", false);
+            yf5 yf5Var = new yf5(bundle);
+            yf5Var.Z = new vj3(yk3Var, hdVar);
+            yk3Var.presentFragment(yf5Var);
         }
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // jl3
+    public final void M(TLRPC.User user) {
         int i;
-        r7 r7Var;
-        byte b = this.a;
-        int i2 = 0;
-        boolean z = this.b;
-        gk3 gk3Var = this.c;
-        switch (b) {
-            case 0:
-                gk3Var.r3.e();
-                if (gk3Var.y1 == animator) {
-                    gk3Var.T4(false, true);
-                    if (z) {
-                        gk3Var.f0[0].a.g1();
-                        ui3 ui3Var = gk3Var.F0;
-                        if (ui3Var != null) {
-                            ui3Var.setVisibility(8);
-                        }
-                        gk3Var.t3 = true;
-                        Activity parentActivity = gk3Var.getParentActivity();
-                        i = ((e) gk3Var).classGuid;
-                        hl.W2(parentActivity, i);
-                        gk3Var.k0.setVisibility(8);
-                        xi3 xi3Var = gk3Var.H3;
-                        if (xi3Var != null) {
-                            xi3Var.setVisibility(8);
-                        }
-                    } else {
-                        gk3Var.u3 = false;
-                        mj3 mj3Var = gk3Var.D0;
-                        if (mj3Var != null) {
-                            mj3Var.setVisibility(8);
-                        }
-                        sj3 sj3Var = gk3Var.Y;
-                        if (sj3Var != null) {
-                            sj3Var.d();
-                        }
-                        mj3 mj3Var2 = gk3Var.D0;
-                        if (mj3Var2 != null) {
-                            mj3Var2.D0.clear();
-                            mj3Var2.M();
-                        }
-                        ck3 ck3Var = gk3Var.f0[0].a;
-                        if (ck3Var.h1) {
-                            ck3Var.h1 = false;
-                            ck3Var.N0(false);
-                        }
-                        gk3Var.t3 = false;
-                        xi3 xi3Var2 = gk3Var.H3;
-                        if (xi3Var2 != null) {
-                            xi3Var2.setVisibility(0);
-                        }
-                    }
-                    View view = gk3Var.fragmentView;
-                    if (view != null) {
-                        view.requestLayout();
-                    }
-                    gk3Var.W4(z ? 1.0f : 0.0f);
-                    gk3Var.f0[0].a.setVerticalScrollBarEnabled(true);
-                    mj3 mj3Var3 = gk3Var.D0;
-                    if (mj3Var3 != null) {
-                        mj3Var3.setBackground(null);
-                    }
-                    gk3Var.y1 = null;
-                    break;
-                }
-                break;
-            case 1:
-                gk3Var.V3 = null;
-                if (!z && (r7Var = gk3Var.n0) != null) {
-                    r7Var.setVisibility(8);
-                    break;
-                }
-                break;
-            default:
-                gk3Var.J = null;
-                gk3Var.L = z;
-                if (!z && !gk3Var.M) {
-                    gk3Var.F0.setVisibility(8);
-                }
-                if (z) {
-                    gk3Var.A3 = -hl.M(81.0f);
-                    gk3Var.V4(-gk3Var.q3());
-                } else {
-                    gk3Var.V4(0.0f);
-                    gk3Var.A3 = hl.M(81.0f);
-                }
-                while (true) {
-                    fk3[] fk3VarArr = gk3Var.f0;
-                    if (i2 >= fk3VarArr.length) {
-                        View view2 = gk3Var.fragmentView;
-                        if (view2 != null) {
-                            view2.requestLayout();
-                            break;
-                        }
-                    } else {
-                        fk3 fk3Var = fk3VarArr[i2];
-                        if (fk3Var != null) {
-                            fk3Var.a.requestLayout();
-                        }
-                        i2++;
-                    }
-                }
-                break;
+        i = ((e) this.d0).currentAccount;
+        fg7.s1(i).G3(null, user, null, 0, null, false, false);
+    }
+
+    @Override // jl3
+    public final boolean O() {
+        return this.d0.T0 == 0;
+    }
+
+    @Override // jl3, bc9
+    public final void f() {
+        b();
+        int i = xk3.M;
+        try {
+            super.f();
+        } catch (Exception e) {
+            ae4.g(e, true);
         }
+        yk3 yk3Var = this.d0;
+        if (yk3Var.T0 == 15) {
+            yk3Var.k0.setVisibility(this.V ? 8 : 0);
+        }
+    }
+
+    @Override // jl3, pg3
+    public final void o(tg3 tg3Var) {
+        int i;
+        if (tg3Var.getMessage() != null) {
+            yk3 yk3Var = this.d0;
+            v3c v3cVar = yk3Var.getMessagesController().h4;
+            long j = -tg3Var.getDialogId();
+            i = ((e) yk3Var).currentAccount;
+            TLRPC.TL_forumTopic f = v3cVar.f(j, a87.b2(i, tg3Var.getMessage().k, true, false));
+            if (f != null) {
+                if (yk3Var.n2) {
+                    yk3Var.j3(tg3Var.getDialogId(), f.id, false, null);
+                } else {
+                    rq4.n(yk3Var, -tg3Var.getDialogId(), f, 0);
+                }
+            }
+        }
+    }
+
+    @Override // jl3, pg3
+    public final void w(tg3 tg3Var) {
+        xk3 xk3Var = this.c0;
+        xk3Var.a.getClass();
+        this.d0.C4(tg3Var, RecyclerView.S(tg3Var), 0.0f, xk3Var.d);
     }
 }

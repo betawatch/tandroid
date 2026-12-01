@@ -1,65 +1,96 @@
 // default package
 
-import org.telegram.messenger.MediaController;
+import android.text.TextUtils;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class x1a implements Runnable {
+public final class x1a extends oc9 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ c2a b;
+    public final /* synthetic */ yk3 b;
+    public final /* synthetic */ fk3 c;
 
-    public /* synthetic */ x1a(c2a c2aVar, byte b) {
+    public /* synthetic */ x1a(fk3 fk3Var, yk3 yk3Var, byte b) {
         this.a = b;
-        this.b = c2aVar;
+        this.c = fk3Var;
+        this.b = yk3Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // oc9
+    public final void a(RecyclerView recyclerView, int i) {
         byte b = this.a;
-        c2a c2aVar = this.b;
+        yk3 yk3Var = this.b;
         switch (b) {
             case 0:
-                x1a x1aVar = c2aVar.a0;
-                if (c2aVar.x != null) {
-                    c2aVar.b0 = r1.S() / c2aVar.x.U();
-                    b2a b2aVar = c2aVar.O;
-                    if (b2aVar != null) {
-                        b2aVar.Cc = (c2aVar.x.U() - c2aVar.x.S()) / 1000;
-                        c2aVar.O.W3();
-                        p2a seekBarWaveform = c2aVar.O.getSeekBarWaveform();
-                        if (seekBarWaveform != null) {
-                            float f = c2aVar.b0;
-                            seekBarWaveform.J = true;
-                            seekBarWaveform.K = f;
-                            fc2 fc2Var = seekBarWaveform.n;
-                            if (fc2Var != null) {
-                                fc2Var.invalidate();
-                            }
-                        }
-                    }
-                    if (c2aVar.x.c0()) {
-                        hl.r(x1aVar);
-                        hl.e3(x1aVar, 16L);
-                        break;
-                    }
+                if (i == 1) {
+                    gl.u1(yk3Var.getParentActivity().getCurrentFocus());
+                    break;
                 }
                 break;
             case 1:
-                c2aVar.c();
+                if (i == 1) {
+                    gl.u1(yk3Var.getParentActivity().getCurrentFocus());
+                    break;
+                }
                 break;
             case 2:
-                c2aVar.b();
+                if (i == 1) {
+                    gl.u1(yk3Var.getParentActivity().getCurrentFocus());
+                    break;
+                }
                 break;
             default:
-                if (c2aVar.d == null) {
-                    hl.d3(new x1a(c2aVar, (byte) 2));
-                    fc2 fc2Var2 = c2aVar.P;
-                    if (fc2Var2 != null) {
-                        fc2Var2.setVisibility(0);
-                        c2aVar.P.invalidate();
+                if (i == 1) {
+                    gl.u1(yk3Var.getParentActivity().getCurrentFocus());
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // oc9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        hk3 hk3Var;
+        int i3;
+        tb9 tb9Var;
+        byte b = this.a;
+        fk3 fk3Var = this.c;
+        switch (b) {
+            case 0:
+                fk3Var.r0.W();
+                fk3Var.T();
+                break;
+            case 1:
+                fk3Var.y0.X();
+                fk3Var.T();
+                break;
+            case 2:
+                b2a b2aVar = fk3Var.e0;
+                b86 b86Var = fk3Var.f0;
+                int K0 = b86Var.K0();
+                int M0 = b86Var.M0();
+                int abs = Math.abs(b86Var.M0() - K0) + 1;
+                int b2 = recyclerView.getAdapter().b();
+                if (abs > 0 && (((b2aVar.V.a() != 0 && !b2aVar.Y) || !b2aVar.X) && (M0 == b2 - 1 || ((hk3Var = b2aVar.V) != null && hk3Var.a() != 0 && (i3 = b2aVar.Z) >= 0 && K0 <= i3 && M0 >= i3)))) {
+                    b2aVar.P();
+                }
+                fk3Var.T();
+                break;
+            default:
+                d2a d2aVar = fk3Var.m0;
+                if (d2aVar.b0 && !d2aVar.Z && !TextUtils.isEmpty(d2aVar.e0) && (tb9Var = d2aVar.d) != null) {
+                    int i4 = 0;
+                    while (true) {
+                        if (i4 < tb9Var.getChildCount()) {
+                            if (!(tb9Var.getChildAt(i4) instanceof sm4)) {
+                                i4++;
+                            } else if (d2aVar.b0 && !d2aVar.Z && !TextUtils.isEmpty(d2aVar.e0)) {
+                                d2aVar.W(true);
+                            }
+                        }
                     }
                 }
-                MediaController.z().J0();
+                fk3Var.T();
                 break;
         }
     }

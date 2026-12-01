@@ -1,19 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import java.nio.ByteBuffer;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class u4f implements cu7 {
-    public static final u4f a = new u4f();
-
-    static {
-        irb.z(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, new hpd(3)), 4)), 5)));
+public abstract class u4f {
+    public final gj7 a(ij7 ij7Var) {
+        ByteBuffer byteBuffer = ij7Var.c;
+        byteBuffer.getClass();
+        x1f.f(byteBuffer.position() == 0 && byteBuffer.hasArray() && byteBuffer.arrayOffset() == 0);
+        return b(ij7Var, byteBuffer);
     }
 
-    @Override // x34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
-    }
+    public abstract gj7 b(ij7 ij7Var, ByteBuffer byteBuffer);
 }

@@ -1,197 +1,42 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class swb implements tx9 {
+    public final tx9 a;
+    public final long b;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class swb extends e implements hq7 {
-    public odc a;
-    public LinearLayout b;
-    public c55 c;
-    public boolean d;
-    public String e;
-    public String f;
-    public boolean h;
-    public String n;
+    public swb(tx9 tx9Var, long j) {
+        this.a = tx9Var;
+        this.b = j;
+    }
 
-    public final void Y(ArrayList arrayList, jdc jdcVar) {
-        boolean z = this.d && !TextUtils.isEmpty(this.e);
-        uwb b = uwb.b(this.currentAccount);
-        ArrayList arrayList2 = b.d;
-        if (!z) {
-            jdcVar.V();
-            String M0 = xd6.M0(2131743765, null);
-            acc accVar = new acc(9);
-            accVar.d = -1;
-            accVar.m = M0;
-            accVar.L(this.h);
-            arrayList.add(accVar);
-            jdcVar.U();
-            arrayList.add(acc.C(xd6.a0(null, null, 2131743764, b.d(this.n, true))));
+    @Override // tx9
+    public final int a() {
+        return this.a.a();
+    }
+
+    @Override // tx9
+    public final void g() {
+        this.a.g();
+    }
+
+    @Override // tx9
+    public final boolean i() {
+        return this.a.i();
+    }
+
+    @Override // tx9
+    public final int m(long j) {
+        return this.a.m(j - this.b);
+    }
+
+    @Override // tx9
+    public final int p(jl4 jl4Var, ya3 ya3Var, int i) {
+        int p = this.a.p(jl4Var, ya3Var, i);
+        if (p == -4) {
+            ya3Var.e += this.b;
         }
-        jdcVar.V();
-        if (!z) {
-            dp1.o(2131743763, null, arrayList);
-        }
-        boolean z2 = true;
-        int i = 0;
-        while (true) {
-            b.g();
-            if (i >= arrayList2.size()) {
-                break;
-            }
-            b.g();
-            TLRPC.TL_timezone tL_timezone = (TLRPC.TL_timezone) arrayList2.get(i);
-            CharSequence e = uwb.e(tL_timezone, false);
-            if (z) {
-                String replace = hl.J3(tL_timezone.name).toLowerCase().replace("/", " ");
-                String lowerCase = hl.J3(this.e).toLowerCase();
-                if (jl9.s(" ", lowerCase, replace) || replace.startsWith(lowerCase)) {
-                    e = hl.v1(e, this.e, this.resourceProvider);
-                } else {
-                    i++;
-                }
-            }
-            String f = uwb.f(tL_timezone);
-            acc accVar2 = new acc(10);
-            accVar2.d = i;
-            accVar2.m = e;
-            accVar2.o = f;
-            accVar2.L(TextUtils.equals(tL_timezone.id, this.n));
-            accVar2.g = !this.h || z;
-            arrayList.add(accVar2);
-            z2 = false;
-            i++;
-        }
-        jdcVar.U();
-        if (z2) {
-            arrayList.add(acc.m(this.b));
-        } else {
-            arrayList.add(acc.C(null));
-        }
-    }
-
-    public final void Z(acc accVar, View view) {
-        if (accVar.d == -1) {
-            boolean z = this.h;
-            this.h = !z;
-            if (!z) {
-                String str = this.f;
-                this.n = str;
-                c55 c55Var = this.c;
-                if (c55Var != null) {
-                    c55Var.a(str);
-                }
-            }
-            ((tob) view).setChecked(this.h);
-            this.a.g3.O(true);
-            return;
-        }
-        if (view.isEnabled()) {
-            uwb b = uwb.b(this.currentAccount);
-            ArrayList arrayList = b.d;
-            int i = accVar.d;
-            if (i >= 0) {
-                b.g();
-                if (i < arrayList.size()) {
-                    b.g();
-                    TLRPC.TL_timezone tL_timezone = (TLRPC.TL_timezone) arrayList.get(accVar.d);
-                    this.h = false;
-                    String str2 = tL_timezone.id;
-                    this.n = str2;
-                    c55 c55Var2 = this.c;
-                    if (c55Var2 != null) {
-                        c55Var2.a(str2);
-                    }
-                    if (this.d) {
-                        this.simpleActionBar.o(true);
-                    }
-                    this.a.g3.O(true);
-                }
-            }
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.simpleActionBar.setTitle(xd6.M0(2131743761, null));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new fr8(this, (byte) 21));
-        kpa a = this.simpleActionBar.u().a(1, R.drawable.outline_header_search);
-        a.N();
-        a.C0 = new q10(this, (byte) 23);
-        a.setSearchFieldHint(xd6.M0(2131745556, null));
-        FrameLayout frameLayout = new FrameLayout(context);
-        odc odcVar = new odc(this, new b8b(this, (byte) 7), new bna(this, (byte) 29), null);
-        this.a = odcVar;
-        odcVar.u1();
-        this.a.setSectionsDrawBackground(true);
-        frameLayout.addView(this.a, rwe.c(-1.0f, -1));
-        this.a.setOnScrollListener(new c8b(this, (byte) 3));
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.b = linearLayout;
-        linearLayout.setOrientation(1);
-        this.b.setMinimumHeight(hl.M(500.0f));
-        de0 de0Var = new de0(context);
-        de0Var.getImageReceiver().A1 = false;
-        qu6.d0(this.currentAccount).f2(de0Var, "RestrictedEmoji", "🌖", "130_130");
-        this.b.addView(de0Var, rwe.t(lq7.N1, lq7.N1, 49, 0, 42, 0, 12));
-        TextView textView = new TextView(context);
-        textView.setText(xd6.M0(2131743762, null));
-        vsb.X(textView, xrb.y6, this.resourceProvider);
-        textView.setTextSize(1, 15.0f);
-        this.b.addView(textView, rwe.t(-2, -2, 49, 0, 0, 0, 0));
-        this.fragmentView = frameLayout;
-        return frameLayout;
-    }
-
-    @Override // hq7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        odc odcVar;
-        jdc jdcVar;
-        if (i != lq7.s3 || (odcVar = this.a) == null || (jdcVar = odcVar.g3) == null) {
-            return;
-        }
-        jdcVar.O(true);
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final ra9 getListViewForSimpleGlass() {
-        return this.a;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        String c = uwb.b(this.currentAccount).c();
-        this.f = c;
-        this.h = TextUtils.equals(c, this.n);
-        getNotificationCenter().b(this, lq7.s3);
-        return super.onFragmentCreate();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        getNotificationCenter().n(this, lq7.s3);
-        super.onFragmentDestroy();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        return true;
+        return p;
     }
 }

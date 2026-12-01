@@ -1,88 +1,41 @@
 // default package
 
-import android.content.Intent;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class c12 implements p32 {
-    public final /* synthetic */ s12 a;
+public final class c12 extends FrameLayout {
+    private final Path a;
+    public final vn3 b;
 
-    public c12(s12 s12Var) {
-        this.a = s12Var;
+    public c12(Context context) {
+        super(context);
+        this.a = new Path();
+        this.b = new vn3((byte) 8);
     }
 
-    @Override // p32
-    public final void R() {
-        this.a.l1(true);
-    }
-
-    @Override // p32
-    public final void k(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
-        s12 s12Var = this.a;
-        p32 p32Var = s12Var.R1;
-        if (p32Var != null) {
-            p32Var.k(arrayList, str, arrayList2, arrayList3, z, i, j, z2, j2);
-            return;
-        }
-        Object obj = s12Var.Z1;
-        if (obj instanceof p32) {
-            ((p32) obj).k(arrayList, str, arrayList2, arrayList3, z, i, j, z2, j2);
-            return;
-        }
-        if (obj instanceof g48) {
-            g48 g48Var = (g48) obj;
-            ArrayList arrayList4 = new ArrayList();
-            int size = arrayList.size();
-            for (int i2 = 0; i2 < size; i2++) {
-                jba jbaVar = new jba();
-                jbaVar.c = (String) arrayList.get(i2);
-                arrayList4.add(jbaVar);
-            }
-            g48Var.I1(arrayList4);
-        }
-    }
-
-    @Override // p32
-    public final void m(ArrayList arrayList, boolean z, int i, long j) {
-        s12 s12Var = this.a;
-        p32 p32Var = s12Var.R1;
-        if (p32Var != null) {
-            p32Var.m(arrayList, z, i, j);
-            return;
-        }
-        e eVar = s12Var.Z1;
-        if (eVar instanceof cv1) {
-            ((cv1) eVar).m(arrayList, z, i, j);
-        } else if (eVar instanceof g48) {
-            ((g48) eVar).I1(arrayList);
-        }
-    }
-
-    @Override // p32
-    public final void y() {
-        s12 s12Var = this.a;
-        p32 p32Var = s12Var.R1;
-        if (p32Var != null) {
-            p32Var.y();
-            return;
-        }
-        Object obj = s12Var.Z1;
-        if (obj instanceof p32) {
-            ((p32) obj).y();
-            return;
-        }
-        if (obj instanceof g48) {
-            g48 g48Var = (g48) obj;
-            try {
-                Intent intent = new Intent("android.intent.action.GET_CONTENT");
-                intent.putExtra("android.intent.extra.ALLOW_MULTIPLE", true);
-                intent.setType("*/*");
-                g48Var.startActivityForResult(intent, 21);
-            } catch (Exception e) {
-                ed4.g(e, true);
-            }
-        }
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float M = gl.M(20.0f);
+        RectF rectF = gl.P;
+        rectF.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
+        this.a.rewind();
+        this.a.addRoundRect(rectF, M, M, Path.Direction.CW);
+        canvas.save();
+        canvas.clipRect(0.0f, 0.0f, getWidth(), getAlpha() * getHeight());
+        canvas.clipPath(this.a);
+        canvas.saveLayerAlpha(rectF, nr7.d4, 31);
+        super.dispatchDraw(canvas);
+        rectF.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), gl.M(6.0f) + getPaddingTop());
+        vn3 vn3Var = this.b;
+        vn3Var.s(canvas, rectF, 1, 1.0f);
+        rectF.set(getPaddingLeft(), (getHeight() - getPaddingBottom()) - gl.M(6.0f), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
+        vn3Var.s(canvas, rectF, 3, 1.0f);
+        canvas.restore();
+        canvas.restore();
     }
 }

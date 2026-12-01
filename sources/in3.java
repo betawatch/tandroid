@@ -1,102 +1,72 @@
 // default package
 
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.d;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_aicompose;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class in3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ on3 b;
+public final class in3 {
+    public static final hn3 c = new hn3(null, 0, null, true);
+    public final int a;
+    public int b = -1;
 
-    public /* synthetic */ in3(on3 on3Var, byte b) {
-        this.a = b;
-        this.b = on3Var;
+    public in3(int i) {
+        this.a = i;
+        try {
+            fg7.s1(i).Q1().b();
+        } catch (Exception unused) {
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        rn3 rn3Var;
-        rn3 rn3Var2;
-        rn3 rn3Var3;
-        byte b = this.a;
-        on3 on3Var = this.b;
-        switch (b) {
-            case 0:
-                byte b2 = on3Var.r;
-                if ((b2 == 3 || b2 == 4) && !ig3.B(on3Var.f.a.F3)) {
-                    on3Var.w.setIsland(true);
-                    break;
-                }
-                break;
-            case 1:
-                wx1 wx1Var = on3Var.f.a.F0;
-                if (wx1Var != null) {
-                    wx1Var.requestFocus();
-                    break;
-                }
-                break;
-            case 2:
-                ChatActivityEnterView chatActivityEnterView = on3Var.f.a;
-                chatActivityEnterView.F1 = 0L;
-                chatActivityEnterView.G1 = null;
-                break;
-            case 3:
-                d dVar = on3Var.f;
-                String B = on3Var.B();
-                lk3 lk3Var = new lk3(on3Var, (byte) 3);
-                ChatActivityEnterView chatActivityEnterView2 = dVar.a;
-                int i = ChatActivityEnterView.X7;
-                chatActivityEnterView2.n1(B, lk3Var);
-                break;
-            case 4:
-                wx1 wx1Var2 = on3Var.f.a.F0;
-                if (wx1Var2 != null) {
-                    wx1Var2.requestFocus();
-                    break;
-                }
-                break;
-            case 5:
-                if (on3Var.r == 3 && (rn3Var = on3Var.s) != null) {
-                    rn3Var.e();
-                    break;
-                }
-                break;
-            case 6:
-                if (on3Var.r == 1) {
-                    on3Var.Q(true);
-                    break;
-                }
-                break;
-            case 7:
-                if (on3Var.r == 1) {
-                    on3Var.Q(false);
-                    break;
-                }
-                break;
-            case 8:
-                on3Var.b(0.0f, 320L, v43.h);
-                hl.e3(new in3(on3Var, (byte) 11), 360L);
-                break;
-            case 9:
-                if (!on3Var.s()) {
-                    on3Var.f.d(null);
-                    on3Var.b(0.0f, 240L, v43.g);
-                    break;
-                }
-                break;
-            case 10:
-                if (!on3Var.s() && (rn3Var2 = on3Var.s) != null) {
-                    rn3Var2.setShown(false);
-                    break;
-                }
-                break;
-            default:
-                if (!on3Var.s() && (rn3Var3 = on3Var.s) != null) {
-                    rn3Var3.e();
-                    break;
-                }
-                break;
+    public final void a(hn3 hn3Var, String str, gn3 gn3Var) {
+        b();
+        boolean z = hn3Var.d;
+        TL_aicompose.AiComposeTone aiComposeTone = hn3Var.c;
+        if (!z && aiComposeTone == null && hn3Var.e == null) {
+            gl.d3(new ie3(gn3Var, (byte) 14));
+            return;
         }
+        long currentTimeMillis = System.currentTimeMillis();
+        TLRPC.TL_messages_composeMessageWithAI tL_messages_composeMessageWithAI = new TLRPC.TL_messages_composeMessageWithAI();
+        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
+        tL_textWithEntities.text = str;
+        tL_messages_composeMessageWithAI.text = tL_textWithEntities;
+        String str2 = hn3Var.e;
+        if (str2 != null) {
+            tL_messages_composeMessageWithAI.translate_to_lang = str2;
+        } else if (hn3Var.d) {
+            tL_messages_composeMessageWithAI.tone = TL_aicompose.InputAiComposeTone.fromDefault("voice");
+        } else {
+            tL_messages_composeMessageWithAI.tone = TL_aicompose.InputAiComposeTone.from(aiComposeTone);
+        }
+        boolean[] zArr = new boolean[1];
+        gl.e3(new kw2(this, zArr, gn3Var, (byte) 9), 25000L);
+        this.b = ConnectionsManager.getInstance(this.a).sendRequestTyped(tL_messages_composeMessageWithAI, new hc((byte) 0), new fn3(this, zArr, currentTimeMillis, gn3Var));
+    }
+
+    public final void b() {
+        if (this.b >= 0) {
+            ConnectionsManager.getInstance(this.a).cancelRequest(this.b, true);
+            this.b = -1;
+        }
+    }
+
+    public final ArrayList c() {
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = fg7.s1(this.a).Q1().b;
+        int size = arrayList2.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList2.get(i);
+            i++;
+            TL_aicompose.AiComposeTone aiComposeTone = (TL_aicompose.AiComposeTone) obj;
+            if (aiComposeTone != null && !TextUtils.isEmpty(aiComposeTone.title)) {
+                arrayList.add(new hn3(aiComposeTone.title, aiComposeTone.emoji_id, aiComposeTone, false));
+            }
+        }
+        return arrayList;
     }
 }

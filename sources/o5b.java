@@ -1,27 +1,82 @@
 // default package
 
-import android.content.Context;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class o5b extends a5b {
-    public xo1 E;
-    public final int w;
-    public final int x;
-    public int y;
+public final /* synthetic */ class o5b implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ v6b b;
+    public final /* synthetic */ ArrayList c;
 
-    public o5b(Context context, int i, int i2, of0 of0Var, int i3) {
-        super(context, i2, of0Var, null);
-        this.w = i;
-        this.x = i3;
+    public /* synthetic */ o5b(v6b v6bVar, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = v6bVar;
+        this.c = arrayList;
     }
 
-    @Override // a5b
-    public final void b(c5b c5bVar) {
-        int i;
-        if (c5bVar == null || (i = this.y) < 0) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        boolean z;
+        byte b = this.a;
+        int i = 0;
+        ArrayList arrayList = this.c;
+        v6b v6bVar = this.b;
+        switch (b) {
+            case 0:
+                wab wabVar = v6bVar.D0;
+                wabVar.getClass();
+                int size = arrayList.size();
+                int i2 = 0;
+                while (true) {
+                    if (i2 < size) {
+                        Object obj = arrayList.get(i2);
+                        i2++;
+                        if (!wabVar.j.containsKey((Integer) obj)) {
+                            z = true;
+                        }
+                    } else {
+                        z = false;
+                    }
+                }
+                if (!wabVar.q(0, arrayList, z)) {
+                    v6bVar.l0();
+                    v6bVar.q0();
+                    break;
+                }
+                break;
+            default:
+                ArrayList arrayList2 = v6bVar.w0;
+                ArrayList arrayList3 = v6bVar.v0;
+                v6bVar.A0 = false;
+                if (!arrayList.isEmpty()) {
+                    int size2 = arrayList.size();
+                    for (int i3 = 0; i3 < size2; i3++) {
+                        a87 a87Var = (a87) arrayList.get(i3);
+                        int i4 = v6bVar.t0.get(a87Var.e1(), -1);
+                        if (i4 >= 0 && ((s6b) arrayList3.get(i4)).b() == a87Var.e1()) {
+                            ((s6b) arrayList3.get(i4)).b = a87Var;
+                        }
+                    }
+                    arrayList2.clear();
+                    int size3 = arrayList3.size();
+                    while (true) {
+                        if (i < size3) {
+                            s6b s6bVar = (s6b) arrayList3.get(i);
+                            if (s6bVar.b == null) {
+                                v6bVar.s0 = s6bVar.b();
+                            } else {
+                                arrayList2.add(s6bVar);
+                                i++;
+                            }
+                        }
+                    }
+                    v6bVar.q0();
+                    v6bVar.T.setItemAnimator(null);
+                    v6bVar.C0.e();
+                    break;
+                }
+                break;
         }
-        c5bVar.a(this.w, this.x, i, this.E);
     }
 }

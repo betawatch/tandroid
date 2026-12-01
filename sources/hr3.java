@@ -1,33 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class hr3 implements xx2 {
-    public final /* synthetic */ xx2 a;
-    public final Throwable b;
+import org.telegram.messenger.beta.R;
 
-    public hr3(xx2 xx2Var, Throwable th) {
-        this.a = xx2Var;
-        this.b = th;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class hr3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nr3 b;
+
+    public /* synthetic */ hr3(nr3 nr3Var, byte b) {
+        this.a = b;
+        this.b = nr3Var;
     }
 
-    @Override // xx2
-    public final Object fold(Object obj, kt4 kt4Var) {
-        return this.a.fold(obj, kt4Var);
-    }
-
-    @Override // xx2
-    public final vx2 get(wx2 wx2Var) {
-        return this.a.get(wx2Var);
-    }
-
-    @Override // xx2
-    public final xx2 minusKey(wx2 wx2Var) {
-        return this.a.minusKey(wx2Var);
-    }
-
-    @Override // xx2
-    public final xx2 plus(xx2 xx2Var) {
-        return this.a.plus(xx2Var);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        nr3 nr3Var = this.b;
+        switch (b) {
+            case 0:
+                nr3Var.b();
+                break;
+            case 1:
+                nr3Var.e = false;
+                kr3 kr3Var = nr3Var.s;
+                if (kr3Var != null) {
+                    kr3Var.a(true);
+                    nr3Var.s = null;
+                }
+                mr3 mr3Var = nr3Var.n;
+                if (mr3Var != null) {
+                    mr3Var.a();
+                }
+                nr3Var.c = false;
+                nr3Var.d();
+                break;
+            default:
+                if (nr3Var.c && nr3Var.r != null) {
+                    nr3Var.n.b(R.raw.error, 3500, ve6.N0("VideoConvertFail"));
+                    nr3Var.c = false;
+                    nr3Var.d();
+                    break;
+                }
+                break;
+        }
     }
 }

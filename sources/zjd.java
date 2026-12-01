@@ -1,160 +1,138 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.Looper;
 import android.util.Log;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.LinkedHashSet;
-import java.util.Map;
-import java.util.Set;
+import com.google.android.gms.cast.MediaInfo;
+import java.util.regex.Pattern;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class zjd extends jy6 {
-    public static final rg6 f = new rg6("MRDiscoveryCallback", null);
-    public final gbb e;
-    public final Map c = DesugarCollections.synchronizedMap(new HashMap());
-    public final LinkedHashSet d = new LinkedHashSet();
-    public final Set b = DesugarCollections.synchronizedSet(new LinkedHashSet());
-    public final wjd a = new wjd(this);
+public final class zjd extends ynd {
+    public final /* synthetic */ byte r;
+    public final /* synthetic */ oe9 s;
+    public final /* synthetic */ Object t;
 
-    public zjd(Context context) {
-        this.e = new gbb(context);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zjd(oe9 oe9Var, int[] iArr) {
+        super(oe9Var, true);
+        this.r = (byte) 0;
+        this.s = oe9Var;
+        this.t = iArr;
     }
 
-    @Override // jy6
-    public final void d(oy6 oy6Var) {
-        f.b("MediaRouterDiscoveryCallback.onRouteAdded.", new Object[0]);
-        o(oy6Var, true);
-    }
-
-    @Override // jy6
-    public final void e(oy6 oy6Var) {
-        f.b("MediaRouterDiscoveryCallback.onRouteChanged.", new Object[0]);
-        o(oy6Var, true);
-    }
-
-    @Override // jy6
-    public final void f(oy6 oy6Var) {
-        f.b("MediaRouterDiscoveryCallback.onRouteRemoved.", new Object[0]);
-        o(oy6Var, false);
-    }
-
-    public final void m() {
-        rg6 rg6Var = f;
-        rg6Var.b(se4.o(this.d.size(), "Starting RouteDiscovery with ", " IDs"), new Object[0]);
-        rg6Var.b("appIdToRouteInfo has these appId route keys: ".concat(String.valueOf(this.c.keySet())), new Object[0]);
-        if (Looper.myLooper() == Looper.getMainLooper()) {
-            n();
-        } else {
-            new qc9(Looper.getMainLooper(), (byte) 3).post(new djd(this, (byte) 1));
-        }
-    }
-
+    @Override // ynd
     public final void n() {
-        gbb gbbVar = this.e;
-        qy6 qy6Var = (qy6) gbbVar.c;
-        if (qy6Var == null) {
-            qy6Var = qy6.d((Context) gbbVar.b);
-            gbbVar.c = qy6Var;
+        byte b = this.r;
+        Object obj = this.t;
+        oe9 oe9Var = this.s;
+        switch (b) {
+            case 0:
+                jjd jjdVar = oe9Var.c;
+                qjd o = o();
+                int[] iArr = (int[]) obj;
+                jjdVar.getClass();
+                JSONObject jSONObject = new JSONObject();
+                long l = jjdVar.l();
+                try {
+                    jSONObject.put("requestId", l);
+                    jSONObject.put(TeXSymbolParser.TYPE_ATTR, "QUEUE_GET_ITEMS");
+                    jSONObject.put("mediaSessionId", jjdVar.p());
+                    JSONArray jSONArray = new JSONArray();
+                    for (int i : iArr) {
+                        jSONArray.put(i);
+                    }
+                    jSONObject.put("itemIds", jSONArray);
+                } catch (JSONException unused) {
+                }
+                jjdVar.n(l, jSONObject.toString());
+                jjdVar.s.a(l, o);
+                break;
+            case 1:
+                jjd jjdVar2 = oe9Var.c;
+                qjd o2 = o();
+                ow6 ow6Var = (ow6) obj;
+                jjdVar2.getClass();
+                MediaInfo mediaInfo = ow6Var.a;
+                ix6 ix6Var = ow6Var.b;
+                if (mediaInfo != null || ix6Var != null) {
+                    long[] jArr = ow6Var.f;
+                    JSONObject jSONObject2 = new JSONObject();
+                    try {
+                        MediaInfo mediaInfo2 = ow6Var.a;
+                        if (mediaInfo2 != null) {
+                            jSONObject2.put("media", mediaInfo2.b());
+                        }
+                        if (ix6Var != null) {
+                            jSONObject2.put("queueData", ix6Var.b());
+                        }
+                        jSONObject2.putOpt("autoplay", ow6Var.c);
+                        long j = ow6Var.d;
+                        if (j != -1) {
+                            Pattern pattern = ee1.a;
+                            jSONObject2.put("currentTime", j / 1000.0d);
+                        }
+                        jSONObject2.put("playbackRate", ow6Var.e);
+                        jSONObject2.putOpt("credentials", ow6Var.r);
+                        jSONObject2.putOpt("credentialsType", ow6Var.s);
+                        jSONObject2.putOpt("atvCredentials", ow6Var.w);
+                        jSONObject2.putOpt("atvCredentialsType", ow6Var.x);
+                        if (jArr != null) {
+                            JSONArray jSONArray2 = new JSONArray();
+                            for (int i2 = 0; i2 < jArr.length; i2++) {
+                                jSONArray2.put(i2, jArr[i2]);
+                            }
+                            jSONObject2.put("activeTrackIds", jSONArray2);
+                        }
+                        jSONObject2.putOpt("customData", ow6Var.n);
+                        jSONObject2.put("requestId", ow6Var.y);
+                    } catch (JSONException e) {
+                        ph6 ph6Var = ow6.E;
+                        Log.e(ph6Var.a, ph6Var.d("Error transforming MediaLoadRequestData into JSONObject", e));
+                        jSONObject2 = new JSONObject();
+                    }
+                    long l2 = jjdVar2.l();
+                    try {
+                        jSONObject2.put("requestId", l2);
+                        jSONObject2.put(TeXSymbolParser.TYPE_ATTR, "LOAD");
+                    } catch (JSONException unused2) {
+                    }
+                    jjdVar2.n(l2, jSONObject2.toString());
+                    jjdVar2.j.a(l2, o2);
+                    break;
+                } else {
+                    ue6.j("MediaInfo and MediaQueueData should not be both null");
+                    break;
+                }
+            default:
+                jjd jjdVar3 = oe9Var.c;
+                qjd o3 = o();
+                jjdVar3.getClass();
+                JSONObject jSONObject3 = new JSONObject();
+                long l3 = jjdVar3.l();
+                long j2 = ((wz6) obj).a;
+                try {
+                    jSONObject3.put("requestId", l3);
+                    jSONObject3.put(TeXSymbolParser.TYPE_ATTR, "SEEK");
+                    jSONObject3.put("mediaSessionId", jjdVar3.p());
+                    Pattern pattern2 = ee1.a;
+                    jSONObject3.put("currentTime", j2 / 1000.0d);
+                } catch (JSONException unused3) {
+                }
+                jjdVar3.n(l3, jSONObject3.toString());
+                jjdVar3.g = Long.valueOf(j2);
+                jjdVar3.m.a(l3, new pob(jjdVar3, o3, (byte) 10));
+                break;
         }
-        qy6Var.h(this);
-        synchronized (this.d) {
-            Iterator it = this.d.iterator();
-            while (it.hasNext()) {
-                String str = (String) it.next();
-                String a = yzd.a(str);
-                ArrayList<String> arrayList = new ArrayList<>();
-                if (!arrayList.contains(a)) {
-                    arrayList.add(a);
-                }
-                Bundle bundle = new Bundle();
-                bundle.putStringArrayList("controlCategories", arrayList);
-                iy6 iy6Var = new iy6(bundle, arrayList);
-                if (((qjd) this.c.get(str)) == null) {
-                    this.c.put(str, new qjd(iy6Var));
-                }
-                f.b("Adding mediaRouter callback for control category " + yzd.a(str), new Object[0]);
-                gbb gbbVar2 = this.e;
-                qy6 qy6Var2 = (qy6) gbbVar2.c;
-                if (qy6Var2 == null) {
-                    qy6Var2 = qy6.d((Context) gbbVar2.b);
-                    gbbVar2.c = qy6Var2;
-                }
-                qy6Var2.a(iy6Var, this, 4);
-            }
-        }
-        f.b("appIdToRouteInfo has these appId route keys: ".concat(String.valueOf(this.c.keySet())), new Object[0]);
     }
 
-    public final void o(oy6 oy6Var, boolean z) {
-        boolean z2;
-        Set z3;
-        boolean remove;
-        rg6 rg6Var = f;
-        rg6Var.b("MediaRouterDiscoveryCallback.updateRouteToAppIds (add=%b) route %s", Boolean.valueOf(z), oy6Var);
-        synchronized (this.c) {
-            rg6Var.b("appIdToRouteInfo has these appId route keys: ".concat(String.valueOf(this.c.keySet())), new Object[0]);
-            z2 = false;
-            for (Map.Entry entry : this.c.entrySet()) {
-                String str = (String) entry.getKey();
-                qjd qjdVar = (qjd) entry.getValue();
-                if (oy6Var.h(qjdVar.b)) {
-                    rg6 rg6Var2 = f;
-                    if (z) {
-                        rg6Var2.b("Adding/updating route for appId " + str, new Object[0]);
-                        remove = qjdVar.a.add(oy6Var);
-                        if (!remove) {
-                            Log.w(rg6Var2.a, rg6Var2.d("Route " + String.valueOf(oy6Var) + " already exists for appId " + str, new Object[0]));
-                        }
-                    } else {
-                        rg6Var2.b("Removing route for appId " + str, new Object[0]);
-                        remove = qjdVar.a.remove(oy6Var);
-                        if (!remove) {
-                            Log.w(rg6Var2.a, rg6Var2.d("Route " + String.valueOf(oy6Var) + " already removed from appId " + str, new Object[0]));
-                        }
-                    }
-                    z2 = remove;
-                }
-            }
-        }
-        if (z2) {
-            f.b("Invoking callback.onRouteUpdated.", new Object[0]);
-            synchronized (this.b) {
-                HashMap hashMap = new HashMap();
-                synchronized (this.c) {
-                    try {
-                        for (String str2 : this.c.keySet()) {
-                            qjd qjdVar2 = (qjd) this.c.get(waf.a(str2));
-                            if (qjdVar2 == null) {
-                                int i = xde.r;
-                                z3 = mge.G;
-                            } else {
-                                LinkedHashSet linkedHashSet = qjdVar2.a;
-                                int i2 = xde.r;
-                                Object[] array = linkedHashSet.toArray();
-                                z3 = xde.z(array.length, array);
-                            }
-                            if (!z3.isEmpty()) {
-                                hashMap.put(str2, z3);
-                            }
-                        }
-                    } finally {
-                    }
-                }
-                ngd.b(hashMap.entrySet());
-                Iterator it = this.b.iterator();
-                if (it.hasNext()) {
-                    if (it.next() != null) {
-                        throw new ClassCastException();
-                    }
-                    throw null;
-                }
-            }
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ zjd(oe9 oe9Var, Object obj, byte b) {
+        super(oe9Var, false);
+        this.r = b;
+        this.s = oe9Var;
+        this.t = obj;
     }
 }

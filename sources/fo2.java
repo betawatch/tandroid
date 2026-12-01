@@ -1,66 +1,126 @@
 // default package
 
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class fo2 extends gg8 {
-    public final /* synthetic */ ho2 a;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final class fo2 extends FrameLayout {
+    public final ImageView a;
+    public final gn b;
+    public final Paint c;
+    public final Paint d;
+    public boolean e;
+    public int f;
+    public float h;
+    public ValueAnimator n;
 
-    public fo2(ho2 ho2Var) {
-        this.a = ho2Var;
+    public fo2(Context context, nl0 nl0Var) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        this.h = 1.0f;
+        f4f.a(this);
+        gn gnVar = new gn(false, true, true);
+        this.b = gnVar;
+        gnVar.u(-9866632);
+        gnVar.w(gl.M(9.0f));
+        gnVar.setCallback(this);
+        gnVar.x(gl.o1("fonts/num.otf"));
+        gnVar.K = true;
+        paint.setColor(-14670806);
+        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+        FrameLayout frameLayout = new FrameLayout(context);
+        vib vibVar = new vib();
+        vibVar.a = nl0Var;
+        vibVar.a();
+        vibVar.g.setColor(-14670806);
+        vibVar.invalidateSelf();
+        vibVar.f = gl.M(1.0f);
+        frameLayout.setBackground(vibVar);
+        addView(frameLayout, uxe.e(40, 40, 17));
+        ImageView k = of4.k(context, R.drawable.menu_comments);
+        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+        k.setColorFilter(new PorterDuffColorFilter(-2960428, mode));
+        frameLayout.addView(k, uxe.e(20, 20, 17));
+        ImageView imageView = new ImageView(context);
+        this.a = imageView;
+        imageView.setImageResource(R.drawable.menu_comments_arrow);
+        imageView.setColorFilter(new PorterDuffColorFilter(-2960428, mode));
+        frameLayout.addView(imageView, uxe.e(20, 20, 17));
+        imageView.setPivotX(gl.M(10.27f));
+        imageView.setPivotY(gl.M(9.58f));
     }
 
-    @Override // gg8, mg8
-    public final void F() {
-        this.a.x.getImageReceiver().v0(true, true);
-    }
-
-    @Override // gg8, mg8
-    public final ng8 M(a77 a77Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        TLRPC.FileLocation fileLocation2;
-        TLRPC.ChatPhoto chatPhoto;
-        if (fileLocation != null) {
-            ho2 ho2Var = this.a;
-            TLRPC.Chat M0 = ho2Var.getMessagesController().M0(Long.valueOf(ho2Var.c));
-            if (M0 == null || (chatPhoto = M0.photo) == null || (fileLocation2 = chatPhoto.photo_big) == null) {
-                fileLocation2 = null;
-            }
-            if (fileLocation2 != null && fileLocation2.local_id == fileLocation.local_id && fileLocation2.volume_id == fileLocation.volume_id && fileLocation2.dc_id == fileLocation.dc_id) {
-                int[] iArr = new int[2];
-                ho2Var.x.getLocationInWindow(iArr);
-                ng8 ng8Var = new ng8();
-                ng8Var.b = iArr[0];
-                ng8Var.c = iArr[1];
-                de0 de0Var = ho2Var.x;
-                ng8Var.d = de0Var;
-                ImageReceiver imageReceiver = de0Var.getImageReceiver();
-                ng8Var.a = imageReceiver;
-                ng8Var.f = -ho2Var.c;
-                ng8Var.e = imageReceiver.p();
-                ng8Var.g = -1L;
-                ng8Var.h = ho2Var.x.getImageReceiver().z();
-                ng8Var.k = 1.0f;
-                ng8Var.p = true;
-                return ng8Var;
-            }
+    public final void a(boolean z, boolean z2) {
+        if (z2 && this.e == z) {
+            return;
         }
-        return null;
+        this.e = z;
+        ImageView imageView = this.a;
+        if (z2) {
+            yo8.t(imageView.animate().rotation(z ? 0.0f : 180.0f), q53.h, 420L);
+        } else {
+            imageView.setRotation(z ? 0.0f : 180.0f);
+        }
     }
 
-    @Override // gg8, mg8
-    public final void g(String str, String str2, boolean z) {
-        this.a.G.p(str, str2, z);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), nr7.d4, 31);
+        super.dispatchDraw(canvas);
+        float f = this.h;
+        gn gnVar = this.b;
+        float i = gnVar.i() * f;
+        float max = Math.max(gl.M(12.0f), gnVar.c() + gl.M(6.0f));
+        canvas.save();
+        RectF rectF = gl.P;
+        rectF.set(getWidth() - max, 0.0f, getWidth(), gl.M(13.0f));
+        canvas.scale(i, i, rectF.centerX(), rectF.centerY());
+        rectF.inset(-gl.M(2.0f), -gl.M(2.0f));
+        canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, this.d);
+        rectF.set(getWidth() - max, 0.0f, getWidth(), gl.M(13.0f));
+        canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, this.c);
+        canvas.translate(((max - gnVar.c()) / 2.0f) + rectF.left, gl.M(7.0f));
+        gnVar.draw(canvas);
+        canvas.restore();
+        canvas.restore();
     }
 
-    @Override // gg8, mg8
-    public final boolean s() {
-        return false;
+    public void setCount(int i) {
+        this.b.t(i <= 0 ? "" : ve6.E(i, ','), true, true);
+        if (this.f != i) {
+            ValueAnimator valueAnimator = this.n;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.n = null;
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+            this.n = ofFloat;
+            ofFloat.addUpdateListener(new ts1(this, (byte) 17));
+            this.n.addListener(new rh2(this, (byte) 2));
+            m00.o(2.5f, this.n);
+            this.n.setDuration(200L);
+            this.n.start();
+            this.f = i;
+        }
+        invalidate();
     }
 
-    @Override // gg8, mg8
-    public final int x() {
-        return 1;
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.b || super.verifyDrawable(drawable);
     }
 }

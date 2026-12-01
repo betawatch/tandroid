@@ -1,140 +1,129 @@
 // default package
 
-import java.nio.charset.Charset;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.Set;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class pm6 extends LinkedHashMap {
-    public static final pm6 b;
-    public boolean a = true;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public class pm6 extends FrameLayout {
+    public final dra a;
+    public final dra b;
+    public final ImageView c;
+    public boolean d;
+    public int e;
+    public int f;
 
-    static {
-        pm6 pm6Var = new pm6();
-        b = pm6Var;
-        pm6Var.a = false;
+    public pm6(Context context) {
+        super(context);
+        this.e = 0;
+        this.f = 71;
+        dra draVar = new dra(context);
+        this.a = draVar;
+        aub.W(draVar, ctb.G6, null);
+        draVar.setTextSize(16);
+        draVar.setGravity(ve6.a0 ? 5 : 3);
+        addView(draVar);
+        dra draVar2 = new dra(context);
+        this.b = draVar2;
+        aub.W(draVar2, ctb.I6, null);
+        draVar2.setTextSize(16);
+        draVar2.setGravity(ve6.a0 ? 3 : 5);
+        addView(draVar2);
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        aub.s(imageView, ctb.m6, null, PorterDuff.Mode.MULTIPLY);
+        addView(imageView);
     }
 
-    public final void b() {
-        if (this.a) {
-            return;
-        }
-        p4d.b();
+    public final void a(int i, int i2) {
+        dra draVar = this.a;
+        aub.W(draVar, i2, null);
+        draVar.setTag(Integer.valueOf(i2));
+        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+        ImageView imageView = this.c;
+        aub.s(imageView, i, null, mode);
+        imageView.setTag(Integer.valueOf(i));
     }
 
-    public final pm6 c() {
-        if (isEmpty()) {
-            return new pm6();
-        }
-        pm6 pm6Var = new pm6(this);
-        pm6Var.a = true;
-        return pm6Var;
+    public final void b(int i, int i2, String str, boolean z) {
+        this.a.l(str, false);
+        this.b.setVisibility(4);
+        int M = gl.M(i2);
+        ImageView imageView = this.c;
+        imageView.setPadding(0, M, 0, 0);
+        imageView.setImageResource(i);
+        this.d = z;
+        setWillNotDraw(!z);
     }
 
-    @Override // java.util.LinkedHashMap, java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final void clear() {
-        b();
-        super.clear();
+    public int getFullHeight() {
+        return gl.M(56.0f);
     }
 
-    @Override // java.util.LinkedHashMap, java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final Set entrySet() {
-        return isEmpty() ? Collections.EMPTY_SET : super.entrySet();
+    public dra getTextView() {
+        return this.a;
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof Map)) {
-            return false;
-        }
-        Map map = (Map) obj;
-        if (this == map) {
-            return true;
-        }
-        if (size() != map.size()) {
-            return false;
-        }
-        for (Map.Entry entry : entrySet()) {
-            if (!map.containsKey(entry.getKey())) {
-                return false;
+    public dra getValueTextView() {
+        return this.b;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.d) {
+            int i = this.e;
+            if (i != 0) {
+                ctb.k0.setColor(ctb.w0(null, i, false));
             }
-            Object value = entry.getValue();
-            Object obj2 = map.get(entry.getKey());
-            if (!(((value instanceof byte[]) && (obj2 instanceof byte[])) ? Arrays.equals((byte[]) value, (byte[]) obj2) : value.equals(obj2))) {
-                return false;
-            }
+            canvas.drawLine(gl.M(this.f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, this.e != 0 ? ctb.k0 : ctb.j0);
         }
-        return true;
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
-    public final int hashCode() {
-        int hashCode;
-        int i = 0;
-        for (Map.Entry entry : entrySet()) {
-            Object key = entry.getKey();
-            int i2 = 1;
-            if (key instanceof byte[]) {
-                byte[] bArr = (byte[]) key;
-                int length = bArr.length;
-                Charset charset = st5.a;
-                hashCode = length;
-                for (byte b2 : bArr) {
-                    hashCode = (hashCode * 31) + b2;
-                }
-                if (hashCode == 0) {
-                    hashCode = 1;
-                }
-            } else {
-                hashCode = key.hashCode();
-            }
-            Object value = entry.getValue();
-            if (value instanceof byte[]) {
-                byte[] bArr2 = (byte[]) value;
-                int length2 = bArr2.length;
-                Charset charset2 = st5.a;
-                int i3 = length2;
-                for (byte b3 : bArr2) {
-                    i3 = (i3 * 31) + b3;
-                }
-                if (i3 != 0) {
-                    i2 = i3;
-                }
-            } else {
-                i2 = value.hashCode();
-            }
-            i += hashCode ^ i2;
-        }
-        return i;
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5 = i4 - i2;
+        int i6 = i3 - i;
+        dra draVar = this.b;
+        int textHeight = (i5 - draVar.getTextHeight()) / 2;
+        int M = ve6.a0 ? gl.M(24.0f) : 0;
+        draVar.layout(M, textHeight, draVar.getMeasuredWidth() + M, draVar.getMeasuredHeight() + textHeight);
+        dra draVar2 = this.a;
+        int textHeight2 = (i5 - draVar2.getTextHeight()) / 2;
+        int M2 = !ve6.a0 ? gl.M(this.f) : gl.M(24.0f);
+        draVar2.layout(M2, textHeight2, draVar2.getMeasuredWidth() + M2, draVar2.getMeasuredHeight() + textHeight2);
+        int M3 = gl.M(9.0f);
+        boolean z2 = ve6.a0;
+        ImageView imageView = this.c;
+        int M4 = !z2 ? gl.M(21.0f) : (i6 - imageView.getMeasuredWidth()) - gl.M(21.0f);
+        imageView.layout(M4, M3, imageView.getMeasuredWidth() + M4, imageView.getMeasuredHeight() + M3);
     }
 
-    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final Object put(Object obj, Object obj2) {
-        b();
-        Charset charset = st5.a;
-        obj.getClass();
-        obj2.getClass();
-        return super.put(obj, obj2);
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int M = gl.M(48.0f);
+        this.b.measure(yo8.f(24.0f, size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(gl.M(20.0f), TLObject.FLAG_30));
+        this.a.measure(yo8.f(this.f + 24, size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(gl.M(20.0f), TLObject.FLAG_30));
+        this.c.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_31));
+        setMeasuredDimension(size, getFullHeight() + (this.d ? 1 : 0));
     }
 
-    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final void putAll(Map map) {
-        b();
-        for (Object obj : map.keySet()) {
-            Charset charset = st5.a;
-            obj.getClass();
-            map.get(obj).getClass();
-        }
-        super.putAll(map);
+    public void setDividerColor(int i) {
+        this.e = i;
     }
 
-    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final Object remove(Object obj) {
-        b();
-        return super.remove(obj);
+    public void setTextColor(int i) {
+        this.a.setTextColor(i);
+    }
+
+    public void setTextLeft(int i) {
+        this.f = i;
+        requestLayout();
     }
 }

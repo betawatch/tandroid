@@ -1,7 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public abstract class wsc {
-    public static final zn a = new zn("Wallet.API", new ut5((byte) 12), new xn());
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class wsc {
+    public final String a;
+    public final ArrayList b;
+    public final int c;
+    public final cq2 d;
+
+    public wsc(String str, ArrayList arrayList, int i, cq2 cq2Var) {
+        this.a = str;
+        this.b = arrayList;
+        this.c = i;
+        this.d = cq2Var;
+    }
 }

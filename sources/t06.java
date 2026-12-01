@@ -1,192 +1,97 @@
 // default package
 
-import android.text.SpannableString;
-import android.text.Spanned;
-import android.view.KeyEvent;
+import android.graphics.Rect;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class t06 implements b24 {
-    public final /* synthetic */ b16 a;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public class t06 {
+    public final View a;
+    public View b;
+    public final shc c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public boolean g;
+    public final Rect h = new Rect();
+    public final dl1 i;
+    public final j75 j;
+    public int k;
+    public int l;
 
-    public t06(b16 b16Var) {
-        this.a = b16Var;
-    }
-
-    @Override // b24
-    public final boolean A() {
-        return false;
-    }
-
-    @Override // b24
-    public final long a() {
-        return 0L;
-    }
-
-    @Override // b24
-    public final boolean b() {
-        return false;
-    }
-
-    @Override // b24
-    public final boolean c() {
-        return false;
-    }
-
-    @Override // b24
-    public final int f() {
-        return 0;
-    }
-
-    @Override // b24
-    public final boolean h() {
-        return false;
-    }
-
-    @Override // b24
-    public final boolean k() {
-        return false;
-    }
-
-    @Override // b24
-    public final boolean l() {
-        wu3 editText = ((ppb) this.a.I0).getEditText();
-        if (editText == null || editText.length() == 0) {
-            return false;
+    public t06(View view, boolean z, shc shcVar) {
+        dl1 dl1Var = new dl1(this, (byte) 5);
+        this.i = dl1Var;
+        j75 j75Var = new j75(this, (byte) 1);
+        this.j = j75Var;
+        this.a = view;
+        this.c = shcVar;
+        this.b = view;
+        if (view.isAttachedToWindow()) {
+            view.getViewTreeObserver().addOnGlobalLayoutListener(j75Var);
+            view.addOnLayoutChangeListener(dl1Var);
         }
-        editText.dispatchKeyEvent(new KeyEvent(0, 67));
-        return true;
+        view.addOnAttachStateChangeListener(new s06(this, z, view));
     }
 
-    @Override // b24
-    public final void m(String str) {
-        ppb ppbVar;
-        wu3 editText;
-        yv3[] yv3VarArr;
-        t44 t44Var = this.a.I0;
-        if (!(t44Var instanceof ppb) || (editText = (ppbVar = (ppb) t44Var).getEditText()) == null) {
-            return;
-        }
-        int selectionEnd = editText.getSelectionEnd();
-        if (selectionEnd < 0) {
-            selectionEnd = 0;
-        }
-        try {
-            CharSequence m = bw3.m(str, ppbVar.getFontMetricsInt(), false, null, 0);
-            if ((m instanceof Spanned) && (yv3VarArr = (yv3[]) ((Spanned) m).getSpans(0, m.length(), yv3.class)) != null) {
-                for (yv3 yv3Var : yv3VarArr) {
-                    yv3Var.b = 0.85f;
-                }
+    public final void a() {
+        if (this.e) {
+            if (this.l < gl.M(20.0f) + gl.n) {
+                return;
+            } else {
+                this.e = false;
             }
-            editText.setText(editText.getText().insert(selectionEnd, m));
-            int length = selectionEnd + m.length();
-            editText.setSelection(length, length);
-        } catch (Exception e) {
-            ed4.g(e, true);
+        }
+        shc shcVar = this.c;
+        if (shcVar != null) {
+            shcVar.a(Integer.valueOf(this.l));
         }
     }
 
-    @Override // b24
-    public final void n() {
-        b16 b16Var = this.a;
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, b16Var.G1, b16Var.getContext());
-        String M0 = xd6.M0(2131752025, null);
-        id idVar = alertDialog$Builder.a;
-        idVar.S = M0;
-        idVar.U = xd6.M0(2131752026, null);
-        alertDialog$Builder.j(xd6.M0(2131752056, null), new n25((Object) this, (byte) 18));
-        alertDialog$Builder.g(xd6.M0(2131752562, null), null);
-        alertDialog$Builder.o();
+    public void b(boolean z) {
+        this.d = z;
+        d();
     }
 
-    @Override // b24
-    public final float o() {
-        return 0.0f;
+    public final boolean c() {
+        return this.l > gl.M(20.0f) + gl.n || this.e;
     }
 
-    @Override // b24
-    public final void w(long j, TLRPC.Document document, String str, boolean z) {
-        wu3 editText = ((ppb) this.a.I0).getEditText();
-        if (editText == null) {
+    public final void d() {
+        int height;
+        if (this.d) {
             return;
         }
-        int selectionEnd = editText.getSelectionEnd();
-        if (selectionEnd < 0) {
-            selectionEnd = 0;
+        boolean z = this.f;
+        View view = this.a;
+        if (z) {
+            View view2 = this.b;
+            if (view2 != null) {
+                view = view2;
+            }
+            WeakHashMap weakHashMap = lmc.a;
+            e8d a = emc.a(view);
+            height = a != null ? a.a.f(8).d : 0;
+            this.l = height;
+        } else {
+            Rect rect = this.h;
+            view.getWindowVisibleDisplayFrame(rect);
+            View view3 = this.b;
+            if (view3 != null) {
+                view = view3;
+            }
+            height = view.getHeight() - rect.bottom;
+            this.l = height;
         }
-        try {
-            SpannableString spannableString = new SpannableString(str);
-            spannableString.setSpan(document != null ? new hm(document, editText.getPaint().getFontMetricsInt()) : new hm(j, editText.getPaint().getFontMetricsInt()), 0, spannableString.length(), 33);
-            editText.setText(editText.getText().insert(selectionEnd, spannableString));
-            int length = selectionEnd + spannableString.length();
-            editText.setSelection(length, length);
-        } catch (Exception e) {
-            ed4.g(e, true);
+        if (this.g) {
+            height = Math.max(0, height - gl.n);
+            this.l = height;
         }
-    }
-
-    @Override // b24
-    public final boolean z() {
-        return false;
-    }
-
-    @Override // b24
-    public final void g(aac aacVar) {
-    }
-
-    @Override // b24
-    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override // b24
-    public final void j(int i) {
-    }
-
-    @Override // b24
-    public final void p() {
-    }
-
-    @Override // b24
-    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override // b24
-    public final void r(int i) {
-    }
-
-    @Override // b24
-    public final void s(ArrayList arrayList) {
-    }
-
-    @Override // b24
-    public final void t() {
-    }
-
-    @Override // b24
-    public final void v() {
-    }
-
-    @Override // b24
-    public final void y(long j) {
-    }
-
-    @Override // b24
-    public final void e(Object obj, Object obj2) {
-    }
-
-    @Override // b24
-    public final void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
-    }
-
-    @Override // b24
-    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
-    }
-
-    @Override // b24
-    public final void x(View view, TLRPC.Document document, String str, Object obj, w67 w67Var, boolean z, int i) {
+        boolean z2 = this.k != height;
+        this.k = height;
+        if (z2) {
+            a();
+        }
     }
 }

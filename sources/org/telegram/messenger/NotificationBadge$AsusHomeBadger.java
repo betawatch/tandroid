@@ -4,22 +4,22 @@ import android.content.Intent;
 import java.util.Arrays;
 import java.util.List;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public class NotificationBadge$AsusHomeBadger implements zp7 {
-    @Override // zp7
+public class NotificationBadge$AsusHomeBadger implements br7 {
+    @Override // br7
     public final void a(int i) {
         Intent intent = new Intent("android.intent.action.BADGE_COUNT_UPDATE");
         intent.putExtra("badge_count", i);
-        intent.putExtra("badge_count_package_name", bq7.d.getPackageName());
-        intent.putExtra("badge_count_class_name", bq7.d.getClassName());
+        intent.putExtra("badge_count_package_name", dr7.d.getPackageName());
+        intent.putExtra("badge_count_class_name", dr7.d.getClassName());
         intent.putExtra("badge_vip_count", 0);
-        if (bq7.a(intent)) {
-            hl.d3(new hk(intent, (byte) 3));
+        if (dr7.a(intent)) {
+            gl.d3(new gk(intent, (byte) 3));
         }
     }
 
-    @Override // zp7
+    @Override // br7
     public final List b() {
         return Arrays.asList("com.asus.launcher");
     }

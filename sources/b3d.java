@@ -1,92 +1,74 @@
 // default package
 
-import android.util.Base64;
+import java.util.ArrayList;
+import java.util.Locale;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class b3d implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ e3d b;
+public final class b3d extends TLObject {
+    public static final /* synthetic */ int i = 0;
+    public String a;
+    public TLRPC.InputWebFileLocation b;
+    public ArrayList c;
+    public int d;
+    public String e;
+    public boolean f;
 
-    public /* synthetic */ b3d(e3d e3dVar, byte b) {
-        this.a = b;
-        this.b = e3dVar;
+    public static b3d a(double d, double d2, long j, int i2, int i3, int i4, int i5) {
+        b3d b3dVar = new b3d();
+        TLRPC.TL_inputWebFileGeoPointLocation tL_inputWebFileGeoPointLocation = new TLRPC.TL_inputWebFileGeoPointLocation();
+        b3dVar.b = tL_inputWebFileGeoPointLocation;
+        TLRPC.TL_inputGeoPoint tL_inputGeoPoint = new TLRPC.TL_inputGeoPoint();
+        tL_inputWebFileGeoPointLocation.geo_point = tL_inputGeoPoint;
+        tL_inputWebFileGeoPointLocation.access_hash = j;
+        tL_inputGeoPoint.lat = d;
+        tL_inputGeoPoint._long = d2;
+        tL_inputWebFileGeoPointLocation.w = i2;
+        tL_inputWebFileGeoPointLocation.h = i3;
+        tL_inputWebFileGeoPointLocation.zoom = i4;
+        tL_inputWebFileGeoPointLocation.scale = i5;
+        b3dVar.e = "image/png";
+        b3dVar.a = String.format(Locale.US, "maps_%.6f_%.6f_%d_%d_%d_%d.png", Double.valueOf(d), Double.valueOf(d2), Integer.valueOf(i2), Integer.valueOf(i3), Integer.valueOf(i4), Integer.valueOf(i5));
+        b3dVar.c = new ArrayList();
+        return b3dVar;
     }
 
-    private final void a() {
-        e3d e3dVar = this.b;
-        e3dVar.g();
-        synchronized (e3dVar.a) {
-            if (e3dVar.u) {
-                return;
-            }
-            hl.e3(new b3d(e3dVar, (byte) 2), 1000L);
-        }
+    public static b3d b(TLRPC.GeoPoint geoPoint, int i2, int i3, int i4, int i5) {
+        return a(geoPoint.lat, geoPoint._long, geoPoint.access_hash, i2, i3, i4, i5);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:42:0x0087, code lost:
-    
-        return;
-     */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                e3d e3dVar = this.b;
-                gx5 gx5Var = e3dVar.p;
-                if (gx5Var != null) {
-                    try {
-                        if (!q3d.c.b()) {
-                            throw new UnsupportedOperationException("This method is not supported by the current version of the framework and the current WebView APK");
-                        }
-                        gx5Var.a.postMessage("{\"t\":\"close\"}");
-                    } catch (Exception unused) {
-                    }
-                }
-                e3dVar.g();
-                return;
-            case 1:
-                this.b.c();
-                return;
-            case 2:
-                this.b.e();
-                return;
-            case 3:
-                a();
-                return;
-            default:
-                e3d e3dVar2 = this.b;
-                while (true) {
-                    synchronized (e3dVar2.a) {
-                        gx5 gx5Var2 = e3dVar2.p;
-                        if (!e3dVar2.u && gx5Var2 != null && e3dVar2.r && !e3dVar2.n.isEmpty()) {
-                            byte[] bArr = (byte[]) e3dVar2.n.removeFirst();
-                            e3dVar2.w -= bArr.length;
-                            try {
-                                if (!e3dVar2.q) {
-                                    String str = "tproxy-base64:" + Base64.encodeToString(bArr, 2);
-                                    if (!q3d.c.b()) {
-                                        throw new UnsupportedOperationException("This method is not supported by the current version of the framework and the current WebView APK");
-                                    }
-                                    gx5Var2.a.postMessage(str);
-                                } else {
-                                    if (!q3d.a.b()) {
-                                        throw new UnsupportedOperationException("This method is not supported by the current version of the framework and the current WebView APK");
-                                    }
-                                    gx5Var2.a.postMessageWithPayload(new py0(new h2d(bArr)));
-                                }
-                            } catch (Exception e) {
-                                ed4.g(e, true);
-                                e3dVar2.h();
-                                return;
-                            }
-                        }
-                    }
-                }
-                break;
+    public static b3d c(TLRPC.WebDocument webDocument) {
+        if (webDocument instanceof TLRPC.TL_webDocument) {
+            b3d b3dVar = new b3d();
+            TLRPC.TL_webDocument tL_webDocument = (TLRPC.TL_webDocument) webDocument;
+            TLRPC.TL_inputWebFileLocation tL_inputWebFileLocation = new TLRPC.TL_inputWebFileLocation();
+            b3dVar.b = tL_inputWebFileLocation;
+            String str = webDocument.url;
+            b3dVar.a = str;
+            tL_inputWebFileLocation.url = str;
+            tL_inputWebFileLocation.access_hash = tL_webDocument.access_hash;
+            b3dVar.d = tL_webDocument.size;
+            b3dVar.e = tL_webDocument.mime_type;
+            b3dVar.c = tL_webDocument.attributes;
+            return b3dVar;
         }
+        if (!(webDocument instanceof TLRPC.TL_webDocumentNoProxy)) {
+            return null;
+        }
+        b3d b3dVar2 = new b3d();
+        TLRPC.TL_webDocumentNoProxy tL_webDocumentNoProxy = (TLRPC.TL_webDocumentNoProxy) webDocument;
+        TLRPC.TL_inputWebFileLocation tL_inputWebFileLocation2 = new TLRPC.TL_inputWebFileLocation();
+        b3dVar2.b = tL_inputWebFileLocation2;
+        String str2 = webDocument.url;
+        b3dVar2.a = str2;
+        tL_inputWebFileLocation2.url = str2;
+        tL_inputWebFileLocation2.access_hash = tL_webDocumentNoProxy.access_hash;
+        b3dVar2.d = tL_webDocumentNoProxy.size;
+        b3dVar2.e = tL_webDocumentNoProxy.mime_type;
+        b3dVar2.c = tL_webDocumentNoProxy.attributes;
+        b3dVar2.f = true;
+        return b3dVar2;
     }
 }

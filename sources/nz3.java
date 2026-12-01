@@ -1,77 +1,60 @@
 // default package
 
-import android.text.Editable;
-import android.text.Selection;
-import android.text.Spannable;
-import android.text.TextWatcher;
-import android.widget.EditText;
+import android.animation.ValueAnimator;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class nz3 implements TextWatcher {
-    public final EditText a;
-    public mz3 b;
-    public boolean c = true;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class nz3 extends View {
+    public lq5[] a;
+    public ml b;
+    public gm c;
+    public ValueAnimator d;
+    public float e;
 
-    public nz3(EditText editText) {
-        this.a = editText;
+    public TLRPC.Document getDocument() {
+        gm gmVar = this.c;
+        if (gmVar == null) {
+            return null;
+        }
+        TLRPC.Document document = gmVar.document;
+        if (document != null) {
+            return document;
+        }
+        return vl.e(bgc.t0, gmVar.getDocumentId());
     }
 
-    public static void a(EditText editText, int i) {
-        int length;
-        if (i == 1 && editText != null && editText.isAttachedToWindow()) {
-            Editable editableText = editText.getEditableText();
-            int selectionStart = Selection.getSelectionStart(editableText);
-            int selectionEnd = Selection.getSelectionEnd(editableText);
-            sx3 a = sx3.a();
-            if (editableText == null) {
-                length = 0;
-            } else {
-                a.getClass();
-                length = editableText.length();
-            }
-            a.e(0, length, editableText);
-            if (selectionStart < 0) {
-                if (selectionEnd >= 0) {
-                    Selection.setSelection(editableText, selectionEnd);
-                }
-            } else if (selectionEnd >= 0) {
-                Selection.setSelection(editableText, selectionStart, selectionEnd);
-            } else {
-                Selection.setSelection(editableText, selectionStart);
-            }
-        }
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setPadding(gl.M(2.0f), gl.M(2.0f), gl.M(2.0f), gl.M(2.0f));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30));
     }
 
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        EditText editText = this.a;
-        if (editText.isInEditMode() || !this.c || sx3.j == null || i2 > i3 || !(charSequence instanceof Spannable)) {
-            return;
-        }
-        int b = sx3.a().b();
-        if (b != 0) {
-            if (b == 1) {
-                sx3.a().e(i, i3 + i, (Spannable) charSequence);
-                return;
-            } else if (b != 3) {
+    @Override // android.view.View
+    public void setPressed(boolean z) {
+        ValueAnimator valueAnimator;
+        if (isPressed() != z) {
+            super.setPressed(z);
+            invalidate();
+            if (z && (valueAnimator = this.d) != null) {
+                valueAnimator.removeAllListeners();
+                this.d.cancel();
+            }
+            if (z) {
                 return;
             }
+            float f = this.e;
+            if (f != 0.0f) {
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
+                this.d = ofFloat;
+                ofFloat.addUpdateListener(new ts1(this, (byte) 23));
+                this.d.addListener(new rh2(this, (byte) 18));
+                m00.o(5.0f, this.d);
+                this.d.setDuration(350L);
+                this.d.start();
+            }
         }
-        sx3 a = sx3.a();
-        mz3 mz3Var = this.b;
-        if (mz3Var == null) {
-            mz3Var = new mz3(editText);
-            this.b = mz3Var;
-        }
-        a.f(mz3Var);
-    }
-
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

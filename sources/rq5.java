@@ -1,72 +1,90 @@
 // default package
 
-import java.util.Iterator;
-import java.util.ListIterator;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.style.ReplacementSpan;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class rq5 extends sq5 {
-    public final transient int c;
-    public final transient int d;
-    public final /* synthetic */ sq5 e;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class rq5 extends ReplacementSpan {
+    public final Paint a;
+    public final ImageReceiver b;
+    public final float c;
+    public float d;
+    public final View e;
+    public boolean f;
+    public float h;
+    public int n;
 
-    public rq5(sq5 sq5Var, int i, int i2) {
-        this.e = sq5Var;
-        this.c = i;
-        this.d = i2;
+    public rq5(float f, int i, View view) {
+        wc wcVar = new wc(this, (byte) 11);
+        this.f = true;
+        this.n = nr7.d4;
+        ImageReceiver imageReceiver = new ImageReceiver(view);
+        this.b = imageReceiver;
+        imageReceiver.d = i;
+        this.c = f;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setShadowLayer(gl.M(1.0f), 0.0f, gl.M(0.66f), 855638016);
+        View view2 = this.e;
+        if (view2 != view) {
+            if (view2 != null) {
+                view2.removeOnAttachStateChangeListener(wcVar);
+                if (this.e.isAttachedToWindow() && !view.isAttachedToWindow()) {
+                    imageReceiver.K();
+                }
+            }
+            View view3 = this.e;
+            if ((view3 == null || !view3.isAttachedToWindow()) && view != null && view.isAttachedToWindow()) {
+                imageReceiver.I();
+            }
+            this.e = view;
+            imageReceiver.p0(view);
+            if (view != null) {
+                view.addOnAttachStateChangeListener(wcVar);
+            }
+        }
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        u0f.j(i, this.d);
-        return this.e.get(i + this.c);
+    public final void a(float f) {
+        float M = gl.M(f);
+        this.d = M;
+        this.b.q0((int) M);
     }
 
-    @Override // sq5, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
-    public final Iterator iterator() {
-        return listIterator(0);
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        boolean z = this.f;
+        Paint paint2 = this.a;
+        if (z && this.n != paint.getAlpha()) {
+            int alpha = paint.getAlpha();
+            this.n = alpha;
+            paint2.setAlpha(alpha);
+            paint2.setShadowLayer(gl.M(1.0f), 0.0f, gl.M(0.66f), ctb.p1(this.n / 255.0f, 855638016));
+        }
+        float f2 = this.h + f;
+        float f3 = this.c;
+        float M = (((i3 + i5) / 2.0f) + 0.0f) - (gl.M(f3) / 2.0f);
+        if (this.f) {
+            RectF rectF = gl.P;
+            rectF.set(f2, M, gl.M(f3) + f2, gl.M(f3) + M);
+            float f4 = this.d;
+            canvas.drawRoundRect(rectF, f4, f4, paint2);
+        }
+        float M2 = gl.M(f3);
+        float M3 = gl.M(f3);
+        ImageReceiver imageReceiver = this.b;
+        imageReceiver.i0(f2, M, M2, M3);
+        imageReceiver.setAlpha(paint.getAlpha() / 255.0f);
+        imageReceiver.h(canvas, null);
     }
 
-    @Override // mq5
-    public final Object[] j() {
-        return this.e.j();
-    }
-
-    @Override // mq5
-    public final int k() {
-        return this.e.l() + this.c + this.d;
-    }
-
-    @Override // mq5
-    public final int l() {
-        return this.e.l() + this.c;
-    }
-
-    @Override // sq5, java.util.List
-    public final ListIterator listIterator() {
-        return listIterator(0);
-    }
-
-    @Override // mq5
-    public final boolean m() {
-        return true;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.d;
-    }
-
-    @Override // sq5, java.util.List
-    /* renamed from: x */
-    public final sq5 subList(int i, int i2) {
-        u0f.n(i, i2, this.d);
-        int i3 = this.c;
-        return this.e.subList(i + i3, i2 + i3);
-    }
-
-    @Override // sq5, java.util.List
-    public final /* bridge */ /* synthetic */ ListIterator listIterator(int i) {
-        return listIterator(i);
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return gl.M(this.c);
     }
 }

@@ -1,233 +1,58 @@
 // default package
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class er1 extends kb9 {
-    public boolean b;
-    public final /* synthetic */ cv1 d;
-    public float a = 0.0f;
-    public final int c = hl.M(100.0f);
+public final class er1 extends g92 {
+    public final /* synthetic */ ov1 B0;
 
-    public er1(cv1 cv1Var) {
-        this.d = cv1Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public er1(ov1 ov1Var, Context context, ov1 ov1Var2, boolean z, ysb ysbVar) {
+        super(context, ov1Var2, z, ysbVar);
+        this.B0 = ov1Var;
     }
 
-    @Override // kb9
-    public final void a(RecyclerView recyclerView, int i) {
-        cv1 cv1Var = this.d;
-        if (i == 0) {
-            fc2 fc2Var = cv1Var.E2;
-            if (fc2Var != null) {
-                cv1Var.pc(fc2Var, -1, cv1Var.F2, cv1Var.G2);
-                cv1Var.E2 = null;
-            }
-            cv1Var.y3 = false;
-            cv1Var.z3 = false;
-            cv1Var.A3 = false;
-            cv1Var.B3 = false;
-            cv1Var.D7(true);
-            cv1Var.E7(true);
-            if (qia.o() == 0) {
-                int i2 = cv1.Ed;
-                lq7.e().k(lq7.k1, 512);
-            }
-            lq7.e().k(lq7.m1, new Object[0]);
-            cv1Var.A0.setOverScrollMode(0);
-            cv1Var.w9.U();
-            cv1Var.Fd(false);
-            cv1Var.Ra = false;
-            return;
-        }
-        ni5 ni5Var = cv1Var.N1;
-        if (ni5Var != null && ni5Var.W) {
-            ni5Var.f(true);
-        }
-        in inVar = cv1Var.l3;
-        if (inVar != null && inVar.getVisibility() == 0 && cv1Var.W7()) {
-            hl.u1(cv1Var.getParentActivity().getCurrentFocus());
-        }
-        cv1Var.Xa();
-        if (i == 2) {
-            cv1Var.R4 = true;
-            cv1Var.A3 = true;
-        } else if (i == 1) {
-            cv1Var.E2 = null;
-            cv1Var.R4 = true;
-            cv1Var.y3 = true;
-            cv1Var.z3 = true;
-            cv1Var.B3 = true;
-            cv1Var.A3 = true;
-        }
-        if (qia.o() == 0) {
-            int i3 = cv1.Ed;
-            lq7.e().k(lq7.j1, 512);
-        }
-        lq7.e().k(lq7.l1, new Object[0]);
-        ge2 ge2Var = cv1Var.xa;
-        if (ge2Var == null || !ge2Var.d()) {
-            return;
-        }
-        cv1Var.xa.setHiddenByScroll(true);
-    }
-
-    @Override // kb9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
+    @Override // g92
+    public final boolean a() {
         boolean z;
-        cv1 cv1Var = this.d;
-        cv1Var.A0.invalidate();
-        this.b = i2 < 0;
-        int K0 = cv1Var.C0.K0();
-        if (((i2 != 0 && cv1Var.Ra && recyclerView.getScrollState() == 2) || recyclerView.getScrollState() == 1) && cv1Var.b5 != 0) {
-            if (!this.b || cv1Var.c5) {
-                cv1Var.b5 = 0;
-            } else if (!cv1Var.A0.W1 && K0 != -1) {
-                int M0 = cv1Var.C0.M0();
-                a77 a77Var = null;
-                while (true) {
-                    if (M0 < K0) {
-                        z = false;
-                        break;
-                    }
-                    View m = cv1Var.C0.m(M0);
-                    if (m instanceof fc2) {
-                        a77Var = ((fc2) m).getMessageObject();
-                    } else if (m instanceof fl1) {
-                        a77Var = ((fl1) m).getMessageObject();
-                    }
-                    if (a77Var != null && cv1Var.b5 == a77Var.e1()) {
-                        z = true;
-                        break;
-                    }
-                    M0--;
-                }
-                if (!z && a77Var != null && a77Var.e1() < cv1Var.b5) {
-                    cv1Var.b5 = 0;
-                }
-            }
+        ov1 ov1Var = this.B0;
+        if (ov1Var.ob || ov1Var.isInPreviewMode()) {
+            return false;
         }
-        if (recyclerView.getScrollState() == 1) {
-            cv1Var.c5 = false;
-            if (!cv1Var.R4 && i2 != 0) {
-                cv1Var.R4 = true;
-            }
+        z = ((e) ov1Var).inBubbleMode;
+        if (z || ov1Var.k0 == null || ov1Var.H3) {
+            return false;
         }
-        if (i2 != 0) {
-            cv1Var.m1.getClass();
-            cv1Var.F7(true);
-            if (cv1Var.y3 && !cv1Var.u3) {
-                if (cv1Var.e8 != Integer.MAX_VALUE) {
-                    cv1Var.cb();
-                    cv1Var.Fd(false);
-                }
-                cv1Var.gc(true);
-            }
+        return !ov1Var.i8() || ov1Var.x4;
+    }
+
+    @Override // g92
+    public final boolean d() {
+        ov1 ov1Var = this.B0;
+        TLRPC.User user = ov1Var.f;
+        if (user != null && user.linked_community_id != 0) {
+            ov1Var.showDialog(new aq2(ov1Var, ov1Var.f.linked_community_id, null, null));
+            return true;
         }
-        if (cv1Var.Q7() && i2 != 0 && cv1Var.z3 && !cv1Var.u3) {
-            if (cv1Var.e8 != Integer.MAX_VALUE) {
-                cv1Var.cb();
-                cv1Var.Fd(false);
-            }
-            cv1Var.hc(true);
+        TLRPC.Chat chat = ov1Var.e;
+        if (chat == null || chat.linked_community_id == 0) {
+            return false;
         }
-        cv1Var.l5(true);
-        if (K0 != -1) {
-            cv1Var.D0.b();
-            if (K0 != 0 || !cv1Var.W6[0]) {
-                wz6[] wz6VarArr = cv1Var.y1.e;
-                wz6 wz6Var = 1 < wz6VarArr.length ? wz6VarArr[1] : null;
-                boolean z2 = wz6Var != null && ((fm0) wz6Var.c).f;
-                int i3 = this.c;
-                if (i2 > 0) {
-                    if (!z2) {
-                        float f = this.a + i2;
-                        this.a = f;
-                        if (f > i3) {
-                            this.a = 0.0f;
-                            cv1Var.F9 = true;
-                            cv1Var.cd();
-                            cv1Var.z1 = true;
-                        }
-                    }
-                } else if (cv1Var.z1 && z2) {
-                    float f2 = this.a + i2;
-                    this.a = f2;
-                    if (f2 < (-i3)) {
-                        cv1Var.F9 = false;
-                        cv1Var.cd();
-                        this.a = 0.0f;
-                    }
-                }
-            } else if (i2 >= 0) {
-                cv1Var.F9 = false;
-                cv1Var.cd();
-            }
-        }
-        cv1Var.O7();
-        cv1Var.w9.F();
-        ArrayList arrayList = cv1Var.Wa.G;
-        for (int i4 = 0; i4 < arrayList.size(); i4++) {
-            if (!((ew3) arrayList.get(i4)).c) {
-                ((ew3) arrayList.get(i4)).b -= i2;
-            }
-        }
-        g89 g89Var = g89.B;
-        if (g89Var != null) {
-            g89Var.r -= i2;
-            if (i2 != 0) {
-                g89Var.u = true;
-            }
-        }
-        cv1Var.t5(false);
-        ni5 ni5Var = cv1Var.M1;
-        if (ni5Var != null) {
-            if (ni5Var.W) {
-                ni5Var.f(true);
-            } else if (!cv1Var.Oc) {
-                cv1Var.Nc = System.currentTimeMillis();
-                byte b = 5;
-                hl.r(new bp1(cv1Var, b));
-                hl.e3(new bp1(cv1Var, b), 2000L);
-            }
-        }
-        at1 at1Var = cv1Var.Q1;
-        if (at1Var != null && at1Var.W) {
-            at1Var.f(true);
-        }
-        ni5 ni5Var2 = cv1Var.O1;
-        if (ni5Var2 == null || !ni5Var2.W) {
-            byte b2 = 6;
-            hl.r(new bp1(cv1Var, b2));
-            hl.e3(new bp1(cv1Var, b2), 2000L);
-        } else {
-            ni5Var2.f(true);
-        }
-        ni5 ni5Var3 = cv1Var.P1;
-        if (ni5Var3 != null) {
-            ni5Var3.f(true);
-        }
-        pr1 pr1Var = cv1Var.a0;
-        if (pr1Var != null) {
-            pr1Var.M0();
-        }
-        gza gzaVar = cv1Var.pd;
-        if (gzaVar != null) {
-            gzaVar.invalidate();
-        }
-        lv1 lv1Var = cv1Var.Jc;
-        if (lv1Var == null || lv1Var.b <= 0) {
-            return;
-        }
-        int childCount = lv1Var.a.getChildCount();
-        for (int i5 = 0; i5 < childCount; i5++) {
-            View childAt = lv1Var.a.getChildAt(i5);
-            if (childAt instanceof fc2 ? lv1Var.a(((fc2) childAt).getMessageObject()) : childAt instanceof fl1 ? lv1Var.a(((fl1) childAt).getMessageObject()) : false) {
-                return;
-            }
-        }
-        lv1Var.b(0, 0L);
+        ov1Var.showDialog(new aq2(ov1Var, ov1Var.e.linked_community_id, null, null));
+        return true;
+    }
+
+    @Override // g92
+    public final void f() {
+        ov1 ov1Var = this.B0;
+        ov1Var.Aa(ov1Var.h8() ? "" : null);
+    }
+
+    @Override // g92
+    public final boolean o() {
+        return this.B0.g4 == 3;
     }
 }

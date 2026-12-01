@@ -1,67 +1,70 @@
 // default package
 
-import j$.util.Objects;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
+import java.util.Locale;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class vj1 implements tj1 {
-    public final long a;
-    public final long b;
-    public final boolean c;
-    public final c16 d;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class vj1 extends FrameLayout {
+    public final ysb a;
+    public final fm b;
+    public final TextView c;
+    public final TextView d;
+    public final DecimalFormat e;
+    public boolean f;
 
-    public vj1(long j, long j2, boolean z, c16 c16Var) {
-        u0f.f(j == -9223372036854775807L || j2 == -9223372036854775807L || j <= j2);
-        this.a = j;
-        this.b = j2;
-        this.c = z;
-        this.d = c16Var;
+    public vj1(Context context, ysb ysbVar) {
+        super(context);
+        this.a = ysbVar;
+        LinearLayout i = mm9.i(context, 1);
+        addView(i, uxe.d(-1, -2.0f, nr7.D1, 17.0f, 9.0f, 130.0f, 9.0f));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setTextSize(1, 16.0f);
+        aub.X(textView, ctb.G6, ysbVar);
+        i.addView(textView, uxe.o(-1, -2));
+        TextView textView2 = new TextView(context);
+        this.d = textView2;
+        textView2.setTextSize(1, 13.0f);
+        aub.X(textView2, ctb.y6, ysbVar);
+        i.addView(textView2, uxe.k(0.0f, 4.0f, 0.0f, 0.0f, -1, -2));
+        fm fmVar = new fm(context);
+        this.b = fmVar;
+        fmVar.setTypeface(gl.o());
+        fmVar.setTextSize(1, 13.0f);
+        addView(fmVar, uxe.d(-2, -2.0f, 21, 0.0f, 0.0f, 18.0f, 0.0f));
+        DecimalFormatSymbols decimalFormatSymbols = new DecimalFormatSymbols(Locale.US);
+        decimalFormatSymbols.setDecimalSeparator('.');
+        DecimalFormat decimalFormat = new DecimalFormat("#.##", decimalFormatSymbols);
+        this.e = decimalFormat;
+        decimalFormat.setMinimumFractionDigits(2);
+        decimalFormat.setMaximumFractionDigits(12);
+        decimalFormat.setGroupingUsed(false);
     }
 
-    @Override // di7
-    public final np4 a() {
-        return null;
-    }
-
-    @Override // di7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.f) {
+            ysb ysbVar = this.a;
+            Paint e = ysbVar != null ? ysbVar.e("paintDivider") : ctb.j0;
+            if (e != null) {
+                canvas.drawLine(ve6.a0 ? 0.0f : gl.M(17.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (ve6.a0 ? gl.M(17.0f) : 0), getMeasuredHeight() - 1, e);
+            }
         }
-        if (obj == null || vj1.class != obj.getClass()) {
-            return false;
-        }
-        vj1 vj1Var = (vj1) obj;
-        return this.a == vj1Var.a && this.b == vj1Var.b && this.c == vj1Var.c && Objects.equals(this.d, vj1Var.d);
     }
 
-    public final int hashCode() {
-        int b = (((pxe.b(this.b) + ((pxe.b(this.a) + 527) * 31)) * 31) + (this.c ? 1 : 0)) * 31;
-        c16 c16Var = this.d;
-        return b + (c16Var != null ? c16Var.hashCode() : 0);
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("Chapter: startTimeMs=");
-        long j = this.a;
-        sb.append(j == -9223372036854775807L ? "UNSET" : Long.valueOf(j));
-        long j2 = this.b;
-        String str = "";
-        sb.append(j2 == -9223372036854775807L ? "" : uv6.n(j2, ", endTimeMs="));
-        sb.append(this.c ? ", hidden" : "");
-        c16 c16Var = this.d;
-        if (c16Var != null) {
-            str = ", title=" + c16Var;
-        }
-        sb.append(str);
-        return sb.toString();
-    }
-
-    @Override // di7
-    public final void b(rv6 rv6Var) {
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
     }
 }

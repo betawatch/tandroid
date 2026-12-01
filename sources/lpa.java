@@ -1,28 +1,40 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import androidx.sharetarget.ShortcutInfoCompatSaverImpl;
+import java.util.concurrent.Callable;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class lpa {
-    public final ActionBarPopupWindow$ActionBarPopupWindowLayout a;
-    public final Drawable b;
-    public final Drawable c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final int g;
-    public final int h;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class lpa implements Callable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    public lpa(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
-        this.a = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        this.b = actionBarPopupWindow$ActionBarPopupWindowLayout.getBackground();
-        this.c = actionBarPopupWindow$ActionBarPopupWindowLayout.getBackgroundDrawable();
-        this.d = actionBarPopupWindow$ActionBarPopupWindowLayout.getBackgroundColor();
-        this.e = actionBarPopupWindow$ActionBarPopupWindowLayout.getPaddingLeft();
-        this.f = actionBarPopupWindow$ActionBarPopupWindowLayout.getPaddingTop();
-        this.g = actionBarPopupWindow$ActionBarPopupWindowLayout.getPaddingRight();
-        this.h = actionBarPopupWindow$ActionBarPopupWindowLayout.getPaddingBottom();
+    public /* synthetic */ lpa(ak7 ak7Var, jt5 jt5Var) {
+        this.b = ak7Var;
+        this.c = jt5Var;
+    }
+
+    @Override // java.util.concurrent.Callable
+    public final Object call() {
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                return (npa) ((ShortcutInfoCompatSaverImpl) obj).b.get((String) obj2);
+            default:
+                int i = r9f.a;
+                qcf.O3();
+                int i2 = mcf.a;
+                qcf.O3();
+                int i3 = r9f.a;
+                return ((ak7) obj2).b.e((jt5) obj);
+        }
+    }
+
+    public lpa(ShortcutInfoCompatSaverImpl shortcutInfoCompatSaverImpl, String str) {
+        this.c = shortcutInfoCompatSaverImpl;
+        this.b = str;
     }
 }

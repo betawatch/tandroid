@@ -1,19 +1,29 @@
 // default package
 
-import java.io.Serializable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class xue {
-    public static final Object a(dm7 dm7Var, kn8 kn8Var, Serializable serializable) {
-        dm7Var.getClass();
-        kn8Var.getClass();
-        Object obj = dm7Var.a.get(kn8Var);
-        if (obj instanceof byte[]) {
-            byte[] bArr = (byte[]) obj;
-            obj = Arrays.copyOf(bArr, bArr.length);
-        }
-        return obj == null ? serializable : obj;
+public enum xue implements hhd {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(0),
+    b(1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF23(2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF31(3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF39(4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF47(5);
+
+    public final byte a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    xue(int i) {
+        this.a = i;
+    }
+
+    @Override // hhd
+    public final int zza() {
+        return this.a;
     }
 }

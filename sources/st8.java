@@ -1,625 +1,899 @@
 // default package
 
-import android.app.Activity;
-import android.app.ActivityManager;
 import android.content.Context;
-import android.content.Intent;
-import android.content.SharedPreferences;
-import android.content.pm.ConfigurationInfo;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RadialGradient;
+import android.graphics.Rect;
 import android.graphics.RectF;
-import android.os.Build;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
 import android.view.View;
-import android.webkit.CookieManager;
-import android.webkit.WebStorage;
-import android.webkit.WebView;
-import android.widget.Toast;
+import android.view.accessibility.AccessibilityNodeProvider;
 import java.util.ArrayList;
-import java.util.Set;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Dictation.DictationLid;
-import org.telegram.ui.LaunchActivity;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ProfileActivity;
-import org.telegram.ui.UserInfoActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class st8 implements ha9 {
-    public int a = 0;
-    public final /* synthetic */ Context b;
-    public final /* synthetic */ ProfileActivity c;
+public final class st8 extends View {
+    public final HashSet E;
+    public byte F;
+    public boolean G;
+    public boolean H;
+    public pt8 I;
+    public pt8 J;
+    public pt8 K;
+    public final float L;
+    public final float M;
+    public final float N;
+    public int O;
+    public boolean P;
+    public RadialGradient Q;
+    public final Matrix R;
+    public int S;
+    public PorterDuffColorFilter T;
+    public pt8 U;
+    public float V;
+    public float W;
+    public final ArrayList a;
+    public long a0;
+    public final Paint b;
+    public w4 b0;
+    public final Paint c;
+    public float d;
+    public boolean e;
+    public float f;
+    public wl0 h;
+    public final ArrayList n;
+    public int r;
+    public int s;
+    public final int w;
+    public float x;
+    public rt8 y;
 
-    public st8(ProfileActivity profileActivity, Context context) {
-        this.c = profileActivity;
-        this.b = context;
+    public st8(Context context, int i) {
+        super(context);
+        this.a = new ArrayList();
+        Paint paint = new Paint();
+        this.b = paint;
+        this.c = new Paint();
+        this.e = true;
+        this.f = -1.0f;
+        this.n = new ArrayList();
+        this.s = 0;
+        this.x = 0.0f;
+        this.y = null;
+        this.E = new HashSet();
+        this.F = (byte) 6;
+        this.I = null;
+        this.O = 0;
+        this.R = new Matrix();
+        this.U = null;
+        paint.setColor(-16777216);
+        paint.setAlpha(40);
+        this.L = gl.O(14.0f);
+        float O = gl.O(12.0f);
+        this.M = O;
+        float O2 = gl.O(8.0f);
+        this.N = O2;
+        this.w = (int) ((i - O) - O2);
+        setBackgroundColor(0);
+        setImportantForAccessibility(1);
     }
 
-    public final void a(Context context, int i) {
-        int i2;
-        long j;
-        int i3;
-        long j2;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        int i9 = lq7.s1;
-        byte b = 0;
-        if (i == 0) {
-            this.c.getUserConfig().V = true;
-            this.c.getUserConfig().u(false);
-            ProfileActivity profileActivity = this.c;
-            RectF rectF = ProfileActivity.Z6;
-            profileActivity.getContactsController().l();
+    private float getItemWidth() {
+        int measuredWidth = getMeasuredWidth();
+        float f = this.L;
+        return ((measuredWidth - ((f / 2.0f) * (r5 - 1))) - (f * 2.0f)) / this.s;
+    }
+
+    public static pt8 i(int i, ArrayList arrayList) {
+        int size = arrayList.size();
+        for (int i2 = 0; i2 < size; i2++) {
+            pt8 pt8Var = (pt8) arrayList.get(i2);
+            if (!pt8Var.o && pt8Var.a == i) {
+                return pt8Var;
+            }
+        }
+        return null;
+    }
+
+    public final void a() {
+        pt8 pt8Var = new pt8(this, qt8.J);
+        pt8Var.a = (byte) 14;
+        this.a.add(pt8Var);
+    }
+
+    public final void b() {
+        pt8 pt8Var = new pt8(this, qt8.K);
+        pt8Var.a = (byte) 16;
+        this.a.add(pt8Var);
+    }
+
+    public final void c() {
+        pt8 pt8Var = new pt8(this, qt8.L);
+        pt8Var.a = (byte) 17;
+        this.a.add(pt8Var);
+    }
+
+    public final void d() {
+        if (this.G) {
             return;
         }
-        long j3 = 0;
-        if (i == 1) {
-            ProfileActivity profileActivity2 = this.c;
-            RectF rectF2 = ProfileActivity.Z6;
-            profileActivity2.getContactsController().A(0L, false);
+        if (this.F == 6) {
+            this.s = this.a.size();
+            invalidate();
             return;
         }
-        byte b2 = 2;
-        if (i == 2) {
-            ProfileActivity profileActivity3 = this.c;
-            RectF rectF3 = ProfileActivity.Z6;
-            profileActivity3.getContactsController().K();
-            return;
-        }
-        if (i == 3) {
-            this.c.getMessagesController().A0();
-            return;
-        }
-        if (i == 4) {
-            g11.a = !g11.a;
-            a.b.getSharedPreferences("systemConfig", 0).edit().putBoolean("logsEnabled", g11.a).commit();
-            ProfileActivity profileActivity4 = this.c;
-            RectF rectF4 = ProfileActivity.Z6;
-            profileActivity4.e4();
-            this.c.d.f();
-            if (g11.a) {
-                tn8.q(a.s, new StringBuilder("app start time = "));
-                try {
-                    ed4.b("buildVersion = " + a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionCode);
-                    return;
-                } catch (Exception e) {
-                    ed4.g(e, true);
-                    return;
+        ArrayList arrayList = new ArrayList();
+        HashSet hashSet = this.E;
+        boolean z = hashSet.contains(7) && !hashSet.contains(9);
+        byte b = this.F;
+        byte b2 = 3;
+        if (b == 0) {
+            m(0, arrayList);
+            m(1, arrayList);
+            m(5, arrayList);
+            m(6, arrayList);
+            n(3, 6, arrayList);
+        } else if (b == 1) {
+            if (z) {
+                m(7, arrayList);
+            } else {
+                m(10, arrayList);
+                n(11, 10, arrayList);
+            }
+            m(1, arrayList);
+            if (!z) {
+                m(2, arrayList);
+                if (hashSet.contains(3) && !hashSet.contains(2) && !hashSet.contains(12)) {
+                    arrayList.add(j(3));
                 }
             }
-            return;
-        }
-        if (i == 5) {
-            qia.v0 = !qia.v0;
-            SharedPreferences.Editor edit = ef7.e1().edit();
-            edit.putBoolean("inappCamera", qia.v0);
-            edit.apply();
-            return;
-        }
-        byte b3 = 13;
-        if (i == 6) {
-            uh7 messagesStorage = this.c.getMessagesStorage();
-            messagesStorage.a.c(new rf7(messagesStorage, b3));
-            DictationLid.b();
-            qia.C(false);
-            uv6.i(uv6.i(uv6.i(uv6.i(uv6.i(uv6.i(uv6.i(uv6.i(uv6.i(ef7.e1().edit().remove("archivehint").remove("proximityhint"), "archivehint_l", "searchpostsnew", "speedhint", "gifhint"), "reminderhint", "soundHint", "themehint", "bganimationhint"), "filterhint", "n_0", "storyprvhint", "storyhint"), "storyhint2", "storydualhint", "storysvddualhint", "stories_camera"), "dualcam", "dualmatrix", "dual_available", "archivehint"), "askNotificationsAfter", "askNotificationsDuration", "viewoncehint", "voicepausehint"), "taptostorysoundhint", "nothanos", "voiceoncehint", "savedhint"), "savedsearchhint", "savedsearchtaghint", "newppsms", "monetizationadshint"), "seekSpeedHintShowed", "unsupport_video/av01", "statusgiftpage", "multistorieshint").remove("trimvoicehint").remove("taptostoryhighlighthint").apply();
-            dte.a();
-            i4 = ((e) this.c).currentAccount;
-            ef7.s1(i4).Z3.edit().remove("featured_hidden").remove("emoji_featured_hidden").commit();
-            qia.I = 0;
-            qia.N = 0;
-            qia.Q = false;
-            qia.O = false;
-            qia.P = false;
-            qia.Y0 = 3;
-            qia.Z0 = 3;
-            qia.a1 = 3;
-            qia.r1 = 3;
-            qia.b0 = 2;
-            qia.Q(2);
-            qia.G(false);
-            qia.F(false);
-            qia.B(false);
-            i5 = ((e) this.c).currentAccount;
-            kf2 e2 = kf2.e(i5);
-            e2.c = 0L;
-            e2.d = 0L;
-            e2.f().edit().clear().apply();
-            this.c.getNotificationCenter().k(i9, new Object[0]);
-            vh9.Z();
-            i6 = ((e) this.c).currentAccount;
-            fa8.e(i6).a();
-            SharedPreferences sharedPreferences = this.c.getMessagesController().Y3;
-            SharedPreferences.Editor edit2 = sharedPreferences.edit();
-            uv6.i(edit2, "peerColors", "profilePeerColors", "boostingappearance", "bizbothint").remove("movecaptionhint");
-            for (String str : sharedPreferences.getAll().keySet()) {
-                if (str.contains("show_gift_for_") || str.contains("bdayhint_") || str.contains("bdayanim_") || str.startsWith("ask_paid_message_") || str.startsWith("topicssidetabs")) {
-                    edit2.remove(str);
-                }
+            n(4, 12, arrayList);
+            if (z) {
+                arrayList.add(j(8));
+            } else {
+                m(12, arrayList);
+                n(9, 12, arrayList);
             }
-            edit2.apply();
-            i7 = ((e) this.c).currentAccount;
-            SharedPreferences.Editor edit3 = ef7.s1(i7).X3.edit();
-            i8 = ((e) this.c).currentAccount;
-            for (String str2 : ef7.s1(i8).X3.getAll().keySet()) {
-                if (str2.startsWith("dialog_bar_botver")) {
-                    edit3.remove(str2);
-                }
+        } else if (b == 2) {
+            m(0, arrayList);
+            m(1, arrayList);
+            m(4, arrayList);
+            arrayList.add(j(13));
+        } else if (b == 3 || b == 4) {
+            if (z) {
+                m(7, arrayList);
+            } else {
+                m(0, arrayList);
             }
-            edit3.apply();
-            return;
+            m(1, arrayList);
+            if (z) {
+                arrayList.add(j(8));
+            } else {
+                m(10, arrayList);
+                n(11, 10, arrayList);
+                m(12, arrayList);
+                m(9, arrayList);
+            }
+        } else if (b == 5) {
+            m(0, arrayList);
+            m(1, arrayList);
         }
-        if (i == 7) {
-            yoc.i(this.c.getParentActivity());
-            return;
-        }
-        if (i == 9) {
-            ((LaunchActivity) this.c.getParentActivity()).A(true);
-            return;
-        }
-        if (i == 10) {
-            uh7 messagesStorage2 = this.c.getMessagesStorage();
-            messagesStorage2.a.c(new lf7(messagesStorage2, -1, b2));
-            return;
-        }
-        if (i == 11) {
-            qia.U = !qia.U;
-            SharedPreferences.Editor edit4 = ef7.e1().edit();
-            edit4.putBoolean("disableVoiceAudioEffects", qia.U);
-            edit4.apply();
-            return;
-        }
-        if (i == 12) {
-            qia.f1 = null;
-            qia.x();
-            lq7.e().k(lq7.T4, new Object[0]);
-            return;
-        }
-        if (i == 13) {
-            Set set = this.c.getMessagesController().v3;
-            set.add("VALIDATE_PHONE_NUMBER");
-            set.add("VALIDATE_PASSWORD");
-            this.c.getNotificationCenter().k(i9, new Object[0]);
-            return;
-        }
-        try {
-            if (i == 14) {
-                a.b.deleteDatabase("webview.db");
-                a.b.deleteDatabase("webviewCache.db");
-                WebStorage.getInstance().deleteAllData();
-                WebView webView = new WebView(a.b);
-                webView.clearHistory();
-                webView.destroy();
+        gl.d3(new is8(this, arrayList, b2));
+    }
+
+    public final void e() {
+        this.G = true;
+    }
+
+    public final boolean f() {
+        byte b = this.F;
+        return b == 1 || b == 3;
+    }
+
+    public final void g() {
+        int i = this.O;
+        if (i != 0) {
+            if (!this.P) {
+                this.b.setColor(i);
                 return;
             }
-            if (i == 15) {
-                CookieManager cookieManager = CookieManager.getInstance();
-                cookieManager.removeAllCookies(null);
-                cookieManager.flush();
+            int measuredWidth = getMeasuredWidth();
+            if (measuredWidth <= 0) {
                 return;
             }
-            if (i == 16) {
-                qia.J();
-                Toast.makeText(this.c.getParentActivity(), xd6.M0(qia.F0 ? 2131751575 : 2131751576, null), 0).show();
-                return;
-            }
-            if (i == 17) {
-                qia.V = !qia.V;
-                SharedPreferences.Editor edit5 = ef7.e1().edit();
-                edit5.putBoolean("forceDisableTabletMode", qia.V);
-                edit5.apply();
-                Activity X = hl.X(context);
-                Intent launchIntentForPackage = X.getPackageManager().getLaunchIntentForPackage(X.getPackageName());
-                X.finishAffinity();
-                X.startActivity(launchIntentForPackage);
-                System.exit(0);
-                return;
-            }
-            if (i == 18) {
-                mqe.a((LaunchActivity) this.c.getParentActivity(), !qia.t1, true);
-                return;
-            }
-            if (i == 19) {
-                this.c.getMessagesController().a3(true);
-                TLRPC.TL_help_dismissSuggestion tL_help_dismissSuggestion = new TLRPC.TL_help_dismissSuggestion();
-                tL_help_dismissSuggestion.suggestion = "VALIDATE_PHONE_NUMBER";
-                tL_help_dismissSuggestion.peer = new TLRPC.TL_inputPeerEmpty();
-                this.c.getConnectionsManager().sendRequest(tL_help_dismissSuggestion, new qt8(this, b));
-                return;
-            }
-            if (i != 20) {
-                if (i == 21) {
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.c.A0, this.c.getParentActivity());
-                    alertDialog$Builder.a.S = "Force performance class";
-                    int o = qia.o();
-                    int u = qia.u();
-                    alertDialog$Builder.e(new CharSequence[]{hl.T2((o == 2 ? "**HIGH**" : "HIGH").concat(u == 2 ? " (measured)" : "")), hl.T2((o == 1 ? "**AVERAGE**" : "AVERAGE").concat(u == 1 ? " (measured)" : "")), hl.T2((o == 0 ? "**LOW**" : "LOW").concat(u == 0 ? " (measured)" : ""))}, new u93(u, (byte) 1));
-                    tn8.y("Cancel", 2131752562, alertDialog$Builder, null);
-                    return;
-                }
-                if (i == 23) {
-                    boolean g0 = os3.g0(this.c.getParentActivity());
-                    ef7.e1().edit().putBoolean("dual_available", !g0).apply();
-                    Toast.makeText(this.c.getParentActivity(), xd6.M0(!g0 ? 2131751590 : 2131751592, null), 0).show();
-                    return;
-                }
-                if (i == 24) {
-                    qia.M();
-                    for (int i10 = 0; i10 < this.c.getParentLayout().getFragmentStack().size(); i10++) {
-                        ((e) this.c.getParentLayout().getFragmentStack().get(i10)).clearSheets();
-                    }
-                    return;
-                }
-                if (i == 25) {
-                    qia.L();
-                    return;
-                }
-                if (i == 26) {
-                    qia.K();
-                    return;
-                }
-                if (i == 27) {
-                    this.c.getMediaDataController().H0(false, true, null);
-                    return;
-                }
-                if (i == 29) {
-                    uo0.a();
-                    tq0.b();
-                    mp0.a();
-                    hga.c();
-                    return;
-                }
-                if (i == 30) {
-                    q40.a();
-                    return;
-                }
-                if (i == 31) {
-                    qia.O();
-                    return;
-                }
-                if (i == 32) {
-                    qia.I();
-                    return;
-                }
-                if (i == 33) {
-                    qia.N0 = !qia.N0;
-                    SharedPreferences.Editor edit6 = ef7.e1().edit();
-                    edit6.putBoolean("debugVideoQualities", qia.N0);
-                    edit6.apply();
-                    return;
-                }
-                if (i == 34) {
-                    qia.R0 = !qia.R0;
-                    hl.a = null;
-                    SharedPreferences.Editor edit7 = ef7.e1().edit();
-                    edit7.putBoolean("useSystemBoldFont", qia.R0);
-                    edit7.apply();
-                    return;
-                }
-                if (i == 35) {
-                    i2 = ((e) this.c).currentAccount;
-                    ef7.s1(i2).a3(true);
-                    return;
-                }
-                if (i == 36) {
-                    qia.m = !qia.m;
-                    SharedPreferences.Editor edit8 = ef7.e1().edit();
-                    edit8.putBoolean("forceForumTabs", qia.m);
-                    edit8.apply();
-                    return;
-                }
-                if (i == 37) {
-                    ed4.j();
-                    ed4.c(true);
-                    return;
-                } else {
-                    if (i == 38) {
-                        qia.n = !qia.n;
-                        SharedPreferences.Editor edit9 = ef7.e1().edit();
-                        edit9.putBoolean("fastWallpaperDisabled", qia.n);
-                        edit9.apply();
-                        return;
-                    }
-                    return;
-                }
-            }
-            int i11 = ConnectionsManager.CPU_COUNT;
-            int memoryClass = ((ActivityManager) a.b.getSystemService("activity")).getMemoryClass();
-            StringBuilder sb = new StringBuilder();
-            int i12 = 0;
-            long j4 = 0;
-            long j5 = 0;
-            long j6 = 0;
-            long j7 = 0;
-            long j8 = 0;
-            long j9 = 0;
-            long j10 = 0;
-            long j11 = 0;
-            while (true) {
-                j = j3;
-                if (i12 >= i11) {
-                    break;
-                }
-                Long i1 = hl.i1("/sys/devices/system/cpu/cpu" + i12 + "/cpufreq/cpuinfo_min_freq");
-                Long i13 = hl.i1("/sys/devices/system/cpu/cpu" + i12 + "/cpufreq/cpuinfo_cur_freq");
-                Long i14 = hl.i1("/sys/devices/system/cpu/cpu" + i12 + "/cpufreq/cpuinfo_max_freq");
-                Long i15 = hl.i1("/sys/devices/system/cpu/cpu" + i12 + "/cpu_capacity");
-                sb.append("#");
-                sb.append(i12);
-                sb.append(" ");
-                if (i1 != null) {
-                    sb.append("min=");
-                    i3 = i12;
-                    sb.append(i1.longValue() / 1000);
-                    sb.append(" ");
-                    j5++;
-                    j4 = (i1.longValue() / 1000) + j4;
-                } else {
-                    i3 = i12;
-                }
-                if (i13 != null) {
-                    sb.append("cur=");
-                    j2 = j4;
-                    sb.append(i13.longValue() / 1000);
-                    sb.append(" ");
-                    j6 += i13.longValue() / 1000;
-                    j7++;
-                } else {
-                    j2 = j4;
-                }
-                if (i14 != null) {
-                    sb.append("max=");
-                    sb.append(i14.longValue() / 1000);
-                    sb.append(" ");
-                    j8 = (i14.longValue() / 1000) + j8;
-                    j9++;
-                }
-                if (i15 != null) {
-                    sb.append("cpc=");
-                    sb.append(i15);
-                    sb.append(" ");
-                    j10 = i15.longValue() + j10;
-                    j11++;
-                }
-                sb.append("\n");
-                i12 = i3 + 1;
-                j3 = j;
-                j4 = j2;
-            }
-            long j12 = j4;
-            StringBuilder sb2 = new StringBuilder();
-            sb2.append(Build.MANUFACTURER);
-            sb2.append(", ");
-            sb2.append(Build.MODEL);
-            sb2.append(" (");
-            sb2.append(Build.PRODUCT);
-            sb2.append(", ");
-            sb2.append(Build.DEVICE);
-            sb2.append(")  (android ");
-            int i16 = Build.VERSION.SDK_INT;
-            sb2.append(i16);
-            sb2.append(")\n");
-            if (i16 >= 31) {
-                sb2.append("SoC: ");
-                sb2.append(Build.SOC_MANUFACTURER);
-                sb2.append(", ");
-                sb2.append(Build.SOC_MODEL);
-                sb2.append("\n");
-            }
-            String j1 = hl.j1("/sys/kernel/gpu/gpu_model");
-            if (j1 != null) {
-                sb2.append("GPU: ");
-                sb2.append(j1);
-                Long i17 = hl.i1("/sys/kernel/gpu/gpu_min_clock");
-                Long i18 = hl.i1("/sys/kernel/gpu/gpu_mm_min_clock");
-                Long i19 = hl.i1("/sys/kernel/gpu/gpu_max_clock");
-                if (i17 != null) {
-                    sb2.append(", min=");
-                    sb2.append(i17.longValue() / 1000);
-                }
-                if (i18 != null) {
-                    sb2.append(", mmin=");
-                    sb2.append(i18.longValue() / 1000);
-                }
-                if (i19 != null) {
-                    sb2.append(", max=");
-                    sb2.append(i19.longValue() / 1000);
-                }
-                sb2.append("\n");
-            }
-            ConfigurationInfo deviceConfigurationInfo = ((ActivityManager) a.b.getSystemService("activity")).getDeviceConfigurationInfo();
-            sb2.append("GLES Version: ");
-            sb2.append(deviceConfigurationInfo.getGlEsVersion());
-            sb2.append("\nMemory: class=");
-            sb2.append(hl.j0(memoryClass << 20, false, false));
-            ActivityManager.MemoryInfo memoryInfo = new ActivityManager.MemoryInfo();
-            ((ActivityManager) a.b.getSystemService("activity")).getMemoryInfo(memoryInfo);
-            sb2.append(", total=");
-            sb2.append(hl.j0(memoryInfo.totalMem, false, false));
-            sb2.append(", avail=");
-            sb2.append(hl.j0(memoryInfo.availMem, false, false));
-            sb2.append(", low?=");
-            sb2.append(memoryInfo.lowMemory);
-            sb2.append(" (threshold=");
-            sb2.append(hl.j0(memoryInfo.threshold, false, false));
-            sb2.append(")\nCurrent class: ");
-            sb2.append(qia.w(qia.o()));
-            sb2.append(", measured: ");
-            sb2.append(qia.w(qia.u()));
-            if (i16 >= 31) {
-                sb2.append(", suggest=");
-                sb2.append(Build.VERSION.MEDIA_PERFORMANCE_CLASS);
-            }
-            sb2.append("\n");
-            sb2.append(i11);
-            sb2.append(" CPUs");
-            if (j5 > j) {
-                sb2.append(", avgMinFreq=");
-                sb2.append(j12 / j5);
-            }
-            if (j7 > j) {
-                sb2.append(", avgCurFreq=");
-                sb2.append(j6 / j7);
-            }
-            if (j9 > j) {
-                sb2.append(", avgMaxFreq=");
-                sb2.append(j8 / j9);
-            }
-            if (j11 > j) {
-                sb2.append(", avgCapacity=");
-                sb2.append(j10 / j11);
-            }
-            sb2.append("\n");
-            sb2.append((CharSequence) sb);
-            ProfileActivity.L2("video/avc", sb2);
-            ProfileActivity.L2("video/hevc", sb2);
-            ProfileActivity.L2("video/x-vnd.on2.vp8", sb2);
-            ProfileActivity.L2("video/x-vnd.on2.vp9", sb2);
-            this.c.showDialog(new rt8(this, this.c.getParentActivity(), sb2.toString()));
-        } catch (Exception unused) {
+            float f = this.L;
+            float max = ((measuredWidth - ((f / 2.0f) * Math.max(0, this.s - 1))) - (f * 2.0f)) / Math.max(1, this.s);
+            RadialGradient radialGradient = new RadialGradient(max / 2.0f, this.w / 2.0f, this.P ? max * 0.65f : 1.0f, ctb.p1(0.8f, this.O), this.O, Shader.TileMode.CLAMP);
+            this.Q = radialGradient;
+            this.c.setShader(radialGradient);
         }
     }
 
-    @Override // ha9
-    public final boolean d(int i, View view) {
-        String str;
-        int i2;
-        char c;
-        String str2;
-        ProfileActivity profileActivity = this.c;
-        if (i != profileActivity.A3) {
-            if (i >= profileActivity.x4 && i < profileActivity.y4) {
-                boolean isEmpty = profileActivity.D2.isEmpty();
-                ArrayList arrayList = profileActivity.U4;
-                return profileActivity.g(!isEmpty ? (TLRPC.ChatParticipant) arrayList.get(((Integer) profileActivity.D2.get(i - profileActivity.x4)).intValue()) : (TLRPC.ChatParticipant) arrayList.get(i - profileActivity.x4), true, false, view);
+    @Override // android.view.View
+    public AccessibilityNodeProvider getAccessibilityNodeProvider() {
+        w4 w4Var = this.b0;
+        if (w4Var != null) {
+            return w4Var;
+        }
+        w4 w4Var2 = new w4(this);
+        this.b0 = w4Var2;
+        return w4Var2;
+    }
+
+    public float getRoundRadius() {
+        return gl.M(16.0f);
+    }
+
+    public final void h(Canvas canvas, Drawable drawable, float f) {
+        if (drawable == null) {
+            return;
+        }
+        drawable.setColorFilter(this.T);
+        drawable.setAlpha((int) (f * 255.0f));
+        drawable.draw(canvas);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final pt8 j(int i) {
+        pt8 i2 = i(i, this.a);
+        if (i2 != null) {
+            if (i == 1) {
+                p(i2, false);
             }
-            if (i != profileActivity.V2) {
-                if (i == profileActivity.I3) {
-                    profileActivity.Q1(i, view);
-                    return true;
+            return i2;
+        }
+        switch (i) {
+            case 0:
+                i2 = new pt8(this, qt8.d);
+                break;
+            case 1:
+                i2 = new pt8(this);
+                p(i2, false);
+                break;
+            case 2:
+                i2 = new pt8(this, qt8.h);
+                break;
+            case 3:
+                i2 = new pt8(this, qt8.n);
+                i2.t = true;
+                i2.x = (short) 200;
+                break;
+            case 4:
+                i2 = new pt8(this, qt8.r);
+                break;
+            case 5:
+                i2 = new pt8(this, qt8.s);
+                this.I = i2;
+                i2.t = true;
+                i2.x = (short) 500;
+                break;
+            case 6:
+                i2 = new pt8(this, qt8.w);
+                i2.t = true;
+                i2.x = (short) 500;
+                break;
+            case 7:
+                i2 = new pt8(this, qt8.x);
+                i2.t = true;
+                i2.v = (short) 300;
+                break;
+            case 8:
+                i2 = new pt8(this, qt8.y);
+                i2.t = true;
+                i2.x = (short) 500;
+                break;
+            case 9:
+                i2 = new pt8(this, qt8.E);
+                i2.t = true;
+                i2.u = R.raw.profile_leave;
+                i2.x = (short) 300;
+                break;
+            case 10:
+                i2 = new pt8(this, qt8.F);
+                i2.t = true;
+                i2.u = R.raw.profile_voicechat;
+                i2.x = (short) 500;
+                break;
+            case 11:
+                i2 = new pt8(this, qt8.G);
+                i2.t = true;
+                i2.u = R.raw.profile_voicechat;
+                i2.x = (short) 500;
+                break;
+            case 12:
+                i2 = new pt8(this, qt8.H);
+                break;
+            case 13:
+                i2 = new pt8(this, qt8.I);
+                i2.t = true;
+                i2.x = (short) 300;
+                break;
+        }
+        if (i2 != null) {
+            i2.a = i;
+        }
+        return i2;
+    }
+
+    public final boolean k() {
+        return this.E.contains(5) && this.I != null;
+    }
+
+    public final void l() {
+        int i = this.r;
+        while (true) {
+            ArrayList arrayList = this.n;
+            if (i >= arrayList.size()) {
+                return;
+            }
+            ul0 ul0Var = (ul0) arrayList.get(i);
+            if (!ul0Var.getBounds().isEmpty()) {
+                ul0Var.setBounds(0, 0, 0, 0);
+            }
+            i++;
+        }
+    }
+
+    public final void m(int i, ArrayList arrayList) {
+        if (this.E.contains(Integer.valueOf(i))) {
+            arrayList.add(j(i));
+        }
+    }
+
+    public final void n(int i, int i2, ArrayList arrayList) {
+        Integer valueOf = Integer.valueOf(i);
+        HashSet hashSet = this.E;
+        if (!hashSet.contains(valueOf) || hashSet.contains(Integer.valueOf(i2))) {
+            return;
+        }
+        arrayList.add(j(i));
+    }
+
+    public final void o(int i, boolean z) {
+        HashSet hashSet = this.E;
+        if (z ? hashSet.add(Integer.valueOf(i)) : hashSet.remove(Integer.valueOf(i))) {
+            d();
+        }
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:76:0x013e, code lost:
+    
+        if (r2.o == false) goto L78;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:85:0x00fd, code lost:
+    
+        if (r5.a != r8.a) goto L50;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:89:0x010a, code lost:
+    
+        if (r5.a == r8.a) goto L54;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:56:0x0129  */
+    /* JADX WARN: Removed duplicated region for block: B:62:0x0146  */
+    /* JADX WARN: Removed duplicated region for block: B:69:0x014d  */
+    /* JADX WARN: Removed duplicated region for block: B:73:0x0138  */
+    @Override // android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onDraw(Canvas canvas) {
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        int i;
+        float f5;
+        float f6;
+        float f7;
+        float f8;
+        pt8 pt8Var;
+        float f9;
+        boolean z;
+        byte b;
+        pt8 pt8Var2;
+        this.r = 0;
+        float f10 = this.f;
+        if (f10 >= 0.0f) {
+            float y = f10 - getY();
+            if (y <= 0.0f) {
+                l();
+                return;
+            }
+            canvas.clipRect(0.0f, 0.0f, getMeasuredWidth(), y);
+        }
+        float f11 = this.x - this.M;
+        float f12 = this.N;
+        float max = Math.max(0.0f, f11 - f12);
+        if (max <= 0.0f) {
+            l();
+            return;
+        }
+        float f13 = this.L;
+        float f14 = f13 / 2.0f;
+        float itemWidth = getItemWidth();
+        float roundRadius = getRoundRadius();
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        pt8 pt8Var3 = null;
+        int i2 = 0;
+        float f15 = 2.0f;
+        pt8 pt8Var4 = null;
+        while (i2 < size) {
+            pt8 pt8Var5 = (pt8) arrayList.get(i2);
+            boolean z2 = pt8Var5.p;
+            RectF rectF = pt8Var5.d;
+            if (z2) {
+                f5 = max;
+                f6 = f12;
+                f7 = f14;
+                f8 = itemWidth;
+            } else {
+                if (!pt8Var5.o) {
+                    rectF.set(f13, f12, f13 + itemWidth, f12 + max);
+                    f13 += itemWidth + f14;
+                    if (pt8Var3 == null) {
+                        pt8Var3 = pt8Var5;
+                    }
+                    pt8Var4 = pt8Var5;
                 }
-                if (profileActivity.R1(i, view)) {
-                    return true;
+                lm lmVar = pt8Var5.e;
+                f5 = max;
+                RectF rectF2 = pt8Var5.c;
+                f6 = f12;
+                st8 st8Var = pt8Var5.y;
+                float f16 = f13;
+                RectF rectF3 = pt8Var5.g;
+                f7 = f14;
+                RectF rectF4 = pt8Var5.f;
+                f8 = itemWidth;
+                if (pt8Var5.o) {
+                    pt8Var5.a();
+                } else {
+                    boolean z3 = st8Var.e;
+                    float f17 = st8Var.L;
+                    if (z3) {
+                        pt8Var5.n = false;
+                        rectF2.set(rectF);
+                        rectF3.set(rectF);
+                        rectF4.set(rectF);
+                        lmVar.e(true, 1.0f);
+                    } else {
+                        boolean z4 = true;
+                        if (rectF4.isEmpty()) {
+                            pt8Var5.n = true;
+                            rectF4.set(rectF);
+                            rectF3.set(rectF);
+                            boolean z5 = rectF.left - 1.0f <= f17;
+                            boolean z6 = rectF.right + 1.0f >= ((float) st8Var.getMeasuredWidth()) - f17;
+                            if (z5 && z6) {
+                                pt8Var = pt8Var3;
+                            } else {
+                                z = z6;
+                                pt8 pt8Var6 = st8Var.J;
+                                if (pt8Var6 != null) {
+                                    pt8Var = pt8Var3;
+                                } else {
+                                    pt8Var = pt8Var3;
+                                }
+                                pt8 pt8Var7 = st8Var.K;
+                                if (pt8Var7 != null) {
+                                }
+                                b = pt8Var5.a;
+                                if (((b != 5 && b != 6) || st8Var.F != 0) && ((b != 3 && b != 2) || st8Var.F != 1)) {
+                                    if (!z5 && (pt8Var2 = st8Var.J) != null && !pt8Var2.o) {
+                                        z = true;
+                                        z5 = false;
+                                    } else if (z) {
+                                        pt8 pt8Var8 = st8Var.K;
+                                        if (pt8Var8 != null) {
+                                        }
+                                    }
+                                    if (!z5) {
+                                        rectF3.left = rectF3.right;
+                                    } else if (z) {
+                                        rectF3.right = rectF3.left;
+                                    } else {
+                                        float centerX = rectF4.centerX();
+                                        rectF3.right = centerX;
+                                        rectF3.left = centerX;
+                                    }
+                                    f9 = 0.0f;
+                                    z4 = true;
+                                    lmVar.e(true, 0.0f);
+                                }
+                                z = false;
+                                z5 = true;
+                                if (!z5) {
+                                }
+                                f9 = 0.0f;
+                                z4 = true;
+                                lmVar.e(true, 0.0f);
+                            }
+                            z = false;
+                            z5 = false;
+                            b = pt8Var5.a;
+                            if (b != 5) {
+                                if (!z5) {
+                                }
+                                if (z) {
+                                }
+                                if (!z5) {
+                                }
+                                f9 = 0.0f;
+                                z4 = true;
+                                lmVar.e(true, 0.0f);
+                            }
+                            if (!z5) {
+                            }
+                            if (z) {
+                            }
+                            if (!z5) {
+                            }
+                            f9 = 0.0f;
+                            z4 = true;
+                            lmVar.e(true, 0.0f);
+                        } else {
+                            pt8Var = pt8Var3;
+                            f9 = 0.0f;
+                        }
+                        if (!rectF.equals(rectF4)) {
+                            rectF3.set(rectF2);
+                            rectF4.set(rectF);
+                            lmVar.e(z4, f9);
+                        }
+                        pt8Var5.a();
+                        rectF2.set(rectF);
+                        f13 = f16;
+                        pt8Var3 = pt8Var;
+                    }
                 }
-                return profileActivity.f3(view.getWidth() / 2.0f, (int) (view.getHeight() * 0.75f), i, view);
+                pt8Var = pt8Var3;
+                f13 = f16;
+                pt8Var3 = pt8Var;
             }
-            if (profileActivity.R1(i, view)) {
+            i2++;
+            max = f5;
+            f12 = f6;
+            f14 = f7;
+            itemWidth = f8;
+        }
+        this.J = pt8Var3;
+        this.K = pt8Var4;
+        float f18 = this.w;
+        float l = Utilities.l(max / f18);
+        float l2 = Utilities.l((l - 0.2f) / 0.8f);
+        if (l2 <= 0.0f) {
+            l();
+            return;
+        }
+        int i3 = 0;
+        while (true) {
+            f = 0.04f;
+            if (i3 >= size) {
+                break;
+            }
+            pt8 pt8Var9 = (pt8) arrayList.get(i3);
+            boolean z7 = pt8Var9.p;
+            h51 h51Var = pt8Var9.b;
+            RectF rectF5 = pt8Var9.d;
+            if (z7) {
+                f4 = l2;
+            } else {
+                RectF rectF6 = gl.P;
+                rectF6.set(rectF5);
+                rectF6.inset((1.0f - h51Var.a(0.04f)) * (rectF5.width() / 2.0f), (1.0f - h51Var.a(0.04f)) * (rectF5.height() / 2.0f));
+                if (this.h != null) {
+                    float b2 = pt8Var9.b() * l2;
+                    int i4 = this.r;
+                    ArrayList arrayList2 = this.n;
+                    if (i4 == arrayList2.size()) {
+                        ul0 c = this.h.c(this, ix8.o, false);
+                        c.s(roundRadius);
+                        arrayList2.add(c);
+                    }
+                    int i5 = this.r;
+                    this.r = i5 + 1;
+                    ul0 ul0Var = (ul0) arrayList2.get(i5);
+                    f4 = l2;
+                    ul0Var.setBounds((int) rectF6.left, (int) rectF6.top, (int) Math.ceil(rectF6.right), (int) Math.ceil(rectF6.bottom));
+                    ul0Var.setAlpha((int) (b2 * 255.0f));
+                    ul0Var.draw(canvas);
+                } else {
+                    f4 = l2;
+                    Paint paint = this.b;
+                    int alpha = paint.getAlpha();
+                    paint.setAlpha((int) (((int) (pt8Var9.b() * f4 * alpha)) * (this.Q != null ? 0.1f : 1.0f)));
+                    paint.setShadowLayer(0.0f, 0.0f, 0.0f, 0);
+                    canvas.drawRoundRect(rectF6, roundRadius, roundRadius, paint);
+                    if (this.Q != null) {
+                        Paint paint2 = this.c;
+                        int alpha2 = paint2.getAlpha();
+                        paint2.setAlpha((int) (pt8Var9.b() * f4 * alpha2));
+                        float f19 = rectF6.left;
+                        float f20 = rectF6.top;
+                        i = i3;
+                        Matrix matrix = this.R;
+                        matrix.setTranslate(f19, f20);
+                        this.Q.setLocalMatrix(matrix);
+                        canvas.drawRoundRect(rectF6, roundRadius, roundRadius, paint2);
+                        paint2.setAlpha(alpha2);
+                    } else {
+                        i = i3;
+                    }
+                    paint.setAlpha(alpha);
+                    i3 = i + 1;
+                    l2 = f4;
+                }
+            }
+            i = i3;
+            i3 = i + 1;
+            l2 = f4;
+        }
+        l();
+        float l3 = Utilities.l((l - 0.4f) / 0.6f);
+        if (l3 > 0.0f) {
+            int i6 = 0;
+            while (i6 < size) {
+                pt8 pt8Var10 = (pt8) arrayList.get(i6);
+                if (pt8Var10 != null) {
+                    Rect rect = pt8Var10.h;
+                    RectF rectF7 = pt8Var10.d;
+                    if (!pt8Var10.p) {
+                        float a = gl.B(this.O) > 0.72f ? aze.a((this.d - 0.75f) / 0.25f, 0.0f, 1.0f) : 1.0f;
+                        int f21 = yn2.f(a, -16777216, -1);
+                        if (this.T == null || this.S != f21) {
+                            this.S = f21;
+                            this.T = new PorterDuffColorFilter(f21, PorterDuff.Mode.SRC_IN);
+                        }
+                        canvas.save();
+                        float b3 = pt8Var10.b() * l3;
+                        float centerX2 = rectF7.centerX();
+                        float f22 = a;
+                        float centerY = rectF7.centerY();
+                        float a2 = pt8Var10.b.a(f) * l;
+                        canvas.scale(a2, a2, centerX2, centerY);
+                        canvas.clipRect(rectF7);
+                        float centerX3 = rectF7.centerX();
+                        rectF7.centerY();
+                        float M = gl.M(24.0f);
+                        float f23 = 0.5f * M;
+                        pt8Var10.l.o(rectF7.width() - gl.M(f15));
+                        pt8Var10.m = pt8Var10.l.b.getLineCount() >= 3 ? 0.75f : pt8Var10.l.b.getLineCount() >= 2 ? 0.85f : 1.0f;
+                        float max2 = Math.max(0.0f, gl.O(1.33f) + m00.c(pt8Var10.l.h(), pt8Var10.m, f18, 3.0f));
+                        rect.set((int) (centerX3 - f23), (int) max2, (int) (centerX3 + f23), (int) (max2 + M));
+                        r69 r69Var = pt8Var10.k;
+                        if (r69Var != null) {
+                            r69Var.setBounds(rect);
+                        }
+                        Drawable drawable = pt8Var10.i;
+                        if (drawable != null) {
+                            drawable.setBounds(rect);
+                        }
+                        Drawable drawable2 = pt8Var10.j;
+                        if (drawable2 != null) {
+                            drawable2.setBounds(rect);
+                        }
+                        float h = ((rect.bottom + rect.top) - ((pt8Var10.l.h() * pt8Var10.m) / f15)) - gl.M(4.66f);
+                        canvas.save();
+                        float f24 = pt8Var10.m;
+                        f2 = f18;
+                        float f25 = f15;
+                        canvas.scale(f24, f24, centerX2, sw6.d(pt8Var10.l.h(), pt8Var10.m, f25, h));
+                        spb spbVar = pt8Var10.l;
+                        spbVar.c(centerX2 - (spbVar.j() / f25), h, b3, f21, canvas);
+                        canvas.restore();
+                        float f26 = pt8Var10.q;
+                        if (f26 != 1.0f) {
+                            canvas.scale(f26, f26, rect.centerX(), rect.centerY());
+                        }
+                        float f27 = (1.0f - f22) * b3;
+                        float f28 = f22 * b3;
+                        r69 r69Var2 = pt8Var10.k;
+                        if (r69Var2 == null) {
+                            h(canvas, pt8Var10.j, f27);
+                            h(canvas, pt8Var10.i, f28);
+                        } else if (pt8Var10.a == 1) {
+                            h(canvas, pt8Var10.j, f27);
+                            h(canvas, pt8Var10.k, f28);
+                        } else {
+                            h(canvas, r69Var2, b3);
+                        }
+                        canvas.restore();
+                        if (pt8Var10.x > 0) {
+                            f3 = l;
+                            if (System.currentTimeMillis() > pt8Var10.x + pt8Var10.w) {
+                                pt8Var10.s = false;
+                            }
+                        } else {
+                            f3 = l;
+                        }
+                        boolean z8 = pt8Var10.s;
+                        be6 be6Var = pt8Var10.r;
+                        if (z8) {
+                            if (be6Var == null) {
+                                be6 be6Var2 = new be6();
+                                pt8Var10.r = be6Var2;
+                                be6Var2.setCallback(this);
+                                pt8Var10.r.g(ctb.p1(0.1f, -1), ctb.p1(0.3f, -1), ctb.p1(0.35f, -1), ctb.p1(0.8f, -1));
+                                be6 be6Var3 = pt8Var10.r;
+                                be6Var3.D = true;
+                                be6Var3.x.setStrokeWidth(gl.O(1.25f));
+                            } else if (be6Var.c() || pt8Var10.r.d()) {
+                                be6 be6Var4 = pt8Var10.r;
+                                be6Var4.b = -1L;
+                                be6Var4.c = -1L;
+                            }
+                        } else if (be6Var != null && !be6Var.d() && !pt8Var10.r.c()) {
+                            pt8Var10.r.a();
+                        }
+                        be6 be6Var5 = pt8Var10.r;
+                        if (be6Var5 != null) {
+                            be6Var5.e(rectF7);
+                            pt8Var10.r.h(getRoundRadius());
+                            pt8Var10.r.setAlpha((int) (b3 * 255.0f));
+                            pt8Var10.r.draw(canvas);
+                        }
+                        i6++;
+                        l = f3;
+                        f18 = f2;
+                        f = 0.04f;
+                        f15 = 2.0f;
+                    }
+                }
+                f2 = f18;
+                f3 = l;
+                i6++;
+                l = f3;
+                f18 = f2;
+                f = 0.04f;
+                f15 = 2.0f;
+            }
+        }
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.makeMeasureSpec((int) (this.w + this.N + this.M), TLObject.FLAG_30));
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        pt8 pt8Var;
+        if (this.x >= gl.M(8.0f)) {
+            float x = motionEvent.getX();
+            float y = motionEvent.getY();
+            int action = motionEvent.getAction();
+            if (action == 0) {
+                this.U = null;
+                ArrayList arrayList = this.a;
+                int size = arrayList.size();
+                int i = 0;
+                while (true) {
+                    if (i >= size) {
+                        break;
+                    }
+                    pt8 pt8Var2 = (pt8) arrayList.get(i);
+                    if (!pt8Var2.o && pt8Var2.d.contains(x, y)) {
+                        this.U = pt8Var2;
+                        this.V = x;
+                        this.W = y;
+                        this.a0 = System.currentTimeMillis();
+                        this.U.b.c(true);
+                        break;
+                    }
+                    i++;
+                }
+            } else if (action == 2) {
+                if (this.U != null && (Math.abs(x - this.V) > 20.0f || Math.abs(y - this.W) > 20.0f)) {
+                    this.U.b.c(false);
+                    this.U = null;
+                }
+            } else if ((action == 1 || action == 3) && (pt8Var = this.U) != null) {
+                pt8Var.b.c(false);
+                if (action == 1 && this.U.d.contains(x, y)) {
+                    if (System.currentTimeMillis() - this.a0 > 250) {
+                        try {
+                            performHapticFeedback(0, 1);
+                        } catch (Exception unused) {
+                        }
+                    }
+                    pt8 pt8Var3 = this.U;
+                    if (pt8Var3.t && !pt8Var3.s) {
+                        pt8Var3.s = true;
+                        invalidate();
+                    }
+                    pt8 pt8Var4 = this.U;
+                    int i2 = pt8Var4.u;
+                    if (i2 != 0) {
+                        pt8Var4.d(i2, 0, 0);
+                    }
+                    this.U.w = System.currentTimeMillis();
+                    pt8 pt8Var5 = this.U;
+                    rt8 rt8Var = this.y;
+                    if (rt8Var != null) {
+                        short s = pt8Var5.v;
+                        if (s == 0) {
+                            byte b = pt8Var5.a;
+                            RectF rectF = pt8Var5.d;
+                            float f = rectF.left;
+                            float f2 = rectF.top;
+                            ProfileActivity profileActivity = ((tt8) rt8Var).b;
+                            RectF rectF2 = ProfileActivity.Z6;
+                            profileActivity.t2(f, f2, b);
+                        } else {
+                            postDelayed(new is8(this, pt8Var5, (byte) 4), s);
+                        }
+                    }
+                }
+                this.U = null;
                 return true;
             }
-            TLRPC.UserFull userFull = profileActivity.w2;
-            if (userFull == null) {
-                return false;
-            }
-            try {
-                hl.g(UserInfoActivity.c0(userFull.birthday));
-                e31.b0(profileActivity).i(xd6.M0(2131753701, null)).j();
-                return true;
-            } catch (Exception e) {
-                ed4.g(e, true);
+            if (this.U != null) {
                 return true;
             }
         }
-        int i3 = this.a + 1;
-        this.a = i3;
-        if (i3 < 2) {
-            boolean z = g11.a;
-            try {
-                Toast.makeText(profileActivity.getParentActivity(), xd6.M0(2131751582, "DebugMenuLongPress"), 0).show();
-                return true;
-            } catch (Exception e2) {
-                ed4.g(e2, true);
-                return true;
-            }
-        }
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, profileActivity.A0, profileActivity.getParentActivity());
-        String M0 = xd6.M0(2131751603, null);
-        id idVar = alertDialog$Builder.a;
-        idVar.S = M0;
-        String M02 = xd6.M0(2131751586, null);
-        String M03 = xd6.M0(2131751580, null);
-        String M04 = xd6.M0(2131751579, null);
-        String M05 = xd6.M0(2131751578, null);
-        boolean z2 = g11.a;
-        if (qia.v0) {
-            str = "DebugMenuDisableCamera";
-            i2 = 2131751597;
+        return false;
+    }
+
+    public final void p(pt8 pt8Var, boolean z) {
+        boolean z2 = this.H;
+        if (!z) {
+            qt8 qt8Var = z2 ? qt8.e : qt8.f;
+            pt8Var.d(0, qt8Var.b, qt8Var.c);
+            pt8Var.c(ve6.M0(qt8Var.a, null));
+        } else if (z2) {
+            pt8Var.c(ve6.M0(2131746406, null));
+            pt8Var.d(R.raw.profile_unmuting, R.drawable.filled_profile_mute_24, R.drawable.outline_profile_mute_24);
         } else {
-            str = "DebugMenuEnableCamera";
-            i2 = 2131751589;
+            pt8Var.c(ve6.M0(2131746405, null));
+            pt8Var.d(R.raw.profile_muting, R.drawable.filled_profile_unmute_24, R.drawable.outline_profile_unmute_24);
         }
-        String M06 = xd6.M0(i2, str);
-        String M07 = xd6.M0(2131751600, "DebugMenuClearMediaCache");
-        String M08 = xd6.M0(2131751602, null);
-        a.t();
-        a.m();
-        String M09 = xd6.M0(2131751601, "DebugMenuCheckAppUpdate");
-        String M010 = xd6.M0(2131751581, "DebugMenuReadAllDialogs");
-        String M011 = xd6.M0(2131751598, null);
-        String M012 = xd6.M0(qia.F0 ? 2131751595 : 2131751587, null);
-        hl.Q1();
-        String N0 = xd6.N0(os3.g0(profileActivity.getParentActivity()) ? "DebugMenuDualOff" : "DebugMenuDualOn");
-        String str3 = qia.Y ? "back to TextureView in stories" : "use SurfaceView in stories";
-        String str4 = !qia.a0 ? "Enable Invoice Payment" : "Disable Invoice Payment";
-        String str5 = (!qia.e() || Build.VERSION.SDK_INT < 31) ? null : qia.X ? "back to cpu blur" : "use new gpu blur";
-        String str6 = qia.s0 ? "Disabled adaptive browser colors" : "Enable adaptive browser colors";
-        String str7 = qia.N0 ? "Disable video qualities debug" : "Enable video qualities debug";
-        String str8 = str5;
-        if (Build.VERSION.SDK_INT >= 28) {
-            c = 28;
-            str2 = xd6.M0(qia.R0 ? 2131751594 : 2131751577, null);
+    }
+
+    public void setGlassFactory(wl0 wl0Var) {
+        this.h = wl0Var;
+        this.n.clear();
+        this.r = 0;
+        invalidate();
+    }
+
+    public void setNotifications(boolean z) {
+        boolean z2 = this.H != z;
+        this.H = z;
+        pt8 i = i(1, this.a);
+        if (i != null) {
+            p(i, z2);
+            invalidate();
         } else {
-            c = 28;
-            str2 = null;
+            this.E.add(1);
+            d();
         }
-        String str9 = !qia.m ? "Force Forum Tabs" : "Do Not Force Forum Tabs";
-        CharSequence[] charSequenceArr = new CharSequence[39];
-        charSequenceArr[0] = M02;
-        charSequenceArr[1] = M03;
-        charSequenceArr[2] = M04;
-        charSequenceArr[3] = M05;
-        charSequenceArr[4] = null;
-        charSequenceArr[5] = M06;
-        charSequenceArr[6] = M07;
-        charSequenceArr[7] = M08;
-        charSequenceArr[8] = null;
-        charSequenceArr[9] = M09;
-        charSequenceArr[10] = M010;
-        charSequenceArr[11] = null;
-        charSequenceArr[12] = null;
-        charSequenceArr[13] = null;
-        charSequenceArr[14] = null;
-        charSequenceArr[15] = M011;
-        charSequenceArr[16] = M012;
-        charSequenceArr[17] = null;
-        charSequenceArr[18] = null;
-        charSequenceArr[19] = null;
-        charSequenceArr[20] = null;
-        charSequenceArr[21] = null;
-        charSequenceArr[22] = null;
-        charSequenceArr[23] = N0;
-        charSequenceArr[24] = str3;
-        charSequenceArr[25] = null;
-        charSequenceArr[26] = str4;
-        charSequenceArr[27] = null;
-        charSequenceArr[c] = null;
-        charSequenceArr[29] = "Clear Mini Apps Permissions and Files";
-        charSequenceArr[30] = null;
-        charSequenceArr[31] = str8;
-        charSequenceArr[32] = str6;
-        charSequenceArr[33] = str7;
-        charSequenceArr[34] = str2;
-        charSequenceArr[35] = "Reload app config";
-        charSequenceArr[36] = str9;
-        charSequenceArr[37] = "Make Memory Dump";
-        charSequenceArr[38] = null;
-        alertDialog$Builder.e(charSequenceArr, new oh((Object) this, (Object) this.b, (byte) 9));
-        alertDialog$Builder.g(xd6.M0(2131752562, "Cancel"), null);
-        profileActivity.showDialog(idVar);
-        return true;
+    }
+
+    public void setOnActionClickListener(rt8 rt8Var) {
+        this.y = rt8Var;
+    }
+
+    public void setParentExpanded(float f) {
+        if (this.d != f) {
+            this.d = f;
+            invalidate();
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return super.verifyDrawable(drawable) || (drawable instanceof be6);
     }
 }

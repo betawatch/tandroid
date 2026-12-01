@@ -1,48 +1,32 @@
 // default package
 
-import android.os.Build;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
 public final class ra0 {
-    public final boolean a;
+    public String a;
+    public int b;
+    public String c;
+    public String d;
+    public long e;
+    public long f;
+    public String g;
+    public byte h;
 
-    public ra0(boolean z) {
-        String str = Build.VERSION.RELEASE;
-        String str2 = Build.VERSION.CODENAME;
-        if (str == null) {
-            p4d.j("Null osRelease");
-            throw null;
+    public final sa0 a() {
+        if (this.h == 3 && this.b != 0) {
+            return new sa0(this.a, this.b, this.c, this.d, this.e, this.f, this.g);
         }
-        if (str2 != null) {
-            this.a = z;
-        } else {
-            p4d.j("Null osCodeName");
-            throw null;
+        StringBuilder sb = new StringBuilder();
+        if (this.b == 0) {
+            sb.append(" registrationStatus");
         }
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+        if ((this.h & 1) == 0) {
+            sb.append(" expiresInSecs");
         }
-        if (!(obj instanceof ra0)) {
-            return false;
+        if ((this.h & 2) == 0) {
+            sb.append(" tokenCreationEpochInSecs");
         }
-        ra0 ra0Var = (ra0) obj;
-        String str = Build.VERSION.RELEASE;
-        if (!str.equals(str)) {
-            return false;
-        }
-        String str2 = Build.VERSION.CODENAME;
-        return str2.equals(str2) && this.a == ra0Var.a;
-    }
-
-    public final int hashCode() {
-        return ((((Build.VERSION.RELEASE.hashCode() ^ 1000003) * 1000003) ^ Build.VERSION.CODENAME.hashCode()) * 1000003) ^ (this.a ? 1231 : 1237);
-    }
-
-    public final String toString() {
-        return "OsData{osRelease=" + Build.VERSION.RELEASE + ", osCodeName=" + Build.VERSION.CODENAME + ", isRooted=" + this.a + "}";
+        qmb.g(et2.n("Missing required properties:", sb));
+        return null;
     }
 }

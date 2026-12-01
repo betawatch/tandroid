@@ -1,6 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class d84 extends tf0 {
+public final class d84 {
+    public final /* synthetic */ j84 a;
+
+    public d84(j84 j84Var) {
+        this.a = j84Var;
+    }
+
+    public final void a() {
+        j84 j84Var = this.a;
+        if (!j84Var.M) {
+            if (j84Var.U) {
+                j84Var.T.getClass();
+            } else if (!j84Var.k0) {
+                return;
+            }
+        }
+        j84Var.h.h(2);
+    }
 }

@@ -1,67 +1,96 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class e3c extends lc3 {
-    public Runnable F;
-    public int G;
-    public final /* synthetic */ r3c H;
+public final class e3c extends FrameLayout implements vsb {
+    public final ne0 a;
+    public final TextView b;
+    public TLRPC.TL_forumTopic c;
+    public boolean d;
 
-    public e3c(r3c r3cVar) {
-        this.H = r3cVar;
+    public e3c(Context context) {
+        super(context);
+        ne0 ne0Var = new ne0(context);
+        this.a = ne0Var;
+        TextView textView = new TextView(context);
+        this.b = textView;
+        of4.x(textView, ctb.G6, null, 1, 16.0f);
+        if (ve6.a0) {
+            addView(ne0Var, uxe.d(30, 30.0f, 21, 12.0f, 0.0f, 12.0f, 0.0f));
+            addView(textView, uxe.d(-1, -2.0f, 21, 12.0f, 0.0f, 56.0f, 0.0f));
+        } else {
+            addView(ne0Var, uxe.d(30, 30.0f, 16, 12.0f, 0.0f, 12.0f, 0.0f));
+            addView(textView, uxe.d(-1, -2.0f, 16, 56.0f, 0.0f, 12.0f, 0.0f));
+        }
     }
 
-    @Override // lc3
-    public final void F() {
-        if (this.G == -1) {
-            this.G = this.H.getNotificationCenter().p(null, this.G, false);
-            Runnable runnable = this.F;
-            if (runnable != null) {
-                hl.r(runnable);
-                this.F = null;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        if (this.d) {
+            int M = gl.M(56.0f);
+            if (ve6.a0) {
+                canvas.drawLine(0.0f, getMeasuredHeight() - 1, getMeasuredWidth() - M, getMeasuredHeight() - 1, ctb.j0);
+            } else {
+                canvas.drawLine(M, getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, ctb.j0);
             }
         }
     }
 
-    @Override // lc3
-    public final void N() {
-        Runnable runnable = this.F;
-        if (runnable != null) {
-            hl.r(runnable);
-            this.F = null;
-        }
-        d3c d3cVar = new d3c(this, (byte) 0);
-        this.F = d3cVar;
-        hl.d3(d3cVar);
+    public TLRPC.TL_forumTopic getTopic() {
+        return this.c;
     }
 
-    @Override // lc3, cb9
-    public final void g() {
-        super.g();
-        Runnable runnable = this.F;
-        if (runnable != null) {
-            hl.r(runnable);
-        }
-        d3c d3cVar = new d3c(this, (byte) 1);
-        this.F = d3cVar;
-        hl.d3(d3cVar);
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(48.0f), TLObject.FLAG_30));
     }
 
-    @Override // lc3
-    public final void z(ub9 ub9Var) {
-        r3c r3cVar = this.H;
-        n3c n3cVar = r3cVar.d1;
-        if (n3cVar == ub9Var.a) {
-            n3cVar.setTranslationX(0.0f);
-            v2c v2cVar = r3cVar.P;
-            if (v2cVar != null) {
-                v2cVar.G.clear();
-            }
-            n3c n3cVar2 = r3cVar.d1;
-            if (tn8.A(n3cVar2)) {
-                n3cVar2.setTopicIcon(n3cVar2.d5);
-            }
-            r3cVar.d1 = null;
+    public void setTopic(TLRPC.TL_forumTopic tL_forumTopic) {
+        this.c = tL_forumTopic;
+        boolean isEmpty = TextUtils.isEmpty(tL_forumTopic.searchQuery);
+        String str = tL_forumTopic.title;
+        TextView textView = this.b;
+        if (isEmpty) {
+            textView.setText(gl.B2(str));
+        } else {
+            textView.setText(gl.v1(gl.B2(str), tL_forumTopic.searchQuery, null));
         }
+        ne0 ne0Var = this.a;
+        rq4.q(ne0Var, tL_forumTopic, false, false, null);
+        if (ne0Var == null || ne0Var.getImageReceiver() == null || !(ne0Var.getImageReceiver().t() instanceof qq4)) {
+            return;
+        }
+        ((qq4) ne0Var.getImageReceiver().t()).a(ctb.w0(null, ctb.c9, false));
+    }
+
+    @Override // vsb
+    public final void updateColors() {
+        ne0 ne0Var = this.a;
+        if (ne0Var != null) {
+            try {
+                if (ne0Var.getImageReceiver() == null || !(ne0Var.getImageReceiver().t() instanceof qq4)) {
+                    return;
+                }
+                ((qq4) ne0Var.getImageReceiver().t()).a(ctb.w0(null, ctb.c9, false));
+                ne0Var.invalidate();
+            } catch (Exception e) {
+                ae4.g(e, true);
+            }
+        }
+    }
+
+    @Override // vsb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

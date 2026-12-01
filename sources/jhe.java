@@ -1,19 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class jhe implements cu7 {
-    public static final jhe a = new jhe();
-
-    static {
-        irb.z(irb.o(ogd.class, new lfd(1)));
+public final class jhe extends uhe {
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public jhe(String str, String str2) {
+        super(new xge(str, r3), (Character) '=');
+        char[] charArray = str2.toCharArray();
+        if (charArray.length == 64) {
+            return;
+        }
+        ze8.d();
+        throw null;
     }
 
-    @Override // x34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // uhe
+    public final void a(StringBuilder sb, byte[] bArr, int i) {
+        int i2 = 0;
+        xaf.b(0, i, bArr.length);
+        for (int i3 = i; i3 >= 3; i3 -= 3) {
+            int i4 = ((bArr[i2] & 255) << 16) | ((bArr[i2 + 1] & 255) << 8) | (bArr[i2 + 2] & 255);
+            xge xgeVar = this.a;
+            char[] cArr = xgeVar.b;
+            char[] cArr2 = xgeVar.b;
+            sb.append(cArr[i4 >>> 18]);
+            sb.append(cArr2[(i4 >>> 12) & 63]);
+            sb.append(cArr2[(i4 >>> 6) & 63]);
+            sb.append(cArr2[i4 & 63]);
+            i2 += 3;
         }
-        throw null;
+        if (i2 < i) {
+            b(i2, i - i2, sb, bArr);
+        }
     }
 }

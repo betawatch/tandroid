@@ -1,32 +1,17 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class wf6 extends c4 {
-    public static final Parcelable.Creator<wf6> CREATOR = new cpf((byte) 15);
-    public final ArrayList a;
-    public final boolean b;
-    public final boolean c;
-
-    public wf6(ArrayList arrayList, boolean z, boolean z2) {
-        this.a = arrayList;
-        this.b = z;
-        this.c = z2;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.p(parcel, 1, DesugarCollections.unmodifiableList(this.a));
-        u2f.q(parcel, 2, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        u2f.q(parcel, 3, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        u2f.s(parcel, r);
-    }
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class wf6 {
+    public long a;
+    public TLRPC.Message b;
+    public TLRPC.User c;
+    public TLRPC.Chat d;
+    public m35 e;
+    public m35 f;
+    public boolean g;
+    public ImageReceiver h;
 }

@@ -1,81 +1,54 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
 import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class nc5 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ View b;
-    public final /* synthetic */ ViewGroup c;
-    public final /* synthetic */ FrameLayout d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+public final class nc5 extends soe {
+    public final /* synthetic */ ArrayList a;
+    public final /* synthetic */ ArrayList b;
+    public final /* synthetic */ qc5 c;
 
-    public nc5(hpb hpbVar, r12 r12Var, fc2 fc2Var, pr1 pr1Var, cv1 cv1Var) {
-        this.f = hpbVar;
-        this.b = r12Var;
-        this.c = fc2Var;
-        this.d = pr1Var;
-        this.e = cv1Var;
+    public nc5(qc5 qc5Var, ArrayList arrayList, ArrayList arrayList2) {
+        this.c = qc5Var;
+        this.a = arrayList;
+        this.b = arrayList2;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        Object obj = this.e;
-        FrameLayout frameLayout = this.d;
-        ViewGroup viewGroup = this.c;
-        View view = this.b;
-        Object obj2 = this.f;
-        switch (b) {
-            case 0:
-                zc zcVar = (zc) viewGroup;
-                WindowManager windowManager = (WindowManager) obj;
-                rc5 rc5Var = (rc5) view;
-                if (rc5Var.getParent() != null) {
-                    rc5Var.setVisibility(8);
-                    zcVar.setVisibility(8);
-                    frameLayout.setVisibility(8);
-                    windowManager.removeView(rc5Var);
-                    windowManager.removeView(zcVar);
-                    windowManager.removeView(frameLayout);
-                    windowManager.removeView((a81) obj2);
-                    break;
-                }
-                break;
-            default:
-                hpb hpbVar = (hpb) obj2;
-                hpbVar.E.e();
-                r12 r12Var = (r12) view;
-                ((ArrayList) r12Var.c).remove(hpbVar);
-                r12Var.a();
-                ((ViewGroup) r12Var.d).invalidate();
-                fc2 fc2Var = (fc2) viewGroup;
-                fc2Var.setEnterTransitionInProgress(false);
-                fc2Var.getTransitionParams().E0.set(fc2Var.getBackgroundDrawableLeft(), fc2Var.getBackgroundDrawableTop(), fc2Var.getBackgroundDrawableRight(), fc2Var.getBackgroundDrawableBottom());
-                pr1 pr1Var = (pr1) frameLayout;
-                pr1Var.setTextTransitionIsRunning(false);
-                pr1Var.getEditField().setAlpha(1.0f);
-                cv1 cv1Var = (cv1) obj;
-                ((pd2[]) cv1Var.c0.b)[0].c.setAlpha(1.0f);
-                ((pd2[]) cv1Var.c0.b)[0].d.setAlpha(1.0f);
-                hm.release((View) null, hpbVar.I);
-                break;
+    @Override // soe
+    public final boolean a(int i, int i2) {
+        return true;
+    }
+
+    @Override // soe
+    public final boolean b(int i, int i2) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        qc5 qc5Var = this.c;
+        if (i < size && i2 < qc5Var.e.size()) {
+            return ((zd2) arrayList.get(i)).equals(qc5Var.e.get(i2));
         }
+        int size2 = i - arrayList.size();
+        ArrayList arrayList2 = qc5Var.e;
+        ArrayList arrayList3 = qc5Var.e;
+        ArrayList arrayList4 = qc5Var.f;
+        int size3 = i2 - arrayList2.size();
+        ArrayList arrayList5 = this.b;
+        if (size3 < 0 || size3 >= arrayList4.size() || size2 < 0 || size2 >= arrayList5.size()) {
+            return a87.B1((i < arrayList.size() ? ((zd2) arrayList.get(i)).a : (TLRPC.GroupCallParticipant) arrayList5.get(size2)).peer) == a87.B1((i2 < arrayList3.size() ? ((zd2) arrayList3.get(i2)).a : (TLRPC.GroupCallParticipant) arrayList4.get(size3)).peer);
+        }
+        return a87.B1(((TLRPC.GroupCallParticipant) arrayList5.get(size2)).peer) == a87.B1(((TLRPC.GroupCallParticipant) arrayList4.get(size3)).peer);
     }
 
-    public nc5(rc5 rc5Var, zc zcVar, FrameLayout frameLayout, WindowManager windowManager, a81 a81Var) {
-        this.b = rc5Var;
-        this.c = zcVar;
-        this.d = frameLayout;
-        this.e = windowManager;
-        this.f = a81Var;
+    @Override // soe
+    public final int c() {
+        qc5 qc5Var = this.c;
+        return qc5Var.f.size() + qc5Var.e.size();
+    }
+
+    @Override // soe
+    public final int d() {
+        return this.b.size() + this.a.size();
     }
 }

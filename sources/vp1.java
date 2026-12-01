@@ -1,52 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.UndoView;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class vp1 extends m8 {
-    public final /* synthetic */ w79 o;
-    public final /* synthetic */ cv1 p;
+public final class vp1 implements j70 {
+    public final /* synthetic */ ov1 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vp1(cv1 cv1Var, jf1 jf1Var, w79 w79Var) {
-        super(jf1Var, -2, -2);
-        this.p = cv1Var;
-        this.o = w79Var;
+    public vp1(ov1 ov1Var) {
+        this.a = ov1Var;
     }
 
-    @Override // m8
-    public final void d(boolean z) {
-        super.d(z);
-        w79 w79Var = this.o;
-        if (w79Var != null) {
-            w79Var.a(z);
+    @Override // j70
+    public final void E(int i, int i2) {
+        ov1 ov1Var = this.a;
+        ov1Var.getMessagesController().V4(i, ov1Var.l6);
+        if (ov1Var.t8 == null && ov1Var.s8 == null) {
+            return;
         }
+        ov1Var.h6();
+        UndoView undoView = ov1Var.N3;
+        if (undoView == null) {
+            return;
+        }
+        long j = ov1Var.l6;
+        TLRPC.User user = ov1Var.f;
+        TLRPC.UserFull userFull = ov1Var.t8;
+        undoView.k(j, i2, user, Integer.valueOf(userFull != null ? userFull.ttl_period : ov1Var.s8.ttl_period), null, null);
     }
 
-    @Override // m8, android.widget.PopupWindow
+    @Override // j70
     public final void dismiss() {
-        d(true);
-        cv1 cv1Var = this.p;
-        if (cv1Var.i9 == this) {
-            w21 w21Var = w21.x;
-            w21 w21Var2 = cv1Var.C1;
-            if (w21Var == w21Var2 && w21Var2 != null) {
-                w21Var2.b();
-                cv1Var.C1 = null;
-            }
-            cv1Var.i9 = null;
-            cv1Var.n9 = null;
-            cv1Var.m9 = null;
-            cv1Var.C0.R = true;
-            if (cv1Var.j9) {
-                cv1Var.x6(false, true, 0.0f);
-            } else {
-                cv1Var.j9 = true;
-            }
-            pr1 pr1Var = cv1Var.a0;
-            if (pr1Var == null || pr1Var.getEditField() == null) {
-                return;
-            }
-            cv1Var.a0.getEditField().setAllowDrawCursor(true);
+        m8 m8Var = this.a.i9;
+        if (m8Var != null) {
+            m8Var.dismiss();
         }
+    }
+
+    @Override // j70
+    public final void G() {
     }
 }

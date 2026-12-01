@@ -1,36 +1,21 @@
 // default package
 
-import android.content.DialogInterface;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ha5 implements DialogInterface.OnShowListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ id b;
-    public final /* synthetic */ EditTextBoldCursor c;
-    public final /* synthetic */ Object d;
+public final class ha5 extends wx8 {
+    public final /* synthetic */ jc5 t1;
 
-    public /* synthetic */ ha5(Object obj, id idVar, EditTextBoldCursor editTextBoldCursor, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = idVar;
-        this.c = editTextBoldCursor;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ha5(jc5 jc5Var, LaunchActivity launchActivity, db5 db5Var, sb5 sb5Var, ga5 ga5Var) {
+        super(launchActivity, db5Var, sb5Var, ga5Var);
+        this.t1 = jc5Var;
     }
 
-    @Override // android.content.DialogInterface.OnShowListener
-    public final void onShow(DialogInterface dialogInterface) {
-        byte b = this.a;
-        EditTextBoldCursor editTextBoldCursor = this.c;
-        id idVar = this.b;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                ((na5) obj).b.l1(null, idVar, editTextBoldCursor, true);
-                break;
-            default:
-                ((ia5) obj).r1.b.l1(null, idVar, editTextBoldCursor, true);
-                break;
-        }
+    @Override // android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        this.t1.b.invalidate();
     }
 }

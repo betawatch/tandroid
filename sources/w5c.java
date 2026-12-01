@@ -1,108 +1,63 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.view.View;
+import java.io.Serializable;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class w5c {
-    public final n5c a;
-    public final int b;
-    public final long[] c;
-    public final int[] d;
-    public final int e;
-    public final long[] f;
-    public final int[] g;
-    public final int[] h;
-    public final long i;
-    public final boolean j;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class w5c implements z94, qhc, rhc {
+    public final /* synthetic */ o6c a;
 
-    public w5c(n5c n5cVar, long[] jArr, int[] iArr, int i, long[] jArr2, int[] iArr2, int[] iArr3, boolean z, long j, int i2) {
-        u0f.f(iArr.length == jArr2.length);
-        u0f.f(jArr.length == jArr2.length);
-        u0f.f(iArr2.length == jArr2.length);
-        this.a = n5cVar;
-        this.c = jArr;
-        this.d = iArr;
-        this.e = i;
-        this.f = jArr2;
-        this.g = iArr2;
-        this.h = iArr3;
-        this.j = z;
-        this.i = j;
-        this.b = i2;
-        if (iArr2.length > 0) {
-            int length = iArr2.length - 1;
-            iArr2[length] = iArr2[length] | TLObject.FLAG_29;
+    public /* synthetic */ w5c(o6c o6cVar) {
+        this.a = o6cVar;
+    }
+
+    @Override // rhc
+    public final Boolean e(fdc fdcVar, View view, Integer num, Float f, Float f2) {
+        o6c o6cVar = this.a;
+        boolean z = false;
+        if (!o6cVar.K.k3 && !o6cVar.y.k3) {
+            Object obj = fdcVar.H;
+            if (obj instanceof TLRPC.TL_forumTopic) {
+                z = o6cVar.l((TLRPC.TL_forumTopic) obj, view, false);
+            }
+        }
+        return Boolean.valueOf(z);
+    }
+
+    @Override // qhc
+    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        fdc fdcVar = (fdc) obj;
+        o6c o6cVar = this.a;
+        if (o6cVar.n) {
+            lhc lhcVar = o6cVar.j0;
+            if (lhcVar != null) {
+                lhcVar.a(Long.valueOf(fdcVar.C), Boolean.FALSE);
+                return;
+            }
+            return;
+        }
+        if (fdcVar.C == -2) {
+            Runnable runnable = o6cVar.i0;
+            if (runnable != null) {
+                runnable.run();
+                return;
+            }
+            return;
+        }
+        lhc lhcVar2 = o6cVar.h0;
+        if (lhcVar2 != null) {
+            lhcVar2.a(Integer.valueOf(fdcVar.d), Boolean.FALSE);
         }
     }
 
-    public final int a(long j) {
-        long[] jArr = this.f;
-        if (jArr.length <= 0) {
-            return -1;
-        }
-        int i = 0;
-        if (this.j) {
-            return egc.f(jArr, j, false);
-        }
-        int[] iArr = this.h;
-        int length = iArr.length - 1;
-        int i2 = -1;
-        while (i <= length) {
-            int g = tn8.g(length, i, 2, i);
-            if (jArr[iArr[g]] <= j) {
-                i = g + 1;
-                i2 = g;
-            } else {
-                length = g - 1;
-            }
-        }
-        if (i2 == -1) {
-            return -1;
-        }
-        long j2 = jArr[iArr[i2]];
-        if (j2 == j) {
-            while (i2 > 0 && jArr[iArr[i2 - 1]] == j2) {
-                i2--;
-            }
-        }
-        return iArr[i2];
+    @Override // z94
+    public final void v(int i, float f, float f2, aa4 aa4Var) {
+        this.a.e();
     }
 
-    public final int b(long j) {
-        long[] jArr = this.f;
-        if (jArr.length <= 0) {
-            return -1;
-        }
-        if (this.j) {
-            return egc.b(jArr, j, true);
-        }
-        int[] iArr = this.h;
-        int length = iArr.length - 1;
-        int i = 0;
-        int i2 = -1;
-        while (i <= length) {
-            int g = tn8.g(length, i, 2, i);
-            if (jArr[iArr[g]] >= j) {
-                length = g - 1;
-                i2 = g;
-            } else {
-                i = g + 1;
-            }
-        }
-        if (i2 == -1) {
-            return -1;
-        }
-        long j2 = jArr[iArr[i2]];
-        if (j2 == j) {
-            while (i2 < iArr.length - 1) {
-                int i3 = i2 + 1;
-                if (jArr[iArr[i3]] != j2) {
-                    break;
-                }
-                i2 = i3;
-            }
-        }
-        return iArr[i2];
+    @Override // z94
+    public final void D(float f, int i) {
     }
 }

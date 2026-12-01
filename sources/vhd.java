@@ -1,36 +1,79 @@
 // default package
 
-import java.util.Iterator;
+import java.util.Map;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class vhd extends zgd {
-    public final transient did r;
-    public final transient aid s;
+public final class vhd extends n3 {
+    public final Object b;
+    public int c;
+    public final /* synthetic */ oq2 d;
 
-    public vhd(did didVar, aid aidVar) {
-        super((byte) 2);
-        this.r = didVar;
-        this.s = aidVar;
+    public vhd(oq2 oq2Var, int i) {
+        super((byte) 2, false);
+        this.d = oq2Var;
+        Object[] objArr = oq2Var.d;
+        objArr.getClass();
+        this.b = objArr[i];
+        this.c = i;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        return this.r.get(obj) != null;
+    public final void a() {
+        int i = this.c;
+        Object obj = this.b;
+        oq2 oq2Var = this.d;
+        if (i != -1 && i < oq2Var.size()) {
+            int i2 = this.c;
+            Object[] objArr = oq2Var.d;
+            objArr.getClass();
+            if (ybf.a(obj, objArr[i2])) {
+                return;
+            }
+        }
+        Object obj2 = oq2.w;
+        this.c = oq2Var.s(obj);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final /* synthetic */ Iterator iterator() {
-        return this.s.listIterator(0);
+    @Override // java.util.Map.Entry
+    public final Object getKey() {
+        return this.b;
     }
 
-    @Override // q8d
-    public final int p(Object[] objArr) {
-        return this.s.p(objArr);
+    @Override // java.util.Map.Entry
+    public final Object getValue() {
+        oq2 oq2Var = this.d;
+        Map m = oq2Var.m();
+        if (m != null) {
+            return m.get(this.b);
+        }
+        a();
+        int i = this.c;
+        if (i == -1) {
+            return null;
+        }
+        Object[] objArr = oq2Var.e;
+        objArr.getClass();
+        return objArr[i];
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.r.h;
+    @Override // n3, java.util.Map.Entry
+    public final Object setValue(Object obj) {
+        oq2 oq2Var = this.d;
+        Map m = oq2Var.m();
+        Object obj2 = this.b;
+        if (m != null) {
+            return m.put(obj2, obj);
+        }
+        a();
+        int i = this.c;
+        if (i == -1) {
+            oq2Var.put(obj2, obj);
+            return null;
+        }
+        Object[] objArr = oq2Var.e;
+        objArr.getClass();
+        Object obj3 = objArr[i];
+        objArr[i] = obj;
+        return obj3;
     }
 }

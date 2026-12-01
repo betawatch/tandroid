@@ -1,63 +1,108 @@
 // default package
 
-import android.os.Bundle;
-import j$.util.Objects;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class mda {
-    public static final String d;
-    public static final String e;
-    public static final String f;
-    public final int a;
+public final class mda implements lda, j81 {
+    public final lda a;
     public final String b;
-    public final Bundle c;
+    public final Set c;
 
-    static {
-        String str = egc.a;
-        d = "0";
-        e = "1";
-        f = "2";
+    public mda(lda ldaVar) {
+        Set set;
+        ldaVar.getClass();
+        this.a = ldaVar;
+        this.b = ldaVar.a() + '?';
+        if (ldaVar instanceof j81) {
+            set = ((j81) ldaVar).b();
+        } else {
+            HashSet hashSet = new HashSet(ldaVar.f());
+            int f = ldaVar.f();
+            for (int i = 0; i < f; i++) {
+                hashSet.add(ldaVar.g(i));
+            }
+            set = hashSet;
+        }
+        this.c = set;
     }
 
-    public mda(String str, int i, Bundle bundle) {
-        boolean z = true;
-        if (i >= 0 && i != 1) {
-            z = false;
-        }
-        u0f.f(z);
-        this.a = i;
-        this.b = str;
-        this.c = bundle;
+    @Override // lda
+    public final String a() {
+        return this.b;
     }
 
-    public final Bundle a() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(d, this.a);
-        bundle.putString(e, this.b);
-        Bundle bundle2 = this.c;
-        if (!bundle2.isEmpty()) {
-            bundle.putBundle(f, bundle2);
-        }
-        return bundle;
+    @Override // j81
+    public final Set b() {
+        return this.c;
+    }
+
+    @Override // lda
+    public final boolean c() {
+        return true;
+    }
+
+    @Override // lda
+    public final int d(String str) {
+        str.getClass();
+        return this.a.d(str);
+    }
+
+    @Override // lda
+    public final j4f e() {
+        return this.a.e();
     }
 
     public final boolean equals(Object obj) {
         if (this == obj) {
             return true;
         }
-        if (!(obj instanceof mda)) {
-            return false;
+        if (obj instanceof mda) {
+            return vu5.a(this.a, ((mda) obj).a);
         }
-        mda mdaVar = (mda) obj;
-        return this.a == mdaVar.a && Objects.equals(this.b, mdaVar.b);
+        return false;
+    }
+
+    @Override // lda
+    public final int f() {
+        return this.a.f();
+    }
+
+    @Override // lda
+    public final String g(int i) {
+        return this.a.g(i);
+    }
+
+    @Override // lda
+    public final List getAnnotations() {
+        return this.a.getAnnotations();
+    }
+
+    @Override // lda
+    public final List h(int i) {
+        return this.a.h(i);
     }
 
     public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.a), this.b);
+        return this.a.hashCode() * 31;
     }
 
-    public mda(int i) {
-        this("no error message provided", i, Bundle.EMPTY);
+    @Override // lda
+    public final lda i(int i) {
+        return this.a.i(i);
+    }
+
+    @Override // lda
+    public final boolean isInline() {
+        return this.a.isInline();
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append(this.a);
+        sb.append('?');
+        return sb.toString();
     }
 }

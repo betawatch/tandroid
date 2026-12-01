@@ -1,38 +1,55 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class a90 extends zz2 {
-    public final String a;
-    public final int b;
-    public final List c;
+public final class a90 {
+    public int a;
+    public String b;
+    public int c;
+    public long d;
+    public long e;
+    public boolean f;
+    public int g;
+    public String h;
+    public String i;
+    public byte j;
 
-    public a90(String str, int i, List list) {
-        this.a = str;
-        this.b = i;
-        this.c = list;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final b90 a() {
+        String str;
+        String str2;
+        String str3;
+        if (this.j == 63 && (str = this.b) != null && (str2 = this.h) != null && (str3 = this.i) != null) {
+            return new b90(this.a, str, this.c, this.d, this.e, this.f, this.g, str2, str3);
         }
-        if (obj instanceof zz2) {
-            a90 a90Var = (a90) ((zz2) obj);
-            if (this.a.equals(a90Var.a) && this.b == a90Var.b && this.c.equals(a90Var.c)) {
-                return true;
-            }
+        StringBuilder sb = new StringBuilder();
+        if ((this.j & 1) == 0) {
+            sb.append(" arch");
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b) * 1000003) ^ this.c.hashCode();
-    }
-
-    public final String toString() {
-        return "Thread{name=" + this.a + ", importance=" + this.b + ", frames=" + this.c + "}";
+        if (this.b == null) {
+            sb.append(" model");
+        }
+        if ((this.j & 2) == 0) {
+            sb.append(" cores");
+        }
+        if ((this.j & 4) == 0) {
+            sb.append(" ram");
+        }
+        if ((this.j & 8) == 0) {
+            sb.append(" diskSpace");
+        }
+        if ((this.j & 16) == 0) {
+            sb.append(" simulator");
+        }
+        if ((this.j & 32) == 0) {
+            sb.append(" state");
+        }
+        if (this.h == null) {
+            sb.append(" manufacturer");
+        }
+        if (this.i == null) {
+            sb.append(" modelClass");
+        }
+        qmb.g(et2.n("Missing required properties:", sb));
+        return null;
     }
 }

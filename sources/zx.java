@@ -1,6 +1,70 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class zx extends Exception {
+import android.view.animation.DecelerateInterpolator;
+import android.view.inputmethod.InputMethodManager;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class zx implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jy b;
+
+    public /* synthetic */ zx(jy jyVar, byte b) {
+        this.a = b;
+        this.b = jyVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        jy jyVar = this.b;
+        switch (b) {
+            case 0:
+                jyVar.b.invalidate();
+                s12 s12Var = jyVar.d;
+                if (s12Var != null) {
+                    s12Var.invalidate();
+                    break;
+                }
+                break;
+            case 1:
+                jyVar.q();
+                break;
+            case 2:
+                jyVar.U = false;
+                if (!jyVar.N) {
+                    jyVar.q();
+                    break;
+                }
+                break;
+            case 3:
+                if (!jyVar.N) {
+                    if (jyVar.b0 >= 0 && jyVar.T.g > 0) {
+                        jyVar.t();
+                        break;
+                    } else {
+                        jyVar.f();
+                        break;
+                    }
+                }
+                break;
+            default:
+                DecelerateInterpolator decelerateInterpolator = jy.q0;
+                gy gyVar = jyVar.b;
+                if (jyVar.b0 >= 0 && gyVar.getWindowToken() != null) {
+                    try {
+                        InputMethodManager inputMethodManager = (InputMethodManager) gyVar.getContext().getSystemService("input_method");
+                        if (inputMethodManager != null && !inputMethodManager.hideSoftInputFromWindow(gyVar.getWindowToken(), 0, new ey(jyVar, jyVar.c0)) && !jyVar.d0) {
+                            zx zxVar = jyVar.e0;
+                            gl.r(zxVar);
+                            gl.e3(zxVar, 2500L);
+                            break;
+                        }
+                    } catch (Exception e) {
+                        ae4.g(e, true);
+                    }
+                }
+                break;
+        }
+    }
 }

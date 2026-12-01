@@ -1,11 +1,29 @@
 // default package
 
-import org.telegram.ui.Dictation.DictationAsr;
+import android.content.Context;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public abstract class h7f {
-    public static boolean a() {
-        return ef7.e1().getBoolean("asr_live_text", true) && DictationAsr.G();
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class h7f implements x7f {
+    public final ArrayList a;
+
+    public h7f(Context context, p6f p6fVar) {
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        p6fVar.getClass();
+        arrayList.add(new b9f(context, p6fVar));
+    }
+
+    @Override // x7f
+    public final void a(px pxVar) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((x7f) obj).a(pxVar);
+        }
     }
 }

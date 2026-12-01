@@ -1,41 +1,75 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.TextPaint;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class yy4 implements ngc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ e b;
+public final class yy4 extends View {
+    public final xy4 a;
 
-    public /* synthetic */ yy4(e eVar, byte b) {
-        this.a = b;
-        this.b = eVar;
+    public yy4(Context context) {
+        super(context);
+        xy4 xy4Var = new xy4();
+        this.a = xy4Var;
+        xy4Var.r = this;
+        xy4Var.d.p0(this);
     }
 
-    @Override // ngc
-    public final void a(Object obj) {
-        byte b = this.a;
-        e eVar = this.b;
-        switch (b) {
-            case 0:
-                bg0 bg0Var = new bg0();
-                bg0Var.a = true;
-                eVar.showAsSheet((e) obj, bg0Var);
-                break;
-            default:
-                Long l = (Long) obj;
-                if (!eVar.isFinished) {
-                    if (l != null && l.longValue() != Long.MAX_VALUE) {
-                        eVar.presentFragment(ProfileActivity.P2(l.longValue()), true);
-                        break;
-                    } else {
-                        hl.d3(new zi6((byte) 17));
-                        break;
-                    }
-                }
-                break;
-        }
+    public xy4 getDrawable() {
+        return this.a;
+    }
+
+    public TextPaint getTextPaint() {
+        return this.a.c;
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.d.I();
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        xy4 xy4Var = this.a;
+        xy4Var.d.K();
+        gm.release((View) null, xy4Var.q);
+        xy4Var.q = null;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int paddingLeft = getPaddingLeft();
+        int paddingTop = getPaddingTop();
+        int width = getWidth() - getPaddingRight();
+        int height = getHeight() - getPaddingBottom();
+        xy4 xy4Var = this.a;
+        xy4Var.setBounds(paddingLeft, paddingTop, width, height);
+        xy4Var.draw(canvas);
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = (View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight();
+        xy4 xy4Var = this.a;
+        xy4Var.b(size);
+        setMeasuredDimension(getPaddingRight() + getPaddingLeft() + xy4Var.t, getPaddingBottom() + getPaddingTop() + xy4Var.u);
+    }
+
+    public void setMessage(CharSequence charSequence) {
+        xy4 xy4Var = this.a;
+        xy4Var.m = charSequence;
+        xy4Var.s = -1;
+        requestLayout();
+    }
+
+    public void setUser(TLObject tLObject) {
+        this.a.c(tLObject);
+        invalidate();
     }
 }

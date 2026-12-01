@@ -1,23 +1,15 @@
 // default package
 
-import android.content.Context;
+import android.app.Activity;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class g66 extends zn8 {
-    public final /* synthetic */ s66 S;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public g66(s66 s66Var, Context context, trb trbVar) {
-        super(trbVar, context, true);
-        this.S = s66Var;
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        if (this.S.a2) {
-            return;
-        }
-        super.invalidate();
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class g66 extends a44 {
+    @Override // a44, android.app.Application.ActivityLifecycleCallbacks
+    public void onActivityCreated(Activity activity, Bundle bundle) {
+        activity.getClass();
+        int i = lg9.b;
+        jg9.b(activity);
     }
 }

@@ -1,36 +1,43 @@
 // default package
 
-import android.content.Context;
-import android.view.ViewGroup;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class hy7 implements n19 {
+    public static final at7 c = new at7(4);
+    public static final yr2 d = new yr2(6);
+    public xe3 a;
+    public volatile n19 b;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class hy7 extends xa9 {
-    public final /* synthetic */ Context c;
-    public final /* synthetic */ jy7 d;
-
-    public hy7(jy7 jy7Var, Context context) {
-        this.d = jy7Var;
-        this.c = context;
+    public hy7(at7 at7Var, n19 n19Var) {
+        this.a = at7Var;
+        this.b = n19Var;
     }
 
-    @Override // xa9
-    public final void t(ub9 ub9Var, int i) {
-        iy7 iy7Var = (iy7) ub9Var.a;
-        ViewGroup.LayoutParams layoutParams = iy7Var.getLayoutParams();
-        jy7 jy7Var = this.d;
-        layoutParams.height = ((jy7Var.getHeight() - jy7Var.getPaddingTop()) - jy7Var.getPaddingBottom()) / 2;
-        fa8 fa8Var = jy7Var.i3;
-        if (fa8Var != null) {
-            iy7Var.a = fa8Var.b(i);
-            iy7Var.invalidate();
-            iy7Var.b = jy7Var.h3 == i ? 1.0f : 0.0f;
-            iy7Var.invalidate();
+    public final void a(xe3 xe3Var) {
+        n19 n19Var;
+        n19 n19Var2;
+        n19 n19Var3 = this.b;
+        yr2 yr2Var = d;
+        if (n19Var3 != yr2Var) {
+            xe3Var.f(n19Var3);
+            return;
+        }
+        synchronized (this) {
+            n19Var = this.b;
+            if (n19Var != yr2Var) {
+                n19Var2 = n19Var;
+            } else {
+                this.a = new xp6(this.a, xe3Var, (byte) 11);
+                n19Var2 = null;
+            }
+        }
+        if (n19Var2 != null) {
+            xe3Var.f(n19Var);
         }
     }
 
-    @Override // xa9
-    public final ub9 x(ViewGroup viewGroup, int i) {
-        return new ba9(new iy7(this.d, this.c));
+    @Override // n19
+    public final Object get() {
+        return this.b.get();
     }
 }

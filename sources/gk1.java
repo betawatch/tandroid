@@ -1,6 +1,62 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class gk1 extends ck1 {
+public final class gk1 extends xo5 implements fk1 {
+    public final String b;
+    public final int c;
+    public final int d;
+    public final long e;
+    public final long f;
+    public final xo5[] g;
+
+    public gk1(String str, int i, int i2, long j, long j2, xo5[] xo5VarArr) {
+        super("CHAP");
+        String str2;
+        x1f.f(i <= i2);
+        this.b = str;
+        this.c = i;
+        this.d = i2;
+        int length = xo5VarArr.length;
+        int i3 = 0;
+        while (true) {
+            if (i3 >= length) {
+                str2 = null;
+                break;
+            }
+            xo5 xo5Var = xo5VarArr[i3];
+            if (xo5Var instanceof mqb) {
+                mqb mqbVar = (mqb) xo5Var;
+                pr5 pr5Var = mqbVar.c;
+                if (mqbVar.a.equals("TIT2") && !pr5Var.isEmpty()) {
+                    str2 = (String) pr5Var.get(0);
+                    break;
+                }
+            }
+            i3++;
+        }
+        if (str2 != null) {
+            new a26(null, str2);
+        }
+        this.e = j;
+        this.f = j2;
+        this.g = xo5VarArr;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || gk1.class != obj.getClass()) {
+            return false;
+        }
+        gk1 gk1Var = (gk1) obj;
+        return this.c == gk1Var.c && this.d == gk1Var.d && this.e == gk1Var.e && this.f == gk1Var.f && this.b.equals(gk1Var.b) && Arrays.equals(this.g, gk1Var.g);
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + ((((((((527 + this.c) * 31) + this.d) * 31) + ((int) this.e)) * 31) + ((int) this.f)) * 31);
+    }
 }

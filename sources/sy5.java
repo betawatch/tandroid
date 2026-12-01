@@ -1,61 +1,25 @@
 // default package
 
-import j$.util.Objects;
-import java.io.IOException;
-import java.util.Iterator;
-import java.util.List;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class sy5 {
-    public final /* synthetic */ byte a;
-    public final String b;
+public final /* synthetic */ class sy5 extends tu4 implements ju4 {
+    public static final sy5 a = new sy5(3, vy5.class, "onAwaitInternalRegFunc", "onAwaitInternalRegFunc(Lkotlinx/coroutines/selects/SelectInstance;Ljava/lang/Object;)V", 0);
 
-    public sy5(String str, byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = str;
-                break;
-            default:
-                str.getClass();
-                this.b = str;
-                break;
+    @Override // ju4
+    public final Object a(Object obj, Object obj2, Object obj3) {
+        Object v;
+        vy5 vy5Var = (vy5) obj;
+        if (obj2 != null) {
+            throw new ClassCastException();
         }
-    }
-
-    public static CharSequence c(Object obj) {
-        Objects.requireNonNull(obj);
-        return obj instanceof CharSequence ? (CharSequence) obj : obj.toString();
-    }
-
-    public final void a(StringBuilder sb, Iterator it) {
-        try {
-            if (it.hasNext()) {
-                sb.append(c(it.next()));
-                while (it.hasNext()) {
-                    sb.append((CharSequence) this.b);
-                    sb.append(c(it.next()));
-                }
+        int i = vy5.c;
+        do {
+            v = vy5Var.v();
+            if (!(v instanceof hs5)) {
+                throw null;
             }
-        } catch (IOException e) {
-            j17.c(e);
-        }
-    }
-
-    public final String b(List list) {
-        Iterator it = list.iterator();
-        StringBuilder sb = new StringBuilder();
-        a(sb, it);
-        return sb.toString();
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 1:
-                return "<" + this.b + '>';
-            default:
-                return super.toString();
-        }
+        } while (vy5Var.K(v) < 0);
+        ewe.c(vy5Var, true, new py5(vy5Var));
+        throw null;
     }
 }

@@ -1,131 +1,136 @@
 // default package
 
-import android.R;
-import android.content.Context;
-import android.view.ActionMode;
-import android.view.Menu;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.Arrays;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class el8 extends kl8 {
-    public final /* synthetic */ fl8 G;
+public final class el8 extends c7b {
+    public boolean a = false;
+    public final Paint b = new Paint(1);
+    public final int c = bgc.t0;
+    public long d = 0;
+    public boolean e = false;
+    public final RectF f = new RectF();
+    public float g;
+    public final boolean h;
+    public final ysb i;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public el8(fl8 fl8Var, Context context, int i, tt7 tt7Var) {
-        super(context, i, tt7Var, null);
-        this.G = fl8Var;
+    public el8(ysb ysbVar, boolean z) {
+        this.h = z;
+        this.i = ysbVar;
     }
 
-    @Override // kl8
-    public final boolean f() {
-        hl8 hl8Var = this.G.d;
-        nsb nsbVar = hl8Var.c;
-        View G = nsbVar.G(this);
-        ub9 U = G == null ? null : nsbVar.U(G);
-        if (U != null) {
-            int b = U.b();
-            int i = hl8Var.E;
-            if (i == hl8Var.n && b == (hl8Var.o0 + i) - 1) {
-                return false;
+    @Override // c7b
+    public final void c(boolean z) {
+        this.a = z;
+    }
+
+    @Override // c7b
+    public final void d() {
+        this.d = System.currentTimeMillis();
+        this.e = true;
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        int M = gl.M(10.0f);
+        int M2 = ((gl.M(18.0f) - M) / 2) + getBounds().top;
+        if (!this.a) {
+            M2 += gl.M(1.0f);
+        }
+        int i = M2;
+        boolean z = this.h;
+        int v0 = ctb.v0(z ? ctb.p9 : ctb.pa, this.i);
+        Paint paint = this.b;
+        paint.setColor(v0);
+        RectF rectF = this.f;
+        rectF.set(0.0f, i, M, i + M);
+        float f = this.g;
+        float f2 = 0.5f;
+        int e = (int) (f < 0.5f ? mm9.e(f, 0.5f, 1.0f, 35.0f) : ((f - 0.5f) * 35.0f) / 0.5f);
+        int i2 = 0;
+        while (i2 < 3) {
+            float M3 = gl.M(9.2f) + (gl.M(5.0f) * i2);
+            float M4 = gl.M(5.0f);
+            float f3 = f2;
+            float f4 = this.g;
+            float f5 = M3 - (M4 * f4);
+            if (i2 == 2) {
+                paint.setAlpha(Math.min(nr7.d4, (int) ((f4 * 255.0f) / f3)));
+            } else if (i2 != 0) {
+                paint.setAlpha(nr7.d4);
+            } else if (f4 > f3) {
+                paint.setAlpha((int) ((1.0f - ((f4 - f3) / f3)) * 255.0f));
+            } else {
+                paint.setAlpha(nr7.d4);
             }
+            canvas.drawCircle(f5, (M / 2) + i, gl.M(1.2f), paint);
+            i2++;
+            f2 = f3;
         }
-        return true;
+        paint.setAlpha(nr7.d4);
+        canvas.drawArc(rectF, e, 360 - (e << 1), true, paint);
+        paint.setColor(ctb.w0(null, z ? ctb.d6 : ctb.s8, false));
+        canvas.drawCircle(gl.M(4.0f), ((M / 2) + i) - gl.M(2.0f), gl.M(1.0f), paint);
+        f();
     }
 
-    @Override // kl8
-    public final boolean g(kl8 kl8Var) {
-        int b;
-        hl8 hl8Var = this.G.d;
-        nsb nsbVar = hl8Var.c;
-        View G = nsbVar.G(kl8Var);
-        ub9 U = G == null ? null : nsbVar.U(G);
-        if (U == null || (b = U.b()) == -1) {
-            return false;
-        }
-        return hl8Var.x[b - hl8Var.o0];
+    @Override // c7b
+    public final void e() {
+        this.g = 0.0f;
+        this.e = false;
     }
 
-    @Override // kl8
-    public final void h(py pyVar, ActionMode actionMode) {
-        if (pyVar.isFocused() && pyVar.hasSelection()) {
-            Menu menu = actionMode.getMenu();
-            if (menu.findItem(R.id.copy) != null) {
-                cv1.D6(menu, this.G.d.f.h, false, true, true, true);
+    public final void f() {
+        if (this.e) {
+            if (nr7.f(this.c).g()) {
+                gl.e3(new dl8(this, (byte) 0), 100L);
+                return;
             }
-        }
-    }
-
-    @Override // kl8
-    public final void i(kl8 kl8Var, boolean z) {
-        int b;
-        hl8 hl8Var = this.G.d;
-        hl8Var.c.getChildCount();
-        if (z && hl8Var.M) {
-            Arrays.fill(hl8Var.x, false);
-            for (int i = hl8Var.o0; i < hl8Var.o0 + hl8Var.E; i++) {
-                ub9 L = hl8Var.c.L(i);
-                if (L != null) {
-                    View view = L.a;
-                    if (view instanceof kl8) {
-                        ((kl8) view).r.a(false, true);
-                    }
-                }
+            long currentTimeMillis = System.currentTimeMillis();
+            long j = currentTimeMillis - this.d;
+            this.d = currentTimeMillis;
+            if (j > 50) {
+                j = 50;
             }
-        }
-        super.i(kl8Var, z);
-        nsb nsbVar = hl8Var.c;
-        View G = nsbVar.G(kl8Var);
-        ub9 U = G == null ? null : nsbVar.U(G);
-        if (U != null && (b = U.b()) != -1) {
-            hl8Var.x[b - hl8Var.o0] = z;
-        }
-        hl8Var.j0();
-    }
-
-    @Override // kl8
-    public final void j(boolean z) {
-        this.G.d.n0(this, z);
-    }
-
-    @Override // kl8
-    public final void k(kl8 kl8Var) {
-        this.G.d.o0(kl8Var);
-    }
-
-    @Override // kl8
-    public final boolean m(ArrayList arrayList) {
-        hl8 hl8Var = this.G.d;
-        if (!arrayList.isEmpty()) {
-            hl8Var.c.getClass();
-            int S = RecyclerView.S(this) - hl8Var.o0;
-            if (S >= 0) {
-                py pyVar = this.d;
-                pyVar.getText().replace(pyVar.getSelectionStart(), pyVar.getSelectionEnd(), (CharSequence) arrayList.remove(0));
-                int i = S + 1;
-                while (!arrayList.isEmpty() && i < hl8Var.n) {
-                    for (int length = hl8Var.w.length - 1; length > i; length--) {
-                        CharSequence[] charSequenceArr = hl8Var.w;
-                        charSequenceArr[length] = charSequenceArr[length - 1];
-                    }
-                    hl8Var.w[i] = (CharSequence) arrayList.remove(0);
-                    hl8Var.E++;
-                    i++;
-                }
-                hl8Var.u0();
-                hl8Var.h0 = (hl8Var.o0 + i) - 1;
-                hl8Var.b.f();
-                return true;
+            float f = this.g;
+            if (f >= 1.0f) {
+                f = 0.0f;
+                this.g = 0.0f;
             }
+            float f2 = (j / 300.0f) + f;
+            this.g = f2;
+            if (f2 > 1.0f) {
+                this.g = 1.0f;
+            }
+            a();
         }
-        return false;
     }
 
-    @Override // kl8
-    public final boolean p() {
-        return this.G.d.M;
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return gl.M(18.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return gl.M(20.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

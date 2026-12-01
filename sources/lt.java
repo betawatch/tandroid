@@ -1,38 +1,46 @@
 // default package
 
-import android.view.View;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class lt implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ bw b;
-    public final /* synthetic */ View c;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class lt implements RequestDelegate {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ jr7 d;
 
-    public /* synthetic */ lt(bw bwVar, View view) {
-        this.b = bwVar;
-        this.c = view;
+    public /* synthetic */ lt(fg7 fg7Var, long j, int i) {
+        this.d = fg7Var;
+        this.b = j;
+        this.c = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        View view = this.c;
-        bw bwVar = this.b;
+        jr7 jr7Var = this.d;
         switch (b) {
             case 0:
-                view.post(new lt(bwVar, view));
+                gl.d3(new bb7((o) jr7Var, tLObject, this.c, this.b, (byte) 2));
                 break;
             default:
-                bwVar.J.clear();
-                bwVar.L.set(null);
-                view.invalidate();
+                fg7 fg7Var = (fg7) jr7Var;
+                fg7Var.i5.remove(this.b + "_" + this.c);
+                if (tL_error == null && tLObject != null) {
+                    fg7Var.Y3((TLRPC.Updates) tLObject, false);
+                    break;
+                }
                 break;
         }
     }
 
-    public /* synthetic */ lt(View view, bw bwVar) {
-        this.c = view;
-        this.b = bwVar;
+    public /* synthetic */ lt(o oVar, int i, long j) {
+        this.d = oVar;
+        this.c = i;
+        this.b = j;
     }
 }

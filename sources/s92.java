@@ -1,71 +1,71 @@
 // default package
 
+import android.app.Activity;
+import android.text.SpannableString;
 import android.view.View;
-import org.telegram.messenger.beta.R;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class s92 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ca2 b;
+public final class s92 extends h6a {
+    public boolean f2;
+    public final /* synthetic */ u92 g2;
 
-    public /* synthetic */ s92(ca2 ca2Var, byte b) {
-        this.a = b;
-        this.b = ca2Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public s92(u92 u92Var, u92 u92Var2, Activity activity, ysb ysbVar, int i) {
+        super(u92Var2, activity, false, null, 6, false, ysbVar, 16, i);
+        this.g2 = u92Var;
+        this.f2 = true;
+        setDrawBackground(false);
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        ca2 ca2Var = this.b;
-        switch (b) {
-            case 0:
-                TLRPC.Chat currentChannel = ((kb) view.getParent()).getCurrentChannel();
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(ca2Var.getParentActivity());
-                String M0 = xd6.M0(R.string.AppName, null);
-                id idVar = alertDialog$Builder.a;
-                idVar.S = M0;
-                byte b2 = 2;
-                if (ca2Var.b0) {
-                    idVar.U = hl.T2(xd6.a0("RevokeLinkAlertChannel", null, 2131745740, ca2Var.getMessagesController().N2 + "/" + gd2.K(currentChannel, false), currentChannel.title));
-                } else {
-                    idVar.U = hl.T2(xd6.a0("RevokeLinkAlert", null, 2131745741, ca2Var.getMessagesController().N2 + "/" + gd2.K(currentChannel, false), currentChannel.title));
-                }
-                alertDialog$Builder.g(xd6.M0(2131752562, null), null);
-                alertDialog$Builder.j(xd6.M0(2131745743, null), new x72(ca2Var, currentChannel, b2));
-                ca2Var.showDialog(idVar);
-                break;
-            case 1:
-                if (!ca2Var.W) {
-                    ca2Var.W = true;
-                    ca2Var.g0();
-                    break;
-                }
-                break;
-            case 2:
-                if (ca2Var.W) {
-                    if (!ca2Var.d0) {
-                        ca2Var.e0();
-                        break;
-                    } else {
-                        ca2Var.W = false;
-                        ca2Var.g0();
-                        break;
-                    }
-                }
-                break;
-            case 3:
-                lm6 lm6Var = new lm6(ca2Var.a0, 0, 0L);
-                lm6Var.l0(ca2Var.Z, ca2Var.m0);
-                ca2Var.presentFragment(lm6Var);
-                break;
-            default:
-                boolean z = !ca2Var.c0;
-                ca2Var.c0 = z;
-                ((tob) view).setChecked(z);
-                break;
+    @Override // h6a
+    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
+        u92 u92Var = this.g2;
+        int i = u92Var.O;
+        ArrayList arrayList = u92Var.J;
+        LinkedHashMap linkedHashMap = u92Var.I;
+        if (linkedHashMap.containsKey(l)) {
+            arrayList.remove(l);
+            gm gmVar = (gm) linkedHashMap.remove(l);
+            gmVar.setRemoved(new sy1(this, gmVar, (byte) 23));
+            u92Var.b0(gmVar);
+            u92Var.b.x(l, true);
+            u92Var.d0(false);
+            return;
+        }
+        if (linkedHashMap.size() - (linkedHashMap.containsKey(-1L) ? 1 : 0) >= i) {
+            p31.b0(u92Var).t(ve6.G(i, "ReactionMaxCountError", new Object[0]), null).j();
+            return;
+        }
+        try {
+            int editTextSelectionEnd = u92Var.h.getEditTextSelectionEnd();
+            SpannableString spannableString = new SpannableString("b");
+            gm e = p99.e(document, l, u92Var.h.getFontMetricsInt());
+            e.cacheType = vl.f();
+            e.setAdded();
+            arrayList.add(aze.b(editTextSelectionEnd, 0, arrayList.size()), l);
+            linkedHashMap.put(l, e);
+            spannableString.setSpan(e, 0, spannableString.length(), 33);
+            u92Var.h.getText().insert(editTextSelectionEnd, spannableString);
+            u92Var.h.setSelection(editTextSelectionEnd + spannableString.length());
+            u92Var.b.x(l, true);
+            u92Var.d0(true);
+            u92Var.b0(e);
+        } catch (Exception e2) {
+            ae4.g(e2, true);
+        }
+    }
+
+    @Override // h6a, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        if (this.f2) {
+            this.f2 = false;
+            this.g2.b.r(null);
         }
     }
 }

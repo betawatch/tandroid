@@ -1,36 +1,45 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
+import java.util.concurrent.atomic.AtomicReferenceArray;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class li9 implements TextWatcher {
-    public final /* synthetic */ mi9 a;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class li9 {
+    private volatile AtomicReferenceArray<Object> array;
 
-    public li9(mi9 mi9Var) {
-        this.a = mi9Var;
+    public li9(int i) {
+        this.array = new AtomicReferenceArray<>(i);
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        mi9 mi9Var = this.a;
-        if (mi9Var.d2 != null) {
-            mi9Var.d2 = null;
-            mi9Var.a2.i(xd6.M0(2131754044, null), true, true);
-            jdc jdcVar = mi9Var.U1;
-            if (jdcVar != null) {
-                jdcVar.O(true);
-            }
+    public final int a() {
+        return this.array.length();
+    }
+
+    public final Object b(int i) {
+        AtomicReferenceArray<Object> atomicReferenceArray = this.array;
+        if (i < atomicReferenceArray.length()) {
+            return atomicReferenceArray.get(i);
         }
-        mi9Var.Z0();
+        return null;
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final void c(int i, vy2 vy2Var) {
+        AtomicReferenceArray<Object> atomicReferenceArray = this.array;
+        int length = atomicReferenceArray.length();
+        if (i < length) {
+            atomicReferenceArray.set(i, vy2Var);
+            return;
+        }
+        int i2 = i + 1;
+        int i3 = length << 1;
+        if (i2 < i3) {
+            i2 = i3;
+        }
+        AtomicReferenceArray<Object> atomicReferenceArray2 = new AtomicReferenceArray<>(i2);
+        for (int i4 = 0; i4 < length; i4++) {
+            atomicReferenceArray2.set(i4, atomicReferenceArray.get(i4));
+        }
+        atomicReferenceArray2.set(i, vy2Var);
+        this.array = atomicReferenceArray2;
     }
 }

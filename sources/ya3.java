@@ -1,6 +1,86 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import java.nio.ByteBuffer;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class ya3 {
+public class ya3 extends i11 {
+    public kq4 a;
+    public final m53 b = new m53();
+    public ByteBuffer c;
+    public boolean d;
+    public long e;
+    public ByteBuffer f;
+    public final byte h;
+    public final int n;
+
+    static {
+        kw6.a("media3.decoder");
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public ya3(int i, int i2) {
+        this.h = i;
+        this.n = i2;
+    }
+
+    public final ByteBuffer a(int i) {
+        byte b = this.h;
+        if (b == 1) {
+            return ByteBuffer.allocate(i);
+        }
+        if (b == 2) {
+            return ByteBuffer.allocateDirect(i);
+        }
+        ByteBuffer byteBuffer = this.c;
+        throw new xa3("Buffer too small (" + (byteBuffer == null ? 0 : byteBuffer.capacity()) + " < " + i + ")");
+    }
+
+    public final void b(int i) {
+        int i2 = i + this.n;
+        ByteBuffer byteBuffer = this.c;
+        if (byteBuffer == null) {
+            this.c = a(i2);
+            return;
+        }
+        int capacity = byteBuffer.capacity();
+        int position = byteBuffer.position();
+        int i3 = i2 + position;
+        if (capacity >= i3) {
+            this.c = byteBuffer;
+            return;
+        }
+        ByteBuffer a = a(i3);
+        a.order(byteBuffer.order());
+        if (position > 0) {
+            byteBuffer.flip();
+            a.put(byteBuffer);
+        }
+        this.c = a;
+    }
+
+    public final void c() {
+        ByteBuffer byteBuffer = this.c;
+        if (byteBuffer != null) {
+            byteBuffer.flip();
+        }
+        ByteBuffer byteBuffer2 = this.f;
+        if (byteBuffer2 != null) {
+            byteBuffer2.flip();
+        }
+    }
+
+    @Override // i11
+    public void clear() {
+        super.clear();
+        ByteBuffer byteBuffer = this.c;
+        if (byteBuffer != null) {
+            byteBuffer.clear();
+        }
+        ByteBuffer byteBuffer2 = this.f;
+        if (byteBuffer2 != null) {
+            byteBuffer2.clear();
+        }
+        this.d = false;
+    }
 }

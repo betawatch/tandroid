@@ -1,21 +1,49 @@
 // default package
 
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import android.os.Build;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class xe6 extends m8 {
-    public final /* synthetic */ df6 o;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class xe6 {
+    public static final xe6 b = a(new Locale[0]);
+    public final ze6 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xe6(df6 df6Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
-        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
-        this.o = df6Var;
+    public xe6(ze6 ze6Var) {
+        this.a = ze6Var;
     }
 
-    @Override // m8, android.widget.PopupWindow
-    public final void dismiss() {
-        d(true);
-        this.o.P0 = null;
+    public static xe6 a(Locale... localeArr) {
+        return Build.VERSION.SDK_INT >= 24 ? new xe6(new af6(vh0.e(localeArr))) : new xe6(new ye6(localeArr));
+    }
+
+    public static xe6 b(String str) {
+        if (str == null || str.isEmpty()) {
+            return b;
+        }
+        String[] split = str.split(",", -1);
+        int length = split.length;
+        Locale[] localeArr = new Locale[length];
+        for (int i = 0; i < length; i++) {
+            String str2 = split[i];
+            int i2 = we6.a;
+            localeArr[i] = Locale.forLanguageTag(str2);
+        }
+        return a(localeArr);
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof xe6) {
+            return this.a.equals(((xe6) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return this.a.toString();
     }
 }

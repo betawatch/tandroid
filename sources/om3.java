@@ -1,25 +1,37 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_aicompose;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class om3 {
-    public final String a;
-    public final long b;
-    public final TL_aicompose.AiComposeTone c;
-    public final boolean d;
-    public String e;
-    public int f;
+public final /* synthetic */ class om3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ym3 b;
 
-    public om3(String str, long j, TL_aicompose.AiComposeTone aiComposeTone, boolean z) {
-        this.a = str;
-        this.b = j;
-        this.c = aiComposeTone;
-        this.d = z;
+    public /* synthetic */ om3(ym3 ym3Var, byte b) {
+        this.a = b;
+        this.b = ym3Var;
     }
 
-    public final String a() {
-        return this.d ? xd6.M0(2131744971, null) : this.a;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ym3 ym3Var = this.b;
+        switch (b) {
+            case 0:
+                qi4 qi4Var = ym3Var.B0;
+                if (qi4Var != null) {
+                    ((di3) qi4Var).i(false, null, ym3Var.z0, ym3Var.A0);
+                    break;
+                }
+                break;
+            default:
+                ym3Var.c = vm3.d;
+                ym3Var.J.clear();
+                int i = ym3Var.G0;
+                if (i >= 0 && i < ym3Var.b()) {
+                    ym3Var.g(ym3Var.G0);
+                }
+                ym3Var.P();
+                break;
+        }
     }
 }

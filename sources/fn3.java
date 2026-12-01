@@ -1,75 +1,123 @@
 // default package
 
-import android.media.AudioRecord;
-import java.util.Arrays;
+import android.text.TextUtils;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_aicompose;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class fn3 {
-    public final Object a = new Object();
-    public byte[] b = new byte[320000];
-    public int c;
-    public boolean d;
-    public AudioRecord e;
-    public Thread f;
-    public volatile ko3 g;
-    public double h;
-    public int i;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class fn3 implements lhc {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
 
-    public final void a(int i, byte[] bArr) {
-        synchronized (this.a) {
-            int i2 = this.c + i;
-            if (i2 > 19200000) {
-                return;
-            }
-            byte[] bArr2 = this.b;
-            if (i2 > bArr2.length) {
-                bArr2 = Arrays.copyOf(bArr2, Math.min(19200000, Math.max(bArr2.length << 1, i2)));
-                this.b = bArr2;
-            }
-            System.arraycopy(bArr, 0, bArr2, this.c, i);
-            this.c += i;
-            this.a.notifyAll();
-        }
+    public /* synthetic */ fn3(in3 in3Var, boolean[] zArr, long j, gn3 gn3Var) {
+        this.c = in3Var;
+        this.d = zArr;
+        this.b = j;
+        this.e = gn3Var;
     }
 
-    public final byte[] b(int i, int i2) {
-        byte[] copyOfRange;
-        synchronized (this.a) {
-            int max = Math.max(0, Math.min(i, this.c));
-            copyOfRange = Arrays.copyOfRange(this.b, max, Math.max(max, Math.min(i2, this.c)));
-        }
-        return copyOfRange;
-    }
-
-    public final int c() {
-        int i;
-        synchronized (this.a) {
-            i = this.c;
-        }
-        return i;
-    }
-
-    public final void d() {
-        synchronized (this.a) {
-            this.d = true;
-            this.a.notifyAll();
-        }
-        AudioRecord audioRecord = this.e;
-        if (audioRecord != null) {
-            try {
-                audioRecord.stop();
-            } catch (Exception unused) {
-            }
-            try {
-                Thread thread = this.f;
-                if (thread != null) {
-                    thread.join(300L);
+    @Override // lhc
+    public final void a(Object obj, Object obj2) {
+        TLRPC.TL_textWithEntities tL_textWithEntities;
+        byte b = this.a;
+        long j = this.b;
+        Object obj3 = this.e;
+        Object obj4 = this.c;
+        Object obj5 = this.d;
+        switch (b) {
+            case 0:
+                boolean[] zArr = (boolean[]) obj5;
+                gn3 gn3Var = (gn3) obj3;
+                TLRPC.TL_composedMessageWithAI tL_composedMessageWithAI = (TLRPC.TL_composedMessageWithAI) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                ((in3) obj4).b = -1;
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    if (tL_composedMessageWithAI != null && (tL_textWithEntities = tL_composedMessageWithAI.result_text) != null && !TextUtils.isEmpty(tL_textWithEntities.text)) {
+                        gl.e3(new bi3(gn3Var, tL_composedMessageWithAI, (byte) 12), Math.max(0L, 900 - (System.currentTimeMillis() - j)));
+                        break;
+                    } else {
+                        gn3Var.c(tL_error, null);
+                        break;
+                    }
                 }
-            } catch (InterruptedException unused2) {
-            }
-            this.e.release();
-            this.e = null;
+                break;
+            case 1:
+                ov6 ov6Var = (ov6) obj4;
+                TL_aicompose.inputAiComposeStyle inputaicomposestyle = (TL_aicompose.inputAiComposeStyle) obj5;
+                TL_aicompose.inputAiComposeStyle inputaicomposestyle2 = (TL_aicompose.inputAiComposeStyle) obj3;
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
+                if (tL_error2 != null) {
+                    ae4.d("aicompose.setChatStyle failed: " + tL_error2.text);
+                    ov6Var.k();
+                    if (ov6.j((TL_aicompose.inputAiComposeStyle) ov6Var.r1.f(j), inputaicomposestyle)) {
+                        ov6Var.G1(j, inputaicomposestyle2);
+                        break;
+                    }
+                }
+                break;
+            case 2:
+                wza wzaVar = (wza) obj4;
+                hd hdVar = (hd) obj5;
+                qz4 qz4Var = (qz4) obj3;
+                TL_stars.starGiftDepositPayload stargiftdepositpayload = (TL_stars.starGiftDepositPayload) obj;
+                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
+                if (stargiftdepositpayload != null) {
+                    mv5 mv5Var = new mv5(wzaVar, new boolean[1], hdVar, qz4Var, this.b, stargiftdepositpayload);
+                    bca bcaVar = new bca((Object) new Runnable[]{c.D(wzaVar.a).j(stargiftdepositpayload, new td7(bcaVar, mv5Var, (byte) 10))}, (Object) mv5Var, (byte) 16);
+                    gl.e3(bcaVar, 5000L);
+                    break;
+                } else {
+                    hdVar.dismiss();
+                    new p31(qz4Var.c, wzaVar.H0).g0(tL_error3, false);
+                    break;
+                }
+            default:
+                boolean[] zArr2 = (boolean[]) obj5;
+                od7 od7Var = (od7) obj4;
+                j6d j6dVar = (j6d) obj3;
+                TLRPC.TL_messages_botWidgetQueryAnswer tL_messages_botWidgetQueryAnswer = (TLRPC.TL_messages_botWidgetQueryAnswer) obj;
+                TLRPC.TL_error tL_error4 = (TLRPC.TL_error) obj2;
+                if (!zArr2[0]) {
+                    zArr2[0] = true;
+                    gl.r(od7Var);
+                    if (tL_messages_botWidgetQueryAnswer == null) {
+                        String str = tL_error4 != null ? tL_error4.text : "";
+                        j6dVar.b("WIDGET_RESPONSE_TIMEOUT".equals(str) ? 1 : (str == null || !str.startsWith("FLOOD_WAIT")) ? 3 : 2, null, j);
+                        break;
+                    } else {
+                        j6dVar.b(0, d6d.D(tL_messages_botWidgetQueryAnswer.result), j);
+                        break;
+                    }
+                }
+                break;
         }
+    }
+
+    public /* synthetic */ fn3(ov6 ov6Var, long j, TL_aicompose.inputAiComposeStyle inputaicomposestyle, TL_aicompose.inputAiComposeStyle inputaicomposestyle2) {
+        this.c = ov6Var;
+        this.b = j;
+        this.d = inputaicomposestyle;
+        this.e = inputaicomposestyle2;
+    }
+
+    public /* synthetic */ fn3(wza wzaVar, hd hdVar, qz4 qz4Var, long j) {
+        this.c = wzaVar;
+        this.d = hdVar;
+        this.e = qz4Var;
+        this.b = j;
+    }
+
+    public /* synthetic */ fn3(boolean[] zArr, od7 od7Var, j6d j6dVar, long j) {
+        this.d = zArr;
+        this.c = od7Var;
+        this.e = j6dVar;
+        this.b = j;
     }
 }

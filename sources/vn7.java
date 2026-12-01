@@ -1,18 +1,36 @@
 // default package
 
-import java.lang.ref.WeakReference;
-import java.util.concurrent.Executor;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class vn7 {
-    public final WeakReference a;
-    public final Executor b;
-    public final /* synthetic */ jw2 c;
+public final class vn7 implements Iterable {
+    public final HashMap a = new HashMap();
+    public final ArrayList b = new ArrayList();
 
-    public vn7(jw2 jw2Var, wa3 wa3Var, Executor executor) {
-        this.c = jw2Var;
-        this.a = new WeakReference(wa3Var);
-        this.b = executor;
+    public vn7(HashMap hashMap) {
+        String str = (String) hashMap.get("cookie");
+        if (str != null) {
+            for (String str2 : str.split(";")) {
+                String[] split = str2.trim().split("=");
+                if (split.length == 2) {
+                    this.a.put(split[0], split[1]);
+                }
+            }
+        }
+    }
+
+    public final void h() {
+        Iterator it = this.b.iterator();
+        if (it.hasNext()) {
+            throw sw6.l(it);
+        }
+    }
+
+    @Override // java.lang.Iterable
+    public final Iterator iterator() {
+        return this.a.keySet().iterator();
     }
 }

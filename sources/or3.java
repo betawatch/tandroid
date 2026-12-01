@@ -1,87 +1,67 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.NinePatchDrawable;
-import org.telegram.messenger.ImageReceiver;
+import java.util.Locale;
+import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.tgnet.NativeByteBuffer;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public abstract class or3 {
-    public static final Rect a = new Rect();
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class or3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ tr3 b;
+    public final /* synthetic */ a87 c;
 
-    public static void a(Canvas canvas, Drawable drawable, float f, float f2, float f3) {
-        float O = f - hl.O(36.0f);
-        float O2 = f2 - hl.O(36.0f);
-        float O3 = f3 / hl.O(72.0f);
-        d(drawable, hl.O(9.66f) + O, hl.O(4.66f) + O2, 53);
-        canvas.save();
-        canvas.scale(O3, O3, f, f2);
-        drawable.draw(canvas);
-        canvas.restore();
+    public /* synthetic */ or3(tr3 tr3Var, a87 a87Var, byte b) {
+        this.a = b;
+        this.b = tr3Var;
+        this.c = a87Var;
     }
 
-    public static void b(Canvas canvas, Drawable drawable, float f) {
-        if (drawable == null || f == 0.0f) {
-            return;
-        }
-        if (f == 1.0f) {
-            drawable.draw(canvas);
-            return;
-        }
-        canvas.save();
-        canvas.scale(f, f, drawable.getBounds().exactCenterX(), drawable.getBounds().exactCenterY());
-        drawable.draw(canvas);
-        canvas.restore();
-    }
-
-    public static void c(Rect rect, float f, float f2, int i, int i2, int i3) {
-        int i4 = i3 & 7;
-        int round = i4 != 3 ? i4 != 5 ? Math.round(f - (i / 2.0f)) : Math.round(f - i) : Math.round(f);
-        int i5 = i3 & lq7.w1;
-        int round2 = i5 != 48 ? i5 != 80 ? Math.round(f2 - (i2 / 2.0f)) : Math.round(f2 - i2) : Math.round(f2);
-        rect.set(round, round2, i + round, i2 + round2);
-    }
-
-    public static void d(Drawable drawable, float f, float f2, int i) {
-        if (drawable == null) {
-            return;
-        }
-        e(drawable, f, f2, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight(), i);
-    }
-
-    public static void e(Drawable drawable, float f, float f2, int i, int i2, int i3) {
-        if (drawable != null) {
-            Rect rect = a;
-            c(rect, f, f2, i, i2, i3);
-            drawable.setBounds(rect);
-        }
-    }
-
-    public static void f(ImageReceiver imageReceiver, float f, float f2, int i, int i2) {
-        if (imageReceiver != null) {
-            Rect rect = a;
-            c(rect, f, f2, i, i2, 17);
-            imageReceiver.j0(rect);
-        }
-    }
-
-    public static void g(Drawable drawable, int i, int i2, int i3, int i4) {
-        Rect rect = a;
-        if (drawable.getPadding(rect)) {
-            drawable.setBounds(i - rect.left, i2 - rect.top, i3 + rect.right, i4 + rect.bottom);
-        } else {
-            drawable.setBounds(i, i2, i3, i4);
-        }
-    }
-
-    public static void h(NinePatchDrawable ninePatchDrawable, Rect rect) {
-        Rect rect2 = a;
-        if (ninePatchDrawable.getPadding(rect2)) {
-            ninePatchDrawable.setBounds(rect.left - rect2.left, rect.top - rect2.top, rect.right + rect2.right, rect.bottom + rect2.bottom);
-        } else {
-            ninePatchDrawable.setBounds(rect);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        a87 a87Var = this.c;
+        tr3 tr3Var = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    SQLitePreparedStatement executeFast = tr3Var.getMessagesStorage().b.executeFast("DELETE FROM downloading_documents WHERE hash = ? AND id = ?");
+                    executeFast.bindInteger(1, a87Var.F0().dc_id);
+                    executeFast.bindLong(2, a87Var.F0().id);
+                    executeFast.step();
+                    executeFast.dispose();
+                    break;
+                } catch (Exception e) {
+                    ae4.g(e, true);
+                    return;
+                }
+            case 1:
+                try {
+                    Locale locale = Locale.ENGLISH;
+                    tr3Var.getMessagesStorage().b.executeFast("UPDATE downloading_documents SET state = 1, date = " + System.currentTimeMillis() + " WHERE hash = " + a87Var.F0().dc_id + " AND id = " + a87Var.F0().id).stepThis().dispose();
+                    tr3Var.getMessagesStorage().b.executeFast("DELETE FROM downloading_documents WHERE state = 1 AND rowid NOT IN (SELECT rowid FROM downloading_documents WHERE state = 1 ORDER BY date DESC LIMIT 100)").stepThis().dispose();
+                    break;
+                } catch (Exception e2) {
+                    ae4.g(e2, true);
+                }
+            default:
+                try {
+                    NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(a87Var.k.getObjectSize());
+                    a87Var.k.serializeToStream(nativeByteBuffer);
+                    SQLitePreparedStatement executeFast2 = tr3Var.getMessagesStorage().b.executeFast("REPLACE INTO downloading_documents VALUES(?, ?, ?, ?, ?)");
+                    executeFast2.bindByteBuffer(1, nativeByteBuffer);
+                    executeFast2.bindInteger(2, a87Var.F0().dc_id);
+                    executeFast2.bindLong(3, a87Var.F0().id);
+                    executeFast2.bindInteger(4, 0);
+                    executeFast2.bindLong(5, System.currentTimeMillis());
+                    executeFast2.step();
+                    executeFast2.dispose();
+                    nativeByteBuffer.reuse();
+                    break;
+                } catch (Exception e3) {
+                    ae4.g(e3, true);
+                    return;
+                }
         }
     }
 }

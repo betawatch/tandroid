@@ -1,6 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class hib extends ca3 {
+public abstract class hib {
+    public static void a(StringBuilder sb, Object obj, tt4 tt4Var) {
+        if (tt4Var != null) {
+            sb.append((CharSequence) tt4Var.invoke(obj));
+            return;
+        }
+        if (obj == null ? true : obj instanceof CharSequence) {
+            sb.append((CharSequence) obj);
+        } else if (obj instanceof Character) {
+            sb.append(((Character) obj).charValue());
+        } else {
+            sb.append((CharSequence) obj.toString());
+        }
+    }
 }

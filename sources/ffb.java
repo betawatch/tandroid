@@ -1,65 +1,38 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Matrix;
-import android.view.View;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes3.dex */
-public final class ffb extends zp8 {
-    public final /* synthetic */ qfb D0;
+public final /* synthetic */ class ffb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ugb b;
+    public final /* synthetic */ boolean c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ffb(qfb qfbVar, Activity activity, tl0 tl0Var, n00 n00Var) {
-        super(activity, tl0Var, n00Var);
-        this.D0 = qfbVar;
+    public /* synthetic */ ffb(ugb ugbVar, boolean z, byte b) {
+        this.a = b;
+        this.b = ugbVar;
+        this.c = z;
     }
 
-    @Override // zp8
-    public final void a() {
-        zbb zbbVar = this.d;
-        if (zbbVar != null && !zbbVar.u) {
-            if (this.n != null) {
-                Matrix matrix = zbbVar.n0;
-                Matrix matrix2 = this.a0;
-                matrix2.set(matrix);
-                float width = 1.0f / getWidth();
-                int i = this.d.k0;
-                if (i < 0) {
-                    i = this.f;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        ugb ugbVar = this.b;
+        switch (b) {
+            case 0:
+                ugbVar.S = null;
+                ugbVar.e = false;
+                ugbVar.p(z);
+                break;
+            case 1:
+                ugbVar.d(z);
+                break;
+            default:
+                if (!z) {
+                    ugbVar.K0.b(false, false);
+                    break;
                 }
-                float f = width * i;
-                float height = 1.0f / getHeight();
-                int i2 = this.d.l0;
-                if (i2 < 0) {
-                    i2 = this.h;
-                }
-                matrix2.preScale(f, height * i2);
-                matrix2.postScale(getWidth() / this.d.i0, getHeight() / this.d.j0);
-                Matrix matrix3 = this.k0;
-                matrix3.reset();
-                this.j0.invert(matrix3);
-                this.n.setTransform(matrix2);
-                this.n.invalidate();
-            }
-            invalidate();
-        }
-        this.D0.h();
-    }
-
-    @Override // zp8
-    public final void h() {
-        ueb uebVar;
-        qfb qfbVar = this.D0;
-        zbb zbbVar = qfbVar.L1;
-        if (zbbVar == null || !zbbVar.u || !zbbVar.K || (uebVar = qfbVar.w1) == null || uebVar.H0 == null) {
-            return;
-        }
-        for (int i = 0; i < qfbVar.w1.H0.getChildCount(); i++) {
-            View childAt = qfbVar.w1.H0.getChildAt(i);
-            if (childAt instanceof k67) {
-                ((k67) childAt).s();
-            }
+                break;
         }
     }
 }

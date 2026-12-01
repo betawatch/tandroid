@@ -1,40 +1,61 @@
 // default package
 
+import android.content.Context;
 import android.os.Bundle;
-import android.util.Log;
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.OnSuccessListener;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class hed implements dr2, OnSuccessListener, OnFailureListener {
-    public final /* synthetic */ byte a;
+public final class hed extends t25 {
+    public final ged F;
 
-    public /* synthetic */ hed(kd1 kd1Var) {
-        this.a = (byte) 3;
+    public hed(Context context, Looper looper, ef4 ef4Var, ged gedVar, a35 a35Var, b35 b35Var) {
+        super(68, ef4Var, a35Var, b35Var, context, looper);
+        gedVar = gedVar == null ? ged.c : gedVar;
+        pob pobVar = new pob((byte) 9, false);
+        pobVar.b = Boolean.FALSE;
+        ged gedVar2 = ged.c;
+        gedVar.getClass();
+        pobVar.b = Boolean.valueOf(gedVar.a);
+        pobVar.c = gedVar.b;
+        pobVar.c = bed.a();
+        this.F = new ged(pobVar);
     }
 
-    @Override // dr2
-    public final Object b0(km2 km2Var) {
-        switch (this.a) {
-            case 0:
-                return new cj7((byte) 0);
-            default:
-                return new nd9(km2Var.G(md9.class));
+    @Override // sg0
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.credentials.internal.ICredentialsService");
+        return queryLocalInterface instanceof jed ? (jed) queryLocalInterface : new jed(iBinder, "com.google.android.gms.auth.api.credentials.internal.ICredentialsService", (byte) 2);
     }
 
-    @Override // com.google.android.gms.tasks.OnFailureListener
-    public final void onFailure(Exception exc) {
-        Log.e("OptionalModuleUtils", "Failed to request modules install request", exc);
+    @Override // sg0
+    public final Bundle h() {
+        ged gedVar = this.F;
+        gedVar.getClass();
+        Bundle bundle = new Bundle();
+        bundle.putString("consumer_package", null);
+        bundle.putBoolean("force_save_dialog", gedVar.a);
+        bundle.putString("log_session_id", gedVar.b);
+        return bundle;
     }
 
-    @Override // com.google.android.gms.tasks.OnSuccessListener
-    public final void onSuccess(Object obj) {
-        m8f.a("com.google.android.gms.cast.MAP_CAST_STATUS_CODES_TO_CAST_REASON_CODES", (Bundle) obj);
+    @Override // sg0
+    public final int i() {
+        return 12800000;
     }
 
-    public /* synthetic */ hed(byte b) {
-        this.a = b;
+    @Override // sg0
+    public final String l() {
+        return "com.google.android.gms.auth.api.credentials.internal.ICredentialsService";
+    }
+
+    @Override // sg0
+    public final String n() {
+        return "com.google.android.gms.auth.api.credentials.service.START";
     }
 }

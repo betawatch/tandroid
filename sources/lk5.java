@@ -1,9 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import j$.util.DesugarCollections;
+import java.util.List;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class lk5 extends mk5 {
-    public final String toString() {
-        return "InlineImpl{name='" + this.a + "', start=" + this.b + ", end=" + this.d + ", attributes=" + this.c + '}';
+public abstract class lk5 implements hi4 {
+    public final String a;
+    public final List b;
+    public final boolean c;
+
+    public lk5(String str, List list, boolean z) {
+        this.a = str;
+        this.b = DesugarCollections.unmodifiableList(list);
+        this.c = z;
     }
 }

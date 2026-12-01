@@ -1,7 +1,71 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public interface lu2 {
-    void a();
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import java.io.Serializable;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class lu2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ Serializable e;
+    public final /* synthetic */ Object f;
+
+    public /* synthetic */ lu2(int i, int i2, int i3, Serializable serializable, Object obj, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = serializable;
+        this.f = obj;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        int i = this.d;
+        int i2 = this.c;
+        int i3 = this.b;
+        switch (b) {
+            case 0:
+                ConnectionsManager.lambda$onCaptchaCheck$28(i3, i2, i, (String) obj2, (String) obj);
+                break;
+            default:
+                Bitmap[] bitmapArr = (Bitmap[]) obj2;
+                shc shcVar = (shc) obj;
+                Bitmap createBitmap = Bitmap.createBitmap(i3, i2, Bitmap.Config.ARGB_8888);
+                Canvas canvas = new Canvas(createBitmap);
+                Path path = new Path();
+                RectF rectF = new RectF();
+                rectF.set(0.0f, 0.0f, createBitmap.getWidth(), createBitmap.getHeight());
+                float f = i;
+                path.addRoundRect(rectF, f, f, Path.Direction.CW);
+                canvas.clipPath(path);
+                for (int i4 = 0; i4 < bitmapArr.length; i4++) {
+                    if (bitmapArr[i4] != null) {
+                        canvas.save();
+                        canvas.translate(createBitmap.getWidth() / 2.0f, createBitmap.getHeight() / 2.0f);
+                        float max = Math.max(createBitmap.getWidth() / bitmapArr[i4].getWidth(), createBitmap.getHeight() / bitmapArr[i4].getHeight());
+                        canvas.scale(max, max);
+                        canvas.translate((-bitmapArr[i4].getWidth()) / 2.0f, (-bitmapArr[i4].getHeight()) / 2.0f);
+                        canvas.drawBitmap(bitmapArr[i4], 0.0f, 0.0f, (Paint) null);
+                        canvas.restore();
+                        gl.x2(bitmapArr[i4]);
+                    }
+                }
+                Utilities.stackBlurBitmap(createBitmap, 1);
+                gl.d3(new l68(shcVar, createBitmap, (byte) 24));
+                break;
+        }
+    }
 }

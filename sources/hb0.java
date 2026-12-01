@@ -1,53 +1,149 @@
 // default package
 
-import android.app.Activity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
 import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.Switch;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class hb0 extends f5a {
-    public boolean f2;
-    public final /* synthetic */ ob0 g2;
+public final class hb0 extends FrameLayout {
+    public final dra a;
+    public final ne0 b;
+    public final Switch c;
+    public final qh2 d;
+    public final View e;
+    public TLRPC.TL_availableReaction f;
+    public final boolean h;
+    public boolean n;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hb0(ob0 ob0Var, ob0 ob0Var2, Activity activity, int i) {
-        super(ob0Var2, activity, false, null, 4, true, null, 16, i);
-        this.g2 = ob0Var;
-        this.f2 = true;
+    public hb0(Context context, boolean z, boolean z2) {
+        super(context);
+        this.h = z2;
+        dra draVar = new dra(context);
+        this.a = draVar;
+        nr7.i(draVar);
+        aub.W(draVar, ctb.G6, null);
+        draVar.setTextSize(16);
+        draVar.setTypeface(gl.o());
+        draVar.setMaxLines(1);
+        draVar.setMaxLines(1);
+        draVar.setGravity(uxe.y() | 16);
+        addView(draVar, uxe.i(-2.0f, -2.0f, 8388627, 81.0f, 0.0f, 61.0f, 0.0f));
+        ne0 ne0Var = new ne0(context);
+        this.b = ne0Var;
+        ne0Var.setAspectFit(true);
+        ne0Var.setLayerNum(1);
+        addView(ne0Var, uxe.i(32.0f, 32.0f, 8388627, 23.0f, 0.0f, 0.0f, 0.0f));
+        if (z) {
+            qh2 qh2Var = new qh2(26, null, context);
+            this.d = qh2Var;
+            qh2Var.setDrawUnchecked(false);
+            qh2Var.b(-1, -1, ctb.h7);
+            qh2Var.setDrawBackgroundAsArc(-1);
+            addView(qh2Var, uxe.i(26.0f, 26.0f, 8388629, 0.0f, 0.0f, 22.0f, 0.0f));
+        } else {
+            Switch r14 = new Switch(context, null);
+            this.c = r14;
+            r14.d(ctb.M6, ctb.N6, ctb.Q6, ctb.R6);
+            addView(r14, uxe.i(37.0f, 20.0f, 8388629, 0.0f, 0.0f, 22.0f, 0.0f));
+        }
+        View view = new View(context);
+        this.e = view;
+        view.setBackground(ctb.L0(false));
+        addView(view, uxe.c(-1.0f, -1));
+        setWillNotDraw(false);
     }
 
-    @Override // f5a
-    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
-        int i;
-        TLRPC.TL_emojiList tL_emojiList;
-        boolean z;
-        int i2;
-        boolean z2 = this.S;
-        ob0 ob0Var = this.g2;
-        if (z2) {
-            i2 = ((e) ob0Var).currentAccount;
-            tL_emojiList = qu6.d0(i2).M1;
+    public final void a(TLRPC.TL_availableReaction tL_availableReaction, boolean z, int i) {
+        TLRPC.TL_availableReaction tL_availableReaction2 = this.f;
+        boolean z2 = tL_availableReaction2 != null && tL_availableReaction.reaction.equals(tL_availableReaction2.reaction);
+        this.f = tL_availableReaction;
+        String str = tL_availableReaction.title;
+        dra draVar = this.a;
+        draVar.l(m00.f(draVar, str, false, null, 0), false);
+        this.b.o(jq5.b(tL_availableReaction.activate_animation), "30_30_pcache", "tgs", sq3.f(tL_availableReaction.static_icon, ctb.a7, 1.0f, null), tL_availableReaction);
+        boolean z3 = this.h && tL_availableReaction.premium && !bgc.h(i).p();
+        this.n = z3;
+        if (z3) {
+            Drawable drawable = getContext().getDrawable(R.drawable.other_lockedfolders2);
+            aub.x(this, drawable, ctb.Li, null, PorterDuff.Mode.MULTIPLY);
+            draVar.i(drawable);
         } else {
-            i = ((e) ob0Var).currentAccount;
-            tL_emojiList = qu6.d0(i).N1;
+            draVar.i(null);
         }
-        if (tL_emojiList != null) {
-            z = tL_emojiList.document_id.contains(Long.valueOf(document != null ? document.id : l != null ? l.longValue() : 0L));
-        } else {
-            z = false;
+        Switch r1 = this.c;
+        if (r1 != null) {
+            r1.c(z, z2);
         }
-        ob0Var.l0(z, l != null ? l.longValue() : 0L, document);
+        qh2 qh2Var = this.d;
+        if (qh2Var != null) {
+            qh2Var.a(z, z2);
+        }
     }
 
-    @Override // f5a, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        if (this.f2) {
-            this.f2 = false;
-            this.g2.b.r(null);
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float strokeWidth = ctb.j0.getStrokeWidth();
+        int M = gl.M(81.0f);
+        int i = 0;
+        if (ve6.a0) {
+            i = M;
+            M = 0;
+        }
+        canvas.drawLine(getPaddingLeft() + M, getHeight() - strokeWidth, (getWidth() - getPaddingRight()) - i, getHeight() - strokeWidth, ctb.j0);
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setEnabled(true);
+        accessibilityNodeInfo.setClickable(true);
+        boolean z = false;
+        qh2 qh2Var = this.d;
+        Switch r3 = this.c;
+        if (r3 != null) {
+            accessibilityNodeInfo.setCheckable(true);
+            if (r3 != null) {
+                z = r3.h;
+            } else if (qh2Var != null) {
+                z = qh2Var.a.q;
+            }
+            accessibilityNodeInfo.setChecked(z);
+            accessibilityNodeInfo.setClassName("android.widget.Switch");
+        } else {
+            if (r3 != null) {
+                z = r3.h;
+            } else if (qh2Var != null) {
+                z = qh2Var.a.q;
+            }
+            if (z) {
+                accessibilityNodeInfo.setSelected(true);
+            }
+        }
+        accessibilityNodeInfo.setContentDescription(this.a.getText());
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((int) (ctb.j0.getStrokeWidth() + gl.M(58.0f)), TLObject.FLAG_30));
+    }
+
+    public void setChecked(boolean z) {
+        Switch r1 = this.c;
+        if (r1 != null) {
+            r1.c(z, false);
+        }
+        qh2 qh2Var = this.d;
+        if (qh2Var != null) {
+            qh2Var.a(z, false);
         }
     }
 }

@@ -1,79 +1,32 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-import java.util.HashMap;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class pk2 extends CharacterStyle {
-    public final int a;
-
-    public pk2(int i) {
-        this.a = i;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class pk2 extends IOException {
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public pk2(long j, int i, long j2) {
+        super("Illegal clipping: ".concat(r4));
+        String str;
+        if (i != 0) {
+            if (i == 1) {
+                str = "not seekable to start";
+            } else if (i != 2) {
+                str = "unknown";
+            } else {
+                x1f.p((j == -9223372036854775807L || j2 == -9223372036854775807L) ? false : true);
+                str = "start exceeds end. Start time: " + j + ", End time: " + j2;
+            }
+        } else {
+            str = "invalid period count";
+        }
     }
 
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        int i;
-        HashMap hashMap = kq8.b;
-        int i2 = this.a & lq7.d4;
-        switch (i2) {
-            case 8:
-            case 18:
-                i2 = 1;
-                break;
-            case 9:
-            case 10:
-            case 14:
-            case 15:
-                i2 = 3;
-                break;
-            case 11:
-            case 13:
-                i2 = 7;
-                break;
-            case 12:
-            case 16:
-            case 17:
-            case 19:
-                i2 = 4;
-                break;
-            case 20:
-                i2 = 6;
-                break;
-            case 21:
-                i2 = 2;
-                break;
-        }
-        switch (i2) {
-            case 1:
-                i = xrb.zl;
-                break;
-            case 2:
-                i = xrb.Al;
-                break;
-            case 3:
-                i = xrb.Bl;
-                break;
-            case 4:
-                i = xrb.Cl;
-                break;
-            case 5:
-                i = xrb.Dl;
-                break;
-            case 6:
-                i = xrb.El;
-                break;
-            case 7:
-                i = xrb.Fl;
-                break;
-            default:
-                i = -1;
-                break;
-        }
-        if (i >= 0) {
-            textPaint.setColor(xrb.w0(null, i, false));
-        }
+    public pk2(int i) {
+        this(-9223372036854775807L, i, -9223372036854775807L);
     }
 }

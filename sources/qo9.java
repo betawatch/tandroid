@@ -1,102 +1,39 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
+import android.content.Context;
 import android.view.View;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class qo9 extends sn9 implements Drawable.Callback {
-    public final dec Z;
-    public final int a0;
-    public final int b0;
-    public final int c0;
-    public final int d0;
-    public hof e0;
-    public Bitmap f0;
+public final class qo9 extends edc {
+    public static final /* synthetic */ int b = 0;
 
-    public qo9(wo9 wo9Var, Rect rect, int i, int i2, int i3) {
-        super(wo9Var, rect, i);
-        this.c0 = i2;
-        this.d0 = i3;
-        dec decVar = new dec();
-        this.Z = decVar;
-        decVar.setCallback(this);
-        decVar.n = xd6.M0(2131743478, null);
-        decVar.o = xd6.M0(2131743479, null);
-        decVar.p = xd6.M0(2131743473, null);
-        decVar.j = new j99(wo9Var, (byte) 13);
-        int i4 = this.c;
-        this.a0 = i4;
-        this.b0 = decVar.a(i4);
+    static {
+        edc.h(new qo9());
     }
 
-    @Override // sn9
-    public final int J() {
-        Rect rect = this.b;
-        return rect.top + this.b0 + rect.bottom;
+    @Override // edc
+    public final void b(View view, fdc fdcVar, boolean z, oec oecVar, tec tecVar) {
+        ro9 ro9Var = (ro9) view;
+        ro9Var.set((TL_iv.RichMessage) fdcVar.H);
+        ro9Var.setTranslationLoading(fdcVar.e);
     }
 
-    @Override // sn9
-    public final boolean Z(MotionEvent motionEvent) {
-        View view = this.Y;
-        if (view != null) {
-            return this.Z.i.a(view, motionEvent);
-        }
-        return false;
+    @Override // edc
+    public final boolean c(fdc fdcVar, fdc fdcVar2) {
+        return fdcVar.d == fdcVar2.d && fdcVar.H == fdcVar2.H && fdcVar.e == fdcVar2.e;
     }
 
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void invalidateDrawable(Drawable drawable) {
-        View view = this.Y;
-        if (view != null) {
-            view.invalidate();
-        }
+    @Override // edc
+    public final View d(Context context, tb9 tb9Var, int i, ysb ysbVar) {
+        ro9 ro9Var = new ro9(i, ysbVar, context);
+        ro9Var.setPadding(gl.M(20.0f), 0, gl.M(20.0f), gl.M(16.0f));
+        return ro9Var;
     }
 
-    public final float j0(mc2 mc2Var) {
-        int i;
-        if (mc2Var != null) {
-            wo9 wo9Var = this.a;
-            if (wo9Var.s || wo9Var.u) {
-                i = hl.V1(Math.max(0.0f, Math.min(1.0f, mc2Var.L1)), this.S, this.Q);
-                return i;
-            }
-        }
-        i = this.Q;
-        return i;
-    }
-
-    public final float k0(mc2 mc2Var) {
-        if (mc2Var != null) {
-            wo9 wo9Var = this.a;
-            if (wo9Var.s || wo9Var.u) {
-                return hl.S1(this.R, this.P, Math.max(0.0f, Math.min(1.0f, mc2Var.L1)));
-            }
-        }
-        return this.P;
-    }
-
-    @Override // sn9
-    public final void r(Canvas canvas) {
-        Rect rect = this.b;
-        int i = rect.left;
-        int i2 = rect.top;
-        int i3 = this.a0 + i;
-        int i4 = this.b0 + i2;
-        dec decVar = this.Z;
-        decVar.setBounds(i, i2, i3, i4);
-        decVar.draw(canvas);
-    }
-
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
-    }
-
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
+    @Override // edc
+    public final boolean e(fdc fdcVar, fdc fdcVar2) {
+        return fdcVar.d == fdcVar2.d;
     }
 }

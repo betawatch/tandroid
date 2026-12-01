@@ -1,23 +1,44 @@
 // default package
 
-import android.os.Build;
-import android.widget.EdgeEffect;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class koe {
-    public static float a(EdgeEffect edgeEffect) {
-        if (Build.VERSION.SDK_INT >= 31) {
-            return tt3.b(edgeEffect);
-        }
-        return 0.0f;
+public final class koe extends aqe {
+    public final boolean a;
+
+    public koe(boolean z) {
+        this.a = z;
     }
 
-    public static float b(EdgeEffect edgeEffect, float f, float f2) {
-        if (Build.VERSION.SDK_INT >= 31) {
-            return tt3.c(edgeEffect, f, f2);
+    @Override // java.lang.Comparable
+    public final /* bridge */ /* synthetic */ int compareTo(Object obj) {
+        aqe aqeVar = (aqe) obj;
+        int zza = aqeVar.zza();
+        int c = aqe.c((byte) -32);
+        if (c != zza) {
+            return c - aqeVar.zza();
         }
-        st3.a(edgeEffect, f, f2);
-        return f;
+        return (true != this.a ? 20 : 21) - (true != ((koe) aqeVar).a ? 20 : 21);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        return obj != null && koe.class == obj.getClass() && this.a == ((koe) obj).a;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(aqe.c((byte) -32)), Boolean.valueOf(this.a)});
+    }
+
+    public final String toString() {
+        return Boolean.toString(this.a);
+    }
+
+    @Override // aqe
+    public final int zza() {
+        return aqe.c((byte) -32);
     }
 }

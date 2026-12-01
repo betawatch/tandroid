@@ -1,58 +1,70 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.widget.FrameLayout;
+import android.media.MediaExtractor;
+import android.media.MediaFormat;
+import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class ycb extends FrameLayout {
-    public final Paint a;
-    public final mm b;
-    public final /* synthetic */ trb c;
-    public final /* synthetic */ bdb d;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ycb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ cdb b;
+    public final /* synthetic */ vl7 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ycb(bdb bdbVar, Context context, trb trbVar) {
-        super(context);
-        this.d = bdbVar;
-        this.c = trbVar;
-        this.a = new Paint(1);
-        this.b = new mm(this, 0L, 350L, v43.h);
+    public /* synthetic */ ycb(cdb cdbVar, vl7 vl7Var, byte b) {
+        this.a = b;
+        this.b = cdbVar;
+        this.c = vl7Var;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        int v0 = xrb.v0(xrb.h5, this.c);
-        Paint paint = this.a;
-        paint.setColor(v0);
-        bdb bdbVar = this.d;
-        float max = Math.max(0.0f, bdbVar.E0());
-        boolean z = max < ((float) hl.m);
-        mm mmVar = this.b;
-        float S1 = hl.S1(max, 0.0f, mmVar.d(z));
-        RectF rectF = hl.P;
-        rectF.set(bdbVar.u0, S1, getWidth() - bdbVar.u0, hl.M(14.0f) + getHeight());
-        float M = (1.0f - mmVar.c) * hl.M(14.0f);
-        canvas.drawRoundRect(rectF, M, M, paint);
-        bdbVar.q1.setTranslationY(Math.max(hl.M(8.0f) + hl.m, hl.M(14.0f) + S1));
-        canvas.save();
-        canvas.clipRect(bdbVar.u0, hl.M(14.0f) + hl.m, getWidth() - bdbVar.u0, getHeight());
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        float y = motionEvent.getY();
-        bdb bdbVar = this.d;
-        if (y >= bdbVar.E0()) {
-            return super.dispatchTouchEvent(motionEvent);
+    @Override // java.lang.Runnable
+    public final void run() {
+        ycb ycbVar;
+        byte b = this.a;
+        vl7 vl7Var = this.c;
+        cdb cdbVar = this.b;
+        switch (b) {
+            case 0:
+                vl7Var.a(cdbVar.d1);
+                return;
+            default:
+                cdbVar.getClass();
+                byte b2 = 0;
+                try {
+                    try {
+                        bdb bdbVar = cdbVar.d1;
+                        if (bdbVar == null) {
+                            bdbVar = new bdb();
+                            cdbVar.d1 = bdbVar;
+                        }
+                        MediaExtractor mediaExtractor = new MediaExtractor();
+                        mediaExtractor.setDataSource(cdbVar.L.getAbsolutePath());
+                        int t = MediaController.t(mediaExtractor, false);
+                        mediaExtractor.selectTrack(t);
+                        MediaFormat trackFormat = mediaExtractor.getTrackFormat(t);
+                        if (trackFormat.containsKey("color-transfer")) {
+                            bdbVar.b = trackFormat.getInteger("color-transfer");
+                        }
+                        if (trackFormat.containsKey("color-standard")) {
+                            bdbVar.a = trackFormat.getInteger("color-standard");
+                        }
+                        if (trackFormat.containsKey("color-range")) {
+                            trackFormat.getInteger("color-range");
+                        }
+                        cdbVar.d1 = cdbVar.d1;
+                        ycbVar = new ycb(cdbVar, vl7Var, b2);
+                    } catch (Exception e) {
+                        ae4.g(e, true);
+                        cdbVar.d1 = cdbVar.d1;
+                        ycbVar = new ycb(cdbVar, vl7Var, b2);
+                    }
+                    gl.d3(ycbVar);
+                    return;
+                } catch (Throwable th) {
+                    cdbVar.d1 = cdbVar.d1;
+                    gl.d3(new ycb(cdbVar, vl7Var, b2));
+                    throw th;
+                }
         }
-        bdbVar.dismiss();
-        return true;
     }
 }

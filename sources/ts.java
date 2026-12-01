@@ -1,34 +1,81 @@
 // default package
 
-import android.view.View;
-import android.view.WindowInsets;
+import android.net.Uri;
+import android.text.TextUtils;
+import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ts implements View.OnApplyWindowInsetsListener {
+public final /* synthetic */ class ts implements shc {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ o b;
 
-    public /* synthetic */ ts(u3a u3aVar) {
-        this.a = (byte) 3;
-    }
-
-    @Override // android.view.View.OnApplyWindowInsetsListener
-    public final WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
-        switch (this.a) {
-            case 0:
-                return o.J(windowInsets);
-            case 1:
-                return tx0.c(view, windowInsets);
-            case 2:
-                view.setPadding(0, 0, 0, windowInsets.getSystemWindowInsetBottom());
-                return windowInsets;
-            default:
-                return b5a.e(view, windowInsets);
-        }
-    }
-
-    public /* synthetic */ ts(byte b) {
+    public /* synthetic */ ts(o oVar, byte b) {
         this.a = b;
+        this.b = oVar;
+    }
+
+    @Override // shc
+    public final void a(Object obj) {
+        byte b = this.a;
+        o oVar = this.b;
+        switch (b) {
+            case 0:
+                b6 b6Var = oVar.r0;
+                float f = -((Integer) obj).intValue();
+                oVar.q0 = f;
+                b6Var.setTranslationY(((1.0f - oVar.a1) * gl.M(51.0f)) + f);
+                break;
+            case 1:
+                String str = (String) obj;
+                if (!TextUtils.isEmpty(str)) {
+                    oVar.i0.c0.setText(str);
+                    jt0 jt0Var = oVar.i0.c0;
+                    jt0Var.setSelection(jt0Var.getText().length());
+                    gl.F3(oVar.i0.c0);
+                    break;
+                }
+                break;
+            case 2:
+                String str2 = (String) obj;
+                if (oVar.M != null && str2 != null) {
+                    oVar.i0.k(false);
+                    if (!y01.g(Uri.parse(str2), false, null)) {
+                        if (!y01.n(oVar.M, str2, false)) {
+                            m mVar = oVar.v0[0];
+                            if (mVar != null && mVar.getWebView() != null) {
+                                oVar.v0[0].getWebView().loadUrl(str2);
+                                break;
+                            } else {
+                                y01.p(str2);
+                                break;
+                            }
+                        }
+                    } else {
+                        rw rwVar = oVar.L;
+                        if (rwVar != null) {
+                            rwVar.a(true);
+                        }
+                        y01.m(oVar.M, str2, false, false, null);
+                        break;
+                    }
+                }
+                break;
+            default:
+                z01 z01Var = (z01) obj;
+                if (oVar.M != null && z01Var != null) {
+                    oVar.i0.k(false);
+                    m mVar2 = oVar.v0[0];
+                    if (mVar2 != null && mVar2.getWebView() != null) {
+                        oVar.v0[0].getWebView().d(z01Var.c, z01Var.d);
+                        break;
+                    } else {
+                        y01.p(z01Var.c);
+                        break;
+                    }
+                }
+                break;
+        }
     }
 }

@@ -1,94 +1,33 @@
 // default package
 
-import android.media.MediaCodec;
-import android.media.MediaExtractor;
-import android.view.Surface;
-import org.telegram.messenger.voip.VideoCapturerDevice;
-import org.webrtc.EglBase;
-import org.webrtc.SurfaceTextureHelper;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class c01 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ e01 b;
+public final class c01 {
+    public final /* synthetic */ byte a = 1;
+    public int b;
+    public long c;
+    public int d;
 
-    public /* synthetic */ c01(e01 e01Var, byte b) {
-        this.a = b;
-        this.b = e01Var;
+    public c01(long j, int i, int i2) {
+        this.c = j;
+        this.b = i;
+        this.d = i2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 0;
-        e01 e01Var = this.b;
-        switch (b) {
+    public final String toString() {
+        switch (this.a) {
             case 0:
-                e01Var.u = true;
-                e01Var.c.removeCallbacksAndMessages(null);
-                MediaExtractor mediaExtractor = e01Var.n;
-                if (mediaExtractor != null) {
-                    mediaExtractor.release();
-                    e01Var.n = null;
-                }
-                e01Var.m = -1L;
-                e01Var.r.clear();
-                MediaCodec mediaCodec = e01Var.g;
-                if (mediaCodec != null) {
-                    try {
-                        mediaCodec.stop();
-                    } catch (Throwable unused) {
-                    }
-                    e01Var.g.release();
-                    e01Var.g = null;
-                }
-                e01Var.h = null;
-                SurfaceTextureHelper surfaceTextureHelper = e01Var.d;
-                if (surfaceTextureHelper != null) {
-                    surfaceTextureHelper.stopListening();
-                    e01Var.d.dispose();
-                    e01Var.d = null;
-                }
-                Surface surface = e01Var.e;
-                if (surface != null) {
-                    surface.release();
-                    e01Var.e = null;
-                }
-                e01Var.b.quitSafely();
-                return;
-            case 1:
-                try {
-                    EglBase eglBase = VideoCapturerDevice.getEglBase();
-                    SurfaceTextureHelper create = SurfaceTextureHelper.create("BroadcastTileTexture", eglBase != null ? eglBase.getEglBaseContext() : null);
-                    e01Var.d = create;
-                    if (create == null) {
-                        throw new IllegalStateException("no SurfaceTextureHelper");
-                    }
-                    e01Var.e = new Surface(e01Var.d.getSurfaceTexture());
-                    e01Var.d.startListening(new d01(e01Var, b2));
-                    return;
-                } catch (Throwable th) {
-                    e01Var.v.b(e01Var.a, th);
-                    return;
-                }
+                StringBuilder sb = new StringBuilder("part{");
+                sb.append(this.c);
+                sb.append(", ch=");
+                sb.append(this.b);
+                sb.append(", q=");
+                return mm9.k(sb, this.d, "}");
             default:
-                e01Var.t = false;
-                if (e01Var.u || e01Var.e == null) {
-                    return;
-                }
-                try {
-                    e01Var.a();
-                    if (e01Var.f.isEmpty() || e01Var.t || e01Var.u) {
-                        return;
-                    }
-                    e01Var.t = true;
-                    e01Var.c.postDelayed(new c01(e01Var, (byte) 2), 16L);
-                    return;
-                } catch (Throwable th2) {
-                    e01Var.v.b(e01Var.a, th2);
-                    return;
-                }
+                return super.toString();
         }
+    }
+
+    public /* synthetic */ c01() {
     }
 }

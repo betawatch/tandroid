@@ -1,11 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class ll3 {
-    public ub9 a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
+public final /* synthetic */ class ll3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ql3 b;
+
+    public /* synthetic */ ll3(ql3 ql3Var, byte b) {
+        this.a = b;
+        this.b = ql3Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ql3 ql3Var = this.b;
+        switch (b) {
+            case 0:
+                ql3Var.X(false);
+                break;
+            default:
+                ql3Var.O(true);
+                break;
+        }
+    }
 }

@@ -1,74 +1,228 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
-import java.io.File;
+import android.util.LongSparseArray;
+import android.util.SparseArray;
 import java.util.ArrayList;
-import java.util.regex.Pattern;
-import org.telegram.messenger.Utilities;
+import java.util.HashSet;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class p71 extends k71 {
-    public final ArrayList n;
-    public final /* synthetic */ x71 r;
+public final class p71 {
+    public final boolean a;
+    public long k;
+    public boolean m;
+    public boolean n;
+    public boolean o;
+    public boolean p;
+    public boolean q;
+    public long r;
+    public long s;
+    public long t;
+    public long u;
+    public long v;
+    public ArrayList b = new ArrayList();
+    public final LongSparseArray c = new LongSparseArray();
+    public final ArrayList d = new ArrayList();
+    public final ArrayList e = new ArrayList();
+    public final ArrayList f = new ArrayList();
+    public final ArrayList g = new ArrayList();
+    public final ArrayList h = new ArrayList();
+    public final HashSet i = new HashSet();
+    public final HashSet j = new HashSet();
+    public final HashSet l = new HashSet();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public p71(x71 x71Var) {
-        super(x71Var, 2);
-        this.r = x71Var;
-        this.n = new ArrayList();
+    public p71(boolean z) {
+        this.a = z;
     }
 
-    @Override // k71, j71
-    public final void F() {
-        super.F();
-        ArrayList arrayList = this.n;
-        arrayList.clear();
-        int i = 0;
-        while (true) {
-            ArrayList arrayList2 = this.e;
-            if (i >= arrayList2.size()) {
+    public final void a(int i, boolean z) {
+        if (this.a) {
+            if (!z) {
+                if (i == 0) {
+                    this.m = false;
+                    return;
+                }
+                if (i == 1) {
+                    this.n = false;
+                    return;
+                }
+                if (i == 2) {
+                    this.o = false;
+                    return;
+                } else if (i == 3) {
+                    this.p = false;
+                    return;
+                } else {
+                    if (i == 4) {
+                        this.q = false;
+                        return;
+                    }
+                    return;
+                }
+            }
+            ArrayList arrayList = this.d;
+            if (i == 0) {
+                this.m = b(i, arrayList);
                 return;
             }
-            arrayList.add(new uq6(0, ((q71) arrayList2.get(i)).d.a.getPath(), 0, ((q71) arrayList2.get(i)).d.d == 1, 0, 0));
-            i++;
+            if (i == 1) {
+                this.n = b(i, arrayList);
+                return;
+            }
+            if (i == 2) {
+                this.o = b(i, this.e);
+                return;
+            }
+            if (i == 3) {
+                this.p = b(i, this.f);
+            } else if (i == 4) {
+                this.q = b(i, this.g);
+            } else if (i == 7) {
+                b(i, this.h);
+            }
         }
     }
 
-    @Override // xa9
-    public final void t(ub9 ub9Var, int i) {
-        View view = ub9Var.a;
-        o71 o71Var = (o71) view;
-        sia siaVar = (sia) o71Var.b.getChildAt(0);
-        ArrayList arrayList = this.e;
-        d71 d71Var = ((q71) arrayList.get(i)).d;
-        boolean z = d71Var == view.getTag();
-        boolean z2 = i != arrayList.size() - 1;
-        view.setTag(d71Var);
-        File file = d71Var.a;
-        long lastModified = file.lastModified();
-        String M0 = d71Var.h == 5 ? xd6.M0(2131753926, null) : file.getName();
-        String s = xd6.s(lastModified / 1000, true);
-        String name = file.getName();
-        Pattern pattern = Utilities.a;
-        int lastIndexOf = name.lastIndexOf(46);
-        String substring = lastIndexOf != -1 ? name.substring(lastIndexOf + 1) : null;
-        siaVar.d(M0, s, substring != null ? substring.toUpperCase() : null, null, 0, z2);
+    public final boolean b(int i, ArrayList arrayList) {
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            if (((o71) arrayList.get(i2)).d == i && !this.j.contains(arrayList.get(i2))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public final void c() {
+        if (this.a) {
+            return;
+        }
+        HashSet hashSet = this.i;
+        hashSet.clear();
+        HashSet hashSet2 = this.j;
+        Iterator it = hashSet2.iterator();
+        while (it.hasNext()) {
+            long j = ((o71) it.next()).b;
+            if (j != 0) {
+                hashSet.add(Long.valueOf(j));
+            }
+        }
+        HashSet hashSet3 = this.l;
+        hashSet3.clear();
+        Iterator it2 = hashSet.iterator();
+        while (it2.hasNext()) {
+            f71 f71Var = (f71) this.c.get(((Long) it2.next()).longValue());
+            if (f71Var != null) {
+                SparseArray sparseArray = f71Var.d;
+                int i = 0;
+                while (true) {
+                    if (i >= sparseArray.size()) {
+                        hashSet3.add(Long.valueOf(f71Var.a));
+                        break;
+                    }
+                    ArrayList arrayList = ((g71) sparseArray.valueAt(i)).b;
+                    int size = arrayList.size();
+                    int i2 = 0;
+                    while (i2 < size) {
+                        Object obj = arrayList.get(i2);
+                        i2++;
+                        if (!hashSet2.contains((o71) obj)) {
+                            break;
+                        }
+                    }
+                    i++;
+                }
+            }
+        }
+    }
+
+    public final void d() {
+        this.k = 0L;
+        this.j.clear();
+        this.l.clear();
+    }
+
+    public final ArrayList e(int i) {
+        if (i == 0 || i == 1) {
+            return this.d;
+        }
+        if (i == 2) {
+            return this.e;
+        }
+        if (i == 3) {
+            return this.f;
+        }
+        if (i == 4) {
+            return this.g;
+        }
+        if (i == 7) {
+            return this.h;
+        }
+        return null;
+    }
+
+    public final long f(int i) {
+        if (i == 0) {
+            return this.r;
+        }
+        if (i == 1) {
+            return this.s;
+        }
+        if (i == 2) {
+            return this.t;
+        }
+        if (i == 3) {
+            return this.u;
+        }
+        if (i == 4) {
+            return this.v;
+        }
+        return -1L;
+    }
+
+    public final void g(o71 o71Var, boolean z) {
+        long j = o71Var.c;
         if (!z) {
-            siaVar.setPhoto(file.getPath());
+            j = -j;
         }
-        siaVar.getImageView().setRoundRadius(hl.M(d71Var.h == 5 ? 20.0f : 4.0f));
-        o71Var.d = z2;
-        o71Var.c.setText(hl.j0(d71Var.c, false, false));
-        o71Var.a.a(this.r.h.j.contains(d71Var), z);
+        byte b = o71Var.d;
+        if (b == 0) {
+            this.r += j;
+            return;
+        }
+        if (b == 1) {
+            this.s += j;
+            return;
+        }
+        if (b == 2) {
+            this.t += j;
+        } else if (b == 3) {
+            this.u += j;
+        } else if (b == 4) {
+            this.v += j;
+        }
     }
 
-    @Override // xa9
-    public final ub9 x(ViewGroup viewGroup, int i) {
-        o71 o71Var = new o71(this, viewGroup.getContext(), (byte) 0);
-        o71Var.e = (byte) 2;
-        o71Var.b.addView(new sia(3, null, viewGroup.getContext()));
-        return new ba9(o71Var);
+    public final boolean h() {
+        if (this.d.isEmpty() && this.e.isEmpty() && this.f.isEmpty()) {
+            return this.a || this.b.isEmpty();
+        }
+        return false;
+    }
+
+    public final void i(o71 o71Var) {
+        HashSet hashSet = this.j;
+        if (hashSet.contains(o71Var)) {
+            hashSet.remove(o71Var);
+            g(o71Var, false);
+            this.k -= o71Var.c;
+            a(o71Var.d, false);
+        } else {
+            hashSet.add(o71Var);
+            g(o71Var, true);
+            this.k += o71Var.c;
+            a(o71Var.d, true);
+        }
+        c();
     }
 }

@@ -1,63 +1,107 @@
 // default package
 
-import android.os.ParcelFileDescriptor;
-import androidx.datastore.core.NativeSharedCounter;
-import java.io.File;
-import java.io.IOException;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class jl7 extends f16 implements us4 {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ ml7 c;
+public final class jl7 implements t3a {
+    public final long a;
+    public final kl7[] b;
+    public final int c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ jl7(ml7 ml7Var, byte b) {
-        super(0);
-        this.b = b;
-        this.c = ml7Var;
+    public jl7(long j, kl7[] kl7VarArr, int i) {
+        this.a = j;
+        this.b = kl7VarArr;
+        this.c = i;
     }
 
-    @Override // us4
-    public final Object invoke() {
-        ParcelFileDescriptor parcelFileDescriptor;
-        byte b = this.b;
-        ml7 ml7Var = this.c;
-        switch (b) {
-            case 0:
-                System.loadLibrary("datastore_shared_counter");
-                File file = new File(ml7Var.b.getAbsolutePath() + ml7Var.e);
-                ml7.f(file);
-                try {
-                    parcelFileDescriptor = ParcelFileDescriptor.open(file, 939524096);
-                    try {
-                        int fd = parcelFileDescriptor.getFd();
-                        NativeSharedCounter nativeSharedCounter = ria.b;
-                        if (nativeSharedCounter.nativeTruncateFile(fd) != 0) {
-                            throw new IOException("Failed to truncate counter file");
-                        }
-                        long nativeCreateSharedCounter = nativeSharedCounter.nativeCreateSharedCounter(fd);
-                        if (nativeCreateSharedCounter < 0) {
-                            throw new IOException("Failed to mmap counter file");
-                        }
-                        ria riaVar = new ria(nativeCreateSharedCounter);
-                        parcelFileDescriptor.close();
-                        return riaVar;
-                    } catch (Throwable th) {
-                        th = th;
-                        if (parcelFileDescriptor != null) {
-                            parcelFileDescriptor.close();
-                        }
-                        throw th;
-                    }
-                } catch (Throwable th2) {
-                    th = th2;
-                    parcelFileDescriptor = null;
-                }
-            default:
-                File file2 = new File(ml7Var.b.getAbsolutePath() + ml7Var.d);
-                ml7.f(file2);
-                return file2;
+    @Override // t3a
+    public final boolean c() {
+        return true;
+    }
+
+    @Override // t3a
+    public final boolean d() {
+        return false;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:26:0x005f  */
+    /* JADX WARN: Removed duplicated region for block: B:47:0x00a5  */
+    /* JADX WARN: Removed duplicated region for block: B:49:0x00ab  */
+    @Override // t3a
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final s3a e(long j) {
+        long j2;
+        long j3;
+        long j4;
+        long j5;
+        int i;
+        int b;
+        kl7[] kl7VarArr = this.b;
+        int length = kl7VarArr.length;
+        v3a v3aVar = v3a.c;
+        if (length == 0) {
+            return new s3a(v3aVar, v3aVar);
         }
+        int i2 = this.c;
+        if (i2 != -1) {
+            b7c b7cVar = kl7VarArr[i2].b;
+            int a = b7cVar.a(j);
+            if (a == -1) {
+                a = b7cVar.b(j);
+            }
+            long[] jArr = b7cVar.c;
+            long[] jArr2 = b7cVar.f;
+            if (a == -1) {
+                return new s3a(v3aVar, v3aVar);
+            }
+            j3 = jArr2[a];
+            j2 = jArr[a];
+            if (j3 < j && a < b7cVar.b - 1 && (b = b7cVar.b(j)) != -1 && b != a) {
+                j5 = jArr2[b];
+                j4 = jArr[b];
+                long j6 = j2;
+                for (i = 0; i < kl7VarArr.length; i++) {
+                    if (i != i2) {
+                        b7c b7cVar2 = kl7VarArr[i].b;
+                        long[] jArr3 = b7cVar2.c;
+                        int a2 = b7cVar2.a(j3);
+                        if (a2 == -1) {
+                            a2 = b7cVar2.b(j3);
+                        }
+                        if (a2 != -1) {
+                            j6 = Math.min(jArr3[a2], j6);
+                        }
+                        if (j5 != -9223372036854775807L) {
+                            int a3 = b7cVar2.a(j5);
+                            if (a3 == -1) {
+                                a3 = b7cVar2.b(j5);
+                            }
+                            if (a3 != -1) {
+                                j4 = Math.min(jArr3[a3], j4);
+                            }
+                        }
+                    }
+                }
+                v3a v3aVar2 = new v3a(j3, j6);
+                return j5 != -9223372036854775807L ? new s3a(v3aVar2, v3aVar2) : new s3a(v3aVar2, new v3a(j5, j4));
+            }
+        } else {
+            j2 = Long.MAX_VALUE;
+            j3 = j;
+        }
+        j4 = -1;
+        j5 = -9223372036854775807L;
+        long j62 = j2;
+        while (i < kl7VarArr.length) {
+        }
+        v3a v3aVar22 = new v3a(j3, j62);
+        if (j5 != -9223372036854775807L) {
+        }
+    }
+
+    @Override // t3a
+    public final long h() {
+        return this.a;
     }
 }

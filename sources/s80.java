@@ -1,37 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class s80 {
-    public long a;
-    public String b;
-    public v80 c;
-    public f90 d;
-    public g90 e;
-    public k90 f;
-    public byte g;
+import java.util.List;
 
-    public final t80 a() {
-        String str;
-        v80 v80Var;
-        f90 f90Var;
-        if (this.g == 1 && (str = this.b) != null && (v80Var = this.c) != null && (f90Var = this.d) != null) {
-            return new t80(this.a, str, v80Var, f90Var, this.e, this.f);
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class s80 extends i03 {
+    public final List a;
+    public final String b;
+
+    public s80(String str, List list) {
+        this.a = list;
+        this.b = str;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        StringBuilder sb = new StringBuilder();
-        if ((this.g & 1) == 0) {
-            sb.append(" timestamp");
+        if (!(obj instanceof i03)) {
+            return false;
         }
-        if (this.b == null) {
-            sb.append(" type");
+        s80 s80Var = (s80) ((i03) obj);
+        if (!this.a.equals(s80Var.a)) {
+            return false;
         }
-        if (this.c == null) {
-            sb.append(" app");
-        }
-        if (this.d == null) {
-            sb.append(" device");
-        }
-        llb.g(ls2.n("Missing required properties:", sb));
-        return null;
+        String str = s80Var.b;
+        String str2 = this.b;
+        return str2 == null ? str == null : str2.equals(str);
+    }
+
+    public final int hashCode() {
+        int hashCode = (this.a.hashCode() ^ 1000003) * 1000003;
+        String str = this.b;
+        return hashCode ^ (str == null ? 0 : str.hashCode());
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("FilesPayload{files=");
+        sb.append(this.a);
+        sb.append(", orgId=");
+        return m00.k(sb, this.b, "}");
     }
 }

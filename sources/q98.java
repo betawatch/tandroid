@@ -1,176 +1,386 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.TextUtils;
-import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
+import java.util.ArrayList;
+import org.telegram.messenger.camera.CameraView;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.Components.r;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class q98 extends FrameLayout {
-    public final mb0 a;
-    public final ff0 b;
-    public final TextView[] c;
-    public u59 d;
-    public final s98 e;
-    public Paint f;
-    public float h;
-    public boolean n;
-    public boolean r;
-    public ValueAnimator s;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class q98 implements mz1 {
+    public final /* synthetic */ xa8 a;
 
-    public q98(Context context, s98 s98Var) {
-        super(context);
-        this.c = new TextView[2];
-        this.e = s98Var;
-        mb0 mb0Var = new mb0((byte) 8, context, this);
-        this.a = mb0Var;
-        mb0Var.setRoundRadius(hl.M(16.0f));
-        addView(mb0Var, rwe.d(32, 32.0f, 0, 12.0f, 2.0f, 0.0f, 0.0f));
-        setClipChildren(false);
-        ff0 ff0Var = new ff0(context, (byte) 3);
-        this.b = ff0Var;
-        ff0Var.setTextSize(14);
-        ff0Var.setTypeface(hl.o());
-        ff0Var.setMaxLines(1);
-        ff0Var.setEllipsizeByGradient(hl.M(4.0f));
-        ff0Var.setPivotX(0.0f);
-        lq7.i(ff0Var);
-        addView(ff0Var, rwe.d(-2, -2.0f, 0, 54.0f, 0.0f, 86.0f, 0.0f));
-        for (int i = 0; i < 2; i++) {
-            this.c[i] = new TextView(context);
-            this.c[i].setTextSize(1, 12.0f);
-            this.c[i].setMaxLines(1);
-            this.c[i].setSingleLine(true);
-            this.c[i].setEllipsize(TextUtils.TruncateAt.MIDDLE);
-            this.c[i].setTextColor(-1);
-            this.c[i].setPadding(hl.M(3.0f), 0, hl.M(3.0f), hl.M(1.0f));
-            addView(this.c[i], rwe.d(-2, -2.0f, 0, 51.0f, 18.0f, 83.0f, 0.0f));
-        }
-        this.b.setTextColor(-1);
+    public q98(xa8 xa8Var) {
+        this.a = xa8Var;
     }
 
-    public final void a(float f, Canvas canvas, RectF rectF, boolean z) {
-        boolean z2;
-        float f2;
-        y9b y9bVar;
-        s98 s98Var = this.e;
-        if ((s98Var == null || s98Var.b == null) && this.h == 0.0f) {
+    @Override // mz1
+    public final void A1() {
+        String str;
+        xa8 xa8Var = this.a;
+        if (xa8Var.u1) {
+            xa8Var.Y0();
             return;
         }
-        if (s98Var == null || (y9bVar = s98Var.b) == null || y9bVar.J) {
-            if (this.n) {
-                this.n = false;
-                this.r = this.d.f < 0.2f;
-            }
-            if (!this.r) {
-                this.h = Utilities.i(this.h - ((1000.0f / hl.r) / 300.0f), 1.0f, 0.0f);
-            }
-            z2 = true;
-            f2 = 1.0f;
+        if (xa8Var.M2 == null) {
+            mj5 mj5Var = new mj5(9, xa8Var.r0, xa8Var.getContext(), false);
+            xa8Var.M2 = mj5Var;
+            mj5Var.setVisibility(8);
+            xa8Var.addView(xa8Var.M2, uxe.d(-2, -2.0f, 51, 10.0f, 0.0f, 10.0f, 0.0f));
+        }
+        long j = xa8Var.r1;
+        int i = xa8Var.s2;
+        if (j >= 0) {
+            str = ogc.k(fg7.s1(i).X1(Long.valueOf(xa8Var.r1)), true);
         } else {
-            this.h = 1.0f;
-            f2 = y9bVar.h;
-            if (!this.n) {
-                this.n = true;
-            }
-            z2 = false;
+            TLRPC.Chat M0 = fg7.s1(i).M0(Long.valueOf(-xa8Var.r1));
+            str = M0 != null ? M0.title : "";
         }
-        u59 u59Var = this.d;
-        mb0 mb0Var = this.a;
-        if (u59Var == null) {
-            u59 u59Var2 = new u59(mb0Var);
-            this.d = u59Var2;
-            u59Var2.d(null, true, false);
-        }
-        this.d.q = 0;
-        ImageReceiver imageReceiver = mb0Var.getImageReceiver();
-        float B = uv6.B(1.0f, this.h, hl.M(6.0f), hl.M(3.0f));
-        this.d.f((int) (rectF.left - B), (int) (rectF.top - B), (int) (rectF.right + B), (int) (rectF.bottom + B));
-        this.d.e(true, z2 ? 1.0f : Utilities.i(f2, 1.0f, 0.0f));
-        if (this.r && z2 && this.d.f >= 0.9f) {
-            this.h = Utilities.i(this.h - ((1000.0f / hl.r) / 300.0f), 1.0f, 0.0f);
-        }
-        if (z) {
-            if (f != 1.0f) {
-                Paint t = pab.t(imageReceiver, false);
-                t.setAlpha((int) (this.h * 255.0f));
-                u59 u59Var3 = this.d;
-                u59Var3.r = t;
-                u59Var3.a(canvas);
+        xa8Var.M2.setText(gl.T2(ve6.a0(null, null, xa8Var.R1.d1 ? 2131743241 : 2131743164, str)));
+        xa8Var.M2.c(xa8Var.R1.getAudioVideoButtonContainer());
+    }
+
+    @Override // mz1
+    public final int B0() {
+        return this.a.getHeight();
+    }
+
+    @Override // mz1
+    public final TL_stories.StoryItem C0() {
+        return this.a.E1.a;
+    }
+
+    @Override // mz1
+    public final boolean E0(long j) {
+        xa8 xa8Var = this.a;
+        wa8 wa8Var = xa8Var.E1;
+        TL_stories.StoryItem storyItem = wa8Var.a;
+        if (storyItem != null && (storyItem.media instanceof TLRPC.TL_messageMediaVideoStream)) {
+            TL_phone.saveDefaultSendAs savedefaultsendas = new TL_phone.saveDefaultSendAs();
+            savedefaultsendas.call = ((TLRPC.TL_messageMediaVideoStream) wa8Var.a.media).call;
+            savedefaultsendas.send_as = fg7.s1(xa8Var.s2).j1(j);
+            ConnectionsManager.getInstance(xa8Var.s2).sendRequest(savedefaultsendas, null);
+            dd6 dd6Var = xa8Var.z0.B0;
+            if (dd6Var != null) {
+                TLRPC.Peer y1 = fg7.s1(xa8Var.s2).y1(j);
+                TLRPC.GroupCall groupCall = dd6Var.s;
+                if (groupCall != null) {
+                    groupCall.flags = TLObject.setFlag(groupCall.flags, TLObject.FLAG_21, true);
+                    dd6Var.s.default_send_as = y1;
+                }
             }
-            if (this.f == null) {
-                Paint paint = new Paint(1);
-                this.f = paint;
-                paint.setColor(-1);
-                this.f.setStrokeWidth(hl.M(2.0f));
-                this.f.setStyle(Paint.Style.STROKE);
-                this.f.setStrokeCap(Paint.Cap.ROUND);
+            xa8Var.h0(true);
+            xa8Var.R1.H2(true);
+            xa8Var.R1.Q(true);
+            xa8Var.c1(false);
+        }
+        return true;
+    }
+
+    @Override // mz1
+    public final void F1(int i, int i2, int i3, long j, long j2, boolean z) {
+        xa8 xa8Var = this.a;
+        boolean z2 = false;
+        if (xa8Var.z2 == null && CameraView.isCameraAllowed()) {
+            xa8Var.z2 = new r(xa8Var.getContext(), new y98(xa8Var), xa8Var.r0, false);
+            xa8Var.addView(xa8Var.z2, Math.min(xa8Var.indexOfChild(xa8Var.R1.getRecordCircle()), xa8Var.indexOfChild(xa8Var.R1.D2)), uxe.e(-1, -1, 51));
+        }
+        r rVar = xa8Var.z2;
+        if (rVar != null) {
+            if (i == 0) {
+                rVar.v();
+                return;
             }
-            this.f.setAlpha((int) (255.0f * f * this.h));
-            u59 u59Var4 = this.d;
-            u59Var4.r = this.f;
-            u59Var4.a(canvas);
+            if (i == 1 || i == 3 || i == 4) {
+                rVar.u(i, i2, i3, j, j2, z);
+                return;
+            }
+            if (i == 2) {
+                z2 = true;
+            } else if (i != 5) {
+                return;
+            }
+            rVar.f(z2);
         }
     }
 
-    public final void b(CharSequence charSequence, boolean z) {
-        ValueAnimator valueAnimator = this.s;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.s = null;
+    @Override // mz1
+    public final boolean G0() {
+        bu9 bu9Var;
+        r rVar = this.a.z2;
+        if (rVar == null || (bu9Var = rVar.S) == null) {
+            return false;
         }
-        TextView[] textViewArr = this.c;
-        if (!z) {
-            textViewArr[0].setVisibility(0);
-            textViewArr[0].setAlpha(1.0f);
-            textViewArr[0].setText(charSequence);
-            textViewArr[1].setVisibility(8);
-            textViewArr[1].setAlpha(0.0f);
-            return;
-        }
-        textViewArr[1].setOnClickListener(null);
-        textViewArr[1].setText(textViewArr[0].getText());
-        textViewArr[1].setVisibility(0);
-        textViewArr[1].setAlpha(1.0f);
-        textViewArr[1].setTranslationY(0.0f);
-        textViewArr[0].setText(charSequence);
-        textViewArr[0].setVisibility(0);
-        textViewArr[0].setAlpha(0.0f);
-        textViewArr[0].setTranslationY(-hl.M(4.0f));
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        this.s = ofFloat;
-        ofFloat.addUpdateListener(new p18(this, (byte) 2));
-        this.s.addListener(new cf5(this, (byte) 28));
-        this.s.setInterpolator(v43.h);
-        this.s.setDuration(340L);
-        this.s.start();
+        int i = bu9Var.a;
+        return i == 4 || i == 5 || i == 6;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (isEnabled()) {
-            return super.dispatchTouchEvent(motionEvent);
+    @Override // mz1
+    public final void H0(CharSequence charSequence, boolean z, boolean z2) {
+        xa8 xa8Var = this.a;
+        if (xa8Var.T2 == null) {
+            r98 r98Var = new r98(xa8Var, xa8Var.getContext(), xa8Var.r1, xa8Var.z0.f, xa8Var.r0);
+            xa8Var.T2 = r98Var;
+            r98Var.p(new s98(xa8Var));
+            xa8Var.addView(xa8Var.T2, uxe.e(-1, -1, 83));
         }
+        if (xa8Var.T2.getAdapter() != null) {
+            xa8Var.T2.setDialogId(xa8Var.r1);
+            boolean z3 = xa8Var.E1.f;
+            r98 r98Var2 = xa8Var.T2;
+            if (z3) {
+                w47 adapter = r98Var2.getAdapter();
+                if (adapter.k0 == 0 && adapter.v0 == 0 && adapter.u0 == 0 && adapter.F0 == 0) {
+                    adapter.x0 = null;
+                    adapter.G = null;
+                    ArrayList arrayList = adapter.B0;
+                    if (arrayList != null) {
+                        arrayList.clear();
+                    }
+                    ArrayList arrayList2 = adapter.S;
+                    if (arrayList2 != null) {
+                        arrayList2.clear();
+                    }
+                    adapter.U = null;
+                    adapter.V = null;
+                    ArrayList arrayList3 = adapter.y;
+                    if (arrayList3 != null) {
+                        arrayList3.clear();
+                    }
+                    ArrayList arrayList4 = adapter.J;
+                    if (arrayList4 != null) {
+                        arrayList4.clear();
+                    }
+                    ArrayList arrayList5 = adapter.K;
+                    if (arrayList5 != null) {
+                        arrayList5.clear();
+                    }
+                    ArrayList arrayList6 = adapter.N;
+                    if (arrayList6 != null) {
+                        arrayList6.clear();
+                    }
+                    ArrayList arrayList7 = adapter.O;
+                    if (arrayList7 != null) {
+                        arrayList7.clear();
+                    }
+                    adapter.f();
+                }
+            } else {
+                w47 adapter2 = r98Var2.getAdapter();
+                fg7.s1(xa8Var.s2).X1(Long.valueOf(xa8Var.r1));
+                TLRPC.Chat M0 = fg7.s1(xa8Var.s2).M0(Long.valueOf(-xa8Var.r1));
+                adapter2.getClass();
+                adapter2.m0 = M0;
+                xa8Var.T2.getAdapter().U(charSequence, xa8Var.R1.getCursorPosition(), null, false, false);
+            }
+        }
+        xa8Var.invalidate();
+    }
+
+    @Override // mz1
+    public final void I0() {
+        r rVar = this.a.z2;
+        if (rVar != null) {
+            rVar.y();
+        }
+    }
+
+    @Override // mz1
+    public final dv1 J() {
+        return null;
+    }
+
+    @Override // mz1
+    public final boolean K0() {
+        TLRPC.User X1;
+        xa8 xa8Var = this.a;
+        return (xa8Var.r1 < 0 || (X1 = fg7.s1(xa8Var.s2).X1(Long.valueOf(xa8Var.r1))) == null || ogc.D(X1) || X1.bot) ? false : true;
+    }
+
+    @Override // mz1
+    public final void O0() {
+        this.a.H0();
+    }
+
+    @Override // mz1
+    public final void R1() {
+        this.a.J0();
+    }
+
+    @Override // mz1
+    public final void Y0() {
+        this.a.requestLayout();
+    }
+
+    @Override // mz1
+    public final boolean b0() {
+        return true;
+    }
+
+    @Override // mz1
+    public final boolean d1() {
         return false;
     }
 
-    public void setOnSubtitleClick(View.OnClickListener onClickListener) {
-        TextView[] textViewArr = this.c;
-        textViewArr[0].setOnClickListener(onClickListener);
-        textViewArr[0].setClickable(onClickListener != null);
-        textViewArr[0].setBackground(onClickListener == null ? null : xrb.f0(822083583, 7, -1));
+    @Override // mz1
+    public final boolean i() {
+        return false;
     }
 
-    public void setSubtitle(CharSequence charSequence) {
-        b(charSequence, false);
+    @Override // mz1
+    public final int j() {
+        return 0;
+    }
+
+    @Override // mz1
+    public final TLRPC.Peer k() {
+        dd6 dd6Var;
+        nhb nhbVar = this.a.z0;
+        if (nhbVar == null || (dd6Var = nhbVar.B0) == null) {
+            return null;
+        }
+        if (dd6Var.s == null ? false : !r0.messages_enabled) {
+            return null;
+        }
+        return dd6Var.l();
+    }
+
+    @Override // mz1
+    public final void w(CharSequence charSequence, boolean z, int i, int i2, long j) {
+        xa8 xa8Var = this.a;
+        if (xa8Var.w2) {
+            gl.e3(new ht(this, j, (byte) 23), 200L);
+        } else {
+            xa8Var.a0(j <= 0);
+        }
+    }
+
+    @Override // mz1
+    public final TLRPC.TL_channels_sendAsPeers x() {
+        dd6 dd6Var;
+        xa8 xa8Var = this.a;
+        if (!xa8Var.E1.f) {
+            return null;
+        }
+        nhb nhbVar = xa8Var.z0;
+        if (nhbVar != null && (dd6Var = nhbVar.B0) != null) {
+            if (dd6Var.s == null ? false : !r0.messages_enabled) {
+                return null;
+            }
+        }
+        return xa8Var.D3;
+    }
+
+    @Override // mz1
+    public final void y(float f, int i) {
+        r rVar = this.a.z2;
+        if (rVar != null) {
+            rVar.h(f, i);
+        }
+    }
+
+    @Override // mz1
+    public final void B() {
+    }
+
+    @Override // mz1
+    public final void C(boolean z) {
+    }
+
+    @Override // mz1
+    public final void E1(boolean z) {
+    }
+
+    @Override // mz1
+    public final void G1() {
+    }
+
+    @Override // mz1
+    public final void H1() {
+    }
+
+    @Override // mz1
+    public final void I() {
+    }
+
+    @Override // mz1
+    public final void L() {
+    }
+
+    @Override // mz1
+    public final void W0() {
+    }
+
+    @Override // mz1
+    public final void a() {
+    }
+
+    @Override // mz1
+    public final void c0() {
+    }
+
+    @Override // mz1
+    public final void c1(CharSequence charSequence) {
+    }
+
+    @Override // mz1
+    public final void e() {
+    }
+
+    @Override // mz1
+    public final void e1() {
+    }
+
+    @Override // mz1
+    public final void f0() {
+    }
+
+    @Override // mz1
+    public final void j1() {
+    }
+
+    @Override // mz1
+    public final void n() {
+    }
+
+    @Override // mz1
+    public final void n0() {
+    }
+
+    @Override // mz1
+    public final void o(float f) {
+    }
+
+    @Override // mz1
+    public final void p(boolean z) {
+    }
+
+    @Override // mz1
+    public final void r() {
+    }
+
+    @Override // mz1
+    public final void s1() {
+    }
+
+    @Override // mz1
+    public final void v() {
+    }
+
+    @Override // mz1
+    public final void v1(int i) {
+    }
+
+    @Override // mz1
+    public final void z0(int i) {
+    }
+
+    @Override // mz1
+    public final void a1(View view, CharSequence charSequence, boolean z) {
     }
 }

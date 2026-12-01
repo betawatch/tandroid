@@ -1,48 +1,43 @@
 // default package
 
-import android.os.Bundle;
+import android.graphics.Paint;
+import android.text.TextPaint;
+import android.text.style.LineHeightSpan;
+import android.text.style.MetricAffectingSpan;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public abstract class g69 {
-    public static final String a;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class g69 extends MetricAffectingSpan implements LineHeightSpan {
+    public h69 a;
 
-    static {
-        String str = egc.a;
-        a = "0";
+    @Override // android.text.style.LineHeightSpan
+    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
+        h69 h69Var = this.a;
+        if (h69Var.b) {
+            int i5 = h69Var.f ? 7 : 2;
+            if (i <= h69Var.c) {
+                fontMetricsInt.ascent -= gl.M((h69Var.n ? 2 : 0) + i5);
+                fontMetricsInt.top -= gl.M((this.a.n ? 2 : 0) + i5);
+            }
+            if (i2 >= this.a.d) {
+                float f = i5;
+                fontMetricsInt.descent = gl.M(f) + fontMetricsInt.descent;
+                fontMetricsInt.bottom = gl.M(f) + fontMetricsInt.bottom;
+            }
+        }
     }
 
-    public static g69 a(Bundle bundle) {
-        String str = a;
-        int i = bundle.getInt(str, -1);
-        if (i == 0) {
-            String str2 = xh5.d;
-            u0f.f(bundle.getInt(str, -1) == 0);
-            return bundle.getBoolean(xh5.d, false) ? new xh5(bundle.getBoolean(xh5.e, false)) : new xh5();
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        if (textPaint == null) {
+            return;
         }
-        if (i == 1) {
-            String str3 = z98.c;
-            u0f.f(bundle.getInt(str, -1) == 1);
-            float f = bundle.getFloat(z98.c, -1.0f);
-            return f == -1.0f ? new z98() : new z98(f);
-        }
-        if (i == 2) {
-            String str4 = aza.d;
-            u0f.f(bundle.getInt(str, -1) == 2);
-            int i2 = bundle.getInt(aza.d, 5);
-            float f2 = bundle.getFloat(aza.e, -1.0f);
-            return f2 == -1.0f ? new aza(i2) : new aza(i2, f2);
-        }
-        if (i != 3) {
-            wd6.i(jl9.j(i, "Unknown RatingType: "));
-            return null;
-        }
-        String str5 = hvb.d;
-        u0f.f(bundle.getInt(str, -1) == 3);
-        return bundle.getBoolean(hvb.d, false) ? new hvb(bundle.getBoolean(hvb.e, false)) : new hvb();
+        textPaint.setTextSize(gl.M(this.a.a ? 16.0f : vja.S0 - 2));
     }
 
-    public abstract boolean b();
-
-    public abstract Bundle c();
+    @Override // android.text.style.MetricAffectingSpan
+    public final void updateMeasureState(TextPaint textPaint) {
+        textPaint.setTextSize(gl.M(this.a.a ? 16.0f : vja.S0 - 2));
+        textPaint.setTextScaleX(this.a.a ? 1.1f : 1.0f);
+    }
 }

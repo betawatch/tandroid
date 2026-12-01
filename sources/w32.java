@@ -1,177 +1,518 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.animation.ValueAnimator;
-import android.util.Property;
-import android.util.SparseArray;
+import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.net.Uri;
+import android.provider.ContactsContract;
+import android.text.TextUtils;
 import android.view.View;
-import android.view.ViewTreeObserver;
-import androidx.recyclerview.widget.RecyclerView;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Locale;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class w32 implements ViewTreeObserver.OnPreDrawListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ul4 b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ Object d;
+public final class w32 extends x12 implements vsb, jr7, z94 {
+    public final qm0 J;
+    public final FrameLayout K;
+    public final eu L;
+    public final l32 M;
+    public final HashMap N;
+    public final ArrayList O;
+    public boolean P;
+    public final q32 Q;
+    public final s32 R;
+    public final k44 S;
+    public final h22 T;
+    public final b22 U;
+    public n32 V;
+    public boolean W;
 
-    public /* synthetic */ w32(Object obj, ul4 ul4Var, int i, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = ul4Var;
-        this.c = i;
+    public w32(j22 j22Var, ysb ysbVar, Context context) {
+        super(j22Var, ysbVar, context);
+        this.J = new qm0(0, this, q53.h, 380L, false);
+        this.N = new HashMap();
+        this.O = new ArrayList();
+        this.P = false;
+        this.R = new s32(this, context);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.K = frameLayout;
+        b22 b22Var = new b22(this.d, ysbVar, context);
+        this.U = b22Var;
+        h22 h22Var = new h22(context, this.d, new fe1((Object) b22Var, (byte) 20));
+        this.T = h22Var;
+        b22Var.setPadding(gl.M(4.0f), gl.M(4.0f), gl.M(4.0f), gl.M(4.0f));
+        String M0 = ve6.M0(2131745487, null);
+        l7 l7Var = b22Var.r;
+        l7Var.setHint(M0);
+        byte b = 8;
+        l7Var.addTextChangedListener(new b7(this, b));
+        frameLayout.addView(h22Var, uxe.g());
+        FrameLayout.LayoutParams d = uxe.d(-1, 48.0f, 51, 7.0f, 8.0f, 7.0f, 4.0f);
+        ((ViewGroup.MarginLayoutParams) d).topMargin += this.d.T.c;
+        frameLayout.addView(b22Var, d);
+        k44 k44Var = new k44(context, ysbVar);
+        this.S = k44Var;
+        k44Var.c();
+        k44Var.setText(ve6.M0(2131747946, null));
+        addView(k44Var, uxe.d(-1, -1.0f, 51, 0.0f, 52.0f, 0.0f, 0.0f));
+        eu euVar = new eu(this, context, ysbVar, b);
+        this.L = euVar;
+        setBlur3Capture(euVar);
+        this.r = true;
+        this.n = true;
+        euVar.x1();
+        euVar.setClipToPadding(false);
+        getContext();
+        l32 l32Var = new l32(this, gl.M(9.0f), euVar, (byte) 0);
+        this.M = l32Var;
+        euVar.setLayoutManager(l32Var);
+        l32Var.P = false;
+        euVar.setHorizontalScrollBarEnabled(false);
+        euVar.setVerticalScrollBarEnabled(false);
+        euVar.setClipToPadding(false);
+        addView(euVar, uxe.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
+        q32 q32Var = new q32(this, context);
+        this.Q = q32Var;
+        euVar.setAdapter(q32Var);
+        aub.l(euVar, 21, ctb.A5, ysbVar);
+        euVar.setOnItemClickListener(new l0(this, ysbVar, (byte) 9));
+        euVar.setOnScrollListener(new y(this, (byte) 19));
+        euVar.setOnItemLongClickListener(new i32(this));
+        FrameLayout.LayoutParams e = uxe.e(-1, 60, 51);
+        ((ViewGroup.MarginLayoutParams) e).height += this.d.T.c;
+        addView(frameLayout, e);
+        nr7.f(this.d.N2).b(this, nr7.N);
+        f0();
     }
 
-    @Override // android.view.ViewTreeObserver.OnPreDrawListener
-    public final boolean onPreDraw() {
-        int i;
-        byte b = this.a;
-        int i2 = this.c;
-        ul4 ul4Var = this.b;
-        Object obj = this.d;
-        int i3 = 2;
-        switch (b) {
-            case 0:
-                y32 y32Var = (y32) obj;
-                z32 z32Var = y32Var.Y;
-                z32Var.getViewTreeObserver().removeOnPreDrawListener(this);
-                int childCount = z32Var.r.getChildCount();
-                AnimatorSet animatorSet = new AnimatorSet();
-                for (0; i < childCount; i + 1) {
-                    View childAt = z32Var.r.getChildAt(i);
-                    if (ul4Var != null) {
-                        z32Var.r.getClass();
-                        i = RecyclerView.S(childAt) < i2 ? i + 1 : 0;
-                    }
-                    childAt.setAlpha(0.0f);
-                    int min = (int) ((Math.min(z32Var.r.getMeasuredHeight(), Math.max(0, childAt.getTop())) / z32Var.r.getMeasuredHeight()) * 100.0f);
-                    ObjectAnimator ofFloat = ObjectAnimator.ofFloat(childAt, (Property<View, Float>) View.ALPHA, 0.0f, 1.0f);
-                    ofFloat.setStartDelay(min);
-                    ofFloat.setDuration(200L);
-                    animatorSet.playTogether(ofFloat);
-                }
-                animatorSet.addListener(new v32(this));
-                y32Var.V.d();
-                animatorSet.start();
-                if (ul4Var != null && ul4Var.getParent() == null) {
-                    z32Var.r.addView(ul4Var);
-                    fb9 layoutManager = z32Var.r.getLayoutManager();
-                    if (layoutManager != null) {
-                        layoutManager.L(ul4Var);
-                        ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(ul4Var, (Property<ul4, Float>) View.ALPHA, ul4Var.getAlpha(), 0.0f);
-                        ofFloat2.addListener(new v32(this, layoutManager));
-                        ofFloat2.start();
-                    }
-                }
-                return true;
-            case 1:
-                lg2 lg2Var = (lg2) obj;
-                lg2Var.c.getViewTreeObserver().removeOnPreDrawListener(this);
-                int childCount2 = lg2Var.c.getChildCount();
-                AnimatorSet animatorSet2 = new AnimatorSet();
-                for (int i4 = 0; i4 < childCount2; i4++) {
-                    View childAt2 = lg2Var.c.getChildAt(i4);
-                    if (childAt2 != ul4Var) {
-                        lg2Var.c.getClass();
-                        if (RecyclerView.S(childAt2) >= i2) {
-                            childAt2.setAlpha(0.0f);
-                            int min2 = (int) ((Math.min(lg2Var.c.getMeasuredHeight(), Math.max(0, childAt2.getTop())) / lg2Var.c.getMeasuredHeight()) * 100.0f);
-                            ObjectAnimator ofFloat3 = ObjectAnimator.ofFloat(childAt2, (Property<View, Float>) View.ALPHA, 0.0f, 1.0f);
-                            ofFloat3.setStartDelay(min2);
-                            ofFloat3.setDuration(200L);
-                            animatorSet2.playTogether(ofFloat3);
-                        }
-                    }
-                }
-                if (ul4Var != null && ul4Var.getParent() == null) {
-                    lg2Var.c.addView(ul4Var);
-                    fb9 layoutManager2 = lg2Var.c.getLayoutManager();
-                    if (layoutManager2 != null) {
-                        layoutManager2.L(ul4Var);
-                        ObjectAnimator ofFloat4 = ObjectAnimator.ofFloat(ul4Var, (Property<ul4, Float>) View.ALPHA, ul4Var.getAlpha(), 0.0f);
-                        ofFloat4.addListener(new lb1(this, layoutManager2));
-                        ofFloat4.start();
-                    }
-                }
-                animatorSet2.start();
-                return true;
-            case 2:
-                float f = 0.0f;
-                ci4 ci4Var = (ci4) obj;
-                ci4Var.getViewTreeObserver().removeOnPreDrawListener(this);
-                fu fuVar = ci4Var.b;
-                int childCount3 = fuVar.getChildCount();
-                AnimatorSet animatorSet3 = new AnimatorSet();
-                int i5 = 0;
-                while (i5 < childCount3) {
-                    View childAt3 = fuVar.getChildAt(i5);
-                    if (ul4Var != null) {
-                        fuVar.getClass();
-                        if (RecyclerView.S(childAt3) < i2) {
-                            i5++;
-                            f = 0.0f;
-                        }
-                    }
-                    childAt3.setAlpha(f);
-                    int min3 = (int) ((Math.min(fuVar.getMeasuredHeight(), Math.max(0, childAt3.getTop())) / fuVar.getMeasuredHeight()) * 100.0f);
-                    ObjectAnimator ofFloat5 = ObjectAnimator.ofFloat(childAt3, (Property<View, Float>) View.ALPHA, 0.0f, 1.0f);
-                    ofFloat5.setStartDelay(min3);
-                    ofFloat5.setDuration(200L);
-                    animatorSet3.playTogether(ofFloat5);
-                    i5++;
-                    f = 0.0f;
-                }
-                animatorSet3.addListener(new qh4(this));
-                ci4Var.m0.d();
-                animatorSet3.start();
-                if (ul4Var != null && ul4Var.getParent() == null) {
-                    fuVar.addView(ul4Var);
-                    fb9 layoutManager3 = fuVar.getLayoutManager();
-                    if (layoutManager3 != null) {
-                        layoutManager3.L(ul4Var);
-                        ObjectAnimator ofFloat6 = ObjectAnimator.ofFloat(ul4Var, (Property<ul4, Float>) View.ALPHA, ul4Var.getAlpha(), 0.0f);
-                        ofFloat6.addListener(new qh4(this, layoutManager3));
-                        ofFloat6.start();
-                    }
-                }
-                return true;
-            default:
-                w99 w99Var = (w99) obj;
-                SparseArray sparseArray = w99Var.b;
-                ra9 ra9Var = w99Var.a;
-                ra9Var.getViewTreeObserver().removeOnPreDrawListener(this);
-                w99Var.h.remove(this);
-                int childCount4 = ra9Var.getChildCount();
-                AnimatorSet animatorSet4 = new AnimatorSet();
-                int i6 = 0;
-                while (i6 < childCount4) {
-                    View childAt4 = ra9Var.getChildAt(i6);
-                    ra9Var.getClass();
-                    int S = RecyclerView.S(childAt4);
-                    if (childAt4 != ul4Var && S >= i2 - 1 && sparseArray.get(S, null) == null) {
-                        sparseArray.put(S, Float.valueOf(0.0f));
-                        w99Var.d = true;
-                        ra9Var.invalidate();
-                        float[] fArr = new float[i3];
-                        // fill-array-data instruction
-                        fArr[0] = 0.0f;
-                        fArr[1] = 1.0f;
-                        ValueAnimator ofFloat7 = ValueAnimator.ofFloat(fArr);
-                        ofFloat7.addUpdateListener(new dx0(this, S, (byte) 3));
-                        ofFloat7.addListener(new dn(this, S, (byte) 9));
-                        ofFloat7.setStartDelay((int) ((Math.min(ra9Var.getMeasuredHeight(), Math.max(0, childAt4.getTop())) / ra9Var.getMeasuredHeight()) * 100.0f));
-                        ofFloat7.setDuration(200L);
-                        animatorSet4.playTogether(ofFloat7);
-                    }
-                    i6++;
-                    i3 = 2;
-                }
-                w99Var.g.add(animatorSet4);
-                animatorSet4.start();
-                animatorSet4.addListener(new fh8(this, animatorSet4, (byte) 8));
-                return false;
+    /* JADX INFO: Access modifiers changed from: private */
+    public int getCurrentTop() {
+        eu euVar = this.L;
+        if (euVar.getChildCount() == 0) {
+            return -1000;
         }
+        int i = 0;
+        View childAt = euVar.getChildAt(0);
+        db9 db9Var = (db9) euVar.H(childAt);
+        if (db9Var == null) {
+            return -1000;
+        }
+        int paddingTop = euVar.getPaddingTop();
+        if (db9Var.b() == 0 && childAt.getTop() >= 0) {
+            i = childAt.getTop();
+        }
+        return paddingTop - i;
+    }
+
+    @Override // x12
+    public final void N(int i, int i2) {
+        int i3;
+        j22 j22Var = this.d;
+        if (j22Var.y2.Q() > gl.M(20.0f)) {
+            i3 = gl.M(8.0f);
+            j22Var.J = false;
+        } else {
+            i3 = j22Var.l() ? (int) (i2 / 3.5f) : (i2 / 5) << 1;
+            j22Var.J = true;
+        }
+        this.L.w1(0, i3 + j22Var.T.c, 0, this.f);
+    }
+
+    @Override // x12
+    public final void T(x12 x12Var) {
+        this.M.g1(0, 0);
+    }
+
+    @Override // x12
+    public final void V() {
+        this.L.C0(0);
+    }
+
+    @Override // x12
+    public final boolean W(final boolean z, final int i, int i2, final long j, final boolean z2) {
+        HashMap hashMap = this.N;
+        int i3 = 0;
+        if ((hashMap.size() == 0 && this.V == null) || this.P) {
+            return false;
+        }
+        this.P = true;
+        final ArrayList arrayList = new ArrayList(hashMap.size());
+        ArrayList arrayList2 = this.O;
+        int size = arrayList2.size();
+        while (i3 < size) {
+            Object obj = arrayList2.get(i3);
+            i3++;
+            arrayList.add(e0(hashMap.get((m32) obj)));
+        }
+        j22 j22Var = this.d;
+        return ij.Y(j22Var.N2, j22Var.k0(), j22Var.f0() + arrayList.size(), new shc() { // from class: j32
+            @Override // shc
+            public final void a(Object obj2) {
+                w32 w32Var = w32.this;
+                n32 n32Var = w32Var.V;
+                j22 j22Var2 = w32Var.d;
+                String obj3 = j22Var2.j0().getText().toString();
+                ((Long) obj2).getClass();
+                n32Var.a(arrayList, obj3, z, i, j, z2);
+                j22Var2.dismiss();
+            }
+        }, 0L);
+    }
+
+    @Override // x12
+    public final boolean Z() {
+        return false;
+    }
+
+    @Override // vsb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(ctb.U7));
+        hashSet.add(Integer.valueOf(ctb.T7));
+        hashSet.add(Integer.valueOf(ctb.S7));
+        hashSet.add(Integer.valueOf(ctb.R7));
+        hashSet.add(Integer.valueOf(ctb.Q7));
+        hashSet.add(Integer.valueOf(ctb.P7));
+        hashSet.add(Integer.valueOf(ctb.O7));
+        hashSet.add(Integer.valueOf(ctb.J7));
+        hashSet.add(Integer.valueOf(ctb.q5));
+        hashSet.add(Integer.valueOf(ctb.d7));
+        hashSet.add(Integer.valueOf(ctb.i6));
+    }
+
+    public final void d0(v32 v32Var, Object obj) {
+        boolean z;
+        HashMap hashMap = this.N;
+        if (hashMap.isEmpty() && !this.W) {
+            String a0 = ve6.a0("AttachContactsSlowMode", null, 2131753963, new Object[0]);
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.c, getContext());
+            String M0 = ve6.M0(R.string.AppName, null);
+            hd hdVar = alertDialog$Builder.a;
+            hdVar.S = M0;
+            hdVar.U = a0;
+            m00.u(null, 2131747550, alertDialog$Builder, null);
+            return;
+        }
+        m32 a = m32.a(obj);
+        boolean containsKey = hashMap.containsKey(a);
+        ArrayList arrayList = this.O;
+        if (containsKey) {
+            hashMap.remove(a);
+            arrayList.remove(a);
+            z = false;
+        } else {
+            hashMap.put(a, obj);
+            arrayList.add(a);
+            z = true;
+        }
+        qh2 qh2Var = v32Var.d;
+        if (qh2Var.getVisibility() != 0) {
+            qh2Var.setVisibility(0);
+        }
+        qh2Var.a(z, true);
+        this.d.m1(z ? 1 : 2);
+    }
+
+    @Override // jr7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        q32 q32Var;
+        if (i != nr7.N || (q32Var = this.Q) == null) {
+            return;
+        }
+        q32Var.f();
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:39:0x00dc  */
+    /* JADX WARN: Removed duplicated region for block: B:44:0x0109  */
+    /* JADX WARN: Removed duplicated region for block: B:47:0x013a  */
+    /* JADX WARN: Removed duplicated region for block: B:77:0x0119  */
+    /* JADX WARN: Removed duplicated region for block: B:78:0x00fd  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final TLRPC.TL_userContact_old2 e0(Object obj) {
+        String str;
+        mw2 mw2Var;
+        String str2;
+        ArrayList arrayList;
+        ArrayList<TLRPC.RestrictionReason> arrayList2;
+        int lastIndexOf;
+        if (obj instanceof mw2) {
+            mw2Var = (mw2) obj;
+            TLRPC.User user = mw2Var.m;
+            if (user != null) {
+                str = user.first_name;
+                str2 = user.last_name;
+            } else {
+                str = mw2Var.i;
+                str2 = mw2Var.j;
+            }
+        } else {
+            TLRPC.User user2 = (TLRPC.User) obj;
+            mw2 mw2Var2 = new mw2();
+            str = user2.first_name;
+            mw2Var2.i = str;
+            String str3 = user2.last_name;
+            mw2Var2.j = str3;
+            mw2Var2.e.add(user2.phone);
+            mw2Var2.m = user2;
+            mw2Var = mw2Var2;
+            str2 = str3;
+        }
+        String m = pw2.m(0, str, str2);
+        ArrayList arrayList3 = new ArrayList();
+        ArrayList arrayList4 = new ArrayList();
+        ArrayList arrayList5 = new ArrayList();
+        String str4 = mw2Var.b;
+        if (str4 != null) {
+            arrayList = gl.d2(Uri.withAppendedPath(ContactsContract.Contacts.CONTENT_VCARD_URI, str4), this.d.N2, true, arrayList3, m);
+        } else {
+            fl flVar = new fl();
+            flVar.c = 0;
+            String str5 = "TEL;MOBILE:+" + mw2Var.m.phone;
+            flVar.b = str5;
+            flVar.a.add(str5);
+            arrayList4.add(flVar);
+            arrayList = null;
+        }
+        TLRPC.User user3 = mw2Var.m;
+        if (arrayList != null) {
+            for (int i = 0; i < arrayList3.size(); i++) {
+                fl flVar2 = (fl) arrayList3.get(i);
+                if (flVar2.c == 0) {
+                    int i2 = 0;
+                    while (true) {
+                        if (i2 >= arrayList4.size()) {
+                            arrayList4.add(flVar2);
+                            break;
+                        }
+                        if (((fl) arrayList4.get(i2)).c(false).equals(flVar2.c(false))) {
+                            flVar2.d = false;
+                            break;
+                        }
+                        i2++;
+                    }
+                } else {
+                    arrayList5.add(flVar2);
+                }
+            }
+            if (!arrayList.isEmpty()) {
+                TLRPC.User user4 = (TLRPC.User) arrayList.get(0);
+                arrayList2 = user4.restriction_reason;
+                if (TextUtils.isEmpty(str)) {
+                    str = user4.first_name;
+                    str2 = user4.last_name;
+                }
+                TLRPC.TL_userContact_old2 tL_userContact_old2 = new TLRPC.TL_userContact_old2();
+                if (user3 == null) {
+                    tL_userContact_old2.id = user3.id;
+                    tL_userContact_old2.access_hash = user3.access_hash;
+                    tL_userContact_old2.photo = user3.photo;
+                    tL_userContact_old2.status = user3.status;
+                    tL_userContact_old2.first_name = user3.first_name;
+                    tL_userContact_old2.last_name = user3.last_name;
+                    tL_userContact_old2.phone = user3.phone;
+                    if (arrayList2 != null) {
+                        tL_userContact_old2.restriction_reason = arrayList2;
+                    }
+                } else {
+                    tL_userContact_old2.first_name = str;
+                    tL_userContact_old2.last_name = str2;
+                }
+                StringBuilder sb = tL_userContact_old2.restriction_reason.isEmpty() ? new StringBuilder(tL_userContact_old2.restriction_reason.get(0).text) : new StringBuilder(String.format(Locale.US, "BEGIN:VCARD\nVERSION:3.0\nFN:%1$s\nEND:VCARD", pw2.m(0, tL_userContact_old2.first_name, tL_userContact_old2.last_name)));
+                lastIndexOf = sb.lastIndexOf("END:VCARD");
+                if (lastIndexOf >= 0) {
+                    tL_userContact_old2.phone = null;
+                    for (int size = arrayList4.size() - 1; size >= 0; size--) {
+                        fl flVar3 = (fl) arrayList4.get(size);
+                        boolean z = flVar3.d;
+                        ArrayList arrayList6 = flVar3.a;
+                        if (z) {
+                            if (tL_userContact_old2.phone == null) {
+                                tL_userContact_old2.phone = flVar3.c(false);
+                            }
+                            for (int i3 = 0; i3 < arrayList6.size(); i3++) {
+                                sb.insert(lastIndexOf, ((String) arrayList6.get(i3)) + "\n");
+                            }
+                        }
+                    }
+                    for (int size2 = arrayList5.size() - 1; size2 >= 0; size2--) {
+                        fl flVar4 = (fl) arrayList5.get(size2);
+                        boolean z2 = flVar4.d;
+                        ArrayList arrayList7 = flVar4.a;
+                        if (z2) {
+                            for (int size3 = arrayList7.size() - 1; size3 >= 0; size3 += -1) {
+                                sb.insert(lastIndexOf, ((String) arrayList7.get(size3)) + "\n");
+                            }
+                        }
+                    }
+                    tL_userContact_old2.restriction_reason.clear();
+                    TLRPC.RestrictionReason restrictionReason = new TLRPC.RestrictionReason();
+                    restrictionReason.text = sb.toString();
+                    restrictionReason.reason = "";
+                    restrictionReason.platform = "";
+                    tL_userContact_old2.restriction_reason.add(restrictionReason);
+                }
+                return tL_userContact_old2;
+            }
+        }
+        arrayList2 = null;
+        TLRPC.TL_userContact_old2 tL_userContact_old22 = new TLRPC.TL_userContact_old2();
+        if (user3 == null) {
+        }
+        if (tL_userContact_old22.restriction_reason.isEmpty()) {
+        }
+        lastIndexOf = sb.lastIndexOf("END:VCARD");
+        if (lastIndexOf >= 0) {
+        }
+        return tL_userContact_old22;
+    }
+
+    public final void f0() {
+        this.S.setVisibility(this.L.getAdapter().b() == 2 ? 0 : 8);
+        g0();
+    }
+
+    public final void g0() {
+        View childAt;
+        k44 k44Var = this.S;
+        if (k44Var.getVisibility() != 0 || (childAt = this.L.getChildAt(0)) == null) {
+            return;
+        }
+        k44Var.setTranslationY((childAt.getTop() + (k44Var.getMeasuredHeight() - getMeasuredHeight())) / 2);
+    }
+
+    @Override // x12
+    public int getCurrentItemTop() {
+        eu euVar = this.L;
+        if (euVar.getChildCount() <= 0) {
+            return ConnectionsManager.DEFAULT_DATACENTER_ID;
+        }
+        View childAt = euVar.getChildAt(0);
+        db9 db9Var = (db9) euVar.H(childAt);
+        int top = (childAt.getTop() - this.d.T.c) - gl.M(8.0f);
+        int i = (top <= 0 || db9Var == null || db9Var.b() != 0) ? 0 : top;
+        qm0 qm0Var = this.J;
+        if (top < 0 || db9Var == null || db9Var.b() != 0) {
+            qm0Var.a(true, true);
+            top = i;
+        } else {
+            qm0Var.a(false, true);
+        }
+        this.K.setTranslationY(top);
+        return gl.M(12.0f) + top;
+    }
+
+    @Override // x12
+    public int getFirstOffset() {
+        return gl.M(4.0f) + getListTopPadding();
+    }
+
+    @Override // x12
+    public int getListTopPadding() {
+        return this.L.getPaddingTop();
+    }
+
+    public ArrayList<TLRPC.User> getSelected() {
+        HashMap hashMap = this.N;
+        ArrayList<TLRPC.User> arrayList = new ArrayList<>(hashMap.size());
+        ArrayList arrayList2 = this.O;
+        int size = arrayList2.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList2.get(i);
+            i++;
+            arrayList.add(e0(hashMap.get((m32) obj)));
+        }
+        return arrayList;
+    }
+
+    @Override // x12
+    public int getSelectedItemsCount() {
+        return this.N.size();
+    }
+
+    @Override // x12
+    public ArrayList<cub> getThemeDescriptions() {
+        ArrayList<cub> arrayList = new ArrayList<>();
+        arrayList.add(new cub(this.S, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, ctb.c7));
+        arrayList.add(new cub(this.S, 2048, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, ctb.h6));
+        int i = ctb.q5;
+        arrayList.add(new cub(this.L, 0, new Class[]{v32.class}, new String[]{"nameTextView"}, (Drawable[]) null, (bub) null, i));
+        return arrayList;
+    }
+
+    @Override // x12
+    public final void j(ArrayList arrayList) {
+        arrayList.add(this.S);
+        super.j(arrayList);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        g0();
+    }
+
+    @Override // x12
+    public final boolean r() {
+        return this.U.h();
+    }
+
+    public void setDelegate(n32 n32Var) {
+        this.V = n32Var;
+    }
+
+    public void setMultipleSelectionAllowed(boolean z) {
+        this.W = z;
+    }
+
+    @Override // android.view.View
+    public void setTranslationY(float f) {
+        super.setTranslationY(f);
+        this.d.d.invalidate();
+    }
+
+    public void setupBlurredSearchField(wl0 wl0Var) {
+        b22 b22Var = this.U;
+        if (b22Var != null) {
+            b22Var.setupBlurredBackground(wl0Var.c(b22Var, hzd.a(this.c), false));
+        }
+    }
+
+    @Override // vsb
+    public final void updateColors() {
+        try {
+            b22 b22Var = this.U;
+            if (b22Var != null) {
+                b22Var.updateColors();
+            }
+        } catch (Exception e) {
+            ae4.g(e, true);
+        }
+    }
+
+    @Override // z94
+    public final void v(int i, float f, float f2, aa4 aa4Var) {
+        if (i == 0) {
+            this.T.setFadeAlpha(f);
+        }
+    }
+
+    @Override // x12
+    public final void w() {
+        nr7.f(this.d.N2).n(this, nr7.N);
+    }
+
+    @Override // z94
+    public final void D(float f, int i) {
     }
 }

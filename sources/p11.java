@@ -1,65 +1,15 @@
 // default package
 
-import android.app.Dialog;
-import android.content.Context;
-import android.os.Build;
-import android.view.ViewGroup;
-import android.view.Window;
-import android.view.WindowManager;
-import java.util.WeakHashMap;
-import org.telegram.messenger.beta.R;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class p11 {
+    public final String a;
+    public final String b;
+    public final String c;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class p11 extends Dialog {
-    public final o11 a;
-    public final WindowManager.LayoutParams b;
-
-    public p11(Context context, oy oyVar) {
-        super(context);
-        hl.T(getWindow());
-        o11 o11Var = new o11(this, context);
-        this.a = o11Var;
-        setContentView(o11Var, new ViewGroup.LayoutParams(-1, -1));
-        tg0 tg0Var = new tg0(this, (byte) 17);
-        WeakHashMap weakHashMap = hlc.a;
-        zkc.i(o11Var, tg0Var);
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 30) {
-            o11Var.setSystemUiVisibility(1792);
-        } else {
-            o11Var.setSystemUiVisibility(1280);
-        }
-        o11Var.setTag(R.id.bulletin_delegate_tag, new s10(oyVar, (byte) 2));
-        try {
-            Window window = getWindow();
-            window.setWindowAnimations(R.style.DialogNoAnimation);
-            window.setBackgroundDrawable(null);
-            WindowManager.LayoutParams attributes = window.getAttributes();
-            this.b = attributes;
-            attributes.width = -1;
-            attributes.height = -1;
-            attributes.gravity = 51;
-            attributes.dimAmount = 0.0f;
-            attributes.format = -3;
-            attributes.flags = ((attributes.flags & (-3)) | (-1946091240)) & (-1025);
-            if (i >= 28) {
-                attributes.layoutInDisplayCutoutMode = 1;
-            }
-            window.setAttributes(attributes);
-            hl.j3(this, hl.B(xrb.w0(null, xrb.a7, false)) > 0.721f);
-        } catch (Exception unused) {
-        }
-    }
-
-    public static o11 a(Context context) {
-        return new p11(context, null).a;
-    }
-
-    @Override // android.app.Dialog
-    public final void show() {
-        if (hl.L1(getContext())) {
-            super.show();
-        }
+    public p11(String str, String str2, String str3) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
     }
 }

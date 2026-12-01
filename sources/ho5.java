@@ -1,40 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import android.os.Parcel;
+import com.google.android.gms.common.api.Status;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class ho5 extends hl6 {
-    public final /* synthetic */ byte g;
-    public final String h;
-    public final String i;
-
-    public /* synthetic */ ho5(String str, String str2, byte b) {
-        this.g = b;
-        this.h = str;
-        this.i = str2;
+public abstract class ho5 extends m9d {
+    public ho5() {
+        super("com.google.android.gms.common.api.internal.IStatusCallback", (byte) 1);
     }
 
-    @Override // hl6
-    public final void a(yud yudVar) {
-        switch (this.g) {
-            case 0:
-                yudVar.i(this);
-                break;
-            default:
-                yudVar.s(this);
-                break;
-        }
-    }
+    public abstract void T(Status status);
 
-    @Override // hl6
-    public final String f() {
-        byte b = this.g;
-        String str = this.i;
-        String str2 = this.h;
-        switch (b) {
-            case 0:
-                return "destination=" + str2 + ", title=" + str;
-            default:
-                return "destination=" + str2 + ", title=" + str;
+    @Override // m9d
+    public final boolean b(int i, Parcel parcel, Parcel parcel2) {
+        if (i != 1) {
+            return false;
         }
+        Status status = (Status) ncd.a(parcel, Status.CREATOR);
+        ncd.d(parcel);
+        T(status);
+        return true;
     }
 }

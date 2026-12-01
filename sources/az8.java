@@ -1,90 +1,323 @@
 // default package
 
-import android.content.Context;
-import android.content.pm.PackageManager;
-import android.os.Build;
-import java.io.File;
-import java.io.IOException;
+import android.graphics.BlendMode;
+import android.graphics.Canvas;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RecordingCanvas;
+import android.graphics.RectF;
+import android.graphics.RenderEffect;
+import android.graphics.RenderNode;
+import android.graphics.Shader;
+import android.view.View;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public abstract class az8 {
-    public static final jh9 a = new jh9();
-    public static final Object b = new Object();
-    public static cj7 c = null;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class az8 implements bz8 {
+    public final float f;
+    public final Paint i;
+    public final RectF j;
+    public final /* synthetic */ cz8 k;
+    public final Paint a = new Paint(1);
+    public final RenderNode b = new RenderNode("render");
+    public final RenderNode c = new RenderNode("effectNotch");
+    public final RenderNode d = new RenderNode("effect");
+    public final RenderNode e = new RenderNode("blur");
+    public final RectF g = new RectF();
+    public final RectF h = new RectF();
 
-    public static long a(Context context) {
-        PackageManager packageManager = context.getApplicationContext().getPackageManager();
-        return Build.VERSION.SDK_INT >= 33 ? yy8.a(packageManager, context).lastUpdateTime : packageManager.getPackageInfo(context.getPackageName(), 0).lastUpdateTime;
+    public az8(cz8 cz8Var, float f) {
+        BlendMode blendMode;
+        this.k = cz8Var;
+        Paint paint = new Paint();
+        this.i = paint;
+        this.j = new RectF();
+        this.f = f;
+        paint.setColor(-16777216);
+        blendMode = BlendMode.SRC_IN;
+        paint.setBlendMode(blendMode);
     }
 
-    public static cj7 b() {
-        cj7 cj7Var = new cj7((byte) 24);
-        c = cj7Var;
-        a.k(cj7Var);
-        return c;
+    @Override // bz8
+    public final void a(float f) {
+        RenderNode renderNode = this.d;
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        renderNode.setRenderEffect(RenderEffect.createBlurEffect(f, f, tileMode));
+        this.c.setRenderEffect(RenderEffect.createBlurEffect(f, f, tileMode));
+        this.a.setColorFilter(new ColorMatrixColorFilter(new float[]{1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 51.0f, -6375.0f}));
     }
 
-    public static void c(Context context, boolean z) {
-        zy8 a2;
-        int i;
-        if (z || c == null) {
-            synchronized (b) {
-                if (!z) {
-                    if (c != null) {
-                        return;
-                    }
+    @Override // bz8
+    public final void b(float f) {
+        Shader.TileMode tileMode;
+        RenderNode renderNode = this.e;
+        if (f == 0.0f) {
+            renderNode.setRenderEffect(null);
+            return;
+        }
+        float f2 = (f * this.k.d) / this.f;
+        tileMode = Shader.TileMode.DECAL;
+        renderNode.setRenderEffect(RenderEffect.createBlurEffect(f2, f2, tileMode));
+    }
+
+    @Override // bz8
+    public final void c(d38 d38Var, Canvas canvas) {
+        Paint paint;
+        float S1;
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        Paint paint2;
+        Path path;
+        Path path2;
+        Path path3;
+        Path path4;
+        Path path5;
+        Path path6;
+        Path path7;
+        Path path8;
+        Path path9;
+        Path path10;
+        Path path11;
+        Path path12;
+        Path path13;
+        Path path14;
+        Path path15;
+        Path path16;
+        Path path17;
+        Path path18;
+        Path path19;
+        Path path20;
+        Path path21;
+        Path path22;
+        Path path23;
+        Path path24;
+        cz8 cz8Var = this.k;
+        Paint paint3 = cz8Var.a;
+        if (canvas.isHardwareAccelerated()) {
+            float width = cz8Var.getWidth();
+            float height = cz8Var.getHeight();
+            RectF rectF = this.g;
+            rectF.set(0.0f, 0.0f, width, height);
+            int childCount = cz8Var.getChildCount();
+            RectF rectF2 = this.j;
+            if (childCount > 0) {
+                View childAt = cz8Var.getChildAt(0);
+                float scaleX = childAt.getScaleX() * childAt.getWidth();
+                float scaleY = childAt.getScaleY() * childAt.getHeight();
+                float x = childAt.getX();
+                float y = childAt.getY();
+                rectF2.set(x, y, scaleX + x, scaleY + y);
+                yq7 yq7Var = cz8Var.n;
+                if (yq7Var != null) {
+                    rectF2.union(yq7Var.e);
                 }
-                int i2 = Build.VERSION.SDK_INT;
-                if (i2 < 28 || i2 == 30) {
-                    b();
-                    return;
+                rectF2.inset(-gl.M(20.0f), -gl.M(20.0f));
+                rectF2.intersect(rectF);
+                rectF2.top = 0.0f;
+            } else {
+                rectF2.set(rectF);
+            }
+            rectF2.bottom += gl.M(32.0f);
+            int ceil = (int) Math.ceil(rectF2.width());
+            int ceil2 = (int) Math.ceil(rectF2.height());
+            float f5 = rectF2.left;
+            float f6 = rectF2.top;
+            this.b.setPosition(0, 0, ceil, ceil2);
+            this.e.setPosition(0, 0, ceil, ceil2);
+            this.d.setPosition(0, 0, ceil, ceil2);
+            this.c.setPosition(0, 0, ceil, ceil2);
+            float f7 = ceil;
+            float f8 = ceil2;
+            rectF2.set(0.0f, 0.0f, f7, f8);
+            RecordingCanvas beginRecording = this.b.beginRecording();
+            float f9 = -f5;
+            float f10 = -f6;
+            beginRecording.translate(f9, f10);
+            int y1 = (int) ((1.0f - gl.y1(cz8Var.e, 0.5f, 1.0f)) * 255.0f);
+            int b = aze.b(y1, 0, nr7.d4);
+            ((cz8) d38Var.b).b(beginRecording);
+            this.b.endRecording();
+            float f11 = this.f;
+            float A = of4.A(f11, 1.0f, 2.0f, m00.x(cz8Var.f, 0.5f, f11, (f11 / 4.0f) + 1.0f));
+            RecordingCanvas beginRecording2 = this.e.beginRecording();
+            float f12 = 1.0f / A;
+            beginRecording2.scale(f12, f12, 0.0f, 0.0f);
+            beginRecording2.drawRenderNode(this.b);
+            this.e.endRecording();
+            float f13 = f11 + 2.0f;
+            RecordingCanvas beginRecording3 = this.d.beginRecording();
+            float f14 = 1.0f / f13;
+            beginRecording3.scale(f14, f14, 0.0f, 0.0f);
+            Paint paint4 = this.i;
+            if (b < 255) {
+                beginRecording3.saveLayer(rectF2, null);
+                beginRecording3.drawRenderNode(this.b);
+                beginRecording3.drawRect(rectF2, paint4);
+                beginRecording3.restore();
+            }
+            float M = gl.M(7.0f) * f13;
+            float f15 = cz8Var.e;
+            if (f15 < 0.5f) {
+                paint = paint4;
+                S1 = gl.S1(0.0f, M, f15 / 0.5f);
+            } else {
+                paint = paint4;
+                S1 = gl.S1(M, 0.0f, (f15 - 0.5f) / 0.5f);
+            }
+            float f16 = S1;
+            if (cz8Var.getChildCount() > 0) {
+                View childAt2 = cz8Var.getChildAt(0);
+                float scaleX2 = (((childAt2.getScaleX() * childAt2.getWidth()) / 2.0f) + childAt2.getX()) - f5;
+                float scaleY2 = ((((childAt2.getScaleY() * childAt2.getHeight()) / 2.0f) + childAt2.getY()) + gl.M(32.0f)) - f6;
+                float scaleX3 = childAt2.getScaleX() * (childAt2.getWidth() / 2.0f);
+                path19 = cz8Var.b;
+                path19.rewind();
+                path20 = cz8Var.b;
+                f2 = f16;
+                f = f13;
+                float f17 = scaleY2 - (0.70710677f * scaleX3);
+                path20.moveTo(scaleX2 - scaleX3, f17);
+                path21 = cz8Var.b;
+                path21.lineTo(scaleX2, (scaleY2 - scaleX3) - (0.25f * f2));
+                path22 = cz8Var.b;
+                path22.lineTo(scaleX2 + scaleX3, f17);
+                path23 = cz8Var.b;
+                path23.close();
+                path24 = cz8Var.b;
+                beginRecording3.drawPath(path24, paint3);
+            } else {
+                f = f13;
+                f2 = f16;
+            }
+            if (b > 0) {
+                if (b != 255) {
+                    beginRecording3.saveLayerAlpha(rectF2, b);
                 }
-                File file = new File(new File("/data/misc/profiles/ref/", context.getPackageName()), "primary.prof");
-                long length = file.length();
-                int i3 = 0;
-                boolean z2 = file.exists() && length > 0;
-                File file2 = new File(new File("/data/misc/profiles/cur/0/", context.getPackageName()), "primary.prof");
-                long length2 = file2.length();
-                boolean z3 = file2.exists() && length2 > 0;
-                try {
-                    long a3 = a(context);
-                    File file3 = new File(context.getFilesDir(), "profileInstalled");
-                    if (file3.exists()) {
-                        try {
-                            a2 = zy8.a(file3);
-                        } catch (IOException unused) {
-                            b();
-                            return;
-                        }
-                    } else {
-                        a2 = null;
-                    }
-                    if (a2 != null && a2.c == a3 && (i = a2.b) != 2) {
-                        i3 = i;
-                    } else if (z2) {
-                        i3 = 1;
-                    } else if (z3) {
-                        i3 = 2;
-                    }
-                    if (z && z3 && i3 != 1) {
-                        i3 = 2;
-                    }
-                    if (a2 != null && a2.b == 2 && i3 == 1 && length < a2.d) {
-                        i3 = 3;
-                    }
-                    zy8 zy8Var = new zy8(1, i3, a3, length2);
-                    if (a2 == null || !a2.equals(zy8Var)) {
-                        try {
-                            zy8Var.b(file3);
-                        } catch (IOException unused2) {
-                        }
-                    }
-                    b();
-                } catch (PackageManager.NameNotFoundException unused3) {
-                    b();
+                beginRecording3.drawRenderNode(this.b);
+                if (b != 255) {
+                    beginRecording3.restore();
                 }
             }
+            this.d.endRecording();
+            RecordingCanvas beginRecording4 = this.c.beginRecording();
+            beginRecording4.scale(f14, f14, 0.0f, 0.0f);
+            if (cz8Var.n != null) {
+                beginRecording4.translate(f9, f10);
+                beginRecording4.translate(0.0f, gl.M(32.0f));
+                yq7 yq7Var2 = cz8Var.n;
+                if (yq7Var2.c) {
+                    float min = Math.min(yq7Var2.e.width(), cz8Var.n.e.height()) / 2.0f;
+                    RectF rectF3 = cz8Var.n.e;
+                    float width2 = rectF3.bottom - (rectF3.width() / 2.0f);
+                    beginRecording4.drawCircle(cz8Var.n.e.centerX(), width2, min, paint3);
+                    path13 = cz8Var.b;
+                    path13.rewind();
+                    path14 = cz8Var.b;
+                    float f18 = f2 / 2.0f;
+                    path14.moveTo(cz8Var.n.e.centerX() - f18, width2);
+                    path15 = cz8Var.b;
+                    path15.lineTo(cz8Var.n.e.centerX(), min + width2 + f2);
+                    path16 = cz8Var.b;
+                    path16.lineTo(cz8Var.n.e.centerX() + f18, width2);
+                    path17 = cz8Var.b;
+                    path17.close();
+                    path18 = cz8Var.b;
+                    beginRecording4.drawPath(path18, paint3);
+                } else if (yq7Var2.b) {
+                    beginRecording4.drawPath(yq7Var2.d, paint3);
+                } else {
+                    float max = Math.max(yq7Var2.e.width(), cz8Var.n.e.height()) / 2.0f;
+                    RectF rectF4 = cz8Var.n.e;
+                    RectF rectF5 = this.h;
+                    rectF5.set(rectF4);
+                    beginRecording4.drawRoundRect(rectF5, max, max, paint3);
+                    path7 = cz8Var.b;
+                    path7.rewind();
+                    path8 = cz8Var.b;
+                    float f19 = f2 / 2.0f;
+                    path8.moveTo(rectF5.centerX() - f19, rectF5.bottom);
+                    path9 = cz8Var.b;
+                    path9.lineTo(rectF5.centerX(), rectF5.bottom + f2);
+                    path10 = cz8Var.b;
+                    path10.lineTo(rectF5.centerX() + f19, rectF5.bottom);
+                    path11 = cz8Var.b;
+                    path11.close();
+                    path12 = cz8Var.b;
+                    beginRecording4.drawPath(path12, paint3);
+                }
+                f3 = f7;
+                f4 = A;
+                paint2 = paint;
+            } else {
+                f3 = f7;
+                f4 = A;
+                paint2 = paint;
+                beginRecording4.drawRect(0.0f, 0.0f, f3, gl.M(32.0f), paint3);
+                path = cz8Var.b;
+                path.rewind();
+                path2 = cz8Var.b;
+                path2.moveTo((f3 - f2) / 2.0f, gl.M(32.0f));
+                path3 = cz8Var.b;
+                path3.lineTo(f3 / 2.0f, gl.M(32.0f) + f2);
+                path4 = cz8Var.b;
+                path4.lineTo((f3 + f2) / 2.0f, gl.M(32.0f));
+                path5 = cz8Var.b;
+                path5.close();
+                path6 = cz8Var.b;
+                beginRecording4.drawPath(path6, paint3);
+            }
+            this.c.endRecording();
+            canvas.save();
+            canvas.translate(f5, f6 - gl.M(32.0f));
+            yq7 yq7Var3 = cz8Var.n;
+            if (yq7Var3 != null) {
+                canvas.clipRect(0.0f, yq7Var3.e.top, f3, f8);
+            }
+            Paint paint5 = this.a;
+            canvas.saveLayer(rectF2, paint5);
+            float f20 = f;
+            canvas.scale(f20, f20);
+            canvas.drawRenderNode(this.c);
+            canvas.drawRenderNode(this.d);
+            canvas.restore();
+            int b2 = aze.b((y1 * 3) / 4, 0, nr7.d4);
+            if (b2 < 255) {
+                canvas.saveLayer(rectF2, null);
+                if (cz8Var.f != 0.0f) {
+                    canvas.saveLayer(rectF2, paint5);
+                    canvas.scale(f4, f4);
+                    canvas.drawRenderNode(this.e);
+                    canvas.restore();
+                } else {
+                    canvas.drawRenderNode(this.b);
+                }
+                canvas.drawRect(rectF2, paint2);
+                canvas.restore();
+            }
+            if (b2 > 0) {
+                if (b2 != 255) {
+                    canvas.saveLayerAlpha(rectF2, b2);
+                }
+                if (cz8Var.f != 0.0f) {
+                    canvas.saveLayer(rectF2, paint5);
+                    canvas.scale(f4, f4);
+                    canvas.drawRenderNode(this.e);
+                    canvas.restore();
+                } else {
+                    canvas.drawRenderNode(this.b);
+                }
+                if (b2 != 255) {
+                    canvas.restore();
+                }
+            }
+            canvas.restore();
         }
+    }
+
+    @Override // bz8
+    public final void d(int i, int i2) {
     }
 }

@@ -1,171 +1,174 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class of9 extends LinearLayout {
-    public static final /* synthetic */ int c = 0;
-    public TLRPC.RequestPeerType a;
-    public ArrayList b;
+public final class of9 extends Drawable {
+    public final ok3 e;
+    public final ok3 f;
+    public float h;
+    public float i;
+    public final Rect a = new Rect();
+    public final q53 b = mu3.b;
+    public final int c = gl.M(24.0f);
+    public final int d = gl.M(24.0f);
+    public long g = -1;
 
-    public final void a(Boolean bool, int i, int i2) {
-        if (bool != null) {
-            boolean booleanValue = bool.booleanValue();
-            ArrayList arrayList = this.b;
-            if (booleanValue) {
-                arrayList.add(pf9.a(hl.T2(xd6.M0(i, null))));
-            } else {
-                arrayList.add(pf9.a(hl.T2(xd6.M0(i2, null))));
-            }
-        }
+    public of9() {
+        ok3 ok3Var = new ok3((byte) 2);
+        this.e = ok3Var;
+        ok3Var.b.setColor(-2130706433);
+        ok3 ok3Var2 = new ok3((byte) 2);
+        this.f = ok3Var2;
+        ok3Var2.b.setColor(-2130706433);
     }
 
-    /* JADX WARN: Type inference failed for: r13v1, types: [boolean] */
-    public void set(TLRPC.RequestPeerType requestPeerType) {
-        ArrayList arrayList = this.b;
-        if (this.a != requestPeerType) {
-            this.a = requestPeerType;
-            removeAllViews();
-            arrayList.clear();
-            if (requestPeerType instanceof TLRPC.TL_requestPeerTypeUser) {
-                a(((TLRPC.TL_requestPeerTypeUser) requestPeerType).premium, 2131747058, 2131747059);
-            } else {
-                boolean z = requestPeerType instanceof TLRPC.TL_requestPeerTypeBroadcast;
-                if (z) {
-                    a(requestPeerType.has_username, 2131747066, 2131747067);
-                    Boolean bool = requestPeerType.bot_participant;
-                    if (bool != null && bool.booleanValue()) {
-                        arrayList.add(pf9.a(hl.T2(xd6.M0(2131747069, null))));
-                    }
-                    Boolean bool2 = requestPeerType.creator;
-                    if (bool2 != null && bool2.booleanValue()) {
-                        arrayList.add(pf9.a(hl.T2(xd6.M0(2131747068, null))));
-                    }
-                } else {
-                    a(requestPeerType.has_username, 2131747060, 2131747061);
-                    a(requestPeerType.forum, 2131747064, 2131747065);
-                    Boolean bool3 = requestPeerType.bot_participant;
-                    if (bool3 != null && bool3.booleanValue()) {
-                        arrayList.add(pf9.a(hl.T2(xd6.M0(2131747063, null))));
-                    }
-                    Boolean bool4 = requestPeerType.creator;
-                    if (bool4 != null && bool4.booleanValue()) {
-                        arrayList.add(pf9.a(hl.T2(xd6.M0(2131747062, null))));
-                    }
-                }
-                Boolean bool5 = requestPeerType.creator;
-                if (bool5 == null || !bool5.booleanValue()) {
-                    TLRPC.TL_chatAdminRights tL_chatAdminRights = requestPeerType.user_admin_rights;
-                    SpannableStringBuilder T2 = hl.T2(xd6.M0(2131747056, null));
-                    SpannableStringBuilder T22 = hl.T2(xd6.M0(2131747057, null));
-                    if (tL_chatAdminRights != null) {
-                        ArrayList arrayList2 = new ArrayList();
-                        if (tL_chatAdminRights.change_info) {
-                            uv6.r(1, z ? xd6.M0(2131751281, null) : xd6.M0(2131751280, null), arrayList2);
-                        }
-                        if (tL_chatAdminRights.post_messages && z) {
-                            uv6.r(1, xd6.M0(2131751269, null), arrayList2);
-                        }
-                        if (tL_chatAdminRights.edit_messages && z) {
-                            uv6.r(1, xd6.M0(2131751276, null), arrayList2);
-                        }
-                        if (tL_chatAdminRights.delete_messages) {
-                            uv6.r(1, xd6.M0(z ? 2131751278 : 2131751273, null), arrayList2);
-                        }
-                        if (tL_chatAdminRights.ban_users && !z) {
-                            uv6.r(1, xd6.M0(2131751285, null), arrayList2);
-                        }
-                        if (tL_chatAdminRights.invite_users) {
-                            uv6.r(1, xd6.M0(2131751287, null), arrayList2);
-                        }
-                        if (tL_chatAdminRights.pin_messages && !z) {
-                            uv6.r(1, xd6.M0(2131751270, null), arrayList2);
-                        }
-                        if (tL_chatAdminRights.add_admins) {
-                            uv6.r(1, xd6.M0(2131751288, null), arrayList2);
-                        }
-                        if (tL_chatAdminRights.anonymous && !z) {
-                            uv6.r(1, xd6.M0(2131751260, null), arrayList2);
-                        }
-                        if (tL_chatAdminRights.manage_call) {
-                            uv6.r(1, xd6.M0(2131744550, null), arrayList2);
-                        }
-                        if (tL_chatAdminRights.manage_topics && !z) {
-                            uv6.r(1, xd6.M0(2131748438, null), arrayList2);
-                        }
-                        if (arrayList2.size() == 1) {
-                            arrayList.add(pf9.a(TextUtils.concat(T22, " ", ((pf9) arrayList2.get(0)).b)));
-                        } else if (!arrayList2.isEmpty()) {
-                            SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(T2);
-                            valueOf.append((CharSequence) " ");
-                            for (int i = 0; i < arrayList2.size(); i++) {
-                                if (i > 0) {
-                                    valueOf.append((CharSequence) ", ");
-                                }
-                                valueOf.append((CharSequence) ((pf9) arrayList2.get(i)).b.toString().toLowerCase());
-                            }
-                            valueOf.append((CharSequence) ".");
-                            arrayList.add(pf9.a(valueOf));
-                        }
-                    }
-                }
-            }
-            if (arrayList.isEmpty()) {
-                return;
-            }
-            oh5 oh5Var = new oh5(getContext(), 20);
-            oh5Var.setText(xd6.M0(2131747055, null));
-            int i2 = xrb.d6;
-            vsb.h(i2, null, oh5Var);
-            addView(oh5Var, rwe.o(-1, -2));
-            View bl4Var = new bl4(getContext(), 9, (byte) 1);
-            bl4Var.setBackground(null);
-            vsb.h(i2, null, bl4Var);
-            addView(bl4Var, rwe.o(-1, -2));
-            int size = arrayList.size();
-            int i3 = 0;
-            while (i3 < size) {
-                Object obj = arrayList.get(i3);
-                i3++;
-                pf9 pf9Var = (pf9) obj;
-                Context context = getContext();
-                u1 u1Var = new u1((byte) 8, context, false);
-                vsb.h(xrb.d6, null, u1Var);
-                u1Var.setOrientation(0);
-                ImageView imageView = new ImageView(context);
-                imageView.setScaleType(ImageView.ScaleType.CENTER);
-                imageView.setImageResource(pf9Var.a <= 0 ? R.drawable.list_check : R.drawable.list_circle);
-                vsb.s(imageView, xrb.L6, null, PorterDuff.Mode.MULTIPLY);
-                u1Var.addView(imageView, rwe.q(20, 20, 0.0f, 51, ((pf9Var.a ? 1 : 0) << 4) + 17, -1, 0, 0));
-                TextView textView = new TextView(context);
-                textView.setTextSize(1, 14.0f);
-                vsb.X(textView, xrb.z6, null);
-                textView.setSingleLine(false);
-                textView.setText(pf9Var.b);
-                u1Var.addView(textView, rwe.t(-1, -2, 1, 6, 4, 24, 4));
-                addView(u1Var, rwe.o(-1, -2));
-            }
-            int i4 = xrb.d6;
-            View bl4Var2 = new bl4(getContext(), 12, (byte) 1);
-            bl4Var2.setBackground(null);
-            vsb.h(i4, null, bl4Var2);
-            addView(bl4Var2, rwe.o(-1, -2));
-            Drawable W0 = xrb.W0(getContext(), R.drawable.greydivider_bottom, xrb.b7);
-            View bl4Var3 = new bl4(getContext(), 12, (byte) 1);
-            bl4Var3.setBackground(W0);
-            addView(bl4Var3, rwe.o(-1, -2));
+    public final void a(Canvas canvas, float f) {
+        Rect bounds = getBounds();
+        float interpolation = this.b.getInterpolation(f);
+        int M = (int) (gl.M(2.0f) * this.h);
+        Rect rect = this.a;
+        rect.left = M;
+        int M2 = bounds.bottom - ((int) (gl.M(6.0f) * this.i));
+        rect.bottom = M2;
+        rect.right = bounds.right - rect.left;
+        rect.top = M2 - ((int) (gl.M(4.0f) * this.i));
+        ok3 ok3Var = this.f;
+        ok3Var.setBounds(rect);
+        ok3Var.draw(canvas);
+        int M3 = gl.M(12.0f);
+        rect.right = M3;
+        rect.left = M3;
+        int M4 = gl.M(8.0f);
+        rect.bottom = M4;
+        rect.top = M4;
+        rect.inset(-gl.M(gl.V1(interpolation, 10, 11)), -gl.M(gl.V1(interpolation, 2, 3)));
+        ok3 ok3Var2 = this.e;
+        ok3Var2.setBounds(rect);
+        ok3Var2.setAlpha(gl.V1(interpolation, 128, nr7.d4));
+        ok3Var2.draw(canvas);
+    }
+
+    public final void b(Canvas canvas, float f) {
+        Rect bounds = getBounds();
+        float interpolation = this.b.getInterpolation(f);
+        int M = (int) (gl.M(2.0f) * this.h);
+        Rect rect = this.a;
+        rect.left = M;
+        int M2 = bounds.bottom - ((int) (gl.M(6.0f) * this.i));
+        rect.bottom = M2;
+        rect.right = bounds.right - rect.left;
+        rect.top = M2 - ((int) (gl.M(4.0f) * this.i));
+        rect.offset(0, gl.M(gl.V1(interpolation, 0, -8)));
+        ok3 ok3Var = this.f;
+        ok3Var.setBounds(rect);
+        ok3Var.draw(canvas);
+        rect.left = (int) (gl.O(gl.V1(interpolation, 1, 2)) * this.h);
+        int O = (int) (gl.O(gl.V1(interpolation, 5, 6)) * this.i);
+        rect.top = O;
+        rect.right = bounds.right - rect.left;
+        rect.bottom = O + ((int) (gl.O(gl.V1(interpolation, 6, 4)) * this.i));
+        rect.offset(0, gl.M(gl.V1(interpolation, 0, 8)));
+        ok3 ok3Var2 = this.e;
+        ok3Var2.setBounds(rect);
+        ok3Var2.setAlpha(nr7.d4);
+        ok3Var2.draw(canvas);
+    }
+
+    public final void c(Canvas canvas, float f) {
+        Rect bounds = getBounds();
+        float interpolation = this.b.getInterpolation(f);
+        int M = (int) (gl.M(2.0f) * this.h);
+        Rect rect = this.a;
+        rect.left = M;
+        int M2 = bounds.bottom - ((int) (gl.M(6.0f) * this.i));
+        rect.bottom = M2;
+        rect.right = bounds.right - rect.left;
+        rect.top = M2 - ((int) (gl.M(4.0f) * this.i));
+        rect.offset(0, gl.M(-8.0f));
+        ok3 ok3Var = this.f;
+        ok3Var.setBounds(rect);
+        ok3Var.draw(canvas);
+        rect.left = (int) (gl.O(2.0f) * this.h);
+        int O = (int) (gl.O(6.0f) * this.i);
+        rect.top = O;
+        rect.right = bounds.right - rect.left;
+        rect.bottom = O + ((int) (gl.O(4.0f) * this.i));
+        rect.offset(0, gl.M(8.0f));
+        ok3 ok3Var2 = this.e;
+        ok3Var2.setBounds(rect);
+        ok3Var2.setAlpha(gl.V1(interpolation, nr7.d4, 128));
+        ok3Var2.draw(canvas);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        if (this.g <= 0) {
+            a(canvas, 0.0f);
+            return;
         }
+        int currentTimeMillis = (int) (System.currentTimeMillis() - this.g);
+        int i = currentTimeMillis - 300;
+        if (i < 0) {
+            a(canvas, 0.0f);
+        } else if (i < 150) {
+            a(canvas, i / 150.0f);
+        } else {
+            int i2 = currentTimeMillis - 750;
+            if (i2 < 0) {
+                a(canvas, 1.0f);
+            } else if (i2 < 200) {
+                b(canvas, i2 / 200.0f);
+            } else {
+                int i3 = currentTimeMillis - 1250;
+                if (i3 < 0) {
+                    b(canvas, 1.0f);
+                } else if (i3 < 150) {
+                    c(canvas, i3 / 150.0f);
+                } else {
+                    c(canvas, 1.0f);
+                    if (currentTimeMillis - 1400 >= 100) {
+                        this.g = System.currentTimeMillis();
+                    }
+                }
+            }
+        }
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return this.d;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return this.c;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void onBoundsChange(Rect rect) {
+        this.h = rect.width() / this.c;
+        this.i = rect.height() / this.d;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.e.setColorFilter(colorFilter);
+        this.f.setColorFilter(colorFilter);
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
     }
 }

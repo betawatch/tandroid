@@ -1,121 +1,147 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.SecretMediaViewer;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public interface mg8 {
-    void A(int i);
+public final class mg8 extends okc {
+    public final /* synthetic */ byte o0;
+    public final /* synthetic */ jr7 p0;
 
-    CharSequence B(int i);
+    public /* synthetic */ mg8(jr7 jr7Var, byte b) {
+        this.o0 = b;
+        this.p0 = jr7Var;
+    }
 
-    void C();
+    @Override // okc
+    public final void f0() {
+        byte b = this.o0;
+        jr7 jr7Var = this.p0;
+        switch (b) {
+            case 0:
+                super.f0();
+                PhotoViewer photoViewer = (PhotoViewer) jr7Var;
+                if (photoViewer.t4 == 0) {
+                    photoViewer.q1(false);
+                }
+                if (!photoViewer.U8) {
+                    fo.F(S());
+                    fo.z(false);
+                    break;
+                }
+                break;
+            default:
+                super.f0();
+                ((SecretMediaViewer) jr7Var).V.a(false, true);
+                break;
+        }
+    }
 
-    int D(int i, nic nicVar);
+    @Override // okc
+    public final void g0() {
+        byte b = this.o0;
+        jr7 jr7Var = this.p0;
+        switch (b) {
+            case 0:
+                super.g0();
+                PhotoViewer photoViewer = (PhotoViewer) jr7Var;
+                Drawable[] drawableArr = PhotoViewer.e9;
+                photoViewer.q1(true);
+                if (!photoViewer.U8) {
+                    fo.F(S());
+                    fo.z(true);
+                    break;
+                }
+                break;
+            default:
+                super.g0();
+                ((SecretMediaViewer) jr7Var).V.a(true, true);
+                break;
+        }
+    }
 
-    void E(boolean z);
+    @Override // okc
+    public final void o0(long j) {
+        switch (this.o0) {
+            case 0:
+                p0(j, false);
+                PhotoViewer photoViewer = (PhotoViewer) this.p0;
+                if (photoViewer.s1) {
+                    photoViewer.B1(j);
+                }
+                if (!photoViewer.U8) {
+                    fo.F(j);
+                    break;
+                }
+                break;
+            default:
+                super.o0(j);
+                break;
+        }
+    }
 
-    void F();
+    @Override // okc, pk8
+    public final void onRenderedFirstFrame() {
+        ck8 i;
+        switch (this.o0) {
+            case 0:
+                super.onRenderedFirstFrame();
+                PhotoViewer photoViewer = (PhotoViewer) this.p0;
+                boolean z = true;
+                photoViewer.S = true;
+                if (photoViewer.E2) {
+                    photoViewer.f0.invalidate();
+                }
+                photoViewer.N2();
+                if (!fo.w() && !photoViewer.r) {
+                    z = false;
+                }
+                s0(z);
+                if (!photoViewer.U8) {
+                    fo.F(S());
+                    z74 z74Var = this.d;
+                    float f = 1.0f;
+                    if (z74Var != null && (i = z74Var.i()) != null) {
+                        f = i.a;
+                    }
+                    fo.B(f);
+                    break;
+                }
+                break;
+            default:
+                super.onRenderedFirstFrame();
+                break;
+        }
+    }
 
-    int G();
+    @Override // okc
+    public final void t0(boolean z) {
+        switch (this.o0) {
+            case 1:
+                super.t0(z);
+                ((SecretMediaViewer) this.p0).V.a(z, true);
+                break;
+            default:
+                super.t0(z);
+                break;
+        }
+    }
 
-    boolean H();
-
-    void I();
-
-    boolean J();
-
-    boolean K();
-
-    void L(int i, nic nicVar, boolean z, int i2, int i3, boolean z2);
-
-    ng8 M(a77 a77Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2);
-
-    boolean N();
-
-    boolean O();
-
-    boolean P();
-
-    boolean Q();
-
-    int R(Object obj);
-
-    int S(int i);
-
-    boolean T();
-
-    boolean U();
-
-    a77 V();
-
-    void W();
-
-    void X(int i);
-
-    void Y(cv1 cv1Var);
-
-    void Z(int i);
-
-    long a();
-
-    boolean a0();
-
-    boolean b();
-
-    void b0(int i);
-
-    void c(nic nicVar);
-
-    String c0();
-
-    ArrayList d();
-
-    CharSequence d0(int i);
-
-    void e();
-
-    void f(CharSequence charSequence);
-
-    void g(String str, String str2, boolean z);
-
-    boolean h();
-
-    boolean i();
-
-    void j();
-
-    pp5 k(int i);
-
-    boolean l();
-
-    void m();
-
-    void n();
-
-    boolean o();
-
-    boolean p();
-
-    boolean q();
-
-    void r();
-
-    boolean s();
-
-    boolean t();
-
-    HashMap u();
-
-    boolean v();
-
-    boolean w(int i);
-
-    int x();
-
-    boolean y();
-
-    boolean z();
+    @Override // okc
+    public final void u0(float f) {
+        switch (this.o0) {
+            case 0:
+                super.u0(f);
+                if (!((PhotoViewer) this.p0).U8) {
+                    fo.B(f);
+                    break;
+                }
+                break;
+            default:
+                super.u0(f);
+                break;
+        }
+    }
 }

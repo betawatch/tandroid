@@ -1,118 +1,230 @@
 // default package
 
-import android.content.Context;
-import android.database.sqlite.SQLiteDatabase;
-import android.database.sqlite.SQLiteOpenHelper;
-import java.util.Arrays;
-import java.util.List;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.SaveToGallerySettingsActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class yx9 extends SQLiteOpenHelper {
-    public static final String c = "INSERT INTO global_log_event_state VALUES (" + System.currentTimeMillis() + ")";
-    public static final byte d = 7;
-    public static final List e = Arrays.asList(new xx9((byte) 0), new xx9((byte) 1), new xx9((byte) 2), new xx9((byte) 3), new xx9((byte) 4), new xx9((byte) 5), new xx9((byte) 6));
-    public final int a;
-    public boolean b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class yx9 extends ka {
+    public final /* synthetic */ SaveToGallerySettingsActivity d;
 
-    public yx9(int i, Context context, String str) {
-        super(context, str, (SQLiteDatabase.CursorFactory) null, i);
-        this.b = false;
-        this.a = i;
+    public yx9(SaveToGallerySettingsActivity saveToGallerySettingsActivity) {
+        this.d = saveToGallerySettingsActivity;
     }
 
-    public static void a(SQLiteDatabase sQLiteDatabase, int i, int i2) {
-        List list = e;
-        if (i2 > list.size()) {
-            StringBuilder o = ls2.o("Migration from ", i, " to ", i2, " was requested, but cannot be performed. Only ");
-            o.append(list.size());
-            o.append(" migrations are provided");
-            throw new IllegalArgumentException(o.toString());
-        }
-        while (i < i2) {
-            switch (((xx9) list.get(i)).a) {
-                case 0:
-                    sQLiteDatabase.execSQL("CREATE TABLE events (_id INTEGER PRIMARY KEY, context_id INTEGER NOT NULL, transport_name TEXT NOT NULL, timestamp_ms INTEGER NOT NULL, uptime_ms INTEGER NOT NULL, payload BLOB NOT NULL, code INTEGER, num_attempts INTEGER NOT NULL,FOREIGN KEY (context_id) REFERENCES transport_contexts(_id) ON DELETE CASCADE)");
-                    sQLiteDatabase.execSQL("CREATE TABLE event_metadata (_id INTEGER PRIMARY KEY, event_id INTEGER NOT NULL, name TEXT NOT NULL, value TEXT NOT NULL,FOREIGN KEY (event_id) REFERENCES events(_id) ON DELETE CASCADE)");
-                    sQLiteDatabase.execSQL("CREATE TABLE transport_contexts (_id INTEGER PRIMARY KEY, backend_name TEXT NOT NULL, priority INTEGER NOT NULL, next_request_ms INTEGER NOT NULL)");
-                    sQLiteDatabase.execSQL("CREATE INDEX events_backend_id on events(context_id)");
-                    sQLiteDatabase.execSQL("CREATE UNIQUE INDEX contexts_backend_priority on transport_contexts(backend_name, priority)");
-                    break;
-                case 1:
-                    sQLiteDatabase.execSQL("ALTER TABLE transport_contexts ADD COLUMN extras BLOB");
-                    sQLiteDatabase.execSQL("CREATE UNIQUE INDEX contexts_backend_priority_extras on transport_contexts(backend_name, priority, extras)");
-                    sQLiteDatabase.execSQL("DROP INDEX contexts_backend_priority");
-                    break;
-                case 2:
-                    sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN payload_encoding TEXT");
-                    break;
-                case 3:
-                    sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN inline BOOLEAN NOT NULL DEFAULT 1");
-                    sQLiteDatabase.execSQL("DROP TABLE IF EXISTS event_payloads");
-                    sQLiteDatabase.execSQL("CREATE TABLE event_payloads (sequence_num INTEGER NOT NULL, event_id INTEGER NOT NULL, bytes BLOB NOT NULL,FOREIGN KEY (event_id) REFERENCES events(_id) ON DELETE CASCADE,PRIMARY KEY (sequence_num, event_id))");
-                    break;
-                case 4:
-                    sQLiteDatabase.execSQL("DROP TABLE IF EXISTS log_event_dropped");
-                    sQLiteDatabase.execSQL("DROP TABLE IF EXISTS global_log_event_state");
-                    sQLiteDatabase.execSQL("CREATE TABLE log_event_dropped (log_source VARCHAR(45) NOT NULL,reason INTEGER NOT NULL,events_dropped_count BIGINT NOT NULL,PRIMARY KEY(log_source, reason))");
-                    sQLiteDatabase.execSQL("CREATE TABLE global_log_event_state (last_metrics_upload_ms BIGINT PRIMARY KEY)");
-                    sQLiteDatabase.execSQL(c);
-                    break;
-                case 5:
-                    sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN product_id INTEGER");
-                    break;
-                default:
-                    sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN pseudonymous_id TEXT");
-                    sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN experiment_ids_clear_blob BLOB");
-                    sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN experiment_ids_encrypted_blob BLOB");
-                    break;
-            }
-            i++;
-        }
+    @Override // sb9
+    public final boolean D(yc9 yc9Var) {
+        int i = yc9Var.f;
+        return i == 1 || i == 2 || i == 4 || i == 6;
     }
 
-    @Override // android.database.sqlite.SQLiteOpenHelper
-    public final void onConfigure(SQLiteDatabase sQLiteDatabase) {
-        this.b = true;
-        sQLiteDatabase.rawQuery("PRAGMA busy_timeout=0;", new String[0]).close();
-        sQLiteDatabase.setForeignKeyConstraintsEnabled(true);
+    @Override // bc9
+    public final int b() {
+        return this.d.s.size();
     }
 
-    @Override // android.database.sqlite.SQLiteOpenHelper
-    public final void onCreate(SQLiteDatabase sQLiteDatabase) {
-        if (!this.b) {
-            onConfigure(sQLiteDatabase);
-        }
-        a(sQLiteDatabase, 0, this.a);
+    @Override // bc9
+    public final int d(int i) {
+        return ((zx9) this.d.s.get(i)).a;
     }
 
-    @Override // android.database.sqlite.SQLiteOpenHelper
-    public final void onDowngrade(SQLiteDatabase sQLiteDatabase, int i, int i2) {
-        sQLiteDatabase.execSQL("DROP TABLE events");
-        sQLiteDatabase.execSQL("DROP TABLE event_metadata");
-        sQLiteDatabase.execSQL("DROP TABLE transport_contexts");
-        sQLiteDatabase.execSQL("DROP TABLE IF EXISTS event_payloads");
-        sQLiteDatabase.execSQL("DROP TABLE IF EXISTS log_event_dropped");
-        sQLiteDatabase.execSQL("DROP TABLE IF EXISTS global_log_event_state");
-        if (!this.b) {
-            onConfigure(sQLiteDatabase);
-        }
-        a(sQLiteDatabase, 0, i2);
-    }
-
-    @Override // android.database.sqlite.SQLiteOpenHelper
-    public final void onOpen(SQLiteDatabase sQLiteDatabase) {
-        if (this.b) {
+    @Override // bc9
+    public final void t(yc9 yc9Var, int i) {
+        String str;
+        View view = yc9Var.a;
+        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.d;
+        ArrayList arrayList = saveToGallerySettingsActivity.s;
+        if (((zx9) arrayList.get(i)).a == 1) {
+            ((vpb) view).setNeedDivider(saveToGallerySettingsActivity.w.size() > 0);
             return;
         }
-        onConfigure(sQLiteDatabase);
+        if (((zx9) arrayList.get(i)).a == 6) {
+            zpb zpbVar = (zpb) view;
+            cy9 b0 = saveToGallerySettingsActivity.b0();
+            if (i == saveToGallerySettingsActivity.e) {
+                zpbVar.f(ve6.M0(2131745640, null), b0.a, true);
+                int i2 = ctb.ck;
+                zpbVar.c(saveToGallerySettingsActivity.getThemedColor(i2), R.drawable.msg_filled_data_photos);
+                saveToGallerySettingsActivity.a0(zpbVar, i2);
+                return;
+            }
+            zpbVar.f(ve6.M0(2131745633, null), b0.b, false);
+            int i3 = ctb.Zj;
+            zpbVar.c(saveToGallerySettingsActivity.getThemedColor(i3), R.drawable.msg_filled_data_videos);
+            saveToGallerySettingsActivity.a0(zpbVar, i3);
+            return;
+        }
+        if (((zx9) arrayList.get(i)).a == 7) {
+            lqb lqbVar = (lqb) view;
+            if (i != saveToGallerySettingsActivity.h) {
+                lqbVar.setText(((zx9) arrayList.get(i)).d);
+                return;
+            }
+            long j = saveToGallerySettingsActivity.b0().c;
+            if (saveToGallerySettingsActivity.c != null) {
+                lqbVar.setText(ve6.a0("SaveToGalleryVideoHintCurrent", null, 2131745636, new Object[0]));
+                return;
+            }
+            int i4 = saveToGallerySettingsActivity.a;
+            if (i4 == 1) {
+                lqbVar.setText(ve6.a0("SaveToGalleryVideoHintUser", null, 2131745634, new Object[0]));
+                return;
+            } else if (i4 == 4) {
+                lqbVar.setText(ve6.a0("SaveToGalleryVideoHintChannels", null, 2131745637, new Object[0]));
+                return;
+            } else {
+                if (i4 == 2) {
+                    lqbVar.setText(ve6.a0("SaveToGalleryVideoHintGroup", null, 2131745635, new Object[0]));
+                    return;
+                }
+                return;
+            }
+        }
+        if (((zx9) arrayList.get(i)).a == 5) {
+            ((mi5) view).setText(((zx9) arrayList.get(i)).d);
+            return;
+        }
+        if (((zx9) arrayList.get(i)).a == 2) {
+            yfc yfcVar = (yfc) view;
+            by9 by9Var = ((zx9) arrayList.get(i)).c;
+            TLObject b2 = saveToGallerySettingsActivity.getMessagesController().b2(by9Var.d);
+            if (b2 instanceof TLRPC.User) {
+                TLRPC.User user = (TLRPC.User) b2;
+                str = user.self ? ve6.M0(2131745621, null) : pw2.m(0, user.first_name, user.last_name);
+            } else {
+                str = b2 instanceof TLRPC.Chat ? ((TLRPC.Chat) b2).title : null;
+            }
+            yfcVar.setSelfAsSavedMessages(true);
+            StringBuilder sb = new StringBuilder();
+            if (by9Var.a()) {
+                if (by9Var.a) {
+                    sb.append(ve6.M0(2131745640, null));
+                }
+                if (by9Var.b) {
+                    if (sb.length() != 0) {
+                        sb.append(", ");
+                    }
+                    long j2 = by9Var.c;
+                    if (j2 <= 0 || j2 >= 4194304000L) {
+                        sb.append(ve6.a0("SaveToGalleryVideos", null, 2131745633, new Object[0]));
+                    } else {
+                        sb.append(ve6.a0("SaveToGalleryVideosUpTo", null, 2131745632, gl.j0(j2, true, false)));
+                    }
+                }
+            } else {
+                sb.append(ve6.M0(2131745641, null));
+            }
+            yfcVar.d(b2, str, sb, i == arrayList.size() - 1 || ((zx9) arrayList.get(i + 1)).a == 2);
+        }
     }
 
-    @Override // android.database.sqlite.SQLiteOpenHelper
-    public final void onUpgrade(SQLiteDatabase sQLiteDatabase, int i, int i2) {
-        if (!this.b) {
-            onConfigure(sQLiteDatabase);
+    @Override // bc9
+    public final yc9 x(ViewGroup viewGroup, int i) {
+        View view;
+        int i2;
+        TLObject M0;
+        int i3;
+        View view2;
+        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.d;
+        View view3 = null;
+        switch (i) {
+            case 1:
+                vpb vpbVar = new vpb(viewGroup.getContext());
+                vpbVar.o(R.drawable.msg_contact_add, ve6.M0(2131747642, null), true);
+                vpbVar.g(ctb.v6, ctb.u6);
+                aub.h(ctb.d6, null, vpbVar);
+                view3 = vpbVar;
+                break;
+            case 2:
+                View yfcVar = new yfc(4, 0, null, viewGroup.getContext(), false, false);
+                aub.h(ctb.d6, null, yfcVar);
+                view = yfcVar;
+                view3 = view;
+                break;
+            case 3:
+                view2 = new oha(viewGroup.getContext(), (mm9) null);
+                view3 = view2;
+                break;
+            case 4:
+                vpb vpbVar2 = new vpb(viewGroup.getContext());
+                vpbVar2.k(ve6.M0(2131747634, null), false);
+                vpbVar2.g(-1, ctb.p7);
+                aub.h(ctb.d6, null, vpbVar2);
+                view2 = vpbVar2;
+                view3 = view2;
+                break;
+            case 5:
+                View mi5Var = new mi5(viewGroup.getContext());
+                aub.h(ctb.d6, null, mi5Var);
+                view2 = mi5Var;
+                view3 = view2;
+                break;
+            case 6:
+                View zpbVar = new zpb(viewGroup.getContext());
+                aub.h(ctb.d6, null, zpbVar);
+                view2 = zpbVar;
+                view3 = view2;
+                break;
+            case 7:
+                view3 = new lqb(viewGroup.getContext());
+                break;
+            case 8:
+                LinearLayout linearLayout = new LinearLayout(saveToGallerySettingsActivity.getParentActivity());
+                linearLayout.setOrientation(1);
+                o3a o3aVar = new o3a(saveToGallerySettingsActivity.getParentActivity());
+                FrameLayout frameLayout = new FrameLayout(saveToGallerySettingsActivity.getParentActivity());
+                ay9 ay9Var = new ay9(saveToGallerySettingsActivity, saveToGallerySettingsActivity.getParentActivity());
+                ay9Var.setTextSize(gl.M(13.0f));
+                ay9Var.setText(gl.j0(524288L, true, false));
+                frameLayout.addView(ay9Var, uxe.e(-2, -2, 83));
+                ay9 ay9Var2 = new ay9(saveToGallerySettingsActivity, saveToGallerySettingsActivity.getParentActivity());
+                ay9Var2.setTextSize(gl.M(13.0f));
+                frameLayout.addView(ay9Var2, uxe.e(-2, -2, 81));
+                ay9 ay9Var3 = new ay9(saveToGallerySettingsActivity, saveToGallerySettingsActivity.getParentActivity());
+                ay9Var3.setTextSize(gl.M(13.0f));
+                ay9Var3.setText(gl.j0(4194304000L, true, false));
+                frameLayout.addView(ay9Var3, uxe.e(-2, -2, 85));
+                linearLayout.addView(frameLayout, uxe.t(-1, 20, 0, 21, 10, 21, 0));
+                linearLayout.addView(o3aVar, uxe.t(-1, 38, 0, 5, 0, 5, 4));
+                long j = saveToGallerySettingsActivity.b0().c;
+                if (j < 0 || j > 4194304000L) {
+                    j = 4194304000L;
+                }
+                o3aVar.setReportChanges(true);
+                o3aVar.setDelegate(new dn2(this, o3aVar, ay9Var, ay9Var2, ay9Var3));
+                o3aVar.setProgress(((float) j) > 7.340032E7f ? m00.B(j - 104857600, 4.0894464E9f, 0.3f, 0.7f) : ((j - 524288) / 1.0433331E8f) * 0.7f);
+                o3aVar.y.n(false, o3aVar.getProgress());
+                aub.h(ctb.d6, null, linearLayout);
+                view = linearLayout;
+                view3 = view;
+                break;
+            case 9:
+                xfc xfcVar = new xfc(saveToGallerySettingsActivity.getParentActivity(), saveToGallerySettingsActivity.getResourceProvider());
+                if (bh3.D(saveToGallerySettingsActivity.b)) {
+                    i3 = ((e) saveToGallerySettingsActivity).currentAccount;
+                    M0 = fg7.s1(i3).X1(Long.valueOf(saveToGallerySettingsActivity.b));
+                } else {
+                    i2 = ((e) saveToGallerySettingsActivity).currentAccount;
+                    M0 = fg7.s1(i2).M0(Long.valueOf(-saveToGallerySettingsActivity.b));
+                }
+                xfcVar.a(null, M0);
+                aub.h(ctb.d6, saveToGallerySettingsActivity.getResourceProvider(), xfcVar);
+                view2 = xfcVar;
+                view3 = view2;
+                break;
+            case 10:
+                view2 = new oha(viewGroup.getContext(), (mm9) null);
+                view3 = view2;
+                break;
         }
-        a(sQLiteDatabase, i, i2);
+        return sw6.h(view3, view3, -1, -2);
     }
 }

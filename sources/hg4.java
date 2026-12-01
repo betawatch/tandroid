@@ -1,90 +1,248 @@
 // default package
 
-import android.text.TextUtils;
+import android.animation.ValueAnimator;
+import android.app.Activity;
 import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_chatlists;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class hg4 extends ka {
-    public View.OnClickListener c;
-    public String d;
-    public String e;
-    public boolean f;
-    public boolean g;
-    public long h;
-    public String i;
-    public short j;
-    public int k;
-    public boolean l;
-    public TL_chatlists.TL_exportedChatlistInvite m;
+public final class hg4 extends sb9 {
+    public final /* synthetic */ ig4 c;
 
-    public static hg4 b(int i, String str, boolean z) {
-        hg4 hg4Var = new hg4(4, false);
-        hg4Var.k = i;
-        hg4Var.d = str;
-        hg4Var.l = z;
-        return hg4Var;
+    public hg4(ig4 ig4Var) {
+        this.c = ig4Var;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public static hg4 c(int i, String str, String str2, boolean z) {
-        hg4 hg4Var = new hg4(1, false);
-        hg4Var.g = z;
-        hg4Var.d = str;
-        hg4Var.i = str2;
-        hg4Var.j = i;
-        return hg4Var;
+    @Override // sb9
+    public final boolean D(yc9 yc9Var) {
+        return yc9Var.f == 4;
     }
 
-    public static hg4 d(String str) {
-        hg4 hg4Var = new hg4(TextUtils.isEmpty(str) ? 3 : 6, false);
-        hg4Var.d = str;
-        return hg4Var;
+    @Override // bc9
+    public final int b() {
+        return this.c.H;
     }
 
-    public final boolean equals(Object obj) {
-        TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite;
-        TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite2;
-        if (this != obj) {
-            if (obj == null || hg4.class != obj.getClass()) {
-                return false;
+    @Override // bc9
+    public final int d(int i) {
+        if (i == 0) {
+            return 0;
+        }
+        ig4 ig4Var = this.c;
+        if (i == ig4Var.O || i == ig4Var.K) {
+            return 2;
+        }
+        if (i == ig4Var.I) {
+            return 3;
+        }
+        if (i < ig4Var.M || i >= ig4Var.N) {
+            return (i == ig4Var.L || i == ig4Var.J) ? 5 : 0;
+        }
+        return 4;
+    }
+
+    @Override // bc9
+    public final void t(yc9 yc9Var, int i) {
+        String str;
+        String str2;
+        TLRPC.Chat chat;
+        ig4 ig4Var = this.c;
+        ArrayList arrayList = ig4Var.f;
+        TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite = ig4Var.d;
+        int i2 = yc9Var.f;
+        View view = yc9Var.a;
+        if (i2 == 0) {
+            ig4Var.Q = (wf4) view;
+            ig4Var.k0();
+            return;
+        }
+        if (i2 == 2) {
+            lqb lqbVar = (lqb) view;
+            if (i != ig4Var.O) {
+                lqbVar.setFixedSize(12);
+                return;
             }
-            hg4 hg4Var = (hg4) obj;
-            int i = this.a;
-            if (i != hg4Var.a) {
-                return false;
-            }
-            if (i == 11) {
-                if (!TextUtils.equals(this.d, hg4Var.d) || !TextUtils.equals(this.e, hg4Var.e)) {
-                    return false;
-                }
+            lqbVar.setFixedSize(0);
+            if (tL_exportedChatlistInvite == null || arrayList.isEmpty()) {
+                lqbVar.setText(ve6.M0(2131750703, null));
+                return;
             } else {
-                if ((i == 0 || i == 1 || i == 3 || i == 4) && !TextUtils.equals(this.d, hg4Var.d)) {
-                    return false;
-                }
-                int i2 = this.a;
-                if (i2 == 0) {
-                    if (this.f != hg4Var.f) {
-                        return false;
-                    }
-                } else if (i2 == 1) {
-                    if (this.h != hg4Var.h || !TextUtils.equals(this.i, hg4Var.i) || this.j != hg4Var.j) {
-                        return false;
-                    }
-                } else if (i2 == 7 && (tL_exportedChatlistInvite = this.m) != (tL_exportedChatlistInvite2 = hg4Var.m)) {
-                    if (!TextUtils.equals(tL_exportedChatlistInvite.url, tL_exportedChatlistInvite2.url)) {
-                        return false;
-                    }
-                    TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite3 = this.m;
-                    boolean z = tL_exportedChatlistInvite3.revoked;
-                    TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite4 = hg4Var.m;
-                    if (z != tL_exportedChatlistInvite4.revoked || !TextUtils.equals(tL_exportedChatlistInvite3.title, tL_exportedChatlistInvite4.title) || this.m.peers.size() != hg4Var.m.peers.size()) {
-                        return false;
-                    }
-                }
+                lqbVar.setText(ve6.M0(2131750704, null));
+                return;
             }
         }
-        return true;
+        if (i2 == 3) {
+            ag4 ag4Var = (ag4) view;
+            String str3 = tL_exportedChatlistInvite == null ? null : tL_exportedChatlistInvite.url;
+            TextView textView = ag4Var.n;
+            dra draVar = ag4Var.c;
+            ImageView imageView = ag4Var.d;
+            wb wbVar = ag4Var.f;
+            wb wbVar2 = ag4Var.h;
+            ag4Var.s = str3;
+            if (str3 != null) {
+                if (str3.startsWith("http://")) {
+                    str3 = str3.substring(7);
+                }
+                if (str3.startsWith("https://")) {
+                    str3 = str3.substring(8);
+                }
+            }
+            draVar.l(str3, false);
+            if (ag4Var.w != (str3 == null ? 0 : 1)) {
+                ValueAnimator valueAnimator = ag4Var.x;
+                if (valueAnimator != null) {
+                    valueAnimator.cancel();
+                    ag4Var.x = null;
+                }
+                float f = str3 != null ? 1.0f : 0.0f;
+                ag4Var.w = f;
+                zf4 zf4Var = ag4Var.e;
+                zf4Var.d = f;
+                zf4Var.invalidate();
+                wbVar.setAlpha(ag4Var.w);
+                wbVar2.setAlpha(ag4Var.w);
+                imageView.setAlpha(ag4Var.w);
+                ag4Var.n.setAlpha(1.0f - ag4Var.w);
+                draVar.setAlpha(ag4Var.w);
+                ag4Var.b.setAlpha(1.0f - ag4Var.w);
+                if (str3 == null) {
+                    textView.setVisibility(0);
+                    imageView.setVisibility(8);
+                    wbVar.setVisibility(8);
+                    wbVar2.setVisibility(8);
+                    return;
+                }
+                textView.setVisibility(8);
+                imageView.setVisibility(0);
+                wbVar.setVisibility(0);
+                wbVar2.setVisibility(0);
+                return;
+            }
+            return;
+        }
+        if (i2 != 4) {
+            if (i2 == 5) {
+                mp4 mp4Var = (mp4) view;
+                if (mp4Var == ig4Var.P) {
+                    ig4Var.P = null;
+                }
+                if (i == ig4Var.J) {
+                    mp4Var.b(ve6.M0(2131748895, null), false);
+                    mp4Var.a("", null);
+                    return;
+                }
+                ig4Var.P = mp4Var;
+                if (tL_exportedChatlistInvite != null && !arrayList.isEmpty()) {
+                    ig4Var.j0(false);
+                    return;
+                } else {
+                    mp4Var.b(ve6.M0(2131750710, null), false);
+                    mp4Var.a("", null);
+                    return;
+                }
+            }
+            return;
+        }
+        bg5 bg5Var = (bg5) view;
+        Long l = (Long) ig4Var.h.get(i - ig4Var.M);
+        long longValue = l.longValue();
+        if (longValue >= 0) {
+            TLRPC.User X1 = ig4Var.getMessagesController().X1(l);
+            str = X1 != null ? ogc.r(X1) : null;
+            str2 = null;
+            chat = X1;
+        } else {
+            TLRPC.Chat M0 = ig4Var.getMessagesController().M0(Long.valueOf(-longValue));
+            if (M0 != null) {
+                str = M0.title;
+                if (M0.participants_count != 0) {
+                    boolean V = ae2.V(M0);
+                    int i3 = M0.participants_count;
+                    if (V) {
+                        str2 = ve6.H(',', "Subscribers", i3);
+                        chat = M0;
+                    } else {
+                        str2 = ve6.H(',', "Members", i3);
+                        chat = M0;
+                    }
+                } else if (ae2.V(M0)) {
+                    str2 = ve6.N0("ChannelPublic");
+                    chat = M0;
+                } else {
+                    str2 = ve6.N0("MegaPublic");
+                    chat = M0;
+                }
+            } else {
+                str = null;
+                str2 = null;
+                chat = M0;
+            }
+        }
+        if (arrayList.contains(l)) {
+            bg5Var.setForbiddenCheck(false);
+            bg5Var.c(ig4Var.e.contains(l), false);
+        } else {
+            bg5Var.setForbiddenCheck(true);
+            bg5Var.c(false, false);
+            if (chat instanceof TLRPC.User) {
+                str2 = ((TLRPC.User) chat).bot ? ve6.M0(2131750728, null) : ve6.M0(2131750696, null);
+            } else if (chat instanceof TLRPC.Chat) {
+                str2 = ae2.V(chat) ? ve6.M0(2131750726, null) : ve6.M0(2131750715, null);
+            }
+        }
+        bg5Var.setTag(l);
+        bg5Var.d(chat, str, str2);
+    }
+
+    @Override // bc9
+    public final yc9 x(ViewGroup viewGroup, int i) {
+        View view;
+        ig4 ig4Var = this.c;
+        View view2 = null;
+        if (i != 0) {
+            if (i == 2) {
+                view2 = new lqb(ig4Var.getParentActivity());
+            } else if (i == 3) {
+                View gg4Var = new gg4(this, ig4Var.getParentActivity(), ig4Var);
+                gg4Var.setLayoutParams(new kc9(-1, -2));
+                aub.h(ctb.d6, null, gg4Var);
+                view2 = gg4Var;
+            } else if (i == 4) {
+                View bg5Var = new bg5(ig4Var.getParentActivity(), 1, 0, false);
+                aub.h(ctb.d6, null, bg5Var);
+                view = bg5Var;
+            } else if (i == 5) {
+                View mp4Var = new mp4(ig4Var.getParentActivity());
+                aub.h(ctb.d6, null, mp4Var);
+                view = mp4Var;
+            }
+            return new db9(view2);
+        }
+        Activity parentActivity = ig4Var.getParentActivity();
+        wf4 wf4Var = new wf4(parentActivity);
+        u69 u69Var = new u69(parentActivity);
+        u69Var.f(R.raw.folder_share, 90, 90, null);
+        u69Var.setScaleType(ImageView.ScaleType.CENTER);
+        u69Var.d();
+        u69Var.setImportantForAccessibility(2);
+        wf4Var.addView(u69Var, uxe.d(90, 90.0f, 49, 0.0f, 14.0f, 0.0f, 0.0f));
+        rua ruaVar = new rua(parentActivity);
+        wf4Var.a = ruaVar;
+        aub.X(ruaVar, ctb.B6, null);
+        ruaVar.setTextSize(1, 14.0f);
+        ruaVar.setGravity(17);
+        ruaVar.setLines(2);
+        wf4Var.addView(ruaVar, uxe.d(-1, -2.0f, 49, 40.0f, 121.0f, 40.0f, 24.0f));
+        view = wf4Var;
+        view2 = view;
+        return new db9(view2);
     }
 }

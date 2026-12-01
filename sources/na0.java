@@ -1,45 +1,74 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class na0 {
+public final class na0 extends lh6 {
     public final long a;
     public final long b;
-    public final long c;
+    public final j80 c;
+    public final Integer d;
+    public final String e;
+    public final ArrayList f;
 
-    public na0(long j, long j2, long j3) {
+    public na0(long j, long j2, j80 j80Var, Integer num, String str, ArrayList arrayList) {
+        g39 g39Var = g39.a;
         this.a = j;
         this.b = j2;
-        this.c = j3;
+        this.c = j80Var;
+        this.d = num;
+        this.e = str;
+        this.f = arrayList;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof na0) {
-            na0 na0Var = (na0) obj;
-            if (this.a == na0Var.a && this.b == na0Var.b && this.c == na0Var.c) {
-                return true;
-            }
+        if (!(obj instanceof lh6)) {
+            return false;
         }
-        return false;
+        na0 na0Var = (na0) ((lh6) obj);
+        if (this.a != na0Var.a || this.b != na0Var.b || !this.c.equals(na0Var.c)) {
+            return false;
+        }
+        Integer num = na0Var.d;
+        Integer num2 = this.d;
+        if (num2 == null) {
+            if (num != null) {
+                return false;
+            }
+        } else if (!num2.equals(num)) {
+            return false;
+        }
+        String str = na0Var.e;
+        String str2 = this.e;
+        if (str2 == null) {
+            if (str != null) {
+                return false;
+            }
+        } else if (!str2.equals(str)) {
+            return false;
+        }
+        if (!this.f.equals(na0Var.f)) {
+            return false;
+        }
+        Object obj2 = g39.a;
+        return obj2.equals(obj2);
     }
 
     public final int hashCode() {
         long j = this.a;
         long j2 = this.b;
-        int i = (((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003;
-        long j3 = this.c;
-        return i ^ ((int) ((j3 >>> 32) ^ j3));
+        int hashCode = (((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.c.hashCode()) * 1000003;
+        Integer num = this.d;
+        int hashCode2 = (hashCode ^ (num == null ? 0 : num.hashCode())) * 1000003;
+        String str = this.e;
+        return ((((hashCode2 ^ (str != null ? str.hashCode() : 0)) * 1000003) ^ this.f.hashCode()) * 1000003) ^ g39.a.hashCode();
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("StartupTime{epochMillis=");
-        sb.append(this.a);
-        sb.append(", elapsedRealtime=");
-        sb.append(this.b);
-        sb.append(", uptimeMillis=");
-        return uv6.q(sb, this.c, "}");
+        return "LogRequest{requestTimeMs=" + this.a + ", requestUptimeMs=" + this.b + ", clientInfo=" + this.c + ", logSource=" + this.d + ", logSourceName=" + this.e + ", logEvents=" + this.f + ", qosTier=" + g39.a + "}";
     }
 }

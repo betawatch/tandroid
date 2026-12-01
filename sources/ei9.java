@@ -1,28 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class ei9 extends mx5 {
-    public final nx5 e;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ei9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hi9 b;
 
-    public ei9(nx5 nx5Var) {
-        this.e = nx5Var;
+    public /* synthetic */ ei9(hi9 hi9Var, byte b) {
+        this.a = b;
+        this.b = hi9Var;
     }
 
-    @Override // mx5
-    public final boolean k() {
-        return false;
-    }
-
-    @Override // mx5
-    public final void l(Throwable th) {
-        Object v = j().v();
-        boolean z = v instanceof iq2;
-        nx5 nx5Var = this.e;
-        if (z) {
-            nx5Var.resumeWith(e2f.a(((iq2) v).a));
-        } else {
-            nx5Var.resumeWith(sjd.a(v));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        hi9 hi9Var = this.b;
+        switch (b) {
+            case 0:
+                hi9Var.T0();
+                break;
+            default:
+                hi9Var.Z1.O(true);
+                gl.e3(new ei9(hi9Var, (byte) 0), 150L);
+                break;
         }
     }
 }

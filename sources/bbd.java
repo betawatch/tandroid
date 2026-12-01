@@ -1,34 +1,39 @@
 // default package
 
-import java.util.Arrays;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class bbd {
-    public final ho a;
-    public final l94 b;
+public abstract class bbd implements Runnable {
+    private final TaskCompletionSource a;
 
-    public /* synthetic */ bbd(ho hoVar, l94 l94Var) {
-        this.a = hoVar;
-        this.b = l94Var;
+    public bbd() {
+        this.a = null;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof bbd)) {
-            return false;
+    public void a(Exception exc) {
+        TaskCompletionSource taskCompletionSource = this.a;
+        if (taskCompletionSource != null) {
+            taskCompletionSource.trySetException(exc);
         }
-        bbd bbdVar = (bbd) obj;
-        return nze.a(this.a, bbdVar.a) && nze.a(this.b, bbdVar.b);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
+    public abstract void b();
+
+    public final TaskCompletionSource c() {
+        return this.a;
     }
 
-    public final String toString() {
-        wn4 wn4Var = new wn4(this);
-        wn4Var.a(this.a, "key");
-        wn4Var.a(this.b, "feature");
-        return wn4Var.toString();
+    @Override // java.lang.Runnable
+    public final void run() {
+        try {
+            b();
+        } catch (Exception e) {
+            a(e);
+        }
+    }
+
+    public bbd(TaskCompletionSource taskCompletionSource) {
+        this.a = taskCompletionSource;
     }
 }

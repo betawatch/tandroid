@@ -1,98 +1,29 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Rect;
-import android.view.KeyEvent;
-import android.view.MotionEvent;
-import org.telegram.ui.Components.AnimatedPhoneNumberEditText;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class wj6 extends AnimatedPhoneNumberEditText {
-    public final /* synthetic */ byte d2;
-    public final /* synthetic */ zj6 e2;
+public final /* synthetic */ class wj6 implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bk6 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ wj6(zj6 zj6Var, Context context, byte b) {
-        super(context);
-        this.d2 = b;
-        this.e2 = zj6Var;
+    public /* synthetic */ wj6(bk6 bk6Var, byte b) {
+        this.a = b;
+        this.b = bk6Var;
     }
 
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
-    public final void onFocusChanged(boolean z, int i, Rect rect) {
-        byte b = this.d2;
-        float f = 1.0f;
-        zj6 zj6Var = this.e2;
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        bk6 bk6Var = this.b;
         switch (b) {
             case 0:
-                super.onFocusChanged(z, i, rect);
-                nx7 nx7Var = zj6Var.f;
-                if (!z && !zj6Var.b.isFocused()) {
-                    f = 0.0f;
-                }
-                nx7Var.b(f, f, true);
-                if (z) {
-                    zj6Var.h0.c.setEditText(this);
-                    break;
-                }
+                bk6Var.v0.finishFragment();
                 break;
             default:
-                super.onFocusChanged(z, i, rect);
-                ak6 ak6Var = zj6Var.h0;
-                nx7 nx7Var2 = zj6Var.f;
-                if (!z && !zj6Var.a.isFocused()) {
-                    f = 0.0f;
-                }
-                nx7Var2.b(f, f, true);
-                if (!z) {
-                    if (zj6Var.F == 2) {
-                        zj6Var.setCountryButtonText(null);
-                        break;
-                    }
-                } else {
-                    ak6Var.c.setEditText(this);
-                    ak6Var.c.setDispatchBackWhenEmpty(true);
-                    if (zj6Var.F == 2) {
-                        zj6Var.setCountryButtonText(xd6.M0(2131742409, null));
-                        break;
-                    }
-                }
+                bk6Var.v0.finishFragment();
                 break;
         }
-    }
-
-    @Override // android.widget.TextView, android.view.View, android.view.KeyEvent.Callback
-    public final boolean onKeyDown(int i, KeyEvent keyEvent) {
-        switch (this.d2) {
-            case 1:
-                zj6 zj6Var = this.e2;
-                wj6 wj6Var = zj6Var.a;
-                if (i == 67 && zj6Var.b.length() == 0) {
-                    wj6Var.requestFocus();
-                    wj6Var.setSelection(wj6Var.length());
-                    wj6Var.dispatchKeyEvent(keyEvent);
-                }
-                return super.onKeyDown(i, keyEvent);
-            default:
-                return super.onKeyDown(i, keyEvent);
-        }
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.d2) {
-            case 1:
-                if (motionEvent.getAction() == 0) {
-                    ak6 ak6Var = this.e2.h0;
-                    short s = ak6.A0;
-                    if (!ak6Var.L1(this)) {
-                        clearFocus();
-                        requestFocus();
-                    }
-                }
-                break;
-        }
-        return super.onTouchEvent(motionEvent);
     }
 }

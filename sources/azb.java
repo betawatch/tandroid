@@ -1,58 +1,159 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import java.util.Locale;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public enum azb extends p0c {
-    public azb() {
-        super("BeforeAttributeName", 33);
+public abstract class azb extends lx5 {
+    public String e;
+    public String f;
+    public String g;
+    public final StringBuilder h;
+    public String i;
+    public boolean j;
+    public boolean k;
+    public boolean l;
+    public ry m;
+
+    public azb(int i) {
+        super(i, (byte) 2);
+        this.h = new StringBuilder();
+        this.j = false;
+        this.k = false;
+        this.l = false;
     }
 
-    @Override // p0c
-    public final void c(zxb zxbVar, kk1 kk1Var) {
-        char d = kk1Var.d();
-        bzb bzbVar = p0c.Y;
-        if (d == 0) {
-            zxbVar.m(this);
-            zxbVar.i.A();
-            kk1Var.q();
-            zxbVar.c = bzbVar;
-            return;
+    public final void A() {
+        if (this.m == null) {
+            this.m = new ry();
         }
-        if (d != ' ') {
-            if (d != '\"' && d != '\'') {
-                if (d == '/') {
-                    zxbVar.c = p0c.f0;
-                    return;
+        String str = this.g;
+        StringBuilder sb = this.h;
+        if (str != null) {
+            String trim = str.trim();
+            this.g = trim;
+            if (trim.length() > 0) {
+                String sb2 = this.k ? sb.length() > 0 ? sb.toString() : this.i : this.j ? "" : null;
+                ry ryVar = this.m;
+                String str2 = this.g;
+                int h = ryVar.h(str2);
+                if (h != -1) {
+                    ryVar.c[h] = sb2;
+                } else {
+                    int i = ryVar.a;
+                    int i2 = i + 1;
+                    if (i2 < i) {
+                        ue6.j("Must be true");
+                        return;
+                    }
+                    String[] strArr = ryVar.b;
+                    int length = strArr.length;
+                    if (length < i2) {
+                        int i3 = length >= 4 ? i << 1 : 4;
+                        if (i2 <= i3) {
+                            i2 = i3;
+                        }
+                        String[] strArr2 = new String[i2];
+                        System.arraycopy(strArr, 0, strArr2, 0, Math.min(strArr.length, i2));
+                        ryVar.b = strArr2;
+                        String[] strArr3 = ryVar.c;
+                        String[] strArr4 = new String[i2];
+                        System.arraycopy(strArr3, 0, strArr4, 0, Math.min(strArr3.length, i2));
+                        ryVar.c = strArr4;
+                    }
+                    String[] strArr5 = ryVar.b;
+                    int i4 = ryVar.a;
+                    strArr5[i4] = str2;
+                    ryVar.c[i4] = sb2;
+                    ryVar.a = i4 + 1;
                 }
-                kyb kybVar = p0c.a;
-                if (d == 65535) {
-                    zxbVar.l(this);
-                    zxbVar.c = kybVar;
-                    return;
-                }
-                if (d == '\t' || d == '\n' || d == '\f' || d == '\r') {
-                    return;
-                }
-                switch (d) {
-                    case lq7.w0 /* 60 */:
-                    case lq7.x0 /* 61 */:
-                        break;
-                    case lq7.y0 /* 62 */:
-                        zxbVar.k();
-                        zxbVar.c = kybVar;
-                        break;
-                    default:
-                        zxbVar.i.A();
-                        kk1Var.q();
-                        zxbVar.c = bzbVar;
-                        break;
-                }
-                return;
             }
-            zxbVar.m(this);
-            zxbVar.i.A();
-            zxbVar.i.u(d);
-            zxbVar.c = bzbVar;
         }
+        this.g = null;
+        this.j = false;
+        this.k = false;
+        lx5.t(sb);
+        this.i = null;
+    }
+
+    @Override // lx5
+    /* renamed from: B, reason: merged with bridge method [inline-methods] */
+    public azb s() {
+        this.e = null;
+        this.f = null;
+        this.g = null;
+        lx5.t(this.h);
+        this.i = null;
+        this.j = false;
+        this.k = false;
+        this.l = false;
+        this.m = null;
+        return this;
+    }
+
+    public final void u(char c) {
+        String valueOf = String.valueOf(c);
+        String str = this.g;
+        if (str != null) {
+            valueOf = str.concat(valueOf);
+        }
+        this.g = valueOf;
+    }
+
+    public final void v(char c) {
+        this.k = true;
+        String str = this.i;
+        StringBuilder sb = this.h;
+        if (str != null) {
+            sb.append(str);
+            this.i = null;
+        }
+        sb.append(c);
+    }
+
+    public final void w(String str) {
+        this.k = true;
+        String str2 = this.i;
+        StringBuilder sb = this.h;
+        if (str2 != null) {
+            sb.append(str2);
+            this.i = null;
+        }
+        if (sb.length() == 0) {
+            this.i = str;
+        } else {
+            sb.append(str);
+        }
+    }
+
+    public final void x(int[] iArr) {
+        this.k = true;
+        String str = this.i;
+        StringBuilder sb = this.h;
+        if (str != null) {
+            sb.append(str);
+            this.i = null;
+        }
+        for (int i : iArr) {
+            sb.appendCodePoint(i);
+        }
+    }
+
+    public final void y(String str) {
+        String str2 = this.e;
+        if (str2 != null) {
+            str = str2.concat(str);
+        }
+        this.e = str;
+        this.f = str != null ? str.toLowerCase(Locale.ENGLISH) : "";
+    }
+
+    public final String z() {
+        String str = this.e;
+        if (str != null && str.length() != 0) {
+            return this.e;
+        }
+        ue6.j("Must be false");
+        return null;
     }
 }

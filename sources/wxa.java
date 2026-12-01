@@ -1,40 +1,76 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class wxa extends FrameLayout {
-    public final int[] a;
-    public final /* synthetic */ xxa b;
+public final /* synthetic */ class wxa implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ wza b;
+    public final /* synthetic */ TLRPC.TL_error c;
+    public final /* synthetic */ TwoStepVerificationActivity d;
+    public final /* synthetic */ TLObject e;
+    public final /* synthetic */ boolean f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wxa(xxa xxaVar, Context context) {
-        super(context);
-        this.b = xxaVar;
-        this.a = new int[2];
+    public /* synthetic */ wxa(wza wzaVar, TLObject tLObject, TwoStepVerificationActivity twoStepVerificationActivity, boolean z, TLRPC.TL_error tL_error) {
+        this.b = wzaVar;
+        this.e = tLObject;
+        this.d = twoStepVerificationActivity;
+        this.f = z;
+        this.c = tL_error;
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        FrameLayout frameLayout;
-        super.onLayout(z, i, i2, i3, i4);
-        xxa xxaVar = this.b;
-        ck5 ck5Var = xxaVar.i;
-        if (ck5Var == null || ck5Var.d.getChildCount() < 2 || xxaVar.u == null || (frameLayout = xxaVar.n) == null) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 0;
+        boolean z = this.f;
+        TLObject tLObject = this.e;
+        TwoStepVerificationActivity twoStepVerificationActivity = this.d;
+        TLRPC.TL_error tL_error = this.c;
+        wza wzaVar = this.b;
+        switch (b) {
+            case 0:
+                if (!(tLObject instanceof TL_account.tmpPassword)) {
+                    wzaVar.K1(tL_error, twoStepVerificationActivity, z);
+                    break;
+                } else {
+                    TL_account.tmpPassword tmppassword = (TL_account.tmpPassword) tLObject;
+                    bgc.h(wzaVar.a).y = tmppassword;
+                    bgc.h(wzaVar.a).u(false);
+                    wzaVar.x1(tmppassword.tmp_password, twoStepVerificationActivity, z, null);
+                    break;
+                }
+            default:
+                if (tL_error == null && twoStepVerificationActivity != null) {
+                    TL_account.Password password = (TL_account.Password) tLObject;
+                    twoStepVerificationActivity.J = password;
+                    TwoStepVerificationActivity.e0(password);
+                    TLRPC.TL_inputCheckPasswordSRP d0 = twoStepVerificationActivity.d0();
+                    TL_account.getTmpPassword gettmppassword = new TL_account.getTmpPassword();
+                    gettmppassword.password = d0;
+                    gettmppassword.period = 600;
+                    ConnectionsManager.getInstance(wzaVar.a).sendRequest(gettmppassword, new qxa(wzaVar, twoStepVerificationActivity, z, b2));
+                    break;
+                } else {
+                    if (twoStepVerificationActivity != null) {
+                        twoStepVerificationActivity.s0();
+                    }
+                    p31.c0(tL_error != null ? tL_error.text : "NULL_ERROR");
+                    break;
+                }
         }
-        int[] iArr = this.a;
-        frameLayout.getLocationInWindow(iArr);
-        float translationX = iArr[0] - xxaVar.n.getTranslationX();
-        float translationY = iArr[1] - xxaVar.n.getTranslationY();
-        View childAt = ck5Var.d.getChildAt(1);
-        childAt.getLocationInWindow(iArr);
-        float translationX2 = iArr[0] - childAt.getTranslationX();
-        float translationY2 = iArr[1] - childAt.getTranslationY();
-        xxaVar.u.setTranslationY(((translationY2 - translationY) - r8.getMeasuredHeight()) - ck5Var.getMeasuredHeight());
-        xxaVar.u.p(0.0f, ((childAt.getMeasuredWidth() / 2.0f) + (translationX2 - translationX)) - hl.M(12.0f));
+    }
+
+    public /* synthetic */ wxa(wza wzaVar, TLRPC.TL_error tL_error, TwoStepVerificationActivity twoStepVerificationActivity, TLObject tLObject, boolean z) {
+        this.b = wzaVar;
+        this.c = tL_error;
+        this.d = twoStepVerificationActivity;
+        this.e = tLObject;
+        this.f = z;
     }
 }

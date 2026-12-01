@@ -1,226 +1,120 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.e;
+import android.net.Uri;
+import java.io.IOException;
+import java.net.DatagramPacket;
+import java.net.DatagramSocket;
+import java.net.InetAddress;
+import java.net.InetSocketAddress;
+import java.net.MulticastSocket;
+import java.net.SocketTimeoutException;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public class odc extends ra9 {
-    public e76 f3;
-    public final jdc g3;
-    public pw5 h3;
-    public boolean i3;
-    public boolean j3;
-    public boolean k3;
-    public ub9 l3;
-    public boolean m3;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class odc extends cg0 {
+    public final byte[] a;
+    public final DatagramPacket b;
+    public Uri c;
+    public DatagramSocket d;
+    public MulticastSocket e;
+    public InetAddress f;
+    public boolean h;
+    public int n;
 
-    public odc(Context context, int i, int i2, boolean z, ggc ggcVar, lgc lgcVar, mgc mgcVar, trb trbVar, int i3, int i4) {
-        super(context, trbVar);
-        byte b = 1;
-        this.m3 = true;
-        byte b2 = 0;
-        if (i3 == -1) {
-            yf2 yf2Var = new yf2(this, i4);
-            this.f3 = yf2Var;
-            setLayoutManager(yf2Var);
-        } else {
-            mdc mdcVar = new mdc(this, i3, b2);
-            mdcVar.O = new tka(this, mdcVar, b);
-            this.f3 = mdcVar;
-            setLayoutManager(mdcVar);
-        }
-        jdc jdcVar = new jdc(this, context, i, i2, z, ggcVar, trbVar);
-        this.g3 = jdcVar;
-        setAdapter(jdcVar);
-        if (lgcVar != null) {
-            setOnItemClickListener(new r0a(this, lgcVar, (byte) 18));
-        }
-        if (mgcVar != null) {
-            setOnItemLongClickListener(new r0a(this, mgcVar, (byte) 19));
-        }
-        ndc ndcVar = new ndc(this);
-        ndcVar.m = false;
-        ndcVar.C = false;
-        ndcVar.o(v43.h);
-        ndcVar.n(350L);
-        setItemAnimator(ndcVar);
+    public odc() {
+        super(true);
+        byte[] bArr = new byte[2000];
+        this.a = bArr;
+        this.b = new DatagramPacket(bArr, 0, 2000);
     }
 
-    public final void C1(boolean z) {
-        if (this.k3 == z) {
-            return;
-        }
-        this.k3 = z;
-        this.g3.O = z;
-        hl.e0(this, new hl9(this, (byte) 23));
-    }
-
-    public final int D1(int i) {
-        int i2 = 0;
-        while (true) {
-            jdc jdcVar = this.g3;
-            if (i2 >= jdcVar.E.size()) {
-                return -1;
+    @Override // n83
+    public final void close() {
+        this.c = null;
+        MulticastSocket multicastSocket = this.e;
+        if (multicastSocket != null) {
+            try {
+                InetAddress inetAddress = this.f;
+                inetAddress.getClass();
+                multicastSocket.leaveGroup(inetAddress);
+            } catch (IOException unused) {
             }
-            acc G = jdcVar.G(i2);
-            if (G != null && G.d == i) {
-                return i2;
-            }
-            i2++;
+            this.e = null;
+        }
+        DatagramSocket datagramSocket = this.d;
+        if (datagramSocket != null) {
+            datagramSocket.close();
+            this.d = null;
+        }
+        this.f = null;
+        this.n = 0;
+        if (this.h) {
+            this.h = false;
+            transferEnded();
         }
     }
 
-    public final View E1(int i) {
-        int i2 = 0;
-        while (true) {
-            jdc jdcVar = this.g3;
-            if (i2 >= jdcVar.E.size()) {
-                i2 = -1;
-                break;
+    @Override // n83
+    public final Uri getUri() {
+        return this.c;
+    }
+
+    @Override // n83
+    public final long open(t83 t83Var) {
+        Uri uri = t83Var.a;
+        this.c = uri;
+        String host = uri.getHost();
+        host.getClass();
+        int port = this.c.getPort();
+        transferInitializing(t83Var);
+        try {
+            this.f = InetAddress.getByName(host);
+            InetSocketAddress inetSocketAddress = new InetSocketAddress(this.f, port);
+            if (this.f.isMulticastAddress()) {
+                MulticastSocket multicastSocket = new MulticastSocket(inetSocketAddress);
+                this.e = multicastSocket;
+                multicastSocket.joinGroup(this.f);
+                this.d = this.e;
+            } else {
+                this.d = new DatagramSocket(inetSocketAddress);
             }
-            acc G = jdcVar.G(i2);
-            if (G != null && G.d == i) {
-                break;
-            }
-            i2++;
+            this.d.setSoTimeout(8000);
+            this.h = true;
+            transferStarted(t83Var);
+            return -1L;
+        } catch (IOException e) {
+            throw new ndc(e, 2001);
+        } catch (SecurityException e2) {
+            throw new ndc(e2, 2006);
         }
-        return X0(i2);
     }
 
-    public final View F1(Object obj) {
-        int i = 0;
-        while (true) {
-            jdc jdcVar = this.g3;
-            if (i >= jdcVar.E.size()) {
-                i = -1;
-                break;
-            }
-            acc G = jdcVar.G(i);
-            if (G != null && G.H == obj) {
-                break;
-            }
-            i++;
+    @Override // f83
+    public final int read(byte[] bArr, int i, int i2) {
+        if (i2 == 0) {
+            return 0;
         }
-        return X0(i);
-    }
-
-    public boolean G1() {
-        return false;
-    }
-
-    public final void H1(ggc ggcVar, boolean z) {
-        this.j3 = z;
-        pw5 pw5Var = new pw5(new r10(this, (byte) 8));
-        this.h3 = pw5Var;
-        pw5Var.h(this);
-        this.g3.N = ggcVar;
-    }
-
-    @Override // ra9, android.view.ViewGroup, android.view.View
-    public void dispatchDraw(Canvas canvas) {
-        if (!f1()) {
-            jdc jdcVar = this.g3;
-            ArrayList arrayList = jdcVar.H;
-            for (int i = 0; i < arrayList.size(); i++) {
-                gdc gdcVar = (gdc) arrayList.get(i);
-                int i2 = gdcVar.b;
-                if (i2 >= 0) {
-                    int i3 = gdcVar.a;
-                    int v0 = xrb.v0(jdcVar.n ? xrb.h5 : xrb.d6, jdcVar.x);
-                    if (i2 >= i3 && i3 >= 0 && i2 >= 0) {
-                        int i4 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                        int i5 = TLObject.FLAG_31;
-                        for (int i6 = 0; i6 < getChildCount(); i6++) {
-                            View childAt = getChildAt(i6);
-                            if (childAt != null) {
-                                int S = RecyclerView.S(childAt);
-                                int top = childAt.getTop();
-                                if (S >= i3 && S <= i2) {
-                                    i4 = Math.min(top, i4);
-                                    i5 = Math.max((int) ((childAt.getAlpha() * childAt.getHeight()) + top), i5);
-                                }
-                            }
-                        }
-                        if (i4 < i5) {
-                            Paint paint = this.t2;
-                            if (paint == null) {
-                                paint = new Paint(1);
-                                this.t2 = paint;
-                            }
-                            paint.setColor(v0);
-                            canvas.drawRect(0.0f, i4, getWidth(), i5, this.t2);
-                        }
-                    }
-                }
+        int i3 = this.n;
+        DatagramPacket datagramPacket = this.b;
+        if (i3 == 0) {
+            try {
+                DatagramSocket datagramSocket = this.d;
+                datagramSocket.getClass();
+                datagramSocket.receive(datagramPacket);
+                int length = datagramPacket.getLength();
+                this.n = length;
+                bytesTransferred(length);
+            } catch (SocketTimeoutException e) {
+                throw new ndc(e, 2002);
+            } catch (IOException e2) {
+                throw new ndc(e2, 2001);
             }
         }
-        super.dispatchDraw(canvas);
-    }
-
-    public int getSpanCount() {
-        e76 e76Var = this.f3;
-        if (e76Var instanceof b84) {
-            return ((b84) e76Var).J;
-        }
-        return -1;
-    }
-
-    public void setReorderLongPressEnabled(boolean z) {
-        this.m3 = z;
-    }
-
-    public void setSpanCount(int i) {
-        e76 e76Var = this.f3;
-        if (e76Var instanceof b84) {
-            ((b84) e76Var).x1(i);
-            return;
-        }
-        if (e76Var == null || i == -1) {
-            return;
-        }
-        getContext();
-        mdc mdcVar = new mdc(this, i, (byte) 1);
-        mdcVar.O = new tka(this, mdcVar, (byte) 2);
-        this.f3 = mdcVar;
-        setLayoutManager(mdcVar);
-    }
-
-    @Override // ra9
-    public final void v1(int i, float f, boolean z) {
-        w1(new u12(this, (byte) 11), new sb((byte) 13), i, f, z);
-    }
-
-    public void I1() {
-    }
-
-    public void J1() {
-    }
-
-    public void K1(ub9 ub9Var) {
-    }
-
-    public void L1(ub9 ub9Var) {
-    }
-
-    public void M1(ub9 ub9Var) {
-    }
-
-    public void N1() {
-    }
-
-    public odc(Context context, int i, int i2, boolean z, ggc ggcVar, lgc lgcVar, mgc mgcVar, trb trbVar) {
-        this(context, i, i2, z, ggcVar, lgcVar, mgcVar, trbVar, -1, 1);
-    }
-
-    public odc(e eVar, ggc ggcVar, lgc lgcVar, mgc mgcVar) {
-        this(eVar.getContext(), eVar.getCurrentAccount(), eVar.getClassGuid(), false, ggcVar, lgcVar, mgcVar, eVar.getResourceProvider());
+        int length2 = datagramPacket.getLength();
+        int i4 = this.n;
+        int min = Math.min(i4, i2);
+        System.arraycopy(this.a, length2 - i4, bArr, i, min);
+        this.n -= min;
+        return min;
     }
 }

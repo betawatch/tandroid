@@ -1,76 +1,92 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import java.lang.reflect.Array;
+import java.util.ArrayList;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gva implements ngc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sya b;
+public final class gva extends cl1 {
+    public long[] l;
+    public long[][] m;
+    public int n;
 
-    public /* synthetic */ gva(sya syaVar, byte b) {
-        this.a = b;
-        this.b = syaVar;
+    public gva(cl1 cl1Var, long j) {
+        this.d = new ArrayList();
+        this.e = 0L;
+        this.f = Long.MAX_VALUE;
+        this.g = 0.0f;
+        this.h = 0.0f;
+        this.i = 0;
+        this.j = 0;
+        int binarySearch = Arrays.binarySearch(cl1Var.a, j);
+        int i = binarySearch - 4;
+        int i2 = binarySearch + 4;
+        if (i < 0) {
+            i2 += -i;
+            i = 0;
+        }
+        long[] jArr = cl1Var.a;
+        if (i2 > jArr.length - 1) {
+            i -= i2 - jArr.length;
+            i2 = jArr.length - 1;
+        }
+        i = i < 0 ? 0 : i;
+        int i3 = (i2 - i) + 1;
+        this.a = new long[i3];
+        this.b = new float[i3];
+        this.d = new ArrayList();
+        for (int i4 = 0; i4 < cl1Var.d.size(); i4++) {
+            bl1 bl1Var = new bl1();
+            bl1Var.a = new long[i3];
+            bl1Var.c = ((bl1) cl1Var.d.get(i4)).c;
+            bl1Var.d = ((bl1) cl1Var.d.get(i4)).d;
+            bl1Var.g = ((bl1) cl1Var.d.get(i4)).g;
+            bl1Var.h = ((bl1) cl1Var.d.get(i4)).h;
+            bl1Var.i = ((bl1) cl1Var.d.get(i4)).i;
+            this.d.add(bl1Var);
+        }
+        int i5 = 0;
+        while (i <= i2) {
+            this.a[i5] = cl1Var.a[i];
+            for (int i6 = 0; i6 < this.d.size(); i6++) {
+                ((bl1) this.d.get(i6)).a[i5] = ((bl1) cl1Var.d.get(i6)).a[i];
+            }
+            i5++;
+            i++;
+        }
+        this.k = 86400000L;
+        e();
     }
 
-    @Override // ngc
-    public final void a(Object obj) {
-        TLRPC.Message message;
-        byte b = this.a;
-        sya syaVar = this.b;
-        switch (b) {
-            case 0:
-                ((Boolean) obj).booleanValue();
-                syaVar.dismiss();
-                break;
-            case 1:
-                if (((Boolean) obj).booleanValue()) {
-                    syaVar.O0 = true;
+    @Override // cl1
+    public final void e() {
+        super.e();
+        this.n = 0;
+        int length = this.b.length;
+        int size = this.d.size();
+        int max = Math.max(1, Math.round(length / 140.0f));
+        int i = length / max;
+        this.m = (long[][]) Array.newInstance((Class<?>) Long.TYPE, size, i);
+        long[] jArr = new long[size];
+        for (int i2 = 0; i2 < length; i2++) {
+            for (int i3 = 0; i3 < size; i3++) {
+                long j = ((bl1) this.d.get(i3)).a[i2];
+                if (j > jArr[i3]) {
+                    jArr[i3] = j;
                 }
-                syaVar.dismiss();
-                break;
-            case 2:
-                TL_stars.starGiftUpgradePreview stargiftupgradepreview = (TL_stars.starGiftUpgradePreview) obj;
-                if (stargiftupgradepreview != null) {
-                    syaVar.m3 = stargiftupgradepreview.sample_attributes;
-                    syaVar.n3 = stargiftupgradepreview.prices;
-                    syaVar.o3 = stargiftupgradepreview.next_prices;
-                    syaVar.f2();
-                    break;
-                } else {
-                    syaVar.getClass();
-                    break;
+            }
+            if (i2 % max == 0) {
+                for (int i4 = 0; i4 < size; i4++) {
+                    this.m[i4][this.n] = jArr[i4];
+                    jArr[i4] = 0;
                 }
-            default:
-                TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) obj;
-                syaVar.I2 = false;
-                syaVar.J2 = true;
-                if (savedStarGift != null) {
-                    syaVar.k3 = Boolean.valueOf(savedStarGift.unsaved);
-                    a77 a77Var = syaVar.C2;
-                    if (a77Var != null && (message = a77Var.k) != null) {
-                        TLRPC.MessageAction messageAction = message.action;
-                        if (messageAction instanceof TLRPC.TL_messageActionStarGiftUnique) {
-                            TLRPC.TL_messageActionStarGiftUnique tL_messageActionStarGiftUnique = (TLRPC.TL_messageActionStarGiftUnique) messageAction;
-                            boolean z = tL_messageActionStarGiftUnique.saved;
-                            boolean z2 = !savedStarGift.unsaved;
-                            if (z != z2) {
-                                tL_messageActionStarGiftUnique.saved = z2;
-                            }
-                        } else if (messageAction instanceof TLRPC.TL_messageActionStarGift) {
-                            TLRPC.TL_messageActionStarGift tL_messageActionStarGift = (TLRPC.TL_messageActionStarGift) messageAction;
-                            boolean z3 = tL_messageActionStarGift.saved;
-                            boolean z4 = !savedStarGift.unsaved;
-                            if (z3 != z4) {
-                                tL_messageActionStarGift.saved = z4;
-                            }
-                        }
-                        syaVar.m2(a77Var, null);
-                        break;
-                    }
+                int i5 = this.n + 1;
+                this.n = i5;
+                if (i5 >= i) {
+                    return;
                 }
-                break;
+            }
         }
     }
 }

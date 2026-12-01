@@ -1,71 +1,126 @@
 // default package
 
-import android.os.Bundle;
-import android.view.View;
-import android.widget.LinearLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import org.telegram.ui.Components.RadialProgress2;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class ql8 implements View.OnClickListener {
-    public final /* synthetic */ j87 a;
-    public final /* synthetic */ cv1 b;
-    public final /* synthetic */ ra9 c;
-    public final /* synthetic */ LinearLayout d;
-    public final /* synthetic */ jw5 e;
-    public final /* synthetic */ jw5 f;
-    public final /* synthetic */ ul8 h;
+public final class ql8 extends Drawable {
+    public final TextPaint a;
+    public final TextPaint b;
+    public RadialProgress2 c;
+    public boolean d;
+    public StaticLayout g;
+    public StaticLayout h;
+    public String e = "";
+    public CharSequence f = "";
+    public int m = -1;
+    public final int i = gl.M(64.0f);
+    public final int j = gl.M(10.66f);
+    public final int k = gl.M(12.0f);
+    public final int l = gl.M(4.0f);
 
-    public ql8(ul8 ul8Var, j87 j87Var, cv1 cv1Var, ra9 ra9Var, LinearLayout linearLayout, jw5 jw5Var, jw5 jw5Var2) {
-        this.h = ul8Var;
-        this.a = j87Var;
-        this.b = cv1Var;
-        this.c = ra9Var;
-        this.d = linearLayout;
-        this.e = jw5Var;
-        this.f = jw5Var2;
+    public ql8() {
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        textPaint.setTextSize(gl.M(15.0f));
+        textPaint.setTypeface(gl.o());
+        TextPaint textPaint2 = new TextPaint(1);
+        this.b = textPaint2;
+        textPaint2.setTextSize(gl.M(13.0f));
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        j87 j87Var = this.a;
-        ArrayList arrayList = j87Var.b;
-        ArrayList arrayList2 = j87Var.c;
-        if (arrayList2.isEmpty()) {
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        boolean z = this.d;
+        TextPaint textPaint = this.b;
+        TextPaint textPaint2 = this.a;
+        if (z) {
+            int alpha = textPaint2.getAlpha();
+            int alpha2 = textPaint.getAlpha();
+            textPaint2.setColor(ctb.w0(null, ctb.G6, false));
+            textPaint2.setAlpha(alpha);
+            textPaint.setColor(ctb.w0(null, ctb.y6, false));
+            textPaint.setAlpha(alpha2);
+        }
+        int width = getBounds().width();
+        int i = this.i;
+        if (width > 0 && (width != this.m || this.g == null || this.h == null)) {
+            this.m = width;
+            int i2 = (width - i) - this.k;
+            if (i2 <= 0) {
+                this.g = null;
+                this.h = null;
+            } else {
+                float f = i2;
+                CharSequence ellipsize = TextUtils.ellipsize(this.e, textPaint2, f, TextUtils.TruncateAt.MIDDLE);
+                CharSequence ellipsize2 = TextUtils.ellipsize(this.f, textPaint, f, TextUtils.TruncateAt.END);
+                Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
+                this.g = new StaticLayout(ellipsize, textPaint2, i2, alignment, 1.0f, 0.0f, false);
+                this.h = new StaticLayout(ellipsize2, textPaint, i2, alignment, 1.0f, 0.0f, false);
+            }
+        }
+        if (this.g == null || this.h == null) {
             return;
         }
-        int size = arrayList2.size();
-        ul8 ul8Var = this.h;
-        cv1 cv1Var = this.b;
-        if (size == 1 && (arrayList.size() <= 0 || ((Integer) arrayList.get(0)).intValue() <= 0)) {
-            TLObject tLObject = (TLObject) arrayList2.get(0);
-            if (tLObject == null) {
-                return;
-            }
-            Bundle bundle = new Bundle();
-            if (tLObject instanceof TLRPC.User) {
-                bundle.putLong("user_id", ((TLRPC.User) tLObject).id);
-            } else if (tLObject instanceof TLRPC.Chat) {
-                bundle.putLong("chat_id", ((TLRPC.Chat) tLObject).id);
-            }
-            cv1Var.presentFragment(new ProfileActivity(bundle, null));
-            ul8Var.b(false);
-            return;
-        }
-        if (qia.Y0 > 0 && cv1Var.m1.getKeyboardHeight() < hl.M(20.0f)) {
-            w21 t = new e31(p11.a(ul8Var.getContext()), ul8Var.b).t(hl.T2(xd6.M0(2131748234, null)), null);
-            cv1Var.C1 = t;
-            t.j = 4000;
-            t.j();
-            qia.P(qia.Y0 - 1);
-        }
-        ra9 ra9Var = this.c;
-        ra9Var.requestLayout();
-        this.d.requestLayout();
-        ra9Var.getAdapter().f();
-        this.e.N(this.f);
+        Rect bounds = getBounds();
+        float f2 = bounds.left + i;
+        float f3 = bounds.top + this.j;
+        this.c.p(gl.M(10.0f) + bounds.left, gl.M(9.0f) + bounds.top, gl.M(42.0f) + gl.M(10.0f) + bounds.left, gl.M(42.0f) + gl.M(9.0f) + bounds.top);
+        canvas.save();
+        canvas.translate(f2, f3);
+        this.g.draw(canvas);
+        canvas.restore();
+        canvas.save();
+        canvas.translate(f2, this.g.getHeight() + f3 + this.l);
+        this.h.draw(canvas);
+        canvas.restore();
+        this.c.draw(canvas);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        Paint.FontMetricsInt fontMetricsInt = this.a.getFontMetricsInt();
+        int i = fontMetricsInt.descent - fontMetricsInt.ascent;
+        int i2 = this.j;
+        int i3 = i + i2 + this.l;
+        Paint.FontMetricsInt fontMetricsInt2 = this.b.getFontMetricsInt();
+        return (fontMetricsInt2.descent - fontMetricsInt2.ascent) + i3 + i2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        this.m = -1;
+        this.g = null;
+        this.h = null;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.c.E = i / 255.0f;
+        this.a.setAlpha(i);
+        this.b.setAlpha(i);
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
+        this.b.setColorFilter(colorFilter);
+        invalidateSelf();
     }
 }

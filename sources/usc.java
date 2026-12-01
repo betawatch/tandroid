@@ -1,154 +1,103 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-import android.os.Parcel;
-import android.os.RemoteException;
-import android.os.SystemClock;
-import android.util.Log;
-import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class usc implements vkd {
-    public boolean a;
-    public boolean b;
-    public final Object c;
-    public final Object d;
-    public Object e;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class usc implements shc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zsc b;
+    public final /* synthetic */ String[] c;
 
-    public usc(Context context, Looper looper, skb skbVar) {
-        this.c = new ylc(context.getApplicationContext(), (byte) 1);
-        this.d = skbVar.a(looper, null);
-        this.e = skbVar.a(Looper.getMainLooper(), null);
+    public /* synthetic */ usc(zsc zscVar, String[] strArr, byte b) {
+        this.a = b;
+        this.b = zscVar;
+        this.c = strArr;
     }
 
-    @Override // vkd
-    public final ArrayList a(ms5 ms5Var) {
-        if (((zef) this.e) == null) {
-            zzb();
+    @Override // shc
+    public final void a(Object obj) {
+        jp3 jp3Var;
+        jp3 jp3Var2;
+        ctc ctcVar;
+        byte b = this.a;
+        String[] strArr = this.c;
+        zsc zscVar = this.b;
+        Integer num = (Integer) obj;
+        switch (b) {
+            case 0:
+                if (num.intValue() != 0) {
+                    String str = strArr[num.intValue() - 1];
+                    tn3 N = DictationAsr.N(str);
+                    boolean z = (N == null || DictationAsr.z(N)) ? false : true;
+                    DictationAsr.c0(str);
+                    DictationAsr.t(N);
+                    if (z && zscVar.c == 2 && zscVar.Y == null && zscVar.g0 == null) {
+                        zscVar.N.clear();
+                        zscVar.q();
+                    }
+                    String L = io3.L(str);
+                    zscVar.n0 = L;
+                    rsc rscVar = zscVar.L;
+                    if (rscVar != null) {
+                        rscVar.setLanguage(L);
+                    }
+                    if (zscVar.c == 2 && (jp3Var = zscVar.f) != null) {
+                        jp3Var.j(str);
+                    }
+                    zscVar.v();
+                    break;
+                } else {
+                    DictationAsr.d0(true);
+                    break;
+                }
+                break;
+            default:
+                zscVar.getClass();
+                if (num.intValue() != 0) {
+                    String str2 = strArr[num.intValue() - 1];
+                    tn3 N2 = DictationAsr.N(str2);
+                    boolean z2 = (N2 == null || DictationAsr.z(N2)) ? false : true;
+                    DictationAsr.c0(str2);
+                    DictationAsr.t(N2);
+                    if (z2 && zscVar.c == 2 && (ctcVar = zscVar.h) != null) {
+                        zscVar.n = "";
+                        if (ctcVar.Q1) {
+                            ctcVar.y1 = null;
+                        }
+                        ctcVar.l0 = "";
+                        ctcVar.z1 = -1;
+                        ctcVar.m0 = null;
+                        ctcVar.p0.clear();
+                        ctcVar.V0 = true;
+                        ctcVar.E0 = 0.0f;
+                        ctcVar.D0 = 0.0f;
+                        ctcVar.F0 = 0.0f;
+                        ctcVar.G0 = 0.0f;
+                        ctcVar.I0 = -1.0f;
+                        ctcVar.H0 = -1.0f;
+                        ctcVar.K0 = -1.0f;
+                        ctcVar.M0 = false;
+                        ctcVar.T0 = 0L;
+                        ctcVar.U0 = 0.0f;
+                        ctcVar.B0 = true;
+                        ctcVar.a1 = true;
+                        ctcVar.invalidate();
+                    }
+                    ctc ctcVar2 = zscVar.h;
+                    if (ctcVar2 != null) {
+                        ctcVar2.setLanguage(io3.L(str2));
+                    }
+                    if (zscVar.c == 2 && (jp3Var2 = zscVar.f) != null) {
+                        jp3Var2.j(str2);
+                    }
+                    zscVar.v();
+                    break;
+                } else {
+                    DictationAsr.d0(true);
+                    break;
+                }
+                break;
         }
-        zef zefVar = (zef) this.e;
-        r0f.h(zefVar);
-        if (!this.a) {
-            try {
-                zefVar.V(zefVar.R(), 1);
-                this.a = true;
-            } catch (RemoteException e) {
-                throw new vi7("Failed to init thin image labeler.", e);
-            }
-        }
-        int i = ms5Var.b;
-        int i2 = ms5Var.c;
-        int a = j1e.a(ms5Var.d);
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        Bitmap bitmap = ms5Var.a;
-        r0f.h(bitmap);
-        eu7 eu7Var = new eu7(bitmap);
-        try {
-            Parcel R = zefVar.R();
-            int i3 = bqd.a;
-            R.writeStrongBinder(eu7Var);
-            R.writeInt(1);
-            int r = u2f.r(R, 20293);
-            u2f.q(R, 1, 4);
-            R.writeInt(-1);
-            u2f.q(R, 2, 4);
-            R.writeInt(i);
-            u2f.q(R, 3, 4);
-            R.writeInt(i2);
-            u2f.q(R, 4, 4);
-            R.writeInt(a);
-            u2f.q(R, 5, 8);
-            R.writeLong(elapsedRealtime);
-            u2f.s(R, r);
-            Parcel T = zefVar.T(R, 3);
-            ArrayList createTypedArrayList = T.createTypedArrayList(jff.CREATOR);
-            T.recycle();
-            ArrayList arrayList = new ArrayList();
-            int size = createTypedArrayList.size();
-            int i4 = 0;
-            while (i4 < size) {
-                Object obj = createTypedArrayList.get(i4);
-                i4++;
-                jff jffVar = (jff) obj;
-                arrayList.add(new lo5(jffVar.b, jffVar.d, jffVar.a, jffVar.c));
-            }
-            return arrayList;
-        } catch (RemoteException e2) {
-            throw new vi7("Failed to run thin image labeler.", e2);
-        }
-    }
-
-    public final void b(boolean z, boolean z2) {
-        ukb ukbVar = (ukb) this.d;
-        if (z && z2) {
-            ukbVar.e(new yz3(this, z, z2, (byte) 5));
-            return;
-        }
-        AtomicBoolean atomicBoolean = new AtomicBoolean(true);
-        ukb ukbVar2 = (ukb) this.e;
-        ukbVar2.a.postDelayed(new nnc(this, atomicBoolean, (byte) 13), 1000L);
-        ukbVar.e(new da1((Object) this, (Object) atomicBoolean, z, z2, (byte) 6));
-    }
-
-    public final void c(boolean z) {
-        if (this.b != z) {
-            this.b = z;
-            if (this.a) {
-                b(true, z);
-            }
-        }
-    }
-
-    @Override // vkd
-    public final void zzb() {
-        gff bffVar;
-        Context context = (Context) this.c;
-        if (((zef) this.e) != null) {
-            return;
-        }
-        try {
-            IBinder b = jt3.c(context, jt3.b, "com.google.android.gms.vision.ica").b("com.google.android.gms.vision.label.mlkit.ImageLabelerCreator");
-            int i = eff.b;
-            if (b == null) {
-                bffVar = null;
-            } else {
-                IInterface queryLocalInterface = b.queryLocalInterface("com.google.mlkit.vision.label.aidls.IImageLabelerCreator");
-                bffVar = queryLocalInterface instanceof gff ? (gff) queryLocalInterface : new bff(b, "com.google.mlkit.vision.label.aidls.IImageLabelerCreator", (byte) 7);
-            }
-            this.e = ((bff) bffVar).Z(new eu7(context), new off(((oo5) this.d).a, -1));
-        } catch (RemoteException e) {
-            throw new vi7("Failed to create thin image labeler.", e);
-        } catch (gt3 unused) {
-            if (!this.b) {
-                cx7.a(context);
-                this.b = true;
-            }
-            throw new vi7("Waiting for the label optional module to be downloaded. Please wait.", 14);
-        }
-    }
-
-    @Override // vkd
-    public final void zzc() {
-        zef zefVar = (zef) this.e;
-        if (zefVar != null) {
-            try {
-                zefVar.V(zefVar.R(), 2);
-            } catch (RemoteException unused) {
-                Log.e("DecoupledImageLabeler", "Failed to release thin image labeler.");
-            }
-            this.e = null;
-            this.a = false;
-        }
-    }
-
-    public usc(Context context, oo5 oo5Var) {
-        this.c = context;
-        this.d = oo5Var;
     }
 }

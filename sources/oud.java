@@ -1,16 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class oud {
-    public static void a(int i, int i2, int i3) {
-        if (i < 0 || i2 > i3) {
-            wd6.g(i3, ls2.o("fromIndex: ", i, ", toIndex: ", i2, ", size: "));
-        } else {
-            if (i <= i2) {
-                return;
-            }
-            wd6.i(b00.h(i, i2, "fromIndex: ", " > toIndex: "));
-        }
+public final class oud {
+    public static final oud a;
+    public static final /* synthetic */ oud[] b;
+
+    static {
+        oud oudVar = new oud("DEFAULT", 0);
+        a = oudVar;
+        b = new oud[]{oudVar, new oud("SIGNED", 1), new oud("FIXED", 2)};
+    }
+
+    public static oud[] values() {
+        return (oud[]) b.clone();
     }
 }

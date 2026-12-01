@@ -1,45 +1,64 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.RadialProgressView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public abstract class dc2 extends Drawable {
-    public final Paint a;
-    public final RectF b;
-    public final Path c;
+public final class dc2 extends FrameLayout implements vsb {
+    public final rt a;
+    public final RadialProgressView b;
+    public final ysb c;
+    public float d;
+    public int e;
 
-    public dc2() {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setColor(-1);
-        this.b = new RectF();
-        this.c = new Path();
+    public dc2(Context context, ysb ysbVar) {
+        super(context);
+        this.c = ysbVar;
+        rt rtVar = new rt(this, context);
+        this.a = rtVar;
+        rtVar.setWillNotDraw(false);
+        addView(rtVar, uxe.e(36, 36, 17));
+        RadialProgressView radialProgressView = new RadialProgressView(context, ysbVar);
+        this.b = radialProgressView;
+        radialProgressView.setSize(gl.M(28.0f));
+        radialProgressView.setProgressColor(ctb.v0(ctb.g1(ysbVar) ? ctb.Ka : ctb.Zc, ysbVar));
+        rtVar.addView(radialProgressView, uxe.e(32, 32, 17));
     }
 
-    public abstract void a();
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        a();
-        canvas.drawPath(this.c, this.a);
+    public final void a(float f, int i) {
+        if (this.d != f) {
+            invalidate();
+        }
+        this.d = f;
+        this.e = i;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(44.0f), TLObject.FLAG_30));
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
+    public void setProgressVisible(boolean z) {
+        this.a.setVisibility(z ? 0 : 4);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // vsb
+    public final void updateColors() {
+        ysb ysbVar = this.c;
+        try {
+            this.b.setProgressColor(ctb.v0(ctb.g1(ysbVar) ? ctb.Ka : ctb.Zc, ysbVar));
+            invalidate();
+        } catch (Exception e) {
+            ae4.g(e, true);
+        }
+    }
+
+    @Override // vsb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

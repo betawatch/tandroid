@@ -1,56 +1,154 @@
 // default package
 
-import java.util.ArrayList;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class i9a implements Runnable {
-    public final /* synthetic */ k97 E;
-    public final /* synthetic */ vl8 F;
-    public final /* synthetic */ ArrayList G;
-    public final /* synthetic */ ArrayList H;
-    public final /* synthetic */ ArrayList a;
-    public final /* synthetic */ ArrayList b;
-    public final /* synthetic */ k5 c;
-    public final /* synthetic */ ArrayList d;
-    public final /* synthetic */ long e;
-    public final /* synthetic */ a77 f;
-    public final /* synthetic */ a77 h;
-    public final /* synthetic */ ru1 n;
-    public final /* synthetic */ boolean r;
-    public final /* synthetic */ int s;
-    public final /* synthetic */ u8a w;
-    public final /* synthetic */ long x;
-    public final /* synthetic */ long y;
+public final class i9a extends View {
+    public final /* synthetic */ byte a = 0;
+    public final Paint b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-    public /* synthetic */ i9a(ArrayList arrayList, ArrayList arrayList2, k5 k5Var, ArrayList arrayList3, long j, a77 a77Var, a77 a77Var2, ru1 ru1Var, boolean z, int i, u8a u8aVar, long j2, long j3, k97 k97Var, vl8 vl8Var, ArrayList arrayList4, ArrayList arrayList5) {
-        this.a = arrayList;
-        this.b = arrayList2;
-        this.c = k5Var;
-        this.d = arrayList3;
-        this.e = j;
-        this.f = a77Var;
-        this.h = a77Var2;
-        this.n = ru1Var;
-        this.r = z;
-        this.s = i;
-        this.w = u8aVar;
-        this.x = j2;
-        this.y = j3;
-        this.E = k97Var;
-        this.F = vl8Var;
-        this.G = arrayList4;
-        this.H = arrayList5;
+    public i9a(Activity activity, ysb ysbVar) {
+        super(activity);
+        this.c = new qm0(380L, this, q53.h);
+        this.b = new Paint(1);
+        this.d = ysbVar;
+        ddc ddcVar = new ddc(true);
+        this.e = ddcVar;
+        ddcVar.setCallback(this);
+        ddcVar.b(-1);
+        ddcVar.i = true;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        ArrayList arrayList = this.a;
-        boolean isEmpty = arrayList.isEmpty();
-        ArrayList arrayList2 = this.b;
-        if (isEmpty && arrayList2.isEmpty()) {
-            return;
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        switch (this.a) {
+            case 0:
+                super.onAttachedToWindow();
+                ((ddc) this.e).d();
+                break;
+            default:
+                super.onAttachedToWindow();
+                break;
         }
-        kba.U(this.s, this.e, 0L, this.x, this.y, this.c, this.n, null, this.f, this.h, null, this.E, this.F, this.w, null, null, arrayList, this.d, arrayList2, null, this.G, this.H, null, this.r, false);
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        switch (this.a) {
+            case 0:
+                super.onDetachedFromWindow();
+                ((ddc) this.e).e();
+                break;
+            default:
+                super.onDetachedFromWindow();
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int i;
+        int i2;
+        byte b = this.a;
+        Object obj = this.d;
+        Object obj2 = this.c;
+        Object obj3 = this.e;
+        switch (b) {
+            case 0:
+                float width = getWidth() / 2.0f;
+                float height = getHeight() / 2.0f;
+                super.onDraw(canvas);
+                int v0 = ctb.v0(ctb.Pe, (ysb) obj);
+                Paint paint = this.b;
+                paint.setColor(v0);
+                canvas.drawCircle(width, height, gl.M(19.0f), paint);
+                float f = ((qm0) obj2).e;
+                float f2 = 1.0f - f;
+                if (f2 > 0.0f) {
+                    js3.b(canvas, (ddc) obj3, f2 * 1.35f);
+                    invalidate();
+                }
+                if (f > 0.0f) {
+                    float M = gl.M(6.666f) * f;
+                    float M2 = gl.M(2.666f) * f;
+                    canvas.drawRoundRect(width - M, height - M, width + M, height + M, M2, M2, ctb.l0(-1));
+                    break;
+                }
+                break;
+            default:
+                evc evcVar = (evc) obj3;
+                int T0 = evcVar.T0();
+                Paint paint2 = this.b;
+                paint2.setColor(T0);
+                ViewGroup viewGroup = evcVar.S1;
+                int[] iArr = (int[]) obj2;
+                viewGroup.getLocationInWindow(iArr);
+                int[] iArr2 = (int[]) obj;
+                getLocationInWindow(iArr2);
+                float f3 = iArr[0] - iArr2[0];
+                View view = ((xnc) viewGroup).getViewPages()[0];
+                if (view != null) {
+                    i2 = view.getPaddingLeft();
+                    i = view.getPaddingRight();
+                } else {
+                    i = 0;
+                    i2 = 0;
+                }
+                canvas.save();
+                canvas.clipRect(i2 + f3, 0.0f, (f3 + viewGroup.getWidth()) - i, getHeight());
+                for (View view2 : ((xnc) viewGroup).getViewPages()) {
+                    if (view2 != null && view2.getVisibility() == 0) {
+                        canvas.save();
+                        canvas.translate(view2.getLeft() + (iArr[0] - iArr2[0]), view2.getTop() + (iArr[1] - iArr2[1]));
+                        canvas.concat(view2.getMatrix());
+                        canvas.drawRect(view2.getPaddingLeft(), 0.0f, view2.getWidth() - view2.getPaddingRight(), gl.M(100.0f) + view2.getHeight(), paint2);
+                        canvas.restore();
+                    }
+                }
+                canvas.restore();
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 0:
+                super.onSizeChanged(i, i2, i3, i4);
+                js3.d((ddc) this.e, i / 2.0f, i2 / 2.0f, 17);
+                break;
+            default:
+                super.onSizeChanged(i, i2, i3, i4);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        switch (this.a) {
+            case 0:
+                return super.verifyDrawable(drawable) || (drawable == ((ddc) this.e) && !((qm0) this.c).f);
+            default:
+                return super.verifyDrawable(drawable);
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public i9a(evc evcVar, Context context) {
+        super(context);
+        this.e = evcVar;
+        this.b = new Paint(1);
+        this.c = new int[2];
+        this.d = new int[2];
     }
 }

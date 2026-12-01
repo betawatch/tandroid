@@ -1,294 +1,102 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.ui.Components.Crop.CropAreaView;
+import android.content.pm.PackageInfo;
+import android.content.pm.ServiceInfo;
+import android.os.Build;
+import android.os.Bundle;
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public abstract class b43 extends FrameLayout {
-    public final f43 E;
-    public boolean F;
-    public final ffb a;
-    public cd8 b;
-    public final mm c;
-    public final mm d;
-    public final a43 e;
-    public final FrameLayout f;
-    public final t33 h;
-    public final e43 n;
-    public final FrameLayout r;
-    public float s;
-    public final int[] w;
-    public final int[] x;
-    public final int[] y;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class b43 {
+    public final Context a;
 
-    public b43(Context context, ffb ffbVar) {
-        super(context);
-        this.s = 0.0f;
-        final byte b = 2;
-        this.w = new int[2];
-        this.x = new int[2];
-        this.y = new int[2];
-        this.E = new f43();
-        this.a = ffbVar;
-        a43 a43Var = new a43(this, context);
-        this.e = a43Var;
-        v43 v43Var = v43.h;
-        this.c = new mm(a43Var, 0L, 320L, v43Var);
-        this.d = new mm(a43Var, 0L, 320L, v43Var);
-        final byte b2 = 1;
-        t33 t33Var = new t33(this, context, b2);
-        this.h = t33Var;
-        t33Var.setListener(new rq9((Object) this, (byte) 24));
-        addView(t33Var);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.f = frameLayout;
-        addView(frameLayout, rwe.e(-1, -1, lq7.D1));
-        e43 e43Var = new e43(context);
-        this.n = e43Var;
-        e43Var.setListener(new u33(this, b2));
-        frameLayout.addView(e43Var, rwe.d(-1, -2.0f, 81, 0.0f, 0.0f, 0.0f, 52.0f));
-        FrameLayout frameLayout2 = new FrameLayout(context);
-        this.r = frameLayout2;
-        frameLayout.addView(frameLayout2, rwe.d(-1, 52.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        ls2.s(textView, 1, 14.0f);
-        final byte b3 = 0;
-        textView.setBackground(xrb.f0(-12763843, 0, -1));
-        textView.setTextColor(-1);
-        textView.setText(xd6.M0(2131752562, null));
-        textView.setPadding(hl.M(12.0f), 0, hl.M(12.0f), 0);
-        frameLayout2.addView(textView, rwe.e(-2, -1, lq7.z1));
-        textView.setOnClickListener(new View.OnClickListener(this) { // from class: z33
-            public final /* synthetic */ b43 b;
+    public b43(Context context, byte b) {
+        switch (b) {
+            case 1:
+                this.a = context;
+                break;
+            default:
+                context.getClass();
+                this.a = context;
+                break;
+        }
+    }
 
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b4 = b3;
-                b43 b43Var = this.b;
-                switch (b4) {
-                    case 0:
-                        ((cfb) b43Var).G.l0(-1, false, true);
-                        break;
-                    case 1:
-                        b43Var.h.l(true);
-                        e43 e43Var2 = b43Var.n;
-                        e43Var2.setRotated(false);
-                        e43Var2.setMirrored(false);
-                        e43Var2.b(0.0f);
-                        break;
-                    default:
-                        cd8 cd8Var = b43Var.b;
-                        if (cd8Var != null) {
-                            cd8Var.J0 = new mq6();
-                            b43Var.h.a(b43Var.b.J0);
-                            cd8 cd8Var2 = b43Var.b;
-                            cd8Var2.J0.z = cd8Var2.getOrientation();
-                            b43Var.b.k();
-                            b43Var.b.requestLayout();
-                            b43Var.b.B0.requestLayout();
-                            b43Var.b.B0.invalidate();
-                            b43Var.b.B0.post(new fe2(b43Var, (byte) 21));
-                        }
-                        ((cfb) b43Var).G.l0(-1, false, true);
-                        break;
+    public static p33 a(b43 b43Var, Object obj) {
+        if (obj.equals("androidx.credentials.TYPE_CLEAR_RESTORE_CREDENTIAL")) {
+            return b43Var.c();
+        }
+        if (obj instanceof px4) {
+            Iterator it = ((px4) obj).a.iterator();
+            while (it.hasNext()) {
+                if (((o33) it.next()) instanceof rx4) {
+                    return b43Var.c();
                 }
             }
-        });
-        TextView textView2 = new TextView(context);
-        textView2.setTextSize(1, 14.0f);
-        textView2.setTypeface(hl.o());
-        textView2.setBackground(xrb.f0(-12763843, 0, -1));
-        textView2.setTextColor(-1);
-        textView2.setText(xd6.M0(2131751653, null));
-        textView2.setPadding(hl.M(12.0f), 0, hl.M(12.0f), 0);
-        frameLayout2.addView(textView2, rwe.e(-2, -1, lq7.x1));
-        textView2.setOnClickListener(new View.OnClickListener(this) { // from class: z33
-            public final /* synthetic */ b43 b;
+        }
+        Context context = b43Var.a;
+        context.getClass();
+        if (context.getPackageManager().hasSystemFeature("android.software.leanback") || context.getPackageManager().hasSystemFeature("android.hardware.type.automotive")) {
+            return b43Var.c();
+        }
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 34) {
+            e43 e43Var = new e43(context);
+            e43 e43Var2 = e43Var.isAvailableOnDevice() ? e43Var : null;
+            return e43Var2 == null ? b43Var.c() : e43Var2;
+        }
+        if (i <= 33) {
+            return b43Var.c();
+        }
+        return null;
+    }
 
-            {
-                this.b = this;
-            }
+    public final PackageInfo b(int i, String str) {
+        return this.a.getPackageManager().getPackageInfo(str, i);
+    }
 
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b4 = b2;
-                b43 b43Var = this.b;
-                switch (b4) {
-                    case 0:
-                        ((cfb) b43Var).G.l0(-1, false, true);
-                        break;
-                    case 1:
-                        b43Var.h.l(true);
-                        e43 e43Var2 = b43Var.n;
-                        e43Var2.setRotated(false);
-                        e43Var2.setMirrored(false);
-                        e43Var2.b(0.0f);
-                        break;
-                    default:
-                        cd8 cd8Var = b43Var.b;
-                        if (cd8Var != null) {
-                            cd8Var.J0 = new mq6();
-                            b43Var.h.a(b43Var.b.J0);
-                            cd8 cd8Var2 = b43Var.b;
-                            cd8Var2.J0.z = cd8Var2.getOrientation();
-                            b43Var.b.k();
-                            b43Var.b.requestLayout();
-                            b43Var.b.B0.requestLayout();
-                            b43Var.b.B0.invalidate();
-                            b43Var.b.B0.post(new fe2(b43Var, (byte) 21));
-                        }
-                        ((cfb) b43Var).G.l0(-1, false, true);
-                        break;
+    public final p33 c() {
+        String string;
+        Context context = this.a;
+        PackageInfo packageInfo = context.getPackageManager().getPackageInfo(context.getPackageName(), nr7.P1);
+        ArrayList arrayList = new ArrayList();
+        ServiceInfo[] serviceInfoArr = packageInfo.services;
+        if (serviceInfoArr != null) {
+            for (ServiceInfo serviceInfo : serviceInfoArr) {
+                Bundle bundle = serviceInfo.metaData;
+                if (bundle != null && (string = bundle.getString("androidx.credentials.CREDENTIAL_PROVIDER_KEY")) != null) {
+                    arrayList.add(string);
                 }
             }
-        });
-        TextView textView3 = new TextView(context);
-        textView3.setTextSize(1, 14.0f);
-        textView3.setTypeface(hl.o());
-        textView3.setBackground(xrb.f0(-12763843, 0, -1));
-        textView3.setTextColor(-15098625);
-        textView3.setText(xd6.M0(2131744334, null));
-        textView3.setPadding(hl.M(12.0f), 0, hl.M(12.0f), 0);
-        frameLayout2.addView(textView3, rwe.e(-2, -1, lq7.B1));
-        textView3.setOnClickListener(new View.OnClickListener(this) { // from class: z33
-            public final /* synthetic */ b43 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b4 = b;
-                b43 b43Var = this.b;
-                switch (b4) {
-                    case 0:
-                        ((cfb) b43Var).G.l0(-1, false, true);
-                        break;
-                    case 1:
-                        b43Var.h.l(true);
-                        e43 e43Var2 = b43Var.n;
-                        e43Var2.setRotated(false);
-                        e43Var2.setMirrored(false);
-                        e43Var2.b(0.0f);
-                        break;
-                    default:
-                        cd8 cd8Var = b43Var.b;
-                        if (cd8Var != null) {
-                            cd8Var.J0 = new mq6();
-                            b43Var.h.a(b43Var.b.J0);
-                            cd8 cd8Var2 = b43Var.b;
-                            cd8Var2.J0.z = cd8Var2.getOrientation();
-                            b43Var.b.k();
-                            b43Var.b.requestLayout();
-                            b43Var.b.B0.requestLayout();
-                            b43Var.b.B0.invalidate();
-                            b43Var.b.B0.post(new fe2(b43Var, (byte) 21));
-                        }
-                        ((cfb) b43Var).G.l0(-1, false, true);
-                        break;
+        }
+        List k = vm2.k(arrayList);
+        if (k.isEmpty()) {
+            return null;
+        }
+        Iterator it = k.iterator();
+        p33 p33Var = null;
+        while (it.hasNext()) {
+            try {
+                Object newInstance = Class.forName((String) it.next()).getConstructor(Context.class).newInstance(context);
+                newInstance.getClass();
+                p33 p33Var2 = (p33) newInstance;
+                if (!p33Var2.isAvailableOnDevice()) {
+                    continue;
+                } else {
+                    if (p33Var != null) {
+                        Log.i("CredProviderFactory", "Only one active OEM CredentialProvider allowed");
+                        return null;
+                    }
+                    p33Var = p33Var2;
                 }
+            } catch (Throwable unused) {
             }
-        });
-        new LinearLayout(context);
-    }
-
-    /* JADX INFO: Access modifiers changed from: private */
-    public int getCurrentHeight() {
-        cd8 cd8Var = this.b;
-        if (cd8Var == null) {
-            return 1;
         }
-        return (cd8Var.getOrientation() == 90 || this.b.getOrientation() == 270) ? this.b.getContentWidth() : this.b.getContentHeight();
-    }
-
-    /* JADX INFO: Access modifiers changed from: private */
-    public int getCurrentWidth() {
-        cd8 cd8Var = this.b;
-        if (cd8Var == null) {
-            return 1;
-        }
-        return (cd8Var.getOrientation() == 90 || this.b.getOrientation() == 270) ? this.b.getContentHeight() : this.b.getContentWidth();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-    }
-
-    public float getAppearProgress() {
-        return this.s;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        float M = hl.M(52.0f);
-        t33 t33Var = this.h;
-        t33Var.setTopPadding(M);
-        t33Var.setBottomPadding(hl.M(116.0f) + this.f.getPaddingBottom());
-        super.onLayout(z, i, i2, i3, i4);
-    }
-
-    public void set(cd8 cd8Var) {
-        if (cd8Var == null) {
-            return;
-        }
-        this.b = cd8Var;
-        setVisibility(0);
-        this.F = false;
-        t33 t33Var = this.h;
-        t33Var.K = true;
-        getLocationOnScreen(this.w);
-        this.a.getLocationOnScreen(this.x);
-        cd8Var.getLocationOnScreen(this.y);
-        mq6 mq6Var = cd8Var.J0;
-        if (mq6Var == null) {
-            mq6Var = null;
-        }
-        t33Var.p(cd8Var.getOrientation(), this.E, mq6Var);
-        float rotation = t33Var.getRotation();
-        e43 e43Var = this.n;
-        e43Var.setRotation(rotation);
-        mm mmVar = this.c;
-        if (mq6Var != null) {
-            e43Var.b(mq6Var.d);
-            e43Var.setRotated(mq6Var.k != 0);
-            e43Var.setMirrored(mq6Var.l);
-            mmVar.f(mq6Var.l, false);
-        } else {
-            e43Var.b(0.0f);
-            e43Var.setRotated(false);
-            e43Var.setMirrored(false);
-            mmVar.getClass();
-            mmVar.e(false, 0.0f);
-        }
-        t33Var.r(false);
-        a43 a43Var = this.e;
-        a43Var.setVisibility(0);
-        a43Var.invalidate();
-    }
-
-    public void setAppearProgress(float f) {
-        if (Math.abs(this.s - f) < 0.001f) {
-            return;
-        }
-        this.s = f;
-        this.e.invalidate();
-        t33 t33Var = this.h;
-        CropAreaView cropAreaView = t33Var.a;
-        CropAreaView cropAreaView2 = t33Var.a;
-        cropAreaView.setDimAlpha(0.5f * f);
-        cropAreaView2.setFrameAlpha(f);
-        cropAreaView2.invalidate();
+        return p33Var;
     }
 }

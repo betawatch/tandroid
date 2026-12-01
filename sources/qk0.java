@@ -1,16 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class qk0 extends p54 {
-    public final Thread w;
+import org.telegram.messenger.video.AudioConversions;
 
-    public qk0(Thread thread) {
-        this.w = thread;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class qk0 extends s00 {
+    public final long b;
+    public int c;
+
+    public qk0(long j) {
+        this.b = j;
     }
 
-    @Override // p54
-    public final Thread m() {
-        return this.w;
+    @Override // s00
+    public final short a() {
+        if (c()) {
+            this.c--;
+            return (short) 0;
+        }
+        kk4.j("Audio input has no remaining value.");
+        return (short) 0;
+    }
+
+    @Override // s00
+    public final boolean c() {
+        return this.c > 0;
+    }
+
+    @Override // s00
+    public final void d() {
+        this.c = 0;
+    }
+
+    @Override // s00
+    public final void e(int i, int i2) {
+        this.c = AudioConversions.usToShorts(this.b, i, i2);
     }
 }

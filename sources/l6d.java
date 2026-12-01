@@ -1,18 +1,14 @@
 // default package
 
-import android.os.Build;
-import android.view.animation.Interpolator;
+import android.graphics.Bitmap;
+import android.graphics.Paint;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class l6d {
-    public k6d a;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public interface l6d {
+    Bitmap canvas(int i);
 
-    public l6d(int i, Interpolator interpolator, long j) {
-        if (Build.VERSION.SDK_INT >= 30) {
-            this.a = new j6d(gd3.b(i, interpolator, j));
-        } else {
-            this.a = new h6d(i, interpolator, j);
-        }
-    }
+    Paint deviceFont(int i);
+
+    Bitmap image(int i);
 }

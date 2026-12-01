@@ -1,49 +1,48 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class gq9 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hq9 b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final class gq9 extends edc {
+    public static final /* synthetic */ int b = 0;
 
-    public /* synthetic */ gq9(hq9 hq9Var, byte b) {
-        this.a = b;
-        this.b = hq9Var;
+    static {
+        edc.h(new gq9());
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        hq9 hq9Var = this.b;
-        switch (b) {
-            case 0:
-                if (hq9Var.h != null) {
-                    hq9Var.h = null;
-                    hq9Var.e = 0.0f;
-                    hq9Var.g();
-                    hq9Var.n.e();
-                    ej3 ej3Var = hq9Var.a;
-                    if (ej3Var != null) {
-                        ej3Var.onPause();
-                        hq9Var.a.onFragmentDestroy();
-                        hq9Var.removeAllViews();
-                        hq9Var.a = null;
-                        lq7.e().k(lq7.u4, new Object[0]);
-                    }
-                    hq9Var.d(false);
-                    break;
-                }
-                break;
-            default:
-                if (hq9Var.h != null) {
-                    hq9Var.h = null;
-                    hq9Var.d(true);
-                    break;
-                }
-                break;
+    @Override // edc
+    public final void b(View view, fdc fdcVar, boolean z, oec oecVar, tec tecVar) {
+        TL_iv.RichText richText;
+        hq9 hq9Var = (hq9) view;
+        xk0 xk0Var = (xk0) fdcVar.H;
+        fq9 fq9Var = (fq9) fdcVar.I;
+        wk9 wk9Var = hq9Var.r;
+        hq9Var.a = xk0Var;
+        hq9Var.s = fq9Var;
+        hq9Var.f(gl.M(16.0f), gl.M(1.0f), gl.M(16.0f), gl.M(8.0f));
+        hq9Var.c(xk0Var);
+        if (fq9Var != null) {
+            richText = (TL_iv.RichText) ((om9) fq9Var).a.u3.get(Long.valueOf(xk0Var.t));
+        } else {
+            richText = null;
         }
+        if (String.valueOf(wk9Var.getText()).equals(fr9.l(richText))) {
+            return;
+        }
+        wk9Var.setTextSilently(zw3.m(fr9.r(richText, null, true), wk9Var.getPaint().getFontMetricsInt(), false, null, 0));
+        wk9Var.f();
+    }
+
+    @Override // edc
+    public final View d(Context context, tb9 tb9Var, int i, ysb ysbVar) {
+        return new hq9(context, ysbVar);
+    }
+
+    @Override // edc
+    public final boolean f() {
+        return false;
     }
 }

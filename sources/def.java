@@ -1,51 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class def extends lgf {
-    public final transient int h;
-    public final transient int n;
-    public final /* synthetic */ lgf r;
+public final class def extends cpf {
+    private static final def zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private boolean zzh;
+    private int zzi;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public def(lgf lgfVar, int i, int i2) {
-        super((byte) 2);
-        this.r = lgfVar;
-        this.h = i;
-        this.n = i2;
+    static {
+        def defVar = new def();
+        zzb = defVar;
+        cpf.e(def.class, defVar);
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        abf.a(i, this.n);
-        return this.r.get(i + this.h);
-    }
-
-    @Override // fid
-    public final int i() {
-        return this.r.j() + this.h + this.n;
-    }
-
-    @Override // fid
-    public final int j() {
-        return this.r.j() + this.h;
-    }
-
-    @Override // fid
-    public final Object[] k() {
-        return this.r.k();
-    }
-
-    @Override // lgf, java.util.List
-    /* renamed from: l */
-    public final lgf subList(int i, int i2) {
-        abf.b(i, i2, this.n);
-        int i3 = this.h;
-        return this.r.subList(i + i3, i2 + i3);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.n;
+    @Override // cpf
+    public final Object h(int i, cpf cpfVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new zqf(zzb, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001᠌\u0000\u0002᠌\u0001\u0003᠌\u0002\u0004ဇ\u0003\u0005င\u0004", new Object[]{"zzd", "zze", qi5.w, "zzf", jpf.x, "zzg", tk2.w, "zzh", "zzi"});
+        }
+        if (i2 == 3) {
+            return new def();
+        }
+        if (i2 == 4) {
+            return new dje(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

@@ -1,77 +1,32 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.play.core.integrity.IntegrityTokenResponse;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class iu2 extends d6 {
-    public final /* synthetic */ mu2 a;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class iu2 implements OnSuccessListener, OnFailureListener {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ String d;
 
-    public iu2(mu2 mu2Var) {
-        this.a = mu2Var;
+    public /* synthetic */ iu2(int i, long j, String str, int i2) {
+        this.a = i;
+        this.b = j;
+        this.c = i2;
+        this.d = str;
     }
 
-    @Override // d6
-    public final void b(int i) {
-        int i2;
-        int i3;
-        mu2 mu2Var = this.a;
-        if (i == -1) {
-            mu2Var.finishFragment();
-            return;
-        }
-        if (i != 1 || mu2Var.b.getText().length() == 0) {
-            return;
-        }
-        TLRPC.User X1 = mu2Var.getMessagesController().X1(Long.valueOf(mu2Var.I));
-        TLRPC.UserFull Y1 = mu2Var.getMessagesController().Y1(mu2Var.I);
-        X1.first_name = mu2Var.b.getText().toString();
-        X1.last_name = mu2Var.c.getText().toString();
-        X1.contact = true;
-        TLRPC.TL_textWithEntities textWithEntities = mu2Var.d.getTextWithEntities();
-        mu2Var.getMessagesController().i4(X1, false, false);
-        wv2 contactsController = mu2Var.getContactsController();
-        boolean z = mu2Var.L && mu2Var.Y;
-        contactsController.getClass();
-        TLRPC.TL_contacts_addContact tL_contacts_addContact = new TLRPC.TL_contacts_addContact();
-        tL_contacts_addContact.id = contactsController.getMessagesController().q1(X1);
-        tL_contacts_addContact.first_name = X1.first_name;
-        tL_contacts_addContact.last_name = X1.last_name;
-        String str = X1.phone;
-        tL_contacts_addContact.phone = str;
-        tL_contacts_addContact.add_phone_privacy_exception = z;
-        if (str == null) {
-            tL_contacts_addContact.phone = "";
-        } else if (str.length() > 0 && !tL_contacts_addContact.phone.startsWith("+")) {
-            tL_contacts_addContact.phone = "+" + tL_contacts_addContact.phone;
-        }
-        if (textWithEntities != null) {
-            tL_contacts_addContact.flags |= 2;
-            tL_contacts_addContact.note = textWithEntities;
-        }
-        contactsController.getConnectionsManager().sendRequest(tL_contacts_addContact, new ql(contactsController, X1, (byte) 27), 6);
-        i2 = ((e) mu2Var).currentAccount;
-        ef7.s1(i2).X3.edit().putInt("dialog_bar_vis3" + mu2Var.I, 3).commit();
-        mu2Var.getNotificationCenter().k(2, 1);
-        mu2Var.getNotificationCenter().k(lq7.Q0, Long.valueOf(mu2Var.I));
-        if (Y1 != null) {
-            if (textWithEntities == null || textWithEntities.text.length() <= 0) {
-                Y1.flags2 &= -4194305;
-                Y1.note = null;
-            } else {
-                Y1.flags2 |= TLObject.FLAG_22;
-                Y1.note = textWithEntities;
-            }
-            i3 = ((e) mu2Var).currentAccount;
-            uh7.a0(i3).l2(Y1, true);
-            mu2Var.getNotificationCenter().k(lq7.E0, Long.valueOf(Y1.id), Y1);
-        }
-        mu2Var.finishFragment();
-        lu2 lu2Var = mu2Var.P;
-        if (lu2Var != null) {
-            lu2Var.a();
-        }
+    @Override // com.google.android.gms.tasks.OnFailureListener
+    public final void onFailure(Exception exc) {
+        ConnectionsManager.lambda$onIntegrityCheckClassic$26(this.a, this.b, this.c, this.d, exc);
+    }
+
+    @Override // com.google.android.gms.tasks.OnSuccessListener
+    public final void onSuccess(Object obj) {
+        ConnectionsManager.lambda$onIntegrityCheckClassic$25(this.a, this.b, this.c, this.d, (IntegrityTokenResponse) obj);
     }
 }

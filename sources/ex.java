@@ -1,59 +1,6 @@
 // default package
 
-import java.lang.reflect.Field;
-import java.lang.reflect.Modifier;
-import sun.misc.Unsafe;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract /* synthetic */ class ex {
-    public static final /* synthetic */ Unsafe a;
-
-    static {
-        Field field;
-        try {
-            field = Unsafe.class.getDeclaredField("theUnsafe");
-        } catch (NoSuchFieldException e) {
-            Field[] declaredFields = Unsafe.class.getDeclaredFields();
-            int length = declaredFields.length;
-            int i = 0;
-            while (true) {
-                if (i >= length) {
-                    field = null;
-                    break;
-                }
-                Field field2 = declaredFields[i];
-                if (Modifier.isStatic(field2.getModifiers()) && Unsafe.class.isAssignableFrom(field2.getType())) {
-                    field = field2;
-                    break;
-                }
-                i++;
-            }
-            if (field != null) {
-                throw new UnsupportedOperationException("Couldn't find the Unsafe", e);
-            }
-        }
-        field.setAccessible(true);
-        try {
-            a = (Unsafe) field.get(null);
-        } catch (IllegalAccessException e2) {
-            llb.h(e2);
-        }
-    }
-
-    public static /* synthetic */ Object a(long j, Object obj, Object obj2) {
-        while (true) {
-            Unsafe unsafe = a;
-            Object objectVolatile = unsafe.getObjectVolatile(obj, j);
-            long j2 = j;
-            Object obj3 = obj;
-            Object obj4 = obj2;
-            if (unsafe.compareAndSwapObject(obj3, j2, objectVolatile, obj4)) {
-                return objectVolatile;
-            }
-            obj = obj3;
-            j = j2;
-            obj2 = obj4;
-        }
-    }
+public abstract class ex {
 }

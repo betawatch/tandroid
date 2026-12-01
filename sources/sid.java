@@ -1,80 +1,34 @@
 // default package
 
-import java.util.ListIterator;
+import j$.util.Objects;
+import java.util.AbstractMap;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class sid extends tdc implements ListIterator {
-    public final int b;
-    public int c;
-    public final ijd d;
+public final class sid extends chd {
+    public final /* synthetic */ wid r;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sid(ijd ijdVar, int i) {
-        super((byte) 7);
-        int size = ijdVar.size();
-        if (i < 0 || i > size) {
-            js3.g(vbf.c(i, size, "index"));
-            throw null;
-        }
-        this.b = size;
-        this.c = i;
-        this.d = ijdVar;
+    public sid(wid widVar) {
+        super((byte) 2);
+        this.r = widVar;
     }
 
-    public final Object a(int i) {
-        return this.d.get(i);
+    @Override // java.util.List
+    public final /* bridge */ /* synthetic */ Object get(int i) {
+        wid widVar = this.r;
+        bff.a(i, widVar.w);
+        Object[] objArr = widVar.s;
+        int i2 = i << 1;
+        Object obj = objArr[i2];
+        Objects.requireNonNull(obj);
+        Object obj2 = objArr[i2 + 1];
+        Objects.requireNonNull(obj2);
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
     }
 
-    @Override // java.util.ListIterator
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final boolean hasNext() {
-        return this.c < this.b;
-    }
-
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        return this.c > 0;
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final Object next() {
-        if (!hasNext()) {
-            d85.m();
-            return null;
-        }
-        int i = this.c;
-        this.c = i + 1;
-        return a(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        if (!hasPrevious()) {
-            d85.m();
-            return null;
-        }
-        int i = this.c - 1;
-        this.c = i;
-        return a(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override // java.util.ListIterator
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.r.w;
     }
 }

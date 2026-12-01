@@ -1,91 +1,61 @@
 // default package
 
-import android.content.Context;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class zs0 extends FrameLayout {
-    public final int a;
-    public final ArrayList b;
-    public final odc c;
-    public String d;
-    public boolean e;
-    public boolean f;
-    public boolean h;
-    public final oz n;
-    public final /* synthetic */ at0 r;
+public final /* synthetic */ class zs0 implements z94, spa, upa, ed, qhc {
+    public final /* synthetic */ mt0 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zs0(at0 at0Var, Context context, int i) {
-        super(context);
-        int i2;
-        trb trbVar;
-        n05 n05Var;
-        this.r = at0Var;
-        this.b = new ArrayList();
-        this.d = "";
-        this.n = new oz(this, (byte) 29);
-        this.a = i;
-        setClipChildren(false);
-        setClipToPadding(false);
-        i2 = ((e) at0Var).currentAccount;
-        int classGuid = at0Var.getClassGuid();
-        c cVar = new c(this, (byte) 18);
-        tg0 tg0Var = new tg0(this, (byte) 12);
-        trbVar = ((e) at0Var).resourceProvider;
-        odc odcVar = new odc(context, i2, classGuid, true, cVar, tg0Var, null, trbVar);
-        this.c = odcVar;
-        odcVar.v1(hl.M(12.0f), hl.M(16.0f), false);
-        odcVar.g3.r = false;
-        odcVar.setCaptureSectionsDecoratorAllowed(true);
-        odcVar.setClipToPadding(false);
-        odcVar.setOverScrollMode(0);
-        addView(odcVar, rwe.c(-1.0f, -1));
-        n05Var = ((e) at0Var).glassEngine;
-        n05Var.b(odcVar);
-        odcVar.j(new y(this, (byte) 8));
+    public /* synthetic */ zs0(mt0 mt0Var) {
+        this.a = mt0Var;
     }
 
-    public final void a() {
-        int i;
-        int i2;
-        int i3;
-        at0 at0Var = this.r;
-        if (at0Var.P || this.e || this.f || this.h) {
-            return;
+    @Override // spa
+    public final int b() {
+        return this.a.n;
+    }
+
+    @Override // upa
+    public final float d(RecyclerView recyclerView) {
+        return wpa.j(recyclerView);
+    }
+
+    @Override // upa
+    public final RecyclerView f(View view) {
+        mt0 mt0Var = this.a;
+        if (mt0Var.a) {
+            return ((lt0) view).c;
         }
-        this.e = true;
-        TL_stars.TL_payments_getStarsTransactions tL_payments_getStarsTransactions = new TL_stars.TL_payments_getStarsTransactions();
-        tL_payments_getStarsTransactions.ton = true;
-        int i4 = this.a;
-        tL_payments_getStarsTransactions.inbound = i4 == 1;
-        tL_payments_getStarsTransactions.outbound = i4 == 2;
-        i = ((e) at0Var).currentAccount;
-        tL_payments_getStarsTransactions.peer = ef7.s1(i).j1(at0Var.b);
-        String str = this.d;
-        tL_payments_getStarsTransactions.offset = str;
-        tL_payments_getStarsTransactions.limit = 20;
-        this.c.g3.O(false);
-        i2 = ((e) at0Var).currentAccount;
-        int sendRequest = ConnectionsManager.getInstance(i2).sendRequest(tL_payments_getStarsTransactions, new ql(this, str, (byte) 6));
-        i3 = ((e) at0Var).currentAccount;
-        ConnectionsManager.getInstance(i3).bindRequestToGuid(sendRequest, at0Var.getClassGuid());
+        mt0Var.L.getClass();
+        return ((i4b) view).a;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        post(this.n);
+    @Override // qhc
+    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        this.a.u0((fdc) obj);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        removeCallbacks(this.n);
-        super.onDetachedFromWindow();
+    @Override // upa
+    public final /* synthetic */ void p(RecyclerView recyclerView) {
+        mm9.d(recyclerView);
+    }
+
+    @Override // ed
+    public final void r(hd hdVar, int i) {
+        mt0 mt0Var = this.a;
+        mt0Var.getClass();
+        mt0Var.presentFragment(new scc(6, null));
+    }
+
+    @Override // z94
+    public final void v(int i, float f, float f2, aa4 aa4Var) {
+        this.a.x0();
+    }
+
+    @Override // z94
+    public final void D(float f, int i) {
     }
 }

@@ -1,52 +1,53 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class o19 extends c4 {
-    public static final Parcelable.Creator<o19> CREATOR = new bed((byte) 29);
-    public final String a;
-    public final String b;
-    public final String c;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class o19 implements ku7, mu7 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ t19 b;
 
-    public o19(String str, String str2, String str3) {
-        r0f.h(str);
-        this.a = str;
-        r0f.h(str2);
-        this.b = str2;
-        this.c = str3;
+    public /* synthetic */ o19(t19 t19Var, byte b) {
+        this.a = b;
+        this.b = t19Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof o19)) {
-            return false;
+    @Override // ku7
+    public final String c(int i) {
+        byte b = this.a;
+        t19 t19Var = this.b;
+        switch (b) {
+            case 0:
+                return t19Var.P ? ve6.a0("MilesShort", null, 2131748173, Integer.valueOf(i)) : ve6.a0("KMetersShort", null, 2131748807, Integer.valueOf(i));
+            default:
+                if (!t19Var.P) {
+                    if (i == 1) {
+                        return ve6.a0("MetersShort", null, 2131748188, 50);
+                    }
+                    if (i > 1) {
+                        i--;
+                    }
+                    return ve6.a0("MetersShort", null, 2131748188, Integer.valueOf(i * 100));
+                }
+                if (i == 1) {
+                    return ve6.a0("FootsShort", null, 2131750553, Integer.valueOf(nr7.Y3));
+                }
+                if (i > 1) {
+                    i--;
+                }
+                Locale locale = Locale.US;
+                return mm9.j(i, ".");
         }
-        o19 o19Var = (o19) obj;
-        return nze.a(this.a, o19Var.a) && nze.a(this.b, o19Var.b) && nze.a(this.c, o19Var.c);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c});
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("PublicKeyCredentialRpEntity{\n id='");
-        sb.append(this.a);
-        sb.append("', \n name='");
-        sb.append(this.b);
-        sb.append("', \n icon='");
-        return b00.k(sb, this.c, "'}");
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.l(parcel, 2, this.a);
-        u2f.l(parcel, 3, this.b);
-        u2f.l(parcel, 4, this.c);
-        u2f.s(parcel, r);
+    @Override // mu7
+    public final void e(ou7 ou7Var, int i) {
+        t19 t19Var = this.b;
+        try {
+            t19Var.performHapticFeedback(3, 2);
+        } catch (Exception unused) {
+        }
+        t19Var.c(true);
     }
 }

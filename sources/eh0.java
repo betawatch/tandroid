@@ -1,71 +1,118 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
+import android.text.SpannableStringBuilder;
+import org.telegram.messenger.beta.R;
+import org.telegram.messenger.camera.CameraController;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class eh0 extends c4 {
-    public static final Parcelable.Creator<eh0> CREATOR = new had((byte) 19);
-    public final boolean a;
-    public final String b;
-    public final String c;
-    public final boolean d;
-    public final String e;
-    public final ArrayList f;
-    public final boolean h;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public abstract class eh0 extends jr4 {
+    public int P = -1;
 
-    public eh0(boolean z, String str, String str2, boolean z2, String str3, ArrayList arrayList, boolean z3) {
-        boolean z4 = true;
-        if (z2 && z3) {
-            z4 = false;
+    public final boolean w(int i, String[] strArr, int[] iArr) {
+        if (iArr == null) {
+            iArr = new int[0];
         }
-        r0f.a("filterByAuthorizedAccounts and requestVerifiedPhoneNumber must not both be true; the Verified Phone Number feature only works in sign-ups.", z4);
-        this.a = z;
-        if (z) {
-            r0f.i(str, "serverClientId must be provided if Google ID tokens are requested");
+        if (strArr == null) {
+            strArr = new String[0];
         }
-        this.b = str;
-        this.c = str2;
-        this.d = z2;
-        ArrayList arrayList2 = null;
-        if (arrayList != null && !arrayList.isEmpty()) {
-            arrayList2 = new ArrayList(arrayList);
-            Collections.sort(arrayList2);
+        boolean z = iArr.length > 0 && iArr[0] == 0;
+        if (i == 104) {
+            if (!z) {
+                y(R.raw.permission_request_camera, ve6.M0(2131742929, null));
+                return true;
+            }
+            jc5 jc5Var = jc5.o5;
+            if (jc5Var != null) {
+                jc5Var.n1.callOnClick();
+                return true;
+            }
+        } else {
+            if (i == 4 || i == 151) {
+                if (z) {
+                    iq5.z().e(null);
+                    return true;
+                }
+                y(R.raw.permission_request_folder, i == 151 ? ve6.M0(2131747020, null) : ve6.M0(2131747018, null));
+                return true;
+            }
+            if (i == 5) {
+                if (z) {
+                    pw2.r(this.P).l();
+                    return true;
+                }
+                y(R.raw.permission_request_contacts, ve6.M0(2131747025, null));
+                return false;
+            }
+            if (i == 3 || i == 150) {
+                int min = Math.min(strArr.length, iArr.length);
+                boolean z2 = true;
+                boolean z3 = true;
+                for (int i2 = 0; i2 < min; i2++) {
+                    if ("android.permission.RECORD_AUDIO".equals(strArr[i2])) {
+                        z2 = iArr[i2] == 0;
+                    } else if ("android.permission.CAMERA".equals(strArr[i2])) {
+                        z3 = iArr[i2] == 0;
+                    }
+                }
+                if (i == 150 && (!z2 || !z3)) {
+                    y(R.raw.permission_request_camera, ve6.M0(2131747028, null));
+                    return true;
+                }
+                if (!z2) {
+                    y(R.raw.permission_request_microphone, ve6.M0(2131747030, null));
+                    return true;
+                }
+                if (!z3) {
+                    y(R.raw.permission_request_camera, ve6.M0(2131747027, null));
+                    return true;
+                }
+                if (vja.v0) {
+                    CameraController.getInstance().initCamera(null);
+                }
+                return false;
+            }
+            if (i != 18 && i != 19 && i != 20 && i != 22) {
+                int i3 = nr7.z4;
+                int i4 = nr7.y4;
+                if (i == 2) {
+                    nr7 e = nr7.e();
+                    if (z) {
+                        i3 = i4;
+                    }
+                    e.k(i3, new Object[0]);
+                    return true;
+                }
+                if (i == 211) {
+                    nr7 e2 = nr7.e();
+                    if (z) {
+                        i3 = i4;
+                    }
+                    e2.k(i3, 1);
+                    return true;
+                }
+            } else if (!z) {
+                y(R.raw.permission_request_camera, ve6.M0(2131747027, null));
+            }
         }
-        this.f = arrayList2;
-        this.e = str3;
-        this.h = z3;
+        return true;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof eh0)) {
-            return false;
-        }
-        eh0 eh0Var = (eh0) obj;
-        return this.a == eh0Var.a && nze.a(this.b, eh0Var.b) && nze.a(this.c, eh0Var.c) && this.d == eh0Var.d && nze.a(this.e, eh0Var.e) && nze.a(this.f, eh0Var.f) && this.h == eh0Var.h;
+    public final hd x(int i, String str) {
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(this);
+        int i2 = ctb.L5;
+        alertDialog$Builder.l(i, 72, ctb.w0(null, i2, false), null);
+        alertDialog$Builder.m(i2, null);
+        SpannableStringBuilder T2 = gl.T2(str);
+        hd hdVar = alertDialog$Builder.a;
+        hdVar.U = T2;
+        alertDialog$Builder.j(ve6.M0(2131747019, null), new ng0(this, (byte) 1));
+        alertDialog$Builder.g(ve6.M0(2131751729, null), null);
+        return hdVar;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), this.b, this.c, Boolean.valueOf(this.d), this.e, this.f, Boolean.valueOf(this.h)});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        u2f.l(parcel, 2, this.b);
-        u2f.l(parcel, 3, this.c);
-        u2f.q(parcel, 4, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        u2f.l(parcel, 5, this.e);
-        u2f.n(parcel, 6, this.f);
-        u2f.q(parcel, 7, 4);
-        parcel.writeInt(this.h ? 1 : 0);
-        u2f.s(parcel, r);
+    public final void y(int i, String str) {
+        x(i, str).show();
     }
 }

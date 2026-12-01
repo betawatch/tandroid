@@ -1,49 +1,73 @@
 // default package
 
-import org.telegram.ui.Components.UndoView;
+import android.view.View;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wt1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mu1 b;
-    public final /* synthetic */ a77 c;
+public final class wt1 extends qn {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ vt1 c;
 
-    public /* synthetic */ wt1(mu1 mu1Var, a77 a77Var, byte b) {
-        this.a = b;
-        this.b = mu1Var;
-        this.c = a77Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wt1(vt1 vt1Var, byte b) {
+        super("p2", (byte) 0);
+        this.b = b;
+        switch (b) {
+            case 1:
+                this.c = vt1Var;
+                super("progress", (byte) 0);
+                break;
+            case 2:
+                this.c = vt1Var;
+                super("alpha", (byte) 0);
+                break;
+            default:
+                this.c = vt1Var;
+                break;
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        a77 a77Var = this.c;
-        mu1 mu1Var = this.b;
+    @Override // qn
+    public final void c(Object obj, float f) {
+        byte b = this.b;
+        vt1 vt1Var = this.c;
         switch (b) {
             case 0:
-                cv1 cv1Var = mu1Var.a;
-                cv1Var.h6();
-                UndoView undoView = cv1Var.N3;
-                if (undoView != null) {
-                    undoView.k(0L, (cv1Var.a0.getVisibility() != 0 || cv1Var.T.getVisibility() == 0) ? 17 : 16, a77Var.C0(), null, null, new wt1(mu1Var, a77Var, (byte) 2));
+                ((w77) obj).e = f;
+                View view = vt1Var.c.R.fragmentView;
+                if (view != null) {
+                    view.invalidate();
                     break;
                 }
                 break;
             case 1:
-                cv1 cv1Var2 = mu1Var.a;
-                cv1Var2.pc = a77Var.e1();
-                cv1Var2.qc = 0;
-                break;
-            default:
-                cv1 cv1Var3 = mu1Var.a;
-                if (cv1Var3.q5()) {
-                    iba b2 = iba.b(a77Var.C0(), cv1Var3.l6, cv1Var3.F5, cv1Var3.m4, null, false, null, null, null, true, 0, 0, null, false);
-                    b2.K = cv1Var3.W6();
-                    cv1Var3.getSendMessagesHelper().q0(b2);
+                ((w77) obj).g = f;
+                View view2 = vt1Var.c.R.fragmentView;
+                if (view2 != null) {
+                    view2.invalidate();
                     break;
                 }
                 break;
+            default:
+                ((w77) obj).f = f;
+                View view3 = vt1Var.c.R.fragmentView;
+                if (view3 != null) {
+                    view3.invalidate();
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.util.Property
+    public final Object get(Object obj) {
+        switch (this.b) {
+            case 0:
+                return Float.valueOf(((w77) obj).e);
+            case 1:
+                return Float.valueOf(((w77) obj).g);
+            default:
+                return Float.valueOf(((w77) obj).f);
         }
     }
 }

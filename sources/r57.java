@@ -1,69 +1,25 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.view.MenuItem;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public abstract class r57 extends FrameLayout implements qrb {
-    public TLRPC.User a;
-    public v86 b;
-    public ul4 c;
-    public boolean d;
-    public int e;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class r57 implements MenuItem.OnActionExpandListener {
+    public final MenuItem.OnActionExpandListener a;
+    public final /* synthetic */ s57 b;
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        v86 v86Var = this.b;
-        ul4 ul4Var = this.c;
-        View view = (View) getParent();
-        if (view != null && view.getWidth() > 0) {
-            i = View.MeasureSpec.makeMeasureSpec(view.getWidth(), TLObject.FLAG_30);
-        }
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(hl.M(36.0f), TLObject.FLAG_30);
-        this.d = true;
-        boolean z = ul4Var.getVisibility() == 0;
-        v86Var.setVisibility(8);
-        if (z) {
-            ul4Var.setVisibility(8);
-        }
-        super.onMeasure(i, makeMeasureSpec);
-        if (z) {
-            ul4Var.getLayoutParams().width = getMeasuredWidth();
-            ul4Var.setVisibility(0);
-        }
-        v86Var.setVisibility(0);
-        v86Var.getLayoutParams().width = getMeasuredWidth() - hl.M(24.0f);
-        this.d = false;
-        super.onMeasure(i, makeMeasureSpec);
+    public r57(s57 s57Var, MenuItem.OnActionExpandListener onActionExpandListener) {
+        this.b = s57Var;
+        this.a = onActionExpandListener;
     }
 
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.d) {
-            return;
-        }
-        super.requestLayout();
+    @Override // android.view.MenuItem.OnActionExpandListener
+    public final boolean onMenuItemActionCollapse(MenuItem menuItem) {
+        return this.a.onMenuItemActionCollapse(this.b.f(menuItem));
     }
 
-    @Override // qrb
-    public final void updateColors() {
-        try {
-            int w0 = xrb.w0(null, xrb.I5, false);
-            if (w0 != this.e) {
-                this.e = w0;
-                xrb.F1(getBackground(), w0, true);
-            }
-            invalidate();
-        } catch (Exception e) {
-            ed4.g(e, true);
-        }
-    }
-
-    @Override // qrb
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // android.view.MenuItem.OnActionExpandListener
+    public final boolean onMenuItemActionExpand(MenuItem menuItem) {
+        return this.a.onMenuItemActionExpand(this.b.f(menuItem));
     }
 }

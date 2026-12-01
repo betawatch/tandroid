@@ -1,19 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class azd implements cu7 {
-    public static final azd a = new azd();
-
-    static {
-        irb.z(irb.o(ogd.class, irb.s(irb.o(ogd.class, irb.s(irb.o(ogd.class, new lfd(1)), 2)), 3)));
+public abstract class azd {
+    public static boolean a(int i, int i2) {
+        return (i & i2) != 0;
     }
 
-    @Override // x34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public static int b(int i, int i2, boolean z) {
+        return z ? i | i2 : i & (~i2);
     }
 }

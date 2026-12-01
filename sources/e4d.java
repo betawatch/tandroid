@@ -1,143 +1,92 @@
 // default package
 
-import android.text.Layout;
-import org.telegram.tgnet.TLObject;
+import android.util.Base64;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class e4d {
-    public CharSequence c;
-    public long a = 0;
-    public long b = 0;
-    public byte d = 2;
-    public float e = -3.4028235E38f;
-    public boolean f = true;
-    public int g = 0;
-    public float h = -3.4028235E38f;
-    public int i = TLObject.FLAG_31;
-    public float j = 1.0f;
-    public int k = TLObject.FLAG_31;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class e4d implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ h4d b;
 
-    /* JADX WARN: Code restructure failed: missing block: B:52:0x006e, code lost:
+    public /* synthetic */ e4d(h4d h4dVar, byte b) {
+        this.a = b;
+        this.b = h4dVar;
+    }
+
+    private final void a() {
+        h4d h4dVar = this.b;
+        h4dVar.g();
+        synchronized (h4dVar.a) {
+            if (h4dVar.u) {
+                return;
+            }
+            gl.e3(new e4d(h4dVar, (byte) 2), 1000L);
+        }
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:42:0x0087, code lost:
     
-        if (r7 == false) goto L40;
+        return;
      */
-    /* JADX WARN: Removed duplicated region for block: B:36:0x0081  */
-    /* JADX WARN: Removed duplicated region for block: B:43:0x00a9  */
-    /* JADX WARN: Removed duplicated region for block: B:49:0x0099  */
-    /* JADX WARN: Removed duplicated region for block: B:51:0x006c  */
-    /* JADX WARN: Removed duplicated region for block: B:52:0x006e  */
+    @Override // java.lang.Runnable
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final w43 a() {
-        Layout.Alignment alignment;
-        float f;
-        CharSequence charSequence;
-        float f2 = this.h;
-        float f3 = -3.4028235E38f;
-        if (f2 == -3.4028235E38f) {
-            byte b = this.d;
-            f2 = b != 4 ? b != 5 ? 0.5f : 1.0f : 0.0f;
-        }
-        int i = this.i;
-        if (i == Integer.MIN_VALUE) {
-            byte b2 = this.d;
-            if (b2 != 1) {
-                if (b2 != 3) {
-                    if (b2 != 4) {
-                        if (b2 != 5) {
-                            i = 1;
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                h4d h4dVar = this.b;
+                fy5 fy5Var = h4dVar.p;
+                if (fy5Var != null) {
+                    try {
+                        if (!t4d.c.b()) {
+                            throw new UnsupportedOperationException("This method is not supported by the current version of the framework and the current WebView APK");
+                        }
+                        fy5Var.a.postMessage("{\"t\":\"close\"}");
+                    } catch (Exception unused) {
+                    }
+                }
+                h4dVar.g();
+                return;
+            case 1:
+                this.b.c();
+                return;
+            case 2:
+                this.b.e();
+                return;
+            case 3:
+                a();
+                return;
+            default:
+                h4d h4dVar2 = this.b;
+                while (true) {
+                    synchronized (h4dVar2.a) {
+                        fy5 fy5Var2 = h4dVar2.p;
+                        if (!h4dVar2.u && fy5Var2 != null && h4dVar2.r && !h4dVar2.n.isEmpty()) {
+                            byte[] bArr = (byte[]) h4dVar2.n.removeFirst();
+                            h4dVar2.w -= bArr.length;
+                            try {
+                                if (!h4dVar2.q) {
+                                    String str = "tproxy-base64:" + Base64.encodeToString(bArr, 2);
+                                    if (!t4d.c.b()) {
+                                        throw new UnsupportedOperationException("This method is not supported by the current version of the framework and the current WebView APK");
+                                    }
+                                    fy5Var2.a.postMessage(str);
+                                } else {
+                                    if (!t4d.a.b()) {
+                                        throw new UnsupportedOperationException("This method is not supported by the current version of the framework and the current WebView APK");
+                                    }
+                                    fy5Var2.a.postMessageWithPayload(new az0(new k3d(bArr)));
+                                }
+                            } catch (Exception e) {
+                                ae4.g(e, true);
+                                h4dVar2.h();
+                                return;
+                            }
                         }
                     }
                 }
-                i = 2;
-            }
-            i = 0;
+                break;
         }
-        w43 w43Var = new w43();
-        byte b3 = this.d;
-        if (b3 != 1) {
-            if (b3 != 2) {
-                if (b3 != 3) {
-                    if (b3 != 4) {
-                        if (b3 != 5) {
-                            b00.p(b3, "Unknown textAlignment: ", "WebvttCueParser");
-                            alignment = null;
-                        }
-                    }
-                }
-                alignment = Layout.Alignment.ALIGN_OPPOSITE;
-            } else {
-                alignment = Layout.Alignment.ALIGN_CENTER;
-            }
-            w43Var.c = alignment;
-            f = this.e;
-            boolean z = this.f;
-            if (f != -3.4028235E38f || z || (f >= 0.0f && f <= 1.0f)) {
-                if (f == -3.4028235E38f) {
-                    f3 = f;
-                }
-                w43Var.e = f3;
-                w43Var.f = z ? 1 : 0;
-                w43Var.g = this.g;
-                w43Var.h = f2;
-                w43Var.i = i;
-                float f4 = this.j;
-                if (i == 0) {
-                    f2 = 1.0f - f2;
-                } else if (i == 1) {
-                    f2 = f2 <= 0.5f ? f2 * 2.0f : (1.0f - f2) * 2.0f;
-                } else if (i != 2) {
-                    llb.g(String.valueOf(i));
-                    return null;
-                }
-                w43Var.l = Math.min(f4, f2);
-                w43Var.p = this.k;
-                charSequence = this.c;
-                if (charSequence != null) {
-                    w43Var.a = charSequence;
-                    w43Var.b = null;
-                }
-                return w43Var;
-            }
-            f3 = 1.0f;
-            w43Var.e = f3;
-            w43Var.f = z ? 1 : 0;
-            w43Var.g = this.g;
-            w43Var.h = f2;
-            w43Var.i = i;
-            float f42 = this.j;
-            if (i == 0) {
-            }
-            w43Var.l = Math.min(f42, f2);
-            w43Var.p = this.k;
-            charSequence = this.c;
-            if (charSequence != null) {
-            }
-            return w43Var;
-        }
-        alignment = Layout.Alignment.ALIGN_NORMAL;
-        w43Var.c = alignment;
-        f = this.e;
-        boolean z2 = this.f;
-        if (f != -3.4028235E38f) {
-        }
-        if (f == -3.4028235E38f) {
-        }
-        w43Var.e = f3;
-        w43Var.f = z2 ? 1 : 0;
-        w43Var.g = this.g;
-        w43Var.h = f2;
-        w43Var.i = i;
-        float f422 = this.j;
-        if (i == 0) {
-        }
-        w43Var.l = Math.min(f422, f2);
-        w43Var.p = this.k;
-        charSequence = this.c;
-        if (charSequence != null) {
-        }
-        return w43Var;
     }
 }

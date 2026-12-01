@@ -1,41 +1,35 @@
 // default package
 
-import android.view.View;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class na3 implements ha6, ha9 {
+public final /* synthetic */ class na3 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ qa3 b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ na3(uj ujVar, int i, mj8 mj8Var, mj8 mj8Var2) {
-        this.b = ujVar;
-        this.a = i;
+    public /* synthetic */ na3(qa3 qa3Var, byte b) {
+        this.a = b;
+        this.b = qa3Var;
     }
 
-    @Override // ha9
-    public final boolean d(int i, View view) {
-        v79 v79Var;
-        w79 w79Var = (w79) this.b;
-        if (this.a == 5 || (v79Var = w79Var.h0) == null || !(view instanceof u79)) {
-            return false;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        byte b2 = 1;
+        qa3 qa3Var = this.b;
+        switch (b) {
+            case 0:
+                TLRPC.TL_help_dismissSuggestion tL_help_dismissSuggestion = new TLRPC.TL_help_dismissSuggestion();
+                tL_help_dismissSuggestion.suggestion = "VALIDATE_PASSWORD";
+                tL_help_dismissSuggestion.peer = new TLRPC.TL_inputPeerEmpty();
+                qa3Var.getConnectionsManager().sendRequest(tL_help_dismissSuggestion, new na3(qa3Var, b2));
+                break;
+            default:
+                qa3Var.getMessagesController().a3(true);
+                break;
         }
-        v79Var.a(w79Var, ((u79) view).e, true, false);
-        return true;
-    }
-
-    @Override // ha6
-    public final void invoke(Object obj) {
-        uj ujVar = (uj) this.b;
-        vj vjVar = (vj) obj;
-        vjVar.getClass();
-        vjVar.y(ujVar, this.a);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ na3(w79 w79Var, int i) {
-        this.b = w79Var;
-        this.a = i;
     }
 }

@@ -1,22 +1,117 @@
 // default package
 
-import android.app.Activity;
-import android.widget.LinearLayout;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class fj2 extends LinearLayout {
-    public final /* synthetic */ ij2 a;
+public class fj2 extends Drawable {
+    public static final ea4 h = new ea4((byte) 1);
+    public float a;
+    public final float b;
+    public long c;
+    public final float[] d;
+    public final Paint e;
+    public float f;
+    public final RectF g;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fj2(ij2 ij2Var, Activity activity) {
-        super(activity);
-        this.a = ij2Var;
+    public fj2(float f, float f2, int i) {
+        this.a = gl.M(18.0f);
+        this.b = gl.M(2.25f);
+        this.c = -1L;
+        this.d = new float[2];
+        Paint paint = new Paint();
+        this.e = paint;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        this.g = new RectF();
+        this.a = f;
+        this.b = f2;
+        b(i);
     }
 
-    @Override // android.widget.LinearLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.a.E0();
+    public static void a(float f, float[] fArr) {
+        float f2 = (1520.0f * f) / 5400.0f;
+        fArr[0] = Math.max(0.0f, f2 - 20.0f);
+        fArr[1] = f2;
+        for (int i = 0; i < 4; i++) {
+            ea4 ea4Var = h;
+            fArr[1] = (ea4Var.getInterpolation((f - (i * 1350)) / 667.0f) * 250.0f) + fArr[1];
+            fArr[0] = (ea4Var.getInterpolation((f - (r4 + 667)) / 667.0f) * 250.0f) + fArr[0];
+        }
+    }
+
+    public final void b(int i) {
+        this.e.setColor(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        if (this.c < 0) {
+            this.c = SystemClock.elapsedRealtime();
+        }
+        float elapsedRealtime = (SystemClock.elapsedRealtime() - this.c) % 5400;
+        float[] fArr = this.d;
+        a(elapsedRealtime, fArr);
+        float f = this.f;
+        float f2 = fArr[0];
+        canvas.drawArc(this.g, f + f2, fArr[1] - f2, false, this.e);
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public int getIntrinsicHeight() {
+        return (int) (this.a + this.b);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public int getIntrinsicWidth() {
+        return (int) (this.a + this.b);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.e.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        float f = i;
+        float f2 = i3 - i;
+        float f3 = this.b;
+        float f4 = this.a;
+        float f5 = i2;
+        float f6 = i4 - i2;
+        this.g.set(pp1.z(f2 - (f3 / 2.0f), f4, 2.0f, f), (((f6 - (f3 / 2.0f)) - f4) / 2.0f) + f5, ((((f3 / 2.0f) + f2) + f4) / 2.0f) + f, ((((f3 / 2.0f) + f6) + f4) / 2.0f) + f5);
+        super.setBounds(i, i2, i3, i4);
+        this.e.setStrokeWidth(f3);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+    }
+
+    public fj2(int i) {
+        this.a = gl.M(18.0f);
+        this.b = gl.M(2.25f);
+        this.c = -1L;
+        this.d = new float[2];
+        Paint paint = new Paint();
+        this.e = paint;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        this.g = new RectF();
+        b(i);
     }
 }

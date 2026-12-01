@@ -1,18 +1,15 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
+import android.view.View;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class fmc {
-    public final e a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
-    public boolean e;
-    public float f;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public abstract class fmc {
+    public static int a(View view) {
+        return view.getImportantForAutofill();
+    }
 
-    public fmc(e eVar) {
-        this.a = eVar;
+    public static void b(View view, int i) {
+        view.setImportantForAutofill(i);
     }
 }

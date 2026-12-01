@@ -1,35 +1,75 @@
 // default package
 
-import android.os.Handler;
-import android.os.Looper;
-import java.util.concurrent.Executor;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class kcc implements Executor {
-    public static final kcc a;
-    public static final Handler b;
-    public static final /* synthetic */ kcc[] c;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class kcc implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ scc b;
 
-    static {
-        kcc kccVar = new kcc("INSTANCE", 0);
-        a = kccVar;
-        c = new kcc[]{kccVar};
-        b = new Handler(Looper.getMainLooper());
+    public /* synthetic */ kcc(scc sccVar, byte b) {
+        this.a = b;
+        this.b = sccVar;
     }
 
-    public static kcc valueOf(String str) {
-        return (kcc) Enum.valueOf(kcc.class, str);
-    }
-
-    public static kcc[] values() {
-        return (kcc[]) c.clone();
-    }
-
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        b.post(runnable);
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final byte b2 = 0;
+        final byte b3 = 1;
+        final scc sccVar = this.b;
+        switch (b) {
+            case 0:
+                gl.d3(new Runnable() { // from class: mcc
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b4 = b2;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        scc sccVar2 = sccVar;
+                        switch (b4) {
+                            case 0:
+                                sccVar2.o0(tLObject2, tL_error2);
+                                break;
+                            default:
+                                sccVar2.p0(tLObject2, tL_error2);
+                                break;
+                        }
+                    }
+                });
+                break;
+            case 1:
+                gl.d3(new ncc(sccVar, tL_error, b2));
+                break;
+            case 2:
+                gl.d3(new ncc(sccVar, tL_error, b3));
+                break;
+            case 3:
+                gl.d3(new ncc(sccVar, tL_error, (byte) 2));
+                break;
+            default:
+                sccVar.getClass();
+                gl.d3(new Runnable() { // from class: mcc
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b4 = b3;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        scc sccVar2 = sccVar;
+                        switch (b4) {
+                            case 0:
+                                sccVar2.o0(tLObject2, tL_error2);
+                                break;
+                            default:
+                                sccVar2.p0(tLObject2, tL_error2);
+                                break;
+                        }
+                    }
+                });
+                break;
+        }
     }
 }

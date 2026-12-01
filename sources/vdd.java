@@ -1,21 +1,24 @@
 // default package
 
-import android.os.Process;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+import j$.util.Objects;
+import java.util.Map;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class vdd extends Thread {
-    @Override // java.lang.Thread, java.lang.Runnable
-    public final void run() {
-        Process.setThreadPriority(19);
-        synchronized (this) {
-            while (true) {
-                try {
-                    wait();
-                } catch (InterruptedException unused) {
-                    return;
-                }
-            }
-        }
+public final class vdd implements ab8 {
+    public final /* synthetic */ BasePendingResult a;
+    public final /* synthetic */ pob b;
+
+    public vdd(pob pobVar, BasePendingResult basePendingResult) {
+        this.a = basePendingResult;
+        Objects.requireNonNull(pobVar);
+        this.b = pobVar;
+    }
+
+    @Override // ab8
+    public final void a(Status status) {
+        ((Map) this.b.b).remove(this.a);
     }
 }

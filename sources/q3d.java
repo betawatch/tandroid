@@ -1,114 +1,127 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Set;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.TextUtils;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public abstract class q3d {
-    public static final co a;
-    public static final co b;
-    public static final co c;
-    public static final co d;
-    public static final co e;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class q3d extends FrameLayout {
+    public static final /* synthetic */ int f = 0;
+    public final ysb a;
+    public final tf9 b;
+    public final RectF c;
+    public final RectF d;
+    private final Path e;
 
-    static {
-        new co("VISUAL_STATE_CALLBACK", "VISUAL_STATE_CALLBACK", (byte) 0);
-        new co("OFF_SCREEN_PRERASTER", "OFF_SCREEN_PRERASTER", (byte) 0);
-        new co("SAFE_BROWSING_ENABLE", "SAFE_BROWSING_ENABLE", (byte) 3);
-        new co("DISABLED_ACTION_MODE_MENU_ITEMS", "DISABLED_ACTION_MODE_MENU_ITEMS", (byte) 1);
-        new co("START_SAFE_BROWSING", "START_SAFE_BROWSING", (byte) 4);
-        new co("SAFE_BROWSING_WHITELIST", "SAFE_BROWSING_WHITELIST", (byte) 4);
-        new co("SAFE_BROWSING_WHITELIST", "SAFE_BROWSING_ALLOWLIST", (byte) 4);
-        new co("SAFE_BROWSING_ALLOWLIST", "SAFE_BROWSING_WHITELIST", (byte) 4);
-        new co("SAFE_BROWSING_ALLOWLIST", "SAFE_BROWSING_ALLOWLIST", (byte) 4);
-        new co("SAFE_BROWSING_PRIVACY_POLICY_URL", "SAFE_BROWSING_PRIVACY_POLICY_URL", (byte) 4);
-        new co("SERVICE_WORKER_BASIC_USAGE", "SERVICE_WORKER_BASIC_USAGE", (byte) 1);
-        new co("SERVICE_WORKER_CACHE_MODE", "SERVICE_WORKER_CACHE_MODE", (byte) 1);
-        new co("SERVICE_WORKER_CONTENT_ACCESS", "SERVICE_WORKER_CONTENT_ACCESS", (byte) 1);
-        new co("SERVICE_WORKER_FILE_ACCESS", "SERVICE_WORKER_FILE_ACCESS", (byte) 1);
-        new co("SERVICE_WORKER_BLOCK_NETWORK_LOADS", "SERVICE_WORKER_BLOCK_NETWORK_LOADS", (byte) 1);
-        new co("SERVICE_WORKER_SHOULD_INTERCEPT_REQUEST", "SERVICE_WORKER_SHOULD_INTERCEPT_REQUEST", (byte) 1);
-        new co("RECEIVE_WEB_RESOURCE_ERROR", "RECEIVE_WEB_RESOURCE_ERROR", (byte) 0);
-        new co("RECEIVE_HTTP_ERROR", "RECEIVE_HTTP_ERROR", (byte) 0);
-        new co("SHOULD_OVERRIDE_WITH_REDIRECTS", "SHOULD_OVERRIDE_WITH_REDIRECTS", (byte) 1);
-        new co("SAFE_BROWSING_HIT", "SAFE_BROWSING_HIT", (byte) 4);
-        new co("WEB_RESOURCE_REQUEST_IS_REDIRECT", "WEB_RESOURCE_REQUEST_IS_REDIRECT", (byte) 1);
-        new co("WEB_RESOURCE_ERROR_GET_DESCRIPTION", "WEB_RESOURCE_ERROR_GET_DESCRIPTION", (byte) 0);
-        new co("WEB_RESOURCE_ERROR_GET_CODE", "WEB_RESOURCE_ERROR_GET_CODE", (byte) 0);
-        new co("SAFE_BROWSING_RESPONSE_BACK_TO_SAFETY", "SAFE_BROWSING_RESPONSE_BACK_TO_SAFETY", (byte) 4);
-        new co("SAFE_BROWSING_RESPONSE_PROCEED", "SAFE_BROWSING_RESPONSE_PROCEED", (byte) 4);
-        new co("SAFE_BROWSING_RESPONSE_SHOW_INTERSTITIAL", "SAFE_BROWSING_RESPONSE_SHOW_INTERSTITIAL", (byte) 4);
-        new co("WEB_MESSAGE_PORT_POST_MESSAGE", "WEB_MESSAGE_PORT_POST_MESSAGE", (byte) 0);
-        new co("WEB_MESSAGE_PORT_CLOSE", "WEB_MESSAGE_PORT_CLOSE", (byte) 0);
-        a = new co("WEB_MESSAGE_ARRAY_BUFFER", "WEB_MESSAGE_ARRAY_BUFFER", (byte) 2);
-        new co("WEB_MESSAGE_PORT_SET_MESSAGE_CALLBACK", "WEB_MESSAGE_PORT_SET_MESSAGE_CALLBACK", (byte) 0);
-        new co("CREATE_WEB_MESSAGE_CHANNEL", "CREATE_WEB_MESSAGE_CHANNEL", (byte) 0);
-        new co("POST_WEB_MESSAGE", "POST_WEB_MESSAGE", (byte) 0);
-        new co("WEB_MESSAGE_CALLBACK_ON_MESSAGE", "WEB_MESSAGE_CALLBACK_ON_MESSAGE", (byte) 0);
-        new co("GET_WEB_VIEW_CLIENT", "GET_WEB_VIEW_CLIENT", (byte) 3);
-        new co("GET_WEB_CHROME_CLIENT", "GET_WEB_CHROME_CLIENT", (byte) 3);
-        new co("GET_WEB_VIEW_RENDERER", "GET_WEB_VIEW_RENDERER", (byte) 6);
-        new co("WEB_VIEW_RENDERER_TERMINATE", "WEB_VIEW_RENDERER_TERMINATE", (byte) 6);
-        new co("TRACING_CONTROLLER_BASIC_USAGE", "TRACING_CONTROLLER_BASIC_USAGE", (byte) 5);
-        new a4b();
-        new a4b();
-        new a4b();
-        new co("WEB_VIEW_RENDERER_CLIENT_BASIC_USAGE", "WEB_VIEW_RENDERER_CLIENT_BASIC_USAGE", (byte) 6);
-        new o3d();
-        new co("PROXY_OVERRIDE", "PROXY_OVERRIDE:3", (byte) 2);
-        b = new co("MULTI_PROCESS", "MULTI_PROCESS_QUERY", (byte) 2);
-        new co("FORCE_DARK", "FORCE_DARK", (byte) 6);
-        new co("FORCE_DARK_STRATEGY", "FORCE_DARK_BEHAVIOR", (byte) 2);
-        c = new co("WEB_MESSAGE_LISTENER", "WEB_MESSAGE_LISTENER", (byte) 2);
-        d = new co("DOCUMENT_START_SCRIPT", "DOCUMENT_START_SCRIPT:1", (byte) 2);
-        new co("PROXY_OVERRIDE_REVERSE_BYPASS", "PROXY_OVERRIDE_REVERSE_BYPASS", (byte) 2);
-        new co("GET_VARIATIONS_HEADER", "GET_VARIATIONS_HEADER", (byte) 2);
-        new co("ENTERPRISE_AUTHENTICATION_APP_LINK_POLICY", "ENTERPRISE_AUTHENTICATION_APP_LINK_POLICY", (byte) 2);
-        new co("GET_COOKIE_INFO", "GET_COOKIE_INFO", (byte) 2);
-        new co("REQUESTED_WITH_HEADER_ALLOW_LIST", "REQUESTED_WITH_HEADER_ALLOW_LIST", (byte) 2);
-        new co("USER_AGENT_METADATA", "USER_AGENT_METADATA", (byte) 2);
-        new p3d("MULTI_PROFILE", "MULTI_PROFILE", (byte) 0);
-        new co("ATTRIBUTION_REGISTRATION_BEHAVIOR", "ATTRIBUTION_BEHAVIOR", (byte) 2);
-        new co("WEBVIEW_MEDIA_INTEGRITY_API_STATUS", "WEBVIEW_INTEGRITY_API_STATUS", (byte) 2);
-        new co("MUTE_AUDIO", "MUTE_AUDIO", (byte) 2);
-        new co("WEB_AUTHENTICATION", "WEB_AUTHENTICATION", (byte) 2);
-        new co("SPECULATIVE_LOADING_STATUS", "SPECULATIVE_LOADING", (byte) 2);
-        new co("BACK_FORWARD_CACHE", "BACK_FORWARD_CACHE", (byte) 2);
-        new co("DELETE_BROWSING_DATA", "WEB_STORAGE_DELETE_BROWSING_DATA", (byte) 2);
-        new p3d("PREFETCH_URL_V4", "PREFETCH_URL_V4", (byte) 1);
-        new co("IMPLEMENTATION_ONLY_FEATURE", "ASYNC_WEBVIEW_STARTUP", (byte) 2);
-        new co("DEFAULT_TRAFFICSTATS_TAGGING", "DEFAULT_TRAFFICSTATS_TAGGING", (byte) 2);
-        new co("PRERENDER_URL_V2", "PRERENDER_URL_V2", (byte) 2);
-        new co("SPECULATIVE_LOADING_CONFIG_V2", "SPECULATIVE_LOADING_CONFIG_V2", (byte) 2);
-        new co("SAVE_STATE", "SAVE_STATE", (byte) 2);
-        new co("WEB_VIEW_NAVIGATION_CLIENT_BASIC_USAGE", "WEB_VIEW_NAVIGATION_CLIENT_BASIC_USAGE", (byte) 2);
-        e = new co("CACHE_PROVIDER", "PROVIDER_WEAKLY_REF_WEBVIEW", (byte) 2);
-        new co("PAYMENT_REQUEST", "PAYMENT_REQUEST", (byte) 2);
-        new co("WEBVIEW_BUILDER", "WEBVIEW_BUILDER", (byte) 2);
+    public q3d(Context context, ysb ysbVar) {
+        super(context);
+        tf9 tf9Var = new tf9(this);
+        this.b = tf9Var;
+        this.c = new RectF();
+        this.d = new RectF();
+        this.e = new Path();
+        setWillNotDraw(false);
+        this.a = ysbVar;
+        int v0 = ctb.v0(ctb.Zl, ysbVar);
+        tf9Var.B = v0;
+        tf9Var.A = v0;
+        tf9Var.z = v0;
+        tf9Var.x = ctb.p1(0.1f, v0);
+        tf9Var.j = false;
+        tf9Var.i = false;
+        tf9Var.k();
     }
 
-    public static boolean a(String str) {
-        Set<eo> unmodifiableSet = DesugarCollections.unmodifiableSet(eo.c);
-        HashSet hashSet = new HashSet();
-        for (eo eoVar : unmodifiableSet) {
-            if (eoVar.a.equals(str)) {
-                hashSet.add(eoVar);
-            }
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float width = getWidth();
+        float height = getHeight();
+        RectF rectF = this.c;
+        rectF.set(0.0f, 0.0f, width, height);
+        tf9 tf9Var = this.b;
+        float[] fArr = tf9Var.e;
+        float M = gl.M(10.0f);
+        fArr[7] = M;
+        fArr[6] = M;
+        fArr[1] = M;
+        fArr[0] = M;
+        float[] fArr2 = tf9Var.e;
+        float M2 = gl.M(10.0f);
+        fArr2[5] = M2;
+        fArr2[4] = M2;
+        fArr2[3] = M2;
+        fArr2[2] = M2;
+        this.e.rewind();
+        this.e.addRoundRect(rectF, fArr2, Path.Direction.CW);
+        canvas.save();
+        canvas.clipPath(this.e);
+        this.b.e(canvas, rectF, 1.0f, false, false);
+        float M3 = gl.M(3.0f);
+        float height2 = getHeight();
+        RectF rectF2 = this.d;
+        rectF2.set(0.0f, 0.0f, M3, height2);
+        tf9Var.f(canvas, rectF2, 1.0f);
+        canvas.restore();
+    }
+
+    public void setWebPage(TLRPC.WebPage webPage) {
+        removeAllViews();
+        boolean z = webPage.photo != null;
+        LinearLayout linearLayout = new LinearLayout(getContext());
+        linearLayout.setOrientation(1);
+        String str = webPage.site_name;
+        ysb ysbVar = this.a;
+        if (str != null) {
+            TextView textView = new TextView(getContext());
+            textView.setTypeface(gl.o());
+            textView.setText(webPage.site_name);
+            textView.setTextSize(1, 14.0f);
+            aub.X(textView, ctb.Zl, ysbVar);
+            textView.setSingleLine(true);
+            textView.setEllipsize(TextUtils.TruncateAt.END);
+            linearLayout.addView(textView, uxe.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
         }
-        if (hashSet.isEmpty()) {
-            oj4.i("Unknown feature ".concat(str));
-            return false;
+        if (webPage.title != null) {
+            TextView textView2 = new TextView(getContext());
+            textView2.setTypeface(gl.o());
+            textView2.setText(webPage.title);
+            textView2.setTextSize(1, 14.0f);
+            aub.X(textView2, ctb.j5, ysbVar);
+            textView2.setSingleLine(true);
+            textView2.setEllipsize(TextUtils.TruncateAt.END);
+            linearLayout.addView(textView2, uxe.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
         }
-        Iterator it = hashSet.iterator();
-        while (it.hasNext()) {
-            eo eoVar2 = (eo) it.next();
-            if (eoVar2.a() || eoVar2.b()) {
-                return true;
-            }
+        if (webPage.description != null) {
+            TextView textView3 = new TextView(getContext());
+            textView3.setText(webPage.description);
+            textView3.setTextSize(1, 13.0f);
+            aub.X(textView3, ctb.j5, ysbVar);
+            textView3.setMaxLines(4);
+            textView3.setEllipsize(TextUtils.TruncateAt.END);
+            linearLayout.addView(textView3, uxe.o(-1, -2));
         }
-        return false;
+        addView(linearLayout, uxe.d(-1, -2.0f, 51, 0.0f, 0.0f, z ? 56.0f : 0.0f, 0.0f));
+        if (z) {
+            ne0 ne0Var = new ne0(getContext());
+            ne0Var.setRoundRadius(gl.M(6.0f));
+            int M = gl.M(6.0f);
+            int i = ctb.j5;
+            ShapeDrawable b0 = ctb.b0(M, ctb.p1(0.08f, ctb.v0(i, ysbVar)));
+            wtb K = aub.K(0.08f, i);
+            ne0Var.setBackground(b0);
+            aub.j(ne0Var, b0, K, null, ysbVar);
+            addView(ne0Var, uxe.d(48, 48.0f, 53, 0.0f, 5.0f, 0.0f, 1.0f));
+            TLRPC.PhotoSize x = vd4.x(webPage.photo.sizes, 40, false, null, false);
+            ne0Var.i(1, 0L, jq5.f(vd4.x(webPage.photo.sizes, gl.M(36.0f), false, x, true), webPage.photo), jq5.f(x, webPage.photo), webPage, "48_48", "48_48_b", null);
+        }
+        setPadding(gl.M(10.0f), gl.M(2.0f), gl.M(7.0f), gl.M(6.0f));
     }
 }

@@ -1,18 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class zad implements pd0 {
-    public final /* synthetic */ e25 a;
+import android.os.Process;
+import android.os.RemoteException;
+import android.text.TextUtils;
+import android.util.Log;
+import java.util.IllegalFormatException;
+import java.util.Locale;
 
-    public zad(e25 e25Var) {
-        this.a = e25Var;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class zad {
+    public final String a;
+
+    public zad(String str) {
+        this.a = ("UID: [" + Process.myUid() + "]  PID: [" + Process.myPid() + "] ").concat(str);
     }
 
-    @Override // pd0
-    public final void a(boolean z) {
-        Boolean valueOf = Boolean.valueOf(z);
-        qc9 qc9Var = this.a.y;
-        qc9Var.sendMessage(qc9Var.obtainMessage(1, valueOf));
+    public static String d(String str, String str2, Object... objArr) {
+        if (objArr.length > 0) {
+            try {
+                str2 = String.format(Locale.US, str2, objArr);
+            } catch (IllegalFormatException e) {
+                Log.e("PlayCore", "Unable to format ".concat(str2), e);
+                str2 = of4.r(str2, " [", TextUtils.join(", ", objArr), "]");
+            }
+        }
+        return sw6.o(str, " : ", str2);
+    }
+
+    public final void a(RemoteException remoteException, String str, Object... objArr) {
+        if (Log.isLoggable("PlayCore", 6)) {
+            Log.e("PlayCore", d(this.a, str, objArr), remoteException);
+        }
+    }
+
+    public final void b(String str, Object... objArr) {
+        if (Log.isLoggable("PlayCore", 4)) {
+            Log.i("PlayCore", d(this.a, str, objArr));
+        }
+    }
+
+    public final void c(String str, Object... objArr) {
+        if (Log.isLoggable("PlayCore", 5)) {
+            Log.w("PlayCore", d(this.a, str, objArr));
+        }
     }
 }

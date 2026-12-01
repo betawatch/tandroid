@@ -1,130 +1,108 @@
 // default package
 
 import android.content.Context;
-import android.os.Bundle;
-import android.os.SystemClock;
-import android.view.ContextThemeWrapper;
+import android.content.res.TypedArray;
+import android.graphics.drawable.Drawable;
+import android.net.Uri;
+import android.text.TextUtils;
+import android.util.Log;
+import android.view.LayoutInflater;
 import android.view.View;
-import android.widget.ImageButton;
-import androidx.recyclerview.widget.RecyclerView;
+import android.view.ViewGroup;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.ImageView;
+import android.widget.ProgressBar;
+import android.widget.TextView;
+import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Collections;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class rx6 extends dp {
-    public oy6 E;
-    public final long F;
-    public long G;
-    public final d1 H;
-    public final qy6 f;
-    public final sw6 h;
-    public final Context n;
-    public iy6 r;
-    public ArrayList s;
-    public qx6 w;
-    public RecyclerView x;
-    public boolean y;
+public final class rx6 extends ArrayAdapter implements AdapterView.OnItemClickListener {
+    public final LayoutInflater a;
+    public final Drawable b;
+    public final Drawable c;
+    public final Drawable d;
+    public final Drawable e;
 
-    /* JADX WARN: Illegal instructions before constructor call */
+    public rx6(Context context, ArrayList arrayList) {
+        super(context, 0, arrayList);
+        this.a = LayoutInflater.from(context);
+        TypedArray obtainStyledAttributes = getContext().obtainStyledAttributes(new int[]{R.attr.mediaRouteDefaultIconDrawable, R.attr.mediaRouteTvIconDrawable, R.attr.mediaRouteSpeakerIconDrawable, R.attr.mediaRouteSpeakerGroupIconDrawable});
+        this.b = vwd.a(context, obtainStyledAttributes.getResourceId(0, 0));
+        this.c = vwd.a(context, obtainStyledAttributes.getResourceId(1, 0));
+        this.d = vwd.a(context, obtainStyledAttributes.getResourceId(2, 0));
+        this.e = vwd.a(context, obtainStyledAttributes.getResourceId(3, 0));
+        obtainStyledAttributes.recycle();
+    }
+
+    @Override // android.widget.BaseAdapter, android.widget.ListAdapter
+    public final boolean areAllItemsEnabled() {
+        return false;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:25:0x0079, code lost:
+    
+        if (r0 != null) goto L31;
+     */
+    @Override // android.widget.ArrayAdapter, android.widget.Adapter
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public rx6(Context context) {
-        super(r3, r0 == 0 ? hye.e(r3) : r0);
-        ContextThemeWrapper a = hye.a(context, false);
-        int g = hye.g(a, R.attr.mediaRouteTheme);
-        this.r = iy6.c;
-        this.H = new d1(this, (byte) 8);
-        Context context2 = getContext();
-        this.f = qy6.d(context2);
-        this.h = new sw6(this, (byte) 2);
-        this.n = context2;
-        this.F = context2.getResources().getInteger(R.integer.mr_update_routes_delay_ms);
-    }
-
-    public final void e() {
-        if (this.E == null && this.y) {
-            this.f.getClass();
-            qy6.b();
-            ArrayList arrayList = new ArrayList(qy6.c().j);
-            int size = arrayList.size();
-            while (true) {
-                int i = size - 1;
-                if (size <= 0) {
-                    break;
+    public final View getView(int i, View view, ViewGroup viewGroup) {
+        Drawable createFromStream;
+        if (view == null) {
+            view = this.a.inflate(R.layout.mr_chooser_list_item, viewGroup, false);
+        }
+        nz6 nz6Var = (nz6) getItem(i);
+        TextView textView = (TextView) view.findViewById(R.id.mr_chooser_route_name);
+        TextView textView2 = (TextView) view.findViewById(R.id.mr_chooser_route_desc);
+        textView.setText(nz6Var.d);
+        String str = nz6Var.e;
+        int i2 = nz6Var.i;
+        if ((i2 == 2 || i2 == 1) && !TextUtils.isEmpty(str)) {
+            textView.setGravity(80);
+            textView2.setVisibility(0);
+            textView2.setText(str);
+        } else {
+            textView.setGravity(16);
+            textView2.setVisibility(8);
+            textView2.setText("");
+        }
+        view.setEnabled(nz6Var.g);
+        ImageView imageView = (ImageView) view.findViewById(R.id.mr_chooser_route_icon);
+        if (imageView != null) {
+            Uri uri = nz6Var.f;
+            if (uri != null) {
+                try {
+                    createFromStream = Drawable.createFromStream(getContext().getContentResolver().openInputStream(uri), null);
+                } catch (IOException e) {
+                    Log.w("MediaRouteChooserDialog", "Failed to load " + uri, e);
                 }
-                oy6 oy6Var = (oy6) arrayList.get(i);
-                if (oy6Var.d() || !oy6Var.g || !oy6Var.h(this.r)) {
-                    arrayList.remove(i);
-                }
-                size = i;
             }
-            Collections.sort(arrayList, uw6.c);
-            long uptimeMillis = SystemClock.uptimeMillis() - this.G;
-            long j = this.F;
-            if (uptimeMillis < j) {
-                d1 d1Var = this.H;
-                d1Var.removeMessages(1);
-                d1Var.sendMessageAtTime(d1Var.obtainMessage(1, arrayList), this.G + j);
-            } else {
-                this.G = SystemClock.uptimeMillis();
-                this.s.clear();
-                this.s.addAll(arrayList);
-                this.w.D();
-            }
+            int i3 = nz6Var.n;
+            createFromStream = i3 != 1 ? i3 != 2 ? nz6Var.e() ? this.e : this.b : this.d : this.c;
+            imageView.setImageDrawable(createFromStream);
         }
+        return view;
     }
 
-    public final void f(iy6 iy6Var) {
-        if (iy6Var == null) {
-            wd6.i("selector must not be null");
-            return;
-        }
-        if (this.r.equals(iy6Var)) {
-            return;
-        }
-        this.r = iy6Var;
-        if (this.y) {
-            qy6 qy6Var = this.f;
-            sw6 sw6Var = this.h;
-            qy6Var.h(sw6Var);
-            qy6Var.a(iy6Var, sw6Var, 1);
-        }
-        e();
+    @Override // android.widget.BaseAdapter, android.widget.ListAdapter
+    public final boolean isEnabled(int i) {
+        return ((nz6) getItem(i)).g;
     }
 
-    @Override // android.app.Dialog, android.view.Window.Callback
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.y = true;
-        this.f.a(this.r, this.h, 1);
-        e();
-    }
-
-    @Override // dp, br2, android.app.Dialog
-    public final void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        setContentView(R.layout.mr_picker_dialog);
-        View decorView = getWindow().getDecorView();
-        Context context = this.n;
-        decorView.setBackgroundColor(context.getColor(hye.h(context) ? R.color.mr_dynamic_dialog_background_light : R.color.mr_dynamic_dialog_background_dark));
-        this.s = new ArrayList();
-        ((ImageButton) findViewById(R.id.mr_picker_close_button)).setOnClickListener(new g6(this, (byte) 9));
-        this.w = new qx6(this);
-        RecyclerView recyclerView = (RecyclerView) findViewById(R.id.mr_picker_list);
-        this.x = recyclerView;
-        recyclerView.setAdapter(this.w);
-        this.x.setLayoutManager(new e76());
-        getWindow().setLayout(!context.getResources().getBoolean(R.bool.is_tablet) ? -1 : eye.a(context), context.getResources().getBoolean(R.bool.is_tablet) ? -2 : -1);
-    }
-
-    @Override // android.app.Dialog, android.view.Window.Callback
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.y = false;
-        this.f.h(this.h);
-        this.H.removeMessages(1);
+    @Override // android.widget.AdapterView.OnItemClickListener
+    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
+        nz6 nz6Var = (nz6) getItem(i);
+        ImageView imageView = (ImageView) view.findViewById(R.id.mr_chooser_route_icon);
+        ProgressBar progressBar = (ProgressBar) view.findViewById(R.id.mr_chooser_route_progress_bar);
+        if (imageView != null && progressBar != null) {
+            imageView.setVisibility(8);
+            progressBar.setVisibility(0);
+        }
+        nz6Var.l();
     }
 }

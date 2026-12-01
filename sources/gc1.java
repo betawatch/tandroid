@@ -1,28 +1,36 @@
 // default package
 
-import android.text.TextPaint;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class gc1 implements kvc {
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class gc1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ TextPaint b;
+    public final /* synthetic */ hc1 b;
+    public final /* synthetic */ boolean c;
 
-    public /* synthetic */ gc1(TextPaint textPaint, byte b) {
+    public /* synthetic */ gc1(hc1 hc1Var, boolean z, byte b) {
         this.a = b;
-        this.b = textPaint;
+        this.b = hc1Var;
+        this.c = z;
     }
 
-    public final float a(CharSequence charSequence) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        TextPaint textPaint = this.b;
+        boolean z = this.c;
+        hc1 hc1Var = this.b;
         switch (b) {
+            case 0:
+                if (!z) {
+                    hc1Var.V0.setVisibility(8);
+                    break;
+                }
+                break;
+            default:
+                if (!z) {
+                    hc1Var.Z0.setVisibility(8);
+                    break;
+                }
+                break;
         }
-        return textPaint.measureText(charSequence, 0, charSequence.length());
-    }
-
-    @Override // kvc
-    public final void b(float f, float f2, int i) {
-        this.b.setShadowLayer(f, 0.0f, f2, i);
     }
 }

@@ -1,75 +1,103 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.beta.R;
+import android.os.Bundle;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class p2b extends de0 {
-    public gta H;
-    private Path I;
-    public final RectF J;
-    public final Drawable K;
+public final /* synthetic */ class p2b implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yx0[] b;
+    public final /* synthetic */ TL_stars.StarsTransaction c;
+    public final /* synthetic */ long d;
 
-    public p2b(Context context, Context context2) {
-        super(context);
-        this.I = new Path();
-        this.J = new RectF();
-        this.K = b00.e(context2, R.drawable.large_locked_post);
+    public /* synthetic */ p2b(yx0[] yx0VarArr, long j, TL_stars.StarsTransaction starsTransaction) {
+        this.a = (byte) 3;
+        this.b = yx0VarArr;
+        this.d = j;
+        this.c = starsTransaction;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        p2b p2bVar;
-        Canvas canvas2;
-        super.dispatchDraw(canvas);
-        gta gtaVar = this.H;
-        if (gtaVar == null) {
-            gtaVar = gta.e(this);
-            this.H = gtaVar;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        long j = this.d;
+        TL_stars.StarsTransaction starsTransaction = this.c;
+        yx0[] yx0VarArr = this.b;
+        switch (b) {
+            case 0:
+                yx0VarArr[0].dismiss();
+                e S = LaunchActivity.S();
+                if (S != null) {
+                    if ((starsTransaction.flags & TLObject.FLAG_13) == 0) {
+                        S.presentFragment(ov1.fa(j));
+                        break;
+                    } else {
+                        S.presentFragment(ov1.ea(starsTransaction.giveaway_post_id, j));
+                        break;
+                    }
+                }
+                break;
+            case 1:
+                yx0VarArr[0].dismiss();
+                e S2 = LaunchActivity.S();
+                if (S2 != null) {
+                    if ((starsTransaction.flags & TLObject.FLAG_13) == 0) {
+                        S2.presentFragment(ov1.fa(j));
+                        break;
+                    } else {
+                        S2.presentFragment(ov1.ea(starsTransaction.giveaway_post_id, j));
+                        break;
+                    }
+                }
+                break;
+            case 2:
+                yx0VarArr[0].dismiss();
+                e S3 = LaunchActivity.S();
+                if (S3 != null) {
+                    if ((starsTransaction.flags & TLObject.FLAG_13) == 0) {
+                        S3.presentFragment(ov1.fa(j));
+                        break;
+                    } else {
+                        S3.presentFragment(ov1.ea(starsTransaction.giveaway_post_id, j));
+                        break;
+                    }
+                }
+                break;
+            case 3:
+                yx0VarArr[0].dismiss();
+                e S4 = LaunchActivity.S();
+                if (S4 != null) {
+                    Bundle bundle = new Bundle();
+                    bundle.putLong("chat_id", -j);
+                    bundle.putInt("message_id", starsTransaction.msg_id);
+                    S4.presentFragment(new ov1(bundle));
+                    break;
+                }
+                break;
+            default:
+                yx0VarArr[0].dismiss();
+                e S5 = LaunchActivity.S();
+                if (S5 != null) {
+                    if ((starsTransaction.flags & TLObject.FLAG_13) == 0) {
+                        S5.presentFragment(ov1.fa(j));
+                        break;
+                    } else {
+                        S5.presentFragment(ov1.ea(starsTransaction.giveaway_post_id, j));
+                        break;
+                    }
+                }
+                break;
         }
-        if (gtaVar != null) {
-            float width = getWidth();
-            float height = getHeight();
-            RectF rectF = this.J;
-            rectF.set(0.0f, 0.0f, width, height);
-            this.I.rewind();
-            this.I.addRoundRect(rectF, hl.M(24.0f), hl.M(24.0f), Path.Direction.CW);
-            canvas.save();
-            canvas.clipPath(this.I);
-            p2bVar = this;
-            canvas2 = canvas;
-            this.H.c(canvas2, p2bVar, getWidth(), getHeight(), 1.0f, false);
-            canvas2.restore();
-        } else {
-            p2bVar = this;
-            canvas2 = canvas;
-        }
-        int width2 = p2bVar.getWidth();
-        Drawable drawable = p2bVar.K;
-        drawable.setBounds((width2 - drawable.getIntrinsicWidth()) / 2, (p2bVar.getHeight() - drawable.getIntrinsicHeight()) / 2, (drawable.getIntrinsicWidth() + p2bVar.getWidth()) / 2, (drawable.getIntrinsicHeight() + p2bVar.getHeight()) / 2);
-        drawable.draw(canvas2);
     }
 
-    @Override // de0, android.view.View
-    public final void onAttachedToWindow() {
-        gta gtaVar = this.H;
-        if (gtaVar != null) {
-            gtaVar.a(this);
-        }
-        super.onAttachedToWindow();
-    }
-
-    @Override // de0, android.view.View
-    public final void onDetachedFromWindow() {
-        gta gtaVar = this.H;
-        if (gtaVar != null) {
-            gtaVar.b(this);
-        }
-        super.onDetachedFromWindow();
+    public /* synthetic */ p2b(yx0[] yx0VarArr, TL_stars.StarsTransaction starsTransaction, long j, byte b) {
+        this.a = b;
+        this.b = yx0VarArr;
+        this.c = starsTransaction;
+        this.d = j;
     }
 }

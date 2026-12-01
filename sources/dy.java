@@ -1,45 +1,80 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public enum dy implements Parcelable {
-    b("none"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF19("indirect"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF29("direct");
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class dy extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ j22 b;
 
-    public static final Parcelable.Creator<dy> CREATOR = new rid((byte) 10);
-    public final String a;
-
-    dy(String str) {
-        this.a = str;
+    public /* synthetic */ dy(j22 j22Var, byte b) {
+        this.a = b;
+        this.b = j22Var;
     }
 
-    public static dy a(String str) {
-        for (dy dyVar : values()) {
-            if (str.equals(dyVar.a)) {
-                return dyVar;
-            }
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        byte b = this.a;
+        j22 j22Var = this.b;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = j22Var.y;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    j22Var.y = null;
+                    j22Var.E = (byte) 0;
+                    break;
+                }
+                break;
+            case 1:
+            default:
+                super.onAnimationCancel(animator);
+                break;
+            case 2:
+                AnimatorSet animatorSet2 = j22Var.y;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    j22Var.y = null;
+                    j22Var.E = (byte) 0;
+                    break;
+                }
+                break;
         }
-        throw new cy(uv6.o("Attestation conveyance preference ", str, " not supported"));
     }
 
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override // java.lang.Enum
-    public final String toString() {
-        return this.a;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        tua tuaVar;
+        byte b = this.a;
+        j22 j22Var = this.b;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = j22Var.y;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    j22Var.y = null;
+                    j22Var.E = (byte) 0;
+                    gl.d3(new c1(this, (byte) 28));
+                }
+                nr7.e().k(100, 512);
+                break;
+            case 1:
+                if (j22Var.A3 == animator) {
+                    j22Var.A3 = null;
+                    break;
+                }
+                break;
+            default:
+                AnimatorSet animatorSet2 = j22Var.y;
+                if (animatorSet2 != null && animatorSet2.equals(animator) && (tuaVar = j22Var.R3) != null && !tuaVar.f) {
+                    co1 co1Var = j22Var.T3;
+                    j22Var.T3 = null;
+                    if (co1Var != null) {
+                        co1Var.run();
+                        break;
+                    }
+                }
+                break;
+        }
     }
 }

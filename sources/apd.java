@@ -1,19 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class apd implements cu7 {
-    public static final apd a = new apd();
+public abstract class apd {
+    public static final ha4 a;
+    public static final ha4 b;
+    public static final ha4[] c;
 
     static {
-        irb.z(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, new jgd(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override // x34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+        ha4 ha4Var = new ha4("GET_CREDENTIAL", 1L);
+        a = ha4Var;
+        ha4 ha4Var2 = new ha4("CREDENTIAL_REGISTRY", 1L);
+        ha4 ha4Var3 = new ha4("CLEAR_REGISTRY", 2L);
+        ha4 ha4Var4 = new ha4("CLEAR_CREATION_OPTIONS", 1L);
+        ha4 ha4Var5 = new ha4("CLEAR_CREDENTIAL_STATE", 1L);
+        ha4 ha4Var6 = new ha4("CREATE_CREDENTIAL", 3L);
+        b = ha4Var6;
+        c = new ha4[]{ha4Var, ha4Var2, ha4Var3, ha4Var4, ha4Var5, ha4Var6, new ha4("REGISTER_CREATION_OPTIONS", 1L), new ha4("REGISTER_EXPORT", 1L), new ha4("IMPORT_CREDENTIALS", 1L), new ha4("SIGNAL_CREDENTIAL_STATE", 1L), new ha4("CLEAR_EXPORT", 1L), new ha4("IMPORT_CREDENTIALS_FOR_DEVICE_SETUP", 3L), new ha4("EXPORT_CREDENTIALS_TO_DEVICE_SETUP", 3L), new ha4("GET_CREDENTIAL_TRANSFER_CAPABILITIES", 3L)};
     }
 }

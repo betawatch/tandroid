@@ -1,36 +1,46 @@
 // default package
 
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class eo1 implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ActionBarPopupWindow$ActionBarPopupWindowLayout b;
+    public final /* synthetic */ ix5 b;
 
-    public /* synthetic */ eo1(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, byte b) {
-        this.a = b;
-        this.b = actionBarPopupWindow$ActionBarPopupWindowLayout;
+    public /* synthetic */ eo1(ix5 ix5Var, jc jcVar) {
+        this.a = (byte) 1;
+        this.b = ix5Var;
     }
 
     @Override // android.view.View.OnClickListener
     public final void onClick(View view) {
         byte b = this.a;
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.b;
+        ix5 ix5Var = this.b;
         switch (b) {
             case 0:
-                actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
+                ix5Var.s();
                 break;
             case 1:
-                actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
+                if (ix5Var.O) {
+                    ix5Var.v();
+                    break;
+                }
                 break;
             case 2:
-                actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
+                Drawable[] drawableArr = PhotoViewer.e9;
+                ix5Var.s();
                 break;
             default:
-                actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
+                ix5Var.s();
                 break;
         }
+    }
+
+    public /* synthetic */ eo1(ix5 ix5Var, byte b) {
+        this.a = b;
+        this.b = ix5Var;
     }
 }

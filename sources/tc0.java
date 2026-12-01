@@ -1,20 +1,95 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class tc0 implements pc0 {
-    public final int a;
-    public final int b;
-    public final int c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-    public tc0(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public class tc0 extends View {
+    public final sc0 a;
+    public qp8 b;
+    public spb c;
+    public Paint d;
+
+    public tc0(Context context, boolean z) {
+        super(context);
+        this.a = new sc0(this, z);
     }
 
-    @Override // pc0
-    public final int getType() {
-        return 1751742049;
+    public final void a(boolean z) {
+        this.a.a(z, true);
+    }
+
+    public final void b(int i, int i2, TLObject tLObject) {
+        this.a.j(i, i2, tLObject);
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.e();
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.f();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        this.a.g(canvas);
+        if (this.c != null) {
+            RectF rectF = gl.P;
+            rectF.set(getWidth() - gl.M(22.0f), getHeight() - gl.M(22.0f), getWidth() - gl.M(0.0f), getHeight() - gl.M(0.0f));
+            this.b.e(rectF);
+            canvas.drawCircle(rectF.centerX(), rectF.centerY(), (rectF.width() / 2.0f) + gl.M(1.33f), this.d);
+            canvas.drawCircle(rectF.centerX(), rectF.centerY(), rectF.width() / 2.0f, this.b.f);
+            this.c.c(rectF.centerX() - (this.c.c / 2.0f), rectF.centerY(), 1.0f, -1, canvas);
+        }
+    }
+
+    @Override // android.view.View
+    public void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        int measuredWidth = getMeasuredWidth();
+        sc0 sc0Var = this.a;
+        sc0Var.p = measuredWidth;
+        sc0Var.o = getMeasuredHeight();
+    }
+
+    public void setAvatarsTextSize(int i) {
+        this.a.h(i);
+    }
+
+    public void setCentered(boolean z) {
+        this.a.l = z;
+    }
+
+    public void setCount(int i) {
+        this.a.i(i);
+    }
+
+    public void setDelegate(Runnable runnable) {
+        this.a.j = runnable;
+    }
+
+    public void setSize(int i) {
+        this.a.s = i;
+    }
+
+    public void setStepFactor(float f) {
+        this.a.t = f;
+    }
+
+    public void setStyle(int i) {
+        sc0 sc0Var = this.a;
+        sc0Var.k = i;
+        sc0Var.d();
     }
 }

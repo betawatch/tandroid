@@ -1,67 +1,19 @@
 // default package
 
-import android.graphics.Paint;
-import android.util.Pair;
-import java.util.Arrays;
-import java.util.List;
+import java.util.Set;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public abstract class tr2 {
-    public static final List a = Arrays.asList("🏻", "🏼", "🏽", "🏾", "🏿");
-    public static final Paint b = new Paint(2);
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public interface tr2 {
+    Object a(Class cls);
 
-    public static rr2 a(String str, Integer num, Integer num2) {
-        Pair c;
-        if (str == null || (c = c(str)) == null) {
-            return null;
-        }
-        if (num == null) {
-            num = (Integer) c.first;
-        }
-        sr2 sr2Var = new sr2(num.intValue(), 0);
-        if (num2 == null) {
-            num2 = (Integer) c.second;
-        }
-        sr2 sr2Var2 = new sr2(num2.intValue(), 1);
-        rr2 rr2Var = new rr2();
-        rr2Var.c = sr2Var;
-        rr2Var.d = sr2Var2;
-        return rr2Var;
-    }
+    Set b(a59 a59Var);
 
-    public static int b(String str) {
-        if (str == null) {
-            return -1;
-        }
-        return a.indexOf(str.substring(str.length() - 2));
-    }
+    n19 c(Class cls);
 
-    public static Pair c(String str) {
-        int i;
-        String[] split;
-        if (str.startsWith("🤝")) {
-            if (str.length() != 2) {
-                if (str.length() == 4) {
-                    i = b(str);
-                    r3 = i >= 0 ? i : -1;
-                    split = str.split("\u200d");
-                    if (split.length == 2 || !split[0].startsWith("🫱") || !split[1].startsWith("🫲")) {
-                        return null;
-                    }
-                    if (split[0].length() != 2 && (split[0].length() != 4 || (i = b(split[0])) < 0)) {
-                        return null;
-                    }
-                    if (split[1].length() == 2 || (split[1].length() == 4 && (r3 = b(split[1])) >= 0)) {
-                        return new Pair(Integer.valueOf(i), Integer.valueOf(r3));
-                    }
-                    return null;
-                }
-            }
-            return new Pair(Integer.valueOf(r3), Integer.valueOf(r3));
-        }
-        i = -1;
-        split = str.split("\u200d");
-        return split.length == 2 ? null : null;
-    }
+    hy7 d(a59 a59Var);
+
+    n19 e(a59 a59Var);
+
+    Object f(a59 a59Var);
 }

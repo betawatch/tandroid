@@ -1,9 +1,22 @@
 // default package
 
+import android.content.Context;
 import android.view.View;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public interface fa9 {
-    void d(int i, View view);
+public final class fa9 extends edc {
+    public static final /* synthetic */ int b = 0;
+
+    static {
+        edc.h(new fa9());
+    }
+
+    @Override // edc
+    public final View d(Context context, tb9 tb9Var, int i, ysb ysbVar) {
+        sm4 sm4Var = new sm4(context, null);
+        sm4Var.setViewType(16);
+        sm4Var.setMinimumHeight(gl.M(48.0f));
+        return sm4Var;
+    }
 }

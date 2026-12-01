@@ -5,7 +5,7 @@ import android.os.IBinder;
 import android.os.IInterface;
 import android.os.Parcel;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
 public interface INavigationHost extends IInterface {
     public static final String DESCRIPTOR = "androidx$car$app$navigation$INavigationHost".replace('$', '.');
@@ -14,9 +14,9 @@ public interface INavigationHost extends IInterface {
 
     void navigationStarted();
 
-    void updateTrip(i31 i31Var);
+    void updateTrip(t31 t31Var);
 
-    /* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+    /* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
     public static class Default implements INavigationHost {
         @Override // android.os.IInterface
         public IBinder asBinder() {
@@ -32,17 +32,17 @@ public interface INavigationHost extends IInterface {
         }
 
         @Override // androidx.car.app.navigation.INavigationHost
-        public void updateTrip(i31 i31Var) {
+        public void updateTrip(t31 t31Var) {
         }
     }
 
-    /* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+    /* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
     public static abstract class Stub extends Binder implements INavigationHost {
         static final int TRANSACTION_navigationEnded = 3;
         static final int TRANSACTION_navigationStarted = 2;
         static final int TRANSACTION_updateTrip = 4;
 
-        /* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+        /* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
         private static class Proxy implements INavigationHost {
             private IBinder mRemote;
 
@@ -88,14 +88,14 @@ public interface INavigationHost extends IInterface {
             }
 
             @Override // androidx.car.app.navigation.INavigationHost
-            public void updateTrip(i31 i31Var) {
+            public void updateTrip(t31 t31Var) {
                 Parcel obtain = Parcel.obtain();
                 Parcel obtain2 = Parcel.obtain();
                 try {
                     obtain.writeInterfaceToken(INavigationHost.DESCRIPTOR);
-                    if (i31Var != null) {
+                    if (t31Var != null) {
                         obtain.writeInt(1);
-                        obtain.writeBundle(i31Var.a);
+                        obtain.writeBundle(t31Var.a);
                     } else {
                         obtain.writeInt(0);
                     }
@@ -140,7 +140,7 @@ public interface INavigationHost extends IInterface {
                 if (i != 4) {
                     return super.onTransact(i, parcel, parcel2, i2);
                 }
-                updateTrip(parcel.readInt() != 0 ? i31.CREATOR.createFromParcel(parcel) : null);
+                updateTrip(parcel.readInt() != 0 ? t31.CREATOR.createFromParcel(parcel) : null);
                 parcel2.writeNoException();
             }
             return true;

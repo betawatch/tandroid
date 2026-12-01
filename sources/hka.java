@@ -1,55 +1,39 @@
 // default package
 
-import android.graphics.Rect;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class hka extends db9 {
-    public final /* synthetic */ aka a;
-    public final /* synthetic */ yma b;
+public final /* synthetic */ class hka implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ eoa b;
+    public final /* synthetic */ int c;
 
-    public hka(yma ymaVar, aka akaVar) {
-        this.b = ymaVar;
-        this.a = akaVar;
+    public /* synthetic */ hka(eoa eoaVar, int i, byte b) {
+        this.a = b;
+        this.b = eoaVar;
+        this.c = i;
     }
 
-    @Override // db9
-    public final void d(Rect rect, View view, RecyclerView recyclerView, rb9 rb9Var) {
-        aka akaVar = this.a;
-        if (akaVar.h.getAdapter() == this.b.R) {
-            int S = RecyclerView.S(view);
-            rect.left = 0;
-            rect.bottom = 0;
-            bka bkaVar = akaVar.x;
-            bkaVar.z1();
-            if (S <= bkaVar.U) {
-                rect.top = 0;
-            } else {
-                rect.top = hl.M(2.0f);
-            }
-            rect.right = akaVar.x.C1(S) ? 0 : hl.M(2.0f);
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        eoa eoaVar = this.b;
+        switch (b) {
+            case 0:
+                eoaVar.U0(i, eoaVar.m1, eoaVar.y1);
+                break;
+            case 1:
+                eoaVar.n1(i, false);
+                break;
+            case 2:
+                eoaVar.o1(i);
+                break;
+            case 3:
+                eoaVar.V0(i, eoaVar.m1, eoaVar.y1);
+                break;
+            default:
+                eoaVar.o1(i);
+                break;
         }
-        if (!(view instanceof cna)) {
-            rect.left = 0;
-            rect.top = 0;
-            rect.bottom = 0;
-            rect.right = 0;
-            return;
-        }
-        cna cnaVar = (cna) view;
-        akaVar.h.getClass();
-        int S2 = RecyclerView.S(cnaVar);
-        int i = akaVar.x.J;
-        cnaVar.b0 = S2 < i;
-        int i2 = S2 % i;
-        cnaVar.W = i2 == 0;
-        cnaVar.a0 = i2 == i - 1;
-        rect.left = 0;
-        rect.top = 0;
-        rect.bottom = 0;
-        rect.right = 0;
     }
 }

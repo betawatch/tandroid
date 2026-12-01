@@ -2,77 +2,101 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.view.KeyEvent;
-import org.telegram.ui.Components.AnimatedPhoneNumberEditText;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class do7 extends AnimatedPhoneNumberEditText {
-    public final /* synthetic */ byte d2;
-    public final /* synthetic */ eo7 e2;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final class do7 extends FrameLayout {
+    public final lm a;
+    public final Paint b;
+    private final Path c;
+    public float d;
+    public final /* synthetic */ fo7 e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ do7(eo7 eo7Var, Context context, byte b) {
+    public do7(fo7 fo7Var, Context context) {
         super(context);
-        this.d2 = b;
-        this.e2 = eo7Var;
+        this.e = fo7Var;
+        this.a = new lm(250L, this, q53.h);
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.c = new Path();
+        setWillNotDraw(false);
+        paint.setColor(ctb.v0(ctb.h5, fo7Var.H0));
     }
 
-    @Override // ii5, org.telegram.ui.Components.EditTextBoldCursor, pu3, android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        switch (this.d2) {
-            case 1:
-                this.N1.setColor(xrb.w0(null, xrb.H6, false));
-                super.onDraw(canvas);
-                break;
-            default:
-                super.onDraw(canvas);
-                break;
-        }
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
-    public final void onFocusChanged(boolean z, int i, Rect rect) {
-        byte b = this.d2;
-        float f = 1.0f;
-        eo7 eo7Var = this.e2;
-        switch (b) {
-            case 0:
-                super.onFocusChanged(z, i, rect);
-                nx7 nx7Var = eo7Var.s1;
-                if (!z && !eo7Var.J1.isFocused()) {
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        fo7 fo7Var = this.e;
+        Integer num = fo7Var.l1;
+        int intValue = num != null ? num.intValue() : ctb.v0(ctb.h5, fo7Var.H0);
+        Paint paint = this.b;
+        paint.setColor(intValue);
+        View[] viewPages = fo7Var.h1.getViewPages();
+        this.d = 0.0f;
+        for (View view : viewPages) {
+            if (view != null) {
+                float i = Utilities.i(1.0f - Math.abs(view.getTranslationX() / Math.max(1, view.getMeasuredWidth())), 1.0f, 0.0f);
+                float f2 = this.d;
+                if (view instanceof eo7) {
+                    eo7 eo7Var = (eo7) view;
+                    f = Math.max(0.0f, eo7Var.getHeight() - eo7Var.a.getMeasuredHeight());
+                } else {
                     f = 0.0f;
                 }
-                nx7Var.b(f, f, true);
-                break;
-            default:
-                super.onFocusChanged(z, i, rect);
-                nx7 nx7Var2 = eo7Var.s1;
-                if (!z && !eo7Var.H1.isFocused()) {
-                    f = 0.0f;
-                }
-                nx7Var2.b(f, f, true);
-                break;
+                this.d = (f * i) + f2;
+                view.getVisibility();
+            }
         }
+        float e = this.a.e(false, this.d <= ((float) gl.m) ? 1.0f : 0.0f);
+        float max = Math.max(gl.m, this.d) - (gl.m * e);
+        this.d = max;
+        RectF rectF = gl.P;
+        rectF.set(fo7Var.s0, max, getWidth() - fo7Var.s0, gl.M(8.0f) + getHeight());
+        float V1 = gl.V1(e, gl.M(14.0f), 0);
+        canvas.drawRoundRect(rectF, V1, V1, paint);
+        if (fo7Var.E != null) {
+            fo7Var.E.setTranslationY(Math.max((fo7Var.b.getY() + this.d) + fo7Var.r0, fo7Var.E.getHeight() + (gl.M(56.0f) + gl.m)) - fo7Var.E.getBottom());
+        }
+        canvas.save();
+        this.c.rewind();
+        this.c.addRoundRect(rectF, V1, V1, Path.Direction.CW);
+        canvas.clipPath(this.c);
+        super.dispatchDraw(canvas);
+        canvas.restore();
     }
 
-    @Override // android.widget.TextView, android.view.View, android.view.KeyEvent.Callback
-    public final boolean onKeyDown(int i, KeyEvent keyEvent) {
-        switch (this.d2) {
-            case 1:
-                if (i == 67) {
-                    eo7 eo7Var = this.e2;
-                    if (eo7Var.J1.length() == 0) {
-                        eo7Var.H1.requestFocus();
-                        do7 do7Var = eo7Var.H1;
-                        do7Var.setSelection(do7Var.length());
-                        eo7Var.H1.dispatchKeyEvent(keyEvent);
-                    }
-                }
-                return super.onKeyDown(i, keyEvent);
-            default:
-                return super.onKeyDown(i, keyEvent);
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() != 0 || motionEvent.getY() >= this.d) {
+            return super.dispatchTouchEvent(motionEvent);
         }
+        this.e.dismiss();
+        return true;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        fo7 fo7Var = this.e;
+        FrameLayout frameLayout = fo7Var.k1;
+        if (frameLayout != null) {
+            frameLayout.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), 0);
+            i3 = fo7Var.k1.getMeasuredHeight();
+        } else {
+            i3 = 0;
+        }
+        fo7Var.h1.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(Math.max(0, size2 - i3), TLObject.FLAG_30));
+        setMeasuredDimension(size, size2);
     }
 }

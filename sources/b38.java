@@ -1,39 +1,40 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class b38 implements RequestDelegate {
+public final /* synthetic */ class b38 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ g48 b;
+    public final /* synthetic */ o38 b;
 
-    public /* synthetic */ b38(g48 g48Var, byte b) {
+    public /* synthetic */ b38(o38 o38Var, byte b) {
         this.a = b;
-        this.b = g48Var;
+        this.b = o38Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        g48 g48Var = this.b;
+        o38 o38Var = this.b;
         switch (b) {
             case 0:
-                g48Var.getClass();
-                hl.d3(new qf7((Object) g48Var, (Object) tL_error, (Object) tLObject, (byte) 22));
-                break;
-            case 1:
-                g48Var.getClass();
-                hl.d3(new co7(g48Var, tL_error, (byte) 27));
-                break;
-            case 2:
-                g48Var.getClass();
-                hl.d3(new x28(g48Var, (byte) 5));
+                EditTextBoldCursor editTextBoldCursor = o38Var.r;
+                if (!o38Var.Q && o38Var.isAttachedToWindow() && o38Var.y.getVisibility() != 0 && editTextBoldCursor != null) {
+                    editTextBoldCursor.requestFocus();
+                    gl.F3(editTextBoldCursor);
+                    break;
+                }
                 break;
             default:
-                hl.d3(new co7(g48Var, tLObject, (byte) 26));
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(o38Var.b0, 0.0f);
+                o38Var.T = ofFloat;
+                ofFloat.addUpdateListener(new c38(o38Var, (byte) 0));
+                ofFloat.addListener(new gd5((Object) o38Var, (byte) 25));
+                ofFloat.setDuration(420L);
+                ofFloat.setInterpolator(q53.h);
+                ofFloat.start();
                 break;
         }
     }

@@ -1,43 +1,49 @@
 // default package
 
 import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.ViewGroup;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class ba5 extends nh8 {
-    public final /* synthetic */ lb5 T;
+public final class ba5 extends tb9 {
+    public final /* synthetic */ jc5 f3;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ba5(lb5 lb5Var, ViewGroup viewGroup, ViewGroup viewGroup2) {
-        super(viewGroup, viewGroup2);
-        this.T = lb5Var;
+    public ba5(jc5 jc5Var, LaunchActivity launchActivity) {
+        super(launchActivity, null);
+        this.f3 = jc5Var;
     }
 
-    @Override // nh8
-    public final void d(Canvas canvas, float f, float f2, float f3, float f4, float f5) {
-        lb5 lb5Var = this.T;
-        j95 j95Var = lb5Var.l1;
-        l95 l95Var = lb5Var.s4;
-        if (f > 0.0f) {
-            float x = lb5Var.b.getX() + l95Var.getX();
-            float y = lb5Var.b.getY() + l95Var.getY();
-            RectF rectF = hl.P;
-            rectF.set(x, y, j95Var.getMeasuredWidth() + x, j95Var.getMeasuredHeight() + y);
-            canvas.saveLayerAlpha(rectF, (int) (f * 255.0f), 31);
-            canvas.translate(x, y);
-            l95Var.draw(canvas);
-            canvas.restore();
+    @Override // tb9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        pc5 pc5Var = (pc5) view;
+        jc5 jc5Var = this.f3;
+        sb5 sb5Var = jc5Var.F1;
+        fa5 fa5Var = jc5Var.P3;
+        if (fa5Var.r == null && !jc5Var.z4.k()) {
+            pc5Var.setAlpha(1.0f);
+            pc5Var.setTranslationX(0.0f);
+            pc5Var.setTranslationY(0.0f);
         }
-    }
-
-    @Override // nh8
-    public final void f() {
-        j95 j95Var = this.T.l1;
-        super.f();
-        for (int i = 0; i < j95Var.getChildCount(); i++) {
-            j95Var.getChildAt(i).invalidate();
+        ba5 ba5Var = jc5Var.a4;
+        pc5Var.getClass();
+        ba5Var.getClass();
+        if (RecyclerView.S(pc5Var) == -1 && pc5Var.getRenderer() != null) {
+            return true;
         }
+        if (pc5Var.getTranslationY() == 0.0f || pc5Var.getRenderer() == null || pc5Var.getRenderer().c == null) {
+            return super.drawChild(canvas, view, j);
+        }
+        float top = sb5Var.getTop() - getTop();
+        float measuredHeight = sb5Var.getMeasuredHeight() + top;
+        float f = fa5Var.c;
+        canvas.save();
+        float f2 = 1.0f - f;
+        canvas.clipRect(0.0f, top * f2, getMeasuredWidth(), (getMeasuredHeight() * f) + (measuredHeight * f2));
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.restore();
+        return drawChild;
     }
 }

@@ -1,45 +1,262 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stories;
+import android.os.SystemClock;
+import java.util.concurrent.CountDownLatch;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_update;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class qn0 extends pn0 {
-    @Override // pn0, if0
-    public final void d() {
-        this.c.setLayoutParams(rwe.d(40, 40.0f, (xd6.a0 ? 5 : 3) | 16, 16.0f, 0.0f, 16.0f, 0.0f));
-        boolean z = xd6.a0;
-        this.d.setLayoutParams(rwe.d(-1, -2.0f, (z ? 5 : 3) | 16, z ? 20.0f : 69.0f, 0.0f, z ? 69.0f : 20.0f, 0.0f));
-        boolean z2 = xd6.a0;
-        this.e.setLayoutParams(rwe.d(-1, -2.0f, (z2 ? 5 : 3) | 16, z2 ? 20.0f : 69.0f, 0.0f, z2 ? 69.0f : 20.0f, 0.0f));
+public final /* synthetic */ class qn0 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+
+    public /* synthetic */ qn0(fg7 fg7Var, wu0 wu0Var, ym0 ym0Var) {
+        this.a = (byte) 3;
+        this.b = fg7Var;
+        this.c = wu0Var;
+        this.d = ym0Var;
     }
 
-    public void setGiveaway(TL_stories.PrepaidGiveaway prepaidGiveaway) {
-        vsb.W(this.e, xrb.r5, this.a);
-        boolean z = prepaidGiveaway instanceof TL_stories.TL_prepaidStarsGiveaway;
-        ff0 ff0Var = this.d;
-        rb0 rb0Var = this.b;
-        if (z) {
-            TL_stories.TL_prepaidStarsGiveaway tL_prepaidStarsGiveaway = (TL_stories.TL_prepaidStarsGiveaway) prepaidGiveaway;
-            rb0Var.f(26);
-            ff0Var.k(xd6.H(',', "BoostingStarsPreparedGiveawaySubscriptionsPlural", (int) tL_prepaidStarsGiveaway.stars));
-            setSubtitle(xd6.G(tL_prepaidStarsGiveaway.quantity, "AmongWinners", new Object[0]));
-        } else if (prepaidGiveaway instanceof TL_stories.TL_prepaidGiveaway) {
-            ff0Var.k(xd6.M0(2131753313, null));
-            rb0Var.f(16);
-            TL_stories.TL_prepaidGiveaway tL_prepaidGiveaway = (TL_stories.TL_prepaidGiveaway) prepaidGiveaway;
-            int i = tL_prepaidGiveaway.months;
-            if (i == 12) {
-                rb0Var.h(-31392, -2796986);
-            } else if (i == 6) {
-                rb0Var.h(-10703110, -12481584);
-            } else {
-                rb0Var.h(-6631068, -11945404);
-            }
-            setSubtitle(xd6.G(prepaidGiveaway.quantity, "BoostingPreparedGiveawaySubscriptionsPlural", xd6.G(tL_prepaidGiveaway.months, "Months", new Object[0])));
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        byte b2 = 21;
+        byte b3 = 3;
+        final byte b4 = 1;
+        final byte b5 = 0;
+        Object obj = this.b;
+        Object obj2 = this.d;
+        Object obj3 = this.c;
+        switch (b) {
+            case 0:
+                gl.d3(new wd7(tL_error, (shc) obj3, tLObject, (fg7) obj, (shc) obj2, (byte) 3));
+                break;
+            case 1:
+                gl.d3(new wd7(tL_error, (shc) obj3, tLObject, (fg7) obj, (shc) obj2, (byte) 2));
+                break;
+            case 2:
+                eo0 eo0Var = (eo0) obj3;
+                fg7 fg7Var = (fg7) obj;
+                ho0 ho0Var = (ho0) obj2;
+                if (tL_error == null) {
+                    if (tLObject != null) {
+                        fg7Var.Y3((TLRPC.Updates) tLObject, false);
+                        gl.d3(new rz(ho0Var, (byte) 18));
+                        break;
+                    }
+                } else {
+                    gl.d3(new j30(eo0Var, tL_error, (byte) 10));
+                    break;
+                }
+                break;
+            case 3:
+                gl.d3(new wd7(tLObject, (fg7) obj, (wu0) obj3, (ym0) obj2, tL_error));
+                break;
+            case 4:
+                gl.d3(new yc7((wo0) obj3, (CountDownLatch) obj2, tLObject, (mo0) obj, (byte) 11));
+                break;
+            case 5:
+                gl.d3(new yc7((wo0) obj3, (CountDownLatch) obj2, tLObject, (mo0) obj, (byte) 10));
+                break;
+            case 6:
+                gl.d3(new yc7((o51) obj3, tLObject, (yx0) obj2, (cu0) obj, (byte) 14));
+                break;
+            case 7:
+                gl.d3(new wd7(obj3, tL_error, obj2, obj, (Object) tLObject, (byte) 5));
+                break;
+            case 8:
+                gl.d3(new wd7((cw0) obj3, tLObject, (String[]) obj2, tL_error, (hd) obj));
+                break;
+            case 9:
+                gl.d3(new yc7((d51) obj3, tLObject, (TL_account.TL_businessChatLink) obj2, (uw1) obj, (byte) 16));
+                break;
+            case 10:
+                final jf1 jf1Var = (jf1) obj3;
+                final hd hdVar = (hd) obj2;
+                TL_account.updateUsername updateusername = (TL_account.updateUsername) obj;
+                jf1Var.getClass();
+                if (tL_error != null) {
+                    if (!"USERNAME_NOT_MODIFIED".equals(tL_error.text)) {
+                        if (!"USERNAME_PURCHASE_AVAILABLE".equals(tL_error.text) && !"USERNAME_INVALID".equals(tL_error.text)) {
+                            gl.d3(new yc7(jf1Var, hdVar, tL_error, updateusername, (byte) 22));
+                            break;
+                        } else {
+                            gl.d3(new Runnable() { // from class: xe1
+                                @Override // java.lang.Runnable
+                                public final void run() {
+                                    byte b6 = b4;
+                                    hd hdVar2 = hdVar;
+                                    jf1 jf1Var2 = jf1Var;
+                                    jf1Var2.getClass();
+                                    switch (b6) {
+                                        case 0:
+                                            try {
+                                                hdVar2.dismiss();
+                                            } catch (Exception e) {
+                                                ae4.g(e, true);
+                                            }
+                                            jf1Var2.finishFragment();
+                                            break;
+                                        default:
+                                            try {
+                                                hdVar2.dismiss();
+                                            } catch (Exception e2) {
+                                                ae4.g(e2, true);
+                                            }
+                                            jf1Var2.l0();
+                                            break;
+                                    }
+                                }
+                            });
+                            break;
+                        }
+                    } else {
+                        gl.d3(new Runnable() { // from class: xe1
+                            @Override // java.lang.Runnable
+                            public final void run() {
+                                byte b6 = b5;
+                                hd hdVar2 = hdVar;
+                                jf1 jf1Var2 = jf1Var;
+                                jf1Var2.getClass();
+                                switch (b6) {
+                                    case 0:
+                                        try {
+                                            hdVar2.dismiss();
+                                        } catch (Exception e) {
+                                            ae4.g(e, true);
+                                        }
+                                        jf1Var2.finishFragment();
+                                        break;
+                                    default:
+                                        try {
+                                            hdVar2.dismiss();
+                                        } catch (Exception e2) {
+                                            ae4.g(e2, true);
+                                        }
+                                        jf1Var2.l0();
+                                        break;
+                                }
+                            }
+                        });
+                        break;
+                    }
+                } else {
+                    gl.d3(new fv0(jf1Var, hdVar, (TLRPC.User) tLObject, (byte) 15));
+                    break;
+                }
+                break;
+            case 11:
+                gl.d3(new wd7((e) obj3, (String) obj2, tL_error, tLObject, (TLObject) obj, (byte) 13));
+                break;
+            case 12:
+                gl.d3(new yc7((hh1) obj3, (CountDownLatch) obj2, tLObject, (eh1) obj, (byte) 26));
+                break;
+            case 13:
+                gl.d3(new yc7((hh1) obj3, (CountDownLatch) obj2, tLObject, (eh1) obj, (byte) 25));
+                break;
+            case 14:
+                gl.d3(new wd7((e) obj3, (String) obj2, tL_error, tLObject, (TLObject) obj, (byte) 16));
+                break;
+            case 15:
+                gl.d3(new yc7((ov1) obj3, (qq1) obj2, tLObject, (tu0) obj, (byte) 28));
+                break;
+            case 16:
+                ov1 ov1Var = (ov1) obj3;
+                TLRPC.TL_messages_editMessage tL_messages_editMessage = (TLRPC.TL_messages_editMessage) obj;
+                gl.d3(new hi0((hd[]) obj2, b3));
+                if (tL_error != null) {
+                    gl.d3(new co1(ov1Var, tL_error, tL_messages_editMessage, b3));
+                    break;
+                } else {
+                    ov1Var.getMessagesController().Y3((TLRPC.Updates) tLObject, false);
+                    break;
+                }
+            case 17:
+                ov1 ov1Var2 = (ov1) obj3;
+                long[] jArr = (long[]) obj;
+                gl.r((po1) obj2);
+                ov1Var2.v5.k.voiceTranscriptionRated = true;
+                vi7 messagesStorage = ov1Var2.getMessagesStorage();
+                messagesStorage.a.c(new bb7(messagesStorage, ov1Var2.v5.e1(), a87.B0(ov1Var2.v5.k), (TLObject) ov1Var2.v5.k, (byte) 11));
+                gl.e3(new un1(ov1Var2, b2), jArr[0] > 0 ? Math.max(0L, 300 - (SystemClock.elapsedRealtime() - jArr[0])) : 0L);
+                break;
+            case 18:
+                gl.d3(new wd7((e) obj3, (String) obj2, tL_error, tLObject, (TLObject) obj, (byte) 22));
+                break;
+            case 19:
+                gl.d3(new co1((gh2) obj3, (TL_account.TL_connectedBot) obj2, (TL_account.TL_businessBotRecipients) obj, (byte) 23));
+                break;
+            case 20:
+                gl.d3(new wd7(obj3, tL_error, (Object) tLObject, obj2, obj, (byte) 26));
+                break;
+            case 21:
+                yk3 yk3Var = (yk3) obj3;
+                yk3Var.getClass();
+                gl.d3(new wd7((Object) yk3Var, (Object) tLObject, obj2, obj, (Object) tL_error, (byte) 27));
+                break;
+            case 22:
+                gl.d3(new ai3((yk3) obj3, (TLRPC.TL_attachMenuBot) obj2, (LaunchActivity) obj, b4));
+                break;
+            case 23:
+                gl.d3(new po1((u24) obj3, (hd[]) obj2, tLObject, (red) obj, false, (byte) 15));
+                break;
+            case 24:
+                gl.d3(new po1((r34) obj3, (TLRPC.TL_messages_getStickers) obj2, tLObject, (Runnable) obj, false, (byte) 16));
+                break;
+            case 25:
+                gl.d3(new ug4((jj4) obj3, (hd) obj2, (lf7) obj, b3));
+                break;
+            case 26:
+                gl.d3(new ug4(obj3, obj2, obj, (byte) 4));
+                break;
+            case 27:
+                gl.d3(new iz4(obj3, (Object) tLObject, obj2, obj, (Object) tL_error, (byte) 0));
+                break;
+            default:
+                jc5 jc5Var = (jc5) obj3;
+                TLRPC.Chat chat = (TLRPC.Chat) obj2;
+                TLRPC.InputPeer inputPeer = (TLRPC.InputPeer) obj;
+                if (tLObject == null) {
+                    gl.d3(new oh4(jc5Var, tL_error, b2));
+                    break;
+                } else {
+                    TLRPC.Updates updates = (TLRPC.Updates) tLObject;
+                    int i = 0;
+                    while (true) {
+                        if (i < updates.updates.size()) {
+                            TLRPC.Update update = updates.updates.get(i);
+                            if (update instanceof TL_update.TL_updateGroupCall) {
+                                gl.d3(new f95(jc5Var, chat, inputPeer, (TL_update.TL_updateGroupCall) update, (byte) 0));
+                            } else {
+                                i++;
+                            }
+                        }
+                    }
+                    fg7.s1(jc5Var.j1.a).Y3(updates, false);
+                    break;
+                }
         }
-        de0 de0Var = this.c;
-        de0Var.setImageDrawable(rb0Var);
-        de0Var.setRoundRadius(hl.M(20.0f));
+    }
+
+    public /* synthetic */ qn0(shc shcVar, fg7 fg7Var, shc shcVar2, byte b) {
+        this.a = b;
+        this.c = shcVar;
+        this.b = fg7Var;
+        this.d = shcVar2;
+    }
+
+    public /* synthetic */ qn0(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = obj3;
     }
 }

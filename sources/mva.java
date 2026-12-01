@@ -1,76 +1,88 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import j$.util.Objects;
-import java.util.HashMap;
-import org.telegram.tgnet.tl.TL_stars;
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.ListIterator;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class mva implements ngc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sya b;
-    public final /* synthetic */ sw7[] c;
-    public final /* synthetic */ TL_stars.TL_starGiftUnique d;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class mva implements vf3 {
+    public final char a;
+    public int b = 0;
+    public final LinkedList c = new LinkedList();
 
-    public /* synthetic */ mva(sya syaVar, sw7[] sw7VarArr, TL_stars.TL_starGiftUnique tL_starGiftUnique, byte b) {
-        this.a = b;
-        this.b = syaVar;
-        this.c = sw7VarArr;
-        this.d = tL_starGiftUnique;
+    public mva(char c) {
+        this.a = c;
     }
 
-    @Override // ngc
-    public final void a(Object obj) {
-        byte b = this.a;
-        sw7[] sw7VarArr = this.c;
-        sya syaVar = this.b;
-        Long l = (Long) obj;
-        switch (b) {
-            case 0:
-                sw7VarArr[0].dismiss();
-                Context context = syaVar.getContext();
-                int i = syaVar.a;
-                long longValue = l.longValue();
-                trb trbVar = syaVar.J0;
-                d51 d51Var = syaVar.f2;
-                Objects.requireNonNull(d51Var);
-                uk7 uk7Var = new uk7(d51Var, (byte) 7);
-                e31 j = syaVar.j();
-                dva dvaVar = new dva(syaVar, (byte) 11);
-                HashMap hashMap = lw7.a;
-                TL_stars.TL_starGiftUnique tL_starGiftUnique = this.d;
-                if (tL_starGiftUnique != null && !TextUtils.isEmpty(tL_starGiftUnique.slug)) {
-                    TL_stars.updateStarGiftOnchainPrice updatestargiftonchainprice = new TL_stars.updateStarGiftOnchainPrice();
-                    updatestargiftonchainprice.slug = tL_starGiftUnique.slug;
-                    updatestargiftonchainprice.amount = longValue;
-                    String i2 = lw7.i(tL_starGiftUnique);
-                    lw7.q(context, i, updatestargiftonchainprice, tL_starGiftUnique.onchain_sale ? Boolean.valueOf(tL_starGiftUnique.fixed_sale) : null, trbVar, uk7Var, j, new zv7(longValue, tL_starGiftUnique, context, i, trbVar, i2, dvaVar));
+    @Override // vf3
+    public final void a(tpb tpbVar, tpb tpbVar2, int i) {
+        vf3 vf3Var;
+        LinkedList linkedList = this.c;
+        Iterator it = linkedList.iterator();
+        while (true) {
+            if (!it.hasNext()) {
+                vf3Var = (vf3) linkedList.getFirst();
+                break;
+            } else {
+                vf3Var = (vf3) it.next();
+                if (vf3Var.c() <= i) {
                     break;
                 }
-                break;
-            default:
-                sw7VarArr[0].dismiss();
-                Context context2 = syaVar.getContext();
-                int i3 = syaVar.a;
-                long longValue2 = l.longValue();
-                trb trbVar2 = syaVar.J0;
-                d51 d51Var2 = syaVar.f2;
-                Objects.requireNonNull(d51Var2);
-                uk7 uk7Var2 = new uk7(d51Var2, (byte) 7);
-                e31 j2 = syaVar.j();
-                dva dvaVar2 = new dva(syaVar, (byte) 9);
-                HashMap hashMap2 = lw7.a;
-                TL_stars.TL_starGiftUnique tL_starGiftUnique2 = this.d;
-                if (!TextUtils.isEmpty(tL_starGiftUnique2.slug)) {
-                    TL_stars.updateStarGiftOnchainPrice updatestargiftonchainprice2 = new TL_stars.updateStarGiftOnchainPrice();
-                    updatestargiftonchainprice2.slug = tL_starGiftUnique2.slug;
-                    updatestargiftonchainprice2.amount = longValue2;
-                    lw7.q(context2, i3, updatestargiftonchainprice2, Boolean.TRUE, trbVar2, uk7Var2, j2, new zv7(tL_starGiftUnique2, longValue2, context2, i3, trbVar2, lw7.i(tL_starGiftUnique2), dvaVar2));
-                    break;
-                }
-                break;
+            }
         }
+        vf3Var.a(tpbVar, tpbVar2, i);
+    }
+
+    @Override // vf3
+    public final char b() {
+        return this.a;
+    }
+
+    @Override // vf3
+    public final int c() {
+        return this.b;
+    }
+
+    @Override // vf3
+    public final int d(uf3 uf3Var, uf3 uf3Var2) {
+        vf3 vf3Var;
+        int i = uf3Var.g;
+        LinkedList linkedList = this.c;
+        Iterator it = linkedList.iterator();
+        while (true) {
+            if (!it.hasNext()) {
+                vf3Var = (vf3) linkedList.getFirst();
+                break;
+            }
+            vf3Var = (vf3) it.next();
+            if (vf3Var.c() <= i) {
+                break;
+            }
+        }
+        return vf3Var.d(uf3Var, uf3Var2);
+    }
+
+    @Override // vf3
+    public final char e() {
+        return this.a;
+    }
+
+    public final void f(vf3 vf3Var) {
+        int c = vf3Var.c();
+        LinkedList linkedList = this.c;
+        ListIterator listIterator = linkedList.listIterator();
+        while (listIterator.hasNext()) {
+            int c2 = ((vf3) listIterator.next()).c();
+            if (c > c2) {
+                listIterator.previous();
+                listIterator.add(vf3Var);
+                return;
+            } else if (c == c2) {
+                throw new IllegalArgumentException("Cannot add two delimiter processors for char '" + this.a + "' and minimum length " + c);
+            }
+        }
+        linkedList.add(vf3Var);
+        this.b = c;
     }
 }

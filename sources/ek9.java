@@ -1,87 +1,91 @@
 // default package
 
-import android.text.Editable;
 import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.List;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes3.dex */
-public final class ek9 implements q12 {
-    public final /* synthetic */ s12 a;
-    public final /* synthetic */ nk9 b;
+public final class ek9 {
+    public static ArrayList d;
+    public final int a;
+    public final String b;
+    public final List c;
 
-    public ek9(nk9 nk9Var, s12 s12Var) {
-        this.b = nk9Var;
-        this.a = s12Var;
+    public ek9(int i, String str, String... strArr) {
+        this.a = i;
+        this.b = str;
+        this.c = Arrays.asList(strArr);
     }
 
-    @Override // q12
-    public final void H0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
-        s12 s12Var = this.a;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = s12Var.d2;
-        nk9 nk9Var = this.b;
-        if (i == 7 || i == 8) {
-            HashMap<Object, Object> selectedPhotos = chatAttachAlertPhotoLayout.getSelectedPhotos();
-            ArrayList<Object> selectedPhotosOrder = chatAttachAlertPhotoLayout.getSelectedPhotosOrder();
-            em9 em9Var = nk9Var.Q;
-            mk0 mk0Var = em9Var.j4;
-            em9Var.j4 = null;
-            int i4 = 0;
-            while (true) {
-                if (i4 >= selectedPhotosOrder.size()) {
-                    break;
-                }
-                Object obj = selectedPhotos.get(selectedPhotosOrder.get(i4));
-                if (obj instanceof uq6) {
-                    em9 em9Var2 = nk9Var.Q;
-                    if (mk0Var != null) {
-                        em9Var2.S1(mk0Var, (uq6) obj);
+    public static ArrayList a(String str) {
+        String trim = str == null ? "" : str.trim();
+        if (trim.startsWith("/")) {
+            trim = trim.substring(1);
+        }
+        String lowerCase = trim.toLowerCase();
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = d;
+        if (arrayList2 == null) {
+            ArrayList arrayList3 = new ArrayList();
+            d = arrayList3;
+            arrayList3.add(new ek9(R.drawable.iv_h1, ve6.M0(2131754015, null), "#", "/h1", "/header", "/title", "/heading"));
+            d.add(new ek9(R.drawable.iv_h2, ve6.M0(2131754014, null), "##", "/h2"));
+            d.add(new ek9(R.drawable.iv_h3, ve6.M0(2131754013, null), "###", "/h3"));
+            d.add(new ek9(R.drawable.iv_h4, ve6.M0(2131754012, null), "####", "/h4"));
+            d.add(new ek9(R.drawable.iv_h5, ve6.M0(2131754011, null), "#####", "/h5"));
+            d.add(new ek9(R.drawable.iv_h6, ve6.M0(2131754010, null), "######", "/h6"));
+            d.add(new ek9(R.drawable.iv_quote, ve6.M0(2131753981, null), "|", "/quote"));
+            d.add(new ek9(R.drawable.iv_pullquote, ve6.M0(2131753982, null), "/pullquote"));
+            d.add(new ek9(R.drawable.iv_code, ve6.M0(2131754040, null), "```", "/code", "/pre", "/preformatted"));
+            d.add(new ek9(R.drawable.iv_footer, ve6.M0(2131754017, null), "/footer"));
+            d.add(new ek9(R.drawable.iv_list, ve6.M0(2131754036, null), "-", "/list"));
+            d.add(new ek9(R.drawable.iv_ordered_list, ve6.M0(2131754033, null), "1."));
+            d.add(new ek9(R.drawable.iv_todo, ve6.M0(2131753989, null), "[]", "/todo", "/checklist"));
+            d.add(new ek9(R.drawable.iv_details, ve6.M0(2131754031, null), ">", "/toggle", "/details"));
+            d.add(new ek9(R.drawable.iv_button, ve6.M0(2131745730, null), "/button"));
+            d.add(new ek9(R.drawable.iv_table, ve6.M0(2131754032, null), "/table"));
+            d.add(new ek9(R.drawable.iv_math, ve6.M0(2131754034, null), "/math", "/latex", "/expression"));
+            d.add(new ek9(R.drawable.iv_divider, ve6.M0(2131754038, null), "---"));
+            d.add(new ek9(R.drawable.iv_media, ve6.M0(2131754037, null), "/image", "/pic", "/picture", "/photo", "/img", "/media"));
+            d.add(new ek9(R.drawable.iv_media, ve6.M0(2131754030, null), "/video", "/vid", "/media"));
+            d.add(new ek9(R.drawable.iv_audio, ve6.M0(2131754039, null), "/audio", "/music", "/media"));
+            d.add(new ek9(R.drawable.iv_location, ve6.M0(2131754035, null), "/map", "/location", "/venue"));
+            arrayList2 = d;
+        }
+        int size = arrayList2.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList2.get(i);
+            i++;
+            ek9 ek9Var = (ek9) obj;
+            if (!lowerCase.isEmpty()) {
+                String[] split = ek9Var.b.toLowerCase().split(" ");
+                int length = split.length;
+                int i2 = 0;
+                while (true) {
+                    if (i2 >= length) {
+                        Iterator it = ek9Var.c.iterator();
+                        while (it.hasNext()) {
+                            String lowerCase2 = ((String) it.next()).toLowerCase();
+                            if (lowerCase2.startsWith("/")) {
+                                lowerCase2 = lowerCase2.substring(1);
+                            }
+                            if (lowerCase2.startsWith(lowerCase)) {
+                            }
+                        }
                     } else {
-                        em9Var2.d2((uq6) obj);
+                        if (split[i2].startsWith(lowerCase)) {
+                            break;
+                        }
+                        i2++;
                     }
-                } else {
-                    i4++;
                 }
             }
+            arrayList.add(ek9Var);
         }
-        nk9Var.Q.j4 = null;
-        s12Var.a(true);
-    }
-
-    @Override // q12
-    public final boolean J() {
-        return false;
-    }
-
-    @Override // q12
-    public final boolean O0() {
-        return false;
-    }
-
-    @Override // q12
-    public final void b1(vq0 vq0Var) {
-        lq7.f(this.b.getCurrentAccount()).d(vq0Var);
-    }
-
-    @Override // q12
-    public final void f0() {
-    }
-
-    @Override // q12
-    public final void m0() {
-    }
-
-    @Override // q12
-    public final void E0(TLRPC.User user) {
-    }
-
-    @Override // q12
-    public final void v0(Object obj) {
-    }
-
-    @Override // q12
-    public final void z0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
+        return arrayList;
     }
 }

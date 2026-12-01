@@ -1,19 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import j$.util.Objects;
+import java.util.Comparator;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class zie implements cu7 {
-    public static final zie a = new zie();
+public abstract class zie {
+    public static final Comparator a;
 
     static {
-        irb.z(irb.o(ogd.class, irb.s(irb.o(ogd.class, new lfd(1)), 2)));
-    }
-
-    @Override // x34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+        Comparator comparator;
+        try {
+            Object[] enumConstants = Class.forName(zie.class.getName().concat("$UnsafeComparator")).getEnumConstants();
+            Objects.requireNonNull(enumConstants);
+            comparator = (Comparator) enumConstants[0];
+        } catch (Throwable unused) {
+            comparator = uie.a;
         }
-        throw null;
+        a = comparator;
     }
 }

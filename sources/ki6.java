@@ -1,46 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ki6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ li6 b;
+import android.content.Context;
+import android.view.View;
+import android.widget.ViewSwitcher;
+import org.telegram.tgnet.TLObject;
 
-    public /* synthetic */ ki6(li6 li6Var, byte b) {
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class ki6 extends ViewSwitcher {
+    public final /* synthetic */ byte a;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ki6(Context context, byte b) {
+        super(context);
         this.a = b;
-        this.b = li6Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        li6 li6Var = this.b;
-        switch (b) {
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
             case 0:
-                mi6 mi6Var = li6Var.d;
-                if (li6Var.b) {
-                    boolean z = mi6Var.M;
-                    p59 p59Var = mi6Var.L;
-                    fi1 fi1Var = mi6Var.n;
-                    if (z && System.currentTimeMillis() - li6Var.a >= 10000) {
-                        fi1Var.setAnimation(p59Var);
-                        p59Var.I(0, false, false);
-                        p59Var.u0 = new ki6(li6Var, (byte) 1);
-                        fi1Var.d();
-                        li6Var.a = System.currentTimeMillis();
-                    }
-                    fi1Var.postDelayed(li6Var.c, 1000L);
-                    break;
-                }
-                break;
-            case 1:
-                hl.d3(new ki6(li6Var, (byte) 2));
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(100.0f), TLObject.FLAG_31));
                 break;
             default:
-                mi6 mi6Var2 = li6Var.d;
-                p59 p59Var2 = mi6Var2.K;
-                p59Var2.I(0, false, false);
-                mi6Var2.n.setAnimation(p59Var2);
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(100.0f), TLObject.FLAG_31));
                 break;
         }
     }

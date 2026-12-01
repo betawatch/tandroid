@@ -1,51 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import android.content.Context;
+import android.os.Build;
+import android.os.UserManager;
+
 /* loaded from: classes.dex */
-public final class rfd extends zfd {
-    public final transient int r;
-    public final transient int s;
-    public final /* synthetic */ zfd w;
+public abstract class rfd {
+    public static volatile UserManager a;
+    public static volatile boolean b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rfd(zfd zfdVar, int i, int i2) {
-        super((byte) 2);
-        this.w = zfdVar;
-        this.r = i;
-        this.s = i2;
+    static {
+        b = !(Build.VERSION.SDK_INT >= 24);
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        xdf.a(i, this.s);
-        return this.w.get(i + this.r);
-    }
-
-    @Override // q8d
-    public final int q() {
-        return this.w.s() + this.r + this.s;
-    }
-
-    @Override // q8d
-    public final int s() {
-        return this.w.s() + this.r;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s;
-    }
-
-    @Override // q8d
-    public final Object[] v() {
-        return this.w.v();
-    }
-
-    @Override // zfd, java.util.List
-    /* renamed from: y, reason: merged with bridge method [inline-methods] */
-    public final zfd subList(int i, int i2) {
-        xdf.c(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    public static boolean a(Context context) {
+        if (Build.VERSION.SDK_INT < 24) {
+            return false;
+        }
+        boolean z = b;
+        if (!z) {
+            UserManager userManager = a;
+            if (userManager == null) {
+                synchronized (rfd.class) {
+                    userManager = a;
+                    if (userManager == null) {
+                        UserManager userManager2 = (UserManager) context.getSystemService(UserManager.class);
+                        a = userManager2;
+                        if (userManager2 == null) {
+                            b = true;
+                            z = true;
+                        } else {
+                            userManager = userManager2;
+                        }
+                    }
+                }
+            }
+            z = userManager.isUserUnlocked();
+            b = z;
+            if (z) {
+                a = null;
+            }
+        }
+        return !z;
     }
 }

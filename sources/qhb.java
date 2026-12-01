@@ -1,81 +1,24 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import java.util.Arrays;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class qhb extends Drawable {
-    public cl0 a;
-    public int b;
-    public int c;
-    public int f;
-    public z05 j;
-    public boolean l;
-    public float m;
-    public float d = 1.0f;
-    public final RectF e = new RectF();
-    public final Paint g = new Paint(1);
-    public final c15 h = new c15();
-    public final float[] i = new float[8];
-    public int k = vsb.b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final class qhb extends sg6 {
+    public final /* synthetic */ rhb S;
 
-    public final void a() {
-        this.k = vsb.b;
-        cl0 cl0Var = this.a;
-        if (cl0Var == null) {
-            return;
-        }
-        this.b = xrb.p1(this.d, cl0Var.X());
-        this.c = xrb.p1(this.d, this.a.x0());
-        this.j = new z05(hl.O(1.0f), this.b, hl.O(0.6666667f), this.c, 0.0f, 0, 1.0f, 1.0f, 1.0f, 0.0f);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qhb(rhb rhbVar, Context context, float f) {
+        super(context, f);
+        this.S = rhbVar;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        if (this.k != vsb.b) {
-            try {
-                a();
-            } catch (Exception e) {
-                ed4.g(e, true);
-            }
+    @Override // android.view.View
+    public final void invalidate() {
+        View view = this.S.c;
+        if (view != null) {
+            view.invalidate();
         }
-        float centerX = getBounds().centerX();
-        float centerY = getBounds().centerY();
-        float min = (Math.min(getBounds().width(), getBounds().height()) / 2.0f) - this.f;
-        RectF rectF = this.e;
-        rectF.set(centerX - min, centerY - min, centerX + min, centerY + min);
-        if (this.l) {
-            rectF.set(getBounds());
-            min = this.m;
-        }
-        Paint paint = this.g;
-        if (Color.alpha(paint.getColor()) > 0) {
-            canvas.drawCircle(centerX, centerY, min, paint);
-        }
-        if (this.j != null) {
-            Arrays.fill(this.i, min);
-            this.h.a(canvas, rectF.left, rectF.top, rectF.right, rectF.bottom, this.i, this.j, 1.0f);
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.d = i / 255.0f;
-        a();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

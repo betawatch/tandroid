@@ -1,121 +1,35 @@
 // default package
 
-import android.os.Vibrator;
-import android.text.TextUtils;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_forum;
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class q1c extends d6 {
-    public final /* synthetic */ u1c a;
-
-    public q1c(u1c u1cVar) {
-        this.a = u1cVar;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public enum q1c extends v1c {
+    public q1c() {
+        super("CdataSection", 66);
     }
 
-    @Override // d6
-    public final void b(int i) {
-        int i2;
-        int i3;
-        int i4;
-        u1c u1cVar = this.a;
-        if (i == -1) {
-            u1cVar.finishFragment();
-            return;
+    @Override // v1c
+    public final void c(fzb fzbVar, wk1 wk1Var) {
+        String c;
+        StringBuilder sb = fzbVar.h;
+        String[] strArr = wk1Var.h;
+        char[] cArr = wk1Var.a;
+        int p = wk1Var.p("]]>");
+        if (p != -1) {
+            c = wk1.c(cArr, strArr, wk1Var.e, p);
+            wk1Var.e += p;
+        } else {
+            wk1Var.b();
+            int i = wk1Var.e;
+            c = wk1.c(cArr, strArr, i, wk1Var.c - i);
+            wk1Var.e = wk1Var.c;
         }
-        if (i == 1) {
-            String obj = u1cVar.e.getText() == null ? null : u1cVar.e.getText().toString();
-            if (TextUtils.isEmpty(obj)) {
-                Vibrator vibrator = (Vibrator) u1cVar.getParentActivity().getSystemService("vibrator");
-                if (vibrator != null) {
-                    vibrator.vibrate(200L);
-                }
-                hl.A3(u1cVar.e);
-                return;
-            }
-            if (u1cVar.r) {
-                return;
-            }
-            id idVar = new id(3, null, u1cVar.getParentActivity());
-            idVar.q(500L);
-            u1cVar.r = true;
-            TL_forum.TL_messages_createForumTopic tL_messages_createForumTopic = new TL_forum.TL_messages_createForumTopic();
-            tL_messages_createForumTopic.peer = u1cVar.getMessagesController().j1(u1cVar.a);
-            tL_messages_createForumTopic.title = obj;
-            long j = u1cVar.b;
-            if (j != 0) {
-                tL_messages_createForumTopic.icon_emoji_id = j;
-                tL_messages_createForumTopic.flags |= 8;
-            }
-            tL_messages_createForumTopic.random_id = Utilities.b.nextLong();
-            tL_messages_createForumTopic.icon_color = u1cVar.F;
-            tL_messages_createForumTopic.flags |= 1;
-            i4 = ((e) u1cVar).currentAccount;
-            ConnectionsManager.getInstance(i4).sendRequest(tL_messages_createForumTopic, new yq8(this, obj, idVar, (byte) 26));
-            return;
-        }
-        if (i == 2) {
-            String obj2 = u1cVar.e.getText() != null ? u1cVar.e.getText().toString() : null;
-            if (TextUtils.isEmpty(obj2)) {
-                Vibrator vibrator2 = (Vibrator) u1cVar.getParentActivity().getSystemService("vibrator");
-                if (vibrator2 != null) {
-                    vibrator2.vibrate(200L);
-                }
-                hl.A3(u1cVar.e);
-                return;
-            }
-            if (!u1cVar.x.title.equals(obj2) || u1cVar.x.icon_emoji_id != u1cVar.b) {
-                TL_forum.TL_messages_editForumTopic tL_messages_editForumTopic = new TL_forum.TL_messages_editForumTopic();
-                tL_messages_editForumTopic.peer = u1cVar.getMessagesController().j1(u1cVar.a);
-                TLRPC.TL_forumTopic tL_forumTopic = u1cVar.x;
-                tL_messages_editForumTopic.topic_id = tL_forumTopic.id;
-                if (!tL_forumTopic.title.equals(obj2)) {
-                    tL_messages_editForumTopic.title = obj2;
-                    tL_messages_editForumTopic.flags |= 1;
-                }
-                long j2 = u1cVar.x.icon_emoji_id;
-                long j3 = u1cVar.b;
-                if (j2 != j3) {
-                    tL_messages_editForumTopic.icon_emoji_id = j3;
-                    tL_messages_editForumTopic.flags |= 2;
-                }
-                i2 = ((e) u1cVar).currentAccount;
-                ConnectionsManager.getInstance(i2).sendRequest(tL_messages_editForumTopic, new hf2((byte) 0));
-            }
-            if (u1cVar.d != null) {
-                TLRPC.TL_forumTopic tL_forumTopic2 = u1cVar.x;
-                if (tL_forumTopic2.id == 1 && (!r10.d.h) != tL_forumTopic2.hidden) {
-                    TL_forum.TL_messages_editForumTopic tL_messages_editForumTopic2 = new TL_forum.TL_messages_editForumTopic();
-                    tL_messages_editForumTopic2.peer = u1cVar.getMessagesController().j1(u1cVar.a);
-                    tL_messages_editForumTopic2.topic_id = u1cVar.x.id;
-                    tL_messages_editForumTopic2.hidden = !u1cVar.d.d.h;
-                    tL_messages_editForumTopic2.flags |= 8;
-                    i3 = ((e) u1cVar).currentAccount;
-                    ConnectionsManager.getInstance(i3).sendRequest(tL_messages_editForumTopic2, new hf2((byte) 0));
-                }
-            }
-            TLRPC.TL_forumTopic tL_forumTopic3 = u1cVar.x;
-            long j4 = u1cVar.b;
-            tL_forumTopic3.icon_emoji_id = j4;
-            int i5 = tL_forumTopic3.flags;
-            if (j4 != 0) {
-                tL_forumTopic3.flags = i5 | 1;
-            } else {
-                tL_forumTopic3.flags = i5 & (-2);
-            }
-            tL_forumTopic3.title = obj2;
-            if (u1cVar.d != null) {
-                tL_forumTopic3.hidden = !r11.d.h;
-            }
-            p2c p2cVar = u1cVar.getMessagesController().h4;
-            long j5 = u1cVar.a;
-            p2cVar.getMessagesStorage().h2(j5, u1cVar.x, 35);
-            p2cVar.y(-j5, true);
-            u1cVar.finishFragment();
+        sb.append(c);
+        if (wk1Var.k("]]>") || wk1Var.j()) {
+            String sb2 = sb.toString();
+            tyb tybVar = new tyb(5, (byte) 2);
+            tybVar.e = sb2;
+            fzbVar.g(tybVar);
+            fzbVar.c = v1c.a;
         }
     }
 }

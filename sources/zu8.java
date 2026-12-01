@@ -1,42 +1,35 @@
 // default package
 
-import android.view.View;
+import android.graphics.Paint;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zu8 implements View.OnClickListener {
+public final class zu8 extends Paint {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ lv8 b;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ zu8(lv8 lv8Var, byte b) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ zu8(Object obj, byte b) {
+        super(1);
         this.a = b;
-        this.b = lv8Var;
+        this.b = obj;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    @Override // android.graphics.Paint
+    public final void setAlpha(int i) {
         byte b = this.a;
-        lv8 lv8Var = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                ProfileActivity profileActivity = lv8Var.e;
-                profileActivity.getMessagesController().G3(profileActivity, profileActivity.getMessagesController().X1(Long.valueOf(profileActivity.e1)), null, profileActivity.getClassGuid(), null, false, false);
+                super.setAlpha(i);
+                ((ProfileActivity) obj).fragmentView.invalidate();
                 break;
             default:
-                ProfileActivity profileActivity2 = lv8Var.e;
-                profileActivity2.S4 = !profileActivity2.S4;
-                if (!profileActivity2.R4) {
-                    profileActivity2.R4 = true;
-                }
-                profileActivity2.i3();
-                view.requestLayout();
-                profileActivity2.d.g(profileActivity2.P3);
-                int i = profileActivity2.r6;
-                if (i >= 0) {
-                    profileActivity2.c.g1(i, profileActivity2.s6 - profileActivity2.a.getPaddingTop());
-                    break;
-                }
+                super.setAlpha(i);
+                ft9 ft9Var = (ft9) obj;
+                ft9Var.a.setAlpha(Math.round(i * 0.2f));
+                ft9Var.invalidate();
                 break;
         }
     }

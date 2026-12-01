@@ -1,358 +1,345 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.SystemClock;
 import android.util.Log;
-import android.util.SparseIntArray;
-import android.view.View;
-import java.lang.reflect.Field;
+import android.view.Choreographer;
+import android.widget.ImageView;
 import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.concurrent.Callable;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.tgnet.TLObject;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_bots;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.Dictation.DictationAsr;
-import org.telegram.ui.Dictation.DictationLid;
+import org.telegram.ui.ProfileActivity;
+import org.webrtc.EglBase;
+import org.webrtc.EglBase10Impl;
+import org.webrtc.EglBase14Impl;
 import org.webrtc.EglRenderer;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ie3 implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
 
-    public /* synthetic */ ie3(Object obj, Object obj2, byte b) {
+    public /* synthetic */ ie3(Object obj, byte b) {
         this.a = b;
         this.b = obj;
-        this.c = obj2;
     }
 
+    /* JADX WARN: Code restructure failed: missing block: B:85:0x01e0, code lost:
+    
+        r9 = org.telegram.ui.Dictation.DictationAsr.nativeFileNext(r3);
+     */
+    /* JADX WARN: Multi-variable type inference failed */
     @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
     public final void run() {
-        long j;
-        switch (this.a) {
+        lta ltaVar;
+        j84 j84Var;
+        int i;
+        boolean z;
+        long nativeSessionNew;
+        String nativeSessionPush;
+        String nativeSessionFinish;
+        long nativeFileNew;
+        String nativeFileNext;
+        byte b = this.a;
+        long j = 0;
+        Object[] objArr = 0;
+        Object obj = this.b;
+        switch (b) {
             case 0:
-                Callable callable = (Callable) this.b;
-                pe3 pe3Var = (pe3) ((pdd) this.c).b;
-                try {
-                    pe3Var.k(callable.call());
-                    break;
-                } catch (Exception e) {
-                    pe3Var.l(e);
+                se3 se3Var = (se3) obj;
+                if (!se3Var.g.A0 || Build.VERSION.SDK_INT < 32 || (ltaVar = se3Var.i) == null || !ltaVar.b || (j84Var = se3Var.a) == null) {
                     return;
                 }
+                j84Var.h.c(10, null).b();
+                return;
             case 1:
-                ((gk3) this.b).d4((TLRPC.TL_attachMenuBot) this.c);
-                break;
+                ((we3) obj).i.t();
+                return;
             case 2:
-                gk3 gk3Var = (gk3) this.b;
-                nx0[] nx0VarArr = (nx0[]) this.c;
-                nx0 nx0Var = nx0VarArr[0];
-                if (nx0Var != null) {
-                    nx0Var.dismiss();
-                    nx0VarArr[0] = null;
-                }
-                hl.e3(new dh3(gk3Var, (byte) 27), 300L);
-                break;
-            case 3:
-                gk3 gk3Var2 = (gk3) this.b;
-                gk3Var2.getMessagesController().c((ArrayList) this.c, (gk3Var2.Y2 == 0 && gk3Var2.a3 == 0) ? 0 : 1, -1, null, 0L);
-                break;
-            case 4:
-                oi3 oi3Var = (oi3) this.b;
-                CharSequence charSequence = (CharSequence) this.c;
-                gk3 gk3Var3 = oi3Var.a;
-                gk3Var3.J2 = null;
-                lia liaVar = gk3Var3.I2;
-                if (liaVar != null && liaVar.h) {
-                    liaVar.e(charSequence, false);
-                    break;
-                }
-                break;
-            case 5:
-                cj3 cj3Var = (cj3) this.b;
-                e[] eVarArr = (e[]) this.c;
-                cj3Var.b.removeSelfFromStack();
-                if (eVarArr[1] != null) {
-                    eVarArr[0].removeSelfFromStack();
-                    eVarArr[1].finishFragment();
-                    break;
-                } else {
-                    eVarArr[0].finishFragment();
-                    break;
-                }
-            case 6:
-                wj3 wj3Var = (wj3) this.b;
-                ArrayList arrayList = (ArrayList) this.c;
-                gk3 gk3Var4 = wj3Var.b;
-                boolean z = gk3Var4.H4(gk3Var4.f0[0]) && !gk3Var4.U1;
-                gk3Var4.T4(true, true);
-                gk3Var4.H2();
-                if (z && gk3Var4.T1 != null) {
-                    HashSet hashSet = new HashSet();
-                    for (int i = 0; i < arrayList.size(); i++) {
-                        hashSet.add(Long.valueOf(((TLRPC.Dialog) arrayList.get(i)).id));
-                    }
-                    boolean z2 = false;
-                    for (int size = gk3Var4.T1.size() - 1; size >= 0; size--) {
-                        TLRPC.Dialog dialog = (TLRPC.Dialog) gk3Var4.T1.get(size);
-                        if (!(dialog instanceof TLRPC.TL_dialogFolder) && hashSet.contains(Long.valueOf(dialog.id)) && gk3Var4.G4(gk3Var4.f0[0], dialog)) {
-                            gk3Var4.T1.remove(size);
-                            z2 = true;
-                        }
-                    }
-                    if (z2) {
-                        gk3Var4.f0[0].b(false);
-                    }
-                }
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    long j2 = ((TLRPC.Dialog) arrayList.get(i2)).id;
-                    TLRPC.Dialog dialog2 = (TLRPC.Dialog) arrayList.get(i2);
-                    if (gk3Var4.getMessagesController().v2(j2) || gk3Var4.getMessagesController().C2(j2)) {
-                        ef7 messagesController = gk3Var4.getMessagesController();
-                        uh7 messagesStorage = messagesController.getMessagesStorage();
-                        j = j2;
-                        messagesStorage.a.c(new ef2((Object) messagesStorage, j, (Object) new hc7(messagesController, j2), (byte) 5));
-                    } else {
-                        j = j2;
-                    }
-                    gk3Var4.getMessagesController().w3(j, 0L);
-                    int i3 = dialog2.top_message;
-                    gk3Var4.getMessagesController().r3(j, i3, i3, dialog2.last_message_date, false, 0L, 0, true, 0);
-                }
-                break;
-            case 7:
-                ((wj3) this.b).c((ke7) this.c);
-                break;
-            case 8:
-                xk3 xk3Var = (xk3) this.b;
-                TLObject tLObject = (TLObject) this.c;
-                tk3 tk3Var = xk3Var.b;
-                ArrayList arrayList2 = xk3Var.h;
-                int i4 = xk3Var.a;
-                if (tLObject instanceof TL_bots.popularAppBots) {
-                    TL_bots.popularAppBots popularappbots = (TL_bots.popularAppBots) tLObject;
-                    ef7.s1(i4).j4(popularappbots.users, false);
-                    uh7.a0(i4).n1(popularappbots.users, null, false, true);
-                    arrayList2.addAll(popularappbots.users);
-                    String str = popularappbots.next_offset;
-                    xk3Var.g = str;
-                    xk3Var.e = str == null;
-                    long currentTimeMillis = System.currentTimeMillis();
-                    xk3Var.f = currentTimeMillis;
-                    if (!xk3Var.i) {
-                        xk3Var.i = true;
-                        String str2 = xk3Var.g;
-                        if (str2 == null) {
-                            str2 = "";
-                        }
-                        String str3 = str2;
-                        ArrayList arrayList3 = new ArrayList();
-                        for (int i5 = 0; i5 < arrayList2.size(); i5 = rse.c(i5, 1, ((TLRPC.User) arrayList2.get(i5)).id, arrayList3)) {
-                        }
-                        uh7 a0 = uh7.a0(i4);
-                        a0.a.c(new nc7((Object) xk3Var, (Object) a0, (Object) arrayList3, currentTimeMillis, (Object) str3, (byte) 5));
-                    }
-                    xk3Var.c = false;
-                    tk3Var.run();
-                    break;
-                } else {
-                    xk3Var.g = null;
-                    xk3Var.e = true;
-                    xk3Var.c = false;
-                    tk3Var.run();
-                    break;
-                }
-            case 9:
-                fm3 fm3Var = (fm3) this.b;
-                View view = (View) this.c;
-                fm3Var.n0 = false;
-                fm3Var.p0 = null;
-                if (view != null) {
-                    view.invalidate();
-                    break;
-                }
-                break;
-            case 10:
-                z0a z0aVar = (z0a) this.b;
-                TLObject tLObject2 = (TLObject) this.c;
-                int i6 = z0aVar.t0;
-                ArrayList arrayList4 = z0aVar.L;
-                z0aVar.T = 0;
-                if (tLObject2 instanceof TLRPC.TL_contacts_sponsoredPeersEmpty) {
-                    if (!arrayList4.isEmpty()) {
-                        arrayList4.clear();
-                        z0aVar.f();
-                        break;
-                    }
-                } else if (tLObject2 instanceof TLRPC.TL_contacts_sponsoredPeers) {
-                    TLRPC.TL_contacts_sponsoredPeers tL_contacts_sponsoredPeers = (TLRPC.TL_contacts_sponsoredPeers) tLObject2;
-                    ef7.s1(i6).j4(tL_contacts_sponsoredPeers.users, true);
-                    ef7.s1(i6).c4(tL_contacts_sponsoredPeers.chats, true);
-                    arrayList4.addAll(tL_contacts_sponsoredPeers.peers);
-                    z0aVar.f();
-                    break;
-                }
-                break;
-            case 11:
-                z0a z0aVar2 = (z0a) this.b;
-                StringBuilder sb = (StringBuilder) this.c;
-                z0aVar2.getClass();
-                try {
-                    sb.insert(0, "DELETE FROM search_recent WHERE ");
-                    uh7.a0(z0aVar2.t0).b.executeFast(sb.toString()).stepThis().dispose();
-                    break;
-                } catch (Exception e2) {
-                    ed4.g(e2, true);
+                yx0[] yx0VarArr = (yx0[]) obj;
+                yx0 yx0Var = yx0VarArr[0];
+                if (yx0Var != null) {
+                    yx0Var.dismiss();
+                    yx0VarArr[0] = null;
                     return;
                 }
+                return;
+            case 3:
+                tr3 q = tr3.q(((k5) obj).a);
+                q.getMessagesStorage().a.c(new pr3(q, objArr == true ? 1 : 0));
+                return;
+            case 4:
+                ((xl3) obj).updateColors();
+                return;
+            case 5:
+                ((aec) obj).updateColors();
+                return;
+            case 6:
+                ((l9) obj).updateColors();
+                return;
+            case 7:
+                ((yk3) ((ro2) obj).b).g0.setAlpha(1.0f);
+                return;
+            case 8:
+                Bundle bundle = new Bundle();
+                yk3 yk3Var = ((jk3) obj).a;
+                i = ((e) yk3Var).currentAccount;
+                bundle.putLong("user_id", bgc.h(i).e());
+                bundle.putBoolean("my_profile", true);
+                yk3Var.presentFragment(new ProfileActivity(bundle, null));
+                return;
+            case 9:
+                yk3 yk3Var2 = ((mk3) obj).I0;
+                yk3Var2.showDialog(new np8((e) yk3Var2, 9, true));
+                yk3Var2.A0.setIsEditing(false);
+                yk3Var2.c5(false);
+                return;
+            case 10:
+                yk3 yk3Var3 = ((pk3) obj).b;
+                yk3Var3.A0.setIsEditing(true);
+                yk3Var3.c5(true);
+                return;
+            case 11:
+                zk3 zk3Var = (zk3) obj;
+                zk3Var.a.a(!r1.f, true);
+                gl.e3(zk3Var.f, 3000L);
+                return;
             case 12:
-                ((lm3) this.b).b((ArrayList) this.c);
-                break;
+                ((d2a) obj).W(false);
+                return;
             case 13:
-                ((nm3) this.b).c(null, ((TLRPC.TL_composedMessageWithAI) this.c).result_text.text);
-                break;
+                en3 en3Var = ((cn3) obj).d;
+                en3Var.s = false;
+                en3Var.w = null;
+                Choreographer.getInstance().removeFrameCallback(en3Var);
+                en3Var.G = 0L;
+                gxc gxcVar = (gxc) en3Var;
+                ixc ixcVar = gxcVar.M;
+                if (ixcVar.d == gxcVar) {
+                    ixcVar.h();
+                    return;
+                }
+                return;
             case 14:
-                boolean[] zArr = (boolean[]) this.b;
-                fbb fbbVar = (fbb) this.c;
-                an3[] an3VarArr = DictationAsr.a;
-                if (!zArr[0]) {
-                    fbbVar.a(null, null, true);
-                    break;
-                }
-                break;
+                ((gn3) obj).c(null, null);
+                return;
             case 15:
-                boolean[] zArr2 = (boolean[]) this.b;
-                zm3 zm3Var = (zm3) this.c;
-                an3[] an3VarArr2 = DictationAsr.a;
-                if (!zArr2[0]) {
-                    zm3Var.a(null, null, true);
-                    break;
+                wn3 wn3Var = (wn3) obj;
+                long h = DictationAsr.h(wn3Var.b);
+                if (h == 0) {
+                    wn3Var.b(wn3Var.o);
+                    return;
                 }
-                break;
-            case 16:
-                fn3 fn3Var = (fn3) this.b;
-                ko3 ko3Var = (ko3) this.c;
-                byte[] bArr = new byte[3200];
-                while (!fn3Var.d) {
-                    int read = fn3Var.e.read(bArr, 0, 3200);
-                    if (read <= 0) {
-                        if (read < 0) {
-                            Log.d("Dictation", "audio read " + read);
-                            break;
+                DictationAsr.R();
+                yn3 yn3Var = wn3Var.a;
+                synchronized (yn3Var.a) {
+                    z = yn3Var.d;
+                }
+                if (!z) {
+                    String a = wn3Var.b.a(wn3Var.c);
+                    String str = a.split(",")[0];
+                    nativeSessionNew = DictationAsr.nativeSessionNew(h, a, str, vja.o() == 0 ? 2 : 4);
+                    StringBuilder sb = new StringBuilder("tinyasr: session ");
+                    sw6.v(sb, wn3Var.b.a, " in ", a, " (from ");
+                    sb.append(str);
+                    sb.append("), audio from 0 ms");
+                    Log.d("Dictation", sb.toString());
+                    long elapsedRealtime = SystemClock.elapsedRealtime();
+                    int i2 = 0;
+                    while (true) {
+                        try {
+                            if (!wn3Var.l) {
+                                boolean z2 = wn3Var.k;
+                                int c = wn3Var.a.c() - i2;
+                                if (c >= 2) {
+                                    int min = Math.min(10240, c & (-2)) + i2;
+                                    byte[] b2 = wn3Var.a.b(i2, min);
+                                    long elapsedRealtime2 = SystemClock.elapsedRealtime();
+                                    nativeSessionPush = DictationAsr.nativeSessionPush(nativeSessionNew, b2, 0, b2.length);
+                                    wn3Var.a(nativeSessionPush);
+                                    j += SystemClock.elapsedRealtime() - elapsedRealtime2;
+                                    wn3Var.m = min;
+                                    i2 = min;
+                                } else if (z2) {
+                                    nativeSessionFinish = DictationAsr.nativeSessionFinish(nativeSessionNew);
+                                    wn3Var.a(nativeSessionFinish);
+                                    Log.d("Dictation", "tinyasr: finished, " + (i2 / 32) + " ms of audio, " + j + " ms busy, " + (SystemClock.elapsedRealtime() - elapsedRealtime) + " ms in all");
+                                } else {
+                                    Thread.sleep(40L);
+                                }
+                            }
+                        } catch (InterruptedException unused) {
+                        } catch (Throwable th) {
+                            DictationAsr.nativeSessionFree(nativeSessionNew);
+                            DictationAsr.V(wn3Var.b);
+                            throw th;
+                        }
+                    }
+                    DictationAsr.nativeSessionFree(nativeSessionNew);
+                    DictationAsr.V(wn3Var.b);
+                    wn3Var.b(wn3Var.o);
+                    return;
+                }
+                long elapsedRealtime3 = SystemClock.elapsedRealtime();
+                yn3 yn3Var2 = wn3Var.a;
+                byte[] b3 = yn3Var2.b(0, yn3Var2.c());
+                wn3Var.m = b3.length;
+                int length = b3.length / 2;
+                float[] fArr = new float[length];
+                for (int i3 = 0; i3 < length; i3++) {
+                    int i4 = i3 << 1;
+                    fArr[i3] = ((short) ((b3[i4] & 255) | (b3[i4 + 1] << 8))) / 32768.0f;
+                }
+                nativeFileNew = DictationAsr.nativeFileNew(h, fArr, wn3Var.b.a(wn3Var.c), vja.o() == 0 ? 2 : 4);
+                try {
+                    if (nativeFileNew == 0) {
+                        if (nativeFileNew != 0) {
+                            DictationAsr.nativeFileFree(nativeFileNew);
+                        }
+                        DictationAsr.V(wn3Var.b);
+                        while (!wn3Var.k && !wn3Var.l) {
+                            Thread.sleep(10L);
                         }
                     } else {
-                        fn3Var.a(read, bArr);
-                        int i7 = read / 2;
-                        double d = 0.0d;
-                        for (int i8 = 0; i8 < i7; i8++) {
-                            int i9 = i8 << 1;
-                            double d2 = (short) ((bArr[i9] & 255) | (bArr[i9 + 1] << 8));
-                            d += d2 * d2;
+                        while (!wn3Var.l && nativeFileNext != null) {
+                            try {
+                                try {
+                                    DictationAsr.m(wn3Var.e, new JSONArray(nativeFileNext), null);
+                                } catch (Exception e) {
+                                    Log.e("Dictation", "tinyasr: words " + nativeFileNext, e);
+                                }
+                                wn3Var.b(null);
+                            } catch (Throwable th2) {
+                                if (nativeFileNew != 0) {
+                                    DictationAsr.nativeFileFree(nativeFileNew);
+                                }
+                                DictationAsr.V(wn3Var.b);
+                                while (!wn3Var.k && !wn3Var.l) {
+                                    try {
+                                        Thread.sleep(10L);
+                                    } catch (InterruptedException unused2) {
+                                    }
+                                }
+                                wn3Var.b(wn3Var.o);
+                                throw th2;
+                            }
                         }
-                        ko3Var.a((float) Math.max(0.0d, Math.min(1.0d, ((Math.log10(Math.max(1.0d, Math.sqrt(d / Math.max(1, i7)))) * 20.0d) - 42.0d) / 30.0d)));
+                        Log.d("Dictation", "tinyasr: file pass in " + wn3Var.c + ", " + (length / 16) + " ms of audio in " + (SystemClock.elapsedRealtime() - elapsedRealtime3) + " ms");
+                        if (nativeFileNew != 0) {
+                            DictationAsr.nativeFileFree(nativeFileNew);
+                        }
+                        DictationAsr.V(wn3Var.b);
+                        while (!wn3Var.k && !wn3Var.l) {
+                            Thread.sleep(10L);
+                        }
+                    }
+                } catch (InterruptedException unused3) {
+                }
+                wn3Var.b(wn3Var.o);
+                return;
+            case 16:
+                gl.F3((iy1) obj);
+                return;
+            case 17:
+                ((ds3) obj).a(false);
+                return;
+            case 18:
+                ((qu3) obj).a();
+                return;
+            case 19:
+                gl.u1(((q9a) obj).b.getEditText());
+                return;
+            case 20:
+                ((uv3) obj).e();
+                return;
+            case 21:
+                ((cw3) obj).removeSelfFromStack();
+                return;
+            case 22:
+                ((EglBase10Impl.EglConnection) obj).lambda$new$0();
+                return;
+            case 23:
+                ((EglBase14Impl.EglConnection) obj).lambda$new$0();
+                return;
+            case 24:
+                ((EglRenderer) obj).renderFrameOnRenderThread();
+                return;
+            case 25:
+                ((EglBase.EglConnection) obj).release();
+                return;
+            case 26:
+                y01.u(((sw3) ((ru) obj).b).getContext(), "https://play.google.com/store/apps/details?id=com.google.android.webview");
+                return;
+            case 27:
+                sw3 sw3Var = ((rw3) obj).a;
+                sw3Var.n1.setVisibility(4);
+                sw3Var.m1.setVisibility(4);
+                ImageView imageView = sw3Var.s1;
+                imageView.setEnabled(true);
+                imageView.setAlpha(1.0f);
+                return;
+            case 28:
+                dx3 dx3Var = (dx3) obj;
+                ArrayList arrayList = dx3Var.y;
+                ArrayList arrayList2 = dx3Var.x;
+                if (dx3Var.r != 0) {
+                    TLRPC.TL_sendMessageEmojiInteraction tL_sendMessageEmojiInteraction = new TLRPC.TL_sendMessageEmojiInteraction();
+                    tL_sendMessageEmojiInteraction.msg_id = dx3Var.r;
+                    tL_sendMessageEmojiInteraction.emoticon = dx3Var.w;
+                    tL_sendMessageEmojiInteraction.interaction = new TLRPC.TL_dataJSON();
+                    JSONObject jSONObject = new JSONObject();
+                    try {
+                        jSONObject.put("v", 1);
+                        JSONArray jSONArray = new JSONArray();
+                        for (int i5 = 0; i5 < arrayList2.size(); i5++) {
+                            JSONObject jSONObject2 = new JSONObject();
+                            jSONObject2.put("i", ((Integer) arrayList.get(i5)).intValue() + 1);
+                            jSONObject2.put("t", ((Long) arrayList2.get(i5)).longValue() / 1000.0f);
+                            jSONArray.put(i5, jSONObject2);
+                        }
+                        jSONObject.put("a", jSONArray);
+                        tL_sendMessageEmojiInteraction.interaction.data = jSONObject.toString();
+                        TLRPC.TL_messages_setTyping tL_messages_setTyping = new TLRPC.TL_messages_setTyping();
+                        long j2 = dx3Var.K;
+                        if (j2 != 0) {
+                            tL_messages_setTyping.top_msg_id = (int) j2;
+                            tL_messages_setTyping.flags |= 1;
+                        }
+                        tL_messages_setTyping.action = tL_sendMessageEmojiInteraction;
+                        tL_messages_setTyping.peer = fg7.s1(dx3Var.b).j1(dx3Var.J);
+                        ConnectionsManager.getInstance(dx3Var.b).sendRequest(tL_messages_setTyping, null);
+                        dx3Var.r = 0;
+                        dx3Var.w = null;
+                        dx3Var.s = 0L;
+                        arrayList2.clear();
+                        arrayList.clear();
+                    } catch (JSONException e2) {
+                        dx3Var.r = 0;
+                        dx3Var.w = null;
+                        dx3Var.s = 0L;
+                        arrayList2.clear();
+                        arrayList.clear();
+                        ae4.g(e2, true);
                     }
                 }
-                break;
-            case 17:
-                ((on3) this.b).c((om3) this.c);
-                break;
-            case 18:
-                on3 on3Var = (on3) this.b;
-                po3 po3Var = (po3) this.c;
-                if (on3Var.G == po3Var && on3Var.r == 1) {
-                    po3Var.l();
-                    break;
-                }
-                break;
-            case 19:
-                ((df2) this.b).a((om3) this.c);
-                break;
-            case 20:
-                hl.d3(new tl3(this.c, DictationLid.k((byte[]) this.b).length / 32, (byte) 2));
-                break;
-            case 21:
-                po3 po3Var2 = (po3) this.b;
-                Runnable runnable = (Runnable) this.c;
-                if (!po3Var2.h) {
-                    runnable.run();
-                    break;
-                }
-                break;
-            case 22:
-                ip3 ip3Var = (ip3) this.b;
-                hp3 hp3Var = (hp3) this.c;
-                ip3Var.g--;
-                SparseIntArray sparseIntArray = ip3Var.b;
-                int i10 = sparseIntArray.get(hp3Var.index) - 1;
-                int i11 = hp3Var.index;
-                if (i10 == 0) {
-                    sparseIntArray.delete(i11);
-                    ip3Var.c.remove(hp3Var);
-                    ip3Var.a.add(hp3Var);
-                    break;
-                } else {
-                    sparseIntArray.put(i11, i10);
-                    break;
-                }
-            case 23:
-                yt3 yt3Var = (yt3) this.b;
-                Bitmap decodeFile = BitmapFactory.decodeFile((String) this.c);
-                Canvas canvas = new Canvas(Bitmap.createBitmap(hl.M(26.0f), hl.M(26.0f), Bitmap.Config.ARGB_8888));
-                Paint paint = new Paint(3);
-                canvas.translate(r2.getWidth() / 2.0f, r2.getHeight() / 2.0f);
-                float max = Math.max(r2.getWidth() / decodeFile.getWidth(), r2.getHeight() / decodeFile.getHeight());
-                canvas.scale(max, max);
-                canvas.drawBitmap(decodeFile, (-decodeFile.getWidth()) / 2.0f, (-decodeFile.getHeight()) / 2.0f, paint);
-                hl.d3(new ie3(yt3Var, decodeFile, (byte) 24));
-                break;
-            case 24:
-                ((yt3) this.b).setImage((Bitmap) this.c);
-                break;
-            case 25:
-                EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) this.b;
-                Canvas canvas2 = (Canvas) this.c;
-                Field field = EditTextBoldCursor.F1;
-                editTextBoldCursor.p0.draw(canvas2);
-                break;
-            case 26:
-                ((EglRenderer) this.b).lambda$releaseEglSurface$4((Runnable) this.c);
-                break;
-            case 27:
-                ((EglRenderer) this.b).lambda$release$0((CountDownLatch) this.c);
-                break;
-            case 28:
-                fw3 fw3Var = (fw3) this.b;
-                a77 a77Var = (a77) this.c;
-                cv1 cv1Var = fw3Var.a;
-                p8b p8bVar = new p8b(cv1Var.getParentActivity(), fw3Var.a, a77.j1(a77Var.k), null, cv1Var.a0, cv1Var.getResourceProvider());
-                boolean W7 = cv1Var.W7();
-                p8bVar.i0 = W7;
-                p8bVar.n = W7;
-                cv1Var.showDialog(p8bVar);
-                break;
+                dx3Var.E = null;
+                return;
             default:
-                rw3 rw3Var = (rw3) this.b;
-                TLObject tLObject3 = (TLObject) this.c;
-                tw3 tw3Var = rw3Var.s;
-                if (tLObject3 instanceof TLRPC.TL_contacts_resolvedPeer) {
-                    TLRPC.TL_contacts_resolvedPeer tL_contacts_resolvedPeer = (TLRPC.TL_contacts_resolvedPeer) tLObject3;
-                    lx3 lx3Var = tw3Var.r;
-                    int i12 = lx3.C1;
-                    ef7.s1(lx3Var.a).j4(tL_contacts_resolvedPeer.users, false);
-                    ef7.s1(lx3Var.a).c4(tL_contacts_resolvedPeer.chats, false);
-                    uh7.a0(lx3Var.a).n1(tL_contacts_resolvedPeer.users, tL_contacts_resolvedPeer.chats, true, true);
-                }
-                rw3Var.n = true;
-                rw3Var.F();
-                break;
+                h31.e();
+                np8 np8Var = new np8((e) new cv0((a18) obj), 14, false);
+                np8Var.setOnDismissListener(new h5((byte) 6));
+                np8Var.show();
+                return;
         }
     }
 }

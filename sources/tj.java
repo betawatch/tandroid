@@ -1,35 +1,46 @@
 // default package
 
-import android.content.Context;
-import java.util.ArrayList;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
 public final class tj {
-    public volatile Object a;
-    public final Object b;
-    public volatile Object c;
+    public final long a;
+    public final cxb b;
+    public final int c;
+    public final z27 d;
+    public final long e;
+    public final cxb f;
+    public final int g;
+    public final z27 h;
+    public final long i;
+    public final long j;
 
-    public tj(dx7 dx7Var) {
-        o8f o8fVar = new o8f((byte) 18);
-        sh5 sh5Var = new sh5((byte) 28);
-        this.c = o8fVar;
-        this.b = new ArrayList();
-        this.a = sh5Var;
-        dx7Var.a(new bg(this));
+    public tj(long j, cxb cxbVar, int i, z27 z27Var, long j2, cxb cxbVar2, int i2, z27 z27Var2, long j3, long j4) {
+        this.a = j;
+        this.b = cxbVar;
+        this.c = i;
+        this.d = z27Var;
+        this.e = j2;
+        this.f = cxbVar2;
+        this.g = i2;
+        this.h = z27Var2;
+        this.i = j3;
+        this.j = j4;
     }
 
-    public final boolean a() {
-        try {
-            Context context = (Context) this.b;
-            return context.getPackageManager().getApplicationInfo(context.getPackageName(), 128).metaData.getBoolean("com.google.android.play.billingclient.enableBillingOverridesTesting", false);
-        } catch (Exception e) {
-            dqd.i("BillingClient", "Unable to retrieve metadata value for enableBillingOverridesTesting.", e);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || tj.class != obj.getClass()) {
             return false;
         }
+        tj tjVar = (tj) obj;
+        return this.a == tjVar.a && this.c == tjVar.c && this.e == tjVar.e && this.g == tjVar.g && this.i == tjVar.i && this.j == tjVar.j && this.b.equals(tjVar.b) && Objects.equals(this.d, tjVar.d) && Objects.equals(this.f, tjVar.f) && Objects.equals(this.h, tjVar.h);
     }
 
-    public /* synthetic */ tj(Object obj) {
-        this.b = obj;
+    public final int hashCode() {
+        return Objects.hash(Long.valueOf(this.a), this.b, Integer.valueOf(this.c), this.d, Long.valueOf(this.e), this.f, Integer.valueOf(this.g), this.h, Long.valueOf(this.i), Long.valueOf(this.j));
     }
 }

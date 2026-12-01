@@ -1,49 +1,42 @@
 // default package
 
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
+import android.util.Property;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class qn extends rn {
-    public final /* synthetic */ byte b;
+public abstract class qn extends Property {
+    public final /* synthetic */ byte a;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ qn(String str, byte b) {
-        super(str, (byte) 1);
-        this.b = b;
-    }
-
-    @Override // rn
-    public final void a(int i, Object obj) {
-        switch (this.b) {
-            case 0:
-                ((Paint) obj).setAlpha(i);
-                break;
+    public qn(String str, byte b) {
+        super(Float.class, str);
+        this.a = b;
+        switch (b) {
             case 1:
-                ((Paint) obj).setColor(i);
-                break;
-            case 2:
-                ((Drawable) obj).setAlpha(i);
+                super(Integer.class, str);
                 break;
             default:
-                ((ShapeDrawable) obj).getPaint().setAlpha(i);
                 break;
         }
     }
 
+    public final void a(Object obj, Float f) {
+        c(obj, f.floatValue());
+    }
+
+    public abstract void b(int i, Object obj);
+
+    public abstract void c(Object obj, float f);
+
     @Override // android.util.Property
-    public final Object get(Object obj) {
-        switch (this.b) {
+    public final void set(Object obj, Object obj2) {
+        switch (this.a) {
             case 0:
-                return Integer.valueOf(((Paint) obj).getAlpha());
-            case 1:
-                return Integer.valueOf(((Paint) obj).getColor());
-            case 2:
-                return Integer.valueOf(((Drawable) obj).getAlpha());
+                c(obj, ((Float) obj2).floatValue());
+                break;
             default:
-                return Integer.valueOf(((ShapeDrawable) obj).getPaint().getAlpha());
+                b(((Integer) obj2).intValue(), obj);
+                break;
         }
     }
 }

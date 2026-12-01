@@ -1,20 +1,85 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class ox6 {
-    public final Object a;
-    public final byte b;
+import android.media.MediaRoute2Info;
+import android.media.MediaRouter2;
+import android.media.MediaRouter2$TransferCallback;
+import android.text.TextUtils;
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.List;
 
-    public ox6(Object obj) {
-        this.a = obj;
-        if (obj instanceof String) {
-            this.b = (byte) 1;
-        } else if (obj instanceof oy6) {
-            this.b = (byte) 2;
-        } else {
-            vd8.d();
-            throw null;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class ox6 extends MediaRouter2$TransferCallback {
+    public final /* synthetic */ px6 a;
+
+    public ox6(px6 px6Var) {
+        this.a = px6Var;
+    }
+
+    public final void onStop(MediaRouter2.RoutingController routingController) {
+        px6 px6Var = this.a;
+        ez6 ez6Var = (ez6) px6Var.w.remove(routingController);
+        if (ez6Var == null) {
+            Log.w("MR2Provider", "onStop: No matching routeController found. routingController=" + routingController);
+            return;
         }
+        q25 q25Var = (q25) px6Var.s.a;
+        if (ez6Var != q25Var.e) {
+            int i = q25.F;
+            return;
+        }
+        nz6 c = q25Var.c();
+        if (q25Var.e() != c) {
+            q25Var.j(c, 2);
+        }
+    }
+
+    public final void onTransfer(MediaRouter2.RoutingController routingController, MediaRouter2.RoutingController routingController2) {
+        nz6 nz6Var;
+        px6 px6Var = this.a;
+        px6Var.w.remove(routingController);
+        if (routingController2 == px6Var.r.getSystemController()) {
+            q25 q25Var = (q25) px6Var.s.a;
+            nz6 c = q25Var.c();
+            if (q25Var.e() != c) {
+                q25Var.j(c, 3);
+                return;
+            }
+            return;
+        }
+        List<MediaRoute2Info> selectedRoutes = routingController2.getSelectedRoutes();
+        if (selectedRoutes.isEmpty()) {
+            Log.w("MR2Provider", "Selected routes are empty. This shouldn't happen.");
+            return;
+        }
+        int i = 0;
+        String id = ue6.f(selectedRoutes.get(0)).getId();
+        px6Var.w.put(routingController2, new lx6(px6Var, routingController2, id));
+        q25 q25Var2 = (q25) px6Var.s.a;
+        ArrayList arrayList = q25Var2.j;
+        int size = arrayList.size();
+        while (true) {
+            if (i >= size) {
+                nz6Var = null;
+                break;
+            }
+            Object obj = arrayList.get(i);
+            i++;
+            nz6Var = (nz6) obj;
+            if (nz6Var.c() == q25Var2.r && TextUtils.equals(id, nz6Var.b)) {
+                break;
+            }
+        }
+        if (nz6Var == null) {
+            Log.w("GlobalMediaRouter", "onSelectRoute: The target RouteInfo is not found for descriptorId=" + id);
+        } else {
+            q25Var2.j(nz6Var, 3);
+        }
+        px6Var.r(routingController2);
+    }
+
+    public final void onTransferFailure(MediaRoute2Info mediaRoute2Info) {
+        Log.w("MR2Provider", "Transfer failed. requestedRoute=" + mediaRoute2Info);
     }
 }

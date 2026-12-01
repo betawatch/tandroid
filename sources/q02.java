@@ -1,41 +1,50 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.ui.PopupNotificationActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class q02 extends FrameLayout {
-    private final Path a;
-    public final cn3 b;
+public final /* synthetic */ class q02 implements View.OnTouchListener {
+    public final /* synthetic */ byte a;
 
-    public q02(Context context) {
-        super(context);
-        this.a = new Path();
-        this.b = new cn3((byte) 8);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float M = hl.M(20.0f);
-        RectF rectF = hl.P;
-        rectF.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
-        this.a.rewind();
-        this.a.addRoundRect(rectF, M, M, Path.Direction.CW);
-        canvas.save();
-        canvas.clipRect(0.0f, 0.0f, getWidth(), getAlpha() * getHeight());
-        canvas.clipPath(this.a);
-        canvas.saveLayerAlpha(rectF, lq7.d4, 31);
-        super.dispatchDraw(canvas);
-        rectF.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), hl.M(6.0f) + getPaddingTop());
-        cn3 cn3Var = this.b;
-        cn3Var.r(canvas, rectF, 1, 1.0f);
-        rectF.set(getPaddingLeft(), (getHeight() - getPaddingBottom()) - hl.M(6.0f), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
-        cn3Var.r(canvas, rectF, 3, 1.0f);
-        canvas.restore();
-        canvas.restore();
+    @Override // android.view.View.OnTouchListener
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        switch (this.a) {
+            case 21:
+                int i = PopupNotificationActivity.c0;
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+            case 4:
+            case 5:
+            case 6:
+            case 7:
+            case 8:
+            case 9:
+            case 10:
+            case 11:
+            case 12:
+            case 13:
+            case 14:
+            case 15:
+            case 16:
+            case 17:
+            case 18:
+            case 19:
+            case 20:
+                return true;
+            case 22:
+            case 23:
+            case 24:
+            case 25:
+            case 26:
+            case 27:
+            case 28:
+            default:
+                return true;
+        }
     }
 }

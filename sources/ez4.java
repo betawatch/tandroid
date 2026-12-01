@@ -1,44 +1,136 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class ez4 extends sya {
-    public final /* synthetic */ byte y3 = 0;
-    public final /* synthetic */ oy0 z3;
+public final class ez4 {
+    public final TLRPC.TL_premiumGiftOption a;
+    public final TLRPC.TL_premiumGiftCodeOption b;
+    public final TLRPC.TL_premiumGiftOption c;
+    public final TLRPC.TL_premiumGiftCodeOption d;
+    public int e;
+    public long f;
+    public long g;
+    public ot8 h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ez4(qz4 qz4Var, Context context, int i, long j, trb trbVar) {
-        super(context, i, j, trbVar, null);
-        this.z3 = qz4Var;
+    public ez4(TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption, TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption2) {
+        this.a = null;
+        this.b = tL_premiumGiftCodeOption;
+        this.c = null;
+        this.d = yo8.A(tL_premiumGiftCodeOption2) ? tL_premiumGiftCodeOption2 : null;
     }
 
-    @Override // nx0
-    public final int O() {
-        switch (this.y3) {
-            case 1:
-                return ((sya) this.z3).O();
-            default:
-                return super.O();
+    public final String a() {
+        TLRPC.TL_premiumGiftOption tL_premiumGiftOption = this.a;
+        if (tL_premiumGiftOption == null) {
+            TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = this.b;
+            if (tL_premiumGiftCodeOption != null && (r11.b() || tL_premiumGiftCodeOption.store_product == null)) {
+                return tL_premiumGiftCodeOption.currency;
+            }
+        } else if (r11.b() || tL_premiumGiftOption.store_product == null) {
+            return tL_premiumGiftOption.currency;
         }
+        ot8 ot8Var = this.h;
+        return ot8Var == null ? "" : ot8Var.a().c;
     }
 
-    @Override // sya, nx0, ag0
-    public final e31 j() {
-        switch (this.y3) {
-            case 0:
-                qz4 qz4Var = (qz4) this.z3;
-                return new e31(qz4Var.c, qz4Var.J0);
-            default:
-                return super.j();
+    public final int b() {
+        if (this.e == 0) {
+            if (f() == 0) {
+                return 0;
+            }
+            if (this.g != 0) {
+                int f = (int) ((1.0d - (f() / this.g)) * 100.0d);
+                this.e = f;
+                if (f == 0) {
+                    this.e = -1;
+                }
+            }
         }
+        return this.e;
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ez4(sya syaVar, Context context, int i, long j, trb trbVar, View view) {
-        super(context, i, j, trbVar, view);
-        this.z3 = syaVar;
+    public final String c() {
+        TLRPC.TL_premiumGiftOption tL_premiumGiftOption;
+        TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption;
+        if (r11.b() || (((tL_premiumGiftOption = this.a) != null && tL_premiumGiftOption.store_product == null) || ((tL_premiumGiftCodeOption = this.b) != null && tL_premiumGiftCodeOption.store_product == null))) {
+            return ni0.h().e(e(), a());
+        }
+        if (this.h == null) {
+            return "";
+        }
+        ni0.h();
+        return ni0.f(a(), 6, e(), false);
+    }
+
+    public final int d() {
+        TLRPC.TL_premiumGiftOption tL_premiumGiftOption = this.a;
+        if (tL_premiumGiftOption != null) {
+            return tL_premiumGiftOption.months;
+        }
+        TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = this.b;
+        if (tL_premiumGiftCodeOption != null) {
+            return tL_premiumGiftCodeOption.months;
+        }
+        return 1;
+    }
+
+    public final long e() {
+        TLRPC.TL_premiumGiftOption tL_premiumGiftOption = this.a;
+        if (tL_premiumGiftOption == null) {
+            TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = this.b;
+            if (tL_premiumGiftCodeOption != null && (r11.b() || tL_premiumGiftCodeOption.store_product == null)) {
+                return tL_premiumGiftCodeOption.amount;
+            }
+        } else if (r11.b() || tL_premiumGiftOption.store_product == null) {
+            return tL_premiumGiftOption.amount;
+        }
+        ot8 ot8Var = this.h;
+        if (ot8Var == null) {
+            return 0L;
+        }
+        return ot8Var.a().b;
+    }
+
+    public final long f() {
+        if (this.f == 0) {
+            long e = e();
+            if (e != 0) {
+                this.f = e / d();
+            }
+        }
+        return this.f;
+    }
+
+    public final long g() {
+        TLRPC.TL_premiumGiftOption tL_premiumGiftOption = this.c;
+        if (tL_premiumGiftOption != null) {
+            return tL_premiumGiftOption.amount;
+        }
+        TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = this.d;
+        if (tL_premiumGiftCodeOption != null) {
+            return tL_premiumGiftCodeOption.amount;
+        }
+        return 0L;
+    }
+
+    public final String h() {
+        TLRPC.TL_premiumGiftOption tL_premiumGiftOption = this.a;
+        if (tL_premiumGiftOption != null) {
+            return tL_premiumGiftOption.store_product;
+        }
+        TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = this.b;
+        if (tL_premiumGiftCodeOption != null) {
+            return tL_premiumGiftCodeOption.store_product;
+        }
+        return null;
+    }
+
+    public ez4(TLRPC.TL_premiumGiftOption tL_premiumGiftOption) {
+        this.a = tL_premiumGiftOption;
+        this.b = null;
+        this.c = null;
+        this.d = null;
     }
 }

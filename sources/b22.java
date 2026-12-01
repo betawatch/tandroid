@@ -1,61 +1,54 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import android.os.Build;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class b22 extends FrameLayout implements qrb {
-    public final trb a;
-    public final TextView b;
-    public final TextView c;
+public final class b22 extends qs4 {
+    public final j22 L;
 
-    public b22(Context context, trb trbVar) {
-        super(context);
-        this.a = trbVar;
-        setPadding(0, hl.M(42.0f), 0, hl.M(42.0f));
-        setTag(-33024);
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, rwe.r(-1, -2, 17));
-        de0 de0Var = new de0(context);
-        de0Var.setImageDrawable(new p59(R.raw.utyan_empty, hl.M(120.0f), hl.M(120.0f)));
-        linearLayout.addView(de0Var, rwe.t(lq7.E1, lq7.E1, 17, 0, 0, 0, 0));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setTextSize(1, 20.0f);
-        textView.setTypeface(hl.o());
-        textView.setGravity(17);
-        TextView m = tn8.m(linearLayout, textView, rwe.t(-1, -2, 17, 32, 12, 32, 8), context);
-        this.c = m;
-        m.setTextSize(1, 14.0f);
-        m.setGravity(17);
-        linearLayout.addView(m, rwe.t(-1, -2, 17, 32, 0, 32, 0));
-        updateColors();
+    public b22(j22 j22Var, ysb ysbVar, Context context) {
+        super(context, ysbVar);
+        this.L = j22Var;
     }
 
-    @Override // qrb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(xrb.G6));
-        hashSet.add(Integer.valueOf(xrb.y6));
+    public final boolean h() {
+        l7 l7Var = this.r;
+        boolean isFocused = l7Var.isFocused();
+        j22 j22Var = this.L;
+        boolean z = isFocused && j22Var.G;
+        if (l7Var.length() == 0 && !z) {
+            j22Var.getClass();
+            if (!l7Var.hasFocus()) {
+                return false;
+            }
+            if (Build.VERSION.SDK_INT < 28) {
+                j22Var.c.requestFocus();
+                return false;
+            }
+            l7Var.clearFocus();
+            return false;
+        }
+        if (l7Var.length() > 0) {
+            l7Var.setText("");
+        }
+        j22Var.j(l7Var);
+        if (!l7Var.hasFocus()) {
+            return true;
+        }
+        if (Build.VERSION.SDK_INT < 28) {
+            j22Var.c.requestFocus();
+            return true;
+        }
+        l7Var.clearFocus();
+        return true;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
-    }
-
-    @Override // qrb
-    public final void updateColors() {
-        int i = xrb.G6;
-        trb trbVar = this.a;
-        this.b.setTextColor(xrb.v0(i, trbVar));
-        this.c.setTextColor(xrb.v0(xrb.y6, trbVar));
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        this.L.A0(this.r, true);
+        return super.onInterceptTouchEvent(motionEvent);
     }
 }

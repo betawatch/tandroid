@@ -1,54 +1,46 @@
 // default package
 
-import android.os.Process;
-import android.util.Log;
-import java.util.Locale;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.TimeUnit;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class c64 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public abstract class c64 {
+    public static final Pattern a = Pattern.compile("[\\\\&]");
+    public static final Pattern b = Pattern.compile("\\\\[!\"#$%&'()*+,./:;<=>?@\\[\\\\\\]^_`{|}~-]|&(?:#x[a-f0-9]{1,6}|#[0-9]{1,7}|[a-z][a-z0-9]{1,31});", 2);
+    public static final Pattern c;
+    public static final mge d;
 
-    public /* synthetic */ c64(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    static {
+        Pattern.compile("(%[a-fA-F0-9]{0,2}|[^:/?#@!$&'()*+,;=a-zA-Z0-9\\-._~])");
+        c = Pattern.compile("[ \t\r\n]+");
+        d = new mge();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        Process.setThreadPriority(10);
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((Runnable) obj).run();
-                break;
-            default:
-                ExecutorService executorService = (ExecutorService) obj;
-                try {
-                    if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-                        Log.d("FirebaseCrashlytics", "Executing shutdown hook for awaitEvenIfOnMainThread task continuation executor", null);
-                    }
-                    executorService.shutdown();
-                    if (!executorService.awaitTermination(2L, TimeUnit.SECONDS)) {
-                        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-                            Log.d("FirebaseCrashlytics", "awaitEvenIfOnMainThread task continuation executor did not shut down in the allocated time. Requesting immediate shutdown.", null);
-                        }
-                        executorService.shutdownNow();
-                        break;
-                    }
-                } catch (InterruptedException unused) {
-                    Locale locale = Locale.US;
-                    if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-                        Log.d("FirebaseCrashlytics", "Interrupted while waiting for awaitEvenIfOnMainThread task continuation executor to shut down. Requesting immediate shutdown.", null);
-                    }
-                    executorService.shutdownNow();
-                    return;
-                }
-                break;
+    public static String a(String str) {
+        if (!a.matcher(str).find()) {
+            return str;
         }
+        Matcher matcher = b.matcher(str);
+        if (!matcher.find()) {
+            return str;
+        }
+        StringBuilder sb = new StringBuilder(str.length() + 16);
+        int i = 0;
+        do {
+            sb.append((CharSequence) str, i, matcher.start());
+            String group = matcher.group();
+            d.getClass();
+            if (group.charAt(0) == '\\') {
+                sb.append((CharSequence) group, 1, group.length());
+            } else {
+                sb.append(el5.a(group));
+            }
+            i = matcher.end();
+        } while (matcher.find());
+        if (i != str.length()) {
+            sb.append((CharSequence) str, i, str.length());
+        }
+        return sb.toString();
     }
 }

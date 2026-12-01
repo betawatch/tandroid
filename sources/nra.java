@@ -1,47 +1,54 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class nra implements di7 {
-    public final float a;
-    public final short b;
+public final class nra extends bs5 {
+    public final transient Object d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public nra(float f, int i) {
-        this.a = f;
-        this.b = i;
+    public nra(Object obj) {
+        obj.getClass();
+        this.d = obj;
     }
 
-    @Override // di7
-    public final np4 a() {
-        return null;
+    @Override // jr5, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.d.equals(obj);
     }
 
-    @Override // di7
-    public final byte[] c() {
-        return null;
+    @Override // bs5, jr5
+    public final pr5 h() {
+        return pr5.u(this.d);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || nra.class != obj.getClass()) {
-            return false;
-        }
-        nra nraVar = (nra) obj;
-        return this.a == nraVar.a && this.b == nraVar.b;
-    }
-
+    @Override // bs5, java.util.Collection, java.util.Set
     public final int hashCode() {
-        return ((Float.valueOf(this.a).hashCode() + 527) * 31) + this.b;
+        return this.d.hashCode();
     }
 
+    @Override // jr5
+    public final int i(int i, Object[] objArr) {
+        objArr[i] = this.d;
+        return i + 1;
+    }
+
+    @Override // jr5
+    public final boolean m() {
+        return false;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    /* renamed from: n */
+    public final yec iterator() {
+        return new tx5(this.d);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return 1;
+    }
+
+    @Override // java.util.AbstractCollection
     public final String toString() {
-        return "smta: captureFrameRate=" + this.a + ", svcTemporalLayerCount=" + ((int) this.b);
-    }
-
-    @Override // di7
-    public final void b(rv6 rv6Var) {
+        return "[" + this.d.toString() + ']';
     }
 }

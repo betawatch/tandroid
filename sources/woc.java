@@ -1,39 +1,77 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.os.SystemClock;
+import android.text.TextPaint;
+import android.text.style.ReplacementSpan;
+import android.view.View;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class woc extends hy5 {
-    public final /* synthetic */ TLRPC.User m1;
-    public final /* synthetic */ TLRPC.Chat n1;
-    public final /* synthetic */ String o1;
-    public final /* synthetic */ TLRPC.InputPeer p1;
-    public final /* synthetic */ boolean q1;
-    public final /* synthetic */ boolean r1;
-    public final /* synthetic */ Activity s1;
-    public final /* synthetic */ e t1;
-    public final /* synthetic */ k5 u1;
+public final class woc extends ReplacementSpan {
+    public final /* synthetic */ byte a;
+    public final Object b;
+    public final Object c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public woc(Context context, TLRPC.Chat chat, TLRPC.User user, TLRPC.Chat chat2, String str, TLRPC.InputPeer inputPeer, boolean z, boolean z2, Activity activity, e eVar, k5 k5Var) {
-        super(context, chat);
-        this.m1 = user;
-        this.n1 = chat2;
-        this.o1 = str;
-        this.p1 = inputPeer;
-        this.q1 = z;
-        this.r1 = z2;
-        this.s1 = activity;
-        this.t1 = eVar;
-        this.u1 = k5Var;
+    public woc(View[] viewArr) {
+        this.a = (byte) 0;
+        this.b = new q53(0.33d, 0.0d, 0.67d, 1.0d);
+        this.c = viewArr;
     }
 
-    @Override // hy5
-    public final void E0() {
-        yoc.b(this.m1, this.n1, this.o1, this.p1, true, this.q1, this.r1, false, this.s1, this.t1, this.u1, false, false, false);
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        byte b = this.a;
+        Object obj = this.b;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                q53 q53Var = (q53) obj;
+                canvas.save();
+                canvas.translate(f + gl.M(4.0f), i4 / 2.0f);
+                long uptimeMillis = (SystemClock.uptimeMillis() % 250) + 500;
+                for (int i6 = 0; i6 < 3; i6++) {
+                    float min = Math.min(1.0f, (((i6 * 250) + uptimeMillis) % 750) / 667.0f);
+                    canvas.drawCircle(gl.O((q53Var.getInterpolation(min) * 16.0f) + 1.667f), gl.M(3.0f), gl.O((min <= 0.425f ? q53Var.getInterpolation(min / 0.425f) : 1.0f - q53Var.getInterpolation((min - 0.425f) / 0.575f)) * 2.0f), paint);
+                }
+                canvas.restore();
+                for (View view : (View[]) obj2) {
+                    view.invalidate();
+                }
+                break;
+            default:
+                Paint.FontMetrics fontMetrics = paint.getFontMetrics();
+                float e = of4.e(fontMetrics.ascent, fontMetrics.descent, 2.0f, i4);
+                float M = f + gl.M(8.0f);
+                Paint paint2 = (Paint) obj2;
+                paint2.setStyle(Paint.Style.STROKE);
+                paint2.setStrokeWidth(gl.M(1.1f));
+                paint2.setColor(paint.getColor());
+                canvas.drawCircle(M, e, gl.M(7.5f), paint2);
+                TextPaint textPaint = (TextPaint) obj;
+                textPaint.setColor(paint.getColor());
+                textPaint.setTextSize(gl.M(10.5f));
+                textPaint.setTextAlign(Paint.Align.CENTER);
+                Paint.FontMetrics fontMetrics2 = textPaint.getFontMetrics();
+                canvas.drawText(charSequence, i, i2, M, et2.B(fontMetrics2.ascent, fontMetrics2.descent, 2.0f, e), textPaint);
+                break;
+        }
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        switch (this.a) {
+            case 0:
+                return gl.M(20.0f);
+            default:
+                return gl.M(18.0f);
+        }
+    }
+
+    public woc() {
+        this.a = (byte) 1;
+        this.b = new TextPaint(1);
+        this.c = new Paint(1);
     }
 }

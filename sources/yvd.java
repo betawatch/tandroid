@@ -1,34 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import j$.util.Objects;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class yvd {
-    public static final int a(rs rsVar, Object obj, int i) {
-        int i2 = rsVar.c;
-        if (i2 == 0) {
-            return -1;
-        }
-        try {
-            int a = cr3.a(i2, i, rsVar.a);
-            if (a < 0 || xt5.a(obj, rsVar.b[a])) {
-                return a;
-            }
-            int i3 = a + 1;
-            while (i3 < i2 && rsVar.a[i3] == i) {
-                if (xt5.a(obj, rsVar.b[i3])) {
-                    return i3;
-                }
-                i3++;
-            }
-            for (int i4 = a - 1; i4 >= 0 && rsVar.a[i4] == i; i4--) {
-                if (xt5.a(obj, rsVar.b[i4])) {
-                    return i4;
-                }
-            }
-            return ~i3;
-        } catch (IndexOutOfBoundsException unused) {
-            bg.b();
-            return 0;
-        }
+public final class yvd extends gsd {
+    public static final yvd w = new yvd(0, new Object[0]);
+    public final transient Object[] r;
+    public final transient int s;
+
+    public yvd(int i, Object[] objArr) {
+        super((byte) 4);
+        this.r = objArr;
+        this.s = i;
+    }
+
+    @Override // java.util.List
+    public final Object get(int i) {
+        xaf.a(i, this.s);
+        Object obj = this.r[i];
+        Objects.requireNonNull(obj);
+        return obj;
+    }
+
+    @Override // gsd, t9d
+    public final int p(Object[] objArr) {
+        Object[] objArr2 = this.r;
+        int i = this.s;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
+    }
+
+    @Override // t9d
+    public final int q() {
+        return this.s;
+    }
+
+    @Override // t9d
+    public final int s() {
+        return 0;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.s;
+    }
+
+    @Override // t9d
+    public final Object[] v() {
+        return this.r;
     }
 }

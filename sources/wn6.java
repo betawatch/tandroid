@@ -1,99 +1,22 @@
 // default package
 
-import java.nio.ByteBuffer;
+import java.util.Map;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class wn6 {
-    public static final wn6 j = new wn6(1.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d);
-    public static final wn6 k = new wn6(0.0d, 1.0d, -1.0d, 0.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d);
-    public static final wn6 l = new wn6(-1.0d, 0.0d, 0.0d, -1.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d);
-    public static final wn6 m = new wn6(0.0d, -1.0d, 1.0d, 0.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d);
-    public final double a;
-    public final double b;
-    public final double c;
-    public final double d;
-    public final double e;
-    public final double f;
-    public final double g;
-    public final double h;
-    public final double i;
+public final class wn6 implements du4 {
+    public final /* synthetic */ yn6 a;
 
-    public wn6(double d, double d2, double d3, double d4, double d5, double d6, double d7, double d8, double d9) {
-        this.a = d5;
-        this.b = d6;
-        this.c = d7;
-        this.d = d;
-        this.e = d2;
-        this.f = d3;
-        this.g = d4;
-        this.h = d8;
-        this.i = d9;
+    public wn6(yn6 yn6Var) {
+        this.a = yn6Var;
     }
 
-    public static wn6 a(ByteBuffer byteBuffer) {
-        double d = tue.d(byteBuffer);
-        double d2 = tue.d(byteBuffer);
-        double c = tue.c(byteBuffer);
-        return new wn6(d, d2, tue.d(byteBuffer), tue.d(byteBuffer), c, tue.c(byteBuffer), tue.c(byteBuffer), tue.d(byteBuffer), tue.d(byteBuffer));
-    }
-
-    public final void b(ByteBuffer byteBuffer) {
-        uue.b(byteBuffer, this.d);
-        uue.b(byteBuffer, this.e);
-        uue.a(byteBuffer, this.a);
-        uue.b(byteBuffer, this.f);
-        uue.b(byteBuffer, this.g);
-        uue.a(byteBuffer, this.b);
-        uue.b(byteBuffer, this.h);
-        uue.b(byteBuffer, this.i);
-        uue.a(byteBuffer, this.c);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || wn6.class != obj.getClass()) {
-            return false;
-        }
-        wn6 wn6Var = (wn6) obj;
-        return Double.compare(wn6Var.d, this.d) == 0 && Double.compare(wn6Var.e, this.e) == 0 && Double.compare(wn6Var.f, this.f) == 0 && Double.compare(wn6Var.g, this.g) == 0 && Double.compare(wn6Var.h, this.h) == 0 && Double.compare(wn6Var.i, this.i) == 0 && Double.compare(wn6Var.a, this.a) == 0 && Double.compare(wn6Var.b, this.b) == 0 && Double.compare(wn6Var.c, this.c) == 0;
-    }
-
-    public final int hashCode() {
-        long doubleToLongBits = Double.doubleToLongBits(this.a);
-        long doubleToLongBits2 = Double.doubleToLongBits(this.b);
-        int i = (((int) (doubleToLongBits ^ (doubleToLongBits >>> 32))) * 31) + ((int) (doubleToLongBits2 ^ (doubleToLongBits2 >>> 32)));
-        long doubleToLongBits3 = Double.doubleToLongBits(this.c);
-        int i2 = (i * 31) + ((int) (doubleToLongBits3 ^ (doubleToLongBits3 >>> 32)));
-        long doubleToLongBits4 = Double.doubleToLongBits(this.d);
-        int i3 = (i2 * 31) + ((int) (doubleToLongBits4 ^ (doubleToLongBits4 >>> 32)));
-        long doubleToLongBits5 = Double.doubleToLongBits(this.e);
-        int i4 = (i3 * 31) + ((int) (doubleToLongBits5 ^ (doubleToLongBits5 >>> 32)));
-        long doubleToLongBits6 = Double.doubleToLongBits(this.f);
-        int i5 = (i4 * 31) + ((int) (doubleToLongBits6 ^ (doubleToLongBits6 >>> 32)));
-        long doubleToLongBits7 = Double.doubleToLongBits(this.g);
-        int i6 = (i5 * 31) + ((int) (doubleToLongBits7 ^ (doubleToLongBits7 >>> 32)));
-        long doubleToLongBits8 = Double.doubleToLongBits(this.h);
-        int i7 = (i6 * 31) + ((int) (doubleToLongBits8 ^ (doubleToLongBits8 >>> 32)));
-        long doubleToLongBits9 = Double.doubleToLongBits(this.i);
-        return (i7 * 31) + ((int) (doubleToLongBits9 ^ (doubleToLongBits9 >>> 32)));
-    }
-
-    public final String toString() {
-        if (equals(j)) {
-            return "Rotate 0°";
-        }
-        if (equals(k)) {
-            return "Rotate 90°";
-        }
-        if (equals(l)) {
-            return "Rotate 180°";
-        }
-        if (equals(m)) {
-            return "Rotate 270°";
-        }
-        return "Matrix{u=" + this.a + ", v=" + this.b + ", w=" + this.c + ", a=" + this.d + ", b=" + this.e + ", c=" + this.f + ", d=" + this.g + ", tx=" + this.h + ", ty=" + this.i + '}';
+    @Override // du4
+    public final Object apply(Object obj) {
+        Map.Entry entry = (Map.Entry) obj;
+        yn6 yn6Var = this.a;
+        yn6Var.getClass();
+        entry.getClass();
+        return new vn6(entry, yn6Var);
     }
 }

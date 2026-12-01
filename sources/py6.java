@@ -1,32 +1,130 @@
 // default package
 
-import android.media.MediaRoute2Info;
-import java.util.Set;
+import android.content.Context;
+import android.os.Bundle;
+import android.os.SystemClock;
+import android.view.ContextThemeWrapper;
+import android.view.View;
+import android.widget.ImageButton;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import java.util.Collections;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class py6 {
-    public static void a(MediaRoute2Info.Builder builder, kx6 kx6Var) {
-        if (kx6Var.a.getBoolean("isVisibilityPublic", true)) {
-            builder.setVisibilityPublic();
-        } else {
-            builder.setVisibilityRestricted(kx6Var.a());
+public final class py6 extends cp {
+    public nz6 E;
+    public final long F;
+    public long G;
+    public final d1 H;
+    public final pz6 f;
+    public final qx6 h;
+    public final Context n;
+    public hz6 r;
+    public ArrayList s;
+    public oy6 w;
+    public RecyclerView x;
+    public boolean y;
+
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public py6(Context context) {
+        super(r3, r0 == 0 ? kze.e(r3) : r0);
+        ContextThemeWrapper a = kze.a(context, false);
+        int g = kze.g(a, R.attr.mediaRouteTheme);
+        this.r = hz6.c;
+        this.H = new d1(this, (byte) 8);
+        Context context2 = getContext();
+        this.f = pz6.d(context2);
+        this.h = new qx6(this, (byte) 2);
+        this.n = context2;
+        this.F = context2.getResources().getInteger(R.integer.mr_update_routes_delay_ms);
+    }
+
+    public final void e() {
+        if (this.E == null && this.y) {
+            this.f.getClass();
+            pz6.b();
+            ArrayList arrayList = new ArrayList(pz6.c().j);
+            int size = arrayList.size();
+            while (true) {
+                int i = size - 1;
+                if (size <= 0) {
+                    break;
+                }
+                nz6 nz6Var = (nz6) arrayList.get(i);
+                if (nz6Var.d() || !nz6Var.g || !nz6Var.h(this.r)) {
+                    arrayList.remove(i);
+                }
+                size = i;
+            }
+            Collections.sort(arrayList, sx6.c);
+            long uptimeMillis = SystemClock.uptimeMillis() - this.G;
+            long j = this.F;
+            if (uptimeMillis < j) {
+                d1 d1Var = this.H;
+                d1Var.removeMessages(1);
+                d1Var.sendMessageAtTime(d1Var.obtainMessage(1, arrayList), this.G + j);
+            } else {
+                this.G = SystemClock.uptimeMillis();
+                this.s.clear();
+                this.s.addAll(arrayList);
+                this.w.D();
+            }
         }
     }
 
-    public static Set<String> b(MediaRoute2Info mediaRoute2Info) {
-        return mediaRoute2Info.getDeduplicationIds();
+    public final void f(hz6 hz6Var) {
+        if (hz6Var == null) {
+            ue6.j("selector must not be null");
+            return;
+        }
+        if (this.r.equals(hz6Var)) {
+            return;
+        }
+        this.r = hz6Var;
+        if (this.y) {
+            pz6 pz6Var = this.f;
+            qx6 qx6Var = this.h;
+            pz6Var.h(qx6Var);
+            pz6Var.a(hz6Var, qx6Var, 1);
+        }
+        e();
     }
 
-    public static int c(MediaRoute2Info mediaRoute2Info) {
-        return mediaRoute2Info.getType();
+    @Override // android.app.Dialog, android.view.Window.Callback
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.y = true;
+        this.f.a(this.r, this.h, 1);
+        e();
     }
 
-    public static void d(MediaRoute2Info.Builder builder, Set<String> set) {
-        builder.setDeduplicationIds(set);
+    @Override // cp, ur2, android.app.Dialog
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        setContentView(R.layout.mr_picker_dialog);
+        View decorView = getWindow().getDecorView();
+        Context context = this.n;
+        decorView.setBackgroundColor(context.getColor(kze.h(context) ? R.color.mr_dynamic_dialog_background_light : R.color.mr_dynamic_dialog_background_dark));
+        this.s = new ArrayList();
+        ((ImageButton) findViewById(R.id.mr_picker_close_button)).setOnClickListener(new g6(this, (byte) 9));
+        this.w = new oy6(this);
+        RecyclerView recyclerView = (RecyclerView) findViewById(R.id.mr_picker_list);
+        this.x = recyclerView;
+        recyclerView.setAdapter(this.w);
+        this.x.setLayoutManager(new b86());
+        getWindow().setLayout(!context.getResources().getBoolean(R.bool.is_tablet) ? -1 : jze.a(context), context.getResources().getBoolean(R.bool.is_tablet) ? -2 : -1);
     }
 
-    public static void e(MediaRoute2Info.Builder builder, int i) {
-        builder.setType(i);
+    @Override // android.app.Dialog, android.view.Window.Callback
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.y = false;
+        this.f.h(this.h);
+        this.H.removeMessages(1);
     }
 }

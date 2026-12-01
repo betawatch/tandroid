@@ -1,15 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class wjb {
-    public final float a;
-    public final float b;
-    public final float c;
+import android.content.Context;
 
-    public wjb(float f, float f2, float f3) {
-        this.a = f;
-        this.b = f2;
-        this.c = f3;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class wjb extends mi5 {
+    public final hn r;
+
+    public wjb(Context context, ysb ysbVar) {
+        super(context, ysbVar);
+        hn hnVar = new hn(context, true, true, true);
+        this.r = hnVar;
+        hnVar.b(0.45f, 240L, q53.h);
+        hnVar.setGravity(ve6.a0 ? 3 : 5);
+        hnVar.setTextSize(gl.M(15.0f));
+        hnVar.setTypeface(gl.o());
+        aub.U(hnVar, ctb.L6, ysbVar);
+        addView(hnVar, uxe.d(-2, 24.0f, (ve6.a0 ? 3 : 5) | 80, 24.0f, 0.0f, 24.0f, 0.0f));
+        aub.h(ctb.h5, ysbVar, this);
     }
 }

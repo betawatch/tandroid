@@ -1,40 +1,101 @@
 // default package
 
-import java.io.Serializable;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.ImageView;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class g34 implements xx2, Serializable {
-    public static final g34 a = new g34();
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class g34 extends ImageView {
+    public int a;
+    public vl b;
+    public boolean c;
+    public gm d;
+    public l24 e;
+    public final lq5[] f;
+    public float h;
+    public ValueAnimator n;
 
-    @Override // xx2
-    public final vx2 get(wx2 wx2Var) {
-        wx2Var.getClass();
-        return null;
+    public g34(Context context) {
+        super(context);
+        this.f = new lq5[2];
+        setScaleType(ImageView.ScaleType.CENTER);
+        int i = ctb.i6;
+        rf0 Y = ctb.Y(ctb.w0(null, i, false), gl.M(2.0f), gl.M(2.0f));
+        wtb M = aub.M(i);
+        setBackground(Y);
+        aub.j(this, Y, null, M, null);
     }
 
-    public final int hashCode() {
-        return 0;
+    public final void a(vw3 vw3Var, boolean z) {
+        setImageDrawable(vw3Var);
+        this.c = z;
     }
 
-    @Override // xx2
-    public final xx2 minusKey(wx2 wx2Var) {
-        wx2Var.getClass();
-        return this;
+    public gm getSpan() {
+        return this.d;
     }
 
-    @Override // xx2
-    public final xx2 plus(xx2 xx2Var) {
-        xx2Var.getClass();
-        return xx2Var;
+    @Override // android.widget.ImageView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (isPressed()) {
+            float f = this.h;
+            if (f != 1.0f) {
+                float min = (Math.min(40.0f, 1000.0f / gl.r) / 100.0f) + f;
+                this.h = min;
+                this.h = Utilities.i(min, 1.0f, 0.0f);
+                invalidate();
+            }
+        }
+        float f2 = ((1.0f - this.h) * 0.2f) + 0.8f;
+        canvas.save();
+        canvas.scale(f2, f2, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
+        super.onDraw(canvas);
+        canvas.restore();
     }
 
-    public final String toString() {
-        return "EmptyCoroutineContext";
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.view.View");
     }
 
-    @Override // xx2
-    public final Object fold(Object obj, kt4 kt4Var) {
-        return obj;
+    @Override // android.widget.ImageView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i));
+    }
+
+    @Override // android.view.View
+    public void setPressed(boolean z) {
+        ValueAnimator valueAnimator;
+        if (isPressed() != z) {
+            super.setPressed(z);
+            invalidate();
+            if (z && (valueAnimator = this.n) != null) {
+                valueAnimator.removeAllListeners();
+                this.n.cancel();
+            }
+            if (z) {
+                return;
+            }
+            float f = this.h;
+            if (f != 0.0f) {
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
+                this.n = ofFloat;
+                ofFloat.addUpdateListener(new ts1(this, (byte) 27));
+                this.n.addListener(new rh2(this, (byte) 20));
+                m00.o(5.0f, this.n);
+                this.n.setDuration(350L);
+                this.n.start();
+            }
+        }
+    }
+
+    public void setSpan(gm gmVar) {
+        this.d = gmVar;
     }
 }

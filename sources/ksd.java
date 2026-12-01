@@ -1,45 +1,51 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
+import java.util.Iterator;
+import java.util.Map;
 
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class ksd {
-    public static final Charset a = Charset.forName("UTF-8");
-    public static final byte[] b;
+public final class ksd extends gqd {
+    public final transient qhd c;
+    public final transient Object[] d;
+    public final transient int e;
 
-    static {
-        Charset.forName("ISO-8859-1");
-        byte[] bArr = new byte[0];
-        b = bArr;
-        ByteBuffer.wrap(bArr);
-        int length = bArr.length;
-        try {
-            if (length < 0) {
-                throw new bud("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
-            }
-            if ((0 - 0) + length > Integer.MAX_VALUE) {
-                throw bud.a();
-            }
-        } catch (bud e) {
-            throw new IllegalArgumentException(e);
-        }
+    public ksd(qhd qhdVar, Object[] objArr, int i) {
+        this.c = qhdVar;
+        this.d = objArr;
+        this.e = i;
     }
 
-    public static bsd a(Object obj, Object obj2) {
-        bsd bsdVar = (bsd) ((oid) obj);
-        zrd zrdVar = (zrd) bsdVar.a(5);
-        zrdVar.a(bsdVar);
-        oid oidVar = (oid) obj2;
-        if (zrdVar.a.getClass().isInstance(oidVar)) {
-            zrdVar.a((bsd) oidVar);
-            return zrdVar.c();
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.c.get(key))) {
+                return true;
+            }
         }
-        wd6.i("mergeFrom(MessageLite) can only merge messages of the same type.");
-        return null;
+        return false;
     }
 
-    public static int b(long j) {
-        return (int) (j ^ (j >>> 32));
+    @Override // xod
+    public final int h(Object[] objArr) {
+        return k().h(objArr);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* synthetic */ Iterator iterator() {
+        return k().listIterator(0);
+    }
+
+    @Override // gqd
+    public final opd n() {
+        return new dsd(this);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.e;
     }
 }

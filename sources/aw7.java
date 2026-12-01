@@ -1,47 +1,55 @@
 // default package
 
-import android.content.Context;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class aw7 implements i66, gb1 {
+    public final d66 a;
+    public final bs4 b;
+    public bw7 c;
+    public final /* synthetic */ cw7 d;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class aw7 implements ngc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Context b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ trb d;
-    public final /* synthetic */ pv7 e;
-    public final /* synthetic */ Boolean f;
-
-    public /* synthetic */ aw7(Context context, int i, trb trbVar, pv7 pv7Var, Boolean bool, byte b) {
-        this.a = b;
-        this.b = context;
-        this.c = i;
-        this.d = trbVar;
-        this.e = pv7Var;
-        this.f = bool;
+    public aw7(cw7 cw7Var, d66 d66Var, bs4 bs4Var) {
+        bs4Var.getClass();
+        this.d = cw7Var;
+        this.a = d66Var;
+        this.b = bs4Var;
+        d66Var.a(this);
     }
 
-    @Override // ngc
-    public final void a(Object obj) {
-        byte b = this.a;
-        pv7 pv7Var = this.e;
-        switch (b) {
-            case 0:
-                e31 j = pv7Var.j();
-                lw7.t(this.b, this.c, this.d, j, (String) obj, this.f);
-                break;
-            case 1:
-                e31 j2 = pv7Var.j();
-                lw7.t(this.b, this.c, this.d, j2, (String) obj, this.f);
-                break;
-            case 2:
-                e31 j3 = pv7Var.j();
-                lw7.t(this.b, this.c, this.d, j3, (String) obj, this.f);
-                break;
-            default:
-                e31 j4 = pv7Var.j();
-                lw7.t(this.b, this.c, this.d, j4, (String) obj, this.f);
-                break;
+    @Override // i66
+    public final void b(l66 l66Var, b66 b66Var) {
+        if (b66Var == b66.ON_START) {
+            cw7 cw7Var = this.d;
+            js jsVar = cw7Var.b;
+            bs4 bs4Var = this.b;
+            jsVar.addLast(bs4Var);
+            bw7 bw7Var = new bw7(cw7Var, bs4Var);
+            bs4Var.b.add(bw7Var);
+            cw7Var.c();
+            bs4Var.c = new m13(0, cw7Var, cw7.class, "updateEnabledCallbacks", "updateEnabledCallbacks()V", 0, (byte) 4);
+            this.c = bw7Var;
+            return;
         }
+        if (b66Var != b66.ON_STOP) {
+            if (b66Var == b66.ON_DESTROY) {
+                cancel();
+            }
+        } else {
+            bw7 bw7Var2 = this.c;
+            if (bw7Var2 != null) {
+                bw7Var2.cancel();
+            }
+        }
+    }
+
+    @Override // gb1
+    public final void cancel() {
+        this.a.b(this);
+        this.b.b.remove(this);
+        bw7 bw7Var = this.c;
+        if (bw7Var != null) {
+            bw7Var.cancel();
+        }
+        this.c = null;
     }
 }

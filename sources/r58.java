@@ -1,14 +1,20 @@
 // default package
 
-import android.view.MotionEvent;
-import android.webkit.WebView;
+import java.util.Arrays;
+import java.util.Vector;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class r58 extends WebView {
-    @Override // android.webkit.WebView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        getParent().requestDisallowInterceptTouchEvent(true);
-        return super.onTouchEvent(motionEvent);
+public final class r58 {
+    public double a;
+    public Vector b;
+    public int c;
+    public float d;
+    public h11 e;
+
+    public r58(kl8[] kl8VarArr) {
+        Vector vector = new Vector();
+        this.b = vector;
+        vector.addAll(Arrays.asList(kl8VarArr));
     }
 }

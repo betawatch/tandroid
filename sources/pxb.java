@@ -1,23 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import java.util.concurrent.CancellationException;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class pxb extends mw5 {
-    public final StringBuilder e;
+public final class pxb extends CancellationException {
+    public final transient qxb a;
 
-    public pxb() {
-        super(4, (byte) 2);
-        this.e = new StringBuilder();
-    }
-
-    @Override // mw5
-    public final mw5 s() {
-        mw5.t(this.e);
-        return this;
-    }
-
-    @Override // mw5
-    public final String toString() {
-        return "<!--" + this.e.toString() + "-->";
+    public pxb(String str, qxb qxbVar) {
+        super(str);
+        this.a = qxbVar;
     }
 }

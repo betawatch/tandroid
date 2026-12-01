@@ -1,40 +1,53 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.Layout;
-import android.text.Spanned;
-import android.text.style.LeadingMarginSpan;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class i11 implements LeadingMarginSpan {
-    public final int a;
-    public final int b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public abstract class i11 {
+    private int flags;
 
-    public i11(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    public final void addFlag(int i) {
+        this.flags |= i;
     }
 
-    @Override // android.text.style.LeadingMarginSpan
-    public final void drawLeadingMargin(Canvas canvas, Paint paint, int i, int i2, int i3, int i4, int i5, CharSequence charSequence, int i6, int i7, boolean z, Layout layout) {
-        if (((Spanned) charSequence).getSpanStart(this) == i6) {
-            Paint.Style style = paint.getStyle();
-            int color = paint.getColor();
-            paint.setColor(-11491093);
-            paint.setStyle(Paint.Style.FILL);
-            if (layout != null) {
-                i5 -= layout.getLineForOffset(i6) != layout.getLineCount() + (-1) ? (int) layout.getSpacingAdd() : 0;
-            }
-            canvas.drawCircle((i2 * r0) + i, (i3 + i5) / 2.0f, this.b, paint);
-            paint.setColor(color);
-            paint.setStyle(style);
-        }
+    public void clear() {
+        this.flags = 0;
     }
 
-    @Override // android.text.style.LeadingMarginSpan
-    public final int getLeadingMargin(boolean z) {
-        return (this.b << 1) + this.a;
+    public final void clearFlag(int i) {
+        this.flags &= ~i;
+    }
+
+    public final boolean getFlag(int i) {
+        return (this.flags & i) == i;
+    }
+
+    public final boolean hasSupplementalData() {
+        return getFlag(TLObject.FLAG_28);
+    }
+
+    public final boolean isEndOfStream() {
+        return getFlag(4);
+    }
+
+    public final boolean isFirstSample() {
+        return getFlag(TLObject.FLAG_27);
+    }
+
+    public final boolean isKeyFrame() {
+        return getFlag(1);
+    }
+
+    public final boolean isLastSample() {
+        return getFlag(TLObject.FLAG_29);
+    }
+
+    public final boolean notDependedOn() {
+        return getFlag(67108864);
+    }
+
+    public final void setFlags(int i) {
+        this.flags = i;
     }
 }

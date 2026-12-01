@@ -1,49 +1,83 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_stars;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class iza implements ggc {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ ggc c;
-    public final /* synthetic */ ngc d;
+public final class iza {
+    public final sza a;
+    public nza b;
+    public nza c;
+    public nza d;
+    public eza h;
+    public eza i;
+    public eza j;
+    public eza k;
+    public TL_stars.TL_starGiftUnique l;
+    public long m;
+    public hwa r;
+    public hwa s;
+    public float t;
+    public boolean u;
+    public boolean v;
+    public final ArrayList e = new ArrayList();
+    public final ArrayList f = new ArrayList();
+    public final ArrayList g = new ArrayList();
+    public float n = 0.0f;
+    public boolean o = false;
+    public boolean p = false;
+    public boolean q = false;
 
-    public /* synthetic */ iza(ngc ngcVar, boolean[] zArr, ggc ggcVar) {
-        this.d = ngcVar;
-        this.b = zArr;
-        this.c = ggcVar;
+    public iza(sza szaVar) {
+        this.a = szaVar;
+        szaVar.c.addOnAttachStateChangeListener(new wc(this, (byte) 21));
     }
 
-    @Override // ggc
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        ngc ngcVar = this.d;
-        ggc ggcVar = this.c;
-        boolean[] zArr = this.b;
-        Long l = (Long) obj;
-        Boolean bool = (Boolean) obj2;
-        switch (b) {
-            case 0:
-                if (ngcVar != null) {
-                    ngcVar.a(Boolean.TRUE);
-                }
-                zArr[0] = true;
-                ggcVar.a(bool.booleanValue() ? "paid" : "failed", l);
-                break;
-            default:
-                zArr[0] = true;
-                ggcVar.a(bool.booleanValue() ? "paid" : "failed", l);
-                if (ngcVar != null) {
-                    ngcVar.a(Boolean.TRUE);
-                    break;
-                }
-                break;
+    public final void a() {
+        this.o = false;
+        this.a.c.c();
+        eza ezaVar = this.h;
+        if (ezaVar != null) {
+            ezaVar.a();
         }
+        eza ezaVar2 = this.i;
+        if (ezaVar2 != null) {
+            ezaVar2.a();
+        }
+        eza ezaVar3 = this.j;
+        if (ezaVar3 != null) {
+            ezaVar3.a();
+        }
+        eza ezaVar4 = this.k;
+        if (ezaVar4 != null) {
+            ezaVar4.a();
+        }
+        c();
     }
 
-    public /* synthetic */ iza(boolean[] zArr, ggc ggcVar, ngc ngcVar) {
-        this.b = zArr;
-        this.c = ggcVar;
-        this.d = ngcVar;
+    public final void b() {
+        if (!this.o || this.v) {
+            return;
+        }
+        this.v = true;
+        gl.d3(new cza(this, (byte) 1));
+    }
+
+    public final void c() {
+        if (this.o) {
+            return;
+        }
+        ArrayList arrayList = this.e;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((gza) obj).a();
+        }
+        arrayList.clear();
+        this.f.clear();
+        this.g.clear();
     }
 }

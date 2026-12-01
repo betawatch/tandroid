@@ -1,163 +1,109 @@
 // default package
 
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Rect;
 import android.graphics.RectF;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import android.graphics.RenderEffect;
+import android.graphics.RenderNode;
+import android.graphics.Shader;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class w05 implements u47 {
-    public final eg0 a;
-    public final ol0 b;
-    public final trb c;
-    public final int d;
-    public FrameLayout e;
-    public View f;
-    public mpa h;
-    public boolean n;
-    public boolean r;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final class w05 {
+    public final RenderNode e;
+    public final RenderNode f;
+    public final RenderNode g;
+    public final RenderNode h;
+    public final RenderNode i;
+    public ColorMatrixColorFilter j;
+    public int k;
+    public int l;
+    public int m;
+    public int n;
+    public byte o;
+    public byte p;
+    public float s;
+    public float t;
+    public int u;
+    public int v;
+    public int w;
+    public int x;
+    public final RectF a = new RectF();
+    public final Rect b = new Rect();
+    public final RectF c = new RectF();
+    public final RectF d = new RectF();
+    public int q = 1;
+    public final RectF r = new RectF();
 
-    public w05(eg0 eg0Var, ol0 ol0Var, trb trbVar, int i) {
-        this.a = eg0Var;
-        this.b = ol0Var;
-        this.c = trbVar;
-        this.d = i;
+    public w05(int i) {
+        jl1.p();
+        RenderNode renderNode = new RenderNode("cap-" + i);
+        this.e = renderNode;
+        renderNode.setUseCompositingLayer(true, null);
+        jl1.p();
+        RenderNode renderNode2 = new RenderNode("glass-" + i);
+        this.f = renderNode2;
+        renderNode2.setRenderEffect(hy.o());
+        jl1.p();
+        this.g = new RenderNode("glass-frosted-" + i);
+        jl1.p();
+        RenderNode renderNode3 = new RenderNode("filtered-" + i);
+        this.h = renderNode3;
+        renderNode3.setRenderEffect(RenderEffect.createColorFilterEffect(y05.v));
+        jl1.p();
+        this.i = new RenderNode("frosted-filtered-" + i);
     }
 
-    @Override // u47
-    public final boolean a() {
-        return this.n;
-    }
-
-    @Override // u47
-    public final void b(mpa mpaVar, r7 r7Var) {
-        boolean z = mpaVar != null;
-        this.r = z;
-        this.e.setVisibility(z ? 4 : 0);
-    }
-
-    @Override // u47
-    public final boolean c(r7 r7Var, RectF rectF) {
-        int i = this.d;
-        rectF.set(i, i, this.e.getWidth() - i, this.e.getHeight() - i);
-        return true;
-    }
-
-    @Override // u47
-    public final boolean d() {
-        return true;
-    }
-
-    public final boolean e(FrameLayout frameLayout, View view, boolean z, mpa mpaVar, jw5 jw5Var) {
-        FrameLayout frameLayout2;
-        if (mpaVar == null || mpaVar.I || !frameLayout.isAttachedToWindow() || frameLayout.getWidth() <= 0 || !(jw5Var.F instanceof ActionBarPopupWindow$ActionBarPopupWindowLayout)) {
-            return false;
+    public final RenderNode a(int i) {
+        int F = yo8.F(i);
+        if (F == 0) {
+            return this.e;
         }
-        if (this.r && (frameLayout2 = this.e) != null && frameLayout2 != frameLayout) {
-            frameLayout2.setVisibility(0);
+        if (F == 1) {
+            return this.f;
         }
-        this.e = frameLayout;
-        this.f = view;
-        this.n = z;
-        this.h = mpaVar;
-        jw5Var.p = new cx0(mpaVar, (byte) 1);
-        mpaVar.e(this, null, (ActionBarPopupWindow$ActionBarPopupWindowLayout) jw5Var.F);
-        return true;
-    }
-
-    @Override // u47
-    public final boolean f() {
-        return true;
-    }
-
-    @Override // u47
-    public final boolean g() {
-        return true;
-    }
-
-    @Override // u47
-    public final int getButtonsGlassBackgroundColor() {
-        ol0 ol0Var = this.b;
-        return ol0Var.a(ol0Var.e);
-    }
-
-    @Override // u47
-    public final bl0 getButtonsGlassColorProvider() {
-        return this.b;
-    }
-
-    @Override // u47
-    public final int getMenuAnchorTint() {
-        return 0;
-    }
-
-    @Override // u47
-    public final int getMenuDimAlpha() {
-        return -1;
-    }
-
-    @Override // u47
-    public final int getMenuExtraBelow() {
-        return 0;
-    }
-
-    @Override // u47
-    public final bl0 getMenuGlassColorProvider() {
-        return this.b;
-    }
-
-    @Override // u47
-    public final View getMenuHostView() {
-        return this.e;
-    }
-
-    @Override // u47
-    public final int getMenuMaxHeight() {
-        return 0;
-    }
-
-    @Override // u47
-    public final trb getMenuResourcesProvider() {
-        return this.c;
-    }
-
-    @Override // u47
-    public final int getMenuRise() {
-        return hl.M(8.0f);
-    }
-
-    @Override // u47
-    public final View getMenuView() {
-        return this.f;
-    }
-
-    @Override // u47
-    public final mpa getOpenMenuOverlay() {
-        if (this.r) {
-            return this.h;
+        if (F == 2) {
+            return this.g;
         }
+        if (F == 3) {
+            return this.i;
+        }
+        ue6.j("Unknown source index: ".concat(of4.B(i)));
         return null;
     }
 
-    @Override // u47
-    public final boolean h() {
-        return false;
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void b(int i, int i2, int i3) {
+        if (this.o != i) {
+            this.o = i;
+            float O = gl.O(7.0f);
+            float max = O <= 0.0f ? 0.0f : Math.max(0.0f, ((((O * 0.57735f) + 0.5f) / i) - 0.5f) / 0.57735f);
+            this.s = max;
+            this.e.setRenderEffect(RenderEffect.createBlurEffect(max, max, Shader.TileMode.CLAMP));
+        }
+        if (this.p != i2) {
+            this.p = i2;
+            float O2 = gl.O(36.0f);
+            float max2 = O2 > 0.0f ? Math.max(0.0f, ((((O2 * 0.57735f) + 0.5f) / i2) - 0.5f) / 0.57735f) : 0.0f;
+            this.t = max2;
+            RenderNode renderNode = this.g;
+            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+            renderNode.setRenderEffect(RenderEffect.createBlurEffect(max2, max2, tileMode));
+            RenderNode renderNode2 = this.i;
+            float f = this.t;
+            renderNode2.setRenderEffect(RenderEffect.createBlurEffect(f, f, tileMode));
+        }
+        this.q = i3;
     }
 
-    @Override // u47
-    public final jl0 i(mpa mpaVar) {
-        jl0 c = this.a.d.c(mpaVar, null, false);
-        c.q(this.b);
-        tn8.r(c, hl.M(23.0f), 6.0f);
-        return c;
-    }
-
-    @Override // u47
-    public final void setMenuGlassFrostedProgress(float f) {
-        h15 h15Var = this.a.e;
-        if (h15Var != null) {
-            h15Var.k(f);
+    public final void c(ColorMatrixColorFilter colorMatrixColorFilter) {
+        if (this.j != colorMatrixColorFilter) {
+            this.j = colorMatrixColorFilter;
+            RenderNode renderNode = this.h;
+            if (colorMatrixColorFilter == null) {
+                colorMatrixColorFilter = y05.v;
+            }
+            renderNode.setRenderEffect(RenderEffect.createColorFilterEffect(colorMatrixColorFilter));
         }
     }
 }

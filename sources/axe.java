@@ -1,23 +1,46 @@
 // default package
 
-import android.content.Context;
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class axe {
-    public static pq2 a(String str, String str2) {
-        aa0 aa0Var = new aa0(str, str2);
-        oq2 b = pq2.b(aa0.class);
-        b.e = true;
-        b.f = new nq2(aa0Var, (byte) 1);
-        return b.b();
+public final class axe extends rbf {
+    public final AtomicReferenceFieldUpdater a;
+    public final AtomicReferenceFieldUpdater b;
+    public final AtomicReferenceFieldUpdater c;
+    public final AtomicReferenceFieldUpdater d;
+    public final AtomicReferenceFieldUpdater e;
+
+    public axe(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater2, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater3, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater4, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater5) {
+        this.a = atomicReferenceFieldUpdater;
+        this.b = atomicReferenceFieldUpdater2;
+        this.c = atomicReferenceFieldUpdater3;
+        this.d = atomicReferenceFieldUpdater4;
+        this.e = atomicReferenceFieldUpdater5;
     }
 
-    public static pq2 b(String str, js3 js3Var) {
-        oq2 b = pq2.b(aa0.class);
-        b.e = true;
-        b.a(cf3.b(Context.class));
-        b.f = new g44(str, js3Var, (byte) 16);
-        return b.b();
+    @Override // rbf
+    public final void a(gaf gafVar, gaf gafVar2) {
+        this.b.lazySet(gafVar, gafVar2);
+    }
+
+    @Override // rbf
+    public final void b(gaf gafVar, Thread thread) {
+        this.a.lazySet(gafVar, thread);
+    }
+
+    @Override // rbf
+    public final boolean c(gff gffVar, ome omeVar, ome omeVar2) {
+        return adf.a(this.d, gffVar, omeVar, omeVar2);
+    }
+
+    @Override // rbf
+    public final boolean d(gff gffVar, Object obj, Object obj2) {
+        return adf.a(this.e, gffVar, obj, obj2);
+    }
+
+    @Override // rbf
+    public final boolean e(gff gffVar, gaf gafVar, gaf gafVar2) {
+        return adf.a(this.c, gffVar, gafVar, gafVar2);
     }
 }

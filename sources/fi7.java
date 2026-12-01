@@ -1,64 +1,111 @@
 // default package
 
-import java.util.Arrays;
-import java.util.List;
+import java.util.ArrayList;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class fi7 {
-    public final di7[] a;
-    public final long b;
+public final /* synthetic */ class fi7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vi7 b;
+    public final /* synthetic */ byte c;
 
-    public fi7(List list) {
-        this((di7[]) list.toArray(new di7[0]));
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ fi7(vi7 vi7Var, int i, byte b) {
+        this.a = b;
+        this.b = vi7Var;
+        this.c = i;
     }
 
-    public final fi7 a(di7... di7VarArr) {
-        if (di7VarArr.length == 0) {
-            return this;
+    @Override // java.lang.Runnable
+    public final void run() {
+        int i;
+        byte b = this.a;
+        byte b2 = this.c;
+        vi7 vi7Var = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    SQLiteDatabase sQLiteDatabase = vi7Var.b;
+                    if (b2 == 0) {
+                        sQLiteDatabase.executeFast("DELETE FROM download_queue WHERE 1").stepThis().dispose();
+                    } else {
+                        Locale locale = Locale.US;
+                        sQLiteDatabase.executeFast("DELETE FROM download_queue WHERE type = " + ((int) b2)).stepThis().dispose();
+                    }
+                    return;
+                } catch (Exception e) {
+                    vi7Var.p(e, true);
+                    return;
+                }
+            default:
+                SQLiteCursor sQLiteCursor = null;
+                try {
+                    try {
+                        ArrayList arrayList = new ArrayList();
+                        SQLiteDatabase sQLiteDatabase2 = vi7Var.b;
+                        Locale locale2 = Locale.US;
+                        try {
+                            SQLiteCursor queryFinalized = sQLiteDatabase2.queryFinalized("SELECT uid, type, data, parent FROM download_queue WHERE type = " + ((int) b2) + " ORDER BY date DESC LIMIT 3", new Object[0]);
+                            while (queryFinalized.next()) {
+                                try {
+                                    ur3 ur3Var = new ur3();
+                                    ur3Var.b = queryFinalized.intValue(1);
+                                    ur3Var.c = queryFinalized.longValue(0);
+                                    ur3Var.f = queryFinalized.stringValue(3);
+                                    NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(2);
+                                    if (byteBufferValue != null) {
+                                        TLRPC.MessageMedia TLdeserialize = TLRPC.MessageMedia.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
+                                        byteBufferValue.reuse();
+                                        TLRPC.Document document = TLdeserialize.document;
+                                        if (document != null) {
+                                            ur3Var.a = document;
+                                            ur3Var.d = (a87.J4(document) || a87.P4(TLdeserialize.document) || a87.h4(TLdeserialize.document)) && (((i = TLdeserialize.ttl_seconds) > 0 && i <= 60) || i == Integer.MAX_VALUE);
+                                        } else {
+                                            TLRPC.Photo photo = TLdeserialize.photo;
+                                            if (photo != null) {
+                                                ur3Var.a = photo;
+                                                int i2 = TLdeserialize.ttl_seconds;
+                                                ur3Var.d = (i2 > 0 && i2 <= 60) || i2 == Integer.MAX_VALUE;
+                                            }
+                                        }
+                                        ur3Var.e = (TLdeserialize.flags & TLObject.FLAG_31) != 0;
+                                    }
+                                    arrayList.add(ur3Var);
+                                } catch (Exception e2) {
+                                    e = e2;
+                                    sQLiteCursor = queryFinalized;
+                                    vi7Var.p(e, true);
+                                    if (sQLiteCursor != null) {
+                                        sQLiteCursor.dispose();
+                                    }
+                                    return;
+                                } catch (Throwable th) {
+                                    th = th;
+                                    sQLiteCursor = queryFinalized;
+                                    if (sQLiteCursor != null) {
+                                        sQLiteCursor.dispose();
+                                    }
+                                    throw th;
+                                }
+                            }
+                            queryFinalized.dispose();
+                            gl.d3(new qd4((Object) vi7Var, (int) b2, (Object) arrayList, (byte) 12));
+                        } catch (Exception e3) {
+                            e = e3;
+                        }
+                    } catch (Throwable th2) {
+                        th = th2;
+                    }
+                } catch (Exception e4) {
+                    e = e4;
+                }
+                return;
         }
-        String str = egc.a;
-        di7[] di7VarArr2 = this.a;
-        Object[] copyOf = Arrays.copyOf(di7VarArr2, di7VarArr2.length + di7VarArr.length);
-        System.arraycopy(di7VarArr, 0, copyOf, di7VarArr2.length, di7VarArr.length);
-        return new fi7(this.b, (di7[]) copyOf);
-    }
-
-    public final fi7 b(fi7 fi7Var) {
-        return fi7Var == null ? this : a(fi7Var.a);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && fi7.class == obj.getClass()) {
-            fi7 fi7Var = (fi7) obj;
-            if (Arrays.equals(this.a, fi7Var.a) && this.b == fi7Var.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return pxe.b(this.b) + (Arrays.hashCode(this.a) * 31);
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("entries=");
-        sb.append(Arrays.toString(this.a));
-        long j = this.b;
-        sb.append(j == -9223372036854775807L ? "" : uv6.n(j, ", presentationTimeUs="));
-        return sb.toString();
-    }
-
-    public fi7(long j, di7... di7VarArr) {
-        this.b = j;
-        this.a = di7VarArr;
-    }
-
-    public fi7(di7... di7VarArr) {
-        this(-9223372036854775807L, di7VarArr);
     }
 }

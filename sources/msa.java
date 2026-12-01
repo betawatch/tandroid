@@ -1,42 +1,63 @@
 // default package
 
-import java.util.Arrays;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Dictation.DictationAsr;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class msa implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qsa b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class msa implements ej7 {
+    public final ArrayList a;
 
-    public /* synthetic */ msa(qsa qsaVar, byte b) {
-        this.a = b;
-        this.b = qsaVar;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        wa waVar;
-        jdc jdcVar;
-        byte b = this.a;
-        qsa qsaVar = this.b;
-        switch (b) {
-            case 0:
-                if (!Arrays.equals(qsaVar.n, DictationAsr.I()) && qsaVar.getParentActivity() != null && qsaVar.a != null) {
-                    qsaVar.d0(qsaVar.getParentActivity());
-                    qsaVar.a.g3.O(true);
-                    break;
-                } else if (qsaVar.s != DictationAsr.l() && (waVar = qsaVar.a) != null && (jdcVar = waVar.g3) != null) {
-                    jdcVar.O(true);
-                    break;
-                } else {
-                    qsaVar.f0();
+    public msa(ArrayList arrayList) {
+        this.a = arrayList;
+        boolean z = false;
+        if (!arrayList.isEmpty()) {
+            long j = ((lsa) arrayList.get(0)).b;
+            int i = 1;
+            while (true) {
+                if (i >= arrayList.size()) {
                     break;
                 }
-            default:
-                qsaVar.showDialog(new io8((e) qsaVar, 8, true));
-                break;
+                if (((lsa) arrayList.get(i)).a < j) {
+                    z = true;
+                    break;
+                } else {
+                    j = ((lsa) arrayList.get(i)).b;
+                    i++;
+                }
+            }
         }
+        x1f.f(!z);
+    }
+
+    @Override // ej7
+    public final kq4 a() {
+        return null;
+    }
+
+    @Override // ej7
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || msa.class != obj.getClass()) {
+            return false;
+        }
+        return this.a.equals(((msa) obj).a);
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return "SlowMotion: segments=" + this.a;
+    }
+
+    @Override // ej7
+    public final void b(pw6 pw6Var) {
     }
 }

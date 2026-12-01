@@ -1,63 +1,50 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.messenger.beta.R;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.ViewPropertyAnimator;
+import android.widget.FrameLayout;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class rg8 extends ra9 {
-    public final Drawable f3;
-    public final Paint g3;
-    public final RectF h3;
+public final class rg8 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ PhotoViewer c;
 
-    public rg8(Context context) {
-        super(context, null);
-        Paint paint = new Paint(1);
-        this.g3 = paint;
-        this.h3 = new RectF();
-        setWillNotDraw(false);
-        setClipToPadding(false);
-        setTranslationY(-hl.M(10.0f));
-        qg8 qg8Var = new qg8(this);
-        setItemAnimator(qg8Var);
-        qg8Var.C = false;
-        qg8Var.m = false;
-        setPadding(hl.M(12.0f), hl.M(12.0f), hl.M(12.0f), hl.M(6.0f));
-        paint.setColor(2130706432);
-        this.f3 = context.getResources().getDrawable(R.drawable.photo_tooltip2).mutate();
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ rg8(PhotoViewer photoViewer, int i, byte b) {
+        this.a = b;
+        this.c = photoViewer;
+        this.b = i;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        int childCount = getChildCount();
-        if (childCount > 0) {
-            int measuredWidth = getMeasuredWidth() - hl.M(87.0f);
-            Drawable drawable = this.f3;
-            drawable.setBounds(measuredWidth, 0, drawable.getIntrinsicWidth() + measuredWidth, hl.M(6.0f));
-            drawable.draw(canvas);
-            int i = Integer.MIN_VALUE;
-            int i2 = Integer.MAX_VALUE;
-            for (int i3 = 0; i3 < childCount; i3++) {
-                View childAt = getChildAt(i3);
-                i2 = (int) Math.min(i2, Math.floor(childAt.getX()));
-                i = (int) Math.max(i, Math.ceil(childAt.getX() + childAt.getMeasuredWidth()));
-            }
-            if (i2 == Integer.MAX_VALUE || i == Integer.MIN_VALUE) {
-                return;
-            }
-            float M = i2 - hl.M(6.0f);
-            float M2 = hl.M(6.0f);
-            float M3 = hl.M(6.0f) + i;
-            float M4 = hl.M(103.0f);
-            RectF rectF = this.h3;
-            rectF.set(M, M2, M3, M4);
-            canvas.drawRoundRect(rectF, hl.M(8.0f), hl.M(8.0f), this.g3);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        byte b2 = this.b;
+        PhotoViewer photoViewer = this.c;
+        switch (b) {
+            case 0:
+                sg8 sg8Var = photoViewer.O1;
+                sg8Var.e.setVisibility(0);
+                FrameLayout frameLayout = sg8Var.r;
+                frameLayout.setVisibility(0);
+                frameLayout.setTranslationY(gl.M(18.0f));
+                ViewPropertyAnimator translationY = frameLayout.animate().alpha(1.0f).translationY(0.0f);
+                q53 q53Var = q53.h;
+                yo8.t(translationY, q53Var, 320L);
+                sg8Var.x.animate().alpha(1.0f).translationX(0.0f).setInterpolator(q53Var).setDuration(320L).start();
+                photoViewer.t4 = b2;
+                photoViewer.p6 = null;
+                photoViewer.n6 = -1;
+                break;
+            default:
+                photoViewer.t4 = b2;
+                photoViewer.p6 = null;
+                photoViewer.n6 = -1;
+                break;
         }
     }
 }

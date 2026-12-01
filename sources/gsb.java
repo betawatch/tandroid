@@ -1,41 +1,32 @@
 // default package
 
-import android.content.Intent;
-import org.telegram.ui.ThemeActivity;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gsb implements ca9, fd {
+public final /* synthetic */ class gsb implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ThemeActivity b;
+    public final /* synthetic */ isb b;
+    public final /* synthetic */ hsb c;
 
-    public /* synthetic */ gsb(ThemeActivity themeActivity, byte b) {
+    public /* synthetic */ gsb(isb isbVar, hsb hsbVar, byte b) {
         this.a = b;
-        this.b = themeActivity;
+        this.b = isbVar;
+        this.c = hsbVar;
     }
 
-    @Override // ca9
-    public final int run() {
-        return this.b.z0();
-    }
-
-    @Override // fd
-    public final void u(id idVar, int i) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        ThemeActivity themeActivity = this.b;
+        hsb hsbVar = this.c;
+        isb isbVar = this.b;
         switch (b) {
+            case 0:
+                isbVar.a(hsbVar);
+                break;
             case 1:
-                jj.T(themeActivity, 0, null, null);
+                isbVar.a(hsbVar);
                 break;
             default:
-                if (themeActivity.getParentActivity() != null) {
-                    try {
-                        themeActivity.getParentActivity().startActivity(new Intent("android.settings.LOCATION_SOURCE_SETTINGS"));
-                        break;
-                    } catch (Exception unused) {
-                        return;
-                    }
-                }
+                isbVar.a(hsbVar);
                 break;
         }
     }

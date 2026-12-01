@@ -1,53 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class ke0 extends zr5 {
-    public final /* synthetic */ byte e;
+import java.util.regex.Pattern;
 
-    @Override // zr5
-    public final hl6 b() {
-        switch (this.e) {
-            case 0:
-                int i = this.d + 1;
-                this.d = i;
-                on6 on6Var = this.a;
-                on6Var.g = i;
-                if (on6Var.d() != '[') {
-                    return null;
-                }
-                this.d++;
-                nob e = e("![");
-                on6 on6Var2 = this.a;
-                bz0 bz0Var = on6Var2.i;
-                bz0 bz0Var2 = new bz0(e, i, bz0Var, on6Var2.h, true);
-                if (bz0Var != null) {
-                    bz0Var.d = true;
-                }
-                on6Var2.i = bz0Var2;
-                return e;
-            default:
-                int i2 = this.d;
-                this.d = i2 + 1;
-                nob e2 = e("[");
-                on6 on6Var3 = this.a;
-                bz0 bz0Var3 = on6Var3.i;
-                bz0 bz0Var4 = new bz0(e2, i2, bz0Var3, on6Var3.h, false);
-                if (bz0Var3 != null) {
-                    bz0Var3.d = true;
-                }
-                on6Var3.i = bz0Var4;
-                return e2;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class ke0 extends ws5 {
+    public static final Pattern e = mo6.m;
+
+    @Override // ws5
+    public final fm6 b() {
+        int i = this.d + 1;
+        this.d = i;
+        mo6 mo6Var = this.a;
+        mo6Var.g = i;
+        if (mo6Var.d() == '\n') {
+            y34 y34Var = new y34((byte) 1);
+            this.d++;
+            return y34Var;
         }
+        if (this.d < this.c.length()) {
+            String str = this.c;
+            int i2 = this.d;
+            if (e.matcher(str.substring(i2, i2 + 1)).matches()) {
+                String str2 = this.c;
+                int i3 = this.d;
+                this.a.getClass();
+                tpb tpbVar = new tpb(str2.substring(i3, i3 + 1));
+                this.d++;
+                return tpbVar;
+            }
+        }
+        return e("\\");
     }
 
-    @Override // zr5
+    @Override // ws5
     public final char c() {
-        switch (this.e) {
-            case 0:
-                return '!';
-            default:
-                return '[';
-        }
+        return '\\';
     }
 }

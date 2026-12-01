@@ -1,62 +1,52 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Rect;
-import android.graphics.drawable.GradientDrawable;
-import org.telegram.messenger.Utilities;
+import android.app.Activity;
+import android.graphics.PorterDuff;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class td0 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ yd0 b;
-    public final /* synthetic */ Runnable[] c;
-    public final /* synthetic */ ot5 d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ gxd[] f;
+public final class td0 extends FrameLayout {
+    public final sd0 a;
+    public boolean b;
+    public boolean c;
+    public shc d;
 
-    public /* synthetic */ td0(yd0 yd0Var, ot5 ot5Var, Runnable[] runnableArr, int i, gxd[] gxdVarArr) {
-        this.b = yd0Var;
-        this.d = ot5Var;
-        this.c = runnableArr;
-        this.e = i;
-        this.f = gxdVarArr;
+    public td0(Activity activity, ysb ysbVar) {
+        super(activity);
+        sd0 sd0Var = new sd0(this, activity);
+        this.a = sd0Var;
+        sd0Var.setHapticFeedbackEnabled(true);
+        sd0Var.setImageResource(R.drawable.smiles_tab_clear);
+        aub.s(sd0Var, ctb.Jf, ysbVar, PorterDuff.Mode.MULTIPLY);
+        sd0Var.setScaleType(ImageView.ScaleType.CENTER);
+        sd0Var.setContentDescription(ve6.M0(2131754916, null));
+        sd0Var.setFocusable(true);
+        sd0Var.setOnClickListener(new i10((byte) 1));
+        addView(sd0Var, uxe.e(36, 36, 17));
+        int w0 = ctb.w0(null, ctb.i6, false);
+        int M = gl.M(36.0f);
+        int i = ctb.d6;
+        rf0 h0 = ctb.h0(M, ysbVar != null ? ysbVar.i(i) : ctb.w0(null, i, false), w0);
+        wtb M2 = aub.M(i);
+        sd0Var.setBackground(h0);
+        aub.j(sd0Var, h0, M2, null, ysbVar);
+        sd0Var.setOutlineProvider(new vr9(18));
+        sd0Var.setElevation(gl.M(1.0f));
+        sd0Var.setClipToOutline(true);
+        setClickable(true);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                yd0 yd0Var = this.b;
-                ot5 ot5Var = this.d;
-                Runnable[] runnableArr = this.c;
-                int i = this.e;
-                gxd[] gxdVarArr = this.f;
-                try {
-                    GradientDrawable.Orientation orientation = yd0Var.getOrientation();
-                    int[] iArr = yd0Var.a;
-                    int i2 = ot5Var.a;
-                    int i3 = ot5Var.b;
-                    Rect d = yd0.d(orientation, i2, i3);
-                    Bitmap createBitmap = Bitmap.createBitmap(i2, i3, Bitmap.Config.ARGB_8888);
-                    Utilities.drawDitheredGradient(createBitmap, iArr, d.left, d.top, d.right, d.bottom);
-                    hl.d3(new te((Object) yd0Var, (Object) runnableArr, (Object) createBitmap, (Object) ot5Var, i, (Object) gxdVarArr, (byte) 2));
-                    return;
-                } catch (Throwable th) {
-                    hl.d3(new td0(yd0Var, runnableArr, ot5Var, i, gxdVarArr));
-                    throw th;
-                }
-            default:
-                this.b.e(this.c, null, this.d, this.e, this.f);
-                return;
-        }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(gl.M(42.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(42.0f), TLObject.FLAG_30));
     }
 
-    public /* synthetic */ td0(yd0 yd0Var, Runnable[] runnableArr, ot5 ot5Var, int i, gxd[] gxdVarArr) {
-        this.b = yd0Var;
-        this.c = runnableArr;
-        this.d = ot5Var;
-        this.e = i;
-        this.f = gxdVarArr;
+    public void setOnBackspace(shc shcVar) {
+        this.d = shcVar;
     }
 }

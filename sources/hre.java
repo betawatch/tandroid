@@ -1,19 +1,50 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class hre implements cu7 {
-    public static final hre a = new hre();
+public final class hre extends ate {
+    public final int e;
+    public final int f;
 
-    static {
-        irb.z(irb.q(mrd.class, irb.u(irb.q(mrd.class, new hpd(1)), 2)));
+    public hre(byte[] bArr, int i, int i2) {
+        super(bArr);
+        ate.l(i, i + i2, bArr.length);
+        this.e = i;
+        this.f = i2;
     }
 
-    @Override // x34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // ate
+    public final byte h(int i) {
+        int i2 = this.f;
+        if (((i2 - (i + 1)) | i) >= 0) {
+            return this.b[this.e + i];
         }
-        throw null;
+        if (i < 0) {
+            StringBuilder sb = new StringBuilder(22);
+            sb.append("Index < 0: ");
+            sb.append(i);
+            throw new ArrayIndexOutOfBoundsException(sb.toString());
+        }
+        StringBuilder sb2 = new StringBuilder(40);
+        sb2.append("Index > length: ");
+        sb2.append(i);
+        sb2.append(", ");
+        sb2.append(i2);
+        throw new ArrayIndexOutOfBoundsException(sb2.toString());
+    }
+
+    @Override // ate
+    public final int i() {
+        return this.f;
+    }
+
+    @Override // ate
+    public final byte k(int i) {
+        return this.b[this.e + i];
+    }
+
+    @Override // ate
+    public final int m() {
+        return this.e;
     }
 }

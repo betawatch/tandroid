@@ -8,7 +8,7 @@ import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
 import ru.noties.jlatexmath.JLatexMathAndroid;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
 public class TeXSymbolParser {
     public static final String DELIMITER_ATTR = "del";
@@ -34,7 +34,7 @@ public class TeXSymbolParser {
         if (!attribute.equals("")) {
             return attribute;
         }
-        pa3.c(RESOURCE_NAME, element.getTagName(), str, null);
+        jb3.c(RESOURCE_NAME, element.getTagName(), str, null);
         return null;
     }
 
@@ -60,7 +60,7 @@ public class TeXSymbolParser {
             boolean z = attribute != null && attribute.equals("true");
             Integer num = typeMappings.get(attrValueAndCheckIfNotNull2);
             if (num == null) {
-                pa3.c(RESOURCE_NAME, "Symbol", TYPE_ATTR, uv6.o("has an unknown value '", attrValueAndCheckIfNotNull2, "'!"));
+                jb3.c(RESOURCE_NAME, "Symbol", TYPE_ATTR, sw6.o("has an unknown value '", attrValueAndCheckIfNotNull2, "'!"));
                 return null;
             }
             hashMap.put(attrValueAndCheckIfNotNull, new SymbolAtom(attrValueAndCheckIfNotNull, num.intValue(), z));

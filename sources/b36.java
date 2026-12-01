@@ -1,98 +1,99 @@
 // default package
 
+import android.os.Bundle;
 import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicBoolean;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class b36 implements Runnable {
-    public final /* synthetic */ LaunchActivity a;
-    public final /* synthetic */ e b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ TLRPC.User d;
-    public final /* synthetic */ TLRPC.TL_messages_botApp e;
-    public final /* synthetic */ AtomicBoolean f;
-    public final /* synthetic */ String h;
-    public final /* synthetic */ boolean n;
-    public final /* synthetic */ boolean r;
-    public final /* synthetic */ boolean s;
-    public final /* synthetic */ boolean w;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class b36 implements sk3 {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ LaunchActivity b;
+    public final /* synthetic */ TLRPC.User c;
+    public final /* synthetic */ String d;
+    public final /* synthetic */ int e;
 
-    public /* synthetic */ b36(LaunchActivity launchActivity, e eVar, int i, TLRPC.User user, TLRPC.TL_messages_botApp tL_messages_botApp, AtomicBoolean atomicBoolean, String str, boolean z, boolean z2, boolean z3, boolean z4) {
-        this.a = launchActivity;
-        this.b = eVar;
-        this.c = i;
-        this.d = user;
-        this.e = tL_messages_botApp;
-        this.f = atomicBoolean;
-        this.h = str;
-        this.n = z;
-        this.r = z2;
-        this.s = z3;
-        this.w = z4;
+    public /* synthetic */ b36(LaunchActivity launchActivity, String str, int i, TLRPC.User user) {
+        this.b = launchActivity;
+        this.d = str;
+        this.e = i;
+        this.c = user;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        TLRPC.TL_attachMenuBot tL_attachMenuBot;
-        String str = LaunchActivity.C1;
-        e eVar = this.b;
-        if (eVar == null || !LaunchActivity.E1) {
-            return;
-        }
-        LaunchActivity launchActivity = this.a;
-        if (launchActivity.isFinishing() || launchActivity.isDestroyed()) {
-            return;
-        }
-        TLRPC.User user = this.d;
-        long j = user.id;
-        TLRPC.TL_messages_botApp tL_messages_botApp = this.e;
-        TLRPC.BotApp botApp = tL_messages_botApp.app;
-        boolean z = this.f.get();
-        int i = this.c;
-        String str2 = this.h;
-        boolean z2 = this.n;
-        boolean z3 = this.r;
-        u3d b = u3d.b(i, j, j, null, null, 3, 0, 0L, botApp, z, str2, user, 0, z2, z3);
-        if (launchActivity.O() == null || launchActivity.O().l(b) == null) {
-            o3f.c(launchActivity.P, user.id);
-            xw0 xw0Var = new xw0(launchActivity, eVar.getResourceProvider());
-            pw0 pw0Var = xw0Var.E;
-            if (pw0Var != null) {
-                pw0Var.setWasOpenedByLinkIntent(this.s);
-            }
-            xw0Var.B(!z2);
-            if (z3) {
-                xw0Var.C(true, false, xw0Var.g0);
-            }
-            xw0Var.C0 = false;
-            xw0Var.m0 = launchActivity;
-            xw0Var.x(eVar, b);
-            xw0Var.show();
-            if (tL_messages_botApp.inactive || this.w) {
-                TLRPC.User X1 = ef7.s1(xw0Var.I).X1(Long.valueOf(xw0Var.J));
-                ArrayList<TLRPC.TL_attachMenuBot> arrayList = qu6.d0(xw0Var.I).b.bots;
-                int size = arrayList.size();
-                int i2 = 0;
-                while (true) {
-                    if (i2 >= size) {
-                        tL_attachMenuBot = null;
-                        break;
-                    }
-                    TLRPC.TL_attachMenuBot tL_attachMenuBot2 = arrayList.get(i2);
-                    i2++;
-                    tL_attachMenuBot = tL_attachMenuBot2;
-                    if (tL_attachMenuBot.bot_id == xw0Var.J) {
-                        break;
-                    }
+    @Override // sk3
+    public final boolean F() {
+        byte b = this.a;
+        return false;
+    }
+
+    @Override // sk3
+    public final boolean q(yk3 yk3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, w4c w4cVar) {
+        byte b = this.a;
+        int i3 = this.e;
+        String str = this.d;
+        TLRPC.User user = this.c;
+        LaunchActivity launchActivity = this.b;
+        switch (b) {
+            case 0:
+                String str2 = LaunchActivity.C1;
+                long j = ((ui7) arrayList.get(0)).a;
+                TLRPC.TL_inputMediaGame tL_inputMediaGame = new TLRPC.TL_inputMediaGame();
+                TLRPC.TL_inputGameShortName tL_inputGameShortName = new TLRPC.TL_inputGameShortName();
+                tL_inputMediaGame.id = tL_inputGameShortName;
+                tL_inputGameShortName.short_name = str;
+                tL_inputGameShortName.bot_id = fg7.s1(i3).q1(user);
+                nca.B(i3).o0(fg7.s1(i3).j1(j), tL_inputMediaGame, 0L, 0L);
+                Bundle l = et2.l("scrollToTopOnResume", true);
+                if (bh3.B(j)) {
+                    l.putInt("enc_id", (int) (j & 4294967295L));
+                } else if (bh3.D(j)) {
+                    l.putLong("user_id", j);
+                } else {
+                    l.putLong("chat_id", -j);
                 }
-                if (tL_attachMenuBot != null) {
-                    hl.e3(new z20(xw0Var, tL_attachMenuBot.show_in_side_menu ? tL_attachMenuBot.show_in_attach_menu ? xd6.a0(null, null, 2131753123, X1.first_name) : xd6.a0(null, null, 2131753122, X1.first_name) : xd6.a0(null, null, 2131753124, X1.first_name), (byte) 22), 200L);
+                if (fg7.s1(i3).C(l, yk3Var, null, null)) {
+                    nr7.f(i3).k(4, new Object[0]);
+                    ((ActionBarLayout) launchActivity.N()).U(new ov1(l), true, false);
+                    break;
                 }
-            }
+                break;
+            default:
+                String str3 = LaunchActivity.C1;
+                long j2 = ((ui7) arrayList.get(0)).a;
+                Bundle l2 = et2.l("scrollToTopOnResume", true);
+                if (bh3.B(j2)) {
+                    l2.putInt("enc_id", (int) (j2 & 4294967295L));
+                } else if (bh3.D(j2)) {
+                    l2.putLong("user_id", j2);
+                } else {
+                    l2.putLong("chat_id", -j2);
+                }
+                l2.putString("attach_bot", ogc.p(user));
+                if (str != null) {
+                    l2.putString("attach_bot_start_command", str);
+                }
+                if (fg7.s1(i3).C(l2, yk3Var, null, null)) {
+                    nr7.f(i3).k(4, new Object[0]);
+                    ((ActionBarLayout) launchActivity.N()).U(new ov1(l2), true, false);
+                    break;
+                }
+                break;
         }
+        return true;
+    }
+
+    @Override // sk3
+    public final boolean s(yk3 yk3Var) {
+        byte b = this.a;
+        return false;
+    }
+
+    public /* synthetic */ b36(LaunchActivity launchActivity, TLRPC.User user, String str, int i) {
+        this.b = launchActivity;
+        this.c = user;
+        this.d = str;
+        this.e = i;
     }
 }

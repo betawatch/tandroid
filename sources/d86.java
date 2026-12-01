@@ -1,60 +1,137 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class d86 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ k86 b;
-    public final /* synthetic */ String c;
+import android.content.Context;
+import android.graphics.PointF;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.LinearInterpolator;
 
-    public /* synthetic */ d86(k86 k86Var, String str, byte b) {
-        this.a = b;
-        this.b = k86Var;
-        this.c = str;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public class d86 extends uc9 {
+    public final LinearInterpolator i;
+    public final DecelerateInterpolator j;
+    public final float k;
+    public int l;
+    public int m;
+    public final byte n;
+    public final float o;
+    public int p;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public d86(Context context, int i) {
+        this.i = new LinearInterpolator();
+        this.j = new DecelerateInterpolator(1.5f);
+        this.l = 0;
+        this.m = 0;
+        this.o = 1.0f;
+        this.k = 25.0f / context.getResources().getDisplayMetrics().densityDpi;
+        this.n = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.c;
-        k86 k86Var = this.b;
-        switch (b) {
-            case 0:
-                if ("disable".equalsIgnoreCase(str)) {
-                    k86Var.x("disablePasscodeRow");
-                }
-                if ("change".equalsIgnoreCase(str)) {
-                    k86Var.x("changePasscodeRow");
-                }
-                if ("auto-lock".equalsIgnoreCase(str)) {
-                    k86Var.x("autoLockRow");
-                }
-                if ("fingerprint".equalsIgnoreCase(str)) {
-                    k86Var.x("fingerprintRow");
-                    break;
-                }
-                break;
-            case 1:
-                k86Var.w(str);
-                break;
-            case 2:
-                if ("disable".equalsIgnoreCase(str)) {
-                    k86Var.x("turnPasswordOffRow");
-                }
-                if ("change".equalsIgnoreCase(str)) {
-                    k86Var.x("changePasswordRow");
-                }
-                if ("change-email".equalsIgnoreCase(str)) {
-                    k86Var.x("emailRow");
-                    break;
-                }
-                break;
-            default:
-                if (k86Var.a()) {
-                    k86Var.w(str);
-                    break;
-                }
-                break;
+    @Override // uc9
+    public final PointF a(int i) {
+        jc9 jc9Var = this.c;
+        if (jc9Var instanceof b86) {
+            return ((b86) jc9Var).D0(i);
         }
+        return null;
+    }
+
+    @Override // uc9
+    public final void d(int i, int i2, tc9 tc9Var) {
+        if (this.b.y.r() == 0) {
+            h();
+            return;
+        }
+        int i3 = this.l;
+        int i4 = i3 - i;
+        if (i3 * i4 <= 0) {
+            i4 = 0;
+        }
+        this.l = i4;
+        int i5 = this.m;
+        int i6 = i5 - i2;
+        int i7 = i5 * i6 > 0 ? i6 : 0;
+        this.m = i7;
+        if (i4 == 0 && i7 == 0) {
+            PointF a = a(this.a);
+            if (a == null || (a.x == 0.0f && a.y == 0.0f)) {
+                tc9Var.d = this.a;
+                h();
+            } else {
+                uc9.b(a);
+                this.l = (int) (a.x * 10000.0f);
+                this.m = (int) (a.y * 10000.0f);
+                tc9Var.b((int) (this.l * 1.2f), (int) (this.m * 1.2f), (int) (((int) Math.ceil(10000.0f * this.k)) * 1.2f), this.i);
+            }
+        }
+    }
+
+    @Override // uc9
+    public final void f() {
+        this.m = 0;
+        this.l = 0;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:11:0x0058, code lost:
+    
+        if (r0 >= 0) goto L18;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:14:0x0077  */
+    /* JADX WARN: Removed duplicated region for block: B:17:0x0088  */
+    @Override // uc9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void g(View view, tc9 tc9Var) {
+        int i;
+        int ceil;
+        jc9 jc9Var = this.c;
+        if (jc9Var != null && jc9Var.e()) {
+            kc9 kc9Var = (kc9) view.getLayoutParams();
+            int y = jc9.y(view) - ((ViewGroup.MarginLayoutParams) kc9Var).topMargin;
+            int v = jc9.v(view) + ((ViewGroup.MarginLayoutParams) kc9Var).bottomMargin;
+            int B = (jc9Var.n - jc9Var.B()) - jc9Var.E();
+            int i2 = v - y;
+            byte b = this.n;
+            int E = b == 2 ? jc9Var.E() + this.p : i2 > B ? 0 : b == 0 ? (B - i2) / 2 : (jc9Var.E() + this.p) - gl.M(88.0f);
+            int i3 = i2 + E;
+            i = E - y;
+            if (i <= 0) {
+                i = i3 - v;
+            }
+            ceil = (int) Math.ceil(((int) Math.ceil(Math.abs(i) * this.k)) / 0.3356d);
+            if (ceil <= 0) {
+                tc9Var.b(0, -i, Math.max((int) (this.o * 400.0f), ceil), this.j);
+                return;
+            } else {
+                i();
+                return;
+            }
+        }
+        i = 0;
+        ceil = (int) Math.ceil(((int) Math.ceil(Math.abs(i) * this.k)) / 0.3356d);
+        if (ceil <= 0) {
+        }
+    }
+
+    @Override // uc9
+    public void e() {
+    }
+
+    public void i() {
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public d86(Context context, int i, float f) {
+        this.i = new LinearInterpolator();
+        this.j = new DecelerateInterpolator(1.5f);
+        this.l = 0;
+        this.m = 0;
+        this.o = f;
+        this.k = (25.0f / context.getResources().getDisplayMetrics().densityDpi) * f;
+        this.n = i;
     }
 }

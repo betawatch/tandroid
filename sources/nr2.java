@@ -1,40 +1,133 @@
 // default package
 
-import java.util.List;
+import android.os.Build;
+import android.view.View;
+import android.view.Window;
+import android.view.inputmethod.InputMethodManager;
+import android.window.OnBackInvokedDispatcher;
+import java.lang.reflect.Field;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class nr2 implements bca {
-    public final bca a;
-    public final sq5 b;
+public final class nr2 implements i66 {
+    public static byte c = 0;
+    public static Field d;
+    public static Field e;
+    public static Field f;
+    public final /* synthetic */ byte a;
+    public sr2 b;
 
-    public nr2(bca bcaVar, List list) {
-        this.a = bcaVar;
-        this.b = sq5.q(list);
+    public /* synthetic */ nr2(sr2 sr2Var, byte b) {
+        this.a = b;
+        this.b = sr2Var;
     }
 
-    @Override // bca
-    public final boolean e() {
-        return this.a.e();
+    @Override // i66
+    public final void b(l66 l66Var, b66 b66Var) {
+        switch (this.a) {
+            case 0:
+                if (b66Var == b66.ON_STOP) {
+                    Window window = this.b.getWindow();
+                    View peekDecorView = window != null ? window.peekDecorView() : null;
+                    if (peekDecorView != null) {
+                        peekDecorView.cancelPendingInputEvents();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 1:
+                if (b66Var == b66.ON_DESTROY) {
+                    this.b.b.c = null;
+                    if (!this.b.isChangingConfigurations()) {
+                        this.b.f().a();
+                    }
+                    qr2 qr2Var = this.b.r;
+                    sr2 sr2Var = qr2Var.d;
+                    sr2Var.getWindow().getDecorView().removeCallbacks(qr2Var);
+                    sr2Var.getWindow().getDecorView().getViewTreeObserver().removeOnDrawListener(qr2Var);
+                    return;
+                }
+                return;
+            case 2:
+                sr2 sr2Var2 = this.b;
+                if (sr2Var2.f == null) {
+                    pr2 pr2Var = (pr2) sr2Var2.getLastNonConfigurationInstance();
+                    if (pr2Var != null) {
+                        sr2Var2.f = pr2Var.a;
+                    }
+                    if (sr2Var2.f == null) {
+                        sr2Var2.f = new umc();
+                    }
+                }
+                sr2Var2.d.b(this);
+                return;
+            case 3:
+                if (b66Var != b66.ON_CREATE || Build.VERSION.SDK_INT < 33) {
+                    return;
+                }
+                cw7 cw7Var = this.b.n;
+                OnBackInvokedDispatcher a = or2.a((sr2) l66Var);
+                cw7Var.getClass();
+                a.getClass();
+                cw7Var.e = a;
+                cw7Var.b(cw7Var.g);
+                return;
+            default:
+                if (b66Var == b66.ON_DESTROY) {
+                    if (c == 0) {
+                        try {
+                            c = (byte) 2;
+                            Field declaredField = InputMethodManager.class.getDeclaredField("mServedView");
+                            e = declaredField;
+                            declaredField.setAccessible(true);
+                            Field declaredField2 = InputMethodManager.class.getDeclaredField("mNextServedView");
+                            f = declaredField2;
+                            declaredField2.setAccessible(true);
+                            Field declaredField3 = InputMethodManager.class.getDeclaredField("mH");
+                            d = declaredField3;
+                            declaredField3.setAccessible(true);
+                            c = (byte) 1;
+                        } catch (NoSuchFieldException unused) {
+                        }
+                    }
+                    if (c == 1) {
+                        InputMethodManager inputMethodManager = (InputMethodManager) this.b.getSystemService("input_method");
+                        try {
+                            Object obj = d.get(inputMethodManager);
+                            if (obj != null) {
+                                synchronized (obj) {
+                                    try {
+                                        try {
+                                            View view = (View) e.get(inputMethodManager);
+                                            if (view != null) {
+                                                if (!view.isAttachedToWindow()) {
+                                                    try {
+                                                        f.set(inputMethodManager, null);
+                                                        inputMethodManager.isActive();
+                                                    } catch (IllegalAccessException unused2) {
+                                                    }
+                                                }
+                                            }
+                                        } catch (IllegalAccessException unused3) {
+                                        }
+                                    } catch (ClassCastException unused4) {
+                                    }
+                                }
+                                return;
+                            }
+                            return;
+                        } catch (IllegalAccessException unused5) {
+                            return;
+                        }
+                    }
+                    return;
+                }
+                return;
+        }
     }
 
-    @Override // bca
-    public final long f() {
-        return this.a.f();
-    }
-
-    @Override // bca
-    public final boolean r(fd6 fd6Var) {
-        return this.a.r(fd6Var);
-    }
-
-    @Override // bca
-    public final long s() {
-        return this.a.s();
-    }
-
-    @Override // bca
-    public final void t(long j) {
-        this.a.t(j);
+    public /* synthetic */ nr2() {
+        this.a = (byte) 4;
     }
 }

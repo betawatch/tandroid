@@ -1,32 +1,56 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class sja implements ngc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yma b;
+import android.content.Context;
+import android.view.View;
 
-    public /* synthetic */ sja(yma ymaVar, byte b) {
-        this.a = b;
-        this.b = ymaVar;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class sja extends edc {
+    public static final /* synthetic */ int b = 0;
+
+    static {
+        edc.h(new sja());
     }
 
-    @Override // ngc
-    public final void a(Object obj) {
-        yaa yaaVar;
-        byte b = this.a;
-        yma ymaVar = this.b;
-        t9b t9bVar = (t9b) obj;
-        switch (b) {
-            case 0:
-                ymaVar.getClass();
-                yaaVar = new yaa(ymaVar, t9bVar, (byte) 9);
-                break;
-            default:
-                int[] iArr = yma.t2;
-                yaaVar = new yaa(ymaVar, t9bVar, (byte) 9);
-                break;
+    public static fdc i(jr6 jr6Var, thc thcVar) {
+        fdc L = fdc.L(sja.class);
+        L.H = jr6Var;
+        L.I = thcVar;
+        return L;
+    }
+
+    @Override // edc
+    public final void b(View view, fdc fdcVar, boolean z, oec oecVar, tec tecVar) {
+        tja tjaVar = (tja) view;
+        Object obj = fdcVar.H;
+        if (obj instanceof a87) {
+            tjaVar.f((a87) obj, z);
+        } else if (obj instanceof jr6) {
+            jr6 jr6Var = (jr6) obj;
+            tjaVar.setTag(jr6Var);
+            tjaVar.f(jr6Var.e, z);
         }
-        hl.e3(yaaVar, 100L);
+        Object obj2 = fdcVar.I;
+        if (obj2 instanceof thc) {
+            tjaVar.setNeedPlayMessageListener((thc) obj2);
+        }
+        tjaVar.e(fdcVar.e, false);
+    }
+
+    @Override // edc
+    public final boolean c(fdc fdcVar, fdc fdcVar2) {
+        return fdcVar.d == fdcVar2.d && fdcVar.H == fdcVar2.H;
+    }
+
+    @Override // edc
+    public final View d(Context context, tb9 tb9Var, int i, ysb ysbVar) {
+        tja tjaVar = new tja(0, ysbVar, context);
+        tjaVar.setCheckForButtonPress(true);
+        return tjaVar;
+    }
+
+    @Override // edc
+    public final boolean e(fdc fdcVar, fdc fdcVar2) {
+        return fdcVar.d == fdcVar2.d && fdcVar.H == fdcVar2.H;
     }
 }

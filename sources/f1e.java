@@ -1,19 +1,75 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class f1e implements cu7 {
-    public static final f1e a = new f1e();
-
-    static {
-        irb.z(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, new jgd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public abstract class f1e {
+    public static void a(long j, m28 m28Var, a7c[] a7cVarArr) {
+        int i;
+        while (true) {
+            if (m28Var.a() <= 1) {
+                return;
+            }
+            int i2 = 0;
+            while (true) {
+                if (m28Var.a() == 0) {
+                    i = -1;
+                    break;
+                }
+                int A = m28Var.A();
+                i2 += A;
+                if (A != 255) {
+                    i = i2;
+                    break;
+                }
+            }
+            int i3 = 0;
+            while (true) {
+                if (m28Var.a() == 0) {
+                    i3 = -1;
+                    break;
+                }
+                int A2 = m28Var.A();
+                i3 += A2;
+                if (A2 != 255) {
+                    break;
+                }
+            }
+            int i4 = m28Var.b + i3;
+            if (i3 == -1 || i3 > m28Var.a()) {
+                ald.f("CeaUtil", "Skipping remainder of malformed SEI NAL unit.");
+                i4 = m28Var.c;
+            } else if (i == 4 && i3 >= 8) {
+                int A3 = m28Var.A();
+                int H = m28Var.H();
+                int m = H == 49 ? m28Var.m() : 0;
+                int A4 = m28Var.A();
+                if (H == 47) {
+                    m28Var.O(1);
+                }
+                boolean z = A3 == 181 && (H == 49 || H == 47) && A4 == 3;
+                if (H == 49) {
+                    z &= m == 1195456820;
+                }
+                if (z) {
+                    b(j, m28Var, a7cVarArr);
+                }
+            }
+            m28Var.N(i4);
+        }
     }
 
-    @Override // x34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static void b(long j, m28 m28Var, a7c[] a7cVarArr) {
+        int A = m28Var.A();
+        if ((A & 64) != 0) {
+            m28Var.O(1);
+            int i = (A & 31) * 3;
+            int i2 = m28Var.b;
+            for (a7c a7cVar : a7cVarArr) {
+                m28Var.N(i2);
+                a7cVar.e(i, m28Var);
+                x1f.p(j != -9223372036854775807L);
+                a7cVar.a(j, 1, i, 0, null);
+            }
         }
-        throw null;
     }
 }

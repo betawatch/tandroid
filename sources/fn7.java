@@ -1,110 +1,130 @@
 // default package
 
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.view.MotionEvent;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
+import android.widget.ImageView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes3.dex */
-public final class fn7 extends nx0 {
-    public final kr1 l1;
-    public final ArrayList m1;
-    public boolean n1;
-    public FrameLayout o1;
-    public Integer p1;
+public final class fn7 extends FrameLayout {
+    public final FrameLayout a;
+    public final View b;
+    public final ImageView c;
+    public final qo0 d;
+    public boolean e;
+    public ValueAnimator f;
+    public boolean h;
+    public float n;
+    public ValueAnimator r;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fn7(Context context, trb trbVar, View... viewArr) {
-        super(1, trbVar, context, true);
-        List asList = Arrays.asList(viewArr);
-        ArrayList arrayList = new ArrayList();
-        this.m1 = arrayList;
-        if (asList != null) {
-            arrayList.addAll(asList);
-        }
-        dn7 dn7Var = new dn7(this, context);
-        this.b = dn7Var;
-        kr1 kr1Var = new kr1((byte) 3, context, this);
-        this.l1 = kr1Var;
-        int i = this.u0;
-        kr1Var.setPadding(i, 0, i, hl.n);
-        dn7Var.addView(kr1Var, rwe.e(-1, -1, lq7.D1));
+    public fn7(Context context, nl0 nl0Var) {
+        super(context);
+        f4f.a(this);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.a = frameLayout;
+        vib vibVar = new vib();
+        vibVar.a = nl0Var;
+        vibVar.a();
+        vibVar.g.setColor(-14670806);
+        vibVar.invalidateSelf();
+        vibVar.f = gl.M(1.0f);
+        frameLayout.setBackground(vibVar);
+        addView(frameLayout, uxe.e(40, 40, 17));
+        View view = new View(context);
+        this.b = view;
+        view.setBackground(ctb.K(gl.M(40.0f), -13522392));
+        frameLayout.addView(view, uxe.e(38, 38, 17));
+        view.setAlpha(0.0f);
+        view.setScaleX(0.0f);
+        view.setScaleY(0.0f);
+        qo0 qo0Var = new qo0(context);
+        this.d = qo0Var;
+        addView(qo0Var, uxe.e(42, 42, 17));
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setScaleX(0.75f);
+        imageView.setScaleY(0.75f);
+        imageView.setColorFilter(new PorterDuffColorFilter(-2960428, PorterDuff.Mode.SRC_IN));
+        frameLayout.addView(imageView, uxe.e(40, 40, 17));
+        b(false, false);
     }
 
-    @Override // nx0
-    public final boolean D() {
-        return this.l1.getCurrentPosition() == 0;
-    }
-
-    public final void E0(en7 en7Var) {
-        this.m1.add(en7Var);
-        if (this.n1) {
-            kr1 kr1Var = this.l1;
-            kr1Var.E(false);
-            kr1Var.m(false);
-        }
-    }
-
-    @Override // nx0
-    public final boolean F(MotionEvent motionEvent) {
-        return this.l1.getCurrentPosition() == 0;
-    }
-
-    public final void F0(int i) {
-        this.p1 = Integer.valueOf(i);
-        t0(i);
-        K(i);
-        ((dn7) this.b).invalidate();
-    }
-
-    public final void G0(LinearLayout linearLayout) {
-        FrameLayout frameLayout = this.o1;
-        if (frameLayout == null) {
-            FrameLayout frameLayout2 = new FrameLayout(getContext());
-            this.o1 = frameLayout2;
-            frameLayout2.setClipChildren(false);
-            this.o1.setClipToPadding(false);
-            this.b.addView(this.o1, rwe.e(-1, -2, 80));
-        } else {
-            frameLayout.removeAllViews();
-        }
-        this.o1.addView(linearLayout, rwe.e(-1, -2, 80));
-        kr1 kr1Var = this.l1;
-        int i = this.u0;
-        kr1Var.setPadding(i, 0, i, 0);
-        ((dn7) this.b).requestLayout();
-    }
-
-    @Override // nx0, android.app.Dialog
-    public final void onBackPressed() {
-        kr1 kr1Var = this.l1;
-        if (kr1Var.getCurrentPosition() <= 0) {
-            super.onBackPressed();
+    public final void a(boolean z, boolean z2) {
+        if (this.e == z && z2) {
             return;
         }
-        for (View view : kr1Var.getViewPages()) {
-            if (view != null) {
-                hl.u1(view);
-            }
+        this.e = z;
+        ValueAnimator valueAnimator = this.f;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.f = null;
         }
-        kr1Var.F(kr1Var.getCurrentPosition() - 1);
+        boolean z3 = true;
+        qo0 qo0Var = this.d;
+        if (z2) {
+            qo0Var.setVisibility(0);
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(qo0Var.getAlpha(), z ? 0.0f : 1.0f);
+            this.f = ofFloat;
+            ofFloat.addUpdateListener(new en7(this, (byte) 0));
+            this.f.setDuration(320L);
+            this.f.setInterpolator(q53.h);
+            this.f.start();
+        } else {
+            qo0Var.setAlpha(z ? 0.0f : 1.0f);
+            qo0Var.setVisibility(z ? 8 : 0);
+        }
+        if (!this.h && z) {
+            z3 = false;
+        }
+        c(z3, z2);
     }
 
-    @Override // nx0, android.app.Dialog
-    public final void show() {
-        if (!this.n1) {
-            this.n1 = true;
-            this.l1.setAdapter(new wm2(this, (byte) 3));
+    public final void b(boolean z, boolean z2) {
+        this.h = z;
+        int i = R.drawable.msg_voice_unmuted;
+        ImageView imageView = this.c;
+        if (z2) {
+            if (z) {
+                i = R.drawable.msg_voice_muted;
+            }
+            imageView.setImageResource(i);
+        } else {
+            if (z) {
+                i = R.drawable.msg_voice_muted;
+            }
+            gl.M3(imageView, i);
         }
-        super.show();
-        Integer num = this.p1;
-        if (num != null) {
-            y0(num.intValue());
+        c(z || !this.e, z2);
+    }
+
+    public final void c(boolean z, boolean z2) {
+        ValueAnimator valueAnimator = this.r;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.r = null;
         }
+        if (z2) {
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.n, z ? 1.0f : 0.0f);
+            this.r = ofFloat;
+            ofFloat.addUpdateListener(new en7(this, (byte) 1));
+            this.r.setInterpolator(q53.h);
+            this.r.setDuration(420L);
+            this.r.start();
+            return;
+        }
+        float f = z ? 1.0f : 0.0f;
+        this.n = f;
+        View view = this.b;
+        view.setAlpha(1.0f - f);
+        view.setScaleX(1.0f - this.n);
+        view.setScaleY(1.0f - this.n);
+        this.c.setColorFilter(new PorterDuffColorFilter(yn2.f(this.n, -1, -2960428), PorterDuff.Mode.SRC_IN));
+        this.a.invalidate();
     }
 }

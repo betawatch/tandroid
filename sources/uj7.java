@@ -1,72 +1,32 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Shader;
-import org.telegram.messenger.beta.R;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class uj7 {
-    public final Paint a;
-    public final vj7 b;
-    public final vj7 c;
-    public final vj7 d;
-    public final tj7 e;
-    public final tj7 f;
-    public final float[] g;
-    public byte h;
-    public float i;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class uj7 extends oda {
+    public final ArrayList a;
 
-    public uj7() {
-        Paint paint = new Paint();
-        this.a = paint;
-        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        this.b = new vj7(tileMode);
-        this.c = new vj7(tileMode);
-        this.d = new vj7(Shader.TileMode.REPEAT);
-        this.e = new tj7(R.raw.wallpaper_pos_intensity);
-        this.f = new tj7(R.raw.wallpaper_neg_intensity);
-        this.g = new float[4];
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC));
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public uj7(String str, ArrayList arrayList) {
+        super(r3, null);
+        String str2;
+        str.getClass();
+        if (arrayList.size() == 1) {
+            str2 = "Field '" + ((String) arrayList.get(0)) + "' is required for type with serial name '" + str + "', but it was missing";
+        } else {
+            str2 = "Fields " + arrayList + " are required for type with serial name '" + str + "', but they were missing";
+        }
+        this.a = arrayList;
     }
 
-    public final Paint a(Bitmap bitmap, Bitmap bitmap2, Bitmap bitmap3, int i, int i2) {
-        vj7 vj7Var = this.b;
-        boolean b = vj7Var.b(bitmap);
-        vj7 vj7Var2 = this.d;
-        boolean b2 = b | vj7Var2.b(bitmap2);
-        Paint paint = this.a;
-        if (i2 >= 0) {
-            vj7 vj7Var3 = this.c;
-            if ((b2 | vj7Var3.b(bitmap3)) || this.h != 1) {
-                this.h = (byte) 1;
-                tj7 tj7Var = this.e;
-                tj7Var.a.setInputBuffer("shaderPattern", vj7Var2.d);
-                tj7Var.a.setInputBuffer("shaderGradient", vj7Var.d);
-                tj7Var.a.setInputBuffer("shaderGradientSoftLight", vj7Var3.d);
-                tj7Var.a.setFloatUniform("transformGradient", tj7Var.b);
-                tj7Var.a.setFloatUniform("transformPattern", tj7Var.c);
-                paint.setShader(tj7Var.a);
-                return paint;
-            }
-        } else {
-            float a = xxe.a((i * (-i2)) / 25500.0f, 0.0f, 1.0f);
-            if (b2 || this.i != a || this.h != 2) {
-                this.h = (byte) 2;
-                this.i = a;
-                tj7 tj7Var2 = this.f;
-                tj7Var2.a.setInputBuffer("shaderPattern", vj7Var2.d);
-                tj7Var2.a.setInputBuffer("shaderGradient", vj7Var.d);
-                tj7Var2.a.setFloatUniform("intensity", a);
-                tj7Var2.a.setFloatUniform("transformGradient", tj7Var2.b);
-                tj7Var2.a.setFloatUniform("transformPattern", tj7Var2.c);
-                paint.setShader(tj7Var2.a);
-                return paint;
-            }
-        }
-        return paint;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public uj7(ArrayList arrayList, String str, uj7 uj7Var) {
+        super(str, uj7Var);
+        arrayList.getClass();
+        this.a = arrayList;
     }
 }

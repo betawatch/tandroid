@@ -1,140 +1,181 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
+import android.graphics.Bitmap;
 import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.List;
+import java.io.IOException;
+import java.io.RandomAccessFile;
+import org.telegram.messenger.Utilities;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.RLottieNative;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class q69 extends FrameLayout {
-    public final ul4 a;
-    public final TextView b;
-    public final jc0 c;
-    public final ImageView d;
-    public final de0 e;
-    public final int f;
-    public boolean h;
-    public final ArrayList n;
-    public final ArrayList r;
-    public final a77 s;
-    public int w;
-    public yt2 x;
+public class q69 extends r69 {
+    public volatile RLottieNative V0;
+    public boolean W0;
+    public boolean X0;
+    public volatile boolean Y0;
+    public boolean Z0;
+    public final int a1;
+    public int b1;
 
-    public q69(Context context, int i, a77 a77Var) {
-        super(context);
-        this.n = new ArrayList();
-        this.r = new ArrayList();
-        this.f = i;
-        this.s = a77Var;
-        ul4 ul4Var = new ul4(context, null);
-        this.a = ul4Var;
-        ul4Var.e(xrb.G8, xrb.i6, -1);
-        ul4Var.setViewType(13);
-        ul4Var.setIsSingleCell(false);
-        addView(ul4Var, rwe.c(-1.0f, -2));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        vsb.X(textView, xrb.E8, null);
-        textView.setTextSize(1, 16.0f);
-        textView.setLines(1);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        addView(textView, rwe.i(-2.0f, -2.0f, 8388627, 40.0f, 0.0f, 62.0f, 0.0f));
-        jc0 jc0Var = new jc0(context, false);
-        this.c = jc0Var;
-        jc0Var.setStyle(11);
-        jc0Var.setAvatarsTextSize(hl.M(22.0f));
-        addView(jc0Var, rwe.i(56.0f, -1.0f, 8388629, 0.0f, 0.0f, 0.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.d = imageView;
-        addView(imageView, rwe.i(24.0f, 24.0f, 8388627, 11.0f, 0.0f, 0.0f, 0.0f));
-        Drawable mutate = context.getDrawable(R.drawable.msg_reactions).mutate();
-        vsb.x(this, mutate, xrb.F8, null, PorterDuff.Mode.MULTIPLY);
-        imageView.setImageDrawable(mutate);
-        imageView.setVisibility(8);
-        de0 de0Var = new de0(context);
-        this.e = de0Var;
-        addView(de0Var, rwe.i(24.0f, 24.0f, 8388627, 11.0f, 0.0f, 0.0f, 0.0f));
-        textView.setAlpha(0.0f);
-        jc0Var.setAlpha(0.0f);
-        setBackground(xrb.L0(false));
-    }
-
-    public final void a() {
-        int i = this.f;
-        ef7 s1 = ef7.s1(i);
-        TLRPC.TL_messages_getMessageReactionsList tL_messages_getMessageReactionsList = new TLRPC.TL_messages_getMessageReactionsList();
-        a77 a77Var = this.s;
-        tL_messages_getMessageReactionsList.peer = s1.j1(a77.B0(a77Var.k));
-        tL_messages_getMessageReactionsList.id = a77Var.e1();
-        tL_messages_getMessageReactionsList.limit = 3;
-        tL_messages_getMessageReactionsList.reaction = null;
-        tL_messages_getMessageReactionsList.offset = null;
-        ConnectionsManager.getInstance(i).sendRequest(tL_messages_getMessageReactionsList, new o35(this, (byte) 24), 64);
-    }
-
-    public List<p69> getSeenUsers() {
-        return this.n;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        int i = this.f;
-        ef7 s1 = ef7.s1(i);
-        a77 a77Var = this.s;
-        TLRPC.Chat M0 = s1.M0(Long.valueOf(a77Var.x0()));
-        TLRPC.ChatFull N0 = s1.N0(a77Var.x0());
-        if (M0 == null || !a77Var.O3() || !a77Var.p4() || a77Var.Y2() || a77Var.n4() || a77Var.m4() || a77Var.k.media_unread || a77Var.E4() || ConnectionsManager.getInstance(i).getCurrentTime() - a77Var.k.date >= 604800 || ((!gd2.n0(M0) && gd2.T(M0)) || N0 == null || N0.participants_count > ef7.s1(i).l4.W0.f() || (a77Var.k.action instanceof TLRPC.TL_messageActionChatJoinedByRequest))) {
-            a();
+    public q69(String str, int i, int i2) {
+        super(i, i2);
+        String w2;
+        this.a1 = -1;
+        this.K = (byte) 1;
+        if ("🎲".equals(str)) {
+            w2 = gl.w2(null, R.raw.diceloop);
+            this.a1 = 60;
+        } else {
+            w2 = "🎯".equals(str) ? gl.w2(null, R.raw.dartloop) : null;
+        }
+        getPaint().setFlags(2);
+        if (TextUtils.isEmpty(w2)) {
             return;
         }
-        TLRPC.TL_messages_getMessageReadParticipants tL_messages_getMessageReadParticipants = new TLRPC.TL_messages_getMessageReadParticipants();
-        tL_messages_getMessageReadParticipants.msg_id = a77Var.e1();
-        tL_messages_getMessageReadParticipants.peer = ef7.s1(i).j1(a77.B0(a77Var.k));
-        TLRPC.Peer peer = a77Var.k.from_id;
-        ConnectionsManager.getInstance(i).sendRequest(tL_messages_getMessageReadParticipants, new za7((Object) this, peer != null ? peer.user_id : 0L, (Object) M0, (byte) 14), 64);
+        this.n0 = RLottieNative.b(w2, this.e, null, null);
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3 = this.w;
-        if (i3 > 0) {
-            i = View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30);
-        }
-        ul4 ul4Var = this.a;
-        if (ul4Var.getVisibility() != 0) {
-            super.onMeasure(i, i2);
+    @Override // r69
+    public void d() {
+        byte b = this.K;
+        if (b != 1) {
+            if (b == 2) {
+                int i = this.b0 + 1;
+                if (i < this.b1) {
+                    this.b0 = i;
+                    return;
+                } else {
+                    this.O = true;
+                    this.N++;
+                    return;
+                }
+            }
             return;
         }
-        this.h = true;
-        ul4Var.setVisibility(8);
-        super.onMeasure(i, i2);
-        ul4Var.getLayoutParams().width = getMeasuredWidth();
-        ul4Var.setVisibility(0);
-        this.h = false;
-        super.onMeasure(i, i2);
-    }
-
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.h) {
+        int i2 = this.b0 + 1;
+        int i3 = this.a1;
+        if (i3 == -1) {
+            i3 = this.e[0];
+        }
+        if (i2 < i3) {
+            this.b0 = i2;
             return;
         }
-        super.requestLayout();
+        this.b0 = 0;
+        this.O = false;
+        if (this.V0 != null) {
+            this.K = (byte) 2;
+        }
+        if (this.E) {
+            this.y = null;
+            this.E = false;
+        }
     }
 
-    public void setSeenCallback(yt2 yt2Var) {
-        this.x = yt2Var;
+    @Override // r69
+    public int e() {
+        if (this.m0) {
+            return 3;
+        }
+        return (this.n0 == null || (this.K == 2 && this.V0 == null)) ? 2 : 1;
+    }
+
+    @Override // r69
+    public void k() {
+        if (this.W) {
+            i();
+            if (this.Q == null && this.n0 != null) {
+                y(true);
+            }
+        }
+        if (this.n0 == null && this.V0 == null && this.C0 == null) {
+            z();
+            return;
+        }
+        this.U = true;
+        if (!q()) {
+            stop();
+        }
+        if (this.l0) {
+            D();
+        }
+    }
+
+    @Override // r69
+    public final boolean r() {
+        return this.Z0;
+    }
+
+    @Override // r69
+    public final boolean u() {
+        return false;
+    }
+
+    @Override // r69
+    public int w(Bitmap bitmap, boolean z) {
+        RLottieNative rLottieNative;
+        byte b = this.K;
+        if (b == 1) {
+            rLottieNative = this.n0;
+        } else if (b == 2) {
+            rLottieNative = this.V0;
+            if (this.Y0) {
+                this.b0 = this.b1 - 1;
+            }
+        } else {
+            rLottieNative = this.n0;
+        }
+        return rLottieNative.c(this.b0, bitmap, z) < 0 ? 2 : 1;
+    }
+
+    @Override // r69
+    public void x(boolean z) {
+        this.l0 = false;
+        this.m0 = true;
+        i();
+        g();
+        if (this.Z0 || this.W0) {
+            this.X0 = true;
+            return;
+        }
+        if (this.Q != null || this.y0) {
+            this.W = true;
+            return;
+        }
+        y(z);
+        pk0 pk0Var = this.C0;
+        if (pk0Var != null) {
+            RandomAccessFile randomAccessFile = pk0Var.s;
+            if (randomAccessFile != null) {
+                try {
+                    randomAccessFile.close();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+                pk0Var.s = null;
+            }
+            pk0Var.r = true;
+            this.C0 = null;
+        }
+        z();
+    }
+
+    @Override // r69
+    public final void y(boolean z) {
+        RLottieNative rLottieNative = this.n0;
+        RLottieNative rLottieNative2 = this.V0;
+        this.n0 = null;
+        this.V0 = null;
+        if (rLottieNative == null && rLottieNative2 == null) {
+            return;
+        }
+        f49 f49Var = new f49(rLottieNative, rLottieNative2, (byte) 10);
+        if (z) {
+            cq3.a(f49Var);
+        } else {
+            Utilities.e.c(f49Var);
+        }
     }
 }

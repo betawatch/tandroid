@@ -1,35 +1,222 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ns3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ os3 b;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import java.util.ArrayList;
 
-    public /* synthetic */ ns3(os3 os3Var, byte b) {
-        this.a = b;
-        this.b = os3Var;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public abstract class ns3 implements jr7 {
+    public static dd M;
+    public final bq3 E;
+    public boolean F;
+    public final ms3 G;
+    public boolean H;
+    public boolean J;
+    public int K;
+    public final int L;
+    public boolean a;
+    public Bitmap b;
+    public Canvas c;
+    public Bitmap d;
+    public Canvas e;
+    public boolean f;
+    public int n;
+    public boolean r;
+    public int w;
+    public int x;
+    public int y;
+    public byte h = 1;
+    public final Paint s = new Paint(1);
+    public final ms3 I = new ms3(this, 1);
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public ns3() {
+        byte b = 0;
+        this.G = new ms3(this, b);
+        dd ddVar = M;
+        if (ddVar == null) {
+            ddVar = new dd((byte) 7);
+            M = ddVar;
+        }
+        int i = ddVar.b + 1;
+        ddVar.b = i;
+        if (i > 1) {
+            ddVar.b = 0;
+        } else {
+            b = i;
+        }
+        bq3[] bq3VarArr = (bq3[]) ddVar.c;
+        bq3 bq3Var = bq3VarArr[b];
+        if (bq3Var == null) {
+            bq3Var = new bq3("draw_background_queue_" + ddVar.b, true);
+            bq3VarArr[b] = bq3Var;
+        }
+        this.E = bq3Var;
+        this.L = M.b;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        os3 os3Var = this.b;
-        switch (b) {
-            case 0:
-                if (os3Var.L > 0) {
-                    os3Var.dualToggleShape();
-                    try {
-                        os3Var.performHapticFeedback(0, 1);
-                        break;
-                    } catch (Exception unused) {
+    public void a(Canvas canvas, long j, int i, int i2, float f) {
+        if (this.F) {
+            boolean z = r11.a;
+            return;
+        }
+        this.x = i2;
+        this.y = i;
+        if (this.H) {
+            this.H = false;
+            Bitmap bitmap = this.d;
+            Canvas canvas2 = this.e;
+            this.d = this.b;
+            this.e = this.c;
+            this.b = bitmap;
+            this.c = canvas2;
+        }
+        Bitmap bitmap2 = this.d;
+        if (bitmap2 == null || this.J) {
+            this.J = false;
+            if (bitmap2 != null) {
+                ArrayList arrayList = new ArrayList();
+                arrayList.add(this.d);
+                gl.y2(arrayList);
+                this.d = null;
+            }
+            int i3 = this.x + 0;
+            Bitmap bitmap3 = this.d;
+            if (bitmap3 != null && bitmap3.getHeight() == i3 && this.d.getWidth() == this.y) {
+                this.d.eraseColor(0);
+            } else {
+                this.d = Bitmap.createBitmap(this.y, i3, Bitmap.Config.ARGB_8888);
+                this.e = new Canvas(this.d);
+            }
+            this.e.save();
+            this.e.translate(0.0f, 0);
+            d(this.e, f);
+            this.e.restore();
+        }
+        if (!this.f && !this.r) {
+            this.f = true;
+            i(j);
+            this.K = this.w;
+            this.E.postRunnable(this.G);
+        }
+        Bitmap bitmap4 = this.d;
+        if (bitmap4 != null) {
+            Paint paint = this.s;
+            paint.setAlpha((int) (f * 255.0f));
+            canvas.save();
+            canvas.translate(0.0f, -0);
+            b(canvas, bitmap4, paint);
+            canvas.restore();
+        }
+    }
+
+    public void b(Canvas canvas, Bitmap bitmap, Paint paint) {
+        canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
+    }
+
+    public abstract void c(Canvas canvas);
+
+    public abstract void d(Canvas canvas, float f);
+
+    @Override // jr7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        int i3;
+        if (i == nr7.j1) {
+            Integer num = (Integer) objArr[0];
+            if (this.h < num.intValue()) {
+                if (num.intValue() != 512 || vja.o() < 2) {
+                    int intValue = this.n | num.intValue();
+                    this.n = intValue;
+                    if (intValue == 0 || this.r) {
                         return;
                     }
+                    this.r = true;
+                    return;
                 }
-                break;
-            default:
-                os3Var.focusToPoint((int) os3Var.J, (int) os3Var.K);
-                break;
+                return;
+            }
+            return;
         }
+        if (i == nr7.k1) {
+            Integer num2 = (Integer) objArr[0];
+            if (this.h >= num2.intValue() || (i3 = this.n) == 0) {
+                return;
+            }
+            int i4 = i3 & (~num2.intValue());
+            this.n = i4;
+            if (i4 == 0 && this.r) {
+                this.r = false;
+            }
+        }
+    }
+
+    public final void e() {
+        if (this.a) {
+            return;
+        }
+        this.a = true;
+        this.F = false;
+        int i = nr7.e().p & (~this.h);
+        this.n = i;
+        if (i == 0 && this.r) {
+            this.r = false;
+        }
+        nr7.e().b(this, nr7.j1);
+        nr7.e().b(this, nr7.k1);
+    }
+
+    public final void f() {
+        if (this.a) {
+            if (!this.f) {
+                j();
+            }
+            this.a = false;
+            nr7.e().n(this, nr7.j1);
+            nr7.e().n(this, nr7.k1);
+        }
+    }
+
+    public abstract void g();
+
+    public abstract void i(long j);
+
+    public final void j() {
+        ArrayList arrayList = new ArrayList();
+        Bitmap bitmap = this.d;
+        if (bitmap != null) {
+            arrayList.add(bitmap);
+        }
+        Bitmap bitmap2 = this.b;
+        if (bitmap2 != null) {
+            arrayList.add(bitmap2);
+        }
+        this.d = null;
+        this.b = null;
+        this.c = null;
+        this.e = null;
+        gl.y2(arrayList);
+    }
+
+    public final void k() {
+        this.J = true;
+        this.w++;
+        if (this.d != null) {
+            ArrayList arrayList = new ArrayList();
+            arrayList.add(this.d);
+            this.d = null;
+            gl.y2(arrayList);
+        }
+    }
+
+    public final void l(int i) {
+        this.h = (byte) 7;
+        if (this.a) {
+            this.n = nr7.e().p & (~this.h);
+        }
+    }
+
+    public final void h() {
     }
 }

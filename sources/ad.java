@@ -1,59 +1,69 @@
 // default package
 
 import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class ad extends vqb {
-    public final /* synthetic */ byte d;
+public final class ad extends FrameLayout {
+    public final TextView a;
+    public final ImageView b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ad(Context context, byte b) {
+    public ad(Context context, ysb ysbVar) {
         super(context);
-        this.d = b;
+        int i = ctb.I5;
+        Drawable f0 = ctb.f0(ctb.v0(i, ysbVar), 2, -1);
+        wtb M = aub.M(i);
+        setBackground(f0);
+        aub.j(this, f0, null, M, ysbVar);
+        setPadding(gl.M(23.0f), 0, gl.M(23.0f), 0);
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        aub.s(imageView, ctb.J5, ysbVar, PorterDuff.Mode.MULTIPLY);
+        addView(imageView, uxe.e(-2, 40, (ve6.a0 ? 5 : 3) | 16));
+        TextView textView = new TextView(context);
+        this.a = textView;
+        textView.setLines(1);
+        textView.setSingleLine(true);
+        textView.setGravity(1);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        aub.X(textView, ctb.j5, ysbVar);
+        textView.setTextSize(1, 16.0f);
+        addView(textView, uxe.e(-2, -2, (ve6.a0 ? 5 : 3) | 16));
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void setEnabled(boolean z) {
-        switch (this.d) {
-            case 0:
-                super.setEnabled(z);
-                setAlpha(z ? 1.0f : 0.5f);
-                break;
-            case 1:
-                super.setEnabled(z);
-                setAlpha(z ? 1.0f : 0.5f);
-                break;
-            case 2:
-                super.setEnabled(z);
-                setAlpha(z ? 1.0f : 0.5f);
-                break;
-            default:
-                super.setEnabled(z);
-                setAlpha(z ? 1.0f : 0.5f);
-                break;
+    public final void a(int i, CharSequence charSequence) {
+        TextView textView = this.a;
+        textView.setText(charSequence);
+        ImageView imageView = this.b;
+        if (i == 0) {
+            imageView.setVisibility(4);
+            textView.setPadding(0, 0, 0, 0);
+        } else {
+            imageView.setImageResource(i);
+            imageView.setVisibility(0);
+            textView.setPadding(ve6.a0 ? 0 : gl.M(56.0f), 0, ve6.a0 ? gl.M(56.0f) : 0, 0);
         }
     }
 
-    @Override // vqb, android.widget.TextView
-    public final void setTextColor(int i) {
-        switch (this.d) {
-            case 0:
-                super.setTextColor(i);
-                setBackground(xrb.H0(hl.M(20.0f), i));
-                break;
-            case 1:
-                super.setTextColor(i);
-                setBackground(xrb.H0(hl.M(20.0f), i));
-                break;
-            case 2:
-                super.setTextColor(i);
-                setBackground(xrb.H0(hl.M(20.0f), i));
-                break;
-            default:
-                super.setTextColor(i);
-                setBackgroundDrawable(xrb.H0(hl.M(20.0f), i));
-                break;
-        }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(48.0f), TLObject.FLAG_30));
+    }
+
+    public void setGravity(int i) {
+        this.a.setGravity(i);
+    }
+
+    public void setTextColor(int i) {
+        this.a.setTextColor(i);
     }
 }

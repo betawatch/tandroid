@@ -1,71 +1,63 @@
 // default package
 
-import java.util.Iterator;
+import android.os.SystemClock;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.messenger.voip.VideoCapturerDevice;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.ui.LaunchActivity;
+import org.webrtc.RendererCommon;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class bw9 extends ew9 implements Iterator {
-    public cw9 a;
-    public cw9 b;
-    public final /* synthetic */ byte c;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class bw9 extends FrameLayout {
+    public final nrc a;
+    public boolean b;
+    public boolean c;
+    public final long d;
+    public final g87 e;
+    public final /* synthetic */ cw9 f;
 
-    public bw9(cw9 cw9Var, cw9 cw9Var2, byte b) {
-        this.c = b;
-        this.a = cw9Var2;
-        this.b = cw9Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public bw9(cw9 cw9Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.f = cw9Var;
+        this.c = true;
+        this.d = SystemClock.elapsedRealtime();
+        this.e = new g87(this, (byte) 25);
+        setBackgroundColor(-16777216);
+        z91 z91Var = new z91(launchActivity);
+        addView(z91Var, uxe.c(-1.0f, -1));
+        nrc nrcVar = new nrc(launchActivity, false, false, false, false);
+        this.a = nrcVar;
+        RendererCommon.ScalingType scalingType = RendererCommon.ScalingType.SCALE_ASPECT_FILL;
+        mrc mrcVar = nrcVar.d;
+        mrcVar.setScalingType(scalingType);
+        nrcVar.b0 = (byte) 0;
+        mrcVar.setRotateTextureWithScreen(true);
+        mrcVar.b(VideoCapturerDevice.getEglBase().getEglBaseContext(), null);
+        View view = nrcVar.h;
+        if (view != null) {
+            view.setVisibility(8);
+        }
+        addView(nrcVar, uxe.c(-1.0f, -1));
+        yd2 c = cw9.c();
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (c == null || sharedInstance == null || sharedInstance.getChat() == null) {
+            return;
+        }
+        sharedInstance.getAccount();
+        z91Var.a(sharedInstance.getChat());
     }
 
-    @Override // ew9
-    public final void a(cw9 cw9Var) {
-        cw9 cw9Var2;
-        cw9 cw9Var3 = this.a;
-        cw9 cw9Var4 = null;
-        if (cw9Var3 == cw9Var && cw9Var == this.b) {
-            this.b = null;
-            this.a = null;
-            cw9Var3 = null;
+    public final void a() {
+        boolean a = this.f.b.a(this.d);
+        if (this.c == a) {
+            return;
         }
-        cw9 cw9Var5 = cw9Var3;
-        if (cw9Var3 == cw9Var) {
-            switch (this.c) {
-                case 0:
-                    cw9Var2 = cw9Var3.d;
-                    break;
-                default:
-                    cw9Var2 = cw9Var3.c;
-                    break;
-            }
-            cw9Var5 = cw9Var2;
-            this.a = cw9Var5;
-        }
-        cw9 cw9Var6 = this.b;
-        if (cw9Var6 == cw9Var) {
-            if (cw9Var6 != cw9Var5 && cw9Var5 != null) {
-                cw9Var4 = b(cw9Var6);
-            }
-            this.b = cw9Var4;
-        }
-    }
-
-    public final cw9 b(cw9 cw9Var) {
-        switch (this.c) {
-            case 0:
-                return cw9Var.c;
-            default:
-                return cw9Var.d;
-        }
-    }
-
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return this.b != null;
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        cw9 cw9Var = this.b;
-        cw9 cw9Var2 = this.a;
-        this.b = (cw9Var == cw9Var2 || cw9Var2 == null) ? null : b(cw9Var);
-        return cw9Var;
+        this.c = a;
+        nrc nrcVar = this.a;
+        nrcVar.animate().cancel();
+        yo8.s(nrcVar.animate(), a ? 1.0f : 0.0f, 200L);
     }
 }

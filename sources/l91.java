@@ -1,16 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class l91 {
-    public final sh8 a;
-    public final byte b;
-    public final byte c;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public l91(sh8 sh8Var, int i, int i2) {
-        this.a = sh8Var;
-        this.b = i;
-        this.c = i2;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class l91 extends oc9 {
+    public boolean a;
+    public final /* synthetic */ w91 b;
+
+    public l91(w91 w91Var) {
+        this.b = w91Var;
+    }
+
+    @Override // oc9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        w91 w91Var = this.b;
+        ArrayList arrayList = w91Var.x;
+        int K0 = w91Var.b.K0();
+        int abs = K0 == -1 ? 0 : Math.abs(w91Var.b.M0() - K0) + 1;
+        if (abs > 0) {
+            int size = w91Var.c.g3.E.size();
+            if (!w91Var.F && !w91Var.y && !arrayList.isEmpty() && K0 + abs >= size - 5) {
+                gl.d3(new l31(this, (t91) m00.g(1, arrayList), (byte) 6));
+            }
+        }
+        if (i2 != 0 && this.a) {
+            w91Var.f.e(i2 < 0, true);
+        }
+        this.a = true;
     }
 }

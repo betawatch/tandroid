@@ -1,65 +1,46 @@
 // default package
 
-import android.os.SystemClock;
-import org.telegram.messenger.a;
+import java.math.RoundingMode;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class cr3 {
-    public static double a;
-    public static long b;
-    public static final int[] c = new int[0];
-    public static final long[] d = new long[0];
-    public static final Object[] e = new Object[0];
+public abstract /* synthetic */ class cr3 {
+    public static final /* synthetic */ int[] a;
 
-    public static final int a(int i, int i2, int[] iArr) {
-        iArr.getClass();
-        int i3 = i - 1;
-        int i4 = 0;
-        while (i4 <= i3) {
-            int i5 = (i4 + i3) >>> 1;
-            int i6 = iArr[i5];
-            if (i6 < i2) {
-                i4 = i5 + 1;
-            } else {
-                if (i6 <= i2) {
-                    return i5;
-                }
-                i3 = i5 - 1;
-            }
+    static {
+        int[] iArr = new int[RoundingMode.values().length];
+        a = iArr;
+        try {
+            iArr[RoundingMode.UNNECESSARY.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
         }
-        return ~i4;
-    }
-
-    public static final int b(long[] jArr, int i, long j) {
-        jArr.getClass();
-        int i2 = i - 1;
-        int i3 = 0;
-        while (i3 <= i2) {
-            int i4 = (i3 + i2) >>> 1;
-            long j2 = jArr[i4];
-            if (j2 < j) {
-                i3 = i4 + 1;
-            } else {
-                if (j2 <= j) {
-                    return i4;
-                }
-                i2 = i4 - 1;
-            }
+        try {
+            a[RoundingMode.FLOOR.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
         }
-        return ~i3;
-    }
-
-    public static synchronized long c() {
-        synchronized (cr3.class) {
-            if (b == 0 || SystemClock.elapsedRealtime() - b > 60000) {
-                return xa3.d(a.b).b();
-            }
-            return (long) a;
+        try {
+            a[RoundingMode.CEILING.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
         }
-    }
-
-    public static boolean d() {
-        return c() >= 3000000;
+        try {
+            a[RoundingMode.DOWN.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            a[RoundingMode.UP.ordinal()] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            a[RoundingMode.HALF_EVEN.ordinal()] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            a[RoundingMode.HALF_UP.ordinal()] = 7;
+        } catch (NoSuchFieldError unused7) {
+        }
+        try {
+            a[RoundingMode.HALF_DOWN.ordinal()] = 8;
+        } catch (NoSuchFieldError unused8) {
+        }
     }
 }

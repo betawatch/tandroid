@@ -1,60 +1,17 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.text.TextPaint;
-import android.view.View;
-import java.util.HashSet;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public interface u53 {
+    long a(long j);
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class u53 extends View implements qrb {
-    public final TextPaint a;
-    public final TextPaint b;
-    public final String c;
-    public final String d;
-    public final Rect e;
+    boolean b(v53 v53Var, long j);
 
-    public u53(Context context, String str, String str2) {
-        super(context);
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        TextPaint textPaint2 = new TextPaint(1);
-        this.b = textPaint2;
-        this.e = new Rect();
-        this.c = str;
-        this.d = str2;
-        textPaint.setTextSize(hl.M(24.0f));
-        textPaint2.setTextSize(hl.M(14.0f));
-        textPaint.setColor(xrb.w0(null, xrb.G6, false));
-        textPaint2.setColor(xrb.w0(null, xrb.H6, false));
-    }
+    pr5 c(long j);
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        TextPaint textPaint = this.b;
-        String str = this.d;
-        float measureText = textPaint.measureText(str);
-        TextPaint textPaint2 = this.a;
-        String str2 = this.c;
-        float measureText2 = textPaint2.measureText(str2);
-        int length = str2.length();
-        Rect rect = this.e;
-        textPaint2.getTextBounds(str2, 0, length, rect);
-        textPaint.getTextBounds(str, 0, str.length(), rect);
-        canvas.drawText(str2, (getWidth() * 0.25f) - (measureText2 / 2.0f), (getHeight() / 2.0f) + (rect.height() / 2.0f), textPaint2);
-        canvas.drawText(str, (getWidth() * 0.7f) - (measureText / 2.0f), (getHeight() / 2.0f) + (rect.height() / 2.0f), textPaint);
-    }
+    void clear();
 
-    @Override // qrb
-    public final void updateColors() {
-        this.a.setColor(xrb.w0(null, xrb.G6, false));
-        this.b.setColor(xrb.w0(null, xrb.H6, false));
-        invalidate();
-    }
+    long d(long j);
 
-    @Override // qrb
-    public final void addColorKeys(HashSet hashSet) {
-    }
+    void e(long j);
 }

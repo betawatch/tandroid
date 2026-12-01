@@ -1,163 +1,189 @@
 // default package
 
-import android.net.Uri;
-import android.os.Handler;
-import java.util.HashSet;
-import java.util.Iterator;
+import android.util.Pair;
 import java.util.List;
-import java.util.Map;
-import java.util.TreeMap;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class xi5 {
-    public final f6b a;
-    public final rq9 b;
-    public final xa3 c;
-    public final sq5 d;
-    public final sq5 e;
-    public final sq5 f;
-    public final sq5 g;
-    public final HashSet h;
-    public final HashSet i;
-    public final ukb j;
-    public boolean k;
-    public String l;
-    public sq5 m;
+public final class xi5 implements l94 {
+    public final /* synthetic */ byte a;
+    public final kra b;
+    public n94 c;
+    public l94 d;
+    public Pair e;
+    public final l94 f;
 
-    public xi5(pdd pddVar, yb3 yb3Var, rq9 rq9Var, xa3 xa3Var) {
-        this.a = new f6b(new n25((Object) pddVar, (byte) 10));
-        this.b = rq9Var;
-        this.c = xa3Var;
-        sq5 c = yb3Var.c(0);
-        c.getClass();
-        this.d = c;
-        sq5 c2 = yb3Var.c(1);
-        c2.getClass();
-        this.e = c2;
-        sq5 c3 = yb3Var.c(2);
-        c3.getClass();
-        this.f = c3;
-        sq5 c4 = yb3Var.c(3);
-        c4.getClass();
-        this.g = c4;
-        u0f.p(!c.isEmpty());
-        tj5 tj5Var = (tj5) c.get(0);
-        tj5Var.getClass();
-        this.h = new HashSet(tj5Var.a());
-        this.i = new HashSet();
-        this.j = new ukb(new Handler(egc.z(), null));
-        this.l = ((tj5) c.get(0)).d;
-    }
-
-    public static Uri.Builder b(Uri uri, c6b c6bVar) {
-        Uri.Builder clearQuery = uri.buildUpon().clearQuery();
-        String str = c6bVar.a;
-        if (str != null) {
-            clearQuery.authority(str);
-        }
-        TreeMap treeMap = new TreeMap();
-        for (String str2 : uri.getQueryParameterNames()) {
-            String queryParameter = uri.getQueryParameter(str2);
-            queryParameter.getClass();
-            treeMap.put(str2, queryParameter);
-        }
-        treeMap.putAll(c6bVar.b);
-        for (Map.Entry entry : treeMap.entrySet()) {
-            clearQuery.appendQueryParameter((String) entry.getKey(), (String) entry.getValue());
-        }
-        return clearQuery;
-    }
-
-    public static void d(b6b b6bVar, List list, pq5 pq5Var, pq5 pq5Var2) {
-        Uri build;
-        c6b c6bVar = b6bVar.c;
-        wq5 wq5Var = c6bVar.d;
-        Iterator it = list.iterator();
-        while (it.hasNext()) {
-            tj5 tj5Var = (tj5) it.next();
-            Uri uri = (Uri) tj5Var.b.get(b6bVar.a);
-            String str = tj5Var.a.b;
-            uri.getClass();
-            if (wq5Var.containsKey(str)) {
-                build = (Uri) wq5Var.get(str);
-                build.getClass();
-            } else {
-                build = b(uri, c6bVar).build();
-            }
-            if (build != null) {
-                pq5Var.c(build);
-                pq5Var2.c(uri);
-            }
-        }
-    }
-
-    public final boolean a(long j) {
-        if (!this.k || this.m == null) {
-            return false;
-        }
-        String str = this.l;
-        e(j);
-        if (this.l.equals(str)) {
-            return false;
-        }
-        this.i.add(str);
-        this.j.a.postDelayed(new qi5(this, str, (byte) 1), j);
-        return true;
-    }
-
-    public final void c(long j) {
-        String str = this.l;
-        yb3 yb3Var = (yb3) this.b.b;
-        boolean z = j == -9223372036854775807L && yb3Var.J == null;
-        for (xb3 xb3Var : yb3Var.d.values()) {
-            Uri b = j != -9223372036854775807L ? xb3Var.a.b() : null;
-            if (b == null) {
-                xb3Var.f(str, z);
-            } else {
-                xb3Var.a(j, b, str);
-            }
-        }
-    }
-
-    public final void e(long j) {
-        String str = this.l;
-        qq5 listIterator = this.m.listIterator(0);
-        while (true) {
-            if (!listIterator.hasNext()) {
+    public xi5(int i, byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = new kra(65496, 2, "image/jpeg");
+                this.f = (i & 1) == 0 ? new rz5() : null;
                 break;
-            }
-            String str2 = (String) listIterator.next();
-            if (j == -9223372036854775807L || !str2.equals(str)) {
-                if (this.h.contains(str2) && !this.i.contains(str2)) {
-                    this.l = str2;
+            default:
+                this.b = new kra(-1, -1, "image/heif");
+                this.f = (i & 1) != 0 ? null : new wi5();
+                break;
+        }
+    }
+
+    @Override // l94
+    public final l94 a() {
+        byte b = this.a;
+        return this;
+    }
+
+    @Override // l94
+    public final int b(m94 m94Var, h21 h21Var) {
+        byte b = this.a;
+        l94 l94Var = this.b;
+        l94 l94Var2 = this.f;
+        switch (b) {
+            case 0:
+                l94 l94Var3 = this.d;
+                if (l94Var3 == null) {
+                    l94 l94Var4 = (wi5) l94Var2;
+                    x1f.p(l94Var3 == null);
+                    l94Var4.getClass();
+                    if (l94Var4.c(m94Var)) {
+                        l94Var = l94Var4;
+                    }
+                    this.d = l94Var;
+                    ((ic3) m94Var).f = 0;
+                    Pair pair = this.e;
+                    if (pair != null) {
+                        l94Var.d(((Long) pair.first).longValue(), ((Long) this.e.second).longValue());
+                        this.e = null;
+                    }
+                    l94 l94Var5 = this.d;
+                    n94 n94Var = this.c;
+                    n94Var.getClass();
+                    l94Var5.f(n94Var);
+                }
+                break;
+            default:
+                l94 l94Var6 = this.d;
+                if (l94Var6 == null) {
+                    l94 l94Var7 = (rz5) l94Var2;
+                    x1f.p(l94Var6 == null);
+                    l94Var7.getClass();
+                    if (l94Var7.c(m94Var)) {
+                        l94Var = l94Var7;
+                    }
+                    this.d = l94Var;
+                    ((ic3) m94Var).f = 0;
+                    Pair pair2 = this.e;
+                    if (pair2 != null) {
+                        l94Var.d(((Long) pair2.first).longValue(), ((Long) this.e.second).longValue());
+                        this.e = null;
+                    }
+                    l94 l94Var8 = this.d;
+                    n94 n94Var2 = this.c;
+                    n94Var2.getClass();
+                    l94Var8.f(n94Var2);
+                }
+                break;
+        }
+        return this.d.b(m94Var, h21Var);
+    }
+
+    @Override // l94
+    public final boolean c(m94 m94Var) {
+        byte b = this.a;
+        l94 l94Var = this.f;
+        switch (b) {
+            case 0:
+                if (((wi5) l94Var) != null && bue.a((ic3) m94Var, true)) {
+                    return true;
+                }
+                ic3 ic3Var = (ic3) m94Var;
+                ic3Var.f = 0;
+                return bue.a(ic3Var, false);
+            default:
+                rz5 rz5Var = (rz5) l94Var;
+                if (rz5Var != null && rz5Var.c(m94Var)) {
+                    return true;
+                }
+                ((ic3) m94Var).f = 0;
+                return this.b.c(m94Var);
+        }
+    }
+
+    @Override // l94
+    public final void d(long j, long j2) {
+        switch (this.a) {
+            case 0:
+                l94 l94Var = this.d;
+                if (l94Var == null) {
+                    this.e = Pair.create(Long.valueOf(j), Long.valueOf(j2));
+                    break;
+                } else {
+                    l94Var.d(j, j2);
                     break;
                 }
-            }
+            default:
+                l94 l94Var2 = this.d;
+                if (l94Var2 == null) {
+                    this.e = Pair.create(Long.valueOf(j), Long.valueOf(j2));
+                    break;
+                } else {
+                    l94Var2.d(j, j2);
+                    break;
+                }
         }
-        if (this.l.equals(str)) {
-            return;
-        }
-        c(j);
     }
 
-    public final void f() {
-        f6b f6bVar = this.a;
-        wz6 wz6Var = f6bVar.i;
-        if (wz6Var != null) {
-            wz6Var.c0(null);
-            f6bVar.i = null;
+    @Override // l94
+    public final List e() {
+        byte b = this.a;
+        nr5 nr5Var = pr5.b;
+        return ce9.e;
+    }
+
+    @Override // l94
+    public final void f(n94 n94Var) {
+        byte b = this.a;
+        kra kraVar = this.b;
+        l94 l94Var = this.f;
+        switch (b) {
+            case 0:
+                this.c = n94Var;
+                if (((wi5) l94Var) == null) {
+                    this.d = kraVar;
+                    kraVar.f(n94Var);
+                    break;
+                }
+                break;
+            default:
+                this.c = n94Var;
+                if (((rz5) l94Var) == null) {
+                    this.d = kraVar;
+                    kraVar.f(n94Var);
+                    break;
+                }
+                break;
         }
-        ukb ukbVar = f6bVar.h;
-        if (ukbVar != null) {
-            ukbVar.f();
-            f6bVar.h = null;
+    }
+
+    @Override // l94
+    public final void release() {
+        byte b = this.a;
+        l94 l94Var = this.f;
+        switch (b) {
+            case 0:
+                wi5 wi5Var = (wi5) l94Var;
+                if (wi5Var != null) {
+                    wi5Var.release();
+                    break;
+                }
+                break;
+            default:
+                rz5 rz5Var = (rz5) l94Var;
+                if (rz5Var != null) {
+                    rz5Var.release();
+                    break;
+                }
+                break;
         }
-        f6bVar.e = null;
-        f6bVar.g = null;
-        f6bVar.f = null;
-        f6bVar.j = false;
-        this.j.f();
-        this.k = false;
     }
 }

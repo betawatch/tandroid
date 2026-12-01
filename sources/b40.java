@@ -1,48 +1,38 @@
 // default package
 
-import android.media.AudioTrack;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
 public final class b40 {
-    public final a40 a;
-    public final int b;
-    public final o15 c;
-    public byte d;
-    public long e;
-    public int f;
-    public long g;
-    public long h;
-    public long i;
+    public final kq4 a;
+    public final lr5 b;
+    public final cxb c;
+    public final z27 d;
 
-    public b40(AudioTrack audioTrack, o15 o15Var) {
-        this.a = new a40(audioTrack);
-        this.b = audioTrack.getSampleRate();
-        this.c = o15Var;
-        a(0);
+    public b40(rda rdaVar) {
+        this.a = (kq4) rdaVar.a;
+        this.b = (lr5) rdaVar.b;
+        this.c = (cxb) rdaVar.c;
+        this.d = (z27) rdaVar.d;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void a(int i) {
-        this.d = i;
-        if (i == 0) {
-            this.g = 0L;
-            this.h = -1L;
-            this.i = -9223372036854775807L;
-            this.e = System.nanoTime() / 1000;
-            this.f = 10000;
-            return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        if (i == 1) {
-            this.f = 10000;
-            return;
+        if (!(obj instanceof b40)) {
+            return false;
         }
-        if (i == 2 || i == 3) {
-            this.f = 10000000;
-        } else if (i == 4) {
-            this.f = 500000;
-        } else {
-            llb.c();
-        }
+        b40 b40Var = (b40) obj;
+        return this.a.equals(b40Var.a) && Objects.equals(this.b, b40Var.b) && this.c.equals(b40Var.c) && Objects.equals(this.d, b40Var.d);
+    }
+
+    public final int hashCode() {
+        int hashCode = this.a.hashCode() * 961;
+        lr5 lr5Var = this.b;
+        int hashCode2 = (this.c.hashCode() + ((hashCode + (lr5Var == null ? 0 : lr5Var.hashCode())) * 31)) * 31;
+        z27 z27Var = this.d;
+        return hashCode2 + (z27Var != null ? z27Var.hashCode() : 0);
     }
 }

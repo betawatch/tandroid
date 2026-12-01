@@ -1,101 +1,44 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.text.InputFilter;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.LinearLayout;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class ny extends v3b {
-    public final /* synthetic */ ty n0;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public enum ny implements Parcelable {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF7("platform"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF17("cross-platform");
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ny(ty tyVar, Context context, trb trbVar) {
-        super(context, trbVar);
-        this.n0 = tyVar;
+    public static final Parcelable.Creator<ny> CREATOR = new kbd((byte) 26);
+    public final String a;
+
+    ny(String str) {
+        this.a = str;
     }
 
-    @Override // v3b
-    public final boolean d(float f) {
-        byte b = 0;
-        if (getProgress() <= 0.99d && f <= getMeasuredWidth() * 0.9f) {
-            return false;
+    public static ny a(String str) {
+        for (ny nyVar : values()) {
+            if (str.equals(nyVar.a)) {
+                return nyVar;
+            }
         }
-        ty tyVar = this.n0;
-        Context context = tyVar.getContext();
-        Activity X = hl.X(context);
-        e Q = LaunchActivity.Q();
-        if (X != null) {
-            X.getCurrentFocus();
-        }
-        View[] viewArr = new View[1];
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, tyVar.J0, context);
-        String M0 = xd6.M0(2131750296, null);
-        id idVar = alertDialog$Builder.a;
-        idVar.S = M0;
-        idVar.U = xd6.a0(null, null, 2131750295, Integer.valueOf(tyVar.g2.d.gifts_per_round));
-        py pyVar = new py(context, tyVar.J0, b00.e(context, R.drawable.star_small_inner));
-        pyVar.setTextSize(1, 18.0f);
-        vsb.X(pyVar, xrb.j5, tyVar.J0);
-        vsb.l(pyVar, 34, xrb.Oi, tyVar.J0);
-        pyVar.setHintText(xd6.M0(2131750294, null));
-        pyVar.setFocusable(true);
-        byte b2 = 2;
-        pyVar.setInputType(2);
-        pyVar.setFilters(new InputFilter[]{new InputFilter.LengthFilter(9)});
-        vsb.F(pyVar, xrb.k6, xrb.l6, xrb.p7, tyVar.J0);
-        pyVar.setImeOptions(268435462);
-        pyVar.setBackgroundDrawable(null);
-        pyVar.l1 = hl.M(24.0f);
-        pyVar.setPadding(hl.M(24.0f), hl.M(6.0f), 0, hl.M(6.0f));
-        pyVar.addTextChangedListener(new qy(tyVar, viewArr, b));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        linearLayout.addView(pyVar, rwe.k(24.0f, 0.0f, 24.0f, 10.0f, -1, -2));
-        alertDialog$Builder.b();
-        alertDialog$Builder.n(linearLayout);
-        idVar.a = hl.M(300.0f);
-        alertDialog$Builder.j(xd6.M0(2131750298, null), new o(tyVar, pyVar, (byte) 15));
-        alertDialog$Builder.g(xd6.M0(2131752562, null), new bg((byte) 29));
-        id[] idVarArr = {idVar};
-        if (Q != null) {
-            hl.V2(X, Q.getClassGuid());
-        }
-        idVarArr[0].setOnDismissListener(new cf(pyVar, Q, X, b2));
-        idVarArr[0].setOnShowListener(new ig(pyVar, (byte) 1));
-        idVarArr[0].show();
-        View c = idVarArr[0].c(-1);
-        viewArr[0] = c;
-        c.setAlpha(0.6f);
-        idVarArr[0].k0 = false;
-        pyVar.setSelection(pyVar.getText().length());
-        return true;
+        throw new my(sw6.o("Attachment ", str, " not supported"));
     }
 
-    @Override // v3b, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0 && motionEvent.getY() > getMeasuredHeight() - hl.M(48.0f)) {
-            return false;
-        }
-        super.dispatchTouchEvent(motionEvent);
-        return true;
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
     }
 
-    @Override // v3b
-    public final void e(int i) {
-        this.n0.b1(i);
+    @Override // java.lang.Enum
+    public final String toString() {
+        return this.a;
     }
 
-    @Override // v3b
-    public final void setValue(int i) {
-        super.setValue(i);
-        this.n0.b1(i);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.a);
     }
 }

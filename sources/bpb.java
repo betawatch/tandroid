@@ -1,9 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class bpb {
-    public static final o31 a = new o31((ak2) null, false);
-    public static final o31 b = new o31((ak2) null, true);
-    public static final o31 c = new o31(ak2.d, false);
+public final class bpb extends yob {
+    public final Runnable c;
+
+    public bpb(long j, boolean z, Runnable runnable) {
+        super(j, z);
+        this.c = runnable;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        this.c.run();
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("Task[");
+        Runnable runnable = this.c;
+        sb.append(runnable.getClass().getSimpleName());
+        sb.append('@');
+        sb.append(ra3.a(runnable));
+        sb.append(", ");
+        sb.append(this.a);
+        sb.append(", ");
+        sb.append(this.b ? "Blocking" : "Non-blocking");
+        sb.append(']');
+        return sb.toString();
+    }
 }

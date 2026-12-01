@@ -1,31 +1,26 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
 public final /* synthetic */ class db4 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ bf b;
+    public final /* synthetic */ nb4 b;
 
-    public /* synthetic */ db4(bf bfVar, byte b) {
+    public /* synthetic */ db4(nb4 nb4Var, byte b) {
         this.a = b;
-        this.b = bfVar;
+        this.b = nb4Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        bf bfVar = this.b;
+        nb4 nb4Var = this.b;
         switch (b) {
             case 0:
-                ((lb4) bfVar.c).a(bfVar.b, -4, (ArrayList) bfVar.d);
-                break;
-            case 1:
-                ((lb4) bfVar.c).a(bfVar.b, -3, (ArrayList) bfVar.d);
+                nb4Var.s();
                 break;
             default:
-                ((lb4) bfVar.c).a(bfVar.b, -4, (ArrayList) bfVar.d);
+                nb4Var.requestLayout();
                 break;
         }
     }

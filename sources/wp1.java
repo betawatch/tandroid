@@ -1,26 +1,23 @@
 // default package
 
 import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class wp1 extends ga2 {
-    public final /* synthetic */ cv1 N;
+public final class wp1 extends uz3 {
+    public final /* synthetic */ xp1 M1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wp1(cv1 cv1Var, Activity activity, int i, TLRPC.Document document, trb trbVar) {
-        super(activity, i, document, trbVar);
-        this.N = cv1Var;
+    public wp1(xp1 xp1Var, e eVar, Activity activity, ysb ysbVar, ArrayList arrayList) {
+        super(eVar, activity, ysbVar, arrayList);
+        this.M1 = xp1Var;
     }
 
-    @Override // android.widget.LinearLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        float y = getY();
-        cv1 cv1Var = this.N;
-        float y2 = cv1Var.g1.getY() + y;
-        this.K = cv1Var.m1.getBackgroundSizeY();
-        this.J = y2;
+    @Override // uz3, yx0, android.app.Dialog, android.content.DialogInterface, kg0
+    public final void dismiss() {
+        super.dismiss();
+        this.M1.p.x6(false, true, 0.0f);
     }
 }

@@ -1,24 +1,63 @@
 // default package
 
-import android.view.ActionProvider;
+import java.util.ArrayList;
+import java.util.Comparator;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class q47 implements ActionProvider.VisibilityListener {
-    public final ActionProvider a;
-    public yj3 b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class q47 implements Comparator {
+    public final /* synthetic */ ArrayList a;
+    public final /* synthetic */ ArrayList b;
 
-    public q47(t47 t47Var, ActionProvider actionProvider) {
-        this.a = actionProvider;
+    public q47(ArrayList arrayList, ArrayList arrayList2) {
+        this.a = arrayList;
+        this.b = arrayList2;
     }
 
-    @Override // android.view.ActionProvider.VisibilityListener
-    public final void onActionProviderVisibilityChanged(boolean z) {
-        yj3 yj3Var = this.b;
-        if (yj3Var != null) {
-            l47 l47Var = ((p47) yj3Var.b).n;
-            l47Var.h = true;
-            l47Var.p(true);
+    public final int a(v47 v47Var) {
+        TLRPC.Document document = v47Var.a;
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            ArrayList arrayList = this.a;
+            if (i2 >= arrayList.size()) {
+                while (true) {
+                    ArrayList arrayList2 = this.b;
+                    if (i >= Math.min(20, arrayList2.size())) {
+                        return -1;
+                    }
+                    if (((TLRPC.Document) arrayList2.get(i)).id == document.id) {
+                        return (arrayList2.size() - i) + 1000000;
+                    }
+                    i++;
+                }
+            } else {
+                if (((TLRPC.Document) arrayList.get(i2)).id == document.id) {
+                    return i2 + 2000000;
+                }
+                i2++;
+            }
         }
+    }
+
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        v47 v47Var = (v47) obj;
+        v47 v47Var2 = (v47) obj2;
+        boolean K2 = a87.K2(v47Var.a, true);
+        if (K2 == a87.K2(v47Var2.a, true)) {
+            int a = a(v47Var);
+            int a2 = a(v47Var2);
+            if (a > a2) {
+                return -1;
+            }
+            if (a >= a2) {
+                return 0;
+            }
+        } else if (K2) {
+            return -1;
+        }
+        return 1;
     }
 }

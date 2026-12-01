@@ -1,70 +1,106 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.content.Context;
+import android.content.Intent;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PasscodeActivity;
+import org.telegram.ui.ProxyListActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class x28 implements Runnable {
+public final class x28 extends d6 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ g48 b;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ e c;
 
-    public /* synthetic */ x28(g48 g48Var, byte b) {
+    public /* synthetic */ x28(e eVar, Object obj, byte b) {
         this.a = b;
-        this.b = g48Var;
+        this.c = eVar;
+        this.b = obj;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        ViewGroup viewGroup;
+    @Override // d6
+    public final void b(int i) {
         byte b = this.a;
-        int i = 0;
-        g48 g48Var = this.b;
+        Object obj = this.b;
+        int i2 = 0;
+        e eVar = this.c;
         switch (b) {
             case 0:
-                ViewGroup[] viewGroupArr = g48Var.a0;
-                if (viewGroupArr == null || (viewGroup = viewGroupArr[0]) == null || viewGroup.getVisibility() != 0) {
-                    return;
+                PasscodeActivity passcodeActivity = (PasscodeActivity) eVar;
+                if (i != -1) {
+                    if (i == 1) {
+                        passcodeActivity.E = !passcodeActivity.E;
+                        gl.e3(new cp7(this, (a8) obj, (byte) 21), 150L);
+                        passcodeActivity.h.setText("");
+                        rl2[] rl2VarArr = passcodeActivity.n.f;
+                        int length = rl2VarArr.length;
+                        while (i2 < length) {
+                            rl2VarArr[i2].setText("");
+                            i2++;
+                        }
+                        passcodeActivity.x0();
+                        break;
+                    }
+                } else {
+                    passcodeActivity.finishFragment();
+                    break;
                 }
-                g48Var.Z[0].requestFocus();
-                hl.F3(g48Var.Z[0]);
-                return;
-            case 1:
-                g48Var.presentFragment(g48Var.i1, true);
-                g48Var.i1 = null;
-                return;
-            case 2:
-                EditTextBoldCursor[] editTextBoldCursorArr = g48Var.b0;
-                if (editTextBoldCursorArr != null) {
-                    g48Var.K1(editTextBoldCursorArr[0]);
-                    return;
-                }
-                return;
-            case 3:
-                hl.F3(g48Var.Z[2]);
-                return;
-            case 4:
-                g48Var.z1();
-                return;
-            case 5:
                 break;
             default:
-                g48Var.finishFragment();
-                return;
+                ProxyListActivity proxyListActivity = (ProxyListActivity) eVar;
+                ArrayList arrayList = proxyListActivity.F;
+                if (i == -1) {
+                    if (!arrayList.isEmpty()) {
+                        proxyListActivity.a.F();
+                        break;
+                    } else {
+                        proxyListActivity.finishFragment();
+                        break;
+                    }
+                } else if (i == 0) {
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(proxyListActivity.getParentActivity());
+                    String M0 = ve6.M0(arrayList.size() > 1 ? 2131751467 : 2131751468, null);
+                    hd hdVar = alertDialog$Builder.a;
+                    hdVar.U = M0;
+                    alertDialog$Builder.g(ve6.M0(2131752562, null), null);
+                    hdVar.S = ve6.M0(2131751466, null);
+                    alertDialog$Builder.j(ve6.M0(2131751555, null), new d38(this, (byte) 23));
+                    proxyListActivity.showDialog(hdVar);
+                    TextView textView = (TextView) hdVar.c(-1);
+                    if (textView != null) {
+                        aub.X(textView, ctb.q7, null);
+                        break;
+                    }
+                } else if (i == 1) {
+                    StringBuilder sb = new StringBuilder();
+                    int size = arrayList.size();
+                    while (i2 < size) {
+                        Object obj2 = arrayList.get(i2);
+                        i2++;
+                        uja ujaVar = (uja) obj2;
+                        if (sb.length() > 0) {
+                            sb.append("\n\n");
+                        }
+                        sb.append(ujaVar.a.e());
+                    }
+                    Intent intent = new Intent("android.intent.action.SEND");
+                    intent.setType("text/plain");
+                    intent.putExtra("android.intent.extra.TEXT", sb.toString());
+                    Intent createChooser = Intent.createChooser(intent, ve6.M0(arrayList.size() > 1 ? 2131745177 : 2131745178, null));
+                    createChooser.setFlags(TLObject.FLAG_28);
+                    ((Context) obj).startActivity(createChooser);
+                    c30 c30Var = proxyListActivity.a;
+                    if (c30Var != null) {
+                        c30Var.F();
+                        break;
+                    }
+                }
+                break;
         }
-        while (i < g48Var.d0.getChildCount()) {
-            View childAt = g48Var.d0.getChildAt(i);
-            if (childAt instanceof f48) {
-                g48Var.d0.removeView(childAt);
-                i--;
-            }
-            i++;
-        }
-        g48Var.z1();
-        g48Var.r1.clear();
-        g48Var.q1.clear();
-        g48Var.E.values.clear();
-        g48Var.T1();
     }
 }

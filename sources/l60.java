@@ -1,28 +1,38 @@
 // default package
 
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class l60 implements cu7 {
+public final class l60 implements gv7 {
     public static final l60 a = new l60();
-    public static final ub4 b = ub4.c("timestamp");
-    public static final ub4 c = ub4.c(TeXSymbolParser.TYPE_ATTR);
-    public static final ub4 d = ub4.c("app");
-    public static final ub4 e = ub4.c("device");
-    public static final ub4 f = ub4.c("log");
-    public static final ub4 g = ub4.c("rollouts");
+    public static final qc4 b = qc4.c("generator");
+    public static final qc4 c = qc4.c("identifier");
+    public static final qc4 d = qc4.c("appQualitySessionId");
+    public static final qc4 e = qc4.c("startedAt");
+    public static final qc4 f = qc4.c("endedAt");
+    public static final qc4 g = qc4.c("crashed");
+    public static final qc4 h = qc4.c("app");
+    public static final qc4 i = qc4.c("user");
+    public static final qc4 j = qc4.c("os");
+    public static final qc4 k = qc4.c("device");
+    public static final qc4 l = qc4.c("events");
+    public static final qc4 m = qc4.c("generatorType");
 
-    @Override // x34
+    @Override // u44
     public final void a(Object obj, Object obj2) {
-        i03 i03Var = (i03) obj;
-        du7 du7Var = (du7) obj2;
-        du7Var.g(b, ((t80) i03Var).a);
-        t80 t80Var = (t80) i03Var;
-        du7Var.a(c, t80Var.b);
-        du7Var.a(d, t80Var.c);
-        du7Var.a(e, t80Var.d);
-        du7Var.a(f, t80Var.e);
-        du7Var.a(g, t80Var.f);
+        e13 e13Var = (e13) obj;
+        hv7 hv7Var = (hv7) obj2;
+        hv7Var.a(b, ((x80) e13Var).a);
+        x80 x80Var = (x80) e13Var;
+        hv7Var.a(c, x80Var.b.getBytes(f13.a));
+        hv7Var.a(d, x80Var.c);
+        hv7Var.g(e, x80Var.d);
+        hv7Var.a(f, x80Var.e);
+        hv7Var.d(g, x80Var.f);
+        hv7Var.a(h, x80Var.g);
+        hv7Var.a(i, x80Var.h);
+        hv7Var.a(j, x80Var.i);
+        hv7Var.a(k, x80Var.j);
+        hv7Var.a(l, x80Var.k);
+        hv7Var.e(m, x80Var.l);
     }
 }

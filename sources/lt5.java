@@ -1,57 +1,63 @@
 // default package
 
-import java.util.Iterator;
+import android.graphics.Insets;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class lt5 implements Iterable {
-    public static final lt5 d = new lt5(1, 0, 1);
+public final class lt5 {
+    public static final lt5 e = new lt5(0, 0, 0, 0);
     public final int a;
     public final int b;
     public final int c;
+    public final int d;
 
-    public lt5(int i, int i2, int i3) {
-        if (i3 == 0) {
-            wd6.i("Step must be non-zero.");
-            throw null;
-        }
-        if (i3 == Integer.MIN_VALUE) {
-            wd6.i("Step must be greater than Int.MIN_VALUE to avoid overflow on negation.");
-            throw null;
-        }
+    public lt5(int i, int i2, int i3, int i4) {
         this.a = i;
-        this.b = a1f.a(i, i2, i3);
+        this.b = i2;
         this.c = i3;
+        this.d = i4;
+    }
+
+    public static lt5 a(lt5 lt5Var, lt5 lt5Var2) {
+        return b(Math.max(lt5Var.a, lt5Var2.a), Math.max(lt5Var.b, lt5Var2.b), Math.max(lt5Var.c, lt5Var2.c), Math.max(lt5Var.d, lt5Var2.d));
+    }
+
+    public static lt5 b(int i, int i2, int i3, int i4) {
+        return (i == 0 && i2 == 0 && i3 == 0 && i4 == 0) ? e : new lt5(i, i2, i3, i4);
+    }
+
+    public static lt5 c(Insets insets) {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        i = insets.left;
+        i2 = insets.top;
+        i3 = insets.right;
+        i4 = insets.bottom;
+        return b(i, i2, i3, i4);
+    }
+
+    public final Insets d() {
+        return qr.m(this.a, this.b, this.c, this.d);
     }
 
     public final boolean equals(Object obj) {
-        if (!(obj instanceof lt5)) {
-            return false;
-        }
-        if (isEmpty() && ((lt5) obj).isEmpty()) {
+        if (this == obj) {
             return true;
         }
+        if (obj == null || lt5.class != obj.getClass()) {
+            return false;
+        }
         lt5 lt5Var = (lt5) obj;
-        return this.a == lt5Var.a && this.b == lt5Var.b;
+        return this.d == lt5Var.d && this.a == lt5Var.a && this.c == lt5Var.c && this.b == lt5Var.b;
     }
 
     public final int hashCode() {
-        if (isEmpty()) {
-            return -1;
-        }
-        return (this.a * 31) + this.b;
-    }
-
-    public final boolean isEmpty() {
-        return this.a > this.b;
-    }
-
-    @Override // java.lang.Iterable
-    public final Iterator iterator() {
-        return new kt5(this.a, this.b, this.c);
+        return (((((this.a * 31) + this.b) * 31) + this.c) * 31) + this.d;
     }
 
     public final String toString() {
-        return this.a + ".." + this.b;
+        return "Insets{left=" + this.a + ", top=" + this.b + ", right=" + this.c + ", bottom=" + this.d + '}';
     }
 }

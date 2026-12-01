@@ -1,12 +1,25 @@
 // default package
 
-import android.widget.TextView;
+import android.app.Activity;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class th extends TextView {
-    @Override // android.widget.TextView
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        super.setText(bw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+public final class th extends FrameLayout {
+    public final /* synthetic */ vh2[] a;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public th(Activity activity, vh2[] vh2VarArr) {
+        super(activity);
+        this.a = vh2VarArr;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        vh2[] vh2VarArr = this.a;
+        if (vh2VarArr[0] != null) {
+            setMeasuredDimension(getMeasuredWidth(), vh2VarArr[0].getMeasuredHeight() + getMeasuredHeight());
+        }
     }
 }

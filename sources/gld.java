@@ -1,61 +1,38 @@
 // default package
 
-import android.os.Parcel;
-import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.Iterator;
+import java.util.Set;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class gld implements hd9 {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ god b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ kd9 d;
+public abstract class gld extends ijd implements Set {
+    public transient lkd f;
 
-    public /* synthetic */ gld(god godVar, kd9 kd9Var, String str) {
-        this.b = godVar;
-        this.d = kd9Var;
-        this.c = str;
-    }
-
-    @Override // hd9
-    public final void accept(Object obj, Object obj2) {
-        byte b = this.a;
-        kd9 kd9Var = this.d;
-        String str = this.c;
-        god godVar = this.b;
-        qqf qqfVar = (qqf) obj;
-        TaskCompletionSource taskCompletionSource = (TaskCompletionSource) obj2;
-        switch (b) {
-            case 0:
-                r0f.j("Not active connection", godVar.G != 1);
-                if (kd9Var != null) {
-                    fgd fgdVar = (fgd) qqfVar.k();
-                    Parcel R = fgdVar.R();
-                    R.writeString(str);
-                    fgdVar.W(R, 12);
-                }
-                taskCompletionSource.setResult(null);
-                break;
-            default:
-                r0f.j("Not active connection", godVar.G != 1);
-                fgd fgdVar2 = (fgd) qqfVar.k();
-                Parcel R2 = fgdVar2.R();
-                R2.writeString(str);
-                fgdVar2.W(R2, 12);
-                if (kd9Var != null) {
-                    fgd fgdVar3 = (fgd) qqfVar.k();
-                    Parcel R3 = fgdVar3.R();
-                    R3.writeString(str);
-                    fgdVar3.W(R3, 11);
-                }
-                taskCompletionSource.setResult(null);
-                break;
+    @Override // java.util.Collection, java.util.Set
+    public final boolean equals(Object obj) {
+        if (obj == this || obj == this) {
+            return true;
         }
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
+            try {
+                if (size() == set.size()) {
+                    return containsAll(set);
+                }
+            } catch (ClassCastException | NullPointerException unused) {
+            }
+        }
+        return false;
     }
 
-    public /* synthetic */ gld(god godVar, String str, kd9 kd9Var) {
-        this.b = godVar;
-        this.c = str;
-        this.d = kd9Var;
+    @Override // java.util.Collection, java.util.Set
+    public final int hashCode() {
+        Iterator it = iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            Object next = it.next();
+            i += next != null ? next.hashCode() : 0;
+        }
+        return i;
     }
 }

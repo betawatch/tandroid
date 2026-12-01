@@ -1,243 +1,197 @@
 // default package
 
-import android.content.ContentResolver;
 import android.content.Context;
-import android.content.Intent;
-import android.media.AudioDeviceInfo;
-import android.media.AudioManager;
-import android.os.Build;
-import android.provider.Settings;
-import android.util.Pair;
-import android.util.SparseArray;
-import j$.util.Objects;
-import java.util.HashSet;
-import java.util.List;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.Collections;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class rz {
-    public static final yc9 e;
-    public static final rz f;
-    public static final yc9 g;
-    public static final wq5 h;
-    public final SparseArray a = new SparseArray();
-    public final int b;
-    public final sq5 c;
-    public final sq5 d;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class rz implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    static {
-        yc9 u = sq5.u(12);
-        e = u;
-        f = new rz(sq5.u(qz.d), u, yc9.e);
-        Object[] objArr = {2, 5, 6};
-        jze.a(3, objArr);
-        g = sq5.o(3, objArr);
-        kp kpVar = new kp(4);
-        kpVar.x(5, 6);
-        kpVar.x(17, 6);
-        kpVar.x(7, 6);
-        kpVar.x(30, 10);
-        kpVar.x(18, 6);
-        kpVar.x(6, 8);
-        kpVar.x(8, 8);
-        kpVar.x(14, 8);
-        h = kpVar.d(true);
+    public /* synthetic */ rz(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public rz(yc9 yc9Var, sq5 sq5Var, List list) {
-        for (int i = 0; i < yc9Var.d; i++) {
-            qz qzVar = (qz) yc9Var.get(i);
-            this.a.put(qzVar.a, qzVar);
-        }
-        int i2 = 0;
-        for (int i3 = 0; i3 < this.a.size(); i3++) {
-            i2 = Math.max(i2, ((qz) this.a.valueAt(i3)).b);
-        }
-        this.b = i2;
-        this.c = sq5.q(sq5Var);
-        this.d = sq5.q(list);
-    }
-
-    public static yc9 a(int[] iArr, int i) {
-        pq5 p = sq5.p();
-        if (iArr == null) {
-            iArr = new int[0];
-        }
-        for (int i2 : iArr) {
-            p.c(new qz(i2, i));
-        }
-        return p.f();
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:45:0x00c6, code lost:
-    
-        if (r0.equals("Xiaomi") == false) goto L50;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static rz b(Context context, Intent intent, nz nzVar, AudioDeviceInfo audioDeviceInfo, List list) {
-        AudioManager e2 = i00.e(context);
-        if (audioDeviceInfo == null) {
-            audioDeviceInfo = Build.VERSION.SDK_INT >= 33 ? t4.e(e2, nzVar) : null;
-        }
-        sq5 b = audioDeviceInfo != null ? isa.b(audioDeviceInfo) : e;
-        if (Build.VERSION.SDK_INT >= 33 && (egc.Q(context) || context.getPackageManager().hasSystemFeature("android.hardware.type.automotive"))) {
-            return t4.d(e2, nzVar, b, list);
-        }
-        for (AudioDeviceInfo audioDeviceInfo2 : audioDeviceInfo == null ? e2.getDevices(2) : new AudioDeviceInfo[]{audioDeviceInfo}) {
-            if (yme.a(audioDeviceInfo2.getType())) {
-                return new rz(sq5.u(qz.d), b, list);
-            }
-        }
-        dr5 dr5Var = new dr5(4);
-        dr5Var.c(2);
-        if (Build.VERSION.SDK_INT >= 29 && (egc.Q(context) || context.getPackageManager().hasSystemFeature("android.hardware.type.automotive"))) {
-            yc9 f2 = rr.f(nzVar);
-            f2.getClass();
-            dr5Var.d(f2);
-            return new rz(a(que.e(dr5Var.g()), 10), b, list);
-        }
-        ContentResolver contentResolver = context.getContentResolver();
-        boolean z = Settings.Global.getInt(contentResolver, "use_external_surround_sound_flag", 0) == 1;
-        if (!z) {
-            String str = Build.MANUFACTURER;
-            if (!str.equals("Amazon")) {
-            }
-        }
-        if (Settings.Global.getInt(contentResolver, "external_surround_sound_enabled", 0) == 1) {
-            yc9 yc9Var = g;
-            yc9Var.getClass();
-            dr5Var.d(yc9Var);
-        }
-        if (intent == null || z || intent.getIntExtra("android.media.extra.AUDIO_PLUG_STATE", 0) != 1) {
-            return new rz(a(que.e(dr5Var.g()), 10), b, list);
-        }
-        int[] intArrayExtra = intent.getIntArrayExtra("android.media.extra.ENCODINGS");
-        if (intArrayExtra != null) {
-            List a = que.a(intArrayExtra);
-            a.getClass();
-            dr5Var.d(a);
-        }
-        return new rz(a(que.e(dr5Var.g()), intent.getIntExtra("android.media.extra.MAX_CHANNEL_COUNT", 10)), b, list);
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:43:0x00ca, code lost:
-    
-        if (r8 != 5) goto L62;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:33:0x00ec  */
-    /* JADX WARN: Removed duplicated region for block: B:36:? A[RETURN, SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Pair c(nz nzVar, np4 np4Var) {
-        String str = np4Var.t;
-        int i = np4Var.O;
-        int i2 = np4Var.N;
-        str.getClass();
-        int c = oi7.c(str, np4Var.l);
-        Integer valueOf = Integer.valueOf(c);
-        wq5 wq5Var = h;
-        if (!wq5Var.containsKey(valueOf)) {
-            return null;
-        }
-        int i3 = 6;
-        SparseArray sparseArray = this.a;
-        if (c == 18 && !egc.k(sparseArray, 18)) {
-            c = 6;
-        } else if ((c == 8 && !egc.k(sparseArray, 8)) || (c == 30 && !egc.k(sparseArray, 30))) {
-            c = 7;
-        }
-        if (!egc.k(sparseArray, c)) {
-            return null;
-        }
-        qz qzVar = (qz) sparseArray.get(c);
-        qzVar.getClass();
-        int i4 = qzVar.b;
-        er5 er5Var = qzVar.c;
-        boolean z = false;
-        if (i2 == -1 || c == 18) {
-            int i5 = np4Var.P;
-            if (i5 == -1) {
-                i5 = 48000;
-            }
-            int i6 = qzVar.a;
-            if (er5Var == null) {
-                if (Build.VERSION.SDK_INT >= 29) {
-                    i4 = rr.h(i6, i5, nzVar);
-                } else {
-                    Object obj = wq5Var.get(Integer.valueOf(i6));
-                    i4 = ((Integer) (obj != null ? obj : 0)).intValue();
+    @Override // java.lang.Runnable
+    public final void run() {
+        int i;
+        byte b = this.a;
+        byte b2 = 3;
+        int i2 = -1;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((yz) obj).onBackPressed();
+                break;
+            case 1:
+                wj4 wj4Var = (wj4) obj;
+                ((Context) wj4Var.b).unregisterReceiver((b00) wj4Var.c);
+                break;
+            case 2:
+                b00 b00Var = (b00) obj;
+                if (b00Var.c.a) {
+                    b00Var.a.a.v1(3, false);
+                    break;
                 }
-            }
-        } else {
-            if (!np4Var.t.equals("audio/vnd.dts.uhd;profile=p2") || Build.VERSION.SDK_INT >= 33) {
-                qz qzVar2 = qz.d;
-                if (er5Var != null) {
-                    int t = i != -1 ? i : egc.t(i2);
-                    if (t != 0) {
-                        z = er5Var.contains(Integer.valueOf(t));
+                break;
+            case 3:
+                ((g00) obj).o();
+                break;
+            case 4:
+                ((r20) obj).n.n1.setVisibility(8);
+                break;
+            case 5:
+                ib6 ib6Var = (ib6) obj;
+                ib6Var.getClass();
+                if (Thread.currentThread() == ib6Var.a) {
+                    ib6Var.e(-1, new i00(b2));
+                    break;
+                }
+                break;
+            case 6:
+                ((j70) ((k70) obj).d).G();
+                break;
+            case 7:
+                nc0 nc0Var = (nc0) obj;
+                if (!nc0Var.x) {
+                    nc0Var.x = true;
+                    fz9.d(new c(nc0Var, (byte) 13));
+                    break;
+                }
+                break;
+            case 8:
+                nd0 nd0Var = (nd0) obj;
+                nd0Var.b.g3.O(true);
+                nd0Var.Y(true);
+                break;
+            case 9:
+                se0 se0Var = (se0) obj;
+                new c4b(se0Var.getContext(), se0Var.b).show();
+                break;
+            case 10:
+                try {
+                    ((Bitmap) obj).recycle();
+                    break;
+                } catch (Exception unused) {
+                    return;
+                }
+            case 11:
+                hl0 hl0Var = (hl0) obj;
+                hl0Var.o = true;
+                hl0Var.d.invalidate();
+                break;
+            case 12:
+                gl0 gl0Var = (gl0) obj;
+                if (!gl0Var.a) {
+                    hl0 hl0Var2 = gl0Var.d;
+                    Bitmap[] bitmapArr = hl0Var2.g;
+                    Canvas[] canvasArr = hl0Var2.h;
+                    hl0Var2.g = hl0Var2.f;
+                    hl0Var2.h = hl0Var2.i;
+                    hl0Var2.f = bitmapArr;
+                    hl0Var2.i = canvasArr;
+                    hl0Var2.k = false;
+                    m81 m81Var = hl0Var2.d;
+                    if (m81Var != null) {
+                        m81Var.invalidate();
+                        break;
                     }
-                } else if (i2 <= i4) {
-                    z = true;
                 }
-                if (!z) {
-                    return null;
+                break;
+            case 13:
+                em0 em0Var = ((jm0) obj).t;
+                if (em0Var != null) {
+                    em0Var.d();
+                    break;
                 }
-            } else if (i2 > 10) {
-                return null;
-            }
-            i4 = i2;
-        }
-        int i7 = Build.VERSION.SDK_INT;
-        if (i7 <= 28) {
-            if (i4 == 7) {
-                i3 = 8;
-            } else if (i4 != 3) {
-                if (i4 != 4) {
+                break;
+            case 14:
+                em0 em0Var2 = (em0) obj;
+                em0Var2.o = (Bitmap) em0Var2.n.c;
+                em0Var2.d();
+                break;
+            case 15:
+                om0 om0Var = (om0) obj;
+                int i3 = 0;
+                while (true) {
+                    if (i3 < om0Var.a.getChildCount()) {
+                        View childAt = om0Var.a.getChildAt(i3);
+                        om0Var.a.getClass();
+                        i2 = RecyclerView.S(childAt);
+                        if (i2 < 0) {
+                            i3++;
+                        } else {
+                            i = childAt.getTop();
+                        }
+                    } else {
+                        i = 0;
+                    }
                 }
-            }
-            HashSet hashSet = mv6.a;
-            if (i7 <= 26 && "fugu".equals(Build.DEVICE) && i3 == 1) {
-                i3 = 2;
-            }
-            if (i != -1 || i2 != i3) {
-                i = egc.t(i3);
-            }
-            if (i != 0) {
-                return null;
-            }
-            return Pair.create(Integer.valueOf(c), Integer.valueOf(i));
+                om0Var.a.g3.O(true);
+                va vaVar = om0Var.a;
+                if (i2 < 0) {
+                    vaVar.f3.g1(0, 0);
+                    break;
+                } else {
+                    vaVar.f3.g1(i2, i);
+                    break;
+                }
+            case 16:
+                cb cbVar = ((om0) ((nm0) obj).c).f;
+                if (cbVar != null) {
+                    cbVar.d();
+                    break;
+                }
+                break;
+            case 17:
+                ((eo0) obj).a(null);
+                break;
+            case 18:
+                ((ho0) obj).a(null);
+                break;
+            case 19:
+                ((a65) obj).a(Collections.EMPTY_LIST);
+                break;
+            case 20:
+                ((tp0) obj).invalidateSelf();
+                break;
+            case 21:
+                ((up0) obj).invalidateSelf();
+                break;
+            case 22:
+                ((wp0) obj).d();
+                break;
+            case 23:
+                jq0 jq0Var = (jq0) obj;
+                gl.r(jq0Var.b0);
+                jq0Var.N = false;
+                jq0Var.invalidate();
+                break;
+            case 24:
+                ((iq0) obj).invalidateSelf();
+                break;
+            case 25:
+                rr0 rr0Var = (rr0) obj;
+                ala alaVar = rr0Var.a0;
+                qab qabVar = rr0Var.a;
+                alaVar.a(qabVar == null ? "" : qabVar.E);
+                break;
+            case 26:
+                ((ds0) obj).f();
+                break;
+            case 27:
+            case 28:
+                ((es0) obj).c();
+                break;
+            default:
+                ((fs0) obj).a();
+                break;
         }
-        i3 = i4;
-        HashSet hashSet2 = mv6.a;
-        if (i7 <= 26) {
-            i3 = 2;
-        }
-        if (i != -1) {
-        }
-        i = egc.t(i3);
-        if (i != 0) {
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof rz)) {
-            return false;
-        }
-        rz rzVar = (rz) obj;
-        return egc.m(this.a, rzVar.a) && this.b == rzVar.b && Objects.equals(this.c, rzVar.c) && Objects.equals(this.d, rzVar.d);
-    }
-
-    public final int hashCode() {
-        return Objects.hashCode(this.d) + ((Objects.hashCode(this.c) + ((egc.n(this.a) + (this.b * 31)) * 31)) * 31);
-    }
-
-    public final String toString() {
-        return "AudioCapabilities[maxChannelCount=" + this.b + ", audioProfiles=" + this.a + ", speakerLayoutChannelMasks=" + this.c + ", spatializerChannelMasks=" + this.d + "]";
     }
 }

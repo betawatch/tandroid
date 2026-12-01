@@ -1,29 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class ne4 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ pe4 b;
-    public final /* synthetic */ int[] c;
+    public final /* synthetic */ ve4 b;
+    public final /* synthetic */ TLRPC.TL_messages_sendMultiMedia c;
+    public final /* synthetic */ Object[] d;
 
-    public /* synthetic */ ne4(pe4 pe4Var, int[] iArr, byte b) {
+    public /* synthetic */ ne4(ve4 ve4Var, TLRPC.TL_messages_sendMultiMedia tL_messages_sendMultiMedia, Object[] objArr, byte b) {
         this.a = b;
-        this.b = pe4Var;
-        this.c = iArr;
+        this.b = ve4Var;
+        this.c = tL_messages_sendMultiMedia;
+        this.d = objArr;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        int[] iArr = this.c;
-        pe4 pe4Var = this.b;
+        Object[] objArr = this.d;
+        ve4 ve4Var = this.b;
         switch (b) {
             case 0:
-                pe4Var.q.add(Integer.valueOf(iArr[0]));
+                ve4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (yba) objArr[4], ((Boolean) objArr[5]).booleanValue());
                 break;
             default:
-                pe4Var.q.remove(Integer.valueOf(iArr[0]));
+                ve4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (yba) objArr[4], ((Boolean) objArr[5]).booleanValue());
                 break;
         }
     }

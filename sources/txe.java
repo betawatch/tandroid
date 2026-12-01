@@ -1,36 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
+import android.content.Context;
+import android.content.pm.PackageManager;
+import org.telegram.messenger.a;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
 public abstract class txe {
-    public static int a(sj0 sj0Var, boolean z) {
-        int i = sj0Var.b;
-        int i2 = sj0Var.c;
-        if (!z) {
-            i2 = i;
-            i = i2;
+    public static boolean a(j56 j56Var) {
+        Context context = a.b;
+        int componentEnabledSetting = context.getPackageManager().getComponentEnabledSetting(j56Var.a(context));
+        return componentEnabledSetting == 1 || (componentEnabledSetting == 0 && j56Var == j56.h);
+    }
+
+    public static void b(j56 j56Var) {
+        Context context = a.b;
+        PackageManager packageManager = context.getPackageManager();
+        j56[] values = j56.values();
+        int length = values.length;
+        for (int i = 0; i < length; i++) {
+            j56 j56Var2 = values[i];
+            packageManager.setComponentEnabledSetting(j56Var2.a(context), j56Var2 == j56Var ? 1 : 2, 1);
         }
-        byte[][] bArr = (byte[][]) sj0Var.d;
-        int i3 = 0;
-        for (int i4 = 0; i4 < i2; i4++) {
-            byte b = -1;
-            int i5 = 0;
-            for (int i6 = 0; i6 < i; i6++) {
-                byte b2 = z ? bArr[i4][i6] : bArr[i6][i4];
-                if (b2 == b) {
-                    i5++;
-                } else {
-                    if (i5 >= 5) {
-                        i3 += i5 - 2;
-                    }
-                    i5 = 1;
-                    b = b2;
-                }
-            }
-            if (i5 >= 5) {
-                i3 = (i5 - 2) + i3;
-            }
-        }
-        return i3;
     }
 }

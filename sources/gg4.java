@@ -1,20 +1,120 @@
 // default package
 
-import android.content.Context;
+import android.app.Activity;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class gg4 extends oh5 {
-    public final si r;
+public final class gg4 extends ag4 {
+    public final /* synthetic */ hg4 F;
 
-    public gg4(Context context, trb trbVar) {
-        super(context);
-        si siVar = new si(context, true, true, true, (byte) 1);
-        this.r = siVar;
-        siVar.setGravity(xd6.a0 ? 3 : 5);
-        vsb.U(siVar, xrb.L6, trbVar);
-        siVar.setTextSize(hl.O(15.0f));
-        addView(siVar, rwe.d(-1, 18.0f, (xd6.a0 ? 3 : 5) | 48, 22.0f, 17.0f, 22.0f, 0.0f));
-        c3f.b(siVar, 0.04f, 1.2f);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gg4(hg4 hg4Var, Activity activity, e eVar) {
+        super(activity);
+        this.F = hg4Var;
+        this.E = new float[2];
+        this.r = eVar;
+        FrameLayout frameLayout = new FrameLayout(activity);
+        this.a = frameLayout;
+        int M = gl.M(8.0f);
+        int i = ctb.e7;
+        int w0 = ctb.w0(null, i, false);
+        int w02 = ctb.w0(null, i, false);
+        int i2 = ctb.i6;
+        int v = ctb.v(w02, ctb.w0(null, i2, false));
+        Drawable i0 = ctb.i0(M, M, M, M, w0, v, v);
+        wtb M2 = aub.M(i);
+        wtb p = aub.p(i, i2);
+        frameLayout.setBackground(i0);
+        aub.j(frameLayout, i0, M2, p, null);
+        frameLayout.setOnClickListener(new xf4(this, (byte) 0));
+        addView(frameLayout, uxe.d(-1, 48.0f, 55, 22.0f, 9.0f, 22.0f, 0.0f));
+        dra draVar = new dra(activity);
+        this.b = draVar;
+        draVar.setTextSize(16);
+        int i3 = ctb.G6;
+        aub.W(draVar, i3, null);
+        SpannableString spannableString = new SpannableString("t.me/folder/N3k/dImA/bIo");
+        urb urbVar = new urb();
+        urbVar.a |= 256;
+        spannableString.setSpan(new vrb(urbVar, 0), 0, spannableString.length(), 33);
+        draVar.l(spannableString, false);
+        draVar.setAlpha(1.0f);
+        frameLayout.addView(draVar, uxe.d(-1, -2.0f, 23, 20.0f, 0.0f, 40.0f, 0.0f));
+        dra draVar2 = new dra(activity);
+        this.c = draVar2;
+        draVar2.setTextSize(16);
+        aub.W(draVar2, i3, null);
+        draVar2.l(spannableString, false);
+        draVar2.setAlpha(0.0f);
+        frameLayout.addView(draVar2, uxe.d(-1, -2.0f, 23, 20.0f, 0.0f, 40.0f, 0.0f));
+        ImageView imageView = new ImageView(activity);
+        this.d = imageView;
+        imageView.setImageDrawable(getContext().getResources().getDrawable(R.drawable.ic_ab_other));
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        aub.s(imageView, ctb.r5, null, PorterDuff.Mode.SRC_IN);
+        imageView.setAlpha(0.0f);
+        imageView.setVisibility(8);
+        imageView.setContentDescription(ve6.M0(2131754834, null));
+        imageView.setOnClickListener(new xf4(this, (byte) 1));
+        frameLayout.addView(imageView, uxe.d(40, 40.0f, 21, 4.0f, 4.0f, 4.0f, 4.0f));
+        zf4 zf4Var = new zf4(activity);
+        this.e = zf4Var;
+        addView(zf4Var, uxe.d(-1, 42.0f, 55, 22.0f, 69.0f, 22.0f, 0.0f));
+        wb wbVar = new wb(activity, (byte) 19);
+        this.f = wbVar;
+        wbVar.setGravity(17);
+        int i4 = ctb.Ji;
+        aub.X(wbVar, i4, null);
+        wbVar.setBackground(ctb.Y(822083583, 8, 8));
+        wbVar.setTypeface(gl.o());
+        wbVar.setTextSize(14.0f);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        spannableStringBuilder.append((CharSequence) "..").setSpan(new zn2(0, activity.getDrawable(R.drawable.msg_copy_filled)), 0, 1, 0);
+        spannableStringBuilder.setSpan(new rg3(gl.M(8.0f)), 1, 2, 0);
+        spannableStringBuilder.append((CharSequence) ve6.M0(2131748672, null));
+        spannableStringBuilder.append((CharSequence) ".").setSpan(new rg3(gl.M(5.0f)), spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 0);
+        wbVar.setText(spannableStringBuilder);
+        wbVar.setOnClickListener(new xf4(this, (byte) 2));
+        wbVar.setAlpha(0.0f);
+        wbVar.setVisibility(8);
+        zf4Var.addView(wbVar, uxe.e(-1, -1, 3));
+        wb wbVar2 = new wb(activity, (byte) 20);
+        this.h = wbVar2;
+        wbVar2.setGravity(17);
+        aub.X(wbVar2, i4, null);
+        wbVar2.setBackground(ctb.Y(822083583, 8, 8));
+        wbVar2.setTypeface(gl.o());
+        wbVar2.setTextSize(14.0f);
+        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
+        spannableStringBuilder2.append((CharSequence) "..").setSpan(new zn2(0, activity.getDrawable(R.drawable.msg_share_filled)), 0, 1, 0);
+        spannableStringBuilder2.setSpan(new rg3(gl.M(8.0f)), 1, 2, 0);
+        spannableStringBuilder2.append((CharSequence) ve6.M0(2131748671, null));
+        spannableStringBuilder2.append((CharSequence) ".").setSpan(new rg3(gl.M(5.0f)), spannableStringBuilder2.length() - 1, spannableStringBuilder2.length(), 0);
+        wbVar2.setText(spannableStringBuilder2);
+        wbVar2.setOnClickListener(new xf4(this, (byte) 3));
+        wbVar2.setAlpha(0.0f);
+        wbVar2.setVisibility(8);
+        zf4Var.addView(wbVar2, uxe.e(-1, -1, 5));
+        TextView textView = new TextView(activity);
+        this.n = textView;
+        textView.setGravity(17);
+        aub.X(textView, i4, null);
+        textView.setBackground(ctb.Y(822083583, 8, 8));
+        textView.setTypeface(gl.o());
+        textView.setTextSize(14.0f);
+        textView.setText("Generate Invite Link");
+        textView.setOnClickListener(new i10(this, (byte) 6));
+        textView.setAlpha(1.0f);
+        textView.setVisibility(0);
+        zf4Var.addView(textView, uxe.c(-1.0f, -1));
     }
 }

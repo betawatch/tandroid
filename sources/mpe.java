@@ -1,19 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class mpe implements cu7 {
-    public static final mpe a = new mpe();
+import java.util.concurrent.TimeUnit;
 
-    static {
-        irb.z(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, new hpd(1)), 2)), 3)), 4)));
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public abstract class mpe {
+    public static final long a(long j) {
+        long j2 = (j << 1) + 1;
+        int i = kt3.d;
+        int i2 = mt3.a;
+        return j2;
     }
 
-    @Override // x34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static final long b(long j) {
+        long j2 = j << 1;
+        int i = kt3.d;
+        int i2 = mt3.a;
+        return j2;
+    }
+
+    public static final long c(int i, ot3 ot3Var) {
+        if (ot3Var.compareTo(ot3.d) > 0) {
+            return d(i, ot3Var);
         }
-        throw null;
+        return b(TimeUnit.NANOSECONDS.convert(i, ot3Var.a));
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:11:0x0035, code lost:
+    
+        if (r5 > 4611686018427387903L) goto L12;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static final long d(long j, ot3 ot3Var) {
+        TimeUnit timeUnit = ot3Var.a;
+        TimeUnit timeUnit2 = TimeUnit.NANOSECONDS;
+        long convert = timeUnit.convert(4611686018426999999L, timeUnit2);
+        if ((-convert) <= j && j <= convert) {
+            return b(timeUnit2.convert(j, timeUnit));
+        }
+        long convert2 = TimeUnit.MILLISECONDS.convert(j, timeUnit);
+        long j2 = convert2 >= -4611686018427387903L ? 4611686018427387903L : -4611686018427387903L;
+        convert2 = j2;
+        return a(convert2);
     }
 }

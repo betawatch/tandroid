@@ -1,92 +1,104 @@
 // default package
 
-import java.util.List;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public class zl0 implements ml0 {
+    public final ysb a;
+    public yl0 b;
+    public yl0 c;
+    public yl0 d;
+    public yl0 e;
+    public float f;
+    public float h;
+    public float n;
+    public float r;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class zl0 implements p84 {
-    public final /* synthetic */ byte a;
-    public final eqa b;
+    public zl0(ysb ysbVar) {
+        this.a = ysbVar;
+        float O = gl.O(1.0f);
+        float O2 = gl.O(0.33333334f);
+        this.n = O;
+        this.r = O2;
+        float O3 = gl.O(1.0f);
+        float O4 = gl.O(0.6666667f);
+        this.f = O3;
+        this.h = O4;
+    }
 
-    public zl0(byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = new eqa(35152, 2, "image/png");
-                break;
-            default:
-                this.b = new eqa(16973, 2, "image/bmp");
-                break;
+    @Override // ml0
+    public final int K1() {
+        return a(this.e);
+    }
+
+    @Override // ml0
+    public int V() {
+        return a(this.c);
+    }
+
+    public final int a(yl0 yl0Var) {
+        boolean z = false;
+        if (yl0Var == null) {
+            return 0;
         }
-    }
-
-    @Override // p84
-    public final p84 a() {
-        byte b = this.a;
-        return this;
-    }
-
-    @Override // p84
-    public final int b(q84 q84Var, w11 w11Var) {
-        byte b = this.a;
-        eqa eqaVar = this.b;
-        switch (b) {
+        ysb ysbVar = this.a;
+        if ((ysbVar instanceof d73) || (ysbVar == null ? ctb.I.o() : ysbVar.b())) {
+            z = true;
         }
-        return eqaVar.b(q84Var, w11Var);
+        return yl0Var.l(ysbVar, z);
     }
 
-    @Override // p84
-    public final boolean c(q84 q84Var) {
-        byte b = this.a;
-        eqa eqaVar = this.b;
-        switch (b) {
-        }
-        return eqaVar.c(q84Var);
+    public float b() {
+        return this.r;
     }
 
-    @Override // p84
-    public final void d(long j, long j2) {
-        byte b = this.a;
-        eqa eqaVar = this.b;
-        switch (b) {
-            case 0:
-                eqaVar.d(j, j2);
-                break;
-            default:
-                eqaVar.d(j, j2);
-                break;
-        }
+    public float c() {
+        return this.n;
     }
 
-    @Override // p84
-    public final List e() {
-        byte b = this.a;
-        qq5 qq5Var = sq5.b;
-        return yc9.e;
+    public final void d(int i, int i2) {
+        this.b = new xl0(i2, i, (byte) 0);
     }
 
-    @Override // p84
-    public final void f(r84 r84Var) {
-        byte b = this.a;
-        eqa eqaVar = this.b;
-        switch (b) {
-            case 0:
-                eqaVar.f(r84Var);
-                break;
-            default:
-                eqaVar.f(r84Var);
-                break;
-        }
+    public final void e(int i, int i2) {
+        this.d = new xl0(i2, i, (byte) 0);
     }
 
-    @Override // p84
-    public final void release() {
-        byte b = this.a;
+    public final void f(int i, int i2) {
+        this.c = new xl0(i2, i, (byte) 0);
     }
 
-    private final void g() {
+    @Override // ml0
+    public int g0() {
+        return 0;
     }
 
-    private final void h() {
+    @Override // ml0
+    public float g1() {
+        return 0.0f;
+    }
+
+    @Override // ml0
+    public int h1() {
+        return 0;
+    }
+
+    @Override // ml0
+    public int r1() {
+        return a(this.b);
+    }
+
+    @Override // ml0
+    public int u0() {
+        return a(this.d);
+    }
+
+    @Override // ml0
+    public final float w0() {
+        return -1.0f;
+    }
+
+    @Override // ml0
+    public final float y0() {
+        return -1.0f;
     }
 }

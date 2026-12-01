@@ -1,47 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class fje extends wje {
-    public final int d;
-    public final int e;
+public final class fje implements gv7 {
+    public static final fje a = new fje();
 
-    public fje(byte[] bArr, int i, int i2) {
-        super(bArr);
-        wje.n(i, i + i2, bArr.length);
-        this.d = i;
-        this.e = i2;
+    static {
+        nsb.z(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, new ogd(1)), 2)));
     }
 
-    @Override // wje
-    public final byte h(int i) {
-        int i2 = this.e;
-        if (((i2 - (i + 1)) | i) >= 0) {
-            return this.b[this.d + i];
+    @Override // u44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (i < 0) {
-            throw new ArrayIndexOutOfBoundsException(jl9.j(i, "Index < 0: "));
-        }
-        throw new ArrayIndexOutOfBoundsException(b00.h(i, i2, "Index > length: ", ", "));
-    }
-
-    @Override // wje
-    public final byte i(int i) {
-        return this.b[this.d + i];
-    }
-
-    @Override // wje
-    public final int j() {
-        return this.d;
-    }
-
-    @Override // wje
-    public final int k() {
-        return this.e;
-    }
-
-    @Override // wje
-    public final void l(int i, byte[] bArr) {
-        System.arraycopy(this.b, this.d, bArr, 0, i);
+        throw null;
     }
 }

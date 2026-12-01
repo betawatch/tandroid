@@ -1,92 +1,10 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.view.animation.OvershootInterpolator;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class wib extends View {
-    public static final /* synthetic */ int h = 0;
-    public String a;
-    public Drawable b;
-    public boolean c;
-    public int d;
-    public final mm e;
-    public final /* synthetic */ xib f;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wib(xib xibVar, Context context) {
-        super(context);
-        this.f = xibVar;
-        this.d = 0;
-        this.e = new mm(350L, this, new OvershootInterpolator(5.0f));
-    }
-
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float e = ((1.0f - this.e.e(false, isPressed() ? 1.0f : 0.0f)) * 0.2f) + 0.8f;
-        if (this.b != null) {
-            int width = getWidth() / 2;
-            int paddingTop = (getPaddingTop() + (getHeight() - getPaddingBottom())) / 2;
-            this.b.setBounds(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
-            canvas.scale(e, e, width, paddingTop);
-            Drawable drawable = this.b;
-            if (drawable instanceof wl) {
-                ((wl) drawable).p(System.currentTimeMillis());
-            }
-            this.b.draw(canvas);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        Drawable drawable = this.b;
-        if (drawable instanceof wl) {
-            ((wl) drawable).b(this);
-        }
-        this.c = true;
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        Drawable drawable = this.b;
-        if (drawable instanceof wl) {
-            ((wl) drawable).o(this);
-        }
-        this.c = false;
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        setPadding(hl.M(3.0f), hl.M((this.d == 0 ? 0.0f : 6.66f) + 3.0f), hl.M(3.0f), hl.M((this.d != 0 ? 0.0f : 6.66f) + 3.0f));
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(hl.M(44.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hl.M(52.0f), TLObject.FLAG_30));
-    }
-
-    public void setDirection(int i) {
-        this.d = i;
-        invalidate();
-    }
-
-    public void setImageDrawable(Drawable drawable) {
-        Drawable drawable2 = this.b;
-        if (drawable2 instanceof wl) {
-            ((wl) drawable2).o(this);
-        }
-        this.b = drawable;
-        if ((drawable instanceof wl) && this.c) {
-            ((wl) drawable).b(this);
-        }
-    }
-
-    @Override // android.view.View
-    public void setPressed(boolean z) {
-        super.setPressed(z);
-        invalidate();
-    }
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class wib extends j4f {
+    public static final wib b = new wib();
+    public static final wib c = new wib();
+    public static final wib d = new wib();
+    public static final wib e = new wib();
 }

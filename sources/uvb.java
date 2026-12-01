@@ -1,161 +1,84 @@
 // default package
 
-import j$.util.Objects;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class uvb {
-    public static final String g;
-    public static final String h;
-    public static final String i;
-    public static final String j;
-    public static final String k;
-    public static final String l;
-    public static final String m;
-    public Object a;
-    public Object b;
-    public int c;
-    public long d;
-    public long e;
-    public boolean f;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class uvb extends yc2 {
+    public final GestureDetector Md;
+    public final kl Nd;
+    public final kl Od;
+    public final /* synthetic */ int Pd;
+    public final /* synthetic */ vvb Qd;
 
-    static {
-        String str = egc.a;
-        g = "0";
-        h = "1";
-        i = "2";
-        j = "3";
-        k = "4";
-        l = "5";
-        m = "6";
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public uvb(vvb vvbVar, Context context, int i, ysb ysbVar, Context context2, int i2) {
+        super(context, i, false, null, ysbVar);
+        this.Qd = vvbVar;
+        this.Pd = i2;
+        this.Md = new GestureDetector(context2, new dn3(this, (byte) 2));
+        q53 q53Var = q53.g;
+        this.Nd = new kl(this, 180L, q53Var, 0);
+        this.Od = new kl(this, 180L, q53Var, 0);
     }
 
-    public uvb() {
-        ea eaVar = ea.c;
-    }
-
-    public final long a(int i2, int i3) {
-        ca a = ea.c.a(i2);
-        if (a.a != -1) {
-            return a.e[i3];
-        }
-        return -9223372036854775807L;
-    }
-
-    public final int b(long j2) {
-        ca a;
-        int i2;
-        ea eaVar = ea.c;
-        long j3 = this.d;
-        int i3 = eaVar.a;
-        if (j2 != Long.MIN_VALUE && (j3 == -9223372036854775807L || j2 < j3)) {
-            int i4 = 0;
-            while (i4 < i3) {
-                eaVar.a(i4).getClass();
-                eaVar.a(i4).getClass();
-                if (0 > j2 && ((i2 = (a = eaVar.a(i4)).a) == -1 || a.a(-1) < i2)) {
-                    break;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        int v0;
+        int v02;
+        a87 messageObject = getMessageObject();
+        kl klVar = this.Od;
+        kl klVar2 = this.Nd;
+        bc0 bc0Var = this.B7;
+        if (messageObject == null || getMessageObject().e1 < 0) {
+            klVar2.a(bc0Var.b(), false);
+            boolean z = bc0Var.g;
+            int i = bc0Var.e;
+            if (z) {
+                atb i2 = ctb.I.i(false);
+                i = ctb.B(ctb.I, i2 != null ? i2.c : 0, i);
+            }
+            klVar.a(i, false);
+        } else {
+            int i3 = getMessageObject().e1;
+            if (i3 >= 14) {
+                wf7 wf7Var = fg7.s1(bgc.t0).F3;
+                vf7 d = wf7Var != null ? wf7Var.d(i3) : null;
+                if (d != null) {
+                    int f = d.f();
+                    v0 = ctb.v0(ctb.p8[bc0.e(f)], this.dc);
+                    v02 = ctb.v0(ctb.q8[bc0.e(f)], this.dc);
+                } else {
+                    long j = i3;
+                    v0 = ctb.v0(ctb.p8[bc0.d(j)], this.dc);
+                    v02 = ctb.v0(ctb.q8[bc0.d(j)], this.dc);
                 }
-                i4++;
+            } else {
+                long j2 = i3;
+                v0 = ctb.v0(ctb.p8[bc0.d(j2)], this.dc);
+                v02 = ctb.v0(ctb.q8[bc0.d(j2)], this.dc);
             }
-            if (i4 < i3) {
-                if (j3 != -9223372036854775807L) {
-                    eaVar.a(i4).getClass();
-                    if (0 <= j3) {
-                    }
-                }
-                return i4;
-            }
+            bc0Var.h(klVar2.a(v0, false), klVar.a(v02, false));
         }
-        return -1;
+        if (getAvatarImage() != null && getAvatarImage().O0 != 0.0f) {
+            getAvatarImage().i0(getAvatarImage().L0, (getMeasuredHeight() - getAvatarImage().O0) - gl.M(4.0f), getAvatarImage().N0, getAvatarImage().O0);
+            getAvatarImage().q0((int) (getAvatarImage().O0 / 2.0f));
+            getAvatarImage().h(canvas, null);
+        } else if (this.Pd == 2) {
+            invalidate();
+        }
+        super.dispatchDraw(canvas);
     }
 
-    public final int c(long j2) {
-        int i2;
-        ea eaVar = ea.c;
-        int i3 = eaVar.a;
-        int i4 = i3 - 1;
-        if (i4 == i3 - 1) {
-            eaVar.a(i4).getClass();
+    @Override // yc2, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (this.Qd.a()) {
+            return super.onTouchEvent(motionEvent);
         }
-        while (i4 >= 0 && j2 != Long.MIN_VALUE) {
-            eaVar.a(i4).getClass();
-            if (j2 >= 0) {
-                break;
-            }
-            i4--;
-        }
-        if (i4 >= 0) {
-            ca a = eaVar.a(i4);
-            int i5 = a.a;
-            if (i5 != -1) {
-                while (i2 < i5) {
-                    int i6 = a.d[i2];
-                    i2 = (i6 == 0 || i6 == 1) ? 0 : i2 + 1;
-                }
-            }
-            return i4;
-        }
-        return -1;
-    }
-
-    public final long d(int i2) {
-        ea.c.a(i2).getClass();
-        return 0L;
-    }
-
-    public final int e(int i2) {
-        return ea.c.a(i2).a(-1);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || !uvb.class.equals(obj.getClass())) {
-            return false;
-        }
-        uvb uvbVar = (uvb) obj;
-        if (!Objects.equals(this.a, uvbVar.a) || !Objects.equals(this.b, uvbVar.b) || this.c != uvbVar.c || this.d != uvbVar.d || this.e != uvbVar.e || this.f != uvbVar.f) {
-            return false;
-        }
-        ea eaVar = ea.c;
-        return eaVar.equals(eaVar);
-    }
-
-    public final boolean f(int i2) {
-        ea eaVar = ea.c;
-        int i3 = eaVar.a;
-        if (i2 != i3 - 1 || i2 != i3 - 1) {
-            return false;
-        }
-        eaVar.a(i2).getClass();
-        return false;
-    }
-
-    public final boolean g(int i2) {
-        ea.c.a(i2).getClass();
-        return false;
-    }
-
-    public final void h(Object obj, Object obj2, int i2, long j2, long j3, boolean z) {
-        ea eaVar = ea.c;
-        this.a = obj;
-        this.b = obj2;
-        this.c = i2;
-        this.d = j2;
-        this.e = j3;
-        this.f = z;
-    }
-
-    public final int hashCode() {
-        Object obj = this.a;
-        int hashCode = (lq7.t3 + (obj == null ? 0 : obj.hashCode())) * 31;
-        Object obj2 = this.b;
-        int hashCode2 = (((hashCode + (obj2 != null ? obj2.hashCode() : 0)) * 31) + this.c) * 31;
-        long j2 = this.d;
-        int i2 = (hashCode2 + ((int) (j2 ^ (j2 >>> 32)))) * 31;
-        long j3 = this.e;
-        return ea.c.hashCode() + ((((i2 + ((int) (j3 ^ (j3 >>> 32)))) * 31) + (this.f ? 1 : 0)) * 31);
+        this.Md.onTouchEvent(motionEvent);
+        return true;
     }
 }

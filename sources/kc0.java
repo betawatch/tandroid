@@ -1,55 +1,38 @@
 // default package
 
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class kc0 implements f96, hf3 {
-    public final ImageReceiver a;
-    public final rb0 b;
-    public long c;
-    public boolean d;
-    public final /* synthetic */ lc0 e;
+public abstract class kc0 {
+    public final jc0 a = new jc0(this, 0);
+    public final nr7 b = nr7.f(bgc.t0);
+    public final TLObject c;
+    public final int d;
+    public final int e;
+    public mc0 f;
+    public boolean g;
 
-    public kc0(lc0 lc0Var, View view) {
-        this.e = lc0Var;
-        ImageReceiver imageReceiver = new ImageReceiver(view);
-        this.a = imageReceiver;
-        imageReceiver.q0(lc0Var.e / 2);
-        rb0 rb0Var = new rb0((trb) null);
-        this.b = rb0Var;
-        rb0Var.s(hl.M(22.0f));
+    public kc0(int i, int i2, TLObject tLObject) {
+        this.c = tLObject;
+        this.d = i;
+        this.e = i2;
     }
 
-    @Override // hf3
-    public final void a() {
-        if (this.d) {
-            this.d = false;
-            this.a.K();
+    public void a() {
+        fg7.s1(bgc.t0).e3(this.d, ((TLRPC.Chat) this.c).id, false);
+    }
+
+    public void b(Object... objArr) {
+        boolean z;
+        TLRPC.ChatFull chatFull = (TLRPC.ChatFull) objArr[0];
+        if (chatFull != null && chatFull.id == ((TLRPC.Chat) this.c).id && (z = this.g)) {
+            if (z) {
+                this.g = false;
+                this.b.n(this.a, this.e);
+            }
+            this.f.accept(chatFull);
         }
-        this.c = 0L;
-    }
-
-    @Override // f96
-    public final int b(boolean z) {
-        if (z) {
-            return 0;
-        }
-        return -this.e.f;
-    }
-
-    public final boolean equals(Object obj) {
-        return (obj instanceof kc0) && this.c == ((kc0) obj).c;
-    }
-
-    @Override // f96
-    public final int getHeight() {
-        return this.e.e;
-    }
-
-    @Override // f96
-    public final int getWidth() {
-        return this.e.e;
     }
 }

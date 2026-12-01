@@ -6,24 +6,24 @@ import android.os.IInterface;
 import android.os.Parcel;
 import androidx.car.app.hardware.ICarHardwareResult;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
 public interface ICarHardwareHost extends IInterface {
     public static final String DESCRIPTOR = "androidx$car$app$hardware$ICarHardwareHost".replace('$', '.');
 
-    void getCarHardwareResult(int i, i31 i31Var, ICarHardwareResult iCarHardwareResult);
+    void getCarHardwareResult(int i, t31 t31Var, ICarHardwareResult iCarHardwareResult);
 
-    void subscribeCarHardwareResult(int i, i31 i31Var, ICarHardwareResult iCarHardwareResult);
+    void subscribeCarHardwareResult(int i, t31 t31Var, ICarHardwareResult iCarHardwareResult);
 
-    void unsubscribeCarHardwareResult(int i, i31 i31Var);
+    void unsubscribeCarHardwareResult(int i, t31 t31Var);
 
-    /* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+    /* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
     public static abstract class Stub extends Binder implements ICarHardwareHost {
         static final int TRANSACTION_getCarHardwareResult = 2;
         static final int TRANSACTION_subscribeCarHardwareResult = 3;
         static final int TRANSACTION_unsubscribeCarHardwareResult = 4;
 
-        /* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+        /* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
         private static class Proxy implements ICarHardwareHost {
             private IBinder mRemote;
 
@@ -37,15 +37,15 @@ public interface ICarHardwareHost extends IInterface {
             }
 
             @Override // androidx.car.app.hardware.ICarHardwareHost
-            public void getCarHardwareResult(int i, i31 i31Var, ICarHardwareResult iCarHardwareResult) {
+            public void getCarHardwareResult(int i, t31 t31Var, ICarHardwareResult iCarHardwareResult) {
                 Parcel obtain = Parcel.obtain();
                 Parcel obtain2 = Parcel.obtain();
                 try {
                     obtain.writeInterfaceToken(ICarHardwareHost.DESCRIPTOR);
                     obtain.writeInt(i);
-                    if (i31Var != null) {
+                    if (t31Var != null) {
                         obtain.writeInt(1);
-                        i31Var.writeToParcel(obtain, 0);
+                        t31Var.writeToParcel(obtain, 0);
                     } else {
                         obtain.writeInt(0);
                     }
@@ -63,15 +63,15 @@ public interface ICarHardwareHost extends IInterface {
             }
 
             @Override // androidx.car.app.hardware.ICarHardwareHost
-            public void subscribeCarHardwareResult(int i, i31 i31Var, ICarHardwareResult iCarHardwareResult) {
+            public void subscribeCarHardwareResult(int i, t31 t31Var, ICarHardwareResult iCarHardwareResult) {
                 Parcel obtain = Parcel.obtain();
                 Parcel obtain2 = Parcel.obtain();
                 try {
                     obtain.writeInterfaceToken(ICarHardwareHost.DESCRIPTOR);
                     obtain.writeInt(i);
-                    if (i31Var != null) {
+                    if (t31Var != null) {
                         obtain.writeInt(1);
-                        i31Var.writeToParcel(obtain, 0);
+                        t31Var.writeToParcel(obtain, 0);
                     } else {
                         obtain.writeInt(0);
                     }
@@ -85,15 +85,15 @@ public interface ICarHardwareHost extends IInterface {
             }
 
             @Override // androidx.car.app.hardware.ICarHardwareHost
-            public void unsubscribeCarHardwareResult(int i, i31 i31Var) {
+            public void unsubscribeCarHardwareResult(int i, t31 t31Var) {
                 Parcel obtain = Parcel.obtain();
                 Parcel obtain2 = Parcel.obtain();
                 try {
                     obtain.writeInterfaceToken(ICarHardwareHost.DESCRIPTOR);
                     obtain.writeInt(i);
-                    if (i31Var != null) {
+                    if (t31Var != null) {
                         obtain.writeInt(1);
-                        i31Var.writeToParcel(obtain, 0);
+                        t31Var.writeToParcel(obtain, 0);
                     } else {
                         obtain.writeInt(0);
                     }
@@ -129,19 +129,19 @@ public interface ICarHardwareHost extends IInterface {
                 return true;
             }
             if (i == 2) {
-                getCarHardwareResult(parcel.readInt(), parcel.readInt() != 0 ? i31.CREATOR.createFromParcel(parcel) : null, ICarHardwareResult.Stub.asInterface(parcel.readStrongBinder()));
+                getCarHardwareResult(parcel.readInt(), parcel.readInt() != 0 ? t31.CREATOR.createFromParcel(parcel) : null, ICarHardwareResult.Stub.asInterface(parcel.readStrongBinder()));
                 parcel2.writeNoException();
                 return true;
             }
             if (i == 3) {
-                subscribeCarHardwareResult(parcel.readInt(), parcel.readInt() != 0 ? i31.CREATOR.createFromParcel(parcel) : null, ICarHardwareResult.Stub.asInterface(parcel.readStrongBinder()));
+                subscribeCarHardwareResult(parcel.readInt(), parcel.readInt() != 0 ? t31.CREATOR.createFromParcel(parcel) : null, ICarHardwareResult.Stub.asInterface(parcel.readStrongBinder()));
                 parcel2.writeNoException();
                 return true;
             }
             if (i != 4) {
                 return super.onTransact(i, parcel, parcel2, i2);
             }
-            unsubscribeCarHardwareResult(parcel.readInt(), parcel.readInt() != 0 ? i31.CREATOR.createFromParcel(parcel) : null);
+            unsubscribeCarHardwareResult(parcel.readInt(), parcel.readInt() != 0 ? t31.CREATOR.createFromParcel(parcel) : null);
             parcel2.writeNoException();
             return true;
         }
@@ -152,7 +152,7 @@ public interface ICarHardwareHost extends IInterface {
         }
     }
 
-    /* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+    /* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
     public static class Default implements ICarHardwareHost {
         @Override // android.os.IInterface
         public IBinder asBinder() {
@@ -160,15 +160,15 @@ public interface ICarHardwareHost extends IInterface {
         }
 
         @Override // androidx.car.app.hardware.ICarHardwareHost
-        public void unsubscribeCarHardwareResult(int i, i31 i31Var) {
+        public void unsubscribeCarHardwareResult(int i, t31 t31Var) {
         }
 
         @Override // androidx.car.app.hardware.ICarHardwareHost
-        public void getCarHardwareResult(int i, i31 i31Var, ICarHardwareResult iCarHardwareResult) {
+        public void getCarHardwareResult(int i, t31 t31Var, ICarHardwareResult iCarHardwareResult) {
         }
 
         @Override // androidx.car.app.hardware.ICarHardwareHost
-        public void subscribeCarHardwareResult(int i, i31 i31Var, ICarHardwareResult iCarHardwareResult) {
+        public void subscribeCarHardwareResult(int i, t31 t31Var, ICarHardwareResult iCarHardwareResult) {
         }
     }
 }

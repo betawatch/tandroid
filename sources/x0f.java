@@ -1,18 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class x0f implements cu7 {
-    public static final x0f a = new x0f();
+public final class x0f extends lce {
+    private static final x0f zzb;
+    private int zzd;
+    private int zze;
 
     static {
-        irb.z(irb.q(mrd.class, irb.u(irb.q(mrd.class, new hpd(1)), 2)));
+        x0f x0fVar = new x0f();
+        zzb = x0fVar;
+        lce.k(x0f.class, x0fVar);
     }
 
-    @Override // x34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static x0f n() {
+        return zzb;
+    }
+
+    @Override // lce
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new dle(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", g1e.i});
+        }
+        if (i2 == 3) {
+            return new x0f();
+        }
+        if (i2 == 4) {
+            return new mzd(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
         }
         throw null;
     }

@@ -1,107 +1,63 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
-import sun.misc.Unsafe;
+import android.os.ParcelFileDescriptor;
+import androidx.datastore.core.NativeSharedCounter;
+import java.io.File;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class jm7 extends c8a implements hm7 {
-    public static final /* synthetic */ AtomicReferenceFieldUpdater h = AtomicReferenceFieldUpdater.newUpdater(jm7.class, Object.class, "owner$volatile");
-    public static final /* synthetic */ long i = ex.a.objectFieldOffset(jm7.class.getDeclaredField("owner$volatile"));
-    private volatile /* synthetic */ Object owner$volatile = gkd.a;
+public final class jm7 extends d26 implements rt4 {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ mm7 c;
 
-    public final boolean c() {
-        return Math.max(ex.a.getIntVolatile(this, c8a.e), 0) == 0;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ jm7(mm7 mm7Var, byte b) {
+        super(0);
+        this.b = b;
+        this.c = mm7Var;
     }
 
-    public final Object d(kx2 kx2Var) {
-        boolean e = e();
-        edc edcVar = edc.a;
-        if (!e) {
-            xa1 a = szd.a(pue.a(kx2Var));
-            try {
-                a(new im7(this, a));
-                Object q = a.q();
-                gy2 gy2Var = gy2.a;
-                if (q != gy2Var) {
-                    q = edcVar;
-                }
-                if (q == gy2Var) {
-                    return q;
-                }
-            } catch (Throwable th) {
-                a.z();
-                throw th;
-            }
-        }
-        return edcVar;
-    }
-
-    public final boolean e() {
-        jm7 jm7Var;
-        while (true) {
-            Unsafe unsafe = ex.a;
-            long j = c8a.e;
-            int intVolatile = unsafe.getIntVolatile(this, j);
-            if (intVolatile > 1) {
-                while (true) {
-                    Unsafe unsafe2 = ex.a;
-                    long j2 = c8a.e;
-                    int intVolatile2 = unsafe2.getIntVolatile(this, j2);
-                    if (intVolatile2 <= 1) {
-                        jm7Var = this;
-                        break;
-                    }
-                    jm7 jm7Var2 = this;
-                    jm7Var = jm7Var2;
-                    if (!unsafe2.compareAndSwapInt(jm7Var2, j2, intVolatile2, 1)) {
-                        this = jm7Var;
-                    }
-                }
-            } else {
-                jm7Var = this;
-                if (intVolatile <= 0) {
-                    return false;
-                }
-                if (unsafe.compareAndSwapInt(jm7Var, j, intVolatile, intVolatile - 1)) {
-                    unsafe.putObjectVolatile(jm7Var, i, (Object) null);
-                    return true;
-                }
-            }
-            this = jm7Var;
-        }
-    }
-
-    public final void f(Object obj) {
-        while (this.c()) {
-            Unsafe unsafe = ex.a;
-            long j = i;
-            Object objectVolatile = unsafe.getObjectVolatile(this, j);
-            sy5 sy5Var = gkd.a;
-            if (objectVolatile != sy5Var) {
-                if (objectVolatile != obj && obj != null) {
-                    throw new IllegalStateException(("This mutex is locked by " + objectVolatile + ", but " + obj + " is expected").toString());
-                }
-                while (true) {
-                    Unsafe unsafe2 = ex.a;
-                    jm7 jm7Var = this;
-                    if (unsafe2.compareAndSwapObject(jm7Var, i, objectVolatile, sy5Var)) {
-                        jm7Var.b();
-                        return;
-                    } else {
-                        if (unsafe2.getObjectVolatile(jm7Var, j) != objectVolatile) {
-                            this = jm7Var;
-                            break;
+    @Override // rt4
+    public final Object invoke() {
+        ParcelFileDescriptor parcelFileDescriptor;
+        byte b = this.b;
+        mm7 mm7Var = this.c;
+        switch (b) {
+            case 0:
+                System.loadLibrary("datastore_shared_counter");
+                File file = new File(mm7Var.b.getAbsolutePath() + mm7Var.e);
+                mm7.f(file);
+                try {
+                    parcelFileDescriptor = ParcelFileDescriptor.open(file, 939524096);
+                    try {
+                        int fd = parcelFileDescriptor.getFd();
+                        NativeSharedCounter nativeSharedCounter = wja.b;
+                        if (nativeSharedCounter.nativeTruncateFile(fd) != 0) {
+                            throw new IOException("Failed to truncate counter file");
                         }
-                        this = jm7Var;
+                        long nativeCreateSharedCounter = nativeSharedCounter.nativeCreateSharedCounter(fd);
+                        if (nativeCreateSharedCounter < 0) {
+                            throw new IOException("Failed to mmap counter file");
+                        }
+                        wja wjaVar = new wja(nativeCreateSharedCounter);
+                        parcelFileDescriptor.close();
+                        return wjaVar;
+                    } catch (Throwable th) {
+                        th = th;
+                        if (parcelFileDescriptor != null) {
+                            parcelFileDescriptor.close();
+                        }
+                        throw th;
                     }
+                } catch (Throwable th2) {
+                    th = th2;
+                    parcelFileDescriptor = null;
                 }
-            }
+            default:
+                File file2 = new File(mm7Var.b.getAbsolutePath() + mm7Var.d);
+                mm7.f(file2);
+                return file2;
         }
-        llb.g("This mutex is not locked");
-    }
-
-    public final String toString() {
-        return "Mutex@" + x93.a(this) + "[isLocked=" + c() + ",owner=" + ex.a.getObjectVolatile(this, i) + ']';
     }
 }

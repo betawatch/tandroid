@@ -1,204 +1,110 @@
 // default package
 
-import android.content.res.ColorStateList;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.PorterDuff;
-import android.graphics.Rect;
-import android.graphics.Region;
-import android.graphics.drawable.Drawable;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.tgnet.NativeByteBuffer;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class gs3 extends Drawable implements Drawable.Callback {
-    public Drawable a;
-    public boolean b;
+public final /* synthetic */ class gs3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vi7 b;
+    public final /* synthetic */ hs3 c;
 
-    public final void a(Canvas canvas) {
-        this.a.draw(canvas);
+    public /* synthetic */ gs3(vi7 vi7Var, hs3 hs3Var, byte b) {
+        this.a = b;
+        this.b = vi7Var;
+        this.c = hs3Var;
     }
 
-    public final void b(float f, float f2) {
-        this.a.setHotspot(f, f2);
-    }
-
-    public final void c(int i, int i2, int i3, int i4) {
-        this.a.setHotspotBounds(i, i2, i3, i4);
-    }
-
-    public final boolean d(boolean z, boolean z2) {
-        return super.setVisible(z, z2) || this.a.setVisible(z, z2);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        if (this.b) {
-            a(canvas);
+    @Override // java.lang.Runnable
+    public final void run() {
+        SQLiteDatabase sQLiteDatabase;
+        SQLiteDatabase sQLiteDatabase2;
+        byte b = this.a;
+        int i = 0;
+        SQLitePreparedStatement sQLitePreparedStatement = null;
+        hs3 hs3Var = this.c;
+        vi7 vi7Var = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    try {
+                        sQLiteDatabase2 = vi7Var.b;
+                    } catch (Exception e) {
+                        ae4.g(e, true);
+                        if (sQLitePreparedStatement == null) {
+                            return;
+                        }
+                    }
+                    if (sQLiteDatabase2 != null) {
+                        sQLitePreparedStatement = sQLiteDatabase2.executeFast("REPLACE INTO story_drafts VALUES (?, ?, ?, ?)");
+                        sQLitePreparedStatement.requery();
+                        NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(true);
+                        hs3Var.b(nativeByteBuffer);
+                        NativeByteBuffer nativeByteBuffer2 = new NativeByteBuffer(nativeByteBuffer.length());
+                        hs3Var.b(nativeByteBuffer2);
+                        sQLitePreparedStatement.bindLong(1, hs3Var.a);
+                        sQLitePreparedStatement.bindLong(2, hs3Var.b);
+                        sQLitePreparedStatement.bindByteBuffer(3, nativeByteBuffer2);
+                        if (hs3Var.G) {
+                            i = 1;
+                        } else if (hs3Var.M) {
+                            i = 2;
+                        }
+                        sQLitePreparedStatement.bindInteger(4, i);
+                        sQLitePreparedStatement.step();
+                        nativeByteBuffer2.reuse();
+                        sQLitePreparedStatement.dispose();
+                        sQLitePreparedStatement.dispose();
+                        return;
+                    }
+                    return;
+                } catch (Throwable th) {
+                    if (sQLitePreparedStatement != null) {
+                        sQLitePreparedStatement.dispose();
+                    }
+                    throw th;
+                }
+            default:
+                try {
+                    try {
+                        sQLiteDatabase = vi7Var.b;
+                    } catch (Exception e2) {
+                        ae4.g(e2, true);
+                        if (sQLitePreparedStatement == null) {
+                            return;
+                        }
+                    }
+                    if (sQLiteDatabase != null) {
+                        sQLitePreparedStatement = sQLiteDatabase.executeFast("INSERT INTO story_drafts VALUES (?, ?, ?, ?)");
+                        sQLitePreparedStatement.requery();
+                        NativeByteBuffer nativeByteBuffer3 = new NativeByteBuffer(true);
+                        hs3Var.b(nativeByteBuffer3);
+                        NativeByteBuffer nativeByteBuffer4 = new NativeByteBuffer(nativeByteBuffer3.length());
+                        hs3Var.b(nativeByteBuffer4);
+                        sQLitePreparedStatement.bindLong(1, hs3Var.a);
+                        sQLitePreparedStatement.bindLong(2, hs3Var.b);
+                        sQLitePreparedStatement.bindByteBuffer(3, nativeByteBuffer4);
+                        if (hs3Var.G) {
+                            i = 1;
+                        } else if (hs3Var.M) {
+                            i = 2;
+                        }
+                        sQLitePreparedStatement.bindInteger(4, i);
+                        sQLitePreparedStatement.step();
+                        nativeByteBuffer4.reuse();
+                        sQLitePreparedStatement.dispose();
+                        sQLitePreparedStatement.dispose();
+                        return;
+                    }
+                    return;
+                } catch (Throwable th2) {
+                    if (sQLitePreparedStatement != null) {
+                        sQLitePreparedStatement.dispose();
+                    }
+                    throw th2;
+                }
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getChangingConfigurations() {
-        return this.a.getChangingConfigurations();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final Drawable getCurrent() {
-        return this.a.getCurrent();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return this.a.getIntrinsicHeight();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return this.a.getIntrinsicWidth();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getMinimumHeight() {
-        return this.a.getMinimumHeight();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getMinimumWidth() {
-        return this.a.getMinimumWidth();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return this.a.getOpacity();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final boolean getPadding(Rect rect) {
-        return this.a.getPadding(rect);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int[] getState() {
-        return this.a.getState();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final Region getTransparentRegion() {
-        return this.a.getTransparentRegion();
-    }
-
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void invalidateDrawable(Drawable drawable) {
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final boolean isAutoMirrored() {
-        return this.a.isAutoMirrored();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final boolean isStateful() {
-        return this.a.isStateful();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void jumpToCurrentState() {
-        this.a.jumpToCurrentState();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void onBoundsChange(Rect rect) {
-        this.a.setBounds(rect);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final boolean onLevelChange(int i) {
-        return this.a.setLevel(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
-        scheduleSelf(runnable, j);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAutoMirrored(boolean z) {
-        this.a.setAutoMirrored(z);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setChangingConfigurations(int i) {
-        this.a.setChangingConfigurations(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setDither(boolean z) {
-        this.a.setDither(z);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setFilterBitmap(boolean z) {
-        this.a.setFilterBitmap(z);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setHotspot(float f, float f2) {
-        if (this.b) {
-            b(f, f2);
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setHotspotBounds(int i, int i2, int i3, int i4) {
-        if (this.b) {
-            c(i, i2, i3, i4);
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final boolean setState(int[] iArr) {
-        if (this.b) {
-            return this.a.setState(iArr);
-        }
-        return false;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setTint(int i) {
-        this.a.setTint(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setTintList(ColorStateList colorStateList) {
-        this.a.setTintList(colorStateList);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setTintMode(PorterDuff.Mode mode) {
-        this.a.setTintMode(mode);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final boolean setVisible(boolean z, boolean z2) {
-        if (this.b) {
-            return d(z, z2);
-        }
-        return false;
-    }
-
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
-        unscheduleSelf(runnable);
     }
 }

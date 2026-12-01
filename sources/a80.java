@@ -1,34 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import android.os.Build;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class a80 extends lq2 {
-    public final v90 a;
+public final class a80 implements gv7 {
+    public static final a80 a = new a80();
+    public static final qc4 b = qc4.c("packageName");
+    public static final qc4 c = qc4.c("versionName");
+    public static final qc4 d = qc4.c("appBuildVersion");
+    public static final qc4 e = qc4.c("deviceManufacturer");
+    public static final qc4 f = qc4.c("currentProcessDetails");
+    public static final qc4 g = qc4.c("appProcessDetails");
 
-    public a80(v90 v90Var) {
-        kq2 kq2Var = kq2.a;
-        this.a = v90Var;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof lq2)) {
-            return false;
-        }
-        if (!this.a.equals(((a80) ((lq2) obj)).a)) {
-            return false;
-        }
-        Object obj2 = kq2.a;
-        return obj2.equals(obj2);
-    }
-
-    public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ kq2.a.hashCode();
-    }
-
-    public final String toString() {
-        return "ComplianceData{privacyContext=" + this.a + ", productIdOrigin=" + kq2.a + "}";
+    @Override // u44
+    public final void a(Object obj, Object obj2) {
+        xj xjVar = (xj) obj;
+        hv7 hv7Var = (hv7) obj2;
+        hv7Var.a(b, xjVar.a);
+        hv7Var.a(c, xjVar.b);
+        hv7Var.a(d, xjVar.c);
+        hv7Var.a(e, Build.MANUFACTURER);
+        hv7Var.a(f, xjVar.d);
+        hv7Var.a(g, xjVar.e);
     }
 }

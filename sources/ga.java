@@ -1,41 +1,58 @@
 // default package
 
-import java.io.Serializable;
-import java.util.concurrent.atomic.AtomicReference;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class ga implements ut4, Serializable {
-    public final AtomicReference a;
-    public final boolean b = false;
-    public final int c = 2;
-
-    public ga(AtomicReference atomicReference) {
-        this.a = atomicReference;
-    }
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class ga {
+    public byte a;
+    public int b;
+    public Object c;
+    public int d;
 
     public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+        if (this != obj) {
+            if (obj == null || ga.class != obj.getClass()) {
+                return false;
+            }
+            ga gaVar = (ga) obj;
+            byte b = this.a;
+            if (b != gaVar.a) {
+                return false;
+            }
+            if (b != 8 || Math.abs(this.d - this.b) != 1 || this.d != gaVar.b || this.b != gaVar.d) {
+                if (this.d != gaVar.d || this.b != gaVar.b) {
+                    return false;
+                }
+                Object obj2 = this.c;
+                Object obj3 = gaVar.c;
+                if (obj2 != null) {
+                    if (!obj2.equals(obj3)) {
+                        return false;
+                    }
+                } else if (obj3 != null) {
+                    return false;
+                }
+            }
         }
-        if (!(obj instanceof ga)) {
-            return false;
-        }
-        ga gaVar = (ga) obj;
-        return this.b == gaVar.b && this.c == gaVar.c && xt5.a(this.a, gaVar.a) && AtomicReference.class.equals(AtomicReference.class);
-    }
-
-    @Override // ut4
-    public final int getArity() {
-        return 2;
+        return true;
     }
 
     public final int hashCode() {
-        return ((((((((((AtomicReference.class.hashCode() + ((this.a != null ? r0.hashCode() : 0) * 31)) * 31) + 113762) * 31) - 869290769) * 31) + (this.b ? 1231 : 1237)) * 31) + 2) * 31) + this.c;
+        return (((this.a * 31) + this.b) * 31) + this.d;
     }
 
     public final String toString() {
-        hc9.a.getClass();
-        return ic9.a(this);
+        StringBuilder sb = new StringBuilder();
+        sb.append(Integer.toHexString(System.identityHashCode(this)));
+        sb.append("[");
+        byte b = this.a;
+        sb.append(b != 1 ? b != 2 ? b != 4 ? b != 8 ? "??" : "mv" : "up" : "rm" : "add");
+        sb.append(",s:");
+        sb.append(this.b);
+        sb.append("c:");
+        sb.append(this.d);
+        sb.append(",p:");
+        sb.append(this.c);
+        sb.append("]");
+        return sb.toString();
     }
 }

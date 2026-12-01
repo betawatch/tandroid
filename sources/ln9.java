@@ -1,28 +1,62 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.HorizontalScrollView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class ln9 implements rp5 {
-    public final /* synthetic */ mn9 a;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final class ln9 extends HorizontalScrollView {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ FrameLayout b;
 
-    public ln9(mn9 mn9Var) {
-        this.a = mn9Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ln9(FrameLayout frameLayout, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = frameLayout;
     }
 
-    @Override // rp5
-    public final void t(ImageReceiver imageReceiver) {
-        mn9 mn9Var = this.a;
-        mn9Var.n(mn9Var.T, true);
+    @Override // android.widget.HorizontalScrollView, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                int mode = View.MeasureSpec.getMode(i);
+                if (mode != 1073741824) {
+                    super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 0), i2);
+                    int measuredWidth = getMeasuredWidth();
+                    int i3 = ((mn9) this.b).L;
+                    if (mode == Integer.MIN_VALUE) {
+                        i3 = Math.min(i3, View.MeasureSpec.getSize(i));
+                    }
+                    setMeasuredDimension(Math.min(measuredWidth, i3), getMeasuredHeight());
+                    break;
+                } else {
+                    super.onMeasure(i, i2);
+                    break;
+                }
+            default:
+                super.onMeasure(i, i2);
+                break;
+        }
     }
 
-    @Override // rp5
-    public final void G(int i, Drawable drawable) {
-    }
-
-    @Override // rp5
-    public final void w(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+    @Override // android.view.View
+    public final void onScrollChanged(int i, int i2, int i3, int i4) {
+        erb textSelectionHelper;
+        switch (this.a) {
+            case 1:
+                super.onScrollChanged(i, i2, i3, i4);
+                pm9 pm9Var = ((qq9) this.b).F;
+                if (pm9Var != null && (textSelectionHelper = pm9Var.a.getTextSelectionHelper()) != null && textSelectionHelper.w()) {
+                    textSelectionHelper.v();
+                }
+                invalidate();
+                break;
+            default:
+                super.onScrollChanged(i, i2, i3, i4);
+                break;
+        }
     }
 }

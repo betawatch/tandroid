@@ -1,31 +1,10 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class hn0 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ngc b;
-    public final /* synthetic */ ngc c;
-
-    public /* synthetic */ hn0(ngc ngcVar, ngc ngcVar2, byte b) {
-        this.a = b;
-        this.b = ngcVar;
-        this.c = ngcVar2;
-    }
-
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        switch (this.a) {
-            case 0:
-                hl.d3(new ju6(tL_error, this.b, this.c));
-                break;
-            default:
-                hl.d3(new xb7(tL_error, this.b, tLObject, this.c, (byte) 9));
-                break;
-        }
+public final class hn0 extends ou7 {
+    @Override // ou7
+    public final CharSequence d(int i) {
+        return ve6.G(i, "Hours", new Object[0]);
     }
 }

@@ -1,11 +1,30 @@
 // default package
 
-import java.util.Comparator;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class qud implements Comparator {
-    public qud a() {
-        return new ovd(this);
+public final class qud extends yec {
+    public static final Object c = new Object();
+    public Object b;
+
+    public qud(Object obj) {
+        super((byte) 10);
+        this.b = obj;
+    }
+
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return this.b != c;
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        Object obj = this.b;
+        Object obj2 = c;
+        if (obj != obj2) {
+            this.b = obj2;
+            return obj;
+        }
+        b95.m();
+        return null;
     }
 }

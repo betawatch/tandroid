@@ -1,30 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class cs5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ es5 b;
-    public final /* synthetic */ o48 c;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    public /* synthetic */ cs5(es5 es5Var, o48 o48Var, byte b) {
-        this.a = b;
-        this.b = es5Var;
-        this.c = o48Var;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class cs5 extends c4 {
+    public static final Parcelable.Creator<cs5> CREATOR = new s31((byte) 22);
+    public final Bundle a;
+
+    public cs5(Bundle bundle) {
+        bundle.getClass();
+        this.a = bundle;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        o48 o48Var = this.c;
-        es5 es5Var = this.b;
-        switch (b) {
-            case 0:
-                hl.d3(new cs5(es5Var, o48Var, (byte) 1));
-                break;
-            default:
-                es5Var.i = o48Var.a;
-                break;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = x3f.r(parcel, 20293);
+        x3f.b(parcel, 1, this.a);
+        x3f.s(parcel, r);
     }
 }

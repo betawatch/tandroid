@@ -1,17 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class o60 implements cu7 {
+public final class o60 implements gv7 {
     public static final o60 a = new o60();
-    public static final ub4 b = ub4.c("rolloutId");
-    public static final ub4 c = ub4.c("variantId");
+    public static final qc4 b = qc4.c("threads");
+    public static final qc4 c = qc4.c("exception");
+    public static final qc4 d = qc4.c("appExitInfo");
+    public static final qc4 e = qc4.c("profilingManagerInfo");
+    public static final qc4 f = qc4.c("signal");
+    public static final qc4 g = qc4.c("binaries");
 
-    @Override // x34
+    @Override // u44
     public final void a(Object obj, Object obj2) {
-        f03 f03Var = (f03) obj;
-        du7 du7Var = (du7) obj2;
-        du7Var.a(b, ((j90) f03Var).a);
-        du7Var.a(c, ((j90) f03Var).b);
+        t03 t03Var = (t03) obj;
+        hv7 hv7Var = (hv7) obj2;
+        hv7Var.a(b, ((g90) t03Var).a);
+        g90 g90Var = (g90) t03Var;
+        hv7Var.a(c, g90Var.b);
+        hv7Var.a(d, g90Var.c);
+        hv7Var.a(e, g90Var.d);
+        hv7Var.a(f, g90Var.e);
+        hv7Var.a(g, g90Var.f);
     }
 }

@@ -1,40 +1,65 @@
 // default package
 
-import android.os.Build;
-import android.text.TextUtils;
+import android.os.RemoteException;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class w07 {
-    public z07 a;
+public final /* synthetic */ class w07 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ c17 b;
 
-    public w07(String str, int i, int i2) {
-        if (str == null) {
-            p4d.j("package shouldn't be null");
-            throw null;
-        }
-        if (TextUtils.isEmpty(str)) {
-            wd6.i("packageName should be nonempty");
-            throw null;
-        }
-        if (Build.VERSION.SDK_INT >= 28) {
-            this.a = new y07(str, i, i2);
-        } else {
-            this.a = new z07(str, i, i2);
-        }
+    public /* synthetic */ w07(c17 c17Var, byte b) {
+        this.a = b;
+        this.b = c17Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        c17 c17Var = this.b;
+        switch (b) {
+            case 0:
+                c17Var.getClass();
+                return;
+            case 1:
+                synchronized (c17Var.a) {
+                    if (c17Var.v) {
+                        return;
+                    }
+                    final afa R0 = c17Var.t.R0();
+                    if (!c17Var.c.hasMessages(1)) {
+                        afa afaVar = c17Var.s.c;
+                        qk8 qk8Var = R0.a;
+                        int i = qk8Var.b;
+                        qk8 qk8Var2 = afaVar.a;
+                        if (i == qk8Var2.b && qk8Var.e == qk8Var2.e && qk8Var.h == qk8Var2.h && qk8Var.i == qk8Var2.i) {
+                            v07 v07Var = c17Var.g.b;
+                            pr5 N = v07Var.N();
+                            for (int i2 = 0; i2 < N.size(); i2++) {
+                                final b07 b07Var = (b07) N.get(i2);
+                                v07Var.F0();
+                                final boolean a0 = v07Var.a0(b07Var, 16);
+                                final boolean a02 = v07Var.a0(b07Var, 17);
+                                c17Var.c(b07Var, new b17() { // from class: x07
+                                    @Override // b17
+                                    public final void e(a07 a07Var, int i3) {
+                                        a07Var.i(i3, afa.this, a0, a02, b07Var.c);
+                                    }
+                                });
+                            }
+                            try {
+                                c17Var.h.l.i(0, R0, true, true, 0);
+                            } catch (RemoteException e) {
+                                ald.d("MediaSessionImpl", "Exception in using media1 API", e);
+                            }
+                        }
+                    }
+                    c17Var.r();
+                    return;
+                }
+            default:
+                c17Var.r();
+                return;
         }
-        if (obj instanceof w07) {
-            return this.a.equals(((w07) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
     }
 }

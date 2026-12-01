@@ -1,120 +1,89 @@
 // default package
 
-import android.os.SystemClock;
-import java.util.List;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.SurfaceTexture;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class xi8 {
-    public static final a27 u = new a27(new Object());
-    public final xvb a;
-    public final a27 b;
-    public final long c;
-    public final long d;
-    public final int e;
-    public final p64 f;
-    public final boolean g;
-    public final s5c h;
-    public final b6c i;
-    public final List j;
-    public final a27 k;
-    public final boolean l;
-    public final int m;
-    public final int n;
-    public final yi8 o;
-    public final boolean p;
-    public volatile long q;
-    public volatile long r;
-    public volatile long s;
-    public volatile long t;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public interface xi8 {
+    boolean B();
 
-    public xi8(xvb xvbVar, a27 a27Var, long j, long j2, int i, p64 p64Var, boolean z, s5c s5cVar, b6c b6cVar, List list, a27 a27Var2, boolean z2, int i2, int i3, yi8 yi8Var, long j3, long j4, long j5, long j6, boolean z3) {
-        this.a = xvbVar;
-        this.b = a27Var;
-        this.c = j;
-        this.d = j2;
-        this.e = i;
-        this.f = p64Var;
-        this.g = z;
-        this.h = s5cVar;
-        this.i = b6cVar;
-        this.j = list;
-        this.k = a27Var2;
-        this.l = z2;
-        this.m = i2;
-        this.n = i3;
-        this.o = yi8Var;
-        this.q = j3;
-        this.r = j4;
-        this.s = j5;
-        this.t = j6;
-        this.p = z3;
-    }
+    boolean B0();
 
-    public static xi8 k(b6c b6cVar) {
-        tvb tvbVar = xvb.a;
-        s5c s5cVar = s5c.d;
-        qq5 qq5Var = sq5.b;
-        yc9 yc9Var = yc9.e;
-        yi8 yi8Var = yi8.d;
-        a27 a27Var = u;
-        return new xi8(tvbVar, a27Var, -9223372036854775807L, 0L, 1, null, false, s5cVar, b6cVar, yc9Var, a27Var, false, 1, 0, yi8Var, 0L, 0L, 0L, 0L, false);
-    }
+    boolean C(boolean z, float f, w3a w3aVar);
 
-    public final xi8 a() {
-        return new xi8(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.q, this.r, l(), SystemClock.elapsedRealtime(), this.p);
-    }
+    boolean D();
 
-    public final xi8 b(boolean z) {
-        return new xi8(this.a, this.b, this.c, this.d, this.e, this.f, z, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.q, this.r, this.s, this.t, this.p);
-    }
+    void D0(int i);
 
-    public final xi8 c(a27 a27Var) {
-        return new xi8(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, a27Var, this.l, this.m, this.n, this.o, this.q, this.r, this.s, this.t, this.p);
-    }
+    void E(Rect rect);
 
-    public final xi8 d(a27 a27Var, long j, long j2, long j3, long j4, s5c s5cVar, b6c b6cVar, List list) {
-        return new xi8(this.a, a27Var, j2, j3, this.e, this.f, this.g, s5cVar, b6cVar, list, this.k, this.l, this.m, this.n, this.o, this.q, j4, j, SystemClock.elapsedRealtime(), this.p);
-    }
+    View F(LaunchActivity launchActivity);
 
-    public final xi8 e(int i, int i2, boolean z) {
-        return new xi8(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, z, i, i2, this.o, this.q, this.r, this.s, this.t, this.p);
-    }
+    void G(View view);
 
-    public final xi8 f(p64 p64Var) {
-        return new xi8(this.a, this.b, this.c, this.d, this.e, p64Var, this.g, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.q, this.r, this.s, this.t, this.p);
-    }
+    void K(View view);
 
-    public final xi8 g(yi8 yi8Var) {
-        return new xi8(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, this.l, this.m, this.n, yi8Var, this.q, this.r, this.s, this.t, this.p);
-    }
+    View L();
 
-    public final xi8 h(int i) {
-        return new xi8(this.a, this.b, this.c, this.d, i, this.f, this.g, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.q, this.r, this.s, this.t, this.p);
-    }
+    boolean M();
 
-    public final xi8 i(boolean z) {
-        return new xi8(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.q, this.r, this.s, this.t, z);
-    }
+    void N(bj8 bj8Var);
 
-    public final xi8 j(xvb xvbVar) {
-        return new xi8(xvbVar, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.q, this.r, this.s, this.t, this.p);
-    }
+    int O();
 
-    public final long l() {
-        long j;
-        long j2;
-        if (!m()) {
-            return this.s;
-        }
-        do {
-            j = this.t;
-            j2 = this.s;
-        } while (j != this.t);
-        return egc.T(egc.i0(j2) + ((long) ((SystemClock.elapsedRealtime() - j) * this.o.a)));
-    }
+    void Q();
 
-    public final boolean m() {
-        return this.e == 3 && this.l && this.n == 0;
-    }
+    int R();
+
+    void S(float f);
+
+    boolean T();
+
+    boolean U();
+
+    rk8 Y();
+
+    void b();
+
+    boolean b0();
+
+    void d(long j);
+
+    void d0();
+
+    boolean g();
+
+    void g0(View view);
+
+    long getDuration();
+
+    void j();
+
+    long k();
+
+    void l(View view);
+
+    void m0();
+
+    int n0();
+
+    float o0();
+
+    int p();
+
+    void r(SurfaceTexture surfaceTexture, Bitmap bitmap);
+
+    void t0(int i, ArrayList arrayList);
+
+    boolean u();
+
+    void w0(Canvas canvas, int i, int i2);
+
+    boolean y0();
 }

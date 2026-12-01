@@ -1,58 +1,34 @@
 // default package
 
-import java.util.Arrays;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class zk4 {
-    public long a;
-    public long b;
-    public long c;
-    public long d;
-    public long e;
-    public long f;
-    public final boolean[] g = new boolean[15];
-    public int h;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class zk4 implements OnSuccessListener, OnFailureListener {
+    public final /* synthetic */ dl3 a;
 
-    public final boolean a() {
-        return this.d > 15 && this.h == 0;
+    public /* synthetic */ zk4(dl3 dl3Var) {
+        this.a = dl3Var;
     }
 
-    public final void b(long j) {
-        long j2 = this.d;
-        if (j2 == 0) {
-            this.a = j;
-        } else if (j2 == 1) {
-            long j3 = j - this.a;
-            this.b = j3;
-            this.f = j3;
-            this.e = 1L;
-        } else {
-            long j4 = j - this.c;
-            int i = (int) (j2 % 15);
-            long abs = Math.abs(j4 - this.b);
-            boolean[] zArr = this.g;
-            if (abs <= 1000000) {
-                this.e++;
-                this.f += j4;
-                if (zArr[i]) {
-                    zArr[i] = false;
-                    this.h--;
-                }
-            } else if (!zArr[i]) {
-                zArr[i] = true;
-                this.h++;
+    @Override // com.google.android.gms.tasks.OnFailureListener
+    public final void onFailure(Exception exc) {
+        ae4.g(exc, true);
+        this.a.a(Collections.EMPTY_LIST);
+    }
+
+    @Override // com.google.android.gms.tasks.OnSuccessListener
+    public final void onSuccess(Object obj) {
+        ArrayList arrayList = new ArrayList();
+        for (zic zicVar : (List) obj) {
+            if (zicVar.c == 1) {
+                arrayList.add(zicVar);
             }
         }
-        this.d++;
-        this.c = j;
-    }
-
-    public final void c() {
-        this.d = 0L;
-        this.e = 0L;
-        this.f = 0L;
-        this.h = 0;
-        Arrays.fill(this.g, false);
+        this.a.a(arrayList);
     }
 }

@@ -1,36 +1,68 @@
 // default package
 
-import android.graphics.Canvas;
-import org.telegram.ui.PhotoViewer;
+import java.io.File;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class de8 implements e15, kl0 {
-    public final xl0 a;
-    public final /* synthetic */ PhotoViewer b;
-
-    public de8(PhotoViewer photoViewer) {
-        this.b = photoViewer;
-        this.a = new xl0(photoViewer.c0, photoViewer.f0, 0, false);
+public abstract class de8 {
+    public static void a(TLRPC.Photo photo, TLRPC.User user, boolean z) {
+        ArrayList<TLRPC.PhotoSize> arrayList = photo.sizes;
+        boolean z2 = false;
+        TLRPC.PhotoSize x = vd4.x(arrayList, 100, false, null, false);
+        TLRPC.PhotoSize x2 = vd4.x(arrayList, 1000, false, null, false);
+        user.flags |= 32;
+        TLRPC.TL_userProfilePhoto tL_userProfilePhoto = new TLRPC.TL_userProfilePhoto();
+        user.photo = tL_userProfilePhoto;
+        tL_userProfilePhoto.personal = z;
+        tL_userProfilePhoto.photo_id = photo.id;
+        ArrayList<TLRPC.VideoSize> arrayList2 = photo.video_sizes;
+        if (arrayList2 != null && arrayList2.size() > 0) {
+            z2 = true;
+        }
+        tL_userProfilePhoto.has_video = z2;
+        if (x != null) {
+            user.photo.photo_small = x.location;
+        }
+        if (x2 != null) {
+            user.photo.photo_big = x2.location;
+        }
     }
 
-    @Override // kl0
-    public final jl0 b() {
-        jl0 jl0Var = new jl0(this, this, this);
-        this.b.a0.add(jl0Var);
-        return jl0Var;
-    }
-
-    @Override // e15
-    public final void e(float f, float f2, float f3, float f4, Canvas canvas) {
-        canvas.save();
-        canvas.clipRect(f, f2, f3, f4);
-        this.b.P(canvas, this.a, -14277082, 855638016, false, true, true);
-        canvas.drawColor(637534208);
-        canvas.restore();
-    }
-
-    @Override // kl0
-    public final void c(jl0 jl0Var) {
+    public static void b(int i, TLRPC.Photo photo, TLRPC.Photo photo2) {
+        TLRPC.PhotoSize x = vd4.x(photo.sizes, 100, false, null, false);
+        TLRPC.PhotoSize x2 = vd4.x(photo.sizes, 1000, false, null, false);
+        TLRPC.PhotoSize x3 = vd4.x(photo2.sizes, 100, false, null, false);
+        TLRPC.PhotoSize x4 = vd4.x(photo2.sizes, 1000, false, null, false);
+        if (x3 != null && x != null) {
+            vd4.H(i);
+            File L = vd4.L(x3, null, true, true);
+            vd4.H(i);
+            vd4.L(x, null, true, true).renameTo(L);
+            StringBuilder sb = new StringBuilder();
+            sb.append(x.location.volume_id);
+            sb.append("_");
+            String k = mm9.k(sb, x.location.local_id, "@50_50");
+            StringBuilder sb2 = new StringBuilder();
+            sb2.append(x3.location.volume_id);
+            sb2.append("_");
+            iq5.z().O(k, mm9.k(sb2, x3.location.local_id, "@50_50"), jq5.i(x, photo));
+        }
+        if (x4 == null || x2 == null) {
+            return;
+        }
+        vd4.H(i);
+        File L2 = vd4.L(x4, null, true, true);
+        vd4.H(i);
+        vd4.L(x2, null, true, true).renameTo(L2);
+        StringBuilder sb3 = new StringBuilder();
+        sb3.append(x2.location.volume_id);
+        sb3.append("_");
+        String k2 = mm9.k(sb3, x2.location.local_id, "@150_150");
+        StringBuilder sb4 = new StringBuilder();
+        sb4.append(x4.location.volume_id);
+        sb4.append("_");
+        iq5.z().O(k2, mm9.k(sb4, x4.location.local_id, "@150_150"), jq5.i(x2, photo));
     }
 }

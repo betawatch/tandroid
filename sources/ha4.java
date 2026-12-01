@@ -1,27 +1,67 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ha4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ra4 b;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-    public /* synthetic */ ha4(ra4 ra4Var, byte b) {
-        this.a = b;
-        this.b = ra4Var;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class ha4 extends c4 {
+    public static final Parcelable.Creator<ha4> CREATOR = new ujd(18);
+    public final String a;
+    public final int b;
+    public final long c;
+    public final boolean d;
+
+    public ha4(String str, int i, long j, boolean z) {
+        this.a = str;
+        this.b = i;
+        this.c = j;
+        this.d = z;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ra4 ra4Var = this.b;
-        switch (b) {
-            case 0:
-                ra4Var.s();
-                break;
-            default:
-                ra4Var.requestLayout();
-                break;
+    public final long b() {
+        long j = this.c;
+        return j == -1 ? this.b : j;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof ha4) {
+            ha4 ha4Var = (ha4) obj;
+            if (r0f.a(this.a, ha4Var.a) && b() == ha4Var.b() && this.d == ha4Var.d) {
+                return true;
+            }
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, Long.valueOf(b()), Boolean.valueOf(this.d)});
+    }
+
+    public final String toString() {
+        ap4 ap4Var = new ap4(this);
+        ap4Var.a(this.a, "name");
+        ap4Var.a(Long.valueOf(b()), "version");
+        ap4Var.a(Boolean.valueOf(this.d), "is_fully_rolled_out");
+        return ap4Var.toString();
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        x3f.l(parcel, 1, this.a);
+        x3f.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        long b = b();
+        x3f.q(parcel, 3, 8);
+        parcel.writeLong(b);
+        x3f.q(parcel, 4, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        x3f.s(parcel, r);
+    }
+
+    public ha4(String str, long j) {
+        this(str, -1, j, false);
     }
 }

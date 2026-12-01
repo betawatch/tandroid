@@ -1,80 +1,52 @@
 // default package
 
-import android.app.Activity;
-import android.text.TextUtils;
-import android.view.ViewPropertyAnimator;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
+import android.view.View;
+import java.util.List;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class a6a extends FrameLayout {
-    public final int a;
-    public final rb0 b;
-    public final de0 c;
-    public final TextView d;
-    public ViewPropertyAnimator e;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class a6a implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ d6a b;
+    public final /* synthetic */ Integer c;
 
-    public a6a(Activity activity, int i) {
-        super(activity);
-        this.a = i;
-        this.b = new rb0((trb) null);
-        de0 de0Var = new de0(activity);
-        this.c = de0Var;
-        de0Var.setRoundRadius(hl.M(15.0f));
-        addView(de0Var, rwe.d(30, 30.0f, 19, 14.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(activity);
-        this.d = textView;
-        textView.setTextSize(1, 14.0f);
-        textView.setTextColor(-1);
-        textView.setTypeface(hl.o());
-        textView.setSingleLine();
-        textView.setLines(1);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        addView(textView, rwe.d(-1, -2.0f, 51, 53.0f, 11.33f, 12.0f, 0.0f));
-        TextView textView2 = new TextView(activity);
-        textView2.setTextSize(1, 12.0f);
-        textView2.setTextColor(xrb.p1(0.85f, -1));
-        addView(textView2, rwe.d(-1, -2.0f, 51, 53.0f, 29.33f, 12.0f, 0.0f));
-        textView2.setText(hl.G2(xd6.M0(2131748553, null), false, hl.M(2.6666667f), hl.M(0.33f), 1.0f, R.drawable.msg_mini_forumarrow));
-        set(null);
+    public /* synthetic */ a6a(d6a d6aVar, Integer num, byte b) {
+        this.a = b;
+        this.b = d6aVar;
+        this.c = num;
     }
 
-    public final void a(boolean z, boolean z2) {
-        ViewPropertyAnimator viewPropertyAnimator = this.e;
-        if (viewPropertyAnimator != null) {
-            viewPropertyAnimator.cancel();
-            this.e = null;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        d6a d6aVar = this.b;
+        switch (b) {
+            case 0:
+                d6aVar.d(this.c);
+                break;
+            default:
+                Integer num = this.c;
+                if (num != null) {
+                    try {
+                        d6aVar.Q.performHapticFeedback(0, 1);
+                    } catch (Exception unused) {
+                    }
+                    w4a w4aVar = (w4a) d6aVar;
+                    h6a h6aVar = w4aVar.T.e;
+                    List list = h6a.b2;
+                    h6aVar.k();
+                    TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
+                    View view = w4aVar.R;
+                    long j = ((q5a) view).e.documentId;
+                    tL_emojiStatus.document_id = j;
+                    h6aVar.o(view, Long.valueOf(j), ((q5a) w4aVar.R).e.document, w4aVar.S, num);
+                    if (w4aVar.S == null) {
+                        ov6.d0(h6aVar.W).F1(tL_emojiStatus);
+                        break;
+                    }
+                }
+                break;
         }
-        if (!z2) {
-            setVisibility(z ? 0 : 8);
-            setAlpha(z ? 1.0f : 0.0f);
-        } else {
-            setVisibility(0);
-            ViewPropertyAnimator duration = animate().alpha(z ? 1.0f : 0.0f).setInterpolator(v43.h).withEndAction(new x68((byte) 11, (Object) this, z)).setDuration(320L);
-            this.e = duration;
-            duration.start();
-        }
-    }
-
-    public void set(TLRPC.InputPeer inputPeer) {
-        int i = this.a;
-        long e = inputPeer == null ? wec.h(i).e() : ig3.m(inputPeer);
-        TextView textView = this.d;
-        de0 de0Var = this.c;
-        rb0 rb0Var = this.b;
-        if (e >= 0) {
-            TLRPC.User X1 = ef7.s1(i).X1(Long.valueOf(e));
-            rb0Var.q(X1);
-            de0Var.g(X1, rb0Var);
-            textView.setText(jfc.r(X1));
-            return;
-        }
-        TLRPC.Chat M0 = ef7.s1(i).M0(Long.valueOf(-e));
-        rb0Var.p(M0);
-        de0Var.g(M0, rb0Var);
-        textView.setText(M0 == null ? "" : M0.title);
     }
 }

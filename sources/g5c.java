@@ -1,32 +1,40 @@
 // default package
 
-import android.animation.ValueAnimator;
+import j$.util.Objects;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class g5c implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ i5c b;
+public final /* synthetic */ class g5c implements nhc {
+    public final /* synthetic */ q5c a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ Boolean d;
 
-    public /* synthetic */ g5c(i5c i5cVar, byte b) {
-        this.a = b;
-        this.b = i5cVar;
+    public /* synthetic */ g5c(q5c q5cVar, String str, long j, Boolean bool) {
+        this.a = q5cVar;
+        this.b = str;
+        this.c = j;
+        this.d = bool;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        i5c i5cVar = this.b;
-        switch (b) {
-            case 0:
-                i5cVar.V = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                i5cVar.h();
-                i5cVar.g();
-                break;
-            default:
-                i5cVar.M = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
-                i5cVar.h.invalidate();
-                break;
+    @Override // nhc
+    public final void a(Object obj, Object obj2, Object obj3) {
+        ArrayList arrayList = (ArrayList) obj;
+        u3c u3cVar = (u3c) obj2;
+        Integer num = (Integer) obj3;
+        q5c q5cVar = this.a;
+        ArrayList arrayList2 = q5cVar.N;
+        q5cVar.O = 0;
+        if (this.b.equals(q5cVar.M)) {
+            if (this.c == q5cVar.V) {
+                if (Objects.equals(this.d, q5cVar.W)) {
+                    arrayList2.addAll(arrayList);
+                    q5cVar.Q = u3cVar;
+                    q5cVar.R = u3cVar == null || arrayList2.size() >= num.intValue();
+                    q5cVar.n();
+                }
+            }
         }
     }
 }

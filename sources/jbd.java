@@ -1,75 +1,37 @@
 // default package
 
-import android.os.Bundle;
+import android.content.Intent;
 import android.os.Parcel;
-import android.os.RemoteException;
-import android.view.View;
-import j$.util.Objects;
+import android.os.Parcelable;
+import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class jbd {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ m1c b;
+public final class jbd extends c4 implements dj9 {
+    public static final Parcelable.Creator<jbd> CREATOR = new kbd((byte) 2);
+    public final int a;
+    public final int b;
+    public final Intent c;
 
-    public jbd(m1c m1cVar, byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                Objects.requireNonNull(m1cVar);
-                this.b = m1cVar;
-                break;
-            default:
-                Objects.requireNonNull(m1cVar);
-                this.b = m1cVar;
-                break;
-        }
+    public jbd(int i, int i2, Intent intent) {
+        this.a = i;
+        this.b = i2;
+        this.c = intent;
     }
 
-    public final int a() {
-        switch (this.a) {
-            case 0:
-                return 1;
-            default:
-                return 5;
-        }
+    @Override // dj9
+    public final Status a() {
+        return this.b == 0 ? Status.e : Status.r;
     }
 
-    public final void b() {
-        byte b = this.a;
-        m1c m1cVar = this.b;
-        switch (b) {
-            case 0:
-                er9 er9Var = (er9) m1cVar.b;
-                st stVar = (st) er9Var.b;
-                q5f q5fVar = (q5f) er9Var.c;
-                try {
-                    Bundle bundle = new Bundle();
-                    Parcel R = q5fVar.R();
-                    ypd.b(R, bundle);
-                    q5fVar.V(R, 2);
-                    uqd.b(bundle, null);
-                    Parcel Q = q5fVar.Q(q5fVar.R(), 8);
-                    dn5 T = eu7.T(Q.readStrongBinder());
-                    Q.recycle();
-                    er9Var.d = (View) eu7.U(T);
-                    stVar.removeAllViews();
-                    stVar.addView((View) er9Var.d);
-                    break;
-                } catch (RemoteException e) {
-                    p4d.k(e);
-                    return;
-                }
-            default:
-                er9 er9Var2 = (er9) m1cVar.b;
-                er9Var2.getClass();
-                try {
-                    q5f q5fVar2 = (q5f) er9Var2.c;
-                    q5fVar2.V(q5fVar2.R(), 3);
-                    break;
-                } catch (RemoteException e2) {
-                    p4d.k(e2);
-                }
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        x3f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        x3f.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        x3f.k(parcel, 3, this.c, i);
+        x3f.s(parcel, r);
     }
 }

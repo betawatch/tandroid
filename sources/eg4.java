@@ -1,34 +1,36 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
+import android.content.DialogInterface;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class eg4 extends in {
-    public final Paint s;
-    public final /* synthetic */ fg4 w;
+public final /* synthetic */ class eg4 implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ EditTextBoldCursor b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public eg4(fg4 fg4Var, Context context) {
-        super(context, false, true, true);
-        this.w = fg4Var;
-        this.s = new Paint(1);
+    public /* synthetic */ eg4(EditTextBoldCursor editTextBoldCursor, byte b) {
+        this.a = b;
+        this.b = editTextBoldCursor;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        fg4 fg4Var = this.w;
-        int a = fg4Var.x.a(fg4Var.w, false);
-        setTextColor(a);
-        int p1 = xrb.p1(xrb.I.o() ? 0.2f : 0.1f, a);
-        Paint paint = this.s;
-        paint.setColor(p1);
-        RectF rectF = hl.P;
-        rectF.set((getWidth() - getDrawable().c()) - hl.O(9.32f), (getHeight() - hl.O(14.66f)) / 2.0f, getWidth(), (hl.O(14.66f) + getHeight()) / 2.0f);
-        canvas.drawRoundRect(rectF, hl.M(4.0f), hl.M(4.0f), paint);
-        super.dispatchDraw(canvas);
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        EditTextBoldCursor editTextBoldCursor = this.b;
+        switch (b) {
+            case 0:
+                gl.u1(editTextBoldCursor);
+                break;
+            case 1:
+                gl.u1(editTextBoldCursor);
+                break;
+            case 2:
+                gl.u1(editTextBoldCursor);
+                break;
+            default:
+                gl.u1(editTextBoldCursor);
+                break;
+        }
     }
 }

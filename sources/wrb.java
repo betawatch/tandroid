@@ -1,732 +1,216 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.GradientDrawable;
-import android.text.TextUtils;
-import android.util.LongSparseArray;
-import android.util.SparseArray;
-import java.io.File;
-import java.util.ArrayList;
+import android.graphics.Color;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+import org.json.JSONException;
 import org.json.JSONObject;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class wrb implements hq7 {
-    public int E;
-    public int F;
-    public TLRPC.TL_theme G;
-    public boolean H;
-    public String I;
-    public String J;
-    public TLRPC.InputFile K;
-    public TLRPC.InputFile L;
-    public int M;
-    public int N;
-    public int O;
-    public int P;
-    public int Q;
-    public int R;
-    public int S;
-    public boolean T;
-    public boolean U;
-    public boolean V;
-    public byte W;
-    public int X;
-    public int Y;
-    public int Z;
-    public String a;
-    public int a0;
-    public String b;
-    public SparseArray b0;
-    public String c;
-    public ArrayList c0;
-    public String d;
-    public LongSparseArray d0;
-    public String e;
-    public final LongSparseArray e0;
-    public boolean f;
-    public int f0;
-    public int g0;
-    public boolean h;
-    public String h0;
-    public String i0;
-    public srb j0;
-    public int k0;
-    public boolean n;
-    public int r;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class wrb extends c4 {
+    public static final Parcelable.Creator<wrb> CREATOR = new zzd(6);
+    public float a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int h;
+    public int n;
+    public String r;
     public int s;
     public int w;
-    public int x;
-    public int y;
+    public String x;
+    public JSONObject y;
 
-    public wrb(wrb wrbVar) {
-        this.y = 45;
-        this.H = true;
-        this.V = true;
-        this.a0 = -1;
-        this.e0 = new LongSparseArray();
-        this.f0 = 0;
-        this.g0 = 100;
-        this.k0 = -1;
-        this.a = wrbVar.a;
-        this.b = wrbVar.b;
-        this.c = wrbVar.c;
-        this.d = wrbVar.d;
-        this.e = wrbVar.e;
-        this.f = wrbVar.f;
-        this.h = wrbVar.h;
-        this.n = wrbVar.n;
-        this.r = wrbVar.r;
-        this.s = wrbVar.s;
-        this.w = wrbVar.w;
-        this.x = wrbVar.x;
-        this.y = wrbVar.y;
-        this.E = wrbVar.E;
-        this.F = wrbVar.F;
-        this.G = wrbVar.G;
-        this.H = wrbVar.H;
-        this.I = wrbVar.I;
-        this.J = wrbVar.J;
-        this.K = wrbVar.K;
-        this.L = wrbVar.L;
-        this.M = wrbVar.M;
-        this.N = wrbVar.N;
-        this.O = wrbVar.O;
-        this.P = wrbVar.P;
-        this.Q = wrbVar.Q;
-        this.R = wrbVar.R;
-        this.S = wrbVar.S;
-        this.T = wrbVar.T;
-        this.U = wrbVar.U;
-        this.V = wrbVar.V;
-        this.W = wrbVar.W;
-        this.X = wrbVar.X;
-        this.Y = wrbVar.Y;
-        this.Z = wrbVar.Z;
-        this.a0 = wrbVar.a0;
-        this.b0 = wrbVar.b0;
-        this.c0 = wrbVar.c0;
-        this.d0 = wrbVar.d0;
-        this.g0 = wrbVar.g0;
-        this.h0 = wrbVar.h0;
-        this.i0 = wrbVar.i0;
-        this.j0 = wrbVar.j0;
-    }
-
-    public static boolean a(vrb vrbVar, TLRPC.ThemeSettings themeSettings) {
-        boolean z;
-        boolean z2;
-        long j;
-        long j2;
-        long j3;
-        int i;
-        int i2;
-        String str;
-        float f;
-        TLRPC.WallPaperSettings wallPaperSettings;
-        int intValue = themeSettings.message_colors.size() > 0 ? themeSettings.message_colors.get(0).intValue() | (-16777216) : 0;
-        int intValue2 = themeSettings.message_colors.size() > 1 ? themeSettings.message_colors.get(1).intValue() | (-16777216) : 0;
-        if (intValue == intValue2) {
-            intValue2 = 0;
-        }
-        int intValue3 = themeSettings.message_colors.size() > 2 ? themeSettings.message_colors.get(2).intValue() | (-16777216) : 0;
-        int intValue4 = themeSettings.message_colors.size() > 3 ? themeSettings.message_colors.get(3).intValue() | (-16777216) : 0;
-        TLRPC.WallPaper wallPaper = themeSettings.wallpaper;
-        if (wallPaper == null || (wallPaperSettings = wallPaper.settings) == null) {
-            z = false;
-            z2 = true;
-            j = 0;
-            j2 = 0;
-            j3 = 0;
-            i = 0;
-            i2 = 0;
-        } else {
-            i = xrb.Y0(wallPaperSettings.background_color);
-            j = themeSettings.wallpaper.settings.second_background_color == 0 ? 4294967296L : xrb.Y0(r11);
-            j2 = themeSettings.wallpaper.settings.third_background_color == 0 ? 4294967296L : xrb.Y0(r11);
-            j3 = themeSettings.wallpaper.settings.fourth_background_color != 0 ? xrb.Y0(r11) : 4294967296L;
-            i2 = hl.r1(themeSettings.wallpaper.settings.rotation, false);
-            z = false;
-            TLRPC.WallPaper wallPaper2 = themeSettings.wallpaper;
-            z2 = true;
-            if (!(wallPaper2 instanceof TLRPC.TL_wallPaperNoFile) && wallPaper2.pattern) {
-                str = wallPaper2.slug;
-                f = wallPaper2.settings.intensity / 100.0f;
-                return (themeSettings.accent_color != vrbVar.c && themeSettings.outbox_accent_color == vrbVar.d && intValue == vrbVar.e && intValue2 == vrbVar.f && intValue3 == vrbVar.g && intValue4 == vrbVar.h && themeSettings.message_colors_animated == vrbVar.i && ((long) i) == vrbVar.j && j == vrbVar.k && j2 == vrbVar.l && j3 == vrbVar.m && i2 == vrbVar.n && TextUtils.equals(str, vrbVar.o) && ((double) Math.abs(f - vrbVar.p)) < 0.001d) ? z2 : z;
-            }
-        }
-        str = null;
-        f = 0.0f;
-        if (themeSettings.accent_color != vrbVar.c) {
-        }
-    }
-
-    public static wrb e(JSONObject jSONObject) {
-        if (jSONObject == null) {
-            return null;
-        }
-        try {
-            wrb wrbVar = new wrb();
-            wrbVar.a = jSONObject.getString("name");
-            wrbVar.b = jSONObject.getString("path");
-            if (jSONObject.has("account")) {
-                wrbVar.F = jSONObject.getInt("account");
-            }
-            if (jSONObject.has("info")) {
-                try {
-                    SerializedData serializedData = new SerializedData(Utilities.v(jSONObject.getString("info")));
-                    wrbVar.G = TLRPC.Theme.TLdeserialize(serializedData, serializedData.readInt32(true), true);
-                } catch (Throwable th) {
-                    ed4.g(th, true);
-                }
-            }
-            if (jSONObject.has("loaded")) {
-                wrbVar.H = jSONObject.getBoolean("loaded");
-            }
-            return wrbVar;
-        } catch (Exception e) {
-            ed4.g(e, true);
-            return null;
-        }
-    }
-
-    public static wrb f(String str) {
-        if (TextUtils.isEmpty(str)) {
-            return null;
-        }
-        String[] split = str.split("\\|");
-        if (split.length != 2) {
-            return null;
-        }
-        wrb wrbVar = new wrb();
-        wrbVar.a = split[0];
-        wrbVar.b = split[1];
-        return wrbVar;
-    }
-
-    public static void g(vrb vrbVar, TLRPC.ThemeSettings themeSettings) {
-        TLRPC.WallPaperSettings wallPaperSettings;
-        vrbVar.c = themeSettings.accent_color;
-        vrbVar.d = themeSettings.outbox_accent_color;
-        vrbVar.e = themeSettings.message_colors.size() > 0 ? themeSettings.message_colors.get(0).intValue() | (-16777216) : 0;
-        int intValue = themeSettings.message_colors.size() > 1 ? themeSettings.message_colors.get(1).intValue() | (-16777216) : 0;
-        vrbVar.f = intValue;
-        if (vrbVar.e == intValue) {
-            vrbVar.f = 0;
-        }
-        vrbVar.g = themeSettings.message_colors.size() > 2 ? themeSettings.message_colors.get(2).intValue() | (-16777216) : 0;
-        vrbVar.h = themeSettings.message_colors.size() > 3 ? themeSettings.message_colors.get(3).intValue() | (-16777216) : 0;
-        vrbVar.i = themeSettings.message_colors_animated;
-        TLRPC.WallPaper wallPaper = themeSettings.wallpaper;
-        if (wallPaper == null || (wallPaperSettings = wallPaper.settings) == null) {
+    public wrb(float f, int i, int i2, int i3, int i4, int i5, int i6, int i7, String str, int i8, int i9, String str2) {
+        this.a = f;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
+        this.f = i5;
+        this.h = i6;
+        this.n = i7;
+        this.r = str;
+        this.s = i8;
+        this.w = i9;
+        this.x = str2;
+        if (str2 == null) {
+            this.y = null;
             return;
         }
-        if (wallPaperSettings.background_color == 0) {
-            vrbVar.j = 4294967296L;
-        } else {
-            vrbVar.j = xrb.Y0(r0);
-        }
-        TLRPC.WallPaperSettings wallPaperSettings2 = themeSettings.wallpaper.settings;
-        if ((wallPaperSettings2.flags & 16) == 0 || wallPaperSettings2.second_background_color != 0) {
-            vrbVar.k = xrb.Y0(wallPaperSettings2.second_background_color);
-        } else {
-            vrbVar.k = 4294967296L;
-        }
-        TLRPC.WallPaperSettings wallPaperSettings3 = themeSettings.wallpaper.settings;
-        if ((wallPaperSettings3.flags & 32) == 0 || wallPaperSettings3.third_background_color != 0) {
-            vrbVar.l = xrb.Y0(wallPaperSettings3.third_background_color);
-        } else {
-            vrbVar.l = 4294967296L;
-        }
-        TLRPC.WallPaperSettings wallPaperSettings4 = themeSettings.wallpaper.settings;
-        if ((wallPaperSettings4.flags & 64) == 0 || wallPaperSettings4.fourth_background_color != 0) {
-            vrbVar.m = xrb.Y0(wallPaperSettings4.fourth_background_color);
-        } else {
-            vrbVar.m = 4294967296L;
-        }
-        vrbVar.n = hl.r1(themeSettings.wallpaper.settings.rotation, false);
-        TLRPC.WallPaper wallPaper2 = themeSettings.wallpaper;
-        if ((wallPaper2 instanceof TLRPC.TL_wallPaperNoFile) || !wallPaper2.pattern) {
-            return;
-        }
-        vrbVar.o = wallPaper2.slug;
-        TLRPC.WallPaperSettings wallPaperSettings5 = wallPaper2.settings;
-        vrbVar.p = wallPaperSettings5.intensity / 100.0f;
-        vrbVar.q = wallPaperSettings5.motion;
-    }
-
-    public final boolean b(File file, String str) {
-        int V0;
         try {
-            Bitmap e1 = hl.e1(hl.M(640.0f), hl.M(360.0f), file.getAbsolutePath(), null, 0);
-            if (e1 != null && this.r != 0) {
-                Bitmap createBitmap = Bitmap.createBitmap(e1.getWidth(), e1.getHeight(), e1.getConfig());
-                Canvas canvas = new Canvas(createBitmap);
-                int i = this.w;
-                if (i != 0) {
-                    V0 = sj7.g(this.r, this.s, i, this.x);
-                } else {
-                    int i2 = this.s;
-                    int i3 = this.r;
-                    if (i2 != 0) {
-                        V0 = hl.x0(i3, i2);
-                        GradientDrawable gradientDrawable = new GradientDrawable(yd0.c(this.y), new int[]{this.r, this.s});
-                        gradientDrawable.setBounds(0, 0, createBitmap.getWidth(), createBitmap.getHeight());
-                        gradientDrawable.draw(canvas);
-                    } else {
-                        V0 = hl.V0(i3, false);
-                        canvas.drawColor(this.r);
-                    }
-                }
-                Paint paint = new Paint(2);
-                paint.setColorFilter(new PorterDuffColorFilter(V0, PorterDuff.Mode.SRC_IN));
-                paint.setAlpha((int) ((this.E / 100.0f) * 255.0f));
-                canvas.drawBitmap(e1, 0.0f, 0.0f, paint);
-                canvas.setBitmap(null);
-                e1 = createBitmap;
-            }
-            if (this.h) {
-                e1 = Utilities.e(e1);
-            }
-            return tzc.c(e1, this.w != 0 ? Bitmap.CompressFormat.PNG : Bitmap.CompressFormat.JPEG, new File(str));
-        } catch (Throwable th) {
-            ed4.g(th, true);
-            return false;
+            this.y = new JSONObject(this.x);
+        } catch (JSONException unused) {
+            this.y = null;
+            this.x = null;
         }
     }
 
-    public final vrb c(long j, TLRPC.ThemeSettings themeSettings, TLRPC.TL_theme tL_theme, int i, boolean z) {
-        if (z) {
-            LongSparseArray longSparseArray = this.e0;
-            vrb vrbVar = (vrb) longSparseArray.get(j);
-            if (vrbVar != null) {
-                return vrbVar;
+    public static final int c(String str) {
+        if (str != null && str.length() == 9 && str.charAt(0) == '#') {
+            try {
+                return Color.argb(Integer.parseInt(str.substring(7, 9), 16), Integer.parseInt(str.substring(1, 3), 16), Integer.parseInt(str.substring(3, 5), 16), Integer.parseInt(str.substring(5, 7), 16));
+            } catch (NumberFormatException unused) {
             }
-            int i2 = this.f0 + 1;
-            this.f0 = i2;
-            vrb vrbVar2 = new vrb();
-            g(vrbVar2, themeSettings);
-            vrbVar2.b = this;
-            vrbVar2.a = i2;
-            vrbVar2.r = tL_theme;
-            vrbVar2.t = i;
-            longSparseArray.put(i2, vrbVar2);
-            return vrbVar2;
-        }
-        vrb vrbVar3 = (vrb) this.d0.get(j);
-        if (vrbVar3 != null) {
-            return vrbVar3;
-        }
-        int i3 = this.g0 + 1;
-        this.g0 = i3;
-        vrb vrbVar4 = new vrb();
-        g(vrbVar4, themeSettings);
-        vrbVar4.b = this;
-        vrbVar4.a = i3;
-        vrbVar4.r = tL_theme;
-        vrbVar4.t = i;
-        this.b0.put(i3, vrbVar4);
-        this.c0.add(0, vrbVar4);
-        xrb.H1(this);
-        this.d0.put(j, vrbVar4);
-        return vrbVar4;
-    }
-
-    public final vrb d(TLRPC.TL_theme tL_theme, int i, int i2) {
-        if (tL_theme == null) {
-            return null;
-        }
-        return c(tL_theme.id, i2 < tL_theme.settings.size() ? tL_theme.settings.get(i2) : null, tL_theme, i, false);
-    }
-
-    @Override // hq7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = lq7.Y1;
-        if (i == i3 || i == lq7.Z1) {
-            String str = (String) objArr[0];
-            TLRPC.TL_theme tL_theme = this.G;
-            if (tL_theme == null || tL_theme.document == null) {
-                return;
-            }
-            if (str.equals(this.h0)) {
-                this.h0 = null;
-                Utilities.e.c(new pcb((Object) this, objArr[1], (byte) 9));
-                return;
-            }
-            if (str.equals(zc4.s(null, this.G.document))) {
-                s();
-                if (i == i3) {
-                    File file = new File(this.b);
-                    TLRPC.TL_theme tL_theme2 = this.G;
-                    wrb k0 = xrb.k0(file, tL_theme2.title, tL_theme2);
-                    if (k0 == null || k0.c == null || new File(k0.c).exists()) {
-                        r();
-                        return;
-                    }
-                    this.r = k0.r;
-                    this.s = k0.s;
-                    this.w = k0.w;
-                    this.x = k0.x;
-                    this.y = k0.y;
-                    this.h = k0.h;
-                    this.E = k0.E;
-                    this.i0 = k0.c;
-                    TL_account.getWallPaper getwallpaper = new TL_account.getWallPaper();
-                    TLRPC.TL_inputWallPaperSlug tL_inputWallPaperSlug = new TLRPC.TL_inputWallPaperSlug();
-                    tL_inputWallPaperSlug.slug = k0.e;
-                    getwallpaper.wallpaper = tL_inputWallPaperSlug;
-                    ConnectionsManager.getInstance(k0.F).sendRequest(getwallpaper, new bwa(this, k0, (byte) 13));
-                }
-            }
-        }
-    }
-
-    public final String h(vrb vrbVar, boolean z) {
-        String k;
-        if (vrbVar == null) {
-            vrbVar = i(false);
-        }
-        if (vrbVar == null) {
-            String str = this.a;
-            return (z ? se4.p(str, "_wp_o") : se4.p(str, "_wp")) + Utilities.b.nextInt() + ".jpg";
-        }
-        String str2 = this.a;
-        if (z) {
-            StringBuilder sb = new StringBuilder();
-            sb.append(str2);
-            sb.append("_");
-            k = jl9.k(sb, vrbVar.a, "_wp_o");
-        } else {
-            StringBuilder sb2 = new StringBuilder();
-            sb2.append(str2);
-            sb2.append("_");
-            k = jl9.k(sb2, vrbVar.a, "_wp");
-        }
-        return k + Utilities.b.nextInt() + ".jpg";
-    }
-
-    public final vrb i(boolean z) {
-        vrb vrbVar;
-        if (this.c0 == null || (vrbVar = (vrb) this.b0.get(this.Z)) == null) {
-            return null;
-        }
-        if (!z) {
-            return vrbVar;
-        }
-        int i = this.g0 + 1;
-        this.g0 = i;
-        vrb vrbVar2 = new vrb();
-        vrbVar2.c = vrbVar.c;
-        vrbVar2.d = vrbVar.d;
-        vrbVar2.e = vrbVar.e;
-        vrbVar2.f = vrbVar.f;
-        vrbVar2.g = vrbVar.g;
-        vrbVar2.h = vrbVar.h;
-        vrbVar2.i = vrbVar.i;
-        vrbVar2.j = vrbVar.j;
-        vrbVar2.k = vrbVar.k;
-        vrbVar2.l = vrbVar.l;
-        vrbVar2.m = vrbVar.m;
-        vrbVar2.n = vrbVar.n;
-        vrbVar2.o = vrbVar.o;
-        vrbVar2.p = vrbVar.p;
-        vrbVar2.q = vrbVar.q;
-        vrbVar2.b = this;
-        srb srbVar = this.j0;
-        if (srbVar != null) {
-            srb srbVar2 = new srb();
-            srbVar2.a = "";
-            srbVar2.b = "";
-            srbVar2.c = "";
-            srbVar2.c = srbVar.c;
-            srbVar2.d = srbVar.d;
-            srbVar2.e = srbVar.e;
-            srbVar2.f = srbVar.f;
-            srbVar2.g = srbVar.g;
-            srbVar2.h = srbVar.h;
-            srbVar2.i = srbVar.i;
-            srbVar2.j = srbVar.j;
-            srbVar2.k = srbVar.k;
-            srbVar2.p = this;
-            srbVar2.q = vrbVar2;
-            if (TextUtils.isEmpty(srbVar.a)) {
-                srbVar2.a = "";
-            } else {
-                try {
-                    File e = tzc.e(srbVar.a);
-                    String h = srbVar2.p.h(srbVar2.q, false);
-                    srbVar2.a = h;
-                    tzc.a(e, tzc.e(h));
-                } catch (Exception e2) {
-                    srbVar2.a = "";
-                    ed4.g(e2, true);
-                }
-            }
-            if (TextUtils.isEmpty(srbVar.b)) {
-                srbVar2.b = "";
-            } else if (srbVar.b.equals(srbVar.a)) {
-                srbVar2.b = srbVar2.a;
-            } else {
-                try {
-                    File e3 = tzc.e(srbVar.b);
-                    String h2 = srbVar2.p.h(srbVar2.q, true);
-                    srbVar2.b = h2;
-                    tzc.a(e3, tzc.e(h2));
-                } catch (Exception e4) {
-                    srbVar2.b = "";
-                    ed4.g(e4, true);
-                }
-            }
-            vrbVar2.y = srbVar2;
-        }
-        this.a0 = this.Z;
-        vrbVar2.a = i;
-        this.Z = i;
-        this.j0 = vrbVar2.y;
-        this.b0.put(i, vrbVar2);
-        this.c0.add(0, vrbVar2);
-        xrb.H1(this);
-        return vrbVar2;
-    }
-
-    public final int j(int i) {
-        vrb vrbVar = (vrb) this.b0.get(i);
-        if (vrbVar != null) {
-            return vrbVar.c;
         }
         return 0;
     }
 
-    public final String k() {
-        if (this.G == null) {
-            return this.a;
-        }
-        return "remote" + this.G.id;
+    public static final String d(int i) {
+        return String.format("#%02X%02X%02X%02X", Integer.valueOf(Color.red(i)), Integer.valueOf(Color.green(i)), Integer.valueOf(Color.blue(i)), Integer.valueOf(Color.alpha(i)));
     }
 
-    public final String l() {
-        if ("Blue".equals(this.a)) {
-            return xd6.M0(2131743831, null);
-        }
-        if ("Dark Blue".equals(this.a)) {
-            return xd6.M0(2131743828, null);
-        }
-        if ("Arctic Blue".equals(this.a)) {
-            return xd6.M0(2131743832, null);
-        }
-        if ("Day".equals(this.a)) {
-            return xd6.M0(2131743827, null);
-        }
-        if ("Night".equals(this.a)) {
-            return xd6.M0(2131743820, null);
-        }
-        TLRPC.TL_theme tL_theme = this.G;
-        return tL_theme != null ? tL_theme.title : this.a;
-    }
-
-    public final int m() {
-        if (this.T && this.Z == xrb.n) {
-            return -3155485;
-        }
-        return this.M;
-    }
-
-    public final int n() {
-        if (this.T && this.Z == xrb.n) {
-            return -983328;
-        }
-        return this.S;
-    }
-
-    public final boolean o() {
-        int i = this.k0;
-        if (i != -1) {
-            return i == 1;
-        }
-        if ("Dark Blue".equals(this.a) || "Night".equals(this.a)) {
-            this.k0 = 1;
-        } else if ("Blue".equals(this.a) || "Arctic Blue".equals(this.a) || "Day".equals(this.a)) {
-            this.k0 = 0;
-        }
-        if (this.k0 == -1) {
-            xrb.G(xrb.R0(new File(this.b), null, new String[1]), this);
-        }
-        return this.k0 == 1;
-    }
-
-    public final void p(SharedPreferences sharedPreferences, vrb vrbVar, String str) {
+    public final JSONObject b() {
+        JSONObject jSONObject = new JSONObject();
         try {
-            String string = sharedPreferences.getString(str, null);
-            if (TextUtils.isEmpty(string)) {
-                return;
+            jSONObject.put("fontScale", this.a);
+            int i = this.b;
+            if (i != 0) {
+                jSONObject.put("foregroundColor", d(i));
             }
-            JSONObject jSONObject = new JSONObject(string);
-            srb srbVar = new srb();
-            srbVar.a = jSONObject.getString("wall");
-            srbVar.b = jSONObject.getString("owall");
-            srbVar.d = jSONObject.getInt("pColor");
-            srbVar.e = jSONObject.getInt("pGrColor");
-            srbVar.f = jSONObject.optInt("pGrColor2");
-            srbVar.g = jSONObject.optInt("pGrColor3");
-            srbVar.h = jSONObject.getInt("pGrAngle");
-            srbVar.c = jSONObject.getString("wallSlug");
-            srbVar.i = jSONObject.getBoolean("wBlur");
-            srbVar.j = jSONObject.getBoolean("wMotion");
-            srbVar.k = (float) jSONObject.getDouble("pIntensity");
-            srbVar.p = this;
-            srbVar.q = vrbVar;
-            if (vrbVar != null) {
-                vrbVar.y = srbVar;
-            } else {
-                this.j0 = srbVar;
+            int i2 = this.c;
+            if (i2 != 0) {
+                jSONObject.put("backgroundColor", d(i2));
             }
-            if (jSONObject.has("wallId") && jSONObject.getLong("wallId") == 1000001) {
-                srbVar.c = "d";
+            int i3 = this.d;
+            if (i3 == 0) {
+                jSONObject.put("edgeType", "NONE");
+            } else if (i3 == 1) {
+                jSONObject.put("edgeType", "OUTLINE");
+            } else if (i3 == 2) {
+                jSONObject.put("edgeType", "DROP_SHADOW");
+            } else if (i3 == 3) {
+                jSONObject.put("edgeType", "RAISED");
+            } else if (i3 == 4) {
+                jSONObject.put("edgeType", "DEPRESSED");
             }
-        } catch (Throwable th) {
-            ed4.g(th, true);
+            int i4 = this.e;
+            if (i4 != 0) {
+                jSONObject.put("edgeColor", d(i4));
+            }
+            int i5 = this.f;
+            if (i5 == 0) {
+                jSONObject.put("windowType", "NONE");
+            } else if (i5 == 1) {
+                jSONObject.put("windowType", "NORMAL");
+            } else if (i5 == 2) {
+                jSONObject.put("windowType", "ROUNDED_CORNERS");
+            }
+            int i6 = this.h;
+            if (i6 != 0) {
+                jSONObject.put("windowColor", d(i6));
+            }
+            if (this.f == 2) {
+                jSONObject.put("windowRoundedCornerRadius", this.n);
+            }
+            String str = this.r;
+            if (str != null) {
+                jSONObject.put("fontFamily", str);
+            }
+            switch (this.s) {
+                case 0:
+                    jSONObject.put("fontGenericFamily", "SANS_SERIF");
+                    break;
+                case 1:
+                    jSONObject.put("fontGenericFamily", "MONOSPACED_SANS_SERIF");
+                    break;
+                case 2:
+                    jSONObject.put("fontGenericFamily", "SERIF");
+                    break;
+                case 3:
+                    jSONObject.put("fontGenericFamily", "MONOSPACED_SERIF");
+                    break;
+                case 4:
+                    jSONObject.put("fontGenericFamily", "CASUAL");
+                    break;
+                case 5:
+                    jSONObject.put("fontGenericFamily", "CURSIVE");
+                    break;
+                case 6:
+                    jSONObject.put("fontGenericFamily", "SMALL_CAPITALS");
+                    break;
+            }
+            int i7 = this.w;
+            if (i7 == 0) {
+                jSONObject.put("fontStyle", "NORMAL");
+            } else if (i7 == 1) {
+                jSONObject.put("fontStyle", "BOLD");
+            } else if (i7 == 2) {
+                jSONObject.put("fontStyle", "ITALIC");
+            } else if (i7 == 3) {
+                jSONObject.put("fontStyle", "BOLD_ITALIC");
+            }
+            JSONObject jSONObject2 = this.y;
+            if (jSONObject2 != null) {
+                jSONObject.put("customData", jSONObject2);
+            }
+        } catch (JSONException unused) {
         }
+        return jSONObject;
     }
 
-    public final void q(SharedPreferences sharedPreferences) {
-        ArrayList arrayList = this.c0;
-        if (arrayList == null || arrayList.isEmpty()) {
-            p(sharedPreferences, null, b00.k(new StringBuilder(), this.a, "_owp"));
-            return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        int size = this.c0.size();
-        for (int i = 0; i < size; i++) {
-            vrb vrbVar = (vrb) this.c0.get(i);
-            StringBuilder sb = new StringBuilder();
-            sb.append(this.a);
-            sb.append("_");
-            p(sharedPreferences, vrbVar, jl9.k(sb, vrbVar.a, "_owp"));
+        if (!(obj instanceof wrb)) {
+            return false;
         }
+        wrb wrbVar = (wrb) obj;
+        JSONObject jSONObject = this.y;
+        boolean z = jSONObject == null;
+        JSONObject jSONObject2 = wrbVar.y;
+        if (z != (jSONObject2 == null)) {
+            return false;
+        }
+        return (jSONObject == null || jSONObject2 == null || c06.a(jSONObject, jSONObject2)) && this.a == wrbVar.a && this.b == wrbVar.b && this.c == wrbVar.c && this.d == wrbVar.d && this.e == wrbVar.e && this.f == wrbVar.f && this.h == wrbVar.h && this.n == wrbVar.n && ee1.d(this.r, wrbVar.r) && this.s == wrbVar.s && this.w == wrbVar.w;
     }
 
-    public final void r() {
-        this.H = true;
-        this.U = false;
-        xrb.w1(true, false);
-        if (this == xrb.I && xrb.M == null) {
-            xrb.I1(this, this == xrb.J, -1, null);
-        }
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Float.valueOf(this.a), Integer.valueOf(this.b), Integer.valueOf(this.c), Integer.valueOf(this.d), Integer.valueOf(this.e), Integer.valueOf(this.f), Integer.valueOf(this.h), Integer.valueOf(this.n), this.r, Integer.valueOf(this.s), Integer.valueOf(this.w), String.valueOf(this.y)});
     }
 
-    public final void s() {
-        lq7.f(this.F).n(this, lq7.Y1);
-        lq7.f(this.F).n(this, lq7.Z1);
-    }
-
-    public final void t(int[] iArr, int[] iArr2, int[] iArr3, int[] iArr4, int[] iArr5, int[] iArr6, int[] iArr7, int[] iArr8, String[] strArr, int[] iArr9, int[] iArr10) {
-        this.X = iArr.length;
-        this.c0 = new ArrayList();
-        this.b0 = new SparseArray();
-        this.d0 = new LongSparseArray();
-        for (int i = 0; i < iArr.length; i++) {
-            vrb vrbVar = new vrb();
-            vrbVar.a = iArr8[i];
-            if (xrb.j1(vrbVar)) {
-                vrbVar.z = true;
-            }
-            vrbVar.c = iArr[i];
-            vrbVar.b = this;
-            vrbVar.e = iArr2[i];
-            vrbVar.f = iArr3[i];
-            long j = iArr4[i];
-            vrbVar.j = j;
-            boolean z = this.T;
-            if (z && vrbVar.a == xrb.n) {
-                vrbVar.j = 4294967296L;
-            } else {
-                vrbVar.j = j;
-            }
-            if (z && vrbVar.a == xrb.n) {
-                vrbVar.k = 4294967296L;
-            } else {
-                vrbVar.k = iArr5[i];
-            }
-            if (iArr6 != null) {
-                if (z && vrbVar.a == xrb.n) {
-                    vrbVar.l = 4294967296L;
-                } else {
-                    vrbVar.l = iArr6[i];
-                }
-            }
-            if (iArr7 != null) {
-                if (z && vrbVar.a == xrb.n) {
-                    vrbVar.m = 4294967296L;
-                } else {
-                    vrbVar.m = iArr7[i];
-                }
-            }
-            vrbVar.p = iArr10[i] / 100.0f;
-            vrbVar.n = iArr9[i];
-            vrbVar.o = strArr[i];
-            if ((xrb.j1(vrbVar) && this.a.equals("Dark Blue")) || this.a.equals("Night")) {
-                vrbVar.e = -14316059;
-                vrbVar.f = -12422433;
-                vrbVar.g = -8304937;
-                vrbVar.h = -6340950;
-                if (this.a.equals("Night")) {
-                    vrbVar.p = -0.57f;
-                    vrbVar.j = -9666650L;
-                    vrbVar.k = -13749173L;
-                    vrbVar.l = -8883033L;
-                    vrbVar.m = -13421992L;
-                }
-            }
-            this.b0.put(vrbVar.a, vrbVar);
-            this.c0.add(vrbVar);
-        }
-        this.Y = ((vrb) this.b0.get(0)).c;
-    }
-
-    public final void u(int i) {
-        this.Z = i;
-        vrb i2 = i(false);
-        if (i2 != null) {
-            this.j0 = i2.y;
-        }
-    }
-
-    public final void v(srb srbVar) {
-        if (this.j0 != srbVar) {
-            vrb i = i(false);
-            srb srbVar2 = this.j0;
-            if (srbVar2 != null) {
-                srbVar2.a();
-            }
-            if (srbVar != null) {
-                srbVar.q = i;
-                srbVar.p = this;
-                srbVar.c();
-            }
-            this.j0 = srbVar;
-            if (i != null) {
-                i.y = srbVar;
-            }
-        }
-    }
-
-    public wrb() {
-        this.y = 45;
-        this.H = true;
-        this.V = true;
-        this.a0 = -1;
-        this.e0 = new LongSparseArray();
-        this.f0 = 0;
-        this.g0 = 100;
-        this.k0 = -1;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        JSONObject jSONObject = this.y;
+        this.x = jSONObject == null ? null : jSONObject.toString();
+        int r = x3f.r(parcel, 20293);
+        float f = this.a;
+        x3f.q(parcel, 2, 4);
+        parcel.writeFloat(f);
+        int i2 = this.b;
+        x3f.q(parcel, 3, 4);
+        parcel.writeInt(i2);
+        int i3 = this.c;
+        x3f.q(parcel, 4, 4);
+        parcel.writeInt(i3);
+        int i4 = this.d;
+        x3f.q(parcel, 5, 4);
+        parcel.writeInt(i4);
+        int i5 = this.e;
+        x3f.q(parcel, 6, 4);
+        parcel.writeInt(i5);
+        int i6 = this.f;
+        x3f.q(parcel, 7, 4);
+        parcel.writeInt(i6);
+        int i7 = this.h;
+        x3f.q(parcel, 8, 4);
+        parcel.writeInt(i7);
+        int i8 = this.n;
+        x3f.q(parcel, 9, 4);
+        parcel.writeInt(i8);
+        x3f.l(parcel, 10, this.r);
+        int i9 = this.s;
+        x3f.q(parcel, 11, 4);
+        parcel.writeInt(i9);
+        int i10 = this.w;
+        x3f.q(parcel, 12, 4);
+        parcel.writeInt(i10);
+        x3f.l(parcel, 13, this.x);
+        x3f.s(parcel, r);
     }
 }

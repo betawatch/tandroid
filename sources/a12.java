@@ -1,52 +1,40 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class a12 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+public final class a12 extends kh8 {
+    public final /* synthetic */ sr6 a;
+    public final /* synthetic */ j22 b;
 
-    public /* synthetic */ a12(Object obj, int i, Object obj2, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = i;
-        this.c = obj2;
+    public a12(j22 j22Var, sr6 sr6Var) {
+        this.b = j22Var;
+        this.a = sr6Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        Object obj = this.c;
-        int i = this.b;
-        Object obj2 = this.d;
-        switch (b) {
-            case 0:
-                s12 s12Var = (s12) obj2;
-                s12Var.v2.setAlpha(0.0f);
-                s12Var.v2.setTranslationY(hl.M(78.0f) + i);
-                d12 d12Var = s12Var.Y1;
-                k12 k12Var = s12Var.v2;
-                d12Var.getClass();
-                d12Var.b(k12Var, 1.0f);
-                s12Var.U2.setAlpha(0.0f);
-                pta ptaVar = new pta((Object) s12Var.w2, (wl4) pta.p, 0.0f);
-                ptaVar.m.a(0.75f);
-                ptaVar.m.b(500.0f);
-                ptaVar.b(new h10(this, (byte) 3));
-                ptaVar.a(new y11(this, (vq0) obj, (byte) 2));
-                s12Var.q3 = ptaVar;
-                ptaVar.h();
-                break;
-            default:
-                kp kpVar = (kp) obj2;
-                ((ra9) kpVar.d).scrollBy(0, i - ((int[]) obj)[0]);
-                kpVar.c = null;
-                break;
+    @Override // kh8, qh8
+    public final void L(int i, sjc sjcVar, final boolean z, final int i2, int i3, final boolean z2) {
+        j22 j22Var = this.b;
+        j22Var.u4 = true;
+        if (j22Var.d3 == null) {
+            return;
         }
+        final sr6 sr6Var = this.a;
+        sr6Var.s = sjcVar;
+        ij.X(j22Var.N2, 0L, j22Var.f0() + 1, new shc() { // from class: z02
+            @Override // shc
+            public final void a(Object obj) {
+                ArrayList arrayList = ChatAttachAlertPhotoLayout.M1;
+                arrayList.clear();
+                HashMap hashMap = ChatAttachAlertPhotoLayout.L1;
+                hashMap.clear();
+                arrayList.add(0);
+                hashMap.put(0, sr6Var);
+                a12.this.b.d3.z0(7, true, z, i2, 0, 0L, false, z2, ((Long) obj).longValue());
+            }
+        });
     }
 }

@@ -1,56 +1,331 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.TextView;
+import android.graphics.Paint;
+import android.graphics.PointF;
+import android.graphics.RectF;
+import android.os.Build;
+import android.text.Editable;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.Iterator;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public abstract class vqb extends TextView {
-    public boolean a;
-    public final mm b;
-    public final mi2 c;
+public class vqb extends p54 {
+    public Runnable A0;
+    public boolean B0;
+    public String C0;
+    public final tqb s0;
+    public klb t0;
+    public int u0;
+    public int v0;
+    public int w0;
+    public d08 x0;
+    public int y0;
+    public int z0;
 
-    public vqb(Context context) {
-        super(context);
-        this.a = false;
-        this.b = new mm(320L, this, v43.h);
-        this.c = new mi2(-1);
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float d = this.b.d(this.a);
-        if (d < 1.0f) {
-            if (d <= 0.0f) {
-                canvas.save();
-                canvas2 = canvas;
-            } else {
-                canvas2 = canvas;
-                canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - d) * 255.0f), 31);
-            }
-            canvas2.translate(0.0f, hl.M(6.0f) * d);
-            super.onDraw(canvas2);
-            canvas2.restore();
+    public vqb(Context context, PointF pointF, int i, CharSequence charSequence, klb klbVar, int i2) {
+        super(context, pointF);
+        this.x0 = d08.e;
+        this.v0 = i;
+        tqb tqbVar = new tqb(this, context);
+        this.s0 = tqbVar;
+        nr7.i(tqbVar);
+        tqbVar.setGravity(19);
+        tqbVar.setBackgroundColor(0);
+        tqbVar.setPadding(gl.M(7.0f), gl.M(7.0f), gl.M(7.0f), gl.M(7.0f));
+        tqbVar.setClickable(false);
+        tqbVar.setEnabled(false);
+        tqbVar.setCursorColor(-1);
+        tqbVar.setTextSize(0, this.v0);
+        tqbVar.setCursorSize(gl.M(this.v0 * 0.4f));
+        tqbVar.setText(charSequence);
+        t();
+        tqbVar.setTextColor(klbVar.a);
+        tqbVar.setTypeface(null, 1);
+        tqbVar.setHorizontallyScrolling(false);
+        int i3 = Build.VERSION.SDK_INT;
+        if (i3 >= 26) {
+            tqbVar.setImeOptions(285212672);
         } else {
-            canvas2 = canvas;
+            tqbVar.setImeOptions(TLObject.FLAG_28);
         }
-        if (d > 0.0f) {
-            int width = getWidth() / 2;
-            int height = getHeight() / 2;
-            int M = width - ((int) ((1.0f - d) * hl.M(6.0f)));
-            mi2 mi2Var = this.c;
-            mi2Var.setAlpha((int) (d * 255.0f));
-            mi2Var.setBounds(M - (mi2Var.getIntrinsicWidth() / 2), height - (mi2Var.getIntrinsicWidth() / 2), (mi2Var.getIntrinsicWidth() / 2) + M, (mi2Var.getIntrinsicHeight() / 2) + height);
-            mi2Var.draw(canvas2);
-            invalidate();
+        tqbVar.setFocusableInTouchMode(true);
+        tqbVar.setInputType(TLObject.FLAG_14);
+        tqbVar.setSingleLine(false);
+        addView(tqbVar, uxe.e(-2, -2, 51));
+        if (i3 >= 29) {
+            tqbVar.setBreakStrategy(0);
+        } else {
+            tqbVar.setBreakStrategy(0);
+        }
+        setSwatch(klbVar);
+        setType(i2);
+        k();
+        tqbVar.addTextChangedListener(new ly1((View) this, (byte) 3));
+    }
+
+    @Override // p54
+    public final o54 a() {
+        return new uqb(this, getContext());
+    }
+
+    public int getAlign() {
+        return this.w0;
+    }
+
+    public int getBaseFontSize() {
+        return this.v0;
+    }
+
+    public vv3 getEditText() {
+        return this.s0;
+    }
+
+    public View getFocusedView() {
+        return this.s0;
+    }
+
+    public Paint.FontMetricsInt getFontMetricsInt() {
+        return this.s0.getPaint().getFontMetricsInt();
+    }
+
+    public float getFontSize() {
+        return this.s0.getTextSize();
+    }
+
+    @Override // p54
+    public qa9 getSelectionBounds() {
+        ViewGroup viewGroup = (ViewGroup) getParent();
+        if (viewGroup == null) {
+            return new qa9();
+        }
+        float scaleX = viewGroup.getScaleX();
+        float M = (gl.M(64.0f) / scaleX) + (getScale() * getSelectionWidth());
+        float M2 = (gl.M(52.0f) / scaleX) + (getScale() * getMeasuredHeight());
+        float e = mm9.e(M, 2.0f, getPositionX(), scaleX);
+        float positionY = getPositionY();
+        tqb tqbVar = this.s0;
+        return new qa9(e, (positionY - (((M2 - tqbVar.getExtendedPaddingTop()) - gl.O(4.0f)) / 2.0f)) * scaleX, ((M * scaleX) + e) - e, (M2 - tqbVar.getExtendedPaddingBottom()) * scaleX);
+    }
+
+    public float getSelectionWidth() {
+        return getMeasuredWidth();
+    }
+
+    @Override // p54
+    public float getStickyPaddingBottom() {
+        RectF rectF = this.s0.X1;
+        if (rectF == null) {
+            return 0.0f;
+        }
+        return rectF.bottom;
+    }
+
+    @Override // p54
+    public float getStickyPaddingLeft() {
+        RectF rectF = this.s0.X1;
+        if (rectF == null) {
+            return 0.0f;
+        }
+        return rectF.left;
+    }
+
+    @Override // p54
+    public float getStickyPaddingRight() {
+        RectF rectF = this.s0.X1;
+        if (rectF == null) {
+            return 0.0f;
+        }
+        return rectF.right;
+    }
+
+    @Override // p54
+    public float getStickyPaddingTop() {
+        RectF rectF = this.s0.X1;
+        if (rectF == null) {
+            return 0.0f;
+        }
+        return rectF.top;
+    }
+
+    public klb getSwatch() {
+        return this.t0;
+    }
+
+    public CharSequence getText() {
+        return this.s0.getText();
+    }
+
+    public int getTextSize() {
+        return (int) this.s0.getTextSize();
+    }
+
+    public int getType() {
+        return this.u0;
+    }
+
+    public d08 getTypeface() {
+        return this.x0;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        k();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        k();
+    }
+
+    public void q() {
+        tqb tqbVar = this.s0;
+        tqbVar.setEnabled(true);
+        tqbVar.setClickable(true);
+        tqbVar.requestFocus();
+        tqbVar.setSelection(tqbVar.getText().length());
+        gl.e3(new ubb(this, (byte) 19), 300L);
+    }
+
+    public void r() {
+        tqb tqbVar = this.s0;
+        tqbVar.clearFocus();
+        tqbVar.setEnabled(false);
+        tqbVar.setClickable(false);
+        m();
+    }
+
+    public void s() {
+        tqb tqbVar = this.s0;
+        tqbVar.setShadowLayer(0.0f, 0.0f, 0.0f, 0);
+        int i = this.t0.a;
+        int i2 = this.u0;
+        if (i2 == 0) {
+            tqbVar.setFrameColor(i);
+            i = gl.B(this.t0.a) >= 0.721f ? -16777216 : -1;
+        } else if (i2 == 1) {
+            tqbVar.setFrameColor(gl.B(i) >= 0.25f ? -1728053248 : -1711276033);
+        } else if (i2 == 2) {
+            tqbVar.setFrameColor(gl.B(i) >= 0.25f ? -16777216 : -1);
+        } else {
+            tqbVar.setFrameColor(0);
+        }
+        tqbVar.setTextColor(i);
+        tqbVar.setCursorColor(i);
+        tqbVar.setHandlesColor(i);
+        tqbVar.setHighlightColor(ctb.p1(0.4f, i));
+    }
+
+    public void setAlign(int i) {
+        this.w0 = i;
+    }
+
+    public void setBaseFontSize(int i) {
+        this.v0 = i;
+        float f = i;
+        tqb tqbVar = this.s0;
+        tqbVar.setTextSize(0, f);
+        tqbVar.setCursorSize(gl.M(f * 0.4f));
+        if (tqbVar.getText() != null) {
+            Editable text = tqbVar.getText();
+            ww3[] ww3VarArr = (ww3[]) text.getSpans(0, text.length(), ww3.class);
+            for (int i2 = 0; i2 < ww3VarArr.length; i2++) {
+                ww3 ww3Var = ww3VarArr[i2];
+                Paint.FontMetricsInt fontMetricsInt = getFontMetricsInt();
+                ww3Var.a = fontMetricsInt;
+                if (fontMetricsInt != null) {
+                    int abs = Math.abs(ww3Var.a.ascent) + Math.abs(fontMetricsInt.descent);
+                    ww3Var.c = abs;
+                    if (abs == 0) {
+                        ww3Var.c = gl.M(20.0f);
+                    }
+                }
+                ww3VarArr[i2].b = 0.85f;
+            }
+            for (gm gmVar : (gm[]) text.getSpans(0, text.length(), gm.class)) {
+                gmVar.replaceFontMetrics(getFontMetricsInt());
+            }
+            tqbVar.q();
         }
     }
 
-    @Override // android.widget.TextView
-    public void setTextColor(int i) {
-        super.setTextColor(i);
-        this.c.b(i);
+    public void setMaxWidth(int i) {
+        this.s0.setMaxWidth(i);
+    }
+
+    public void setSwatch(klb klbVar) {
+        this.t0 = new klb(klbVar.b, klbVar.c, klbVar.a);
+        s();
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.s0.setText(charSequence);
+        t();
+    }
+
+    public void setType(int i) {
+        this.u0 = i;
+        s();
+    }
+
+    public void setTypeface(String str) {
+        Iterator it = d08.a().iterator();
+        while (true) {
+            if (!it.hasNext()) {
+                break;
+            }
+            d08 d08Var = (d08) it.next();
+            if (d08Var.a.equals(str)) {
+                setTypeface(d08Var);
+                str = null;
+                break;
+            }
+        }
+        this.C0 = str;
+        m();
+    }
+
+    public void t() {
+        tqb tqbVar = this.s0;
+        if (tqbVar.getText().length() > 0) {
+            tqbVar.setHint((CharSequence) null);
+        } else {
+            tqbVar.setHint(ve6.M0(2131743838, null));
+            tqbVar.setHintTextColor(1627389951);
+        }
+    }
+
+    public void setTypeface(d08 d08Var) {
+        this.x0 = d08Var;
+        if (d08Var != null) {
+            this.s0.setTypeface(d08Var.b());
+        }
+        m();
+    }
+
+    public vqb(Context context, vqb vqbVar, PointF pointF) {
+        this(context, pointF, vqbVar.v0, vqbVar.getText(), vqbVar.getSwatch(), vqbVar.u0);
+        setRotation(vqbVar.getRotation());
+        setScale(vqbVar.getScale());
+        setTypeface(vqbVar.getTypeface());
+        setAlign(vqbVar.getAlign());
+        int align = getAlign();
+        int i = 2;
+        this.s0.setGravity(align != 1 ? align != 2 ? 19 : 21 : 17);
+        int align2 = getAlign();
+        if (align2 != 1) {
+            boolean z = ve6.a0;
+            if (align2 == 2 ? !z : z) {
+                i = 3;
+            }
+        } else {
+            i = 4;
+        }
+        this.s0.setTextAlignment(i);
     }
 }

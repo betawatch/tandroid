@@ -3,33 +3,34 @@
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
 public final class ki5 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ oi5 b;
+    public final /* synthetic */ float[] a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ li5 e;
 
-    public /* synthetic */ ki5(oi5 oi5Var, byte b) {
-        this.a = b;
-        this.b = oi5Var;
+    public ki5(li5 li5Var, float[] fArr, float f, float f2, boolean z) {
+        this.e = li5Var;
+        this.a = fArr;
+        this.b = f;
+        this.c = f2;
+        this.d = z;
     }
 
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        oi5 oi5Var = this.b;
-        switch (b) {
-            case 0:
-                oi5Var.d = null;
-                ub5 ub5Var = new ub5(this, (byte) 8);
-                oi5Var.e = ub5Var;
-                hl.e3(ub5Var, oi5Var.w);
-                break;
-            default:
-                oi5Var.setVisibility(4);
-                oi5Var.c = null;
-                oi5Var.d = null;
-                break;
-        }
+        float[] fArr = this.a;
+        float f = 1.0f - fArr[0];
+        fArr[0] = 1.0f;
+        this.e.a.b.l = gl.S1(this.b, this.c, 1.0f);
+        xu4 xu4Var = this.e.a.b;
+        xu4Var.f = (f * 360.0f * (this.d ? 1 : -1)) + xu4Var.f;
+        this.e.a.b.b();
+        li5 li5Var = this.e;
+        li5Var.a(li5Var.a.b.l);
+        this.e.a.j(750L);
     }
 }

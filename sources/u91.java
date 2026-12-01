@@ -1,118 +1,32 @@
 // default package
 
-import java.io.Serializable;
-import java.lang.annotation.Annotation;
-import java.util.List;
-import java.util.Map;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public abstract class u91 implements hz5, Serializable {
-    public static final Object NO_RECEIVER = t91.a;
-    private final boolean isTopLevel;
-    private final String name;
-    private final Class owner;
-    protected final Object receiver;
-    private transient hz5 reflected;
-    private final String signature;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class u91 extends edc {
+    public static final /* synthetic */ int b = 0;
 
-    public u91(Object obj, Class cls, String str, String str2, boolean z) {
-        this.receiver = obj;
-        this.owner = cls;
-        this.name = str;
-        this.signature = str2;
-        this.isTopLevel = z;
+    static {
+        edc.h(new u91());
     }
 
-    @Override // hz5
-    public Object call(Object... objArr) {
-        return getReflected().call(objArr);
+    @Override // edc
+    public final void b(View view, fdc fdcVar, boolean z, oec oecVar, tec tecVar) {
+        v91 v91Var = (v91) view;
+        TLRPC.Chat chat = (TLRPC.Chat) fdcVar.H;
+        View.OnClickListener onClickListener = fdcVar.E;
+        v91Var.c = chat;
+        m09 m09Var = v91Var.b;
+        m09Var.setTag(Long.valueOf(chat.id));
+        v91Var.a.y(chat, null, null, (!ae2.T(chat) || chat.megagroup) ? chat.has_geo ? ve6.M0(2131748388, null) : !ae2.t0(chat) ? ve6.M0(2131748387, null).toLowerCase() : ve6.M0(2131748384, null).toLowerCase() : !ae2.t0(chat) ? ve6.M0(2131752291, null).toLowerCase() : ve6.M0(2131752280, null).toLowerCase(), false, false);
+        m09Var.setOnClickListener(onClickListener);
     }
 
-    @Override // hz5
-    public Object callBy(Map map) {
-        return getReflected().callBy(map);
-    }
-
-    public hz5 compute() {
-        hz5 hz5Var = this.reflected;
-        if (hz5Var != null) {
-            return hz5Var;
-        }
-        hz5 computeReflected = computeReflected();
-        this.reflected = computeReflected;
-        return computeReflected;
-    }
-
-    public hz5 computeReflected() {
-        hc9.a.getClass();
-        return this;
-    }
-
-    @Override // gz5
-    public List<Annotation> getAnnotations() {
-        return getReflected().getAnnotations();
-    }
-
-    public Object getBoundReceiver() {
-        return this.receiver;
-    }
-
-    public String getName() {
-        return this.name;
-    }
-
-    public iz5 getOwner() {
-        Class cls = this.owner;
-        if (cls == null) {
-            return null;
-        }
-        if (!this.isTopLevel) {
-            return hc9.a(cls);
-        }
-        hc9.a.getClass();
-        return new sx7(cls);
-    }
-
-    @Override // hz5
-    public List<Object> getParameters() {
-        return getReflected().getParameters();
-    }
-
-    public abstract hz5 getReflected();
-
-    @Override // hz5
-    public mz5 getReturnType() {
-        getReflected().getReturnType();
-        return null;
-    }
-
-    public String getSignature() {
-        return this.signature;
-    }
-
-    @Override // hz5
-    public List<Object> getTypeParameters() {
-        return getReflected().getTypeParameters();
-    }
-
-    @Override // hz5
-    public nz5 getVisibility() {
-        return getReflected().getVisibility();
-    }
-
-    @Override // hz5
-    public boolean isAbstract() {
-        return getReflected().isAbstract();
-    }
-
-    @Override // hz5
-    public boolean isFinal() {
-        return getReflected().isFinal();
-    }
-
-    @Override // hz5
-    public boolean isOpen() {
-        return getReflected().isOpen();
+    @Override // edc
+    public final View d(Context context, tb9 tb9Var, int i, ysb ysbVar) {
+        return new v91(context);
     }
 }

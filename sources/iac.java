@@ -1,39 +1,25 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import java.util.Set;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class iac {
-    public final String a;
-    public final int b;
-    public final short c;
-    public int d;
-    public String e;
+public final class iac implements hac {
+    public final Set a;
+    public final db0 b;
+    public final kac c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public iac(int i, int i2, int i3) {
-        this.a = i != Integer.MIN_VALUE ? dp1.n(i, "/") : "";
-        this.b = i2;
-        this.c = i3;
-        this.d = TLObject.FLAG_31;
-        this.e = "";
+    public iac(Set set, db0 db0Var, kac kacVar) {
+        this.a = set;
+        this.b = db0Var;
+        this.c = kacVar;
     }
 
-    public final void a() {
-        int i = this.d;
-        this.d = i == Integer.MIN_VALUE ? this.b : i + this.c;
-        this.e = this.a + this.d;
-    }
-
-    public final void b() {
-        if (this.d != Integer.MIN_VALUE) {
-            return;
+    public final jac a(String str, w44 w44Var, b8c b8cVar) {
+        Set set = this.a;
+        if (set.contains(w44Var)) {
+            return new jac(this.b, str, w44Var, b8cVar, this.c);
         }
-        llb.g("generateNewId() must be called before retrieving ids.");
-    }
-
-    public iac(int i, int i2) {
-        this(TLObject.FLAG_31, i, i2);
+        throw new IllegalArgumentException(String.format("%s is not supported byt this factory. Supported encodings are: %s.", w44Var, set));
     }
 }

@@ -1,31 +1,23 @@
 // default package
 
-import android.os.Build;
-import android.text.TextUtils;
-import android.view.View;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class f5f {
-    public static void a(View view, CharSequence charSequence) {
-        if (Build.VERSION.SDK_INT >= 26) {
-            j1c.a(view, charSequence);
-            return;
-        }
-        l1c l1cVar = l1c.w;
-        if (l1cVar != null && l1cVar.a == view) {
-            l1c.b(null);
-        }
-        if (!TextUtils.isEmpty(charSequence)) {
-            new l1c(view, charSequence);
-            return;
-        }
-        l1c l1cVar2 = l1c.x;
-        if (l1cVar2 != null && l1cVar2.a == view) {
-            l1cVar2.a();
-        }
-        view.setOnLongClickListener(null);
-        view.setLongClickable(false);
-        view.setOnHoverListener(null);
+public final class f5f implements gv7 {
+    public static final f5f a = new f5f();
+    public static final qc4 b = new qc4("inferenceCommonLogEvent", m00.n(nsb.q(qsd.class, new kqd(1))));
+    public static final qc4 c = new qc4("imageInfo", m00.n(nsb.q(qsd.class, new kqd(2))));
+    public static final qc4 d = new qc4("subjectSegmenterOptions", m00.n(nsb.q(qsd.class, new kqd(3))));
+    public static final qc4 e = new qc4("subjectInfos", m00.n(nsb.q(qsd.class, new kqd(4))));
+    public static final qc4 f = new qc4("qualityScores", m00.n(nsb.q(qsd.class, new kqd(5))));
+
+    @Override // u44
+    public final void a(Object obj, Object obj2) {
+        qlf qlfVar = (qlf) obj;
+        hv7 hv7Var = (hv7) obj2;
+        hv7Var.a(b, qlfVar.a);
+        hv7Var.a(c, qlfVar.b);
+        hv7Var.a(d, qlfVar.c);
+        hv7Var.a(e, qlfVar.d);
+        hv7Var.a(f, qlfVar.e);
     }
 }

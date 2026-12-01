@@ -1,32 +1,31 @@
 // default package
 
-import android.content.Context;
 import android.view.View;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class hr0 extends zbc {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class hr0 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rr0 b;
 
-    static {
-        zbc.h(new hr0());
+    public /* synthetic */ hr0(rr0 rr0Var, byte b) {
+        this.a = b;
+        this.b = rr0Var;
     }
 
-    @Override // zbc
-    public final void b(View view, acc accVar, boolean z, jdc jdcVar, odc odcVar) {
-        ir0 ir0Var = (ir0) view;
-        r8c r8cVar = (r8c) accVar.H;
-        ir0Var.a.setText(r8cVar.b);
-        ir0Var.b.setText(r8cVar.c);
-        if (ir0Var.c != z) {
-            ir0Var.invalidate();
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        rr0 rr0Var = this.b;
+        switch (b) {
+            case 0:
+                ala alaVar = rr0Var.a0;
+                qab qabVar = rr0Var.a;
+                alaVar.a(qabVar == null ? "" : qabVar.E);
+                break;
+            default:
+                rr0Var.a0.b(rr0Var.a.E);
+                break;
         }
-        ir0Var.c = z;
-        ir0Var.setWillNotDraw(!z);
-    }
-
-    @Override // zbc
-    public final View d(Context context, ra9 ra9Var, int i, trb trbVar) {
-        return new ir0(context);
     }
 }

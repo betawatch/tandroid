@@ -1,39 +1,53 @@
 // default package
 
-import android.os.Looper;
-import java.util.concurrent.Executor;
-import java.util.concurrent.ExecutorService;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class pg5 implements Executor {
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class pg5 implements Runnable {
     public final /* synthetic */ byte a;
-    public final Object b;
+    public final /* synthetic */ rg5 b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ int d;
 
-    public pg5(Looper looper) {
-        this.a = (byte) 0;
-        this.b = new qc9(looper, (byte) 4);
+    public /* synthetic */ pg5(rg5 rg5Var, String str, int i, byte b) {
+        this.a = b;
+        this.b = rg5Var;
+        this.c = str;
+        this.d = i;
     }
 
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        ArrayList arrayList = null;
+        switch (this.a) {
             case 0:
-                ((qc9) obj).post(runnable);
-                break;
-            case 1:
-                ((ExecutorService) obj).execute(new gw9(runnable, (byte) 0));
+                rg5 rg5Var = this.b;
+                String str = this.c;
+                int i = this.d;
+                if (rg5Var.e != null) {
+                    rg5Var.e = null;
+                    gl.d3(new pg5(rg5Var, str, i, (byte) 1));
+                    break;
+                }
                 break;
             default:
-                ((qc9) obj).post(runnable);
+                rg5 rg5Var2 = this.b;
+                String str2 = this.c;
+                int i2 = this.d;
+                rg5Var2.e = null;
+                if (!ae2.T(rg5Var2.x.L1) && rg5Var2.x.M1 != null) {
+                    arrayList = new ArrayList(rg5Var2.x.M1.participants.participants);
+                }
+                ArrayList arrayList2 = arrayList;
+                if (arrayList2 != null) {
+                    Utilities.g.c(new ls6((Object) rg5Var2, (Object) str2, i2, (Object) arrayList2, (byte) 27));
+                } else {
+                    rg5Var2.h = false;
+                }
+                rg5Var2.d.g(str2, ae2.w(3, rg5Var2.x.L1), false, true, false, ae2.T(rg5Var2.x.L1) ? rg5Var2.x.L1.id : 0L, false, 2, i2);
                 break;
         }
-    }
-
-    public /* synthetic */ pg5(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
     }
 }

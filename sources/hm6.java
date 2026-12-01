@@ -1,34 +1,77 @@
 // default package
 
-import android.content.Context;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import android.os.Build;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class hm6 extends dia {
-    public final /* synthetic */ im6 U2;
+public final /* synthetic */ class hm6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mm6 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hm6(im6 im6Var, Context context, String str, String str2, trb trbVar) {
-        super(context, null, str, false, str2, false, trbVar);
-        this.U2 = im6Var;
+    public /* synthetic */ hm6(mm6 mm6Var, byte b) {
+        this.a = b;
+        this.b = mm6Var;
     }
 
-    @Override // dia
-    public final void M0(ik6 ik6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        String a0;
-        lm6 lm6Var = this.U2.L;
-        if (z) {
-            if (ik6Var == null || ik6Var.m() != 1) {
-                a0 = xd6.a0(null, null, 2131748933, xd6.G(i, "Chats", new Object[0]));
-            } else {
-                long j = ((TLRPC.Dialog) ik6Var.n(0)).id;
-                a0 = (j == 0 || j == lm6Var.getUserConfig().e()) ? xd6.M0(2131748931, null) : xd6.a0(null, null, 2131748930, lm6Var.getMessagesController().A1(j, true));
-            }
-            w21 Q = e31.b0(lm6Var).Q(R.raw.forward, 36, hl.T2(a0));
-            Q.s = false;
-            Q.k(true);
+    @Override // java.lang.Runnable
+    public final void run() {
+        h25 h25Var;
+        k25[] k25VarArr;
+        byte b = this.a;
+        mm6 mm6Var = this.b;
+        switch (b) {
+            case 0:
+                if (Build.VERSION.SDK_INT >= 31 && (h25Var = mm6Var.X) != null) {
+                    h25Var.c.d = 0L;
+                    mm6Var.Y.c.d = 0L;
+                    mm6Var.c0();
+                    break;
+                }
+                break;
+            case 1:
+                mm6Var.o0();
+                break;
+            case 2:
+                w91.j0(mm6Var);
+                break;
+            case 3:
+                mm6Var.p0();
+                break;
+            case 4:
+                new ep7(mm6Var, mm6Var.getParentActivity()).show();
+                break;
+            case 5:
+                mm6Var.presentFragment(new w91(et2.l("needFinishFragment", false)));
+                break;
+            case 6:
+                mm6Var.g0();
+                break;
+            case 7:
+                mm6Var.h0(false);
+                break;
+            case 8:
+                if (mm6Var.getParentActivity() != null && (k25VarArr = mm6Var.O) != null) {
+                    float width = ((r0.getWidth() / 2.0f) + (mm6Var.b.getWidth() - ((k25VarArr[5].getX() + mm6Var.J.getX()) + r0.getWidth()))) / gl.p;
+                    lj5 lj5Var = new lj5(mm6Var.getParentActivity(), 3);
+                    mm6Var.U = lj5Var;
+                    lj5Var.setTranslationY(gl.M(4.0f) + (-mm6Var.P));
+                    mm6Var.U.setPadding(gl.M(7.33f), 0, gl.M(7.33f), 0);
+                    mm6Var.U.q(false);
+                    mm6Var.U.j(true);
+                    mm6Var.U.u(ve6.M0(2131743946, null));
+                    mm6Var.U.o(1.0f, (-width) + 7.33f);
+                    mm6Var.b.addView(mm6Var.U, uxe.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, 72.0f));
+                    lj5 lj5Var2 = mm6Var.U;
+                    lj5Var2.r0 = new hm6(mm6Var, (byte) 9);
+                    lj5Var2.d = 8000L;
+                    lj5Var2.w();
+                    nj5.r.b();
+                    break;
+                }
+                break;
+            default:
+                gl.C2(mm6Var.U);
+                break;
         }
     }
 }

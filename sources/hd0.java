@@ -1,28 +1,31 @@
 // default package
 
-import android.window.BackEvent;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class hd0 {
-    public final float a;
-    public final float b;
-    public final float c;
-    public final int d;
+public final class hd0 implements fb1 {
+    public final gd0[] a;
 
-    public hd0(BackEvent backEvent) {
-        yn ynVar = yn.a;
-        float d = ynVar.d(backEvent);
-        float e = ynVar.e(backEvent);
-        float b = ynVar.b(backEvent);
-        int c = ynVar.c(backEvent);
-        this.a = d;
-        this.b = e;
-        this.c = b;
-        this.d = c;
+    public hd0(gd0[] gd0VarArr) {
+        this.a = gd0VarArr;
+    }
+
+    @Override // fb1
+    public final void a(Throwable th) {
+        b();
+    }
+
+    public final void b() {
+        for (gd0 gd0Var : this.a) {
+            lq3 lq3Var = gd0Var.f;
+            if (lq3Var == null) {
+                vu5.e("handle");
+                throw null;
+            }
+            lq3Var.dispose();
+        }
     }
 
     public final String toString() {
-        return "BackEventCompat{touchX=" + this.a + ", touchY=" + this.b + ", progress=" + this.c + ", swipeEdge=" + this.d + '}';
+        return "DisposeHandlersOnCancel[" + this.a + ']';
     }
 }

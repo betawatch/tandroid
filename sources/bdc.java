@@ -1,41 +1,53 @@
 // default package
 
-import android.text.Selection;
-import android.text.Spannable;
-import android.text.method.LinkMovementMethod;
-import android.text.style.CharacterStyle;
-import android.view.MotionEvent;
-import android.widget.TextView;
-import org.telegram.ui.Components.UndoView;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Typeface;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class bdc extends LinkMovementMethod {
-    public final /* synthetic */ UndoView a;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class bdc extends ReplacementSpan {
+    public final zy3 b;
+    public final Paint.FontMetricsInt a = new Paint.FontMetricsInt();
+    public float c = 1.0f;
 
-    public bdc(UndoView undoView) {
-        this.a = undoView;
+    public bdc(zy3 zy3Var) {
+        b2f.a(zy3Var, "metadata cannot be null");
+        this.b = zy3Var;
     }
 
-    @Override // android.text.method.LinkMovementMethod, android.text.method.ScrollingMovementMethod, android.text.method.BaseMovementMethod, android.text.method.MovementMethod
-    public final boolean onTouchEvent(TextView textView, Spannable spannable, MotionEvent motionEvent) {
-        CharacterStyle[] characterStyleArr;
-        try {
-            if (motionEvent.getAction() == 0 && ((characterStyleArr = (CharacterStyle[]) spannable.getSpans(textView.getSelectionStart(), textView.getSelectionEnd(), CharacterStyle.class)) == null || characterStyleArr.length == 0)) {
-                return false;
-            }
-            if (motionEvent.getAction() != 1) {
-                return super.onTouchEvent(textView, spannable, motionEvent);
-            }
-            CharacterStyle[] characterStyleArr2 = (CharacterStyle[]) spannable.getSpans(textView.getSelectionStart(), textView.getSelectionEnd(), CharacterStyle.class);
-            if (characterStyleArr2 != null && characterStyleArr2.length > 0) {
-                this.a.b(characterStyleArr2[0]);
-            }
-            Selection.removeSelection(spannable);
-            return true;
-        } catch (Exception e) {
-            ed4.g(e, true);
-            return false;
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        qy3.a().getClass();
+        zy3 zy3Var = this.b;
+        rda rdaVar = zy3Var.b;
+        Typeface typeface = (Typeface) rdaVar.d;
+        Typeface typeface2 = paint.getTypeface();
+        paint.setTypeface(typeface);
+        canvas.drawText((char[]) rdaVar.b, zy3Var.a << 1, 2, f, i4, paint);
+        paint.setTypeface(typeface2);
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        Paint.FontMetricsInt fontMetricsInt2 = this.a;
+        paint.getFontMetricsInt(fontMetricsInt2);
+        float abs = Math.abs(fontMetricsInt2.descent - fontMetricsInt2.ascent) * 1.0f;
+        zy3 zy3Var = this.b;
+        this.c = abs / (zy3Var.b().a(14) != 0 ? r8.b.getShort(r1 + r8.a) : (short) 0);
+        jj7 b = zy3Var.b();
+        int a = b.a(14);
+        if (a != 0) {
+            b.b.getShort(a + b.a);
         }
+        short s = (short) ((zy3Var.b().a(12) != 0 ? r5.b.getShort(r7 + r5.a) : (short) 0) * this.c);
+        if (fontMetricsInt != null) {
+            fontMetricsInt.ascent = fontMetricsInt2.ascent;
+            fontMetricsInt.descent = fontMetricsInt2.descent;
+            fontMetricsInt.top = fontMetricsInt2.top;
+            fontMetricsInt.bottom = fontMetricsInt2.bottom;
+        }
+        return s;
     }
 }

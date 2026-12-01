@@ -1,127 +1,164 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RadialGradient;
-import android.graphics.Shader;
-import android.view.View;
+import android.content.SharedPreferences;
+import android.os.Debug;
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import org.telegram.messenger.beta.R;
+import org.telegram.messenger.voip.VoIPPreNotificationService;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.utils.twidget.WidgetEngineService;
+import org.telegram.utils.twidget.z;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class nxa extends View {
-    public final Paint a;
-    public final Paint b;
-    public final Paint c;
-    public final RadialGradient[] d;
-    public final Matrix e;
-    public final mm f;
-    public final RadialGradient h;
-    private final Path n;
-    public int r;
-    public int s;
+public final /* synthetic */ class nxa implements Runnable {
+    public final /* synthetic */ byte a;
 
-    public nxa(Context context) {
-        super(context);
-        this.a = new Paint(1);
-        this.b = new Paint(1);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.d = new RadialGradient[2];
-        this.e = new Matrix();
-        this.f = new mm(1.0f, this, 0L, 420L, v43.h);
-        this.h = new RadialGradient(0.0f, 0.0f, 100.0f, new int[]{0, -1, -1, 0}, new float[]{0.15f, 0.35f, 0.65f, 0.88f}, Shader.TileMode.CLAMP);
-        this.n = new Path();
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
-    }
-
-    public final void a(int i, int i2) {
-        if (this.r == i && this.s == i2) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        e b0;
+        int i = 0;
+        switch (this.a) {
+            case 0:
+                e S = LaunchActivity.S();
+                if ((S instanceof knc) && (b0 = ((knc) S).b0()) != null) {
+                    S = b0;
+                }
+                h31 Q = (S != null ? p31.b0(S) : p31.Y()).Q(R.raw.ic_delete, 36, ve6.M0(2131750167, null));
+                Q.u = true;
+                Q.j();
+                return;
+            case 1:
+                jx0.E.a();
+                return;
+            case 2:
+                e S2 = LaunchActivity.S();
+                if (S2 != null) {
+                    S2.presentFragment(new l4b());
+                    return;
+                }
+                return;
+            case 3:
+                nr7.f(bgc.t0).m(nr7.t3, new Object[0]);
+                return;
+            case 4:
+                fg7.e1().edit().putInt("storydualhint", fg7.e1().getInt("storydualhint", 0) + 1).apply();
+                return;
+            case 5:
+                ilb.y = null;
+                return;
+            case 6:
+                SharedPreferences.Editor edit = fg7.e1().edit();
+                ksb.f = Boolean.TRUE;
+                edit.putBoolean("nothanos", true).apply();
+                return;
+            case 7:
+                SharedPreferences.Editor edit2 = fg7.e1().edit();
+                ksb.f = Boolean.TRUE;
+                edit2.putBoolean("nothanos", true).apply();
+                return;
+            case 8:
+                ctb.N = false;
+                ctb.E(false);
+                return;
+            case 9:
+                x7c.W = null;
+                HashMap hashMap = x7c.V;
+                ArrayList arrayList = new ArrayList(hashMap.values());
+                int size = arrayList.size();
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    x7c.B((a87) obj);
+                }
+                hashMap.clear();
+                return;
+            case 10:
+                if (VoIPService.getSharedState() != null) {
+                    VoIPService.getSharedState().acceptIncomingCall();
+                    return;
+                }
+                return;
+            case 11:
+                jqc.b();
+                return;
+            case 12:
+                kqc.c();
+                return;
+            case 13:
+                VoIPPreNotificationService.lambda$dismiss$5();
+                return;
+            case 14:
+                VoIPService.lambda$startConferenceGroupCall$38();
+                return;
+            case 15:
+                VoIPService.lambda$startOutgoingCall$6();
+                return;
+            case 16:
+                VoIPService.lambda$startGroupCall$27();
+                return;
+            case 17:
+                VoIPService.lambda$onDestroy$94();
+                return;
+            case 18:
+                VoIPService.lambda$configureDeviceForCall$107();
+                return;
+            case 19:
+                VoIPService.lambda$acceptIncomingCall$97();
+                return;
+            case 20:
+                PhotoViewer.r0().A(false, false);
+                return;
+            case 21:
+                return;
+            case 22:
+                break;
+            case 23:
+                d6d.i();
+                return;
+            default:
+                if (z.a()) {
+                    d6d.f.clear();
+                    Iterator it = d6d.a.values().iterator();
+                    while (it.hasNext()) {
+                        j6d j6dVar = ((z5d) it.next()).v;
+                        if (j6dVar != null && j6dVar.e != null) {
+                            j6dVar.n();
+                        }
+                    }
+                    return;
+                }
+                return;
         }
-        RadialGradient[] radialGradientArr = this.d;
-        radialGradientArr[0] = radialGradientArr[1];
-        this.r = i;
-        this.s = i2;
-        radialGradientArr[1] = new RadialGradient(0.0f, 0.0f, 100.0f, new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-        this.f.e(true, 0.0f);
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float f;
-        float f2 = 1.0f;
-        float e = this.f.e(false, 1.0f);
-        float currentTimeMillis = ((System.currentTimeMillis() % 15000) / 15000.0f) * 360.0f;
-        if (getAlpha() > 0.0f) {
-            invalidate();
-        }
-        Paint.Style style = Paint.Style.STROKE;
-        Paint paint = this.b;
-        paint.setStyle(style);
-        paint.setStrokeWidth(hl.M(2.0f));
-        this.n.rewind();
-        float width = getWidth() / 2.0f;
-        float height = getHeight() / 2.0f;
-        float min = Math.min(getWidth(), getHeight()) / 2.0f;
-        for (int i = 0; i < 6; i++) {
-            float i2 = ls2.i(i, 60.0f, 12.5f, currentTimeMillis);
-            this.n.moveTo(width, height);
-            double d = ((i2 - 12.5f) / 180.0f) * 3.141592653589793d;
-            this.n.lineTo((((float) Math.cos(d)) * min) + width, (((float) Math.sin(d)) * min) + height);
-            double d2 = ((i2 + 12.5f) / 180.0f) * 3.141592653589793d;
-            this.n.lineTo((((float) Math.cos(d2)) * min) + width, (((float) Math.sin(d2)) * min) + height);
-            this.n.lineTo(width, height);
-        }
-        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), lq7.d4, 31);
-        int i3 = 0;
         while (true) {
-            RadialGradient[] radialGradientArr = this.d;
-            int length = radialGradientArr.length;
-            Matrix matrix = this.e;
-            if (i3 >= length) {
-                matrix.reset();
-                float f3 = min / 100.0f;
-                matrix.postScale(f3, f3);
-                matrix.postTranslate(width, height);
-                RadialGradient radialGradient = this.h;
-                radialGradient.setLocalMatrix(matrix);
-                Paint paint2 = this.c;
-                paint2.setShader(radialGradient);
-                canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint2);
-                canvas.restore();
+            try {
+                synchronized (cod.a) {
+                    while (cod.b == 0) {
+                        cod.a.wait();
+                    }
+                }
+                long nativeHeapAllocatedSize = Debug.getNativeHeapAllocatedSize();
+                if (nativeHeapAllocatedSize > 419430400) {
+                    Log.e("WidgetEngine", "native heap " + (nativeHeapAllocatedSize >> 20) + " MB, over 400 MB: the engine stops");
+                    WidgetEngineService.exitNow(1);
+                }
+                Thread.sleep(500L);
+            } catch (InterruptedException unused) {
                 return;
             }
-            if (radialGradientArr[i3] == null) {
-                f = e;
-            } else {
-                f = e;
-                float pow = (float) Math.pow(f2 - Math.abs(i3 - e), 0.5d);
-                if (pow > 0.0f) {
-                    matrix.reset();
-                    float f4 = min / 100.0f;
-                    matrix.postScale(f4, f4);
-                    matrix.postTranslate(width, height);
-                    radialGradientArr[i3].setLocalMatrix(matrix);
-                    RadialGradient radialGradient2 = radialGradientArr[i3];
-                    Paint paint3 = this.a;
-                    paint3.setShader(radialGradient2);
-                    float f5 = pow * 255.0f;
-                    paint3.setAlpha((int) (0.3f * f5));
-                    paint.setShader(radialGradientArr[i3]);
-                    paint.setAlpha((int) f5);
-                    canvas.drawPath(this.n, paint3);
-                    canvas.drawPath(this.n, paint);
-                }
-            }
-            i3++;
-            e = f;
-            f2 = 1.0f;
         }
+    }
+
+    public /* synthetic */ nxa(byte b) {
+        this.a = b;
+    }
+
+    private final void a() {
     }
 }

@@ -1,35 +1,18 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.ViewGroup;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class rz7 {
+    public final byte a;
+    public final byte b;
+    public final byte c;
+    public final byte d;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class rz7 extends jy7 {
-    private Path o3;
-    public final /* synthetic */ ueb p3;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rz7(ueb uebVar, Context context) {
-        super(context);
-        this.p3 = uebVar;
-        this.o3 = new Path();
-    }
-
-    @Override // androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void draw(Canvas canvas) {
-        ViewGroup barView;
-        barView = this.p3.getBarView();
-        RectF rectF = hl.P;
-        rectF.set(hl.V1(r0.t1, barView.getLeft() - getLeft(), 0), hl.V1(r0.t1, barView.getTop() - getTop(), 0), hl.V1(r0.t1, barView.getRight() - getLeft(), getWidth()), hl.V1(r0.t1, barView.getBottom() - getTop(), getHeight()));
-        this.o3.rewind();
-        this.o3.addRoundRect(rectF, hl.M(32.0f), hl.M(32.0f), Path.Direction.CW);
-        canvas.save();
-        canvas.clipPath(this.o3);
-        super.draw(canvas);
-        canvas.restore();
+    /* JADX WARN: Multi-variable type inference failed */
+    public rz7(int i, int i2, int i3, int i4) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
     }
 }

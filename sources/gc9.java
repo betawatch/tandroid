@@ -1,168 +1,142 @@
 // default package
 
-import java.lang.ref.Reference;
-import java.lang.ref.WeakReference;
+import android.view.View;
+import android.view.animation.Interpolator;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.concurrent.Semaphore;
+import java.util.List;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class gc9 implements Iterable {
-    public final boolean a;
-    public final ArrayList b;
-    public final ArrayList c;
-    public final ArrayList d;
-    public boolean e;
-    public final Semaphore f;
-    public gc9 h;
-    public fc9 n;
+public abstract class gc9 {
+    public wm8 a;
+    public ArrayList b;
+    public short c;
+    public short d;
+    public short e;
+    public short f;
+    public short g;
+    public Interpolator h;
+    public Interpolator i;
+    public Interpolator j;
+    public Interpolator k;
+    public short l;
 
-    public gc9(int i, boolean z) {
-        this.c = new ArrayList();
-        this.d = new ArrayList();
-        this.f = z ? new Semaphore(1) : null;
-        this.a = true;
-        this.b = new ArrayList();
+    public static int b(yc9 yc9Var) {
+        int i = yc9Var.l;
+        int i2 = i & 14;
+        if (yc9Var.h()) {
+            return 4;
+        }
+        if ((i & 4) != 0) {
+            return i2;
+        }
+        int i3 = yc9Var.d;
+        int b = yc9Var.b();
+        return (i3 == -1 || b == -1 || i3 == b) ? i2 : i2 | 2048;
     }
 
-    public final boolean add(Object obj) {
-        synchronized (this.b) {
-            boolean z = false;
-            if (indexOf(obj) != -1) {
-                return false;
+    public abstract boolean a(yc9 yc9Var, c59 c59Var, c59 c59Var2);
+
+    public boolean c(yc9 yc9Var, List list) {
+        return yc9Var.a instanceof wl3;
+    }
+
+    public final void d(yc9 yc9Var) {
+        wm8 wm8Var = this.a;
+        if (wm8Var != null) {
+            RecyclerView recyclerView = (RecyclerView) wm8Var.b;
+            boolean z = true;
+            yc9Var.q(true);
+            View view = yc9Var.a;
+            if (yc9Var.j != null && yc9Var.k == null) {
+                yc9Var.j = null;
             }
-            if (!this.e) {
-                this.b.add(new WeakReference(obj));
-                return true;
-            }
-            ArrayList arrayList = this.d;
-            boolean z2 = false;
-            for (int size = arrayList.size() - 1; size >= 0; size--) {
-                Reference reference = (Reference) arrayList.get(size);
-                Object obj2 = reference != null ? reference.get() : null;
-                if (obj2 == null) {
-                    arrayList.remove(size);
-                } else if (obj2 == obj) {
-                    z2 = true;
+            yc9Var.k = null;
+            if ((yc9Var.l & 16) == 0) {
+                qi2 qi2Var = recyclerView.b;
+                recyclerView.D0();
+                v07 v07Var = recyclerView.e;
+                bi2 bi2Var = (bi2) v07Var.c;
+                ac9 ac9Var = (ac9) v07Var.b;
+                int indexOfChild = ((RecyclerView) ac9Var.b).indexOfChild(view);
+                if (indexOfChild == -1) {
+                    v07Var.C0(view);
+                } else if (bi2Var.w(indexOfChild)) {
+                    bi2Var.y(indexOfChild);
+                    v07Var.C0(view);
+                    ac9Var.G(indexOfChild);
+                } else {
+                    z = false;
                 }
-            }
-            if (!z2) {
-                arrayList.add(new WeakReference(obj));
-                z = true;
-            }
-            x1f.a(this.c, obj);
-            return z;
-        }
-    }
-
-    public final void clear() {
-        synchronized (this.b) {
-            boolean z = this.e;
-            ArrayList arrayList = this.b;
-            if (z) {
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    Reference reference = (Reference) obj;
-                    if (!this.c.contains(reference)) {
-                        this.c.add(reference);
-                    }
-                    x1f.a(this.d, reference.get());
+                if (z) {
+                    yc9 V = RecyclerView.V(view);
+                    qi2Var.l(V);
+                    qi2Var.i(V);
                 }
-            } else {
-                arrayList.clear();
+                recyclerView.E0(!z);
+                if (z || !yc9Var.l()) {
+                    return;
+                }
+                recyclerView.removeDetachedView(view, false);
             }
         }
     }
 
-    public final int indexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
+    public final void e() {
         ArrayList arrayList = this.b;
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            if (((Reference) arrayList.get(size)).get() == obj) {
-                return size;
-            }
+        int size = arrayList.size();
+        for (int i = 0; i < size; i++) {
+            ta9 ta9Var = (ta9) arrayList.get(i);
+            ta9Var.a.n(ta9Var.b, ta9Var.c, ta9Var.d, false);
         }
-        return -1;
+        arrayList.clear();
     }
 
-    public final boolean isEmpty() {
-        synchronized (this.b) {
-            boolean z = this.e;
-            ArrayList arrayList = this.b;
-            if (z) {
-                return arrayList.isEmpty() && this.d.isEmpty();
-            }
-            if (arrayList != null) {
-                for (int size = arrayList.size() - 2; size >= 0; size--) {
-                    if (((Reference) arrayList.get(size)).get() == null) {
-                        arrayList.remove(size);
-                    }
-                }
-            }
-            return this.b.isEmpty();
-        }
+    public abstract void f(yc9 yc9Var);
+
+    public abstract void g();
+
+    public long h() {
+        return this.c;
     }
 
-    @Override // java.lang.Iterable
-    public final Iterator iterator() {
-        fc9 fc9Var;
-        Semaphore semaphore = this.f;
-        if (semaphore != null) {
-            semaphore.acquireUninterruptibly();
-        }
-        synchronized (this.b) {
-            if (!this.a) {
-                if (this.b.isEmpty()) {
-                    return Collections.emptyIterator();
-                }
-                return new fc9(this);
-            }
-            if (this.e) {
-                throw new IllegalStateException();
-            }
-            this.e = true;
-            fc9 fc9Var2 = this.n;
-            if (fc9Var2 == null) {
-                fc9Var = new fc9(this);
-                this.n = fc9Var;
-            } else {
-                fc9Var2.a = this.b.size();
-                fc9Var = this.n;
-                fc9Var.b = null;
-            }
-            return fc9Var;
-        }
+    public long i() {
+        return Math.max(this.f, this.g);
     }
 
-    public final boolean remove(Object obj) {
-        synchronized (this.b) {
-            int indexOf = indexOf(obj);
-            if (indexOf == -1) {
-                return false;
-            }
-            boolean z = this.e;
-            ArrayList arrayList = this.b;
-            if (z) {
-                Reference reference = (Reference) arrayList.get(indexOf);
-                if (!this.c.contains(reference)) {
-                    this.c.add(reference);
-                }
-                x1f.a(this.d, reference.get());
-            } else {
-                arrayList.remove(indexOf);
-            }
-            return true;
-        }
+    public long j() {
+        return this.e;
     }
 
-    public gc9() {
-        this(0, false);
+    public abstract boolean k();
+
+    public c59 l(vc9 vc9Var, yc9 yc9Var, int i, List list) {
+        c59 c59Var = new c59((byte) 4);
+        View view = yc9Var.a;
+        c59Var.b = view.getLeft();
+        c59Var.c = view.getTop();
+        view.getRight();
+        view.getBottom();
+        return c59Var;
+    }
+
+    public abstract void m();
+
+    /* JADX WARN: Type inference failed for: r1v1, types: [int, short] */
+    public final void n(long j) {
+        ?? r1 = (int) j;
+        this.c = r1;
+        this.e = r1;
+        this.d = r1;
+        this.f = r1;
+        this.g = r1;
+    }
+
+    public final void o(Interpolator interpolator) {
+        this.h = interpolator;
+        this.i = interpolator;
+        this.j = interpolator;
+        this.k = interpolator;
     }
 }

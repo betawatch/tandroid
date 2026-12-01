@@ -1,7 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class c73 {
-    public boolean a;
+import android.util.SparseIntArray;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final class c73 extends d73 {
+    public final /* synthetic */ byte g;
+
+    public c73() {
+        this.g = (byte) 0;
+        this.b.put(ctb.d6, -14537933);
+        this.b.put(ctb.h5, -14537933);
+        this.b.put(ctb.a7, -13616313);
+        this.b.put(ctb.e7, -14142917);
+        this.b.put(ctb.f7, -8090220);
+        this.b.put(ctb.Ti, -14142917);
+        this.b.put(ctb.G8, -13616313);
+        this.b.put(ctb.H8, -14733761);
+        this.b.put(ctb.F8, -1);
+        this.b.put(ctb.E8, -1);
+        this.b.put(ctb.wj, -231982259);
+        this.b.put(ctb.v6, -11683585);
+        this.b.put(ctb.u6, -10637330);
+        this.b.put(ctb.W6, -12692893);
+        this.b.put(ctb.i7, -15033089);
+    }
+
+    @Override // d73
+    public final void a() {
+        byte b = this.g;
+        SparseIntArray sparseIntArray = this.b;
+        switch (b) {
+            case 1:
+                sparseIntArray.put(ctb.d7, 352321535);
+                break;
+            case 2:
+                sparseIntArray.append(ctb.h5, -14671840);
+                break;
+            case 3:
+                int i = ctb.a7;
+                int i2 = ctb.h5;
+                sparseIntArray.put(i, i(i2));
+                sparseIntArray.put(ctb.d7, -15264235);
+                sparseIntArray.put(ctb.Oe, ctb.p1(0.45f, -1));
+                sparseIntArray.put(ctb.i5, 352321535);
+                sparseIntArray.put(ctb.zf, i(i2));
+                break;
+        }
+    }
+
+    public /* synthetic */ c73(byte b) {
+        this.g = b;
+    }
 }

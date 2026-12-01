@@ -1,26 +1,38 @@
 // default package
 
-import com.google.android.gms.tasks.Task;
-import java.util.concurrent.Executor;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
 public abstract class jwe {
-    public static n16 a() {
-        m16 m16Var = (m16) ui7.c().a(m16.class);
-        kfe kfeVar = m16Var.b;
-        kfeVar.getClass();
-        z6f z6fVar = m16Var.a;
-        n16 n16Var = new n16(kfeVar, z6fVar, (Executor) m16Var.c.a.get());
-        nca ncaVar = new nca();
-        ncaVar.c = n16Var.f;
-        jwd jwdVar = new jwd((byte) 7);
-        jwdVar.c = n16.e();
-        ncaVar.d = new oxe(jwdVar);
-        qx qxVar = new qx(ncaVar, 1);
-        Task task = z6fVar.e;
-        irb.c(1, new fd1(z6fVar, qxVar, pqe.c, task.isSuccessful() ? (String) task.getResult() : a56.c.a(z6fVar.g), (byte) 2));
-        ((kfe) n16Var.d.get()).b.incrementAndGet();
-        return n16Var;
+    public static final void a(g7c g7cVar, String str) {
+        g7cVar.l(g7cVar.b - 1, "Trailing comma before the end of JSON ".concat(str), "Trailing commas are non-complaint JSON and not allowed by default. Use 'allowTrailingCommas = true' in 'Json {}' builder to support them.");
+        throw null;
+    }
+
+    public static final CharSequence b(int i, CharSequence charSequence) {
+        charSequence.getClass();
+        if (charSequence.length() >= 200) {
+            if (i != -1) {
+                int i2 = i - 30;
+                int i3 = i + 30;
+                String str = i2 <= 0 ? "" : ".....";
+                String str2 = i3 >= charSequence.length() ? "" : ".....";
+                StringBuilder sb = new StringBuilder(str);
+                if (i2 < 0) {
+                    i2 = 0;
+                }
+                int length = charSequence.length();
+                if (i3 > length) {
+                    i3 = length;
+                }
+                sb.append(charSequence.subSequence(i2, i3).toString());
+                sb.append(str2);
+                return sb.toString();
+            }
+            int length2 = charSequence.length() - 60;
+            if (length2 > 0) {
+                return "....." + charSequence.subSequence(length2, charSequence.length()).toString();
+            }
+        }
+        return charSequence;
     }
 }

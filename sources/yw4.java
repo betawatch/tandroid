@@ -1,93 +1,200 @@
 // default package
 
-import android.accounts.Account;
-import android.os.Binder;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.os.RemoteException;
-import android.util.Log;
-import com.google.android.gms.common.api.Scope;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.util.Map;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class yw4 extends c4 {
-    public static final Parcelable.Creator<yw4> CREATOR = new i9f((byte) 1);
-    public static final Scope[] F = new Scope[0];
-    public static final l94[] G = new l94[0];
-    public final String E;
-    public final int a;
-    public final int b;
-    public final int c;
-    public String d;
-    public IBinder e;
-    public Scope[] f;
-    public Bundle h;
-    public Account n;
-    public l94[] r;
-    public l94[] s;
-    public final boolean w;
-    public final int x;
-    public boolean y;
+public abstract class yw4 extends p3 {
+    private static final int MEMOIZED_SERIALIZED_SIZE_MASK = Integer.MAX_VALUE;
+    private static final int MUTABLE_FLAG_MASK = Integer.MIN_VALUE;
+    static final int UNINITIALIZED_HASH_CODE = 0;
+    static final int UNINITIALIZED_SERIALIZED_SIZE = Integer.MAX_VALUE;
+    private static Map<Object, yw4> defaultInstanceMap = new ConcurrentHashMap();
+    private int memoizedSerializedSize;
+    protected vec unknownFields;
 
-    public yw4(int i, int i2, int i3, String str, IBinder iBinder, Scope[] scopeArr, Bundle bundle, Account account, l94[] l94VarArr, l94[] l94VarArr2, boolean z, int i4, boolean z2, String str2) {
-        Account account2;
-        Scope[] scopeArr2 = scopeArr == null ? F : scopeArr;
-        Bundle bundle2 = bundle == null ? new Bundle() : bundle;
-        l94[] l94VarArr3 = G;
-        l94[] l94VarArr4 = l94VarArr == null ? l94VarArr3 : l94VarArr;
-        l94VarArr3 = l94VarArr2 != null ? l94VarArr2 : l94VarArr3;
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        if ("com.google.android.gms".equals(str)) {
-            this.d = "com.google.android.gms";
-        } else {
-            this.d = str;
-        }
-        if (i < 2) {
-            account2 = null;
-            if (iBinder != null) {
-                int i5 = f5.b;
-                IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.IAccountAccessor");
-                zk5 pnfVar = queryLocalInterface instanceof zk5 ? (zk5) queryLocalInterface : new pnf(iBinder, "com.google.android.gms.common.internal.IAccountAccessor", (byte) 4);
-                long clearCallingIdentity = Binder.clearCallingIdentity();
-                try {
-                    try {
-                        pnf pnfVar2 = (pnf) pnfVar;
-                        Parcel P = pnfVar2.P(pnfVar2.R(), 2);
-                        Account account3 = (Account) spd.a(P, Account.CREATOR);
-                        P.recycle();
-                        Binder.restoreCallingIdentity(clearCallingIdentity);
-                        account2 = account3;
-                    } catch (RemoteException unused) {
-                        Log.w("AccountAccessor", "Remote account accessor probably died");
-                        Binder.restoreCallingIdentity(clearCallingIdentity);
-                    }
-                } catch (Throwable th) {
-                    Binder.restoreCallingIdentity(clearCallingIdentity);
-                    throw th;
-                }
-            }
-        } else {
-            this.e = iBinder;
-            account2 = account;
-        }
-        this.n = account2;
-        this.f = scopeArr2;
-        this.h = bundle2;
-        this.r = l94VarArr4;
-        this.s = l94VarArr3;
-        this.w = z;
-        this.x = i4;
-        this.y = z2;
-        this.E = str2;
+    public yw4() {
+        this.memoizedHashCode = 0;
+        this.memoizedSerializedSize = -1;
+        this.unknownFields = vec.f;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        i9f.a(this, parcel, i);
+    public static yw4 d(Class cls) {
+        yw4 yw4Var = defaultInstanceMap.get(cls);
+        if (yw4Var == null) {
+            try {
+                Class.forName(cls.getName(), true, cls.getClassLoader());
+                yw4Var = defaultInstanceMap.get(cls);
+            } catch (ClassNotFoundException e) {
+                et3.f("Class initialization cannot fail.", e);
+                return null;
+            }
+        }
+        if (yw4Var != null) {
+            return yw4Var;
+        }
+        try {
+            yw4 yw4Var2 = (yw4) ((yw4) gfc.a.allocateInstance(cls)).c(6);
+            if (yw4Var2 != null) {
+                defaultInstanceMap.put(cls, yw4Var2);
+                return yw4Var2;
+            }
+            qmb.c();
+            return null;
+        } catch (InstantiationException e2) {
+            vka.k(e2);
+            return null;
+        }
+    }
+
+    public static Object e(Method method, yw4 yw4Var, Object... objArr) {
+        try {
+            return method.invoke(yw4Var, objArr);
+        } catch (IllegalAccessException e) {
+            kic.g("Couldn't use Java reflection to implement protocol message reflection.", e);
+            return null;
+        } catch (InvocationTargetException e2) {
+            Throwable cause = e2.getCause();
+            if (cause instanceof RuntimeException) {
+                throw ((RuntimeException) cause);
+            }
+            if (cause instanceof Error) {
+                throw ((Error) cause);
+            }
+            kic.g("Unexpected exception thrown by generated accessor method.", cause);
+            return null;
+        }
+    }
+
+    public static final boolean f(yw4 yw4Var, boolean z) {
+        byte byteValue = ((Byte) yw4Var.c(1)).byteValue();
+        if (byteValue == 1) {
+            return true;
+        }
+        if (byteValue == 0) {
+            return false;
+        }
+        g19 g19Var = g19.c;
+        g19Var.getClass();
+        boolean d = g19Var.a(yw4Var.getClass()).d(yw4Var);
+        if (z) {
+            yw4Var.c(2);
+        }
+        return d;
+    }
+
+    public static void j(Class cls, yw4 yw4Var) {
+        yw4Var.h();
+        defaultInstanceMap.put(cls, yw4Var);
+    }
+
+    @Override // p3
+    public final int a(yy9 yy9Var) {
+        int g;
+        int g2;
+        if (g()) {
+            if (yy9Var == null) {
+                g19 g19Var = g19.c;
+                g19Var.getClass();
+                g2 = g19Var.a(getClass()).g(this);
+            } else {
+                g2 = yy9Var.g(this);
+            }
+            if (g2 >= 0) {
+                return g2;
+            }
+            qmb.g(mm9.j(g2, "serialized size must be non-negative, was "));
+            return 0;
+        }
+        int i = this.memoizedSerializedSize;
+        if ((i & ConnectionsManager.DEFAULT_DATACENTER_ID) != Integer.MAX_VALUE) {
+            return i & ConnectionsManager.DEFAULT_DATACENTER_ID;
+        }
+        if (yy9Var == null) {
+            g19 g19Var2 = g19.c;
+            g19Var2.getClass();
+            g = g19Var2.a(getClass()).g(this);
+        } else {
+            g = yy9Var.g(this);
+        }
+        k(g);
+        return g;
+    }
+
+    @Override // p3
+    public final void b(am2 am2Var) {
+        g19 g19Var = g19.c;
+        g19Var.getClass();
+        yy9 a = g19Var.a(getClass());
+        m25 m25Var = am2Var.a;
+        if (m25Var == null) {
+            m25Var = new m25(am2Var);
+        }
+        a.i(this, m25Var);
+    }
+
+    public abstract Object c(int i);
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        g19 g19Var = g19.c;
+        g19Var.getClass();
+        return g19Var.a(getClass()).e(this, (yw4) obj);
+    }
+
+    public final boolean g() {
+        return (this.memoizedSerializedSize & Integer.MIN_VALUE) != 0;
+    }
+
+    public final void h() {
+        this.memoizedSerializedSize &= ConnectionsManager.DEFAULT_DATACENTER_ID;
+    }
+
+    public final int hashCode() {
+        if (g()) {
+            g19 g19Var = g19.c;
+            g19Var.getClass();
+            return g19Var.a(getClass()).f(this);
+        }
+        int i = this.memoizedHashCode;
+        if (i != 0) {
+            return i;
+        }
+        g19 g19Var2 = g19.c;
+        g19Var2.getClass();
+        int f = g19Var2.a(getClass()).f(this);
+        this.memoizedHashCode = f;
+        return f;
+    }
+
+    public final yw4 i() {
+        return (yw4) c(4);
+    }
+
+    public final void k(int i) {
+        if (i >= 0) {
+            this.memoizedSerializedSize = (this.memoizedSerializedSize & Integer.MIN_VALUE) | (i & ConnectionsManager.DEFAULT_DATACENTER_ID);
+        } else {
+            qmb.g(mm9.j(i, "serialized size must be non-negative, was "));
+        }
+    }
+
+    public final String toString() {
+        String obj = super.toString();
+        char[] cArr = n77.a;
+        StringBuilder sb = new StringBuilder();
+        sb.append("# ");
+        sb.append(obj);
+        n77.c(this, sb, 0);
+        return sb.toString();
     }
 }

@@ -1,57 +1,51 @@
 // default package
 
-import java.util.Comparator;
-import org.telegram.tgnet.tl.TL_stars;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wf9 implements Comparator {
+public final /* synthetic */ class wf9 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ eh9 b;
+    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ shc c;
 
-    public /* synthetic */ wf9(eh9 eh9Var, byte b) {
-        this.a = b;
-        this.b = eh9Var;
+    public /* synthetic */ wf9(i2b i2bVar, boolean[] zArr, shc shcVar) {
+        this.a = (byte) 2;
+        this.b = zArr;
+        this.c = shcVar;
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        eh9 eh9Var = this.b;
+        shc shcVar = this.c;
+        boolean[] zArr = this.b;
         switch (b) {
             case 0:
-                vg9 vg9Var = eh9Var.e;
-                Integer num = (Integer) vg9Var.o.get(Integer.valueOf(((TL_stars.starGiftAttributeBackdrop) obj).backdrop_id));
-                Integer num2 = (Integer) vg9Var.o.get(Integer.valueOf(((TL_stars.starGiftAttributeBackdrop) obj2).backdrop_id));
-                if (num == null) {
-                    return 1;
+                if (!zArr[0] && shcVar != null) {
+                    zArr[0] = true;
+                    shcVar.a(Boolean.FALSE);
+                    break;
                 }
-                if (num2 != null) {
-                    return num2.intValue() - num.intValue();
-                }
-                return -1;
+                break;
             case 1:
-                vg9 vg9Var2 = eh9Var.e;
-                Integer num3 = (Integer) vg9Var2.n.get(Long.valueOf(((TL_stars.starGiftAttributeModel) obj).document.id));
-                Integer num4 = (Integer) vg9Var2.n.get(Long.valueOf(((TL_stars.starGiftAttributeModel) obj2).document.id));
-                if (num3 == null) {
-                    return 1;
+                if (!zArr[0] && shcVar != null) {
+                    zArr[0] = true;
+                    shcVar.a(Boolean.TRUE);
                 }
-                if (num4 != null) {
-                    return num4.intValue() - num3.intValue();
-                }
-                return -1;
+                gl.e3(new xj6((byte) 19), 220L);
+                break;
             default:
-                vg9 vg9Var3 = eh9Var.e;
-                Integer num5 = (Integer) vg9Var3.p.get(Long.valueOf(((TL_stars.starGiftAttributePattern) obj).document.id));
-                Integer num6 = (Integer) vg9Var3.p.get(Long.valueOf(((TL_stars.starGiftAttributePattern) obj2).document.id));
-                if (num5 == null) {
-                    return 1;
+                if (!zArr[0] && shcVar != null) {
+                    shcVar.a("cancelled");
+                    zArr[0] = true;
+                    break;
                 }
-                if (num6 != null) {
-                    return num6.intValue() - num5.intValue();
-                }
-                return -1;
+                break;
         }
+    }
+
+    public /* synthetic */ wf9(byte b, shc shcVar, boolean[] zArr) {
+        this.a = b;
+        this.b = zArr;
+        this.c = shcVar;
     }
 }

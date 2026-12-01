@@ -1,29 +1,31 @@
 // default package
 
 import android.content.DialogInterface;
+import android.graphics.drawable.Drawable;
+import android.view.ContextThemeWrapper;
+import android.view.LayoutInflater;
 import android.view.View;
-import android.widget.AdapterView;
+import android.widget.ListAdapter;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class pc implements AdapterView.OnItemClickListener {
-    public final /* synthetic */ tc a;
-    public final /* synthetic */ qc b;
+public final class pc {
+    public final ContextThemeWrapper a;
+    public final LayoutInflater b;
+    public Drawable c;
+    public CharSequence d;
+    public View e;
+    public CharSequence f;
+    public wj0 g;
+    public l57 h;
+    public ListAdapter i;
+    public DialogInterface.OnClickListener j;
+    public View k;
+    public boolean l;
+    public int m = -1;
 
-    public pc(qc qcVar, tc tcVar) {
-        this.b = qcVar;
-        this.a = tcVar;
-    }
-
-    @Override // android.widget.AdapterView.OnItemClickListener
-    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
-        qc qcVar = this.b;
-        DialogInterface.OnClickListener onClickListener = qcVar.j;
-        tc tcVar = this.a;
-        onClickListener.onClick(tcVar.b, i);
-        if (qcVar.l) {
-            return;
-        }
-        tcVar.b.dismiss();
+    public pc(ContextThemeWrapper contextThemeWrapper) {
+        this.a = contextThemeWrapper;
+        this.b = (LayoutInflater) contextThemeWrapper.getSystemService("layout_inflater");
     }
 }

@@ -1,67 +1,21 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import java.util.List;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class l94 extends c4 {
-    public static final Parcelable.Creator<l94> CREATOR = new rid(18);
-    public final String a;
-    public final int b;
-    public final long c;
-    public final boolean d;
+public interface l94 {
+    l94 a();
 
-    public l94(String str, int i, long j, boolean z) {
-        this.a = str;
-        this.b = i;
-        this.c = j;
-        this.d = z;
-    }
+    int b(m94 m94Var, h21 h21Var);
 
-    public final long b() {
-        long j = this.c;
-        return j == -1 ? this.b : j;
-    }
+    boolean c(m94 m94Var);
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof l94) {
-            l94 l94Var = (l94) obj;
-            if (nze.a(this.a, l94Var.a) && b() == l94Var.b() && this.d == l94Var.d) {
-                return true;
-            }
-        }
-        return false;
-    }
+    void d(long j, long j2);
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, Long.valueOf(b()), Boolean.valueOf(this.d)});
-    }
+    List e();
 
-    public final String toString() {
-        wn4 wn4Var = new wn4(this);
-        wn4Var.a(this.a, "name");
-        wn4Var.a(Long.valueOf(b()), "version");
-        wn4Var.a(Boolean.valueOf(this.d), "is_fully_rolled_out");
-        return wn4Var.toString();
-    }
+    void f(n94 n94Var);
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.l(parcel, 1, this.a);
-        u2f.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        long b = b();
-        u2f.q(parcel, 3, 8);
-        parcel.writeLong(b);
-        u2f.q(parcel, 4, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        u2f.s(parcel, r);
-    }
-
-    public l94(String str, long j) {
-        this(str, -1, j, false);
-    }
+    void release();
 }

@@ -1,32 +1,31 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class ka5 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lb5 b;
+public final class ka5 implements fnc {
+    public final /* synthetic */ jc5 a;
 
-    public /* synthetic */ ka5(lb5 lb5Var, byte b) {
-        this.a = b;
-        this.b = lb5Var;
+    public ka5(jc5 jc5Var) {
+        this.a = jc5Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        lb5 lb5Var = this.b;
-        switch (b) {
-            case 0:
-                lb5Var.O1.setVisibility(4);
-                lb5Var.P1.setVisibility(4);
-                lb5Var.N1.setVisibility(4);
-                break;
-            default:
-                lb5Var.a2 = null;
-                break;
-        }
+    @Override // fnc
+    public final void a(int i) {
+        jc5 jc5Var = this.a;
+        jc5Var.h1.E0.k(i);
+        ga5 ga5Var = jc5Var.p4;
+        ga5Var.K = ga5Var.M;
+        ga5Var.L = ga5Var.N;
+        ga5Var.O = 0.0f;
+        ga5Var.P = 1;
+        ga5Var.invalidate();
+    }
+
+    @Override // fnc
+    public final void c(int i) {
+    }
+
+    @Override // fnc
+    public final void b(float f, int i, int i2) {
     }
 }

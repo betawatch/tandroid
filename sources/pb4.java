@@ -1,74 +1,80 @@
 // default package
 
-import android.os.SystemClock;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Typeface;
+import android.text.Layout;
+import android.text.Spanned;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.style.LeadingMarginSpan;
+import android.text.style.LineHeightSpan;
+import android.text.style.MetricAffectingSpan;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class pb4 {
-    public final ab4 a;
-    public jb4 b;
-    public long c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public e g;
+public final class pb4 extends MetricAffectingSpan implements LeadingMarginSpan, LineHeightSpan {
+    public final ml2 a;
+    public final boolean b;
+    public final boolean c;
+    public final x77 d;
 
-    public pb4(js3 js3Var, ab4 ab4Var) {
-        this.a = ab4Var;
+    public pb4(ml2 ml2Var, boolean z, boolean z2, boolean z3, TextPaint textPaint) {
+        x77 x77Var = new x77();
+        this.d = x77Var;
+        this.a = ml2Var;
+        this.b = z;
+        this.c = z2;
+        x77Var.p(ml2Var.a, z3);
+        TextPaint textPaint2 = new TextPaint(textPaint);
+        a(textPaint2);
+        x77Var.e = StaticLayout.Builder.obtain("M", 0, 1, textPaint2, gl.M(100.0f)).setIncludePad(false).build();
     }
 
-    public final void a(jb4 jb4Var, boolean z, boolean z2) {
-        b();
-        this.b = jb4Var;
-        this.c = SystemClock.uptimeMillis();
-        this.d = z;
-        this.e = z && z2;
-        this.g = null;
-        this.f = true;
+    public final void a(TextPaint textPaint) {
+        textPaint.setTextSize(gl.M(vja.S0 - this.a.c));
+        textPaint.setTypeface(Typeface.MONOSPACE);
     }
 
-    public final void b() {
-        jb4 jb4Var = this.b;
-        if (jb4Var != null) {
-            this.b = null;
-            Integer valueOf = this.e ? Integer.valueOf((int) (SystemClock.uptimeMillis() - this.c)) : null;
-            String str = this.a.b;
-            if (jb4Var == gb4.h) {
-                gb4.h = null;
+    public final int b() {
+        return gl.M(12.0f) + (this.c ? 0 : gl.M(8.0f));
+    }
+
+    public final int c() {
+        return this.d.i() + (this.b ? 0 : gl.M(8.0f));
+    }
+
+    @Override // android.text.style.LineHeightSpan
+    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
+        if (charSequence instanceof Spanned) {
+            Spanned spanned = (Spanned) charSequence;
+            if (i <= spanned.getSpanStart(this)) {
+                fontMetricsInt.ascent -= c();
+                fontMetricsInt.top -= c();
             }
-            jb4Var.i = valueOf;
-            if (str != null) {
-                gb4.e.postRunnable(new za4(str, jb4Var, (byte) 0));
-            }
-        }
-    }
-
-    public final void c(boolean z, boolean z2, boolean z3, e eVar) {
-        boolean z4 = false;
-        boolean z5 = this.b != null && SystemClock.uptimeMillis() - this.c >= 3600000;
-        jb4 jb4Var = this.b;
-        if (jb4Var != null && (!z || z5)) {
-            this.e = true;
-        }
-        if (jb4Var != null && !z && this.g == null) {
-            this.g = eVar;
-        }
-        e eVar2 = this.g;
-        if (eVar2 != null && eVar != eVar2) {
-            z4 = true;
-        }
-        if (jb4Var != null && this.e && (z5 || (!this.d ? !((!z2 || this.f) && !z4) : !z3))) {
-            b();
-        }
-        this.f = z2;
-    }
-
-    public final void d(long j) {
-        if (this.b != null) {
-            if (!(this.d && this.e) && j >= this.c + 1000) {
-                b();
+            if (i2 >= spanned.getSpanEnd(this)) {
+                fontMetricsInt.descent = b() + fontMetricsInt.descent;
+                fontMetricsInt.bottom = b() + fontMetricsInt.bottom;
             }
         }
+    }
+
+    @Override // android.text.style.LeadingMarginSpan
+    public final int getLeadingMargin(boolean z) {
+        return gl.M(14.0f);
+    }
+
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        a(textPaint);
+    }
+
+    @Override // android.text.style.MetricAffectingSpan
+    public final void updateMeasureState(TextPaint textPaint) {
+        a(textPaint);
+    }
+
+    @Override // android.text.style.LeadingMarginSpan
+    public final void drawLeadingMargin(Canvas canvas, Paint paint, int i, int i2, int i3, int i4, int i5, CharSequence charSequence, int i6, int i7, boolean z, Layout layout) {
     }
 }

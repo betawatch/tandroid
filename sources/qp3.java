@@ -1,22 +1,15 @@
 // default package
 
-import java.util.concurrent.ScheduledFuture;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class qp3 implements rp3 {
-    public final ScheduledFuture a;
+public final class qp3 {
+    public final int a;
+    public int b;
+    public final boolean c;
 
-    public qp3(ScheduledFuture scheduledFuture) {
-        this.a = scheduledFuture;
-    }
-
-    @Override // rp3
-    public final void dispose() {
-        this.a.cancel(false);
-    }
-
-    public final String toString() {
-        return "DisposableFutureHandle[" + this.a + ']';
+    public qp3(int i, int i2, boolean z) {
+        this.a = i;
+        this.b = i2;
+        this.c = z;
     }
 }

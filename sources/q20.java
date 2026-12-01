@@ -1,25 +1,112 @@
 // default package
 
-import android.os.SystemClock;
-import java.util.concurrent.atomic.AtomicLong;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class q20 {
-    public static final AtomicLong d = new AtomicLong(1);
-    public final long a = d.getAndIncrement();
-    public final long b = SystemClock.elapsedRealtime();
-    public final d30 c;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class q20 implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ r20 b;
+    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ String d;
 
-    public q20(d30 d30Var) {
-        this.c = d30Var;
+    public /* synthetic */ q20(r20 r20Var, String str, ArrayList arrayList) {
+        this.b = r20Var;
+        this.d = str;
+        this.c = arrayList;
     }
 
-    public final void a(String str, Throwable th) {
-        this.c.v("AudioRecorder[" + this.a + "] t+" + (SystemClock.elapsedRealtime() - this.b) + "ms [" + Thread.currentThread().getName() + "] " + str, th);
+    @Override // java.lang.Runnable
+    public final void run() {
+        boolean z;
+        String str;
+        byte b = this.a;
+        String str2 = null;
+        String str3 = this.d;
+        ArrayList arrayList = this.c;
+        r20 r20Var = this.b;
+        switch (b) {
+            case 0:
+                r20Var.getClass();
+                String lowerCase = str3.trim().toLowerCase();
+                if (lowerCase.length() == 0) {
+                    gl.d3(new q20(r20Var, new ArrayList(), str3));
+                    break;
+                } else {
+                    String S0 = ve6.D0().S0(lowerCase, true, false);
+                    if (!lowerCase.equals(S0) && S0.length() != 0) {
+                        str2 = S0;
+                    }
+                    int i = (str2 != null ? 1 : 0) + 1;
+                    String[] strArr = new String[i];
+                    strArr[0] = lowerCase;
+                    if (str2 != null) {
+                        strArr[1] = str2;
+                    }
+                    ArrayList arrayList2 = new ArrayList();
+                    for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                        a87 a87Var = (a87) arrayList.get(i2);
+                        int i3 = 0;
+                        while (true) {
+                            if (i3 < i) {
+                                String str4 = strArr[i3];
+                                String I0 = a87Var.I0();
+                                if (I0 != null && I0.length() != 0) {
+                                    if (I0.toLowerCase().contains(str4)) {
+                                        arrayList2.add(a87Var);
+                                    } else {
+                                        int i4 = a87Var.D;
+                                        TLRPC.Message message = a87Var.k;
+                                        TLRPC.Document document = i4 == 0 ? message.media.webpage.document : message.media.document;
+                                        int i5 = 0;
+                                        while (true) {
+                                            if (i5 < document.attributes.size()) {
+                                                TLRPC.DocumentAttribute documentAttribute = document.attributes.get(i5);
+                                                if (documentAttribute instanceof TLRPC.TL_documentAttributeAudio) {
+                                                    String str5 = documentAttribute.performer;
+                                                    z = str5 != null ? str5.toLowerCase().contains(str4) : false;
+                                                    if (!z && (str = documentAttribute.title) != null) {
+                                                        z = str.toLowerCase().contains(str4);
+                                                    }
+                                                } else {
+                                                    i5++;
+                                                }
+                                            } else {
+                                                z = false;
+                                            }
+                                        }
+                                        if (z) {
+                                            arrayList2.add(a87Var);
+                                        }
+                                    }
+                                }
+                                i3++;
+                            }
+                        }
+                    }
+                    gl.d3(new q20(r20Var, arrayList2, str3));
+                    break;
+                }
+                break;
+            default:
+                s20 s20Var = r20Var.n;
+                if (s20Var.m1) {
+                    s20Var.l1 = true;
+                    r20Var.d = arrayList;
+                    r20Var.e = str3;
+                    r20Var.f();
+                    s20Var.o1.m0(0);
+                    mm9.q(null, null, 2131747963, new Object[]{str3}, s20Var.s1);
+                    break;
+                }
+                break;
+        }
     }
 
-    public final void b(String str) {
-        this.c.c("AudioRecorder[" + this.a + "] t+" + (SystemClock.elapsedRealtime() - this.b) + "ms [" + Thread.currentThread().getName() + "] " + str);
+    public /* synthetic */ q20(r20 r20Var, ArrayList arrayList, String str) {
+        this.b = r20Var;
+        this.c = arrayList;
+        this.d = str;
     }
 }

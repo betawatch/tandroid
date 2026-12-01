@@ -6,7 +6,7 @@ import j$.util.Objects;
 import java.util.Collections;
 import java.util.List;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
 public final class Step {
     private final CarText mCue;
@@ -17,8 +17,8 @@ public final class Step {
 
     public Step(Maneuver maneuver, List<Lane> list, CarIcon carIcon, CarText carText, CarText carText2) {
         this.mManeuver = maneuver;
-        this.mLanes = c1e.a(list);
-        rq9.e.L0(carIcon);
+        this.mLanes = j2e.a(list);
+        hd1.c.d(carIcon);
         this.mLanesImage = carIcon;
         this.mCue = carText;
         this.mRoad = carText2;

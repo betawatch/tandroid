@@ -1,40 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class hcf extends aof {
-    private static final hcf zzb;
-    private int zzd;
-    private int zze;
-    private double zzf;
-    private double zzg;
-    private double zzh;
-    private double zzi;
+public abstract class hcf {
+    public static f9f b;
+    public final /* synthetic */ byte a = 1;
 
-    static {
-        hcf hcfVar = new hcf();
-        zzb = hcfVar;
-        aof.e(hcf.class, hcfVar);
+    public static synchronized nbf a(saf safVar) {
+        nbf nbfVar;
+        synchronized (hcf.class) {
+            f9f f9fVar = b;
+            if (f9fVar == null) {
+                f9fVar = new f9f((byte) 1);
+                b = f9fVar;
+            }
+            nbfVar = (nbf) f9fVar.c(safVar);
+        }
+        return nbfVar;
     }
 
-    @Override // aof
-    public final Object h(int i, aof aofVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                return ((wmf) this).c.toString();
+            default:
+                return super.toString();
         }
-        if (i2 == 2) {
-            return new xpf(zzb, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001ဋ\u0000\u0002က\u0001\u0003က\u0002\u0004က\u0003\u0005က\u0004", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", "zzi"});
-        }
-        if (i2 == 3) {
-            return new hcf();
-        }
-        if (i2 == 4) {
-            return new bie(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
     }
 }

@@ -1,22 +1,32 @@
 // default package
 
-import android.content.Context;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class q2e extends o23 {
-    public final ui7 b;
+public final class q2e {
+    public final uff a;
+    public final Boolean b;
+    public final vmf c;
 
-    public q2e(ui7 ui7Var) {
-        super((byte) 4);
-        this.b = ui7Var;
+    public /* synthetic */ q2e(mxd mxdVar) {
+        this.a = (uff) mxdVar.b;
+        this.b = (Boolean) mxdVar.c;
+        this.c = (vmf) mxdVar.d;
     }
 
-    @Override // o23
-    public final Object a(Object obj) {
-        oo5 oo5Var = (oo5) obj;
-        Context b = this.b.b();
-        a25.b.getClass();
-        return new qle(oo5Var, u25.a(b) >= 204700000 ? new usc(b, oo5Var) : new r31(b, oo5Var), ref.c());
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof q2e)) {
+            return false;
+        }
+        q2e q2eVar = (q2e) obj;
+        return r0f.a(this.a, q2eVar.a) && r0f.a(this.b, q2eVar.b) && r0f.a(null, null) && r0f.a(this.c, q2eVar.c);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, this.c});
     }
 }

@@ -1,66 +1,52 @@
 // default package
 
-import android.hardware.Sensor;
-import android.hardware.SensorEvent;
-import android.hardware.SensorEventListener;
-import android.os.SystemClock;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.a;
+import android.graphics.Path;
+import android.graphics.RectF;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class krb implements SensorEventListener {
-    @Override // android.hardware.SensorEventListener
-    public final void onSensorChanged(SensorEvent sensorEvent) {
-        float ceil;
-        float f = sensorEvent.values[0];
-        if (f <= 0.0f) {
-            f = 0.1f;
-        }
-        if (a.x || !a.w) {
-            return;
-        }
-        if (f > 500.0f) {
-            ceil = 1.0f;
-            xrb.h = 1.0f;
-        } else {
-            ceil = ((float) Math.ceil((Math.log(f) * 9.932299613952637d) + 27.05900001525879d)) / 100.0f;
-            xrb.h = ceil;
-        }
-        if (ceil > xrb.q) {
-            if (xrb.k) {
-                xrb.k = false;
-                hl.r(xrb.m);
-            }
-            if (xrb.j) {
-                return;
-            }
-            xrb.j = true;
-            hl.e3(xrb.l, Math.abs(xrb.i - SystemClock.elapsedRealtime()) < 12000 ? 12000L : 1800L);
-            return;
-        }
-        MediaController z = MediaController.z();
-        if (z.J) {
-            if (z.I()) {
-                return;
-            }
-            a77 a77Var = z.v0;
-            if (a77Var != null && (a77.Q4(a77Var.k) || z.v0.g4())) {
-                return;
-            }
-        }
-        if (xrb.j) {
-            xrb.j = false;
-            hl.r(xrb.l);
-        }
-        if (xrb.k) {
-            return;
-        }
-        xrb.k = true;
-        hl.e3(xrb.m, Math.abs(xrb.i - SystemClock.elapsedRealtime()) < 12000 ? 12000L : 1800L);
+public class krb extends Path {
+    public static ArrayList d;
+    public float a;
+    public final ArrayList b;
+    public int c;
+
+    private krb() {
+        this.a = 0.0f;
+        this.b = new ArrayList(1);
+        this.c = 0;
     }
 
-    @Override // android.hardware.SensorEventListener
-    public final void onAccuracyChanged(Sensor sensor, int i) {
+    @Override // android.graphics.Path
+    public final void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
+        ArrayList arrayList = d;
+        RectF rectF = (arrayList == null || arrayList.size() <= 0) ? new RectF() : (RectF) d.remove(0);
+        rectF.set(f, f2, f3, f4);
+        this.b.add(rectF);
+        this.c++;
+        super.addRect(f, f2, f3, f4, direction);
+        if (f4 > this.a) {
+            this.a = f4;
+        }
+    }
+
+    @Override // android.graphics.Path
+    public final void reset() {
+        super.reset();
+        ArrayList arrayList = d;
+        ArrayList arrayList2 = this.b;
+        if (arrayList == null) {
+            arrayList = new ArrayList(arrayList2.size());
+            d = arrayList;
+        }
+        arrayList.addAll(arrayList2);
+        arrayList2.clear();
+        this.c = 0;
+        this.a = 0.0f;
+    }
+
+    public /* synthetic */ krb(int i) {
+        this();
     }
 }

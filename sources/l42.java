@@ -1,70 +1,36 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-import android.widget.TextView;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class l42 implements TextWatcher {
+public final class l42 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a = 0;
-    public boolean b;
-    public final /* synthetic */ TextView c;
+    public final /* synthetic */ m42 b;
 
-    public l42(k42 k42Var, TextView textView) {
-        this.c = textView;
-        this.b = TextUtils.isEmpty(k42Var.getText());
+    public l42(m42 m42Var) {
+        this.b = m42Var;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        TextView textView = this.c;
+        m42 m42Var = this.b;
         switch (b) {
             case 0:
-                boolean isEmpty = TextUtils.isEmpty(editable);
-                if (isEmpty != this.b) {
-                    this.b = isEmpty;
-                    textView.setText(xd6.M0(isEmpty ? 2131746040 : 2131754479, null));
-                    break;
-                }
+                ((o42) m42Var.d).V.e();
                 break;
             default:
-                boolean isEmpty2 = TextUtils.isEmpty(editable);
-                if (isEmpty2 != this.b) {
-                    this.b = isEmpty2;
-                    textView.setText(xd6.M0(isEmpty2 ? 2131746040 : 2131754479, null));
-                    break;
-                }
+                sm4 sm4Var = m42Var.b;
+                sm4Var.setAlpha(1.0f);
+                jc9.w0(sm4Var);
+                ((o42) m42Var.d).Y.K.removeView(sm4Var);
                 break;
         }
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    public l42(k42 k42Var, TextView textView, byte b) {
-        this.c = textView;
-        this.b = TextUtils.isEmpty(k42Var.getText());
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    public l42(m42 m42Var, jc9 jc9Var) {
+        this.b = m42Var;
     }
 }

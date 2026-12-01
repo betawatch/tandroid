@@ -1,40 +1,11 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.os.Bundle;
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
-import com.google.android.gms.auth.api.signin.internal.SignInConfiguration;
-import com.google.android.gms.auth.api.signin.internal.SignInHubActivity;
-import java.util.Iterator;
-import java.util.Set;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public abstract class odd {
-    public static final mh0 a = new mh0("GoogleSignInCommon", new String[0]);
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public abstract class odd extends f66 implements DialogInterface.OnCancelListener {
+    public abstract void a(zt2 zt2Var, int i);
 
-    public static Intent a(Context context, GoogleSignInOptions googleSignInOptions) {
-        a.a("getSignInIntent()", new Object[0]);
-        SignInConfiguration signInConfiguration = new SignInConfiguration(context.getPackageName(), googleSignInOptions);
-        Intent intent = new Intent("com.google.android.gms.auth.GOOGLE_SIGN_IN");
-        intent.setPackage(context.getPackageName());
-        intent.setClass(context, SignInHubActivity.class);
-        Bundle bundle = new Bundle();
-        bundle.putParcelable("config", signInConfiguration);
-        intent.putExtra("config", bundle);
-        return intent;
-    }
-
-    public static void b(Context context) {
-        pdd.x1(context).B1();
-        Set set = d25.a;
-        synchronized (set) {
-        }
-        Iterator it = set.iterator();
-        while (it.hasNext()) {
-            ((d25) it.next()).b();
-        }
-        e25.a();
-    }
+    public abstract void b();
 }

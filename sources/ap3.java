@@ -1,34 +1,33 @@
 // default package
 
-import java.util.concurrent.Executor;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class ap3 implements Executor {
-    public static final ap3 b = new ap3(0);
-    public static final /* synthetic */ ap3 c = new ap3(1);
-    public static final /* synthetic */ ap3 d = new ap3(2);
-    public static final /* synthetic */ ap3 e = new ap3(3);
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ap3 implements Runnable {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ jp3 b;
 
-    public /* synthetic */ ap3(byte b2) {
-        this.a = b2;
+    public /* synthetic */ ap3(jp3 jp3Var, byte b) {
+        this.a = b;
+        this.b = jp3Var;
     }
 
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        switch (this.a) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        jp3 jp3Var = this.b;
+        switch (b) {
             case 0:
-                runnable.run();
+                jp3Var.d(null);
                 break;
             case 1:
-                runnable.run();
+                jp3Var.g = true;
+                jp3Var.d(null);
                 break;
             case 2:
-                runnable.run();
+                jp3Var.d(null);
                 break;
             default:
-                runnable.run();
+                jp3Var.f(2, "I recorded it this morning on my way to the office.");
                 break;
         }
     }

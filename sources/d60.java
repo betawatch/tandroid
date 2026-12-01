@@ -1,23 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class d60 implements cu7 {
+public final class d60 implements gv7 {
     public static final d60 a = new d60();
-    public static final ub4 b = ub4.c("baseAddress");
-    public static final ub4 c = ub4.c("size");
-    public static final ub4 d = ub4.c("name");
-    public static final ub4 e = ub4.c("uuid");
+    public static final qc4 b = qc4.c("sdkVersion");
+    public static final qc4 c = qc4.c("gmpAppId");
+    public static final qc4 d = qc4.c("platform");
+    public static final qc4 e = qc4.c("installationUuid");
+    public static final qc4 f = qc4.c("firebaseInstallationId");
+    public static final qc4 g = qc4.c("firebaseAuthenticationToken");
+    public static final qc4 h = qc4.c("appQualitySessionId");
+    public static final qc4 i = qc4.c("buildVersion");
+    public static final qc4 j = qc4.c("displayVersion");
+    public static final qc4 k = qc4.c("session");
+    public static final qc4 l = qc4.c("ndkPayload");
+    public static final qc4 m = qc4.c("appExitInfo");
 
-    @Override // x34
+    @Override // u44
     public final void a(Object obj, Object obj2) {
-        vz2 vz2Var = (vz2) obj;
-        du7 du7Var = (du7) obj2;
-        du7Var.g(b, ((x80) vz2Var).a);
-        x80 x80Var = (x80) vz2Var;
-        du7Var.g(c, x80Var.b);
-        du7Var.a(d, x80Var.c);
-        String str = x80Var.d;
-        du7Var.a(e, str != null ? str.getBytes(m03.a) : null);
+        f13 f13Var = (f13) obj;
+        hv7 hv7Var = (hv7) obj2;
+        hv7Var.a(b, ((m80) f13Var).b);
+        m80 m80Var = (m80) f13Var;
+        hv7Var.a(c, m80Var.c);
+        hv7Var.e(d, m80Var.d);
+        hv7Var.a(e, m80Var.e);
+        hv7Var.a(f, m80Var.f);
+        hv7Var.a(g, m80Var.g);
+        hv7Var.a(h, m80Var.h);
+        hv7Var.a(i, m80Var.i);
+        hv7Var.a(j, m80Var.j);
+        hv7Var.a(k, m80Var.k);
+        hv7Var.a(l, m80Var.l);
+        hv7Var.a(m, m80Var.m);
     }
 }

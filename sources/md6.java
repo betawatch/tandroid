@@ -1,38 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class md6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xd6 b;
-    public final /* synthetic */ int c;
+public final class md6 {
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public boolean e;
 
-    public /* synthetic */ md6(xd6 xd6Var, int i, byte b) {
-        this.a = b;
-        this.b = xd6Var;
-        this.c = i;
+    public md6(boolean z, int i, int i2, int i3, int i4) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = z;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        xd6 xd6Var = this.b;
-        switch (b) {
-            case 0:
-                xd6Var.P = false;
-                xd6Var.j(i);
-                break;
-            case 1:
-                xd6Var.P = false;
-                xd6Var.j(i);
-                break;
-            case 2:
-                xd6Var.Z0(i, null, true, null);
-                break;
-            default:
-                xd6Var.Z0(i, null, true, null);
-                break;
+    public final boolean a(int i) {
+        if (i == 1) {
+            if (this.a - this.b <= 1) {
+                return false;
+            }
+        } else if (this.c - this.d <= 1) {
+            return false;
         }
+        return true;
     }
 }

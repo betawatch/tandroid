@@ -1,55 +1,96 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Set;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class dpd extends tnd implements Set, j$.util.Set {
-    public transient kod b;
+public final class dpd extends wgd {
+    public final /* synthetic */ kpd c;
 
-    @Override // java.util.Collection, java.util.Set
-    public final boolean equals(Object obj) {
-        if (obj == this || obj == this) {
-            return true;
-        }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (size() == set.size()) {
-                    return containsAll(set);
-                }
-            } catch (ClassCastException | NullPointerException unused) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public dpd(kpd kpdVar) {
+        super((byte) 1);
+        this.c = kpdVar;
+    }
+
+    @Override // wgd
+    public final void T(vr vrVar, String str, String str2, boolean z) {
+        kpd kpdVar = this.c;
+        kpdVar.u = vrVar;
+        kpdVar.v = str;
+        qjf qjfVar = new qjf(new Status(0, null, null, null), vrVar, str, str2, z);
+        synchronized (kpdVar.s) {
+            TaskCompletionSource taskCompletionSource = kpdVar.p;
+            if (taskCompletionSource != null) {
+                taskCompletionSource.setResult(qjfVar);
             }
+            kpdVar.p = null;
         }
-        return false;
     }
 
-    @Override // java.util.Collection, java.util.Set
-    public final int hashCode() {
-        Iterator it = iterator();
-        int i = 0;
-        while (it.hasNext()) {
-            Object next = it.next();
-            i += next != null ? next.hashCode() : 0;
-        }
-        return i;
+    @Override // wgd
+    public final void V(int i) {
+        this.c.i(i);
     }
 
-    @Override // tnd
-    public kod k() {
-        kod kodVar = this.b;
-        if (kodVar != null) {
-            return kodVar;
+    @Override // wgd
+    public final void W(int i) {
+        kpd kpdVar = this.c;
+        kpd.g(kpdVar, i);
+        if (kpdVar.E != null) {
+            kpd.k(kpdVar).post(new nod(this, i, (byte) 2));
         }
-        kod n = n();
-        this.b = n;
-        return n;
     }
 
-    public kod n() {
-        Object[] array = toArray(tnd.a);
-        ynd yndVar = kod.b;
-        return kod.o(array.length, array);
+    @Override // wgd
+    public final void X(int i) {
+        kpd.g(this.c, i);
+    }
+
+    @Override // wgd
+    public final void Y(lfd lfdVar) {
+        kpd.k(this.c).post(new wu4((Object) this, (Object) lfdVar, (byte) 20));
+    }
+
+    @Override // wgd
+    public final void Z(int i) {
+        kpd.g(this.c, i);
+    }
+
+    @Override // wgd
+    public final void b0(int i) {
+        kpd.k(this.c).post(new nod(this, i, (byte) 1));
+    }
+
+    @Override // wgd
+    public final void c0(xfd xfdVar) {
+        kpd.k(this.c).post(new dwd(this, xfdVar, (byte) 17));
+    }
+
+    @Override // wgd
+    public final void d0(int i) {
+        kpd.k(this.c).post(new nod(this, i, (byte) 0));
+    }
+
+    @Override // wgd
+    public final void e0(long j) {
+        kpd.f(this.c, j, 0);
+    }
+
+    @Override // wgd
+    public final void f0(int i, long j) {
+        kpd.f(this.c, j, i);
+    }
+
+    @Override // wgd
+    public final void h0(int i) {
+        kpd.k(this.c).post(new nod(this, i, (byte) 3));
+    }
+
+    @Override // wgd
+    public final void i0(String str, String str2) {
+        kpd.H.b("Receive (type=text, ns=%s) %s", str, str2);
+        kpd.k(this.c).post(new jz1(this, str, str2, false, (byte) 5));
     }
 }

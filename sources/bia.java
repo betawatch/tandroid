@@ -1,147 +1,98 @@
 // default package
 
-import android.content.Context;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.a;
+import android.widget.Toast;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class bia extends qa9 {
-    public final Context c;
-    public boolean d;
-    public boolean e;
-    public ArrayList f;
-    public final /* synthetic */ dia h;
+public final /* synthetic */ class bia implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ija b;
 
-    public bia(dia diaVar, Context context) {
-        this.h = diaVar;
-        this.c = context;
+    public /* synthetic */ bia(ija ijaVar, byte b) {
+        this.a = b;
+        this.b = ijaVar;
     }
 
-    @Override // qa9
-    public final boolean D(ub9 ub9Var) {
-        return ub9Var.f != 1;
-    }
-
-    public final TLRPC.TL_forumTopic E(int i) {
-        int i2 = i - 1;
-        if (this.d) {
-            i2 = i - 2;
-        }
-        ArrayList arrayList = this.f;
-        if (arrayList == null || i2 < 0 || i2 >= arrayList.size()) {
-            return null;
-        }
-        return (TLRPC.TL_forumTopic) this.f.get(i2);
-    }
-
-    @Override // xa9
-    public final int b() {
-        ArrayList arrayList = this.f;
-        return (arrayList != null ? arrayList.size() + 1 : 0) + (this.d ? 1 : 0);
-    }
-
-    @Override // xa9
-    public final int d(int i) {
-        return i == 0 ? 1 : 0;
-    }
-
-    @Override // xa9
-    public final void t(ub9 ub9Var, int i) {
-        long j;
-        if (ub9Var.f == 0) {
-            mia miaVar = (mia) ub9Var.a;
-            if (i == 1 && this.d) {
-                miaVar.setAsNewBotForumTopic(this.e);
-                return;
-            }
-            if (this.f != null) {
-                TLRPC.TL_forumTopic E = E(i);
-                dia diaVar = this.h;
-                TLRPC.Dialog dialog = diaVar.x2;
-                boolean z = E != null && diaVar.P1.h((long) E.id) >= 0;
-                eia eiaVar = miaVar.b;
-                int i2 = miaVar.f;
-                de0 de0Var = miaVar.a;
-                TextView textView = miaVar.c;
-                if (dialog != null) {
-                    TLRPC.Chat M0 = ef7.s1(i2).M0(Long.valueOf(-dialog.id));
-                    if (dialog.id > 0) {
-                        textView.setText(E.title);
-                        j = 0;
-                    } else if (M0 == null) {
-                        j = 0;
-                        textView.setText("");
-                    } else if (M0.monoforum) {
-                        j = 0;
-                        textView.setText(ef7.s1(i2).A1(ig3.n(E.from_id), false));
-                    } else {
-                        j = 0;
-                        textView.setText(E.title);
-                    }
-                    if (gd2.p0(M0)) {
-                        de0Var.setAnimatedEmojiDrawable(null);
-                        de0Var.setImageDrawable(null);
-                        long n = ig3.n(E.from_id);
-                        if (ig3.D(n)) {
-                            TLRPC.User X1 = ef7.s1(i2).X1(Long.valueOf(n));
-                            vsb.X(textView, xrb.j5, miaVar.h);
-                            eiaVar.q(X1);
-                            if (X1 != null) {
-                                textView.setText(wv2.m(0, X1.first_name, X1.last_name));
-                            } else {
-                                textView.setText("");
-                            }
-                            de0Var.g(X1, eiaVar);
-                            de0Var.setRoundRadius(hl.M(28.0f));
-                        } else {
-                            TLRPC.Chat M02 = ef7.s1(i2).M0(Long.valueOf(n));
-                            if (M02 != null) {
-                                textView.setText(M02.title);
-                            } else {
-                                textView.setText("");
-                            }
-                            eiaVar.p(M02);
-                            de0Var.g(M0, eiaVar);
-                        }
-                    } else if (E.icon_emoji_id != j) {
-                        de0Var.setImageDrawable(null);
-                        de0Var.setAnimatedEmojiDrawable(new wl(13, wec.t0, E.icon_emoji_id));
-                    } else {
-                        de0Var.setAnimatedEmojiDrawable(null);
-                        rp4 rp4Var = new rp4(E.icon_color);
-                        x46 x46Var = new x46(1, null);
-                        String upperCase = E.title.trim().toUpperCase();
-                        x46Var.a(upperCase.length() >= 1 ? upperCase.substring(0, 1) : "");
-                        x46Var.i = 1.8f;
-                        jn2 jn2Var = new jn2(rp4Var, x46Var, 0, 0);
-                        jn2Var.x = true;
-                        de0Var.setImageDrawable(jn2Var);
-                    }
-                    de0Var.setRoundRadius((M0 == null || !M0.forum || z) ? hl.M(28.0f) : hl.M(16.0f));
-                    miaVar.d = dialog.id;
-                    miaVar.e = E.id;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        ija ijaVar = this.b;
+        switch (b) {
+            case 0:
+                ijaVar.K0(true);
+                break;
+            case 1:
+                ijaVar.V1.a(!r6.a.q, true);
+                ijaVar.Q0();
+                break;
+            case 2:
+                m8 m8Var = ijaVar.A2;
+                if (m8Var != null && m8Var.isShowing()) {
+                    ijaVar.A2.d(true);
                 }
-            }
+                ijaVar.K0(false);
+                break;
+            case 3:
+                m8 m8Var2 = ijaVar.A2;
+                if (m8Var2 != null && m8Var2.isShowing()) {
+                    ijaVar.A2.d(true);
+                }
+                ijaVar.K0(true);
+                break;
+            case 4:
+                String[] strArr = ijaVar.f2;
+                if (ijaVar.L1.m() == 0) {
+                    if (ijaVar.e2 || strArr[0] != null) {
+                        ijaVar.dismiss();
+                        PhotoViewer.r0().A(true, false);
+                        if (strArr[0] != null || !ijaVar.c2) {
+                            ijaVar.getContext();
+                            ijaVar.A0();
+                            break;
+                        } else {
+                            ijaVar.d2 = true;
+                            Toast.makeText(ijaVar.getContext(), ve6.M0(2131748525, null), 0).show();
+                            break;
+                        }
+                    }
+                }
+                break;
+            case 5:
+                String[] strArr2 = ijaVar.f2;
+                if (ijaVar.L1.m() == 0) {
+                    if (ijaVar.e2 || strArr2[0] != null) {
+                        ijaVar.dismiss();
+                        if (strArr2[0] != null || !ijaVar.c2) {
+                            ijaVar.getContext();
+                            ijaVar.A0();
+                            break;
+                        } else {
+                            ijaVar.d2 = true;
+                            Toast.makeText(ijaVar.getContext(), ve6.M0(2131748525, null), 0).show();
+                            break;
+                        }
+                    }
+                }
+                break;
+            default:
+                String[] strArr3 = ijaVar.f2;
+                if (ijaVar.L1.m() == 0) {
+                    if (ijaVar.e2 || strArr3[0] != null) {
+                        ijaVar.dismiss();
+                        if (strArr3[0] != null || !ijaVar.c2) {
+                            ijaVar.getContext();
+                            ijaVar.A0();
+                            break;
+                        } else {
+                            ijaVar.d2 = true;
+                            Toast.makeText(ijaVar.getContext(), ve6.M0(2131748525, null), 0).show();
+                            break;
+                        }
+                    }
+                }
+                break;
         }
-    }
-
-    @Override // xa9
-    public final ub9 x(ViewGroup viewGroup, int i) {
-        View view;
-        Context context = this.c;
-        if (i == 0 || i == 2) {
-            mia miaVar = new mia(context, this.h.J0);
-            miaVar.setLayoutParams(new gb9(-1, hl.M(100.0f)));
-            view = miaVar;
-        } else {
-            view = new View(context);
-            view.setLayoutParams(new gb9(-1, a.getCurrentActionBarHeight()));
-        }
-        return new ba9(view);
     }
 }

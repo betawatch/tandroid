@@ -1,137 +1,30 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Locale;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.RadialProgressView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class ae6 implements be6 {
-    public static final Locale[] c = new Locale[0];
-    public final Locale[] a;
-    public final String b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class ae6 extends FrameLayout {
+    public final int a;
 
-    static {
-        new Locale("en", "XA");
-        new Locale("ar", "XB");
-        zd6 zd6Var = zd6.b;
-        String[] split = "en-Latn".split("-", -1);
-        if (split.length > 2) {
-            new Locale(split[0], split[1], split[2]);
-            return;
-        }
-        if (split.length > 1) {
-            new Locale(split[0], split[1]);
-        } else if (split.length == 1) {
-            new Locale(split[0]);
-        } else {
-            wd6.i("Can not parse language tag: [en-Latn]");
-        }
+    public ae6(Context context, int i, int i2) {
+        super(context);
+        this.a = i2;
+        RadialProgressView radialProgressView = new RadialProgressView(context, null);
+        radialProgressView.setSize(i);
+        addView(radialProgressView, uxe.e(-2, -2, 17));
     }
 
-    public ae6(Locale... localeArr) {
-        if (localeArr.length == 0) {
-            this.a = c;
-            this.b = "";
-            return;
-        }
-        ArrayList arrayList = new ArrayList();
-        HashSet hashSet = new HashSet();
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < localeArr.length; i++) {
-            Locale locale = localeArr[i];
-            if (locale == null) {
-                p4d.j(se4.o(i, "list[", "] is null"));
-                throw null;
-            }
-            if (!hashSet.contains(locale)) {
-                Locale locale2 = (Locale) locale.clone();
-                arrayList.add(locale2);
-                sb.append(locale2.getLanguage());
-                String country = locale2.getCountry();
-                if (country != null && !country.isEmpty()) {
-                    sb.append('-');
-                    sb.append(locale2.getCountry());
-                }
-                if (i < localeArr.length - 1) {
-                    sb.append(',');
-                }
-                hashSet.add(locale2);
-            }
-        }
-        this.a = (Locale[]) arrayList.toArray(new Locale[0]);
-        this.b = sb.toString();
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(this.a, TLObject.FLAG_30));
     }
 
-    @Override // be6
-    public final String a() {
-        return this.b;
-    }
-
-    @Override // be6
-    public final Object b() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof ae6)) {
-            return false;
-        }
-        Locale[] localeArr = ((ae6) obj).a;
-        Locale[] localeArr2 = this.a;
-        if (localeArr2.length != localeArr.length) {
-            return false;
-        }
-        for (int i = 0; i < localeArr2.length; i++) {
-            if (!localeArr2[i].equals(localeArr[i])) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    @Override // be6
-    public final Locale get(int i) {
-        if (i < 0) {
-            return null;
-        }
-        Locale[] localeArr = this.a;
-        if (i < localeArr.length) {
-            return localeArr[i];
-        }
-        return null;
-    }
-
-    public final int hashCode() {
-        int i = 1;
-        for (Locale locale : this.a) {
-            i = (i * 31) + locale.hashCode();
-        }
-        return i;
-    }
-
-    @Override // be6
-    public final int size() {
-        return this.a.length;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("[");
-        int i = 0;
-        while (true) {
-            Locale[] localeArr = this.a;
-            if (i >= localeArr.length) {
-                sb.append("]");
-                return sb.toString();
-            }
-            sb.append(localeArr[i]);
-            if (i < localeArr.length - 1) {
-                sb.append(',');
-            }
-            i++;
-        }
+    public ae6(Context context) {
+        this(context, gl.M(40.0f), gl.M(54.0f));
     }
 }

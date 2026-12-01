@@ -1,41 +1,42 @@
 // default package
 
-import android.animation.ValueAnimator;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class ib0 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ float a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ ob0 d;
+public final /* synthetic */ class ib0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yb0 b;
 
-    public ib0(ob0 ob0Var, float f, float f2, boolean z) {
-        this.d = ob0Var;
-        this.a = f;
-        this.b = f2;
-        this.c = z;
+    public /* synthetic */ ib0(yb0 yb0Var, byte b) {
+        this.a = b;
+        this.b = yb0Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        a aVar;
-        a aVar2;
-        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-        ob0 ob0Var = this.d;
-        ob0Var.O = floatValue;
-        float S1 = hl.S1(this.a, this.b, floatValue);
-        aVar = ((e) ob0Var).actionBar;
-        aVar.getTitleTextView().setAlpha(ob0Var.O);
-        if (ob0Var.G && !this.c) {
-            ob0Var.m0(false, 1.0f - ob0Var.O);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        yb0 yb0Var = this.b;
+        switch (b) {
+            case 0:
+                if (!yb0Var.V) {
+                    if (yb0Var.O <= 0.0f) {
+                        yb0Var.k0(!yb0Var.a.w, true, false);
+                        break;
+                    } else {
+                        if (yb0Var.N != null) {
+                            yb0Var.F = 1.0f;
+                            yb0Var.G = true;
+                        }
+                        gl.u1(yb0Var.fragmentView);
+                        break;
+                    }
+                }
+                break;
+            default:
+                yb0Var.getClass();
+                yb0Var.presentFragment(new PremiumPreviewFragment(0, "avatar"));
+                break;
         }
-        ob0Var.r.setTranslationY(S1);
-        ob0Var.y.setTranslationY(S1);
-        ob0Var.fragmentView.invalidate();
-        aVar2 = ((e) ob0Var).actionBar;
-        aVar2.invalidate();
     }
 }

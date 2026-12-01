@@ -1,335 +1,93 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.text.Layout;
-import android.text.SpannableStringBuilder;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.view.View;
+import android.content.Context;
+import android.view.ViewPropertyAnimator;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class ah4 extends lc3 {
-    public final /* synthetic */ ih4 F;
+public final class ah4 extends mi5 {
+    public final /* synthetic */ mh4 E;
+    public final TextView r;
+    public final zg4 s;
+    public int w;
+    public final kl x;
+    public boolean y;
 
-    public ah4(ih4 ih4Var) {
-        this.F = ih4Var;
-    }
-
-    @Override // lc3
-    public final void C(ub9 ub9Var, kc3 kc3Var) {
-        super.C(ub9Var, kc3Var);
-        View view = ub9Var.a;
-        if (view instanceof gh4) {
-            gh4 gh4Var = (gh4) view;
-            if (gh4Var.x) {
-                ValueAnimator valueAnimator = gh4Var.a;
-                if (valueAnimator != null) {
-                    valueAnimator.removeAllListeners();
-                    gh4Var.a.removeAllUpdateListeners();
-                    gh4Var.a.cancel();
-                }
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                ofFloat.addUpdateListener(new zg4(gh4Var, (byte) 0));
-                ofFloat.addListener(new mn2(gh4Var, (byte) 21));
-                gh4Var.a = ofFloat;
-                ofFloat.setDuration(this.e);
-                ofFloat.start();
-            }
-        }
-    }
-
-    @Override // lc3, cb9
-    public final void f(ub9 ub9Var) {
-        super.f(ub9Var);
-        View view = ub9Var.a;
-        view.setTranslationX(0.0f);
-        if (view instanceof gh4) {
-            ((gh4) view).a();
-        }
-    }
-
-    @Override // lc3, cb9
-    public final void m() {
-        boolean isEmpty = this.p.isEmpty();
-        boolean isEmpty2 = this.r.isEmpty();
-        boolean isEmpty3 = this.s.isEmpty();
-        boolean isEmpty4 = this.q.isEmpty();
-        if (!isEmpty || !isEmpty2 || !isEmpty4 || !isEmpty3) {
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.1f);
-            ofFloat.addUpdateListener(new dz1(this, (byte) 29));
-            ofFloat.setDuration(this.e);
-            ofFloat.start();
-        }
-        super.m();
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:76:0x0326, code lost:
-    
-        if (r1.getMeasuredWidth() != r1.k0) goto L100;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r2v1 */
-    /* JADX WARN: Type inference failed for: r2v18 */
-    /* JADX WARN: Type inference failed for: r4v3 */
-    /* JADX WARN: Type inference failed for: r4v35 */
-    /* JADX WARN: Type inference failed for: r4v4, types: [boolean, int] */
-    @Override // lc3, vpa
+    /* JADX WARN: Illegal instructions before constructor call */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final boolean r(ub9 ub9Var, a49 a49Var, int i, int i2, int i3, int i4) {
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        ?? r4;
-        boolean z;
-        int i9;
-        String str;
-        int i10;
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        boolean z5;
-        CharSequence charSequence;
-        CharSequence charSequence2;
-        boolean z6;
-        boolean z7;
-        boolean z8;
-        int i11;
-        int i12;
-        View view = ub9Var.a;
-        if (!(view instanceof gh4)) {
-            return super.r(ub9Var, a49Var, i, i2, i3, i4);
-        }
-        int translationX = i + ((int) view.getTranslationX());
-        int translationY = i2 + ((int) view.getTranslationY());
-        R(ub9Var);
-        int i13 = i3 - translationX;
-        int i14 = i4 - translationY;
-        if (i13 != 0) {
-            view.setTranslationX(-i13);
-        }
-        if (i14 != 0) {
-            view.setTranslationY(-i14);
-        }
-        gh4 gh4Var = (gh4) view;
-        ih4 ih4Var = gh4Var.n0;
-        TextPaint textPaint = ih4Var.b;
-        TextPaint textPaint2 = ih4Var.c;
-        int i15 = gh4Var.b.d;
-        int i16 = gh4Var.J;
-        if (i15 != i16) {
-            gh4Var.I = true;
-            gh4Var.K = i16;
-            gh4Var.g0 = gh4Var.e0;
-            gh4Var.h0 = gh4Var.f0;
-            if (i16 <= 0 || i15 <= 0) {
-                i5 = translationX;
-                i6 = translationY;
-                i7 = i13;
-                z7 = true;
-                z8 = false;
-            } else {
-                String valueOf = String.valueOf(i16);
-                String valueOf2 = String.valueOf(gh4Var.b.d);
-                if (valueOf.length() == valueOf2.length()) {
-                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(valueOf);
-                    SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(valueOf2);
-                    SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder(valueOf2);
-                    int i17 = 0;
-                    while (i17 < valueOf.length()) {
-                        int i18 = translationX;
-                        if (valueOf.charAt(i17) == valueOf2.charAt(i17)) {
-                            int i19 = i17 + 1;
-                            i11 = translationY;
-                            spannableStringBuilder.setSpan(new qy2((byte) 1), i17, i19, 0);
-                            i12 = i13;
-                            spannableStringBuilder2.setSpan(new qy2((byte) 1), i17, i19, 0);
-                        } else {
-                            i11 = translationY;
-                            i12 = i13;
-                            spannableStringBuilder3.setSpan(new qy2((byte) 1), i17, i17 + 1, 0);
-                        }
-                        i17++;
-                        i13 = i12;
-                        translationY = i11;
-                        translationX = i18;
-                    }
-                    i5 = translationX;
-                    i6 = translationY;
-                    i7 = i13;
-                    z8 = false;
-                    int ceil = (int) Math.ceil(xrb.K0.measureText(valueOf));
-                    Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
-                    z7 = true;
-                    gh4Var.M = new StaticLayout(spannableStringBuilder, textPaint2, ceil, alignment, 1.0f, 0.0f, false);
-                    gh4Var.N = new StaticLayout(spannableStringBuilder3, textPaint2, ceil, alignment, 1.0f, 0.0f, false);
-                    gh4Var.L = new StaticLayout(spannableStringBuilder2, textPaint2, ceil, alignment, 1.0f, 0.0f, false);
-                } else {
-                    i5 = translationX;
-                    i6 = translationY;
-                    i7 = i13;
-                    z7 = true;
-                    z8 = false;
-                    int ceil2 = (int) Math.ceil(xrb.K0.measureText(valueOf));
-                    Layout.Alignment alignment2 = Layout.Alignment.ALIGN_CENTER;
-                    gh4Var.M = new StaticLayout(valueOf, textPaint2, ceil2, alignment2, 1.0f, 0.0f, false);
-                    gh4Var.L = new StaticLayout(valueOf2, textPaint2, (int) Math.ceil(xrb.K0.measureText(valueOf2)), alignment2, 1.0f, 0.0f, false);
-                }
-            }
-            z = z7;
-            i8 = z7;
-            r4 = z8;
-        } else {
-            i5 = translationX;
-            i6 = translationY;
-            i7 = i13;
-            i8 = 1;
-            r4 = 0;
-            z = false;
-        }
-        int i20 = gh4Var.b.d;
-        if (i20 > 0) {
-            Object[] objArr = new Object[i8];
-            objArr[r4] = Integer.valueOf(i20);
-            str = String.format("%d", objArr);
-            i9 = Math.max(hl.M(7.333f), (int) Math.ceil(textPaint2.measureText(str))) + hl.M(10.0f);
-        } else {
-            i9 = r4;
-            str = null;
-        }
-        int i21 = gh4Var.b.c;
-        if (i9 != 0) {
-            i10 = hl.M((str != null ? 1.0f : ih4Var.x) * 6.0f) + i9;
-        } else {
-            i10 = r4;
-        }
-        int i22 = i10 + i21;
-        float measuredWidth = (gh4Var.getMeasuredWidth() - i22) / 2;
-        float f = gh4Var.F;
-        if (measuredWidth != f) {
-            gh4Var.H = i8;
-            gh4Var.G = f;
-            z2 = i8;
-        } else {
-            z2 = z;
-        }
-        CharSequence charSequence3 = gh4Var.O;
-        if (charSequence3 == null || gh4Var.b.b.equals(charSequence3)) {
-            z3 = r4;
-            z4 = z2;
-        } else {
-            if (gh4Var.O.length() > gh4Var.b.b.length()) {
-                charSequence = gh4Var.O;
-                charSequence2 = gh4Var.b.b;
-                z6 = i8;
-            } else {
-                charSequence = gh4Var.b.b;
-                charSequence2 = gh4Var.O;
-                z6 = r4;
-            }
-            int t = hl.t(charSequence, charSequence2);
-            if (t >= 0) {
-                CharSequence m = bw3.m(charSequence, textPaint.getFontMetricsInt(), r4, null, r4);
-                CharSequence charSequence4 = charSequence2;
-                SpannableStringBuilder spannableStringBuilder4 = new SpannableStringBuilder(m);
-                SpannableStringBuilder spannableStringBuilder5 = new SpannableStringBuilder(m);
-                if (t != 0) {
-                    spannableStringBuilder5.setSpan(new qy2(i8), r4, t, r4);
-                }
-                if (charSequence4.length() + t != charSequence.length()) {
-                    spannableStringBuilder5.setSpan(new qy2(i8), charSequence4.length() + t, charSequence.length(), r4);
-                }
-                spannableStringBuilder4.setSpan(new qy2(i8), t, charSequence4.length() + t, r4);
-                boolean z9 = z6;
-                int M = hl.M(400.0f);
-                Layout.Alignment alignment3 = Layout.Alignment.ALIGN_NORMAL;
-                z3 = r4;
-                StaticLayout staticLayout = new StaticLayout(spannableStringBuilder4, textPaint, M, alignment3, 1.0f, 0.0f, false);
-                gh4Var.Q = staticLayout;
-                if (gh4Var.m0) {
-                    int i23 = gh4Var.b.g ? 26 : z3 ? 1 : 0;
-                    dm dmVar = gh4Var.P;
-                    Layout[] layoutArr = new Layout[i8];
-                    layoutArr[z3 ? 1 : 0] = staticLayout;
-                    gh4Var.P = hm.update(i23, gh4Var, dmVar, layoutArr);
-                }
-                StaticLayout staticLayout2 = new StaticLayout(spannableStringBuilder5, textPaint, hl.M(400.0f), alignment3, 1.0f, 0.0f, false);
-                gh4Var.U = staticLayout2;
-                if (gh4Var.m0) {
-                    int i24 = gh4Var.b.g ? 26 : z3 ? 1 : 0;
-                    dm dmVar2 = gh4Var.T;
-                    Layout[] layoutArr2 = new Layout[i8];
-                    layoutArr2[z3 ? 1 : 0] = staticLayout2;
-                    gh4Var.T = hm.update(i24, gh4Var, dmVar2, layoutArr2);
-                }
-                gh4Var.V = i8;
-                gh4Var.W = z9;
-                gh4Var.b0 = t == 0 ? 0.0f : -gh4Var.U.getPrimaryHorizontal(t);
-                gh4Var.d0 = gh4Var.c0;
-                gh4Var.S = null;
-                hm.release(gh4Var, gh4Var.R);
-            } else {
-                z3 = r4;
-                CharSequence charSequence5 = gh4Var.b.b;
-                int M2 = hl.M(400.0f);
-                Layout.Alignment alignment4 = Layout.Alignment.ALIGN_NORMAL;
-                StaticLayout staticLayout3 = new StaticLayout(charSequence5, textPaint, M2, alignment4, 1.0f, 0.0f, false);
-                gh4Var.Q = staticLayout3;
-                if (gh4Var.m0) {
-                    int i25 = gh4Var.b.g ? 26 : z3 ? 1 : 0;
-                    dm dmVar3 = gh4Var.P;
-                    Layout[] layoutArr3 = new Layout[i8];
-                    layoutArr3[z3 ? 1 : 0] = staticLayout3;
-                    gh4Var.P = hm.update(i25, gh4Var, dmVar3, layoutArr3);
-                }
-                StaticLayout staticLayout4 = new StaticLayout(gh4Var.O, textPaint, hl.M(400.0f), alignment4, 1.0f, 0.0f, false);
-                gh4Var.S = staticLayout4;
-                if (gh4Var.m0) {
-                    int i26 = gh4Var.b.g ? 26 : z3 ? 1 : 0;
-                    dm dmVar4 = gh4Var.R;
-                    Layout[] layoutArr4 = new Layout[i8];
-                    layoutArr4[z3 ? 1 : 0] = staticLayout4;
-                    gh4Var.R = hm.update(i26, gh4Var, dmVar4, layoutArr4);
-                }
-                gh4Var.U = null;
-                hm.release(gh4Var, gh4Var.T);
-                gh4Var.V = i8;
-                gh4Var.b0 = 0.0f;
-                gh4Var.d0 = gh4Var.c0;
-            }
-            z4 = i8;
-        }
-        if (i22 == gh4Var.i0) {
-            z5 = z4;
-        }
-        gh4Var.a0 = i8;
-        gh4Var.j0 = gh4Var.i0;
-        z5 = i8;
-        if (z5) {
-            gh4Var.y = 0.0f;
-            gh4Var.x = i8;
-            ih4 ih4Var2 = this.F;
-            ih4Var2.G.invalidate();
-            ih4Var2.invalidate();
-        }
-        if (i7 == 0 && i14 == 0 && !z5) {
-            v(ub9Var);
-            return z3;
-        }
-        boolean z10 = i8;
-        this.r.add(new kc3(ub9Var, i5, i6, i3, i4));
-        return z10;
+    public ah4(mh4 mh4Var, Context context) {
+        super(context, r2, 22, 15, false, r6);
+        ysb ysbVar;
+        this.E = mh4Var;
+        int i = ctb.L6;
+        ysbVar = ((e) mh4Var).resourceProvider;
+        TextView textView = new TextView(getContext());
+        this.r = textView;
+        textView.setTextSize(1, 14.0f);
+        aub.X(textView, ctb.z6, mh4Var.getResourceProvider());
+        textView.setText(ve6.M0(mh4Var.getUserConfig().p() ? 2131750572 : 2131750571, null));
+        textView.setGravity(5);
+        int i2 = (ve6.a0 ? 3 : 5) | 48;
+        float f = this.b;
+        addView(textView, uxe.d(-1, -1.0f, i2, f, 16.66f, f, this.c));
+        textView.setAlpha(0.0f);
+        zg4 zg4Var = new zg4(this, getContext());
+        this.s = zg4Var;
+        this.x = new kl(zg4Var, 320L, q53.h, 0);
+        zg4Var.setTextSize(gl.M(10.0f));
+        zg4Var.setTypeface(gl.o());
+        zg4Var.setGravity(5);
+        zg4Var.setPadding(gl.M(4.66f), 0, gl.M(4.66f), 0);
+        int i3 = ve6.a0 ? 3 : 5;
+        float f2 = this.b;
+        addView(zg4Var, uxe.d(-1, -1.0f, i3 | 48, f2, 16.66f, f2, this.c));
     }
 
-    @Override // vpa
-    public final void x(ub9 ub9Var) {
-        ub9Var.a.setTranslationX(0.0f);
-        View view = ub9Var.a;
-        if (view instanceof gh4) {
-            ((gh4) view).a();
+    public final void d(int i, boolean z) {
+        mh4 mh4Var = this.E;
+        String M0 = ve6.M0(mh4Var.getUserConfig().p() ? 2131750572 : 2131750571, null);
+        TextView textView = this.r;
+        textView.setText(M0);
+        int i2 = 0;
+        boolean z2 = i < 0;
+        if (!z2) {
+            int[] iArr = ctb.r8;
+            i2 = mh4Var.getThemedColor(iArr[i % iArr.length]);
         }
+        this.w = i2;
+        zg4 zg4Var = this.s;
+        if (!z2) {
+            zg4Var.setEmojiColor(i2);
+        }
+        if (!z) {
+            this.x.a(this.w, true);
+        }
+        if (z2 != this.y) {
+            this.y = z2;
+            ViewPropertyAnimator duration = textView.animate().alpha(z2 ? 1.0f : 0.0f).setDuration(320L);
+            q53 q53Var = q53.h;
+            duration.setInterpolator(q53Var).start();
+            zg4Var.animate().alpha(z2 ? 0.0f : 1.0f).setDuration(320L).setInterpolator(q53Var).start();
+        }
+    }
+
+    public final void e(CharSequence charSequence, boolean z) {
+        if (charSequence == null) {
+            charSequence = "";
+        }
+        boolean z2 = false;
+        if (charSequence.length() > 12) {
+            charSequence = charSequence.subSequence(0, 12);
+        }
+        zg4 zg4Var = this.s;
+        CharSequence m = zw3.m(charSequence, zg4Var.getPaint().getFontMetricsInt(), false, null, 0);
+        if (z && !ve6.a0) {
+            z2 = true;
+        }
+        zg4Var.c(m, z2, true);
     }
 }

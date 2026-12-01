@@ -1,45 +1,24 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.io.Serializable;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public enum gh9 implements Parcelable {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0("discouraged"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1("preferred"),
-    b("required");
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class gh9 implements iya, qhc {
+    public final /* synthetic */ ii9 a;
 
-    public static final Parcelable.Creator<gh9> CREATOR = new rid((byte) 5);
-    public final String a;
-
-    gh9(String str) {
-        this.a = str;
+    public /* synthetic */ gh9(ii9 ii9Var) {
+        this.a = ii9Var;
     }
 
-    public static gh9 a(String str) {
-        for (gh9 gh9Var : values()) {
-            if (str.equals(gh9Var.a)) {
-                return gh9Var;
-            }
-        }
-        throw new fh9(uv6.o("Resident key requirement ", str, " not supported"));
+    @Override // iya
+    public final void a(TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, boolean z) {
+        this.a.j0(tL_starGiftUnique, j, z);
     }
 
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override // java.lang.Enum
-    public final String toString() {
-        return this.a;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
+    @Override // qhc
+    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        this.a.l0((fdc) obj);
     }
 }

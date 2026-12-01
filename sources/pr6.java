@@ -1,424 +1,1406 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.TLRPC;
+import android.os.RemoteException;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class pr6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qu6 b;
+public final class pr6 implements pk8 {
+    public final /* synthetic */ byte a = 1;
+    public final Object b;
+    public final Object c;
 
-    public /* synthetic */ pr6(qu6 qu6Var, byte b) {
-        this.a = b;
-        this.b = qu6Var;
+    public pr6(c17 c17Var, cl8 cl8Var) {
+        this.b = new WeakReference(c17Var);
+        this.c = new WeakReference(cl8Var);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:39:0x010a  */
-    /* JADX WARN: Removed duplicated region for block: B:77:0x0180  */
-    /* JADX WARN: Type inference failed for: r5v0 */
-    /* JADX WARN: Type inference failed for: r5v1 */
-    /* JADX WARN: Type inference failed for: r5v2, types: [org.telegram.SQLite.SQLiteCursor] */
-    /* JADX WARN: Type inference failed for: r5v4 */
-    /* JADX WARN: Type inference failed for: r5v5, types: [org.telegram.tgnet.TLRPC$TL_help_premiumPromo] */
-    /* JADX WARN: Type inference failed for: r5v57 */
-    /* JADX WARN: Type inference failed for: r5v6 */
-    /* JADX WARN: Type inference failed for: r9v0, types: [qu6, rf0] */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        TLRPC.TL_help_premiumPromo tL_help_premiumPromo;
-        SQLiteCursor queryFinalized;
-        ArrayList arrayList;
-        ArrayList arrayList2;
-        int i;
-        int i2;
-        ArrayList arrayList3;
-        int i3;
-        SQLiteCursor queryFinalized2;
-        int i4;
-        TLRPC.TL_attachMenuBots tL_attachMenuBots;
-        int i5;
-        long j;
-        int i6;
-        SQLiteCursor queryFinalized3;
-        int i7;
-        long j2;
+    @Override // pk8
+    public final void A(int i, qk8 qk8Var, qk8 qk8Var2) {
+        f7c f7cVar;
+        boolean z;
         byte b = this.a;
-        ?? r5 = 0;
-        r5 = null;
-        TLRPC.TL_attachMenuBots tL_attachMenuBots2 = null;
-        r5 = null;
-        SQLiteCursor sQLiteCursor = null;
-        r5 = null;
-        r5 = null;
-        ArrayList arrayList4 = null;
-        r5 = null;
-        SQLiteCursor sQLiteCursor2 = null;
-        r5 = null;
-        TLRPC.TL_help_premiumPromo tL_help_premiumPromo2 = null;
-        TLRPC.TL_help_premiumPromo tL_help_premiumPromo3 = null;
-        SQLiteCursor sQLiteCursor3 = null;
-        int i8 = 0;
-        ?? r9 = this.b;
-        try {
-            switch (b) {
-                case 0:
-                    lq7.f(r9.currentAccount).k(lq7.Z4, new Object[0]);
-                    return;
-                case 1:
-                    r9.getNotificationCenter().k(lq7.C1, new Object[0]);
-                    return;
-                case 2:
-                    r9.getNotificationCenter().k(lq7.C1, new Object[0]);
-                    return;
-                case 3:
-                    r9.getNotificationCenter().k(lq7.j5, new Object[0]);
-                    return;
-                case 4:
-                    try {
-                        long currentTimeMillis = System.currentTimeMillis() - 604800000;
-                        r9.getMessagesStorage().b.executeFast("DELETE FROM stickersets2 WHERE date < " + currentTimeMillis).stepThis().dispose();
-                        return;
-                    } catch (Exception e) {
-                        ed4.g(e, true);
-                        return;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                qr6 qr6Var = (qr6) obj;
+                if (i == 1) {
+                    long j = qr6Var.c;
+                    if (j != -9223372036854775807L) {
+                        qr6Var.c(j, qk8Var.f);
                     }
-                case 5:
-                    r9.getNotificationCenter().k(82, new Object[0]);
-                    r9.getNotificationCenter().k(83, new Object[0]);
-                    r9.getNotificationCenter().k(84, new Object[0]);
-                    r9.getNotificationCenter().k(85, new Object[0]);
-                    return;
-                case 6:
-                    r9.getUserConfig().W = true;
-                    r9.getUserConfig().s = (int) (System.currentTimeMillis() / 1000);
-                    r9.getUserConfig().u(false);
-                    return;
-                case 7:
-                    r9.getMediaDataController().Y0(false, false, true, 2);
-                    return;
-                case 8:
-                    r9.m1();
-                    lq7.e().k(lq7.Y4, new Object[0]);
-                    return;
-                case 9:
-                    try {
-                        r9.getMessagesStorage().b.executeFast("DELETE FROM emoji_statuses WHERE type = 0").stepThis().dispose();
-                        return;
-                    } catch (Exception unused) {
-                        return;
-                    }
-                case 10:
-                    r9.getNotificationCenter().k(lq7.m3, new Object[0]);
-                    return;
-                case 11:
-                    r9.x1 = false;
-                    return;
-                case 12:
-                    r9.x1 = false;
-                    wec userConfig = r9.getUserConfig();
-                    userConfig.w = true;
-                    userConfig.u(false);
-                    return;
-                case 13:
-                    try {
-                        r9.getMessagesStorage().b.executeFast("DELETE FROM web_recent_v3 WHERE type = 3").stepThis().dispose();
-                        return;
-                    } catch (Exception e2) {
-                        ed4.g(e2, true);
-                        return;
-                    }
-                case 14:
-                    ArrayList arrayList5 = new ArrayList();
-                    ArrayList arrayList6 = new ArrayList();
-                    ArrayList arrayList7 = new ArrayList();
-                    ArrayList arrayList8 = new ArrayList();
-                    ArrayList arrayList9 = new ArrayList();
-                    ArrayList arrayList10 = new ArrayList();
-                    qu6 qu6Var = this.b;
-                    long e3 = qu6Var.getUserConfig().e();
-                    try {
-                        ArrayList arrayList11 = new ArrayList();
-                        ArrayList arrayList12 = new ArrayList();
-                        SQLiteCursor queryFinalized4 = qu6Var.getMessagesStorage().b.queryFinalized("SELECT did, type, rating FROM chat_hints WHERE 1 ORDER BY rating DESC", new Object[0]);
-                        while (queryFinalized4.next()) {
-                            long j3 = e3;
-                            long longValue = queryFinalized4.longValue(i8);
-                            if (longValue == j3) {
-                                e3 = j3;
-                            } else {
-                                int intValue = queryFinalized4.intValue(1);
-                                TLRPC.TL_topPeer tL_topPeer = new TLRPC.TL_topPeer();
-                                qu6 qu6Var2 = qu6Var;
-                                ArrayList arrayList13 = arrayList9;
-                                tL_topPeer.rating = queryFinalized4.doubleValue(2);
-                                if (longValue > 0) {
-                                    TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
-                                    tL_topPeer.peer = tL_peerUser;
-                                    tL_peerUser.user_id = longValue;
-                                    arrayList11.add(Long.valueOf(longValue));
-                                } else {
-                                    TLRPC.TL_peerChat tL_peerChat = new TLRPC.TL_peerChat();
-                                    tL_topPeer.peer = tL_peerChat;
-                                    long j4 = -longValue;
-                                    tL_peerChat.chat_id = j4;
-                                    arrayList12.add(Long.valueOf(j4));
-                                }
-                                if (intValue == 0) {
-                                    arrayList5.add(tL_topPeer);
-                                } else if (intValue == 1) {
-                                    arrayList6.add(tL_topPeer);
-                                } else if (intValue == 2) {
-                                    arrayList8.add(tL_topPeer);
-                                } else if (intValue == 3) {
-                                    arrayList7.add(tL_topPeer);
-                                }
-                                i8 = 0;
-                                qu6Var = qu6Var2;
-                                e3 = j3;
-                                arrayList9 = arrayList13;
-                            }
-                        }
-                        qu6 qu6Var3 = qu6Var;
-                        ArrayList arrayList14 = arrayList9;
-                        queryFinalized4.dispose();
-                        if (arrayList11.isEmpty()) {
-                            arrayList = arrayList14;
-                        } else {
-                            arrayList = arrayList14;
-                            qu6Var3.getMessagesStorage().m0(arrayList11, arrayList, false);
-                        }
-                        if (!arrayList12.isEmpty()) {
-                            qu6Var3.getMessagesStorage().R(TextUtils.join(",", arrayList12), arrayList10);
-                        }
-                        hl.d3(new bd7((Object) qu6Var3, (Object) arrayList, (Object) arrayList10, (Object) arrayList5, (Object) arrayList6, (Object) arrayList7, (Object) arrayList8, (byte) 15));
-                        return;
-                    } catch (Exception e4) {
-                        ed4.g(e4, true);
-                        return;
-                    }
-                case 15:
-                    qu6 qu6Var4 = this.b;
-                    try {
+                    qr6Var.c = ((z74) this.b).g() ? qk8Var2.f : -9223372036854775807L;
+                    gl.r(qr6Var.e);
+                    break;
+                }
+                break;
+            default:
+                c17 h = h();
+                if (h != null) {
+                    h.t();
+                    if (((cl8) ((WeakReference) obj).get()) != null) {
+                        yk8 yk8Var = h.s;
+                        l74 l74Var = yk8Var.a;
+                        int i2 = yk8Var.b;
+                        afa afaVar = yk8Var.c;
+                        ck8 ck8Var = yk8Var.g;
+                        int i3 = yk8Var.h;
+                        boolean z2 = yk8Var.i;
+                        cxb cxbVar = yk8Var.j;
+                        int i4 = yk8Var.k;
+                        klc klcVar = yk8Var.l;
+                        rw6 rw6Var = yk8Var.m;
+                        float f = yk8Var.n;
+                        float f2 = yk8Var.o;
+                        int i5 = yk8Var.p;
+                        a00 a00Var = yk8Var.q;
+                        t53 t53Var = yk8Var.r;
+                        cg3 cg3Var = yk8Var.s;
+                        int i6 = yk8Var.t;
+                        boolean z3 = yk8Var.u;
+                        boolean z4 = yk8Var.v;
+                        int i7 = yk8Var.w;
+                        boolean z5 = yk8Var.x;
+                        boolean z6 = yk8Var.y;
+                        int i8 = yk8Var.z;
+                        int i9 = yk8Var.A;
+                        rw6 rw6Var2 = yk8Var.B;
+                        long j2 = yk8Var.C;
+                        long j3 = yk8Var.D;
+                        long j4 = yk8Var.E;
+                        i7c i7cVar = yk8Var.F;
+                        f7c f7cVar2 = yk8Var.G;
                         try {
-                            queryFinalized2 = qu6Var4.getMessagesStorage().b.queryFinalized("SELECT data, hash, date FROM reactions", new Object[0]);
-                        } catch (Exception e5) {
-                            e = e5;
-                            arrayList2 = null;
-                        }
-                        try {
-                            try {
-                                if (queryFinalized2.next()) {
-                                    NativeByteBuffer byteBufferValue = queryFinalized2.byteBufferValue(0);
-                                    if (byteBufferValue != null) {
-                                        int readInt32 = byteBufferValue.readInt32(false);
-                                        arrayList2 = new ArrayList(readInt32);
-                                        for (int i9 = 0; i9 < readInt32; i9++) {
-                                            try {
-                                                arrayList2.add(TLRPC.TL_availableReaction.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), true));
-                                            } catch (Exception e6) {
-                                                e = e6;
-                                                sQLiteCursor2 = queryFinalized2;
-                                                i3 = 0;
-                                                ed4.g(e, false);
-                                                if (sQLiteCursor2 != null) {
-                                                    sQLiteCursor2.dispose();
-                                                }
-                                                i2 = i3;
-                                                i = 0;
-                                                arrayList3 = arrayList2;
-                                                hl.d3(new as6(qu6Var4, arrayList3, i2, i, (byte) 0));
-                                                return;
-                                            }
-                                        }
-                                        byteBufferValue.reuse();
-                                        arrayList4 = arrayList2;
-                                    }
-                                    i3 = queryFinalized2.intValue(1);
-                                    try {
-                                        i4 = queryFinalized2.intValue(2);
-                                        i8 = i3;
-                                    } catch (Exception e7) {
-                                        e = e7;
-                                        arrayList2 = arrayList4;
-                                        sQLiteCursor2 = queryFinalized2;
-                                        ed4.g(e, false);
-                                        if (sQLiteCursor2 != null) {
-                                        }
-                                        i2 = i3;
-                                        i = 0;
-                                        arrayList3 = arrayList2;
-                                        hl.d3(new as6(qu6Var4, arrayList3, i2, i, (byte) 0));
-                                        return;
-                                    }
-                                } else {
-                                    i4 = 0;
-                                }
-                                queryFinalized2.dispose();
-                                i = i4;
-                                i2 = i8;
-                                arrayList3 = arrayList4;
-                            } catch (Exception e8) {
-                                e = e8;
-                                arrayList2 = arrayList4;
-                                i3 = 0;
-                            }
-                            hl.d3(new as6(qu6Var4, arrayList3, i2, i, (byte) 0));
-                            return;
-                        } catch (Throwable th) {
-                            th = th;
-                            sQLiteCursor2 = queryFinalized2;
-                            if (sQLiteCursor2 != null) {
-                                sQLiteCursor2.dispose();
-                            }
-                            throw th;
-                        }
-                    } catch (Throwable th2) {
-                        th = th2;
-                    }
-                case 16:
-                    qu6 qu6Var5 = this.b;
-                    try {
-                        try {
-                            queryFinalized3 = qu6Var5.getMessagesStorage().b.queryFinalized("SELECT data, hash, date FROM attach_menu_bots", new Object[0]);
-                        } catch (Exception e9) {
-                            e = e9;
-                            tL_attachMenuBots = null;
-                            i5 = 0;
-                            j = 0;
-                        }
-                    } catch (Throwable th3) {
-                        th = th3;
-                    }
-                    try {
-                        try {
-                            if (queryFinalized3.next()) {
-                                NativeByteBuffer byteBufferValue2 = queryFinalized3.byteBufferValue(0);
-                                if (byteBufferValue2 != null) {
-                                    TLRPC.AttachMenuBots TLdeserialize = TLRPC.AttachMenuBots.TLdeserialize(byteBufferValue2, byteBufferValue2.readInt32(false), true);
-                                    tL_attachMenuBots2 = TLdeserialize instanceof TLRPC.TL_attachMenuBots ? (TLRPC.TL_attachMenuBots) TLdeserialize : null;
-                                    byteBufferValue2.reuse();
-                                }
-                                j = queryFinalized3.longValue(1);
-                                try {
-                                    tL_attachMenuBots = tL_attachMenuBots2;
-                                    j2 = j;
-                                    i7 = queryFinalized3.intValue(2);
-                                } catch (Exception e10) {
-                                    e = e10;
-                                    tL_attachMenuBots = tL_attachMenuBots2;
-                                    sQLiteCursor = queryFinalized3;
-                                    i5 = 0;
-                                    ed4.g(e, false);
-                                    if (sQLiteCursor != null) {
-                                        sQLiteCursor.dispose();
-                                    }
-                                    i6 = i5;
-                                    qu6Var5.x1(tL_attachMenuBots, j, i6, true);
-                                    return;
+                            if (!cxbVar.p()) {
+                                f7cVar = f7cVar2;
+                                if (afaVar.a.b >= cxbVar.o()) {
+                                    z = false;
+                                    x1f.p(z);
+                                    h.s = new yk8(l74Var, i2, afaVar, qk8Var, qk8Var2, i, ck8Var, i3, z2, klcVar, cxbVar, i4, rw6Var, f, f2, a00Var, i5, t53Var, cg3Var, i6, z3, z4, i7, i8, i9, z5, z6, rw6Var2, j2, j3, j4, i7cVar, f7cVar);
+                                    h.c.a(true, true);
+                                    u17 u17Var = (u17) h.h.l.e;
+                                    c17 c17Var = u17Var.j;
+                                    c17Var.t();
+                                    u17Var.q0(c17Var.t);
+                                    break;
                                 }
                             } else {
-                                tL_attachMenuBots = null;
-                                i7 = 0;
-                                j2 = 0;
+                                f7cVar = f7cVar2;
                             }
-                            if (tL_attachMenuBots != null) {
-                                try {
-                                    ArrayList arrayList15 = new ArrayList();
-                                    for (int i10 = 0; i10 < tL_attachMenuBots.bots.size(); i10++) {
-                                        arrayList15.add(Long.valueOf(tL_attachMenuBots.bots.get(i10).bot_id));
-                                    }
-                                    tL_attachMenuBots.users.addAll(qu6Var5.getMessagesStorage().k0(arrayList15));
-                                } catch (Exception e11) {
-                                    e = e11;
-                                    sQLiteCursor = queryFinalized3;
-                                    i5 = i7;
-                                    j = j2;
-                                    ed4.g(e, false);
-                                    if (sQLiteCursor != null) {
-                                    }
-                                    i6 = i5;
-                                    qu6Var5.x1(tL_attachMenuBots, j, i6, true);
-                                    return;
-                                }
-                            }
-                            queryFinalized3.dispose();
-                            i6 = i7;
-                            j = j2;
-                        } catch (Exception e12) {
-                            e = e12;
-                            tL_attachMenuBots = tL_attachMenuBots2;
-                            j = 0;
+                            u17 u17Var2 = (u17) h.h.l.e;
+                            c17 c17Var2 = u17Var2.j;
+                            c17Var2.t();
+                            u17Var2.q0(c17Var2.t);
+                        } catch (RemoteException e) {
+                            ald.d("MediaSessionImpl", "Exception in using media1 API", e);
                         }
-                        qu6Var5.x1(tL_attachMenuBots, j, i6, true);
-                        return;
-                    } catch (Throwable th4) {
-                        th = th4;
-                        sQLiteCursor = queryFinalized3;
-                        if (sQLiteCursor != null) {
-                            sQLiteCursor.dispose();
-                        }
-                        throw th;
+                        z = true;
+                        x1f.p(z);
+                        h.s = new yk8(l74Var, i2, afaVar, qk8Var, qk8Var2, i, ck8Var, i3, z2, klcVar, cxbVar, i4, rw6Var, f, f2, a00Var, i5, t53Var, cg3Var, i6, z3, z4, i7, i8, i9, z5, z6, rw6Var2, j2, j3, j4, i7cVar, f7cVar);
+                        h.c.a(true, true);
                     }
-                case 17:
-                    try {
-                        r9.getMessagesStorage().b.executeFast("DELETE FROM chat_hints WHERE 1").stepThis().dispose();
-                        return;
-                    } catch (Exception unused2) {
-                        return;
-                    }
-                default:
-                    try {
-                        queryFinalized = r9.getMessagesStorage().b.queryFinalized("SELECT data, date FROM premium_promo", new Object[0]);
-                    } catch (Exception e13) {
-                        e = e13;
-                        tL_help_premiumPromo = null;
-                    }
-                    try {
-                        if (queryFinalized.next()) {
-                            NativeByteBuffer byteBufferValue3 = queryFinalized.byteBufferValue(0);
-                            if (byteBufferValue3 != null) {
-                                TLRPC.TL_help_premiumPromo TLdeserialize2 = TLRPC.TL_help_premiumPromo.TLdeserialize(byteBufferValue3, byteBufferValue3.readInt32(false), true);
-                                byteBufferValue3.reuse();
-                                tL_help_premiumPromo3 = TLdeserialize2;
-                            }
-                            i8 = queryFinalized.intValue(1);
-                            tL_help_premiumPromo2 = tL_help_premiumPromo3;
-                        }
-                        queryFinalized.dispose();
-                        r5 = tL_help_premiumPromo2;
-                    } catch (Exception e14) {
-                        e = e14;
-                        TLRPC.TL_help_premiumPromo tL_help_premiumPromo4 = tL_help_premiumPromo3;
-                        sQLiteCursor3 = queryFinalized;
-                        tL_help_premiumPromo = tL_help_premiumPromo4;
-                        ed4.g(e, false);
-                        if (sQLiteCursor3 != null) {
-                            sQLiteCursor3.dispose();
-                        }
-                        r5 = tL_help_premiumPromo;
-                        r9.y1(r5, i8, true);
-                        return;
-                    } catch (Throwable th5) {
-                        th = th5;
-                        r5 = queryFinalized;
-                        if (r5 != 0) {
-                            r5.dispose();
-                        }
-                        throw th;
-                    }
-                    r9.y1(r5, i8, true);
-                    return;
-            }
-        } catch (Throwable th6) {
-            th = th6;
+                }
+                break;
         }
+    }
+
+    @Override // pk8
+    public final void B(rw6 rw6Var) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                c17 h = h();
+                if (h != null) {
+                    h.t();
+                    if (((cl8) ((WeakReference) this.c).get()) != null) {
+                        yk8 yk8Var = h.s;
+                        l74 l74Var = yk8Var.a;
+                        int i = yk8Var.b;
+                        afa afaVar = yk8Var.c;
+                        qk8 qk8Var = yk8Var.d;
+                        qk8 qk8Var2 = yk8Var.e;
+                        int i2 = yk8Var.f;
+                        ck8 ck8Var = yk8Var.g;
+                        int i3 = yk8Var.h;
+                        boolean z = yk8Var.i;
+                        cxb cxbVar = yk8Var.j;
+                        int i4 = yk8Var.k;
+                        klc klcVar = yk8Var.l;
+                        rw6 rw6Var2 = yk8Var.m;
+                        float f = yk8Var.n;
+                        float f2 = yk8Var.o;
+                        int i5 = yk8Var.p;
+                        a00 a00Var = yk8Var.q;
+                        t53 t53Var = yk8Var.r;
+                        cg3 cg3Var = yk8Var.s;
+                        int i6 = yk8Var.t;
+                        boolean z2 = yk8Var.u;
+                        boolean z3 = yk8Var.v;
+                        int i7 = yk8Var.w;
+                        boolean z4 = yk8Var.x;
+                        boolean z5 = yk8Var.y;
+                        int i8 = yk8Var.z;
+                        int i9 = yk8Var.A;
+                        long j = yk8Var.C;
+                        long j2 = yk8Var.D;
+                        long j3 = yk8Var.E;
+                        i7c i7cVar = yk8Var.F;
+                        f7c f7cVar = yk8Var.G;
+                        x1f.p(cxbVar.p() || afaVar.a.b < cxbVar.o());
+                        h.s = new yk8(l74Var, i, afaVar, qk8Var, qk8Var2, i2, ck8Var, i3, z, klcVar, cxbVar, i4, rw6Var2, f, f2, a00Var, i5, t53Var, cg3Var, i6, z2, z3, i7, i8, i9, z4, z5, rw6Var, j, j2, j3, i7cVar, f7cVar);
+                        h.c.a(true, true);
+                        try {
+                            h.h.l.v();
+                            break;
+                        } catch (RemoteException e) {
+                            ald.d("MediaSessionImpl", "Exception in using media1 API", e);
+                        }
+                    }
+                }
+                break;
+        }
+    }
+
+    @Override // pk8
+    public final void C(rw6 rw6Var) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                c17 h = h();
+                if (h != null) {
+                    h.t();
+                    yk8 yk8Var = h.s;
+                    l74 l74Var = yk8Var.a;
+                    int i = yk8Var.b;
+                    afa afaVar = yk8Var.c;
+                    qk8 qk8Var = yk8Var.d;
+                    qk8 qk8Var2 = yk8Var.e;
+                    int i2 = yk8Var.f;
+                    ck8 ck8Var = yk8Var.g;
+                    int i3 = yk8Var.h;
+                    boolean z = yk8Var.i;
+                    cxb cxbVar = yk8Var.j;
+                    int i4 = yk8Var.k;
+                    klc klcVar = yk8Var.l;
+                    float f = yk8Var.n;
+                    float f2 = yk8Var.o;
+                    int i5 = yk8Var.p;
+                    a00 a00Var = yk8Var.q;
+                    t53 t53Var = yk8Var.r;
+                    cg3 cg3Var = yk8Var.s;
+                    int i6 = yk8Var.t;
+                    boolean z2 = yk8Var.u;
+                    boolean z3 = yk8Var.v;
+                    int i7 = yk8Var.w;
+                    boolean z4 = yk8Var.x;
+                    boolean z5 = yk8Var.y;
+                    int i8 = yk8Var.z;
+                    int i9 = yk8Var.A;
+                    rw6 rw6Var2 = yk8Var.B;
+                    long j = yk8Var.C;
+                    long j2 = yk8Var.D;
+                    long j3 = yk8Var.E;
+                    i7c i7cVar = yk8Var.F;
+                    f7c f7cVar = yk8Var.G;
+                    x1f.p(cxbVar.p() || afaVar.a.b < cxbVar.o());
+                    h.s = new yk8(l74Var, i, afaVar, qk8Var, qk8Var2, i2, ck8Var, i3, z, klcVar, cxbVar, i4, rw6Var, f, f2, a00Var, i5, t53Var, cg3Var, i6, z2, z3, i7, i8, i9, z4, z5, rw6Var2, j, j2, j3, i7cVar, f7cVar);
+                    h.c.a(true, true);
+                    try {
+                        h.h.l.q(rw6Var);
+                        break;
+                    } catch (RemoteException e) {
+                        ald.d("MediaSessionImpl", "Exception in using media1 API", e);
+                    }
+                }
+                break;
+        }
+    }
+
+    @Override // pk8
+    public final void D(cxb cxbVar, int i) {
+        f7c f7cVar;
+        boolean z;
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                c17 h = h();
+                if (h != null) {
+                    h.t();
+                    cl8 cl8Var = (cl8) ((WeakReference) this.c).get();
+                    if (cl8Var != null) {
+                        afa R0 = cl8Var.R0();
+                        if (i == 0 && h.s.j.p()) {
+                            yk8 yk8Var = h.s;
+                            l74 l74Var = yk8Var.a;
+                            int i2 = yk8Var.b;
+                            afa afaVar = yk8Var.c;
+                            int i3 = yk8Var.f;
+                            ck8 ck8Var = yk8Var.g;
+                            int i4 = yk8Var.h;
+                            boolean z2 = yk8Var.i;
+                            cxb cxbVar2 = yk8Var.j;
+                            int i5 = yk8Var.k;
+                            klc klcVar = yk8Var.l;
+                            rw6 rw6Var = yk8Var.m;
+                            float f = yk8Var.n;
+                            float f2 = yk8Var.o;
+                            int i6 = yk8Var.p;
+                            a00 a00Var = yk8Var.q;
+                            t53 t53Var = yk8Var.r;
+                            cg3 cg3Var = yk8Var.s;
+                            int i7 = yk8Var.t;
+                            boolean z3 = yk8Var.u;
+                            boolean z4 = yk8Var.v;
+                            int i8 = yk8Var.w;
+                            boolean z5 = yk8Var.x;
+                            boolean z6 = yk8Var.y;
+                            int i9 = yk8Var.z;
+                            int i10 = yk8Var.A;
+                            rw6 rw6Var2 = yk8Var.B;
+                            long j = yk8Var.C;
+                            long j2 = yk8Var.D;
+                            long j3 = yk8Var.E;
+                            i7c i7cVar = yk8Var.F;
+                            f7c f7cVar2 = yk8Var.G;
+                            qk8 qk8Var = yk8Var.e;
+                            qk8 qk8Var2 = R0.a;
+                            if (cxbVar2.p()) {
+                                f7cVar = f7cVar2;
+                            } else {
+                                f7cVar = f7cVar2;
+                                if (afaVar.a.b >= cxbVar2.o()) {
+                                    z = false;
+                                    x1f.p(z);
+                                    h.s = new yk8(l74Var, i2, afaVar, qk8Var, qk8Var2, i3, ck8Var, i4, z2, klcVar, cxbVar2, i5, rw6Var, f, f2, a00Var, i6, t53Var, cg3Var, i7, z3, z4, i8, i9, i10, z5, z6, rw6Var2, j, j2, j3, i7cVar, f7cVar);
+                                }
+                            }
+                            z = true;
+                            x1f.p(z);
+                            h.s = new yk8(l74Var, i2, afaVar, qk8Var, qk8Var2, i3, ck8Var, i4, z2, klcVar, cxbVar2, i5, rw6Var, f, f2, a00Var, i6, t53Var, cg3Var, i7, z3, z4, i8, i9, i10, z5, z6, rw6Var2, j, j2, j3, i7cVar, f7cVar);
+                        }
+                        h.s = h.s.c(cxbVar, R0, i);
+                        h.c.a(false, true);
+                        try {
+                            h.h.l.t(cxbVar);
+                            break;
+                        } catch (RemoteException e) {
+                            ald.d("MediaSessionImpl", "Exception in using media1 API", e);
+                        }
+                    }
+                }
+                break;
+        }
+    }
+
+    @Override // pk8
+    public final void E(l74 l74Var) {
+        byte b = this.a;
+    }
+
+    @Override // pk8
+    public final void F(l74 l74Var) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                c17 h = h();
+                if (h != null) {
+                    h.t();
+                    if (((cl8) ((WeakReference) this.c).get()) != null) {
+                        yk8 yk8Var = h.s;
+                        int i = yk8Var.b;
+                        afa afaVar = yk8Var.c;
+                        qk8 qk8Var = yk8Var.d;
+                        qk8 qk8Var2 = yk8Var.e;
+                        int i2 = yk8Var.f;
+                        ck8 ck8Var = yk8Var.g;
+                        int i3 = yk8Var.h;
+                        boolean z = yk8Var.i;
+                        cxb cxbVar = yk8Var.j;
+                        int i4 = yk8Var.k;
+                        klc klcVar = yk8Var.l;
+                        rw6 rw6Var = yk8Var.m;
+                        float f = yk8Var.n;
+                        float f2 = yk8Var.o;
+                        int i5 = yk8Var.p;
+                        a00 a00Var = yk8Var.q;
+                        t53 t53Var = yk8Var.r;
+                        cg3 cg3Var = yk8Var.s;
+                        int i6 = yk8Var.t;
+                        boolean z2 = yk8Var.u;
+                        boolean z3 = yk8Var.v;
+                        int i7 = yk8Var.w;
+                        boolean z4 = yk8Var.x;
+                        boolean z5 = yk8Var.y;
+                        int i8 = yk8Var.z;
+                        int i9 = yk8Var.A;
+                        rw6 rw6Var2 = yk8Var.B;
+                        long j = yk8Var.C;
+                        long j2 = yk8Var.D;
+                        long j3 = yk8Var.E;
+                        i7c i7cVar = yk8Var.F;
+                        f7c f7cVar = yk8Var.G;
+                        x1f.p(cxbVar.p() || afaVar.a.b < cxbVar.o());
+                        h.s = new yk8(l74Var, i, afaVar, qk8Var, qk8Var2, i2, ck8Var, i3, z, klcVar, cxbVar, i4, rw6Var, f, f2, a00Var, i5, t53Var, cg3Var, i6, z2, z3, i7, i8, i9, z4, z5, rw6Var2, j, j2, j3, i7cVar, f7cVar);
+                        h.c.a(true, true);
+                        try {
+                            u17 u17Var = (u17) h.h.l.e;
+                            c17 c17Var = u17Var.j;
+                            c17Var.t();
+                            u17Var.q0(c17Var.t);
+                            break;
+                        } catch (RemoteException e) {
+                            ald.d("MediaSessionImpl", "Exception in using media1 API", e);
+                        }
+                    }
+                }
+                break;
+        }
+    }
+
+    @Override // pk8
+    public final void G(ce9 ce9Var) {
+        byte b = this.a;
+    }
+
+    @Override // pk8
+    public final void H(int i, boolean z) {
+        byte b = this.a;
+    }
+
+    @Override // pk8
+    public final void J(ck8 ck8Var) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                c17 h = h();
+                if (h != null) {
+                    h.t();
+                    if (((cl8) ((WeakReference) this.c).get()) != null) {
+                        yk8 yk8Var = h.s;
+                        l74 l74Var = yk8Var.a;
+                        int i = yk8Var.b;
+                        afa afaVar = yk8Var.c;
+                        qk8 qk8Var = yk8Var.d;
+                        qk8 qk8Var2 = yk8Var.e;
+                        int i2 = yk8Var.f;
+                        int i3 = yk8Var.h;
+                        boolean z = yk8Var.i;
+                        cxb cxbVar = yk8Var.j;
+                        int i4 = yk8Var.k;
+                        klc klcVar = yk8Var.l;
+                        rw6 rw6Var = yk8Var.m;
+                        float f = yk8Var.n;
+                        float f2 = yk8Var.o;
+                        int i5 = yk8Var.p;
+                        a00 a00Var = yk8Var.q;
+                        t53 t53Var = yk8Var.r;
+                        cg3 cg3Var = yk8Var.s;
+                        int i6 = yk8Var.t;
+                        boolean z2 = yk8Var.u;
+                        boolean z3 = yk8Var.v;
+                        int i7 = yk8Var.w;
+                        boolean z4 = yk8Var.x;
+                        boolean z5 = yk8Var.y;
+                        int i8 = yk8Var.z;
+                        int i9 = yk8Var.A;
+                        rw6 rw6Var2 = yk8Var.B;
+                        long j = yk8Var.C;
+                        long j2 = yk8Var.D;
+                        long j3 = yk8Var.E;
+                        i7c i7cVar = yk8Var.F;
+                        f7c f7cVar = yk8Var.G;
+                        x1f.p(cxbVar.p() || afaVar.a.b < cxbVar.o());
+                        h.s = new yk8(l74Var, i, afaVar, qk8Var, qk8Var2, i2, ck8Var, i3, z, klcVar, cxbVar, i4, rw6Var, f, f2, a00Var, i5, t53Var, cg3Var, i6, z2, z3, i7, i8, i9, z4, z5, rw6Var2, j, j2, j3, i7cVar, f7cVar);
+                        h.c.a(true, true);
+                        try {
+                            u17 u17Var = (u17) h.h.l.e;
+                            c17 c17Var = u17Var.j;
+                            c17Var.t();
+                            u17Var.q0(c17Var.t);
+                            break;
+                        } catch (RemoteException e) {
+                            ald.d("MediaSessionImpl", "Exception in using media1 API", e);
+                        }
+                    }
+                }
+                break;
+        }
+    }
+
+    @Override // pk8
+    public final void K(nk8 nk8Var) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                c17 h = h();
+                if (h != null) {
+                    h.t();
+                    if (((cl8) ((WeakReference) this.c).get()) != null) {
+                        h.f(nk8Var);
+                        break;
+                    }
+                }
+                break;
+        }
+    }
+
+    @Override // pk8
+    public final void L(gj7 gj7Var) {
+        byte b = this.a;
+    }
+
+    @Override // pk8
+    public final void M(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                c17 h = h();
+                if (h != null) {
+                    h.t();
+                    if (((cl8) ((WeakReference) this.c).get()) != null) {
+                        h.d(new xl0(i, i2, (byte) 3));
+                        break;
+                    }
+                }
+                break;
+        }
+    }
+
+    @Override // pk8
+    public final void P(boolean z) {
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                z74 z74Var = (z74) this.b;
+                qr6 qr6Var = (qr6) obj;
+                ac6 ac6Var = qr6Var.e;
+                if (z) {
+                    qr6Var.c = z74Var.k();
+                } else {
+                    long k = z74Var.k();
+                    long j = qr6Var.c;
+                    if (j != -9223372036854775807L && k > j) {
+                        qr6Var.c(j, k);
+                    }
+                    qr6Var.c = -9223372036854775807L;
+                }
+                gl.r(ac6Var);
+                if (!z) {
+                    gl.e3(ac6Var, 60000L);
+                    break;
+                }
+                break;
+            default:
+                c17 h = h();
+                if (h != null) {
+                    h.t();
+                    if (((cl8) ((WeakReference) obj).get()) != null) {
+                        yk8 yk8Var = h.s;
+                        l74 l74Var = yk8Var.a;
+                        int i = yk8Var.b;
+                        afa afaVar = yk8Var.c;
+                        qk8 qk8Var = yk8Var.d;
+                        qk8 qk8Var2 = yk8Var.e;
+                        int i2 = yk8Var.f;
+                        ck8 ck8Var = yk8Var.g;
+                        int i3 = yk8Var.h;
+                        boolean z2 = yk8Var.i;
+                        cxb cxbVar = yk8Var.j;
+                        int i4 = yk8Var.k;
+                        klc klcVar = yk8Var.l;
+                        rw6 rw6Var = yk8Var.m;
+                        float f = yk8Var.n;
+                        float f2 = yk8Var.o;
+                        int i5 = yk8Var.p;
+                        a00 a00Var = yk8Var.q;
+                        t53 t53Var = yk8Var.r;
+                        cg3 cg3Var = yk8Var.s;
+                        int i6 = yk8Var.t;
+                        boolean z3 = yk8Var.u;
+                        boolean z4 = yk8Var.v;
+                        int i7 = yk8Var.w;
+                        boolean z5 = yk8Var.y;
+                        int i8 = yk8Var.z;
+                        int i9 = yk8Var.A;
+                        rw6 rw6Var2 = yk8Var.B;
+                        long j2 = yk8Var.C;
+                        long j3 = yk8Var.D;
+                        long j4 = yk8Var.E;
+                        i7c i7cVar = yk8Var.F;
+                        f7c f7cVar = yk8Var.G;
+                        x1f.p(cxbVar.p() || afaVar.a.b < cxbVar.o());
+                        h.s = new yk8(l74Var, i, afaVar, qk8Var, qk8Var2, i2, ck8Var, i3, z2, klcVar, cxbVar, i4, rw6Var, f, f2, a00Var, i5, t53Var, cg3Var, i6, z3, z4, i7, i8, i9, z, z5, rw6Var2, j2, j3, j4, i7cVar, f7cVar);
+                        h.c.a(true, true);
+                        try {
+                            u17 u17Var = (u17) h.h.l.e;
+                            c17 c17Var = u17Var.j;
+                            c17Var.t();
+                            u17Var.q0(c17Var.t);
+                        } catch (RemoteException e) {
+                            ald.d("MediaSessionImpl", "Exception in using media1 API", e);
+                        }
+                        h.r();
+                        break;
+                    }
+                }
+                break;
+        }
+    }
+
+    @Override // pk8
+    public final void a(klc klcVar) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                c17 h = h();
+                if (h != null) {
+                    h.t();
+                    yk8 yk8Var = h.s;
+                    l74 l74Var = yk8Var.a;
+                    int i = yk8Var.b;
+                    afa afaVar = yk8Var.c;
+                    qk8 qk8Var = yk8Var.d;
+                    qk8 qk8Var2 = yk8Var.e;
+                    int i2 = yk8Var.f;
+                    ck8 ck8Var = yk8Var.g;
+                    int i3 = yk8Var.h;
+                    boolean z = yk8Var.i;
+                    cxb cxbVar = yk8Var.j;
+                    int i4 = yk8Var.k;
+                    rw6 rw6Var = yk8Var.m;
+                    float f = yk8Var.n;
+                    float f2 = yk8Var.o;
+                    int i5 = yk8Var.p;
+                    a00 a00Var = yk8Var.q;
+                    t53 t53Var = yk8Var.r;
+                    cg3 cg3Var = yk8Var.s;
+                    int i6 = yk8Var.t;
+                    boolean z2 = yk8Var.u;
+                    boolean z3 = yk8Var.v;
+                    int i7 = yk8Var.w;
+                    boolean z4 = yk8Var.x;
+                    boolean z5 = yk8Var.y;
+                    int i8 = yk8Var.z;
+                    int i9 = yk8Var.A;
+                    rw6 rw6Var2 = yk8Var.B;
+                    long j = yk8Var.C;
+                    long j2 = yk8Var.D;
+                    long j3 = yk8Var.E;
+                    i7c i7cVar = yk8Var.F;
+                    f7c f7cVar = yk8Var.G;
+                    x1f.p(cxbVar.p() || afaVar.a.b < cxbVar.o());
+                    h.s = new yk8(l74Var, i, afaVar, qk8Var, qk8Var2, i2, ck8Var, i3, z, klcVar, cxbVar, i4, rw6Var, f, f2, a00Var, i5, t53Var, cg3Var, i6, z2, z3, i7, i8, i9, z4, z5, rw6Var2, j, j2, j3, i7cVar, f7cVar);
+                    h.c.a(true, true);
+                    try {
+                        h.h.l.getClass();
+                        break;
+                    } catch (RemoteException e) {
+                        ald.d("MediaSessionImpl", "Exception in using media1 API", e);
+                    }
+                }
+                break;
+        }
+    }
+
+    @Override // pk8
+    public final void b(int i) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                c17 h = h();
+                if (h != null) {
+                    h.t();
+                    if (((cl8) ((WeakReference) this.c).get()) != null) {
+                        yk8 yk8Var = h.s;
+                        h.s = yk8Var.b(yk8Var.w, i, yk8Var.v);
+                        h.c.a(true, true);
+                        try {
+                            u17 u17Var = (u17) h.h.l.e;
+                            c17 c17Var = u17Var.j;
+                            c17Var.t();
+                            u17Var.q0(c17Var.t);
+                            break;
+                        } catch (RemoteException e) {
+                            ald.d("MediaSessionImpl", "Exception in using media1 API", e);
+                        }
+                    }
+                }
+                break;
+        }
+    }
+
+    @Override // pk8
+    public final void c(ok8 ok8Var) {
+        byte b = this.a;
+    }
+
+    @Override // pk8
+    public final void d(boolean z) {
+        byte b = this.a;
+    }
+
+    @Override // pk8
+    public final void e(int i) {
+        byte b = this.a;
+    }
+
+    @Override // pk8
+    public final void f(int i) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                c17 h = h();
+                if (h != null) {
+                    h.t();
+                    if (((cl8) ((WeakReference) this.c).get()) != null) {
+                        yk8 yk8Var = h.s;
+                        l74 l74Var = yk8Var.a;
+                        int i2 = yk8Var.b;
+                        afa afaVar = yk8Var.c;
+                        qk8 qk8Var = yk8Var.d;
+                        qk8 qk8Var2 = yk8Var.e;
+                        int i3 = yk8Var.f;
+                        ck8 ck8Var = yk8Var.g;
+                        int i4 = yk8Var.h;
+                        boolean z = yk8Var.i;
+                        cxb cxbVar = yk8Var.j;
+                        int i5 = yk8Var.k;
+                        klc klcVar = yk8Var.l;
+                        rw6 rw6Var = yk8Var.m;
+                        float f = yk8Var.n;
+                        float f2 = yk8Var.o;
+                        a00 a00Var = yk8Var.q;
+                        t53 t53Var = yk8Var.r;
+                        cg3 cg3Var = yk8Var.s;
+                        int i6 = yk8Var.t;
+                        boolean z2 = yk8Var.u;
+                        boolean z3 = yk8Var.v;
+                        int i7 = yk8Var.w;
+                        boolean z4 = yk8Var.x;
+                        boolean z5 = yk8Var.y;
+                        int i8 = yk8Var.z;
+                        int i9 = yk8Var.A;
+                        rw6 rw6Var2 = yk8Var.B;
+                        long j = yk8Var.C;
+                        long j2 = yk8Var.D;
+                        long j3 = yk8Var.E;
+                        i7c i7cVar = yk8Var.F;
+                        f7c f7cVar = yk8Var.G;
+                        x1f.p(cxbVar.p() || afaVar.a.b < cxbVar.o());
+                        h.s = new yk8(l74Var, i2, afaVar, qk8Var, qk8Var2, i3, ck8Var, i4, z, klcVar, cxbVar, i5, rw6Var, f, f2, a00Var, i, t53Var, cg3Var, i6, z2, z3, i7, i8, i9, z4, z5, rw6Var2, j, j2, j3, i7cVar, f7cVar);
+                        h.c.a(true, true);
+                        try {
+                            h.h.l.getClass();
+                            break;
+                        } catch (RemoteException e) {
+                            ald.d("MediaSessionImpl", "Exception in using media1 API", e);
+                        }
+                    }
+                }
+                break;
+        }
+    }
+
+    @Override // pk8
+    public final void g(int i) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                c17 h = h();
+                if (h != null) {
+                    h.t();
+                    if (((cl8) ((WeakReference) this.c).get()) != null) {
+                        yk8 yk8Var = h.s;
+                        l74 l74Var = yk8Var.a;
+                        int i2 = yk8Var.b;
+                        afa afaVar = yk8Var.c;
+                        qk8 qk8Var = yk8Var.d;
+                        qk8 qk8Var2 = yk8Var.e;
+                        int i3 = yk8Var.f;
+                        ck8 ck8Var = yk8Var.g;
+                        boolean z = yk8Var.i;
+                        cxb cxbVar = yk8Var.j;
+                        int i4 = yk8Var.k;
+                        klc klcVar = yk8Var.l;
+                        rw6 rw6Var = yk8Var.m;
+                        float f = yk8Var.n;
+                        float f2 = yk8Var.o;
+                        int i5 = yk8Var.p;
+                        a00 a00Var = yk8Var.q;
+                        t53 t53Var = yk8Var.r;
+                        cg3 cg3Var = yk8Var.s;
+                        int i6 = yk8Var.t;
+                        boolean z2 = yk8Var.u;
+                        boolean z3 = yk8Var.v;
+                        int i7 = yk8Var.w;
+                        boolean z4 = yk8Var.x;
+                        boolean z5 = yk8Var.y;
+                        int i8 = yk8Var.z;
+                        int i9 = yk8Var.A;
+                        rw6 rw6Var2 = yk8Var.B;
+                        long j = yk8Var.C;
+                        long j2 = yk8Var.D;
+                        long j3 = yk8Var.E;
+                        i7c i7cVar = yk8Var.F;
+                        f7c f7cVar = yk8Var.G;
+                        x1f.p(cxbVar.p() || afaVar.a.b < cxbVar.o());
+                        h.s = new yk8(l74Var, i2, afaVar, qk8Var, qk8Var2, i3, ck8Var, i, z, klcVar, cxbVar, i4, rw6Var, f, f2, a00Var, i5, t53Var, cg3Var, i6, z2, z3, i7, i8, i9, z4, z5, rw6Var2, j, j2, j3, i7cVar, f7cVar);
+                        h.c.a(true, true);
+                        try {
+                            h.h.l.r(i);
+                            break;
+                        } catch (RemoteException e) {
+                            ald.d("MediaSessionImpl", "Exception in using media1 API", e);
+                        }
+                    }
+                }
+                break;
+        }
+    }
+
+    public final c17 h() {
+        return (c17) ((WeakReference) this.b).get();
+    }
+
+    @Override // pk8
+    public final void i(boolean z) {
+        byte b = this.a;
+    }
+
+    @Override // pk8
+    public final void l(a00 a00Var) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                c17 h = h();
+                if (h != null) {
+                    h.t();
+                    if (((cl8) ((WeakReference) this.c).get()) != null) {
+                        yk8 yk8Var = h.s;
+                        l74 l74Var = yk8Var.a;
+                        int i = yk8Var.b;
+                        afa afaVar = yk8Var.c;
+                        qk8 qk8Var = yk8Var.d;
+                        qk8 qk8Var2 = yk8Var.e;
+                        int i2 = yk8Var.f;
+                        ck8 ck8Var = yk8Var.g;
+                        int i3 = yk8Var.h;
+                        boolean z = yk8Var.i;
+                        cxb cxbVar = yk8Var.j;
+                        int i4 = yk8Var.k;
+                        klc klcVar = yk8Var.l;
+                        rw6 rw6Var = yk8Var.m;
+                        float f = yk8Var.n;
+                        float f2 = yk8Var.o;
+                        int i5 = yk8Var.p;
+                        t53 t53Var = yk8Var.r;
+                        cg3 cg3Var = yk8Var.s;
+                        int i6 = yk8Var.t;
+                        boolean z2 = yk8Var.u;
+                        boolean z3 = yk8Var.v;
+                        int i7 = yk8Var.w;
+                        boolean z4 = yk8Var.x;
+                        boolean z5 = yk8Var.y;
+                        int i8 = yk8Var.z;
+                        int i9 = yk8Var.A;
+                        rw6 rw6Var2 = yk8Var.B;
+                        long j = yk8Var.C;
+                        long j2 = yk8Var.D;
+                        long j3 = yk8Var.E;
+                        i7c i7cVar = yk8Var.F;
+                        f7c f7cVar = yk8Var.G;
+                        x1f.p(cxbVar.p() || afaVar.a.b < cxbVar.o());
+                        h.s = new yk8(l74Var, i, afaVar, qk8Var, qk8Var2, i2, ck8Var, i3, z, klcVar, cxbVar, i4, rw6Var, f, f2, a00Var, i5, t53Var, cg3Var, i6, z2, z3, i7, i8, i9, z4, z5, rw6Var2, j, j2, j3, i7cVar, f7cVar);
+                        h.c.a(true, true);
+                        try {
+                            u17 u17Var = (u17) h.h.l.e;
+                            c17 c17Var = u17Var.j;
+                            c17Var.t();
+                            c17Var.t.H().getClass();
+                            ((k07) u17Var.p.b).a.setPlaybackToLocal(a00Var.b());
+                            break;
+                        } catch (RemoteException e) {
+                            ald.d("MediaSessionImpl", "Exception in using media1 API", e);
+                        }
+                    }
+                }
+                break;
+        }
+    }
+
+    @Override // pk8
+    public final void m(f7c f7cVar) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                c17 h = h();
+                if (h != null) {
+                    h.t();
+                    if (((cl8) ((WeakReference) this.c).get()) != null) {
+                        h.s = h.s.d(f7cVar);
+                        h.c.a(true, true);
+                        h.d(new ue6(f7cVar, (byte) 16));
+                        break;
+                    }
+                }
+                break;
+        }
+    }
+
+    @Override // pk8
+    public final void o(boolean z) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                c17 h = h();
+                if (h != null) {
+                    h.t();
+                    if (((cl8) ((WeakReference) this.c).get()) != null) {
+                        yk8 yk8Var = h.s;
+                        l74 l74Var = yk8Var.a;
+                        int i = yk8Var.b;
+                        afa afaVar = yk8Var.c;
+                        qk8 qk8Var = yk8Var.d;
+                        qk8 qk8Var2 = yk8Var.e;
+                        int i2 = yk8Var.f;
+                        ck8 ck8Var = yk8Var.g;
+                        int i3 = yk8Var.h;
+                        boolean z2 = yk8Var.i;
+                        cxb cxbVar = yk8Var.j;
+                        int i4 = yk8Var.k;
+                        klc klcVar = yk8Var.l;
+                        rw6 rw6Var = yk8Var.m;
+                        float f = yk8Var.n;
+                        float f2 = yk8Var.o;
+                        int i5 = yk8Var.p;
+                        a00 a00Var = yk8Var.q;
+                        t53 t53Var = yk8Var.r;
+                        cg3 cg3Var = yk8Var.s;
+                        int i6 = yk8Var.t;
+                        boolean z3 = yk8Var.u;
+                        boolean z4 = yk8Var.v;
+                        int i7 = yk8Var.w;
+                        boolean z5 = yk8Var.x;
+                        int i8 = yk8Var.z;
+                        int i9 = yk8Var.A;
+                        rw6 rw6Var2 = yk8Var.B;
+                        long j = yk8Var.C;
+                        long j2 = yk8Var.D;
+                        long j3 = yk8Var.E;
+                        i7c i7cVar = yk8Var.F;
+                        f7c f7cVar = yk8Var.G;
+                        x1f.p(cxbVar.p() || afaVar.a.b < cxbVar.o());
+                        h.s = new yk8(l74Var, i, afaVar, qk8Var, qk8Var2, i2, ck8Var, i3, z2, klcVar, cxbVar, i4, rw6Var, f, f2, a00Var, i5, t53Var, cg3Var, i6, z3, z4, i7, i8, i9, z5, z, rw6Var2, j, j2, j3, i7cVar, f7cVar);
+                        h.c.a(true, true);
+                        try {
+                            h.h.l.getClass();
+                        } catch (RemoteException e) {
+                            ald.d("MediaSessionImpl", "Exception in using media1 API", e);
+                        }
+                        h.r();
+                        break;
+                    }
+                }
+                break;
+        }
+    }
+
+    @Override // pk8
+    public final void onRenderedFirstFrame() {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                c17 h = h();
+                if (h != null) {
+                    h.t();
+                    v07 v07Var = h.g.b;
+                    pr5 N = v07Var.N();
+                    for (int i = 0; i < N.size(); i++) {
+                        b07 b07Var = (b07) N.get(i);
+                        v07Var.F0();
+                        h.c(b07Var, new ue6((byte) 15));
+                    }
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // pk8
+    public final void p(int i, boolean z) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                c17 h = h();
+                if (h != null) {
+                    h.t();
+                    if (((cl8) ((WeakReference) this.c).get()) != null) {
+                        yk8 yk8Var = h.s;
+                        h.s = yk8Var.b(i, yk8Var.z, z);
+                        h.c.a(true, true);
+                        try {
+                            u17 u17Var = (u17) h.h.l.e;
+                            c17 c17Var = u17Var.j;
+                            c17Var.t();
+                            u17Var.q0(c17Var.t);
+                            break;
+                        } catch (RemoteException e) {
+                            ald.d("MediaSessionImpl", "Exception in using media1 API", e);
+                        }
+                    }
+                }
+                break;
+        }
+    }
+
+    @Override // pk8
+    public final void q(float f) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                c17 h = h();
+                if (h != null) {
+                    h.t();
+                    yk8 yk8Var = h.s;
+                    l74 l74Var = yk8Var.a;
+                    int i = yk8Var.b;
+                    afa afaVar = yk8Var.c;
+                    qk8 qk8Var = yk8Var.d;
+                    qk8 qk8Var2 = yk8Var.e;
+                    int i2 = yk8Var.f;
+                    ck8 ck8Var = yk8Var.g;
+                    int i3 = yk8Var.h;
+                    boolean z = yk8Var.i;
+                    cxb cxbVar = yk8Var.j;
+                    int i4 = yk8Var.k;
+                    klc klcVar = yk8Var.l;
+                    rw6 rw6Var = yk8Var.m;
+                    float f2 = yk8Var.n;
+                    int i5 = yk8Var.p;
+                    a00 a00Var = yk8Var.q;
+                    t53 t53Var = yk8Var.r;
+                    cg3 cg3Var = yk8Var.s;
+                    int i6 = yk8Var.t;
+                    boolean z2 = yk8Var.u;
+                    boolean z3 = yk8Var.v;
+                    int i7 = yk8Var.w;
+                    boolean z4 = yk8Var.x;
+                    boolean z5 = yk8Var.y;
+                    int i8 = yk8Var.z;
+                    int i9 = yk8Var.A;
+                    rw6 rw6Var2 = yk8Var.B;
+                    long j = yk8Var.C;
+                    long j2 = yk8Var.D;
+                    long j3 = yk8Var.E;
+                    i7c i7cVar = yk8Var.F;
+                    f7c f7cVar = yk8Var.G;
+                    if (f != 0.0f) {
+                        f2 = f;
+                    }
+                    x1f.p(cxbVar.p() || afaVar.a.b < cxbVar.o());
+                    h.s = new yk8(l74Var, i, afaVar, qk8Var, qk8Var2, i2, ck8Var, i3, z, klcVar, cxbVar, i4, rw6Var, f, f2, a00Var, i5, t53Var, cg3Var, i6, z2, z3, i7, i8, i9, z4, z5, rw6Var2, j, j2, j3, i7cVar, f7cVar);
+                    h.c.a(true, true);
+                    try {
+                        h.h.l.getClass();
+                        break;
+                    } catch (RemoteException e) {
+                        ald.d("MediaSessionImpl", "Exception in using media1 API", e);
+                    }
+                }
+                break;
+        }
+    }
+
+    @Override // pk8
+    public final void r(int i, jw6 jw6Var) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                c17 h = h();
+                if (h != null) {
+                    h.t();
+                    if (((cl8) ((WeakReference) this.c).get()) != null) {
+                        yk8 yk8Var = h.s;
+                        l74 l74Var = yk8Var.a;
+                        afa afaVar = yk8Var.c;
+                        qk8 qk8Var = yk8Var.d;
+                        qk8 qk8Var2 = yk8Var.e;
+                        int i2 = yk8Var.f;
+                        ck8 ck8Var = yk8Var.g;
+                        int i3 = yk8Var.h;
+                        boolean z = yk8Var.i;
+                        cxb cxbVar = yk8Var.j;
+                        int i4 = yk8Var.k;
+                        klc klcVar = yk8Var.l;
+                        rw6 rw6Var = yk8Var.m;
+                        float f = yk8Var.n;
+                        float f2 = yk8Var.o;
+                        int i5 = yk8Var.p;
+                        a00 a00Var = yk8Var.q;
+                        t53 t53Var = yk8Var.r;
+                        cg3 cg3Var = yk8Var.s;
+                        int i6 = yk8Var.t;
+                        boolean z2 = yk8Var.u;
+                        boolean z3 = yk8Var.v;
+                        int i7 = yk8Var.w;
+                        boolean z4 = yk8Var.x;
+                        boolean z5 = yk8Var.y;
+                        int i8 = yk8Var.z;
+                        int i9 = yk8Var.A;
+                        rw6 rw6Var2 = yk8Var.B;
+                        long j = yk8Var.C;
+                        long j2 = yk8Var.D;
+                        long j3 = yk8Var.E;
+                        i7c i7cVar = yk8Var.F;
+                        f7c f7cVar = yk8Var.G;
+                        x1f.p(cxbVar.p() || afaVar.a.b < cxbVar.o());
+                        h.s = new yk8(l74Var, i, afaVar, qk8Var, qk8Var2, i2, ck8Var, i3, z, klcVar, cxbVar, i4, rw6Var, f, f2, a00Var, i5, t53Var, cg3Var, i6, z2, z3, i7, i8, i9, z4, z5, rw6Var2, j, j2, j3, i7cVar, f7cVar);
+                        h.c.a(true, true);
+                        try {
+                            h.h.l.o(jw6Var);
+                            break;
+                        } catch (RemoteException e) {
+                            ald.d("MediaSessionImpl", "Exception in using media1 API", e);
+                        }
+                    }
+                }
+                break;
+        }
+    }
+
+    @Override // pk8
+    public final void t(int i) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                c17 h = h();
+                if (h != null) {
+                    h.t();
+                    cl8 cl8Var = (cl8) ((WeakReference) this.c).get();
+                    if (cl8Var != null) {
+                        yk8 yk8Var = h.s;
+                        l74 U = cl8Var.U();
+                        int i2 = yk8Var.b;
+                        afa afaVar = yk8Var.c;
+                        qk8 qk8Var = yk8Var.d;
+                        qk8 qk8Var2 = yk8Var.e;
+                        int i3 = yk8Var.f;
+                        ck8 ck8Var = yk8Var.g;
+                        int i4 = yk8Var.h;
+                        boolean z = yk8Var.i;
+                        cxb cxbVar = yk8Var.j;
+                        int i5 = yk8Var.k;
+                        klc klcVar = yk8Var.l;
+                        rw6 rw6Var = yk8Var.m;
+                        float f = yk8Var.n;
+                        float f2 = yk8Var.o;
+                        int i6 = yk8Var.p;
+                        a00 a00Var = yk8Var.q;
+                        t53 t53Var = yk8Var.r;
+                        cg3 cg3Var = yk8Var.s;
+                        int i7 = yk8Var.t;
+                        boolean z2 = yk8Var.u;
+                        boolean z3 = yk8Var.v;
+                        int i8 = yk8Var.w;
+                        boolean z4 = yk8Var.y;
+                        int i9 = yk8Var.z;
+                        rw6 rw6Var2 = yk8Var.B;
+                        long j = yk8Var.C;
+                        long j2 = yk8Var.D;
+                        long j3 = yk8Var.E;
+                        i7c i7cVar = yk8Var.F;
+                        f7c f7cVar = yk8Var.G;
+                        boolean z5 = false;
+                        if (i == 3 && z3 && i9 == 0) {
+                            z5 = true;
+                        }
+                        x1f.p(cxbVar.p() || afaVar.a.b < cxbVar.o());
+                        h.s = new yk8(U, i2, afaVar, qk8Var, qk8Var2, i3, ck8Var, i4, z, klcVar, cxbVar, i5, rw6Var, f, f2, a00Var, i6, t53Var, cg3Var, i7, z2, z3, i8, i9, i, z5, z4, rw6Var2, j, j2, j3, i7cVar, f7cVar);
+                        h.c.a(true, true);
+                        try {
+                            k70 k70Var = h.h.l;
+                            cl8Var.U();
+                            u17 u17Var = (u17) k70Var.e;
+                            c17 c17Var = u17Var.j;
+                            c17Var.t();
+                            u17Var.q0(c17Var.t);
+                            break;
+                        } catch (RemoteException e) {
+                            ald.d("MediaSessionImpl", "Exception in using media1 API", e);
+                        }
+                    }
+                }
+                break;
+        }
+    }
+
+    @Override // pk8
+    public final void v(boolean z) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                c17 h = h();
+                if (h != null) {
+                    h.t();
+                    if (((cl8) ((WeakReference) this.c).get()) != null) {
+                        yk8 yk8Var = h.s;
+                        l74 l74Var = yk8Var.a;
+                        int i = yk8Var.b;
+                        afa afaVar = yk8Var.c;
+                        qk8 qk8Var = yk8Var.d;
+                        qk8 qk8Var2 = yk8Var.e;
+                        int i2 = yk8Var.f;
+                        ck8 ck8Var = yk8Var.g;
+                        int i3 = yk8Var.h;
+                        cxb cxbVar = yk8Var.j;
+                        int i4 = yk8Var.k;
+                        klc klcVar = yk8Var.l;
+                        rw6 rw6Var = yk8Var.m;
+                        float f = yk8Var.n;
+                        float f2 = yk8Var.o;
+                        int i5 = yk8Var.p;
+                        a00 a00Var = yk8Var.q;
+                        t53 t53Var = yk8Var.r;
+                        cg3 cg3Var = yk8Var.s;
+                        int i6 = yk8Var.t;
+                        boolean z2 = yk8Var.u;
+                        boolean z3 = yk8Var.v;
+                        int i7 = yk8Var.w;
+                        boolean z4 = yk8Var.x;
+                        boolean z5 = yk8Var.y;
+                        int i8 = yk8Var.z;
+                        int i9 = yk8Var.A;
+                        rw6 rw6Var2 = yk8Var.B;
+                        long j = yk8Var.C;
+                        long j2 = yk8Var.D;
+                        long j3 = yk8Var.E;
+                        i7c i7cVar = yk8Var.F;
+                        f7c f7cVar = yk8Var.G;
+                        x1f.p(cxbVar.p() || afaVar.a.b < cxbVar.o());
+                        h.s = new yk8(l74Var, i, afaVar, qk8Var, qk8Var2, i2, ck8Var, i3, z, klcVar, cxbVar, i4, rw6Var, f, f2, a00Var, i5, t53Var, cg3Var, i6, z2, z3, i7, i8, i9, z4, z5, rw6Var2, j, j2, j3, i7cVar, f7cVar);
+                        h.c.a(true, true);
+                        try {
+                            h.h.l.s(z);
+                            break;
+                        } catch (RemoteException e) {
+                            ald.d("MediaSessionImpl", "Exception in using media1 API", e);
+                        }
+                    }
+                }
+                break;
+        }
+    }
+
+    @Override // pk8
+    public final void x(t53 t53Var) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                c17 h = h();
+                if (h != null) {
+                    h.t();
+                    if (((cl8) ((WeakReference) this.c).get()) != null) {
+                        yk8 yk8Var = h.s;
+                        l74 l74Var = yk8Var.a;
+                        int i = yk8Var.b;
+                        afa afaVar = yk8Var.c;
+                        qk8 qk8Var = yk8Var.d;
+                        qk8 qk8Var2 = yk8Var.e;
+                        int i2 = yk8Var.f;
+                        ck8 ck8Var = yk8Var.g;
+                        int i3 = yk8Var.h;
+                        boolean z = yk8Var.i;
+                        cxb cxbVar = yk8Var.j;
+                        int i4 = yk8Var.k;
+                        klc klcVar = yk8Var.l;
+                        rw6 rw6Var = yk8Var.m;
+                        float f = yk8Var.n;
+                        float f2 = yk8Var.o;
+                        int i5 = yk8Var.p;
+                        a00 a00Var = yk8Var.q;
+                        cg3 cg3Var = yk8Var.s;
+                        int i6 = yk8Var.t;
+                        boolean z2 = yk8Var.u;
+                        boolean z3 = yk8Var.v;
+                        int i7 = yk8Var.w;
+                        boolean z4 = yk8Var.x;
+                        boolean z5 = yk8Var.y;
+                        int i8 = yk8Var.z;
+                        int i9 = yk8Var.A;
+                        rw6 rw6Var2 = yk8Var.B;
+                        long j = yk8Var.C;
+                        long j2 = yk8Var.D;
+                        long j3 = yk8Var.E;
+                        i7c i7cVar = yk8Var.F;
+                        f7c f7cVar = yk8Var.G;
+                        x1f.p(cxbVar.p() || afaVar.a.b < cxbVar.o());
+                        h.s = new yk8(l74Var, i, afaVar, qk8Var, qk8Var2, i2, ck8Var, i3, z, klcVar, cxbVar, i4, rw6Var, f, f2, a00Var, i5, t53Var, cg3Var, i6, z2, z3, i7, i8, i9, z4, z5, rw6Var2, j, j2, j3, i7cVar, f7cVar);
+                        h.c.a(true, true);
+                        break;
+                    }
+                }
+                break;
+        }
+    }
+
+    @Override // pk8
+    public final void z(i7c i7cVar) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                c17 h = h();
+                if (h != null) {
+                    h.t();
+                    if (((cl8) ((WeakReference) this.c).get()) != null) {
+                        h.s = h.s.a(i7cVar);
+                        h.c.a(true, false);
+                        h.d(new ue6(i7cVar, (byte) 14));
+                        break;
+                    }
+                }
+                break;
+        }
+    }
+
+    private final void h0() {
+    }
+
+    public pr6(qr6 qr6Var, z74 z74Var) {
+        this.c = qr6Var;
+        this.b = z74Var;
+    }
+
+    private final void I(ok8 ok8Var) {
+    }
+
+    private final void N(boolean z) {
+    }
+
+    private final void O(boolean z) {
+    }
+
+    private final void Q(boolean z) {
+    }
+
+    private final void S(rw6 rw6Var) {
+    }
+
+    private final void T(gj7 gj7Var) {
+    }
+
+    private final void U(gj7 gj7Var) {
+    }
+
+    private final void W(ck8 ck8Var) {
+    }
+
+    private final void X(int i) {
+    }
+
+    private final void Y(int i) {
+    }
+
+    private final void Z(l74 l74Var) {
+    }
+
+    private final void a0(l74 l74Var) {
+    }
+
+    private final void b0(l74 l74Var) {
+    }
+
+    private final void e0(rw6 rw6Var) {
+    }
+
+    private final void f0(int i) {
+    }
+
+    private final void g0(int i) {
+    }
+
+    private final void i0(int i) {
+    }
+
+    private final void j(a00 a00Var) {
+    }
+
+    private final void j0(boolean z) {
+    }
+
+    private final void k(int i) {
+    }
+
+    private final void k0(boolean z) {
+    }
+
+    private final void l0(boolean z) {
+    }
+
+    private final void n(nk8 nk8Var) {
+    }
+
+    private final void o0(f7c f7cVar) {
+    }
+
+    private final void p0(i7c i7cVar) {
+    }
+
+    private final void q0(klc klcVar) {
+    }
+
+    private final void r0(float f) {
+    }
+
+    private final void s(t53 t53Var) {
+    }
+
+    private final void u(ce9 ce9Var) {
+    }
+
+    private final void w(ce9 ce9Var) {
+    }
+
+    private final void y(ok8 ok8Var) {
+    }
+
+    private final void R(int i, jw6 jw6Var) {
+    }
+
+    private final void V(int i, boolean z) {
+    }
+
+    private final void c0(int i, boolean z) {
+    }
+
+    private final void d0(int i, boolean z) {
+    }
+
+    private final void m0(int i, int i2) {
+    }
+
+    private final void n0(cxb cxbVar, int i) {
     }
 }

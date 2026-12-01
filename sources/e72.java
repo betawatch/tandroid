@@ -1,43 +1,30 @@
 // default package
 
-import android.R;
-import android.content.Context;
-import android.view.ActionMode;
-import android.view.Menu;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class e72 extends kl8 {
-    public final /* synthetic */ s20 G;
+public final /* synthetic */ class e72 implements shc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ b82 b;
+    public final /* synthetic */ int c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public e72(s20 s20Var, Context context, int i) {
-        super(context, i, null, null);
-        this.G = s20Var;
+    public /* synthetic */ e72(b82 b82Var, int i, byte b) {
+        this.a = b;
+        this.b = b82Var;
+        this.c = i;
     }
 
-    @Override // kl8
-    public final void h(py pyVar, ActionMode actionMode) {
-        if (pyVar.isFocused() && pyVar.hasSelection()) {
-            Menu menu = actionMode.getMenu();
-            if (menu.findItem(R.id.copy) != null) {
-                cv1.D6(menu, ((cv1) ((h72) this.G.e).b.Z1).h, false, true, true, true);
-            }
+    @Override // shc
+    public final void a(Object obj) {
+        byte b = this.a;
+        int i = this.c;
+        b82 b82Var = this.b;
+        switch (b) {
+            case 0:
+                b82Var.v0(i, (ol8) obj);
+                break;
+            default:
+                b82Var.v0(i, new tl8((String) obj));
+                break;
         }
-    }
-
-    @Override // kl8
-    public final void j(boolean z) {
-        ((h72) this.G.e).b0(this, z);
-    }
-
-    @Override // kl8
-    public final void k(kl8 kl8Var) {
-        ((h72) this.G.e).c0(kl8Var);
-    }
-
-    @Override // kl8
-    public final void l(py pyVar) {
-        ((h72) this.G.e).b.d1(pyVar, true);
     }
 }

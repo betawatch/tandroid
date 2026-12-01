@@ -1,71 +1,70 @@
 // default package
 
+import android.app.Dialog;
 import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.ImageButton;
-import androidx.mediarouter.app.MediaRouteVolumeSlider;
-import java.util.HashMap;
+import android.content.res.Configuration;
+import android.os.Bundle;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class ux6 extends ub9 {
-    public oy6 v;
-    public final ImageButton w;
-    public final MediaRouteVolumeSlider x;
-    public final /* synthetic */ cy6 y;
+public class ux6 extends yg3 {
+    public boolean B0 = false;
+    public cp C0;
+    public hz6 D0;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ux6(cy6 cy6Var, View view, ImageButton imageButton, MediaRouteVolumeSlider mediaRouteVolumeSlider) {
-        super(view);
-        int color;
-        int color2;
-        this.y = cy6Var;
-        this.w = imageButton;
-        this.x = mediaRouteVolumeSlider;
-        Context context = cy6Var.E;
-        Drawable a = svd.a(context, R.drawable.mr_cast_mute_button);
-        if (hye.h(context)) {
-            a.setTint(context.getColor(R.color.mr_dynamic_dialog_icon_light));
+    public ux6() {
+        this.r0 = true;
+        Dialog dialog = this.w0;
+        if (dialog != null) {
+            dialog.setCancelable(true);
         }
-        imageButton.setImageDrawable(a);
-        if (hye.h(context)) {
-            color = context.getColor(R.color.mr_cast_progressbar_progress_and_thumb_light);
-            color2 = context.getColor(R.color.mr_cast_progressbar_background_light);
+    }
+
+    @Override // yg3
+    public final Dialog P() {
+        if (this.B0) {
+            py6 py6Var = new py6(n());
+            this.C0 = py6Var;
+            Q();
+            py6Var.f(this.D0);
         } else {
-            color = context.getColor(R.color.mr_cast_progressbar_progress_and_thumb_dark);
-            color2 = context.getColor(R.color.mr_cast_progressbar_background_dark);
+            tx6 tx6Var = new tx6(n());
+            this.C0 = tx6Var;
+            Q();
+            tx6Var.h(this.D0);
         }
-        mediaRouteVolumeSlider.a(color, color2);
+        return this.C0;
     }
 
-    public final void t(oy6 oy6Var) {
-        this.v = oy6Var;
-        int i = oy6Var.p;
-        boolean z = i == 0;
-        ImageButton imageButton = this.w;
-        imageButton.setActivated(z);
-        imageButton.setOnClickListener(new g6(this, (byte) 10));
-        oy6 oy6Var2 = this.v;
-        MediaRouteVolumeSlider mediaRouteVolumeSlider = this.x;
-        mediaRouteVolumeSlider.setTag(oy6Var2);
-        mediaRouteVolumeSlider.setMax(oy6Var.q);
-        mediaRouteVolumeSlider.setProgress(i);
-        mediaRouteVolumeSlider.setOnSeekBarChangeListener(this.y.L);
+    public final void Q() {
+        hz6 hz6Var = this.D0;
+        if (hz6Var == null) {
+            Bundle bundle = this.f;
+            if (bundle != null) {
+                hz6Var = hz6.b(bundle.getBundle("selector"));
+                this.D0 = hz6Var;
+            }
+            if (hz6Var == null) {
+                this.D0 = hz6.c;
+            }
+        }
     }
 
-    public final void u(boolean z) {
-        ImageButton imageButton = this.w;
-        if (imageButton.isActivated() == z) {
+    @Override // gr4, android.content.ComponentCallbacks
+    public final void onConfigurationChanged(Configuration configuration) {
+        this.V = true;
+        cp cpVar = this.C0;
+        if (cpVar == null) {
             return;
         }
-        imageButton.setActivated(z);
-        HashMap hashMap = this.y.O;
-        if (z) {
-            hashMap.put(this.v.c, Integer.valueOf(this.x.getProgress()));
+        if (!this.B0) {
+            tx6 tx6Var = (tx6) cpVar;
+            tx6Var.getWindow().setLayout(jze.a(tx6Var.getContext()), -2);
         } else {
-            hashMap.remove(this.v.c);
+            py6 py6Var = (py6) cpVar;
+            Context context = py6Var.n;
+            py6Var.getWindow().setLayout(!context.getResources().getBoolean(R.bool.is_tablet) ? -1 : jze.a(context), context.getResources().getBoolean(R.bool.is_tablet) ? -2 : -1);
         }
     }
 }

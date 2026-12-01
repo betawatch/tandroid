@@ -1,23 +1,34 @@
 // default package
 
-import android.app.PendingIntent;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.Context;
+import com.google.android.datatransport.cct.CctBackendFactory;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class hj7 extends c4 {
-    public static final Parcelable.Creator<hj7> CREATOR = new had((byte) 1);
-    public final PendingIntent a;
+public final class hj7 {
+    public final jl4 a;
+    public final v07 b;
+    public final HashMap c;
 
-    public hj7(PendingIntent pendingIntent) {
-        this.a = pendingIntent;
+    public hj7(Context context, v07 v07Var) {
+        jl4 jl4Var = new jl4(context, (byte) 11);
+        this.c = new HashMap();
+        this.a = jl4Var;
+        this.b = v07Var;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.k(parcel, 1, this.a, i);
-        u2f.s(parcel, r);
+    public final synchronized gac a(String str) {
+        if (this.c.containsKey(str)) {
+            return (gac) this.c.get(str);
+        }
+        CctBackendFactory i = this.a.i(str);
+        if (i == null) {
+            return null;
+        }
+        v07 v07Var = this.b;
+        gac create = i.create(new y90((Context) v07Var.b, (rk2) v07Var.c, (rk2) v07Var.d, str));
+        this.c.put(str, create);
+        return create;
     }
 }

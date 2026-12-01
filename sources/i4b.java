@@ -1,77 +1,94 @@
 // default package
 
-import android.text.Layout;
-import android.text.SpannableStringBuilder;
-import android.text.StaticLayout;
-import android.text.TextPaint;
+import android.content.Context;
 import android.text.TextUtils;
+import android.widget.FrameLayout;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public abstract class i4b {
-    public static final Layout.Alignment[] a = Layout.Alignment.values();
+public final class i4b extends FrameLayout implements jr7 {
+    public final tec a;
+    public final ysb b;
+    public final int c;
+    public final int d;
+    public final boolean e;
+    public final long f;
+    public final h4b h;
+    public n7c n;
+    public String r;
 
-    public static Layout.Alignment a() {
-        Layout.Alignment[] alignmentArr = a;
-        return alignmentArr.length >= 5 ? alignmentArr[4] : Layout.Alignment.ALIGN_OPPOSITE;
+    public i4b(Context context, boolean z, long j, int i, int i2, int i3, ysb ysbVar) {
+        super(context);
+        this.d = i;
+        this.e = z;
+        this.c = i2;
+        this.f = j;
+        this.b = ysbVar;
+        this.h = new h4b(i2, i, j, z);
+        byte b = 29;
+        tec tecVar = new tec(context, i2, i3, true, new bn8(this, b), new cla(this, (byte) 11), null, ysbVar);
+        this.a = tecVar;
+        addView(tecVar, uxe.c(-1.0f, -1));
+        tecVar.setOnScrollListener(new vt7(this, b));
     }
 
-    public static StaticLayout b(CharSequence charSequence, TextPaint textPaint, int i, float f, int i2, int i3) {
-        return c(charSequence, textPaint, i, Layout.Alignment.ALIGN_NORMAL, f, TextUtils.TruncateAt.END, i2, i3, true);
-    }
-
-    public static StaticLayout c(CharSequence charSequence, TextPaint textPaint, int i, Layout.Alignment alignment, float f, TextUtils.TruncateAt truncateAt, int i2, int i3, boolean z) {
-        boolean z2;
-        CharSequence charSequence2 = charSequence;
-        if (i3 == 1) {
-            try {
-                int indexOf = TextUtils.indexOf(charSequence2, "\n") - 1;
-                if (indexOf > 0) {
-                    charSequence2 = SpannableStringBuilder.valueOf(charSequence2.subSequence(0, indexOf)).append((CharSequence) "…");
+    @Override // jr7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        int i3 = nr7.A3;
+        tec tecVar = this.a;
+        if (i == i3) {
+            tecVar.g3.O(true);
+            if (tecVar.canScrollVertically(1)) {
+                for (int i4 = 0; i4 < tecVar.getChildCount(); i4++) {
+                    if (!(tecVar.getChildAt(i4) instanceof sm4)) {
+                    }
                 }
-                CharSequence ellipsize = TextUtils.ellipsize(charSequence2, textPaint, i2, TextUtils.TruncateAt.END);
-                return new StaticLayout(ellipsize, 0, ellipsize.length(), textPaint, i, alignment, 1.0f, f, false);
-            } catch (Exception e) {
-                e = e;
-                z2 = true;
+                return;
+            }
+            this.h.run();
+            return;
+        }
+        if (i == nr7.E3) {
+            if (((Long) objArr[0]).longValue() == this.f) {
+                tecVar.g3.O(true);
             }
         } else {
-            try {
-                StaticLayout build = StaticLayout.Builder.obtain(charSequence2, 0, charSequence2.length(), textPaint, i).setAlignment(alignment).setLineSpacing(f, 1.0f).setIncludePad(false).setEllipsize(null).setEllipsizedWidth(i2).setMaxLines(i3).setBreakStrategy(1).setHyphenationFrequency(0).build();
-                int i4 = 0;
-                while (true) {
-                    if (i4 >= build.getLineCount()) {
-                        break;
-                    }
-                    if (build.getLineRight(i4) > i) {
-                        build = StaticLayout.Builder.obtain(charSequence2, 0, charSequence2.length(), textPaint, i).setAlignment(alignment).setLineSpacing(f, 1.0f).setIncludePad(false).setEllipsize(null).setEllipsizedWidth(i2).setMaxLines(i3).setBreakStrategy(0).setHyphenationFrequency(0).build();
-                        break;
-                    }
-                    i4++;
-                }
-                if (build.getLineCount() <= i3) {
-                    return build;
-                }
-                int i5 = i3 - 1;
-                float lineLeft = build.getLineLeft(i5);
-                float lineWidth = build.getLineWidth(i5);
-                int offsetForHorizontal = lineLeft != 0.0f ? build.getOffsetForHorizontal(i5, lineLeft) : build.getOffsetForHorizontal(i5, lineWidth);
-                if (lineWidth < i2 - hl.M(10.0f)) {
-                    offsetForHorizontal += 3;
-                }
-                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(charSequence2.subSequence(0, Math.max(0, offsetForHorizontal - 3)));
-                spannableStringBuilder.append((CharSequence) "…");
-                return StaticLayout.Builder.obtain(spannableStringBuilder, 0, spannableStringBuilder.length(), textPaint, i).setAlignment(alignment).setLineSpacing(f, 1.0f).setIncludePad(false).setEllipsize(((hm[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), hm.class)).length > 0 ? null : truncateAt).setEllipsizedWidth(i2).setMaxLines(i3).setBreakStrategy(z ? 1 : 0).setHyphenationFrequency(0).build();
-            } catch (Exception e2) {
-                e = e2;
-                z2 = true;
+            if (i != nr7.c4 || this.n == null || TextUtils.equals(this.r, c.D(this.c).y())) {
+                return;
             }
+            tecVar.g3.O(true);
         }
-        ed4.g(e, z2);
-        return null;
     }
 
-    public static StaticLayout d(CharSequence charSequence, TextPaint textPaint, boolean z, int i, int i2) {
-        return StaticLayout.Builder.obtain(charSequence, 0, charSequence.length(), textPaint, i).setAlignment(Layout.Alignment.ALIGN_CENTER).setLineSpacing(0.0f, 1.0f).setIncludePad(z).setEllipsize(TextUtils.TruncateAt.END).setEllipsizedWidth(i).setMaxLines(i2).setBreakStrategy(1).setHyphenationFrequency(0).build();
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        long j = this.f;
+        int i = this.c;
+        if (j != 0) {
+            nr7.f(i).b(this, nr7.E3);
+        } else {
+            nr7.f(i).b(this, nr7.A3);
+            if (this.e) {
+                nr7.f(i).b(this, nr7.c4);
+            }
+        }
+        this.a.g3.O(false);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        long j = this.f;
+        int i = this.c;
+        if (j != 0) {
+            nr7.f(i).n(this, nr7.E3);
+            return;
+        }
+        nr7.f(i).n(this, nr7.A3);
+        if (this.e) {
+            nr7.f(i).n(this, nr7.c4);
+        }
     }
 }

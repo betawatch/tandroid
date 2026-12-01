@@ -1,57 +1,142 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public abstract class xz8 extends u91 implements kz5 {
-    public final boolean a;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.messenger.beta.R;
 
-    public xz8(Object obj, Class cls, String str, String str2, int i) {
-        super(obj, cls, str, str2, (i & 1) == 1);
-        this.a = false;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class xz8 extends pnc {
+    public boolean a;
+    public final /* synthetic */ fla b;
+
+    public xz8(fla flaVar) {
+        this.b = flaVar;
     }
 
-    @Override // u91
-    /* renamed from: b, reason: merged with bridge method [inline-methods] */
-    public final kz5 getReflected() {
-        if (this.a) {
-            fhc.f("Kotlin reflection is not yet supported for synthetic Java properties. Please follow/upvote https://youtrack.jetbrains.com/issue/KT-55980");
+    @Override // pnc
+    public final void a(ArrayList arrayList) {
+        fla flaVar = this.b;
+        dl8 dl8Var = flaVar.w;
+        wnc wncVar = flaVar.b;
+        ArrayList arrayList2 = new ArrayList();
+        int size = arrayList.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            Integer num = (Integer) obj;
+            int intValue = num.intValue();
+            if (intValue != -1 && intValue != -2 && intValue != 0) {
+                arrayList2.add(num);
+            }
+        }
+        int f = f(wncVar.getCurrentPosition());
+        sab sabVar = flaVar.c;
+        sabVar.getClass();
+        HashMap hashMap = new HashMap();
+        ArrayList arrayList3 = sabVar.h;
+        int size2 = arrayList3.size();
+        int i3 = 0;
+        while (i3 < size2) {
+            Object obj2 = arrayList3.get(i3);
+            i3++;
+            xab xabVar = (xab) obj2;
+            hashMap.put(Integer.valueOf(xabVar.a), xabVar);
+        }
+        ArrayList arrayList4 = new ArrayList();
+        int size3 = arrayList2.size();
+        while (i < size3) {
+            Object obj3 = arrayList2.get(i);
+            i++;
+            Integer num2 = (Integer) obj3;
+            num2.getClass();
+            xab xabVar2 = (xab) hashMap.get(num2);
+            if (xabVar2 != null) {
+                arrayList4.add(xabVar2);
+            }
+        }
+        arrayList3.clear();
+        arrayList3.addAll(arrayList4);
+        if (f >= 0) {
+            int i4 = i(f);
+            wncVar.f(0.0f, i4, i4);
+        }
+        gl.r(dl8Var);
+        gl.e3(dl8Var, 1000L);
+    }
+
+    @Override // pnc
+    public final boolean c(int i) {
+        if (i == 0) {
+            return false;
+        }
+        return (this.a && i == e() - 1) ? false : true;
+    }
+
+    @Override // pnc
+    public final View d(int i) {
+        if (i == -1) {
             return null;
         }
-        hz5 compute = compute();
-        if (compute != this) {
-            return (kz5) compute;
-        }
-        throw new jy2("Kotlin reflection implementation is not found at runtime. Make sure you have kotlin-reflect.jar in the classpath");
+        return new View(this.b.getContext());
     }
 
-    @Override // u91
-    public final hz5 compute() {
-        return this.a ? this : super.compute();
+    @Override // pnc
+    public final int e() {
+        return this.b.c.h.size() + 1 + (this.a ? 1 : 0);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // pnc
+    public final int f(int i) {
+        if (i == 0) {
+            return 0;
         }
-        if (obj instanceof xz8) {
-            xz8 xz8Var = (xz8) obj;
-            return getOwner().equals(xz8Var.getOwner()) && getName().equals(xz8Var.getName()) && getSignature().equals(xz8Var.getSignature()) && xt5.a(getBoundReceiver(), xz8Var.getBoundReceiver());
+        if (this.a && i == e() - 1) {
+            return -1;
         }
-        if (obj instanceof kz5) {
-            return obj.equals(compute());
-        }
-        return false;
+        return ((xab) this.b.c.h.get(i - 1)).a;
     }
 
-    public final int hashCode() {
-        return getSignature().hashCode() + ((getName().hashCode() + (getOwner().hashCode() * 31)) * 31);
+    @Override // pnc
+    public final CharSequence g(int i) {
+        if (i == 0) {
+            return ve6.M0(2131744435, null);
+        }
+        if (!this.a || i != e() - 1) {
+            return ((xab) this.b.c.h.get(i - 1)).b;
+        }
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("+ ");
+        spannableStringBuilder.append((CharSequence) ve6.M0(2131744456, null));
+        zn2 zn2Var = new zn2(R.drawable.poll_add_plus, 0);
+        zn2Var.H = 0.8f;
+        spannableStringBuilder.setSpan(zn2Var, 0, 1, 33);
+        return spannableStringBuilder;
     }
 
-    public final String toString() {
-        hz5 compute = compute();
-        if (compute != this) {
-            return compute.toString();
+    @Override // pnc
+    public final int h(int i) {
+        if (this.a && i == e() - 1) {
+            return -1;
         }
-        return "property " + getName() + " (Kotlin reflection is not available)";
+        return i;
+    }
+
+    public final int i(int i) {
+        if (i == 0) {
+            return 0;
+        }
+        int c = this.b.c.c(i);
+        if (c == -1) {
+            return -1;
+        }
+        return c + 1;
+    }
+
+    @Override // pnc
+    public final void b(View view, int i, int i2) {
     }
 }

@@ -1,48 +1,34 @@
 // default package
 
-import android.widget.LinearLayout;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import android.view.View;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class oa2 extends LinearLayout implements hq7 {
-    public de0 a;
-    public hd6 b;
-    public int c;
+public final class oa2 extends h3a {
+    public final /* synthetic */ wa2 O;
 
-    public final void a() {
-        de0 de0Var = this.a;
-        int i = this.c;
-        TLRPC.TL_messages_stickerSet q0 = qu6.d0(i).q0("tg_placeholders_android");
-        if (q0 == null) {
-            q0 = qu6.d0(i).o0("tg_placeholders_android");
-        }
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = q0;
-        if (tL_messages_stickerSet != null && tL_messages_stickerSet.documents.size() >= 3) {
-            de0Var.o(mp5.b(tL_messages_stickerSet.documents.get(2)), "104_104", "tgs", this.b, tL_messages_stickerSet);
-        } else {
-            qu6.d0(i).e1("tg_placeholders_android", false, tL_messages_stickerSet == null);
-            de0Var.setImageDrawable(this.b);
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public oa2(wa2 wa2Var, Context context, u1 u1Var, ysb ysbVar) {
+        super(context, u1Var, ysbVar, false);
+        this.O = wa2Var;
     }
 
-    @Override // hq7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == lq7.y0 && "tg_placeholders_android".equals((String) objArr[0])) {
-            a();
-        }
+    @Override // android.widget.ScrollView, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return !this.O.M && super.onInterceptTouchEvent(motionEvent);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        a();
-        lq7.f(this.c).b(this, lq7.y0);
+    @Override // android.widget.ScrollView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return motionEvent.getAction() != 0 ? super.onTouchEvent(motionEvent) : !this.O.M && super.onTouchEvent(motionEvent);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        lq7.f(this.c).n(this, lq7.y0);
+    @Override // android.widget.ScrollView, android.view.ViewGroup, android.view.ViewParent
+    public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
+        rect.bottom = gl.M(60.0f) + rect.bottom;
+        return super.requestChildRectangleOnScreen(view, rect, z);
     }
 }

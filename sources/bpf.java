@@ -1,31 +1,64 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class bpf extends dpf {
-    @Override // dpf
-    public final void a(long j, Object obj) {
-        qmf qmfVar = (qmf) ((iof) lqf.g(obj, j));
-        if (qmfVar.a) {
-            qmfVar.a = false;
+public abstract class bpf implements Cloneable {
+    public final cpf a;
+    public cpf b;
+
+    public bpf(cpf cpfVar) {
+        this.a = cpfVar;
+        if (cpfVar.g()) {
+            ue6.j("Default instance must be immutable.");
+            throw null;
         }
+        this.b = (cpf) cpfVar.h(4, null);
     }
 
-    @Override // dpf
-    public final void b(long j, Object obj, Object obj2) {
-        iof iofVar = (iof) lqf.g(obj, j);
-        iof iofVar2 = (iof) lqf.g(obj2, j);
-        int size = iofVar.size();
-        int size2 = iofVar2.size();
-        if (size > 0 && size2 > 0) {
-            if (!((qmf) iofVar).a) {
-                iofVar = iofVar.zzg(size2 + size);
+    /* JADX WARN: Code restructure failed: missing block: B:8:0x0029, code lost:
+    
+        if (r2 != false) goto L10;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final cpf a() {
+        cpf b = b();
+        byte byteValue = ((Byte) b.h(1, null)).byteValue();
+        if (byteValue != 1) {
+            if (byteValue != 0) {
+                boolean f = xqf.c.a(b.getClass()).f(b);
+                b.h(2, true == f ? b : null);
             }
-            iofVar.addAll(iofVar2);
+            throw new cr2("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
         }
-        if (size > 0) {
-            iofVar2 = iofVar;
+        return b;
+    }
+
+    public final cpf b() {
+        boolean g = this.b.g();
+        cpf cpfVar = this.b;
+        if (!g) {
+            return cpfVar;
         }
-        lqf.i(obj, j, iofVar2);
+        cpfVar.getClass();
+        xqf.c.a(cpfVar.getClass()).a(cpfVar);
+        cpfVar.d();
+        return this.b;
+    }
+
+    public final void c() {
+        if (this.b.g()) {
+            return;
+        }
+        cpf cpfVar = (cpf) this.a.h(4, null);
+        xqf.c.a(cpfVar.getClass()).c(cpfVar, this.b);
+        this.b = cpfVar;
+    }
+
+    public final Object clone() {
+        bpf bpfVar = (bpf) this.a.h(5, null);
+        bpfVar.b = b();
+        return bpfVar;
     }
 }

@@ -1,32 +1,39 @@
 // default package
 
-import org.telegram.messenger.voip.Instance;
-import org.telegram.messenger.voip.NativeInstance;
-import org.telegram.messenger.voip.VoIPService;
+import android.app.Activity;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class bqc implements NativeInstance.AudioLevelsCallback, NativeInstance.VideoSourcesCallback, Instance.OnStateUpdatedListener {
-    public final /* synthetic */ VoIPService a;
-    public final /* synthetic */ int b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class bqc extends gz5 {
+    public final /* synthetic */ TLRPC.User i1;
+    public final /* synthetic */ TLRPC.Chat j1;
+    public final /* synthetic */ String k1;
+    public final /* synthetic */ TLRPC.InputPeer l1;
+    public final /* synthetic */ boolean m1;
+    public final /* synthetic */ boolean n1;
+    public final /* synthetic */ Activity o1;
+    public final /* synthetic */ e p1;
+    public final /* synthetic */ k5 q1;
 
-    public /* synthetic */ bqc(VoIPService voIPService, int i) {
-        this.a = voIPService;
-        this.b = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public bqc(Context context, TLRPC.Chat chat, TLRPC.User user, TLRPC.Chat chat2, String str, TLRPC.InputPeer inputPeer, boolean z, boolean z2, Activity activity, e eVar, k5 k5Var) {
+        super(context, chat);
+        this.i1 = user;
+        this.j1 = chat2;
+        this.k1 = str;
+        this.l1 = inputPeer;
+        this.m1 = z;
+        this.n1 = z2;
+        this.o1 = activity;
+        this.p1 = eVar;
+        this.q1 = k5Var;
     }
 
-    @Override // org.telegram.messenger.voip.Instance.OnStateUpdatedListener
-    public final void onStateUpdated(int i, boolean z) {
-        this.a.lambda$createGroupInstance$75(this.b, i, z);
-    }
-
-    @Override // org.telegram.messenger.voip.NativeInstance.VideoSourcesCallback
-    public final void run(long j, int[] iArr) {
-        this.a.lambda$createGroupInstance$74(this.b, j, iArr);
-    }
-
-    @Override // org.telegram.messenger.voip.NativeInstance.AudioLevelsCallback
-    public final void run(int[] iArr, float[] fArr, boolean[] zArr) {
-        this.a.lambda$createGroupInstance$72(this.b, iArr, fArr, zArr);
+    @Override // gz5
+    public final void y0() {
+        dqc.b(this.i1, this.j1, this.k1, this.l1, true, this.m1, this.n1, false, this.o1, this.p1, this.q1, false, false, false);
     }
 }

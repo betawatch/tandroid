@@ -1,24 +1,29 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class g2a extends TLObject {
-    public final h2a a;
-    public final TLRPC.TL_secureFile b;
-    public final String c;
-    public TLRPC.TL_inputFile d;
-    public final byte[] e;
-    public final byte[] f;
-    public byte i;
+public final class g2a extends oc9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mn0 b;
 
-    public g2a(h2a h2aVar, TLRPC.TL_secureFile tL_secureFile, String str, byte[] bArr, byte[] bArr2) {
-        this.a = h2aVar;
-        this.b = tL_secureFile;
-        this.c = str;
-        this.f = bArr;
-        this.e = bArr2;
+    public /* synthetic */ g2a(mn0 mn0Var, byte b) {
+        this.a = b;
+        this.b = mn0Var;
+    }
+
+    @Override // oc9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        byte b = this.a;
+        mn0 mn0Var = this.b;
+        switch (b) {
+            case 0:
+                ((fk3) mn0Var.c).T();
+                break;
+            default:
+                ((fk3) mn0Var.c).T();
+                break;
+        }
     }
 }

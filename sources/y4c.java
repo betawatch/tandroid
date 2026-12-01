@@ -1,35 +1,27 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class y4c extends kb9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ j5c b;
+public final class y4c implements qz8 {
+    public final /* synthetic */ TLRPC.TL_forumTopic a;
+    public final /* synthetic */ z4c b;
 
-    public /* synthetic */ y4c(j5c j5cVar, byte b) {
-        this.a = b;
-        this.b = j5cVar;
+    public y4c(z4c z4cVar, TLRPC.TL_forumTopic tL_forumTopic) {
+        this.b = z4cVar;
+        this.a = tL_forumTopic;
     }
 
-    @Override // kb9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        byte b = this.a;
-        j5c j5cVar = this.b;
-        switch (b) {
-            case 0:
-                if (j5cVar.i()) {
-                    j5cVar.j();
-                    break;
-                }
-                break;
-            default:
-                if (j5cVar.i()) {
-                    j5cVar.j();
-                    break;
-                }
-                break;
-        }
+    @Override // qz8
+    public final void m() {
+        c5c c5cVar = this.b.a;
+        TLRPC.TL_forumTopic tL_forumTopic = this.a;
+        c5cVar.Y(tL_forumTopic.id);
+        gl.e3(new sdb(this, tL_forumTopic, (byte) 22), 300L);
+    }
+
+    @Override // qz8
+    public final void e(cu7 cu7Var) {
     }
 }

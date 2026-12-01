@@ -1,31 +1,111 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.graphics.Rect;
+import android.text.Layout;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class eq9 implements ValueAnimator.AnimatorUpdateListener {
+public final class eq9 implements orb {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ hq9 b;
+    public final Object b;
+    public final int c;
+    public final int d;
 
-    public /* synthetic */ eq9(hq9 hq9Var, byte b) {
+    public /* synthetic */ eq9(Object obj, int i, int i2, byte b) {
         this.a = b;
-        this.b = hq9Var;
+        this.b = obj;
+        this.c = i;
+        this.d = i2;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // orb
+    public final Layout a() {
         byte b = this.a;
-        hq9 hq9Var = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                hq9Var.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                hq9Var.g();
-                break;
+                return (Layout) obj;
+            case 1:
+                return (Layout) obj;
+            case 2:
+                return (Layout) obj;
             default:
-                hq9Var.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                hq9Var.g();
-                break;
+                return ((orb) obj).a();
+        }
+    }
+
+    @Override // orb
+    public final Rect c() {
+        byte b = this.a;
+        return null;
+    }
+
+    @Override // orb
+    public final CharSequence getPrefix() {
+        switch (this.a) {
+            case 0:
+            case 1:
+            case 2:
+                return null;
+            default:
+                return ((orb) this.b).getPrefix();
+        }
+    }
+
+    @Override // orb
+    public final int getRow() {
+        switch (this.a) {
+            case 0:
+            case 1:
+                return 0;
+            case 2:
+                return 1;
+            default:
+                return ((orb) this.b).getRow();
+        }
+    }
+
+    @Override // orb
+    public final CharSequence getText() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return ((Layout) obj).getText();
+            case 1:
+                return ((Layout) obj).getText();
+            case 2:
+                return ((Layout) obj).getText();
+            default:
+                return ((orb) obj).getText();
+        }
+    }
+
+    @Override // orb
+    public final int getX() {
+        switch (this.a) {
+            case 0:
+                return this.c;
+            case 1:
+                return this.c;
+            case 2:
+                return this.c;
+            default:
+                return ((orb) this.b).getX() + this.c;
+        }
+    }
+
+    @Override // orb
+    public final int getY() {
+        switch (this.a) {
+            case 0:
+                return this.d;
+            case 1:
+                return this.d;
+            case 2:
+                return this.d;
+            default:
+                return ((orb) this.b).getY() + this.d;
         }
     }
 }

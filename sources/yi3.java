@@ -1,99 +1,73 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class yi3 extends f5a {
-    public final /* synthetic */ v4a[] f2;
-    public final /* synthetic */ gk3 g2;
+public final /* synthetic */ class yi3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xk3 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yi3(gk3 gk3Var, gk3 gk3Var2, Activity activity, Integer num, trb trbVar, v4a[] v4aVarArr) {
-        super(gk3Var2, activity, true, num, 0, trbVar);
-        this.g2 = gk3Var;
-        this.f2 = v4aVarArr;
+    public /* synthetic */ yi3(xk3 xk3Var, byte b) {
+        this.a = b;
+        this.b = xk3Var;
     }
 
-    @Override // f5a
-    public final boolean F(TL_stars.TL_starGiftUnique tL_starGiftUnique) {
-        int i;
-        if (tL_starGiftUnique == null) {
-            return true;
-        }
-        i = ((e) this.g2).currentAccount;
-        return e1b.v(i, false).k(tL_starGiftUnique.id) == null || ef7.e1().getInt("statusgiftpage", 0) >= 2;
-    }
-
-    @Override // f5a
-    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
-        int i;
-        int i2;
-        int i3;
-        trb trbVar;
-        TLRPC.EmojiStatus emojiStatus;
-        v4a[] v4aVarArr = this.f2;
-        gk3 gk3Var = this.g2;
-        if (l == null) {
-            emojiStatus = new TLRPC.TL_emojiStatusEmpty();
-        } else if (tL_starGiftUnique != null) {
-            i = ((e) gk3Var).currentAccount;
-            TL_stars.SavedStarGift k = e1b.v(i, false).k(tL_starGiftUnique.id);
-            if (k != null && ef7.e1().getInt("statusgiftpage", 0) < 2) {
-                ef7.e1().edit().putInt("statusgiftpage", ef7.e1().getInt("statusgiftpage", 0) + 1).apply();
-                Context context = getContext();
-                i2 = ((e) gk3Var).currentAccount;
-                i3 = ((e) gk3Var).currentAccount;
-                long e = wec.h(i3).e();
-                trbVar = ((e) gk3Var).resourceProvider;
-                sya syaVar = new sya(context, i2, e, trbVar, null);
-                syaVar.o2(k, null);
-                syaVar.t2();
-                syaVar.show();
-                v4a v4aVar = v4aVarArr[0];
-                if (v4aVar != null) {
-                    gk3Var.N0 = null;
-                    v4aVar.dismiss();
-                    return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = 1;
+        xk3 xk3Var = this.b;
+        switch (b) {
+            case 0:
+                xk3Var.d.f();
+                break;
+            case 1:
+                yk3 yk3Var = xk3Var.L;
+                uk3 uk3Var = xk3Var.a;
+                if (uk3Var != null && uk3Var.getScrollState() == 0 && xk3Var.a.getChildCount() > 0 && xk3Var.a.getLayoutManager() != null) {
+                    boolean z = xk3Var.s == 0 && yk3Var.x3() && xk3Var.w == 2;
+                    float f = yk3Var.O;
+                    b86 b86Var = (b86) xk3Var.a.getLayoutManager();
+                    View view = null;
+                    int i2 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+                    int i3 = -1;
+                    for (int i4 = 0; i4 < xk3Var.a.getChildCount(); i4++) {
+                        int S = RecyclerView.S(xk3Var.a.getChildAt(i4));
+                        View childAt = xk3Var.a.getChildAt(i4);
+                        if (S != -1 && childAt != null && childAt.getTop() < i2) {
+                            i2 = childAt.getTop();
+                            i3 = S;
+                            view = childAt;
+                        }
+                    }
+                    if (view != null) {
+                        float top = view.getTop() - xk3Var.a.getPaddingTop();
+                        if (yk3Var.L) {
+                            f = 0.0f;
+                        }
+                        if (xk3Var.a.getScrollState() != 1) {
+                            if (z && i3 == 0 && ((xk3Var.a.getPaddingTop() - view.getTop()) - view.getMeasuredHeight()) + f < 0.0f) {
+                                top = f;
+                            } else {
+                                i = i3;
+                            }
+                            b86Var.g1(i, (int) top);
+                            break;
+                        }
+                    }
                 }
-                return;
-            }
-            TLRPC.TL_inputEmojiStatusCollectible tL_inputEmojiStatusCollectible = new TLRPC.TL_inputEmojiStatusCollectible();
-            tL_inputEmojiStatusCollectible.collectible_id = tL_starGiftUnique.id;
-            emojiStatus = tL_inputEmojiStatusCollectible;
-            if (num != null) {
-                tL_inputEmojiStatusCollectible.flags |= 1;
-                tL_inputEmojiStatusCollectible.until = num.intValue();
-                emojiStatus = tL_inputEmojiStatusCollectible;
-            }
-        } else {
-            TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
-            tL_emojiStatus.document_id = l.longValue();
-            emojiStatus = tL_emojiStatus;
-            if (num != null) {
-                tL_emojiStatus.flags |= 1;
-                tL_emojiStatus.until = num.intValue();
-                emojiStatus = tL_emojiStatus;
-            }
-        }
-        gk3Var.getMessagesController().v5(emojiStatus, tL_starGiftUnique);
-        if (l != null) {
-            zm zmVar = gk3Var.G3;
-            k89 k89Var = new k89();
-            long longValue = l.longValue();
-            k89Var.g = longValue;
-            k89Var.h = longValue;
-            zmVar.a(k89Var);
-        }
-        v4a v4aVar2 = v4aVarArr[0];
-        if (v4aVar2 != null) {
-            gk3Var.N0 = null;
-            v4aVar2.dismiss();
+                break;
+            default:
+                xk3Var.d.S(xk3Var.J);
+                xk3Var.L.R = true;
+                uk3 uk3Var2 = xk3Var.a;
+                uk3Var2.k3 = true;
+                xk3Var.I = false;
+                uk3Var2.invalidate();
+                break;
         }
     }
 }

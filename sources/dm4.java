@@ -1,287 +1,388 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Point;
-import android.graphics.Rect;
-import android.view.ActionMode;
-import android.view.Display;
-import android.view.Menu;
-import android.view.MenuInflater;
-import android.view.MenuItem;
-import android.view.View;
-import android.view.ViewConfiguration;
-import android.view.ViewGroup;
-import android.view.ViewParent;
-import android.view.WindowManager;
-import android.widget.PopupMenu;
 import java.util.Arrays;
+import java.util.List;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class dm4 extends ActionMode {
-    public final Context a;
-    public final ActionMode.Callback2 b;
-    public final Menu c;
-    public final Rect d;
-    public final Rect e;
-    public final Rect f;
-    public final int[] g;
-    public final int[] h;
-    public final int[] i;
-    public final Rect j;
-    public final Rect k;
-    public final Rect l;
-    public final View m;
-    public final Point n;
-    public final int o;
-    public final bm4 p = new bm4(this, (byte) 0);
-    public final bm4 q = new bm4(this, (byte) 1);
-    public final nn4 r;
-    public final cm4 s;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class dm4 implements l94 {
+    public n94 f;
+    public a7c g;
+    public gj7 i;
+    public fm4 j;
+    public int k;
+    public int l;
+    public cm4 m;
+    public int n;
+    public long o;
+    public final byte[] a = new byte[42];
+    public final m28 b = new m28(0, new byte[32768]);
+    public final boolean c = false;
+    public final boolean d = false;
+    public final h21 e = new h21();
+    public byte h = 0;
 
-    public dm4(Context context, ActionMode.Callback2 callback2, View view, nn4 nn4Var) {
-        this.a = context;
-        this.b = callback2;
-        PopupMenu popupMenu = new PopupMenu(context, null);
-        Menu menu = popupMenu.getMenu();
-        this.c = menu;
-        setType(1);
-        popupMenu.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener() { // from class: zl4
-            @Override // android.widget.PopupMenu.OnMenuItemClickListener
-            public final boolean onMenuItemClick(MenuItem menuItem) {
-                dm4 dm4Var = dm4.this;
-                return dm4Var.b.onActionItemClicked(dm4Var, menuItem);
-            }
-        });
-        this.d = new Rect();
-        this.e = new Rect();
-        this.f = new Rect();
-        int[] iArr = new int[2];
-        this.g = iArr;
-        this.h = new int[2];
-        this.i = new int[2];
-        this.j = new Rect();
-        this.k = new Rect();
-        this.l = new Rect();
-        this.m = view;
-        view.getLocationOnScreen(iArr);
-        this.o = hl.M(20.0f);
-        this.n = new Point();
-        nn4Var.e = menu;
-        nn4Var.g = new MenuItem.OnMenuItemClickListener() { // from class: am4
-            @Override // android.view.MenuItem.OnMenuItemClickListener
-            public final boolean onMenuItemClick(MenuItem menuItem) {
-                dm4 dm4Var = dm4.this;
-                return dm4Var.b.onActionItemClicked(dm4Var, menuItem);
-            }
-        };
-        this.r = nn4Var;
-        cm4 cm4Var = new cm4(nn4Var);
-        this.s = cm4Var;
-        cm4Var.b = false;
-        cm4Var.c = false;
-        cm4Var.d = false;
-        cm4Var.e = true;
-        cm4Var.f = true;
-    }
-
-    public static boolean a(Rect rect, Rect rect2) {
-        return rect.left <= rect2.right && rect2.left <= rect.right && rect.top <= rect2.bottom && rect2.top <= rect.bottom;
-    }
-
-    public final void b() {
-        Rect rect = this.d;
-        Rect rect2 = this.e;
-        rect2.set(rect);
-        View view = this.m;
-        ViewParent parent = view.getParent();
-        if (parent instanceof ViewGroup) {
-            parent.getChildVisibleRect(view, rect2, null);
-            int[] iArr = this.i;
-            rect2.offset(iArr[0], iArr[1]);
-        } else {
-            int[] iArr2 = this.g;
-            rect2.offset(iArr2[0], iArr2[1]);
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:44:0x0099  */
+    /* JADX WARN: Removed duplicated region for block: B:46:0x009d  */
+    @Override // l94
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int b(m94 m94Var, h21 h21Var) {
+        fm4 fm4Var;
+        int i;
+        t3a ad0Var;
+        long j;
+        long j2;
+        boolean z;
+        long I;
+        long j3;
+        byte b = this.h;
+        boolean z2 = this.d;
+        if (b == 0) {
+            boolean z3 = !this.c;
+            ((ic3) m94Var).f = 0;
+            ic3 ic3Var = (ic3) m94Var;
+            long e = ic3Var.e();
+            gj7 a = ore.a(ic3Var, z3, z2);
+            ic3Var.l((int) (ic3Var.e() - e), false);
+            this.i = a;
+            this.h = (byte) 1;
+            return 0;
         }
-        Display defaultDisplay = ((WindowManager) this.a.getSystemService(WindowManager.class)).getDefaultDisplay();
-        Point point = this.n;
-        defaultDisplay.getRealSize(point);
-        int i = point.x;
-        int i2 = point.y;
-        Rect rect3 = this.l;
-        rect3.set(0, 0, i, i2);
-        boolean a = a(rect2, rect3);
-        cm4 cm4Var = this.s;
-        Rect rect4 = this.f;
-        if (a) {
-            Rect rect5 = this.j;
-            if (a(rect2, rect5)) {
-                cm4Var.d = false;
-                rect2.set(Math.max(rect2.left, rect5.left), Math.max(rect2.top, rect5.top), Math.min(rect2.right, rect5.right), Math.min(rect2.bottom, rect5.bottom + this.o));
-                if (!rect2.equals(rect4)) {
-                    Runnable runnable = this.p;
-                    view.removeCallbacks(runnable);
-                    cm4Var.getClass();
-                    if (System.currentTimeMillis() - cm4Var.g > 500) {
-                        cm4Var.c = true;
+        byte[] bArr = this.a;
+        if (b == 1) {
+            ((ic3) m94Var).d(bArr, 0, bArr.length, false);
+            ((ic3) m94Var).f = 0;
+            this.h = (byte) 2;
+            return 0;
+        }
+        int i2 = 4;
+        int i3 = 3;
+        if (b == 2) {
+            m28 m28Var = new m28(4);
+            ((ic3) m94Var).c(m28Var.a, 0, 4, false);
+            if (m28Var.C() != 1716281667) {
+                throw p28.a("Failed to read FLAC stream marker.", null);
+            }
+            this.h = (byte) 3;
+            return 0;
+        }
+        int i4 = 6;
+        if (b == 3) {
+            boolean z4 = false;
+            fm4 fm4Var2 = this.j;
+            boolean z5 = false;
+            while (!z5) {
+                ((ic3) m94Var).f = z4 ? 1 : 0;
+                byte[] bArr2 = new byte[i2];
+                ne1 ne1Var = new ne1(i2, bArr2);
+                ic3 ic3Var2 = (ic3) m94Var;
+                ic3Var2.d(bArr2, z4 ? 1 : 0, i2, z4);
+                boolean e2 = ne1Var.e();
+                int f = ne1Var.f(r10);
+                int f2 = ne1Var.f(24) + i2;
+                if (f == 0) {
+                    byte[] bArr3 = new byte[38];
+                    ic3Var2.c(bArr3, z4 ? 1 : 0, 38, z4);
+                    fm4Var2 = new fm4(i2, bArr3);
+                } else {
+                    if (fm4Var2 == null) {
+                        ze8.d();
+                        return z4 ? 1 : 0;
                     }
-                    view.postDelayed(runnable, 50L);
-                    nn4 nn4Var = this.r;
-                    nn4Var.c.set(rect2);
-                    if (nn4Var.b.e()) {
-                        nn4Var.c();
+                    gj7 gj7Var = fm4Var2.l;
+                    if (f == i3) {
+                        m28 m28Var2 = new m28(f2);
+                        ic3Var2.c(m28Var2.a, z4 ? 1 : 0, f2, z4);
+                        fm4Var2 = new fm4(fm4Var2.a, fm4Var2.b, fm4Var2.c, fm4Var2.d, fm4Var2.e, fm4Var2.g, fm4Var2.h, fm4Var2.j, ore.b(m28Var2), fm4Var2.l);
+                    } else {
+                        if (f == i2) {
+                            m28 m28Var3 = new m28(f2);
+                            ic3Var2.c(m28Var3.a, 0, f2, false);
+                            m28Var3.O(i2);
+                            gj7 a2 = ttc.a(Arrays.asList((String[]) o8f.b(m28Var3, false, false).b));
+                            if (gj7Var != null) {
+                                a2 = gj7Var.b(a2);
+                            }
+                            fm4Var = new fm4(fm4Var2.a, fm4Var2.b, fm4Var2.c, fm4Var2.d, fm4Var2.e, fm4Var2.g, fm4Var2.h, fm4Var2.j, fm4Var2.k, a2);
+                        } else {
+                            z4 = false;
+                            z4 = false;
+                            if (f != i4) {
+                                ic3Var2.l(f2, false);
+                            } else if (z2) {
+                                ic3Var2.l(f2, false);
+                            } else {
+                                m28 m28Var4 = new m28(f2);
+                                ic3Var2.c(m28Var4.a, 0, f2, false);
+                                m28Var4.O(4);
+                                gj7 gj7Var2 = new gj7(pr5.u(di8.d(m28Var4)));
+                                if (gj7Var != null) {
+                                    gj7Var2 = gj7Var.b(gj7Var2);
+                                }
+                                fm4Var = new fm4(fm4Var2.a, fm4Var2.b, fm4Var2.c, fm4Var2.d, fm4Var2.e, fm4Var2.g, fm4Var2.h, fm4Var2.j, fm4Var2.k, gj7Var2);
+                            }
+                        }
+                        fm4Var2 = fm4Var;
                     }
+                    z4 = false;
                 }
-                cm4Var.a();
-                rect4.set(rect2);
+                String str = jhc.a;
+                this.j = fm4Var2;
+                z5 = e2;
+                i2 = 4;
+                i3 = 3;
+                r10 = 7;
+                i4 = 6;
+            }
+            this.j.getClass();
+            this.k = Math.max(this.j.c, 6);
+            kq4 c = this.j.c(bArr, this.i);
+            a7c a7cVar = this.g;
+            String str2 = jhc.a;
+            jq4 a3 = c.a();
+            a3.r = pj7.n("audio/flac");
+            nsb.w(a3, a7cVar);
+            this.g.d(this.j.b());
+            this.h = (byte) 4;
+            return 0;
+        }
+        long j4 = 0;
+        if (b == 4) {
+            ((ic3) m94Var).f = 0;
+            m28 m28Var5 = new m28(2);
+            ic3 ic3Var3 = (ic3) m94Var;
+            ic3Var3.d(m28Var5.a, 0, 2, false);
+            int H = m28Var5.H();
+            if ((H >> 2) != 16382) {
+                ic3Var3.f = 0;
+                throw p28.a("First frame does not start with sync code.", null);
+            }
+            ic3Var3.f = 0;
+            this.l = H;
+            n94 n94Var = this.f;
+            String str3 = jhc.a;
+            long j5 = ic3Var3.d;
+            long j6 = ic3Var3.c;
+            this.j.getClass();
+            fm4 fm4Var3 = this.j;
+            u07 u07Var = fm4Var3.k;
+            if (u07Var != null && ((long[]) u07Var.b).length > 0) {
+                ad0Var = new ad0(fm4Var3, j5, (byte) 1);
+                i = 0;
+            } else if (j6 == -1 || fm4Var3.j <= 0) {
+                i = 0;
+                ad0Var = new ad0(fm4Var3.b());
+            } else {
+                int i5 = this.l;
+                int i6 = fm4Var3.c;
+                pv3 pv3Var = new pv3(fm4Var3, (byte) 22);
+                jp jpVar = new jp(fm4Var3, i5);
+                long b2 = fm4Var3.b();
+                long j7 = fm4Var3.j;
+                int i7 = fm4Var3.d;
+                i = 0;
+                if (i7 > 0) {
+                    j = ((i7 + i6) / 2) + 1;
+                } else {
+                    int i8 = fm4Var3.a;
+                    j = 64 + (((((i8 != fm4Var3.b || i8 <= 0) ? 4096L : i8) * fm4Var3.g) * fm4Var3.h) / 8);
+                }
+                cm4 cm4Var = new cm4(pv3Var, jpVar, b2, j7, j5, j6, j, Math.max(6, i6));
+                this.m = cm4Var;
+                ad0Var = cm4Var.a;
+            }
+            n94Var.f0(ad0Var);
+            this.h = (byte) 5;
+            return i;
+        }
+        if (b != 5) {
+            qmb.c();
+            return 0;
+        }
+        this.g.getClass();
+        this.j.getClass();
+        cm4 cm4Var2 = this.m;
+        if (cm4Var2 != null && cm4Var2.c != null) {
+            return cm4Var2.a((ic3) m94Var, h21Var);
+        }
+        if (this.o == -1) {
+            fm4 fm4Var4 = this.j;
+            ((ic3) m94Var).f = 0;
+            ic3 ic3Var4 = (ic3) m94Var;
+            ic3Var4.a(1, false);
+            byte[] bArr4 = new byte[1];
+            ic3Var4.d(bArr4, 0, 1, false);
+            Object[] objArr = (bArr4[0] & 1) == 1;
+            ic3Var4.a(2, false);
+            r10 = objArr == true ? 7 : 6;
+            m28 m28Var6 = new m28(r10);
+            byte[] bArr5 = m28Var6.a;
+            int i9 = 0;
+            while (i9 < r10) {
+                int h = ic3Var4.h(i9, r10 - i9, bArr5);
+                if (h == -1) {
+                    break;
+                }
+                i9 += h;
+            }
+            m28Var6.M(i9);
+            ic3Var4.f = 0;
+            try {
+                I = m28Var6.I();
+                if (objArr == false) {
+                    I *= fm4Var4.b;
+                }
+                j3 = fm4Var4.j;
+            } catch (NumberFormatException unused) {
+            }
+            if (j3 == 0 || I <= j3) {
+                j4 = I;
+                if (r3) {
+                    throw p28.a(null, null);
+                }
+                this.o = j4;
+            }
+            r3 = false;
+            if (r3) {
+            }
+        } else {
+            m28 m28Var7 = this.b;
+            int i10 = m28Var7.c;
+            if (i10 < 32768) {
+                int read = ((ic3) m94Var).read(m28Var7.a, i10, 32768 - i10);
+                r3 = read == -1;
+                if (!r3) {
+                    m28Var7.M(i10 + read);
+                } else if (m28Var7.a() == 0) {
+                    long j8 = this.o * 1000000;
+                    fm4 fm4Var5 = this.j;
+                    String str4 = jhc.a;
+                    this.g.a(j8 / fm4Var5.e, 1, this.n, 0, null);
+                    return -1;
+                }
+            } else {
+                r3 = false;
+            }
+            int i11 = m28Var7.b;
+            int i12 = this.n;
+            int i13 = this.k;
+            if (i12 < i13) {
+                m28Var7.O(Math.min(i13 - i12, m28Var7.a()));
+            }
+            this.j.getClass();
+            int i14 = m28Var7.b;
+            while (true) {
+                int i15 = m28Var7.c - 16;
+                h21 h21Var2 = this.e;
+                if (i14 <= i15) {
+                    m28Var7.N(i14);
+                    if (kre.a(m28Var7, this.j, this.l, h21Var2)) {
+                        m28Var7.N(i14);
+                        j2 = h21Var2.a;
+                        break;
+                    }
+                    i14++;
+                } else {
+                    if (r3) {
+                        while (true) {
+                            int i16 = m28Var7.c;
+                            if (i14 > i16 - this.k) {
+                                m28Var7.N(i16);
+                                break;
+                            }
+                            m28Var7.N(i14);
+                            try {
+                                z = kre.a(m28Var7, this.j, this.l, h21Var2);
+                            } catch (IndexOutOfBoundsException unused2) {
+                                z = false;
+                            }
+                            if (m28Var7.b > m28Var7.c) {
+                                z = false;
+                            }
+                            if (z) {
+                                m28Var7.N(i14);
+                                j2 = h21Var2.a;
+                                break;
+                            }
+                            i14++;
+                        }
+                    } else {
+                        m28Var7.N(i14);
+                    }
+                    j2 = -1;
+                }
+            }
+            int i17 = m28Var7.b - i11;
+            m28Var7.N(i11);
+            this.g.e(i17, m28Var7);
+            int i18 = this.n + i17;
+            this.n = i18;
+            if (j2 != -1) {
+                long j9 = this.o * 1000000;
+                fm4 fm4Var6 = this.j;
+                String str5 = jhc.a;
+                this.g.a(j9 / fm4Var6.e, 1, i18, 0, null);
+                this.n = 0;
+                this.o = j2;
+            }
+            int length = m28Var7.a.length - m28Var7.c;
+            if (m28Var7.a() < 16 && length < 16) {
+                int a4 = m28Var7.a();
+                byte[] bArr6 = m28Var7.a;
+                System.arraycopy(bArr6, m28Var7.b, bArr6, 0, a4);
+                m28Var7.N(0);
+                m28Var7.M(a4);
             }
         }
-        cm4Var.d = true;
-        rect2.setEmpty();
-        cm4Var.a();
-        rect4.set(rect2);
+        return 0;
     }
 
-    public final void c() {
-        View view = this.m;
-        int[] iArr = this.g;
-        view.getLocationOnScreen(iArr);
-        View rootView = view.getRootView();
-        int[] iArr2 = this.i;
-        rootView.getLocationOnScreen(iArr2);
-        Rect rect = this.j;
-        view.getGlobalVisibleRect(rect);
-        rect.offset(iArr2[0], iArr2[1]);
-        int[] iArr3 = this.h;
-        boolean equals = Arrays.equals(iArr, iArr3);
-        Rect rect2 = this.k;
-        if (equals && rect.equals(rect2)) {
-            return;
+    @Override // l94
+    public final boolean c(m94 m94Var) {
+        ic3 ic3Var = (ic3) m94Var;
+        ore.a(ic3Var, false, false);
+        m28 m28Var = new m28(4);
+        ic3Var.d(m28Var.a, 0, 4, false);
+        return m28Var.C() == 1716281667;
+    }
+
+    @Override // l94
+    public final void d(long j, long j2) {
+        if (j == 0) {
+            this.h = (byte) 0;
+        } else {
+            cm4 cm4Var = this.m;
+            if (cm4Var != null) {
+                cm4Var.d(j2);
+            }
         }
-        b();
-        iArr3[0] = iArr[0];
-        iArr3[1] = iArr[1];
-        rect2.set(rect);
+        this.o = j2 != 0 ? -1L : 0L;
+        this.n = 0;
+        this.b.K(0);
     }
 
-    @Override // android.view.ActionMode
-    public final void finish() {
-        nn4 nn4Var = this.r;
-        nn4Var.a.removeOnLayoutChangeListener(nn4Var.l);
-        ln4 ln4Var = nn4Var.b;
-        if (!ln4Var.F) {
-            ln4Var.G = false;
-            ln4Var.F = true;
-            ln4Var.x.cancel();
-            ln4Var.w.start();
-            ln4Var.D.setEmpty();
-        }
-        cm4 cm4Var = this.s;
-        cm4Var.f = false;
-        nn4 nn4Var2 = cm4Var.a;
-        nn4Var2.a.removeOnLayoutChangeListener(nn4Var2.l);
-        ln4 ln4Var2 = nn4Var2.b;
-        if (!ln4Var2.F) {
-            ln4Var2.G = false;
-            ln4Var2.F = true;
-            ln4Var2.x.cancel();
-            ln4Var2.w.start();
-            ln4Var2.D.setEmpty();
-        }
-        bm4 bm4Var = this.p;
-        View view = this.m;
-        view.removeCallbacks(bm4Var);
-        view.removeCallbacks(this.q);
-        this.b.onDestroyActionMode(this);
+    @Override // l94
+    public final List e() {
+        nr5 nr5Var = pr5.b;
+        return ce9.e;
     }
 
-    @Override // android.view.ActionMode
-    public final View getCustomView() {
-        return null;
+    @Override // l94
+    public final void f(n94 n94Var) {
+        this.f = n94Var;
+        this.g = n94Var.c0(0, 1);
+        n94Var.B();
     }
 
-    @Override // android.view.ActionMode
-    public final Menu getMenu() {
-        return this.c;
+    @Override // l94
+    public final l94 a() {
+        return this;
     }
 
-    @Override // android.view.ActionMode
-    public final MenuInflater getMenuInflater() {
-        return new MenuInflater(this.a);
-    }
-
-    @Override // android.view.ActionMode
-    public final CharSequence getSubtitle() {
-        return null;
-    }
-
-    @Override // android.view.ActionMode
-    public final CharSequence getTitle() {
-        return null;
-    }
-
-    @Override // android.view.ActionMode
-    public final void hide(long j) {
-        if (j == -1) {
-            j = ViewConfiguration.getDefaultActionModeHideDuration();
-        }
-        long min = Math.min(3000L, j);
-        View view = this.m;
-        bm4 bm4Var = this.q;
-        view.removeCallbacks(bm4Var);
-        if (min <= 0) {
-            bm4Var.run();
-            return;
-        }
-        cm4 cm4Var = this.s;
-        cm4Var.b = true;
-        cm4Var.a();
-        view.postDelayed(bm4Var, min);
-    }
-
-    @Override // android.view.ActionMode
-    public final void invalidate() {
-        this.b.onPrepareActionMode(this, this.c);
-        invalidateContentRect();
-    }
-
-    @Override // android.view.ActionMode
-    public final void invalidateContentRect() {
-        ActionMode.Callback2 callback2 = this.b;
-        View view = this.m;
-        Rect rect = this.d;
-        callback2.onGetContentRect(this, view, rect);
-        if (rect.left == 0 && rect.right == 0) {
-            rect.left = 1;
-            rect.right = 1;
-        }
-        b();
-    }
-
-    @Override // android.view.ActionMode
-    public final void onWindowFocusChanged(boolean z) {
-        cm4 cm4Var = this.s;
-        cm4Var.e = z;
-        cm4Var.a();
-    }
-
-    @Override // android.view.ActionMode
-    public final void setSubtitle(int i) {
-    }
-
-    @Override // android.view.ActionMode
-    public final void setTitle(int i) {
-    }
-
-    @Override // android.view.ActionMode
-    public final void setCustomView(View view) {
-    }
-
-    @Override // android.view.ActionMode
-    public final void setSubtitle(CharSequence charSequence) {
-    }
-
-    @Override // android.view.ActionMode
-    public final void setTitle(CharSequence charSequence) {
+    @Override // l94
+    public final void release() {
     }
 }

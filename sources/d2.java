@@ -1,36 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class d2 implements vx2 {
-    public final wx2 a;
+public abstract class d2 implements oy2 {
+    public final py2 a;
 
-    public d2(wx2 wx2Var) {
-        this.a = wx2Var;
+    public d2(py2 py2Var) {
+        this.a = py2Var;
     }
 
-    @Override // xx2
-    public final Object fold(Object obj, kt4 kt4Var) {
-        return kt4Var.invoke(obj, this);
+    @Override // qy2
+    public final Object fold(Object obj, hu4 hu4Var) {
+        return hu4Var.invoke(obj, this);
     }
 
-    @Override // xx2
-    public vx2 get(wx2 wx2Var) {
-        return cie.a(this, wx2Var);
+    @Override // qy2
+    public oy2 get(py2 py2Var) {
+        return kje.a(this, py2Var);
     }
 
-    @Override // vx2
-    public final wx2 getKey() {
+    @Override // oy2
+    public final py2 getKey() {
         return this.a;
     }
 
-    @Override // xx2
-    public xx2 minusKey(wx2 wx2Var) {
-        return cie.b(this, wx2Var);
+    @Override // qy2
+    public qy2 minusKey(py2 py2Var) {
+        return kje.b(this, py2Var);
     }
 
-    @Override // xx2
-    public final xx2 plus(xx2 xx2Var) {
-        return cie.c(this, xx2Var);
+    @Override // qy2
+    public final qy2 plus(qy2 qy2Var) {
+        return kje.c(this, qy2Var);
     }
 }

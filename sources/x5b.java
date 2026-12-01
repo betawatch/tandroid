@@ -1,22 +1,15 @@
 // default package
 
-import android.graphics.drawable.Drawable;
+import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public abstract class x5b extends Drawable {
-    public final void a() {
-        sh2 d = sh2.d();
-        sh2.c();
-        d.d.add(this);
-    }
-
-    public abstract void c(boolean z);
-
-    public abstract void d();
-
-    public abstract void e();
-
-    public void b(int i) {
+public final class x5b extends g6b {
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (getTranslationY() != 0.0f) {
+            canvas.drawColor(ctb.w0(null, ctb.d6, false));
+        }
+        super.onDraw(canvas);
     }
 }

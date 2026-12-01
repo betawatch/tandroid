@@ -1,47 +1,54 @@
 // default package
 
+import android.content.Intent;
 import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class qpc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ VoIPService b;
-    public final /* synthetic */ TLRPC.TL_error c;
-    public final /* synthetic */ TLObject d;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class qpc implements n4 {
+    public final /* synthetic */ spc a;
 
-    public /* synthetic */ qpc(VoIPService voIPService, TLObject tLObject, TLRPC.TL_error tL_error) {
-        this.a = (byte) 2;
-        this.b = voIPService;
-        this.d = tLObject;
-        this.c = tL_error;
+    public qpc(spc spcVar) {
+        this.a = spcVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_error tL_error = this.c;
-        TLObject tLObject = this.d;
-        VoIPService voIPService = this.b;
-        switch (b) {
-            case 0:
-                voIPService.lambda$acceptIncomingCall$98(tL_error, tLObject);
-                break;
-            case 1:
-                voIPService.lambda$processAcceptedCall$22(tL_error, tLObject);
-                break;
-            default:
-                voIPService.lambda$startGroupCheckShortpoll$64(tLObject, tL_error);
-                break;
+    public final void a() {
+        spc spcVar = this.a;
+        byte b = 1;
+        if (spcVar.p0 != 17) {
+            if (spcVar.b.checkSelfPermission("android.permission.RECORD_AUDIO") != 0) {
+                spcVar.b.requestPermissions(new String[]{"android.permission.RECORD_AUDIO"}, 101);
+                return;
+            } else {
+                if (VoIPService.getSharedState() != null) {
+                    spcVar.i(new kpc(this, b));
+                    return;
+                }
+                return;
+            }
+        }
+        Intent intent = new Intent(spcVar.b, (Class<?>) VoIPService.class);
+        intent.putExtra("user_id", spcVar.d.id);
+        intent.putExtra("is_outgoing", true);
+        intent.putExtra("start_incall_activity", false);
+        intent.putExtra("video_call", spcVar.U0);
+        intent.putExtra("can_video_call", spcVar.U0);
+        intent.putExtra("account", spcVar.a);
+        try {
+            spcVar.b.startService(intent);
+        } catch (Throwable th) {
+            ae4.g(th, true);
         }
     }
 
-    public /* synthetic */ qpc(VoIPService voIPService, TLRPC.TL_error tL_error, TLObject tLObject, byte b) {
-        this.a = b;
-        this.b = voIPService;
-        this.c = tL_error;
-        this.d = tLObject;
+    public final void b() {
+        spc spcVar = this.a;
+        if (spcVar.p0 == 17) {
+            spcVar.u0.b();
+        } else if (VoIPService.getSharedState() != null) {
+            VoIPService.getSharedState().declineIncomingCall();
+        } else {
+            spcVar.u0.b();
+        }
     }
 }

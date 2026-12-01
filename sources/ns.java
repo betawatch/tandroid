@@ -1,142 +1,108 @@
 // default package
 
-import java.lang.reflect.Array;
-import java.util.Collection;
 import java.util.Iterator;
-import java.util.Set;
+import java.util.Map;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class ns implements Set {
-    public final /* synthetic */ ps a;
+public final class ns implements Iterator, Map.Entry {
+    public int a;
+    public int b = -1;
+    public boolean c;
+    public final /* synthetic */ os d;
 
-    public ns(ps psVar) {
-        this.a = psVar;
+    public ns(os osVar) {
+        this.d = osVar;
+        this.a = osVar.c - 1;
     }
 
-    @Override // java.util.Set, java.util.Collection
-    public final boolean add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Set, java.util.Collection
-    public final boolean addAll(Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Set, java.util.Collection
-    public final void clear() {
-        this.a.clear();
-    }
-
-    @Override // java.util.Set, java.util.Collection
-    public final boolean contains(Object obj) {
-        return this.a.containsKey(obj);
-    }
-
-    @Override // java.util.Set, java.util.Collection
-    public final boolean containsAll(Collection collection) {
-        return this.a.j(collection);
-    }
-
-    @Override // java.util.Set, java.util.Collection
+    @Override // java.util.Map.Entry
     public final boolean equals(Object obj) {
-        ps psVar = this.a;
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof Set)) {
+        if (!this.c) {
+            qmb.g("This container does not support retaining Map.Entry objects");
             return false;
         }
-        Set set = (Set) obj;
-        try {
-            if (psVar.c == set.size()) {
-                return psVar.j(set);
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            int i = this.b;
+            os osVar = this.d;
+            if (vu5.a(key, osVar.f(i)) && vu5.a(entry.getValue(), osVar.i(this.b))) {
+                return true;
             }
-            return false;
-        } catch (ClassCastException | NullPointerException unused) {
-            return false;
         }
+        return false;
     }
 
-    @Override // java.util.Set, java.util.Collection
+    @Override // java.util.Map.Entry
+    public final Object getKey() {
+        if (this.c) {
+            return this.d.f(this.b);
+        }
+        qmb.g("This container does not support retaining Map.Entry objects");
+        return null;
+    }
+
+    @Override // java.util.Map.Entry
+    public final Object getValue() {
+        if (this.c) {
+            return this.d.i(this.b);
+        }
+        qmb.g("This container does not support retaining Map.Entry objects");
+        return null;
+    }
+
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return this.b < this.a;
+    }
+
+    @Override // java.util.Map.Entry
     public final int hashCode() {
-        ps psVar = this.a;
-        int i = 0;
-        for (int i2 = psVar.c - 1; i2 >= 0; i2--) {
-            Object f = psVar.f(i2);
-            i += f == null ? 0 : f.hashCode();
+        if (!this.c) {
+            qmb.g("This container does not support retaining Map.Entry objects");
+            return 0;
         }
-        return i;
+        int i = this.b;
+        os osVar = this.d;
+        Object f = osVar.f(i);
+        Object i2 = osVar.i(this.b);
+        return (f == null ? 0 : f.hashCode()) ^ (i2 != null ? i2.hashCode() : 0);
     }
 
-    @Override // java.util.Set, java.util.Collection
-    public final boolean isEmpty() {
-        return this.a.isEmpty();
-    }
-
-    @Override // java.util.Set, java.util.Collection, java.lang.Iterable
-    public final Iterator iterator() {
-        return new ms(this.a, (byte) 0);
-    }
-
-    @Override // java.util.Set, java.util.Collection
-    public final boolean remove(Object obj) {
-        ps psVar = this.a;
-        int d = psVar.d(obj);
-        if (d < 0) {
-            return false;
+    @Override // java.util.Iterator
+    public final Object next() {
+        if (!hasNext()) {
+            b95.m();
+            return null;
         }
-        psVar.g(d);
-        return true;
+        this.b++;
+        this.c = true;
+        return this;
     }
 
-    @Override // java.util.Set, java.util.Collection
-    public final boolean removeAll(Collection collection) {
-        return this.a.k(collection);
+    @Override // java.util.Iterator
+    public final void remove() {
+        if (!this.c) {
+            qmb.c();
+            return;
+        }
+        this.d.g(this.b);
+        this.b--;
+        this.a--;
+        this.c = false;
     }
 
-    @Override // java.util.Set, java.util.Collection
-    public final boolean retainAll(Collection collection) {
-        ps psVar = this.a;
-        int i = psVar.c;
-        for (int i2 = i - 1; i2 >= 0; i2--) {
-            if (!collection.contains(psVar.f(i2))) {
-                psVar.g(i2);
-            }
+    @Override // java.util.Map.Entry
+    public final Object setValue(Object obj) {
+        if (this.c) {
+            return this.d.h(this.b, obj);
         }
-        return i != psVar.c;
+        qmb.g("This container does not support retaining Map.Entry objects");
+        return null;
     }
 
-    @Override // java.util.Set, java.util.Collection
-    public final int size() {
-        return this.a.c;
-    }
-
-    @Override // java.util.Set, java.util.Collection
-    public final Object[] toArray(Object[] objArr) {
-        ps psVar = this.a;
-        int i = psVar.c;
-        if (objArr.length < i) {
-            objArr = (Object[]) Array.newInstance(objArr.getClass().getComponentType(), i);
-        }
-        for (int i2 = 0; i2 < i; i2++) {
-            objArr[i2] = psVar.f(i2);
-        }
-        if (objArr.length > i) {
-            objArr[i] = null;
-        }
-        return objArr;
-    }
-
-    @Override // java.util.Set, java.util.Collection
-    public final Object[] toArray() {
-        ps psVar = this.a;
-        int i = psVar.c;
-        Object[] objArr = new Object[i];
-        for (int i2 = 0; i2 < i; i2++) {
-            objArr[i2] = psVar.f(i2);
-        }
-        return objArr;
+    public final String toString() {
+        return getKey() + "=" + getValue();
     }
 }

@@ -1,27 +1,39 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class bea {
-    public static final bea a;
-    public static final bea b;
-    public static final /* synthetic */ bea[] c;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.SessionsActivity;
 
-    static {
-        bea beaVar = new bea("CRASHLYTICS", 0);
-        a = beaVar;
-        bea beaVar2 = new bea("PERFORMANCE", 1);
-        b = beaVar2;
-        c = new bea[]{beaVar, beaVar2, new bea("MATT_SAYS_HI", 2)};
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class bea implements View.OnClickListener {
+    public final /* synthetic */ rfa a;
+    public final /* synthetic */ TLRPC.TL_authorization b;
+    public final /* synthetic */ SessionsActivity c;
+    public final /* synthetic */ cea d;
+
+    public bea(cea ceaVar, rfa rfaVar, TLRPC.TL_authorization tL_authorization, SessionsActivity sessionsActivity) {
+        this.d = ceaVar;
+        this.a = rfaVar;
+        this.b = tL_authorization;
+        this.c = sessionsActivity;
     }
 
-    public static bea valueOf(String str) {
-        return (bea) Enum.valueOf(bea.class, str);
-    }
-
-    public static bea[] values() {
-        return (bea[]) c.clone();
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(this.d.i1.getParentActivity());
+        String M0 = ve6.M0(2131743849, null);
+        hd hdVar = alertDialog$Builder.a;
+        hdVar.U = M0;
+        hdVar.S = ve6.M0(2131754058, null);
+        alertDialog$Builder.j(ve6.M0(2131743854, null), new x88((Object) this, (Object) this.a, (Object) this.b, (byte) 12));
+        alertDialog$Builder.g(ve6.M0(2131752562, null), null);
+        this.c.showDialog(hdVar);
+        TextView textView = (TextView) hdVar.c(-1);
+        if (textView != null) {
+            aub.X(textView, ctb.q7, null);
+        }
     }
 }

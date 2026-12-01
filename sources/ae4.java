@@ -1,42 +1,224 @@
 // default package
 
-import android.text.TextUtils;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Typeface;
+import android.os.Debug;
+import android.util.Log;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.OutputStreamWriter;
+import java.util.ArrayList;
+import java.util.Locale;
+import org.telegram.messenger.a;
+import org.telegram.messenger.time.FastDateFormat;
+import org.telegram.messenger.video.MediaCodecVideoConvertor;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
 public final class ae4 {
-    public final int a;
-    public final TLRPC.Document b;
-    public final String c;
-    public final a77 d;
-    public final String e;
-    public boolean f;
+    public static boolean j = false;
+    public static volatile ae4 k;
+    public static long l;
+    public OutputStreamWriter a;
+    public FastDateFormat b;
+    public FastDateFormat c;
+    public aq3 d;
+    public File e;
+    public File f;
     public boolean g;
+    public OutputStreamWriter h;
+    public File i;
 
-    public ae4(int i, a77 a77Var, TLRPC.Document document, String str) {
-        this.a = i;
-        this.d = a77Var;
-        this.b = document;
-        this.c = str;
-        this.e = TextUtils.isEmpty(str) ? zc4.s(null, document) : str;
-        a();
+    public static void a() {
+        File[] listFiles;
+        h();
+        File P0 = gl.P0();
+        if (P0 == null || (listFiles = P0.listFiles()) == null) {
+            return;
+        }
+        for (File file : listFiles) {
+            if ((j().e == null || !file.getAbsolutePath().equals(j().e.getAbsolutePath())) && (j().f == null || !file.getAbsolutePath().equals(j().f.getAbsolutePath()))) {
+                j();
+                file.delete();
+            }
+        }
     }
 
-    public final void a() {
-        boolean z = false;
-        String str = this.c;
-        boolean t = str != null ? dp1.t(str) : false;
-        int i = this.a;
-        if (!t) {
-            zc4.H(i);
-            t = zc4.J(this.b).exists();
+    public static void b(String str) {
+        if (r11.a) {
+            h();
+            Log.d("tmessages", str);
+            if (j().a != null) {
+                j().d.c(new uv2(str, (byte) 4));
+            }
         }
-        this.f = t;
-        String str2 = this.e;
-        if (!TextUtils.isEmpty(str2) && zc4.H(i).T(str2)) {
-            z = true;
+    }
+
+    public static void c(boolean z) {
+        if (z || System.currentTimeMillis() - l >= 30000) {
+            l = System.currentTimeMillis();
+            try {
+                Debug.dumpHprofData(new File(gl.P0(), j().b.format(System.currentTimeMillis()) + "_heap.hprof").getAbsolutePath());
+            } catch (Exception e) {
+                g(e, true);
+            }
         }
-        this.g = z;
+    }
+
+    public static void d(String str) {
+        if (r11.a) {
+            h();
+            Log.e("tmessages", str);
+            if (j().a != null) {
+                j().d.c(new uv2(str, (byte) 3));
+            }
+        }
+    }
+
+    public static void e(String str, Throwable th) {
+        if (r11.a) {
+            h();
+            Log.e("tmessages", str, th);
+            if (j().a != null) {
+                j().d.c(new i14(str, th, (byte) 20));
+            }
+        }
+    }
+
+    public static void f(Throwable th) {
+        g(th, true);
+    }
+
+    public static void g(Throwable th, boolean z) {
+        if (r11.a) {
+            if (!(th instanceof InterruptedException) && !(th instanceof MediaCodecVideoConvertor.ConversionCanceledException) && !(th instanceof zd4) && z) {
+                Typeface typeface = gl.a;
+                a.a(th);
+            }
+            byte b = 0;
+            if (th.getMessage() != null && th.getMessage().contains("disk image is malformed") && !j) {
+                b("copy malformed files");
+                j = true;
+                File file = new File(a.h(), "malformed_database/");
+                file.mkdirs();
+                vi7 a0 = vi7.a0(bgc.t0);
+                ArrayList arrayList = new ArrayList();
+                arrayList.add(a0.c);
+                arrayList.add(a0.d);
+                arrayList.add(a0.e);
+                for (int i = 0; i < arrayList.size(); i++) {
+                    try {
+                        gl.E((File) arrayList.get(i), new File(file, ((File) arrayList.get(i)).getName()));
+                    } catch (IOException e) {
+                        g(e, true);
+                    }
+                }
+            }
+            h();
+            th.printStackTrace();
+            if (j().a != null) {
+                j().d.c(new yd4(th, b));
+            } else {
+                th.printStackTrace();
+            }
+        }
+    }
+
+    public static void h() {
+        j().k();
+    }
+
+    public static void i(Throwable th, boolean z) {
+        if (r11.a) {
+            if (th instanceof OutOfMemoryError) {
+                j();
+                c(false);
+            }
+            if (z && !(th instanceof InterruptedException) && !(th instanceof MediaCodecVideoConvertor.ConversionCanceledException) && !(th instanceof zd4)) {
+                Typeface typeface = gl.a;
+                a.a(th);
+            }
+            h();
+            th.printStackTrace();
+            if (j().a != null) {
+                j().d.c(new yd4(th, (byte) 1));
+            } else {
+                th.printStackTrace();
+            }
+        }
+    }
+
+    public static ae4 j() {
+        ae4 ae4Var;
+        ae4 ae4Var2 = k;
+        if (ae4Var2 != null) {
+            return ae4Var2;
+        }
+        synchronized (ae4.class) {
+            ae4Var = k;
+            if (ae4Var == null) {
+                ae4Var = new ae4();
+                ae4Var.a = null;
+                ae4Var.b = null;
+                ae4Var.c = null;
+                ae4Var.d = null;
+                ae4Var.e = null;
+                ae4Var.f = null;
+                ae4Var.h = null;
+                ae4Var.i = null;
+                k = ae4Var;
+                if (r11.a) {
+                    ae4Var.k();
+                }
+            }
+        }
+        return ae4Var;
+    }
+
+    public static void l(String str) {
+        if (r11.a) {
+            h();
+            Log.w("tmessages", str);
+            if (j().a != null) {
+                j().d.c(new uv2(str, (byte) 2));
+            }
+        }
+    }
+
+    public final void k() {
+        File P0;
+        if (this.g) {
+            return;
+        }
+        Locale locale = Locale.US;
+        this.b = FastDateFormat.getInstance("dd_MM_yyyy_HH_mm_ss.SSS", locale);
+        FastDateFormat fastDateFormat = FastDateFormat.getInstance("dd_MM_yyyy_HH_mm_ss", locale);
+        this.c = fastDateFormat;
+        String format = fastDateFormat.format(System.currentTimeMillis());
+        try {
+            P0 = gl.P0();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        if (P0 == null) {
+            return;
+        }
+        this.e = new File(P0, format + ".txt");
+        this.i = new File(P0, format + "_mtproto.txt");
+        try {
+            this.d = new aq3("logQueue");
+            this.e.createNewFile();
+            OutputStreamWriter outputStreamWriter = new OutputStreamWriter(new FileOutputStream(this.e));
+            this.a = outputStreamWriter;
+            outputStreamWriter.write("-----start log " + format + "-----\n");
+            this.a.flush();
+            OutputStreamWriter outputStreamWriter2 = new OutputStreamWriter(new FileOutputStream(this.i));
+            this.h = outputStreamWriter2;
+            outputStreamWriter2.write("-----start log " + format + "-----\n");
+            this.h.flush();
+        } catch (Exception e2) {
+            e2.printStackTrace();
+        }
+        this.g = true;
     }
 }

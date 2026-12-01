@@ -1,54 +1,48 @@
 // default package
 
-import android.app.Activity;
-import android.app.Application;
-import android.os.Bundle;
+import android.content.Context;
+import android.content.pm.PackageInfo;
+import android.os.Build;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class sea implements Application.ActivityLifecycleCallbacks {
-    public final rna a;
+public final class sea {
+    public static final sea a = new sea();
+    public static final uh4 b;
 
-    public sea(rna rnaVar) {
-        rnaVar.getClass();
-        this.a = rnaVar;
+    static {
+        xz5 xz5Var = new xz5();
+        xz5Var.a(rea.class, e80.a);
+        xz5Var.a(xea.class, f80.a);
+        xz5Var.a(z73.class, c80.a);
+        xz5Var.a(rr.class, b80.a);
+        xz5Var.a(xj.class, a80.a);
+        xz5Var.a(et8.class, d80.a);
+        xz5Var.d = true;
+        b = new uh4((Object) xz5Var, (byte) 12);
     }
 
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityCreated(Activity activity, Bundle bundle) {
-        activity.getClass();
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityDestroyed(Activity activity) {
-        activity.getClass();
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityPaused(Activity activity) {
-        activity.getClass();
-        this.a.a();
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityResumed(Activity activity) {
-        activity.getClass();
-        this.a.b();
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
-        activity.getClass();
-        bundle.getClass();
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityStarted(Activity activity) {
-        activity.getClass();
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityStopped(Activity activity) {
-        activity.getClass();
+    public static rr a(ik4 ik4Var) {
+        ik4Var.a();
+        Context context = ik4Var.a;
+        context.getClass();
+        String packageName = context.getPackageName();
+        PackageInfo packageInfo = context.getPackageManager().getPackageInfo(packageName, 0);
+        String valueOf = Build.VERSION.SDK_INT >= 28 ? String.valueOf(packageInfo.getLongVersionCode()) : String.valueOf(packageInfo.versionCode);
+        ik4Var.a();
+        String str = ik4Var.c.b;
+        str.getClass();
+        Build.MODEL.getClass();
+        Build.VERSION.RELEASE.getClass();
+        packageName.getClass();
+        String str2 = packageInfo.versionName;
+        if (str2 == null) {
+            str2 = valueOf;
+        }
+        Build.MANUFACTURER.getClass();
+        ik4Var.a();
+        et8 f = t4.f(context);
+        ik4Var.a();
+        return new rr(str, new xj(packageName, str2, valueOf, f, t4.c(context)));
     }
 }

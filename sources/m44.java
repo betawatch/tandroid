@@ -1,90 +1,93 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public abstract class m44 extends FrameLayout {
-    public boolean a;
-    public final l44 b;
-    public boolean c;
-    public float d;
-    public float e;
-    public boolean f;
+public final class m44 extends tec {
+    public final /* synthetic */ byte n3;
 
-    public m44(Context context, l44 l44Var) {
-        super(context);
-        this.b = l44Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ m44(Context context, int i, int i2, boolean z, lhc lhcVar, qhc qhcVar, rhc rhcVar, ysb ysbVar, int i3, int i4) {
+        super(context, i, i2, z, lhcVar, qhcVar, rhcVar, ysbVar, i3, i4);
+        this.n3 = (byte) 9;
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (this.a && (view instanceof g79)) {
-            return true;
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override // android.view.ViewGroup
-    public final void measureChildWithMargins(View view, int i, int i2, int i3, int i4) {
-        if (!(view instanceof ppb)) {
-            super.measureChildWithMargins(view, i, i2, i3, i4);
-            return;
-        }
-        ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) view.getLayoutParams();
-        view.measure(ViewGroup.getChildMeasureSpec(i, getPaddingRight() + getPaddingLeft() + marginLayoutParams.leftMargin + marginLayoutParams.rightMargin + i2, marginLayoutParams.width), 0);
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        l44 l44Var = this.b;
-        t44 J = l44Var.J();
-        if (J == null) {
-            return false;
-        }
-        if (motionEvent.getPointerCount() != 1) {
-            J.n = false;
-            J.r = true;
-            this.c = false;
-            this.f = true;
-            invalidate();
-            return true;
-        }
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked == 0) {
-            this.c = false;
-            J.n = false;
-            J.r = false;
-            this.d = motionEvent.getX();
-            this.e = motionEvent.getY();
-            this.f = false;
-            return true;
-        }
-        if (!this.f && actionMasked == 2) {
-            float x = motionEvent.getX();
-            float y = motionEvent.getY();
-            if (this.c || vxe.a(x, y, this.d, this.e) > hl.e) {
-                this.c = true;
-                J.n = true;
-                J.e(x - this.d, y - this.e);
-                this.d = x;
-                this.e = y;
+    @Override // tb9
+    public final boolean A1(View view) {
+        switch (this.n3) {
+            case 9:
+                if (view instanceof o7c) {
+                    o7c o7cVar = (o7c) view;
+                    if (o7cVar.K > 0.0f || o7cVar.N.d()) {
+                        return false;
+                    }
+                }
                 return true;
-            }
-        } else if (actionMasked == 1 || actionMasked == 3) {
-            J.n = false;
-            J.r = true;
-            if (!this.c) {
-                l44Var.d();
-            }
-            invalidate();
-            return false;
+            default:
+                return super.A1(view);
         }
-        return true;
+    }
+
+    @Override // tb9
+    public final Integer a1(int i) {
+        switch (this.n3) {
+            case 0:
+                fdc G = this.g3.G(i);
+                if (G == null || G.d != 2) {
+                    return super.a1(i);
+                }
+                return 0;
+            case 1:
+            default:
+                return super.a1(i);
+            case 2:
+                return 0;
+        }
+    }
+
+    @Override // tb9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.n3) {
+            case 1:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (gl.q.y * 0.35f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
+                break;
+            case 2:
+            default:
+                super.onMeasure(i, i2);
+                break;
+            case 3:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (gl.q.y * 0.35f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
+                break;
+            case 4:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (gl.q.y * 0.35f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
+                break;
+            case 5:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (gl.q.y * 0.35f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
+                break;
+            case 6:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (gl.q.y * 0.35f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
+                break;
+            case 7:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (gl.q.y * 0.35f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
+                break;
+            case 8:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (gl.q.y * 0.35f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ m44(Context context, int i, int i2, boolean z, lhc lhcVar, qhc qhcVar, rhc rhcVar, ysb ysbVar, byte b) {
+        super(context, i, i2, z, lhcVar, qhcVar, rhcVar, ysbVar);
+        this.n3 = b;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ m44(e eVar, lhc lhcVar, qhc qhcVar, rhc rhcVar, byte b) {
+        super(eVar, lhcVar, qhcVar, rhcVar);
+        this.n3 = b;
     }
 }

@@ -1,182 +1,435 @@
 // default package
 
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.EditText;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.PasscodeActivity;
-import org.telegram.ui.TwoStepVerificationActivity;
+import android.graphics.RectF;
+import android.text.style.CharacterStyle;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ts0 implements View.OnFocusChangeListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-
-    public /* synthetic */ ts0(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class ts0 implements sc2 {
+    @Override // sc2
+    public final boolean A0(long j) {
+        return false;
     }
 
-    @Override // android.view.View.OnFocusChangeListener
-    public final void onFocusChange(View view, boolean z) {
-        float f;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ws0 ws0Var = ((at0) obj).W;
-                f = z ? 1.0f : 0.0f;
-                ws0Var.b(f, f, true);
-                break;
-            case 1:
-                ws0 ws0Var2 = ((kj1) obj).K0;
-                f = z ? 1.0f : 0.0f;
-                ws0Var2.b(f, f, true);
-                break;
-            case 2:
-                EditTextBoldCursor editTextBoldCursor = ((an2) obj).c;
-                if (!z && TextUtils.isEmpty(editTextBoldCursor.getText())) {
-                    editTextBoldCursor.setText("0");
-                    break;
-                }
-                break;
-            case 3:
-                EditTextBoldCursor editTextBoldCursor2 = ((bn2) obj).d;
-                if (!z && TextUtils.isEmpty(editTextBoldCursor2.getText())) {
-                    editTextBoldCursor2.setText("0");
-                    break;
-                }
-                break;
-            case 4:
-                x82 x82Var = (x82) obj;
-                if (!z) {
-                    x82Var.J();
-                    break;
-                } else {
-                    x82Var.K(true);
-                    Runnable runnable = x82Var.h2;
-                    if (runnable != null) {
-                        runnable.run();
-                        break;
-                    }
-                }
-                break;
-            case 5:
-                gk3 gk3Var = (gk3) obj;
-                if (z) {
-                    gk3Var.Z.b(true);
-                    break;
-                }
-                break;
-            case 6:
-                ak6 ak6Var = ((nh6) obj).a0;
-                if (z) {
-                    ak6Var.c.setEditText((EditText) view);
-                    ak6Var.c.setDispatchBackWhenEmpty(true);
-                    break;
-                }
-                break;
-            case 7:
-                nx7 nx7Var = (nx7) obj;
-                f = z ? 1.0f : 0.0f;
-                nx7Var.b(f, f, true);
-                break;
-            case 8:
-                nx7 nx7Var2 = ((vh6) obj).y;
-                f = z ? 1.0f : 0.0f;
-                nx7Var2.b(f, f, true);
-                break;
-            case 9:
-                nx7 nx7Var3 = ((ci6) obj).b;
-                f = z ? 1.0f : 0.0f;
-                nx7Var3.b(f, f, true);
-                break;
-            case 10:
-                ak6 ak6Var2 = ((fi6) obj).E;
-                if (z) {
-                    ak6Var2.c.setEditText((EditText) view);
-                    ak6Var2.c.setDispatchBackWhenEmpty(true);
-                    break;
-                }
-                break;
-            case 11:
-                nx7 nx7Var4 = ((pi6) obj).a;
-                f = z ? 1.0f : 0.0f;
-                nx7Var4.b(f, f, true);
-                break;
-            case 12:
-                ak6 ak6Var3 = ((dj6) obj).v0;
-                if (z) {
-                    ak6Var3.c.setEditText((EditText) view);
-                    ak6Var3.c.setDispatchBackWhenEmpty(true);
-                    break;
-                }
-                break;
-            case 13:
-                nx7 nx7Var5 = ((zj6) obj).e;
-                f = z ? 1.0f : 0.0f;
-                nx7Var5.b(f, f, true);
-                break;
-            case 14:
-                ((j97) obj).o1.c(z, !TextUtils.isEmpty(r5.p1.getText()));
-                break;
-            case 15:
-                ep7 ep7Var = (ep7) obj;
-                if (z && ep7Var.y != null) {
-                    ep7Var.Y0(true);
-                    ep7Var.y.setCloseButtonVisible(true);
-                    if (!ep7Var.y.r.isFocused()) {
-                        ep7Var.y.r.requestFocus();
-                    }
-                    hl.F3(ep7Var.y.r);
-                    break;
-                }
-                break;
-            case 16:
-                nx7 nx7Var6 = ((PasscodeActivity) obj).f;
-                f = z ? 1.0f : 0.0f;
-                nx7Var6.b(f, f, true);
-                break;
-            case 17:
-                ((aq9) obj).o(z);
-                break;
-            case 18:
-                ((z7a) obj).l1.c(z, !TextUtils.isEmpty(r5.m1.getText()));
-                break;
-            case 19:
-                fpb fpbVar = ((vub) obj).d;
-                if (!z) {
-                    fpbVar.setText(hl.T2(xd6.M0(2131743830, null)));
-                    break;
-                } else {
-                    fpbVar.setText(hl.T2(xd6.M0(2131743829, null)));
-                    break;
-                }
-            case 20:
-                nx7 nx7Var7 = ((TwoStepVerificationActivity) obj).w;
-                f = z ? 1.0f : 0.0f;
-                nx7Var7.b(f, f, true);
-                break;
-            default:
-                mzc mzcVar = (mzc) obj;
-                if (z) {
-                    mzcVar.setError(false);
-                    mzcVar.e();
-                    String lowerCase = mzcVar.a.getText().toString().trim().toLowerCase();
-                    if (lowerCase.isEmpty()) {
-                        mzcVar.a();
-                    } else {
-                        mzcVar.f(lowerCase);
-                    }
-                } else {
-                    mzcVar.a();
-                    if (!mzcVar.w && !mzcVar.b()) {
-                        mzcVar.setError(true);
-                    }
-                }
-                mzcVar.d();
-                break;
-        }
+    @Override // sc2
+    public final boolean D1(gm gmVar) {
+        return false;
+    }
+
+    @Override // sc2
+    public final boolean E(yc2 yc2Var, TLRPC.TodoItem todoItem) {
+        return false;
+    }
+
+    @Override // sc2
+    public final boolean J0(yc2 yc2Var, TLRPC.TodoItem todoItem, boolean z) {
+        return false;
+    }
+
+    @Override // sc2
+    public final boolean K() {
+        return false;
+    }
+
+    @Override // sc2
+    public final ri8 M1() {
+        return null;
+    }
+
+    @Override // sc2
+    public final boolean N() {
+        return false;
+    }
+
+    @Override // sc2
+    public final int O() {
+        return 0;
+    }
+
+    @Override // sc2
+    public final boolean O1(long j) {
+        return false;
+    }
+
+    @Override // sc2
+    public final String P0(yc2 yc2Var) {
+        return null;
+    }
+
+    @Override // sc2
+    public final int Q(yc2 yc2Var) {
+        return 0;
+    }
+
+    @Override // sc2
+    public final xv1 S() {
+        return null;
+    }
+
+    @Override // sc2
+    public final boolean S0(yc2 yc2Var, TL_iv.PageBlock pageBlock) {
+        return false;
+    }
+
+    @Override // sc2
+    public final boolean U1(a87 a87Var) {
+        return true;
+    }
+
+    @Override // sc2
+    public final boolean Y1(yc2 yc2Var, TLRPC.User user) {
+        return false;
+    }
+
+    @Override // sc2
+    public final boolean Z() {
+        return false;
+    }
+
+    @Override // sc2
+    public final boolean Z1(yc2 yc2Var) {
+        return false;
+    }
+
+    @Override // sc2
+    public final CharacterStyle a0(yc2 yc2Var) {
+        return null;
+    }
+
+    @Override // sc2
+    public final boolean b() {
+        return false;
+    }
+
+    @Override // sc2
+    public final boolean d0() {
+        return false;
+    }
+
+    @Override // sc2
+    public final boolean g() {
+        return true;
+    }
+
+    @Override // sc2
+    public final boolean l0(yc2 yc2Var, boolean z) {
+        return false;
+    }
+
+    @Override // sc2
+    public final boolean l1() {
+        return false;
+    }
+
+    @Override // sc2
+    public final /* synthetic */ boolean m1(a87 a87Var) {
+        return pp1.a(a87Var);
+    }
+
+    @Override // sc2
+    public final boolean m2(int i) {
+        return false;
+    }
+
+    @Override // sc2
+    public final boolean n1(yc2 yc2Var, int i) {
+        return false;
+    }
+
+    @Override // sc2
+    public final boolean n2(yc2 yc2Var, a87 a87Var) {
+        return false;
+    }
+
+    @Override // sc2
+    public final boolean p0(yc2 yc2Var, TLRPC.Chat chat) {
+        return false;
+    }
+
+    @Override // sc2
+    public final frb p2() {
+        return null;
+    }
+
+    @Override // sc2
+    public final String t(long j) {
+        return null;
+    }
+
+    @Override // sc2
+    public final boolean t0(yc2 yc2Var, TLRPC.PollAnswer pollAnswer) {
+        return false;
+    }
+
+    @Override // sc2
+    public final boolean x0(yc2 yc2Var) {
+        return false;
+    }
+
+    @Override // sc2
+    public final void x1(yc2 yc2Var, TLRPC.WebPage webPage, String str, boolean z) {
+        y01.u(yc2Var.getContext(), str);
+    }
+
+    @Override // sc2
+    public final boolean z1() {
+        return false;
+    }
+
+    @Override // sc2
+    public final void C1() {
+    }
+
+    @Override // sc2
+    public final void T0() {
+    }
+
+    @Override // sc2
+    public final void d() {
+    }
+
+    @Override // sc2
+    public final void g2() {
+    }
+
+    @Override // sc2
+    public final void h() {
+    }
+
+    @Override // sc2
+    public final void o2() {
+    }
+
+    @Override // sc2
+    public final void q() {
+    }
+
+    @Override // sc2
+    public final void s0() {
+    }
+
+    @Override // sc2
+    public final void A(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void F0(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void G(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void J1(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void L1(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void M0(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void P(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void Q0(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void Q1(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void R(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void T(a87 a87Var) {
+    }
+
+    @Override // sc2
+    public final void U0(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void X0(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void Y(int i) {
+    }
+
+    @Override // sc2
+    public final void Z0(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void e0(a87 a87Var) {
+    }
+
+    @Override // sc2
+    public final void h0(String str) {
+    }
+
+    @Override // sc2
+    public final void i2(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void k0(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void k1(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void l(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void q1(x77 x77Var) {
+    }
+
+    @Override // sc2
+    public final void q2(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void y1(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void B1(yc2 yc2Var, tq0 tq0Var) {
+    }
+
+    @Override // sc2
+    public final void D0(yc2 yc2Var, boolean z) {
+    }
+
+    @Override // sc2
+    public final void L0(yc2 yc2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+    }
+
+    @Override // sc2
+    public final void N1(String str, String str2) {
+    }
+
+    @Override // sc2
+    public final void P1(yc2 yc2Var, a88 a88Var) {
+    }
+
+    @Override // sc2
+    public final void U(yc2 yc2Var, TLRPC.MessageExtendedMedia messageExtendedMedia) {
+    }
+
+    @Override // sc2
+    public final void X1(yc2 yc2Var, TL_keyboard.KeyboardInlineButton keyboardInlineButton) {
+    }
+
+    @Override // sc2
+    public final void i0(yc2 yc2Var, int i) {
+    }
+
+    @Override // sc2
+    public final void m0(yc2 yc2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+    }
+
+    @Override // sc2
+    public final void o1(yc2 yc2Var, boolean z) {
+    }
+
+    @Override // sc2
+    public final void t1(yc2 yc2Var, int i) {
+    }
+
+    @Override // sc2
+    public final void v0(yc2 yc2Var, long j) {
+    }
+
+    @Override // sc2
+    public final void F(yc2 yc2Var, TLRPC.Document document, RectF rectF) {
+    }
+
+    @Override // sc2
+    public final void I1(yc2 yc2Var, TLObject tLObject, boolean z) {
+    }
+
+    @Override // sc2
+    public final void M(yc2 yc2Var, CharacterStyle characterStyle, boolean z) {
+    }
+
+    @Override // sc2
+    public final void N0(yc2 yc2Var, float f, float f2) {
+    }
+
+    @Override // sc2
+    public final void d2(yc2 yc2Var, float f, float f2) {
+    }
+
+    @Override // sc2
+    public final void i1(yc2 yc2Var, float f, float f2) {
+    }
+
+    @Override // sc2
+    public final void l2(yc2 yc2Var, boolean z, boolean z2) {
+    }
+
+    @Override // sc2
+    public final void o0(yc2 yc2Var, int i, int i2) {
+    }
+
+    @Override // sc2
+    public final void u(yc2 yc2Var, float f, float f2) {
+    }
+
+    @Override // sc2
+    public final void u1(yc2 yc2Var, boolean z, boolean z2) {
+    }
+
+    @Override // sc2
+    public final void W(yc2 yc2Var, TLRPC.User user, float f, float f2) {
+    }
+
+    @Override // sc2
+    public final void m(yc2 yc2Var, TLRPC.PollAnswer pollAnswer, TLRPC.MessageMedia messageMedia, int i) {
+    }
+
+    @Override // sc2
+    public final void r0(yc2 yc2Var, float f, float f2, boolean z) {
+    }
+
+    @Override // sc2
+    public final void z(yc2 yc2Var, TLRPC.User user, TLRPC.Document document, String str) {
+    }
+
+    @Override // sc2
+    public final void H(yc2 yc2Var, int i, float f, float f2, boolean z) {
+    }
+
+    @Override // sc2
+    public final void V0(yc2 yc2Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
+    }
+
+    @Override // sc2
+    public final void b1(yc2 yc2Var, ArrayList arrayList, int i, int i2, int i3) {
+    }
+
+    @Override // sc2
+    public final void W1(yc2 yc2Var, TLRPC.Chat chat, int i, float f, float f2, boolean z) {
+    }
+
+    @Override // sc2
+    public final void w1(a87 a87Var, String str, String str2, String str3, String str4, int i, int i2) {
     }
 }

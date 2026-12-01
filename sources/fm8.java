@@ -1,33 +1,196 @@
 // default package
 
+import android.app.Activity;
+import android.text.SpannableString;
+import android.view.KeyEvent;
+import android.view.View;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class fm8 {
-    public int a;
-    public ArrayList b;
-    public String c;
-    public final byte[] d;
-    public boolean e;
-    public int f = 10;
+public final class fm8 implements y24 {
+    public final /* synthetic */ lm8 a;
 
-    public fm8(TLRPC.TL_messages_votesList tL_messages_votesList, byte[] bArr) {
-        this.a = tL_messages_votesList.count;
-        this.b = tL_messages_votesList.votes;
-        this.c = tL_messages_votesList.next_offset;
-        this.d = bArr;
+    public fm8(lm8 lm8Var) {
+        this.a = lm8Var;
     }
 
-    public final int a() {
-        if (this.b.size() <= 15) {
-            return 0;
+    @Override // y24
+    public final boolean A() {
+        return false;
+    }
+
+    @Override // y24
+    public final long a() {
+        return 0L;
+    }
+
+    @Override // y24
+    public final boolean b() {
+        return false;
+    }
+
+    @Override // y24
+    public final boolean c() {
+        return false;
+    }
+
+    @Override // y24
+    public final int f() {
+        return 0;
+    }
+
+    @Override // y24
+    public final boolean h() {
+        return false;
+    }
+
+    @Override // y24
+    public final void j(int i) {
+        boolean z = i != 0;
+        lm8 lm8Var = this.a;
+        lm8Var.C0 = z;
+        lm8Var.e.requestLayout();
+    }
+
+    @Override // y24
+    public final boolean k() {
+        return false;
+    }
+
+    @Override // y24
+    public final boolean l() {
+        EditTextBoldCursor editField = this.a.c0.getEditField();
+        if (editField == null) {
+            return false;
         }
-        return this.e ? 1 : 2;
+        editField.dispatchKeyEvent(new KeyEvent(0, 67));
+        return true;
     }
 
-    public final int b() {
-        return this.e ? Math.min(this.f, this.b.size()) : this.b.size();
+    @Override // y24
+    public final void m(String str) {
+        EditTextBoldCursor editField = this.a.c0.getEditField();
+        if (editField == null) {
+            return;
+        }
+        int selectionEnd = editField.getSelectionEnd();
+        if (selectionEnd < 0) {
+            selectionEnd = 0;
+        }
+        try {
+            CharSequence m = zw3.m(str, editField.getPaint().getFontMetricsInt(), false, null, 0);
+            editField.setText(editField.getText().insert(selectionEnd, m));
+            int length = selectionEnd + m.length();
+            editField.setSelection(length, length);
+        } catch (Exception e) {
+            ae4.g(e, true);
+        }
+    }
+
+    @Override // y24
+    public final void n() {
+        ysb ysbVar;
+        lm8 lm8Var = this.a;
+        Activity parentActivity = lm8Var.getParentActivity();
+        ysbVar = ((e) lm8Var).resourceProvider;
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ysbVar, parentActivity);
+        String M0 = ve6.M0(2131752025, null);
+        hd hdVar = alertDialog$Builder.a;
+        hdVar.S = M0;
+        hdVar.U = ve6.M0(2131752026, null);
+        alertDialog$Builder.j(ve6.M0(2131752056, null), new d38(this, (byte) 11));
+        alertDialog$Builder.g(ve6.M0(2131752562, null), null);
+        alertDialog$Builder.o();
+    }
+
+    @Override // y24
+    public final float o() {
+        return 0.0f;
+    }
+
+    @Override // y24
+    public final void w(long j, TLRPC.Document document, String str, boolean z) {
+        lm8 lm8Var = this.a;
+        EditTextBoldCursor editField = lm8Var.c0.getEditField();
+        if (editField == null) {
+            return;
+        }
+        int selectionEnd = editField.getSelectionEnd();
+        if (selectionEnd < 0) {
+            selectionEnd = 0;
+        }
+        try {
+            SpannableString spannableString = new SpannableString(str);
+            gm gmVar = document != null ? new gm(document, editField.getPaint().getFontMetricsInt()) : new gm(j, editField.getPaint().getFontMetricsInt());
+            gmVar.cacheType = lm8Var.S.c;
+            spannableString.setSpan(gmVar, 0, spannableString.length(), 33);
+            editField.setText(editField.getText().insert(selectionEnd, spannableString));
+            int length = selectionEnd + spannableString.length();
+            editField.setSelection(length, length);
+        } catch (Exception e) {
+            ae4.g(e, true);
+        }
+    }
+
+    @Override // y24
+    public final boolean z() {
+        return this.a.C0;
+    }
+
+    @Override // y24
+    public final void g(fbc fbcVar) {
+    }
+
+    @Override // y24
+    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
+    }
+
+    @Override // y24
+    public final void p() {
+    }
+
+    @Override // y24
+    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
+    }
+
+    @Override // y24
+    public final void r(int i) {
+    }
+
+    @Override // y24
+    public final void s(ArrayList arrayList) {
+    }
+
+    @Override // y24
+    public final void t() {
+    }
+
+    @Override // y24
+    public final void v() {
+    }
+
+    @Override // y24
+    public final void y(long j) {
+    }
+
+    @Override // y24
+    public final void e(Object obj, Object obj2) {
+    }
+
+    @Override // y24
+    public final void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
+    }
+
+    @Override // y24
+    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
+    }
+
+    @Override // y24
+    public final void x(View view, TLRPC.Document document, String str, Object obj, w77 w77Var, boolean z, int i) {
     }
 }

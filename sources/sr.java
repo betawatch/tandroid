@@ -1,47 +1,60 @@
 // default package
 
-import android.os.Build;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class sr {
-    public final String a;
-    public final yj b;
+public final class sr extends BroadcastReceiver {
+    public final /* synthetic */ byte a;
 
-    public sr(String str, yj yjVar) {
-        String str2 = Build.MODEL;
-        String str3 = Build.VERSION.RELEASE;
-        str.getClass();
-        str2.getClass();
-        str3.getClass();
-        this.a = str;
-        this.b = yjVar;
+    public /* synthetic */ sr(byte b) {
+        this.a = b;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // android.content.BroadcastReceiver
+    public final void onReceive(Context context, Intent intent) {
+        switch (this.a) {
+            case 0:
+                try {
+                    a.c = a.e.getActiveNetworkInfo();
+                } catch (Throwable unused) {
+                }
+                boolean p = a.p();
+                for (int i = 0; i < 4; i++) {
+                    ConnectionsManager.getInstance(i).checkConnection();
+                    vd4.K.c(new agc((byte) 17, vd4.H(i), p));
+                }
+                break;
+            case 1:
+                mb6.h(intent);
+                break;
+            case 2:
+                if ("android.media.AUDIO_BECOMING_NOISY".equals(intent.getAction())) {
+                    MediaController.z().U(MediaController.z().v0, true);
+                    break;
+                }
+                break;
+            default:
+                if (intent.getAction().equals("android.intent.action.SCREEN_OFF")) {
+                    if (r11.a) {
+                        ae4.b("screen off");
+                    }
+                    ConnectionsManager.getInstance(bgc.t0).setAppPaused(true, true);
+                    a.w = false;
+                } else if (intent.getAction().equals("android.intent.action.SCREEN_ON")) {
+                    if (r11.a) {
+                        ae4.b("screen on");
+                    }
+                    ConnectionsManager.getInstance(bgc.t0).setAppPaused(false, true);
+                    a.w = true;
+                }
+                nr7.e().k(nr7.N4, new Object[0]);
+                break;
         }
-        if (!(obj instanceof sr)) {
-            return false;
-        }
-        sr srVar = (sr) obj;
-        if (!xt5.a(this.a, srVar.a)) {
-            return false;
-        }
-        String str = Build.MODEL;
-        if (!xt5.a(str, str)) {
-            return false;
-        }
-        String str2 = Build.VERSION.RELEASE;
-        return xt5.a(str2, str2) && this.b.equals(srVar.b);
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + ((jg6.b.hashCode() + ls2.j((((Build.MODEL.hashCode() + (this.a.hashCode() * 31)) * 31) + 48517567) * 31, 31, Build.VERSION.RELEASE)) * 31);
-    }
-
-    public final String toString() {
-        return "ApplicationInfo(appId=" + this.a + ", deviceModel=" + Build.MODEL + ", sessionSdkVersion=3.0.8, osVersion=" + Build.VERSION.RELEASE + ", logEnvironment=" + jg6.b + ", androidAppInfo=" + this.b + ')';
     }
 }

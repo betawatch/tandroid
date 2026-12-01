@@ -1,9 +1,153 @@
 // default package
 
-import java.util.Iterator;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public interface yba {
-    Iterator iterator();
+public final class yba {
+    public ArrayList A;
+    public ArrayList B;
+    public ArrayList C;
+    public ArrayList D;
+    public HashMap E;
+    public long F;
+    public int G;
+    public boolean H;
+    public boolean I;
+    public boolean J;
+    public Object K;
+    public final /* synthetic */ nca L;
+    public final long a;
+    public ArrayList b;
+    public TLObject c;
+    public TLObject d;
+    public byte e;
+    public String f;
+    public TLRPC.PhotoSize g;
+    public TLObject h;
+    public TLRPC.PhotoSize i;
+    public TLRPC.InputFile j;
+    public boolean k;
+    public String l;
+    public a87 m;
+    public TLRPC.EncryptedChat n;
+    public sjc o;
+    public boolean p;
+    public boolean q;
+    public boolean r;
+    public boolean[] s;
+    public TLRPC.InputMedia t;
+    public ArrayList u;
+    public ArrayList v;
+    public ArrayList w;
+    public ArrayList x;
+    public ArrayList y;
+    public ArrayList z;
+
+    public yba(nca ncaVar, long j) {
+        this.L = ncaVar;
+        this.a = j;
+    }
+
+    public final void a(TLObject tLObject, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, yba ybaVar, boolean z) {
+        zba zbaVar = new zba();
+        zbaVar.a = tLObject;
+        zbaVar.c = arrayList;
+        zbaVar.e = arrayList2;
+        zbaVar.g = ybaVar;
+        zbaVar.f = arrayList3;
+        zbaVar.i = z;
+        ArrayList arrayList4 = this.b;
+        if (arrayList4 == null) {
+            arrayList4 = new ArrayList();
+            this.b = arrayList4;
+        }
+        arrayList4.add(zbaVar);
+    }
+
+    public final void b(long j) {
+        this.e = (byte) 4;
+        this.F = j;
+        this.x = new ArrayList();
+        this.z = new ArrayList();
+        this.A = new ArrayList();
+        this.B = new ArrayList();
+        this.y = new ArrayList();
+        this.E = new HashMap();
+        this.u = new ArrayList();
+        this.v = new ArrayList();
+        this.w = new ArrayList();
+        this.C = new ArrayList();
+        this.D = new ArrayList();
+    }
+
+    public final void c() {
+        byte b = this.e;
+        int i = nr7.L;
+        nca ncaVar = this.L;
+        if (b == 4) {
+            for (int i2 = 0; i2 < this.x.size(); i2++) {
+                a87 a87Var = (a87) this.x.get(i2);
+                ncaVar.getMessagesStorage().N0(a87Var.r1 ? 1 : 0, a87Var.k);
+                TLRPC.Message message = a87Var.k;
+                message.send_state = 2;
+                message.errorAllowedPriceStars = 0L;
+                message.errorNewPriceStars = 0L;
+                ncaVar.getNotificationCenter().k(i, Integer.valueOf(a87Var.e1()));
+                ncaVar.c0(a87Var.e1());
+                ncaVar.i0(a87Var.e1(), this.H);
+            }
+            ncaVar.a.remove("group_" + this.F);
+        } else {
+            vi7 messagesStorage = ncaVar.getMessagesStorage();
+            a87 a87Var2 = this.m;
+            messagesStorage.N0(a87Var2.r1 ? 1 : 0, a87Var2.k);
+            TLRPC.Message message2 = this.m.k;
+            message2.send_state = 2;
+            message2.errorAllowedPriceStars = 0L;
+            message2.errorNewPriceStars = 0L;
+            ncaVar.getNotificationCenter().k(i, Integer.valueOf(this.m.e1()));
+            ncaVar.c0(this.m.e1());
+            ncaVar.i0(this.m.e1(), this.H);
+        }
+        d();
+    }
+
+    public final void d() {
+        ArrayList arrayList = this.b;
+        if (arrayList != null) {
+            byte b = this.e;
+            if (b == 4 || b == 0) {
+                int size = arrayList.size();
+                for (int i = 0; i < size; i++) {
+                    zba zbaVar = (zba) this.b.get(i);
+                    TLObject tLObject = zbaVar.a;
+                    boolean z = tLObject instanceof TLRPC.TL_messages_sendEncryptedMultiMedia;
+                    nca ncaVar = this.L;
+                    if (z) {
+                        ncaVar.getSecretChatHelper().k((TLRPC.TL_messages_sendEncryptedMultiMedia) zbaVar.a, this);
+                    } else if (tLObject instanceof TLRPC.TL_messages_sendMultiMedia) {
+                        ncaVar.O((TLRPC.TL_messages_sendMultiMedia) tLObject, zbaVar.c, zbaVar.e, zbaVar.f, zbaVar.g, zbaVar.i);
+                    } else {
+                        if (tLObject instanceof TLRPC.TL_messages_sendMedia) {
+                            TLRPC.TL_messages_sendMedia tL_messages_sendMedia = (TLRPC.TL_messages_sendMedia) tLObject;
+                            if (tL_messages_sendMedia.media instanceof TLRPC.TL_inputMediaPaidMedia) {
+                                ncaVar.O(tL_messages_sendMedia, zbaVar.c, zbaVar.e, zbaVar.f, zbaVar.g, zbaVar.i);
+                            } else {
+                                TLRPC.TL_messages_sendMedia tL_messages_sendMedia2 = (TLRPC.TL_messages_sendMedia) tLObject;
+                                if (tL_messages_sendMedia2.media instanceof TLRPC.TL_inputMediaPoll) {
+                                    ncaVar.O(tL_messages_sendMedia2, zbaVar.c, zbaVar.e, zbaVar.f, zbaVar.g, zbaVar.i);
+                                }
+                            }
+                        }
+                        ncaVar.M(tLObject, zbaVar.b, zbaVar.d, zbaVar.g, zbaVar.h, null, zbaVar.i);
+                    }
+                }
+                this.b = null;
+            }
+        }
+    }
 }

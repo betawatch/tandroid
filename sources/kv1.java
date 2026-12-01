@@ -1,72 +1,20 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public abstract class kv1 extends FrameLayout {
-    public final jv1 a;
-    public final zm5 b;
-    public View c;
-    public int d;
-    public boolean e;
+public final class kv1 extends AnimatorListenerAdapter {
+    public final /* synthetic */ tk7 a;
 
-    public kv1(Context context, zm5 zm5Var, Bundle bundle) {
-        super(context);
-        this.e = true;
-        this.b = zm5Var;
-        jv1 jv1Var = new jv1(this, bundle);
-        this.a = jv1Var;
-        jv1Var.ob = true;
+    public kv1(tk7 tk7Var) {
+        this.a = tk7Var;
     }
 
-    public void a() {
-        int i;
-        jv1 jv1Var = this.a;
-        if (jv1Var.onFragmentCreate()) {
-            this.c = jv1Var.fragmentView;
-            jv1Var.setParentLayout(this.b);
-            View view = this.c;
-            if (view == null) {
-                this.c = jv1Var.createView(getContext());
-            } else {
-                ViewGroup viewGroup = (ViewGroup) view.getParent();
-                if (viewGroup != null) {
-                    jv1Var.onRemoveFromParent();
-                    viewGroup.removeView(this.c);
-                }
-            }
-            yq1 yq1Var = jv1Var.A0;
-            if (yq1Var != null && (i = this.d) != 0) {
-                yq1Var.setPadding(0, i, 0, 0);
-            }
-            jv1Var.Fa();
-            addView(this.c, rwe.c(-1.0f, -1));
-            if (this.e) {
-                jv1Var.onResume();
-            }
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        a();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-    }
-
-    public void setTopPadding(int i) {
-        this.d = i;
-    }
-
-    public void b(boolean z) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        super.onAnimationEnd(animator);
+        this.a.q(1.0f);
     }
 }

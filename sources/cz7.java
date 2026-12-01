@@ -1,34 +1,51 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.database.DataSetObservable;
+import android.database.DataSetObserver;
+import android.view.View;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class cz7 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ h08 b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public abstract class cz7 {
+    public final DataSetObservable a = new DataSetObservable();
+    public DataSetObserver b;
 
-    public /* synthetic */ cz7(h08 h08Var, byte b) {
-        this.a = b;
-        this.b = h08Var;
+    public void a(hnc hncVar, Object obj) {
+        hncVar.removeView(((lv) obj).b);
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        h08 h08Var = this.b;
-        switch (b) {
-            case 0:
-                h08Var.j2.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 1:
-                h08Var.j2.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            default:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                h08Var.R1 = floatValue;
-                h08Var.P1.setTransitionProgress(floatValue);
-                break;
+    public abstract int b();
+
+    public int c(Object obj) {
+        return -1;
+    }
+
+    public CharSequence d(int i) {
+        return null;
+    }
+
+    public abstract Object e(hnc hncVar, int i);
+
+    public boolean f(View view, Object obj) {
+        return ((lv) obj).b == view;
+    }
+
+    public void g() {
+        synchronized (this) {
+            DataSetObserver dataSetObserver = this.b;
+            if (dataSetObserver != null) {
+                dataSetObserver.onChanged();
+            }
         }
+        this.a.notifyChanged();
+    }
+
+    public final void i(DataSetObserver dataSetObserver) {
+        synchronized (this) {
+            this.b = dataSetObserver;
+        }
+    }
+
+    public void h(int i) {
     }
 }

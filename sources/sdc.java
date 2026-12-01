@@ -1,23 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import java.io.FileOutputStream;
+import java.io.OutputStream;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class sdc extends ay2 {
-    public static final sdc c = new sdc();
+public final class sdc extends OutputStream {
+    public final FileOutputStream a;
 
-    @Override // ay2
-    public final void c(xx2 xx2Var, Runnable runnable) {
-        cd3.d.c.b(runnable, true);
+    public sdc(FileOutputStream fileOutputStream) {
+        this.a = fileOutputStream;
     }
 
-    @Override // ay2
-    public final ay2 e(int i) {
-        exe.a(i);
-        return i >= wnb.d ? this : super.e(i);
+    @Override // java.io.OutputStream, java.io.Flushable
+    public final void flush() {
+        this.a.flush();
     }
 
-    @Override // ay2
-    public final String toString() {
-        return "Dispatchers.IO";
+    @Override // java.io.OutputStream
+    public final void write(byte[] bArr) {
+        bArr.getClass();
+        this.a.write(bArr);
+    }
+
+    @Override // java.io.OutputStream
+    public final void write(int i) {
+        this.a.write(i);
+    }
+
+    @Override // java.io.OutputStream
+    public final void write(byte[] bArr, int i, int i2) {
+        bArr.getClass();
+        this.a.write(bArr, i, i2);
+    }
+
+    @Override // java.io.OutputStream, java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
     }
 }

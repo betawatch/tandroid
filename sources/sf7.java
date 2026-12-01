@@ -1,144 +1,42 @@
 // default package
 
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.SQLite.SQLiteException;
-import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.SerializedData;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class sf7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ uh7 b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ long d;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class sf7 {
+    public final String a;
+    public final String[] b;
+    public final String c;
+    public int d;
 
-    public /* synthetic */ sf7(uh7 uh7Var, int i, long j, byte b) {
-        this.a = b;
-        this.b = uh7Var;
-        this.c = i;
-        this.d = j;
+    public sf7(String str, String[] strArr, String str2) {
+        this.a = str;
+        this.b = strArr;
+        this.c = str2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        SQLitePreparedStatement sQLitePreparedStatement = null;
-        long j = this.d;
-        int i = this.c;
-        uh7 uh7Var = this.b;
-        try {
-            try {
-                try {
-                    switch (b) {
-                        case 0:
-                            uh7Var.A0(i, j);
-                            return;
-                        case 1:
-                            try {
-                                SQLiteDatabase sQLiteDatabase = uh7Var.b;
-                                Locale locale = Locale.US;
-                                sQLiteDatabase.executeFast("UPDATE dialogs SET ttl_period = " + i + " WHERE did = " + j).stepThis().dispose();
-                                return;
-                            } catch (SQLiteException e) {
-                                uh7Var.p(e, true);
-                                return;
-                            }
-                        case 2:
-                            try {
-                                sQLitePreparedStatement = uh7Var.b.executeFast("UPDATE chat_settings_v2 SET links = ? WHERE uid = ?");
-                                sQLitePreparedStatement.requery();
-                                sQLitePreparedStatement.bindInteger(1, i);
-                                sQLitePreparedStatement.bindLong(2, j);
-                                sQLitePreparedStatement.step();
-                                sQLitePreparedStatement.dispose();
-                            } catch (Exception e2) {
-                                uh7Var.p(e2, true);
-                                if (sQLitePreparedStatement != null) {
-                                    sQLitePreparedStatement.dispose();
-                                }
-                            }
-                            return;
-                        case 3:
-                            try {
-                                sQLitePreparedStatement = uh7Var.b.executeFast("UPDATE dialogs SET pinned = ? WHERE did = ?");
-                                sQLitePreparedStatement.bindInteger(1, i);
-                                sQLitePreparedStatement.bindLong(2, j);
-                                sQLitePreparedStatement.step();
-                                sQLitePreparedStatement.dispose();
-                            } catch (Exception e3) {
-                                uh7Var.p(e3, true);
-                                if (sQLitePreparedStatement != null) {
-                                    sQLitePreparedStatement.dispose();
-                                }
-                            }
-                            return;
-                        case 4:
-                            uh7Var.getClass();
-                            try {
-                                SQLiteDatabase sQLiteDatabase2 = uh7Var.b;
-                                Locale locale2 = Locale.US;
-                                sQLiteDatabase2.executeFast("UPDATE messages_v2 SET mention = 1, read_state = read_state & ~2 WHERE mid = " + i + " AND uid = " + j).stepThis().dispose();
-                                return;
-                            } catch (Exception e4) {
-                                uh7Var.p(e4, true);
-                                return;
-                            }
-                        case 5:
-                            try {
-                                SQLitePreparedStatement executeFast = uh7Var.b.executeFast("UPDATE dialogs SET pts = ? WHERE did = ?");
-                                executeFast.bindInteger(1, i);
-                                executeFast.bindLong(2, -j);
-                                executeFast.step();
-                                executeFast.dispose();
-                                return;
-                            } catch (Exception e5) {
-                                uh7Var.p(e5, true);
-                                return;
-                            }
-                        case 6:
-                            try {
-                                SQLiteDatabase sQLiteDatabase3 = uh7Var.b;
-                                Locale locale3 = Locale.US;
-                                sQLiteDatabase3.executeFast("DELETE FROM download_queue WHERE uid = " + j + " AND type = " + i).stepThis().dispose();
-                                return;
-                            } catch (Exception e6) {
-                                uh7Var.p(e6, true);
-                                return;
-                            }
-                        default:
-                            try {
-                                sQLitePreparedStatement = uh7Var.b.executeFast("UPDATE chat_settings_v2 SET online = ? WHERE uid = ?");
-                                sQLitePreparedStatement.requery();
-                                sQLitePreparedStatement.bindInteger(1, i);
-                                sQLitePreparedStatement.bindLong(2, j);
-                                sQLitePreparedStatement.step();
-                                sQLitePreparedStatement.dispose();
-                            } catch (Exception e7) {
-                                uh7Var.p(e7, true);
-                                if (sQLitePreparedStatement != null) {
-                                    sQLitePreparedStatement.dispose();
-                                }
-                            }
-                            return;
-                    }
-                } catch (Throwable th) {
-                    if (sQLitePreparedStatement != null) {
-                        sQLitePreparedStatement.dispose();
-                    }
-                    throw th;
-                }
-            } catch (Throwable th2) {
-                if (sQLitePreparedStatement != null) {
-                    sQLitePreparedStatement.dispose();
-                }
-                throw th2;
-            }
-        } catch (Throwable th3) {
-            if (sQLitePreparedStatement != null) {
-                sQLitePreparedStatement.dispose();
-            }
-            throw th3;
+    public final boolean equals(Object obj) {
+        if (obj instanceof sf7) {
+            return this.a.equals(((sf7) obj).a);
         }
+        return false;
+    }
+
+    public final String toString() {
+        SerializedData serializedData = new SerializedData();
+        serializedData.writeInt32(this.d);
+        serializedData.writeInt32(0);
+        serializedData.writeString(this.a);
+        String[] strArr = this.b;
+        serializedData.writeInt32(strArr != null ? strArr.length : 0);
+        if (strArr != null) {
+            for (String str : strArr) {
+                serializedData.writeString(str);
+            }
+        }
+        serializedData.writeString(this.c);
+        return Utilities.f(serializedData.toByteArray());
     }
 }

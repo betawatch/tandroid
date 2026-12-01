@@ -1,63 +1,47 @@
 // default package
 
-import j$.util.Objects;
+import android.media.session.MediaSession;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class s07 implements bz6 {
-    public final w07 a;
+public final class s07 implements Parcelable {
+    public static final Parcelable.Creator<s07> CREATOR = new q07((byte) 0);
+    public final rv6 a;
+    public final long b;
+    public MediaSession.QueueItem c;
 
-    public s07(w07 w07Var) {
-        this.a = w07Var;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public s07(rv6 rv6Var, long j) {
+        if (j == -1) {
+            ue6.j("Id cannot be QueueItem.UNKNOWN_ID");
+            throw null;
         }
-        if (obj == null || obj.getClass() != s07.class) {
-            return false;
-        }
-        return Objects.equals(this.a, ((s07) obj).a);
+        this.a = rv6Var;
+        this.b = j;
+        this.c = null;
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.a);
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
     }
 
-    @Override // bz6
-    public final void e() {
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("MediaSession.QueueItem { Description=");
+        sb.append(this.a);
+        sb.append(", Id=");
+        return sw6.q(sb, this.b, " }");
     }
 
-    @Override // bz6
-    public final void b(int i) {
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        this.a.writeToParcel(parcel, i);
+        parcel.writeLong(this.b);
     }
 
-    @Override // bz6
-    public final void a(int i, ada adaVar) {
-    }
-
-    @Override // bz6
-    public final void d(int i, z46 z46Var) {
-    }
-
-    @Override // bz6
-    public final void f(int i, jj8 jj8Var) {
-    }
-
-    @Override // bz6
-    public final void g(int i, zda zdaVar) {
-    }
-
-    @Override // bz6
-    public final void c(int i, int i2, int i3) {
-    }
-
-    @Override // bz6
-    public final void h(int i, uj8 uj8Var, jj8 jj8Var, boolean z, boolean z2) {
-    }
-
-    @Override // bz6
-    public final void i(int i, wda wdaVar, boolean z, boolean z2, int i2) {
+    public s07(Parcel parcel) {
+        this.a = rv6.CREATOR.createFromParcel(parcel);
+        this.b = parcel.readLong();
     }
 }

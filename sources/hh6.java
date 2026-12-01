@@ -1,106 +1,25 @@
 // default package
 
-import android.widget.FrameLayout;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public enum hh6 implements qu7 {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(0),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF3(2),
+    b(3);
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class hh6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nh6 b;
+    public final byte a;
 
-    public /* synthetic */ hh6(nh6 nh6Var, byte b) {
-        this.a = b;
-        this.b = nh6Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    hh6(int i) {
+        this.a = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = 0;
-        int i2 = 0;
-        r4 = false;
-        r4 = false;
-        boolean z = false;
-        nh6 nh6Var = this.b;
-        switch (b) {
-            case 0:
-                nh6Var.o();
-                break;
-            case 1:
-                nh6Var.postDelayed(new hh6(nh6Var, (byte) 2), 150L);
-                hh6 hh6Var = nh6Var.T;
-                nh6Var.removeCallbacks(hh6Var);
-                nh6Var.postDelayed(hh6Var, 3000L);
-                nh6Var.S = true;
-                break;
-            case 2:
-                lh6 lh6Var = nh6Var.a;
-                lh6Var.e = false;
-                lh6Var.f[0].requestFocus();
-                while (true) {
-                    yk2[] yk2VarArr = lh6Var.f;
-                    if (i >= yk2VarArr.length) {
-                        break;
-                    } else {
-                        yk2VarArr[i].A(0.0f);
-                        i++;
-                    }
-                }
-            case 3:
-                nh6Var.postDelayed(new hh6(nh6Var, (byte) 5), 150L);
-                break;
-            case 4:
-                mh6 mh6Var = nh6Var.R;
-                nh6Var.S = false;
-                int i3 = 0;
-                while (true) {
-                    yk2[] yk2VarArr2 = nh6Var.a.f;
-                    if (i3 >= yk2VarArr2.length) {
-                        if (mh6Var.getCurrentView() != nh6Var.e) {
-                            mh6Var.showNext();
-                            FrameLayout frameLayout = nh6Var.h;
-                            if (nh6Var.f.getVisibility() != 0 && nh6Var.a0.G != 3 && !nh6Var.Q) {
-                                z = true;
-                            }
-                            hl.U3(frameLayout, z, 1.0f, true, true);
-                            break;
-                        }
-                    } else {
-                        yk2VarArr2[i3].A(0.0f);
-                        i3++;
-                    }
-                }
-                break;
-            case 5:
-                lh6 lh6Var2 = nh6Var.a;
-                lh6Var2.e = false;
-                lh6Var2.f[0].requestFocus();
-                while (true) {
-                    yk2[] yk2VarArr3 = lh6Var2.f;
-                    if (i2 >= yk2VarArr3.length) {
-                        break;
-                    } else {
-                        yk2VarArr3[i2].A(0.0f);
-                        i2++;
-                    }
-                }
-            case 6:
-                nh6Var.p(true);
-                break;
-            case 7:
-                nh6Var.q();
-                break;
-            default:
-                s59 s59Var = nh6Var.x;
-                s59Var.getAnimatedDrawable().I(0, false, false);
-                s59Var.d();
-                lh6 lh6Var3 = nh6Var.a;
-                if (lh6Var3 != null && lh6Var3.f != null) {
-                    lh6Var3.setText("");
-                    lh6Var3.f[0].requestFocus();
-                    break;
-                }
-                break;
-        }
+    @Override // qu7
+    public final int a() {
+        return this.a;
     }
 }

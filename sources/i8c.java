@@ -1,44 +1,35 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
 public final /* synthetic */ class i8c implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ y8c b;
-    public final /* synthetic */ long c;
+    public final /* synthetic */ lhc b;
+    public final /* synthetic */ String c;
 
-    public /* synthetic */ i8c(y8c y8cVar, long j, byte b) {
+    public /* synthetic */ i8c(lhc lhcVar, String str, byte b) {
         this.a = b;
-        this.b = y8cVar;
-        this.c = j;
+        this.b = lhcVar;
+        this.c = str;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        long j = this.c;
-        y8c y8cVar = this.b;
+        String str = this.c;
+        lhc lhcVar = this.b;
         switch (b) {
             case 0:
-                lq7.f(y8cVar.currentAccount).k(lq7.O1, Long.valueOf(j));
+                lhcVar.a(str, Boolean.FALSE);
+                break;
+            case 1:
+                lhcVar.a(null, str);
+                break;
+            case 2:
+                lhcVar.a(null, str);
                 break;
             default:
-                ArrayList arrayList = (ArrayList) y8cVar.n.S.f(j);
-                if (arrayList != null) {
-                    ArrayList arrayList2 = new ArrayList();
-                    for (int i = 0; i < arrayList.size(); i++) {
-                        a77 a77Var = (a77) arrayList.get(i);
-                        if (a77Var == null || a77Var.k == null) {
-                            arrayList2.add(null);
-                        } else {
-                            arrayList2.add(y8cVar.getMessagesStorage().e0(a77Var.e1(), a77.B0(a77Var.k)));
-                        }
-                    }
-                    hl.d3(new ju6((Object) y8cVar, (Object) arrayList2, (Object) arrayList, (byte) 5));
-                    break;
-                }
+                lhcVar.a(null, str);
                 break;
         }
     }

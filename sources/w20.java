@@ -1,131 +1,87 @@
 // default package
 
-import java.util.HashMap;
-import org.telegram.utils.recorder.audio.c;
+import android.os.SystemClock;
+import android.text.TextUtils;
+import android.util.Log;
+import java.io.File;
+import org.json.JSONException;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class w20 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ Object d;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class w20 implements xof {
+    public long a;
+    public Object b;
+    public Object c;
 
-    public /* synthetic */ w20(Object obj, long j, long j2, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = j;
-        this.c = j2;
+    public w20(File file, long j, byte[] bArr) {
+        this.b = file;
+        this.a = j;
+        this.c = bArr == null ? null : (byte[]) bArr.clone();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        jdc jdcVar;
-        byte b = 1;
-        switch (this.a) {
-            case 0:
-                h30 h30Var = (h30) this.d;
-                long j = this.b;
-                long j2 = this.c;
-                if (h30Var.G == 7) {
-                    long j3 = ((j - j2) * 48000) / 1000;
-                    h30Var.p = j3;
-                    h30Var.r = 0L;
-                    h30Var.s = h30.r(j3);
-                    h30Var.i();
-                    break;
-                }
-                break;
-            case 1:
-                m20 m20Var = (m20) this.d;
-                long j4 = this.b;
-                long j5 = this.c;
-                h30 h30Var2 = (h30) m20Var.c;
-                if (j4 == h30Var2.o) {
-                    h30Var2.n = null;
-                    h30Var2.p += j5;
-                    h30Var2.q = 0L;
-                    h30Var2.i.removeCallbacks(h30Var2.D);
-                    int i = h30Var2.G;
-                    if (i != 10) {
-                        if (i != 9) {
-                            if (!h30Var2.v) {
-                                if (i == 4) {
-                                    f30 f30Var = h30Var2.z;
-                                    if (f30Var != null) {
-                                        long j6 = h30Var2.j();
-                                        h30Var2.r = 0L;
-                                        h30Var2.s = j6;
-                                        h30Var2.j.execute(new c(h30Var2, f30Var, b));
-                                        break;
-                                    } else {
-                                        h30Var2.g(new IllegalStateException("Output generation is missing"));
-                                        break;
-                                    }
-                                }
-                            } else {
-                                h30Var2.v = false;
-                                h30Var2.i();
-                                break;
-                            }
-                        } else {
-                            h30Var2.c();
-                            h30Var2.t();
-                            break;
-                        }
-                    } else {
-                        h30Var2.c();
-                        h30Var2.t();
-                        h30Var2.l("cancelled");
-                        break;
-                    }
-                }
-                break;
-            case 2:
-                ((n92) this.d).i0(this.b, this.c);
-                break;
-            case 3:
-                on3 on3Var = (on3) this.d;
-                long j7 = this.b;
-                on3Var.l(j7, Math.max(120L, this.c - j7));
-                break;
-            case 4:
-                ef7 ef7Var = (ef7) this.d;
-                long j8 = this.b;
-                long j9 = this.c;
-                ik6 ik6Var = ef7Var.J1;
-                HashMap hashMap = ef7Var.L1;
-                if (j8 == 0) {
-                    xe7 xe7Var = (xe7) ik6Var.f(j9);
-                    if (xe7Var != null) {
-                        ef7Var.P(xe7Var);
-                        ef7Var.I1.remove(xe7Var);
-                        ik6Var.l(j9);
-                        break;
-                    }
-                } else {
-                    String str = j9 + "_" + j8;
-                    xe7 xe7Var2 = (xe7) hashMap.get(str);
-                    if (xe7Var2 != null) {
-                        ef7Var.P(xe7Var2);
-                        ef7Var.K1.remove(xe7Var2);
-                        hashMap.remove(str);
-                        break;
-                    }
-                }
-                break;
-            default:
-                x1d x1dVar = (x1d) this.d;
-                long j10 = this.b;
-                long j11 = this.c;
-                x1dVar.h = j10;
-                x1dVar.n = j11;
-                wa waVar = x1dVar.a;
-                if (waVar != null && (jdcVar = waVar.g3) != null && waVar.H) {
-                    jdcVar.O(true);
-                    break;
-                }
-                break;
+    public static String b(long j, String str, String str2) {
+        try {
+            JSONObject jSONObject = new JSONObject();
+            jSONObject.put("token", str);
+            jSONObject.put("appVersion", str2);
+            jSONObject.put("timestamp", j);
+            return jSONObject.toString();
+        } catch (JSONException e) {
+            Log.w("FirebaseMessaging", "Failed to encode token: " + e);
+            return null;
         }
+    }
+
+    public static w20 c(String str) {
+        Object obj = null;
+        if (TextUtils.isEmpty(str)) {
+            return null;
+        }
+        if (!str.startsWith("{")) {
+            return new w20(0L, str, obj);
+        }
+        try {
+            JSONObject jSONObject = new JSONObject(str);
+            return new w20(jSONObject.getLong("timestamp"), jSONObject.getString("token"), jSONObject.getString("appVersion"));
+        } catch (JSONException e) {
+            Log.w("FirebaseMessaging", "Failed to parse token: " + e);
+            return null;
+        }
+    }
+
+    public final x20 a() {
+        Object obj;
+        if (!((cxb) this.b).p() && (obj = this.c) != null) {
+            x1f.f(((cxb) this.b).b(obj) != -1);
+        }
+        return new x20(this);
+    }
+
+    @Override // xof
+    public final px zza() {
+        exe exeVar = (exe) this.b;
+        uff uffVar = (uff) this.c;
+        long j = this.a;
+        ef4 ef4Var = new ef4();
+        ef4Var.c = dff.b;
+        mxd mxdVar = new mxd((byte) 11);
+        mxdVar.d = exeVar.e.a();
+        mxdVar.b = uffVar;
+        mxdVar.c = Long.valueOf((SystemClock.elapsedRealtime() - j) & Long.MAX_VALUE);
+        ef4Var.e = new tlf(mxdVar);
+        return new px(ef4Var, 0);
+    }
+
+    public w20() {
+        this.a = 0L;
+        this.b = cxb.a;
+        this.c = null;
+    }
+
+    public /* synthetic */ w20(long j, Object obj, Object obj2) {
+        this.b = obj;
+        this.c = obj2;
+        this.a = j;
     }
 }

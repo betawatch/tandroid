@@ -1,26 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class p70 {
-    public short a;
-    public short b;
-    public float c;
-    public long d;
-    public long e;
-    public long f;
-    public float g;
-    public int h;
+public final class p70 implements gv7 {
+    public static final p70 a = new p70();
+    public static final qc4 b = new qc4("eventsDroppedCount", m00.n(m00.m(f19.class, new ux(1))));
+    public static final qc4 c = new qc4("reason", m00.n(m00.m(f19.class, new ux(3))));
 
-    public final float a(long j) {
-        if (j < this.d) {
-            return 0.0f;
-        }
-        long j2 = this.f;
-        if (j2 < 0 || j < j2) {
-            return ca6.b((j - r0) / this.a, 0.0f, 1.0f) * 0.5f;
-        }
-        float f = this.g;
-        return (ca6.b((j - j2) / this.h, 0.0f, 1.0f) * f) + (1.0f - f);
+    @Override // u44
+    public final void a(Object obj, Object obj2) {
+        kh6 kh6Var = (kh6) obj;
+        hv7 hv7Var = (hv7) obj2;
+        hv7Var.g(b, kh6Var.a);
+        hv7Var.a(c, kh6Var.b);
     }
 }

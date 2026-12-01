@@ -1,63 +1,36 @@
 // default package
 
-import android.os.SystemClock;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.voip.VideoCapturerDevice;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.ui.LaunchActivity;
-import org.webrtc.RendererCommon;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class zu9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int[] b;
+    public final /* synthetic */ Runnable c;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class zu9 extends FrameLayout {
-    public final kqc a;
-    public boolean b;
-    public boolean c;
-    public final long d;
-    public final wk7 e;
-    public final /* synthetic */ av9 f;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zu9(av9 av9Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.f = av9Var;
-        this.c = true;
-        this.d = SystemClock.elapsedRealtime();
-        this.e = new wk7(this, (byte) 23);
-        setBackgroundColor(-16777216);
-        n91 n91Var = new n91(launchActivity);
-        addView(n91Var, rwe.c(-1.0f, -1));
-        kqc kqcVar = new kqc(launchActivity, false, false, false, false);
-        this.a = kqcVar;
-        RendererCommon.ScalingType scalingType = RendererCommon.ScalingType.SCALE_ASPECT_FILL;
-        jqc jqcVar = kqcVar.d;
-        jqcVar.setScalingType(scalingType);
-        kqcVar.b0 = (byte) 0;
-        jqcVar.setRotateTextureWithScreen(true);
-        jqcVar.b(VideoCapturerDevice.getEglBase().getEglBaseContext(), null);
-        View view = kqcVar.h;
-        if (view != null) {
-            view.setVisibility(8);
-        }
-        addView(kqcVar, rwe.c(-1.0f, -1));
-        ed2 c = av9.c();
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (c == null || sharedInstance == null || sharedInstance.getChat() == null) {
-            return;
-        }
-        sharedInstance.getAccount();
-        n91Var.a(sharedInstance.getChat());
+    public /* synthetic */ zu9(int[] iArr, Runnable runnable, byte b) {
+        this.a = b;
+        this.b = iArr;
+        this.c = runnable;
     }
 
-    public final void a() {
-        boolean a = this.f.b.a(this.d);
-        if (this.c == a) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 1;
+        Runnable runnable = this.c;
+        int[] iArr = this.b;
+        switch (b) {
+            case 0:
+                gl.d3(new zu9(iArr, runnable, b2));
+                break;
+            default:
+                int i = iArr[0] - 1;
+                iArr[0] = i;
+                if (i == 0 && runnable != null) {
+                    runnable.run();
+                    break;
+                }
+                break;
         }
-        this.c = a;
-        kqc kqcVar = this.a;
-        kqcVar.animate().cancel();
-        tn8.s(kqcVar.animate(), a ? 1.0f : 0.0f, 200L);
     }
 }

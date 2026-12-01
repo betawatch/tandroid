@@ -1,231 +1,125 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.ColorMatrix;
-import android.graphics.ColorMatrixColorFilter;
-import android.graphics.LinearGradient;
 import android.graphics.Paint;
 import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-import android.graphics.Shader;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.widget.FrameLayout;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.RadialProgress2;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class vb0 extends FrameLayout {
-    public final /* synthetic */ byte a = 0;
-    public int b;
+public final class vb0 extends View {
+    public tb0 a;
+    public final lm b;
     public boolean c;
-    public Object d;
-    public final Object e;
-    public Object f;
-    public Object h;
-
-    public vb0(Context context, trb trbVar) {
-        super(context);
-        this.b = hl.M(64.0f);
-        de0 de0Var = new de0(context);
-        this.d = de0Var;
-        de0Var.setAspectFit(true);
-        de0Var.setRoundRadius(hl.M(12.0f));
-        addView(de0Var, rwe.c(-1.0f, -1));
-        RadialProgress2 radialProgress2 = new RadialProgress2(this, trbVar);
-        this.e = radialProgress2;
-        radialProgress2.E = 0.0f;
-        radialProgress2.setIcon(10, false, false);
-        radialProgress2.setColors(1107296256, 1107296256, -1, -1);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        byte b = this.a;
-        float f = 1.0f;
-        Object obj = this.e;
-        final byte b2 = 0;
-        switch (b) {
-            case 0:
-                RadialProgress2 radialProgress2 = (RadialProgress2) obj;
-                super.dispatchDraw(canvas);
-                if (this.c) {
-                    Drawable t = ((de0) this.d).getImageReceiver().t();
-                    final byte b3 = 1;
-                    if ((t instanceof lm) && ((lm) t).d[4] > 0) {
-                        ValueAnimator valueAnimator = (ValueAnimator) this.h;
-                        if (valueAnimator != null) {
-                            valueAnimator.cancel();
-                            if ((radialProgress2.c ? radialProgress2.j : radialProgress2.i).w < 1.0f) {
-                                radialProgress2.o(true, 1.0f);
-                            }
-                            ValueAnimator ofFloat = ValueAnimator.ofFloat(((Float) ((ValueAnimator) this.h).getAnimatedValue()).floatValue(), 0.0f);
-                            this.f = ofFloat;
-                            ofFloat.addListener(new h0(this, (byte) 17));
-                            ((ValueAnimator) this.f).addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: ub0
-                                public final /* synthetic */ vb0 b;
-
-                                {
-                                    this.b = this;
-                                }
-
-                                @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                                public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
-                                    byte b4 = b2;
-                                    vb0 vb0Var = this.b;
-                                    switch (b4) {
-                                        case 0:
-                                            vb0Var.invalidate();
-                                            break;
-                                        default:
-                                            vb0Var.invalidate();
-                                            break;
-                                    }
-                                }
-                            });
-                            ((ValueAnimator) this.f).setDuration(250L);
-                            ((ValueAnimator) this.f).start();
-                        } else {
-                            this.c = false;
-                        }
-                    } else if (((ValueAnimator) this.h) == null) {
-                        ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
-                        this.h = ofFloat2;
-                        ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: ub0
-                            public final /* synthetic */ vb0 b;
-
-                            {
-                                this.b = this;
-                            }
-
-                            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                            public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
-                                byte b4 = b3;
-                                vb0 vb0Var = this.b;
-                                switch (b4) {
-                                    case 0:
-                                        vb0Var.invalidate();
-                                        break;
-                                    default:
-                                        vb0Var.invalidate();
-                                        break;
-                                }
-                            }
-                        });
-                        ((ValueAnimator) this.h).setStartDelay(250L);
-                        ((ValueAnimator) this.h).setDuration(250L);
-                        ((ValueAnimator) this.h).start();
-                    }
-                    ValueAnimator valueAnimator2 = (ValueAnimator) this.f;
-                    if (valueAnimator2 == null) {
-                        ValueAnimator valueAnimator3 = (ValueAnimator) this.h;
-                        if (valueAnimator3 != null) {
-                            radialProgress2.E = ((Float) valueAnimator3.getAnimatedValue()).floatValue();
-                            radialProgress2.draw(canvas);
-                            break;
-                        }
-                    } else {
-                        radialProgress2.E = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                        radialProgress2.draw(canvas);
-                        break;
-                    }
-                }
-                break;
-            default:
-                Paint paint = (Paint) obj;
-                nub nubVar = (nub) this.h;
-                otb otbVar = nubVar.a;
-                if (this.c) {
-                    RectF rectF = hl.P;
-                    rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-                    canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), lq7.d4, 31);
-                    xrb.s(this, nubVar.z0, otbVar);
-                    Paint d = otbVar.d("paintChatActionBackground");
-                    ColorFilter colorFilter = d.getColorFilter();
-                    d.setColorFilter((ColorMatrixColorFilter) this.f);
-                    dub dubVar = nubVar.z0;
-                    if (dubVar != null && (dubVar.getBackground() instanceof sj7) && nubVar.n1 < 0.0f) {
-                        f = 0.33f;
-                    }
-                    int alpha = d.getAlpha();
-                    d.setAlpha((int) (alpha * f));
-                    canvas.drawRect(rectF, d);
-                    d.setAlpha(alpha);
-                    d.setColorFilter(colorFilter);
-                    if (nubVar.O1) {
-                        float f2 = nubVar.p1;
-                        if (f2 > 0.0f) {
-                            canvas.drawColor(fn2.o(-16777216, (int) (f2 * 255.0f * nubVar.q1)));
-                        }
-                    }
-                    canvas.save();
-                    if (((LinearGradient) this.d) == null || this.b != getHeight()) {
-                        int height = getHeight();
-                        this.b = height;
-                        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, height, new int[]{-1, 0}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-                        this.d = linearGradient;
-                        paint.setShader(linearGradient);
-                    }
-                    canvas.drawRect(rectF, paint);
-                    canvas.restore();
-                    canvas.restore();
-                }
-                super.dispatchDraw(canvas);
-                break;
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 0:
-                super.onLayout(z, i, i2, i3, i4);
-                int width = getWidth() / 2;
-                int height = getHeight() / 2;
-                RadialProgress2 radialProgress2 = (RadialProgress2) this.e;
-                int i5 = this.b;
-                radialProgress2.p(width - i5, height - i5, width + i5, height + i5);
-                break;
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                break;
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 1:
-                super.onMeasure(i, i2);
-                for (int i3 = 0; i3 < getChildCount(); i3++) {
-                    View childAt = getChildAt(i3);
-                    if (childAt.getMeasuredWidth() > hl.M(420.0f)) {
-                        childAt.measure(View.MeasureSpec.makeMeasureSpec(hl.M(420.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(childAt.getMeasuredHeight(), TLObject.FLAG_30));
-                    }
-                }
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
-        }
-    }
+    public boolean d;
+    public final e45 e;
+    public Drawable f;
+    public Drawable h;
+    public boolean n;
+    public Paint r;
+    public Paint s;
+    public boolean w;
+    public final /* synthetic */ yb0 x;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vb0(nub nubVar, Context context, boolean z) {
+    public vb0(yb0 yb0Var, Context context) {
         super(context);
-        this.h = nubVar;
-        this.c = z;
-        Paint paint = new Paint(3);
-        this.e = paint;
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-        ColorMatrix colorMatrix = new ColorMatrix();
-        hl.i(colorMatrix, 0.4f);
-        hl.m2(colorMatrix, 0.65f);
-        this.f = new ColorMatrixColorFilter(colorMatrix);
+        this.x = yb0Var;
+        lm lmVar = new lm(400L, gl.H);
+        this.b = lmVar;
+        this.e = new e45();
+        lmVar.a = this;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:19:0x00b3, code lost:
+    
+        if (r14.n != (r14.d && r14.a == null)) goto L28;
+     */
+    @Override // android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onDraw(Canvas canvas) {
+        Paint paint;
+        super.onDraw(canvas);
+        float f = this.c ? 1.0f : 0.0f;
+        lm lmVar = this.b;
+        lmVar.e(false, f);
+        float measuredWidth = getMeasuredWidth() / 2.0f;
+        float measuredHeight = getMeasuredHeight() / 2.0f;
+        tb0 tb0Var = this.a;
+        if (tb0Var != null) {
+            int i = tb0Var.c;
+            int i2 = tb0Var.d;
+            int i3 = tb0Var.e;
+            int i4 = tb0Var.f;
+            e45 e45Var = this.e;
+            e45Var.d(i, i2, i3, i4);
+            e45Var.b(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+            paint = e45Var.c;
+        } else {
+            if (this.s == null) {
+                Paint paint2 = new Paint(1);
+                this.s = paint2;
+                paint2.setColor(ctb.w0(null, ctb.zf, false));
+            }
+            paint = this.s;
+        }
+        if (lmVar.c == 0.0f) {
+            canvas.drawCircle(measuredWidth, measuredHeight, gl.M(15.0f), paint);
+        } else {
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeWidth(gl.M(2.0f));
+            canvas.drawCircle(measuredWidth, measuredHeight, gl.O(13.5f), paint);
+            paint.setStyle(Paint.Style.FILL);
+            canvas.drawCircle(measuredWidth, measuredHeight, of4.A(1.0f, lmVar.c, gl.M(5.0f), gl.M(10.0f)), paint);
+        }
+        if (this.w) {
+            if (this.h != null) {
+            }
+            this.h = getContext().getResources().getDrawable(R.drawable.msg_mini_lock2).mutate();
+            boolean z = this.d && this.a == null;
+            this.n = z;
+            this.h.setColorFilter(new PorterDuffColorFilter(z ? ctb.w0(null, ctb.Bf, false) : -1, PorterDuff.Mode.SRC_IN));
+            this.h.setBounds((int) (measuredWidth - (r1.getIntrinsicWidth() / 2.0f)), (int) (measuredHeight - (this.h.getIntrinsicHeight() / 2.0f)), (int) ((this.h.getIntrinsicWidth() / 2.0f) + measuredWidth), (int) ((this.h.getIntrinsicHeight() / 2.0f) + measuredHeight));
+            float S1 = gl.S1(1.05f, 0.92f, lmVar.c);
+            canvas.save();
+            canvas.scale(S1, S1, measuredWidth, measuredHeight);
+            this.h.draw(canvas);
+            canvas.restore();
+            return;
+        }
+        if (this.d) {
+            if (this.a == null) {
+                if (this.f == null) {
+                    Drawable drawable = getContext().getDrawable(R.drawable.msg_filled_plus);
+                    this.f = drawable;
+                    drawable.setColorFilter(new PorterDuffColorFilter(ctb.w0(null, ctb.Bf, false), PorterDuff.Mode.MULTIPLY));
+                }
+                this.f.setBounds((int) (measuredWidth - (r1.getIntrinsicWidth() / 2.0f)), (int) (measuredHeight - (this.f.getIntrinsicHeight() / 2.0f)), (int) ((this.f.getIntrinsicWidth() / 2.0f) + measuredWidth), (int) ((this.f.getIntrinsicHeight() / 2.0f) + measuredHeight));
+                this.f.draw(canvas);
+                return;
+            }
+            if (this.r == null) {
+                Paint paint3 = new Paint(1);
+                this.r = paint3;
+                paint3.setColor(-1);
+            }
+            this.r.setAlpha(Math.round(Utilities.i(lmVar.c, 1.0f, 0.0f) * 255.0f));
+            canvas.drawCircle(measuredWidth, measuredHeight, gl.M(1.5f), this.r);
+            canvas.drawCircle(measuredWidth - (gl.M(5.0f) * lmVar.c), measuredHeight, gl.M(1.5f), this.r);
+            canvas.drawCircle((gl.M(5.0f) * lmVar.c) + measuredWidth, measuredHeight, gl.M(1.5f), this.r);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(this.x.Q, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(48.0f), TLObject.FLAG_30));
     }
 }

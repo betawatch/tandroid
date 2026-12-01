@@ -1,47 +1,76 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
+import android.util.Log;
+import java.util.List;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class grf extends c4 {
-    public static final Parcelable.Creator<grf> CREATOR = new bed((byte) 6);
-    public final int a;
-    public final boolean b;
-    public final boolean c;
+public final class grf {
+    public final Context a;
+    public int b;
+    public byte c = 0;
 
-    public grf(int i, boolean z, boolean z2) {
-        this.a = i;
-        this.b = z;
-        this.c = z2;
+    public grf(Context context) {
+        this.a = context;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    /* JADX WARN: Code restructure failed: missing block: B:18:0x0049, code lost:
+    
+        if (r0.isEmpty() == false) goto L23;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final synchronized int a() {
+        byte b = this.c;
+        if (b != 0) {
+            return b;
         }
-        if (!(obj instanceof grf)) {
-            return false;
+        Context context = this.a;
+        PackageManager packageManager = context.getPackageManager();
+        if (a9d.a(context).a.getPackageManager().checkPermission("com.google.android.c2dm.permission.SEND", "com.google.android.gms") == -1) {
+            Log.e("Metadata", "Google Play services missing or without correct permission.");
+            return 0;
         }
-        grf grfVar = (grf) obj;
-        return this.a == grfVar.a && this.b == grfVar.b && this.c == grfVar.c;
+        if (!p1f.a()) {
+            Intent intent = new Intent("com.google.android.c2dm.intent.REGISTER");
+            intent.setPackage("com.google.android.gms");
+            List<ResolveInfo> queryIntentServices = packageManager.queryIntentServices(intent, 0);
+            if (queryIntentServices != null) {
+            }
+        }
+        Intent intent2 = new Intent("com.google.iid.TOKEN_REQUEST");
+        intent2.setPackage("com.google.android.gms");
+        List<ResolveInfo> queryBroadcastReceivers = packageManager.queryBroadcastReceivers(intent2, 0);
+        if (queryBroadcastReceivers != null && !queryBroadcastReceivers.isEmpty()) {
+            r2 = 2;
+            this.c = r2;
+            return r2;
+        }
+        Log.w("Metadata", "Failed to resolve IID implementation package, falling back");
+        r2 = true == p1f.a() ? (byte) 2 : (byte) 1;
+        this.c = r2;
+        return r2;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), Boolean.valueOf(this.b), Boolean.valueOf(this.c)});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        u2f.q(parcel, 3, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        u2f.q(parcel, 4, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        u2f.s(parcel, r);
+    public final synchronized int b() {
+        PackageInfo packageInfo;
+        if (this.b == 0) {
+            try {
+                packageInfo = a9d.a(this.a).b(0, "com.google.android.gms");
+            } catch (PackageManager.NameNotFoundException e) {
+                Log.w("Metadata", "Failed to find package ".concat(e.toString()));
+                packageInfo = null;
+            }
+            if (packageInfo != null) {
+                this.b = packageInfo.versionCode;
+            }
+        }
+        return this.b;
     }
 }

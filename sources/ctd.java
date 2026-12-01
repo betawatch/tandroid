@@ -1,19 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class ctd implements cu7 {
-    public static final ctd a = new ctd();
+public final class ctd implements x0e {
+    public static final ctd b = new ctd(0);
+    public final /* synthetic */ byte a;
 
-    static {
-        irb.z(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, new jgd(1)), 2)), 3)));
+    public /* synthetic */ ctd(byte b2) {
+        this.a = b2;
     }
 
-    @Override // x34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // x0e
+    public final boolean zza(Class cls) {
+        switch (this.a) {
+            case 0:
+                return ftd.class.isAssignableFrom(cls);
+            default:
+                return false;
         }
-        throw null;
+    }
+
+    @Override // x0e
+    public final o4e zzb(Class cls) {
+        switch (this.a) {
+            case 0:
+                if (!ftd.class.isAssignableFrom(cls)) {
+                    String name = cls.getName();
+                    throw new IllegalArgumentException(name.length() != 0 ? "Unsupported message type: ".concat(name) : new String("Unsupported message type: "));
+                }
+                try {
+                    return (o4e) ftd.d(cls.asSubclass(ftd.class)).a(3);
+                } catch (Exception e) {
+                    String name2 = cls.getName();
+                    throw new RuntimeException(name2.length() != 0 ? "Unable to get message info for ".concat(name2) : new String("Unable to get message info for "), e);
+                }
+            default:
+                throw new IllegalStateException("This should never be called.");
+        }
     }
 }

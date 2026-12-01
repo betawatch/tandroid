@@ -1,45 +1,68 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
-import java.io.Serializable;
-import org.telegram.ui.ActionBar.a;
+import android.os.Bundle;
+import android.os.SystemClock;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class dfa implements lgc, mgc, qu7 {
-    public final /* synthetic */ mfa a;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class dfa {
+    public static final String e;
+    public static final String f;
+    public static final String g;
+    public static final String h;
+    public final int a;
+    public final Bundle b;
+    public final long c;
+    public final qea d;
 
-    public /* synthetic */ dfa(mfa mfaVar) {
-        this.a = mfaVar;
+    static {
+        String str = jhc.a;
+        e = "0";
+        f = "1";
+        g = "2";
+        h = "3";
     }
 
-    @Override // qu7
-    public final a7d O(View view, a7d a7dVar) {
-        os5 I0 = hl.I0(a7dVar, false);
-        int i = I0.d;
-        mfa mfaVar = this.a;
-        mfaVar.d0 = i;
-        int i2 = I0.b;
-        if (mfaVar.Q != null) {
-            int currentActionBarHeight = a.getCurrentActionBarHeight() + i2;
-            ViewGroup.LayoutParams layoutParams = mfaVar.Q.getLayoutParams();
-            if (layoutParams.height != currentActionBarHeight) {
-                layoutParams.height = currentActionBarHeight;
-                mfaVar.Q.setLayoutParams(layoutParams);
-            }
+    public dfa(int i, Bundle bundle, long j, qea qeaVar) {
+        boolean z = true;
+        if (qeaVar != null && i >= 0 && i != 1) {
+            z = false;
         }
-        eg0.g(mfaVar.c, i2, i, hl.M(12.0f), mfaVar.e0);
-        return a7d.b;
+        x1f.f(z);
+        this.a = i;
+        this.b = new Bundle(bundle);
+        this.c = j;
+        if (qeaVar == null && i < 0) {
+            qeaVar = new qea(i);
+        }
+        this.d = qeaVar;
     }
 
-    @Override // mgc
-    public final Boolean e(acc accVar, View view, Integer num, Float f, Float f2) {
-        return Boolean.valueOf(this.a.i0(accVar, view));
+    public static dfa a(Bundle bundle) {
+        qea qeaVar;
+        int i = bundle.getInt(e, -1);
+        Bundle o = jhc.o(bundle.getBundle(f));
+        long j = bundle.getLong(g, SystemClock.elapsedRealtime());
+        Bundle bundle2 = bundle.getBundle(h);
+        if (bundle2 != null) {
+            int i2 = bundle2.getInt(qea.d, 1000);
+            String string = bundle2.getString(qea.e, "");
+            Bundle o2 = jhc.o(bundle2.getBundle(qea.f));
+            if (o2 == null) {
+                o2 = Bundle.EMPTY;
+            }
+            qeaVar = new qea(string, i2, o2);
+        } else {
+            qeaVar = i != 0 ? new qea(i) : null;
+        }
+        qea qeaVar2 = qeaVar;
+        if (o == null) {
+            o = Bundle.EMPTY;
+        }
+        return new dfa(i, o, j, qeaVar2);
     }
 
-    @Override // lgc
-    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.h0((acc) obj);
+    public dfa(int i) {
+        this(i, Bundle.EMPTY, SystemClock.elapsedRealtime(), null);
     }
 }

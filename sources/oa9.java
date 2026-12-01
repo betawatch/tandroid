@@ -1,9 +1,22 @@
 // default package
 
+import android.os.Bundle;
 import java.util.ArrayList;
+import java.util.LinkedHashSet;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public abstract class oa9 {
-    public static final ArrayList a = new ArrayList();
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class oa9 implements ny9 {
+    public final LinkedHashSet a = new LinkedHashSet();
+
+    public oa9(no noVar) {
+        noVar.f("androidx.savedstate.Restarter", this);
+    }
+
+    @Override // ny9
+    public final Bundle c() {
+        Bundle bundle = new Bundle();
+        bundle.putStringArrayList("classes_to_restore", new ArrayList<>(this.a));
+        return bundle;
+    }
 }

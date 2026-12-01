@@ -1,30 +1,55 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class ila extends vma {
-    public final /* synthetic */ yma H;
+public final class ila extends xo {
+    public final /* synthetic */ gla c;
+    public final /* synthetic */ eoa d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ila(yma ymaVar, Context context) {
-        super(ymaVar, context, 0, false);
-        this.H = ymaVar;
+    public ila(eoa eoaVar, gla glaVar) {
+        this.d = eoaVar;
+        this.c = glaVar;
     }
 
-    @Override // vma, xa9
-    public final void f() {
-        super.f();
-        yma ymaVar = this.H;
-        tla P = ymaVar.P(8);
-        if (P != null && P.n.getVisibility() == 0) {
-            ymaVar.g0.f();
+    /* JADX WARN: Code restructure failed: missing block: B:12:0x003a, code lost:
+    
+        if (r4.getAdapter().d(r9) != 2) goto L11;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:4:0x0020, code lost:
+    
+        if (r4.d(r9) == 2) goto L21;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:5:0x003c, code lost:
+    
+        r1 = 1;
+     */
+    @Override // xo
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int i(int i) {
+        eoa eoaVar = this.d;
+        int[] iArr = eoaVar.p1;
+        uma umaVar = eoaVar.R;
+        gla glaVar = this.c;
+        int i2 = iArr[eoa.j0(glaVar.F) ? 1 : 0];
+        bc9 adapter = glaVar.h.getAdapter();
+        lma lmaVar = eoaVar.K;
+        if (adapter != lmaVar) {
+            int x1 = eoaVar.x1(glaVar.h.getAdapter());
+            jla jlaVar = glaVar.h;
+            if (x1 == -1) {
+                if (jlaVar.getAdapter() != umaVar) {
+                    i2 = glaVar.x.J;
+                } else if (glaVar.h.getAdapter() == umaVar && eoaVar.w1[5].a.isEmpty()) {
+                    i2 = glaVar.x.J;
+                } else {
+                    hla hlaVar = glaVar.x;
+                    hlaVar.z1();
+                    i2 = hlaVar.R.get(i);
+                }
+            }
         }
-        if (P != null) {
-            pka pkaVar = P.w;
-            s9b s9bVar = this.s;
-            pkaVar.e(s9bVar != null && (s9bVar.k() || (ymaVar.d0() && this.s.g() > 0)), true);
-        }
+        return Math.min(i2, glaVar.x.J);
     }
 }

@@ -1,16 +1,58 @@
 // default package
 
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+import android.text.TextPaint;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class w7c extends nta {
-    @Override // nta, android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        canvas.save();
-        canvas.translate(getPaddingLeft(), getPaddingTop());
-        rta.a(canvas, getLayout());
-        canvas.restore();
+public final class w7c extends Drawable {
+    public final r69 a;
+    public int b;
+    public final TextPaint c;
+
+    public w7c(TextPaint textPaint) {
+        in inVar = new in(this, (byte) 12);
+        this.c = textPaint;
+        float textSize = textPaint.getTextSize() * 0.89f;
+        r69 r69Var = new r69(R.raw.dots_loading, (int) textSize, (int) (textSize * 1.25f));
+        this.a = r69Var;
+        r69Var.setCallback(inVar);
+        r69Var.F(1);
+        r69Var.H((int) ((SystemClock.elapsedRealtime() / 16.0f) % 60.0f));
+        r69Var.E(true);
+        r69Var.start();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        int color = this.c.getColor();
+        int i = this.b;
+        r69 r69Var = this.a;
+        if (color != i) {
+            r69Var.a0 = true;
+            r69Var.L(color, "Comp 1");
+            r69Var.j();
+            r69Var.E(true);
+            r69Var.Q(0L);
+            this.b = color;
+        }
+        r69Var.draw(canvas);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

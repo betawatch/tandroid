@@ -1,15 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class mve {
-    public final v5f a;
-    public final bve b;
-    public final eue c;
+import java.util.ArrayList;
 
-    public /* synthetic */ mve(jwd jwdVar) {
-        this.a = (v5f) jwdVar.b;
-        this.b = (bve) jwdVar.c;
-        this.c = (eue) jwdVar.d;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public abstract class mve {
+    public static final Object a(Object obj, Object obj2) {
+        if (obj == null) {
+            return obj2;
+        }
+        if (obj instanceof ArrayList) {
+            ((ArrayList) obj).add(obj2);
+            return obj;
+        }
+        ArrayList arrayList = new ArrayList(4);
+        arrayList.add(obj);
+        arrayList.add(obj2);
+        return arrayList;
     }
 }

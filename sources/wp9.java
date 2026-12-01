@@ -1,133 +1,125 @@
 // default package
 
-import android.text.Editable;
-import org.telegram.tgnet.tl.TL_iv;
+import android.graphics.Typeface;
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class wp9 implements sj9 {
-    public final /* synthetic */ aq9 a;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class wp9 extends MetricAffectingSpan {
+    public final zp9 a;
+    public final int b;
+    public final boolean c;
+    public boolean d;
+    public int e;
 
-    public wp9(aq9 aq9Var) {
-        this.a = aq9Var;
+    public wp9(zp9 zp9Var, int i, boolean z) {
+        this.a = zp9Var;
+        this.b = i;
+        this.c = z;
     }
 
-    @Override // sj9
-    public final boolean E(tj9 tj9Var) {
-        tj9 tj9Var2 = this.a.f;
-        tj9Var2.O();
-        tj9Var2.setSelection(tj9Var2.length());
-        return true;
-    }
-
-    @Override // sj9
-    public final void K(CharSequence charSequence) {
-        xp9 xp9Var = this.a.E;
-        if (xp9Var != null) {
-            ol9 ol9Var = (ol9) xp9Var;
-            if (charSequence == null || charSequence.length() <= 0) {
-                return;
-            }
-            ol9Var.a.x4(charSequence.toString());
+    public final void a(TextPaint textPaint) {
+        Typeface o1;
+        int M;
+        int v0;
+        int i = this.b;
+        int i2 = i & 15;
+        if (i2 == 8) {
+            o1 = Typeface.MONOSPACE;
+        } else if (i2 == 11) {
+            o1 = gl.o();
+        } else if (i2 >= 1 && i2 <= 6) {
+            o1 = TLObject.hasFlag(i, 32) ? gl.o1("fonts/rmediumitalic.ttf") : gl.o();
+        } else if (TLObject.hasFlag(i, 256)) {
+            o1 = Typeface.MONOSPACE;
+        } else {
+            boolean hasFlag = TLObject.hasFlag(i, 16);
+            boolean z = TLObject.hasFlag(i, 32) || i2 == 12;
+            o1 = hasFlag ? z ? gl.o1("fonts/rmediumitalic.ttf") : gl.o() : z ? gl.o1("fonts/ritalic.ttf") : null;
         }
-    }
-
-    @Override // sj9
-    public final void M(Editable editable) {
-        aq9 aq9Var = this.a;
-        if (aq9Var.y != null) {
-            aq9Var.v();
-            xp9 xp9Var = aq9Var.E;
-            if (xp9Var != null) {
-                em9 em9Var = ((ol9) xp9Var).a;
-                rk9 rk9Var = em9Var.R3;
-                if (rk9Var != null) {
-                    rk9Var.g();
+        if (o1 != null) {
+            textPaint.setTypeface(o1);
+        }
+        int i3 = vja.S0;
+        if (i2 != 14 || !this.d) {
+            switch (i2) {
+                case 1:
+                    M = gl.M(i3 + 4);
+                    break;
+                case 2:
+                    M = gl.M(i3 + 2);
+                    break;
+                case 3:
+                    M = gl.M(i3 + 1);
+                    break;
+                case 4:
+                case 5:
+                case 6:
+                    M = gl.M(i3);
+                    break;
+                case 7:
+                case 13:
+                    M = gl.M(i3 - 2);
+                    break;
+                case 8:
+                    int i4 = i3 - 2;
+                    M = gl.M(Math.max(Math.min(10, i4), i4 - this.e));
+                    break;
+                case 9:
+                case 11:
+                case 12:
+                    M = gl.M(i3 - 2);
+                    break;
+                case 10:
+                    M = gl.M(i3 - 2);
+                    break;
+                case 14:
+                    M = gl.M(Math.max(8, i3 - 2));
+                    break;
+                case 15:
+                    M = gl.M(i3 - 2);
+                    break;
+                default:
+                    M = gl.M(i3);
+                    break;
+            }
+        } else {
+            M = gl.M(i3);
+        }
+        if (TLObject.hasFlag(i, 6144)) {
+            M -= gl.M(4.0f);
+        }
+        textPaint.setTextSize(M);
+        if (!this.c) {
+            textPaint.setFlags(TLObject.setFlag(TLObject.setFlag(textPaint.getFlags(), 8, TLObject.hasFlag(i, 64)), 16, TLObject.hasFlag(i, 128)));
+            if (i2 != 8) {
+                zp9 zp9Var = this.a;
+                if (i2 == 11) {
+                    v0 = ctb.v0(zp9Var.D() ? ctb.Tb : ctb.Nd, zp9Var.D);
+                } else if (i2 == 10) {
+                    v0 = ctb.p1(0.5f, ctb.v0(zp9Var.D() ? ctb.Wc : ctb.Vc, zp9Var.D));
+                } else {
+                    v0 = ctb.v0(zp9Var.D() ? ctb.Wc : ctb.Vc, zp9Var.D);
                 }
-                em9Var.p3.onContentChanged();
-            }
-            TL_iv.PageBlock pageBlock = aq9Var.y.b;
-            if (pageBlock instanceof TL_iv.pageBlockPullquote) {
-                aq9Var.invalidate();
-                return;
-            }
-            if (pageBlock instanceof TL_iv.pageBlockBlockquote) {
-                aq9Var.invalidate();
-                int measuredWidth = aq9Var.getMeasuredWidth();
-                if (measuredWidth > 0) {
-                    if (aq9Var.e(measuredWidth, aq9Var.getPaddingBottom() + aq9Var.h.getMeasuredHeight() + aq9Var.b.getMeasuredHeight() + aq9Var.getPaddingTop()) == aq9Var.P) {
-                        return;
-                    }
-                }
-                aq9Var.requestLayout();
+                textPaint.setColor(v0);
             }
         }
-    }
-
-    @Override // sj9
-    public final void Q(tj9 tj9Var) {
-        mk0 mk0Var;
-        aq9 aq9Var = this.a;
-        xp9 xp9Var = aq9Var.E;
-        if (xp9Var == null || (mk0Var = aq9Var.y) == null) {
-            return;
-        }
-        ((ol9) xp9Var).a.W3(mk0Var);
-    }
-
-    @Override // sj9
-    public final boolean S(boolean z) {
-        return false;
-    }
-
-    @Override // sj9
-    public final void e(tj9 tj9Var) {
-        xp9 xp9Var = this.a.E;
-        if (xp9Var != null) {
-            em9 em9Var = ((ol9) xp9Var).a;
-            em9Var.l4(tj9Var);
-            em9Var.p3.u(tj9Var, true);
+        if (TLObject.hasFlag(i, TLObject.FLAG_12)) {
+            textPaint.baselineShift -= gl.M(6.0f);
+        } else if (TLObject.hasFlag(i, 2048)) {
+            textPaint.baselineShift = gl.M(2.0f) + textPaint.baselineShift;
         }
     }
 
-    @Override // sj9
-    public final boolean h() {
-        aq9 aq9Var = this.a;
-        xp9 xp9Var = aq9Var.E;
-        if (xp9Var == null || aq9Var.y == null) {
-            return false;
-        }
-        return ((ol9) xp9Var).a.Y4();
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        a(textPaint);
     }
 
-    @Override // sj9
-    public final void m(int i, int i2) {
-        rk9 rk9Var;
-        aq9 aq9Var = this.a;
-        xp9 xp9Var = aq9Var.E;
-        if (xp9Var == null || aq9Var.y == null || (rk9Var = ((ol9) xp9Var).a.R3) == null) {
-            return;
-        }
-        rk9Var.f(i, i2);
-    }
-
-    @Override // sj9
-    public final void q(tj9 tj9Var, int i, int i2) {
-        xp9 xp9Var;
-        ypb textSelectionHelper;
-        aq9 aq9Var = this.a;
-        if (aq9Var.n || i == i2 || (xp9Var = aq9Var.E) == null || (textSelectionHelper = ((ol9) xp9Var).a.getTextSelectionHelper()) == null) {
-            return;
-        }
-        tj9Var.post(new iz0(this, tj9Var, i2, textSelectionHelper, i, (byte) 7));
-    }
-
-    @Override // sj9
-    public final boolean v(tj9 tj9Var) {
-        return false;
-    }
-
-    @Override // sj9
-    public final void F() {
+    @Override // android.text.style.MetricAffectingSpan
+    public final void updateMeasureState(TextPaint textPaint) {
+        a(textPaint);
     }
 }

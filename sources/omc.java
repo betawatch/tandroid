@@ -1,42 +1,99 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PointF;
+import android.graphics.RectF;
+import android.os.SystemClock;
 import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class omc extends f76 {
-    public final /* synthetic */ yf2 r;
+public final class omc implements zl5 {
+    public final ViewGroup c;
+    public final if5 d;
+    public final ViewGroup e;
+    public boolean h;
+    public final RectF a = new RectF();
+    public final PointF b = new PointF();
+    public final RectF f = new RectF();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public omc(yf2 yf2Var, Context context) {
-        super(context);
-        this.r = yf2Var;
+    public omc(ViewGroup viewGroup, ViewGroup viewGroup2, if5 if5Var) {
+        this.c = viewGroup;
+        this.d = if5Var;
+        this.e = viewGroup2;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x0032, code lost:
-    
-        if ((hl.M(21.0f) + r6.getRight()) > ((tmc) r5.r.J).getMeasuredWidth()) goto L12;
-     */
-    @Override // f76, qb9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void g(View view, pb9 pb9Var) {
-        int j = j(o(), view);
-        if (j > 0 || (j == 0 && view.getLeft() - hl.M(21.0f) < 0)) {
-            j += hl.M(60.0f);
-        } else {
-            if (j >= 0) {
-                if (j == 0) {
-                }
-            }
-            j -= hl.M(60.0f);
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // zl5
+    public final void a(tjb tjbVar, RectF rectF) {
+        ViewGroup viewGroup = this.c;
+        ViewGroup viewGroup2 = this.e;
+        PointF pointF = this.b;
+        if (!aoc.b(viewGroup, viewGroup2, pointF)) {
+            tjbVar.b = true;
+            return;
         }
-        int k = k(p(), view);
-        int max = Math.max(lq7.J2, m((int) Math.sqrt((k * k) + (j * j))));
-        if (max > 0) {
-            pb9Var.b(-j, -k, max, this.j);
+        if (!(viewGroup instanceof zl5) || this.h) {
+            tjbVar.b = true;
+            return;
+        }
+        tjbVar.c(pointF.x);
+        tjbVar.c(pointF.y);
+        RectF rectF2 = this.f;
+        rectF2.set(rectF);
+        rectF.offset(-pointF.x, -pointF.y);
+        ((zl5) viewGroup).a(tjbVar, rectF);
+        rectF.set(rectF2);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // zl5
+    public final void e(Canvas canvas, RectF rectF) {
+        long uptimeMillis = SystemClock.uptimeMillis();
+        ViewGroup viewGroup = this.c;
+        ViewGroup viewGroup2 = this.e;
+        PointF pointF = this.b;
+        if (aoc.b(viewGroup, viewGroup2, pointF)) {
+            canvas.save();
+            canvas.clipRect(rectF);
+            canvas.translate(pointF.x, pointF.y);
+            if (!(viewGroup instanceof zl5) || this.h) {
+                for (int i = 0; i < viewGroup.getChildCount(); i++) {
+                    View childAt = viewGroup.getChildAt(i);
+                    RectF rectF2 = this.a;
+                    if (aoc.c(childAt, viewGroup2, rectF2) && rectF2.intersect(rectF)) {
+                        if5 if5Var = this.d;
+                        byte b = if5Var.a;
+                        Object obj = if5Var.b;
+                        switch (b) {
+                            case 0:
+                                ((tb9) obj).drawChild(canvas, childAt, uptimeMillis);
+                                break;
+                            case 1:
+                                ProfileActivity profileActivity = (ProfileActivity) obj;
+                                RectF rectF3 = ProfileActivity.Z6;
+                                if (childAt != profileActivity.O) {
+                                    profileActivity.a.drawChild(canvas, childAt, uptimeMillis);
+                                    break;
+                                } else {
+                                    break;
+                                }
+                            default:
+                                ((i4c) obj).drawChild(canvas, childAt, uptimeMillis);
+                                break;
+                        }
+                    }
+                }
+            } else {
+                RectF rectF4 = this.f;
+                rectF4.set(rectF);
+                rectF.offset(-pointF.x, -pointF.y);
+                ((zl5) viewGroup).e(canvas, rectF);
+                rectF.set(rectF4);
+            }
+            canvas.restore();
         }
     }
 }

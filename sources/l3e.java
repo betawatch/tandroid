@@ -1,12 +1,7 @@
 // default package
 
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class l3e {
-    public final bsd a;
-    public final m3e b;
-
-    public l3e(bsd bsdVar, String str, Object[] objArr) {
-        this.a = bsdVar;
-        this.b = new m3e(bsdVar.getClass(), str, objArr);
-    }
+public abstract class l3e {
+    public static final yn a = new yn("AppDataSearch.LIGHTWEIGHT_API", new su5((byte) 15), new wn());
 }

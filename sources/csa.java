@@ -1,42 +1,29 @@
 // default package
 
-import java.nio.ByteBuffer;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class csa extends o3 {
-    public static final /* synthetic */ yj3 f;
-    public static final /* synthetic */ yj3 h;
-    public float e;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class csa extends FrameLayout {
+    public final yra a;
+    public final View b;
 
-    static {
-        f94 f94Var = new f94(csa.class, "SoundMediaHeaderBox.java");
-        f = f94Var.e(f94Var.d("getBalance", "com.coremedia.iso.boxes.SoundMediaHeaderBox", "", "", "float"));
-        h = f94Var.e(f94Var.d("toString", "com.coremedia.iso.boxes.SoundMediaHeaderBox", "", "", "java.lang.String"));
+    public csa(Context context, ysb ysbVar) {
+        super(context);
+        View view = new View(context);
+        this.b = view;
+        addView(view, uxe.o(-1, -1));
+        aub.h(ctb.h5, ysbVar, view);
+        yra yraVar = new yra(context, ysbVar);
+        this.a = yraVar;
+        addView(yraVar, uxe.d(-1, -1.0f, 48, 0.0f, 0.0f, 0.0f, 0.0f));
+        aub.Z(this, getContext(), R.drawable.greydivider_top, ctb.b7);
     }
 
-    @Override // h2, z1
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        this.e = tue.e(byteBuffer);
-        tue.f(byteBuffer);
-    }
-
-    @Override // h2, z1
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        uue.c(byteBuffer, this.e);
-        uue.d(0, byteBuffer);
-    }
-
-    public final String toString() {
-        a3d b = f94.b(h, this, this);
-        qf9.a().getClass();
-        qf9.b(b);
-        StringBuilder sb = new StringBuilder("SoundMediaHeaderBox[balance=");
-        dp1.r(f94.b(f, this, this));
-        sb.append(this.e);
-        sb.append("]");
-        return sb.toString();
+    public void setCallBack(xra xraVar) {
+        this.a.setCallback(xraVar);
     }
 }

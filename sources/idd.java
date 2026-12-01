@@ -1,80 +1,42 @@
 // default package
 
-import java.util.ListIterator;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class idd extends tdc implements ListIterator {
-    public final int b;
-    public int c;
-    public final ldd d;
+public final class idd extends ibd {
+    public final /* synthetic */ byte c;
+    public final /* synthetic */ TaskCompletionSource d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public idd(ldd lddVar, int i) {
-        super((byte) 2);
-        int size = lddVar.size();
-        if (i < 0 || i > size) {
-            js3.g(i8f.c(i, size, "index"));
-            throw null;
+    public /* synthetic */ idd(oc4 oc4Var, TaskCompletionSource taskCompletionSource, byte b) {
+        super((byte) 0);
+        this.c = b;
+        this.d = taskCompletionSource;
+    }
+
+    @Override // ibd
+    public final void T(Status status, hk7 hk7Var) {
+        switch (this.c) {
+            case 0:
+                q5f.b(status, hk7Var, this.d);
+                break;
+            default:
+                super.T(status, hk7Var);
+                break;
         }
-        this.b = size;
-        this.c = i;
-        this.d = lddVar;
     }
 
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final boolean hasNext() {
-        return this.c < this.b;
-    }
-
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        return this.c > 0;
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final Object next() {
-        if (!hasNext()) {
-            d85.m();
-            return null;
+    @Override // ibd
+    public final void V(Status status, jk7 jk7Var) {
+        switch (this.c) {
+            case 1:
+                q5f.b(status, jk7Var, this.d);
+                break;
+            default:
+                super.V(status, jk7Var);
+                break;
         }
-        int i = this.c;
-        this.c = i + 1;
-        return a(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        if (!hasPrevious()) {
-            d85.m();
-            return null;
-        }
-        int i = this.c - 1;
-        this.c = i;
-        return a(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override // java.util.ListIterator
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
     }
 }

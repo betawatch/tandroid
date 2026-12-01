@@ -1,35 +1,49 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
+import android.graphics.PorterDuff;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class ac extends zbc {
-    static {
-        zbc.h(new ac());
+public final class ac extends FrameLayout {
+    public final ImageView a;
+    public final TextView b;
+    public final TextView c;
+
+    public ac(ysb ysbVar, Context context, boolean z) {
+        super(context);
+        ImageView imageView = new ImageView(context);
+        this.a = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        int i = ctb.G6;
+        aub.s(imageView, i, ysbVar, PorterDuff.Mode.SRC_IN);
+        addView(imageView, uxe.d(24, 24.0f, 51, 20.0f, 11.46f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, uxe.d(-1, -2.0f, 23, 64.0f, z ? 2.0f : 9.8f, 24.0f, z ? 4.0f : 9.8f));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        aub.X(textView, i, ysbVar);
+        textView.setTypeface(gl.o());
+        textView.setTextSize(1, 14.0f);
+        TextView m = yo8.m(linearLayout, textView, uxe.t(-1, -2, 55, 0, 0, 0, 1), context);
+        this.c = m;
+        aub.X(m, ctb.z6, ysbVar);
+        m.setTextSize(1, 14.0f);
+        linearLayout.addView(m, uxe.t(-1, -2, 55, 0, 0, 0, 0));
     }
 
-    public static acc i(int i, String str, String str2) {
-        acc K = acc.K(ac.class);
-        K.k = i;
-        K.m = str;
-        K.n = str2;
-        return K;
+    public final void a(int i, CharSequence charSequence, CharSequence charSequence2) {
+        this.a.setImageResource(i);
+        this.b.setText(charSequence);
+        this.c.setText(charSequence2);
     }
 
-    @Override // zbc
-    public final void b(View view, acc accVar, boolean z, jdc jdcVar, odc odcVar) {
-        ((bc) view).a(accVar.k, accVar.m, accVar.n);
-    }
-
-    @Override // zbc
-    public final View d(Context context, ra9 ra9Var, int i, trb trbVar) {
-        return new bc(trbVar, context, false);
-    }
-
-    @Override // zbc
-    public final boolean f() {
-        return false;
+    public void setText(CharSequence charSequence) {
+        this.c.setText(charSequence);
     }
 }

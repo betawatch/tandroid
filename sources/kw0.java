@@ -1,51 +1,41 @@
 // default package
 
-import android.animation.ValueAnimator;
-import org.telegram.ui.ActionBar.a;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes3.dex */
-public final class kw0 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ float d;
-    public final /* synthetic */ float e;
-    public final /* synthetic */ xw0 f;
+public final /* synthetic */ class kw0 implements shc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ix0 b;
 
-    public kw0(xw0 xw0Var, boolean z, float f, float f2, float f3, float f4) {
-        this.f = xw0Var;
-        this.a = z;
-        this.b = f;
-        this.c = f2;
-        this.d = f3;
-        this.e = f4;
+    public /* synthetic */ kw0(ix0 ix0Var, byte b) {
+        this.a = b;
+        this.b = ix0Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        xw0 xw0Var = this.f;
-        pw0 pw0Var = xw0Var.E;
-        uw0 uw0Var = xw0Var.Y;
-        ow0 ow0Var = xw0Var.x;
-        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-        xw0Var.i0 = floatValue;
-        if (!this.a) {
-            floatValue = 1.0f - floatValue;
+    @Override // shc
+    public final void a(Object obj) {
+        byte b = this.a;
+        ix0 ix0Var = this.b;
+        switch (b) {
+            case 0:
+                Boolean bool = (Boolean) obj;
+                ax0 ax0Var = ix0Var.E;
+                if (ax0Var != null) {
+                    if (!bool.booleanValue()) {
+                        ax0Var.Q = System.currentTimeMillis();
+                        ax0Var.v("secondary_button_pressed", null);
+                        break;
+                    } else {
+                        ax0Var.Q = System.currentTimeMillis();
+                        ax0Var.v("main_button_pressed", null);
+                        break;
+                    }
+                }
+                break;
+            default:
+                gl.d3(new j30(ix0Var, (TLRPC.UserFull) obj, (byte) 20));
+                break;
         }
-        xw0Var.h0 = floatValue;
-        uw0Var.setAlpha(1.0f - floatValue);
-        uw0Var.setTranslationY((-a.getCurrentActionBarHeight()) * xw0Var.h0);
-        float f = this.b;
-        float f2 = xw0Var.i0;
-        float f3 = this.c;
-        ow0Var.setTranslationY(hl.S1(f, f3, f2));
-        ow0Var.setTranslationX(hl.S1(this.d, 0.0f, xw0Var.i0));
-        xw0Var.n0.setTranslationX(hl.S1(this.e, 0.0f, xw0Var.i0));
-        xw0Var.o0.setAlpha(xw0Var.h0);
-        xw0Var.f.invalidate();
-        pw0Var.setViewPortHeightOffset(ow0Var.getTranslationY() - f3);
-        pw0Var.l(false, false);
-        xw0Var.H();
     }
 }

@@ -1,166 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class rn6 implements ew6, dw6 {
-    public final a27 a;
-    public final long b;
-    public final wz6 c;
-    public rg0 d;
-    public ew6 e;
-    public dw6 f;
-    public long h = -9223372036854775807L;
-    public boolean n;
+public final class rn6 extends c4 {
+    public static final Parcelable.Creator<rn6> CREATOR = new z8e(22);
+    public final String a;
 
-    public rn6(a27 a27Var, wz6 wz6Var, long j) {
-        this.a = a27Var;
-        this.c = wz6Var;
-        this.b = j;
+    public rn6(String str) {
+        w1f.i(str, "json must not be null");
+        this.a = str;
     }
 
-    @Override // dw6
-    public final void a(ew6 ew6Var) {
-        dw6 dw6Var = this.f;
-        String str = egc.a;
-        dw6Var.a(this);
-    }
-
-    public final void b(a27 a27Var) {
-        long j = this.h;
-        if (j == -9223372036854775807L) {
-            j = this.b;
-        }
-        rg0 rg0Var = this.d;
-        rg0Var.getClass();
-        ew6 c = rg0Var.c(a27Var, this.c, j);
-        this.e = c;
-        if (this.n) {
-            c.d();
-        }
-        if (this.f != null) {
-            this.e.p(this, j);
-        }
-    }
-
-    @Override // ew6
-    public final long c(p74[] p74VarArr, boolean[] zArr, rw9[] rw9VarArr, boolean[] zArr2, long j) {
-        long j2 = this.h;
-        if (j2 != -9223372036854775807L && j == this.b) {
-            j = j2;
-        }
-        this.h = -9223372036854775807L;
-        ew6 ew6Var = this.e;
-        String str = egc.a;
-        return ew6Var.c(p74VarArr, zArr, rw9VarArr, zArr2, j);
-    }
-
-    @Override // ew6
-    public final void d() {
-        this.n = true;
-        ew6 ew6Var = this.e;
-        if (ew6Var != null) {
-            ew6Var.d();
-        }
-    }
-
-    @Override // bca
-    public final boolean e() {
-        ew6 ew6Var = this.e;
-        return ew6Var != null && ew6Var.e();
-    }
-
-    @Override // bca
-    public final long f() {
-        ew6 ew6Var = this.e;
-        String str = egc.a;
-        return ew6Var.f();
-    }
-
-    @Override // aca
-    public final void h(bca bcaVar) {
-        dw6 dw6Var = this.f;
-        String str = egc.a;
-        dw6Var.h(this);
-    }
-
-    @Override // ew6
-    public final long i(long j, s2a s2aVar) {
-        ew6 ew6Var = this.e;
-        String str = egc.a;
-        return ew6Var.i(j, s2aVar);
-    }
-
-    @Override // ew6
-    public final void k() {
-        ew6 ew6Var = this.e;
-        if (ew6Var != null) {
-            ew6Var.k();
-            return;
-        }
-        rg0 rg0Var = this.d;
-        if (rg0Var != null) {
-            rg0Var.k();
-        }
-    }
-
-    @Override // ew6
-    public final long l(long j) {
-        ew6 ew6Var = this.e;
-        String str = egc.a;
-        return ew6Var.l(j);
-    }
-
-    @Override // ew6
-    public final void m(long j) {
-        ew6 ew6Var = this.e;
-        String str = egc.a;
-        ew6Var.m(j);
-    }
-
-    @Override // ew6
-    public final long o() {
-        ew6 ew6Var = this.e;
-        String str = egc.a;
-        return ew6Var.o();
-    }
-
-    @Override // ew6
-    public final void p(dw6 dw6Var, long j) {
-        this.f = dw6Var;
-        ew6 ew6Var = this.e;
-        if (ew6Var != null) {
-            long j2 = this.h;
-            if (j2 == -9223372036854775807L) {
-                j2 = this.b;
-            }
-            ew6Var.p(this, j2);
-        }
-    }
-
-    @Override // ew6
-    public final s5c q() {
-        ew6 ew6Var = this.e;
-        String str = egc.a;
-        return ew6Var.q();
-    }
-
-    @Override // bca
-    public final boolean r(fd6 fd6Var) {
-        ew6 ew6Var = this.e;
-        return ew6Var != null && ew6Var.r(fd6Var);
-    }
-
-    @Override // bca
-    public final long s() {
-        ew6 ew6Var = this.e;
-        String str = egc.a;
-        return ew6Var.s();
-    }
-
-    @Override // bca
-    public final void t(long j) {
-        ew6 ew6Var = this.e;
-        String str = egc.a;
-        ew6Var.t(j);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        x3f.l(parcel, 2, this.a);
+        x3f.s(parcel, r);
     }
 }

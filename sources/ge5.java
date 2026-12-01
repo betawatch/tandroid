@@ -1,48 +1,85 @@
 // default package
 
-import android.view.View;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ge5 implements ur4, fd, qu7 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ te5 b;
+public final class ge5 extends TextView {
+    public final Paint[] a;
+    public final /* synthetic */ gb5 b;
 
-    public /* synthetic */ ge5(te5 te5Var, byte b) {
-        this.a = b;
-        this.b = te5Var;
-    }
-
-    @Override // qu7
-    public final a7d O(View view, a7d a7dVar) {
-        int i = hl.I0(a7dVar, false).d;
-        te5 te5Var = this.b;
-        te5Var.n0 = i;
-        c81 c81Var = te5Var.G;
-        if (c81Var != null) {
-            c81Var.setPadding(0, 0, 0, i);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ge5(gb5 gb5Var, Context context) {
+        super(context);
+        this.b = gb5Var;
+        this.a = new Paint[gb5Var.k1.length];
+        int i = 0;
+        while (true) {
+            Paint[] paintArr = this.a;
+            if (i >= paintArr.length) {
+                return;
+            }
+            paintArr[i] = new Paint(1);
+            i++;
         }
-        te5Var.k0();
-        te5Var.i0();
-        return a7d.b;
     }
 
-    @Override // ur4
-    public final void a(int i) {
-        this.b.b.a(Math.min(i, r1.d0));
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        int i;
+        RectF rectF = gl.P;
+        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        gb5 gb5Var = this.b;
+        int i2 = gb5Var.m1;
+        Paint[] paintArr = this.a;
+        paintArr[i2].setAlpha(nr7.d4);
+        canvas.drawRoundRect(rectF, gl.M(6.0f), gl.M(6.0f), paintArr[gb5Var.m1]);
+        float f = gb5Var.l1;
+        if (f > 0.0f && (i = gb5Var.m1 + 1) < paintArr.length) {
+            paintArr[i].setAlpha((int) (f * 255.0f));
+            canvas.drawRoundRect(rectF, gl.M(6.0f), gl.M(6.0f), paintArr[gb5Var.m1 + 1]);
+        }
+        super.onDraw(canvas);
     }
 
-    @Override // fd
-    public final void u(id idVar, int i) {
-        byte b = this.a;
-        te5 te5Var = this.b;
-        switch (b) {
-            case 1:
-                te5Var.r0();
-                break;
-            default:
-                te5Var.finishFragment();
-                break;
+    /* JADX WARN: Removed duplicated region for block: B:12:0x003e  */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x0029  */
+    @Override // android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        int i5;
+        int i6;
+        super.onSizeChanged(i, i2, i3, i4);
+        int i7 = 0;
+        while (true) {
+            Paint[] paintArr = this.a;
+            if (i7 >= paintArr.length) {
+                return;
+            }
+            int i8 = -9015575;
+            if (i7 == 0) {
+                i5 = -9015575;
+                i8 = -11033346;
+            } else if (i7 == 1) {
+                i8 = -8919716;
+                i5 = -11089922;
+            } else {
+                i5 = -1026983;
+                i6 = -1792170;
+                paintArr[i7].setShader(i6 == 0 ? new LinearGradient(0.0f, 0.0f, getMeasuredWidth(), 0.0f, new int[]{i8, i5, i6}, (float[]) null, Shader.TileMode.CLAMP) : new LinearGradient(0.0f, 0.0f, getMeasuredWidth(), 0.0f, new int[]{i8, i5}, (float[]) null, Shader.TileMode.CLAMP));
+                i7++;
+            }
+            i6 = 0;
+            paintArr[i7].setShader(i6 == 0 ? new LinearGradient(0.0f, 0.0f, getMeasuredWidth(), 0.0f, new int[]{i8, i5, i6}, (float[]) null, Shader.TileMode.CLAMP) : new LinearGradient(0.0f, 0.0f, getMeasuredWidth(), 0.0f, new int[]{i8, i5}, (float[]) null, Shader.TileMode.CLAMP));
+            i7++;
         }
     }
 }

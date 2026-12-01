@@ -1,26 +1,25 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.FragmentContextView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class p22 extends f76 {
-    public final /* synthetic */ ar0 r;
+public final class p22 extends FragmentContextView {
+    public final /* synthetic */ FrameLayout X0;
+    public final /* synthetic */ t22 Y0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public p22(ar0 ar0Var, Context context) {
-        super(context);
-        this.r = ar0Var;
+    public p22(t22 t22Var, Context context, e eVar, FrameLayout frameLayout, ysb ysbVar, FrameLayout frameLayout2) {
+        super(context, eVar, frameLayout, false, ysbVar);
+        this.Y0 = t22Var;
+        this.X0 = frameLayout2;
     }
 
-    @Override // f76
-    public final int k(int i, View view) {
-        return jl9.f(7.0f, ((r22) this.r.R).n.getPaddingTop(), super.k(i, view));
-    }
-
-    @Override // f76
-    public final int m(int i) {
-        return super.m(i) << 1;
+    @Override // org.telegram.ui.Components.FragmentContextView, android.view.View
+    public final void setVisibility(int i) {
+        this.Y0.O.j(this.X0, i == 0, true);
     }
 }

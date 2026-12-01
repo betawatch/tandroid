@@ -1,11 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class ta3 {
-    public final /* synthetic */ va3 a;
+public interface ta3 {
+    void a(long j);
 
-    public ta3(va3 va3Var, r00 r00Var) {
-        this.a = va3Var;
-    }
+    Object c();
+
+    Object d();
+
+    void e(Object obj);
+
+    void flush();
+
+    String getName();
+
+    void release();
 }

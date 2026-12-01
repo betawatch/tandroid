@@ -1,78 +1,60 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import android.view.WindowInsets;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class y7d extends mr2 {
-    public final rg0 k;
+public class y7d extends x7d {
+    public lt5 o;
+    public lt5 p;
+    public lt5 q;
 
-    public y7d(rg0 rg0Var) {
-        this.k = rg0Var;
+    public y7d(e8d e8dVar, WindowInsets windowInsets) {
+        super(e8dVar, windowInsets);
+        this.o = null;
+        this.p = null;
+        this.q = null;
     }
 
-    public void A(xvb xvbVar) {
-        n(new lk6(xvbVar, (byte) 0));
+    @Override // b8d
+    public lt5 h() {
+        lt5 lt5Var = this.p;
+        if (lt5Var != null) {
+            return lt5Var;
+        }
+        lt5 c = lt5.c(this.c.getMandatorySystemGestureInsets());
+        this.p = c;
+        return c;
     }
 
-    public void B() {
-        y(null, this.k);
+    @Override // b8d
+    public lt5 j() {
+        lt5 lt5Var = this.o;
+        if (lt5Var != null) {
+            return lt5Var;
+        }
+        lt5 c = lt5.c(this.c.getSystemGestureInsets());
+        this.o = c;
+        return c;
     }
 
-    @Override // rg0
-    public boolean a(lv6 lv6Var) {
-        return this.k.a(lv6Var);
+    @Override // b8d
+    public lt5 l() {
+        lt5 lt5Var = this.q;
+        if (lt5Var != null) {
+            return lt5Var;
+        }
+        lt5 c = lt5.c(this.c.getTappableElementInsets());
+        this.q = c;
+        return c;
     }
 
-    @Override // rg0
-    public xvb h() {
-        return this.k.h();
+    @Override // v7d, b8d
+    public e8d m(int i, int i2, int i3, int i4) {
+        return e8d.h(null, this.c.inset(i, i2, i3, i4));
     }
 
-    @Override // rg0
-    public final lv6 i() {
-        return this.k.i();
-    }
-
-    @Override // rg0
-    public boolean j() {
-        return this.k.j();
-    }
-
-    @Override // rg0
-    public final void m(t6c t6cVar) {
-        this.j = egc.q(null);
-        B();
-    }
-
-    @Override // rg0
-    public void t(lv6 lv6Var) {
-        this.k.t(lv6Var);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // mr2
-    public final a27 u(Integer num, a27 a27Var) {
-        return z(a27Var);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // mr2
-    public final long v(long j, Integer num) {
-        return j;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // mr2
-    public final int w(int i, Integer num) {
-        return i;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // mr2
-    public final void x(Integer num, rg0 rg0Var, xvb xvbVar) {
-        A(xvbVar);
-    }
-
-    public a27 z(a27 a27Var) {
-        return a27Var;
+    @Override // w7d, b8d
+    public void s(lt5 lt5Var) {
     }
 }

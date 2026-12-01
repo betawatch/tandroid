@@ -1,30 +1,138 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class tc7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yt2 b;
-    public final /* synthetic */ int c;
+import android.util.SparseIntArray;
+import java.util.Comparator;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ tc7(yt2 yt2Var, int i, byte b) {
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class tc7 implements Comparator {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fg7 b;
+
+    public /* synthetic */ tc7(fg7 fg7Var, byte b) {
         this.a = b;
-        this.b = yt2Var;
-        this.c = i;
+        this.b = fg7Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    /* JADX WARN: Code restructure failed: missing block: B:25:0x005d, code lost:
+    
+        if ((r13 instanceof org.telegram.tgnet.TLRPC.TL_dialogFolder) == false) goto L40;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:45:0x0062, code lost:
+    
+        if ((r13 instanceof org.telegram.tgnet.TLRPC.TL_dialogFolder) == false) goto L26;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:55:0x00c3, code lost:
+    
+        if ((r13 instanceof org.telegram.tgnet.TLRPC.TL_dialogFolder) == false) goto L67;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:71:0x00c8, code lost:
+    
+        if ((r13 instanceof org.telegram.tgnet.TLRPC.TL_dialogFolder) == false) goto L57;
+     */
+    @Override // java.util.Comparator
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int compare(Object obj, Object obj2) {
+        TLRPC.Dialog dialog;
+        int i;
+        int i2;
         byte b = this.a;
-        int i = this.c;
-        yt2 yt2Var = this.b;
+        fg7 fg7Var = this.b;
         switch (b) {
             case 0:
-                yt2Var.accept(Integer.valueOf(i));
+                TLRPC.Dialog dialog2 = (TLRPC.Dialog) obj;
+                TLRPC.Dialog dialog3 = (TLRPC.Dialog) obj2;
+                lf7 lf7Var = fg7Var.r4;
+                int i3 = lf7Var == null ? Integer.MIN_VALUE : lf7Var.j.get(dialog2.id, TLObject.FLAG_31);
+                lf7 lf7Var2 = fg7Var.r4;
+                int i4 = lf7Var2 == null ? Integer.MIN_VALUE : lf7Var2.j.get(dialog3.id, TLObject.FLAG_31);
+                if (!(dialog2 instanceof TLRPC.TL_dialogFolder)) {
+                    break;
+                } else {
+                    break;
+                }
+                if (i3 != Integer.MIN_VALUE) {
+                    if (i4 != Integer.MIN_VALUE) {
+                        if (i3 <= i4) {
+                            if (i3 >= i4) {
+                                return 0;
+                            }
+                        }
+                        return 1;
+                    }
+                    return -1;
+                }
+                if (i4 == Integer.MIN_VALUE) {
+                    ov6 mediaDataController = fg7Var.getMediaDataController();
+                    long i5 = bh3.i(dialog2, mediaDataController.T(dialog2.id, 0L));
+                    long i6 = bh3.i(dialog3, mediaDataController.T(dialog3.id, 0L));
+                    if (i5 >= i6) {
+                        if (i5 <= i6) {
+                            return 0;
+                        }
+                        return -1;
+                    }
+                }
+                return 1;
+            case 1:
+                TLRPC.Dialog dialog4 = (TLRPC.Dialog) obj;
+                TLRPC.Dialog dialog5 = (TLRPC.Dialog) obj2;
+                if (!(dialog4 instanceof TLRPC.TL_dialogFolder)) {
+                    break;
+                } else {
+                    break;
+                }
+                if (dialog4.pinned) {
+                    if (dialog5.pinned) {
+                        int i7 = dialog4.pinnedNum;
+                        int i8 = dialog5.pinnedNum;
+                        if (i7 >= i8) {
+                            if (i7 <= i8) {
+                                return 0;
+                            }
+                        }
+                        return 1;
+                    }
+                    return -1;
+                }
+                if (!dialog5.pinned) {
+                    ov6 mediaDataController2 = fg7Var.getMediaDataController();
+                    long i9 = bh3.i(dialog4, mediaDataController2.T(dialog4.id, 0L));
+                    long i10 = bh3.i(dialog5, mediaDataController2.T(dialog5.id, 0L));
+                    if (i9 >= i10) {
+                        if (i9 <= i10) {
+                            return 0;
+                        }
+                        return -1;
+                    }
+                }
+                return 1;
+            case 2:
+                kf7 kf7Var = (kf7) obj2;
+                TLRPC.Dialog dialog6 = ((kf7) obj).d;
+                if (dialog6 != null && (dialog = kf7Var.d) != null) {
+                    return fg7Var.t4.compare(dialog6, dialog);
+                }
+                if (kf7Var.d != null) {
+                    return 1;
+                }
+                return dialog6 != null ? -1 : 0;
+            case 3:
+                SparseIntArray sparseIntArray = fg7Var.F0;
+                i = sparseIntArray.get(((jq8) obj).a, ConnectionsManager.DEFAULT_DATACENTER_ID);
+                i2 = sparseIntArray.get(((jq8) obj2).a, ConnectionsManager.DEFAULT_DATACENTER_ID);
                 break;
             default:
-                yt2Var.accept(Integer.valueOf(i));
+                SparseIntArray sparseIntArray2 = fg7Var.E0;
+                i = sparseIntArray2.get(((jq8) obj).a, ConnectionsManager.DEFAULT_DATACENTER_ID);
+                i2 = sparseIntArray2.get(((jq8) obj2).a, ConnectionsManager.DEFAULT_DATACENTER_ID);
                 break;
         }
+        return i - i2;
     }
 }

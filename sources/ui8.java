@@ -1,347 +1,46 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.IntentFilter;
-import android.media.MediaRouter;
-import android.os.Bundle;
-import android.util.Log;
-import android.view.Display;
-import java.util.ArrayList;
-import java.util.Locale;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public class ui8 extends hy6 implements uy6 {
-    public static final ArrayList J;
-    public static final ArrayList K;
-    public int E;
-    public boolean F;
-    public boolean G;
-    public final ArrayList H;
-    public final ArrayList I;
-    public final s15 r;
-    public final MediaRouter s;
-    public final ty6 w;
-    public final MediaRouter.VolumeCallback x;
-    public final MediaRouter.RouteCategory y;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class ui8 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vi8 b;
 
-    static {
-        IntentFilter intentFilter = new IntentFilter();
-        intentFilter.addCategory("android.media.intent.category.LIVE_AUDIO");
-        ArrayList arrayList = new ArrayList();
-        J = arrayList;
-        arrayList.add(intentFilter);
-        IntentFilter intentFilter2 = new IntentFilter();
-        intentFilter2.addCategory("android.media.intent.category.LIVE_VIDEO");
-        ArrayList arrayList2 = new ArrayList();
-        K = arrayList2;
-        arrayList2.add(intentFilter2);
+    public /* synthetic */ ui8(vi8 vi8Var, byte b) {
+        this.a = b;
+        this.b = vi8Var;
     }
 
-    public ui8(Context context, s15 s15Var) {
-        super(context, new yj3((Object) new ComponentName("android", ui8.class.getName()), (byte) 20));
-        this.H = new ArrayList();
-        this.I = new ArrayList();
-        this.r = s15Var;
-        MediaRouter mediaRouter = (MediaRouter) context.getSystemService("media_router");
-        this.s = mediaRouter;
-        this.w = new ty6(this);
-        this.x = wy6.a(this);
-        this.y = mediaRouter.createRouteCategory((CharSequence) context.getResources().getString(R.string.mr_user_route_category_name), false);
-        B();
-    }
-
-    public static ti8 s(MediaRouter.RouteInfo routeInfo) {
-        Object tag = routeInfo.getTag();
-        if (tag instanceof ti8) {
-            return (ti8) tag;
-        }
-        return null;
-    }
-
-    public void A() {
-        boolean z = this.G;
-        ty6 ty6Var = this.w;
-        MediaRouter mediaRouter = this.s;
-        if (z) {
-            mediaRouter.removeCallback(ty6Var);
-        }
-        this.G = true;
-        mediaRouter.addCallback(this.E, ty6Var, (this.F ? 1 : 0) | 2);
-    }
-
-    public final void B() {
-        A();
-        MediaRouter mediaRouter = this.s;
-        int routeCount = mediaRouter.getRouteCount();
-        ArrayList arrayList = new ArrayList(routeCount);
-        boolean z = false;
-        for (int i = 0; i < routeCount; i++) {
-            arrayList.add(mediaRouter.getRouteAt(i));
-        }
-        int size = arrayList.size();
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            z |= n((MediaRouter.RouteInfo) obj);
-        }
-        if (z) {
-            y();
-        }
-    }
-
-    public void C(ti8 ti8Var) {
-        MediaRouter.UserRouteInfo userRouteInfo = ti8Var.b;
-        oy6 oy6Var = ti8Var.a;
-        userRouteInfo.setName(oy6Var.d);
-        userRouteInfo.setPlaybackType(oy6Var.l);
-        userRouteInfo.setPlaybackStream(oy6Var.m);
-        userRouteInfo.setVolume(oy6Var.p);
-        userRouteInfo.setVolumeMax(oy6Var.q);
-        userRouteInfo.setVolumeHandling((!oy6Var.e() || qy6.g()) ? oy6Var.o : 0);
-        userRouteInfo.setDescription(oy6Var.e);
-    }
-
-    @Override // uy6
-    public final void a(MediaRouter.RouteInfo routeInfo, int i) {
-        ti8 s = s(routeInfo);
-        if (s != null) {
-            s.a.j(i);
-        }
-    }
-
-    @Override // uy6
-    public final void b(MediaRouter.RouteInfo routeInfo, int i) {
-        ti8 s = s(routeInfo);
-        if (s != null) {
-            s.a.k(i);
-        }
-    }
-
-    @Override // hy6
-    public final gy6 d(String str) {
-        int p = p(str);
-        if (p >= 0) {
-            return new ri8(((si8) this.H.get(p)).a);
-        }
-        return null;
-    }
-
-    @Override // hy6
-    public final void f(mx6 mx6Var) {
-        boolean z;
-        int i = 0;
-        if (mx6Var != null) {
-            mx6Var.a();
-            ArrayList c = mx6Var.b.c();
-            int size = c.size();
-            int i2 = 0;
-            while (i < size) {
-                String str = (String) c.get(i);
-                i2 = str.equals("android.media.intent.category.LIVE_AUDIO") ? i2 | 1 : str.equals("android.media.intent.category.LIVE_VIDEO") ? i2 | 2 : i2 | TLObject.FLAG_23;
-                i++;
-            }
-            z = mx6Var.b();
-            i = i2;
-        } else {
-            z = false;
-        }
-        if (this.E == i && this.F == z) {
-            return;
-        }
-        this.E = i;
-        this.F = z;
-        B();
-    }
-
-    public final boolean n(MediaRouter.RouteInfo routeInfo) {
-        String format;
-        String str;
-        if (s(routeInfo) != null || o(routeInfo) >= 0) {
-            return false;
-        }
-        MediaRouter.RouteInfo r = r();
-        Context context = this.a;
-        if (r == routeInfo) {
-            format = "DEFAULT_ROUTE";
-        } else {
-            Locale locale = Locale.US;
-            CharSequence name = routeInfo.getName(context);
-            format = String.format(locale, "ROUTE_%08x", Integer.valueOf((name != null ? name.toString() : "").hashCode()));
-        }
-        if (p(format) >= 0) {
-            int i = 2;
-            while (true) {
-                Locale locale2 = Locale.US;
-                str = format + "_" + i;
-                if (p(str) < 0) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        vi8 vi8Var = this.b;
+        switch (b) {
+            case 0:
+                vi8Var.h = false;
+                vi8Var.a = vi8Var.c;
+                vi8Var.invalidate();
+                int i = vi8Var.K;
+                if (i >= 0) {
+                    vi8Var.b(i);
+                    vi8Var.K = -1;
                     break;
                 }
-                i++;
-            }
-            format = str;
-        }
-        si8 si8Var = new si8(routeInfo, format);
-        CharSequence name2 = routeInfo.getName(context);
-        jx6 jx6Var = new jx6(format, name2 != null ? name2.toString() : "");
-        u(si8Var, jx6Var);
-        si8Var.c = jx6Var.b();
-        this.H.add(si8Var);
-        return true;
-    }
-
-    public final int o(MediaRouter.RouteInfo routeInfo) {
-        ArrayList arrayList = this.H;
-        int size = arrayList.size();
-        for (int i = 0; i < size; i++) {
-            if (((si8) arrayList.get(i)).a == routeInfo) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
-    public final int p(String str) {
-        ArrayList arrayList = this.H;
-        int size = arrayList.size();
-        for (int i = 0; i < size; i++) {
-            if (((si8) arrayList.get(i)).b.equals(str)) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
-    public final int q(oy6 oy6Var) {
-        ArrayList arrayList = this.I;
-        int size = arrayList.size();
-        for (int i = 0; i < size; i++) {
-            if (((ti8) arrayList.get(i)).a == oy6Var) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
-    public MediaRouter.RouteInfo r() {
-        return this.s.getDefaultRoute();
-    }
-
-    public boolean t(si8 si8Var) {
-        return si8Var.a.isConnecting();
-    }
-
-    public void u(si8 si8Var, jx6 jx6Var) {
-        MediaRouter.RouteInfo routeInfo = si8Var.a;
-        int supportedTypes = routeInfo.getSupportedTypes();
-        if ((supportedTypes & 1) != 0) {
-            jx6Var.a(J);
-        }
-        if ((supportedTypes & 2) != 0) {
-            jx6Var.a(K);
-        }
-        int playbackType = routeInfo.getPlaybackType();
-        Bundle bundle = jx6Var.a;
-        Bundle bundle2 = jx6Var.a;
-        bundle.putInt("playbackType", playbackType);
-        bundle2.putInt("playbackStream", routeInfo.getPlaybackStream());
-        bundle2.putInt("volume", routeInfo.getVolume());
-        bundle2.putInt("volumeMax", routeInfo.getVolumeMax());
-        bundle2.putInt("volumeHandling", routeInfo.getVolumeHandling());
-        bundle2.putBoolean("isSystemRoute", (supportedTypes & TLObject.FLAG_23) == 0);
-        if (!routeInfo.isEnabled()) {
-            bundle2.putBoolean("enabled", false);
-        }
-        if (t(si8Var)) {
-            bundle2.putInt("connectionState", 1);
-        }
-        Display presentationDisplay = routeInfo.getPresentationDisplay();
-        if (presentationDisplay != null) {
-            bundle2.putInt("presentationDisplayId", presentationDisplay.getDisplayId());
-        }
-        CharSequence description = routeInfo.getDescription();
-        if (description != null) {
-            bundle2.putString("status", description.toString());
-        }
-    }
-
-    public final void v(oy6 oy6Var) {
-        hy6 c = oy6Var.c();
-        MediaRouter mediaRouter = this.s;
-        if (c == this) {
-            int o = o(mediaRouter.getSelectedRoute(8388611));
-            if (o < 0 || !((si8) this.H.get(o)).b.equals(oy6Var.b)) {
-                return;
-            }
-            oy6Var.l();
-            return;
-        }
-        MediaRouter.UserRouteInfo createUserRoute = mediaRouter.createUserRoute(this.y);
-        ti8 ti8Var = new ti8(oy6Var, createUserRoute);
-        createUserRoute.setTag(ti8Var);
-        createUserRoute.setVolumeCallback(this.x);
-        C(ti8Var);
-        this.I.add(ti8Var);
-        mediaRouter.addUserRoute(createUserRoute);
-    }
-
-    public final void w(oy6 oy6Var) {
-        int q;
-        if (oy6Var.c() == this || (q = q(oy6Var)) < 0) {
-            return;
-        }
-        MediaRouter.UserRouteInfo userRouteInfo = ((ti8) this.I.remove(q)).b;
-        userRouteInfo.setTag(null);
-        userRouteInfo.setVolumeCallback(null);
-        try {
-            this.s.removeUserRoute(userRouteInfo);
-        } catch (IllegalArgumentException e) {
-            Log.w("AxSysMediaRouteProvider", "Failed to remove user route", e);
-        }
-    }
-
-    public final void x(oy6 oy6Var) {
-        if (oy6Var.g()) {
-            if (oy6Var.c() != this) {
-                int q = q(oy6Var);
-                if (q >= 0) {
-                    z(((ti8) this.I.get(q)).b);
-                    return;
+                break;
+            default:
+                vi8Var.n = false;
+                vi8Var.h = false;
+                vi8Var.invalidate();
+                int i2 = vi8Var.K;
+                if (i2 >= 0) {
+                    vi8Var.b(i2);
+                    vi8Var.K = -1;
                 }
-                return;
-            }
-            int p = p(oy6Var.b);
-            if (p >= 0) {
-                z(((si8) this.H.get(p)).a);
-            }
+                vi8Var.a();
+                break;
         }
-    }
-
-    public final void y() {
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = this.H;
-        int size = arrayList2.size();
-        for (int i = 0; i < size; i++) {
-            kx6 kx6Var = ((si8) arrayList2.get(i)).c;
-            if (kx6Var == null) {
-                wd6.i("route must not be null");
-                return;
-            } else {
-                if (arrayList.contains(kx6Var)) {
-                    wd6.i("route descriptor already added");
-                    return;
-                }
-                arrayList.add(kx6Var);
-            }
-        }
-        g(new ip4(arrayList, false));
-    }
-
-    public void z(MediaRouter.RouteInfo routeInfo) {
-        this.s.selectRoute(8388611, routeInfo);
     }
 }

@@ -1,90 +1,68 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.ui.Components.r;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.LinearLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class bq1 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ cv1 b;
+public final class bq1 implements View.OnClickListener {
+    public final /* synthetic */ k97 a;
+    public final /* synthetic */ tb9 b;
+    public final /* synthetic */ LinearLayout c;
+    public final /* synthetic */ ActionBarPopupWindow$ActionBarPopupWindowLayout d;
+    public final /* synthetic */ int[] e;
+    public final /* synthetic */ ov1 f;
 
-    public /* synthetic */ bq1(cv1 cv1Var, byte b) {
-        this.a = b;
-        this.b = cv1Var;
+    public bq1(ov1 ov1Var, k97 k97Var, tb9 tb9Var, LinearLayout linearLayout, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int[] iArr) {
+        this.f = ov1Var;
+        this.a = k97Var;
+        this.b = tb9Var;
+        this.c = linearLayout;
+        this.d = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        this.e = iArr;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        yq1 yq1Var;
-        byte b = this.a;
-        cv1 cv1Var = this.b;
-        switch (b) {
-            case 0:
-                r rVar = cv1Var.q3;
-                if (rVar != null) {
-                    rVar.setIsMessageTransition(false);
-                    cv1Var.q3.m();
-                    cv1Var.q3.setVisibility(4);
-                    break;
-                }
-                break;
-            case 1:
-                cv1Var.Z9 = hl.M(30.0f);
-                cv1Var.M7();
-                break;
-            case 2:
-                if (cv1Var.fragmentView != null && (yq1Var = cv1Var.A0) != null) {
-                    yq1Var.invalidate();
-                    cv1Var.fragmentView.invalidate();
-                    break;
-                }
-                break;
-            case 3:
-                cv1Var.R.setVisibility(4);
-                break;
-            case 4:
-                if (animator.equals(cv1Var.v3)) {
-                    cv1Var.v3 = null;
-                    break;
-                }
-                break;
-            case 5:
-                if (animator.equals(cv1Var.v3)) {
-                    cv1Var.v3 = null;
-                    break;
-                }
-                break;
-            case 6:
-                if (animator.equals(cv1Var.w3)) {
-                    cv1Var.x3 = 1.0f;
-                    cv1Var.Sc();
-                    cv1Var.w3 = null;
-                    break;
-                }
-                break;
-            case 7:
-                if (animator.equals(cv1Var.w3)) {
-                    cv1Var.x3 = 0.0f;
-                    cv1Var.Sc();
-                    cv1Var.w3 = null;
-                    break;
-                }
-                break;
-            case 8:
-                cv1Var.h5 = null;
-                break;
-            case 9:
-                cv1Var.db = 1.0f;
-                cv1Var.a0.setVisibility(4);
-                cv1Var.d1.setVisibility(4);
-                cv1Var.M7();
-                break;
-            default:
-                cv1Var.db = 0.0f;
-                cv1Var.M7();
-                break;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        k97 k97Var = this.a;
+        ArrayList arrayList = k97Var.b;
+        ArrayList arrayList2 = k97Var.c;
+        ov1 ov1Var = this.f;
+        if (ov1Var.i9 == null || arrayList2.isEmpty()) {
+            return;
         }
+        if (arrayList2.size() == 1 && (arrayList.size() <= 0 || ((Integer) arrayList.get(0)).intValue() <= 0)) {
+            TLObject tLObject = (TLObject) arrayList2.get(0);
+            if (tLObject != null) {
+                Bundle bundle = new Bundle();
+                if (tLObject instanceof TLRPC.User) {
+                    bundle.putLong("user_id", ((TLRPC.User) tLObject).id);
+                } else if (tLObject instanceof TLRPC.Chat) {
+                    bundle.putLong("chat_id", ((TLRPC.Chat) tLObject).id);
+                }
+                ov1Var.presentFragment(new ProfileActivity(bundle, null));
+                ov1Var.L5(true);
+                return;
+            }
+            return;
+        }
+        if (vja.Y0 > 0 && ov1Var.m1.getKeyboardHeight() < gl.M(20.0f)) {
+            h31 t = new p31(a21.a(ov1Var.getParentActivity()), ov1Var.Da).t(gl.T2(ve6.M0(2131748234, null)), null);
+            ov1Var.C1 = t;
+            t.j = 4000;
+            t.j();
+            vja.P(vja.Y0 - 1);
+        }
+        tb9 tb9Var = this.b;
+        tb9Var.requestLayout();
+        this.c.requestLayout();
+        tb9Var.getAdapter().f();
+        this.d.getSwipeBack().e(this.e[0]);
     }
 }

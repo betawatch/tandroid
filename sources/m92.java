@@ -1,41 +1,50 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class m92 extends ClickableSpan {
+public final /* synthetic */ class m92 implements Runnable {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ u92 b;
 
-    public /* synthetic */ m92(byte b) {
+    public /* synthetic */ m92(u92 u92Var, byte b) {
         this.a = b;
+        this.b = u92Var;
     }
 
-    @Override // android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        switch (this.a) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        u92 u92Var = this.b;
+        switch (b) {
             case 0:
-                n01.u(view.getContext(), "https://t.me/BotFather");
+                u92Var.h.requestFocus();
                 break;
-        }
-    }
-
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        switch (this.a) {
-            case 0:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
+            case 1:
+                u92Var.h.setFocusableInTouchMode(true);
+                break;
+            case 2:
+                u92Var.finishFragment();
+                break;
+            case 3:
+                if (u92Var.Q && !u92Var.P) {
+                    u92Var.P = true;
+                    nr7.e().k(99, 512);
+                    u92Var.c.setVisibility(0);
+                    u92Var.c.setLayerType(2, null);
+                    u92Var.i0(u92Var.R.e);
+                    u92Var.R.a(true, true);
+                    break;
+                }
+                break;
+            case 4:
+                y01.u(u92Var.getParentActivity(), "https://t.me/stickers");
+                break;
+            case 5:
+                y01.u(u92Var.getParentActivity(), ve6.M0(2131752373, null));
                 break;
             default:
-                textPaint.setUnderlineText(false);
-                textPaint.setColor(-1);
+                u92Var.d0(false);
                 break;
         }
-    }
-
-    private final void a(View view) {
     }
 }

@@ -1,57 +1,37 @@
 // default package
 
-import android.content.ClipData;
 import android.content.Context;
-import android.text.Editable;
-import android.text.Selection;
-import android.text.Spanned;
-import android.util.Log;
-import android.view.View;
-import android.widget.TextView;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class tqb {
-    public static mw2 a(View view, mw2 mw2Var) {
-        CharSequence coerceToStyledText;
-        if (Log.isLoggable("ReceiveContent", 3)) {
-            Log.d("ReceiveContent", "onReceive: " + mw2Var);
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class tqb extends vv3 {
+    public final /* synthetic */ vqb i2;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public tqb(vqb vqbVar, Context context) {
+        super(context);
+        this.i2 = vqbVar;
+    }
+
+    @Override // kv3, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        o54 o54Var = this.i2.J;
+        if (o54Var == null || o54Var.getVisibility() != 0) {
+            return false;
         }
-        lw2 lw2Var = mw2Var.a;
-        if (lw2Var.f() == 2) {
-            return mw2Var;
-        }
-        ClipData b = lw2Var.b();
-        int a = lw2Var.a();
-        TextView textView = (TextView) view;
-        Editable editable = (Editable) textView.getText();
-        Context context = textView.getContext();
-        boolean z = false;
-        for (int i = 0; i < b.getItemCount(); i++) {
-            ClipData.Item itemAt = b.getItemAt(i);
-            if ((a & 1) != 0) {
-                coerceToStyledText = itemAt.coerceToText(context);
-                if (coerceToStyledText instanceof Spanned) {
-                    coerceToStyledText = coerceToStyledText.toString();
-                }
-            } else {
-                coerceToStyledText = itemAt.coerceToStyledText(context);
-            }
-            if (coerceToStyledText != null) {
-                if (z) {
-                    editable.insert(Selection.getSelectionEnd(editable), "\n");
-                    editable.insert(Selection.getSelectionEnd(editable), coerceToStyledText);
-                } else {
-                    int selectionStart = Selection.getSelectionStart(editable);
-                    int selectionEnd = Selection.getSelectionEnd(editable);
-                    int max = Math.max(0, Math.min(selectionStart, selectionEnd));
-                    int max2 = Math.max(0, Math.max(selectionStart, selectionEnd));
-                    Selection.setSelection(editable, max2);
-                    editable.replace(max, max2, coerceToStyledText);
-                    z = true;
-                }
-            }
-        }
-        return null;
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override // kv3, android.widget.TextView, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.i2.m();
+    }
+
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.i2.m();
     }
 }

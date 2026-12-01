@@ -1,26 +1,44 @@
 // default package
 
-import android.view.animation.OvershootInterpolator;
+import android.animation.TypeEvaluator;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public abstract class sn {
-    public static final OvershootInterpolator a = new OvershootInterpolator(1.9f);
-    public static final qn b = new qn("alpha", (byte) 0);
-    public static final qm c;
-    public static final qn d;
-    public static final qn e;
-    public static final qm f;
-    public static final qm g;
-    public static final qm h;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class sn implements TypeEvaluator {
+    public y58[] a;
 
-    static {
-        new qn("color", (byte) 1);
-        c = new qm("currentAlpha", (byte) 1);
-        d = new qn("alpha", (byte) 2);
-        e = new qn("alpha", (byte) 3);
-        f = new qm("animationProgress", (byte) 2);
-        g = new qm("animationValue", (byte) 3);
-        h = new qm("clipProgress", (byte) 4);
+    @Override // android.animation.TypeEvaluator
+    public final Object evaluate(float f, Object obj, Object obj2) {
+        y58[] y58VarArr = (y58[]) obj;
+        y58[] y58VarArr2 = (y58[]) obj2;
+        if (!f1f.a(y58VarArr, y58VarArr2)) {
+            ue6.j("Can't interpolate between two incompatible pathData");
+            return null;
+        }
+        if (!f1f.a(this.a, y58VarArr)) {
+            this.a = f1f.e(y58VarArr);
+        }
+        int i = 0;
+        while (true) {
+            int length = y58VarArr.length;
+            y58[] y58VarArr3 = this.a;
+            if (i >= length) {
+                return y58VarArr3;
+            }
+            y58 y58Var = y58VarArr3[i];
+            y58 y58Var2 = y58VarArr[i];
+            y58 y58Var3 = y58VarArr2[i];
+            y58Var.getClass();
+            y58Var.a = y58Var2.a;
+            int i2 = 0;
+            while (true) {
+                float[] fArr = y58Var2.b;
+                if (i2 < fArr.length) {
+                    y58Var.b[i2] = (y58Var3.b[i2] * f) + ((1.0f - f) * fArr[i2]);
+                    i2++;
+                }
+            }
+            i++;
+        }
     }
 }

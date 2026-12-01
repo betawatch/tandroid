@@ -1,62 +1,443 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
+import android.graphics.Color;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import android.text.style.ImageSpan;
+import android.view.View;
+import android.widget.EditText;
 import android.widget.TextView;
+import j$.util.Objects;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicReference;
+import org.telegram.ui.PasscodeActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class cz extends oya {
-    Path H0;
-    public final float[] I0;
-    public final /* synthetic */ ez J0;
+public final class cz implements TextWatcher {
+    public final /* synthetic */ byte a;
+    public Object b;
+    public final /* synthetic */ Object c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cz(ez ezVar, Context context, trb trbVar, uy uyVar, x00 x00Var, x00 x00Var2, x00 x00Var3, x00 x00Var4, x00 x00Var5, x00 x00Var6) {
-        super(context, trbVar, uyVar, x00Var, null, x00Var2, x00Var3, x00Var4, x00Var5, x00Var6);
-        this.J0 = ezVar;
-        this.H0 = new Path();
-        this.I0 = new float[8];
+    public /* synthetic */ cz(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = obj2;
     }
 
-    @Override // oya, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.H0);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // oya
-    public final int getFinalHeight() {
-        return hl.M(288.0f);
-    }
-
-    @Override // oya
-    public final float getRealHeight() {
-        return hl.M(288.0f);
-    }
-
-    @Override // oya
-    public final void k(int i) {
-        TextView textView = this.J0.W1;
-        if (textView == null || !xrb.F1(textView.getBackground(), i, false)) {
-            return;
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                View[] viewArr = (View[]) this.b;
+                try {
+                    boolean z = ((long) Integer.parseInt(editable.toString())) >= ((fz) obj).c2.e();
+                    viewArr[0].animate().alpha(z ? 1.0f : 0.6f).setDuration(180L).start();
+                    viewArr[0].setEnabled(z);
+                    viewArr[0].setClickable(z);
+                    break;
+                } catch (Throwable th) {
+                    ae4.g(th, true);
+                    return;
+                }
+            case 1:
+                b82 b82Var = (b82) ((c30) obj).e;
+                y72 y72Var = (y72) this.b;
+                if (y72Var.getTag() == null) {
+                    yc9 L = b82Var.L.L(b82Var.B0);
+                    if (L != null && b82Var.O != null) {
+                        for (ImageSpan imageSpan : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
+                            editable.removeSpan(imageSpan);
+                        }
+                        zw3.l(editable, y72Var.getEditField().getPaint().getFontMetricsInt(), false);
+                        b82Var.O.setDirection(1);
+                        b82Var.O.setDelegate(y72Var);
+                        b82Var.O.setTranslationY(L.a.getY());
+                        b82Var.O.e();
+                    }
+                    b82Var.e0 = editable;
+                    if (L != null) {
+                        b82Var.w0(b82Var.B0, L.a);
+                    }
+                    b82Var.h0();
+                    break;
+                }
+                break;
+            case 2:
+                b82 b82Var2 = (b82) ((c30) obj).e;
+                stb stbVar = b82Var2.L;
+                z72 z72Var = (z72) this.b;
+                View G = stbVar.G(z72Var);
+                yc9 U = G != null ? stbVar.U(G) : null;
+                if (U != null) {
+                    View view = U.a;
+                    int b2 = U.b();
+                    int i = b2 - b82Var2.F0;
+                    if (i >= 0 && i < b82Var2.W.length) {
+                        if (b82Var2.O != null) {
+                            for (ImageSpan imageSpan2 : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
+                                editable.removeSpan(imageSpan2);
+                            }
+                            zw3.l(editable, z72Var.getEditField().getPaint().getFontMetricsInt(), false);
+                            float y = (view.getY() - gl.M(166.0f)) + view.getMeasuredHeight();
+                            if (y > 0.0f) {
+                                b82Var2.O.setDirection(0);
+                                b82Var2.O.setTranslationY(y);
+                            } else {
+                                b82Var2.O.setDirection(1);
+                                b82Var2.O.setTranslationY(view.getY());
+                            }
+                            b82Var2.O.setDelegate(z72Var);
+                            b82Var2.O.e();
+                        }
+                        b82Var2.W[i] = editable;
+                        b82Var2.w0(b2, z72Var);
+                        b82Var2.h0();
+                        break;
+                    }
+                }
+                break;
+            case 3:
+                ((String[]) this.b)[0] = editable.toString();
+                ((yn0) obj).run();
+                break;
+            case 4:
+                tn2 tn2Var = (tn2) obj;
+                vn2 vn2Var = tn2Var.f;
+                if (!tn2Var.e && ((String) this.b) != null && editable != null && !TextUtils.isEmpty(editable) && !Objects.equals(((String) this.b).toString(), editable.toString())) {
+                    int b3 = aze.b(Integer.parseInt(editable.toString()), 0, nr7.d4);
+                    byte b4 = tn2Var.d;
+                    int argb = b4 != 1 ? b4 != 2 ? Color.argb(Color.alpha(vn2Var.l1), b3, Color.green(vn2Var.l1), Color.blue(vn2Var.l1)) : Color.argb(Color.alpha(vn2Var.l1), Color.red(vn2Var.l1), Color.green(vn2Var.l1), b3) : Color.argb(Color.alpha(vn2Var.l1), Color.red(vn2Var.l1), b3, Color.blue(vn2Var.l1));
+                    int i2 = vn2.p1;
+                    vn2Var.z0(argb, 5);
+                    break;
+                }
+                break;
+            case 5:
+                break;
+            case 6:
+                PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
+                if (passcodeActivity.y == 1 && !passcodeActivity.F) {
+                    if (TextUtils.isEmpty(editable) && passcodeActivity.s.getVisibility() != 8) {
+                        if (((AtomicBoolean) this.b).get()) {
+                            passcodeActivity.s.callOnClick();
+                        }
+                        gl.U3(passcodeActivity.s, false, 0.1f, true, true);
+                        break;
+                    } else if (!TextUtils.isEmpty(editable) && passcodeActivity.s.getVisibility() != 0) {
+                        gl.U3(passcodeActivity.s, true, 0.1f, true, true);
+                        break;
+                    }
+                }
+                break;
+            case 7:
+                lm8 lm8Var = ((jm8) obj).d;
+                gm8 gm8Var = (gm8) this.b;
+                if (gm8Var.getTag() == null) {
+                    yc9 L2 = lm8Var.c.L(lm8Var.j0);
+                    if (L2 != null && lm8Var.R != null) {
+                        for (ImageSpan imageSpan3 : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
+                            editable.removeSpan(imageSpan3);
+                        }
+                        zw3.l(editable, gm8Var.getEditField().getPaint().getFontMetricsInt(), false);
+                        lm8Var.R.setDirection(1);
+                        lm8Var.R.setDelegate(gm8Var);
+                        lm8Var.R.setTranslationY(L2.a.getY());
+                        lm8Var.R.e();
+                    }
+                    lm8Var.F = editable;
+                    if (L2 != null) {
+                        lm8Var.s0(lm8Var.j0, L2.a);
+                    }
+                    lm8Var.j0();
+                    break;
+                }
+                break;
+            case 8:
+                lm8 lm8Var2 = ((jm8) obj).d;
+                hm8 hm8Var = (hm8) this.b;
+                if (hm8Var.getTag() == null) {
+                    yc9 L3 = lm8Var2.c.L(lm8Var2.j0);
+                    if (L3 != null && lm8Var2.R != null) {
+                        for (ImageSpan imageSpan4 : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
+                            editable.removeSpan(imageSpan4);
+                        }
+                        zw3.l(editable, hm8Var.getEditField().getPaint().getFontMetricsInt(), false);
+                        lm8Var2.R.setDirection(1);
+                        lm8Var2.R.setDelegate(hm8Var);
+                        lm8Var2.R.setTranslationY(L3.a.getY());
+                        lm8Var2.R.e();
+                    }
+                    lm8Var2.G = editable;
+                    if (L3 != null) {
+                        lm8Var2.s0(lm8Var2.k0, L3.a);
+                    }
+                    lm8Var2.j0();
+                    break;
+                }
+                break;
+            case 9:
+                lm8 lm8Var3 = ((jm8) obj).d;
+                stb stbVar2 = lm8Var3.c;
+                im8 im8Var = (im8) this.b;
+                View G2 = stbVar2.G(im8Var);
+                yc9 U2 = G2 != null ? stbVar2.U(G2) : null;
+                if (U2 != null) {
+                    View view2 = U2.a;
+                    int b5 = U2.b() - lm8Var3.o0;
+                    if (b5 >= 0 && b5 < lm8Var3.w.length) {
+                        if (lm8Var3.R != null) {
+                            for (ImageSpan imageSpan5 : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
+                                editable.removeSpan(imageSpan5);
+                            }
+                            zw3.l(editable, im8Var.getEditField().getPaint().getFontMetricsInt(), false);
+                            float y2 = (view2.getY() - gl.M(166.0f)) + view2.getMeasuredHeight();
+                            if (y2 > 0.0f) {
+                                lm8Var3.R.setDirection(0);
+                                lm8Var3.R.setTranslationY(y2);
+                            } else {
+                                lm8Var3.R.setDirection(1);
+                                lm8Var3.R.setTranslationY(view2.getY());
+                            }
+                            lm8Var3.R.setDelegate(im8Var);
+                            lm8Var3.R.e();
+                        }
+                        lm8Var3.w[b5] = editable;
+                        lm8Var3.s0(b5, im8Var);
+                        lm8Var3.j0();
+                        break;
+                    }
+                }
+                break;
+            case 10:
+                Runnable[] runnableArr = (Runnable[]) obj;
+                if (((TextView) this.b).getAlpha() > 0.0f) {
+                    gl.r(runnableArr[0]);
+                    gl.d3(runnableArr[0]);
+                    break;
+                }
+                break;
+            case 11:
+                ((String[]) this.b)[0] = editable.toString();
+                ((m44) obj).g3.O(true);
+                break;
+            case 12:
+                ((String[]) this.b)[0] = editable.toString();
+                ((m44) obj).g3.O(true);
+                break;
+            case 13:
+                ((String[]) this.b)[0] = editable.toString();
+                ((m44) obj).g3.O(true);
+                break;
+            case 14:
+                ((String[]) this.b)[0] = editable.toString();
+                ((m44) obj).g3.O(true);
+                break;
+            case 15:
+                ((String[]) this.b)[0] = editable.toString();
+                ((m44) obj).g3.O(true);
+                break;
+            case 16:
+                ((String[]) this.b)[0] = editable.toString();
+                ((m44) obj).g3.O(true);
+                break;
+            case 17:
+                ((String[]) this.b)[0] = editable.toString();
+                ((m44) obj).g3.O(true);
+                break;
+            default:
+                ((y1b) this.b).run();
+                rdb rdbVar = (rdb) obj;
+                iv3 iv3Var = rdbVar.P1;
+                if (!rdbVar.T1) {
+                    if (!rdbVar.U1 || editable == null) {
+                        rdbVar.T0(editable != null ? editable.toString() : null);
+                        break;
+                    } else {
+                        String substring = editable.toString().substring(8);
+                        rdbVar.T1 = true;
+                        iv3Var.d.setText(substring);
+                        hv3 hv3Var = iv3Var.d;
+                        hv3Var.setSelection(0, hv3Var.getText().length());
+                        rdbVar.T1 = false;
+                        rdbVar.U1 = false;
+                        rdbVar.T0(substring);
+                        break;
+                    }
+                }
+                break;
         }
-        textView.invalidate();
     }
 
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        float M = hl.M(12.0f);
-        float[] fArr = this.I0;
-        fArr[3] = M;
-        fArr[2] = M;
-        fArr[1] = M;
-        fArr[0] = M;
-        this.H0.rewind();
-        this.H0.addRoundRect(0.0f, 0.0f, i, i2, this.I0, Path.Direction.CW);
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        switch (this.a) {
+            case 4:
+                this.b = charSequence.toString();
+                break;
+            case 5:
+                EditText editText = (EditText) this.b;
+                editText.post(new vv5(this, editText, (AtomicReference) this.c, (byte) 22));
+                break;
+        }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        int i4;
+        switch (this.a) {
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+            case 4:
+            case 5:
+            case 6:
+            case 7:
+            case 8:
+            case 9:
+            case 10:
+            case 11:
+            case 12:
+            case 13:
+            case 14:
+            case 15:
+            case 16:
+            case 17:
+                break;
+            default:
+                rdb rdbVar = (rdb) this.c;
+                if (!rdbVar.T1) {
+                    boolean z = false;
+                    if (charSequence != null && i == 8 && charSequence.subSequence(0, i).toString().equals("https://") && charSequence.length() >= (i4 = i3 + i) && charSequence.subSequence(i, i4).toString().startsWith("https://")) {
+                        z = true;
+                    }
+                    rdbVar.U1 = z;
+                    break;
+                }
+                break;
+        }
+    }
+
+    public /* synthetic */ cz(Object obj, Object obj2, boolean z, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+    }
+
+    public cz(tn2 tn2Var) {
+        this.a = (byte) 4;
+        this.c = tn2Var;
+    }
+
+    private final void a(Editable editable) {
+    }
+
+    private final void A(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void B(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void C(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void D(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void E(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void F(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void G(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void H(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void I(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void J(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void e(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void f(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void g(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void h(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void i(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void j(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void k(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void l(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void m(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void n(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void o(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void p(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void q(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void r(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void s(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void t(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void u(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void v(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void w(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void x(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void y(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void z(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

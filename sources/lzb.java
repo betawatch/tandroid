@@ -1,25 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public enum lzb extends p0c {
+public enum lzb extends v1c {
     public lzb() {
-        super("MarkupDeclarationOpen", 43);
+        super("RawtextEndTagOpen", 14);
     }
 
-    @Override // p0c
-    public final void c(zxb zxbVar, kk1 kk1Var) {
-        if (kk1Var.k("--")) {
-            zxbVar.n.s();
-            zxbVar.c = p0c.i0;
-        } else if (kk1Var.l("DOCTYPE")) {
-            zxbVar.c = p0c.o0;
-        } else if (kk1Var.k("[CDATA[")) {
-            zxbVar.e();
-            zxbVar.c = p0c.E0;
+    @Override // v1c
+    public final void c(fzb fzbVar, wk1 wk1Var) {
+        if (wk1Var.o()) {
+            fzbVar.d(false);
+            fzbVar.c = v1c.F;
         } else {
-            zxbVar.m(this);
-            zxbVar.a(p0c.g0);
+            fzbVar.h("</");
+            fzbVar.c = v1c.e;
         }
     }
 }

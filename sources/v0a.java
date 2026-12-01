@@ -1,97 +1,103 @@
 // default package
 
-import android.text.TextUtils;
-import androidx.recyclerview.widget.RecyclerView;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class v0a extends kb9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gk3 b;
-    public final /* synthetic */ mj3 c;
+public abstract class v0a extends FrameLayout implements vsb {
+    public final View a;
+    public final ImageView b;
+    public final d7 c;
+    public final jt0 d;
+    public final ysb e;
 
-    public /* synthetic */ v0a(mj3 mj3Var, gk3 gk3Var, byte b) {
-        this.a = b;
-        this.c = mj3Var;
-        this.b = gk3Var;
+    public v0a(Context context, float f, ysb ysbVar) {
+        super(context);
+        this.e = ysbVar;
+        View view = new View(context);
+        this.a = view;
+        view.setBackgroundDrawable(ctb.b0(gl.M(18.0f), ctb.v0(ctb.O5, ysbVar)));
+        addView(view, uxe.i(-1.0f, 36.0f, 8388659, f, 11.0f, f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
+        imageView.setScaleType(scaleType);
+        imageView.setImageResource(R.drawable.smiles_inputsearch);
+        aub.s(imageView, ctb.Q5, ysbVar, PorterDuff.Mode.MULTIPLY);
+        addView(imageView, uxe.i(36.0f, 36.0f, 8388659, f + 2.0f, 11.0f, 0.0f, 0.0f));
+        ImageView imageView2 = new ImageView(context);
+        this.b = imageView2;
+        imageView2.setScaleType(scaleType);
+        d7 d7Var = new d7(this, (byte) 3);
+        this.c = d7Var;
+        imageView2.setImageDrawable(d7Var);
+        d7Var.f = gl.M(7.0f);
+        imageView2.setScaleX(0.1f);
+        imageView2.setScaleY(0.1f);
+        imageView2.setAlpha(0.0f);
+        addView(imageView2, uxe.i(36.0f, 36.0f, 8388661, f, 11.0f, f, 0.0f));
+        imageView2.setOnClickListener(new gs8(this, (byte) 16));
+        jt0 jt0Var = new jt0(this, context);
+        this.d = jt0Var;
+        jt0Var.setTextSize(1, 16.0f);
+        aub.D(jt0Var, ctb.P5, ysbVar);
+        aub.X(jt0Var, ctb.R5, ysbVar);
+        jt0Var.setBackgroundDrawable(null);
+        jt0Var.setPadding(0, 0, 0, 0);
+        jt0Var.setMaxLines(1);
+        jt0Var.setLines(1);
+        jt0Var.setSingleLine(true);
+        jt0Var.setGravity(uxe.y() | 16);
+        jt0Var.setImeOptions(268435459);
+        aub.l(jt0Var, 30, ctb.Di, ysbVar);
+        jt0Var.setCursorSize(gl.M(20.0f));
+        jt0Var.setCursorWidth(1.5f);
+        float f2 = f + 2.0f;
+        addView(jt0Var, uxe.i(-1.0f, 40.0f, 8388659, f2 + 38.0f, 9.0f, f2 + 30.0f, 0.0f));
+        jt0Var.addTextChangedListener(new vk6(this, (byte) 8));
+        jt0Var.setOnEditorActionListener(new j(this, (byte) 22));
     }
 
-    @Override // kb9
-    public final void a(RecyclerView recyclerView, int i) {
-        byte b = this.a;
-        gk3 gk3Var = this.b;
-        switch (b) {
-            case 0:
-                if (i == 1) {
-                    hl.u1(gk3Var.getParentActivity().getCurrentFocus());
-                    break;
-                }
-                break;
-            case 1:
-                if (i == 1) {
-                    hl.u1(gk3Var.getParentActivity().getCurrentFocus());
-                    break;
-                }
-                break;
-            case 2:
-                if (i == 1) {
-                    hl.u1(gk3Var.getParentActivity().getCurrentFocus());
-                    break;
-                }
-                break;
-            default:
-                if (i == 1) {
-                    hl.u1(gk3Var.getParentActivity().getCurrentFocus());
-                    break;
-                }
-                break;
-        }
+    public abstract void a(String str);
+
+    public uk2 getProgressDrawable() {
+        return this.c;
     }
 
-    @Override // kb9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        oj3 oj3Var;
-        int i3;
-        ra9 ra9Var;
-        byte b = this.a;
-        mj3 mj3Var = this.c;
-        switch (b) {
-            case 0:
-                mj3Var.r0.W();
-                mj3Var.U();
-                break;
-            case 1:
-                mj3Var.y0.X();
-                mj3Var.U();
-                break;
-            case 2:
-                z0a z0aVar = mj3Var.e0;
-                e76 e76Var = mj3Var.f0;
-                int K0 = e76Var.K0();
-                int M0 = e76Var.M0();
-                int abs = Math.abs(e76Var.M0() - K0) + 1;
-                int b2 = recyclerView.getAdapter().b();
-                if (abs > 0 && (((z0aVar.V.a() != 0 && !z0aVar.Y) || !z0aVar.X) && (M0 == b2 - 1 || ((oj3Var = z0aVar.V) != null && oj3Var.a() != 0 && (i3 = z0aVar.Z) >= 0 && K0 <= i3 && M0 >= i3)))) {
-                    z0aVar.P();
-                }
-                mj3Var.U();
-                break;
-            default:
-                b1a b1aVar = mj3Var.m0;
-                if (b1aVar.b0 && !b1aVar.Z && !TextUtils.isEmpty(b1aVar.e0) && (ra9Var = b1aVar.d) != null) {
-                    int i4 = 0;
-                    while (true) {
-                        if (i4 < ra9Var.getChildCount()) {
-                            if (!(ra9Var.getChildAt(i4) instanceof ul4)) {
-                                i4++;
-                            } else if (b1aVar.b0 && !b1aVar.Z && !TextUtils.isEmpty(b1aVar.e0)) {
-                                b1aVar.W(true);
-                            }
-                        }
-                    }
-                }
-                mj3Var.U();
-                break;
+    public View getSearchBackground() {
+        return this.a;
+    }
+
+    public EditTextBoldCursor getSearchEditText() {
+        return this.d;
+    }
+
+    public void setHint(String str) {
+        this.d.setHint(str);
+    }
+
+    @Override // vsb
+    public final void updateColors() {
+        View view = this.a;
+        if (view != null) {
+            try {
+                ctb.A1(ctb.v0(ctb.O5, this.e), view.getBackground());
+                view.invalidate();
+            } catch (Exception e) {
+                ae4.g(e, true);
+                return;
+            }
         }
+        invalidate();
+    }
+
+    @Override // vsb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,70 +1,36 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.graphics.RectF;
-import android.view.View;
-import org.telegram.ui.LaunchActivity;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class q3b extends AnimatorListenerAdapter {
-    public final /* synthetic */ i89 a;
-    public final /* synthetic */ View b;
-    public final /* synthetic */ qb6[] c;
-    public final /* synthetic */ boolean[] d;
-    public final /* synthetic */ RectF e;
-    public final /* synthetic */ a1b f;
-    public final /* synthetic */ y3b h;
+public final class q3b extends ReplacementSpan {
+    public final Paint a;
+    public final spb b;
+    public final /* synthetic */ int c;
 
-    public q3b(y3b y3bVar, i89 i89Var, View view, qb6[] qb6VarArr, boolean[] zArr, RectF rectF, a1b a1bVar) {
-        this.h = y3bVar;
-        this.a = i89Var;
-        this.b = view;
-        this.c = qb6VarArr;
-        this.d = zArr;
-        this.e = rectF;
-        this.f = a1bVar;
+    public q3b(int i, String str) {
+        this.c = i;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setColor(ctb.p1(0.1f, i));
+        this.b = new spb(str, 13.0f, gl.o());
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        d46 d46Var;
-        y3b y3bVar = this.h;
-        t94 t94Var = y3bVar.E1;
-        t94Var.setVisibility(4);
-        t94Var.setPaused(true);
-        i89 i89Var = this.a;
-        if (i89Var != null) {
-            i89Var.k = true;
-        }
-        View view = this.b;
-        if (view != null) {
-            view.invalidate();
-        }
-        qb6 qb6Var = this.c[0];
-        if (qb6Var != null) {
-            qb6Var.setDrawStar(true);
-        }
-        super/*nx0*/.H();
-        boolean[] zArr = this.d;
-        if (!zArr[0]) {
-            zArr[0] = true;
-            RectF rectF = this.e;
-            LaunchActivity.a0(rectF.centerX(), rectF.centerY(), 1.5f);
-            try {
-                y3bVar.c.performHapticFeedback(0, 1);
-            } catch (Exception unused) {
-            }
-            a1b a1bVar = this.f;
-            if (a1bVar != null) {
-                a1bVar.run();
-            }
-        }
-        LaunchActivity launchActivity = LaunchActivity.H1;
-        if (launchActivity == null || (d46Var = launchActivity.w0) == null) {
-            return;
-        }
-        d46Var.c(true);
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        RectF rectF = gl.P;
+        rectF.set(f, (r12 - gl.M(20.0f)) / 2.0f, gl.M(12.0f) + f + this.b.c, (gl.M(20.0f) + r12) / 2.0f);
+        canvas.drawRoundRect(rectF, gl.M(4.0f), gl.M(4.0f), this.a);
+        int i6 = this.c;
+        this.b.c(f + gl.M(6.0f), (i3 + i5) / 2.0f, 1.0f, i6, canvas);
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return (int) (gl.M(12.0f) + this.b.c);
     }
 }

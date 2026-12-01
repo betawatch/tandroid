@@ -1,25 +1,45 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.Context;
+import j$.util.function.IntConsumer$-CC;
+import java.lang.ref.WeakReference;
+import java.util.function.IntConsumer;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class y74 extends c4 {
-    public static final Parcelable.Creator<y74> CREATOR = new h31((byte) 17);
-    public final Bundle a;
+public final class y74 {
+    public final WeakReference a;
+    public final x74 b;
+    public final /* synthetic */ z74 c;
 
-    public y74(Bundle bundle) {
-        bundle.getClass();
-        this.a = bundle;
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r0v1, types: [java.util.function.IntConsumer, x74] */
+    public y74(z74 z74Var, Context context) {
+        this.c = z74Var;
+        this.a = new WeakReference(context);
+        ?? r0 = new IntConsumer() { // from class: x74
+            @Override // java.util.function.IntConsumer
+            public final void accept(int i) {
+                z74 z74Var2 = y74.this.c;
+                if (z74Var2.i0) {
+                    return;
+                }
+                z74Var2.m1(1, 19, Integer.valueOf(i));
+            }
+
+            public final /* synthetic */ IntConsumer andThen(IntConsumer intConsumer) {
+                return IntConsumer$-CC.$default$andThen(this, intConsumer);
+            }
+        };
+        this.b = r0;
+        context.registerDeviceIdChangeListener(new sf2(z74Var.v.a(z74Var.t, null), (byte) 1), r0);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = u2f.r(parcel, 20293);
-        u2f.b(parcel, 1, this.a);
-        u2f.s(parcel, r);
+    public final void a() {
+        Context context = (Context) this.a.get();
+        if (context == null) {
+            return;
+        }
+        context.unregisterDeviceIdChangeListener(this.b);
     }
 }

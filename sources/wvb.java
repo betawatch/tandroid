@@ -1,117 +1,130 @@
 // default package
 
-import android.net.Uri;
-import j$.util.Objects;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RadialGradient;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Animatable;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.ImageView;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class wvb {
-    public static final String A;
-    public static final String B;
-    public static final String C;
-    public static final String D;
-    public static final String E;
-    public static final Object p = new Object();
-    public static final lv6 q;
-    public static final String r;
-    public static final String s;
-    public static final String t;
-    public static final String u;
-    public static final String v;
-    public static final String w;
-    public static final String x;
-    public static final String y;
-    public static final String z;
-    public Object a = p;
-    public lv6 b = q;
-    public Object c;
-    public long d;
-    public long e;
-    public long f;
-    public boolean g;
-    public boolean h;
-    public fv6 i;
-    public boolean j;
-    public long k;
-    public long l;
-    public int m;
-    public int n;
-    public long o;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class wvb extends ImageView {
+    public static final ey1 x = new ey1(Float.class, "radius", 4);
+    public final Paint a;
+    public final Matrix b;
+    public RadialGradient c;
+    public boolean d;
+    public float e;
+    public float f;
+    public float h;
+    public u69 n;
+    public ColorFilter r;
+    public final int[] s;
+    public final int[] w;
 
-    static {
-        yu6 yu6Var = new yu6();
-        yu6Var.a = "androidx.media3.common.Timeline";
-        yu6Var.b = Uri.EMPTY;
-        q = yu6Var.a();
-        r = "1";
-        s = "2";
-        t = "3";
-        u = "4";
-        v = "5";
-        w = "6";
-        x = "7";
-        y = "8";
-        z = "9";
-        A = "a";
-        B = "b";
-        C = "c";
-        D = "d";
-        E = "e";
+    public wvb(Context context) {
+        super(context);
+        this.a = new Paint(1);
+        this.b = new Matrix();
+        this.s = new int[2];
+        this.w = new int[2];
     }
 
-    public final boolean a() {
-        return this.i != null;
-    }
-
-    public final void b(Object obj, lv6 lv6Var, Object obj2, long j, long j2, long j3, boolean z2, boolean z3, fv6 fv6Var, long j4, long j5, int i, int i2, long j6) {
-        this.a = obj;
-        if (lv6Var == null) {
-            lv6Var = q;
+    public static void a(Bitmap bitmap, View view, u69 u69Var) {
+        Drawable drawable = u69Var.getDrawable();
+        if (drawable != null && u69Var.isAttachedToWindow() && bitmap.isMutable()) {
+            int[] iArr = new int[2];
+            RectF rectF = new RectF(drawable.getBounds());
+            u69Var.getImageMatrix().mapRect(rectF);
+            u69Var.getLocationInWindow(iArr);
+            rectF.offset(u69Var.getPaddingLeft() + iArr[0], u69Var.getPaddingTop() + iArr[1]);
+            if (view != null) {
+                view.getLocationInWindow(iArr);
+                rectF.offset(-iArr[0], -iArr[1]);
+            }
+            int max = Math.max(1, ((int) Math.floor(rectF.left)) - 1);
+            int min = Math.min(bitmap.getWidth(), ((int) Math.ceil(rectF.right)) + 1);
+            int max2 = Math.max(0, ((int) Math.floor(rectF.top)) - 1);
+            int min2 = Math.min(bitmap.getHeight(), ((int) Math.ceil(rectF.bottom)) + 1);
+            if (max >= min || max2 >= min2) {
+                return;
+            }
+            int i = min - max;
+            int[] iArr2 = new int[i];
+            for (int i2 = max2; i2 < min2; i2++) {
+                Arrays.fill(iArr2, bitmap.getPixel(max - 1, i2));
+                bitmap.setPixels(iArr2, 0, i, max, i2, i, 1);
+            }
         }
-        this.b = lv6Var;
-        this.c = obj2;
-        this.d = j;
-        this.e = j2;
-        this.f = j3;
-        this.g = z2;
-        this.h = z3;
-        this.i = fv6Var;
-        this.k = j4;
-        this.l = j5;
-        this.m = i;
-        this.n = i2;
-        this.o = j6;
-        this.j = false;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void b(float f, float f2, boolean z) {
+        this.e = f;
+        this.f = f2;
+        this.d = z;
+        RadialGradient radialGradient = this.c;
+        Paint paint = this.a;
+        if (radialGradient == null) {
+            RadialGradient radialGradient2 = new RadialGradient(0.0f, 0.0f, 100.0f, new int[]{-16777216, -16777216, 0}, new float[]{0.0f, 0.6f, 1.0f}, Shader.TileMode.CLAMP);
+            this.c = radialGradient2;
+            paint.setShader(radialGradient2);
         }
-        if (obj == null || !wvb.class.equals(obj.getClass())) {
-            return false;
-        }
-        wvb wvbVar = (wvb) obj;
-        return Objects.equals(this.a, wvbVar.a) && Objects.equals(this.b, wvbVar.b) && Objects.equals(this.c, wvbVar.c) && Objects.equals(this.i, wvbVar.i) && this.d == wvbVar.d && this.e == wvbVar.e && this.f == wvbVar.f && this.g == wvbVar.g && this.h == wvbVar.h && this.j == wvbVar.j && this.k == wvbVar.k && this.l == wvbVar.l && this.m == wvbVar.m && this.n == wvbVar.n && this.o == wvbVar.o;
+        paint.setXfermode(new PorterDuffXfermode(z ? PorterDuff.Mode.DST_OUT : PorterDuff.Mode.DST_IN));
     }
 
-    public final int hashCode() {
-        int hashCode = (this.b.hashCode() + ((this.a.hashCode() + lq7.t3) * 31)) * 31;
-        Object obj = this.c;
-        int hashCode2 = (hashCode + (obj == null ? 0 : obj.hashCode())) * 31;
-        fv6 fv6Var = this.i;
-        int hashCode3 = (hashCode2 + (fv6Var != null ? fv6Var.hashCode() : 0)) * 31;
-        long j = this.d;
-        int i = (hashCode3 + ((int) (j ^ (j >>> 32)))) * 31;
-        long j2 = this.e;
-        int i2 = (i + ((int) (j2 ^ (j2 >>> 32)))) * 31;
-        long j3 = this.f;
-        int i3 = (((((((i2 + ((int) (j3 ^ (j3 >>> 32)))) * 31) + (this.g ? 1 : 0)) * 31) + (this.h ? 1 : 0)) * 31) + (this.j ? 1 : 0)) * 31;
-        long j4 = this.k;
-        int i4 = (i3 + ((int) (j4 ^ (j4 >>> 32)))) * 31;
-        long j5 = this.l;
-        int i5 = (((((i4 + ((int) (j5 ^ (j5 >>> 32)))) * 31) + this.m) * 31) + this.n) * 31;
-        long j6 = this.o;
-        return i5 + ((int) (j6 ^ (j6 >>> 32)));
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // android.widget.ImageView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.c == null) {
+            super.onDraw(canvas);
+            return;
+        }
+        if (this.h >= 1.0f || this.d) {
+            int saveLayer = canvas.saveLayer(0.0f, 0.0f, getWidth(), getHeight(), null);
+            super.onDraw(canvas);
+            u69 u69Var = this.n;
+            Drawable drawable = u69Var != null ? u69Var.getDrawable() : 0;
+            if (drawable != 0 && this.n.isAttachedToWindow()) {
+                this.n.getLocationInWindow(this.s);
+                getLocationInWindow(this.w);
+                ColorFilter colorFilter = drawable.getColorFilter();
+                canvas.save();
+                canvas.translate(this.n.getPaddingLeft() + (r4[0] - r3[0]), this.n.getPaddingTop() + (r4[1] - r3[1]));
+                canvas.concat(this.n.getImageMatrix());
+                drawable.setColorFilter(this.r);
+                drawable.draw(canvas);
+                drawable.setColorFilter(colorFilter);
+                canvas.restore();
+                if ((drawable instanceof Animatable) && ((Animatable) drawable).isRunning()) {
+                    invalidate();
+                }
+            }
+            float f = this.h;
+            if (f >= 1.0f) {
+                float f2 = f / 100.0f;
+                Matrix matrix = this.b;
+                matrix.setScale(f2, f2);
+                matrix.postTranslate(this.e, this.f);
+                this.c.setLocalMatrix(matrix);
+                canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), this.a);
+            }
+            canvas.restoreToCount(saveLayer);
+        }
+    }
+
+    public void setRadius(float f) {
+        this.h = f;
+        invalidate();
     }
 }

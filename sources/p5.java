@@ -4,51 +4,51 @@ import android.content.Context;
 import android.widget.FrameLayout;
 import java.util.List;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class p5 extends oy0 {
-    public final List S1;
-    public final cx4 T1;
-    public jdc U1;
+public final class p5 extends zy0 {
+    public final List O1;
+    public final zx4 P1;
+    public oec Q1;
 
-    public p5(Context context, trb trbVar, cx4 cx4Var, List list) {
-        super(context, null, false, false, 2, trbVar);
-        this.T1 = cx4Var;
-        this.S1 = list;
-        this.u1 = 0.2f;
-        this.F1 = false;
-        this.E1 = hl.M(12.0f);
-        this.o1.setTitle(K0());
-        J();
-        this.n1.setPadding(this.u0, hl.M(9.0f), this.u0, hl.M(64.0f));
-        this.n1.setOnItemClickListener(new m5((byte) 0));
-        this.n1.setOverScrollMode(2);
-        d51 d51Var = new d51(trbVar, context, true);
-        d51Var.setOnClickListener(new k1(this, (byte) 2));
-        d51Var.i(xd6.M0(2131747550, null), false, true);
-        FrameLayout.LayoutParams d = rwe.d(-1, 48.0f, 80, 16.0f, 16.0f, 16.0f, 16.0f);
+    public p5(Context context, ysb ysbVar, zx4 zx4Var, List list) {
+        super(context, null, false, false, 2, ysbVar);
+        this.P1 = zx4Var;
+        this.O1 = list;
+        this.q1 = 0.2f;
+        this.B1 = false;
+        this.A1 = gl.M(12.0f);
+        this.k1.setTitle(E0());
+        G();
+        this.j1.setPadding(this.s0, gl.M(9.0f), this.s0, gl.M(64.0f));
+        this.j1.setOnItemClickListener(new m5((byte) 0));
+        this.j1.setOverScrollMode(2);
+        o51 o51Var = new o51(ysbVar, context, true);
+        o51Var.setOnClickListener(new k1(this, (byte) 2));
+        o51Var.i(ve6.M0(2131747550, null), false, true);
+        FrameLayout.LayoutParams d = uxe.d(-1, 48.0f, 80, 16.0f, 16.0f, 16.0f, 16.0f);
         int i = d.leftMargin;
-        int i2 = this.u0;
+        int i2 = this.s0;
         d.leftMargin = i + i2;
         d.rightMargin += i2;
-        this.b.addView(d51Var, d);
-        this.U1.O(false);
+        this.b.addView(o51Var, d);
+        this.Q1.O(false);
     }
 
-    @Override // oy0
-    public final qa9 H0(ra9 ra9Var) {
-        jdc jdcVar = new jdc(this.n1, getContext(), this.a, 0, true, new c(this, (byte) 3), this.J0);
-        this.U1 = jdcVar;
-        jdcVar.r = false;
-        return jdcVar;
+    @Override // zy0
+    public final sb9 B0(tb9 tb9Var) {
+        oec oecVar = new oec(this.j1, getContext(), this.a, 0, true, new c(this, (byte) 3), this.H0);
+        this.Q1 = oecVar;
+        oecVar.r = false;
+        return oecVar;
     }
 
-    @Override // oy0
-    public final CharSequence K0() {
-        List list = this.S1;
+    @Override // zy0
+    public final CharSequence E0() {
+        List list = this.O1;
         if (list == null) {
             return null;
         }
-        return xd6.G(list.size(), "Gift2AuctionsAcquiredGifts", new Object[0]);
+        return ve6.G(list.size(), "Gift2AuctionsAcquiredGifts", new Object[0]);
     }
 }

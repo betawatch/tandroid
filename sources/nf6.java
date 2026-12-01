@@ -1,43 +1,111 @@
 // default package
 
-import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class nf6 implements Runnable {
+public final /* synthetic */ class nf6 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ rf6 b;
-    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ ag6 b;
 
-    public /* synthetic */ nf6(rf6 rf6Var, ArrayList arrayList, byte b) {
+    public /* synthetic */ nf6(ag6 ag6Var, byte b) {
         this.a = b;
-        this.b = rf6Var;
-        this.c = arrayList;
+        this.b = ag6Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
         byte b = this.a;
-        ArrayList arrayList = this.c;
-        rf6 rf6Var = this.b;
+        final ag6 ag6Var = this.b;
         switch (b) {
             case 0:
-                ArrayList arrayList2 = rf6Var.b;
-                arrayList2.addAll(arrayList);
-                for (int i = 0; i < arrayList2.size(); i++) {
-                    qf6 qf6Var = (qf6) arrayList2.get(i);
-                    rf6Var.a.k(qf6Var.a, qf6Var);
-                }
-                hl.d3(new nf6(rf6Var, arrayList, (byte) 1));
+                ag6Var.getClass();
+                final byte b2 = 1;
+                gl.d3(new Runnable() { // from class: hf6
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        ag6 ag6Var2 = ag6Var;
+                        switch (b3) {
+                            case 0:
+                                ag6Var2.b.b(false);
+                                if (tL_error2 == null) {
+                                    if (!(tLObject2 instanceof TLRPC.TL_boolFalse)) {
+                                        ag6Var2.finishFragment();
+                                        break;
+                                    } else {
+                                        nsb.y(null, 2131743526, p31.b0(ag6Var2), null);
+                                        break;
+                                    }
+                                } else {
+                                    p31.e0(tL_error2);
+                                    break;
+                                }
+                            default:
+                                if (tL_error2 == null) {
+                                    if (!(tLObject2 instanceof TLRPC.TL_boolFalse)) {
+                                        ag6Var2.finishFragment();
+                                        break;
+                                    } else {
+                                        ag6Var2.b.b(false);
+                                        nsb.y(null, 2131743526, p31.b0(ag6Var2), null);
+                                        break;
+                                    }
+                                } else {
+                                    ag6Var2.b.b(false);
+                                    p31.e0(tL_error2);
+                                    break;
+                                }
+                        }
+                    }
+                });
                 break;
             default:
-                rf6Var.J.addAll(arrayList);
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    qf6 qf6Var2 = (qf6) arrayList.get(i2);
-                    rf6Var.K.k(qf6Var2.a, qf6Var2);
-                }
-                rf6.q();
-                lq7.e().k(lq7.G4, new Object[0]);
+                final byte b3 = 0;
+                gl.d3(new Runnable() { // from class: hf6
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        ag6 ag6Var2 = ag6Var;
+                        switch (b32) {
+                            case 0:
+                                ag6Var2.b.b(false);
+                                if (tL_error2 == null) {
+                                    if (!(tLObject2 instanceof TLRPC.TL_boolFalse)) {
+                                        ag6Var2.finishFragment();
+                                        break;
+                                    } else {
+                                        nsb.y(null, 2131743526, p31.b0(ag6Var2), null);
+                                        break;
+                                    }
+                                } else {
+                                    p31.e0(tL_error2);
+                                    break;
+                                }
+                            default:
+                                if (tL_error2 == null) {
+                                    if (!(tLObject2 instanceof TLRPC.TL_boolFalse)) {
+                                        ag6Var2.finishFragment();
+                                        break;
+                                    } else {
+                                        ag6Var2.b.b(false);
+                                        nsb.y(null, 2131743526, p31.b0(ag6Var2), null);
+                                        break;
+                                    }
+                                } else {
+                                    ag6Var2.b.b(false);
+                                    p31.e0(tL_error2);
+                                    break;
+                                }
+                        }
+                    }
+                });
                 break;
         }
     }

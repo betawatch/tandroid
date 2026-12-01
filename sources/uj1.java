@@ -1,62 +1,129 @@
 // default package
 
-import java.util.Arrays;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.text.style.RelativeSizeSpan;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
+import java.util.Locale;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class uj1 extends zn5 implements tj1 {
-    public final String b;
-    public final int c;
-    public final int d;
-    public final long e;
-    public final long f;
-    public final zn5[] g;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class uj1 extends LinearLayout {
+    public final LinearLayout a;
+    public final LinearLayout[] b;
+    public final fm[] c;
+    public final TextView[] d;
+    public final TextView e;
+    public final DecimalFormat f;
 
-    public uj1(String str, int i, int i2, long j, long j2, zn5[] zn5VarArr) {
-        super("CHAP");
-        String str2;
-        u0f.f(i <= i2);
-        this.b = str;
-        this.c = i;
-        this.d = i2;
-        int length = zn5VarArr.length;
-        int i3 = 0;
-        while (true) {
-            if (i3 >= length) {
-                str2 = null;
-                break;
+    public uj1(Context context, ysb ysbVar) {
+        super(context);
+        this.b = new LinearLayout[2];
+        this.c = new fm[2];
+        this.d = new TextView[2];
+        setOrientation(1);
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.a = linearLayout;
+        linearLayout.setOrientation(1);
+        addView(linearLayout, uxe.k(22.0f, 9.0f, 22.0f, 0.0f, -1, -2));
+        for (int i = 0; i < 2; i++) {
+            this.b[i] = new LinearLayout(context);
+            this.b[i].setOrientation(0);
+            this.a.addView(this.b[i], uxe.p(-1, -2, 1.0f, nr7.D1));
+            this.c[i] = new fm(context);
+            this.c[i].setTypeface(gl.o());
+            this.c[i].setTextSize(1, 16.0f);
+            aub.X(this.c[i], ctb.G6, ysbVar);
+            this.b[i].addView(this.c[i], uxe.t(-2, -2, 80, 0, 0, 5, 0));
+            this.d[i] = new fm(context);
+            this.d[i].setTextSize(1, 11.5f);
+            aub.X(this.d[i], ctb.y6, ysbVar);
+            this.b[i].addView(this.d[i], uxe.r(-2, -2, 80));
+        }
+        TextView textView = new TextView(context);
+        this.e = textView;
+        textView.setTextSize(1, 13.0f);
+        aub.X(textView, ctb.y6, ysbVar);
+        addView(textView, uxe.t(-1, -2, 55, 22, 5, 22, 9));
+        DecimalFormatSymbols decimalFormatSymbols = new DecimalFormatSymbols(Locale.US);
+        decimalFormatSymbols.setDecimalSeparator('.');
+        DecimalFormat decimalFormat = new DecimalFormat("#.##", decimalFormatSymbols);
+        this.f = decimalFormat;
+        decimalFormat.setMinimumFractionDigits(2);
+        decimalFormat.setMaximumFractionDigits(12);
+        decimalFormat.setGroupingUsed(false);
+    }
+
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    }
+
+    public void set(tj1 tj1Var) {
+        String str;
+        long j;
+        int i;
+        int indexOf;
+        this.e.setText(tj1Var.c);
+        int i2 = 0;
+        while (i2 < 2) {
+            if (i2 == 0) {
+                str = tj1Var.b;
+                j = tj1Var.e;
+            } else {
+                str = tj1Var.h;
+                j = tj1Var.j;
             }
-            zn5 zn5Var = zn5VarArr[i3];
-            if (zn5Var instanceof gpb) {
-                gpb gpbVar = (gpb) zn5Var;
-                sq5 sq5Var = gpbVar.c;
-                if (gpbVar.a.equals("TIT2") && !sq5Var.isEmpty()) {
-                    str2 = (String) sq5Var.get(0);
-                    break;
+            LinearLayout[] linearLayoutArr = this.b;
+            if (i2 == 0 && !tj1Var.a) {
+                linearLayoutArr[i2].setVisibility(8);
+            } else if (i2 != 1 || tj1Var.g) {
+                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(of4.p(str, " "));
+                boolean equalsIgnoreCase = "TON".equalsIgnoreCase(str);
+                TextView[] textViewArr = this.c;
+                if (equalsIgnoreCase) {
+                    String format = this.f.format(tj1Var.d / 1.0E9d);
+                    int indexOf2 = format.indexOf(46);
+                    i = i2;
+                    if (indexOf2 >= 0) {
+                        spannableStringBuilder.append((CharSequence) ve6.E((long) Math.floor(tj1Var.d / 1.0E9d), ' '));
+                        spannableStringBuilder.append((CharSequence) format.substring(indexOf2));
+                    } else {
+                        spannableStringBuilder.append((CharSequence) format);
+                    }
+                    spannableStringBuilder = wj1.L(spannableStringBuilder, textViewArr[i].getPaint(), 1.05f, 0.0f, true);
+                } else {
+                    i = i2;
+                    if ("XTR".equalsIgnoreCase(str)) {
+                        if (i == 0) {
+                            spannableStringBuilder.append((CharSequence) ve6.E(tj1Var.d, ' '));
+                        } else {
+                            spannableStringBuilder.append((CharSequence) l4b.G0(tj1Var.i, 0.8f, ' '));
+                        }
+                        spannableStringBuilder = l4b.a1(false, spannableStringBuilder, 0.7f, null);
+                    } else {
+                        spannableStringBuilder.append((CharSequence) Long.toString(tj1Var.d));
+                    }
                 }
+                SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(spannableStringBuilder);
+                if ("TON".equalsIgnoreCase(str) && (indexOf = TextUtils.indexOf(spannableStringBuilder2, ".")) >= 0) {
+                    spannableStringBuilder2.setSpan(new RelativeSizeSpan(0.8125f), indexOf, spannableStringBuilder2.length(), 33);
+                }
+                linearLayoutArr[i].setVisibility(0);
+                textViewArr[i].setText(spannableStringBuilder2);
+                this.d[i].setText("≈" + ni0.h().e(j, tj1Var.f));
+                i2 = i + 1;
+            } else {
+                linearLayoutArr[i2].setVisibility(8);
             }
-            i3++;
+            i = i2;
+            i2 = i + 1;
         }
-        if (str2 != null) {
-            new c16(null, str2);
-        }
-        this.e = j;
-        this.f = j2;
-        this.g = zn5VarArr;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || uj1.class != obj.getClass()) {
-            return false;
-        }
-        uj1 uj1Var = (uj1) obj;
-        return this.c == uj1Var.c && this.d == uj1Var.d && this.e == uj1Var.e && this.f == uj1Var.f && this.b.equals(uj1Var.b) && Arrays.equals(this.g, uj1Var.g);
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + ((((((((527 + this.c) * 31) + this.d) * 31) + ((int) this.e)) * 31) + ((int) this.f)) * 31);
     }
 }

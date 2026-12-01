@@ -1,115 +1,45 @@
 // default package
 
-import java.io.Serializable;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.Components.ColorPicker$RadioButton;
+import org.telegram.ui.Components.p;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class in2 implements xx2, Serializable {
-    public final xx2 a;
-    public final vx2 b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class in2 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ p b;
 
-    public in2(vx2 vx2Var, xx2 xx2Var) {
-        xx2Var.getClass();
-        this.a = xx2Var;
-        this.b = vx2Var;
+    public /* synthetic */ in2(p pVar, byte b) {
+        this.a = b;
+        this.b = pVar;
     }
 
-    public final boolean equals(Object obj) {
-        boolean z;
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof in2) {
-            in2 in2Var = (in2) obj;
-            int i = 2;
-            in2 in2Var2 = in2Var;
-            int i2 = 2;
-            while (true) {
-                xx2 xx2Var = in2Var2.a;
-                in2Var2 = xx2Var instanceof in2 ? (in2) xx2Var : null;
-                if (in2Var2 == null) {
-                    break;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        p pVar = this.b;
+        switch (b) {
+            case 0:
+                if (pVar.L == pVar.M) {
+                    pVar.H.setVisibility(4);
                 }
-                i2++;
-            }
-            in2 in2Var3 = this;
-            while (true) {
-                xx2 xx2Var2 = in2Var3.a;
-                in2Var3 = xx2Var2 instanceof in2 ? (in2) xx2Var2 : null;
-                if (in2Var3 == null) {
-                    break;
+                pVar.E = null;
+                break;
+            default:
+                ColorPicker$RadioButton[] colorPicker$RadioButtonArr = pVar.w;
+                if (pVar.L == 1) {
+                    pVar.G.setVisibility(4);
                 }
-                i++;
-            }
-            if (i2 == i) {
-                while (true) {
-                    vx2 vx2Var = this.b;
-                    if (!xt5.a(in2Var.get(vx2Var.getKey()), vx2Var)) {
-                        z = false;
-                        break;
+                for (int i = 0; i < colorPicker$RadioButtonArr.length; i++) {
+                    if (colorPicker$RadioButtonArr[i].getTag(R.id.index_tag) == null) {
+                        colorPicker$RadioButtonArr[i].setVisibility(4);
                     }
-                    xx2 xx2Var3 = this.a;
-                    if (!(xx2Var3 instanceof in2)) {
-                        xx2Var3.getClass();
-                        vx2 vx2Var2 = (vx2) xx2Var3;
-                        z = xt5.a(in2Var.get(vx2Var2.getKey()), vx2Var2);
-                        break;
-                    }
-                    this = (in2) xx2Var3;
                 }
-                if (z) {
-                    return true;
-                }
-            }
+                pVar.E = null;
+                break;
         }
-        return false;
-    }
-
-    @Override // xx2
-    public final Object fold(Object obj, kt4 kt4Var) {
-        return kt4Var.invoke(this.a.fold(obj, kt4Var), this.b);
-    }
-
-    @Override // xx2
-    public final vx2 get(wx2 wx2Var) {
-        wx2Var.getClass();
-        while (true) {
-            vx2 vx2Var = this.b.get(wx2Var);
-            if (vx2Var != null) {
-                return vx2Var;
-            }
-            xx2 xx2Var = this.a;
-            if (!(xx2Var instanceof in2)) {
-                return xx2Var.get(wx2Var);
-            }
-            this = (in2) xx2Var;
-        }
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + this.a.hashCode();
-    }
-
-    @Override // xx2
-    public final xx2 minusKey(wx2 wx2Var) {
-        wx2Var.getClass();
-        vx2 vx2Var = this.b;
-        vx2 vx2Var2 = vx2Var.get(wx2Var);
-        xx2 xx2Var = this.a;
-        if (vx2Var2 != null) {
-            return xx2Var;
-        }
-        xx2 minusKey = xx2Var.minusKey(wx2Var);
-        return minusKey == xx2Var ? this : minusKey == g34.a ? vx2Var : new in2(vx2Var, minusKey);
-    }
-
-    @Override // xx2
-    public final xx2 plus(xx2 xx2Var) {
-        xx2Var.getClass();
-        return xx2Var == g34.a ? this : (xx2) xx2Var.fold(this, new hn2((byte) 1));
-    }
-
-    public final String toString() {
-        return "[" + ((String) fold("", new hn2((byte) 0))) + ']';
     }
 }

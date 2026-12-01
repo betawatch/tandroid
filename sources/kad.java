@@ -1,42 +1,32 @@
 // default package
 
-import android.os.Looper;
-import java.lang.ref.WeakReference;
-import java.util.concurrent.locks.ReentrantLock;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class kad implements fg0 {
-    public final WeakReference a;
-    public final zn b;
-    public final boolean c;
+public final class kad extends c4 {
+    public static final Parcelable.Creator<kad> CREATOR = new q07((byte) 22);
+    public final int a;
+    public final String b;
+    public final int c;
 
-    public kad(pad padVar, zn znVar, boolean z) {
-        this.a = new WeakReference(padVar);
-        this.b = znVar;
-        this.c = z;
+    public kad(int i, int i2, String str) {
+        str.getClass();
+        this.a = i;
+        this.b = str;
+        this.c = i2;
     }
 
-    @Override // fg0
-    public final void a(gt2 gt2Var) {
-        pad padVar = (pad) this.a.get();
-        if (padVar == null) {
-            return;
-        }
-        ReentrantLock reentrantLock = padVar.b;
-        r0f.j("onReportServiceBinding must be called on the GoogleApiClient handler thread", Looper.myLooper() == padVar.a.o.h);
-        reentrantLock.lock();
-        try {
-            if (padVar.i(0)) {
-                if (!gt2Var.c()) {
-                    padVar.e(gt2Var, this.b, this.c);
-                }
-                if (padVar.j()) {
-                    padVar.b();
-                }
-            }
-        } finally {
-            reentrantLock.unlock();
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = x3f.r(parcel, 20293);
+        x3f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        x3f.l(parcel, 2, this.b);
+        x3f.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        x3f.s(parcel, r);
     }
 }

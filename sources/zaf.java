@@ -1,62 +1,60 @@
 // default package
 
-import android.content.Context;
-import java.io.ByteArrayOutputStream;
-import java.io.IOException;
-import java.io.UnsupportedEncodingException;
-import java.util.HashMap;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class zaf implements u9f {
-    public final n46 a;
-    public final q9f b;
-
-    public zaf(Context context, q9f q9fVar) {
-        this.b = q9fVar;
-        r51 r51Var = r51.e;
-        f9c.b(context);
-        d9c c = f9c.a().c(r51Var);
-        if (r51.d.contains(new z34("json"))) {
-            new n46(new p7f(c, (byte) 2));
-        }
-        this.a = new n46(new p7f(c, (byte) 3));
-    }
-
-    @Override // u9f
-    public final void a(ylc ylcVar) {
-        ghd ghdVar;
-        cu7 cu7Var;
-        q9f q9fVar = this.b;
-        q9fVar.getClass();
-        e9c e9cVar = (e9c) this.a.get();
-        q9fVar.getClass();
-        obf obfVar = obf.n;
-        jwd jwdVar = (jwd) ylcVar.b;
-        ((w1f) ylcVar.c).h = false;
-        w1f w1fVar = (w1f) ylcVar.c;
-        w1fVar.f = Boolean.FALSE;
-        jwdVar.b = new v5f(w1fVar);
-        try {
-            obf.O3();
-            mve mveVar = new mve(jwdVar);
-            ylc ylcVar2 = new ylc((byte) 9);
-            obfVar.j(ylcVar2);
-            HashMap hashMap = new HashMap((HashMap) ylcVar2.b);
-            HashMap hashMap2 = new HashMap((HashMap) ylcVar2.c);
-            ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-            try {
-                ghdVar = new ghd(byteArrayOutputStream, hashMap, hashMap2);
-                cu7Var = (cu7) hashMap.get(mve.class);
-            } catch (IOException unused) {
+public abstract class zaf {
+    public static String a(String str, Object... objArr) {
+        int length;
+        int length2;
+        int indexOf;
+        String j;
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            length = objArr.length;
+            if (i2 >= length) {
+                break;
             }
-            if (cu7Var == null) {
-                throw new a44("No encoder for ".concat(String.valueOf(mve.class)));
+            Object obj = objArr[i2];
+            if (obj == null) {
+                j = "null";
+            } else {
+                try {
+                    j = obj.toString();
+                } catch (Exception e) {
+                    String o = sw6.o(obj.getClass().getName(), "@", Integer.toHexString(System.identityHashCode(obj)));
+                    Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(o), (Throwable) e);
+                    j = m00.j("<", o, " threw ", e.getClass().getName(), ">");
+                }
             }
-            cu7Var.a(mveVar, ghdVar);
-            e9cVar.a(new p90(null, byteArrayOutputStream.toByteArray(), cq8.b, null), new llb((byte) 21));
-        } catch (UnsupportedEncodingException e) {
-            throw new UnsupportedOperationException("Failed to covert logging to UTF-8 byte array", e);
+            objArr[i2] = j;
+            i2++;
         }
+        StringBuilder sb = new StringBuilder(str.length() + (length << 4));
+        int i3 = 0;
+        while (true) {
+            length2 = objArr.length;
+            if (i >= length2 || (indexOf = str.indexOf("%s", i3)) == -1) {
+                break;
+            }
+            sb.append((CharSequence) str, i3, indexOf);
+            sb.append(objArr[i]);
+            i++;
+            i3 = indexOf + 2;
+        }
+        sb.append((CharSequence) str, i3, str.length());
+        if (i < length2) {
+            sb.append(" [");
+            sb.append(objArr[i]);
+            for (int i4 = i + 1; i4 < objArr.length; i4++) {
+                sb.append(", ");
+                sb.append(objArr[i4]);
+            }
+            sb.append(']');
+        }
+        return sb.toString();
     }
 }

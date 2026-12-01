@@ -1,39 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ep5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gp5 b;
-    public final /* synthetic */ Boolean c;
+public final class ep5 extends fm6 {
+    public final /* synthetic */ byte g;
+    public final String h;
+    public final String i;
 
-    public /* synthetic */ ep5(gp5 gp5Var, Boolean bool, byte b) {
-        this.a = b;
-        this.b = gp5Var;
-        this.c = bool;
+    public /* synthetic */ ep5(String str, String str2, byte b) {
+        this.g = b;
+        this.h = str;
+        this.i = str2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Boolean bool = this.c;
-        gp5 gp5Var = this.b;
-        byte b2 = 1;
-        switch (b) {
+    @Override // fm6
+    public final void a(bwd bwdVar) {
+        switch (this.g) {
             case 0:
-                gp5Var.h.u.remove(gp5Var.a.e);
-                hl.d3(new ep5(gp5Var, bool, b2));
+                bwdVar.i(this);
                 break;
             default:
-                boolean booleanValue = bool.booleanValue();
-                zo5 zo5Var = gp5Var.a;
-                if (!booleanValue) {
-                    lq7.f(zo5Var.o).k(lq7.Z1, zo5Var.e, 2);
-                    break;
-                } else {
-                    lq7.f(zo5Var.o).k(lq7.Y1, zo5Var.e, zo5Var.p);
-                    break;
-                }
+                bwdVar.s(this);
+                break;
+        }
+    }
+
+    @Override // fm6
+    public final String f() {
+        byte b = this.g;
+        String str = this.i;
+        String str2 = this.h;
+        switch (b) {
+            case 0:
+                return "destination=" + str2 + ", title=" + str;
+            default:
+                return "destination=" + str2 + ", title=" + str;
         }
     }
 }

@@ -1,35 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import java.util.concurrent.Delayed;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class jf3 {
-    public static final jf3 c = new jf3(new cj7(18));
-    public static final String d;
-    public static final String e;
-    public final int a = 0;
-    public final int b = 0;
+public final class jf3 extends b4 implements ScheduledFuture {
+    public final ScheduledFuture n;
 
-    static {
-        String str = egc.a;
-        d = "1";
-        e = "2";
+    public jf3(if3 if3Var) {
+        this.n = if3Var.a(new m25(this));
     }
 
-    public jf3(cj7 cj7Var) {
+    @Override // java.lang.Comparable
+    public final int compareTo(Delayed delayed) {
+        return this.n.compareTo(delayed);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof jf3)) {
-            return false;
-        }
-        jf3 jf3Var = (jf3) obj;
-        return this.a == jf3Var.a && this.b == jf3Var.b;
+    @Override // b4
+    public final void d() {
+        ScheduledFuture scheduledFuture = this.n;
+        Object obj = this.a;
+        scheduledFuture.cancel((obj instanceof u3) && ((u3) obj).a);
     }
 
-    public final int hashCode() {
-        return (((16337 + this.a) * 31) + this.b) * 31;
+    @Override // java.util.concurrent.Delayed
+    public final long getDelay(TimeUnit timeUnit) {
+        return this.n.getDelay(timeUnit);
     }
 }

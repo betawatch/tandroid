@@ -1,36 +1,113 @@
 // default package
 
-import android.view.ViewTreeObserver;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class ja5 implements ViewTreeObserver.OnPreDrawListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lb5 b;
+public final class ja5 extends FrameLayout {
+    public final Rect a;
+    public final RectF b;
+    final Path c;
+    public final /* synthetic */ jc5 d;
 
-    public /* synthetic */ ja5(lb5 lb5Var, byte b) {
-        this.a = b;
-        this.b = lb5Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ja5(jc5 jc5Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.d = jc5Var;
+        this.a = new Rect();
+        this.b = new RectF();
+        this.c = new Path();
     }
 
-    @Override // android.view.ViewTreeObserver.OnPreDrawListener
-    public final boolean onPreDraw() {
-        byte b = this.a;
-        lb5 lb5Var = this.b;
-        switch (b) {
-            case 0:
-                lb5Var.J1.getViewTreeObserver().removeOnPreDrawListener(this);
-                lb5Var.T3.h(null);
-                hl.W3(lb5Var.e4);
-                lb5Var.b.requestLayout();
-                break;
-            default:
-                lb5Var.J1.getViewTreeObserver().removeOnPreDrawListener(this);
-                lb5Var.T3.h(null);
-                hl.W3(lb5Var.e4);
-                lb5Var.b.requestLayout();
-                break;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        View view;
+        ld5 ld5Var;
+        jc5 jc5Var = this.d;
+        ha5 ha5Var = jc5Var.h1;
+        if (jc5Var.S3 != 1.0f) {
+            if (jc5Var.I4 != null && jc5Var.M4) {
+                canvas.save();
+                float measuredHeight = (jc5Var.I4.getAvatarImageView().getMeasuredHeight() / 2.0f) * (getMeasuredHeight() / jc5Var.I4.getAvatarImageView().getMeasuredHeight());
+                float f = (1.0f - jc5Var.S3) * measuredHeight;
+                float M = gl.M(13.0f);
+                float f2 = jc5Var.S3;
+                int i = (int) ((M * f2) + f);
+                int i2 = (int) ((1.0f - f2) * measuredHeight);
+                jc5Var.I4.getAvatarWavesDrawable().a(canvas, jc5Var.I4.getAvatarImageView().getMeasuredHeight() / 2, jc5Var.I4.getAvatarImageView().getMeasuredHeight() / 2, this);
+                jc5Var.I4.getAvatarImageView().getImageReceiver().i0(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                jc5Var.I4.getAvatarImageView().t(i, i, i2, i2);
+                jc5Var.I4.getAvatarImageView().getImageReceiver().h(canvas, null);
+                jc5Var.I4.getAvatarImageView().setRoundRadius(jc5Var.I4.getAvatarImageView().getMeasuredHeight() / 2);
+                canvas.restore();
+            } else if (jc5Var.L4 != null && jc5Var.K4 == null && jc5Var.A4) {
+                canvas.save();
+                float measuredHeight2 = (jc5Var.L4.getAvatarImageView().getMeasuredHeight() / 2.0f) * (getMeasuredHeight() / jc5Var.L4.getAvatarImageView().getMeasuredHeight());
+                float f3 = (1.0f - jc5Var.S3) * measuredHeight2;
+                float M2 = gl.M(13.0f);
+                float f4 = jc5Var.S3;
+                int i3 = (int) ((M2 * f4) + f3);
+                int i4 = (int) ((1.0f - f4) * measuredHeight2);
+                jc5Var.L4.getAvatarImageView().getImageReceiver().i0(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                jc5Var.L4.getAvatarImageView().t(i3, i3, i4, i4);
+                jc5Var.L4.getAvatarImageView().getImageReceiver().h(canvas, null);
+                jc5Var.L4.getAvatarImageView().setRoundRadius(jc5Var.L4.getAvatarImageView().getMeasuredHeight() / 2);
+                canvas.restore();
+            }
         }
-        return false;
+        ha5Var.setAlpha(jc5Var.S3);
+        this.c.reset();
+        float measuredHeight3 = getMeasuredHeight();
+        float measuredWidth = getMeasuredWidth();
+        RectF rectF = this.b;
+        rectF.set(0.0f, 0.0f, measuredHeight3, measuredWidth);
+        this.c.addRoundRect(rectF, new float[]{gl.M(13.0f), gl.M(13.0f), gl.M(13.0f), gl.M(13.0f), 0.0f, 0.0f, 0.0f, 0.0f}, Path.Direction.CCW);
+        canvas.save();
+        canvas.clipPath(this.c);
+        if (ha5Var.j1) {
+            for (int i5 = 0; i5 < ha5Var.getChildCount(); i5++) {
+                view = ha5Var.getChildAt(i5);
+                if (view instanceof ux8) {
+                    break;
+                }
+            }
+        }
+        view = null;
+        if (view != null && (ld5Var = jc5Var.K4) != null && ld5Var.w && !jc5Var.r4) {
+            canvas.save();
+            Rect rect = this.a;
+            rect.setEmpty();
+            ha5Var.getChildVisibleRect(view, rect, null);
+            int i6 = rect.left;
+            if (i6 < (-ha5Var.getMeasuredWidth())) {
+                i6 += ha5Var.getMeasuredWidth() << 1;
+            } else if (i6 > ha5Var.getMeasuredWidth()) {
+                i6 -= ha5Var.getMeasuredWidth() << 1;
+            }
+            canvas.translate(i6, 0.0f);
+            jc5Var.K4.draw(canvas);
+            canvas.restore();
+        }
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        this.d.b.invalidate();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int min = Math.min(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(min, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + min, TLObject.FLAG_30));
     }
 }

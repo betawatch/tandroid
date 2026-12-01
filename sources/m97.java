@@ -1,101 +1,51 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.SecretMediaViewer;
+import android.view.Window;
+import android.view.WindowManager;
+import android.widget.EditText;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
 public final /* synthetic */ class m97 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ef7 b;
-    public final /* synthetic */ ik6 c;
-    public final /* synthetic */ ik6 d;
+    public final /* synthetic */ aa7 b;
+    public final /* synthetic */ EditText c;
 
-    public /* synthetic */ m97(ef7 ef7Var, ik6 ik6Var, ik6 ik6Var2, byte b) {
+    public /* synthetic */ m97(aa7 aa7Var, EditText editText, byte b) {
         this.a = b;
-        this.b = ef7Var;
-        this.c = ik6Var;
-        this.d = ik6Var2;
+        this.b = aa7Var;
+        this.c = editText;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     @Override // java.lang.Runnable
     public final void run() {
-        boolean z;
-        ArrayList arrayList;
-        boolean z2 = false;
-        byte b = 1;
-        switch (this.a) {
+        byte b = this.a;
+        EditText editText = this.c;
+        aa7 aa7Var = this.b;
+        switch (b) {
             case 0:
-                ef7 ef7Var = this.b;
-                ik6 ik6Var = this.c;
-                ik6 ik6Var2 = this.d;
-                if (ik6Var != null) {
-                    int i = 0;
-                    for (int m = ik6Var.m(); i < m; m = m) {
-                        ArrayList arrayList2 = (ArrayList) ik6Var.n(i);
-                        ef7Var.Y(arrayList2, null, null, ik6Var.j(i), true, 0, !arrayList2.isEmpty() && ((Integer) arrayList2.get(0)).intValue() > 0, 0L, null, 0);
-                        i++;
+                byte b2 = 1;
+                if (!aa7Var.t0) {
+                    try {
+                        Window window = aa7Var.getWindow();
+                        WindowManager.LayoutParams attributes = window.getAttributes();
+                        attributes.flags &= -131073;
+                        window.setAttributes(attributes);
+                        aa7Var.t0 = true;
+                    } catch (Exception e) {
+                        ae4.g(e, true);
                     }
                 }
-                if (ik6Var2 != null) {
-                    Object[] objArr = SecretMediaViewer.e() && SecretMediaViewer.d().s;
-                    a77 a77Var = objArr == true ? SecretMediaViewer.d().g0 : null;
-                    int m2 = ik6Var2.m();
-                    int i2 = 0;
-                    while (i2 < m2) {
-                        long j = ik6Var2.j(i2);
-                        ArrayList arrayList3 = (ArrayList) ik6Var2.n(i2);
-                        if (objArr == true && a77Var != null && a77Var.K1 == ef7Var.currentAccount && a77.B0(a77Var.k) == j && arrayList3.contains(Integer.valueOf(a77Var.e1()))) {
-                            int e1 = a77Var.e1();
-                            arrayList3.remove(Integer.valueOf(e1));
-                            a77Var.I0 = true;
-                            long T = ef7Var.T(e1, j);
-                            arrayList = arrayList3;
-                            ef7 ef7Var2 = ef7Var;
-                            z = z2;
-                            ef7Var = ef7Var2;
-                            SecretMediaViewer.d().o1 = new l30((rf0) ef7Var2, T, j, e1, (byte) 4);
-                            lq7 notificationCenter = ef7Var.getNotificationCenter();
-                            Object[] objArr2 = new Object[1];
-                            objArr2[z ? 1 : 0] = a77Var.k;
-                            notificationCenter.k(49, objArr2);
-                        } else {
-                            z = z2;
-                            arrayList = arrayList3;
-                        }
-                        if (!arrayList.isEmpty()) {
-                            uh7 messagesStorage = ef7Var.getMessagesStorage();
-                            messagesStorage.a.c(new dh7(messagesStorage, arrayList, j, (byte) 2));
-                        }
-                        i2++;
-                        z2 = z;
-                    }
-                }
-                Utilities.d.c(new m97(ef7Var, ik6Var, ik6Var2, (byte) 3));
-                break;
-            case 1:
-                ef7 ef7Var3 = this.b;
-                ik6 ik6Var3 = this.c;
-                ik6 ik6Var4 = this.d;
-                ef7Var3.X = ik6Var3;
-                ef7Var3.Y = ik6Var4;
-                break;
-            case 2:
-                ef7 ef7Var4 = this.b;
-                ik6 ik6Var5 = this.c;
-                ik6 ik6Var6 = this.d;
-                ef7Var4.M1 = true;
-                uh7 messagesStorage2 = ef7Var4.getMessagesStorage();
-                messagesStorage2.a.c(new qf7(messagesStorage2, ik6Var5, ik6Var6, b));
+                gl.e3(new m97(aa7Var, editText, b2), 100L);
                 break;
             default:
-                ef7 ef7Var5 = this.b;
-                Utilities.d.c(new m97(ef7Var5, this.c, this.d, (byte) 2));
-                ef7Var5.N1 = 0;
-                ef7Var5.O1 = null;
-                ef7Var5.P1 = null;
+                gl.F3(editText);
+                if (aa7Var.W != null) {
+                    aa7Var.b(aa7Var.r0);
+                    aa7Var.X.setScaleX(aa7Var.W.getScaleX());
+                    aa7Var.X.setScaleY(aa7Var.W.getScaleY());
+                    break;
+                }
                 break;
         }
     }

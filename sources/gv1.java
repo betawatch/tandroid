@@ -1,130 +1,48 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.ui.Components.RadialProgressView;
+import android.util.SparseIntArray;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class gv1 extends FrameLayout implements qrb {
-    private Path a;
-    public float b;
-    public int c;
-    public final boolean d;
-    public int e;
-    public int f;
-    public final View h;
-    public ep0 n;
+public final /* synthetic */ class gv1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mv1 b;
 
-    public gv1(Context context) {
-        super(context);
-        this.a = new Path();
-        this.c = xrb.w0(null, xrb.Fi, false);
-        this.d = true;
-        TextView textView = new TextView(context);
-        textView.setTextSize(1, 14.0f);
-        textView.setSingleLine();
-        textView.setAlpha(0.0f);
-        textView.setGravity(17);
-        textView.setTypeface(hl.o());
-        addView(textView, rwe.d(-1, -1.0f, 3, 0.0f, 0.0f, 0.0f, 0.0f));
-        RadialProgressView radialProgressView = new RadialProgressView(context, null);
-        radialProgressView.setSize(hl.M(18.0f));
-        radialProgressView.setAlpha(0.0f);
-        radialProgressView.setScaleX(0.0f);
-        radialProgressView.setScaleY(0.0f);
-        addView(radialProgressView, rwe.d(28, 28.0f, 21, 0.0f, 0.0f, 12.0f, 0.0f));
-        View view = new View(context);
-        this.h = view;
-        int i = xrb.Hi;
-        Drawable f0 = xrb.f0(xrb.w0(null, i, false), 2, -1);
-        rsb M = vsb.M(i);
-        view.setBackground(f0);
-        vsb.j(view, f0, null, M, null);
-        addView(view, rwe.d(-1, -1.0f, 3, 0.0f, 0.0f, 0.0f, 0.0f));
-        setWillNotDraw(false);
+    public /* synthetic */ gv1(mv1 mv1Var, byte b) {
+        this.a = b;
+        this.b = mv1Var;
     }
 
-    @Override // qrb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(xrb.Uf));
-        hashSet.add(Integer.valueOf(xrb.Fi));
-    }
-
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        canvas.save();
-        float height = (getHeight() - hl.M(32.0f)) / 2.0f;
-        float max = Math.max((getWidth() - this.f) - hl.M(4.0f), getHeight()) * this.b;
-        float M = hl.M(16.0f) + max;
-        RectF rectF = hl.P;
-        rectF.set(hl.M(14.0f) - max, (hl.M(4.0f) + height) - max, hl.M(6.0f) + this.f + max, (getHeight() - hl.M(12.0f)) + max);
-        this.a.rewind();
-        this.a.addRoundRect(rectF, M, M, Path.Direction.CW);
-        canvas.clipPath(this.a);
-        canvas.drawColor(this.e);
-        canvas.saveLayerAlpha(rectF, (int) ((1.0f - (Math.min(0.5f, this.b) / 0.5f)) * 255.0f), 31);
-        canvas.translate(hl.M(10.0f), height);
-        ep0 ep0Var = this.n;
-        if (ep0Var != null) {
-            ep0Var.setDrawBackgroundDrawable(false);
-            this.n.draw(canvas);
-            this.n.setDrawBackgroundDrawable(true);
-        }
-        canvas.restore();
-        canvas.translate((1.0f - this.b) * (-hl.M(8.0f)), 0.0f);
-        super.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i2);
-        int height = getParent() instanceof View ? ((View) getParent()).getHeight() : 0;
-        if (height > 0) {
-            size = Math.min(size, height);
-        }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, View.MeasureSpec.getMode(i2)));
-    }
-
-    public void setBotMenuButton(ep0 ep0Var) {
-        this.n = ep0Var;
-        invalidate();
-    }
-
-    public void setMeasuredButtonWidth(int i) {
-        this.f = i;
-        invalidate();
-    }
-
-    public void setProgress(float f) {
-        this.b = f;
-        this.e = fn2.f(f, xrb.w0(null, xrb.Uf, false), this.c);
-        for (int i = 0; i < getChildCount(); i++) {
-            getChildAt(i).setAlpha(f);
-        }
-        invalidate();
-    }
-
-    @Override // qrb
-    public final void updateColors() {
-        try {
-            if (this.d) {
-                this.c = xrb.w0(null, xrb.Fi, false);
-            }
-            if (this.e != 0) {
-                this.e = fn2.f(this.b, xrb.w0(null, xrb.Uf, false), this.c);
-                invalidate();
-            }
-        } catch (Exception e) {
-            ed4.g(e, true);
+    @Override // java.lang.Runnable
+    public final void run() {
+        xn5 xn5Var;
+        xn5 xn5Var2;
+        byte b = this.a;
+        mv1 mv1Var = this.b;
+        switch (b) {
+            case 0:
+                mv1Var.e = new SparseIntArray();
+                ov1 ov1Var = mv1Var.G;
+                z67 z67Var = (z67) ov1Var.getThemedDrawable("drawableMsgOut");
+                mv1Var.t = z67Var;
+                xn5Var = ((e) ov1Var).parentLayout;
+                z67Var.J = xn5Var.getMessageDrawableOutStart();
+                z67 z67Var2 = (z67) ov1Var.getThemedDrawable("drawableMsgOutMedia");
+                mv1Var.u = z67Var2;
+                xn5Var2 = ((e) ov1Var).parentLayout;
+                z67Var2.J = xn5Var2.getMessageDrawableOutMediaStart();
+                mv1Var.t.K = 0.0f;
+                mv1Var.u.K = 0.0f;
+                ov1Var.ad();
+                mv1Var.t(0.0f);
+                break;
+            default:
+                mv1Var.t.J = null;
+                mv1Var.u.J = null;
+                mv1Var.e = null;
+                mv1Var.t(1.0f);
+                break;
         }
     }
 }

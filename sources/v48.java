@@ -1,116 +1,127 @@
 // default package
 
-import android.graphics.Path;
-import android.util.Log;
+import android.text.Editable;
+import android.text.TextWatcher;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class v48 {
-    public char a;
-    public final float[] b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class v48 implements TextWatcher {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ j58 b;
 
-    public v48(v48 v48Var) {
-        this.a = v48Var.a;
-        float[] fArr = v48Var.b;
-        this.b = zze.b(fArr.length, fArr);
+    public /* synthetic */ v48(j58 j58Var, byte b) {
+        this.a = b;
+        this.b = j58Var;
     }
 
-    public static void a(Path path, float f, float f2, float f3, float f4, float f5, float f6, float f7, boolean z, boolean z2) {
-        double d;
-        double d2;
-        double radians = Math.toRadians(f7);
-        double cos = Math.cos(radians);
-        double sin = Math.sin(radians);
-        double d3 = f;
-        double d4 = f2;
-        double d5 = f5;
-        double d6 = ((d4 * sin) + (d3 * cos)) / d5;
-        double d7 = f6;
-        double d8 = ((d4 * cos) + ((-f) * sin)) / d7;
-        double d9 = f4;
-        double d10 = ((d9 * sin) + (f3 * cos)) / d5;
-        double d11 = ((d9 * cos) + ((-f3) * sin)) / d7;
-        double d12 = d6 - d10;
-        double d13 = d8 - d11;
-        double d14 = (d6 + d10) / 2.0d;
-        double d15 = (d8 + d11) / 2.0d;
-        double d16 = (d13 * d13) + (d12 * d12);
-        if (d16 == 0.0d) {
-            Log.w("PathParser", " Points are coincident");
-            return;
-        }
-        double d17 = (1.0d / d16) - 0.25d;
-        if (d17 < 0.0d) {
-            Log.w("PathParser", "Points are too far apart " + d16);
-            float sqrt = (float) (Math.sqrt(d16) / 1.99999d);
-            a(path, f, f2, f3, f4, f5 * sqrt, sqrt * f6, f7, z, z2);
-            return;
-        }
-        double sqrt2 = Math.sqrt(d17);
-        double d18 = sqrt2 * d12;
-        double d19 = sqrt2 * d13;
-        if (z == z2) {
-            d = d14 - d19;
-            d2 = d15 + d18;
-        } else {
-            d = d14 + d19;
-            d2 = d15 - d18;
-        }
-        double atan2 = Math.atan2(d8 - d2, d6 - d);
-        double atan22 = Math.atan2(d11 - d2, d10 - d) - atan2;
-        if (z2 != (atan22 >= 0.0d)) {
-            atan22 = atan22 > 0.0d ? atan22 - 6.283185307179586d : atan22 + 6.283185307179586d;
-        }
-        double d20 = d * d5;
-        double d21 = d2 * d7;
-        double d22 = (d20 * cos) - (d21 * sin);
-        double d23 = (d21 * cos) + (d20 * sin);
-        int ceil = (int) Math.ceil(Math.abs((atan22 * 4.0d) / 3.141592653589793d));
-        double cos2 = Math.cos(radians);
-        double sin2 = Math.sin(radians);
-        double cos3 = Math.cos(atan2);
-        double sin3 = Math.sin(atan2);
-        double d24 = -d5;
-        double d25 = d24 * cos2;
-        double d26 = d7 * sin2;
-        double d27 = (d25 * sin3) - (d26 * cos3);
-        double d28 = d24 * sin2;
-        double d29 = d7 * cos2;
-        double d30 = atan22 / ceil;
-        double d31 = (cos3 * d29) + (sin3 * d28);
-        double d32 = d3;
-        double d33 = d4;
-        int i = 0;
-        double d34 = atan2;
-        while (i < ceil) {
-            double d35 = d34 + d30;
-            double sin4 = Math.sin(d35);
-            double cos4 = Math.cos(d35);
-            int i2 = ceil;
-            double d36 = (((d5 * cos2) * cos4) + d22) - (d26 * sin4);
-            double d37 = (d29 * sin4) + (d5 * sin2 * cos4) + d23;
-            double d38 = (d25 * sin4) - (d26 * cos4);
-            double d39 = (cos4 * d29) + (sin4 * d28);
-            double d40 = d35 - d34;
-            double tan = Math.tan(d40 / 2.0d);
-            double sqrt3 = ((Math.sqrt(((tan * 3.0d) * tan) + 4.0d) - 1.0d) * Math.sin(d40)) / 3.0d;
-            path.rLineTo(0.0f, 0.0f);
-            path.cubicTo((float) ((d27 * sqrt3) + d32), (float) ((d31 * sqrt3) + d33), (float) (d36 - (sqrt3 * d38)), (float) (d37 - (sqrt3 * d39)), (float) d36, (float) d37);
-            i++;
-            d33 = d37;
-            cos2 = cos2;
-            d28 = d28;
-            d34 = d35;
-            d31 = d39;
-            d32 = d36;
-            ceil = i2;
-            d27 = d38;
-            d30 = d30;
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        boolean z;
+        String str;
+        int indexOf;
+        byte b = this.a;
+        j58 j58Var = this.b;
+        switch (b) {
+            case 0:
+                if (!j58Var.a1 && j58Var.U0 != 0 && j58Var.Z[0].length() == j58Var.U0) {
+                    j58Var.M.callOnClick();
+                    break;
+                }
+                break;
+            default:
+                ArrayList arrayList = j58Var.V0;
+                HashMap hashMap = j58Var.X0;
+                if (!j58Var.a1) {
+                    j58Var.a1 = true;
+                    String h = ob8.h(j58Var.Z[1].getText().toString(), false);
+                    j58Var.Z[1].setText(h);
+                    gj5 gj5Var = (gj5) j58Var.Z[2];
+                    if (h.length() == 0) {
+                        gj5Var.setHintText((String) null);
+                        gj5Var.setHint(ve6.M0(2131747091, null));
+                        j58Var.Z[0].setText(ve6.M0(2131752091, null));
+                    } else {
+                        int i = 4;
+                        if (h.length() > 4) {
+                            while (true) {
+                                if (i >= 1) {
+                                    String substring = h.substring(0, i);
+                                    if (((String) hashMap.get(substring)) != null) {
+                                        String str2 = h.substring(i) + j58Var.Z[2].getText().toString();
+                                        j58Var.Z[1].setText(substring);
+                                        str = str2;
+                                        h = substring;
+                                        z = true;
+                                    } else {
+                                        i--;
+                                    }
+                                } else {
+                                    z = false;
+                                    str = null;
+                                }
+                            }
+                            if (!z) {
+                                str = h.substring(1) + j58Var.Z[2].getText().toString();
+                                EditTextBoldCursor editTextBoldCursor = j58Var.Z[1];
+                                h = h.substring(0, 1);
+                                editTextBoldCursor.setText(h);
+                            }
+                        } else {
+                            z = false;
+                            str = null;
+                        }
+                        String str3 = (String) hashMap.get(h);
+                        if (str3 == null || (indexOf = arrayList.indexOf(str3)) == -1) {
+                            gj5Var.setHintText((String) null);
+                            gj5Var.setHint(ve6.M0(2131747091, null));
+                            j58Var.Z[0].setText(ve6.M0(2131742409, null));
+                        } else {
+                            j58Var.Z[0].setText((CharSequence) arrayList.get(indexOf));
+                            String str4 = (String) j58Var.Y0.get(h);
+                            if (str4 != null) {
+                                gj5Var.setHintText(str4.replace('X', (char) 8211));
+                                gj5Var.setHint((CharSequence) null);
+                            }
+                        }
+                        if (!z) {
+                            EditTextBoldCursor editTextBoldCursor2 = j58Var.Z[1];
+                            editTextBoldCursor2.setSelection(editTextBoldCursor2.getText().length());
+                        }
+                        if (str != null) {
+                            gj5Var.requestFocus();
+                            gj5Var.setText(str);
+                            gj5Var.setSelection(gj5Var.length());
+                        }
+                    }
+                    j58Var.a1 = false;
+                    break;
+                }
+                break;
         }
     }
 
-    public v48(char c, float[] fArr) {
-        this.a = c;
-        this.b = fArr;
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

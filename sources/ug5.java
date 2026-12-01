@@ -1,10 +1,11 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class ug5 implements ValueAnimator.AnimatorUpdateListener {
+public final class ug5 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
     public final /* synthetic */ wg5 b;
 
@@ -13,30 +14,39 @@ public final class ug5 implements ValueAnimator.AnimatorUpdateListener {
         this.b = wg5Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        jv1 jv1Var;
-        fu fuVar;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
         wg5 wg5Var = this.b;
         switch (b) {
             case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                wg5Var.x = floatValue;
-                wg5Var.e.setTranslationY(floatValue * hl.M(48.0f));
-                wg5Var.e.setPadding(0, 0, 0, (int) (wg5Var.x * hl.M(48.0f)));
+                if (wg5Var.c0 == animator) {
+                    wg5Var.c0 = null;
+                    wg5Var.b();
+                    break;
+                }
                 break;
             default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                wg5Var.F = floatValue2;
-                wg5Var.n.setScaleX(hl.S1(0.95f, 1.0f, floatValue2));
-                wg5Var.n.setScaleY(hl.S1(0.95f, 1.0f, wg5Var.F));
-                lr1 lr1Var = wg5Var.f;
-                if (lr1Var != null && (jv1Var = lr1Var.a) != null && (fuVar = jv1Var.a4) != null) {
-                    fuVar.setScaleX(hl.S1(1.0f, 0.95f, wg5Var.F));
-                    wg5Var.f.a.a4.setScaleY(hl.S1(1.0f, 0.95f, wg5Var.F));
+                if (wg5Var.b0 == animator) {
+                    wg5Var.b0 = null;
+                    break;
                 }
-                wg5Var.h.setAlpha(wg5Var.F);
+                break;
+        }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 1:
+                vg5 vg5Var = this.b.a0;
+                if (vg5Var != null) {
+                    ((uf8) vg5Var).a.f0.requestLayout();
+                    break;
+                }
+                break;
+            default:
+                super.onAnimationStart(animator);
                 break;
         }
     }

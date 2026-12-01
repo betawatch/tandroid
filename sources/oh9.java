@@ -1,33 +1,36 @@
 // default package
 
-import android.content.res.Resources;
-import j$.util.Objects;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class oh9 {
-    public final Resources a;
-    public final Resources.Theme b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class oh9 extends a8 {
+    public final int W;
+    public long a0;
+    public mh9 b0;
 
-    public oh9(Resources resources, Resources.Theme theme) {
-        this.a = resources;
-        this.b = theme;
+    public oh9(int i, ysb ysbVar, Context context) {
+        super(0, ysbVar, context, false, false);
+        this.W = i;
+        setPadding(gl.M(18.0f), 0, gl.M(18.0f), 0);
+        c(ctb.E8, ctb.F8);
+        setIconColor(-1);
+        this.c.setTranslationX(gl.M(2.0f));
+        this.c.setScaleX(1.2f);
+        this.c.setScaleY(1.2f);
+        a(2);
+        setBackground(null);
+        this.c.addOnAttachStateChangeListener(new wc(this, (byte) 15));
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // a8, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
+            size = gl.M(250.0f);
         }
-        if (obj != null && oh9.class == obj.getClass()) {
-            oh9 oh9Var = (oh9) obj;
-            if (this.a.equals(oh9Var.a) && Objects.equals(this.b, oh9Var.b)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.a, this.b);
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), i2);
     }
 }

@@ -1,208 +1,86 @@
 // default package
 
 import android.graphics.Canvas;
-import android.graphics.LinearGradient;
+import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RenderNode;
-import android.graphics.Shader;
-import android.view.MotionEvent;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.messenger.voip.GroupCallMessagesController;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class gc5 extends RecyclerView {
-    public final dc5 T0;
-    public final Paint U0;
-    public RenderNode V0;
-    public float W0;
-    public View X0;
-    public fc5 Y0;
-    public vb5 Z0;
-    public int a1;
-    public int b1;
-    public int c1;
+public final class gc5 extends Drawable {
+    public long b;
+    public boolean d;
+    public final View e;
+    public final Paint a = new Paint(1);
+    public float c = 1.0f;
 
-    public gc5(LaunchActivity launchActivity) {
-        super(launchActivity);
-        Paint paint = new Paint(1);
-        this.U0 = paint;
-        this.b1 = TLObject.FLAG_31;
-        this.c1 = TLObject.FLAG_31;
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
-        paint.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, hl.M(16.0f), 0, -16777216, Shader.TileMode.CLAMP));
-        byte b = 7;
-        setLayoutManager(new zr(b, 1, 1 == true ? 1 : 0));
-        i(new dr1(b));
-        dc5 dc5Var = new dc5(this);
-        this.T0 = dc5Var;
-        setAdapter(dc5Var);
-        ec5 ec5Var = new ec5(this);
-        ec5Var.m = false;
-        ec5Var.C = false;
-        ec5Var.o(v43.h);
-        ec5Var.n(320L);
-        setItemAnimator(ec5Var);
+    public gc5(View view) {
+        this.e = view;
     }
 
-    private float getMinChildY() {
-        int childCount = getChildCount();
-        float f = 2.1474836E9f;
-        for (int i = 0; i < childCount; i++) {
-            View childAt = getChildAt(i);
-            if (childAt.getVisibility() == 0) {
-                f = Math.min(f, childAt.getY());
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        int M;
+        int centerX = getBounds().centerX();
+        int centerY = getBounds().centerY();
+        View view = this.e;
+        if (view instanceof dra) {
+            M = gl.M(1.0f) + centerY;
+            centerX -= gl.M(3.0f);
+        } else {
+            M = gl.M(2.0f) + centerY;
+        }
+        Paint paint = this.a;
+        paint.setColor(-1147527);
+        paint.setAlpha((int) (this.c * 255.0f));
+        canvas.drawCircle(centerX, M, gl.M(4.0f), paint);
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j = elapsedRealtime - this.b;
+        if (j > 17) {
+            j = 17;
+        }
+        this.b = elapsedRealtime;
+        boolean z = this.d;
+        if (!z) {
+            float f = (j / 2000.0f) + this.c;
+            this.c = f;
+            if (f >= 1.0f) {
+                this.c = 1.0f;
+                this.d = true;
+            }
+        } else if (z) {
+            float f2 = this.c - (j / 2000.0f);
+            this.c = f2;
+            if (f2 < 0.5f) {
+                this.c = 0.5f;
+                this.d = false;
             }
         }
-        return f;
+        view.invalidate();
     }
 
-    public final void G0(int i, TLRPC.InputGroupCall inputGroupCall) {
-        int i2;
-        dc5 dc5Var = this.T0;
-        if (dc5Var.d && (i2 = dc5Var.e) != -1 && dc5Var.f != null) {
-            GroupCallMessagesController.getInstance(i2).unsubscribeFromCallMessages(dc5Var.f.id, dc5Var);
-        }
-        dc5Var.e = i;
-        dc5Var.f = inputGroupCall;
-        if (dc5Var.d) {
-            dc5Var.c = GroupCallMessagesController.getInstance(i).getCallMessages(dc5Var.f.id);
-            dc5Var.f();
-            GroupCallMessagesController.getInstance(i).subscribeToCallMessages(dc5Var.f.id, dc5Var);
-        }
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return gl.M(24.0f);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        int measuredHeight = getMeasuredHeight() - this.a1;
-        int M = hl.M(16.0f);
-        int i = measuredHeight + M;
-        int measuredHeight2 = getMeasuredHeight();
-        int measuredWidth = getMeasuredWidth();
-        float f = i;
-        if (f < getMinChildY()) {
-            super.dispatchDraw(canvas);
-            return;
-        }
-        float f2 = measuredHeight;
-        float f3 = measuredWidth;
-        int saveLayer = canvas.saveLayer(0.0f, f2, f3, f, null);
-        canvas.clipRect(0, measuredHeight, measuredWidth, i);
-        this.b1 = measuredHeight;
-        this.c1 = i;
-        super.dispatchDraw(canvas);
-        canvas.translate(0.0f, f2);
-        canvas.drawRect(0.0f, 0.0f, f3, M, this.U0);
-        canvas.restoreToCount(saveLayer);
-        canvas.save();
-        canvas.clipRect(0, i, measuredWidth, measuredHeight2);
-        this.b1 = i;
-        this.c1 = getMeasuredHeight();
-        super.dispatchDraw(canvas);
-        canvas.restore();
-        this.b1 = TLObject.FLAG_31;
-        this.c1 = TLObject.FLAG_31;
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return gl.M(24.0f);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            int x = (int) motionEvent.getX();
-            int y = (int) motionEvent.getY();
-            if (y >= getMeasuredHeight() - this.a1) {
-                int childCount = getChildCount();
-                for (int i = 0; i < childCount; i++) {
-                    View childAt = getChildAt(i);
-                    if (childAt instanceof yb5) {
-                        yb5 yb5Var = (yb5) childAt;
-                        if (yb5Var.getVisibility() == 0) {
-                            float x2 = x - childAt.getX();
-                            float y2 = y - childAt.getY();
-                            wb5 wb5Var = yb5Var.x;
-                            if (!(wb5Var == null ? false : wb5Var.c.contains(x2, y2))) {
-                            }
-                        } else {
-                            continue;
-                        }
-                    }
-                }
-            }
-            return false;
-        }
-        return super.dispatchTouchEvent(motionEvent);
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (this.b1 != Integer.MIN_VALUE && view.getY() + view.getHeight() < this.b1) {
-            return true;
-        }
-        if (this.c1 == Integer.MIN_VALUE || view.getY() <= this.c1) {
-            return super.drawChild(canvas, view, j);
-        }
-        return true;
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        dc5 dc5Var = this.T0;
-        dc5Var.d = true;
-        int i = dc5Var.e;
-        if (i == -1 || dc5Var.f == null) {
-            return;
-        }
-        dc5Var.c = GroupCallMessagesController.getInstance(i).getCallMessages(dc5Var.f.id);
-        dc5Var.f();
-        GroupCallMessagesController.getInstance(dc5Var.e).subscribeToCallMessages(dc5Var.f.id, dc5Var);
-    }
-
-    @Override // androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        dc5 dc5Var = this.T0;
-        dc5Var.d = false;
-        int i = dc5Var.e;
-        if (i == -1 || dc5Var.f == null) {
-            return;
-        }
-        GroupCallMessagesController.getInstance(i).unsubscribeFromCallMessages(dc5Var.f.id, dc5Var);
-    }
-
-    public void setBlurRoot(View view) {
-        this.X0 = view;
-    }
-
-    public void setClickCellDelegate(vb5 vb5Var) {
-        this.Z0 = vb5Var;
-    }
-
-    public void setDelegate(fc5 fc5Var) {
-        this.Y0 = fc5Var;
-    }
-
-    @Override // android.view.View
-    public void setTranslationY(float f) {
-        if (getTranslationY() != f) {
-            super.setTranslationY(f);
-            invalidate();
-            int childCount = getChildCount();
-            for (int i = 0; i < childCount; i++) {
-                getChildAt(i).invalidate();
-            }
-        }
-    }
-
-    public void setVisibleHeight(int i) {
-        if (this.a1 != i) {
-            this.a1 = i;
-            invalidate();
-        }
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

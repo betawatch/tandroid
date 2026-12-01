@@ -1,49 +1,49 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.app.Activity;
+import android.graphics.Point;
+import android.view.View;
+import android.widget.LinearLayout;
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class q19 implements Parcelable {
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class q19 extends LinearLayout {
+    public boolean a;
+    public final /* synthetic */ t19 b;
 
-    /* JADX INFO: Fake field, exist only in values array */
-    q19 EF5;
-    public static final /* synthetic */ q19[] a = {new q19("PUBLIC_KEY", 0)};
-    public static final Parcelable.Creator<q19> CREATOR = new rid((byte) 1);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public q19(t19 t19Var, Activity activity) {
+        super(activity);
+        this.b = t19Var;
+        this.a = false;
+    }
 
-    public static q19 a(String str) {
-        for (q19 q19Var : values()) {
-            q19Var.getClass();
-            if (str.equals("public-key")) {
-                return q19Var;
-            }
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        t19 t19Var = this.b;
+        ou7 ou7Var = t19Var.I;
+        ou7 ou7Var2 = t19Var.H;
+        this.a = true;
+        Point point = gl.q;
+        int i3 = point.x > point.y ? 3 : 5;
+        ou7Var2.setItemCount(i3);
+        ou7Var.setItemCount(i3);
+        ou7Var2.getLayoutParams().height = gl.M(54.0f) * i3;
+        ou7Var.getLayoutParams().height = gl.M(54.0f) * i3;
+        this.a = false;
+        int size = View.MeasureSpec.getSize(i);
+        t19Var.O = size;
+        if (size != 0) {
+            t19Var.c(false);
         }
-        throw new p19(uv6.o("PublicKeyCredentialType ", str, " not supported"));
+        super.onMeasure(i, i2);
     }
 
-    public static q19 valueOf(String str) {
-        return (q19) Enum.valueOf(q19.class, str);
-    }
-
-    public static q19[] values() {
-        return (q19[]) a.clone();
-    }
-
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override // java.lang.Enum
-    public final String toString() {
-        return "public-key";
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString("public-key");
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.a) {
+            return;
+        }
+        super.requestLayout();
     }
 }

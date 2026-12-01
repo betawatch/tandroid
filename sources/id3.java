@@ -1,41 +1,53 @@
 // default package
 
-import java.util.concurrent.Executors;
-import java.util.concurrent.ThreadFactory;
-import java.util.concurrent.atomic.AtomicInteger;
-import java.util.concurrent.atomic.AtomicLong;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class id3 implements ThreadFactory {
-    public final /* synthetic */ byte a;
-    public final Object b;
+public final class id3 {
+    public final long a;
+    public final long b;
+    public long c = -9223372036854775807L;
+    public long d = -9223372036854775807L;
+    public long f = -9223372036854775807L;
+    public long g = -9223372036854775807L;
+    public float j = 0.97f;
+    public float i = 1.03f;
+    public float k = 1.0f;
+    public long l = -9223372036854775807L;
+    public long e = -9223372036854775807L;
+    public long h = -9223372036854775807L;
+    public long m = -9223372036854775807L;
+    public long n = -9223372036854775807L;
 
-    public id3() {
-        this.a = (byte) 0;
-        this.b = new AtomicInteger(0);
+    public id3(long j, long j2) {
+        this.a = j;
+        this.b = j2;
     }
 
-    @Override // java.util.concurrent.ThreadFactory
-    public final Thread newThread(Runnable runnable) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                Thread thread = new Thread(runnable);
-                thread.setName("arch_disk_io_" + ((AtomicInteger) obj).getAndIncrement());
-                return thread;
-            case 1:
-                Thread newThread = Executors.defaultThreadFactory().newThread(new c64(runnable, (byte) 0));
-                newThread.setName("awaitEvenIfOnMainThread task continuation executor" + ((AtomicLong) obj).getAndIncrement());
-                return newThread;
-            default:
-                return ((ThreadFactory) obj).newThread(new gw9(runnable, (byte) 4));
+    public final void a() {
+        long j;
+        long j2 = this.c;
+        if (j2 != -9223372036854775807L) {
+            j = this.d;
+            if (j == -9223372036854775807L) {
+                long j3 = this.f;
+                if (j3 != -9223372036854775807L && j2 < j3) {
+                    j2 = j3;
+                }
+                j = this.g;
+                if (j == -9223372036854775807L || j2 <= j) {
+                    j = j2;
+                }
+            }
+        } else {
+            j = -9223372036854775807L;
         }
-    }
-
-    public /* synthetic */ id3(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+        if (this.e == j) {
+            return;
+        }
+        this.e = j;
+        this.h = j;
+        this.m = -9223372036854775807L;
+        this.n = -9223372036854775807L;
+        this.l = -9223372036854775807L;
     }
 }

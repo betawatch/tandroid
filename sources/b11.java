@@ -1,17 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class b11 extends wt4 implements kt4 {
-    public static final b11 a = new b11(2, c11.class, "createSegment", "createSegment(JLkotlinx/coroutines/channels/ChannelSegment;)Lkotlinx/coroutines/channels/ChannelSegment;", 1);
+import org.telegram.messenger.beta.R;
 
-    @Override // kt4
-    public final Object invoke(Object obj, Object obj2) {
-        long longValue = ((Number) obj).longValue();
-        sj1 sj1Var = (sj1) obj2;
-        sj1 sj1Var2 = c11.a;
-        a11 a11Var = sj1Var.g;
-        a11Var.getClass();
-        return new sj1(longValue, sj1Var, a11Var, 0);
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class b11 extends h11 {
+    @Override // h11
+    public final float a() {
+        return 1.0f;
+    }
+
+    @Override // h11
+    public final float c() {
+        return 1.0f;
+    }
+
+    @Override // h11
+    public final int d() {
+        return R.raw.photo_blur;
+    }
+
+    @Override // h11
+    public final float f() {
+        return 0.35f;
+    }
+
+    @Override // h11
+    public final String h(int i) {
+        if (i == 0) {
+            return "blitWithMaskBlurer";
+        }
+        if (i == 1) {
+            return "compositeWithMaskBlurer";
+        }
+        if (i != 2) {
+            return null;
+        }
+        return "brush";
     }
 }

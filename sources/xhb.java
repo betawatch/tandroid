@@ -1,121 +1,52 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.view.MenuItem;
-import android.view.SubMenu;
-import android.view.View;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class xhb extends l47 implements SubMenu {
-    public final p47 A;
-    public final l47 z;
+public abstract class xhb {
+    public a7c b;
+    public n94 c;
+    public sv7 d;
+    public long e;
+    public long f;
+    public long g;
+    public byte h;
+    public int i;
+    public long k;
+    public boolean l;
+    public boolean m;
+    public final qv7 a = new qv7();
+    public whb j = new whb((byte) 0, false);
 
-    public xhb(Context context, l47 l47Var, p47 p47Var) {
-        super(context);
-        this.z = l47Var;
-        this.A = p47Var;
+    public void a(long j) {
+        this.g = j;
     }
 
-    @Override // l47
-    public final boolean d(p47 p47Var) {
-        return this.z.d(p47Var);
-    }
-
-    @Override // l47
-    public final boolean e(l47 l47Var, MenuItem menuItem) {
-        return super.e(l47Var, menuItem) || this.z.e(l47Var, menuItem);
-    }
-
-    @Override // l47
-    public final boolean f(p47 p47Var) {
-        return this.z.f(p47Var);
-    }
-
-    @Override // android.view.SubMenu
-    public final MenuItem getItem() {
-        return this.A;
-    }
-
-    @Override // l47
-    public final String j() {
-        int i = this.A.a;
-        if (i == 0) {
-            return null;
+    public long b(m28 m28Var) {
+        byte[] bArr = m28Var.a;
+        if (bArr[0] != -1) {
+            return -1L;
         }
-        return jl9.j(i, "android:menu:actionviewstates:");
+        int i = (bArr[2] & 255) >> 4;
+        if (i == 6 || i == 7) {
+            m28Var.O(4);
+            m28Var.I();
+        }
+        int b = kre.b(i, m28Var);
+        m28Var.N(0);
+        return b;
     }
 
-    @Override // l47
-    public final l47 k() {
-        return this.z.k();
-    }
+    public abstract boolean c(m28 m28Var, long j, whb whbVar);
 
-    @Override // l47
-    public final boolean m() {
-        return this.z.m();
-    }
-
-    @Override // l47
-    public final boolean n() {
-        return this.z.n();
-    }
-
-    @Override // l47
-    public final boolean o() {
-        return this.z.o();
-    }
-
-    @Override // l47, android.view.Menu
-    public final void setGroupDividerEnabled(boolean z) {
-        this.z.setGroupDividerEnabled(z);
-    }
-
-    @Override // android.view.SubMenu
-    public final SubMenu setHeaderIcon(Drawable drawable) {
-        u(0, null, 0, drawable, null);
-        return this;
-    }
-
-    @Override // android.view.SubMenu
-    public final SubMenu setHeaderTitle(CharSequence charSequence) {
-        u(0, charSequence, 0, null, null);
-        return this;
-    }
-
-    @Override // android.view.SubMenu
-    public final SubMenu setHeaderView(View view) {
-        u(0, null, 0, null, view);
-        return this;
-    }
-
-    @Override // android.view.SubMenu
-    public final SubMenu setIcon(Drawable drawable) {
-        this.A.setIcon(drawable);
-        return this;
-    }
-
-    @Override // l47, android.view.Menu
-    public final void setQwertyMode(boolean z) {
-        this.z.setQwertyMode(z);
-    }
-
-    @Override // android.view.SubMenu
-    public final SubMenu setIcon(int i) {
-        this.A.setIcon(i);
-        return this;
-    }
-
-    @Override // android.view.SubMenu
-    public final SubMenu setHeaderIcon(int i) {
-        u(0, null, i, null, null);
-        return this;
-    }
-
-    @Override // android.view.SubMenu
-    public final SubMenu setHeaderTitle(int i) {
-        u(i, null, 0, null, null);
-        return this;
+    public void d(boolean z) {
+        if (z) {
+            this.j = new whb((byte) 0, false);
+            this.f = 0L;
+            this.h = (byte) 0;
+        } else {
+            this.h = (byte) 1;
+        }
+        this.e = -1L;
+        this.g = 0L;
     }
 }

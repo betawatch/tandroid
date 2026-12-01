@@ -1,48 +1,156 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Set;
+import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class oqf extends fid implements Set {
-    public transient oof f;
+public final class oqf extends wgd {
+    public final AtomicReference c;
+    public final ud9 d;
 
-    @Override // java.util.Collection, java.util.Set
-    public final boolean equals(Object obj) {
-        if (obj == this || obj == this) {
-            return true;
+    public oqf(frf frfVar) {
+        super((byte) 1);
+        this.c = new AtomicReference(frfVar);
+        this.d = new ud9(frfVar.i, (byte) 3);
+    }
+
+    @Override // wgd
+    public final void T(vr vrVar, String str, String str2, boolean z) {
+        frf frfVar = (frf) this.c.get();
+        if (frfVar == null) {
+            return;
         }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (size() == set.size()) {
-                    return containsAll(set);
-                }
-            } catch (ClassCastException | NullPointerException unused) {
+        frfVar.F = vrVar;
+        frfVar.T = vrVar.a;
+        frfVar.U = str2;
+        frfVar.L = str;
+        synchronized (frf.Y) {
+        }
+    }
+
+    @Override // wgd
+    public final void V(int i) {
+        if (((frf) this.c.get()) == null) {
+            return;
+        }
+        synchronized (frf.Y) {
+        }
+    }
+
+    @Override // wgd
+    public final void W(int i) {
+        frf frfVar = (frf) this.c.get();
+        if (frfVar != null) {
+            frfVar.T = null;
+            frfVar.U = null;
+            frfVar.D(i);
+            if (frfVar.H != null) {
+                this.d.post(new qf0(frfVar, i, (byte) 6));
             }
         }
-        return false;
     }
 
-    @Override // java.util.Collection, java.util.Set
-    public final int hashCode() {
-        Iterator it = iterator();
-        int i = 0;
-        while (it.hasNext()) {
-            Object next = it.next();
-            i += next != null ? next.hashCode() : 0;
+    @Override // wgd
+    public final void X(int i) {
+        frf frfVar = (frf) this.c.get();
+        if (frfVar == null) {
+            return;
         }
-        return i;
+        frfVar.D(i);
     }
 
-    public final oof l() {
-        oof oofVar = this.f;
-        if (oofVar != null) {
-            return oofVar;
+    @Override // wgd
+    public final void Y(lfd lfdVar) {
+        frf frfVar = (frf) this.c.get();
+        if (frfVar == null) {
+            return;
         }
-        erf erfVar = new erf((ked) this);
-        this.f = erfVar;
-        return erfVar;
+        frf.X.b("onApplicationStatusChanged", new Object[0]);
+        this.d.post(new dwd(frfVar, lfdVar, (byte) 22));
+    }
+
+    @Override // wgd
+    public final void Z(int i) {
+        frf frfVar = (frf) this.c.get();
+        if (frfVar == null) {
+            return;
+        }
+        frfVar.D(i);
+    }
+
+    @Override // wgd
+    public final void a0(String str, byte[] bArr) {
+        if (((frf) this.c.get()) == null) {
+            return;
+        }
+        frf.X.b("IGNORING: Receive (type=binary, ns=%s) <%d bytes>", str, Integer.valueOf(bArr.length));
+    }
+
+    @Override // wgd
+    public final void c0(xfd xfdVar) {
+        frf frfVar = (frf) this.c.get();
+        if (frfVar == null) {
+            return;
+        }
+        frf.X.b("onDeviceStatusChanged", new Object[0]);
+        this.d.post(new dwd(frfVar, xfdVar, (byte) 21));
+    }
+
+    @Override // wgd
+    public final void d0(int i) {
+        frf frfVar = null;
+        frf frfVar2 = (frf) this.c.getAndSet(null);
+        if (frfVar2 != null) {
+            frfVar2.R = -1;
+            frfVar2.S = -1;
+            frfVar2.F = null;
+            frfVar2.L = null;
+            frfVar2.P = 0.0d;
+            frfVar2.E();
+            frfVar2.M = false;
+            frfVar2.Q = null;
+            frfVar = frfVar2;
+        }
+        if (frfVar != null) {
+            frf.X.b("ICastDeviceControllerListener.onDisconnected: %d", Integer.valueOf(i));
+            if (i != 0) {
+                int i2 = frfVar.C.get();
+                amd amdVar = frfVar.k;
+                amdVar.sendMessage(amdVar.obtainMessage(6, i2, 2));
+            }
+        }
+    }
+
+    @Override // wgd
+    public final void e0(long j) {
+        frf frfVar = (frf) this.c.get();
+        if (frfVar == null) {
+            return;
+        }
+        frfVar.C(0, j);
+    }
+
+    @Override // wgd
+    public final void f0(int i, long j) {
+        frf frfVar = (frf) this.c.get();
+        if (frfVar == null) {
+            return;
+        }
+        frfVar.C(i, j);
+    }
+
+    @Override // wgd
+    public final void g0() {
+        frf.X.b("Deprecated callback: \"onStatusreceived\"", new Object[0]);
+    }
+
+    @Override // wgd
+    public final void i0(String str, String str2) {
+        frf frfVar = (frf) this.c.get();
+        if (frfVar == null) {
+            return;
+        }
+        frf.X.b("Receive (type=text, ns=%s) %s", str, str2);
+        this.d.post(new jz1(frfVar, str, str2, false, (byte) 10));
     }
 }

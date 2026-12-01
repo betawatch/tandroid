@@ -1,724 +1,676 @@
 // default package
 
-import android.content.ContentProviderClient;
 import android.content.Context;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.ProviderInfo;
-import android.database.Cursor;
-import android.database.MatrixCursor;
-import android.net.Uri;
+import android.content.SharedPreferences;
+import android.graphics.Matrix;
+import android.graphics.PointF;
+import android.graphics.SurfaceTexture;
+import android.hardware.Camera;
 import android.os.Build;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-import android.os.RemoteException;
-import android.os.SystemClock;
-import android.util.Log;
-import com.google.android.gms.dynamite.DynamiteModule$DynamiteLoaderClassLoader;
-import java.lang.reflect.Field;
-import java.lang.reflect.InvocationTargetException;
-import org.telegram.tgnet.TLObject;
+import android.view.MotionEvent;
+import android.view.ViewConfiguration;
+import org.telegram.messenger.a;
+import org.telegram.messenger.camera.CameraSessionWrapper;
+import org.telegram.messenger.camera.CameraView;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class jt3 {
-    public static Boolean d = null;
-    public static String e = null;
-    public static boolean f = false;
-    public static int g = -1;
-    public static Boolean h;
-    public static sgf l;
-    public static qif m;
-    public final Context a;
-    public static final ThreadLocal i = new ThreadLocal();
-    public static final g94 j = new g94((byte) 4);
-    public static final xdd k = new xdd();
-    public static final zhd b = new zhd();
-    public static final tkd c = new tkd(3);
+public abstract class jt3 extends CameraView {
+    public static final int[] b0 = {1893745684, -215458996, -862041025, -1258375037, -1320049076, -215749424, 1901578030, -215451421, 1908491424, -1321491332, -1155551678, 1908524435, 976847578, -1489198134, 1910814392, -713271737, -2010722764, 1407170066, -821405251, -1394190955, -1394190055, 1407170066, 1407159934, 1407172057, 1231389747, -2076538925, 41497626, 846150482, -1198092731, -251277614, -2073158771, 1273004781};
+    public final Matrix E;
+    public boolean F;
+    public boolean G;
+    public boolean H;
+    public boolean I;
+    public float J;
+    public float K;
+    public long L;
+    public final Matrix M;
+    public it3 N;
+    public it3 O;
+    public final float[] P;
+    public float Q;
+    public float R;
+    public float S;
+    public float T;
+    public float U;
+    public final float[] V;
+    public float[] W;
+    public boolean a;
+    public float[] a0;
+    public final PointF b;
+    public final PointF c;
+    public float d;
+    public double e;
+    public boolean f;
+    public boolean h;
+    public final Matrix n;
+    public final Matrix r;
+    public boolean s;
+    public float w;
+    public boolean x;
+    public final Matrix y;
 
-    public jt3(Context context) {
-        this.a = context;
+    public jt3(Context context, boolean z) {
+        super(context, z, false);
+        this.b = new PointF();
+        this.c = new PointF();
+        this.n = new Matrix();
+        this.r = new Matrix();
+        this.y = new Matrix();
+        this.E = new Matrix();
+        this.F = true;
+        this.M = new Matrix();
+        this.P = new float[2];
+        this.V = new float[2];
+        this.a = g0(context);
     }
 
-    public static int a(Context context, String str) {
-        try {
-            ClassLoader classLoader = context.getApplicationContext().getClassLoader();
-            StringBuilder sb = new StringBuilder(str.length() + 61);
-            sb.append("com.google.android.gms.dynamite.descriptors.");
-            sb.append(str);
-            sb.append(".ModuleDescriptor");
-            Class<?> loadClass = classLoader.loadClass(sb.toString());
-            Field declaredField = loadClass.getDeclaredField("MODULE_ID");
-            Field declaredField2 = loadClass.getDeclaredField("MODULE_VERSION");
-            if (nze.a(declaredField.get(null), str)) {
-                return declaredField2.getInt(null);
-            }
-            String valueOf = String.valueOf(declaredField.get(null));
-            StringBuilder sb2 = new StringBuilder(valueOf.length() + 50 + str.length() + 1);
-            sb2.append("Module descriptor id '");
-            sb2.append(valueOf);
-            sb2.append("' didn't match expected id '");
-            sb2.append(str);
-            sb2.append("'");
-            Log.e("DynamiteModule", sb2.toString());
-            return 0;
-        } catch (ClassNotFoundException unused) {
-            StringBuilder sb3 = new StringBuilder(str.length() + 45);
-            sb3.append("Local module descriptor class for ");
-            sb3.append(str);
-            sb3.append(" not found.");
-            Log.w("DynamiteModule", sb3.toString());
-            return 0;
-        } catch (Exception e2) {
-            Log.e("DynamiteModule", "Failed to load module descriptor class: ".concat(String.valueOf(e2.getMessage())));
-            return 0;
+    public static boolean f0(Context context, boolean z) {
+        int i = 0;
+        boolean z2 = true;
+        boolean z3 = vja.o() >= 1 && Camera.getNumberOfCameras() > 1 && vja.b();
+        if (!z3) {
+            return z3;
         }
+        boolean z4 = context != null && context.getPackageManager().hasSystemFeature("android.hardware.camera.concurrent");
+        if (z4 || !z) {
+            return z4;
+        }
+        int hashCode = (Build.MANUFACTURER + " " + Build.DEVICE).toUpperCase().hashCode();
+        while (true) {
+            if (i >= 32) {
+                z2 = z4;
+                break;
+            }
+            if (b0[i] == hashCode) {
+                break;
+            }
+            i++;
+        }
+        if (!z2) {
+            (Build.MANUFACTURER + Build.MODEL).toUpperCase().getClass();
+        }
+        return z2;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:69:0x02f9 A[DONT_GENERATE] */
-    /* JADX WARN: Removed duplicated region for block: B:72:0x0304 A[DONT_GENERATE] */
-    /* JADX WARN: Removed duplicated region for block: B:75:0x02fd A[DONT_GENERATE] */
-    /* JADX WARN: Type inference failed for: r30v0, types: [it3] */
-    /* JADX WARN: Type inference failed for: r7v1, types: [g94, java.lang.ThreadLocal] */
-    /* JADX WARN: Type inference failed for: r7v2 */
-    /* JADX WARN: Type inference failed for: r7v3, types: [android.content.Context] */
+    public static boolean g0(Context context) {
+        return fg7.e1().getBoolean("dual_available", f0(context, true));
+    }
+
+    private Matrix getSavedDualMatrix() {
+        String string = fg7.e1().getString("dualmatrix", null);
+        if (string != null) {
+            String[] split = string.split(";");
+            if (split.length == 9) {
+                float[] fArr = new float[9];
+                for (int i = 0; i < split.length; i++) {
+                    try {
+                        fArr[i] = Float.parseFloat(split[i]);
+                    } catch (Exception e) {
+                        ae4.g(e, true);
+                        return null;
+                    }
+                }
+                Matrix matrix = new Matrix();
+                matrix.setValues(fArr);
+                return matrix;
+            }
+        }
+        return null;
+    }
+
+    public static void j0(boolean z) {
+        byte b = 0;
+        boolean f0 = f0(a.b, false);
+        if (fg7.s1(bgc.t0).l4.t3.f) {
+            try {
+                TLRPC.TL_help_saveAppLog tL_help_saveAppLog = new TLRPC.TL_help_saveAppLog();
+                TLRPC.TL_inputAppEvent tL_inputAppEvent = new TLRPC.TL_inputAppEvent();
+                tL_inputAppEvent.time = ConnectionsManager.getInstance(bgc.t0).getCurrentTime();
+                tL_inputAppEvent.type = "android_dual_camera";
+                TLRPC.TL_jsonObject tL_jsonObject = new TLRPC.TL_jsonObject();
+                TLRPC.TL_jsonObjectValue tL_jsonObjectValue = new TLRPC.TL_jsonObjectValue();
+                tL_jsonObjectValue.key = "device";
+                TLRPC.TL_jsonString tL_jsonString = new TLRPC.TL_jsonString();
+                tL_jsonString.value = "" + Build.MANUFACTURER + Build.MODEL;
+                tL_jsonObjectValue.value = tL_jsonString;
+                tL_jsonObject.value.add(tL_jsonObjectValue);
+                tL_inputAppEvent.data = tL_jsonObject;
+                tL_inputAppEvent.peer = (z ? 1 : 0) | (f0 ? 2 : 0);
+                tL_help_saveAppLog.events.add(tL_inputAppEvent);
+                ConnectionsManager.getInstance(bgc.t0).sendRequest(tL_help_saveAppLog, new ag2(b));
+            } catch (Exception unused) {
+            }
+        }
+        a.a.getClass();
+    }
+
+    @Override // org.telegram.messenger.camera.CameraView
+    public final void destroy(boolean z, Runnable runnable) {
+        l0();
+        super.destroy(z, runnable);
+    }
+
+    public final void h0(Matrix matrix) {
+        float[] fArr = this.P;
+        fArr[0] = 0.0f;
+        fArr[1] = 0.0f;
+        matrix.mapPoints(fArr);
+        this.Q = fArr[0];
+        this.R = fArr[1];
+        fArr[0] = 1.0f;
+        fArr[1] = 0.0f;
+        matrix.mapPoints(fArr);
+        this.S = (float) Math.toDegrees(Math.atan2(fArr[1] - this.R, fArr[0] - this.Q));
+        this.T = zye.a(this.Q, this.R, fArr[0], fArr[1]) * 2.0f;
+        fArr[0] = 0.0f;
+        fArr[1] = 1.0f;
+        matrix.mapPoints(fArr);
+        this.U = zye.a(this.Q, this.R, fArr[0], fArr[1]) * 2.0f;
+    }
+
+    public final boolean i0(float f, float f2) {
+        if (!isDual()) {
+            return false;
+        }
+        float[] fArr = this.V;
+        fArr[0] = f;
+        fArr[1] = f2;
+        this.E.mapPoints(fArr);
+        Matrix dualPosition = getDualPosition();
+        Matrix matrix = this.M;
+        dualPosition.invert(matrix);
+        matrix.mapPoints(fArr);
+        int dualShape = getDualShape() % 3;
+        float f3 = (dualShape == 0 || dualShape == 1 || dualShape == 3) ? 0.5625f : 1.0f;
+        float f4 = fArr[0];
+        if (f4 >= -1.0f && f4 <= 1.0f) {
+            float f5 = fArr[1];
+            if (f5 >= (-f3) && f5 <= f3) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public abstract void k0(boolean z);
+
+    public final void l0() {
+        SharedPreferences.Editor edit = fg7.e1().edit();
+        edit.putBoolean("dualcam", isDual());
+        if (isDual()) {
+            float[] fArr = new float[9];
+            getDualPosition().getValues(fArr);
+            StringBuilder sb = new StringBuilder(nr7.s1);
+            sb.append(fArr[0]);
+            for (int i = 1; i < 9; i++) {
+                sb.append(";");
+                sb.append(fArr[i]);
+            }
+            edit.putString("dualmatrix", sb.toString());
+        } else {
+            edit.remove("dualmatrix");
+        }
+        edit.apply();
+    }
+
+    public final void m0() {
+        Matrix dualPosition = getDualPosition();
+        dualPosition.reset();
+        Matrix savedDualMatrix = getSavedDualMatrix();
+        if (savedDualMatrix != null) {
+            dualPosition.set(savedDualMatrix);
+        } else {
+            dualPosition.postConcat(this.y);
+            float measuredWidth = getMeasuredWidth() * 0.43f;
+            float min = Math.min(getMeasuredWidth(), getMeasuredWidth()) * 0.025f;
+            dualPosition.postScale(measuredWidth / getMeasuredWidth(), (getMeasuredHeight() * 0.43f) / getMeasuredHeight());
+            dualPosition.postTranslate((getMeasuredWidth() - min) - measuredWidth, min);
+            dualPosition.postConcat(this.E);
+        }
+        updateDualPosition();
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:11:0x00b6  */
+    /* JADX WARN: Removed duplicated region for block: B:139:0x02ed  */
+    /* JADX WARN: Removed duplicated region for block: B:146:0x051a  */
+    /* JADX WARN: Removed duplicated region for block: B:37:0x02eb  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static jt3 c(Context context, it3 it3Var, String str) {
-        int i2;
-        jt3 jt3Var;
-        int i3;
-        dn5 Z;
-        qif qifVar;
+    public final boolean n0(MotionEvent motionEvent) {
         boolean z;
-        dn5 Z2;
-        Context applicationContext = context.getApplicationContext();
-        if (applicationContext == null) {
-            throw new gt3("null application Context");
-        }
-        ThreadLocal threadLocal = i;
-        ecf ecfVar = (ecf) threadLocal.get();
-        ecf ecfVar2 = new ecf();
-        threadLocal.set(ecfVar2);
-        ?? r7 = j;
-        Long l2 = (Long) r7.get();
-        long longValue = l2.longValue();
-        try {
-            r7.set(Long.valueOf(SystemClock.uptimeMillis()));
-            rc0 a = it3Var.a(context, str, k);
-            int i4 = a.a;
-            int i5 = a.b;
-            StringBuilder sb = new StringBuilder(str.length() + 26 + String.valueOf(i4).length() + 19 + str.length() + 1 + String.valueOf(i5).length());
-            sb.append("Considering local module ");
-            sb.append(str);
-            sb.append(":");
-            sb.append(i4);
-            sb.append(" and remote module ");
-            sb.append(str);
-            sb.append(":");
-            sb.append(i5);
-            Log.i("DynamiteModule", sb.toString());
-            int i6 = a.c;
-            if (i6 != 0) {
-                if (i6 == -1) {
-                    if (a.a != 0) {
-                        i6 = -1;
-                    }
-                }
-                if (i6 != 1 || a.b != 0) {
-                    if (i6 == -1) {
-                        Log.i("DynamiteModule", "Selected local version of ".concat(str));
-                        jt3 jt3Var2 = new jt3(applicationContext);
-                        if (longValue == 0) {
-                            r7.remove();
-                        } else {
-                            r7.set(l2);
-                        }
-                        Cursor cursor = ecfVar2.a;
-                        if (cursor != null) {
-                            cursor.close();
-                        }
-                        threadLocal.set(ecfVar);
-                        return jt3Var2;
-                    }
-                    if (i6 != 1) {
-                        StringBuilder sb2 = new StringBuilder(String.valueOf(i6).length() + 36);
-                        sb2.append("VersionPolicy returned invalid code:");
-                        sb2.append(i6);
-                        throw new gt3(sb2.toString());
-                    }
-                    try {
-                        try {
-                            i3 = a.b;
-                        } catch (gt3 e2) {
-                            e = e2;
-                            String message = e.getMessage();
-                            StringBuilder sb3 = new StringBuilder(String.valueOf(message).length() + 30);
-                            sb3.append("Failed to load remote module: ");
-                            sb3.append(message);
-                            Log.w("DynamiteModule", sb3.toString());
-                            i2 = a.a;
-                            if (i2 != 0 || it3Var.a(r7, str, new g30(i2)).c != -1) {
-                                throw new gt3("Remote load failed. No local fallback found.", e);
-                            }
-                            Log.i("DynamiteModule", "Selected local version of ".concat(str));
-                            jt3Var = new jt3(applicationContext);
-                            return jt3Var;
-                        }
-                    } catch (gt3 e3) {
-                        e = e3;
-                        r7 = context;
-                        String message2 = e.getMessage();
-                        StringBuilder sb32 = new StringBuilder(String.valueOf(message2).length() + 30);
-                        sb32.append("Failed to load remote module: ");
-                        sb32.append(message2);
-                        Log.w("DynamiteModule", sb32.toString());
-                        i2 = a.a;
-                        if (i2 != 0) {
-                        }
-                        throw new gt3("Remote load failed. No local fallback found.", e);
-                    }
-                    try {
-                        try {
-                            try {
-                                synchronized (jt3.class) {
-                                    try {
-                                        if (!e(context)) {
-                                            throw new gt3("Remote loading disabled");
-                                        }
-                                        Boolean bool = d;
-                                        if (bool == null) {
-                                            throw new gt3("Failed to determine which loading route to use.");
-                                        }
-                                        if (bool.booleanValue()) {
-                                            StringBuilder sb4 = new StringBuilder(str.length() + 40 + String.valueOf(i3).length());
-                                            sb4.append("Selected remote version of ");
-                                            sb4.append(str);
-                                            sb4.append(", version >= ");
-                                            sb4.append(i3);
-                                            Log.i("DynamiteModule", sb4.toString());
-                                            synchronized (jt3.class) {
-                                                try {
-                                                    qifVar = m;
-                                                } finally {
-                                                }
-                                            }
-                                            if (qifVar == null) {
-                                                throw new gt3("DynamiteLoaderV2 was not cached.");
-                                            }
-                                            ecf ecfVar3 = (ecf) threadLocal.get();
-                                            if (ecfVar3 == null || ecfVar3.a == null) {
-                                                throw new gt3("No result cursor");
-                                            }
-                                            Context applicationContext2 = context.getApplicationContext();
-                                            Cursor cursor2 = ecfVar3.a;
-                                            new eu7(null);
-                                            synchronized (jt3.class) {
-                                                try {
-                                                    z = g >= 2;
-                                                } finally {
-                                                }
-                                            }
-                                            if (z) {
-                                                Log.v("DynamiteModule", "Dynamite loader version >= 2, using loadModule2NoCrashUtils");
-                                                Z2 = qifVar.a0(new eu7(applicationContext2), str, i3, new eu7(cursor2));
-                                            } else {
-                                                Log.w("DynamiteModule", "Dynamite loader version < 2, falling back to loadModule2");
-                                                Z2 = qifVar.Z(new eu7(applicationContext2), str, i3, new eu7(cursor2));
-                                            }
-                                            Context context2 = (Context) eu7.U(Z2);
-                                            if (context2 == null) {
-                                                throw new gt3("Failed to get module context");
-                                            }
-                                            jt3Var = new jt3(context2);
-                                        } else {
-                                            StringBuilder sb5 = new StringBuilder(str.length() + 40 + String.valueOf(i3).length());
-                                            sb5.append("Selected remote version of ");
-                                            sb5.append(str);
-                                            sb5.append(", version >= ");
-                                            sb5.append(i3);
-                                            Log.i("DynamiteModule", sb5.toString());
-                                            sgf h2 = h(context);
-                                            if (h2 == null) {
-                                                throw new gt3("Failed to create IDynamiteLoader.");
-                                            }
-                                            Parcel P = h2.P(h2.R(), 6);
-                                            int readInt = P.readInt();
-                                            P.recycle();
-                                            if (readInt >= 3) {
-                                                ecf ecfVar4 = (ecf) threadLocal.get();
-                                                if (ecfVar4 == null) {
-                                                    throw new gt3("No cached result cursor holder");
-                                                }
-                                                Z = h2.c0(new eu7(context), str, i3, new eu7(ecfVar4.a));
-                                            } else if (readInt == 2) {
-                                                Log.w("DynamiteModule", "IDynamite loader version = 2");
-                                                Z = h2.a0(new eu7(context), str, i3);
-                                            } else {
-                                                Log.w("DynamiteModule", "Dynamite loader version < 2, falling back to createModuleContext");
-                                                Z = h2.Z(new eu7(context), str, i3);
-                                            }
-                                            Object U = eu7.U(Z);
-                                            if (U == null) {
-                                                throw new gt3("Failed to load remote module.");
-                                            }
-                                            jt3Var = new jt3((Context) U);
-                                        }
-                                        return jt3Var;
-                                    } catch (Throwable th) {
-                                        th = th;
-                                        throw th;
-                                    }
-                                }
-                            } catch (Throwable th2) {
-                                th = th2;
-                            }
-                        } catch (RemoteException e4) {
-                            e = e4;
-                            throw new gt3("Failed to load remote module.", e);
-                        } catch (gt3 e5) {
-                            throw e5;
-                        } catch (Throwable th3) {
-                            th = th3;
-                            throw new gt3("Failed to load remote module.", th);
-                        }
-                    } catch (RemoteException e6) {
-                        e = e6;
-                        throw new gt3("Failed to load remote module.", e);
-                    } catch (gt3 e7) {
-                        throw e7;
-                    } catch (Throwable th4) {
-                        th = th4;
-                        throw new gt3("Failed to load remote module.", th);
-                    }
-                }
+        double d;
+        float f;
+        boolean z2;
+        float f2;
+        Matrix matrix;
+        float f3;
+        float f4;
+        float width;
+        float f5;
+        it3 it3Var;
+        float f6;
+        float f7;
+        if (motionEvent.getAction() == 0) {
+            this.L = System.currentTimeMillis();
+            this.J = motionEvent.getX();
+            this.K = motionEvent.getY();
+            this.O = null;
+            it3 it3Var2 = this.N;
+            if (it3Var2 != null) {
+                gl.r(it3Var2);
+                this.N = null;
             }
-            int i7 = a.a;
-            int i8 = a.b;
-            StringBuilder sb6 = new StringBuilder(str.length() + 46 + String.valueOf(i7).length() + 23 + String.valueOf(i8).length() + 1);
-            sb6.append("No acceptable module ");
-            sb6.append(str);
-            sb6.append(" found. Local version is ");
-            sb6.append(i7);
-            sb6.append(" and remote version is ");
-            sb6.append(i8);
-            sb6.append(".");
-            throw new gt3(sb6.toString());
-        } finally {
-            g94 g94Var = j;
-            if (longValue == 0) {
-                g94Var.remove();
-            } else {
-                g94Var.set(l2);
-            }
-            Cursor cursor3 = ecfVar2.a;
-            if (cursor3 != null) {
-                cursor3.close();
-            }
-            i.set(ecfVar);
-        }
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:42:0x017a, code lost:
-    
-        if (r4 == false) goto L90;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static int d(Context context, String str, boolean z) {
-        Field declaredField;
-        Throwable th;
-        RemoteException remoteException;
-        int readInt;
-        Cursor cursor;
-        try {
-            synchronized (jt3.class) {
-                Boolean bool = d;
-                boolean z2 = true;
-                Cursor cursor2 = null;
-                if (bool == null) {
-                    try {
-                        declaredField = context.getApplicationContext().getClassLoader().loadClass(DynamiteModule$DynamiteLoaderClassLoader.class.getName()).getDeclaredField("sClassLoader");
-                    } catch (ClassNotFoundException | IllegalAccessException | NoSuchFieldException e2) {
-                        String obj = e2.toString();
-                        StringBuilder sb = new StringBuilder(obj.length() + 30);
-                        sb.append("Failed to load module via V2: ");
-                        sb.append(obj);
-                        Log.w("DynamiteModule", sb.toString());
-                        bool = Boolean.FALSE;
-                    }
-                    synchronized (declaredField.getDeclaringClass()) {
-                        ClassLoader classLoader = (ClassLoader) declaredField.get(null);
-                        if (classLoader == ClassLoader.getSystemClassLoader()) {
-                            bool = Boolean.FALSE;
-                        } else if (classLoader != null) {
-                            try {
-                                g(classLoader);
-                            } catch (gt3 unused) {
-                            }
-                            bool = Boolean.TRUE;
-                        } else {
-                            if (!e(context)) {
-                                return 0;
-                            }
-                            if (!f) {
-                                Boolean bool2 = Boolean.TRUE;
-                                if (!bool2.equals(null)) {
-                                    try {
-                                        int f2 = f(context, str, z, true);
-                                        String str2 = e;
-                                        if (str2 == null || str2.isEmpty()) {
-                                            return f2;
-                                        }
-                                        ClassLoader a = jkd.a();
-                                        if (a == null) {
-                                            if (Build.VERSION.SDK_INT >= 29) {
-                                                ft3.b();
-                                                String str3 = e;
-                                                r0f.h(str3);
-                                                a = ft3.a(ClassLoader.getSystemClassLoader(), str3);
-                                            } else {
-                                                String str4 = e;
-                                                r0f.h(str4);
-                                                a = new vwd(str4, ClassLoader.getSystemClassLoader());
-                                            }
-                                        }
-                                        g(a);
-                                        declaredField.set(null, a);
-                                        d = bool2;
-                                        return f2;
-                                    } catch (gt3 unused2) {
-                                        declaredField.set(null, ClassLoader.getSystemClassLoader());
-                                        bool = Boolean.FALSE;
-                                    }
-                                }
-                            }
-                            declaredField.set(null, ClassLoader.getSystemClassLoader());
-                            bool = Boolean.FALSE;
-                        }
-                        d = bool;
-                    }
-                }
-                if (bool.booleanValue()) {
-                    try {
-                        return f(context, str, z, false);
-                    } catch (gt3 e3) {
-                        String message = e3.getMessage();
-                        StringBuilder sb2 = new StringBuilder(String.valueOf(message).length() + 42);
-                        sb2.append("Failed to retrieve remote module version: ");
-                        sb2.append(message);
-                        Log.w("DynamiteModule", sb2.toString());
-                        return 0;
-                    }
-                }
-                sgf h2 = h(context);
-                try {
-                    if (h2 == null) {
-                        return 0;
-                    }
-                    try {
-                        Parcel P = h2.P(h2.R(), 6);
-                        int readInt2 = P.readInt();
-                        P.recycle();
-                        if (readInt2 >= 3) {
-                            ThreadLocal threadLocal = i;
-                            ecf ecfVar = (ecf) threadLocal.get();
-                            if (ecfVar != null && (cursor = ecfVar.a) != null) {
-                                return cursor.getInt(0);
-                            }
-                            Cursor cursor3 = (Cursor) eu7.U(h2.b0(new eu7(context), str, z, ((Long) j.get()).longValue()));
-                            if (cursor3 != null) {
-                                try {
-                                    if (cursor3.moveToFirst()) {
-                                        readInt = cursor3.getInt(0);
-                                        if (readInt > 0) {
-                                            ecf ecfVar2 = (ecf) threadLocal.get();
-                                            if (ecfVar2 == null || ecfVar2.a != null) {
-                                                z2 = false;
-                                            } else {
-                                                ecfVar2.a = cursor3;
-                                            }
-                                        }
-                                        cursor2 = cursor3;
-                                        if (cursor2 != null) {
-                                            cursor2.close();
-                                        }
-                                    }
-                                } catch (RemoteException e4) {
-                                    remoteException = e4;
-                                    cursor2 = cursor3;
-                                    String message2 = remoteException.getMessage();
-                                    StringBuilder sb3 = new StringBuilder(String.valueOf(message2).length() + 42);
-                                    sb3.append("Failed to retrieve remote module version: ");
-                                    sb3.append(message2);
-                                    Log.w("DynamiteModule", sb3.toString());
-                                    if (cursor2 == null) {
-                                        return 0;
-                                    }
-                                    cursor2.close();
-                                    return 0;
-                                } catch (Throwable th2) {
-                                    th = th2;
-                                    cursor2 = cursor3;
-                                    if (cursor2 == null) {
-                                        throw th;
-                                    }
-                                    cursor2.close();
-                                    throw th;
-                                }
-                            }
-                            Log.w("DynamiteModule", "Failed to retrieve remote module version.");
-                            if (cursor3 == null) {
-                                return 0;
-                            }
-                            cursor3.close();
-                            return 0;
-                        }
-                        if (readInt2 == 2) {
-                            Log.w("DynamiteModule", "IDynamite loader version = 2, no high precision latency measurement.");
-                            eu7 eu7Var = new eu7(context);
-                            Parcel R = h2.R();
-                            spd.b(R, eu7Var);
-                            R.writeString(str);
-                            R.writeInt(z ? 1 : 0);
-                            Parcel P2 = h2.P(R, 5);
-                            readInt = P2.readInt();
-                            P2.recycle();
-                        } else {
-                            Log.w("DynamiteModule", "IDynamite loader version < 2, falling back to getModuleVersion2");
-                            eu7 eu7Var2 = new eu7(context);
-                            Parcel R2 = h2.R();
-                            spd.b(R2, eu7Var2);
-                            R2.writeString(str);
-                            R2.writeInt(z ? 1 : 0);
-                            Parcel P3 = h2.P(R2, 3);
-                            readInt = P3.readInt();
-                            P3.recycle();
-                        }
-                        return readInt;
-                    } catch (RemoteException e5) {
-                        remoteException = e5;
-                    }
-                } catch (Throwable th3) {
-                    th = th3;
-                }
-            }
-        } finally {
-        }
-    }
-
-    public static boolean e(Context context) {
-        ApplicationInfo applicationInfo;
-        Boolean bool = Boolean.TRUE;
-        if (bool.equals(null) || bool.equals(h)) {
-            return true;
-        }
-        boolean z = false;
-        if (h == null) {
-            ProviderInfo resolveContentProvider = context.getPackageManager().resolveContentProvider("com.google.android.gms.chimera", Build.VERSION.SDK_INT >= 29 ? TLObject.FLAG_28 : 0);
-            if (a25.b.c(context, 10000000) == 0 && resolveContentProvider != null && "com.google.android.gms".equals(resolveContentProvider.packageName)) {
+            if (i0(this.J, this.K)) {
+                it3 it3Var3 = new it3(this, (byte) 0);
+                this.N = it3Var3;
+                gl.e3(it3Var3, ViewConfiguration.getLongPressTimeout());
                 z = true;
-            }
-            h = Boolean.valueOf(z);
-            if (z && (applicationInfo = resolveContentProvider.applicationInfo) != null && (applicationInfo.flags & lq7.M1) == 0) {
-                Log.i("DynamiteModule", "Non-system-image GmsCore APK, forcing V1");
-                f = true;
-            }
-        }
-        if (!z) {
-            Log.e("DynamiteModule", "Invalid GmsCore APK, remote loading disabled.");
-        }
-        return z;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:80:0x012e, code lost:
-    
-        if (r6 == false) goto L81;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:56:0x00e2 A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static int f(Context context, String str, boolean z, boolean z2) {
-        Throwable th;
-        Exception exc;
-        MatrixCursor matrixCursor;
-        boolean z3;
-        Cursor query;
-        MatrixCursor matrixCursor2 = null;
-        try {
-            try {
-                boolean z4 = true;
-                Uri build = new Uri.Builder().scheme("content").authority("com.google.android.gms.chimera").path(true != z ? "api" : "api_force_staging").appendPath(str).appendQueryParameter("requestStartUptime", String.valueOf(((Long) j.get()).longValue())).build();
-                ContentProviderClient acquireUnstableContentProviderClient = context.getContentResolver().acquireUnstableContentProviderClient(build);
-                boolean z5 = false;
-                if (acquireUnstableContentProviderClient != null) {
-                    try {
-                        query = acquireUnstableContentProviderClient.query(build, null, null, null, null);
-                    } catch (RemoteException unused) {
-                    } catch (Throwable th2) {
-                        acquireUnstableContentProviderClient.release();
-                        throw th2;
+                if (isDual()) {
+                    return z;
+                }
+                Matrix dualPosition = getDualPosition();
+                boolean z3 = motionEvent.getPointerCount() > 1;
+                PointF pointF = this.c;
+                if (z3) {
+                    pointF.x = (motionEvent.getX(1) + motionEvent.getX(0)) / 2.0f;
+                    pointF.y = (motionEvent.getY(1) + motionEvent.getY(0)) / 2.0f;
+                    f = zye.a(motionEvent.getX(0), motionEvent.getY(0), motionEvent.getX(1), motionEvent.getY(1));
+                    d = Math.atan2(motionEvent.getY(1) - motionEvent.getY(0), motionEvent.getX(1) - motionEvent.getX(0));
+                } else {
+                    pointF.x = motionEvent.getX(0);
+                    pointF.y = motionEvent.getY(0);
+                    d = 0.0d;
+                    f = 0.0f;
+                }
+                boolean z4 = this.f;
+                PointF pointF2 = this.b;
+                if (z4 != z3) {
+                    pointF2.x = pointF.x;
+                    pointF2.y = pointF.y;
+                    this.d = f;
+                    this.e = d;
+                    this.f = z3;
+                }
+                float f8 = pointF.x;
+                float f9 = pointF.y;
+                float f10 = pointF2.x;
+                float f11 = pointF2.y;
+                int action = motionEvent.getAction();
+                Matrix matrix2 = this.n;
+                if (action == 0) {
+                    matrix2.set(dualPosition);
+                    matrix2.postConcat(this.y);
+                    this.w = 0.0f;
+                    this.x = false;
+                    float f12 = pointF.x;
+                    f2 = 0.0f;
+                    float f13 = pointF.y;
+                    if (this.W == null) {
+                        z2 = z;
+                        this.W = new float[8];
+                    } else {
+                        z2 = z;
                     }
-                    if (query != null) {
-                        try {
-                            int count = query.getCount();
-                            int columnCount = query.getColumnCount();
-                            matrixCursor = new MatrixCursor(query.getColumnNames(), count);
-                            for (int i2 = 0; i2 < count; i2++) {
-                                if (!query.moveToPosition(i2)) {
-                                    throw new RemoteException("Cursor read incomplete (ContentProvider dead?)");
+                    if (this.a0 == null) {
+                        this.a0 = new float[8];
+                    }
+                    int dualShape = getDualShape() % 3;
+                    if (dualShape != 0) {
+                        f6 = 1.0f;
+                        if (dualShape != 1 && dualShape != 3) {
+                            f7 = 1.0f;
+                            float[] fArr = this.W;
+                            fArr[0] = -1.0f;
+                            float f14 = -f7;
+                            fArr[1] = f14;
+                            fArr[2] = f6;
+                            fArr[3] = f14;
+                            fArr[4] = f6;
+                            fArr[5] = f7;
+                            fArr[6] = -1.0f;
+                            fArr[7] = f7;
+                            matrix2.mapPoints(this.a0, fArr);
+                            float[] fArr2 = this.a0;
+                            float f15 = fArr2[0] - fArr2[2];
+                            float f16 = fArr2[1] - fArr2[3];
+                            double sqrt = Math.sqrt((f16 * f16) + (f15 * f15));
+                            float[] fArr3 = this.a0;
+                            float f17 = fArr3[2] - fArr3[4];
+                            float f18 = fArr3[3] - fArr3[5];
+                            double sqrt2 = Math.sqrt((f18 * f18) + (f17 * f17));
+                            float[] fArr4 = this.a0;
+                            float f19 = fArr4[4] - fArr4[6];
+                            float f20 = fArr4[5] - fArr4[7];
+                            double sqrt3 = Math.sqrt((f20 * f20) + (f19 * f19));
+                            float[] fArr5 = this.a0;
+                            float f21 = fArr5[6] - fArr5[0];
+                            float f22 = fArr5[7] - fArr5[1];
+                            double sqrt4 = Math.sqrt((f22 * f22) + (f21 * f21));
+                            float[] fArr6 = this.a0;
+                            float f23 = fArr6[0] - f12;
+                            float f24 = fArr6[1] - f13;
+                            double sqrt5 = Math.sqrt((f24 * f24) + (f23 * f23));
+                            float[] fArr7 = this.a0;
+                            float f25 = fArr7[2] - f12;
+                            float f26 = fArr7[3] - f13;
+                            double sqrt6 = Math.sqrt((f26 * f26) + (f25 * f25));
+                            float[] fArr8 = this.a0;
+                            float f27 = fArr8[4] - f12;
+                            float f28 = fArr8[5] - f13;
+                            double sqrt7 = Math.sqrt((f28 * f28) + (f27 * f27));
+                            float[] fArr9 = this.a0;
+                            float f29 = fArr9[6] - f12;
+                            float f30 = fArr9[7] - f13;
+                            double sqrt8 = Math.sqrt((f30 * f30) + (f29 * f29));
+                            double d2 = ((sqrt + sqrt5) + sqrt6) / 2.0d;
+                            double d3 = ((sqrt2 + sqrt6) + sqrt7) / 2.0d;
+                            double d4 = ((sqrt3 + sqrt7) + sqrt8) / 2.0d;
+                            double d5 = ((sqrt4 + sqrt8) + sqrt5) / 2.0d;
+                            this.s = (Math.sqrt((d5 - sqrt5) * ((d5 - sqrt8) * ((d5 - sqrt4) * d5))) + (Math.sqrt((d4 - sqrt8) * ((d4 - sqrt7) * ((d4 - sqrt3) * d4))) + (Math.sqrt((d3 - sqrt7) * ((d3 - sqrt6) * ((d3 - sqrt2) * d3))) + Math.sqrt((d2 - sqrt6) * ((d2 - sqrt5) * ((d2 - sqrt) * d2)))))) - (sqrt * sqrt2) >= 1.0d;
+                        }
+                    } else {
+                        f6 = 1.0f;
+                    }
+                    f7 = 0.5625f;
+                    float[] fArr10 = this.W;
+                    fArr10[0] = -1.0f;
+                    float f142 = -f7;
+                    fArr10[1] = f142;
+                    fArr10[2] = f6;
+                    fArr10[3] = f142;
+                    fArr10[4] = f6;
+                    fArr10[5] = f7;
+                    fArr10[6] = -1.0f;
+                    fArr10[7] = f7;
+                    matrix2.mapPoints(this.a0, fArr10);
+                    float[] fArr22 = this.a0;
+                    float f152 = fArr22[0] - fArr22[2];
+                    float f162 = fArr22[1] - fArr22[3];
+                    double sqrt9 = Math.sqrt((f162 * f162) + (f152 * f152));
+                    float[] fArr32 = this.a0;
+                    float f172 = fArr32[2] - fArr32[4];
+                    float f182 = fArr32[3] - fArr32[5];
+                    double sqrt22 = Math.sqrt((f182 * f182) + (f172 * f172));
+                    float[] fArr42 = this.a0;
+                    float f192 = fArr42[4] - fArr42[6];
+                    float f202 = fArr42[5] - fArr42[7];
+                    double sqrt32 = Math.sqrt((f202 * f202) + (f192 * f192));
+                    float[] fArr52 = this.a0;
+                    float f212 = fArr52[6] - fArr52[0];
+                    float f222 = fArr52[7] - fArr52[1];
+                    double sqrt42 = Math.sqrt((f222 * f222) + (f212 * f212));
+                    float[] fArr62 = this.a0;
+                    float f232 = fArr62[0] - f12;
+                    float f242 = fArr62[1] - f13;
+                    double sqrt52 = Math.sqrt((f242 * f242) + (f232 * f232));
+                    float[] fArr72 = this.a0;
+                    float f252 = fArr72[2] - f12;
+                    float f262 = fArr72[3] - f13;
+                    double sqrt62 = Math.sqrt((f262 * f262) + (f252 * f252));
+                    float[] fArr82 = this.a0;
+                    float f272 = fArr82[4] - f12;
+                    float f282 = fArr82[5] - f13;
+                    double sqrt72 = Math.sqrt((f282 * f282) + (f272 * f272));
+                    float[] fArr92 = this.a0;
+                    float f292 = fArr92[6] - f12;
+                    float f302 = fArr92[7] - f13;
+                    double sqrt82 = Math.sqrt((f302 * f302) + (f292 * f292));
+                    double d22 = ((sqrt9 + sqrt52) + sqrt62) / 2.0d;
+                    double d32 = ((sqrt22 + sqrt62) + sqrt72) / 2.0d;
+                    double d42 = ((sqrt32 + sqrt72) + sqrt82) / 2.0d;
+                    double d52 = ((sqrt42 + sqrt82) + sqrt52) / 2.0d;
+                    this.s = (Math.sqrt((d52 - sqrt52) * ((d52 - sqrt82) * ((d52 - sqrt42) * d52))) + (Math.sqrt((d42 - sqrt82) * ((d42 - sqrt72) * ((d42 - sqrt32) * d42))) + (Math.sqrt((d32 - sqrt72) * ((d32 - sqrt62) * ((d32 - sqrt22) * d32))) + Math.sqrt((d22 - sqrt62) * ((d22 - sqrt52) * ((d22 - sqrt9) * d22)))))) - (sqrt9 * sqrt22) >= 1.0d;
+                } else {
+                    z2 = z;
+                    f2 = 0.0f;
+                }
+                if (motionEvent.getAction() == 2 && this.s) {
+                    if (zye.a(f8, f9, f10, f11) > gl.M(2.0f) && (it3Var = this.N) != null) {
+                        gl.r(it3Var);
+                        this.N = null;
+                    }
+                    if (motionEvent.getPointerCount() > 1) {
+                        if (this.d != f2) {
+                            h0(matrix2);
+                            float f31 = f / this.d;
+                            if (this.T * f31 > getWidth() * 0.7f) {
+                                width = getWidth() * 0.7f;
+                                f5 = this.T;
+                            } else {
+                                if (this.T * f31 < getWidth() * 0.2f) {
+                                    width = getWidth() * 0.2f;
+                                    f5 = this.T;
                                 }
-                                Object[] objArr = new Object[columnCount];
-                                for (int i3 = 0; i3 < columnCount; i3++) {
-                                    int type = query.getType(i3);
-                                    if (type == 0) {
-                                        objArr[i3] = null;
-                                    } else if (type == 1) {
-                                        objArr[i3] = Long.valueOf(query.getLong(i3));
-                                    } else if (type == 2) {
-                                        objArr[i3] = Double.valueOf(query.getDouble(i3));
-                                    } else if (type == 3) {
-                                        objArr[i3] = query.getString(i3);
-                                    } else {
-                                        if (type != 4) {
-                                            throw new RemoteException("Unknown column type");
-                                        }
-                                        objArr[i3] = query.getBlob(i3);
-                                    }
-                                }
-                                matrixCursor.addRow(objArr);
+                                matrix2.postScale(f31, f31, f8, f9);
                             }
-                            query.close();
-                            acquireUnstableContentProviderClient.release();
-                            if (matrixCursor != null) {
-                                try {
-                                    if (matrixCursor.moveToFirst()) {
-                                        int i4 = matrixCursor.getInt(0);
-                                        if (i4 > 0) {
-                                            synchronized (jt3.class) {
-                                                e = matrixCursor.getString(2);
-                                                int columnIndex = matrixCursor.getColumnIndex("loaderVersion");
-                                                if (columnIndex >= 0) {
-                                                    g = matrixCursor.getInt(columnIndex);
-                                                }
-                                                int columnIndex2 = matrixCursor.getColumnIndex("disableStandaloneDynamiteLoader2");
-                                                if (columnIndex2 >= 0) {
-                                                    z3 = matrixCursor.getInt(columnIndex2) != 0;
-                                                    f = z3;
-                                                } else {
-                                                    z3 = false;
-                                                }
-                                            }
-                                            ecf ecfVar = (ecf) i.get();
-                                            if (ecfVar == null || ecfVar.a != null) {
-                                                z4 = false;
-                                            } else {
-                                                ecfVar.a = matrixCursor;
-                                            }
-                                            z5 = z3;
-                                        }
-                                        matrixCursor2 = matrixCursor;
-                                        if (z2 && z5) {
-                                            throw new gt3("forcing fallback to container DynamiteLoader impl");
-                                        }
-                                        if (matrixCursor2 != null) {
-                                            matrixCursor2.close();
-                                        }
-                                        return i4;
-                                    }
-                                } catch (Exception e2) {
-                                    exc = e2;
-                                    if (exc instanceof gt3) {
-                                        throw exc;
-                                    }
-                                    String message = exc.getMessage();
-                                    StringBuilder sb = new StringBuilder(String.valueOf(message).length() + 25);
-                                    sb.append("V2 version check failed: ");
-                                    sb.append(message);
-                                    throw new gt3(sb.toString(), exc);
-                                } catch (Throwable th3) {
-                                    th = th3;
-                                    matrixCursor2 = matrixCursor;
-                                    if (matrixCursor2 == null) {
-                                        throw th;
-                                    }
-                                    matrixCursor2.close();
-                                    throw th;
-                                }
+                            f31 = width / f5;
+                            matrix2.postScale(f31, f31, f8, f9);
+                        }
+                        matrix = matrix2;
+                        float degrees = (float) Math.toDegrees(d - this.e);
+                        float f32 = this.w + degrees;
+                        this.w = f32;
+                        if (this.h) {
+                            f3 = 90.0f;
+                        } else {
+                            boolean z5 = Math.abs(f32) > 20.0f;
+                            this.h = z5;
+                            if (z5) {
+                                f3 = 90.0f;
+                            } else {
+                                h0(matrix);
+                                f3 = 90.0f;
+                                this.h = (((float) Math.round(this.S / 90.0f)) * 90.0f) - this.S > 20.0f;
                             }
-                            Log.w("DynamiteModule", "Failed to retrieve remote module version.");
-                            throw new gt3("Failed to connect to dynamite module ContentResolver.");
-                        } finally {
+                            if (!this.x) {
+                                gl.X3(this);
+                                this.x = true;
+                            }
+                        }
+                        if (this.h) {
+                            matrix.postRotate(degrees, f8, f9);
+                        }
+                    } else {
+                        matrix = matrix2;
+                        f3 = 90.0f;
+                    }
+                    matrix.postTranslate(f8 - f10, f9 - f11);
+                    Matrix matrix3 = this.r;
+                    matrix3.set(matrix);
+                    h0(matrix3);
+                    float round = (Math.round(this.S / f3) * f3) - this.S;
+                    if (this.h) {
+                        if (Math.abs(round) < 5.0f) {
+                            matrix3.postRotate(round, this.Q, this.R);
+                            if (!this.x) {
+                                gl.X3(this);
+                                this.x = true;
+                            }
+                        } else {
+                            this.x = false;
                         }
                     }
-                    acquireUnstableContentProviderClient.release();
+                    float f33 = this.Q;
+                    if (f33 < f2) {
+                        f4 = f2;
+                        matrix3.postTranslate(-f33, f4);
+                    } else {
+                        f4 = f2;
+                        if (f33 > getWidth()) {
+                            matrix3.postTranslate(getWidth() - this.Q, f4);
+                        }
+                    }
+                    float f34 = this.R;
+                    if (f34 < f4) {
+                        matrix3.postTranslate(f4, -f34);
+                    } else if (f34 > getHeight() - gl.M(150.0f)) {
+                        matrix3.postTranslate(0.0f, (getHeight() - gl.M(150.0f)) - this.R);
+                    }
+                    matrix3.postConcat(this.E);
+                    dualPosition.set(matrix3);
+                    updateDualPosition();
+                    float f35 = this.R;
+                    boolean z6 = Math.min(f35, f35 - (this.U / 2.0f)) < ((float) gl.M(66.0f));
+                    float f36 = this.R;
+                    boolean z7 = Math.max(f36, (this.U / 2.0f) + f36) > ((float) (getHeight() - gl.M(66.0f)));
+                    if (this.G != z6) {
+                        this.G = z6;
+                        ugb ugbVar = ((zfb) this).c0;
+                        ugbVar.p1.a(true, z6, ugbVar.j0);
+                    }
+                    if (this.H != z7) {
+                        this.H = z7;
+                        k0(z7);
+                    }
                 }
-                matrixCursor = null;
-                if (matrixCursor != null) {
+                if (motionEvent.getAction() == 1) {
+                    this.h = false;
+                    this.w = 0.0f;
+                    this.x = false;
+                    invalidate();
+                    this.s = false;
+                    if (this.G) {
+                        this.G = false;
+                        ugb ugbVar2 = ((zfb) this).c0;
+                        ugbVar2.p1.a(true, false, ugbVar2.j0);
+                    }
+                    if (this.H) {
+                        this.H = false;
+                        k0(false);
+                    }
+                } else if (motionEvent.getAction() == 3) {
+                    this.s = false;
+                    if (this.G) {
+                        this.G = false;
+                        ugb ugbVar3 = ((zfb) this).c0;
+                        ugbVar3.p1.a(true, false, ugbVar3.j0);
+                    }
+                    if (this.H) {
+                        this.H = false;
+                        k0(false);
+                    }
                 }
-                Log.w("DynamiteModule", "Failed to retrieve remote module version.");
-                throw new gt3("Failed to connect to dynamite module ContentResolver.");
-            } catch (Exception e3) {
-                exc = e3;
+                pointF2.x = pointF.x;
+                pointF2.y = pointF.y;
+                this.d = f;
+                this.e = d;
+                return this.s || z2;
             }
-        } catch (Throwable th4) {
-            th = th4;
-        }
-    }
-
-    public static void g(ClassLoader classLoader) {
-        try {
-            qif qifVar = null;
-            IBinder iBinder = (IBinder) classLoader.loadClass("com.google.android.gms.dynamiteloader.DynamiteLoaderV2").getConstructor(null).newInstance(null);
-            if (iBinder != null) {
-                IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.dynamite.IDynamiteLoaderV2");
-                qifVar = queryLocalInterface instanceof qif ? (qif) queryLocalInterface : new qif(iBinder, "com.google.android.gms.dynamite.IDynamiteLoaderV2", (byte) 4);
-            }
-            m = qifVar;
-        } catch (ClassNotFoundException | IllegalAccessException | InstantiationException | NoSuchMethodException | InvocationTargetException e2) {
-            throw new gt3("Failed to instantiate dynamite loader", e2);
-        }
-    }
-
-    public static sgf h(Context context) {
-        sgf sgfVar;
-        synchronized (jt3.class) {
-            sgf sgfVar2 = l;
-            if (sgfVar2 != null) {
-                return sgfVar2;
-            }
-            try {
-                IBinder iBinder = (IBinder) context.createPackageContext("com.google.android.gms", 3).getClassLoader().loadClass("com.google.android.gms.chimera.container.DynamiteLoaderImpl").newInstance();
-                if (iBinder == null) {
-                    sgfVar = null;
+        } else if (motionEvent.getAction() == 1) {
+            if (System.currentTimeMillis() - this.L <= ViewConfiguration.getTapTimeout() && zye.a(this.J, this.K, motionEvent.getX(), motionEvent.getY()) < gl.M(10.0f)) {
+                if (i0(this.J, this.K)) {
+                    switchCamera();
+                    this.O = null;
                 } else {
-                    IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.dynamite.IDynamiteLoader");
-                    sgfVar = queryLocalInterface instanceof sgf ? (sgf) queryLocalInterface : new sgf(iBinder, "com.google.android.gms.dynamite.IDynamiteLoader", (byte) 4);
+                    this.O = new it3(this, (byte) 1);
                 }
-                if (sgfVar != null) {
-                    l = sgfVar;
-                    return sgfVar;
-                }
-            } catch (Exception e2) {
-                String message = e2.getMessage();
-                StringBuilder sb = new StringBuilder(String.valueOf(message).length() + 45);
-                sb.append("Failed to load IDynamiteLoader from GmsCore: ");
-                sb.append(message);
-                Log.e("DynamiteModule", sb.toString());
             }
-            return null;
+            this.L = -1L;
+            it3 it3Var4 = this.N;
+            if (it3Var4 != null) {
+                gl.r(it3Var4);
+                this.N = null;
+            }
+        } else if (motionEvent.getAction() == 3) {
+            this.L = -1L;
+            this.O = null;
+            it3 it3Var5 = this.N;
+            if (it3Var5 != null) {
+                gl.r(it3Var5);
+                this.N = null;
+            }
+        }
+        z = false;
+        if (isDual()) {
         }
     }
 
-    public final IBinder b(String str) {
-        try {
-            return (IBinder) this.a.getClassLoader().loadClass(str).newInstance();
-        } catch (ClassNotFoundException | IllegalAccessException | InstantiationException e2) {
-            throw new gt3("Failed to instantiate module class: ".concat(str), e2);
+    @Override // org.telegram.messenger.camera.CameraView
+    public final void onDualCameraSuccess() {
+        l0();
+        if (this.I) {
+            zfb zfbVar = (zfb) this;
+            if (fg7.e1().getInt("storysvddualhint", 0) < 2) {
+                gl.e3(new ubb(zfbVar, (byte) 9), 340L);
+            }
+            ugb ugbVar = zfbVar.c0;
+            ugbVar.G0.setValue(zfbVar.isDual());
+            ugbVar.G0.setContentDescription(ve6.M0(zfbVar.isDual() ? 2131754882 : 2131754883, null));
+        }
+        j0(true);
+    }
+
+    @Override // org.telegram.messenger.camera.CameraView, org.telegram.messenger.camera.CameraController.ErrorCallback
+    public final void onError(int i, Camera camera, CameraSessionWrapper cameraSessionWrapper) {
+        if (isDual()) {
+            if (!f0(getContext(), false)) {
+                SharedPreferences.Editor edit = fg7.e1().edit();
+                this.a = false;
+                edit.putBoolean("dual_available", false).apply();
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getContext());
+                String M0 = ve6.M0(2131751297, null);
+                hd hdVar = alertDialog$Builder.a;
+                hdVar.S = M0;
+                hdVar.U = ve6.M0(2131751298, null);
+                m00.u(null, 2131747550, alertDialog$Builder, null);
+            }
+            j0(false);
+            toggleDual();
+        }
+        if (getCameraSession(0) != null && getCameraSession(0).equals(cameraSessionWrapper)) {
+            resetCamera();
+        }
+        fg7.e1().edit().putBoolean("dualcam", false).remove("dualmatrix").apply();
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return (motionEvent.getAction() == 0 && i0(motionEvent.getX(), motionEvent.getY())) ? n0(motionEvent) : super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override // org.telegram.messenger.camera.CameraView, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        Matrix matrix = this.y;
+        matrix.reset();
+        matrix.postTranslate(1.0f, -1.0f);
+        matrix.postScale(getMeasuredWidth() / 2.0f, (-getMeasuredHeight()) / 2.0f);
+        matrix.invert(this.E);
+    }
+
+    @Override // org.telegram.messenger.camera.CameraView, android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        if (this.F) {
+            if (g0(getContext()) && fg7.e1().getBoolean("dualcam", f0(a.b, false))) {
+                this.I = true;
+                m0();
+                this.dual = true;
+            }
+            this.F = false;
+        }
+        super.onSurfaceTextureAvailable(surfaceTexture, i, i2);
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return super.onTouchEvent(motionEvent) || n0(motionEvent);
+    }
+
+    @Override // org.telegram.messenger.camera.CameraView
+    public void toggleDual() {
+        if (isDual() || this.a) {
+            if (isDual()) {
+                fg7.e1().edit().putBoolean("dualcam", false).remove("dualmatrix").apply();
+            } else {
+                m0();
+            }
+            super.toggleDual();
         }
     }
 }

@@ -1,68 +1,27 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class f80 extends mz2 {
-    public final int a;
-    public final String b;
-    public final int c;
-    public final int d;
-    public final long e;
-    public final long f;
-    public final long g;
-    public final String h;
-    public final List i;
+public final class f80 implements gv7 {
+    public static final f80 a = new f80();
+    public static final qc4 b = qc4.c("sessionId");
+    public static final qc4 c = qc4.c("firstSessionId");
+    public static final qc4 d = qc4.c("sessionIndex");
+    public static final qc4 e = qc4.c("eventTimestampUs");
+    public static final qc4 f = qc4.c("dataCollectionStatus");
+    public static final qc4 g = qc4.c("firebaseInstallationId");
+    public static final qc4 h = qc4.c("firebaseAuthenticationToken");
 
-    public f80(int i, String str, int i2, int i3, long j, long j2, long j3, String str2, List list) {
-        this.a = i;
-        this.b = str;
-        this.c = i2;
-        this.d = i3;
-        this.e = j;
-        this.f = j2;
-        this.g = j3;
-        this.h = str2;
-        this.i = list;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof mz2) {
-            f80 f80Var = (f80) ((mz2) obj);
-            if (this.a == f80Var.a && this.b.equals(f80Var.b) && this.c == f80Var.c && this.d == f80Var.d && this.e == f80Var.e && this.f == f80Var.f && this.g == f80Var.g) {
-                String str = f80Var.h;
-                String str2 = this.h;
-                if (str2 != null ? str2.equals(str) : str == null) {
-                    List list = f80Var.i;
-                    List list2 = this.i;
-                    if (list2 != null ? list2.equals(list) : list == null) {
-                        return true;
-                    }
-                }
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int hashCode = (((((((this.a ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c) * 1000003) ^ this.d) * 1000003;
-        long j = this.e;
-        int i = (hashCode ^ ((int) ((j >>> 32) ^ j))) * 1000003;
-        long j2 = this.f;
-        int i2 = (i ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003;
-        long j3 = this.g;
-        int i3 = (i2 ^ ((int) ((j3 >>> 32) ^ j3))) * 1000003;
-        String str = this.h;
-        int hashCode2 = (i3 ^ (str == null ? 0 : str.hashCode())) * 1000003;
-        List list = this.i;
-        return hashCode2 ^ (list != null ? list.hashCode() : 0);
-    }
-
-    public final String toString() {
-        return "ApplicationExitInfo{pid=" + this.a + ", processName=" + this.b + ", reasonCode=" + this.c + ", importance=" + this.d + ", pss=" + this.e + ", rss=" + this.f + ", timestamp=" + this.g + ", traceFile=" + this.h + ", buildIdMappingForArch=" + this.i + "}";
+    @Override // u44
+    public final void a(Object obj, Object obj2) {
+        xea xeaVar = (xea) obj;
+        hv7 hv7Var = (hv7) obj2;
+        hv7Var.a(b, xeaVar.a);
+        hv7Var.a(c, xeaVar.b);
+        hv7Var.e(d, xeaVar.c);
+        hv7Var.g(e, xeaVar.d);
+        hv7Var.a(f, xeaVar.e);
+        hv7Var.a(g, xeaVar.f);
+        hv7Var.a(h, xeaVar.g);
     }
 }

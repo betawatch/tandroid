@@ -1,53 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class kpe {
-    public static void a(String str, boolean z) {
-        if (!z) {
-            throw l18.a(str, null);
-        }
+public final class kpe implements gv7 {
+    public static final kpe a = new kpe();
+
+    static {
+        nsb.z(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, new kqd(1)), 2)), 3)));
     }
 
-    public static int b(int i) {
-        if (i == 20) {
-            return 63750;
+    @Override // u44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (i == 30) {
-            return 2250000;
-        }
-        switch (i) {
-            case 5:
-                return 80000;
-            case 6:
-                return 768000;
-            case 7:
-                return 192000;
-            case 8:
-                return 2250000;
-            case 9:
-                return 40000;
-            case 10:
-                return 100000;
-            case 11:
-                return rc1.AUDIO_CONTENT_SAMPLING_RATE;
-            case 12:
-                return 7000;
-            default:
-                switch (i) {
-                    case 14:
-                        return 3062500;
-                    case 15:
-                        return 8000;
-                    case 16:
-                        return 256000;
-                    case 17:
-                        return 336000;
-                    case 18:
-                        return 768000;
-                    default:
-                        return -2147483647;
-                }
-        }
+        throw null;
     }
 }

@@ -1,48 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public enum ezb extends p0c {
-    public ezb() {
-        super("AttributeValue_doubleQuoted", 37);
+public final class ezb extends c4 {
+    public static final Parcelable.Creator<ezb> CREATOR = new ujd((byte) 9);
+    public final czb a;
+    public final String b;
+
+    static {
+        new ezb("supported", null);
+        new ezb("not-supported", null);
     }
 
-    @Override // p0c
-    public final void c(zxb zxbVar, kk1 kk1Var) {
-        String g = kk1Var.g(p0c.G0);
-        int length = g.length();
-        uxb uxbVar = zxbVar.i;
-        if (length > 0) {
-            uxbVar.w(g);
-        } else {
-            uxbVar.j = true;
+    public ezb(String str, String str2) {
+        w1f.h(str);
+        try {
+            this.a = czb.a(str);
+            this.b = str2;
+        } catch (dzb e) {
+            throw new IllegalArgumentException(e);
         }
-        char d = kk1Var.d();
-        if (d == 0) {
-            zxbVar.m(this);
-            zxbVar.i.v((char) 65533);
-            return;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof ezb)) {
+            return false;
         }
-        if (d == '\"') {
-            zxbVar.c = p0c.e0;
-            return;
-        }
-        if (d != '&') {
-            if (d != 65535) {
-                zxbVar.i.v(d);
-                return;
-            } else {
-                zxbVar.l(this);
-                zxbVar.c = p0c.a;
-                return;
-            }
-        }
-        int[] c = zxbVar.c('\"', true);
-        uxb uxbVar2 = zxbVar.i;
-        if (c != null) {
-            uxbVar2.x(c);
-        } else {
-            uxbVar2.v('&');
-        }
+        ezb ezbVar = (ezb) obj;
+        return uaf.a(this.a, ezbVar.a) && uaf.a(this.b, ezbVar.b);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        x3f.l(parcel, 2, this.a.a);
+        x3f.l(parcel, 3, this.b);
+        x3f.s(parcel, r);
     }
 }

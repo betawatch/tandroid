@@ -1,145 +1,72 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import java.util.concurrent.Delayed;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Future;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class nk7 implements mv3 {
-    public final i18 a;
-    public final ok7 b;
-    public final String c;
-    public final int d;
-    public final String e;
-    public v5c f;
-    public String g;
-    public byte h = 0;
-    public int i;
-    public boolean j;
-    public boolean k;
-    public long l;
-    public int m;
-    public long n;
+public final class nk7 extends xse implements ScheduledFuture, bb6, Future {
+    public final u2 b;
+    public final ScheduledFuture c;
 
-    public nk7(String str, int i, String str2) {
-        i18 i18Var = new i18(4);
-        this.a = i18Var;
-        i18Var.a[0] = -1;
-        this.b = new ok7();
-        this.n = -9223372036854775807L;
-        this.c = str;
-        this.d = i;
-        this.e = str2;
+    public nk7(u2 u2Var, ScheduledFuture scheduledFuture) {
+        this.b = u2Var;
+        this.c = scheduledFuture;
     }
 
-    @Override // mv3
-    public final void b(i18 i18Var) {
-        this.f.getClass();
-        while (i18Var.a() > 0) {
-            byte b = this.h;
-            i18 i18Var2 = this.a;
-            if (b == 0) {
-                byte[] bArr = i18Var.a;
-                int i = i18Var.b;
-                int i2 = i18Var.c;
-                while (true) {
-                    if (i >= i2) {
-                        i18Var.N(i2);
-                        break;
-                    }
-                    byte b2 = bArr[i];
-                    boolean z = (b2 & 255) == 255;
-                    boolean z2 = this.k && (b2 & 224) == 224;
-                    this.k = z;
-                    if (z2) {
-                        i18Var.N(i + 1);
-                        this.k = false;
-                        i18Var2.a[1] = bArr[i];
-                        this.i = 2;
-                        this.h = (byte) 1;
-                        break;
-                    }
-                    i++;
-                }
-            } else if (b == 1) {
-                int min = Math.min(i18Var.a(), 4 - this.i);
-                i18Var.k(this.i, min, i18Var2.a);
-                int i3 = this.i + min;
-                this.i = i3;
-                if (i3 >= 4) {
-                    i18Var2.N(0);
-                    int m = i18Var2.m();
-                    ok7 ok7Var = this.b;
-                    if (ok7Var.a(m)) {
-                        this.m = ok7Var.c;
-                        if (!this.j) {
-                            this.l = (ok7Var.g * 1000000) / ok7Var.d;
-                            mp4 mp4Var = new mp4();
-                            mp4Var.a = this.g;
-                            mp4Var.r = oi7.n(this.e);
-                            mp4Var.s = oi7.n(ok7Var.b);
-                            mp4Var.t = TLObject.FLAG_12;
-                            mp4Var.M = ok7Var.e;
-                            mp4Var.O = ok7Var.d;
-                            mp4Var.d = this.c;
-                            mp4Var.f = this.d;
-                            this.f.g(new np4(mp4Var));
-                            this.j = true;
-                        }
-                        i18Var2.N(0);
-                        this.f.e(4, i18Var2);
-                        this.h = (byte) 2;
-                    } else {
-                        this.i = 0;
-                        this.h = (byte) 1;
-                    }
-                }
-            } else {
-                if (b != 2) {
-                    llb.c();
-                    return;
-                }
-                int min2 = Math.min(i18Var.a(), this.m - this.i);
-                this.f.e(min2, i18Var);
-                int i4 = this.i + min2;
-                this.i = i4;
-                if (i4 >= this.m) {
-                    u0f.p(this.n != -9223372036854775807L);
-                    this.f.a(this.n, 1, this.m, 0, null);
-                    this.n += this.l;
-                    this.i = 0;
-                    this.h = (byte) 0;
-                }
-            }
+    @Override // bb6
+    public final void b(Runnable runnable, Executor executor) {
+        this.b.b(runnable, executor);
+    }
+
+    @Override // java.util.concurrent.Future
+    public final boolean cancel(boolean z) {
+        boolean e = e(z);
+        if (e) {
+            this.c.cancel(z);
         }
+        return e;
     }
 
-    @Override // mv3
-    public final void d() {
-        this.h = (byte) 0;
-        this.i = 0;
-        this.k = false;
-        this.n = -9223372036854775807L;
+    @Override // java.lang.Comparable
+    public final int compareTo(Delayed delayed) {
+        return this.c.compareTo(delayed);
     }
 
-    @Override // mv3
-    public final void g(int i, long j) {
-        this.n = j;
+    @Override // xse
+    public final Object d() {
+        return this.b;
     }
 
-    @Override // mv3
-    public final void h(r84 r84Var, iac iacVar) {
-        iacVar.a();
-        iacVar.b();
-        this.g = iacVar.e;
-        iacVar.b();
-        this.f = r84Var.e0(iacVar.d, 1);
+    public final boolean e(boolean z) {
+        return this.b.cancel(z);
     }
 
-    @Override // mv3
-    public final void e() {
+    @Override // java.util.concurrent.Future
+    public final Object get() {
+        return this.b.get();
     }
 
-    @Override // mv3
-    public final void f() {
+    @Override // java.util.concurrent.Delayed
+    public final long getDelay(TimeUnit timeUnit) {
+        return this.c.getDelay(timeUnit);
+    }
+
+    @Override // java.util.concurrent.Future
+    public final boolean isCancelled() {
+        return this.b.isCancelled();
+    }
+
+    @Override // java.util.concurrent.Future
+    public final boolean isDone() {
+        return this.b.isDone();
+    }
+
+    @Override // java.util.concurrent.Future
+    public final Object get(long j, TimeUnit timeUnit) {
+        return this.b.get(j, timeUnit);
     }
 }

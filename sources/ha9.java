@@ -1,9 +1,45 @@
 // default package
 
-import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public interface ha9 {
-    boolean d(int i, View view);
+public final class ha9 {
+    public final int a;
+    public final TLRPC.InputPeer b;
+    public final int c;
+    public final byte[] d;
+    public final dl8 e;
+    public final shc f;
+    public String g;
+    public boolean h;
+    public boolean i;
+    public final ArrayList j = new ArrayList();
+
+    public ha9(int i, TLRPC.InputPeer inputPeer, int i2, byte[] bArr, dl8 dl8Var, shc shcVar) {
+        this.a = i;
+        this.b = inputPeer;
+        this.c = i2;
+        this.d = bArr;
+        this.e = dl8Var;
+        this.f = shcVar;
+    }
+
+    public final void a() {
+        if (this.h || this.i) {
+            return;
+        }
+        byte b = 1;
+        this.i = true;
+        TLRPC.TL_messages_getPollVotes tL_messages_getPollVotes = new TLRPC.TL_messages_getPollVotes();
+        String str = this.g;
+        tL_messages_getPollVotes.limit = str != null ? 10 : 15;
+        tL_messages_getPollVotes.peer = this.b;
+        tL_messages_getPollVotes.id = this.c;
+        tL_messages_getPollVotes.option = this.d;
+        tL_messages_getPollVotes.offset = str;
+        ConnectionsManager.getInstance(this.a).sendRequestTyped(tL_messages_getPollVotes, new hc((byte) 0), new ca9(this, b));
+    }
 }

@@ -1,7 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
+import android.app.Dialog;
+import android.view.View;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
 public interface kg0 {
-    void a(zh9 zh9Var);
+    void a(boolean z);
+
+    void b(boolean z);
+
+    View d();
+
+    void dismiss();
+
+    int e(int i);
+
+    boolean f();
+
+    void g(int i);
+
+    boolean i();
+
+    p31 j();
+
+    void n(Runnable runnable);
+
+    void p();
+
+    boolean s();
+
+    boolean t(Dialog dialog);
+
+    boolean x();
 }

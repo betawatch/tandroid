@@ -1,42 +1,55 @@
 // default package
 
-import android.content.Intent;
-import java.util.ArrayList;
-import java.util.Iterator;
+import android.os.Bundle;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class t9 {
-    public final /* synthetic */ byte a;
+public final class t9 implements i66 {
+    public final /* synthetic */ String a;
+    public final /* synthetic */ r9 b;
+    public final /* synthetic */ s9 c;
+    public final /* synthetic */ mr2 d;
 
-    public final Object a(Intent intent, int i) {
-        switch (this.a) {
-            case 0:
-                if (i == -1 && intent != null) {
-                    String[] stringArrayExtra = intent.getStringArrayExtra("androidx.activity.result.contract.extra.PERMISSIONS");
-                    int[] intArrayExtra = intent.getIntArrayExtra("androidx.activity.result.contract.extra.PERMISSION_GRANT_RESULTS");
-                    if (intArrayExtra != null && stringArrayExtra != null) {
-                        ArrayList arrayList = new ArrayList(intArrayExtra.length);
-                        for (int i2 : intArrayExtra) {
-                            arrayList.add(Boolean.valueOf(i2 == 0));
-                        }
-                        ArrayList arrayList2 = new ArrayList();
-                        for (String str : stringArrayExtra) {
-                            if (str != null) {
-                                arrayList2.add(str);
-                            }
-                        }
-                        Iterator it = arrayList2.iterator();
-                        Iterator it2 = arrayList.iterator();
-                        ArrayList arrayList3 = new ArrayList(Math.min(em2.c(arrayList2, 10), em2.c(arrayList, 10)));
-                        while (it.hasNext() && it2.hasNext()) {
-                            arrayList3.add(new v08(it.next(), it2.next()));
-                        }
-                        break;
-                    }
+    public t9(mr2 mr2Var, String str, r9 r9Var, s9 s9Var) {
+        this.d = mr2Var;
+        this.a = str;
+        this.b = r9Var;
+        this.c = s9Var;
+    }
+
+    @Override // i66
+    public final void b(l66 l66Var, b66 b66Var) {
+        boolean equals = b66.ON_START.equals(b66Var);
+        String str = this.a;
+        mr2 mr2Var = this.d;
+        if (!equals) {
+            if (b66.ON_STOP.equals(b66Var)) {
+                mr2Var.e.remove(str);
+                return;
+            } else {
+                if (b66.ON_DESTROY.equals(b66Var)) {
+                    mr2Var.e(str);
+                    return;
                 }
-                break;
+                return;
+            }
         }
-        return new q9(intent, i);
+        HashMap hashMap = mr2Var.e;
+        Bundle bundle = mr2Var.g;
+        HashMap hashMap2 = mr2Var.f;
+        r9 r9Var = this.b;
+        s9 s9Var = this.c;
+        hashMap.put(str, new v9(r9Var, s9Var));
+        if (hashMap2.containsKey(str)) {
+            Object obj = hashMap2.get(str);
+            hashMap2.remove(str);
+            r9Var.k(obj);
+        }
+        q9 q9Var = (q9) bundle.getParcelable(str);
+        if (q9Var != null) {
+            bundle.remove(str);
+            r9Var.k(s9Var.a(q9Var.b, q9Var.a));
+        }
     }
 }

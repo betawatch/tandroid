@@ -1,122 +1,145 @@
 // default package
 
-import sun.misc.Unsafe;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.tl.TL_update;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class ydc extends aec {
-    public final /* synthetic */ byte b;
+public final class ydc {
+    public final int a;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public boolean g;
+    public final ArrayList b = new ArrayList();
+    public final udc f = new udc(this, 0);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ydc(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
+    public ydc(int i) {
+        this.a = i;
+        if (this.c || this.d) {
+            return;
+        }
+        this.d = true;
+        vi7.a0(i).a.c(new udc(this, (byte) 2));
     }
 
-    @Override // aec
-    public final boolean a(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                if (bec.g) {
-                    break;
-                } else if (((byte) ((bec.f((-4) & j, obj) >>> ((int) ((j & 3) << 3))) & lq7.d4)) != 0) {
-                }
+    public final void a() {
+        this.b.clear();
+        d();
+        nr7.f(this.a).k(nr7.e3, new Object[0]);
+        e();
+    }
+
+    public final void b(TL_update.TL_updateNewAuthorization tL_updateNewAuthorization) {
+        ArrayList arrayList;
+        int i = 0;
+        while (true) {
+            arrayList = this.b;
+            if (i >= arrayList.size()) {
                 break;
-            default:
-                if (bec.g) {
+            }
+            xdc xdcVar = (xdc) arrayList.get(i);
+            if (xdcVar != null && !xdcVar.a && xdcVar.b == tL_updateNewAuthorization.hash) {
+                arrayList.remove(i);
+                i--;
+            }
+            i++;
+        }
+        if (tL_updateNewAuthorization.unconfirmed) {
+            arrayList.add(new xdc(this, tL_updateNewAuthorization));
+        }
+        nr7.f(this.a).k(nr7.e3, new Object[0]);
+        e();
+        d();
+    }
+
+    public final void c(TL_update.TL_updateNewBotConnection tL_updateNewBotConnection) {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i >= arrayList.size()) {
+                arrayList.add(new xdc(this, tL_updateNewBotConnection));
+                nr7.f(this.a).k(nr7.e3, new Object[0]);
+                e();
+                d();
+                return;
+            }
+            xdc xdcVar = (xdc) arrayList.get(i);
+            if (xdcVar != null && xdcVar.a && xdcVar.c == tL_updateNewBotConnection.bot_id) {
+                arrayList.remove(i);
+                i--;
+            }
+            i++;
+        }
+    }
+
+    public final void d() {
+        if (this.g) {
+            return;
+        }
+        byte b = 1;
+        if (this.d) {
+            this.e = true;
+        } else {
+            this.g = true;
+            vi7.a0(this.a).a.c(new udc(this, b));
+        }
+    }
+
+    public final void e() {
+        udc udcVar = this.f;
+        gl.r(udcVar);
+        ArrayList arrayList = this.b;
+        if (arrayList.isEmpty()) {
+            return;
+        }
+        int size = arrayList.size();
+        int i = 0;
+        long j = Long.MAX_VALUE;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            j = Math.min(j, ((xdc) obj).a());
+        }
+        if (j == Long.MAX_VALUE) {
+            return;
+        }
+        gl.e3(udcVar, Math.max(0L, j * 1000));
+    }
+
+    public final void f(boolean z, ArrayList arrayList, shc shcVar) {
+        ArrayList arrayList2 = new ArrayList(arrayList);
+        boolean[] zArr = new boolean[arrayList2.size()];
+        shc[] shcVarArr = new shc[arrayList2.size()];
+        for (int i = 0; i < arrayList2.size(); i++) {
+            shcVarArr[i] = new b42(zArr, i, z, (xdc) arrayList2.get(i));
+        }
+        Utilities.B(new ge7((Object) this, (Object) zArr, (Object) arrayList2, z, (Object) shcVar, (byte) 24), shcVarArr);
+        if (z) {
+            HashSet hashSet = new HashSet();
+            for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+                hashSet.add(Long.valueOf(((xdc) arrayList2.get(i2)).b));
+            }
+            int i3 = 0;
+            while (true) {
+                ArrayList arrayList3 = this.b;
+                if (i3 >= arrayList3.size()) {
                     break;
-                } else if (((byte) ((bec.f((-4) & j, obj) >>> ((int) ((j & 3) << 3))) & lq7.d4)) != 0) {
                 }
-                break;
-        }
-        return bec.e(j, obj);
-    }
-
-    @Override // aec
-    public final double b(long j, Object obj) {
-        switch (this.b) {
-        }
-        return Double.longBitsToDouble(this.a.getLong(obj, j));
-    }
-
-    @Override // aec
-    public final float c(long j, Object obj) {
-        switch (this.b) {
-        }
-        return Float.intBitsToFloat(this.a.getInt(obj, j));
-    }
-
-    @Override // aec
-    public final void d(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (!bec.g) {
-                    bec.l(j, obj, z ? (byte) 1 : (byte) 0);
-                    break;
-                } else {
-                    bec.k(j, obj, z ? (byte) 1 : (byte) 0);
-                    break;
+                if (hashSet.contains(Long.valueOf(((xdc) arrayList3.get(i3)).b))) {
+                    arrayList3.remove(i3);
+                    i3--;
                 }
-            default:
-                if (!bec.g) {
-                    bec.l(j, obj, z ? (byte) 1 : (byte) 0);
-                    break;
-                } else {
-                    bec.k(j, obj, z ? (byte) 1 : (byte) 0);
-                    break;
-                }
+                i3++;
+            }
+            if (hashSet.isEmpty()) {
+                return;
+            }
+            d();
+            nr7.f(this.a).k(nr7.e3, new Object[0]);
+            e();
         }
-    }
-
-    @Override // aec
-    public final void e(long j, Object obj, byte b) {
-        switch (this.b) {
-            case 0:
-                if (!bec.g) {
-                    bec.l(j, obj, b);
-                    break;
-                } else {
-                    bec.k(j, obj, b);
-                    break;
-                }
-            default:
-                if (!bec.g) {
-                    bec.l(j, obj, b);
-                    break;
-                } else {
-                    bec.k(j, obj, b);
-                    break;
-                }
-        }
-    }
-
-    @Override // aec
-    public final void f(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                break;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                break;
-        }
-    }
-
-    @Override // aec
-    public final void g(Object obj, long j, float f) {
-        switch (this.b) {
-            case 0:
-                this.a.putInt(obj, j, Float.floatToIntBits(f));
-                break;
-            default:
-                this.a.putInt(obj, j, Float.floatToIntBits(f));
-                break;
-        }
-    }
-
-    @Override // aec
-    public final boolean i() {
-        byte b = this.b;
-        return false;
     }
 }

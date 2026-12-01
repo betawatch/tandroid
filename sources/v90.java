@@ -1,29 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class v90 extends o84 {
-    public final u90 a;
+public final class v90 {
+    public int a;
+    public String b;
+    public String c;
+    public boolean d;
+    public byte e;
 
-    public v90(u90 u90Var) {
-        this.a = u90Var;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final w90 a() {
+        String str;
+        String str2;
+        if (this.e == 3 && (str = this.b) != null && (str2 = this.c) != null) {
+            return new w90(this.a, str, str2, this.d);
         }
-        if (!(obj instanceof o84)) {
-            return false;
+        StringBuilder sb = new StringBuilder();
+        if ((this.e & 1) == 0) {
+            sb.append(" platform");
         }
-        return this.a.equals(((v90) ((o84) obj)).a);
-    }
-
-    public final int hashCode() {
-        return 1000003 ^ this.a.hashCode();
-    }
-
-    public final String toString() {
-        return "ExternalPrivacyContext{prequest=" + this.a + "}";
+        if (this.b == null) {
+            sb.append(" version");
+        }
+        if (this.c == null) {
+            sb.append(" buildVersion");
+        }
+        if ((this.e & 2) == 0) {
+            sb.append(" jailbroken");
+        }
+        qmb.g(et2.n("Missing required properties:", sb));
+        return null;
     }
 }

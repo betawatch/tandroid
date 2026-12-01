@@ -1,29 +1,28 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.view.View;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class mdb implements ValueAnimator.AnimatorUpdateListener {
+public final /* synthetic */ class mdb implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ndb b;
+    public final /* synthetic */ rdb b;
 
-    public /* synthetic */ mdb(ndb ndbVar, byte b) {
+    public /* synthetic */ mdb(rdb rdbVar, byte b) {
         this.a = b;
-        this.b = ndbVar;
+        this.b = rdbVar;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        ndb ndbVar = this.b;
+        rdb rdbVar = this.b;
         switch (b) {
             case 0:
-                ndbVar.b(valueAnimator);
+                rdbVar.U0();
                 break;
             default:
-                ndbVar.getClass();
-                ndbVar.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                rdbVar.X0();
                 break;
         }
     }

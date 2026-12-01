@@ -1,186 +1,134 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import java.util.HashSet;
-import org.telegram.tgnet.tl.TL_stars;
+import android.graphics.Typeface;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class eza extends View implements qrb {
-    public final fe0 a;
-    public final cza b;
-    public final mm c;
-    public boolean d;
-    public dza e;
-    public boolean f;
-    public boolean h;
+public final class eza {
+    public final Runnable a;
+    public dza b;
+    public dza c;
+    public dza d;
+    public int e;
+    public float f;
+    public final ArrayList g;
+    public final dza h;
+    public final dza i;
+    public final float j;
+    public final byte k;
+    public int l;
+    public final lm m;
+    public int n = -1;
 
-    public eza(Context context) {
-        super(context);
-        cza czaVar = new cza();
-        czaVar.c = -16777216;
-        czaVar.d = -1;
-        this.b = czaVar;
-        mm mmVar = new mm(new bza(this, (byte) 0), 380L, v43.h);
-        this.c = mmVar;
-        fe0 fe0Var = new fe0(context);
-        this.a = fe0Var;
-        fe0Var.setCallback(this);
-        this.d = false;
-        mmVar.e(false, 0.0f);
-        a();
+    /* JADX WARN: Multi-variable type inference failed */
+    public eza(Runnable runnable, ArrayList arrayList, dza dzaVar, dza dzaVar2, float f, int i) {
+        this.f = 0.0f;
+        this.a = runnable;
+        this.g = arrayList;
+        this.h = dzaVar;
+        this.i = dzaVar2;
+        this.j = f;
+        this.k = i;
+        lm lmVar = new lm(runnable, 300L, q53.h);
+        this.m = lmVar;
+        lmVar.a(true);
+        this.f = -0.5f;
+        this.e = 1;
+        this.l = i;
+        this.b = dzaVar;
+        this.c = d(false);
+        this.d = d(false);
     }
 
     public final void a() {
-        boolean z = this.h && this.f;
-        this.d = z;
-        this.c.d(z);
-        setEnabled(this.d);
-        setClickable(this.d);
-        invalidate();
+        this.h.a();
+        this.i.a();
     }
 
-    public float getVisibilityFactor() {
-        return this.c.c;
+    public final boolean b(float f) {
+        return this.c == this.i && this.f + f >= ((float) this.e) + 0.5f;
     }
 
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.getClass();
+    public final boolean c() {
+        return this.c == this.i && this.f >= ((float) this.e) + 0.5f;
     }
 
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.getClass();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float d = this.c.d(this.d);
-        int D = tn8.D(24.0f, getMeasuredWidth(), 2);
-        int measuredHeight = (getMeasuredHeight() - hl.M(24.0f)) / 2;
-        canvas.save();
-        canvas.translate(D, measuredHeight);
-        canvas.scale(d, d, 0.0f, hl.M(12.0f));
-        int M = hl.M(24.0f);
-        int M2 = hl.M(24.0f);
-        fe0 fe0Var = this.a;
-        fe0Var.setBounds(0, 0, M, M2);
-        cza czaVar = this.b;
-        int i = czaVar.c;
-        if (fe0Var.f != i) {
-            fe0Var.f = i;
-            if (fe0Var.c != null) {
-                fe0Var.d.setColorFilter(i, PorterDuff.Mode.MULTIPLY);
-                fe0Var.invalidateSelf();
-            }
-        }
-        int i2 = czaVar.d;
-        if (fe0Var.e != i2) {
-            fe0Var.e = i2;
-            Drawable drawable = fe0Var.c;
-            if (drawable != null) {
-                drawable.setColorFilter(i2, PorterDuff.Mode.MULTIPLY);
-                fe0Var.invalidateSelf();
-            }
-        }
-        int i3 = czaVar.c | (-16777216);
-        if (fe0Var.h != i3) {
-            fe0Var.h = i3;
-            fe0Var.b.v(i3, false);
-            fe0Var.invalidateSelf();
-        }
-        fe0Var.draw(canvas);
-        canvas.restore();
-    }
-
-    public void set(TL_stars.Tl_starsRating tl_starsRating) {
-        int b;
-        this.f = tl_starsRating != null;
-        a();
-        if (tl_starsRating == null) {
-            return;
-        }
-        int i = tl_starsRating.level;
-        fe0 fe0Var = this.a;
-        if (fe0Var.r != i || fe0Var.c == null || fe0Var.d == null) {
-            fe0Var.b.t(i >= 0 ? Integer.toString(i) : "!", true, true);
-            fe0Var.r = i;
-            if (i < 0) {
-                b = 18;
-            } else {
-                b = xxe.b(i <= 10 ? i - 1 : (i / 10) + 8, 0, 17);
-            }
-            Context context = fe0Var.a;
-            if (fe0Var.n != b || fe0Var.c == null || fe0Var.d == null) {
-                int i2 = b << 1;
-                Drawable mutate = context.getResources().getDrawable(fe0.s[i2]).mutate();
-                fe0Var.c = mutate;
-                int i3 = fe0Var.e;
-                PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-                mutate.setColorFilter(i3, mode);
-                Drawable mutate2 = context.getResources().getDrawable(fe0.s[i2 + 1]).mutate();
-                fe0Var.d = mutate2;
-                mutate2.setColorFilter(fe0Var.f, mode);
-                fe0Var.n = b;
-                Drawable drawable = fe0Var.c;
-                if (drawable != null) {
-                    drawable.setBounds(fe0Var.getBounds());
+    public final dza d(boolean z) {
+        ArrayList arrayList;
+        if (z) {
+            dza dzaVar = this.i;
+            if (dzaVar.b()) {
+                int i = this.l;
+                if (i <= 0) {
+                    return dzaVar;
                 }
-                Drawable drawable2 = fe0Var.d;
-                if (drawable2 != null) {
-                    drawable2.setBounds(fe0Var.getBounds());
+                this.l = i - 1;
+            }
+        }
+        ArrayList arrayList2 = new ArrayList();
+        int i2 = 0;
+        while (true) {
+            arrayList = this.g;
+            if (i2 >= arrayList.size()) {
+                break;
+            }
+            if (i2 != this.n && ((dza) arrayList.get(i2)).b()) {
+                arrayList2.add(Integer.valueOf(i2));
+            }
+            i2++;
+        }
+        if (arrayList2.isEmpty()) {
+            for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                if (((dza) arrayList.get(i3)).b()) {
+                    arrayList2.add(Integer.valueOf(i3));
                 }
             }
-            fe0Var.invalidateSelf();
+            if (arrayList2.isEmpty()) {
+                return this.h;
+            }
         }
-        setContentDescription(xd6.M0(2131754792, null) + " " + tl_starsRating.level);
-        invalidate();
+        Typeface typeface = gl.a;
+        int intValue = ((Integer) (arrayList2.isEmpty() ? null : arrayList2.get(Math.abs(((int) Utilities.c.nextLong()) % arrayList2.size())))).intValue();
+        this.n = intValue;
+        return (dza) arrayList.get(intValue);
     }
 
-    public void setDelegate(dza dzaVar) {
-        this.e = dzaVar;
+    public final void e() {
+        this.b = this.c;
+        this.c = this.i;
+        this.d = null;
+        int i = this.e + 1;
+        this.e = i;
+        this.f = i + 0.5f;
     }
 
-    public void setParentExpanded(float f) {
-        cza czaVar = this.b;
-        czaVar.e = f;
-        czaVar.a(czaVar.a);
-        invalidate();
-    }
-
-    public void setResourcesProvider(trb trbVar) {
-        this.b.b = trbVar;
-    }
-
-    public void setVisibility(boolean z) {
-        this.h = z;
-        a();
-    }
-
-    @Override // qrb
-    public final void updateColors() {
-        try {
-            cza czaVar = this.b;
-            czaVar.a(czaVar.a);
-            invalidate();
-        } catch (Exception e) {
-            ed4.g(e, true);
+    public final float f(boolean z, float f) {
+        long j;
+        dza dzaVar;
+        int i = this.l;
+        byte b = this.k;
+        if (i >= b) {
+            j = 450;
+        } else {
+            j = b == 3 ? 4500 : 2500;
         }
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return super.verifyDrawable(drawable) || drawable == this.a;
-    }
-
-    @Override // qrb
-    public final void addColorKeys(HashSet hashSet) {
+        lm lmVar = this.m;
+        lmVar.g = j;
+        float S1 = (f * gl.S1(b == 3 ? 0.75f : 2.0f, 7.5f, lmVar.d(i >= b)) * this.j) + this.f;
+        this.f = S1;
+        dza dzaVar2 = this.i;
+        if (S1 >= 0.0f) {
+            double d = S1;
+            if (Math.floor(d) + 1.0d > this.e && (dzaVar = this.c) != dzaVar2) {
+                this.b = dzaVar;
+                dza dzaVar3 = this.d;
+                this.c = dzaVar3;
+                this.d = dzaVar3 == dzaVar2 ? null : d(z);
+                this.e = ((int) Math.floor(d)) + 1;
+            }
+        }
+        return this.c == dzaVar2 ? Math.min(S1, this.e + 0.5f) : S1;
     }
 }

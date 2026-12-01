@@ -1,52 +1,44 @@
 // default package
 
-import android.content.res.ColorStateList;
-import android.graphics.PorterDuff;
-import android.view.MenuItem;
+import java.util.List;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public interface rjb extends MenuItem {
-    rjb a(q47 q47Var);
+public abstract class rjb extends ab3 implements kjb {
+    public kjb a;
+    public long b;
 
-    q47 b();
+    @Override // ab3, i11
+    public final void clear() {
+        super.clear();
+        this.a = null;
+    }
 
-    @Override // android.view.MenuItem
-    int getAlphabeticModifiers();
+    @Override // kjb
+    public final int h(long j) {
+        kjb kjbVar = this.a;
+        kjbVar.getClass();
+        return kjbVar.h(j - this.b);
+    }
 
-    @Override // android.view.MenuItem
-    CharSequence getContentDescription();
+    @Override // kjb
+    public final long u(int i) {
+        kjb kjbVar = this.a;
+        kjbVar.getClass();
+        return kjbVar.u(i) + this.b;
+    }
 
-    @Override // android.view.MenuItem
-    ColorStateList getIconTintList();
+    @Override // kjb
+    public final List w(long j) {
+        kjb kjbVar = this.a;
+        kjbVar.getClass();
+        return kjbVar.w(j - this.b);
+    }
 
-    @Override // android.view.MenuItem
-    PorterDuff.Mode getIconTintMode();
-
-    @Override // android.view.MenuItem
-    int getNumericModifiers();
-
-    @Override // android.view.MenuItem
-    CharSequence getTooltipText();
-
-    @Override // android.view.MenuItem
-    MenuItem setAlphabeticShortcut(char c, int i);
-
-    @Override // android.view.MenuItem
-    rjb setContentDescription(CharSequence charSequence);
-
-    @Override // android.view.MenuItem
-    MenuItem setIconTintList(ColorStateList colorStateList);
-
-    @Override // android.view.MenuItem
-    MenuItem setIconTintMode(PorterDuff.Mode mode);
-
-    @Override // android.view.MenuItem
-    MenuItem setNumericShortcut(char c, int i);
-
-    @Override // android.view.MenuItem
-    MenuItem setShortcut(char c, char c2, int i, int i2);
-
-    @Override // android.view.MenuItem
-    rjb setTooltipText(CharSequence charSequence);
+    @Override // kjb
+    public final int y() {
+        kjb kjbVar = this.a;
+        kjbVar.getClass();
+        return kjbVar.y();
+    }
 }

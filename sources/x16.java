@@ -1,152 +1,117 @@
 // default package
 
-import java.io.File;
-import java.lang.ref.WeakReference;
-import java.util.ArrayList;
-import org.telegram.messenger.a;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.view.MotionEvent;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.ProxyListActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class x16 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ LaunchActivity b;
+public final class x16 extends LinearLayout {
+    public final TextView a;
+    public final w16 b;
+    public ImageView c;
+    public ImageView d;
+    public float e;
+    public boolean f;
+    public ValueAnimator h;
+    public final ImageView n;
+    public final /* synthetic */ z16 r;
 
-    public /* synthetic */ x16(LaunchActivity launchActivity, byte b) {
-        this.a = b;
-        this.b = launchActivity;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public x16(z16 z16Var, Context context) {
+        super(context);
+        this.r = z16Var;
+        setOrientation(0);
+        int i = ctb.i6;
+        a16 a16Var = z16Var.G1;
+        setBackground(ctb.f0(ctb.v0(i, a16Var), 2, -1));
+        w16 w16Var = new w16(this, context);
+        this.b = w16Var;
+        addView(w16Var, uxe.t(-2, -2, 19, 16, 0, 16, 0));
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
+        imageView.setScaleType(scaleType);
+        ImageView imageView2 = this.c;
+        int i2 = ctb.E8;
+        PorterDuff.Mode mode = PorterDuff.Mode.SRC_ATOP;
+        aub.s(imageView2, i2, a16Var, mode);
+        w16Var.addView(this.c, uxe.e(-2, -2, 17));
+        ImageView imageView3 = new ImageView(context);
+        this.d = imageView3;
+        imageView3.setScaleType(scaleType);
+        aub.s(this.d, i2, a16Var, mode);
+        this.d.setVisibility(8);
+        w16Var.addView(this.d, uxe.e(-2, -2, 17));
+        TextView textView = new TextView(context);
+        this.a = textView;
+        aub.X(textView, i2, a16Var);
+        textView.setTextSize(1, 16.0f);
+        addView(textView, uxe.t(-2, -2, 19, 0, 0, 16, 0));
+        ImageView imageView4 = new ImageView(context);
+        this.n = imageView4;
+        imageView4.setImageResource(R.drawable.msg_text_check);
+        imageView4.setScaleType(scaleType);
+        aub.s(imageView4, ctb.h7, a16Var, PorterDuff.Mode.MULTIPLY);
+        imageView4.setVisibility(8);
+        addView(imageView4, uxe.o(50, -1));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        WeakReference weakReference;
-        byte b = this.a;
-        e eVar = null;
-        byte b2 = 0;
-        LaunchActivity launchActivity = this.b;
-        switch (b) {
-            case 0:
-                String str = LaunchActivity.C1;
-                launchActivity.v1 = null;
-                break;
-            case 1:
-                String str2 = LaunchActivity.C1;
-                launchActivity.getClass();
-                d21 d21Var = new d21(launchActivity, null);
-                d21Var.h(R.raw.email_check_inbox, new String[0]);
-                d21Var.b.setText(xd6.M0(2131742361, null));
-                e Q = LaunchActivity.Q();
-                if (Q != null) {
-                    w21.g(Q, d21Var, 1500).j();
-                    try {
-                        Q.fragmentView.performHapticFeedback(3, 2);
-                        break;
-                    } catch (Exception unused) {
-                        return;
-                    }
-                }
-                break;
-            case 2:
-                String str3 = LaunchActivity.C1;
-                if (!launchActivity.w1) {
-                    try {
-                        id z = jj.z(launchActivity);
-                        z.setOnDismissListener(new q26(launchActivity, b2));
-                        launchActivity.w1 = true;
-                        z.show();
-                        break;
-                    } catch (Throwable unused2) {
-                        return;
-                    }
-                }
-                break;
-            case 3:
-                String str4 = LaunchActivity.C1;
-                if (!launchActivity.p0.getFragmentStack().isEmpty()) {
-                    launchActivity.p0.getFragmentStack().get(0).showDialog(new p8b(launchActivity, launchActivity.k0, launchActivity.i0, launchActivity.j0));
-                    break;
-                }
-                break;
-            case 4:
-                String str5 = LaunchActivity.C1;
-                tc5.g0 = false;
-                tc5.k(launchActivity);
-                break;
-            case 5:
-                String str6 = LaunchActivity.C1;
-                if (hl.g != -10 && hl.f == -10 && launchActivity.getResources().getConfiguration().smallestScreenWidthDp < 600 && (weakReference = hl.i) != null && weakReference.get() == launchActivity) {
-                    int i = hl.h;
-                    int i2 = hl.g;
-                    hl.g = -10;
-                    hl.h = -10;
-                    hl.i = null;
-                    try {
-                        launchActivity.setRequestedOrientation(i);
-                        launchActivity.setRequestedOrientation(i2);
-                        break;
-                    } catch (Exception e) {
-                        ed4.g(e, true);
-                        return;
-                    }
-                }
-                break;
-            case 6:
-                String str7 = LaunchActivity.C1;
-                if (launchActivity.W0) {
-                    launchActivity.W0 = false;
-                    launchActivity.H(false, false, true);
-                    break;
-                }
-                break;
-            case 7:
-                String str8 = LaunchActivity.C1;
-                ArrayList arrayList = launchActivity.e0;
-                ArrayList arrayList2 = launchActivity.f0;
-                if (hl.P1()) {
-                    if (!arrayList2.isEmpty()) {
-                        eVar = (e) b00.g(1, arrayList2);
-                    }
-                } else if (!arrayList.isEmpty()) {
-                    eVar = (e) b00.g(1, arrayList);
-                }
-                if (!(eVar instanceof ProxyListActivity) && !(eVar instanceof e19)) {
-                    launchActivity.t0(new ProxyListActivity());
-                    break;
-                }
-                break;
-            case 8:
-                String str9 = LaunchActivity.C1;
-                launchActivity.H(false, true, false);
-                if (LaunchActivity.Q() != null && LaunchActivity.Q().getLastStoryViewer() != null) {
-                    LaunchActivity.Q().getLastStoryViewer().U();
-                    break;
-                }
-                break;
-            case 9:
-                String str10 = LaunchActivity.C1;
-                launchActivity.t0(new wa6());
-                break;
-            case 10:
-                String str11 = LaunchActivity.C1;
-                launchActivity.u1 = null;
-                break;
-            default:
-                String str12 = LaunchActivity.C1;
-                if (launchActivity.T0 != null) {
-                    File file = new File(a.h(), uv6.q(new StringBuilder("remote"), launchActivity.T0.id, ".attheme"));
-                    TLRPC.TL_theme tL_theme = launchActivity.T0;
-                    wrb u = xrb.u(file, tL_theme.title, tL_theme, true);
-                    if (u != null) {
-                        launchActivity.t0(new nub(u, true, 0, false, false));
-                    }
-                    launchActivity.i0();
-                    break;
-                }
-                break;
+    public final void a(int i, boolean z, boolean z2) {
+        if (!z2) {
+            this.c.setImageResource(i);
+            return;
         }
+        ValueAnimator valueAnimator = this.h;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.h = null;
+            a(i, false, false);
+            return;
+        }
+        this.f = z;
+        this.d.setImageResource(i);
+        this.d.setVisibility(0);
+        this.d.setAlpha(1.0f);
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.h = ofFloat;
+        ofFloat.addUpdateListener(new n20((byte) 4, this, z));
+        this.h.addListener(new gd5((Object) this, (byte) 10));
+        this.h.setInterpolator(q53.h);
+        this.h.setDuration(420L);
+        this.h.start();
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return true;
+    }
+
+    @Override // android.view.View
+    public final boolean performClick() {
+        z16 z16Var = this.r;
+        m8 m8Var = z16Var.H1;
+        if (m8Var != null && m8Var.isShowing()) {
+            z16Var.H1.d(true);
+        }
+        return super.performClick();
+    }
+
+    public void setIcon(int i) {
+        a(i, true, false);
+    }
+
+    @Override // android.view.View
+    public void setSelected(boolean z) {
+        this.n.setVisibility(z ? 0 : 8);
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.a.setText(charSequence);
     }
 }

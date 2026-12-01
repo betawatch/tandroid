@@ -1,138 +1,150 @@
 // default package
 
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
 import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.Button;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class d12 extends rn {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ s12 c;
+public final class d12 extends FrameLayout {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ j22 b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d12(s12 s12Var, byte b) {
-        super("translation", (byte) 0);
-        this.b = b;
-        switch (b) {
+    public /* synthetic */ d12(j22 j22Var, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = j22Var;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
             case 1:
-                this.c = s12Var;
-                super("openProgress", (byte) 0);
+                canvas.save();
+                canvas.clipRect(0.0f, this.b.Z2, getMeasuredWidth(), getMeasuredHeight());
+                super.dispatchDraw(canvas);
+                canvas.restore();
                 break;
             default:
-                this.c = s12Var;
+                super.dispatchDraw(canvas);
                 break;
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:39:0x009c, code lost:
-    
-        if (r7.v2 == r0) goto L40;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:38:0x009a  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x009f  */
-    @Override // rn
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b(Object obj, float f) {
-        int i;
-        k12 k12Var;
-        h72 h72Var;
-        float f2;
-        byte b = this.b;
-        s12 s12Var = this.c;
-        int i2 = 0;
-        switch (b) {
-            case 0:
-                s12Var.X1 = f;
-                k12 k12Var2 = s12Var.w2;
-                if (k12Var2 != null) {
-                    if ((k12Var2 instanceof j62) || (s12Var.v2 instanceof j62)) {
-                        int max = Math.max(k12Var2.getWidth(), s12Var.v2.getWidth());
-                        boolean z = s12Var.w2 instanceof j62;
-                        k12 k12Var3 = s12Var.v2;
-                        if (z) {
-                            k12Var3.setTranslationX((-max) * f);
-                            s12Var.w2.setTranslationX((1.0f - f) * max);
-                        } else {
-                            k12Var3.setTranslationX(max * f);
-                            s12Var.w2.setTranslationX((1.0f - f) * (-max));
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 1:
+                j22 j22Var = this.b;
+                if (j22Var.L1.getAlpha() > 0.0f) {
+                    int top = j22Var.M1.getTop() + j22Var.o3.a;
+                    float f = j22Var.a3;
+                    if (f != 0.0f) {
+                        float f2 = top;
+                        if (f != f2 + f) {
+                            ValueAnimator valueAnimator = j22Var.b3;
+                            if (valueAnimator != null) {
+                                valueAnimator.cancel();
+                            }
+                            float f3 = j22Var.a3 - (f2 + j22Var.Z2);
+                            j22Var.Z2 = f3;
+                            ValueAnimator ofFloat = ValueAnimator.ofFloat(f3, 0.0f);
+                            j22Var.b3 = ofFloat;
+                            ofFloat.addUpdateListener(new ts1(this, (byte) 3));
+                            j22Var.b3.setInterpolator(q53.f);
+                            j22Var.b3.setDuration(200L);
+                            j22Var.b3.start();
+                            j22Var.a3 = 0.0f;
+                            break;
                         }
+                    }
+                }
+                break;
+            default:
+                super.onDraw(canvas);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        switch (this.a) {
+            case 2:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                j22 j22Var = this.b;
+                x12 x12Var = j22Var.H1;
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = j22Var.p1;
+                if (x12Var == chatAttachAlertPhotoLayout) {
+                    accessibilityNodeInfo.setText(ve6.G(chatAttachAlertPhotoLayout.getSelectedItemsCount(), "AccDescrSendPhotos", new Object[0]));
+                } else {
+                    p42 p42Var = j22Var.v1;
+                    if (x12Var == p42Var) {
+                        accessibilityNodeInfo.setText(ve6.G(p42Var.getSelectedItemsCount(), "AccDescrSendFiles", new Object[0]));
                     } else {
-                        k12Var2.setAlpha(f);
-                        s12Var.w2.v(f);
-                        k12 k12Var4 = s12Var.w2;
-                        h72 h72Var2 = s12Var.g2;
-                        if (k12Var4 != h72Var2) {
-                            if (s12Var.v2 == h72Var2) {
-                                i = 0;
-                            }
-                            k12Var = s12Var.w2;
-                            h72Var = s12Var.h2;
-                            if (k12Var == h72Var) {
-                                break;
-                            } else {
-                                i2 = 1;
-                            }
-                            s12Var.L1(i2);
-                            s12Var.w2.setTranslationY(hl.M(78.0f) * f);
-                            s12Var.v2.v(1.0f - Math.min(1.0f, f / 0.7f));
-                            s12Var.v2.m(s12Var.i4);
-                        } else {
-                            i = 1;
+                        t22 t22Var = j22Var.r1;
+                        if (x12Var == t22Var) {
+                            accessibilityNodeInfo.setText(ve6.G(t22Var.getSelectedItemsCount(), "AccDescrSendAudio", new Object[0]));
                         }
-                        s12Var.L1(i);
-                        k12Var = s12Var.w2;
-                        h72Var = s12Var.h2;
-                        if (k12Var == h72Var) {
-                        }
-                        s12Var.L1(i2);
-                        s12Var.w2.setTranslationY(hl.M(78.0f) * f);
-                        s12Var.v2.v(1.0f - Math.min(1.0f, f / 0.7f));
-                        s12Var.v2.m(s12Var.i4);
                     }
-                    if (s12Var.q3 != null) {
-                        s12Var.L1(1);
-                    }
-                    s12Var.b.invalidate();
+                }
+                accessibilityNodeInfo.setClassName(Button.class.getName());
+                accessibilityNodeInfo.setLongClickable(true);
+                accessibilityNodeInfo.setClickable(true);
+                break;
+            default:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                break;
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                j22 j22Var = this.b;
+                if (j22Var.I0 && j22Var.J0 != 0) {
+                    super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i), gl.M(36.0f) + (gl.M(80.0f) * Integer.bitCount(j22Var.J0))), TLObject.FLAG_30), i2);
+                    break;
+                } else {
+                    super.onMeasure(i, i2);
                     break;
                 }
-                break;
             default:
-                r02 r02Var = s12Var.v3;
-                int childCount = r02Var.getChildCount();
-                while (i2 < childCount) {
-                    float f3 = (3 - i2) * 32.0f;
-                    View childAt = r02Var.getChildAt(i2);
-                    if (f > f3) {
-                        float f4 = f - f3;
-                        if (f4 <= 200.0f) {
-                            float f5 = f4 / 200.0f;
-                            f2 = v43.g.getInterpolation(f5) * 1.1f;
-                            childAt.setAlpha(v43.j.getInterpolation(f5));
-                        } else {
-                            childAt.setAlpha(1.0f);
-                            float f6 = f4 - 200.0f;
-                            f2 = f6 <= 100.0f ? 1.1f - (v43.i.getInterpolation(f6 / 100.0f) * 0.1f) : 1.0f;
-                        }
-                    } else {
-                        f2 = 0.0f;
-                    }
-                    if (childAt instanceof n12) {
-                        ((n12) childAt).a.setAttachScale(f2);
-                    }
-                    i2++;
-                }
+                super.onMeasure(i, i2);
                 break;
         }
     }
 
-    @Override // android.util.Property
-    public final Object get(Object obj) {
-        switch (this.b) {
-            case 0:
-                return Float.valueOf(this.c.X1);
+    @Override // android.view.View
+    public final void setAlpha(float f) {
+        switch (this.a) {
+            case 1:
+                super.setAlpha(f);
+                invalidate();
+                break;
             default:
-                return Float.valueOf(0.0f);
+                super.setAlpha(f);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        switch (this.a) {
+            case 0:
+                super.setTranslationY(f);
+                this.b.H1.s();
+                break;
+            default:
+                super.setTranslationY(f);
+                break;
         }
     }
 }

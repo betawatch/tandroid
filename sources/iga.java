@@ -1,48 +1,20 @@
 // default package
 
-import android.graphics.Color;
-import android.opengl.GLES20;
-import java.util.HashMap;
+import android.content.Context;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class iga {
-    public int a;
-    public HashMap b;
+public final class iga extends xw8 {
+    public final /* synthetic */ qga H;
 
-    public static void a(int i, int i2) {
-        GLES20.glUniform4f(i, Color.red(i2) / 255.0f, Color.green(i2) / 255.0f, Color.blue(i2) / 255.0f, Color.alpha(i2) / 255.0f);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public iga(qga qgaVar, qga qgaVar2, Context context) {
+        super(qgaVar2, context);
+        this.H = qgaVar;
     }
 
-    public static a49 b(int i, String str) {
-        int glCreateShader = GLES20.glCreateShader(i);
-        GLES20.glShaderSource(glCreateShader, str);
-        GLES20.glCompileShader(glCreateShader);
-        int[] iArr = new int[1];
-        GLES20.glGetShaderiv(glCreateShader, 35713, iArr, 0);
-        if (iArr[0] == 0 && g11.a) {
-            ed4.d(GLES20.glGetShaderInfoLog(glCreateShader));
-        }
-        int i2 = iArr[0];
-        a49 a49Var = new a49((byte) 5);
-        a49Var.b = glCreateShader;
-        a49Var.c = i2;
-        return a49Var;
-    }
-
-    public static void c(int i, int i2, int i3) {
-        if (i != 0) {
-            GLES20.glDeleteShader(i);
-        }
-        if (i2 != 0) {
-            GLES20.glDeleteShader(i2);
-        }
-        if (i3 != 0) {
-            GLES20.glDeleteProgram(i);
-        }
-    }
-
-    public final int d(String str) {
-        return ((Integer) this.b.get(str)).intValue();
+    @Override // bc9
+    public final void f() {
+        this.H.c.g3.O(true);
     }
 }

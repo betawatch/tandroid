@@ -1,58 +1,93 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PremiumPreviewFragment;
+import android.content.Context;
+import android.graphics.Paint;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ax0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nx0 b;
+public final class ax0 extends cw0 {
+    public final /* synthetic */ byte U0;
+    public final /* synthetic */ Object V0;
 
-    public /* synthetic */ ax0(nx0 nx0Var, byte b) {
-        this.a = b;
-        this.b = nx0Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ax0(Object obj, Context context, ysb ysbVar, int i, byte b) {
+        super(i, ysbVar, context, true);
+        this.U0 = b;
+        this.V0 = obj;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        nx0 nx0Var = this.b;
+    @Override // cw0
+    public final void B(boolean z, String str) {
+        switch (this.U0) {
+            case 0:
+                ix0 ix0Var = (ix0) this.V0;
+                Paint paint = ix0Var.R;
+                if (z) {
+                    ix0Var.j();
+                    ix0Var.Z0.a(ix0Var.o() ? ix0Var.x0.e : ogc.r(fg7.s1(ix0Var.I).X1(Long.valueOf(ix0Var.J))), str);
+                    ix0Var.Z0.b(gl.B(paint.getColor()) <= 0.721f, false);
+                    ix0Var.Z0.setBackgroundColor(paint.getColor());
+                    ix0Var.Y0 = str;
+                }
+                bw bwVar = ix0Var.Z0;
+                ix0Var.X0 = z;
+                gl.U3(bwVar, z, 1.0f, true, false);
+                invalidate();
+                break;
+        }
+    }
+
+    @Override // cw0
+    public final void H(yv0 yv0Var) {
+        byte b = this.U0;
+        Object obj = this.V0;
         switch (b) {
             case 0:
-                ex0 ex0Var = nx0Var.c;
-                hl.C2(ex0Var);
-                nx0Var.i1.getLayoutContainer().addView(ex0Var);
-                break;
-            case 1:
-                nx0Var.dismiss();
-                break;
-            case 2:
-                try {
-                    nx0Var.H();
-                    break;
-                } catch (Exception e) {
-                    ed4.g(e, true);
-                    return;
+                ix0 ix0Var = (ix0) obj;
+                ix0Var.x.setWebView(yv0Var);
+                is0 is0Var = ix0Var.D0;
+                if (is0Var != null) {
+                    is0Var.k = yv0Var;
                 }
-            case 3:
-                nx0Var.dismiss();
-                e S = LaunchActivity.S();
-                if (S != null) {
-                    S.presentFragment(new PremiumPreviewFragment(0, "create_bot"));
-                    break;
-                }
-                break;
-            case 4:
-                nx0Var.dismiss();
-                lq7.f(wec.t0).k(lq7.U2, new Object[0]);
-                hl.e3(new zi6((byte) 18), 220L);
+                ix0Var.o0.setWebView(yv0Var);
+                ix0Var.K();
                 break;
             default:
-                nx0Var.c0 = true;
-                nx0Var.d0 = true;
+                ((e32) obj).U.setWebView(yv0Var);
                 break;
+        }
+    }
+
+    @Override // cw0
+    public final void I(yv0 yv0Var) {
+        switch (this.U0) {
+            case 0:
+                ix0 ix0Var = (ix0) this.V0;
+                is0 is0Var = ix0Var.D0;
+                if (is0Var != null && is0Var.k == yv0Var) {
+                    is0Var.k = null;
+                    is0Var.b();
+                }
+                ix0Var.o0.setWebView(null);
+                break;
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.U0) {
+            case 1:
+                if (motionEvent.getAction() == 0) {
+                    e32 e32Var = (e32) this.V0;
+                    if (!e32Var.c0) {
+                        e32Var.c0 = true;
+                        e32Var.J.O();
+                    }
+                }
+                return super.dispatchTouchEvent(motionEvent);
+            default:
+                return super.dispatchTouchEvent(motionEvent);
         }
     }
 }

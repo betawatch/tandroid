@@ -1,70 +1,195 @@
 // default package
 
-import android.net.Uri;
-import org.telegram.tgnet.TLRPC;
+import android.app.Notification;
+import android.content.res.ColorStateList;
+import android.os.Build;
+import android.os.Bundle;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.text.style.TextAppearanceSpan;
+import java.util.ArrayList;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class is7 {
-    public final int a;
-    public final long b;
-    public final boolean c;
-    public final String d;
-    public final TLRPC.User e;
-    public final TLRPC.Chat f;
-    public final yq7 g;
-    public final /* synthetic */ long h;
-    public final /* synthetic */ String i;
-    public final /* synthetic */ long[] j;
-    public final /* synthetic */ int k;
-    public final /* synthetic */ Uri l;
-    public final /* synthetic */ byte m;
-    public final /* synthetic */ boolean n;
-    public final /* synthetic */ boolean o;
-    public final /* synthetic */ boolean p;
-    public final /* synthetic */ byte q;
-    public final /* synthetic */ ls7 r;
+public final class is7 extends js7 {
+    public final ArrayList e = new ArrayList();
+    public final ArrayList f = new ArrayList();
+    public final kb8 g;
+    public String h;
+    public Boolean i;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public is7(ls7 ls7Var, int i, long j, boolean z, String str, TLRPC.User user, TLRPC.Chat chat, yq7 yq7Var, long j2, String str2, long[] jArr, int i2, Uri uri, int i3, boolean z2, boolean z3, boolean z4, int i4) {
-        this.r = ls7Var;
-        this.h = j2;
-        this.i = str2;
-        this.j = jArr;
-        this.k = i2;
-        this.l = uri;
-        this.m = i3;
-        this.n = z2;
-        this.o = z3;
-        this.p = z4;
-        this.q = i4;
-        this.a = i;
-        this.d = str;
-        this.e = user;
-        this.f = chat;
-        this.g = yq7Var;
-        this.b = j;
-        this.c = z;
+    public is7() {
+        kb8 kb8Var = new kb8();
+        kb8Var.a = "";
+        kb8Var.b = null;
+        kb8Var.c = null;
+        kb8Var.d = null;
+        kb8Var.e = false;
+        kb8Var.f = false;
+        this.g = kb8Var;
     }
 
-    public final void a() {
-        yq7 yq7Var = this.g;
-        boolean z = g11.a;
-        int i = this.a;
-        if (z) {
-            StringBuilder l = jl9.l(i, "show dialog notification with id ", " ");
-            l.append(this.b);
-            l.append(" user=");
-            l.append(this.e);
-            l.append(" chat=");
-            l.append(this.f);
-            ed4.l(l.toString());
+    @Override // js7
+    public final void a(Bundle bundle) {
+        super.a(bundle);
+        kb8 kb8Var = this.g;
+        bundle.putCharSequence("android.selfDisplayName", kb8Var.a);
+        bundle.putBundle("android.messagingStyleUser", kb8Var.b());
+        bundle.putCharSequence("android.hiddenConversationTitle", this.h);
+        if (this.h != null && this.i.booleanValue()) {
+            bundle.putCharSequence("android.conversationTitle", this.h);
         }
-        try {
-            ls7.m0.e(null, i, yq7Var.b());
-        } catch (SecurityException e) {
-            ed4.g(e, true);
-            this.r.P(yq7Var, this.b, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.p, this.q);
+        ArrayList arrayList = this.e;
+        if (!arrayList.isEmpty()) {
+            bundle.putParcelableArray("android.messages", hs7.a(arrayList));
+        }
+        ArrayList arrayList2 = this.f;
+        if (!arrayList2.isEmpty()) {
+            bundle.putParcelableArray("android.messages.historic", hs7.a(arrayList2));
+        }
+        Boolean bool = this.i;
+        if (bool != null) {
+            bundle.putBoolean("android.isGroupConversation", bool.booleanValue());
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:67:0x0125  */
+    @Override // js7
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void b(c41 c41Var) {
+        boolean booleanValue;
+        hs7 hs7Var;
+        boolean z;
+        int size;
+        Notification.Builder builder = (Notification.Builder) c41Var.c;
+        as7 as7Var = this.a;
+        int i = 0;
+        if (as7Var == null || as7Var.a.getApplicationInfo().targetSdkVersion >= 28 || this.i != null) {
+            Boolean bool = this.i;
+            if (bool != null) {
+                booleanValue = bool.booleanValue();
+            }
+            booleanValue = false;
+        } else {
+            if (this.h != null) {
+                booleanValue = true;
+            }
+            booleanValue = false;
+        }
+        this.i = Boolean.valueOf(booleanValue);
+        int i2 = Build.VERSION.SDK_INT;
+        ArrayList arrayList = this.e;
+        if (i2 >= 24) {
+            kb8 kb8Var = this.g;
+            Notification.MessagingStyle a = i2 >= 28 ? es7.a(fo.G(kb8Var)) : cs7.b(kb8Var.a);
+            int size2 = arrayList.size();
+            int i3 = 0;
+            while (i3 < size2) {
+                Object obj = arrayList.get(i3);
+                i3++;
+                cs7.a(a, ((hs7) obj).b());
+            }
+            if (Build.VERSION.SDK_INT >= 26) {
+                ArrayList arrayList2 = this.f;
+                int size3 = arrayList2.size();
+                while (i < size3) {
+                    Object obj2 = arrayList2.get(i);
+                    i++;
+                    ds7.a(a, ((hs7) obj2).b());
+                }
+            }
+            if (this.i.booleanValue() || Build.VERSION.SDK_INT >= 28) {
+                cs7.c(a, this.h);
+            }
+            if (Build.VERSION.SDK_INT >= 28) {
+                es7.b(a, this.i.booleanValue());
+            }
+            a.setBuilder(builder);
+            return;
+        }
+        int size4 = arrayList.size() - 1;
+        while (true) {
+            if (size4 >= 0) {
+                hs7Var = (hs7) arrayList.get(size4);
+                if (!TextUtils.isEmpty(hs7Var.c.a)) {
+                    break;
+                } else {
+                    size4--;
+                }
+            } else {
+                hs7Var = !arrayList.isEmpty() ? (hs7) m00.g(1, arrayList) : null;
+            }
+        }
+        if (this.h != null && this.i.booleanValue()) {
+            builder.setContentTitle(this.h);
+        } else if (hs7Var != null) {
+            builder.setContentTitle("");
+            builder.setContentTitle(hs7Var.c.a);
+        }
+        if (hs7Var != null) {
+            builder.setContentText(this.h != null ? d(hs7Var) : hs7Var.a);
+        }
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        if (this.h == null) {
+            for (int size5 = arrayList.size() - 1; size5 >= 0; size5--) {
+                if (((hs7) arrayList.get(size5)).c.a != null) {
+                }
+            }
+            z = false;
+            for (size = arrayList.size() - 1; size >= 0; size--) {
+                hs7 hs7Var2 = (hs7) arrayList.get(size);
+                CharSequence d = z ? d(hs7Var2) : hs7Var2.a;
+                if (size != arrayList.size() - 1) {
+                    spannableStringBuilder.insert(0, (CharSequence) "\n");
+                }
+                spannableStringBuilder.insert(0, d);
+            }
+            new Notification.BigTextStyle(builder).setBigContentTitle(null).bigText(spannableStringBuilder);
+        }
+        z = true;
+        while (size >= 0) {
+        }
+        new Notification.BigTextStyle(builder).setBigContentTitle(null).bigText(spannableStringBuilder);
+    }
+
+    @Override // js7
+    public final String c() {
+        return "androidx.core.app.NotificationCompat$MessagingStyle";
+    }
+
+    public final SpannableStringBuilder d(hs7 hs7Var) {
+        String str = di0.b;
+        di0 di0Var = TextUtils.getLayoutDirectionFromLocale(Locale.getDefault()) == 1 ? di0.e : di0.d;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        CharSequence charSequence = hs7Var.c.a;
+        int i = -16777216;
+        if (TextUtils.isEmpty(charSequence)) {
+            charSequence = this.g.a;
+            int i2 = this.a.w;
+            if (i2 != 0) {
+                i = i2;
+            }
+        }
+        SpannableStringBuilder c = di0Var.c(charSequence);
+        spannableStringBuilder.append((CharSequence) c);
+        spannableStringBuilder.setSpan(new TextAppearanceSpan(null, 0, 0, ColorStateList.valueOf(i), null), spannableStringBuilder.length() - c.length(), spannableStringBuilder.length(), 33);
+        CharSequence charSequence2 = hs7Var.a;
+        if (charSequence2 == null) {
+            charSequence2 = "";
+        }
+        spannableStringBuilder.append((CharSequence) "  ").append((CharSequence) di0Var.c(charSequence2));
+        return spannableStringBuilder;
+    }
+
+    public is7(kb8 kb8Var) {
+        if (!TextUtils.isEmpty(kb8Var.a)) {
+            this.g = kb8Var;
+        } else {
+            ue6.j("User's name must not be empty.");
+            throw null;
         }
     }
 }

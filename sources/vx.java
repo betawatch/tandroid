@@ -1,49 +1,67 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import org.telegram.tgnet.ConnectionsManager;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class vx implements c09 {
-    public final byte a;
+public final class vx implements tsa {
+    public final /* synthetic */ byte a = 2;
+    public final long b;
+    public final int c;
+    public final byte d;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public vx(int i) {
-        this.a = i;
+    public vx(int i, long j, int i2) {
+        this.c = i;
+        this.b = j;
+        this.d = i2;
     }
 
-    @Override // java.lang.annotation.Annotation
-    public final Class annotationType() {
-        return c09.class;
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof c09)) {
+    public final boolean a(int i, int i2) {
+        byte b = this.d;
+        if (b != 1) {
+            if ((b == 2 || b == 3) && ConnectionsManager.getInstance(i).getCurrentTime() >= this.b) {
+                return false;
+            }
+        } else if (this.c >= i2) {
             return false;
         }
-        c09 c09Var = (c09) obj;
-        return this.a == c09Var.tag() && b09.a.equals(c09Var.intEncoding());
+        return true;
     }
 
-    @Override // java.lang.annotation.Annotation
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (b09.a.hashCode() ^ 2041407134);
+    public final int b() {
+        byte b = this.d;
+        if (b != 2) {
+            return b != 3 ? 14 : 16;
+        }
+        return 15;
     }
 
-    @Override // c09
-    public final b09 intEncoding() {
-        return b09.a;
-    }
-
-    @Override // c09
-    public final int tag() {
-        return this.a;
-    }
-
-    @Override // java.lang.annotation.Annotation
     public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + b09.a + ')';
+        switch (this.a) {
+            case 0:
+                StringBuilder sb = new StringBuilder("AtomSizeTooSmall{type=");
+                sb.append(jhc.f0(this.c));
+                sb.append(", size=");
+                sb.append(this.b);
+                sb.append(", minHeaderSize=");
+                return mm9.k(sb, this.d, "}");
+            default:
+                return super.toString();
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public vx(long j, int i, int i2) {
+        this.b = j;
+        this.c = i;
+        this.d = i2;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public vx(int i, int i2, long j) {
+        this.d = i;
+        this.b = j;
+        this.c = i2;
     }
 }

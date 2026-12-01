@@ -1,58 +1,151 @@
 // default package
 
-import java.util.Iterator;
-import java.util.concurrent.CopyOnWriteArrayList;
+import android.graphics.RecordingCanvas;
+import android.graphics.RenderEffect;
+import android.graphics.RenderNode;
+import android.graphics.Shader;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
 public final class zr3 {
-    public final int a;
-    public final a27 b;
-    public final CopyOnWriteArrayList c;
+    public final RenderNode a = jl1.k();
+    public final RenderNode[] b;
+    public final RenderNode[] c;
+    public final boolean d;
+    public byte e;
+    public byte f;
+    public float g;
+    public float h;
+    public long i;
+    public final /* synthetic */ bs3 j;
 
-    public zr3(CopyOnWriteArrayList copyOnWriteArrayList, int i, a27 a27Var) {
-        this.c = copyOnWriteArrayList;
-        this.a = i;
-        this.b = a27Var;
+    public zr3(bs3 bs3Var, String str, int i, boolean z) {
+        this.j = bs3Var;
+        int i2 = i + 1;
+        this.b = new RenderNode[i2];
+        for (int i3 = 0; i3 < i2; i3++) {
+            RenderNode[] renderNodeArr = this.b;
+            jl1.p();
+            renderNodeArr[i3] = jl1.d(str + "_down_" + i);
+        }
+        if (i > 0 || z) {
+            this.c = new RenderNode[i2];
+            for (int i4 = 0; i4 < i2; i4++) {
+                this.c[i4] = jl1.k();
+            }
+        } else {
+            this.c = this.b;
+        }
+        this.d = this.c == this.b;
+        this.f = (byte) 1;
+        this.e = (byte) 1;
     }
 
-    public final void a(ak2 ak2Var) {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            yr3 yr3Var = (yr3) it.next();
-            egc.X(yr3Var.a, new nv2(this, yr3Var.b, ak2Var, (byte) 16));
+    public final void a(RenderNode renderNode) {
+        boolean z;
+        int i;
+        int width = renderNode.getWidth();
+        int height = renderNode.getHeight();
+        float f = width;
+        bs3 bs3Var = this.j;
+        int round = Math.round((bs3Var.d * f) / this.e);
+        float f2 = height;
+        byte b = bs3Var.d;
+        int round2 = Math.round((b * f2) / this.f);
+        float f3 = round;
+        float f4 = f3 / f;
+        float f5 = round2;
+        float f6 = f5 / f2;
+        float f7 = b;
+        float f8 = (f * f7) / f3;
+        float f9 = (f2 * f7) / f5;
+        long r = ov6.r(ov6.r(ov6.r(ov6.r(ov6.r(0L, renderNode.getUniqueId()), round), round2), width), height);
+        boolean z2 = (this.a.hasDisplayList() && this.b[0].hasDisplayList()) ? false : true;
+        int i2 = 0;
+        while (true) {
+            int length = this.b.length;
+            z = this.d;
+            if (i2 >= length) {
+                break;
+            }
+            z2 |= !r15[i2].hasDisplayList();
+            if (!z) {
+                z2 |= !this.c[i2].hasDisplayList();
+            }
+            i2++;
+        }
+        if (this.i == r && !z2) {
+            return;
+        }
+        this.i = r;
+        int i3 = 0;
+        this.a.setPosition(0, 0, width, height);
+        this.a.beginRecording(width, height).drawRenderNode(renderNode);
+        this.a.endRecording();
+        this.b[0].setPosition(0, 0, round, round2);
+        RecordingCanvas beginRecording = this.b[0].beginRecording(round, round2);
+        beginRecording.scale(f4, f6);
+        beginRecording.drawRenderNode(this.a);
+        this.b[0].endRecording();
+        int i4 = 0;
+        while (true) {
+            RenderNode[] renderNodeArr = this.b;
+            if (i4 >= renderNodeArr.length) {
+                return;
+            }
+            renderNodeArr[i4].setPosition(i3, i3, round, round2);
+            RecordingCanvas beginRecording2 = this.b[i4].beginRecording(round, round2);
+            if (i4 > 0) {
+                beginRecording2.drawRenderNode(this.b[i3]);
+            } else {
+                beginRecording2.scale(f4, f6);
+                beginRecording2.drawRenderNode(this.a);
+            }
+            this.b[i4].endRecording();
+            if (z) {
+                this.b[i4].setScaleX(f8);
+                this.b[i4].setScaleY(f9);
+                this.b[i4].setPivotX(0.0f);
+                this.b[i4].setPivotY(0.0f);
+                i = 0;
+            } else {
+                i = 0;
+                this.c[i4].setPosition(0, 0, width, height);
+                RecordingCanvas beginRecording3 = this.c[i4].beginRecording(width, height);
+                beginRecording3.scale(f8, f9);
+                beginRecording3.drawRenderNode(this.b[i4]);
+                this.c[i4].endRecording();
+            }
+            i4++;
+            i3 = i;
         }
     }
 
-    public final void b() {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            yr3 yr3Var = (yr3) it.next();
-            egc.X(yr3Var.a, new xr3(this, yr3Var.b, (byte) 1));
+    public final void b(float f, float f2) {
+        byte b = this.e;
+        float f3 = b >= 2 ? (this.g + f) % b : 0.0f;
+        this.g = f3;
+        byte b2 = this.f;
+        this.h = b2 >= 2 ? (this.h + f2) % b2 : 0.0f;
+        if (this.j.b) {
+            this.a.setTranslationX(f3);
+            this.a.setTranslationY(this.h);
+            for (RenderNode renderNode : this.c) {
+                renderNode.setTranslationX(-this.g);
+                renderNode.setTranslationY(-this.h);
+            }
         }
     }
 
-    public final void c(int i) {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            yr3 yr3Var = (yr3) it.next();
-            egc.X(yr3Var.a, new uc4((Object) this, (Object) yr3Var.b, i, (byte) 2));
-        }
+    public final void c(float f) {
+        this.b[0].setRenderEffect(RenderEffect.createBlurEffect(bs3.a(f, this.e), bs3.a(f, this.f), Shader.TileMode.CLAMP));
     }
 
-    public final void d(Exception exc) {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            yr3 yr3Var = (yr3) it.next();
-            egc.X(yr3Var.a, new nv2(this, yr3Var.b, exc, (byte) 15));
-        }
+    public final void d(float f, RenderEffect renderEffect) {
+        this.b[0].setRenderEffect(RenderEffect.createChainEffect(RenderEffect.createBlurEffect(bs3.a(f, this.e), bs3.a(f, this.f), Shader.TileMode.CLAMP), renderEffect));
     }
 
-    public final void e() {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            yr3 yr3Var = (yr3) it.next();
-            egc.X(yr3Var.a, new xr3(this, yr3Var.b, (byte) 0));
-        }
+    public final void e(RenderEffect renderEffect) {
+        this.b[1].setRenderEffect(renderEffect);
     }
 }

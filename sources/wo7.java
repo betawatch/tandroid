@@ -1,61 +1,104 @@
 // default package
 
-import android.text.TextUtils;
-import androidx.recyclerview.widget.RecyclerView;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.ViewGroup;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class wo7 extends kb9 {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ ap7 b;
-    public final /* synthetic */ bp7 c;
-    public final /* synthetic */ ep7 d;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public class wo7 extends zy0 implements vsb {
+    public oec O1;
+    public final ViewGroup P1;
+    public final Paint Q1;
+    public float R1;
 
-    public wo7(ep7 ep7Var, int i, ap7 ap7Var, bp7 bp7Var) {
-        this.d = ep7Var;
-        this.a = i;
-        this.b = ap7Var;
-        this.c = bp7Var;
+    public wo7(Context context, ViewGroup viewGroup, ysb ysbVar) {
+        super(context, null, true, false, ysbVar);
+        this.Q1 = new Paint();
+        this.q1 = 0.1f;
+        this.P1 = viewGroup;
+        tb9 tb9Var = this.j1;
+        int i = this.s0;
+        tb9Var.setPadding(i, 0, i, 0);
+        updateColors();
+        this.O1.O(false);
     }
 
-    @Override // kb9
-    public final void a(RecyclerView recyclerView, int i) {
-        if (i == 1) {
-            ep7 ep7Var = this.d;
-            yo7[] yo7VarArr = ep7Var.X;
-            int i2 = this.a;
-            yo7VarArr[i2] = null;
-            if (i2 == 2) {
-                if (ep7Var.getParentActivity() != null) {
-                    hl.u1(ep7Var.getParentActivity().getCurrentFocus());
-                }
-            } else if (ep7Var.M && TextUtils.isEmpty(ep7Var.Q)) {
-                ep7Var.k0();
-            }
+    @Override // zy0
+    public final sb9 B0(tb9 tb9Var) {
+        oec oecVar = new oec(tb9Var, getContext(), this.a, 0, true, new fw4((Object) this, (byte) 22), this.H0);
+        this.O1 = oecVar;
+        return oecVar;
+    }
+
+    @Override // zy0
+    public void J0(float f) {
+        this.R1 = f;
+        if (this.E != null) {
+            this.E.setTranslationY(Math.max((this.b.getY() + f) + this.r0, this.E.getHeight() + (gl.M(56.0f) + gl.m)) - this.E.getBottom());
         }
     }
 
-    @Override // kb9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        ep7 ep7Var = this.d;
-        int i3 = this.a;
-        if (i3 != 2) {
-            ep7Var.e1();
-        }
-        bp7 bp7Var = this.c;
-        if (i2 >= 0) {
-            if (this.b.f3.M0() >= r1.g3.E.size() - 5 && !bp7Var.n) {
-                ep7Var.I0(i3, false);
-            }
-        }
-        if (i3 == 1) {
-            ep7Var.J0(bp7Var);
-        }
-        if (ep7Var.z0()) {
+    @Override // yx0
+    public final void T(Canvas canvas) {
+        float width;
+        float f;
+        px0 px0Var = this.c;
+        float height = px0Var.getHeight();
+        float max = Math.max(height - gl.n, this.b.getY() + this.R1 + this.r0);
+        if (max >= height) {
             return;
         }
-        ep7Var.d1(i3);
-        ep7Var.O0(i3);
-        ep7Var.M0(i3);
+        if (this.b.getWidth() < px0Var.getWidth()) {
+            f = this.b.getX() + this.s0;
+            width = (this.b.getX() + this.b.getWidth()) - this.s0;
+        } else {
+            width = px0Var.getWidth();
+            f = 0.0f;
+        }
+        canvas.drawRect(f, max, width, height, this.Q1);
+    }
+
+    public int T0() {
+        return ctb.v0(ctb.a7, this.H0);
+    }
+
+    @Override // vsb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(ctb.a7));
+    }
+
+    @Override // yx0, android.app.Dialog
+    public void show() {
+        if (getWindow() != null) {
+            gl.T(getWindow());
+        }
+        super.show();
+        int T0 = T0();
+        t0(T0);
+        gl.j3(this, gl.B(T0) > 0.721f);
+        if (getWindow() != null) {
+            getWindow().getDecorView().requestApplyInsets();
+        }
+    }
+
+    @Override // yx0
+    public final void t0(int i) {
+        super.t0(i);
+        gl.p3(this, 0, false, null);
+    }
+
+    @Override // vsb
+    public final void updateColors() {
+        int T0 = T0();
+        this.Q1.setColor(T0);
+        o0(T0);
+        H(T0);
+        ViewGroup viewGroup = this.P1;
+        if (viewGroup != null) {
+            viewGroup.invalidate();
+        }
     }
 }

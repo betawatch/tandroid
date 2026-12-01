@@ -1,30 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class vo6 extends Exception {
-    public final String a;
-    public final boolean b;
-    public final uo6 c;
-    public final String d;
+public final class vo6 {
+    public long a;
+    public int b;
+    public int c;
+    public Object d;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public vo6(np4 np4Var, ap6 ap6Var, boolean z, int i) {
-        this(r3, ap6Var, r5, z, null, r10.toString());
-        String str = "Decoder init failed: [" + i + "], " + np4Var;
-        String str2 = np4Var.t;
-        StringBuilder l = b00.l("androidx.media3.exoplayer.mediacodec.MediaCodecRenderer_", i < 0 ? "neg_" : "");
-        l.append(Math.abs(i));
-    }
-
-    public vo6(String str, Throwable th, String str2, boolean z, uo6 uo6Var, String str3) {
-        super(str, th);
-        this.a = str2;
-        this.b = z;
-        this.c = uo6Var;
-        this.d = str3;
+    public final long a() {
+        int i;
+        long j = this.a;
+        if (j == -1 || j == 0) {
+            return -9223372036854775807L;
+        }
+        pl7 pl7Var = (pl7) this.d;
+        long j2 = j * pl7Var.g;
+        if (this.b != -1 && (i = this.c) != -1) {
+            j2 -= r5 + i;
+        }
+        if (j2 > 0) {
+            return jhc.Z(pl7Var.d, j2 - 1);
+        }
+        return -9223372036854775807L;
     }
 }

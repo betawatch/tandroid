@@ -1,84 +1,31 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.View;
-import android.widget.TextView;
-import org.telegram.tgnet.tl.TL_stars;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class xua {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int g;
+    public final int h;
+    public final int i;
+    public final int j;
+    public final int k;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class xua extends zbc {
-    static {
-        zbc.h(new xua());
-    }
-
-    public static acc i(int i, wua wuaVar) {
-        acc K = acc.K(xua.class);
-        K.v = 1;
-        K.A = i;
-        K.H = wuaVar;
-        return K;
-    }
-
-    @Override // zbc
-    public final void b(View view, acc accVar, boolean z, jdc jdcVar, odc odcVar) {
-        String str;
-        yua yuaVar = (yua) view;
-        wua wuaVar = (wua) accVar.H;
-        int i = accVar.A;
-        Integer[] numArr = new Integer[1];
-        yuaVar.s = i == 0;
-        de0 de0Var = yuaVar.d;
-        TextView textView = yuaVar.e;
-        hz4 hz4Var = yuaVar.c;
-        yuaVar.w = wuaVar;
-        if (i == 0) {
-            hz4Var.d(null);
-            hz4Var.e(null);
-            TL_stars.starGiftAttributeModel stargiftattributemodel = wuaVar.c;
-            textView.setText(stargiftattributemodel.name);
-            yuaVar.b(80, accVar.H, stargiftattributemodel.document, true);
-            de0Var.setColorFilter(null);
-            hz4Var.z = xrb.Fi;
-            str = sya.A1(stargiftattributemodel.rarity, numArr);
-        } else if (i == 1) {
-            TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = wuaVar.a;
-            TL_stars.starGiftAttributePattern stargiftattributepattern = wuaVar.b;
-            hz4Var.d(stargiftattributebackdrop);
-            hz4Var.e(stargiftattributepattern);
-            hz4Var.z = xrb.d6;
-            textView.setText(stargiftattributebackdrop.name);
-            yuaVar.b(48, accVar.H, stargiftattributepattern.document, false);
-            de0Var.setColorFilter(new PorterDuffColorFilter(fn2.o(stargiftattributebackdrop.pattern_color, 64), PorterDuff.Mode.SRC_IN));
-            str = sya.A1(stargiftattributebackdrop.rarity, numArr);
-        } else if (i == 2) {
-            TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop2 = wuaVar.a;
-            TL_stars.starGiftAttributePattern stargiftattributepattern2 = wuaVar.b;
-            hz4Var.d(stargiftattributebackdrop2);
-            hz4Var.e(stargiftattributepattern2);
-            hz4Var.z = xrb.d6;
-            textView.setText(stargiftattributepattern2.name);
-            yuaVar.b(64, accVar.H, stargiftattributepattern2.document, false);
-            de0Var.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-            str = sya.A1(stargiftattributepattern2.rarity, numArr);
-        } else {
-            str = "";
-        }
-        if (i == 0) {
-            vsb.X(textView, xrb.j5, yuaVar.a);
-        } else {
-            vsb.q(textView);
-            textView.setTextColor(-1);
-        }
-        yuaVar.f.setText(str);
-        yuaVar.h = numArr[0];
-        yuaVar.a();
-    }
-
-    @Override // zbc
-    public final View d(Context context, ra9 ra9Var, int i, trb trbVar) {
-        return new yua(context, trbVar);
+    public xua(int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, int i10, int i11) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = i5;
+        this.f = i6;
+        this.g = i7;
+        this.h = i8;
+        this.i = i9;
+        this.j = i10;
+        this.k = i11;
     }
 }

@@ -1,213 +1,192 @@
 // default package
 
-import java.util.AbstractMap;
-import java.util.AbstractSet;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-import java.util.SortedMap;
-import java.util.TreeMap;
+import java.util.concurrent.atomic.AtomicInteger;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class jra extends AbstractMap {
-    public static final /* synthetic */ int f = 0;
-    public List a;
-    public Map b;
-    public boolean c;
-    public volatile ls d;
-    public Map e;
+public final class jra implements ou5 {
+    public final jn7 a = new jn7();
+    public final red b = new red((byte) 7);
+    public final qu8 c = new qu8(new ira(2, null), 9);
 
-    public static jra g() {
-        jra jraVar = new jra();
-        jraVar.a = Collections.EMPTY_LIST;
-        Map map = Collections.EMPTY_MAP;
-        jraVar.b = map;
-        jraVar.e = map;
-        return jraVar;
+    public jra(String str) {
     }
 
-    public final int b(Comparable comparable) {
+    @Override // ou5
+    public final Object a(t93 t93Var) {
+        return new Integer(((AtomicInteger) this.b.a).incrementAndGet());
+    }
+
+    @Override // ou5
+    public final Object b(dy2 dy2Var) {
+        return new Integer(((AtomicInteger) this.b.a).get());
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:21:0x005a, code lost:
+    
+        if (r8 != r5) goto L23;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:22:0x005c, code lost:
+    
+        return r5;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:24:0x004e, code lost:
+    
+        if (r8 != r5) goto L20;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:23:0x003f  */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x0023  */
+    /* JADX WARN: Type inference failed for: r6v0, types: [jra] */
+    /* JADX WARN: Type inference failed for: r6v1 */
+    /* JADX WARN: Type inference failed for: r6v6, types: [jn7] */
+    @Override // ou5
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object c(tt4 tt4Var, dy2 dy2Var) {
+        gra graVar;
         int i;
-        int size = this.a.size();
-        int i2 = size - 1;
-        if (i2 >= 0) {
-            int compareTo = comparable.compareTo(((kra) this.a.get(i2)).a);
-            if (compareTo > 0) {
-                i = size + 1;
-                return -i;
-            }
-            if (compareTo == 0) {
-                return i2;
-            }
-        }
-        int i3 = 0;
-        while (i3 <= i2) {
-            int i4 = (i3 + i2) / 2;
-            int compareTo2 = comparable.compareTo(((kra) this.a.get(i4)).a);
-            if (compareTo2 < 0) {
-                i2 = i4 - 1;
-            } else {
-                if (compareTo2 <= 0) {
-                    return i4;
-                }
-                i3 = i4 + 1;
-            }
-        }
-        i = i3 + 1;
-        return -i;
-    }
-
-    public final void c() {
-        if (this.c) {
-            p4d.b();
-        }
-    }
-
-    @Override // java.util.AbstractMap, java.util.Map
-    public final void clear() {
-        c();
-        if (!this.a.isEmpty()) {
-            this.a.clear();
-        }
-        if (this.b.isEmpty()) {
-            return;
-        }
-        this.b.clear();
-    }
-
-    @Override // java.util.AbstractMap, java.util.Map
-    public final boolean containsKey(Object obj) {
-        Comparable comparable = (Comparable) obj;
-        return b(comparable) >= 0 || this.b.containsKey(comparable);
-    }
-
-    public final Map.Entry d(int i) {
-        return (Map.Entry) this.a.get(i);
-    }
-
-    public final Set e() {
-        return this.b.isEmpty() ? Collections.EMPTY_SET : this.b.entrySet();
-    }
-
-    @Override // java.util.AbstractMap, java.util.Map
-    public final Set entrySet() {
-        if (this.d == null) {
-            this.d = new ls(this, (byte) 1);
-        }
-        return this.d;
-    }
-
-    @Override // java.util.AbstractMap, java.util.Map
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof jra)) {
-            return super.equals(obj);
-        }
-        jra jraVar = (jra) obj;
-        int size = size();
-        if (size == jraVar.size()) {
-            int size2 = this.a.size();
-            if (size2 != jraVar.a.size()) {
-                return ((AbstractSet) entrySet()).equals(jraVar.entrySet());
-            }
-            for (int i = 0; i < size2; i++) {
-                if (d(i).equals(jraVar.d(i))) {
+        Object obj;
+        Object obj2;
+        try {
+            if (dy2Var instanceof gra) {
+                graVar = (gra) dy2Var;
+                int i2 = graVar.e;
+                if ((i2 & TLObject.FLAG_31) != 0) {
+                    graVar.e = i2 - TLObject.FLAG_31;
+                    Object obj3 = graVar.c;
+                    i = graVar.e;
+                    zy2 zy2Var = zy2.a;
+                    if (i != 0) {
+                        l3f.b(obj3);
+                        graVar.a = tt4Var;
+                        jn7 jn7Var = this.a;
+                        graVar.b = jn7Var;
+                        graVar.e = 1;
+                        Object d = jn7Var.d(graVar);
+                        obj = jn7Var;
+                    } else {
+                        if (i != 1) {
+                            if (i != 2) {
+                                qmb.g("call to 'resume' before 'invoke' with coroutine");
+                                return null;
+                            }
+                            Object obj4 = (hn7) graVar.a;
+                            l3f.b(obj3);
+                            obj2 = obj4;
+                            return obj3;
+                        }
+                        Object obj5 = graVar.b;
+                        tt4Var = (tt4) graVar.a;
+                        l3f.b(obj3);
+                        obj = obj5;
+                    }
+                    graVar.a = obj;
+                    graVar.b = null;
+                    graVar.e = 2;
+                    obj3 = tt4Var.invoke(graVar);
+                    obj2 = obj;
                 }
             }
-            if (size2 != size) {
-                return this.b.equals(jraVar.b);
+            if (i != 0) {
             }
-            return true;
+            graVar.a = obj;
+            graVar.b = null;
+            graVar.e = 2;
+            obj3 = tt4Var.invoke(graVar);
+            obj2 = obj;
+        } finally {
+            ((jn7) this).f(null);
         }
-        return false;
+        graVar = new gra(this, dy2Var);
+        Object obj32 = graVar.c;
+        i = graVar.e;
+        zy2 zy2Var2 = zy2.a;
     }
 
-    public final SortedMap f() {
-        c();
-        if (this.b.isEmpty() && !(this.b instanceof TreeMap)) {
-            TreeMap treeMap = new TreeMap();
-            this.b = treeMap;
-            this.e = treeMap.descendingMap();
-        }
-        return (SortedMap) this.b;
+    @Override // ou5
+    public final mo4 d() {
+        return this.c;
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
-    public final Object get(Object obj) {
-        Comparable comparable = (Comparable) obj;
-        int b = b(comparable);
-        return b >= 0 ? ((kra) this.a.get(b)).b : this.b.get(comparable);
-    }
-
-    @Override // java.util.AbstractMap, java.util.Map
-    /* renamed from: h, reason: merged with bridge method [inline-methods] */
-    public final Object put(Comparable comparable, Object obj) {
-        c();
-        int b = b(comparable);
-        if (b >= 0) {
-            return ((kra) this.a.get(b)).setValue(obj);
+    /* JADX WARN: Removed duplicated region for block: B:13:0x0054  */
+    /* JADX WARN: Removed duplicated region for block: B:19:0x005f  */
+    /* JADX WARN: Removed duplicated region for block: B:23:0x0032  */
+    /* JADX WARN: Removed duplicated region for block: B:8:0x0020  */
+    @Override // ou5
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object e(hu4 hu4Var, dy2 dy2Var) {
+        hra hraVar;
+        int i;
+        jn7 jn7Var;
+        boolean z;
+        Throwable th;
+        if (dy2Var instanceof hra) {
+            hraVar = (hra) dy2Var;
+            int i2 = hraVar.e;
+            if ((i2 & TLObject.FLAG_31) != 0) {
+                hraVar.e = i2 - TLObject.FLAG_31;
+                Object obj = hraVar.c;
+                i = hraVar.e;
+                if (i != 0) {
+                    l3f.b(obj);
+                    jn7 jn7Var2 = this.a;
+                    boolean e = jn7Var2.e();
+                    try {
+                        Object valueOf = Boolean.valueOf(e);
+                        hraVar.a = jn7Var2;
+                        hraVar.b = e;
+                        hraVar.e = 1;
+                        Object invoke = hu4Var.invoke(valueOf, hraVar);
+                        Object obj2 = zy2.a;
+                        if (invoke == obj2) {
+                            return obj2;
+                        }
+                        jn7Var = jn7Var2;
+                        z = e;
+                        obj = invoke;
+                    } catch (Throwable th2) {
+                        jn7Var = jn7Var2;
+                        z = e;
+                        th = th2;
+                        if (z) {
+                            jn7Var.f(null);
+                        }
+                        throw th;
+                    }
+                } else {
+                    if (i != 1) {
+                        qmb.g("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    z = hraVar.b;
+                    jn7Var = hraVar.a;
+                    try {
+                        l3f.b(obj);
+                    } catch (Throwable th3) {
+                        th = th3;
+                        if (z) {
+                        }
+                        throw th;
+                    }
+                }
+                if (z) {
+                    jn7Var.f(null);
+                }
+                return obj;
+            }
         }
-        c();
-        if (this.a.isEmpty() && !(this.a instanceof ArrayList)) {
-            this.a = new ArrayList(16);
+        hraVar = new hra(this, dy2Var);
+        Object obj3 = hraVar.c;
+        i = hraVar.e;
+        if (i != 0) {
         }
-        int i = -(b + 1);
-        if (i >= 16) {
-            return f().put(comparable, obj);
+        if (z) {
         }
-        if (this.a.size() == 16) {
-            kra kraVar = (kra) this.a.remove(15);
-            f().put(kraVar.a, kraVar.b);
-        }
-        this.a.add(i, new kra(this, comparable, obj));
-        return null;
-    }
-
-    @Override // java.util.AbstractMap, java.util.Map
-    public final int hashCode() {
-        int size = this.a.size();
-        int i = 0;
-        for (int i2 = 0; i2 < size; i2++) {
-            i += ((kra) this.a.get(i2)).hashCode();
-        }
-        return this.b.size() > 0 ? this.b.hashCode() + i : i;
-    }
-
-    public final Object i(int i) {
-        c();
-        Object obj = ((kra) this.a.remove(i)).b;
-        if (!this.b.isEmpty()) {
-            Iterator it = f().entrySet().iterator();
-            List list = this.a;
-            Map.Entry entry = (Map.Entry) it.next();
-            list.add(new kra(this, (Comparable) entry.getKey(), entry.getValue()));
-            it.remove();
-        }
-        return obj;
-    }
-
-    @Override // java.util.AbstractMap, java.util.Map
-    public final Object remove(Object obj) {
-        c();
-        Comparable comparable = (Comparable) obj;
-        int b = b(comparable);
-        if (b >= 0) {
-            return i(b);
-        }
-        if (this.b.isEmpty()) {
-            return null;
-        }
-        return this.b.remove(comparable);
-    }
-
-    @Override // java.util.AbstractMap, java.util.Map
-    public final int size() {
-        return this.b.size() + this.a.size();
+        return obj3;
     }
 }

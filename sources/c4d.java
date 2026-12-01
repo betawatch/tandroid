@@ -1,19 +1,18 @@
 // default package
 
-import java.util.Set;
+import org.telegram.tgnet.RequestTimeDelegate;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
 public final class c4d {
-    public final String a;
-    public final int b;
-    public final String c;
-    public final Set d;
+    public final ku2 a;
+    public final b29 b;
+    public final RequestTimeDelegate c;
+    public int d;
 
-    public c4d(String str, int i, String str2, Set set) {
-        this.b = i;
-        this.a = str;
-        this.c = str2;
-        this.d = set;
+    public c4d(ku2 ku2Var, b29 b29Var, RequestTimeDelegate requestTimeDelegate) {
+        this.a = ku2Var;
+        this.b = b29Var;
+        this.c = requestTimeDelegate;
     }
 }

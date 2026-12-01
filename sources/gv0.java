@@ -1,47 +1,63 @@
 // default package
 
-import android.webkit.JsResult;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class gv0 implements fd {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ JsResult c;
+public interface gv0 {
+    is0 A();
 
-    public /* synthetic */ gv0(boolean[] zArr, JsResult jsResult, byte b) {
-        this.a = b;
-        this.b = zArr;
-        this.c = jsResult;
-    }
+    void a();
 
-    @Override // fd
-    public final void u(id idVar, int i) {
-        byte b = this.a;
-        JsResult jsResult = this.c;
-        boolean[] zArr = this.b;
-        switch (b) {
-            case 0:
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    jsResult.cancel();
-                    break;
-                }
-                break;
-            case 1:
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    jsResult.confirm();
-                    break;
-                }
-                break;
-            default:
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    jsResult.confirm();
-                    break;
-                }
-                break;
-        }
-    }
+    void b();
+
+    void c();
+
+    void d(TLRPC.Document document);
+
+    void e(String str);
+
+    void f(ArrayList arrayList);
+
+    String g(boolean z, boolean z2);
+
+    boolean h();
+
+    void i(boolean z);
+
+    void j();
+
+    void k(boolean z);
+
+    void l(boolean z, boolean z2, String str, long j, int i, int i2, boolean z3, boolean z4, String str2);
+
+    void m(int i);
+
+    void n(TLRPC.InputInvoice inputInvoice, String str, TLObject tLObject);
+
+    void o(int i, boolean z);
+
+    void p(boolean z);
+
+    void q(boolean z, boolean z2, String str, long j, int i, int i2, boolean z3, boolean z4);
+
+    void r(int i);
+
+    void s();
+
+    void t(boolean z);
+
+    void u(int i, int i2, boolean z);
+
+    void v(TLRPC.User user, String str, ArrayList arrayList);
+
+    void w(boolean z);
+
+    void x(int i);
+
+    void y(boolean z);
+
+    void z();
 }

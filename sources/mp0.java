@@ -1,138 +1,17 @@
 // default package
 
-import android.app.DownloadManager;
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.text.TextUtils;
-import android.util.Pair;
-import java.io.File;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Set;
-import org.json.JSONObject;
-import org.telegram.messenger.a;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class mp0 extends m57 {
+    public final /* synthetic */ pp0 p;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class mp0 {
-    public static final HashMap g = new HashMap();
-    public static final HashMap h = new HashMap();
-    public final Context a;
-    public final int b;
-    public final long c;
-    public final DownloadManager d;
-    public final ArrayList e = new ArrayList();
-    public lp0 f;
-
-    public mp0(Context context, int i, long j) {
-        this.a = context;
-        this.b = i;
-        this.c = j;
-        this.d = (DownloadManager) context.getSystemService("download");
-        Set<String> stringSet = context.getSharedPreferences("botdownloads_" + i, 0).getStringSet(String.valueOf(j), null);
-        if (stringSet != null) {
-            Iterator<String> it = stringSet.iterator();
-            while (it.hasNext()) {
-                try {
-                    lp0 lp0Var = new lp0(this, new JSONObject(it.next()));
-                    File file = lp0Var.d;
-                    if (file != null && file.exists()) {
-                        this.e.add(lp0Var);
-                    }
-                } catch (Exception e) {
-                    ed4.g(e, true);
-                }
-            }
-        }
+    public mp0(pp0 pp0Var) {
+        this.p = pp0Var;
     }
 
-    public static void a() {
-        Context context = a.b;
-        if (context == null) {
-            return;
-        }
-        for (int i = 0; i < 4; i++) {
-            context.getSharedPreferences("botdownloads_" + i, 0).edit().clear().apply();
-        }
-        g.clear();
-    }
-
-    public static mp0 c(Context context, int i, long j) {
-        Pair pair = new Pair(Integer.valueOf(i), Long.valueOf(j));
-        HashMap hashMap = g;
-        mp0 mp0Var = (mp0) hashMap.get(pair);
-        if (mp0Var != null) {
-            return mp0Var;
-        }
-        mp0 mp0Var2 = new mp0(context, i, j);
-        hashMap.put(pair, mp0Var2);
-        return mp0Var2;
-    }
-
-    public final void b(String str, String str2) {
-        lp0 d = d(str);
-        if (d != null) {
-            this.f = d;
-            d.k = true;
-            e();
-        } else {
-            lp0 lp0Var = new lp0(this, str, str2);
-            this.f = lp0Var;
-            lp0Var.l = false;
-            this.e.add(lp0Var);
-            f();
-            e();
-        }
-    }
-
-    public final lp0 d(String str) {
-        ArrayList arrayList = this.e;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            lp0 lp0Var = (lp0) obj;
-            if (TextUtils.equals(lp0Var.b, str) && lp0Var.h) {
-                return lp0Var;
-            }
-        }
-        return null;
-    }
-
-    public final void e() {
-        lq7.f(this.b).k(lq7.L3, new Object[0]);
-    }
-
-    public final void f() {
-        int i = 0;
-        SharedPreferences.Editor edit = this.a.getSharedPreferences("botdownloads_" + this.b, 0).edit();
-        edit.clear();
-        HashSet hashSet = new HashSet();
-        ArrayList arrayList = this.e;
-        int size = arrayList.size();
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            lp0 lp0Var = (lp0) obj;
-            lp0Var.getClass();
-            JSONObject jSONObject = new JSONObject();
-            try {
-                jSONObject.put("url", lp0Var.b);
-                jSONObject.put("file_name", lp0Var.c);
-                jSONObject.put("size", lp0Var.g);
-                File file = lp0Var.d;
-                jSONObject.put("path", file == null ? null : file.getAbsolutePath());
-                jSONObject.put("done", lp0Var.h);
-                jSONObject.put("mime", lp0Var.e);
-            } catch (Exception e) {
-                ed4.g(e, true);
-            }
-            hashSet.add(jSONObject.toString());
-        }
-        edit.putStringSet(String.valueOf(this.c), hashSet);
-        edit.apply();
+    @Override // android.graphics.drawable.Drawable
+    public final void invalidateSelf() {
+        super.invalidateSelf();
+        this.p.invalidate();
     }
 }

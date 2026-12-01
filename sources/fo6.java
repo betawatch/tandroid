@@ -1,118 +1,195 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Arrays;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class fo6 implements di7 {
-    public final String a;
-    public final byte[] b;
-    public final int c;
-    public final int d;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class fo6 extends bwd {
+    public int a;
+    public final TL_iv.PageBlock b;
+    public TL_iv.textConcat c = new TL_iv.textConcat();
 
-    public fo6(String str, byte[] bArr, int i, int i2) {
-        boolean z;
-        byte b;
-        str.getClass();
-        switch (str) {
-            case "com.android.capture.fps":
-                if (i2 == 23 && bArr.length == 4) {
-                    z = true;
-                }
-                u0f.f(z);
-                break;
-            case "auxiliary.tracks.interleaved":
-                if (i2 == 75 && bArr.length == 1 && ((b = bArr[0]) == 0 || b == 1)) {
-                    z = true;
-                }
-                u0f.f(z);
-                break;
-            case "auxiliary.tracks.length":
-            case "auxiliary.tracks.offset":
-                if (i2 == 78 && bArr.length == 8) {
-                    z = true;
-                }
-                u0f.f(z);
-                break;
-            case "auxiliary.tracks.map":
-                u0f.f(i2 == 0);
-                break;
+    public fo6(TL_iv.PageBlock pageBlock) {
+        this.b = pageBlock;
+    }
+
+    public static TL_iv.RichText x(TL_iv.textConcat textconcat) {
+        return textconcat.texts.isEmpty() ? new TL_iv.textEmpty() : textconcat.texts.size() == 1 ? textconcat.texts.get(0) : textconcat;
+    }
+
+    @Override // bwd
+    public final void a(uk0 uk0Var) {
+        int i = this.a;
+        if (i >= 64) {
+            return;
         }
-        this.a = str;
-        this.b = bArr;
-        this.c = i;
-        this.d = i2;
-    }
-
-    @Override // di7
-    public final np4 a() {
-        return null;
-    }
-
-    @Override // di7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final ArrayList d() {
-        u0f.o("Metadata is not an auxiliary tracks map", this.a.equals("auxiliary.tracks.map"));
-        byte[] bArr = this.b;
-        byte b = bArr[1];
-        ArrayList arrayList = new ArrayList();
-        for (int i = 0; i < b; i = se4.g(bArr[i + 2] & 255, i, 1, arrayList)) {
+        this.a = i + 1;
+        try {
+            v(uk0Var);
+        } finally {
+            this.a--;
         }
-        return arrayList;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // bwd
+    public final void b(s11 s11Var) {
+        int i = this.a;
+        if (i >= 64) {
+            return;
         }
-        if (obj == null || fo6.class != obj.getClass()) {
-            return false;
+        this.a = i + 1;
+        try {
+            v(s11Var);
+        } finally {
+            this.a--;
         }
-        fo6 fo6Var = (fo6) obj;
-        return this.a.equals(fo6Var.a) && Arrays.equals(this.b, fo6Var.b) && this.c == fo6Var.c && this.d == fo6Var.d;
     }
 
-    public final int hashCode() {
-        return ((((Arrays.hashCode(this.b) + ls2.j(527, 31, this.a)) * 31) + this.c) * 31) + this.d;
+    @Override // bwd
+    public final void c(al2 al2Var) {
+        TL_iv.textFixed textfixed = new TL_iv.textFixed();
+        textfixed.text = io6.l(al2Var.h);
+        w(textfixed);
     }
 
-    public final String toString() {
-        String sb;
-        String str = this.a;
-        byte[] bArr = this.b;
-        int i = this.d;
-        if (i == 0) {
-            if (str.equals("auxiliary.tracks.map")) {
-                ArrayList d = d();
-                StringBuilder s = se4.s("track types = ");
-                new sy5(String.valueOf(','), (byte) 0).a(s, d.iterator());
-                sb = s.toString();
-            }
-            sb = egc.g0(bArr);
-        } else if (i == 1) {
-            sb = egc.r(bArr);
-        } else if (i == 23) {
-            u0f.b(bArr.length, 4, "array too small: %s < %s", bArr.length >= 4);
-            sb = String.valueOf(Float.intBitsToFloat(que.c(bArr[0], bArr[1], bArr[2], bArr[3])));
-        } else if (i == 67) {
-            u0f.b(bArr.length, 4, "array too small: %s < %s", bArr.length >= 4);
-            sb = String.valueOf(que.c(bArr[0], bArr[1], bArr[2], bArr[3]));
-        } else if (i != 75) {
-            if (i == 78) {
-                sb = String.valueOf(new i18(bArr).G());
-            }
-            sb = egc.g0(bArr);
+    @Override // bwd
+    public final void d(m63 m63Var) {
+        if (m63Var instanceof yhb) {
+            TL_iv.textStrike textstrike = new TL_iv.textStrike();
+            textstrike.text = y(m63Var);
+            w(textstrike);
+        } else if (m63Var instanceof zx5) {
+            w(io6.h(((zx5) m63Var).g));
         } else {
-            sb = String.valueOf(bArr[0] & 255);
+            v(m63Var);
         }
-        return se4.r("mdta: key=", str, ", value=", sb);
     }
 
-    @Override // di7
-    public final void b(rv6 rv6Var) {
+    @Override // bwd
+    public final void e(y34 y34Var) {
+        TL_iv.textItalic textitalic = new TL_iv.textItalic();
+        textitalic.text = y(y34Var);
+        w(textitalic);
+    }
+
+    @Override // bwd
+    public final void i(ep5 ep5Var) {
+        w(y(ep5Var));
+    }
+
+    @Override // bwd
+    public final void k(ga6 ga6Var) {
+        if (!(ga6Var instanceof wx5)) {
+            v(ga6Var);
+            return;
+        }
+        if (!this.c.texts.isEmpty()) {
+            w(io6.l("\n"));
+        }
+        w(io6.h(((wx5) ga6Var).g));
+        w(io6.l("\n"));
+    }
+
+    @Override // bwd
+    public final void l(na6 na6Var) {
+        int i = this.a;
+        if (i >= 64) {
+            return;
+        }
+        this.a = i + 1;
+        try {
+            v(na6Var);
+        } finally {
+            this.a--;
+        }
+    }
+
+    @Override // bwd
+    public final void m(ky7 ky7Var) {
+        int i = this.a;
+        if (i >= 64) {
+            return;
+        }
+        this.a = i + 1;
+        try {
+            v(ky7Var);
+        } finally {
+            this.a--;
+        }
+    }
+
+    @Override // bwd
+    public final void n(i28 i28Var) {
+        if (!this.c.texts.isEmpty()) {
+            w(io6.l("\n\n"));
+        }
+        v(i28Var);
+    }
+
+    @Override // bwd
+    public final void o(tpb tpbVar) {
+        w(io6.l(tpbVar.g));
+    }
+
+    @Override // bwd
+    public final void q(al2 al2Var) {
+        w(io6.l(al2Var.h));
+    }
+
+    @Override // bwd
+    public final void r(y34 y34Var) {
+        w(io6.l("\n"));
+    }
+
+    @Override // bwd
+    public final void s(ep5 ep5Var) {
+        String str = ep5Var.h;
+        if (str == null) {
+            str = "";
+        }
+        String trim = str.trim();
+        if (trim.startsWith("mailto:")) {
+            TL_iv.RichText textemail = new TL_iv.textEmail();
+            textemail.text = y(ep5Var);
+            textemail.email = trim.substring(7);
+            w(textemail);
+            return;
+        }
+        if (trim.startsWith("tel:")) {
+            TL_iv.textPhone textphone = new TL_iv.textPhone();
+            textphone.text = y(ep5Var);
+            textphone.phone = trim.substring(4);
+            w(textphone);
+            return;
+        }
+        TL_iv.RichText texturl = new TL_iv.textUrl();
+        texturl.text = y(ep5Var);
+        texturl.url = trim;
+        w(texturl);
+    }
+
+    @Override // bwd
+    public final void t(y34 y34Var) {
+        w(io6.l(this.b instanceof TL_iv.pageBlockBlockquote ? "\n" : " "));
+    }
+
+    @Override // bwd
+    public final void u(y34 y34Var) {
+        TL_iv.textBold textbold = new TL_iv.textBold();
+        textbold.text = y(y34Var);
+        w(textbold);
+    }
+
+    public final void w(TL_iv.RichText richText) {
+        this.c.texts.add(richText);
+    }
+
+    public final TL_iv.RichText y(fm6 fm6Var) {
+        TL_iv.textConcat textconcat = this.c;
+        this.c = new TL_iv.textConcat();
+        v(fm6Var);
+        TL_iv.RichText x = x(this.c);
+        this.c = textconcat;
+        return x;
     }
 }

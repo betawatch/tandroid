@@ -1,32 +1,40 @@
 // default package
 
-import j$.util.Objects;
+import android.provider.Settings;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class fd6 {
-    public final long a;
-    public final float b;
-    public final long c;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class fd6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hd6 b;
 
-    public fd6(ed6 ed6Var) {
-        this.a = ed6Var.a;
-        this.b = ed6Var.b;
-        this.c = ed6Var.c;
+    public /* synthetic */ fd6(hd6 hd6Var, byte b) {
+        this.a = b;
+        this.b = hd6Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        aj8 aj8Var;
+        LaunchActivity launchActivity;
+        byte b = this.a;
+        hd6 hd6Var = this.b;
+        switch (b) {
+            case 0:
+                aj8 aj8Var2 = hd6Var.a;
+                if (aj8Var2 != null) {
+                    aj8Var2.e();
+                    break;
+                }
+                break;
+            default:
+                nhb nhbVar = hd6Var.c;
+                if (nhbVar != null && hd6Var.M() && (aj8Var = hd6Var.a) != null && aj8Var.c == 0 && (launchActivity = LaunchActivity.H1) != null && Settings.canDrawOverlays(launchActivity)) {
+                    nhbVar.S();
+                    break;
+                }
+                break;
         }
-        if (!(obj instanceof fd6)) {
-            return false;
-        }
-        fd6 fd6Var = (fd6) obj;
-        return this.a == fd6Var.a && this.b == fd6Var.b && this.c == fd6Var.c;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), Float.valueOf(this.b), Long.valueOf(this.c));
     }
 }

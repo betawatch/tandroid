@@ -1,71 +1,94 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.ImageView;
+import java.math.RoundingMode;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class v1d extends zbc {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class v1d implements u1d {
+    public final n94 a;
+    public final a7c b;
+    public final bt9 c;
+    public final kq4 d;
+    public final int e;
+    public long f;
+    public int g;
+    public long h;
 
-    static {
-        zbc.h(new v1d());
+    public v1d(n94 n94Var, a7c a7cVar, bt9 bt9Var, String str, int i) {
+        this.a = n94Var;
+        this.b = a7cVar;
+        this.c = bt9Var;
+        int i2 = bt9Var.a;
+        int i3 = bt9Var.b;
+        int i4 = (bt9Var.d * i2) / 8;
+        int i5 = bt9Var.c;
+        if (i5 != i4) {
+            throw p28.a("Expected block size: " + i4 + "; got: " + i5, null);
+        }
+        int i6 = i3 * i4;
+        int i7 = i6 << 3;
+        int max = Math.max(i4, i6 / 10);
+        this.e = max;
+        jq4 jq4Var = new jq4();
+        jq4Var.r = pj7.n("audio/wav");
+        jq4Var.s = pj7.n(str);
+        jq4Var.i = i7;
+        jq4Var.j = i7;
+        jq4Var.t = max;
+        jq4Var.M = i2;
+        int i8 = bt9Var.e;
+        jq4Var.N = i8 == 0 ? -1 : i8 << 2;
+        jq4Var.O = i3;
+        jq4Var.P = i;
+        this.d = new kq4(jq4Var);
     }
 
-    @Override // zbc
-    public final void b(View view, acc accVar, boolean z, jdc jdcVar, odc odcVar) {
-        w1d w1dVar = (w1d) view;
-        String str = accVar.o;
-        String str2 = (String) accVar.m;
-        long j = accVar.C;
-        ImageView imageView = w1dVar.a;
-        w1dVar.b.setText(str);
-        fx0 fx0Var = w1dVar.c;
-        fx0Var.setText(str2);
-        if (TextUtils.isEmpty(str)) {
-            fx0Var.setTranslationY(-hl.M(14.0f));
-            fx0Var.setScaleX(1.3f);
-            fx0Var.setScaleY(1.3f);
-        } else {
-            fx0Var.setTranslationY(0.0f);
-            fx0Var.setScaleX(1.0f);
-            fx0Var.setScaleY(1.0f);
+    @Override // u1d
+    public final boolean a(ic3 ic3Var, long j) {
+        int i;
+        int i2;
+        long j2 = j;
+        while (j2 > 0 && (i = this.g) < (i2 = this.e)) {
+            int f = this.b.f(ic3Var, (int) Math.min(i2 - i, j2), true);
+            if (f == -1) {
+                j2 = 0;
+            } else {
+                this.g += f;
+                j2 -= f;
+            }
         }
-        w1dVar.e = str2;
-        if (TextUtils.isEmpty(str)) {
-            str = (str2.isEmpty() || TextUtils.isEmpty(str2)) ? "" : str2;
+        bt9 bt9Var = this.c;
+        int i3 = bt9Var.c;
+        int i4 = this.g / i3;
+        if (i4 > 0) {
+            long j3 = this.f;
+            long j4 = this.h;
+            long j5 = bt9Var.b;
+            String str = jhc.a;
+            long b0 = j3 + jhc.b0(j4, 1000000L, j5, RoundingMode.DOWN);
+            int i5 = i4 * i3;
+            int i6 = this.g - i5;
+            this.b.a(b0, 1, i5, i6, null);
+            this.h += i4;
+            this.g = i6;
         }
-        String charSequence = str.toString();
-        wl wlVar = w1dVar.d;
-        if (wlVar != null) {
-            wlVar.o(imageView);
-            w1dVar.d = null;
-        }
-        w1dVar.h = null;
-        if (j != 0) {
-            wl m = wl.m(wec.t0, j, null, 1);
-            w1dVar.d = m;
-            m.b(imageView);
-            imageView.setImageDrawable(w1dVar.d);
-        } else {
-            ShapeDrawable b0 = xrb.b0(hl.M(6.0f), xrb.p1(0.1f, xrb.w0(null, xrb.G6, false)));
-            w1dVar.h = b0;
-            jn2 jn2Var = new jn2(b0, new mi5(charSequence));
-            int M = hl.M(28.0f);
-            int M2 = hl.M(28.0f);
-            jn2Var.h = M;
-            jn2Var.n = M2;
-            imageView.setImageDrawable(jn2Var);
-        }
-        w1dVar.f = z;
-        w1dVar.invalidate();
+        return j2 <= 0;
     }
 
-    @Override // zbc
-    public final View d(Context context, ra9 ra9Var, int i, trb trbVar) {
-        return new w1d(context);
+    @Override // u1d
+    public final void b(long j) {
+        this.f = j;
+        this.g = 0;
+        this.h = 0L;
+    }
+
+    @Override // u1d
+    public final void c(int i, long j) {
+        y1d y1dVar = new y1d(this.c, 1, i, j);
+        this.a.f0(y1dVar);
+        kq4 kq4Var = this.d;
+        a7c a7cVar = this.b;
+        a7cVar.g(kq4Var);
+        a7cVar.d(y1dVar.e);
     }
 }

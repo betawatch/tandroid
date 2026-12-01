@@ -1,23 +1,48 @@
 // default package
 
-import android.content.res.Resources;
-import android.content.res.TypedArray;
-import android.graphics.drawable.Drawable;
-import android.util.AttributeSet;
-import org.xmlpull.v1.XmlPullParser;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public abstract class dq2 {
-    public static Drawable a(Resources resources, XmlPullParser xmlPullParser, AttributeSet attributeSet, Resources.Theme theme) {
-        return Drawable.createFromXmlInner(resources, xmlPullParser, attributeSet, theme);
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class dq2 implements qi7, ni7 {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ jr7 d;
+    public final /* synthetic */ Object e;
+
+    public /* synthetic */ dq2(hd hdVar, e eVar, int i, long j, boolean z) {
+        this.d = hdVar;
+        this.e = eVar;
+        this.a = i;
+        this.b = j;
+        this.c = z;
     }
 
-    public static int b(TypedArray typedArray) {
-        return typedArray.getChangingConfigurations();
+    @Override // ni7
+    public final void i(boolean z) {
+        yk3 yk3Var = (yk3) this.d;
+        TLRPC.Chat chat = (TLRPC.Chat) this.e;
+        yk3Var.Y3(this.a, this.b, chat, this.c, z);
     }
 
-    public static void c(Drawable drawable, Resources resources, XmlPullParser xmlPullParser, AttributeSet attributeSet, Resources.Theme theme) {
-        drawable.inflate(resources, xmlPullParser, attributeSet, theme);
+    @Override // qi7
+    public final void run(long j) {
+        hd hdVar = (hd) this.d;
+        e eVar = (e) this.e;
+        hdVar.dismiss();
+        if (j == 0) {
+            return;
+        }
+        fg7.s1(this.a).Z2(-j, this.b, false, this.c, new vy((Object) eVar, j, (byte) 1));
+    }
+
+    public /* synthetic */ dq2(yk3 yk3Var, int i, TLRPC.Chat chat, long j, boolean z) {
+        this.d = yk3Var;
+        this.a = i;
+        this.e = chat;
+        this.b = j;
+        this.c = z;
     }
 }

@@ -1,30 +1,50 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class f22 implements fd, m22, fw4 {
-    public final /* synthetic */ o22 a;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class f22 {
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
 
-    public /* synthetic */ f22(o22 o22Var) {
-        this.a = o22Var;
-    }
-
-    @Override // m22
-    public final void d(boolean z) {
-        o22 o22Var = this.a;
-        if (o22Var.O()) {
-            return;
+    public final boolean a() {
+        int i = this.a;
+        int i2 = 2;
+        if ((i & 7) != 0) {
+            int i3 = this.d;
+            int i4 = this.b;
+            if (((i3 > i4 ? 1 : i3 == i4 ? 2 : 4) & i) == 0) {
+                return false;
+            }
         }
-        o22Var.K.d(0.0f);
-    }
-
-    @Override // fw4
-    public final Object k(Object obj) {
-        return Boolean.valueOf(this.a.b.o3.getKeyboardHeight() >= hl.M(20.0f));
-    }
-
-    @Override // fd
-    public final void u(id idVar, int i) {
-        this.a.b.dismiss();
+        if ((i & nr7.w1) != 0) {
+            int i5 = this.d;
+            int i6 = this.c;
+            if ((((i5 > i6 ? 1 : i5 == i6 ? 2 : 4) << 4) & i) == 0) {
+                return false;
+            }
+        }
+        if ((i & 1792) != 0) {
+            int i7 = this.e;
+            int i8 = this.b;
+            if ((((i7 > i8 ? 1 : i7 == i8 ? 2 : 4) << 8) & i) == 0) {
+                return false;
+            }
+        }
+        if ((i & 28672) != 0) {
+            int i9 = this.e;
+            int i10 = this.c;
+            if (i9 > i10) {
+                i2 = 1;
+            } else if (i9 != i10) {
+                i2 = 4;
+            }
+            if ((i & (i2 << 12)) == 0) {
+                return false;
+            }
+        }
+        return true;
     }
 }

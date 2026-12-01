@@ -1,104 +1,303 @@
 // default package
 
-import android.view.KeyEvent;
-import android.view.View;
-import android.webkit.WebChromeClient;
-import android.widget.FrameLayout;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.content.ComponentName;
+import android.content.Intent;
+import android.net.Uri;
+import android.net.http.SslError;
+import android.text.TextUtils;
+import android.webkit.RenderProcessGoneDetail;
+import android.webkit.SslErrorHandler;
+import android.webkit.WebResourceError;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.widget.ImageView;
+import java.io.ByteArrayInputStream;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.j;
-import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class ru extends WebChromeClient {
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final class ru extends WebViewClient {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ KeyEvent.Callback b;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ ru(KeyEvent.Callback callback, byte b) {
+    public /* synthetic */ ru(Object obj, byte b) {
         this.a = b;
-        this.b = callback;
+        this.b = obj;
     }
 
-    @Override // android.webkit.WebChromeClient
-    public final void onHideCustomView() {
-        byte b = this.a;
-        KeyEvent.Callback callback = this.b;
-        switch (b) {
-            case 0:
-                super.onHideCustomView();
-                o oVar = ((j) callback).y;
-                if (oVar.P != null) {
-                    oVar.Q.setVisibility(4);
-                    oVar.Q.removeView(oVar.P);
-                    WebChromeClient.CustomViewCallback customViewCallback = oVar.T;
-                    if (customViewCallback != null && !customViewCallback.getClass().getName().contains(".chromium.")) {
-                        oVar.T.onCustomViewHidden();
-                    }
-                    oVar.P = null;
-                    break;
+    public final boolean a(String str) {
+        if (!TextUtils.isEmpty(str)) {
+            Uri parse = Uri.parse(str);
+            if ("tg".equals(parse.getScheme())) {
+                ((a5d) this.b).finishFragment(false);
+                try {
+                    Intent intent = new Intent("android.intent.action.VIEW", parse);
+                    intent.setComponent(new ComponentName(a.b.getPackageName(), LaunchActivity.class.getName()));
+                    intent.putExtra("com.android.browser.application_id", a.b.getPackageName());
+                    a.b.startActivity(intent);
+                    return true;
+                } catch (Exception e) {
+                    ae4.g(e, true);
+                    return true;
                 }
-                break;
-            default:
-                super.onHideCustomView();
-                uv3 uv3Var = (uv3) callback;
-                FrameLayout frameLayout = uv3Var.o1;
-                if (uv3Var.n1 != null) {
-                    uv3Var.b.setVisibility(0);
-                    frameLayout.setVisibility(4);
-                    frameLayout.removeView(uv3Var.n1);
-                    WebChromeClient.CustomViewCallback customViewCallback2 = uv3Var.p1;
-                    if (customViewCallback2 != null && !customViewCallback2.getClass().getName().contains(".chromium.")) {
-                        uv3Var.p1.onCustomViewHidden();
-                    }
-                    uv3Var.n1 = null;
-                    break;
-                }
-                break;
+            }
         }
+        return false;
     }
 
-    @Override // android.webkit.WebChromeClient
-    public final void onShowCustomView(View view, WebChromeClient.CustomViewCallback customViewCallback) {
-        byte b = this.a;
-        KeyEvent.Callback callback = this.b;
-        switch (b) {
-            case 0:
-                o oVar = ((j) callback).y;
-                if (oVar.P == null) {
-                    oVar.P = view;
-                    oVar.T = customViewCallback;
-                    hl.e3(new c1(this, (byte) 21), 100L);
-                    break;
-                } else {
-                    customViewCallback.onCustomViewHidden();
-                    break;
-                }
-            default:
-                uv3 uv3Var = (uv3) callback;
-                FrameLayout frameLayout = uv3Var.o1;
-                if (uv3Var.n1 == null && !uv3Var.I0()) {
-                    uv3Var.G0();
-                    uv3Var.n1 = view;
-                    uv3Var.b.setVisibility(4);
-                    frameLayout.setVisibility(0);
-                    frameLayout.addView(view, rwe.c(-1.0f, -1));
-                    uv3Var.p1 = customViewCallback;
-                    break;
-                } else {
-                    customViewCallback.onCustomViewHidden();
-                    break;
-                }
-        }
-    }
-
-    @Override // android.webkit.WebChromeClient
-    public final void onShowCustomView(View view, int i, WebChromeClient.CustomViewCallback customViewCallback) {
+    @Override // android.webkit.WebViewClient
+    public final void onLoadResource(WebView webView, String str) {
         switch (this.a) {
-            case 0:
-                onShowCustomView(view, customViewCallback);
+            case 4:
+                if (!a(str)) {
+                    super.onLoadResource(webView, str);
+                    break;
+                }
                 break;
             default:
-                onShowCustomView(view, customViewCallback);
+                super.onLoadResource(webView, str);
                 break;
+        }
+    }
+
+    @Override // android.webkit.WebViewClient
+    public final void onPageFinished(WebView webView, String str) {
+        byte b = this.a;
+        Object obj = this.b;
+        byte b2 = 4;
+        switch (b) {
+            case 1:
+                super.onPageFinished(webView, str);
+                sw3 sw3Var = (sw3) obj;
+                ImageView imageView = sw3Var.s1;
+                if (!sw3Var.t1) {
+                    sw3Var.n1.setVisibility(4);
+                    sw3Var.m1.setVisibility(4);
+                    imageView.setEnabled(true);
+                    imageView.setAlpha(1.0f);
+                    break;
+                }
+                break;
+            case 2:
+                super.onPageFinished(webView, str);
+                zg8 zg8Var = (zg8) obj;
+                a8 a8Var = zg8Var.r;
+                if (!zg8Var.y) {
+                    zg8Var.n.setVisibility(4);
+                    zg8Var.h.setVisibility(4);
+                    a8Var.setEnabled(true);
+                    a8Var.setAlpha(1.0f);
+                    break;
+                }
+                break;
+            case 3:
+            default:
+                super.onPageFinished(webView, str);
+                break;
+            case 4:
+                super.onPageFinished(webView, str);
+                a5d a5dVar = (a5d) obj;
+                ay2 ay2Var = a5dVar.c;
+                if (ay2Var != null && ay2Var.getVisibility() == 0) {
+                    AnimatorSet animatorSet = new AnimatorSet();
+                    a5dVar.b.getContentView().setVisibility(0);
+                    a5dVar.b.setEnabled(true);
+                    animatorSet.playTogether(ObjectAnimator.ofFloat(a5dVar.c, "scaleX", 1.0f, 0.1f), ObjectAnimator.ofFloat(a5dVar.c, "scaleY", 1.0f, 0.1f), ObjectAnimator.ofFloat(a5dVar.c, "alpha", 1.0f, 0.0f), ObjectAnimator.ofFloat(a5dVar.b.getContentView(), "scaleX", 0.0f, 1.0f), ObjectAnimator.ofFloat(a5dVar.b.getContentView(), "scaleY", 0.0f, 1.0f), ObjectAnimator.ofFloat(a5dVar.b.getContentView(), "alpha", 0.0f, 1.0f));
+                    animatorSet.addListener(new hxc(this, b2));
+                    animatorSet.setDuration(150L);
+                    animatorSet.start();
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.webkit.WebViewClient
+    public final void onReceivedError(WebView webView, WebResourceRequest webResourceRequest, WebResourceError webResourceError) {
+        switch (this.a) {
+            case 3:
+                if (webResourceRequest.isForMainFrame()) {
+                    h4d h4dVar = (h4d) this.b;
+                    if (webView == h4dVar.o) {
+                        h4dVar.h();
+                        break;
+                    }
+                }
+                break;
+            default:
+                super.onReceivedError(webView, webResourceRequest, webResourceError);
+                break;
+        }
+    }
+
+    @Override // android.webkit.WebViewClient
+    public final void onReceivedHttpError(WebView webView, WebResourceRequest webResourceRequest, WebResourceResponse webResourceResponse) {
+        switch (this.a) {
+            case 3:
+                if (webResourceRequest.isForMainFrame()) {
+                    h4d h4dVar = (h4d) this.b;
+                    if (webView == h4dVar.o) {
+                        h4dVar.h();
+                        break;
+                    }
+                }
+                break;
+            default:
+                super.onReceivedHttpError(webView, webResourceRequest, webResourceResponse);
+                break;
+        }
+    }
+
+    @Override // android.webkit.WebViewClient
+    public final void onReceivedSslError(WebView webView, SslErrorHandler sslErrorHandler, SslError sslError) {
+        switch (this.a) {
+            case 3:
+                sslErrorHandler.cancel();
+                h4d h4dVar = (h4d) this.b;
+                if (webView == h4dVar.o) {
+                    h4dVar.h();
+                    break;
+                }
+                break;
+            default:
+                super.onReceivedSslError(webView, sslErrorHandler, sslError);
+                break;
+        }
+    }
+
+    @Override // android.webkit.WebViewClient
+    public final boolean onRenderProcessGone(WebView webView, RenderProcessGoneDetail renderProcessGoneDetail) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    LaunchActivity launchActivity = LaunchActivity.H1;
+                    if (launchActivity == null || !launchActivity.isFinishing()) {
+                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, null, ((j) obj).getContext());
+                        hd hdVar = alertDialog$Builder.a;
+                        hdVar.S = ve6.M0(2131752061, null);
+                        hdVar.U = gl.O2(ve6.M0(2131752062, null), -1, 0, new c1(this, (byte) 22), null);
+                        alertDialog$Builder.j(ve6.M0(2131747550, null), null);
+                        alertDialog$Builder.o();
+                    }
+                    return true;
+                } catch (Exception e) {
+                    ae4.g(e, true);
+                    return false;
+                }
+            case 1:
+                sw3 sw3Var = (sw3) obj;
+                try {
+                    if (gl.L1(sw3Var.getContext())) {
+                        AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(0, sw3Var.H0, sw3Var.getContext());
+                        hd hdVar2 = alertDialog$Builder2.a;
+                        hdVar2.S = ve6.M0(2131752061, null);
+                        hdVar2.U = gl.O2(ve6.M0(2131752062, null), -1, 0, new ie3(this, (byte) 26), null);
+                        alertDialog$Builder2.j(ve6.M0(2131747550, null), null);
+                        alertDialog$Builder2.o();
+                    }
+                    return true;
+                } catch (Exception e2) {
+                    ae4.g(e2, true);
+                    return false;
+                }
+            case 2:
+            default:
+                return super.onRenderProcessGone(webView, renderProcessGoneDetail);
+            case 3:
+                h4d h4dVar = (h4d) obj;
+                if (webView == h4dVar.o) {
+                    h4dVar.h();
+                }
+                return true;
+        }
+    }
+
+    @Override // android.webkit.WebViewClient
+    public final WebResourceResponse shouldInterceptRequest(WebView webView, WebResourceRequest webResourceRequest) {
+        switch (this.a) {
+            case 2:
+                String uri = webResourceRequest.getUrl().toString();
+                if (((zg8) this.b).y && uri.startsWith("https://www.youtube.com/youtubei/v1/player?key=")) {
+                    Utilities.j.c(new pa8((Object) this, (Object) uri, (Object) webResourceRequest, (byte) 6));
+                }
+                return null;
+            case 3:
+                Uri url = webResourceRequest.getUrl();
+                if (!"http".equalsIgnoreCase(url.getScheme()) && !"https".equalsIgnoreCase(url.getScheme())) {
+                    return null;
+                }
+                h4d h4dVar = (h4d) this.b;
+                h4dVar.getClass();
+                String path = url.getPath();
+                if ("https".equalsIgnoreCase(url.getScheme()) && h4dVar.c.equalsIgnoreCase(url.getHost()) && url.getUserInfo() == null && ((url.getPort() == -1 || url.getPort() == 443) && path != null && path.startsWith(h4dVar.d))) {
+                    return null;
+                }
+                return new WebResourceResponse("text/plain", "UTF-8", new ByteArrayInputStream(new byte[0]));
+            default:
+                return super.shouldInterceptRequest(webView, webResourceRequest);
+        }
+    }
+
+    @Override // android.webkit.WebViewClient
+    public final boolean shouldOverrideUrlLoading(WebView webView, String str) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                j jVar = (j) obj;
+                if (!jVar.s) {
+                    return false;
+                }
+                y01.u(jVar.y.M, str);
+                return true;
+            case 1:
+                if (!((sw3) obj).t1) {
+                    return super.shouldOverrideUrlLoading(webView, str);
+                }
+                y01.u(webView.getContext(), str);
+                return true;
+            case 2:
+                if (!((zg8) obj).y) {
+                    return super.shouldOverrideUrlLoading(webView, str);
+                }
+                y01.u(webView.getContext(), str);
+                return true;
+            case 3:
+            default:
+                return super.shouldOverrideUrlLoading(webView, str);
+            case 4:
+                return a(str) || super.shouldOverrideUrlLoading(webView, str);
+        }
+    }
+
+    @Override // android.webkit.WebViewClient
+    public final boolean shouldOverrideUrlLoading(WebView webView, WebResourceRequest webResourceRequest) {
+        switch (this.a) {
+            case 3:
+                if (webResourceRequest.isForMainFrame()) {
+                    h4d h4dVar = (h4d) this.b;
+                    Uri url = webResourceRequest.getUrl();
+                    if (url != null) {
+                        if (h4dVar.g.equals(url.toString())) {
+                            return false;
+                        }
+                    } else {
+                        h4dVar.getClass();
+                    }
+                }
+                return true;
+            default:
+                return super.shouldOverrideUrlLoading(webView, webResourceRequest);
         }
     }
 }

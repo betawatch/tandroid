@@ -1,68 +1,96 @@
 // default package
 
 import android.view.View;
-import org.telegram.messenger.ImageReceiver;
+import android.widget.FrameLayout;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class np1 extends gg8 {
-    public final /* synthetic */ cv1 a;
+public final /* synthetic */ class np1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ov1 b;
 
-    public np1(cv1 cv1Var) {
-        this.a = cv1Var;
+    public /* synthetic */ np1(ov1 ov1Var, byte b) {
+        this.a = b;
+        this.b = ov1Var;
     }
 
-    @Override // gg8, mg8
-    public final void L(int i, nic nicVar, boolean z, int i2, int i3, boolean z2) {
-        if (i >= 0) {
-            cv1 cv1Var = this.a;
-            if (i < cv1Var.hb.size()) {
-                cv1Var.yb((TLRPC.BotInlineResult) cv1Var.hb.get(i), z, i2, 0L);
-            }
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0075 A[LOOP:0: B:10:0x0029->B:17:0x0075, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x004a A[SYNTHETIC] */
-    @Override // gg8, mg8
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final ng8 M(a77 a77Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        hr1 hr1Var;
-        ImageReceiver imageReceiver;
-        if (i >= 0) {
-            cv1 cv1Var = this.a;
-            if (i < cv1Var.hb.size() && (hr1Var = cv1Var.X1) != null && hr1Var.getListView() != null) {
-                int childCount = cv1Var.X1.getListView().getChildCount();
-                Object obj = cv1Var.hb.get(i);
-                for (int i2 = 0; i2 < childCount; i2++) {
-                    View childAt = cv1Var.X1.getListView().getChildAt(i2);
-                    if (childAt instanceof gx2) {
-                        gx2 gx2Var = (gx2) childAt;
-                        if (gx2Var.getResult() == obj) {
-                            imageReceiver = gx2Var.getPhotoImage();
-                            if (imageReceiver == null) {
-                                int[] iArr = new int[2];
-                                childAt.getLocationInWindow(iArr);
-                                ng8 ng8Var = new ng8();
-                                ng8Var.b = iArr[0];
-                                ng8Var.c = iArr[1];
-                                ng8Var.d = cv1Var.X1.getListView();
-                                ng8Var.a = imageReceiver;
-                                ng8Var.e = imageReceiver.p();
-                                ng8Var.h = imageReceiver.z();
-                                return ng8Var;
-                            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        as1 as1Var;
+        yc2 yc2Var;
+        a87 primaryMessageObject;
+        TLRPC.Message message;
+        byte b = this.a;
+        ov1 ov1Var = this.b;
+        switch (b) {
+            case 0:
+                ov1Var.V4();
+                break;
+            case 1:
+                if (!e.hasSheets(ov1Var) && (as1Var = ov1Var.a0) != null) {
+                    as1Var.setFieldFocused(true);
+                    ov1Var.a0.o1();
+                    break;
+                }
+                break;
+            case 2:
+                ov1Var.Bd();
+                ov1Var.M7();
+                gl.e0(ov1Var.A0, new ul1(ov1Var, (byte) 4));
+                ov1Var.F5();
+                rr1 rr1Var = ov1Var.m3;
+                if (rr1Var != null) {
+                    rr1Var.setTranslationX(ov1Var.m7() / 2.0f);
+                }
+                qr1 qr1Var = ov1Var.n3;
+                if (qr1Var != null) {
+                    qr1Var.setTranslationX(ov1Var.m7() / 2.0f);
+                }
+                FrameLayout frameLayout = ov1Var.f1;
+                if (frameLayout != null) {
+                    frameLayout.setTranslationX(ov1Var.m7() / 2.0f);
+                }
+                ov1Var.d5();
+                ov1Var.E5();
+                break;
+            case 3:
+                b3c e0 = b3c.e0(-ov1Var.l6, 0L);
+                e0.E = ov1Var;
+                ov1Var.presentFragment(e0);
+                break;
+            case 4:
+                ov1Var.Fc(true);
+                break;
+            case 5:
+                int i = ov1.Ed;
+                ov1Var.k5();
+                break;
+            case 6:
+                int i2 = ov1.Ed;
+                if (ov1Var.O1 == null) {
+                    yc2 yc2Var2 = null;
+                    for (int childCount = ov1Var.A0.getChildCount() - 1; childCount >= 0; childCount--) {
+                        View childAt = ov1Var.A0.getChildAt(childCount);
+                        if ((childAt instanceof yc2) && (primaryMessageObject = (yc2Var = (yc2) childAt).getPrimaryMessageObject()) != null && (message = primaryMessageObject.k) != null && message.via_business_bot_id != 0) {
+                            yc2Var2 = yc2Var;
                         }
                     }
-                    imageReceiver = null;
-                    if (imageReceiver == null) {
-                    }
+                    ov1Var.Ub(yc2Var2);
+                    break;
                 }
-            }
+                break;
+            case 7:
+                int i3 = ov1.Ed;
+                ov1Var.gb();
+                break;
+            default:
+                if (ov1Var.getParentLayout() != null) {
+                    w4c.L0(ov1Var);
+                    break;
+                }
+                break;
         }
-        return null;
     }
 }

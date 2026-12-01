@@ -1,32 +1,45 @@
 // default package
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class dz6 {
-    public final sq5 a;
-    public final int b;
-    public final long c;
+public abstract class dz6 extends ez6 {
+    public final Object a = new Object();
+    public Executor b;
+    public fo3 c;
+    public iy6 d;
+    public ArrayList e;
 
-    public dz6(List list, int i, long j) {
-        this.a = sq5.q(list);
-        this.b = i;
-        this.c = j;
+    public String j() {
+        return null;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public String k() {
+        return null;
+    }
+
+    public final void l(iy6 iy6Var, ArrayList arrayList) {
+        if (iy6Var == null) {
+            s5d.j("groupRoute must not be null");
+            return;
         }
-        if (!(obj instanceof dz6)) {
-            return false;
+        synchronized (this.a) {
+            Executor executor = this.b;
+            if (executor != null) {
+                executor.execute(new bz6(this, this.c, iy6Var, arrayList, (byte) 1));
+            } else {
+                this.d = iy6Var;
+                this.e = new ArrayList(arrayList);
+            }
         }
-        dz6 dz6Var = (dz6) obj;
-        return this.a.equals(dz6Var.a) && this.b == dz6Var.b && this.c == dz6Var.c;
     }
 
-    public final int hashCode() {
-        return pxe.b(this.c) + (((this.a.hashCode() * 31) + this.b) * 31);
-    }
+    public abstract void m(String str);
+
+    public abstract void n(String str);
+
+    public abstract void o(List list);
 }

@@ -1,106 +1,122 @@
 // default package
 
-import java.util.Arrays;
-import java.util.Iterator;
-import java.util.RandomAccess;
+import android.text.Editable;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class kq9 extends z2 implements RandomAccess {
-    public final Object[] a;
-    public final int b;
-    public int c;
-    public int d;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final class kq9 implements vk9 {
+    public final /* synthetic */ tq9 a;
+    public final /* synthetic */ qq9 b;
 
-    public kq9(int i, Object[] objArr) {
-        this.a = objArr;
-        if (i < 0) {
-            qja.h(jl9.j(i, "ring buffer filled size should not be negative but it is "));
-            throw null;
+    public kq9(qq9 qq9Var, tq9 tq9Var) {
+        this.b = qq9Var;
+        this.a = tq9Var;
+    }
+
+    @Override // vk9
+    public final boolean H(wk9 wk9Var) {
+        return false;
+    }
+
+    @Override // vk9
+    public final void P(CharSequence charSequence) {
+        pm9 pm9Var = this.b.F;
+        if (pm9Var == null || charSequence == null || charSequence.length() <= 0) {
+            return;
         }
-        if (i <= objArr.length) {
-            this.b = objArr.length;
-            this.d = i;
-        } else {
-            StringBuilder l = jl9.l(i, "ring buffer filled size: ", " cannot be larger than the buffer size: ");
-            l.append(objArr.length);
-            throw new IllegalArgumentException(l.toString().toString());
+        pm9Var.a.A4(charSequence.toString());
+    }
+
+    @Override // vk9
+    public final void T(Editable editable) {
+        TL_iv.pageTableCell pagetablecell = this.a.b;
+        if (pagetablecell != null) {
+            dob.d(pagetablecell, editable);
+        }
+        qq9 qq9Var = this.b;
+        qq9Var.w.requestLayout();
+        pm9 pm9Var = qq9Var.F;
+        if (pm9Var == null || qq9Var.a == null) {
+            return;
+        }
+        pm9Var.a();
+    }
+
+    @Override // vk9
+    public final boolean Y(boolean z) {
+        return this.b.u(this.a, z);
+    }
+
+    @Override // vk9
+    public final void e(wk9 wk9Var) {
+        pm9 pm9Var = this.b.F;
+        if (pm9Var != null) {
+            hn9 hn9Var = pm9Var.a;
+            hn9Var.o4(wk9Var);
+            hn9Var.p3.g(wk9Var, true);
         }
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        int i2 = this.d;
-        if (i < 0 || i >= i2) {
-            js3.g(b00.h(i, i2, "index: ", ", size: "));
-            return null;
+    @Override // vk9
+    public final boolean h() {
+        qq9 qq9Var = this.b;
+        pm9 pm9Var = qq9Var.F;
+        if (pm9Var == null || qq9Var.a == null) {
+            return false;
         }
-        return this.a[(this.c + i) % this.b];
+        return pm9Var.a.b5();
     }
 
-    @Override // z2
-    public final int h() {
-        return this.d;
+    @Override // vk9
+    public final void m(int i, int i2) {
+        ul9 ul9Var;
+        qq9 qq9Var = this.b;
+        pm9 pm9Var = qq9Var.F;
+        if (pm9Var == null || qq9Var.a == null || (ul9Var = pm9Var.a.R3) == null) {
+            return;
+        }
+        ul9Var.f(i, i2);
     }
 
-    public final void i() {
-        if (20 > this.d) {
-            throw new IllegalArgumentException(("n shouldn't be greater than the buffer size: n = 20, size = " + this.d).toString());
+    @Override // vk9
+    public final void u(final wk9 wk9Var, final int i, final int i2) {
+        pm9 pm9Var;
+        final erb textSelectionHelper;
+        final int m;
+        qq9 qq9Var = this.b;
+        if (qq9Var.H || i == i2 || (pm9Var = qq9Var.F) == null || (textSelectionHelper = pm9Var.a.getTextSelectionHelper()) == null) {
+            return;
         }
-        int i = this.c;
-        int i2 = this.b;
-        int i3 = (i + 20) % i2;
-        Object[] objArr = this.a;
-        if (i > i3) {
-            Arrays.fill(objArr, i, i2, (Object) null);
-            Arrays.fill(objArr, 0, i3, (Object) null);
-        } else {
-            Arrays.fill(objArr, i, i3, (Object) null);
+        if (!(textSelectionHelper.w() && textSelectionHelper.W == qq9Var) && (m = qq9Var.m(this.a.b)) >= 0) {
+            qq9Var.post(new Runnable() { // from class: jq9
+                @Override // java.lang.Runnable
+                public final void run() {
+                    qq9 qq9Var2 = kq9.this.b;
+                    wk9 wk9Var2 = wk9Var;
+                    int length = wk9Var2.length();
+                    int i3 = i2;
+                    if (length < i3 || wk9Var2.getSelectionStart() == wk9Var2.getSelectionEnd() || !textSelectionHelper.i0(qq9Var2, m, i, i3)) {
+                        return;
+                    }
+                    qq9Var2.H = true;
+                    wk9Var2.setSelection(i3);
+                    qq9Var2.H = false;
+                }
+            });
         }
-        this.c = i3;
-        this.d -= 20;
     }
 
-    @Override // z2, java.util.List, java.util.Collection, java.lang.Iterable
-    public final Iterator iterator() {
-        return new jq9(this);
+    @Override // vk9
+    public final boolean z(wk9 wk9Var) {
+        return false;
     }
 
-    @Override // z2, java.util.List, java.util.Collection
-    public final Object[] toArray(Object[] objArr) {
-        Object[] objArr2;
-        objArr.getClass();
-        int length = objArr.length;
-        int i = this.d;
-        if (length < i) {
-            objArr = Arrays.copyOf(objArr, i);
-        }
-        int i2 = this.d;
-        int i3 = this.c;
-        int i4 = 0;
-        int i5 = 0;
-        while (true) {
-            objArr2 = this.a;
-            if (i5 >= i2 || i3 >= this.b) {
-                break;
-            }
-            objArr[i5] = objArr2[i3];
-            i5++;
-            i3++;
-        }
-        while (i5 < i2) {
-            objArr[i5] = objArr2[i4];
-            i5++;
-            i4++;
-        }
-        if (i2 < objArr.length) {
-            objArr[i2] = null;
-        }
-        return objArr;
+    @Override // vk9
+    public final void I() {
     }
 
-    @Override // z2, java.util.List, java.util.Collection
-    public final Object[] toArray() {
-        return toArray(new Object[h()]);
+    @Override // vk9
+    public final void W(wk9 wk9Var) {
     }
 }

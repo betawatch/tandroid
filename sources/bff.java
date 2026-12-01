@@ -1,28 +1,44 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class bff extends k8d implements gff {
-    public final zef Z(eu7 eu7Var, off offVar) {
-        zef zefVar;
-        Parcel R = R();
-        int i = bqd.a;
-        R.writeStrongBinder(eu7Var);
-        R.writeInt(1);
-        offVar.writeToParcel(R, 0);
-        Parcel T = T(R, 1);
-        IBinder readStrongBinder = T.readStrongBinder();
-        if (readStrongBinder == null) {
-            zefVar = null;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.mlkit.vision.label.aidls.IImageLabeler");
-            zefVar = queryLocalInterface instanceof zef ? (zef) queryLocalInterface : new zef(readStrongBinder, "com.google.mlkit.vision.label.aidls.IImageLabeler", (byte) 7);
+public abstract class bff {
+    public static void a(int i, int i2) {
+        String a;
+        if (i < 0 || i >= i2) {
+            if (i < 0) {
+                a = egf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+            } else {
+                if (i2 < 0) {
+                    ue6.j(mm9.j(i2, "negative size: "));
+                    return;
+                }
+                a = egf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+            }
+            throw new IndexOutOfBoundsException(a);
         }
-        T.recycle();
-        return zefVar;
+    }
+
+    public static void b(int i, int i2) {
+        if (i < 0 || i > i2) {
+            et3.g(d(i, i2, "index"));
+        }
+    }
+
+    public static void c(int i, int i2, int i3) {
+        if (i < 0 || i2 < i || i2 > i3) {
+            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? d(i, i3, "start index") : (i2 < 0 || i2 > i3) ? d(i2, i3, "end index") : egf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
+        }
+    }
+
+    public static String d(int i, int i2, String str) {
+        if (i < 0) {
+            return egf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+        }
+        if (i2 >= 0) {
+            return egf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        }
+        ue6.j(mm9.j(i2, "negative size: "));
+        return null;
     }
 }

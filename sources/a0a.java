@@ -1,61 +1,74 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.content.ComponentName;
+import android.content.Intent;
+import android.content.ServiceConnection;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.util.Log;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class a0a extends EditTextBoldCursor {
-    public final ll N1;
-    public int O1;
-    public final hn P1;
-    public final /* synthetic */ trb Q1;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class a0a implements ServiceConnection {
+    public go5 a;
+    public final /* synthetic */ b0a b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a0a(Context context, trb trbVar) {
-        super(context);
-        this.Q1 = trbVar;
-        this.N1 = new ll(this);
-        hn hnVar = new hn(false, true, true);
-        this.P1 = hnVar;
-        hnVar.n(0.2f, 160L, v43.h);
-        hnVar.w(hl.M(15.33f));
-        hnVar.setCallback(this);
-        hnVar.b = 5;
+    public a0a(b0a b0aVar) {
+        this.b = b0aVar;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        int a = this.N1.a(xrb.v0(this.O1 < 0 ? xrb.p7 : xrb.P5, this.Q1), false);
-        hn hnVar = this.P1;
-        hnVar.u(a);
-        hnVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
-        hnVar.draw(canvas);
+    public final boolean a() {
+        return this.a != null;
     }
 
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.M(36.0f), TLObject.FLAG_30));
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, pu3, android.widget.TextView
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        super.onTextChanged(charSequence, i, i2, i3);
-        hn hnVar = this.P1;
-        if (hnVar != null) {
-            this.O1 = 12 - charSequence.length();
-            hnVar.a();
-            hnVar.t(this.O1 > 4 ? "" : String.valueOf(this.O1), true, true);
+    public final boolean b(Intent intent, Bundle bundle) {
+        go5 go5Var = this.a;
+        if (go5Var != null) {
+            eo5 eo5Var = (eo5) go5Var;
+            Parcel obtain = Parcel.obtain();
+            obtain.writeInterfaceToken("com.google.android.search.verification.api.ISearchActionVerificationService");
+            int i = vl2.a;
+            if (intent == null) {
+                obtain.writeInt(0);
+            } else {
+                obtain.writeInt(1);
+                intent.writeToParcel(obtain, 0);
+            }
+            obtain.writeInt(1);
+            bundle.writeToParcel(obtain, 0);
+            Parcel a = eo5Var.a(obtain, 1);
+            boolean z = a.readInt() != 0;
+            a.recycle();
+            if (z) {
+                return true;
+            }
         }
+        return false;
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.P1 || super.verifyDrawable(drawable);
+    @Override // android.content.ServiceConnection
+    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+        go5 eo5Var;
+        if (this.b.a) {
+            Log.d("SAVerificationClientS", "onServiceConnected");
+        }
+        int i = fo5.a;
+        if (iBinder == null) {
+            eo5Var = null;
+        } else {
+            IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.search.verification.api.ISearchActionVerificationService");
+            eo5Var = queryLocalInterface instanceof go5 ? (go5) queryLocalInterface : new eo5(iBinder);
+        }
+        this.a = eo5Var;
+    }
+
+    @Override // android.content.ServiceConnection
+    public final void onServiceDisconnected(ComponentName componentName) {
+        this.a = null;
+        if (this.b.a) {
+            Log.d("SAVerificationClientS", "onServiceDisconnected");
+        }
     }
 }

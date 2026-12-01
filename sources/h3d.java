@@ -1,34 +1,85 @@
 // default package
 
-import java.util.LinkedHashMap;
-import java.util.Map;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public class h3d {
-    public final String a;
-    public final LinkedHashMap b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final class h3d {
+    public final int a;
+    public boolean b;
+    public boolean c;
+    public String d;
+    public float e;
+    public boolean f;
+    public boolean g;
+    public TLRPC.WebPage h;
+    public boolean i;
+    public TLRPC.TL_webPage j;
+    public int k;
+    public cn1 l;
+    public final ArrayList m = new ArrayList();
 
-    public h3d(String str) {
-        if (!a5f.a(str)) {
-            wd6.i("'name' is not a valid token.");
-            throw null;
-        }
-        this.a = str;
-        this.b = new LinkedHashMap();
+    public h3d(int i) {
+        this.a = i;
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder(this.a);
-        for (Map.Entry entry : this.b.entrySet()) {
-            sb.append("; ");
-            sb.append((String) entry.getKey());
-            String str = (String) entry.getValue();
-            if (str != null && str.length() != 0) {
-                sb.append("=");
-                sb.append(str);
-            }
+    public final void a() {
+        cn1 cn1Var;
+        if (this.c) {
+            return;
         }
-        return sb.toString();
+        this.c = true;
+        if (!this.g) {
+            ConnectionsManager.getInstance(this.a).cancelRequest(this.k, true);
+        }
+        if (this.i || (cn1Var = this.l) == null) {
+            return;
+        }
+        cn1Var.run();
+    }
+
+    public final TLRPC.WebPage b() {
+        TLRPC.WebPage webPage;
+        if (!vja.t0 && (webPage = this.h) != null) {
+            return webPage;
+        }
+        TLRPC.TL_webPage tL_webPage = this.j;
+        if (tL_webPage != null) {
+            return tL_webPage;
+        }
+        return null;
+    }
+
+    public final void c() {
+        ArrayList arrayList = this.m;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((Runnable) obj).run();
+        }
+    }
+
+    public final void d(yv0 yv0Var) {
+        if (this.c) {
+            return;
+        }
+        TLRPC.TL_webPage tL_webPage = this.j;
+        if (tL_webPage != null) {
+            j3d.o(tL_webPage);
+            this.j = null;
+        }
+        this.i = false;
+        this.d = yv0Var.getUrl();
+        this.e = yv0Var.getProgress();
+        this.f = yv0Var.b;
+        cn1 cn1Var = this.l;
+        if (cn1Var != null) {
+            cn1Var.run();
+        }
+        this.l = j3d.e(yv0Var, new g3d(this, (byte) 1));
     }
 }

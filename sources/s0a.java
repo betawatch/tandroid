@@ -1,16 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class s0a extends lc3 {
-    public final /* synthetic */ mj3 F;
+import android.view.View;
 
-    public s0a(mj3 mj3Var) {
-        this.F = mj3Var;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class s0a implements View.OnClickListener {
+    public final /* synthetic */ zx0 a;
+
+    public s0a(zx0 zx0Var) {
+        this.a = zx0Var;
     }
 
-    @Override // lc3
-    public final void P(ub9 ub9Var) {
-        this.F.invalidate();
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        t0a t0aVar = (t0a) this.a.d;
+        for (int i = 0; i < t0aVar.e.size(); i++) {
+            a87 a87Var = (a87) t0aVar.e.get(i);
+            boolean z = t0aVar.I;
+            int i2 = bgc.t0;
+            if (z) {
+                vd4.H(k5.a(i2).a).g(a87Var.F0());
+            } else {
+                vd4.H(k5.a(i2).a).Z(a87Var.F0(), a87Var, 0, 0);
+                tr3.q(t0aVar.d).y();
+            }
+        }
+        t0aVar.d(true);
     }
 }

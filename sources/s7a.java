@@ -1,57 +1,39 @@
 // default package
 
 import android.content.Context;
-import android.graphics.drawable.GradientDrawable;
-import android.view.GestureDetector;
-import android.view.animation.OvershootInterpolator;
-import android.widget.Scroller;
-import java.util.ArrayList;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class s7a extends z6a {
-    public final /* synthetic */ jgb O;
-    public final /* synthetic */ y7a P;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class s7a extends FrameLayout {
+    public final ysb a;
+    public final TextView b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public s7a(y7a y7aVar, jgb jgbVar, Context context) {
+    public s7a(Context context, ysb ysbVar) {
         super(context);
-        this.P = y7aVar;
-        this.O = jgbVar;
-        this.x = -1;
-        this.F = new ArrayList();
-        this.G = new ArrayList();
-        this.H = new ArrayList();
-        this.J = new GestureDetector(new x6a(this));
-        this.d = new Scroller(context, new OvershootInterpolator());
-        this.I = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0, fn2.o(-16777216, lq7.p2)});
+        this.a = ysbVar;
+        aub.h(ctb.e7, ysbVar, this);
+        TextView textView = new TextView(getContext());
+        this.b = textView;
+        et2.s(textView, 1, 14.0f);
+        aub.X(textView, ctb.f7, ysbVar);
+        textView.setGravity((ve6.a0 ? 5 : 3) | 16);
+        addView(textView, uxe.d(-1, -1.0f, (ve6.a0 ? 5 : 3) | 48, 16.0f, 0.0f, 16.0f, 0.0f));
     }
 
-    @Override // z6a
-    public final void b(int i) {
-        fgb fgbVar;
-        y7a y7aVar = this.P;
-        t7a t7aVar = y7aVar.F;
-        if (y7aVar.x) {
-            return;
-        }
-        if (t7aVar.getCurrentItem() != i) {
-            try {
-                t7aVar.x(i, false);
-            } catch (Throwable th) {
-                ed4.g(th, true);
-                t7aVar.getAdapter().g();
-                t7aVar.x(i, false);
-            }
-        }
-        jgb jgbVar = this.O;
-        if (jgbVar.O0 == null || (fgbVar = jgbVar.u0) == null) {
-            return;
-        }
-        if (i < 10) {
-            fgbVar.j(false);
-        } else if (i >= this.F.size() - 10) {
-            jgbVar.u0.j(true);
-        }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(32.0f), TLObject.FLAG_30));
+    }
+
+    public void setLetter(CharSequence charSequence) {
+        this.b.setText(charSequence);
+    }
+
+    public void setTextColor(int i) {
+        aub.X(this.b, i, this.a);
     }
 }

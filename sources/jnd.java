@@ -1,131 +1,100 @@
 // default package
 
-import android.os.Parcel;
-import android.os.RemoteException;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.ActivityInfo;
+import android.content.pm.ResolveInfo;
+import android.content.res.XmlResourceParser;
+import android.os.Bundle;
+import android.util.Log;
+import java.util.ArrayList;
 import java.util.Iterator;
+import java.util.List;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class jnd implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ znd b;
-    public final /* synthetic */ int c;
+public abstract class jnd {
+    public static volatile ArrayList a;
+    public static final Object b = new Object();
 
-    public /* synthetic */ jnd(znd zndVar, int i, byte b) {
-        this.a = b;
-        this.b = zndVar;
-        this.c = i;
+    public static String a(XmlResourceParser xmlResourceParser, String str) {
+        String attributeValue = xmlResourceParser.getAttributeValue("http://schemas.android.com/apk/res/android", str);
+        return attributeValue == null ? xmlResourceParser.getAttributeValue(null, str) : attributeValue;
     }
 
-    private final void a() {
-        znd zndVar = this.b;
-        god godVar = zndVar.c;
-        godVar.y = -1;
-        godVar.z = -1;
-        godVar.u = null;
-        godVar.v = null;
-        godVar.w = 0.0d;
-        godVar.j();
-        godVar.x = false;
-        godVar.A = null;
-        god godVar2 = zndVar.c;
-        godVar2.G = (byte) 1;
-        int i = this.c;
-        synchronized (godVar2.F) {
-            Iterator it = zndVar.c.F.iterator();
+    public static oja b(XmlResourceParser xmlResourceParser) {
+        String a2 = a(xmlResourceParser, "targetClass");
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = new ArrayList();
+        while (true) {
+            int next = xmlResourceParser.next();
+            if (next != 1) {
+                if (next != 2) {
+                    if (next == 3 && xmlResourceParser.getName().equals("share-target")) {
+                        break;
+                    }
+                } else {
+                    String name = xmlResourceParser.getName();
+                    name.getClass();
+                    if (name.equals("data")) {
+                        a(xmlResourceParser, "scheme");
+                        a(xmlResourceParser, "host");
+                        a(xmlResourceParser, "port");
+                        a(xmlResourceParser, "path");
+                        a(xmlResourceParser, "pathPattern");
+                        a(xmlResourceParser, "pathPrefix");
+                        arrayList.add(new nja(a(xmlResourceParser, "mimeType")));
+                    } else if (name.equals("category")) {
+                        arrayList2.add(a(xmlResourceParser, "name"));
+                    }
+                }
+            } else {
+                break;
+            }
+        }
+        if (arrayList.isEmpty() || a2 == null || arrayList2.isEmpty()) {
+            return null;
+        }
+        return new oja((nja[]) arrayList.toArray(new nja[arrayList.size()]), a2, (String[]) arrayList2.toArray(new String[arrayList2.size()]));
+    }
+
+    public static ArrayList c(Context context) {
+        oja b2;
+        ArrayList arrayList = new ArrayList();
+        Intent intent = new Intent("android.intent.action.MAIN");
+        intent.addCategory("android.intent.category.LAUNCHER");
+        intent.setPackage(context.getPackageName());
+        List<ResolveInfo> queryIntentActivities = context.getPackageManager().queryIntentActivities(intent, 128);
+        if (queryIntentActivities != null) {
+            Iterator<ResolveInfo> it = queryIntentActivities.iterator();
             while (it.hasNext()) {
-                nhd nhdVar = ((red) it.next()).a.e;
-                if (nhdVar != null) {
-                    try {
-                        gt2 gt2Var = new gt2(i, null, null);
-                        chd chdVar = (chd) nhdVar;
-                        Parcel R = chdVar.R();
-                        ppd.c(R, gt2Var);
-                        chdVar.V(R, 3);
-                    } catch (RemoteException e) {
-                        od1.m.a(e, "Unable to call %s on %s.", "onDisconnected", nhd.class.getSimpleName());
+                ActivityInfo activityInfo = it.next().activityInfo;
+                Bundle bundle = activityInfo.metaData;
+                if (bundle != null && bundle.containsKey("android.app.shortcuts")) {
+                    ArrayList arrayList2 = new ArrayList();
+                    XmlResourceParser loadXmlMetaData = activityInfo.loadXmlMetaData(context.getPackageManager(), "android.app.shortcuts");
+                    if (loadXmlMetaData == null) {
+                        x22.d(activityInfo.name, "Failed to open android.app.shortcuts meta-data resource of ");
+                        return null;
                     }
-                }
-            }
-        }
-        zndVar.c.h();
-        god godVar3 = zndVar.c;
-        ea6 ea6Var = h44.I(godVar3.g, godVar3.l, "castDeviceControllerListenerKey").b;
-        r0f.i(ea6Var, "Key must not be null");
-        godVar3.c(ea6Var, 8415);
-    }
-
-    private final void b() {
-        znd zndVar = this.b;
-        int i = this.c;
-        god godVar = zndVar.c;
-        if (i == 0) {
-            godVar.G = (byte) 2;
-            godVar.n = true;
-            godVar.o = true;
-            synchronized (godVar.F) {
-                Iterator it = zndVar.c.F.iterator();
-                while (it.hasNext()) {
-                    ((red) it.next()).a();
-                }
-            }
-            return;
-        }
-        godVar.G = (byte) 1;
-        synchronized (godVar.F) {
-            Iterator it2 = zndVar.c.F.iterator();
-            while (it2.hasNext()) {
-                nhd nhdVar = ((red) it2.next()).a.e;
-                if (nhdVar != null) {
-                    try {
-                        gt2 gt2Var = new gt2(i, null, null);
-                        chd chdVar = (chd) nhdVar;
-                        Parcel R = chdVar.R();
-                        ppd.c(R, gt2Var);
-                        chdVar.V(R, 3);
-                    } catch (RemoteException e) {
-                        od1.m.a(e, "Unable to call %s on %s.", "onConnectionFailed", nhd.class.getSimpleName());
-                    }
-                }
-            }
-        }
-        zndVar.c.h();
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                a();
-                return;
-            case 1:
-                b();
-                return;
-            case 2:
-                this.b.c.E.b(this.c);
-                return;
-            default:
-                znd zndVar = this.b;
-                god godVar = zndVar.c;
-                godVar.G = (byte) 3;
-                int i = this.c;
-                synchronized (godVar.F) {
-                    Iterator it = zndVar.c.F.iterator();
-                    while (it.hasNext()) {
-                        nhd nhdVar = ((red) it.next()).a.e;
-                        if (nhdVar != null) {
-                            try {
-                                chd chdVar = (chd) nhdVar;
-                                Parcel R = chdVar.R();
-                                R.writeInt(i);
-                                chdVar.V(R, 2);
-                            } catch (RemoteException e) {
-                                od1.m.a(e, "Unable to call %s on %s.", "onConnectionSuspended", nhd.class.getSimpleName());
+                    while (true) {
+                        try {
+                            int next = loadXmlMetaData.next();
+                            if (next == 1) {
+                                break;
                             }
+                            if (next == 2 && loadXmlMetaData.getName().equals("share-target") && (b2 = b(loadXmlMetaData)) != null) {
+                                arrayList2.add(b2);
+                            }
+                        } catch (Exception e) {
+                            Log.e("ShareTargetXmlParser", "Failed to parse the Xml resource: ", e);
                         }
                     }
+                    loadXmlMetaData.close();
+                    arrayList.addAll(arrayList2);
                 }
-                return;
+            }
         }
+        return arrayList;
     }
 }

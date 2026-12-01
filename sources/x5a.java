@@ -1,87 +1,157 @@
 // default package
 
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import android.animation.ValueAnimator;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import android.view.WindowManager;
+import android.widget.PopupWindow;
+import java.lang.reflect.Field;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class x5a implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ a8 b;
-    public final /* synthetic */ a8 c;
-    public final /* synthetic */ a8 d;
-    public final /* synthetic */ a8 e;
-    public final /* synthetic */ a8 f;
-    public final /* synthetic */ boolean h;
-    public final /* synthetic */ a8 n;
-    public final /* synthetic */ a8 r;
-    public final /* synthetic */ Object s;
+public abstract class x5a extends PopupWindow {
+    public static final Field c;
+    public static final e8 d = new e8();
+    public final ViewTreeObserver.OnScrollChangedListener a;
+    public ViewTreeObserver b;
 
-    public /* synthetic */ x5a(a8 a8Var, v0b v0bVar, a8 a8Var2, a8 a8Var3, a8 a8Var4, a8 a8Var5, boolean z, a8 a8Var6, a8 a8Var7) {
-        this.b = a8Var;
-        this.s = v0bVar;
-        this.c = a8Var2;
-        this.d = a8Var3;
-        this.e = a8Var4;
-        this.f = a8Var5;
-        this.h = z;
-        this.n = a8Var6;
-        this.r = a8Var7;
+    static {
+        Field field = null;
+        try {
+            field = PopupWindow.class.getDeclaredField("mOnScrollChangedListener");
+            field.setAccessible(true);
+        } catch (NoSuchFieldException unused) {
+        }
+        c = field;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        a8 a8Var = this.r;
-        a8 a8Var2 = this.n;
-        boolean z = this.h;
-        a8 a8Var3 = this.f;
-        a8 a8Var4 = this.e;
-        a8 a8Var5 = this.d;
-        a8 a8Var6 = this.c;
-        Object obj = this.s;
-        a8 a8Var7 = this.b;
-        switch (b) {
-            case 0:
-                v0b v0bVar = ((y5a) obj).c.T1;
-                a8Var7.j(xd6.M0(v0bVar.e ? 2131750148 : 2131750149, null), v0bVar.e ? R.drawable.menu_sort_value : R.drawable.menu_sort_date, null);
-                a8Var6.setChecked(TLObject.hasFlag(v0bVar.g, 1));
-                a8Var5.setChecked(TLObject.hasFlag(v0bVar.g, 2));
-                a8Var4.setChecked(TLObject.hasFlag(v0bVar.g, 4));
-                a8Var3.setChecked(TLObject.hasFlag(v0bVar.g, 8));
-                if (z) {
-                    a8Var2.setChecked(TLObject.hasFlag(v0bVar.g, 256));
-                    a8Var.setChecked(TLObject.hasFlag(v0bVar.g, 512));
-                    break;
-                }
-                break;
-            default:
-                v0b v0bVar2 = (v0b) obj;
-                if (a8Var7 != null) {
-                    a8Var7.j(xd6.M0(v0bVar2.e ? 2131750148 : 2131750149, null), v0bVar2.e ? R.drawable.menu_sort_value : R.drawable.menu_sort_date, null);
-                }
-                a8Var6.setChecked(TLObject.hasFlag(v0bVar2.g, 1));
-                a8Var5.setChecked(TLObject.hasFlag(v0bVar2.g, 2));
-                a8Var4.setChecked(TLObject.hasFlag(v0bVar2.g, 4));
-                a8Var3.setChecked(TLObject.hasFlag(v0bVar2.g, 8));
-                if (z) {
-                    a8Var2.setChecked(TLObject.hasFlag(v0bVar2.g, 256));
-                    a8Var.setChecked(TLObject.hasFlag(v0bVar2.g, 512));
-                    break;
-                }
-                break;
+    public x5a(h6a h6aVar) {
+        super(h6aVar, -2, -2);
+        setFocusable(true);
+        setAnimationStyle(0);
+        setOutsideTouchable(true);
+        setClippingEnabled(true);
+        setInputMethodMode(0);
+        setSoftInputMode(4);
+        Field field = c;
+        if (field != null) {
+            try {
+                this.a = (ViewTreeObserver.OnScrollChangedListener) field.get(this);
+                field.set(this, d);
+            } catch (Exception unused) {
+                this.a = null;
+            }
         }
     }
 
-    public /* synthetic */ x5a(y5a y5aVar, a8 a8Var, a8 a8Var2, a8 a8Var3, a8 a8Var4, a8 a8Var5, boolean z, a8 a8Var6, a8 a8Var7) {
-        this.s = y5aVar;
-        this.b = a8Var;
-        this.c = a8Var2;
-        this.d = a8Var3;
-        this.e = a8Var4;
-        this.f = a8Var5;
-        this.h = z;
-        this.n = a8Var6;
-        this.r = a8Var7;
+    public final void a() {
+        View rootView = getContentView().getRootView();
+        WindowManager windowManager = (WindowManager) getContentView().getContext().getSystemService("window");
+        WindowManager.LayoutParams layoutParams = (WindowManager.LayoutParams) rootView.getLayoutParams();
+        layoutParams.flags |= 2;
+        layoutParams.dimAmount = 0.2f;
+        windowManager.updateViewLayout(rootView, layoutParams);
+    }
+
+    public final /* synthetic */ void b() {
+        super.dismiss();
+    }
+
+    public final void c(View view) {
+        if (getContentView() instanceof h6a) {
+            ((h6a) getContentView()).r(new w5a(this, (byte) 0));
+        }
+        ViewTreeObserver.OnScrollChangedListener onScrollChangedListener = this.a;
+        if (onScrollChangedListener != null) {
+            ViewTreeObserver viewTreeObserver = view.getWindowToken() != null ? view.getViewTreeObserver() : null;
+            ViewTreeObserver viewTreeObserver2 = this.b;
+            if (viewTreeObserver != viewTreeObserver2) {
+                if (viewTreeObserver2 != null && viewTreeObserver2.isAlive()) {
+                    this.b.removeOnScrollChangedListener(onScrollChangedListener);
+                }
+                this.b = viewTreeObserver;
+                if (viewTreeObserver != null) {
+                    viewTreeObserver.addOnScrollChangedListener(onScrollChangedListener);
+                }
+            }
+        }
+    }
+
+    @Override // android.widget.PopupWindow
+    public void dismiss() {
+        if (!(getContentView() instanceof h6a)) {
+            super.dismiss();
+            return;
+        }
+        h6a h6aVar = (h6a) getContentView();
+        byte b = 1;
+        w5a w5aVar = new w5a(this, (byte) 1);
+        Integer num = h6aVar.a2;
+        if (num != null) {
+            h6a.e2.put(num, h6aVar.s0.d0());
+        }
+        ValueAnimator valueAnimator = h6aVar.X1;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            h6aVar.X1 = null;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        h6aVar.X1 = ofFloat;
+        ofFloat.addUpdateListener(new j4a(h6aVar, b));
+        h6aVar.X1.addListener(new ji8(h6aVar, w5aVar, (byte) 14));
+        h6aVar.X1.setDuration(200L);
+        h6aVar.X1.setInterpolator(q53.h);
+        h6aVar.X1.start();
+        y4a y4aVar = h6aVar.g0;
+        if (y4aVar != null) {
+            gl.u1(y4aVar.h);
+        }
+        View rootView = getContentView().getRootView();
+        WindowManager windowManager = (WindowManager) getContentView().getContext().getSystemService("window");
+        if (rootView.getLayoutParams() == null || !(rootView.getLayoutParams() instanceof WindowManager.LayoutParams)) {
+            return;
+        }
+        WindowManager.LayoutParams layoutParams = (WindowManager.LayoutParams) rootView.getLayoutParams();
+        try {
+            int i = layoutParams.flags;
+            if ((i & 2) != 0) {
+                layoutParams.flags = i & (-3);
+                layoutParams.dimAmount = 0.0f;
+                windowManager.updateViewLayout(rootView, layoutParams);
+            }
+        } catch (Exception unused) {
+        }
+    }
+
+    @Override // android.widget.PopupWindow
+    public final void showAsDropDown(View view) {
+        super.showAsDropDown(view);
+        c(view);
+    }
+
+    @Override // android.widget.PopupWindow
+    public final void showAtLocation(View view, int i, int i2, int i3) {
+        ViewTreeObserver viewTreeObserver;
+        super.showAtLocation(view, i, i2, i3);
+        ViewTreeObserver.OnScrollChangedListener onScrollChangedListener = this.a;
+        if (onScrollChangedListener == null || (viewTreeObserver = this.b) == null) {
+            return;
+        }
+        if (viewTreeObserver.isAlive()) {
+            this.b.removeOnScrollChangedListener(onScrollChangedListener);
+        }
+        this.b = null;
+    }
+
+    @Override // android.widget.PopupWindow
+    public final void showAsDropDown(View view, int i, int i2) {
+        super.showAsDropDown(view, i, i2);
+        c(view);
+    }
+
+    @Override // android.widget.PopupWindow
+    public final void showAsDropDown(View view, int i, int i2, int i3) {
+        super.showAsDropDown(view, i, i2, i3);
+        c(view);
     }
 }

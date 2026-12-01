@@ -1,126 +1,98 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes3.dex */
-public final class ol9 implements xp9 {
-    public final /* synthetic */ em9 a;
+public final class ol9 extends Drawable {
+    public final Context a;
+    public final Drawable b;
+    public Drawable c;
+    public int d;
+    public int e;
+    public Drawable f;
+    public boolean g;
 
-    public ol9(em9 em9Var) {
-        this.a = em9Var;
+    public ol9(Context context, int i) {
+        Drawable e = m00.e(context, i);
+        this.d = ctb.d6;
+        this.g = true;
+        this.a = context;
+        this.b = e;
     }
 
-    public final int a(mk0 mk0Var) {
-        int i;
-        ArrayList arrayList = this.a.t3;
-        int indexOf = arrayList.indexOf(mk0Var);
-        return hl.M((indexOf < 0 || (i = indexOf + 1) >= arrayList.size() || ((mk0) arrayList.get(i)).c <= 0) ? 11.0f : 5.0f);
-    }
-
-    public final int b(mk0 mk0Var) {
-        ArrayList arrayList = this.a.t3;
-        int indexOf = arrayList.indexOf(mk0Var);
-        return hl.M((indexOf <= 0 || ((mk0) arrayList.get(indexOf + (-1))).c <= 0) ? 8.0f : 2.0f);
-    }
-
-    public final void c(mk0 mk0Var, int i) {
-        em9 em9Var = this.a;
-        cm9 cm9Var = em9Var.p3;
-        if (i == 7) {
-            em9Var.X4(mk0Var, new TL_iv.pageBlockButtonRow(), 0, 0, false, false);
-        }
-        em9Var.j4 = null;
-        em9Var.k4 = mk0Var;
-        rk9 rk9Var = em9Var.R3;
-        if (rk9Var != null) {
-            rk9Var.d();
-        }
-        if (mk0Var != null) {
-            aq9.c(mk0Var.b, "");
-            View F1 = em9Var.F1(mk0Var);
-            if (F1 instanceof aq9) {
-                ((aq9) F1).getEditText().setTextSilently("");
-            }
-        }
-        rk9 rk9Var2 = em9Var.R3;
-        if (rk9Var2 != null) {
-            rk9Var2.h();
-        }
-        switch (i) {
-            case 1:
-                cm9Var.f(3);
-                break;
-            case 2:
-                cm9Var.f(6);
-                break;
-            case 3:
-                c82.W(em9Var.getContext(), "", new hl9(em9Var, (byte) 0), em9Var.o3);
-                break;
-            case 4:
-            case 5:
-                cm9Var.f(1);
-                break;
-            case 6:
-                em9Var.s3();
-                break;
-        }
-    }
-
-    public final void d(mk0 mk0Var, TL_iv.PageBlock pageBlock, int i, int i2, boolean z, boolean z2) {
-        boolean z3 = pageBlock instanceof TL_iv.pageBlockBlockquote;
-        em9 em9Var = this.a;
-        if (!z3) {
-            em9Var.X4(mk0Var, pageBlock, i, i2, z, z2);
+    public final void a(boolean z) {
+        if (this.g == z) {
             return;
         }
-        if (mk0Var == null) {
-            mk0Var = em9Var.d5();
+        this.g = z;
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        int centerX = bounds.centerX();
+        int centerY = bounds.centerY();
+        Drawable drawable = this.b;
+        drawable.setBounds(pp1.A(2, centerX, drawable), pp1.y(2, centerY, drawable), pp1.w(2, centerX, drawable), pp1.i(2, centerY, drawable));
+        drawable.draw(canvas);
+        if (this.g) {
+            int M = gl.M(9.0f) + centerX;
+            int M2 = gl.M(9.0f) + centerY;
+            int w0 = ctb.w0(null, this.d, false);
+            Drawable drawable2 = this.c;
+            Context context = this.a;
+            if (drawable2 == null) {
+                Drawable e = m00.e(context, R.drawable.star_premium_cutout);
+                this.c = e;
+                this.e = w0;
+                e.setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.SRC_IN));
+            }
+            if (w0 != this.e) {
+                Drawable drawable3 = this.c;
+                this.e = w0;
+                drawable3.setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.SRC_IN));
+            }
+            if (this.f == null) {
+                this.f = m00.e(context, R.drawable.star_premium);
+            }
+            this.c.setBounds(M - gl.M(9.0f), M2 - gl.M(9.0f), gl.M(9.0f) + M, gl.M(9.0f) + M2);
+            this.c.draw(canvas);
+            this.f.setBounds(M - gl.M(9.0f), M2 - gl.M(9.0f), gl.M(9.0f) + M, gl.M(9.0f) + M2);
+            this.f.draw(canvas);
         }
-        if (mk0Var != null) {
-            ArrayList arrayList = mk0Var.k;
-            if (em9Var.t3.indexOf(mk0Var) < 0 || em9.w3(mk0Var) || mk0Var.i) {
-                return;
-            }
-            rk9 rk9Var = em9Var.R3;
-            if (rk9Var != null) {
-                rk9Var.d();
-            }
-            boolean z4 = arrayList.isEmpty() && !aq9.n(mk0Var.b);
-            if (z4) {
-                TL_iv.pageBlockBlockquote pageblockblockquote = new TL_iv.pageBlockBlockquote();
-                pageblockblockquote.caption = new TL_iv.textEmpty();
-                mk0Var.b = pageblockblockquote;
-            } else {
-                if (aq9.n(mk0Var.b)) {
-                    long a = dj9.a();
-                    TL_iv.RichText h = aq9.h(mk0Var.b);
-                    if (h != null && !(h instanceof TL_iv.textEmpty)) {
-                        em9Var.u3.put(Long.valueOf(a), h);
-                    }
-                    arrayList.add(Long.valueOf(a));
-                }
-                mk0Var.b = new TL_iv.pageBlockParagraph();
-                arrayList.add(Long.valueOf(dj9.a()));
-            }
-            em9Var.w4();
-            if (z4 && (em9Var.findFocus() instanceof tj9)) {
-                em9Var.W1();
-                rk9 rk9Var2 = em9Var.R3;
-                if (rk9Var2 != null) {
-                    rk9Var2.h();
-                }
-                em9Var.c3(mk0Var);
-                return;
-            }
-            em9Var.g3.O(false);
-            rk9 rk9Var3 = em9Var.R3;
-            if (rk9Var3 != null) {
-                rk9Var3.h();
-            }
-            em9Var.post(new il9(em9Var, mk0Var, (byte) 5));
-        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return Math.max(gl.M(38.0f), this.b.getIntrinsicHeight());
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return Math.max(gl.M(38.0f), this.b.getIntrinsicWidth());
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return this.b.getOpacity();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.b.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.b.setColorFilter(colorFilter);
     }
 }

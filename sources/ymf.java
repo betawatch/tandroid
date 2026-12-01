@@ -1,26 +1,65 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class ymf extends cnf {
-    @Override // cnf
-    public final byte h(int i) {
-        if (((47 - (i + 1)) | i) >= 0) {
-            return this.b[i];
-        }
-        if (i < 0) {
-            throw new ArrayIndexOutOfBoundsException(jl9.j(i, "Index < 0: "));
-        }
-        throw new ArrayIndexOutOfBoundsException(se4.o(i, "Index > length: ", ", 47"));
+public final class ymf extends c4 {
+    public static final Parcelable.Creator<ymf> CREATOR = new kaf(26);
+    public final String a;
+    public final String b;
+    public final boolean c;
+    public final int d;
+    public final boolean e;
+    public final String f;
+    public final eaf[] h;
+    public final String n;
+    public final ppf r;
+
+    public ymf(String str, String str2, boolean z, int i, boolean z2, String str3, eaf[] eafVarArr, String str4, ppf ppfVar) {
+        this.a = str;
+        this.b = str2;
+        this.c = z;
+        this.d = i;
+        this.e = z2;
+        this.f = str3;
+        this.h = eafVarArr;
+        this.n = str4;
+        this.r = ppfVar;
     }
 
-    @Override // cnf
-    public final byte i(int i) {
-        return this.b[i];
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof ymf)) {
+            return false;
+        }
+        ymf ymfVar = (ymf) obj;
+        return this.c == ymfVar.c && this.d == ymfVar.d && this.e == ymfVar.e && r0f.a(this.a, ymfVar.a) && r0f.a(this.b, ymfVar.b) && r0f.a(this.f, ymfVar.f) && r0f.a(this.n, ymfVar.n) && r0f.a(this.r, ymfVar.r) && Arrays.equals(this.h, ymfVar.h);
     }
 
-    @Override // cnf
-    public final int j() {
-        return 47;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, Boolean.valueOf(this.c), Integer.valueOf(this.d), Boolean.valueOf(this.e), this.f, Integer.valueOf(Arrays.hashCode(this.h)), this.n, this.r});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        x3f.l(parcel, 1, this.a);
+        x3f.l(parcel, 2, this.b);
+        x3f.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        x3f.q(parcel, 4, 4);
+        parcel.writeInt(this.d);
+        x3f.q(parcel, 5, 4);
+        parcel.writeInt(this.e ? 1 : 0);
+        x3f.l(parcel, 6, this.f);
+        x3f.o(parcel, 7, this.h, i);
+        x3f.l(parcel, 11, this.n);
+        x3f.k(parcel, 12, this.r, i);
+        x3f.s(parcel, r);
     }
 }

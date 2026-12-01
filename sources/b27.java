@@ -1,7 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import java.util.List;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public interface b27 {
-    void a(rg0 rg0Var, xvb xvbVar);
+public final /* synthetic */ class b27 implements q27, r27, ru2 {
+    public final /* synthetic */ w27 a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+
+    public /* synthetic */ b27(w27 w27Var, int i, int i2) {
+        this.a = w27Var;
+        this.b = i;
+        this.c = i2;
+    }
+
+    @Override // ru2
+    public final void accept(Object obj) {
+        w27 w27Var = this.a;
+        ((c17) w27Var.a.get()).getClass();
+        u27 u27Var = w27Var.n;
+        if (u27Var != null) {
+            u27Var.setFixedSize(this.b, this.c);
+        }
+    }
+
+    @Override // r27
+    public final void b(cl8 cl8Var, b07 b07Var, List list) {
+        w27 w27Var = this.a;
+        cl8Var.r0(list, w27Var.f(b07Var, cl8Var, this.b), w27Var.f(b07Var, cl8Var, this.c));
+    }
+
+    @Override // q27
+    public final void f(cl8 cl8Var, b07 b07Var) {
+        w27 w27Var = this.a;
+        cl8Var.P(w27Var.f(b07Var, cl8Var, this.b), w27Var.f(b07Var, cl8Var, this.c));
+    }
 }

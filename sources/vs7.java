@@ -1,117 +1,202 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.NotificationsCustomSettingsActivity;
+import android.animation.ValueAnimator;
+import android.graphics.RectF;
+import android.widget.TextView;
+import org.telegram.ui.PasscodeActivity;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.Stories.ProfileStoriesView;
+import org.telegram.ui.v;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class vs7 extends qa9 {
-    public final Context c;
-    public ArrayList d = new ArrayList();
-    public ArrayList e = new ArrayList();
-    public us7 f;
-    public final jz9 h;
-    public final /* synthetic */ NotificationsCustomSettingsActivity n;
+public final /* synthetic */ class vs7 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public vs7(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity, Context context) {
-        this.n = notificationsCustomSettingsActivity;
-        this.c = context;
-        jz9 jz9Var = new jz9(true);
-        this.h = jz9Var;
-        jz9Var.a = new fp6(this, (byte) 19);
+    public /* synthetic */ vs7(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // qa9
-    public final boolean D(ub9 ub9Var) {
-        return true;
-    }
-
-    public final Object E(int i) {
-        ArrayList arrayList = this.h.e;
-        if (i >= 0 && i < this.d.size()) {
-            return this.d.get(i);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ws7 ws7Var = (ws7) obj;
+                ws7Var.f = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
+                ws7Var.invalidate();
+                break;
+            case 1:
+                iz7 iz7Var = (iz7) obj;
+                iz7Var.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                iz7Var.invalidate();
+                break;
+            case 2:
+                xz7 xz7Var = (xz7) obj;
+                xz7Var.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xz7Var.invalidate();
+                break;
+            case 3:
+                PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                passcodeActivity.w.setAlpha(floatValue);
+                passcodeActivity.w.setTranslationY((1.0f - floatValue) * gl.M(230.0f) * 0.75f);
+                passcodeActivity.fragmentView.requestLayout();
+                break;
+            case 4:
+                o38 o38Var = ((h38) obj).d;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                o38Var.b0 = floatValue2;
+                o38Var.h(floatValue2);
+                break;
+            case 5:
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                TextView[] textViewArr = ((ua8) obj).c;
+                textViewArr[0].setAlpha(floatValue3);
+                float f = 1.0f - floatValue3;
+                textViewArr[0].setTranslationY((-gl.M(4.0f)) * f);
+                textViewArr[1].setAlpha(f);
+                textViewArr[1].setTranslationY(floatValue3 * gl.M(4.0f));
+                break;
+            case 6:
+                ((mc8) obj).a();
+                break;
+            case 7:
+                PhotoViewer photoViewer = ((vg8) obj).d;
+                photoViewer.U1.k0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                photoViewer.U1.invalidate();
+                break;
+            case 8:
+                PhotoViewer photoViewer2 = ((vg8) obj).d;
+                photoViewer2.U1.k0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                photoViewer2.U1.invalidate();
+                break;
+            case 9:
+                ((PhotoViewer) ((xg8) obj).b).U1.scrollTo(0, ((Integer) valueAnimator.getAnimatedValue()).intValue());
+                break;
+            case 10:
+                PhotoViewer photoViewer3 = ((v) obj).r;
+                photoViewer3.l6 = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                photoViewer3.H0();
+                break;
+            case 11:
+                ((lh8) obj).setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 12:
+                ri8 ri8Var = (ri8) obj;
+                ri8Var.A = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ri8Var.f();
+                break;
+            case 13:
+                cj8 cj8Var = (cj8) obj;
+                cj8Var.y = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                cj8Var.invalidate();
+                break;
+            case 14:
+                ln2 ln2Var = (ln2) obj;
+                ln2Var.y = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ln2Var.invalidate();
+                break;
+            case 15:
+                ep8 ep8Var = (ep8) obj;
+                ep8Var.P = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ep8Var.f.invalidate();
+                cp8 cp8Var = ep8Var.h;
+                if (cp8Var != null) {
+                    cp8Var.invalidate();
+                    break;
+                }
+                break;
+            case 16:
+                zq8 zq8Var = (zq8) obj;
+                zq8Var.getClass();
+                zq8Var.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zq8Var.e();
+                break;
+            case 17:
+                yq8 yq8Var = (yq8) obj;
+                yq8Var.w = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                yq8Var.invalidate();
+                break;
+            case 18:
+                mpc mpcVar = (mpc) obj;
+                mpcVar.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                int M = (gl.q.x - gl.M(36.0f)) - gl.M(52.0f);
+                vs8 vs8Var = mpcVar.c;
+                vs8Var.getLayoutParams().width = gl.M(52.0f) + ((int) (M * mpcVar.F));
+                vs8Var.requestLayout();
+                break;
+            case 19:
+                ((su8) obj).G.a.invalidate();
+                break;
+            case 20:
+                ProfileActivity profileActivity = ((yv8) obj).y2;
+                RectF rectF = ProfileActivity.Z6;
+                profileActivity.I3();
+                break;
+            case 21:
+                pw8 pw8Var = (pw8) obj;
+                float[] fArr = pw8Var.n;
+                float animatedFraction = valueAnimator.getAnimatedFraction();
+                pw8Var.G = animatedFraction;
+                pw8Var.e(true, gl.T1(animatedFraction, fArr));
+                break;
+            case 22:
+                qw8 qw8Var = (qw8) obj;
+                float T1 = gl.T1(valueAnimator.getAnimatedFraction(), qw8Var.e);
+                ProfileActivity profileActivity2 = qw8Var.n;
+                rqa rqaVar = profileActivity2.U0;
+                if (rqaVar != null && !profileActivity2.q2) {
+                    float f2 = 1.0f - T1;
+                    rqaVar.setScaleX(f2);
+                    profileActivity2.U0.setScaleY(f2);
+                    profileActivity2.U0.setAlpha(f2);
+                }
+                qw8Var.setScaleX(T1);
+                qw8Var.setScaleY(T1);
+                qw8Var.setAlpha(T1);
+                break;
+            case 23:
+                rx8 rx8Var = (rx8) obj;
+                rx8Var.I.E = gl.S1(rx8Var.K, 0.0f, valueAnimator.getAnimatedFraction());
+                break;
+            case 24:
+                yz8 yz8Var = (yz8) obj;
+                yz8Var.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                yz8Var.b();
+                break;
+            case 25:
+                ProfileStoriesView profileStoriesView = (ProfileStoriesView) obj;
+                int i = ProfileStoriesView.t0;
+                av8 av8Var = profileStoriesView.h;
+                float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                profileStoriesView.H = floatValue4;
+                av8Var.S = floatValue4;
+                av8Var.invalidate();
+                profileStoriesView.invalidate();
+                break;
+            case 26:
+                h29 h29Var = (h29) obj;
+                h29Var.E = gl.T1(valueAnimator.getAnimatedFraction(), h29Var.F);
+                h29Var.h.setTextColor(yn2.f(h29Var.E, ctb.w0(null, ctb.z6, false), ctb.w0(null, ctb.q6, false)));
+                break;
+            case 27:
+                a49 a49Var = (a49) obj;
+                a49Var.T = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                a49Var.invalidate();
+                break;
+            case 28:
+                ((j49) obj).d.setReveal(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            default:
+                u79 u79Var = (u79) obj;
+                u79Var.G = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                u79Var.invalidate();
+                break;
         }
-        int k = ls2.k(1, i, this.d);
-        if (k < 0 || k >= arrayList.size()) {
-            return null;
-        }
-        return arrayList.get(k);
-    }
-
-    public final void F(String str) {
-        if (this.f != null) {
-            Utilities.g.a(this.f);
-            this.f = null;
-        }
-        byte b = 0;
-        if (str != null) {
-            gp3 gp3Var = Utilities.g;
-            us7 us7Var = new us7(this, str, b);
-            this.f = us7Var;
-            gp3Var.d(us7Var, 300L);
-            return;
-        }
-        this.d.clear();
-        this.e.clear();
-        this.h.f(null, null);
-        jz9 jz9Var = this.h;
-        int i = this.n.s;
-        jz9Var.g(null, true, (i == 1 || i == 3) ? false : true, true, false, 0L, false, 0, 0);
-        f();
-    }
-
-    @Override // xa9
-    public final int b() {
-        int size = this.d.size();
-        ArrayList arrayList = this.h.e;
-        return !arrayList.isEmpty() ? arrayList.size() + 1 + size : size;
-    }
-
-    @Override // xa9
-    public final int d(int i) {
-        return i == this.d.size() ? 1 : 0;
-    }
-
-    @Override // xa9
-    public final void t(ub9 ub9Var, int i) {
-        int i2 = ub9Var.f;
-        View view = ub9Var.a;
-        if (i2 != 0) {
-            if (i2 != 1) {
-                return;
-            }
-            ((p75) view).setText(xd6.M0(2131754369, "AddToExceptions"));
-            return;
-        }
-        tec tecVar = (tec) view;
-        int size = this.d.size();
-        ArrayList arrayList = this.d;
-        if (i < size) {
-            tecVar.f((ys7) arrayList.get(i), (CharSequence) this.e.get(i), i != this.d.size() - 1);
-            tecVar.setAddButtonVisible(false);
-        } else {
-            int k = ls2.k(1, i, arrayList);
-            ArrayList arrayList2 = this.h.e;
-            tecVar.d((TLObject) arrayList2.get(k), null, xd6.M0(2131747611, "NotificationsOn"), k != arrayList2.size() - 1);
-            tecVar.setAddButtonVisible(true);
-        }
-    }
-
-    @Override // xa9
-    public final ub9 x(ViewGroup viewGroup, int i) {
-        View tecVar;
-        if (i != 0) {
-            tecVar = new p75(this.c, null);
-            tecVar.setBackgroundColor(0);
-            tecVar.setTag(-33024);
-        } else {
-            tecVar = new tec(4, 0, null, this.c, false, true);
-        }
-        return new ba9(tecVar);
     }
 }

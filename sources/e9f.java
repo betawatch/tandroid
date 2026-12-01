@@ -1,13 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class e9f {
-    public static final e9f c = new e9f();
-    public volatile Thread a;
-    public volatile e9f b;
+import org.xmlpull.v1.XmlPullParser;
 
-    public e9f() {
-        eef.f.b(this, Thread.currentThread());
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public abstract class e9f {
+    public static String a(XmlPullParser xmlPullParser, String str) {
+        int attributeCount = xmlPullParser.getAttributeCount();
+        for (int i = 0; i < attributeCount; i++) {
+            if (xmlPullParser.getAttributeName(i).equals(str)) {
+                return xmlPullParser.getAttributeValue(i);
+            }
+        }
+        return null;
+    }
+
+    public static boolean b(XmlPullParser xmlPullParser, String str) {
+        return xmlPullParser.getEventType() == 3 && xmlPullParser.getName().equals(str);
+    }
+
+    public static boolean c(XmlPullParser xmlPullParser, String str) {
+        return xmlPullParser.getEventType() == 2 && xmlPullParser.getName().equals(str);
     }
 }

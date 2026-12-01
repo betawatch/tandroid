@@ -1,42 +1,53 @@
 // default package
 
-import android.app.Activity;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import j$.util.Objects;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class gh1 extends f5a {
-    public final /* synthetic */ bh1 f2;
-    public final /* synthetic */ v4a[] g2;
-    public final /* synthetic */ yh1 h2;
+public final class gh1 extends ja {
+    public final String c;
+    public final TL_stories.Boost d;
+    public TL_stories.PrepaidGiveaway e;
+    public boolean f;
+    public final int g;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gh1(yh1 yh1Var, yh1 yh1Var2, Activity activity, Integer num, int i, trb trbVar, int i2, int i3, bh1 bh1Var, v4a[] v4aVarArr) {
-        super(yh1Var2, activity, true, num, i, true, trbVar, i2, i3);
-        this.h2 = yh1Var;
-        this.f2 = bh1Var;
-        this.g2 = v4aVarArr;
+    public gh1(TL_stories.Boost boost, boolean z, int i) {
+        super(5, true);
+        this.d = boost;
+        this.f = z;
+        this.g = i;
     }
 
-    @Override // f5a
-    public final long getDialogId() {
-        return this.h2.a;
-    }
-
-    @Override // f5a
-    public final float getScrimDrawableTranslationY() {
-        return 0.0f;
-    }
-
-    @Override // f5a
-    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
-        this.f2.a(Long.valueOf(l == null ? 0L : l.longValue()), num, tL_starGiftUnique);
-        v4a v4aVar = this.g2[0];
-        if (v4aVar != null) {
-            this.h2.R = null;
-            v4aVar.dismiss();
+    public final boolean equals(Object obj) {
+        TL_stories.PrepaidGiveaway prepaidGiveaway;
+        boolean z = this.f;
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || gh1.class != obj.getClass()) {
+            return false;
+        }
+        gh1 gh1Var = (gh1) obj;
+        TL_stories.Boost boost = gh1Var.d;
+        boolean z2 = gh1Var.f;
+        TL_stories.PrepaidGiveaway prepaidGiveaway2 = this.e;
+        if (prepaidGiveaway2 != null && (prepaidGiveaway = gh1Var.e) != null) {
+            return prepaidGiveaway2.id == prepaidGiveaway.id && z == z2;
+        }
+        TL_stories.Boost boost2 = this.d;
+        if (boost2 == null || boost == null) {
+            return true;
+        }
+        return boost2.id.hashCode() == boost.id.hashCode() && z == z2 && this.g == gh1Var.g;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.c, this.d, this.e, Boolean.valueOf(this.f), Integer.valueOf(this.g));
+    }
+
+    public gh1(int i, String str) {
+        super(i, false);
+        this.c = str;
     }
 }

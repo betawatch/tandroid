@@ -1,47 +1,123 @@
 // default package
 
-import android.animation.ValueAnimator;
+import java.util.Arrays;
+import java.util.HashMap;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class or8 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tr8 b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class or8 {
+    public static final HashMap b;
+    public final int[] a;
 
-    public /* synthetic */ or8(tr8 tr8Var, byte b) {
-        this.a = b;
-        this.b = tr8Var;
+    static {
+        HashMap hashMap = new HashMap();
+        a(hashMap, 1, "keyword");
+        a(hashMap, 2, "operator", "entity");
+        a(hashMap, 3, "constant", "boolean");
+        a(hashMap, 4, "string", "string-literal", "char", "template-string");
+        a(hashMap, 5, "number");
+        a(hashMap, 6, "comment", "block-comment", "comment-multiline", "prolog", "doctype", "cdata");
+        a(hashMap, 7, "function", "function-definition", "function-variable", "function-name");
+        a(hashMap, 8, "builtin", TeXSymbolParser.TYPE_ATTR);
+        a(hashMap, 9, "class-name");
+        a(hashMap, 10, "property");
+        a(hashMap, 11, "attr-name");
+        a(hashMap, 12, "attr-value");
+        a(hashMap, 13, "selector");
+        a(hashMap, 14, "tag");
+        a(hashMap, 15, "symbol");
+        a(hashMap, 16, "regex");
+        a(hashMap, 17, "url");
+        a(hashMap, 18, "atrule");
+        a(hashMap, 19, "inserted");
+        a(hashMap, 20, "deleted");
+        a(hashMap, 21, "punctuation");
+        a(hashMap, 256, "bold");
+        a(hashMap, 512, "italic");
+        a(hashMap, nr7.f4, "important");
+        b = hashMap;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        tr8 tr8Var = this.b;
-        switch (b) {
-            case 0:
-                tr8Var.G = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                tr8Var.invalidate();
-                break;
-            case 1:
-                tr8Var.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float M = tr8Var.J + hl.M(28.0f);
-                float M2 = tr8Var.K + hl.M(52.0f);
-                float f = tr8Var.E;
-                tr8Var.H = M - (M * f);
-                tr8Var.I = M2 - (f * M2);
-                tr8Var.invalidate();
-                break;
-            case 2:
-                tr8Var.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                int M3 = (hl.q.x - hl.M(36.0f)) - hl.M(52.0f);
-                rr8 rr8Var = tr8Var.c;
-                rr8Var.getLayoutParams().width = hl.M(52.0f) + ((int) (M3 * tr8Var.F));
-                rr8Var.requestLayout();
-                break;
-            default:
-                tr8Var.s = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                tr8Var.e();
-                break;
+    public or8(String[] strArr) {
+        this.a = new int[strArr.length];
+        for (int i = 0; i < strArr.length; i++) {
+            int i2 = 0;
+            for (String str : strArr[i].split("\\s+")) {
+                Integer num = (Integer) b.get(str);
+                if (num != null) {
+                    i2 = ((i2 & nr7.d4) == 0 ? i2 | (num.intValue() & nr7.d4) : i2) | (num.intValue() & (-256));
+                }
+            }
+            this.a[i] = i2;
         }
+    }
+
+    public static void a(HashMap hashMap, int i, String... strArr) {
+        for (String str : strArr) {
+            hashMap.put(str, Integer.valueOf(i));
+        }
+    }
+
+    public final int[] b(m56 m56Var) {
+        int[] iArr = (int[]) m56Var.b;
+        int length = iArr.length / 5;
+        boolean z = false;
+        if (length == 0) {
+            return new int[0];
+        }
+        int[] iArr2 = new int[length];
+        int[] iArr3 = new int[length];
+        int[] iArr4 = new int[length];
+        dd ddVar = new dd((byte) 13, z);
+        ddVar.c = new int[48];
+        int i = -1;
+        int i2 = 0;
+        int i3 = 0;
+        while (i2 < length) {
+            int i4 = i2 * 5;
+            int i5 = iArr[i4];
+            int i6 = iArr[i4 + 1];
+            while (true) {
+                if (i >= 0) {
+                    int i7 = iArr3[i];
+                    if (i7 > i5) {
+                        ddVar.X(i3, i5, iArr4[i]);
+                        break;
+                    }
+                    ddVar.X(i3, i7, iArr4[i]);
+                    i3 = iArr3[i];
+                    i--;
+                } else {
+                    break;
+                }
+            }
+            int i8 = iArr[i4 + 4];
+            int i9 = i8 < 0 ? 0 : iArr2[i8];
+            int i10 = iArr[i4 + 2];
+            int[] iArr5 = this.a;
+            int i11 = iArr5[i10];
+            int i12 = iArr5[iArr[i4 + 3]];
+            int i13 = i12 & nr7.d4;
+            if (i13 == 0) {
+                i13 = i11 & nr7.d4;
+            }
+            if (i13 == 0) {
+                i13 = i9 & nr7.d4;
+            }
+            int i14 = i13 | ((i9 | i11 | i12) & (-256));
+            iArr2[i2] = i14;
+            i++;
+            iArr3[i] = i6;
+            iArr4[i] = i14;
+            i2++;
+            i3 = i5;
+        }
+        while (i >= 0) {
+            ddVar.X(i3, iArr3[i], iArr4[i]);
+            i3 = iArr3[i];
+            i--;
+        }
+        return Arrays.copyOf((int[]) ddVar.c, ddVar.b);
     }
 }

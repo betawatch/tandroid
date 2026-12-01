@@ -1,106 +1,42 @@
 // default package
 
+import android.app.Activity;
+import android.view.ViewGroup;
 import java.util.ArrayList;
-import java.util.List;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class u9b extends s9b {
-    public final ArrayList C;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class u9b extends sb9 {
+    public final Activity c;
+    public final /* synthetic */ v9b d;
 
-    public u9b(int i, ArrayList arrayList) {
-        super(i, 0L, 3, -1, null);
-        this.C = new ArrayList();
-        F(arrayList);
+    public u9b(v9b v9bVar, Activity activity) {
+        this.d = v9bVar;
+        this.c = activity;
     }
 
-    public final void F(ArrayList arrayList) {
-        int i;
-        ArrayList arrayList2 = this.i;
-        arrayList2.size();
-        int i2 = 0;
-        int i3 = 0;
-        while (true) {
-            int size = arrayList.size();
-            i = this.c;
-            if (i2 >= size) {
-                break;
-            }
-            TL_stories.StoryItem storyItem = (TL_stories.StoryItem) arrayList.get(i2);
-            if (storyItem != null) {
-                storyItem.messageId = arrayList2.size();
-                a77 a77Var = new a77(i, storyItem);
-                a77Var.r0(false);
-                ArrayList arrayList3 = new ArrayList();
-                arrayList3.add(Integer.valueOf(arrayList2.size()));
-                this.C.add(arrayList3);
-                arrayList2.add(a77Var);
-                i3++;
-            }
-            i2++;
-        }
-        if (i3 > 0) {
-            lq7.f(i).k(lq7.A5, this);
-        }
-    }
-
-    @Override // s9b
-    public final a77 f(int i) {
-        if (i < 0) {
-            return null;
-        }
-        ArrayList arrayList = this.i;
-        if (i < arrayList.size()) {
-            return (a77) arrayList.get(i);
-        }
-        return null;
-    }
-
-    @Override // s9b
-    public final int g() {
-        return this.i.size();
-    }
-
-    @Override // s9b
-    public final ArrayList h() {
-        return new ArrayList(this.C);
-    }
-
-    @Override // s9b
-    public final int i() {
-        return this.i.size();
-    }
-
-    @Override // s9b
-    public final boolean k() {
+    @Override // sb9
+    public final boolean D(yc9 yc9Var) {
         return false;
     }
 
-    @Override // s9b
-    public final boolean l() {
-        return false;
+    @Override // bc9
+    public final int b() {
+        return this.d.c.size();
     }
 
-    @Override // s9b
-    public final boolean q(int i, List list, boolean z) {
-        return false;
+    @Override // bc9
+    public final void t(yc9 yc9Var, int i) {
+        ds dsVar = (ds) yc9Var.a;
+        ArrayList arrayList = this.d.c;
+        dsVar.b((TLRPC.StickerSetCovered) arrayList.get(i), i != arrayList.size() - 1);
     }
 
-    @Override // s9b
-    public final boolean r(int i) {
-        return false;
-    }
-
-    @Override // s9b
-    public final void j() {
-    }
-
-    @Override // s9b
-    public final void s() {
-    }
-
-    @Override // s9b
-    public final void x() {
+    @Override // bc9
+    public final yc9 x(ViewGroup viewGroup, int i) {
+        ds dsVar = new ds(this.c, false);
+        dsVar.setLayoutParams(new kc9(-1, gl.M(82.0f)));
+        return new db9(dsVar);
     }
 }

@@ -1,85 +1,66 @@
 // default package
 
-import android.view.TextureView;
-import org.telegram.messenger.video.VideoPlayerHolderBase;
+import android.media.MediaFormat;
+import j$.util.DesugarCollections;
+import java.nio.ByteBuffer;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.Set;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class sl2 extends VideoPlayerHolderBase {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class sl2 {
+    public static final sl2 b = new sl2(new HashMap());
+    public final Map a;
 
-    public /* synthetic */ sl2(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public sl2(HashMap hashMap) {
+        this.a = DesugarCollections.unmodifiableMap(hashMap);
     }
 
-    @Override // org.telegram.messenger.video.VideoPlayerHolderBase
-    public final boolean needRepeat() {
-        switch (this.a) {
-            case 0:
-                return !((tl2) this.b).p.o0;
-            default:
-                return super.needRepeat();
-        }
-    }
-
-    @Override // org.telegram.messenger.video.VideoPlayerHolderBase
-    public final void onRenderedFirstFrame() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                tl2 tl2Var = (tl2) obj;
-                tl2Var.f = true;
-                tl2Var.p.invalidate();
-                break;
-            default:
-                xjc xjcVar = (xjc) obj;
-                TextureView textureView = xjcVar.K;
-                if (textureView != null && !xjcVar.G) {
-                    textureView.setAlpha(0.0f);
-                    textureView.animate().alpha(1.0f).setListener(new mqb(this, (byte) 15)).setDuration(200L);
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // org.telegram.messenger.video.VideoPlayerHolderBase
-    public final void onStateChanged(boolean z, int i) {
-        switch (this.a) {
-            case 1:
-                xjc xjcVar = (xjc) this.b;
-                sl2 sl2Var = xjcVar.I;
-                if (sl2Var != null) {
-                    if (i != 4) {
-                        if (i == 1) {
-                            sl2Var.play();
-                            break;
-                        }
+    public static tr9 a(MediaFormat mediaFormat, Set set) {
+        tr9 tr9Var = new tr9((byte) 22);
+        HashMap hashMap = (HashMap) tr9Var.b;
+        Iterator it = set.iterator();
+        while (it.hasNext()) {
+            String str = (String) it.next();
+            if (mediaFormat.containsKey(str)) {
+                int valueTypeForKey = mediaFormat.getValueTypeForKey(str);
+                if (valueTypeForKey == 1) {
+                    hashMap.put(str, Integer.valueOf(mediaFormat.getInteger(str)));
+                } else if (valueTypeForKey == 2) {
+                    hashMap.put(str, Long.valueOf(mediaFormat.getLong(str)));
+                } else if (valueTypeForKey == 3) {
+                    hashMap.put(str, Float.valueOf(mediaFormat.getFloat(str)));
+                } else if (valueTypeForKey == 4) {
+                    hashMap.put(str, mediaFormat.getString(str));
+                } else if (valueTypeForKey == 5) {
+                    ByteBuffer byteBuffer = mediaFormat.getByteBuffer(str);
+                    if (byteBuffer == null) {
+                        hashMap.put(str, null);
                     } else {
-                        sl2Var.seekTo(0L);
-                        xjcVar.I.play();
-                        break;
+                        ByteBuffer allocate = ByteBuffer.allocate(byteBuffer.remaining());
+                        allocate.put(byteBuffer.duplicate());
+                        allocate.flip();
+                        hashMap.put(str, allocate);
                     }
                 }
-                break;
-            default:
-                super.onStateChanged(z, i);
-                break;
+            }
         }
+        return tr9Var;
     }
 
-    @Override // org.telegram.messenger.video.VideoPlayerHolderBase
-    public final void onVideoSizeChanged(int i, int i2, int i3, float f) {
-        switch (this.a) {
-            case 0:
-                hl.d3(new rl2(this, i, i2, i3, (byte) 0));
-                break;
-            default:
-                super.onVideoSizeChanged(i, i2, i3, f);
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj instanceof sl2) {
+            return this.a.equals(((sl2) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

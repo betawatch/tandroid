@@ -1,117 +1,209 @@
 // default package
 
-import java.util.Iterator;
-import org.telegram.tgnet.ConnectionsManager;
+import java.nio.ByteBuffer;
+import java.nio.FloatBuffer;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class bta implements Iterator {
-    public String b;
-    public final CharSequence c;
-    public final bk1 d;
-    public final /* synthetic */ d39 h;
-    public int a = 2;
-    public int e = 0;
-    public int f = ConnectionsManager.DEFAULT_DATACENTER_ID;
+public final class bta implements cta {
+    public final float[] a;
+    public float[] b;
+    public float[] c;
+    public float[] d;
+    public double e;
+    public double f;
+    public double g;
+    public final /* synthetic */ eta h;
 
-    public bta(d39 d39Var, wn4 wn4Var, CharSequence charSequence) {
-        this.h = d39Var;
-        this.d = (bk1) wn4Var.b;
-        this.c = charSequence;
+    public bta(eta etaVar) {
+        this.h = etaVar;
+        int i = etaVar.h;
+        this.a = new float[i];
+        int i2 = i * etaVar.b;
+        this.b = new float[i2];
+        this.c = new float[i2];
+        this.d = new float[i2];
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        String str;
-        int i;
-        u0f.p(this.a != 4);
-        int F = tn8.F(this.a);
-        if (F == 0) {
-            return true;
+    @Override // cta
+    public final void a(int i, ByteBuffer byteBuffer) {
+        FloatBuffer asFloatBuffer = byteBuffer.asFloatBuffer();
+        float[] fArr = this.b;
+        eta etaVar = this.h;
+        asFloatBuffer.get(fArr, etaVar.j * etaVar.b, i / 4);
+        byteBuffer.position(byteBuffer.position() + i);
+    }
+
+    @Override // cta
+    public final void b(int i, ByteBuffer byteBuffer) {
+        FloatBuffer asFloatBuffer = byteBuffer.asFloatBuffer();
+        float[] fArr = this.c;
+        int i2 = this.h.b;
+        asFloatBuffer.put(fArr, 0, i * i2);
+        byteBuffer.position(((i << 2) * i2) + byteBuffer.position());
+    }
+
+    @Override // cta
+    public final void c(int i, int i2) {
+        for (int i3 = 0; i3 < this.h.b * i2; i3++) {
+            this.b[i + i3] = 0.0f;
         }
-        if (F != 2) {
-            this.a = 4;
-            int i2 = this.e;
-            while (true) {
-                int i3 = this.e;
-                if (i3 == -1) {
-                    this.a = 3;
-                    str = null;
-                    break;
-                }
-                ek1 ek1Var = (ek1) this.h.b;
-                CharSequence charSequence = this.c;
-                int length = charSequence.length();
-                u0f.m(i3, length);
-                while (true) {
-                    if (i3 >= length) {
-                        i3 = -1;
-                        break;
-                    }
-                    if (ek1Var.b(charSequence.charAt(i3))) {
-                        break;
-                    }
-                    i3++;
-                }
-                if (i3 == -1) {
-                    i3 = charSequence.length();
-                    this.e = -1;
-                    i = -1;
-                } else {
-                    i = i3 + 1;
-                    this.e = i;
-                }
-                if (i == i2) {
-                    int i4 = i + 1;
-                    this.e = i4;
-                    if (i4 > charSequence.length()) {
-                        this.e = -1;
-                    }
-                } else {
-                    bk1 bk1Var = this.d;
-                    if (i2 < i3) {
-                        charSequence.charAt(i2);
-                        bk1Var.getClass();
-                        charSequence.charAt(i3 - 1);
-                        bk1Var.getClass();
-                    }
-                    int i5 = this.f;
-                    if (i5 == 1) {
-                        i3 = charSequence.length();
-                        this.e = -1;
-                        if (i3 > i2) {
-                            charSequence.charAt(i3 - 1);
-                            bk1Var.getClass();
-                        }
-                    } else {
-                        this.f = i5 - 1;
-                    }
-                    str = charSequence.subSequence(i2, i3).toString();
-                }
+    }
+
+    @Override // cta
+    public final void d(int i, int i2) {
+        eta etaVar = this.h;
+        int i3 = etaVar.h / i2;
+        int i4 = etaVar.b;
+        int i5 = i2 * i4;
+        int i6 = i * i4;
+        for (int i7 = 0; i7 < i3; i7++) {
+            double d = 0.0d;
+            for (int i8 = 0; i8 < i5; i8++) {
+                d += this.b[(i7 * i5) + i6 + i8];
             }
-            this.b = str;
-            if (this.a != 3) {
-                this.a = 1;
-                return true;
+            this.a[i7] = (float) (d / i5);
+        }
+    }
+
+    @Override // cta
+    public final int e(int i, int i2, int i3) {
+        return s(i, i2, i3, this.b);
+    }
+
+    @Override // cta
+    public final void f() {
+        this.g = this.e;
+    }
+
+    @Override // cta
+    public final void flush() {
+        this.g = 0.0d;
+        this.e = 0.0d;
+        this.f = 0.0d;
+    }
+
+    @Override // cta
+    public final Object g() {
+        return this.b;
+    }
+
+    @Override // cta
+    public final Object h() {
+        return this.c;
+    }
+
+    @Override // cta
+    public final void i(int i) {
+        this.c = r(this.h.k, i, this.c);
+    }
+
+    @Override // cta
+    public final boolean j() {
+        double d = this.e;
+        return d != 0.0d && this.h.p != 0 && this.f <= d * 3.0d && d * 2.0d > this.g * 3.0d;
+    }
+
+    @Override // cta
+    public final void k(long j, int i, long j2) {
+        int i2 = 0;
+        while (true) {
+            eta etaVar = this.h;
+            int i3 = etaVar.b;
+            if (i2 >= i3) {
+                return;
+            }
+            float[] fArr = this.c;
+            int i4 = (etaVar.k * i3) + i2;
+            float[] fArr2 = this.d;
+            int i5 = (i * i3) + i2;
+            float f = fArr2[i5];
+            float f2 = fArr2[i5 + i3];
+            long j3 = etaVar.n * j;
+            long j4 = (r1 + 1) * j2;
+            long j5 = j4 - j3;
+            fArr[i4] = (((r10 - j5) * f2) + (j5 * f)) / (j4 - (etaVar.m * j2));
+            i2++;
+        }
+    }
+
+    @Override // cta
+    public final Object l() {
+        return this.d;
+    }
+
+    @Override // cta
+    public final void m(int i, int i2, int i3, int i4, int i5) {
+        float[] fArr = this.c;
+        float[] fArr2 = this.b;
+        for (int i6 = 0; i6 < i2; i6++) {
+            int i7 = (i3 * i2) + i6;
+            int i8 = (i5 * i2) + i6;
+            int i9 = (i4 * i2) + i6;
+            for (int i10 = 0; i10 < i; i10++) {
+                fArr[i7] = ((fArr2[i8] * i10) + (fArr2[i9] * (i - i10))) / i;
+                i7 += i2;
+                i9 += i2;
+                i8 += i2;
             }
         }
-        return false;
     }
 
-    @Override // java.util.Iterator
-    public final Object next() {
-        if (!hasNext()) {
-            d85.m();
-            return null;
+    @Override // cta
+    public final void n(int i) {
+        this.d = r(this.h.l, i, this.d);
+    }
+
+    @Override // cta
+    public final int o() {
+        return 4;
+    }
+
+    @Override // cta
+    public final void p(int i) {
+        this.b = r(this.h.j, i, this.b);
+    }
+
+    @Override // cta
+    public final int q(int i, int i2) {
+        return s(0, i, i2, this.a);
+    }
+
+    public final float[] r(int i, int i2, float[] fArr) {
+        int length = fArr.length;
+        int i3 = this.h.b;
+        int i4 = length / i3;
+        return i + i2 <= i4 ? fArr : Arrays.copyOf(fArr, (((i4 * 3) / 2) + i2) * i3);
+    }
+
+    public final int s(int i, int i2, int i3, float[] fArr) {
+        int i4 = this.h.b * i;
+        double d = 1.0d;
+        int i5 = 0;
+        double d2 = 0.0d;
+        int i6 = 255;
+        int i7 = i2;
+        while (i7 <= i3) {
+            double d3 = 0.0d;
+            for (int i8 = 0; i8 < i7; i8++) {
+                d3 += Math.abs(fArr[i4 + i8] - fArr[(i4 + i7) + i8]);
+            }
+            int i9 = i4;
+            double d4 = i7;
+            if (i5 * d3 < d * d4) {
+                i5 = i7;
+                d = d3;
+            }
+            if (i6 * d3 > d4 * d2) {
+                i6 = i7;
+                d2 = d3;
+            }
+            i7++;
+            i4 = i9;
         }
-        this.a = 2;
-        String str = this.b;
-        this.b = null;
-        return str;
-    }
-
-    @Override // java.util.Iterator
-    public final void remove() {
-        throw new UnsupportedOperationException();
+        this.e = d / i5;
+        this.f = d2 / i6;
+        return i5;
     }
 }

@@ -1,21 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
 public abstract class wnd {
-    public static final l94 a;
-    public static final l94 b;
-    public static final l94[] c;
+    public static final yd3 a = new yd3("NO_THREAD_ELEMENTS", (byte) 2);
+    public static final ao2 b = new ao2(6);
+    public static final ao2 c = new ao2(7);
+    public static final ao2 d = new ao2(8);
 
-    static {
-        l94 l94Var = new l94("GET_CREDENTIAL", 1L);
-        a = l94Var;
-        l94 l94Var2 = new l94("CREDENTIAL_REGISTRY", 1L);
-        l94 l94Var3 = new l94("CLEAR_REGISTRY", 2L);
-        l94 l94Var4 = new l94("CLEAR_CREATION_OPTIONS", 1L);
-        l94 l94Var5 = new l94("CLEAR_CREDENTIAL_STATE", 1L);
-        l94 l94Var6 = new l94("CREATE_CREDENTIAL", 3L);
-        b = l94Var6;
-        c = new l94[]{l94Var, l94Var2, l94Var3, l94Var4, l94Var5, l94Var6, new l94("REGISTER_CREATION_OPTIONS", 1L), new l94("REGISTER_EXPORT", 1L), new l94("IMPORT_CREDENTIALS", 1L), new l94("SIGNAL_CREDENTIAL_STATE", 1L), new l94("CLEAR_EXPORT", 1L), new l94("IMPORT_CREDENTIALS_FOR_DEVICE_SETUP", 3L), new l94("EXPORT_CREDENTIALS_TO_DEVICE_SETUP", 3L), new l94("GET_CREDENTIAL_TRANSFER_CAPABILITIES", 3L)};
+    public static final void a(qy2 qy2Var, Object obj) {
+        if (obj != a) {
+            if (!(obj instanceof hwb)) {
+                qy2Var.fold(null, c).getClass();
+                kic.d();
+                return;
+            }
+            my2[] my2VarArr = ((hwb) obj).b;
+            int length = my2VarArr.length - 1;
+            if (length < 0) {
+                return;
+            }
+            my2 my2Var = my2VarArr[length];
+            throw null;
+        }
+    }
+
+    public static final Object b(qy2 qy2Var) {
+        Object fold = qy2Var.fold(0, b);
+        fold.getClass();
+        return fold;
+    }
+
+    public static final Object c(qy2 qy2Var, Object obj) {
+        if (obj == null) {
+            obj = b(qy2Var);
+        }
+        if (obj == 0) {
+            return a;
+        }
+        if (obj instanceof Integer) {
+            return qy2Var.fold(new hwb(((Number) obj).intValue(), qy2Var), d);
+        }
+        kic.d();
+        return null;
     }
 }

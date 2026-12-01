@@ -1,45 +1,112 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.widget.FrameLayout;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class mya extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ oya b;
+public final class mya extends Drawable {
+    public final Paint a;
+    public final LinearGradient[] b;
+    public final Matrix c;
+    public final lm d;
+    private final Path e;
+    public final w4b f;
+    public int g;
+    public int h;
 
-    public /* synthetic */ mya(oya oyaVar, byte b) {
-        this.a = b;
-        this.b = oyaVar;
+    public mya() {
+        Paint paint = new Paint(1);
+        Paint paint2 = new Paint(1);
+        this.a = new Paint(1);
+        this.b = new LinearGradient[2];
+        this.c = new Matrix();
+        this.d = new lm(1.0f, new hoa((Object) this, (byte) 9), 0L, 420L, q53.h);
+        this.e = new Path();
+        this.f = new w4b(1, 45);
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        paint.setColor(117440511);
+        paint.setStrokeWidth(gl.O(1.0f));
+        paint2.setStyle(style);
+        paint2.setColor(301989887);
+        paint2.setStrokeWidth(gl.O(0.6666667f));
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        oya oyaVar = this.b;
-        switch (b) {
-            case 0:
-                oyaVar.k0 = false;
-                break;
-            case 1:
-                oyaVar.k0 = false;
-                break;
-            case 2:
-                oyaVar.P.setVisibility(4);
-                break;
-            case 3:
-                oyaVar.z0 = oyaVar.y0;
-                oyaVar.d(oyaVar.b0);
-                break;
-            default:
-                oyaVar.A0 = 1.0f;
-                FrameLayout frameLayout = oyaVar.b;
-                frameLayout.setScaleX(1.0f);
-                frameLayout.setScaleY(oyaVar.A0);
-                oyaVar.invalidate();
-                break;
+    public final void a(int i, int i2) {
+        if (this.g == i && this.h == i2) {
+            return;
         }
+        LinearGradient[] linearGradientArr = this.b;
+        linearGradientArr[0] = linearGradientArr[1];
+        this.g = i;
+        this.h = i2;
+        linearGradientArr[1] = new LinearGradient(0.0f, 0.0f, 100.0f, 0.0f, new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+        this.d.e(true, 0.0f);
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        gl.P.set(getBounds());
+        float M = gl.M(24.0f);
+        int i = 0;
+        float e = this.d.e(false, 1.0f);
+        while (true) {
+            LinearGradient[] linearGradientArr = this.b;
+            if (i >= linearGradientArr.length) {
+                this.e.rewind();
+                Path path = this.e;
+                RectF rectF = gl.P;
+                path.addRoundRect(rectF, M, M, Path.Direction.CW);
+                canvas.save();
+                canvas.clipPath(this.e);
+                w4b w4bVar = this.f;
+                w4bVar.g(rectF);
+                w4bVar.h = 30.0f;
+                w4bVar.d();
+                w4bVar.a(canvas, ctb.p1(0.6f, -1));
+                invalidateSelf();
+                canvas.restore();
+                gl.Q(canvas, rectF, M);
+                return;
+            }
+            if (linearGradientArr[i] != null) {
+                float pow = (float) Math.pow(1.0f - Math.abs(i - e), 0.5d);
+                if (pow > 0.0f) {
+                    Matrix matrix = this.c;
+                    matrix.reset();
+                    RectF rectF2 = gl.P;
+                    matrix.postScale(rectF2.width() / 100.0f, 1.0f);
+                    linearGradientArr[i].setLocalMatrix(matrix);
+                    LinearGradient linearGradient = linearGradientArr[i];
+                    Paint paint = this.a;
+                    paint.setShader(linearGradient);
+                    paint.setAlpha((int) (pow * 255.0f));
+                    canvas.drawRoundRect(rectF2, M, M, paint);
+                }
+            }
+            i++;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -1,20 +1,58 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class ix2 implements fy2 {
-    public final xx2 a;
+import android.app.Activity;
+import android.view.View;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PremiumPreviewFragment;
 
-    public ix2(xx2 xx2Var) {
-        this.a = xx2Var;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ix2 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vx2 b;
+
+    public /* synthetic */ ix2(vx2 vx2Var, byte b) {
+        this.a = b;
+        this.b = vx2Var;
     }
 
-    @Override // fy2
-    public final xx2 c() {
-        return this.a;
-    }
-
-    public final String toString() {
-        return "CoroutineScope(coroutineContext=" + this.a + ')';
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        vx2 vx2Var = this.b;
+        switch (b) {
+            case 0:
+                vx2Var.K = false;
+                vx2Var.z.invalidate();
+                vx2Var.b();
+                break;
+            case 1:
+                Activity activity = vx2Var.w;
+                if (activity instanceof LaunchActivity) {
+                    LaunchActivity launchActivity = (LaunchActivity) activity;
+                    if (launchActivity.N() != null && launchActivity.N().getLastFragment() != null) {
+                        launchActivity.N().getLastFragment().dismissCurrentDialog();
+                    }
+                    launchActivity.t0(new PremiumPreviewFragment(0, PremiumPreviewFragment.o0(5)));
+                }
+                vx2Var.K = false;
+                vx2Var.z.invalidate();
+                vx2Var.b();
+                break;
+            case 2:
+                tx2 tx2Var = vx2Var.l;
+                if (tx2Var != null) {
+                    tx2Var.N();
+                }
+                vx2Var.d();
+                break;
+            default:
+                tx2 tx2Var2 = vx2Var.l;
+                if (tx2Var2 != null) {
+                    tx2Var2.p();
+                }
+                vx2Var.d();
+                break;
+        }
     }
 }

@@ -1,25 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public interface q84 extends l73 {
-    void b(int i, int i2, byte[] bArr);
+import android.content.Context;
+import android.view.View;
 
-    boolean c(byte[] bArr, int i, int i2, boolean z);
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class q84 extends edc {
+    static {
+        edc.h(new q84());
+    }
 
-    boolean d(byte[] bArr, int i, int i2, boolean z);
+    public static fdc i(String str, CharSequence charSequence, int i) {
+        fdc L = fdc.L(q84.class);
+        L.b = false;
+        L.A = i;
+        L.m = str;
+        L.n = charSequence;
+        return L;
+    }
 
-    long e();
+    @Override // edc
+    public final void b(View view, fdc fdcVar, boolean z, oec oecVar, tec tecVar) {
+        ((r84) view).a(fdcVar.A, fdcVar.m, fdcVar.n);
+    }
 
-    void g(int i);
-
-    long getLength();
-
-    long getPosition();
-
-    void h();
-
-    void i(int i);
-
-    void readFully(byte[] bArr, int i, int i2);
+    @Override // edc
+    public final View d(Context context, tb9 tb9Var, int i, ysb ysbVar) {
+        return new r84(0, ysbVar, context);
+    }
 }

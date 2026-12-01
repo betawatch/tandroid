@@ -1,21 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.AbstractMap;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_ephemeral;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public enum u54 implements mt7 {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(0),
-    b(1);
-
-    public final boolean a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    u54(int i) {
-        this.a = i;
-    }
-
-    @Override // mt7
-    public final int a() {
-        return this.a ? 1 : 0;
+public final class u54 extends t54 {
+    public final void b(int i, ConcurrentHashMap concurrentHashMap, ConcurrentHashMap concurrentHashMap2, int i2) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i3 = 0;
+        while (i3 < size) {
+            Object obj = arrayList.get(i3);
+            i3++;
+            TLRPC.TL_message b = w54.b((TL_ephemeral.EphemeralMessage) obj);
+            int i4 = i;
+            ConcurrentHashMap concurrentHashMap3 = concurrentHashMap;
+            ConcurrentHashMap concurrentHashMap4 = concurrentHashMap2;
+            a87 a87Var = new a87(i4, (TLRPC.Message) b, (AbstractMap) concurrentHashMap3, (AbstractMap) concurrentHashMap4, true, true);
+            long B0 = a87.B0(b);
+            if (i2 != 0) {
+                b.edit_date = i2;
+                b.flags |= 32768;
+            }
+            gl6 gl6Var = this.b;
+            TLRPC.TL_messages_messages tL_messages_messages = (TLRPC.TL_messages_messages) gl6Var.f(B0);
+            if (tL_messages_messages == null) {
+                tL_messages_messages = new TLRPC.TL_messages_messages();
+                gl6Var.k(B0, tL_messages_messages);
+            }
+            tL_messages_messages.messages.add(b);
+            gl6 gl6Var2 = this.c;
+            ArrayList arrayList2 = (ArrayList) gl6Var2.f(B0);
+            if (arrayList2 == null) {
+                arrayList2 = of4.t(gl6Var2, B0);
+            }
+            arrayList2.add(a87Var);
+            i = i4;
+            concurrentHashMap = concurrentHashMap3;
+            concurrentHashMap2 = concurrentHashMap4;
+        }
     }
 }

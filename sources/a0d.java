@@ -1,362 +1,414 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.graphics.Matrix;
-import android.graphics.Point;
+import android.animation.AnimatorSet;
+import android.animation.ValueAnimator;
 import android.graphics.RectF;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.io.BufferedInputStream;
-import java.io.BufferedOutputStream;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.InputStream;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.regex.Pattern;
-import java.util.zip.GZIPInputStream;
-import java.util.zip.GZIPOutputStream;
-import javax.xml.parsers.SAXParserFactory;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.SerializedData;
-import org.xml.sax.InputSource;
-import org.xml.sax.XMLReader;
+import android.os.SystemClock;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.animation.LinearInterpolator;
+import android.view.animation.PathInterpolator;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public abstract class a0d {
-    public static final ConcurrentHashMap a = new ConcurrentHashMap();
-    public static volatile File b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final class a0d {
+    public final j22 a;
+    public final ViewGroup b;
+    public final View c;
+    public final ixc d;
+    public final cwc e;
+    public final TL_wallet.walletTransaction f;
+    public final Runnable g;
+    public final yzc h;
+    public final ixc i;
+    public final pzc j = new pzc();
+    public final PathInterpolator k = new PathInterpolator(0.3f, 0.0f, 0.8f, 0.15f);
+    public final float l;
+    public final AnimatorSet m;
+    public final RectF n;
+    public final RectF o;
+    public o7c p;
+    public boolean q;
+    public boolean r;
+    public boolean s;
+    public final long t;
+    public final wzc u;
 
-    public static ArrayList a(String str) {
-        byte[] v = Utilities.v(str);
-        int length = v.length / 52;
-        SerializedData serializedData = new SerializedData(v);
-        ArrayList arrayList = new ArrayList(length);
-        for (int i = 0; i < length; i++) {
-            float readFloat = serializedData.readFloat(true);
-            float readFloat2 = serializedData.readFloat(true);
-            float readFloat3 = serializedData.readFloat(true);
-            float readFloat4 = serializedData.readFloat(true);
-            float[] fArr = {serializedData.readFloat(true), serializedData.readFloat(true), serializedData.readFloat(true), serializedData.readFloat(true), serializedData.readFloat(true), serializedData.readFloat(true), serializedData.readFloat(true), serializedData.readFloat(true), serializedData.readFloat(true)};
-            RectF rectF = new RectF(readFloat, readFloat2, readFloat3 + readFloat, readFloat4 + readFloat2);
-            Matrix matrix = new Matrix();
-            matrix.setValues(fArr);
-            arrayList.add(new vzc(rectF, matrix));
-        }
-        serializedData.cleanup();
-        return arrayList;
-    }
+    /* JADX WARN: Type inference failed for: r1v3, types: [wzc] */
+    public a0d(ViewGroup viewGroup, View view, ixc ixcVar, cwc cwcVar, TL_wallet.walletTransaction wallettransaction, Runnable runnable, j22 j22Var) {
+        AnimatorSet animatorSet = new AnimatorSet();
+        this.m = animatorSet;
+        this.o = new RectF();
+        this.t = SystemClock.uptimeMillis();
+        final byte b = 0;
+        this.u = new Runnable(this) { // from class: wzc
+            public final /* synthetic */ a0d b;
 
-    public static File b(sk5 sk5Var) {
-        File file = b;
-        if (file == null) {
-            file = new File(a.b.getCacheDir(), "wallpaper/mask");
-            b = file;
-            Pattern pattern = tzc.a;
-            SharedPreferences e1 = ef7.e1();
-            if (e1.getInt("wallpaperFilesCleanup", 0) < 1) {
-                Utilities.e.c(new zoc(e1, (byte) 20));
+            {
+                this.b = this;
             }
-        }
-        if (!file.exists()) {
-            file.mkdirs();
-        }
-        return new File(file, sk5Var.a());
-    }
 
-    public static nzc c() {
-        Point point = hl.q;
-        return e(new sk5("r-default_pattern", Math.min(1440, Math.min(point.x, point.y))), new fhc((byte) 9));
-    }
-
-    public static nzc d(String str) {
-        nzc g;
-        Object putIfAbsent;
-        if ("fqv01SQemVIBAAAApND8LDRUhRU".equals(str)) {
-            return c();
-        }
-        sk5 c = sk5.c(str);
-        String a2 = c.a();
-        ConcurrentHashMap concurrentHashMap = a;
-        Object obj = concurrentHashMap.get(a2);
-        if (obj == null && (putIfAbsent = concurrentHashMap.putIfAbsent(a2, (obj = new Object()))) != null) {
-            obj = putIfAbsent;
-        }
-        synchronized (obj) {
-            g = g(b(c));
-        }
-        return g;
-    }
-
-    public static nzc e(sk5 sk5Var, zzc zzcVar) {
-        Object putIfAbsent;
-        String a2 = sk5Var.a();
-        ConcurrentHashMap concurrentHashMap = a;
-        Object obj = concurrentHashMap.get(a2);
-        if (obj == null && (putIfAbsent = concurrentHashMap.putIfAbsent(a2, (obj = new Object()))) != null) {
-            obj = putIfAbsent;
-        }
-        synchronized (obj) {
-            File b2 = b(sk5Var);
-            nzc g = g(b2);
-            if (g != null) {
-                return g;
-            }
-            nzc f = f(sk5Var, zzcVar);
-            if (f != null) {
-                i(b2, f);
-            }
-            return f;
-        }
-    }
-
-    public static nzc f(sk5 sk5Var, zzc zzcVar) {
-        bkb bkbVar;
-        Bitmap extractAlpha;
-        try {
-            InputStream b2 = zzcVar.b();
-            if (b2 != null) {
-                try {
-                    BufferedInputStream bufferedInputStream = new BufferedInputStream(b2, 65536);
-                    byte[] bArr = new byte[4];
-                    bufferedInputStream.mark(4);
-                    int read = bufferedInputStream.read(bArr);
-                    bufferedInputStream.reset();
-                    if (read >= 4) {
-                        boolean z = false;
-                        byte b3 = bArr[0];
-                        boolean z2 = b3 == -119 && bArr[1] == 80 && bArr[2] == 78 && bArr[3] == 71;
-                        if (b3 == -1 && bArr[1] == -40) {
-                            z = true;
-                        }
-                        if (z2 || z) {
-                            int i = sk5Var.b;
-                            Bitmap decodeStream = BitmapFactory.decodeStream(bufferedInputStream);
-                            if (decodeStream == null) {
-                                extractAlpha = null;
+            @Override // java.lang.Runnable
+            public final void run() {
+                o7c o7cVar;
+                TL_wallet.walletTransaction wallettransaction2;
+                byte b2 = b;
+                a0d a0dVar = this.b;
+                switch (b2) {
+                    case 0:
+                        ixc ixcVar2 = a0dVar.d;
+                        ViewGroup viewGroup2 = a0dVar.b;
+                        AnimatorSet animatorSet2 = a0dVar.m;
+                        ixc ixcVar3 = a0dVar.i;
+                        RectF rectF = a0dVar.o;
+                        RectF rectF2 = a0dVar.n;
+                        if (!a0dVar.s && !a0dVar.r) {
+                            a0dVar.e();
+                            a0dVar.c(rectF2.centerX(), rectF2.centerY(), rectF2.width());
+                            cwc cwcVar2 = a0dVar.e;
+                            TL_wallet.walletTransaction wallettransaction3 = a0dVar.f;
+                            tec tecVar = cwcVar2.z0[0];
+                            o7c o7cVar2 = null;
+                            if (tecVar != null) {
+                                int i = 0;
+                                while (true) {
+                                    if (i < tecVar.getChildCount()) {
+                                        View childAt = tecVar.getChildAt(i);
+                                        if ((childAt instanceof o7c) && (wallettransaction2 = (o7cVar = (o7c) childAt).W) != null && m7c.j(wallettransaction2, wallettransaction3)) {
+                                            o7cVar2 = o7cVar;
+                                        } else {
+                                            i++;
+                                        }
+                                    }
+                                }
+                            }
+                            if (o7cVar2 != null && o7cVar2.getWidth() > 0) {
+                                o7c o7cVar3 = a0dVar.p;
+                                if (o7cVar3 != o7cVar2) {
+                                    if (o7cVar3 != null) {
+                                        o7cVar3.f(false);
+                                    }
+                                    a0dVar.p = o7cVar2;
+                                    o7cVar2.f(true);
+                                }
+                                ixc pendingDiamond = a0dVar.p.getPendingDiamond();
+                                if (a0dVar.q && pendingDiamond != null && pendingDiamond.getWidth() > 0 && !a0dVar.p.isLayoutRequested()) {
+                                    rectF.set(a0dVar.d(pendingDiamond));
+                                    if (rectF.centerY() > 0.0f && rectF.centerY() < viewGroup2.getHeight()) {
+                                        a0dVar.r = true;
+                                        ixcVar3.c(ixcVar2);
+                                        ixcVar3.setAlpha(1.0f);
+                                        ixcVar2.setAlpha(0.0f);
+                                        a0dVar.j.b(rectF2.centerX(), rectF2.centerY());
+                                        animatorSet2.start();
+                                        break;
+                                    }
+                                }
+                            }
+                            if (SystemClock.uptimeMillis() - a0dVar.t <= 450 && viewGroup2.isAttachedToWindow()) {
+                                a0dVar.h.postOnAnimation(a0dVar.u);
+                                break;
                             } else {
-                                if (decodeStream.getWidth() != i) {
-                                    Bitmap createScaledBitmap = Bitmap.createScaledBitmap(decodeStream, i, Math.max(1, Math.round((i / decodeStream.getWidth()) * decodeStream.getHeight())), true);
-                                    if (createScaledBitmap != decodeStream) {
-                                        decodeStream.recycle();
-                                        decodeStream = createScaledBitmap;
+                                a0dVar.r = true;
+                                ixcVar3.setAlpha(0.0f);
+                                animatorSet2.setDuration(180L);
+                                animatorSet2.start();
+                                break;
+                            }
+                        }
+                        break;
+                    default:
+                        a0dVar.q = true;
+                        break;
+                }
+            }
+        };
+        this.a = j22Var;
+        this.b = viewGroup;
+        this.c = view;
+        this.d = ixcVar;
+        this.l = ixcVar.getAlpha();
+        this.e = cwcVar;
+        this.f = wallettransaction;
+        this.g = runnable;
+        RectF a = a(ixcVar, viewGroup);
+        this.n = a;
+        yzc yzcVar = new yzc(this, viewGroup.getContext());
+        this.h = yzcVar;
+        yzcVar.setClipChildren(false);
+        yzcVar.setClipToPadding(false);
+        final byte b2 = 1;
+        yzcVar.setClickable(true);
+        ixc ixcVar2 = new ixc(60, viewGroup.getContext(), true);
+        this.i = ixcVar2;
+        ixcVar2.setContinuousRotation(540.0f);
+        ixcVar2.c(ixcVar);
+        ixcVar2.setAlpha(0.0f);
+        yzcVar.addView(ixcVar2, uxe.e(60, 60, 51));
+        viewGroup.addView(yzcVar, new ViewGroup.LayoutParams(-1, -1));
+        c(a.centerX(), a.centerY(), a.width());
+        ixcVar2.l(new Runnable(this) { // from class: wzc
+            public final /* synthetic */ a0d b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                o7c o7cVar;
+                TL_wallet.walletTransaction wallettransaction2;
+                byte b22 = b2;
+                a0d a0dVar = this.b;
+                switch (b22) {
+                    case 0:
+                        ixc ixcVar22 = a0dVar.d;
+                        ViewGroup viewGroup2 = a0dVar.b;
+                        AnimatorSet animatorSet2 = a0dVar.m;
+                        ixc ixcVar3 = a0dVar.i;
+                        RectF rectF = a0dVar.o;
+                        RectF rectF2 = a0dVar.n;
+                        if (!a0dVar.s && !a0dVar.r) {
+                            a0dVar.e();
+                            a0dVar.c(rectF2.centerX(), rectF2.centerY(), rectF2.width());
+                            cwc cwcVar2 = a0dVar.e;
+                            TL_wallet.walletTransaction wallettransaction3 = a0dVar.f;
+                            tec tecVar = cwcVar2.z0[0];
+                            o7c o7cVar2 = null;
+                            if (tecVar != null) {
+                                int i = 0;
+                                while (true) {
+                                    if (i < tecVar.getChildCount()) {
+                                        View childAt = tecVar.getChildAt(i);
+                                        if ((childAt instanceof o7c) && (wallettransaction2 = (o7cVar = (o7c) childAt).W) != null && m7c.j(wallettransaction2, wallettransaction3)) {
+                                            o7cVar2 = o7cVar;
+                                        } else {
+                                            i++;
+                                        }
                                     }
                                 }
-                                extractAlpha = decodeStream.extractAlpha();
-                                decodeStream.recycle();
                             }
-                            nzc nzcVar = extractAlpha != null ? new nzc(extractAlpha, 1, null) : null;
-                            b2.close();
-                            return nzcVar;
-                        }
-                    }
-                    int i2 = sk5Var.b;
-                    double[] dArr = ekb.a;
-                    try {
-                        XMLReader xMLReader = SAXParserFactory.newInstance().newSAXParser().getXMLReader();
-                        bkbVar = new bkb(i2, i2, null, false, 1.0f, 2);
-                        bkbVar.F = true;
-                        xMLReader.setContentHandler(bkbVar);
-                        xMLReader.parse(new InputSource(bufferedInputStream));
-                    } catch (Exception e) {
-                        ed4.g(e, true);
-                        bkbVar = null;
-                    }
-                    Bitmap bitmap = bkbVar != null ? bkbVar.b : null;
-                    if (bitmap != null) {
-                        nzc nzcVar2 = new nzc(bitmap, 1, bkbVar.K);
-                        b2.close();
-                        return nzcVar2;
-                    }
-                    b2.close();
-                } finally {
-                }
-            } else if (b2 != null) {
-                b2.close();
-                return null;
-            }
-            return null;
-        } catch (Throwable th) {
-            ed4.g(th, true);
-            return null;
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:38:0x0081  */
-    /* JADX WARN: Removed duplicated region for block: B:60:0x0077  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static nzc g(File file) {
-        Bitmap bitmap;
-        ArrayList arrayList;
-        if (file.exists()) {
-            try {
-                try {
-                    FileInputStream fileInputStream = new FileInputStream(file);
-                    try {
-                        try {
-                            GZIPInputStream gZIPInputStream = new GZIPInputStream(fileInputStream, 65536);
-                            try {
-                                ArrayList arrayList2 = new ArrayList(1);
-                                bitmap = xze.d(gZIPInputStream, arrayList2);
-                                do {
-                                    try {
-                                    } catch (Throwable th) {
-                                        th = th;
-                                        arrayList = null;
+                            if (o7cVar2 != null && o7cVar2.getWidth() > 0) {
+                                o7c o7cVar3 = a0dVar.p;
+                                if (o7cVar3 != o7cVar2) {
+                                    if (o7cVar3 != null) {
+                                        o7cVar3.f(false);
                                     }
-                                } while (gZIPInputStream.read() != -1);
-                                int size = arrayList2.size();
-                                arrayList = null;
-                                for (int i = 0; i < size; i++) {
-                                    try {
-                                        String str = (String) arrayList2.get(i);
-                                        if (str.startsWith("patterns = ")) {
-                                            arrayList = a(str.substring(11));
-                                        }
-                                    } catch (Throwable th2) {
-                                        th = th2;
-                                        try {
-                                            gZIPInputStream.close();
-                                        } catch (Throwable th3) {
-                                            th.addSuppressed(th3);
-                                        }
-                                        throw th;
+                                    a0dVar.p = o7cVar2;
+                                    o7cVar2.f(true);
+                                }
+                                ixc pendingDiamond = a0dVar.p.getPendingDiamond();
+                                if (a0dVar.q && pendingDiamond != null && pendingDiamond.getWidth() > 0 && !a0dVar.p.isLayoutRequested()) {
+                                    rectF.set(a0dVar.d(pendingDiamond));
+                                    if (rectF.centerY() > 0.0f && rectF.centerY() < viewGroup2.getHeight()) {
+                                        a0dVar.r = true;
+                                        ixcVar3.c(ixcVar22);
+                                        ixcVar3.setAlpha(1.0f);
+                                        ixcVar22.setAlpha(0.0f);
+                                        a0dVar.j.b(rectF2.centerX(), rectF2.centerY());
+                                        animatorSet2.start();
+                                        break;
                                     }
                                 }
-                                gZIPInputStream.close();
-                                fileInputStream.close();
-                            } catch (Throwable th4) {
-                                th = th4;
-                                bitmap = null;
-                                arrayList = null;
                             }
-                        } catch (Throwable th5) {
-                            th = th5;
-                            bitmap = null;
-                            arrayList = null;
-                            try {
-                                fileInputStream.close();
-                            } catch (Throwable th6) {
-                                th.addSuppressed(th6);
+                            if (SystemClock.uptimeMillis() - a0dVar.t <= 450 && viewGroup2.isAttachedToWindow()) {
+                                a0dVar.h.postOnAnimation(a0dVar.u);
+                                break;
+                            } else {
+                                a0dVar.r = true;
+                                ixcVar3.setAlpha(0.0f);
+                                animatorSet2.setDuration(180L);
+                                animatorSet2.start();
+                                break;
                             }
-                            throw th;
                         }
-                    } catch (Throwable th7) {
-                        th = th7;
-                        fileInputStream.close();
-                        throw th;
-                    }
-                } catch (Throwable th8) {
-                    th = th8;
-                    ed4.g(th, true);
-                    if (bitmap != null) {
-                        bitmap.recycle();
-                        bitmap = null;
-                    }
-                    file.delete();
-                    if (bitmap != null) {
-                    }
-                    return null;
+                        break;
+                    default:
+                        a0dVar.q = true;
+                        break;
                 }
-            } catch (Throwable th9) {
-                th = th9;
-                bitmap = null;
-                arrayList = null;
-                ed4.g(th, true);
-                if (bitmap != null) {
-                }
-                file.delete();
-                if (bitmap != null) {
-                }
-                return null;
             }
-            if (bitmap != null) {
-                return new nzc(bitmap, 1, arrayList);
+        });
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        ofFloat.setDuration(600L);
+        ofFloat.setInterpolator(new LinearInterpolator());
+        ofFloat.addUpdateListener(new y1c(this, (byte) 23));
+        animatorSet.playTogether(ofFloat);
+        animatorSet.addListener(new zzc(this, j22Var, ixcVar));
+        cwcVar.V0();
+        cwcVar.e1(false);
+        va vaVar = cwcVar.a;
+        if (vaVar != null) {
+            vaVar.G0();
+            cwcVar.a.f3.g1(0, 0);
+            tec tecVar = cwcVar.z0[0];
+            if (tecVar != null) {
+                oec oecVar = tecVar.g3;
+                tecVar.G0();
+                oecVar.O(false);
+                for (int i = 0; i < oecVar.E.size(); i++) {
+                    fdc G = oecVar.G(i);
+                    if (G != null) {
+                        Object obj = G.H;
+                        if (obj instanceof TL_wallet.walletTransaction) {
+                            TL_wallet.walletTransaction wallettransaction2 = (TL_wallet.walletTransaction) obj;
+                            int i2 = m7c.b;
+                            if ((wallettransaction2 instanceof l7c ? ((l7c) wallettransaction2).a : wallettransaction2) == wallettransaction || c.z0((TL_wallet.walletTransaction) obj, wallettransaction)) {
+                                tecVar.f3.g1(i, 0);
+                                break;
+                            }
+                        } else {
+                            continue;
+                        }
+                    }
+                }
             }
         }
-        return null;
+        this.h.post(this.u);
     }
 
-    public static String h(List list) {
-        SerializedData serializedData = new SerializedData(list.size() * 52);
-        int size = list.size();
-        for (int i = 0; i < size; i++) {
-            vzc vzcVar = (vzc) list.get(i);
-            RectF rectF = vzcVar.a;
-            serializedData.writeFloat(rectF.left);
-            serializedData.writeFloat(rectF.top);
-            serializedData.writeFloat(rectF.width());
-            serializedData.writeFloat(rectF.height());
-            float[] fArr = new float[9];
-            vzcVar.b.getValues(fArr);
-            for (int i2 = 0; i2 < 9; i2++) {
-                serializedData.writeFloat(fArr[i2]);
+    public static RectF a(View view, ViewGroup viewGroup) {
+        RectF rectF = new RectF(0.0f, 0.0f, view.getWidth(), view.getHeight());
+        while (view != viewGroup) {
+            view.getMatrix().mapRect(rectF);
+            rectF.offset(view.getLeft(), view.getTop());
+            Object parent = view.getParent();
+            if (!(parent instanceof View)) {
+                break;
             }
+            view = (View) parent;
+            rectF.offset(-view.getScrollX(), -view.getScrollY());
         }
-        String f = Utilities.f(serializedData.toByteArray());
-        serializedData.cleanup();
-        return f;
+        return rectF;
     }
 
-    public static void i(File file, nzc nzcVar) {
-        Bitmap bitmap;
-        FileOutputStream fileOutputStream;
-        Bitmap bitmap2 = nzcVar.a;
-        File file2 = new File(file.getParentFile(), file.getName() + ".tmp");
-        Bitmap bitmap3 = null;
-        r3 = null;
-        List singletonList = null;
-        try {
-            List list = nzcVar.b;
-            if (bitmap2.getConfig() == Bitmap.Config.ALPHA_8) {
-                bitmap = null;
-            } else {
-                bitmap2 = bitmap2.extractAlpha();
-                bitmap = bitmap2;
+    public static void f(View view, View view2, ViewGroup viewGroup, RectF rectF) {
+        if (!view.isAttachedToWindow() || view.getWidth() <= 0 || view.getHeight() <= 0) {
+            return;
+        }
+        RectF rectF2 = new RectF(0.0f, 0.0f, view.getWidth(), view.getHeight());
+        while (view != viewGroup) {
+            view.getMatrix().mapRect(rectF2);
+            if (view == view2) {
+                rectF2.offset(0.0f, -view2.getTranslationY());
             }
-            if (list != null) {
-                try {
-                    if (!list.isEmpty()) {
-                        singletonList = Collections.singletonList("patterns = ".concat(h(list)));
-                    }
-                } catch (Throwable th) {
-                    th = th;
-                    bitmap3 = bitmap;
-                    try {
-                        ed4.g(th, true);
-                    } finally {
-                        if (bitmap3 != null) {
-                            bitmap3.recycle();
-                        }
-                        file2.delete();
+            rectF2.offset(view.getLeft(), view.getTop());
+            Object parent = view.getParent();
+            if (!(parent instanceof View)) {
+                return;
+            }
+            view = (View) parent;
+            rectF2.offset(-view.getScrollX(), -view.getScrollY());
+        }
+        rectF.set(rectF2);
+    }
+
+    public final void b() {
+        TL_wallet.walletTransaction wallettransaction;
+        if (this.s) {
+            return;
+        }
+        this.s = true;
+        wzc wzcVar = this.u;
+        yzc yzcVar = this.h;
+        yzcVar.removeCallbacks(wzcVar);
+        ixc ixcVar = this.i;
+        ixcVar.l(null);
+        o7c o7cVar = this.p;
+        byte b = 0;
+        if (o7cVar != null && (wallettransaction = o7cVar.W) != null && m7c.j(wallettransaction, this.f)) {
+            ixc pendingDiamond = this.p.getPendingDiamond();
+            if (pendingDiamond != null) {
+                pendingDiamond.c(ixcVar);
+            }
+            this.p.f(false);
+            RectF rectF = this.o;
+            if (!rectF.isEmpty()) {
+                float centerY = (((rectF.centerY() - (Math.min(this.n.centerY(), rectF.centerY()) - gl.M(150.0f))) * 2.0f) / 0.6f) / gl.p;
+                o7c o7cVar2 = this.p;
+                o7cVar2.d();
+                tua tuaVar = new tua(new wm4(0.0f));
+                o7cVar2.M = tuaVar;
+                uua uuaVar = new uua(0.0f);
+                uuaVar.a(0.65f);
+                uuaVar.b(200.0f);
+                tuaVar.m = uuaVar;
+                o7cVar2.M.f(0.001f);
+                o7cVar2.M.a = Math.max(20.0f, Math.min(36.0f, centerY * 0.04f));
+                o7cVar2.M.b(new s10(o7cVar2, (byte) 18));
+                o7cVar2.M.h();
+            }
+        }
+        ixcVar.setPaused(true);
+        yzcVar.removeView(ixcVar);
+        yzcVar.setClickable(false);
+        this.d.setAlpha(this.l);
+        j22 j22Var = this.a;
+        ViewGroup viewGroup = this.b;
+        if (j22Var == null) {
+            this.c.setTranslationY(0.0f);
+        } else {
+            j22Var.V0(1.0f);
+            if (this.j.d()) {
+                cwc cwcVar = this.e;
+                if (cwcVar.getParentLayout() != null) {
+                    ViewGroup view = cwcVar.getParentLayout().getView();
+                    if (view.isAttachedToWindow()) {
+                        viewGroup.getLocationOnScreen(new int[2]);
+                        view.getLocationOnScreen(new int[2]);
+                        viewGroup.removeView(yzcVar);
+                        yzcVar.setTranslationX(r6[0] - r4[0]);
+                        yzcVar.setTranslationY(r6[1] - r4[1]);
+                        view.addView(yzcVar, new ViewGroup.LayoutParams(-1, -1));
+                        viewGroup = view;
                     }
                 }
             }
-            fileOutputStream = new FileOutputStream(file2);
-        } catch (Throwable th2) {
-            th = th2;
         }
-        try {
-            GZIPOutputStream gZIPOutputStream = new GZIPOutputStream(new BufferedOutputStream(fileOutputStream, 65536));
-            xze.e(bitmap2, gZIPOutputStream, singletonList);
-            gZIPOutputStream.finish();
-            gZIPOutputStream.flush();
-            fileOutputStream.getFD().sync();
-            fileOutputStream.close();
-            boolean renameTo = file2.renameTo(file);
-            if (bitmap != null) {
-                bitmap.recycle();
-            }
-            if (renameTo) {
-            }
-        } finally {
+        this.g.run();
+        gl.e3(new xzc(this, viewGroup, b), 650L);
+    }
+
+    public final void c(float f, float f2, float f3) {
+        float M = gl.M(60.0f);
+        yzc yzcVar = this.h;
+        float f4 = M / 2.0f;
+        ixc ixcVar = this.i;
+        ixcVar.setTranslationX((f - yzcVar.getLeft()) - f4);
+        ixcVar.setTranslationY((f2 - yzcVar.getTop()) - f4);
+        float f5 = f3 / M;
+        ixcVar.setScaleX(f5);
+        ixcVar.setScaleY(f5);
+    }
+
+    public final RectF d(ixc ixcVar) {
+        j22 j22Var = this.a;
+        ViewGroup viewGroup = this.b;
+        if (j22Var == null) {
+            return a(ixcVar, viewGroup);
+        }
+        ViewGroup viewGroup2 = (ViewGroup) ixcVar.getRootView();
+        RectF a = a(ixcVar, viewGroup2);
+        int[] iArr = new int[2];
+        viewGroup2.getLocationOnScreen(iArr);
+        a.offset(iArr[0], iArr[1]);
+        viewGroup.getLocationOnScreen(iArr);
+        a.offset(-iArr[0], -iArr[1]);
+        return a;
+    }
+
+    public final void e() {
+        RectF rectF = this.n;
+        ViewGroup viewGroup = this.b;
+        j22 j22Var = this.a;
+        ixc ixcVar = this.d;
+        if (j22Var == null) {
+            f(ixcVar, this.c, viewGroup, rectF);
+        } else if (ixcVar.isAttachedToWindow() && ixcVar.getRootView() == viewGroup.getRootView()) {
+            rectF.set(a(ixcVar, viewGroup));
+            rectF.offset(0.0f, -j22Var.E1);
         }
     }
 }

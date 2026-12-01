@@ -1,54 +1,73 @@
 // default package
 
 import android.view.View;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class h82 extends mab {
-    public final /* synthetic */ byte S = 0;
-    public final /* synthetic */ View T;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class h82 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ w82 b;
+    public final /* synthetic */ xk0 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public h82(tec tecVar) {
-        super(null, false);
-        this.T = tecVar;
+    public /* synthetic */ h82(w82 w82Var, xk0 xk0Var, byte b) {
+        this.a = b;
+        this.b = w82Var;
+        this.c = xk0Var;
     }
 
-    @Override // mab
-    public final void f(long j) {
-        byte b = this.S;
-        View view = this.T;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        xk0 xk0Var = this.c;
+        w82 w82Var = this.b;
         switch (b) {
             case 0:
-                i82 i82Var = (i82) view;
-                i82Var.I.getOrCreateStoryViewer().H(i82Var.getContext(), j, new ce1(this, (byte) 20));
-                break;
-            case 1:
-                ((s69) view).b(j);
-                break;
-            default:
-                tec tecVar = (tec) view;
-                e Q = LaunchActivity.Q();
-                if (Q != null) {
-                    Q.getOrCreateStoryViewer().getClass();
-                    Q.getOrCreateStoryViewer().H(tecVar.getContext(), j, hab.a((ra9) tecVar.getParent()));
+                hn9 hn9Var = w82Var.K;
+                View I1 = hn9Var.I1(xk0Var);
+                if (!(I1 instanceof yn9)) {
+                    hn9Var.g3.O(false);
+                    break;
+                } else {
+                    ((yn9) I1).g(xk0Var, hn9Var.getMapDelegate());
                     break;
                 }
+            case 1:
+                w82Var.K.f5(xk0Var, 0);
+                break;
+            case 2:
+                w82Var.K.f5(xk0Var, 1);
+                break;
+            case 3:
+                w82Var.K.f5(xk0Var, 2);
+                break;
+            case 4:
+                w82Var.K.f5(xk0Var, 3);
+                break;
+            case 5:
+                w82Var.K.e5(xk0Var, new TL_iv.pageBlockParagraph());
+                break;
+            case 6:
+                hn9 hn9Var2 = w82Var.K;
+                ArrayList arrayList = hn9.A4;
+                TL_iv.pageBlockBlockquote pageblockblockquote = new TL_iv.pageBlockBlockquote();
+                pageblockblockquote.caption = new TL_iv.textEmpty();
+                hn9Var2.d5(this.c, pageblockblockquote, 0, 0, false, false);
+                break;
+            case 7:
+                hn9 hn9Var3 = w82Var.K;
+                ArrayList arrayList2 = hn9.A4;
+                TL_iv.pageBlockPullquote pageblockpullquote = new TL_iv.pageBlockPullquote();
+                pageblockpullquote.caption = new TL_iv.textEmpty();
+                hn9Var3.d5(this.c, pageblockpullquote, 0, 0, false, false);
+                break;
+            case 8:
+                w82Var.K.e5(xk0Var, new TL_iv.pageBlockPreformatted());
+                break;
+            default:
+                w82Var.K.e5(xk0Var, new TL_iv.pageBlockFooter());
                 break;
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public h82(s69 s69Var, trb trbVar) {
-        super(trbVar, false);
-        this.T = s69Var;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public h82(i82 i82Var) {
-        super(null, true);
-        this.T = i82Var;
     }
 }

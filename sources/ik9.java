@@ -1,71 +1,61 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.HorizontalScrollView;
+import android.graphics.Rect;
+import android.text.Layout;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes3.dex */
-public final class ik9 extends HorizontalScrollView {
-    public final cn3 a;
-    public final mm b;
-    public final mm c;
-    public final /* synthetic */ nk9 d;
+public final class ik9 implements orb {
+    public final /* synthetic */ Layout a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ kk9 d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ik9(nk9 nk9Var, Context context) {
-        super(context);
-        this.d = nk9Var;
-        this.a = new cn3((byte) 8);
-        v43 v43Var = v43.h;
-        this.b = new mm(300L, this, v43Var);
-        this.c = new mm(300L, this, v43Var);
+    public ik9(kk9 kk9Var, Layout layout, int i, int i2) {
+        this.d = kk9Var;
+        this.a = layout;
+        this.b = i;
+        this.c = i2;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        float d = this.b.d(canScrollHorizontally(-1));
-        float d2 = this.c.d(canScrollHorizontally(1));
-        if (d > 0.0f || d2 > 0.0f) {
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(getScrollX(), 0.0f, getWidth() + getScrollX(), getHeight(), lq7.d4, 31);
-        } else {
-            canvas2 = canvas;
-        }
-        super.dispatchDraw(canvas2);
-        if (d > 0.0f || d2 > 0.0f) {
-            canvas2.save();
-            cn3 cn3Var = this.a;
-            if (d > 0.0f) {
-                RectF rectF = hl.P;
-                rectF.set(getScrollX(), 0.0f, hl.M(48.0f) + getScrollX(), getHeight());
-                cn3Var.r(canvas2, rectF, 0, d);
-            }
-            if (d2 > 0.0f) {
-                RectF rectF2 = hl.P;
-                rectF2.set((getWidth() + getScrollX()) - hl.M(48.0f), 0.0f, getWidth() + getScrollX(), getHeight());
-                cn3Var.r(canvas2, rectF2, 2, d2);
-            }
-            canvas2.restore();
-        }
+    @Override // orb
+    public final Layout a() {
+        return this.a;
     }
 
-    @Override // android.widget.HorizontalScrollView, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int mode = View.MeasureSpec.getMode(i);
-        if (mode == 1073741824) {
-            super.onMeasure(i, i2);
-            return;
+    @Override // orb
+    public final Rect c() {
+        return null;
+    }
+
+    @Override // orb
+    public final CharSequence getPrefix() {
+        return null;
+    }
+
+    @Override // orb
+    public final int getRow() {
+        return 0;
+    }
+
+    @Override // orb
+    public final CharSequence getText() {
+        xk0 xk0Var = this.d.f;
+        if (xk0Var == null) {
+            return "";
         }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 0), i2);
-        int measuredWidth = getMeasuredWidth();
-        int i3 = this.d.l0;
-        if (mode == Integer.MIN_VALUE) {
-            i3 = Math.min(i3, View.MeasureSpec.getSize(i));
-        }
-        setMeasuredDimension(Math.min(measuredWidth, i3), getMeasuredHeight());
+        TL_iv.PageBlock pageBlock = xk0Var.b;
+        return pageBlock instanceof TL_iv.pageBlockDetails ? fr9.r(((TL_iv.pageBlockDetails) pageBlock).title, null, true) : "";
+    }
+
+    @Override // orb
+    public final int getX() {
+        return this.b;
+    }
+
+    @Override // orb
+    public final int getY() {
+        return this.c;
     }
 }

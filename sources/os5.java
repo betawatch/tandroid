@@ -1,63 +1,26 @@
 // default package
 
-import android.graphics.Insets;
+import android.graphics.Paint;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
 public final class os5 {
-    public static final os5 e = new os5(0, 0, 0, 0);
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
+    public long a;
+    public float b;
+    public float c;
+    public boolean d;
+    public float e;
+    public final RectF f = new RectF();
+    public int g;
+    public final Paint h;
+    public final int i;
 
-    public os5(int i, int i2, int i3, int i4) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-    }
-
-    public static os5 a(os5 os5Var, os5 os5Var2) {
-        return b(Math.max(os5Var.a, os5Var2.a), Math.max(os5Var.b, os5Var2.b), Math.max(os5Var.c, os5Var2.c), Math.max(os5Var.d, os5Var2.d));
-    }
-
-    public static os5 b(int i, int i2, int i3, int i4) {
-        return (i == 0 && i2 == 0 && i3 == 0 && i4 == 0) ? e : new os5(i, i2, i3, i4);
-    }
-
-    public static os5 c(Insets insets) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        i = insets.left;
-        i2 = insets.top;
-        i3 = insets.right;
-        i4 = insets.bottom;
-        return b(i, i2, i3, i4);
-    }
-
-    public final Insets d() {
-        return rr.m(this.a, this.b, this.c, this.d);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || os5.class != obj.getClass()) {
-            return false;
-        }
-        os5 os5Var = (os5) obj;
-        return this.d == os5Var.d && this.a == os5Var.a && this.c == os5Var.c && this.b == os5Var.b;
-    }
-
-    public final int hashCode() {
-        return (((((this.a * 31) + this.b) * 31) + this.c) * 31) + this.d;
-    }
-
-    public final String toString() {
-        return "Insets{left=" + this.a + ", top=" + this.b + ", right=" + this.c + ", bottom=" + this.d + '}';
+    public os5(int i) {
+        this.i = i;
+        Paint paint = new Paint(1);
+        this.h = paint;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
     }
 }

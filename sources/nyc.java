@@ -1,70 +1,76 @@
 // default package
 
-import android.content.ClipData;
-import android.content.ClipboardManager;
-import android.text.TextUtils;
-import android.view.View;
+import java.util.ArrayList;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class nyc implements View.OnClickListener {
+public final /* synthetic */ class nyc implements lhc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ syc b;
+    public final /* synthetic */ ryc b;
+    public final /* synthetic */ x01 c;
+    public final /* synthetic */ c d;
 
-    public /* synthetic */ nyc(syc sycVar, byte b) {
+    public /* synthetic */ nyc(ryc rycVar, x01 x01Var, c cVar, byte b) {
         this.a = b;
-        this.b = sycVar;
+        this.b = rycVar;
+        this.c = x01Var;
+        this.d = cVar;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    @Override // lhc
+    public final void a(Object obj, Object obj2) {
         byte b = this.a;
-        syc sycVar = this.b;
+        c cVar = this.d;
+        x01 x01Var = this.c;
+        ryc rycVar = this.b;
         switch (b) {
             case 0:
-                if (sycVar.y != null) {
-                    hl.u1(sycVar.O);
-                    sycVar.l0(sycVar.y, null);
+                s55 s55Var = (s55) obj;
+                String str = (String) obj2;
+                x01Var.c(false);
+                if (s55Var != null) {
+                    yyc yycVar = new yyc();
+                    yycVar.h = true;
+                    ArrayList arrayList = yycVar.a;
+                    arrayList.clear();
+                    if (!s55Var.d()) {
+                        arrayList.addAll(s55Var.f());
+                    }
+                    yycVar.Z();
+                    yycVar.f = new roc(rycVar, cVar, (byte) 28);
+                    rycVar.presentFragment(yycVar);
+                    break;
+                } else {
+                    p31.b0(rycVar).f0(str != null ? str : "NULL_ERROR", false);
                     break;
                 }
-                break;
-            case 1:
-                if (sycVar.y != null) {
-                    hl.u1(sycVar.O);
-                    sycVar.l0(sycVar.y, null);
-                    break;
-                }
-                break;
-            case 2:
-                ClipboardManager clipboardManager = (ClipboardManager) sycVar.getParentActivity().getSystemService("clipboard");
-                if (clipboardManager != null && clipboardManager.hasPrimaryClip()) {
-                    ClipData primaryClip = clipboardManager.getPrimaryClip();
-                    if (primaryClip != null && primaryClip.getItemCount() != 0) {
-                        CharSequence coerceToText = primaryClip.getItemAt(0).coerceToText(sycVar.getParentActivity());
-                        if (!TextUtils.isEmpty(coerceToText)) {
-                            sycVar.O.setText(coerceToText.toString().trim());
-                            l7 l7Var = sycVar.O;
-                            l7Var.setSelection(l7Var.length());
-                            break;
-                        } else {
-                            sycVar.T = false;
-                            sycVar.o0(true);
-                            break;
+            default:
+                p55 p55Var = (p55) obj;
+                String str2 = (String) obj2;
+                x01Var.c(false);
+                if (p55Var != null) {
+                    if (!rycVar.f) {
+                        rycVar.e.add(p55Var);
+                        yyc yycVar2 = new yyc();
+                        s55 s55Var2 = p55Var.b;
+                        ArrayList arrayList2 = yycVar2.a;
+                        arrayList2.clear();
+                        if (!s55Var2.d()) {
+                            arrayList2.addAll(s55Var2.f());
                         }
+                        yycVar2.Z();
+                        yycVar2.f = new pxc(rycVar, cVar, p55Var, (byte) 3);
+                        rycVar.presentFragment(yycVar2);
+                        break;
                     } else {
-                        sycVar.T = false;
-                        sycVar.o0(true);
+                        p55Var.close();
                         break;
                     }
                 } else {
-                    sycVar.T = false;
-                    sycVar.o0(true);
+                    p31.b0(rycVar).f0(str2 != null ? str2 : "NULL_ERROR", false);
                     break;
                 }
-                break;
-            default:
-                sycVar.h0();
-                break;
         }
     }
 }

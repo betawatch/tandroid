@@ -1,64 +1,33 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
 public abstract class z0f {
-    /* JADX WARN: Removed duplicated region for block: B:18:0x002e  */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x0020  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static final Object a(hs8 hs8Var, ce4 ce4Var, lx2 lx2Var) {
-        gs8 gs8Var;
+    public static ArrayList a(byte[] bArr) {
+        ArrayList arrayList = new ArrayList(3);
+        arrayList.add(bArr);
+        arrayList.add(ByteBuffer.allocate(8).order(ByteOrder.nativeOrder()).putLong(((((bArr[11] & 255) << 8) | (bArr[10] & 255)) * 1000000000) / 48000).array());
+        arrayList.add(ByteBuffer.allocate(8).order(ByteOrder.nativeOrder()).putLong(80000000L).array());
+        return arrayList;
+    }
+
+    public static long b(byte b, byte b2) {
         int i;
-        try {
-            if (lx2Var instanceof gs8) {
-                gs8Var = (gs8) lx2Var;
-                int i2 = gs8Var.c;
-                if ((i2 & TLObject.FLAG_31) != 0) {
-                    gs8Var.c = i2 - TLObject.FLAG_31;
-                    Object obj = gs8Var.b;
-                    i = gs8Var.c;
-                    if (i != 0) {
-                        e2f.b(obj);
-                        if (gs8Var.getContext().get(sh5.c) != hs8Var) {
-                            llb.g("awaitClose() can only be invoked from the producer context");
-                            return null;
-                        }
-                        gs8Var.a = ce4Var;
-                        gs8Var.c = 1;
-                        xa1 xa1Var = new xa1(1, pue.a(gs8Var));
-                        xa1Var.s();
-                        hs8Var.S(new q23(xa1Var, (byte) 1));
-                        Object q = xa1Var.q();
-                        gy2 gy2Var = gy2.a;
-                        if (q == gy2Var) {
-                            return gy2Var;
-                        }
-                    } else {
-                        if (i != 1) {
-                            llb.g("call to 'resume' before 'invoke' with coroutine");
-                            return null;
-                        }
-                        ce4Var = gs8Var.a;
-                        e2f.b(obj);
-                    }
-                    ce4Var.invoke();
-                    return edc.a;
-                }
+        int i2 = b & 255;
+        int i3 = b & 3;
+        if (i3 != 0) {
+            i = 2;
+            if (i3 != 1 && i3 != 2) {
+                i = b2 & 63;
             }
-            if (i != 0) {
-            }
-            ce4Var.invoke();
-            return edc.a;
-        } catch (Throwable th) {
-            ce4Var.invoke();
-            throw th;
+        } else {
+            i = 1;
         }
-        gs8Var = new gs8(lx2Var);
-        Object obj2 = gs8Var.b;
-        i = gs8Var.c;
+        int i4 = i2 >> 3;
+        return i * (i4 >= 16 ? 2500 << r5 : i4 >= 12 ? 10000 << (i4 & 1) : (i4 & 3) == 3 ? 60000 : 10000 << r5);
     }
 }

@@ -1,40 +1,82 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.app.Activity;
+import android.view.MotionEvent;
+import android.view.ViewParent;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bi1 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ii1 b;
+public final class bi1 extends FrameLayout implements vsb {
+    public final ysb a;
+    public final stb b;
+    public final b86 c;
+    public final int d;
+    public int e;
 
-    public /* synthetic */ bi1(ii1 ii1Var, byte b) {
-        this.a = b;
-        this.b = ii1Var;
+    public bi1(int i, ysb ysbVar, Activity activity) {
+        super(activity);
+        this.d = i;
+        this.a = ysbVar;
+        stb stbVar = new stb(activity, ysbVar, (byte) 1);
+        this.b = stbVar;
+        stbVar.setPadding(gl.M(6.0f), gl.M(5.0f), gl.M(6.0f), 0);
+        stbVar.setClipToPadding(false);
+        stbVar.setAdapter(new zh1(this, activity, ysbVar, i));
+        b86 b86Var = new b86();
+        this.c = b86Var;
+        b86Var.i1(0);
+        stbVar.setLayoutManager(b86Var);
+        addView(stbVar, uxe.c(-1.0f, -1));
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        ii1 ii1Var = this.b;
-        switch (b) {
-            case 0:
-                hl.d3(new a31(ii1Var, tLObject, (byte) 26));
-                break;
-            case 1:
-                hl.d3(new a31(ii1Var, tL_error, (byte) 25));
-                break;
-            case 2:
-                if (tLObject instanceof TLRPC.TL_boolTrue) {
-                    hl.d3(new zh1(ii1Var, (byte) 3));
+    public final void a(int i, boolean z) {
+        wf7 wf7Var = fg7.s1(this.d).F3;
+        int i2 = 0;
+        if (wf7Var != null) {
+            ArrayList arrayList = wf7Var.c;
+            int i3 = 0;
+            while (true) {
+                if (i3 >= arrayList.size()) {
                     break;
                 }
-                break;
-            default:
-                hl.d3(new tu0(ii1Var, tL_error, tLObject, (byte) 20));
-                break;
+                if (((vf7) arrayList.get(i3)).c == i) {
+                    i2 = i3;
+                    break;
+                }
+                i3++;
+            }
         }
+        if (i2 != this.e) {
+            this.e = i2;
+            if (!z) {
+                this.c.g1(i2, (gl.q.x - gl.M(56.0f)) / 2);
+            }
+            gl.e0(this.b, new ra((byte) 1, this, z));
+        }
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (getParent() != null) {
+            ViewParent parent = getParent();
+            boolean z = true;
+            if (!canScrollHorizontally(-1) && !canScrollHorizontally(1)) {
+                z = false;
+            }
+            parent.requestDisallowInterceptTouchEvent(z);
+        }
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override // vsb
+    public final void updateColors() {
+        gl.e0(this.b, new y0(this, fg7.s1(this.d).F3, (byte) 15));
+    }
+
+    @Override // vsb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,130 +1,45 @@
 // default package
 
-import android.content.Context;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.TextView;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class z2b extends zbc {
-    public static final /* synthetic */ int b = 0;
+public final /* synthetic */ class z2b implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ EditTextBoldCursor b;
+    public final /* synthetic */ yx0[] c;
 
-    static {
-        zbc.h(new z2b());
+    public /* synthetic */ z2b(yx0[] yx0VarArr, EditTextBoldCursor editTextBoldCursor) {
+        this.a = (byte) 0;
+        this.c = yx0VarArr;
+        this.b = editTextBoldCursor;
     }
 
-    @Override // zbc
-    public final void b(View view, acc accVar, boolean z, jdc jdcVar, odc odcVar) {
-        String r;
-        boolean z2;
-        boolean z3;
-        long j;
-        a3b a3bVar = (a3b) view;
-        TL_stars.StarsSubscription starsSubscription = (TL_stars.StarsSubscription) accVar.H;
-        xpa xpaVar = a3bVar.d;
-        de0 de0Var = a3bVar.c;
-        trb trbVar = a3bVar.b;
-        TextView textView = a3bVar.f;
-        TextView textView2 = a3bVar.e;
-        TextView textView3 = a3bVar.h;
-        TextView textView4 = a3bVar.n;
-        long n = ig3.n(starsSubscription.peer);
-        a3bVar.r = !TextUtils.isEmpty(starsSubscription.title);
-        int i = a3bVar.a;
-        if (n < 0) {
-            TLRPC.Chat M0 = ef7.s1(i).M0(Long.valueOf(-n));
-            rb0 rb0Var = new rb0((trb) null);
-            rb0Var.p(M0);
-            de0Var.g(M0, rb0Var);
-            r = M0 != null ? M0.title : null;
-            z2 = false;
-        } else {
-            TLRPC.User X1 = ef7.s1(i).X1(Long.valueOf(n));
-            rb0 rb0Var2 = new rb0((trb) null);
-            rb0Var2.q(X1);
-            de0Var.g(X1, rb0Var2);
-            r = jfc.r(X1);
-            z2 = !jfc.v(X1);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        yx0[] yx0VarArr = this.c;
+        EditTextBoldCursor editTextBoldCursor = this.b;
+        switch (b) {
+            case 0:
+                yx0VarArr[0].r0(true);
+                editTextBoldCursor.requestFocus();
+                gl.d3(new l(editTextBoldCursor, (byte) 6));
+                break;
+            case 1:
+                gl.u1(editTextBoldCursor);
+                yx0VarArr[0].dismiss();
+                break;
+            default:
+                gl.u1(editTextBoldCursor);
+                yx0VarArr[0].dismiss();
+                break;
         }
-        long currentTime = ConnectionsManager.getInstance(i).getCurrentTime();
-        xpaVar.l(b00.f(xpaVar, r, false, null, 0), false);
-        if (TextUtils.isEmpty(starsSubscription.title)) {
-            z3 = z2;
-            j = currentTime;
-            textView2.setVisibility(8);
-        } else {
-            textView2.setVisibility(0);
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-            if (starsSubscription.photo != null) {
-                up5 up5Var = new up5(14.0f, i, textView2);
-                up5Var.a(4.0f);
-                up5Var.f = false;
-                SpannableString spannableString = new SpannableString("x");
-                z3 = z2;
-                j = currentTime;
-                spannableString.setSpan(up5Var, 0, 1, 33);
-                up5Var.b.d0(mp5.p(y1d.c(starsSubscription.photo)), "14_14", null, null, 0, 0);
-                spannableStringBuilder.append((CharSequence) spannableString).append((CharSequence) " ");
-            } else {
-                z3 = z2;
-                j = currentTime;
-            }
-            spannableStringBuilder.append(b00.f(xpaVar, starsSubscription.title, false, null, 0));
-            textView2.setText(spannableStringBuilder);
-        }
-        textView.setTextSize(1, a3bVar.r ? 13.0f : 14.0f);
-        if (starsSubscription.canceled || starsSubscription.bot_canceled) {
-            long j2 = starsSubscription.until_date;
-            textView.setText(xd6.a0(null, null, j2 >= j ? 2131744633 : 2131744639, xd6.u(j2, false)));
-            textView3.setVisibility(8);
-            vsb.X(textView4, xrb.nk, trbVar);
-            textView4.setText(xd6.M0(starsSubscription.bot_canceled ? z3 ? 2131744624 : 2131744623 : 2131744622, null));
-        } else {
-            long j3 = starsSubscription.until_date;
-            if (j3 < j) {
-                textView.setText(xd6.a0(null, null, 2131744639, xd6.u(j3, false)));
-                textView3.setVisibility(8);
-                tn8.x(textView4, xrb.nk, trbVar, null, 2131744621);
-            } else {
-                textView.setText(xd6.a0(null, null, 2131744626, xd6.u(j3, false)));
-                textView3.setVisibility(0);
-                textView3.setText(h3b.a1(false, "⭐️ " + Long.toString(starsSubscription.pricing.amount), 0.8f, null));
-                vsb.X(textView4, xrb.z6, trbVar);
-                int i2 = starsSubscription.pricing.period;
-                if (i2 == 2592000) {
-                    textView4.setText(xd6.M0(2131744705, null));
-                } else if (i2 == 60) {
-                    textView4.setText("per minute");
-                } else if (i2 == 300) {
-                    textView4.setText("per 5 minutes");
-                }
-            }
-        }
-        a3bVar.s = z;
-        a3bVar.setWillNotDraw(!z);
     }
 
-    @Override // zbc
-    public final View d(Context context, ra9 ra9Var, int i, trb trbVar) {
-        return new a3b(i, trbVar, context);
-    }
-
-    @Override // zbc
-    public final boolean e(acc accVar, acc accVar2) {
-        Object obj = accVar.H;
-        if (!(obj instanceof TL_stars.StarsSubscription)) {
-            return false;
-        }
-        Object obj2 = accVar2.H;
-        if (obj2 instanceof TL_stars.StarsSubscription) {
-            return TextUtils.equals(((TL_stars.StarsSubscription) obj).id, ((TL_stars.StarsSubscription) obj2).id);
-        }
-        return false;
+    public /* synthetic */ z2b(EditTextBoldCursor editTextBoldCursor, yx0[] yx0VarArr, byte b) {
+        this.a = b;
+        this.b = editTextBoldCursor;
+        this.c = yx0VarArr;
     }
 }

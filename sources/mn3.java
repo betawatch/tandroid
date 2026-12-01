@@ -1,46 +1,104 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.text.style.ReplacementSpan;
+import java.util.ArrayList;
+import java.util.concurrent.Callable;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
+import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class mn3 extends ReplacementSpan {
-    public final Paint a;
-    private final Path b;
-    public final float c;
+public final /* synthetic */ class mn3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ tn3 c;
 
-    public mn3() {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Path();
-        this.c = 3.25f;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(hl.O(1.25f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
+    public /* synthetic */ mn3(boolean z, tn3 tn3Var, byte b) {
+        this.a = b;
+        this.b = z;
+        this.c = tn3Var;
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        float M = f + hl.M(3.0f);
-        float textSize = i4 - (paint.getTextSize() * 0.36f);
-        int color = paint.getColor();
-        Paint paint2 = this.a;
-        paint2.setColor(color);
-        this.b.rewind();
-        Path path = this.b;
-        float f2 = this.c;
-        path.moveTo(M, textSize - hl.M(f2));
-        this.b.lineTo(hl.M(f2) + M, textSize);
-        this.b.lineTo(M, textSize + hl.M(f2));
-        canvas.drawPath(this.b, paint2);
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return hl.M(this.c + 3.0f + 1.0f);
+    @Override // java.lang.Runnable
+    public final void run() {
+        int i;
+        CountDownLatch e;
+        int i2 = 0;
+        boolean z = false;
+        boolean z2 = false;
+        switch (this.a) {
+            case 0:
+                boolean z3 = this.b;
+                tn3 tn3Var = this.c;
+                tn3[] tn3VarArr = DictationAsr.a;
+                if (z3 == (tn3Var.f != 0)) {
+                    ArrayList arrayList = new ArrayList(tn3Var.l);
+                    tn3Var.l.clear();
+                    int size = arrayList.size();
+                    while (i2 < size) {
+                        Object obj = arrayList.get(i2);
+                        i2++;
+                        ((un3) obj).a(z3);
+                    }
+                    break;
+                }
+                break;
+            default:
+                final boolean z4 = this.b;
+                tn3 tn3Var2 = this.c;
+                DictationAsr.s().mkdirs();
+                if (xo3.d() && (e = xo3.e()) != null) {
+                    try {
+                        e.await(20000L, TimeUnit.MILLISECONDS);
+                    } catch (InterruptedException unused) {
+                    }
+                }
+                final ArrayList a = xo3.a();
+                Future submit = DictationAsr.f.submit(new Callable() { // from class: rn3
+                    @Override // java.util.concurrent.Callable
+                    public final Object call() {
+                        ArrayList arrayList2 = a;
+                        boolean z5 = z4;
+                        tn3[] tn3VarArr2 = DictationAsr.a;
+                        return Integer.valueOf(DictationAsr.v("silero_vad.onnx", xo3.f(arrayList2, "silero-vad"), null, z5));
+                    }
+                });
+                int v = DictationAsr.v(tn3Var2.b(), xo3.f(a, tn3Var2.c), tn3Var2, z4);
+                try {
+                    i = ((Integer) submit.get()).intValue();
+                } catch (Exception unused2) {
+                    i = -1;
+                }
+                int[] iArr = {i, v};
+                int i3 = 0;
+                boolean z5 = false;
+                boolean z6 = true;
+                while (i3 < 2) {
+                    int i4 = iArr[i3];
+                    boolean z7 = z6;
+                    if (i4 < 0) {
+                        z7 = false;
+                    }
+                    if (i4 > 0) {
+                        z5 = true;
+                    }
+                    i3++;
+                    z6 = z7;
+                    z5 = z5;
+                }
+                tn3Var2.j = false;
+                if (z6) {
+                    fg7.e1().edit().putLong("tinyasr_checked_" + tn3Var2.a, System.currentTimeMillis()).apply();
+                }
+                if (DictationAsr.z(tn3Var2) && (z5 || tn3Var2.f == 0)) {
+                    tn3Var2.i = true;
+                    DictationAsr.d.execute(new qn3(tn3Var2, (byte) 1));
+                } else if (!DictationAsr.z(tn3Var2)) {
+                    gl.d3(new mn3(z2 ? 1 : 0, tn3Var2, z ? 1 : 0));
+                }
+                DictationAsr.o();
+                break;
+        }
     }
 }

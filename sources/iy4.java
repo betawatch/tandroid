@@ -1,52 +1,104 @@
 // default package
 
-import android.text.TextUtils;
+import android.content.Intent;
+import android.net.Uri;
+import java.util.concurrent.atomic.AtomicBoolean;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PrivacyControlActivity;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class iy4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ty4 b;
+public final class iy4 extends zy0 {
+    public final TLRPC.TL_payments_checkedGiftCode O1;
+    public final boolean P1;
+    public hy4 Q1;
+    public final String R1;
 
-    public /* synthetic */ iy4(ty4 ty4Var, byte b) {
-        this.a = b;
-        this.b = ty4Var;
+    public iy4(e eVar, TLRPC.TL_payments_checkedGiftCode tL_payments_checkedGiftCode, String str) {
+        super(eVar, true);
+        this.P1 = tL_payments_checkedGiftCode.used_date == 0;
+        this.O1 = tL_payments_checkedGiftCode;
+        this.R1 = str;
+        this.t0 = false;
+        this.u0 = false;
+        G();
+        R0();
+        hy4 hy4Var = this.Q1;
+        px0 px0Var = this.c;
+        hy4Var.getClass();
+        hy4Var.d = tL_payments_checkedGiftCode.used_date == 0;
+        hy4Var.e = eVar;
+        hy4Var.f = tL_payments_checkedGiftCode;
+        hy4Var.h = str;
+        hy4Var.n = px0Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ty4 ty4Var = this.b;
-        switch (b) {
-            case 0:
-                String str = ty4Var.k2;
-                if (!TextUtils.isEmpty(str)) {
-                    TLRPC.TL_contacts_search tL_contacts_search = new TLRPC.TL_contacts_search();
-                    tL_contacts_search.q = str;
-                    tL_contacts_search.limit = 50;
-                    ty4Var.l2 = ConnectionsManager.getInstance(ty4Var.a).sendRequest(tL_contacts_search, new yw3(ty4Var, str, (byte) 8));
-                    break;
-                }
-                break;
-            case 1:
-                ty4Var.dismiss();
-                break;
-            case 2:
-                ty4Var.i2.O(false);
-                break;
-            default:
-                e eVar = ty4Var.r1;
-                if (eVar != null) {
-                    bg0 bg0Var = new bg0();
-                    bg0Var.a = true;
-                    eVar.showAsSheet(new PrivacyControlActivity(11, false), bg0Var);
-                    break;
-                }
-                break;
+    public static boolean T0(Intent intent, x01 x01Var) {
+        String scheme;
+        String path;
+        Uri data = intent.getData();
+        if (data == null || (scheme = data.getScheme()) == null) {
+            return false;
         }
+        if (!scheme.equals("http") && !scheme.equals("https")) {
+            if (!scheme.equals("tg")) {
+                return false;
+            }
+            String uri = data.toString();
+            String lastPathSegment = data.getLastPathSegment();
+            if ((!uri.startsWith("tg:giftcode") && !uri.startsWith("tg://giftcode")) || lastPathSegment == null) {
+                return false;
+            }
+            U0(LaunchActivity.Q(), lastPathSegment, x01Var);
+            return true;
+        }
+        String lowerCase = data.getHost().toLowerCase();
+        if ((!lowerCase.equals("telegram.me") && !lowerCase.equals("t.me") && !lowerCase.equals("telegram.dog")) || (path = data.getPath()) == null) {
+            return false;
+        }
+        String lastPathSegment2 = data.getLastPathSegment();
+        if (!path.startsWith("/giftcode") || lastPathSegment2 == null) {
+            return false;
+        }
+        U0(LaunchActivity.Q(), lastPathSegment2, x01Var);
+        return true;
+    }
+
+    public static void U0(e eVar, String str, x01 x01Var) {
+        if (eVar == null) {
+            return;
+        }
+        AtomicBoolean atomicBoolean = new AtomicBoolean(false);
+        byte b = 1;
+        if (x01Var != null) {
+            x01Var.d();
+            x01Var.b = new fn0(atomicBoolean, (byte) 1);
+        }
+        wu0 wu0Var = new wu0((Object) atomicBoolean, (Object) eVar, (Object) str, (Object) x01Var, (byte) 10);
+        ym0 ym0Var = new ym0(atomicBoolean, x01Var, b);
+        ConnectionsManager connectionsManager = ConnectionsManager.getInstance(bgc.t0);
+        fg7 s1 = fg7.s1(bgc.t0);
+        TLRPC.TL_payments_checkGiftCode tL_payments_checkGiftCode = new TLRPC.TL_payments_checkGiftCode();
+        tL_payments_checkGiftCode.slug = str;
+        connectionsManager.sendRequest(tL_payments_checkGiftCode, new qn0(s1, wu0Var, ym0Var));
+    }
+
+    @Override // zy0
+    public final sb9 B0(tb9 tb9Var) {
+        hy4 hy4Var = new hy4(this, this.H0);
+        this.Q1 = hy4Var;
+        return hy4Var;
+    }
+
+    @Override // zy0
+    public final CharSequence E0() {
+        return this.P1 ? ve6.M0(2131753485, null) : ve6.M0(2131753158, null);
+    }
+
+    @Override // zy0
+    public final void K0(vra vraVar) {
+        h31.a(this.c, new az((byte) 8));
     }
 }

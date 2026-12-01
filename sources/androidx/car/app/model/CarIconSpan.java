@@ -2,7 +2,7 @@ package androidx.car.app.model;
 
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
 public final class CarIconSpan extends CarSpan {
     public static final int ALIGN_BASELINE = 1;
@@ -21,12 +21,12 @@ public final class CarIconSpan extends CarSpan {
     }
 
     public static CarIconSpan create(CarIcon carIcon, int i) {
-        rq9.e.L0(carIcon);
+        hd1.c.d(carIcon);
         if (i == 1 || i == 0 || i == 2) {
             Objects.requireNonNull(carIcon);
             return new CarIconSpan(carIcon, i);
         }
-        llb.g(jl9.j(i, "Invalid alignment value: "));
+        qmb.g(mm9.j(i, "Invalid alignment value: "));
         return null;
     }
 
@@ -58,7 +58,7 @@ public final class CarIconSpan extends CarSpan {
         StringBuilder sb = new StringBuilder("[icon: ");
         sb.append(this.mIcon);
         sb.append(", alignment: ");
-        return b00.k(sb, alignmentToString(this.mAlignment), "]");
+        return m00.k(sb, alignmentToString(this.mAlignment), "]");
     }
 
     private CarIconSpan(CarIcon carIcon, int i) {

@@ -1,7 +1,105 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import android.os.Bundle;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public interface dw6 extends aca {
-    void a(ew6 ew6Var);
+public final class dw6 {
+    public static final dw6 f = new dw6(new cw6());
+    public static final String g;
+    public static final String h;
+    public static final String i;
+    public static final String j;
+    public static final String k;
+    public final long a;
+    public final long b;
+    public final long c;
+    public final float d;
+    public final float e;
+
+    static {
+        String str = jhc.a;
+        g = "0";
+        h = "1";
+        i = "2";
+        j = "3";
+        k = "4";
+    }
+
+    public dw6(cw6 cw6Var) {
+        long j2 = cw6Var.a;
+        long j3 = cw6Var.b;
+        long j4 = cw6Var.c;
+        float f2 = cw6Var.d;
+        float f3 = cw6Var.e;
+        this.a = j2;
+        this.b = j3;
+        this.c = j4;
+        this.d = f2;
+        this.e = f3;
+    }
+
+    public final cw6 a() {
+        cw6 cw6Var = new cw6();
+        cw6Var.a = this.a;
+        cw6Var.b = this.b;
+        cw6Var.c = this.c;
+        cw6Var.d = this.d;
+        cw6Var.e = this.e;
+        return cw6Var;
+    }
+
+    public final Bundle b() {
+        Bundle bundle = new Bundle();
+        dw6 dw6Var = f;
+        long j2 = dw6Var.a;
+        long j3 = this.a;
+        if (j3 != j2) {
+            bundle.putLong(g, j3);
+        }
+        long j4 = dw6Var.b;
+        long j5 = this.b;
+        if (j5 != j4) {
+            bundle.putLong(h, j5);
+        }
+        long j6 = dw6Var.c;
+        long j7 = this.c;
+        if (j7 != j6) {
+            bundle.putLong(i, j7);
+        }
+        float f2 = dw6Var.d;
+        float f3 = this.d;
+        if (f3 != f2) {
+            bundle.putFloat(j, f3);
+        }
+        float f4 = dw6Var.e;
+        float f5 = this.e;
+        if (f5 != f4) {
+            bundle.putFloat(k, f5);
+        }
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof dw6)) {
+            return false;
+        }
+        dw6 dw6Var = (dw6) obj;
+        return this.a == dw6Var.a && this.b == dw6Var.b && this.c == dw6Var.c && this.d == dw6Var.d && this.e == dw6Var.e;
+    }
+
+    public final int hashCode() {
+        long j2 = this.a;
+        long j3 = this.b;
+        int i2 = ((((int) (j2 ^ (j2 >>> 32))) * 31) + ((int) (j3 ^ (j3 >>> 32)))) * 31;
+        long j4 = this.c;
+        int i3 = (i2 + ((int) (j4 ^ (j4 >>> 32)))) * 31;
+        float f2 = this.d;
+        int floatToIntBits = (i3 + (f2 != 0.0f ? Float.floatToIntBits(f2) : 0)) * 31;
+        float f3 = this.e;
+        return floatToIntBits + (f3 != 0.0f ? Float.floatToIntBits(f3) : 0);
+    }
 }

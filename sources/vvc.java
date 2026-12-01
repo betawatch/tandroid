@@ -1,115 +1,60 @@
 // default package
 
 import android.content.Context;
-import android.opengl.EGL14;
-import android.opengl.EGLConfig;
-import android.opengl.EGLContext;
-import android.opengl.EGLDisplay;
-import android.opengl.EGLSurface;
-import android.os.Handler;
-import android.os.HandlerThread;
-import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicBoolean;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class vvc {
-    public final Context a;
-    public final Handler b;
-    public final int c;
-    public final byte d;
-    public final ArrayList e = new ArrayList();
-    public volatile xvc[] f = new xvc[0];
-    public final AtomicBoolean g = new AtomicBoolean();
-    public final int[] h = new int[2];
-    public EGLDisplay i = EGL14.EGL_NO_DISPLAY;
-    public EGLContext j = EGL14.EGL_NO_CONTEXT;
-    public EGLSurface k = EGL14.EGL_NO_SURFACE;
-    public EGLConfig l;
-    public gm3 m;
-    public gm3 n;
-    public gm3 o;
-    public long p;
-    public long q;
-    public int r;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final class vvc extends FrameLayout implements vsb {
+    public final ysb a;
+    public final ImageView b;
+    public final TextView c;
+    public final TextView d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public vvc(Context context, int i) {
-        this.a = context;
-        this.d = i;
-        this.c = Math.max(1, Math.min(lq7.V2, Math.round(context.getResources().getDisplayMetrics().density * 42.0f)));
-        HandlerThread handlerThread = new HandlerThread("WalletDiamondTextures");
-        handlerThread.start();
-        this.b = new Handler(handlerThread.getLooper());
+    public vvc(Context context, ysb ysbVar) {
+        super(context);
+        this.a = ysbVar;
+        setPadding(gl.M(36.0f), gl.M(8.0f), gl.M(36.0f), gl.M(8.0f));
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        addView(imageView, uxe.d(28, 28.0f, 51, 0.0f, 2.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, uxe.d(-1, -2.0f, 55, 42.0f, 0.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        et2.s(textView, 1, 14.0f);
+        TextView m = yo8.m(linearLayout, textView, uxe.t(-1, -2, 55, 0, 0, 0, 2), context);
+        this.d = m;
+        m.setTextSize(1, 14.0f);
+        linearLayout.addView(m, uxe.t(-1, -2, 55, 0, 0, 0, 2));
+        updateColors();
     }
 
-    public final void a() {
-        EGLDisplay eglGetDisplay = EGL14.eglGetDisplay(0);
-        this.i = eglGetDisplay;
-        int[] iArr = new int[2];
-        if (!EGL14.eglInitialize(eglGetDisplay, iArr, 0, iArr, 1)) {
-            llb.g("Wallet EGL initialize failed");
-            return;
-        }
-        EGLConfig[] eGLConfigArr = new EGLConfig[1];
-        int[] iArr2 = new int[1];
-        if (!EGL14.eglChooseConfig(this.i, new int[]{12352, 64, 12339, 5, 12324, 8, 12323, 8, 12322, 8, 12321, 8, 12344}, 0, eGLConfigArr, 0, 1, iArr2, 0) || iArr2[0] == 0) {
-            llb.g("Wallet EGL config failed");
-            return;
-        }
-        EGLConfig eGLConfig = eGLConfigArr[0];
-        this.l = eGLConfig;
-        this.j = EGL14.eglCreateContext(this.i, eGLConfig, EGL14.EGL_NO_CONTEXT, new int[]{12440, 3, 12344}, 0);
-        EGLSurface eglCreatePbufferSurface = EGL14.eglCreatePbufferSurface(this.i, this.l, new int[]{12375, 1, 12374, 1, 12344}, 0);
-        this.k = eglCreatePbufferSurface;
-        if (!EGL14.eglMakeCurrent(this.i, eglCreatePbufferSurface, eglCreatePbufferSurface, this.j)) {
-            llb.g("Wallet EGL context failed");
-            return;
-        }
-        Context context = this.a;
-        gm3 gm3Var = new gm3(context, 2);
-        byte b = this.d;
-        gm3Var.C = b;
-        this.m = gm3Var;
-        gm3 gm3Var2 = new gm3(context, 2);
-        gm3Var2.C = b;
-        this.n = gm3Var2;
-        this.q = 0L;
-        this.p = 0L;
-        this.r = 0;
+    public final void a(int i, CharSequence charSequence, CharSequence charSequence2) {
+        this.b.setImageResource(i);
+        this.c.setText(charSequence);
+        this.d.setText(charSequence2);
     }
 
-    public final void b() {
-        gm3 gm3Var = this.m;
-        if (gm3Var != null) {
-            gm3Var.b();
-        }
-        gm3 gm3Var2 = this.n;
-        if (gm3Var2 != null) {
-            gm3Var2.b();
-        }
-        gm3 gm3Var3 = this.o;
-        if (gm3Var3 != null) {
-            gm3Var3.b();
-        }
-        this.o = null;
-        this.n = null;
-        this.m = null;
-        EGLDisplay eGLDisplay = this.i;
-        EGLSurface eGLSurface = EGL14.EGL_NO_SURFACE;
-        EGL14.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, EGL14.EGL_NO_CONTEXT);
-        EGL14.eglDestroySurface(this.i, this.k);
-        EGL14.eglDestroyContext(this.i, this.j);
-        EGL14.eglTerminate(this.i);
-        EGL14.eglReleaseThread();
-        this.i = EGL14.EGL_NO_DISPLAY;
-        this.j = EGL14.EGL_NO_CONTEXT;
-        this.k = EGL14.EGL_NO_SURFACE;
+    @Override // vsb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(ctb.G6));
+        hashSet.add(Integer.valueOf(ctb.z6));
     }
 
-    public final void c() {
-        if (this.g.compareAndSet(false, true)) {
-            this.b.post(new zoc(this, (byte) 13));
-        }
+    @Override // vsb
+    public final void updateColors() {
+        int i = ctb.G6;
+        ysb ysbVar = this.a;
+        this.b.setColorFilter(new PorterDuffColorFilter(ctb.v0(i, ysbVar), PorterDuff.Mode.SRC_IN));
+        this.c.setTextColor(ctb.v0(i, ysbVar));
+        this.d.setTextColor(ctb.v0(ctb.z6, ysbVar));
     }
 }

@@ -1,137 +1,54 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.net.Uri;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import android.view.View;
-import java.io.File;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.RadialProgress2;
+import android.os.Bundle;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class nk8 extends kk8 {
-    public final String b;
-    public final Uri c;
-    public final String d;
-    public final long e;
-    public final String f;
-    public final Drawable h;
-    public final StaticLayout n;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class nk8 {
+    public static final nk8 b = new mk8().b();
+    public static final String c;
+    public final km4 a;
 
-    public nk8(String str) {
-        long j;
-        this.b = str;
-        this.c = null;
-        File file = new File(str);
-        try {
-            j = file.length();
-        } catch (Throwable unused) {
-            j = 0;
-        }
-        this.e = j;
-        String name = file.getName();
-        this.d = name;
-        String[] split = name.split("\\.");
-        String str2 = split.length > 1 ? split[split.length - 1] : "?";
-        this.f = str2;
-        int m1 = hl.m1(name, false);
-        if (m1 != 0) {
-            this.h = a.b.getResources().getDrawable(m1);
-        } else {
-            this.h = null;
-        }
-        if (TextUtils.isEmpty(str2)) {
-            this.n = null;
-            return;
-        }
-        TextPaint textPaint = new TextPaint(1);
-        jl9.o(textPaint, hl.M(13.0f));
-        textPaint.setColor(xrb.w0(null, xrb.sj, false));
-        this.n = new StaticLayout(TextUtils.ellipsize(str2, textPaint, hl.M(34.0f), TextUtils.TruncateAt.END), textPaint, hl.M(34.0f), Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
+    static {
+        String str = jhc.a;
+        c = "0";
     }
 
-    public static mk8 d(View view, String str, String str2, TLRPC.Document document, a77 a77Var) {
-        mk8 mk8Var = new mk8();
-        mk8Var.a.setColor(xrb.w0(null, xrb.G6, false));
-        mk8Var.b.setColor(xrb.w0(null, xrb.y6, false));
-        mk8Var.d = true;
-        RadialProgress2 radialProgress2 = new RadialProgress2(view, null);
-        mk8Var.c = radialProgress2;
-        radialProgress2.setCircleRadius(hl.M(21.0f));
-        mk8Var.c.g(xrb.Ze, xrb.af, xrb.ld, xrb.md);
-        if (a77.J3(document)) {
-            if (a77.W2(document)) {
-                TLRPC.PhotoSize x = zc4.x(document.thumbs, hl.M(22.0f), true, null, false);
-                mk8Var.c.j(zc4.x(document.thumbs, hl.M(44.0f), true, x, true), x, document, a77Var);
-            } else {
-                String t0 = a77.t0(document, true);
-                boolean isEmpty = TextUtils.isEmpty(t0);
-                RadialProgress2 radialProgress22 = mk8Var.c;
-                if (isEmpty) {
-                    radialProgress22.i(null, null, null);
-                } else {
-                    radialProgress22.h(t0);
-                }
+    public nk8(km4 km4Var) {
+        this.a = km4Var;
+    }
+
+    public final boolean a(int i) {
+        return this.a.a.get(i);
+    }
+
+    public final Bundle b() {
+        Bundle bundle = new Bundle();
+        ArrayList<Integer> arrayList = new ArrayList<>();
+        int i = 0;
+        while (true) {
+            km4 km4Var = this.a;
+            if (i >= km4Var.a.size()) {
+                bundle.putIntegerArrayList(c, arrayList);
+                return bundle;
             }
-            mk8Var.c.setIcon(0, false, false);
-        } else {
-            mk8Var.c.setIcon(5, false, false);
-        }
-        if (str == null) {
-            str = "";
-        }
-        mk8Var.e = str;
-        mk8Var.f = str2;
-        mk8Var.m = -1;
-        mk8Var.g = null;
-        mk8Var.h = null;
-        mk8Var.invalidateSelf();
-        view.addOnAttachStateChangeListener(new lk8(mk8Var));
-        return mk8Var;
-    }
-
-    @Override // kk8
-    public final void c(Canvas canvas, int i, int i2) {
-        Drawable drawable = this.h;
-        if (drawable != null) {
-            drawable.setBounds(0, 0, i, i2);
-            drawable.draw(canvas);
-            canvas.save();
-            canvas.translate((i - hl.M(34.0f)) / 2.0f, hl.M(15.0f));
-            this.n.draw(canvas);
-            canvas.restore();
+            arrayList.add(Integer.valueOf(km4Var.a(i)));
+            i++;
         }
     }
 
-    public nk8(Uri uri) {
-        this.b = null;
-        this.c = uri;
-        String y = MediaController.y(uri);
-        this.d = y;
-        String[] split = y.split("\\.");
-        String str = split.length > 1 ? split[split.length - 1] : "?";
-        this.f = str;
-        this.e = 0L;
-        int m1 = hl.m1(y, false);
-        if (m1 != 0) {
-            this.h = a.b.getResources().getDrawable(m1);
-        } else {
-            this.h = null;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        if (!TextUtils.isEmpty(str)) {
-            TextPaint textPaint = new TextPaint(1);
-            jl9.o(textPaint, hl.M(13.0f));
-            textPaint.setColor(xrb.w0(null, xrb.sj, false));
-            this.n = new StaticLayout(TextUtils.ellipsize(str, textPaint, hl.M(34.0f), TextUtils.TruncateAt.END), textPaint, hl.M(34.0f), Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
-            return;
+        if (obj instanceof nk8) {
+            return this.a.equals(((nk8) obj).a);
         }
-        this.n = null;
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

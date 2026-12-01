@@ -1,47 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class tda {
-    public final String a;
-    public final String b;
-    public final int c;
-    public final long d;
-    public final f73 e;
-    public final String f;
-    public final String g;
-
-    public tda(String str, String str2, int i, long j, f73 f73Var, String str3, String str4) {
-        str.getClass();
-        str2.getClass();
-        str4.getClass();
-        this.a = str;
-        this.b = str2;
-        this.c = i;
-        this.d = j;
-        this.e = f73Var;
-        this.f = str3;
-        this.g = str4;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof tda)) {
-            return false;
-        }
-        tda tdaVar = (tda) obj;
-        return xt5.a(this.a, tdaVar.a) && xt5.a(this.b, tdaVar.b) && this.c == tdaVar.c && this.d == tdaVar.d && this.e.equals(tdaVar.e) && this.f.equals(tdaVar.f) && xt5.a(this.g, tdaVar.g);
-    }
-
-    public final int hashCode() {
-        int j = (ls2.j(this.a.hashCode() * 31, 31, this.b) + this.c) * 31;
-        long j2 = this.d;
-        return this.g.hashCode() + ls2.j((this.e.hashCode() + ((j + ((int) (j2 ^ (j2 >>> 32)))) * 31)) * 31, 31, this.f);
-    }
-
-    public final String toString() {
-        return "SessionInfo(sessionId=" + this.a + ", firstSessionId=" + this.b + ", sessionIndex=" + this.c + ", eventTimestampUs=" + this.d + ", dataCollectionStatus=" + this.e + ", firebaseInstallationId=" + this.f + ", firebaseAuthenticationToken=" + this.g + ')';
-    }
+public abstract class tda implements l66 {
 }

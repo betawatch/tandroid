@@ -1,9 +1,29 @@
 // default package
 
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class gnf {
-    public static final HashMap a = new HashMap();
+public final class gnf extends cmf implements Runnable {
+    public final Runnable n;
+
+    public gnf(Runnable runnable) {
+        runnable.getClass();
+        this.n = runnable;
+    }
+
+    @Override // cmf
+    public final String a() {
+        return sw6.o("task=[", this.n.toString(), "]");
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        try {
+            this.n.run();
+        } catch (Error | RuntimeException e) {
+            if (cmf.f.f(this, null, new vlf(e))) {
+                cmf.g(this);
+            }
+            throw e;
+        }
+    }
 }

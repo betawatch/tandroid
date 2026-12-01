@@ -1,22 +1,36 @@
 // default package
 
-import android.net.Uri;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class jp4 {
-    public final Uri a;
-    public final int b;
-    public final int c;
-    public final boolean d;
-    public final int e;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class jp4 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lp4 b;
 
-    public jp4(Uri uri, int i, int i2, boolean z, int i3) {
-        uri.getClass();
-        this.a = uri;
-        this.b = i;
-        this.c = i2;
-        this.d = z;
-        this.e = i3;
+    public /* synthetic */ jp4(lp4 lp4Var, byte b) {
+        this.a = b;
+        this.b = lp4Var;
+    }
+
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        lp4 lp4Var = this.b;
+        switch (b) {
+            case 0:
+                lp4Var.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                lp4Var.invalidate();
+                break;
+            case 1:
+                lp4Var.getClass();
+                lp4Var.w = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
+                lp4Var.invalidate();
+                break;
+            default:
+                lp4Var.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                lp4Var.invalidate();
+                break;
+        }
     }
 }

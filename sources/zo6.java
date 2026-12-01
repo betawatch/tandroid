@@ -1,32 +1,90 @@
 // default package
 
-import android.text.TextUtils;
+import android.util.SparseArray;
+import java.util.Arrays;
+import java.util.List;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class zo6 {
-    public final String a;
-    public final boolean b;
-    public final boolean c;
+public final class zo6 implements t3a {
+    public final ui2 a;
+    public final SparseArray b;
+    public final long c;
+    public final int d;
 
-    public zo6(String str, boolean z, boolean z2) {
-        this.a = str;
-        this.b = z;
-        this.c = z2;
+    public zo6(SparseArray sparseArray, long j, int i, long j2, long j3) {
+        ui2 ui2Var;
+        int i2;
+        this.b = sparseArray;
+        this.c = j;
+        this.d = i;
+        List list = (List) sparseArray.get(i);
+        if (list == null || list.isEmpty()) {
+            ui2Var = null;
+        } else {
+            int size = list.size();
+            int[] iArr = new int[size];
+            long[] jArr = new long[size];
+            long[] jArr2 = new long[size];
+            long[] jArr3 = new long[size];
+            int i3 = 0;
+            for (int i4 = 0; i4 < size; i4++) {
+                yo6 yo6Var = (yo6) list.get(i4);
+                jArr3[i4] = yo6Var.a;
+                jArr[i4] = yo6Var.b;
+            }
+            while (true) {
+                i2 = size - 1;
+                if (i3 >= i2) {
+                    break;
+                }
+                int i5 = i3 + 1;
+                iArr[i3] = (int) (jArr[i5] - jArr[i3]);
+                jArr2[i3] = jArr3[i5] - jArr3[i3];
+                i3 = i5;
+            }
+            int i6 = i2;
+            while (i6 > 0 && jArr3[i6] >= j) {
+                i6--;
+            }
+            iArr[i6] = (int) ((j2 + j3) - jArr[i6]);
+            jArr2[i6] = j - jArr3[i6];
+            if (i6 < i2) {
+                ald.f("MatroskaExtractor", "Discarding trailing cue points with timestamps greater than total duration.");
+                int i7 = i6 + 1;
+                iArr = Arrays.copyOf(iArr, i7);
+                jArr = Arrays.copyOf(jArr, i7);
+                jArr2 = Arrays.copyOf(jArr2, i7);
+                jArr3 = Arrays.copyOf(jArr3, i7);
+            }
+            ui2Var = new ui2(iArr, jArr, jArr2, jArr3);
+        }
+        this.a = ui2Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || obj.getClass() != zo6.class) {
-            return false;
-        }
-        zo6 zo6Var = (zo6) obj;
-        return TextUtils.equals(this.a, zo6Var.a) && this.b == zo6Var.b && this.c == zo6Var.c;
+    @Override // t3a
+    public final boolean c() {
+        List list = (List) this.b.get(this.d);
+        return (list == null || list.isEmpty()) ? false : true;
     }
 
-    public final int hashCode() {
-        return ((ls2.j(31, 31, this.a) + (this.b ? 1231 : 1237)) * 31) + (this.c ? 1231 : 1237);
+    @Override // t3a
+    public final boolean d() {
+        return false;
+    }
+
+    @Override // t3a
+    public final s3a e(long j) {
+        ui2 ui2Var = this.a;
+        if (ui2Var != null) {
+            return ui2Var.e(j);
+        }
+        v3a v3aVar = v3a.c;
+        return new s3a(v3aVar, v3aVar);
+    }
+
+    @Override // t3a
+    public final long h() {
+        return this.c;
     }
 }

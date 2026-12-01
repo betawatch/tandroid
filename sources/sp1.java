@@ -1,83 +1,97 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.Components.NumberTextView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class sp1 implements ia9 {
-    public final /* synthetic */ cv1 a;
+public final class sp1 extends AnimatorListenerAdapter {
+    public final /* synthetic */ nv1 a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ dra c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ cv1 e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ ov1 h;
 
-    public sp1(cv1 cv1Var) {
-        this.a = cv1Var;
+    public sp1(ov1 ov1Var, nv1 nv1Var, boolean z, dra draVar, boolean z2, cv1 cv1Var, boolean z3) {
+        this.h = ov1Var;
+        this.a = nv1Var;
+        this.b = z;
+        this.c = draVar;
+        this.d = z2;
+        this.e = cv1Var;
+        this.f = z3;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:34:0x008c  */
-    /* JADX WARN: Removed duplicated region for block: B:43:0x007b  */
-    @Override // ia9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean h(float f, float f2, int i, View view) {
-        boolean z;
-        boolean z2;
-        a aVar;
-        View view2;
-        boolean z3;
-        cv1 cv1Var = this.a;
-        rt1 rt1Var = cv1Var.w9;
-        if ((rt1Var == null || !rt1Var.z) && !cv1Var.z7()) {
-            z = ((e) cv1Var).inPreviewMode;
-            if (!z && !cv1Var.ob) {
-                cv1Var.R4 = true;
-                if (view instanceof fl1) {
-                    fl1 fl1Var = (fl1) view;
-                    a77 messageObject = fl1Var.getMessageObject();
-                    if (messageObject != null) {
-                        if (!(messageObject.k.action instanceof TLRPC.TL_messageActionSetMessagesTTL) && fl1Var.getMessageObject().D != 21 && !fl1Var.getMessageObject().W4() && fl1Var.getMessageObject().D != 30) {
-                            z2 = false;
-                            aVar = ((e) cv1Var).actionBar;
-                            if (!aVar.y() || (cv1Var.a8() && !z2)) {
-                                view2 = view;
-                                cv1Var.Qa(view2, f, f2, view2 instanceof fc2 ? !((fc2) view2).E2(f) : false);
-                                z3 = true;
-                            } else {
-                                z3 = cv1Var.X5(view, false, true, f, f2, true, true, false);
-                                view2 = view;
-                            }
-                            if (view2 instanceof fc2) {
-                                fc2 fc2Var = (fc2) view2;
-                                if (fc2Var.getMessageObject() != null && fc2Var.getMessageObject().D != 27) {
-                                    cv1Var.Ec(i);
-                                    return true;
-                                }
-                            }
-                            return z3;
-                        }
-                    }
-                }
-                z2 = true;
-                aVar = ((e) cv1Var).actionBar;
-                if (aVar.y()) {
-                }
-                view2 = view;
-                cv1Var.Qa(view2, f, f2, view2 instanceof fc2 ? !((fc2) view2).E2(f) : false);
-                z3 = true;
-                if (view2 instanceof fc2) {
-                }
-                return z3;
-            }
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        ov1 ov1Var = this.h;
+        nv1[] nv1VarArr = ov1Var.R2;
+        dra[] draVarArr = ov1Var.S2;
+        ne0[] ne0VarArr = ov1Var.Q2;
+        Object tag = ov1Var.U2.getTag();
+        NumberTextView numberTextView = ov1Var.U2;
+        if (tag != null) {
+            numberTextView.setVisibility(4);
+            int a7 = ov1Var.a7();
+            ov1Var.U2.a(Math.min(a7 - 1, Math.max(1, a7 - ov1Var.a5[0])), false);
+        } else {
+            numberTextView.setAlpha(1.0f);
         }
-        return false;
-    }
-
-    @Override // ia9
-    public final void g() {
-    }
-
-    @Override // ia9
-    public final void i(float f) {
+        ov1Var.U2.setTranslationY(0.0f);
+        draVarArr[0].setTranslationX(0.0f);
+        draVarArr[1].setTranslationX(0.0f);
+        ov1Var.U2.setTranslationX(ov1Var.V2 + 0.0f);
+        nv1 nv1Var = this.a;
+        nv1Var.setTranslationY(0.0f);
+        dra draVar = this.c;
+        if (!this.b) {
+            nv1Var.setTranslationY(0.0f);
+            draVar.setTranslationY(0.0f);
+        }
+        boolean z = this.d;
+        cv1 cv1Var = this.e;
+        if (!z) {
+            cv1Var.setTranslationY(0.0f);
+        }
+        nv1VarArr[0].setTranslationX(0.0f);
+        nv1VarArr[1].setTranslationX(0.0f);
+        ne0VarArr[1].setAlpha(1.0f);
+        ne0VarArr[1].setScaleX(1.0f);
+        ne0VarArr[1].setScaleY(1.0f);
+        ne0VarArr[0].setAlpha(1.0f);
+        ne0VarArr[0].setScaleX(1.0f);
+        ne0VarArr[0].setScaleY(1.0f);
+        dra draVar2 = draVarArr[0];
+        draVarArr[1] = draVar2;
+        draVarArr[0] = draVar;
+        draVar2.setVisibility(4);
+        cv1[] cv1VarArr = ov1Var.T2;
+        cv1 cv1Var2 = cv1VarArr[0];
+        cv1VarArr[1] = cv1Var2;
+        cv1VarArr[0] = cv1Var;
+        cv1Var2.setVisibility(4);
+        nv1 nv1Var2 = nv1VarArr[0];
+        if (nv1Var != nv1Var2) {
+            nv1VarArr[1] = nv1Var2;
+            nv1VarArr[0] = nv1Var;
+            nv1Var2.setVisibility(4);
+        }
+        if (this.f) {
+            ne0VarArr[1].setImageBitmap(null);
+            ne0VarArr[1].setVisibility(4);
+        }
+        ne0 ne0Var = ne0VarArr[1];
+        ne0 ne0Var2 = ne0VarArr[0];
+        ne0VarArr[1] = ne0Var2;
+        ne0VarArr[0] = ne0Var;
+        ne0Var2.setAlpha(1.0f);
+        ne0VarArr[1].setScaleX(1.0f);
+        ne0VarArr[1].setScaleY(1.0f);
+        ne0VarArr[1].setVisibility(4);
+        ov1Var.W2[0] = null;
+        ov1Var.P2 = false;
     }
 }

@@ -1,57 +1,89 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import android.text.InputFilter;
+import android.text.method.PasswordTransformationMethod;
+import android.text.method.TransformationMethod;
+import android.util.SparseArray;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class h04 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ u24 b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class h04 extends xpe {
+    public final TextView a;
+    public final xy3 b;
+    public boolean c = true;
 
-    public /* synthetic */ h04(u24 u24Var, byte b) {
-        this.a = b;
-        this.b = u24Var;
+    public h04(TextView textView) {
+        this.a = textView;
+        this.b = new xy3(textView);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        u24 u24Var = this.b;
-        byte b2 = 0;
-        switch (b) {
-            case 0:
-                m04 m04Var = u24Var.x.R.H0;
-                if (!m04Var.G) {
-                    m04Var.d(true);
-                    Utilities.B(new h04(u24Var, (byte) 1), new t24(u24Var, b2));
-                    break;
+    @Override // xpe
+    public final InputFilter[] a(InputFilter[] inputFilterArr) {
+        if (!this.c) {
+            SparseArray sparseArray = new SparseArray(1);
+            for (int i = 0; i < inputFilterArr.length; i++) {
+                InputFilter inputFilter = inputFilterArr[i];
+                if (inputFilter instanceof xy3) {
+                    sparseArray.put(i, inputFilter);
                 }
-                break;
-            default:
-                ArrayList arrayList = u24Var.r;
-                ArrayList arrayList2 = u24Var.h;
-                v24 v24Var = u24Var.x;
-                a34 a34Var = v24Var.R;
-                if (v24Var.N == u24Var.b) {
-                    arrayList2.remove(arrayList);
-                    v24Var.F = u24Var.c;
-                    v24Var.G = u24Var.d;
-                    v24Var.H = u24Var.e;
-                    v24Var.I = u24Var.f;
-                    v24Var.J = arrayList2;
-                    v24Var.K = u24Var.n;
-                    v24Var.L = new ArrayList(arrayList);
-                    a34Var.H0.d(false);
-                    xa9 adapter = a34Var.E0.getAdapter();
-                    v24 v24Var2 = a34Var.A0;
-                    if (adapter != v24Var2) {
-                        a34Var.E0.setAdapter(v24Var2);
-                    }
-                    v24Var.f();
-                    break;
+            }
+            if (sparseArray.size() == 0) {
+                return inputFilterArr;
+            }
+            int length = inputFilterArr.length;
+            InputFilter[] inputFilterArr2 = new InputFilter[inputFilterArr.length - sparseArray.size()];
+            int i2 = 0;
+            for (int i3 = 0; i3 < length; i3++) {
+                if (sparseArray.indexOfKey(i3) < 0) {
+                    inputFilterArr2[i2] = inputFilterArr[i3];
+                    i2++;
                 }
-                break;
+            }
+            return inputFilterArr2;
         }
+        int length2 = inputFilterArr.length;
+        int i4 = 0;
+        while (true) {
+            xy3 xy3Var = this.b;
+            if (i4 >= length2) {
+                InputFilter[] inputFilterArr3 = new InputFilter[inputFilterArr.length + 1];
+                System.arraycopy(inputFilterArr, 0, inputFilterArr3, 0, length2);
+                inputFilterArr3[length2] = xy3Var;
+                return inputFilterArr3;
+            }
+            if (inputFilterArr[i4] == xy3Var) {
+                return inputFilterArr;
+            }
+            i4++;
+        }
+    }
+
+    @Override // xpe
+    public final void b(boolean z) {
+        if (z) {
+            d();
+        }
+    }
+
+    @Override // xpe
+    public final void c(boolean z) {
+        this.c = z;
+        d();
+        TextView textView = this.a;
+        textView.setFilters(a(textView.getFilters()));
+    }
+
+    public final void d() {
+        TextView textView = this.a;
+        TransformationMethod transformationMethod = textView.getTransformationMethod();
+        if (this.c) {
+            if (!(transformationMethod instanceof o04) && !(transformationMethod instanceof PasswordTransformationMethod)) {
+                transformationMethod = new o04(transformationMethod);
+            }
+        } else if (transformationMethod instanceof o04) {
+            transformationMethod = ((o04) transformationMethod).a;
+        }
+        textView.setTransformationMethod(transformationMethod);
     }
 }

@@ -1,52 +1,21 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
+import android.content.Context;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class a05 implements e15, o05 {
-    public final int a;
-    public final /* synthetic */ b05 b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class a05 extends v9a {
+    public final /* synthetic */ n05 q2;
 
-    public a05(b05 b05Var, int i) {
-        this.b = b05Var;
-        this.a = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public a05(n05 n05Var, Context context, int i, ez4 ez4Var, long j, tz4 tz4Var) {
+        super(context, i, null, ez4Var, j, tz4Var, false, false);
+        this.q2 = n05Var;
     }
 
-    @Override // o05
-    public final int a() {
-        boolean c = se4.c(this.a);
-        b05 b05Var = this.b;
-        return c ? b05Var.s : b05Var.q;
-    }
-
-    @Override // o05
-    public final void d(float f, float f2, int i, Canvas canvas, RectF rectF) {
-        this.b.b(this.a, canvas, rectF, i, f, f2);
-    }
-
-    @Override // e15
-    public final void e(float f, float f2, float f3, float f4, Canvas canvas) {
-        this.b.c(canvas, this.a, f, f2, f3, f4);
-    }
-
-    @Override // o05
-    public final int f() {
-        boolean c = se4.c(this.a);
-        b05 b05Var = this.b;
-        return c ? b05Var.n : b05Var.m;
-    }
-
-    @Override // o05
-    public final int g() {
-        boolean c = se4.c(this.a);
-        b05 b05Var = this.b;
-        return c ? b05Var.r : b05Var.p;
-    }
-
-    @Override // o05
-    public final boolean h() {
-        return true;
+    @Override // v9a
+    public final p31 U0() {
+        n05 n05Var = this.q2;
+        return new p31(n05Var.c, n05Var.H0);
     }
 }

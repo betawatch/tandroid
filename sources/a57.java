@@ -1,11 +1,36 @@
 // default package
 
-import android.widget.PopupWindow;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public abstract class a57 {
-    public static void a(PopupWindow popupWindow, boolean z) {
-        popupWindow.setTouchModal(z);
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class a57 extends xo {
+    public final /* synthetic */ g57 c;
+
+    public a57(g57 g57Var) {
+        this.c = g57Var;
+    }
+
+    @Override // xo
+    public final int i(int i) {
+        g57 g57Var = this.c;
+        w47 w47Var = g57Var.f;
+        if (i == 0) {
+            return 100;
+        }
+        int i2 = i - 1;
+        Object J = w47Var.J(i2);
+        if (J instanceof TLRPC.TL_inlineBotSwitchPM) {
+            return 100;
+        }
+        if (J instanceof TLRPC.Document) {
+            return 20;
+        }
+        if (w47Var.I() != null || w47Var.V != null) {
+            i = i2;
+        }
+        z47 z47Var = g57Var.d;
+        z47Var.z1();
+        return z47Var.R.get(i);
     }
 }

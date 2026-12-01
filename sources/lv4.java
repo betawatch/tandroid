@@ -1,54 +1,57 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
 public final class lv4 {
-    public final byte a;
+    public static final i13 k = new i13(21);
+    public final int a;
     public final int b;
-    public final String c;
-    public final ou4 d;
-    public ou4[] e;
-    public int f;
-    public int g = -1;
+    public final boolean c;
+    public final long d;
+    public final String e;
+    public final int f;
+    public final int g;
+    public final int h;
+    public final int i;
+    public final long j;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public lv4(int i, int i2, String str, ou4 ou4Var, int i3) {
+    public lv4(int i, int i2, int i3, int i4, int i5, int i6, long j, long j2, String str, boolean z) {
         this.a = i;
         this.b = i2;
-        this.c = str;
-        this.d = ou4Var;
-        this.e = new ou4[Math.max(1, i3)];
+        this.c = z;
+        this.d = j;
+        this.e = str;
+        this.f = i3;
+        this.g = i4;
+        this.h = i5;
+        this.i = i6;
+        this.j = j2;
     }
 
-    public final void a(ou4 ou4Var) {
-        if (ou4Var.c && this.g < 0) {
-            this.g = this.f;
+    public static int a(lv4 lv4Var, lv4 lv4Var2) {
+        long j = lv4Var.d;
+        long j2 = lv4Var2.d;
+        if (j != j2) {
+            return j > j2 ? -1 : 1;
         }
-        int i = this.f;
-        ou4[] ou4VarArr = this.e;
-        if (i == ou4VarArr.length) {
-            ou4VarArr = (ou4[]) Arrays.copyOf(ou4VarArr, i << 1);
-            this.e = ou4VarArr;
-        }
-        int i2 = this.f;
-        this.f = i2 + 1;
-        ou4VarArr[i2] = ou4Var;
+        boolean z = lv4Var.c;
+        return z != lv4Var2.c ? z ? 1 : -1 : Integer.compare(lv4Var2.a, lv4Var.a);
     }
 
-    public final lu4 b(boolean z) {
-        ou4[] ou4VarArr;
-        int i;
-        int i2;
-        if (!z || (i = this.g) <= 0 || i >= (i2 = this.f)) {
-            int i3 = this.f;
-            ou4[] ou4VarArr2 = this.e;
-            ou4VarArr = i3 == ou4VarArr2.length ? ou4VarArr2 : (ou4[]) Arrays.copyOf(ou4VarArr2, i3);
-        } else {
-            ou4[] ou4VarArr3 = this.e;
-            ou4VarArr = nv4.d(ou4VarArr3, i, ou4VarArr3, i, i2);
+    public final long b() {
+        return (this.c ? 4294967296L : 0L) | (this.a & 4294967295L);
+    }
+
+    public final boolean c(lv4 lv4Var) {
+        if (this.a != lv4Var.a || this.c != lv4Var.c || this.b != lv4Var.b || this.d != lv4Var.d || this.f != lv4Var.f || this.g != lv4Var.g || this.h != lv4Var.h || this.i != lv4Var.i || this.j != lv4Var.j) {
+            return false;
         }
-        return new lu4(this.a, this.b, this.c, this.d, ou4VarArr);
+        String str = lv4Var.e;
+        String str2 = this.e;
+        return str2 == null ? str == null : str2.equals(str);
+    }
+
+    public final String toString() {
+        return (this.c ? "v" : "p") + this.a + "@" + this.d;
     }
 }

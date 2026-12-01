@@ -1,67 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class fq1 extends m01 {
-    public final /* synthetic */ byte d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ fc2 f;
-    public final /* synthetic */ cv1 g;
+public final class fq1 implements vn8 {
+    public boolean a = true;
+    public final /* synthetic */ y89 b;
 
-    public /* synthetic */ fq1(cv1 cv1Var, int i, fc2 fc2Var, byte b) {
-        this.d = b;
-        this.g = cv1Var;
-        this.e = i;
-        this.f = fc2Var;
+    public fq1(y89 y89Var) {
+        this.b = y89Var;
     }
 
-    @Override // m01
-    public final void c(boolean z) {
-        switch (this.d) {
-            case 0:
-                if (!z) {
-                    hl.e3(new zd((Object) this, this.e, (byte) 16), 240L);
-                    break;
-                }
-                break;
-            case 1:
-                if (!z) {
-                    hl.e3(new zd((Object) this, this.e, (byte) 18), 240L);
-                    break;
-                }
-                break;
-            default:
-                if (!z) {
-                    hl.e3(new zd((Object) this, this.e, (byte) 19), 240L);
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // m01
-    public final void d() {
-        byte b = this.d;
-        fc2 fc2Var = this.f;
-        int i = this.e;
-        cv1 cv1Var = this.g;
-        switch (b) {
-            case 0:
-                cv1Var.pc = i;
-                cv1Var.qc = 6;
-                fc2Var.invalidate();
-                break;
-            case 1:
-                cv1Var.pc = i;
-                cv1Var.qc = 5;
-                cv1Var.sc = null;
-                fc2Var.invalidate();
-                break;
-            default:
-                cv1Var.pc = i;
-                cv1Var.qc = 7;
-                fc2Var.invalidate();
-                break;
+    @Override // vn8
+    public final void a(float f, float f2) {
+        y89 y89Var = this.b;
+        if (f == 0.0f && !this.a) {
+            y89Var.p(false);
+            this.a = true;
+        } else if (f == 1.0f && this.a) {
+            y89Var.setAlpha(1.0f - f2);
+            if (f2 == 1.0f) {
+                this.a = false;
+            }
         }
     }
 }

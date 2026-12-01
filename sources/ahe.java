@@ -1,19 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class ahe implements cu7 {
+public final class ahe implements gv7 {
     public static final ahe a = new ahe();
+    public static final qc4 b = new qc4("durationMs", m00.n(nsb.r(uud.class, new mtd(1))));
+    public static final qc4 c = new qc4("errorCode", m00.n(nsb.r(uud.class, new mtd(2))));
+    public static final qc4 d = new qc4("isColdCall", m00.n(nsb.r(uud.class, new mtd(3))));
+    public static final qc4 e = new qc4("autoManageModelOnBackground", m00.n(nsb.r(uud.class, new mtd(4))));
+    public static final qc4 f = new qc4("autoManageModelOnLowMemory", m00.n(nsb.r(uud.class, new mtd(5))));
+    public static final qc4 g = new qc4("isNnApiEnabled", m00.n(nsb.r(uud.class, new mtd(6))));
+    public static final qc4 h = new qc4("eventsCount", m00.n(nsb.r(uud.class, new mtd(7))));
+    public static final qc4 i = new qc4("otherErrors", m00.n(nsb.r(uud.class, new mtd(8))));
+    public static final qc4 j = new qc4("remoteConfigValueForAcceleration", m00.n(nsb.r(uud.class, new mtd(9))));
+    public static final qc4 k = new qc4("isAccelerated", m00.n(nsb.r(uud.class, new mtd(10))));
 
-    static {
-        irb.z(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, new jgd(1)), 2)), 3)));
-    }
-
-    @Override // x34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // u44
+    public final void a(Object obj, Object obj2) {
+        u1f u1fVar = (u1f) obj;
+        hv7 hv7Var = (hv7) obj2;
+        hv7Var.a(b, u1fVar.a);
+        hv7Var.a(c, u1fVar.b);
+        hv7Var.a(d, u1fVar.c);
+        hv7Var.a(e, u1fVar.d);
+        hv7Var.a(f, u1fVar.e);
+        hv7Var.a(g, null);
+        hv7Var.a(h, null);
+        hv7Var.a(i, null);
+        hv7Var.a(j, null);
+        hv7Var.a(k, null);
     }
 }

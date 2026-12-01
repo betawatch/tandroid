@@ -1,115 +1,20 @@
 // default package
 
-import android.content.Context;
-import android.os.Build;
-import android.os.Looper;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.Collections;
-import java.util.Set;
+import android.graphics.Bitmap;
+import android.graphics.NinePatch;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public abstract class y15 {
-    public final Context a;
-    public final String b;
-    public final gy c;
-    public final zn d;
-    public final wn e;
-    public final ho f;
-    public final Looper g;
-    public final int h;
-    public final dbd i;
-    public final jnf j;
-    public final e25 k;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class y15 {
+    public final NinePatch a;
+    public final Bitmap b;
+    public final int c;
+    public final int d;
 
-    public y15(Context context, zn znVar, wn wnVar, x15 x15Var) {
-        r0f.i(context, "Null context is not permitted.");
-        r0f.i(znVar, "Api must not be null.");
-        r0f.i(x15Var, "Settings must not be null; use Settings.DEFAULT_SETTINGS instead.");
-        Context applicationContext = context.getApplicationContext();
-        r0f.i(applicationContext, "The provided context did not have an application context.");
-        this.a = applicationContext;
-        int i = Build.VERSION.SDK_INT;
-        String attributionTag = (i < 30 || i < 30) ? null : context.getAttributionTag();
-        this.b = attributionTag;
-        this.c = i >= 31 ? new gy(context.getAttributionSource()) : null;
-        this.d = znVar;
-        this.e = wnVar;
-        this.g = x15Var.b;
-        this.f = new ho(znVar, wnVar, attributionTag);
-        this.i = new dbd(this);
-        e25 e = e25.e(applicationContext);
-        this.k = e;
-        this.h = e.n.getAndIncrement();
-        this.j = x15Var.a;
-        qc9 qc9Var = e.y;
-        qc9Var.sendMessage(qc9Var.obtainMessage(7, this));
-    }
-
-    public final wz6 a() {
-        wz6 wz6Var = new wz6((byte) 24);
-        Set set = Collections.EMPTY_SET;
-        rs rsVar = (rs) wz6Var.b;
-        if (rsVar == null) {
-            rsVar = new rs(0);
-            wz6Var.b = rsVar;
-        }
-        rsVar.addAll(set);
-        Context context = this.a;
-        wz6Var.d = context.getClass().getName();
-        wz6Var.c = context.getPackageName();
-        return wz6Var;
-    }
-
-    public final Task b(wn4 wn4Var) {
-        r0f.i(((nbd) wn4Var.b).a.b, "Listener has already been released.");
-        gbb gbbVar = (gbb) wn4Var.c;
-        r0f.i((ea6) gbbVar.b, "Listener has already been released.");
-        nbd nbdVar = (nbd) wn4Var.b;
-        e25 e25Var = this.k;
-        e25Var.getClass();
-        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
-        e25Var.c(taskCompletionSource, nbdVar.d, this);
-        lbd lbdVar = new lbd(new ybd(new mbd(nbdVar, gbbVar), taskCompletionSource), e25Var.r.get(), this);
-        qc9 qc9Var = e25Var.y;
-        qc9Var.sendMessage(qc9Var.obtainMessage(8, lbdVar));
-        return taskCompletionSource.getTask();
-    }
-
-    public final Task c(ea6 ea6Var, int i) {
-        r0f.i(ea6Var, "Listener key cannot be null.");
-        e25 e25Var = this.k;
-        e25Var.getClass();
-        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
-        e25Var.c(taskCompletionSource, i, this);
-        lbd lbdVar = new lbd(new ybd(ea6Var, taskCompletionSource), e25Var.r.get(), this);
-        qc9 qc9Var = e25Var.y;
-        qc9Var.sendMessage(qc9Var.obtainMessage(13, lbdVar));
-        return taskCompletionSource.getTask();
-    }
-
-    public final void d(int i, jg0 jg0Var) {
-        jg0Var.l();
-        e25 e25Var = this.k;
-        e25Var.getClass();
-        lbd lbdVar = new lbd(new ubd(i, jg0Var), e25Var.r.get(), this);
-        qc9 qc9Var = e25Var.y;
-        qc9Var.sendMessage(qc9Var.obtainMessage(4, lbdVar));
-    }
-
-    public final Task e(int i, unb unbVar) {
-        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
-        e25 e25Var = this.k;
-        e25Var.getClass();
-        e25Var.c(taskCompletionSource, unbVar.c, this);
-        lbd lbdVar = new lbd(new bcd(i, unbVar, taskCompletionSource, this.j), e25Var.r.get(), this);
-        qc9 qc9Var = e25Var.y;
-        qc9Var.sendMessage(qc9Var.obtainMessage(4, lbdVar));
-        return taskCompletionSource.getTask();
-    }
-
-    public y15(Context context, zn znVar, wn wnVar, jnf jnfVar) {
-        this(context, znVar, wnVar, new x15(jnfVar, Looper.getMainLooper()));
+    public y15(NinePatch ninePatch, Bitmap bitmap, int i, int i2) {
+        this.a = ninePatch;
+        this.b = bitmap;
+        this.c = i;
+        this.d = i2;
     }
 }

@@ -1,96 +1,41 @@
 // default package
 
-import java.io.OutputStream;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class w46 extends OutputStream {
+public final /* synthetic */ class w46 implements Runnable {
     public final /* synthetic */ byte a;
-    public long b;
+    public final /* synthetic */ x46 b;
+    public final /* synthetic */ k5 c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ e e;
 
-    @Override // java.io.OutputStream
-    public final void write(byte[] bArr, int i, int i2) {
-        int i3;
-        int length;
-        int i4;
-        int length2;
-        int i5;
-        int length3;
-        int i6;
-        int length4;
-        int i7;
-        switch (this.a) {
-            case 0:
-                if (i < 0 || i > bArr.length || i2 < 0 || (i3 = i + i2) > bArr.length || i3 < 0) {
-                    throw new IndexOutOfBoundsException();
-                }
-                this.b += i2;
-                return;
-            case 1:
-                if (i < 0 || i > (length = bArr.length) || i2 < 0 || (i4 = i + i2) > length || i4 < 0) {
-                    throw new IndexOutOfBoundsException();
-                }
-                this.b += i2;
-                return;
-            case 2:
-                if (i < 0 || i > (length2 = bArr.length) || i2 < 0 || (i5 = i + i2) > length2 || i5 < 0) {
-                    throw new IndexOutOfBoundsException();
-                }
-                this.b += i2;
-                return;
-            case 3:
-                if (i < 0 || i > (length3 = bArr.length) || i2 < 0 || (i6 = i + i2) > length3 || i6 < 0) {
-                    throw new IndexOutOfBoundsException();
-                }
-                this.b += i2;
-                return;
-            default:
-                if (i < 0 || i > (length4 = bArr.length) || i2 < 0 || (i7 = i + i2) > length4 || i7 < 0) {
-                    throw new IndexOutOfBoundsException();
-                }
-                this.b += i2;
-                return;
-        }
+    public /* synthetic */ w46(x46 x46Var, k5 k5Var, long j, e eVar, byte b) {
+        this.a = b;
+        this.b = x46Var;
+        this.c = k5Var;
+        this.d = j;
+        this.e = eVar;
     }
 
-    @Override // java.io.OutputStream
-    public final void write(byte[] bArr) {
+    @Override // java.lang.Runnable
+    public final void run() {
         switch (this.a) {
             case 0:
-                this.b += bArr.length;
-                break;
-            case 1:
-                this.b += bArr.length;
-                break;
-            case 2:
-                this.b += bArr.length;
-                break;
-            case 3:
-                this.b += bArr.length;
+                gl.d3(new w46(this.b, this.c, this.d, this.e, (byte) 1));
                 break;
             default:
-                this.b += bArr.length;
-                break;
-        }
-    }
-
-    @Override // java.io.OutputStream
-    public final void write(int i) {
-        switch (this.a) {
-            case 0:
-                this.b++;
-                break;
-            case 1:
-                this.b++;
-                break;
-            case 2:
-                this.b++;
-                break;
-            case 3:
-                this.b++;
-                break;
-            default:
-                this.b++;
+                k5 k5Var = this.c;
+                int i = k5Var.a;
+                fg7 s1 = fg7.s1(i);
+                long j = this.d;
+                long j2 = -j;
+                yd2 g1 = s1.g1(j2, false, null);
+                TLRPC.Chat M0 = fg7.s1(i).M0(Long.valueOf(j2));
+                fg7.s1(i).j1(j);
+                dqc.l(M0, null, false, Boolean.valueOf(g1 == null || !g1.b.rtmp_stream), this.b.h, this.e, k5Var);
                 break;
         }
     }

@@ -1,170 +1,77 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.os.RemoteException;
-import android.util.Log;
-import j$.util.Objects;
+import android.content.IntentFilter;
+import android.os.Bundle;
+import android.os.Parcelable;
+import java.util.ArrayList;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class hy6 {
-    public final Context a;
-    public boolean b;
-    public boolean c;
-    public final Object d;
-    public final Object e;
-    public Object f;
-    public Object h;
-    public Object n;
+public final class hy6 {
+    public final Bundle a;
+    public final ArrayList b;
+    public final ArrayList c;
+    public final HashSet d;
 
-    public hy6(Context context, yj3 yj3Var) {
-        this.e = new d1(this, (byte) 10);
-        if (context == null) {
-            wd6.i("context must not be null");
+    public hy6(String str, String str2) {
+        this.b = new ArrayList();
+        this.c = new ArrayList();
+        this.d = new HashSet();
+        Bundle bundle = new Bundle();
+        this.a = bundle;
+        if (str == null) {
+            s5d.j("id must not be null");
             throw null;
         }
-        this.a = context;
-        if (yj3Var == null) {
-            this.d = new yj3((Object) new ComponentName(context, getClass()), (byte) 20);
-        } else {
-            this.d = yj3Var;
-        }
-    }
-
-    public fy6 c(String str) {
-        if (str != null) {
-            return null;
-        }
-        wd6.i("initialMemberRouteId cannot be null.");
-        return null;
-    }
-
-    public abstract gy6 d(String str);
-
-    public gy6 e(String str, String str2) {
-        if (str == null) {
-            wd6.i("routeId cannot be null");
-            return null;
-        }
+        bundle.putString("id", str);
         if (str2 != null) {
-            return d(str);
-        }
-        wd6.i("routeGroupId cannot be null");
-        return null;
-    }
-
-    public abstract void f(mx6 mx6Var);
-
-    public final void g(ip4 ip4Var) {
-        qy6.b();
-        if (((ip4) this.n) != ip4Var) {
-            this.n = ip4Var;
-            if (this.c) {
-                return;
-            }
-            this.c = true;
-            ((d1) this.e).sendEmptyMessage(1);
+            bundle.putString("name", str2);
+        } else {
+            s5d.j("name must not be null");
+            throw null;
         }
     }
 
-    public final void h(mx6 mx6Var) {
-        qy6.b();
-        if (Objects.equals((mx6) this.h, mx6Var)) {
+    public final void a(ArrayList arrayList) {
+        if (arrayList == null) {
+            ue6.j("filters must not be null");
             return;
         }
-        this.h = mx6Var;
-        if (this.b) {
+        if (arrayList.isEmpty()) {
             return;
         }
-        this.b = true;
-        ((d1) this.e).sendEmptyMessage(2);
-    }
-
-    public abstract Object i(jt3 jt3Var, Context context);
-
-    public abstract void j();
-
-    public final boolean k() {
-        return m() != null;
-    }
-
-    public final void l() {
-        synchronized (this.d) {
-            if (this.n == null) {
-                return;
-            }
-            try {
-                j();
-            } catch (RemoteException e) {
-                Log.e((String) this.e, "Could not finalize native handle", e);
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            IntentFilter intentFilter = (IntentFilter) obj;
+            if (intentFilter != null) {
+                ArrayList arrayList2 = this.c;
+                if (!arrayList2.contains(intentFilter)) {
+                    arrayList2.add(intentFilter);
+                }
             }
         }
     }
 
-    public final Object m() {
-        jt3 jt3Var;
-        synchronized (this.d) {
-            Object obj = this.n;
-            if (obj != null) {
-                return obj;
-            }
-            try {
-                jt3Var = jt3.c(this.a, jt3.c, (String) this.f);
-            } catch (gt3 unused) {
-                String concat = "com.google.android.gms.vision.".concat((String) this.h);
-                if (Log.isLoggable("Vision", 3)) {
-                    Log.d("Vision", "Cannot load thick client module, fall back to load optional module ".concat(concat));
-                }
-                try {
-                    jt3Var = jt3.c(this.a, jt3.b, concat);
-                } catch (gt3 e) {
-                    qve.a(e, "Error loading optional module %s", concat);
-                    if (!this.b) {
-                        String str = (String) this.h;
-                        if (Log.isLoggable("Vision", 3)) {
-                            Log.d("Vision", "Broadcasting download intent for dependency ".concat(str));
-                        }
-                        String str2 = (String) this.h;
-                        Intent intent = new Intent();
-                        intent.setClassName("com.google.android.gms", "com.google.android.gms.vision.DependencyBroadcastReceiverProxy");
-                        intent.putExtra("com.google.android.gms.vision.DEPENDENCIES", str2);
-                        intent.setAction("com.google.android.gms.vision.DEPENDENCY");
-                        this.a.sendBroadcast(intent);
-                        this.b = true;
-                    }
-                    jt3Var = null;
-                }
-            }
-            if (jt3Var != null) {
-                try {
-                    this.n = i(jt3Var, this.a);
-                } catch (RemoteException | gt3 e2) {
-                    Log.e((String) this.e, "Error creating remote native handle", e2);
-                }
-            }
-            boolean z = this.c;
-            Object obj2 = this.n;
-            if (z) {
-                if (obj2 != null) {
-                    Log.w((String) this.e, "Native handle is now available.");
-                }
-            } else if (obj2 == null) {
-                Log.w((String) this.e, "Native handle not yet available. Reverting to no-op handle.");
-                this.c = true;
-            }
-            return this.n;
-        }
+    public final iy6 b() {
+        ArrayList<? extends Parcelable> arrayList = new ArrayList<>(this.c);
+        Bundle bundle = this.a;
+        bundle.putParcelableArrayList("controlFilters", arrayList);
+        bundle.putStringArrayList("groupMemberIds", new ArrayList<>(this.b));
+        bundle.putStringArrayList("allowedPackages", new ArrayList<>(this.d));
+        return new iy6(bundle);
     }
 
-    public hy6(Context context, String str, String str2) {
-        this.d = new Object();
-        this.b = false;
-        this.c = false;
-        this.a = context;
-        this.e = str;
-        this.f = str2.length() != 0 ? "com.google.android.gms.vision.dynamite.".concat(str2) : new String("com.google.android.gms.vision.dynamite.");
-        this.h = str2;
+    public hy6(iy6 iy6Var) {
+        this.b = new ArrayList();
+        this.c = new ArrayList();
+        this.d = new HashSet();
+        this.a = new Bundle(iy6Var.a);
+        this.b = iy6Var.c();
+        this.c = iy6Var.b();
+        this.d = iy6Var.a();
     }
 }

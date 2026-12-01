@@ -1,63 +1,27 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.style.ReplacementSpan;
+import java.util.Map;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class vn6 extends ReplacementSpan {
-    public static final /* synthetic */ int h = 0;
-    public final String a;
-    public final Bitmap b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final Paint f;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class vn6 extends n3 {
+    public final /* synthetic */ Map.Entry b;
+    public final /* synthetic */ yn6 c;
 
-    public vn6(String str, Bitmap bitmap, int i, int i2, int i3, int i4) {
-        Paint paint = new Paint(3);
-        this.f = paint;
-        this.a = str;
-        this.b = bitmap;
-        this.c = i;
-        this.d = i2;
-        this.e = i4;
-        paint.setColor(i3);
+    public vn6(Map.Entry entry, yn6 yn6Var) {
+        super((byte) 0, false);
+        this.b = entry;
+        this.c = yn6Var;
     }
 
-    public static vn6 a(String str, int i, float f) {
-        v16 a;
-        if (str == null || str.isEmpty() || (a = v16.a(str, f, true)) == null) {
-            return null;
-        }
-        return new vn6(str, a.a, a.b, a.c, i, a.d);
+    @Override // java.util.Map.Entry
+    public final Object getKey() {
+        return this.b.getKey();
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        Bitmap bitmap = this.b;
-        if (bitmap == null) {
-            return;
-        }
-        int color = paint.getColor();
-        Paint paint2 = this.f;
-        paint2.setColor(color);
-        canvas.drawBitmap(bitmap, f, i4 - (this.d - this.e), paint2);
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        if (fontMetricsInt != null) {
-            int i3 = this.d;
-            int i4 = this.e;
-            int i5 = -(i3 - i4);
-            fontMetricsInt.ascent = i5;
-            fontMetricsInt.top = i5;
-            fontMetricsInt.descent = i4;
-            fontMetricsInt.bottom = i4;
-        }
-        return this.c;
+    @Override // java.util.Map.Entry
+    public final Object getValue() {
+        Map.Entry entry = this.b;
+        return this.c.d(entry.getKey(), entry.getValue());
     }
 }

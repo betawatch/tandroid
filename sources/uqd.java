@@ -1,60 +1,11 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
 public abstract class uqd {
-    public static final int[] a = new int[0];
-    public static final byte[] b = new byte[0];
+    public static final /* synthetic */ int a = 0;
 
-    public static Parcelable a(String str, Bundle bundle) {
-        ClassLoader classLoader = uqd.class.getClassLoader();
-        r0f.h(classLoader);
-        bundle.setClassLoader(classLoader);
-        Bundle bundle2 = bundle.getBundle("map_state");
-        if (bundle2 == null) {
-            return null;
-        }
-        bundle2.setClassLoader(classLoader);
-        return bundle2.getParcelable(str);
-    }
-
-    public static void b(Bundle bundle, Bundle bundle2) {
-        if (bundle == null || bundle2 == null) {
-            return;
-        }
-        Parcelable a2 = a("MapOptions", bundle);
-        if (a2 != null) {
-            c(bundle2, "MapOptions", a2);
-        }
-        Parcelable a3 = a("StreetViewPanoramaOptions", bundle);
-        if (a3 != null) {
-            c(bundle2, "StreetViewPanoramaOptions", a3);
-        }
-        Parcelable a4 = a("camera", bundle);
-        if (a4 != null) {
-            c(bundle2, "camera", a4);
-        }
-        if (bundle.containsKey("position")) {
-            bundle2.putString("position", bundle.getString("position"));
-        }
-        if (bundle.containsKey("com.google.android.wearable.compat.extra.LOWBIT_AMBIENT")) {
-            bundle2.putBoolean("com.google.android.wearable.compat.extra.LOWBIT_AMBIENT", bundle.getBoolean("com.google.android.wearable.compat.extra.LOWBIT_AMBIENT", false));
-        }
-    }
-
-    public static void c(Bundle bundle, String str, Parcelable parcelable) {
-        ClassLoader classLoader = uqd.class.getClassLoader();
-        r0f.h(classLoader);
-        bundle.setClassLoader(classLoader);
-        Bundle bundle2 = bundle.getBundle("map_state");
-        if (bundle2 == null) {
-            bundle2 = new Bundle();
-        }
-        bundle2.setClassLoader(classLoader);
-        bundle2.putParcelable(str, parcelable);
-        bundle.putBundle("map_state", bundle2);
+    static {
+        uqd.class.getClassLoader();
     }
 }

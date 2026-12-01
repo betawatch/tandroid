@@ -1,18 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class sw5 extends v2 {
-    public static final sw5 e = new sw5(new Object[0]);
-    public final Object[] d;
-
-    public sw5(Object[] objArr) {
-        super(objArr.length, 0);
-        this.d = objArr;
+public abstract class sw5 extends jh0 {
+    static {
+        oh6.a(sw5.class);
     }
 
-    @Override // v2
-    public final Object a(int i) {
-        return this.d[i];
+    public static byte[] d(String str) {
+        byte[] bArr = new byte[4];
+        if (str != null) {
+            for (int i = 0; i < Math.min(4, str.length()); i++) {
+                bArr[i] = (byte) str.charAt(i);
+            }
+        }
+        return bArr;
     }
 }

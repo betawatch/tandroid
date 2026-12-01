@@ -1,14 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public enum l0c extends p0c {
+public enum l0c extends v1c {
     public l0c() {
-        super("ScriptData", 5);
+        super("AttributeValue_singleQuoted", 38);
     }
 
-    @Override // p0c
-    public final void c(zxb zxbVar, kk1 kk1Var) {
-        p0c.d(zxbVar, kk1Var, this, p0c.G);
+    @Override // v1c
+    public final void c(fzb fzbVar, wk1 wk1Var) {
+        String g = wk1Var.g(v1c.F0);
+        int length = g.length();
+        azb azbVar = fzbVar.i;
+        if (length > 0) {
+            azbVar.w(g);
+        } else {
+            azbVar.j = true;
+        }
+        char d = wk1Var.d();
+        if (d == 0) {
+            fzbVar.m(this);
+            fzbVar.i.v((char) 65533);
+            return;
+        }
+        if (d == 65535) {
+            fzbVar.l(this);
+            fzbVar.c = v1c.a;
+            return;
+        }
+        if (d != '&') {
+            if (d != '\'') {
+                fzbVar.i.v(d);
+                return;
+            } else {
+                fzbVar.c = v1c.e0;
+                return;
+            }
+        }
+        int[] c = fzbVar.c('\'', true);
+        azb azbVar2 = fzbVar.i;
+        if (c != null) {
+            azbVar2.x(c);
+        } else {
+            azbVar2.v('&');
+        }
     }
 }

@@ -1,42 +1,49 @@
 // default package
 
-import android.os.Bundle;
+import android.os.BadParcelableException;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class ncd implements b25, c25 {
-    public final zn a;
-    public final boolean b;
-    public xad c;
-
-    public ncd(zn znVar, boolean z) {
-        this.a = znVar;
-        this.b = z;
+public abstract class ncd {
+    static {
+        ncd.class.getClassLoader();
     }
 
-    @Override // b25
-    public final void onConnected(Bundle bundle) {
-        r0f.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
-        this.c.onConnected(bundle);
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
+        }
+        return (Parcelable) creator.createFromParcel(parcel);
     }
 
-    @Override // c25
-    public final void onConnectionFailed(gt2 gt2Var) {
-        zn znVar = this.a;
-        boolean z = this.b;
-        r0f.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
-        xad xadVar = this.c;
-        xadVar.a.lock();
-        try {
-            xadVar.m.x1(gt2Var, znVar, z);
-        } finally {
-            xadVar.a.unlock();
+    public static void b(Parcel parcel, Parcelable parcelable) {
+        if (parcelable == null) {
+            parcel.writeInt(0);
+        } else {
+            parcel.writeInt(1);
+            parcelable.writeToParcel(parcel, 0);
         }
     }
 
-    @Override // b25
-    public final void onConnectionSuspended(int i) {
-        r0f.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
-        this.c.onConnectionSuspended(i);
+    public static void c(Parcel parcel, IInterface iInterface) {
+        if (iInterface == null) {
+            parcel.writeStrongBinder(null);
+        } else {
+            parcel.writeStrongBinder(iInterface.asBinder());
+        }
+    }
+
+    public static void d(Parcel parcel) {
+        int dataAvail = parcel.dataAvail();
+        if (dataAvail <= 0) {
+            return;
+        }
+        StringBuilder sb = new StringBuilder(String.valueOf(dataAvail).length() + 45);
+        sb.append("Parcel data not fully consumed, unread size: ");
+        sb.append(dataAvail);
+        throw new BadParcelableException(sb.toString());
     }
 }

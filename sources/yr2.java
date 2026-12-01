@@ -1,81 +1,39 @@
 // default package
 
-import android.os.SystemClock;
+import android.os.StrictMode;
+import com.google.firebase.concurrent.ExecutorsRegistrar;
+import java.util.Collections;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class yr2 {
-    public final skb a;
-    public boolean b;
+public final /* synthetic */ class yr2 implements n19 {
+    public final /* synthetic */ byte a;
 
-    public yr2() {
-        this(skb.a);
+    public /* synthetic */ yr2(byte b) {
+        this.a = b;
     }
 
-    public final synchronized void a() {
-        while (!this.b) {
-            this.a.getClass();
-            wait();
+    @Override // n19
+    public final Object get() {
+        switch (this.a) {
+            case 0:
+                return Collections.EMPTY_SET;
+            case 1:
+                return ExecutorsRegistrar.a();
+            case 2:
+                l56 l56Var = ExecutorsRegistrar.a;
+                return new hf3(Executors.newFixedThreadPool(Math.max(2, Runtime.getRuntime().availableProcessors()), new w63("Firebase Lite", 0, new StrictMode.ThreadPolicy.Builder().detectAll().penaltyLog().build())), (ScheduledExecutorService) ExecutorsRegistrar.d.get());
+            case 3:
+                l56 l56Var2 = ExecutorsRegistrar.a;
+                return new hf3(Executors.newCachedThreadPool(new w63("Firebase Blocking", 11, null)), (ScheduledExecutorService) ExecutorsRegistrar.d.get());
+            case 4:
+                l56 l56Var3 = ExecutorsRegistrar.a;
+                return Executors.newSingleThreadScheduledExecutor(new w63("Firebase Scheduler", 0, null));
+            case 5:
+            default:
+                return null;
         }
-    }
-
-    public final synchronized void b() {
-        boolean z = false;
-        while (!this.b) {
-            try {
-                this.a.getClass();
-                wait();
-            } catch (InterruptedException unused) {
-                z = true;
-            }
-        }
-        if (z) {
-            Thread.currentThread().interrupt();
-        }
-    }
-
-    public final synchronized boolean c(long j) {
-        if (j <= 0) {
-            return this.b;
-        }
-        this.a.getClass();
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j2 = j + elapsedRealtime;
-        if (j2 < elapsedRealtime) {
-            b();
-        } else {
-            boolean z = false;
-            while (!this.b && elapsedRealtime < j2) {
-                try {
-                    this.a.getClass();
-                    wait(j2 - elapsedRealtime);
-                } catch (InterruptedException unused) {
-                    z = true;
-                }
-                this.a.getClass();
-                elapsedRealtime = SystemClock.elapsedRealtime();
-            }
-            if (z) {
-                Thread.currentThread().interrupt();
-            }
-        }
-        return this.b;
-    }
-
-    public final synchronized void d() {
-        this.b = false;
-    }
-
-    public final synchronized boolean e() {
-        if (this.b) {
-            return false;
-        }
-        this.b = true;
-        notifyAll();
-        return true;
-    }
-
-    public yr2(skb skbVar) {
-        this.a = skbVar;
     }
 }

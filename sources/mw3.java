@@ -1,59 +1,74 @@
 // default package
 
+import android.app.Activity;
 import android.content.Context;
+import android.view.OrientationEventListener;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class mw3 extends g76 {
-    public final /* synthetic */ byte q;
-    public final /* synthetic */ Object r;
+public final class mw3 extends OrientationEventListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public /* synthetic */ mw3(byte b, Context context, Object obj) {
-        super(context, 2);
-        this.q = b;
-        this.r = obj;
+        super(context);
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // g76, qb9
-    public final void e() {
-        byte b = this.q;
-        Object obj = this.r;
-        switch (b) {
+    @Override // android.view.OrientationEventListener
+    public final void onOrientationChanged(int i) {
+        Activity activity;
+        pg8 pg8Var;
+        Activity activity2;
+        byte b;
+        byte b2 = this.a;
+        Object obj = this.b;
+        switch (b2) {
             case 0:
-                ((pw3) obj).j3 = true;
-                break;
-            case 1:
-                ((a34) obj).g0 = true;
-                break;
-            case 4:
-                ((f5a) obj).y1 = true;
-                break;
-        }
-    }
-
-    @Override // g76
-    public final void i() {
-        byte b = this.q;
-        Object obj = this.r;
-        switch (b) {
-            case 0:
-                ((pw3) obj).j3 = false;
-                break;
-            case 1:
-                ((a34) obj).g0 = false;
-                break;
-            case 2:
-                ((b14) obj).Q.g0 = false;
-                break;
-            case 3:
-                ((t3a) obj).R.y1 = false;
-                break;
-            case 4:
-                ((f5a) obj).y1 = false;
+                sw3 sw3Var = (sw3) obj;
+                z3d z3dVar = sw3Var.i1;
+                if (sw3Var.v1 != null && z3dVar.getVisibility() == 0 && (activity = sw3Var.o1) != null && z3dVar.U && sw3Var.C1) {
+                    if (i >= 240 && i <= 300) {
+                        sw3Var.D1 = true;
+                        break;
+                    } else if (sw3Var.D1 && i > 0) {
+                        if (i >= 330 || i <= 30) {
+                            activity.setRequestedOrientation(sw3Var.B1);
+                            sw3Var.C1 = false;
+                            sw3Var.D1 = false;
+                            break;
+                        }
+                    }
+                }
                 break;
             default:
-                ((t3a) obj).R.y1 = false;
+                PhotoViewer photoViewer = (PhotoViewer) obj;
+                if (photoViewer.W3 != null && (pg8Var = photoViewer.z2) != null && pg8Var.getVisibility() == 0 && (activity2 = photoViewer.E) != null && (b = photoViewer.Y3) != 0) {
+                    if (b != 1) {
+                        if (i > 0 && (i >= 330 || i <= 30)) {
+                            photoViewer.Z3 = true;
+                            break;
+                        } else if (photoViewer.Z3 && i >= 240 && i <= 300) {
+                            activity2.setRequestedOrientation(photoViewer.X3);
+                            photoViewer.Y3 = (byte) 0;
+                            photoViewer.Z3 = false;
+                            break;
+                        }
+                    } else if (i >= 240 && i <= 300) {
+                        photoViewer.Z3 = true;
+                        break;
+                    } else if (photoViewer.Z3 && i > 0) {
+                        if (i >= 330 || i <= 30) {
+                            activity2.setRequestedOrientation(photoViewer.X3);
+                            photoViewer.Y3 = (byte) 0;
+                            photoViewer.Z3 = false;
+                            break;
+                        }
+                    }
+                }
                 break;
         }
     }

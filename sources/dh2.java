@@ -1,78 +1,417 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.style.ReplacementSpan;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class dh2 extends ReplacementSpan {
-    public final /* synthetic */ byte a;
-    public final Object b;
+public final class dh2 extends sb9 {
+    public final /* synthetic */ eh2 E;
+    public final Context c;
+    public final l0a h;
+    public ch2 n;
+    public boolean s;
+    public int w;
+    public int x;
+    public int y;
+    public ArrayList d = new ArrayList();
+    public gl6 e = new gl6();
+    public ArrayList f = new ArrayList();
+    public int r = 0;
 
-    public dh2(p59 p59Var) {
-        this.a = (byte) 0;
-        this.b = p59Var;
+    public dh2(eh2 eh2Var, Context context) {
+        this.E = eh2Var;
+        this.c = context;
+        l0a l0aVar = new l0a(true);
+        this.h = l0aVar;
+        l0aVar.a = new bh2(this);
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        switch (this.a) {
-            case 0:
-                Paint.FontMetricsInt fontMetricsInt = paint.getFontMetricsInt();
-                int i6 = ((fontMetricsInt.ascent + fontMetricsInt.descent) / 2) + i4;
-                p59 p59Var = (p59) this.b;
-                int i7 = (int) f;
-                p59Var.setBounds(i7, i6 - hl.M(12.0f), hl.M(24.0f) + i7, hl.M(12.0f) + i6);
-                p59Var.setAlpha(paint.getAlpha());
-                p59Var.draw(canvas);
-                break;
+    @Override // bc9
+    public final void A(yc9 yc9Var) {
+        View view = yc9Var.a;
+        if (view instanceof sm6) {
+            ((sm6) view).a();
         }
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                if (fontMetricsInt != null) {
-                    Paint.FontMetricsInt fontMetricsInt2 = paint.getFontMetricsInt();
-                    int i3 = fontMetricsInt2.ascent;
-                    int i4 = (fontMetricsInt2.descent + i3) / 2;
-                    int y = b00.y(12.0f, i4, i3);
-                    fontMetricsInt.top = y;
-                    fontMetricsInt.ascent = y;
-                    int e = uv6.e(12.0f, i4, fontMetricsInt2.descent);
-                    fontMetricsInt.bottom = e;
-                    fontMetricsInt.descent = e;
+    @Override // sb9
+    public final boolean D(yc9 yc9Var) {
+        return yc9Var.f != 1;
+    }
+
+    public final TLObject E(int i) {
+        l0a l0aVar = this.h;
+        ArrayList arrayList = l0aVar.e;
+        ArrayList arrayList2 = l0aVar.g;
+        int size = arrayList2.size();
+        if (size != 0) {
+            int i2 = size + 1;
+            if (i2 > i) {
+                if (i != 0) {
+                    return (TLObject) arrayList2.get(i - 1);
                 }
-                return hl.M(32.0f);
-            case 1:
-                return ((w57) obj).y;
-            case 2:
-                return (int) ((bl7) obj).i2;
-            case 3:
-                return ((yv3) obj).getSize(paint, charSequence, i, i2, fontMetricsInt);
-            default:
-                return (int) ((qfc) obj).n2;
+                return null;
+            }
+            i -= i2;
         }
+        int size2 = this.d.size();
+        if (size2 != 0) {
+            int i3 = size2 + 1;
+            if (i3 > i) {
+                if (i != 0) {
+                    return (TLObject) this.d.get(i - 1);
+                }
+                return null;
+            }
+            i -= i3;
+        }
+        int size3 = arrayList.size();
+        if (size3 == 0 || size3 + 1 <= i || i == 0) {
+            return null;
+        }
+        return (TLObject) arrayList.get(i - 1);
     }
 
-    public /* synthetic */ dh2(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public final void F(String str) {
+        if (this.n != null) {
+            Utilities.g.a(this.n);
+            this.n = null;
+        }
+        this.d.clear();
+        this.e.b();
+        this.f.clear();
+        this.h.f(null, null);
+        l0a l0aVar = this.h;
+        eh2 eh2Var = this.E;
+        byte b = 0;
+        l0aVar.g(null, eh2Var.O != 0, false, true, false, ae2.T(eh2Var.n) ? this.E.N : 0L, false, this.E.O, 0);
+        f();
+        if (TextUtils.isEmpty(str)) {
+            return;
+        }
+        this.s = true;
+        this.E.b.e(true, true);
+        aq3 aq3Var = Utilities.g;
+        ch2 ch2Var = new ch2(this, str, b);
+        this.n = ch2Var;
+        aq3Var.d(ch2Var, 300L);
     }
 
-    private final void a(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+    @Override // bc9
+    public final int b() {
+        return this.r;
     }
 
-    private final void b(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+    @Override // bc9
+    public final int d(int i) {
+        return (i == this.y || i == this.w || i == this.x) ? 1 : 0;
     }
 
-    private final void c(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+    @Override // bc9
+    public final void f() {
+        eu euVar;
+        this.r = 0;
+        l0a l0aVar = this.h;
+        int size = l0aVar.g.size();
+        if (size != 0) {
+            this.w = 0;
+            this.r = size + 1 + this.r;
+        } else {
+            this.w = -1;
+        }
+        int size2 = this.d.size();
+        if (size2 != 0) {
+            int i = this.r;
+            this.x = i;
+            this.r = size2 + 1 + i;
+        } else {
+            this.x = -1;
+        }
+        int size3 = l0aVar.e.size();
+        if (size3 != 0) {
+            int i2 = this.r;
+            this.y = i2;
+            this.r = size3 + 1 + i2;
+        } else {
+            this.y = -1;
+        }
+        eh2 eh2Var = this.E;
+        if (eh2Var.o1 && (euVar = eh2Var.c) != null) {
+            bc9 adapter = euVar.getAdapter();
+            dh2 dh2Var = eh2Var.e;
+            if (adapter != dh2Var) {
+                eu euVar2 = eh2Var.c;
+                euVar2.X1 = true;
+                euVar2.Y1 = false;
+                euVar2.setAdapter(dh2Var);
+                eh2Var.c.setFastScrollVisible(false);
+                eh2Var.c.setVerticalScrollBarEnabled(true);
+            }
+        }
+        super.f();
     }
 
-    private final void d(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:42:0x00c8  */
+    /* JADX WARN: Removed duplicated region for block: B:47:0x00d6  */
+    /* JADX WARN: Removed duplicated region for block: B:51:0x00e1  */
+    /* JADX WARN: Removed duplicated region for block: B:60:0x011c A[ADDED_TO_REGION] */
+    /* JADX WARN: Removed duplicated region for block: B:67:0x0131  */
+    /* JADX WARN: Removed duplicated region for block: B:71:0x0146 A[Catch: Exception -> 0x015e, TryCatch #0 {Exception -> 0x015e, blocks: (B:69:0x0135, B:71:0x0146, B:73:0x014c, B:74:0x0151, B:76:0x014f), top: B:68:0x0135 }] */
+    /* JADX WARN: Removed duplicated region for block: B:81:0x0165 A[ADDED_TO_REGION] */
+    /* JADX WARN: Removed duplicated region for block: B:84:0x0172  */
+    /* JADX WARN: Removed duplicated region for block: B:88:0x0112  */
+    /* JADX WARN: Type inference failed for: r14v2, types: [android.view.View, sm6] */
+    /* JADX WARN: Type inference failed for: r15v10 */
+    /* JADX WARN: Type inference failed for: r15v4 */
+    /* JADX WARN: Type inference failed for: r15v5 */
+    /* JADX WARN: Type inference failed for: r15v6, types: [java.lang.CharSequence] */
+    /* JADX WARN: Type inference failed for: r15v7, types: [android.text.SpannableStringBuilder] */
+    /* JADX WARN: Type inference failed for: r15v9 */
+    @Override // bc9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void t(yc9 yc9Var, int i) {
+        String str;
+        TLObject tLObject;
+        int size;
+        String str2;
+        boolean z;
+        CharSequence charSequence;
+        boolean z2;
+        int i2;
+        ?? r15;
+        int z1;
+        int size2;
+        String str3;
+        int z12;
+        int size3;
+        int i3;
+        int i4 = yc9Var.f;
+        View view = yc9Var.a;
+        eh2 eh2Var = this.E;
+        if (i4 != 0) {
+            if (i4 == 1) {
+                n85 n85Var = (n85) view;
+                if (i != this.w) {
+                    if (i == this.y) {
+                        n85Var.setText(ve6.M0(2131749298, null));
+                        return;
+                    } else {
+                        if (i == this.x) {
+                            n85Var.setText(ve6.M0(2131751737, null));
+                            return;
+                        }
+                        return;
+                    }
+                }
+                int i5 = eh2Var.O;
+                if (i5 == 0) {
+                    n85Var.setText(ve6.M0(2131752417, null));
+                    return;
+                }
+                if (i5 == 3) {
+                    n85Var.setText(ve6.M0(2131752266, null));
+                    return;
+                } else if (eh2Var.s) {
+                    n85Var.setText(ve6.M0(2131752247, null));
+                    return;
+                } else {
+                    n85Var.setText(ve6.M0(2131752341, null));
+                    return;
+                }
+            }
+            return;
+        }
+        TLObject E = E(i);
+        boolean z3 = E instanceof TLRPC.User;
+        TLObject tLObject2 = E;
+        if (!z3) {
+            if (E instanceof TLRPC.ChannelParticipant) {
+                long B1 = a87.B1(((TLRPC.ChannelParticipant) E).peer);
+                if (B1 >= 0) {
+                    TLRPC.User X1 = eh2Var.getMessagesController().X1(Long.valueOf(B1));
+                    tLObject2 = X1;
+                    if (X1 != null) {
+                        str = ogc.p(X1);
+                        tLObject = X1;
+                    }
+                } else {
+                    TLRPC.Chat M0 = eh2Var.getMessagesController().M0(Long.valueOf(-B1));
+                    tLObject2 = M0;
+                    if (M0 != null) {
+                        str = ae2.K(M0, false);
+                        tLObject = M0;
+                    }
+                }
+                l0a l0aVar = this.h;
+                size = l0aVar.g.size();
+                if (size != 0) {
+                    int i6 = size + 1;
+                    if (i6 > i) {
+                        str2 = l0aVar.n;
+                        z = true;
+                        if (!z && (size3 = this.d.size()) != 0) {
+                            i3 = size3 + 1;
+                            if (i3 <= i) {
+                                charSequence = (CharSequence) this.f.get(i - 1);
+                                if (charSequence != null && !TextUtils.isEmpty(str)) {
+                                    if (charSequence.toString().startsWith("@" + str)) {
+                                        i2 = i;
+                                        z2 = true;
+                                        r15 = 0;
+                                        if (!z2 && str != null && (size2 = l0aVar.e.size()) != 0 && size2 + 1 > i2) {
+                                            str3 = l0aVar.c;
+                                            if (str3.startsWith("@")) {
+                                                str3 = str3.substring(1);
+                                            }
+                                            try {
+                                                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+                                                spannableStringBuilder.append((CharSequence) "@");
+                                                spannableStringBuilder.append((CharSequence) str);
+                                                z12 = gl.z1(str, str3);
+                                                if (z12 != -1) {
+                                                    int length = str3.length();
+                                                    if (z12 == 0) {
+                                                        length++;
+                                                    } else {
+                                                        z12++;
+                                                    }
+                                                    spannableStringBuilder.setSpan(new hq4(ctb.q6, null), z12, length + z12, 33);
+                                                }
+                                                charSequence = spannableStringBuilder;
+                                            } catch (Exception e) {
+                                                ae4.g(e, true);
+                                                charSequence = str;
+                                            }
+                                        }
+                                        if (str2 != null && str != null) {
+                                            r15 = new SpannableStringBuilder(str);
+                                            z1 = gl.z1(str, str2);
+                                            if (z1 != -1) {
+                                                r15.setSpan(new hq4(ctb.q6, null), z1, str2.length() + z1, 33);
+                                            }
+                                        }
+                                        ?? r14 = (sm6) view;
+                                        r14.setTag(Integer.valueOf(i2));
+                                        r14.c(tLObject, r15, charSequence, false);
+                                    }
+                                }
+                                i2 = i;
+                                z2 = true;
+                                r15 = charSequence;
+                                charSequence = null;
+                                if (!z2) {
+                                    str3 = l0aVar.c;
+                                    if (str3.startsWith("@")) {
+                                    }
+                                    SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
+                                    spannableStringBuilder2.append((CharSequence) "@");
+                                    spannableStringBuilder2.append((CharSequence) str);
+                                    z12 = gl.z1(str, str3);
+                                    if (z12 != -1) {
+                                    }
+                                    charSequence = spannableStringBuilder2;
+                                }
+                                if (str2 != null) {
+                                    r15 = new SpannableStringBuilder(str);
+                                    z1 = gl.z1(str, str2);
+                                    if (z1 != -1) {
+                                    }
+                                }
+                                ?? r142 = (sm6) view;
+                                r142.setTag(Integer.valueOf(i2));
+                                r142.c(tLObject, r15, charSequence, false);
+                            }
+                            i -= i3;
+                        }
+                        charSequence = null;
+                        z2 = z;
+                        i2 = i;
+                        r15 = 0;
+                        if (!z2) {
+                        }
+                        if (str2 != null) {
+                        }
+                        ?? r1422 = (sm6) view;
+                        r1422.setTag(Integer.valueOf(i2));
+                        r1422.c(tLObject, r15, charSequence, false);
+                    }
+                    i -= i6;
+                }
+                str2 = null;
+                z = false;
+                if (!z) {
+                    i3 = size3 + 1;
+                    if (i3 <= i) {
+                    }
+                }
+                charSequence = null;
+                z2 = z;
+                i2 = i;
+                r15 = 0;
+                if (!z2) {
+                }
+                if (str2 != null) {
+                }
+                ?? r14222 = (sm6) view;
+                r14222.setTag(Integer.valueOf(i2));
+                r14222.c(tLObject, r15, charSequence, false);
+            }
+            if (!(E instanceof TLRPC.ChatParticipant)) {
+                return;
+            } else {
+                tLObject2 = eh2Var.getMessagesController().X1(Long.valueOf(((TLRPC.ChatParticipant) E).user_id));
+            }
+        }
+        str = null;
+        tLObject = tLObject2;
+        l0a l0aVar2 = this.h;
+        size = l0aVar2.g.size();
+        if (size != 0) {
+        }
+        str2 = null;
+        z = false;
+        if (!z) {
+        }
+        charSequence = null;
+        z2 = z;
+        i2 = i;
+        r15 = 0;
+        if (!z2) {
+        }
+        if (str2 != null) {
+        }
+        ?? r142222 = (sm6) view;
+        r142222.setTag(Integer.valueOf(i2));
+        r142222.c(tLObject, r15, charSequence, false);
+    }
+
+    @Override // bc9
+    public final yc9 x(ViewGroup viewGroup, int i) {
+        View view;
+        ysb ysbVar;
+        eh2 eh2Var = this.E;
+        if (i != 0) {
+            ysbVar = ((e) eh2Var).resourceProvider;
+            view = new n85(26, ysbVar, this.c);
+            view.setBackground(null);
+        } else {
+            sm6 sm6Var = new sm6(this.c, 2, 2, eh2Var.e1 == 0, null);
+            sm6Var.H = true;
+            sm6Var.setDelegate(new bh2(this));
+            view = sm6Var;
+        }
+        return new db9(view);
     }
 }

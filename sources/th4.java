@@ -1,30 +1,56 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import android.graphics.PointF;
+import java.nio.ByteBuffer;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class th4 {
-    public long a;
-    public int b;
+public interface th4 {
+    boolean D();
 
-    public th4(int i, long j) {
-        this.a = j;
-        this.b = i;
-    }
+    ByteBuffer g();
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && th4.class == obj.getClass()) {
-            th4 th4Var = (th4) obj;
-            if (this.a == th4Var.a && this.b == th4Var.b) {
-                return true;
-            }
-        }
-        return false;
-    }
+    float getBlurAngle();
 
-    public final int hashCode() {
-        return this.b;
-    }
+    float getBlurExcludeBlurSize();
+
+    PointF getBlurExcludePoint();
+
+    float getBlurExcludeSize();
+
+    int getBlurType();
+
+    float getContrastValue();
+
+    float getEnhanceValue();
+
+    float getExposureValue();
+
+    float getFadeValue();
+
+    float getGrainValue();
+
+    float getHighlightsValue();
+
+    float getSaturationValue();
+
+    float getShadowsValue();
+
+    float getSharpenValue();
+
+    float getSoftenSkinValue();
+
+    int getTintHighlightsColor();
+
+    float getTintHighlightsIntensityValue();
+
+    int getTintShadowsColor();
+
+    float getTintShadowsIntensityValue();
+
+    float getVignetteValue();
+
+    float getWarmthValue();
+
+    boolean z();
 }

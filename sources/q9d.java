@@ -1,64 +1,136 @@
 // default package
 
+import android.content.Context;
+import android.content.Intent;
+import android.os.Handler;
+import android.os.HandlerThread;
 import android.os.IBinder;
 import android.os.IInterface;
-import java.io.FileDescriptor;
-import java.io.PrintWriter;
-import java.util.Set;
+import android.os.RemoteException;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.concurrent.atomic.AtomicInteger;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class q9d extends v15 {
-    @Override // hg0
-    public final IInterface b(IBinder iBinder) {
-        iBinder.getClass();
-        int i = z9d.b;
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.firebase.pnv.internal.IFpnvService");
-        return queryLocalInterface instanceof bad ? (bad) queryLocalInterface : new x9d(iBinder);
+public final class q9d {
+    public static final HashMap o = new HashMap();
+    public final Context a;
+    public final zad b;
+    public final String c;
+    public boolean g;
+    public final Intent h;
+    public final hbd i;
+    public qda m;
+    public IInterface n;
+    public final ArrayList d = new ArrayList();
+    public final HashSet e = new HashSet();
+    public final Object f = new Object();
+    public final dbd k = new IBinder.DeathRecipient() { // from class: dbd
+        @Override // android.os.IBinder.DeathRecipient
+        public final void binderDied() {
+            q9d q9dVar = q9d.this;
+            int i = 0;
+            q9dVar.b.b("reportBinderDeath", new Object[0]);
+            if (q9dVar.j.get() != null) {
+                kic.d();
+                return;
+            }
+            q9dVar.b.b("%s : Binder has died.", q9dVar.c);
+            ArrayList arrayList = q9dVar.d;
+            int size = arrayList.size();
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                ((bbd) obj).a(new RemoteException(String.valueOf(q9dVar.c).concat(" : Binder has died.")));
+            }
+            q9dVar.d.clear();
+            synchronized (q9dVar.f) {
+                q9dVar.e();
+            }
+        }
+    };
+    public final AtomicInteger l = new AtomicInteger(0);
+    public final WeakReference j = new WeakReference(null);
+
+    /* JADX WARN: Type inference failed for: r0v3, types: [dbd] */
+    public q9d(Context context, zad zadVar, String str, Intent intent, hbd hbdVar) {
+        this.a = context;
+        this.b = zadVar;
+        this.c = str;
+        this.h = intent;
+        this.i = hbdVar;
     }
 
-    @Override // hg0
-    public final void e(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
-        if (fileDescriptor == null || strArr == null) {
+    public static void b(q9d q9dVar, bbd bbdVar) {
+        IInterface iInterface = q9dVar.n;
+        zad zadVar = q9dVar.b;
+        ArrayList arrayList = q9dVar.d;
+        int i = 0;
+        if (iInterface != null || q9dVar.g) {
+            if (!q9dVar.g) {
+                bbdVar.run();
+                return;
+            } else {
+                zadVar.b("Waiting to bind to the service.", new Object[0]);
+                arrayList.add(bbdVar);
+                return;
+            }
+        }
+        zadVar.b("Initiate binding to the service.", new Object[0]);
+        arrayList.add(bbdVar);
+        qda qdaVar = new qda(q9dVar, (byte) 1);
+        q9dVar.m = qdaVar;
+        q9dVar.g = true;
+        if (q9dVar.a.bindService(q9dVar.h, qdaVar, 1)) {
             return;
         }
-        super.e(str, fileDescriptor, printWriter, strArr);
-    }
-
-    @Override // hg0
-    public final l94[] f() {
-        return cnd.b;
-    }
-
-    @Override // hg0
-    public final int i() {
-        return 17895000;
-    }
-
-    @Override // hg0
-    public final void j(zk5 zk5Var, Set set) {
-        if (set != null) {
-            super.j(zk5Var, set);
+        zadVar.b("Failed to bind to the service.", new Object[0]);
+        q9dVar.g = false;
+        int size = arrayList.size();
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((bbd) obj).a(new r9d("Failed to bind to the service."));
         }
+        arrayList.clear();
     }
 
-    @Override // hg0
-    public final String l() {
-        return "com.google.firebase.pnv.internal.IFpnvService";
+    public final Handler a() {
+        Handler handler;
+        HashMap hashMap = o;
+        synchronized (hashMap) {
+            if (!hashMap.containsKey(this.c)) {
+                HandlerThread handlerThread = new HandlerThread(this.c, 10);
+                handlerThread.start();
+                hashMap.put(this.c, new Handler(handlerThread.getLooper()));
+            }
+            handler = (Handler) hashMap.get(this.c);
+        }
+        return handler;
     }
 
-    @Override // hg0
-    public final String n() {
-        return "com.google.android.gms.firebase.fpnv.service.START";
+    public final void c(bbd bbdVar, TaskCompletionSource taskCompletionSource) {
+        a().post(new fbd(this, bbdVar.c(), taskCompletionSource, bbdVar));
     }
 
-    @Override // hg0
-    public final boolean p() {
-        return true;
+    public final void d(TaskCompletionSource taskCompletionSource) {
+        synchronized (this.f) {
+            this.e.remove(taskCompletionSource);
+        }
+        a().post(new p9d(this, (byte) 1));
     }
 
-    @Override // hg0
-    public final boolean x() {
-        return true;
+    public final void e() {
+        HashSet hashSet = this.e;
+        Iterator it = hashSet.iterator();
+        while (it.hasNext()) {
+            ((TaskCompletionSource) it.next()).trySetException(new RemoteException(String.valueOf(this.c).concat(" : Binder has died.")));
+        }
+        hashSet.clear();
     }
 }

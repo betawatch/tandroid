@@ -1,38 +1,13 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
 public final class fq0 {
-    public final ArrayList a = new ArrayList();
-    public int b;
+    public final long a;
+    public final int b;
 
-    public final void a() {
-        this.a.add(new gq0[]{new iq0(4, 2131753050, 0)});
-    }
-
-    public final void b(ed edVar) {
-        if (edVar != null) {
-            gq0[][] gq0VarArr = (gq0[][]) edVar.c;
-            int length = gq0VarArr.length;
-            for (int i = 0; i < length; i++) {
-                int length2 = gq0VarArr[i].length;
-                gq0[] gq0VarArr2 = new gq0[length2];
-                for (int i2 = 0; i2 < length2; i2++) {
-                    gq0VarArr2[i2] = gq0VarArr[i][i2];
-                }
-                ArrayList arrayList = this.a;
-                arrayList.add(gq0VarArr2);
-                if ((edVar.b & (1 << i)) != 0 && !arrayList.isEmpty()) {
-                    this.b |= 1 << (arrayList.size() - 1);
-                }
-            }
-        }
-    }
-
-    public final ed c() {
-        ArrayList arrayList = this.a;
-        return new ed((gq0[][]) arrayList.toArray(new gq0[arrayList.size()][]), this.b, (byte) 2);
+    public fq0(long j, int i) {
+        this.a = j;
+        this.b = i;
     }
 }

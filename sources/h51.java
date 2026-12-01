@@ -1,38 +1,84 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.channels.ByteChannel;
+import android.animation.ValueAnimator;
+import android.view.View;
+import android.view.animation.OvershootInterpolator;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class h51 implements ByteChannel {
-    public ByteBuffer a;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public class h51 {
+    public View a;
+    public final float b;
+    public final float c;
+    public final float d;
+    public byte e;
+    public Runnable f;
+    public ValueAnimator g;
+    public final float h;
+    public boolean i;
+    public float j;
 
-    @Override // java.nio.channels.Channel
-    public final boolean isOpen() {
-        return true;
+    public h51(k18 k18Var) {
+        this.e = (byte) 0;
+        this.h = 1.0f;
+        this.a = k18Var;
+        this.b = 1.5f;
+        this.c = 1.0f;
+        this.d = 2.0f;
     }
 
-    @Override // java.nio.channels.ReadableByteChannel
-    public final int read(ByteBuffer byteBuffer) {
-        int remaining = byteBuffer.remaining();
-        ByteBuffer byteBuffer2 = this.a;
-        if (byteBuffer2.remaining() <= 0) {
-            return -1;
+    public final float a(float f) {
+        return of4.A(1.0f, this.j, f, 1.0f - f) * this.h;
+    }
+
+    public void b() {
+        View view = this.a;
+        if (view != null) {
+            view.invalidate();
         }
-        byteBuffer.put((ByteBuffer) byteBuffer2.duplicate().limit(byteBuffer.remaining() + byteBuffer2.position()));
-        byteBuffer2.position(byteBuffer2.position() + remaining);
-        return remaining;
+        Runnable runnable = this.f;
+        if (runnable != null) {
+            runnable.run();
+        }
     }
 
-    @Override // java.nio.channels.WritableByteChannel
-    public final int write(ByteBuffer byteBuffer) {
-        int remaining = byteBuffer.remaining();
-        this.a.put(byteBuffer);
-        return remaining;
+    public final void c(boolean z) {
+        if (this.i != z) {
+            this.i = z;
+            ValueAnimator valueAnimator = this.g;
+            this.g = null;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.j, z ? 1.0f : 0.0f);
+            this.g = ofFloat;
+            ofFloat.addUpdateListener(new g0(this, (byte) 23));
+            this.g.addListener(new y7((byte) 9, (Object) this, z));
+            boolean z2 = this.i;
+            ValueAnimator valueAnimator2 = this.g;
+            if (z2) {
+                valueAnimator2.setInterpolator(q53.f);
+                this.g.setDuration((long) (this.b * 60.0f));
+                this.g.setStartDelay(0L);
+            } else {
+                valueAnimator2.setInterpolator(new OvershootInterpolator(this.d));
+                this.g.setDuration((long) (this.c * 350.0f));
+                this.g.setStartDelay(this.e);
+            }
+            this.g.start();
+        }
     }
 
-    @Override // java.nio.channels.Channel, java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
+    public h51(View view, float f, float f2) {
+        this.e = (byte) 0;
+        this.h = 1.0f;
+        this.a = view;
+        this.c = f;
+        this.b = f;
+        this.d = f2;
+    }
+
+    public h51(View view) {
+        this(view, 1.0f, 5.0f);
     }
 }

@@ -1,231 +1,310 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
+import android.animation.AnimatorSet;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.drawable.BitmapDrawable;
+import android.os.Build;
+import android.text.TextUtils;
+import android.view.KeyEvent;
+import android.view.View;
+import android.view.animation.OvershootInterpolator;
+import android.widget.FrameLayout;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.Components.RadialProgress2;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class nc0 extends z1 {
-    public static final /* synthetic */ yj3 E;
-    public static final /* synthetic */ yj3 b;
-    public static final /* synthetic */ yj3 c;
-    public static final /* synthetic */ yj3 d;
-    public static final /* synthetic */ yj3 e;
-    public static final /* synthetic */ yj3 f;
-    public static final /* synthetic */ yj3 h;
-    public static final /* synthetic */ yj3 n;
-    public static final /* synthetic */ yj3 r;
-    public static final /* synthetic */ yj3 s;
-    public static final /* synthetic */ yj3 w;
-    public static final /* synthetic */ yj3 x;
-    public static final /* synthetic */ yj3 y;
-    public oc0 a;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public abstract class nc0 extends FrameLayout implements jr7 {
+    public static final /* synthetic */ int G = 0;
+    public kc0 E;
+    public boolean F;
+    public final OvershootInterpolator a;
+    public final yc b;
+    public final fc0 c;
+    public final ActionBarPopupWindow$ActionBarPopupWindowLayout d;
+    public final gc0 e;
+    public final ysb f;
+    public final d25 h;
+    public AnimatorSet n;
+    public boolean r;
+    public oc0[] s;
+    public final View w;
+    public boolean x;
+    public String y;
 
-    static {
-        f94 f94Var = new f94(nc0.class, "AvcConfigurationBox.java");
-        f94Var.e(f94Var.d("getConfigurationVersion", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "int"));
-        f94Var.e(f94Var.d("getAvcProfileIndication", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "int"));
-        e = f94Var.e(f94Var.d("setAvcLevelIndication", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "int", "avcLevelIndication", "void"));
-        f = f94Var.e(f94Var.d("setLengthSizeMinusOne", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "int", "lengthSizeMinusOne", "void"));
-        h = f94Var.e(f94Var.d("setSequenceParameterSets", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "java.util.List", "sequenceParameterSets", "void"));
-        n = f94Var.e(f94Var.d("setPictureParameterSets", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "java.util.List", "pictureParameterSets", "void"));
-        f94Var.e(f94Var.d("getChromaFormat", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "int"));
-        r = f94Var.e(f94Var.d("setChromaFormat", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "int", "chromaFormat", "void"));
-        f94Var.e(f94Var.d("getBitDepthLumaMinus8", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "int"));
-        s = f94Var.e(f94Var.d("setBitDepthLumaMinus8", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "int", "bitDepthLumaMinus8", "void"));
-        f94Var.e(f94Var.d("getBitDepthChromaMinus8", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "int"));
-        w = f94Var.e(f94Var.d("setBitDepthChromaMinus8", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "int", "bitDepthChromaMinus8", "void"));
-        f94Var.e(f94Var.d("getProfileCompatibility", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "int"));
-        f94Var.e(f94Var.d("getSequenceParameterSetExts", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "java.util.List"));
-        f94Var.e(f94Var.d("setSequenceParameterSetExts", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "java.util.List", "sequenceParameterSetExts", "void"));
-        f94Var.e(f94Var.d("hasExts", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "boolean"));
-        f94Var.e(f94Var.d("setHasExts", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "boolean", "hasExts", "void"));
-        x = f94Var.e(f94Var.d("getContentSize", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "long"));
-        y = f94Var.e(f94Var.d("getContent", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "java.nio.ByteBuffer", "byteBuffer", "void"));
-        f94Var.e(f94Var.d("getSPS", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "[Ljava.lang.String;"));
-        f94Var.e(f94Var.d("getPPS", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "[Ljava.lang.String;"));
-        f94Var.e(f94Var.d("getavcDecoderConfigurationRecord", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "com.mp4parser.iso14496.part15.AvcDecoderConfigurationRecord"));
-        E = f94Var.e(f94Var.d("toString", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "java.lang.String"));
-        f94Var.e(f94Var.d("getAvcLevelIndication", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "int"));
-        f94Var.e(f94Var.d("getLengthSizeMinusOne", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "int"));
-        f94Var.e(f94Var.d("getSequenceParameterSets", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "java.util.List"));
-        f94Var.e(f94Var.d("getPictureParameterSets", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "java.util.List"));
-        b = f94Var.e(f94Var.d("setConfigurationVersion", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "int", "configurationVersion", "void"));
-        c = f94Var.e(f94Var.d("setAvcProfileIndication", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "int", "avcProfileIndication", "void"));
-        d = f94Var.e(f94Var.d("setProfileCompatibility", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "int", "profileCompatibility", "void"));
+    public nc0(Context context, ysb ysbVar, gc0 gc0Var) {
+        super(context);
+        this.a = new OvershootInterpolator(1.02f);
+        d25 d25Var = new d25();
+        this.h = d25Var;
+        wl0 wl0Var = new wl0(d25Var, d25Var, d25Var);
+        this.e = gc0Var;
+        this.f = ysbVar;
+        wl0Var.h = new aoc(this);
+        wl0Var.i = this;
+        View view = new View(context);
+        this.w = view;
+        view.setOnClickListener(new k1(this, (byte) 15));
+        addView(view, uxe.c(-1.0f, -1));
+        yc ycVar = new yc((byte) 2, context, (Object) this);
+        this.b = ycVar;
+        addView(ycVar, uxe.c(-1.0f, -1));
+        fc0 fc0Var = new fc0(context, ysbVar);
+        this.c = fc0Var;
+        float M = gl.M(12.0f);
+        xi xiVar = bnc.a;
+        fc0Var.setOutlineProvider(new zmc(0, M));
+        fc0Var.setElevation(gl.M(4.0f));
+        fc0Var.setClipToOutline(true);
+        ycVar.addView(fc0Var, uxe.e(0, 0, 1));
+        if (Build.VERSION.SDK_INT >= 28) {
+            fc0Var.setOutlineSpotShadowColor(TLObject.FLAG_31);
+            fc0Var.setOutlineAmbientShadowColor(TLObject.FLAG_31);
+        }
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(R.drawable.popup_fixed_alert, 0, ysbVar, context);
+        this.d = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        ul0 c = wl0Var.c(actionBarPopupWindow$ActionBarPopupWindowLayout, null, false);
+        c.q(hzd.k(ysbVar));
+        c.r(gl.M(8.0f));
+        c.S.e = true;
+        c.s(gl.M(12.0f));
+        actionBarPopupWindow$ActionBarPopupWindowLayout.setBackground(c);
+        ycVar.addView(actionBarPopupWindow$ActionBarPopupWindowLayout, uxe.h(-2.0f, -2.0f, 8388611));
     }
 
-    @Override // z1
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        int i;
-        oc0 oc0Var = new oc0();
-        oc0Var.f = new ArrayList();
-        oc0Var.g = new ArrayList();
-        oc0Var.h = true;
-        oc0Var.i = 1;
-        oc0Var.j = 0;
-        oc0Var.k = 0;
-        oc0Var.l = new ArrayList();
-        oc0Var.m = 63;
-        oc0Var.n = 7;
-        oc0Var.o = 31;
-        oc0Var.p = 31;
-        oc0Var.q = 31;
-        oc0Var.a = tue.i(byteBuffer);
-        oc0Var.b = tue.a(byteBuffer.get());
-        oc0Var.c = tue.a(byteBuffer.get());
-        oc0Var.d = tue.a(byteBuffer.get());
-        lu7 lu7Var = new lu7(byteBuffer, (byte) 1);
-        oc0Var.m = lu7Var.a(6);
-        oc0Var.e = lu7Var.a(2);
-        oc0Var.n = lu7Var.a(3);
-        int a = lu7Var.a(5);
-        for (int i2 = 0; i2 < a; i2++) {
-            byte[] bArr = new byte[tue.f(byteBuffer)];
-            byteBuffer.get(bArr);
-            oc0Var.f.add(bArr);
-        }
-        long a2 = tue.a(byteBuffer.get());
-        for (int i3 = 0; i3 < a2; i3++) {
-            byte[] bArr2 = new byte[tue.f(byteBuffer)];
-            byteBuffer.get(bArr2);
-            oc0Var.g.add(bArr2);
-        }
-        if (byteBuffer.remaining() < 4) {
-            oc0Var.h = false;
-        }
-        if (oc0Var.h && ((i = oc0Var.b) == 100 || i == 110 || i == 122 || i == 144)) {
-            lu7 lu7Var2 = new lu7(byteBuffer, (byte) 1);
-            oc0Var.o = lu7Var2.a(6);
-            oc0Var.i = lu7Var2.a(2);
-            oc0Var.p = lu7Var2.a(5);
-            oc0Var.j = lu7Var2.a(3);
-            oc0Var.q = lu7Var2.a(5);
-            oc0Var.k = lu7Var2.a(3);
-            long a3 = tue.a(byteBuffer.get());
-            for (int i4 = 0; i4 < a3; i4++) {
-                byte[] bArr3 = new byte[tue.f(byteBuffer)];
-                byteBuffer.get(bArr3);
-                oc0Var.l.add(bArr3);
+    public final void a(ic0 ic0Var) {
+        this.s = ic0Var.i;
+        byte b = 0;
+        boolean z = ic0Var.c != null;
+        fc0 fc0Var = this.c;
+        fc0Var.c = z;
+        fc0Var.invalidate();
+        this.y = ic0Var.f;
+        kc0 kc0Var = this.E;
+        if (kc0Var != null) {
+            if (kc0Var.g) {
+                kc0Var.g = false;
+                kc0Var.b.n(kc0Var.a, kc0Var.e);
             }
-        } else {
-            oc0Var.i = -1;
-            oc0Var.j = -1;
-            oc0Var.k = -1;
+            this.E = null;
         }
-        this.a = oc0Var;
-    }
-
-    public final void d(int i) {
-        dp1.r(f94.c(e, this, this, new Integer(i)));
-        this.a.d = i;
-    }
-
-    public final void e(int i) {
-        dp1.r(f94.c(c, this, this, new Integer(i)));
-        this.a.b = i;
-    }
-
-    @Override // z1
-    public final void getContent(ByteBuffer byteBuffer) {
-        dp1.r(f94.c(y, this, this, byteBuffer));
-        oc0 oc0Var = this.a;
-        uue.f(oc0Var.a, byteBuffer);
-        byteBuffer.put((byte) (oc0Var.b & lq7.d4));
-        byteBuffer.put((byte) (oc0Var.c & lq7.d4));
-        byteBuffer.put((byte) (oc0Var.d & lq7.d4));
-        lu7 lu7Var = new lu7(byteBuffer, (byte) 2);
-        lu7Var.c(oc0Var.m, 6);
-        lu7Var.c(oc0Var.e, 2);
-        lu7Var.c(oc0Var.n, 3);
-        lu7Var.c(oc0Var.g.size(), 5);
-        ArrayList arrayList = oc0Var.f;
-        int size = arrayList.size();
-        int i = 0;
+        kc0 kc0Var2 = ic0Var.j;
+        if (kc0Var2 != null) {
+            this.E = kc0Var2;
+            mc0 mc0Var = new mc0(this, ic0Var, b);
+            if (!kc0Var2.g) {
+                kc0Var2.g = true;
+                kc0Var2.f = mc0Var;
+                kc0Var2.b.a(kc0Var2.a, kc0Var2.e);
+                kc0Var2.a();
+            }
+        }
+        int i = bgc.t0;
+        jq5 jq5Var = ic0Var.c;
+        String str = ic0Var.e;
+        jq5 jq5Var2 = ic0Var.a;
+        jq5 jq5Var3 = ic0Var.b;
+        String str2 = ic0Var.d;
+        BitmapDrawable bitmapDrawable = ic0Var.g;
+        Object obj = ic0Var.h;
+        ne0 ne0Var = (ne0) fc0Var.d;
+        ne0Var.getImageReceiver().d = i;
+        ne0Var.getImageReceiver().Y(jq5Var, str, jq5Var2, null, jq5Var3, str2, bitmapDrawable, 0L, null, obj, 1);
+        ne0Var.f();
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.d;
+        actionBarPopupWindow$ActionBarPopupWindowLayout.d();
         int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
+        while (true) {
+            oc0[] oc0VarArr = this.s;
+            if (i2 >= oc0VarArr.length) {
+                b(true);
+                return;
+            }
+            oc0 oc0Var = oc0VarArr[i2];
+            ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout2 = actionBarPopupWindow$ActionBarPopupWindowLayout;
+            a8 c = r7.c(i2 == 0, i2 == this.s.length - 1, actionBarPopupWindow$ActionBarPopupWindowLayout2, oc0Var.c, ve6.M0(oc0Var.b, oc0Var.a), false, this.f);
+            c.setTag(Integer.valueOf(i2));
+            c.setOnClickListener(new t(this, oc0Var, (byte) 23));
             i2++;
-            byte[] bArr = (byte[]) obj;
-            uue.d(bArr.length, byteBuffer);
-            byteBuffer.put(bArr);
+            actionBarPopupWindow$ActionBarPopupWindowLayout = actionBarPopupWindow$ActionBarPopupWindowLayout2;
         }
-        byteBuffer.put((byte) (oc0Var.g.size() & lq7.d4));
-        ArrayList arrayList2 = oc0Var.g;
-        int size2 = arrayList2.size();
-        int i3 = 0;
-        while (i3 < size2) {
-            Object obj2 = arrayList2.get(i3);
-            i3++;
-            byte[] bArr2 = (byte[]) obj2;
-            uue.d(bArr2.length, byteBuffer);
-            byteBuffer.put(bArr2);
+    }
+
+    public final void b(final boolean z) {
+        if (this.r == z) {
+            return;
         }
-        if (oc0Var.h) {
-            int i4 = oc0Var.b;
-            if (i4 == 100 || i4 == 110 || i4 == 122 || i4 == 144) {
-                lu7 lu7Var2 = new lu7(byteBuffer, (byte) 2);
-                lu7Var2.c(oc0Var.o, 6);
-                lu7Var2.c(oc0Var.i, 2);
-                lu7Var2.c(oc0Var.p, 5);
-                lu7Var2.c(oc0Var.j, 3);
-                lu7Var2.c(oc0Var.q, 5);
-                lu7Var2.c(oc0Var.k, 3);
-                ArrayList arrayList3 = oc0Var.l;
-                int size3 = arrayList3.size();
-                while (i < size3) {
-                    Object obj3 = arrayList3.get(i);
-                    i++;
-                    byte[] bArr3 = (byte[]) obj3;
-                    uue.d(bArr3.length, byteBuffer);
-                    byteBuffer.put(bArr3);
+        this.r = z;
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        ofFloat.setInterpolator(z ? this.a : q53.h);
+        final byte b = 0;
+        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: lc0
+            public final /* synthetic */ nc0 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+            public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+                byte b2 = b;
+                boolean z2 = z;
+                nc0 nc0Var = this.b;
+                switch (b2) {
+                    case 0:
+                        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = nc0Var.d;
+                        yc ycVar = nc0Var.b;
+                        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                        if (!z2) {
+                            floatValue = 1.0f - floatValue;
+                        }
+                        float a = aze.a(floatValue, 0.0f, 1.0f);
+                        float f = (0.3f * floatValue) + 0.7f;
+                        ycVar.setScaleX(f);
+                        ycVar.setScaleY(f);
+                        ycVar.setAlpha(a);
+                        float f2 = 1.0f - floatValue;
+                        nc0Var.c.setTranslationY(gl.M(40.0f) * f2);
+                        actionBarPopupWindow$ActionBarPopupWindowLayout.setTranslationY((-gl.M(70.0f)) * f2);
+                        float f3 = (floatValue * 0.05f) + 0.95f;
+                        actionBarPopupWindow$ActionBarPopupWindowLayout.setScaleX(f3);
+                        actionBarPopupWindow$ActionBarPopupWindowLayout.setScaleY(f3);
+                        break;
+                    default:
+                        float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                        if (!z2) {
+                            floatValue2 = 1.0f - floatValue2;
+                        }
+                        nc0Var.w.setAlpha(floatValue2);
+                        nc0Var.invalidate();
+                        break;
                 }
             }
+        });
+        ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
+        final byte b2 = 1;
+        ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: lc0
+            public final /* synthetic */ nc0 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+            public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+                byte b22 = b2;
+                boolean z2 = z;
+                nc0 nc0Var = this.b;
+                switch (b22) {
+                    case 0:
+                        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = nc0Var.d;
+                        yc ycVar = nc0Var.b;
+                        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                        if (!z2) {
+                            floatValue = 1.0f - floatValue;
+                        }
+                        float a = aze.a(floatValue, 0.0f, 1.0f);
+                        float f = (0.3f * floatValue) + 0.7f;
+                        ycVar.setScaleX(f);
+                        ycVar.setScaleY(f);
+                        ycVar.setAlpha(a);
+                        float f2 = 1.0f - floatValue;
+                        nc0Var.c.setTranslationY(gl.M(40.0f) * f2);
+                        actionBarPopupWindow$ActionBarPopupWindowLayout.setTranslationY((-gl.M(70.0f)) * f2);
+                        float f3 = (floatValue * 0.05f) + 0.95f;
+                        actionBarPopupWindow$ActionBarPopupWindowLayout.setScaleX(f3);
+                        actionBarPopupWindow$ActionBarPopupWindowLayout.setScaleY(f3);
+                        break;
+                    default:
+                        float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                        if (!z2) {
+                            floatValue2 = 1.0f - floatValue2;
+                        }
+                        nc0Var.w.setAlpha(floatValue2);
+                        nc0Var.invalidate();
+                        break;
+                }
+            }
+        });
+        AnimatorSet animatorSet = this.n;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+        }
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        this.n = animatorSet2;
+        animatorSet2.setDuration(z ? 190L : 150L);
+        this.n.playTogether(ofFloat, ofFloat2);
+        this.n.addListener(new y7((byte) 4, (Object) this, z));
+        this.n.start();
+    }
+
+    @Override // jr7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        fc0 fc0Var = this.c;
+        boolean z = fc0Var.c;
+        RadialProgress2 radialProgress2 = (RadialProgress2) fc0Var.e;
+        if (!z || TextUtils.isEmpty(this.y)) {
+            return;
+        }
+        if (i == nr7.Y1) {
+            if (TextUtils.equals((String) objArr[0], this.y)) {
+                radialProgress2.o(true, 1.0f);
+            }
+        } else if (i == nr7.X1 && TextUtils.equals((String) objArr[0], this.y)) {
+            radialProgress2.o(true, Math.min(1.0f, ((Long) objArr[1]).longValue() / ((Long) objArr[2]).longValue()));
         }
     }
 
-    @Override // z1
-    public final long getContentSize() {
-        int i;
-        dp1.r(f94.b(x, this, this));
-        oc0 oc0Var = this.a;
-        ArrayList arrayList = oc0Var.f;
-        int size = arrayList.size();
-        long j = 6;
-        int i2 = 0;
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj = arrayList.get(i3);
-            i3++;
-            j = j + 2 + ((byte[]) obj).length;
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
+        KeyEvent.DispatcherState keyDispatcherState;
+        if (keyEvent.getKeyCode() != 4 && keyEvent.getKeyCode() != 111) {
+            return super.dispatchKeyEvent(keyEvent);
         }
-        long j2 = j + 1;
-        ArrayList arrayList2 = oc0Var.g;
-        int size2 = arrayList2.size();
-        int i4 = 0;
-        while (i4 < size2) {
-            Object obj2 = arrayList2.get(i4);
-            i4++;
-            j2 = j2 + 2 + ((byte[]) obj2).length;
+        if (getKeyDispatcherState() == null) {
+            return super.dispatchKeyEvent(keyEvent);
         }
-        if (!oc0Var.h || ((i = oc0Var.b) != 100 && i != 110 && i != 122 && i != 144)) {
-            return j2;
+        if (keyEvent.getAction() == 0 && keyEvent.getRepeatCount() == 0) {
+            KeyEvent.DispatcherState keyDispatcherState2 = getKeyDispatcherState();
+            if (keyDispatcherState2 != null) {
+                keyDispatcherState2.startTracking(keyEvent, this);
+            }
+            return true;
         }
-        long j3 = j2 + 4;
-        ArrayList arrayList3 = oc0Var.l;
-        int size3 = arrayList3.size();
-        while (i2 < size3) {
-            Object obj3 = arrayList3.get(i2);
-            i2++;
-            j3 = j3 + 2 + ((byte[]) obj3).length;
+        if (keyEvent.getAction() != 1 || (keyDispatcherState = getKeyDispatcherState()) == null || !keyDispatcherState.isTracking(keyEvent) || keyEvent.isCanceled()) {
+            return super.dispatchKeyEvent(keyEvent);
         }
-        return j3;
+        b(false);
+        return true;
     }
 
-    public final String toString() {
-        a3d b2 = f94.b(E, this, this);
-        qf9.a().getClass();
-        qf9.b(b2);
-        return "AvcConfigurationBox{avcDecoderConfigurationRecord=" + this.a + '}';
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        nr7.f(bgc.t0).b(this, nr7.Y1);
+        nr7.f(bgc.t0).b(this, nr7.X1);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        nr7.f(bgc.t0).n(this, nr7.Y1);
+        nr7.f(bgc.t0).n(this, nr7.X1);
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        if (i != 0 && i2 != 0 && this.r) {
+            this.w.setBackground(null);
+            gl.d3(new rz(this, (byte) 7));
+        }
+        fl0.d(this.h, this);
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.d;
+        if (actionBarPopupWindow$ActionBarPopupWindowLayout != null) {
+            actionBarPopupWindow$ActionBarPopupWindowLayout.invalidate();
+        }
     }
 }

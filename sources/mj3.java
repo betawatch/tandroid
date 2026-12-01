@@ -1,78 +1,43 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+import android.view.View;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class mj3 extends g1a {
-    public final f35 b1;
-    public final f35 c1;
-    public final /* synthetic */ gk3 d1;
+public final /* synthetic */ class mj3 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nj3 b;
+    public final /* synthetic */ View c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mj3(gk3 gk3Var, Activity activity, gk3 gk3Var2, int i, int i2, int i3, long j, pdd pddVar) {
-        super(activity, gk3Var2, i, i2, i3, j, pddVar);
-        this.d1 = gk3Var;
-        this.b1 = new f35(2);
-        this.c1 = new f35(8);
+    public /* synthetic */ mj3(nj3 nj3Var, View view, byte b) {
+        this.a = b;
+        this.b = nj3Var;
+        this.c = view;
     }
 
-    public final void U() {
-        n05 n05Var;
-        n05Var = ((e) this.d1).glassEngine;
-        n05Var.g++;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        a aVar;
-        super.dispatchDraw(canvas);
-        gk3 gk3Var = this.d1;
-        if (gk3Var.b0 != null || gk3Var.a3 != 0) {
-            int M = hl.M(54.0f);
-            aVar = ((e) gk3Var).actionBar;
-            int M2 = ((hl.M(gk3Var.a) + aVar.getMeasuredHeight()) - hl.M(2.0f)) - (gk3Var.a3 != 0 ? M : 0);
-            jk3 jk3Var = gk3Var.L1;
-            int c = M2 + (jk3Var != null ? (int) jk3Var.c(hl.M(7.0f)) : 0);
-            int p1 = xrb.p1(0.7f, gk3Var.getThemedColor(xrb.d6));
-            f35 f35Var = this.b1;
-            f35Var.b(p1);
-            f35Var.c(c, 0);
-            f35Var.setBounds(0, 0, getMeasuredWidth(), c + M);
-            f35Var.draw(canvas);
+    public final void a(boolean z) {
+        byte b = this.a;
+        View view = this.c;
+        nj3 nj3Var = this.b;
+        switch (b) {
+            case 0:
+                if (view instanceof th3) {
+                    nj3Var.P0.F0.i((th3) view, false);
+                    if (z) {
+                        gl.e3(new jc((byte) 28), 500L);
+                        break;
+                    }
+                }
+                break;
+            default:
+                if (view instanceof th3) {
+                    nj3Var.P0.F0.i((th3) view, false);
+                    if (z) {
+                        gl.e3(new jc((byte) 28), 500L);
+                        break;
+                    }
+                }
+                break;
         }
-        if (gk3Var.m4 > hl.M(32.0f)) {
-            int p12 = xrb.p1(0.9f, gk3Var.getThemedColor(xrb.d6));
-            f35 f35Var2 = this.c1;
-            f35Var2.b(p12);
-            f35Var2.setBounds(0, getMeasuredHeight() - gk3Var.m4, getMeasuredWidth(), getMeasuredHeight());
-            f35Var2.draw(canvas);
-        }
-    }
-
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        n05 n05Var;
-        super.setAlpha(f);
-        n05Var = ((e) this.d1).glassEngine;
-        n05Var.g();
-    }
-
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        vz9 vz9Var = this.d1.a0;
-        if (vz9Var != null) {
-            vz9Var.setTranslationY(f);
-        }
-    }
-
-    @Override // umc
-    public final void z(int i) {
-        bn0 bn0Var = this.W;
-        this.d1.z5(bn0Var != null && bn0Var.h(i) == 2);
     }
 }

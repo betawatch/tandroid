@@ -1,42 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class nkf extends aof {
-    private static final eof zzb = new gfd();
-    private static final nkf zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private int zzi;
-    private long zzk;
-    private dof zzh = bof.d;
-    private iof zzj = wpf.d;
+public final class nkf extends cpf {
+    private static final nkf zzb;
+    private int zzd;
+    private jdf zze;
 
     static {
         nkf nkfVar = new nkf();
-        zzd = nkfVar;
-        aof.e(nkf.class, nkfVar);
+        zzb = nkfVar;
+        cpf.e(nkf.class, nkfVar);
     }
 
-    @Override // aof
-    public final Object h(int i, aof aofVar) {
+    @Override // cpf
+    public final Object h(int i, cpf cpfVar) {
         int i2 = i - 1;
         if (i2 == 0) {
             return (byte) 1;
         }
         if (i2 == 2) {
-            return new xpf(zzd, "\u0001\u0006\u0000\u0001\u0001\u0007\u0006\u0000\u0002\u0000\u0001᠌\u0000\u0002᠌\u0001\u0003ࠞ\u0005᠌\u0002\u0006\u001b\u0007ဂ\u0003", new Object[]{"zze", "zzf", jfe.x, "zzg", ak2.r, "zzh", cj7.y, "zzi", cj7.n, "zzj", ckf.class, "zzk"});
+            return new zqf(zzb, "\u0001\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001ဉ\u0000", new Object[]{"zzd", "zze"});
         }
         if (i2 == 3) {
             return new nkf();
         }
         if (i2 == 4) {
-            return new bif(zzd);
+            return new djf(zzb);
         }
         if (i2 != 5) {
             return null;
         }
-        return zzd;
+        return zzb;
     }
 }

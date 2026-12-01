@@ -1,32 +1,60 @@
 // default package
 
-import org.telegram.ui.SessionsActivity;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class iea {
+    public static final hea Companion = new hea();
+    public final Boolean a;
+    public final Double b;
+    public final Integer c;
+    public final Integer d;
+    public final Long e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class iea implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ SessionsActivity b;
-    public final /* synthetic */ boolean c;
-
-    public /* synthetic */ iea(SessionsActivity sessionsActivity, boolean z, byte b) {
-        this.a = b;
-        this.b = sessionsActivity;
-        this.c = z;
+    public /* synthetic */ iea(int i, Boolean bool, Double d, Integer num, Integer num2, Long l) {
+        if (31 != (i & 31)) {
+            q1f.a(i, 31, gea.a.d());
+            throw null;
+        }
+        this.a = bool;
+        this.b = d;
+        this.c = num;
+        this.d = num2;
+        this.e = l;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        SessionsActivity sessionsActivity = this.b;
-        switch (b) {
-            case 0:
-                sessionsActivity.o0(z);
-                break;
-            default:
-                sessionsActivity.o0(z);
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof iea)) {
+            return false;
+        }
+        iea ieaVar = (iea) obj;
+        return vu5.a(this.a, ieaVar.a) && vu5.a(this.b, ieaVar.b) && vu5.a(this.c, ieaVar.c) && vu5.a(this.d, ieaVar.d) && vu5.a(this.e, ieaVar.e);
+    }
+
+    public final int hashCode() {
+        Boolean bool = this.a;
+        int hashCode = (bool == null ? 0 : bool.hashCode()) * 31;
+        Double d = this.b;
+        int hashCode2 = (hashCode + (d == null ? 0 : d.hashCode())) * 31;
+        Integer num = this.c;
+        int hashCode3 = (hashCode2 + (num == null ? 0 : num.hashCode())) * 31;
+        Integer num2 = this.d;
+        int hashCode4 = (hashCode3 + (num2 == null ? 0 : num2.hashCode())) * 31;
+        Long l = this.e;
+        return hashCode4 + (l != null ? l.hashCode() : 0);
+    }
+
+    public final String toString() {
+        return "SessionConfigs(sessionsEnabled=" + this.a + ", sessionSamplingRate=" + this.b + ", sessionTimeoutSeconds=" + this.c + ", cacheDurationSeconds=" + this.d + ", cacheUpdatedTimeSeconds=" + this.e + ')';
+    }
+
+    public iea(Boolean bool, Double d, Integer num, Integer num2, Long l) {
+        this.a = bool;
+        this.b = d;
+        this.c = num;
+        this.d = num2;
+        this.e = l;
     }
 }

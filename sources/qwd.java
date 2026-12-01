@@ -1,16 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class qwd {
-    public final q2e a;
-    public final b64 b;
-    public final fdf c;
+import com.google.android.gms.common.api.Status;
 
-    public qwd(q2e q2eVar, b64 b64Var) {
-        fdf c = ref.c();
-        this.a = q2eVar;
-        this.b = b64Var;
-        this.c = c;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public abstract class qwd {
+    public static zn a(Status status) {
+        return status.c != null ? new mi9(status) : new zn(status);
     }
 }

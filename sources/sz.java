@@ -1,28 +1,48 @@
 // default package
 
-import android.media.AudioDeviceCallback;
-import android.media.AudioDeviceInfo;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class sz extends AudioDeviceCallback {
-    public final /* synthetic */ uz a;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class sz extends FrameLayout {
+    public final RectF a;
+    public final RectF b;
+    public final /* synthetic */ yz c;
 
-    public sz(uz uzVar) {
-        this.a = uzVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sz(yz yzVar, Context context) {
+        super(context);
+        this.c = yzVar;
+        this.a = new RectF();
+        this.b = new RectF();
     }
 
-    @Override // android.media.AudioDeviceCallback
-    public final void onAudioDevicesAdded(AudioDeviceInfo[] audioDeviceInfoArr) {
-        this.a.l();
-    }
-
-    @Override // android.media.AudioDeviceCallback
-    public final void onAudioDevicesRemoved(AudioDeviceInfo[] audioDeviceInfoArr) {
-        uz uzVar = this.a;
-        if (egc.l(audioDeviceInfoArr, (AudioDeviceInfo) uzVar.s)) {
-            uzVar.s = null;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        yz yzVar = this.c;
+        tz tzVar = yzVar.R1;
+        FrameLayout frameLayout = tzVar.b;
+        RectF rectF = this.a;
+        if (aoc.c(frameLayout, this, rectF)) {
+            TextView textView = yzVar.S1;
+            RectF rectF2 = this.b;
+            if (aoc.c(textView, this, rectF2)) {
+                float M = rectF2.right - gl.M(32.0f);
+                float centerY = rectF2.centerY() - gl.M(16.0f);
+                if (rectF.isEmpty()) {
+                    return;
+                }
+                canvas.save();
+                canvas.translate(M, centerY);
+                canvas.scale(gl.M(32.0f) / rectF.width(), gl.M(32.0f) / rectF.height());
+                tzVar.b.draw(canvas);
+                canvas.restore();
+            }
         }
-        uzVar.l();
     }
 }

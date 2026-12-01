@@ -1,32 +1,43 @@
 // default package
 
-import android.content.DialogInterface;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class jy5 implements DialogInterface.OnDismissListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ny5 b;
-    public final /* synthetic */ boolean c;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public class jy5 extends vy5 {
+    public final boolean d;
 
-    public /* synthetic */ jy5(ny5 ny5Var, boolean z, byte b) {
-        this.a = b;
-        this.b = ny5Var;
-        this.c = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jy5() {
+        super(true);
+        boolean z = true;
+        y(null);
+        Unsafe unsafe = dx.a;
+        long j = vy5.a;
+        zh2 zh2Var = (zh2) unsafe.getObjectVolatile(this, j);
+        ai2 ai2Var = zh2Var instanceof ai2 ? (ai2) zh2Var : null;
+        if (ai2Var != null) {
+            vy5 j2 = ai2Var.j();
+            while (!j2.s()) {
+                zh2 zh2Var2 = (zh2) dx.a.getObjectVolatile(j2, j);
+                ai2 ai2Var2 = zh2Var2 instanceof ai2 ? (ai2) zh2Var2 : null;
+                if (ai2Var2 != null) {
+                    j2 = ai2Var2.j();
+                }
+            }
+            this.d = z;
+        }
+        z = false;
+        this.d = z;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        boolean z = this.c;
-        ny5 ny5Var = this.b;
-        switch (b) {
-            case 0:
-                ny5.F0(ny5Var.getContext(), ny5Var.n1, ny5Var.s1, z);
-                break;
-            default:
-                ny5.F0(ny5Var.getContext(), ny5Var.n1, ny5Var.s1, z);
-                break;
-        }
+    @Override // vy5
+    public final boolean s() {
+        return this.d;
+    }
+
+    @Override // vy5
+    public final boolean t() {
+        return true;
     }
 }

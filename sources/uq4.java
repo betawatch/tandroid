@@ -1,156 +1,160 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
 import android.view.MotionEvent;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.FragmentContextView;
+import android.view.View;
+import android.view.ViewConfiguration;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class uq4 extends FrameLayout {
-    public final RectF a;
-    public final /* synthetic */ FragmentContextView b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public abstract class uq4 implements View.OnTouchListener, View.OnAttachStateChangeListener {
+    public final float a;
+    public final int b;
+    public final int c;
+    public final View d;
+    public tq4 e;
+    public tq4 f;
+    public boolean h;
+    public int n;
+    public final int[] r = new int[2];
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uq4(FragmentContextView fragmentContextView, Context context) {
-        super(context);
-        this.b = fragmentContextView;
-        this.a = new RectF();
+    public uq4(View view) {
+        this.d = view;
+        view.setLongClickable(true);
+        view.addOnAttachStateChangeListener(this);
+        this.a = ViewConfiguration.get(view.getContext()).getScaledTouchSlop();
+        int tapTimeout = ViewConfiguration.getTapTimeout();
+        this.b = tapTimeout;
+        this.c = (ViewConfiguration.getLongPressTimeout() + tapTimeout) / 2;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        super.dispatchDraw(canvas);
-        FragmentContextView fragmentContextView = this.b;
-        e eVar = fragmentContextView.h;
-        hn hnVar = fragmentContextView.j0;
-        if (fragmentContextView.U == 4 && fragmentContextView.h0) {
-            int M = hl.M(24.0f) + ((int) Math.ceil(hnVar.c()));
-            if (M != fragmentContextView.f0) {
-                LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, M, 0.0f, new int[]{-10121218, -6983683}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-                fragmentContextView.d0 = linearGradient;
-                fragmentContextView.c0.setShader(linearGradient);
-                fragmentContextView.f0 = M;
-            }
-            ed2 groupCall = fragmentContextView.n.getGroupCall();
-            if (eVar == null || groupCall == null || !groupCall.k()) {
-                f = 0.0f;
-            } else {
-                long currentTimeMillis = (groupCall.b.schedule_date * 1000) - eVar.getConnectionsManager().getCurrentTimeMillis();
-                f = currentTimeMillis >= 0 ? currentTimeMillis < 5000 ? 1.0f - (currentTimeMillis / 5000.0f) : 0.0f : 1.0f;
-                if (currentTimeMillis < 6000) {
-                    invalidate();
-                }
-            }
-            fragmentContextView.e0.reset();
-            fragmentContextView.e0.postTranslate((-fragmentContextView.f0) * 0.7f * f, 0.0f);
-            fragmentContextView.d0.setLocalMatrix(fragmentContextView.e0);
-            int measuredWidth = (getMeasuredWidth() - M) - hl.M(10.0f);
-            int M2 = hl.M(10.0f);
-            float f2 = measuredWidth;
-            float f3 = M2;
-            float M3 = hl.M(28.0f) + M2;
-            RectF rectF = this.a;
-            rectF.set(f2, f3, measuredWidth + M, M3);
-            canvas.save();
-            float a = fragmentContextView.k0.a(0.1f);
-            canvas.scale(a, a, rectF.centerX(), rectF.centerY());
-            canvas.translate(f2, f3);
-            RectF rectF2 = hl.P;
-            rectF2.set(0.0f, 0.0f, M, hl.M(28.0f));
-            canvas.drawRoundRect(rectF2, hl.M(16.0f), hl.M(16.0f), fragmentContextView.c0);
-            canvas.translate(hl.M(12.0f), hl.M(6.0f));
-            hnVar.setBounds(0, 0, hl.q.x, hl.M(16.0f));
-            hnVar.draw(canvas);
-            canvas.restore();
+    public final void a() {
+        tq4 tq4Var = this.f;
+        View view = this.d;
+        if (tq4Var != null) {
+            view.removeCallbacks(tq4Var);
+        }
+        tq4 tq4Var2 = this.e;
+        if (tq4Var2 != null) {
+            view.removeCallbacks(tq4Var2);
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        nz1 nz1Var;
-        ed2 groupCall;
-        int i;
-        int i2;
-        FragmentContextView fragmentContextView = this.b;
-        if (fragmentContextView.U == 4 && fragmentContextView.h0 && fragmentContextView.k0 != null) {
-            boolean contains = this.a.contains(motionEvent.getX(), motionEvent.getY());
-            if (motionEvent.getAction() == 0) {
-                fragmentContextView.k0.c(contains);
-            } else if (motionEvent.getAction() == 2) {
-                if (!contains) {
-                    fragmentContextView.k0.c(false);
+    public abstract opa b();
+
+    public abstract boolean c();
+
+    public boolean d() {
+        opa b = b();
+        if (b == null || !b.a()) {
+            return true;
+        }
+        b.dismiss();
+        return true;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:16:0x0057, code lost:
+    
+        if (r14 != false) goto L21;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:35:0x0076, code lost:
+    
+        if (r4 != 3) goto L53;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:50:0x00f4  */
+    @Override // android.view.View.OnTouchListener
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        boolean z;
+        dt3 e;
+        boolean z2 = this.h;
+        View view2 = this.d;
+        if (z2) {
+            opa b = b();
+            if (b != null && b.a() && (e = b.e()) != null && e.isShown()) {
+                MotionEvent obtainNoHistory = MotionEvent.obtainNoHistory(motionEvent);
+                int[] iArr = this.r;
+                view2.getLocationOnScreen(iArr);
+                obtainNoHistory.offsetLocation(iArr[0], iArr[1]);
+                e.getLocationOnScreen(iArr);
+                obtainNoHistory.offsetLocation(-iArr[0], -iArr[1]);
+                boolean b2 = e.b(this.n, obtainNoHistory);
+                obtainNoHistory.recycle();
+                int actionMasked = motionEvent.getActionMasked();
+                boolean z3 = (actionMasked == 1 || actionMasked == 3) ? false : true;
+                if (b2) {
                 }
-            } else if (motionEvent.getAction() == 1) {
-                if (contains) {
-                    tq4 tq4Var = fragmentContextView.m0;
-                    e eVar = fragmentContextView.h;
-                    if (eVar != null && (nz1Var = fragmentContextView.n) != null && (groupCall = nz1Var.getGroupCall()) != null && groupCall.b != null) {
-                        if (fragmentContextView.S0 != 0) {
-                            eVar.getConnectionsManager().cancelRequest(fragmentContextView.S0, true);
-                            fragmentContextView.S0 = 0;
-                        }
-                        TL_phone.toggleGroupCallStartSubscription togglegroupcallstartsubscription = new TL_phone.toggleGroupCallStartSubscription();
-                        togglegroupcallstartsubscription.call = groupCall.h(groupCall.a);
-                        TLRPC.GroupCall groupCall2 = groupCall.b;
-                        boolean z = !fragmentContextView.i0;
-                        fragmentContextView.i0 = z;
-                        groupCall2.schedule_start_subscribed = z;
-                        togglegroupcallstartsubscription.subscribed = z;
-                        fragmentContextView.S0 = eVar.getConnectionsManager().sendRequest(togglegroupcallstartsubscription, null);
-                        if (fragmentContextView.l0) {
-                            hl.r(tq4Var);
-                            fragmentContextView.l0 = false;
-                        }
-                        tq4Var.run();
-                        e31 b0 = e31.b0(eVar);
-                        if (fragmentContextView.i0) {
-                            i = R.raw.silent_unmute;
-                            i2 = 2131748526;
-                        } else {
-                            i = R.raw.silent_mute;
-                            i2 = 2131748527;
-                        }
-                        ls2.u(null, i2, b0, i, 36);
-                    }
-                }
-                fragmentContextView.k0.c(false);
-            } else if (motionEvent.getAction() == 3) {
-                fragmentContextView.k0.c(false);
             }
+            if (d()) {
+                z = false;
+            }
+            z = true;
         } else {
-            w41 w41Var = fragmentContextView.k0;
-            if (w41Var != null) {
-                w41Var.c(false);
+            if (view2.isEnabled()) {
+                int actionMasked2 = motionEvent.getActionMasked();
+                if (actionMasked2 != 0) {
+                    if (actionMasked2 != 1) {
+                        if (actionMasked2 == 2) {
+                            int findPointerIndex = motionEvent.findPointerIndex(this.n);
+                            if (findPointerIndex >= 0) {
+                                float x = motionEvent.getX(findPointerIndex);
+                                float y = motionEvent.getY(findPointerIndex);
+                                float f = this.a;
+                                float f2 = -f;
+                                if (x < f2 || y < f2 || x >= (view2.getRight() - view2.getLeft()) + f || y >= (view2.getBottom() - view2.getTop()) + f) {
+                                    a();
+                                    view2.getParent().requestDisallowInterceptTouchEvent(true);
+                                    if (c()) {
+                                        z = true;
+                                        if (z) {
+                                            long uptimeMillis = SystemClock.uptimeMillis();
+                                            MotionEvent obtain = MotionEvent.obtain(uptimeMillis, uptimeMillis, 3, 0.0f, 0.0f, 0);
+                                            view2.onTouchEvent(obtain);
+                                            obtain.recycle();
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    a();
+                } else {
+                    this.n = motionEvent.getPointerId(0);
+                    tq4 tq4Var = this.e;
+                    if (tq4Var == null) {
+                        tq4Var = new tq4(this, (byte) 0);
+                        this.e = tq4Var;
+                    }
+                    view2.postDelayed(tq4Var, this.b);
+                    tq4 tq4Var2 = this.f;
+                    if (tq4Var2 == null) {
+                        tq4Var2 = new tq4(this, (byte) 1);
+                        this.f = tq4Var2;
+                    }
+                    view2.postDelayed(tq4Var2, this.c);
+                }
+            }
+            z = false;
+            if (z) {
             }
         }
-        w41 w41Var2 = fragmentContextView.k0;
-        return (w41Var2 != null && w41Var2.i) || super.dispatchTouchEvent(motionEvent);
+        this.h = z;
+        return z || z2;
     }
 
-    @Override // android.view.View
-    public final void invalidate() {
-        super.invalidate();
-        FragmentContextView fragmentContextView = this.b;
-        jc0 jc0Var = fragmentContextView.b0;
-        if (jc0Var == null || jc0Var.getVisibility() != 0) {
-            return;
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewDetachedFromWindow(View view) {
+        this.h = false;
+        this.n = -1;
+        tq4 tq4Var = this.e;
+        if (tq4Var != null) {
+            this.d.removeCallbacks(tq4Var);
         }
-        fragmentContextView.b0.invalidate();
     }
 
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.b.j0 || super.verifyDrawable(drawable);
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewAttachedToWindow(View view) {
     }
 }

@@ -1,151 +1,183 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.drawable.GradientDrawable;
-import android.text.SpannableStringBuilder;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class z7c extends oy0 {
-    public ImageView S1;
-    public FrameLayout T1;
-    public d51 U1;
-    public CharSequence V1;
-    public boolean W1;
-    public CharSequence X1;
-    public gu3 Y1;
-    public String Z1;
-    public String a2;
-    public int b2;
-    public String[] c2;
-    public String[] d2;
-    public jdc e2;
-    public boolean f2;
-    public int g2;
-    public int h2;
-    public int i2;
+public final class z7c extends View implements vsb {
+    public int a;
+    public float b;
+    public final Paint c;
+    public final Paint d;
+    public Drawable e;
+    public boolean f;
+    public int h;
+    public final RectF n;
 
-    @Override // oy0
-    public final qa9 H0(ra9 ra9Var) {
-        jdc jdcVar = new jdc(ra9Var, getContext(), this.a, 0, true, new s7c(this, (byte) 0), this.J0);
-        this.e2 = jdcVar;
-        jdcVar.r = false;
-        return jdcVar;
+    public z7c(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        this.f = true;
+        this.h = 0;
+        this.n = new RectF();
+        int w0 = ctb.w0(null, ctb.P9, false);
+        this.a = w0;
+        paint.setColor(w0);
+        paint2.setStrokeWidth(gl.M(2.0f));
+        paint2.setStyle(Paint.Style.STROKE);
+        paint2.setStrokeCap(Paint.Cap.ROUND);
     }
 
-    @Override // oy0
-    public final CharSequence K0() {
-        return "Translate";
-    }
-
-    @Override // oy0
-    public final void M0(float f) {
-        ImageView imageView = this.S1;
-        float f2 = 1.0f - f;
-        imageView.setAlpha(f2);
-        imageView.setScaleX(hl.S1(0.6f, 1.0f, f2));
-        imageView.setScaleY(hl.S1(0.6f, 1.0f, f2));
-    }
-
-    public final void Z0(jw5 jw5Var, LinearLayout linearLayout, boolean z, String str, Runnable runnable) {
-        int i = xrb.E8;
-        int i2 = xrb.F8;
-        a8 a8Var = new a8(1, this.J0, getContext(), false, false);
-        a8Var.setPadding(hl.M(18.0f), 0, hl.M(18.0f), 0);
-        a8Var.setText(str);
-        a8Var.setChecked(z);
-        a8Var.d(xrb.v0(i, this.J0), xrb.v0(i2, this.J0));
-        a8Var.setSelectorColor(xrb.p1(0.12f, xrb.v0(i, this.J0)));
-        a8Var.setOnClickListener(new q(jw5Var, z, runnable, (byte) 1));
-        linearLayout.addView(a8Var, rwe.o(-1, -2));
-    }
-
-    public final void a1() {
-        if (this.g2 >= 0) {
-            ConnectionsManager.getInstance(this.a).cancelRequest(this.g2, true);
-            this.g2 = -1;
+    @Override // android.view.View
+    public final void drawableHotspotChanged(float f, float f2) {
+        super.drawableHotspotChanged(f, f2);
+        Drawable drawable = this.e;
+        if (drawable != null) {
+            drawable.setHotspot(f, f2);
         }
     }
 
-    public final void b1() {
-        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
-        byte b = 1;
-        byte b2 = 0;
-        CharSequence[] charSequenceArr = {this.V1};
-        tL_textWithEntities.entities = qu6.d0(this.a).Y(charSequenceArr, true, true);
-        CharSequence charSequence = charSequenceArr[0];
-        tL_textWithEntities.text = charSequence == null ? "" : charSequence.toString();
-        if (this.Y1 != null) {
-            this.U1.setLoading(true);
-        }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        spannableStringBuilder.append((CharSequence) xd6.M0(2131748525, null));
-        spannableStringBuilder.setSpan(new gd6(null, hl.M(120.0f), 0, null), 0, spannableStringBuilder.length(), 33);
-        this.X1 = spannableStringBuilder;
-        this.W1 = true;
-        TLRPC.TL_messages_translateText tL_messages_translateText = new TLRPC.TL_messages_translateText();
-        tL_messages_translateText.to_lang = this.a2;
-        tL_messages_translateText.flags |= 2;
-        tL_messages_translateText.text.add(tL_textWithEntities);
-        int i = this.b2;
-        if (i != 1) {
-            tL_messages_translateText.flags |= 4;
-            tL_messages_translateText.tone = this.c2[i];
-        }
-        this.g2 = ConnectionsManager.getInstance(this.a).sendRequestTyped(tL_messages_translateText, new ic(b2), new s7c(this, b));
-        this.e2.O(true);
-    }
-
-    @Override // oy0, nx0
-    public final void f0() {
-        super.f0();
-        ValueAnimator valueAnimator = this.P0;
-        FrameLayout frameLayout = this.T1;
-        if (valueAnimator != null) {
-            frameLayout.setTranslationY(-((Float) valueAnimator.getAnimatedValue()).floatValue());
-        } else {
-            frameLayout.setTranslationY(0.0f);
+    @Override // android.view.View
+    public final void drawableStateChanged() {
+        super.drawableStateChanged();
+        Drawable drawable = this.e;
+        if (drawable != null) {
+            drawable.setState(getDrawableState());
+            invalidate();
         }
     }
 
-    @Override // nx0
-    public final void q0() {
-        FrameLayout frameLayout = this.T1;
+    @Override // android.view.View
+    public final void jumpDrawablesToCurrentState() {
+        super.jumpDrawablesToCurrentState();
+        Drawable drawable = this.e;
+        if (drawable != null) {
+            drawable.jumpToCurrentState();
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2 = canvas;
+        if (this.f) {
+            float M = gl.M(((this.h == 0 ? this.b : 1.0f) * 26.0f) + 6.0f);
+            float width = getWidth();
+            float height = getHeight();
+            RectF rectF = this.n;
+            rectF.set(0.0f, 0.0f, width, height);
+            canvas2.drawRoundRect(rectF, M, M, this.c);
+        }
+        int i = this.h;
+        Paint paint = this.d;
+        if (i == 0) {
+            float max = (Math.max(0.4f, this.b) - 0.4f) / 0.6f;
+            if (max != 0.0f) {
+                float width2 = ((getWidth() - (gl.M(21.0f) << 1)) * max) + gl.M(21.0f);
+                float height2 = getHeight() / 2.0f;
+                canvas.drawLine(gl.M(21.0f), height2, width2, height2, paint);
+                double M2 = gl.M(9.0f) * max;
+                float f = (float) (width2 - (0.7071067811865476d * M2));
+                float f2 = (float) (M2 * 0.7071067811865475d);
+                canvas2 = canvas;
+                canvas2.drawLine(width2, height2, f, height2 - f2, paint);
+                canvas2.drawLine(width2, height2, f, height2 + f2, paint);
+            } else {
+                canvas2 = canvas;
+            }
+        } else if (i == 1) {
+            float M3 = gl.M(21.0f);
+            float width3 = getWidth() - gl.M(21.0f);
+            float height3 = getHeight() / 2.0f;
+            canvas2.save();
+            canvas2.translate((-gl.M(2.0f)) * this.b, 0.0f);
+            canvas2.rotate(this.b * 90.0f, getWidth() / 2.0f, getHeight() / 2.0f);
+            canvas2.drawLine(M3 + ((width3 - M3) * this.b), height3, width3, height3, paint);
+            int M4 = gl.M((this.b * (-1.0f)) + 9.0f);
+            int M5 = gl.M((this.b * 7.0f) + 9.0f);
+            double d = width3;
+            double d2 = M4;
+            double d3 = height3;
+            canvas.drawLine(width3, height3, (float) (d - (d2 * 0.7071067811865476d)), (float) ((d2 * 0.7071067811865475d) + d3), paint);
+            double d4 = M5;
+            canvas2 = canvas;
+            canvas2.drawLine(width3, height3, (float) (d - (0.7071067811865476d * d4)), (float) (d3 - (d4 * 0.7071067811865475d)), paint);
+            canvas.restore();
+        }
+        Drawable drawable = this.e;
+        if (drawable != null) {
+            drawable.setBounds(0, 0, getWidth(), getHeight());
+            this.e.setHotspotBounds(0, 0, getWidth(), getHeight());
+            this.e.draw(canvas2);
+        }
+    }
+
+    @Override // android.view.View
+    public void setBackgroundColor(int i) {
+        this.c.setColor(i);
+        invalidate();
+    }
+
+    public void setColor(int i) {
+        this.d.setColor(i);
+        invalidate();
+    }
+
+    public void setDrawBackground(boolean z) {
+        this.f = z;
+    }
+
+    public void setProgress(float f) {
+        this.b = f;
+        invalidate();
+    }
+
+    public void setRippleDrawable(Drawable drawable) {
+        this.e = drawable;
+        invalidate();
+    }
+
+    public void setTransformType(int i) {
+        this.h = i;
+        invalidate();
+    }
+
+    @Override // vsb
+    public final void updateColors() {
+        Paint paint = this.c;
         try {
-            super.q0();
-            int v0 = xrb.v0(xrb.a7, this.J0);
-            if (v0 != this.i2) {
-                this.i2 = v0;
-                t0(v0);
+            if (paint.getColor() == this.a) {
+                this.a = ctb.w0(null, ctb.P9, false);
+                int color = paint.getColor();
+                int i = this.a;
+                if (color != i) {
+                    paint.setColor(i);
+                    invalidate();
+                }
             }
-            if (frameLayout == null || !(frameLayout.getBackground() instanceof GradientDrawable) || v0 == this.h2) {
-                return;
-            }
-            this.h2 = v0;
-            ((GradientDrawable) frameLayout.getBackground()).setColors(new int[]{xrb.p1(0.0f, v0), v0, v0});
         } catch (Exception e) {
-            ed4.g(e, true);
+            ae4.g(e, true);
         }
     }
 
-    @Override // nx0, android.app.Dialog
-    public final void show() {
-        d51 d51Var = this.U1;
-        super.show();
-        ky0 ky0Var = this.o1;
-        if (ky0Var != null) {
-            ky0Var.setTitle("Translate");
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (super.verifyDrawable(drawable)) {
+            return true;
         }
-        this.e2.O(false);
-        b1();
-        if (this.Y1 != null) {
-            d51Var.setText("Use This Translation");
-            d51Var.setOnClickListener(new r7c(this, (byte) 3));
-        }
+        Drawable drawable2 = this.e;
+        return drawable2 != null && drawable == drawable2;
+    }
+
+    @Override // vsb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

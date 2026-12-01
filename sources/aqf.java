@@ -1,57 +1,47 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
+import android.graphics.Bitmap;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class aqf extends ylf {
-    public final transient ngd h;
-    public final transient Object[] n;
-    public final transient boolean r;
+public final class aqf extends c4 {
+    public static final Parcelable.Creator<aqf> CREATOR = new kaf(29);
+    public final ArrayList a;
+    public final float[] b;
+    public final Bitmap c;
+    public final ArrayList d;
 
-    public aqf(ngd ngdVar, Object[] objArr) {
-        super((byte) 2);
-        this.h = ngdVar;
-        this.n = objArr;
-        this.r = true;
+    public aqf(ArrayList arrayList, float[] fArr, Bitmap bitmap, ArrayList arrayList2) {
+        this.a = arrayList;
+        this.b = fArr;
+        this.c = bitmap;
+        this.d = arrayList2;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.h.get(key))) {
-                return true;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        x3f.p(parcel, 1, this.a);
+        float[] fArr = this.b;
+        if (fArr != null) {
+            int r2 = x3f.r(parcel, 2);
+            parcel.writeFloatArray(fArr);
+            x3f.s(parcel, r2);
+        }
+        x3f.k(parcel, 3, this.c, i);
+        ArrayList arrayList = this.d;
+        if (arrayList != null) {
+            int r3 = x3f.r(parcel, 4);
+            int size = arrayList.size();
+            parcel.writeInt(size);
+            for (int i2 = 0; i2 < size; i2++) {
+                parcel.writeFloat(((Float) arrayList.get(i2)).floatValue());
             }
+            x3f.s(parcel, r3);
         }
-        return false;
-    }
-
-    @Override // fid
-    public final int h(Object[] objArr) {
-        lgf lgfVar = this.f;
-        if (lgfVar == null) {
-            lgfVar = new opf(this);
-            this.f = lgfVar;
-        }
-        return lgfVar.h(objArr);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        lgf lgfVar = this.f;
-        if (lgfVar == null) {
-            lgfVar = new opf(this);
-            this.f = lgfVar;
-        }
-        return lgfVar.listIterator(0);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.r ? 1 : 0;
+        x3f.s(parcel, r);
     }
 }

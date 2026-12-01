@@ -1,12 +1,18 @@
 // default package
 
-import java.nio.ShortBuffer;
+import java.io.File;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public interface p30 {
-    public static final uef m = new uef(18);
-    public static final o8f o = new o8f(28);
+public final class p30 {
+    public final long a;
+    public final File b;
+    public long c;
+    public boolean d = true;
+    public boolean e;
 
-    void s(ShortBuffer shortBuffer, int i, ShortBuffer shortBuffer2, int i2, int i3);
+    public p30(long j, File file) {
+        this.a = j;
+        this.b = file;
+    }
 }

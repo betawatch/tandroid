@@ -1,41 +1,65 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import android.os.SystemClock;
+import android.util.Log;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class mg9 extends LinearLayout {
-    public final TextView a;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class mg9 {
+    public final double a;
+    public final double b;
+    public final long c;
+    public final long d;
+    public final int e;
+    public final ArrayBlockingQueue f;
+    public final ThreadPoolExecutor g;
+    public final jac h;
+    public final jl4 i;
+    public int j;
+    public long k;
 
-    public mg9(Context context, trb trbVar) {
-        super(context);
-        setOrientation(1);
-        de0 de0Var = new de0(context);
-        de0Var.setImageDrawable(new p59(R.raw.utyan_empty, hl.M(130.0f), hl.M(130.0f)));
-        addView(de0Var, rwe.t(64, 64, 17, 0, 32, 0, 0));
-        TextView textView = new TextView(context);
-        this.a = textView;
-        vsb.X(textView, xrb.A6, trbVar);
-        textView.setTextSize(1, 14.0f);
-        textView.setGravity(17);
-        addView(textView, rwe.t(-1, -2, 7, 12, 12, 12, 24));
+    public mg9(jac jacVar, ega egaVar, jl4 jl4Var) {
+        double d = egaVar.d;
+        double d2 = egaVar.e;
+        this.a = d;
+        this.b = d2;
+        this.c = egaVar.f * 1000;
+        this.h = jacVar;
+        this.i = jl4Var;
+        this.d = SystemClock.elapsedRealtime();
+        int i = (int) d;
+        this.e = i;
+        ArrayBlockingQueue arrayBlockingQueue = new ArrayBlockingQueue(i);
+        this.f = arrayBlockingQueue;
+        this.g = new ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS, arrayBlockingQueue);
+        this.j = 0;
+        this.k = 0L;
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
-            size = hl.M(250.0f);
+    public final int a() {
+        if (this.k == 0) {
+            this.k = System.currentTimeMillis();
         }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), i2);
+        int currentTimeMillis = (int) ((System.currentTimeMillis() - this.k) / this.c);
+        int size = this.f.size();
+        int i = this.j;
+        int min = size == this.e ? Math.min(100, i + currentTimeMillis) : Math.max(0, i - currentTimeMillis);
+        if (this.j != min) {
+            this.j = min;
+            this.k = System.currentTimeMillis();
+        }
+        return min;
     }
 
-    public void set(CharSequence charSequence) {
-        this.a.setText(charSequence);
+    public final void b(n80 n80Var, TaskCompletionSource taskCompletionSource) {
+        String str = "Sending report through Google DataTransport: " + n80Var.b;
+        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+            Log.d("FirebaseCrashlytics", str, null);
+        }
+        this.h.a(new z90(null, n80Var.a, gr8.c, null), new zf((Object) this, (Object) taskCompletionSource, SystemClock.elapsedRealtime() - this.d < 2000, (Object) n80Var, (byte) 6));
     }
 }

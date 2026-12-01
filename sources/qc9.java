@@ -1,31 +1,33 @@
 // default package
 
-import android.os.Handler;
-import android.os.Looper;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public class qc9 extends Handler {
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qc9(Looper looper, byte b) {
-        super(looper);
-        switch (b) {
-            case 3:
-                super(looper);
-                Looper.getMainLooper();
-                break;
-            case 4:
-                super(looper);
-                Looper.getMainLooper();
-                break;
-            default:
-                Looper.getMainLooper();
-                break;
+public final class qc9 {
+    public final SparseArray a = new SparseArray();
+    public int b = 0;
+
+    public final void a() {
+        int i = 0;
+        while (true) {
+            SparseArray sparseArray = this.a;
+            if (i >= sparseArray.size()) {
+                return;
+            }
+            ((pc9) sparseArray.valueAt(i)).a.clear();
+            i++;
         }
     }
 
-    public qc9(Looper looper, Handler.Callback callback) {
-        super(looper, callback);
-        Looper.getMainLooper();
+    public final pc9 b(int i) {
+        SparseArray sparseArray = this.a;
+        pc9 pc9Var = (pc9) sparseArray.get(i);
+        if (pc9Var != null) {
+            return pc9Var;
+        }
+        pc9 pc9Var2 = new pc9();
+        sparseArray.put(i, pc9Var2);
+        return pc9Var2;
     }
 }

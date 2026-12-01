@@ -1,77 +1,19 @@
 // default package
 
-import android.text.TextUtils;
-import android.util.Log;
-import java.util.HashMap;
-import org.json.JSONObject;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class ed3 {
-    public final String a;
+public class ed3 {
+    public final yc9 a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
 
-    public ed3(String str) {
-        this.a = str;
-    }
-
-    public static void a(cn3 cn3Var, ufa ufaVar) {
-        String str = ufaVar.a;
-        if (str != null) {
-            cn3Var.A("X-CRASHLYTICS-GOOGLE-APP-ID", str);
-        }
-        cn3Var.A("X-CRASHLYTICS-API-CLIENT-TYPE", "android");
-        cn3Var.A("X-CRASHLYTICS-API-CLIENT-VERSION", "20.1.1");
-        cn3Var.A("Accept", "application/json");
-        cn3Var.A("X-CRASHLYTICS-DEVICE-MODEL", ufaVar.b);
-        String str2 = ufaVar.c;
-        if (str2 != null) {
-            cn3Var.A("X-CRASHLYTICS-OS-BUILD-VERSION", str2);
-        }
-        String str3 = ufaVar.d;
-        if (str3 != null) {
-            cn3Var.A("X-CRASHLYTICS-OS-DISPLAY-VERSION", str3);
-        }
-        String str4 = ufaVar.e.c().a;
-        if (str4 != null) {
-            cn3Var.A("X-CRASHLYTICS-INSTALLATION-ID", str4);
-        }
-    }
-
-    public static HashMap b(ufa ufaVar) {
-        HashMap hashMap = new HashMap();
-        hashMap.put("build_version", ufaVar.h);
-        hashMap.put("display_version", ufaVar.g);
-        hashMap.put("source", Integer.toString(ufaVar.i));
-        String str = ufaVar.f;
-        if (!TextUtils.isEmpty(str)) {
-            hashMap.put("instance", str);
-        }
-        return hashMap;
-    }
-
-    public final JSONObject c(sk5 sk5Var) {
-        int i = sk5Var.b;
-        jfe jfeVar = jfe.b;
-        jfeVar.k("Settings response code was: " + i);
-        String str = this.a;
-        if (i == 200 || i == 201 || i == 202 || i == 203) {
-            String str2 = sk5Var.c;
-            try {
-                return new JSONObject(str2);
-            } catch (Exception e) {
-                jfeVar.l("Failed to parse settings JSON from ".concat(str), e);
-                jfeVar.l("Settings response " + str2, null);
-                return null;
-            }
-        }
-        String str3 = "Settings request failed; (status: " + i + ") from " + str;
-        if (jfeVar.d(6)) {
-            Log.e("FirebaseCrashlytics", str3, null);
-        }
-        return null;
-    }
-
-    public ed3(String str, jnf jnfVar) {
-        this.a = str;
+    public ed3(yc9 yc9Var, int i, int i2, int i3, int i4) {
+        this.a = yc9Var;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
     }
 }

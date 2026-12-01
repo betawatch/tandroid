@@ -1,51 +1,90 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class hj2 extends FrameLayout {
-    public final View a;
-    public final TextView b;
+public final class hj2 implements fnc {
+    public final /* synthetic */ byte a;
+    public int b;
+    public final /* synthetic */ View c;
 
-    public hj2(Activity activity) {
-        super(activity);
-        View view = new View(activity);
-        this.a = view;
-        int M = hl.M(4.0f);
-        int i = xrb.Fi;
-        int w0 = xrb.w0(null, i, false);
-        int i2 = xrb.Hi;
-        int w02 = xrb.w0(null, i2, false);
-        Drawable i0 = xrb.i0(M, M, M, M, w0, w02, w02);
-        rsb M2 = vsb.M(i);
-        rsb M3 = vsb.M(i2);
-        view.setBackground(i0);
-        vsb.j(view, i0, M2, M3, null);
-        addView(view, rwe.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
-        TextView textView = new TextView(activity);
-        this.b = textView;
-        textView.setLines(1);
-        textView.setSingleLine(true);
-        textView.setGravity(1);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setGravity(17);
-        se4.x(textView, xrb.Ji, null, 1, 14.0f);
-        addView(textView, rwe.e(-2, -2, 17));
+    public /* synthetic */ hj2(View view, byte b) {
+        this.a = b;
+        this.c = view;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.M(80.0f), TLObject.FLAG_30));
+    @Override // fnc
+    public final void a(int i) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                qw8 qw8Var = (qw8) this.c;
+                ProfileActivity profileActivity = qw8Var.n;
+                int k = profileActivity.o0.E0.k(i);
+                qw8Var.a(this.b != k);
+                this.b = k;
+                if (profileActivity.r0 != null) {
+                    if (!profileActivity.T0.y()) {
+                        qw8Var.c();
+                        break;
+                    } else {
+                        gl.e3(new dl8(qw8Var, (byte) 13), 500L);
+                        break;
+                    }
+                }
+                break;
+        }
     }
 
-    public void setText(CharSequence charSequence) {
-        this.b.setText(charSequence);
+    @Override // fnc
+    public final void b(float f, int i, int i2) {
+        k15 k15Var;
+        byte b = this.a;
+        View view = this.c;
+        switch (b) {
+            case 0:
+                if (i == ((wx8) view).getCurrentItem() && f == 0.0f && this.b == 1) {
+                    d();
+                    break;
+                }
+                break;
+            default:
+                k15Var = ((e) ((qw8) view).n).glassEngine;
+                k15Var.g();
+                break;
+        }
+    }
+
+    @Override // fnc
+    public final void c(int i) {
+        switch (this.a) {
+            case 0:
+                if (i == 0) {
+                    d();
+                }
+                this.b = i;
+                break;
+        }
+    }
+
+    public final void d() {
+        wx8 wx8Var = (wx8) this.c;
+        if (wx8Var.x0 != null) {
+            int currentItem = wx8Var.getCurrentItem();
+            int k = wx8Var.x0.k(currentItem) + wx8Var.x0.j();
+            if (currentItem != k) {
+                wx8Var.x(k, false);
+            }
+        }
+    }
+
+    private final void e(int i) {
+    }
+
+    private final void f(int i) {
     }
 }

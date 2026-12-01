@@ -1,7 +1,60 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public interface m46 {
-    Object getValue();
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class m46 implements shc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ LaunchActivity b;
+
+    public /* synthetic */ m46(LaunchActivity launchActivity, byte b) {
+        this.a = b;
+        this.b = launchActivity;
+    }
+
+    @Override // shc
+    public final void a(Object obj) {
+        e lastFragment;
+        byte b = this.a;
+        LaunchActivity launchActivity = this.b;
+        switch (b) {
+            case 0:
+                TLRPC.User user = (TLRPC.User) obj;
+                String str = LaunchActivity.C1;
+                fg7.s1(launchActivity.P).G3(null, user, null, 0, null, false, false);
+                break;
+            default:
+                boolean booleanValue = ((Boolean) obj).booleanValue();
+                String str2 = LaunchActivity.C1;
+                if (launchActivity.p0 != null && booleanValue && mb6.c() < 100 && (lastFragment = launchActivity.p0.getLastFragment()) != null && !(lastFragment instanceof ub6)) {
+                    int b2 = mb6.b();
+                    p31 b0 = p31.b0(lastFragment);
+                    nh0 nh0Var = new nh0(b2 / 100.0f, lastFragment.getThemedColor(ctb.Y5));
+                    String M0 = ve6.M0(2131748461, null);
+                    String a0 = ve6.a0("LowPowerEnabledSubtitle", null, 2131748462, String.format("%d%%", Integer.valueOf(b2)));
+                    String M02 = ve6.M0(2131751392, null);
+                    v26 v26Var = new v26(launchActivity, (byte) 9);
+                    b0.getClass();
+                    Context X = b0.X();
+                    ysb ysbVar = b0.c;
+                    e31 e31Var = new e31(X, ysbVar);
+                    e31Var.a.setImageDrawable(nh0Var);
+                    e31Var.b.setText(M0);
+                    e31Var.c.setText(a0);
+                    f31 f31Var = new f31(ysbVar, b0.X(), true);
+                    f31Var.e(M02);
+                    f31Var.b = v26Var;
+                    e31Var.setButton(f31Var);
+                    h31 b3 = b0.b(e31Var, 2750);
+                    b3.j = 5000;
+                    b3.j();
+                    break;
+                }
+                break;
+        }
+    }
 }

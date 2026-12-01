@@ -1,29 +1,37 @@
 // default package
 
-import java.io.Serializable;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class xh9 implements Serializable {
-    public final Throwable a;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class xh9 extends a8 {
+    public final int W;
+    public long a0;
+    public vh9 b0;
 
-    public xh9(Throwable th) {
-        th.getClass();
-        this.a = th;
+    public xh9(int i, ysb ysbVar, Context context) {
+        super(0, ysbVar, context, false, false);
+        this.W = i;
+        setPadding(gl.M(18.0f), 0, gl.M(18.0f), 0);
+        int i2 = ctb.E8;
+        int i3 = ctb.F8;
+        c(i2, i3);
+        g(ctb.v0(i3, ysbVar), PorterDuff.Mode.SRC_IN);
+        this.c.setTranslationX(gl.M(2.0f));
+        a(2);
+        setBackground(null);
+        this.c.addOnAttachStateChangeListener(new wc(this, (byte) 17));
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof xh9) {
-            return xt5.a(this.a, ((xh9) obj).a);
+    @Override // a8, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
+            size = gl.M(250.0f);
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return "Failure(" + this.a + ')';
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), i2);
     }
 }

@@ -1,54 +1,83 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import java.util.HashSet;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.view.WindowManager;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class rx0 extends View implements qrb {
-    public final /* synthetic */ tx0 a;
+public final class rx0 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yx0 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rx0(tx0 tx0Var, Context context) {
-        super(context);
-        this.a = tx0Var;
+    public /* synthetic */ rx0(yx0 yx0Var, byte b) {
+        this.a = b;
+        this.b = yx0Var;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), this.a.d);
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), hl.n);
-        setTranslationY(hl.n);
-    }
-
-    @Override // qrb
-    public final void updateColors() {
-        tx0 tx0Var = this.a;
-        Paint paint = tx0Var.d;
-        try {
-            ey0 ey0Var = tx0Var.a;
-            if (ey0Var != null) {
-                int e = ey0Var.e(xrb.w0(null, xrb.a7, false));
-                if (paint.getColor() != e) {
-                    paint.setColor(e);
-                    invalidate();
-                    hl.p3(tx0Var, e, true, null);
-                    hl.j3(tx0Var, hl.B(e) >= 0.721f);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        byte b = this.a;
+        yx0 yx0Var = this.b;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = yx0Var.y0;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    yx0Var.y0 = null;
+                    yx0Var.z0 = (byte) 0;
+                    break;
                 }
-            }
-        } catch (Exception e2) {
-            ed4.g(e2, true);
+                break;
+            default:
+                AnimatorSet animatorSet2 = yx0Var.y0;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    yx0Var.y0 = null;
+                    yx0Var.z0 = (byte) 0;
+                    break;
+                }
+                break;
         }
     }
 
-    @Override // qrb
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        yx0 yx0Var = this.b;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = yx0Var.y0;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    yx0Var.y0 = null;
+                    yx0Var.z0 = (byte) 0;
+                    yx0Var.i0();
+                    tx0 tx0Var = yx0Var.x0;
+                    if (tx0Var != null) {
+                        tx0Var.a();
+                    }
+                    if (yx0Var.J) {
+                        yx0Var.c.setLayerType(0, null);
+                    }
+                    if (yx0Var.V) {
+                        WindowManager.LayoutParams attributes = yx0Var.getWindow().getAttributes();
+                        attributes.flags &= -1025;
+                        yx0Var.getWindow().setAttributes(attributes);
+                    }
+                }
+                if (yx0Var.J0) {
+                    nr7.e().k(100, 512);
+                }
+                yx0Var.K0.e();
+                break;
+            default:
+                AnimatorSet animatorSet2 = yx0Var.y0;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    yx0Var.y0 = null;
+                    yx0Var.z0 = (byte) 0;
+                    gl.d3(new gs0(this, (byte) 7));
+                }
+                nr7.e().k(100, 512);
+                break;
+        }
     }
 }

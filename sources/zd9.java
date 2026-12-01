@@ -1,42 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class zd9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ae9 b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class zd9 {
+    public le9 a;
+    public le9 b;
+    public eb6 c;
+    public ha4[] d;
+    public boolean e;
+    public short f;
 
-    public /* synthetic */ zd9(ae9 ae9Var, byte b) {
-        this.a = b;
-        this.b = ae9Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ae9 ae9Var = this.b;
-        switch (b) {
-            case 0:
-                ce9 ce9Var = ae9Var.b.d;
-                if (ce9Var != null) {
-                    ce9Var.postRunnable(ce9Var.x);
-                    break;
-                }
-                break;
-            case 1:
-                ce9 ce9Var2 = ae9Var.b.d;
-                if (ce9Var2 != null) {
-                    ce9Var2.postRunnable(ce9Var2.x);
-                    break;
-                }
-                break;
-            default:
-                ee9 ee9Var = ae9Var.b;
-                ce9 ce9Var3 = ee9Var.d;
-                ce9Var3.getClass();
-                ce9Var3.postRunnable(new be9(ce9Var3, (byte) 1));
-                ee9Var.d = null;
-                break;
-        }
+    public final ap4 a() {
+        w1f.a("Must set register function", this.a != null);
+        w1f.a("Must set unregister function", this.b != null);
+        w1f.a("Must set holder", this.c != null);
+        cb6 cb6Var = this.c.b;
+        w1f.i(cb6Var, "Key must not be null");
+        return new ap4((Object) new qcd(this, this.c, this.d, this.e, this.f), (Object) new whb(this, cb6Var, (byte) 9), (byte) 22);
     }
 }

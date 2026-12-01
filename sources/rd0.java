@@ -1,36 +1,28 @@
 // default package
 
-import android.R;
-import java.util.concurrent.Executor;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
+import android.window.BackEvent;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class rd0 {
-    public static ExecutorService a;
-    public static final int[] b = {R.attr.name, R.attr.tint, R.attr.height, R.attr.width, R.attr.alpha, R.attr.autoMirrored, R.attr.tintMode, R.attr.viewportWidth, R.attr.viewportHeight};
-    public static final int[] c = {R.attr.name, R.attr.pivotX, R.attr.pivotY, R.attr.scaleX, R.attr.scaleY, R.attr.rotation, R.attr.translateX, R.attr.translateY};
-    public static final int[] d = {R.attr.name, R.attr.fillColor, R.attr.pathData, R.attr.strokeColor, R.attr.strokeWidth, R.attr.trimPathStart, R.attr.trimPathEnd, R.attr.trimPathOffset, R.attr.strokeLineCap, R.attr.strokeLineJoin, R.attr.strokeMiterLimit, R.attr.strokeAlpha, R.attr.fillAlpha, R.attr.fillType};
-    public static final int[] e = {R.attr.name, R.attr.pathData, R.attr.fillType};
-    public static final int[] f = {R.attr.drawable};
-    public static final int[] g = {R.attr.name, R.attr.animation};
-    public static final int[] h = {R.attr.interpolator, R.attr.duration, R.attr.startOffset, R.attr.repeatCount, R.attr.repeatMode, R.attr.valueFrom, R.attr.valueTo, R.attr.valueType};
-    public static final int[] i = {R.attr.ordering};
-    public static final int[] j = {R.attr.valueFrom, R.attr.valueTo, R.attr.valueType, R.attr.propertyName};
-    public static final int[] k = {R.attr.value, R.attr.interpolator, R.attr.valueType, R.attr.fraction};
-    public static final int[] l = {R.attr.propertyName, R.attr.pathData, R.attr.propertyXName, R.attr.propertyYName};
+public final class rd0 {
+    public final float a;
+    public final float b;
+    public final float c;
+    public final int d;
 
-    public static synchronized Executor a() {
-        ExecutorService executorService;
-        synchronized (rd0.class) {
-            executorService = a;
-            if (executorService == null) {
-                String str = egc.a;
-                executorService = Executors.newSingleThreadExecutor(new vr2("ExoPlayer:BackgroundExecutor", (byte) 1));
-                a = executorService;
-            }
-        }
-        return executorService;
+    public rd0(BackEvent backEvent) {
+        xn xnVar = xn.a;
+        float d = xnVar.d(backEvent);
+        float e = xnVar.e(backEvent);
+        float b = xnVar.b(backEvent);
+        int c = xnVar.c(backEvent);
+        this.a = d;
+        this.b = e;
+        this.c = b;
+        this.d = c;
+    }
+
+    public final String toString() {
+        return "BackEventCompat{touchX=" + this.a + ", touchY=" + this.b + ", progress=" + this.c + ", swipeEdge=" + this.d + '}';
     }
 }

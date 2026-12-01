@@ -1,67 +1,69 @@
 // default package
 
-import android.media.session.MediaSession;
 import android.os.Bundle;
 import android.text.TextUtils;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
 public final class eea {
-    public static final String f;
-    public static final String g;
+    public static final ce9 d;
+    public static final ce9 e;
+    public static final ce9 f;
+    public static final ce9 g;
     public static final String h;
     public static final String i;
     public static final String j;
-    public static final String k;
-    public static final String l;
-    public static final String m;
-    public static final String n;
-    public static final String o;
     public final int a;
     public final String b;
-    public final x17 c;
-    public final Bundle d;
-    public final MediaSession.Token e;
+    public final Bundle c;
 
     static {
-        String str = egc.a;
-        f = "0";
-        g = "1";
-        h = "2";
-        i = "3";
-        j = "4";
-        k = "5";
-        l = "6";
-        m = "7";
-        n = "8";
-        o = "9";
+        nr5 nr5Var = pr5.b;
+        ce9 ce9Var = ce9.e;
+        d = ce9Var;
+        e = pr5.u(40010);
+        Object[] objArr = {50000, 50001, 50002, 50003, 50004, 50005, 50006};
+        n0f.a(7, objArr);
+        f = pr5.o(7, objArr);
+        g = ce9Var;
+        String str = jhc.a;
+        h = "0";
+        i = "1";
+        j = "2";
     }
 
-    public eea(int i2, String str, x17 x17Var, Bundle bundle, MediaSession.Token token) {
-        str.getClass();
+    public eea(int i2) {
+        x1f.e("commandCode shouldn't be COMMAND_CODE_CUSTOM", i2 != 0);
         this.a = i2;
-        this.b = str;
-        this.c = x17Var;
-        this.d = bundle;
-        this.e = token;
+        this.b = "";
+        this.c = Bundle.EMPTY;
+    }
+
+    public final Bundle a() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(h, this.a);
+        bundle.putString(i, this.b);
+        bundle.putBundle(j, this.c);
+        return bundle;
     }
 
     public final boolean equals(Object obj) {
-        if (obj instanceof eea) {
-            eea eeaVar = (eea) obj;
-            if (this.a == eeaVar.a && TextUtils.equals(this.b, eeaVar.b) && this.c == eeaVar.c && Objects.equals(this.e, eeaVar.e)) {
-                return true;
-            }
+        if (!(obj instanceof eea)) {
+            return false;
         }
-        return false;
+        eea eeaVar = (eea) obj;
+        return this.a == eeaVar.a && TextUtils.equals(this.b, eeaVar.b);
     }
 
     public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.a), 0, 1011001300, 10, this.b, "", null, this.c, this.e, null);
+        return Objects.hash(this.b, Integer.valueOf(this.a));
     }
 
-    public final String toString() {
-        return "SessionToken {pkg=" + this.b + " type=0 libraryVersion=1011001300 interfaceVersion=10 service= IMediaSession=" + this.c + " extras=" + this.d + "}";
+    public eea(String str, Bundle bundle) {
+        this.a = 0;
+        this.b = str;
+        bundle.getClass();
+        this.c = new Bundle(bundle);
     }
 }

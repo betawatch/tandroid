@@ -1,33 +1,31 @@
 // default package
 
-import com.google.android.gms.tasks.TaskCompletionSource;
+import android.os.Binder;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class cad extends y9d {
-    public final /* synthetic */ TaskCompletionSource h;
-    public final /* synthetic */ y9d n;
-    public final /* synthetic */ n8d r;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cad(n8d n8dVar, TaskCompletionSource taskCompletionSource, TaskCompletionSource taskCompletionSource2, y9d y9dVar) {
-        super(taskCompletionSource);
-        this.h = taskCompletionSource2;
-        this.n = y9dVar;
-        this.r = n8dVar;
+public abstract class cad extends Binder implements IInterface {
+    public cad(String str) {
+        attachInterface(this, str);
     }
 
-    @Override // y9d
-    public final void b() {
-        synchronized (this.r.f) {
-            n8d n8dVar = this.r;
-            TaskCompletionSource taskCompletionSource = this.h;
-            n8dVar.e.add(taskCompletionSource);
-            taskCompletionSource.getTask().addOnCompleteListener(new gbb(n8dVar, taskCompletionSource, (byte) 9));
-            if (this.r.l.getAndIncrement() > 0) {
-                this.r.b.b("Already connected to the service.", new Object[0]);
-            }
-            n8d.b(this.r, this.n);
+    public abstract boolean a(int i, Parcel parcel, Parcel parcel2, int i2);
+
+    @Override // android.os.Binder
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i <= 16777215) {
+            parcel.enforceInterface(getInterfaceDescriptor());
+        } else if (super.onTransact(i, parcel, parcel2, i2)) {
+            return true;
         }
+        return a(i, parcel, parcel2, i2);
+    }
+
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this;
     }
 }

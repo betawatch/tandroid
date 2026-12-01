@@ -1,28 +1,19 @@
 // default package
 
-import android.location.Location;
-import android.location.LocationListener;
-import android.location.LocationManager;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class rq0 implements LocationListener {
-    public final /* synthetic */ LocationManager a;
-    public final /* synthetic */ LocationListener[] b;
-    public final /* synthetic */ ngc c;
-    public final /* synthetic */ tq0 d;
-
-    public rq0(tq0 tq0Var, LocationManager locationManager, LocationListener[] locationListenerArr, ngc ngcVar) {
-        this.d = tq0Var;
-        this.a = locationManager;
-        this.b = locationListenerArr;
-        this.c = ngcVar;
+public abstract class rq0 {
+    public int a() {
+        return 1;
     }
 
-    @Override // android.location.LocationListener
-    public final void onLocationChanged(Location location) {
-        this.a.removeUpdates(this.b[0]);
-        this.d.getClass();
-        this.c.a(tq0.g(location));
+    public long b() {
+        return 0L;
     }
+
+    public int c() {
+        return 0;
+    }
+
+    public abstract String d();
 }

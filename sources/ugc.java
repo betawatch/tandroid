@@ -1,62 +1,152 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-import java.util.Arrays;
+import android.view.View;
 import java.util.HashSet;
-import org.json.JSONArray;
-import org.json.JSONException;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class ugc extends c4 {
-    public static final Parcelable.Creator<ugc> CREATOR = new rid((byte) 22);
-    public final ArrayList a;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ugc implements ib9, kb9 {
+    public final /* synthetic */ vgc a;
 
-    public ugc(ArrayList arrayList) {
-        this.a = arrayList;
+    public /* synthetic */ ugc(vgc vgcVar) {
+        this.a = vgcVar;
     }
 
-    public final JSONArray b() {
-        try {
-            JSONArray jSONArray = new JSONArray();
-            ArrayList arrayList = this.a;
-            if (arrayList != null) {
-                for (int i = 0; i < arrayList.size(); i++) {
-                    vgc vgcVar = (vgc) arrayList.get(i);
-                    JSONArray jSONArray2 = new JSONArray();
-                    jSONArray2.put((int) vgcVar.c);
-                    jSONArray2.put((int) vgcVar.b);
-                    jSONArray2.put((int) vgcVar.c);
-                    jSONArray.put(i, jSONArray2);
+    @Override // ib9
+    public final boolean f0(View view) {
+        return false;
+    }
+
+    @Override // ib9
+    public final void h(float f, float f2, int i, View view) {
+        long j;
+        vgc vgcVar = this.a;
+        or0 or0Var = vgcVar.U1;
+        yl7 yl7Var = vgcVar.Q1;
+        HashSet hashSet = vgcVar.X1;
+        if (view instanceof vpb) {
+            x85 x85Var = vgcVar.n2;
+            if (x85Var != null) {
+                x85Var.run();
+                vgcVar.dismiss();
+                return;
+            }
+            return;
+        }
+        if (view instanceof z7a) {
+            z7a z7aVar = (z7a) view;
+            TLRPC.User user = z7aVar.getUser();
+            TLRPC.Chat chat = z7aVar.getChat();
+            if (user != null) {
+                j = user.id;
+            } else if (chat == null) {
+                return;
+            } else {
+                j = -chat.id;
+            }
+            boolean z = false;
+            byte b = 1;
+            if (hashSet.isEmpty()) {
+                hashSet.add(Long.valueOf(j));
+                lhc lhcVar = vgcVar.p2;
+                if (lhcVar != null) {
+                    qh2 qh2Var = vgcVar.T1;
+                    if (qh2Var != null && qh2Var.a.q) {
+                        z = true;
+                    }
+                    lhcVar.a(Boolean.valueOf(z), hashSet);
+                    vgcVar.p2 = null;
+                }
+                vgcVar.dismiss();
+                return;
+            }
+            boolean z2 = !hashSet.isEmpty();
+            if (hashSet.contains(Long.valueOf(j))) {
+                hashSet.remove(Long.valueOf(j));
+            } else {
+                hashSet.add(Long.valueOf(j));
+                vgcVar.d2.put(Long.valueOf(j), user);
+            }
+            if (hashSet.size() == vgcVar.W0() + 1) {
+                hashSet.remove(Long.valueOf(j));
+                vgcVar.Y0();
+                return;
+            }
+            boolean isEmpty = hashSet.isEmpty();
+            boolean z3 = !isEmpty;
+            if (z2 != z3) {
+                or0Var.setVisibility(0);
+                or0Var.animate().alpha(!isEmpty ? 1.0f : 0.0f).translationY(isEmpty ? gl.M(12.0f) : 0.0f).setInterpolator(q53.h).setDuration(320L).withEndAction(isEmpty ? new pgc(vgcVar, b) : null).start();
+                i7a i7aVar = vgcVar.f2;
+                boolean z4 = !z3;
+                if (i7aVar.E != z4) {
+                    i7aVar.E = z4;
+                    gl.e0(i7aVar.f, new g7a(z4));
                 }
             }
-            return jSONArray;
-        } catch (JSONException e) {
-            fhc.g("Error encoding UvmEntries to JSON object", e);
-            return null;
+            vgcVar.T0();
+            yl7Var.b(true, hashSet, new pgc(vgcVar, (byte) 2), null);
+            vgcVar.b1(true, true);
+            vgcVar.U0();
         }
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof ugc)) {
+    public /* synthetic */ ugc(vgc vgcVar, c73 c73Var, int i) {
+        this.a = vgcVar;
+    }
+
+    @Override // kb9
+    public final void g() {
+    }
+
+    @Override // kb9
+    public final void l(float f) {
+    }
+
+    @Override // ib9
+    public final void H(View view, float f, float f2) {
+    }
+
+    @Override // kb9
+    public final boolean h(float f, float f2, int i, View view) {
+        vgc vgcVar = this.a;
+        or0 or0Var = vgcVar.U1;
+        HashSet hashSet = vgcVar.X1;
+        if (!(view instanceof z7a)) {
             return false;
         }
-        ArrayList arrayList = ((ugc) obj).a;
-        ArrayList arrayList2 = this.a;
-        return arrayList2 == null ? arrayList == null : arrayList != null && arrayList2.containsAll(arrayList) && arrayList.containsAll(arrayList2);
-    }
-
-    public final int hashCode() {
-        ArrayList arrayList = this.a;
-        return Arrays.hashCode(new Object[]{arrayList == null ? null : new HashSet(arrayList)});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.p(parcel, 1, this.a);
-        u2f.s(parcel, r);
+        z7a z7aVar = (z7a) view;
+        TLRPC.User user = z7aVar.getUser();
+        long j = user != null ? user.id : -z7aVar.getChat().id;
+        boolean z = !hashSet.isEmpty();
+        if (hashSet.contains(Long.valueOf(j))) {
+            hashSet.remove(Long.valueOf(j));
+        } else {
+            hashSet.add(Long.valueOf(j));
+            vgcVar.d2.put(Long.valueOf(j), user);
+        }
+        if (hashSet.size() == vgcVar.W0() + 1) {
+            hashSet.remove(Long.valueOf(j));
+            vgcVar.Y0();
+            return true;
+        }
+        boolean isEmpty = hashSet.isEmpty();
+        boolean z2 = !isEmpty;
+        if (z != z2) {
+            or0Var.setVisibility(0);
+            or0Var.animate().alpha(!isEmpty ? 1.0f : 0.0f).translationY(isEmpty ? gl.M(12.0f) : 0.0f).setInterpolator(q53.h).setDuration(320L).withEndAction(isEmpty ? new pgc(vgcVar, (byte) 6) : null).start();
+            i7a i7aVar = vgcVar.f2;
+            boolean z3 = !z2;
+            if (i7aVar.E != z3) {
+                i7aVar.E = z3;
+                gl.e0(i7aVar.f, new g7a(z3));
+            }
+        }
+        vgcVar.T0();
+        vgcVar.Q1.b(true, hashSet, new pgc(vgcVar, (byte) 8), null);
+        vgcVar.b1(true, true);
+        vgcVar.U0();
+        return true;
     }
 }

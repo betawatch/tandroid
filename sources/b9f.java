@@ -1,24 +1,27 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
+import android.content.Context;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class b9f {
-    public static final void a(StringBuilder sb, Iterator it, pld pldVar) {
-        if (it.hasNext()) {
-            Map.Entry entry = (Map.Entry) it.next();
-            sb.append(pld.a(entry.getKey()));
-            sb.append(" : ");
-            sb.append(pld.a(entry.getValue()));
-            while (it.hasNext()) {
-                sb.append(",\n  ");
-                Map.Entry entry2 = (Map.Entry) it.next();
-                sb.append(pld.a(entry2.getKey()));
-                sb.append(" : ");
-                sb.append(pld.a(entry2.getValue()));
-            }
+public final class b9f implements x7f {
+    public final l56 a;
+    public final p6f b;
+
+    public b9f(Context context, p6f p6fVar) {
+        this.b = p6fVar;
+        c61 c61Var = c61.e;
+        kac.b(context);
+        iac c = kac.a().c(c61Var);
+        if (c61.d.contains(new w44("json"))) {
+            new l56(new r8f(c, (byte) 0));
         }
+        this.a = new l56(new r8f(c, (byte) 1));
+    }
+
+    @Override // x7f
+    public final void a(px pxVar) {
+        this.b.getClass();
+        ((jac) this.a.get()).a(pxVar.b ? z90.a(pxVar.k()) : new z90(null, pxVar.k(), gr8.b, null), new qmb((byte) 21));
     }
 }

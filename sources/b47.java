@@ -1,36 +1,53 @@
 // default package
 
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class b47 extends yo {
-    public final /* synthetic */ h47 c;
+public final /* synthetic */ class b47 implements RequestDelegate {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
 
-    public b47(h47 h47Var) {
-        this.c = h47Var;
+    public /* synthetic */ b47(j47 j47Var, boolean z, a47 a47Var, String str, boolean z2) {
+        this.d = j47Var;
+        this.b = z;
+        this.e = a47Var;
+        this.f = str;
+        this.c = z2;
     }
 
-    @Override // yo
-    public final int i(int i) {
-        h47 h47Var = this.c;
-        x37 x37Var = h47Var.f;
-        if (i == 0) {
-            return 100;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
+        switch (b) {
+            case 0:
+                j47 j47Var = (j47) obj3;
+                j47Var.getClass();
+                gl.d3(new iu6(j47Var, this.b, (a47) obj2, (String) obj, tL_error, tLObject, this.c));
+                break;
+            default:
+                wza wzaVar = (wza) obj3;
+                wzaVar.getClass();
+                gl.d3(new iu6(wzaVar, tLObject, this.b, (TLRPC.Document) obj2, this.c, tL_error, (TL_stars.saveStarGift) obj));
+                break;
         }
-        int i2 = i - 1;
-        Object J = x37Var.J(i2);
-        if (J instanceof TLRPC.TL_inlineBotSwitchPM) {
-            return 100;
-        }
-        if (J instanceof TLRPC.Document) {
-            return 20;
-        }
-        if (x37Var.I() != null || x37Var.V != null) {
-            i = i2;
-        }
-        a47 a47Var = h47Var.d;
-        a47Var.z1();
-        return a47Var.R.get(i);
+    }
+
+    public /* synthetic */ b47(wza wzaVar, boolean z, TLRPC.Document document, boolean z2, TL_stars.saveStarGift savestargift) {
+        this.d = wzaVar;
+        this.b = z;
+        this.e = document;
+        this.c = z2;
+        this.f = savestargift;
     }
 }

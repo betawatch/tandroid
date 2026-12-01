@@ -1,20 +1,49 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.PhotoViewer;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xd8 implements ValueAnimator.AnimatorUpdateListener {
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        a21 a21Var;
-        Drawable[] drawableArr = PhotoViewer.e9;
-        w21 w21Var = w21.x;
-        if (w21Var == null || (a21Var = w21Var.e) == null) {
-            return;
-        }
-        a21Var.updatePosition();
+public final class xd8 extends FrameLayout {
+    private Path a;
+    public final float[] b;
+    public final RectF c;
+    public final Paint d;
+
+    public xd8(Context context) {
+        super(context);
+        this.a = new Path();
+        this.b = new float[8];
+        this.c = new RectF();
+        this.d = new Paint(1);
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float measuredWidth = getMeasuredWidth();
+        float measuredHeight = getMeasuredHeight();
+        RectF rectF = this.c;
+        rectF.set(0.0f, 0.0f, measuredWidth, measuredHeight);
+        float[] fArr = this.b;
+        fArr[3] = 0.0f;
+        fArr[2] = 0.0f;
+        fArr[1] = 0.0f;
+        fArr[0] = 0.0f;
+        float M = gl.M(4.0f);
+        fArr[7] = M;
+        fArr[6] = M;
+        fArr[5] = M;
+        fArr[4] = M;
+        this.a.reset();
+        this.a.addRoundRect(rectF, fArr, Path.Direction.CW);
+        this.a.close();
+        Paint paint = this.d;
+        paint.setColor(2130706432);
+        canvas.drawPath(this.a, paint);
     }
 }

@@ -1,35 +1,60 @@
 // default package
 
-import android.os.Bundle;
-import android.text.Spanned;
+import android.database.ContentObserver;
+import android.database.Cursor;
+import android.os.Handler;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class z53 {
-    public static final String a;
-    public static final String b;
-    public static final String c;
-    public static final String d;
-    public static final String e;
+public final class z53 extends ContentObserver {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    static {
-        String str = egc.a;
-        a = "0";
-        b = "1";
-        c = "2";
-        d = "3";
-        e = "4";
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public z53(ikb ikbVar) {
+        super(new Handler());
+        this.a = (byte) 0;
+        this.b = ikbVar;
     }
 
-    public static Bundle a(Spanned spanned, Object obj, int i, Bundle bundle) {
-        Bundle bundle2 = new Bundle();
-        bundle2.putInt(a, spanned.getSpanStart(obj));
-        bundle2.putInt(b, spanned.getSpanEnd(obj));
-        bundle2.putInt(c, spanned.getSpanFlags(obj));
-        bundle2.putInt(d, i);
-        if (bundle != null) {
-            bundle2.putBundle(e, bundle);
+    @Override // android.database.ContentObserver
+    public final boolean deliverSelfNotifications() {
+        switch (this.a) {
+            case 0:
+                return true;
+            default:
+                return super.deliverSelfNotifications();
         }
-        return bundle2;
+    }
+
+    @Override // android.database.ContentObserver
+    public final void onChange(boolean z) {
+        Cursor cursor;
+        switch (this.a) {
+            case 0:
+                ikb ikbVar = (ikb) this.b;
+                if (!ikbVar.b || (cursor = ikbVar.c) == null || cursor.isClosed()) {
+                    return;
+                }
+                ikbVar.a = ikbVar.c.requery();
+                return;
+            case 1:
+                gl.d3(new ql4(this, (byte) 12));
+                return;
+            default:
+                agd agdVar = (agd) this.b;
+                synchronized (agdVar.d) {
+                    agdVar.e = null;
+                }
+                ((agd) this.b).b();
+                return;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ z53(Object obj, byte b) {
+        super(null);
+        this.a = b;
+        this.b = obj;
     }
 }

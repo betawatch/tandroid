@@ -1,40 +1,38 @@
 // default package
 
-import android.util.SparseArray;
-import java.util.HashMap;
+import android.app.Activity;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public abstract class dq8 {
-    public static final SparseArray a = new SparseArray();
-    public static final HashMap b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class dq8 extends h6a {
+    public final /* synthetic */ td7 f2;
+    public final /* synthetic */ x5a[] g2;
+    public final /* synthetic */ PremiumPreviewFragment h2;
 
-    static {
-        HashMap hashMap = new HashMap();
-        b = hashMap;
-        hashMap.put(cq8.a, 0);
-        hashMap.put(cq8.b, 1);
-        hashMap.put(cq8.c, 2);
-        for (cq8 cq8Var : hashMap.keySet()) {
-            a.append(((Integer) b.get(cq8Var)).intValue(), cq8Var);
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public dq8(PremiumPreviewFragment premiumPreviewFragment, PremiumPreviewFragment premiumPreviewFragment2, Activity activity, Integer num, int i, ysb ysbVar, int i2, td7 td7Var, x5a[] x5aVarArr) {
+        super(premiumPreviewFragment2, activity, true, num, i, true, ysbVar, i2);
+        this.h2 = premiumPreviewFragment;
+        this.f2 = td7Var;
+        this.g2 = x5aVarArr;
     }
 
-    public static int a(cq8 cq8Var) {
-        Integer num = (Integer) b.get(cq8Var);
-        if (num != null) {
-            return num.intValue();
-        }
-        oj4.h(cq8Var, "PriorityMapping is missing known Priority value ");
-        return 0;
+    @Override // h6a
+    public final float getScrimDrawableTranslationY() {
+        return 0.0f;
     }
 
-    public static cq8 b(int i) {
-        cq8 cq8Var = (cq8) a.get(i);
-        if (cq8Var != null) {
-            return cq8Var;
+    @Override // h6a
+    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
+        this.f2.a(l, num);
+        x5a x5aVar = this.g2[0];
+        if (x5aVar != null) {
+            this.h2.v0 = null;
+            x5aVar.dismiss();
         }
-        wd6.i(jl9.j(i, "Unknown Priority for value "));
-        return null;
     }
 }

@@ -1,146 +1,192 @@
 // default package
 
-import android.app.DownloadManager;
-import android.database.Cursor;
-import android.net.Uri;
-import android.os.Environment;
-import android.text.TextUtils;
-import android.util.Pair;
-import java.io.File;
-import org.json.JSONObject;
-import org.telegram.tgnet.TLRPC;
+import android.animation.ObjectAnimator;
+import android.graphics.Paint;
+import android.util.Property;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.animation.OvershootInterpolator;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class lp0 {
-    public Long a;
-    public final String b;
-    public final String c;
-    public File d;
-    public final String e;
-    public long f;
-    public long g;
-    public boolean h;
-    public boolean i;
-    public long j;
-    public boolean k;
-    public boolean l;
-    public final Runnable m = new oz(this, 20);
-    public final /* synthetic */ mp0 n;
-
-    public lp0(mp0 mp0Var, String str, String str2) {
-        this.n = mp0Var;
-        this.b = str;
-        this.c = str2;
-        TLRPC.User X1 = ef7.s1(mp0Var.b).X1(Long.valueOf(mp0Var.c));
-        DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str));
-        request.setTitle(jfc.r(X1));
-        request.setDescription(TextUtils.isEmpty(str2) ? "Downloading file..." : uv6.o("Downloading ", str2, "..."));
-        request.setNotificationVisibility(0);
-        request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, str2);
-        this.a = Long.valueOf(mp0Var.d.enqueue(request));
-    }
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public abstract class lp0 extends FrameLayout {
+    public ObjectAnimator a;
+    public c59 b;
+    public eu c;
+    public Paint d;
+    public float e;
+    public boolean f;
+    public float h;
+    public boolean n;
+    public ul0 r;
 
     public final void a() {
-        mp0 mp0Var = this.n;
-        mp0Var.getClass();
-        this.i = true;
-        Long l = this.a;
-        if (l != null) {
-            mp0Var.d.remove(l.longValue());
+        ObjectAnimator objectAnimator = this.a;
+        if (objectAnimator != null) {
+            objectAnimator.removeAllListeners();
+            this.a.cancel();
             this.a = null;
         }
-        mp0Var.e.remove(this);
-        mp0Var.e();
     }
 
-    public final Pair b() {
-        if (this.h) {
-            return new Pair(Long.valueOf(this.g), Long.valueOf(this.g));
+    public final void b() {
+        eu euVar = this.c;
+        ul0 ul0Var = this.r;
+        if (ul0Var != null) {
+            ul0Var.setBounds(0, ((int) this.h) - gl.M(25.0f), getMeasuredWidth(), gl.M(5.0f) + getMeasuredHeight());
+            euVar.invalidateOutline();
+            euVar.invalidate();
         }
-        if (this.a == null || this.i) {
-            return new Pair(Long.valueOf(this.f), Long.valueOf(this.g));
-        }
-        if (System.currentTimeMillis() - this.j < 150) {
-            return new Pair(Long.valueOf(this.f), Long.valueOf(this.g));
-        }
-        d();
-        return new Pair(Long.valueOf(this.f), Long.valueOf(this.g));
     }
 
-    public final boolean c() {
-        return (this.h || this.a == null) ? false : true;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:34:0x00a7, code lost:
-    
-        if (0 == 0) goto L29;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void d() {
-        mp0 mp0Var = this.n;
-        if (this.h || this.i) {
+    public final void c() {
+        if (this.f) {
             return;
         }
-        Runnable runnable = this.m;
-        hl.r(runnable);
-        this.j = System.currentTimeMillis();
-        DownloadManager.Query query = new DownloadManager.Query();
-        query.setFilterById(this.a.longValue());
-        Cursor cursor = null;
-        try {
-            try {
-                cursor = mp0Var.d.query(query);
-                if (cursor.moveToFirst()) {
-                    int i = cursor.getInt(cursor.getColumnIndex("status"));
-                    if (i == 8) {
-                        File file = new File(Uri.parse(cursor.getString(cursor.getColumnIndex("local_uri"))).getPath());
-                        this.d = file;
-                        this.h = true;
-                        long length = file.length();
-                        this.g = length;
-                        if (length <= 0) {
-                            a();
-                        }
-                        mp0Var.f();
-                    } else if (i == 16) {
-                        a();
-                        cursor.close();
-                        return;
-                    } else {
-                        this.f = cursor.getLong(cursor.getColumnIndex("bytes_so_far"));
-                        this.g = cursor.getLong(cursor.getColumnIndex("total_size"));
-                        hl.e3(runnable, 160L);
-                    }
-                } else if (!this.h) {
-                    a();
-                }
-            } catch (Exception e) {
-                ed4.g(e, true);
-            }
-            cursor.close();
-            mp0Var.e();
-        } catch (Throwable th) {
-            if (0 != 0) {
-                cursor.close();
-            }
-            throw th;
+        this.f = true;
+        a();
+        eu euVar = this.c;
+        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(euVar, (Property<eu, Float>) FrameLayout.TRANSLATION_Y, euVar.getTranslationY(), (getMeasuredHeight() - this.h) + gl.M(40.0f));
+        this.a = ofFloat;
+        ofFloat.addListener(new h0(this, (byte) 25));
+        this.a.setDuration(150L);
+        this.a.setInterpolator(q53.f);
+        this.a.start();
+        pp0 pp0Var = ((fy1) this).w.m0;
+        if (pp0Var != null) {
+            pp0Var.setOpened(false);
         }
     }
 
-    public lp0(mp0 mp0Var, JSONObject jSONObject) {
-        this.n = mp0Var;
-        this.b = jSONObject.optString("url");
-        this.c = jSONObject.optString("file_name");
-        this.g = jSONObject.optLong("size");
-        this.h = jSONObject.optBoolean("done");
-        this.e = jSONObject.optString("mime");
-        String optString = jSONObject.optString("path");
-        if (TextUtils.isEmpty(optString)) {
+    public final void d(boolean z) {
+        if (this.f) {
             return;
         }
-        this.d = new File(optString);
+        eu euVar = this.c;
+        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(euVar, (Property<eu, Float>) FrameLayout.TRANSLATION_Y, euVar.getTranslationY(), 0.0f);
+        this.a = ofFloat;
+        if (z) {
+            ofFloat.setDuration(320L);
+            this.a.setInterpolator(new OvershootInterpolator(0.8f));
+        } else {
+            ofFloat.setDuration(150L);
+            this.a.setInterpolator(q53.f);
+        }
+        this.a.start();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() != 0 || motionEvent.getY() >= this.h - gl.M(24.0f)) {
+            return super.dispatchTouchEvent(motionEvent);
+        }
+        return false;
+    }
+
+    public tb9 getListView() {
+        return this.c;
+    }
+
+    @Override // android.view.ViewGroup
+    public int getNestedScrollAxes() {
+        return this.b.b();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        eu euVar = this.c;
+        super.onMeasure(i, i2);
+        if (this.n && !this.f) {
+            euVar.setTranslationY(gl.M(16.0f) + (euVar.getMeasuredHeight() - euVar.getPaddingTop()));
+            d(true);
+            this.n = false;
+        }
+        b();
+    }
+
+    @Override // android.view.ViewGroup, android.view.ViewParent
+    public final boolean onNestedFling(View view, float f, float f2, boolean z) {
+        return false;
+    }
+
+    @Override // android.view.ViewGroup, android.view.ViewParent
+    public final boolean onNestedPreFling(View view, float f, float f2) {
+        return false;
+    }
+
+    @Override // android.view.ViewGroup, android.view.ViewParent
+    public final void onNestedPreScroll(View view, int i, int i2, int[] iArr) {
+        eu euVar = this.c;
+        if (this.f) {
+            return;
+        }
+        a();
+        float translationY = euVar.getTranslationY();
+        if (translationY <= 0.0f || i2 <= 0) {
+            return;
+        }
+        float f = translationY - i2;
+        iArr[1] = i2;
+        euVar.setTranslationY(f >= 0.0f ? f : 0.0f);
+        invalidate();
+    }
+
+    @Override // android.view.ViewGroup, android.view.ViewParent
+    public final void onNestedScroll(View view, int i, int i2, int i3, int i4) {
+        eu euVar = this.c;
+        if (this.f) {
+            return;
+        }
+        a();
+        if (i4 != 0) {
+            float translationY = euVar.getTranslationY() - i4;
+            if (translationY < 0.0f) {
+                translationY = 0.0f;
+            }
+            euVar.setTranslationY(translationY);
+            invalidate();
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.ViewParent
+    public final void onNestedScrollAccepted(View view, View view2, int i) {
+        this.b.b = i;
+        if (this.f) {
+            return;
+        }
+        a();
+    }
+
+    @Override // android.view.ViewGroup, android.view.ViewParent
+    public final boolean onStartNestedScroll(View view, View view2, int i) {
+        return !this.f && i == 2;
+    }
+
+    @Override // android.view.ViewGroup, android.view.ViewParent
+    public final void onStopNestedScroll(View view) {
+        this.b.b = 0;
+        boolean z = this.f;
+        if (z || z) {
+            return;
+        }
+        if (this.c.getTranslationY() > gl.M(16.0f)) {
+            c();
+        } else {
+            d(false);
+        }
+    }
+
+    public void setBackgroundDrawable(ul0 ul0Var) {
+        this.r = ul0Var;
+        ul0Var.s(gl.M(22.0f));
+        this.r.r(gl.M(5.0f));
+        eu euVar = this.c;
+        ol0 ol0Var = ul0Var.T;
+        if (ol0Var == null) {
+            ol0Var = new ol0(ul0Var, (byte) 0);
+            ul0Var.T = ol0Var;
+        }
+        euVar.setOutlineProvider(ol0Var);
     }
 }

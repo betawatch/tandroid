@@ -7,17 +7,17 @@ import androidx.car.app.navigation.model.PanModeDelegateImpl;
 import androidx.car.app.utils.e;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public class PanModeDelegateImpl implements a18 {
+public class PanModeDelegateImpl implements e28 {
     private final IPanModeListener mStub;
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+    /* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
     static class PanModeListenerStub extends IPanModeListener.Stub {
-        private final b18 mListener;
+        private final f28 mListener;
 
-        public PanModeListenerStub(b18 b18Var) {
+        public PanModeListenerStub(f28 f28Var) {
         }
 
         /* JADX INFO: Access modifiers changed from: private */
@@ -27,8 +27,8 @@ public class PanModeDelegateImpl implements a18 {
 
         @Override // androidx.car.app.navigation.model.IPanModeListener
         public void onPanModeChanged(final boolean z, IOnDoneCallback iOnDoneCallback) {
-            e.c(iOnDoneCallback, "onPanModeChanged", new sd9() { // from class: androidx.car.app.navigation.model.a
-                @Override // sd9
+            e.c(iOnDoneCallback, "onPanModeChanged", new we9() { // from class: androidx.car.app.navigation.model.a
+                @Override // we9
                 public final Object a() {
                     Object lambda$onPanModeChanged$0;
                     lambda$onPanModeChanged$0 = PanModeDelegateImpl.PanModeListenerStub.this.lambda$onPanModeChanged$0(z);
@@ -38,21 +38,21 @@ public class PanModeDelegateImpl implements a18 {
         }
     }
 
-    private PanModeDelegateImpl(b18 b18Var) {
-        this.mStub = new PanModeListenerStub(b18Var);
+    private PanModeDelegateImpl(f28 f28Var) {
+        this.mStub = new PanModeListenerStub(f28Var);
     }
 
-    public static a18 create(b18 b18Var) {
-        return new PanModeDelegateImpl(b18Var);
+    public static e28 create(f28 f28Var) {
+        return new PanModeDelegateImpl(f28Var);
     }
 
-    public void sendPanModeChanged(boolean z, fv7 fv7Var) {
+    public void sendPanModeChanged(boolean z, jw7 jw7Var) {
         try {
             IPanModeListener iPanModeListener = this.mStub;
             Objects.requireNonNull(iPanModeListener);
             iPanModeListener.onPanModeChanged(z, e.a());
         } catch (RemoteException e) {
-            llb.h(e);
+            qmb.h(e);
         }
     }
 

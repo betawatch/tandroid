@@ -1,40 +1,35 @@
 // default package
 
+import android.content.Context;
+import android.text.TextPaint;
 import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.tl.TL_stars;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class cya extends zxa {
-    public final boolean c;
-    public final ImageReceiver d;
+public final class cya extends TextView {
+    public final /* synthetic */ float a;
 
-    public cya(View view, TL_stars.starGiftAttributeModel stargiftattributemodel) {
-        this.a = stargiftattributemodel.name;
-        this.b = stargiftattributemodel.getRarityPermille();
-        this.c = true;
-        ImageReceiver imageReceiver = new ImageReceiver(view);
-        this.d = imageReceiver;
-        h3b.d1(imageReceiver, stargiftattributemodel.document, lq7.p2);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cya(Context context, float f) {
+        super(context);
+        this.a = f;
     }
 
-    @Override // zxa
-    public final void a() {
-        if (this.c) {
-            this.d.K();
+    @Override // android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        if (View.MeasureSpec.getMode(i) != 0) {
+            int size = (View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight();
+            TextPaint textPaint = new TextPaint(getPaint());
+            float f = this.a;
+            textPaint.setTextSize(f);
+            if (textPaint.measureText("0000 0000 0000 0000") > size && size > 0) {
+                f = (float) Math.floor((f * r3) / r1);
+            }
+            if (getTextSize() != f) {
+                setTextSize(0, f);
+            }
         }
-    }
-
-    @Override // zxa
-    public final boolean b() {
-        return this.d.y() != null;
-    }
-
-    public cya(de0 de0Var, TL_stars.starGiftAttributeModel stargiftattributemodel) {
-        this.a = stargiftattributemodel.name;
-        this.b = stargiftattributemodel.getRarityPermille();
-        this.c = false;
-        this.d = de0Var.getImageReceiver();
+        super.onMeasure(i, i2);
     }
 }

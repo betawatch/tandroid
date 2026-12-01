@@ -1,46 +1,129 @@
 // default package
 
-import android.content.DialogInterface;
-import android.view.View;
+import android.app.Activity;
+import android.graphics.PorterDuff;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class j41 implements DialogInterface.OnDismissListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ View b;
+public final class j41 extends FrameLayout {
+    public float E;
+    public final int a;
+    public final bc0 b;
+    public final ne0 c;
+    public final LinearLayout d;
+    public final hn e;
+    public final hn f;
+    public final gk2 h;
+    public final ImageView n;
+    public boolean r;
+    public long s;
+    public long w;
+    public int x;
+    public String y;
 
-    public /* synthetic */ j41(View view, byte b) {
-        this.a = b;
-        this.b = view;
+    public j41(ov1 ov1Var, ysb ysbVar, Activity activity) {
+        super(activity);
+        this.a = ov1Var.getCurrentAccount();
+        this.r = false;
+        ne0 ne0Var = new ne0(activity);
+        this.c = ne0Var;
+        TLRPC.User X1 = ov1Var.getMessagesController().X1(Long.valueOf(this.w));
+        bc0 bc0Var = new bc0((ysb) null);
+        this.b = bc0Var;
+        bc0Var.q(X1);
+        ne0Var.setRoundRadius(gl.M(16.0f));
+        ne0Var.g(X1, bc0Var);
+        addView(ne0Var, uxe.d(32, 32.0f, 19, 10.0f, 0.0f, 10.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(activity);
+        this.d = linearLayout;
+        linearLayout.setOrientation(1);
+        hn hnVar = new hn(activity, false, false, false);
+        this.e = hnVar;
+        hnVar.n = false;
+        hnVar.getDrawable().r(true, false);
+        hnVar.setTypeface(gl.o());
+        hnVar.setTextSize(gl.M(14.0f));
+        hnVar.setText(ogc.r(X1));
+        aub.U(hnVar, ctb.G6, ysbVar);
+        hnVar.setEllipsizeByGradient(true);
+        linearLayout.addView(hnVar, uxe.k(0.0f, 0.0f, 0.0f, 1.0f, -1, 17));
+        hn hnVar2 = new hn(activity, false, false, false);
+        this.f = hnVar2;
+        hnVar2.n = false;
+        hnVar2.getDrawable().r(true, false);
+        hnVar2.setTextSize(gl.M(13.0f));
+        hnVar2.setText(ve6.M0(2131753685, null));
+        aub.U(hnVar2, ctb.Xe, ysbVar);
+        hnVar2.setEllipsizeByGradient(true);
+        linearLayout.addView(hnVar2, uxe.o(-1, 17));
+        addView(linearLayout, uxe.d(-2, -2.0f, 16, 52.0f, 0.0f, 49.0f, 0.0f));
+        gk2 gk2Var = new gk2(activity);
+        this.h = gk2Var;
+        gk2Var.getDrawable().r(true, true);
+        gk2Var.b(0.75f, 350L, q53.h);
+        gk2Var.setScaleProperty(0.6f);
+        gk2Var.setTypeface(gl.o());
+        int M = gl.M(14.0f);
+        int i = ctb.Fi;
+        int v0 = ctb.v0(i, ysbVar);
+        int v = ctb.v(ctb.v0(i, ysbVar), ctb.p1(0.12f, -1));
+        rf0 i0 = ctb.i0(M, M, M, M, v0, v, v);
+        wtb M2 = aub.M(i);
+        gk2Var.setBackground(i0);
+        aub.j(gk2Var, i0, M2, null, ysbVar);
+        gk2Var.setTextSize(gl.M(14.0f));
+        gk2Var.setGravity(5);
+        aub.U(gk2Var, ctb.Ji, ysbVar);
+        gk2Var.setPadding(gl.M(13.0f), 0, gl.M(13.0f), 0);
+        gk2Var.setOnClickListener(new k1(this, (byte) 25));
+        gk2Var.setOnWidthUpdatedListener(new i41(this, (byte) 0));
+        gk2Var.setText(ve6.M0(this.r ? 2131753686 : 2131753683, null));
+        addView(gk2Var, uxe.d(64, 28.0f, 21, 0.0f, 0.0f, 46.0f, 0.0f));
+        ImageView imageView = new ImageView(activity);
+        this.n = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageResource(R.drawable.msg_mini_customize);
+        int i2 = ctb.i6;
+        rf0 N = ctb.N(ctb.v0(i2, ysbVar), 0, 0);
+        wtb M3 = aub.M(i2);
+        imageView.setBackground(N);
+        aub.j(imageView, N, null, M3, ysbVar);
+        aub.s(imageView, ctb.Ue, ysbVar, PorterDuff.Mode.MULTIPLY);
+        imageView.setOnClickListener(new c0(this, ov1Var, ysbVar, (byte) 11));
+        addView(imageView, uxe.d(32, 32.0f, 21, 8.0f, 0.0f, 6.0f, 0.0f));
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        View view = this.b;
-        switch (b) {
-            case 0:
-                o41.e = null;
-                if (view != null) {
-                    view.requestFocus();
-                    break;
-                }
-                break;
-            case 1:
-                b94.i = null;
-                view.requestFocus();
-                break;
-            case 2:
-                l49.f = null;
-                if (view != null) {
-                    view.requestFocus();
-                    break;
-                }
-                break;
-            default:
-                g0a.I = null;
-                view.requestFocus();
-                break;
-        }
+    public final void a(int i, long j, long j2, String str) {
+        this.s = j;
+        this.w = j2;
+        this.y = str;
+        this.x = i;
+        this.r = (i & 1) != 0;
+        TLRPC.User X1 = fg7.s1(this.a).X1(Long.valueOf(j2));
+        bc0 bc0Var = this.b;
+        bc0Var.q(X1);
+        this.c.g(X1, bc0Var);
+        this.e.setText(ogc.r(X1));
+        this.f.setText(ve6.M0(this.r ? 2131753684 : 2131753685, null));
+        this.h.setText(ve6.M0(this.r ? 2131753686 : 2131753683, null));
+    }
+
+    public final void b() {
+        float f = this.E;
+        float c = this.h.getDrawable().c() + f + r1.getPaddingLeft() + r1.getPaddingRight() + gl.M(12.0f);
+        this.e.setRightPadding(c);
+        this.f.setRightPadding(c);
+    }
+
+    public void setLeftMargin(float f) {
+        this.E = f;
+        this.c.setTranslationX(f);
+        this.d.setTranslationX(f);
+        b();
     }
 }

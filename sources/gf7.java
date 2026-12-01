@@ -1,24 +1,37 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class gf7 extends zbc {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class gf7 extends n71 {
+    public final /* synthetic */ fg7 e;
 
-    static {
-        zbc.h(new gf7());
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gf7(fg7 fg7Var) {
+        super(3600000);
+        this.e = fg7Var;
     }
 
-    @Override // zbc
-    public final void b(View view, acc accVar, boolean z, jdc jdcVar, odc odcVar) {
-        ((hf7) view).a((n9b) accVar.H);
+    @Override // n71
+    public final void e(int i, Object obj, lhc lhcVar) {
+        vi7.a0(i).a.c(new lm3(i, lhcVar, (byte) 27));
     }
 
-    @Override // zbc
-    public final View d(Context context, ra9 ra9Var, int i, trb trbVar) {
-        return new hf7(context, trbVar);
+    @Override // n71
+    public final void f(int i, Object obj, long j, m71 m71Var) {
+        TL_account.getWebBrowserSettings getwebbrowsersettings = new TL_account.getWebBrowserSettings();
+        getwebbrowsersettings.hash = j;
+        this.e.getConnectionsManager().sendRequestTyped(getwebbrowsersettings, new hc((byte) 0), new fw4((Object) m71Var, (byte) 21));
+    }
+
+    @Override // n71
+    public final void g(int i, Object obj, Object obj2) {
+        vi7.a0(i).a.c(new lm3(i, (TL_account.TL_webBrowserSettings) obj2, (byte) 28));
+    }
+
+    @Override // n71
+    public final boolean j(Object obj) {
+        return false;
     }
 }

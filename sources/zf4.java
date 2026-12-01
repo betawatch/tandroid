@@ -1,74 +1,76 @@
 // default package
 
-import android.content.Context;
+import android.app.Activity;
 import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.view.View;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class zf4 extends FrameLayout {
-    public final TextView a;
-    public final ImageView b;
-    public boolean c;
+public final class zf4 extends FrameLayout implements vsb {
+    public final Paint a;
+    public final float[] b;
+    private Path c;
+    public float d;
 
-    public zf4(Context context) {
-        super(context);
-        int i;
-        int i2;
-        TextView textView = new TextView(context);
-        this.a = textView;
-        vsb.X(textView, xrb.q6, null);
-        ls2.q(16.0f, 1, 2131751670, textView, null);
-        textView.setGravity(xd6.a0 ? 5 : 3);
-        if (xd6.a0) {
-            i2 = 16;
-            i = 0;
-        } else {
-            i = 16;
-            i2 = 0;
-        }
-        textView.setPadding(i2, 0, i, 0);
-        boolean z = xd6.a0;
-        addView(textView, rwe.d(-1, -2.0f, 23, z ? 0.0f : 64.0f, 0.0f, z ? 64.0f : 0.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        Drawable drawable = context.getResources().getDrawable(R.drawable.poll_add_circle);
-        Drawable drawable2 = context.getResources().getDrawable(R.drawable.poll_add_plus);
-        int i3 = xrb.Fi;
-        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        vsb.x(this, drawable, i3, null, mode);
-        vsb.x(this, drawable2, xrb.k7, null, mode);
-        imageView.setImageDrawable(new jn2(drawable, drawable2));
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        boolean z2 = xd6.a0;
-        addView(imageView, rwe.d(32, 32.0f, (z2 ? 5 : 3) | 16, z2 ? 0.0f : 16.0f, 0.0f, z2 ? 16.0f : 0.0f, 0.0f));
+    public zf4(Activity activity) {
+        super(activity);
+        Paint paint = new Paint();
+        this.a = paint;
+        this.b = new float[8];
+        this.c = new Path();
+        setWillNotDraw(false);
+        paint.setColor(ctb.w0(null, ctb.Fi, false));
+    }
+
+    public final void a(float f, float f2) {
+        float[] fArr = this.b;
+        fArr[7] = f;
+        fArr[6] = f;
+        fArr[1] = f;
+        fArr[0] = f;
+        fArr[5] = f2;
+        fArr[4] = f2;
+        fArr[3] = f2;
+        fArr[2] = f2;
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
         super.onDraw(canvas);
-        if (this.c) {
-            TextView textView = this.a;
-            canvas.drawRect(textView.getLeft(), getMeasuredHeight() - 1, textView.getRight(), getMeasuredHeight(), xrb.j0);
+        float measuredWidth = getMeasuredWidth() / 2.0f;
+        this.c.rewind();
+        RectF rectF = gl.P;
+        rectF.set(0.0f, 0.0f, measuredWidth - gl.V1(this.d, 0, gl.M(4.0f)), getMeasuredHeight());
+        a(gl.M(8.0f), gl.V1(this.d, 0, gl.M(8.0f)));
+        Path path = this.c;
+        Path.Direction direction = Path.Direction.CW;
+        float[] fArr = this.b;
+        path.addRoundRect(rectF, fArr, direction);
+        Path path2 = this.c;
+        Paint paint = this.a;
+        canvas.drawPath(path2, paint);
+        this.c.rewind();
+        rectF.set(measuredWidth + gl.V1(this.d, 0, gl.M(4.0f)), 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        a(gl.V1(this.d, 0, gl.M(8.0f)), gl.M(8.0f));
+        this.c.addRoundRect(rectF, fArr, direction);
+        canvas.drawPath(this.c, paint);
+    }
+
+    @Override // vsb
+    public final void updateColors() {
+        try {
+            this.a.setColor(ctb.w0(null, ctb.Fi, false));
+            invalidate();
+        } catch (Exception e) {
+            ae4.g(e, true);
         }
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hl.M(45.0f), TLObject.FLAG_30));
-    }
-
-    @Override // android.view.View
-    public final void setEnabled(boolean z) {
-        super.setEnabled(z);
-        this.a.setAlpha(z ? 1.0f : 0.5f);
-        this.b.setAlpha(z ? 1.0f : 0.5f);
+    @Override // vsb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

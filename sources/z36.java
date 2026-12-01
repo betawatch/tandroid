@@ -1,78 +1,98 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.a;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class z36 implements te7 {
-    public final /* synthetic */ qi5 a;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ e c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ Integer e;
-    public final /* synthetic */ Bundle f;
-    public final /* synthetic */ LaunchActivity h;
+public final /* synthetic */ class z36 implements Runnable {
+    public final /* synthetic */ LaunchActivity a;
+    public final /* synthetic */ e b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ TLRPC.User d;
+    public final /* synthetic */ TLRPC.TL_messages_botApp e;
+    public final /* synthetic */ AtomicBoolean f;
+    public final /* synthetic */ String h;
+    public final /* synthetic */ boolean n;
+    public final /* synthetic */ boolean r;
+    public final /* synthetic */ boolean s;
+    public final /* synthetic */ boolean w;
 
-    public z36(LaunchActivity launchActivity, qi5 qi5Var, String str, e eVar, long j, Integer num, Bundle bundle) {
-        this.h = launchActivity;
-        this.a = qi5Var;
-        this.b = str;
-        this.c = eVar;
-        this.d = j;
-        this.e = num;
-        this.f = bundle;
+    public /* synthetic */ z36(LaunchActivity launchActivity, e eVar, int i, TLRPC.User user, TLRPC.TL_messages_botApp tL_messages_botApp, AtomicBoolean atomicBoolean, String str, boolean z, boolean z2, boolean z3, boolean z4) {
+        this.a = launchActivity;
+        this.b = eVar;
+        this.c = i;
+        this.d = user;
+        this.e = tL_messages_botApp;
+        this.f = atomicBoolean;
+        this.h = str;
+        this.n = z;
+        this.r = z2;
+        this.s = z3;
+        this.w = z4;
     }
 
-    @Override // te7
-    public final void a() {
-        LaunchActivity launchActivity = this.h;
-        if (!launchActivity.isFinishing()) {
-            jj.r0((e) b00.g(1, launchActivity.e0), null, xd6.M0(2131748821, null), null);
-        }
-        try {
-            this.a.run();
-        } catch (Exception e) {
-            ed4.g(e, true);
-        }
-    }
-
-    @Override // te7
-    public final void l(boolean z) {
-        try {
-            this.a.run();
-        } catch (Exception e) {
-            ed4.g(e, true);
-        }
-        LaunchActivity launchActivity = this.h;
-        if (launchActivity.isFinishing()) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        TLRPC.TL_attachMenuBot tL_attachMenuBot;
+        String str = LaunchActivity.C1;
+        e eVar = this.b;
+        if (eVar == null || !LaunchActivity.E1) {
             return;
         }
-        String str = this.b;
-        long j = this.d;
-        e eVar = this.c;
-        if (str == null || !(eVar instanceof cv1) || ((cv1) eVar).a() != j) {
-            if (eVar instanceof cv1) {
-                cv1 cv1Var = (cv1) eVar;
-                if (cv1Var.a() == j && this.e == null) {
-                    hl.B3(5.0f, cv1Var.A0, null);
-                    yw0.E.a();
-                    pr1 pr1Var = cv1Var.a0;
-                    for (int i = 0; i < pr1Var.getChildCount(); i++) {
-                        hl.B3(5.0f, pr1Var.getChildAt(i), null);
+        LaunchActivity launchActivity = this.a;
+        if (launchActivity.isFinishing() || launchActivity.isDestroyed()) {
+            return;
+        }
+        TLRPC.User user = this.d;
+        long j = user.id;
+        TLRPC.TL_messages_botApp tL_messages_botApp = this.e;
+        TLRPC.BotApp botApp = tL_messages_botApp.app;
+        boolean z = this.f.get();
+        int i = this.c;
+        String str2 = this.h;
+        boolean z2 = this.n;
+        boolean z3 = this.r;
+        x4d b = x4d.b(i, j, j, null, null, 3, 0, 0L, botApp, z, str2, user, 0, z2, z3);
+        if (launchActivity.O() == null || launchActivity.O().l(b) == null) {
+            r4f.c(launchActivity.P, user.id);
+            ix0 ix0Var = new ix0(launchActivity, eVar.getResourceProvider());
+            ax0 ax0Var = ix0Var.E;
+            if (ax0Var != null) {
+                ax0Var.setWasOpenedByLinkIntent(this.s);
+            }
+            ix0Var.B(!z2);
+            if (z3) {
+                ix0Var.C(true, false, ix0Var.g0);
+            }
+            ix0Var.C0 = false;
+            ix0Var.m0 = launchActivity;
+            ix0Var.x(eVar, b);
+            ix0Var.show();
+            if (tL_messages_botApp.inactive || this.w) {
+                TLRPC.User X1 = fg7.s1(ix0Var.I).X1(Long.valueOf(ix0Var.J));
+                ArrayList<TLRPC.TL_attachMenuBot> arrayList = ov6.d0(ix0Var.I).b.bots;
+                int size = arrayList.size();
+                int i2 = 0;
+                while (true) {
+                    if (i2 >= size) {
+                        tL_attachMenuBot = null;
+                        break;
                     }
-                    a actionBar = cv1Var.getActionBar();
-                    for (int i2 = 0; i2 < actionBar.getChildCount(); i2++) {
-                        hl.B3(5.0f, actionBar.getChildAt(i2), null);
+                    TLRPC.TL_attachMenuBot tL_attachMenuBot2 = arrayList.get(i2);
+                    i2++;
+                    tL_attachMenuBot = tL_attachMenuBot2;
+                    if (tL_attachMenuBot.bot_id == ix0Var.J) {
+                        break;
                     }
                 }
+                if (tL_attachMenuBot != null) {
+                    gl.e3(new j30(ix0Var, tL_attachMenuBot.show_in_side_menu ? tL_attachMenuBot.show_in_attach_menu ? ve6.a0(null, null, 2131753123, X1.first_name) : ve6.a0(null, null, 2131753122, X1.first_name) : ve6.a0(null, null, 2131753124, X1.first_name), (byte) 22), 200L);
+                }
             }
-            eVar = new cv1(this.f);
-            ((ActionBarLayout) launchActivity.N()).S(eVar);
         }
-        hl.e3(new lc7(this, this.b, this.d, eVar, (byte) 13), 150L);
     }
 }

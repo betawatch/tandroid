@@ -1,31 +1,23 @@
 // default package
 
+import android.os.Bundle;
 import android.os.IBinder;
-import android.os.IInterface;
 import android.os.Parcel;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class gn5 implements in5, IInterface {
-    public final IBinder a;
+public final class gn5 implements hn5 {
+    public IBinder a;
 
-    public gn5(IBinder iBinder) {
-        this.a = iBinder;
-    }
-
-    public final Parcel a(Parcel parcel, int i) {
+    public final void a(int i, Bundle bundle) {
         Parcel obtain = Parcel.obtain();
         try {
-            try {
-                this.a.transact(i, parcel, obtain, 0);
-                obtain.readException();
-                return obtain;
-            } catch (RuntimeException e) {
-                obtain.recycle();
-                throw e;
-            }
+            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
+            obtain.writeInt(i);
+            oue.a(obtain, bundle);
+            this.a.transact(3001, obtain, null, 1);
         } finally {
-            parcel.recycle();
+            obtain.recycle();
         }
     }
 

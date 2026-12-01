@@ -1,11 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import android.content.Context;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.FragmentContextView;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public interface xla {
-    void C();
+public final class xla extends FragmentContextView {
+    public final /* synthetic */ eoa X0;
 
-    a8 H(String str);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xla(eoa eoaVar, Context context, e eVar, eoa eoaVar2, ysb ysbVar) {
+        super(context, eVar, eoaVar2, false, ysbVar);
+        this.X0 = eoaVar;
+    }
 
-    a8 Y(int i, Runnable runnable, String str, boolean z, boolean z2);
+    @Override // org.telegram.ui.Components.FragmentContextView, android.view.View
+    public final void setVisibility(int i) {
+        eoa eoaVar = this.X0;
+        eoaVar.S0.j(eoaVar.T0, i == 0, true);
+    }
 }

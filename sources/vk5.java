@@ -1,51 +1,73 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import java.util.Iterator;
+import java.util.Map;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public abstract class vk5 extends FrameLayout {
-    public static final HashSet b = new HashSet();
-    public static boolean c = false;
-    public final boolean a;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class vk5 extends rx9 {
+    public final Map K;
+    public ps3 L;
 
-    public vk5(Context context) {
-        super(context);
-        this.a = qia.o() == 2;
+    public vk5(v07 v07Var, xs3 xs3Var, us3 us3Var, Map map) {
+        super(v07Var, xs3Var, us3Var);
+        this.K = map;
     }
 
-    public final void a(boolean z) {
-        c = false;
-        if (z) {
-            setLayerType(0, null);
+    @Override // rx9
+    public final kq4 q(kq4 kq4Var) {
+        ps3 ps3Var;
+        ps3 ps3Var2 = this.L;
+        if (ps3Var2 == null) {
+            ps3Var2 = kq4Var.x;
         }
-        HashSet hashSet = b;
-        Iterator it = hashSet.iterator();
-        while (it.hasNext()) {
-            ((View) it.next()).invalidate();
+        if (ps3Var2 != null && (ps3Var = (ps3) this.K.get(ps3Var2.c)) != null) {
+            ps3Var2 = ps3Var;
         }
-        hashSet.clear();
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        if (c) {
-            b.add(this);
-        } else {
-            super.invalidate();
+        gj7 gj7Var = kq4Var.m;
+        gj7 gj7Var2 = null;
+        if (gj7Var != null) {
+            ej7[] ej7VarArr = gj7Var.a;
+            int length = ej7VarArr.length;
+            int i = 0;
+            int i2 = 0;
+            while (true) {
+                if (i2 >= length) {
+                    i2 = -1;
+                    break;
+                }
+                ej7 ej7Var = ej7VarArr[i2];
+                if ((ej7Var instanceof pr8) && "com.apple.streaming.transportStreamTimestamp".equals(((pr8) ej7Var).b)) {
+                    break;
+                }
+                i2++;
+            }
+            if (i2 != -1) {
+                if (length != 1) {
+                    ej7[] ej7VarArr2 = new ej7[length - 1];
+                    while (i < length) {
+                        if (i != i2) {
+                            ej7VarArr2[i < i2 ? i : i - 1] = ej7VarArr[i];
+                        }
+                        i++;
+                    }
+                    gj7Var2 = new gj7(ej7VarArr2);
+                }
+            }
+            if (ps3Var2 == kq4Var.x || gj7Var != kq4Var.m) {
+                jq4 a = kq4Var.a();
+                a.w = ps3Var2;
+                a.l = gj7Var;
+                kq4Var = new kq4(a);
+            }
+            return super.q(kq4Var);
         }
-    }
-
-    @Override // android.view.View
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        if (c) {
-            b.add(this);
-        } else {
-            super.invalidate(i, i2, i3, i4);
+        gj7Var = gj7Var2;
+        if (ps3Var2 == kq4Var.x) {
         }
+        jq4 a2 = kq4Var.a();
+        a2.w = ps3Var2;
+        a2.l = gj7Var;
+        kq4Var = new kq4(a2);
+        return super.q(kq4Var);
     }
 }

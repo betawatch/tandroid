@@ -1,57 +1,73 @@
 // default package
 
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStreamReader;
-import java.nio.charset.Charset;
-import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class gk5 {
-    public static final Map a;
-    public static final Pattern b;
+public final class gk5 extends lk5 {
+    public final byte d;
+    public final long e;
+    public final boolean f;
+    public final boolean g;
+    public final long h;
+    public final boolean i;
+    public final int j;
+    public final long k;
+    public final int l;
+    public final long m;
+    public final long n;
+    public final boolean o;
+    public final boolean p;
+    public final ps3 q;
+    public final pr5 r;
+    public final pr5 s;
+    public final tr5 t;
+    public final long u;
+    public final fk5 v;
+    public final pr5 w;
+    public final dk5 x;
 
-    static {
-        HashMap hashMap = new HashMap();
-        try {
-            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(gk5.class.getResourceAsStream("/org/commonmark/internal/util/entities.properties"), Charset.forName("UTF-8")));
-            while (true) {
-                try {
-                    String readLine = bufferedReader.readLine();
-                    if (readLine == null) {
-                        bufferedReader.close();
-                        hashMap.put("NewLine", "\n");
-                        a = hashMap;
-                        b = Pattern.compile("^&#[Xx]?");
-                        return;
-                    }
-                    if (readLine.length() != 0) {
-                        int indexOf = readLine.indexOf("=");
-                        hashMap.put(readLine.substring(0, indexOf), readLine.substring(indexOf + 1));
-                    }
-                } finally {
-                }
-            }
-        } catch (IOException e) {
-            js3.f("Failed reading data for HTML named character references", e);
+    /* JADX WARN: Multi-variable type inference failed */
+    public gk5(int i, String str, List list, long j, boolean z, long j2, boolean z2, int i2, long j3, int i3, long j4, long j5, boolean z3, boolean z4, boolean z5, ps3 ps3Var, List list2, List list3, fk5 fk5Var, Map map, List list4, dk5 dk5Var) {
+        super(str, list, z3);
+        long j6;
+        this.d = i;
+        this.h = j2;
+        this.g = z;
+        this.i = z2;
+        this.j = i2;
+        this.k = j3;
+        this.l = i3;
+        this.m = j4;
+        this.n = j5;
+        this.o = z4;
+        this.p = z5;
+        this.q = ps3Var;
+        this.r = pr5.q(list2);
+        this.s = pr5.q(list3);
+        this.t = tr5.b(map);
+        this.w = pr5.q(list4);
+        this.x = dk5Var;
+        if (!list3.isEmpty()) {
+            bk5 bk5Var = (bk5) zve.b(list3);
+            j6 = bk5Var.e + bk5Var.c;
+            this.u = j6;
+        } else if (list2.isEmpty()) {
+            this.u = 0L;
+            j6 = 0;
+        } else {
+            dk5 dk5Var2 = (dk5) zve.b(list2);
+            j6 = dk5Var2.e + dk5Var2.c;
+            this.u = j6;
         }
+        this.e = j != -9223372036854775807L ? j >= 0 ? Math.min(j6, j) : Math.max(0L, j6 + j) : -9223372036854775807L;
+        this.f = j >= 0;
+        this.v = fk5Var;
     }
 
-    public static String a(String str) {
-        Matcher matcher = b.matcher(str);
-        if (!matcher.find()) {
-            String str2 = (String) a.get(ls2.m(1, 1, str));
-            return str2 != null ? str2 : str;
-        }
-        try {
-            int parseInt = Integer.parseInt(str.substring(matcher.end(), str.length() - 1), matcher.end() == 2 ? 10 : 16);
-            return parseInt == 0 ? "�" : new String(Character.toChars(parseInt));
-        } catch (IllegalArgumentException unused) {
-            return "�";
-        }
+    @Override // hi4
+    public final Object a(List list) {
+        return this;
     }
 }

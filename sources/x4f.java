@@ -1,40 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
+import android.app.Activity;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
 public abstract class x4f {
-    public static final Object a(long j, kt4 kt4Var, kx2 kx2Var) {
-        Object iq2Var;
-        Object C;
-        if (j <= 0) {
-            throw new jwb("Timed out immediately", null);
-        }
-        kwb kwbVar = new kwb(j, kx2Var);
-        yue.c(kwbVar, true, new sp3(tme.b(kwbVar.e.getContext()).a(kwbVar.f, kwbVar, kwbVar.d)));
-        try {
-            pbc.a(2, kt4Var);
-            iq2Var = kt4Var.invoke(kwbVar, kwbVar);
-        } catch (Throwable th) {
-            iq2Var = new iq2(th, false);
-        }
-        Object obj = gy2.a;
-        if (iq2Var == obj || (C = kwbVar.C(iq2Var)) == sjd.b) {
-            return obj;
-        }
-        if (C instanceof iq2) {
-            Throwable th2 = ((iq2) C).a;
-            if (!(th2 instanceof jwb)) {
-                throw th2;
-            }
-            if (((jwb) th2).a != kwbVar) {
-                throw th2;
-            }
-            if (iq2Var instanceof iq2) {
-                throw ((iq2) iq2Var).a;
-            }
-        } else {
-            iq2Var = sjd.a(C);
-        }
-        return iq2Var;
+    public static FrameLayout a(Activity activity, ysb ysbVar, int i, int i2, String str, String str2) {
+        FrameLayout frameLayout = new FrameLayout(activity);
+        ImageView imageView = new ImageView(activity);
+        imageView.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.SRC_IN));
+        imageView.setImageResource(i);
+        frameLayout.addView(imageView, uxe.d(24, 24.0f, 51, 0.0f, 8.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(activity);
+        linearLayout.setOrientation(1);
+        TextView textView = new TextView(activity);
+        textView.setTextColor(ctb.v0(ctb.j5, ysbVar));
+        textView.setTypeface(gl.o());
+        textView.setTextSize(0, gl.M(14.0f));
+        textView.setText(str);
+        linearLayout.addView(textView, uxe.k(0.0f, 2.6f, 0.0f, 0.0f, -1, -2));
+        TextView textView2 = new TextView(activity);
+        textView2.setTextColor(ctb.v0(ctb.z6, ysbVar));
+        textView2.setTextSize(0, gl.M(14.0f));
+        textView2.setText(str2);
+        linearLayout.addView(textView2, uxe.k(0.0f, 2.6f, 0.0f, 0.0f, -1, -2));
+        frameLayout.addView(linearLayout, uxe.d(-1, -2.0f, 55, 41.0f, 0.0f, 0.0f, 0.0f));
+        return frameLayout;
     }
 }

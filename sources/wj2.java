@@ -1,32 +1,24 @@
 // default package
 
-import java.io.IOException;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class wj2 extends IOException {
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public wj2(long j, int i, long j2) {
-        super("Illegal clipping: ".concat(r4));
-        String str;
-        if (i != 0) {
-            if (i == 1) {
-                str = "not seekable to start";
-            } else if (i != 2) {
-                str = "unknown";
-            } else {
-                u0f.p((j == -9223372036854775807L || j2 == -9223372036854775807L) ? false : true);
-                str = "start exceeds end. Start time: " + j + ", End time: " + j2;
-            }
-        } else {
-            str = "invalid period count";
-        }
+public final class wj2 extends c4 {
+    public static final Parcelable.Creator<wj2> CREATOR = new s31((byte) 8);
+    public final boolean a;
+
+    public wj2(boolean z) {
+        this.a = z;
     }
 
-    public wj2(int i) {
-        this(-9223372036854775807L, i, -9223372036854775807L);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = x3f.r(parcel, 20293);
+        x3f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        x3f.s(parcel, r);
     }
 }

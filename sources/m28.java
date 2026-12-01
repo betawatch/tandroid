@@ -1,88 +1,599 @@
 // default package
 
-import android.app.Dialog;
-import android.os.Bundle;
-import android.view.KeyEvent;
-import android.view.ViewGroup;
-import android.view.Window;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
-import java.util.WeakHashMap;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.LaunchActivity;
+import java.nio.ByteOrder;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
+import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class m28 extends Dialog {
-    public final FrameLayout a;
-    public final l28 b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class m28 {
+    public static final char[] d = {'\r', '\n'};
+    public static final char[] e = {'\n'};
+    public static final bs5 f = bs5.p(5, StandardCharsets.US_ASCII, StandardCharsets.UTF_8, StandardCharsets.UTF_16, StandardCharsets.UTF_16BE, StandardCharsets.UTF_16LE);
+    public static final AtomicReference g = new AtomicReference();
+    public byte[] a;
+    public int b;
+    public int c;
 
-    public m28(LaunchActivity launchActivity) {
-        super(launchActivity, R.style.TransparentDialog);
-        hl.T(getWindow());
-        FrameLayout frameLayout = new FrameLayout(launchActivity);
-        this.a = frameLayout;
-        xr7 xr7Var = new xr7((byte) 21);
-        WeakHashMap weakHashMap = hlc.a;
-        zkc.i(frameLayout, xr7Var);
-        l28 l28Var = new l28(this, launchActivity);
-        this.b = l28Var;
-        frameLayout.addView(l28Var, rwe.e(-1, -1, lq7.D1));
+    public m28(int i) {
+        this.a = new byte[i];
+        this.c = i;
     }
 
-    @Override // android.app.Dialog, android.content.DialogInterface
-    public final void dismiss() {
-        LaunchActivity launchActivity;
-        if (!this.b.i() || (launchActivity = LaunchActivity.H1) == null) {
+    public static int b(int i, int i2, int i3, int i4) {
+        byte b = (byte) i3;
+        return vve.c((byte) 0, y7f.a(((i & 7) << 2) | ((i2 & 48) >> 4)), y7f.a(((((byte) i2) & 15) << 4) | ((b & 60) >> 2)), y7f.a(((b & 3) << 6) | (((byte) i4) & 63)));
+    }
+
+    public static int d(Charset charset) {
+        x1f.h(f.contains(charset), "Unsupported charset: %s", charset);
+        return (charset.equals(StandardCharsets.UTF_8) || charset.equals(StandardCharsets.US_ASCII)) ? 1 : 2;
+    }
+
+    public static boolean e(byte b) {
+        return (b & 192) == 128;
+    }
+
+    public final int A() {
+        f(1);
+        byte[] bArr = this.a;
+        int i = this.b;
+        this.b = i + 1;
+        return bArr[i] & 255;
+    }
+
+    public final int B() {
+        f(4);
+        byte[] bArr = this.a;
+        int i = this.b;
+        int i2 = i + 1;
+        this.b = i2;
+        int i3 = (bArr[i] & 255) << 8;
+        this.b = i + 2;
+        int i4 = i3 | (bArr[i2] & 255);
+        this.b = i + 4;
+        return i4;
+    }
+
+    public final long C() {
+        f(4);
+        byte[] bArr = this.a;
+        int i = this.b;
+        this.b = i + 1;
+        this.b = i + 2;
+        long j = ((bArr[i] & 255) << 24) | ((bArr[r3] & 255) << 16);
+        this.b = i + 3;
+        long j2 = j | ((bArr[r8] & 255) << 8);
+        this.b = i + 4;
+        return j2 | (bArr[r3] & 255);
+    }
+
+    public final int D() {
+        f(3);
+        byte[] bArr = this.a;
+        int i = this.b;
+        int i2 = i + 1;
+        this.b = i2;
+        int i3 = (bArr[i] & 255) << 16;
+        int i4 = i + 2;
+        this.b = i4;
+        int i5 = i3 | ((bArr[i2] & 255) << 8);
+        this.b = i + 3;
+        return i5 | (bArr[i4] & 255);
+    }
+
+    public final int E() {
+        int m = m();
+        if (m >= 0) {
+            return m;
+        }
+        qmb.g(mm9.j(m, "Top bit not zero: "));
+        return 0;
+    }
+
+    public final int F() {
+        long j = 0;
+        for (int i = 0; i < 9; i++) {
+            if (this.b == this.c) {
+                qmb.g("Attempting to read a byte over the limit.");
+                return 0;
+            }
+            long A = A();
+            j |= (127 & A) << (i * 7);
+            if ((A & 128) == 0) {
+                break;
+            }
+        }
+        return vve.b(j);
+    }
+
+    public final long G() {
+        long u = u();
+        if (u >= 0) {
+            return u;
+        }
+        qmb.g(sw6.n(u, "Top bit not zero: "));
+        return 0L;
+    }
+
+    public final int H() {
+        f(2);
+        byte[] bArr = this.a;
+        int i = this.b;
+        int i2 = i + 1;
+        this.b = i2;
+        int i3 = (bArr[i] & 255) << 8;
+        this.b = i + 2;
+        return i3 | (bArr[i2] & 255);
+    }
+
+    public final long I() {
+        int i;
+        f(1);
+        long j = this.a[this.b];
+        int i2 = 7;
+        while (true) {
+            if (i2 < 0) {
+                break;
+            }
+            if (((1 << i2) & j) != 0) {
+                i2--;
+            } else if (i2 < 6) {
+                j &= r6 - 1;
+                i = 7 - i2;
+            } else if (i2 == 7) {
+                i = 1;
+            }
+        }
+        i = 0;
+        if (i == 0) {
+            throw new NumberFormatException(sw6.n(j, "Invalid UTF-8 sequence first byte: "));
+        }
+        f(i);
+        for (int i3 = 1; i3 < i; i3++) {
+            if ((this.a[this.b + i3] & 192) != 128) {
+                throw new NumberFormatException(sw6.n(j, "Invalid UTF-8 sequence continuation byte: "));
+            }
+            j = (j << 6) | (r4 & 63);
+        }
+        this.b += i;
+        return j;
+    }
+
+    public final Charset J() {
+        if (a() >= 3) {
+            byte[] bArr = this.a;
+            int i = this.b;
+            if (bArr[i] == -17 && bArr[i + 1] == -69 && bArr[i + 2] == -65) {
+                this.b = i + 3;
+                return StandardCharsets.UTF_8;
+            }
+        }
+        if (a() < 2) {
+            return null;
+        }
+        byte[] bArr2 = this.a;
+        int i2 = this.b;
+        byte b = bArr2[i2];
+        if (b == -2 && bArr2[i2 + 1] == -1) {
+            this.b = i2 + 2;
+            return StandardCharsets.UTF_16BE;
+        }
+        if (b != -1 || bArr2[i2 + 1] != -2) {
+            return null;
+        }
+        this.b = i2 + 2;
+        return StandardCharsets.UTF_16LE;
+    }
+
+    public final void K(int i) {
+        byte[] bArr = this.a;
+        if (bArr.length < i) {
+            bArr = new byte[i];
+        }
+        L(i, bArr);
+    }
+
+    public final void L(int i, byte[] bArr) {
+        this.a = bArr;
+        this.c = i;
+        this.b = 0;
+    }
+
+    public final void M(int i) {
+        x1f.f(i >= 0 && i <= this.a.length);
+        this.c = i;
+    }
+
+    public final void N(int i) {
+        x1f.f(i >= 0 && i <= this.c);
+        this.b = i;
+    }
+
+    public final void O(int i) {
+        N(this.b + i);
+    }
+
+    public final int a() {
+        return Math.max(this.c - this.b, 0);
+    }
+
+    public final void c(int i) {
+        byte[] bArr = this.a;
+        if (i > bArr.length) {
+            this.a = Arrays.copyOf(bArr, i);
+        }
+    }
+
+    public final void f(int i) {
+        Boolean bool = (Boolean) g.get();
+        if (!(bool != null ? bool.booleanValue() : l28.a) || a() >= i) {
             return;
         }
-        launchActivity.moveTaskToBack(true);
+        ue6.g(a(), mm9.l(i, "bytesNeeded= ", ", bytesLeft="));
     }
 
-    @Override // android.app.Dialog, android.view.Window.Callback
-    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        LaunchActivity launchActivity;
-        if (keyEvent.getKeyCode() != 4 || keyEvent.getRepeatCount() != 0) {
-            return super.dispatchKeyEvent(keyEvent);
+    public final char g(int i, ByteOrder byteOrder) {
+        byte b;
+        byte b2;
+        f(2);
+        ByteOrder byteOrder2 = ByteOrder.BIG_ENDIAN;
+        byte[] bArr = this.a;
+        int i2 = this.b + i;
+        if (byteOrder == byteOrder2) {
+            b = bArr[i2];
+            b2 = bArr[i2 + 1];
+        } else {
+            b = bArr[i2 + 1];
+            b2 = bArr[i2];
         }
-        if (this.b.i() && (launchActivity = LaunchActivity.H1) != null) {
-            launchActivity.moveTaskToBack(true);
-        }
-        return true;
+        return (char) ((b << 8) | (b2 & 255));
     }
 
-    @Override // android.app.Dialog
-    public final void onBackPressed() {
-        LaunchActivity launchActivity;
-        if (!this.b.i() || (launchActivity = LaunchActivity.H1) == null) {
-            return;
+    public final int h(Charset charset) {
+        int i;
+        x1f.h(f.contains(charset), "Unsupported charset: %s", charset);
+        if (a() < d(charset)) {
+            b95.j("position=", this.b, ", limit=", this.c);
+            return 0;
         }
-        launchActivity.moveTaskToBack(true);
+        int i2 = 1;
+        if (charset.equals(StandardCharsets.US_ASCII)) {
+            byte b = this.a[this.b];
+            if ((b & 128) == 0) {
+                i = b & 255;
+                return (i << 8) | i2;
+            }
+            return 0;
+        }
+        if (charset.equals(StandardCharsets.UTF_8)) {
+            byte b2 = this.a[this.b];
+            int i3 = (b2 & 128) == 0 ? 1 : ((b2 & 224) == 192 && a() >= 2 && e(this.a[this.b + 1])) ? 2 : ((this.a[this.b] & 240) == 224 && a() >= 3 && e(this.a[this.b + 1]) && e(this.a[this.b + 2])) ? 3 : ((this.a[this.b] & 248) == 240 && a() >= 4 && e(this.a[this.b + 1]) && e(this.a[this.b + 2]) && e(this.a[this.b + 3])) ? 4 : 0;
+            if (i3 == 1) {
+                i = this.a[this.b] & 255;
+            } else if (i3 == 2) {
+                byte[] bArr = this.a;
+                int i4 = this.b;
+                i = b(0, 0, bArr[i4], bArr[i4 + 1]);
+            } else {
+                if (i3 != 3) {
+                    if (i3 == 4) {
+                        byte[] bArr2 = this.a;
+                        int i5 = this.b;
+                        i = b(bArr2[i5], bArr2[i5 + 1], bArr2[i5 + 2], bArr2[i5 + 3]);
+                    }
+                    return 0;
+                }
+                byte[] bArr3 = this.a;
+                int i6 = this.b;
+                i = b(0, bArr3[i6] & 15, bArr3[i6 + 1], bArr3[i6 + 2]);
+            }
+            i2 = i3;
+        } else {
+            ByteOrder byteOrder = charset.equals(StandardCharsets.UTF_16LE) ? ByteOrder.LITTLE_ENDIAN : ByteOrder.BIG_ENDIAN;
+            char g2 = g(0, byteOrder);
+            if (!Character.isHighSurrogate(g2) || a() < 4) {
+                i = g2;
+                i2 = 2;
+            } else {
+                i = Character.toCodePoint(g2, g(2, byteOrder));
+                i2 = 4;
+            }
+        }
+        return (i << 8) | i2;
     }
 
-    @Override // android.app.Dialog
-    public final void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        Window window = getWindow();
-        window.setWindowAnimations(R.style.DialogNoAnimation);
-        ViewGroup.LayoutParams layoutParams = new ViewGroup.LayoutParams(-1, -1);
-        FrameLayout frameLayout = this.a;
-        setContentView(frameLayout, layoutParams);
-        WindowManager.LayoutParams attributes = window.getAttributes();
-        attributes.width = -1;
-        attributes.height = -1;
-        attributes.gravity = lq7.D1;
-        attributes.dimAmount = 0.0f;
-        int i = attributes.flags & (-3);
-        attributes.flags = i;
-        attributes.softInputMode = 16;
-        boolean z = g11.a;
-        attributes.flags = i | TLObject.FLAG_13;
-        hl.g2();
-        attributes.flags |= -2013198976;
-        window.setAttributes(attributes);
-        frameLayout.setSystemUiVisibility(256);
-        hl.j3(this, false);
+    public final int i() {
+        if (a() < 4) {
+            b95.j("position=", this.b, ", limit=", this.c);
+            return 0;
+        }
+        int m = m();
+        this.b -= 4;
+        return m;
+    }
+
+    public final int j() {
+        f(1);
+        return this.a[this.b] & 255;
+    }
+
+    public final void k(int i, int i2, byte[] bArr) {
+        f(i2);
+        System.arraycopy(this.a, this.b, bArr, i, i2);
+        this.b += i2;
+    }
+
+    public final char l(Charset charset, char[] cArr) {
+        int h;
+        if (a() >= d(charset) && (h = h(charset)) != 0) {
+            long j = h >>> 8;
+            x1f.d(j, "out of range: %s", (j >> 32) == 0);
+            int i = (int) j;
+            if (!Character.isSupplementaryCodePoint(i)) {
+                long j2 = i;
+                char c = (char) j2;
+                x1f.d(j2, "Out of range: %s", ((long) c) == j2);
+                for (char c2 : cArr) {
+                    if (c2 == c) {
+                        this.b = vve.b(h & nr7.d4) + this.b;
+                        return c;
+                    }
+                }
+            }
+        }
+        return (char) 0;
+    }
+
+    public final int m() {
+        f(4);
+        byte[] bArr = this.a;
+        int i = this.b;
+        int i2 = i + 1;
+        this.b = i2;
+        int i3 = (bArr[i] & 255) << 24;
+        int i4 = i + 2;
+        this.b = i4;
+        int i5 = i3 | ((bArr[i2] & 255) << 16);
+        int i6 = i + 3;
+        this.b = i6;
+        int i7 = i5 | ((bArr[i4] & 255) << 8);
+        this.b = i + 4;
+        return i7 | (bArr[i6] & 255);
+    }
+
+    public final String n(Charset charset) {
+        int i;
+        x1f.h(f.contains(charset), "Unsupported charset: %s", charset);
+        if (a() == 0) {
+            return null;
+        }
+        Charset charset2 = StandardCharsets.US_ASCII;
+        if (!charset.equals(charset2)) {
+            J();
+        }
+        if (charset.equals(StandardCharsets.UTF_8) || charset.equals(charset2)) {
+            i = 1;
+        } else {
+            if (!charset.equals(StandardCharsets.UTF_16) && !charset.equals(StandardCharsets.UTF_16LE) && !charset.equals(StandardCharsets.UTF_16BE)) {
+                ue6.h(charset, "Unsupported charset: ");
+                return null;
+            }
+            i = 2;
+        }
+        int i2 = this.b;
+        while (true) {
+            int i3 = this.c;
+            if (i2 >= i3 - (i - 1)) {
+                i2 = i3;
+                break;
+            }
+            if ((charset.equals(StandardCharsets.UTF_8) || charset.equals(StandardCharsets.US_ASCII)) && jhc.P(this.a[i2])) {
+                break;
+            }
+            if (charset.equals(StandardCharsets.UTF_16) || charset.equals(StandardCharsets.UTF_16BE)) {
+                byte[] bArr = this.a;
+                if (bArr[i2] == 0 && jhc.P(bArr[i2 + 1])) {
+                    break;
+                }
+            }
+            if (charset.equals(StandardCharsets.UTF_16LE)) {
+                byte[] bArr2 = this.a;
+                if (bArr2[i2 + 1] == 0 && jhc.P(bArr2[i2])) {
+                    break;
+                }
+            }
+            i2 += i;
+        }
+        String y = y(i2 - this.b, charset);
+        if (this.b != this.c && l(charset, d) == '\r') {
+            l(charset, e);
+        }
+        return y;
+    }
+
+    public final int o() {
+        f(4);
+        byte[] bArr = this.a;
+        int i = this.b;
+        int i2 = i + 1;
+        this.b = i2;
+        int i3 = bArr[i] & 255;
+        int i4 = i + 2;
+        this.b = i4;
+        int i5 = i3 | ((bArr[i2] & 255) << 8);
+        int i6 = i + 3;
+        this.b = i6;
+        int i7 = i5 | ((bArr[i4] & 255) << 16);
+        this.b = i + 4;
+        return i7 | ((bArr[i6] & 255) << 24);
+    }
+
+    public final long p() {
+        f(8);
+        byte[] bArr = this.a;
+        int i = this.b;
+        this.b = i + 1;
+        this.b = i + 2;
+        long j = (bArr[i] & 255) | ((bArr[r3] & 255) << 8);
+        this.b = i + 3;
+        long j2 = j | ((bArr[r8] & 255) << 16);
+        this.b = i + 4;
+        long j3 = j2 | ((bArr[r3] & 255) << 24);
+        this.b = i + 5;
+        long j4 = j3 | ((bArr[r8] & 255) << 32);
+        this.b = i + 6;
+        long j5 = j4 | ((bArr[r3] & 255) << 40);
+        this.b = i + 7;
+        long j6 = j5 | ((bArr[r8] & 255) << 48);
+        this.b = i + 8;
+        return j6 | ((bArr[r3] & 255) << 56);
+    }
+
+    public final short q() {
+        f(2);
+        byte[] bArr = this.a;
+        int i = this.b;
+        int i2 = i + 1;
+        this.b = i2;
+        int i3 = bArr[i] & 255;
+        this.b = i + 2;
+        return (short) (i3 | ((bArr[i2] & 255) << 8));
+    }
+
+    public final long r() {
+        f(4);
+        byte[] bArr = this.a;
+        int i = this.b;
+        this.b = i + 1;
+        this.b = i + 2;
+        long j = (bArr[i] & 255) | ((bArr[r3] & 255) << 8);
+        this.b = i + 3;
+        long j2 = j | ((bArr[r8] & 255) << 16);
+        this.b = i + 4;
+        return j2 | ((bArr[r3] & 255) << 24);
+    }
+
+    public final int s() {
+        int o = o();
+        if (o >= 0) {
+            return o;
+        }
+        qmb.g(mm9.j(o, "Top bit not zero: "));
+        return 0;
+    }
+
+    public final int t() {
+        f(2);
+        byte[] bArr = this.a;
+        int i = this.b;
+        int i2 = i + 1;
+        this.b = i2;
+        int i3 = bArr[i] & 255;
+        this.b = i + 2;
+        return i3 | ((bArr[i2] & 255) << 8);
+    }
+
+    public final long u() {
+        f(8);
+        byte[] bArr = this.a;
+        int i = this.b;
+        this.b = i + 1;
+        this.b = i + 2;
+        long j = ((bArr[i] & 255) << 56) | ((bArr[r3] & 255) << 48);
+        this.b = i + 3;
+        long j2 = j | ((bArr[r8] & 255) << 40);
+        this.b = i + 4;
+        long j3 = j2 | ((bArr[r3] & 255) << 32);
+        this.b = i + 5;
+        long j4 = j3 | ((bArr[r8] & 255) << 24);
+        this.b = i + 6;
+        long j5 = j4 | ((bArr[r3] & 255) << 16);
+        this.b = i + 7;
+        long j6 = j5 | ((bArr[r8] & 255) << 8);
+        this.b = i + 8;
+        return j6 | (bArr[r3] & 255);
+    }
+
+    public final String v() {
+        if (a() == 0) {
+            return null;
+        }
+        int i = this.b;
+        while (i < this.c && this.a[i] != 0) {
+            i++;
+        }
+        byte[] bArr = this.a;
+        int i2 = this.b;
+        String str = jhc.a;
+        String str2 = new String(bArr, i2, i - i2, StandardCharsets.UTF_8);
+        this.b = i;
+        if (i < this.c) {
+            this.b = i + 1;
+        }
+        return str2;
+    }
+
+    public final String w(int i) {
+        Boolean bool = (Boolean) g.get();
+        if ((bool != null ? bool.booleanValue() : l28.a) && a() < i) {
+            StringBuilder l = mm9.l(i, "bytesNeeded= ", ", bytesLeft=");
+            l.append(a());
+            throw new StringIndexOutOfBoundsException(l.toString());
+        }
+        if (i == 0) {
+            return "";
+        }
+        int i2 = this.b;
+        int i3 = (i2 + i) - 1;
+        int i4 = (i3 >= this.c || this.a[i3] != 0) ? i : i - 1;
+        byte[] bArr = this.a;
+        String str = jhc.a;
+        String str2 = new String(bArr, i2, i4, StandardCharsets.UTF_8);
+        this.b += i;
+        return str2;
+    }
+
+    public final short x() {
+        f(2);
+        byte[] bArr = this.a;
+        int i = this.b;
+        int i2 = i + 1;
+        this.b = i2;
+        int i3 = (bArr[i] & 255) << 8;
+        this.b = i + 2;
+        return (short) (i3 | (bArr[i2] & 255));
+    }
+
+    public final String y(int i, Charset charset) {
+        Boolean bool = (Boolean) g.get();
+        if (!(bool != null ? bool.booleanValue() : l28.a) || a() >= i) {
+            String str = new String(this.a, this.b, i, charset);
+            this.b += i;
+            return str;
+        }
+        StringBuilder l = mm9.l(i, "bytesNeeded= ", ", bytesLeft=");
+        l.append(a());
+        throw new StringIndexOutOfBoundsException(l.toString());
+    }
+
+    public final int z() {
+        return (A() << 21) | (A() << 14) | (A() << 7) | A();
+    }
+
+    public m28() {
+        this.a = jhc.b;
+    }
+
+    public m28(byte[] bArr) {
+        this.a = bArr;
+        this.c = bArr.length;
+    }
+
+    public m28(int i, byte[] bArr) {
+        this.a = bArr;
+        this.c = i;
     }
 }

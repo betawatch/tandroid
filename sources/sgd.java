@@ -1,79 +1,80 @@
 // default package
 
-import java.util.Map;
+import java.util.ListIterator;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class sgd extends n3 {
-    public final Object b;
+public final class sgd extends yec implements ListIterator {
+    public final int b;
     public int c;
-    public final /* synthetic */ vp2 d;
+    public final lhd d;
 
-    public sgd(vp2 vp2Var, int i) {
-        super((byte) 2, false);
-        this.d = vp2Var;
-        Object[] objArr = vp2Var.d;
-        objArr.getClass();
-        this.b = objArr[i];
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sgd(lhd lhdVar, int i) {
+        super((byte) 5);
+        int size = lhdVar.size();
+        if (i < 0 || i > size) {
+            et3.g(qef.c(i, size, "index"));
+            throw null;
+        }
+        this.b = size;
         this.c = i;
+        this.d = lhdVar;
     }
 
-    public final void a() {
-        int i = this.c;
-        Object obj = this.b;
-        vp2 vp2Var = this.d;
-        if (i != -1 && i < vp2Var.size()) {
-            int i2 = this.c;
-            Object[] objArr = vp2Var.d;
-            objArr.getClass();
-            if (vaf.a(obj, objArr[i2])) {
-                return;
-            }
-        }
-        Object obj2 = vp2.w;
-        this.c = vp2Var.s(obj);
+    public final Object a(int i) {
+        return this.d.get(i);
     }
 
-    @Override // java.util.Map.Entry
-    public final Object getKey() {
-        return this.b;
+    @Override // java.util.ListIterator
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
     }
 
-    @Override // java.util.Map.Entry
-    public final Object getValue() {
-        vp2 vp2Var = this.d;
-        Map m = vp2Var.m();
-        if (m != null) {
-            return m.get(this.b);
-        }
-        a();
-        int i = this.c;
-        if (i == -1) {
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final boolean hasNext() {
+        return this.c < this.b;
+    }
+
+    @Override // java.util.ListIterator
+    public final boolean hasPrevious() {
+        return this.c > 0;
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final Object next() {
+        if (!hasNext()) {
+            b95.m();
             return null;
         }
-        Object[] objArr = vp2Var.e;
-        objArr.getClass();
-        return objArr[i];
+        int i = this.c;
+        this.c = i + 1;
+        return a(i);
     }
 
-    @Override // n3, java.util.Map.Entry
-    public final Object setValue(Object obj) {
-        vp2 vp2Var = this.d;
-        Map m = vp2Var.m();
-        Object obj2 = this.b;
-        if (m != null) {
-            return m.put(obj2, obj);
-        }
-        a();
-        int i = this.c;
-        if (i == -1) {
-            vp2Var.put(obj2, obj);
+    @Override // java.util.ListIterator
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override // java.util.ListIterator
+    public final Object previous() {
+        if (!hasPrevious()) {
+            b95.m();
             return null;
         }
-        Object[] objArr = vp2Var.e;
-        objArr.getClass();
-        Object obj3 = objArr[i];
-        objArr[i] = obj;
-        return obj3;
+        int i = this.c - 1;
+        this.c = i;
+        return a(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override // java.util.ListIterator
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

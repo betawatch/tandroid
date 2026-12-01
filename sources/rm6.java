@@ -1,19 +1,7 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public abstract class rm6 {
-    public static final qm6 a;
-    public static final qm6 b;
-
-    static {
-        d09 d09Var = d09.c;
-        qm6 qm6Var = null;
-        try {
-            qm6Var = (qm6) Class.forName("androidx.datastore.preferences.protobuf.MapFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
-        }
-        a = qm6Var;
-        b = new qm6();
-    }
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public interface rm6 {
+    boolean a(sm6 sm6Var, boolean z);
 }

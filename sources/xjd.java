@@ -1,73 +1,47 @@
 // default package
 
-import android.text.TextUtils;
-import android.util.Log;
-import java.net.UnknownHostException;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class xjd {
-    public static final Object a = new Object();
+public final class xjd extends c4 {
+    public static final Parcelable.Creator<xjd> CREATOR = new ujd((byte) 3);
+    public final float a;
+    public final float b;
+    public final float c;
 
-    public static String a(String str, Throwable th) {
-        String replace;
-        if (th != null) {
-            synchronized (a) {
-                Throwable th2 = th;
-                while (true) {
-                    if (th2 == null) {
-                        replace = Log.getStackTraceString(th).trim().replace("\t", "    ");
-                        break;
-                    }
-                    if (th2 instanceof UnknownHostException) {
-                        replace = "UnknownHostException (no network)";
-                        break;
-                    }
-                    th2 = th2.getCause();
-                }
-            }
-        } else {
-            replace = null;
-        }
-        if (TextUtils.isEmpty(replace)) {
-            return str;
-        }
-        return str + "\n  " + replace.replace("\n", "\n  ") + '\n';
+    public xjd(float f, float f2, float f3) {
+        this.a = f;
+        this.b = f2;
+        this.c = f3;
     }
 
-    public static void b(String str, String str2) {
-        synchronized (a) {
-            Log.d(str, a(str2, null));
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof xjd)) {
+            return false;
+        }
+        xjd xjdVar = (xjd) obj;
+        return this.a == xjdVar.a && this.b == xjdVar.b && this.c == xjdVar.c;
     }
 
-    public static void c(String str, String str2) {
-        synchronized (a) {
-            Log.e(str, a(str2, null));
-        }
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Float.valueOf(this.a), Float.valueOf(this.b), Float.valueOf(this.c)});
     }
 
-    public static void d(String str, String str2, Throwable th) {
-        synchronized (a) {
-            Log.e(str, a(str2, th));
-        }
-    }
-
-    public static void e(String str, String str2) {
-        synchronized (a) {
-            Log.i(str, a(str2, null));
-        }
-    }
-
-    public static void f(String str, String str2) {
-        synchronized (a) {
-            Log.w(str, a(str2, null));
-        }
-    }
-
-    public static void g(String str, String str2, Throwable th) {
-        synchronized (a) {
-            Log.w(str, a(str2, th));
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        x3f.q(parcel, 2, 4);
+        parcel.writeFloat(this.a);
+        x3f.q(parcel, 3, 4);
+        parcel.writeFloat(this.b);
+        x3f.q(parcel, 4, 4);
+        parcel.writeFloat(this.c);
+        x3f.s(parcel, r);
     }
 }

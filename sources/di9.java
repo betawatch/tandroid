@@ -1,32 +1,54 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class di9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gi9 b;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public class di9 implements Parcelable {
-    public static final Parcelable.Creator<di9> CREATOR = new rz6(18);
-    public fn5 a;
-
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
+    public /* synthetic */ di9(gi9 gi9Var, byte b) {
+        this.a = b;
+        this.b = gi9Var;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        synchronized (this) {
-            fn5 fn5Var = this.a;
-            if (fn5Var == null) {
-                fn5Var = new ci9(this);
-                this.a = fn5Var;
-            }
-            parcel.writeStrongBinder(fn5Var.asBinder());
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        gi9 gi9Var = this.b;
+        switch (b) {
+            case 0:
+                zh9 zh9Var = gi9Var.c;
+                if (!zh9Var.k.isEmpty()) {
+                    zh9Var.k.clear();
+                    zh9Var.p();
+                    break;
+                }
+                break;
+            case 1:
+                zh9 zh9Var2 = gi9Var.c;
+                if (!zh9Var2.l.isEmpty()) {
+                    zh9Var2.l.clear();
+                    zh9Var2.p();
+                    break;
+                }
+                break;
+            case 2:
+                zh9 zh9Var3 = gi9Var.c;
+                if (!zh9Var3.m.isEmpty()) {
+                    zh9Var3.m.clear();
+                    zh9Var3.p();
+                    break;
+                }
+                break;
+            case 3:
+                gi9Var.c.t(yh9.a);
+                break;
+            case 4:
+                gi9Var.c.t(yh9.b);
+                break;
+            default:
+                gi9Var.c.t(yh9.c);
+                break;
         }
-    }
-
-    public void a(int i, Bundle bundle) {
     }
 }

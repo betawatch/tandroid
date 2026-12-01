@@ -1,38 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import java.security.SecureRandom;
+import java.util.List;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class tw9 {
-    public final long a;
-    public final long b;
-    public final long c;
+public abstract class tw9 {
+    public static final /* synthetic */ int a = 0;
 
-    public tw9(long j, long j2, long j3) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    static {
+        try {
+            Class<?>[] clsArr = {String.class};
+            SecureRandom secureRandom = tj7.a;
+            try {
+                Class.forName("javax.net.ssl.SNIHostName").getConstructor(clsArr);
+            } catch (Exception unused) {
+            }
+            try {
+                Class.forName("javax.net.ssl.SSLParameters").getMethod("setServerNames", List.class);
+            } catch (Exception unused2) {
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
         }
-        if (obj == null || tw9.class != obj.getClass()) {
-            return false;
-        }
-        tw9 tw9Var = (tw9) obj;
-        return this.a == tw9Var.a && this.c == tw9Var.c && this.b == tw9Var.b;
-    }
-
-    public final int hashCode() {
-        long j = this.a;
-        long j2 = this.b;
-        int i = ((((int) (j ^ (j >>> 32))) * 31) + ((int) (j2 ^ (j2 >>> 32)))) * 31;
-        long j3 = this.c;
-        return i + ((int) (j3 ^ (j3 >>> 32)));
-    }
-
-    public final String toString() {
-        return "Entry{firstChunk=" + this.a + ", samplesPerChunk=" + this.b + ", sampleDescriptionIndex=" + this.c + '}';
     }
 }

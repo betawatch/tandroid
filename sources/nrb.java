@@ -1,124 +1,73 @@
 // default package
 
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.text.Layout;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class nrb extends Drawable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public Object d;
+public class nrb extends qrb {
+    public final gcb p0;
 
-    public nrb(int i, int i2, int i3) {
-        this.b = i;
-        this.c = i3;
-        Paint paint = new Paint(1);
-        this.d = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(i);
-        paint.setColor(i2);
+    public nrb(gcb gcbVar, d73 d73Var) {
+        this.p0 = gcbVar;
+        this.g0 = d73Var;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        int i;
-        byte b = this.a;
-        int i2 = this.c;
-        switch (b) {
-            case 0:
-                Rect bounds = getBounds();
-                canvas.drawCircle(bounds.centerX(), bounds.centerY(), i2 / 2.0f, (Paint) this.d);
-                break;
-            default:
-                Rect bounds2 = getBounds();
-                int i3 = this.b;
-                if (i3 != 7) {
-                    if (i3 == 1 || i3 == 6) {
-                        if (i2 <= 0) {
-                            i2 = hl.M(20.0f);
-                        }
-                        i = i2;
-                    } else {
-                        i = i3 == 3 ? Math.max(bounds2.width(), bounds2.height()) / 2 : (int) Math.ceil(Math.sqrt(((bounds2.top - bounds2.centerY()) * (bounds2.top - bounds2.centerY())) + ((bounds2.left - bounds2.centerX()) * (bounds2.left - bounds2.centerX()))));
-                    }
-                    canvas.drawCircle(bounds2.centerX(), bounds2.centerY(), i, xrb.z);
-                    break;
-                } else {
-                    RectF rectF = (RectF) this.d;
-                    if (rectF == null) {
-                        rectF = new RectF();
-                        this.d = rectF;
-                    }
-                    rectF.set(bounds2);
-                    float M = i2 <= 0 ? hl.M(6.0f) : i2;
-                    canvas.drawRoundRect((RectF) this.d, M, M, xrb.z);
+    public final void V(Canvas canvas) {
+        Layout staticTextLayout = this.p0.getStaticTextLayout();
+        int v0 = ctb.v0(ctb.De, this.g0);
+        this.o.setColor(v0);
+        this.p.setColor(v0);
+        g(canvas, staticTextLayout, this.u, this.v, true, true, 0.0f);
+    }
+
+    @Override // qrb
+    public final void h(int i, fk2 fk2Var, boolean z) {
+        fk2Var.d = this.p0.getStaticTextLayout();
+        fk2Var.b = 0.0f;
+        fk2Var.c = 0.0f;
+        fk2Var.a = 0;
+    }
+
+    @Override // qrb
+    public final int j(int i, int i2, int i3, int i4, lrb lrbVar, boolean z) {
+        mrb mrbVar = (mrb) lrbVar;
+        if (i2 < 0) {
+            i2 = 1;
+        }
+        Layout staticTextLayout = mrbVar.getStaticTextLayout();
+        if (i2 > staticTextLayout.getLineBottom(staticTextLayout.getLineCount() - 1) + 0.0f) {
+            i2 = (int) ((staticTextLayout.getLineBottom(staticTextLayout.getLineCount() - 1) + 0.0f) - 1.0f);
+        }
+        fk2 fk2Var = this.a0;
+        Layout layout = (Layout) fk2Var.d;
+        if (layout != null) {
+            int i5 = (int) (i - fk2Var.c);
+            int i6 = 0;
+            while (true) {
+                if (i6 >= layout.getLineCount()) {
+                    i6 = -1;
                     break;
                 }
+                if (i2 > layout.getLineTop(i6) + i4 && i2 < layout.getLineBottom(i6) + i4) {
+                    break;
+                }
+                i6++;
+            }
+            if (i6 >= 0) {
+                try {
+                    return fk2Var.a + layout.getOffsetForHorizontal(i6, i5);
+                } catch (Exception e) {
+                    ae4.g(e, true);
+                }
+            }
         }
+        return -1;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        switch (this.a) {
-            case 0:
-                return this.c + this.b;
-            default:
-                return super.getIntrinsicHeight();
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        switch (this.a) {
-            case 0:
-                return this.c + this.b;
-            default:
-                return super.getIntrinsicWidth();
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        switch (this.a) {
-            case 0:
-                return -2;
-            default:
-                return 0;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        switch (this.a) {
-            case 0:
-                ((Paint) this.d).setAlpha(i);
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        switch (this.a) {
-            case 0:
-                ((Paint) this.d).setColorFilter(colorFilter);
-                break;
-        }
-    }
-
-    private final void a(int i) {
-    }
-
-    private final void b(ColorFilter colorFilter) {
-    }
-
-    public nrb(int i, int i2) {
-        this.b = i;
-        this.c = i2;
+    @Override // qrb
+    public final int l() {
+        Layout staticTextLayout = this.p0.getStaticTextLayout();
+        return staticTextLayout.getLineBottom(0) - staticTextLayout.getLineTop(0);
     }
 }

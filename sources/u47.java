@@ -1,50 +1,110 @@
 // default package
 
-import android.graphics.RectF;
+import android.content.Context;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.SpannableStringBuilder;
 import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public interface u47 {
-    boolean a();
+public final class u47 extends LinearLayout implements vsb {
+    public ShapeDrawable a;
+    public final ysb b;
+    public final ne0 c;
+    public final bc0 d;
+    public final TextView e;
+    public final TextView f;
 
-    void b(mpa mpaVar, r7 r7Var);
+    public u47(ysb ysbVar, Context context, boolean z) {
+        super(context);
+        this.d = new bc0((ysb) null);
+        this.b = ysbVar;
+        setOrientation(0);
+        ne0 ne0Var = new ne0(context);
+        this.c = ne0Var;
+        ne0Var.setRoundRadius(gl.M(28.0f));
+        addView(ne0Var, uxe.t(28, 28, 19, 12, 0, 12, 0));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, uxe.t(-1, -2, 55, 0, 4, 12, 4));
+        TextView textView = new TextView(context);
+        this.e = textView;
+        textView.setTextSize(1, 15.0f);
+        int i = ctb.G6;
+        aub.X(textView, i, ysbVar);
+        linearLayout.addView(textView, uxe.o(-1, -2));
+        TextView textView2 = new TextView(context);
+        this.f = textView2;
+        textView2.setTextSize(1, 13.0f);
+        aub.Y(textView2, z ? aub.K(0.5f, i) : aub.M(ctb.z6), ysbVar);
+        linearLayout.addView(textView2, uxe.o(-1, -2));
+    }
 
-    boolean c(r7 r7Var, RectF rectF);
+    public final void a(int i, String str, TLRPC.Chat chat) {
+        if (str == null) {
+            return;
+        }
+        TextView textView = this.f;
+        TextView textView2 = this.e;
+        ne0 ne0Var = this.c;
+        if (i == 0) {
+            ShapeDrawable b0 = ctb.b0(gl.M(28.0f), ctb.v0(ctb.Fi, this.b));
+            this.a = b0;
+            co2 co2Var = new co2(b0, getContext().getResources().getDrawable(R.drawable.menu_hashtag).mutate());
+            co2Var.s = gl.M(-0.66f);
+            co2Var.w = 0;
+            int M = gl.M(20.0f);
+            int M2 = gl.M(20.0f);
+            co2Var.e = M;
+            co2Var.f = M2;
+            ne0Var.setImageDrawable(co2Var);
+            textView2.setText(ve6.a0(null, null, 2131749090, str));
+            textView.setText(ve6.M0(2131749091, null));
+            return;
+        }
+        bc0 bc0Var = this.d;
+        bc0Var.p(chat);
+        ne0Var.g(chat, bc0Var);
+        StringBuilder l = m00.l(str, "@");
+        l.append(ae2.K(chat, false));
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ve6.a0(null, null, 2131749088, l.toString()));
+        spannableStringBuilder.append((CharSequence) "  d");
+        kh4 kh4Var = new kh4(8);
+        kh4Var.f = ctb.w0(null, ctb.Ck, false);
+        kh4Var.n = false;
+        spannableStringBuilder.setSpan(kh4Var, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 0);
+        textView2.setText(spannableStringBuilder);
+        textView.setText(ve6.M0(2131749089, null));
+    }
 
-    boolean d();
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    }
 
-    boolean f();
+    @Override // vsb
+    public final void updateColors() {
+        try {
+            ShapeDrawable shapeDrawable = this.a;
+            if (shapeDrawable != null) {
+                ctb.A1(ctb.v0(ctb.Fi, this.b), shapeDrawable);
+                ne0 ne0Var = this.c;
+                if (ne0Var != null) {
+                    ne0Var.invalidate();
+                }
+            }
+        } catch (Exception e) {
+            ae4.g(e, true);
+        }
+    }
 
-    boolean g();
-
-    int getButtonsGlassBackgroundColor();
-
-    bl0 getButtonsGlassColorProvider();
-
-    int getMenuAnchorTint();
-
-    int getMenuDimAlpha();
-
-    int getMenuExtraBelow();
-
-    bl0 getMenuGlassColorProvider();
-
-    View getMenuHostView();
-
-    int getMenuMaxHeight();
-
-    trb getMenuResourcesProvider();
-
-    int getMenuRise();
-
-    View getMenuView();
-
-    mpa getOpenMenuOverlay();
-
-    boolean h();
-
-    jl0 i(mpa mpaVar);
-
-    void setMenuGlassFrostedProgress(float f);
+    @Override // vsb
+    public final void addColorKeys(HashSet hashSet) {
+    }
 }

@@ -1,25 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public abstract class c11 {
-    public static final sj1 a = new sj1(-1, null, null, 0);
-    public static final int b = i4f.b(32, 12, "kotlinx.coroutines.bufferedChannel.segmentSize");
-    public static final int c = i4f.b(10000, 12, "kotlinx.coroutines.bufferedChannel.expandBufferCompletionWaitIterations");
-    public static final sy5 d = new sy5("BUFFERED", (byte) 1);
-    public static final sy5 e = new sy5("SHOULD_BUFFER", (byte) 1);
-    public static final sy5 f = new sy5("S_RESUMING_BY_RCV", (byte) 1);
-    public static final sy5 g = new sy5("RESUMING_BY_EB", (byte) 1);
-    public static final sy5 h = new sy5("POISONED", (byte) 1);
-    public static final sy5 i = new sy5("DONE_RCV", (byte) 1);
-    public static final sy5 j = new sy5("INTERRUPTED_SEND", (byte) 1);
-    public static final sy5 k = new sy5("INTERRUPTED_RCV", (byte) 1);
-    public static final sy5 l = new sy5("CHANNEL_CLOSED", (byte) 1);
-    public static final sy5 m = new sy5("SUSPEND", (byte) 1);
-    public static final sy5 n = new sy5("SUSPEND_NO_WAITER", (byte) 1);
-    public static final sy5 o = new sy5("FAILED", (byte) 1);
-    public static final sy5 p = new sy5("NO_RECEIVE_RESULT", (byte) 1);
-    public static final sy5 q = new sy5("CLOSE_HANDLER_CLOSED", (byte) 1);
-    public static final sy5 r = new sy5("CLOSE_HANDLER_INVOKED", (byte) 1);
-    public static final sy5 s = new sy5("NO_CLOSE_CAUSE", (byte) 1);
+import org.telegram.messenger.beta.R;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class c11 extends h11 {
+    @Override // h11
+    public final float a() {
+        return 0.3f;
+    }
+
+    @Override // h11
+    public final int b() {
+        return -10742;
+    }
+
+    @Override // h11
+    public final float c() {
+        return 0.5f;
+    }
+
+    @Override // h11
+    public final int d() {
+        return R.raw.photo_marker;
+    }
+
+    @Override // h11
+    public final float e() {
+        return 0.45f;
+    }
+
+    @Override // h11
+    public final float f() {
+        return 0.4f;
+    }
+
+    @Override // h11
+    public final float g() {
+        return 1.5f;
+    }
+
+    @Override // h11
+    public final float j() {
+        return 0.04f;
+    }
+
+    @Override // h11
+    public final int k() {
+        return R.drawable.paint_elliptical_brush;
+    }
 }

@@ -1,86 +1,100 @@
 // default package
 
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import java.util.HashSet;
+import java.util.Random;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class bka extends b84 {
-    public final jqa X;
-    public final /* synthetic */ aka Y;
-    public final /* synthetic */ yma Z;
+public final class bka extends View implements vsb {
+    public Random a;
+    public Paint b;
+    public Paint c;
+    public Paint d;
+    public Paint e;
+    public float f;
+    public float h;
+    public float n;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bka(yma ymaVar, aka akaVar) {
-        super(100, false);
-        this.Z = ymaVar;
-        this.Y = akaVar;
-        this.X = new jqa();
-    }
-
-    @Override // b84
-    public final jqa B1(int i) {
-        int i2;
-        int i3;
-        xa9 adapter = this.Y.h.getAdapter();
-        yma ymaVar = this.Z;
-        nma[] nmaVarArr = ymaVar.w1;
-        TLRPC.Document F0 = (adapter != ymaVar.R || nmaVarArr[5].a.isEmpty()) ? null : ((a77) nmaVarArr[5].a.get(i)).F0();
-        jqa jqaVar = this.X;
-        jqaVar.b = 100.0f;
-        jqaVar.a = 100.0f;
-        if (F0 != null) {
-            TLRPC.PhotoSize x = zc4.x(F0.thumbs, 90, false, null, false);
-            if (x != null && (i2 = x.w) != 0 && (i3 = x.h) != 0) {
-                jqaVar.a = i2;
-                jqaVar.b = i3;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float f;
+        Paint paint = this.c;
+        Paint paint2 = this.b;
+        super.onDraw(canvas);
+        canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), nr7.d4, 31);
+        float f2 = 3.0f;
+        int measuredWidth = (getMeasuredWidth() / 2) - gl.M(3.0f);
+        int M = gl.M(1.0f) + ((gl.M(1.0f) + measuredWidth) * 7);
+        q53 q53Var = q53.g;
+        float f3 = this.f;
+        float interpolation = q53Var.getInterpolation(f3 > 0.4f ? (f3 - 0.4f) / 0.6f : 0.0f);
+        float f4 = (this.n * interpolation) + ((1.0f - interpolation) * this.h);
+        canvas.save();
+        canvas.translate(0.0f, (-mm9.f(4.0f, getMeasuredHeight(), M)) * f4);
+        int i = 0;
+        for (int i2 = 7; i < i2; i2 = 7) {
+            int M2 = ((gl.M(1.0f) + measuredWidth) * i) + gl.M(f2);
+            RectF rectF = gl.P;
+            float f5 = M2;
+            float f6 = M2 + measuredWidth;
+            rectF.set(0.0f, f5, measuredWidth, f6);
+            canvas.drawRoundRect(rectF, gl.M(2.0f), gl.M(2.0f), paint2);
+            rectF.set(gl.M(1.0f) + measuredWidth, f5, mm9.v(1.0f, measuredWidth, measuredWidth), f6);
+            canvas.drawRoundRect(rectF, gl.M(2.0f), gl.M(2.0f), paint2);
+            i++;
+            f2 = f2;
+        }
+        float f7 = f2;
+        canvas.restore();
+        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), gl.M(4.0f), this.d);
+        canvas.translate(0.0f, getMeasuredHeight() - gl.M(4.0f));
+        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), gl.M(4.0f), this.e);
+        canvas.restore();
+        float measuredHeight = ((getMeasuredHeight() - gl.M(21.0f)) * f4) + gl.M(f7);
+        RectF rectF2 = gl.P;
+        rectF2.set(getMeasuredWidth() - gl.M(f7), measuredHeight, getMeasuredWidth(), gl.M(15.0f) + measuredHeight);
+        canvas.drawRoundRect(rectF2, gl.M(1.5f), gl.M(1.5f), paint);
+        float centerY = rectF2.centerY();
+        float M3 = gl.M(0.5f) + measuredWidth;
+        rectF2.set(M3 - gl.M(8.0f), centerY - gl.M(f7), M3 + gl.M(8.0f), centerY + gl.M(f7));
+        canvas.drawRoundRect(rectF2, gl.M(f7), gl.M(f7), paint);
+        float f8 = this.f + 0.016f;
+        this.f = f8;
+        if (f8 > 1.0f) {
+            this.h = this.n;
+            float abs = Math.abs(this.a.nextInt() % 1001) / 1000.0f;
+            this.n = abs;
+            if (abs > this.h) {
+                f = abs + 0.3f;
+                this.n = f;
+            } else {
+                f = abs - 0.3f;
+                this.n = f;
             }
-            ArrayList<TLRPC.DocumentAttribute> arrayList = F0.attributes;
-            for (int i4 = 0; i4 < arrayList.size(); i4++) {
-                TLRPC.DocumentAttribute documentAttribute = arrayList.get(i4);
-                if ((documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute instanceof TLRPC.TL_documentAttributeVideo)) {
-                    jqaVar.a = documentAttribute.w;
-                    jqaVar.b = documentAttribute.h;
-                    break;
-                }
-            }
+            this.n = Math.max(0.0f, Math.min(1.0f, f));
+            this.f = 0.0f;
         }
-        return jqaVar;
+        invalidate();
     }
 
-    @Override // u75, fb9
-    public final void S(xh2 xh2Var, rb9 rb9Var, View view, v4 v4Var) {
-        super.S(xh2Var, rb9Var, view, v4Var);
-        AccessibilityNodeInfo accessibilityNodeInfo = v4Var.a;
-        AccessibilityNodeInfo.CollectionItemInfo collectionItemInfo = accessibilityNodeInfo.getCollectionItemInfo();
-        o15 o15Var = collectionItemInfo != null ? new o15(collectionItemInfo) : null;
-        if (o15Var != null) {
-            AccessibilityNodeInfo.CollectionItemInfo collectionItemInfo2 = (AccessibilityNodeInfo.CollectionItemInfo) o15Var.a;
-            if (collectionItemInfo2.isHeading()) {
-                accessibilityNodeInfo.setCollectionItemInfo(AccessibilityNodeInfo.CollectionItemInfo.obtain(collectionItemInfo2.getRowIndex(), collectionItemInfo2.getRowSpan(), collectionItemInfo2.getColumnIndex(), collectionItemInfo2.getColumnSpan(), false));
-            }
+    @Override // vsb
+    public final void updateColors() {
+        try {
+            Paint paint = this.b;
+            int i = ctb.gg;
+            paint.setColor(yn2.o(ctb.w0(null, i, false), 76));
+            this.c.setColor(ctb.w0(null, i, false));
+            invalidate();
+        } catch (Exception e) {
+            ae4.g(e, true);
         }
     }
 
-    @Override // e76
-    public final void y0(rb9 rb9Var, int[] iArr) {
-        super.y0(rb9Var, iArr);
-        aka akaVar = this.Y;
-        int i = akaVar.F;
-        if (i == 0 || yma.j0(i)) {
-            iArr[1] = Math.max(iArr[1], dna.a(1) << 1);
-        } else if (akaVar.F == 1) {
-            iArr[1] = Math.max(iArr[1], hl.M(56.0f) << 1);
-        }
-    }
-
-    @Override // fb9
-    public final int z() {
-        if (this.Y.h.getAdapter() != this.Z.R) {
-            return 0;
-        }
-        return A();
+    @Override // vsb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

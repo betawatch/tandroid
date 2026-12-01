@@ -1,47 +1,133 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
 public abstract class iye {
-    public static jj8 a(jj8 jj8Var, jj8 jj8Var2) {
-        if (jj8Var != null) {
-            ml4 ml4Var = jj8Var.a;
-            if (jj8Var2 != null) {
-                ij8 ij8Var = new ij8();
-                for (int i = 0; i < ml4Var.a.size(); i++) {
-                    if (jj8Var2.a(ml4Var.a(i))) {
-                        ij8Var.a.b(ml4Var.a(i));
+    /* JADX WARN: Removed duplicated region for block: B:23:0x0077 A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x0076 A[RETURN] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static int a(int i, CharSequence charSequence) {
+        char charAt;
+        if (i >= charSequence.length()) {
+            return -1;
+        }
+        if (charSequence.charAt(i) == '<') {
+            while (true) {
+                i++;
+                if (i >= charSequence.length() || (charAt = charSequence.charAt(i)) == '\n' || charAt == '<') {
+                    break;
+                }
+                if (charAt == '>') {
+                    return i + 1;
+                }
+                if (charAt == '\\') {
+                    int i2 = i + 1;
+                    if (b1f.a(i2, charSequence)) {
+                        i = i2;
                     }
                 }
-                return ij8Var.b();
             }
+            return -1;
         }
-        return jj8.b;
+        int i3 = 0;
+        int i4 = i;
+        while (i4 < charSequence.length()) {
+            char charAt2 = charSequence.charAt(i4);
+            if (charAt2 == 0 || charAt2 == ' ') {
+                if (i4 != i) {
+                    return i4;
+                }
+                return -1;
+            }
+            if (charAt2 == '\\') {
+                int i5 = i4 + 1;
+                if (b1f.a(i5, charSequence)) {
+                    i4 = i5;
+                }
+            } else if (charAt2 == '(') {
+                i3++;
+                if (i3 > 32) {
+                    return -1;
+                }
+            } else if (charAt2 != ')') {
+                if (Character.isISOControl(charAt2)) {
+                    if (i4 != i) {
+                    }
+                }
+            } else {
+                if (i3 == 0) {
+                    return i4;
+                }
+                i3--;
+            }
+            i4++;
+        }
+        return charSequence.length();
     }
 
-    public static void b(nj8 nj8Var, dz6 dz6Var) {
-        int i = dz6Var.b;
-        long j = dz6Var.c;
-        sq5 sq5Var = dz6Var.a;
-        if (i == -1) {
-            if (nj8Var.m0(20)) {
-                nj8Var.N0(sq5Var);
-                return;
-            } else {
-                if (sq5Var.isEmpty()) {
-                    return;
+    public static int b(int i, CharSequence charSequence) {
+        while (i < charSequence.length()) {
+            switch (charSequence.charAt(i)) {
+                case nr7.b1 /* 91 */:
+                    return -1;
+                case nr7.c1 /* 92 */:
+                    int i2 = i + 1;
+                    if (!b1f.a(i2, charSequence)) {
+                        break;
+                    } else {
+                        i = i2;
+                        break;
+                    }
+                case nr7.d1 /* 93 */:
+                    return i;
+            }
+            i++;
+        }
+        return charSequence.length();
+    }
+
+    public static int c(int i, CharSequence charSequence) {
+        if (i >= charSequence.length()) {
+            return -1;
+        }
+        char charAt = charSequence.charAt(i);
+        char c = '\"';
+        if (charAt != '\"') {
+            c = '\'';
+            if (charAt != '\'') {
+                if (charAt != '(') {
+                    return -1;
                 }
-                nj8Var.D0((lv6) sq5Var.get(0));
-                return;
+                c = ')';
             }
         }
-        if (nj8Var.m0(20)) {
-            nj8Var.T(sq5Var, dz6Var.b, j);
-        } else {
-            if (sq5Var.isEmpty()) {
-                return;
-            }
-            nj8Var.r((lv6) sq5Var.get(0), j);
+        int d = d(charSequence, i + 1, c);
+        if (d != -1 && d < charSequence.length() && charSequence.charAt(d) == c) {
+            return d + 1;
         }
+        return -1;
+    }
+
+    public static int d(CharSequence charSequence, int i, char c) {
+        while (i < charSequence.length()) {
+            char charAt = charSequence.charAt(i);
+            if (charAt == '\\') {
+                int i2 = i + 1;
+                if (b1f.a(i2, charSequence)) {
+                    i = i2;
+                    i++;
+                }
+            }
+            if (charAt == c) {
+                return i;
+            }
+            if (c == ')' && charAt == '(') {
+                return -1;
+            }
+            i++;
+        }
+        return charSequence.length();
     }
 }

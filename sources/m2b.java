@@ -1,36 +1,49 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.style.ReplacementSpan;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class m2b extends ReplacementSpan {
-    public final Paint a;
-    public final mob b;
-    public final /* synthetic */ int c;
+public final /* synthetic */ class m2b implements z94, spa {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ l4b b;
 
-    public m2b(int i, String str) {
-        this.c = i;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setColor(xrb.p1(0.1f, i));
-        this.b = new mob(str, 13.0f, hl.o());
+    public /* synthetic */ m2b(l4b l4bVar, byte b) {
+        this.a = b;
+        this.b = l4bVar;
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        RectF rectF = hl.P;
-        rectF.set(f, (r12 - hl.M(20.0f)) / 2.0f, hl.M(12.0f) + f + this.b.c, (hl.M(20.0f) + r12) / 2.0f);
-        canvas.drawRoundRect(rectF, hl.M(4.0f), hl.M(4.0f), this.a);
-        int i6 = this.c;
-        this.b.c(f + hl.M(6.0f), (i3 + i5) / 2.0f, 1.0f, i6, canvas);
+    @Override // z94
+    public final void D(float f, int i) {
+        byte b = this.a;
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return (int) (hl.M(12.0f) + this.b.c);
+    @Override // spa
+    public final int b() {
+        return this.b.b0;
+    }
+
+    @Override // z94
+    public final void v(int i, float f, float f2, aa4 aa4Var) {
+        byte b = this.a;
+        l4b l4bVar = this.b;
+        switch (b) {
+            case 0:
+                l4bVar.r1();
+                break;
+            case 1:
+                l4bVar.r1();
+                break;
+            default:
+                l4bVar.X.setAlpha(f);
+                break;
+        }
+    }
+
+    private final void a(float f, int i) {
+    }
+
+    private final void c(float f, int i) {
+    }
+
+    private final void d(float f, int i) {
     }
 }

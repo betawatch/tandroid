@@ -1,31 +1,82 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import android.view.View;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class dq1 implements hq7 {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ nr6 b;
-    public final /* synthetic */ cv1 c;
-    public final /* synthetic */ cv1 d;
+public final class dq1 implements View.OnTouchListener {
+    public final /* synthetic */ byte a;
+    public final int[] b;
+    public final /* synthetic */ Rect c;
+    public final /* synthetic */ Object d;
 
-    public dq1(cv1 cv1Var, int i, nr6 nr6Var, cv1 cv1Var2) {
-        this.d = cv1Var;
-        this.a = i;
-        this.b = nr6Var;
-        this.c = cv1Var2;
+    public dq1(jc5 jc5Var, Rect rect) {
+        this.a = (byte) 1;
+        this.d = jc5Var;
+        this.c = rect;
+        this.b = new int[2];
     }
 
-    @Override // hq7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3;
-        int i4 = lq7.C;
-        if (i == i4 && ((Integer) objArr[10]).intValue() == this.a) {
-            this.b.run();
-            hl.e3(new cq1(this.c, i, i2, objArr, (byte) 0), 50L);
-            i3 = ((e) this.d).currentAccount;
-            lq7.f(i3).n(this, i4);
+    @Override // android.view.View.OnTouchListener
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        nb5 nb5Var;
+        byte b = this.a;
+        Object obj = this.d;
+        int[] iArr = this.b;
+        Rect rect = this.c;
+        switch (b) {
+            case 0:
+                ov1 ov1Var = (ov1) obj;
+                if (motionEvent.getActionMasked() != 0) {
+                    if (motionEvent.getActionMasked() == 4) {
+                        ov1Var.L5(true);
+                        break;
+                    }
+                } else {
+                    m8 m8Var = ov1Var.i9;
+                    if (m8Var != null && m8Var.isShowing()) {
+                        View contentView = ov1Var.i9.getContentView();
+                        contentView.getLocationInWindow(iArr);
+                        int i = iArr[0];
+                        rect.set(i, iArr[1], contentView.getMeasuredWidth() + i, contentView.getMeasuredHeight() + iArr[1]);
+                        if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                            ov1Var.L5(true);
+                            break;
+                        }
+                    }
+                }
+                break;
+            default:
+                jc5 jc5Var = (jc5) obj;
+                if (motionEvent.getActionMasked() != 0) {
+                    if (motionEvent.getActionMasked() == 4 && (nb5Var = jc5Var.Q4) != null && nb5Var.isShowing()) {
+                        jc5Var.Q4.dismiss();
+                        break;
+                    }
+                } else {
+                    nb5 nb5Var2 = jc5Var.Q4;
+                    if (nb5Var2 != null && nb5Var2.isShowing()) {
+                        View contentView2 = jc5Var.Q4.getContentView();
+                        contentView2.getLocationInWindow(iArr);
+                        int i2 = iArr[0];
+                        rect.set(i2, iArr[1], contentView2.getMeasuredWidth() + i2, contentView2.getMeasuredHeight() + iArr[1]);
+                        if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                            jc5Var.Q4.dismiss();
+                            break;
+                        }
+                    }
+                }
+                break;
         }
+        return false;
+    }
+
+    public dq1(ov1 ov1Var, Rect rect) {
+        this.a = (byte) 0;
+        this.d = ov1Var;
+        this.c = rect;
+        this.b = new int[2];
     }
 }

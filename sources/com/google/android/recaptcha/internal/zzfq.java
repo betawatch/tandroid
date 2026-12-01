@@ -2,9 +2,9 @@ package com.google.android.recaptcha.internal;
 
 import com.google.android.recaptcha.RecaptchaAction;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-final class zzfq extends vjb implements kt4 {
+final class zzfq extends alb implements hu4 {
     Object zza;
     double zzb;
     int zzc;
@@ -15,24 +15,24 @@ final class zzfq extends vjb implements kt4 {
     private /* synthetic */ Object zzh;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzfq(zzgb zzgbVar, long j, String str, RecaptchaAction recaptchaAction, kx2 kx2Var) {
-        super(2, kx2Var);
+    public zzfq(zzgb zzgbVar, long j, String str, RecaptchaAction recaptchaAction, dy2 dy2Var) {
+        super(2, dy2Var);
         this.zzd = zzgbVar;
         this.zze = j;
         this.zzf = str;
         this.zzg = recaptchaAction;
     }
 
-    @Override // qf0
-    public final kx2 create(Object obj, kx2 kx2Var) {
-        zzfq zzfqVar = new zzfq(this.zzd, this.zze, this.zzf, this.zzg, kx2Var);
+    @Override // ag0
+    public final dy2 create(Object obj, dy2 dy2Var) {
+        zzfq zzfqVar = new zzfq(this.zzd, this.zze, this.zzf, this.zzg, dy2Var);
         zzfqVar.zzh = obj;
         return zzfqVar;
     }
 
-    @Override // kt4
+    @Override // hu4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzfq) create((zzhk) obj, (kx2) obj2)).invokeSuspend(edc.a);
+        return ((zzfq) create((zzhk) obj, (dy2) obj2)).invokeSuspend(jec.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:20:0x011e, code lost:
@@ -45,7 +45,7 @@ final class zzfq extends vjb implements kt4 {
     /* JADX WARN: Removed duplicated region for block: B:38:0x00d2  */
     /* JADX WARN: Removed duplicated region for block: B:43:0x00c0  */
     /* JADX WARN: Removed duplicated region for block: B:48:0x0094  */
-    @Override // qf0
+    @Override // ag0
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -67,11 +67,11 @@ final class zzfq extends vjb implements kt4 {
         Object zzo;
         zzyg zzygVar2;
         int i = this.zzc;
-        gy2 gy2Var = gy2.a;
+        zy2 zy2Var = zy2.a;
         try {
             switch (i) {
                 case 0:
-                    e2f.b(obj);
+                    l3f.b(obj);
                     zzhkVar = (zzhk) this.zzh;
                     zzgb zzgbVar = this.zzd;
                     long j = this.zze;
@@ -79,13 +79,13 @@ final class zzfq extends vjb implements kt4 {
                     this.zza = zzhkVar;
                     this.zzc = 1;
                     obj = new zzhg(new zzfu(zzgbVar, j, null));
-                    if (obj != gy2Var) {
+                    if (obj != zy2Var) {
                         zzhkVar2 = zzhkVar;
                         this.zzh = zzhkVar2;
                         this.zza = null;
                         this.zzc = 2;
                         obj = ((zzhg) obj).zza(zzhkVar, this);
-                        if (obj != gy2Var) {
+                        if (obj != zy2Var) {
                             zzhkVar3 = zzhkVar2;
                             double longValue = ((Number) obj).longValue();
                             zzfpVar = this.zzd.zza;
@@ -97,14 +97,14 @@ final class zzfq extends vjb implements kt4 {
                             this.zzb = d;
                             this.zzc = 3;
                             obj = zzfpVar.zzl(str, (long) d2, this);
-                            if (obj != gy2Var) {
+                            if (obj != zy2Var) {
                                 zzhkVar4 = zzhkVar3;
                                 this.zzh = zzhkVar4;
                                 this.zza = null;
                                 this.zzb = d;
                                 this.zzc = 4;
                                 obj = ((zzhf) obj).zza(zzhkVar3, this);
-                                if (obj != gy2Var) {
+                                if (obj != zy2Var) {
                                     zzhkVar5 = zzhkVar4;
                                     zzxx zzxxVar = (zzxx) obj;
                                     zzgb zzgbVar2 = this.zzd;
@@ -120,13 +120,13 @@ final class zzfq extends vjb implements kt4 {
                                     this.zza = zzhkVar5;
                                     this.zzc = 5;
                                     obj = zzfpVar3.zzm(zzk, (long) d, this);
-                                    if (obj != gy2Var) {
+                                    if (obj != zy2Var) {
                                         zzhkVar6 = zzhkVar5;
                                         this.zzh = zzhkVar6;
                                         this.zza = null;
                                         this.zzc = 6;
                                         obj = ((zzhf) obj).zza(zzhkVar5, this);
-                                        if (obj != gy2Var) {
+                                        if (obj != zy2Var) {
                                             zzhkVar7 = zzhkVar6;
                                             zzygVar = (zzyg) obj;
                                             zzfpVar4 = this.zzd.zza;
@@ -141,21 +141,21 @@ final class zzfq extends vjb implements kt4 {
                             }
                         }
                     }
-                    return gy2Var;
+                    return zy2Var;
                 case 1:
                     zzhkVar = (zzhk) this.zza;
                     zzhkVar2 = (zzhk) this.zzh;
-                    e2f.b(obj);
+                    l3f.b(obj);
                     this.zzh = zzhkVar2;
                     this.zza = null;
                     this.zzc = 2;
                     obj = ((zzhg) obj).zza(zzhkVar, this);
-                    if (obj != gy2Var) {
+                    if (obj != zy2Var) {
                     }
-                    return gy2Var;
+                    return zy2Var;
                 case 2:
                     zzhkVar3 = (zzhk) this.zzh;
-                    e2f.b(obj);
+                    l3f.b(obj);
                     double longValue2 = ((Number) obj).longValue();
                     zzfpVar = this.zzd.zza;
                     String str2 = this.zzf;
@@ -166,26 +166,26 @@ final class zzfq extends vjb implements kt4 {
                     this.zzb = d;
                     this.zzc = 3;
                     obj = zzfpVar.zzl(str2, (long) d22, this);
-                    if (obj != gy2Var) {
+                    if (obj != zy2Var) {
                     }
-                    return gy2Var;
+                    return zy2Var;
                 case 3:
                     d = this.zzb;
                     zzhkVar3 = (zzhk) this.zza;
                     zzhkVar4 = (zzhk) this.zzh;
-                    e2f.b(obj);
+                    l3f.b(obj);
                     this.zzh = zzhkVar4;
                     this.zza = null;
                     this.zzb = d;
                     this.zzc = 4;
                     obj = ((zzhf) obj).zza(zzhkVar3, this);
-                    if (obj != gy2Var) {
+                    if (obj != zy2Var) {
                     }
-                    return gy2Var;
+                    return zy2Var;
                 case 4:
                     d = this.zzb;
                     zzhkVar5 = (zzhk) this.zzh;
-                    e2f.b(obj);
+                    l3f.b(obj);
                     zzxx zzxxVar2 = (zzxx) obj;
                     zzgb zzgbVar22 = this.zzd;
                     zzfpVar2 = zzgbVar22.zza;
@@ -199,23 +199,23 @@ final class zzfq extends vjb implements kt4 {
                     this.zza = zzhkVar5;
                     this.zzc = 5;
                     obj = zzfpVar3.zzm(zzk2, (long) d, this);
-                    if (obj != gy2Var) {
+                    if (obj != zy2Var) {
                     }
-                    return gy2Var;
+                    return zy2Var;
                 case 5:
                     zzhkVar5 = (zzhk) this.zza;
                     zzhkVar6 = (zzhk) this.zzh;
-                    e2f.b(obj);
+                    l3f.b(obj);
                     this.zzh = zzhkVar6;
                     this.zza = null;
                     this.zzc = 6;
                     obj = ((zzhf) obj).zza(zzhkVar5, this);
-                    if (obj != gy2Var) {
+                    if (obj != zy2Var) {
                     }
-                    return gy2Var;
+                    return zy2Var;
                 case 6:
                     zzhkVar7 = (zzhk) this.zzh;
-                    e2f.b(obj);
+                    l3f.b(obj);
                     zzygVar = (zzyg) obj;
                     zzfpVar4 = this.zzd.zza;
                     this.zzh = zzygVar;
@@ -226,20 +226,20 @@ final class zzfq extends vjb implements kt4 {
                 case 7:
                     zzhkVar7 = (zzhk) this.zza;
                     zzyg zzygVar3 = (zzyg) this.zzh;
-                    e2f.b(obj);
+                    l3f.b(obj);
                     zzo = obj;
                     zzygVar = zzygVar3;
                     this.zzh = zzygVar;
                     this.zza = null;
                     this.zzc = 8;
-                    if (zzhj.zzb(zzhkVar7, (zzhf) zzo, this) != gy2Var) {
+                    if (zzhj.zzb(zzhkVar7, (zzhf) zzo, this) != zy2Var) {
                         zzygVar2 = zzygVar;
                         return zzygVar2.zzj();
                     }
-                    return gy2Var;
+                    return zy2Var;
                 default:
                     zzygVar2 = (zzyg) this.zzh;
-                    e2f.b(obj);
+                    l3f.b(obj);
                     return zzygVar2.zzj();
             }
         } catch (zzcg e) {

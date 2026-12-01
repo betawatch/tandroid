@@ -1,19 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class kp3 implements Runnable {
-    public final boolean a;
-    public final ap5 b;
+import android.os.SystemClock;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import android.text.style.UpdateAppearance;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public kp3(int i, ap5 ap5Var) {
-        this.a = i;
-        this.b = ap5Var;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class kp3 extends CharacterStyle implements UpdateAppearance {
+    public long a;
+
+    public final float a(long j) {
+        if (this.a == 0) {
+            return 0.5f;
+        }
+        return (op3.b(Math.max(0.0f, Math.min(1.0f, (j - r0) / 300.0f))) * 0.5f) + 0.5f;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        this.b.run();
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setAlpha((int) (a(SystemClock.uptimeMillis()) * textPaint.getAlpha()));
     }
 }

@@ -1,20 +1,39 @@
 // default package
 
-import android.graphics.RectF;
-import java.util.HashMap;
-import org.telegram.tgnet.ConnectionsManager;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
 public final class uz1 {
-    public long c;
-    public long d;
-    public int e;
-    public float[] i;
-    public final RectF a = new RectF();
-    public final RectF b = new RectF();
-    public int f = ConnectionsManager.DEFAULT_DATACENTER_ID;
-    public int g = ConnectionsManager.DEFAULT_DATACENTER_ID;
-    public int h = -1;
-    public final HashMap j = new HashMap();
+    public static final uz1 a;
+    public static final uz1 b;
+    public static final uz1 c;
+    public static final uz1 d;
+    public static final uz1 e;
+    public static final uz1 f;
+    public static final /* synthetic */ uz1[] h;
+
+    static {
+        uz1 uz1Var = new uz1("VOICE", 0);
+        a = uz1Var;
+        uz1 uz1Var2 = new uz1("VIDEO", 1);
+        b = uz1Var2;
+        uz1 uz1Var3 = new uz1("STICKER", 2);
+        c = uz1Var3;
+        uz1 uz1Var4 = new uz1("KEYBOARD", 3);
+        d = uz1Var4;
+        uz1 uz1Var5 = new uz1("SMILE", 4);
+        e = uz1Var5;
+        uz1 uz1Var6 = new uz1("GIF", 5);
+        f = uz1Var6;
+        h = new uz1[]{uz1Var, uz1Var2, uz1Var3, uz1Var4, uz1Var5, uz1Var6};
+    }
+
+    public static uz1 valueOf(String str) {
+        return (uz1) Enum.valueOf(uz1.class, str);
+    }
+
+    public static uz1[] values() {
+        return (uz1[]) h.clone();
+    }
 }

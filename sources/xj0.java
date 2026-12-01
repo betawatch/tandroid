@@ -1,9 +1,67 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public interface xj0 {
-    da6 I(tv6 tv6Var);
+import android.os.Looper;
+import java.util.concurrent.Executor;
 
-    da6 R(byte[] bArr);
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public class xj0 extends qmc {
+    public Executor b;
+    public vyd c;
+    public tj0 d;
+    public sj0 e;
+    public f50 f;
+    public ni2 g;
+    public wj0 h;
+    public String i;
+    public boolean k;
+    public boolean l;
+    public boolean m;
+    public boolean n;
+    public boolean o;
+    public cn7 p;
+    public cn7 q;
+    public cn7 r;
+    public cn7 s;
+    public cn7 t;
+    public cn7 v;
+    public cn7 x;
+    public cn7 y;
+    public byte j = 0;
+    public boolean u = true;
+    public int w = 0;
+
+    public static void f(cn7 cn7Var, Object obj) {
+        if (Thread.currentThread() == Looper.getMainLooper().getThread()) {
+            cn7Var.i(obj);
+        } else {
+            cn7Var.g(obj);
+        }
+    }
+
+    public final int c() {
+        tj0 tj0Var = this.d;
+        if (tj0Var != null) {
+            return dyd.a(tj0Var, this.e);
+        }
+        return 0;
+    }
+
+    public final void d(int i) {
+        cn7 cn7Var = this.x;
+        if (cn7Var == null) {
+            cn7Var = new cn7();
+            this.x = cn7Var;
+        }
+        f(cn7Var, Integer.valueOf(i));
+    }
+
+    public final void e(boolean z) {
+        cn7 cn7Var = this.t;
+        if (cn7Var == null) {
+            cn7Var = new cn7();
+            this.t = cn7Var;
+        }
+        f(cn7Var, Boolean.valueOf(z));
+    }
 }

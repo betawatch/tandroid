@@ -1,100 +1,134 @@
 // default package
 
-import android.text.TextUtils;
+import android.app.Activity;
+import android.content.Context;
+import android.os.Trace;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteDatabase;
 import org.telegram.messenger.beta.R;
+import org.telegram.messenger.video.VideoPlayerHolderBase;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
+import org.telegram.utils.twidget.z;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class nva implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ sya b;
-    public final /* synthetic */ String c;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ Object c;
 
-    public /* synthetic */ nva(sya syaVar, String str, byte b) {
+    public /* synthetic */ nva(Object obj, long j, byte b) {
         this.a = b;
-        this.b = syaVar;
-        this.c = str;
+        this.c = obj;
+        this.b = j;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        switch (this.a) {
+        byte b = this.a;
+        int i = 0;
+        long j = this.b;
+        Object obj = this.c;
+        switch (b) {
             case 0:
-                sya syaVar = this.b;
-                String str = this.c;
-                n01.w(syaVar.getContext(), ef7.s1(syaVar.a).l4.P1.f + str, false);
-                break;
+                ((y0) obj).a(Long.valueOf(j));
+                return;
             case 1:
-                sya syaVar2 = this.b;
-                String str2 = this.c;
-                n01.w(syaVar2.getContext(), ef7.s1(syaVar2.a).l4.P1.f + str2, false);
-                break;
+                p31.b0((l4b) obj).I(R.raw.stars_topup, ve6.M0(2131750172, null), ve6.H(',', "Gift2Converted", (int) j)).k(true);
+                return;
             case 2:
-                sya syaVar3 = this.b;
-                String str3 = this.c;
-                n01.w(syaVar3.getContext(), ef7.s1(syaVar3.a).l4.P1.f + str3, false);
-                break;
+                p31.b0((v6b) obj).I(R.raw.stars_topup, ve6.M0(2131750172, null), ve6.H(',', "Gift2ConvertedChannel", (int) j)).k(true);
+                return;
             case 3:
-                sya syaVar4 = this.b;
-                String str4 = this.c;
-                n01.w(syaVar4.getContext(), ef7.s1(syaVar4.a).l4.P1.f + str4, false);
-                break;
-            case 4:
-                sya syaVar5 = this.b;
-                String str5 = this.c;
-                long j = syaVar5.S1;
-                syaVar5.f2.setLoading(false);
-                if (!TextUtils.isEmpty(str5)) {
-                    syaVar5.dismiss();
-                    e Q = LaunchActivity.Q();
-                    if (Q != null) {
-                        if (Q instanceof cv1) {
-                            cv1 cv1Var = (cv1) Q;
-                            if (cv1Var.a() == j) {
-                                e31.b0(cv1Var).I(R.raw.gift, xd6.M0(2131744745, null), hl.T2(xd6.a0(null, null, 2131744743, ig3.s(j)))).k(true);
-                                break;
-                            }
-                        }
-                        lq7 f = lq7.f(syaVar5.a);
-                        Long valueOf = Long.valueOf(j);
-                        Boolean bool = Boolean.FALSE;
-                        f.k(6, valueOf, bool);
-                        lq7.f(syaVar5.a).k(5, Long.valueOf(j), bool);
-                        cv1 fa = cv1.fa(j);
-                        fa.whenFullyVisible(new yaa(syaVar5, fa, (byte) 21));
-                        Q.presentFragment(fa);
-                        break;
+                e d0 = v6b.d0(fg7.s1(((dbb) obj).a).M0(Long.valueOf(-j)), true);
+                e Q = LaunchActivity.Q();
+                if (Q != null) {
+                    ugb ugbVar = ugb.H2;
+                    if (ugbVar == null || !ugbVar.d) {
+                        Q.presentFragment(d0);
+                        return;
                     }
-                } else {
-                    syaVar5.A2(0, true, null);
-                    break;
+                    lg0 lg0Var = new lg0();
+                    lg0Var.a = true;
+                    Q.showAsSheet(d0, lg0Var);
+                    return;
                 }
-                break;
+                return;
+            case 4:
+                vi7 vi7Var = ((obb) obj).b;
+                SQLiteDatabase sQLiteDatabase = vi7Var.b;
+                try {
+                    Locale locale = Locale.US;
+                    sQLiteDatabase.executeFast("DELETE FROM stories WHERE dialog_id = " + j).stepThis().dispose();
+                    return;
+                } catch (Throwable th) {
+                    vi7Var.p(th, true);
+                    return;
+                }
             case 5:
-                sya syaVar6 = this.b;
-                hl.g(this.c);
-                w21 k = syaVar6.j().k(false);
-                k.u = true;
-                k.j();
-                break;
+                teb tebVar = (teb) obj;
+                Context context = tebVar.getContext();
+                yeb yebVar = tebVar.a0;
+                e eVar = yebVar.f1;
+                int i2 = yeb.T1;
+                ij.P(context, eVar, yebVar.H0, new u02((Object) tebVar, j, (byte) 11));
+                return;
             case 6:
-                sya syaVar7 = this.b;
-                String str6 = this.c;
-                syaVar7.dismiss();
-                n01.u(syaVar7.getContext(), "https://" + ef7.s1(syaVar7.a).N2 + "/" + str6);
-                break;
+                ugb ugbVar2 = (ugb) obj;
+                pgb pgbVar = ugbVar2.G;
+                if (pgbVar != null) {
+                    pgbVar.f(true);
+                    ugbVar2.G = null;
+                }
+                lgb lgbVar = ugbVar2.y;
+                pgb b2 = lgbVar != null ? lgbVar.b(j) : null;
+                ugbVar2.G = b2;
+                if (b2 != null) {
+                    ugbVar2.K = b2.a;
+                    ugbVar2.r.c();
+                    hgb hgbVar = ugbVar2.i0;
+                    boolean z = ugbVar2.K;
+                    if (!z && z) {
+                        i = -14737633;
+                    }
+                    hgbVar.setBackgroundColor(i);
+                    ugbVar2.I.set(ugbVar2.G.c);
+                    pgb pgbVar2 = ugbVar2.G;
+                    ugbVar2.H = pgbVar2.b;
+                    pgbVar2.e();
+                    if (vja.o() > 1) {
+                        mb6.e(360928);
+                    }
+                }
+                ugbVar2.y = null;
+                Activity activity = ugbVar2.b;
+                if (activity instanceof LaunchActivity) {
+                    ((LaunchActivity) activity).y0.post(new dfb(ugbVar2, (byte) 6));
+                    return;
+                } else {
+                    ugbVar2.p(true);
+                    return;
+                }
             case 7:
-                sya syaVar8 = this.b;
-                String str7 = this.c;
-                n01.w(syaVar8.getContext(), ef7.s1(syaVar8.a).l4.P1.f + str7, false);
-                break;
+                gxb gxbVar = ((nxb) obj).a;
+                if (gxbVar != null) {
+                    gxbVar.C(j, false);
+                    return;
+                }
+                return;
+            case 8:
+                ((VideoPlayerHolderBase) obj).lambda$seekTo$11(j);
+                return;
             default:
-                sya syaVar9 = this.b;
-                String str8 = this.c;
-                n01.w(syaVar9.getContext(), ef7.s1(syaVar9.a).l4.P1.f + str8, false);
-                break;
+                z zVar = (z) obj;
+                Trace.beginSection("WidgetSandbox:Destroy");
+                try {
+                    zVar.c.d(j);
+                    return;
+                } finally {
+                    Trace.endSection();
+                }
         }
     }
 }

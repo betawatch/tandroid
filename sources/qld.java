@@ -1,445 +1,92 @@
 // default package
 
-import android.content.Context;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageInfo;
-import android.content.pm.PackageManager;
-import android.content.res.AssetManager;
-import android.os.Build;
-import android.util.Log;
-import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
-import java.io.DataInputStream;
-import java.io.DataOutputStream;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
-import java.io.IOException;
 import java.util.Arrays;
-import java.util.concurrent.Executor;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class qld {
-    public static final hof a = new hof(23);
+public enum qld {
+    b(-999),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF18(-3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF27(-2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF36(-1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF44(0),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF52(1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF60(2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF70(3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF83(4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF96(5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF109(6),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF122(7),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF133(8),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF148(11),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF163(12);
 
-    public static void a(PackageInfo packageInfo, File file) {
-        try {
-            DataOutputStream dataOutputStream = new DataOutputStream(new FileOutputStream(new File(file, "profileinstaller_profileWrittenFor_lastUpdateTime.dat")));
-            try {
-                dataOutputStream.writeLong(packageInfo.lastUpdateTime);
-                dataOutputStream.close();
-            } finally {
-            }
-        } catch (IOException unused) {
-        }
-    }
+    public static final atd c;
+    public final int a;
 
     /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:101:0x01bf A[ADDED_TO_REGION] */
-    /* JADX WARN: Removed duplicated region for block: B:104:0x0202  */
-    /* JADX WARN: Removed duplicated region for block: B:106:0x01c5 A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0070  */
-    /* JADX WARN: Removed duplicated region for block: B:131:0x020c  */
-    /* JADX WARN: Removed duplicated region for block: B:133:0x0279  */
-    /* JADX WARN: Removed duplicated region for block: B:134:0x0210  */
-    /* JADX WARN: Removed duplicated region for block: B:197:0x00fa A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:41:0x028e A[ADDED_TO_REGION] */
-    /* JADX WARN: Removed duplicated region for block: B:60:0x0147  */
-    /* JADX WARN: Removed duplicated region for block: B:71:0x0191  */
-    /* JADX WARN: Removed duplicated region for block: B:75:0x01ad  */
-    /* JADX WARN: Removed duplicated region for block: B:76:0x0163 A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    /* JADX WARN: Type inference failed for: r6v11 */
-    /* JADX WARN: Type inference failed for: r6v22 */
-    /* JADX WARN: Type inference failed for: r6v6 */
-    /* JADX WARN: Type inference failed for: r6v7 */
-    /* JADX WARN: Type inference failed for: r6v8 */
-    /* JADX WARN: Type inference failed for: r6v9 */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static void b(Context context, Executor executor, by8 by8Var, boolean z) {
-        boolean z2;
-        FileInputStream fileInputStream;
-        byte[] bArr;
-        ?? r6;
-        lf3[] lf3VarArr;
-        lf3[] lf3VarArr2;
-        lf3[] lf3VarArr3;
-        byte[] bArr2;
-        ?? r62;
-        boolean z3;
-        boolean z4;
-        ByteArrayOutputStream byteArrayOutputStream;
-        int i;
-        kf3 kf3Var;
-        FileInputStream a2;
-        boolean z5;
-        Context applicationContext = context.getApplicationContext();
-        String packageName = applicationContext.getPackageName();
-        ApplicationInfo applicationInfo = applicationContext.getApplicationInfo();
-        AssetManager assets = applicationContext.getAssets();
-        String name = new File(applicationInfo.sourceDir).getName();
-        try {
-            PackageInfo packageInfo = context.getPackageManager().getPackageInfo(packageName, 0);
-            File filesDir = context.getFilesDir();
-            if (!z) {
-                File file = new File(filesDir, "profileinstaller_profileWrittenFor_lastUpdateTime.dat");
-                if (file.exists()) {
-                    try {
-                        DataInputStream dataInputStream = new DataInputStream(new FileInputStream(file));
-                        try {
-                            long readLong = dataInputStream.readLong();
-                            dataInputStream.close();
-                            z5 = readLong == packageInfo.lastUpdateTime;
-                            if (z5) {
-                                by8Var.f(2, null);
-                            }
-                        } finally {
-                        }
-                    } catch (IOException unused) {
-                    }
-                    if (z5) {
-                        Log.d("ProfileInstaller", "Skipping profile installation for " + context.getPackageName());
-                        az8.c(context, false);
-                        return;
+    /* JADX WARN: Type inference failed for: r2v4, types: [int] */
+    /* JADX WARN: Type inference failed for: r2v8 */
+    /* JADX WARN: Type inference failed for: r2v9 */
+    static {
+        boolean z = false;
+        jp jpVar = new jp((byte) 20, z);
+        jpVar.c = new Object[8];
+        jpVar.b = 0;
+        qld[] values = values();
+        int length = values.length;
+        for (?? r2 = z; r2 < length; r2++) {
+            qld qldVar = values[r2];
+            Integer valueOf = Integer.valueOf(qldVar.a);
+            int i = jpVar.b + 1;
+            Object[] objArr = (Object[]) jpVar.c;
+            int length2 = objArr.length;
+            int i2 = i << 1;
+            if (i2 > length2) {
+                if (i2 > length2) {
+                    length2 = length2 + (length2 >> 1) + 1;
+                    length2 = length2 < i2 ? Integer.highestOneBit(i2 - 1) << 1 : length2;
+                    if (length2 < 0) {
+                        length2 = ConnectionsManager.DEFAULT_DATACENTER_ID;
                     }
                 }
-                z5 = false;
-                if (z5) {
-                }
+                objArr = Arrays.copyOf(objArr, length2);
+                jpVar.c = objArr;
             }
-            Log.d("ProfileInstaller", "Installing profile for " + context.getPackageName());
-            File file2 = new File(new File("/data/misc/profiles/cur/0", packageName), "primary.prof");
-            kf3 kf3Var2 = new kf3(assets, executor, by8Var, name, file2);
-            byte[] bArr3 = (byte[]) kf3Var2.d;
-            if (bArr3 == null) {
-                kf3Var2.b(3, Integer.valueOf(Build.VERSION.SDK_INT));
-            } else {
-                if (!file2.exists()) {
-                    try {
-                        file2.createNewFile();
-                    } catch (IOException unused2) {
-                        z2 = true;
-                        kf3Var2.b(4, null);
-                    }
-                } else if (!file2.canWrite()) {
-                    kf3Var2.b(4, null);
-                }
-                kf3Var2.a = true;
-                try {
-                    try {
-                        fileInputStream = kf3Var2.a(assets, "dexopt/baseline.prof");
-                    } catch (FileNotFoundException e) {
-                        by8Var.f(6, e);
-                        fileInputStream = null;
-                        bArr = rld.a;
-                        r6 = 8;
-                        r62 = 8;
-                        if (fileInputStream != null) {
-                        }
-                        lf3VarArr2 = (lf3[]) kf3Var2.h;
-                        if (lf3VarArr2 != null) {
-                        }
-                        by8 by8Var2 = (by8) kf3Var2.c;
-                        lf3VarArr3 = (lf3[]) kf3Var2.h;
-                        byte[] bArr4 = (byte[]) kf3Var2.d;
-                        if (lf3VarArr3 != null) {
-                        }
-                        bArr2 = (byte[]) kf3Var2.e;
-                        if (bArr2 == null) {
-                        }
-                        if (z4) {
-                        }
-                        az8.c(context, (z4 || !z) ? false : z2);
-                    } catch (IOException e2) {
-                        by8Var.f(7, e2);
-                        fileInputStream = null;
-                        bArr = rld.a;
-                        r6 = 8;
-                        r62 = 8;
-                        if (fileInputStream != null) {
-                        }
-                        lf3VarArr2 = (lf3[]) kf3Var2.h;
-                        if (lf3VarArr2 != null) {
-                        }
-                        by8 by8Var22 = (by8) kf3Var2.c;
-                        lf3VarArr3 = (lf3[]) kf3Var2.h;
-                        byte[] bArr42 = (byte[]) kf3Var2.d;
-                        if (lf3VarArr3 != null) {
-                        }
-                        bArr2 = (byte[]) kf3Var2.e;
-                        if (bArr2 == null) {
-                        }
-                        if (z4) {
-                        }
-                        az8.c(context, (z4 || !z) ? false : z2);
-                    }
-                    if (fileInputStream != null) {
-                        try {
-                        } catch (IOException e3) {
-                            by8Var.f(7, e3);
-                            try {
-                                fileInputStream.close();
-                            } catch (IOException e4) {
-                                by8Var.f(7, e4);
-                            }
-                            lf3VarArr = null;
-                            kf3Var2.h = lf3VarArr;
-                            lf3VarArr2 = (lf3[]) kf3Var2.h;
-                            if (lf3VarArr2 != null) {
-                                if (i != 24) {
-                                    switch (i) {
-                                    }
-                                }
-                                try {
-                                    a2 = kf3Var2.a(assets, "dexopt/baseline.profm");
-                                    if (a2 == null) {
-                                    }
-                                } catch (FileNotFoundException e5) {
-                                    by8Var.f(9, e5);
-                                } catch (IOException e6) {
-                                    by8Var.f(7, e6);
-                                } catch (IllegalStateException e7) {
-                                    kf3Var2.h = null;
-                                    by8Var.f(8, e7);
-                                }
-                            }
-                            by8 by8Var222 = (by8) kf3Var2.c;
-                            lf3VarArr3 = (lf3[]) kf3Var2.h;
-                            byte[] bArr422 = (byte[]) kf3Var2.d;
-                            if (lf3VarArr3 != null) {
-                                if (kf3Var2.a) {
-                                }
-                            }
-                            bArr2 = (byte[]) kf3Var2.e;
-                            if (bArr2 == null) {
-                            }
-                            if (z4) {
-                            }
-                            az8.c(context, (z4 || !z) ? false : z2);
-                        } catch (IllegalStateException e8) {
-                            by8Var.f(8, e8);
-                            fileInputStream.close();
-                            lf3VarArr = null;
-                            kf3Var2.h = lf3VarArr;
-                            lf3VarArr2 = (lf3[]) kf3Var2.h;
-                            if (lf3VarArr2 != null) {
-                            }
-                            by8 by8Var2222 = (by8) kf3Var2.c;
-                            lf3VarArr3 = (lf3[]) kf3Var2.h;
-                            byte[] bArr4222 = (byte[]) kf3Var2.d;
-                            if (lf3VarArr3 != null) {
-                            }
-                            bArr2 = (byte[]) kf3Var2.e;
-                            if (bArr2 == null) {
-                            }
-                            if (z4) {
-                            }
-                            az8.c(context, (z4 || !z) ? false : z2);
-                        }
-                        if (!Arrays.equals(bArr, voe.b(4, fileInputStream))) {
-                            throw new IllegalStateException("Invalid magic");
-                        }
-                        lf3VarArr = rld.g(fileInputStream, voe.b(4, fileInputStream), (String) kf3Var2.g);
-                        try {
-                            fileInputStream.close();
-                        } catch (IOException e9) {
-                            by8Var.f(7, e9);
-                        }
-                        kf3Var2.h = lf3VarArr;
-                    }
-                    lf3VarArr2 = (lf3[]) kf3Var2.h;
-                    if (lf3VarArr2 != null && (i = Build.VERSION.SDK_INT) >= 24 && i <= 34) {
-                        if (i != 24 && i != 25) {
-                            switch (i) {
-                            }
-                        }
-                        a2 = kf3Var2.a(assets, "dexopt/baseline.profm");
-                        if (a2 == null) {
-                            try {
-                                if (!Arrays.equals(rld.b, voe.b(4, a2))) {
-                                    throw new IllegalStateException("Invalid magic");
-                                }
-                                kf3Var2.h = rld.d(a2, voe.b(4, a2), bArr3, lf3VarArr2);
-                                a2.close();
-                                kf3Var = kf3Var2;
-                                if (kf3Var != null) {
-                                    kf3Var2 = kf3Var;
-                                }
-                            } finally {
-                            }
-                        } else {
-                            if (a2 != null) {
-                                a2.close();
-                            }
-                            kf3Var = null;
-                            if (kf3Var != null) {
-                            }
-                        }
-                    }
-                    by8 by8Var22222 = (by8) kf3Var2.c;
-                    lf3VarArr3 = (lf3[]) kf3Var2.h;
-                    byte[] bArr42222 = (byte[]) kf3Var2.d;
-                    if (lf3VarArr3 != null && bArr42222 != null) {
-                        if (kf3Var2.a) {
-                            llb.g("This device doesn't support aot. Did you call deviceSupportsAotProfile()?");
-                            return;
-                        }
-                        try {
-                            byteArrayOutputStream = new ByteArrayOutputStream();
-                            try {
-                                byteArrayOutputStream.write(bArr);
-                                byteArrayOutputStream.write(bArr42222);
-                            } finally {
-                            }
-                        } catch (IOException e10) {
-                            by8Var22222.f(7, e10);
-                        } catch (IllegalStateException e11) {
-                            by8Var22222.f(8, e11);
-                        }
-                        if (rld.i(byteArrayOutputStream, bArr42222, lf3VarArr3)) {
-                            kf3Var2.e = byteArrayOutputStream.toByteArray();
-                            byteArrayOutputStream.close();
-                            kf3Var2.h = null;
-                        } else {
-                            by8Var22222.f(5, null);
-                            kf3Var2.h = null;
-                            byteArrayOutputStream.close();
-                        }
-                    }
-                    bArr2 = (byte[]) kf3Var2.e;
-                    if (bArr2 == null) {
-                        z4 = false;
-                        z2 = true;
-                    } else {
-                        try {
-                            if (!kf3Var2.a) {
-                                llb.g("This device doesn't support aot. Did you call deviceSupportsAotProfile()?");
-                                return;
-                            }
-                            try {
-                                try {
-                                    ByteArrayInputStream byteArrayInputStream = new ByteArrayInputStream(bArr2);
-                                    try {
-                                        FileOutputStream fileOutputStream = new FileOutputStream((File) kf3Var2.f);
-                                        try {
-                                            try {
-                                                byte[] bArr5 = new byte[512];
-                                                while (true) {
-                                                    int read = byteArrayInputStream.read(bArr5);
-                                                    if (read > 0) {
-                                                        fileOutputStream.write(bArr5, 0, read);
-                                                    } else {
-                                                        z2 = true;
-                                                        try {
-                                                            kf3Var2.b(1, null);
-                                                            fileOutputStream.close();
-                                                            byteArrayInputStream.close();
-                                                            kf3Var2.e = null;
-                                                            kf3Var2.h = null;
-                                                            z4 = true;
-                                                        } catch (Throwable th) {
-                                                            th = th;
-                                                            Throwable th2 = th;
-                                                            try {
-                                                                fileOutputStream.close();
-                                                                throw th2;
-                                                            } catch (Throwable th3) {
-                                                                th2.addSuppressed(th3);
-                                                                throw th2;
-                                                            }
-                                                        }
-                                                    }
-                                                }
-                                            } catch (Throwable th4) {
-                                                th = th4;
-                                            }
-                                        } catch (Throwable th5) {
-                                            th = th5;
-                                            Throwable th6 = th;
-                                            try {
-                                                byteArrayInputStream.close();
-                                                throw th6;
-                                            } catch (Throwable th7) {
-                                                th6.addSuppressed(th7);
-                                                throw th6;
-                                            }
-                                        }
-                                    } catch (Throwable th8) {
-                                        th = th8;
-                                    }
-                                } catch (FileNotFoundException e12) {
-                                    e = e12;
-                                    kf3Var2.b(6, e);
-                                    z3 = r62;
-                                    kf3Var2.e = null;
-                                    kf3Var2.h = null;
-                                    z4 = false;
-                                    z2 = z3;
-                                    if (z4) {
-                                    }
-                                    az8.c(context, (z4 || !z) ? false : z2);
-                                } catch (IOException e13) {
-                                    e = e13;
-                                    kf3Var2.b(7, e);
-                                    z3 = r6;
-                                    kf3Var2.e = null;
-                                    kf3Var2.h = null;
-                                    z4 = false;
-                                    z2 = z3;
-                                    if (z4) {
-                                    }
-                                    az8.c(context, (z4 || !z) ? false : z2);
-                                }
-                            } catch (FileNotFoundException e14) {
-                                e = e14;
-                                r62 = 1;
-                                kf3Var2.b(6, e);
-                                z3 = r62;
-                                kf3Var2.e = null;
-                                kf3Var2.h = null;
-                                z4 = false;
-                                z2 = z3;
-                                if (z4) {
-                                }
-                                az8.c(context, (z4 || !z) ? false : z2);
-                            } catch (IOException e15) {
-                                e = e15;
-                                r6 = 1;
-                                kf3Var2.b(7, e);
-                                z3 = r6;
-                                kf3Var2.e = null;
-                                kf3Var2.h = null;
-                                z4 = false;
-                                z2 = z3;
-                                if (z4) {
-                                }
-                                az8.c(context, (z4 || !z) ? false : z2);
-                            }
-                        } catch (Throwable th9) {
-                            kf3Var2.e = null;
-                            kf3Var2.h = null;
-                            throw th9;
-                        }
-                    }
-                    if (z4) {
-                        a(packageInfo, filesDir);
-                    }
-                    az8.c(context, (z4 || !z) ? false : z2);
-                } finally {
-                }
-                bArr = rld.a;
-                r6 = 8;
-                r62 = 8;
-            }
-            z2 = true;
-            z4 = false;
-            az8.c(context, (z4 || !z) ? false : z2);
-        } catch (PackageManager.NameNotFoundException e16) {
-            by8Var.f(7, e16);
-            az8.c(context, false);
+            int i3 = jpVar.b;
+            int i4 = i3 << 1;
+            objArr[i4] = valueOf;
+            objArr[i4 + 1] = qldVar;
+            jpVar.b = i3 + 1;
         }
+        spd spdVar = (spd) jpVar.d;
+        if (spdVar != null) {
+            throw spdVar.a();
+        }
+        atd c2 = atd.c(jpVar.b, (Object[]) jpVar.c, jpVar);
+        spd spdVar2 = (spd) jpVar.d;
+        if (spdVar2 != null) {
+            throw spdVar2.a();
+        }
+        c = c2;
+    }
+
+    qld(int i) {
+        this.a = i;
     }
 }

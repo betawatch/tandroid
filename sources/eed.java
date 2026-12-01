@@ -1,107 +1,99 @@
 // default package
 
-import android.os.IInterface;
-import android.os.Parcel;
+import android.os.AsyncTask;
+import com.google.android.gms.auth.api.signin.internal.SignInHubActivity;
+import java.util.Set;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Semaphore;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class eed extends j8d implements IInterface {
-    public eed() {
-        super("com.google.android.gms.wearable.internal.IWearableCallbacks", (byte) 12);
+public final class eed {
+    public yd6 a;
+    public boolean b = false;
+    public boolean c = false;
+    public boolean d = true;
+    public boolean e = false;
+    public Executor f;
+    public volatile mx g;
+    public volatile mx h;
+    public final Semaphore i;
+    public final Set j;
+
+    public eed(SignInHubActivity signInHubActivity, Set set) {
+        signInHubActivity.getApplicationContext();
+        this.i = new Semaphore(0);
+        this.j = set;
     }
 
-    public void T(kme kmeVar) {
-        throw new UnsupportedOperationException();
-    }
-
-    public void U() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // j8d
-    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
-        switch (i) {
-            case 2:
-                throw irb.n(parcel);
-            case 3:
-                throw irb.n(parcel);
-            case 4:
-                throw irb.n(parcel);
-            case 5:
-                throw irb.n(parcel);
-            case 6:
-                throw irb.n(parcel);
-            case 7:
-                kme kmeVar = (kme) hqd.a(parcel, kme.CREATOR);
-                hqd.b(parcel);
-                T(kmeVar);
-                break;
-            case 8:
-                throw irb.n(parcel);
-            case 9:
-                throw irb.n(parcel);
-            case 10:
-                throw irb.n(parcel);
-            case 11:
-                hqd.b(parcel);
-                U();
-                break;
-            case 12:
-                throw irb.n(parcel);
-            case 13:
-                throw irb.n(parcel);
-            case 14:
-                throw irb.n(parcel);
-            case 15:
-                throw irb.n(parcel);
-            case 16:
-                throw irb.n(parcel);
-            case 17:
-                throw irb.n(parcel);
-            case 18:
-                throw irb.n(parcel);
-            case 19:
-                throw irb.n(parcel);
-            case 20:
-                throw irb.n(parcel);
-            case 21:
-            case 24:
-            case 25:
-            case 31:
-            case 32:
-            case 33:
-            default:
-                return false;
-            case 22:
-                throw irb.n(parcel);
-            case 23:
-                throw irb.n(parcel);
-            case 26:
-                throw irb.n(parcel);
-            case 27:
-                throw irb.n(parcel);
-            case 28:
-                throw irb.n(parcel);
-            case 29:
-                throw irb.n(parcel);
-            case lq7.S /* 30 */:
-                throw irb.n(parcel);
-            case 34:
-                throw irb.n(parcel);
-            case 35:
-                throw irb.n(parcel);
-            case 36:
-                throw irb.n(parcel);
-            case 37:
-                throw irb.n(parcel);
-            case 38:
-                throw irb.n(parcel);
-            case 39:
-                throw irb.n(parcel);
-            case 40:
-                throw irb.n(parcel);
+    public final void a() {
+        if (this.h != null || this.g == null) {
+            return;
         }
-        parcel2.writeNoException();
-        return true;
+        this.g.getClass();
+        if (this.f == null) {
+            this.f = AsyncTask.THREAD_POOL_EXECUTOR;
+        }
+        mx mxVar = this.g;
+        Executor executor = this.f;
+        if (mxVar.b == 1) {
+            mxVar.b = 2;
+            executor.execute(mxVar.a);
+            return;
+        }
+        int F = yo8.F(mxVar.b);
+        if (F == 1) {
+            qmb.g("Cannot execute task: the task is already running.");
+        } else if (F != 2) {
+            qmb.g("We should never reach this state");
+        } else {
+            qmb.g("Cannot execute task: the task has already been executed (a task can be executed only once)");
+        }
+    }
+
+    public final boolean b() {
+        if (this.g == null) {
+            return false;
+        }
+        boolean z = this.b;
+        if (!z) {
+            if (z) {
+                c();
+            } else {
+                this.e = true;
+            }
+        }
+        mx mxVar = this.h;
+        mx mxVar2 = this.g;
+        if (mxVar != null) {
+            mxVar2.getClass();
+            this.g = null;
+            return false;
+        }
+        mxVar2.getClass();
+        mx mxVar3 = this.g;
+        mxVar3.c.set(true);
+        boolean cancel = mxVar3.a.cancel(false);
+        if (cancel) {
+            this.h = this.g;
+        }
+        this.g = null;
+        return cancel;
+    }
+
+    public final void c() {
+        b();
+        this.g = new mx(this);
+        a();
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder(64);
+        Class<?> cls = getClass();
+        sb.append(cls.getSimpleName());
+        sb.append("{");
+        sb.append(Integer.toHexString(System.identityHashCode(cls)));
+        sb.append(" id=0}");
+        return sb.toString();
     }
 }

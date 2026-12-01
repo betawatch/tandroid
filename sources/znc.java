@@ -1,94 +1,19 @@
 // default package
 
-import android.view.View;
-import org.telegram.messenger.voip.VoIPService;
+import android.graphics.RectF;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class znc implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ noc b;
+public final class znc {
+    public final ViewGroup a;
+    public final ync b;
+    public final RectF c = new RectF();
+    public boolean d;
+    public boolean e;
 
-    public /* synthetic */ znc(noc nocVar, byte b) {
-        this.a = b;
-        this.b = nocVar;
-    }
-
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        VoIPService sharedInstance;
-        byte b = this.a;
-        int i = 1;
-        noc nocVar = this.b;
-        switch (b) {
-            case 0:
-                if (VoIPService.getSharedInstance() != null) {
-                    hl.r(nocVar.S0);
-                    nocVar.R0 = false;
-                    VoIPService.getSharedInstance().hangUp();
-                    break;
-                }
-                break;
-            case 1:
-                if (nocVar.n0 && nocVar.m0 && System.currentTimeMillis() - nocVar.K0 > 500) {
-                    hl.r(nocVar.S0);
-                    nocVar.R0 = false;
-                    nocVar.K0 = System.currentTimeMillis();
-                    nocVar.a0.setRelativePosition(nocVar.Z);
-                    nocVar.b0 = true;
-                    nocVar.H0 = true;
-                    nocVar.q0 = nocVar.p0;
-                    nocVar.y();
-                    break;
-                }
-                break;
-            case 2:
-                if (nocVar.H0 && System.currentTimeMillis() - nocVar.K0 > 500) {
-                    hl.r(nocVar.S0);
-                    nocVar.R0 = false;
-                    nocVar.K0 = System.currentTimeMillis();
-                    nocVar.Z.setRelativePosition(nocVar.a0);
-                    nocVar.b0 = false;
-                    nocVar.H0 = false;
-                    nocVar.q0 = nocVar.p0;
-                    nocVar.y();
-                    break;
-                }
-                break;
-            case 3:
-                if (System.currentTimeMillis() - nocVar.K0 >= 500) {
-                    nocVar.K0 = System.currentTimeMillis();
-                    boolean z = nocVar.C0;
-                    if (!z && nocVar.B0) {
-                        nocVar.c(!z);
-                        break;
-                    }
-                }
-                break;
-            case 4:
-                if (System.currentTimeMillis() - nocVar.K0 >= 500) {
-                    nocVar.K0 = System.currentTimeMillis();
-                    if (nocVar.B0) {
-                        nocVar.c(!nocVar.C0);
-                        break;
-                    }
-                }
-                break;
-            case 5:
-                if (nocVar.L.getTag() != null && (sharedInstance = VoIPService.getSharedInstance()) != null) {
-                    nocVar.s();
-                    if (sharedInstance.isBluetoothOn()) {
-                        i = 2;
-                    } else if (sharedInstance.isSpeakerphoneOn()) {
-                        i = 0;
-                    }
-                    sharedInstance.toggleSpeakerphoneOrShowRouteSheet(nocVar.b, false, Integer.valueOf(i));
-                    break;
-                }
-                break;
-            default:
-                nocVar.g();
-                break;
-        }
+    public znc(ViewGroup viewGroup, ync yncVar) {
+        this.a = viewGroup;
+        this.b = yncVar;
     }
 }

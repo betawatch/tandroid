@@ -1,79 +1,124 @@
 // default package
 
-import android.os.Bundle;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Iterator;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public abstract class f31 {
-    public static final byte[] a = {65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 43, 47};
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class f31 extends b21 implements vsb {
+    public final ysb a;
+    public Runnable b;
+    public Runnable c;
+    public h31 d;
+    public final TextView e;
+    public boolean f;
+    public final Drawable h;
+    public final Drawable n;
 
-    public static String a(byte[] bArr) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        if (bArr == 0) {
-            return null;
-        }
-        int length = (((((bArr.length << 3) + 5) / 6) + 3) / 4) << 2;
-        StringBuilder sb = new StringBuilder(length);
-        int i5 = 0;
-        while (true) {
-            int i6 = i5 / 8;
-            if (bArr.length <= i6) {
-                i2 = -1;
+    public f31(ysb ysbVar, Context context, boolean z, boolean z2) {
+        super(context);
+        float f;
+        this.a = ysbVar;
+        int i = ctb.xj;
+        int i2 = ysbVar != null ? ysbVar.i(i) : ctb.w0(null, i, false);
+        if (z) {
+            TextView textView = new TextView(context);
+            this.e = textView;
+            textView.setBackground(ctb.f0((i2 & 16777215) | 419430400, 7, -1));
+            this.h = textView.getBackground();
+            et2.s(textView, 1, 14.0f);
+            yo8.x(textView, i, ysbVar, null, 2131743532);
+            textView.setGravity(16);
+            float f2 = z2 ? 34.0f : 12.0f;
+            if (ve6.a0) {
+                f = 12.0f;
             } else {
-                int i7 = bArr.length - 1 == i6 ? 0 : bArr[i6 + 1];
-                int i8 = (i5 % 24) / 6;
-                if (i8 != 0) {
-                    if (i8 == 1) {
-                        i3 = (bArr[i6] << 4) & 48;
-                        i4 = (i7 >> 4) & 15;
-                    } else if (i8 == 2) {
-                        i3 = (bArr[i6] << 2) & 60;
-                        i4 = (i7 >> 6) & 3;
-                    } else if (i8 != 3) {
-                        i2 = 0;
-                    } else {
-                        i = bArr[i6];
-                    }
-                    i2 = i3 | i4;
-                } else {
-                    i = bArr[i6] >> 2;
-                }
-                i2 = i & 63;
+                f = f2;
+                f2 = 12.0f;
             }
-            if (i2 < 0) {
-                break;
+            i8f.a(textView, f, 8.0f, f2, 8.0f);
+            addView(textView, uxe.i(-2.0f, -2.0f, 16, 8.0f, 0.0f, 8.0f, 0.0f));
+        }
+        if (z2) {
+            ImageView imageView = new ImageView(getContext());
+            imageView.setImageResource(R.drawable.chats_undo);
+            aub.s(imageView, i, ysbVar, PorterDuff.Mode.MULTIPLY);
+            if (!z) {
+                imageView.setBackground(ctb.f0((i2 & 16777215) | 419430400, 1, -1));
+                this.n = imageView.getBackground();
             }
-            sb.append((char) a[i2]);
-            i5 += 6;
+            i8f.a(imageView, 0.0f, 12.0f, 0.0f, 12.0f);
+            addView(imageView, uxe.h(56.0f, 48.0f, 16));
         }
-        for (int length2 = sb.length(); length2 < length; length2++) {
-            sb.append('=');
-        }
-        return sb.toString();
+        setOnClickListener(new k1(this, (byte) 24));
     }
 
-    public static yc9 b(gt4 gt4Var, ArrayList arrayList) {
-        pq5 p = sq5.p();
-        for (int i = 0; i < arrayList.size(); i++) {
-            Bundle bundle = (Bundle) arrayList.get(i);
-            bundle.getClass();
-            p.c(gt4Var.apply(bundle));
+    @Override // g21
+    public final void c() {
+        this.d = null;
+        Runnable runnable = this.c;
+        if (runnable == null || this.f) {
+            return;
         }
-        return p.f();
+        runnable.run();
     }
 
-    public static ArrayList c(Collection collection, gt4 gt4Var) {
-        ArrayList arrayList = new ArrayList(collection.size());
-        Iterator it = collection.iterator();
-        while (it.hasNext()) {
-            arrayList.add((Bundle) gt4Var.apply(it.next()));
+    @Override // g21
+    public final void d(h31 h31Var) {
+        this.d = h31Var;
+    }
+
+    public final void e(String str) {
+        TextView textView = this.e;
+        if (textView != null) {
+            textView.setText(str);
         }
-        return arrayList;
+    }
+
+    public final void f() {
+        if (this.d != null) {
+            this.f = true;
+            Runnable runnable = this.b;
+            if (runnable != null) {
+                runnable.run();
+            }
+            h31 h31Var = this.d;
+            if (h31Var != null) {
+                h31Var.b();
+            }
+        }
+    }
+
+    @Override // vsb
+    public final void updateColors() {
+        Drawable drawable;
+        try {
+            int i = ctb.xj;
+            ysb ysbVar = this.a;
+            int i2 = ((ysbVar != null ? ysbVar.i(i) : ctb.w0(null, i, false)) & 16777215) | 419430400;
+            TextView textView = this.e;
+            if (textView != null && (drawable = this.h) != null && textView.getBackground() == drawable) {
+                ctb.F1(drawable, i2, true);
+            }
+            Drawable drawable2 = this.n;
+            if (drawable2 != null) {
+                ctb.F1(drawable2, i2, true);
+            }
+        } catch (Exception e) {
+            ae4.g(e, true);
+        }
+    }
+
+    @Override // vsb
+    public final void addColorKeys(HashSet hashSet) {
+    }
+
+    public f31(ysb ysbVar, Context context, boolean z) {
+        this(ysbVar, context, z, !z);
     }
 }

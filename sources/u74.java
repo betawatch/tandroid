@@ -1,31 +1,105 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.graphics.SurfaceTexture;
+import android.view.Surface;
+import android.view.SurfaceHolder;
+import android.view.TextureView;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class u74 extends zbc {
-    static {
-        zbc.h(new u74());
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class u74 implements zkc, y30, SurfaceHolder.Callback, TextureView.SurfaceTextureListener {
+    public final /* synthetic */ z74 a;
+
+    public u74(z74 z74Var) {
+        this.a = z74Var;
     }
 
-    public static acc i(String str, CharSequence charSequence, int i) {
-        acc K = acc.K(u74.class);
-        K.b = false;
-        K.A = i;
-        K.m = str;
-        K.n = charSequence;
-        return K;
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        z74 z74Var = this.a;
+        sf2 sf2Var = z74Var.s0;
+        if (sf2Var != null) {
+            sf2Var.execute(new oq1((Object) this, (Object) surfaceTexture, i, i2, (byte) 5));
+            return;
+        }
+        Surface surface = new Surface(surfaceTexture);
+        z74Var.q1(surface);
+        z74Var.U = surface;
+        z74Var.f1(i, i2);
     }
 
-    @Override // zbc
-    public final void b(View view, acc accVar, boolean z, jdc jdcVar, odc odcVar) {
-        ((v74) view).a(accVar.A, accVar.m, accVar.n);
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        z74 z74Var = this.a;
+        ArrayList arrayList = z74Var.t0;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (((okc) ((gkc) obj)).K.onSurfaceDestroyed(surfaceTexture)) {
+                return false;
+            }
+        }
+        sf2 sf2Var = z74Var.s0;
+        if (sf2Var != null) {
+            sf2Var.execute(new px3(this, surfaceTexture));
+            return true;
+        }
+        z74Var.q1(null);
+        z74Var.f1(0, 0);
+        return true;
     }
 
-    @Override // zbc
-    public final View d(Context context, ra9 ra9Var, int i, trb trbVar) {
-        return new v74(0, trbVar, context);
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        z74 z74Var = this.a;
+        sf2 sf2Var = z74Var.s0;
+        if (sf2Var != null) {
+            sf2Var.execute(new zs(this, surfaceTexture, i, i2));
+        } else {
+            z74Var.f1(i, i2);
+        }
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        z74 z74Var = this.a;
+        sf2 sf2Var = z74Var.s0;
+        if (sf2Var != null) {
+            sf2Var.execute(new i14(this, surfaceTexture, (byte) 9));
+            return;
+        }
+        ArrayList arrayList = z74Var.t0;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((okc) ((gkc) obj)).K.onSurfaceTextureUpdated(surfaceTexture);
+        }
+    }
+
+    @Override // android.view.SurfaceHolder.Callback
+    public final void surfaceChanged(SurfaceHolder surfaceHolder, int i, int i2, int i3) {
+        this.a.f1(i2, i3);
+    }
+
+    @Override // android.view.SurfaceHolder.Callback
+    public final void surfaceCreated(SurfaceHolder surfaceHolder) {
+        z74 z74Var = this.a;
+        if (z74Var.W) {
+            z74Var.q1(surfaceHolder.getSurface());
+        }
+    }
+
+    @Override // android.view.SurfaceHolder.Callback
+    public final void surfaceDestroyed(SurfaceHolder surfaceHolder) {
+        z74 z74Var = this.a;
+        if (z74Var.W) {
+            z74Var.q1(null);
+        }
+        z74Var.f1(0, 0);
     }
 }

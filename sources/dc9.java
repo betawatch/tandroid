@@ -1,13 +1,21 @@
 // default package
 
-import java.io.Serializable;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public abstract class dc9 {
+    public abstract void a();
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class dc9 implements Serializable {
-    public long a;
+    public void c(int i, int i2, Object obj) {
+        b(i, i2);
+    }
 
-    public final String toString() {
-        return String.valueOf(this.a);
+    public abstract void d(int i, int i2);
+
+    public abstract void f(int i, int i2);
+
+    public void b(int i, int i2) {
+    }
+
+    public void e(int i, int i2) {
     }
 }

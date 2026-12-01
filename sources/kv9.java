@@ -1,54 +1,32 @@
 // default package
 
-import android.view.Surface;
-import java.util.Iterator;
-import java.util.concurrent.CopyOnWriteArrayList;
-import org.telegram.messenger.voip.VideoCapturerDevice;
+import android.view.View;
 import org.telegram.messenger.voip.VoIPService;
-import org.webrtc.EglBase;
-import org.webrtc.SurfaceTextureHelper;
-import org.webrtc.VideoSink;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class kv9 implements iv9 {
-    public final CopyOnWriteArrayList a = new CopyOnWriteArrayList();
-    public SurfaceTextureHelper b;
-    public Surface c;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class kv9 implements ed, uv7 {
+    public final /* synthetic */ xv9 a;
 
-    public kv9() {
-        EglBase eglBase = VideoCapturerDevice.getEglBase();
-        SurfaceTextureHelper create = SurfaceTextureHelper.create("RtmpStreamTexture", eglBase != null ? eglBase.getEglBaseContext() : null);
-        this.b = create;
-        if (create != null) {
-            this.c = new Surface(this.b.getSurfaceTexture());
-            this.b.startListening(new d01(this, (byte) 1));
-        }
+    public /* synthetic */ kv9(xv9 xv9Var) {
+        this.a = xv9Var;
     }
 
-    @Override // iv9
-    public final void a(int i, int i2) {
-        SurfaceTextureHelper surfaceTextureHelper = this.b;
-        if (surfaceTextureHelper != null) {
-            surfaceTextureHelper.setTextureSize(i, i2);
-            this.b.setFrameRotation(0);
-        }
+    @Override // uv7
+    public final e8d q0(View view, e8d e8dVar) {
+        lt5 g = e8dVar.a.g(647);
+        xv9 xv9Var = this.a;
+        xv9Var.R = g;
+        xv9Var.f.requestLayout();
+        return e8d.b;
     }
 
-    @Override // iv9
-    public final boolean b() {
-        Iterator it = this.a.iterator();
-        while (it.hasNext()) {
-            VideoSink videoSink = (VideoSink) it.next();
-            if (!(videoSink instanceof VoIPService.ProxyVideoSink) || !((VoIPService.ProxyVideoSink) videoSink).isUnused()) {
-                return true;
-            }
+    @Override // ed
+    public final void r(hd hdVar, int i) {
+        if (VoIPService.getSharedInstance() != null) {
+            VoIPService.getSharedInstance().hangUp(1);
         }
-        return false;
-    }
-
-    @Override // iv9
-    public final Surface getSurface() {
-        return this.c;
+        this.a.dismiss();
+        nr7.e().k(nr7.u2, new Object[0]);
     }
 }

@@ -1,86 +1,63 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class aw3 extends xv3 {
-    public static final Paint e = new Paint(2);
-    public static final Rect f = new Rect();
-    public wv3 c;
-    public boolean d;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class aw3 extends lx5 {
+    public boolean e;
+    public final /* synthetic */ cw3 f;
 
-    @Override // xv3
-    public final boolean a() {
-        Bitmap[][] bitmapArr = bw3.f;
-        wv3 wv3Var = this.c;
-        return bitmapArr[wv3Var.a][wv3Var.b] != null;
+    public aw3(cw3 cw3Var) {
+        this.f = cw3Var;
     }
 
-    @Override // xv3
-    public final void b() {
-        if (a()) {
-            return;
-        }
-        wv3 wv3Var = this.c;
-        bw3.i(wv3Var.a, wv3Var.b);
+    @Override // lx5
+    public final void a(RecyclerView recyclerView, yc9 yc9Var) {
+        super.a(recyclerView, yc9Var);
+        yc9Var.a.setPressed(false);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds;
-        boolean z = this.d;
-        wv3 wv3Var = this.c;
-        if (!a()) {
-            bw3.i(wv3Var.a, wv3Var.b);
-            Paint paint = bw3.d;
-            paint.setColor(this.b);
-            Rect bounds2 = getBounds();
-            canvas.drawCircle(bounds2.centerX(), bounds2.centerY(), bounds2.width() * 0.4f, paint);
-            return;
+    @Override // lx5
+    public final boolean o(RecyclerView recyclerView, yc9 yc9Var, yc9 yc9Var2) {
+        if (yc9Var.f != yc9Var2.f) {
+            return false;
         }
-        if (this.a) {
-            Rect bounds3 = getBounds();
-            int centerX = bounds3.centerX();
-            int centerY = bounds3.centerY();
-            boolean z2 = this.a;
-            int i = z2 ? bw3.c : bw3.b;
-            bounds = f;
-            bounds.left = centerX - (i / 2);
-            bounds.right = ((z2 ? bw3.c : bw3.b) / 2) + centerX;
-            bounds.top = centerY - ((z2 ? bw3.c : bw3.b) / 2);
-            bounds.bottom = ((z2 ? bw3.c : bw3.b) / 2) + centerY;
-        } else {
-            bounds = getBounds();
+        int b = yc9Var.b();
+        int b2 = yc9Var2.b();
+        cw3 cw3Var = this.f;
+        zv3 zv3Var = cw3Var.a;
+        cw3 cw3Var2 = zv3Var.f;
+        int i = cw3Var2.n;
+        ArrayList arrayList = cw3Var2.e;
+        int i2 = b - i;
+        int i3 = b2 - i;
+        int i4 = cw3Var2.r - i;
+        if (i2 >= 0 && i3 >= 0 && i2 < i4 && i3 < i4) {
+            Long l = (Long) arrayList.get(i2);
+            arrayList.set(i2, (Long) arrayList.get(i3));
+            arrayList.set(i3, l);
+            zv3Var.j(b, b2);
+            ((bg5) yc9Var.a).setDrawDivider(b2 != cw3Var.r - 1);
+            ((bg5) yc9Var2.a).setDrawDivider(b != cw3Var.r - 1);
+            this.e = true;
         }
-        if (canvas.quickReject(bounds.left, bounds.top, bounds.right, bounds.bottom, Canvas.EdgeType.AA)) {
-            return;
-        }
-        if (z) {
-            canvas.save();
-            canvas.scale(-1.0f, 1.0f, bounds.centerX(), bounds.centerY());
-        }
-        canvas.drawBitmap(bw3.f[wv3Var.a][wv3Var.b], (Rect) null, bounds, e);
-        if (z) {
-            canvas.restore();
-        }
+        return true;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        e.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // lx5
+    public final void q(yc9 yc9Var, int i) {
+        cw3 cw3Var = this.f;
+        if (i != 0) {
+            cw3Var.b.M0(false);
+            yc9Var.a.setPressed(true);
+        } else if (this.e) {
+            bw3 bw3Var = cw3Var.f;
+            if (bw3Var != null) {
+                bw3Var.a();
+            }
+            this.e = false;
+        }
     }
 }

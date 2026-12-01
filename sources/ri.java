@@ -1,67 +1,109 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Point;
-import android.widget.LinearLayout;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.Button;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class ri extends LinearLayout {
-    public final /* synthetic */ byte a;
-    public boolean b;
-    public final /* synthetic */ kt7 c;
+public final class ri extends hn {
+    public final /* synthetic */ byte s;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ri(Context context, kt7 kt7Var, byte b) {
-        super(context);
-        this.a = b;
-        this.c = kt7Var;
-        this.b = false;
+    public /* synthetic */ ri(Context context, boolean z, boolean z2, boolean z3, boolean z4, boolean z5) {
+        super(context, z, z2, z3, z4, z5);
+        this.s = (byte) 5;
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        byte b = this.a;
-        kt7 kt7Var = this.c;
-        switch (b) {
+    @Override // android.view.View
+    public final CharSequence getAccessibilityClassName() {
+        switch (this.s) {
             case 0:
-                qi qiVar = (qi) kt7Var;
-                this.b = true;
-                Point point = hl.q;
-                i3 = point.x > point.y ? 3 : 5;
-                qiVar.setItemCount(i3);
-                qiVar.getLayoutParams().height = hl.M(42.0f) * i3;
-                this.b = false;
-                super.onMeasure(i, i2);
+                return Button.class.getName();
+            case 1:
+            default:
+                return super.getAccessibilityClassName();
+            case 2:
+                return Button.class.getName();
+        }
+    }
+
+    @Override // android.view.View
+    public final int getBaseline() {
+        switch (this.s) {
+            case 5:
+                return Math.round((getHeight() - getDrawable().e) / 2.0f) - getPaint().getFontMetricsInt().ascent;
+            default:
+                return super.getBaseline();
+        }
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        switch (this.s) {
+            case 3:
+                if (!sl5.b(this)) {
+                    super.invalidate();
+                    break;
+                }
                 break;
             default:
-                wi wiVar = (wi) kt7Var;
-                this.b = true;
-                Point point2 = hl.q;
-                i3 = point2.x > point2.y ? 3 : 5;
-                wiVar.setItemCount(i3);
-                wiVar.getLayoutParams().height = hl.M(42.0f) * i3;
-                this.b = false;
+                super.invalidate();
+                break;
+        }
+    }
+
+    @Override // hn, android.view.View
+    public final void onDraw(Canvas canvas) {
+        switch (this.s) {
+            case 4:
+                canvas.save();
+                canvas.translate(gl.M(17.0f), 0.0f);
+                super.onDraw(canvas);
+                canvas.restore();
+                break;
+            default:
+                super.onDraw(canvas);
+                break;
+        }
+    }
+
+    @Override // hn, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.s) {
+            case 1:
+                super.onMeasure(i, i2);
+                setPivotX(getMeasuredWidth());
+                break;
+            case 5:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(gl.q.x, TLObject.FLAG_31), i2);
+                setMeasuredDimension(View.resolveSize((int) Math.ceil(getDrawable().c()), i), getMeasuredHeight());
+                break;
+            default:
                 super.onMeasure(i, i2);
                 break;
         }
     }
 
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        switch (this.a) {
-            case 0:
-                if (!this.b) {
-                    super.requestLayout();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ri(Context context, boolean z, boolean z2, boolean z3, byte b) {
+        super(context, z, z2, z3);
+        this.s = b;
+    }
+
+    @Override // android.view.View
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        switch (this.s) {
+            case 3:
+                if (!sl5.b(this)) {
+                    super.invalidate(i, i2, i3, i4);
                     break;
                 }
                 break;
             default:
-                if (!this.b) {
-                    super.requestLayout();
-                    break;
-                }
+                super.invalidate(i, i2, i3, i4);
                 break;
         }
     }

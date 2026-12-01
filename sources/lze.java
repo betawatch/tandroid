@@ -1,7 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
 public abstract class lze {
-    public static String[] a;
+    public static nk8 a(nk8 nk8Var, nk8 nk8Var2) {
+        if (nk8Var != null) {
+            km4 km4Var = nk8Var.a;
+            if (nk8Var2 != null) {
+                mk8 mk8Var = new mk8();
+                for (int i = 0; i < km4Var.a.size(); i++) {
+                    if (nk8Var2.a(km4Var.a(i))) {
+                        mk8Var.a.b(km4Var.a(i));
+                    }
+                }
+                return mk8Var.b();
+            }
+        }
+        return nk8.b;
+    }
+
+    public static void b(rk8 rk8Var, c07 c07Var) {
+        int i = c07Var.b;
+        long j = c07Var.c;
+        pr5 pr5Var = c07Var.a;
+        if (i == -1) {
+            if (rk8Var.m0(20)) {
+                rk8Var.N0(pr5Var);
+                return;
+            } else {
+                if (pr5Var.isEmpty()) {
+                    return;
+                }
+                rk8Var.D0((jw6) pr5Var.get(0));
+                return;
+            }
+        }
+        if (rk8Var.m0(20)) {
+            rk8Var.T(pr5Var, c07Var.b, j);
+        } else {
+            if (pr5Var.isEmpty()) {
+                return;
+            }
+            rk8Var.r((jw6) pr5Var.get(0), j);
+        }
+    }
 }

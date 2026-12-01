@@ -1,83 +1,142 @@
 // default package
 
-import android.text.Editable;
+import android.R;
+import android.content.Context;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class z72 implements q12 {
-    public final /* synthetic */ s12 a;
-    public final /* synthetic */ c82 b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class z72 extends om8 {
+    public final /* synthetic */ c30 G;
 
-    public z72(c82 c82Var, s12 s12Var) {
-        this.b = c82Var;
-        this.a = s12Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public z72(c30 c30Var, Context context, int i, v72 v72Var, ysb ysbVar) {
+        super(context, i, v72Var, ysbVar);
+        this.G = c30Var;
+        ((b82) c30Var.e).L.getChildCount();
     }
 
-    @Override // q12
-    public final void H0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
-        em9 em9Var = this.b.r;
-        s12 s12Var = this.a;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = s12Var.d2;
-        if (i == 7 || i == 8) {
-            HashMap<Object, Object> selectedPhotos = chatAttachAlertPhotoLayout.getSelectedPhotos();
-            ArrayList<Object> selectedPhotosOrder = chatAttachAlertPhotoLayout.getSelectedPhotosOrder();
-            mk0 mk0Var = em9Var.j4;
-            em9Var.j4 = null;
-            int i4 = 0;
-            while (true) {
-                if (i4 >= selectedPhotosOrder.size()) {
-                    break;
-                }
-                Object obj = selectedPhotos.get(selectedPhotosOrder.get(i4));
-                if (!(obj instanceof uq6)) {
-                    i4++;
-                } else if (mk0Var != null) {
-                    em9Var.S1(mk0Var, (uq6) obj);
-                } else {
-                    em9Var.d2((uq6) obj);
+    @Override // om8
+    public final boolean f() {
+        b82 b82Var = (b82) this.G.e;
+        stb stbVar = b82Var.L;
+        View G = stbVar.G(this);
+        yc9 U = G == null ? null : stbVar.U(G);
+        if (U != null) {
+            int b = U.b();
+            int i = b82Var.b0;
+            if (i == b82Var.V && b == (b82Var.F0 + i) - 1) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override // om8
+    public final boolean g(om8 om8Var) {
+        int b;
+        b82 b82Var = (b82) this.G.e;
+        stb stbVar = b82Var.L;
+        View G = stbVar.G(om8Var);
+        yc9 U = G == null ? null : stbVar.U(G);
+        if (U == null || (b = U.b()) == -1) {
+            return false;
+        }
+        return b82Var.a0[b - b82Var.F0];
+    }
+
+    @Override // om8
+    public final void h(bz bzVar, ActionMode actionMode) {
+        b82 b82Var = (b82) this.G.e;
+        if (b82Var.J && bzVar.isFocused() && bzVar.hasSelection()) {
+            Menu menu = actionMode.getMenu();
+            if (menu.findItem(R.id.copy) != null) {
+                ov1.D6(menu, ((ov1) b82Var.d.k1).h, false, true, true, true);
+            }
+        }
+    }
+
+    @Override // om8
+    public final void i(om8 om8Var, boolean z) {
+        int b;
+        b82 b82Var = (b82) this.G.e;
+        if (z && b82Var.o0 && !b82Var.n0) {
+            Arrays.fill(b82Var.a0, false);
+            for (int i = b82Var.F0; i < b82Var.F0 + b82Var.b0; i++) {
+                yc9 L = b82Var.L.L(i);
+                if (L != null) {
+                    View view = L.a;
+                    if (view instanceof om8) {
+                        ((om8) view).r.a(false, true);
+                    }
                 }
             }
         }
-        em9Var.j4 = null;
-        s12Var.a(true);
+        super.i(om8Var, z);
+        stb stbVar = b82Var.L;
+        View G = stbVar.G(om8Var);
+        yc9 U = G == null ? null : stbVar.U(G);
+        if (U != null && (b = U.b()) != -1) {
+            b82Var.a0[b - b82Var.F0] = z;
+        }
+        b82Var.h0();
     }
 
-    @Override // q12
-    public final boolean J() {
+    @Override // om8
+    public final void j(boolean z) {
+        b82 b82Var = (b82) this.G.e;
+        q53 q53Var = b82.E1;
+        b82Var.p0(this, z);
+    }
+
+    @Override // om8
+    public final void k(om8 om8Var) {
+        b82 b82Var = (b82) this.G.e;
+        q53 q53Var = b82.E1;
+        b82Var.q0(om8Var);
+    }
+
+    @Override // om8
+    public final void l(bz bzVar) {
+        ((b82) this.G.e).d.A0(bzVar, true);
+    }
+
+    @Override // om8
+    public final boolean m(ArrayList arrayList) {
+        b82 b82Var = (b82) this.G.e;
+        if (!arrayList.isEmpty()) {
+            b82Var.L.getClass();
+            int S = RecyclerView.S(this) - b82Var.F0;
+            if (S >= 0) {
+                bz bzVar = this.d;
+                bzVar.getText().replace(bzVar.getSelectionStart(), bzVar.getSelectionEnd(), (CharSequence) arrayList.remove(0));
+                int i = S + 1;
+                while (!arrayList.isEmpty() && i < b82Var.V) {
+                    for (int length = b82Var.W.length - 1; length > i; length--) {
+                        CharSequence[] charSequenceArr = b82Var.W;
+                        charSequenceArr[length] = charSequenceArr[length - 1];
+                    }
+                    b82Var.W[i] = (CharSequence) arrayList.remove(0);
+                    b82Var.b0++;
+                    i++;
+                }
+                b82Var.B0();
+                b82Var.w0 = (b82Var.F0 + i) - 1;
+                b82Var.L.setItemAnimator(b82Var.M);
+                b82Var.K.f();
+                return true;
+            }
+        }
         return false;
     }
 
-    @Override // q12
-    public final boolean O0() {
-        return false;
-    }
-
-    @Override // q12
-    public final void b1(vq0 vq0Var) {
-        lq7.f(this.b.n).d(vq0Var);
-    }
-
-    @Override // q12
-    public final void f0() {
-    }
-
-    @Override // q12
-    public final void m0() {
-    }
-
-    @Override // q12
-    public final void E0(TLRPC.User user) {
-    }
-
-    @Override // q12
-    public final void v0(Object obj) {
-    }
-
-    @Override // q12
-    public final void z0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
+    @Override // om8
+    public final boolean p() {
+        return ((b82) this.G.e).o0;
     }
 }

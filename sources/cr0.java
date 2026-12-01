@@ -1,39 +1,28 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.location.Location;
+import android.location.LocationListener;
+import android.location.LocationManager;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class cr0 extends ul4 {
-    public final Paint V;
-    public final /* synthetic */ gr0 W;
+public final class cr0 implements LocationListener {
+    public final /* synthetic */ LocationManager a;
+    public final /* synthetic */ LocationListener[] b;
+    public final /* synthetic */ shc c;
+    public final /* synthetic */ er0 d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cr0(gr0 gr0Var, Context context) {
-        super(context, null);
-        this.W = gr0Var;
-        this.V = new Paint();
+    public cr0(er0 er0Var, LocationManager locationManager, LocationListener[] locationListenerArr, shc shcVar) {
+        this.d = er0Var;
+        this.a = locationManager;
+        this.b = locationListenerArr;
+        this.c = shcVar;
     }
 
-    @Override // ul4
-    public final int getColumnsCount() {
-        return this.W.d;
-    }
-
-    @Override // ul4
-    public final int getViewType() {
-        setIsSingleCell(false);
-        return 27;
-    }
-
-    @Override // ul4, android.view.View
-    public final void onDraw(Canvas canvas) {
-        int v0 = xrb.v0(xrb.d6, this.W.a0.c);
-        Paint paint = this.V;
-        paint.setColor(v0);
-        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), paint);
-        super.onDraw(canvas);
+    @Override // android.location.LocationListener
+    public final void onLocationChanged(Location location) {
+        this.a.removeUpdates(this.b[0]);
+        this.d.getClass();
+        this.c.a(er0.g(location));
     }
 }

@@ -1,123 +1,149 @@
 // default package
 
-import java.util.Arrays;
-import java.util.HashMap;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import java.util.ArrayList;
+import java.util.Locale;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
 public final class kq8 {
-    public static final HashMap b;
-    public final int[] a;
+    public final TLRPC.TL_premiumSubscriptionOption a;
+    public int b;
+    public long c;
+    public long d;
+    public long e;
+    public ot8 f;
+    public nt8 g;
+    public int h;
 
-    static {
-        HashMap hashMap = new HashMap();
-        a(hashMap, 1, "keyword");
-        a(hashMap, 2, "operator", "entity");
-        a(hashMap, 3, "constant", "boolean");
-        a(hashMap, 4, "string", "string-literal", "char", "template-string");
-        a(hashMap, 5, "number");
-        a(hashMap, 6, "comment", "block-comment", "comment-multiline", "prolog", "doctype", "cdata");
-        a(hashMap, 7, "function", "function-definition", "function-variable", "function-name");
-        a(hashMap, 8, "builtin", TeXSymbolParser.TYPE_ATTR);
-        a(hashMap, 9, "class-name");
-        a(hashMap, 10, "property");
-        a(hashMap, 11, "attr-name");
-        a(hashMap, 12, "attr-value");
-        a(hashMap, 13, "selector");
-        a(hashMap, 14, "tag");
-        a(hashMap, 15, "symbol");
-        a(hashMap, 16, "regex");
-        a(hashMap, 17, "url");
-        a(hashMap, 18, "atrule");
-        a(hashMap, 19, "inserted");
-        a(hashMap, 20, "deleted");
-        a(hashMap, 21, "punctuation");
-        a(hashMap, 256, "bold");
-        a(hashMap, 512, "italic");
-        a(hashMap, lq7.f4, "important");
-        b = hashMap;
+    public kq8(TLRPC.TL_premiumSubscriptionOption tL_premiumSubscriptionOption) {
+        this.a = tL_premiumSubscriptionOption;
     }
 
-    public kq8(String[] strArr) {
-        this.a = new int[strArr.length];
-        for (int i = 0; i < strArr.length; i++) {
-            int i2 = 0;
-            for (String str : strArr[i].split("\\s+")) {
-                Integer num = (Integer) b.get(str);
-                if (num != null) {
-                    i2 = ((i2 & lq7.d4) == 0 ? i2 | (num.intValue() & lq7.d4) : i2) | (num.intValue() & (-256));
-                }
-            }
-            this.a[i] = i2;
+    public final void a() {
+        ot8 ot8Var = this.f;
+        if (ot8Var == null || this.g != null) {
+            return;
         }
-    }
-
-    public static void a(HashMap hashMap, int i, String... strArr) {
-        for (String str : strArr) {
-            hashMap.put(str, Integer.valueOf(i));
-        }
-    }
-
-    public final int[] b(o46 o46Var) {
-        int[] iArr = (int[]) o46Var.b;
-        int length = iArr.length / 5;
-        boolean z = false;
-        if (length == 0) {
-            return new int[0];
-        }
-        int[] iArr2 = new int[length];
-        int[] iArr3 = new int[length];
-        int[] iArr4 = new int[length];
-        ed edVar = new ed((byte) 13, z);
-        edVar.c = new int[48];
-        int i = -1;
-        int i2 = 0;
-        int i3 = 0;
-        while (i2 < length) {
-            int i4 = i2 * 5;
-            int i5 = iArr[i4];
-            int i6 = iArr[i4 + 1];
-            while (true) {
-                if (i >= 0) {
-                    int i7 = iArr3[i];
-                    if (i7 > i5) {
-                        edVar.W(i3, i5, iArr4[i]);
-                        break;
-                    }
-                    edVar.W(i3, i7, iArr4[i]);
-                    i3 = iArr3[i];
-                    i--;
-                } else {
-                    break;
-                }
-            }
-            int i8 = iArr[i4 + 4];
-            int i9 = i8 < 0 ? 0 : iArr2[i8];
-            int i10 = iArr[i4 + 2];
-            int[] iArr5 = this.a;
-            int i11 = iArr5[i10];
-            int i12 = iArr5[iArr[i4 + 3]];
-            int i13 = i12 & lq7.d4;
-            if (i13 == 0) {
-                i13 = i11 & lq7.d4;
-            }
-            if (i13 == 0) {
-                i13 = i9 & lq7.d4;
-            }
-            int i14 = i13 | ((i9 | i11 | i12) & (-256));
-            iArr2[i2] = i14;
+        ArrayList arrayList = ot8Var.h;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
             i++;
-            iArr3[i] = i6;
-            iArr4[i] = i14;
-            i2++;
-            i3 = i5;
+            nt8 nt8Var = (nt8) obj;
+            String str = ((mt8) nt8Var.b.a.get(0)).d;
+            int i2 = this.a.months;
+            if (i2 != 12) {
+                Locale locale = Locale.ROOT;
+                if (str.equals("P" + i2 + "M")) {
+                    this.g = nt8Var;
+                    return;
+                }
+            } else if (str.equals("P1Y")) {
+                this.g = nt8Var;
+                return;
+            }
         }
-        while (i >= 0) {
-            edVar.W(i3, iArr3[i], iArr4[i]);
-            i3 = iArr3[i];
-            i--;
+    }
+
+    public final String b() {
+        boolean b = r11.b();
+        TLRPC.TL_premiumSubscriptionOption tL_premiumSubscriptionOption = this.a;
+        if (b || tL_premiumSubscriptionOption.store_product == null) {
+            return tL_premiumSubscriptionOption.currency;
         }
-        return Arrays.copyOf((int[]) edVar.c, edVar.b);
+        if (this.f == null) {
+            return "";
+        }
+        a();
+        nt8 nt8Var = this.g;
+        return nt8Var == null ? "" : ((mt8) nt8Var.b.a.get(0)).c;
+    }
+
+    public final int c() {
+        if (this.b == 0) {
+            if (h() == 0) {
+                return 0;
+            }
+            if (this.e != 0) {
+                int i = (int) ((1.0d - (i() / this.e)) * 100.0d);
+                this.b = i;
+                if (i == 0) {
+                    this.b = -1;
+                }
+            }
+        }
+        return this.b;
+    }
+
+    public final String d() {
+        if (r11.b() || this.a.store_product == null) {
+            return ni0.h().e(g(), b());
+        }
+        if (this.f == null) {
+            return "";
+        }
+        ni0.h();
+        return ni0.f(b(), 6, g(), false);
+    }
+
+    public final String e() {
+        if (r11.b() || this.a.store_product == null) {
+            return ni0.h().e(h(), b());
+        }
+        if (this.f == null) {
+            return "";
+        }
+        ni0.h();
+        return ni0.f(b(), 6, h(), false);
+    }
+
+    public final String f() {
+        if (r11.b() || this.a.store_product == null) {
+            return ni0.h().e(i(), b());
+        }
+        if (this.f == null) {
+            return "";
+        }
+        ni0.h();
+        return ni0.f(b(), 6, i(), false);
+    }
+
+    public final long g() {
+        boolean b = r11.b();
+        TLRPC.TL_premiumSubscriptionOption tL_premiumSubscriptionOption = this.a;
+        if (b || tL_premiumSubscriptionOption.store_product == null) {
+            return tL_premiumSubscriptionOption.amount;
+        }
+        if (this.f == null) {
+            return 0L;
+        }
+        a();
+        nt8 nt8Var = this.g;
+        if (nt8Var == null) {
+            return 0L;
+        }
+        return ((mt8) nt8Var.b.a.get(0)).b;
+    }
+
+    public final long h() {
+        if (this.c == 0) {
+            long g = g();
+            if (g != 0) {
+                this.c = g / this.a.months;
+            }
+        }
+        return this.c;
+    }
+
+    public final long i() {
+        if (this.d == 0) {
+            long g = g();
+            if (g != 0) {
+                this.d = (long) ((g / this.a.months) * 12.0d);
+            }
+        }
+        return this.d;
     }
 }

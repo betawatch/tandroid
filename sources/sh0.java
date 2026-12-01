@@ -1,39 +1,61 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class sh0 {
-    public static final byte[] e = new byte[1792];
-    public final CharSequence a;
-    public final int b;
-    public int c;
-    public char d;
+public final class sh0 extends c4 {
+    public static final Parcelable.Creator<sh0> CREATOR = new kbd((byte) 17);
+    public final rh0 a;
+    public final oh0 b;
+    public final String c;
+    public final boolean d;
+    public final int e;
+    public final qh0 f;
+    public final ph0 h;
+    public final boolean n;
 
-    static {
-        for (int i = 0; i < 1792; i++) {
-            e[i] = Character.getDirectionality(i);
-        }
+    public sh0(rh0 rh0Var, oh0 oh0Var, String str, boolean z, int i, qh0 qh0Var, ph0 ph0Var, boolean z2) {
+        w1f.h(rh0Var);
+        this.a = rh0Var;
+        w1f.h(oh0Var);
+        this.b = oh0Var;
+        this.c = str;
+        this.d = z;
+        this.e = i;
+        this.f = qh0Var == null ? new qh0(false, null, null) : qh0Var;
+        this.h = ph0Var == null ? new ph0(null, false) : ph0Var;
+        this.n = z2;
     }
 
-    public sh0(CharSequence charSequence) {
-        this.a = charSequence;
-        this.b = charSequence.length();
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof sh0)) {
+            return false;
+        }
+        sh0 sh0Var = (sh0) obj;
+        return r0f.a(this.a, sh0Var.a) && r0f.a(this.b, sh0Var.b) && r0f.a(this.f, sh0Var.f) && r0f.a(this.h, sh0Var.h) && r0f.a(this.c, sh0Var.c) && this.d == sh0Var.d && this.e == sh0Var.e && this.n == sh0Var.n;
     }
 
-    public final byte a() {
-        int i = this.c - 1;
-        CharSequence charSequence = this.a;
-        char charAt = charSequence.charAt(i);
-        this.d = charAt;
-        boolean isLowSurrogate = Character.isLowSurrogate(charAt);
-        int i2 = this.c;
-        if (isLowSurrogate) {
-            int codePointBefore = Character.codePointBefore(charSequence, i2);
-            this.c -= Character.charCount(codePointBefore);
-            return Character.getDirectionality(codePointBefore);
-        }
-        this.c = i2 - 1;
-        char c = this.d;
-        return c < 1792 ? e[c] : Character.getDirectionality(c);
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.f, this.h, this.c, Boolean.valueOf(this.d), Integer.valueOf(this.e), Boolean.valueOf(this.n)});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        x3f.k(parcel, 1, this.a, i);
+        x3f.k(parcel, 2, this.b, i);
+        x3f.l(parcel, 3, this.c);
+        x3f.q(parcel, 4, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        x3f.q(parcel, 5, 4);
+        parcel.writeInt(this.e);
+        x3f.k(parcel, 6, this.f, i);
+        x3f.k(parcel, 7, this.h, i);
+        x3f.q(parcel, 8, 4);
+        parcel.writeInt(this.n ? 1 : 0);
+        x3f.s(parcel, r);
     }
 }

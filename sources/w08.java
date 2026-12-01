@@ -1,34 +1,21 @@
 // default package
 
-import j$.util.Objects;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class w08 extends t06 {
+    public final /* synthetic */ yfb m;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class w08 {
-    public final Object a;
-    public final Object b;
-
-    public w08(Object obj, Object obj2) {
-        this.a = obj;
-        this.b = obj2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public w08(yfb yfbVar, tgb tgbVar, a65 a65Var) {
+        super(tgbVar, false, a65Var);
+        this.m = yfbVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof w08)) {
-            return false;
+    @Override // t06
+    public final void b(boolean z) {
+        super.b(z);
+        if (z) {
+            this.m.O0(false);
         }
-        w08 w08Var = (w08) obj;
-        return Objects.equals(w08Var.a, this.a) && Objects.equals(w08Var.b, this.b);
-    }
-
-    public final int hashCode() {
-        Object obj = this.a;
-        int hashCode = obj == null ? 0 : obj.hashCode();
-        Object obj2 = this.b;
-        return hashCode ^ (obj2 != null ? obj2.hashCode() : 0);
-    }
-
-    public final String toString() {
-        return "Pair{" + this.a + " " + this.b + "}";
     }
 }

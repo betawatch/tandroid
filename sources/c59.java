@@ -1,84 +1,57 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.drawable.Drawable;
-import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class c59 extends Drawable {
-    public final View a;
-    public final Paint b;
-    private final Path c;
-    public int d;
-    public boolean e;
-    public final mm f;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public class c59 {
+    public static final c59 d;
+    public final /* synthetic */ byte a;
+    public int b;
+    public int c;
 
-    public c59(View view) {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        Path path = new Path();
-        this.c = path;
-        this.d = lq7.d4;
-        this.a = view;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeWidth(hl.M(1.0f));
-        this.f = new mm(view, 0L, 350L, v43.h);
-        float O = hl.O(4.66f);
-        float O2 = hl.O(2.16f);
-        path.rewind();
-        path.moveTo(O / 2.0f, 0.0f);
-        float f = (-O) / 2.0f;
-        path.lineTo(f, 0.0f);
-        float f2 = f + O2;
-        path.lineTo(f2, -O2);
-        path.moveTo(f, 0.0f);
-        path.lineTo(f2, O2);
+    static {
+        int i = 0;
+        d = new c59(i, i, (byte) 0);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        int centerX = getBounds().centerX();
-        int centerY = getBounds().centerY();
-        float d = this.f.d(this.e);
-        float O = hl.O(2.51f);
-        canvas.save();
-        canvas.translate(centerX, centerY);
-        canvas.save();
-        canvas.translate(O, O);
-        canvas.rotate(45.0f);
-        canvas.scale(hl.S1(-1.0f, 1.0f, d), 1.0f);
-        Path path = this.c;
-        Paint paint = this.b;
-        canvas.drawPath(path, paint);
-        canvas.restore();
-        canvas.save();
-        float f = -O;
-        canvas.translate(f, f);
-        canvas.rotate(225.0f);
-        canvas.scale(hl.S1(-1.0f, 1.0f, d), 1.0f);
-        canvas.drawPath(this.c, paint);
-        canvas.restore();
-        canvas.restore();
+    public /* synthetic */ c59(int i, int i2, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = i2;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
+    public final int a() {
+        int i = this.c;
+        if (i == 2) {
+            return 10;
+        }
+        if (i == 5) {
+            return 11;
+        }
+        if (i == 29) {
+            return 12;
+        }
+        if (i != 42) {
+            return i != 22 ? i != 23 ? 0 : 15 : TLObject.FLAG_30;
+        }
+        return 16;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.d = i;
-        this.b.setAlpha(i);
+    public final int b() {
+        return this.b | this.c;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final String toString() {
+        switch (this.a) {
+            case 0:
+                StringBuilder sb = new StringBuilder(c59.class.getSimpleName());
+                sb.append("[position = ");
+                sb.append(this.b);
+                sb.append(", length = ");
+                return mm9.k(sb, this.c, "]");
+            default:
+                return super.toString();
+        }
     }
 }

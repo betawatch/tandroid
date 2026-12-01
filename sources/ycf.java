@@ -1,35 +1,73 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import java.util.ArrayList;
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class ycf {
-    public static void a(byte b, byte b2, byte b3, byte b4, char[] cArr, int i) {
-        if (!d(b2)) {
-            if ((((b2 + 112) + (b << 28)) >> 30) == 0 && !d(b3) && !d(b4)) {
-                int i2 = ((b & 7) << 18) | ((b2 & 63) << 12) | ((b3 & 63) << 6) | (b4 & 63);
-                cArr[i] = (char) ((i2 >>> 10) + 55232);
-                cArr[i + 1] = (char) ((i2 & 1023) + 56320);
+public final class ycf extends cpf {
+    private static final gpf zzb = new smd();
+    private static final ycf zzd;
+    private int zze;
+    private rdf zzf;
+    private mif zzg;
+    private kpf zzh = yqf.d;
+    private fpf zzi = dpf.d;
+
+    static {
+        ycf ycfVar = new ycf();
+        zzd = ycfVar;
+        cpf.e(ycf.class, ycfVar);
+    }
+
+    public static vcf l() {
+        return (vcf) zzd.j();
+    }
+
+    public static /* synthetic */ void m(ycf ycfVar, rdf rdfVar) {
+        ycfVar.zzf = rdfVar;
+        ycfVar.zze |= 1;
+    }
+
+    public static void n(ycf ycfVar, ArrayList arrayList) {
+        kpf kpfVar = ycfVar.zzi;
+        if (!((snf) kpfVar).a) {
+            int size = kpfVar.size();
+            int i = size == 0 ? 10 : size << 1;
+            dpf dpfVar = (dpf) kpfVar;
+            if (i < dpfVar.c) {
+                ze8.d();
                 return;
             }
+            ycfVar.zzi = new dpf(Arrays.copyOf(dpfVar.b, i), dpfVar.c, true);
         }
-        throw mye.c();
+        int size2 = arrayList.size();
+        int i2 = 0;
+        while (i2 < size2) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            ((dpf) ycfVar.zzi).zzh(((sbf) obj).a);
+        }
     }
 
-    public static void b(byte b, byte b2, byte b3, char[] cArr, int i) {
-        if (d(b2) || ((b == -32 && b2 < -96) || ((b == -19 && b2 >= -96) || d(b3)))) {
-            throw mye.c();
+    @Override // cpf
+    public final Object h(int i, cpf cpfVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        cArr[i] = (char) (((b & 15) << 12) | ((b2 & 63) << 6) | (b3 & 63));
-    }
-
-    public static void c(byte b, byte b2, char[] cArr, int i) {
-        if (b < -62 || d(b2)) {
-            throw mye.c();
+        if (i2 == 2) {
+            return new zqf(zzd, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0002\u0000\u0001ဉ\u0000\u0002ဉ\u0001\u0003\u001b\u0004ࠞ", new Object[]{"zze", "zzf", "zzg", "zzh", gif.class, "zzi", q9f.E});
         }
-        cArr[i] = (char) (((b & 31) << 6) | (b2 & 63));
-    }
-
-    public static boolean d(byte b) {
-        return b > -65;
+        if (i2 == 3) {
+            return new ycf();
+        }
+        if (i2 == 4) {
+            return new vcf(zzd);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzd;
     }
 }

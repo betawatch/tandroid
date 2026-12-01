@@ -1,71 +1,39 @@
 // default package
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.ContextThemeWrapper;
-import android.view.View;
+import org.telegram.tgnet.tl.TL_stats;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public abstract class w6b extends View {
-    public final Paint a;
-    private final Path b;
+public final class w6b extends ne0 {
+    public final /* synthetic */ ysb H;
+    public final /* synthetic */ y6b I;
 
-    public w6b(ContextThemeWrapper contextThemeWrapper) {
-        super(contextThemeWrapper);
-        Paint paint = new Paint();
-        this.a = paint;
-        this.b = new Path();
-        paint.setColor(-1);
-        paint.setAlpha(40);
-        setLayerType(2, null);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public w6b(y6b y6bVar, Context context, ysb ysbVar) {
+        super(context);
+        this.I = y6bVar;
+        this.H = ysbVar;
     }
 
-    @Override // android.view.View
+    @Override // ne0, android.view.View
     public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float M = hl.M(10.0f);
-        float f = M * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f;
-        float measuredHeight = getMeasuredHeight() - f;
-        canvas.save();
-        RectF rectF = hl.P;
-        float f2 = M + measuredWidth;
-        rectF.set(M, M, f2, f2);
-        rectF.offset(0.0f, (measuredHeight - rectF.height()) / 2.0f);
-        float f3 = measuredWidth / 7.0f;
-        this.b.rewind();
-        this.b.addRoundRect(rectF, f3, f3, Path.Direction.CW);
-        canvas.clipPath(this.b);
-        int M2 = hl.M(10.0f);
-        canvas.save();
-        canvas.translate(rectF.left, rectF.top);
-        float f4 = M2;
-        int width = ((int) (rectF.width() / f4)) + 1;
-        int height = ((int) (rectF.height() / f4)) + 1;
-        for (int i = 0; i < height; i++) {
-            canvas.save();
-            int i2 = 0;
-            while (i2 < width) {
-                int i3 = i2 % 2;
-                if (!(i3 == 0 && i % 2 == 0) && (i3 == 0 || i % 2 == 0)) {
-                    canvas2 = canvas;
-                } else {
-                    canvas2 = canvas;
-                    canvas2.drawRect(0.0f, 0.0f, f4, f4, this.a);
-                }
-                canvas2.translate(f4, 0.0f);
-                i2++;
-                canvas = canvas2;
-            }
-            Canvas canvas3 = canvas;
-            canvas3.restore();
-            canvas3.translate(0.0f, f4);
+        y6b y6bVar = this.I;
+        qbb qbbVar = y6bVar.r;
+        s6b s6bVar = y6bVar.w;
+        if (s6bVar == null || !(s6bVar.a instanceof TL_stats.TL_postInteractionCountersStory)) {
+            super.onDraw(canvas);
+            return;
         }
-        Canvas canvas4 = canvas;
-        canvas4.restore();
-        canvas4.restore();
+        float M = gl.M(1.0f);
+        qbbVar.F.set(M, M, getMeasuredWidth() - r0, getMeasuredHeight() - r0);
+        qbbVar.a = false;
+        qbbVar.b = false;
+        qbbVar.v = true;
+        qbbVar.o = false;
+        qbbVar.z = 1;
+        qbbVar.J = this.H;
+        tbb.h(0L, canvas, this.a, qbbVar);
     }
 }

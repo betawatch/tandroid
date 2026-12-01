@@ -1,29 +1,26 @@
 // default package
 
-import java.util.Arrays;
+import java.util.List;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class ji0 extends zn5 {
-    public final byte[] b;
+public final /* synthetic */ class ji0 implements mi0, z29 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ni0 b;
 
-    public ji0(String str, byte[] bArr) {
-        super(str);
-        this.b = bArr;
+    public /* synthetic */ ji0(ni0 ni0Var, byte b) {
+        this.a = b;
+        this.b = ni0Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || ji0.class != obj.getClass()) {
-            return false;
-        }
-        ji0 ji0Var = (ji0) obj;
-        return this.a.equals(ji0Var.a) && Arrays.equals(this.b, ji0Var.b);
+    @Override // z29
+    public final void a(ri0 ri0Var, List list) {
+        this.b.m(ri0Var, list, null);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(this.b) + ls2.j(527, 31, this.a);
+    @Override // mi0
+    public final void b(ri0 ri0Var, List list) {
+        byte b = this.a;
+        this.b.n(ri0Var, list);
     }
 }

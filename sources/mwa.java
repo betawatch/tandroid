@@ -1,33 +1,50 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.TwoStepVerificationActivity;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mwa implements RequestDelegate {
+public final /* synthetic */ class mwa implements nhc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ sya b;
-    public final /* synthetic */ TwoStepVerificationActivity c;
-    public final /* synthetic */ boolean d;
+    public final /* synthetic */ wza b;
 
-    public /* synthetic */ mwa(sya syaVar, TwoStepVerificationActivity twoStepVerificationActivity, boolean z, byte b) {
+    public /* synthetic */ mwa(wza wzaVar, byte b) {
         this.a = b;
-        this.b = syaVar;
-        this.c = twoStepVerificationActivity;
-        this.d = z;
+        this.b = wzaVar;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // nhc
+    public final void a(Object obj, Object obj2, Object obj3) {
         switch (this.a) {
             case 0:
-                hl.d3(new swa(this.b, tLObject, this.c, this.d, tL_error));
+                boolean booleanValue = ((Boolean) obj3).booleanValue();
+                this.b.p2((View) obj2, (CharSequence) obj, booleanValue);
                 break;
             default:
-                hl.d3(new swa(this.b, tL_error, this.c, tLObject, this.d));
+                ArrayList arrayList = (ArrayList) obj;
+                lhc lhcVar = (lhc) obj2;
+                Runnable runnable = (Runnable) obj3;
+                wza wzaVar = this.b;
+                gi9 gi9Var = wzaVar.N2;
+                if (gi9Var != null) {
+                    gi9Var.b();
+                    wzaVar.N2 = null;
+                }
+                TL_stars.craftStarGift craftstargift = new TL_stars.craftStarGift();
+                int size = arrayList.size();
+                byte b = 0;
+                int i = 0;
+                while (i < size) {
+                    Object obj4 = arrayList.get(i);
+                    i++;
+                    TL_stars.TL_inputSavedStarGiftSlug tL_inputSavedStarGiftSlug = new TL_stars.TL_inputSavedStarGiftSlug();
+                    tL_inputSavedStarGiftSlug.slug = ((TL_stars.StarGift) obj4).slug;
+                    craftstargift.stargift.add(tL_inputSavedStarGiftSlug);
+                }
+                ConnectionsManager.getInstance(wzaVar.a).sendRequestTyped(craftstargift, new hc(b), new zu0((Object) wzaVar, (Object) lhcVar, (Object) arrayList, (Object) runnable, (byte) 15));
                 break;
         }
     }

@@ -1,56 +1,9 @@
 // default package
 
-import android.os.Handler;
-import android.os.Looper;
-import java.util.concurrent.Executor;
-import java.util.concurrent.RejectedExecutionException;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class zi0 implements Executor {
-    public final /* synthetic */ byte a;
-    public final Handler b;
+public interface zi0 {
+    yi0 b(ic3 ic3Var, long j);
 
-    public zi0(byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = new Handler(Looper.getMainLooper());
-                break;
-            default:
-                this.b = new Handler(Looper.getMainLooper());
-                break;
-        }
-    }
-
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        byte b = this.a;
-        Handler handler = this.b;
-        switch (b) {
-            case 0:
-                handler.post(runnable);
-                return;
-            case 1:
-                handler.post(runnable);
-                return;
-            case 2:
-                runnable.getClass();
-                if (handler.post(runnable)) {
-                    return;
-                }
-                throw new RejectedExecutionException(handler + " is shutting down");
-            default:
-                runnable.getClass();
-                if (handler.post(runnable)) {
-                    return;
-                }
-                throw new RejectedExecutionException(handler + " is shutting down");
-        }
-    }
-
-    public /* synthetic */ zi0(Handler handler, byte b) {
-        this.a = b;
-        this.b = handler;
-    }
+    void c();
 }

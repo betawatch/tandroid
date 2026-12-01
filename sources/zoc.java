@@ -1,616 +1,448 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.graphics.Bitmap;
+import android.animation.ValueAnimator;
+import android.app.Activity;
 import android.graphics.Canvas;
-import android.opengl.EGL14;
-import android.opengl.EGLDisplay;
-import android.opengl.EGLSurface;
-import android.opengl.GLES20;
-import android.os.SystemClock;
-import android.os.Trace;
-import android.transition.TransitionManager;
-import android.util.Log;
-import android.view.Surface;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.TextView;
-import java.io.File;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import org.telegram.messenger.a;
-import org.telegram.messenger.voip.VoIPPendingCall;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.messenger.voip.VoipAudioManager;
-import org.telegram.tgnet.ConnectionsManager;
+import android.view.ViewConfiguration;
+import android.view.ViewParent;
+import android.view.ViewPropertyAnimator;
+import android.view.WindowInsets;
+import android.widget.FrameLayout;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_bots;
-import org.telegram.ui.VoIPPermissionActivity;
-import org.telegram.ui.Wallet.WalletEngine2;
-import org.telegram.ui.WallpapersListActivity;
-import org.telegram.utils.twidget.x;
-import org.webrtc.SurfaceTextureHelper;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zoc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class zoc extends FrameLayout {
+    public float E;
+    public float F;
+    public float G;
+    public float H;
+    public float I;
+    public float J;
+    public float K;
+    public float L;
+    public boolean M;
+    public boolean N;
+    public boolean O;
+    public boolean P;
+    public boolean Q;
+    public float R;
+    public boolean S;
+    public boolean T;
+    public int U;
+    public float V;
+    public float W;
+    public float a;
+    public float a0;
+    public float b;
+    public float b0;
+    public float c;
+    public boolean c0;
+    public float d;
+    public boolean d0;
+    public boolean e;
+    public ValueAnimator e0;
+    public int f;
+    public final me0 f0;
+    public ValueAnimator g0;
+    public int h;
+    public final y1c h0;
+    public View.OnClickListener i0;
+    public yoc j0;
+    public long k0;
+    public WindowInsets n;
+    public final float r;
+    final Path s;
+    public final RectF w;
+    public final Paint x;
+    public final Drawable y;
 
-    public /* synthetic */ zoc(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public zoc(Activity activity) {
+        super(activity);
+        this.s = new Path();
+        this.w = new RectF();
+        new Paint(1);
+        Paint paint = new Paint(1);
+        this.x = paint;
+        this.E = -1.0f;
+        this.F = -1.0f;
+        this.K = 0.0f;
+        this.L = 0.0f;
+        this.R = -1.0f;
+        this.S = true;
+        this.f0 = new me0(this, (byte) 17);
+        this.h0 = new y1c(this, (byte) 11);
+        this.r = ViewConfiguration.get(activity).getScaledTouchSlop();
+        setOutlineProvider(new ol0(this, (byte) 8));
+        setClipToOutline(true);
+        paint.setColor(yn2.o(-16777216, nr7.m1));
+        this.y = activity.getDrawable(R.drawable.calls_mute_mini);
     }
 
-    private final void a() {
-        z4d.s((w4d) this.b);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    private final void b() {
-        w4d w4dVar;
-        TLRPC.TL_messages_getWidgetPublicData tL_messages_getWidgetPublicData;
-        y4d y4dVar = (y4d) this.b;
-        int i = y4dVar.a;
-        long j = y4dVar.c;
-        Iterator it = z4d.a.values().iterator();
-        while (true) {
-            if (!it.hasNext()) {
-                w4dVar = null;
-                break;
-            }
-            w4dVar = (w4d) it.next();
-            if (w4dVar.b == i && !w4dVar.k && w4dVar.z != 0) {
-                if (j == 0) {
-                    if (w4dVar.l == y4dVar.b && w4dVar.d > 0) {
-                        break;
-                    }
-                } else if (w4dVar.o && w4dVar.n == j) {
-                    break;
-                }
-            }
-        }
-        if (w4dVar == null) {
-            z4d.F();
+    public final void a() {
+        f();
+        float f = this.V;
+        if (f < 0.0f || this.P) {
             return;
         }
-        int i2 = w4dVar.b;
-        if (j != 0) {
-            TL_bots.getProfileWidgetPublicData getprofilewidgetpublicdata = new TL_bots.getProfileWidgetPublicData();
-            getprofilewidgetpublicdata.bot = ef7.s1(i2).o1(j);
-            getprofilewidgetpublicdata.hash = y4dVar.d;
-            tL_messages_getWidgetPublicData = getprofilewidgetpublicdata;
-        } else {
-            TLRPC.TL_messages_getWidgetPublicData tL_messages_getWidgetPublicData2 = new TLRPC.TL_messages_getWidgetPublicData();
-            tL_messages_getWidgetPublicData2.peer = ef7.s1(i2).j1(w4dVar.c);
-            tL_messages_getWidgetPublicData2.msg_id = w4dVar.d;
-            tL_messages_getWidgetPublicData2.hash = y4dVar.d;
-            tL_messages_getWidgetPublicData = tL_messages_getWidgetPublicData2;
-        }
-        y4dVar.f = ConnectionsManager.getInstance(i).sendRequest(tL_messages_getWidgetPublicData, new pt9(y4dVar, (byte) 28));
+        e(f, this.W, getMeasuredWidth(), getMeasuredHeight(), true);
+        this.V = -1.0f;
+        this.W = -1.0f;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:153:0x022d, code lost:
+    public final void b() {
+        if (getMeasuredWidth() <= 0 || this.E >= 0.0f) {
+            this.V = -1.0f;
+            this.W = -1.0f;
+            return;
+        }
+        Object parent = getParent();
+        if (parent == null) {
+            return;
+        }
+        float systemWindowInsetTop = this.n == null ? 0.0f : r2.getSystemWindowInsetTop() + this.I;
+        float systemWindowInsetBottom = this.n == null ? 0.0f : r3.getSystemWindowInsetBottom() + this.J;
+        View view = (View) parent;
+        this.V = (getTranslationX() - this.G) / (((view.getMeasuredWidth() - this.G) - this.H) - getMeasuredWidth());
+        this.W = (getTranslationY() - systemWindowInsetTop) / (((view.getMeasuredHeight() - systemWindowInsetBottom) - systemWindowInsetTop) - getMeasuredHeight());
+        this.V = Math.max(0.0f, Math.min(1.0f, this.V));
+        this.W = Math.max(0.0f, Math.min(1.0f, this.W));
+    }
+
+    public final void c(boolean z, boolean z2) {
+        zoc zocVar;
+        zoc zocVar2;
+        if (getMeasuredWidth() <= 0 || getVisibility() != 0) {
+            z2 = false;
+        }
+        if (!z2) {
+            if (this.N != z) {
+                this.N = z;
+                this.O = z;
+                this.K = z ? 1.0f : 0.0f;
+                requestLayout();
+                invalidateOutline();
+                return;
+            }
+            return;
+        }
+        if (this.P) {
+            this.O = z;
+            return;
+        }
+        boolean z3 = this.N;
+        if (!z) {
+            zocVar = this;
+            if (z3) {
+                zocVar.O = z;
+                float translationX = zocVar.getTranslationX();
+                float translationY = zocVar.getTranslationY();
+                zocVar.f();
+                zocVar.N = false;
+                zocVar.P = true;
+                zocVar.requestLayout();
+                zocVar.animate().setListener(null).cancel();
+                zocVar.getViewTreeObserver().addOnPreDrawListener(new xoc(zocVar, translationX, translationY));
+                return;
+            }
+            r0 = 0.0f;
+        } else {
+            if (!z3) {
+                this.N = true;
+                this.O = z;
+                f();
+                float f = this.E;
+                if (f >= 0.0f) {
+                    zocVar2 = this;
+                    zocVar2.e(f, this.F, (int) (getMeasuredWidth() * 0.23f), (int) (getMeasuredHeight() * 0.23f), false);
+                } else {
+                    zocVar2 = this;
+                }
+                zocVar2.N = false;
+                zocVar2.P = true;
+                float translationX2 = zocVar2.getTranslationX();
+                float translationY2 = zocVar2.getTranslationY();
+                zocVar2.setTranslationX(0.0f);
+                zocVar2.setTranslationY(0.0f);
+                zocVar2.invalidate();
+                ValueAnimator valueAnimator = zocVar2.e0;
+                if (valueAnimator != null) {
+                    valueAnimator.cancel();
+                }
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(zocVar2.K, 1.0f);
+                zocVar2.e0 = ofFloat;
+                ofFloat.addUpdateListener(zocVar2.f0);
+                zocVar2.e0.setDuration(300L);
+                zocVar2.e0.start();
+                zocVar2.animate().setListener(null).cancel();
+                ViewPropertyAnimator duration = zocVar2.animate().scaleX(0.23f).scaleY(0.23f).translationX(translationX2 - ((zocVar2.getMeasuredWidth() - (zocVar2.getMeasuredWidth() * 0.23f)) / 2.0f)).translationY(translationY2 - ((zocVar2.getMeasuredHeight() - (zocVar2.getMeasuredHeight() * 0.23f)) / 2.0f)).alpha(1.0f).setStartDelay(0L).setDuration(300L);
+                q53 q53Var = q53.f;
+                duration.setInterpolator(q53Var).setListener(new y94(zocVar2, translationX2, translationY2, (byte) 1)).setInterpolator(q53Var).start();
+                return;
+            }
+            zocVar = this;
+        }
+        zocVar.K = r0;
+        zocVar.N = z;
+        zocVar.O = z;
+        zocVar.requestLayout();
+    }
+
+    public final void d(float f, float f2) {
+        Object parent = getParent();
+        if (this.N && parent != null && ((View) parent).getMeasuredWidth() <= 0 && getMeasuredWidth() != 0 && getMeasuredHeight() != 0) {
+            e(f, f2, getMeasuredWidth(), getMeasuredHeight(), true);
+        } else {
+            this.E = f;
+            this.F = f2;
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        zoc zocVar;
+        if (this.a0 >= 0.0f) {
+            if (!this.d0) {
+                animate().setListener(null).cancel();
+            }
+            setTranslationX(this.a0);
+            setTranslationY(this.b0);
+            if (!this.d0) {
+                setScaleX(1.0f);
+                setScaleY(1.0f);
+                setAlpha(1.0f);
+            }
+            this.a0 = -1.0f;
+            this.b0 = -1.0f;
+        }
+        if (this.E < 0.0f || !this.N || getMeasuredWidth() <= 0) {
+            zocVar = this;
+        } else {
+            zocVar = this;
+            zocVar.e(this.E, this.F, getMeasuredWidth(), getMeasuredHeight(), false);
+            zocVar.E = -1.0f;
+            zocVar.F = -1.0f;
+        }
+        super.dispatchDraw(canvas);
+        if (!zocVar.P) {
+            boolean z = zocVar.N;
+            boolean z2 = zocVar.O;
+            if (z != z2) {
+                zocVar.c(z2, true);
+            }
+        }
+        int measuredWidth = zocVar.getMeasuredWidth() >> 1;
+        int measuredHeight = zocVar.getMeasuredHeight() - ((int) ((gl.M(18.0f) * 1.0f) / zocVar.getScaleY()));
+        canvas.save();
+        float f = measuredWidth;
+        float f2 = measuredHeight;
+        canvas.scale((1.0f / zocVar.getScaleX()) * zocVar.K * zocVar.L, (1.0f / zocVar.getScaleY()) * zocVar.K * zocVar.L, f, f2);
+        canvas.drawCircle(f, f2, gl.M(14.0f), zocVar.x);
+        Drawable drawable = zocVar.y;
+        drawable.setBounds(pp1.A(2, measuredWidth, drawable), pp1.y(2, measuredHeight, drawable), pp1.w(2, measuredWidth, drawable), pp1.i(2, measuredHeight, drawable));
+        drawable.draw(canvas);
+        canvas.restore();
+        if (zocVar.P) {
+            zocVar.invalidate();
+        }
+    }
+
+    public final void e(float f, float f2, int i, int i2, boolean z) {
+        Object parent = getParent();
+        if (parent == null || !this.N || this.P || !this.S) {
+            return;
+        }
+        float systemWindowInsetTop = this.n == null ? 0.0f : r1.getSystemWindowInsetTop() + this.I;
+        float systemWindowInsetBottom = this.n != null ? r3.getSystemWindowInsetBottom() + this.J : 0.0f;
+        View view = (View) parent;
+        float A = of4.A((view.getMeasuredWidth() - this.G) - this.H, i, f, this.G);
+        float A2 = of4.A((view.getMeasuredHeight() - systemWindowInsetBottom) - systemWindowInsetTop, i2, f2, systemWindowInsetTop);
+        if (z) {
+            animate().setListener(null).cancel();
+            animate().scaleX(1.0f).scaleY(1.0f).translationX(A).translationY(A2).alpha(1.0f).setStartDelay(this.M ? 0L : 150L).setDuration(150L).setInterpolator(q53.f).start();
+            return;
+        }
+        if (!this.T) {
+            animate().setListener(null).cancel();
+            setScaleX(1.0f);
+            setScaleY(1.0f);
+            animate().alpha(1.0f).setDuration(150L).start();
+        }
+        setTranslationX(A);
+        setTranslationY(A2);
+    }
+
+    public final void f() {
+        this.G = gl.M(16.0f);
+        this.H = gl.M(16.0f);
+        this.I = this.M ? gl.M(60.0f) : gl.M(16.0f);
+        this.J = gl.M(this.M ? 100.0f : 16.0f) + this.U;
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return true;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        this.Q = false;
+        if (this.N) {
+            size = (int) (size * 0.23f);
+            size2 = (int) (size2 * 0.23f);
+            this.Q = true;
+        } else if (!this.c0) {
+            setTranslationX(0.0f);
+            setTranslationY(0.0f);
+        }
+        yoc yocVar = this.j0;
+        if (yocVar != null) {
+            ((bpc) yocVar).b.e0.d(this.Q, this.K);
+        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
+        if (getMeasuredHeight() != this.f && getMeasuredWidth() != this.h) {
+            this.s.reset();
+            float measuredWidth = getMeasuredWidth();
+            float measuredHeight = getMeasuredHeight();
+            RectF rectF = this.w;
+            rectF.set(0.0f, 0.0f, measuredWidth, measuredHeight);
+            this.s.addRoundRect(rectF, gl.M(4.0f), gl.M(4.0f), Path.Direction.CW);
+            this.s.toggleInverseFillType();
+        }
+        this.f = getMeasuredHeight();
+        this.h = getMeasuredWidth();
+        f();
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:13:0x0023, code lost:
     
-        if ((r11 - r9.p) < (r15 ? 16 : 33)) goto L143;
+        if (r1 != 3) goto L62;
      */
-    /* JADX WARN: Code restructure failed: missing block: B:15:0x002c, code lost:
-    
-        if (r2.l != false) goto L19;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:161:0x044a A[Catch: all -> 0x0463, TRY_LEAVE, TryCatch #0 {all -> 0x0463, blocks: (B:159:0x0443, B:161:0x044a), top: B:158:0x0443 }] */
-    /* JADX WARN: Removed duplicated region for block: B:169:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:174:0x046d  */
-    /* JADX WARN: Type inference failed for: r16v4 */
-    /* JADX WARN: Type inference failed for: r16v5 */
-    /* JADX WARN: Type inference failed for: r16v6 */
-    /* JADX WARN: Type inference failed for: r16v8 */
-    /* JADX WARN: Type inference failed for: r16v9 */
-    /* JADX WARN: Type inference failed for: r7v26 */
-    /* JADX WARN: Type inference failed for: r7v8, types: [boolean, int] */
-    /* JADX WARN: Type inference failed for: r7v9 */
-    @Override // java.lang.Runnable
+    @Override // android.view.View
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void run() {
-        View e;
-        ?? r16;
-        boolean z;
-        wvc wvcVar;
-        gm3 gm3Var;
-        boolean z2;
-        boolean z3;
-        wvc wvcVar2 = null;
-        byte b = 1;
-        r7 = true;
-        r7 = true;
-        boolean z4 = true;
-        ?? r7 = 1;
-        boolean z5 = false;
-        switch (this.a) {
-            case 0:
-                bpc bpcVar = (bpc) this.b;
-                bpcVar.e = false;
-                HashMap hashMap = bpcVar.a;
-                ArrayList arrayList = bpcVar.c;
-                ArrayList arrayList2 = bpcVar.b;
-                if (arrayList2.isEmpty() && arrayList.isEmpty()) {
-                    return;
-                }
-                if (bpcVar.getParent() != null) {
-                    TransitionManager.beginDelayedTransition(bpcVar, bpcVar.d);
-                }
-                int i = 0;
-                while (i < arrayList2.size()) {
-                    apc apcVar = (apc) arrayList2.get(i);
-                    int i2 = 0;
-                    while (true) {
-                        if (i2 < arrayList.size()) {
-                            if (apcVar.a.equals(((apc) arrayList.get(i2)).a)) {
-                                arrayList2.remove(i);
-                                arrayList.remove(i2);
-                                i--;
-                            } else {
-                                i2++;
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        ViewParent parent = getParent();
+        if (!this.N || this.P || !this.S) {
+            return false;
+        }
+        int action = motionEvent.getAction();
+        if (action != 0) {
+            if (action != 1) {
+                if (action == 2) {
+                    float x = (getX() + motionEvent.getX()) - this.a;
+                    float y = (getY() + motionEvent.getY()) - this.b;
+                    if (!this.e) {
+                        float f = (y * y) + (x * x);
+                        float f2 = this.r;
+                        if (f > f2 * f2) {
+                            if (parent != null) {
+                                parent.requestDisallowInterceptTouchEvent(true);
                             }
+                            this.e = true;
+                            this.a = getX() + motionEvent.getX();
+                            this.b = getY() + motionEvent.getY();
+                            this.c = getTranslationX();
+                            this.d = getTranslationY();
+                            x = 0.0f;
+                            y = 0.0f;
                         }
                     }
-                    i++;
-                }
-                for (int i3 = 0; i3 < arrayList2.size(); i3++) {
-                    bpcVar.addView((View) arrayList2.get(i3), rwe.t(-2, -2, 1, 4, 0, 0, 4));
-                }
-                for (int i4 = 0; i4 < arrayList.size(); i4++) {
-                    bpcVar.removeView((View) arrayList.get(i4));
-                }
-                hashMap.clear();
-                for (int i5 = 0; i5 < bpcVar.getChildCount(); i5++) {
-                    apc apcVar2 = (apc) bpcVar.getChildAt(i5);
-                    hashMap.put(apcVar2.a, apcVar2);
-                }
-                arrayList2.clear();
-                arrayList.clear();
-                bpcVar.e = true;
-                hl.e3(new zoc(bpcVar, z5 ? 1 : 0), 700L);
-                Runnable runnable = bpcVar.h;
-                if (runnable != null) {
-                    runnable.run();
-                    return;
-                }
-                return;
-            case 1:
-                ((VoIPPendingCall) this.b).lambda$new$1();
-                return;
-            case 2:
-                ((VoIPPermissionActivity) this.b).finish();
-                return;
-            case 3:
-                kv9 kv9Var = (kv9) this.b;
-                kv9Var.a.clear();
-                SurfaceTextureHelper surfaceTextureHelper = kv9Var.b;
-                if (surfaceTextureHelper != null) {
-                    surfaceTextureHelper.stopListening();
-                    kv9Var.b.dispose();
-                    kv9Var.b = null;
-                }
-                Surface surface = kv9Var.c;
-                if (surface != null) {
-                    surface.release();
-                    kv9Var.c = null;
-                    return;
-                }
-                return;
-            case 4:
-                VoIPService.lambda$updateBluetoothHeadsetState$110((VoipAudioManager) this.b);
-                return;
-            case 5:
-                TextView[] textViewArr = ((hqc) this.b).a;
-                TextView textView = textViewArr[0];
-                textViewArr[0] = textViewArr[1];
-                textViewArr[1] = textView;
-                return;
-            case 6:
-                TextView[] textViewArr2 = ((hqc) ((eb2) this.b).e).a;
-                TextView textView2 = textViewArr2[0];
-                textViewArr2[0] = textViewArr2[1];
-                textViewArr2[1] = textView2;
-                return;
-            case 7:
-                lqc lqcVar = (lqc) this.b;
-                if (lqcVar.getVisibility() == 0) {
-                    lqcVar.a();
-                    return;
-                }
-                return;
-            case 8:
-                uqc uqcVar = (uqc) this.b;
-                uqcVar.e = Bitmap.createBitmap(uqcVar.getMeasuredWidth(), uqcVar.getMeasuredHeight(), Bitmap.Config.ARGB_8888);
-                new Canvas(uqcVar.e).drawText(uqcVar.d, uqcVar.getMeasuredWidth() / 2, (int) ((uqcVar.getMeasuredHeight() / 2) - ((uqcVar.a.ascent() + uqcVar.a.descent()) / 2.0f)), uqcVar.a);
-                uqcVar.postInvalidate();
-                return;
-            case 9:
-                zrc zrcVar = (zrc) this.b;
-                if (zrcVar.q0) {
-                    return;
-                }
-                zrcVar.setVisibility(8);
-                zrcVar.s();
-                zrc zrcVar2 = zrcVar.a.h;
-                if (zrcVar2 != null) {
-                    hl.C2(zrcVar2);
-                    Log.d("VoiceLive", "overlay removed");
-                    return;
-                }
-                return;
-            case 10:
-                ((huc) this.b).a();
-                return;
-            case 11:
-                vuc vucVar = (vuc) this.b;
-                wa waVar = vucVar.c;
-                if (waVar == null || waVar.getScrollState() != 0) {
-                    return;
-                }
-                odc q0 = vucVar.j.q0();
-                if ((q0 == null || q0.getScrollState() == 0) && (e = vucVar.e(vucVar.c.f3)) != null) {
-                    e76 e76Var = vucVar.c.f3;
-                    e76Var.getClass();
-                    int i6 = new int[]{0, fb9.y(e) - e76Var.E()}[1];
-                    if (i6 != 0) {
-                        vucVar.c.z0(0, i6, null);
-                        return;
+                    if (this.e) {
+                        setTranslationX(this.c + x);
+                        setTranslationY(this.d + y);
+                        return true;
                     }
-                    return;
                 }
-                return;
-            case 12:
-                xm4 xm4Var = (xm4) this.b;
-                g29 g29Var = (g29) xm4Var.b;
-                f29 f29Var = (f29) xm4Var.c;
-                if (f29Var != null) {
-                    g29Var.a(f29Var);
-                    g29Var.D = 0.0f;
-                    xm4Var.c = null;
-                    xm4Var.invalidate();
-                    return;
+            }
+            if (parent != null && this.N && !this.P) {
+                parent.requestDisallowInterceptTouchEvent(false);
+                animate().setListener(null).cancel();
+                ViewPropertyAnimator startDelay = animate().scaleX(1.0f).scaleY(1.0f).alpha(1.0f).setStartDelay(0L);
+                if (this.i0 != null && !this.e && System.currentTimeMillis() - this.k0 < 200) {
+                    this.i0.onClick(this);
                 }
-                return;
-            case 13:
-                vvc vvcVar = (vvc) this.b;
-                xvc[] xvcVarArr = vvcVar.f;
-                try {
-                    try {
-                    } catch (RuntimeException e2) {
-                        e = e2;
-                        r16 = false;
-                        z = true;
-                    }
-                    if (xvcVarArr.length != 0) {
-                        if (vvcVar.m == null) {
-                            try {
-                                vvcVar.a();
-                            } catch (RuntimeException e3) {
-                                e = e3;
-                                z = true;
-                                r16 = false;
-                                try {
-                                    ed4.g(e, z);
-                                    for (xvc xvcVar : xvcVarArr) {
-                                        xvcVar.a.post(new zoc(xvcVar, (byte) 14));
-                                    }
-                                    vvcVar.g.set(false);
-                                    if (r16 == false) {
-                                        return;
-                                    }
-                                    Trace.endSection();
-                                    return;
-                                } catch (Throwable th) {
-                                    th = th;
-                                    b = r16;
-                                    vvcVar.g.set(false);
-                                    if (b != 0) {
-                                        Trace.endSection();
-                                    }
-                                    throw th;
-                                }
-                            }
-                        }
-                        long uptimeMillis = SystemClock.uptimeMillis();
-                        int length = xvcVarArr.length;
-                        int i7 = 0;
-                        boolean z6 = false;
-                        boolean z7 = false;
-                        while (i7 < length) {
-                            xvc xvcVar2 = xvcVarArr[i7];
-                            wvc wvcVar3 = xvcVar2.e;
-                            if (xvcVar2.c && wvcVar3 != null) {
-                                boolean z8 = wvcVar3.c;
-                                z7 |= z8;
-                                if (!z8) {
-                                    wvcVar2 = wvcVar3;
-                                }
-                            }
-                            i7++;
-                            z6 |= (!xvcVar2.c || xvcVar2.d || wvcVar3 == null) ? false : true;
-                        }
-                        if (!z6) {
-                            break;
-                        }
-                        Trace.beginSection(z7 ? "WalletTextures.dragBatch" : "WalletTextures.idleBatch");
-                        try {
-                            float min = vvcVar.p == 0 ? 0.0f : Math.min(0.1f, (uptimeMillis - r2) / 1000.0f);
-                            vvcVar.p = uptimeMillis;
-                            EGLDisplay eGLDisplay = vvcVar.i;
-                            EGLSurface eGLSurface = vvcVar.k;
-                            EGL14.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, vvcVar.j);
-                            if (wvcVar2 != null) {
-                                try {
-                                    long j = vvcVar.q;
-                                    if (j == 0 || uptimeMillis - j >= 33) {
-                                        gm3 gm3Var2 = vvcVar.m;
-                                        int i8 = vvcVar.c;
-                                        gm3Var2.c(i8, i8, wvcVar2.a, wvcVar2.b, 0.0f, j == 0 ? 0.0f : (uptimeMillis - j) / 1000.0f, 1.0f, 0.0f, true);
-                                        vvcVar.q = uptimeMillis;
-                                        vvcVar.r++;
-                                    }
-                                } catch (RuntimeException e4) {
-                                    e = e4;
-                                    z = true;
-                                    r16 = true;
-                                    ed4.g(e, z);
-                                    while (r1 < r0) {
-                                    }
-                                    vvcVar.g.set(false);
-                                    if (r16 == false) {
-                                    }
-                                    Trace.endSection();
-                                    return;
-                                } catch (Throwable th2) {
-                                    th = th2;
-                                    vvcVar.g.set(false);
-                                    if (b != 0) {
-                                    }
-                                    throw th;
-                                }
-                            }
-                            int length2 = xvcVarArr.length;
-                            int i9 = 0;
-                            boolean z9 = false;
-                            boolean z10 = false;
-                            while (i9 < length2) {
-                                xvc xvcVar3 = xvcVarArr[i9];
-                                if (xvcVar3.c && ((wvcVar = xvcVar3.e) != null || !xvcVar3.i)) {
-                                    EGLSurface eGLSurface2 = xvcVar3.h;
-                                    if (eGLSurface2 == EGL14.EGL_NO_SURFACE) {
-                                        eGLSurface2 = EGL14.eglCreateWindowSurface(vvcVar.i, vvcVar.l, xvcVar3.b, new int[]{12344}, 0);
-                                        xvcVar3.h = eGLSurface2;
-                                        if (eGLSurface2 == EGL14.EGL_NO_SURFACE) {
-                                            if (xvcVar3.c) {
-                                                throw new IllegalStateException("Wallet EGL window failed");
-                                            }
-                                        }
-                                    }
-                                    if (EGL14.eglMakeCurrent(vvcVar.i, eGLSurface2, eGLSurface2, vvcVar.j)) {
-                                        EGL14.eglSwapInterval(vvcVar.i, 0);
-                                        if (EGL14.eglQuerySurface(vvcVar.i, xvcVar3.h, 12375, vvcVar.h, 0) && EGL14.eglQuerySurface(vvcVar.i, xvcVar3.h, 12374, vvcVar.h, r7)) {
-                                            int i10 = xvcVar3.f;
-                                            int[] iArr = vvcVar.h;
-                                            int i11 = iArr[0];
-                                            boolean z11 = (i10 == i11 && xvcVar3.g == iArr[r7]) ? false : r7;
-                                            xvcVar3.f = i11;
-                                            xvcVar3.g = iArr[r7];
-                                            if (wvcVar == null) {
-                                                if (xvcVar3.i) {
-                                                    continue;
-                                                } else {
-                                                    GLES20.glBindFramebuffer(36160, 0);
-                                                    GLES20.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
-                                                    GLES20.glClear(TLObject.FLAG_14);
-                                                    if (!EGL14.eglSwapBuffers(vvcVar.i, xvcVar3.h) && xvcVar3.c) {
-                                                        throw new IllegalStateException("Wallet EGL swap failed");
-                                                    }
-                                                    xvcVar3.i = r7;
-                                                }
-                                            } else if (z11 || wvcVar.c || xvcVar3.j || xvcVar3.i || xvcVar3.k != vvcVar.r || xvcVar3.l != 1.0f) {
-                                                gm3 gm3Var3 = vvcVar.m;
-                                                z9 = z9;
-                                                z10 = z10;
-                                                if (wvcVar.c) {
-                                                    if (wvcVar.d) {
-                                                        gm3Var = vvcVar.n;
-                                                        gm3Var.c(378, 378, wvcVar.a, wvcVar.b, 0.0f, z9 ? 0.0f : min, 1.0f, 0.0f, true);
-                                                        z3 = r7;
-                                                        z2 = z10;
-                                                    } else {
-                                                        gm3 gm3Var4 = vvcVar.o;
-                                                        if (gm3Var4 == null) {
-                                                            gm3Var4 = new gm3(vvcVar.a, 2);
-                                                            gm3Var4.C = vvcVar.d;
-                                                            vvcVar.o = gm3Var4;
-                                                        }
-                                                        gm3Var = gm3Var4;
-                                                        int i12 = vvcVar.c;
-                                                        gm3Var.c(i12, i12, wvcVar.a, wvcVar.b, 0.0f, z10 ? 0.0f : min, 1.0f, 0.0f, true);
-                                                        z2 = r7;
-                                                        z3 = z9;
-                                                    }
-                                                    gm3Var3 = gm3Var;
-                                                    z9 = z3;
-                                                    z10 = z2;
-                                                }
-                                                gm3Var3.d(1.0f, 0.0f, xvcVar3.f, xvcVar3.g);
-                                                if (!EGL14.eglSwapBuffers(vvcVar.i, xvcVar3.h) && xvcVar3.c) {
-                                                    throw new IllegalStateException("Wallet EGL swap failed");
-                                                }
-                                                xvcVar3.i = false;
-                                                xvcVar3.k = vvcVar.r;
-                                                xvcVar3.l = 1.0f;
-                                                xvcVar3.j = wvcVar.c;
-                                                xvcVar3.d = true;
-                                            }
-                                        } else if (xvcVar3.c) {
-                                            throw new IllegalStateException("Wallet EGL surface size failed");
-                                        }
-                                    } else if (xvcVar3.c) {
-                                        throw new IllegalStateException("Wallet EGL makeCurrent failed");
-                                    }
-                                }
-                                i9++;
-                                r7 = 1;
-                                z9 = z9;
-                                z10 = z10;
-                            }
-                            vvcVar.g.set(false);
-                        } catch (RuntimeException e5) {
-                            e = e5;
-                            z = true;
-                            r16 = true;
-                        } catch (Throwable th3) {
-                            th = th3;
-                            b = 1;
-                        }
-                        Trace.endSection();
-                        return;
-                    }
-                    vvcVar.g.set(false);
-                    return;
-                } catch (Throwable th4) {
-                    th = th4;
-                    b = 0;
+                int measuredWidth = ((View) getParent()).getMeasuredWidth();
+                int measuredHeight = ((View) getParent()).getMeasuredHeight();
+                float f3 = this.I;
+                float f4 = this.J;
+                if (this.n != null) {
+                    f3 += r5.getSystemWindowInsetTop();
+                    f4 += this.n.getSystemWindowInsetBottom();
                 }
-                break;
-            case 14:
-                xvc xvcVar4 = (xvc) this.b;
-                yvc yvcVar = xvcVar4.a;
-                if (yvcVar.e == xvcVar4) {
-                    yvcVar.n = false;
-                    yvcVar.a();
-                    return;
+                float x2 = getX();
+                float f5 = this.G;
+                if (x2 < f5) {
+                    startDelay.translationX(f5);
+                } else if (getX() + getMeasuredWidth() > measuredWidth - this.H) {
+                    startDelay.translationX((measuredWidth - getMeasuredWidth()) - this.H);
                 }
-                return;
-            case 15:
-                ((WalletEngine2) this.b).lambda$close$56();
-                return;
-            case 16:
-                pxc pxcVar = (pxc) this.b;
-                boolean z12 = pxcVar.h != -1;
-                if (!z12 && !pxcVar.s) {
-                    pxcVar.c = pxcVar.c();
-                    pxcVar.d = 0.0f;
+                if (getY() < f3) {
+                    startDelay.translationY(f3);
+                } else if (getY() + getMeasuredHeight() > measuredHeight - f4) {
+                    startDelay.translationY((measuredHeight - getMeasuredHeight()) - f4);
                 }
-                if (!z12 && !pxcVar.s && pxcVar.e <= 1.001f) {
-                    z4 = false;
-                }
-                ctc ctcVar = pxcVar.b;
-                float f = pxcVar.c;
-                float f2 = pxcVar.d;
-                ctcVar.r = f;
-                ctcVar.s = f2;
-                ctcVar.w = z4;
-                ctcVar.x = z4;
-                return;
-            case 17:
-                uxc uxcVar = (uxc) this.b;
-                uxcVar.removeSelfFromStack();
-                Runnable runnable2 = uxcVar.f;
-                if (runnable2 != null) {
-                    runnable2.run();
-                    return;
-                }
-                return;
-            case 18:
-                ((si) this.b).requestLayout();
-                return;
-            case 19:
-                ((gzc) this.b).Y();
-                return;
-            case 20:
-                SharedPreferences sharedPreferences = (SharedPreferences) this.b;
-                try {
-                    File h = a.h();
-                    String[] list = h.list();
-                    if (list != null) {
-                        for (String str : list) {
-                            if (tzc.a.matcher(str).matches()) {
-                                new File(h, str).delete();
-                            }
-                        }
-                    }
-                    File file = new File(h, "rasterized/wallpaper");
-                    File[] listFiles = file.listFiles();
-                    if (listFiles != null) {
-                        for (File file2 : listFiles) {
-                            file2.delete();
-                        }
-                    }
-                    file.delete();
-                    sharedPreferences.edit().putInt("wallpaperFilesCleanup", 1).apply();
-                    return;
-                } catch (Throwable th5) {
-                    ed4.g(th5, true);
-                    return;
-                }
-            case 21:
-                ((WallpapersListActivity) this.b).D0(false);
-                return;
-            case 22:
-                ((q1d) this.b).invalidateSelf();
-                return;
-            case 23:
-                x1d x1dVar = (x1d) this.b;
-                File databasePath = a.b.getDatabasePath("webview.db");
-                long length3 = (databasePath == null || !databasePath.exists()) ? 0L : databasePath.length();
-                File databasePath2 = a.b.getDatabasePath("webviewCache.db");
-                if (databasePath2 != null && databasePath2.exists()) {
-                    length3 += databasePath2.length();
-                }
-                File file3 = new File(a.b.getApplicationInfo().dataDir, "app_webview");
-                if (file3.exists()) {
-                    length3 += x1d.d0(file3, Boolean.FALSE);
-                }
-                File file4 = new File(a.b.getApplicationInfo().dataDir, "cache/WebView");
-                if (file4.exists()) {
-                    length3 += x1d.d0(file4, null);
-                }
-                long j2 = length3;
-                File file5 = new File(a.b.getApplicationInfo().dataDir, "app_webview");
-                hl.d3(new w20(x1dVar, j2, file5.exists() ? x1d.d0(file5, Boolean.TRUE) : 0L, (byte) 5));
-                return;
-            case 24:
-                ((w2d) ((zt5) ((gb) this.b).b).b).w.c();
-                return;
-            case 25:
-                ((s2d) this.b).d(false, true);
-                return;
-            case 26:
-                y2d y2dVar = (y2d) this.b;
-                hl.e3(new x2d(y2dVar.a, y2dVar.b, b), 500L);
-                return;
-            case 27:
-                a();
-                return;
-            case 28:
-                b();
-                return;
-            default:
-                c5d c5dVar = (c5d) this.b;
-                synchronized (c5dVar.E.a) {
-                    if (!c5dVar.n && c5dVar.e <= 0) {
-                        if (c5dVar.E.r() <= 1) {
-                            x xVar = c5dVar.E;
-                            if (xVar.k) {
-                                break;
-                            }
-                        }
-                        c5dVar.E.o(c5dVar);
-                        c5dVar.E.u();
-                        return;
-                    }
-                    return;
-                }
+                startDelay.setDuration(150L).setInterpolator(q53.f).start();
+            }
+            this.e = false;
+            return true;
+        }
+        if (this.N && !this.P) {
+            this.k0 = System.currentTimeMillis();
+            this.a = getX() + motionEvent.getX();
+            this.b = getY() + motionEvent.getY();
+            animate().setListener(null).cancel();
+            animate().scaleY(1.05f).scaleX(1.05f).alpha(1.0f).setStartDelay(0L).start();
+        }
+        return true;
+    }
+
+    public void setCornerRadius(float f) {
+        this.R = f;
+        invalidateOutline();
+    }
+
+    public void setDelegate(yoc yocVar) {
+        this.j0 = yocVar;
+    }
+
+    public void setInsets(WindowInsets windowInsets) {
+        this.n = windowInsets;
+    }
+
+    public void setIsActive(boolean z) {
+        this.S = z;
+    }
+
+    public void setOnTapListener(View.OnClickListener onClickListener) {
+        this.i0 = onClickListener;
+    }
+
+    public void setRelativePosition(zoc zocVar) {
+        Object parent = getParent();
+        if (parent == null) {
+            return;
+        }
+        float systemWindowInsetTop = this.n == null ? 0.0f : r1.getSystemWindowInsetTop() + this.I;
+        View view = (View) parent;
+        d(Math.min(1.0f, Math.max(0.0f, (zocVar.getTranslationX() - this.G) / (((view.getMeasuredWidth() - this.G) - this.H) - zocVar.getMeasuredWidth()))), Math.min(1.0f, Math.max(0.0f, (zocVar.getTranslationY() - systemWindowInsetTop) / (((view.getMeasuredHeight() - (this.n == null ? 0.0f : r3.getSystemWindowInsetBottom() + this.J)) - systemWindowInsetTop) - zocVar.getMeasuredHeight()))));
+    }
+
+    public void setUiVisible(boolean z) {
+        if (getParent() == null) {
+            this.M = z;
+        } else {
+            this.M = z;
         }
     }
 }

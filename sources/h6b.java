@@ -1,34 +1,40 @@
 // default package
 
-import android.animation.ValueAnimator;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stats;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class h6b implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ k6b b;
+public final class h6b {
+    public boolean a;
+    public String b;
+    public long c;
+    public cl1 d;
+    public cl1 e;
+    public String f;
+    public String g;
+    public boolean h;
+    public final byte i;
+    public final String j;
+    public boolean k;
+    public boolean l;
+    public boolean m;
+    public boolean n;
+    public boolean o;
 
-    public /* synthetic */ h6b(k6b k6bVar, byte b) {
-        this.a = b;
-        this.b = k6bVar;
+    /* JADX WARN: Multi-variable type inference failed */
+    public h6b(String str, int i) {
+        this.j = str;
+        this.i = i;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        k6b k6bVar = this.b;
-        switch (b) {
-            case 0:
-                k6bVar.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                k6bVar.invalidate();
-                break;
-            case 1:
-                k6bVar.m(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            default:
-                k6bVar.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                k6bVar.invalidate();
-                break;
+    public final void a(int i, int i2, int i3, khc khcVar) {
+        if (this.k) {
+            return;
         }
+        this.k = true;
+        TL_stats.TL_loadAsyncGraph tL_loadAsyncGraph = new TL_stats.TL_loadAsyncGraph();
+        tL_loadAsyncGraph.token = this.f;
+        ConnectionsManager.getInstance(i).bindRequestToGuid(ConnectionsManager.getInstance(i).sendRequest(tL_loadAsyncGraph, new fxa(this, khcVar, (byte) 4), null, null, 0, i3, 1, true), i2);
     }
 }

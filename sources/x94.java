@@ -1,79 +1,188 @@
 // default package
 
+import android.app.Activity;
 import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Shader;
-import android.util.SparseIntArray;
+import android.content.DialogInterface;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.util.LongSparseArray;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.messenger.beta.R;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class x94 extends lg0 {
-    public final ArrayList d;
-    public final Bitmap e;
-    public final boolean f;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class x94 {
+    public static volatile x94[] g = new x94[4];
+    public static final Object[] h = new Object[4];
+    public static hd i;
+    public final int a;
+    public final LongSparseArray b = new LongSparseArray();
+    public final LongSparseArray c = new LongSparseArray();
+    public final ArrayList d = new ArrayList();
+    public final px3 e = new px3((Object) this, (byte) 13);
+    public boolean f;
+
+    static {
+        for (int i2 = 0; i2 < 4; i2++) {
+            h[i2] = new Object();
+        }
+    }
+
+    public x94(int i2) {
+        this.a = i2;
+    }
+
+    public static x94 b(int i2) {
+        x94 x94Var;
+        x94 x94Var2 = g[i2];
+        if (x94Var2 != null) {
+            return x94Var2;
+        }
+        synchronized (h[i2]) {
+            x94Var = g[i2];
+            if (x94Var == null) {
+                x94[] x94VarArr = g;
+                x94 x94Var3 = new x94(i2);
+                x94VarArr[i2] = x94Var3;
+                x94Var = x94Var3;
+            }
+        }
+        return x94Var;
+    }
 
     /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:6:0x01dd  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public x94(int i, trb trbVar, Context context) {
-        super(context, trbVar);
-        SparseIntArray sparseIntArray;
-        ArrayList arrayList = new ArrayList();
-        this.d = arrayList;
-        this.f = i;
-        ArrayList arrayList2 = new ArrayList();
-        ef7 s1 = ef7.s1(wec.t0);
-        if (i == 0) {
-            arrayList2.add(new v94(R.drawable.msg_stories_order, 20, xd6.M0(2131746660, null), xd6.M0(2131746659, null)));
-            arrayList2.add(new v94(R.drawable.msg_stories_stealth, 15, xd6.M0(2131746654, null), xd6.M0(2131746653, null)));
-            arrayList2.add(new v94(R.drawable.menu_quality_hd, 25, xd6.M0(2131746658, null), xd6.M0(2131746657, null)));
-            arrayList2.add(new v94(R.drawable.msg_stories_views, 16, xd6.M0(2131746652, null), xd6.M0(2131746651, null)));
-            arrayList2.add(new v94(R.drawable.msg_stories_timer, 17, xd6.M0(2131746664, null), xd6.M0(2131746663, null)));
-            arrayList2.add(new v94(R.drawable.msg_stories_save, 18, xd6.M0(2131746656, null), xd6.M0(2131746655, null)));
-            arrayList2.add(new v94(R.drawable.msg_stories_caption, 21, xd6.M0(2131746666, null), xd6.M0(2131746665, null)));
-            arrayList2.add(new v94(R.drawable.msg_stories_link, 19, xd6.M0(2131746662, null), xd6.M0(2131746661, null)));
-        } else if (i == 1) {
-            sparseIntArray = s1.F0;
-            arrayList2.add(new v94(R.drawable.menu_premium_location, 29, xd6.M0(2131746774, null), xd6.M0(2131746773, null)));
-            arrayList2.add(new v94(R.drawable.menu_premium_clock, 30, xd6.M0(2131746772, null), xd6.M0(2131746771, null)));
-            arrayList2.add(new v94(R.drawable.menu_quickreply, 31, xd6.M0(2131746770, null), xd6.M0(2131746769, null)));
-            arrayList2.add(new v94(R.drawable.menu_feature_status, 32, xd6.M0(2131746778, null), xd6.M0(2131746777, null)));
-            arrayList2.add(new v94(R.drawable.menu_premium_away, 33, xd6.M0(2131746785, null), xd6.M0(2131746784, null)));
-            arrayList2.add(new v94(R.drawable.menu_premium_chatbot, 34, xd6.M0(2131746780, null), xd6.M0(2131746779, null)));
-            arrayList2.add(new v94(R.drawable.menu_feature_intro, 36, xd6.M0(2131746776, null), xd6.M0(2131746775, null)));
-            arrayList2.add(new v94(R.drawable.menu_premium_chatlink, 37, xd6.M0(2131746783, null), xd6.M0(2131746782, null)));
-            if (sparseIntArray != null) {
-                Collections.sort(arrayList2, new kz0(sparseIntArray, (byte) 4));
+    public final void a(a87 a87Var, TLRPC.TL_textWithEntities tL_textWithEntities, boolean z) {
+        TLRPC.TL_editFactCheck tL_editFactCheck;
+        if (!TextUtils.isEmpty(tL_textWithEntities.text)) {
+            TLRPC.TL_editFactCheck tL_editFactCheck2 = new TLRPC.TL_editFactCheck();
+            tL_editFactCheck2.peer = fg7.s1(this.a).j1(a87.B0(a87Var.k));
+            tL_editFactCheck2.msg_id = a87Var.e1();
+            tL_editFactCheck2.text = tL_textWithEntities;
+            tL_editFactCheck = tL_editFactCheck2;
+        } else {
+            if (z) {
+                return;
             }
-            arrayList.add(new v94(0));
-            arrayList.addAll(arrayList2);
-            arrayList.add(new v94(2));
-            Bitmap createBitmap = Bitmap.createBitmap(arrayList.size(), 1, Bitmap.Config.ARGB_8888);
-            this.e = createBitmap;
-            Canvas canvas = new Canvas(createBitmap);
-            Paint paint = new Paint();
-            paint.setShader(new LinearGradient(0.0f, 0.0f, createBitmap.getWidth(), 0.0f, new int[]{xrb.w0(null, xrb.Ck, false), xrb.w0(null, xrb.Dk, false), xrb.w0(null, xrb.Ek, false), xrb.w0(null, xrb.Fk, false)}, (float[]) null, Shader.TileMode.CLAMP));
-            canvas.drawRect(0.0f, 0.0f, createBitmap.getWidth(), createBitmap.getHeight(), paint);
+            TLRPC.TL_deleteFactCheck tL_deleteFactCheck = new TLRPC.TL_deleteFactCheck();
+            tL_deleteFactCheck.peer = fg7.s1(this.a).j1(a87.B0(a87Var.k));
+            tL_deleteFactCheck.msg_id = a87Var.e1();
+            tL_editFactCheck = tL_deleteFactCheck;
         }
-        sparseIntArray = null;
-        if (sparseIntArray != null) {
+        Context context = LaunchActivity.H1;
+        if (context == null) {
+            context = a.b;
         }
-        arrayList.add(new v94(0));
-        arrayList.addAll(arrayList2);
-        arrayList.add(new v94(2));
-        Bitmap createBitmap2 = Bitmap.createBitmap(arrayList.size(), 1, Bitmap.Config.ARGB_8888);
-        this.e = createBitmap2;
-        Canvas canvas2 = new Canvas(createBitmap2);
-        Paint paint2 = new Paint();
-        paint2.setShader(new LinearGradient(0.0f, 0.0f, createBitmap2.getWidth(), 0.0f, new int[]{xrb.w0(null, xrb.Ck, false), xrb.w0(null, xrb.Dk, false), xrb.w0(null, xrb.Ek, false), xrb.w0(null, xrb.Fk, false)}, (float[]) null, Shader.TileMode.CLAMP));
-        canvas2.drawRect(0.0f, 0.0f, createBitmap2.getWidth(), createBitmap2.getHeight(), paint2);
+        hd hdVar = new hd(3, null, context);
+        hdVar.q(320L);
+        ConnectionsManager.getInstance(this.a).sendRequest(tL_editFactCheck, new gj1((Object) this, (Object) tL_textWithEntities, z, (Object) hdVar, (byte) 6));
+    }
+
+    public final void c(Activity activity, ysb ysbVar, a87 a87Var) {
+        TLRPC.TL_textWithEntities tL_textWithEntities;
+        TLRPC.Message message;
+        e Q = LaunchActivity.Q();
+        Activity X = gl.X(activity);
+        View currentFocus = X != null ? X.getCurrentFocus() : null;
+        final byte b = 1;
+        final byte b2 = 0;
+        boolean z = Q != null && (Q.getFragmentView() instanceof vra) && ((vra) Q.getFragmentView()).Q() > gl.M(20.0f);
+        hd[] hdVarArr = new hd[1];
+        AlertDialog$Builder mdVar = z ? new md(0, ysbVar, activity) : new AlertDialog$Builder(0, ysbVar, activity);
+        TextView[] textViewArr = new TextView[1];
+        boolean z2 = a87Var == null || (message = a87Var.k) == null || message.factcheck == null;
+        String M0 = ve6.M0(2131750809, null);
+        hd hdVar = mdVar.a;
+        hdVar.S = M0;
+        int i2 = this.a;
+        int f = fg7.s1(i2).l4.f3.f();
+        final t94 t94Var = new t94(activity, ysbVar, f, ysbVar);
+        t94Var.s0 = true;
+        boolean z3 = z2;
+        t94Var.setOnEditorActionListener(new u94(this, t94Var, f, a87Var, z3, hdVarArr, currentFocus));
+        ov6.d0(i2).O(gl.G0(), true);
+        t94Var.setTextSize(1, 18.0f);
+        aub.X(t94Var, ctb.j5, ysbVar);
+        aub.l(t94Var, 34, ctb.Oi, ysbVar);
+        t94Var.setHintText(ve6.M0(2131750806, null));
+        t94Var.setFocusable(true);
+        t94Var.setInputType(147457);
+        aub.F(t94Var, ctb.k6, ctb.l6, ctb.p7, ysbVar);
+        t94Var.setImeOptions(6);
+        t94Var.setBackgroundDrawable(null);
+        t94Var.setPadding(0, gl.M(6.0f), 0, gl.M(6.0f));
+        TLRPC.TL_factCheck R0 = a87Var.R0();
+        if (R0 != null && (tL_textWithEntities = R0.text) != null) {
+            SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(tL_textWithEntities.text);
+            a87.b(valueOf, R0.text.entities, false, true, false, false, 0);
+            t94Var.setText(valueOf);
+        }
+        t94Var.addTextChangedListener(new v94(f, t94Var, textViewArr, R0));
+        LinearLayout linearLayout = new LinearLayout(activity);
+        linearLayout.setOrientation(1);
+        linearLayout.addView(t94Var, uxe.k(24.0f, 0.0f, 24.0f, 10.0f, -1, -2));
+        mdVar.b();
+        mdVar.n(linearLayout);
+        hdVar.a = gl.M(292.0f);
+        mdVar.j(ve6.M0(2131751311, null), new iv1(this, t94Var, f, a87Var, z3));
+        mdVar.g(ve6.M0(2131752562, "Cancel"), new et3((byte) 20));
+        if (z) {
+            i = hdVar;
+            hdVarArr[0] = hdVar;
+            hdVar.setOnDismissListener(new u41(currentFocus, (byte) 1));
+            i.setOnShowListener(new DialogInterface.OnShowListener() { // from class: s94
+                @Override // android.content.DialogInterface.OnShowListener
+                public final void onShow(DialogInterface dialogInterface) {
+                    byte b3 = b;
+                    t94 t94Var2 = t94Var;
+                    switch (b3) {
+                        case 0:
+                            t94Var2.requestFocus();
+                            gl.F3(t94Var2);
+                            break;
+                        default:
+                            t94Var2.requestFocus();
+                            gl.F3(t94Var2);
+                            break;
+                    }
+                }
+            });
+            i.q(250L);
+        } else {
+            hdVarArr[0] = hdVar;
+            hdVar.setOnDismissListener(new o1(t94Var, (byte) 21));
+            hdVarArr[0].setOnShowListener(new DialogInterface.OnShowListener() { // from class: s94
+                @Override // android.content.DialogInterface.OnShowListener
+                public final void onShow(DialogInterface dialogInterface) {
+                    byte b3 = b2;
+                    t94 t94Var2 = t94Var;
+                    switch (b3) {
+                        case 0:
+                            t94Var2.requestFocus();
+                            gl.F3(t94Var2);
+                            break;
+                        default:
+                            t94Var2.requestFocus();
+                            gl.F3(t94Var2);
+                            break;
+                    }
+                }
+            });
+            hdVarArr[0].show();
+        }
+        hd hdVar2 = hdVarArr[0];
+        hdVar2.k0 = false;
+        View c = hdVar2.c(-1);
+        if (c instanceof TextView) {
+            textViewArr[0] = (TextView) c;
+        }
+        t94Var.setSelection(t94Var.getText().length());
     }
 }

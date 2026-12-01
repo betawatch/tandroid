@@ -1,61 +1,28 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes3.dex */
-public final class sbb extends TLObject {
-    public final TL_stories.StoryItem a;
-    public int b;
+public final class sbb {
+    public int a;
+    public View b;
 
-    public sbb(TL_stories.StoryItem storyItem) {
-        this.b = 0;
-        this.a = storyItem;
-        boolean z = storyItem.translated;
-        this.b = z ? 1 : 0;
-        int i = (z ? 1 : 0) + (storyItem.detectedLng != null ? 2 : 0);
-        this.b = i;
-        int i2 = i + (storyItem.translatedText != null ? 4 : 0);
-        this.b = i2;
-        this.b = i2 + (storyItem.translatedLng != null ? 8 : 0);
+    public sbb() {
+        ConnectionsManager.generateClassGuid();
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(true);
-        this.b = readInt32;
-        boolean z2 = (readInt32 & 1) != 0;
-        TL_stories.StoryItem storyItem = this.a;
-        storyItem.translated = z2;
-        if ((readInt32 & 2) != 0) {
-            storyItem.detectedLng = inputSerializedData.readString(z);
-        }
-        if ((this.b & 4) != 0) {
-            storyItem.translatedText = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if ((this.b & 8) != 0) {
-            storyItem.translatedLng = inputSerializedData.readString(z);
-        }
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1);
-        outputSerializedData.writeInt32(this.b);
-        int i = this.b & 2;
-        TL_stories.StoryItem storyItem = this.a;
-        if (i != 0) {
-            outputSerializedData.writeString(storyItem.detectedLng);
-        }
-        if ((this.b & 4) != 0) {
-            storyItem.translatedText.serializeToStream(outputSerializedData);
-        }
-        if ((this.b & 8) != 0) {
-            outputSerializedData.writeString(storyItem.translatedLng);
-        }
+    public final void a(long j, View view, qbb qbbVar) {
+        int i = bgc.t0;
+        this.a = i;
+        this.b = view;
+        fg7 s1 = fg7.s1(i);
+        s1.O1().g0(j, true);
+        view.invalidate();
+        TL_stories.TL_stories_getPeerStories tL_stories_getPeerStories = new TL_stories.TL_stories_getPeerStories();
+        tL_stories_getPeerStories.peer = fg7.s1(this.a).j1(j);
+        ConnectionsManager.getInstance(this.a).sendRequest(tL_stories_getPeerStories, new us2(this, j, view, qbbVar, s1, (byte) 3));
     }
 }

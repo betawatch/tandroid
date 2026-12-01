@@ -1,17 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
 public abstract class cod {
-    public static final l94 a;
-    public static final l94 b;
-    public static final l94[] c;
+    public static final Object a = new Object();
+    public static int b;
+    public static boolean c;
 
-    static {
-        l94 l94Var = new l94("EXECUTE", 1L);
-        a = l94Var;
-        l94 l94Var2 = new l94("INIT", 1L);
-        b = l94Var2;
-        c = new l94[]{l94Var, l94Var2};
+    public static void a() {
+        synchronized (a) {
+            if (c) {
+                return;
+            }
+            c = true;
+            Thread thread = new Thread(new nxa((byte) 22), "widget-engine-memory");
+            thread.setDaemon(true);
+            thread.start();
+        }
     }
 }

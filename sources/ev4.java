@@ -1,57 +1,48 @@
 // default package
 
-import java.util.AbstractList;
-import java.util.Arrays;
-import java.util.RandomAccess;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class ev4 extends AbstractList implements RandomAccess {
-    public final ou4[] a;
-    public final zh4 b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class ev4 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hv4 b;
 
-    public ev4(ou4[] ou4VarArr, zh4 zh4Var) {
-        this.a = ou4VarArr;
-        this.b = zh4Var;
+    public /* synthetic */ ev4(hv4 hv4Var, byte b) {
+        this.a = b;
+        this.b = hv4Var;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean contains(Object obj) {
-        return indexOf(obj) >= 0;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final Object get(int i) {
-        return this.b.M(this.a[i]);
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final int indexOf(Object obj) {
-        ou4 O = obj instanceof uq6 ? this.b.O((uq6) obj) : null;
-        if (O == null) {
-            return -1;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        hv4 hv4Var = this.b;
+        switch (b) {
+            case 0:
+                super.onAnimationEnd(animator);
+                hv4Var.b.d = 0.0f;
+                hv4Var.e0 = null;
+                hv4Var.j(hv4Var.M);
+                break;
+            case 1:
+                super.onAnimationEnd(animator);
+                hv4Var.b.d = 0.0f;
+                hv4Var.e0 = null;
+                hv4Var.j(hv4Var.M);
+                break;
+            case 2:
+                super.onAnimationEnd(animator);
+                hv4Var.b.d = 0.0f;
+                hv4Var.e0 = null;
+                hv4Var.j(hv4Var.M);
+                break;
+            default:
+                super.onAnimationEnd(animator);
+                hv4Var.b.d = 0.0f;
+                hv4Var.e0 = null;
+                hv4Var.j(hv4Var.M);
+                break;
         }
-        p03 p03Var = ou4.k;
-        ou4[] ou4VarArr = this.a;
-        int binarySearch = Arrays.binarySearch(ou4VarArr, O, p03Var);
-        if (binarySearch >= 0 && ou4VarArr[binarySearch] == O) {
-            return binarySearch;
-        }
-        for (int i = 0; i < ou4VarArr.length; i++) {
-            if (ou4VarArr[i].a == O.a) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final int lastIndexOf(Object obj) {
-        return indexOf(obj);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.a.length;
     }
 }

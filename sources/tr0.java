@@ -1,134 +1,47 @@
 // default package
 
-import android.hardware.Sensor;
-import android.hardware.SensorEvent;
-import android.hardware.SensorEventListener;
-import org.json.JSONObject;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class tr0 implements SensorEventListener {
-    public final /* synthetic */ byte a;
-    public long b;
-    public float[] c;
-    public final /* synthetic */ wr0 d;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final class tr0 extends LinearLayout {
+    public final TextView a;
+    public final TextView b;
+    public boolean c;
 
-    public tr0(wr0 wr0Var, byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.d = wr0Var;
-                this.c = new float[3];
-                break;
-            default:
-                this.d = wr0Var;
-                break;
+    public tr0(Context context) {
+        super(context);
+        setPadding(gl.M(22.0f), 0, gl.M(22.0f), 0);
+        setOrientation(1);
+        TextView textView = new TextView(context);
+        this.a = textView;
+        textView.setTextSize(1, 16.0f);
+        aub.X(textView, ctb.j5, null);
+        textView.setGravity(ve6.a0 ? 5 : 3);
+        addView(textView, uxe.t(-1, -2, 51, 0, 7, 0, 0));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        textView2.setTextSize(1, 13.0f);
+        aub.X(textView2, ctb.q5, null);
+        textView2.setGravity(ve6.a0 ? 5 : 3);
+        addView(textView2, uxe.t(-1, -2, 51, 0, 4, 0, 0));
+    }
+
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.c) {
+            canvas.drawRect(getPaddingLeft(), getHeight() - 1, getWidth(), getHeight(), ctb.j0);
         }
     }
 
-    public final void c() {
-        byte b = this.a;
-        wr0 wr0Var = this.d;
-        switch (b) {
-            case 0:
-                if (wr0Var.k != null && this.c != null) {
-                    this.b = System.currentTimeMillis();
-                    try {
-                        JSONObject jSONObject = new JSONObject();
-                        jSONObject.put("x", -this.c[0]);
-                        jSONObject.put("y", -this.c[1]);
-                        jSONObject.put("z", -this.c[2]);
-                        wr0Var.k.c("window.Telegram.WebView.receiveEvent('accelerometer_changed', " + jSONObject + ");");
-                        break;
-                    } catch (Exception unused) {
-                        return;
-                    }
-                }
-                break;
-            default:
-                float[] fArr = this.c;
-                if (wr0Var.k != null) {
-                    this.b = System.currentTimeMillis();
-                    try {
-                        JSONObject jSONObject2 = new JSONObject();
-                        jSONObject2.put("x", fArr[0]);
-                        jSONObject2.put("y", fArr[1]);
-                        jSONObject2.put("z", fArr[2]);
-                        wr0Var.k.c("window.Telegram.WebView.receiveEvent('gyroscope_changed', " + jSONObject2 + ");");
-                    } catch (Exception unused2) {
-                    }
-                    fArr[0] = 0.0f;
-                    fArr[1] = 0.0f;
-                    fArr[2] = 0.0f;
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // android.hardware.SensorEventListener
-    public final void onAccuracyChanged(Sensor sensor, int i) {
-        byte b = this.a;
-    }
-
-    @Override // android.hardware.SensorEventListener
-    public final void onSensorChanged(SensorEvent sensorEvent) {
-        byte b = this.a;
-        wr0 wr0Var = this.d;
-        switch (b) {
-            case 0:
-                oz ozVar = wr0Var.m;
-                if (ozVar != null) {
-                    hl.r(ozVar);
-                    wr0Var.m = null;
-                }
-                if (!wr0Var.l && wr0Var.k != null) {
-                    long currentTimeMillis = System.currentTimeMillis() - this.b;
-                    this.c = sensorEvent.values;
-                    long j = wr0Var.c;
-                    if (currentTimeMillis >= j) {
-                        c();
-                        break;
-                    } else {
-                        oz ozVar2 = new oz(this, (byte) 25);
-                        wr0Var.m = ozVar2;
-                        hl.e3(ozVar2, j - currentTimeMillis);
-                        break;
-                    }
-                }
-                break;
-            default:
-                oz ozVar3 = wr0Var.o;
-                if (ozVar3 != null) {
-                    hl.r(ozVar3);
-                    wr0Var.o = null;
-                }
-                if (!wr0Var.l && wr0Var.k != null) {
-                    float[] fArr = this.c;
-                    float f = fArr[0];
-                    float[] fArr2 = sensorEvent.values;
-                    fArr[0] = f + fArr2[0];
-                    fArr[1] = fArr[1] + fArr2[1];
-                    fArr[2] = fArr[2] + fArr2[2];
-                    long currentTimeMillis2 = System.currentTimeMillis() - this.b;
-                    long j2 = wr0Var.e;
-                    if (currentTimeMillis2 >= j2) {
-                        c();
-                        break;
-                    } else {
-                        oz ozVar4 = new oz(this, (byte) 26);
-                        wr0Var.o = ozVar4;
-                        hl.e3(ozVar4, j2 - currentTimeMillis2);
-                        break;
-                    }
-                }
-                break;
-        }
-    }
-
-    private final void a(Sensor sensor, int i) {
-    }
-
-    private final void b(Sensor sensor, int i) {
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(56.0f), TLObject.FLAG_30));
     }
 }

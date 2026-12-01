@@ -1,26 +1,196 @@
 // default package
 
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import android.content.ContentResolver;
+import android.content.Context;
+import android.content.res.AssetFileDescriptor;
+import android.net.Uri;
+import android.os.Bundle;
+import j$.util.Objects;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.nio.channels.FileChannel;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class xw2 extends m8 {
-    public final /* synthetic */ yw2 o;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class xw2 extends cg0 {
+    public final ContentResolver a;
+    public Uri b;
+    public AssetFileDescriptor c;
+    public FileInputStream d;
+    public long e;
+    public boolean f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xw2(yw2 yw2Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
-        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
-        this.o = yw2Var;
+    public xw2(Context context) {
+        super(false);
+        this.a = context.getContentResolver();
     }
 
-    @Override // m8, android.widget.PopupWindow
-    public final void dismiss() {
-        d(true);
-        cx2 cx2Var = this.o.a;
-        cx2Var.k = null;
-        cx2Var.K = false;
-        if (cx2Var.R) {
-            cx2Var.b();
+    @Override // n83
+    public final void close() {
+        this.b = null;
+        try {
+            try {
+                FileInputStream fileInputStream = this.d;
+                if (fileInputStream != null) {
+                    fileInputStream.close();
+                }
+                this.d = null;
+                try {
+                    try {
+                        AssetFileDescriptor assetFileDescriptor = this.c;
+                        if (assetFileDescriptor != null) {
+                            assetFileDescriptor.close();
+                        }
+                    } catch (IOException e) {
+                        throw new ww2(e, 2000);
+                    }
+                } finally {
+                    this.c = null;
+                    if (this.f) {
+                        this.f = false;
+                        transferEnded();
+                    }
+                }
+            } catch (IOException e2) {
+                throw new ww2(e2, 2000);
+            }
+        } catch (Throwable th) {
+            this.d = null;
+            try {
+                try {
+                    AssetFileDescriptor assetFileDescriptor2 = this.c;
+                    if (assetFileDescriptor2 != null) {
+                        assetFileDescriptor2.close();
+                    }
+                    this.c = null;
+                    if (this.f) {
+                        this.f = false;
+                        transferEnded();
+                    }
+                    throw th;
+                } catch (IOException e3) {
+                    throw new ww2(e3, 2000);
+                }
+            } finally {
+                this.c = null;
+                if (this.f) {
+                    this.f = false;
+                    transferEnded();
+                }
+            }
         }
+    }
+
+    @Override // n83
+    public final Uri getUri() {
+        return this.b;
+    }
+
+    @Override // n83
+    public final long open(t83 t83Var) {
+        int i;
+        AssetFileDescriptor openAssetFileDescriptor;
+        long j;
+        try {
+            try {
+                Uri uri = t83Var.a;
+                long j2 = t83Var.f;
+                long j3 = t83Var.e;
+                Uri normalizeScheme = uri.normalizeScheme();
+                this.b = normalizeScheme;
+                transferInitializing(t83Var);
+                boolean equals = Objects.equals(normalizeScheme.getScheme(), "content");
+                ContentResolver contentResolver = this.a;
+                if (equals) {
+                    Bundle bundle = new Bundle();
+                    bundle.putBoolean("android.provider.extra.ACCEPT_ORIGINAL_MEDIA_FORMAT", true);
+                    openAssetFileDescriptor = contentResolver.openTypedAssetFileDescriptor(normalizeScheme, "*/*", bundle);
+                } else {
+                    openAssetFileDescriptor = contentResolver.openAssetFileDescriptor(normalizeScheme, "r");
+                }
+                this.c = openAssetFileDescriptor;
+                if (openAssetFileDescriptor == null) {
+                    i = 2000;
+                    try {
+                        throw new ww2(new IOException("Could not open file descriptor for: " + normalizeScheme), 2000);
+                    } catch (IOException e) {
+                        e = e;
+                        throw new ww2(e, e instanceof FileNotFoundException ? 2005 : i);
+                    }
+                }
+                long length = openAssetFileDescriptor.getLength();
+                FileInputStream fileInputStream = new FileInputStream(openAssetFileDescriptor.getFileDescriptor());
+                this.d = fileInputStream;
+                if (length != -1 && j3 > length) {
+                    throw new ww2(null, 2008);
+                }
+                long startOffset = openAssetFileDescriptor.getStartOffset();
+                long skip = fileInputStream.skip(startOffset + j3) - startOffset;
+                if (skip != j3) {
+                    throw new ww2(null, 2008);
+                }
+                if (length == -1) {
+                    FileChannel channel = fileInputStream.getChannel();
+                    long size = channel.size();
+                    if (size == 0) {
+                        this.e = -1L;
+                        j = -1;
+                    } else {
+                        j = size - channel.position();
+                        this.e = j;
+                        if (j < 0) {
+                            throw new ww2(null, 2008);
+                        }
+                    }
+                } else {
+                    j = length - skip;
+                    this.e = j;
+                    if (j < 0) {
+                        throw new ww2(null, 2008);
+                    }
+                }
+                if (j2 != -1) {
+                    this.e = j == -1 ? j2 : Math.min(j, j2);
+                }
+                this.f = true;
+                transferStarted(t83Var);
+                return j2 != -1 ? j2 : this.e;
+            } catch (ww2 e2) {
+                throw e2;
+            }
+        } catch (IOException e3) {
+            e = e3;
+            i = 2000;
+        }
+    }
+
+    @Override // f83
+    public final int read(byte[] bArr, int i, int i2) {
+        if (i2 == 0) {
+            return 0;
+        }
+        long j = this.e;
+        if (j != 0) {
+            if (j != -1) {
+                try {
+                    i2 = (int) Math.min(j, i2);
+                } catch (IOException e) {
+                    throw new ww2(e, 2000);
+                }
+            }
+            FileInputStream fileInputStream = this.d;
+            String str = jhc.a;
+            int read = fileInputStream.read(bArr, i, i2);
+            if (read != -1) {
+                long j2 = this.e;
+                if (j2 != -1) {
+                    this.e = j2 - read;
+                }
+                bytesTransferred(read);
+                return read;
+            }
+        }
+        return -1;
     }
 }

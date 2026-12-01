@@ -1,57 +1,69 @@
 // default package
 
-import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class n39 implements ngc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ v39 b;
-    public final /* synthetic */ String c;
+public final class n39 extends bc9 {
+    public final /* synthetic */ h49 c;
 
-    public /* synthetic */ n39(v39 v39Var, String str, byte b) {
-        this.a = b;
-        this.b = v39Var;
-        this.c = str;
+    public n39(h49 h49Var) {
+        this.c = h49Var;
     }
 
-    @Override // ngc
-    public final void a(Object obj) {
-        byte b = this.a;
-        String str = this.c;
-        v39 v39Var = this.b;
-        f29 f29Var = (f29) obj;
-        switch (b) {
-            case 0:
-                if (TextUtils.equals(v39Var.d, str)) {
-                    boolean z = v39Var.u0 == null;
-                    v39Var.u0 = f29Var;
-                    if (!v39Var.w0) {
-                        if (!z) {
-                            v39Var.i1(f29Var);
-                            break;
-                        } else {
-                            v39Var.t0.a(f29Var);
-                            v39Var.invalidate();
-                            break;
-                        }
-                    }
-                }
-                break;
-            default:
-                if (TextUtils.equals(v39Var.e, str)) {
-                    v39Var.v0 = f29Var;
-                    if (v39Var.w0 && v39Var.x0 && v39Var.B0) {
-                        v39Var.B0 = false;
-                        v39Var.A0 = System.currentTimeMillis() + 60000;
-                        v39Var.C2 = -1;
-                    }
-                    if (v39Var.w0) {
-                        v39Var.i1(f29Var);
-                        break;
-                    }
-                }
-                break;
+    @Override // bc9
+    public final int b() {
+        return this.c.s;
+    }
+
+    @Override // bc9
+    public final int d(int i) {
+        h49 h49Var = this.c;
+        r39 r39Var = (r39) h49Var.n.get(h49Var.f(i));
+        return (r39Var.b == null || i != r39Var.d) ? 1 : 0;
+    }
+
+    @Override // bc9
+    public final void t(yc9 yc9Var, int i) {
+        h49 h49Var = this.c;
+        r39 r39Var = (r39) h49Var.n.get(h49Var.f(i));
+        int i2 = yc9Var.f;
+        View view = yc9Var.a;
+        if (i2 != 0) {
+            ((o39) view).set((TLRPC.Document) r39Var.c.get((i - r39Var.d) - (r39Var.b == null ? 0 : 1)));
+            return;
         }
+        q39 q39Var = (q39) view;
+        String str = r39Var.b;
+        int i3 = (h49Var.x || r39Var.a != 2) ? 0 : 1;
+        TextView textView = q39Var.b;
+        TextView textView2 = q39Var.a;
+        textView2.setText(str != null ? str.replace('\n', ' ') : null);
+        textView2.setTextColor(q39Var.c.y);
+        textView.setVisibility(i3 != 0 ? 0 : 8);
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView2.getLayoutParams();
+        int M = gl.M(15.0f) + (i3 != 0 ? gl.M(6.0f) + gl.M(20.0f) + gl.M(12.0f) + ((int) Math.ceil(textView.getPaint().measureText(textView.getText().toString()))) : 0);
+        if (layoutParams.rightMargin != M) {
+            layoutParams.rightMargin = M;
+            textView2.setLayoutParams(layoutParams);
+        }
+    }
+
+    @Override // bc9
+    public final yc9 x(ViewGroup viewGroup, int i) {
+        View o39Var;
+        h49 h49Var = this.c;
+        if (i == 0) {
+            o39Var = new q39(h49Var, viewGroup.getContext());
+            o39Var.setLayoutParams(new kc9(-1, gl.M(44.0f)));
+        } else {
+            o39Var = new o39(viewGroup.getContext(), h49Var.a);
+            o39Var.setLayoutParams(new kc9(-1, -2));
+        }
+        return new m39(o39Var);
     }
 }

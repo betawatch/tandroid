@@ -1,54 +1,169 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.View;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class k88 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ t98 b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class k88 extends Drawable {
+    public static final /* synthetic */ int j = 0;
+    public float a = gl.O(10.6665f);
+    public final boolean b;
+    public Paint c;
+    public final Paint d;
+    public final Paint e;
+    public final Paint f;
+    private final Path g;
+    private final Path h;
+    public final tl i;
 
-    public /* synthetic */ k88(t98 t98Var, byte b) {
-        this.a = b;
-        this.b = t98Var;
+    public k88(int i, int i2, int i3, long j2) {
+        Paint paint = new Paint(1);
+        this.d = paint;
+        Paint paint2 = new Paint(1);
+        this.e = paint2;
+        Paint paint3 = new Paint(1);
+        this.f = paint3;
+        this.g = new Path();
+        this.h = new Path();
+        this.b = i3 != i;
+        paint.setColor(i);
+        paint2.setColor(i2);
+        paint3.setColor(i3);
+        d();
+        tl tlVar = new tl(gl.M(14.0f), null);
+        this.i = tlVar;
+        tlVar.j(j2, false);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        o88 o88Var;
-        Runnable runnable;
-        byte b = this.a;
-        t98 t98Var = this.b;
-        switch (b) {
-            case 0:
-                t98Var.j3 = 0.0f;
-                t98Var.h3.setAlpha(1.0f);
-                t98Var.h3.setVisibility(8);
-                t98Var.h3.k();
-                break;
-            default:
-                super.onAnimationEnd(animator);
-                t98Var.D2.e();
-                t98Var.x2 = t98Var.e2;
-                m88 m88Var = t98Var.R1;
-                if (m88Var != null && (runnable = m88Var.x) != null) {
-                    runnable.run();
-                    m88Var.x = null;
-                }
-                if (t98Var.A1 && !t98Var.l2) {
-                    jgb jgbVar = ((agb) t98Var.G1).d;
-                    if (jgbVar.y) {
-                        jgbVar.y = false;
-                        jgbVar.U();
-                    }
-                }
-                if (!t98Var.l2 && (o88Var = t98Var.T2) != null) {
-                    o88Var.setVisibility(8);
-                }
-                t98Var.L2 = true;
-                t98Var.invalidate();
-                break;
+    public static k88 a(int i, int i2) {
+        if (i2 < 7) {
+            int[] iArr = ctb.r8;
+            return new k88(ctb.w0(null, iArr[i2], false), ctb.w0(null, iArr[i2], false), ctb.w0(null, iArr[i2], false));
         }
+        wf7 wf7Var = fg7.s1(i).F3;
+        return b(wf7Var != null ? wf7Var.d(i2) : null, false);
+    }
+
+    public static k88 b(vf7 vf7Var, boolean z) {
+        if (vf7Var == null) {
+            return new k88(0, 0, 0);
+        }
+        return new k88(vf7Var.f(), (!z || vf7Var.o(ctb.I.o())) ? vf7Var.g() : vf7Var.f(), z ? vf7Var.f() : vf7Var.i());
+    }
+
+    public static k88 c(int i, int i2) {
+        wf7 wf7Var = fg7.s1(i).G3;
+        return b(wf7Var == null ? null : wf7Var.d(i2), true);
+    }
+
+    public final void d() {
+        this.h.rewind();
+        Path path = this.h;
+        float f = this.a;
+        path.addCircle(f, f, f, Path.Direction.CW);
+        this.g.rewind();
+        this.g.moveTo(this.a * 2.0f, 0.0f);
+        Path path2 = this.g;
+        float f2 = this.a;
+        path2.lineTo(f2 * 2.0f, f2 * 2.0f);
+        this.g.lineTo(0.0f, this.a * 2.0f);
+        this.g.close();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        canvas.save();
+        canvas.translate(getBounds().centerX() - this.a, getBounds().centerY() - this.a);
+        Paint paint = this.c;
+        if (paint != null) {
+            float f = this.a;
+            canvas.drawCircle(f, f, f, paint);
+        }
+        canvas.clipPath(this.h);
+        canvas.drawPaint(this.d);
+        canvas.drawPath(this.g, this.e);
+        if (this.b) {
+            RectF rectF = gl.P;
+            rectF.set(this.a - gl.M(3.66f), this.a - gl.M(3.66f), this.a + gl.M(3.66f), this.a + gl.M(3.66f));
+            float f2 = this.a;
+            canvas.rotate(45.0f, f2, f2);
+            canvas.drawRoundRect(rectF, gl.M(2.33f), gl.M(2.33f), this.f);
+        }
+        canvas.restore();
+        tl tlVar = this.i;
+        if (tlVar != null) {
+            int M = gl.M(14.0f) / 2;
+            tlVar.setBounds(getBounds().centerX() - M, getBounds().centerY() - M, getBounds().centerX() + M, getBounds().centerY() + M);
+            tlVar.draw(canvas);
+        }
+    }
+
+    public final void e(View view) {
+        tl tlVar = this.i;
+        if (view != null) {
+            if (tlVar != null) {
+                tlVar.l(view);
+            }
+            view.addOnAttachStateChangeListener(new wc(this, (byte) 13));
+        } else if (tlVar != null) {
+            tlVar.b();
+            tlVar.l(null);
+        }
+    }
+
+    public final void f(float f, int i) {
+        if (this.c == null) {
+            Paint paint = new Paint(1);
+            this.c = paint;
+            paint.setStyle(Paint.Style.STROKE);
+        }
+        this.c.setStrokeWidth(f);
+        this.c.setColor(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return (int) (this.a * 2.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return (int) (this.a * 2.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+    }
+
+    public k88(int i, int i2, int i3) {
+        Paint paint = new Paint(1);
+        this.d = paint;
+        Paint paint2 = new Paint(1);
+        this.e = paint2;
+        Paint paint3 = new Paint(1);
+        this.f = paint3;
+        this.g = new Path();
+        this.h = new Path();
+        this.b = i3 != i;
+        paint.setColor(i);
+        paint2.setColor(i2);
+        paint3.setColor(i3);
+        this.i = null;
+        d();
     }
 }

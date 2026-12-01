@@ -1,60 +1,112 @@
 // default package
 
-import android.content.BroadcastReceiver;
-import android.content.Context;
-import android.content.Intent;
-import org.telegram.messenger.MediaController;
+import android.app.Activity;
+import android.app.Application;
+import android.os.Bundle;
+import android.os.SystemClock;
+import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.concurrent.CopyOnWriteArrayList;
 import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class tr extends BroadcastReceiver {
-    public final /* synthetic */ byte a;
+public final class tr implements Application.ActivityLifecycleCallbacks {
+    public static tr f;
+    public int a;
+    public boolean b = true;
+    public long c = 0;
+    public final CopyOnWriteArrayList d = new CopyOnWriteArrayList();
+    public final ArrayList e = new ArrayList();
 
-    public /* synthetic */ tr(byte b) {
-        this.a = b;
+    public tr(a aVar) {
+        f = this;
+        aVar.registerActivityLifecycleCallbacks(this);
     }
 
-    @Override // android.content.BroadcastReceiver
-    public final void onReceive(Context context, Intent intent) {
-        switch (this.a) {
-            case 0:
+    public final void a(Activity activity) {
+        int i = this.a + 1;
+        this.a = i;
+        if (i == 1) {
+            if (SystemClock.elapsedRealtime() - this.c < 200) {
+                this.b = false;
+            }
+            if (r11.a) {
+                ae4.b("switch to foreground");
+            }
+            Iterator it = this.d.iterator();
+            while (it.hasNext()) {
                 try {
-                    a.c = a.e.getActiveNetworkInfo();
-                } catch (Throwable unused) {
+                    ((iq4) it.next()).b();
+                } catch (Exception e) {
+                    ae4.g(e, true);
                 }
-                boolean p = a.p();
-                for (int i = 0; i < 4; i++) {
-                    ConnectionsManager.getInstance(i).checkConnection();
-                    zc4.K.c(new vec((byte) 17, zc4.H(i), p));
-                }
-                break;
-            case 1:
-                oa6.h(intent);
-                break;
-            case 2:
-                if ("android.media.AUDIO_BECOMING_NOISY".equals(intent.getAction())) {
-                    MediaController.z().U(MediaController.z().v0, true);
-                    break;
-                }
-                break;
-            default:
-                if (intent.getAction().equals("android.intent.action.SCREEN_OFF")) {
-                    if (g11.a) {
-                        ed4.b("screen off");
-                    }
-                    ConnectionsManager.getInstance(wec.t0).setAppPaused(true, true);
-                    a.w = false;
-                } else if (intent.getAction().equals("android.intent.action.SCREEN_ON")) {
-                    if (g11.a) {
-                        ed4.b("screen on");
-                    }
-                    ConnectionsManager.getInstance(wec.t0).setAppPaused(false, true);
-                    a.w = true;
-                }
-                lq7.e().k(lq7.N4, new Object[0]);
-                break;
+            }
         }
+    }
+
+    public final void b(Activity activity) {
+        ArrayList arrayList = this.e;
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            Activity activity2 = (Activity) ((WeakReference) arrayList.get(size)).get();
+            if (activity2 == null || activity2 == activity) {
+                arrayList.remove(size);
+            }
+        }
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityDestroyed(Activity activity) {
+        b(activity);
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityPaused(Activity activity) {
+        b(activity);
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityResumed(Activity activity) {
+        b(activity);
+        this.e.add(new WeakReference(activity));
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityStarted(Activity activity) {
+        boolean z = this.a == 0;
+        a(activity);
+        if (z) {
+            a.c(true);
+        }
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityStopped(Activity activity) {
+        int i = this.a - 1;
+        this.a = i;
+        if (i == 0) {
+            this.c = SystemClock.elapsedRealtime();
+            this.b = true;
+            if (r11.a) {
+                ae4.b("switch to background");
+            }
+            Iterator it = this.d.iterator();
+            while (it.hasNext()) {
+                try {
+                    ((iq4) it.next()).a();
+                } catch (Exception e) {
+                    ae4.g(e, true);
+                }
+            }
+        }
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityCreated(Activity activity, Bundle bundle) {
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
     }
 }

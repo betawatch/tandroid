@@ -1,304 +1,120 @@
 // default package
 
-import android.util.Pair;
-import java.util.ArrayList;
-import java.util.HashMap;
+import android.os.SystemClock;
+import java.util.List;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class bk8 extends xvb {
-    public static final /* synthetic */ int n = 0;
+public final class bk8 {
+    public static final z27 u = new z27(new Object());
+    public final cxb a;
+    public final z27 b;
+    public final long c;
+    public final long d;
     public final int e;
-    public final ioa f;
-    public final int g;
-    public final int h;
-    public final int[] i;
-    public final int[] j;
-    public final xvb[] k;
-    public final Object[] l;
-    public final HashMap m;
+    public final l74 f;
+    public final boolean g;
+    public final x6c h;
+    public final g7c i;
+    public final List j;
+    public final z27 k;
+    public final boolean l;
+    public final int m;
+    public final int n;
+    public final ck8 o;
+    public final boolean p;
+    public volatile long q;
+    public volatile long r;
+    public volatile long s;
+    public volatile long t;
 
-    public bk8(xvb[] xvbVarArr, Object[] objArr, ioa ioaVar) {
-        this.f = ioaVar;
-        this.e = ioaVar.c();
-        int length = xvbVarArr.length;
-        this.k = xvbVarArr;
-        this.i = new int[length];
-        this.j = new int[length];
-        this.l = objArr;
-        this.m = new HashMap();
-        int length2 = xvbVarArr.length;
-        int i = 0;
-        int i2 = 0;
-        int i3 = 0;
-        int i4 = 0;
-        while (i < length2) {
-            xvb xvbVar = xvbVarArr[i];
-            this.k[i4] = xvbVar;
-            this.j[i4] = i2;
-            this.i[i4] = i3;
-            i2 += xvbVar.o();
-            i3 += this.k[i4].h();
-            this.m.put(objArr[i4], Integer.valueOf(i4));
-            i++;
-            i4++;
+    public bk8(cxb cxbVar, z27 z27Var, long j, long j2, int i, l74 l74Var, boolean z, x6c x6cVar, g7c g7cVar, List list, z27 z27Var2, boolean z2, int i2, int i3, ck8 ck8Var, long j3, long j4, long j5, long j6, boolean z3) {
+        this.a = cxbVar;
+        this.b = z27Var;
+        this.c = j;
+        this.d = j2;
+        this.e = i;
+        this.f = l74Var;
+        this.g = z;
+        this.h = x6cVar;
+        this.i = g7cVar;
+        this.j = list;
+        this.k = z27Var2;
+        this.l = z2;
+        this.m = i2;
+        this.n = i3;
+        this.o = ck8Var;
+        this.q = j3;
+        this.r = j4;
+        this.s = j5;
+        this.t = j6;
+        this.p = z3;
+    }
+
+    public static bk8 k(g7c g7cVar) {
+        ywb ywbVar = cxb.a;
+        x6c x6cVar = x6c.d;
+        nr5 nr5Var = pr5.b;
+        ce9 ce9Var = ce9.e;
+        ck8 ck8Var = ck8.d;
+        z27 z27Var = u;
+        return new bk8(ywbVar, z27Var, -9223372036854775807L, 0L, 1, null, false, x6cVar, g7cVar, ce9Var, z27Var, false, 1, 0, ck8Var, 0L, 0L, 0L, 0L, false);
+    }
+
+    public final bk8 a() {
+        return new bk8(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.q, this.r, l(), SystemClock.elapsedRealtime(), this.p);
+    }
+
+    public final bk8 b(boolean z) {
+        return new bk8(this.a, this.b, this.c, this.d, this.e, this.f, z, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.q, this.r, this.s, this.t, this.p);
+    }
+
+    public final bk8 c(z27 z27Var) {
+        return new bk8(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, z27Var, this.l, this.m, this.n, this.o, this.q, this.r, this.s, this.t, this.p);
+    }
+
+    public final bk8 d(z27 z27Var, long j, long j2, long j3, long j4, x6c x6cVar, g7c g7cVar, List list) {
+        return new bk8(this.a, z27Var, j2, j3, this.e, this.f, this.g, x6cVar, g7cVar, list, this.k, this.l, this.m, this.n, this.o, this.q, j4, j, SystemClock.elapsedRealtime(), this.p);
+    }
+
+    public final bk8 e(int i, int i2, boolean z) {
+        return new bk8(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, z, i, i2, this.o, this.q, this.r, this.s, this.t, this.p);
+    }
+
+    public final bk8 f(l74 l74Var) {
+        return new bk8(this.a, this.b, this.c, this.d, this.e, l74Var, this.g, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.q, this.r, this.s, this.t, this.p);
+    }
+
+    public final bk8 g(ck8 ck8Var) {
+        return new bk8(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, this.l, this.m, this.n, ck8Var, this.q, this.r, this.s, this.t, this.p);
+    }
+
+    public final bk8 h(int i) {
+        return new bk8(this.a, this.b, this.c, this.d, i, this.f, this.g, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.q, this.r, this.s, this.t, this.p);
+    }
+
+    public final bk8 i(boolean z) {
+        return new bk8(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.q, this.r, this.s, this.t, z);
+    }
+
+    public final bk8 j(cxb cxbVar) {
+        return new bk8(cxbVar, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.q, this.r, this.s, this.t, this.p);
+    }
+
+    public final long l() {
+        long j;
+        long j2;
+        if (!m()) {
+            return this.s;
         }
-        this.g = i2;
-        this.h = i3;
+        do {
+            j = this.t;
+            j2 = this.s;
+        } while (j != this.t);
+        return jhc.T(jhc.i0(j2) + ((long) ((SystemClock.elapsedRealtime() - j) * this.o.a)));
     }
 
-    @Override // xvb
-    public final int a(boolean z) {
-        if (this.e != 0) {
-            int i = 0;
-            if (z) {
-                int[] iArr = this.f.b;
-                i = iArr.length > 0 ? iArr[0] : -1;
-            }
-            while (x(i).p()) {
-                i = w(i, z);
-                if (i == -1) {
-                }
-            }
-            return x(i).a(z) + v(i);
-        }
-        return -1;
-    }
-
-    @Override // xvb
-    public final int b(Object obj) {
-        int b;
-        if (!(obj instanceof Pair)) {
-            return -1;
-        }
-        Pair pair = (Pair) obj;
-        Object obj2 = pair.first;
-        Object obj3 = pair.second;
-        int q = q(obj2);
-        if (q == -1 || (b = x(q).b(obj3)) == -1) {
-            return -1;
-        }
-        return u(q) + b;
-    }
-
-    @Override // xvb
-    public final int c(boolean z) {
-        int i;
-        int i2 = this.e;
-        if (i2 != 0) {
-            ioa ioaVar = this.f;
-            if (z) {
-                int[] iArr = ioaVar.b;
-                i = iArr.length > 0 ? iArr[iArr.length - 1] : -1;
-            } else {
-                i = i2 - 1;
-            }
-            while (x(i).p()) {
-                i = z ? ioaVar.d(i) : i > 0 ? i - 1 : -1;
-                if (i == -1) {
-                }
-            }
-            return x(i).c(z) + v(i);
-        }
-        return -1;
-    }
-
-    @Override // xvb
-    public final int e(int i, int i2, boolean z) {
-        int s = s(i);
-        int v = v(s);
-        int e = x(s).e(i - v, i2 == 2 ? 0 : i2, z);
-        if (e != -1) {
-            return v + e;
-        }
-        int w = w(s, z);
-        while (w != -1) {
-            if (!x(w).p()) {
-                return x(w).a(z) + v(w);
-            }
-            w = w(w, z);
-        }
-        if (i2 == 2) {
-            return a(z);
-        }
-        return -1;
-    }
-
-    @Override // xvb
-    public final uvb f(int i, uvb uvbVar, boolean z) {
-        int r = r(i);
-        int v = v(r);
-        x(r).f(i - u(r), uvbVar, z);
-        uvbVar.c += v;
-        if (z) {
-            Object t = t(r);
-            Object obj = uvbVar.b;
-            obj.getClass();
-            uvbVar.b = Pair.create(t, obj);
-        }
-        return uvbVar;
-    }
-
-    @Override // xvb
-    public final uvb g(Object obj, uvb uvbVar) {
-        Pair pair = (Pair) obj;
-        Object obj2 = pair.first;
-        Object obj3 = pair.second;
-        int q = q(obj2);
-        int v = v(q);
-        x(q).g(obj3, uvbVar);
-        uvbVar.c += v;
-        uvbVar.b = obj;
-        return uvbVar;
-    }
-
-    @Override // xvb
-    public final int h() {
-        return this.h;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:37:0x0025, code lost:
-    
-        if (r0 > 0) goto L21;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:38:0x0028, code lost:
-    
-        r0 = r0 - 1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:39:0x0028, code lost:
-    
-        r0 = -1;
-     */
-    @Override // xvb
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int k(int i, int i2, boolean z) {
-        int i3;
-        int s = s(i);
-        int v = v(s);
-        int k = x(s).k(i - v, i2 == 2 ? 0 : i2, z);
-        if (k != -1) {
-            return v + k;
-        }
-        ioa ioaVar = this.f;
-        if (z) {
-            i3 = ioaVar.d(s);
-        }
-        while (i3 != -1) {
-            if (!x(i3).p()) {
-                return x(i3).c(z) + v(i3);
-            }
-            i3 = z ? ioaVar.d(i3) : i3 > 0 ? i3 - 1 : -1;
-        }
-        if (i2 == 2) {
-            return c(z);
-        }
-        return -1;
-    }
-
-    @Override // xvb
-    public final Object l(int i) {
-        int r = r(i);
-        return Pair.create(t(r), x(r).l(i - u(r)));
-    }
-
-    @Override // xvb
-    public final wvb m(int i, wvb wvbVar, long j) {
-        int s = s(i);
-        int v = v(s);
-        int u = u(s);
-        x(s).m(i - v, wvbVar, j);
-        Object t = t(s);
-        Object obj = wvb.p;
-        Object obj2 = wvbVar.a;
-        if (obj != obj2) {
-            t = Pair.create(t, obj2);
-        }
-        wvbVar.a = t;
-        wvbVar.m += u;
-        wvbVar.n += u;
-        return wvbVar;
-    }
-
-    @Override // xvb
-    public final int o() {
-        return this.g;
-    }
-
-    public final int q(Object obj) {
-        Integer num = (Integer) this.m.get(obj);
-        if (num == null) {
-            return -1;
-        }
-        return num.intValue();
-    }
-
-    public final int r(int i) {
-        return egc.e(this.i, i + 1, false, false);
-    }
-
-    public final int s(int i) {
-        return egc.e(this.j, i + 1, false, false);
-    }
-
-    public final Object t(int i) {
-        return this.l[i];
-    }
-
-    public final int u(int i) {
-        return this.i[i];
-    }
-
-    public final int v(int i) {
-        return this.j[i];
-    }
-
-    public final int w(int i, boolean z) {
-        if (!z) {
-            if (i < this.e - 1) {
-                return i + 1;
-            }
-            return -1;
-        }
-        ioa ioaVar = this.f;
-        int i2 = ioaVar.c[i] + 1;
-        int[] iArr = ioaVar.b;
-        if (i2 < iArr.length) {
-            return iArr[i2];
-        }
-        return -1;
-    }
-
-    public final xvb x(int i) {
-        return this.k[i];
-    }
-
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public bk8(ArrayList arrayList, ioa ioaVar) {
-        this(r0, r1, ioaVar);
-        xvb[] xvbVarArr = new xvb[arrayList.size()];
-        int size = arrayList.size();
-        int i = 0;
-        int i2 = 0;
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj = arrayList.get(i3);
-            i3++;
-            xvbVarArr[i2] = ((f27) obj).b();
-            i2++;
-        }
-        Object[] objArr = new Object[arrayList.size()];
-        int size2 = arrayList.size();
-        int i4 = 0;
-        while (i4 < size2) {
-            Object obj2 = arrayList.get(i4);
-            i4++;
-            objArr[i] = ((f27) obj2).a();
-            i++;
-        }
+    public final boolean m() {
+        return this.e == 3 && this.l && this.n == 0;
     }
 }

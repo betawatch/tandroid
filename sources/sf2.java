@@ -1,33 +1,47 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class sf2 implements wd2 {
-    public final /* synthetic */ TLObject a;
-    public final /* synthetic */ lg2 b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class sf2 implements Executor {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public sf2(lg2 lg2Var, TLObject tLObject) {
-        this.b = lg2Var;
-        this.a = tLObject;
+    public /* synthetic */ sf2(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // wd2
-    public final void a(TLRPC.User user) {
-        this.b.v0(user);
-    }
-
-    @Override // wd2
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        TLObject tLObject = this.a;
-        if (tLObject instanceof TLRPC.ChannelParticipant) {
-            TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) tLObject;
-            channelParticipant.admin_rights = tL_chatAdminRights;
-            channelParticipant.banned_rights = tL_chatBannedRights;
-            channelParticipant.rank = str;
-            this.b.D0(channelParticipant, tL_chatAdminRights, tL_chatBannedRights);
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((aq3) obj).c(runnable);
+                break;
+            case 1:
+                ((zlb) obj).e(runnable);
+                break;
+            case 2:
+                ((n25) obj).post(runnable);
+                break;
+            case 3:
+                jhc.X(((c17) obj).l, runnable);
+                break;
+            case 4:
+                ((u17) obj).m0(runnable);
+                break;
+            case 5:
+                ((w27) obj).R(runnable);
+                break;
+            case 6:
+                ((lw9) obj).b.post(runnable);
+                break;
+            default:
+                ((bq3) obj).postRunnable(runnable);
+                break;
         }
     }
 }

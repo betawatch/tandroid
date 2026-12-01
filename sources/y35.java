@@ -1,78 +1,55 @@
 // default package
 
-import org.telegram.ui.Wallet.c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class y35 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ggc b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class y35 extends o51 {
+    public final RectF m0;
+    public boolean n0;
+    public float o0;
+    public final te1 p0;
 
-    public /* synthetic */ y35(c cVar, ggc ggcVar) {
-        this.a = (byte) 0;
-        this.b = ggcVar;
+    public y35(Context context, ysb ysbVar) {
+        super(ysbVar, context, true);
+        this.m0 = new RectF();
+        te1 te1Var = new te1();
+        this.p0 = te1Var;
+        te1Var.n = 1.2f;
+        te1Var.k = false;
+        te1Var.m = 4.0f;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ggc ggcVar = this.b;
-        switch (b) {
-            case 0:
-                c.m("getSecretPhrase: password request closed without a result");
-                ggcVar.a(null, "WALLET_SEND_CANCELLED");
-                break;
-            case 1:
-                ggcVar.a(null, "CANCELLED");
-                break;
-            case 2:
-                ggcVar.a(null, "EMPTY");
-                break;
-            case 3:
-                ggcVar.a(Boolean.FALSE, null);
-                break;
-            case 4:
-                ggcVar.a(Boolean.FALSE, "PRODUCT_NOT_FOUND");
-                break;
-            case 5:
-                ggcVar.a(Boolean.FALSE, "PRODUCT_NO_ONETIME_OFFER_DETAILS");
-                break;
-            case 6:
-                ed4.b("StarsController.buy onCanceled");
-                hl.d3(new y35(ggcVar, (byte) 3));
-                break;
-            case 7:
-                ggcVar.a(null, Boolean.FALSE);
-                break;
-            case 8:
-                ggcVar.a(null, "Wallet engine is closed");
-                break;
-            case 9:
-                ggcVar.a(null, "NO_WALLET_ENGINE");
-                break;
-            case 10:
-                ggcVar.a(null, "NO_WALLET_ENGINE");
-                break;
-            case 11:
-                ggcVar.a(null, "Recovery phrase is required");
-                break;
-            case 12:
-                ggcVar.a(null, "Transaction hash is required");
-                break;
-            case 13:
-                ggcVar.a(null, "NO_WALLET_ENGINE");
-                break;
-            case 14:
-                ggcVar.a(null, "NO_WALLET_ENGINE");
-                break;
-            default:
-                ggcVar.a(null, "NO_WALLET_ENGINE");
-                break;
+    @Override // o51, android.view.View
+    public final void onDraw(Canvas canvas) {
+        boolean z = this.n0;
+        float f = this.o0;
+        if (z) {
+            float f2 = f + 0.016f;
+            this.o0 = f2;
+            if (f2 > 3.0f) {
+                this.n0 = false;
+            }
+        } else {
+            float f3 = f - 0.016f;
+            this.o0 = f3;
+            if (f3 < 1.0f) {
+                this.n0 = true;
+            }
         }
-    }
-
-    public /* synthetic */ y35(ggc ggcVar, byte b) {
-        this.a = b;
-        this.b = ggcVar;
+        float measuredWidth = getMeasuredWidth();
+        float measuredHeight = getMeasuredHeight();
+        RectF rectF = this.m0;
+        rectF.set(0.0f, 0.0f, measuredWidth, measuredHeight);
+        rp8.d().f((-getMeasuredWidth()) * 0.1f * this.o0, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        canvas.drawRoundRect(rectF, gl.M(8.0f), gl.M(8.0f), rp8.d().e());
+        int measuredWidth2 = getMeasuredWidth();
+        te1 te1Var = this.p0;
+        te1Var.f = measuredWidth2;
+        te1Var.a(gl.M(8.0f), canvas, rectF, null);
+        super.onDraw(canvas);
+        invalidate();
     }
 }

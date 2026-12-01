@@ -1,16 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import android.graphics.Outline;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.View;
+import android.view.ViewOutlineProvider;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class h63 extends id {
-    @Override // id
-    public final int e(int i) {
-        if (i == xrb.h5) {
-            return -14277082;
-        }
-        if (i == xrb.j5 || i == xrb.H5 || i == xrb.A5) {
-            return -1;
-        }
-        return xrb.v0(i, this.S0);
+public final class h63 extends ViewOutlineProvider {
+    public final Rect a = new Rect();
+    public final RectF b = new RectF();
+    public final RectF c = new RectF();
+    public final /* synthetic */ k63 d;
+
+    public h63(k63 k63Var) {
+        this.d = k63Var;
+    }
+
+    @Override // android.view.ViewOutlineProvider
+    public final void getOutline(View view, Outline outline) {
+        k63 k63Var = this.d;
+        float S1 = gl.S1(k63Var.e, gl.M(8.0f), k63Var.j);
+        float measuredWidth = view.getMeasuredWidth();
+        float measuredHeight = view.getMeasuredHeight();
+        RectF rectF = this.b;
+        rectF.set(0.0f, 0.0f, measuredWidth, measuredHeight);
+        RectF rectF2 = k63Var.f;
+        float f = k63Var.j;
+        RectF rectF3 = this.c;
+        gl.W1(f, rectF2, rectF, rectF3);
+        Rect rect = this.a;
+        rectF3.round(rect);
+        outline.setRoundRect(rect, S1);
     }
 }

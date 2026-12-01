@@ -1,15 +1,16 @@
 // default package
 
-import java.util.List;
+import java.io.DataInputStream;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public interface l0f extends List {
-    Object d(int i);
-
-    void e(yre yreVar);
-
-    List zzd();
-
-    l0f zze();
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public abstract class l0f {
+    public static float[] a(DataInputStream dataInputStream) {
+        int readInt = dataInputStream.readInt();
+        float[] fArr = new float[readInt];
+        for (int i = 0; i < readInt; i++) {
+            fArr[i] = dataInputStream.readFloat();
+        }
+        return fArr;
+    }
 }

@@ -1,31 +1,69 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class o85 extends yo {
-    public final /* synthetic */ lb5 c;
+import android.os.Bundle;
+import java.io.Serializable;
 
-    public o85(lb5 lb5Var) {
-        this.c = lb5Var;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class o85 implements ed, qhc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ p85 b;
+
+    public /* synthetic */ o85(p85 p85Var, byte b) {
+        this.a = b;
+        this.b = p85Var;
     }
 
-    @Override // yo
-    public final int i(int i) {
-        gb5 gb5Var;
-        int i2;
-        int i3;
-        int i4 = lb5.u5 ? 6 : 2;
-        if (lb5.v5 || i < (i2 = (gb5Var = this.c.I1).H) || i >= (i3 = gb5Var.I)) {
-            return i4;
+    @Override // qhc
+    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        fdc fdcVar = (fdc) obj;
+        p85 p85Var = this.b;
+        if (p85Var.c.h(fdcVar)) {
+            return;
         }
-        int i5 = i3 - i2;
-        int i6 = (i != i3 - 1 || (!lb5.u5 && i5 % 2 == 0)) ? 1 : 2;
-        if (!lb5.u5) {
-            return i6;
+        int i = fdcVar.d;
+        if (i == 2 || fdcVar.a == 17) {
+            Bundle bundle = new Bundle();
+            bundle.putLong("user_id", p85Var.getUserConfig().e());
+            bundle.putInt("chatMode", 5);
+            bundle.putString("quick_reply", "hello");
+            p85Var.presentFragment(new ov1(bundle));
+            return;
         }
-        if (i5 == 1) {
-            return 6;
+        if (i == 1) {
+            p85Var.r = !p85Var.r;
+            p85Var.b.g3.O(true);
+            p85Var.Y(true);
+        } else {
+            if (i == 3) {
+                g51 g51Var = p85Var.c;
+                p85Var.s = true;
+                g51Var.h = true;
+                p85Var.b.g3.O(true);
+                p85Var.Y(true);
+                return;
+            }
+            if (i == 4) {
+                g51 g51Var2 = p85Var.c;
+                p85Var.s = false;
+                g51Var2.h = false;
+                p85Var.b.g3.O(true);
+                p85Var.Y(true);
+            }
         }
-        return i5 == 2 ? 3 : 2;
+    }
+
+    @Override // ed
+    public final void r(hd hdVar, int i) {
+        byte b = this.a;
+        p85 p85Var = this.b;
+        switch (b) {
+            case 0:
+                p85Var.b0();
+                break;
+            default:
+                p85Var.finishFragment();
+                break;
+        }
     }
 }

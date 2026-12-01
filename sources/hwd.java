@@ -1,129 +1,235 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.os.Process;
-import java.util.Arrays;
-import java.util.List;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.Iterator;
+import java.util.NoSuchElementException;
+import java.util.Set;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class hwd extends c4 {
-    public static final Parcelable.Creator<hwd> CREATOR = new xyd(14);
-    public final int a;
-    public final int b;
-    public final String c;
-    public final String d;
-    public final int e;
-    public final String f;
-    public final hwd h;
-    public final t0e n;
+public final class hwd extends fud {
+    public static final hwd y;
+    public final transient gsd x;
 
     static {
-        Process.myUid();
-        Process.myPid();
+        mqd mqdVar = gsd.n;
+        y = new hwd(yvd.w, mvd.b);
+    }
+
+    public hwd(gsd gsdVar, Comparator comparator) {
+        super(comparator);
+        this.x = gsdVar;
+    }
+
+    @Override // wsd
+    public final gsd A() {
+        return this.x;
+    }
+
+    public final int F(Object obj, boolean z) {
+        obj.getClass();
+        int binarySearch = Collections.binarySearch(this.x, obj, this.s);
+        return binarySearch >= 0 ? z ? binarySearch + 1 : binarySearch : ~binarySearch;
+    }
+
+    public final int G(Object obj, boolean z) {
+        obj.getClass();
+        int binarySearch = Collections.binarySearch(this.x, obj, this.s);
+        return binarySearch >= 0 ? z ? binarySearch : binarySearch + 1 : ~binarySearch;
+    }
+
+    public final hwd H(int i, int i2) {
+        gsd gsdVar = this.x;
+        if (i == 0) {
+            if (i2 == gsdVar.size()) {
+                return this;
+            }
+            i = 0;
+        }
+        Comparator comparator = this.s;
+        return i < i2 ? new hwd(gsdVar.subList(i, i2), comparator) : fud.E(comparator);
+    }
+
+    @Override // java.util.NavigableSet
+    public final Object ceiling(Object obj) {
+        int G = G(obj, true);
+        gsd gsdVar = this.x;
+        if (G == gsdVar.size()) {
+            return null;
+        }
+        return gsdVar.get(G);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        if (obj != null) {
+            try {
+                if (Collections.binarySearch(this.x, obj, this.s) >= 0) {
+                    return true;
+                }
+            } catch (ClassCastException unused) {
+            }
+        }
+        return false;
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    public hwd(int i, int i2, String str, String str2, String str3, int i3, List list, hwd hwdVar) {
-        z0e z0eVar;
-        z0e z0eVar2;
-        t0e t0eVar;
-        this.a = i;
-        this.b = i2;
-        this.c = str;
-        this.d = str2;
-        this.f = str3;
-        this.e = i3;
-        l0e l0eVar = t0e.b;
-        if (list instanceof g0e) {
-            t0eVar = (t0e) ((g0e) list);
-            if (t0eVar.k()) {
-                Object[] array = t0eVar.toArray(g0e.a);
-                int length = array.length;
-                if (length == 0) {
-                    z0eVar2 = z0e.e;
-                    t0eVar = z0eVar2;
-                } else {
-                    z0eVar = new z0e(length, array);
-                    t0eVar = z0eVar;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean containsAll(Collection collection) {
+        if (collection instanceof lvd) {
+            collection = ((lvd) collection).zza();
+        }
+        Comparator comparator = this.s;
+        if (!tbf.a(comparator, collection) || collection.size() <= 1) {
+            return super.containsAll(collection);
+        }
+        mqd listIterator = this.x.listIterator(0);
+        Iterator it = collection.iterator();
+        if (listIterator.hasNext()) {
+            Object next = it.next();
+            Object next2 = listIterator.next();
+            while (true) {
+                try {
+                    int compare = comparator.compare(next2, next);
+                    if (compare >= 0) {
+                        if (compare != 0) {
+                            break;
+                        }
+                        if (!it.hasNext()) {
+                            return true;
+                        }
+                        next = it.next();
+                    } else {
+                        if (!listIterator.hasNext()) {
+                            break;
+                        }
+                        next2 = listIterator.next();
+                    }
+                } catch (ClassCastException | NullPointerException unused) {
                 }
-            }
-        } else {
-            Object[] array2 = list.toArray();
-            int length2 = array2.length;
-            for (int i4 = 0; i4 < length2; i4++) {
-                if (array2[i4] == null) {
-                    p4d.j(jl9.j(i4, "at index "));
-                    throw null;
-                }
-            }
-            if (length2 == 0) {
-                z0eVar2 = z0e.e;
-                t0eVar = z0eVar2;
-            } else {
-                z0eVar = new z0e(length2, array2);
-                t0eVar = z0eVar;
             }
         }
-        this.n = t0eVar;
-        this.h = hwdVar;
+        return false;
     }
 
+    @Override // java.util.NavigableSet
+    public final Iterator descendingIterator() {
+        return this.x.y().listIterator(0);
+    }
+
+    @Override // wsd, java.util.Collection, java.util.Set
     public final boolean equals(Object obj) {
-        if (!(obj instanceof hwd)) {
-            return false;
+        if (obj == this) {
+            return true;
         }
-        hwd hwdVar = (hwd) obj;
-        return this.a == hwdVar.a && this.b == hwdVar.b && this.e == hwdVar.e && this.c.equals(hwdVar.c) && raf.a(this.d, hwdVar.d) && raf.a(this.f, hwdVar.f) && raf.a(this.h, hwdVar.h) && this.n.equals(hwdVar.n);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), this.c, this.d, this.f});
-    }
-
-    public final String toString() {
-        String str = this.c;
-        int length = str.length() + 18;
-        String str2 = this.d;
-        if (str2 != null) {
-            length += str2.length();
-        }
-        StringBuilder sb = new StringBuilder(length);
-        sb.append(this.a);
-        sb.append("/");
-        sb.append(str);
-        if (str2 != null) {
-            sb.append("[");
-            if (str2.startsWith(str)) {
-                sb.append((CharSequence) str2, str.length(), str2.length());
-            } else {
-                sb.append(str2);
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
+            gsd gsdVar = this.x;
+            if (gsdVar.size() == set.size()) {
+                if (isEmpty()) {
+                    return true;
+                }
+                Comparator comparator = this.s;
+                if (!tbf.a(comparator, set)) {
+                    return containsAll(set);
+                }
+                Iterator it = set.iterator();
+                try {
+                    mqd listIterator = gsdVar.listIterator(0);
+                    while (listIterator.hasNext()) {
+                        Object next = listIterator.next();
+                        Object next2 = it.next();
+                        if (next2 != null && comparator.compare(next, next2) == 0) {
+                        }
+                    }
+                    return true;
+                } catch (ClassCastException | NoSuchElementException unused) {
+                }
             }
-            sb.append("]");
         }
-        String str3 = this.f;
-        if (str3 != null) {
-            sb.append("/");
-            sb.append(Integer.toHexString(str3.hashCode()));
-        }
-        return sb.toString();
+        return false;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        u2f.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        u2f.l(parcel, 3, this.c);
-        u2f.l(parcel, 4, this.d);
-        u2f.q(parcel, 5, 4);
-        parcel.writeInt(this.e);
-        u2f.l(parcel, 6, this.f);
-        u2f.k(parcel, 7, this.h, i);
-        u2f.p(parcel, 8, this.n);
-        u2f.s(parcel, r);
+    @Override // fud, java.util.SortedSet
+    public final Object first() {
+        if (!isEmpty()) {
+            return this.x.get(0);
+        }
+        b95.m();
+        return null;
+    }
+
+    @Override // java.util.NavigableSet
+    public final Object floor(Object obj) {
+        int F = F(obj, true) - 1;
+        if (F == -1) {
+            return null;
+        }
+        return this.x.get(F);
+    }
+
+    @Override // java.util.NavigableSet
+    public final Object higher(Object obj) {
+        int G = G(obj, false);
+        gsd gsdVar = this.x;
+        if (G == gsdVar.size()) {
+            return null;
+        }
+        return gsdVar.get(G);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set, java.util.NavigableSet
+    public final /* synthetic */ Iterator iterator() {
+        return this.x.listIterator(0);
+    }
+
+    @Override // fud, java.util.SortedSet
+    public final Object last() {
+        if (isEmpty()) {
+            b95.m();
+            return null;
+        }
+        return this.x.get(r1.size() - 1);
+    }
+
+    @Override // java.util.NavigableSet
+    public final Object lower(Object obj) {
+        int F = F(obj, false) - 1;
+        if (F == -1) {
+            return null;
+        }
+        return this.x.get(F);
+    }
+
+    @Override // t9d
+    public final int p(Object[] objArr) {
+        return this.x.p(objArr);
+    }
+
+    @Override // t9d
+    public final int q() {
+        return this.x.q();
+    }
+
+    @Override // t9d
+    public final int s() {
+        return this.x.s();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.x.size();
+    }
+
+    @Override // t9d
+    public final yec u() {
+        return this.x.listIterator(0);
+    }
+
+    @Override // t9d
+    public final Object[] v() {
+        return this.x.v();
     }
 }

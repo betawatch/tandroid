@@ -1,40 +1,62 @@
 // default package
 
-import org.telegram.ui.Wallet.WalletEngine2;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.widget.FrameLayout;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class mwc implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ WalletEngine2 b;
-    public final /* synthetic */ ngc c;
-    public final /* synthetic */ String d;
+public final class mwc extends zn2 {
+    public final /* synthetic */ owc M;
 
-    public /* synthetic */ mwc(WalletEngine2 walletEngine2, ngc ngcVar, String str) {
-        this.b = walletEngine2;
-        this.c = ngcVar;
-        this.d = str;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mwc(owc owcVar) {
+        super(R.drawable.wallet_gram_large, 0);
+        this.M = owcVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.d;
-        ngc ngcVar = this.c;
-        WalletEngine2 walletEngine2 = this.b;
-        switch (b) {
-            case 0:
-                walletEngine2.lambda$getTransactionByHash$42(str, ngcVar);
-                break;
-            default:
-                walletEngine2.lambda$previewSignMessage$10(ngcVar, str);
-                break;
+    @Override // zn2, android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        owc owcVar = this.M;
+        FrameLayout.LayoutParams layoutParams = owcVar.Q;
+        if (owcVar.j0) {
+            return;
         }
-    }
-
-    public /* synthetic */ mwc(WalletEngine2 walletEngine2, String str, ngc ngcVar) {
-        this.b = walletEngine2;
-        this.d = str;
-        this.c = ngcVar;
+        this.x = 1.0f;
+        if (owcVar.a) {
+            float max = Math.max(0.0f, Math.min(1.0f, owcVar.U));
+            if (max == 0.0f) {
+                float intrinsicWidth = this.c.getIntrinsicWidth() * owcVar.b;
+                float intrinsicHeight = this.c.getIntrinsicHeight();
+                float f2 = owcVar.b;
+                float f3 = intrinsicHeight * f2;
+                float f4 = (f2 * f) + layoutParams.leftMargin;
+                float height = ((owcVar.O.getHeight() / 2.0f) - (f3 / 2.0f)) + layoutParams.topMargin;
+                owcVar.f.set(f4, height, intrinsicWidth + f4, f3 + height);
+            }
+            if (max < 1.0f) {
+                if (owcVar.i0 == null) {
+                    owcVar.i0 = new xwc(this.c.getIntrinsicWidth(), this.c.getIntrinsicHeight());
+                    owcVar.m();
+                }
+                Drawable drawable = this.c;
+                owcVar.i0.setBounds(drawable.getBounds());
+                xwc xwcVar = owcVar.i0;
+                xwcVar.i = owcVar.g0.c;
+                this.c = xwcVar;
+                this.d = false;
+                this.x = 1.0f - max;
+                super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
+                this.c = drawable;
+                this.d = true;
+            }
+            this.x = max;
+            if (max == 0.0f) {
+                return;
+            }
+        }
+        super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
     }
 }

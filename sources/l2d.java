@@ -1,111 +1,107 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.os.Build;
-import android.text.TextUtils;
-import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class l2d extends TLObject {
-    public long a = System.currentTimeMillis();
-    public String b;
-    public String c;
-    public String d;
-    public int e;
-    public int f;
-    public Bitmap i;
-    public byte[] j;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class l2d extends o54 {
+    public final Paint n;
+    private Path r;
 
-    public static l2d a(nv0 nv0Var) {
-        l2d l2dVar = new l2d();
-        String K0 = hl.K0(nv0Var.getUrl(), true);
-        l2dVar.b = K0;
-        if (TextUtils.isEmpty(K0)) {
-            return null;
-        }
-        if (nv0Var.K) {
-            l2dVar.c = nv0Var.L;
-        }
-        l2dVar.d = nv0Var.r;
-        if (nv0Var.s) {
-            l2dVar.e = nv0Var.x;
-        }
-        if (nv0Var.w) {
-            l2dVar.f = nv0Var.y;
-        }
-        if (nv0Var.N) {
-            l2dVar.i = nv0Var.P;
-        }
-        return l2dVar;
+    public l2d(m2d m2dVar, Context context) {
+        super(m2dVar, context);
+        Paint paint = new Paint(1);
+        this.n = paint;
+        this.r = new Path();
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.a = inputSerializedData.readInt64(z);
-        this.b = inputSerializedData.readString(z);
-        this.c = inputSerializedData.readString(z);
-        this.d = inputSerializedData.readString(z);
-        this.e = inputSerializedData.readInt32(z);
-        this.f = inputSerializedData.readInt32(z);
-        if (inputSerializedData.readInt32(z) == 1450380236) {
-            this.i = null;
-        } else {
-            this.j = inputSerializedData.readByteArray(z);
-            this.i = BitmapFactory.decodeStream(new ByteArrayInputStream(this.j));
+    @Override // o54
+    public final int a(float f, float f2) {
+        float M = gl.M(1.0f);
+        float M2 = gl.M(19.5f);
+        float f3 = M + M2;
+        float f4 = f3 * 2.0f;
+        float measuredWidth = getMeasuredWidth() - f4;
+        float z = pp1.z(getMeasuredHeight(), f4, 2.0f, f3);
+        if (f > f3 - M2 && f2 > z - M2 && f < f3 + M2 && f2 < z + M2) {
+            return 1;
         }
+        float f5 = f3 + measuredWidth;
+        return (f <= f5 - M2 || f2 <= z - M2 || f >= f5 + M2 || f2 >= z + M2) ? 0 : 2;
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        Bitmap.CompressFormat compressFormat;
-        outputSerializedData.writeInt64(this.a);
-        String str = this.b;
-        if (str == null) {
-            str = "";
-        }
-        outputSerializedData.writeString(str);
-        String str2 = this.c;
-        if (str2 == null) {
-            str2 = "";
-        }
-        outputSerializedData.writeString(str2);
-        String str3 = this.d;
-        outputSerializedData.writeString(str3 != null ? str3 : "");
-        outputSerializedData.writeInt32(this.e);
-        outputSerializedData.writeInt32(this.f);
-        if (this.i == null) {
-            outputSerializedData.writeInt32(TLRPC.TL_null.constructor);
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        super.onDraw(canvas);
+        int saveCount = canvas.getSaveCount();
+        float showAlpha = getShowAlpha();
+        if (showAlpha <= 0.0f) {
             return;
         }
-        outputSerializedData.writeInt32(953850003);
-        byte[] bArr = this.j;
-        if (bArr != null) {
-            outputSerializedData.writeByteArray(bArr);
-            return;
-        }
-        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-        int i = Build.VERSION.SDK_INT;
-        Bitmap bitmap = this.i;
-        if (i >= 30) {
-            compressFormat = Bitmap.CompressFormat.WEBP_LOSSY;
-            bitmap.compress(compressFormat, 80, byteArrayOutputStream);
+        if (showAlpha < 1.0f) {
+            int i = (int) (showAlpha * 255.0f);
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), i, 31);
         } else {
-            bitmap.compress(Bitmap.CompressFormat.WEBP, 80, byteArrayOutputStream);
+            canvas2 = canvas;
         }
-        byte[] byteArray = byteArrayOutputStream.toByteArray();
-        this.j = byteArray;
-        outputSerializedData.writeByteArray(byteArray);
-        try {
-            byteArrayOutputStream.close();
-        } catch (Exception e) {
-            ed4.g(e, true);
-        }
+        float M = gl.M(2.0f);
+        float O = gl.O(5.66f);
+        float M2 = M + O + gl.M(15.0f);
+        float f = M2 * 2.0f;
+        float measuredWidth = getMeasuredWidth() - f;
+        float measuredHeight = getMeasuredHeight() - f;
+        RectF rectF = gl.P;
+        float f2 = M2 + measuredWidth;
+        float f3 = M2 + measuredHeight;
+        rectF.set(M2, M2, f2, f3);
+        float M3 = gl.M(12.0f);
+        float min = Math.min(M3, measuredWidth / 2.0f);
+        float f4 = measuredHeight / 2.0f;
+        float min2 = Math.min(M3, f4);
+        this.r.rewind();
+        float f5 = min * 2.0f;
+        float f6 = M2 + f5;
+        float f7 = 2.0f * min2;
+        float f8 = M2 + f7;
+        rectF.set(M2, M2, f6, f8);
+        this.r.arcTo(rectF, 180.0f, 90.0f);
+        float f9 = f2 - f5;
+        rectF.set(f9, M2, f2, f8);
+        this.r.arcTo(rectF, 270.0f, 90.0f);
+        Path path = this.r;
+        Paint paint = this.a;
+        canvas2.drawPath(path, paint);
+        this.r.rewind();
+        float f10 = f3 - f7;
+        rectF.set(M2, f10, f6, f3);
+        this.r.arcTo(rectF, 180.0f, -90.0f);
+        rectF.set(f9, f10, f2, f3);
+        this.r.arcTo(rectF, 90.0f, -90.0f);
+        canvas2.drawPath(this.r, paint);
+        float f11 = M2 + f4;
+        Paint paint2 = this.c;
+        canvas2.drawCircle(M2, f11, O, paint2);
+        Paint paint3 = this.b;
+        canvas2.drawCircle(M2, f11, (O - gl.M(1.0f)) + 1.0f, paint3);
+        canvas2.drawCircle(f2, f11, O, paint2);
+        canvas2.drawCircle(f2, f11, (O - gl.M(1.0f)) + 1.0f, paint3);
+        canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), nr7.d4, 31);
+        float f12 = M2 + min2;
+        float f13 = f3 - min2;
+        canvas.drawLine(M2, f12, M2, f13, paint);
+        canvas.drawLine(f2, f12, f2, f13, paint);
+        Paint paint4 = this.n;
+        canvas.drawCircle(f2, f11, (gl.M(1.0f) + O) - 1.0f, paint4);
+        canvas.drawCircle(M2, f11, (O + gl.M(1.0f)) - 1.0f, paint4);
+        canvas.restoreToCount(saveCount);
     }
 }

@@ -1,51 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import android.media.MediaFormat;
+import java.nio.ByteBuffer;
+import java.util.List;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class gze extends jbe {
-    private static final gze zzb;
-    private int zzd;
-    private lse zze;
-    private long zzf;
-
-    static {
-        gze gzeVar = new gze();
-        zzb = gzeVar;
-        jbe.k(gze.class, gzeVar);
+public abstract class gze {
+    public static void a(MediaFormat mediaFormat, String str, int i) {
+        if (i != -1) {
+            mediaFormat.setInteger(str, i);
+        }
     }
 
-    public static /* synthetic */ void n(gze gzeVar, lse lseVar) {
-        gzeVar.zze = lseVar;
-        gzeVar.zzd |= 1;
-    }
-
-    public static /* synthetic */ void o(gze gzeVar, long j) {
-        gzeVar.zzd |= 2;
-        gzeVar.zzf = j;
-    }
-
-    public static vye p() {
-        return (vye) zzb.f();
-    }
-
-    @Override // jbe
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    public static void b(MediaFormat mediaFormat, List list) {
+        for (int i = 0; i < list.size(); i++) {
+            mediaFormat.setByteBuffer(mm9.j(i, "csd-"), ByteBuffer.wrap((byte[]) list.get(i)));
         }
-        if (i2 == 2) {
-            return new bke(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဂ\u0001", new Object[]{"zzd", "zze", "zzf"});
-        }
-        if (i2 == 3) {
-            return new gze();
-        }
-        if (i2 == 4) {
-            return new vye(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
-        }
-        throw null;
     }
 }

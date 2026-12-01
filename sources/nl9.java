@@ -1,52 +1,55 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes3.dex */
-public final class nl9 {
-    public final /* synthetic */ em9 a;
+public final class nl9 extends Drawable {
+    public boolean c;
+    public final Paint a = new Paint(1);
+    public final lm b = new lm(new ba9(this, 10), 420, q53.h, 0);
+    public int d = nr7.d4;
 
-    public nl9(em9 em9Var) {
-        this.a = em9Var;
+    public nl9(int i) {
+        a(i);
     }
 
-    public final void a(mk0 mk0Var) {
-        em9 em9Var = this.a;
-        ArrayList arrayList = em9Var.t3;
-        int indexOf = arrayList.indexOf(mk0Var);
-        if (indexOf < 0 || !em9.w3(mk0Var)) {
+    public final void a(int i) {
+        this.a.setColor(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        float d = this.b.d(this.c);
+        if (d <= 0.0f) {
             return;
         }
-        int P3 = em9Var.P3(indexOf);
-        if (P3 >= arrayList.size()) {
-            P3 = arrayList.size() - 1;
-        }
-        rk9 rk9Var = em9Var.R3;
-        if (rk9Var != null) {
-            rk9Var.d();
-        }
-        while (P3 >= indexOf) {
-            arrayList.remove(P3);
-            P3--;
-        }
-        mk0 mk0Var2 = null;
-        mk0 mk0Var3 = indexOf > 0 ? (mk0) arrayList.get(indexOf - 1) : null;
-        if (mk0Var3 != null && !mk0Var3.i && !em9.w3(mk0Var3) && !em9.D3(mk0Var3.b)) {
-            mk0Var2 = mk0Var3;
-        }
-        if (arrayList.isEmpty()) {
-            mk0Var2 = new mk0(new TL_iv.pageBlockParagraph(), 0, 0);
-            arrayList.add(mk0Var2);
-        }
-        em9Var.g3.O(false);
-        rk9 rk9Var2 = em9Var.R3;
-        if (rk9Var2 != null) {
-            rk9Var2.h();
-        }
-        if (mk0Var2 != null) {
-            em9Var.post(new yk9(em9Var, mk0Var2, (byte) 23));
-        }
+        Paint paint = this.a;
+        paint.setAlpha((int) (this.d * d));
+        paint.setShadowLayer(gl.M(12.0f) * d, 0.0f, gl.M(3.0f), ctb.p1(d, 805306368));
+        Rect bounds = getBounds();
+        float M = gl.M(8.0f) * d;
+        float M2 = gl.M(0.0f) * d;
+        float M3 = gl.M(12.0f) * d;
+        canvas.drawRoundRect(bounds.left + M, bounds.top + M2, bounds.right - M, (gl.M(6.0f) * d) + (bounds.bottom - M2), M3, M3, paint);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.d = i;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
     }
 }

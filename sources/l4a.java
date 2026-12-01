@@ -1,35 +1,37 @@
 // default package
 
-import android.animation.ValueAnimator;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class l4a implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ o4a b;
+public final /* synthetic */ class l4a implements ed, wa9 {
+    public final /* synthetic */ h6a a;
 
-    public /* synthetic */ l4a(o4a o4aVar, byte b) {
-        this.a = b;
-        this.b = o4aVar;
+    public /* synthetic */ l4a(h6a h6aVar) {
+        this.a = h6aVar;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        o4a o4aVar = this.b;
-        switch (b) {
-            case 0:
-                o4aVar.O = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                o4aVar.W.i0.invalidate();
-                break;
-            case 1:
-                o4aVar.O = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                o4aVar.W.i0.invalidate();
-                break;
-            default:
-                o4aVar.O = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                o4aVar.W.i0.invalidate();
-                break;
+    @Override // wa9
+    public final void e() {
+        this.a.l();
+    }
+
+    @Override // ed
+    public final void r(hd hdVar, int i) {
+        h6a h6aVar = this.a;
+        int i2 = h6aVar.W;
+        ConnectionsManager.getInstance(i2).sendRequest(new TL_account.clearRecentEmojiStatuses(), null);
+        ov6 d0 = ov6.d0(i2);
+        ArrayList[] arrayListArr = d0.F0;
+        ArrayList arrayList = arrayListArr[0];
+        if (arrayList != null) {
+            arrayList.clear();
         }
+        d0.E0[0] = 0;
+        d0.getMessagesStorage().a.c(new ns6(d0, (byte) 9));
+        ArrayList arrayList2 = arrayListArr[0];
+        h6aVar.B(false, true, true);
     }
 }

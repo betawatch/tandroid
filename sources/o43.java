@@ -1,75 +1,50 @@
 // default package
 
-import android.graphics.drawable.Drawable;
+import android.content.Context;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class o43 implements Drawable.Callback {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ p43 b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final class o43 extends h53 {
+    public final /* synthetic */ byte Q;
+    public final /* synthetic */ FrameLayout R;
 
-    public /* synthetic */ o43(p43 p43Var, byte b) {
-        this.a = b;
-        this.b = p43Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ o43(FrameLayout frameLayout, Context context, byte b) {
+        super(context);
+        this.Q = b;
+        this.R = frameLayout;
     }
 
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void invalidateDrawable(Drawable drawable) {
-        byte b = this.a;
-        p43 p43Var = this.b;
+    @Override // h53
+    public final int getCurrentHeight() {
+        int currentHeight;
+        int currentHeight2;
+        byte b = this.Q;
+        FrameLayout frameLayout = this.R;
         switch (b) {
             case 0:
-                if (p43Var.c < 1.0f) {
-                    p43Var.invalidateSelf();
-                    break;
-                }
-                break;
+                currentHeight = ((r43) frameLayout).getCurrentHeight();
+                return currentHeight;
             default:
-                if (p43Var.c > 0.0f) {
-                    p43Var.invalidateSelf();
-                    break;
-                }
-                break;
+                currentHeight2 = ((w43) frameLayout).getCurrentHeight();
+                return currentHeight2;
         }
     }
 
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
-        byte b = this.a;
-        p43 p43Var = this.b;
+    @Override // h53
+    public final int getCurrentWidth() {
+        int currentWidth;
+        int currentWidth2;
+        byte b = this.Q;
+        FrameLayout frameLayout = this.R;
         switch (b) {
             case 0:
-                if (p43Var.c < 1.0f) {
-                    p43Var.scheduleSelf(runnable, j);
-                    break;
-                }
-                break;
+                currentWidth = ((r43) frameLayout).getCurrentWidth();
+                return currentWidth;
             default:
-                if (p43Var.c > 0.0f) {
-                    p43Var.scheduleSelf(runnable, j);
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
-        byte b = this.a;
-        p43 p43Var = this.b;
-        switch (b) {
-            case 0:
-                if (p43Var.c < 1.0f) {
-                    p43Var.unscheduleSelf(runnable);
-                    break;
-                }
-                break;
-            default:
-                if (p43Var.c > 0.0f) {
-                    p43Var.unscheduleSelf(runnable);
-                    break;
-                }
-                break;
+                currentWidth2 = ((w43) frameLayout).getCurrentWidth();
+                return currentWidth2;
         }
     }
 }

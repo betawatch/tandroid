@@ -1,49 +1,45 @@
 // default package
 
-import android.os.Build;
-import java.util.Locale;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class zd6 {
-    public static final zd6 b = a(new Locale[0]);
-    public final be6 a;
+public class zd6 extends qmc {
+    public static final qi5 d = new qi5(21);
+    public final jta b = new jta();
+    public boolean c = false;
 
-    public zd6(be6 be6Var) {
-        this.a = be6Var;
-    }
-
-    public static zd6 a(Locale... localeArr) {
-        return Build.VERSION.SDK_INT >= 24 ? new zd6(new ce6(lh0.e(localeArr))) : new zd6(new ae6(localeArr));
-    }
-
-    public static zd6 b(String str) {
-        if (str == null || str.isEmpty()) {
-            return b;
+    @Override // qmc
+    public final void b() {
+        jta jtaVar = this.b;
+        int i = jtaVar.c;
+        for (int i2 = 0; i2 < i; i2++) {
+            yd6 yd6Var = (yd6) jtaVar.b[i2];
+            eed eedVar = yd6Var.l;
+            eedVar.b();
+            eedVar.c = true;
+            z31 z31Var = yd6Var.n;
+            if (z31Var != null) {
+                yd6Var.h(z31Var);
+            }
+            yd6 yd6Var2 = eedVar.a;
+            if (yd6Var2 == null) {
+                qmb.g("No listener register");
+                return;
+            }
+            if (yd6Var2 != yd6Var) {
+                ue6.j("Attempting to unregister the wrong listener");
+                return;
+            }
+            eedVar.a = null;
+            eedVar.d = true;
+            eedVar.b = false;
+            eedVar.c = false;
+            eedVar.e = false;
         }
-        String[] split = str.split(",", -1);
-        int length = split.length;
-        Locale[] localeArr = new Locale[length];
-        for (int i = 0; i < length; i++) {
-            String str2 = split[i];
-            int i2 = yd6.a;
-            localeArr[i] = Locale.forLanguageTag(str2);
+        int i3 = jtaVar.c;
+        Object[] objArr = jtaVar.b;
+        for (int i4 = 0; i4 < i3; i4++) {
+            objArr[i4] = null;
         }
-        return a(localeArr);
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof zd6) {
-            return this.a.equals(((zd6) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a.toString();
+        jtaVar.c = 0;
     }
 }

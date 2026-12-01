@@ -1,31 +1,29 @@
 // default package
 
-import android.view.View;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class lj2 {
+    public static final lj2 a;
+    public static final /* synthetic */ lj2[] b;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public interface lj2 {
-    void D1(View view, float f, float f2);
+    /* JADX INFO: Fake field, exist only in values array */
+    lj2 EF0;
 
-    void I(float f, float f2);
+    static {
+        lj2 lj2Var = new lj2("NONE", 0);
+        lj2 lj2Var2 = new lj2("ALL_JSON_OBJECTS", 1);
+        lj2 lj2Var3 = new lj2("POLYMORPHIC", 2);
+        a = lj2Var3;
+        b = new lj2[]{lj2Var, lj2Var2, lj2Var3};
+    }
 
-    boolean T0(float f, float f2);
+    public static lj2 valueOf(String str) {
+        return (lj2) Enum.valueOf(lj2.class, str);
+    }
 
-    boolean W0(View view, float f, float f2);
-
-    boolean Y1();
-
-    boolean e0();
-
-    void g(View view, float f, float f2);
-
-    long getLongPressDuration();
-
-    void l(float f, float f2);
-
-    void p0();
-
-    void r(View view, float f, float f2);
-
-    void x0();
+    public static lj2[] values() {
+        return (lj2[]) b.clone();
+    }
 }

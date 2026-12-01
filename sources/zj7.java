@@ -1,54 +1,70 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import android.util.Pair;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class zj7 implements di7 {
-    public final long a;
-    public final long b;
+public final class zj7 implements y3a {
+    public final long[] a;
+    public final long[] b;
     public final long c;
-    public final long d;
-    public final long e;
 
-    public zj7(long j, long j2, long j3, long j4, long j5) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
-        this.d = j4;
-        this.e = j5;
+    public zj7(long j, long[] jArr, long[] jArr2) {
+        this.a = jArr;
+        this.b = jArr2;
+        this.c = j == -9223372036854775807L ? jhc.T(jArr2[jArr2.length - 1]) : j;
     }
 
-    @Override // di7
-    public final np4 a() {
-        return null;
-    }
-
-    @Override // di7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public static Pair i(long j, long[] jArr, long[] jArr2) {
+        int f = jhc.f(jArr, j, true);
+        long j2 = jArr[f];
+        long j3 = jArr2[f];
+        int i = f + 1;
+        if (i == jArr.length) {
+            return Pair.create(Long.valueOf(j2), Long.valueOf(j3));
         }
-        if (obj != null && zj7.class == obj.getClass()) {
-            zj7 zj7Var = (zj7) obj;
-            if (this.a == zj7Var.a && this.b == zj7Var.b && this.c == zj7Var.c && this.d == zj7Var.d && this.e == zj7Var.e) {
-                return true;
-            }
-        }
+        return Pair.create(Long.valueOf(j), Long.valueOf(((long) ((jArr[i] == j2 ? 0.0d : (j - j2) / (r6 - j2)) * (jArr2[i] - j3))) + j3));
+    }
+
+    @Override // y3a
+    public final long a() {
+        return -1L;
+    }
+
+    @Override // y3a
+    public final long b() {
+        return 0L;
+    }
+
+    @Override // t3a
+    public final boolean c() {
+        return true;
+    }
+
+    @Override // t3a
+    public final boolean d() {
         return false;
     }
 
-    public final int hashCode() {
-        return pxe.b(this.e) + ((pxe.b(this.d) + ((pxe.b(this.c) + ((pxe.b(this.b) + ((pxe.b(this.a) + 527) * 31)) * 31)) * 31)) * 31);
+    @Override // t3a
+    public final s3a e(long j) {
+        Pair i = i(jhc.i0(jhc.j(j, 0L, this.c)), this.b, this.a);
+        v3a v3aVar = new v3a(jhc.T(((Long) i.first).longValue()), ((Long) i.second).longValue());
+        return new s3a(v3aVar, v3aVar);
     }
 
-    public final String toString() {
-        return "Motion photo metadata: photoStartPosition=" + this.a + ", photoSize=" + this.b + ", photoPresentationTimestampUs=" + this.c + ", videoStartPosition=" + this.d + ", videoSize=" + this.e;
+    @Override // y3a
+    public final long f(long j) {
+        return jhc.T(((Long) i(j, this.a, this.b).second).longValue());
     }
 
-    @Override // di7
-    public final void b(rv6 rv6Var) {
+    @Override // y3a
+    public final int g() {
+        return -2147483647;
+    }
+
+    @Override // t3a
+    public final long h() {
+        return this.c;
     }
 }

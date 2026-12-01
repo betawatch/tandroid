@@ -1,78 +1,72 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import java.util.Iterator;
+import java.util.ListIterator;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class or5 implements r2a {
-    public final ed a;
-    public final ed b;
-    public long c;
+public final class or5 extends pr5 {
+    public final transient int c;
+    public final transient int d;
+    public final /* synthetic */ pr5 e;
 
-    public or5(long j, long[] jArr, long[] jArr2) {
-        ed edVar;
-        ed edVar2;
-        u0f.f(jArr.length == jArr2.length);
-        int length = jArr2.length;
-        if (length <= 0 || jArr2[0] <= 0) {
-            edVar = new ed(length, (byte) 9);
-            this.a = edVar;
-            edVar2 = new ed(length, (byte) 9);
-            this.b = edVar2;
-        } else {
-            int i = length + 1;
-            edVar = new ed(i, (byte) 9);
-            this.a = edVar;
-            edVar2 = new ed(i, (byte) 9);
-            this.b = edVar2;
-            edVar.X(0L);
-            edVar2.X(0L);
-        }
-        edVar.Y(jArr);
-        edVar2.Y(jArr2);
-        this.c = j;
+    public or5(pr5 pr5Var, int i, int i2) {
+        this.e = pr5Var;
+        this.c = i;
+        this.d = i2;
     }
 
-    @Override // r2a
-    public final boolean c() {
-        return this.b.b > 0;
+    @Override // java.util.List
+    public final Object get(int i) {
+        x1f.j(i, this.d);
+        return this.e.get(i + this.c);
     }
 
-    @Override // r2a
-    public final boolean d() {
-        return false;
+    @Override // pr5, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
+    public final Iterator iterator() {
+        return listIterator(0);
     }
 
-    @Override // r2a
-    public final q2a e(long j) {
-        ed edVar = this.b;
-        if (edVar.b == 0) {
-            t2a t2aVar = t2a.c;
-            return new q2a(t2aVar, t2aVar);
-        }
-        int c = egc.c(edVar, j);
-        long h0 = edVar.h0(c);
-        ed edVar2 = this.a;
-        t2a t2aVar2 = new t2a(h0, edVar2.h0(c));
-        if (h0 == j || c == edVar.b - 1) {
-            return new q2a(t2aVar2, t2aVar2);
-        }
-        int i = c + 1;
-        return new q2a(t2aVar2, new t2a(edVar.h0(i), edVar2.h0(i)));
+    @Override // jr5
+    public final Object[] j() {
+        return this.e.j();
     }
 
-    @Override // r2a
-    public final long h() {
-        return this.c;
+    @Override // jr5
+    public final int k() {
+        return this.e.l() + this.c + this.d;
     }
 
-    public final void i(long j, long j2) {
-        ed edVar = this.b;
-        int i = edVar.b;
-        ed edVar2 = this.a;
-        if (i == 0 && j > 0) {
-            edVar2.X(0L);
-            edVar.X(0L);
-        }
-        edVar2.X(j2);
-        edVar.X(j);
+    @Override // jr5
+    public final int l() {
+        return this.e.l() + this.c;
+    }
+
+    @Override // pr5, java.util.List
+    public final ListIterator listIterator() {
+        return listIterator(0);
+    }
+
+    @Override // jr5
+    public final boolean m() {
+        return true;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.d;
+    }
+
+    @Override // pr5, java.util.List
+    /* renamed from: x */
+    public final pr5 subList(int i, int i2) {
+        x1f.n(i, i2, this.d);
+        int i3 = this.c;
+        return this.e.subList(i + i3, i2 + i3);
+    }
+
+    @Override // pr5, java.util.List
+    public final /* bridge */ /* synthetic */ ListIterator listIterator(int i) {
+        return listIterator(i);
     }
 }

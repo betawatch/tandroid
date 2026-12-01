@@ -1,33 +1,31 @@
 // default package
 
-import java.util.AbstractMap;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class opf extends lgf {
-    public final /* synthetic */ aqf h;
+public final class opf extends c4 {
+    public static final Parcelable.Creator<opf> CREATOR = new eqf((byte) 4);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public opf(aqf aqfVar) {
-        super((byte) 2);
-        this.h = aqfVar;
+    public final boolean equals(Object obj) {
+        return obj instanceof opf;
     }
 
-    @Override // java.util.List
-    public final /* synthetic */ Object get(int i) {
-        aqf aqfVar = this.h;
-        abf.a(i, aqfVar.r ? 1 : 0);
-        Object[] objArr = aqfVar.n;
-        int i2 = i << 1;
-        Object obj = objArr[i2];
-        obj.getClass();
-        Object obj2 = objArr[i2 + 1];
-        obj2.getClass();
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.FALSE});
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.h.r ? 1 : 0;
+    public final String toString() {
+        return "DevicePublicKeyExtension{devicePublicKey=false}";
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        x3f.q(parcel, 1, 4);
+        parcel.writeInt(0);
+        x3f.s(parcel, r);
     }
 }

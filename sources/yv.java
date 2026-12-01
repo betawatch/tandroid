@@ -1,35 +1,33 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.os.Build;
-import android.view.Surface;
-import android.view.TextureView;
-import org.telegram.messenger.video.VideoPlayerHolderBase;
+import android.text.TextUtils;
+import org.telegram.ui.l;
+import org.telegram.ui.m;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class yv {
-    public long a;
-    public Bitmap b;
+public final class yv extends jy0 {
+    @Override // jy0
+    public final String b() {
+        yv0 yv0Var = this.b;
+        return (yv0Var == null || TextUtils.isEmpty(yv0Var.getTitle())) ? super.b() : this.b.getTitle();
+    }
 
-    public static yv a(VideoPlayerHolderBase videoPlayerHolderBase, xv xvVar) {
-        yv yvVar = new yv();
-        yvVar.a = videoPlayerHolderBase.getCurrentPosition();
-        if (videoPlayerHolderBase.firstFrameRendered) {
-            TextureView textureView = xvVar.n;
-            TextureView textureView2 = xvVar.n;
-            if (textureView != null && textureView.getSurfaceTexture() != null) {
-                if (Build.VERSION.SDK_INT >= 24) {
-                    Surface surface = new Surface(textureView2.getSurfaceTexture());
-                    Bitmap createBitmap = Bitmap.createBitmap(textureView2.getMeasuredWidth(), textureView2.getMeasuredHeight(), Bitmap.Config.ARGB_8888);
-                    hl.y0(surface, createBitmap);
-                    surface.release();
-                    yvVar.b = createBitmap;
-                    return yvVar;
-                }
-                yvVar.b = textureView2.getBitmap();
+    public final void c(m mVar) {
+        if (mVar != null) {
+            l lVar = mVar.f;
+            lVar.J();
+            this.b = lVar.getWebView();
+            this.d = lVar.getProxy();
+            yv0 yv0Var = this.b;
+            if (yv0Var != null) {
+                yv0Var.onPause();
+                this.E = this.b.getTitle();
+                this.F = this.b.getFavicon();
+                this.x = this.b.getUrl();
+                this.q = mVar.x;
+                this.r = mVar.y;
             }
         }
-        return yvVar;
     }
 }

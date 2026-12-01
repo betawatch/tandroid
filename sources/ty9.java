@@ -1,125 +1,45 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.HorizontalScrollView;
-import android.widget.LinearLayout;
+import android.os.Bundle;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public abstract class ty9 extends HorizontalScrollView {
-    public boolean a;
-    public LinearLayout b;
-    public ValueAnimator c;
-    public boolean d;
-    public int e;
-    public ValueAnimator f;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final class ty9 extends vy9 {
+    public final /* synthetic */ TLRPC.User b;
 
-    public ty9(Context context) {
-        super(context);
-        this.e = -1;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ty9(String str, TLRPC.User user) {
+        super(str);
+        this.b = user;
     }
 
-    public final void a(int i) {
-        if (this.e != i) {
-            this.e = i;
-            ValueAnimator valueAnimator = this.f;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-            }
-            if (getScrollX() == i) {
-                return;
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(getScrollX(), i);
-            this.f = ofFloat;
-            ofFloat.addUpdateListener(new q79(this, (byte) 11));
-            this.f.setInterpolator(v43.h);
-            this.f.setDuration(250L);
-            this.f.addListener(new gs9((Object) this, (byte) 2));
-            this.f.start();
+    @Override // vy9
+    public final String b() {
+        return ogc.r(this.b);
+    }
+
+    @Override // vy9
+    public final void c(e eVar) {
+        TLRPC.User user = this.b;
+        if (user.id != bgc.h(bgc.t0).e()) {
+            eVar.presentFragment(ProfileActivity.P2(user.id));
+            return;
         }
+        Bundle bundle = new Bundle();
+        bundle.putLong("user_id", user.id);
+        bundle.putBoolean("my_profile", true);
+        eVar.presentFragment(new ProfileActivity(bundle, null));
     }
 
-    public final void b(int i, int i2) {
-        int measuredWidth;
-        if (getChildCount() > 0) {
-            int M = hl.M(50.0f);
-            if (i < getScrollX() + M) {
-                measuredWidth = i - M;
-            } else {
-                if (i2 <= (getMeasuredWidth() - M) + getScrollX()) {
-                    return;
-                } else {
-                    measuredWidth = (i2 - getMeasuredWidth()) + M;
-                }
-            }
-            a(xxe.b(measuredWidth, 0, getChildAt(0).getMeasuredWidth() - getMeasuredWidth()));
-        }
-    }
-
-    public final void c() {
-        wl wlVar;
-        nl nlVar;
-        p59 p59Var;
-        ValueAnimator valueAnimator;
-        int childCount = this.b.getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            View childAt = this.b.getChildAt(i);
-            if (childAt instanceof gz3) {
-                gz3 gz3Var = (gz3) childAt;
-                boolean z = childAt.getRight() - getScrollX() > 0 && childAt.getLeft() - getScrollX() < getMeasuredWidth();
-                boolean z2 = this.d && ((valueAnimator = this.c) == null || !valueAnimator.isRunning());
-                if (!gz3Var.E && z && (p59Var = gz3Var.e) != null && !p59Var.l0 && !z2) {
-                    gz3Var.e.O(true, 0.0f);
-                    gz3Var.e.start();
-                }
-                if (gz3Var.E != z) {
-                    gz3Var.E = z;
-                    if (z) {
-                        gz3Var.invalidate();
-                        no8 no8Var = gz3Var.f;
-                        if (no8Var != null) {
-                            no8Var.invalidate();
-                        }
-                        no8 no8Var2 = gz3Var.f;
-                        if (no8Var2 != null && (wlVar = gz3Var.x) != null && (nlVar = wlVar.k) != null) {
-                            no8Var2.setImageReceiver(nlVar);
-                        }
-                        de0 de0Var = gz3Var.d;
-                        if (de0Var != null) {
-                            de0Var.invalidate();
-                        }
-                    } else {
-                        gz3Var.b();
-                    }
-                    gz3Var.c();
-                }
-            }
-        }
-    }
-
-    @Override // android.widget.HorizontalScrollView, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        c();
-    }
-
-    @Override // android.view.View
-    public final void onScrollChanged(int i, int i2, int i3, int i4) {
-        super.onScrollChanged(i, i2, i3, i4);
-        if ((Math.abs(i2 - i4) < 2 || i2 >= getMeasuredHeight() || i2 == 0) && !this.a) {
-            requestDisallowInterceptTouchEvent(false);
-        }
-        c();
-    }
-
-    @Override // android.widget.HorizontalScrollView, android.view.View
-    public boolean onTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() != 0 && motionEvent.getAction() != 1) {
-            motionEvent.getAction();
-        }
-        return super.onTouchEvent(motionEvent);
+    @Override // vy9
+    public final void d(ImageReceiver imageReceiver) {
+        bc0 bc0Var = new bc0((ysb) null);
+        TLRPC.User user = this.b;
+        bc0Var.q(user);
+        imageReceiver.U(user, bc0Var, null);
     }
 }

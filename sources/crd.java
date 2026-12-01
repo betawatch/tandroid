@@ -1,40 +1,57 @@
 // default package
 
-/* loaded from: classes.dex */
-public abstract /* synthetic */ class crd {
-    public static final /* synthetic */ int[] a;
-    public static final /* synthetic */ int[] b;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-    static {
-        int[] iArr = new int[mud.values().length];
-        b = iArr;
-        try {
-            iArr[mud.r.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
+/* loaded from: classes.dex */
+public final class crd extends c4 {
+    public static final Parcelable.Creator<crd> CREATOR = new rqd((byte) 18);
+    public final boolean a;
+    public final long b;
+    public final long c;
+
+    public crd(long j, long j2, boolean z) {
+        this.a = z;
+        this.b = j;
+        this.c = j2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        try {
-            b[mud.w.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
+        if (obj instanceof crd) {
+            crd crdVar = (crd) obj;
+            if (this.a == crdVar.a && this.b == crdVar.b && this.c == crdVar.c) {
+                return true;
+            }
         }
-        try {
-            int[] iArr2 = b;
-            mud mudVar = mud.b;
-            iArr2[6] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
-        int[] iArr3 = new int[tn8.G(4).length];
-        a = iArr3;
-        try {
-            iArr3[3] = 1;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            a[1] = 2;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            a[0] = 3;
-        } catch (NoSuchFieldError unused6) {
-        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), Long.valueOf(this.b), Long.valueOf(this.c)});
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("CollectForDebugParcelable[skipPersistentStorage: ");
+        sb.append(this.a);
+        sb.append(",collectForDebugStartTimeMillis: ");
+        sb.append(this.b);
+        sb.append(",collectForDebugExpiryTimeMillis: ");
+        return sw6.q(sb, this.c, "]");
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        x3f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        x3f.q(parcel, 2, 8);
+        parcel.writeLong(this.c);
+        x3f.q(parcel, 3, 8);
+        parcel.writeLong(this.b);
+        x3f.s(parcel, r);
     }
 }

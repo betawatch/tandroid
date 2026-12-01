@@ -1,36 +1,138 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import android.net.Uri;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedList;
+import java.util.List;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class f73 {
-    public final e73 a;
-    public final e73 b;
-    public final double c;
+public final class f73 implements hi4 {
+    public final long a;
+    public final long b;
+    public final long c;
+    public final boolean d;
+    public final long e;
+    public final long f;
+    public final long g;
+    public final long h;
+    public final d23 i;
+    public final cw6 j;
+    public final l09 k;
+    public final List l;
+    public final pr5 m;
 
-    public f73(e73 e73Var, e73 e73Var2, double d) {
-        this.a = e73Var;
-        this.b = e73Var2;
-        this.c = d;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public f73(long j, long j2, long j3, boolean z, long j4, long j5, long j6, long j7, l09 l09Var, d23 d23Var, cw6 cw6Var, ArrayList arrayList, List list) {
+        pr5 q;
+        this.a = j;
+        this.b = j2;
+        this.c = j3;
+        this.d = z;
+        this.e = j4;
+        this.f = j5;
+        this.g = j6;
+        this.h = j7;
+        this.k = l09Var;
+        this.i = d23Var;
+        this.j = cw6Var;
+        this.l = arrayList;
+        if (list == null) {
+            nr5 nr5Var = pr5.b;
+            q = ce9.e;
+        } else {
+            q = pr5.q(list);
         }
-        if (!(obj instanceof f73)) {
-            return false;
+        this.m = q;
+        if (list == null || list.isEmpty()) {
+            return;
         }
-        f73 f73Var = (f73) obj;
-        return this.a == f73Var.a && this.b == f73Var.b && Double.compare(this.c, f73Var.c) == 0;
+        Uri uri = ((df6) zve.b(list)).a;
     }
 
-    public final int hashCode() {
-        int hashCode = (this.b.hashCode() + (this.a.hashCode() * 31)) * 31;
-        long doubleToLongBits = Double.doubleToLongBits(this.c);
-        return hashCode + ((int) (doubleToLongBits ^ (doubleToLongBits >>> 32)));
+    @Override // hi4
+    public final Object a(List list) {
+        int i;
+        long j;
+        LinkedList linkedList = new LinkedList(list);
+        Collections.sort(linkedList);
+        linkedList.add(new uhb(-1, -1, -1));
+        ArrayList arrayList = new ArrayList();
+        long j2 = 0;
+        int i2 = 0;
+        while (true) {
+            if (i2 >= this.l.size()) {
+                break;
+            }
+            uhb uhbVar = (uhb) linkedList.peek();
+            uhbVar.getClass();
+            if (uhbVar.a != i2) {
+                long c = c(i2);
+                if (c != -9223372036854775807L) {
+                    j2 += c;
+                }
+            } else {
+                eb8 b = b(i2);
+                List list2 = b.c;
+                uhb uhbVar2 = (uhb) linkedList.poll();
+                uhbVar2.getClass();
+                int i3 = uhbVar2.a;
+                ArrayList arrayList2 = new ArrayList();
+                while (true) {
+                    int i4 = uhbVar2.b;
+                    ea eaVar = (ea) list2.get(i4);
+                    List list3 = eaVar.c;
+                    ArrayList arrayList3 = new ArrayList();
+                    while (true) {
+                        arrayList3.add((pg9) list3.get(uhbVar2.c));
+                        uhbVar2 = (uhb) linkedList.poll();
+                        uhbVar2.getClass();
+                        i = uhbVar2.a;
+                        j = j2;
+                        if (i != i3 || uhbVar2.b != i4) {
+                            break;
+                        }
+                        j2 = j;
+                    }
+                    arrayList2.add(new ea(eaVar.a, eaVar.b, arrayList3, eaVar.d, eaVar.e, eaVar.f));
+                    if (i != i3) {
+                        break;
+                    }
+                    j2 = j;
+                }
+                linkedList.addFirst(uhbVar2);
+                arrayList.add(new eb8(b.a, b.b - j, arrayList2, b.d));
+                j2 = j;
+            }
+            i2++;
+        }
+        long j3 = j2;
+        long j4 = this.b;
+        return new f73(this.a, j4 != -9223372036854775807L ? j4 - j3 : -9223372036854775807L, this.c, this.d, this.e, this.f, this.g, this.h, this.k, this.i, this.j, arrayList, this.m);
     }
 
-    public final String toString() {
-        return "DataCollectionStatus(performance=" + this.a + ", crashlytics=" + this.b + ", sessionSamplingRate=" + this.c + ')';
+    public final eb8 b(int i) {
+        return (eb8) this.l.get(i);
+    }
+
+    public final long c(int i) {
+        long j;
+        long j2;
+        List list = this.l;
+        if (i == list.size() - 1) {
+            j = this.b;
+            if (j == -9223372036854775807L) {
+                return -9223372036854775807L;
+            }
+            j2 = ((eb8) list.get(i)).b;
+        } else {
+            j = ((eb8) list.get(i + 1)).b;
+            j2 = ((eb8) list.get(i)).b;
+        }
+        return j - j2;
+    }
+
+    public final long d(int i) {
+        return jhc.T(c(i));
     }
 }

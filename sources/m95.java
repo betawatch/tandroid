@@ -1,31 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class m95 implements cmc {
-    public final /* synthetic */ lb5 a;
+public final class m95 extends xo {
+    public final /* synthetic */ jc5 c;
 
-    public m95(lb5 lb5Var) {
-        this.a = lb5Var;
+    public m95(jc5 jc5Var) {
+        this.c = jc5Var;
     }
 
-    @Override // cmc
-    public final void a(int i) {
-        lb5 lb5Var = this.a;
-        lb5Var.l1.E0.k(i);
-        i95 i95Var = lb5Var.t4;
-        i95Var.K = i95Var.M;
-        i95Var.L = i95Var.N;
-        i95Var.O = 0.0f;
-        i95Var.P = 1;
-        i95Var.invalidate();
-    }
-
-    @Override // cmc
-    public final void c(int i) {
-    }
-
-    @Override // cmc
-    public final void b(float f, int i, int i2) {
+    @Override // xo
+    public final int i(int i) {
+        ec5 ec5Var;
+        int i2;
+        int i3;
+        int i4 = jc5.q5 ? 6 : 2;
+        if (jc5.r5 || i < (i2 = (ec5Var = this.c.E1).H) || i >= (i3 = ec5Var.I)) {
+            return i4;
+        }
+        int i5 = i3 - i2;
+        int i6 = (i != i3 - 1 || (!jc5.q5 && i5 % 2 == 0)) ? 1 : 2;
+        if (!jc5.q5) {
+            return i6;
+        }
+        if (i5 == 1) {
+            return 6;
+        }
+        return i5 == 2 ? 3 : 2;
     }
 }

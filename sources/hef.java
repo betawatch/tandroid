@@ -1,70 +1,60 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.content.Context;
+import com.google.android.gms.tasks.Task;
+import java.util.ArrayList;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class hef extends c4 {
-    public static final Parcelable.Creator<hef> CREATOR = new i9f((byte) 14);
+public final class hef {
+    public static rpd k;
+    public static final pqd l;
     public final String a;
     public final String b;
-    public final gve c;
-    public final String d;
-    public final String e;
-    public final Float f;
-    public final cmf h;
+    public final wdf c;
+    public final koa d;
+    public final Task e;
+    public final Task f;
+    public final String g;
+    public final int h;
+    public final HashMap i = new HashMap();
+    public final HashMap j = new HashMap();
 
-    public hef(String str, String str2, gve gveVar, String str3, String str4, Float f, cmf cmfVar) {
-        this.a = str;
-        this.b = str2;
-        this.c = gveVar;
-        this.d = str3;
-        this.e = str4;
-        this.f = f;
-        this.h = cmfVar;
+    static {
+        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
+        objArr[0].getClass();
+        objArr[1].getClass();
+        l = new pqd(objArr);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && hef.class == obj.getClass()) {
-            hef hefVar = (hef) obj;
-            if (idf.a(this.a, hefVar.a) && idf.a(this.b, hefVar.b) && idf.a(this.c, hefVar.c) && idf.a(this.d, hefVar.d) && idf.a(this.e, hefVar.e) && idf.a(this.f, hefVar.f) && idf.a(this.h, hefVar.h)) {
-                return true;
-            }
-        }
-        return false;
+    public hef(Context context, koa koaVar, wdf wdfVar) {
+        this.a = context.getPackageName();
+        this.b = ko2.a(context);
+        this.d = koaVar;
+        this.c = wdfVar;
+        wff.B0();
+        this.g = "play-services-mlkit-image-labeling";
+        yl6.I0();
+        this.e = yl6.O0(new fk7(this, (byte) 7));
+        yl6.I0();
+        koaVar.getClass();
+        this.f = yl6.O0(new q7f(koaVar, (byte) 2));
+        pqd pqdVar = l;
+        this.h = pqdVar.containsKey("play-services-mlkit-image-labeling") ? eu3.d(context, (String) pqdVar.get("play-services-mlkit-image-labeling"), false) : -1;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d, this.e, this.f, this.h});
+    public static long a(ArrayList arrayList, double d) {
+        return ((Long) arrayList.get(Math.max(((int) Math.ceil((d / 100.0d) * arrayList.size())) - 1, 0))).longValue();
     }
 
-    public final String toString() {
-        String valueOf = String.valueOf(this.h);
-        String valueOf2 = String.valueOf(this.c);
-        StringBuilder m = irb.m("AppParcelable{title='", this.b, "', developerName='", this.d, "', formattedPrice='");
-        m.append(this.e);
-        m.append("', starRating=");
-        m.append(this.f);
-        m.append(", wearDetails=");
-        uv6.v(m, valueOf, ", deepLinkUri='", this.a, "', icon=");
-        return b00.k(m, valueOf2, "}");
+    public final String b() {
+        Task task = this.e;
+        return task.isSuccessful() ? (String) task.getResult() : y56.c.a(this.g);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.l(parcel, 1, this.a);
-        u2f.l(parcel, 2, this.b);
-        u2f.k(parcel, 3, this.c, i);
-        u2f.l(parcel, 4, this.d);
-        u2f.l(parcel, 5, this.e);
-        u2f.e(parcel, 6, this.f);
-        u2f.k(parcel, 7, this.h, i);
-        u2f.s(parcel, r);
+    public final boolean c(n3f n3fVar, long j) {
+        HashMap hashMap = this.i;
+        return hashMap.get(n3fVar) == null || j - ((Long) hashMap.get(n3fVar)).longValue() > 30000;
     }
 }

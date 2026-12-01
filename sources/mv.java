@@ -1,11 +1,53 @@
 // default package
 
-import android.widget.FrameLayout;
 import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class mv {
-    public TL_iv.PageBlock a;
-    public FrameLayout b;
+public final class mv extends cz7 {
+    public final /* synthetic */ ov c;
+
+    public mv(ov ovVar) {
+        this.c = ovVar;
+    }
+
+    @Override // cz7
+    public final int b() {
+        TL_iv.pageBlockSlideshow pageblockslideshow = this.c.e;
+        if (pageblockslideshow == null) {
+            return 0;
+        }
+        return pageblockslideshow.items.size();
+    }
+
+    @Override // cz7
+    public final int c(Object obj) {
+        return this.c.e.items.contains(((lv) obj).a) ? -1 : -2;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // cz7
+    public final Object e(hnc hncVar, int i) {
+        wv wvVar;
+        ov ovVar = this.c;
+        cx cxVar = ovVar.y;
+        o oVar = ovVar.E;
+        TL_iv.PageBlock pageBlock = ovVar.e.items.get(i);
+        if (pageBlock instanceof TL_iv.pageBlockPhoto) {
+            bv bvVar = new bv(ovVar.getContext(), oVar, cxVar, 1);
+            bvVar.a((TL_iv.pageBlockPhoto) pageBlock, cxVar.F.cached_page, false, true);
+            wvVar = bvVar;
+        } else {
+            wv wvVar2 = new wv(ovVar.getContext(), oVar, cxVar, 1);
+            TL_iv.pageBlockVideo pageblockvideo = (TL_iv.pageBlockVideo) pageBlock;
+            wvVar2.b(pageblockvideo, (xv) oVar.E.f(pageblockvideo.video_id), false, true);
+            wvVar = wvVar2;
+        }
+        hncVar.addView(wvVar);
+        lv lvVar = new lv();
+        lvVar.b = wvVar;
+        lvVar.a = pageBlock;
+        return lvVar;
+    }
 }

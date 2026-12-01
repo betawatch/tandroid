@@ -1,28 +1,60 @@
 // default package
 
-import android.view.View;
+import java.util.AbstractList;
+import java.util.ListIterator;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class jb6 extends lc3 {
-    public final /* synthetic */ h88 F;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class jb6 extends a8c implements ListIterator {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ AbstractList c;
 
-    public jb6(h88 h88Var) {
-        this.F = h88Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ jb6(AbstractList abstractList, ListIterator listIterator, byte b) {
+        super(listIterator);
+        this.b = b;
+        this.c = abstractList;
     }
 
-    @Override // lc3
-    public final float A(View view) {
-        return 0.5f;
+    @Override // a8c
+    public final Object a(Object obj) {
+        byte b = this.b;
+        AbstractList abstractList = this.c;
+        switch (b) {
+            case 0:
+                return ((kb6) abstractList).b.apply(obj);
+            default:
+                return ((lb6) abstractList).b.apply(obj);
+        }
     }
 
-    @Override // lc3
-    public final void M() {
-        this.F.c.invalidate();
+    @Override // java.util.ListIterator
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
     }
 
-    @Override // lc3
-    public final void P(ub9 ub9Var) {
-        this.F.c.invalidate();
+    @Override // java.util.ListIterator
+    public final boolean hasPrevious() {
+        return ((ListIterator) this.a).hasPrevious();
+    }
+
+    @Override // java.util.ListIterator
+    public final int nextIndex() {
+        return ((ListIterator) this.a).nextIndex();
+    }
+
+    @Override // java.util.ListIterator
+    public final Object previous() {
+        return a(((ListIterator) this.a).previous());
+    }
+
+    @Override // java.util.ListIterator
+    public final int previousIndex() {
+        return ((ListIterator) this.a).previousIndex();
+    }
+
+    @Override // java.util.ListIterator
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

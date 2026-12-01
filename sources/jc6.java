@@ -1,488 +1,265 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.SurfaceTexture;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.webrtc.VideoSink;
+import android.graphics.Typeface;
+import android.util.Pair;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.Comparator;
+import org.telegram.messenger.MediaController;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_update;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class jc6 implements th8 {
-    public static jc6 E;
-    public wh8 a;
-    public fc6 b;
-    public jgb c;
-    public ic6 d;
-    public uh8 e;
-    public lc6 f;
-    public gc6 h;
-    public VideoSink n;
-    public iv9 r;
-    public boolean s;
-    public final hc6 w = new hc6(this, 1);
-    public LaunchActivity x;
-    public boolean y;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class jc6 implements Comparator {
+    public final /* synthetic */ byte a;
 
-    public static boolean a(fc6 fc6Var) {
-        wh8 wh8Var;
-        jc6 jc6Var = E;
-        return (fc6Var == null || jc6Var == null || jc6Var.b != fc6Var || (wh8Var = jc6Var.a) == null || !wh8Var.f() || jc6Var.a.c == 0) ? false : true;
+    public /* synthetic */ jc6(byte b) {
+        this.a = b;
     }
 
-    @Override // th8
-    public final boolean D() {
-        return true;
-    }
-
-    @Override // th8
-    public final boolean F(boolean z, float f, u2a u2aVar) {
-        return false;
-    }
-
-    @Override // th8
-    public final boolean G() {
-        return false;
-    }
-
-    @Override // th8
-    public final void I(Rect rect) {
-        rect.setEmpty();
-    }
-
-    @Override // th8
-    public final View J(LaunchActivity launchActivity) {
-        fc6 fc6Var = this.b;
-        return new gc6(launchActivity, fc6Var != null ? fc6Var.e : wec.t0);
-    }
-
-    @Override // th8
-    public final void K(View view) {
-        if (view == this.h) {
-            ic6 ic6Var = this.d;
-            if (ic6Var != null) {
-                ic6Var.a = null;
-            }
-            this.h = null;
-        }
-        gc6 gc6Var = (gc6) view;
-        zqb zqbVar = gc6Var.c;
-        if (zqbVar != null) {
-            zqbVar.e();
-        }
-        gc6Var.y = false;
-        gc6Var.f(false, false);
-    }
-
-    @Override // th8
-    public final void M(View view) {
-        gc6 gc6Var;
-        fc6 fc6Var = this.b;
-        if (fc6Var == null || view != (gc6Var = this.h)) {
-            return;
-        }
-        if (fc6Var instanceof bu9) {
-            this.r = ((bu9) fc6Var).U;
-            this.s = true;
-            gc6Var.a(fc6Var);
-        } else {
-            ut9 ut9Var = (ut9) fc6Var;
-            this.n = ut9Var.b0;
-            e().a = this.h.getSink();
-            ut9Var.L(e());
-        }
-        this.b.F(1.0f);
-        d(true);
-    }
-
-    @Override // th8
-    public final View O() {
-        return null;
-    }
-
-    @Override // th8
-    public final boolean P() {
-        fc6 fc6Var;
-        jgb jgbVar = this.c;
-        return (jgbVar == null || jgbVar.H0 || (fc6Var = this.b) == null || jgbVar.B0 != fc6Var) ? false : true;
-    }
-
-    @Override // th8
-    public final void Q(xh8 xh8Var) {
-        fc6 fc6Var = this.b;
-        if (fc6Var == null) {
-            return;
-        }
-        if (fc6Var instanceof bu9) {
-            bu9 bu9Var = (bu9) fc6Var;
-            this.r = bu9Var.U;
-            this.s = true;
-            lc6 lc6Var = new lc6(xh8Var);
-            this.f = lc6Var;
-            bu9Var.L(lc6Var);
-            return;
-        }
-        ut9 ut9Var = (ut9) fc6Var;
-        this.e = new uh8(xh8Var);
-        e().a = this.e;
-        this.n = ut9Var.b0;
-        ut9Var.L(e());
-    }
-
-    @Override // th8
-    public final int R() {
-        return 0;
-    }
-
-    @Override // th8
-    public final int T() {
+    /* JADX WARN: Code restructure failed: missing block: B:15:0x0039, code lost:
+    
+        if (r7 < r0) goto L40;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:25:0x0044, code lost:
+    
+        if (r7 > r0) goto L40;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:29:0x004d, code lost:
+    
+        if (r7 < r8) goto L40;
+     */
+    @Override // java.util.Comparator
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int compare(Object obj, Object obj2) {
+        int compare;
         int i;
-        gc6 gc6Var;
-        fc6 fc6Var = this.b;
-        if (fc6Var instanceof bu9) {
-            int i2 = ((bu9) fc6Var).W;
-            if (i2 > 0) {
-                return i2;
-            }
-            return 9;
-        }
-        ic6 ic6Var = this.d;
-        if (ic6Var != null && ic6Var.b > 0) {
-            return this.d.b;
-        }
-        jgb jgbVar = this.c;
-        zqb zqbVar = (jgbVar == null || (gc6Var = jgbVar.E0) == null) ? null : gc6Var.c;
-        if (zqbVar == null || (i = zqbVar.e) <= 0) {
-            return 9;
-        }
-        return i;
-    }
-
-    @Override // th8
-    public final boolean W() {
-        fc6 fc6Var = this.b;
-        return (fc6Var == null || fc6Var.w) ? false : true;
-    }
-
-    @Override // th8
-    public final boolean X() {
-        return true;
-    }
-
-    @Override // th8
-    public final nj8 Z() {
-        return null;
-    }
-
-    @Override // th8
-    public final void b() {
-        if (this.y) {
-            return;
-        }
-        this.y = true;
-        fc6 fc6Var = this.b;
-        if (fc6Var != null) {
-            fc6Var.F(0.0f);
-        }
-    }
-
-    @Override // th8
-    public final boolean b0() {
-        return false;
-    }
-
-    public final void c(fc6 fc6Var) {
-        fc6 fc6Var2 = this.b;
-        if (fc6Var2 != fc6Var) {
-            if (fc6Var2 instanceof bu9) {
-                ((bu9) fc6Var2).Y = null;
-            }
-            this.b = fc6Var;
-            if (fc6Var instanceof bu9) {
-                ((bu9) fc6Var).Y = new hc6(this, (byte) 0);
-            }
-        }
-    }
-
-    public final void d(boolean z) {
-        xfb xfbVar;
-        jgb jgbVar = this.c;
-        if (jgbVar == null || (xfbVar = jgbVar.s) == null) {
-            return;
-        }
-        xfbVar.setVisibility(z ? 8 : 0);
-    }
-
-    public final ic6 e() {
-        ic6 ic6Var = this.d;
-        if (ic6Var != null) {
-            return ic6Var;
-        }
-        ic6 ic6Var2 = new ic6(this);
-        this.d = ic6Var2;
-        return ic6Var2;
-    }
-
-    @Override // th8
-    public final void e0() {
-        VideoSink videoSink;
-        this.y = false;
-        fc6 fc6Var = this.b;
-        jgb jgbVar = this.c;
-        boolean z = (this.h == null && this.n == null && !this.s) ? false : true;
-        this.a = null;
-        c(null);
-        ic6 ic6Var = this.d;
-        if (ic6Var != null) {
-            ic6Var.a = null;
-        }
-        uh8 uh8Var = this.e;
-        if (uh8Var != null) {
-            uh8Var.a();
-            this.e = null;
-        }
-        if (!z || jgbVar == null) {
-            this.c = null;
-            if (fc6Var != null && !fc6Var.w && (jgbVar == null || jgbVar.B0 != fc6Var)) {
-                if (fc6Var.n || fc6Var == fc6.N) {
-                    fc6Var.d();
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        switch (this.a) {
+            case 0:
+                return ((Integer) ((Pair) obj).first).intValue() - ((Integer) ((Pair) obj2).first).intValue();
+            case 1:
+                long j = bgc.h(((Integer) obj).intValue()).Z;
+                long j2 = bgc.h(((Integer) obj2).intValue()).Z;
+                if (j > j2) {
+                    return 1;
+                }
+                return j >= j2 ? 0 : -1;
+            case 2:
+                il5 il5Var = (il5) obj;
+                il5 il5Var2 = (il5) obj2;
+                int compare2 = Integer.compare(il5Var.b, il5Var2.b);
+                return compare2 == 0 ? Integer.compare(il5Var2.d, il5Var.d) : compare2;
+            case 3:
+                a87 a87Var = (a87) obj;
+                a87 a87Var2 = (a87) obj2;
+                ConcurrentHashMap concurrentHashMap = MediaController.W1;
+                int e1 = a87Var.e1();
+                int e12 = a87Var2.e1();
+                long j3 = a87Var.k.grouped_id;
+                long j4 = a87Var2.k.grouped_id;
+                if (e1 >= 0 || e12 >= 0) {
+                    if (j3 == 0 || j3 != j4) {
+                        return Integer.compare(e1, e12);
+                    }
+                    compare = Integer.compare(e12, e1);
                 } else {
-                    fc6Var.h();
+                    if (j3 == 0 || j3 != j4) {
+                        return Integer.compare(e12, e1);
+                    }
+                    compare = Integer.compare(e1, e12);
                 }
-            }
-            lc6 lc6Var = this.f;
-            if (lc6Var != null) {
-                xh8 xh8Var = lc6Var.a;
-                SurfaceTexture surfaceTexture = xh8Var.a;
-                xh8Var.a = null;
-                this.f = null;
-                lc6Var.c(surfaceTexture);
-                return;
-            }
-            return;
-        }
-        d(false);
-        if ((fc6Var instanceof ut9) && (videoSink = this.n) != null) {
-            ((ut9) fc6Var).L(videoSink);
-        }
-        if ((fc6Var instanceof bu9) && this.s) {
-            ((bu9) fc6Var).L(this.r);
-        }
-        this.n = null;
-        this.r = null;
-        this.s = false;
-        lc6 lc6Var2 = this.f;
-        if (lc6Var2 != null) {
-            xh8 xh8Var2 = lc6Var2.a;
-            SurfaceTexture surfaceTexture2 = xh8Var2.a;
-            xh8Var2.a = null;
-            this.f = null;
-            lc6Var2.c(surfaceTexture2);
-        }
-        this.c = null;
-        jgbVar.o(false);
-    }
-
-    @Override // th8
-    public final long getDuration() {
-        return 0L;
-    }
-
-    @Override // th8
-    public final boolean i() {
-        return !this.y;
-    }
-
-    @Override // th8
-    public final void j() {
-        if (this.y) {
-            this.y = false;
-            fc6 fc6Var = this.b;
-            if (fc6Var != null) {
-                fc6Var.F(1.0f);
-            }
-        }
-    }
-
-    @Override // th8
-    public final long k() {
-        return 0L;
-    }
-
-    @Override // th8
-    public final void l(View view) {
-        VideoSink videoSink;
-        d(false);
-        if (view == this.h) {
-            ic6 ic6Var = this.d;
-            if (ic6Var != null) {
-                ic6Var.a = null;
-            }
-            fc6 fc6Var = this.b;
-            if ((fc6Var instanceof ut9) && (videoSink = this.n) != null) {
-                ((ut9) fc6Var).L(videoSink);
-            }
-            fc6 fc6Var2 = this.b;
-            if ((fc6Var2 instanceof bu9) && this.s) {
-                ((bu9) fc6Var2).L(this.r);
-            }
-            this.n = null;
-            this.r = null;
-            this.s = false;
-            this.h = null;
-        }
-    }
-
-    @Override // th8
-    public final void m0(View view) {
-        this.h = (gc6) view;
-    }
-
-    @Override // th8
-    public final void n0() {
-        LaunchActivity launchActivity;
-        fc6 fc6Var = this.b;
-        if (fc6Var != null) {
-            int i = fc6Var.e;
-            if (!fc6Var.w) {
-                if (i != wec.t0 && (launchActivity = LaunchActivity.H1) != null) {
-                    launchActivity.N0(i);
+                return -compare;
+            case 4:
+                double d = ((TLRPC.TL_topPeer) obj).rating;
+                double d2 = ((TLRPC.TL_topPeer) obj2).rating;
+                if (d <= d2) {
+                    return d < d2 ? 1 : 0;
                 }
-                e S = LaunchActivity.S();
-                TL_stories.StoryItem t = ef7.s1(i).O1().t(fc6Var.c, fc6Var.b);
-                if (t == null) {
-                    t = fc6Var.a;
+                return -1;
+            case 5:
+                double d3 = ((TLRPC.TL_topPeer) obj).rating;
+                double d4 = ((TLRPC.TL_topPeer) obj2).rating;
+                if (d3 <= d4) {
+                    return d3 < d4 ? 1 : 0;
                 }
-                if (S != null && t != null && S.getContext() != null) {
-                    S.getOrCreateStoryViewer().E(i, S.getContext(), t, null);
-                    return;
+                return -1;
+            case 6:
+                double d5 = ((TLRPC.TL_topPeer) obj).rating;
+                double d6 = ((TLRPC.TL_topPeer) obj2).rating;
+                if (d5 <= d6) {
+                    return d5 < d6 ? 1 : 0;
                 }
-                wh8 wh8Var = this.a;
-                if (wh8Var != null) {
-                    wh8Var.b();
-                    return;
+                return -1;
+            case 7:
+                int i7 = ((TLRPC.MessageEntity) obj).offset;
+                int i8 = ((TLRPC.MessageEntity) obj2).offset;
+                if (i7 > i8) {
+                    return 1;
                 }
-                return;
-            }
+                return i7 >= i8 ? 0 : -1;
+            case 8:
+                return Integer.compare(((TLRPC.MessageEntity) obj).offset, ((TLRPC.MessageEntity) obj2).offset);
+            case 9:
+                int i9 = ((TLRPC.MessageEntity) obj).offset;
+                int i10 = ((TLRPC.MessageEntity) obj2).offset;
+                if (i9 > i10) {
+                    return 1;
+                }
+                return i9 >= i10 ? 0 : -1;
+            case 10:
+                return Double.compare(((TLRPC.TL_topPeer) obj2).rating, ((TLRPC.TL_topPeer) obj).rating);
+            case 11:
+                int i11 = ((TLRPC.MessageEntity) obj).offset;
+                int i12 = ((TLRPC.MessageEntity) obj2).offset;
+                if (i11 > i12) {
+                    return 1;
+                }
+                return i11 >= i12 ? 0 : -1;
+            case 12:
+                return ((String) obj2).length() - ((String) obj).length();
+            case 13:
+                return ((s77) obj).a - ((s77) obj2).a;
+            case 14:
+                return gl.A(((TLRPC.Updates) obj).pts, ((TLRPC.Updates) obj2).pts);
+            case 15:
+                return ((a87) obj2).e1() - ((a87) obj).e1();
+            case 16:
+                a87 a87Var3 = (a87) obj;
+                a87 a87Var4 = (a87) obj2;
+                if (a87Var3.k.date != a87Var4.k.date || a87Var3.e1() < 0 || a87Var4.e1() < 0) {
+                    i = a87Var4.k.date;
+                    i2 = a87Var3.k.date;
+                } else {
+                    i = a87Var4.e1();
+                    i2 = a87Var3.e1();
+                }
+                return i - i2;
+            case 17:
+                return ((a87) obj2).e1() - ((a87) obj).e1();
+            case 18:
+                TLRPC.Update update = (TLRPC.Update) obj;
+                TLRPC.Update update2 = (TLRPC.Update) obj2;
+                int V1 = fg7.V1(update);
+                int V12 = fg7.V1(update2);
+                if (V1 != V12) {
+                    return gl.A(V1, V12);
+                }
+                if (V1 == 0) {
+                    return gl.A(fg7.T1(update), fg7.T1(update2));
+                }
+                if (V1 == 1) {
+                    return gl.A(update instanceof TL_update.TL_updateNewEncryptedMessage ? ((TL_update.TL_updateNewEncryptedMessage) update).qts : 0, update2 instanceof TL_update.TL_updateNewEncryptedMessage ? ((TL_update.TL_updateNewEncryptedMessage) update2).qts : 0);
+                }
+                if (V1 == 2) {
+                    long S1 = fg7.S1(update);
+                    long S12 = fg7.S1(update2);
+                    if (S1 == S12) {
+                        return gl.A(fg7.T1(update), fg7.T1(update2));
+                    }
+                    Typeface typeface = gl.a;
+                    if (S1 != S12) {
+                        return S1 > S12 ? 1 : -1;
+                    }
+                }
+                return 0;
+            case 19:
+                TLRPC.TL_savedReactionTag tL_savedReactionTag = (TLRPC.TL_savedReactionTag) obj;
+                TLRPC.TL_savedReactionTag tL_savedReactionTag2 = (TLRPC.TL_savedReactionTag) obj2;
+                int i13 = tL_savedReactionTag.count;
+                int i14 = tL_savedReactionTag2.count;
+                return i13 == i14 ? Long.compare(fg7.P1(tL_savedReactionTag2.reaction) ^ Long.MIN_VALUE, fg7.P1(tL_savedReactionTag.reaction) ^ Long.MIN_VALUE) : i14 - i13;
+            case 20:
+                TLRPC.TL_savedReactionTag tL_savedReactionTag3 = (TLRPC.TL_savedReactionTag) obj;
+                TLRPC.TL_savedReactionTag tL_savedReactionTag4 = (TLRPC.TL_savedReactionTag) obj2;
+                int i15 = tL_savedReactionTag3.count;
+                int i16 = tL_savedReactionTag4.count;
+                return i15 == i16 ? Long.compare(fg7.P1(tL_savedReactionTag4.reaction) ^ Long.MIN_VALUE, fg7.P1(tL_savedReactionTag3.reaction) ^ Long.MIN_VALUE) : i16 - i15;
+            case 21:
+                int i17 = ((lf7) obj).f;
+                int i18 = ((lf7) obj2).f;
+                if (i17 > i18) {
+                    return 1;
+                }
+                return i17 >= i18 ? 0 : -1;
+            case 22:
+                TLRPC.Updates updates = (TLRPC.Updates) obj;
+                TLRPC.Updates updates2 = (TLRPC.Updates) obj2;
+                return gl.A(updates instanceof TLRPC.TL_updatesCombined ? updates.seq_start : updates.seq, updates2 instanceof TLRPC.TL_updatesCombined ? updates2.seq_start : updates2.seq);
+            case 23:
+                return gl.A(((TLRPC.Updates) obj).pts, ((TLRPC.Updates) obj2).pts);
+            case 24:
+                return gl.A(((TLRPC.Updates) obj).pts, ((TLRPC.Updates) obj2).pts);
+            case 25:
+                int i19 = ((lf7) obj).f;
+                int i20 = ((lf7) obj2).f;
+                if (i19 > i20) {
+                    return 1;
+                }
+                return i19 >= i20 ? 0 : -1;
+            case 26:
+                int i21 = ((lf7) obj).f;
+                int i22 = ((lf7) obj2).f;
+                if (i21 > i22) {
+                    return 1;
+                }
+                return i21 >= i22 ? 0 : -1;
+            case 27:
+                int i23 = ((um3) obj).b;
+                int i24 = ((um3) obj2).b;
+                if (i23 < i24) {
+                    return 1;
+                }
+                return i23 <= i24 ? 0 : -1;
+            case 28:
+                TLRPC.Message message = (TLRPC.Message) obj;
+                TLRPC.Message message2 = (TLRPC.Message) obj2;
+                if (a87.f3(message.id) || a87.f3(message2.id)) {
+                    int i25 = message.date;
+                    int i26 = message2.date;
+                    if (i25 > i26) {
+                        return -1;
+                    }
+                    if (i25 >= i26) {
+                        if (a87.f3(message.id) && !a87.f3(message2.id)) {
+                            return -1;
+                        }
+                        if ((a87.f3(message.id) || !a87.f3(message2.id)) && (i3 = message.id) <= (i4 = message2.id)) {
+                            if (i3 < i4) {
+                                return -1;
+                            }
+                            return 0;
+                        }
+                    }
+                    return 1;
+                }
+                int i27 = message.id;
+                if (i27 <= 0 || (i6 = message2.id) <= 0) {
+                    if (i27 >= 0 || (i5 = message2.id) >= 0) {
+                        int i28 = message.date;
+                        int i29 = message2.date;
+                        if (i28 > i29) {
+                            return -1;
+                        }
+                    } else if (i27 < i5) {
+                        return -1;
+                    }
+                } else if (i27 > i6) {
+                    return -1;
+                }
+                break;
+            default:
+                return Integer.compare(((a87) obj).e1(), ((a87) obj2).e1());
         }
-        wh8 wh8Var2 = this.a;
-        if (wh8Var2 != null) {
-            wh8Var2.b();
-        }
     }
 
-    @Override // th8
-    public final int o0() {
-        int i;
-        gc6 gc6Var;
-        fc6 fc6Var = this.b;
-        if (fc6Var instanceof bu9) {
-            int i2 = ((bu9) fc6Var).X;
-            if (i2 > 0) {
-                return i2;
-            }
-            return 16;
-        }
-        ic6 ic6Var = this.d;
-        if (ic6Var != null && ic6Var.c > 0) {
-            return this.d.c;
-        }
-        jgb jgbVar = this.c;
-        zqb zqbVar = (jgbVar == null || (gc6Var = jgbVar.E0) == null) ? null : gc6Var.c;
-        if (zqbVar == null || (i = zqbVar.f) <= 0) {
-            return 16;
-        }
-        return i;
-    }
-
-    @Override // th8
-    public final float p0() {
-        return 0.0f;
-    }
-
-    @Override // th8
-    public final int q() {
-        return 0;
-    }
-
-    @Override // th8
-    public final void r(SurfaceTexture surfaceTexture, Bitmap bitmap) {
-        VideoSink videoSink;
-        if (this.f != null) {
-            fc6 fc6Var = this.b;
-            if ((fc6Var instanceof bu9) && this.s) {
-                ((bu9) fc6Var).L(this.r);
-            }
-            this.r = null;
-            this.s = false;
-            lc6 lc6Var = this.f;
-            this.f = null;
-            if (lc6Var != null) {
-                lc6Var.c(surfaceTexture);
-                return;
-            } else {
-                surfaceTexture.release();
-                return;
-            }
-        }
-        uh8 uh8Var = this.e;
-        this.e = null;
-        ic6 ic6Var = this.d;
-        if (ic6Var != null) {
-            ic6Var.a = null;
-        }
-        fc6 fc6Var2 = this.b;
-        if ((fc6Var2 instanceof ut9) && (videoSink = this.n) != null) {
-            ((ut9) fc6Var2).L(videoSink);
-        }
-        this.n = null;
-        if (uh8Var != null) {
-            uh8Var.a();
-        }
-        surfaceTexture.release();
-    }
-
-    @Override // th8
-    public final boolean v() {
-        return false;
-    }
-
-    @Override // th8
-    public final boolean y0() {
-        return true;
-    }
-
-    @Override // th8
-    public final boolean z0() {
-        return false;
-    }
-
-    @Override // th8
-    public final void S() {
-    }
-
-    @Override // th8
-    public final void B0(int i) {
-    }
-
-    @Override // th8
-    public final void U(float f) {
-    }
-
-    @Override // th8
-    public final void g(long j) {
-    }
-
-    @Override // th8
-    public final void r0(int i, ArrayList arrayList) {
-    }
-
-    @Override // th8
-    public final void v0(Canvas canvas, int i, int i2) {
+    public /* synthetic */ jc6(fg7 fg7Var, byte b) {
+        this.a = b;
     }
 }

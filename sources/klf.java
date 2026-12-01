@@ -1,10 +1,26 @@
 // default package
 
-import java.io.Closeable;
-import java.util.HashMap;
+import android.util.LruCache;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class klf implements Closeable {
-    public static final HashMap a = new HashMap();
+public final class klf extends LruCache {
+    public final /* synthetic */ gx6 a;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public klf(gx6 gx6Var) {
+        super(20);
+        this.a = gx6Var;
+    }
+
+    @Override // android.util.LruCache
+    public final /* bridge */ /* synthetic */ void entryRemoved(boolean z, Object obj, Object obj2, Object obj3) {
+        ArrayList arrayList = this.a.g;
+        Integer num = (Integer) obj;
+        if (z) {
+            w1f.h(arrayList);
+            arrayList.add(num);
+        }
+    }
 }

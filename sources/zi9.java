@@ -1,143 +1,477 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.text.Layout;
+import android.content.SharedPreferences;
+import android.content.res.Resources;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
 import android.view.View;
+import android.view.inputmethod.InputMethodInfo;
+import android.view.inputmethod.InputMethodManager;
+import android.view.inputmethod.InputMethodSubtype;
+import android.widget.FrameLayout;
+import j$.util.Collection;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_iv;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Set;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class zi9 {
-    public final tj9 a;
-    public final trb b;
-    public final yi9 c;
-    public boolean d;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class zi9 extends e implements jr7 {
+    public static boolean s;
+    public static HashSet w;
+    public q26 a;
+    public tb9 b;
+    public q26 c;
+    public k44 d;
+    public int e;
+    public ArrayList f;
+    public ArrayList h;
+    public HashSet n;
+    public HashSet r;
 
-    public zi9(Context context, trb trbVar, yi9 yi9Var) {
-        this.b = trbVar;
-        this.c = yi9Var;
-        tj9 tj9Var = new tj9(context, trbVar);
-        this.a = tj9Var;
-        tj9Var.setPadding(hl.M(2.0f), hl.M(4.0f), hl.M(2.0f), hl.M(2.0f));
-        tj9Var.setAllowNewlines(false);
-        tj9Var.setInputType(147457);
-        tj9Var.setGravity(8388659);
-        tj9Var.setTextSize(1, Math.max(8, qia.S0 - 2));
-        tj9Var.setHint(xd6.M0(2131754447, null));
-        tj9Var.setListener(new wn4(this, yi9Var, false, (byte) 25));
-        tj9Var.setDelegate(new rb8((Object) this, (Object) yi9Var, (byte) 22));
-        a();
+    public zi9() {
+        super(null);
+        this.e = -1;
     }
 
-    public static void d(TL_iv.PageBlock pageBlock) {
-        if (pageBlock != null) {
-            TL_iv.PageCaption pageCaption = pageBlock.caption;
-            if (pageCaption == null) {
-                pageCaption = new TL_iv.PageCaption();
-                pageBlock.caption = pageCaption;
-            }
-            if (pageCaption.text == null) {
-                pageCaption.text = new TL_iv.textEmpty();
-            }
-            TL_iv.PageCaption pageCaption2 = pageBlock.caption;
-            if (pageCaption2.credit == null) {
-                pageCaption2.credit = new TL_iv.textEmpty();
-            }
+    public static void Y(boolean z) {
+        final byte b = 0;
+        boolean z2 = fg7.e1().getBoolean("translate_button_restricted_languages_changed", false);
+        final byte b2 = 2;
+        if (fg7.e1().getInt("translate_button_restricted_languages_version", 0) != 2 || (z && !z2)) {
+            mm0 mm0Var = new mm0((byte) 24);
+            final HashSet hashSet = new HashSet();
+            final byte b3 = 1;
+            Utilities.u(0, new shc() { // from class: yi9
+                @Override // shc
+                public final void a(Object obj) {
+                    byte b4 = b;
+                    HashSet hashSet2 = hashSet;
+                    Runnable runnable = (Runnable) obj;
+                    switch (b4) {
+                        case 0:
+                            try {
+                                String str = ve6.D0().B.f;
+                                if (u8c.E0(str, null, null) != null) {
+                                    hashSet2.add(str);
+                                }
+                            } catch (Exception e) {
+                                ae4.g(e, true);
+                            }
+                            runnable.run();
+                            break;
+                        case 1:
+                            try {
+                                String language = Resources.getSystem().getConfiguration().locale.getLanguage();
+                                if (u8c.E0(language, null, null) != null) {
+                                    hashSet2.add(language);
+                                }
+                            } catch (Exception e2) {
+                                ae4.g(e2, true);
+                            }
+                            runnable.run();
+                            break;
+                        default:
+                            try {
+                                InputMethodManager inputMethodManager = (InputMethodManager) a.b.getSystemService("input_method");
+                                Iterator<InputMethodInfo> it = inputMethodManager.getEnabledInputMethodList().iterator();
+                                while (it.hasNext()) {
+                                    for (InputMethodSubtype inputMethodSubtype : inputMethodManager.getEnabledInputMethodSubtypeList(it.next(), true)) {
+                                        if ("keyboard".equals(inputMethodSubtype.getMode())) {
+                                            String locale = inputMethodSubtype.getLocale();
+                                            if (locale != null && locale.contains("_")) {
+                                                locale = locale.split("_")[0];
+                                            }
+                                            if (u8c.E0(locale, null, null) != null) {
+                                                hashSet2.add(locale);
+                                            }
+                                        }
+                                    }
+                                }
+                            } catch (Exception e3) {
+                                ae4.g(e3, true);
+                            }
+                            runnable.run();
+                            break;
+                    }
+                }
+            }, new shc() { // from class: yi9
+                @Override // shc
+                public final void a(Object obj) {
+                    byte b4 = b3;
+                    HashSet hashSet2 = hashSet;
+                    Runnable runnable = (Runnable) obj;
+                    switch (b4) {
+                        case 0:
+                            try {
+                                String str = ve6.D0().B.f;
+                                if (u8c.E0(str, null, null) != null) {
+                                    hashSet2.add(str);
+                                }
+                            } catch (Exception e) {
+                                ae4.g(e, true);
+                            }
+                            runnable.run();
+                            break;
+                        case 1:
+                            try {
+                                String language = Resources.getSystem().getConfiguration().locale.getLanguage();
+                                if (u8c.E0(language, null, null) != null) {
+                                    hashSet2.add(language);
+                                }
+                            } catch (Exception e2) {
+                                ae4.g(e2, true);
+                            }
+                            runnable.run();
+                            break;
+                        default:
+                            try {
+                                InputMethodManager inputMethodManager = (InputMethodManager) a.b.getSystemService("input_method");
+                                Iterator<InputMethodInfo> it = inputMethodManager.getEnabledInputMethodList().iterator();
+                                while (it.hasNext()) {
+                                    for (InputMethodSubtype inputMethodSubtype : inputMethodManager.getEnabledInputMethodSubtypeList(it.next(), true)) {
+                                        if ("keyboard".equals(inputMethodSubtype.getMode())) {
+                                            String locale = inputMethodSubtype.getLocale();
+                                            if (locale != null && locale.contains("_")) {
+                                                locale = locale.split("_")[0];
+                                            }
+                                            if (u8c.E0(locale, null, null) != null) {
+                                                hashSet2.add(locale);
+                                            }
+                                        }
+                                    }
+                                }
+                            } catch (Exception e3) {
+                                ae4.g(e3, true);
+                            }
+                            runnable.run();
+                            break;
+                    }
+                }
+            }, new shc() { // from class: yi9
+                @Override // shc
+                public final void a(Object obj) {
+                    byte b4 = b2;
+                    HashSet hashSet2 = hashSet;
+                    Runnable runnable = (Runnable) obj;
+                    switch (b4) {
+                        case 0:
+                            try {
+                                String str = ve6.D0().B.f;
+                                if (u8c.E0(str, null, null) != null) {
+                                    hashSet2.add(str);
+                                }
+                            } catch (Exception e) {
+                                ae4.g(e, true);
+                            }
+                            runnable.run();
+                            break;
+                        case 1:
+                            try {
+                                String language = Resources.getSystem().getConfiguration().locale.getLanguage();
+                                if (u8c.E0(language, null, null) != null) {
+                                    hashSet2.add(language);
+                                }
+                            } catch (Exception e2) {
+                                ae4.g(e2, true);
+                            }
+                            runnable.run();
+                            break;
+                        default:
+                            try {
+                                InputMethodManager inputMethodManager = (InputMethodManager) a.b.getSystemService("input_method");
+                                Iterator<InputMethodInfo> it = inputMethodManager.getEnabledInputMethodList().iterator();
+                                while (it.hasNext()) {
+                                    for (InputMethodSubtype inputMethodSubtype : inputMethodManager.getEnabledInputMethodSubtypeList(it.next(), true)) {
+                                        if ("keyboard".equals(inputMethodSubtype.getMode())) {
+                                            String locale = inputMethodSubtype.getLocale();
+                                            if (locale != null && locale.contains("_")) {
+                                                locale = locale.split("_")[0];
+                                            }
+                                            if (u8c.E0(locale, null, null) != null) {
+                                                hashSet2.add(locale);
+                                            }
+                                        }
+                                    }
+                                }
+                            } catch (Exception e3) {
+                                ae4.g(e3, true);
+                            }
+                            runnable.run();
+                            break;
+                    }
+                }
+            }, new a65(mm0Var, hashSet, (byte) 26));
         }
     }
 
-    public final void a() {
-        tj9 tj9Var = this.a;
-        tj9Var.updateColors();
-        int i = xrb.G6;
-        trb trbVar = this.b;
-        xrb.v0(i, trbVar);
-        vsb.Y(tj9Var, vsb.K(0.5f, i), trbVar);
-        rsb K = vsb.K(0.35f, i);
-        vsb.n(tj9Var, 1, K.a, -1, 2, K.d, trbVar);
+    public static void Z() {
+        s = false;
+        fg7.e1().edit().remove("translate_button_restricted_languages_changed").remove("translate_button_restricted_languages_version").remove("translate_button_restricted_languages").apply();
+        Y(false);
     }
 
-    public final void b() {
-        TL_iv.PageBlock pageBlock;
-        mk0 X0 = this.c.X0();
-        if (X0 == null || (pageBlock = X0.b) == null) {
+    public static HashSet b0() {
+        if (!s) {
+            Set<String> stringSet = fg7.e1().getStringSet("translate_button_restricted_languages", null);
+            w = stringSet != null ? new HashSet(stringSet) : null;
+            s = true;
+        }
+        HashSet hashSet = w;
+        if (hashSet != null) {
+            return hashSet;
+        }
+        String[] strArr = {ve6.D0().B.f};
+        HashSet hashSet2 = new HashSet(vye.a(1));
+        Collections.addAll(hashSet2, strArr);
+        w = hashSet2;
+        return hashSet2;
+    }
+
+    public static void e0(HashSet hashSet, Boolean bool) {
+        w = hashSet;
+        s = true;
+        SharedPreferences.Editor edit = fg7.e1().edit();
+        if (hashSet == null) {
+            edit.remove("translate_button_restricted_languages");
+        } else {
+            edit.putStringSet("translate_button_restricted_languages", hashSet);
+        }
+        if (bool == null) {
+            edit.remove("translate_button_restricted_languages_changed");
+        } else if (bool.booleanValue()) {
+            edit.putBoolean("translate_button_restricted_languages_changed", true);
+        }
+        edit.apply();
+    }
+
+    public final void a0() {
+        this.h = dac.m();
+        String str = ve6.D0().B.f;
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = new ArrayList(this.n);
+        w9c w9cVar = null;
+        int i = 0;
+        while (i < this.h.size()) {
+            w9c w9cVar2 = (w9c) this.h.get(i);
+            if (TextUtils.equals(w9cVar2.a, str)) {
+                arrayList2.remove(w9cVar2.a);
+                this.h.remove(i);
+                i--;
+                w9cVar = w9cVar2;
+            } else if (this.n.contains(w9cVar2.a)) {
+                arrayList.add(w9cVar2);
+                arrayList2.remove(w9cVar2.a);
+                this.h.remove(i);
+                i--;
+            }
+            i++;
+        }
+        for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+            w9c w9cVar3 = new w9c();
+            String str2 = (String) arrayList2.get(i2);
+            w9cVar3.a = str2;
+            String upperCase = str2.toUpperCase();
+            w9cVar3.b = upperCase;
+            w9cVar3.c = upperCase;
+            w9cVar3.d = w9cVar3.a.toLowerCase();
+            arrayList.add(w9cVar3);
+        }
+        this.e = 0;
+        this.h.addAll(0, arrayList);
+        int size = arrayList.size() + this.e;
+        this.e = size;
+        if (w9cVar != null) {
+            this.h.add(0, w9cVar);
+            size = this.e + 1;
+            this.e = size;
+        }
+        if (size <= 0) {
+            this.e = -1;
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void addThemeColorKeys(HashSet hashSet) {
+        super.addThemeColorKeys(hashSet);
+        hashSet.add(Integer.valueOf(ctb.A6));
+        hashSet.add(Integer.valueOf(ctb.G6));
+        hashSet.add(Integer.valueOf(ctb.d7));
+        hashSet.add(Integer.valueOf(ctb.i6));
+        hashSet.add(Integer.valueOf(ctb.t8));
+        hashSet.add(Integer.valueOf(ctb.A8));
+        hashSet.add(Integer.valueOf(ctb.v8));
+        hashSet.add(Integer.valueOf(ctb.s8));
+        hashSet.add(Integer.valueOf(ctb.d6));
+    }
+
+    public final void c0(int i, View view) {
+        w9c w9cVar;
+        ArrayList arrayList;
+        if (getParentActivity() == null || this.parentLayout == null || !(view instanceof aqb)) {
             return;
         }
-        d(pageBlock);
-        TL_iv.RichText richText = X0.b.caption.text;
-        String l = cq9.l(richText);
-        tj9 tj9Var = this.a;
-        if (String.valueOf(tj9Var.getText()).equals(l)) {
+        int i2 = 0;
+        boolean z = this.b.getAdapter() == this.c;
+        if (!z || (arrayList = this.f) == null) {
+            int i3 = this.e;
+            if (i3 >= 0 && i > i3) {
+                i--;
+            }
+            w9cVar = (i < 0 || i >= this.h.size()) ? null : (w9c) this.h.get(i);
+        } else {
+            w9cVar = (w9c) arrayList.get(i);
+        }
+        if (w9cVar == null || w9cVar.a == null) {
             return;
         }
-        tj9Var.setTextSilently(cq9.r(richText, null, true));
-        tj9Var.f();
+        se6 se6Var = ve6.D0().B;
+        String str = w9cVar.a;
+        boolean contains = this.r.contains(str);
+        HashSet hashSet = this.r;
+        if (contains) {
+            Collection.-EL.removeIf(hashSet, new o26(str, (byte) 2));
+        } else {
+            hashSet.add(str);
+        }
+        if (this.r.size() == 1 && this.r.contains(se6Var.f)) {
+            e0(null, null);
+        } else {
+            e0(this.r, Boolean.TRUE);
+        }
+        if (z) {
+            int i4 = 0;
+            while (i2 < this.f.size()) {
+                if (TextUtils.equals(str, ((w9c) this.f.get(i2)).a)) {
+                    d0(i4);
+                }
+                i2++;
+                i4++;
+            }
+        } else {
+            int i5 = 0;
+            while (i2 < this.h.size()) {
+                if (i5 == this.e) {
+                    i5++;
+                }
+                if (TextUtils.equals(str, ((w9c) this.h.get(i2)).a)) {
+                    d0(i5);
+                }
+                i2++;
+                i5++;
+            }
+        }
+        fg7.s1(this.currentAccount).j4.f();
     }
 
-    public final void c(Canvas canvas) {
-        yi9 yi9Var = this.c;
-        ypb E0 = yi9Var.E0();
-        if (E0 != null) {
-            if (this.a.getLayout() != null) {
-                canvas.save();
-                canvas.translate(r4.getPaddingLeft() + r4.getLeft(), r4.getPaddingTop() + r4.getTop());
-                E0.Y(canvas, yi9Var.S0(), 0);
-                canvas.restore();
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        this.simpleActionBar.setTitle(ve6.M0(2131751315, null));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new ls8(this, (byte) 9));
+        rqa a = this.simpleActionBar.F().a(0, R.drawable.outline_header_search);
+        a.N();
+        a.E0 = new b20(this, (byte) 21);
+        a.setSearchFieldHint(ve6.M0(2131745556, null));
+        this.a = new q26(this, context, false, (byte) 1);
+        this.c = new q26(this, context, 1 == true ? 1 : 0, 1 == true ? 1 : 0);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.fragmentView = frameLayout;
+        k44 k44Var = new k44(context, null);
+        this.d = k44Var;
+        k44Var.setText(ve6.M0(2131747890, null));
+        this.d.c();
+        this.d.setShowAtCenter(true);
+        tb9 tb9Var = new tb9(context, null);
+        this.b = tb9Var;
+        tb9Var.x1();
+        this.b.setEmptyView(this.d);
+        this.b.setSectionsDrawBackground(true);
+        this.b.setLayoutManager(new b86(1, false));
+        this.b.setVerticalScrollBarEnabled(false);
+        this.b.setAdapter(this.a);
+        frameLayout.addView(this.b, uxe.c(-1.0f, -1));
+        frameLayout.addView(this.d, uxe.c(-1.0f, -1));
+        this.b.setOnItemClickListener(new k89(this, (byte) 2));
+        this.b.setOnScrollListener(new vt7(this, (byte) 14));
+        return this.fragmentView;
+    }
+
+    public final void d0(int i) {
+        int b;
+        bc9 adapter = this.b.getAdapter();
+        for (int i2 = 0; i2 < this.b.getChildCount(); i2++) {
+            yc9 U = this.b.U(this.b.getChildAt(i2));
+            if (U != null && (b = U.b()) != -1 && b == i) {
+                adapter.t(U, i);
+                return;
             }
         }
     }
 
-    public final void e(ArrayList arrayList) {
-        tj9 tj9Var = this.a;
-        Layout layout = tj9Var.getLayout();
-        if (layout == null) {
+    @Override // jr7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i != nr7.B4 || this.a == null) {
             return;
         }
-        arrayList.add(new xi9(this, layout, tj9Var.getPaddingLeft() + tj9Var.getLeft(), tj9Var.getPaddingTop() + tj9Var.getTop()));
+        a0();
+        this.a.f();
     }
 
-    public final boolean f(int i, int i2) {
-        int lineForVertical;
-        tj9 tj9Var = this.a;
-        Layout layout = tj9Var.getLayout();
-        if (layout == null) {
-            return false;
+    @Override // org.telegram.ui.ActionBar.e
+    public final tb9 getListViewForSimpleGlass() {
+        return this.b;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final ArrayList getThemeDescriptions() {
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(new cub(this.d, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, ctb.c7));
+        arrayList.add(new cub(this.b, 0, new Class[]{f26.class}, new String[]{"checkImage"}, (Drawable[]) null, (bub) null, ctb.Di));
+        return arrayList;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        this.n = b0();
+        this.r = b0();
+        a0();
+        ve6.D0().V0(this.currentAccount, true);
+        nr7.e().b(this, nr7.B4);
+        return super.onFragmentCreate();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        nr7.e().n(this, nr7.B4);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onResume() {
+        super.onResume();
+        q26 q26Var = this.a;
+        if (q26Var != null) {
+            q26Var.f();
         }
-        int paddingLeft = i - (tj9Var.getPaddingLeft() + tj9Var.getLeft());
-        int paddingTop = i2 - (tj9Var.getPaddingTop() + tj9Var.getTop());
-        if (paddingTop >= 0 && paddingTop < layout.getHeight() && (lineForVertical = layout.getLineForVertical(paddingTop)) >= 0 && lineForVertical < layout.getLineCount()) {
-            float f = paddingLeft;
-            if (f >= layout.getLineLeft(lineForVertical) && f <= layout.getLineRight(lineForVertical)) {
-                return true;
-            }
-        }
-        return false;
     }
 
-    public final void g(int i, int i2, int i3, int i4) {
-        int M = hl.M(16.0f) + i;
-        int max = Math.max(M, (i3 - i2) - hl.M(16.0f));
-        tj9 tj9Var = this.a;
-        tj9Var.layout(M, i4, max, tj9Var.getMeasuredHeight() + i4);
-    }
-
-    public final int h(int i, int i2, int i3) {
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(Math.max(0, ((i3 - i) - i2) - (hl.M(16.0f) << 1)), TLObject.FLAG_30);
-        tj9 tj9Var = this.a;
-        tj9Var.measure(makeMeasureSpec, 0);
-        return tj9Var.getMeasuredHeight();
-    }
-
-    public final void i() {
-        TL_iv.PageBlock pageBlock;
-        mk0 X0 = this.c.X0();
-        if (X0 == null || (pageBlock = X0.b) == null) {
-            return;
-        }
-        d(pageBlock);
-        X0.b.caption.text = cq9.f(this.a.getText());
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

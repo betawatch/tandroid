@@ -1,41 +1,378 @@
 // default package
 
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
+import android.util.Log;
+import j$.util.Objects;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.net.URL;
+import java.nio.charset.Charset;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
 public final class la0 {
-    public final yj2 a;
-    public final HashMap b;
+    public Object a;
+    public Object b;
+    public Object c;
+    public Object d;
+    public Object e;
+    public Object f;
+    public Object g;
+    public Object h;
+    public Object i;
 
-    public la0(yj2 yj2Var, HashMap hashMap) {
-        this.a = yj2Var;
-        this.b = hashMap;
-    }
+    /* JADX WARN: Removed duplicated region for block: B:101:0x02c5  */
+    /* JADX WARN: Removed duplicated region for block: B:104:0x02d1  */
+    /* JADX WARN: Removed duplicated region for block: B:107:0x031d A[SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:110:0x02b1  */
+    /* JADX WARN: Removed duplicated region for block: B:95:0x02ae  */
+    /* JADX WARN: Removed duplicated region for block: B:98:0x02b9  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a(db0 db0Var, int i) {
+        byte[] bArr;
+        long j;
+        h80 h80Var;
+        String str;
+        h80 h80Var2;
+        int i2;
+        ge1 e;
+        String str2;
+        Integer num;
+        la0 la0Var;
+        String str3;
+        final la0 la0Var2 = this;
+        final db0 db0Var2 = db0Var;
+        byte[] bArr2 = db0Var2.b;
+        ww9 ww9Var = (ww9) la0Var2.f;
+        gac a = ((hj7) la0Var2.b).a(db0Var2.a);
+        long j2 = 0;
+        while (true) {
+            final byte b = 0;
+            if (!((Boolean) ww9Var.f(new ulb(la0Var2) { // from class: sfc
+                public final /* synthetic */ la0 b;
 
-    public final long a(cq8 cq8Var, long j, int i) {
-        long e = j - this.a.e();
-        ma0 ma0Var = (ma0) this.b.get(cq8Var);
-        long j2 = ma0Var.a;
-        return Math.min(Math.max((long) (Math.pow(3.0d, i - 1) * j2 * Math.max(1.0d, 9.210340371976184d / Math.log((j2 > 1 ? j2 : 2L) * r12))), e), ma0Var.b);
-    }
+                {
+                    this.b = la0Var2;
+                }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+                @Override // ulb
+                public final Object n() {
+                    Boolean bool;
+                    byte b2 = b;
+                    db0 db0Var3 = db0Var2;
+                    la0 la0Var3 = this.b;
+                    switch (b2) {
+                        case 0:
+                            ww9 ww9Var2 = (ww9) la0Var3.c;
+                            SQLiteDatabase a2 = ww9Var2.a();
+                            a2.beginTransaction();
+                            try {
+                                Long b3 = ww9.b(a2, db0Var3);
+                                if (b3 == null) {
+                                    bool = Boolean.FALSE;
+                                } else {
+                                    Cursor rawQuery = ww9Var2.a().rawQuery("SELECT 1 FROM events WHERE context_id = ? LIMIT 1", new String[]{b3.toString()});
+                                    try {
+                                        Boolean valueOf = Boolean.valueOf(rawQuery.moveToNext());
+                                        rawQuery.close();
+                                        bool = valueOf;
+                                    } catch (Throwable th) {
+                                        rawQuery.close();
+                                        throw th;
+                                    }
+                                }
+                                a2.setTransactionSuccessful();
+                                return bool;
+                            } finally {
+                                a2.endTransaction();
+                            }
+                        default:
+                            ww9 ww9Var3 = (ww9) la0Var3.c;
+                            ww9Var3.getClass();
+                            return (Iterable) ww9Var3.c(new vc8(ww9Var3, db0Var3, (byte) 29));
+                    }
+                }
+            })).booleanValue()) {
+                ww9Var.f(new bt0((Object) la0Var2, (Object) db0Var2, j2, (byte) 11));
+                return;
+            }
+            final byte b2 = 1;
+            Iterable iterable = (Iterable) ww9Var.f(new ulb(la0Var2) { // from class: sfc
+                public final /* synthetic */ la0 b;
+
+                {
+                    this.b = la0Var2;
+                }
+
+                @Override // ulb
+                public final Object n() {
+                    Boolean bool;
+                    byte b22 = b2;
+                    db0 db0Var3 = db0Var2;
+                    la0 la0Var3 = this.b;
+                    switch (b22) {
+                        case 0:
+                            ww9 ww9Var2 = (ww9) la0Var3.c;
+                            SQLiteDatabase a2 = ww9Var2.a();
+                            a2.beginTransaction();
+                            try {
+                                Long b3 = ww9.b(a2, db0Var3);
+                                if (b3 == null) {
+                                    bool = Boolean.FALSE;
+                                } else {
+                                    Cursor rawQuery = ww9Var2.a().rawQuery("SELECT 1 FROM events WHERE context_id = ? LIMIT 1", new String[]{b3.toString()});
+                                    try {
+                                        Boolean valueOf = Boolean.valueOf(rawQuery.moveToNext());
+                                        rawQuery.close();
+                                        bool = valueOf;
+                                    } catch (Throwable th) {
+                                        rawQuery.close();
+                                        throw th;
+                                    }
+                                }
+                                a2.setTransactionSuccessful();
+                                return bool;
+                            } finally {
+                                a2.endTransaction();
+                            }
+                        default:
+                            ww9 ww9Var3 = (ww9) la0Var3.c;
+                            ww9Var3.getClass();
+                            return (Iterable) ww9Var3.c(new vc8(ww9Var3, db0Var3, (byte) 29));
+                    }
+                }
+            });
+            if (!iterable.iterator().hasNext()) {
+                return;
+            }
+            if (a == null) {
+                mye.a(db0Var2, "Uploader", "Unknown backend for %s, deleting event batch for it...");
+                h80Var2 = new h80(3, -1L);
+                bArr = bArr2;
+                j = j2;
+            } else {
+                ArrayList arrayList = new ArrayList();
+                Iterator it = iterable.iterator();
+                while (it.hasNext()) {
+                    arrayList.add(((qa0) it.next()).c);
+                }
+                if (bArr2 != null) {
+                    ww9 ww9Var2 = (ww9) la0Var2.i;
+                    Objects.requireNonNull(ww9Var2);
+                    kk2 kk2Var = (kk2) ww9Var.f(new rfc(ww9Var2, b));
+                    aa0 aa0Var = new aa0();
+                    aa0Var.h = new HashMap();
+                    aa0Var.f = Long.valueOf(((rk2) la0Var2.g).e());
+                    aa0Var.g = Long.valueOf(((rk2) la0Var2.h).e());
+                    aa0Var.a = "GDT_CLIENT_METRICS";
+                    w44 w44Var = new w44("proto");
+                    kk2Var.getClass();
+                    j19 j19Var = c19.a;
+                    j19Var.getClass();
+                    ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+                    try {
+                        j19Var.b(kk2Var, byteArrayOutputStream);
+                    } catch (IOException unused) {
+                    }
+                    aa0Var.e = new s44(w44Var, byteArrayOutputStream.toByteArray());
+                    arrayList.add(((he1) a).a(aa0Var.b()));
+                }
+                he1 he1Var = (he1) a;
+                HashMap hashMap = new HashMap();
+                int size = arrayList.size();
+                int i3 = 0;
+                while (i3 < size) {
+                    Object obj = arrayList.get(i3);
+                    i3++;
+                    ba0 ba0Var = (ba0) obj;
+                    String str4 = ba0Var.a;
+                    if (hashMap.containsKey(str4)) {
+                        ((List) hashMap.get(str4)).add(ba0Var);
+                    } else {
+                        ArrayList arrayList2 = new ArrayList();
+                        arrayList2.add(ba0Var);
+                        hashMap.put(str4, arrayList2);
+                    }
+                }
+                ArrayList arrayList3 = new ArrayList();
+                for (Map.Entry entry : hashMap.entrySet()) {
+                    ba0 ba0Var2 = (ba0) ((List) entry.getValue()).get(0);
+                    g39 g39Var = g39.a;
+                    long e2 = he1Var.f.e();
+                    long e3 = he1Var.e.e();
+                    j80 j80Var = new j80(new g80(Integer.valueOf(ba0Var2.b("sdk-version")), ba0Var2.a("model"), ba0Var2.a("hardware"), ba0Var2.a("device"), ba0Var2.a("product"), ba0Var2.a("os-uild"), ba0Var2.a("manufacturer"), ba0Var2.a("fingerprint"), ba0Var2.a("locale"), ba0Var2.a("country"), ba0Var2.a("mcc_mnc"), ba0Var2.a("application_build")));
+                    try {
+                        num = Integer.valueOf(Integer.parseInt((String) entry.getKey()));
+                        str2 = null;
+                    } catch (NumberFormatException unused2) {
+                        str2 = (String) entry.getKey();
+                        num = null;
+                    }
+                    ArrayList arrayList4 = new ArrayList();
+                    for (ba0 ba0Var3 : (List) entry.getValue()) {
+                        s44 s44Var = ba0Var3.c;
+                        byte[] bArr3 = bArr2;
+                        byte[] bArr4 = ba0Var3.j;
+                        w44 w44Var2 = s44Var.a;
+                        byte[] bArr5 = s44Var.b;
+                        long j3 = j2;
+                        if (w44Var2.equals(new w44("proto"))) {
+                            la0Var = new la0();
+                            la0Var.f = bArr5;
+                        } else if (w44Var2.equals(new w44("json"))) {
+                            String str5 = new String(bArr5, Charset.forName("UTF-8"));
+                            la0 la0Var3 = new la0();
+                            la0Var3.g = str5;
+                            la0Var = la0Var3;
+                        } else {
+                            String c = mye.c("CctTransportBackend");
+                            if (Log.isLoggable(c, 5)) {
+                                Log.w(c, "Received event of unsupported encoding " + w44Var2 + ". Skipping...");
+                            }
+                            bArr2 = bArr3;
+                            j2 = j3;
+                        }
+                        la0Var.a = Long.valueOf(ba0Var3.d);
+                        la0Var.b = Long.valueOf(ba0Var3.e);
+                        String str6 = (String) ba0Var3.f.get("tz-offset");
+                        la0Var.c = Long.valueOf(str6 == null ? 0L : Long.valueOf(str6).longValue());
+                        la0Var.h = new pa0((so7) so7.a.get(ba0Var3.b("net-type")), (ro7) ro7.a.get(ba0Var3.b("mobile-subtype")));
+                        Integer num2 = ba0Var3.b;
+                        if (num2 != null) {
+                            la0Var.d = num2;
+                        }
+                        Integer num3 = ba0Var3.g;
+                        if (num3 != null) {
+                            fa0 fa0Var = new fa0(new ea0(num3));
+                            dr2 dr2Var = dr2.a;
+                            la0Var.e = new k80(fa0Var);
+                        }
+                        byte[] bArr6 = ba0Var3.i;
+                        if (bArr6 == null) {
+                            if (bArr4 != null) {
+                                bArr6 = null;
+                            }
+                            str3 = ((Long) la0Var.a) != null ? " eventTimeMs" : "";
+                            if (((Long) la0Var.b) == null) {
+                                str3 = str3.concat(" eventUptimeMs");
+                            }
+                            if (((Long) la0Var.c) == null) {
+                                str3 = str3.concat(" timezoneOffsetSeconds");
+                            }
+                            if (str3.isEmpty()) {
+                                qmb.g("Missing required properties:".concat(str3));
+                                return;
+                            } else {
+                                arrayList4.add(new ma0(((Long) la0Var.a).longValue(), (Integer) la0Var.d, (k80) la0Var.e, ((Long) la0Var.b).longValue(), (byte[]) la0Var.f, (String) la0Var.g, ((Long) la0Var.c).longValue(), (pa0) la0Var.h, (da0) la0Var.i));
+                                bArr2 = bArr3;
+                                j2 = j3;
+                            }
+                        }
+                        la0Var.i = new da0(bArr6, bArr4 != null ? bArr4 : null);
+                        if (((Long) la0Var.a) != null) {
+                        }
+                        if (((Long) la0Var.b) == null) {
+                        }
+                        if (((Long) la0Var.c) == null) {
+                        }
+                        if (str3.isEmpty()) {
+                        }
+                    }
+                    arrayList3.add(new na0(e2, e3, j80Var, num, str2, arrayList4));
+                }
+                bArr = bArr2;
+                j = j2;
+                i80 i80Var = new i80(arrayList3);
+                URL url = he1Var.d;
+                if (bArr != null) {
+                    try {
+                        c61 a2 = c61.a(bArr);
+                        String str7 = a2.b;
+                        if (str7 == null) {
+                            str7 = null;
+                        }
+                        String str8 = a2.a;
+                        if (str8 != null) {
+                            url = he1.b(str8);
+                        }
+                        str = str7;
+                    } catch (IllegalArgumentException unused3) {
+                        h80Var = new h80(3, -1L);
+                    }
+                } else {
+                    str = null;
+                }
+                try {
+                    v07 v07Var = new v07(url, i80Var, str, false, (byte) 16);
+                    fe1 fe1Var = new fe1((Object) he1Var, (byte) 0);
+                    int i4 = 5;
+                    v07 v07Var2 = v07Var;
+                    do {
+                        e = fe1Var.e(v07Var2);
+                        URL url2 = (URL) e.c;
+                        if (url2 != null) {
+                            mye.a(url2, "CctTransportBackend", "Following redirect to: %s");
+                            v07Var2 = new v07(url2, (i80) v07Var2.c, (String) v07Var2.d, false, (byte) 16);
+                        } else {
+                            v07Var2 = null;
+                        }
+                        if (v07Var2 == null) {
+                            break;
+                        } else {
+                            i4--;
+                        }
+                    } while (i4 >= 1);
+                    int i5 = e.a;
+                    if (i5 == 200) {
+                        h80Var2 = new h80(1, e.b);
+                    } else {
+                        h80Var = (i5 >= 500 || i5 == 404) ? new h80(2, -1L) : i5 == 400 ? new h80(4, -1L) : new h80(3, -1L);
+                        h80Var2 = h80Var;
+                    }
+                } catch (IOException e4) {
+                    mye.b("CctTransportBackend", "Could not make request to the backend", e4);
+                    i2 = 2;
+                    h80Var2 = new h80(2, -1L);
+                }
+            }
+            i2 = 2;
+            int i6 = h80Var2.a;
+            if (i6 == i2) {
+                ww9Var.f(new xn1((Object) this, (Object) iterable, (Object) db0Var, j, (byte) 10));
+                ((vn3) this.d).F(db0Var, i + 1, true);
+                return;
+            }
+            la0Var2 = this;
+            db0Var2 = db0Var;
+            j2 = j;
+            ww9Var.f(new t1a(la0Var2, iterable, (byte) 20));
+            if (i6 == 1) {
+                j2 = Math.max(j2, h80Var2.b);
+                if (bArr != null) {
+                    ww9Var.f(new yxb(la0Var2, (byte) 6));
+                }
+            } else if (i6 == 4) {
+                HashMap hashMap2 = new HashMap();
+                Iterator it2 = iterable.iterator();
+                while (it2.hasNext()) {
+                    String str9 = ((qa0) it2.next()).c.a;
+                    if (hashMap2.containsKey(str9)) {
+                        hashMap2.put(str9, Integer.valueOf(((Integer) hashMap2.get(str9)).intValue() + 1));
+                    } else {
+                        hashMap2.put(str9, 1);
+                    }
+                }
+                ww9Var.f(new t1a(la0Var2, hashMap2, (byte) 21));
+            }
+            bArr2 = bArr;
         }
-        if (!(obj instanceof la0)) {
-            return false;
-        }
-        la0 la0Var = (la0) obj;
-        return this.a.equals(la0Var.a) && this.b.equals(la0Var.b);
-    }
-
-    public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
-    }
-
-    public final String toString() {
-        return "SchedulerConfig{clock=" + this.a + ", values=" + this.b + "}";
     }
 }

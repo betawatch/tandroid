@@ -1,173 +1,256 @@
 // default package
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.MotionEvent;
+import android.graphics.LinearGradient;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
 import android.view.View;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class uq0 extends umc {
-    public final /* synthetic */ byte W;
-    public Object a0;
-    public final /* synthetic */ FrameLayout b0;
+public final /* synthetic */ class uq0 implements shc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ uq0(FrameLayout frameLayout, Context context, Object obj, byte b) {
-        super(context, null);
-        this.W = b;
-        this.b0 = frameLayout;
-        this.a0 = obj;
+    public /* synthetic */ uq0(int i, Object obj, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = obj;
     }
 
-    @Override // umc
-    public final void A(int i, boolean z) {
-        switch (this.W) {
+    @Override // shc
+    public final void a(Object obj) {
+        int i;
+        byte b = this.a;
+        TLRPC.User user = null;
+        user = null;
+        user = null;
+        int i2 = 0;
+        int i3 = this.b;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                TLRPC.User user2 = (TLRPC.User) obj2;
+                ArrayList arrayList = (ArrayList) obj;
+                if (arrayList != null && !arrayList.isEmpty()) {
+                    fg7 s1 = fg7.s1(i3);
+                    TLRPC.TL_messages_inviteUsersToBot tL_messages_inviteUsersToBot = new TLRPC.TL_messages_inviteUsersToBot();
+                    tL_messages_inviteUsersToBot.bot = s1.q1(user2);
+                    int size = arrayList.size();
+                    while (i2 < size) {
+                        Object obj3 = arrayList.get(i2);
+                        i2++;
+                        tL_messages_inviteUsersToBot.users.add(s1.q1((TLRPC.User) obj3));
+                    }
+                    ConnectionsManager.getInstance(i3).sendRequest(tL_messages_inviteUsersToBot, new pl(ogc.r(user2), arrayList));
+                    break;
+                }
+                break;
+            case 1:
+                p52 p52Var = (p52) obj2;
+                p52Var.getClass();
+                TLRPC.TL_messageMediaGeoLive tL_messageMediaGeoLive = new TLRPC.TL_messageMediaGeoLive();
+                TLRPC.TL_geoPoint tL_geoPoint = new TLRPC.TL_geoPoint();
+                tL_messageMediaGeoLive.geo = tL_geoPoint;
+                tL_geoPoint.lat = gl.c0(p52Var.z0.getLatitude());
+                tL_messageMediaGeoLive.geo._long = gl.c0(p52Var.z0.getLongitude());
+                tL_messageMediaGeoLive.period = i3;
+                p52Var.F0.b(tL_messageMediaGeoLive, p52Var.G0, true, 0, ((Long) obj).longValue());
+                p52Var.d.W(true);
+                break;
             case 2:
-                yja yjaVar = (yja) this.a0;
-                int i2 = ((zja) this.b0).b.c0.get(i, -1);
-                yma ymaVar = yjaVar.d;
-                if (i2 > 0) {
-                    ymaVar.X0(ymaVar.t1(i2).a, z);
-                    break;
-                } else {
-                    ymaVar.X0(8, z);
-                    break;
-                }
-            default:
-                super.A(i, z);
-                break;
-        }
-    }
-
-    @Override // umc
-    public final void B(int i) {
-        byte b = this.W;
-        FrameLayout frameLayout = this.b0;
-        switch (b) {
-            case 0:
-                vja vjaVar = (vja) frameLayout;
-                String currentLang = vjaVar.getCurrentLang();
-                if (!TextUtils.equals((String) this.a0, currentLang)) {
-                    this.a0 = currentLang;
-                    vjaVar.H.S0();
-                    break;
-                }
-                break;
-            case 1:
-                ((wja) frameLayout).l();
-                e eVar = (e) this.a0;
-                if (eVar instanceof ProfileActivity) {
-                    ((ProfileActivity) eVar).U();
-                    break;
-                }
-                break;
-            default:
-                yja yjaVar = (yja) this.a0;
-                ((zja) frameLayout).b.c0.get(i, -1);
-                yjaVar.d.P0(1.0f);
-                break;
-        }
-    }
-
-    @Override // umc
-    public final void b() {
-        switch (this.W) {
-            case 1:
-                wja wjaVar = (wja) this.b0;
-                tmc tmcVar = wjaVar.n;
-                if (wjaVar.b() && tmcVar != null) {
-                    SpannableStringBuilder spannableStringBuilder = wjaVar.K;
-                    if (spannableStringBuilder == null) {
-                        spannableStringBuilder = new SpannableStringBuilder("+ ".concat(xd6.M0(2131750049, null)));
-                        gn2 gn2Var = new gn2(R.drawable.poll_add_plus, 0);
-                        gn2Var.H = 0.8f;
-                        spannableStringBuilder.setSpan(gn2Var, 0, 1, 33);
-                        wjaVar.K = spannableStringBuilder;
-                    }
-                    tmcVar.a(-1, spannableStringBuilder);
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // umc
-    public final boolean c(MotionEvent motionEvent) {
-        boolean z;
-        byte b = this.W;
-        FrameLayout frameLayout = this.b0;
-        switch (b) {
-            case 0:
-                z = ((vja) frameLayout).H.F1;
-                break;
-            case 1:
-                z = ((wja) frameLayout).g();
-                break;
-            default:
-                return super.c(motionEvent);
-        }
-        return !z;
-    }
-
-    @Override // umc
-    public final void x(boolean z) {
-        byte b = this.W;
-        FrameLayout frameLayout = this.b0;
-        switch (b) {
-            case 0:
-                vja vjaVar = (vja) frameLayout;
-                String currentLang = vjaVar.getCurrentLang();
-                if (!TextUtils.equals((String) this.a0, currentLang)) {
-                    this.a0 = currentLang;
-                    vjaVar.H.S0();
-                    break;
-                }
-                break;
-            case 1:
-                wja wjaVar = (wja) frameLayout;
-                wjaVar.l();
-                e eVar = (e) this.a0;
-                if (eVar instanceof ProfileActivity) {
-                    ((ProfileActivity) eVar).U();
-                    View fragmentView = eVar.getFragmentView();
-                    if (fragmentView != null) {
-                        fragmentView.invalidate();
+                ym7 ym7Var = (ym7) obj2;
+                View view = (View) obj;
+                va vaVar = ym7Var.b;
+                if (view instanceof xm7) {
+                    vaVar.getClass();
+                    int S = RecyclerView.S(view);
+                    fdc G = vaVar.g3.G(S);
+                    if (G != null) {
+                        xm7 xm7Var = (xm7) view;
+                        xm7Var.setPosition(ym7Var.c(S));
+                        xm7Var.b(i3 == G.d, true);
+                        view.setPressed(false);
+                        break;
                     }
                 }
-                wjaVar.p();
+                break;
+            case 3:
+                dr8 dr8Var = (dr8) obj2;
+                int[] iArr = (int[]) obj;
+                cdb cdbVar = dr8Var.d;
+                int i4 = iArr[0];
+                dr8Var.V = i4;
+                cdbVar.A0 = i4;
+                int i5 = iArr[1];
+                dr8Var.W = i5;
+                cdbVar.B0 = i5;
+                dr8Var.U.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, i3, iArr, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
+                dr8Var.invalidate();
+                ojc ojcVar = dr8Var.n;
+                if (ojcVar != null) {
+                    int i6 = dr8Var.V;
+                    int i7 = dr8Var.W;
+                    rh4 rh4Var = ojcVar.b;
+                    if (rh4Var == null) {
+                        ojcVar.n = i6;
+                        ojcVar.r = i7;
+                    } else {
+                        rh4Var.f(i6, i7);
+                    }
+                }
+                ld8 ld8Var = dr8Var.s;
+                if (ld8Var != null) {
+                    int i8 = dr8Var.V;
+                    int i9 = dr8Var.W;
+                    rh4 rh4Var2 = ld8Var.m0;
+                    if (rh4Var2 != null) {
+                        rh4Var2.f(i8, i9);
+                        break;
+                    } else {
+                        ld8Var.K0 = i8;
+                        ld8Var.L0 = i9;
+                        break;
+                    }
+                }
+                break;
+            case 4:
+                n59 n59Var = (n59) ((ls8) obj2).b;
+                n59Var.d0();
+                i = ((e) n59Var).currentAccount;
+                r59.f(i).k(i3, (String) obj);
+                break;
+            case 5:
+                aec aecVar = (aec) obj2;
+                ArrayList arrayList2 = (ArrayList) obj;
+                aecVar.getClass();
+                if (LaunchActivity.E1) {
+                    if (arrayList2 == null || arrayList2.size() == 0) {
+                        nsb.y(null, 2131743526, new p31(a21.a(aecVar.getContext()), null), null);
+                    } else {
+                        LinearLayout linearLayout = new LinearLayout(aecVar.getContext());
+                        linearLayout.setOrientation(1);
+                        u69 u69Var = new u69(aecVar.getContext());
+                        u69Var.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+                        u69Var.f(R.raw.ic_ban, 50, 50, null);
+                        u69Var.d();
+                        u69Var.setScaleType(ImageView.ScaleType.CENTER);
+                        int M = gl.M(80.0f);
+                        int i10 = ctb.I6;
+                        ShapeDrawable K = ctb.K(M, ctb.w0(null, i10, false));
+                        wtb M2 = aub.M(i10);
+                        u69Var.setBackground(K);
+                        aub.j(u69Var, K, M2, null, null);
+                        linearLayout.addView(u69Var, uxe.t(80, 80, 17, 0, 14, 0, 0));
+                        TextView textView = new TextView(aecVar.getContext());
+                        textView.setTypeface(gl.o());
+                        textView.setTextSize(1, 20.0f);
+                        textView.setGravity(17);
+                        textView.setText(ve6.G(arrayList2.size(), "UnconfirmedAuthDeniedTitle", new Object[0]));
+                        aub.X(textView, ctb.j5, null);
+                        linearLayout.addView(textView, uxe.k(28.0f, 14.0f, 28.0f, 0.0f, -1, -2));
+                        TextView textView2 = new TextView(aecVar.getContext());
+                        textView2.setTextSize(1, 14.0f);
+                        textView2.setGravity(17);
+                        if (arrayList2.size() == 1) {
+                            textView2.setText(ve6.a0(null, null, 2131743552, aec.a((xdc) arrayList2.get(0))));
+                        } else {
+                            String str = "\n";
+                            for (int i11 = 0; i11 < Math.min(arrayList2.size(), 10); i11++) {
+                                StringBuilder l = m00.l(str, "• ");
+                                l.append(aec.a((xdc) arrayList2.get(i11)));
+                                l.append("\n");
+                                str = l.toString();
+                            }
+                            textView2.setText(ve6.a0(null, null, 2131743553, str));
+                        }
+                        aub.X(textView2, ctb.j5, null);
+                        linearLayout.addView(textView2, uxe.k(40.0f, 9.0f, 40.0f, 0.0f, -1, -2));
+                        FrameLayout frameLayout = new FrameLayout(aecVar.getContext());
+                        frameLayout.setPadding(gl.M(24.0f), gl.M(10.0f), gl.M(24.0f), gl.M(10.0f));
+                        int M3 = gl.M(12.0f);
+                        int i12 = ctb.q7;
+                        Drawable b0 = ctb.b0(M3, ctb.p1(ctb.I.o() ? 0.2f : 0.15f, ctb.w0(null, i12, false)));
+                        wtb K2 = aub.K(ctb.I.o() ? 0.2f : 0.15f, i12);
+                        frameLayout.setBackground(b0);
+                        aub.j(frameLayout, b0, K2, null, null);
+                        TextView textView3 = new TextView(aecVar.getContext());
+                        textView3.setTypeface(gl.o());
+                        textView3.setTextSize(1, 14.0f);
+                        textView3.setGravity(17);
+                        yo8.x(textView3, i12, null, null, 2131743548);
+                        frameLayout.addView(textView3, uxe.e(-1, -1, nr7.D1));
+                        linearLayout.addView(frameLayout, uxe.k(14.0f, 19.0f, 14.0f, 0.0f, -1, -2));
+                        o51 o51Var = new o51(null, aecVar.getContext(), true);
+                        o51Var.setRoundRadius(24);
+                        f4f.b(o51Var, 0.02f, 1.5f);
+                        o51Var.i(ve6.M0(2131749294, null), false, true);
+                        linearLayout.addView(o51Var, uxe.k(14.0f, 20.0f, 14.0f, 4.0f, -1, 48));
+                        yx0 h = mm9.h(1, null, aecVar.getContext(), false);
+                        h.N = linearLayout;
+                        h.show();
+                        h.b0 = false;
+                        h.c0 = false;
+                        lx0 lx0Var = new lx0(h, (byte) 5);
+                        gl.r(o51Var.K);
+                        o51Var.setCountFilled(false);
+                        o51Var.J = 5;
+                        o51Var.c(5, false);
+                        o51Var.setShowZero(false);
+                        l31 l31Var = new l31(o51Var, lx0Var, (byte) 2);
+                        o51Var.K = l31Var;
+                        gl.e3(l31Var, 1000L);
+                        o51Var.setOnClickListener(new gnb(o51Var, h, (byte) 8));
+                    }
+                }
+                aecVar.e.a(false, true);
+                fg7.s1(i3).R1().a();
+                break;
+            case 6:
+                shc shcVar = (shc) obj2;
+                Long l2 = (Long) obj;
+                if (l2 != null && l2.longValue() > 0 && l2.longValue() != Long.MAX_VALUE) {
+                    user = fg7.s1(i3).X1(l2);
+                }
+                shcVar.a(user);
                 break;
             default:
-                yja yjaVar = (yja) this.a0;
-                yjaVar.d.P0(((zja) frameLayout).b.getAnimatingIndicatorProgress());
-                break;
-        }
-    }
-
-    @Override // umc
-    public final void z(int i) {
-        switch (this.W) {
-            case 0:
-                vja vjaVar = (vja) this.b0;
-                String currentLang = vjaVar.getCurrentLang();
-                if (!TextUtils.equals((String) this.a0, currentLang)) {
-                    this.a0 = currentLang;
-                    vjaVar.H.S0();
+                vzc vzcVar = (vzc) obj2;
+                String str2 = (String) obj;
+                if (!vzcVar.r && i3 == vzcVar.K) {
+                    vzcVar.F = 0;
+                    vzcVar.M = false;
+                    String userFriendlyAddress = WalletEngine2.isValidRecipientAddress(str2) ? WalletEngine2.toUserFriendlyAddress(str2) : null;
+                    vzcVar.y = userFriendlyAddress;
+                    o51 o51Var2 = vzcVar.a0;
+                    if (o51Var2 != null) {
+                        o51Var2.setEnabled(userFriendlyAddress != null);
+                    }
+                    vzcVar.a.g3.O(true);
                     break;
                 }
                 break;
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uq0(vja vjaVar, Context context) {
-        super(context, null);
-        this.W = (byte) 0;
-        this.b0 = vjaVar;
+    public /* synthetic */ uq0(Object obj, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
     }
 }

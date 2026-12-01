@@ -1,283 +1,135 @@
 // default package
 
-import android.os.SystemClock;
-import android.text.TextUtils;
-import java.util.ArrayList;
+import android.text.SpannableStringBuilder;
+import java.util.Collections;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
 import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.TwoStepVerificationActivity;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class p45 {
-    public String e;
-    public boolean g;
-    public boolean h;
-    public boolean i;
-    public boolean j;
-    public boolean k;
-    public long l;
-    public String m;
-    public final /* synthetic */ c o;
-    public final ArrayList a = new ArrayList();
-    public final ArrayList b = new ArrayList();
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public String f = "";
-    public int n = -1;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public abstract class p45 {
+    public static final boolean[] a = new boolean[4];
+    public static final o45[] b = new o45[4];
+    public static final HashSet[] c = new HashSet[4];
 
-    public p45(c cVar) {
-        this.o = cVar;
-        this.e = cVar.y();
-    }
-
-    public final void a() {
-        if (this.n >= 0) {
-            ConnectionsManager.getInstance(this.o.a).cancelRequest(this.n, true);
-            this.n = -1;
-        }
-        if (this.j) {
-            this.g = false;
-            this.h = false;
-        }
-        this.j = false;
-        this.i = false;
-        this.k = false;
-    }
-
-    public final void b() {
-        a();
-        this.a.clear();
-        this.b.clear();
-        this.c.clear();
-        this.f = "";
-        this.g = false;
-        this.h = false;
-        this.m = null;
-        g();
-    }
-
-    public final boolean c(String str) {
-        if (!TextUtils.isEmpty(str)) {
-            ArrayList arrayList = this.a;
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                if (c.b(((TL_wallet.nftItem) obj).address, str)) {
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    public final void d() {
-        if (this.j) {
-            this.k = true;
+    public static void a(int i, long j, long j2, int i2, cq2 cq2Var) {
+        c D = c.D(i);
+        if (D.A() >= j) {
+            cq2Var.a(Boolean.TRUE);
         } else {
-            a();
-            f(true);
-        }
-    }
-
-    public final void e() {
-        if (this.i || this.g) {
-            return;
-        }
-        f(!this.h);
-    }
-
-    public final void f(final boolean z) {
-        if (TextUtils.isEmpty(this.e)) {
-            return;
-        }
-        TL_wallet.getNfts getnfts = new TL_wallet.getNfts();
-        String str = z ? "" : this.f;
-        getnfts.offset = str;
-        getnfts.limit = TextUtils.isEmpty(str) ? 5 : 20;
-        this.i = true;
-        this.j = z;
-        this.m = null;
-        g();
-        final long elapsedRealtime = SystemClock.elapsedRealtime();
-        this.n = ConnectionsManager.getInstance(this.o.a).sendRequestTyped(getnfts, new ic((byte) 0), new ggc() { // from class: o45
-            @Override // ggc
-            public final void a(Object obj, Object obj2) {
-                TL_wallet.nftItems nftitems = (TL_wallet.nftItems) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                p45 p45Var = p45.this;
-                ArrayList arrayList = p45Var.b;
-                ArrayList arrayList2 = p45Var.c;
-                p45Var.n = -1;
-                p45Var.j = false;
-                p45Var.i = false;
-                boolean z2 = z;
-                if (nftitems != null) {
-                    if (z2) {
-                        arrayList.clear();
-                        p45Var.l = elapsedRealtime;
-                    }
-                    ArrayList<TL_wallet.nftItem> arrayList3 = nftitems.items;
-                    int size = arrayList3.size();
-                    int i = 0;
-                    while (i < size) {
-                        TL_wallet.nftItem nftitem = arrayList3.get(i);
-                        i++;
-                        TL_wallet.nftItem nftitem2 = nftitem;
-                        int i2 = 0;
-                        while (true) {
-                            if (i2 >= arrayList.size()) {
-                                arrayList.add(nftitem2);
-                                break;
-                            } else {
-                                if (c.b(((TL_wallet.nftItem) arrayList.get(i2)).address, nftitem2.address)) {
-                                    arrayList.set(i2, nftitem2);
-                                    break;
-                                }
-                                i2++;
-                            }
-                        }
-                    }
-                    String str2 = nftitems.next_offset;
-                    p45Var.f = str2;
-                    boolean isEmpty = TextUtils.isEmpty(str2);
-                    p45Var.g = isEmpty;
-                    p45Var.h = true;
-                    if (isEmpty) {
-                        for (int size2 = arrayList2.size() - 1; size2 >= 0; size2--) {
-                            TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) arrayList2.get(size2);
-                            if (!wallettransaction.pending && !wallettransaction.failed) {
-                                String str3 = wallettransaction.nft.address;
-                                int size3 = arrayList.size();
-                                int i3 = 0;
-                                while (true) {
-                                    if (i3 >= size3) {
-                                        arrayList2.remove(size2);
-                                        break;
-                                    }
-                                    Object obj3 = arrayList.get(i3);
-                                    i3++;
-                                    if (c.b(((TL_wallet.nftItem) obj3).address, str3)) {
-                                        break;
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    p45Var.j();
-                } else {
-                    if (z2) {
-                        p45Var.g = false;
-                        p45Var.h = false;
-                    }
-                    p45Var.m = tL_error == null ? "Could not load collectibles" : tL_error.text;
-                }
-                if (p45Var.k) {
-                    p45Var.k = false;
-                    p45Var.d();
-                    if (p45Var.i) {
-                        return;
-                    }
-                }
-                p45Var.g();
-            }
-        });
-    }
-
-    public final void g() {
-        ArrayList arrayList = new ArrayList(this.d);
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((Runnable) obj).run();
-        }
-    }
-
-    public final void h(TL_wallet.walletTransaction wallettransaction) {
-        ArrayList arrayList = this.c;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            if (((TL_wallet.walletTransaction) obj) == wallettransaction) {
-                if (wallettransaction.failed) {
-                    String str = wallettransaction.nft.address;
-                    ArrayList arrayList2 = this.b;
-                    int size2 = arrayList2.size();
-                    int i2 = 0;
-                    while (true) {
-                        if (i2 >= size2) {
-                            arrayList2.add(0, wallettransaction.nft);
-                            break;
-                        }
-                        Object obj2 = arrayList2.get(i2);
-                        i2++;
-                        if (c.b(((TL_wallet.nftItem) obj2).address, str)) {
-                            break;
-                        }
-                    }
-                }
-                j();
-                g();
+            if (System.currentTimeMillis() > j2) {
+                cq2Var.a(Boolean.FALSE);
                 return;
             }
+            if (i2 % 5 == 0) {
+                D.M();
+            }
+            gl.e3(new n45(i, j, j2, i2, cq2Var), 2000L);
         }
     }
 
-    public final void i(TL_stars.TL_starGiftUnique tL_starGiftUnique) {
-        if (tL_starGiftUnique == null || TextUtils.isEmpty(tL_starGiftUnique.slug)) {
+    public static void b(e eVar, long j, TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP, TwoStepVerificationActivity twoStepVerificationActivity, ct0 ct0Var, hz hzVar) {
+        int currentAccount = eVar.getCurrentAccount();
+        ConnectionsManager connectionsManager = ConnectionsManager.getInstance(currentAccount);
+        TL_account.getTmpPassword gettmppassword = new TL_account.getTmpPassword();
+        gettmppassword.password = tL_inputCheckPasswordSRP != null ? tL_inputCheckPasswordSRP : new TLRPC.TL_inputCheckPasswordEmpty();
+        gettmppassword.period = 60;
+        connectionsManager.sendRequest(gettmppassword, new g45(connectionsManager, twoStepVerificationActivity, eVar, j, ct0Var, hzVar, currentAccount, tL_inputCheckPasswordSRP));
+    }
+
+    public static boolean c(int i) {
+        return fg7.s1(i).l4.v0.f;
+    }
+
+    public static void d(o45 o45Var) {
+        int i = o45Var.a;
+        o45[] o45VarArr = b;
+        if (o45VarArr[i] != o45Var || o45Var.h) {
             return;
         }
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
-        boolean z = false;
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            TL_wallet.nftItem nftitem = (TL_wallet.nftItem) obj;
-            TL_stars.StarGift starGift = nftitem.gift;
-            if ((starGift instanceof TL_stars.TL_starGiftUnique) && starGift != tL_starGiftUnique && TextUtils.equals(((TL_stars.TL_starGiftUnique) starGift).slug, tL_starGiftUnique.slug)) {
-                nftitem.gift = tL_starGiftUnique;
-                z = true;
-            }
+        byte b2 = 0;
+        if (System.currentTimeMillis() - o45Var.e > 600000) {
+            o45VarArr[i] = null;
+            nr7.f(i).k(nr7.A3, new Object[0]);
+            return;
         }
-        if (z) {
-            g();
+        TL_stars.TL_payments_getStarsTransactions tL_payments_getStarsTransactions = new TL_stars.TL_payments_getStarsTransactions();
+        tL_payments_getStarsTransactions.ton = true;
+        tL_payments_getStarsTransactions.peer = new TLRPC.TL_inputPeerSelf();
+        tL_payments_getStarsTransactions.offset = "";
+        tL_payments_getStarsTransactions.limit = 10;
+        ConnectionsManager.getInstance(i).sendRequest(tL_payments_getStarsTransactions, new m45(o45Var, b2));
+    }
+
+    public static HashSet e(int i) {
+        HashSet[] hashSetArr = c;
+        if (hashSetArr[i] == null) {
+            hashSetArr[i] = new HashSet(fg7.s1(i).Y3.getStringSet("gram_earnings_wallet_withdraws", Collections.EMPTY_SET));
+        }
+        return hashSetArr[i];
+    }
+
+    public static void f(SpannableStringBuilder spannableStringBuilder, String str, int i, int i2) {
+        while (true) {
+            int indexOf = spannableStringBuilder.toString().indexOf(str);
+            if (indexOf < 0) {
+                return;
+            }
+            zn2 zn2Var = new zn2(i, 0);
+            zn2Var.c(gl.M(16.0f));
+            if (i2 >= 0) {
+                zn2Var.a(i2);
+            }
+            spannableStringBuilder.replace(indexOf, str.length() + indexOf, "x");
+            spannableStringBuilder.setSpan(zn2Var, indexOf, indexOf + 1, 33);
         }
     }
 
-    public final void j() {
-        ArrayList arrayList = this.a;
-        arrayList.clear();
-        ArrayList arrayList2 = this.b;
-        int size = arrayList2.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList2.get(i);
-            i++;
-            TL_wallet.nftItem nftitem = (TL_wallet.nftItem) obj;
-            ArrayList arrayList3 = this.c;
-            int size2 = arrayList3.size();
-            int i2 = 0;
-            while (true) {
-                if (i2 >= size2) {
-                    arrayList.add(nftitem);
-                    break;
-                }
-                Object obj2 = arrayList3.get(i2);
-                i2++;
-                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj2;
-                if (wallettransaction.failed || !c.b(wallettransaction.nft.address, nftitem.address)) {
-                }
-            }
+    public static void g(e eVar, long j, ct0 ct0Var) {
+        if (eVar.getContext() == null) {
+            return;
         }
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, eVar.getResourceProvider(), eVar.getContext());
+        String a0 = ve6.a0(null, null, 2131749260, c.w(j, false));
+        hd hdVar = alertDialog$Builder.a;
+        hdVar.S = a0;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ve6.M0(2131749261, null));
+        f(spannableStringBuilder, "⚙", R.drawable.msg_settings, -1);
+        f(spannableStringBuilder, "💎", R.drawable.mini_gram_16, ctb.v6);
+        hdVar.U = spannableStringBuilder;
+        alertDialog$Builder.g(ve6.M0(2131752562, null), null);
+        alertDialog$Builder.j(ve6.M0(2131749268, null), new bt0((Object) eVar, j, (Object) ct0Var, (byte) 3));
+        alertDialog$Builder.o();
+    }
+
+    public static boolean h(TLRPC.TL_error tL_error, TwoStepVerificationActivity twoStepVerificationActivity) {
+        String str;
+        if (tL_error == null || (str = tL_error.text) == null || !(str.startsWith("PASSWORD_TOO_FRESH_") || tL_error.text.startsWith("SESSION_TOO_FRESH_"))) {
+            return false;
+        }
+        if (twoStepVerificationActivity.getParentActivity() == null) {
+            return true;
+        }
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        spannableStringBuilder.append((CharSequence) ve6.M0(2131742414, null));
+        spannableStringBuilder.append((CharSequence) "\n\n• ").append((CharSequence) gl.T2(ve6.M0(2131751257, null)));
+        spannableStringBuilder.append((CharSequence) "\n• ").append((CharSequence) gl.T2(ve6.M0(2131751256, null)));
+        spannableStringBuilder.append((CharSequence) "\n\n").append((CharSequence) ve6.M0(2131751255, null));
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, twoStepVerificationActivity.getResourceProvider(), twoStepVerificationActivity.getParentActivity());
+        String M0 = ve6.M0(2131751254, null);
+        hd hdVar = alertDialog$Builder.a;
+        hdVar.S = M0;
+        hdVar.U = spannableStringBuilder;
+        alertDialog$Builder.j(ve6.M0(2131747550, null), null);
+        twoStepVerificationActivity.showDialog(hdVar);
+        return true;
     }
 }

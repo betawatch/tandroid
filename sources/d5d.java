@@ -1,13 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
 public final class d5d {
-    public final s4d a;
-    public final int b;
+    public final s53 a;
+    public final long b;
+    public final long c;
 
-    public d5d(s4d s4dVar, int i) {
-        this.a = s4dVar;
-        this.b = i;
+    public d5d(s53 s53Var, long j, long j2) {
+        this.a = s53Var;
+        this.b = j;
+        this.c = j2;
     }
 }

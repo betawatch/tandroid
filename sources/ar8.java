@@ -1,162 +1,106 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Shader;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
+import android.app.Activity;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.text.SpannableString;
 import android.view.MotionEvent;
+import android.view.View;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PrivacyControlActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
 public final class ar8 extends FrameLayout {
-    public xd0 a;
-    public final fc2 b;
-    public Drawable c;
-    public final Drawable d;
-    public final a77 e;
-    public final /* synthetic */ PrivacyControlActivity f;
+    public final int a;
+    public int b;
+    public final o81 c;
+    public final FrameLayout d;
+    public final hcb e;
+    public boolean f;
+    public boolean h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ar8(PrivacyControlActivity privacyControlActivity, Context context) {
-        super(context);
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        this.f = privacyControlActivity;
-        setWillNotDraw(false);
-        setClipToPadding(false);
-        this.d = xrb.W0(context, R.drawable.greydivider_bottom, xrb.b7);
-        setPadding(0, hl.M(11.0f), 0, hl.M(11.0f));
-        int currentTimeMillis = (int) (System.currentTimeMillis() / 1000);
-        i = ((e) privacyControlActivity).currentAccount;
-        ef7 s1 = ef7.s1(i);
-        i2 = ((e) privacyControlActivity).currentAccount;
-        TLRPC.User X1 = s1.X1(Long.valueOf(wec.h(i2).e()));
-        TLRPC.TL_message tL_message = new TLRPC.TL_message();
-        tL_message.message = xd6.M0(2131746553, null);
-        tL_message.date = currentTimeMillis - 3540;
-        tL_message.dialog_id = 1L;
-        tL_message.flags = lq7.j4;
-        tL_message.from_id = new TLRPC.TL_peerUser();
-        tL_message.id = 1;
-        TLRPC.TL_messageFwdHeader tL_messageFwdHeader = new TLRPC.TL_messageFwdHeader();
-        tL_message.fwd_from = tL_messageFwdHeader;
-        tL_messageFwdHeader.from_name = wv2.m(0, X1.first_name, X1.last_name);
-        tL_message.media = new TLRPC.TL_messageMediaEmpty();
-        tL_message.out = false;
-        TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
-        tL_message.peer_id = tL_peerUser;
-        i3 = ((e) privacyControlActivity).currentAccount;
-        tL_peerUser.user_id = wec.h(i3).e();
-        i4 = ((e) privacyControlActivity).currentAccount;
-        a77 a77Var = new a77(i4, tL_message, true, false);
-        this.e = a77Var;
-        a77Var.T = 1L;
-        a77Var.S1 = false;
-        i5 = ((e) privacyControlActivity).currentAccount;
-        fc2 fc2Var = new fc2(context, i5);
-        this.b = fc2Var;
-        fc2Var.setDelegate(new uef((byte) 23));
-        fc2Var.f6 = false;
-        fc2Var.setFullyDraw(true);
-        fc2Var.z3(a77Var, null, false, false, false, false);
-        addView(fc2Var, rwe.o(-1, -2));
+    public ar8(Activity activity, int i, d73 d73Var) {
+        super(activity);
+        this.b = 1;
+        this.f = false;
+        this.h = false;
+        this.a = i;
+        TLRPC.User f = bgc.h(i).f();
+        o81 o81Var = new o81(this, getContext());
+        this.c = o81Var;
+        ua8 ua8Var = new ua8(getContext(), null);
+        wb0 wb0Var = ua8Var.a;
+        wb0Var.getAvatarDrawable().q(f);
+        wb0Var.g(f, wb0Var.getAvatarDrawable());
+        String r = ogc.r(f);
+        pf0 pf0Var = ua8Var.b;
+        pf0Var.l(zw3.m(r, pf0Var.getPaint().getFontMetricsInt(), false, null, 0), false);
+        ua8Var.b(ve6.M0(2131745717, null), false);
+        o81Var.addView(ua8Var, uxe.d(-1, -2.0f, 55, 0.0f, 17.0f, 0.0f, 0.0f));
+        ImageView imageView = new ImageView(activity);
+        imageView.setImageDrawable(getContext().getResources().getDrawable(R.drawable.ic_close_white).mutate());
+        imageView.setPadding(gl.M(8.0f), gl.M(8.0f), gl.M(8.0f), gl.M(8.0f));
+        o81Var.addView(imageView, uxe.d(40, 40.0f, 53, 12.0f, 15.0f, 12.0f, 0.0f));
+        addView(o81Var, uxe.c(-2.0f, -1));
+        FrameLayout frameLayout = new FrameLayout(getContext());
+        this.d = frameLayout;
+        hcb hcbVar = new hcb(getContext(), d73Var);
+        this.e = hcbVar;
+        hcbVar.s0 = true;
+        hcbVar.setTranslationY(gl.M(8.0f));
+        frameLayout.addView(hcbVar, uxe.d(-1, -1.0f, 87, 0.0f, 0.0f, 0.0f, 64.0f));
+        ImageView imageView2 = new ImageView(activity);
+        imageView2.setImageResource(R.drawable.msg_share);
+        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+        imageView2.setColorFilter(new PorterDuffColorFilter(-1, mode));
+        frameLayout.addView(imageView2, uxe.d(28, 28.0f, 85, 0.0f, 0.0f, 12.0f, 16.0f));
+        FrameLayout frameLayout2 = new FrameLayout(activity);
+        frameLayout2.setBackground(ctb.b0(gl.M(22.0f), yn2.o(-16777216, nr7.F1)));
+        TextView textView = new TextView(activity);
+        textView.setTextSize(1, 18.0f);
+        textView.setTextColor(1694498815);
+        textView.setText(ve6.M0(2131745974, null));
+        frameLayout2.addView(textView, uxe.d(-2, -2.0f, 19, 24.0f, 0.0f, 24.0f, 0.0f));
+        ImageView imageView3 = new ImageView(activity);
+        imageView3.setImageResource(R.drawable.input_attach);
+        imageView3.setColorFilter(new PorterDuffColorFilter(-1, mode));
+        frameLayout2.addView(imageView3, uxe.d(28, 28.0f, 21, 0.0f, 0.0f, 9.0f, 0.0f));
+        frameLayout.addView(frameLayout2, uxe.d(-1, 44.0f, 87, 9.0f, 8.0f, 55.0f, 8.0f));
+        addView(frameLayout, uxe.c(-1.0f, -1));
+        o81Var.setAlpha(0.0f);
+        frameLayout.setAlpha(0.0f);
+        setImportantForAccessibility(4);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        this.f.O0();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        super.invalidate();
-        this.b.invalidate();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.f.O0();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.f.O0();
-        xd0 xd0Var = this.a;
-        if (xd0Var != null) {
-            xd0Var.dispose();
-            this.a = null;
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Drawable s0 = xrb.s0();
-        if (s0 != null && this.c != s0) {
-            xd0 xd0Var = this.a;
-            if (xd0Var != null) {
-                xd0Var.dispose();
-                this.a = null;
+    public final void a(boolean z, boolean z2, FrameLayout frameLayout) {
+        View view;
+        if (z) {
+            if (this.f == z2) {
+                return;
             }
-            this.c = s0;
-        }
-        Drawable drawable = this.c;
-        if ((drawable instanceof ColorDrawable) || (drawable instanceof GradientDrawable) || (drawable instanceof sj7)) {
-            drawable.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
-            Drawable drawable2 = this.c;
-            if (drawable2 instanceof yd0) {
-                this.a = ((yd0) drawable2).b(canvas, this);
-            } else {
-                drawable2.draw(canvas);
-            }
-        } else if (drawable instanceof BitmapDrawable) {
-            if (((BitmapDrawable) drawable).getTileModeX() == Shader.TileMode.REPEAT) {
-                canvas.save();
-                float f = 2.0f / hl.p;
-                canvas.scale(f, f);
-                this.c.setBounds(0, 0, (int) Math.ceil(getMeasuredWidth() / f), (int) Math.ceil(getMeasuredHeight() / f));
-            } else {
-                int measuredHeight = getMeasuredHeight();
-                float max = Math.max(getMeasuredWidth() / this.c.getIntrinsicWidth(), measuredHeight / this.c.getIntrinsicHeight());
-                int ceil = (int) Math.ceil(this.c.getIntrinsicWidth() * max);
-                int ceil2 = (int) Math.ceil(this.c.getIntrinsicHeight() * max);
-                int measuredWidth = (getMeasuredWidth() - ceil) / 2;
-                int i = (measuredHeight - ceil2) / 2;
-                canvas.save();
-                canvas.clipRect(0, 0, ceil, getMeasuredHeight());
-                this.c.setBounds(measuredWidth, i, ceil + measuredWidth, ceil2 + i);
-            }
-            this.c.draw(canvas);
-            canvas.restore();
+            this.f = z2;
+            view = this.c;
         } else {
-            super.onDraw(canvas);
+            if (this.h == z2) {
+                return;
+            }
+            this.h = z2;
+            view = this.d;
         }
-        if ((getParent() instanceof ra9) && ((ra9) getParent()).f1()) {
-            return;
+        view.clearAnimation();
+        view.animate().alpha(z2 ? z ? 0.5f : 0.2f : 0.0f).start();
+        if (frameLayout != null) {
+            frameLayout.clearAnimation();
+            frameLayout.animate().alpha(z2 ? 0.0f : 1.0f).start();
         }
-        int measuredWidth2 = getMeasuredWidth();
-        int measuredHeight2 = getMeasuredHeight();
-        Drawable drawable3 = this.d;
-        drawable3.setBounds(0, 0, measuredWidth2, measuredHeight2);
-        drawable3.draw(canvas);
+    }
+
+    public final void b(CharSequence charSequence) {
+        this.e.b0.b(gm.cloneSpans(new SpannableString(charSequence)), null, null, false, false);
     }
 
     @Override // android.view.ViewGroup
@@ -167,9 +111,5 @@ public final class ar8 extends FrameLayout {
     @Override // android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         return false;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchSetPressed(boolean z) {
     }
 }

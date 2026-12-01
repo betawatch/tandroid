@@ -1,22 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class t30 extends Exception {
-    public final boolean a;
-    public final np4 b;
+public final /* synthetic */ class t30 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ni2 b;
+    public final /* synthetic */ Exception c;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public t30(int i, int i2, int i3, int i4, np4 np4Var, boolean z, p00 p00Var) {
-        super(r3.toString(), p00Var);
-        StringBuilder o = ls2.o("AudioTrack init failed 0 Config(", i, ", ", i2, ", ");
-        ls2.v(o, i3, ", ", i4, ") ");
-        o.append(np4Var);
-        o.append(z ? " (recoverable)" : "");
-        this.a = z;
-        this.b = np4Var;
+    public /* synthetic */ t30(ni2 ni2Var, Exception exc, byte b) {
+        this.a = b;
+        this.b = ni2Var;
+        this.c = exc;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Exception exc = this.c;
+        ni2 ni2Var = this.b;
+        switch (b) {
+            case 0:
+                y30 y30Var = (y30) ni2Var.c;
+                String str = jhc.a;
+                kb3 kb3Var = ((u74) y30Var).a.s;
+                tj U = kb3Var.U();
+                kb3Var.V(U, 1029, new gb3(U, exc, (byte) 5));
+                break;
+            default:
+                y30 y30Var2 = (y30) ni2Var.c;
+                String str2 = jhc.a;
+                kb3 kb3Var2 = ((u74) y30Var2).a.s;
+                tj U2 = kb3Var2.U();
+                kb3Var2.V(U2, 1014, new gb3(U2, exc, (byte) 27));
+                break;
+        }
     }
 }

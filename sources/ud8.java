@@ -1,63 +1,74 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.PremiumPreviewFragment;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.TextUtils;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ud8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ PhotoViewer b;
+public final class ud8 extends FrameLayout {
+    public final ne0 a;
+    public final TextView b;
+    public final TextView c;
+    public final View d;
+    public final /* synthetic */ wd8 e;
 
-    public /* synthetic */ ud8(PhotoViewer photoViewer, byte b) {
-        this.a = b;
-        this.b = photoViewer;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ud8(wd8 wd8Var, Context context) {
+        super(context);
+        this.e = wd8Var;
+        ne0 ne0Var = new ne0(context);
+        this.a = ne0Var;
+        addView(ne0Var, uxe.c(-1.0f, -1));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(0);
+        linearLayout.setBackgroundResource(R.drawable.album_shadow);
+        addView(linearLayout, uxe.e(-1, 60, 83));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setTextSize(1, 13.0f);
+        textView.setTextColor(-1);
+        textView.setSingleLine(true);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        textView.setMaxLines(1);
+        textView.setGravity(80);
+        TextView m = yo8.m(linearLayout, textView, uxe.m(1.0f, 0, -1, 8, 0, 5), context);
+        this.c = m;
+        m.setTextSize(1, 13.0f);
+        m.setTextColor(-1);
+        m.setSingleLine(true);
+        m.setEllipsize(truncateAt);
+        m.setMaxLines(1);
+        m.setGravity(80);
+        linearLayout.addView(m, uxe.k(4.0f, 0.0f, 7.0f, 5.0f, -2, -1));
+        View view = new View(context);
+        this.d = view;
+        view.setBackgroundDrawable(ctb.L0(false));
+        addView(view, uxe.c(-1.0f, -1));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        PhotoViewer photoViewer = this.b;
-        switch (b) {
-            case 0:
-                Drawable[] drawableArr = PhotoViewer.e9;
-                this.b.F1(false, 0, 0, true, false, false);
-                break;
-            case 1:
-                Drawable[] drawableArr2 = PhotoViewer.e9;
-                photoViewer.i2();
-                break;
-            case 2:
-                Drawable[] drawableArr3 = PhotoViewer.e9;
-                this.b.F1(false, 0, 0, false, false, false);
-                break;
-            case 3:
-                Drawable[] drawableArr4 = PhotoViewer.e9;
-                photoViewer.z(false, false);
-                s12 s12Var = photoViewer.b2;
-                if (s12Var != null) {
-                    s12Var.a(true);
-                }
-                e eVar = photoViewer.l4;
-                if (eVar != null) {
-                    eVar.presentFragment(new PremiumPreviewFragment(0, "caption_limit"));
-                    break;
-                }
-                break;
-            case 4:
-                Drawable[] drawableArr5 = PhotoViewer.e9;
-                photoViewer.t7 = null;
-                break;
-            case 5:
-                Drawable[] drawableArr6 = PhotoViewer.e9;
-                photoViewer.z(true, false);
-                break;
-            default:
-                Drawable[] drawableArr7 = PhotoViewer.e9;
-                photoViewer.F2();
-                break;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Paint paint = this.e.e;
+        ne0 ne0Var = this.a;
+        if (ne0Var.getImageReceiver().E() && ne0Var.getImageReceiver().i1 == 1.0f) {
+            return;
         }
+        paint.setColor(ctb.w0(null, ctb.X9, false));
+        canvas.drawRect(0.0f, 0.0f, ne0Var.getMeasuredWidth(), ne0Var.getMeasuredHeight(), paint);
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        this.d.drawableHotspotChanged(motionEvent.getX(), motionEvent.getY());
+        return super.onTouchEvent(motionEvent);
     }
 }

@@ -1,95 +1,112 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Path;
-import android.graphics.drawable.Drawable;
-import android.widget.ImageView;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class uua {
+    public double a;
+    public double b;
+    public boolean c;
+    public double d;
+    public double e;
+    public double f;
+    public double g;
+    public double h;
+    public double i;
+    public final s1 j;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class uua extends oya {
-    public final float[] H0;
-    Path I0;
-    public final float[] J0;
-    public final /* synthetic */ ava K0;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uua(ava avaVar, Context context, trb trbVar, lqa lqaVar, x00 x00Var, x00 x00Var2, x00 x00Var3, x00 x00Var4, x00 x00Var5, x00 x00Var6) {
-        super(context, trbVar, lqaVar, x00Var, null, x00Var2, x00Var3, x00Var4, x00Var5, x00Var6);
-        this.K0 = avaVar;
-        this.H0 = new float[3];
-        this.I0 = new Path();
-        this.J0 = new float[8];
+    public uua() {
+        this.a = 38.72983346207417d;
+        this.b = 0.5d;
+        this.c = false;
+        this.i = Double.MAX_VALUE;
+        this.j = new s1();
     }
 
-    @Override // oya
-    public final void d(uxa uxaVar) {
-        super.d(uxaVar);
-        this.K0.d1(true);
-    }
-
-    @Override // oya, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.I0);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // oya
-    public final int getFinalHeight() {
-        return hl.M(315.0f);
-    }
-
-    @Override // oya
-    public final float getRealHeight() {
-        return hl.M(315.0f);
-    }
-
-    @Override // oya
-    public final void k(int i) {
-        ava avaVar = this.K0;
-        ImageView imageView = avaVar.i2;
-        ImageView imageView2 = avaVar.h2;
-        if (imageView2 != null && xrb.F1(imageView2.getBackground(), i, false)) {
-            imageView2.invalidate();
+    public final void a(float f) {
+        if (f < 0.0f) {
+            ue6.j("Damping ratio must be non-negative");
+        } else {
+            this.b = f;
+            this.c = false;
         }
-        if (imageView != null && xrb.F1(imageView.getBackground(), i, false)) {
-            imageView.invalidate();
+    }
+
+    public final void b(float f) {
+        if (f <= 0.0f) {
+            ue6.j("Spring stiffness constant must be positive.");
+        } else {
+            this.a = Math.sqrt(f);
+            this.c = false;
         }
-        for (c81 c81Var : avaVar.U1) {
-            Drawable background = c81Var.getBackground();
-            in inVar = (in) c81Var.d;
-            if (xrb.F1(background, i, false)) {
-                c81Var.invalidate();
+    }
+
+    public final s1 c(double d, double d2, long j) {
+        double sin;
+        double cos;
+        if (!this.c) {
+            if (this.i == Double.MAX_VALUE) {
+                qmb.g("Error: Final position of the spring must be set before the animation starts");
+                return null;
             }
-            int f = fn2.f(0.33f, i, -1);
-            float[] fArr = this.H0;
-            Color.colorToHSV(f, fArr);
-            fArr[1] = Math.min(1.0f, fArr[1] * 1.1f);
-            fArr[2] = Math.min(1.0f, fArr[2] * 1.1f);
-            int HSVToColor = Color.HSVToColor(fArr);
-            if (inVar.getSizeableBackground() instanceof fya) {
-                ((fya) inVar.getSizeableBackground()).b.setColor(HSVToColor);
-                inVar.invalidate();
-            } else if (xrb.F1(inVar.getSizeableBackground(), HSVToColor, false)) {
-                inVar.invalidate();
+            double d3 = this.b;
+            if (d3 > 1.0d) {
+                double d4 = this.a;
+                this.f = (Math.sqrt((d3 * d3) - 1.0d) * d4) + ((-d3) * d4);
+                double d5 = this.b;
+                double d6 = this.a;
+                this.g = ((-d5) * d6) - (Math.sqrt((d5 * d5) - 1.0d) * d6);
+            } else if (d3 >= 0.0d && d3 < 1.0d) {
+                this.h = Math.sqrt(1.0d - (d3 * d3)) * this.a;
             }
+            this.c = true;
         }
+        double d7 = j / 1000.0d;
+        double d8 = d - this.i;
+        double d9 = this.b;
+        if (d9 > 1.0d) {
+            double d10 = this.g;
+            double d11 = ((d10 * d8) - d2) / (d10 - this.f);
+            double d12 = d8 - d11;
+            sin = (Math.pow(2.718281828459045d, this.f * d7) * d11) + (Math.pow(2.718281828459045d, d10 * d7) * d12);
+            double d13 = this.g;
+            double pow = Math.pow(2.718281828459045d, d13 * d7) * d12 * d13;
+            double d14 = this.f;
+            cos = (Math.pow(2.718281828459045d, d14 * d7) * d11 * d14) + pow;
+        } else if (d9 == 1.0d) {
+            double d15 = this.a;
+            double d16 = (d15 * d8) + d2;
+            double d17 = (d16 * d7) + d8;
+            double pow2 = Math.pow(2.718281828459045d, (-d15) * d7) * d17;
+            double pow3 = Math.pow(2.718281828459045d, (-this.a) * d7) * d17;
+            double d18 = -this.a;
+            cos = (Math.pow(2.718281828459045d, d18 * d7) * d16) + (pow3 * d18);
+            sin = pow2;
+        } else {
+            double d19 = 1.0d / this.h;
+            double d20 = this.a;
+            double d21 = ((d9 * d20 * d8) + d2) * d19;
+            sin = ((Math.sin(this.h * d7) * d21) + (Math.cos(this.h * d7) * d8)) * Math.pow(2.718281828459045d, (-d9) * d20 * d7);
+            double d22 = this.a;
+            double d23 = this.b;
+            double d24 = (-d22) * sin * d23;
+            double pow4 = Math.pow(2.718281828459045d, (-d23) * d22 * d7);
+            double d25 = this.h;
+            double sin2 = Math.sin(d25 * d7) * (-d25) * d8;
+            double d26 = this.h;
+            cos = (((Math.cos(d26 * d7) * d21 * d26) + sin2) * pow4) + d24;
+        }
+        float f = (float) (sin + this.i);
+        s1 s1Var = this.j;
+        s1Var.a = f;
+        s1Var.b = (float) cos;
+        return s1Var;
     }
 
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        float M = hl.M(12.0f);
-        float[] fArr = this.J0;
-        fArr[3] = M;
-        fArr[2] = M;
-        fArr[1] = M;
-        fArr[0] = M;
-        this.I0.rewind();
-        this.I0.addRoundRect(0.0f, 0.0f, i, i2, this.J0, Path.Direction.CW);
+    public uua(float f) {
+        this.a = 38.72983346207417d;
+        this.b = 0.5d;
+        this.c = false;
+        this.j = new s1();
+        this.i = f;
     }
 }

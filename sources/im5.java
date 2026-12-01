@@ -1,28 +1,117 @@
 // default package
 
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.Parcel;
+import java.io.EOFException;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class im5 implements jm5 {
-    public IBinder a;
+public final class im5 {
+    public final String a;
+    public final int b;
+    public final int c;
+    public final boolean d;
+    public final boolean e;
+    public final boolean f;
+    public final int g;
 
-    public final void a(int i, Bundle bundle) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
-            obtain.writeInt(i);
-            lte.a(obtain, bundle);
-            this.a.transact(3001, obtain, null, 1);
-        } finally {
-            obtain.recycle();
+    public im5(vn3 vn3Var) {
+        int R;
+        byte b;
+        byte b2;
+        c79 c79Var = (c79) vn3Var.b;
+        long j = c79Var.b;
+        mi4 mi4Var = (mi4) vn3Var.d;
+        u51 u51Var = (u51) mi4Var.b;
+        int i = ((km5) vn3Var.c).a;
+        byte b3 = 2;
+        if (i == 2) {
+            byte[] bArr = new byte[3];
+            int i2 = 0;
+            while (i2 < 3) {
+                int read = u51Var.read(bArr, i2, 3 - i2);
+                if (read <= 0) {
+                    throw new EOFException();
+                }
+                i2 += read;
+            }
+            this.a = new String(bArr, "ISO-8859-1");
+        } else {
+            byte[] bArr2 = new byte[4];
+            int i3 = 0;
+            while (i3 < 4) {
+                int read2 = u51Var.read(bArr2, i3, 4 - i3);
+                if (read2 <= 0) {
+                    throw new EOFException();
+                }
+                i3 += read2;
+            }
+            this.a = new String(bArr2, "ISO-8859-1");
         }
+        byte b4 = 8;
+        if (i == 2) {
+            R = ((mi4Var.P() & 255) << 16) | ((mi4Var.P() & 255) << 8) | (mi4Var.P() & 255);
+            this.c = R;
+        } else if (i == 3) {
+            R = mi4Var.Q();
+            this.c = R;
+        } else {
+            R = mi4Var.R();
+            this.c = R;
+        }
+        if (i > 2) {
+            mi4Var.P();
+            byte P = mi4Var.P();
+            byte b5 = 64;
+            if (i == 3) {
+                b4 = 128;
+                b2 = 0;
+                b = 32;
+                b3 = 0;
+            } else {
+                b = 64;
+                b2 = 1;
+                b5 = 4;
+            }
+            boolean z = (b4 & P) != 0;
+            this.e = z;
+            this.d = (b3 & P) != 0;
+            boolean z2 = (b5 & P) != 0;
+            this.f = z2;
+            if (i == 3) {
+                if (z) {
+                    this.g = mi4Var.Q();
+                    R -= 4;
+                    this.c = R;
+                }
+                if (z2) {
+                    mi4Var.P();
+                    R--;
+                    this.c = R;
+                }
+                if ((P & b) != 0) {
+                    mi4Var.P();
+                    this.c = R - 1;
+                }
+            } else {
+                if ((b & P) != 0) {
+                    mi4Var.P();
+                    R--;
+                    this.c = R;
+                }
+                if (z2) {
+                    mi4Var.P();
+                    R--;
+                    this.c = R;
+                }
+                if ((P & b2) != 0) {
+                    this.g = mi4Var.R();
+                    this.c = R - 4;
+                }
+            }
+        }
+        this.b = (int) (c79Var.b - j);
     }
 
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        return this.a;
+    public final String toString() {
+        return String.format("%s[id=%s, bodysize=%d]", im5.class.getSimpleName(), this.a, Integer.valueOf(this.c));
     }
 }

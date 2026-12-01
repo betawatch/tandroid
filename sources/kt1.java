@@ -1,73 +1,66 @@
 // default package
 
-import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class kt1 extends rn {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ jt1 c;
+public final class kt1 extends kh8 {
+    public final /* synthetic */ a87 a;
+    public final /* synthetic */ sr6 b;
+    public final /* synthetic */ ov1 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kt1(jt1 jt1Var, byte b) {
-        super("p2", (byte) 0);
-        this.b = b;
-        switch (b) {
-            case 1:
-                this.c = jt1Var;
-                super("progress", (byte) 0);
-                break;
-            case 2:
-                this.c = jt1Var;
-                super("alpha", (byte) 0);
-                break;
-            default:
-                this.c = jt1Var;
-                break;
+    public kt1(ov1 ov1Var, a87 a87Var, sr6 sr6Var) {
+        this.c = ov1Var;
+        this.a = a87Var;
+        this.b = sr6Var;
+    }
+
+    @Override // kh8, qh8
+    public final void L(int i, sjc sjcVar, boolean z, int i2, int i3, boolean z2) {
+        ov1 ov1Var = this.c;
+        if (ov1Var.H5 != this.a) {
+            return;
+        }
+        sr6 sr6Var = this.b;
+        if (sr6Var.w || sr6Var.v || sr6Var.u || sjcVar != null) {
+            ov1Var.G(sr6Var, sjcVar, z, i2, z2, 0L);
+        } else {
+            ov1Var.a0.w0();
         }
     }
 
-    @Override // rn
-    public final void b(Object obj, float f) {
-        byte b = this.b;
-        jt1 jt1Var = this.c;
-        switch (b) {
-            case 0:
-                ((w67) obj).e = f;
-                View view = jt1Var.c.R.fragmentView;
-                if (view != null) {
-                    view.invalidate();
-                    break;
-                }
-                break;
-            case 1:
-                ((w67) obj).g = f;
-                View view2 = jt1Var.c.R.fragmentView;
-                if (view2 != null) {
-                    view2.invalidate();
-                    break;
-                }
-                break;
-            default:
-                ((w67) obj).f = f;
-                View view3 = jt1Var.c.R.fragmentView;
-                if (view3 != null) {
-                    view3.invalidate();
-                    break;
-                }
-                break;
-        }
+    @Override // kh8, qh8
+    public final rh8 M(a87 a87Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        return this.c.b7(this.a, null, i, z, true);
     }
 
-    @Override // android.util.Property
-    public final Object get(Object obj) {
-        switch (this.b) {
-            case 0:
-                return Float.valueOf(((w67) obj).e);
-            case 1:
-                return Float.valueOf(((w67) obj).g);
-            default:
-                return Float.valueOf(((w67) obj).f);
+    @Override // kh8, qh8
+    public final boolean P() {
+        ov1 ov1Var = this.c;
+        if (ov1Var.a0 == null || !ov1Var.W7()) {
+            return false;
         }
+        ov1Var.a0.V();
+        return true;
+    }
+
+    @Override // kh8, qh8
+    public final a87 V() {
+        a87 a87Var = this.c.H5;
+        a87 a87Var2 = this.a;
+        if (a87Var == a87Var2) {
+            return a87Var2;
+        }
+        return null;
+    }
+
+    @Override // kh8, qh8
+    public final void f(CharSequence charSequence) {
+        this.c.a0.Q1(charSequence, false);
+    }
+
+    @Override // kh8, qh8
+    public final boolean h() {
+        return false;
     }
 }

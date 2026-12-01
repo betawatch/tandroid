@@ -1,108 +1,71 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
 public final /* synthetic */ class be7 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ b71 b;
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ jr7 d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
 
-    public /* synthetic */ be7(b71 b71Var, byte b) {
-        this.a = b;
-        this.b = b71Var;
+    public /* synthetic */ be7(fg7 fg7Var, int i, TLRPC.Chat chat, TLRPC.User user, boolean z) {
+        this.d = fg7Var;
+        this.b = i;
+        this.e = chat;
+        this.f = user;
+        this.c = z;
     }
 
     @Override // org.telegram.tgnet.RequestDelegate
     public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        int i;
-        int i2;
         byte b = this.a;
-        boolean z = true;
-        String str = "";
-        b71 b71Var = this.b;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        jr7 jr7Var = this.d;
         switch (b) {
             case 0:
-                if (!(tLObject instanceof TLRPC.TL_help_appConfigNotModified)) {
-                    if (!(tLObject instanceof TLRPC.TL_help_appConfig)) {
-                        if (tL_error != null) {
-                            str = tL_error.code + " " + tL_error.text;
-                        }
-                        ed4.d("getting appconfig error ".concat(str));
-                        Boolean bool = Boolean.FALSE;
-                        if (tL_error != null && ((i = tL_error.code) == -2000 || i == -2001)) {
-                            z = false;
-                        }
-                        b71Var.a(bool, null, 0L, Boolean.valueOf(z));
-                        break;
-                    } else {
-                        b71Var.a(Boolean.FALSE, (TLRPC.TL_help_appConfig) tLObject, Long.valueOf(r11.hash), Boolean.TRUE);
-                        break;
-                    }
-                } else {
-                    Boolean bool2 = Boolean.TRUE;
-                    b71Var.a(bool2, null, 0L, bool2);
+                fg7 fg7Var = (fg7) jr7Var;
+                TLRPC.Chat chat = (TLRPC.Chat) obj2;
+                TLRPC.User user = (TLRPC.User) obj;
+                fg7Var.getClass();
+                if (tL_error == null) {
+                    ArrayList arrayList = new ArrayList();
+                    arrayList.add(Integer.valueOf(this.b));
+                    fg7Var.getMessagesStorage().e2(chat != null ? -chat.id : user.id, arrayList, !this.c, -1, 0, false, null);
+                    fg7Var.Y3((TLRPC.Updates) tLObject, false);
                     break;
                 }
                 break;
             case 1:
-                if (!(tLObject instanceof TLRPC.TL_messages_availableEffectsNotModified)) {
-                    if (!(tLObject instanceof TLRPC.TL_messages_availableEffects)) {
-                        if (tL_error != null) {
-                            str = tL_error.code + " " + tL_error.text;
-                        }
-                        ed4.d("getting available effects error ".concat(str));
-                        Boolean bool3 = Boolean.FALSE;
-                        if (tL_error != null && ((i2 = tL_error.code) == -2000 || i2 == -2001)) {
-                            z = false;
-                        }
-                        b71Var.a(bool3, null, 0L, Boolean.valueOf(z));
-                        break;
-                    } else {
-                        b71Var.a(Boolean.FALSE, (TLRPC.TL_messages_availableEffects) tLObject, Long.valueOf(r11.hash), Boolean.TRUE);
-                        break;
-                    }
-                } else {
-                    Boolean bool4 = Boolean.TRUE;
-                    b71Var.a(bool4, null, 0L, bool4);
-                    break;
-                }
+                gl.d3(new g55((e) jr7Var, obj2, this.b, obj, this.c, tLObject, (byte) 1));
                 break;
-            case 2:
-                if (!(tLObject instanceof TLRPC.TL_messages_emojiGroupsNotModified)) {
-                    boolean z2 = tLObject instanceof TLRPC.TL_messages_emojiGroups;
-                    Boolean bool5 = Boolean.FALSE;
-                    if (!z2) {
-                        b71Var.a(bool5, null, 0L, Boolean.TRUE);
-                        break;
-                    } else {
-                        b71Var.a(bool5, (TLRPC.TL_messages_emojiGroups) tLObject, Long.valueOf(r11.hash), Boolean.TRUE);
-                        break;
-                    }
-                } else {
-                    Boolean bool6 = Boolean.TRUE;
-                    b71Var.a(bool6, null, 0L, bool6);
-                    break;
-                }
             default:
-                if (!(tLObject instanceof TLRPC.TL_emojiListNotModified)) {
-                    boolean z3 = tLObject instanceof TLRPC.TL_emojiList;
-                    Boolean bool7 = Boolean.FALSE;
-                    if (!z3) {
-                        b71Var.a(bool7, null, 0L, Boolean.TRUE);
-                        break;
-                    } else {
-                        TLRPC.TL_emojiList tL_emojiList = (TLRPC.TL_emojiList) tLObject;
-                        b71Var.a(bool7, tL_emojiList, Long.valueOf(tL_emojiList.hash), Boolean.TRUE);
-                        break;
-                    }
-                } else {
-                    Boolean bool8 = Boolean.TRUE;
-                    b71Var.a(bool8, null, 0L, bool8);
-                    break;
-                }
+                gl.d3(new g55((e) jr7Var, obj2, this.b, (Object) tLObject, this.c, (TLObject) obj, (byte) 2));
+                break;
         }
+    }
+
+    public /* synthetic */ be7(gq7 gq7Var, dq7 dq7Var, int i, String str, boolean z) {
+        this.d = gq7Var;
+        this.e = dq7Var;
+        this.b = i;
+        this.f = str;
+        this.c = z;
+    }
+
+    public /* synthetic */ be7(td8 td8Var, String str, int i, boolean z, TLRPC.User user) {
+        this.d = td8Var;
+        this.e = str;
+        this.b = i;
+        this.c = z;
+        this.f = user;
     }
 }

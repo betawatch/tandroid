@@ -1,69 +1,31 @@
 // default package
 
-import android.hardware.biometrics.BiometricPrompt;
-import android.os.Build;
-import android.security.identity.IdentityCredential;
-import android.security.keystore.KeyGenParameterSpec;
-import android.util.Log;
-import java.io.IOException;
-import java.security.InvalidAlgorithmParameterException;
-import java.security.InvalidKeyException;
-import java.security.KeyStore;
-import java.security.KeyStoreException;
-import java.security.NoSuchAlgorithmException;
-import java.security.NoSuchProviderException;
-import java.security.Signature;
-import java.security.UnrecoverableKeyException;
-import java.security.cert.CertificateException;
-import javax.crypto.Cipher;
-import javax.crypto.KeyGenerator;
-import javax.crypto.Mac;
-import javax.crypto.NoSuchPaddingException;
-import javax.crypto.SecretKey;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
 public abstract class nke {
-    public static hj0 a() {
-        try {
-            KeyStore keyStore = KeyStore.getInstance("AndroidKeyStore");
-            keyStore.load(null);
-            KeyGenParameterSpec.Builder b = s43.b("androidxBiometric", 3);
-            s43.d(b);
-            s43.e(b);
-            KeyGenerator keyGenerator = KeyGenerator.getInstance("AES", "AndroidKeyStore");
-            s43.c(keyGenerator, s43.a(b));
-            keyGenerator.generateKey();
-            SecretKey secretKey = (SecretKey) keyStore.getKey("androidxBiometric", null);
-            Cipher cipher = Cipher.getInstance("AES/CBC/PKCS7Padding");
-            cipher.init(1, secretKey);
-            return new hj0(cipher);
-        } catch (IOException | InvalidAlgorithmParameterException | InvalidKeyException | KeyStoreException | NoSuchAlgorithmException | NoSuchProviderException | UnrecoverableKeyException | CertificateException | NoSuchPaddingException e) {
-            Log.w("CryptoObjectUtils", "Failed to create fake crypto object.", e);
-            return null;
-        }
-    }
+    public static xoa a;
 
-    public static BiometricPrompt.CryptoObject b(hj0 hj0Var) {
-        IdentityCredential identityCredential;
-        if (hj0Var == null) {
-            return null;
+    public static final void a() {
+        try {
+            xoa xoaVar = a;
+            if (xoaVar == null) {
+                xoaVar = (xoa) ((z63) ((il4) ik4.c().b(il4.class))).o.get();
+                xoaVar.getClass();
+                a = xoaVar;
+            }
+            if (xoaVar == null) {
+                vu5.e("sharedSessionRepository");
+                throw null;
+            }
+            if (xoaVar.i) {
+                if (xoaVar != null) {
+                    xoaVar.a();
+                } else {
+                    vu5.e("sharedSessionRepository");
+                    throw null;
+                }
+            }
+        } catch (Exception unused) {
         }
-        Cipher cipher = hj0Var.b;
-        if (cipher != null) {
-            return t43.b(cipher);
-        }
-        Signature signature = hj0Var.a;
-        if (signature != null) {
-            return t43.a(signature);
-        }
-        Mac mac = hj0Var.c;
-        if (mac != null) {
-            return t43.c(mac);
-        }
-        if (Build.VERSION.SDK_INT < 30 || (identityCredential = hj0Var.d) == null) {
-            return null;
-        }
-        return u43.a(identityCredential);
     }
 }

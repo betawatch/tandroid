@@ -1,47 +1,26 @@
 // default package
 
-import android.view.animation.Animation;
-import android.view.animation.Transformation;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class en4 extends Animation {
+public final /* synthetic */ class en4 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ ln4 e;
+    public final /* synthetic */ btb b;
 
-    public /* synthetic */ en4(ln4 ln4Var, float f, float f2, int i, byte b) {
+    public /* synthetic */ en4(btb btbVar, byte b) {
         this.a = b;
-        this.e = ln4Var;
-        this.b = f;
-        this.c = f2;
-        this.d = i;
+        this.b = btbVar;
     }
 
-    @Override // android.view.animation.Animation
-    public final void applyTransformation(float f, Transformation transformation) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        int i = this.d;
-        ln4 ln4Var = this.e;
-        float f2 = this.c;
-        float f3 = this.b;
+        btb btbVar = this.b;
         switch (b) {
             case 0:
-                float A = se4.A(f2, f3, f, f3);
-                ln4Var.getClass();
-                ln4Var.i.setX(A + (ln4Var.f.getWidth() - i));
-                float f4 = 1.0f - f;
-                ln4Var.l.setAlpha(f4);
-                ln4Var.j.setAlpha(f4);
+                nr7.e().k(nr7.w4, btbVar, Boolean.TRUE, null, -1);
                 break;
             default:
-                float A2 = se4.A(f2, f3, f, f3);
-                ln4Var.getClass();
-                ln4Var.i.setX(A2 + (ln4Var.f.getWidth() - i));
-                ln4Var.l.setAlpha(f);
-                ln4Var.j.setAlpha(f);
+                btbVar.r();
                 break;
         }
     }

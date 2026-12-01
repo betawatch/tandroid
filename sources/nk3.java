@@ -1,74 +1,40 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
+import org.telegram.ui.FiltersSetupActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class nk3 extends fpb {
-    public long E;
-    public int F;
-    public int G;
-    public final /* synthetic */ rk3 H;
-    public boolean x;
-    public float y;
+public final /* synthetic */ class nk3 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ pk3 b;
+    public final /* synthetic */ lf7 c;
+    public final /* synthetic */ boolean d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nk3(rk3 rk3Var, Context context) {
-        super(context);
-        this.H = rk3Var;
+    public /* synthetic */ nk3(pk3 pk3Var, lf7 lf7Var, boolean z) {
+        this.b = pk3Var;
+        this.c = lf7Var;
+        this.d = z;
     }
 
-    @Override // fpb
-    public final void a() {
-        rk3 rk3Var = this.H;
-        Drawable drawable = rk3Var.P;
-        if (drawable != null) {
-            Rect bounds = drawable.getBounds();
-            Drawable drawable2 = rk3Var.P;
-            int i = this.F;
-            drawable2.setBounds(i, this.G, bounds.width() + i, bounds.height() + this.G);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.d;
+        lf7 lf7Var = this.c;
+        pk3 pk3Var = this.b;
+        switch (b) {
+            case 0:
+                pk3Var.b.presentFragment(z ? new FiltersSetupActivity() : new mh4(lf7Var, null));
+                break;
+            default:
+                pk3Var.b.getMessagesController().W4(lf7Var, !z);
+                break;
         }
     }
 
-    @Override // fpb
-    public final void b() {
-        rk3 rk3Var = this.H;
-        Drawable drawable = rk3Var.P;
-        if (drawable != null) {
-            Rect bounds = drawable.getBounds();
-            int M = (int) (this.y * hl.M(3.0f));
-            int i = bounds.left;
-            this.F = i;
-            int i2 = bounds.top;
-            this.G = i2;
-            rk3Var.P.setBounds(i + M, hl.M(1.0f) + i2, bounds.width() + this.F + M, bounds.height() + hl.M(1.0f) + this.G);
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            long j = elapsedRealtime - this.E;
-            if (j > 17) {
-                j = 17;
-            }
-            this.E = elapsedRealtime;
-            boolean z = this.x;
-            float f = this.y;
-            if (z) {
-                float f2 = f - (j / 664.0f);
-                this.y = f2;
-                if (f2 <= 0.0f) {
-                    this.x = false;
-                    this.y = 0.0f;
-                }
-            } else {
-                float f3 = (j / 664.0f) + f;
-                this.y = f3;
-                if (f3 >= 1.0f) {
-                    this.x = true;
-                    this.y = 1.0f;
-                }
-            }
-            getTextView().invalidate();
-        }
+    public /* synthetic */ nk3(pk3 pk3Var, boolean z, lf7 lf7Var) {
+        this.b = pk3Var;
+        this.d = z;
+        this.c = lf7Var;
     }
 }

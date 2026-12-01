@@ -1,53 +1,111 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.os.Build;
+import android.view.View;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ix8 implements ngc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ px8 b;
-    public final /* synthetic */ TL_stars.SavedStarGift c;
+public final class ix8 {
+    public static final float[] m = new ColorMatrix().getArray();
+    public static final float[] n;
+    public static final lof o;
+    public final y05 a;
+    public final x05 b;
+    public final wl0 c;
+    public final wl0 d;
+    public final wl0 e;
+    public final f25 f;
+    public final kd9 g;
+    public final kd9 h;
+    public int i;
+    public boolean j;
+    public float k;
+    public float l;
 
-    public /* synthetic */ ix8(px8 px8Var, TL_stars.SavedStarGift savedStarGift, byte b) {
-        this.a = b;
-        this.b = px8Var;
-        this.c = savedStarGift;
+    static {
+        ColorMatrix colorMatrix = new ColorMatrix();
+        gl.i(colorMatrix, 0.65f);
+        gl.m2(colorMatrix, 0.5f);
+        n = colorMatrix.getArray();
+        o = new lof((byte) 23);
     }
 
-    @Override // ngc
-    public final void a(Object obj) {
-        byte b = this.a;
-        TL_stars.SavedStarGift savedStarGift = this.c;
-        px8 px8Var = this.b;
-        byte b2 = 1;
-        switch (b) {
-            case 0:
-                px8Var.a.e.b(new ix8(px8Var, savedStarGift, b2), (String) obj);
-                break;
-            default:
-                TL_stars.TL_starGiftCollection tL_starGiftCollection = (TL_stars.TL_starGiftCollection) obj;
-                wja wjaVar = px8Var.a;
-                t0b t0bVar = wjaVar.e;
-                int i = tL_starGiftCollection.collection_id;
-                t0bVar.getClass();
-                ArrayList arrayList = new ArrayList();
-                arrayList.add(savedStarGift);
-                t0bVar.a(i, arrayList);
-                wjaVar.f(true);
-                tmc tmcVar = wjaVar.n;
-                int i2 = tL_starGiftCollection.collection_id;
-                tmcVar.e(i2, wjaVar.e.f(i2) + 1);
-                e eVar = wjaVar.a;
-                if (eVar instanceof ProfileActivity) {
-                    ((ProfileActivity) eVar).j3(true);
+    public ix8(k15 k15Var, pg0 pg0Var) {
+        kd9 kd9Var = new kd9(0, false);
+        this.g = kd9Var;
+        kd9 kd9Var2 = new kd9(0, false);
+        this.h = kd9Var2;
+        if (Build.VERSION.SDK_INT >= 31) {
+            pg0Var.l = true;
+            y05 y05Var = pg0Var.g;
+            this.a = y05Var;
+            this.b = y05Var != null ? y05Var.d(4) : null;
+        } else {
+            this.a = null;
+            this.b = null;
+        }
+        hx8 hx8Var = new hx8(this, null);
+        hx8 hx8Var2 = new hx8(this, new gx8(pg0Var.c));
+        wl0 wl0Var = new wl0(hx8Var, hx8Var, hx8Var);
+        wl0Var.j = k15Var;
+        wl0Var.g = kd9Var;
+        wl0Var.f = kd9Var2;
+        this.c = wl0Var;
+        wl0 wl0Var2 = new wl0(hx8Var2, hx8Var2, hx8Var2);
+        wl0Var2.j = k15Var;
+        wl0Var2.g = kd9Var;
+        wl0Var2.f = kd9Var2;
+        this.d = wl0Var2;
+        wl0Var2.k = true;
+        f25 f25Var = new f25(hx8Var2, new gx8(pg0Var.f));
+        this.f = f25Var;
+        wl0 wl0Var3 = new wl0(f25Var, f25Var, f25Var);
+        wl0Var3.j = k15Var;
+        wl0Var3.g = kd9Var;
+        wl0Var3.f = kd9Var2;
+        this.e = wl0Var3;
+        wl0Var3.k = true;
+    }
+
+    public final void a() {
+        Iterator it = this.h.iterator();
+        while (it.hasNext()) {
+            ((ul0) it.next()).updateColors();
+        }
+        Iterator it2 = this.g.iterator();
+        while (it2.hasNext()) {
+            ((View) it2.next()).invalidate();
+        }
+    }
+
+    public final void b(float f) {
+        y05 y05Var;
+        ColorMatrixColorFilter colorMatrixColorFilter;
+        if (this.k != f) {
+            this.k = f;
+            if (Build.VERSION.SDK_INT >= 31 && (y05Var = this.a) != null) {
+                if (f > 0.0f) {
+                    float[] fArr = m;
+                    int length = fArr.length;
+                    float[] fArr2 = new float[length];
+                    for (int i = 0; i < length; i++) {
+                        fArr2[i] = gl.S1(fArr[i], n[i], f);
+                    }
+                    colorMatrixColorFilter = new ColorMatrixColorFilter(fArr2);
+                } else {
+                    colorMatrixColorFilter = null;
                 }
-                wjaVar.o();
-                e31.b0(eVar).R(savedStarGift.gift.getDocument(), hl.T2(xd6.a0(null, null, 2131750346, sya.u1(savedStarGift.gift), tL_starGiftCollection.title))).j();
-                break;
+                if (y05Var.k != colorMatrixColorFilter) {
+                    y05Var.k = colorMatrixColorFilter;
+                    for (int i2 = 0; i2 < y05Var.b; i2++) {
+                        ((w05) y05Var.a.get(i2)).c(colorMatrixColorFilter);
+                    }
+                }
+            }
+            a();
         }
     }
 }

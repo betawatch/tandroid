@@ -1,71 +1,83 @@
 // default package
 
-import android.util.Log;
-import java.util.ArrayList;
 import java.util.Iterator;
-import java.util.LinkedHashSet;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.FragmentContextView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class lr4 implements jr4 {
-    public final /* synthetic */ mr4 a;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class lr4 implements m7, pf9, ed, cpa {
+    public final /* synthetic */ FragmentContextView a;
 
-    public lr4(mr4 mr4Var) {
-        this.a = mr4Var;
+    public /* synthetic */ lr4(FragmentContextView fragmentContextView) {
+        this.a = fragmentContextView;
     }
 
-    @Override // jr4
-    public final boolean a(ArrayList arrayList, ArrayList arrayList2) {
-        boolean U;
-        mr4 mr4Var = this.a;
-        ArrayList arrayList3 = mr4Var.n;
-        if (mr4.K(2)) {
-            Log.v("FragmentManager", "FragmentManager has the following pending actions inside of prepareBackStackState: " + mr4Var.a);
+    @Override // cpa
+    public final void a(og6 og6Var) {
+        float[] fArr = FragmentContextView.W0;
+        this.a.k(og6Var);
+    }
+
+    @Override // pf9
+    public final void e(qf9 qf9Var) {
+        float[] fArr = FragmentContextView.W0;
+        FragmentContextView fragmentContextView = this.a;
+        qf9 qf9Var2 = fragmentContextView.U0;
+        float f = 1.0f - qf9Var2.a.d.c.a;
+        fragmentContextView.d.setAlpha(f);
+        fragmentContextView.d.setScaleX(gl.S1(0.7f, 1.0f, f));
+        fragmentContextView.d.setScaleY(gl.S1(0.7f, 1.0f, f));
+        Iterator it = qf9Var2.iterator();
+        while (it.hasNext()) {
+            ca6 ca6Var = (ca6) it.next();
+            float c = ca6Var.c();
+            Object obj = ca6Var.a;
+            float S1 = gl.S1(0.7f, 1.0f, c);
+            vr4 vr4Var = (vr4) obj;
+            wc5 wc5Var = vr4Var.b;
+            wc5 wc5Var2 = vr4Var.b;
+            wc5Var.setAlpha(ca6Var.c());
+            wc5Var2.setScaleX(S1);
+            wc5Var2.setScaleY(S1);
         }
-        if (mr4Var.d.isEmpty()) {
-            Log.i("FragmentManager", "Ignoring call to start back stack pop because the back stack is empty.");
-            U = false;
-        } else {
-            kd0 kd0Var = (kd0) b00.g(1, mr4Var.d);
-            mr4Var.h = kd0Var;
-            ArrayList arrayList4 = kd0Var.a;
-            int size = arrayList4.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList4.get(i);
-                i++;
-                jq4 jq4Var = ((cs4) obj).b;
-                if (jq4Var != null) {
-                    jq4Var.y = true;
-                }
-            }
-            U = mr4Var.U(arrayList, arrayList2, -1, 0);
-        }
-        if (!arrayList3.isEmpty() && arrayList.size() > 0) {
-            ((Boolean) arrayList2.get(arrayList.size() - 1)).getClass();
-            LinkedHashSet linkedHashSet = new LinkedHashSet();
-            int size2 = arrayList.size();
-            int i2 = 0;
-            while (i2 < size2) {
-                Object obj2 = arrayList.get(i2);
-                i2++;
-                linkedHashSet.addAll(mr4.F((kd0) obj2));
-            }
-            int size3 = arrayList3.size();
-            int i3 = 0;
-            while (i3 < size3) {
-                Object obj3 = arrayList3.get(i3);
-                i3++;
-                if (obj3 != null) {
-                    fhc.d();
-                    return false;
-                }
-                Iterator it = linkedHashSet.iterator();
-                if (it.hasNext()) {
-                    throw null;
+    }
+
+    @Override // m7
+    public final void m(int i) {
+        float[] fArr = FragmentContextView.W0;
+        if (i >= 0) {
+            float[] fArr2 = FragmentContextView.W0;
+            if (i < 6) {
+                MediaController z = MediaController.z();
+                FragmentContextView fragmentContextView = this.a;
+                float A = z.A(fragmentContextView.W);
+                float f = fArr2[i];
+                MediaController.z().o0(fragmentContextView.W, f);
+                if (A != f) {
+                    fragmentContextView.l(A, f, false);
                 }
             }
         }
-        return U;
+    }
+
+    @Override // ed
+    public final void r(hd hdVar, int i) {
+        FragmentContextView fragmentContextView = this.a;
+        float[] fArr = FragmentContextView.W0;
+        e eVar = fragmentContextView.h;
+        if (!(eVar instanceof yk3)) {
+            pg6.f(eVar.getCurrentAccount()).k(fragmentContextView.n.a());
+            return;
+        }
+        for (int i2 = 0; i2 < 4; i2++) {
+            Utilities.d.c(new gg6(pg6.f(i2), (byte) 5));
+        }
+    }
+
+    @Override // pf9
+    public final void d() {
     }
 }

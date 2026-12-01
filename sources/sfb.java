@@ -1,148 +1,43 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.SurfaceView;
-import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.camera.CameraController;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes3.dex */
-public final class sfb extends AnimatorListenerAdapter {
+public final /* synthetic */ class sfb implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ jgb b;
+    public final /* synthetic */ ufb b;
 
-    public /* synthetic */ sfb(jgb jgbVar, byte b) {
+    public /* synthetic */ sfb(ufb ufbVar, byte b) {
         this.a = b;
-        this.b = jgbVar;
+        this.b = ufbVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        t98 w;
-        u59 u59Var;
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        jgb jgbVar = this.b;
-        byte b2 = 1;
+        ufb ufbVar = this.b;
         switch (b) {
             case 0:
-                super.onAnimationEnd(animator);
-                ggb ggbVar = jgbVar.t0;
-                yfb yfbVar = jgbVar.w;
-                if (yfbVar != null) {
-                    yfbVar.a(true);
+                ugb ugbVar = ufbVar.a;
+                uc1 uc1Var = ugbVar.D0;
+                if (uc1Var != null) {
+                    uc1Var.g(false);
                 }
-                jgbVar.l();
-                jgbVar.J0.e();
-                ii9 ii9Var = jgbVar.u1;
-                if (ii9Var != null) {
-                    ii9Var.b();
-                    hl.C2(jgbVar.u1);
-                    jgbVar.u1 = null;
-                }
-                ImageReceiver imageReceiver = ggbVar.b;
-                if (imageReceiver != null) {
-                    imageReceiver.v0(true, true);
-                    ggbVar.b = null;
-                }
-                ImageReceiver imageReceiver2 = ggbVar.c;
-                if (imageReceiver2 != null) {
-                    imageReceiver2.setAlpha(1.0f);
-                    ggbVar.c.v0(true, true);
-                }
-                if (ggbVar.d != null && (w = jgbVar.w()) != null && (u59Var = w.e1.d) != null) {
-                    u59 u59Var2 = ggbVar.d;
-                    u59Var2.getClass();
-                    u59Var2.c = u59Var.c;
-                    u59Var2.f = u59Var.f;
-                    u59Var2.b = u59Var.b;
-                    u59Var2.a = System.currentTimeMillis();
-                    u59Var2.c();
-                }
-                c30 c30Var = jgbVar.G0;
-                if (c30Var != null) {
-                    c30Var.m();
-                }
-                SurfaceView surfaceView = jgbVar.D0;
-                if (surfaceView != null) {
-                    surfaceView.setVisibility(4);
-                }
-                jgbVar.M();
-                try {
-                    hl.d3(new qbb(this, (byte) 9));
-                } catch (Exception unused) {
-                }
-                jgbVar.n0 = false;
-                jgbVar.d = false;
-                c98 c98Var = jgbVar.o1;
-                if (c98Var != null) {
-                    c98Var.run();
-                    jgbVar.o1 = null;
+                if (ugbVar.R1 && ugbVar.S1 && ugbVar.C0 != null) {
+                    ugbVar.j0(false);
+                    CameraController.getInstance().stopVideoRecording(ugbVar.C0.getCameraSessionRecording(), false, false);
                     break;
                 }
                 break;
             case 1:
-                jgbVar.I = null;
-                jgbVar.a0 = 0.0f;
-                jgbVar.e0 = 0.0f;
-                zfb zfbVar = jgbVar.o0;
-                t98 currentPeerView = zfbVar != null ? zfbVar.getCurrentPeerView() : null;
-                if (currentPeerView != null) {
-                    currentPeerView.invalidate();
-                    break;
-                }
+                ufbVar.a.J(1, true);
+                break;
+            case 2:
+                ufbVar.a.J(1, true);
                 break;
             default:
-                ggb ggbVar2 = jgbVar.t0;
-                jgbVar.V = 1.0f;
-                jgbVar.l();
-                jgb.x1 = false;
-                yfb yfbVar2 = jgbVar.w;
-                if (yfbVar2 != null) {
-                    yfbVar2.a(true);
-                }
-                xfb xfbVar = jgbVar.s;
-                if (xfbVar != null) {
-                    xfbVar.invalidate();
-                }
-                ImageReceiver imageReceiver3 = ggbVar2.b;
-                if (imageReceiver3 != null && !jgbVar.d) {
-                    imageReceiver3.v0(true, true);
-                    ggbVar2.b = null;
-                }
-                ImageReceiver imageReceiver4 = ggbVar2.c;
-                if (imageReceiver4 != null && !jgbVar.d) {
-                    imageReceiver4.setAlpha(1.0f);
-                    ggbVar2.c.v0(true, true);
-                    ggbVar2.c = null;
-                }
-                t98 w2 = jgbVar.w();
-                if (w2 != null) {
-                    w2.c1(false);
-                }
-                fc6 fc6Var = jgbVar.B0;
-                if (fc6Var != null) {
-                    fc6Var.F((1.0f - jgbVar.W) * jgbVar.V);
-                }
-                if (jgbVar.w1) {
-                    jgbVar.w1 = false;
-                    jgbVar.m();
-                    hl.e3(new c98(jgbVar, b2), 30L);
-                } else if (!qia.T) {
-                    if (jgbVar.u1 == null && jgbVar.w != null) {
-                        ii9 ii9Var2 = new ii9(jgbVar.w.getContext(), jgbVar.s);
-                        jgbVar.u1 = ii9Var2;
-                        ii9Var2.setAlpha(0.0f);
-                        jgbVar.w.addView(jgbVar.u1);
-                    }
-                    ii9 ii9Var3 = jgbVar.u1;
-                    if (ii9Var3 != null) {
-                        ii9Var3.setOnClickListener(new iwa(this, (byte) 14));
-                        jgbVar.u1.animate().alpha(1.0f).setDuration(150L).setListener(new cgb(this, b2)).start();
-                    }
-                    qia.F(true);
-                }
-                jgbVar.U();
-                jgbVar.J0.e();
+                ufbVar.a.J(1, true);
                 break;
         }
     }

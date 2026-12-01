@@ -1,30 +1,26 @@
 // default package
 
-import android.os.Build;
-import android.util.Log;
+import android.os.Parcel;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class jxe {
-    public static void a(Object obj, String str, String str2) {
-        String c = c(str);
-        if (Log.isLoggable(c, 3)) {
-            Log.d(c, String.format(str2, obj));
-        }
+public abstract class jxe extends m9d implements p2f {
+    public jxe() {
+        super("com.google.android.gms.location.internal.IFusedLocationProviderCallback", (byte) 8);
     }
 
-    public static void b(String str, String str2, Exception exc) {
-        String c = c(str);
-        if (Log.isLoggable(c, 6)) {
-            Log.e(c, str2, exc);
+    @Override // m9d
+    public final boolean e(Parcel parcel, int i) {
+        if (i != 1) {
+            if (i != 2) {
+                return false;
+            }
+            zze();
+            return true;
         }
-    }
-
-    public static String c(String str) {
-        if (Build.VERSION.SDK_INT >= 26) {
-            return "TRuntime.".concat(str);
-        }
-        String concat = "TRuntime.".concat(str);
-        return concat.length() > 23 ? concat.substring(0, 23) : concat;
+        fge fgeVar = (fge) ard.a(parcel, fge.CREATOR);
+        ard.b(parcel);
+        t(fgeVar);
+        return true;
     }
 }

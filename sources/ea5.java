@@ -1,39 +1,19 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class ea5 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mc5 b;
-    public final /* synthetic */ lb5 c;
-
-    public /* synthetic */ ea5(lb5 lb5Var, mc5 mc5Var, byte b) {
-        this.a = b;
-        this.c = lb5Var;
-        this.b = mc5Var;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        lb5 lb5Var = this.c;
-        mc5 mc5Var = this.b;
-        switch (b) {
-            case 0:
-                if (mc5Var.getParent() != null) {
-                    lb5Var.b.removeView(mc5Var);
-                    break;
-                }
-                break;
-            default:
-                if (mc5Var.getParent() != null) {
-                    lb5Var.b.removeView(mc5Var);
-                    break;
-                }
-                break;
+public final class ea5 extends hc9 {
+    @Override // hc9
+    public final void d(Rect rect, View view, RecyclerView recyclerView, vc9 vc9Var) {
+        RecyclerView.S(view);
+        if (jc5.q5) {
+            rect.set(0, gl.M(4.0f), 0, gl.M(4.0f));
+        } else {
+            rect.set(gl.M(4.0f), 0, gl.M(4.0f), 0);
         }
     }
 }

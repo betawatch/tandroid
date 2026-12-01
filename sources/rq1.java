@@ -1,92 +1,67 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.ImageView;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class rq1 implements View.OnTouchListener {
-    public View a;
-    public m8 b;
-    public final Rect c = new Rect();
-    public boolean d;
-    public boolean e;
-    public final jw4 f;
-    public final int[] h;
-    public View n;
-    public float r;
-    public float s;
-    public final /* synthetic */ ImageView w;
-    public final /* synthetic */ cv1 x;
+public final class rq1 extends x01 {
+    public final /* synthetic */ byte d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ yc2 f;
+    public final /* synthetic */ ov1 g;
 
-    public rq1(cv1 cv1Var, ImageView imageView) {
-        this.x = cv1Var;
-        this.w = imageView;
-        jw4 jw4Var = new jw4((Context) null, new bj4((Object) this, (byte) 13));
-        this.f = jw4Var;
-        this.h = new int[2];
-        jw4Var.v = true;
+    public /* synthetic */ rq1(ov1 ov1Var, int i, yc2 yc2Var, byte b) {
+        this.d = b;
+        this.g = ov1Var;
+        this.e = i;
+        this.f = yc2Var;
     }
 
-    @Override // android.view.View.OnTouchListener
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        View view2;
-        this.a = view;
-        if (motionEvent.getAction() == 0) {
-            this.r = motionEvent.getX();
-            this.s = motionEvent.getY();
-            this.e = false;
-        }
-        this.f.a(motionEvent);
-        if (this.b != null && !this.d && motionEvent.getAction() == 2) {
-            View view3 = this.a;
-            int[] iArr = this.h;
-            view3.getLocationOnScreen(iArr);
-            float x = motionEvent.getX() + iArr[0];
-            float y = motionEvent.getY() + iArr[1];
-            this.b.getContentView().getLocationOnScreen(iArr);
-            float f = x - iArr[0];
-            float f2 = y - iArr[1];
-            this.n = null;
-            ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = (ActionBarPopupWindow$ActionBarPopupWindowLayout) this.b.getContentView();
-            for (int i = 0; i < actionBarPopupWindow$ActionBarPopupWindowLayout.getItemsCount(); i++) {
-                View childAt = actionBarPopupWindow$ActionBarPopupWindowLayout.M.getChildAt(i);
-                Rect rect = this.c;
-                childAt.getHitRect(rect);
-                childAt.getTag();
-                if (childAt.getVisibility() == 0 && childAt.isClickable()) {
-                    if (rect.contains((int) f, (int) f2)) {
-                        childAt.setPressed(true);
-                        childAt.setSelected(true);
-                        childAt.drawableHotspotChanged(f, f2 - childAt.getTop());
-                        this.n = childAt;
-                    } else {
-                        childAt.setPressed(false);
-                        childAt.setSelected(false);
-                    }
+    @Override // x01
+    public final void c(boolean z) {
+        switch (this.d) {
+            case 0:
+                if (!z) {
+                    gl.e3(new yd((Object) this, this.e, (byte) 16), 240L);
+                    break;
                 }
-            }
+                break;
+            case 1:
+                if (!z) {
+                    gl.e3(new yd((Object) this, this.e, (byte) 18), 240L);
+                    break;
+                }
+                break;
+            default:
+                if (!z) {
+                    gl.e3(new yd((Object) this, this.e, (byte) 19), 240L);
+                    break;
+                }
+                break;
         }
-        if ((motionEvent.getAction() == 2 && Math.abs(motionEvent.getX() - this.r) > hl.e * 2.0f) || Math.abs(motionEvent.getY() - this.s) > hl.e * 2.0f) {
-            this.e = true;
-            this.a.setPressed(false);
-            this.a.setSelected(false);
+    }
+
+    @Override // x01
+    public final void d() {
+        byte b = this.d;
+        yc2 yc2Var = this.f;
+        int i = this.e;
+        ov1 ov1Var = this.g;
+        switch (b) {
+            case 0:
+                ov1Var.pc = i;
+                ov1Var.qc = 6;
+                yc2Var.invalidate();
+                break;
+            case 1:
+                ov1Var.pc = i;
+                ov1Var.qc = 5;
+                ov1Var.sc = null;
+                yc2Var.invalidate();
+                break;
+            default:
+                ov1Var.pc = i;
+                ov1Var.qc = 7;
+                yc2Var.invalidate();
+                break;
         }
-        if (motionEvent.getAction() == 1 && !this.d && !this.e) {
-            View view4 = this.n;
-            if (view4 != null) {
-                view4.callOnClick();
-                this.d = true;
-                return true;
-            }
-            if (this.b == null && (view2 = this.a) != null) {
-                view2.callOnClick();
-            }
-        }
-        return true;
     }
 }

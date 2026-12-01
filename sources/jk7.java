@@ -1,27 +1,27 @@
 // default package
 
-import j$.util.Objects;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class jk7 {
-    public final n5c a;
-    public final w5c b;
-    public final v5c c;
-    public final dac d;
-    public final boolean e;
-    public final boolean f;
-    public int g;
-    public np4 h;
+public final class jk7 extends c4 {
+    public static final Parcelable.Creator<jk7> CREATOR = new kbd((byte) 5);
+    public final int a;
+    public final boolean b;
 
-    public jk7(n5c n5cVar, w5c w5cVar, v5c v5cVar) {
-        this.a = n5cVar;
-        this.b = w5cVar;
-        this.c = v5cVar;
-        int i = n5cVar.b;
-        np4 np4Var = n5cVar.g;
-        this.e = i == 2;
-        this.f = Objects.equals(np4Var.t, "application/x-itut-t35");
-        this.d = "audio/true-hd".equals(np4Var.t) ? new dac() : null;
+    public jk7(int i, boolean z) {
+        this.a = i;
+        this.b = z;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        x3f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        x3f.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        x3f.s(parcel, r);
     }
 }

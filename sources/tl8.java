@@ -1,59 +1,115 @@
 // default package
 
-import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class tl8 extends fc2 {
-    public final /* synthetic */ byte Md;
-    public final /* synthetic */ int Nd;
-    public final /* synthetic */ int Od;
+public final class tl8 extends ol8 implements Drawable.Callback, z94 {
+    public final String b;
+    public final Drawable d;
+    public final fj2 f;
+    public nl8 h;
+    public TLRPC.WebPage n;
+    public final qm0 r;
+    public final qm0 s;
+    public final jp c = new jp((byte) 12, false);
+    public final Paint e = new Paint(1);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ tl8(Context context, int i, trb trbVar, int i2, int i3, byte b) {
-        super(context, i, false, null, trbVar);
-        this.Md = b;
-        this.Nd = i2;
-        this.Od = i3;
+    public tl8(String str) {
+        fj2 fj2Var = new fj2(-1);
+        this.f = fj2Var;
+        q53 q53Var = q53.h;
+        this.r = new qm0(0, this, q53Var, 320L, false);
+        this.s = new qm0(0, this, q53Var, 320L, false);
+        this.b = str;
+        this.a.q0(gl.M(7.0f));
+        this.d = m00.e(a.b, R.drawable.media_link_24);
+        fj2Var.setCallback(this);
+        fj2Var.b(ctb.w0(null, ctb.o7, false));
+        fj2Var.a = gl.M(15.0f);
     }
 
-    @Override // fc2
-    public final void j1(Canvas canvas) {
-        switch (this.Md) {
-            case 0:
-                this.S4 = 0;
-                this.T4 = this.Q4.size() - 1;
-                super.j1(canvas);
-                break;
-            default:
-                this.S4 = 0;
-                this.T4 = this.Q4.size() - 1;
-                super.j1(canvas);
-                break;
+    @Override // ol8
+    public final void a(View view) {
+        super.a(view);
+        this.h = (nl8) view;
+    }
+
+    @Override // ol8
+    public final void b() {
+        super.b();
+        this.h = null;
+    }
+
+    @Override // ol8
+    public final void c(Canvas canvas, int i, int i2) {
+        float f = i;
+        float f2 = i2;
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.i0(0.0f, 0.0f, f, f2);
+        imageReceiver.h(canvas, null);
+        fj2 fj2Var = this.f;
+        fj2Var.setBounds(0, 0, i, i2);
+        int w0 = ctb.w0(null, ctb.a7, false);
+        qm0 qm0Var = this.s;
+        int f3 = yn2.f(qm0Var.e, w0, TLObject.FLAG_30);
+        Paint paint = this.e;
+        paint.setColor(f3);
+        canvas.drawRoundRect(0.0f, 0.0f, f, f2, gl.M(7.0f), gl.M(7.0f), paint);
+        int f4 = yn2.f(qm0Var.e, ctb.w0(null, ctb.o7, false), -1);
+        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+        jp jpVar = this.c;
+        jpVar.getClass();
+        PorterDuffColorFilter porterDuffColorFilter = (PorterDuffColorFilter) jpVar.c;
+        if (porterDuffColorFilter == null || jpVar.b != f4 || ((PorterDuff.Mode) jpVar.d) != mode) {
+            porterDuffColorFilter = new PorterDuffColorFilter(f4, mode);
+            jpVar.c = porterDuffColorFilter;
+            jpVar.b = f4;
+            jpVar.d = mode;
+        }
+        Drawable drawable = this.d;
+        drawable.setColorFilter(porterDuffColorFilter);
+        js3.e(this.d, f / 2.0f, f2 / 2.0f, gl.M(24.0f), gl.M(24.0f), 17);
+        qm0 qm0Var2 = this.r;
+        js3.b(canvas, drawable, 1.0f - qm0Var2.e);
+        js3.b(canvas, fj2Var, qm0Var2.e);
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void invalidateDrawable(Drawable drawable) {
+        nl8 nl8Var = this.h;
+        if (nl8Var != null) {
+            nl8Var.invalidate();
         }
     }
 
-    @Override // fc2, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.Md) {
-            case 0:
-                setMeasuredDimension(this.Nd, this.Od);
-                break;
-            default:
-                setMeasuredDimension(this.Nd, this.Od);
-                break;
+    @Override // z94
+    public final void v(int i, float f, float f2, aa4 aa4Var) {
+        nl8 nl8Var = this.h;
+        if (nl8Var != null) {
+            nl8Var.invalidate();
         }
     }
 
-    @Override // fc2, android.view.View
-    public final void setPressed(boolean z) {
-        byte b = this.Md;
+    @Override // z94
+    public final void D(float f, int i) {
     }
 
-    private final void h4(boolean z) {
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
     }
 
-    private final void i4(boolean z) {
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
     }
 }

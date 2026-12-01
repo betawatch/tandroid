@@ -1,25 +1,12 @@
 // default package
 
-/* loaded from: classes.dex */
-public final class ezd {
-    public static ryd a(Object obj, Object obj2) {
-        ryd rydVar = (ryd) obj;
-        ryd rydVar2 = (ryd) obj2;
-        if (!rydVar2.isEmpty()) {
-            if (!rydVar.a) {
-                if (rydVar.isEmpty()) {
-                    rydVar = new ryd();
-                } else {
-                    ryd rydVar3 = new ryd(rydVar);
-                    rydVar3.a = true;
-                    rydVar = rydVar3;
-                }
-            }
-            rydVar.b();
-            if (!rydVar2.isEmpty()) {
-                rydVar.putAll(rydVar2);
-            }
-        }
-        return rydVar;
+import android.graphics.Canvas;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public abstract class ezd {
+    public abstract void b(Canvas canvas, c25 c25Var);
+
+    public void a() {
     }
 }

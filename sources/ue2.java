@@ -1,35 +1,36 @@
 // default package
 
-import android.widget.Toast;
-import java.util.ArrayList;
-import org.telegram.tgnet.ResultCallback;
-import org.telegram.tgnet.TLRPC;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class ue2 implements ResultCallback {
-    public final /* synthetic */ kf2 a;
-    public final /* synthetic */ ye2 b;
+public final /* synthetic */ class ue2 implements vn8 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ViewGroup b;
 
-    public ue2(ye2 ye2Var, kf2 kf2Var) {
-        this.b = ye2Var;
-        this.a = kf2Var;
+    public /* synthetic */ ue2(ViewGroup viewGroup, byte b) {
+        this.a = b;
+        this.b = viewGroup;
     }
 
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onComplete(Object obj) {
-        ArrayList d = this.a.d(7);
-        ye2 ye2Var = this.b;
-        lq7.f(ye2Var.a).d(new ma2(this, d, (byte) 9));
-        ye2Var.U1 = false;
-    }
-
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onError(TLRPC.TL_error tL_error) {
-        Toast.makeText(this.b.getContext(), tL_error.text, 0).show();
-    }
-
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onError(Throwable th) {
+    @Override // vn8
+    public final void a(float f, float f2) {
+        byte b = this.a;
+        ViewGroup viewGroup = this.b;
+        switch (b) {
+            case 0:
+                ve2 ve2Var = (ve2) viewGroup;
+                FrameLayout frameLayout = ve2Var.c;
+                if (frameLayout != null) {
+                    frameLayout.setAlpha(1.0f - f2);
+                }
+                ve2Var.f = f2;
+                ve2Var.b();
+                break;
+            default:
+                ((tqa) viewGroup).invalidate();
+                break;
+        }
     }
 }

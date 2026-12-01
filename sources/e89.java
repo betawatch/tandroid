@@ -1,81 +1,9 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class e89 extends de0 {
-    public boolean H;
-    public wl I;
-    public yl J;
-    public boolean K;
-    public final /* synthetic */ g89 L;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public e89(g89 g89Var, Context context) {
-        super(context);
-        this.L = g89Var;
-        getImageReceiver().T(3);
-    }
-
-    @Override // de0, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.K = true;
-        wl wlVar = this.I;
-        if (wlVar != null) {
-            wlVar.b(this);
-        }
-        yl ylVar = this.J;
-        if (ylVar != null) {
-            ylVar.f(this);
-        }
-    }
-
-    @Override // de0, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.K = false;
-        wl wlVar = this.I;
-        if (wlVar != null) {
-            wlVar.o(this);
-        }
-        yl ylVar = this.J;
-        if (ylVar != null) {
-            ylVar.d(this);
-        }
-    }
-
-    @Override // de0, android.view.View
-    public final void onDraw(Canvas canvas) {
-        wl wlVar = this.I;
-        if (wlVar != null) {
-            wlVar.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
-            this.I.setAlpha(lq7.d4);
-            this.I.draw(canvas);
-            this.H = true;
-            return;
-        }
-        yl ylVar = this.J;
-        if (ylVar != null) {
-            ylVar.e(0, 0, getMeasuredWidth(), getMeasuredHeight());
-            this.J.b(canvas);
-            this.H = true;
-            return;
-        }
-        if (getImageReceiver().y() != null && getImageReceiver().y().l0) {
-            this.H = true;
-        }
-        if (!this.H && getImageReceiver().y() != null && !getImageReceiver().y().l0) {
-            g89 g89Var = this.L;
-            if (g89Var.a != 2 || g89Var.z) {
-                getImageReceiver().y().I(0, false, false);
-                getImageReceiver().y().start();
-            } else {
-                getImageReceiver().y().I(getImageReceiver().y().e[0] - 1, false, false);
-            }
-        }
-        super.onDraw(canvas);
-    }
+public interface e89 {
+    void h(long j, TLRPC.MessagePeerReaction messagePeerReaction);
 }

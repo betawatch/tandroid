@@ -1,58 +1,67 @@
 // default package
 
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class z27 {
+    public final Object a;
+    public final int b;
+    public final int c;
+    public final long d;
+    public final int e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class z27 extends k37 {
-    public final /* synthetic */ byte E = 0;
-    public final /* synthetic */ Object F;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public z27(qu0 qu0Var, qu0 qu0Var2, FrameLayout frameLayout, long j) {
-        super(qu0Var2, frameLayout, j, true);
-        this.F = qu0Var;
+    public z27(Object obj, int i, int i2, long j, int i3) {
+        this.a = obj;
+        this.b = i;
+        this.c = i2;
+        this.d = j;
+        this.e = i3;
     }
 
-    @Override // k37
-    public final void f(String str, boolean z, boolean z2) {
-        a aVar;
-        byte b = this.E;
-        Object obj = this.F;
-        switch (b) {
-            case 0:
-                if (!z2) {
-                    super.f(str, z, z2);
-                    break;
-                } else {
-                    aVar = ((e) ((qu0) obj)).actionBar;
-                    aVar.setSearchFieldText("");
-                    break;
-                }
-            default:
-                qz1 qz1Var = (qz1) obj;
-                u6b u6bVar = qz1Var.Q1;
-                if (!this.e.isEmpty()) {
-                    if (!z2) {
-                        super.f(str, z, z2);
-                        break;
-                    } else {
-                        qz1Var.v1.L.setText("");
-                        break;
-                    }
-                } else if (u6bVar.getVisibility() != 4) {
-                    u6bVar.setVisibility(4);
-                    break;
-                }
-                break;
+    public final z27 a(Object obj) {
+        if (this.a.equals(obj)) {
+            return this;
         }
+        return new z27(obj, this.b, this.c, this.d, this.e);
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public z27(qz1 qz1Var, e eVar, ex0 ex0Var, long j) {
-        super(eVar, ex0Var, j, false);
-        this.F = qz1Var;
+    public final boolean b(z27 z27Var) {
+        if (z27Var == null) {
+            return false;
+        }
+        if (this == z27Var) {
+            return true;
+        }
+        return this.a.equals(z27Var.a) && this.b == z27Var.b && this.c == z27Var.c && this.d == z27Var.d;
+    }
+
+    public final boolean c() {
+        return this.b != -1;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof z27)) {
+            return false;
+        }
+        z27 z27Var = (z27) obj;
+        return b(z27Var) && this.e == z27Var.e;
+    }
+
+    public final int hashCode() {
+        return ((((((((this.a.hashCode() + 527) * 31) + this.b) * 31) + this.c) * 31) + ((int) this.d)) * 31) + this.e;
+    }
+
+    public z27(long j, Object obj) {
+        this(obj, -1, -1, j, -1);
+    }
+
+    public z27(Object obj, long j, int i) {
+        this(obj, -1, -1, j, i);
+    }
+
+    public z27(Object obj) {
+        this(-1L, obj);
     }
 }

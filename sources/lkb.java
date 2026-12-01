@@ -1,12 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class lkb extends tob {
-    public static final /* synthetic */ int M = 0;
-    public byte L;
+public final class lkb {
+    public final float a;
+    public final float b;
+    public final float c;
+    public float d;
 
-    public int getType() {
-        return this.L;
+    public lkb(float f, float f2, float f3) {
+        this.a = f;
+        this.b = f2;
+        this.c = f3;
     }
 }

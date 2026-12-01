@@ -1,16 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class cec extends UnsupportedOperationException {
-    public final l94 a;
+public final class cec implements oy2, py2 {
+    public static final cec a = new cec();
 
-    public cec(l94 l94Var) {
-        this.a = l94Var;
+    @Override // qy2
+    public final Object fold(Object obj, hu4 hu4Var) {
+        return hu4Var.invoke(obj, this);
     }
 
-    @Override // java.lang.Throwable
-    public final String getMessage() {
-        return "Missing ".concat(String.valueOf(this.a));
+    @Override // qy2
+    public final oy2 get(py2 py2Var) {
+        return kje.a(this, py2Var);
+    }
+
+    @Override // qy2
+    public final qy2 minusKey(py2 py2Var) {
+        return kje.b(this, py2Var);
+    }
+
+    @Override // qy2
+    public final qy2 plus(qy2 qy2Var) {
+        return kje.c(this, qy2Var);
+    }
+
+    @Override // oy2
+    public final py2 getKey() {
+        return this;
     }
 }

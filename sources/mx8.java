@@ -1,139 +1,183 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.tl.TL_stars;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class mx8 extends mw5 {
-    public final /* synthetic */ wja e;
-    public final /* synthetic */ px8 f;
+public abstract class mx8 extends FrameLayout implements vsb {
+    public final ysb a;
+    public final TextView b;
+    public final gk2 c;
+    public final tg3 d;
+    public boolean e;
+    public final lm f;
+    public final be6 h;
+    public boolean n;
 
-    public mx8(px8 px8Var, wja wjaVar) {
-        this.f = px8Var;
-        this.e = wjaVar;
+    public mx8(e eVar) {
+        super(eVar.getContext());
+        q53 q53Var = q53.h;
+        this.f = new lm(320L, q53Var);
+        this.n = false;
+        Context context = eVar.getContext();
+        ysb resourceProvider = eVar.getResourceProvider();
+        this.a = resourceProvider;
+        LinearLayout i = mm9.i(context, 0);
+        addView(i, uxe.d(-1, -2.0f, 55, 16.66f, 11.6f, 16.66f, 0.0f));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setTypeface(gl.o());
+        textView.setTextSize(1, 14.0f);
+        textView.setText(ve6.M0(2131746404, null));
+        i.addView(textView, uxe.r(-2, -2, 51));
+        gk2 gk2Var = new gk2(context);
+        this.c = gk2Var;
+        gk2Var.getDrawable().r(true, true);
+        gk2Var.b(0.3f, 165L, q53Var);
+        gk2Var.setTypeface(gl.o());
+        gk2Var.setTextSize(gl.M(11.0f));
+        gk2Var.setPadding(gl.M(4.33f), 0, gl.M(4.33f), 0);
+        gk2Var.setGravity(3);
+        i.addView(gk2Var, uxe.t(-1, 17, 51, 4, 1, 4, 0));
+        tg3 tg3Var = new tg3(null, context, true, bgc.t0, resourceProvider);
+        this.d = tg3Var;
+        tg3Var.setBackgroundColor(0);
+        tg3Var.setDialogCellDelegate(new jx8((ew8) this, eVar, context));
+        tg3Var.I = (byte) 15;
+        tg3Var.J = (byte) 83;
+        addView(tg3Var, uxe.e(-1, -2, 87));
+        updateColors();
+        setWillNotDraw(false);
+        be6 be6Var = new be6();
+        this.h = be6Var;
+        int i2 = ctb.i6;
+        be6Var.f(ctb.p1(1.25f, ctb.v0(i2, resourceProvider)), ctb.p1(0.8f, ctb.v0(i2, resourceProvider)));
+        be6Var.j(8.0f);
     }
 
-    public static TL_stars.SavedStarGift v(ub9 ub9Var) {
-        View view = ub9Var.a;
-        if (view instanceof kz4) {
-            return ((kz4) view).getSavedGift();
-        }
-        return null;
-    }
-
-    @Override // mw5
-    public final void a(RecyclerView recyclerView, ub9 ub9Var) {
-        super.a(recyclerView, ub9Var);
-        ub9Var.a.setPressed(false);
-    }
-
-    @Override // mw5
-    public final int f(RecyclerView recyclerView, ub9 ub9Var) {
-        return u(v(ub9Var)) ? mw5.m(15, 0) : mw5.m(0, 0);
-    }
-
-    @Override // mw5
-    public final boolean k() {
-        return this.f.h;
-    }
-
-    @Override // mw5
-    public final boolean l() {
-        return this.f.h;
-    }
-
-    @Override // mw5
-    public final boolean o(RecyclerView recyclerView, ub9 ub9Var, ub9 ub9Var2) {
-        vx8 vx8Var;
-        px8 px8Var = this.f;
-        wa waVar = px8Var.f;
-        if (px8Var.e == null || !px8Var.h || !u(v(ub9Var)) || !u(v(ub9Var2))) {
-            return false;
-        }
-        int b = ub9Var.b();
-        int b2 = ub9Var2.b();
-        int indexOf = px8Var.e.l.indexOf(v(ub9Var));
-        int indexOf2 = px8Var.e.l.indexOf(v(ub9Var2));
-        if (indexOf < 0 || indexOf2 < 0) {
-            return false;
-        }
-        boolean z = px8Var.d;
-        v0b v0bVar = px8Var.e;
-        wja wjaVar = this.e;
+    public final void a(ArrayList arrayList, TLRPC.Chat chat) {
+        String S;
+        boolean z = this.n;
+        boolean z2 = chat == null || chat.participants_count > 0;
+        gk2 gk2Var = this.c;
+        gk2Var.a();
+        gk2Var.setPivotX(0.0f);
         if (z) {
-            v0bVar.n(indexOf, indexOf2);
-            wjaVar.e.n(px8Var.e.d);
+            gk2Var.animate().alpha(z2 ? 1.0f : 0.0f).scaleX(z2 ? 1.0f : 0.8f).scaleY(z2 ? 1.0f : 0.8f).setDuration(420L).setInterpolator(q53.h).start();
         } else {
-            if (v0bVar.q == null) {
-                v0bVar.q = v0bVar.i();
+            gk2Var.setAlpha(z2 ? 1.0f : 0.0f);
+            gk2Var.setScaleX(z2 ? 1.0f : 0.0f);
+            gk2Var.setScaleY(z2 ? 1.0f : 0.0f);
+        }
+        if (chat != null) {
+            int[] iArr = new int[1];
+            boolean B1 = gl.B1();
+            int i = chat.participants_count;
+            if (B1) {
+                iArr[0] = i;
+                S = String.valueOf(i);
+            } else {
+                S = ve6.S(iArr, i);
             }
-            v0bVar.n(indexOf, indexOf2);
-        }
-        waVar.g3.j(b, b2);
-        waVar.g3.T();
-        if (px8Var.d) {
-            HashMap hashMap = tx8.V;
-            wjaVar.f(true);
-        }
-        e S = LaunchActivity.S();
-        if ((S instanceof ProfileActivity) && (vx8Var = ((ProfileActivity) S).w0) != null) {
-            vx8Var.a();
-        }
-        return true;
-    }
-
-    @Override // mw5
-    public final void q(ub9 ub9Var, int i) {
-        px8 px8Var = this.f;
-        if (i != 0) {
-            wa waVar = px8Var.f;
-            if (waVar != null) {
-                waVar.L0(false);
-            }
-            if (ub9Var != null) {
-                ub9Var.a.setPressed(true);
-                return;
-            }
-            return;
-        }
-        v0b v0bVar = px8Var.e;
-        if (v0bVar != null) {
-            ArrayList arrayList = v0bVar.q;
-            if (arrayList != null) {
-                ArrayList i2 = v0bVar.i();
-                if (arrayList.size() == i2.size()) {
-                    for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                        if (arrayList.get(i3) == i2.get(i3)) {
-                        }
-                    }
+            gk2Var.c(ve6.G(iArr[0], "Subscribers", new Object[0]).replace(String.format("%d", Integer.valueOf(iArr[0])), S), true, true);
+            boolean z3 = arrayList == null || arrayList.isEmpty();
+            this.e = z3;
+            tg3 tg3Var = this.d;
+            if (z3) {
+                tg3Var.e0(-chat.id, null, 0, false, z);
+            } else {
+                a87 a87Var = (a87) m00.g(1, arrayList);
+                long j = -chat.id;
+                int i2 = a87Var.k.date;
+                if (tg3Var.I0 != j) {
+                    tg3Var.y4 = -1;
                 }
-                v0bVar.p();
-                v0bVar.q = null;
-                return;
+                tg3Var.I0 = j;
+                tg3Var.C4 = System.currentTimeMillis();
+                tg3Var.g1 = a87Var;
+                tg3Var.v2 = false;
+                tg3Var.O0 = false;
+                tg3Var.S0 = i2;
+                int i3 = a87Var.k.edit_date;
+                tg3Var.T0 = 0;
+                tg3Var.U0 = false;
+                tg3Var.m1 = a87Var.e1();
+                tg3Var.V0 = 0;
+                tg3Var.W0 = 0;
+                tg3Var.X0 = 0;
+                tg3Var.Y0 = a87Var.E4();
+                tg3Var.h1 = arrayList;
+                a87 a87Var2 = tg3Var.g1;
+                if (a87Var2 != null) {
+                    tg3Var.Z0 = a87Var2.k.send_state;
+                }
+                tg3Var.j0(0, z);
             }
-            v0bVar.q = null;
+        }
+        if (!z) {
+            this.f.f(this.e, true);
+        }
+        invalidate();
+        this.n = true;
+    }
+
+    @Override // vsb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(ctb.L6));
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        float d = this.f.d(this.e);
+        if (d > 0.0f) {
+            be6 be6Var = this.h;
+            be6Var.setAlpha((int) (d * 255.0f));
+            RectF rectF = gl.P;
+            tg3 tg3Var = this.d;
+            rectF.set(tg3Var.getX() + gl.M(tg3Var.J + 6), tg3Var.getY() + gl.M(38.0f), (getWidth() * 0.5f) + tg3Var.getX() + gl.M(tg3Var.J + 6), tg3Var.getY() + gl.M(46.33f));
+            be6Var.e(rectF);
+            be6Var.draw(canvas);
+            rectF.set(tg3Var.getX() + gl.M(tg3Var.J + 6), tg3Var.getY() + gl.M(56.0f), (getWidth() * 0.36f) + tg3Var.getX() + gl.M(tg3Var.J + 6), tg3Var.getY() + gl.M(64.33f));
+            be6Var.e(rectF);
+            be6Var.draw(canvas);
+            rectF.set(((tg3Var.getX() + tg3Var.getWidth()) - gl.M(16.0f)) - gl.M(43.0f), tg3Var.getY() + gl.M(12.0f), (tg3Var.getX() + tg3Var.getWidth()) - gl.M(16.0f), tg3Var.getY() + gl.M(20.33f));
+            be6Var.e(rectF);
+            be6Var.draw(canvas);
+            invalidate();
         }
     }
 
-    public final boolean u(TL_stars.SavedStarGift savedStarGift) {
-        px8 px8Var = this.f;
-        if (!px8Var.h) {
-            return false;
-        }
-        if (px8Var.e == this.e.d) {
-            return savedStarGift != null && savedStarGift.pinned_to_top;
-        }
-        return true;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(102.0f), TLObject.FLAG_30));
     }
 
-    @Override // mw5
-    public final void r(ub9 ub9Var) {
+    @Override // vsb
+    public final void updateColors() {
+        int v0 = ctb.v0(ctb.L6, this.a);
+        RectF rectF = ProfileActivity.Z6;
+        gk2 gk2Var = this.c;
+        gk2Var.setTextColor(v0);
+        gk2Var.setBackground(ctb.c0(gl.M(9.0f), gl.M(9.0f), ctb.p1(0.1f, v0)));
+        this.b.setTextColor(v0);
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return this.h == drawable || super.verifyDrawable(drawable);
     }
 }

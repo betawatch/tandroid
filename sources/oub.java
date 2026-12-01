@@ -1,330 +1,177 @@
 // default package
 
-import android.content.res.Resources;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
-import android.util.SparseIntArray;
-import java.io.File;
-import java.io.FileInputStream;
-import javax.xml.parsers.SAXParserFactory;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
-import org.xml.sax.InputSource;
-import org.xml.sax.XMLReader;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class oub extends BitmapDrawable {
-    /* JADX WARN: Illegal instructions before constructor call */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:37:0x0234  */
-    /* JADX WARN: Removed duplicated region for block: B:45:0x02b5 A[ADDED_TO_REGION] */
-    /* JADX WARN: Removed duplicated region for block: B:49:0x02e4  */
-    /* JADX WARN: Removed duplicated region for block: B:51:0x0304  */
-    /* JADX WARN: Removed duplicated region for block: B:54:0x0394  */
-    /* JADX WARN: Removed duplicated region for block: B:56:0x03b7  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public oub(File file, xp3 xp3Var) {
-        super(r9);
-        int i;
-        int i2;
-        int i3;
-        BitmapDrawable bitmapDrawable;
-        int i4;
-        a67[] a67VarArr;
-        sj7 sj7Var;
-        int i5;
-        Bitmap bitmap;
-        int i6;
-        int i7;
-        float f;
-        Bitmap decodeFile;
-        int i8;
-        int i9;
-        Paint paint = new Paint();
-        Bitmap.Config config = Bitmap.Config.ARGB_8888;
-        Bitmap a = oc1.a(560, 678);
-        Canvas canvas = new Canvas(a);
-        SparseIntArray R0 = xrb.R0(null, xp3Var.c.d, null);
-        SparseIntArray clone = R0.clone();
-        xp3Var.d.d(R0, clone);
-        int G0 = xrb.G0(clone, xrb.s8);
-        int G02 = xrb.G0(clone, xrb.v8);
-        int G03 = xrb.G0(clone, xrb.Je);
-        int G04 = xrb.G0(clone, xrb.Oe);
-        int G05 = xrb.G0(clone, xrb.ra);
-        int G06 = xrb.G0(clone, xrb.rb);
-        int i10 = clone.get(xrb.Ee);
-        int i11 = clone.get(xrb.Fe);
-        int i12 = clone.get(xrb.Ge);
-        int i13 = clone.get(xrb.He);
-        int i14 = clone.get(xrb.Ie);
-        Drawable mutate = a.b.getResources().getDrawable(R.drawable.preview_back).mutate();
-        xrb.A1(G02, mutate);
-        Drawable mutate2 = a.b.getResources().getDrawable(R.drawable.preview_dots).mutate();
-        xrb.A1(G02, mutate2);
-        Drawable mutate3 = a.b.getResources().getDrawable(R.drawable.preview_smile).mutate();
-        xrb.A1(G04, mutate3);
-        Drawable mutate4 = a.b.getResources().getDrawable(R.drawable.preview_mic).mutate();
-        xrb.A1(G04, mutate4);
-        int i15 = 2;
-        a67[] a67VarArr2 = new a67[2];
-        int i16 = 0;
-        while (true) {
-            byte b = 1;
-            i = i15;
-            if (i16 >= i15) {
-                break;
-            }
-            int i17 = G05;
-            lrb lrbVar = new lrb(i16 == 1, clone, b);
-            a67VarArr2[i16] = lrbVar;
-            xrb.A1(i16 == 1 ? G06 : i17, lrbVar);
-            i16++;
-            G05 = i17;
-            i15 = i;
-        }
-        if (i12 != 0) {
-            sj7Var = new sj7(i10, i11, i12, i13, true, false);
-            i2 = i10;
-            i3 = i11;
-            i4 = 120;
-            a67VarArr = a67VarArr2;
-            bitmapDrawable = null;
-            i5 = i10;
-        } else {
-            i2 = i10;
-            i3 = i11;
-            int width = a.getWidth();
-            int height = a.getHeight() - lq7.E1;
-            GradientDrawable.Orientation c = yd0.c(i14);
-            i4 = 120;
-            Resources resources = a.b.getResources();
-            Rect d = yd0.d(c, width, height);
-            a67VarArr = a67VarArr2;
-            Bitmap createBitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
-            Utilities.drawDitheredGradient(createBitmap, new int[]{i2, i3}, d.left, d.top, d.right, d.bottom);
-            bitmapDrawable = new BitmapDrawable(resources, createBitmap);
-            sj7Var = null;
-            i5 = createBitmap;
-        }
-        int V0 = hl.V0(hl.x0(i2, i3), false);
-        if (bitmapDrawable != null) {
-            bitmapDrawable.setBounds(0, i4, a.getWidth(), a.getHeight() - 120);
-            bitmapDrawable.draw(canvas);
-        }
-        if (file != null) {
-            if ("application/x-tgwallpattern".equals(xp3Var.mime_type)) {
-                double[] dArr = ekb.a;
-                Bitmap bitmap2 = null;
-                try {
-                    try {
-                        FileInputStream fileInputStream = new FileInputStream(file);
-                        try {
-                            XMLReader xMLReader = SAXParserFactory.newInstance().newSAXParser().getXMLReader();
-                            bkb bkbVar = new bkb(560, 678, null, false, 1.0f, 1);
-                            i5 = 1143570432;
-                            i9 = 1143570432;
-                            try {
-                                bkbVar.F = true;
-                                xMLReader.setContentHandler(bkbVar);
-                                xMLReader.parse(new InputSource(fileInputStream));
-                                Bitmap bitmap3 = bkbVar.b;
-                                fileInputStream.close();
-                                bitmap2 = bitmap3;
-                            } catch (Throwable th) {
-                                th = th;
-                                Throwable th2 = th;
-                                try {
-                                    fileInputStream.close();
-                                    throw th2;
-                                } catch (Throwable th3) {
-                                    th2.addSuppressed(th3);
-                                    throw th2;
-                                }
-                            }
-                        } catch (Throwable th4) {
-                            th = th4;
-                            i5 = 1143570432;
-                        }
-                    } catch (Exception e) {
-                        e = e;
-                        i5 = 1143570432;
-                        ed4.g(e, true);
-                        i9 = i5;
-                        decodeFile = bitmap2;
-                        f = 560.0f;
-                        i7 = i9;
-                        if (decodeFile != null) {
-                        }
-                        bitmap = decodeFile;
-                        if (bitmap == null) {
-                        }
-                        i6 = 0;
-                        paint.setColor(G0);
-                        canvas.drawRect(0.0f, 0.0f, a.getWidth(), 120.0f, paint);
-                        if (mutate != null) {
-                        }
-                        if (mutate2 != null) {
-                        }
-                        a67VarArr[1].setBounds(lq7.q2, lq7.s3, a.getWidth() - 20, lq7.e5);
-                        a67VarArr[1].o(i6, 560, 522);
-                        a67VarArr[1].draw(canvas);
-                        a67VarArr[1].setBounds(lq7.q2, 430, a.getWidth() - 20, 522);
-                        a67VarArr[1].o(430, 560, 522);
-                        a67VarArr[1].draw(canvas);
-                        a67VarArr[i6].setBounds(20, lq7.t5, 399, 415);
-                        a67VarArr[i6].o(lq7.t5, 560, 522);
-                        a67VarArr[i6].draw(canvas);
-                        paint.setColor(G03);
-                        canvas.drawRect(0.0f, a.getHeight() - 120, a.getWidth(), a.getHeight(), paint);
-                        if (mutate3 != null) {
-                        }
-                        if (mutate4 != null) {
-                        }
-                    }
-                } catch (Exception e2) {
-                    e = e2;
-                    ed4.g(e, true);
-                    i9 = i5;
-                    decodeFile = bitmap2;
-                    f = 560.0f;
-                    i7 = i9;
-                    if (decodeFile != null) {
-                    }
-                    bitmap = decodeFile;
-                    if (bitmap == null) {
-                    }
-                    i6 = 0;
-                    paint.setColor(G0);
-                    canvas.drawRect(0.0f, 0.0f, a.getWidth(), 120.0f, paint);
-                    if (mutate != null) {
-                    }
-                    if (mutate2 != null) {
-                    }
-                    a67VarArr[1].setBounds(lq7.q2, lq7.s3, a.getWidth() - 20, lq7.e5);
-                    a67VarArr[1].o(i6, 560, 522);
-                    a67VarArr[1].draw(canvas);
-                    a67VarArr[1].setBounds(lq7.q2, 430, a.getWidth() - 20, 522);
-                    a67VarArr[1].o(430, 560, 522);
-                    a67VarArr[1].draw(canvas);
-                    a67VarArr[i6].setBounds(20, lq7.t5, 399, 415);
-                    a67VarArr[i6].o(lq7.t5, 560, 522);
-                    a67VarArr[i6].draw(canvas);
-                    paint.setColor(G03);
-                    canvas.drawRect(0.0f, a.getHeight() - 120, a.getWidth(), a.getHeight(), paint);
-                    if (mutate3 != null) {
-                    }
-                    if (mutate4 != null) {
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class oub extends tb9 {
+    public boolean f3;
+    public float g3;
+    public final /* synthetic */ svb h3;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public oub(svb svbVar, Context context) {
+        super(context, null);
+        this.h3 = svbVar;
+    }
+
+    @Override // tb9
+    public final boolean J0(View view) {
+        oub oubVar = this.h3.w0;
+        View G = oubVar.G(view);
+        yc9 U = G == null ? null : oubVar.U(G);
+        return U == null || U.f != 2;
+    }
+
+    @Override // tb9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        yc9 U;
+        boolean drawChild = super.drawChild(canvas, view, j);
+        if (view instanceof yc2) {
+            yc2 yc2Var = (yc2) view;
+            yc2Var.getMessageObject();
+            ImageReceiver avatarImage = yc2Var.getAvatarImage();
+            if (avatarImage != null) {
+                int top = view.getTop();
+                boolean K2 = yc2Var.K2();
+                svb svbVar = this.h3;
+                if (K2 && (U = svbVar.w0.U(view)) != null) {
+                    if (svbVar.w0.L(U.b() - 1) != null) {
+                        avatarImage.M0 = -gl.M(1000.0f);
+                        avatarImage.h(canvas, null);
+                        return drawChild;
                     }
                 }
-                decodeFile = bitmap2;
-                f = 560.0f;
-                i7 = i9;
-            } else {
-                i7 = 1143570432;
-                BitmapFactory.Options options = new BitmapFactory.Options();
-                options.inSampleSize = 1;
-                options.inJustDecodeBounds = true;
-                BitmapFactory.decodeFile(file.getAbsolutePath(), options);
-                float f2 = options.outWidth;
-                float f3 = options.outHeight;
-                f = 560.0f;
-                float min = Math.min(f2 / 560.0f, f3 / 678.0f);
-                min = min < 1.2f ? 1.0f : min;
-                options.inJustDecodeBounds = false;
-                if (min <= 1.0f || (f2 <= 560.0f && f3 <= 678.0f)) {
-                    options.inSampleSize = (int) min;
-                } else {
-                    int i18 = 1;
-                    while (true) {
-                        i8 = i18 << 1;
-                        if ((i18 << 2) >= min) {
+                float translationX = yc2Var.getTranslationX();
+                int layoutHeight = yc2Var.getLayoutHeight() + view.getTop();
+                int measuredHeight = svbVar.w0.getMeasuredHeight() - svbVar.w0.getPaddingBottom();
+                if (layoutHeight > measuredHeight) {
+                    layoutHeight = measuredHeight;
+                }
+                if (yc2Var.L2() && (r11 = svbVar.w0.U(view)) != null) {
+                    int i = 0;
+                    while (i < 20) {
+                        i++;
+                        yc9 U2 = svbVar.w0.L(U2.b() + 1);
+                        if (U2 == null) {
                             break;
-                        } else {
-                            i18 = i8;
                         }
+                        View view2 = U2.a;
+                        int top2 = view2.getTop();
+                        if (layoutHeight - gl.M(48.0f) < view2.getBottom()) {
+                            translationX = Math.min(view2.getTranslationX(), translationX);
+                        }
+                        if (!(view2 instanceof yc2) || !((yc2) view2).L2()) {
+                            top = top2;
+                            break;
+                        }
+                        top = top2;
                     }
-                    options.inSampleSize = i8;
                 }
-                decodeFile = BitmapFactory.decodeFile(file.getAbsolutePath(), options);
-            }
-            if (decodeFile != null) {
-                if (sj7Var != null) {
-                    sj7Var.r((int) (xp3Var.d.p * 100.0f), decodeFile);
-                    sj7Var.setBounds(0, lq7.E1, a.getWidth(), a.getHeight() - lq7.E1);
-                    sj7Var.draw(canvas);
-                } else {
-                    Paint paint2 = new Paint(i);
-                    if (xp3Var.d.p >= 0.0f) {
-                        paint2.setColorFilter(new PorterDuffColorFilter(V0, PorterDuff.Mode.SRC_IN));
-                    }
-                    paint2.setAlpha(lq7.d4);
-                    float max = Math.max(f / decodeFile.getWidth(), i7 / decodeFile.getHeight());
-                    int width2 = (int) (decodeFile.getWidth() * max);
+                if (layoutHeight - gl.M(48.0f) < top) {
+                    layoutHeight = gl.M(48.0f) + top;
+                }
+                if (translationX != 0.0f) {
                     canvas.save();
-                    canvas.translate((560 - width2) / 2, (678 - ((int) (decodeFile.getHeight() * max))) / 2);
-                    canvas.scale(max, max);
-                    canvas.drawBitmap(decodeFile, 0.0f, 0.0f, paint2);
+                    canvas.translate(translationX, 0.0f);
+                }
+                avatarImage.M0 = layoutHeight - gl.M(44.0f);
+                avatarImage.h(canvas, null);
+                if (translationX != 0.0f) {
                     canvas.restore();
                 }
             }
-            bitmap = decodeFile;
-        } else {
-            bitmap = null;
         }
-        if (bitmap == null || sj7Var == null) {
-            i6 = 0;
-        } else {
-            i6 = 0;
-            sj7Var.setBounds(0, lq7.E1, a.getWidth(), a.getHeight() - lq7.E1);
-            sj7Var.draw(canvas);
+        return drawChild;
+    }
+
+    @Override // tb9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.h3.W0();
+    }
+
+    @Override // tb9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int action = motionEvent.getAction();
+        svb svbVar = this.h3;
+        if (action == 1) {
+            if (!svbVar.t0 && (svbVar.D1 instanceof o1d) && svbVar.N0[0].getVisibility() == 0) {
+                svbVar.j1(0, false, true);
+            }
+            svbVar.t0 = false;
         }
-        paint.setColor(G0);
-        canvas.drawRect(0.0f, 0.0f, a.getWidth(), 120.0f, paint);
-        if (mutate != null) {
-            int intrinsicHeight = (120 - mutate.getIntrinsicHeight()) / 2;
-            mutate.setBounds(13, intrinsicHeight, mutate.getIntrinsicWidth() + 13, mutate.getIntrinsicHeight() + intrinsicHeight);
-            mutate.draw(canvas);
+        if (svbVar.c2) {
+            if (motionEvent.getAction() == 0) {
+                this.g3 = motionEvent.getX();
+                motionEvent.getY();
+                if (getParent() != null) {
+                    getParent().requestDisallowInterceptTouchEvent(true);
+                }
+                this.f3 = true;
+            } else if (motionEvent.getAction() == 2) {
+                if (!this.f3 && Math.abs(this.g3 - motionEvent.getX()) > gl.e) {
+                    if (getParent() != null) {
+                        getParent().requestDisallowInterceptTouchEvent(true);
+                    }
+                    this.f3 = true;
+                }
+            } else if (motionEvent.getAction() == 3 || motionEvent.getAction() == 1) {
+                this.f3 = false;
+                if (getParent() != null) {
+                    getParent().requestDisallowInterceptTouchEvent(false);
+                }
+            }
+            svbVar.U1.a(motionEvent);
         }
-        if (mutate2 != null) {
-            int width3 = (a.getWidth() - mutate2.getIntrinsicWidth()) - 10;
-            int intrinsicHeight2 = (120 - mutate2.getIntrinsicHeight()) / 2;
-            mutate2.setBounds(width3, intrinsicHeight2, mutate2.getIntrinsicWidth() + width3, mutate2.getIntrinsicHeight() + intrinsicHeight2);
-            mutate2.draw(canvas);
+        return this.f3 || super.onTouchEvent(motionEvent);
+    }
+
+    @Override // tb9
+    public final void q1(View view, float f, float f2, boolean z) {
+        if (z && (view instanceof yc2) && !((yc2) view).E2(f)) {
+            return;
         }
-        a67VarArr[1].setBounds(lq7.q2, lq7.s3, a.getWidth() - 20, lq7.e5);
-        a67VarArr[1].o(i6, 560, 522);
-        a67VarArr[1].draw(canvas);
-        a67VarArr[1].setBounds(lq7.q2, 430, a.getWidth() - 20, 522);
-        a67VarArr[1].o(430, 560, 522);
-        a67VarArr[1].draw(canvas);
-        a67VarArr[i6].setBounds(20, lq7.t5, 399, 415);
-        a67VarArr[i6].o(lq7.t5, 560, 522);
-        a67VarArr[i6].draw(canvas);
-        paint.setColor(G03);
-        canvas.drawRect(0.0f, a.getHeight() - 120, a.getWidth(), a.getHeight(), paint);
-        if (mutate3 != null) {
-            int intrinsicHeight3 = ((120 - mutate3.getIntrinsicHeight()) / 2) + (a.getHeight() - 120);
-            mutate3.setBounds(22, intrinsicHeight3, mutate3.getIntrinsicWidth() + 22, mutate3.getIntrinsicHeight() + intrinsicHeight3);
-            mutate3.draw(canvas);
+        super.q1(view, f, f2, z);
+    }
+
+    @Override // tb9, android.view.View
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        svb svbVar = this.h3;
+        int i = 0;
+        if (svbVar.L0 != null) {
+            int i2 = 0;
+            while (true) {
+                v0d[] v0dVarArr = svbVar.L0;
+                if (i2 >= v0dVarArr.length) {
+                    break;
+                }
+                v0dVarArr[i2].invalidate();
+                i2++;
+            }
         }
-        if (mutate4 != null) {
-            int width4 = (a.getWidth() - mutate4.getIntrinsicWidth()) - 22;
-            int intrinsicHeight4 = ((120 - mutate4.getIntrinsicHeight()) / 2) + (a.getHeight() - 120);
-            mutate4.setBounds(width4, intrinsicHeight4, mutate4.getIntrinsicWidth() + width4, mutate4.getIntrinsicHeight() + intrinsicHeight4);
-            mutate4.draw(canvas);
+        if (svbVar.M0 != null) {
+            while (true) {
+                v0d[] v0dVarArr2 = svbVar.M0;
+                if (i >= v0dVarArr2.length) {
+                    break;
+                }
+                v0dVarArr2[i].invalidate();
+                i++;
+            }
+        }
+        rub rubVar = svbVar.F0;
+        if (rubVar != null) {
+            rubVar.invalidate();
+        }
+        rub rubVar2 = svbVar.G0;
+        if (rubVar2 != null) {
+            rubVar2.invalidate();
         }
     }
 }

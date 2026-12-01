@@ -1,26 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class k60 implements cu7 {
+public final class k60 implements gv7 {
     public static final k60 a = new k60();
-    public static final ub4 b = ub4.c("batteryLevel");
-    public static final ub4 c = ub4.c("batteryVelocity");
-    public static final ub4 d = ub4.c("proximityOn");
-    public static final ub4 e = ub4.c("orientation");
-    public static final ub4 f = ub4.c("ramUsed");
-    public static final ub4 g = ub4.c("diskUsed");
+    public static final qc4 b = qc4.c("arch");
+    public static final qc4 c = qc4.c("model");
+    public static final qc4 d = qc4.c("cores");
+    public static final qc4 e = qc4.c("ram");
+    public static final qc4 f = qc4.c("diskSpace");
+    public static final qc4 g = qc4.c("simulator");
+    public static final qc4 h = qc4.c("state");
+    public static final qc4 i = qc4.c("manufacturer");
+    public static final qc4 j = qc4.c("modelClass");
 
-    @Override // x34
+    @Override // u44
     public final void a(Object obj, Object obj2) {
-        d03 d03Var = (d03) obj;
-        du7 du7Var = (du7) obj2;
-        du7Var.a(b, ((f90) d03Var).a);
-        f90 f90Var = (f90) d03Var;
-        du7Var.e(c, f90Var.b);
-        du7Var.d(d, f90Var.c);
-        du7Var.e(e, f90Var.d);
-        du7Var.g(f, f90Var.e);
-        du7Var.g(g, f90Var.f);
+        n03 n03Var = (n03) obj;
+        hv7 hv7Var = (hv7) obj2;
+        hv7Var.e(b, ((b90) n03Var).a);
+        b90 b90Var = (b90) n03Var;
+        hv7Var.a(c, b90Var.b);
+        hv7Var.e(d, b90Var.c);
+        hv7Var.g(e, b90Var.d);
+        hv7Var.g(f, b90Var.e);
+        hv7Var.d(g, b90Var.f);
+        hv7Var.e(h, b90Var.g);
+        hv7Var.a(i, b90Var.h);
+        hv7Var.a(j, b90Var.i);
     }
 }

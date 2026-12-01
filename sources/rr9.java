@@ -1,18 +1,50 @@
 // default package
 
-import android.media.MediaCodec;
-import java.nio.ByteBuffer;
+import java.io.File;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class rr9 {
-    public final boolean a;
-    public final ByteBuffer b;
-    public final MediaCodec.BufferInfo c;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class rr9 implements jr7 {
+    public final int a;
+    public final String b;
+    public boolean c;
 
-    public rr9(boolean z, ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo) {
-        this.a = z;
-        this.b = byteBuffer;
-        this.c = bufferInfo;
+    public rr9(String str, int i) {
+        this.a = i;
+        this.b = str;
+        nr7.f(i).a(this, nr7.U1);
+        nr7.f(i).a(this, nr7.V1);
+        vd4.H(i).j0(false, ConnectionsManager.FileTypeAudio, str, true);
+    }
+
+    public final void a() {
+        int i = this.a;
+        nr7.f(i).n(this, nr7.U1);
+        nr7.f(i).n(this, nr7.V1);
+    }
+
+    @Override // jr7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == nr7.U1) {
+            String str = (String) objArr[0];
+            if (this.c || !str.equals(this.b)) {
+                return;
+            }
+            TLRPC.InputFile inputFile = (TLRPC.InputFile) objArr[1];
+            TL_account.uploadRingtone uploadringtone = new TL_account.uploadRingtone();
+            uploadringtone.file = inputFile;
+            uploadringtone.file_name = inputFile.name;
+            String E = vd4.E(new File(inputFile.name));
+            uploadringtone.mime_type = E;
+            if ("ogg".equals(E)) {
+                uploadringtone.mime_type = "audio/ogg";
+            } else {
+                uploadringtone.mime_type = "audio/mpeg";
+            }
+            ConnectionsManager.getInstance(this.a).sendRequest(uploadringtone, new m45(this, (byte) 29));
+        }
     }
 }

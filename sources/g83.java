@@ -1,84 +1,96 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import android.net.Uri;
+import android.util.Base64;
+import java.net.URLDecoder;
+import java.nio.charset.StandardCharsets;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class g83 extends vjb implements kt4 {
-    public final /* synthetic */ byte a;
-    public boolean b;
-    public final /* synthetic */ Object c;
+public final class g83 extends cg0 {
+    public t83 a;
+    public byte[] b;
+    public int c;
+    public int d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ g83(Object obj, kx2 kx2Var, byte b) {
-        super(2, kx2Var);
-        this.a = b;
-        this.c = obj;
+    @Override // n83
+    public final void close() {
+        if (this.b != null) {
+            this.b = null;
+            transferEnded();
+        }
+        this.a = null;
     }
 
-    @Override // qf0
-    public final kx2 create(Object obj, kx2 kx2Var) {
-        byte b = this.a;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                return new g83((a93) obj2, kx2Var, (byte) 0);
-            default:
-                return new g83((ex5) obj2, kx2Var, (byte) 1);
+    @Override // n83
+    public final Uri getUri() {
+        t83 t83Var = this.a;
+        if (t83Var != null) {
+            return t83Var.a;
         }
+        return null;
     }
 
-    @Override // kt4
-    public final Object invoke(Object obj, Object obj2) {
-        byte b = this.a;
-        edc edcVar = edc.a;
-        switch (b) {
-            case 0:
-                return ((g83) create((pn4) obj, (kx2) obj2)).invokeSuspend(edcVar);
-            default:
-                return ((g83) create((fy2) obj, (kx2) obj2)).invokeSuspend(edcVar);
+    @Override // n83
+    public final long open(t83 t83Var) {
+        byte[] decode;
+        transferInitializing(t83Var);
+        this.a = t83Var;
+        Uri uri = t83Var.a;
+        long j = t83Var.f;
+        Uri normalizeScheme = uri.normalizeScheme();
+        String scheme = normalizeScheme.getScheme();
+        x1f.h("data".equals(scheme), "Unsupported scheme: %s", scheme);
+        String schemeSpecificPart = normalizeScheme.getSchemeSpecificPart();
+        String str = jhc.a;
+        String[] split = schemeSpecificPart.split(",", -1);
+        if (split.length != 2) {
+            throw new p28("Unexpected URI format: " + normalizeScheme, null, true, 0);
         }
+        String str2 = split[1];
+        if (split[0].contains(";base64")) {
+            try {
+                decode = Base64.decode(str2, 0);
+                this.b = decode;
+            } catch (IllegalArgumentException e) {
+                throw new p28(m00.i("Error while parsing Base64 encoded string: ", str2), e, true, 0);
+            }
+        } else {
+            decode = URLDecoder.decode(str2, StandardCharsets.US_ASCII.name()).getBytes(StandardCharsets.UTF_8);
+            this.b = decode;
+        }
+        long j2 = t83Var.e;
+        if (j2 > decode.length) {
+            this.b = null;
+            throw new q83(2008);
+        }
+        int i = (int) j2;
+        this.c = i;
+        int length = decode.length - i;
+        this.d = length;
+        if (j != -1) {
+            this.d = (int) Math.min(length, j);
+        }
+        transferStarted(t83Var);
+        return j != -1 ? j : this.d;
     }
 
-    @Override // qf0
-    public final Object invokeSuspend(Object obj) {
-        byte b = this.a;
-        Object obj2 = this.c;
-        gy2 gy2Var = gy2.a;
-        switch (b) {
-            case 0:
-                boolean z = this.b;
-                if (!z) {
-                    e2f.b(obj);
-                    this.b = true;
-                    if (((a93) obj2).e(this) == gy2Var) {
-                        return gy2Var;
-                    }
-                } else {
-                    if (!z) {
-                        llb.g("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    e2f.b(obj);
-                }
-                return edc.a;
-            default:
-                boolean z2 = this.b;
-                if (!z2) {
-                    e2f.b(obj);
-                    on4 data = ((ex5) obj2).c.a.getData();
-                    this.b = true;
-                    obj = ore.b(data, this);
-                    if (obj == gy2Var) {
-                        return gy2Var;
-                    }
-                } else {
-                    if (!z2) {
-                        llb.g("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    e2f.b(obj);
-                }
-                dm7 dm7Var = (dm7) obj;
-                return dm7Var != null ? dm7Var.a() : k34.a;
+    @Override // f83
+    public final int read(byte[] bArr, int i, int i2) {
+        if (i2 == 0) {
+            return 0;
         }
+        int i3 = this.d;
+        if (i3 == 0) {
+            return -1;
+        }
+        int min = Math.min(i2, i3);
+        byte[] bArr2 = this.b;
+        String str = jhc.a;
+        System.arraycopy(bArr2, this.c, bArr, i, min);
+        this.c += min;
+        this.d -= min;
+        bytesTransferred(min);
+        return min;
     }
 }

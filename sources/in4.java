@@ -1,14 +1,77 @@
 // default package
 
-import android.view.animation.Interpolator;
+import android.util.DisplayMetrics;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class in4 implements Interpolator {
-    public final float a = 1.0f / ((float) (1.0d - Math.pow(100.0d, -1.0d)));
+public final class in4 extends GestureDetector.SimpleOnGestureListener {
+    public float a;
+    public float b;
+    public final /* synthetic */ kn4 c;
 
-    @Override // android.animation.TimeInterpolator
-    public final float getInterpolation(float f) {
-        return 1.0f - (((float) (1.0d - Math.pow(100.0d, -(1.0f - f)))) * this.a);
+    public in4(kn4 kn4Var) {
+        this.c = kn4Var;
+    }
+
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onDown(MotionEvent motionEvent) {
+        return true;
+    }
+
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        DisplayMetrics displayMetrics;
+        float f3;
+        kn4 kn4Var = this.c;
+        if (!kn4Var.f || kn4Var.n) {
+            return false;
+        }
+        uua uuaVar = kn4Var.c.m;
+        if ((f / 7.0f) + ((float) uuaVar.i) >= kn4Var.getWidth() / 2.0f) {
+            displayMetrics = kn4Var.getResources().getDisplayMetrics();
+            f3 = 2.1474836E9f;
+        } else {
+            displayMetrics = kn4Var.getResources().getDisplayMetrics();
+            f3 = -2.1474836E9f;
+        }
+        uuaVar.i = kn4.a(displayMetrics, f3);
+        kn4Var.d.m.i = kn4.b(kn4Var.getResources().getDisplayMetrics(), (f2 / 10.0f) + ((float) kn4Var.d.m.i));
+        kn4Var.c.h();
+        kn4Var.d.h();
+        kn4Var.h = true;
+        return true;
+    }
+
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        kn4 kn4Var = this.c;
+        int i = kn4Var.G;
+        if (!kn4Var.n) {
+            gl.r(kn4Var.r);
+        }
+        if (!kn4Var.f && (Math.abs(f) >= i || Math.abs(f2) >= i)) {
+            this.a = (float) kn4Var.c.m.i;
+            this.b = (float) kn4Var.d.m.i;
+            kn4Var.f = true;
+        }
+        if (kn4Var.f && !kn4Var.n) {
+            kn4Var.c.m.i = (motionEvent2.getRawX() + this.a) - motionEvent.getRawX();
+            kn4Var.d.m.i = (motionEvent2.getRawY() + this.b) - motionEvent.getRawY();
+            kn4Var.c.h();
+            kn4Var.d.h();
+        }
+        return kn4Var.f;
+    }
+
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onSingleTapUp(MotionEvent motionEvent) {
+        kn4 kn4Var = this.c;
+        if (kn4Var.n || kn4Var.s) {
+            return false;
+        }
+        kn4Var.c(true);
+        return true;
     }
 }

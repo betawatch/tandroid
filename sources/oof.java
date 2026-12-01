@@ -1,149 +1,270 @@
 // default package
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class oof extends fid implements List, RandomAccess {
-    public static final xlf f = new xlf(xqf.r, 0);
+public final class oof {
+    public static final Logger e = Logger.getLogger(oof.class.getName());
+    public static final boolean f = nrf.e;
+    public jge a;
+    public final byte[] b;
+    public final int c;
+    public int d;
 
-    @Override // java.util.List
-    public final void add(int i, Object obj) {
-        throw new UnsupportedOperationException();
+    public oof(int i, byte[] bArr) {
+        int length = bArr.length;
+        if (((length - i) | i) < 0) {
+            throw new IllegalArgumentException(String.format("Array range is invalid. Buffer.length=%d, offset=%d, length=%d", Integer.valueOf(length), 0, Integer.valueOf(i)));
+        }
+        this.b = bArr;
+        this.d = 0;
+        this.c = i;
     }
 
-    @Override // java.util.List
-    public final boolean addAll(int i, Collection collection) {
-        throw new UnsupportedOperationException();
+    public static int m(int i) {
+        if (i >= 0) {
+            return o(i);
+        }
+        return 10;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean contains(Object obj) {
-        return indexOf(obj) >= 0;
+    public static int n(String str) {
+        int length;
+        try {
+            length = prf.c(str);
+        } catch (orf unused) {
+            length = str.getBytes(lpf.a).length;
+        }
+        return o(length) + length;
     }
 
-    @Override // java.util.Collection, java.util.List
-    public final boolean equals(Object obj) {
-        Object next;
-        Object next2;
+    public static int o(int i) {
+        if ((i & (-128)) == 0) {
+            return 1;
+        }
+        if ((i & (-16384)) == 0) {
+            return 2;
+        }
+        if (((-2097152) & i) == 0) {
+            return 3;
+        }
+        return (i & (-268435456)) == 0 ? 4 : 5;
+    }
+
+    public static int p(long j) {
         int i;
-        if (obj == this) {
-            return true;
+        if (((-128) & j) == 0) {
+            return 1;
         }
-        if (obj instanceof List) {
-            List list = (List) obj;
-            int size = size();
-            if (size == list.size()) {
-                if (list instanceof RandomAccess) {
-                    for (0; i < size; i + 1) {
-                        Object obj2 = get(i);
-                        Object obj3 = list.get(i);
-                        i = (obj2 == obj3 || (obj2 != null && obj2.equals(obj3))) ? i + 1 : 0;
-                    }
-                    return true;
+        if (j < 0) {
+            return 10;
+        }
+        if (((-34359738368L) & j) != 0) {
+            j >>>= 28;
+            i = 6;
+        } else {
+            i = 2;
+        }
+        if (((-2097152) & j) != 0) {
+            j >>>= 14;
+            i += 2;
+        }
+        return (j & (-16384)) != 0 ? i + 1 : i;
+    }
+
+    public final void a(byte b) {
+        try {
+            byte[] bArr = this.b;
+            int i = this.d;
+            this.d = i + 1;
+            bArr[i] = b;
+        } catch (IndexOutOfBoundsException e2) {
+            throw new zl2(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
+        }
+    }
+
+    public final void b(int i, byte[] bArr) {
+        try {
+            System.arraycopy(bArr, 0, this.b, this.d, i);
+            this.d += i;
+        } catch (IndexOutOfBoundsException e2) {
+            throw new zl2(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), Integer.valueOf(i)), e2);
+        }
+    }
+
+    public final void c(int i, eof eofVar) {
+        j((i << 3) | 2);
+        j(eofVar.j());
+        b(eofVar.j(), eofVar.b);
+    }
+
+    public final void d(int i, int i2) {
+        j((i << 3) | 5);
+        e(i2);
+    }
+
+    public final void e(int i) {
+        try {
+            byte[] bArr = this.b;
+            int i2 = this.d;
+            int i3 = i2 + 1;
+            this.d = i3;
+            bArr[i2] = (byte) (i & nr7.d4);
+            int i4 = i2 + 2;
+            this.d = i4;
+            bArr[i3] = (byte) ((i >> 8) & nr7.d4);
+            int i5 = i2 + 3;
+            this.d = i5;
+            bArr[i4] = (byte) ((i >> 16) & nr7.d4);
+            this.d = i2 + 4;
+            bArr[i5] = (byte) ((i >> 24) & nr7.d4);
+        } catch (IndexOutOfBoundsException e2) {
+            throw new zl2(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
+        }
+    }
+
+    public final void f(int i, long j) {
+        j((i << 3) | 1);
+        g(j);
+    }
+
+    public final void g(long j) {
+        try {
+            byte[] bArr = this.b;
+            int i = this.d;
+            int i2 = i + 1;
+            this.d = i2;
+            bArr[i] = (byte) (((int) j) & nr7.d4);
+            int i3 = i + 2;
+            this.d = i3;
+            bArr[i2] = (byte) (((int) (j >> 8)) & nr7.d4);
+            int i4 = i + 3;
+            this.d = i4;
+            bArr[i3] = (byte) (((int) (j >> 16)) & nr7.d4);
+            int i5 = i + 4;
+            this.d = i5;
+            bArr[i4] = (byte) (((int) (j >> 24)) & nr7.d4);
+            int i6 = i + 5;
+            this.d = i6;
+            bArr[i5] = (byte) (((int) (j >> 32)) & nr7.d4);
+            int i7 = i + 6;
+            this.d = i7;
+            bArr[i6] = (byte) (((int) (j >> 40)) & nr7.d4);
+            int i8 = i + 7;
+            this.d = i8;
+            bArr[i7] = (byte) (((int) (j >> 48)) & nr7.d4);
+            this.d = i + 8;
+            bArr[i8] = (byte) (((int) (j >> 56)) & nr7.d4);
+        } catch (IndexOutOfBoundsException e2) {
+            throw new zl2(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
+        }
+    }
+
+    public final void h(int i, String str) {
+        j((i << 3) | 2);
+        int i2 = this.d;
+        try {
+            int o = o(str.length() * 3);
+            int o2 = o(str.length());
+            int i3 = this.c;
+            byte[] bArr = this.b;
+            if (o2 != o) {
+                j(prf.c(str));
+                int i4 = this.d;
+                this.d = prf.b(str, bArr, i4, i3 - i4);
+            } else {
+                int i5 = i2 + o2;
+                this.d = i5;
+                int b = prf.b(str, bArr, i5, i3 - i5);
+                this.d = i2;
+                j((b - i2) - o2);
+                this.d = b;
+            }
+        } catch (IndexOutOfBoundsException e2) {
+            throw new zl2(e2);
+        } catch (orf e3) {
+            this.d = i2;
+            e.logp(Level.WARNING, "com.google.protobuf.CodedOutputStream", "inefficientWriteStringNoTag", "Converting ill-formed UTF-16. Your Protocol Buffer will not round trip correctly!", (Throwable) e3);
+            byte[] bytes = str.getBytes(lpf.a);
+            try {
+                int length = bytes.length;
+                j(length);
+                b(length, bytes);
+            } catch (IndexOutOfBoundsException e4) {
+                throw new zl2(e4);
+            }
+        }
+    }
+
+    public final void i(int i, int i2) {
+        j((i << 3) | i2);
+    }
+
+    public final void j(int i) {
+        while (true) {
+            int i2 = i & (-128);
+            try {
+                byte[] bArr = this.b;
+                int i3 = this.d;
+                if (i2 == 0) {
+                    this.d = i3 + 1;
+                    bArr[i3] = (byte) i;
+                    return;
+                } else {
+                    this.d = i3 + 1;
+                    bArr[i3] = (byte) ((i & nr7.K1) | 128);
+                    i >>>= 7;
                 }
-                xlf listIterator = listIterator(0);
-                Iterator it = list.iterator();
-                while (true) {
-                    if (listIterator.hasNext()) {
-                        if (!it.hasNext() || ((next = listIterator.next()) != (next2 = it.next()) && (next == null || !next.equals(next2)))) {
-                            break;
-                        }
-                    } else if (!it.hasNext()) {
-                        return true;
+            } catch (IndexOutOfBoundsException e2) {
+                throw new zl2(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
+            }
+        }
+    }
+
+    public final void k(int i, long j) {
+        j(i << 3);
+        l(j);
+    }
+
+    public final void l(long j) {
+        boolean z = f;
+        byte[] bArr = this.b;
+        int i = this.c;
+        if (!z || i - this.d < 10) {
+            while (true) {
+                long j2 = j & (-128);
+                try {
+                    int i2 = this.d;
+                    if (j2 == 0) {
+                        this.d = i2 + 1;
+                        bArr[i2] = (byte) j;
+                        return;
+                    } else {
+                        this.d = i2 + 1;
+                        bArr[i2] = (byte) ((((int) j) & nr7.K1) | 128);
+                        j >>>= 7;
                     }
+                } catch (IndexOutOfBoundsException e2) {
+                    throw new zl2(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(i), 1), e2);
+                }
+            }
+        } else {
+            while (true) {
+                long j3 = j & (-128);
+                int i3 = (int) j;
+                int i4 = this.d;
+                if (j3 == 0) {
+                    this.d = i4 + 1;
+                    nrf.c.u(bArr, nrf.f + i4, (byte) i3);
+                    return;
+                } else {
+                    this.d = i4 + 1;
+                    nrf.c.u(bArr, nrf.f + i4, (byte) ((i3 & nr7.K1) | 128));
+                    j >>>= 7;
                 }
             }
         }
-        return false;
-    }
-
-    @Override // fid
-    public int h(Object[] objArr) {
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            objArr[i] = get(i);
-        }
-        return size;
-    }
-
-    @Override // java.util.Collection, java.util.List
-    public final int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
-        }
-        return i;
-    }
-
-    @Override // java.util.List
-    public final int indexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            if (obj.equals(get(i))) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
-    public final /* synthetic */ Iterator iterator() {
-        return listIterator(0);
-    }
-
-    @Override // java.util.List
-    /* renamed from: l, reason: merged with bridge method [inline-methods] */
-    public oof subList(int i, int i2) {
-        icf.b(i, i2, size());
-        int i3 = i2 - i;
-        return i3 == size() ? this : i3 == 0 ? xqf.r : new qnf(this, i, i3);
-    }
-
-    @Override // java.util.List
-    public final int lastIndexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        for (int size = size() - 1; size >= 0; size--) {
-            if (obj.equals(get(size))) {
-                return size;
-            }
-        }
-        return -1;
-    }
-
-    @Override // java.util.List
-    public final /* synthetic */ ListIterator listIterator() {
-        return listIterator(0);
-    }
-
-    @Override // java.util.List
-    /* renamed from: m, reason: merged with bridge method [inline-methods] */
-    public final xlf listIterator(int i) {
-        int size = size();
-        if (i >= 0 && i <= size) {
-            return isEmpty() ? f : new xlf(this, i);
-        }
-        js3.g(icf.c(i, size, "index"));
-        return null;
-    }
-
-    @Override // java.util.List
-    public final Object remove(int i) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.List
-    public final Object set(int i, Object obj) {
-        throw new UnsupportedOperationException();
     }
 }

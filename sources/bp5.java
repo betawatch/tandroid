@@ -1,38 +1,85 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class bp5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ cp5 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class bp5 extends Drawable {
+    public byte[] a;
+    public final Paint b = new Paint();
+    public final int[] c = {-1, -2758925, -13805707, -13657655};
 
-    public /* synthetic */ bp5(cp5 cp5Var, long j, long j2, byte b) {
-        this.a = b;
-        this.b = cp5Var;
-        this.c = j;
-        this.d = j2;
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        byte[] bArr = this.a;
+        if (bArr != null) {
+            int length = bArr.length;
+            int[] iArr = this.c;
+            Paint paint = this.b;
+            if (length == 16) {
+                float floor = (float) Math.floor(Math.min(getBounds().width(), getBounds().height()) / 8.0f);
+                float f = 8.0f * floor;
+                float f2 = pp1.f(getBounds().width(), f, 2.0f, 0.0f);
+                float f3 = pp1.f(getBounds().height(), f, 2.0f, 0.0f);
+                int i = 0;
+                for (int i2 = 0; i2 < 8; i2++) {
+                    int i3 = 0;
+                    while (i3 < 8) {
+                        int i4 = i + 2;
+                        paint.setColor(iArr[Math.abs((this.a[i / 8] >> (i % 8)) & 3) % 4]);
+                        float f4 = (i3 * floor) + f2;
+                        float f5 = i2 * floor;
+                        canvas.drawRect(f4, f5 + f3, f4 + floor, f5 + floor + f3, paint);
+                        i3++;
+                        i = i4;
+                    }
+                }
+                return;
+            }
+            float floor2 = (float) Math.floor(Math.min(getBounds().width(), getBounds().height()) / 12.0f);
+            float f6 = 12.0f * floor2;
+            float f7 = pp1.f(getBounds().width(), f6, 2.0f, 0.0f);
+            float f8 = pp1.f(getBounds().height(), f6, 2.0f, 0.0f);
+            int i5 = 0;
+            int i6 = 0;
+            while (i6 < 12) {
+                int i7 = i5;
+                for (int i8 = 0; i8 < 12; i8++) {
+                    paint.setColor(iArr[Math.abs((this.a[i7 / 8] >> (i7 % 8)) & 3) % 4]);
+                    float f9 = (i8 * floor2) + f7;
+                    float f10 = i6 * floor2;
+                    canvas.drawRect(f9, f10 + f8, f9 + floor2, f10 + floor2 + f8, paint);
+                    i7 += 2;
+                }
+                i6++;
+                i5 = i7;
+            }
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                cp5 cp5Var = this.b;
-                ConcurrentHashMap concurrentHashMap = cp5Var.i.u;
-                String str = cp5Var.a;
-                long j = this.c;
-                long j2 = this.d;
-                concurrentHashMap.put(str, new long[]{j, j2});
-                hl.d3(new bp5(cp5Var, j, j2, (byte) 1));
-                break;
-            default:
-                cp5 cp5Var2 = this.b;
-                lq7.f(cp5Var2.h).k(lq7.X1, cp5Var2.a, Long.valueOf(this.c), Long.valueOf(this.d));
-                break;
-        }
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return gl.M(32.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return gl.M(32.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

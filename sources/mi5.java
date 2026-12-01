@@ -1,300 +1,207 @@
 // default package
 
+import android.animation.ObjectAnimator;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Outline;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import androidx.appcompat.widget.ActionBarContainer;
-import org.telegram.messenger.ImageReceiver;
+import android.os.Build;
+import android.text.TextUtils;
+import android.util.Property;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.WeakHashMap;
 import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class mi5 extends Drawable {
-    public final /* synthetic */ byte a;
-    public final Object b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public class mi5 extends FrameLayout {
+    public int a;
+    public final byte b;
+    public final byte c;
+    public final TextView d;
+    public final hn e;
+    public final dra f;
+    public int h;
+    public final boolean n;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public mi5(Context context, int i, int i2, int i3, int i4, boolean z, boolean z2, ysb ysbVar) {
+        super(context);
+        this.h = 40;
+        this.b = i2;
+        this.c = i4;
+        this.n = z2;
+        if (z2) {
+            hn hnVar = new hn(getContext(), false, false, false);
+            this.e = hnVar;
+            hnVar.setTextSize(gl.M(14.0f));
+            hnVar.setTypeface(gl.o());
+            hnVar.setGravity((ve6.a0 ? 5 : 3) | 16);
+            aub.U(hnVar, i, ysbVar);
+            hnVar.setTag(Integer.valueOf(i));
+            hnVar.getDrawable().r(true, false);
+            float f = i2;
+            addView(hnVar, uxe.d(-1, this.h - i3, (ve6.a0 ? 5 : 3) | 48, f, i3, f, z ? 0.0f : i4));
+        } else {
+            TextView textView = new TextView(getContext());
+            this.d = textView;
+            et2.s(textView, 1, 14.0f);
+            textView.setEllipsize(TextUtils.TruncateAt.END);
+            textView.setGravity((ve6.a0 ? 5 : 3) | 16);
+            textView.setMinHeight(gl.M(this.h - i3));
+            aub.X(textView, i, ysbVar);
+            textView.setTag(Integer.valueOf(i));
+            float f2 = i2;
+            addView(textView, uxe.d(-1, -1.0f, (ve6.a0 ? 5 : 3) | 48, f2, i3, f2, z ? 0.0f : i4));
+        }
+        if (z) {
+            dra draVar = new dra(getContext());
+            this.f = draVar;
+            draVar.setTextSize(13);
+            draVar.setGravity((ve6.a0 ? 3 : 5) | 48);
+            float f3 = i2;
+            addView(draVar, uxe.d(-1, -1.0f, (ve6.a0 ? 3 : 5) | 48, f3, 21.0f, f3, i4));
+        }
+        WeakHashMap weakHashMap = lmc.a;
+        new zlc(R.id.tag_accessibility_heading, Boolean.class, 0, 28, (byte) 2).a(this, Boolean.TRUE);
+    }
+
+    public final void a(ArrayList arrayList, boolean z) {
+        TextView textView = this.d;
+        if (arrayList != null) {
+            arrayList.add(ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) View.ALPHA, z ? 1.0f : 0.5f));
+        } else {
+            textView.setAlpha(z ? 1.0f : 0.5f);
+        }
+    }
+
+    public final void b(boolean z) {
+        super.setEnabled(z);
+        this.d.animate().alpha(z ? 1.0f : 0.5f).start();
+    }
+
+    public final void c(CharSequence charSequence, boolean z) {
+        int i;
+        boolean z2 = ve6.a0;
+        if (this.n) {
+            i = z2 ? 5 : 3;
+            hn hnVar = this.e;
+            hnVar.setGravity(i | 16);
+            hnVar.c(charSequence, z, true);
+            return;
+        }
+        i = z2 ? 5 : 3;
+        TextView textView = this.d;
+        textView.setGravity(i | 16);
+        textView.setText(charSequence);
+    }
+
+    public float getAnimatedWidth() {
+        return this.e.getDrawable().c();
+    }
+
+    public TextView getTextView() {
+        return this.d;
+    }
+
+    public dra getTextView2() {
+        return this.f;
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        if (Build.VERSION.SDK_INT >= 28) {
+            accessibilityNodeInfo.setHeading(true);
+        } else {
+            AccessibilityNodeInfo.CollectionItemInfo collectionItemInfo = accessibilityNodeInfo.getCollectionItemInfo();
+            if (collectionItemInfo != null) {
+                accessibilityNodeInfo.setCollectionItemInfo(AccessibilityNodeInfo.CollectionItemInfo.obtain(collectionItemInfo.getRowIndex(), collectionItemInfo.getRowSpan(), collectionItemInfo.getColumnIndex(), collectionItemInfo.getColumnSpan(), true));
+            }
+        }
+        accessibilityNodeInfo.setEnabled(true);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), 0);
+    }
+
+    public void setBottomMargin(int i) {
+        float f = i;
+        ((FrameLayout.LayoutParams) this.d.getLayoutParams()).bottomMargin = gl.M(f);
+        dra draVar = this.f;
+        if (draVar != null) {
+            ((FrameLayout.LayoutParams) draVar.getLayoutParams()).bottomMargin = gl.M(f);
+        }
+    }
+
+    public void setHeight(int i) {
+        this.h = i;
+        int M = gl.M(i);
+        TextView textView = this.d;
+        int i2 = M - ((FrameLayout.LayoutParams) textView.getLayoutParams()).topMargin;
+        if (textView.getMinHeight() != i2) {
+            textView.setMinHeight(i2);
+            requestLayout();
+        }
+    }
+
+    public void setOnWidthUpdateListener(Runnable runnable) {
+        this.e.setOnWidthUpdatedListener(runnable);
+    }
+
+    public void setText(CharSequence charSequence) {
+        c(charSequence, false);
+    }
+
+    public void setText2(CharSequence charSequence) {
+        dra draVar = this.f;
+        if (draVar == null) {
+            return;
+        }
+        draVar.l(charSequence, false);
+    }
+
+    public void setTextColor(int i) {
+        TextView textView = this.d;
+        if (textView != null) {
+            textView.setTextColor(i);
+        }
+        hn hnVar = this.e;
+        if (hnVar != null) {
+            hnVar.setTextColor(i);
+        }
+    }
+
+    public void setTextSize(float f) {
+        if (!this.n) {
+            this.d.setTextSize(1, f);
+        } else {
+            this.e.setTextSize(gl.M(f));
+        }
+    }
+
+    public void setTopMargin(int i) {
+        ((FrameLayout.LayoutParams) this.d.getLayoutParams()).topMargin = gl.M(i);
+        setHeight(this.h);
+    }
+
+    public mi5(Context context, ysb ysbVar) {
+        this(context, ctb.L6, 20, 7, false, ysbVar);
+    }
+
+    public mi5(Context context, int i) {
+        this(context, ctb.L6, i, 7, false, null);
+    }
+
+    public mi5(Context context, int i, int i2, int i3, boolean z, ysb ysbVar) {
+        this(context, i, i2, i3, 0, z, false, ysbVar);
+    }
 
     public mi5(Context context) {
-        this.a = (byte) 3;
-        this.b = new Drawable[]{r4, context.getResources().getDrawable(R.drawable.verified_check).mutate()};
-        Drawable e = b00.e(context, R.drawable.verified_area);
-        e.setColorFilter(new PorterDuffColorFilter(-9063442, PorterDuff.Mode.MULTIPLY));
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                canvas.save();
-                ni5 ni5Var = (ni5) obj;
-                canvas.drawPath(ni5Var.F0, ni5Var.c0);
-                canvas.restore();
-                break;
-            case 1:
-                ActionBarContainer actionBarContainer = (ActionBarContainer) obj;
-                if (actionBarContainer.h) {
-                    Drawable drawable = actionBarContainer.f;
-                    if (drawable != null) {
-                        drawable.draw(canvas);
-                        break;
-                    }
-                } else {
-                    Drawable drawable2 = actionBarContainer.d;
-                    if (drawable2 != null) {
-                        drawable2.draw(canvas);
-                    }
-                    Drawable drawable3 = actionBarContainer.e;
-                    if (drawable3 != null && actionBarContainer.n) {
-                        drawable3.draw(canvas);
-                        break;
-                    }
-                }
-                break;
-            case 2:
-                canvas.save();
-                canvas.translate(0.0f, hl.M(1.0f));
-                xw0 xw0Var = (xw0) obj;
-                xw0Var.N0.setBounds(getBounds());
-                xw0Var.N0.draw(canvas);
-                canvas.restore();
-                break;
-            case 3:
-                Drawable[] drawableArr = (Drawable[]) obj;
-                for (int i = 0; i < drawableArr.length; i++) {
-                    drawableArr[i].setBounds(getBounds());
-                    drawableArr[i].draw(canvas);
-                }
-                break;
-            case 4:
-                lo8 lo8Var = (lo8) obj;
-                Rect bounds = getBounds();
-                lo8Var.d(bounds.left, 0.0f, bounds.top, bounds.right, 0.0f, bounds.bottom);
-                canvas.drawCircle(getBounds().centerX(), getBounds().centerY(), Math.min(getBounds().width(), getBounds().height()) / 2.0f, lo8Var.f);
-                break;
-            case 5:
-                canvas.save();
-                xv3 xv3Var = (xv3) obj;
-                if (xv3Var.getBounds() != null) {
-                    canvas.scale(0.8333333f, 0.8333333f, xv3Var.getBounds().centerX(), xv3Var.getBounds().centerY());
-                }
-                xv3Var.draw(canvas);
-                canvas.restore();
-                break;
-            case 6:
-                canvas.save();
-                canvas.translate(getBounds().left, getBounds().top);
-                ((ffb) obj).draw(canvas);
-                canvas.restore();
-                break;
-            case 7:
-                ImageReceiver imageReceiver = (ImageReceiver) obj;
-                imageReceiver.j0(getBounds());
-                imageReceiver.h(canvas, null);
-                break;
-            default:
-                ((mob) obj).c(getBounds().centerX() - (((mob) obj).c / 2.0f), getBounds().centerY(), 1.0f, xrb.w0(null, xrb.G6, false), canvas);
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        switch (this.a) {
-            case 2:
-                return hl.M(20.0f);
-            case 3:
-                return ((Drawable[]) this.b)[0].getIntrinsicHeight();
-            case 4:
-            case 5:
-            default:
-                return super.getIntrinsicHeight();
-            case 6:
-                return ((ffb) this.b).getHeight();
-            case 7:
-                return hl.M(30.0f);
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        switch (this.a) {
-            case 2:
-                return hl.M(20.0f);
-            case 3:
-                return ((Drawable[]) this.b)[0].getIntrinsicWidth();
-            case 4:
-            case 5:
-            default:
-                return super.getIntrinsicWidth();
-            case 6:
-                return ((ffb) this.b).getWidth();
-            case 7:
-                return hl.M(30.0f);
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        switch (this.a) {
-            case 0:
-                return -2;
-            case 1:
-                return 0;
-            case 2:
-            case 3:
-            case 4:
-                return -2;
-            case 5:
-                return ((xv3) this.b).getOpacity();
-            case 6:
-            case 7:
-            default:
-                return -2;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void getOutline(Outline outline) {
-        switch (this.a) {
-            case 1:
-                ActionBarContainer actionBarContainer = (ActionBarContainer) this.b;
-                if (!actionBarContainer.h) {
-                    Drawable drawable = actionBarContainer.d;
-                    if (drawable != null) {
-                        drawable.getOutline(outline);
-                        break;
-                    }
-                } else if (actionBarContainer.f != null) {
-                    actionBarContainer.d.getOutline(outline);
-                    break;
-                }
-                break;
-            default:
-                super.getOutline(outline);
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 2:
-                ((xw0) obj).N0.setAlpha(i);
-                break;
-            case 3:
-                int i2 = 0;
-                while (true) {
-                    Drawable[] drawableArr = (Drawable[]) obj;
-                    if (i2 >= drawableArr.length) {
-                        break;
-                    } else {
-                        drawableArr[i2].setAlpha(i);
-                        i2++;
-                    }
-                }
-            case 5:
-                ((xv3) obj).setAlpha(i);
-                break;
-            case 7:
-                ((ImageReceiver) obj).setAlpha(i / 255.0f);
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setBounds(Rect rect) {
-        switch (this.a) {
-            case 5:
-                ((xv3) this.b).setBounds(rect);
-                break;
-            default:
-                super.setBounds(rect);
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 2:
-                ((xw0) obj).N0.setColorFilter(colorFilter);
-                break;
-            case 5:
-                ((xv3) obj).setColorFilter(colorFilter);
-                break;
-            case 7:
-                ((ImageReceiver) obj).p1 = colorFilter;
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setBounds(int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 5:
-                ((xv3) this.b).setBounds(i, i2, i3, i4);
-                break;
-            default:
-                super.setBounds(i, i2, i3, i4);
-                break;
-        }
-    }
-
-    private final void a(int i) {
-    }
-
-    private final void b(int i) {
-    }
-
-    private final void c(int i) {
-    }
-
-    private final void d(int i) {
-    }
-
-    private final void e(int i) {
-    }
-
-    private final void f(ColorFilter colorFilter) {
-    }
-
-    private final void g(ColorFilter colorFilter) {
-    }
-
-    private final void h(ColorFilter colorFilter) {
-    }
-
-    private final void i(ColorFilter colorFilter) {
-    }
-
-    private final void j(ColorFilter colorFilter) {
-    }
-
-    private final void k(ColorFilter colorFilter) {
-    }
-
-    public mi5(ActionBarContainer actionBarContainer) {
-        this.a = (byte) 1;
-        this.b = actionBarContainer;
-    }
-
-    public /* synthetic */ mi5(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    public mi5(String str) {
-        this.a = (byte) 8;
-        this.b = new mob(str.substring(0, !str.isEmpty() ? 1 : 0), 14.0f, hl.o());
+        this(context, ctb.L6, 20, 7, false, null);
     }
 }

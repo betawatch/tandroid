@@ -1,81 +1,126 @@
 // default package
 
-import java.nio.ByteBuffer;
+import android.os.SystemClock;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.messenger.voip.VideoCapturerDevice;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
+import org.webrtc.RendererCommon;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class ea1 extends vg0 {
-    public final ea3 K;
-    public final i18 L;
-    public z64 M;
-    public long N;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class ea1 extends FrameLayout {
+    public final nrc a;
+    public final z91 b;
+    public final TextView c;
+    public final TextView d;
+    public final ImageView e;
+    public final ca1 f;
+    public TLRPC.User h;
+    public boolean n;
+    public long r;
 
-    public ea1() {
-        super(6);
-        this.K = new ea3(1, 0);
-        this.L = new i18();
-    }
-
-    @Override // vg0
-    public final void B(long j, long j2) {
-        float[] fArr;
-        while (!m() && this.N < 100000 + j) {
-            ea3 ea3Var = this.K;
-            ea3Var.clear();
-            ao4 ao4Var = this.c;
-            ao4Var.s();
-            if (A(ao4Var, ea3Var, 0) != -4 || ea3Var.isEndOfStream()) {
-                return;
-            }
-            long j3 = ea3Var.e;
-            this.N = j3;
-            boolean z = j3 < this.x;
-            if (this.M != null && !z) {
-                ea3Var.d();
-                ByteBuffer byteBuffer = ea3Var.c;
-                String str = egc.a;
-                if (byteBuffer.remaining() != 16) {
-                    fArr = null;
-                } else {
-                    byte[] array = byteBuffer.array();
-                    int limit = byteBuffer.limit();
-                    i18 i18Var = this.L;
-                    i18Var.L(limit, array);
-                    i18Var.N(byteBuffer.arrayOffset() + 4);
-                    float[] fArr2 = new float[3];
-                    for (int i = 0; i < 3; i++) {
-                        fArr2[i] = Float.intBitsToFloat(i18Var.o());
-                    }
-                    fArr = fArr2;
-                }
-                if (fArr != null) {
-                    this.M.a();
-                }
-            }
+    public ea1(LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.n = false;
+        this.r = SystemClock.elapsedRealtime();
+        setBackgroundColor(-14999773);
+        nrc nrcVar = new nrc(launchActivity, false, true, false, false);
+        this.a = nrcVar;
+        RendererCommon.ScalingType scalingType = RendererCommon.ScalingType.SCALE_ASPECT_FIT;
+        mrc mrcVar = nrcVar.d;
+        mrcVar.setScalingType(scalingType);
+        mrcVar.setEnableHardwareScaler(true);
+        mrcVar.setRotateTextureWithScreen(true);
+        nrcVar.b0 = (byte) 1;
+        mrcVar.b(VideoCapturerDevice.getEglBase().getEglBaseContext(), null);
+        View view = nrcVar.h;
+        if (view != null) {
+            view.setVisibility(8);
         }
+        addView(nrcVar, uxe.c(-1.0f, -1));
+        z91 z91Var = new z91(launchActivity);
+        this.b = z91Var;
+        addView(z91Var, uxe.c(-1.0f, -1));
+        TextView textView = new TextView(launchActivity);
+        this.c = textView;
+        textView.setTextColor(-1);
+        textView.setTextSize(1, 13.0f);
+        textView.setSingleLine();
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setGravity(1);
+        textView.setShadowLayer(gl.M(2.0f), 0.0f, 0.0f, TLObject.FLAG_31);
+        addView(textView, uxe.d(-1, -2.0f, 81, 12.0f, 0.0f, 12.0f, 8.0f));
+        TextView textView2 = new TextView(launchActivity);
+        this.d = textView2;
+        textView2.setTextColor(-1275068417);
+        textView2.setTextSize(1, 11.0f);
+        textView2.setSingleLine();
+        textView2.setGravity(1);
+        textView2.setShadowLayer(gl.M(2.0f), 0.0f, 0.0f, TLObject.FLAG_31);
+        textView2.setVisibility(8);
+        addView(textView2, uxe.d(-1, -2.0f, 49, 32.0f, 8.0f, 32.0f, 0.0f));
+        ca1 ca1Var = new ca1(launchActivity);
+        this.f = ca1Var;
+        addView(ca1Var, uxe.c(-1.0f, -1));
+        ca1Var.a();
+        ImageView imageView = new ImageView(launchActivity);
+        this.e = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setColorFilter(-1);
+        imageView.setBackground(ctb.K(gl.M(28.0f), 1711276032));
+        addView(imageView, uxe.d(28, 28.0f, 51, 6.0f, 6.0f, 0.0f, 0.0f));
     }
 
-    @Override // vg0, vj8
-    public final void d(int i, Object obj) {
-        if (i == 8) {
-            this.M = (z64) obj;
+    public static boolean a(VoIPService voIPService) {
+        return voIPService != null && voIPService.getRemoteVideoState() == 2;
+    }
+
+    public final void b() {
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance == null) {
+            return;
         }
-    }
-
-    @Override // vg0
-    public final void q() {
-        z64 z64Var = this.M;
-        if (z64Var != null) {
-            z64Var.c();
+        TLRPC.User user = sharedInstance.getUser();
+        TextView textView = this.c;
+        z91 z91Var = this.b;
+        if (user != null && user != this.h) {
+            this.h = user;
+            sharedInstance.getAccount();
+            z91Var.a(user);
+            textView.setText(ogc.r(user));
         }
-    }
-
-    @Override // vg0
-    public final void s(long j, boolean z, boolean z2) {
-        this.N = Long.MIN_VALUE;
-        z64 z64Var = this.M;
-        if (z64Var != null) {
-            z64Var.c();
+        boolean a = a(sharedInstance);
+        boolean z = true;
+        nrc nrcVar = this.a;
+        boolean z2 = a && !nrcVar.d.c.P && SystemClock.elapsedRealtime() - this.r < 1200;
+        if (!a || (!nrcVar.d.c.P && !z2)) {
+            z = false;
+        }
+        if (this.n != z) {
+            this.n = z;
+            z91Var.setVisibility(z ? 8 : 0);
+            textView.setVisibility(z ? 8 : 0);
+        }
+        this.e.setImageResource(sharedInstance.isMicMute() ? R.drawable.msg_voice_muted : R.drawable.msg_voice_unmuted);
+        this.f.c();
+        int callState = sharedInstance.getCallState();
+        TextView textView2 = this.d;
+        if (callState == 5) {
+            textView2.setText(ve6.M0(2131742897, null));
+            textView2.setVisibility(0);
+        } else if (callState == 3) {
+            textView2.setVisibility(8);
+        } else {
+            textView2.setText(ve6.M0(2131743063, null));
+            textView2.setVisibility(0);
         }
     }
 }

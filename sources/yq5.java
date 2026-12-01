@@ -1,41 +1,23 @@
 // default package
 
-import java.util.Collection;
-import java.util.Map;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class yq5 extends mq5 {
-    public final tq5 b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public interface yq5 {
+    void H(float f);
 
-    public yq5(tq5 tq5Var) {
-        this.b = tq5Var;
-    }
+    void O(boolean z, boolean z2);
 
-    @Override // mq5, java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            Collection collection = (Collection) this.b.a().get(key);
-            if (collection != null && collection.contains(value)) {
-                return true;
-            }
-        }
-        return false;
-    }
+    void T();
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable
-    /* renamed from: n */
-    public final tdc iterator() {
-        tq5 tq5Var = this.b;
-        tq5Var.getClass();
-        return new xq5(tq5Var);
-    }
+    void U(TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, boolean z, TLRPC.VideoSize videoSize);
 
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final int size() {
-        return this.b.f;
-    }
+    boolean d();
+
+    rh8 getCloseIntoObject();
+
+    String getInitialSearchString();
+
+    boolean x();
 }

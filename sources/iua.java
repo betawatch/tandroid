@@ -1,88 +1,47 @@
 // default package
 
-import java.util.Iterator;
-import java.util.LinkedList;
-import java.util.ListIterator;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class iua implements bf3 {
-    public final char a;
-    public int b = 0;
-    public final LinkedList c = new LinkedList();
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class iua implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ kua b;
 
-    public iua(char c) {
-        this.a = c;
+    public /* synthetic */ iua(kua kuaVar, byte b) {
+        this.a = b;
+        this.b = kuaVar;
     }
 
-    @Override // bf3
-    public final void a(nob nobVar, nob nobVar2, int i) {
-        bf3 bf3Var;
-        LinkedList linkedList = this.c;
-        Iterator it = linkedList.iterator();
-        while (true) {
-            if (!it.hasNext()) {
-                bf3Var = (bf3) linkedList.getFirst();
-                break;
-            } else {
-                bf3Var = (bf3) it.next();
-                if (bf3Var.c() <= i) {
-                    break;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        kua kuaVar = this.b;
+        switch (b) {
+            case 0:
+                if (kuaVar.j.isEmpty()) {
+                    kuaVar.i = true;
+                    kua.n = null;
+                    jua juaVar = kuaVar.f;
+                    if (juaVar != null) {
+                        juaVar.a = false;
+                        kuaVar.f = null;
+                    }
+                    kuaVar.d.removeView(kuaVar.e);
+                    if (kuaVar.d.getParent() instanceof ViewGroup) {
+                        ((ViewGroup) kuaVar.d.getParent()).removeView(kuaVar.d);
+                        break;
+                    }
                 }
-            }
-        }
-        bf3Var.a(nobVar, nobVar2, i);
-    }
-
-    @Override // bf3
-    public final char b() {
-        return this.a;
-    }
-
-    @Override // bf3
-    public final int c() {
-        return this.b;
-    }
-
-    @Override // bf3
-    public final int d(af3 af3Var, af3 af3Var2) {
-        bf3 bf3Var;
-        int i = af3Var.g;
-        LinkedList linkedList = this.c;
-        Iterator it = linkedList.iterator();
-        while (true) {
-            if (!it.hasNext()) {
-                bf3Var = (bf3) linkedList.getFirst();
                 break;
-            }
-            bf3Var = (bf3) it.next();
-            if (bf3Var.c() <= i) {
+            default:
+                ArrayList arrayList = kuaVar.j;
+                for (int i = 0; i < arrayList.size(); i++) {
+                    ((View) arrayList.get(i)).invalidate();
+                }
                 break;
-            }
         }
-        return bf3Var.d(af3Var, af3Var2);
-    }
-
-    @Override // bf3
-    public final char e() {
-        return this.a;
-    }
-
-    public final void f(bf3 bf3Var) {
-        int c = bf3Var.c();
-        LinkedList linkedList = this.c;
-        ListIterator listIterator = linkedList.listIterator();
-        while (listIterator.hasNext()) {
-            int c2 = ((bf3) listIterator.next()).c();
-            if (c > c2) {
-                listIterator.previous();
-                listIterator.add(bf3Var);
-                return;
-            } else if (c == c2) {
-                throw new IllegalArgumentException("Cannot add two delimiter processors for char '" + this.a + "' and minimum length " + c);
-            }
-        }
-        linkedList.add(bf3Var);
-        this.b = c;
     }
 }

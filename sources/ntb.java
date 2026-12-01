@@ -1,117 +1,94 @@
 // default package
 
-import android.graphics.drawable.Drawable;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.os.Bundle;
+import android.text.TextPaint;
 import android.view.View;
-import org.telegram.ui.Components.p;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class ntb implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public int b = 0;
-    public final /* synthetic */ nub c;
+public final class ntb extends FrameLayout implements vsb {
+    public final o3a a;
+    public final byte b;
+    public final TextPaint c;
+    public int d;
+    public final /* synthetic */ ThemeActivity e;
 
-    public /* synthetic */ ntb(nub nubVar, byte b) {
-        this.a = b;
-        this.c = nubVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ntb(ThemeActivity themeActivity, Context context) {
+        super(context);
+        this.e = themeActivity;
+        this.b = (byte) 17;
+        setWillNotDraw(false);
+        TextPaint textPaint = new TextPaint(1);
+        this.c = textPaint;
+        textPaint.setTextSize(gl.M(16.0f));
+        o3a o3aVar = new o3a(context);
+        this.a = o3aVar;
+        o3aVar.setReportChanges(true);
+        o3aVar.setSeparatorsCount(18);
+        o3aVar.setDelegate(new qu8(this, (byte) 18));
+        o3aVar.setImportantForAccessibility(2);
+        addView(o3aVar, uxe.d(-1, 38.0f, 51, 5.0f, 5.0f, 39.0f, 0.0f));
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        nub nubVar = this.c;
-        switch (b) {
-            case 0:
-                nubVar.H0.setRotation(this.b);
-                this.b -= 45;
-                nubVar.H0.animate().rotationBy(-45.0f).setDuration(300L).setInterpolator(v43.g).start();
-                dub[] dubVarArr = nubVar.y0;
-                dub dubVar = dubVarArr[0];
-                if (dubVar != null) {
-                    Drawable background = dubVar.getBackground();
-                    if (background instanceof sj7) {
-                        ((sj7) background).v(false);
-                    } else {
-                        vrb vrbVar = nubVar.w;
-                        if (nubVar.b == 2) {
-                            nubVar.j1 += 45;
-                            while (true) {
-                                int i = nubVar.j1;
-                                if (i >= 360) {
-                                    nubVar.j1 = i - 360;
-                                } else {
-                                    nubVar.e1(nubVar.b1, 0, true);
-                                }
-                            }
-                        } else if (vrbVar != null) {
-                            vrbVar.n += 45;
-                            while (true) {
-                                int i2 = vrbVar.n;
-                                if (i2 >= 360) {
-                                    vrbVar.n = i2 - 360;
-                                } else {
-                                    xrb.r1(false, false);
-                                }
-                            }
-                        }
-                    }
-                }
-                dub dubVar2 = dubVarArr[1];
-                if (dubVar2 != null) {
-                    Drawable background2 = dubVar2.getBackground();
-                    if (background2 instanceof sj7) {
-                        ((sj7) background2).v(false);
-                        break;
-                    }
-                }
-                break;
-            default:
-                lrb lrbVar = nubVar.T;
-                nubVar.I0.setRotation(this.b);
-                this.b -= 45;
-                nubVar.I0.animate().rotationBy(-45.0f).setDuration(300L).setInterpolator(v43.g).start();
-                vrb vrbVar2 = nubVar.w;
-                if (!vrbVar2.i) {
-                    int i3 = vrbVar2.h;
-                    int i4 = vrbVar2.e;
-                    if (i3 != 0) {
-                        if (i4 == 0) {
-                            i4 = vrbVar2.c;
-                        }
-                        vrbVar2.e = vrbVar2.f;
-                        vrbVar2.f = vrbVar2.g;
-                        vrbVar2.g = i3;
-                        vrbVar2.h = i4;
-                        i3 = i4;
-                    } else {
-                        if (i4 == 0) {
-                            i4 = vrbVar2.c;
-                        }
-                        vrbVar2.e = vrbVar2.f;
-                        vrbVar2.f = vrbVar2.g;
-                        vrbVar2.g = i4;
-                    }
-                    nubVar.X.e(i3, 3);
-                    nubVar.X.e(vrbVar2.g, 2);
-                    nubVar.X.e(vrbVar2.f, 1);
-                    p pVar = nubVar.X;
-                    int i5 = vrbVar2.e;
-                    if (i5 == 0) {
-                        i5 = vrbVar2.c;
-                    }
-                    pVar.e(i5, 0);
-                    nubVar.M0[1].b(0, vrbVar2.e);
-                    nubVar.M0[1].b(1, vrbVar2.f);
-                    nubVar.M0[1].b(2, vrbVar2.g);
-                    nubVar.M0[1].b(3, vrbVar2.h);
-                    xrb.r1(true, true);
-                    nubVar.w0.k1();
-                    break;
-                } else if (lrbVar.j() != null) {
-                    lrbVar.j().v(false);
-                    break;
-                }
-                break;
+    @Override // vsb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(ctb.Mj));
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        this.a.invalidate();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int w0 = ctb.w0(null, ctb.I6, false);
+        TextPaint textPaint = this.c;
+        textPaint.setColor(w0);
+        canvas.drawText(String.valueOf(vja.U0), getMeasuredWidth() - gl.M(39.0f), gl.M(28.0f), textPaint);
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        this.a.getSeekBarAccessibilityDelegate().e(this, accessibilityNodeInfo);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+        this.a.setProgress(vja.U0 / this.b);
+    }
+
+    @Override // android.view.View
+    public final boolean performAccessibilityAction(int i, Bundle bundle) {
+        return super.performAccessibilityAction(i, bundle) || this.a.getSeekBarAccessibilityDelegate().g(this, i, bundle);
+    }
+
+    @Override // vsb
+    public final void updateColors() {
+        o3a o3aVar = this.a;
+        if (o3aVar == null) {
+            return;
+        }
+        try {
+            int w0 = ctb.w0(null, ctb.Mj, false);
+            if (w0 != this.d) {
+                this.d = w0;
+                o3aVar.setOuterColor(w0);
+            }
+            invalidate();
+        } catch (Exception e) {
+            ae4.g(e, true);
         }
     }
 }

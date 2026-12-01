@@ -1,36 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class k33 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ s23 b;
-    public final /* synthetic */ qw4 c;
+import android.os.CancellationSignal;
 
-    public /* synthetic */ k33(s23 s23Var, qw4 qw4Var, byte b) {
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class k33 implements tt4 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+
+    public /* synthetic */ k33(Object obj, byte b) {
         this.a = b;
-        this.b = s23Var;
-        this.c = qw4Var;
+        this.b = obj;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // tt4
+    public final Object invoke(Object obj) {
         byte b = this.a;
-        Object obj = this.c;
-        s23 s23Var = this.b;
+        jec jecVar = jec.a;
+        Object obj2 = this.b;
         switch (b) {
             case 0:
-                s23Var.a(obj);
-                break;
-            case 1:
-                if (obj == null) {
-                    obj = new pw4("No provider data returned", (byte) 2);
-                }
-                s23Var.a(obj);
+                ((CancellationSignal) obj2).cancel();
                 break;
             default:
-                s23Var.a(obj);
+                ((jb1) obj2).resumeWith(jecVar);
                 break;
         }
+        return jecVar;
     }
 }

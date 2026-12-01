@@ -1,136 +1,46 @@
 // default package
 
+import android.os.Bundle;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class hy4 {
-    public final TLRPC.TL_premiumGiftOption a;
-    public final TLRPC.TL_premiumGiftCodeOption b;
-    public final TLRPC.TL_premiumGiftOption c;
-    public final TLRPC.TL_premiumGiftCodeOption d;
-    public int e;
-    public long f;
-    public long g;
-    public ls8 h;
+public final class hy4 extends gy4 {
+    public final /* synthetic */ iy4 r;
 
-    public hy4(TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption, TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption2) {
-        this.a = null;
-        this.b = tL_premiumGiftCodeOption;
-        this.c = null;
-        this.d = tn8.A(tL_premiumGiftCodeOption2) ? tL_premiumGiftCodeOption2 : null;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hy4(iy4 iy4Var, ysb ysbVar) {
+        super(ysbVar);
+        this.r = iy4Var;
     }
 
-    public final String a() {
-        TLRPC.TL_premiumGiftOption tL_premiumGiftOption = this.a;
-        if (tL_premiumGiftOption == null) {
-            TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = this.b;
-            if (tL_premiumGiftCodeOption != null && (g11.b() || tL_premiumGiftCodeOption.store_product == null)) {
-                return tL_premiumGiftCodeOption.currency;
-            }
-        } else if (g11.b() || tL_premiumGiftOption.store_product == null) {
-            return tL_premiumGiftOption.currency;
-        }
-        ls8 ls8Var = this.h;
-        return ls8Var == null ? "" : ls8Var.a().c;
+    @Override // gy4
+    public final void E() {
+        iy4 iy4Var = this.r;
+        String str = iy4Var.R1;
+        new p31(iy4Var.c, iy4Var.H0).Q(R.raw.chats_infotip, 36, ((str == null || str.isEmpty()) && iy4Var.O1.to_id == -1) ? ve6.M0(2131753319, null) : ve6.M0(2131753318, null)).k(true);
     }
 
-    public final int b() {
-        if (this.e == 0) {
-            if (f() == 0) {
-                return 0;
-            }
-            if (this.g != 0) {
-                int f = (int) ((1.0d - (f() / this.g)) * 100.0d);
-                this.e = f;
-                if (f == 0) {
-                    this.e = -1;
-                }
-            }
+    @Override // gy4
+    public final void F(TLObject tLObject) {
+        iy4 iy4Var = this.r;
+        TLRPC.TL_payments_checkedGiftCode tL_payments_checkedGiftCode = iy4Var.O1;
+        e eVar = iy4Var.n1;
+        iy4Var.dismiss();
+        if (tLObject instanceof TLRPC.Chat) {
+            eVar.presentFragment(ov1.fa(-((TLRPC.Chat) tLObject).id));
+            return;
         }
-        return this.e;
-    }
-
-    public final String c() {
-        TLRPC.TL_premiumGiftOption tL_premiumGiftOption;
-        TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption;
-        if (g11.b() || (((tL_premiumGiftOption = this.a) != null && tL_premiumGiftOption.store_product == null) || ((tL_premiumGiftCodeOption = this.b) != null && tL_premiumGiftCodeOption.store_product == null))) {
-            return di0.h().e(e(), a());
+        if (tLObject instanceof TLRPC.User) {
+            eVar.presentFragment(ov1.fa(((TLRPC.User) tLObject).id));
+            return;
         }
-        if (this.h == null) {
-            return "";
-        }
-        di0.h();
-        return di0.f(a(), 6, e(), false);
-    }
-
-    public final int d() {
-        TLRPC.TL_premiumGiftOption tL_premiumGiftOption = this.a;
-        if (tL_premiumGiftOption != null) {
-            return tL_premiumGiftOption.months;
-        }
-        TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = this.b;
-        if (tL_premiumGiftCodeOption != null) {
-            return tL_premiumGiftCodeOption.months;
-        }
-        return 1;
-    }
-
-    public final long e() {
-        TLRPC.TL_premiumGiftOption tL_premiumGiftOption = this.a;
-        if (tL_premiumGiftOption == null) {
-            TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = this.b;
-            if (tL_premiumGiftCodeOption != null && (g11.b() || tL_premiumGiftCodeOption.store_product == null)) {
-                return tL_premiumGiftCodeOption.amount;
-            }
-        } else if (g11.b() || tL_premiumGiftOption.store_product == null) {
-            return tL_premiumGiftOption.amount;
-        }
-        ls8 ls8Var = this.h;
-        if (ls8Var == null) {
-            return 0L;
-        }
-        return ls8Var.a().b;
-    }
-
-    public final long f() {
-        if (this.f == 0) {
-            long e = e();
-            if (e != 0) {
-                this.f = e / d();
-            }
-        }
-        return this.f;
-    }
-
-    public final long g() {
-        TLRPC.TL_premiumGiftOption tL_premiumGiftOption = this.c;
-        if (tL_premiumGiftOption != null) {
-            return tL_premiumGiftOption.amount;
-        }
-        TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = this.d;
-        if (tL_premiumGiftCodeOption != null) {
-            return tL_premiumGiftCodeOption.amount;
-        }
-        return 0L;
-    }
-
-    public final String h() {
-        TLRPC.TL_premiumGiftOption tL_premiumGiftOption = this.a;
-        if (tL_premiumGiftOption != null) {
-            return tL_premiumGiftOption.store_product;
-        }
-        TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = this.b;
-        if (tL_premiumGiftCodeOption != null) {
-            return tL_premiumGiftCodeOption.store_product;
-        }
-        return null;
-    }
-
-    public hy4(TLRPC.TL_premiumGiftOption tL_premiumGiftOption) {
-        this.a = tL_premiumGiftOption;
-        this.b = null;
-        this.c = null;
-        this.d = null;
+        Bundle bundle = new Bundle();
+        bundle.putLong("chat_id", -bh3.n(tL_payments_checkedGiftCode.from_id));
+        bundle.putInt("message_id", tL_payments_checkedGiftCode.giveaway_msg_id);
+        eVar.presentFragment(new ov1(bundle));
     }
 }

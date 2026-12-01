@@ -1,93 +1,165 @@
 // default package
 
-import android.graphics.PointF;
-import android.view.animation.Interpolator;
-import android.view.animation.PathInterpolator;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.ui.BubbleActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class v43 implements Interpolator {
-    public static final v43 f = new v43(0.25d, 0.1d, 0.25d, 1.0d);
-    public static final v43 g = new v43(0.0d, 0.0d, 0.58d, 1.0d);
-    public static final v43 h = new v43(0.23d, 1.0d, 0.32d, 1.0d);
-    public static final v43 i = new v43(0.42d, 0.0d, 1.0d, 1.0d);
-    public static final v43 j = new v43(0.42d, 0.0d, 0.58d, 1.0d);
-    public static final v43 k = new v43(0.34d, 1.56d, 0.64d, 1.0d);
-    public static final PathInterpolator l;
-    public final PointF a;
-    public final PointF b;
-    public final PointF c;
-    public final PointF d;
-    public final PointF e;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final class v43 extends View {
+    public final Paint a;
+    private final Path b;
+    public final RectF c;
+    public final /* synthetic */ w43 d;
 
-    static {
-        new PathInterpolator(zze.d("M 0,0 C 0.05, 0, 0.133333, 0.06, 0.166666, 0.4 C 0.208333, 0.82, 0.25, 1, 1, 1"));
-        new PathInterpolator(0.05f, 0.7f, 0.1f, 1.0f);
-        new PathInterpolator(0.3f, 0.0f, 0.8f, 0.15f);
-        l = new PathInterpolator(0.0f, 0.0f, 0.0f, 1.0f);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public v43(w43 w43Var, Context context) {
+        super(context);
+        this.d = w43Var;
+        this.a = new Paint(1);
+        this.b = new Path();
+        this.c = new RectF();
     }
 
-    public v43(float f2, float f3, float f4, float f5) {
-        PointF pointF = new PointF(f2, f3);
-        PointF pointF2 = new PointF(f4, f5);
-        this.c = new PointF();
-        this.d = new PointF();
-        this.e = new PointF();
-        float f6 = pointF.x;
-        if (f6 < 0.0f || f6 > 1.0f) {
-            wd6.i("startX value must be in the range [0, 1]");
-            throw null;
-        }
-        float f7 = pointF2.x;
-        if (f7 < 0.0f || f7 > 1.0f) {
-            wd6.i("endX value must be in the range [0, 1]");
-            throw null;
-        }
-        this.a = pointF;
-        this.b = pointF2;
+    private float getContainerHeight() {
+        boolean z = getContext() instanceof BubbleActivity;
+        o43 o43Var = this.d.h;
+        return ((getHeight() - (o43Var.F + (!z ? gl.m : 0))) - o43Var.E) - gl.M(32.0f);
     }
 
-    @Override // android.animation.TimeInterpolator
-    public final float getInterpolation(float f2) {
-        PointF pointF;
-        PointF pointF2;
-        PointF pointF3;
-        PointF pointF4;
-        PointF pointF5;
-        int i2 = 1;
-        float f3 = f2;
-        while (true) {
-            pointF = this.b;
-            pointF2 = this.a;
-            pointF3 = this.c;
-            pointF4 = this.d;
-            pointF5 = this.e;
-            if (i2 >= 14) {
-                break;
+    private float getContainerWidth() {
+        return getWidth() - gl.M(32.0f);
+    }
+
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        int currentWidth;
+        int currentHeight;
+        boolean z;
+        kr6 kr6Var;
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        w43 w43Var = this.d;
+        o43 o43Var = w43Var.h;
+        int[] iArr = w43Var.y;
+        jgb jgbVar = w43Var.a;
+        if (w43Var.b == null) {
+            return;
+        }
+        canvas.save();
+        Paint paint = this.a;
+        paint.setColor(-16777216);
+        paint.setAlpha((int) (w43Var.s * 255.0f));
+        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
+        if (w43Var.s < 1.0f) {
+            this.b.rewind();
+            float width = jgbVar.getWidth();
+            float height = jgbVar.getHeight();
+            RectF rectF = this.c;
+            rectF.set(0.0f, 0.0f, width, height);
+            int[] iArr2 = w43Var.x;
+            rectF.offset(iArr2[0], iArr2[1]);
+            RectF rectF2 = gl.P;
+            rectF2.set(0.0f, 0.0f, getWidth(), getHeight());
+            gl.W1(w43Var.s, rectF, rectF2, rectF);
+            float V1 = gl.V1(w43Var.s, gl.M(12.0f), 0);
+            this.b.addRoundRect(rectF, V1, V1, Path.Direction.CW);
+            canvas.clipPath(this.b);
+        }
+        float f5 = w43Var.s;
+        float f6 = 1.0f - f5;
+        int[] iArr3 = w43Var.w;
+        canvas.translate((-iArr3[0]) * f6, (-iArr3[1]) * f6);
+        if (f6 > 0.0f) {
+            if (w43Var.F) {
+                w43Var.b.getLocationOnScreen(iArr);
             }
-            float f4 = pointF2.x * 3.0f;
-            pointF5.x = f4;
-            float f5 = ((pointF.x - pointF2.x) * 3.0f) - f4;
-            pointF4.x = f5;
-            float f6 = (1.0f - pointF5.x) - f5;
-            pointF3.x = f6;
-            float f7 = (((((f6 * f3) + pointF4.x) * f3) + pointF5.x) * f3) - f2;
-            if (Math.abs(f7) < 0.001d) {
-                break;
+            canvas.translate(iArr[0] * f6, iArr[1] * f6);
+            kr6 kr6Var2 = w43Var.b.J0;
+            if (kr6Var2 != null) {
+                f4 = kr6Var2.e;
+                f3 = kr6Var2.f;
+            } else {
+                f3 = 1.0f;
+                f4 = 1.0f;
             }
-            f3 -= f7 / (((((pointF3.x * 3.0f) * f3) + (pointF4.x * 2.0f)) * f3) + pointF5.x);
-            i2++;
+            float S1 = gl.S1(1.0f, (w43Var.b.getScaleX() * (r9.getWidth() / f4)) / jgbVar.getWidth(), f6);
+            canvas.scale(S1, S1);
+            canvas.rotate(w43Var.b.getRotation() * f6);
+            canvas.translate(((w43Var.b.getContentWidth() * f4) / 2.0f) * f6, ((w43Var.b.getContentHeight() * f3) / 2.0f) * f6);
         }
-        float f8 = pointF2.y * 3.0f;
-        pointF5.y = f8;
-        float f9 = ((pointF.y - pointF2.y) * 3.0f) - f8;
-        pointF4.y = f9;
-        float f10 = (1.0f - pointF5.y) - f9;
-        pointF3.y = f10;
-        return ((((f10 * f3) + pointF4.y) * f3) + pointF5.y) * f3;
-    }
-
-    public v43(double d, double d2, double d3, double d4) {
-        this((float) d, (float) d2, (float) d3, (float) d4);
+        canvas.translate(((getContainerWidth() / 2.0f) + gl.M(16.0f)) * f5, (((getContainerHeight() + gl.M(32.0f)) / 2.0f) + o43Var.F + (!(getContext() instanceof BubbleActivity) ? gl.m : 0)) * f5);
+        if (f6 > 0.0f) {
+            float contentWidth = w43Var.b.getContentWidth();
+            float contentHeight = w43Var.b.getContentHeight();
+            kr6 kr6Var3 = w43Var.b.J0;
+            if (kr6Var3 != null) {
+                f2 = kr6Var3.e;
+                f = kr6Var3.f;
+            } else {
+                f = 1.0f;
+                f2 = 1.0f;
+            }
+            float S12 = (gl.S1(1.0f, f2, f6) * contentWidth) / 2.0f;
+            float S13 = (gl.S1(1.0f, f, f6) * contentHeight) / 2.0f;
+            float S14 = gl.S1(1.0f, 4.0f, f5);
+            canvas.clipRect((-S12) * S14, (-S13) * S14, S12 * S14, S13 * S14);
+        }
+        currentWidth = w43Var.getCurrentWidth();
+        a53 a53Var = w43Var.E;
+        currentHeight = w43Var.getCurrentHeight();
+        int i = a53Var.i;
+        if (i == 90 || i == 270) {
+            currentHeight = currentWidth;
+            currentWidth = currentHeight;
+        }
+        float A = of4.A(a53Var.l, 1.0f, f6, 1.0f);
+        float f7 = currentWidth;
+        float containerWidth = getContainerWidth() / f7;
+        float f8 = currentHeight;
+        if (containerWidth * f8 > getContainerHeight()) {
+            containerWidth = getContainerHeight() / f8;
+        }
+        canvas.translate(a53Var.d * 1.0f, a53Var.e * 1.0f);
+        float f9 = (a53Var.f / A) * containerWidth;
+        fe8 fe8Var = w43Var.b;
+        float S15 = (fe8Var == null || (kr6Var = fe8Var.J0) == null) ? gl.S1(1.0f, f9, f5) : gl.S1(kr6Var.c, f9, f5);
+        canvas.scale(S15, S15);
+        canvas.translate(a53Var.b * f7 * 1.0f, a53Var.c * f8 * 1.0f);
+        float e = w43Var.d.e(false, i) + w43Var.b.getOrientation() + a53Var.g;
+        kr6 kr6Var4 = w43Var.b.J0;
+        canvas.rotate(kr6Var4 == null ? gl.S1(0.0f, e, w43Var.s) : gl.S1(kr6Var4.d + kr6Var4.k, e, w43Var.s));
+        canvas.rotate(w43Var.b.getOrientation());
+        lm lmVar = w43Var.c;
+        if (w43Var.F) {
+            kr6 kr6Var5 = w43Var.b.J0;
+            if (kr6Var5 != null && kr6Var5.l) {
+                z = true;
+            }
+            z = false;
+        } else {
+            f53 f53Var = o43Var.M;
+            if (f53Var != null) {
+                z = f53Var.j;
+            }
+            z = false;
+        }
+        canvas.scale(gl.S1(1.0f, -1.0f, lmVar.d(z)), 1.0f);
+        canvas.translate((-w43Var.b.getContentWidth()) / 2.0f, (-w43Var.b.getContentHeight()) / 2.0f);
+        fe8 fe8Var2 = w43Var.b;
+        Paint paint2 = fe8Var2.H0;
+        Bitmap bitmap = fe8Var2.C0;
+        if (bitmap != null) {
+            paint2.setAlpha(nr7.d4);
+            canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint2);
+        }
+        canvas.restore();
     }
 }

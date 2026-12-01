@@ -1,63 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class vdf extends aof {
-    private static final vdf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private int zzh;
+public enum vdf implements csd {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(0),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF3(2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF5(3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF7(7),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF9(8),
+    b(4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF69(5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF78(6),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF91(9);
 
-    static {
-        vdf vdfVar = new vdf();
-        zzb = vdfVar;
-        aof.e(vdf.class, vdfVar);
+    public final byte a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    vdf(int i) {
+        this.a = i;
     }
 
-    public static tdf l() {
-        return (tdf) zzb.j();
-    }
-
-    public static /* synthetic */ void m(vdf vdfVar, int i) {
-        vdfVar.zzd |= 2;
-        vdfVar.zzf = i;
-    }
-
-    public static /* synthetic */ void n(vdf vdfVar, int i) {
-        vdfVar.zzd |= 4;
-        vdfVar.zzg = i;
-    }
-
-    public static /* synthetic */ void o(vdf vdfVar, int i) {
-        vdfVar.zzd |= 8;
-        vdfVar.zzh = i;
-    }
-
-    public static /* synthetic */ void p(vdf vdfVar, int i) {
-        vdfVar.zze = i - 1;
-        vdfVar.zzd |= 1;
-    }
-
-    @Override // aof
-    public final Object h(int i, aof aofVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new xpf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003င\u0002\u0004င\u0003", new Object[]{"zzd", "zze", sh5.x, "zzf", "zzg", "zzh"});
-        }
-        if (i2 == 3) {
-            return new vdf();
-        }
-        if (i2 == 4) {
-            return new tdf(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+    @Override // csd
+    public final int zza() {
+        return this.a;
     }
 }

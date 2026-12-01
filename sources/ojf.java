@@ -1,39 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class ojf extends aof {
-    private static final ojf zzb;
-    private int zzd;
-    private long zze;
-    private boolean zzf;
-    private long zzg;
-    private boolean zzh;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
 
-    static {
-        ojf ojfVar = new ojf();
-        zzb = ojfVar;
-        aof.e(ojf.class, ojfVar);
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class ojf extends c4 {
+    public static final Parcelable.Creator<ojf> CREATOR = new kaf((byte) 18);
+    public final int a;
+    public final ArrayList b;
+    public final iwe c;
+
+    public ojf(int i, ArrayList arrayList, iwe iweVar) {
+        this.a = i;
+        this.b = arrayList;
+        this.c = iweVar;
     }
 
-    @Override // aof
-    public final Object h(int i, aof aofVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new xpf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001ဂ\u0000\u0002ဇ\u0001\u0003ဂ\u0002\u0004ဇ\u0003", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh"});
-        }
-        if (i2 == 3) {
-            return new ojf();
-        }
-        if (i2 == 4) {
-            return new bif(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        x3f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        x3f.p(parcel, 2, this.b);
+        x3f.k(parcel, 3, this.c, i);
+        x3f.s(parcel, r);
     }
 }

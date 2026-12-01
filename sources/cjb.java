@@ -1,24 +1,121 @@
 // default package
 
-import android.R;
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.view.MenuItem;
+import android.view.SubMenu;
 import android.view.View;
-import android.widget.ImageView;
-import android.widget.TextView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class cjb {
-    public final TextView a;
-    public final TextView b;
-    public final ImageView c;
-    public final ImageView d;
-    public final ImageView e;
+public final class cjb extends k57 implements SubMenu {
+    public final o57 A;
+    public final k57 z;
 
-    public cjb(View view) {
-        this.a = (TextView) view.findViewById(R.id.text1);
-        this.b = (TextView) view.findViewById(R.id.text2);
-        this.c = (ImageView) view.findViewById(R.id.icon1);
-        this.d = (ImageView) view.findViewById(R.id.icon2);
-        this.e = (ImageView) view.findViewById(org.telegram.messenger.beta.R.id.edit_query);
+    public cjb(Context context, k57 k57Var, o57 o57Var) {
+        super(context);
+        this.z = k57Var;
+        this.A = o57Var;
+    }
+
+    @Override // k57
+    public final boolean d(o57 o57Var) {
+        return this.z.d(o57Var);
+    }
+
+    @Override // k57
+    public final boolean e(k57 k57Var, MenuItem menuItem) {
+        return super.e(k57Var, menuItem) || this.z.e(k57Var, menuItem);
+    }
+
+    @Override // k57
+    public final boolean f(o57 o57Var) {
+        return this.z.f(o57Var);
+    }
+
+    @Override // android.view.SubMenu
+    public final MenuItem getItem() {
+        return this.A;
+    }
+
+    @Override // k57
+    public final String j() {
+        int i = this.A.a;
+        if (i == 0) {
+            return null;
+        }
+        return mm9.j(i, "android:menu:actionviewstates:");
+    }
+
+    @Override // k57
+    public final k57 k() {
+        return this.z.k();
+    }
+
+    @Override // k57
+    public final boolean m() {
+        return this.z.m();
+    }
+
+    @Override // k57
+    public final boolean n() {
+        return this.z.n();
+    }
+
+    @Override // k57
+    public final boolean o() {
+        return this.z.o();
+    }
+
+    @Override // k57, android.view.Menu
+    public final void setGroupDividerEnabled(boolean z) {
+        this.z.setGroupDividerEnabled(z);
+    }
+
+    @Override // android.view.SubMenu
+    public final SubMenu setHeaderIcon(Drawable drawable) {
+        u(0, null, 0, drawable, null);
+        return this;
+    }
+
+    @Override // android.view.SubMenu
+    public final SubMenu setHeaderTitle(CharSequence charSequence) {
+        u(0, charSequence, 0, null, null);
+        return this;
+    }
+
+    @Override // android.view.SubMenu
+    public final SubMenu setHeaderView(View view) {
+        u(0, null, 0, null, view);
+        return this;
+    }
+
+    @Override // android.view.SubMenu
+    public final SubMenu setIcon(Drawable drawable) {
+        this.A.setIcon(drawable);
+        return this;
+    }
+
+    @Override // k57, android.view.Menu
+    public final void setQwertyMode(boolean z) {
+        this.z.setQwertyMode(z);
+    }
+
+    @Override // android.view.SubMenu
+    public final SubMenu setIcon(int i) {
+        this.A.setIcon(i);
+        return this;
+    }
+
+    @Override // android.view.SubMenu
+    public final SubMenu setHeaderIcon(int i) {
+        u(0, null, i, null, null);
+        return this;
+    }
+
+    @Override // android.view.SubMenu
+    public final SubMenu setHeaderTitle(int i) {
+        u(i, null, 0, null, null);
+        return this;
     }
 }

@@ -1,27 +1,24 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stories;
+import android.content.Context;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class m8c implements j16, i16 {
-    public final /* synthetic */ y8c a;
-    public final /* synthetic */ TL_stories.StoryItem b;
-    public final /* synthetic */ w8c c;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class m8c extends u8c {
+    public final /* synthetic */ ubb P1;
 
-    public /* synthetic */ m8c(y8c y8cVar, TL_stories.StoryItem storyItem, w8c w8cVar) {
-        this.a = y8cVar;
-        this.b = storyItem;
-        this.c = w8cVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public m8c(Context context, String str, String str2, CharSequence charSequence, ubb ubbVar) {
+        super(context, str, str2, charSequence, null, 0, false, null);
+        this.P1 = ubbVar;
     }
 
-    @Override // j16
-    public final void a(String str) {
-        hl.d3(new cwa((Object) this.a, (Object) this.b, (Object) str, (Object) this.c, (byte) 18));
-    }
-
-    @Override // i16
-    public final void n(Exception exc) {
-        hl.d3(new twb((Object) this.a, (Object) this.b, (Object) this.c, (byte) 5));
+    @Override // u8c, yx0, android.app.Dialog, android.content.DialogInterface, kg0
+    public final void dismiss() {
+        super.dismiss();
+        ubb ubbVar = this.P1;
+        if (ubbVar != null) {
+            ubbVar.run();
+        }
     }
 }

@@ -1,20 +1,132 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class g12 implements qqa {
-    public final /* synthetic */ s12 a;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.TextUtils;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.MotionEvent;
+import org.telegram.ui.ActionBar.e;
 
-    public g12(s12 s12Var) {
-        this.a = s12Var;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class g12 extends uv3 {
+    public boolean d0;
+    public int e0;
+    public int f0;
+    public ValueAnimator g0;
+    public final /* synthetic */ j22 h0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public g12(j22 j22Var, Context context, s12 s12Var, ysb ysbVar) {
+        super(context, s12Var, null, 1, true, ysbVar);
+        this.h0 = j22Var;
     }
 
-    @Override // qqa
-    public final void K(int i, boolean z) {
-        s12 s12Var = this.a;
-        k12 k12Var = s12Var.v2;
-        if (k12Var == s12Var.k2) {
-            k12Var.invalidate();
+    @Override // uv3
+    public final void c() {
+        this.h0.M1.invalidate();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        if (this.d0) {
+            gv3 editText = this.h0.N1.getEditText();
+            editText.setOffsetY(editText.getOffsetY() - ((this.f0 - editText.getScrollY()) + (this.e0 - editText.getMeasuredHeight())));
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(editText.getOffsetY(), 0.0f);
+            ofFloat.addUpdateListener(new kk(this, editText, (byte) 8));
+            ValueAnimator valueAnimator = this.g0;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+            }
+            this.g0 = ofFloat;
+            ofFloat.setDuration(200L);
+            ofFloat.setInterpolator(q53.f);
+            ofFloat.start();
+            this.d0 = false;
         }
+        super.dispatchDraw(canvas);
+    }
+
+    @Override // uv3
+    public final void f() {
+        super/*jy*/.dismiss();
+    }
+
+    @Override // uv3
+    public final void g() {
+        super.g();
+        x34 emojiView = getEmojiView();
+        if (emojiView != null) {
+            emojiView.x0 = false;
+            emojiView.x2 = false;
+            emojiView.setShouldDrawBackground(false);
+            emojiView.setBottomInset(this.h0.T.e);
+        }
+    }
+
+    @Override // uv3
+    public final void j(ActionMode actionMode, Menu menu) {
+        e eVar = this.h0.k1;
+        if (eVar instanceof ov1) {
+            ov1.D6(menu, ((ov1) eVar).h, true, true, true, true);
+        }
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        j22 j22Var = this.h0;
+        g12 g12Var = j22Var.N1;
+        if (!j22Var.A2) {
+            if (motionEvent.getX() <= g12Var.getEditText().getLeft() || motionEvent.getX() >= g12Var.getEditText().getRight() || motionEvent.getY() <= g12Var.getEditText().getTop() || motionEvent.getY() >= g12Var.getEditText().getBottom()) {
+                j22Var.A0(g12Var.getEditText(), false);
+            } else {
+                j22Var.A0(g12Var.getEditText(), true);
+            }
+        }
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.h0.l1();
+    }
+
+    @Override // uv3
+    public final void r() {
+        this.h0.i1();
+    }
+
+    @Override // uv3
+    public final void t(int i, int i2) {
+        j22 j22Var = this.h0;
+        d12 d12Var = j22Var.M1;
+        boolean z = false;
+        if (TextUtils.isEmpty(getEditText().getText())) {
+            getEditText().animate().cancel();
+            getEditText().setOffsetY(0.0f);
+            this.d0 = false;
+        } else {
+            this.d0 = true;
+            this.e0 = getEditText().getMeasuredHeight();
+            this.f0 = getEditText().getScrollY();
+            invalidate();
+        }
+        if (!j22Var.h1) {
+            if (i2 > 2 && !TextUtils.isEmpty(getEditText().getText().toString().trim())) {
+                z = true;
+            }
+            j22Var.Z0(z);
+        }
+        j22Var.a3 = d12Var.getTop() + j22Var.o3.a + j22Var.Z2;
+        d12Var.invalidate();
+        j22Var.l1();
+    }
+
+    @Override // uv3
+    public final void x() {
+        this.h0.q3 = true;
     }
 }

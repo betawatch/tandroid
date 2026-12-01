@@ -1,160 +1,50 @@
 // default package
 
-import android.os.SystemClock;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewConfiguration;
+import android.content.Context;
+import j$.util.DesugarCollections;
+import j$.util.Objects;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.Callable;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class xp4 implements View.OnTouchListener, View.OnAttachStateChangeListener {
-    public final float a;
-    public final int b;
-    public final int c;
-    public final View d;
-    public wp4 e;
-    public wp4 f;
-    public boolean h;
-    public int n;
-    public final int[] r = new int[2];
+public final class xp4 implements Callable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ Context c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ Object e;
 
-    public xp4(View view) {
-        this.d = view;
-        view.setLongClickable(true);
-        view.addOnAttachStateChangeListener(this);
-        this.a = ViewConfiguration.get(view.getContext()).getScaledTouchSlop();
-        int tapTimeout = ViewConfiguration.getTapTimeout();
-        this.b = tapTimeout;
-        this.c = (ViewConfiguration.getLongPressTimeout() + tapTimeout) / 2;
+    public /* synthetic */ xp4(String str, Context context, Object obj, int i, byte b) {
+        this.a = b;
+        this.b = str;
+        this.c = context;
+        this.e = obj;
+        this.d = i;
     }
 
-    public final void a() {
-        wp4 wp4Var = this.f;
-        View view = this.d;
-        if (wp4Var != null) {
-            view.removeCallbacks(wp4Var);
-        }
-        wp4 wp4Var2 = this.e;
-        if (wp4Var2 != null) {
-            view.removeCallbacks(wp4Var2);
-        }
-    }
-
-    public abstract hoa b();
-
-    public abstract boolean c();
-
-    public boolean d() {
-        hoa b = b();
-        if (b == null || !b.a()) {
-            return true;
-        }
-        b.dismiss();
-        return true;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:16:0x0057, code lost:
-    
-        if (r14 != false) goto L21;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:35:0x0076, code lost:
-    
-        if (r4 != 3) goto L53;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:50:0x00f4  */
-    @Override // android.view.View.OnTouchListener
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        boolean z;
-        is3 d;
-        boolean z2 = this.h;
-        View view2 = this.d;
-        if (z2) {
-            hoa b = b();
-            if (b != null && b.a() && (d = b.d()) != null && d.isShown()) {
-                MotionEvent obtainNoHistory = MotionEvent.obtainNoHistory(motionEvent);
-                int[] iArr = this.r;
-                view2.getLocationOnScreen(iArr);
-                obtainNoHistory.offsetLocation(iArr[0], iArr[1]);
-                d.getLocationOnScreen(iArr);
-                obtainNoHistory.offsetLocation(-iArr[0], -iArr[1]);
-                boolean b2 = d.b(this.n, obtainNoHistory);
-                obtainNoHistory.recycle();
-                int actionMasked = motionEvent.getActionMasked();
-                boolean z3 = (actionMasked == 1 || actionMasked == 3) ? false : true;
-                if (b2) {
+    @Override // java.util.concurrent.Callable
+    public final Object call() {
+        byte b = this.a;
+        int i = this.d;
+        Object obj = this.e;
+        Context context = this.c;
+        String str = this.b;
+        switch (b) {
+            case 0:
+                Object[] objArr = {(up4) obj};
+                ArrayList arrayList = new ArrayList(1);
+                Object obj2 = objArr[0];
+                Objects.requireNonNull(obj2);
+                arrayList.add(obj2);
+                return aq4.b(str, context, DesugarCollections.unmodifiableList(arrayList), i);
+            default:
+                try {
+                    return aq4.b(str, context, (List) obj, i);
+                } catch (Throwable unused) {
+                    return new zp4(-3);
                 }
-            }
-            if (d()) {
-                z = false;
-            }
-            z = true;
-        } else {
-            if (view2.isEnabled()) {
-                int actionMasked2 = motionEvent.getActionMasked();
-                if (actionMasked2 != 0) {
-                    if (actionMasked2 != 1) {
-                        if (actionMasked2 == 2) {
-                            int findPointerIndex = motionEvent.findPointerIndex(this.n);
-                            if (findPointerIndex >= 0) {
-                                float x = motionEvent.getX(findPointerIndex);
-                                float y = motionEvent.getY(findPointerIndex);
-                                float f = this.a;
-                                float f2 = -f;
-                                if (x < f2 || y < f2 || x >= (view2.getRight() - view2.getLeft()) + f || y >= (view2.getBottom() - view2.getTop()) + f) {
-                                    a();
-                                    view2.getParent().requestDisallowInterceptTouchEvent(true);
-                                    if (c()) {
-                                        z = true;
-                                        if (z) {
-                                            long uptimeMillis = SystemClock.uptimeMillis();
-                                            MotionEvent obtain = MotionEvent.obtain(uptimeMillis, uptimeMillis, 3, 0.0f, 0.0f, 0);
-                                            view2.onTouchEvent(obtain);
-                                            obtain.recycle();
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    a();
-                } else {
-                    this.n = motionEvent.getPointerId(0);
-                    wp4 wp4Var = this.e;
-                    if (wp4Var == null) {
-                        wp4Var = new wp4(this, (byte) 0);
-                        this.e = wp4Var;
-                    }
-                    view2.postDelayed(wp4Var, this.b);
-                    wp4 wp4Var2 = this.f;
-                    if (wp4Var2 == null) {
-                        wp4Var2 = new wp4(this, (byte) 1);
-                        this.f = wp4Var2;
-                    }
-                    view2.postDelayed(wp4Var2, this.c);
-                }
-            }
-            z = false;
-            if (z) {
-            }
         }
-        this.h = z;
-        return z || z2;
-    }
-
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewDetachedFromWindow(View view) {
-        this.h = false;
-        this.n = -1;
-        wp4 wp4Var = this.e;
-        if (wp4Var != null) {
-            this.d.removeCallbacks(wp4Var);
-        }
-    }
-
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewAttachedToWindow(View view) {
     }
 }

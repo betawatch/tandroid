@@ -1,147 +1,110 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Canvas;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class mp8 extends wo8 {
-    public final ArrayList L2;
+public final class mp8 extends LinearLayout {
+    public int a;
+    public final TextView b;
+    public final t96 c;
+    public LinearLayout d;
+    public final dz7 e;
+    public final ViewGroup f;
+    public boolean h;
+    public final /* synthetic */ np8 n;
 
-    public mp8(e eVar, int i, ArrayList arrayList, trb trbVar) {
-        super(eVar, i, null, null, null, trbVar);
-        ArrayList arrayList2 = new ArrayList();
-        this.L2 = arrayList2;
-        arrayList2.addAll(arrayList);
-        g1();
-        this.T0 = false;
-        this.v0 = false;
-        this.t0 = 0;
-        n8 n8Var = new n8(getContext(), this.J0);
-        n8Var.setOnClickListener(new tt7(this, (byte) 27));
-        n8Var.setCloseStyle(true);
-        this.b.addView(n8Var, rwe.d(-1, 64.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
-        ra9 ra9Var = this.n1;
-        int i2 = this.u0;
-        ra9Var.setPadding(i2, 0, i2, hl.M(64.0f));
-        Context context = getContext();
-        int i3 = lp8.f;
-        FrameLayout frameLayout = new FrameLayout(context);
-        frameLayout.setClipChildren(false);
-        FrameLayout frameLayout2 = new FrameLayout(context);
-        frameLayout2.setClipChildren(false);
-        if (arrayList2.size() == 1) {
-            frameLayout.addView(frameLayout2, rwe.d(-1, 94.0f, 0, 0.0f, 0.0f, 0.0f, 0.0f));
-            lp8 lp8Var = new lp8(context, 47.0f);
-            lp8Var.d = false;
-            TLRPC.User user = (TLRPC.User) arrayList2.get(0);
-            rb0 rb0Var = lp8Var.e;
-            rb0Var.q(user);
-            lp8Var.a.g(user, rb0Var);
-            frameLayout2.addView(lp8Var, 0, rwe.e(94, 94, 17));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r12v0, types: [android.view.View, android.view.ViewGroup, android.widget.LinearLayout, mp8] */
+    /* JADX WARN: Type inference failed for: r15v10, types: [uq8] */
+    /* JADX WARN: Type inference failed for: r15v9, types: [bp8] */
+    /* JADX WARN: Type inference failed for: r3v5, types: [clc] */
+    public mp8(np8 np8Var, Context context, int i) {
+        super(context);
+        wg0 wg0Var;
+        this.n = np8Var;
+        byte b = 1;
+        setOrientation(1);
+        jq8 jq8Var = (jq8) np8Var.j1.get(i);
+        byte b2 = jq8Var.a;
+        byte b3 = 0;
+        if (b2 == 0) {
+            wg0 zq3Var = new zq3(context, np8Var.H0);
+            zq3Var.b.setOnScrollListener(new gp8(np8Var, b));
+            wg0Var = zq3Var;
+        } else if (b2 == 14 || b2 == 28) {
+            wg0 ta4Var = new ta4(b2 == 28 ? 1 : 0, np8Var.H0, context);
+            ta4Var.b.setOnScrollListener(new gp8(np8Var, b3));
+            wg0Var = ta4Var;
         } else {
-            frameLayout.addView(frameLayout2, rwe.d(-1, 83.0f, 0, 0.0f, 0.0f, 0.0f, 0.0f));
-            int i4 = 0;
-            for (int i5 = 0; i5 < arrayList2.size(); i5++) {
-                TLRPC.User user2 = (TLRPC.User) arrayList2.get(i5);
-                lp8 lp8Var2 = new lp8(context, 41.5f);
-                rb0 rb0Var2 = lp8Var2.e;
-                rb0Var2.q(user2);
-                lp8Var2.a.g(user2, rb0Var2);
-                frameLayout2.addView(lp8Var2, 0, rwe.e(83, 83, 17));
-                lp8Var2.setTranslationX(hl.M(29.0f) * (-i5));
-                if (i5 == 0 && arrayList2.size() > 3) {
-                    kp8 kp8Var = lp8Var2.b;
-                    kp8Var.setAlpha(1.0f);
-                    kp8Var.b = arrayList2.size() - 3;
-                }
-                i4++;
-                if (i5 == 2) {
-                    break;
-                }
-            }
-            frameLayout.setTranslationX((i4 - 1) * hl.M(14.5f));
+            wg0Var = b2 == 5 ? new hp8(context, np8Var.a) : b2 == 10 ? new bp8(context, np8Var.H0) : new clc(context, np8Var.s1, np8Var.a, jq8Var.a, np8Var.H0);
         }
-        this.w2 = frameLayout;
-        J();
+        this.f = wg0Var;
+        addView(wg0Var);
+        this.e = wg0Var;
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setGravity(1);
+        int i2 = ctb.j5;
+        of4.x(textView, i2, np8Var.H0, 1, 20.0f);
+        addView(textView, uxe.d(-1, -2.0f, 0, 21.0f, 20.0f, 21.0f, 0.0f));
+        t96 t96Var = new t96(context, null);
+        this.c = t96Var;
+        t96Var.setGravity(1);
+        t96Var.setTextSize(1, 15.0f);
+        aub.X(t96Var, i2, np8Var.H0);
+        if (!np8Var.u1) {
+            t96Var.setLines(2);
+        }
+        addView(t96Var, uxe.t(-1, -2, 1, 21, 10, 21, 16));
+        setImportantForAccessibility(2);
+        setClipChildren(false);
     }
 
-    public static void h1(ArrayList arrayList) {
-        e Q = LaunchActivity.Q();
-        if (Q == null) {
-            return;
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view != this.f) {
+            return super.drawChild(canvas, view, j);
         }
-        mp8 mp8Var = new mp8(Q, wec.t0, arrayList, Q.getResourceProvider());
-        mp8Var.E2 = true;
-        mp8Var.F2 = true;
-        mp8Var.show();
+        if (view instanceof wg0) {
+            setTranslationY(0.0f);
+            return super.drawChild(canvas, view, j);
+        }
+        setTranslationY(this.n.B1);
+        canvas.save();
+        canvas.clipRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.restore();
+        return drawChild;
     }
 
-    @Override // wo8
-    public final void Z0(int i, View view) {
-        if (i == 0) {
-            view.setOutlineProvider(new yi((byte) 11));
-            view.setClipToOutline(true);
-            vsb.h(xrb.a7, this.J0, view);
-            ((ViewGroup.MarginLayoutParams) view.getLayoutParams()).topMargin = -hl.M(6.0f);
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        TextView textView = this.b;
+        textView.setVisibility(0);
+        ViewGroup viewGroup = this.f;
+        boolean z = viewGroup instanceof wg0;
+        np8 np8Var = this.n;
+        if (z) {
+            ((wg0) viewGroup).setTopOffset(np8Var.B1);
         }
-    }
-
-    @Override // wo8
-    public final void a1(lsb lsbVar) {
-        View view = this.w2;
-        ArrayList arrayList = this.L2;
-        lsbVar.addView(view, rwe.k(0.0f, arrayList.size() == 1 ? 28.0f : 34.0f, 0.0f, arrayList.size() == 1 ? 9.0f : 14.0f, -1, arrayList.size() == 1 ? 94 : 83));
-    }
-
-    @Override // wo8
-    public final void f1(boolean z) {
-        String a0;
-        this.J2[0].setTextSize(1, 20.0f);
-        this.K2.setPadding(hl.M(30.0f), 0, hl.M(30.0f), 0);
-        this.K2.setLineSpacing(hl.M(2.0f), 1.0f);
-        v86 v86Var = this.J2[0];
-        ArrayList arrayList = this.L2;
-        v86Var.setText(xd6.J0(arrayList.size(), "GiftPremiumGiftsSent"));
-        ((ViewGroup.MarginLayoutParams) this.K2.getLayoutParams()).bottomMargin = hl.M(16.0f);
-        ((ViewGroup.MarginLayoutParams) this.K2.getLayoutParams()).topMargin = hl.M(4.0f);
-        int size = arrayList.size();
-        if (size == 1) {
-            a0 = xd6.a0(null, null, 2131749434, xd6.a0(null, null, 2131749436, jfc.k((TLRPC.User) arrayList.get(0), true)));
-        } else if (size == 2) {
-            a0 = xd6.a0("GiftPremiumUsersPurchasedManyZero", null, 2131749434, xd6.a0("GiftPremiumUsersTwo", null, 2131749429, jfc.k((TLRPC.User) arrayList.get(0), true), jfc.k((TLRPC.User) arrayList.get(1), true)));
-        } else if (size != 3) {
-            a0 = xd6.G(arrayList.size() - 3, "GiftPremiumUsersPurchasedMany", xd6.a0("GiftPremiumUsersThree", null, 2131749430, jfc.k((TLRPC.User) arrayList.get(0), true), jfc.k((TLRPC.User) arrayList.get(1), true), jfc.k((TLRPC.User) arrayList.get(2), true)));
-        } else {
-            a0 = xd6.a0("GiftPremiumUsersPurchasedManyZero", null, 2131749434, xd6.a0("GiftPremiumUsersThree", null, 2131749430, jfc.k((TLRPC.User) arrayList.get(0), true), jfc.k((TLRPC.User) arrayList.get(1), true), jfc.k((TLRPC.User) arrayList.get(2), true)));
+        viewGroup.getLayoutParams().height = np8Var.p1;
+        t96 t96Var = this.c;
+        t96Var.setVisibility(0);
+        ((ViewGroup.MarginLayoutParams) viewGroup.getLayoutParams()).bottomMargin = 0;
+        super.onMeasure(i, i2);
+        if (this.h) {
+            viewGroup.getLayoutParams().height = getMeasuredHeight() - gl.M(16.0f);
+            ((ViewGroup.MarginLayoutParams) viewGroup.getLayoutParams()).bottomMargin = gl.M(16.0f);
+            textView.setVisibility(8);
+            t96Var.setVisibility(8);
+            super.onMeasure(i, i2);
         }
-        this.K2.setText(hl.T2(a0));
-        this.K2.append("\n");
-        this.K2.append("\n");
-        int size2 = arrayList.size();
-        v86 v86Var2 = this.K2;
-        if (size2 == 1) {
-            v86Var2.append(hl.T2(xd6.a0("GiftPremiumGiftsSentStatusForUser", null, 2131749449, jfc.k((TLRPC.User) arrayList.get(0), true))));
-        } else {
-            v86Var2.append(hl.T2(xd6.M0(2131749450, "GiftPremiumGiftsSentStatus")));
-        }
-    }
-
-    @Override // wo8
-    public final void g1() {
-        this.a2 = 1;
-        this.b2 = 0;
-        this.e2 = 1;
-        int size = this.S1.size();
-        int i = 1 + size;
-        this.f2 = i;
-        this.a2 = size + 2;
-        this.i2 = i;
     }
 }

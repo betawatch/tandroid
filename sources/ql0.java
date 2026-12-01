@@ -1,74 +1,71 @@
 // default package
 
+import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.Rect;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class ql0 extends ol0 {
-    public final /* synthetic */ trb s;
+public final class ql0 extends ezd {
+    public final Paint a = new Paint(1);
+    public final Paint b;
+    public final /* synthetic */ ul0 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ql0(trb trbVar, trb trbVar2) {
-        super(trbVar);
-        this.s = trbVar2;
+    public ql0(ul0 ul0Var) {
+        this.c = ul0Var;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        paint.setColor(0);
     }
 
-    @Override // ol0, bl0
-    public final int X() {
-        int a = a(this.c);
-        trb trbVar = this.s;
-        if (!xrb.g1(trbVar) || Color.alpha(xrb.v0(xrb.wa, trbVar)) == 0) {
-            return a;
+    @Override // ezd
+    public final void b(Canvas canvas, c25 c25Var) {
+        ul0 ul0Var = this.c;
+        tl0 tl0Var = ul0Var.S;
+        int i = ul0Var.c;
+        if (i != 0) {
+            int p1 = ctb.p1(i / 255.0f, ul0Var.y);
+            if (Color.alpha(ul0Var.x) > 0 && i == 255) {
+                float f = ul0Var.X;
+                if (f > 0.0f) {
+                    float f2 = ul0Var.V;
+                    float f3 = ul0Var.W;
+                    int p12 = ctb.p1(f, ul0Var.x);
+                    Paint paint = this.b;
+                    paint.setShadowLayer(f2, 0.0f, f3, p12);
+                    tl0Var.d(canvas, paint, ul0Var.U);
+                }
+            }
+            Rect rect = tl0Var.m;
+            float f4 = rect.left;
+            float f5 = ul0Var.d;
+            float f6 = f4 + f5;
+            float f7 = rect.top;
+            float f8 = ul0Var.e;
+            float f9 = f7 + f8;
+            float f10 = rect.right;
+            float f11 = f10 + f5;
+            float f12 = rect.bottom;
+            float f13 = f12 + f8;
+            boolean z = i != 255;
+            if (z) {
+                canvas.saveLayerAlpha(f4, f7, f10, f12, i);
+            }
+            canvas.save();
+            canvas.clipPath(tl0Var.k);
+            canvas.translate(rect.left, rect.top);
+            canvas.translate(-f6, -f9);
+            c25Var.e(f6, f9, f11, f13, canvas);
+            canvas.restore();
+            if (Color.alpha(p1) > 0) {
+                Paint paint2 = this.a;
+                paint2.setColor(p1);
+                tl0Var.c(canvas, paint2);
+            }
+            if (z) {
+                canvas.restore();
+            }
         }
-        return 0;
-    }
-
-    @Override // ol0
-    public final float b() {
-        return xrb.g1(this.s) ? hl.O(1.0f) : this.r;
-    }
-
-    @Override // ol0
-    public final float c() {
-        return xrb.g1(this.s) ? hl.O(2.25f) : this.n;
-    }
-
-    @Override // ol0, bl0
-    public final float m1() {
-        return hl.O(0.6f);
-    }
-
-    @Override // ol0, bl0
-    public final int p0() {
-        trb trbVar = this.s;
-        if (xrb.g1(trbVar)) {
-            return xrb.v0(xrb.wa, trbVar);
-        }
-        return 0;
-    }
-
-    @Override // ol0, bl0
-    public final int p1() {
-        trb trbVar = this.s;
-        if (xrb.g1(trbVar)) {
-            return xrb.v0(xrb.ya, trbVar);
-        }
-        return 0;
-    }
-
-    @Override // ol0, bl0
-    public final int x0() {
-        int a = a(this.d);
-        trb trbVar = this.s;
-        if (!xrb.g1(trbVar) || Color.alpha(xrb.v0(xrb.wa, trbVar)) == 0) {
-            return a;
-        }
-        return 0;
-    }
-
-    @Override // ol0, bl0
-    public final int x1() {
-        trb trbVar = this.s;
-        return xrb.g1(trbVar) ? xrb.v0(xrb.xa, trbVar) : a(this.b);
     }
 }

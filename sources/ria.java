@@ -1,14 +1,57 @@
 // default package
 
-import androidx.datastore.core.NativeSharedCounter;
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import android.view.View;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class ria {
-    public static final NativeSharedCounter b = new NativeSharedCounter();
-    public final long a;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class ria implements View.OnTouchListener {
+    public final /* synthetic */ byte a;
+    public final Rect b;
+    public final /* synthetic */ ija c;
 
-    public ria(long j) {
-        this.a = j;
+    public ria(ija ijaVar, byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.c = ijaVar;
+                this.b = new Rect();
+                break;
+            default:
+                this.c = ijaVar;
+                this.b = new Rect();
+                break;
+        }
+    }
+
+    @Override // android.view.View.OnTouchListener
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        m8 m8Var;
+        m8 m8Var2;
+        byte b = this.a;
+        ija ijaVar = this.c;
+        Rect rect = this.b;
+        switch (b) {
+            case 0:
+                if (motionEvent.getActionMasked() == 0 && (m8Var = ijaVar.A2) != null && m8Var.isShowing()) {
+                    view.getHitRect(rect);
+                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                        ijaVar.A2.d(true);
+                        break;
+                    }
+                }
+                break;
+            default:
+                if (motionEvent.getActionMasked() == 0 && (m8Var2 = ijaVar.A2) != null && m8Var2.isShowing()) {
+                    view.getHitRect(rect);
+                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                        ijaVar.A2.d(true);
+                        break;
+                    }
+                }
+                break;
+        }
+        return false;
     }
 }

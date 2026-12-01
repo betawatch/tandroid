@@ -1,245 +1,154 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import org.telegram.ui.Components.FragmentContextView;
+import android.R;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.text.StaticLayout;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class sq4 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ FragmentContextView b;
+public final class sq4 {
+    public final yc2 a;
+    public final h51 d;
+    public int f;
+    public rf0 g;
+    public be6 h;
+    public final Path b = new Path();
+    public final Rect c = new Rect();
+    public final RectF e = new RectF();
 
-    public /* synthetic */ sq4(FragmentContextView fragmentContextView, byte b) {
-        this.a = b;
-        this.b = fragmentContextView;
+    public sq4(yc2 yc2Var) {
+        this.a = yc2Var;
+        this.d = new h51(yc2Var, 0.8f, 1.4f);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        FragmentContextView fragmentContextView = this.b;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = fragmentContextView.f;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    fragmentContextView.f = null;
-                    break;
-                }
-                break;
-            case 1:
-                fragmentContextView.u0.e();
-                AnimatorSet animatorSet2 = fragmentContextView.f;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    fragmentContextView.setVisibility(8);
-                    zq4 zq4Var = fragmentContextView.p0;
-                    if (zq4Var != null) {
-                        ((zia) zq4Var).b(false);
-                    }
-                    fragmentContextView.f = null;
-                    if (fragmentContextView.x0) {
-                        fragmentContextView.e(false);
-                    } else if (fragmentContextView.w0) {
-                        fragmentContextView.a(false);
-                    } else if (fragmentContextView.y0) {
-                        fragmentContextView.g(false);
-                    } else if (fragmentContextView.z0) {
-                        fragmentContextView.c(false);
-                    }
-                    fragmentContextView.x0 = false;
-                    fragmentContextView.w0 = false;
-                    fragmentContextView.y0 = false;
-                    fragmentContextView.z0 = false;
-                    break;
-                }
-                break;
-            case 2:
-                fragmentContextView.u0.e();
-                AnimatorSet animatorSet3 = fragmentContextView.f;
-                if (animatorSet3 != null && animatorSet3.equals(animator)) {
-                    zq4 zq4Var2 = fragmentContextView.p0;
-                    if (zq4Var2 != null) {
-                        ((zia) zq4Var2).b(false);
-                    }
-                    fragmentContextView.f = null;
-                    if (fragmentContextView.x0) {
-                        fragmentContextView.e(false);
-                    } else if (fragmentContextView.w0) {
-                        fragmentContextView.a(false);
-                    } else if (fragmentContextView.y0) {
-                        fragmentContextView.g(false);
-                    } else if (fragmentContextView.z0) {
-                        fragmentContextView.c(false);
-                    }
-                    fragmentContextView.x0 = false;
-                    fragmentContextView.w0 = false;
-                    fragmentContextView.y0 = false;
-                    fragmentContextView.z0 = false;
-                    break;
-                }
-                break;
-            case 3:
-                fragmentContextView.u0.e();
-                AnimatorSet animatorSet4 = fragmentContextView.f;
-                if (animatorSet4 != null && animatorSet4.equals(animator)) {
-                    fragmentContextView.setVisibility(8);
-                    fragmentContextView.f = null;
-                    if (fragmentContextView.x0) {
-                        fragmentContextView.e(false);
-                    } else if (fragmentContextView.w0) {
-                        fragmentContextView.a(false);
-                    } else if (fragmentContextView.y0) {
-                        fragmentContextView.g(false);
-                    } else if (fragmentContextView.z0) {
-                        fragmentContextView.c(false);
-                    }
-                    fragmentContextView.x0 = false;
-                    fragmentContextView.w0 = false;
-                    fragmentContextView.y0 = false;
-                    fragmentContextView.z0 = false;
-                    break;
-                }
-                break;
-            case 4:
-                fragmentContextView.u0.e();
-                AnimatorSet animatorSet5 = fragmentContextView.f;
-                if (animatorSet5 != null && animatorSet5.equals(animator)) {
-                    zq4 zq4Var3 = fragmentContextView.p0;
-                    if (zq4Var3 != null) {
-                        ((zia) zq4Var3).b(false);
-                    }
-                    fragmentContextView.f = null;
-                    if (fragmentContextView.x0) {
-                        fragmentContextView.e(false);
-                    } else if (fragmentContextView.w0) {
-                        fragmentContextView.a(false);
-                    } else if (fragmentContextView.y0) {
-                        fragmentContextView.g(false);
-                    } else if (fragmentContextView.z0) {
-                        fragmentContextView.c(false);
-                    }
-                    fragmentContextView.x0 = false;
-                    fragmentContextView.w0 = false;
-                    fragmentContextView.y0 = false;
-                    fragmentContextView.z0 = false;
-                    break;
-                }
-                break;
-            case 5:
-                fragmentContextView.u0.e();
-                AnimatorSet animatorSet6 = fragmentContextView.f;
-                if (animatorSet6 != null && animatorSet6.equals(animator)) {
-                    fragmentContextView.setVisibility(8);
-                    fragmentContextView.f = null;
-                    if (fragmentContextView.x0) {
-                        fragmentContextView.e(false);
-                    } else if (fragmentContextView.w0) {
-                        fragmentContextView.a(false);
-                    } else if (fragmentContextView.y0) {
-                        fragmentContextView.g(false);
-                    } else if (fragmentContextView.z0) {
-                        fragmentContextView.c(false);
-                    }
-                    fragmentContextView.x0 = false;
-                    fragmentContextView.w0 = false;
-                    fragmentContextView.y0 = false;
-                    fragmentContextView.z0 = false;
-                    break;
-                }
-                break;
-            case 6:
-                fragmentContextView.u0.e();
-                AnimatorSet animatorSet7 = fragmentContextView.f;
-                if (animatorSet7 != null && animatorSet7.equals(animator)) {
-                    fragmentContextView.T = false;
-                    fragmentContextView.f = null;
-                    fragmentContextView.e(false);
-                    break;
-                }
-                break;
-            case 7:
-                fragmentContextView.v0.e();
-                AnimatorSet animatorSet8 = fragmentContextView.f;
-                if (animatorSet8 != null && animatorSet8.equals(animator)) {
-                    fragmentContextView.f = null;
-                }
-                if (fragmentContextView.x0) {
-                    fragmentContextView.e(false);
-                } else if (fragmentContextView.w0) {
-                    fragmentContextView.a(false);
-                } else if (fragmentContextView.y0) {
-                    fragmentContextView.g(false);
-                } else if (fragmentContextView.z0) {
-                    fragmentContextView.c(false);
-                }
-                fragmentContextView.x0 = false;
-                fragmentContextView.w0 = false;
-                fragmentContextView.y0 = false;
-                fragmentContextView.z0 = false;
-                fragmentContextView.n();
-                break;
-            case 8:
-                fragmentContextView.u0.e();
-                AnimatorSet animatorSet9 = fragmentContextView.f;
-                if (animatorSet9 != null && animatorSet9.equals(animator)) {
-                    fragmentContextView.setVisibility(8);
-                    fragmentContextView.f = null;
-                    if (fragmentContextView.x0) {
-                        fragmentContextView.e(false);
-                    } else if (fragmentContextView.w0) {
-                        fragmentContextView.a(false);
-                    } else if (fragmentContextView.y0) {
-                        fragmentContextView.g(false);
-                    } else if (fragmentContextView.z0) {
-                        fragmentContextView.c(false);
-                    }
-                    fragmentContextView.x0 = false;
-                    fragmentContextView.w0 = false;
-                    fragmentContextView.y0 = false;
-                    fragmentContextView.z0 = false;
-                    break;
-                }
-                break;
-            case 9:
-                fragmentContextView.u0.e();
-                AnimatorSet animatorSet10 = fragmentContextView.f;
-                if (animatorSet10 != null && animatorSet10.equals(animator)) {
-                    fragmentContextView.T = false;
-                    fragmentContextView.f = null;
-                    fragmentContextView.a(false);
-                    break;
-                }
-                break;
-            case 10:
-                fragmentContextView.v0.e();
-                AnimatorSet animatorSet11 = fragmentContextView.f;
-                if (animatorSet11 != null && animatorSet11.equals(animator)) {
-                    fragmentContextView.f = null;
-                }
-                if (fragmentContextView.x0) {
-                    fragmentContextView.e(false);
-                } else if (fragmentContextView.w0) {
-                    fragmentContextView.a(false);
-                } else if (fragmentContextView.y0) {
-                    fragmentContextView.g(false);
-                } else if (fragmentContextView.z0) {
-                    fragmentContextView.c(false);
-                }
-                fragmentContextView.x0 = false;
-                fragmentContextView.w0 = false;
-                fragmentContextView.y0 = false;
-                fragmentContextView.z0 = false;
-                fragmentContextView.n();
-                break;
-            default:
-                AnimatorSet animatorSet12 = fragmentContextView.f;
-                if (animatorSet12 != null && animatorSet12.equals(animator)) {
-                    fragmentContextView.setVisibility(8);
-                    fragmentContextView.f = null;
-                    break;
-                }
-                break;
+    public final void a(Canvas canvas, boolean z) {
+        canvas.save();
+        canvas.clipPath(this.b);
+        rf0 rf0Var = this.g;
+        Rect rect = this.c;
+        if (rf0Var != null) {
+            rf0Var.setBounds(rect);
+            this.g.draw(canvas);
         }
+        be6 be6Var = this.h;
+        if (z) {
+            if (be6Var == null) {
+                be6 be6Var2 = new be6();
+                this.h = be6Var2;
+                be6Var2.D = true;
+            } else if (be6Var.c() || this.h.d()) {
+                be6 be6Var3 = this.h;
+                be6Var3.b = -1L;
+                be6Var3.c = -1L;
+            }
+        } else if (be6Var != null && !be6Var.d() && !this.h.c()) {
+            this.h.a();
+        }
+        canvas.restore();
+        be6 be6Var4 = this.h;
+        if (be6Var4 == null || be6Var4.c()) {
+            return;
+        }
+        this.h.l(this.b);
+        this.h.g(ctb.p1(0.7f, this.f), ctb.p1(1.3f, this.f), ctb.p1(1.5f, this.f), ctb.p1(2.0f, this.f));
+        this.h.setBounds(rect);
+        canvas.save();
+        this.h.draw(canvas);
+        canvas.restore();
+        this.a.invalidate();
+    }
+
+    public final void b(StaticLayout[] staticLayoutArr, boolean z) {
+        float M;
+        int M2 = gl.M(4.0f) + (((int) ctb.X2.getTextSize()) << 1);
+        float max = Math.max(0, Math.min(6, vja.U0) - 1);
+        float min = Math.min(9, vja.U0);
+        float min2 = Math.min(3, vja.U0);
+        float f = -gl.M(m00.B(min, 9.0f, 2.66f, 4.0f));
+        float f2 = -gl.M(3.0f);
+        float M3 = gl.M(5.0f) + M2;
+        float lineWidth = staticLayoutArr[0].getLineWidth(0) + gl.M(r1);
+        float lineWidth2 = staticLayoutArr[1].getLineWidth(0) + gl.M(r1);
+        this.b.rewind();
+        if (!z) {
+            max = vja.U0 / 2.0f;
+        }
+        float M4 = gl.M(max) << 1;
+        RectF rectF = this.e;
+        rectF.set(f, f2, f + M4, M4 + f2);
+        this.b.arcTo(rectF, 180.0f, 90.0f);
+        float f3 = lineWidth - lineWidth2;
+        float max2 = Math.abs(f3) < ((float) gl.M(min2 + min)) ? Math.max(lineWidth, lineWidth2) : lineWidth;
+        if (Math.abs(f3) > gl.M(r14)) {
+            float M5 = gl.M(min2) << 1;
+            if (lineWidth < lineWidth2) {
+                float A = of4.A(M3, f2, 0.45f, f2);
+                M = gl.M(min) << 1;
+                rectF.set(max2 - M, f2, max2, f2 + M);
+                this.b.arcTo(rectF, 270.0f, 90.0f);
+                rectF.set(lineWidth, A - M5, M5 + lineWidth, A);
+                this.b.arcTo(rectF, 180.0f, -90.0f);
+                float f4 = lineWidth2 - (M3 - A);
+                rectF.set(f4, A, lineWidth2, M3);
+                this.b.arcTo(rectF, 270.0f, 90.0f);
+                rectF.set(f4, A, lineWidth2, M3);
+                this.b.arcTo(rectF, 0.0f, 90.0f);
+            } else {
+                float A2 = of4.A(M3, f2, 0.55f, f2);
+                float f5 = A2 - f2;
+                rectF.set(max2 - f5, f2, max2, A2);
+                this.b.arcTo(rectF, 270.0f, 90.0f);
+                M = gl.M(min) << 1;
+                rectF.set(lineWidth - f5, f2, lineWidth, A2);
+                this.b.arcTo(rectF, 0.0f, 90.0f);
+                rectF.set(lineWidth2, A2, lineWidth2 + M5, M5 + A2);
+                this.b.arcTo(rectF, 270.0f, -90.0f);
+                rectF.set(lineWidth2 - M, M3 - M, lineWidth2, M3);
+                this.b.arcTo(rectF, 0.0f, 90.0f);
+            }
+        } else {
+            M = gl.M(min) << 1;
+            float f6 = max2 - M;
+            rectF.set(f6, f2, max2, f2 + M);
+            this.b.arcTo(rectF, 270.0f, 90.0f);
+            rectF.set(f6, M3 - M, max2, M3);
+            this.b.arcTo(rectF, 0.0f, 90.0f);
+        }
+        rectF.set(f, M3 - M, M + f, M3);
+        this.b.arcTo(rectF, 90.0f, 90.0f);
+        this.b.close();
+        this.c.set((int) f, (int) f2, (int) Math.max(lineWidth, lineWidth2), (int) M3);
+    }
+
+    public final void c(int i) {
+        if (this.f != i) {
+            rf0 rf0Var = this.g;
+            if (rf0Var == null) {
+                this.g = ctb.f0(i, 2, -1);
+            } else {
+                ctb.F1(rf0Var, i, true);
+            }
+            this.g.setCallback(this.a);
+            this.f = i;
+        }
+    }
+
+    public final void d(boolean z) {
+        rf0 rf0Var;
+        Rect rect = this.c;
+        float centerX = rect.centerX();
+        float centerY = rect.centerY();
+        this.d.c(z);
+        if (z && (rf0Var = this.g) != null) {
+            rf0Var.setHotspot(centerX, centerY);
+        }
+        rf0 rf0Var2 = this.g;
+        if (rf0Var2 != null) {
+            rf0Var2.setState(z ? new int[]{R.attr.state_enabled, R.attr.state_pressed} : new int[0]);
+        }
+        this.a.invalidate();
     }
 }

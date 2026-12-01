@@ -1,132 +1,147 @@
 // default package
 
+import android.app.Activity;
 import android.content.Context;
+import android.view.KeyEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class vb extends zya {
-    public final /* synthetic */ byte r;
+public final class vb extends oec {
+    public final /* synthetic */ byte Q;
+    public final /* synthetic */ Object R;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ vb(Context context, byte b) {
-        super(context);
-        this.r = b;
+    public /* synthetic */ vb(KeyEvent.Callback callback, tb9 tb9Var, Context context, int i, lhc lhcVar, ysb ysbVar, byte b) {
+        super(tb9Var, context, i, 0, false, lhcVar, ysbVar);
+        this.Q = b;
+        this.R = callback;
     }
 
-    @Override // zya
-    public final void a() {
-        switch (this.r) {
-            case 0:
-                super.a();
-                yya yyaVar = this.a;
-                yyaVar.q = true;
-                yyaVar.J = false;
-                yyaVar.K = true;
-                yyaVar.H = true;
-                yyaVar.c();
-                break;
-            case 1:
-                super.a();
-                yya yyaVar2 = this.a;
-                yyaVar2.q = true;
-                yyaVar2.J = false;
-                yyaVar2.K = true;
-                yyaVar2.H = true;
-                yyaVar2.c();
-                break;
+    @Override // oec, bc9
+    public final void t(yc9 yc9Var, int i) {
+        oc6 oc6Var;
+        tc6 tc6Var;
+        switch (this.Q) {
             case 2:
-                yya yyaVar3 = this.a;
-                yyaVar3.q = true;
-                yyaVar3.J = false;
-                yyaVar3.H = true;
-                yyaVar3.I = true;
-                yyaVar3.k = hl.M(-14.0f);
-                yya yyaVar4 = this.a;
-                yyaVar4.x = (short) 2000;
-                yyaVar4.y = (short) 3000;
-                yyaVar4.r = (byte) 16;
-                yyaVar4.G = false;
-                yyaVar4.N = 28;
-                yyaVar4.P = xrb.Dk;
-                yyaVar4.c();
-                break;
-            case 3:
-                c35 c35Var = new c35(50);
-                this.a = c35Var;
-                c35Var.N = 100;
-                c35Var.L = false;
-                c35Var.G = false;
-                c35Var.J = true;
-                c35Var.H = true;
-                c35Var.I = false;
-                c35Var.r = (byte) 4;
-                c35Var.w = 0.98f;
-                c35Var.v = 0.98f;
-                c35Var.u = 0.98f;
-                c35Var.c();
-                break;
-            case 4:
-                yya yyaVar5 = this.a;
-                yyaVar5.q = true;
-                yyaVar5.J = false;
-                yyaVar5.H = true;
-                yyaVar5.I = true;
-                yyaVar5.k = hl.M(-14.0f);
-                yya yyaVar6 = this.a;
-                yyaVar6.x = (short) 2000;
-                yyaVar6.y = (short) 3000;
-                yyaVar6.r = (byte) 16;
-                yyaVar6.G = false;
-                yyaVar6.N = 28;
-                yyaVar6.P = xrb.Dk;
-                yyaVar6.c();
+                super.t(yc9Var, i);
+                k98 k98Var = (k98) this.R;
+                if (k98Var.E) {
+                    View view = yc9Var.a;
+                    if ((view instanceof oc6) && (tc6Var = (oc6Var = (oc6) view).L) != null && tc6Var.a == k98Var.y) {
+                        oc6Var.a();
+                        k98Var.E = false;
+                        break;
+                    }
+                }
                 break;
             default:
-                super.a();
-                yya yyaVar7 = this.a;
-                yyaVar7.q = true;
-                yyaVar7.J = false;
-                yyaVar7.K = true;
-                yyaVar7.H = true;
-                yyaVar7.c();
+                super.t(yc9Var, i);
                 break;
         }
     }
 
-    @Override // zya
-    public final int getStarsRectWidth() {
-        switch (this.r) {
+    @Override // oec, bc9
+    public final yc9 x(ViewGroup viewGroup, int i) {
+        ysb ysbVar;
+        ysb ysbVar2;
+        ysb ysbVar3;
+        ysb ysbVar4;
+        byte b = this.Q;
+        Object obj = this.R;
+        switch (b) {
             case 0:
-                return getMeasuredWidth();
+                bc bcVar = (bc) obj;
+                if (i != 42) {
+                    break;
+                } else {
+                    Activity parentActivity = bcVar.getParentActivity();
+                    int i2 = ctb.L6;
+                    ysbVar = ((e) bcVar).resourceProvider;
+                    mi5 mi5Var = new mi5(parentActivity, i2, 21, 0, false, ysbVar);
+                    mi5Var.setHeight(25);
+                    break;
+                }
             case 1:
-                return getMeasuredWidth();
-            case 2:
-            default:
-                return super.getStarsRectWidth();
+                bh1 bh1Var = (bh1) obj;
+                if (i != 42) {
+                    break;
+                } else {
+                    Activity parentActivity2 = bh1Var.getParentActivity();
+                    int i3 = ctb.L6;
+                    ysbVar2 = ((e) bh1Var).resourceProvider;
+                    mi5 mi5Var2 = new mi5(parentActivity2, i3, 21, 0, false, ysbVar2);
+                    mi5Var2.setHeight(25);
+                    break;
+                }
             case 3:
-                return getMeasuredWidth();
-        }
-    }
-
-    @Override // zya, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.r) {
-            case 2:
-                super.onMeasure(i, i2);
-                this.a.b.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight() - hl.M(52.0f));
-                break;
-            case 3:
-            default:
-                super.onMeasure(i, i2);
-                break;
+                hi9 hi9Var = (hi9) obj;
+                if (i != 0) {
+                    if (i != 42) {
+                        break;
+                    } else {
+                        break;
+                    }
+                } else {
+                    break;
+                }
             case 4:
-                super.onMeasure(i, i2);
-                this.a.b.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight() - hl.M(52.0f));
-                break;
+                l4b l4bVar = (l4b) obj;
+                if (i != 42) {
+                    break;
+                } else {
+                    Activity parentActivity3 = l4bVar.getParentActivity();
+                    int i4 = ctb.L6;
+                    ysbVar3 = ((e) l4bVar).resourceProvider;
+                    mi5 mi5Var3 = new mi5(parentActivity3, i4, 21, 0, false, ysbVar3);
+                    mi5Var3.setHeight(25);
+                    break;
+                }
             case 5:
-                super.onMeasure(i, i2);
-                this.a.b.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight() - hl.M(52.0f));
+                vmb vmbVar = (vmb) obj;
+                if (i != 42) {
+                    break;
+                } else {
+                    Activity parentActivity4 = vmbVar.getParentActivity();
+                    int i5 = ctb.L6;
+                    ysbVar4 = ((e) vmbVar).resourceProvider;
+                    mi5 mi5Var4 = new mi5(parentActivity4, i5, 21, 0, false, ysbVar4);
+                    mi5Var4.setHeight(25);
+                    break;
+                }
+        }
+        return super.x(viewGroup, i);
+    }
+
+    @Override // oec, bc9
+    public final void y(yc9 yc9Var) {
+        oc6 oc6Var;
+        tc6 tc6Var;
+        switch (this.Q) {
+            case 2:
+                super.y(yc9Var);
+                k98 k98Var = (k98) this.R;
+                if (k98Var.E) {
+                    View view = yc9Var.a;
+                    if ((view instanceof oc6) && (tc6Var = (oc6Var = (oc6) view).L) != null && tc6Var.a == k98Var.y) {
+                        oc6Var.a();
+                        k98Var.E = false;
+                        break;
+                    }
+                }
+                break;
+            default:
+                super.y(yc9Var);
                 break;
         }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ vb(c45 c45Var, tb9 tb9Var, Activity activity, int i, int i2, lhc lhcVar, ysb ysbVar, byte b) {
+        super(tb9Var, activity, i, i2, true, lhcVar, ysbVar);
+        this.Q = b;
+        this.R = c45Var;
     }
 }

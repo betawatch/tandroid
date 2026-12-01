@@ -1,32 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
 public final class ha0 {
-    public String a;
-    public int b;
-    public String c;
-    public String d;
-    public long e;
-    public long f;
-    public String g;
-    public byte h;
+    public final String a;
+    public final String b;
+    public final String c;
 
-    public final ia0 a() {
-        if (this.h == 3 && this.b != 0) {
-            return new ia0(this.a, this.b, this.c, this.d, this.e, this.f, this.g);
+    public ha0(String str, String str2, String str3) {
+        if (str == null) {
+            s5d.j("Null crashlyticsInstallId");
+            throw null;
         }
-        StringBuilder sb = new StringBuilder();
-        if (this.b == 0) {
-            sb.append(" registrationStatus");
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        if ((this.h & 1) == 0) {
-            sb.append(" expiresInSecs");
+        if (obj instanceof ha0) {
+            ha0 ha0Var = (ha0) obj;
+            if (this.a.equals(ha0Var.a)) {
+                String str = ha0Var.b;
+                String str2 = this.b;
+                if (str2 != null ? str2.equals(str) : str == null) {
+                    String str3 = ha0Var.c;
+                    String str4 = this.c;
+                    if (str4 != null ? str4.equals(str3) : str3 == null) {
+                        return true;
+                    }
+                }
+            }
         }
-        if ((this.h & 2) == 0) {
-            sb.append(" tokenCreationEpochInSecs");
-        }
-        llb.g(ls2.n("Missing required properties:", sb));
-        return null;
+        return false;
+    }
+
+    public final int hashCode() {
+        int hashCode = (this.a.hashCode() ^ 1000003) * 1000003;
+        String str = this.b;
+        int hashCode2 = (hashCode ^ (str == null ? 0 : str.hashCode())) * 1000003;
+        String str2 = this.c;
+        return hashCode2 ^ (str2 != null ? str2.hashCode() : 0);
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("InstallIds{crashlyticsInstallId=");
+        sb.append(this.a);
+        sb.append(", firebaseInstallationId=");
+        sb.append(this.b);
+        sb.append(", firebaseAuthenticationToken=");
+        return m00.k(sb, this.c, "}");
     }
 }

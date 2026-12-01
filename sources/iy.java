@@ -1,41 +1,48 @@
 // default package
 
-import android.view.View;
-import org.telegram.messenger.beta.R;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class iy implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ty b;
+public final class iy {
+    public static final iy j = new iy(0, 0, 0, 0, 0, 0, 0, 0, false);
+    public final boolean a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int g;
+    public final int h;
+    public final int i;
 
-    public /* synthetic */ iy(ty tyVar, byte b) {
-        this.a = b;
-        this.b = tyVar;
+    public iy(int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, boolean z) {
+        this.a = z;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
+        this.f = i5;
+        this.g = i6;
+        this.h = i7;
+        this.i = i8;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        ty tyVar = this.b;
-        switch (b) {
-            case 0:
-                tyVar.dismiss();
-                break;
-            case 1:
-                int value = tyVar.X1.getValue();
-                int e = (int) tyVar.g2.e();
-                if (value >= e) {
-                    tyVar.c1(value);
-                    break;
-                } else {
-                    hl.A3(tyVar.V1);
-                    b00.v(xd6.G(e, "Gift2AuctionMinimumBidIncreased", new Object[0]), new e31(tyVar.c, tyVar.J0), R.raw.info, 36);
-                    break;
-                }
-            default:
-                tyVar.X1.setValueAnimated((int) tyVar.g2.e());
-                break;
-        }
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("SheetInsets{");
+        sb.append(this.b);
+        sb.append(",");
+        sb.append(this.c);
+        sb.append(",");
+        sb.append(this.d);
+        sb.append(",");
+        sb.append(this.e);
+        sb.append(" nav=");
+        sb.append(this.f);
+        sb.append(" ime=");
+        sb.append(this.g);
+        sb.append(" corners=");
+        sb.append(this.h);
+        sb.append(",");
+        sb.append(this.i);
+        return m00.k(sb, this.a ? "" : " none", "}");
     }
 }

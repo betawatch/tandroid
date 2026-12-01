@@ -1,32 +1,126 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import java.util.concurrent.atomic.AtomicInteger;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class vi1 implements Runnable {
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class vi1 extends alb implements hu4 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ TLRPC.TL_error b;
+    public boolean b;
+    public /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
 
-    public /* synthetic */ vi1(TLRPC.TL_error tL_error, byte b) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ vi1(Object obj, Object obj2, dy2 dy2Var, byte b) {
+        super(2, dy2Var);
         this.a = b;
-        this.b = tL_error;
+        this.d = obj;
+        this.e = obj2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // ag0
+    public final dy2 create(Object obj, dy2 dy2Var) {
         byte b = this.a;
-        TLRPC.TL_error tL_error = this.b;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
         switch (b) {
             case 0:
-                e31.e0(tL_error);
-                break;
+                vi1 vi1Var = new vi1((no4) obj3, (xi1) obj2, dy2Var, (byte) 0);
+                vi1Var.c = obj;
+                return vi1Var;
             default:
-                if (tL_error != null) {
-                    e31.e0(tL_error);
-                    break;
+                vi1 vi1Var2 = new vi1((u93) obj3, (hu4) obj2, dy2Var, (byte) 1);
+                vi1Var2.c = obj;
+                return vi1Var2;
+        }
+    }
+
+    @Override // hu4
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        jec jecVar = jec.a;
+        yy2 yy2Var = (yy2) obj;
+        dy2 dy2Var = (dy2) obj2;
+        switch (b) {
+        }
+        return ((vi1) create(yy2Var, dy2Var)).invokeSuspend(jecVar);
+    }
+
+    @Override // ag0
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.e;
+        zy2 zy2Var = zy2.a;
+        Object obj3 = this.d;
+        switch (b) {
+            case 0:
+                boolean z = this.b;
+                jec jecVar = jec.a;
+                if (!z) {
+                    l3f.b(obj);
+                    yy2 yy2Var = (yy2) this.c;
+                    no4 no4Var = (no4) obj3;
+                    xi1 xi1Var = (xi1) obj2;
+                    qy2 qy2Var = xi1Var.a;
+                    int i = xi1Var.b;
+                    if (i == -3) {
+                        i = -2;
+                    }
+                    j11 j11Var = xi1Var.c;
+                    hu4 wi1Var = new wi1(xi1Var, null, (byte) 0);
+                    kt8 kt8Var = new kt8(pje.b(yy2Var, qy2Var), m1e.a(i, j11Var, 4));
+                    kt8Var.R(bz2.b, kt8Var, wi1Var);
+                    this.b = true;
+                    Object a = hse.a(no4Var, kt8Var, true, this);
+                    if (a != zy2Var) {
+                        a = jecVar;
+                    }
+                    if (a == zy2Var) {
+                        return zy2Var;
+                    }
+                } else {
+                    if (!z) {
+                        qmb.g("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    l3f.b(obj);
                 }
-                break;
+                return jecVar;
+            default:
+                u93 u93Var = (u93) obj3;
+                boolean z2 = this.b;
+                if (!z2) {
+                    l3f.b(obj);
+                    yy2 yy2Var2 = (yy2) this.c;
+                    yq2 a2 = g4e.a();
+                    p67 p67Var = new p67((hu4) obj2, a2, u93Var.h.v(), yy2Var2.c());
+                    d4d d4dVar = u93Var.l;
+                    Object d = ((l11) d4dVar.d).d(p67Var);
+                    if (d instanceof bk1) {
+                        Throwable th = ((bk1) d).a;
+                        if (th == null) {
+                            throw new xk2("Channel was closed normally");
+                        }
+                        throw th;
+                    }
+                    if (!(d instanceof ck1)) {
+                        if (((AtomicInteger) ((red) d4dVar.e).a).getAndIncrement() == 0) {
+                            j0e.b((yy2) d4dVar.b, new el4(d4dVar, null));
+                        }
+                        this.b = true;
+                        Object h = a2.h(this);
+                        return h == zy2Var ? zy2Var : h;
+                    }
+                    qmb.g("Check failed.");
+                } else {
+                    if (z2) {
+                        l3f.b(obj);
+                        return obj;
+                    }
+                    qmb.g("call to 'resume' before 'invoke' with coroutine");
+                }
+                return null;
         }
     }
 }

@@ -1,49 +1,43 @@
 // default package
 
-import android.content.LocusId;
-import android.os.Build;
-import android.text.TextUtils;
+import android.location.Location;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class ig6 {
-    public final String a;
-    public final LocusId b;
+public final /* synthetic */ class ig6 implements su2 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pg6 b;
 
-    public ig6(String str) {
-        if (TextUtils.isEmpty(str)) {
-            wd6.i("id cannot be empty");
-            throw null;
-        }
-        this.a = str;
-        if (Build.VERSION.SDK_INT >= 29) {
-            this.b = rr.c(str);
-        } else {
-            this.b = null;
-        }
+    public /* synthetic */ ig6(pg6 pg6Var, byte b) {
+        this.a = b;
+        this.b = pg6Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // su2
+    public final void accept(Object obj) {
+        byte b = this.a;
+        pg6 pg6Var = this.b;
+        switch (b) {
+            case 0:
+                pg6Var.m((Location) obj);
+                break;
+            default:
+                Integer num = (Integer) obj;
+                pg6Var.getClass();
+                int intValue = num.intValue();
+                boolean z = true;
+                if (intValue == 0) {
+                    Utilities.d.c(new agc((byte) 25, pg6Var, z));
+                    break;
+                } else if (intValue == 1) {
+                    Utilities.d.c(new jg6(pg6Var, num, (byte) 0));
+                    break;
+                } else if (intValue == 2) {
+                    Utilities.d.c(new gg6(pg6Var, (byte) 3));
+                    break;
+                }
+                break;
         }
-        if (obj == null || ig6.class != obj.getClass()) {
-            return false;
-        }
-        String str = ((ig6) obj).a;
-        String str2 = this.a;
-        return str2 == null ? str == null : str2.equals(str);
-    }
-
-    public final int hashCode() {
-        String str = this.a;
-        return 31 + (str == null ? 0 : str.hashCode());
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("LocusIdCompat[");
-        sb.append(this.a.length() + "_chars");
-        sb.append("]");
-        return sb.toString();
     }
 }

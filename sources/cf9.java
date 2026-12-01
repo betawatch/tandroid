@@ -1,26 +1,38 @@
 // default package
 
-import android.content.Context;
-import android.text.Editable;
-import android.text.TextUtils;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class cf9 extends nu3 {
-    public final /* synthetic */ df9 F;
+public final /* synthetic */ class cf9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ if9 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cf9(df9 df9Var, Context context, trb trbVar) {
-        super(context, "", true, false, 1024, trbVar);
-        this.F = df9Var;
+    public /* synthetic */ cf9(if9 if9Var, byte b) {
+        this.a = b;
+        this.b = if9Var;
     }
 
-    @Override // nu3
-    public final void b(Editable editable) {
-        df9 df9Var = this.F;
-        d51 d51Var = df9Var.s;
-        if (d51Var != null) {
-            d51Var.setEnabled(df9Var.d.optional || !TextUtils.isEmpty(df9Var.n.getText()));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        if9 if9Var = this.b;
+        switch (b) {
+            case 0:
+                hf9 hf9Var = if9Var.a;
+                if (hf9Var != null) {
+                    hf9Var.i();
+                    break;
+                }
+                break;
+            case 1:
+                if9Var.c.a(if9Var.r);
+                gf9 gf9Var = if9Var.d;
+                gf9Var.getClass();
+                gf9Var.postRunnable(new ff9(gf9Var, (byte) 1));
+                if9Var.d = null;
+                break;
+            default:
+                if9Var.c.q(if9Var.y);
+                break;
         }
     }
 }

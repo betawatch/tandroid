@@ -1,243 +1,81 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.SurfaceTexture;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.MediaController;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
+import android.os.Handler;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class as9 implements th8 {
-    public final wh8 a = rc3.b().k(this);
-    public xh8 b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class as9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ is9 b;
+    public final /* synthetic */ ls9 c;
 
-    @Override // th8
-    public final boolean D() {
-        return false;
+    public /* synthetic */ as9(is9 is9Var, ls9 ls9Var, byte b) {
+        this.a = b;
+        this.b = is9Var;
+        this.c = ls9Var;
     }
 
-    @Override // th8
-    public final boolean F(boolean z, float f, u2a u2aVar) {
-        return false;
-    }
-
-    @Override // th8
-    public final boolean G() {
-        return false;
-    }
-
-    @Override // th8
-    public final void I(Rect rect) {
-        rect.setEmpty();
-    }
-
-    @Override // th8
-    public final View J(LaunchActivity launchActivity) {
-        return null;
-    }
-
-    @Override // th8
-    public final View O() {
-        return null;
-    }
-
-    @Override // th8
-    public final boolean P() {
-        return false;
-    }
-
-    @Override // th8
-    public final int R() {
-        return 1;
-    }
-
-    @Override // th8
-    public final int T() {
-        return 1;
-    }
-
-    @Override // th8
-    public final boolean W() {
-        return false;
-    }
-
-    @Override // th8
-    public final boolean X() {
-        return false;
-    }
-
-    @Override // th8
-    public final nj8 Z() {
-        return null;
-    }
-
-    public final void a() {
-        this.a.b();
-    }
-
-    @Override // th8
-    public final void b() {
-        a77 a77Var = MediaController.z().v0;
-        if (a77Var != null) {
-            MediaController.z().U(a77Var, true);
+    @Override // java.lang.Runnable
+    public final void run() {
+        ss9 ss9Var;
+        byte b = 2;
+        switch (this.a) {
+            case 0:
+                is9 is9Var = this.b;
+                as9 as9Var = new as9(is9Var, this.c, (byte) 3);
+                Handler handler = is9Var.n;
+                if (handler != null) {
+                    handler.post(as9Var);
+                    return;
+                }
+                return;
+            case 1:
+                is9 is9Var2 = this.b;
+                as9 as9Var2 = new as9(is9Var2, this.c, b);
+                Handler handler2 = is9Var2.n;
+                if (handler2 != null) {
+                    handler2.post(as9Var2);
+                    return;
+                }
+                return;
+            case 2:
+                is9 is9Var3 = this.b;
+                ls9 ls9Var = this.c;
+                if (is9Var3.U && !is9Var3.Y && is9Var3.w == ls9Var) {
+                    is9Var3.f();
+                    if (is9Var3.f0 == 0) {
+                        is9Var3.f0 = ls9Var.e;
+                    }
+                    is9Var3.j.b("common A/V start completed: segmentElapsedMs=" + is9.x(is9Var3.C0));
+                    cu9 cu9Var = (cu9) is9Var3.k.b;
+                    cu9Var.i.post(new nt9(cu9Var, b));
+                    return;
+                }
+                return;
+            default:
+                is9 is9Var4 = this.b;
+                ls9 ls9Var2 = this.c;
+                if (!is9Var4.U || is9Var4.Y || is9Var4.w != ls9Var2 || is9Var4.z == null || (ss9Var = is9Var4.v) == null) {
+                    return;
+                }
+                try {
+                    long j = ls9Var2.F;
+                    if (j <= 0) {
+                        throw new IllegalArgumentException("Invalid recording time origin");
+                    }
+                    ss9Var.p = j;
+                    ss9Var.Q = -1L;
+                    ss9Var.R = 0L;
+                    ss9Var.S = -1L;
+                    ss9Var.q = Long.MAX_VALUE;
+                    ss9Var.t0 = true;
+                    is9Var4.j.b("common A/V start armed; waiting for next camera frame: segmentElapsedMs=" + is9.x(is9Var4.C0));
+                    return;
+                } catch (RuntimeException e) {
+                    is9Var4.f();
+                    is9Var4.M(e);
+                    return;
+                }
         }
-    }
-
-    @Override // th8
-    public final boolean b0() {
-        return false;
-    }
-
-    @Override // th8
-    public final void e0() {
-        this.b = null;
-        MediaController z = MediaController.z();
-        boolean z2 = this.a.f;
-        if (z.I0 == this) {
-            z.I0 = null;
-            jjc jjcVar = z.F0;
-            if (jjcVar != null) {
-                jjcVar.z0(null);
-            }
-            if (z2) {
-                z.m(true, true, false, false);
-            }
-        }
-    }
-
-    @Override // th8
-    public final void g(long j) {
-        a77 a77Var = MediaController.z().v0;
-        long duration = getDuration();
-        if (a77Var == null || duration <= 0) {
-            return;
-        }
-        MediaController.z().k0(a77Var, j / duration);
-    }
-
-    @Override // th8
-    public final long getDuration() {
-        a77 a77Var = MediaController.z().v0;
-        if (a77Var != null) {
-            return (long) (a77Var.L0() * 1000.0d);
-        }
-        return 0L;
-    }
-
-    @Override // th8
-    public final boolean i() {
-        return (MediaController.z().v0 == null || MediaController.z().G()) ? false : true;
-    }
-
-    @Override // th8
-    public final void j() {
-        a77 a77Var = MediaController.z().v0;
-        if (a77Var != null) {
-            MediaController.z().V(a77Var);
-        }
-    }
-
-    @Override // th8
-    public final long k() {
-        a77 a77Var = MediaController.z().v0;
-        if (a77Var == null) {
-            return 0L;
-        }
-        return (long) (a77Var.L0() * a77Var.b0 * 1000.0d);
-    }
-
-    @Override // th8
-    public final int o0() {
-        return 1;
-    }
-
-    @Override // th8
-    public final float p0() {
-        return 0.0f;
-    }
-
-    @Override // th8
-    public final int q() {
-        return 0;
-    }
-
-    @Override // th8
-    public final void r(SurfaceTexture surfaceTexture, Bitmap bitmap) {
-        surfaceTexture.release();
-    }
-
-    @Override // th8
-    public final boolean v() {
-        TLRPC.Message message;
-        a77 a77Var = MediaController.z().v0;
-        if (a77Var == null) {
-            return false;
-        }
-        if (!a77Var.f4() && ((message = a77Var.k) == null || !message.noforwards)) {
-            long B0 = a77.B0(message);
-            if (!ig3.B(B0) && !ef7.s1(a77Var.K1).E2(B0)) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    @Override // th8
-    public final boolean y0() {
-        return false;
-    }
-
-    @Override // th8
-    public final boolean z0() {
-        return false;
-    }
-
-    @Override // th8
-    public final void B0(int i) {
-    }
-
-    @Override // th8
-    public final void K(View view) {
-    }
-
-    @Override // th8
-    public final void M(View view) {
-    }
-
-    @Override // th8
-    public final void Q(xh8 xh8Var) {
-    }
-
-    @Override // th8
-    public final void S() {
-    }
-
-    @Override // th8
-    public final void U(float f) {
-    }
-
-    @Override // th8
-    public final void l(View view) {
-    }
-
-    @Override // th8
-    public final void m0(View view) {
-    }
-
-    @Override // th8
-    public final void n0() {
-    }
-
-    @Override // th8
-    public final void r0(int i, ArrayList arrayList) {
-    }
-
-    @Override // th8
-    public final void v0(Canvas canvas, int i, int i2) {
     }
 }

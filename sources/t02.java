@@ -1,68 +1,44 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class t02 extends FrameLayout {
-    private final Path a;
-    public final cn3 b;
-    public int c;
-    public final /* synthetic */ s12 d;
+public final /* synthetic */ class t02 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ j22 b;
+    public final /* synthetic */ boolean c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public t02(s12 s12Var, Context context) {
-        super(context);
-        this.d = s12Var;
-        this.a = new Path();
-        this.b = new cn3((byte) 8);
+    public /* synthetic */ t02(j22 j22Var, boolean z, byte b) {
+        this.a = b;
+        this.b = j22Var;
+        this.c = z;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        s12 s12Var = this.d;
-        jl0 jl0Var = s12Var.y2;
-        if (jl0Var != null) {
-            jl0Var.setBounds(0, (int) s12Var.S3, getMeasuredWidth(), getMeasuredHeight());
-            jl0Var.draw(canvas);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        j22 j22Var = this.b;
+        switch (b) {
+            case 0:
+                if (!z) {
+                    j22Var.C0.setVisibility(8);
+                    break;
+                }
+                break;
+            case 1:
+                if (!z) {
+                    j22Var.E0.setVisibility(8);
+                    break;
+                }
+                break;
+            default:
+                if (!z) {
+                    j22Var.getClass();
+                    break;
+                } else {
+                    j22Var.B2.setVisibility(4);
+                    break;
+                }
         }
-        float M = hl.M(20.0f);
-        int M2 = hl.M(7.0f);
-        int M3 = hl.M(7.0f);
-        RectF rectF = hl.P;
-        float f = M2;
-        rectF.set(getPaddingLeft(), f, getWidth() - getPaddingRight(), getHeight() - M3);
-        this.a.rewind();
-        this.a.addRoundRect(rectF, M, M, Path.Direction.CW);
-        canvas.save();
-        canvas.clipPath(this.a);
-        canvas.saveLayerAlpha(rectF, lq7.d4, 31);
-        super.dispatchDraw(canvas);
-        rectF.set(getPaddingLeft(), f, getWidth() - getPaddingRight(), hl.M(6.0f) + M2);
-        cn3 cn3Var = this.b;
-        cn3Var.r(canvas, rectF, 1, 1.0f);
-        rectF.set(getPaddingLeft(), (getHeight() - M3) - hl.M(6.0f), getWidth() - getPaddingRight(), getHeight() - M3);
-        cn3Var.r(canvas, rectF, 3, 1.0f);
-        canvas.restore();
-        canvas.restore();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5 = this.c;
-        ImageView imageView = this.d.v1;
-        int top = i5 - imageView.getTop();
-        super.onLayout(z, i, i2, i3, i4);
-        this.c = getHeight();
-        if (imageView.getVisibility() != 0 || getHeight() - imageView.getTop() == top) {
-            return;
-        }
-        imageView.setTranslationY(imageView.getTranslationY() + ((getHeight() - imageView.getTop()) - top));
-        imageView.animate().translationY(0.0f).setDuration(320L).setInterpolator(v43.h).start();
     }
 }

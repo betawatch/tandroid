@@ -1,38 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class mdf {
-    public static void a(int i, int i2) {
-        String a;
-        if (i < 0 || i >= i2) {
-            if (i < 0) {
-                a = fff.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
-            } else {
-                if (i2 < 0) {
-                    p4d.d(String.valueOf(i2).length() + 15, i2, "negative size: ");
-                    return;
-                }
-                a = fff.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-            }
-            throw new IndexOutOfBoundsException(a);
-        }
+public final class mdf extends cpf {
+    private static final mdf zzb;
+    private int zzd;
+    private int zze;
+    private boolean zzf;
+    private int zzg;
+    private boolean zzh;
+    private kpf zzi;
+    private kpf zzj;
+    private String zzk;
+
+    static {
+        mdf mdfVar = new mdf();
+        zzb = mdfVar;
+        cpf.e(mdf.class, mdfVar);
     }
 
-    public static void b(int i, int i2, int i3) {
-        if (i < 0 || i2 < i || i2 > i3) {
-            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? c(i, i3, "start index") : (i2 < 0 || i2 > i3) ? c(i2, i3, "end index") : fff.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
-        }
+    public mdf() {
+        yqf yqfVar = yqf.d;
+        this.zzi = yqfVar;
+        this.zzj = yqfVar;
+        this.zzk = "";
     }
 
-    public static String c(int i, int i2, String str) {
-        if (i < 0) {
-            return fff.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+    @Override // cpf
+    public final Object h(int i, cpf cpfVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        if (i2 >= 0) {
-            return fff.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        if (i2 == 2) {
+            return new zqf(zzb, "\u0001\u0007\u0000\u0001\u0001\t\u0007\u0000\u0002\u0000\u0001᠌\u0000\u0002ဇ\u0001\u0003᠌\u0002\u0004ဇ\u0003\u0007\u001b\b\u001b\tဈ\u0004", new Object[]{"zzd", "zze", dk7.h, "zzf", "zzg", tk2.r, "zzh", "zzi", fjf.class, "zzj", fjf.class, "zzk"});
         }
-        p4d.d(String.valueOf(i2).length() + 15, i2, "negative size: ");
-        return null;
+        if (i2 == 3) {
+            return new mdf();
+        }
+        if (i2 == 4) {
+            return new dje(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

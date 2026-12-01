@@ -1,80 +1,10 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.nio.charset.Charset;
+import android.os.Binder;
+import android.os.IInterface;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class vpf {
-    public static final vpf c = new vpf();
-    public final ConcurrentHashMap b = new ConcurrentHashMap();
-    public final pdd a = new pdd((byte) 2);
-
-    public final ypf a(Class cls) {
-        ypf j;
-        Class cls2;
-        Charset charset = jof.a;
-        if (cls == null) {
-            p4d.j("messageType");
-            return null;
-        }
-        ConcurrentHashMap concurrentHashMap = this.b;
-        ypf ypfVar = (ypf) concurrentHashMap.get(cls);
-        if (ypfVar != null) {
-            return ypfVar;
-        }
-        Class cls3 = zpf.a;
-        if (!aof.class.isAssignableFrom(cls) && (cls2 = zpf.a) != null && !cls2.isAssignableFrom(cls)) {
-            wd6.i("Message classes must extend GeneratedMessage or GeneratedMessageLite");
-            return null;
-        }
-        xpf zzb = ((fpf) this.a.b).zzb(cls);
-        if ((zzb.d & 2) == 2) {
-            if (aof.class.isAssignableFrom(cls)) {
-                j = new rpf(zpf.c, unf.a, zzb.a);
-            } else {
-                iqf iqfVar = zpf.b;
-                tnf tnfVar = unf.b;
-                if (tnfVar == null) {
-                    llb.g("Protobuf runtime is not correctly loaded.");
-                    return null;
-                }
-                j = new rpf(iqfVar, tnfVar, zzb.a);
-            }
-        } else if (aof.class.isAssignableFrom(cls)) {
-            if (zzb.a() - 1 != 1) {
-                int i = tpf.a;
-                bpf bpfVar = dpf.b;
-                iqf iqfVar2 = zpf.c;
-                tnf tnfVar2 = unf.a;
-                int i2 = hpf.a;
-                j = qpf.j(zzb, bpfVar, iqfVar2, tnfVar2);
-            } else {
-                int i3 = tpf.a;
-                bpf bpfVar2 = dpf.b;
-                iqf iqfVar3 = zpf.c;
-                int i4 = hpf.a;
-                j = qpf.j(zzb, bpfVar2, iqfVar3, null);
-            }
-        } else if (zzb.a() - 1 != 1) {
-            int i5 = tpf.a;
-            zof zofVar = dpf.a;
-            iqf iqfVar4 = zpf.b;
-            tnf tnfVar3 = unf.b;
-            if (tnfVar3 == null) {
-                llb.g("Protobuf runtime is not correctly loaded.");
-                return null;
-            }
-            int i6 = hpf.a;
-            j = qpf.j(zzb, zofVar, iqfVar4, tnfVar3);
-        } else {
-            int i7 = tpf.a;
-            zof zofVar2 = dpf.a;
-            iqf iqfVar5 = zpf.b;
-            int i8 = hpf.a;
-            j = qpf.j(zzb, zofVar2, iqfVar5, null);
-        }
-        ypf ypfVar2 = (ypf) concurrentHashMap.putIfAbsent(cls, j);
-        return ypfVar2 == null ? j : ypfVar2;
-    }
+public abstract class vpf extends Binder implements wpf, IInterface {
+    public static final /* synthetic */ int a = 0;
 }

@@ -1,41 +1,51 @@
 // default package
 
-import android.animation.ObjectAnimator;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class w11 implements z11 {
-    public long a;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class w11 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ h31 b;
 
-    public w11(a77 a77Var) {
-        this.a = a77.B0(a77Var.k);
-        a77Var.e1();
+    public /* synthetic */ w11(h31 h31Var, byte b) {
+        this.a = b;
+        this.b = h31Var;
     }
 
-    public final boolean a(fl6 fl6Var) {
-        return fl6Var.b == this.a && fl5.c(fl6Var);
-    }
-
-    @Override // z11
-    public final void c(a21 a21Var, k11 k11Var, fv0 fv0Var, d52 d52Var) {
-        a21Var.setInOutOffset(a21Var.getMeasuredHeight());
-        d52Var.accept(Float.valueOf(a21Var.getTranslationY()));
-        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(a21Var, a21.IN_OUT_OFFSET_Y2, 0.0f);
-        ofFloat.setDuration(this.a);
-        ofFloat.setInterpolator(rt3.d);
-        byte b = 5;
-        ofFloat.addListener(new v5(k11Var, fv0Var, false, b));
-        ofFloat.addUpdateListener(new lk(d52Var, a21Var, b));
-        ofFloat.start();
-    }
-
-    @Override // z11
-    public final void p(a21 a21Var, k11 k11Var, l11 l11Var, gw gwVar) {
-        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(a21Var, a21.IN_OUT_OFFSET_Y2, a21Var.getHeight());
-        ofFloat.setDuration(175L);
-        ofFloat.setInterpolator(rt3.c);
-        ofFloat.addListener(new v5(k11Var, l11Var, false, (byte) 6));
-        ofFloat.addUpdateListener(new lk(gwVar, a21Var, (byte) 4));
-        ofFloat.start();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        h31 h31Var = this.b;
+        switch (b) {
+            case 0:
+                FrameLayout frameLayout = h31Var.h;
+                l21 l21Var = h31Var.e;
+                d21 d21Var = h31Var.q;
+                if (d21Var != null && !l21Var.top) {
+                    d21Var.b(0.0f);
+                    h31Var.q.c(h31Var);
+                }
+                l21Var.transitionRunningExit = false;
+                l21Var.onExitTransitionEnd();
+                l21Var.onHide();
+                frameLayout.removeView(h31Var.f);
+                frameLayout.removeOnLayoutChangeListener(h31Var.c);
+                l21Var.onDetach();
+                Runnable runnable = h31Var.w;
+                if (runnable != null) {
+                    runnable.run();
+                    break;
+                }
+                break;
+            case 1:
+                FrameLayout frameLayout2 = h31Var.h;
+                frameLayout2.removeView(h31Var.f);
+                frameLayout2.removeOnLayoutChangeListener(h31Var.c);
+                break;
+            default:
+                h31Var.b();
+                break;
+        }
     }
 }

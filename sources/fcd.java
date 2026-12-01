@@ -1,42 +1,37 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
+import j$.util.Objects;
+import java.util.Set;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class fcd extends fad {
-    public final /* synthetic */ byte c;
-    public final /* synthetic */ TaskCompletionSource d;
+public final class fcd implements qg0 {
+    public final t25 a;
+    public final go b;
+    public xl5 c;
+    public Set d;
+    public boolean e;
+    public final /* synthetic */ d35 f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ fcd(sb4 sb4Var, TaskCompletionSource taskCompletionSource, byte b) {
-        super((byte) 0);
-        this.c = b;
-        this.d = taskCompletionSource;
+    public fcd(d35 d35Var, t25 t25Var, go goVar) {
+        Objects.requireNonNull(d35Var);
+        this.f = d35Var;
+        this.c = null;
+        this.d = null;
+        this.e = false;
+        this.a = t25Var;
+        this.b = goVar;
     }
 
-    @Override // fad
-    public final void T(Status status, gj7 gj7Var) {
-        switch (this.c) {
-            case 0:
-                n4f.b(status, gj7Var, this.d);
-                break;
-            default:
-                super.T(status, gj7Var);
-                break;
-        }
+    @Override // qg0
+    public final void a(zt2 zt2Var) {
+        this.f.y.post(new dwd((Object) this, (Object) zt2Var, false, (byte) 12));
     }
 
-    @Override // fad
-    public final void V(Status status, ij7 ij7Var) {
-        switch (this.c) {
-            case 1:
-                n4f.b(status, ij7Var, this.d);
-                break;
-            default:
-                super.V(status, ij7Var);
-                break;
+    public final void b(zt2 zt2Var) {
+        dcd dcdVar = (dcd) this.f.s.get(this.b);
+        if (dcdVar != null) {
+            dcdVar.k(zt2Var);
         }
     }
 }

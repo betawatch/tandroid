@@ -1,133 +1,66 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import android.os.IInterface;
+import android.os.Parcel;
+import android.os.RemoteException;
+import android.util.Log;
+import java.io.UnsupportedEncodingException;
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class fxe {
-    /* JADX WARN: Removed duplicated region for block: B:23:0x0077 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x0076 A[RETURN] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static int a(int i, CharSequence charSequence) {
-        char charAt;
-        if (i >= charSequence.length()) {
-            return -1;
-        }
-        if (charSequence.charAt(i) == '<') {
-            while (true) {
-                i++;
-                if (i >= charSequence.length() || (charAt = charSequence.charAt(i)) == '\n' || charAt == '<') {
-                    break;
-                }
-                if (charAt == '>') {
-                    return i + 1;
-                }
-                if (charAt == '\\') {
-                    int i2 = i + 1;
-                    if (yze.a(i2, charSequence)) {
-                        i = i2;
-                    }
-                }
-            }
-            return -1;
-        }
-        int i3 = 0;
-        int i4 = i;
-        while (i4 < charSequence.length()) {
-            char charAt2 = charSequence.charAt(i4);
-            if (charAt2 == 0 || charAt2 == ' ') {
-                if (i4 != i) {
-                    return i4;
-                }
-                return -1;
-            }
-            if (charAt2 == '\\') {
-                int i5 = i4 + 1;
-                if (yze.a(i5, charSequence)) {
-                    i4 = i5;
-                }
-            } else if (charAt2 == '(') {
-                i3++;
-                if (i3 > 32) {
-                    return -1;
-                }
-            } else if (charAt2 != ')') {
-                if (Character.isISOControl(charAt2)) {
-                    if (i4 != i) {
-                    }
-                }
-            } else {
-                if (i3 == 0) {
-                    return i4;
-                }
-                i3--;
-            }
-            i4++;
-        }
-        return charSequence.length();
+public abstract class fxe extends m9d implements IInterface {
+    public final int b;
+
+    public fxe(byte[] bArr) {
+        super("com.google.android.gms.common.internal.ICertData", (byte) 6);
+        w1f.b(bArr.length == 25);
+        this.b = Arrays.hashCode(bArr);
     }
 
-    public static int b(int i, CharSequence charSequence) {
-        while (i < charSequence.length()) {
-            switch (charSequence.charAt(i)) {
-                case lq7.b1 /* 91 */:
-                    return -1;
-                case lq7.c1 /* 92 */:
-                    int i2 = i + 1;
-                    if (!yze.a(i2, charSequence)) {
-                        break;
-                    } else {
-                        i = i2;
-                        break;
-                    }
-                case lq7.d1 /* 93 */:
-                    return i;
-            }
-            i++;
+    public static byte[] U(String str) {
+        try {
+            return str.getBytes("ISO-8859-1");
+        } catch (UnsupportedEncodingException e) {
+            i27.c(e);
+            return null;
         }
-        return charSequence.length();
     }
 
-    public static int c(int i, CharSequence charSequence) {
-        if (i >= charSequence.length()) {
-            return -1;
+    public abstract byte[] T();
+
+    @Override // m9d
+    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
+        if (i == 1) {
+            iv7 iv7Var = new iv7(T());
+            parcel2.writeNoException();
+            vqd.b(parcel2, iv7Var);
+            return true;
         }
-        char charAt = charSequence.charAt(i);
-        char c = '\"';
-        if (charAt != '\"') {
-            c = '\'';
-            if (charAt != '\'') {
-                if (charAt != '(') {
-                    return -1;
-                }
-                c = ')';
-            }
+        if (i != 2) {
+            return false;
         }
-        int d = d(charSequence, i + 1, c);
-        if (d != -1 && d < charSequence.length() && charSequence.charAt(d) == c) {
-            return d + 1;
-        }
-        return -1;
+        parcel2.writeNoException();
+        parcel2.writeInt(this.b);
+        return true;
     }
 
-    public static int d(CharSequence charSequence, int i, char c) {
-        while (i < charSequence.length()) {
-            char charAt = charSequence.charAt(i);
-            if (charAt == '\\') {
-                int i2 = i + 1;
-                if (yze.a(i2, charSequence)) {
-                    i = i2;
-                    i++;
+    public final boolean equals(Object obj) {
+        if (obj instanceof fxe) {
+            try {
+                fxe fxeVar = (fxe) obj;
+                if (fxeVar.b == this.b) {
+                    return Arrays.equals(T(), (byte[]) iv7.U(new iv7(fxeVar.T())));
                 }
+            } catch (RemoteException e) {
+                Log.e("GoogleCertificates", "Failed to get Google certificates from remote", e);
+                return false;
             }
-            if (charAt == c) {
-                return i;
-            }
-            if (c == ')' && charAt == '(') {
-                return -1;
-            }
-            i++;
         }
-        return charSequence.length();
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.b;
     }
 }

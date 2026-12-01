@@ -1,127 +1,39 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.UUID;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class l29 extends View {
-    public final int a;
-    public wl b;
-    public final Paint c;
-    public long d;
-    public TLRPC.Document e;
-    public String f;
-    public float h;
-    public float n;
-    public float r;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class l29 {
+    public final short a;
+    public final byte[] b;
+    public final Object c;
+    public final Object d;
 
-    public l29(Context context, int i) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.n = 1.0f;
-        this.r = 1.0f;
+    /* JADX WARN: Multi-variable type inference failed */
+    public l29(int i, String str, int i2, ArrayList arrayList, byte[] bArr) {
+        this.c = str;
+        this.a = i2;
+        this.d = arrayList == null ? Collections.EMPTY_LIST : DesugarCollections.unmodifiableList(arrayList);
+        this.b = bArr;
+    }
+
+    public final int a() {
+        short s = this.a;
+        if (s != 2) {
+            return s != 3 ? 0 : 512;
+        }
+        return 2048;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public l29(UUID uuid, int i, byte[] bArr, UUID[] uuidArr) {
+        this.c = uuid;
         this.a = i;
-        paint.setColor(738197503);
-    }
-
-    public String getKey() {
-        return this.f;
-    }
-
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        wl wlVar = this.b;
-        if (wlVar != null) {
-            wlVar.b(this);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        wl wlVar = this.b;
-        if (wlVar != null) {
-            wlVar.o(this);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        nl nlVar;
-        float f = isPressed() ? 1.0f : 0.0f;
-        float f2 = this.h;
-        if (f2 != f) {
-            if (Math.abs(f2 - f) >= 0.02f) {
-                float f3 = this.h;
-                f = se4.A(f, f3, 0.35f, f3);
-            }
-            this.h = f;
-            invalidate();
-        }
-        float f4 = (1.0f - (this.h * 0.2f)) * this.n * this.r;
-        if (f4 > 0.01f) {
-            float width = getWidth() * 0.78f * f4;
-            float width2 = getWidth() / 2.0f;
-            float height = getHeight() / 2.0f;
-            wl wlVar = this.b;
-            if (wlVar == null || (nlVar = wlVar.k) == null || !nlVar.B()) {
-                canvas.drawCircle(width2, height, 0.42f * width, this.c);
-            }
-            wl wlVar2 = this.b;
-            if (wlVar2 != null) {
-                float f5 = width / 2.0f;
-                wlVar2.setBounds((int) (width2 - f5), (int) (height - f5), (int) (width2 + f5), (int) (height + f5));
-                r29.b(canvas, this.b);
-            }
-        }
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        setMeasuredDimension(size, size);
-    }
-
-    public void set(TLRPC.Document document) {
-        long j = document.id;
-        if (j == 0) {
-            if (this.b != null && isAttachedToWindow()) {
-                this.b.o(this);
-            }
-            this.b = null;
-            this.d = 0L;
-            this.e = document;
-            this.f = null;
-            invalidate();
-            return;
-        }
-        if (j != this.d || this.b == null) {
-            if (this.b != null && isAttachedToWindow()) {
-                this.b.o(this);
-            }
-            this.d = document.id;
-            this.e = document;
-            this.f = "c:" + document.id;
-            this.b = wl.l(this.a, 2, document);
-            if (isAttachedToWindow()) {
-                this.b.b(this);
-            }
-            setContentDescription(document.id + "");
-            invalidate();
-        }
-    }
-
-    @Override // android.view.View
-    public void setPressed(boolean z) {
-        if (z != isPressed()) {
-            super.setPressed(z);
-            invalidate();
-        }
+        this.b = bArr;
+        this.d = uuidArr;
     }
 }

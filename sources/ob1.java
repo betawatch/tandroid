@@ -1,92 +1,19 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.view.KeyEvent;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import android.animation.TimeInterpolator;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class ob1 extends h47 {
-    public final /* synthetic */ byte W;
-    public final /* synthetic */ KeyEvent.Callback a0;
+public final /* synthetic */ class ob1 implements TimeInterpolator {
+    public final /* synthetic */ byte a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ob1(KeyEvent.Callback callback, Context context, long j, e eVar, trb trbVar, byte b) {
-        super(context, j, 0L, eVar, trbVar);
-        this.W = b;
-        this.a0 = callback;
-    }
-
-    @Override // h47
-    public final void f(Canvas canvas, Rect rect, float f) {
-        switch (this.W) {
+    @Override // android.animation.TimeInterpolator
+    public final float getInterpolation(float f) {
+        switch (this.a) {
             case 0:
-                sb1 sb1Var = (sb1) this.a0;
-                Paint paint = sb1Var.e;
-                RectF rectF = sb1Var.z0;
-                rectF.set(rect);
-                boolean g = sb1Var.g();
-                xl0 xl0Var = sb1Var.U;
-                if (!g) {
-                    Paint c = xl0Var.c(1.0f);
-                    if (c != null) {
-                        canvas.drawRoundRect(rectF, f, f, c);
-                        paint.setAlpha(80);
-                        canvas.drawRoundRect(rectF, f, f, paint);
-                        break;
-                    } else {
-                        paint.setAlpha(128);
-                        canvas.drawRoundRect(rectF, f, f, paint);
-                        break;
-                    }
-                } else {
-                    sb1Var.h(xl0Var, canvas, sb1Var.z0, f, false, -sb1Var.N.getX(), -sb1Var.N.getY(), false);
-                    break;
-                }
+                return ((((6.0f * f) - 15.0f) * f) + 10.0f) * f * f * f;
             default:
-                super.f(canvas, rect, f);
-                break;
-        }
-    }
-
-    @Override // h47
-    public final boolean h() {
-        switch (this.W) {
-            case 0:
-                return true;
-            default:
-                return super.h();
-        }
-    }
-
-    @Override // h47
-    public final void i() {
-        switch (this.W) {
-            case 1:
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((s12) this.a0).d2;
-                if (chatAttachAlertPhotoLayout != null) {
-                    chatAttachAlertPhotoLayout.W();
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // h47
-    public final void n(boolean z) {
-        switch (this.W) {
-            case 1:
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((s12) this.a0).d2;
-                if (chatAttachAlertPhotoLayout != null) {
-                    chatAttachAlertPhotoLayout.W();
-                    break;
-                }
-                break;
+                return f;
         }
     }
 }

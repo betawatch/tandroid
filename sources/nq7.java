@@ -1,46 +1,42 @@
 // default package
 
-import android.app.PendingIntent;
-import android.os.Bundle;
-import androidx.core.graphics.drawable.IconCompat;
+import android.app.Activity;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class nq7 {
-    public final Bundle a;
-    public IconCompat b;
-    public final id9[] c;
-    public final boolean d;
-    public final boolean e;
-    public final byte f;
-    public final int g;
-    public final CharSequence h;
-    public final PendingIntent i;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class nq7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pq7 b;
+    public final /* synthetic */ long c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public nq7(IconCompat iconCompat, CharSequence charSequence, PendingIntent pendingIntent, Bundle bundle, id9[] id9VarArr, boolean z, int i, boolean z2) {
-        this.e = true;
-        this.b = iconCompat;
-        if (iconCompat != null && iconCompat.i() == 2) {
-            this.g = iconCompat.g();
-        }
-        this.h = yq7.c(charSequence);
-        this.i = pendingIntent;
-        this.a = bundle;
-        this.c = id9VarArr;
-        this.d = z;
-        this.f = i;
-        this.e = z2;
+    public /* synthetic */ nq7(pq7 pq7Var, long j, byte b) {
+        this.a = b;
+        this.b = pq7Var;
+        this.c = j;
     }
 
-    public final IconCompat a() {
-        int i;
-        IconCompat iconCompat = this.b;
-        if (iconCompat != null || (i = this.g) == 0) {
-            return iconCompat;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        long j = this.c;
+        pq7 pq7Var = this.b;
+        switch (b) {
+            case 0:
+                pq7Var.a.presentFragment(ov1.fa(j));
+                break;
+            case 1:
+                pq7Var.a.presentFragment(ProfileActivity.P2(j));
+                break;
+            default:
+                gq7 gq7Var = pq7Var.a;
+                Activity parentActivity = gq7Var.getParentActivity();
+                int i = ctb.wj;
+                ysb ysbVar = pq7Var.b;
+                h31 v = p31.v(parentActivity, gq7Var, null, 1, this.c, 1, ctb.v0(i, ysbVar), ctb.v0(ctb.yj, ysbVar), 5000, true, null);
+                v.k = true;
+                v.k(true);
+                break;
         }
-        IconCompat e = IconCompat.e(null, "", i);
-        this.b = e;
-        return e;
     }
 }

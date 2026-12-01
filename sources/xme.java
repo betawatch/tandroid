@@ -1,35 +1,23 @@
 // default package
 
-import android.content.Context;
-import android.content.pm.PackageManager;
-import android.os.Build;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class xme {
-    public static Boolean a;
-    public static Boolean b;
-    public static Boolean c;
-    public static Boolean d;
+public final class xme implements gv7 {
+    public static final xme a = new xme();
+    public static final qc4 b = new qc4("inferenceCommonLogEvent", m00.n(nsb.r(uud.class, new mtd(1))));
+    public static final qc4 c = new qc4("options", m00.n(nsb.r(uud.class, new mtd(2))));
+    public static final qc4 d = new qc4("imageInfo", m00.n(nsb.r(uud.class, new mtd(3))));
+    public static final qc4 e = new qc4("labelCount", m00.n(nsb.r(uud.class, new mtd(4))));
+    public static final qc4 f = new qc4("highestConfidence", m00.n(nsb.r(uud.class, new mtd(5))));
 
-    public static boolean a(Context context) {
-        PackageManager packageManager = context.getPackageManager();
-        Boolean bool = a;
-        if (bool == null) {
-            bool = Boolean.valueOf(packageManager.hasSystemFeature("android.hardware.type.watch"));
-            a = bool;
-        }
-        if (bool.booleanValue() && Build.VERSION.SDK_INT < 24) {
-            return true;
-        }
-        Boolean bool2 = b;
-        if (bool2 == null) {
-            bool2 = Boolean.valueOf(context.getPackageManager().hasSystemFeature("cn.google"));
-            b = bool2;
-        }
-        if (bool2.booleanValue()) {
-            return !m0f.a() || Build.VERSION.SDK_INT >= 30;
-        }
-        return false;
+    @Override // u44
+    public final void a(Object obj, Object obj2) {
+        y6f y6fVar = (y6f) obj;
+        hv7 hv7Var = (hv7) obj2;
+        hv7Var.a(b, y6fVar.a);
+        hv7Var.a(c, y6fVar.b);
+        hv7Var.a(d, y6fVar.c);
+        hv7Var.a(e, null);
+        hv7Var.a(f, null);
     }
 }

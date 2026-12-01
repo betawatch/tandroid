@@ -1,7 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import android.graphics.Canvas;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public interface ye5 {
-    void a(ze5 ze5Var, long j);
+public final class ye5 extends ul {
+    @Override // ul, android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        canvas.save();
+        canvas.translate(gl.M(-2.0f), gl.M(0.0f));
+        super.draw(canvas);
+        canvas.restore();
+    }
 }

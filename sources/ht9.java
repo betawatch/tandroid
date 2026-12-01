@@ -1,150 +1,44 @@
 // default package
 
-import android.content.res.Resources;
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Matrix;
-import android.graphics.Outline;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-import android.view.Gravity;
+import org.telegram.messenger.camera.CameraController;
+import org.telegram.messenger.camera.CameraView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class ht9 extends Drawable {
-    public final Bitmap a;
-    public final BitmapShader d;
-    public float f;
-    public final int j;
-    public final int k;
-    public final byte b = 119;
-    public final Paint c = new Paint(3);
-    public final Matrix e = new Matrix();
-    public final Rect g = new Rect();
-    public final RectF h = new RectF();
-    public boolean i = true;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ht9 implements CameraView.CameraViewDelegate, CameraController.VideoTakeCallback {
+    public final /* synthetic */ jt9 a;
 
-    public ht9(Resources resources, Bitmap bitmap) {
-        int i = resources != null ? resources.getDisplayMetrics().densityDpi : lq7.p2;
-        this.a = bitmap;
-        if (bitmap == null) {
-            this.k = -1;
-            this.j = -1;
-            this.d = null;
-        } else {
-            this.j = bitmap.getScaledWidth(i);
-            this.k = bitmap.getScaledHeight(i);
-            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-            this.d = new BitmapShader(bitmap, tileMode, tileMode);
-        }
+    public /* synthetic */ ht9(jt9 jt9Var) {
+        this.a = jt9Var;
     }
 
-    public final void a() {
-        if (this.i) {
-            Gravity.apply(this.b, this.j, this.k, getBounds(), this.g, 0);
-            Rect rect = this.g;
-            RectF rectF = this.h;
-            rectF.set(rect);
-            BitmapShader bitmapShader = this.d;
-            if (bitmapShader != null) {
-                float f = rectF.left;
-                float f2 = rectF.top;
-                Matrix matrix = this.e;
-                matrix.setTranslate(f, f2);
-                float width = rectF.width();
-                Bitmap bitmap = this.a;
-                matrix.preScale(width / bitmap.getWidth(), rectF.height() / bitmap.getHeight());
-                bitmapShader.setLocalMatrix(matrix);
-                this.c.setShader(bitmapShader);
-            }
-            this.i = false;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Bitmap bitmap = this.a;
-        if (bitmap == null) {
+    @Override // org.telegram.messenger.camera.CameraView.CameraViewDelegate
+    public final void onCameraInit() {
+        jt9 jt9Var = this.a;
+        it9 it9Var = jt9Var.a;
+        if (jt9Var.c > 0) {
             return;
         }
-        a();
-        Paint paint = this.c;
-        if (paint.getShader() == null) {
-            canvas.drawBitmap(bitmap, (Rect) null, this.g, paint);
+        CameraController.getInstance().recordVideo(it9Var.getCameraSessionObject(), jt9Var.b, false, new ht9(jt9Var), new gt9(jt9Var, (byte) 1), it9Var, true);
+    }
+
+    @Override // org.telegram.messenger.camera.CameraController.VideoTakeCallback
+    public final void onFinishVideoRecording(String str, long j) {
+        long currentTimeMillis = System.currentTimeMillis();
+        jt9 jt9Var = this.a;
+        jt9Var.d = currentTimeMillis;
+        gl.r(jt9Var.h);
+        if (jt9Var.y) {
             return;
         }
-        RectF rectF = this.h;
-        float f = this.f;
-        canvas.drawRoundRect(rectF, f, f, paint);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getAlpha() {
-        return this.c.getAlpha();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final ColorFilter getColorFilter() {
-        return this.c.getColorFilter();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return this.k;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return this.j;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        Bitmap bitmap;
-        return (this.b != 119 || (bitmap = this.a) == null || bitmap.hasAlpha() || this.c.getAlpha() < 255 || this.f > 0.05f) ? -3 : -1;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void getOutline(Outline outline) {
-        a();
-        outline.setRoundRect(this.g, this.f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        this.i = true;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        Paint paint = this.c;
-        if (i != paint.getAlpha()) {
-            paint.setAlpha(i);
-            invalidateSelf();
+        if (j <= 1000) {
+            jt9Var.a(false);
+            return;
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.c.setColorFilter(colorFilter);
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setDither(boolean z) {
-        this.c.setDither(z);
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setFilterBitmap(boolean z) {
-        this.c.setFilterBitmap(z);
-        invalidateSelf();
+        jt9Var.a.destroy(true, null);
+        bp0 bp0Var = jt9Var.n;
+        if (bp0Var != null) {
+            bp0Var.a(jt9Var.b, str, Long.valueOf(j));
+        }
     }
 }

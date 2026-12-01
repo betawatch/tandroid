@@ -1,34 +1,55 @@
 // default package
 
-import android.content.DialogInterface;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class jeb implements DialogInterface.OnDismissListener {
+public final /* synthetic */ class jeb implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ qfb b;
+    public final /* synthetic */ teb b;
 
-    public /* synthetic */ jeb(qfb qfbVar, byte b) {
+    public /* synthetic */ jeb(teb tebVar, byte b) {
         this.a = b;
-        this.b = qfbVar;
+        this.b = tebVar;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        qfb qfbVar = this.b;
+        teb tebVar = this.b;
         switch (b) {
             case 0:
-                qfbVar.Y0.x(3, false);
-                qfbVar.r0 = null;
+                tebVar.V = false;
+                break;
+            case 1:
+                yeb yebVar = tebVar.a0;
+                h31.h(yebVar.c);
+                super/*yx0*/.dismiss();
+                break;
+            case 2:
+                tebVar.w.setLoading(false);
+                yeb yebVar2 = tebVar.a0;
+                yebVar2.A0();
+                yebVar2.h1.E(0);
+                break;
+            case 3:
+                yeb yebVar3 = tebVar.a0;
+                yebVar3.C1 = 6;
+                yebVar3.h1.E(1);
+                break;
+            case 4:
+                tebVar.n.g(2);
+                tebVar.f.forceLayout();
+                tebVar.k();
                 break;
             default:
-                ffb ffbVar = qfbVar.Y0;
-                if (ffbVar != null) {
-                    ffbVar.x(4, false);
+                int i = tebVar.a;
+                yeb yebVar4 = tebVar.a0;
+                if (i != 0) {
+                    yebVar4.onBackPressed();
+                    break;
+                } else {
+                    yebVar4.dismiss();
                     break;
                 }
-                break;
         }
     }
 }

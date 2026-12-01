@@ -1,78 +1,133 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
+import android.graphics.Point;
 import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class zw0 extends View {
-    public final Paint a;
-    public float b;
-    public int c;
-    public int d;
-    public final RectF e;
-    public final emc f;
-    public final int h;
-    public int n;
-    public int r;
+public final class zw0 extends d32 {
+    public final /* synthetic */ byte d0;
+    public final /* synthetic */ Object e0;
 
-    public zw0(Context context, emc emcVar, int i) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ zw0(byte b, Context context, Object obj) {
         super(context);
-        this.a = new Paint(1);
-        this.e = new RectF();
-        this.n = -1;
-        this.r = -1;
-        this.f = emcVar;
-        this.h = i;
+        this.d0 = b;
+        this.e0 = obj;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        RectF rectF;
-        hl.M(5.0f);
-        int i = this.n;
-        Paint paint = this.a;
-        if (i >= 0) {
-            paint.setColor((xrb.w0(null, i, false) & 16777215) | (-1275068416));
-        } else {
-            paint.setColor(xrb.B0().o() ? -11184811 : -4473925);
-        }
-        this.d = this.f.getCurrentItem();
-        int i2 = 0;
-        while (true) {
-            int i3 = this.h;
-            rectF = this.e;
-            if (i2 >= i3) {
+    /* JADX WARN: Removed duplicated region for block: B:13:0x004b  */
+    /* JADX WARN: Removed duplicated region for block: B:32:0x0096  */
+    @Override // android.widget.FrameLayout, android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        float f;
+        int size;
+        byte b = this.d0;
+        Object obj = this.e0;
+        switch (b) {
+            case 0:
+                ix0 ix0Var = (ix0) obj;
+                ex0 ex0Var = ix0Var.n0;
+                int size2 = View.MeasureSpec.getSize(i2);
+                if (!gl.P1()) {
+                    Point point = gl.q;
+                    if (point.x > point.y) {
+                        i3 = (int) (size2 / 3.5f);
+                        if (i3 < 0) {
+                            i3 = 0;
+                        }
+                        f = i3;
+                        if (getOffsetY() != f && !ix0Var.e0 && ix0Var.V0) {
+                            ix0Var.H = true;
+                            setOffsetY(f);
+                            ix0Var.H = false;
+                            ix0Var.V0 = false;
+                        }
+                        if (!ix0Var.f0 && gl.P1() && !gl.E && !gl.O1()) {
+                            Point point2 = gl.q;
+                            i = View.MeasureSpec.makeMeasureSpec((int) (Math.min(point2.x, point2.y) * 0.8f), TLObject.FLAG_30);
+                        }
+                        size = View.MeasureSpec.getSize(i2);
+                        if (!ix0Var.f0) {
+                            size = (size - gl.m) - a.getCurrentActionBarHeight();
+                        }
+                        if (ex0Var != null && ex0Var.getTotalHeight() > 0) {
+                            size -= ex0Var.getTotalHeight();
+                        }
+                        super.onMeasure(i, yo8.E(24.0f, size, TLObject.FLAG_30));
+                        break;
+                    }
+                }
+                i3 = (size2 / 5) << 1;
+                if (i3 < 0) {
+                }
+                f = i3;
+                if (getOffsetY() != f) {
+                    ix0Var.H = true;
+                    setOffsetY(f);
+                    ix0Var.H = false;
+                    ix0Var.V0 = false;
+                }
+                if (!ix0Var.f0) {
+                    Point point22 = gl.q;
+                    i = View.MeasureSpec.makeMeasureSpec((int) (Math.min(point22.x, point22.y) * 0.8f), TLObject.FLAG_30);
+                }
+                size = View.MeasureSpec.getSize(i2);
+                if (!ix0Var.f0) {
+                }
+                if (ex0Var != null) {
+                    size -= ex0Var.getTotalHeight();
+                }
+                super.onMeasure(i, yo8.E(24.0f, size, TLObject.FLAG_30));
+            default:
+                e32 e32Var = (e32) obj;
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(((View.MeasureSpec.getSize(i2) - e32Var.d.N0()) - gl.M(84.0f)) + e32Var.b0, TLObject.FLAG_30));
                 break;
-            }
-            if (i2 != this.d) {
-                rectF.set(hl.M(11.0f) * i2, 0.0f, hl.M(5.0f) + r5, hl.M(5.0f));
-                canvas.drawRoundRect(rectF, hl.M(2.5f), hl.M(2.5f), paint);
-            }
-            i2++;
         }
-        int i4 = this.r;
-        if (i4 >= 0) {
-            paint.setColor(xrb.w0(null, i4, false));
-        } else {
-            paint.setColor(-14509328);
-        }
-        int M = hl.M(11.0f) * this.d;
-        if (this.b == 0.0f) {
-            rectF.set(M, 0.0f, hl.M(5.0f) + M, hl.M(5.0f));
-        } else if (this.c >= this.d) {
-            rectF.set(M, 0.0f, (hl.M(11.0f) * this.b) + hl.M(5.0f) + M, hl.M(5.0f));
-        } else {
-            rectF.set(uv6.B(1.0f, this.b, hl.M(11.0f), M), 0.0f, hl.M(5.0f) + M, hl.M(5.0f));
-        }
-        canvas.drawRoundRect(rectF, hl.M(2.5f), hl.M(2.5f), paint);
     }
 
-    public void setCurrentPage(int i) {
-        this.d = i;
-        invalidate();
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        switch (this.d0) {
+            case 0:
+                if (!((ix0) this.e0).H) {
+                    super.requestLayout();
+                    break;
+                }
+                break;
+            default:
+                super.requestLayout();
+                break;
+        }
+    }
+
+    @Override // d32, android.view.View
+    public final void setTranslationY(float f) {
+        switch (this.d0) {
+            case 0:
+                super.setTranslationY(f);
+                ix0 ix0Var = (ix0) this.e0;
+                jq0 jq0Var = ix0Var.o0;
+                if (jq0Var != null) {
+                    jq0Var.setTranslationY(gl.M(24.0f) + f);
+                }
+                FrameLayout frameLayout = ix0Var.r0;
+                if (frameLayout != null) {
+                    frameLayout.setTranslationY(ix0Var.x.getTranslationY() + gl.V1(ix0Var.h0, a.getCurrentActionBarHeight() - gl.M(24.0f), gl.M(70.0f) + ix0Var.n.top));
+                    break;
+                }
+                break;
+            default:
+                super.setTranslationY(f);
+                break;
+        }
     }
 }

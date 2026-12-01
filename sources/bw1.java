@@ -1,135 +1,294 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
+import android.app.Activity;
+import android.text.TextUtils;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.DataSettingsActivity;
 import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.NotificationsCustomSettingsActivity;
-import org.telegram.ui.NotificationsSettingsActivity;
 import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.StickersActivity;
-import org.telegram.ui.ThemeActivity;
-import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class bw1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ e b;
+    public final /* synthetic */ ChatActivityEnterView b;
 
-    public /* synthetic */ bw1(e eVar, byte b) {
+    public /* synthetic */ bw1(ChatActivityEnterView chatActivityEnterView, byte b) {
         this.a = b;
-        this.b = eVar;
+        this.b = chatActivityEnterView;
     }
 
+    /* JADX WARN: Code restructure failed: missing block: B:31:0x0060, code lost:
+    
+        if (r5.getVisibility() == 0) goto L30;
+     */
     @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
     public final void run() {
+        cc ccVar;
+        iy1 iy1Var;
         byte b = this.a;
-        e eVar = this.b;
+        boolean z = false;
+        ChatActivityEnterView chatActivityEnterView = this.b;
         switch (b) {
             case 0:
                 int i = ChatActivityEnterView.X7;
-                if (eVar == null) {
-                    if (eVar.getContext() instanceof LaunchActivity) {
-                        ((LaunchActivity) eVar.getContext()).t0(new PremiumPreviewFragment(0, null));
-                        break;
-                    }
-                } else {
-                    new io8(eVar, 11, false).show();
+                chatActivityEnterView.a4 = false;
+                chatActivityEnterView.p1();
+                break;
+            case 1:
+                int i2 = ChatActivityEnterView.X7;
+                if (!chatActivityEnterView.N2 && chatActivityEnterView.F()) {
+                    chatActivityEnterView.m1();
                     break;
                 }
                 break;
-            case 1:
-                eVar.presentFragment(new StickersActivity(0, null));
-                break;
             case 2:
-                eVar.presentFragment(new zuc());
+                int i3 = ChatActivityEnterView.X7;
+                chatActivityEnterView.e2(false);
                 break;
             case 3:
-                bg0 bg0Var = new bg0();
-                bg0Var.a = true;
-                eVar.showAsSheet(new PremiumPreviewFragment(0, "effect"), bg0Var);
-                break;
-            case 4:
-                ThemeActivity themeActivity = new ThemeActivity(0);
-                themeActivity.V0 = true;
-                eVar.presentFragment(themeActivity);
-                break;
-            case 5:
-                if (eVar instanceof PremiumPreviewFragment) {
-                    PremiumPreviewFragment premiumPreviewFragment = (PremiumPreviewFragment) eVar;
-                    premiumPreviewFragment.q0 = true;
-                    premiumPreviewFragment.getMediaDataController().U0(false);
-                    premiumPreviewFragment.a.B0(0);
-                } else {
-                    PremiumPreviewFragment premiumPreviewFragment2 = new PremiumPreviewFragment(0, null);
-                    premiumPreviewFragment2.q0 = true;
-                    if (eVar != null) {
-                        eVar.presentFragment(premiumPreviewFragment2);
+                int i4 = ChatActivityEnterView.X7;
+                gl.u1(chatActivityEnterView);
+                int i5 = chatActivityEnterView.R;
+                long j = chatActivityEnterView.F3;
+                String str = chatActivityEnterView.j0;
+                String str2 = chatActivityEnterView.k0;
+                ov1 ov1Var = chatActivityEnterView.E3;
+                x4d b2 = x4d.b(i5, j, j, str, str2, 2, 0, ov1Var != null ? ov1Var.i7() : 0L, null, false, null, null, 0, false, false);
+                LaunchActivity launchActivity = LaunchActivity.H1;
+                if (launchActivity != null && launchActivity.O() != null && LaunchActivity.H1.O().l(b2) != null) {
+                    pp0 pp0Var = chatActivityEnterView.m0;
+                    if (pp0Var != null) {
+                        pp0Var.setOpened(false);
+                        break;
+                    }
+                } else if (!i96.q(chatActivityEnterView.k0)) {
+                    TLRPC.User X1 = fg7.s1(chatActivityEnterView.R).X1(Long.valueOf(chatActivityEnterView.F3));
+                    String E1 = fg7.s1(chatActivityEnterView.R).E1(X1 != null ? X1.restriction_reason : null);
+                    if (!TextUtils.isEmpty(E1)) {
+                        fg7.s1(chatActivityEnterView.R);
+                        fg7.f5(E1, ov1Var);
+                        break;
                     } else {
-                        e S = LaunchActivity.S();
-                        if (S != null) {
-                            S.presentFragment(premiumPreviewFragment2);
+                        ix0 ix0Var = new ix0(chatActivityEnterView.getContext(), chatActivityEnterView.K4);
+                        ix0Var.B(false);
+                        ix0Var.C0 = true;
+                        ix0Var.m0 = chatActivityEnterView.D3;
+                        ix0Var.x(ov1Var, b2);
+                        ix0Var.show();
+                        pp0 pp0Var2 = chatActivityEnterView.m0;
+                        if (pp0Var2 != null) {
+                            pp0Var2.setOpened(false);
+                            break;
                         }
                     }
+                } else {
+                    x01 x01Var = new x01();
+                    x01Var.c = new bw1(chatActivityEnterView, (byte) 15);
+                    y01.m(chatActivityEnterView.getContext(), chatActivityEnterView.k0, false, false, x01Var);
+                    break;
                 }
-                if (eVar != null && (eVar.getParentActivity() instanceof LaunchActivity)) {
-                    try {
-                        eVar.getFragmentView().performHapticFeedback(3, 2);
-                    } catch (Exception unused) {
-                    }
-                    ((LaunchActivity) eVar.getParentActivity()).w0.c(false);
+                break;
+            case 4:
+                int i6 = ChatActivityEnterView.X7;
+                if (chatActivityEnterView.m0 != null && !r4f.b(chatActivityEnterView.R, chatActivityEnterView.F3)) {
+                    chatActivityEnterView.m0.setOpened(false);
+                    break;
+                }
+                break;
+            case 5:
+                int i7 = ChatActivityEnterView.X7;
+                qx1 qx1Var = chatActivityEnterView.K0;
+                if (qx1Var != null) {
+                    qx1Var.setIconDimmed(chatActivityEnterView.J1 && chatActivityEnterView.T1 && !chatActivityEnterView.u3 && !chatActivityEnterView.v1());
                     break;
                 }
                 break;
             case 6:
-                eVar.presentFragment(new DataSettingsActivity());
+                int i8 = ChatActivityEnterView.X7;
+                mz1 mz1Var = chatActivityEnterView.O3;
+                if (mz1Var != null) {
+                    mz1Var.O0();
+                    break;
+                }
                 break;
             case 7:
+                int i9 = ChatActivityEnterView.X7;
+                aa7 aa7Var = chatActivityEnterView.M0;
+                if (aa7Var != null) {
+                    aa7Var.f(chatActivityEnterView.o6);
+                    chatActivityEnterView.M0 = null;
+                    break;
+                }
+                break;
             case 8:
-            case 13:
-            case 17:
-            case 18:
-            case 19:
-            case 20:
-            case 22:
-            case 24:
-            case 25:
-            case 26:
-            case 28:
-            default:
-                jl9.n(0, eVar);
+                int i10 = ChatActivityEnterView.X7;
+                chatActivityEnterView.A0(true);
                 break;
             case 9:
-                eVar.presentFragment(new WallpapersListActivity(0));
+                int i11 = ChatActivityEnterView.X7;
+                chatActivityEnterView.P2();
                 break;
             case 10:
-                eVar.presentFragment(new WallpapersListActivity(1));
+                int i12 = ChatActivityEnterView.X7;
+                chatActivityEnterView.H1();
                 break;
             case 11:
-                eVar.presentFragment(new NotificationsCustomSettingsActivity(2, new ArrayList(), null, true));
+                int i13 = ChatActivityEnterView.X7;
+                sx1 sx1Var = chatActivityEnterView.a7;
+                if (chatActivityEnterView.W6 == 1 && !chatActivityEnterView.N2) {
+                    chatActivityEnterView.W6 = (byte) 2;
+                    if (chatActivityEnterView.u3) {
+                        chatActivityEnterView.o0();
+                        chatActivityEnterView.Y6 = 0;
+                        gl.r(sx1Var);
+                        gl.e3(sx1Var, 150L);
+                        break;
+                    }
+                }
                 break;
             case 12:
-                eVar.presentFragment(new WallpapersListActivity(0));
+                int i14 = ChatActivityEnterView.X7;
+                ChatActivityEnterView.RecordCircle recordCircle = chatActivityEnterView.C2;
+                if (recordCircle != null) {
+                    recordCircle.i();
+                    break;
+                }
+                break;
+            case 13:
+                int i15 = ChatActivityEnterView.X7;
+                ChatActivityEnterView.RecordCircle recordCircle2 = chatActivityEnterView.C2;
+                if (recordCircle2 != null) {
+                    recordCircle2.i();
+                    break;
+                }
                 break;
             case 14:
+                int i16 = ChatActivityEnterView.X7;
+                ov1 ov1Var2 = chatActivityEnterView.E3;
+                if (ov1Var2 != null) {
+                    ov1Var2.presentFragment(new PremiumPreviewFragment(0, "caption_limit"));
+                    break;
+                }
+                break;
             case 15:
-                jl9.n(3, eVar);
+                int i17 = ChatActivityEnterView.X7;
+                gl.d3(new bw1(chatActivityEnterView, (byte) 22));
                 break;
             case 16:
-                io8 io8Var = new io8(eVar, 5, false);
-                io8Var.G0();
-                eVar.showDialog(io8Var);
+                int i18 = ChatActivityEnterView.X7;
+                chatActivityEnterView.q0.callOnClick();
+                break;
+            case 17:
+                int i19 = ChatActivityEnterView.X7;
+                chatActivityEnterView.q0.callOnClick();
+                break;
+            case 18:
+                int i20 = ChatActivityEnterView.X7;
+                iy1 iy1Var2 = chatActivityEnterView.F0;
+                if (iy1Var2 != null) {
+                    iy1Var2.setText("");
+                    break;
+                }
+                break;
+            case 19:
+                int i21 = ChatActivityEnterView.X7;
+                iy1 iy1Var3 = chatActivityEnterView.F0;
+                if (iy1Var3 != null) {
+                    iy1Var3.setText("");
+                }
+                chatActivityEnterView.Q(true);
+                break;
+            case 20:
+                int i22 = ChatActivityEnterView.X7;
+                if (chatActivityEnterView.B6 && (ccVar = chatActivityEnterView.y6) != null) {
+                    ccVar.e(false);
+                    break;
+                }
                 break;
             case 21:
-                jl9.n(1, eVar);
+                chatActivityEnterView.E1();
+                break;
+            case 22:
+                int i23 = ChatActivityEnterView.X7;
+                pp0 pp0Var3 = chatActivityEnterView.m0;
+                if (pp0Var3 != null) {
+                    pp0Var3.setOpened(false);
+                    break;
+                }
                 break;
             case 23:
-                eVar.presentFragment(new NotificationsSettingsActivity());
+                int i24 = ChatActivityEnterView.X7;
+                if (chatActivityEnterView.G1 == zo3.J) {
+                    zo3 zo3Var = chatActivityEnterView.z6;
+                    long j2 = zo3Var.e;
+                    chatActivityEnterView.F1 = j2 != 0 ? j2 + zo3Var.a : 0L;
+                    break;
+                }
+                break;
+            case 24:
+                int i25 = ChatActivityEnterView.X7;
+                chatActivityEnterView.F1 = 0L;
+                chatActivityEnterView.G1 = null;
+                break;
+            case 25:
+                int i26 = ChatActivityEnterView.X7;
+                if (!chatActivityEnterView.N2) {
+                    chatActivityEnterView.Q(true);
+                    break;
+                }
+                break;
+            case 26:
+                int i27 = ChatActivityEnterView.X7;
+                chatActivityEnterView.H2 = null;
+                if (gl.P1()) {
+                    Activity activity = chatActivityEnterView.D3;
+                    if (activity instanceof LaunchActivity) {
+                        ActionBarLayout actionBarLayout = ((LaunchActivity) activity).q0;
+                        ViewGroup view = actionBarLayout != null ? actionBarLayout.getView() : null;
+                        if (view != null) {
+                            break;
+                        }
+                    }
+                }
+                z = true;
+                if (!chatActivityEnterView.Y2 && z && (iy1Var = chatActivityEnterView.F0) != null) {
+                    try {
+                        iy1Var.requestFocus();
+                        break;
+                    } catch (Exception e) {
+                        ae4.g(e, true);
+                        return;
+                    }
+                }
                 break;
             case 27:
-                eVar.presentFragment(new NotificationsSettingsActivity());
+                int i28 = ChatActivityEnterView.X7;
+                bz1 bz1Var = chatActivityEnterView.V0;
+                if (bz1Var != null) {
+                    if (chatActivityEnterView.I7 == null) {
+                        bz1Var.getLayoutParams().height = chatActivityEnterView.s4;
+                    }
+                    chatActivityEnterView.V0.setLayerType(0, null);
+                    break;
+                }
+                break;
+            case 28:
+                int i29 = ChatActivityEnterView.X7;
+                ov1 ov1Var3 = chatActivityEnterView.E3;
+                if (ov1Var3 != null && !chatActivityEnterView.N2) {
+                    chatActivityEnterView.C2(ov1Var3.e, ov1Var3.t8);
+                    break;
+                }
+                break;
+            default:
+                int i30 = ChatActivityEnterView.X7;
+                chatActivityEnterView.K2();
                 break;
         }
     }

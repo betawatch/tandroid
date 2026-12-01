@@ -1,47 +1,61 @@
 // default package
 
-import java.nio.BufferUnderflowException;
 import java.nio.ByteBuffer;
-import java.util.ArrayList;
+import java.nio.ByteOrder;
+import java.nio.MappedByteBuffer;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
 public abstract class pze {
-    public static int a(ByteBuffer byteBuffer) {
-        int i = 0;
-        for (int i2 = 0; i2 < 8; i2++) {
-            byte b = byteBuffer.get();
-            i |= (b & Byte.MAX_VALUE) << (i2 * 7);
-            if ((b & 128) == 0) {
-                return i;
+    public static kj7 a(MappedByteBuffer mappedByteBuffer) {
+        long j;
+        ByteBuffer duplicate = mappedByteBuffer.duplicate();
+        duplicate.order(ByteOrder.BIG_ENDIAN);
+        duplicate.position(duplicate.position() + 4);
+        int i = duplicate.getShort() & 65535;
+        if (i > 100) {
+            et3.d("Cannot read metadata.");
+            return null;
+        }
+        duplicate.position(duplicate.position() + 6);
+        int i2 = 0;
+        while (true) {
+            if (i2 >= i) {
+                j = -1;
+                break;
+            }
+            int i3 = duplicate.getInt();
+            duplicate.position(duplicate.position() + 4);
+            j = duplicate.getInt() & 4294967295L;
+            duplicate.position(duplicate.position() + 4);
+            if (1835365473 == i3) {
+                break;
+            }
+            i2++;
+        }
+        if (j != -1) {
+            duplicate.position(duplicate.position() + ((int) (j - duplicate.position())));
+            duplicate.position(duplicate.position() + 12);
+            long j2 = duplicate.getInt() & 4294967295L;
+            for (int i4 = 0; i4 < j2; i4++) {
+                int i5 = duplicate.getInt();
+                long j3 = duplicate.getInt() & 4294967295L;
+                duplicate.getInt();
+                if (1164798569 == i5 || 1701669481 == i5) {
+                    duplicate.position((int) (j3 + j));
+                    kj7 kj7Var = new kj7();
+                    duplicate.order(ByteOrder.LITTLE_ENDIAN);
+                    int position = duplicate.position() + duplicate.getInt(duplicate.position());
+                    kj7Var.b = duplicate;
+                    kj7Var.a = position;
+                    int i6 = position - duplicate.getInt(position);
+                    kj7Var.c = i6;
+                    kj7Var.d = kj7Var.b.getShort(i6);
+                    return kj7Var;
+                }
             }
         }
-        return i;
-    }
-
-    public static ArrayList b(ByteBuffer byteBuffer) {
-        ByteBuffer asReadOnlyBuffer = byteBuffer.asReadOnlyBuffer();
-        ArrayList arrayList = new ArrayList();
-        while (asReadOnlyBuffer.hasRemaining()) {
-            ByteBuffer duplicate = asReadOnlyBuffer.duplicate();
-            try {
-                byte b = asReadOnlyBuffer.get();
-                int i = (b >> 3) & 15;
-                if (((b >> 2) & 1) != 0) {
-                    asReadOnlyBuffer.get();
-                }
-                int a = ((b >> 1) & 1) != 0 ? a(asReadOnlyBuffer) : asReadOnlyBuffer.remaining();
-                if (asReadOnlyBuffer.position() + a > asReadOnlyBuffer.limit()) {
-                    break;
-                }
-                duplicate.limit(asReadOnlyBuffer.position());
-                ByteBuffer duplicate2 = asReadOnlyBuffer.duplicate();
-                duplicate2.limit(asReadOnlyBuffer.position() + a);
-                arrayList.add(new hu7(i, duplicate2));
-                asReadOnlyBuffer.position(asReadOnlyBuffer.position() + a);
-            } catch (BufferUnderflowException unused) {
-            }
-        }
-        return arrayList;
+        et3.d("Cannot read metadata.");
+        return null;
     }
 }

@@ -1,120 +1,110 @@
 // default package
 
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class t38 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ w38 b;
+public final class t38 extends FrameLayout implements vsb {
+    public boolean a;
+    public int b;
+    public final int c;
+    public final ysb d;
+    public final FrameLayout e;
+    public final ne0 f;
+    public final TextView h;
+    public final TextView n;
+    public final ImageView r;
+    public boolean s;
+    public String w;
 
-    public /* synthetic */ t38(w38 w38Var, byte b) {
-        this.a = b;
-        this.b = w38Var;
+    public t38(int i, ysb ysbVar, Context context) {
+        super(context);
+        this.c = i;
+        this.d = ysbVar;
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.e = frameLayout;
+        addView(frameLayout, uxe.d(36, 36.0f, 19, 18.5f, 0.0f, 0.0f, 0.0f));
+        ne0 ne0Var = new ne0(context);
+        this.f = ne0Var;
+        ne0Var.setImageResource(R.drawable.msg2_permissions);
+        a();
+        frameLayout.addView(ne0Var, uxe.e(36, 36, 17));
+        TextView b = u5f.b(context, 15.0f, ctb.G6, true, null);
+        this.h = b;
+        b.setSingleLine();
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        b.setEllipsize(truncateAt);
+        addView(b, uxe.d(-1, -2.0f, 55, 72.0f, 8.0f, 46.0f, 0.0f));
+        int i2 = ctb.y6;
+        TextView b2 = u5f.b(context, 13.0f, i2, false, null);
+        this.n = b2;
+        b2.setSingleLine();
+        b2.setEllipsize(truncateAt);
+        addView(b2, uxe.d(-1, -2.0f, 55, 72.0f, 31.0f, 46.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.r = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageResource(R.drawable.ic_ab_other);
+        aub.s(imageView, i2, null, PorterDuff.Mode.SRC_IN);
+        int i3 = ctb.i6;
+        rf0 f0 = ctb.f0(ctb.v0(i3, ysbVar), 1, -1);
+        wtb M = aub.M(i3);
+        imageView.setBackground(f0);
+        aub.j(imageView, f0, null, M, ysbVar);
+        addView(imageView, uxe.d(32, 32.0f, 21, 0.0f, 0.0f, 13.0f, 0.0f));
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, final TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final byte b2 = 1;
-        final w38 w38Var = this.b;
-        switch (b) {
-            case 0:
-                hl.d3(new Runnable() { // from class: v38
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        int i;
-                        int i2;
-                        switch (b2) {
-                            case 0:
-                                w38 w38Var2 = w38Var;
-                                TLRPC.TL_error tL_error2 = tL_error;
-                                if (tL_error2 != null && "SRP_ID_INVALID".equals(tL_error2.text)) {
-                                    TL_account.getPassword getpassword = new TL_account.getPassword();
-                                    i = ((e) w38Var2.e).currentAccount;
-                                    ConnectionsManager.getInstance(i).sendRequest(getpassword, new t38(w38Var2, (byte) 3), 8);
-                                    break;
-                                } else {
-                                    Utilities.e.c(new qf7((Object) w38Var2, (Object) w38Var2.b, (Object) w38Var2.d, (byte) 24));
-                                    break;
-                                }
-                                break;
-                            default:
-                                w38 w38Var3 = w38Var;
-                                TLRPC.TL_error tL_error3 = tL_error;
-                                g48 g48Var = w38Var3.e;
-                                if (tL_error3 != null && "SRP_ID_INVALID".equals(tL_error3.text)) {
-                                    TL_account.getPassword getpassword2 = new TL_account.getPassword();
-                                    i2 = ((e) g48Var).currentAccount;
-                                    ConnectionsManager.getInstance(i2).sendRequest(getpassword2, new t38(w38Var3, (byte) 4), 8);
-                                    break;
-                                } else {
-                                    if (g48Var.E == null) {
-                                        g48Var.E = new TL_account.authorizationForm();
-                                    }
-                                    w38Var3.a();
-                                    break;
-                                }
-                        }
-                    }
-                });
-                break;
-            case 1:
-                hl.d3(new u38(w38Var, tLObject, tL_error));
-                break;
-            case 2:
-                final byte b3 = 0;
-                hl.d3(new Runnable() { // from class: v38
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        int i;
-                        int i2;
-                        switch (b3) {
-                            case 0:
-                                w38 w38Var2 = w38Var;
-                                TLRPC.TL_error tL_error2 = tL_error;
-                                if (tL_error2 != null && "SRP_ID_INVALID".equals(tL_error2.text)) {
-                                    TL_account.getPassword getpassword = new TL_account.getPassword();
-                                    i = ((e) w38Var2.e).currentAccount;
-                                    ConnectionsManager.getInstance(i).sendRequest(getpassword, new t38(w38Var2, (byte) 3), 8);
-                                    break;
-                                } else {
-                                    Utilities.e.c(new qf7((Object) w38Var2, (Object) w38Var2.b, (Object) w38Var2.d, (byte) 24));
-                                    break;
-                                }
-                                break;
-                            default:
-                                w38 w38Var3 = w38Var;
-                                TLRPC.TL_error tL_error3 = tL_error;
-                                g48 g48Var = w38Var3.e;
-                                if (tL_error3 != null && "SRP_ID_INVALID".equals(tL_error3.text)) {
-                                    TL_account.getPassword getpassword2 = new TL_account.getPassword();
-                                    i2 = ((e) g48Var).currentAccount;
-                                    ConnectionsManager.getInstance(i2).sendRequest(getpassword2, new t38(w38Var3, (byte) 4), 8);
-                                    break;
-                                } else {
-                                    if (g48Var.E == null) {
-                                        g48Var.E = new TL_account.authorizationForm();
-                                    }
-                                    w38Var3.a();
-                                    break;
-                                }
-                        }
-                    }
-                });
-                break;
-            case 3:
-                hl.d3(new u38(w38Var, tL_error, tLObject, b2));
-                break;
-            default:
-                hl.d3(new u38(w38Var, tL_error, tLObject, (byte) 2));
-                break;
+    public final void a() {
+        this.b = ctb.p1(0.3f, ctb.v0(ctb.G6, this.d));
+        this.a = true;
+        this.f.setColorFilter(new PorterDuffColorFilter(this.b, PorterDuff.Mode.SRC_IN));
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.s) {
+            Paint U0 = ctb.U0("paintDivider", this.d);
+            if (U0 == null) {
+                U0 = ctb.j0;
+            }
+            canvas.drawRect(gl.M(ve6.a0 ? 0.0f : 72.0f), getMeasuredHeight() - 1, getWidth() - gl.M(ve6.a0 ? 72.0f : 0.0f), getMeasuredHeight(), U0);
         }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(56.0f), TLObject.FLAG_30));
+    }
+
+    @Override // vsb
+    public final void updateColors() {
+        ne0 ne0Var;
+        int p1;
+        try {
+            if (!this.a || (ne0Var = this.f) == null || (p1 = ctb.p1(0.3f, ctb.v0(ctb.G6, this.d))) == this.b) {
+                return;
+            }
+            this.b = p1;
+            ne0Var.setColorFilter(new PorterDuffColorFilter(p1, PorterDuff.Mode.SRC_IN));
+        } catch (Exception e) {
+            ae4.g(e, true);
+        }
+    }
+
+    @Override // vsb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

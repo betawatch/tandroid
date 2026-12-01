@@ -1,15 +1,101 @@
 // default package
 
-import android.view.View;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public interface x5d {
-    void O();
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class x5d implements n6d {
+    public final zx2 a;
+    public final String b;
+    public final j6d c;
+    public final ysb d;
+    public final Paint e = new Paint(1);
+    private final Path f = new Path();
+    public o6d h;
+    public int n;
+    public boolean r;
 
-    View Q();
+    public x5d(zx2 zx2Var, int i, TLRPC.BotInlineResult botInlineResult, ysb ysbVar) {
+        this.a = zx2Var;
+        this.d = ysbVar;
+        String w = d6d.w(i, botInlineResult);
+        this.b = w;
+        this.c = d6d.h(w);
+    }
 
-    void o(a7d a7dVar);
+    public final void a(Canvas canvas, float f, float f2) {
+        int i;
+        j6d j6dVar = this.c;
+        if (j6dVar == null || (i = this.n) <= 0) {
+            return;
+        }
+        int min = Math.min(d6d.c(this.b, j6dVar, i), gl.M(320.0f));
+        float M = gl.M(vja.U0);
+        canvas.save();
+        canvas.translate(f, f2);
+        this.f.rewind();
+        RectF rectF = gl.P;
+        rectF.set(0.0f, 0.0f, this.n, min);
+        this.f.addRoundRect(rectF, M, M, Path.Direction.CW);
+        canvas.clipPath(this.f);
+        int v0 = ctb.v0(ctb.rb, this.d) | (-16777216);
+        Paint paint = this.e;
+        paint.setColor(v0);
+        canvas.drawRect(rectF, paint);
+        o6d o6dVar = this.h;
+        if (o6dVar != null && o6dVar.c(canvas, this.n)) {
+            this.a.postInvalidateOnAnimation();
+        }
+        canvas.restore();
+    }
 
-    void v();
+    public final void c(int i) {
+        j6d j6dVar = this.c;
+        if (j6dVar == null || i <= 0) {
+            return;
+        }
+        this.n = i;
+        j6dVar.m(i);
+        if (this.r) {
+            return;
+        }
+        this.r = true;
+        j6dVar.k(v6d.a(this.d, true));
+        o6d o6dVar = this.h;
+        if (o6dVar == null) {
+            o6dVar = new o6d(this, gl.p);
+            this.h = o6dVar;
+        }
+        o6dVar.b(j6dVar);
+        this.h.q(true);
+        d6d.u(j6dVar);
+    }
+
+    @Override // n6d
+    public final void i() {
+        this.a.invalidate();
+    }
+
+    @Override // n6d
+    public final void k() {
+        zx2 zx2Var = this.a;
+        zx2Var.requestLayout();
+        zx2Var.invalidate();
+    }
+
+    @Override // n6d
+    public final void b(boolean z) {
+    }
+
+    @Override // n6d
+    public final void d() {
+    }
+
+    @Override // n6d
+    public final void setCursor(String str) {
+    }
 }

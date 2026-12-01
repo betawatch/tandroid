@@ -1,57 +1,72 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.PorterDuff;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
+import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class yg5 extends FrameLayout {
-    public final int a;
-    public final trb b;
-    public ArrayList c;
-    public final FrameLayout d;
-    public final odc e;
-    public final jdc f;
-    public ngc h;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class yg5 {
+    public static final byte[] e = {0, 0, 1};
+    public byte[] a;
+    public int b;
+    public int c;
+    public boolean d;
 
-    public yg5(int i, trb trbVar, Activity activity) {
-        super(activity);
-        this.a = i;
-        this.b = trbVar;
-        odc odcVar = new odc(activity, i, 0, false, new iv4((Object) this, (byte) 11), new xg5(this), new xg5(this), trbVar);
-        this.e = odcVar;
-        odcVar.setClipToPadding(false);
-        jdc jdcVar = (jdc) odcVar.getAdapter();
-        this.f = jdcVar;
-        jdcVar.r = false;
-        addView(odcVar, -1, -1);
-        FrameLayout frameLayout = new FrameLayout(activity);
-        this.d = frameLayout;
-        ImageView imageView = new ImageView(activity);
-        int i2 = xrb.m6;
-        vsb.s(imageView, i2, trbVar, PorterDuff.Mode.MULTIPLY);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageResource(R.drawable.large_hashtags);
-        frameLayout.addView(imageView, rwe.e(56, 56, 49));
-        TextView textView = new TextView(activity);
-        vsb.X(textView, i2, trbVar);
-        textView.setText(xd6.M0(2131749099, null));
-        textView.setGravity(17);
-        frameLayout.addView(textView, rwe.d(-2, -2.0f, 81, 0.0f, 56.0f, 0.0f, 0.0f));
-        addView(frameLayout, rwe.e(210, -2, 17));
-        odcVar.setEmptyView(frameLayout);
+    public final void a(int i, int i2, byte[] bArr) {
+        if (this.d) {
+            int i3 = i2 - i;
+            byte[] bArr2 = this.a;
+            int length = bArr2.length;
+            int i4 = this.b + i3;
+            if (length < i4) {
+                bArr2 = Arrays.copyOf(bArr2, i4 << 1);
+                this.a = bArr2;
+            }
+            System.arraycopy(bArr, i, bArr2, this.b, i3);
+            this.b += i3;
+        }
     }
 
-    public void setOnHashtagClickListener(ngc ngcVar) {
-        this.h = ngcVar;
+    public final int b() {
+        int i;
+        int i2;
+        if (this.d || (i2 = (i = this.c) + 4) > this.b) {
+            this.d = true;
+            return 0;
+        }
+        byte[] bArr = this.a;
+        int i3 = (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
+        this.c = i2;
+        return i3;
     }
 
-    public void setOnScrollListener(kb9 kb9Var) {
-        this.e.j(kb9Var);
+    public final String c() {
+        int i;
+        int i2;
+        int i3;
+        if (this.d || (i = this.c) >= (i2 = this.b)) {
+            this.d = true;
+            return null;
+        }
+        byte[] bArr = this.a;
+        int i4 = bArr[i] & 255;
+        if (i4 != 254) {
+            i3 = 1;
+        } else {
+            if (i + 4 > i2) {
+                this.d = true;
+                return null;
+            }
+            i4 = (bArr[i + 1] & 255) | ((bArr[i + 2] & 255) << 8) | ((bArr[i + 3] & 255) << 16);
+            i3 = 4;
+        }
+        int i5 = (i3 + i4 + 3) & (-4);
+        if (i + i5 > i2) {
+            this.d = true;
+            return null;
+        }
+        String str = new String(bArr, i + i3, i4, StandardCharsets.UTF_8);
+        this.c += i5;
+        return str;
     }
 }

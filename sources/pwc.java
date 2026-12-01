@@ -1,34 +1,28 @@
 // default package
 
-import java.util.concurrent.FutureTask;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.ui.Wallet.WalletEngine2;
+import android.os.SystemClock;
+import j$.util.Collection;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class pwc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ AtomicBoolean b;
-    public final /* synthetic */ FutureTask c;
+public final class pwc implements Runnable {
+    public final /* synthetic */ qwc a;
 
-    public /* synthetic */ pwc(AtomicBoolean atomicBoolean, FutureTask futureTask, byte b) {
-        this.a = b;
-        this.b = atomicBoolean;
-        this.c = futureTask;
+    public pwc(qwc qwcVar) {
+        this.a = qwcVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        FutureTask futureTask = this.c;
-        AtomicBoolean atomicBoolean = this.b;
-        switch (b) {
-            case 0:
-                WalletEngine2.lambda$emulateSend$21(atomicBoolean, futureTask);
-                break;
-            default:
-                WalletEngine2.lambda$emulateSendNFT$26(atomicBoolean, futureTask);
-                break;
+        long uptimeMillis = SystemClock.uptimeMillis();
+        qwc qwcVar = this.a;
+        WeakHashMap weakHashMap = qwcVar.e;
+        Collection.-EL.removeIf(weakHashMap.entrySet(), new gh((byte) 3, uptimeMillis));
+        if (weakHashMap.isEmpty()) {
+            qwcVar.a();
+        } else {
+            qwcVar.d.postDelayed(this, 250L);
         }
     }
 }

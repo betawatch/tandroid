@@ -1,42 +1,85 @@
 // default package
 
-import android.view.View;
+import android.content.Context;
+import android.widget.FrameLayout;
+import androidx.core.widget.NestedScrollView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ih8 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jh8 b;
-    public final /* synthetic */ Runnable c;
+public final class ih8 extends zrb {
+    public boolean a;
+    public float b;
+    public NestedScrollView c;
+    public FrameLayout d;
 
-    public /* synthetic */ ih8(jh8 jh8Var, Runnable runnable, byte b) {
-        this.a = b;
-        this.b = jh8Var;
-        this.c = runnable;
+    public ih8(Context context) {
+        super(context);
+        this.a = false;
+        this.b = 1.0f;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        Runnable runnable = this.c;
-        jh8 jh8Var = this.b;
-        switch (b) {
-            case 0:
-                mpa mpaVar = jh8Var.d;
-                if (mpaVar.I) {
-                    jh8Var.I = runnable;
-                    mpaVar.a(true);
-                    break;
-                }
-                break;
-            default:
-                mpa mpaVar2 = jh8Var.d;
-                if (mpaVar2.I) {
-                    jh8Var.I = runnable;
-                    mpaVar2.a(true);
-                    break;
-                }
-                break;
+    public final void b(int i, boolean z) {
+        super.setVisibility(i);
+        if (this.a && z) {
+            this.c.setVisibility(i);
         }
+    }
+
+    @Override // android.view.View
+    public float getAlpha() {
+        return this.a ? this.b : super.getAlpha();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        if (this.d == null || getParent() != this.d) {
+            return;
+        }
+        this.a = true;
+        this.c.setVisibility(getVisibility());
+        this.c.setAlpha(this.b);
+        super.setAlpha(1.0f);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        if (this.a) {
+            this.a = false;
+            this.c.setVisibility(8);
+            super.setAlpha(this.b);
+        }
+    }
+
+    @Override // android.view.View
+    public void setAlpha(float f) {
+        this.b = f;
+        if (this.a) {
+            this.c.setAlpha(f);
+        } else {
+            super.setAlpha(f);
+        }
+    }
+
+    public void setContainer(FrameLayout frameLayout) {
+        this.d = frameLayout;
+    }
+
+    public void setScrollView(NestedScrollView nestedScrollView) {
+        this.c = nestedScrollView;
+    }
+
+    @Override // android.view.View
+    public void setTranslationY(float f) {
+        super.setTranslationY(f);
+        if (this.a) {
+            this.c.invalidate();
+        }
+    }
+
+    @Override // android.view.View
+    public void setVisibility(int i) {
+        b(i, true);
     }
 }

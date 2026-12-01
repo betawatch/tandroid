@@ -1,219 +1,188 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public abstract class bk2 extends Drawable {
-    public final Paint a;
-    public long b;
-    public final RectF c;
-    public float d;
-    public boolean e;
-    public int f;
-    public int g;
+public final class bk2 extends yx0 {
+    public final Drawable h1;
+    public final ArrayList i1;
+    public final yj2 j1;
+    public final ak2 k1;
+    public final boolean l1;
+    public int m1;
+    public final int[] n1;
+    public final byte o1;
+    public int p1;
+    public boolean q1;
+    public uf1 r1;
+    public int s1;
+    public int t1;
+    public int u1;
 
-    public bk2(float f) {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.c = new RectF();
-        this.g = lq7.d4;
-        paint.setColor(-1);
-        paint.setStrokeWidth(hl.M(f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStyle(Paint.Style.STROKE);
-        this.f = hl.M(8.0f);
-    }
-
-    public int a() {
-        return xrb.w0(null, xrb.fg, false);
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:32:0x0149  */
-    /* JADX WARN: Removed duplicated region for block: B:35:0x015b  */
-    /* JADX WARN: Removed duplicated region for block: B:38:0x016d  */
-    /* JADX WARN: Removed duplicated region for block: B:41:0x017f  */
-    /* JADX WARN: Removed duplicated region for block: B:44:0x01b5  */
-    /* JADX WARN: Removed duplicated region for block: B:51:0x01be  */
-    /* JADX WARN: Removed duplicated region for block: B:52:0x0156  */
-    @Override // android.graphics.drawable.Drawable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void draw(Canvas canvas) {
-        Canvas canvas2;
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        float y;
-        Paint paint;
-        float f5;
-        long currentTimeMillis = System.currentTimeMillis();
-        int a = a();
-        Paint paint2 = this.a;
-        if (a != 0) {
-            this.g = Color.alpha(a);
-            paint2.setColor(fn2.o(a, lq7.d4));
-        }
-        long j = this.b;
-        if (j != 0) {
-            long j2 = currentTimeMillis - j;
-            boolean z = this.e;
-            if (z || this.d != 0.0f) {
-                float f6 = ((j2 * 360) / 500.0f) + this.d;
-                this.d = f6;
-                if (z || f6 < 720.0f) {
-                    this.d = f6 - (((int) (f6 / 720.0f)) * 720);
-                } else {
-                    this.d = 0.0f;
-                }
-                invalidateSelf();
-            }
-        }
-        if (this.g == 255 || getBounds() == null || getBounds().isEmpty()) {
-            canvas2 = canvas;
-            canvas2.save();
+    public bk2(Activity activity, TLRPC.Chat chat) {
+        super(1, (ysb) null, (Context) activity, false);
+        ArrayList arrayList = new ArrayList();
+        this.i1 = arrayList;
+        int i = 2;
+        this.n1 = new int[2];
+        this.l1 = true;
+        this.u0 = false;
+        TLRPC.ChatFull N0 = fg7.s1(this.a).N0(chat.id);
+        int i2 = N0 != null ? N0.ttl_period : 0;
+        if (i2 == 0) {
+            this.o1 = (byte) 0;
+            this.p1 = 0;
+            i = 0;
+        } else if (i2 == 86400) {
+            this.o1 = (byte) 1;
+            this.p1 = 1;
+            i = 1;
+        } else if (i2 == 604800) {
+            this.o1 = (byte) 2;
+            this.p1 = 2;
         } else {
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(getBounds().left, getBounds().top, getBounds().right, getBounds().bottom, this.g, 31);
+            i = 3;
+            this.o1 = (byte) 3;
+            this.p1 = 3;
         }
-        canvas2.translate(hl.M(24.0f) / 2, hl.M(24.0f) / 2);
-        canvas2.rotate(-45.0f);
-        float f7 = this.d;
-        if (f7 < 0.0f || f7 >= 90.0f) {
-            if (f7 >= 90.0f && f7 < 180.0f) {
-                f4 = se4.y(f7, 90.0f, 90.0f, 1.0f);
-                f2 = 0.0f;
-                f = 0.0f;
-                f3 = 1.0f;
-            } else if (f7 < 180.0f || f7 >= 270.0f) {
-                if (f7 >= 270.0f && f7 < 360.0f) {
-                    y = (f7 - 270.0f) / 90.0f;
-                } else if (f7 >= 360.0f && f7 < 450.0f) {
-                    y = se4.y(f7, 360.0f, 90.0f, 1.0f);
-                } else if (f7 >= 450.0f && f7 < 540.0f) {
-                    f2 = (f7 - 450.0f) / 90.0f;
-                    f4 = 0.0f;
-                    f3 = 0.0f;
-                    f = 0.0f;
-                } else if (f7 >= 540.0f && f7 < 630.0f) {
-                    f4 = (f7 - 540.0f) / 90.0f;
-                    f3 = 0.0f;
-                    f = 0.0f;
-                    f2 = 1.0f;
-                } else if (f7 < 630.0f || f7 >= 720.0f) {
-                    f = 0.0f;
-                    f2 = 1.0f;
-                    f4 = f2;
-                } else {
-                    f3 = (f7 - 630.0f) / 90.0f;
-                    f = 0.0f;
-                    f2 = 1.0f;
-                    f4 = 1.0f;
+        Drawable mutate = activity.getResources().getDrawable(R.drawable.sheet_shadow_round).mutate();
+        this.h1 = mutate;
+        int i3 = ctb.h5;
+        mutate.setColorFilter(new PorterDuffColorFilter(ctb.v0(i3, this.H0), PorterDuff.Mode.MULTIPLY));
+        xj2 xj2Var = new xj2(this, activity);
+        xj2Var.setFillViewport(true);
+        xj2Var.setWillNotDraw(false);
+        xj2Var.setClipToPadding(false);
+        int i4 = this.s0;
+        xj2Var.setPadding(i4, 0, i4, 0);
+        this.b = xj2Var;
+        yj2 yj2Var = new yj2(this, activity);
+        this.j1 = yj2Var;
+        yj2Var.setOrientation(1);
+        xj2Var.addView(yj2Var, uxe.x(-1, -2, 80));
+        this.N = yj2Var;
+        bgc.h(this.a).e();
+        fg7.s1(this.a);
+        u69 u69Var = new u69(activity);
+        u69Var.setAutoRepeat(false);
+        u69Var.f(R.raw.utyan_private, nr7.E1, nr7.E1, null);
+        u69Var.setPadding(0, gl.M(20.0f), 0, 0);
+        u69Var.d();
+        yj2Var.addView(u69Var, uxe.t(nr7.p2, nr7.p2, 49, 17, 0, 17, 0));
+        TextView textView = new TextView(activity);
+        yo8.v(textView, 1, 24.0f);
+        yo8.x(textView, ctb.j5, null, null, 2131753854);
+        yj2Var.addView(textView, uxe.t(-2, -2, 49, 17, 18, 17, 0));
+        TextView textView2 = new TextView(activity);
+        textView2.setTextSize(1, 14.0f);
+        aub.X(textView2, ctb.r5, null);
+        textView2.setGravity(1);
+        if (!ae2.T(chat) || chat.megagroup) {
+            textView2.setText(ve6.M0(2131753855, null));
+        } else {
+            textView2.setText(ve6.M0(2131753856, null));
+        }
+        yj2Var.addView(textView2, uxe.t(-2, -2, 49, 30, 22, 30, 20));
+        yra yraVar = new yra(activity, null);
+        yraVar.setCallback(new zj2(this, xj2Var));
+        yraVar.b(i, null, ve6.M0(2131753834, null), ve6.M0(2131753864, null), ve6.M0(2131753863, null), ve6.M0(2131753865, null));
+        yj2Var.addView(yraVar, uxe.k(0.0f, 8.0f, 0.0f, 0.0f, -1, -2));
+        FrameLayout frameLayout = new FrameLayout(activity);
+        co2 co2Var = new co2(new ColorDrawable(ctb.v0(ctb.a7, this.H0)), ctb.W0(activity, R.drawable.greydivider_bottom, ctb.b7));
+        co2Var.x = true;
+        frameLayout.setBackgroundDrawable(co2Var);
+        arrayList.add(co2Var);
+        yj2Var.addView(frameLayout, uxe.o(-1, -2));
+        lqb lqbVar = new lqb(activity, null);
+        lqbVar.setText(ve6.M0(2131753837, null));
+        frameLayout.addView(lqbVar);
+        ak2 ak2Var = new ak2(activity);
+        this.k1 = ak2Var;
+        aub.h(i3, null, ak2Var);
+        ak2Var.setText(ve6.M0(2131753830, null));
+        ak2Var.a.setOnClickListener(new f91(this, (byte) 15));
+        frameLayout.addView(ak2Var);
+        z0(false);
+    }
+
+    @Override // yx0
+    public final boolean A() {
+        return false;
+    }
+
+    @Override // yx0
+    public final void l0() {
+        ArrayList arrayList = this.i1;
+        try {
+            super.l0();
+            int v0 = ctb.v0(ctb.a7, this.H0);
+            int v02 = ctb.v0(ctb.b7, this.H0);
+            if (v0 != this.t1 || v02 != this.u1) {
+                this.t1 = v0;
+                this.u1 = v02;
+                for (int i = 0; i < arrayList.size(); i++) {
+                    co2 co2Var = (co2) arrayList.get(i);
+                    ctb.z1(co2Var, v0, false);
+                    if (co2Var.b != null) {
+                        ctb.z1(co2Var, v02, true);
+                    }
+                    co2Var.invalidateSelf();
                 }
-                f = y;
-                f2 = 0.0f;
-                f4 = f2;
+            }
+            int v03 = ctb.v0(ctb.h5, this.H0);
+            Drawable drawable = this.h1;
+            if (drawable == null || v03 == this.s1) {
+                return;
+            }
+            this.s1 = v03;
+            drawable.setColorFilter(new PorterDuffColorFilter(v03, PorterDuff.Mode.MULTIPLY));
+        } catch (Exception e) {
+            ae4.g(e, true);
+        }
+    }
+
+    public final void y0() {
+        View childAt = this.j1.getChildAt(0);
+        int[] iArr = this.n1;
+        childAt.getLocationInWindow(iArr);
+        int max = Math.max(iArr[1] - gl.M(this.l1 ? 6.0f : 19.0f), 0);
+        if (this.m1 != max) {
+            this.m1 = max;
+            this.b.invalidate();
+        }
+    }
+
+    public final void z0(boolean z) {
+        byte b = this.o1;
+        int i = this.p1;
+        ak2 ak2Var = this.k1;
+        if (b != i || this.l1) {
+            ak2Var.setVisibility(0);
+            if (z) {
+                ak2Var.animate().alpha(1.0f).setDuration(180L).start();
+                return;
             } else {
-                f3 = se4.y(f7, 180.0f, 90.0f, 1.0f);
-                f2 = 0.0f;
-                f4 = 0.0f;
-                f = 0.0f;
+                ak2Var.setAlpha(1.0f);
+                return;
             }
-            if (f2 == 0.0f) {
-                paint = paint2;
-                canvas2.drawLine(0.0f, 0.0f, 0.0f, this.f * f2, paint);
-            } else {
-                paint = paint2;
-            }
-            if (f4 != 0.0f) {
-                canvas.drawLine((-this.f) * f4, 0.0f, 0.0f, 0.0f, paint);
-            }
-            if (f3 != 0.0f) {
-                canvas.drawLine(0.0f, (-this.f) * f3, 0.0f, 0.0f, paint);
-            }
-            if (f != 1.0f) {
-                float f8 = this.f;
-                canvas.drawLine(f8 * f, 0.0f, f8, 0.0f, paint);
-            }
-            canvas.restore();
-            int centerX = getBounds().centerX();
-            int centerY = getBounds().centerY();
-            int i = this.f;
-            float f9 = centerX - i;
-            float f10 = centerY - i;
-            float f11 = centerX + i;
-            float f12 = centerY + i;
-            RectF rectF = this.c;
-            rectF.set(f9, f10, f11, f12);
-            f5 = this.d;
-            float f13 = (f5 >= 360.0f ? f5 - 360.0f : 0.0f) - 45.0f;
-            if (f5 >= 360.0f) {
-                f5 = 720.0f - f5;
-            }
-            canvas.drawArc(rectF, f13, f5, false, paint);
-            this.b = currentTimeMillis;
         }
-        f2 = 1.0f - (f7 / 90.0f);
-        f = 0.0f;
-        f4 = 1.0f;
-        f3 = f4;
-        if (f2 == 0.0f) {
+        if (z) {
+            ak2Var.animate().alpha(0.0f).setDuration(180L).start();
+        } else {
+            ak2Var.setVisibility(4);
+            ak2Var.setAlpha(0.0f);
         }
-        if (f4 != 0.0f) {
-        }
-        if (f3 != 0.0f) {
-        }
-        if (f != 1.0f) {
-        }
-        canvas.restore();
-        int centerX2 = getBounds().centerX();
-        int centerY2 = getBounds().centerY();
-        int i2 = this.f;
-        float f92 = centerX2 - i2;
-        float f102 = centerY2 - i2;
-        float f112 = centerX2 + i2;
-        float f122 = centerY2 + i2;
-        RectF rectF2 = this.c;
-        rectF2.set(f92, f102, f112, f122);
-        f5 = this.d;
-        float f132 = (f5 >= 360.0f ? f5 - 360.0f : 0.0f) - 45.0f;
-        if (f5 >= 360.0f) {
-        }
-        canvas.drawArc(rectF2, f132, f5, false, paint);
-        this.b = currentTimeMillis;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return hl.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return hl.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-    }
-
-    public bk2() {
-        this(2.0f);
     }
 }

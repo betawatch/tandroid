@@ -1,32 +1,37 @@
 // default package
 
-import j$.util.Objects;
+import android.util.Log;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class aid extends zfd {
-    public final transient Object[] r;
-    public final transient boolean s;
-    public final transient int w;
+public final class aid extends rgd {
+    public final /* synthetic */ byte i;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public aid(int i, int i2, Object[] objArr) {
-        super((byte) 2);
-        this.r = objArr;
-        this.s = i;
-        this.w = i2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ aid(gs9 gs9Var, String str, Object obj, byte b) {
+        super(gs9Var, str, obj);
+        this.i = b;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        xdf.a(i, this.w);
-        Object obj = this.r[(i << 1) + (this.s ? 1 : 0)];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.w;
+    @Override // rgd
+    public final /* synthetic */ Object d(String str) {
+        switch (this.i) {
+            case 0:
+                if (xrf.c.matcher(str).matches()) {
+                    return Boolean.TRUE;
+                }
+                if (xrf.d.matcher(str).matches()) {
+                    return Boolean.FALSE;
+                }
+                String str2 = this.b;
+                StringBuilder sb = new StringBuilder(str.length() + str2.length() + 28);
+                sb.append("Invalid boolean value for ");
+                sb.append(str2);
+                sb.append(": ");
+                sb.append(str);
+                Log.e("PhenotypeFlag", sb.toString());
+                return null;
+            default:
+                return str;
+        }
     }
 }

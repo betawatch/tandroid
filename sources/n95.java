@@ -1,24 +1,38 @@
 // default package
 
+import android.graphics.Rect;
 import android.view.View;
-import org.telegram.ui.LaunchActivity;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class n95 extends View {
-    public final /* synthetic */ lb5 a;
+public final class n95 extends hc9 {
+    public final /* synthetic */ jc5 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public n95(lb5 lb5Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.a = lb5Var;
+    public n95(jc5 jc5Var) {
+        this.a = jc5Var;
     }
 
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        if (getAlpha() != f) {
-            super.setAlpha(f);
-            this.a.J0();
+    @Override // hc9
+    public final void d(Rect rect, View view, RecyclerView recyclerView, vc9 vc9Var) {
+        int S = RecyclerView.S(view);
+        if (S >= 0) {
+            rect.setEmpty();
+            ec5 ec5Var = this.a.E1;
+            int i = ec5Var.H;
+            if (S < i || S >= ec5Var.I) {
+                return;
+            }
+            int i2 = S - i;
+            int i3 = jc5.q5 ? 6 : 2;
+            int i4 = i2 % i3;
+            if (i4 == 0) {
+                rect.right = gl.M(2.0f);
+            } else if (i4 == i3 - 1) {
+                rect.left = gl.M(2.0f);
+            } else {
+                rect.left = gl.M(1.0f);
+            }
         }
     }
 }

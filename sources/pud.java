@@ -1,19 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class pud implements cu7 {
-    public static final pud a = new pud();
+public abstract class pud {
+    public static final ha4 a;
+    public static final ha4[] b;
 
     static {
-        irb.z(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, new jgd(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override // x34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+        ha4 ha4Var = new ha4("register", -1, 1L, true);
+        a = ha4Var;
+        b = new ha4[]{ha4Var, new ha4("unregister", -1, 1L, true)};
     }
 }

@@ -1,38 +1,60 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class m90 extends j03 {
-    public final int a;
+public final class m90 extends r03 {
+    public final long a;
     public final String b;
     public final String c;
-    public final boolean d;
+    public final long d;
+    public final int e;
 
-    public m90(int i, String str, String str2, boolean z) {
-        this.a = i;
+    public m90(String str, int i, String str2, long j, long j2) {
+        this.a = j;
         this.b = str;
         this.c = str2;
-        this.d = z;
+        this.d = j2;
+        this.e = i;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof j03) {
-            m90 m90Var = (m90) ((j03) obj);
-            if (this.a == m90Var.a && this.b.equals(m90Var.b) && this.c.equals(m90Var.c) && this.d == m90Var.d) {
-                return true;
+        if (obj instanceof r03) {
+            m90 m90Var = (m90) ((r03) obj);
+            if (this.a == m90Var.a && this.b.equals(m90Var.b)) {
+                String str = m90Var.c;
+                String str2 = this.c;
+                if (str2 != null ? str2.equals(str) : str == null) {
+                    if (this.d == m90Var.d && this.e == m90Var.e) {
+                        return true;
+                    }
+                }
             }
         }
         return false;
     }
 
     public final int hashCode() {
-        return ((((((this.a ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003) ^ (this.d ? 1231 : 1237);
+        long j = this.a;
+        int hashCode = (((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003;
+        String str = this.c;
+        int hashCode2 = (hashCode ^ (str == null ? 0 : str.hashCode())) * 1000003;
+        long j2 = this.d;
+        return ((hashCode2 ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.e;
     }
 
     public final String toString() {
-        return "OperatingSystem{platform=" + this.a + ", version=" + this.b + ", buildVersion=" + this.c + ", jailbroken=" + this.d + "}";
+        StringBuilder sb = new StringBuilder("Frame{pc=");
+        sb.append(this.a);
+        sb.append(", symbol=");
+        sb.append(this.b);
+        sb.append(", file=");
+        sb.append(this.c);
+        sb.append(", offset=");
+        sb.append(this.d);
+        sb.append(", importance=");
+        return mm9.k(sb, this.e, "}");
     }
 }

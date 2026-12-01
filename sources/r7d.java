@@ -1,32 +1,52 @@
 // default package
 
-import android.content.Intent;
-import android.os.Binder;
-import android.os.Process;
-import android.util.Log;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import com.google.firebase.messaging.FirebaseMessagingService;
+import android.view.WindowInsets;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class r7d extends Binder {
-    public final h44 a;
+public class r7d extends u7d {
+    public final WindowInsets.Builder c;
 
-    public r7d(h44 h44Var) {
-        this.a = h44Var;
+    public r7d(e8d e8dVar) {
+        super(e8dVar);
+        WindowInsets g = e8dVar.g();
+        this.c = g != null ? jl1.i(g) : jl1.h();
     }
 
-    public final void a(t7d t7dVar) {
-        if (Binder.getCallingUid() != Process.myUid()) {
-            throw new SecurityException("Binding only allowed within app");
-        }
-        if (Log.isLoggable("FirebaseMessaging", 3)) {
-            Log.d("FirebaseMessaging", "service received new intent via bind strategy");
-        }
-        Intent intent = t7dVar.a;
-        FirebaseMessagingService firebaseMessagingService = (FirebaseMessagingService) this.a.b;
-        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
-        firebaseMessagingService.a.execute(new nv2(firebaseMessagingService, intent, taskCompletionSource, (byte) 22));
-        taskCompletionSource.getTask().addOnCompleteListener(new ic((byte) 1), new dxb(t7dVar, (byte) 25));
+    @Override // u7d
+    public e8d b() {
+        a();
+        e8d h = e8d.h(null, this.c.build());
+        h.a.q(this.b);
+        return h;
+    }
+
+    @Override // u7d
+    public void d(lt5 lt5Var) {
+        this.c.setMandatorySystemGestureInsets(lt5Var.d());
+    }
+
+    @Override // u7d
+    public void e(lt5 lt5Var) {
+        this.c.setStableInsets(lt5Var.d());
+    }
+
+    @Override // u7d
+    public void f(lt5 lt5Var) {
+        this.c.setSystemGestureInsets(lt5Var.d());
+    }
+
+    @Override // u7d
+    public void g(lt5 lt5Var) {
+        this.c.setSystemWindowInsets(lt5Var.d());
+    }
+
+    @Override // u7d
+    public void h(lt5 lt5Var) {
+        this.c.setTappableElementInsets(lt5Var.d());
+    }
+
+    public r7d() {
+        this.c = jl1.h();
     }
 }

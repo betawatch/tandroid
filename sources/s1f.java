@@ -1,15 +1,54 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public abstract class s1f {
-    public static boolean a(float[] fArr) {
-        if (fArr != null && fArr.length == 8) {
-            float f = fArr[0];
-            if (f == fArr[1] && f == fArr[2] && f == fArr[3] && f == fArr[4] && f == fArr[5] && f == fArr[6] && f == fArr[7]) {
-                return true;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class s1f extends i1f {
+    public static final Class c = DesugarCollections.unmodifiableList(Collections.EMPTY_LIST).getClass();
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // i1f
+    public final void a(wxe wxeVar, wxe wxeVar2, long j) {
+        ArrayList arrayList;
+        List list = (List) raf.l(wxeVar2, j);
+        int size = list.size();
+        List list2 = (List) raf.l(wxeVar, j);
+        if (list2.isEmpty()) {
+            list2 = list2 instanceof n1f ? new y0f(size) : ((list2 instanceof g6f) && (list2 instanceof tze)) ? ((tze) list2).zza(size) : new ArrayList(size);
+            raf.d(j, wxeVar, list2);
+        } else {
+            if (c.isAssignableFrom(list2.getClass())) {
+                ArrayList arrayList2 = new ArrayList(list2.size() + size);
+                arrayList2.addAll(list2);
+                raf.d(j, wxeVar, arrayList2);
+                arrayList = arrayList2;
+            } else if (list2 instanceof caf) {
+                caf cafVar = (caf) list2;
+                y0f y0fVar = new y0f(cafVar.a.size() + size);
+                y0fVar.addAll(cafVar);
+                raf.d(j, wxeVar, y0fVar);
+                arrayList = y0fVar;
+            } else if ((list2 instanceof g6f) && (list2 instanceof tze)) {
+                tze tzeVar = (tze) list2;
+                if (!tzeVar.zza()) {
+                    list2 = tzeVar.zza(list2.size() + size);
+                    raf.d(j, wxeVar, list2);
+                }
             }
+            list2 = arrayList;
         }
-        return false;
+        int size2 = list2.size();
+        int size3 = list.size();
+        if (size2 > 0 && size3 > 0) {
+            list2.addAll(list);
+        }
+        if (size2 > 0) {
+            list = list2;
+        }
+        raf.d(j, wxeVar, list);
     }
 }

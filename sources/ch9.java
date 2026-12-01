@@ -1,48 +1,125 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import android.view.View;
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.tl.TL_stars;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class ch9 implements hq7 {
-    public final int a;
-    public final v0b b;
-    public final vg9 c;
-    public ah9 d;
-    public boolean e;
+public final /* synthetic */ class ch9 implements qhc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ii9 b;
+    public final /* synthetic */ tec[] c;
 
-    public ch9(int i, long j) {
-        this.a = i;
-        v0b v0bVar = new v0b(i, 0L, false);
-        this.b = v0bVar;
-        v0bVar.p = j;
-        vg9 vg9Var = new vg9(i, j, new uk7(this, (byte) 28));
-        vg9Var.y = true;
-        this.c = vg9Var;
+    public /* synthetic */ ch9(ii9 ii9Var, tec[] tecVarArr, byte b) {
+        this.a = b;
+        this.b = ii9Var;
+        this.c = tecVarArr;
     }
 
-    public final void a() {
-        if (this.e) {
-            return;
-        }
-        lq7.f(this.a).b(this, lq7.H3);
-        this.b.a();
-        this.c.o(false);
-        this.e = true;
-    }
-
-    public final void b() {
-        if (this.e) {
-            lq7.f(this.a).n(this, lq7.H3);
-            this.b.f();
-            this.c.i();
-            this.e = false;
-        }
-    }
-
-    @Override // hq7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        ah9 ah9Var;
-        if (i == lq7.H3 && objArr[1] == this.b && (ah9Var = this.d) != null) {
-            ah9Var.run();
+    @Override // qhc
+    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        byte b = this.a;
+        tec[] tecVarArr = this.c;
+        ii9 ii9Var = this.b;
+        fdc fdcVar = (fdc) obj;
+        View view = (View) obj2;
+        switch (b) {
+            case 0:
+                ii9Var.getClass();
+                int i = ((TL_stars.starGiftAttributeBackdrop) fdcVar.H).backdrop_id;
+                zh9 zh9Var = ii9Var.e;
+                boolean contains = zh9Var.l.contains(Integer.valueOf(i));
+                HashSet hashSet = zh9Var.l;
+                if (contains) {
+                    hashSet.remove(Integer.valueOf(i));
+                } else if (hashSet.isEmpty()) {
+                    ArrayList arrayList = zh9Var.h;
+                    int size = arrayList.size();
+                    int i2 = 0;
+                    while (i2 < size) {
+                        Object obj3 = arrayList.get(i2);
+                        i2++;
+                        int i3 = ((TL_stars.starGiftAttributeBackdrop) obj3).backdrop_id;
+                        if (i3 != i) {
+                            hashSet.add(Integer.valueOf(i3));
+                        }
+                    }
+                } else {
+                    hashSet.add(Integer.valueOf(i));
+                }
+                zh9Var.p();
+                tec tecVar = tecVarArr[0];
+                if (tecVar != null) {
+                    tecVar.g3.O(true);
+                    break;
+                }
+                break;
+            case 1:
+                ii9Var.getClass();
+                long j = ((TL_stars.starGiftAttributeModel) fdcVar.H).document.id;
+                zh9 zh9Var2 = ii9Var.e;
+                boolean contains2 = zh9Var2.k.contains(Long.valueOf(j));
+                HashSet hashSet2 = zh9Var2.k;
+                if (contains2) {
+                    hashSet2.remove(Long.valueOf(j));
+                } else if (hashSet2.isEmpty()) {
+                    ArrayList arrayList2 = zh9Var2.g;
+                    int size2 = arrayList2.size();
+                    int i4 = 0;
+                    while (i4 < size2) {
+                        Object obj4 = arrayList2.get(i4);
+                        i4++;
+                        long j2 = ((TL_stars.starGiftAttributeModel) obj4).document.id;
+                        if (j2 != j) {
+                            hashSet2.add(Long.valueOf(j2));
+                        }
+                    }
+                } else {
+                    hashSet2.add(Long.valueOf(j));
+                }
+                zh9Var2.p();
+                tec tecVar2 = tecVarArr[0];
+                if (tecVar2 != null) {
+                    tecVar2.g3.O(true);
+                    break;
+                }
+                break;
+            case 2:
+                ii9Var.k0(tecVarArr, fdcVar, view);
+                break;
+            default:
+                ii9Var.getClass();
+                long j3 = ((TL_stars.starGiftAttributePattern) fdcVar.H).document.id;
+                zh9 zh9Var3 = ii9Var.e;
+                boolean contains3 = zh9Var3.m.contains(Long.valueOf(j3));
+                HashSet hashSet3 = zh9Var3.m;
+                if (contains3) {
+                    hashSet3.remove(Long.valueOf(j3));
+                } else if (hashSet3.isEmpty()) {
+                    ArrayList arrayList3 = zh9Var3.i;
+                    int size3 = arrayList3.size();
+                    int i5 = 0;
+                    while (i5 < size3) {
+                        Object obj5 = arrayList3.get(i5);
+                        i5++;
+                        long j4 = ((TL_stars.starGiftAttributePattern) obj5).document.id;
+                        if (j4 != j3) {
+                            hashSet3.add(Long.valueOf(j4));
+                        }
+                    }
+                } else {
+                    hashSet3.add(Long.valueOf(j3));
+                }
+                zh9Var3.p();
+                tec tecVar3 = tecVarArr[0];
+                if (tecVar3 != null) {
+                    tecVar3.g3.O(true);
+                    break;
+                }
+                break;
         }
     }
 }

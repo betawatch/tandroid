@@ -1,82 +1,73 @@
 // default package
 
-import android.graphics.Rect;
-import android.view.MotionEvent;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.util.Property;
 import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class rp1 implements View.OnTouchListener {
-    public final /* synthetic */ byte a;
-    public final int[] b;
-    public final /* synthetic */ Rect c;
-    public final /* synthetic */ Object d;
+public final class rp1 extends AnimatorListenerAdapter {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ ne0 c;
+    public final /* synthetic */ nv1 d;
+    public final /* synthetic */ dra e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ cv1 h;
+    public final /* synthetic */ ov1 n;
 
-    public rp1(lb5 lb5Var, Rect rect) {
-        this.a = (byte) 1;
-        this.d = lb5Var;
-        this.c = rect;
-        this.b = new int[2];
+    public rp1(ov1 ov1Var, boolean z, boolean z2, ne0 ne0Var, nv1 nv1Var, dra draVar, boolean z3, cv1 cv1Var) {
+        this.n = ov1Var;
+        this.a = z;
+        this.b = z2;
+        this.c = ne0Var;
+        this.d = nv1Var;
+        this.e = draVar;
+        this.f = z3;
+        this.h = cv1Var;
     }
 
-    @Override // android.view.View.OnTouchListener
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        pa5 pa5Var;
-        byte b = this.a;
-        Object obj = this.d;
-        int[] iArr = this.b;
-        Rect rect = this.c;
-        switch (b) {
-            case 0:
-                cv1 cv1Var = (cv1) obj;
-                if (motionEvent.getActionMasked() != 0) {
-                    if (motionEvent.getActionMasked() == 4) {
-                        cv1Var.L5(true);
-                        break;
-                    }
-                } else {
-                    m8 m8Var = cv1Var.i9;
-                    if (m8Var != null && m8Var.isShowing()) {
-                        View contentView = cv1Var.i9.getContentView();
-                        contentView.getLocationInWindow(iArr);
-                        int i = iArr[0];
-                        rect.set(i, iArr[1], contentView.getMeasuredWidth() + i, contentView.getMeasuredHeight() + iArr[1]);
-                        if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                            cv1Var.L5(true);
-                            break;
-                        }
-                    }
-                }
-                break;
-            default:
-                lb5 lb5Var = (lb5) obj;
-                if (motionEvent.getActionMasked() != 0) {
-                    if (motionEvent.getActionMasked() == 4 && (pa5Var = lb5Var.U4) != null && pa5Var.isShowing()) {
-                        lb5Var.U4.dismiss();
-                        break;
-                    }
-                } else {
-                    pa5 pa5Var2 = lb5Var.U4;
-                    if (pa5Var2 != null && pa5Var2.isShowing()) {
-                        View contentView2 = lb5Var.U4.getContentView();
-                        contentView2.getLocationInWindow(iArr);
-                        int i2 = iArr[0];
-                        rect.set(i2, iArr[1], contentView2.getMeasuredWidth() + i2, contentView2.getMeasuredHeight() + iArr[1]);
-                        if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                            lb5Var.U4.dismiss();
-                            break;
-                        }
-                    }
-                }
-                break;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        ov1 ov1Var = this.n;
+        ov1Var.W2[1] = null;
+        ov1Var.Q2[1].setTranslationY(0.0f);
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        AnimatorSet[] animatorSetArr = this.n.W2;
+        if (animator.equals(animatorSetArr[1])) {
+            ne0 ne0Var = this.c;
+            boolean z = this.b;
+            boolean z2 = this.a;
+            if (!z2 && !z && ne0Var == null) {
+                animatorSetArr[1] = null;
+                return;
+            }
+            animatorSetArr[1] = new AnimatorSet();
+            animatorSetArr[1].setInterpolator(q53.h);
+            animatorSetArr[1].setDuration(360L);
+            ArrayList arrayList = new ArrayList();
+            if (z2) {
+                arrayList.add(ObjectAnimator.ofFloat(this.d, (Property<nv1, Float>) View.TRANSLATION_Y, 0.0f));
+            }
+            if (z) {
+                arrayList.add(ObjectAnimator.ofFloat(this.e, (Property<dra, Float>) View.TRANSLATION_Y, 0.0f));
+            }
+            if (this.f) {
+                arrayList.add(ObjectAnimator.ofFloat(this.h, (Property<cv1, Float>) View.TRANSLATION_Y, 0.0f));
+            }
+            if (ne0Var != null) {
+                arrayList.add(ObjectAnimator.ofFloat(ne0Var, (Property<ne0, Float>) View.TRANSLATION_Y, 0.0f));
+            }
+            animatorSetArr[1].addListener(new n81((Object) this, (byte) 7));
+            animatorSetArr[1].playTogether(arrayList);
+            animatorSetArr[1].start();
         }
-        return false;
-    }
-
-    public rp1(cv1 cv1Var, Rect rect) {
-        this.a = (byte) 0;
-        this.d = cv1Var;
-        this.c = rect;
-        this.b = new int[2];
     }
 }

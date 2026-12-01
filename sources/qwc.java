@@ -1,62 +1,115 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.text.TextUtils;
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_wallet;
+import android.view.WindowManager;
+import java.util.Iterator;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes3.dex */
-public final class qwc extends zbc {
-    public static final /* synthetic */ int b = 0;
+public final class qwc implements SensorEventListener {
+    public static qwc H;
+    public float E;
+    public float F;
+    public final SensorManager a;
+    public final Sensor b;
+    public final WindowManager c;
+    public boolean r;
+    public boolean s;
+    public float w;
+    public float x;
+    public final Handler d = new Handler(Looper.getMainLooper());
+    public final WeakHashMap e = new WeakHashMap();
+    public final float[] f = new float[9];
+    public final float[] h = new float[9];
+    public final float[] n = new float[3];
+    public int y = -1;
+    public final pwc G = new pwc(this);
 
-    static {
-        zbc.h(new qwc());
-    }
-
-    @Override // zbc
-    public final void b(View view, acc accVar, boolean z, jdc jdcVar, odc odcVar) {
-        rwc rwcVar = (rwc) view;
-        dxc dxcVar = rwcVar.y0;
-        if (dxcVar != null) {
-            dxcVar.h.remove(rwcVar);
+    public qwc(Context context) {
+        SensorManager sensorManager = (SensorManager) context.getSystemService("sensor");
+        this.a = sensorManager;
+        this.c = (WindowManager) context.getSystemService("window");
+        Sensor defaultSensor = sensorManager == null ? null : sensorManager.getDefaultSensor(15);
+        if (defaultSensor == null && sensorManager != null) {
+            defaultSensor = sensorManager.getDefaultSensor(11);
         }
-        ValueAnimator valueAnimator = rwcVar.B0;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
+        this.b = defaultSensor;
+    }
+
+    public final void a() {
+        if (this.r) {
+            this.a.unregisterListener(this);
         }
-        rwcVar.z0 = 1.0f;
-        rwcVar.E.setAlpha(1.0f);
-        rwcVar.x0 = (TL_wallet.nftItem) accVar.H;
-        rwcVar.y0 = (dxc) accVar.I;
-        TL_stars.SavedStarGift savedStarGift = new TL_stars.SavedStarGift();
-        savedStarGift.gift = rwcVar.x0.gift;
-        rwcVar.k(false, true, 0.0f);
-        rwcVar.i(savedStarGift, true, false);
-        dxc dxcVar2 = rwcVar.y0;
-        if (dxcVar2 != null) {
-            dxcVar2.i(rwcVar);
+        this.s = false;
+        this.r = false;
+        this.d.removeCallbacks(this.G);
+        this.F = 0.0f;
+        this.E = 0.0f;
+    }
+
+    @Override // android.hardware.SensorEventListener
+    public final void onSensorChanged(SensorEvent sensorEvent) {
+        int i;
+        float[] fArr = sensorEvent.values;
+        float[] fArr2 = this.f;
+        SensorManager.getRotationMatrixFromVector(fArr2, fArr);
+        int rotation = this.c.getDefaultDisplay().getRotation();
+        int i2 = this.y;
+        if (i2 != rotation) {
+            this.s = false;
+            this.y = rotation;
+        } else {
+            rotation = i2;
+        }
+        int i3 = nr7.M1;
+        if (rotation == 1) {
+            i = 129;
+            i3 = 2;
+        } else {
+            i = nr7.N1;
+            if (rotation != 2) {
+                if (rotation == 3) {
+                    i3 = 130;
+                    i = 1;
+                } else {
+                    i = 2;
+                    i3 = 1;
+                }
+            }
+        }
+        float[] fArr3 = this.h;
+        SensorManager.remapCoordinateSystem(fArr2, i3, i, fArr3);
+        float[] fArr4 = this.n;
+        SensorManager.getOrientation(fArr3, fArr4);
+        if (Float.isNaN(fArr4[1]) || Float.isNaN(fArr4[2])) {
+            return;
+        }
+        if (!this.s) {
+            this.w = fArr4[1];
+            this.x = fArr4[2];
+            this.s = true;
+        }
+        float x = sw6.x((float) Math.IEEEremainder(fArr4[2] - this.x, 6.283185307179586d), 0.45f, 1.0f, -1.0f);
+        float x2 = sw6.x((float) Math.IEEEremainder(fArr4[1] - this.w, 6.283185307179586d), 0.45f, 1.0f, -1.0f);
+        float f = this.E;
+        this.E = of4.A(x, f, 0.12f, f);
+        float f2 = this.F;
+        this.F = of4.A(x2, f2, 0.12f, f2);
+        Iterator it = this.e.keySet().iterator();
+        while (it.hasNext()) {
+            ((View) it.next()).invalidate();
         }
     }
 
-    @Override // zbc
-    public final View d(Context context, ra9 ra9Var, int i, trb trbVar) {
-        rwc rwcVar = new rwc(i, trbVar, context);
-        rwcVar.z0 = 1.0f;
-        rwcVar.setStateListAnimator(null);
-        rwcVar.setWillNotDraw(false);
-        return rwcVar;
-    }
-
-    @Override // zbc
-    public final boolean e(acc accVar, acc accVar2) {
-        return TextUtils.equals(((TL_wallet.nftItem) accVar.H).address, ((TL_wallet.nftItem) accVar2.H).address);
-    }
-
-    @Override // zbc
-    public final boolean f() {
-        return true;
+    @Override // android.hardware.SensorEventListener
+    public final void onAccuracyChanged(Sensor sensor, int i) {
     }
 }

@@ -1,43 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.VideoEncodingService;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class tjc implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ gbb b;
-    public final /* synthetic */ ba3 c;
+    public final /* synthetic */ VideoEncodingService b;
 
-    public /* synthetic */ tjc(gbb gbbVar, ba3 ba3Var, byte b) {
+    public /* synthetic */ tjc(VideoEncodingService videoEncodingService, byte b) {
         this.a = b;
-        this.b = gbbVar;
-        this.c = ba3Var;
+        this.b = videoEncodingService;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        switch (this.a) {
+        byte b = this.a;
+        VideoEncodingService videoEncodingService = this.b;
+        switch (b) {
             case 0:
-                gbb gbbVar = this.b;
-                ba3 ba3Var = this.c;
-                ujc ujcVar = (ujc) gbbVar.c;
-                String str = egc.a;
-                qa3 qa3Var = ((y64) ujcVar).a.s;
-                uj U = qa3Var.U();
-                qa3Var.V(U, 1015, new ma3(U, ba3Var, (byte) 24));
+                VideoEncodingService videoEncodingService2 = VideoEncodingService.e;
+                videoEncodingService.b();
                 break;
             default:
-                gbb gbbVar2 = this.b;
-                ba3 ba3Var2 = this.c;
-                synchronized (ba3Var2) {
+                VideoEncodingService videoEncodingService3 = VideoEncodingService.e;
+                xr6 xr6Var = MediaController.z().b0;
+                if (xr6Var == null) {
+                    videoEncodingService.stopSelf();
+                    break;
+                } else {
+                    videoEncodingService.a(xr6Var);
+                    break;
                 }
-                ujc ujcVar2 = (ujc) gbbVar2.c;
-                String str2 = egc.a;
-                d74 d74Var = ((y64) ujcVar2).a;
-                qa3 qa3Var2 = d74Var.s;
-                uj R = qa3Var2.R((a27) qa3Var2.d.e);
-                qa3Var2.V(R, 1020, new hu2(R, ba3Var2, (byte) 16));
-                d74Var.S = null;
-                break;
         }
     }
 }

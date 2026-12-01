@@ -1,13 +1,62 @@
 // default package
 
-import android.media.MediaCodec;
-import android.media.MediaFormat;
-import java.nio.ByteBuffer;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public interface ft9 {
-    void a(ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo);
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class ft9 extends FrameLayout {
+    public final Paint a;
+    public final zu8 b;
+    public final RectF c;
+    public final float d;
+    public float e;
 
-    void j(MediaFormat mediaFormat);
+    public ft9(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        zu8 zu8Var = new zu8(this, (byte) 1);
+        this.b = zu8Var;
+        this.c = new RectF();
+        this.d = (gl.M(3.0f) * 0.5f) + gl.M(5.0f);
+        a(paint, 0.2f);
+        a(zu8Var, 1.0f);
+        setWillNotDraw(false);
+    }
+
+    public static void a(Paint paint, float f) {
+        paint.setColor(-1);
+        paint.setAlpha(Math.round(f * 255.0f));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(gl.M(3.0f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        float width = getWidth();
+        float f = this.d;
+        RectF rectF = this.c;
+        rectF.set(f, f, width - f, getHeight() - f);
+        canvas.drawOval(rectF, this.a);
+        canvas.drawArc(rectF, -90.0f, this.e * 360.0f, false, this.b);
+    }
+
+    public Paint getPaint() {
+        return this.b;
+    }
+
+    public void setProgress(float f) {
+        float max = Math.max(0.0f, Math.min(1.0f, f));
+        if (this.e == max) {
+            return;
+        }
+        this.e = max;
+        invalidate();
+    }
 }

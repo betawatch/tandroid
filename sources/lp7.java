@@ -1,41 +1,33 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.ui.ProfileActivity;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class lp7 implements Runnable {
+public final /* synthetic */ class lp7 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ np7 b;
-    public final /* synthetic */ long c;
+    public final /* synthetic */ gq7 b;
 
-    public /* synthetic */ lp7(np7 np7Var, long j, byte b) {
+    public /* synthetic */ lp7(gq7 gq7Var, byte b) {
         this.a = b;
-        this.b = np7Var;
-        this.c = j;
+        this.b = gq7Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        long j = this.c;
-        np7 np7Var = this.b;
+        gq7 gq7Var = this.b;
         switch (b) {
             case 0:
-                np7Var.a.presentFragment(cv1.fa(j));
-                break;
-            case 1:
-                np7Var.a.presentFragment(ProfileActivity.P2(j));
+                gl.d3(new cp7(gq7Var, tLObject, (byte) 2));
                 break;
             default:
-                ep7 ep7Var = np7Var.a;
-                Activity parentActivity = ep7Var.getParentActivity();
-                int i = xrb.wj;
-                trb trbVar = np7Var.b;
-                w21 v = e31.v(parentActivity, ep7Var, null, 1, this.c, 1, xrb.v0(i, trbVar), xrb.v0(xrb.yj, trbVar), 5000, true, null);
-                v.k = true;
-                v.k(true);
+                if (tLObject instanceof TLRPC.Updates) {
+                    gq7Var.getMessagesController().Y3((TLRPC.Updates) tLObject, false);
+                    break;
+                }
                 break;
         }
     }

@@ -1,90 +1,28 @@
 // default package
 
-import android.content.Context;
-import android.view.KeyEvent;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class ik2 {
+    public static final ik2 a;
+    public static final /* synthetic */ ik2[] b;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class ik2 extends yk2 {
-    public final /* synthetic */ int i2;
-    public final /* synthetic */ int j2;
-    public final /* synthetic */ kk2 k2;
+    /* JADX INFO: Fake field, exist only in values array */
+    ik2 EF0;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ik2(kk2 kk2Var, Context context, int i, int i2) {
-        super(context);
-        this.k2 = kk2Var;
-        this.i2 = i;
-        this.j2 = i2;
-        this.Q1 = 1.0f;
-        this.R1 = new pta(this, yk2.e2);
-        this.S1 = new pta(this, yk2.f2);
-        this.T1 = new pta(this, yk2.g2);
-        this.U1 = new pta(this, yk2.h2);
-        this.V1 = true;
-        this.W1 = 1.0f;
-        this.X1 = 1.0f;
-        this.d2 = false;
-        setBackground(null);
-        vsb.X(this, xrb.G6, null);
-        setMovementMethod(null);
-        addTextChangedListener(new b7(this, (byte) 14));
+    static {
+        ik2 ik2Var = new ik2("UNKNOWN", 0);
+        ik2 ik2Var2 = new ik2("ANDROID_FIREBASE", 1);
+        a = ik2Var2;
+        b = new ik2[]{ik2Var, ik2Var2};
     }
 
-    @Override // android.view.View
-    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        if (keyEvent.getKeyCode() != 4) {
-            int keyCode = keyEvent.getKeyCode();
-            kk2 kk2Var = this.k2;
-            int length = kk2Var.f.length;
-            int i = this.i2;
-            if (i < length) {
-                if (keyEvent.getAction() != 1) {
-                    return isFocused();
-                }
-                if (keyCode == 67) {
-                    int length2 = kk2Var.f[i].length();
-                    yk2[] yk2VarArr = kk2Var.f;
-                    if (length2 == 1) {
-                        yk2VarArr[i].E();
-                        kk2Var.f[i].setText("");
-                        return true;
-                    }
-                    if (yk2VarArr[i].length() == 0 && i > 0) {
-                        int i2 = i - 1;
-                        yk2 yk2Var = kk2Var.f[i2];
-                        yk2Var.setSelection(yk2Var.length());
-                        for (int i3 = 0; i3 < i; i3++) {
-                            yk2[] yk2VarArr2 = kk2Var.f;
-                            if (i3 == i2) {
-                                yk2VarArr2[i2].requestFocus();
-                            } else {
-                                yk2VarArr2[i3].clearFocus();
-                            }
-                        }
-                        kk2Var.f[i2].E();
-                        kk2Var.f[i2].setText("");
-                        return true;
-                    }
-                }
-                if (keyCode >= 7 && keyCode <= 16) {
-                    String num = Integer.toString(keyCode - 7);
-                    if (kk2Var.f[i].getText() != null && num.equals(kk2Var.f[i].getText().toString())) {
-                        if (i >= this.j2 - 1) {
-                            kk2Var.a();
-                            return true;
-                        }
-                        kk2Var.f[i + 1].requestFocus();
-                        return true;
-                    }
-                    if (kk2Var.f[i].length() > 0) {
-                        kk2Var.f[i].E();
-                    }
-                    kk2Var.f[i].setText(num);
-                }
-                return true;
-            }
-        }
-        return false;
+    public static ik2 valueOf(String str) {
+        return (ik2) Enum.valueOf(ik2.class, str);
+    }
+
+    public static ik2[] values() {
+        return (ik2[]) b.clone();
     }
 }

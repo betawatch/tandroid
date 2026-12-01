@@ -1,14 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class vrc {
-    public String a;
-    public long b;
-    public long c = -1;
+import android.graphics.Point;
+import android.view.View;
+import org.telegram.tgnet.ConnectionsManager;
+import org.webrtc.RendererCommon;
 
-    public vrc(String str, long j) {
-        this.a = str;
-        this.b = j;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class vrc {
+    public float a;
+    public float b;
+
+    public static float a(RendererCommon.ScalingType scalingType) {
+        int i = urc.a[scalingType.ordinal()];
+        if (i == 1) {
+            return 1.0f;
+        }
+        if (i == 2) {
+            return 0.0f;
+        }
+        if (i == 3) {
+            return 0.5625f;
+        }
+        ze8.d();
+        return 0.0f;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:25:0x0050, code lost:
+    
+        if ((r11 > 1.0f) == (r12 > 1.0f)) goto L31;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Point b(boolean z, int i, int i2, int i3, int i4) {
+        int defaultSize = View.getDefaultSize(ConnectionsManager.DEFAULT_DATACENTER_ID, i);
+        int defaultSize2 = View.getDefaultSize(ConnectionsManager.DEFAULT_DATACENTER_ID, i2);
+        if (i3 == 0 || i4 == 0 || defaultSize == 0 || defaultSize2 == 0) {
+            return new Point(defaultSize, defaultSize2);
+        }
+        float f = i3 / i4;
+        float f2 = defaultSize / defaultSize2;
+        Point displaySize = RendererCommon.getDisplaySize(((f > 1.0f ? 1 : (f == 1.0f ? 0 : -1)) > 0) == ((f2 > 1.0f ? 1 : (f2 == 1.0f ? 0 : -1)) > 0) ? this.a : this.b, f, defaultSize, defaultSize2);
+        if (!z) {
+            if (View.MeasureSpec.getMode(i) == 1073741824) {
+                displaySize.x = defaultSize;
+            }
+            if (View.MeasureSpec.getMode(i2) != 1073741824) {
+            }
+            displaySize.y = defaultSize2;
+        }
+        return displaySize;
     }
 }

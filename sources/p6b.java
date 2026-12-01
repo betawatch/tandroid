@@ -1,147 +1,103 @@
 // default package
 
-import android.graphics.Canvas;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.view.animation.AccelerateInterpolator;
-import android.widget.FrameLayout;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class p6b extends FrameLayout {
-    public de0 a;
-    public TLRPC.Document b;
-    public Object c;
-    public long d;
-    public boolean e;
-    public float f;
-    public boolean h;
-    public no8 n;
-    public boolean r;
-    public boolean s;
-    public trb w;
+public final class p6b extends LinearLayout implements vsb {
+    public final TextView[] a;
+    public final TextView[] b;
+    public final TextView[] c;
 
-    static {
-        new AccelerateInterpolator(0.5f);
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        boolean drawChild = super.drawChild(canvas, view, j);
-        de0 de0Var = this.a;
-        if (view == de0Var) {
-            boolean z = this.e;
-            float f = 1.0f;
-            float f2 = 0.8f;
-            if ((z && this.f != 0.8f) || (!z && this.f != 1.0f)) {
-                long currentTimeMillis = System.currentTimeMillis();
-                long j2 = currentTimeMillis - this.d;
-                this.d = currentTimeMillis;
-                if (this.e) {
-                    float f3 = this.f;
-                    if (f3 != 0.8f) {
-                        f = f3 - (j2 / 400.0f);
-                        this.f = f;
-                        if (f < 0.8f) {
-                            this.f = 0.8f;
-                            f = f2;
-                        }
-                        de0Var.setScaleX(f);
-                        de0Var.setScaleY(this.f);
-                        de0Var.invalidate();
-                        invalidate();
-                    }
-                }
-                f2 = (j2 / 400.0f) + this.f;
-                this.f = f2;
-                if (f2 > 1.0f) {
-                    this.f = 1.0f;
-                    de0Var.setScaleX(f);
-                    de0Var.setScaleY(this.f);
-                    de0Var.invalidate();
-                    invalidate();
-                }
-                f = f2;
-                de0Var.setScaleX(f);
-                de0Var.setScaleY(this.f);
-                de0Var.invalidate();
-                invalidate();
+    public p6b(Context context, int i) {
+        super(context);
+        int i2 = i << 1;
+        this.a = new TextView[i2];
+        this.b = new TextView[i2];
+        this.c = new TextView[i2];
+        setOrientation(1);
+        setPadding(gl.M(16.0f), 0, gl.M(16.0f), 0);
+        for (int i3 = 0; i3 < i; i3++) {
+            LinearLayout i4 = mm9.i(context, 0);
+            for (int i5 = 0; i5 < 2; i5++) {
+                LinearLayout i6 = mm9.i(context, 1);
+                LinearLayout i7 = mm9.i(context, 0);
+                int i8 = (i3 << 1) + i5;
+                this.a[i8] = new TextView(context);
+                this.b[i8] = new TextView(context);
+                this.c[i8] = new TextView(context);
+                this.a[i8].setTypeface(gl.o());
+                this.a[i8].setTextSize(1, 17.0f);
+                this.c[i8].setTextSize(1, 13.0f);
+                this.c[i8].setGravity(3);
+                this.b[i8].setTextSize(1, 13.0f);
+                this.b[i8].setPadding(gl.M(4.0f), 0, 0, 0);
+                i7.addView(this.a[i8]);
+                i7.addView(this.b[i8]);
+                i6.addView(i7);
+                i6.addView(this.c[i8]);
+                i4.addView(i6, uxe.l(1.0f, -1, -2));
             }
+            addView(i4, uxe.d(-1, -2.0f, 0, 0.0f, 0.0f, 0.0f, 16.0f));
         }
-        return drawChild;
     }
 
-    public Object getParentObject() {
-        return this.c;
+    public final void a(String str, int i, String str2, String str3) {
+        this.a[i].setText(str);
+        this.b[i].setText(str2);
+        this.c[i].setText(str3);
+        updateColors();
     }
 
-    public w67 getSendAnimationData() {
-        de0 de0Var = this.a;
-        ImageReceiver imageReceiver = de0Var.getImageReceiver();
-        if (!imageReceiver.E()) {
-            return null;
-        }
-        w67 w67Var = new w67();
-        de0Var.getLocationInWindow(new int[2]);
-        w67Var.a = imageReceiver.r() + r2[0];
-        w67Var.b = imageReceiver.s() + r2[1];
-        w67Var.c = imageReceiver.N0;
-        return w67Var;
+    public void setData(r6b r6bVar) {
+        TextView[] textViewArr = this.a;
+        textViewArr[0].setText(r6bVar.b);
+        textViewArr[1].setText(r6bVar.f);
+        textViewArr[2].setText(r6bVar.j);
+        textViewArr[3].setText(r6bVar.n);
+        TextView[] textViewArr2 = this.b;
+        textViewArr2[0].setText(r6bVar.c);
+        textViewArr2[0].setTag(Integer.valueOf(r6bVar.d ? ctb.x6 : ctb.p7));
+        textViewArr2[1].setText(r6bVar.g);
+        textViewArr2[1].setTag(Integer.valueOf(r6bVar.h ? ctb.x6 : ctb.p7));
+        textViewArr2[2].setText(r6bVar.k);
+        textViewArr2[2].setTag(Integer.valueOf(r6bVar.l ? ctb.x6 : ctb.p7));
+        textViewArr2[3].setText(r6bVar.o);
+        textViewArr2[3].setTag(Integer.valueOf(r6bVar.p ? ctb.x6 : ctb.p7));
+        TextView[] textViewArr3 = this.c;
+        textViewArr3[0].setText(r6bVar.a);
+        textViewArr3[1].setText(r6bVar.e);
+        textViewArr3[2].setText(r6bVar.i);
+        textViewArr3[3].setText(r6bVar.m);
+        updateColors();
     }
 
-    public TLRPC.Document getSticker() {
-        return this.b;
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        if (this.b == null) {
+    @Override // vsb
+    public final void updateColors() {
+        TextView[] textViewArr;
+        TextView[] textViewArr2;
+        TextView[] textViewArr3 = this.a;
+        if (textViewArr3 == null || (textViewArr = this.b) == null || (textViewArr2 = this.c) == null) {
             return;
         }
-        String str = null;
-        for (int i = 0; i < this.b.attributes.size(); i++) {
-            TLRPC.DocumentAttribute documentAttribute = this.b.attributes.get(i);
-            if (documentAttribute instanceof TLRPC.TL_documentAttributeSticker) {
-                String str2 = documentAttribute.alt;
-                str = (str2 == null || str2.length() <= 0) ? null : documentAttribute.alt;
+        for (int i = 0; i < textViewArr3.length; i++) {
+            TextView textView = textViewArr3[i];
+            int i2 = ctb.G6;
+            textView.setTextColor(ctb.w0(null, i2, false));
+            textViewArr2[i].setTextColor(ctb.w0(null, ctb.z6, false));
+            Integer num = (Integer) textViewArr[i].getTag();
+            if (num != null) {
+                textViewArr[i].setTextColor(ctb.w0(null, num.intValue(), false));
+            } else {
+                textViewArr[i].setTextColor(ctb.w0(null, i2, false));
             }
         }
-        if (str != null) {
-            StringBuilder l = b00.l(str, " ");
-            l.append(xd6.M0(2131753921, null));
-            accessibilityNodeInfo.setText(l.toString());
-        } else {
-            accessibilityNodeInfo.setText(xd6.M0(2131753921, null));
-        }
-        accessibilityNodeInfo.setEnabled(true);
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(getPaddingRight() + getPaddingLeft() + hl.M(76.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hl.M(78.0f), TLObject.FLAG_30));
-    }
-
-    public void setClearsInputField(boolean z) {
-        this.h = z;
-    }
-
-    @Override // android.view.View
-    public void setPressed(boolean z) {
-        de0 de0Var = this.a;
-        if ((de0Var.getImageReceiver().f1 != 0) != z) {
-            de0Var.getImageReceiver().f1 = z ? 1 : 0;
-            de0Var.invalidate();
-        }
-        super.setPressed(z);
-    }
-
-    public void setScaled(boolean z) {
-        this.e = z;
-        this.d = System.currentTimeMillis();
-        invalidate();
+    @Override // vsb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

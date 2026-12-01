@@ -1,31 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class l80 extends qz2 {
-    public final int a;
+public final class l80 {
+    public String a;
+    public String b;
+    public int c;
+    public String d;
+    public String e;
+    public String f;
+    public String g;
+    public String h;
+    public String i;
+    public x80 j;
+    public s80 k;
+    public p80 l;
+    public byte m;
 
-    public l80(int i) {
-        this.a = i;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final m80 a() {
+        if (this.m == 1 && this.a != null && this.b != null && this.d != null && this.h != null && this.i != null) {
+            return new m80(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, this.l);
         }
-        if (obj instanceof qz2) {
-            if (this.a == ((l80) ((qz2) obj)).a) {
-                return true;
-            }
+        StringBuilder sb = new StringBuilder();
+        if (this.a == null) {
+            sb.append(" sdkVersion");
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return 1000003 ^ this.a;
-    }
-
-    public final String toString() {
-        return jl9.k(new StringBuilder("ProfilingTrigger{trigger="), this.a, "}");
+        if (this.b == null) {
+            sb.append(" gmpAppId");
+        }
+        if ((this.m & 1) == 0) {
+            sb.append(" platform");
+        }
+        if (this.d == null) {
+            sb.append(" installationUuid");
+        }
+        if (this.h == null) {
+            sb.append(" buildVersion");
+        }
+        if (this.i == null) {
+            sb.append(" displayVersion");
+        }
+        qmb.g(et2.n("Missing required properties:", sb));
+        return null;
     }
 }

@@ -1,29 +1,48 @@
 // default package
 
-import android.view.View;
+import android.content.SharedPreferences;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class tm0 implements fd, qu7, k05 {
-    public final /* synthetic */ nx0 a;
+public final class tm0 {
+    public final String a;
+    public final boolean b;
+    public volatile boolean c;
+    public volatile boolean d;
+    public volatile boolean e;
 
-    public /* synthetic */ tm0(nx0 nx0Var) {
-        this.a = nx0Var;
+    public tm0(String str, boolean z) {
+        this.a = str;
+        this.b = z;
     }
 
-    @Override // qu7
-    public final a7d O(View view, a7d a7dVar) {
-        return this.a.Z(a7dVar);
+    public final void a() {
+        if (this.c) {
+            return;
+        }
+        synchronized (this) {
+            if (!this.c) {
+                SharedPreferences sharedPreferences = wga.a;
+                this.d = sharedPreferences.contains(this.a);
+                this.e = sharedPreferences.getBoolean(this.a, this.b);
+                this.c = true;
+            }
+        }
     }
 
-    @Override // k05
-    public final int g() {
-        return xrb.v0(xrb.h5, this.a.J0);
-    }
-
-    @Override // fd
-    public final void u(id idVar, int i) {
-        this.a.dismiss();
-        ty4.g1(false, null);
+    public final synchronized boolean b() {
+        boolean z;
+        if (!this.c) {
+            SharedPreferences sharedPreferences = wga.a;
+            this.d = sharedPreferences.contains(this.a);
+            this.e = sharedPreferences.getBoolean(this.a, this.b);
+            this.c = true;
+        }
+        z = !this.e;
+        this.e = z;
+        this.d = true;
+        this.c = true;
+        wga.a.edit().putBoolean(this.a, z).apply();
+        return z;
     }
 }

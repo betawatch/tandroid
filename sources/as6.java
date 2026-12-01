@@ -1,72 +1,108 @@
 // default package
 
+import android.media.MediaMetadata;
+import android.media.session.MediaController;
+import android.media.session.MediaSession;
+import android.media.session.PlaybackState;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.support.v4.media.MediaDescriptionCompat;
+import android.support.v4.media.MediaMetadataCompat;
+import android.support.v4.media.session.MediaSessionCompat$QueueItem;
+import android.support.v4.media.session.PlaybackStateCompat;
+import java.lang.ref.WeakReference;
 import java.util.ArrayList;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.TLRPC;
+import java.util.List;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class as6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qu6 b;
-    public final /* synthetic */ ArrayList c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ int e;
+public final class as6 extends MediaController.Callback {
+    public final WeakReference a;
 
-    public /* synthetic */ as6(qu6 qu6Var, ArrayList arrayList, int i, int i2, byte b) {
-        this.a = b;
-        this.b = qu6Var;
-        this.c = arrayList;
-        this.d = i;
-        this.e = i2;
+    public as6(cy6 cy6Var) {
+        this.a = new WeakReference(cy6Var);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.e;
-        int i2 = this.d;
-        ArrayList arrayList = this.c;
-        qu6 qu6Var = this.b;
-        switch (b) {
-            case 0:
-                qu6Var.z1(i2, i, arrayList, true);
-                break;
-            default:
-                try {
-                    if (arrayList != null) {
-                        qu6Var.getMessagesStorage().b.executeFast("DELETE FROM reactions").stepThis().dispose();
-                        SQLitePreparedStatement executeFast = qu6Var.getMessagesStorage().b.executeFast("REPLACE INTO reactions VALUES(?, ?, ?)");
-                        executeFast.requery();
-                        int i3 = 4;
-                        for (int i4 = 0; i4 < arrayList.size(); i4++) {
-                            i3 += ((TLRPC.TL_availableReaction) arrayList.get(i4)).getObjectSize();
-                        }
-                        NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(i3);
-                        nativeByteBuffer.writeInt32(arrayList.size());
-                        for (int i5 = 0; i5 < arrayList.size(); i5++) {
-                            ((TLRPC.TL_availableReaction) arrayList.get(i5)).serializeToStream(nativeByteBuffer);
-                        }
-                        executeFast.bindByteBuffer(1, nativeByteBuffer);
-                        executeFast.bindInteger(2, i2);
-                        executeFast.bindInteger(3, i);
-                        executeFast.step();
-                        nativeByteBuffer.reuse();
-                        executeFast.dispose();
-                        break;
-                    } else {
-                        SQLitePreparedStatement executeFast2 = qu6Var.getMessagesStorage().b.executeFast("UPDATE reactions SET date = ?");
-                        executeFast2.requery();
-                        executeFast2.bindLong(1, i);
-                        executeFast2.step();
-                        executeFast2.dispose();
-                        break;
-                    }
-                } catch (Exception e) {
-                    ed4.g(e, true);
-                    return;
-                }
+    @Override // android.media.session.MediaController.Callback
+    public final void onAudioInfoChanged(MediaController.PlaybackInfo playbackInfo) {
+        if (((cy6) this.a.get()) != null) {
+            playbackInfo.getPlaybackType();
+            playbackInfo.getAudioAttributes();
+            if (Build.VERSION.SDK_INT >= 26) {
+            }
+            playbackInfo.getVolumeControl();
+            playbackInfo.getMaxVolume();
+            playbackInfo.getCurrentVolume();
         }
+    }
+
+    @Override // android.media.session.MediaController.Callback
+    public final void onExtrasChanged(Bundle bundle) {
+        v07.E(bundle);
+    }
+
+    @Override // android.media.session.MediaController.Callback
+    public final void onMetadataChanged(MediaMetadata mediaMetadata) {
+        MediaMetadataCompat mediaMetadataCompat;
+        cy6 cy6Var = (cy6) this.a.get();
+        if (cy6Var != null) {
+            os osVar = MediaMetadataCompat.d;
+            if (mediaMetadata != null) {
+                Parcel obtain = Parcel.obtain();
+                mediaMetadata.writeToParcel(obtain, 0);
+                obtain.setDataPosition(0);
+                mediaMetadataCompat = MediaMetadataCompat.CREATOR.createFromParcel(obtain);
+                obtain.recycle();
+                mediaMetadataCompat.b = mediaMetadata;
+            } else {
+                mediaMetadataCompat = null;
+            }
+            cy6Var.a(mediaMetadataCompat);
+        }
+    }
+
+    @Override // android.media.session.MediaController.Callback
+    public final void onPlaybackStateChanged(PlaybackState playbackState) {
+        cy6 cy6Var = (cy6) this.a.get();
+        if (cy6Var == null || cy6Var.c != null) {
+            return;
+        }
+        cy6Var.b(PlaybackStateCompat.a(playbackState));
+    }
+
+    @Override // android.media.session.MediaController.Callback
+    public final void onQueueChanged(List list) {
+        MediaSessionCompat$QueueItem mediaSessionCompat$QueueItem;
+        if (((cy6) this.a.get()) == null || list == null) {
+            return;
+        }
+        ArrayList arrayList = new ArrayList(list.size());
+        for (Object obj : list) {
+            if (obj != null) {
+                MediaSession.QueueItem queueItem = (MediaSession.QueueItem) obj;
+                mediaSessionCompat$QueueItem = new MediaSessionCompat$QueueItem(queueItem, MediaDescriptionCompat.a(r07.b(queueItem)), r07.c(queueItem));
+            } else {
+                mediaSessionCompat$QueueItem = null;
+            }
+            arrayList.add(mediaSessionCompat$QueueItem);
+        }
+    }
+
+    @Override // android.media.session.MediaController.Callback
+    public final void onQueueTitleChanged(CharSequence charSequence) {
+    }
+
+    @Override // android.media.session.MediaController.Callback
+    public final void onSessionDestroyed() {
+        cy6 cy6Var = (cy6) this.a.get();
+        if (cy6Var != null) {
+            cy6Var.d();
+        }
+    }
+
+    @Override // android.media.session.MediaController.Callback
+    public final void onSessionEvent(String str, Bundle bundle) {
+        v07.E(bundle);
     }
 }

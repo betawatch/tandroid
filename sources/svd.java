@@ -1,12 +1,16 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
 public abstract class svd {
-    public static Drawable a(Context context, int i) {
-        return mh9.d().g(context, i);
+    public static void a(int i, int i2, int i3) {
+        if (i < 0 || i2 > i3) {
+            ue6.g(i3, et2.o("fromIndex: ", i, ", toIndex: ", i2, ", size: "));
+        } else {
+            if (i <= i2) {
+                return;
+            }
+            ue6.j(m00.h(i, i2, "fromIndex: ", " > toIndex: "));
+        }
     }
 }

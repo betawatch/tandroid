@@ -1,78 +1,42 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.animation.LinearInterpolator;
-import android.widget.LinearLayout;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class rb6 extends LinearLayout {
-    public s3b a;
-    final Path b;
-    public final Paint c;
-    public long d;
-    public final mm e;
-    public final /* synthetic */ ub6 f;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class rb6 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ sb6 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rb6(ub6 ub6Var, Context context) {
-        super(context);
-        this.f = ub6Var;
-        this.b = new Path();
-        this.c = new Paint(1);
-        this.d = 0L;
-        this.e = new mm(this, 0L, 1000L, new LinearInterpolator());
+    public /* synthetic */ rb6(sb6 sb6Var, float f, byte b) {
+        this.a = b;
+        this.c = sb6Var;
+        this.b = f;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        this.b.rewind();
-        RectF rectF = hl.P;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        this.b.addRoundRect(rectF, hl.M(13.0f), hl.M(13.0f), Path.Direction.CW);
-        canvas.save();
-        canvas.clipPath(this.b);
-        ub6 ub6Var = this.f;
-        wb6 wb6Var = ub6Var.f;
-        if (wb6Var != null) {
-            int b = gi5.b(wb6Var.a, wb6Var.b(), 3);
-            wb6 wb6Var2 = ub6Var.f;
-            int b2 = gi5.b(wb6Var2.a, wb6Var2.b(), 5);
-            canvas.drawColor(b);
-            long j = this.d;
-            wb6 wb6Var3 = ub6Var.f;
-            long j2 = wb6Var3.b;
-            mm mmVar = this.e;
-            if (j != j2) {
-                mmVar.e(true, wb6Var3.a());
-            }
-            float e = mmVar.e(false, ub6Var.f.a());
-            this.d = ub6Var.f.b;
-            Paint paint = this.c;
-            paint.setColor(b2);
-            paint.setAlpha(lq7.K1);
-            canvas2 = canvas;
-            canvas2.drawRect(getWidth() * e, 0.0f, getWidth(), getHeight(), paint);
-        } else {
-            canvas2 = canvas;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        float f = this.b;
+        sb6 sb6Var = this.c;
+        switch (b) {
+            case 0:
+                TextView textView = sb6Var.f;
+                int w0 = ctb.w0(null, ctb.y6, false);
+                int w02 = ctb.w0(null, ctb.n6, false);
+                sb6Var.s = f;
+                textView.setTextColor(yn2.f(f, w0, w02));
+                break;
+            default:
+                TextView textView2 = sb6Var.d;
+                int w03 = ctb.w0(null, ctb.y6, false);
+                int w04 = ctb.w0(null, ctb.n6, false);
+                sb6Var.x = f;
+                textView2.setTextColor(yn2.f(f, w03, w04));
+                break;
         }
-        s3b s3bVar = this.a;
-        if (s3bVar == null) {
-            s3bVar = new s3b(1, lq7.Y3);
-            this.a = s3bVar;
-        }
-        s3bVar.f(0, 0, getWidth(), getHeight());
-        s3b s3bVar2 = this.a;
-        s3bVar2.h = 30.0f;
-        s3bVar2.d();
-        this.a.b(canvas2, -1, 0.85f);
-        invalidate();
-        canvas2.restore();
-        super.dispatchDraw(canvas2);
     }
 }

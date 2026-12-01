@@ -1,24 +1,29 @@
 // default package
 
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class k82 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ iv3 b;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class k82 extends m8 {
-    public final /* synthetic */ m82 o;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public k82(m82 m82Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
-        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
-        this.o = m82Var;
+    public /* synthetic */ k82(iv3 iv3Var, byte b) {
+        this.a = b;
+        this.b = iv3Var;
     }
 
-    @Override // m8, android.widget.PopupWindow
-    public final void dismiss() {
-        d(true);
-        cv1 cv1Var = this.o.H;
-        if (cv1Var != null) {
-            cv1Var.x6(false, true, 0.0f);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        iv3 iv3Var = this.b;
+        switch (b) {
+            case 0:
+                hv3 hv3Var = iv3Var.d;
+                hv3Var.requestFocus();
+                gl.F3(hv3Var);
+                break;
+            default:
+                gl.u1(iv3Var.d);
+                break;
         }
     }
 }

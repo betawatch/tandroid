@@ -1,44 +1,108 @@
 // default package
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class b7c extends kb9 {
-    public final /* synthetic */ p7c a;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class b7c {
+    public final s6c a;
+    public final int b;
+    public final long[] c;
+    public final int[] d;
+    public final int e;
+    public final long[] f;
+    public final int[] g;
+    public final int[] h;
+    public final long i;
+    public final boolean j;
 
-    public b7c(p7c p7cVar) {
-        this.a = p7cVar;
+    public b7c(s6c s6cVar, long[] jArr, int[] iArr, int i, long[] jArr2, int[] iArr2, int[] iArr3, boolean z, long j, int i2) {
+        x1f.f(iArr.length == jArr2.length);
+        x1f.f(jArr.length == jArr2.length);
+        x1f.f(iArr2.length == jArr2.length);
+        this.a = s6cVar;
+        this.c = jArr;
+        this.d = iArr;
+        this.e = i;
+        this.f = jArr2;
+        this.g = iArr2;
+        this.h = iArr3;
+        this.j = z;
+        this.i = j;
+        this.b = i2;
+        if (iArr2.length > 0) {
+            int length = iArr2.length - 1;
+            iArr2[length] = iArr2[length] | TLObject.FLAG_29;
+        }
     }
 
-    @Override // kb9
-    public final void a(RecyclerView recyclerView, int i) {
-        p7c p7cVar = this.a;
-        a7c a7cVar = p7cVar.G1;
-        if (i == 0) {
-            p7cVar.F1 = false;
-        } else if (i != 2) {
-            return;
+    public final int a(long j) {
+        long[] jArr = this.f;
+        if (jArr.length <= 0) {
+            return -1;
         }
-        if (p7cVar.G0(false) <= 0.0f || p7cVar.G0(false) >= hl.M(96.0f) || !a7cVar.canScrollVertically(1) || !p7cVar.J0()) {
-            return;
+        int i = 0;
+        if (this.j) {
+            return jhc.f(jArr, j, false);
         }
-        p7cVar.F1 = true;
-        a7cVar.z0(0, (int) p7cVar.G0(false), null);
+        int[] iArr = this.h;
+        int length = iArr.length - 1;
+        int i2 = -1;
+        while (i <= length) {
+            int g = yo8.g(length, i, 2, i);
+            if (jArr[iArr[g]] <= j) {
+                i = g + 1;
+                i2 = g;
+            } else {
+                length = g - 1;
+            }
+        }
+        if (i2 == -1) {
+            return -1;
+        }
+        long j2 = jArr[iArr[i2]];
+        if (j2 == j) {
+            while (i2 > 0 && jArr[iArr[i2 - 1]] == j2) {
+                i2--;
+            }
+        }
+        return iArr[i2];
     }
 
-    @Override // kb9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        p7c p7cVar = this.a;
-        p7cVar.b.invalidate();
-        boolean canScrollVertically = p7cVar.G1.canScrollVertically(1);
-        View view = p7cVar.K1;
-        Boolean bool = p7cVar.Q1;
-        if (bool == null || bool.booleanValue() != canScrollVertically) {
-            p7cVar.Q1 = Boolean.valueOf(canScrollVertically);
-            view.animate().cancel();
-            tn8.t(view.animate().alpha(canScrollVertically ? 1.0f : 0.0f), v43.h, 320L);
+    public final int b(long j) {
+        long[] jArr = this.f;
+        if (jArr.length <= 0) {
+            return -1;
         }
+        if (this.j) {
+            return jhc.b(jArr, j, true);
+        }
+        int[] iArr = this.h;
+        int length = iArr.length - 1;
+        int i = 0;
+        int i2 = -1;
+        while (i <= length) {
+            int g = yo8.g(length, i, 2, i);
+            if (jArr[iArr[g]] >= j) {
+                length = g - 1;
+                i2 = g;
+            } else {
+                i = g + 1;
+            }
+        }
+        if (i2 == -1) {
+            return -1;
+        }
+        long j2 = jArr[iArr[i2]];
+        if (j2 == j) {
+            while (i2 < iArr.length - 1) {
+                int i3 = i2 + 1;
+                if (jArr[iArr[i3]] != j2) {
+                    break;
+                }
+                i2 = i3;
+            }
+        }
+        return iArr[i2];
     }
 }

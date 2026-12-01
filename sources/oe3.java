@@ -1,9 +1,100 @@
 // default package
 
-import java.util.concurrent.ScheduledFuture;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public interface oe3 {
-    ScheduledFuture a(pdd pddVar);
+public final class oe3 extends qe3 implements Comparable {
+    public final boolean E;
+    public final boolean e;
+    public final boolean f;
+    public final boolean h;
+    public final boolean n;
+    public final int r;
+    public final int s;
+    public final int w;
+    public final int x;
+    public final int y;
+
+    public oe3(int i, w6c w6cVar, int i2, ne3 ne3Var, int i3, String str, String str2) {
+        super(i, w6cVar, i2);
+        int i4;
+        boolean z = false;
+        this.f = sw6.c(i3, false);
+        int i5 = this.d.e;
+        int i6 = ne3Var.C;
+        ce9 ce9Var = ne3Var.y;
+        int i7 = i5 & (~i6);
+        this.h = (i7 & 1) != 0;
+        this.n = (i7 & 2) != 0;
+        ce9 u = str2 != null ? pr5.u(str2) : ce9Var.isEmpty() ? pr5.u("") : ce9Var;
+        int i8 = 0;
+        while (true) {
+            if (i8 >= u.d) {
+                i4 = 0;
+                i8 = Integer.MAX_VALUE;
+                break;
+            } else {
+                i4 = se3.g(this.d, (String) u.get(i8), ne3Var.D);
+                if (i4 > 0) {
+                    break;
+                } else {
+                    i8++;
+                }
+            }
+        }
+        this.r = i8;
+        this.s = i4;
+        int i9 = str2 != null ? 1088 : ne3Var.A;
+        int i10 = this.d.f;
+        ly7 ly7Var = se3.l;
+        int bitCount = (i10 == 0 || i10 != i9) ? Integer.bitCount(i10 & i9) : Integer.MAX_VALUE;
+        this.w = bitCount;
+        kq4 kq4Var = this.d;
+        this.E = (kq4Var.f & 1088) != 0;
+        int f = se3.f(kq4Var, ne3Var.z);
+        this.x = f;
+        int g = se3.g(this.d, str, se3.h(str) == null);
+        this.y = g;
+        boolean z2 = i4 > 0 || (ce9Var.isEmpty() && bitCount > 0) || ((ce9Var.isEmpty() && f != Integer.MAX_VALUE) || this.h || ((this.n && g > 0) || ne3Var.x));
+        if (sw6.c(i3, ne3Var.B0) && z2) {
+            z = true;
+        }
+        this.e = z;
+    }
+
+    @Override // qe3
+    public final int a() {
+        return this.e ? 1 : 0;
+    }
+
+    @Override // qe3
+    public final boolean b(qe3 qe3Var) {
+        return false;
+    }
+
+    @Override // java.lang.Comparable
+    /* renamed from: c, reason: merged with bridge method [inline-methods] */
+    public final int compareTo(oe3 oe3Var) {
+        sq2 c = sq2.a.c(this.f, oe3Var.f);
+        Integer valueOf = Integer.valueOf(this.r);
+        Integer valueOf2 = Integer.valueOf(oe3Var.r);
+        co7 co7Var = co7.b;
+        co7 co7Var2 = co7.c;
+        sq2 b = c.b(valueOf, valueOf2, co7Var2);
+        int i = oe3Var.s;
+        int i2 = this.s;
+        sq2 a = b.a(i2, i);
+        int i3 = oe3Var.w;
+        int i4 = this.w;
+        sq2 c2 = a.a(i4, i3).b(Integer.valueOf(this.x), Integer.valueOf(oe3Var.x), co7Var2).c(this.h, oe3Var.h);
+        Boolean valueOf3 = Boolean.valueOf(this.n);
+        Boolean valueOf4 = Boolean.valueOf(oe3Var.n);
+        if (i2 != 0) {
+            co7Var = co7Var2;
+        }
+        sq2 a2 = c2.b(valueOf3, valueOf4, co7Var).a(this.y, oe3Var.y);
+        if (i4 == 0) {
+            a2 = a2.d(this.E, oe3Var.E);
+        }
+        return a2.e();
+    }
 }

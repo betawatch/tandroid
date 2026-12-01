@@ -1,92 +1,49 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class x86 extends s44 {
-    public final Paint n;
-    private Path r;
+public final class x86 extends iv3 {
+    public boolean F;
+    public final /* synthetic */ z86 G;
 
-    public x86(y86 y86Var, Context context) {
-        super(y86Var, context);
-        Paint paint = new Paint(1);
-        this.n = paint;
-        this.r = new Path();
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public x86(z86 z86Var, Context context, String str, ysb ysbVar) {
+        super(context, str, false, false, -1, ysbVar);
+        this.G = z86Var;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        super.onDraw(canvas);
-        int saveCount = canvas.getSaveCount();
-        float showAlpha = getShowAlpha();
-        if (showAlpha <= 0.0f) {
+    @Override // iv3
+    public final void b(Editable editable) {
+        int i;
+        if (this.F) {
             return;
         }
-        if (showAlpha < 1.0f) {
-            int i = (int) (showAlpha * 255.0f);
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), i, 31);
-        } else {
-            canvas2 = canvas;
+        if (TextUtils.isEmpty(editable)) {
+            this.G.s.setText("");
+            return;
         }
-        float M = hl.M(2.0f);
-        float O = hl.O(5.66f);
-        float M2 = M + O + hl.M(15.0f);
-        float f = M2 * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f;
-        float measuredHeight = getMeasuredHeight() - f;
-        RectF rectF = hl.P;
-        float f2 = M2 + measuredWidth;
-        float f3 = M2 + measuredHeight;
-        rectF.set(M2, M2, f2, f3);
-        float M3 = hl.M(12.0f);
-        float min = Math.min(M3, measuredWidth / 2.0f);
-        float f4 = measuredHeight / 2.0f;
-        float min2 = Math.min(M3, f4);
-        this.r.rewind();
-        float f5 = min * 2.0f;
-        float f6 = M2 + f5;
-        float f7 = 2.0f * min2;
-        float f8 = M2 + f7;
-        rectF.set(M2, M2, f6, f8);
-        this.r.arcTo(rectF, 180.0f, 90.0f);
-        float f9 = f2 - f5;
-        rectF.set(f9, M2, f2, f8);
-        this.r.arcTo(rectF, 270.0f, 90.0f);
-        Path path = this.r;
-        Paint paint = this.a;
-        canvas2.drawPath(path, paint);
-        this.r.rewind();
-        float f10 = f3 - f7;
-        rectF.set(M2, f10, f6, f3);
-        this.r.arcTo(rectF, 180.0f, -90.0f);
-        rectF.set(f9, f10, f2, f3);
-        this.r.arcTo(rectF, 90.0f, -90.0f);
-        canvas2.drawPath(this.r, paint);
-        float f11 = M2 + f4;
-        Paint paint2 = this.c;
-        canvas2.drawCircle(M2, f11, O, paint2);
-        Paint paint3 = this.b;
-        canvas2.drawCircle(M2, f11, (O - hl.M(1.0f)) + 1.0f, paint3);
-        canvas2.drawCircle(f2, f11, O, paint2);
-        canvas2.drawCircle(f2, f11, (O - hl.M(1.0f)) + 1.0f, paint3);
-        canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), lq7.d4, 31);
-        float f12 = M2 + min2;
-        float f13 = f3 - min2;
-        canvas.drawLine(M2, f12, M2, f13, paint);
-        canvas.drawLine(f2, f12, f2, f13, paint);
-        Paint paint4 = this.n;
-        canvas.drawCircle(f2, f11, (hl.M(1.0f) + O) - 1.0f, paint4);
-        canvas.drawCircle(M2, f11, (O + hl.M(1.0f)) - 1.0f, paint4);
-        canvas.restoreToCount(saveCount);
+        try {
+            long parseLong = Long.parseLong(editable.toString());
+            if (parseLong > this.G.getMessagesController().l4.I2.f()) {
+                this.F = true;
+                parseLong = this.G.getMessagesController().l4.I2.f();
+                setText(Long.toString(parseLong));
+                this.F = false;
+            }
+            z86 z86Var = this.G;
+            TextView textView = z86Var.s;
+            int i2 = z86Var.getConnectionsManager().isTestBackend() ? 2131745871 : 2131745874;
+            ni0 h = ni0.h();
+            i = ((e) this.G).currentAccount;
+            textView.setText(ve6.a0(null, null, i2, h.e((long) ((parseLong / 1000.0d) * fg7.s1(i).l4.B3.i), "USD")));
+        } catch (Exception e) {
+            ae4.g(e, true);
+        }
     }
 }

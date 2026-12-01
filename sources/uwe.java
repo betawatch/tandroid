@@ -1,133 +1,36 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import java.util.Map;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class uwe extends wme {
-    private static Map<Object, uwe> zzd = new ConcurrentHashMap();
-    protected w8f zzb;
-    private int zzc;
+public final class uwe extends lce {
+    private static final uwe zzb;
+    private int zzd;
+    private int zze;
 
-    public uwe() {
-        this.zza = 0;
-        this.zzb = w8f.f;
-        this.zzc = -1;
+    static {
+        uwe uweVar = new uwe();
+        zzb = uweVar;
+        lce.k(uwe.class, uweVar);
     }
 
-    public static Object e(Method method, uwe uweVar, Object... objArr) {
-        try {
-            return method.invoke(uweVar, objArr);
-        } catch (IllegalAccessException e) {
-            fhc.g("Couldn't use Java reflection to implement protocol message reflection.", e);
-            return null;
-        } catch (InvocationTargetException e2) {
-            Throwable cause = e2.getCause();
-            if (cause instanceof RuntimeException) {
-                throw ((RuntimeException) cause);
-            }
-            if (cause instanceof Error) {
-                throw ((Error) cause);
-            }
-            fhc.g("Unexpected exception thrown by generated accessor method.", cause);
-            return null;
+    @Override // lce
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-    }
-
-    public static uwe f(Class cls) {
-        uwe uweVar = zzd.get(cls);
-        if (uweVar == null) {
-            try {
-                Class.forName(cls.getName(), true, cls.getClassLoader());
-                uweVar = zzd.get(cls);
-            } catch (ClassNotFoundException e) {
-                js3.f("Class initialization cannot fail.", e);
-                return null;
-            }
+        if (i2 == 2) {
+            return new dle(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", g1e.g});
         }
-        if (uweVar != null) {
-            return uweVar;
+        if (i2 == 3) {
+            return new uwe();
         }
-        try {
-            uwe uweVar2 = (uwe) ((uwe) p9f.a.allocateInstance(cls)).d(6);
-            if (uweVar2 != null) {
-                zzd.put(cls, uweVar2);
-                return uweVar2;
-            }
-            llb.c();
-            return null;
-        } catch (InstantiationException e2) {
-            qja.k(e2);
-            return null;
+        if (i2 == 4) {
+            return new mzd(zzb);
         }
-    }
-
-    public static void g(Class cls, uwe uweVar) {
-        zzd.put(cls, uweVar);
-    }
-
-    /* JADX WARN: Type inference failed for: r0v0, types: [dxe, gye] */
-    public static gye i() {
-        return dxe.d;
-    }
-
-    @Override // wme
-    public final void b(int i) {
-        this.zzc = i;
-    }
-
-    @Override // wme
-    public final int c() {
-        return this.zzc;
-    }
-
-    public abstract Object d(int i);
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+        if (i2 == 5) {
+            return zzb;
         }
-        if (obj == null || getClass() != obj.getClass()) {
-            return false;
-        }
-        l5f l5fVar = l5f.c;
-        l5fVar.getClass();
-        return l5fVar.a(getClass()).f(this, (uwe) obj);
-    }
-
-    public final int h() {
-        int i = this.zzc;
-        if (i != -1) {
-            return i;
-        }
-        l5f l5fVar = l5f.c;
-        l5fVar.getClass();
-        int zzb = l5fVar.a(getClass()).zzb(this);
-        this.zzc = zzb;
-        return zzb;
-    }
-
-    public final int hashCode() {
-        int i = this.zza;
-        if (i != 0) {
-            return i;
-        }
-        l5f l5fVar = l5f.c;
-        l5fVar.getClass();
-        int g = l5fVar.a(getClass()).g(this);
-        this.zza = g;
-        return g;
-    }
-
-    public final String toString() {
-        String obj = super.toString();
-        StringBuilder sb = new StringBuilder();
-        sb.append("# ");
-        sb.append(obj);
-        wtd.c(this, sb, 0);
-        return sb.toString();
+        throw null;
     }
 }

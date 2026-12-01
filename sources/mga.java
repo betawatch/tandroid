@@ -1,47 +1,57 @@
 // default package
 
-import android.graphics.RectF;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class mga {
-    public final v01 a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public float h;
-    public float i;
-    public float j;
-    public float k;
-    public boolean l;
-
-    public mga(v01 v01Var) {
-        this.a = v01Var;
+public final class mga extends edc {
+    static {
+        edc.h(new mga());
     }
 
-    public final void a(RectF rectF) {
-        v01 v01Var = this.a;
-        if (v01Var.n() == 4) {
-            float f = this.b;
-            float f2 = this.k;
-            float f3 = this.c;
-            rectF.set(f - f2, f3 - f2, f + f2, f3 + f2);
-            rectF.union(this.d, this.e);
-            rectF.union(this.i, this.j);
-        } else {
-            float max = Math.max(Math.abs(this.d), Math.abs(this.e));
-            float f4 = this.b;
-            float f5 = max * 1.42f;
-            float f6 = this.c;
-            rectF.set(f4 - f5, f6 - f5, f4 + f5, f6 + f5);
-            if (v01Var.n() == 3) {
-                rectF.union(this.i, this.j);
-            }
-        }
-        float f7 = (-this.f) - 3.0f;
-        rectF.inset(f7, f7);
+    public static fdc i(int i, int i2, int i3, int i4, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3) {
+        fdc L = fdc.L(mga.class);
+        L.d = i;
+        L.k = i4;
+        L.m = charSequence;
+        L.n = charSequence2;
+        L.o = charSequence3;
+        L.C = (i3 << 32) | (i2 & 4294967295L);
+        return L;
+    }
+
+    @Override // edc
+    public final void b(View view, fdc fdcVar, boolean z, oec oecVar, tec tecVar) {
+        long j = fdcVar.C;
+        int i = (int) j;
+        int i2 = (int) (j >>> 32);
+        nga ngaVar = (nga) view;
+        int i3 = fdcVar.k;
+        CharSequence charSequence = fdcVar.m;
+        CharSequence charSequence2 = fdcVar.n;
+        CharSequence charSequence3 = fdcVar.o;
+        TextView textView = ngaVar.e;
+        TextView textView2 = ngaVar.f;
+        ngaVar.n = (i == 0 && i2 == 0) ? false : true;
+        ngaVar.c.setVisibility(i3 != 0 ? 0 : 8);
+        textView.setTranslationX(i3 == 0 ? gl.M(2.0f) : 0.0f);
+        textView2.setTranslationX(i3 == 0 ? gl.M(2.0f) : 0.0f);
+        ngaVar.b.b(i, i2);
+        ngaVar.d.setImageResource(i3);
+        textView.setText(charSequence);
+        boolean isEmpty = TextUtils.isEmpty(charSequence2);
+        ngaVar.r = !isEmpty;
+        textView2.setVisibility(isEmpty ? 8 : 0);
+        textView2.setText(charSequence2);
+        ngaVar.setValue(charSequence3);
+        ngaVar.updateColors();
+    }
+
+    @Override // edc
+    public final View d(Context context, tb9 tb9Var, int i, ysb ysbVar) {
+        return new nga(context, ysbVar);
     }
 }

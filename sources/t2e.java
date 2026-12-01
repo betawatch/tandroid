@@ -1,48 +1,33 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.ServiceConnection;
-import android.os.IBinder;
-import android.os.IInterface;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class t2e implements ServiceConnection {
-    public final int a;
-    public final /* synthetic */ hg0 b;
+public final class t2e implements gv7 {
+    public static final t2e a = new t2e();
+    public static final qc4 b = new qc4("durationMs", m00.n(nsb.p(tid.class, new mhd(1))));
+    public static final qc4 c = new qc4("errorCode", m00.n(nsb.p(tid.class, new mhd(2))));
+    public static final qc4 d = new qc4("isColdCall", m00.n(nsb.p(tid.class, new mhd(3))));
+    public static final qc4 e = new qc4("autoManageModelOnBackground", m00.n(nsb.p(tid.class, new mhd(4))));
+    public static final qc4 f = new qc4("autoManageModelOnLowMemory", m00.n(nsb.p(tid.class, new mhd(5))));
+    public static final qc4 g = new qc4("isNnApiEnabled", m00.n(nsb.p(tid.class, new mhd(6))));
+    public static final qc4 h = new qc4("eventsCount", m00.n(nsb.p(tid.class, new mhd(7))));
+    public static final qc4 i = new qc4("otherErrors", m00.n(nsb.p(tid.class, new mhd(8))));
+    public static final qc4 j = new qc4("remoteConfigValueForAcceleration", m00.n(nsb.p(tid.class, new mhd(9))));
+    public static final qc4 k = new qc4("isAccelerated", m00.n(nsb.p(tid.class, new mhd(10))));
 
-    public t2e(hg0 hg0Var, int i) {
-        this.b = hg0Var;
-        this.a = i;
-    }
-
-    @Override // android.content.ServiceConnection
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        hg0 hg0Var = this.b;
-        if (iBinder == null) {
-            hg0Var.z();
-            return;
-        }
-        synchronized (hg0Var.m) {
-            IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.IGmsServiceBroker");
-            hg0Var.n = (queryLocalInterface == null || !(queryLocalInterface instanceof ned)) ? new ned(iBinder) : (ned) queryLocalInterface;
-        }
-        hg0 hg0Var2 = this.b;
-        int i = this.a;
-        lfe lfeVar = new lfe(hg0Var2, 0, null);
-        xkd xkdVar = hg0Var2.k;
-        xkdVar.sendMessage(xkdVar.obtainMessage(7, i, -1, lfeVar));
-    }
-
-    @Override // android.content.ServiceConnection
-    public final void onServiceDisconnected(ComponentName componentName) {
-        hg0 hg0Var = this.b;
-        synchronized (hg0Var.m) {
-            hg0Var.n = null;
-        }
-        hg0 hg0Var2 = this.b;
-        int i = this.a;
-        xkd xkdVar = hg0Var2.k;
-        xkdVar.sendMessage(xkdVar.obtainMessage(6, i, 1));
+    @Override // u44
+    public final void a(Object obj, Object obj2) {
+        rpe rpeVar = (rpe) obj;
+        hv7 hv7Var = (hv7) obj2;
+        hv7Var.a(b, rpeVar.a);
+        hv7Var.a(c, rpeVar.b);
+        hv7Var.a(d, rpeVar.c);
+        hv7Var.a(e, null);
+        hv7Var.a(f, null);
+        hv7Var.a(g, null);
+        hv7Var.a(h, null);
+        hv7Var.a(i, null);
+        hv7Var.a(j, null);
+        hv7Var.a(k, null);
     }
 }

@@ -1,51 +1,58 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class pee extends bde {
-    public static final pee w = new pee(0, new Object[0]);
-    public final transient Object[] r;
-    public final transient int s;
+public abstract class pee {
+    public static final char[] a = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'};
 
-    public pee(int i, Object[] objArr) {
-        super((byte) 5);
-        this.r = objArr;
-        this.s = i;
+    public final boolean equals(Object obj) {
+        boolean z;
+        if (obj instanceof pee) {
+            byte[] bArr = ((kee) this).b;
+            int length = bArr.length << 3;
+            byte[] bArr2 = ((kee) ((pee) obj)).b;
+            if (length == (bArr2.length << 3)) {
+                if (bArr.length == bArr2.length) {
+                    z = true;
+                    for (int i = 0; i < bArr.length; i++) {
+                        z &= bArr[i] == bArr2[i];
+                    }
+                } else {
+                    z = false;
+                }
+                if (z) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        yaf.a(i, this.s);
-        Object obj = this.r[i];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override // bde, q8d
-    public final int p(Object[] objArr) {
-        Object[] objArr2 = this.r;
-        int i = this.s;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
+    public final int hashCode() {
+        byte[] bArr = ((kee) this).b;
+        if ((bArr.length << 3) >= 32) {
+            int length = bArr.length;
+            if (length >= 4) {
+                return (bArr[0] & 255) | ((bArr[1] & 255) << 8) | ((bArr[2] & 255) << 16) | ((bArr[3] & 255) << 24);
+            }
+            qmb.g(zaf.a("HashCode#asInt() requires >= 4 bytes (it only has %s bytes).", Integer.valueOf(length)));
+            return 0;
+        }
+        int i = bArr[0] & 255;
+        for (int i2 = 1; i2 < bArr.length; i2++) {
+            i |= (bArr[i2] & 255) << (i2 << 3);
+        }
         return i;
     }
 
-    @Override // q8d
-    public final int q() {
-        return this.s;
-    }
-
-    @Override // q8d
-    public final int s() {
-        return 0;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s;
-    }
-
-    @Override // q8d
-    public final Object[] x() {
-        return this.r;
+    public final String toString() {
+        byte[] bArr = ((kee) this).b;
+        StringBuilder sb = new StringBuilder(bArr.length << 1);
+        for (byte b : bArr) {
+            char[] cArr = a;
+            sb.append(cArr[(b >> 4) & 15]);
+            sb.append(cArr[b & 15]);
+        }
+        return sb.toString();
     }
 }

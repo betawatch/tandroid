@@ -1,214 +1,79 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class owb implements zw4 {
+    public static final owb a;
+    private static final lda descriptor;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class owb extends Drawable {
-    public final TextPaint a;
-    public final Paint b;
-    public StaticLayout c;
-    public float d;
-    public int e;
-    public int f;
-    public Drawable g;
-    public int h;
-    public final Context i;
-    public final trb j;
-    public boolean k;
-    public boolean l;
-    public boolean m;
-    public ColorFilter n;
-
-    public owb(Context context, trb trbVar) {
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        this.b = new Paint(1);
-        Paint paint = new Paint(1);
-        this.d = 0.0f;
-        this.e = 0;
-        this.f = -1;
-        this.i = context;
-        this.j = trbVar;
-        textPaint.setTypeface(hl.o1("fonts/rcondensedbold.ttf"));
-        paint.setStrokeWidth(hl.M(1.0f));
-        paint.setStyle(Paint.Style.STROKE);
+    static {
+        owb owbVar = new owb();
+        a = owbVar;
+        jl8 jl8Var = new jl8("com.google.firebase.sessions.Time", owbVar, 3);
+        jl8Var.j("ms", false);
+        jl8Var.j("us", true);
+        jl8Var.j("seconds", true);
+        descriptor = jl8Var;
     }
 
-    public static owb a(int i) {
-        owb owbVar = new owb(a.b, null);
-        owbVar.b(i);
-        owbVar.l = true;
-        return owbVar;
+    @Override // zw4
+    public final j06[] a() {
+        fl6 fl6Var = fl6.a;
+        return new j06[]{fl6Var, fl6Var, fl6Var};
     }
 
-    public final void b(int i) {
-        String valueOf;
-        if (this.f != i) {
-            this.f = i;
-            boolean z = this.m;
-            Context context = this.i;
-            if (z) {
-                this.g = context.getDrawable(R.drawable.msg_autodelete_badge2).mutate();
+    @Override // j06
+    public final void b(m30 m30Var, Object obj) {
+        qwb qwbVar = (qwb) obj;
+        qwbVar.getClass();
+        lda ldaVar = descriptor;
+        m30 a2 = m30Var.a(ldaVar);
+        long j = qwbVar.a;
+        long j2 = qwbVar.c;
+        long j3 = qwbVar.b;
+        a2.f(ldaVar, 0, j);
+        if (a2.p(ldaVar) || j3 != j * 1000) {
+            a2.f(ldaVar, 1, j3);
+        }
+        if (a2.p(ldaVar) || j2 != j / 1000) {
+            a2.f(ldaVar, 2, j2);
+        }
+        a2.l(ldaVar);
+    }
+
+    @Override // j06
+    public final Object c(pqf pqfVar) {
+        lda ldaVar = descriptor;
+        pqf a2 = pqfVar.a(ldaVar);
+        int i = 0;
+        long j = 0;
+        long j2 = 0;
+        long j3 = 0;
+        boolean z = true;
+        while (z) {
+            int b = a2.b(ldaVar);
+            if (b == -1) {
+                z = false;
+            } else if (b == 0) {
+                j = a2.h(ldaVar, 0);
+                i |= 1;
+            } else if (b == 1) {
+                j2 = a2.h(ldaVar, 1);
+                i |= 2;
             } else {
-                Drawable mutate = context.getDrawable(i == 0 ? R.drawable.msg_mini_autodelete : R.drawable.msg_mini_autodelete_empty).mutate();
-                this.g = mutate;
-                mutate.setColorFilter(this.n);
-            }
-            invalidateSelf();
-            int i2 = this.f;
-            if (i2 >= 1 && i2 < 60) {
-                valueOf = String.valueOf(i);
-                if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(xd6.M0(2131745408, null));
+                if (b != 2) {
+                    throw new a06(b);
                 }
-            } else if (i2 >= 60 && i2 < 3600) {
-                valueOf = String.valueOf(i / 60);
-                if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(xd6.M0(2131745410, null));
-                }
-            } else if (i2 >= 3600 && i2 < 86400) {
-                valueOf = String.valueOf((i / 60) / 60);
-                if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(xd6.M0(2131745411, null));
-                }
-            } else if (i2 >= 86400 && i2 < 604800) {
-                valueOf = String.valueOf(((i / 60) / 60) / 24);
-                if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(xd6.M0(2131745412, null));
-                }
-            } else if (i2 < 2678400) {
-                valueOf = String.valueOf((((i / 60) / 60) / 24) / 7);
-                if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(xd6.M0(2131745407, null));
-                } else if (valueOf.length() > 2) {
-                    valueOf = "c";
-                }
-            } else if (i2 < 31449600) {
-                valueOf = String.valueOf((((i / 60) / 60) / 24) / 30);
-                if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(xd6.M0(2131745409, null));
-                }
-            } else {
-                valueOf = String.valueOf((((i / 60) / 60) / 24) / 364);
-                if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(xd6.M0(2131745406, null));
-                }
-            }
-            String str = valueOf;
-            float M = hl.M(11.0f);
-            TextPaint textPaint = this.a;
-            textPaint.setTextSize(M);
-            float measureText = textPaint.measureText(str);
-            this.d = measureText;
-            if (measureText > hl.M(13.0f)) {
-                textPaint.setTextSize(hl.M(9.0f));
-                this.d = textPaint.measureText(str);
-            }
-            if (this.d > hl.M(13.0f)) {
-                textPaint.setTextSize(hl.M(6.0f));
-                this.d = textPaint.measureText(str);
-            }
-            try {
-                StaticLayout staticLayout = new StaticLayout(str, textPaint, (int) Math.ceil(this.d), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-                this.c = staticLayout;
-                this.e = staticLayout.getHeight();
-            } catch (Exception e) {
-                this.c = null;
-                ed4.g(e, true);
-            }
-            invalidateSelf();
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        int M = hl.M(23.0f);
-        int M2 = hl.M(23.0f);
-        boolean z = this.m;
-        Paint paint = this.b;
-        TextPaint textPaint = this.a;
-        trb trbVar = this.j;
-        if (z) {
-            textPaint.setColor(-1);
-        } else if (this.l) {
-            textPaint.setColor(xrb.v0(xrb.F8, trbVar));
-        } else {
-            if (!this.k) {
-                paint.setColor(xrb.v0(xrb.s8, trbVar));
-            }
-            textPaint.setColor(xrb.v0(xrb.A8, trbVar));
-        }
-        if (this.g != null) {
-            if (!this.l && !this.m) {
-                canvas.drawCircle(getBounds().centerX(), getBounds().centerY(), getBounds().width() / 2.0f, paint);
-                int v0 = xrb.v0(xrb.A8, trbVar);
-                if (this.h != v0) {
-                    this.h = v0;
-                    this.g.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.MULTIPLY));
-                }
-            }
-            if (this.m) {
-                this.g.setBounds(getBounds().left, getBounds().top, this.g.getIntrinsicWidth() + getBounds().left, this.g.getIntrinsicHeight() + getBounds().top);
-                this.g.draw(canvas);
-            } else {
-                Rect rect = hl.Q;
-                rect.set(getBounds().centerX() - hl.M(10.5f), getBounds().centerY() - hl.M(10.5f), this.g.getIntrinsicWidth() + (getBounds().centerX() - hl.M(10.5f)), this.g.getIntrinsicHeight() + (getBounds().centerY() - hl.M(10.5f)));
-                this.g.setBounds(rect);
-                this.g.draw(canvas);
+                j3 = a2.h(ldaVar, 2);
+                i |= 4;
             }
         }
-        if (this.f == 0 || this.c == null) {
-            return;
-        }
-        int i = hl.p != 3.0f ? 0 : -1;
-        canvas.save();
-        if (this.m) {
-            canvas.translate((float) (((getBounds().width() / 2) - Math.ceil(this.d / 2.0f)) + i), (getBounds().height() - this.e) / 2.0f);
-            this.c.draw(canvas);
-        } else {
-            canvas.translate(((int) ((M / 2) - Math.ceil(this.d / 2.0f))) + i, (M2 - this.e) / 2.0f);
-            this.c.draw(canvas);
-        }
-        canvas.restore();
+        a2.o(ldaVar);
+        return new qwb(i, j, j2, j3);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return hl.M(23.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return hl.M(23.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.n = colorFilter;
-        if (this.l) {
-            this.g.setColorFilter(colorFilter);
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
+    @Override // j06
+    public final lda d() {
+        return descriptor;
     }
 }

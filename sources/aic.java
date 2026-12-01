@@ -1,44 +1,44 @@
 // default package
 
-import android.graphics.Point;
-import android.view.View;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class aic implements View.OnLayoutChangeListener {
-    public Boolean a;
-    public boolean b;
-    public final /* synthetic */ er9 c;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class aic extends c4 {
+    public static final Parcelable.Creator<aic> CREATOR = new ujd((byte) 23);
+    public final int a;
+    public final short b;
+    public final short c;
 
-    public aic(er9 er9Var, View view) {
-        this.c = er9Var;
-        pta ptaVar = new pta((Object) view, (wl4) pta.p, 0.0f);
-        er9Var.c = ptaVar;
-        ptaVar.m.a(1.0f);
-        ((pta) er9Var.c).m.b(350.0f);
+    public aic(int i, short s, short s2) {
+        this.a = i;
+        this.b = s;
+        this.c = s2;
     }
 
-    @Override // android.view.View.OnLayoutChangeListener
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        Point point = hl.q;
-        boolean z = point.x > point.y;
-        Boolean bool = this.a;
-        if (bool == null || bool.booleanValue() != z) {
-            this.a = Boolean.valueOf(z);
-            this.b = true;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof aic)) {
+            return false;
         }
-        if (i6 == 0 || i6 == i2 || this.b) {
-            this.b = false;
-            return;
-        }
-        er9 er9Var = this.c;
-        ((pta) er9Var.c).d();
-        if (view.getVisibility() != 0) {
-            view.setTranslationY(0.0f);
-            return;
-        }
-        ((pta) er9Var.c).m.i = 0.0d;
-        view.setTranslationY((i6 - i2) + 0.0f);
-        ((pta) er9Var.c).h();
+        aic aicVar = (aic) obj;
+        return this.a == aicVar.a && this.b == aicVar.b && this.c == aicVar.c;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), Short.valueOf(this.b), Short.valueOf(this.c)});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        x3f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        x3f.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        x3f.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        x3f.s(parcel, r);
     }
 }

@@ -1,90 +1,354 @@
 // default package
 
-import java.io.DataInputStream;
-import java.io.EOFException;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class gl6 extends hl6 {
-    public final /* synthetic */ byte g;
+public final class gl6 implements Cloneable {
+    public /* synthetic */ boolean a;
+    public /* synthetic */ long[] b;
+    public /* synthetic */ Object[] c;
+    public /* synthetic */ int d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ gl6(j51 j51Var, hl6 hl6Var, String str, byte b) {
-        super(j51Var, hl6Var, str);
-        this.g = b;
-    }
-
-    public static void h(StringBuffer stringBuffer, hl6 hl6Var) {
-        hl6 hl6Var2 = (hl6) hl6Var.c;
-        if (hl6Var2 != null) {
-            h(stringBuffer, hl6Var2);
-            stringBuffer.append("/");
+    public gl6(int i) {
+        if (i == 0) {
+            this.b = xr3.d;
+            this.c = xr3.e;
+            return;
         }
-        stringBuffer.append((String) hl6Var.d);
+        int i2 = i << 3;
+        int i3 = 4;
+        while (true) {
+            if (i3 >= 32) {
+                break;
+            }
+            int i4 = (1 << i3) - 12;
+            if (i2 <= i4) {
+                i2 = i4;
+                break;
+            }
+            i3++;
+        }
+        int i5 = i2 / 8;
+        this.b = new long[i5];
+        this.c = new Object[i5];
     }
 
-    public final long i() {
-        return ((a69) ((j51) this.b)).e();
-    }
-
-    public final boolean j() {
-        gl6 gl6Var = (gl6) this.f;
-        return (gl6Var != null ? gl6Var.i() : 0L) < i();
-    }
-
-    public final gl6 k(String str) {
-        while (i() > 0) {
-            gl6 c = c();
-            if (((String) c.d).matches(str)) {
-                return c;
+    public final void a(long j, Long l) {
+        int i = this.d;
+        if (i != 0 && j <= this.b[i - 1]) {
+            k(j, l);
+            return;
+        }
+        if (this.a) {
+            long[] jArr = this.b;
+            if (i >= jArr.length) {
+                Object[] objArr = this.c;
+                int i2 = 0;
+                for (int i3 = 0; i3 < i; i3++) {
+                    Object obj = objArr[i3];
+                    if (obj != bld.a) {
+                        if (i3 != i2) {
+                            jArr[i2] = jArr[i3];
+                            objArr[i2] = obj;
+                            objArr[i3] = null;
+                        }
+                        i2++;
+                    }
+                }
+                this.a = false;
+                this.d = i2;
+                i = i2;
             }
         }
-        js3.e("atom type mismatch, not found: ".concat(str));
-        return null;
-    }
-
-    public final short l() {
-        return ((DataInputStream) this.e).readShort();
-    }
-
-    public final String m() {
-        byte[] bArr = new byte[(int) i()];
-        ((DataInputStream) this.e).readFully(bArr);
-        String str = new String(bArr, "UTF-8");
-        int indexOf = str.indexOf(0);
-        return indexOf < 0 ? str : str.substring(0, indexOf);
-    }
-
-    public final void n(int i) {
-        int i2 = 0;
-        while (i2 < i) {
-            int skipBytes = ((DataInputStream) this.e).skipBytes(i - i2);
-            if (skipBytes <= 0) {
-                throw new EOFException();
+        if (i >= this.b.length) {
+            int i4 = (i + 1) << 3;
+            int i5 = 4;
+            while (true) {
+                if (i5 >= 32) {
+                    break;
+                }
+                int i6 = (1 << i5) - 12;
+                if (i4 <= i6) {
+                    i4 = i6;
+                    break;
+                }
+                i5++;
             }
-            i2 += skipBytes;
+            int i7 = i4 / 8;
+            this.b = Arrays.copyOf(this.b, i7);
+            this.c = Arrays.copyOf(this.c, i7);
+        }
+        this.b[i] = j;
+        this.c[i] = l;
+        this.d = i + 1;
+    }
+
+    public final void b() {
+        int i = this.d;
+        Object[] objArr = this.c;
+        for (int i2 = 0; i2 < i; i2++) {
+            objArr[i2] = null;
+        }
+        this.d = 0;
+        this.a = false;
+    }
+
+    /* renamed from: c, reason: merged with bridge method [inline-methods] */
+    public final gl6 clone() {
+        Object clone = super.clone();
+        clone.getClass();
+        gl6 gl6Var = (gl6) clone;
+        gl6Var.b = (long[]) this.b.clone();
+        gl6Var.c = (Object[]) this.c.clone();
+        return gl6Var;
+    }
+
+    public final boolean d(long j) {
+        return h(j) >= 0;
+    }
+
+    public final void e(long j) {
+        int b = xr3.b(this.b, this.d, j);
+        if (b >= 0) {
+            Object[] objArr = this.c;
+            Object obj = objArr[b];
+            Object obj2 = bld.a;
+            if (obj != obj2) {
+                objArr[b] = obj2;
+                this.a = true;
+            }
         }
     }
 
-    @Override // hl6
+    public final Object f(long j) {
+        Object obj;
+        int b = xr3.b(this.b, this.d, j);
+        if (b < 0 || (obj = this.c[b]) == bld.a) {
+            return null;
+        }
+        return obj;
+    }
+
+    public final Object g(long j, Object obj) {
+        Object obj2;
+        int b = xr3.b(this.b, this.d, j);
+        return (b < 0 || (obj2 = this.c[b]) == bld.a) ? obj : obj2;
+    }
+
+    public final int h(long j) {
+        if (this.a) {
+            int i = this.d;
+            long[] jArr = this.b;
+            Object[] objArr = this.c;
+            int i2 = 0;
+            for (int i3 = 0; i3 < i; i3++) {
+                Object obj = objArr[i3];
+                if (obj != bld.a) {
+                    if (i3 != i2) {
+                        jArr[i2] = jArr[i3];
+                        objArr[i2] = obj;
+                        objArr[i3] = null;
+                    }
+                    i2++;
+                }
+            }
+            this.a = false;
+            this.d = i2;
+        }
+        return xr3.b(this.b, this.d, j);
+    }
+
+    public final boolean i() {
+        return m() == 0;
+    }
+
+    public final long j(int i) {
+        int i2;
+        if (i < 0 || i >= (i2 = this.d)) {
+            vka.i(mm9.j(i, "Expected index to be within 0..size()-1, but was "));
+            return 0L;
+        }
+        if (this.a) {
+            long[] jArr = this.b;
+            Object[] objArr = this.c;
+            int i3 = 0;
+            for (int i4 = 0; i4 < i2; i4++) {
+                Object obj = objArr[i4];
+                if (obj != bld.a) {
+                    if (i4 != i3) {
+                        jArr[i3] = jArr[i4];
+                        objArr[i3] = obj;
+                        objArr[i4] = null;
+                    }
+                    i3++;
+                }
+            }
+            this.a = false;
+            this.d = i3;
+        }
+        return this.b[i];
+    }
+
+    public final void k(long j, Object obj) {
+        int b = xr3.b(this.b, this.d, j);
+        if (b >= 0) {
+            this.c[b] = obj;
+            return;
+        }
+        int i = ~b;
+        int i2 = this.d;
+        Object obj2 = bld.a;
+        if (i < i2) {
+            Object[] objArr = this.c;
+            if (objArr[i] == obj2) {
+                this.b[i] = j;
+                objArr[i] = obj;
+                return;
+            }
+        }
+        if (this.a) {
+            long[] jArr = this.b;
+            if (i2 >= jArr.length) {
+                Object[] objArr2 = this.c;
+                int i3 = 0;
+                for (int i4 = 0; i4 < i2; i4++) {
+                    Object obj3 = objArr2[i4];
+                    if (obj3 != obj2) {
+                        if (i4 != i3) {
+                            jArr[i3] = jArr[i4];
+                            objArr2[i3] = obj3;
+                            objArr2[i4] = null;
+                        }
+                        i3++;
+                    }
+                }
+                this.a = false;
+                this.d = i3;
+                i = ~xr3.b(this.b, i3, j);
+            }
+        }
+        int i5 = this.d;
+        if (i5 >= this.b.length) {
+            int i6 = (i5 + 1) << 3;
+            int i7 = 4;
+            while (true) {
+                if (i7 >= 32) {
+                    break;
+                }
+                int i8 = (1 << i7) - 12;
+                if (i6 <= i8) {
+                    i6 = i8;
+                    break;
+                }
+                i7++;
+            }
+            int i9 = i6 / 8;
+            this.b = Arrays.copyOf(this.b, i9);
+            this.c = Arrays.copyOf(this.c, i9);
+        }
+        int i10 = this.d - i;
+        if (i10 != 0) {
+            long[] jArr2 = this.b;
+            int i11 = i + 1;
+            jArr2.getClass();
+            System.arraycopy(jArr2, i, jArr2, i11, i10);
+            Object[] objArr3 = this.c;
+            rs.c(i11, i, this.d, objArr3, objArr3);
+        }
+        this.b[i] = j;
+        this.c[i] = obj;
+        this.d++;
+    }
+
+    public final void l(long j) {
+        int b = xr3.b(this.b, this.d, j);
+        if (b >= 0) {
+            Object[] objArr = this.c;
+            Object obj = objArr[b];
+            Object obj2 = bld.a;
+            if (obj != obj2) {
+                objArr[b] = obj2;
+                this.a = true;
+            }
+        }
+    }
+
+    public final int m() {
+        if (this.a) {
+            int i = this.d;
+            long[] jArr = this.b;
+            Object[] objArr = this.c;
+            int i2 = 0;
+            for (int i3 = 0; i3 < i; i3++) {
+                Object obj = objArr[i3];
+                if (obj != bld.a) {
+                    if (i3 != i2) {
+                        jArr[i2] = jArr[i3];
+                        objArr[i2] = obj;
+                        objArr[i3] = null;
+                    }
+                    i2++;
+                }
+            }
+            this.a = false;
+            this.d = i2;
+        }
+        return this.d;
+    }
+
+    public final Object n(int i) {
+        int i2;
+        if (i < 0 || i >= (i2 = this.d)) {
+            vka.i(mm9.j(i, "Expected index to be within 0..size()-1, but was "));
+            return null;
+        }
+        if (this.a) {
+            long[] jArr = this.b;
+            Object[] objArr = this.c;
+            int i3 = 0;
+            for (int i4 = 0; i4 < i2; i4++) {
+                Object obj = objArr[i4];
+                if (obj != bld.a) {
+                    if (i4 != i3) {
+                        jArr[i3] = jArr[i4];
+                        objArr[i3] = obj;
+                        objArr[i4] = null;
+                    }
+                    i3++;
+                }
+            }
+            this.a = false;
+            this.d = i3;
+        }
+        return this.c[i];
+    }
+
     public final String toString() {
-        switch (this.g) {
-            case 0:
-                StringBuffer stringBuffer = new StringBuffer();
-                h(stringBuffer, this);
-                stringBuffer.append("[off=");
-                long j = ((j51) ((hl6) this.c).b).b;
-                j51 j51Var = (j51) this.b;
-                stringBuffer.append(j - j51Var.b);
-                stringBuffer.append(",pos=");
-                stringBuffer.append(j51Var.b);
-                stringBuffer.append(",len=");
-                a69 a69Var = (a69) j51Var;
-                stringBuffer.append(a69Var.e() + a69Var.b);
-                stringBuffer.append("]");
-                return stringBuffer.toString();
-            default:
-                return uv6.q(new StringBuilder("mp4[pos="), ((j51) this.b).b, "]");
+        if (m() <= 0) {
+            return "{}";
         }
+        StringBuilder sb = new StringBuilder(this.d * 28);
+        sb.append('{');
+        int i = this.d;
+        for (int i2 = 0; i2 < i; i2++) {
+            if (i2 > 0) {
+                sb.append(", ");
+            }
+            sb.append(j(i2));
+            sb.append('=');
+            Object n = n(i2);
+            if (n != sb) {
+                sb.append(n);
+            } else {
+                sb.append("(this Map)");
+            }
+        }
+        sb.append('}');
+        return sb.toString();
+    }
+
+    public gl6() {
+        this(10);
     }
 }

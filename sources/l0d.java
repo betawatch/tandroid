@@ -1,111 +1,57 @@
 // default package
 
-import android.graphics.Bitmap;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class l0d {
-    public String a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public int f;
-    public TLRPC.TL_wallPaper g;
-    public float h;
-    public final boolean i;
-    public final boolean j;
-    public TLRPC.WallPaper k;
-    public Bitmap l;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final class l0d extends FrameLayout implements vsb {
+    public final ysb a;
+    public final ne0 b;
+    public final TextView c;
+    public final TextView d;
 
-    public l0d(String str, int i, int i2, int i3, int i4, int i5, float f, boolean z) {
-        this.a = str;
-        this.b = i | (-16777216);
-        int i6 = i2 == 0 ? 0 : i2 | (-16777216);
-        this.c = i6;
-        this.d = i3 == 0 ? 0 : i3 | (-16777216);
-        this.e = i4 != 0 ? i4 | (-16777216) : 0;
-        this.f = i6 == 0 ? 45 : i5;
-        this.h = f;
-        this.i = z;
+    public l0d(Context context, ysb ysbVar) {
+        super(context);
+        this.a = ysbVar;
+        ne0 ne0Var = new ne0(context);
+        this.b = ne0Var;
+        ne0Var.setRoundRadius(gl.M(10.0f));
+        addView(ne0Var, uxe.d(28, 28.0f, 19, 18.0f, 0.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, uxe.d(-1, -2.0f, 23, 62.0f, 0.0f, 20.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setTextSize(1, 16.0f);
+        TextView m = yo8.m(linearLayout, textView, uxe.k(0.0f, 0.0f, 0.0f, 2.0f, -1, -2), context);
+        this.d = m;
+        m.setTextSize(1, 14.0f);
+        linearLayout.addView(m, uxe.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
+        updateColors();
     }
 
-    public final String a() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(String.valueOf(this.b));
-        sb.append(this.c);
-        sb.append(this.d);
-        sb.append(this.e);
-        sb.append(this.f);
-        sb.append(this.h);
-        String str = this.a;
-        if (str == null) {
-            str = "";
-        }
-        sb.append(str);
-        return Utilities.a(sb.toString());
+    @Override // vsb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(ctb.G6));
+        hashSet.add(Integer.valueOf(ctb.z6));
     }
 
-    public final String b() {
-        int i = this.c;
-        String lowerCase = i != 0 ? String.format("%02x%02x%02x", Integer.valueOf(((byte) (i >> 16)) & 255), Integer.valueOf(((byte) (i >> 8)) & 255), Byte.valueOf((byte) (i & lq7.d4))).toLowerCase() : null;
-        int i2 = this.b;
-        String lowerCase2 = String.format("%02x%02x%02x", Integer.valueOf(((byte) (i2 >> 16)) & 255), Integer.valueOf(((byte) (i2 >> 8)) & 255), Byte.valueOf((byte) (i2 & lq7.d4))).toLowerCase();
-        int i3 = this.d;
-        String lowerCase3 = i3 != 0 ? String.format("%02x%02x%02x", Integer.valueOf(((byte) (i3 >> 16)) & 255), Integer.valueOf(((byte) (i3 >> 8)) & 255), Byte.valueOf((byte) (i3 & lq7.d4))).toLowerCase() : null;
-        int i4 = this.e;
-        String lowerCase4 = i4 != 0 ? String.format("%02x%02x%02x", Integer.valueOf(((byte) (i4 >> 16)) & 255), Integer.valueOf(((byte) (i4 >> 8)) & 255), Byte.valueOf((byte) (i4 & lq7.d4))).toLowerCase() : null;
-        if (lowerCase != null) {
-            if (lowerCase3 == null) {
-                String q = se4.q(lowerCase2, "-", lowerCase);
-                if (this.g != null) {
-                    StringBuilder l = b00.l(q, "&rotation=");
-                    l.append(hl.r1(this.f, true));
-                    lowerCase2 = l.toString();
-                } else {
-                    StringBuilder l2 = b00.l(q, "?rotation=");
-                    l2.append(hl.r1(this.f, true));
-                    lowerCase2 = l2.toString();
-                }
-            } else if (lowerCase4 != null) {
-                StringBuilder sb = new StringBuilder();
-                sb.append(lowerCase2);
-                sb.append("~");
-                sb.append(lowerCase);
-                sb.append("~");
-                sb.append(lowerCase3);
-                lowerCase2 = b00.k(sb, "~", lowerCase4);
-            } else {
-                lowerCase2 = lowerCase2 + "~" + lowerCase + "~" + lowerCase3;
-            }
-        }
-        TLRPC.TL_wallPaper tL_wallPaper = this.g;
-        int i5 = wec.t0;
-        if (tL_wallPaper == null) {
-            return uv6.p(ef7.s1(i5).N2, "/bg/", lowerCase2, new StringBuilder("https://"));
-        }
-        String str = "https://" + ef7.s1(i5).N2 + "/bg/" + this.g.slug + "?intensity=" + ((int) (this.h * 100.0f)) + "&bg_color=" + lowerCase2;
-        return this.i ? str.concat("&mode=motion") : str;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(58.0f), TLObject.FLAG_30));
     }
 
-    public l0d(int i, int i2, int i3, int i4, String str) {
-        this.a = str;
-        this.b = i | (-16777216);
-        this.c = i2 == 0 ? 0 : i2 | (-16777216);
-        this.d = i3 == 0 ? 0 : i3 | (-16777216);
-        this.e = i4 != 0 ? i4 | (-16777216) : 0;
-        this.h = 1.0f;
-        this.j = true;
-    }
-
-    public l0d(int i, int i2, int i3, String str) {
-        this.a = str;
-        this.b = i | (-16777216);
-        int i4 = i2 == 0 ? 0 : i2 | (-16777216);
-        this.c = i4;
-        this.f = i4 == 0 ? 0 : i3;
-        this.h = 1.0f;
+    @Override // vsb
+    public final void updateColors() {
+        int i = ctb.G6;
+        ysb ysbVar = this.a;
+        this.c.setTextColor(ctb.v0(i, ysbVar));
+        this.d.setTextColor(ctb.v0(ctb.z6, ysbVar));
     }
 }

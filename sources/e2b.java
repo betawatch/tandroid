@@ -1,32 +1,51 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import androidx.recyclerview.widget.RecyclerView;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class e2b implements ooa {
+public final /* synthetic */ class e2b implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ d35 b;
+    public final /* synthetic */ g2b b;
 
-    public /* synthetic */ e2b(d35 d35Var, byte b) {
+    public /* synthetic */ e2b(g2b g2bVar, byte b) {
         this.a = b;
-        this.b = d35Var;
+        this.b = g2bVar;
     }
 
-    @Override // ooa
-    public final void a(Canvas canvas, RectF rectF, RecyclerView recyclerView) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        d35 d35Var = this.b;
+        g2b g2bVar = this.b;
         switch (b) {
             case 0:
-                ra9 ra9Var = (ra9) recyclerView;
-                uk0.a(ra9Var, canvas, rectF, ra9Var, d35Var);
+                g2bVar.b();
+                break;
+            case 1:
+                g2bVar.a();
                 break;
             default:
-                ra9 ra9Var2 = (ra9) recyclerView;
-                uk0.a(ra9Var2, canvas, rectF, ra9Var2, d35Var);
+                h31 h31Var = g2bVar.d;
+                i2b i2bVar = g2bVar.q;
+                e2b e2bVar = g2bVar.p;
+                a87 a87Var = g2bVar.b;
+                if (!g2bVar.l) {
+                    g2bVar.l = true;
+                    a87Var.f((int) g2bVar.k, g2bVar.c(), true);
+                    long j = i2bVar.g;
+                    int i = i2bVar.a;
+                    i2bVar.g = j + g2bVar.k;
+                    nr7.f(i).k(nr7.z3, new Object[0]);
+                    g2bVar.k = 0L;
+                    nr7.f(i).k(nr7.o1, Long.valueOf(a87.B0(a87Var.k)), Integer.valueOf(a87Var.e1()), a87Var.k.reactions);
+                }
+                if (!g2bVar.m) {
+                    g2bVar.m = true;
+                    g2bVar.f.b = 5000L;
+                    gl.r(e2bVar);
+                    gl.e3(e2bVar, 5000L);
+                    h31Var.k(true);
+                    h31Var.w = e2bVar;
+                }
+                g2bVar.e.b.setText(g2bVar.d());
                 break;
         }
     }

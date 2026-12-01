@@ -1,415 +1,203 @@
 // default package
 
 import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Point;
+import android.os.SystemClock;
+import android.view.MotionEvent;
+import android.view.VelocityTracker;
+import android.view.ViewConfiguration;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class f24 extends qa9 {
-    public hy3 F;
-    public boolean G;
-    public int H;
-    public int I;
-    public boolean L;
-    public final /* synthetic */ a34 M;
-    public final Context c;
-    public final boolean d;
-    public final h24 e;
-    public final int f;
-    public int h;
-    public TLRPC.User n;
-    public String r;
-    public boolean s;
-    public boolean w;
-    public String x;
-    public final ArrayList y = new ArrayList();
-    public final HashMap E = new HashMap();
-    public int J = -1;
-    public int K = -1;
+public class f24 extends qz9 {
+    public float A0;
+    public boolean B0;
+    public boolean C0;
+    public VelocityTracker D0;
+    public final /* synthetic */ x34 E0;
+    public final int v0;
+    public boolean w0;
+    public float x0;
+    public boolean y0;
+    public float z0;
 
-    public f24(a34 a34Var, Context context, boolean z, int i) {
-        this.M = a34Var;
-        this.c = context;
-        this.d = z;
-        this.f = i;
-        this.e = z ? null : new h24(a34Var, context);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public f24(x34 x34Var, Context context, ysb ysbVar) {
+        super(ysbVar, context, x34Var.j2);
+        this.E0 = x34Var;
+        this.y0 = true;
+        this.v0 = ViewConfiguration.get(context).getScaledTouchSlop();
     }
 
-    @Override // qa9
-    public final boolean D(ub9 ub9Var) {
-        return ub9Var.f == 0;
+    @Override // qz9, android.widget.HorizontalScrollView, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (this.s != null) {
+            return super.onInterceptTouchEvent(motionEvent);
+        }
+        if (getParent() != null) {
+            getParent().requestDisallowInterceptTouchEvent(true);
+        }
+        if (motionEvent.getAction() == 0) {
+            this.C0 = false;
+            this.B0 = false;
+            this.z0 = motionEvent.getRawX();
+            this.A0 = motionEvent.getRawY();
+        } else if (!this.B0 && !this.C0) {
+            x34 x34Var = this.E0;
+            if (x34Var.P0 != null && Math.abs(motionEvent.getRawY() - this.A0) >= this.v0) {
+                this.B0 = true;
+                this.A0 = motionEvent.getRawY();
+                ((fic) x34Var.P0).c();
+                if (this.w0) {
+                    x34Var.h.i();
+                    this.w0 = false;
+                }
+                return true;
+            }
+        }
+        return super.onInterceptTouchEvent(motionEvent);
     }
 
-    public final void E(String str, String str2, boolean z, boolean z2, boolean z3, String str3, TLObject tLObject) {
-        a34 a34Var = this.M;
-        d04 d04Var = a34Var.i0;
-        HashMap hashMap = a34Var.m0;
-        f24 f24Var = a34Var.o0;
-        if (str == null || !str.equals(this.x)) {
-            return;
+    @Override // qz9, android.widget.HorizontalScrollView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        x34 x34Var = this.E0;
+        mv3 mv3Var = x34Var.g2;
+        m14 m14Var = x34Var.h;
+        if (this.s != null) {
+            return super.onTouchEvent(motionEvent);
         }
-        this.h = 0;
-        if (z3 && (!(tLObject instanceof TLRPC.messages_BotResults) || ((TLRPC.messages_BotResults) tLObject).results.isEmpty())) {
-            F(str, str2, z, z2, false);
-            return;
+        if (this.y0) {
+            this.y0 = false;
+            this.x0 = motionEvent.getX();
         }
-        HashMap hashMap2 = this.E;
-        boolean z4 = this.d;
-        ArrayList arrayList = this.y;
-        if (!z4 && TextUtils.isEmpty(str2)) {
-            arrayList.clear();
-            hashMap2.clear();
-            a34Var.p0.d(false);
+        if (motionEvent.getAction() == 0 || motionEvent.getAction() == 2) {
+            x34Var.X1 = motionEvent.getRawX();
         }
-        if (tLObject instanceof TLRPC.messages_BotResults) {
-            int size = arrayList.size();
-            TLRPC.messages_BotResults messages_botresults = (TLRPC.messages_BotResults) tLObject;
-            if (!hashMap.containsKey(str3)) {
-                hashMap.put(str3, messages_botresults);
-            }
-            if (!z3 && messages_botresults.cache_time != 0) {
-                uh7.a0(a34Var.d1).w1(str3, messages_botresults);
-            }
-            this.r = messages_botresults.next_offset;
-            int i = 0;
-            for (int i2 = 0; i2 < messages_botresults.results.size(); i2++) {
-                TLRPC.BotInlineResult botInlineResult = messages_botresults.results.get(i2);
-                if (!hashMap2.containsKey(botInlineResult.id)) {
-                    botInlineResult.query_id = messages_botresults.query_id;
-                    arrayList.add(botInlineResult);
-                    hashMap2.put(botInlineResult.id, botInlineResult);
-                    i++;
+        if (motionEvent.getAction() == 0) {
+            this.C0 = false;
+            this.B0 = false;
+            this.z0 = motionEvent.getRawX();
+            this.A0 = motionEvent.getRawY();
+        } else if (!this.B0 && !this.C0 && x34Var.P0 != null) {
+            float abs = Math.abs(motionEvent.getRawX() - this.z0);
+            float f = this.v0;
+            if (abs >= f && canScrollHorizontally((int) (this.z0 - motionEvent.getRawX()))) {
+                this.C0 = true;
+                gl.r(mv3Var);
+                x34Var.Y1 = true;
+                x34Var.Z();
+            } else if (Math.abs(motionEvent.getRawY() - this.A0) >= f) {
+                this.B0 = true;
+                this.A0 = motionEvent.getRawY();
+                ((fic) x34Var.P0).c();
+                if (this.w0) {
+                    m14Var.i();
+                    this.w0 = false;
                 }
             }
-            this.s = size == arrayList.size() || TextUtils.isEmpty(this.r);
-            if (i != 0) {
-                if (z2 && size == 0) {
-                    f();
-                } else {
-                    I();
-                    if (z4) {
-                        int i3 = this.I;
-                        if (size != 0) {
-                            f24Var.getClass();
-                            g(i3 + size);
-                            int i4 = this.I;
-                            f24Var.getClass();
-                            p(i4 + size + 1, i);
-                        } else {
-                            f24Var.getClass();
-                            p(i3, i + 1);
-                        }
+        }
+        if (x34Var.Y1 && (motionEvent.getAction() == 1 || motionEvent.getAction() == 3)) {
+            gl.e3(mv3Var, 1500L);
+        }
+        if (!this.B0) {
+            float translationX = getTranslationX();
+            if (getScrollX() == 0 && translationX == 0.0f) {
+                if (this.w0 || this.x0 - motionEvent.getX() >= 0.0f) {
+                    if (this.w0 && this.x0 - motionEvent.getX() > 0.0f && m14Var.f0) {
+                        m14Var.i();
+                        this.w0 = false;
+                    }
+                } else if (!m14Var.N) {
+                    m14Var.f0 = true;
+                    m14Var.setScrollState(1);
+                    m14Var.S = 0.0f;
+                    m14Var.U = 0.0f;
+                    VelocityTracker velocityTracker = m14Var.a0;
+                    if (velocityTracker == null) {
+                        m14Var.a0 = VelocityTracker.obtain();
                     } else {
-                        if (size != 0) {
-                            g(size);
+                        velocityTracker.clear();
+                    }
+                    long uptimeMillis = SystemClock.uptimeMillis();
+                    MotionEvent obtain = MotionEvent.obtain(uptimeMillis, uptimeMillis, 0, 0.0f, 0.0f, 0);
+                    m14Var.a0.addMovement(obtain);
+                    obtain.recycle();
+                    this.w0 = true;
+                    getTranslationX();
+                }
+            }
+            if (this.w0) {
+                motionEvent.getX();
+            }
+            this.x0 = motionEvent.getX();
+            if (motionEvent.getAction() == 3 || motionEvent.getAction() == 1) {
+                this.y0 = true;
+                this.C0 = false;
+                this.B0 = false;
+                if (this.w0) {
+                    m14Var.i();
+                    this.w0 = false;
+                }
+            }
+            return this.w0 || super.onTouchEvent(motionEvent);
+        }
+        VelocityTracker velocityTracker2 = this.D0;
+        if (velocityTracker2 == null) {
+            velocityTracker2 = VelocityTracker.obtain();
+            this.D0 = velocityTracker2;
+        }
+        velocityTracker2.addMovement(motionEvent);
+        if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+            this.D0.computeCurrentVelocity(1000);
+            float yVelocity = this.D0.getYVelocity();
+            this.D0.recycle();
+            this.D0 = null;
+            int action = motionEvent.getAction();
+            e24 e24Var = x34Var.P0;
+            if (action == 1) {
+                fic ficVar = (fic) e24Var;
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) ficVar.c;
+                if (ficVar.a()) {
+                    chatActivityEnterView.t4 = false;
+                    if ((!ficVar.a || yVelocity < gl.M(200.0f)) && (ficVar.a || yVelocity > gl.M(-200.0f))) {
+                        boolean z = ficVar.a;
+                        float f2 = chatActivityEnterView.r4;
+                        if (!z ? f2 < 0.4f : f2 > 0.6f) {
+                            chatActivityEnterView.a2(z, true, true, true);
                         }
-                        f24Var.getClass();
-                        p(size, i);
                     }
+                    chatActivityEnterView.a2(!ficVar.a, true, true, true);
                 }
-            } else if (arrayList.isEmpty()) {
-                f();
-            }
-        } else {
-            f();
-        }
-        if (z4) {
-            return;
-        }
-        if (d04Var.getAdapter() != this) {
-            d04Var.setAdapter(this);
-        }
-        if (z2 && !TextUtils.isEmpty(str) && TextUtils.isEmpty(str2)) {
-            a34Var.j0.g1(0, 0);
-            a34Var.D(2);
-        }
-    }
-
-    public final void F(final String str, final String str2, final boolean z, final boolean z2, final boolean z3) {
-        a34 a34Var = this.M;
-        HashMap hashMap = a34Var.m0;
-        d04 d04Var = a34Var.i0;
-        f04 f04Var = a34Var.p0;
-        int i = a34Var.d1;
-        int i2 = this.h;
-        if (i2 != 0) {
-            if (i2 >= 0) {
-                ConnectionsManager.getInstance(i).cancelRequest(this.h, true);
-            }
-            this.h = 0;
-        }
-        this.x = str;
-        this.w = z2;
-        h24 h24Var = this.e;
-        if (h24Var != null) {
-            h24Var.a(z2);
-        }
-        TLObject c2 = ef7.s1(i).c2(ef7.s1(i).p3);
-        boolean z4 = c2 instanceof TLRPC.User;
-        boolean z5 = this.d;
-        if (!z4) {
-            if (z) {
-                if (!this.G) {
-                    this.G = true;
-                    TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername = new TLRPC.TL_contacts_resolveUsername();
-                    tL_contacts_resolveUsername.username = ef7.s1(i).p3;
-                    ConnectionsManager.getInstance(i).sendRequest(tL_contacts_resolveUsername, new ye(this, (byte) 24));
-                }
-                if (z5) {
-                    return;
-                }
-                f04Var.d(true);
-                return;
-            }
-            return;
-        }
-        if (!z5 && TextUtils.isEmpty(str2)) {
-            f04Var.d(true);
-        }
-        this.n = (TLRPC.User) c2;
-        final String r = se4.r("gif_search_", str, "_", str2);
-        RequestDelegate requestDelegate = new RequestDelegate() { // from class: d24
-            @Override // org.telegram.tgnet.RequestDelegate
-            public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-                final f24 f24Var = f24.this;
-                final String str3 = str;
-                final String str4 = str2;
-                final boolean z6 = z;
-                final boolean z7 = z2;
-                final boolean z8 = z3;
-                final String str5 = r;
-                hl.d3(new Runnable() { // from class: e24
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        f24.this.E(str3, str4, z6, z7, z8, str5, tLObject);
-                    }
-                });
-            }
-        };
-        if (!z3 && !z5 && z2 && TextUtils.isEmpty(str2)) {
-            this.y.clear();
-            this.E.clear();
-            if (d04Var.getAdapter() != this) {
-                d04Var.setAdapter(this);
-            }
-            f();
-            a34Var.j0.g1(0, 0);
-            a34Var.D(2);
-        }
-        if (z3 && hashMap.containsKey(r)) {
-            E(str, str2, z, z2, true, r, (TLObject) hashMap.get(r));
-            return;
-        }
-        if (a34Var.l0.a.contains(r)) {
-            return;
-        }
-        if (z3) {
-            this.h = -1;
-            uh7.a0(i).N(r, requestDelegate);
-            return;
-        }
-        TLRPC.TL_messages_getInlineBotResults tL_messages_getInlineBotResults = new TLRPC.TL_messages_getInlineBotResults();
-        if (str == null) {
-            str = "";
-        }
-        tL_messages_getInlineBotResults.query = str;
-        tL_messages_getInlineBotResults.bot = ef7.s1(i).q1(this.n);
-        tL_messages_getInlineBotResults.offset = str2;
-        tL_messages_getInlineBotResults.peer = new TLRPC.TL_inputPeerEmpty();
-        this.h = ConnectionsManager.getInstance(i).sendRequest(tL_messages_getInlineBotResults, requestDelegate);
-    }
-
-    public final void G(String str, boolean z) {
-        a34 a34Var = this.M;
-        d04 d04Var = a34Var.i0;
-        int i = a34Var.d1;
-        if (this.d) {
-            return;
-        }
-        int i2 = this.h;
-        if (i2 != 0) {
-            if (i2 >= 0) {
-                ConnectionsManager.getInstance(i).cancelRequest(this.h, true);
-            }
-            this.h = 0;
-        }
-        this.w = false;
-        h24 h24Var = this.e;
-        if (h24Var != null) {
-            h24Var.a(false);
-        }
-        hy3 hy3Var = this.F;
-        if (hy3Var != null) {
-            hl.r(hy3Var);
-        }
-        if (!TextUtils.isEmpty(str)) {
-            String lowerCase = str.toLowerCase();
-            this.x = lowerCase;
-            if (TextUtils.isEmpty(lowerCase)) {
-                return;
-            }
-            hy3 hy3Var2 = new hy3(this, str, (byte) 7);
-            this.F = hy3Var2;
-            hl.e3(hy3Var2, z ? 300L : 0L);
-            return;
-        }
-        this.x = null;
-        if (this.L) {
-            F("", "", true, true, true);
-            return;
-        }
-        int currentPosition = a34Var.q0.getCurrentPosition();
-        if (currentPosition != a34Var.s0 && currentPosition != a34Var.t0) {
-            H((String) ef7.s1(i).y3.get(currentPosition - a34Var.u0));
-            return;
-        }
-        xa9 adapter = d04Var.getAdapter();
-        f24 f24Var = a34Var.o0;
-        if (adapter != f24Var) {
-            d04Var.setAdapter(f24Var);
-        }
-    }
-
-    public final void H(String str) {
-        if (this.w && TextUtils.equals(this.x, str)) {
-            this.M.j0.g1(0, 0);
-        } else {
-            F(str, "", true, true, true);
-        }
-    }
-
-    public final void I() {
-        this.J = -1;
-        this.K = -1;
-        this.H = 0;
-        boolean z = this.d;
-        if (z) {
-            this.H = this.I;
-        }
-        ArrayList arrayList = this.y;
-        if (arrayList.isEmpty()) {
-            if (z) {
-                return;
-            }
-            this.H++;
-            return;
-        }
-        if (z && this.I > 0) {
-            int i = this.H;
-            this.H = i + 1;
-            this.J = i;
-        }
-        int i2 = this.H;
-        this.K = i2;
-        this.H = arrayList.size() + i2;
-    }
-
-    @Override // xa9
-    public final int b() {
-        return this.H;
-    }
-
-    @Override // xa9
-    public final int d(int i) {
-        return this.d ? i == this.J ? 2 : 0 : this.y.isEmpty() ? 3 : 0;
-    }
-
-    @Override // xa9
-    public final void f() {
-        int i;
-        a34 a34Var = this.M;
-        d04 d04Var = a34Var.i0;
-        if (this.d && (i = this.f) != 0) {
-            if (i == Integer.MAX_VALUE) {
-                this.I = a34Var.j1.size();
             } else {
-                g24 g24Var = a34Var.j0;
-                if (d04Var.getMeasuredWidth() != 0) {
-                    int measuredWidth = d04Var.getMeasuredWidth();
-                    int i2 = g24Var.J;
-                    int M = hl.M(100.0f);
-                    this.I = 0;
-                    int size = a34Var.j1.size();
-                    int i3 = i2;
-                    int i4 = 0;
-                    int i5 = 0;
-                    for (int i6 = 0; i6 < size; i6++) {
-                        TLRPC.Document document = (TLRPC.Document) a34Var.j1.get(i6);
-                        jqa A1 = b84.A1(g24Var.D1(document, document.attributes));
-                        int min = Math.min(i2, (int) Math.floor((((A1.a / A1.b) * M) / measuredWidth) * i2));
-                        if (i3 < min) {
-                            this.I += i4;
-                            i5++;
-                            if (i5 == i) {
-                                break;
-                            }
-                            i3 = i2;
-                            i4 = 0;
-                        }
-                        i4++;
-                        i3 -= min;
-                    }
-                    if (i5 < i) {
-                        this.I += i4;
-                    }
+                fic ficVar2 = (fic) e24Var;
+                ChatActivityEnterView chatActivityEnterView2 = (ChatActivityEnterView) ficVar2.c;
+                if (chatActivityEnterView2.m4) {
+                    chatActivityEnterView2.t4 = false;
+                    chatActivityEnterView2.a2(ficVar2.a, true, false, true);
                 }
             }
-        }
-        I();
-        super.f();
-    }
-
-    @Override // xa9
-    public final void t(ub9 ub9Var, int i) {
-        if (ub9Var.f != 0) {
-            return;
-        }
-        gx2 gx2Var = (gx2) ub9Var.a;
-        int i2 = this.K;
-        if (i2 >= 0 && i >= i2) {
-            gx2Var.e((TLRPC.BotInlineResult) this.y.get(i - i2), this.n, true, false, false, true);
-            return;
-        }
-        TLRPC.Document document = (TLRPC.Document) this.M.j1.get(i);
-        gx2Var.getClass();
-        gx2Var.d(0, "gif" + document, document);
-    }
-
-    @Override // xa9
-    public final ub9 x(ViewGroup viewGroup, int i) {
-        View view;
-        if (i != 0) {
-            a34 a34Var = this.M;
-            if (i == 1) {
-                view = new View(a34Var.getContext());
-                view.setLayoutParams(new gb9(-1, a34Var.c1));
-            } else if (i != 2) {
-                gb9 gb9Var = new gb9(-1, -2);
-                view = this.e;
-                view.setLayoutParams(gb9Var);
-            } else {
-                p7b p7bVar = new p7b(this.c, false, false, a34Var.a2, a34Var.j2);
-                p7bVar.a(0, xd6.M0(2131750791, null));
-                gb9 gb9Var2 = new gb9(-1, -2);
-                ((ViewGroup.MarginLayoutParams) gb9Var2).topMargin = hl.M(2.5f);
-                ((ViewGroup.MarginLayoutParams) gb9Var2).bottomMargin = hl.M(5.5f);
-                p7bVar.setLayoutParams(gb9Var2);
-                view = p7bVar;
-            }
+            this.y0 = true;
+            this.C0 = false;
+            this.B0 = false;
         } else {
-            gx2 gx2Var = new gx2(this.c);
-            gx2Var.setIsKeyboard(true);
-            gx2Var.setCanPreviewGif(true);
-            view = gx2Var;
+            e24 e24Var2 = x34Var.P0;
+            int round = Math.round(motionEvent.getRawY() - this.A0);
+            fic ficVar3 = (fic) e24Var2;
+            ChatActivityEnterView chatActivityEnterView3 = (ChatActivityEnterView) ficVar3.c;
+            if (ficVar3.a()) {
+                Point point = gl.q;
+                int max = Math.max(Math.min(round + ficVar3.b, 0), -(chatActivityEnterView3.s4 - (point.x > point.y ? chatActivityEnterView3.n3 : chatActivityEnterView3.m3)));
+                if (chatActivityEnterView3.I7 == null) {
+                    float f3 = max;
+                    chatActivityEnterView3.V0.setTranslationY(f3);
+                    chatActivityEnterView3.setTranslationY(f3);
+                }
+                chatActivityEnterView3.r4 = max / (-(chatActivityEnterView3.s4 - r4));
+                chatActivityEnterView3.b2.invalidate();
+            }
         }
-        return new ba9(view);
+        cancelLongPress();
+        return true;
     }
 }

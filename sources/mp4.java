@@ -1,93 +1,70 @@
 // default package
 
-import java.util.List;
+import android.content.Context;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import java.util.WeakHashMap;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class mp4 {
-    public int A;
-    public int B;
-    public int C;
-    public int D;
-    public float E;
-    public int F;
-    public boolean G;
-    public float H;
-    public byte[] I;
-    public int J;
-    public lm2 K;
-    public int L;
-    public int M;
-    public int N;
-    public int O;
-    public int P;
-    public int Q;
-    public int R;
-    public int S;
-    public int T;
-    public int U;
-    public int V;
-    public int W;
-    public String a;
-    public String b;
-    public sq5 c;
-    public String d;
-    public int e;
-    public int f;
-    public float g;
-    public int h;
-    public int i;
-    public int j;
-    public String k;
-    public fi7 l;
-    public String m;
-    public boolean n;
-    public long o;
-    public String p;
-    public int q;
-    public String r;
-    public String s;
-    public int t;
-    public int u;
-    public List v;
-    public ur3 w;
-    public long x;
-    public boolean y;
-    public int z;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class mp4 extends FrameLayout {
+    public final hn a;
+    public final hn b;
 
-    public mp4() {
-        qq5 qq5Var = sq5.b;
-        this.c = yc9.e;
-        this.g = -1.0f;
-        this.i = -1;
-        this.j = -1;
-        this.t = -1;
-        this.u = -1;
-        this.x = Long.MAX_VALUE;
-        this.z = -1;
-        this.A = -1;
-        this.B = -1;
-        this.C = -1;
-        this.D = -1;
-        this.E = -1.0f;
-        this.H = 1.0f;
-        this.J = -1;
-        this.L = -1;
-        this.M = -1;
-        this.N = -1;
-        this.O = -1;
-        this.P = -1;
-        this.S = -1;
-        this.T = 1;
-        this.U = -1;
-        this.V = -1;
-        this.W = 0;
-        this.h = 0;
-        this.n = false;
+    public mp4(Context context) {
+        super(context);
+        hn hnVar = new hn(context, true, true, false);
+        this.a = hnVar;
+        hnVar.setTextSize(gl.M(15.0f));
+        hnVar.setTypeface(gl.o());
+        int i = ctb.L6;
+        aub.U(hnVar, i, null);
+        hnVar.setGravity(ve6.a0 ? 5 : 3);
+        addView(hnVar, uxe.d(-1, 20.0f, (ve6.a0 ? 5 : 3) | 80, 21.0f, 15.0f, 21.0f, 2.0f));
+        hn hnVar2 = new hn(context, true, true, true);
+        this.b = hnVar2;
+        hnVar2.b(0.45f, 250L, q53.h);
+        hnVar2.setTextSize(gl.M(15.0f));
+        aub.U(hnVar2, i, null);
+        hnVar2.setGravity(ve6.a0 ? 3 : 5);
+        addView(hnVar2, uxe.d(-2, 20.0f, (ve6.a0 ? 3 : 5) | 80, 21.0f, 15.0f, 21.0f, 2.0f));
+        WeakHashMap weakHashMap = lmc.a;
+        new zlc(R.id.tag_accessibility_heading, Boolean.class, 0, 28, (byte) 2).a(this, Boolean.TRUE);
     }
 
-    public final void a(float f) {
-        u0f.f(f == -1.0f || f > 0.0f);
-        this.E = f;
+    public final void a(String str, Runnable runnable) {
+        boolean z = !ve6.a0;
+        hn hnVar = this.b;
+        hnVar.c(str, z, true);
+        hnVar.setOnClickListener(new im3(runnable, (byte) 2));
+    }
+
+    public final void b(String str, boolean z) {
+        boolean z2;
+        hn hnVar = this.a;
+        if (z) {
+            hnVar.a();
+            if (!ve6.a0) {
+                z2 = true;
+                hnVar.c(str, z2, true);
+            }
+        }
+        z2 = false;
+        hnVar.c(str, z2, true);
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.TextView");
+        accessibilityNodeInfo.setText(this.a.getText());
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
     }
 }

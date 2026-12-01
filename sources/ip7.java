@@ -1,64 +1,37 @@
 // default package
 
-import android.net.Uri;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import org.telegram.ui.o;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ip7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ np7 b;
-    public final /* synthetic */ String c;
+    public final /* synthetic */ gq7 b;
+    public final /* synthetic */ int c;
 
-    public /* synthetic */ ip7(np7 np7Var, String str, byte b) {
+    public /* synthetic */ ip7(gq7 gq7Var, int i, byte b) {
         this.a = b;
-        this.b = np7Var;
-        this.c = str;
+        this.b = gq7Var;
+        this.c = i;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        switch (this.a) {
+        cq7 cq7Var;
+        byte b = this.a;
+        int i = this.c;
+        gq7 gq7Var = this.b;
+        switch (b) {
             case 0:
-                n01.u(this.b.a.getParentActivity(), "tel:".concat(this.c));
+                if (!gq7Var.h && (cq7Var = gq7Var.b[i].f) != null) {
+                    cq7Var.post(new ip7(gq7Var, i, (byte) 2));
+                    break;
+                }
                 break;
             case 1:
-                np7 np7Var = this.b;
-                hl.g(this.c);
-                e31.b0(np7Var.a).i(xd6.M0(2131747014, null)).j();
-                break;
-            case 2:
-                n01.u(this.b.a.getParentActivity(), "tel:".concat(this.c));
-                break;
-            case 3:
-                np7 np7Var2 = this.b;
-                hl.g(this.c);
-                e31.b0(np7Var2.a).i(xd6.M0(2131747014, null)).j();
-                break;
-            case 4:
-                this.b.a.presentFragment(new kyc(this.c));
-                break;
-            case 5:
-                np7 np7Var3 = this.b;
-                String str = this.c;
-                String str2 = np7Var3.a().l4.P1.f;
-                if (TextUtils.isEmpty(str2)) {
-                    str2 = "https://tonviewer.com/";
-                } else if (!str2.endsWith("/")) {
-                    str2 = str2.concat("/");
-                }
-                n01.w(np7Var3.a.getParentActivity(), str2 + Uri.encode(str), false);
-                break;
-            case 6:
-                n01.u(this.b.a.getParentActivity(), "https://fragment.com/username/".concat(this.c));
+                gq7Var.Q0(i);
+                gq7Var.O0(i);
                 break;
             default:
-                np7 np7Var4 = this.b;
-                String str3 = this.c;
-                ep7 ep7Var = np7Var4.a;
-                o.c(str3, ep7Var.getCurrentAccount(), (FrameLayout) ep7Var.getFragmentView(), null, np7Var4.b);
+                gq7Var.O0(i);
                 break;
         }
     }

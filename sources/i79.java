@@ -1,51 +1,48 @@
 // default package
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class i79 implements ngc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ w79 b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public abstract class i79 {
+    public static final String a;
 
-    public /* synthetic */ i79(w79 w79Var, byte b) {
-        this.a = b;
-        this.b = w79Var;
+    static {
+        String str = jhc.a;
+        a = "0";
     }
 
-    @Override // ngc
-    public final void a(Object obj) {
-        byte b = this.a;
-        w79 w79Var = this.b;
-        View view = (View) obj;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = w79Var.d;
-                w79Var.b.getClass();
-                int S = RecyclerView.S(view);
-                if (S >= 0 && S < arrayList.size() && (view instanceof u79)) {
-                    ((u79) view).f(((m79) arrayList.get(S)).c, true);
-                    break;
-                }
-                break;
-            default:
-                if (view instanceof u79) {
-                    u79 u79Var = (u79) view;
-                    t79 t79Var = u79Var.b;
-                    u79Var.O = false;
-                    t79Var.setAlpha(1.0f);
-                    if (!w79Var.O0) {
-                        u79Var.c();
-                        break;
-                    } else {
-                        t79Var.setScaleX(u79Var.J * (u79Var.x ? 0.76f : 1.0f));
-                        t79Var.setScaleY(u79Var.J * (u79Var.x ? 0.76f : 1.0f));
-                        break;
-                    }
-                }
-                break;
+    public static i79 a(Bundle bundle) {
+        String str = a;
+        int i = bundle.getInt(str, -1);
+        if (i == 0) {
+            String str2 = vi5.d;
+            x1f.f(bundle.getInt(str, -1) == 0);
+            return bundle.getBoolean(vi5.d, false) ? new vi5(bundle.getBoolean(vi5.e, false)) : new vi5();
         }
+        if (i == 1) {
+            String str3 = db8.c;
+            x1f.f(bundle.getInt(str, -1) == 1);
+            float f = bundle.getFloat(db8.c, -1.0f);
+            return f == -1.0f ? new db8() : new db8(f);
+        }
+        if (i == 2) {
+            String str4 = e0b.d;
+            x1f.f(bundle.getInt(str, -1) == 2);
+            int i2 = bundle.getInt(e0b.d, 5);
+            float f2 = bundle.getFloat(e0b.e, -1.0f);
+            return f2 == -1.0f ? new e0b(i2) : new e0b(i2, f2);
+        }
+        if (i != 3) {
+            ue6.j(mm9.j(i, "Unknown RatingType: "));
+            return null;
+        }
+        String str5 = mwb.d;
+        x1f.f(bundle.getInt(str, -1) == 3);
+        return bundle.getBoolean(mwb.d, false) ? new mwb(bundle.getBoolean(mwb.e, false)) : new mwb();
     }
+
+    public abstract boolean b();
+
+    public abstract Bundle c();
 }

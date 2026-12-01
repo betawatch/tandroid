@@ -1,36 +1,26 @@
 // default package
 
 import android.app.Activity;
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class iq1 extends FrameLayout {
-    public final /* synthetic */ cv1 a;
+public final class iq1 extends ab2 {
+    public final /* synthetic */ ov1 N;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public iq1(cv1 cv1Var, Activity activity) {
-        super(activity);
-        this.a = cv1Var;
+    public iq1(ov1 ov1Var, Activity activity, int i, TLRPC.Document document, ysb ysbVar) {
+        super(activity, i, document, ysbVar);
+        this.N = ov1Var;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0) {
-            this.a.L5(true);
-        }
-        return super.dispatchKeyEvent(keyEvent);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int min = Math.min(View.MeasureSpec.getSize(i2), hl.M(300.0f));
-        if (min == 0) {
-            min = hl.M(300.0f);
-        }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(min, TLObject.FLAG_31));
+    @Override // android.widget.LinearLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        float y = getY();
+        ov1 ov1Var = this.N;
+        float y2 = ov1Var.g1.getY() + y;
+        this.K = ov1Var.m1.getBackgroundSizeY();
+        this.J = y2;
     }
 }

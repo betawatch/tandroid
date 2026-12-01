@@ -1,196 +1,33 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class y78 implements fd, x41 {
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class y78 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ t98 b;
+    public final /* synthetic */ j88 b;
 
-    public /* synthetic */ y78(t98 t98Var, byte b) {
+    public /* synthetic */ y78(j88 j88Var, byte b) {
         this.a = b;
-        this.b = t98Var;
+        this.b = j88Var;
     }
 
-    @Override // x41
-    public final void h(int i) {
-        if (i == 0) {
-            this.b.J0();
-        }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r14v10 */
-    /* JADX WARN: Type inference failed for: r14v3 */
-    /* JADX WARN: Type inference failed for: r14v4 */
-    /* JADX WARN: Type inference failed for: r14v6 */
-    /* JADX WARN: Type inference failed for: r14v7, types: [org.telegram.tgnet.TLRPC$UserFull] */
-    /* JADX WARN: Type inference failed for: r14v9 */
-    /* JADX WARN: Type inference failed for: r5v20, types: [java.util.ArrayList] */
-    /* JADX WARN: Type inference failed for: r5v21, types: [java.util.ArrayList] */
-    /* JADX WARN: Type inference failed for: r5v8, types: [uh7] */
-    /* JADX WARN: Type inference failed for: r8v10 */
-    /* JADX WARN: Type inference failed for: r8v11 */
-    /* JADX WARN: Type inference failed for: r8v12, types: [java.lang.Object, org.telegram.tgnet.tl.TL_stories$PeerStories] */
-    /* JADX WARN: Type inference failed for: r8v17 */
-    /* JADX WARN: Type inference failed for: r8v6 */
-    /* JADX WARN: Type inference failed for: r8v7 */
-    @Override // fd
-    public final void u(id idVar, int i) {
-        TLRPC.ChatFull chatFull;
-        ?? r8;
-        ?? r14;
-        TL_stories.StoryItem storyItem;
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        t98 t98Var = this.b;
+        j88 j88Var = this.b;
         switch (b) {
             case 0:
-                s98 s98Var = t98Var.E1;
-                TLRPC.ChatFull chatFull2 = null;
-                if (s98Var.f && (storyItem = s98Var.a) != null) {
-                    TLRPC.MessageMedia messageMedia = storyItem.media;
-                    if (messageMedia instanceof TLRPC.TL_messageMediaVideoStream) {
-                        TLRPC.InputGroupCall inputGroupCall = ((TLRPC.TL_messageMediaVideoStream) messageMedia).call;
-                        fc6 fc6Var = fc6.N;
-                        if (fc6Var != null && fc6Var.i(inputGroupCall)) {
-                            fc6.N.h();
-                            if (fc6.N != null) {
-                                fc6.N = null;
-                                lq7.f(t98Var.s2).k(lq7.F2, Long.valueOf(fc6.N.j()));
-                            }
-                        }
-                    }
-                }
-                TL_stories.StoryItem storyItem2 = s98Var.a;
-                if (storyItem2 instanceof l9b) {
-                    m9b m9bVar = ((l9b) storyItem2).a;
-                    TLRPC.MessageMedia messageMedia2 = storyItem2.media;
-                    m9bVar.getClass();
-                    m9bVar.F(new ArrayList(Arrays.asList(messageMedia2)));
-                } else if (storyItem2 != null) {
-                    t98 t98Var2 = s98Var.k;
-                    z9b z9bVar = t98Var2.I1;
-                    long j = t98Var2.r1;
-                    ik6 ik6Var = z9bVar.i;
-                    int i2 = z9bVar.a;
-                    if (!(storyItem2 instanceof TL_stories.TL_storyItemDeleted)) {
-                        int i3 = 0;
-                        while (i3 < 2) {
-                            if (i3 == 0) {
-                                TLRPC.ChatFull chatFull3 = chatFull2;
-                                chatFull = chatFull3;
-                                r8 = (TL_stories.PeerStories) ik6Var.f(j);
-                                r14 = chatFull3;
-                            } else if (j >= 0) {
-                                TLRPC.UserFull Y1 = ef7.s1(i2).Y1(j);
-                                if (Y1 != null) {
-                                    r14 = Y1;
-                                    r8 = Y1.stories;
-                                    chatFull = chatFull2;
-                                } else {
-                                    chatFull = chatFull2;
-                                    r14 = Y1;
-                                    r8 = chatFull;
-                                }
-                            } else {
-                                TLRPC.ChatFull N0 = ef7.s1(i2).N0(-j);
-                                if (N0 != null) {
-                                    chatFull = N0;
-                                    r8 = N0.stories;
-                                    r14 = chatFull2;
-                                } else {
-                                    TLRPC.ChatFull chatFull4 = chatFull2;
-                                    chatFull = N0;
-                                    r8 = chatFull4;
-                                    r14 = chatFull4;
-                                }
-                            }
-                            if (r8 != 0) {
-                                int i4 = 0;
-                                while (true) {
-                                    if (i4 < r8.stories.size()) {
-                                        if (r8.stories.get(i4).id == storyItem2.id) {
-                                            r8.stories.remove(i4);
-                                            if (r8.stories.size() == 0) {
-                                                if (!z9bVar.L(j)) {
-                                                    ik6Var.l(j);
-                                                    z9bVar.g.remove(r8);
-                                                    z9bVar.h.remove(r8);
-                                                }
-                                                if (j > 0) {
-                                                    TLRPC.User X1 = ef7.s1(i2).X1(Long.valueOf(j));
-                                                    if (X1 != null) {
-                                                        X1.stories_unavailable = true;
-                                                    }
-                                                } else {
-                                                    TLRPC.Chat M0 = ef7.s1(i2).M0(Long.valueOf(-j));
-                                                    if (M0 != null) {
-                                                        M0.stories_unavailable = true;
-                                                    }
-                                                }
-                                            }
-                                        } else {
-                                            i4++;
-                                        }
-                                    }
-                                }
-                            }
-                            if (chatFull != null) {
-                                uh7.a0(i2).P1(chatFull, false);
-                            }
-                            if (r14 != 0) {
-                                uh7.a0(i2).l2(r14, false);
-                            }
-                            i3++;
-                            chatFull2 = null;
-                        }
-                        TL_stories.TL_stories_deleteStories tL_stories_deleteStories = new TL_stories.TL_stories_deleteStories();
-                        tL_stories_deleteStories.peer = ef7.s1(i2).j1(j);
-                        tL_stories_deleteStories.id.add(Integer.valueOf(storyItem2.id));
-                        ConnectionsManager.getInstance(i2).sendRequest(tL_stories_deleteStories, new d9b(z9bVar, (byte) 3));
-                        kab kabVar = z9bVar.k;
-                        kabVar.b.a.c(new iab(kabVar, j, storyItem2.id, (byte) 0));
-                        lq7.f(i2).k(lq7.y5, new Object[0]);
-                        ef7.s1(i2).B();
-                        z9bVar.n0(j, Arrays.asList(storyItem2));
-                    }
-                } else {
-                    y9b y9bVar = s98Var.b;
-                    if (y9bVar != null) {
-                        y9bVar.a();
-                    }
-                }
-                t98Var.h1();
-                if (!t98Var.A1 || t98Var.q1 != 0) {
-                    int i5 = t98Var.z1;
-                    int i6 = t98Var.q1;
-                    if (i5 >= i6) {
-                        t98Var.z1 = i6 - 1;
-                    } else if (i5 < 0) {
-                        t98Var.z1 = 0;
-                    }
-                    t98Var.c1(false);
-                    jgb jgbVar = t98Var.z0;
-                    if (jgbVar != null) {
-                        jgbVar.m();
-                        break;
-                    }
-                } else {
-                    ((agb) t98Var.G1).j();
+                if (j88Var.H) {
+                    j88Var.b.invalidate();
                     break;
                 }
                 break;
+            case 1:
+                j88Var.h();
+                break;
             default:
-                m88 m88Var = t98Var.R1;
-                if (m88Var != null) {
-                    m88Var.G();
-                    break;
-                }
+                int i = j88.r0;
+                j88Var.h();
                 break;
         }
     }

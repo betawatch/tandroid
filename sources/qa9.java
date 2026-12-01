@@ -1,10 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public abstract class qa9 extends xa9 {
-    public boolean D(ub9 ub9Var) {
-        int i = ub9Var.f;
-        return i == 0 || i == 2;
+public final class qa9 {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+
+    public qa9(float f, float f2, float f3, float f4) {
+        this.a = f;
+        this.b = f2;
+        this.c = f3;
+        this.d = f4;
     }
 }

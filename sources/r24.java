@@ -1,35 +1,50 @@
 // default package
 
-import android.content.Context;
 import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class r24 extends s6b {
-    public final /* synthetic */ byte P;
+public final class r24 extends cz7 {
+    public final /* synthetic */ x34 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ r24(Context context, boolean z, trb trbVar, byte b) {
-        super(trbVar, context, z);
-        this.P = b;
+    public r24(x34 x34Var) {
+        this.c = x34Var;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.P) {
-            case 0:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.M(82.0f), TLObject.FLAG_30));
-                break;
-            case 1:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.M(82.0f), TLObject.FLAG_30));
-                break;
-            case 2:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.M(82.0f), TLObject.FLAG_30));
-                break;
-            default:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.M(82.0f), TLObject.FLAG_30));
-                break;
+    @Override // cz7
+    public final void a(hnc hncVar, Object obj) {
+        hncVar.removeView((View) obj);
+    }
+
+    @Override // cz7
+    public final int b() {
+        return this.c.e.size();
+    }
+
+    @Override // cz7
+    public final CharSequence d(int i) {
+        if (i == 0) {
+            return ve6.M0(2131751153, null);
         }
+        if (i == 1) {
+            return ve6.M0(2131754875, null);
+        }
+        if (i != 2) {
+            return null;
+        }
+        return ve6.M0(2131754751, null);
+    }
+
+    @Override // cz7
+    public final Object e(hnc hncVar, int i) {
+        FrameLayout frameLayout = ((t34) this.c.e.get(i)).b;
+        hncVar.addView(frameLayout);
+        return frameLayout;
+    }
+
+    @Override // cz7
+    public final boolean f(View view, Object obj) {
+        return view == obj;
     }
 }

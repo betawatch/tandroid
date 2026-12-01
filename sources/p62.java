@@ -1,193 +1,99 @@
 // default package
 
-import android.text.SpannableString;
-import android.view.KeyEvent;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.messenger.camera.CameraView;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class p62 implements b24 {
-    public final /* synthetic */ h72 a;
+public final class p62 extends CameraView {
+    public final az a;
+    public boolean b;
+    public final /* synthetic */ ChatAttachAlertPhotoLayout c;
 
-    public p62(h72 h72Var) {
-        this.a = h72Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public p62(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, Context context, boolean z, boolean z2) {
+        super(context, z, z2);
+        this.c = chatAttachAlertPhotoLayout;
+        this.a = new az((byte) 5);
     }
 
-    @Override // b24
-    public final boolean A() {
-        return false;
-    }
-
-    @Override // b24
-    public final long a() {
-        return 0L;
-    }
-
-    @Override // b24
-    public final boolean b() {
-        return false;
-    }
-
-    @Override // b24
-    public final boolean c() {
-        return false;
-    }
-
-    @Override // b24
-    public final int f() {
-        return 0;
-    }
-
-    @Override // b24
-    public final boolean h() {
-        return false;
-    }
-
-    @Override // b24
-    public final void j(int i) {
-        boolean z = i != 0;
-        h72 h72Var = this.a;
-        h72Var.i1 = z;
-        h72Var.b.o3.requestLayout();
-    }
-
-    @Override // b24
-    public final boolean k() {
-        return false;
-    }
-
-    @Override // b24
-    public final boolean l() {
-        EditTextBoldCursor editField;
-        kl8 kl8Var = this.a.h1;
-        if (kl8Var == null || (editField = kl8Var.getEditField()) == null) {
-            return false;
-        }
-        editField.dispatchKeyEvent(new KeyEvent(0, 67));
-        return true;
-    }
-
-    @Override // b24
-    public final void m(String str) {
-        EditTextBoldCursor editField;
-        kl8 kl8Var = this.a.h1;
-        if (kl8Var == null || (editField = kl8Var.getEditField()) == null) {
+    @Override // org.telegram.messenger.camera.CameraView, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        RectF rectF;
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.c;
+        j22 j22Var = chatAttachAlertPhotoLayout.d;
+        if (gl.m0) {
             return;
         }
-        int selectionEnd = editField.getSelectionEnd();
-        if (selectionEnd < 0) {
-            selectionEnd = 0;
-        }
-        try {
-            CharSequence m = bw3.m(str, editField.getPaint().getFontMetricsInt(), false, null, 0);
-            editField.setText(editField.getText().insert(selectionEnd, m));
-            int length = selectionEnd + m.length();
-            editField.setSelection(length, length);
-        } catch (Exception e) {
-            ed4.g(e, true);
-        }
-    }
-
-    @Override // b24
-    public final void n() {
-        h72 h72Var = this.a;
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, h72Var.a, h72Var.getContext());
-        String M0 = xd6.M0(2131752025, null);
-        id idVar = alertDialog$Builder.a;
-        idVar.S = M0;
-        idVar.U = xd6.M0(2131752026, null);
-        alertDialog$Builder.j(xd6.M0(2131752056, null), new ce1(this, (byte) 19));
-        alertDialog$Builder.g(xd6.M0(2131752562, null), null);
-        alertDialog$Builder.o();
-    }
-
-    @Override // b24
-    public final float o() {
-        return 0.0f;
-    }
-
-    @Override // b24
-    public final void w(long j, TLRPC.Document document, String str, boolean z) {
-        EditTextBoldCursor editField;
-        kl8 kl8Var = this.a.h1;
-        if (kl8Var == null || (editField = kl8Var.getEditField()) == null) {
+        if (this.b || (!chatAttachAlertPhotoLayout.p0 && chatAttachAlertPhotoLayout.n0)) {
+            super.dispatchDraw(canvas);
             return;
         }
-        int selectionEnd = editField.getSelectionEnd();
-        if (selectionEnd < 0) {
-            selectionEnd = 0;
+        float translationY = (j22Var.d.getTranslationY() + j22Var.P1[1]) - getTranslationY();
+        zb1 zb1Var = j22Var.G4;
+        int min = (int) Math.min(translationY - (zb1Var != null ? zb1Var.d() + gl.M(8.0f) : 0.0f), getMeasuredHeight());
+        boolean z = chatAttachAlertPhotoLayout.p0;
+        if (z) {
+            rectF = gl.P;
+            rectF.set(of4.A(1.0f, chatAttachAlertPhotoLayout.q0, 0.0f, chatAttachAlertPhotoLayout.G1), Math.max(chatAttachAlertPhotoLayout.D1, chatAttachAlertPhotoLayout.r0(this)), chatAttachAlertPhotoLayout.F1, Math.min(gl.S1(Math.min(min, chatAttachAlertPhotoLayout.E1), getMeasuredHeight(), chatAttachAlertPhotoLayout.q0), chatAttachAlertPhotoLayout.q0(this)));
+        } else if (!z && !chatAttachAlertPhotoLayout.n0) {
+            gl.P.set(0.0f, chatAttachAlertPhotoLayout.l0, getMeasuredWidth(), Math.min(min, getMeasuredHeight()));
+            return;
+        } else {
+            rectF = gl.P;
+            rectF.set(0.0f, 0.0f, getMeasuredWidth(), Math.min(min, getMeasuredHeight()));
         }
-        try {
-            SpannableString spannableString = new SpannableString(str);
-            hm hmVar = document != null ? new hm(document, editField.getPaint().getFontMetricsInt()) : new hm(j, editField.getPaint().getFontMetricsInt());
-            hmVar.cacheType = 3;
-            spannableString.setSpan(hmVar, 0, spannableString.length(), 33);
-            editField.setText(editField.getText().insert(selectionEnd, spannableString));
-            int length = selectionEnd + spannableString.length();
-            editField.setSelection(length, length);
-        } catch (Exception e) {
-            ed4.g(e, true);
+        canvas.save();
+        canvas.clipRect(rectF);
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override // org.telegram.messenger.camera.CameraView, android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.c;
+        h31.a(chatAttachAlertPhotoLayout.e0, this.a);
+        chatAttachAlertPhotoLayout.Q.invalidate();
+    }
+
+    @Override // android.view.ViewGroup, android.view.ViewParent
+    public final void onDescendantInvalidated(View view, View view2) {
+        super.onDescendantInvalidated(view, view2);
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.c;
+        if (chatAttachAlertPhotoLayout.n0 || chatAttachAlertPhotoLayout.p0) {
+            return;
+        }
+        chatAttachAlertPhotoLayout.Q.invalidate();
+        q62 q62Var = chatAttachAlertPhotoLayout.f0;
+        if (q62Var != null) {
+            int i = q62Var.e;
+            j22 j22Var = q62Var.f.d;
+            if (i == j22Var.M4 && q62Var.i()) {
+                j22Var.e.g();
+            }
         }
     }
 
-    @Override // b24
-    public final boolean z() {
-        return this.a.i1;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        h31.h(this.c.e0);
     }
 
-    @Override // b24
-    public final void g(aac aacVar) {
+    @Override // android.view.View
+    public void setVisibility(int i) {
+        super.setVisibility(i);
+        this.c.Q.invalidate();
     }
 
-    @Override // b24
-    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override // b24
-    public final void p() {
-    }
-
-    @Override // b24
-    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override // b24
-    public final void r(int i) {
-    }
-
-    @Override // b24
-    public final void s(ArrayList arrayList) {
-    }
-
-    @Override // b24
-    public final void t() {
-    }
-
-    @Override // b24
-    public final void v() {
-    }
-
-    @Override // b24
-    public final void y(long j) {
-    }
-
-    @Override // b24
-    public final void e(Object obj, Object obj2) {
-    }
-
-    @Override // b24
-    public final void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
-    }
-
-    @Override // b24
-    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
-    }
-
-    @Override // b24
-    public final void x(View view, TLRPC.Document document, String str, Object obj, w67 w67Var, boolean z, int i) {
+    @Override // org.telegram.messenger.camera.CameraView
+    public final void showTexture(boolean z, boolean z2) {
+        super.showTexture(z, z2);
+        this.c.Q.invalidate();
     }
 }

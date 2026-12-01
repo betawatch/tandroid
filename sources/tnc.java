@@ -1,47 +1,17 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.ViewTreeObserver;
+import android.text.TextPaint;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class tnc implements ViewTreeObserver.OnPreDrawListener {
-    public final /* synthetic */ float a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ vnc c;
+public final class tnc {
+    public int a;
+    public CharSequence b;
+    public int c;
 
-    public tnc(vnc vncVar, float f, float f2) {
-        this.c = vncVar;
-        this.a = f;
-        this.b = f2;
-    }
-
-    @Override // android.view.ViewTreeObserver.OnPreDrawListener
-    public final boolean onPreDraw() {
-        vnc vncVar = this.c;
-        if (vncVar.Q) {
-            vncVar.N = false;
-            vncVar.requestLayout();
-            return false;
-        }
-        ValueAnimator valueAnimator = vncVar.e0;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(vncVar.K, 0.0f);
-        vncVar.e0 = ofFloat;
-        ofFloat.addUpdateListener(vncVar.f0);
-        vncVar.e0.setDuration(300L);
-        vncVar.e0.start();
-        float measuredWidth = this.a - ((vncVar.getMeasuredWidth() - (vncVar.getMeasuredWidth() * 0.23f)) / 2.0f);
-        float measuredHeight = this.b - ((vncVar.getMeasuredHeight() - (vncVar.getMeasuredHeight() * 0.23f)) / 2.0f);
-        vncVar.getViewTreeObserver().removeOnPreDrawListener(this);
-        vncVar.setTranslationX(measuredWidth);
-        vncVar.setTranslationY(measuredHeight);
-        vncVar.setScaleX(0.23f);
-        vncVar.setScaleY(0.23f);
-        vncVar.animate().setListener(null).cancel();
-        vncVar.animate().setListener(new mqb(this, (byte) 18)).scaleX(1.0f).scaleY(1.0f).translationX(0.0f).translationY(0.0f).alpha(1.0f).setDuration(300L).setStartDelay(0L).setInterpolator(v43.f).start();
-        return false;
+    public final int a(TextPaint textPaint) {
+        int ceil = (int) Math.ceil(lj5.h(this.b, textPaint));
+        this.c = ceil;
+        return Math.max(0, ceil);
     }
 }

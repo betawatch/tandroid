@@ -1,112 +1,38 @@
 // default package
 
-import android.os.SystemClock;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class zcf implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-
-    public /* synthetic */ zcf(xnf xnfVar, o1e o1eVar, long j) {
-        vef vefVar = vef.b;
-        this.c = xnfVar;
-        this.d = o1eVar;
-        this.b = j;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        long j = this.b;
-        Object obj = this.d;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                fdf fdfVar = (fdf) obj2;
-                iyd iydVar = (iyd) obj;
-                HashMap hashMap = fdfVar.j;
-                l2f l2fVar = l2f.f;
-                if (!hashMap.containsKey(l2fVar)) {
-                    vp2 vp2Var = new vp2((byte) 2);
-                    rgd rgdVar = new rgd();
-                    if (!vp2Var.isEmpty()) {
-                        vd8.d();
-                        throw null;
-                    }
-                    rgdVar.c = vp2Var;
-                    hashMap.put(l2fVar, rgdVar);
-                }
-                rgd rgdVar2 = (rgd) hashMap.get(l2fVar);
-                Long valueOf = Long.valueOf(j);
-                vp2 vp2Var2 = rgdVar2.c;
-                Collection collection = (Collection) vp2Var2.get(iydVar);
-                if (collection == null) {
-                    ArrayList arrayList = new ArrayList(3);
-                    if (!arrayList.add(valueOf)) {
-                        j17.c("New Collection violated the Collection spec");
-                        return;
-                    } else {
-                        rgdVar2.d++;
-                        vp2Var2.put(iydVar, arrayList);
-                    }
-                } else if (collection.add(valueOf)) {
-                    rgdVar2.d++;
-                }
-                long elapsedRealtime = SystemClock.elapsedRealtime();
-                if (fdfVar.c(l2fVar, elapsedRealtime)) {
-                    fdfVar.i.put(l2fVar, Long.valueOf(elapsedRealtime));
-                    irb.c(1, new ixd(fdfVar, (byte) 3));
+public abstract class zcf {
+    public static void a(int i, int i2) {
+        String a;
+        if (i < 0 || i >= i2) {
+            if (i < 0) {
+                a = kdf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+            } else {
+                if (i2 < 0) {
+                    ue6.j(mm9.j(i2, "negative size: "));
                     return;
                 }
-                return;
-            default:
-                xnf xnfVar = (xnf) obj2;
-                vef vefVar = vef.O1;
-                o1e o1eVar = (o1e) obj;
-                HashMap hashMap2 = xnfVar.j;
-                if (!hashMap2.containsKey(vefVar)) {
-                    vp2 vp2Var3 = new vp2((byte) 1);
-                    arf arfVar = new arf();
-                    if (!vp2Var3.isEmpty()) {
-                        vd8.d();
-                        throw null;
-                    }
-                    arfVar.c = vp2Var3;
-                    hashMap2.put(vefVar, arfVar);
-                }
-                arf arfVar2 = (arf) hashMap2.get(vefVar);
-                Long valueOf2 = Long.valueOf(j);
-                vp2 vp2Var4 = arfVar2.c;
-                Collection collection2 = (Collection) vp2Var4.get(o1eVar);
-                if (collection2 == null) {
-                    ArrayList arrayList2 = new ArrayList(3);
-                    if (!arrayList2.add(valueOf2)) {
-                        j17.c("New Collection violated the Collection spec");
-                        return;
-                    }
-                    vp2Var4.put(o1eVar, arrayList2);
-                } else {
-                    collection2.add(valueOf2);
-                }
-                long elapsedRealtime2 = SystemClock.elapsedRealtime();
-                if (xnfVar.d(vefVar, elapsedRealtime2)) {
-                    xnfVar.i.put(vefVar, Long.valueOf(elapsedRealtime2));
-                    irb.c(1, new ixd(xnfVar));
-                    return;
-                }
-                return;
+                a = kdf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+            }
+            throw new IndexOutOfBoundsException(a);
         }
     }
 
-    public /* synthetic */ zcf(fdf fdfVar, iyd iydVar, long j) {
-        this.c = fdfVar;
-        this.d = iydVar;
-        this.b = j;
+    public static void b(int i, int i2, int i3) {
+        if (i < 0 || i2 < i || i2 > i3) {
+            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? c(i, i3, "start index") : (i2 < 0 || i2 > i3) ? c(i2, i3, "end index") : kdf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
+        }
+    }
+
+    public static String c(int i, int i2, String str) {
+        if (i < 0) {
+            return kdf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+        }
+        if (i2 >= 0) {
+            return kdf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        }
+        ue6.j(mm9.j(i2, "negative size: "));
+        return null;
     }
 }

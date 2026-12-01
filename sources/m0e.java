@@ -1,49 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class m0e extends t0e {
-    public final transient int c;
-    public final transient int d;
-    public final /* synthetic */ t0e e;
+public abstract class m0e {
+    public static final g0e a;
+    public static final g0e b;
 
-    public m0e(t0e t0eVar, int i, int i2) {
-        this.e = t0eVar;
-        this.c = i;
-        this.d = i2;
-    }
-
-    @Override // java.util.List
-    public final Object get(int i) {
-        saf.a(i, this.d);
-        return this.e.get(i + this.c);
-    }
-
-    @Override // g0e
-    public final int i() {
-        return this.e.j() + this.c + this.d;
-    }
-
-    @Override // g0e
-    public final int j() {
-        return this.e.j() + this.c;
-    }
-
-    @Override // g0e
-    public final Object[] l() {
-        return this.e.l();
-    }
-
-    @Override // t0e, java.util.List
-    /* renamed from: m, reason: merged with bridge method [inline-methods] */
-    public final t0e subList(int i, int i2) {
-        saf.b(i, i2, this.d);
-        int i3 = this.c;
-        return this.e.subList(i + i3, i2 + i3);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.d;
+    static {
+        g0e g0eVar = null;
+        try {
+            g0eVar = (g0e) Class.forName("com.google.protobuf.MapFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
+        }
+        a = g0eVar;
+        b = new g0e();
     }
 }

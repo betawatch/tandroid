@@ -1,17 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import java.nio.ShortBuffer;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class s30 extends Exception {
-    public final np4 a;
+public interface s30 {
+    public static final qcf i = new qcf((byte) 18);
+    public static final mge j = new mge();
+    public static final qi5 k = new qi5(23);
+    public static final tk2 l = new tk2(27);
 
-    public s30(Exception exc, np4 np4Var) {
-        super(exc);
-        this.a = np4Var;
-    }
+    void j0(ShortBuffer shortBuffer, int i2, ShortBuffer shortBuffer2, int i3);
 
-    public s30(String str, np4 np4Var) {
-        super(str);
-        this.a = np4Var;
-    }
+    int p1(int i2, int i3, int i4);
 }

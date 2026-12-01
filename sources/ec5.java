@@ -1,50 +1,535 @@
 // default package
 
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.view.View;
-import java.util.List;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
-import org.telegram.messenger.voip.GroupCallMessage;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class ec5 extends lc3 {
-    public final /* synthetic */ gc5 F;
+public final class ec5 extends sb9 {
+    public int E;
+    public int F;
+    public int G;
+    public int H;
+    public int I;
+    public int J;
+    public int K;
+    public int L;
+    public boolean M;
+    public final /* synthetic */ jc5 N;
+    public final LaunchActivity c;
+    public int d;
+    public int e;
+    public int f;
+    public int h;
+    public int n;
+    public int r;
+    public int s;
+    public int w;
+    public int x;
+    public int y;
 
-    public ec5(gc5 gc5Var) {
-        this.F = gc5Var;
+    public ec5(jc5 jc5Var, LaunchActivity launchActivity) {
+        this.N = jc5Var;
+        this.c = launchActivity;
     }
 
-    @Override // lc3
-    public final float A(View view) {
-        return 0.6f;
+    @Override // sb9
+    public final boolean D(yc9 yc9Var) {
+        int i = yc9Var.f;
+        return (i == 3 || i == 4 || i == 5 || i == 6) ? false : true;
     }
 
-    @Override // vpa
-    public final void w(ub9 ub9Var) {
-        k89 k89Var;
-        fc5 fc5Var;
-        gc5 gc5Var = this.F;
-        dc5 dc5Var = gc5Var.T0;
-        int b = ub9Var.b();
-        List list = dc5Var.c;
-        GroupCallMessage groupCallMessage = null;
-        if (list != null && b >= 0 && b < list.size()) {
-            groupCallMessage = (GroupCallMessage) dc5Var.c.get(b);
-        }
-        if (groupCallMessage == null || (k89Var = groupCallMessage.visibleReaction) == null) {
+    public final void E() {
+        TLRPC.Chat chat;
+        TLRPC.Chat chat2;
+        jc5 jc5Var = this.N;
+        ArrayList arrayList = jc5Var.f2;
+        yd2 yd2Var = jc5Var.P2;
+        if (yd2Var == null || yd2Var.k() || jc5Var.h2) {
             return;
         }
-        View view = ub9Var.a;
-        if (!(view instanceof yb5) || (fc5Var = gc5Var.Y0) == null) {
+        this.x = -1;
+        this.y = -1;
+        this.E = -1;
+        this.J = -1;
+        this.K = -1;
+        this.L = -1;
+        this.G = 0;
+        this.M = jc5Var.P2.d.h(a87.B1(jc5Var.q2)) >= 0;
+        if (jc5Var.b1()) {
+            int i = this.G;
+            this.G = i + 1;
+            this.L = i;
+        }
+        int i2 = this.G;
+        this.H = i2;
+        int size = arrayList.size() + i2;
+        this.G = size;
+        this.I = size;
+        if (arrayList.size() > 0) {
+            int i3 = this.G;
+            this.G = i3 + 1;
+            this.J = i3;
+        }
+        if (!arrayList.isEmpty() && jc5Var.B0() && jc5Var.P2.b.participants_count > fg7.s1(jc5Var.j1.a).l4.V0.f()) {
+            int i4 = this.G;
+            this.G = i4 + 1;
+            this.K = i4;
+        }
+        int i5 = this.G;
+        this.d = i5;
+        int size2 = jc5Var.P2.g.size() + i5;
+        this.G = size2;
+        this.e = size2;
+        if (jc5Var.P2.j.isEmpty()) {
+            this.f = -1;
+            this.h = -1;
+        } else {
+            int i6 = this.G;
+            this.f = i6;
+            int size3 = jc5Var.P2.j.size() + i6;
+            this.G = size3;
+            this.h = size3;
+        }
+        if (jc5Var.P2.m.isEmpty()) {
+            this.n = -1;
+            this.r = -1;
+        } else {
+            int i7 = this.G;
+            this.n = i7;
+            int size4 = jc5Var.P2.m.size() + i7;
+            this.G = size4;
+            this.r = size4;
+        }
+        if (jc5Var.P2.l.isEmpty()) {
+            this.s = -1;
+            this.w = -1;
+        } else {
+            int i8 = this.G;
+            this.s = i8;
+            int size5 = jc5Var.P2.l.size() + i8;
+            this.G = size5;
+            this.w = size5;
+        }
+        if (jc5Var.b1()) {
+            int i9 = this.G;
+            this.y = i9;
+            this.G = i9 + 2;
+            this.E = i9 + 1;
+        } else if (((!ae2.T(jc5Var.O2) || ((chat2 = jc5Var.O2) != null && chat2.megagroup)) && ae2.B(jc5Var.O2)) || (ae2.T(jc5Var.O2) && (chat = jc5Var.O2) != null && !chat.megagroup && ae2.t0(chat))) {
+            int i10 = this.G;
+            this.G = i10 + 1;
+            this.x = i10;
+        }
+        int i11 = this.G;
+        this.G = i11 + 1;
+        this.F = i11;
+    }
+
+    @Override // bc9
+    public final int b() {
+        return this.G;
+    }
+
+    @Override // bc9
+    public final int d(int i) {
+        if (i == this.F) {
+            return 3;
+        }
+        if (i == this.x || i == this.y || i == this.E) {
+            return 0;
+        }
+        if (i == this.J) {
+            return 5;
+        }
+        if (i >= this.d && i < this.e) {
+            return 1;
+        }
+        if (i >= this.H && i < this.I) {
+            return 4;
+        }
+        if (i == this.K) {
+            return 6;
+        }
+        return i == this.L ? 7 : 2;
+    }
+
+    @Override // bc9
+    public final void f() {
+        E();
+        super.f();
+    }
+
+    @Override // bc9
+    public final void g(int i) {
+        E();
+        super.g(i);
+    }
+
+    @Override // bc9
+    public final void j(int i, int i2) {
+        E();
+        super.j(i, i2);
+    }
+
+    @Override // bc9
+    public final void l(int i, int i2) {
+        E();
+        super.l(i, i2);
+    }
+
+    @Override // bc9
+    public final void n(int i, int i2, Object obj) {
+        E();
+        super.n(i, i2, obj);
+    }
+
+    @Override // bc9
+    public final void p(int i, int i2) {
+        E();
+        super.p(i, i2);
+    }
+
+    @Override // bc9
+    public final void q(int i, int i2) {
+        E();
+        super.q(i, i2);
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:53:0x0133  */
+    /* JADX WARN: Removed duplicated region for block: B:85:? A[RETURN, SYNTHETIC] */
+    @Override // bc9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void t(yc9 yc9Var, int i) {
+        TLRPC.Chat chat;
+        TLRPC.GroupCallParticipant groupCallParticipant;
+        ub5 ub5Var;
+        Long l;
+        boolean z;
+        boolean z2;
+        boolean z3;
+        zd2 zd2Var;
+        ub5 ub5Var2;
+        jc5 jc5Var = this.N;
+        ArrayList arrayList = jc5Var.t2;
+        ArrayList arrayList2 = jc5Var.v2;
+        ArrayList arrayList3 = jc5Var.f2;
+        ArrayList arrayList4 = jc5Var.u2;
+        int i2 = yc9Var.f;
+        View view = yc9Var.a;
+        TLRPC.FileLocation fileLocation = null;
+        if (i2 == 0) {
+            ue5 ue5Var = (ue5) view;
+            if (i == this.y) {
+                int v0 = ctb.v0(ctb.v6, jc5Var.H0);
+                ue5Var.a(v0, v0);
+                ue5Var.b(R.drawable.msg_contact_add, ve6.M0(2131743069, null), true);
+                return;
+            } else {
+                if (i == this.E) {
+                    int v02 = ctb.v0(ctb.v6, jc5Var.H0);
+                    ue5Var.a(v02, v02);
+                    ue5Var.b(R.drawable.msg_link2, ve6.M0(2131743064, null), false);
+                    return;
+                }
+                int S0 = gl.S0(jc5Var.D1.getTag() != null ? 1.0f : 0.0f, 1.0f, ctb.w0(null, ctb.ch, false), ctb.w0(null, ctb.fh, false));
+                ue5Var.a(S0, S0);
+                if (!ae2.T(jc5Var.O2) || (chat = jc5Var.O2) == null || chat.megagroup || !ae2.t0(chat)) {
+                    ue5Var.b(R.drawable.msg_contact_add, ve6.M0(2131743017, null), false);
+                    return;
+                } else {
+                    ue5Var.b(R.drawable.msg_link, ve6.M0(2131742980, null), false);
+                    return;
+                }
+            }
+        }
+        if (i2 == 1) {
+            af5 af5Var = (af5) view;
+            int i3 = i - this.d;
+            if (jc5Var.h2) {
+                if (i3 >= 0 && i3 < arrayList.size()) {
+                    groupCallParticipant = (TLRPC.GroupCallParticipant) arrayList.get(i3);
+                }
+                groupCallParticipant = null;
+            } else {
+                if (i3 >= 0 && i3 < jc5Var.P2.g.size()) {
+                    groupCallParticipant = (TLRPC.GroupCallParticipant) jc5Var.P2.g.get(i3);
+                }
+                groupCallParticipant = null;
+            }
+            if (groupCallParticipant != null) {
+                long B1 = a87.B1(groupCallParticipant.peer);
+                long B12 = a87.B1(jc5Var.q2);
+                if (B1 == B12 && (ub5Var = jc5Var.X3) != null) {
+                    fileLocation = ub5Var.c;
+                }
+                float f = fileLocation != null ? jc5Var.X3.a : 1.0f;
+                boolean z4 = af5Var.getParticipant() != null && a87.B1(af5Var.getParticipant().peer) == B1;
+                af5Var.e(jc5Var.j1, groupCallParticipant, jc5Var.P2, B12, fileLocation, z4);
+                we5 we5Var = af5Var.y;
+                we5Var.setProgress(f);
+                if (f < 1.0f) {
+                    gl.U3(we5Var, true, 1.0f, true, z4);
+                    return;
+                } else {
+                    gl.U3(we5Var, false, 1.0f, true, z4);
+                    return;
+                }
+            }
             return;
         }
-        lb5 lb5Var = ((o95) fc5Var).a;
-        g89 g89Var = new g89(lb5Var.getContext(), null, lb5Var.D1, (yb5) view, null, 0.0f, 0.0f, k89Var, lb5Var.a, 1, false);
-        g89.B = g89Var;
-        d89 d89Var = g89Var.i;
-        d89Var.setTag(R.id.parent_tag, 1);
-        lb5Var.c.addView(d89Var);
-        g89Var.s = true;
-        g89Var.y = System.currentTimeMillis();
+        if (i2 != 2) {
+            if (i2 == 4) {
+                rc5 rc5Var = (rc5) view;
+                zd2 participant = rc5Var.getParticipant();
+                int i4 = i - this.H;
+                rc5Var.a = jc5Var.i1.i(i);
+                if (jc5Var.h2) {
+                    if (i4 >= 0 && i4 < arrayList4.size()) {
+                        zd2Var = (zd2) arrayList4.get(i4);
+                    }
+                    zd2Var = null;
+                } else {
+                    if (i4 >= 0 && i4 < arrayList3.size()) {
+                        zd2Var = (zd2) arrayList3.get(i4);
+                    }
+                    zd2Var = null;
+                }
+                if (zd2Var != null) {
+                    if (a87.B1(zd2Var.a.peer) == a87.B1(jc5Var.q2) && (ub5Var2 = jc5Var.X3) != null) {
+                        fileLocation = ub5Var2.c;
+                    }
+                    if (fileLocation != null) {
+                        float f2 = jc5Var.X3.a;
+                    }
+                    if (rc5Var.getParticipant() != null) {
+                        rc5Var.getParticipant().equals(zd2Var);
+                    }
+                    rc5Var.d = zd2Var;
+                }
+                if (participant == null || participant.equals(zd2Var) || !rc5Var.e || rc5Var.getRenderer() == null) {
+                    return;
+                }
+                jc5Var.z0(rc5Var, false);
+                jc5Var.z0(rc5Var, true);
+                return;
+            }
+            return;
+        }
+        sc5 sc5Var = (sc5) view;
+        int i5 = i - this.f;
+        int i6 = i - this.n;
+        if (i6 < 0 || i6 >= jc5Var.P2.m.size()) {
+            int i7 = i - this.s;
+            if (i7 < 0 || i7 >= jc5Var.P2.l.size()) {
+                if (jc5Var.h2) {
+                    if (i5 >= 0 && i5 < arrayList2.size()) {
+                        l = (Long) arrayList2.get(i5);
+                        z2 = false;
+                        z3 = false;
+                    }
+                } else if (i5 >= 0 && i5 < jc5Var.P2.j.size()) {
+                    l = (Long) jc5Var.P2.j.get(i5);
+                    xd2 xd2Var = (xd2) jc5Var.P2.k.get(l);
+                    z = xd2Var != null && xd2Var.a();
+                    z2 = false;
+                    z3 = false;
+                }
+                z2 = false;
+                z3 = false;
+                z = false;
+                l = null;
+            } else {
+                l = (Long) jc5Var.P2.l.get(i - this.s);
+                z3 = true;
+                z2 = false;
+                z = false;
+            }
+            if (l == null) {
+                int i8 = jc5Var.a;
+                dra draVar = sc5Var.c;
+                dra draVar2 = sc5Var.b;
+                ne0 ne0Var = sc5Var.a;
+                TLRPC.User X1 = fg7.s1(i8).X1(l);
+                sc5Var.f = X1;
+                bc0 bc0Var = sc5Var.e;
+                if (X1 == null) {
+                    bc0Var.f(21);
+                } else {
+                    bc0Var.q(X1);
+                }
+                draVar2.l(ogc.r(sc5Var.f), false);
+                ne0Var.getImageReceiver().d = i8;
+                ne0Var.g(sc5Var.f, bc0Var);
+                draVar.l(ve6.M0(z3 ? 2131745183 : z2 ? 2131745184 : z ? 2131751781 : 2131748851, null), false);
+                float f3 = 0.5f;
+                ne0Var.setAlpha((z2 || z3) ? 0.5f : 1.0f);
+                draVar2.setAlpha((z2 || z3) ? 0.5f : 1.0f);
+                if (!z2 && !z3) {
+                    f3 = 1.0f;
+                }
+                draVar.setAlpha(f3);
+                ImageView imageView = sc5Var.d;
+                if (!z2 && !z3) {
+                    r9 = 1.0f;
+                }
+                imageView.setAlpha(r9);
+                return;
+            }
+            return;
+        }
+        l = (Long) jc5Var.P2.m.get(i - this.n);
+        z2 = true;
+        z3 = false;
+        z = z3;
+        if (l == null) {
+        }
+    }
+
+    @Override // bc9
+    public final yc9 x(ViewGroup viewGroup, int i) {
+        View view;
+        View view2;
+        LaunchActivity launchActivity = this.c;
+        if (i != 0) {
+            if (i == 1) {
+                view2 = new bc5(this, launchActivity);
+            } else if (i == 2) {
+                cc5 cc5Var = new cc5(launchActivity);
+                cc5Var.n = ctb.ih;
+                Paint paint = new Paint();
+                cc5Var.h = paint;
+                paint.setColor(ctb.w0(null, ctb.Xg, false));
+                cc5Var.e = new bc0((ysb) null);
+                ne0 ne0Var = new ne0(launchActivity);
+                cc5Var.a = ne0Var;
+                ne0Var.setRoundRadius(gl.M(24.0f));
+                boolean z = ve6.a0;
+                cc5Var.addView(ne0Var, uxe.d(46, 46.0f, (z ? 5 : 3) | 48, z ? 0.0f : 11.0f, 6.0f, z ? 11.0f : 0.0f, 0.0f));
+                dra draVar = new dra(launchActivity);
+                cc5Var.b = draVar;
+                aub.W(draVar, ctb.eh, null);
+                draVar.setTypeface(gl.o());
+                draVar.setTextSize(16);
+                draVar.setGravity((ve6.a0 ? 5 : 3) | 48);
+                boolean z2 = ve6.a0;
+                cc5Var.addView(draVar, uxe.d(-1, 20.0f, (z2 ? 5 : 3) | 48, z2 ? 54.0f : 67.0f, 10.0f, z2 ? 67.0f : 54.0f, 0.0f));
+                dra draVar2 = new dra(launchActivity);
+                cc5Var.c = draVar2;
+                draVar2.setTextSize(15);
+                draVar2.setGravity((ve6.a0 ? 5 : 3) | 48);
+                draVar2.setTextColor(ctb.w0(null, cc5Var.n, false));
+                draVar2.l(ve6.M0(2131748851, null), false);
+                boolean z3 = ve6.a0;
+                cc5Var.addView(draVar2, uxe.d(-1, 20.0f, (z3 ? 5 : 3) | 48, z3 ? 54.0f : 67.0f, 32.0f, z3 ? 67.0f : 54.0f, 0.0f));
+                ImageView imageView = new ImageView(launchActivity);
+                cc5Var.d = imageView;
+                imageView.setScaleType(ImageView.ScaleType.CENTER);
+                imageView.setImageResource(R.drawable.msg_invited);
+                imageView.setImportantForAccessibility(2);
+                imageView.setPadding(0, 0, gl.M(4.0f), 0);
+                imageView.setColorFilter(new PorterDuffColorFilter(ctb.w0(null, cc5Var.n, false), PorterDuff.Mode.MULTIPLY));
+                cc5Var.addView(imageView, uxe.d(48, -1.0f, (ve6.a0 ? 3 : 5) | 16, 6.0f, 0.0f, 6.0f, 0.0f));
+                cc5Var.setWillNotDraw(false);
+                cc5Var.setFocusable(true);
+                view = cc5Var;
+            } else if (i == 4) {
+                view2 = new dc5(this, launchActivity);
+            } else if (i != 5) {
+                jc5 jc5Var = this.N;
+                if (i == 6) {
+                    TextView textView = new TextView(launchActivity);
+                    textView.setTextColor(-8682615);
+                    textView.setTextSize(1, 13.0f);
+                    textView.setGravity(1);
+                    textView.setPadding(0, 0, 0, gl.M(10.0f));
+                    boolean W = ae2.W(jc5Var.O2);
+                    k5 k5Var = jc5Var.j1;
+                    if (W) {
+                        textView.setText(ve6.a0(null, null, 2131743093, ve6.G(fg7.s1(k5Var.a).l4.V0.f(), "Participants", new Object[0])));
+                        view2 = textView;
+                    } else {
+                        textView.setText(ve6.a0(null, null, 2131742869, ve6.G(fg7.s1(k5Var.a).l4.V0.f(), "Members", new Object[0])));
+                        view2 = textView;
+                    }
+                } else if (i != 7) {
+                    view = new View(launchActivity);
+                } else {
+                    if (jc5Var.e2 == null) {
+                        jc5Var.e2 = new xb5();
+                    }
+                    view2 = new sb(launchActivity, jc5Var.e2);
+                }
+            } else {
+                view = new u72(launchActivity, (byte) 9);
+            }
+            view = view2;
+        } else {
+            ac5 ac5Var = new ac5(launchActivity);
+            ac5Var.h = 67;
+            ac5Var.n = (byte) 18;
+            Paint paint2 = new Paint();
+            ac5Var.r = paint2;
+            paint2.setColor(ctb.w0(null, ctb.Xg, false));
+            ac5Var.e = (byte) 23;
+            dra draVar3 = new dra(launchActivity);
+            ac5Var.a = draVar3;
+            aub.W(draVar3, ctb.G6, null);
+            draVar3.setTextSize(16);
+            draVar3.setGravity(ve6.a0 ? 5 : 3);
+            draVar3.setImportantForAccessibility(2);
+            ac5Var.addView(draVar3);
+            dra draVar4 = new dra(launchActivity);
+            ac5Var.b = draVar4;
+            aub.W(draVar4, ctb.I6, null);
+            draVar4.setTextSize(16);
+            draVar4.setGravity(ve6.a0 ? 3 : 5);
+            draVar4.setImportantForAccessibility(2);
+            ac5Var.addView(draVar4);
+            ImageView imageView2 = new ImageView(launchActivity);
+            ac5Var.c = imageView2;
+            ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
+            imageView2.setScaleType(scaleType);
+            aub.s(imageView2, ctb.m6, null, PorterDuff.Mode.MULTIPLY);
+            ac5Var.addView(imageView2);
+            ImageView imageView3 = new ImageView(launchActivity);
+            ac5Var.d = imageView3;
+            imageView3.setScaleType(scaleType);
+            ac5Var.addView(imageView3);
+            ac5Var.setFocusable(true);
+            view = ac5Var;
+        }
+        return sw6.h(view, view, -1, -2);
+    }
+
+    @Override // bc9
+    public final void y(yc9 yc9Var) {
+        db5 db5Var = this.N.D1;
+        int i = yc9Var.f;
+        View view = yc9Var.a;
+        if (i == 1) {
+            af5 af5Var = (af5) view;
+            int i2 = db5Var.getTag() != null ? ctb.ih : ctb.dh;
+            af5Var.f(i2, ctb.w0(null, i2, false));
+            af5Var.setDrawDivider(yc9Var.b() != this.G - 2);
+            return;
+        }
+        if (i == 2) {
+            sc5 sc5Var = (sc5) view;
+            int i3 = db5Var.getTag() != null ? ctb.ih : ctb.dh;
+            sc5Var.a(i3, ctb.w0(null, i3, false));
+            sc5Var.setDrawDivider(yc9Var.b() != this.G - 2);
+        }
     }
 }

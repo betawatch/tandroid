@@ -1,31 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
 public final class cs4 {
-    public int a;
-    public jq4 b;
-    public boolean c = false;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public e56 h;
-    public e56 i;
+    public final /* synthetic */ js4 a;
 
-    public cs4(int i, jq4 jq4Var) {
-        this.a = i;
-        this.b = jq4Var;
-        e56 e56Var = e56.e;
-        this.h = e56Var;
-        this.i = e56Var;
-    }
-
-    public cs4(int i, jq4 jq4Var, int i2) {
-        this.a = i;
-        this.b = jq4Var;
-        e56 e56Var = e56.e;
-        this.h = e56Var;
-        this.i = e56Var;
+    public cs4(js4 js4Var) {
+        this.a = js4Var;
     }
 }

@@ -1,226 +1,136 @@
 // default package
 
-import android.graphics.Typeface;
-import android.provider.Settings;
+import android.animation.ValueAnimator;
+import android.os.Build;
 import android.view.View;
-import org.telegram.messenger.a;
+import android.view.WindowInsets;
+import android.widget.FrameLayout;
+import j$.util.Objects;
+import java.util.WeakHashMap;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public class k7d implements h7d, g7d, x5d {
-    public y5d E;
-    public View F;
-    public int G;
-    public int H;
-    public final e94 a;
-    public final ygc b = new ygc(0.0f);
-    public final zgc c = new zgc();
-    public final zgc d = new zgc();
-    public final pn e = new pn((int[]) null);
-    public final sk4 f;
-    public final Runnable h;
-    public boolean n;
-    public a7d r;
-    public byte s;
-    public int w;
-    public int x;
-    public final j7d y;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class k7d implements View.OnApplyWindowInsetsListener {
+    public final c7d a;
+    public e8d b;
 
-    public k7d(Runnable runnable) {
-        byte b = 0;
-        i7d i7dVar = new i7d(this, (byte) 0);
-        sk4 sk4Var = new sk4();
-        sk4Var.c = wz5.a;
-        sk4Var.d = new ub5(sk4Var, (byte) 21);
-        sk4Var.b = i7dVar;
-        Typeface typeface = hl.a;
-        float f = 1.0f;
-        try {
-            f = Settings.Global.getFloat(a.b.getContentResolver(), "animator_duration_scale", 1.0f);
-        } catch (Exception unused) {
-        }
-        sk4Var.a = (long) (f * 250.0f * 1.1f);
-        this.f = sk4Var;
-        this.s = (byte) 1;
-        this.y = new j7d(this, b);
-        this.h = runnable;
-        this.a = new e94(0, new ylc(this, runnable, (byte) 3), hb.w, 250L);
-    }
-
-    @Override // x5d
-    public final void O() {
-        View view = this.F;
-        if (view != null) {
-            view.postOnAnimation(new j7d(this, (byte) 1));
-        }
-    }
-
-    @Override // x5d
-    public final View Q() {
-        return this.F;
-    }
-
-    public final void a() {
-        boolean z = this.a.h;
-        boolean z2 = this.n;
-        pn pnVar = this.e;
-        if (!z2 && z) {
-            this.n = true;
-            pnVar.d();
-        }
-        if (!this.n || z) {
-            return;
-        }
-        this.n = false;
-        pnVar.e();
-    }
-
-    public final float c() {
-        y5d y5dVar = this.E;
-        zgc zgcVar = this.d;
-        return (y5dVar == null || this.H <= 0) ? zgcVar.d.a : Math.max(this.G, zgcVar.d.a);
-    }
-
-    public final float d() {
-        y5d y5dVar = this.E;
-        zgc zgcVar = this.c;
-        return (y5dVar == null || this.H <= 0) ? zgcVar.d.a : Math.max(this.G, zgcVar.d.a);
-    }
-
-    public final int e() {
-        return (this.E == null || this.H <= 0) ? Math.max(f(527).d, this.w) : Math.max(this.G, Math.max(f(527).d, this.w));
-    }
-
-    public final os5 f(int i) {
-        a7d a7dVar = this.r;
-        return a7dVar != null ? a7dVar.a.f(i) : os5.e;
-    }
-
-    public final void g(int i) {
-        if (this.w == i && this.s == 0) {
-            return;
-        }
-        hl.r(this.y);
-        this.x = Math.max(this.w, i);
-        this.w = i;
-        this.s = (byte) 0;
-        j(this.r);
-    }
-
-    public final void h(int i) {
-        if (i > 0) {
-            g(i + hl.n);
+    public k7d(FrameLayout frameLayout, c7d c7dVar) {
+        e8d e8dVar;
+        this.a = c7dVar;
+        WeakHashMap weakHashMap = lmc.a;
+        e8d a = emc.a(frameLayout);
+        if (a != null) {
+            int i = Build.VERSION.SDK_INT;
+            e8dVar = (i >= 34 ? new t7d(a) : i >= 30 ? new s7d(a) : i >= 29 ? new r7d(a) : new q7d(a)).b();
         } else {
-            i(true);
+            e8dVar = null;
         }
+        this.b = e8dVar;
     }
 
-    public final void i(boolean z) {
-        if (this.w != 0) {
-            j7d j7dVar = this.y;
-            hl.r(j7dVar);
-            this.s = z ? (byte) 3 : (byte) 2;
-            j(this.r);
-            if (z) {
-                hl.e3(j7dVar, 1000L);
+    @Override // android.view.View.OnApplyWindowInsetsListener
+    public final WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
+        int[] iArr;
+        boolean z;
+        if (!view.isLaidOut()) {
+            this.b = e8d.h(view, windowInsets);
+            return view.getTag(R.id.tag_on_apply_window_listener) != null ? windowInsets : view.onApplyWindowInsets(windowInsets);
+        }
+        e8d h = e8d.h(view, windowInsets);
+        b8d b8dVar = h.a;
+        e8d e8dVar = this.b;
+        if (e8dVar == null) {
+            WeakHashMap weakHashMap = lmc.a;
+            e8dVar = emc.a(view);
+            this.b = e8dVar;
+        }
+        if (e8dVar == null) {
+            this.b = h;
+            if (view.getTag(R.id.tag_on_apply_window_listener) == null) {
+                return view.onApplyWindowInsets(windowInsets);
             }
-        }
-    }
-
-    public final void j(a7d a7dVar) {
-        k(a7dVar, this.r != null);
-    }
-
-    public final void k(a7d a7dVar, boolean z) {
-        os5 os5Var;
-        os5 os5Var2;
-        int i;
-        e94 e94Var;
-        a7d b = b(a7dVar);
-        this.r = b;
-        if (b != null) {
-            x6d x6dVar = b.a;
-            os5Var = os5.a(x6dVar.f(647), x6dVar.g(647));
-            os5Var2 = x6dVar.f(8);
         } else {
-            os5Var = os5.e;
-            os5Var2 = os5Var;
-        }
-        sk4 sk4Var = this.f;
-        wz5 wz5Var = (wz5) sk4Var.c;
-        boolean z2 = os5Var2.d > 0;
-        wz5 wz5Var2 = !z ? z2 ? wz5.d : wz5.a : z2 ? wz5.c : wz5.b;
-        if (wz5Var != wz5Var2) {
-            sk4Var.a(wz5Var2, false);
-        }
-        byte b2 = this.s;
-        if (b2 == 2) {
-            this.w = 0;
-        }
-        if (b2 == 3 && os5Var2.d > 0) {
-            this.w = 0;
-        }
-        os5 a = os5.a(os5Var2, os5.b(0, 0, 0, this.w));
-        int i2 = a.c;
-        int i3 = a.b;
-        int i4 = a.a;
-        int i5 = a.d;
-        os5 a2 = os5.a(os5Var, a);
-        int i6 = a2.d;
-        int i7 = a2.c;
-        int i8 = a2.b;
-        int i9 = a2.a;
-        Runnable runnable = this.h;
-        e94 e94Var2 = this.a;
-        zgc zgcVar = this.d;
-        zgc zgcVar2 = this.c;
-        ygc ygcVar = this.b;
-        if (z) {
-            if (ygcVar.b(i5 > 0 ? 1.0f : 0.0f)) {
-                i = i7;
-                e94Var = e94Var2;
-            } else {
-                e94Var = e94Var2;
-                i = i7;
-                if (!zgcVar2.b(i9, i8, i7, i6) && !zgcVar.b(i4, i3, i2, i5)) {
-                    if (wz5Var != wz5Var2) {
-                        runnable.run();
+            c7d i = l7d.i(view);
+            if (i == null || !Objects.equals(i.a, h)) {
+                int[] iArr2 = new int[1];
+                int[] iArr3 = new int[1];
+                e8d e8dVar2 = this.b;
+                int i2 = 1;
+                while (i2 <= 512) {
+                    lt5 f = b8dVar.f(i2);
+                    lt5 f2 = e8dVar2.a.f(i2);
+                    int i3 = f.a;
+                    int i4 = f.d;
+                    int i5 = f.c;
+                    int i6 = f.b;
+                    int i7 = f2.a;
+                    int i8 = f2.d;
+                    int i9 = f2.c;
+                    int i10 = f2.b;
+                    if (i3 > i7 || i6 > i10 || i5 > i9 || i4 > i8) {
+                        iArr = iArr2;
+                        z = true;
+                    } else {
+                        iArr = iArr2;
+                        z = false;
+                    }
+                    if (z != (i3 < i7 || i6 < i10 || i5 < i9 || i4 < i8)) {
+                        if (z) {
+                            iArr[0] = iArr[0] | i2;
+                        } else {
+                            iArr3[0] = iArr3[0] | i2;
+                        }
+                    }
+                    i2 <<= 1;
+                    iArr2 = iArr;
+                }
+                boolean z2 = false;
+                int i11 = iArr2[0];
+                int i12 = iArr3[0];
+                int i13 = i11 | i12;
+                if (i13 == 0) {
+                    this.b = h;
+                    if (view.getTag(R.id.tag_on_apply_window_listener) == null) {
+                        return view.onApplyWindowInsets(windowInsets);
+                    }
+                } else {
+                    e8d e8dVar3 = this.b;
+                    p7d p7dVar = new p7d(i13, (i11 & 8) != 0 ? l7d.e : (i12 & 8) != 0 ? l7d.f : (i11 & 519) != 0 ? l7d.g : (i12 & 519) != 0 ? l7d.h : null, (i13 & 8) != 0 ? 160L : 250L);
+                    p7dVar.a.d(0.0f);
+                    ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(p7dVar.a.a());
+                    lt5 f3 = b8dVar.f(i13);
+                    lt5 f4 = e8dVar3.a.f(i13);
+                    int min = Math.min(f3.a, f4.a);
+                    int i14 = f3.b;
+                    int i15 = f4.b;
+                    int min2 = Math.min(i14, i15);
+                    int i16 = f3.c;
+                    int i17 = f4.c;
+                    int min3 = Math.min(i16, i17);
+                    int i18 = f3.d;
+                    int i19 = f4.d;
+                    whb whbVar = new whb(lt5.b(min, min2, min3, Math.min(i18, i19)), lt5.b(Math.max(f3.a, f4.a), Math.max(i14, i15), Math.max(i16, i17), Math.max(i18, i19)), z2, (byte) 7);
+                    l7d.f(view, p7dVar, h, false);
+                    duration.addUpdateListener(new j7d(p7dVar, h, e8dVar3, i13, view));
+                    duration.addListener(new ji8((Object) p7dVar, view, (byte) 25));
+                    rd1 rd1Var = new rd1(view, p7dVar, whbVar, duration, (byte) 1);
+                    if (view != null) {
+                        xx7 xx7Var = new xx7(view, rd1Var);
+                        view.getViewTreeObserver().addOnPreDrawListener(xx7Var);
+                        view.addOnAttachStateChangeListener(xx7Var);
+                    } else {
+                        s5d.j("view == null");
+                    }
+                    this.b = h;
+                    if (view.getTag(R.id.tag_on_apply_window_listener) == null) {
+                        return view.onApplyWindowInsets(windowInsets);
                     }
                 }
+            } else if (view.getTag(R.id.tag_on_apply_window_listener) == null) {
+                return view.onApplyWindowInsets(windowInsets);
             }
-            e94Var.b();
-            ygcVar.c(false);
-            zgcVar2.c(false);
-            zgcVar.c(false);
-            ygcVar.c = i5 > 0 ? 1.0f : 0.0f;
-            zgcVar2.e(i9, i8, i, i6);
-            zgcVar.e(i4, i3, i2, i5);
-            e94 e94Var3 = e94Var;
-            e94Var3.c(0.0f);
-            e94Var3.a(1.0f);
-        } else {
-            e94Var2.b();
-            ygcVar.d(i5 > 0 ? 1.0f : 0.0f);
-            zgcVar2.d(i9, i8, i7, i6);
-            zgcVar.d(i4, i3, i2, i5);
-            runnable.run();
         }
-        a();
-    }
-
-    @Override // x5d
-    public final void o(a7d a7dVar) {
-        a7d b = b(a7dVar);
-        this.G = b != null ? b.a.f(8).d : 0;
-        this.h.run();
-    }
-
-    @Override // x5d
-    public final void v() {
-        this.H++;
-    }
-
-    public a7d b(a7d a7dVar) {
-        return a7dVar;
+        return windowInsets;
     }
 }

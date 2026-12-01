@@ -1,181 +1,86 @@
 // default package
 
-import android.os.Bundle;
-import android.util.Pair;
-import j$.util.Objects;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-import org.telegram.ui.FiltersSetupActivity;
-import org.telegram.ui.LaunchActivity;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class yw3 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class yw3 extends vw3 {
+    public static final Paint e = new Paint(2);
+    public static final Rect f = new Rect();
+    public uw3 c;
+    public boolean d;
 
-    public /* synthetic */ yw3(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    @Override // vw3
+    public final boolean a() {
+        Bitmap[][] bitmapArr = zw3.f;
+        uw3 uw3Var = this.c;
+        return bitmapArr[uw3Var.a][uw3Var.b] != null;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        byte b2 = 9;
-        byte b3 = 2;
-        byte b4 = 1;
-        Object obj = this.c;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                hl.d3(new nv2((zw3) obj2, (String) obj, tLObject, (byte) 20));
-                break;
-            case 1:
-                hl.d3(new hy3((kf4) obj2, (id) obj, (byte) 25));
-                break;
-            case 2:
-                hl.d3(new hy3((qg4) obj2, (id) obj, (byte) 29));
-                break;
-            case 3:
-                hl.d3(new uf4((kg4) obj2, tL_error, (ig4) obj, b3));
-                break;
-            case 4:
-                FiltersSetupActivity filtersSetupActivity = (FiltersSetupActivity) obj2;
-                filtersSetupActivity.getClass();
-                hl.d3(new vf4(filtersSetupActivity, (TLRPC.TL_messages_toggleDialogFilterTags) obj, (byte) 3));
-                break;
-            case 5:
-                hl.d3(new co1((so4) obj2, tL_error, tLObject, (ngc) obj, false, (byte) 20));
-                break;
-            case 6:
-                hl.d3(new vf4((so4) obj2, (Pair) obj, b2));
-                break;
-            case 7:
-                hl.d3(new uf4(b2, (bv4) obj2, (ef7) obj, tLObject));
-                break;
-            case 8:
-                hl.d3(new uf4(obj2, obj, (Object) tLObject, (byte) 10));
-                break;
-            case 9:
-                hl.d3(new h85((wa5) obj2, tL_error, tLObject, (String) obj, (byte) 3));
-                break;
-            case 10:
-                lf5 lf5Var = (lf5) obj2;
-                if (Objects.equals(lf5Var.a.e, (String) obj)) {
-                    hl.d3(new vf4(lf5Var, tLObject, (byte) 27));
-                    break;
-                }
-                break;
-            case 11:
-                hl.d3(new h85((uf5) obj2, tL_error, tLObject, (TLRPC.TL_channels_getParticipants) obj, (byte) 6));
-                break;
-            case 12:
-                bu5 bu5Var = (bu5) obj2;
-                String str = (String) obj;
-                if (tLObject instanceof Vector) {
-                    Vector vector = (Vector) tLObject;
-                    if (!vector.objects.isEmpty()) {
-                        TLRPC.LangPackString langPackString = (TLRPC.LangPackString) vector.objects.get(0);
-                        if (langPackString instanceof TLRPC.TL_langPackString) {
-                            hl.d3(new uf4((Object) bu5Var, langPackString, (Object) str, (byte) 28));
-                            break;
-                        }
-                    }
-                }
-                break;
-            case 13:
-                String str2 = LaunchActivity.C1;
-                hl.d3(new h85((id) obj2, tLObject, (u8) obj, tL_error, (byte) 10));
-                break;
-            case 14:
-                String str3 = LaunchActivity.C1;
-                hl.d3(new ou5(obj2, (Object) tLObject, obj, (byte) 6));
-                break;
-            case 15:
-                hl.d3(new h85((p76) obj2, (TLRPC.TL_chatInviteExported) obj, tL_error, tLObject, (byte) 11));
-                break;
-            case 16:
-                hl.d3(new ou5(obj2, (Object) tLObject, obj, (byte) 12));
-                break;
-            case 17:
-                hl.d3(new ou5(obj2, (Object) tLObject, (TLRPC.User) obj, (byte) 13));
-                break;
-            case 18:
-                hl.d3(new h85((h86) obj2, tLObject, (HashSet) obj, tL_error, (byte) 13));
-                break;
-            case 19:
-                ak6 ak6Var = (ak6) obj2;
-                Bundle bundle = (Bundle) obj;
-                if (tLObject != null && !(((TLRPC.auth_SentCode) tLObject).type instanceof TLRPC.TL_auth_sentCodeTypeFirebaseSms)) {
-                    hl.d3(new ou5((Object) ak6Var, (Object) bundle, (Object) tLObject, (byte) 22));
-                    break;
-                } else {
-                    hl.d3(new sg6(ak6Var, b3));
-                    break;
-                }
-            case 20:
-                hl.d3(new h85((fi6) obj2, tLObject, (String) obj, tL_error, (byte) 17));
-                break;
-            case 21:
-                hl.d3(new ou5(obj2, (Object) tL_error, obj, (byte) 26));
-                break;
-            case 22:
-                hl.d3(new ij6((zj6) obj2, tLObject, (HashMap) obj, b4));
-                break;
-            case 23:
-                hl.d3(new h85((zj6) obj2, tL_error, tLObject, (String) obj, (byte) 21));
-                break;
-            case 24:
-                qu6 qu6Var = (qu6) obj2;
-                TLRPC.TL_messages_saveGif tL_messages_saveGif = (TLRPC.TL_messages_saveGif) obj;
-                if (tL_error != null && zd4.r(tL_error.text)) {
-                    qu6Var.getFileRefController().u(new Object[]{tL_messages_saveGif}, "gif");
-                    break;
-                }
-                break;
-            case 25:
-                hl.d3(new ij6((qu6) obj2, tLObject, (TLRPC.Document) obj, (byte) 7));
-                break;
-            case 26:
-                qu6 qu6Var2 = (qu6) obj2;
-                ly4 ly4Var = (ly4) obj;
-                int currentTimeMillis = (int) (System.currentTimeMillis() / 1000);
-                if (tLObject instanceof TLRPC.TL_attachMenuBotsNotModified) {
-                    qu6Var2.x1(null, 0L, currentTimeMillis, false);
-                } else if (tLObject instanceof TLRPC.TL_attachMenuBots) {
-                    TLRPC.TL_attachMenuBots tL_attachMenuBots = (TLRPC.TL_attachMenuBots) tLObject;
-                    qu6Var2.x1(tL_attachMenuBots, tL_attachMenuBots.hash, currentTimeMillis, false);
-                }
-                if (ly4Var != null) {
-                    hl.d3(ly4Var);
-                    break;
-                }
-                break;
-            case 27:
-                hl.d3(new ij6((x37) obj2, (String) obj, tLObject, (byte) 15));
-                break;
-            case 28:
-                hl.d3(new ij6((ef7) obj2, tLObject, (ArrayList) obj, (byte) 19));
-                break;
-            default:
-                ef7 ef7Var = (ef7) obj2;
-                co2 co2Var = (co2) obj;
-                if (tL_error == null) {
-                    ef7Var.Y3((TLRPC.Updates) tLObject, false);
-                    if (co2Var != null) {
-                        hl.d3(co2Var);
-                        break;
-                    }
-                }
-                break;
+    @Override // vw3
+    public final void b() {
+        if (a()) {
+            return;
         }
+        uw3 uw3Var = this.c;
+        zw3.i(uw3Var.a, uw3Var.b);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds;
+        boolean z = this.d;
+        uw3 uw3Var = this.c;
+        if (!a()) {
+            zw3.i(uw3Var.a, uw3Var.b);
+            Paint paint = zw3.d;
+            paint.setColor(this.b);
+            Rect bounds2 = getBounds();
+            canvas.drawCircle(bounds2.centerX(), bounds2.centerY(), bounds2.width() * 0.4f, paint);
+            return;
+        }
+        if (this.a) {
+            Rect bounds3 = getBounds();
+            int centerX = bounds3.centerX();
+            int centerY = bounds3.centerY();
+            boolean z2 = this.a;
+            int i = z2 ? zw3.c : zw3.b;
+            bounds = f;
+            bounds.left = centerX - (i / 2);
+            bounds.right = ((z2 ? zw3.c : zw3.b) / 2) + centerX;
+            bounds.top = centerY - ((z2 ? zw3.c : zw3.b) / 2);
+            bounds.bottom = ((z2 ? zw3.c : zw3.b) / 2) + centerY;
+        } else {
+            bounds = getBounds();
+        }
+        if (canvas.quickReject(bounds.left, bounds.top, bounds.right, bounds.bottom, Canvas.EdgeType.AA)) {
+            return;
+        }
+        if (z) {
+            canvas.save();
+            canvas.scale(-1.0f, 1.0f, bounds.centerX(), bounds.centerY());
+        }
+        canvas.drawBitmap(zw3.f[uw3Var.a][uw3Var.b], (Rect) null, bounds, e);
+        if (z) {
+            canvas.restore();
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        e.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -1,54 +1,49 @@
 // default package
 
-import android.view.ViewGroup;
+import android.view.View;
+import android.view.ViewTreeObserver;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class xx7 extends qa9 {
-    public x37 c;
-    public Integer d;
-    public tb e;
-    public boolean f;
-    public int h;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class xx7 implements ViewTreeObserver.OnPreDrawListener, View.OnAttachStateChangeListener {
+    public final View a;
+    public ViewTreeObserver b;
+    public final Runnable c;
 
-    @Override // qa9
-    public final boolean D(ub9 ub9Var) {
-        if (ub9Var.b() == 0) {
-            return false;
-        }
-        return this.c.D(ub9Var);
+    public xx7(View view, Runnable runnable) {
+        this.a = view;
+        this.b = view.getViewTreeObserver();
+        this.c = runnable;
     }
 
-    @Override // xa9
-    public final int b() {
-        x37 x37Var = this.c;
-        int K = x37Var.K();
-        x37Var.N0 = K;
-        return K + 1;
+    @Override // android.view.ViewTreeObserver.OnPreDrawListener
+    public final boolean onPreDraw() {
+        boolean isAlive = this.b.isAlive();
+        View view = this.a;
+        if (isAlive) {
+            this.b.removeOnPreDrawListener(this);
+        } else {
+            view.getViewTreeObserver().removeOnPreDrawListener(this);
+        }
+        view.removeOnAttachStateChangeListener(this);
+        this.c.run();
+        return true;
     }
 
-    @Override // xa9
-    public final int d(int i) {
-        if (i == 0) {
-            return -983904;
-        }
-        return this.c.d(i - 1);
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewAttachedToWindow(View view) {
+        this.b = view.getViewTreeObserver();
     }
 
-    @Override // xa9
-    public final void t(ub9 ub9Var, int i) {
-        if (i > 0) {
-            this.c.t(ub9Var, i - 1);
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewDetachedFromWindow(View view) {
+        boolean isAlive = this.b.isAlive();
+        View view2 = this.a;
+        if (isAlive) {
+            this.b.removeOnPreDrawListener(this);
+        } else {
+            view2.getViewTreeObserver().removeOnPreDrawListener(this);
         }
-    }
-
-    @Override // xa9
-    public final ub9 x(ViewGroup viewGroup, int i) {
-        if (i != -983904) {
-            return this.c.x(viewGroup, i);
-        }
-        tb tbVar = new tb((byte) 23, viewGroup.getContext(), this);
-        this.e = tbVar;
-        return new ba9(tbVar);
+        view2.removeOnAttachStateChangeListener(this);
     }
 }

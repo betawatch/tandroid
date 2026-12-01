@@ -1,6 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import android.os.IBinder;
+import android.os.IInterface;
+
 /* loaded from: classes.dex */
-public abstract class rff {
+public final class rff implements IInterface {
+    public final IBinder a;
+
+    public rff(IBinder iBinder) {
+        this.a = iBinder;
+    }
+
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this.a;
+    }
 }

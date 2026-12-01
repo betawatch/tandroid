@@ -1,66 +1,71 @@
 // default package
 
-import java.util.AbstractSet;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Set;
+import android.content.Context;
+import android.os.Parcel;
+import android.os.RemoteException;
+import android.util.Log;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class yea extends AbstractSet {
-    public final /* synthetic */ byte a;
+public final class yea {
+    public static final ph6 c = new ph6("SessionManager", null);
+    public final ykd a;
+    public final Context b;
 
-    @Override // java.util.AbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public boolean removeAll(Collection collection) {
-        switch (this.a) {
-            case 0:
-                collection.getClass();
-                byte b = 1;
-                if (collection instanceof cr5) {
-                    ed9 ed9Var = (ed9) ((cr5) collection);
-                    br5 br5Var = ed9Var.h;
-                    if (br5Var == null) {
-                        br5Var = new br5(ed9Var, b);
-                        ed9Var.h = br5Var;
-                    }
-                    collection = br5Var;
-                }
-                boolean z = false;
-                if (!(collection instanceof Set) || collection.size() <= size()) {
-                    Iterator it = collection.iterator();
-                    while (it.hasNext()) {
-                        z |= remove(it.next());
-                    }
-                } else {
-                    Iterator<E> it2 = iterator();
-                    while (it2.hasNext()) {
-                        if (collection.contains(it2.next())) {
-                            it2.remove();
-                            z = true;
-                        }
-                    }
-                }
-                return z;
-            case 1:
-                return y9f.a(this, collection);
-            default:
-                return daf.a(this, collection);
+    public yea(ykd ykdVar, Context context) {
+        this.a = ykdVar;
+        this.b = context;
+    }
+
+    public final void a(zea zeaVar) {
+        w1f.e("Must be called from the main thread.");
+        try {
+            ykd ykdVar = this.a;
+            tnd tndVar = new tnd(zeaVar);
+            Parcel R = ykdVar.R();
+            sqd.d(R, tndVar);
+            ykdVar.V(R, 2);
+        } catch (RemoteException e) {
+            c.a(e, "Unable to call %s on %s.", "addSessionManagerListener", ykd.class.getSimpleName());
         }
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public boolean retainAll(Collection collection) {
-        switch (this.a) {
-            case 0:
-                collection.getClass();
-                break;
-            case 1:
-                collection.getClass();
-                break;
-            default:
-                collection.getClass();
-                break;
+    public final void b(boolean z) {
+        ph6 ph6Var = c;
+        w1f.e("Must be called from the main thread.");
+        try {
+            Log.i(ph6Var.a, ph6Var.d("End session for %s", this.b.getPackageName()));
+            ykd ykdVar = this.a;
+            Parcel R = ykdVar.R();
+            int i = sqd.a;
+            R.writeInt(1);
+            R.writeInt(z ? 1 : 0);
+            ykdVar.V(R, 6);
+        } catch (RemoteException e) {
+            ph6Var.a(e, "Unable to call %s on %s.", "endCurrentSession", ykd.class.getSimpleName());
         }
-        return super.retainAll(collection);
+    }
+
+    public final ae1 c() {
+        w1f.e("Must be called from the main thread.");
+        sda d = d();
+        if (d == null || !(d instanceof ae1)) {
+            return null;
+        }
+        return (ae1) d;
+    }
+
+    public final sda d() {
+        w1f.e("Must be called from the main thread.");
+        try {
+            ykd ykdVar = this.a;
+            Parcel T = ykdVar.T(ykdVar.R(), 1);
+            bo5 T2 = iv7.T(T.readStrongBinder());
+            T.recycle();
+            return (sda) iv7.U(T2);
+        } catch (RemoteException e) {
+            c.a(e, "Unable to call %s on %s.", "getWrappedCurrentSession", ykd.class.getSimpleName());
+            return null;
+        }
     }
 }

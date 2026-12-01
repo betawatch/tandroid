@@ -1,7 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public abstract class vf6 {
-    public static final zn a = sb4.r;
+public final class vf6 extends m8 {
+    public final /* synthetic */ bg6 o;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vf6(bg6 bg6Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+        this.o = bg6Var;
+    }
+
+    @Override // m8, android.widget.PopupWindow
+    public final void dismiss() {
+        d(true);
+        this.o.P0 = null;
+    }
 }

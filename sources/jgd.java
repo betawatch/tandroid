@@ -1,49 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import android.content.Intent;
+import android.os.Bundle;
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.Task;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class jgd implements qhd {
-    public final byte a;
+public final /* synthetic */ class jgd implements Continuation, b8c, gpf {
+    public static final /* synthetic */ jgd a = new jgd();
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public jgd(int i) {
-        this.a = i;
+    @Override // b8c
+    public final Object apply(Object obj) {
+        return ((cze) obj).a();
     }
 
-    @Override // java.lang.annotation.Annotation
-    public final Class annotationType() {
-        return qhd.class;
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // com.google.android.gms.tasks.Continuation
+    public final /* synthetic */ Object then(Task task) {
+        Intent intent = (Intent) ((Bundle) task.getResult()).getParcelable("notification_data");
+        if (intent != null) {
+            return new yk2(intent);
         }
-        if (!(obj instanceof qhd)) {
-            return false;
-        }
-        qhd qhdVar = (qhd) obj;
-        return this.a == qhdVar.zza() && khd.a.equals(qhdVar.zzb());
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (khd.a.hashCode() ^ 2041407134);
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + khd.a + ')';
-    }
-
-    @Override // qhd
-    public final int zza() {
-        return this.a;
-    }
-
-    @Override // qhd
-    public final khd zzb() {
-        return khd.a;
+        return null;
     }
 }

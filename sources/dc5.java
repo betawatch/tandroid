@@ -1,33 +1,65 @@
 // default package
 
-import android.graphics.RenderNode;
-import android.view.View;
-import android.view.ViewGroup;
+import android.content.Context;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class dc5 extends zb5 {
-    public final /* synthetic */ gc5 h;
+public final class dc5 extends rc5 {
+    public final /* synthetic */ byte h = 0;
+    public final /* synthetic */ sb9 n;
 
-    public dc5(gc5 gc5Var) {
-        this.h = gc5Var;
-        this.e = -1;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public dc5(te5 te5Var, Context context) {
+        super(context, true);
+        this.n = te5Var;
     }
 
-    @Override // xa9
-    public final ub9 x(ViewGroup viewGroup, int i) {
-        yb5 yb5Var = new yb5(viewGroup.getContext());
-        yb5Var.setPadding(hl.M(22.0f), 0, hl.M(22.0f), 0);
-        xb5 xb5Var = new xb5(yb5Var);
-        gc5 gc5Var = this.h;
-        View view = gc5Var.X0;
-        RenderNode renderNode = gc5Var.V0;
-        float f = gc5Var.W0;
-        yb5 yb5Var2 = xb5Var.v;
-        yb5Var2.H = view;
-        yb5Var2.F = renderNode;
-        yb5Var2.G = f;
-        yb5Var2.setDelegate(gc5Var.Z0);
-        return xb5Var;
+    @Override // rc5, android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        byte b = this.h;
+        sb9 sb9Var = this.n;
+        switch (b) {
+            case 0:
+                super.onAttachedToWindow();
+                jc5 jc5Var = ((ec5) sb9Var).N;
+                if (jc5Var.F1.getVisibility() == 0 && jc5Var.B4) {
+                    jc5Var.z0(this, true);
+                    break;
+                }
+                break;
+            default:
+                super.onAttachedToWindow();
+                te5 te5Var = (te5) sb9Var;
+                if (te5Var.r && getParticipant() != null) {
+                    te5Var.E(this, true);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // rc5, android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        byte b = this.h;
+        sb9 sb9Var = this.n;
+        switch (b) {
+            case 0:
+                super.onDetachedFromWindow();
+                jc5 jc5Var = ((ec5) sb9Var).N;
+                jc5 jc5Var2 = jc5.o5;
+                jc5Var.z0(this, false);
+                break;
+            default:
+                super.onDetachedFromWindow();
+                ((te5) sb9Var).E(this, false);
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public dc5(ec5 ec5Var, LaunchActivity launchActivity) {
+        super(launchActivity, false);
+        this.n = ec5Var;
     }
 }

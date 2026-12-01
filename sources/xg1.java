@@ -1,80 +1,126 @@
 // default package
 
-import java.util.HashMap;
+import android.content.Context;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.TextView;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import org.telegram.tgnet.tl.TL_payments;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xg1 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ TLObject b;
-    public final /* synthetic */ TLRPC.TL_error c;
-    public final /* synthetic */ ngc d;
+public final class xg1 extends edc {
+    public static final /* synthetic */ int b = 0;
 
-    public /* synthetic */ xg1(e1b e1bVar, TLObject tLObject, TLRPC.TL_error tL_error, ngc ngcVar) {
-        this.b = tLObject;
-        this.c = tL_error;
-        this.d = ngcVar;
+    static {
+        edc.h(new xg1());
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ngc ngcVar = this.d;
-        TLRPC.TL_error tL_error = this.c;
-        TLObject tLObject = this.b;
-        switch (b) {
-            case 0:
-                if (tLObject == null) {
-                    e Q = LaunchActivity.Q();
-                    if (tL_error == null || Q == null || !"CHANNEL_PRIVATE".equals(tL_error.text)) {
-                        e31.Y().g0(tL_error, false);
-                    } else {
-                        LaunchActivity launchActivity = LaunchActivity.H1;
-                        if (launchActivity == null || !launchActivity.isFinishing()) {
-                            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, Q.getResourceProvider(), Q.getContext());
-                            String M0 = xd6.M0(R.string.AppName, null);
-                            id idVar = alertDialog$Builder.a;
-                            idVar.S = M0;
-                            HashMap hashMap = new HashMap();
-                            int i = xrb.L5;
-                            hashMap.put("info1", Integer.valueOf(xrb.w0(null, i, false)));
-                            hashMap.put("info2", Integer.valueOf(xrb.w0(null, i, false)));
-                            alertDialog$Builder.l(R.raw.not_available, 52, xrb.w0(null, i, false), hashMap);
-                            idVar.X = true;
-                            idVar.S = xd6.M0(2131752291, null);
-                            idVar.U = xd6.M0(2131752407, null);
-                            b00.u(null, 2131751998, alertDialog$Builder, null);
-                        }
+    @Override // edc
+    public final void b(View view, fdc fdcVar, boolean z, oec oecVar, tec tecVar) {
+        Object obj = fdcVar.H;
+        if (!(obj instanceof TL_payments.connectedBotStarRef)) {
+            if (obj instanceof TL_payments.starRefProgram) {
+                yg1 yg1Var = (yg1) view;
+                TL_payments.starRefProgram starrefprogram = (TL_payments.starRefProgram) obj;
+                boolean z2 = fdcVar.s;
+                TLRPC.User X1 = fg7.s1(yg1Var.a).X1(Long.valueOf(starrefprogram.bot_id));
+                bc0 bc0Var = new bc0((ysb) null);
+                bc0Var.q(X1);
+                yg1Var.c.g(X1, bc0Var);
+                yg1Var.h.setText(ogc.r(X1));
+                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+                if (starrefprogram.commission_permille > 0) {
+                    spannableStringBuilder.append((CharSequence) " d");
+                    kh4 kh4Var = new kh4();
+                    int i = ctb.lk;
+                    kh4Var.f = ctb.v0(i, null);
+                    kh4Var.r = i;
+                    kh4Var.s = null;
+                    kh4Var.n = true;
+                    kh4Var.w = bc.I0(starrefprogram.commission_permille);
+                    if (kh4Var.c != null) {
+                        kh4Var.c = null;
+                        kh4Var.a();
                     }
-                    ngcVar.a(null);
-                    break;
-                } else {
-                    ngcVar.a((TL_stories.TL_premium_boostsStatus) tLObject);
-                    break;
+                    spannableStringBuilder.setSpan(kh4Var, 1, 2, 33);
                 }
-                break;
-            default:
-                if (!(tLObject instanceof TLRPC.TL_payments_paymentFormStarGift)) {
-                    e1b.c(tL_error == null ? "NO_PAYMENT_FORM" : tL_error.text);
-                    ngcVar.a(null);
-                    break;
+                int i2 = starrefprogram.duration_months;
+                if (i2 == 0) {
+                    spannableStringBuilder.append((CharSequence) ve6.M0(2131748732, null));
+                } else if (i2 < 12 || i2 % 12 != 0) {
+                    spannableStringBuilder.append((CharSequence) ve6.G(i2, "Months", new Object[0]));
                 } else {
-                    ngcVar.a((TLRPC.TL_payments_paymentFormStarGift) tLObject);
-                    break;
+                    spannableStringBuilder.append((CharSequence) ve6.G(i2 / 12, "Years", new Object[0]));
                 }
+                yg1Var.n.setText(spannableStringBuilder);
+                yg1Var.r.setVisibility(z2 ? 0 : 8);
+                yg1Var.d.setVisibility(8);
+                yg1Var.f.setVisibility(8);
+                yg1Var.e.setVisibility(8);
+                yg1Var.s = z;
+                yg1Var.setWillNotDraw(!z);
+                return;
+            }
+            return;
         }
+        yg1 yg1Var2 = (yg1) view;
+        TL_payments.connectedBotStarRef connectedbotstarref = (TL_payments.connectedBotStarRef) obj;
+        boolean z3 = fdcVar.s;
+        ysb ysbVar = yg1Var2.b;
+        View view2 = yg1Var2.e;
+        ImageView imageView = yg1Var2.f;
+        TLRPC.User X12 = fg7.s1(yg1Var2.a).X1(Long.valueOf(connectedbotstarref.bot_id));
+        bc0 bc0Var2 = new bc0((ysb) null);
+        bc0Var2.q(X12);
+        yg1Var2.c.g(X12, bc0Var2);
+        TextView textView = yg1Var2.h;
+        textView.setText(zw3.m(ogc.r(X12), textView.getPaint().getFontMetricsInt(), false, null, 0));
+        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
+        if (connectedbotstarref.commission_permille > 0) {
+            spannableStringBuilder2.append((CharSequence) " d");
+            kh4 kh4Var2 = new kh4();
+            int i3 = ctb.lk;
+            kh4Var2.f = ctb.v0(i3, null);
+            kh4Var2.r = i3;
+            kh4Var2.s = null;
+            kh4Var2.n = true;
+            kh4Var2.w = bc.I0(connectedbotstarref.commission_permille);
+            if (kh4Var2.c != null) {
+                kh4Var2.c = null;
+                kh4Var2.a();
+            }
+            spannableStringBuilder2.setSpan(kh4Var2, 1, 2, 33);
+        }
+        int i4 = connectedbotstarref.duration_months;
+        if (i4 == 0) {
+            spannableStringBuilder2.append((CharSequence) ve6.M0(2131748732, null));
+        } else if (i4 < 12 || i4 % 12 != 0) {
+            spannableStringBuilder2.append((CharSequence) ve6.G(i4, "Months", new Object[0]));
+        } else {
+            spannableStringBuilder2.append((CharSequence) ve6.G(i4 / 12, "Years", new Object[0]));
+        }
+        yg1Var2.n.setText(spannableStringBuilder2);
+        yg1Var2.r.setVisibility(z3 ? 0 : 8);
+        yg1Var2.d.setVisibility(0);
+        imageView.setVisibility(0);
+        view2.setVisibility(0);
+        ShapeDrawable K = ctb.K(gl.M(9.665f), ctb.v0(connectedbotstarref.revoked ? ctb.nk : ctb.lk, ysbVar));
+        wtb M = aub.M(connectedbotstarref.revoked ? ctb.nk : ctb.lk);
+        view2.setBackground(K);
+        aub.j(view2, K, M, null, ysbVar);
+        imageView.setImageResource(connectedbotstarref.revoked ? R.drawable.msg_link_2 : R.drawable.msg_limit_links);
+        imageView.setScaleX(connectedbotstarref.revoked ? 0.8f : 0.6f);
+        imageView.setScaleY(connectedbotstarref.revoked ? 0.8f : 0.6f);
+        yg1Var2.s = z;
+        yg1Var2.setWillNotDraw(!z);
     }
 
-    public /* synthetic */ xg1(TLObject tLObject, ngc ngcVar, TLRPC.TL_error tL_error) {
-        this.b = tLObject;
-        this.d = ngcVar;
-        this.c = tL_error;
+    @Override // edc
+    public final View d(Context context, tb9 tb9Var, int i, ysb ysbVar) {
+        return new yg1(i, ysbVar, context);
     }
 }

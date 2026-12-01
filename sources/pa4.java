@@ -1,26 +1,94 @@
 // default package
 
-import android.graphics.Paint;
-import android.text.style.LineHeightSpan;
+import android.content.Context;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class pa4 implements LineHeightSpan {
-    public final int a;
-    public final int b;
+public final class pa4 extends hv4 {
+    public final /* synthetic */ byte j0;
 
-    public pa4(Paint.FontMetricsInt fontMetricsInt, int i) {
-        this.a = fontMetricsInt.ascent - i;
-        this.b = fontMetricsInt.top - i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public pa4(iq8 iq8Var, Context context, int i, int i2, Context context2) {
+        super(context, i, i2);
+        this.j0 = (byte) 4;
     }
 
-    @Override // android.text.style.LineHeightSpan
-    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
-        if (i4 == i3) {
-            return;
+    @Override // hv4
+    public final void g() {
+        switch (this.j0) {
+            case 4:
+                boolean z = r11.a;
+                break;
         }
-        int i5 = this.a;
-        fontMetricsInt.ascent = i5;
-        fontMetricsInt.top = Math.min(this.b, i5);
+    }
+
+    @Override // hv4
+    public final void n() {
+        switch (this.j0) {
+            case 5:
+                break;
+            default:
+                super.n();
+                break;
+        }
+    }
+
+    @Override // hv4, android.view.TextureView, android.view.View
+    public final void onAttachedToWindow() {
+        switch (this.j0) {
+            case 0:
+                super.onAttachedToWindow();
+                setPaused(false);
+                break;
+            case 1:
+                super.onAttachedToWindow();
+                setPaused(false);
+                break;
+            case 2:
+                super.onAttachedToWindow();
+                setPaused(false);
+                break;
+            case 3:
+                super.onAttachedToWindow();
+                setPaused(false);
+                break;
+            default:
+                super.onAttachedToWindow();
+                break;
+        }
+    }
+
+    @Override // hv4, android.view.View
+    public final void onDetachedFromWindow() {
+        switch (this.j0) {
+            case 0:
+                super.onDetachedFromWindow();
+                setPaused(true);
+                break;
+            case 1:
+                super.onDetachedFromWindow();
+                setPaused(true);
+                break;
+            case 2:
+                super.onDetachedFromWindow();
+                setPaused(true);
+                break;
+            case 3:
+                super.onDetachedFromWindow();
+                setPaused(true);
+                break;
+            default:
+                super.onDetachedFromWindow();
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ pa4(Context context, int i, int i2, byte b) {
+        super(context, i, i2);
+        this.j0 = b;
+    }
+
+    private final void p() {
     }
 }

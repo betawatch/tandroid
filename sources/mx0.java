@@ -1,21 +1,55 @@
 // default package
 
-import android.graphics.ColorFilter;
-import android.graphics.drawable.DrawableWrapper;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class mx0 extends DrawableWrapper {
-    public ColorFilter a;
+public final /* synthetic */ class mx0 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yx0 b;
 
-    @Override // android.graphics.drawable.DrawableWrapper, android.graphics.drawable.Drawable
-    public final ColorFilter getColorFilter() {
-        return this.a;
+    public /* synthetic */ mx0(yx0 yx0Var, byte b) {
+        this.a = b;
+        this.b = yx0Var;
     }
 
-    @Override // android.graphics.drawable.DrawableWrapper, android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a = colorFilter;
-        super.setColorFilter(colorFilter);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        yx0 yx0Var = this.b;
+        switch (b) {
+            case 0:
+                yx0Var.B0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                px0 px0Var = yx0Var.c;
+                if (px0Var != null) {
+                    px0Var.invalidate();
+                    break;
+                }
+                break;
+            case 1:
+                yx0Var.b0();
+                break;
+            case 2:
+                yx0Var.B0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                px0 px0Var2 = yx0Var.c;
+                if (px0Var2 != null) {
+                    px0Var2.invalidate();
+                    break;
+                }
+                break;
+            case 3:
+                yx0Var.b0();
+                break;
+            case 4:
+                yx0Var.b0();
+                break;
+            case 5:
+                yx0Var.b0();
+                break;
+            default:
+                int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                yx0Var.s0(yx0Var.X.intValue(), intValue, intValue);
+                break;
+        }
     }
 }

@@ -1,213 +1,88 @@
 // default package
 
-import android.os.Build;
-import android.util.Log;
-import android.window.OnBackInvokedCallback;
-import android.window.OnBackInvokedDispatcher;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.LinkedHashSet;
-import java.util.List;
-import java.util.ListIterator;
+import android.text.TextUtils;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class yu7 {
-    public final Runnable a;
-    public final ks b = new ks();
-    public er4 c;
-    public final OnBackInvokedCallback d;
-    public OnBackInvokedDispatcher e;
-    public boolean f;
-    public boolean g;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class yu7 implements shc {
+    public final /* synthetic */ int[] a;
+    public final /* synthetic */ o51 b;
+    public final /* synthetic */ o51 c;
+    public final /* synthetic */ TLRPC.TL_messages_requestUrlAuth d;
+    public final /* synthetic */ yx0 e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ String g;
+    public final /* synthetic */ TLRPC.UrlAuthResult h;
+    public final /* synthetic */ String[] i;
+    public final /* synthetic */ boolean j;
+    public final /* synthetic */ cw0 k;
+    public final /* synthetic */ String l;
+    public final /* synthetic */ ysb m;
 
-    public yu7(Runnable runnable) {
-        OnBackInvokedCallback a;
-        this.a = runnable;
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 33) {
-            if (i >= 34) {
-                a = vu7.a.a(new ru7(this, (byte) 0), new ru7(this, (byte) 1), new su7(this, (byte) 0), new su7(this, (byte) 1));
-            } else {
-                a = tu7.a.a(new su7(this, (byte) 2));
-            }
-            this.d = a;
-        }
+    public /* synthetic */ yu7(int[] iArr, o51 o51Var, o51 o51Var2, TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth, yx0 yx0Var, boolean z, String str, TLRPC.UrlAuthResult urlAuthResult, String[] strArr, boolean z2, cw0 cw0Var, String str2, ysb ysbVar) {
+        this.a = iArr;
+        this.b = o51Var;
+        this.c = o51Var2;
+        this.d = tL_messages_requestUrlAuth;
+        this.e = yx0Var;
+        this.f = z;
+        this.g = str;
+        this.h = urlAuthResult;
+        this.i = strArr;
+        this.j = z2;
+        this.k = cw0Var;
+        this.l = str2;
+        this.m = ysbVar;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r2v6 */
-    /* JADX WARN: Type inference failed for: r2v7 */
-    /* JADX WARN: Type inference failed for: r2v8, types: [java.lang.Object] */
-    public final void a() {
-        er4 er4Var;
-        er4 er4Var2 = this.c;
-        if (er4Var2 == null) {
-            ks ksVar = this.b;
-            ListIterator listIterator = ksVar.listIterator(ksVar.c);
-            while (true) {
-                if (listIterator.hasPrevious()) {
-                    er4Var = listIterator.previous();
-                    if (((er4) er4Var).a) {
-                        break;
+    @Override // shc
+    public final void a(Object obj) {
+        int[] iArr = this.a;
+        o51 o51Var = this.b;
+        o51 o51Var2 = this.c;
+        final TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth = this.d;
+        final yx0 yx0Var = this.e;
+        final boolean z = this.f;
+        final String str = this.g;
+        final TLRPC.UrlAuthResult urlAuthResult = this.h;
+        final String[] strArr = this.i;
+        final boolean z2 = this.j;
+        final cw0 cw0Var = this.k;
+        final String str2 = this.l;
+        final ysb ysbVar = this.m;
+        final Integer num = (Integer) obj;
+        byte b = 0;
+        if (iArr[0] == num.intValue() || o51Var.R || o51Var2.R) {
+            return;
+        }
+        final hd hdVar = new hd(3, null, a.b);
+        hdVar.q(200L);
+        ConnectionsManager.getInstance(num.intValue()).sendRequestTyped(tL_messages_requestUrlAuth, new hc(b), new lhc() { // from class: uu7
+            @Override // lhc
+            public final void a(Object obj2, Object obj3) {
+                TLRPC.UrlAuthResult urlAuthResult2 = (TLRPC.UrlAuthResult) obj2;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj3;
+                hd.this.dismiss();
+                yx0 yx0Var2 = yx0Var;
+                if (urlAuthResult2 != null) {
+                    yx0Var2.dismiss();
+                    bv7.b(z, num.intValue(), tL_messages_requestUrlAuth, urlAuthResult2, str, urlAuthResult, strArr[0], z2, cw0Var);
+                } else if (tL_error != null) {
+                    if (!"URL_EXPIRED".equalsIgnoreCase(tL_error.text)) {
+                        yo8.u(yx0Var2.E, yx0Var2.H0, tL_error, false);
+                        return;
                     }
-                } else {
-                    er4Var = 0;
-                    break;
+                    yx0Var2.dismiss();
+                    p31 a = bv7.a();
+                    String M0 = ve6.M0(2131753113, null);
+                    String str3 = str2;
+                    a.I(R.raw.error, M0, TextUtils.isEmpty(str3) ? ve6.M0(2131753114, null) : gl.M2(ctb.v0(ctb.xj, ysbVar), ve6.a0(null, null, 2131753115, str3))).j();
                 }
             }
-            er4Var2 = er4Var;
-        }
-        this.c = null;
-        if (er4Var2 == null) {
-            this.a.run();
-            return;
-        }
-        mr4 mr4Var = er4Var2.d;
-        if (mr4.K(3)) {
-            Log.d("FragmentManager", "handleOnBackPressed. PREDICTIVE_BACK = true fragment manager " + mr4Var);
-        }
-        er4 er4Var3 = mr4Var.j;
-        ArrayList arrayList = mr4Var.n;
-        mr4Var.i = true;
-        mr4Var.A(true);
-        int i = 0;
-        mr4Var.i = false;
-        if (mr4Var.h == null) {
-            if (er4Var3.a) {
-                if (mr4.K(3)) {
-                    Log.d("FragmentManager", "Calling popBackStackImmediate via onBackPressed callback");
-                }
-                mr4Var.S();
-                return;
-            } else {
-                if (mr4.K(3)) {
-                    Log.d("FragmentManager", "Calling onBackPressed via onBackPressed callback");
-                }
-                mr4Var.g.a();
-                return;
-            }
-        }
-        if (!arrayList.isEmpty()) {
-            LinkedHashSet linkedHashSet = new LinkedHashSet(mr4.F(mr4Var.h));
-            int size = arrayList.size();
-            int i2 = 0;
-            while (i2 < size) {
-                Object obj = arrayList.get(i2);
-                i2++;
-                if (obj != null) {
-                    fhc.d();
-                    return;
-                }
-                Iterator it = linkedHashSet.iterator();
-                if (it.hasNext()) {
-                    throw null;
-                }
-            }
-        }
-        ArrayList arrayList2 = mr4Var.h.a;
-        int size2 = arrayList2.size();
-        int i3 = 0;
-        while (i3 < size2) {
-            Object obj2 = arrayList2.get(i3);
-            i3++;
-            jq4 jq4Var = ((cs4) obj2).b;
-            if (jq4Var != null) {
-                jq4Var.y = false;
-            }
-        }
-        Iterator it2 = mr4Var.f(0, 1, new ArrayList(Collections.singletonList(mr4Var.h))).iterator();
-        while (it2.hasNext()) {
-            fd3 fd3Var = (fd3) it2.next();
-            ArrayList arrayList3 = fd3Var.c;
-            if (mr4.K(3)) {
-                Log.d("FragmentManager", "SpecialEffectsController: Completing Back ");
-            }
-            fd3Var.d(arrayList3);
-            ArrayList arrayList4 = new ArrayList();
-            int size3 = arrayList3.size();
-            int i4 = 0;
-            while (i4 < size3) {
-                Object obj3 = arrayList3.get(i4);
-                i4++;
-                ((ksa) obj3).getClass();
-                im2.d(null, arrayList4);
-            }
-            List k = cm2.k(cm2.m(arrayList4));
-            int size4 = k.size();
-            for (int i5 = 0; i5 < size4; i5++) {
-                ((jsa) k.get(i5)).a(fd3Var.a);
-            }
-            int size5 = arrayList3.size();
-            for (int i6 = 0; i6 < size5; i6++) {
-                ((ksa) arrayList3.get(i6)).getClass();
-            }
-            List k2 = cm2.k(arrayList3);
-            if (k2.size() > 0) {
-                ((ksa) k2.get(0)).getClass();
-                throw null;
-            }
-        }
-        ArrayList arrayList5 = mr4Var.h.a;
-        int size6 = arrayList5.size();
-        while (i < size6) {
-            Object obj4 = arrayList5.get(i);
-            i++;
-            jq4 jq4Var2 = ((cs4) obj4).b;
-            if (jq4Var2 != null && jq4Var2.W == null) {
-                mr4Var.g(jq4Var2).j();
-            }
-        }
-        mr4Var.h = null;
-        mr4Var.h0();
-        if (mr4.K(3)) {
-            Log.d("FragmentManager", "Op is being set to null");
-            Log.d("FragmentManager", "OnBackPressedCallback enabled=" + er4Var3.a + " for  FragmentManager " + mr4Var);
-        }
-    }
-
-    public final void b(boolean z) {
-        OnBackInvokedCallback onBackInvokedCallback;
-        OnBackInvokedDispatcher onBackInvokedDispatcher = this.e;
-        if (onBackInvokedDispatcher == null || (onBackInvokedCallback = this.d) == null) {
-            return;
-        }
-        boolean z2 = this.f;
-        tu7 tu7Var = tu7.a;
-        if (z) {
-            if (z2) {
-                return;
-            }
-            tu7Var.b(onBackInvokedDispatcher, 0, onBackInvokedCallback);
-            this.f = true;
-            return;
-        }
-        if (z2) {
-            tu7Var.c(onBackInvokedDispatcher, onBackInvokedCallback);
-            this.f = false;
-        }
-    }
-
-    public final void c() {
-        boolean z = this.g;
-        boolean z2 = false;
-        ks ksVar = this.b;
-        if (ksVar == null || !ksVar.isEmpty()) {
-            Iterator it = ksVar.iterator();
-            while (true) {
-                if (!it.hasNext()) {
-                    break;
-                } else if (((er4) it.next()).a) {
-                    z2 = true;
-                    break;
-                }
-            }
-        }
-        this.g = z2;
-        if (z2 == z || Build.VERSION.SDK_INT < 33) {
-            return;
-        }
-        b(z2);
+        });
     }
 }

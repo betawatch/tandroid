@@ -1,323 +1,371 @@
 // default package
 
-import java.io.EOFException;
-import java.util.List;
+import java.util.Arrays;
+import java.util.Collections;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class lb implements p84 {
-    public final int a;
-    public final i18 d;
-    public final ae1 e;
-    public r84 f;
-    public long g;
-    public boolean j;
-    public boolean k;
-    public boolean l;
-    public final mb b = new mb(0, null, "audio/mp4a-latm", true);
-    public final i18 c = new i18(2048);
-    public int i = -1;
-    public long h = -1;
+public final class lb implements kw3 {
+    public static final byte[] x = {73, 68, 51};
+    public final boolean a;
+    public final String d;
+    public final int e;
+    public final String f;
+    public String g;
+    public a7c h;
+    public a7c i;
+    public boolean m;
+    public boolean n;
+    public int q;
+    public boolean r;
+    public int t;
+    public a7c v;
+    public long w;
+    public final ne1 b = new ne1(7, new byte[7]);
+    public final m28 c = new m28(Arrays.copyOf(x, 10));
+    public int o = -1;
+    public int p = -1;
+    public long s = -9223372036854775807L;
+    public long u = -9223372036854775807L;
+    public byte j = 0;
+    public int k = 0;
+    public short l = 256;
 
-    public lb(int i) {
-        this.a = i;
-        i18 i18Var = new i18(10);
-        this.d = i18Var;
-        byte[] bArr = i18Var.a;
-        this.e = new ae1(bArr.length, bArr);
+    public lb(int i, String str, String str2, boolean z) {
+        this.a = z;
+        this.d = str;
+        this.e = i;
+        this.f = str2;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:10:0x00c5  */
-    /* JADX WARN: Removed duplicated region for block: B:13:0x00ce  */
-    /* JADX WARN: Removed duplicated region for block: B:33:0x0126 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:35:0x0128  */
-    /* JADX WARN: Removed duplicated region for block: B:44:0x00c7  */
-    /* JADX WARN: Removed duplicated region for block: B:77:0x00a8  */
-    /* JADX WARN: Removed duplicated region for block: B:79:0x00af  */
-    @Override // p84
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int b(q84 q84Var, w11 w11Var) {
-        long j;
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r11v10 */
+    /* JADX WARN: Type inference failed for: r11v14 */
+    /* JADX WARN: Type inference failed for: r11v9 */
+    /* JADX WARN: Type inference failed for: r21v1 */
+    /* JADX WARN: Type inference failed for: r21v2 */
+    /* JADX WARN: Type inference failed for: r4v21 */
+    /* JADX WARN: Type inference failed for: r4v22 */
+    /* JADX WARN: Type inference failed for: r4v26 */
+    /* JADX WARN: Type inference failed for: r5v19 */
+    /* JADX WARN: Type inference failed for: r5v20 */
+    /* JADX WARN: Type inference failed for: r5v21 */
+    /* JADX WARN: Type inference failed for: r5v31 */
+    /* JADX WARN: Type inference failed for: r5v32 */
+    /* JADX WARN: Type inference failed for: r8v16 */
+    @Override // kw3
+    public final void b(m28 m28Var) {
         int i;
+        byte b;
+        byte b2;
+        ?? r4;
+        byte b3;
         int i2;
-        long j2;
-        long j3;
-        boolean z;
-        boolean z2;
-        mb mbVar;
-        boolean z3;
-        this.f.getClass();
-        long j4 = ((ob3) q84Var).c;
-        int i3 = this.a;
-        int i4 = i3 & 2;
-        int i5 = 0;
-        if (i4 != 0 || ((i3 & 1) != 0 && j4 != -1)) {
-            ae1 ae1Var = this.e;
-            i18 i18Var = this.d;
-            if (!this.j) {
-                this.i = -1;
-                ob3 ob3Var = (ob3) q84Var;
-                ob3Var.f = 0;
-                j = 0;
-                if (ob3Var.d == 0) {
-                    g(ob3Var);
-                }
-                i = 0;
+        int i3;
+        this.h.getClass();
+        String str = jhc.a;
+        while (m28Var.a() > 0) {
+            byte b4 = this.j;
+            m28 m28Var2 = this.c;
+            byte b5 = 3;
+            ne1 ne1Var = this.b;
+            int i4 = 0;
+            int i5 = 4;
+            int i6 = 1;
+            if (b4 == 0) {
+                byte[] bArr = m28Var.a;
+                int i7 = m28Var.b;
+                int i8 = m28Var.c;
                 while (true) {
-                    try {
-                        try {
-                            ob3 ob3Var2 = (ob3) q84Var;
-                            if (!ob3Var2.d(i18Var.a, i5, 2, true)) {
-                                break;
-                            }
-                            i18Var.N(i5);
-                            if (((i18Var.H() & 65526) == 65520 ? 1 : i5) != 0) {
-                                if (!ob3Var2.d(i18Var.a, i5, 4, true)) {
-                                    break;
-                                }
-                                ae1Var.l(14);
-                                int f = ae1Var.f(13);
-                                if (f > 6) {
-                                    j3 = j + f;
-                                    i++;
-                                    if (i == 1000) {
+                    if (i7 >= i8) {
+                        m28Var.N(i7);
+                        break;
+                    }
+                    i = i7 + 1;
+                    b = b5;
+                    b2 = bArr[i7];
+                    int i9 = b2 & 255;
+                    if (this.l != 512 || (((65280 | ((((byte) i9) & 255) == true ? 1 : 0)) == true ? 1 : 0) & 65526) != 65520) {
+                        r4 = i6;
+                    } else {
+                        if (this.n) {
+                            break;
+                        }
+                        int i10 = i7 - 1;
+                        m28Var.N(i7);
+                        byte[] bArr2 = ne1Var.b;
+                        if (m28Var.a() >= i6) {
+                            m28Var.k(i4, i6, bArr2);
+                            ne1Var.l(i5);
+                            int f = ne1Var.f(i6);
+                            int i11 = this.o;
+                            if (i11 == -1 || f == i11) {
+                                if (this.p != -1) {
+                                    byte[] bArr3 = ne1Var.b;
+                                    if (m28Var.a() < i6) {
                                         break;
                                     }
-                                    try {
-                                        if (!ob3Var2.a(f - 6, true)) {
-                                            break;
-                                        }
-                                        j = j3;
-                                        i5 = 0;
-                                    } catch (EOFException unused) {
+                                    m28Var.k(i4, i6, bArr3);
+                                    ne1Var.l(2);
+                                    i3 = 4;
+                                    if (ne1Var.f(4) == this.p) {
+                                        m28Var.N(i);
                                     }
                                 } else {
-                                    j2 = j;
-                                    try {
-                                        this.j = true;
-                                        throw l18.a("Malformed ADTS stream", null);
-                                    } catch (EOFException unused2) {
-                                        j = j2;
-                                        ob3Var.f = 0;
-                                        if (i <= 0) {
+                                    i3 = 4;
+                                }
+                                byte[] bArr4 = ne1Var.b;
+                                if (m28Var.a() < i3) {
+                                    break;
+                                }
+                                m28Var.k(i4, i3, bArr4);
+                                ne1Var.l(14);
+                                int f2 = ne1Var.f(13);
+                                if (f2 >= 7) {
+                                    byte[] bArr5 = m28Var.a;
+                                    int i12 = m28Var.c;
+                                    int i13 = i10 + f2;
+                                    if (i13 < i12) {
+                                        byte b6 = bArr5[i13];
+                                        if (b6 != -1) {
+                                            if (b6 == 73) {
+                                                int i14 = i13 + 1;
+                                                if (i14 == i12) {
+                                                    break;
+                                                }
+                                                if (bArr5[i14] == 68) {
+                                                    int i15 = i13 + 2;
+                                                    if (i15 == i12) {
+                                                        break;
+                                                    } else if (bArr5[i15] == 51) {
+                                                        break;
+                                                    }
+                                                }
+                                            }
+                                        } else {
+                                            int i16 = i13 + 1;
+                                            if (i16 == i12) {
+                                                break;
+                                            }
+                                            byte b7 = bArr5[i16];
+                                            if ((((65280 | ((b7 & 255) == true ? 1 : 0)) == true ? 1 : 0) & 65526) == 65520 && ((b7 & 8) >> 3) == f) {
+                                                break;
+                                            }
                                         }
-                                        this.j = true;
-                                        i18 i18Var2 = this.c;
-                                        int read = ((ob3) q84Var).read(i18Var2.a, 0, 2048);
-                                        if (read == i2) {
-                                        }
-                                        z2 = this.l;
-                                        mb mbVar2 = this.b;
-                                        if (!z2) {
-                                        }
-                                        mbVar = mbVar2;
-                                        z3 = true;
-                                        if (z) {
-                                        }
+                                    } else {
+                                        break;
                                     }
                                 }
-                            } else {
-                                i = i5;
-                                break;
-                            }
-                        } catch (EOFException unused3) {
-                        }
-                    } catch (EOFException unused4) {
-                    }
-                }
-                ob3Var.f = 0;
-                if (i <= 0) {
-                    this.i = (int) (j / i);
-                    i2 = -1;
-                } else {
-                    i2 = -1;
-                    this.i = -1;
-                }
-                this.j = true;
-                i18 i18Var22 = this.c;
-                int read2 = ((ob3) q84Var).read(i18Var22.a, 0, 2048);
-                z = read2 == i2;
-                z2 = this.l;
-                mb mbVar22 = this.b;
-                if (!z2) {
-                    boolean z4 = (i3 & 1) != 0 && this.i > 0;
-                    if (!z4 || mbVar22.s != -9223372036854775807L || z) {
-                        if (z4) {
-                            long j5 = mbVar22.s;
-                            if (j5 != -9223372036854775807L) {
-                                r84 r84Var = this.f;
-                                boolean z5 = i4 != 0;
-                                int i6 = this.i;
-                                mbVar = mbVar22;
-                                r84Var.m0(new st2(j4, this.h, (int) (((i6 << 3) * 1000000) / j5), i6, z5, true));
-                                z3 = true;
-                                this.l = true;
-                                if (z) {
-                                    return -1;
-                                }
-                                i18Var22.N(0);
-                                i18Var22.M(read2);
-                                if (!this.k) {
-                                    mbVar.u = this.g;
-                                    this.k = z3;
-                                }
-                                mbVar.b(i18Var22);
-                                return 0;
                             }
                         }
-                        mbVar = mbVar22;
-                        this.f.m0(new qc0(-9223372036854775807L));
-                        z3 = true;
-                        this.l = true;
-                        if (z) {
+                        r4 = true;
+                    }
+                    short s = this.l;
+                    int i17 = i9 | s;
+                    if (i17 == 329) {
+                        b3 = 3;
+                        i2 = 0;
+                        this.l = (short) 768;
+                    } else if (i17 == 511) {
+                        b3 = 3;
+                        i2 = 0;
+                        this.l = (short) 512;
+                    } else if (i17 == 836) {
+                        b3 = 3;
+                        i2 = 0;
+                        this.l = (short) 1024;
+                    } else {
+                        if (i17 == 1075) {
+                            this.j = (byte) 2;
+                            this.k = 3;
+                            this.t = 0;
+                            m28Var2.N(0);
+                            m28Var.N(i);
+                            break;
+                        }
+                        if (s != 256) {
+                            this.l = (short) 256;
+                            b3 = 3;
+                            i2 = 0;
+                            i6 = r4;
+                            i5 = 4;
+                            i4 = i2;
+                            b5 = b3;
+                        } else {
+                            b3 = 3;
+                            i2 = 0;
                         }
                     }
+                    i7 = i;
+                    i6 = r4;
+                    i5 = 4;
+                    i4 = i2;
+                    b5 = b3;
                 }
-                mbVar = mbVar22;
-                z3 = true;
-                if (z) {
-                }
-            }
-        }
-        i2 = -1;
-        i18 i18Var222 = this.c;
-        int read22 = ((ob3) q84Var).read(i18Var222.a, 0, 2048);
-        if (read22 == i2) {
-        }
-        z2 = this.l;
-        mb mbVar222 = this.b;
-        if (!z2) {
-        }
-        mbVar = mbVar222;
-        z3 = true;
-        if (z) {
-        }
-        j = j3;
-        ob3Var.f = 0;
-        if (i <= 0) {
-        }
-        this.j = true;
-        i18 i18Var2222 = this.c;
-        int read222 = ((ob3) q84Var).read(i18Var2222.a, 0, 2048);
-        if (read222 == i2) {
-        }
-        z2 = this.l;
-        mb mbVar2222 = this.b;
-        if (!z2) {
-        }
-        mbVar = mbVar2222;
-        z3 = true;
-        if (z) {
-        }
-        j2 = j;
-        j = j2;
-        ob3Var.f = 0;
-        if (i <= 0) {
-        }
-        this.j = true;
-        i18 i18Var22222 = this.c;
-        int read2222 = ((ob3) q84Var).read(i18Var22222.a, 0, 2048);
-        if (read2222 == i2) {
-        }
-        z2 = this.l;
-        mb mbVar22222 = this.b;
-        if (!z2) {
-        }
-        mbVar = mbVar22222;
-        z3 = true;
-        if (z) {
-        }
-    }
-
-    @Override // p84
-    public final boolean c(q84 q84Var) {
-        ob3 ob3Var = (ob3) q84Var;
-        int g = g(ob3Var);
-        int i = g;
-        int i2 = 0;
-        int i3 = 0;
-        do {
-            i18 i18Var = this.d;
-            ob3Var.d(i18Var.a, 0, 2, false);
-            i18Var.N(0);
-            if ((i18Var.H() & 65526) == 65520) {
-                i2++;
-                if (i2 >= 4 && i3 > 188) {
-                    return true;
-                }
-                ob3Var.d(i18Var.a, 0, 4, false);
-                ae1 ae1Var = this.e;
-                ae1Var.l(14);
-                int f = ae1Var.f(13);
-                if (f <= 6) {
-                    i++;
-                    ob3Var.f = 0;
-                    ob3Var.a(i, false);
+                this.q = (b2 & 8) >> 3;
+                this.m = (b2 & 1) == 0;
+                if (this.n) {
+                    this.j = b;
+                    this.k = 0;
                 } else {
-                    ob3Var.a(f - 6, false);
-                    i3 += f;
+                    this.j = (byte) 1;
+                    this.k = 0;
                 }
-            } else {
-                i++;
-                ob3Var.f = 0;
-                ob3Var.a(i, false);
+                m28Var.N(i);
+            } else if (b4 != 1) {
+                if (b4 == 2) {
+                    byte[] bArr6 = m28Var2.a;
+                    int min = Math.min(m28Var.a(), 10 - this.k);
+                    m28Var.k(this.k, min, bArr6);
+                    int i18 = this.k + min;
+                    this.k = i18;
+                    if (i18 == 10) {
+                        this.i.e(10, m28Var2);
+                        m28Var2.N(6);
+                        a7c a7cVar = this.i;
+                        int z = m28Var2.z() + 10;
+                        this.j = (byte) 4;
+                        this.k = 10;
+                        this.v = a7cVar;
+                        this.w = 0L;
+                        this.t = z;
+                    }
+                } else if (b4 == 3) {
+                    int i19 = this.m ? 7 : 5;
+                    byte[] bArr7 = ne1Var.b;
+                    int min2 = Math.min(m28Var.a(), i19 - this.k);
+                    m28Var.k(this.k, min2, bArr7);
+                    int i20 = this.k + min2;
+                    this.k = i20;
+                    if (i20 == i19) {
+                        ne1Var.l(0);
+                        if (this.r) {
+                            ne1Var.n(10);
+                        } else {
+                            int f3 = ne1Var.f(2) + 1;
+                            if (f3 != 2) {
+                                ald.f("AdtsReader", "Detected audio object type: " + f3 + ", but assuming AAC LC.");
+                                f3 = 2;
+                            }
+                            ne1Var.n(5);
+                            int f4 = ne1Var.f(3);
+                            int i21 = this.p;
+                            byte[] bArr8 = {(byte) (((f3 << 3) & nr7.W3) | ((i21 >> 1) & 7)), (byte) (((i21 << 7) & 128) | ((f4 << 3) & nr7.E1))};
+                            h1 j = lo2.j(new ne1(2, bArr8), false);
+                            jq4 jq4Var = new jq4();
+                            jq4Var.a = this.g;
+                            jq4Var.r = pj7.n(this.f);
+                            jq4Var.s = pj7.n("audio/mp4a-latm");
+                            jq4Var.k = j.c;
+                            jq4Var.M = j.b;
+                            jq4Var.O = j.a;
+                            jq4Var.v = Collections.singletonList(bArr8);
+                            jq4Var.d = this.d;
+                            jq4Var.f = this.e;
+                            kq4 kq4Var = new kq4(jq4Var);
+                            this.s = 1024000000 / kq4Var.P;
+                            this.h.g(kq4Var);
+                            this.r = true;
+                        }
+                        ne1Var.n(4);
+                        int f5 = ne1Var.f(13);
+                        int i22 = f5 - 7;
+                        if (this.m) {
+                            i22 = f5 - 9;
+                        }
+                        a7c a7cVar2 = this.h;
+                        long j2 = this.s;
+                        this.j = (byte) 4;
+                        this.k = 0;
+                        this.v = a7cVar2;
+                        this.w = j2;
+                        this.t = i22;
+                    }
+                } else {
+                    if (b4 != 4) {
+                        qmb.c();
+                        return;
+                    }
+                    int min3 = Math.min(m28Var.a(), this.t - this.k);
+                    this.v.e(min3, m28Var);
+                    int i23 = this.k + min3;
+                    this.k = i23;
+                    if (i23 == this.t) {
+                        x1f.p(this.u != -9223372036854775807L);
+                        this.v.a(this.u, 1, this.t, 0, null);
+                        this.u += this.w;
+                        this.j = (byte) 0;
+                        this.k = 0;
+                        this.l = (short) 256;
+                    }
+                }
+            } else if (m28Var.a() != 0) {
+                ne1Var.b[0] = m28Var.a[m28Var.b];
+                ne1Var.l(2);
+                int f6 = ne1Var.f(4);
+                int i24 = this.p;
+                if (i24 == -1 || f6 == i24) {
+                    if (!this.n) {
+                        this.n = true;
+                        this.o = this.q;
+                        this.p = f6;
+                    }
+                    this.j = (byte) 3;
+                    this.k = 0;
+                } else {
+                    this.n = false;
+                    this.j = (byte) 0;
+                    this.k = 0;
+                    this.l = (short) 256;
+                }
             }
-            i2 = 0;
-            i3 = 0;
-        } while (i - g < 8192);
-        return false;
-    }
-
-    @Override // p84
-    public final void d(long j, long j2) {
-        this.k = false;
-        this.b.d();
-        this.g = j2;
-    }
-
-    @Override // p84
-    public final List e() {
-        qq5 qq5Var = sq5.b;
-        return yc9.e;
-    }
-
-    @Override // p84
-    public final void f(r84 r84Var) {
-        this.f = r84Var;
-        this.b.h(r84Var, new iac(0, 1));
-        r84Var.C();
-    }
-
-    public final int g(ob3 ob3Var) {
-        int i = 0;
-        while (true) {
-            i18 i18Var = this.d;
-            ob3Var.d(i18Var.a, 0, 10, false);
-            i18Var.N(0);
-            if (i18Var.D() != 4801587) {
-                break;
-            }
-            i18Var.O(3);
-            int z = i18Var.z();
-            i += z + 10;
-            ob3Var.a(z, false);
         }
-        ob3Var.f = 0;
-        ob3Var.a(i, false);
-        if (this.h == -1) {
-            this.h = i;
+    }
+
+    @Override // kw3
+    public final void d() {
+        this.u = -9223372036854775807L;
+        this.n = false;
+        this.j = (byte) 0;
+        this.k = 0;
+        this.l = (short) 256;
+    }
+
+    @Override // kw3
+    public final void g(int i, long j) {
+        this.u = j;
+    }
+
+    @Override // kw3
+    public final void h(n94 n94Var, nbc nbcVar) {
+        nbcVar.a();
+        nbcVar.b();
+        this.g = nbcVar.e;
+        nbcVar.b();
+        a7c c0 = n94Var.c0(nbcVar.d, 1);
+        this.h = c0;
+        this.v = c0;
+        if (!this.a) {
+            this.i = new wp3();
+            return;
         }
-        return i;
+        nbcVar.a();
+        nbcVar.b();
+        a7c c02 = n94Var.c0(nbcVar.d, 5);
+        this.i = c02;
+        jq4 jq4Var = new jq4();
+        nbcVar.b();
+        jq4Var.a = nbcVar.e;
+        jq4Var.r = pj7.n(this.f);
+        jq4Var.s = pj7.n("application/id3");
+        nsb.w(jq4Var, c02);
     }
 
-    @Override // p84
-    public final p84 a() {
-        return this;
+    @Override // kw3
+    public final void e() {
     }
 
-    @Override // p84
-    public final void release() {
+    @Override // kw3
+    public final void f() {
     }
 }

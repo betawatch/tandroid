@@ -1,142 +1,50 @@
 // default package
 
-import android.text.Editable;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class ej9 {
+    public static final ej9 a;
+    public static final ej9 b;
+    public static final ej9 c;
+    public static final ej9 d;
+    public static final ej9 e;
+    public static final ej9 f;
+    public static final /* synthetic */ ej9[] h;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class ej9 implements sj9 {
-    public final /* synthetic */ hj9 a;
+    /* JADX INFO: Fake field, exist only in values array */
+    ej9 EF0;
 
-    public ej9(hj9 hj9Var) {
-        this.a = hj9Var;
+    static {
+        ej9 ej9Var = new ej9("OTHER", 0);
+        ej9 ej9Var2 = new ej9("ORIENTATION", 1);
+        ej9 ej9Var3 = new ej9("BYTE_SEGMENTS", 2);
+        a = ej9Var3;
+        ej9 ej9Var4 = new ej9("ERROR_CORRECTION_LEVEL", 3);
+        b = ej9Var4;
+        ej9 ej9Var5 = new ej9("ERRORS_CORRECTED", 4);
+        c = ej9Var5;
+        ej9 ej9Var6 = new ej9("ERASURES_CORRECTED", 5);
+        ej9 ej9Var7 = new ej9("ISSUE_NUMBER", 6);
+        ej9 ej9Var8 = new ej9("SUGGESTED_PRICE", 7);
+        ej9 ej9Var9 = new ej9("POSSIBLE_COUNTRY", 8);
+        ej9 ej9Var10 = new ej9("UPC_EAN_EXTENSION", 9);
+        ej9 ej9Var11 = new ej9("PDF417_EXTRA_METADATA", 10);
+        ej9 ej9Var12 = new ej9("STRUCTURED_APPEND_SEQUENCE", 11);
+        d = ej9Var12;
+        ej9 ej9Var13 = new ej9("STRUCTURED_APPEND_PARITY", 12);
+        e = ej9Var13;
+        ej9 ej9Var14 = new ej9("SYMBOLOGY_IDENTIFIER", 13);
+        f = ej9Var14;
+        h = new ej9[]{ej9Var, ej9Var2, ej9Var3, ej9Var4, ej9Var5, ej9Var6, ej9Var7, ej9Var8, ej9Var9, ej9Var10, ej9Var11, ej9Var12, ej9Var13, ej9Var14};
     }
 
-    @Override // sj9
-    public final boolean E(tj9 tj9Var) {
-        hj9 hj9Var = this.a;
-        if (hj9Var.h == null || hj9Var.f == null || tj9Var.length() != 0) {
-            return false;
-        }
-        hj9Var.h.a(hj9Var.f);
-        return true;
+    public static ej9 valueOf(String str) {
+        return (ej9) Enum.valueOf(ej9.class, str);
     }
 
-    @Override // sj9
-    public final void F() {
-        mk0 mk0Var;
-        hj9 hj9Var = this.a;
-        nl9 nl9Var = hj9Var.h;
-        if (nl9Var == null || (mk0Var = hj9Var.f) == null) {
-            return;
-        }
-        nl9Var.a(mk0Var);
-    }
-
-    @Override // sj9
-    public final void K(CharSequence charSequence) {
-        nl9 nl9Var = this.a.h;
-        if (nl9Var == null || charSequence == null || charSequence.length() <= 0) {
-            return;
-        }
-        nl9Var.a.x4(charSequence.toString());
-    }
-
-    @Override // sj9
-    public final void M(Editable editable) {
-        hj9 hj9Var = this.a;
-        mk0 mk0Var = hj9Var.f;
-        if (mk0Var != null) {
-            mk0Var.s = true;
-            mk0Var.r = hj9Var.d.r2;
-        }
-        if (mk0Var != null) {
-            TL_iv.PageBlock pageBlock = mk0Var.b;
-            if (pageBlock instanceof TL_iv.pageBlockDetails) {
-                ((TL_iv.pageBlockDetails) pageBlock).title = cq9.f(editable);
-            }
-        }
-        nl9 nl9Var = hj9Var.h;
-        if (nl9Var == null || hj9Var.f == null) {
-            return;
-        }
-        em9 em9Var = nl9Var.a;
-        rk9 rk9Var = em9Var.R3;
-        if (rk9Var != null) {
-            rk9Var.g();
-        }
-        em9Var.p3.onContentChanged();
-    }
-
-    @Override // sj9
-    public final void Q(tj9 tj9Var) {
-        mk0 mk0Var;
-        em9 em9Var;
-        ArrayList arrayList;
-        int indexOf;
-        hj9 hj9Var = this.a;
-        nl9 nl9Var = hj9Var.h;
-        if (nl9Var == null || (mk0Var = hj9Var.f) == null || (indexOf = (arrayList = (em9Var = nl9Var.a).t3).indexOf(mk0Var)) < 0) {
-            return;
-        }
-        TL_iv.pageBlockDetails pageblockdetails = (TL_iv.pageBlockDetails) mk0Var.b;
-        if (!pageblockdetails.open) {
-            pageblockdetails.open = true;
-            em9Var.g3.O(true);
-        }
-        int i = indexOf + 1;
-        if (i >= arrayList.size() || ((mk0) arrayList.get(i)).i || em9.w3((mk0) arrayList.get(i))) {
-            return;
-        }
-        em9Var.post(new yk9(em9Var, (mk0) arrayList.get(i), (byte) 25));
-    }
-
-    @Override // sj9
-    public final boolean S(boolean z) {
-        return false;
-    }
-
-    @Override // sj9
-    public final void e(tj9 tj9Var) {
-        nl9 nl9Var = this.a.h;
-        if (nl9Var != null) {
-            em9 em9Var = nl9Var.a;
-            em9Var.l4(tj9Var);
-            em9Var.p3.u(tj9Var, true);
-        }
-    }
-
-    @Override // sj9
-    public final boolean h() {
-        hj9 hj9Var = this.a;
-        nl9 nl9Var = hj9Var.h;
-        if (nl9Var == null || hj9Var.f == null) {
-            return false;
-        }
-        return nl9Var.a.Y4();
-    }
-
-    @Override // sj9
-    public final void q(tj9 tj9Var, int i, int i2) {
-        nl9 nl9Var;
-        ypb textSelectionHelper;
-        hj9 hj9Var = this.a;
-        if (hj9Var.n || i == i2 || (nl9Var = hj9Var.h) == null || (textSelectionHelper = nl9Var.a.getTextSelectionHelper()) == null) {
-            return;
-        }
-        if (textSelectionHelper.w() && textSelectionHelper.W == hj9Var) {
-            return;
-        }
-        hj9Var.post(new iz0((Object) this, (Object) tj9Var, i2, (Object) textSelectionHelper, i, (byte) 3));
-    }
-
-    @Override // sj9
-    public final boolean v(tj9 tj9Var) {
-        return false;
-    }
-
-    @Override // sj9
-    public final void m(int i, int i2) {
+    public static ej9[] values() {
+        return (ej9[]) h.clone();
     }
 }

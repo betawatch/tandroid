@@ -1,34 +1,34 @@
 // default package
 
-import android.graphics.Canvas;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class s4d extends bo {
+    public final /* synthetic */ byte e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public abstract class s4d {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-
-    public s4d(int i, int i2, int i3, int i4) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ s4d(String str, String str2, byte b) {
+        super(str, str2, (byte) 2);
+        this.e = b;
     }
 
-    public abstract Canvas a();
-
-    public abstract void b();
-
-    public abstract void c(Canvas canvas, float f);
-
-    public abstract void d();
-
-    public boolean e() {
-        return true;
-    }
-
-    public void f() {
+    @Override // co
+    public final boolean b() {
+        switch (this.e) {
+            case 0:
+                if (!super.b() || !t4d.a("MULTI_PROCESS")) {
+                    return false;
+                }
+                boolean z = q4d.a;
+                if (t4d.b.b()) {
+                    return u4d.a.getStatics().isMultiProcessEnabled();
+                }
+                kic.f("This method is not supported by the current version of the framework and the current WebView APK");
+                return false;
+            default:
+                if (t4d.a("MULTI_PROFILE")) {
+                    return super.b();
+                }
+                return false;
+        }
     }
 }

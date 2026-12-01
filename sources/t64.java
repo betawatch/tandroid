@@ -1,33 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class t64 implements ha6, xt2 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
+public final class t64 extends c4 {
+    public static final Parcelable.Creator<t64> CREATOR = new ujd((byte) 12);
+    public String a;
+    public String b;
 
-    public /* synthetic */ t64(float f, byte b) {
-        this.a = b;
-        this.b = f;
-    }
-
-    @Override // xt2
-    public final void accept(Object obj) {
-        byte b = this.a;
-        float f = this.b;
-        yj8 yj8Var = (yj8) obj;
-        switch (b) {
-            case 1:
-                yj8Var.d(f);
-                break;
-            default:
-                yj8Var.R(f);
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj instanceof t64) {
+            t64 t64Var = (t64) obj;
+            if (r0f.a(this.a, t64Var.a) && r0f.a(this.b, t64Var.b)) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override // ha6
-    public final void invoke(Object obj) {
-        ((lj8) obj).q(this.b);
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        x3f.l(parcel, 1, this.a);
+        x3f.l(parcel, 2, this.b);
+        x3f.s(parcel, r);
     }
 }

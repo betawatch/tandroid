@@ -1,40 +1,31 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import org.telegram.ui.SaveToGallerySettingsActivity;
+import android.os.Parcel;
+import android.os.ParcelFileDescriptor;
+import android.os.Parcelable;
+import com.google.android.gms.common.data.DataHolder;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class yw9 extends in {
-    public boolean s;
-    public final mm w;
-    public final /* synthetic */ SaveToGallerySettingsActivity x;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class yw9 extends c4 {
+    public static final Parcelable.Creator<yw9> CREATOR = new zre((byte) 8);
+    public String a;
+    public DataHolder b;
+    public ParcelFileDescriptor c;
+    public long d;
+    public byte[] e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yw9(SaveToGallerySettingsActivity saveToGallerySettingsActivity, Activity activity) {
-        super(activity, true, true, false);
-        this.x = saveToGallerySettingsActivity;
-        this.w = new mm(this);
-        getDrawable().K = true;
-    }
-
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float f = this.s ? 1.0f : 0.0f;
-        mm mmVar = this.w;
-        mmVar.e(false, f);
-        int i = xrb.y6;
-        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.x;
-        setTextColor(fn2.f(mmVar.c, saveToGallerySettingsActivity.getThemedColor(i), saveToGallerySettingsActivity.getThemedColor(xrb.n6)));
-        super.dispatchDraw(canvas);
-    }
-
-    public final void e(boolean z, boolean z2) {
-        if (this.s != z) {
-            this.s = z;
-            this.w.e(z2, z ? 1.0f : 0.0f);
-            invalidate();
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        x3f.l(parcel, 2, this.a);
+        x3f.k(parcel, 3, this.b, i);
+        x3f.k(parcel, 4, this.c, i);
+        long j = this.d;
+        x3f.q(parcel, 5, 8);
+        parcel.writeLong(j);
+        x3f.c(parcel, 6, this.e);
+        x3f.s(parcel, r);
+        this.c = null;
     }
 }

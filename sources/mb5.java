@@ -1,54 +1,91 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class mb5 implements d94 {
-    public final e94 a;
-    public final e94 b;
-    public final fm0 c;
-    public final fm0 d;
-    public final nqc e;
-    public final qm4 f;
-    public boolean h;
+public final class mb5 extends LinearLayout {
+    public final /* synthetic */ byte a = 1;
+    public final LinearLayout b;
+    public final LinearLayout c;
 
-    public mb5(nqc nqcVar, qm4 qm4Var) {
-        v43 v43Var = v43.h;
-        this.a = new e94(1, this, v43Var, 350L);
-        this.b = new e94(2, this, v43Var, 350L);
-        this.c = new fm0(0, this, v43Var, 350L, true);
-        this.d = new fm0(3, this, v43Var, 350L, true);
-        this.h = true;
-        this.e = nqcVar;
-        this.f = qm4Var;
+    public mb5(Context context) {
+        super(context);
+        setOrientation(0);
+        setGravity(17);
+        setPadding(gl.M(3.0f), gl.M(3.0f), gl.M(3.0f), gl.M(3.0f));
+        LinearLayout a = a(R.drawable.msg_replace, ve6.M0(2131745990, null));
+        this.c = a;
+        addView(a, uxe.o(-2, -1));
+        LinearLayout a2 = a(R.drawable.media_button_restore, ve6.M0(2131751292, null));
+        this.b = a2;
+        addView(a2, uxe.o(-2, -1));
     }
 
-    @Override // d94
-    public final void B(int i, float f, float f2, e94 e94Var) {
-        nqc nqcVar = this.e;
-        if (i == 1) {
-            nqcVar.setTranslationX(this.a.f);
-        }
-        if (i == 2) {
-            nqcVar.setTranslationY(this.b.f);
-        }
-        fm0 fm0Var = this.d;
-        fm0 fm0Var2 = this.c;
-        if (i == 0) {
-            nqcVar.setAlpha(hl.S1(0.5f, 1.0f, fm0Var.e) * fm0Var2.e);
-            nqcVar.setScaleX(hl.S1(0.3f, 1.0f, f));
-            nqcVar.setScaleY(hl.S1(0.3f, 1.0f, f));
-            nqcVar.setVisibility(f > 0.0f ? 0 : 8);
-        }
-        if (i == 3) {
-            nqcVar.setAlpha(hl.S1(0.5f, 1.0f, fm0Var.e) * fm0Var2.e);
-        }
-        qm4 qm4Var = this.f;
-        if (qm4Var != null) {
-            qm4Var.run();
+    public final LinearLayout a(int i, String str) {
+        Context context = getContext();
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(0);
+        linearLayout.setGravity(17);
+        linearLayout.setPadding(gl.M(25.0f), gl.M(7.0f), gl.M(25.0f), gl.M(7.0f));
+        linearLayout.addView(of4.k(context, i), uxe.k(0.0f, 0.0f, 8.0f, 0.0f, 24, 24));
+        TextView textView = new TextView(context);
+        textView.setGravity(16);
+        textView.setText(str);
+        textView.setTextSize(2, 14.0f);
+        textView.setSingleLine(true);
+        textView.setTextColor(-1);
+        linearLayout.addView(textView, uxe.o(-2, -2));
+        f4f.a(linearLayout);
+        return linearLayout;
+    }
+
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        byte b = this.a;
+        LinearLayout linearLayout = this.c;
+        LinearLayout linearLayout2 = this.b;
+        switch (b) {
+            case 0:
+                linearLayout2.measure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_31), 0);
+                if (linearLayout == null) {
+                    setMeasuredDimension(linearLayout2.getMeasuredWidth(), linearLayout2.getMeasuredHeight());
+                    break;
+                } else {
+                    linearLayout.measure(View.MeasureSpec.makeMeasureSpec(linearLayout2.getMeasuredWidth(), TLObject.FLAG_30), 0);
+                    setMeasuredDimension(linearLayout2.getMeasuredWidth(), linearLayout.getMeasuredHeight() + linearLayout2.getMeasuredHeight());
+                    break;
+                }
+            default:
+                ViewGroup.LayoutParams layoutParams = linearLayout2.getLayoutParams();
+                ViewGroup.LayoutParams layoutParams2 = linearLayout2.getLayoutParams();
+                int size = View.MeasureSpec.getSize(i);
+                int size2 = View.MeasureSpec.getSize(i2);
+                int paddingRight = getPaddingRight() + getPaddingLeft();
+                int paddingBottom = getPaddingBottom() + getPaddingTop();
+                int max = Math.max(0, size - paddingRight);
+                int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(Math.max(0, size2 - paddingBottom), TLObject.FLAG_30);
+                int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(max, TLObject.FLAG_31);
+                linearLayout2.measure(makeMeasureSpec2, makeMeasureSpec);
+                linearLayout.measure(makeMeasureSpec2, makeMeasureSpec);
+                int min = Math.min(Math.max(linearLayout2.getMeasuredWidth(), linearLayout.getMeasuredWidth()), max / 2);
+                layoutParams2.width = min;
+                layoutParams.width = min;
+                super.onMeasure(i, i2);
+                break;
         }
     }
 
-    @Override // d94
-    public final void X(float f, int i) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mb5(Context context, LinearLayout linearLayout, LinearLayout linearLayout2) {
+        super(context);
+        this.b = linearLayout;
+        this.c = linearLayout2;
     }
 }

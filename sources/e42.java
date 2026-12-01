@@ -1,52 +1,28 @@
 // default package
 
-import android.text.TextUtils;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class e42 implements ggc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ m42 b;
+public final class e42 extends c86 {
+    public final /* synthetic */ l32 r;
 
-    public /* synthetic */ e42(m42 m42Var, byte b) {
-        this.a = b;
-        this.b = m42Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public e42(l32 l32Var, Context context) {
+        super(context);
+        this.r = l32Var;
     }
 
-    @Override // ggc
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        m42 m42Var = this.b;
-        switch (b) {
-            case 0:
-                TL_wallet.walletUserAddress walletuseraddress = (TL_wallet.walletUserAddress) obj;
-                String str = (String) obj2;
-                TLRPC.User user = m42Var.r;
-                if (!m42Var.L) {
-                    m42Var.J = false;
-                    if (TextUtils.equals(str, "WALLET_USER_UNAVAILABLE")) {
-                        m42Var.K = true;
-                    }
-                    if (walletuseraddress != null && walletuseraddress.user_id == user.id) {
-                        m42Var.H = walletuseraddress.address;
-                        m42Var.I = walletuseraddress.public_key;
-                    }
-                    m42Var.w.a(m42Var.H, user);
-                    m42Var.i0();
-                    m42Var.Y();
-                    break;
-                }
-                break;
-            default:
-                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
-                if (!m42Var.L && wallettransaction != null) {
-                    m42Var.h0 = wallettransaction.fee;
-                    m42Var.j0();
-                    break;
-                }
-                break;
-        }
+    @Override // c86
+    public final int k(int i, View view) {
+        int k = super.k(i, view);
+        p42 p42Var = (p42) this.r.V;
+        return mm9.f(56.0f, p42Var.K.getPaddingTop() - p42Var.d.T.c, k);
+    }
+
+    @Override // c86
+    public final int m(int i) {
+        return super.m(i) << 1;
     }
 }

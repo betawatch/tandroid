@@ -1,23 +1,32 @@
 // default package
 
+import android.net.Uri;
+import android.text.TextPaint;
+import android.text.style.URLSpan;
 import android.view.View;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class hdc extends View {
-    public int a;
+public final class hdc extends URLSpan {
+    public final urb a;
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(this.a, TLObject.FLAG_30));
+    public hdc(String str, urb urbVar) {
+        super(str != null ? str.replace((char) 8238, ' ') : str);
+        this.a = urbVar;
     }
 
-    public void setHeight(int i) {
-        if (this.a == i) {
-            return;
+    @Override // android.text.style.URLSpan, android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        y01.r(view.getContext(), Uri.parse(getURL()), true, true);
+    }
+
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        super.updateDrawState(textPaint);
+        urb urbVar = this.a;
+        if (urbVar != null) {
+            urbVar.a(textPaint);
         }
-        this.a = i;
-        requestLayout();
+        textPaint.setUnderlineText(true);
     }
 }

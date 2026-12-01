@@ -2,7 +2,7 @@ package com.google.android.recaptcha.internal;
 
 import java.math.RoundingMode;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
 public final class zzpr {
     public static int zza(int i, int i2, RoundingMode roundingMode) {
@@ -50,7 +50,7 @@ public final class zzpr {
                 }
                 break;
             default:
-                d85.g();
+                b95.g();
                 return 0;
         }
         return i3 + i5;
@@ -58,7 +58,7 @@ public final class zzpr {
 
     public static int zzb(int i, RoundingMode roundingMode) {
         if (i <= 0) {
-            wd6.i("x (0) must be > 0");
+            ue6.j("x (0) must be > 0");
             return 0;
         }
         switch (zzpq.zza[roundingMode.ordinal()]) {
@@ -77,7 +77,7 @@ public final class zzpr {
                 int numberOfLeadingZeros = Integer.numberOfLeadingZeros(i);
                 return (31 - numberOfLeadingZeros) + ((((-1257966797) >>> numberOfLeadingZeros) - i) >>> 31);
             default:
-                d85.g();
+                b95.g();
                 return 0;
         }
         return 31 - Integer.numberOfLeadingZeros(i);

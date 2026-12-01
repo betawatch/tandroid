@@ -11,89 +11,89 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class i9 extends FrameLayout implements qrb {
-    public final d51 a;
-    public final in b;
-    public final in c;
-    public final cx4 d;
+public final class i9 extends FrameLayout implements vsb {
+    public final o51 a;
+    public final hn b;
+    public final hn c;
+    public final zx4 d;
     public final Paint e;
-    public final my2 f;
-    public final gn2 h;
-    public final gn2[] n;
+    public final fz2 f;
+    public final zn2 h;
+    public final zn2[] n;
 
-    public i9(Context context, cx4 cx4Var) {
+    public i9(Context context, zx4 zx4Var) {
         super(context);
         Paint paint = new Paint(1);
         this.e = paint;
-        this.f = new my2(new m0(this, (byte) 3));
-        this.h = new gn2(R.drawable.filled_gift_sell_24, 0);
-        this.n = new gn2[1];
-        this.d = cx4Var;
-        setPadding(hl.M(14.0f), hl.M(9.0f), hl.M(14.0f), hl.M(9.0f));
-        paint.setShadowLayer(hl.M(1.0f), 0.0f, 0.0f, TLObject.FLAG_29);
-        paint.setColor(xrb.w0(null, xrb.d6, false));
-        d51 d51Var = new d51(null, context, true);
-        this.a = d51Var;
-        hn hnVar = d51Var.d;
-        hnVar.E = false;
-        hnVar.F = true;
-        hnVar.G = true;
-        hnVar.H = true;
-        hnVar.I = false;
-        s59 s59Var = new s59(context);
-        in inVar = new in(context, false, false, false);
-        this.b = inVar;
-        inVar.setTextSize(hl.M(14.0f));
-        inVar.setTypeface(hl.o());
-        vsb.U(inVar, xrb.G6, null);
-        in inVar2 = new in(context, false, false, false);
-        this.c = inVar2;
-        inVar2.setTextSize(hl.M(12.0f));
-        TLRPC.Document document = cx4Var.d.sticker;
+        this.f = new fz2(new m0(this, (byte) 3));
+        this.h = new zn2(R.drawable.filled_gift_sell_24, 0);
+        this.n = new zn2[1];
+        this.d = zx4Var;
+        setPadding(gl.M(14.0f), gl.M(9.0f), gl.M(14.0f), gl.M(9.0f));
+        paint.setShadowLayer(gl.M(1.0f), 0.0f, 0.0f, TLObject.FLAG_29);
+        paint.setColor(ctb.w0(null, ctb.d6, false));
+        o51 o51Var = new o51(null, context, true);
+        this.a = o51Var;
+        gn gnVar = o51Var.d;
+        gnVar.E = false;
+        gnVar.F = true;
+        gnVar.G = true;
+        gnVar.H = true;
+        gnVar.I = false;
+        u69 u69Var = new u69(context);
+        hn hnVar = new hn(context, false, false, false);
+        this.b = hnVar;
+        hnVar.setTextSize(gl.M(14.0f));
+        hnVar.setTypeface(gl.o());
+        aub.U(hnVar, ctb.G6, null);
+        hn hnVar2 = new hn(context, false, false, false);
+        this.c = hnVar2;
+        hnVar2.setTextSize(gl.M(12.0f));
+        TLRPC.Document document = zx4Var.d.sticker;
         if (document != null) {
-            s59Var.g(44, 44, document);
+            u69Var.g(44, 44, document);
         }
-        addView(inVar, rwe.d(-1, 18.0f, 51, 64.0f, 15.0f, 15.0f, 0.0f));
-        addView(inVar2, rwe.d(-1, 17.0f, 51, 64.0f, 34.0f, 15.0f, 0.0f));
-        addView(s59Var, rwe.d(44, 44.0f, 51, 14.0f, 11.0f, 0.0f, 0.0f));
-        addView(d51Var, rwe.d(-1, 44.0f, 80, 15.0f, 0.0f, 15.0f, 15.0f));
+        addView(hnVar, uxe.d(-1, 18.0f, 51, 64.0f, 15.0f, 15.0f, 0.0f));
+        addView(hnVar2, uxe.d(-1, 17.0f, 51, 64.0f, 34.0f, 15.0f, 0.0f));
+        addView(u69Var, uxe.d(44, 44.0f, 51, 14.0f, 11.0f, 0.0f, 0.0f));
+        addView(o51Var, uxe.d(-1, 44.0f, 80, 15.0f, 0.0f, 15.0f, 15.0f));
         b(false);
     }
 
     public final void a(long j, boolean z) {
-        String i0 = hl.i0((int) j, false);
+        String i0 = gl.i0((int) j, false);
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("*");
         spannableStringBuilder.setSpan(this.h, 0, spannableStringBuilder.length(), 33);
         spannableStringBuilder.append((CharSequence) "  ");
-        spannableStringBuilder.append((CharSequence) xd6.M0(2131750368, null));
+        spannableStringBuilder.append((CharSequence) ve6.M0(2131750368, null));
         spannableStringBuilder.append((CharSequence) "  ");
         spannableStringBuilder.append((CharSequence) i0);
         this.a.i(spannableStringBuilder, z, true);
     }
 
     public final void b(boolean z) {
-        cx4 cx4Var = this.d;
-        if (cx4Var.f != null) {
-            this.b.c(xd6.a0(null, null, 2131750367, xd6.E(r1.current_round, ','), xd6.E(cx4Var.f.total_rounds, ',')), z, true);
+        zx4 zx4Var = this.d;
+        if (zx4Var.f != null) {
+            this.b.c(ve6.a0(null, null, 2131750367, ve6.E(r1.current_round, ','), ve6.E(zx4Var.f.total_rounds, ',')), z, true);
         }
-        String concat = "⭐️".concat(xd6.E(cx4Var.e.bid_amount, ','));
-        int d = cx4Var.d();
-        gn2[] gn2VarArr = this.n;
-        in inVar = this.c;
+        String concat = "⭐️".concat(ve6.E(zx4Var.e.bid_amount, ','));
+        int d = zx4Var.d();
+        zn2[] zn2VarArr = this.n;
+        hn hnVar = this.c;
         if (d == 2 || d == 3) {
-            inVar.c(h3b.a1(false, hl.T2(xd6.a0(null, null, 2131750369, concat)), 0.66f, gn2VarArr), z, true);
-            vsb.U(inVar, xrb.q7, null);
+            hnVar.c(l4b.a1(false, gl.T2(ve6.a0(null, null, 2131750369, concat)), 0.66f, zn2VarArr), z, true);
+            aub.U(hnVar, ctb.q7, null);
         } else {
-            inVar.c(h3b.a1(false, hl.T2(xd6.a0(null, null, 2131750370, concat, Integer.valueOf(cx4Var.i))), 0.66f, gn2VarArr), z, true);
-            vsb.U(inVar, xrb.G6, null);
+            hnVar.c(l4b.a1(false, gl.T2(ve6.a0(null, null, 2131750370, concat, Integer.valueOf(zx4Var.i))), 0.66f, zn2VarArr), z, true);
+            aub.U(hnVar, ctb.G6, null);
         }
     }
 
     @Override // android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
-        canvas.drawRoundRect(hl.M(14.0f), hl.M(9.0f), getMeasuredWidth() - hl.M(14.0f), getMeasuredHeight() - hl.M(9.0f), hl.M(8.0f), hl.M(8.0f), this.e);
+        canvas.drawRoundRect(gl.M(14.0f), gl.M(9.0f), getMeasuredWidth() - gl.M(14.0f), getMeasuredHeight() - gl.M(9.0f), gl.M(8.0f), gl.M(8.0f), this.e);
         super.dispatchDraw(canvas);
     }
 
@@ -105,20 +105,20 @@ public final class i9 extends FrameLayout implements qrb {
 
     @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.M(146.0f), TLObject.FLAG_30));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(146.0f), TLObject.FLAG_30));
     }
 
-    @Override // qrb
+    @Override // vsb
     public final void updateColors() {
         try {
-            this.e.setColor(xrb.w0(null, xrb.d6, false));
+            this.e.setColor(ctb.w0(null, ctb.d6, false));
             invalidate();
         } catch (Exception e) {
-            ed4.g(e, true);
+            ae4.g(e, true);
         }
     }
 
-    @Override // qrb
+    @Override // vsb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

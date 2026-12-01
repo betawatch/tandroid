@@ -1,39 +1,106 @@
 // default package
 
-import java.util.Set;
+import android.graphics.Bitmap;
+import android.graphics.Point;
+import android.graphics.drawable.BitmapDrawable;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class hq5 extends kp {
-    public final xc9 E() {
-        if (this.b == 0) {
-            return xc9.r;
+public final class hq5 implements Runnable {
+    public final File a;
+    public final byte b;
+    public final gq5 c;
+    public final /* synthetic */ iq5 d;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public hq5(iq5 iq5Var, int i, File file, gq5 gq5Var) {
+        this.d = iq5Var;
+        this.b = i;
+        this.a = file;
+        this.c = gq5Var;
+    }
+
+    public final void a() {
+        this.d.s.c(new uj5(this, vd4.s(null, this.c.a), (byte) 8));
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        int min;
+        Bitmap createScaledBitmap;
+        File file = this.a;
+        gq5 gq5Var = this.c;
+        try {
+            String str = "q_" + gq5Var.a.dc_id + "_" + gq5Var.a.id;
+            File file2 = new File(vd4.A(4), str.concat(".jpg"));
+            try {
+                if (file2.exists() || !file.exists()) {
+                    a();
+                    return;
+                }
+                if (gq5Var.e) {
+                    Point point = gl.q;
+                    min = Math.max(point.x, point.y);
+                } else {
+                    Point point2 = gl.q;
+                    min = Math.min(nr7.J2, Math.min(point2.x, point2.y) / 4);
+                }
+                byte b = this.b;
+                Bitmap bitmap = null;
+                if (b == 0) {
+                    float f = min;
+                    bitmap = iq5.G(file.toString(), null, f, f, false);
+                } else {
+                    if (b == 2) {
+                        bitmap = nca.q(gq5Var.e ? 2 : 1, file.toString());
+                    } else if (b == 3) {
+                        String lowerCase = file.toString().toLowerCase();
+                        if (lowerCase.endsWith("mp4")) {
+                            bitmap = nca.q(gq5Var.e ? 2 : 1, file.toString());
+                        } else if (lowerCase.endsWith(".jpg") || lowerCase.endsWith(".jpeg") || lowerCase.endsWith(".png") || lowerCase.endsWith(".gif")) {
+                            float f2 = min;
+                            bitmap = iq5.G(lowerCase, null, f2, f2, false);
+                        }
+                    }
+                }
+                if (bitmap == null) {
+                    a();
+                    return;
+                }
+                int width = bitmap.getWidth();
+                int height = bitmap.getHeight();
+                if (width == 0 || height == 0) {
+                    a();
+                    return;
+                }
+                float f3 = width;
+                float f4 = min;
+                float f5 = height;
+                float min2 = Math.min(f3 / f4, f5 / f4);
+                if (min2 > 1.0f && (createScaledBitmap = Bitmap.createScaledBitmap(bitmap, (int) (f3 / min2), (int) (f5 / min2), true)) != bitmap) {
+                    bitmap.recycle();
+                    bitmap = createScaledBitmap;
+                }
+                FileOutputStream fileOutputStream = new FileOutputStream(file2);
+                bitmap.compress(Bitmap.CompressFormat.JPEG, gq5Var.e ? 83 : 60, fileOutputStream);
+                try {
+                    fileOutputStream.close();
+                } catch (Exception e) {
+                    ae4.g(e, true);
+                }
+                gl.d3(new iz4((Object) this, (Object) str, (Object) new ArrayList(gq5Var.c), (Object) new BitmapDrawable(bitmap), (Object) new ArrayList(gq5Var.d), (byte) 9));
+            } catch (Throwable th) {
+                th = th;
+                ae4.g(th, true);
+                a();
+            }
+        } catch (Throwable th2) {
+            th = th2;
+            ae4.g(th, true);
+            a();
         }
-        return new xc9(this.b, (Object[]) this.c);
-    }
-
-    public final void F(r5c r5cVar, String str) {
-        super.x(r5cVar, str);
-    }
-
-    public final void G(Set set) {
-        super.y(set);
-    }
-
-    @Override // kp
-    public final wq5 e() {
-        throw new UnsupportedOperationException("Not supported for bimaps");
-    }
-
-    @Override // kp
-    public final kp x(Object obj, Object obj2) {
-        super.x(obj, obj2);
-        return this;
-    }
-
-    @Override // kp
-    public final kp y(Set set) {
-        super.y(set);
-        return this;
     }
 }

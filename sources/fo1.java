@@ -1,34 +1,49 @@
 // default package
 
-import android.text.style.URLSpan;
 import android.view.View;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class fo1 implements ogc {
+public final /* synthetic */ class fo1 implements View.OnLongClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ ov1 b;
 
-    public /* synthetic */ fo1(Object obj, Object obj2, byte b) {
+    public /* synthetic */ fo1(ov1 ov1Var, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
+        this.b = ov1Var;
     }
 
-    @Override // ogc
-    public final Object a(Object obj) {
+    @Override // android.view.View.OnLongClickListener
+    public final boolean onLongClick(View view) {
+        a87 a87Var;
+        a87 a87Var2;
         byte b = this.a;
-        Object obj2 = this.c;
-        Object obj3 = this.b;
+        ov1 ov1Var = this.b;
         switch (b) {
             case 0:
-                cv1 cv1Var = (cv1) obj3;
-                View view = (View) obj2;
-                cv1Var.l6((URLSpan) obj, false, cv1Var.v5, view instanceof fc2 ? (fc2) view : null);
-                return Boolean.TRUE;
+                return ov1Var.L9();
+            case 1:
+                ov1 ov1Var2 = this.b;
+                byte b2 = ov1Var2.hc;
+                if (b2 == 1 && (a87Var2 = ov1Var2.H5) != null) {
+                    ov1Var2.J(a87Var2.e1(), 0, 0, 0, true, true);
+                    return true;
+                }
+                if (ov1Var2.x5 == null || b2 != 2 || (a87Var = ov1Var2.F5) == null) {
+                    return false;
+                }
+                ov1Var2.J(a87Var.e1(), 0, 0, 0, true, true);
+                return true;
             default:
-                return nk8.d((View) obj, (String) obj3, (String) obj2, null, null);
+                a87 a87Var3 = ov1Var.v5;
+                if (a87Var3 == null) {
+                    return false;
+                }
+                if (!gl.g(a87Var3.T0)) {
+                    return true;
+                }
+                new p31(a21.a(ov1Var.getParentActivity()), ov1Var.Da).k(false).j();
+                return true;
         }
     }
 }

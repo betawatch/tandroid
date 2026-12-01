@@ -1,28 +1,19 @@
 // default package
 
-import android.os.Bundle;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class lfe extends udd {
-    public final /* synthetic */ hg0 g;
+public final class lfe implements gv7 {
+    public static final lfe a = new lfe();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lfe(hg0 hg0Var, int i, Bundle bundle) {
-        super(hg0Var, i, bundle);
-        this.g = hg0Var;
+    static {
+        nsb.z(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, new mhd(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
-    @Override // udd
-    public final boolean a() {
-        this.g.o.a(gt2.f);
-        return true;
-    }
-
-    @Override // udd
-    public final void b(gt2 gt2Var) {
-        hg0 hg0Var = this.g;
-        hg0Var.o.a(gt2Var);
-        hg0Var.s(gt2Var);
+    @Override // u44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

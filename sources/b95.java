@@ -1,30 +1,111 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.BlendMode;
 import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.widget.TextView;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import java.util.NoSuchElementException;
+import java.util.concurrent.ExecutorService;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class b95 extends TextView {
-    public final RectF a;
-    public final /* synthetic */ lb5 b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class b95 implements ku7, uo5, cx4, jm4, ed, ru2 {
+    public final /* synthetic */ byte a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public b95(lb5 lb5Var, Context context) {
-        super(context);
-        this.b = lb5Var;
-        this.a = new RectF();
+    public /* synthetic */ b95(byte b) {
+        this.a = b;
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        float width = getWidth();
-        float height = getHeight();
-        RectF rectF = this.a;
-        rectF.set(0.0f, 0.0f, width, height);
-        canvas.drawRoundRect(rectF, hl.M(12.0f), hl.M(12.0f), this.b.Z2);
-        super.onDraw(canvas);
+    public static /* bridge */ /* synthetic */ BlendMode e(Object obj) {
+        return (BlendMode) obj;
+    }
+
+    public static /* synthetic */ void g() {
+        throw new AssertionError();
+    }
+
+    public static /* synthetic */ void h(Object obj, String str) {
+        throw new IllegalStateException((str + obj).toString());
+    }
+
+    public static /* synthetic */ void j(String str, int i, Object obj, int i2) {
+        throw new IndexOutOfBoundsException(str + i + obj + i2);
+    }
+
+    public static /* synthetic */ void m() {
+        throw new NoSuchElementException();
+    }
+
+    public static /* synthetic */ void n(Object obj, String str) {
+        throw new IllegalStateException(str + obj);
+    }
+
+    @Override // ru2
+    public final void accept(Object obj) {
+        ((ExecutorService) obj).shutdown();
+    }
+
+    @Override // uo5
+    public final boolean b(int i, int i2, int i3, int i4, int i5) {
+        switch (this.a) {
+            case 2:
+                return false;
+            default:
+                return i != 2 ? !(i2 == 65 && i3 == 80 && i4 == 73 && i5 == 67) : !(i2 == 80 && i3 == 73 && i4 == 67);
+        }
+    }
+
+    @Override // ku7
+    public final String c(int i) {
+        switch (this.a) {
+        }
+        return String.format("%02d", Integer.valueOf(i));
+    }
+
+    @Override // cx4
+    public final Object i(Object obj) {
+        switch (this.a) {
+            case 13:
+                int M = gl.M(150.0f);
+                Bitmap createBitmap = Bitmap.createBitmap(gl.M(200.0f), M, Bitmap.Config.ARGB_8888);
+                Canvas canvas = new Canvas(createBitmap);
+                canvas.drawColor(ctb.w0(null, ctb.d6, false));
+                Paint paint = new Paint(1);
+                paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+                canvas.drawCircle(createBitmap.getWidth() / 2.0f, createBitmap.getHeight() / 2.0f, M / 2.0f, paint);
+                return createBitmap;
+            case 14:
+                Paint paint2 = new Paint(1);
+                paint2.setColor(-14509328);
+                int M2 = gl.M(150.0f);
+                Bitmap createBitmap2 = Bitmap.createBitmap(M2, M2, Bitmap.Config.ARGB_8888);
+                float f = M2 / 2.0f;
+                new Canvas(createBitmap2).drawCircle(f, f, f, paint2);
+                return createBitmap2;
+            default:
+                String str = LaunchActivity.C1;
+                return new mm6();
+        }
+    }
+
+    @Override // ed
+    public final void r(hd hdVar, int i) {
+        switch (this.a) {
+            case 20:
+                hdVar.dismiss();
+                break;
+            default:
+                hdVar.dismiss();
+                break;
+        }
+    }
+
+    @Override // jm4
+    public final boolean run() {
+        String str = LaunchActivity.C1;
+        return vja.r.length() > 0 && !vja.z;
     }
 }

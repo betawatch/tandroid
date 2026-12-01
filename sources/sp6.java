@@ -1,36 +1,28 @@
 // default package
 
-import android.net.Uri;
-import j$.util.concurrent.ConcurrentHashMap;
-import org.telegram.messenger.MediaController;
+import android.media.MediaCodec;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class sp6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ngc b;
-    public final /* synthetic */ Uri c;
+public class sp6 extends wa3 {
+    public final int a;
 
-    public /* synthetic */ sp6(ngc ngcVar, Uri uri, byte b) {
-        this.a = b;
-        this.b = ngcVar;
-        this.c = uri;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Uri uri = this.c;
-        ngc ngcVar = this.b;
-        switch (b) {
-            case 0:
-                ConcurrentHashMap concurrentHashMap = MediaController.W1;
-                ngcVar.a(uri);
-                break;
-            default:
-                ConcurrentHashMap concurrentHashMap2 = MediaController.W1;
-                ngcVar.a(uri);
-                break;
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public sp6(IllegalStateException illegalStateException, tp6 tp6Var) {
+        super(r0.toString(), illegalStateException);
+        int i;
+        StringBuilder sb = new StringBuilder("Decoder failed: ");
+        sb.append(tp6Var == null ? null : tp6Var.a);
+        if (illegalStateException instanceof MediaCodec.CodecException) {
+            MediaCodec.CodecException codecException = (MediaCodec.CodecException) illegalStateException;
+            codecException.getDiagnosticInfo();
+            i = codecException.getErrorCode();
+        } else {
+            i = 0;
         }
+        this.a = i;
     }
 }

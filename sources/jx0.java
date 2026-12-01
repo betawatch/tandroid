@@ -1,57 +1,63 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.os.Build;
+import android.os.VibrationEffect;
+import android.os.Vibrator;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class jx0 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lx0 b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public enum jx0 {
+    e(new long[]{7}, new int[]{65}, new long[]{60}),
+    f(new long[]{7}, new int[]{nr7.a2}, new long[]{70}),
+    h(new long[]{7}, new int[]{nr7.d4}, new long[]{80}),
+    n(new long[]{3}, new int[]{nr7.B3}, new long[]{50}),
+    r(new long[]{10}, new int[]{nr7.E2}, new long[]{55}),
+    s(new long[]{14, 48, 14, 48, 14, 48, 20}, new int[]{nr7.d3, 0, nr7.d3, 0, nr7.d4, 0, nr7.a2}, new long[]{40, 60, 40, 60, 65, 60, 40}),
+    w(new long[]{14, 65, 14}, new int[]{nr7.E2, 0, nr7.d4}, new long[]{50, 60, 65}),
+    x(new long[]{14, 64, 14}, new int[]{nr7.B3, 0, nr7.E2}, new long[]{65, 60, 40}),
+    y(new long[]{1}, new int[]{65}, new long[]{30}),
+    E(new long[]{30, 10, 150, 10}, new int[]{0, 100, 0, 100}, new long[]{40, 60, 40, 60, 65, 60, 40});
 
-    public /* synthetic */ jx0(lx0 lx0Var, byte b) {
-        this.a = b;
-        this.b = lx0Var;
+    public final long[] a;
+    public final int[] b;
+    public final long[] c;
+    public Object d;
+
+    jx0(long[] jArr, int[] iArr, long[] jArr2) {
+        this.a = jArr;
+        this.b = iArr;
+        this.c = jArr2;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        lx0 lx0Var = this.b;
-        switch (b) {
-            case 0:
-                nx0 nx0Var = lx0Var.H;
-                nx0Var.b.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                nx0Var.f0();
-                nx0Var.o0(nx0Var.b.getTranslationY());
-                lx0Var.invalidate();
-                break;
-            case 1:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                lx0Var.E = floatValue;
-                nx0 nx0Var2 = lx0Var.H;
-                nx0Var2.b.setTranslationX(floatValue);
-                nx0Var2.c.invalidate();
-                break;
-            case 2:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                lx0Var.E = floatValue2;
-                nx0 nx0Var3 = lx0Var.H;
-                nx0Var3.b.setTranslationX(floatValue2);
-                nx0Var3.c.invalidate();
-                break;
-            case 3:
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                nx0 nx0Var4 = lx0Var.H;
-                nx0Var4.Z.setAlpha(nx0Var4.p0 ? (int) (nx0Var4.q0 * floatValue3) : 0);
-                break;
-            default:
-                nx0 nx0Var5 = lx0Var.H;
-                ex0 ex0Var = nx0Var5.c;
-                if (ex0Var != null) {
-                    ex0Var.invalidate();
-                }
-                nx0Var5.f0();
-                break;
+    public final void a() {
+        long[] jArr = this.c;
+        if (Build.VERSION.SDK_INT < 26) {
+            Vibrator vibrator = gl.J;
+            if (vibrator == null) {
+                vibrator = (Vibrator) a.b.getSystemService("vibrator");
+                gl.J = vibrator;
+            }
+            vibrator.vibrate(jArr, -1);
+            return;
         }
+        Vibrator vibrator2 = gl.J;
+        if (vibrator2 == null) {
+            vibrator2 = (Vibrator) a.b.getSystemService("vibrator");
+            gl.J = vibrator2;
+        }
+        Vibrator vibrator3 = vibrator2;
+        if (this.d == null) {
+            if (vibrator3 == null) {
+                vibrator3 = (Vibrator) a.b.getSystemService("vibrator");
+                gl.J = vibrator3;
+            }
+            if (vibrator3.hasAmplitudeControl()) {
+                this.d = VibrationEffect.createWaveform(this.a, this.b, -1);
+            } else {
+                this.d = VibrationEffect.createWaveform(jArr, -1);
+            }
+        }
+        vibrator2.vibrate((VibrationEffect) this.d);
     }
 }

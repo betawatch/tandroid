@@ -1,19 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class j4e implements cu7 {
+public final class j4e implements gv7 {
     public static final j4e a = new j4e();
+    public static final qc4 b = new qc4("identifyLanguageConfidenceThreshold", m00.n(nsb.p(tid.class, new mhd(1))));
+    public static final qc4 c = new qc4("identifyAllLanguagesConfidenceThreshold", m00.n(nsb.p(tid.class, new mhd(2))));
+    public static final qc4 d = new qc4("confidenceThreshold", m00.n(nsb.p(tid.class, new mhd(3))));
 
-    static {
-        irb.z(irb.r(qtd.class, irb.v(irb.r(qtd.class, irb.v(irb.r(qtd.class, irb.v(irb.r(qtd.class, irb.v(irb.r(qtd.class, irb.v(irb.r(qtd.class, new isd(1)), 2)), 3)), 4)), 5)), 6)));
-    }
-
-    @Override // x34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // u44
+    public final void a(Object obj, Object obj2) {
+        hv7 hv7Var = (hv7) obj2;
+        hv7Var.a(b, null);
+        hv7Var.a(c, null);
+        hv7Var.a(d, ((uqe) obj).a);
     }
 }

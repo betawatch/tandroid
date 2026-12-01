@@ -1,54 +1,72 @@
 // default package
 
-import j$.util.DesugarCollections;
+import android.content.Context;
+import android.os.SystemClock;
+import com.google.android.gms.tasks.Task;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class zof extends dpf {
-    public static final Class c = DesugarCollections.unmodifiableList(Collections.EMPTY_LIST).getClass();
+public final class zof {
+    public static eod k;
+    public static final wod l;
+    public final String a;
+    public final String b;
+    public final uof c;
+    public final koa d;
+    public final Task e;
+    public final Task f;
+    public final String g;
+    public final int h;
+    public final HashMap i = new HashMap();
+    public final HashMap j = new HashMap();
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // dpf
-    public final void b(long j, Object obj, Object obj2) {
-        ArrayList arrayList;
-        List list = (List) lqf.g(obj2, j);
-        int size = list.size();
-        List list2 = (List) lqf.g(obj, j);
-        if (list2.isEmpty()) {
-            list2 = list2 instanceof xof ? new vof(size) : ((list2 instanceof upf) && (list2 instanceof iof)) ? ((iof) list2).zzg(size) : new ArrayList(size);
-            lqf.i(obj, j, list2);
-        } else {
-            if (c.isAssignableFrom(list2.getClass())) {
-                ArrayList arrayList2 = new ArrayList(list2.size() + size);
-                arrayList2.addAll(list2);
-                lqf.i(obj, j, arrayList2);
-                arrayList = arrayList2;
-            } else if (list2 instanceof jqf) {
-                jqf jqfVar = (jqf) list2;
-                vof vofVar = new vof(jqfVar.size() + size);
-                vofVar.addAll(vofVar.b.size(), jqfVar);
-                lqf.i(obj, j, vofVar);
-                arrayList = vofVar;
-            } else if ((list2 instanceof upf) && (list2 instanceof iof)) {
-                iof iofVar = (iof) list2;
-                if (!((qmf) iofVar).a) {
-                    list2 = iofVar.zzg(list2.size() + size);
-                    lqf.i(obj, j, list2);
-                }
-            }
-            list2 = arrayList;
+    static {
+        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
+        objArr[0].getClass();
+        objArr[1].getClass();
+        l = new wod(objArr);
+    }
+
+    public zof(Context context, koa koaVar, uof uofVar) {
+        this.a = context.getPackageName();
+        this.b = ko2.a(context);
+        this.d = koaVar;
+        this.c = uofVar;
+        jpf.T();
+        this.g = "subject-segmentation";
+        yl6.I0();
+        this.e = yl6.O0(new fk7(this, (byte) 9));
+        yl6.I0();
+        koaVar.getClass();
+        this.f = yl6.O0(new q7f(koaVar, (byte) 4));
+        wod wodVar = l;
+        this.h = wodVar.containsKey("subject-segmentation") ? eu3.d(context, (String) wodVar.get("subject-segmentation"), false) : -1;
+    }
+
+    public static long a(ArrayList arrayList, double d) {
+        return ((Long) arrayList.get(Math.max(((int) Math.ceil((d / 100.0d) * arrayList.size())) - 1, 0))).longValue();
+    }
+
+    public final void b(xof xofVar, xff xffVar) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (d(xffVar, elapsedRealtime)) {
+            this.i.put(xffVar, Long.valueOf(elapsedRealtime));
+            nsb.c(1, new rd1(this, xofVar.zza(), xffVar, c(), (byte) 5));
         }
-        int size2 = list2.size();
-        int size3 = list.size();
-        if (size2 > 0 && size3 > 0) {
-            list2.addAll(list);
+    }
+
+    public final String c() {
+        Task task = this.e;
+        if (task.isSuccessful()) {
+            return (String) task.getResult();
         }
-        if (size2 > 0) {
-            list = list2;
-        }
-        lqf.i(obj, j, list);
+        return y56.c.a(this.g);
+    }
+
+    public final boolean d(xff xffVar, long j) {
+        HashMap hashMap = this.i;
+        return hashMap.get(xffVar) == null || j - ((Long) hashMap.get(xffVar)).longValue() > 30000;
     }
 }

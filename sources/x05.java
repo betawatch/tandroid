@@ -1,108 +1,52 @@
 // default package
 
+import android.graphics.Canvas;
 import android.graphics.RectF;
-import java.util.ArrayList;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes3.dex */
-public final class x05 {
-    public final ArrayList a = new ArrayList();
-    public int b;
+public final class x05 implements c25, l15 {
+    public final int a;
+    public final /* synthetic */ y05 b;
 
-    public final RectF a(float f, float f2, float f3, float f4) {
-        RectF rectF;
-        int i = this.b;
-        ArrayList arrayList = this.a;
-        if (i < arrayList.size()) {
-            rectF = (RectF) arrayList.get(this.b);
-            rectF.set(f, f2, f3, f4);
-        } else {
-            rectF = new RectF(f, f2, f3, f4);
-            arrayList.add(rectF);
-        }
-        this.b++;
-        return rectF;
+    public x05(y05 y05Var, int i) {
+        this.b = y05Var;
+        this.a = i;
     }
 
-    public final void b(float f, float f2, float f3) {
-        int i = 0;
-        while (i < this.b) {
-            RectF rectF = (RectF) this.a.get(i);
-            float f4 = rectF.right;
-            if (f4 > 0.0f) {
-                float f5 = rectF.bottom;
-                if (f5 > f) {
-                    float f6 = rectF.left;
-                    if (f6 < f2) {
-                        float f7 = rectF.top;
-                        if (f7 < f3) {
-                            if (f6 < 0.0f) {
-                                rectF.left = 0.0f;
-                            }
-                            if (f7 < f) {
-                                rectF.top = f;
-                            }
-                            if (f4 > f2) {
-                                rectF.right = f2;
-                            }
-                            if (f5 > f3) {
-                                rectF.bottom = f3;
-                            }
-                            i++;
-                        }
-                    }
-                }
-            }
-            d(i);
-        }
+    @Override // l15
+    public final int a() {
+        boolean c = of4.c(this.a);
+        y05 y05Var = this.b;
+        return c ? y05Var.s : y05Var.q;
     }
 
-    public final RectF c(int i) {
-        if (i >= 0 && i < this.b) {
-            return (RectF) this.a.get(i);
-        }
-        wd6.g(this.b, jl9.l(i, "index=", ", size="));
-        return null;
+    @Override // l15
+    public final void d(float f, float f2, int i, Canvas canvas, RectF rectF) {
+        this.b.b(this.a, canvas, rectF, i, f, f2);
     }
 
-    public final void d(int i) {
-        int i2;
-        if (i < 0 || i >= (i2 = this.b)) {
-            wd6.g(this.b, jl9.l(i, "index=", ", size="));
-            return;
-        }
-        int i3 = i2 - 1;
-        ArrayList arrayList = this.a;
-        RectF rectF = (RectF) arrayList.get(i);
-        if (i != i3) {
-            arrayList.set(i, (RectF) arrayList.get(i3));
-            arrayList.set(i3, rectF);
-        }
-        this.b = i3;
+    @Override // c25
+    public final void e(float f, float f2, float f3, float f4, Canvas canvas) {
+        this.b.c(canvas, this.a, f, f2, f3, f4);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof x05) {
-            x05 x05Var = (x05) obj;
-            if (this.b == x05Var.b) {
-                for (int i = 0; i < this.b; i++) {
-                    if (((RectF) this.a.get(i)).equals(x05Var.a.get(i))) {
-                    }
-                }
-                return true;
-            }
-        }
-        return false;
+    @Override // l15
+    public final int f() {
+        boolean c = of4.c(this.a);
+        y05 y05Var = this.b;
+        return c ? y05Var.n : y05Var.m;
     }
 
-    public final int hashCode() {
-        int i = 1;
-        for (int i2 = 0; i2 < this.b; i2++) {
-            i = (i * 31) + ((RectF) this.a.get(i2)).hashCode();
-        }
-        return i;
+    @Override // l15
+    public final int g() {
+        boolean c = of4.c(this.a);
+        y05 y05Var = this.b;
+        return c ? y05Var.r : y05Var.p;
+    }
+
+    @Override // l15
+    public final boolean h() {
+        return true;
     }
 }

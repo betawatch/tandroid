@@ -1,32 +1,48 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.os.Build;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class bb0 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ob0 b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class bb0 {
+    public final boolean a;
 
-    public /* synthetic */ bb0(ob0 ob0Var, byte b) {
-        this.a = b;
-        this.b = ob0Var;
+    public bb0(boolean z) {
+        String str = Build.VERSION.RELEASE;
+        String str2 = Build.VERSION.CODENAME;
+        if (str == null) {
+            s5d.j("Null osRelease");
+            throw null;
+        }
+        if (str2 != null) {
+            this.a = z;
+        } else {
+            s5d.j("Null osCodeName");
+            throw null;
+        }
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        ob0 ob0Var = this.b;
-        switch (b) {
-            case 0:
-                super.onAnimationEnd(animator);
-                ob0Var.f = false;
-                break;
-            default:
-                ob0Var.m0(false, ob0Var.G ? 1.0f : 0.0f);
-                ob0Var.G = false;
-                break;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
+        if (!(obj instanceof bb0)) {
+            return false;
+        }
+        bb0 bb0Var = (bb0) obj;
+        String str = Build.VERSION.RELEASE;
+        if (!str.equals(str)) {
+            return false;
+        }
+        String str2 = Build.VERSION.CODENAME;
+        return str2.equals(str2) && this.a == bb0Var.a;
+    }
+
+    public final int hashCode() {
+        return ((((Build.VERSION.RELEASE.hashCode() ^ 1000003) * 1000003) ^ Build.VERSION.CODENAME.hashCode()) * 1000003) ^ (this.a ? 1231 : 1237);
+    }
+
+    public final String toString() {
+        return "OsData{osRelease=" + Build.VERSION.RELEASE + ", osCodeName=" + Build.VERSION.CODENAME + ", isRooted=" + this.a + "}";
     }
 }

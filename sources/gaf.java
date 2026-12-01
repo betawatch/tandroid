@@ -1,33 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class gaf {
-    public ssd a(zxd zxdVar) {
-        return (ssd) xsd.d.getAndSet(zxdVar, ssd.d);
-    }
+public final class gaf {
+    public static final gaf c = new gaf();
+    public volatile Thread a;
+    public volatile gaf b;
 
-    public atd b(zxd zxdVar) {
-        return (atd) xsd.c.getAndSet(zxdVar, atd.c);
-    }
-
-    public void c(atd atdVar, atd atdVar2) {
-        xsd.b.lazySet(atdVar, atdVar2);
-    }
-
-    public void d(atd atdVar, Thread thread) {
-        xsd.a.lazySet(atdVar, thread);
-    }
-
-    public boolean e(zxd zxdVar, ssd ssdVar, ssd ssdVar2) {
-        return iaf.a(xsd.d, zxdVar, ssdVar, ssdVar2);
-    }
-
-    public boolean f(gtd gtdVar, Object obj, Object obj2) {
-        return iaf.a(xsd.e, gtdVar, obj, obj2);
-    }
-
-    public boolean g(gtd gtdVar, atd atdVar, atd atdVar2) {
-        return iaf.a(xsd.c, gtdVar, atdVar, atdVar2);
+    public gaf() {
+        gff.f.b(this, Thread.currentThread());
     }
 }

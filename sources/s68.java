@@ -1,42 +1,35 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class s68 extends zbc {
-    public static final /* synthetic */ int b = 0;
+public final class s68 implements i78 {
+    public final /* synthetic */ p a;
 
-    static {
-        zbc.h(new s68());
+    public s68(p pVar) {
+        this.a = pVar;
     }
 
-    @Override // zbc
-    public final void b(View view, acc accVar, boolean z, jdc jdcVar, odc odcVar) {
-        t68 t68Var = (t68) view;
-        TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) accVar.H;
-        lz4 lz4Var = t68Var.h;
-        hz4 hz4Var = t68Var.e;
-        t68Var.a = savedStarGift.gift.id;
-        t68Var.setPadding(0, 0, 0, 0);
-        t68Var.c(savedStarGift.gift.getDocument(), savedStarGift.gift);
-        t68Var.b = (TL_stars.starGiftAttributeBackdrop) e1b.i(savedStarGift.gift.attributes, TL_stars.starGiftAttributeBackdrop.class);
-        t68Var.c = (TL_stars.starGiftAttributePattern) e1b.i(savedStarGift.gift.attributes, TL_stars.starGiftAttributePattern.class);
-        hz4Var.d(t68Var.b);
-        hz4Var.e(t68Var.c);
-        if (lz4Var != null) {
-            lz4Var.setBackdrop(t68Var.b);
-            String concat = "#".concat(xd6.E(savedStarGift.gift.num, ','));
-            lz4Var.b = concat;
-            lz4Var.a.h(9, concat, false);
-        }
-        t68Var.b(accVar.e, false);
+    @Override // i78
+    public final boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard) {
+        return false;
     }
 
-    @Override // zbc
-    public final View d(Context context, ra9 ra9Var, int i, trb trbVar) {
-        return new t68(trbVar, context, true);
+    @Override // i78
+    public final void d(TLRPC.TL_payments_validateRequestedInfo tL_payments_validateRequestedInfo) {
+        p pVar = this.a;
+        pVar.J0 = tL_payments_validateRequestedInfo;
+        pVar.G0(tL_payments_validateRequestedInfo.info);
+    }
+
+    @Override // i78
+    public final void a(TL_account.Password password) {
+    }
+
+    @Override // i78
+    public final void b() {
     }
 }

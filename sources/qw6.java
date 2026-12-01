@@ -1,85 +1,312 @@
 // default package
 
-import android.media.MediaRoute2Info;
-import android.media.MediaRouter2;
-import android.media.MediaRouter2$TransferCallback;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
 import android.text.TextUtils;
-import android.util.Log;
 import java.util.ArrayList;
-import java.util.List;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.regex.Pattern;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class qw6 extends MediaRouter2$TransferCallback {
-    public final /* synthetic */ rw6 a;
+public final class qw6 extends c4 {
+    public static final gs9 e;
+    public final ArrayList a;
+    public final Bundle b;
+    public int c;
+    public static final String[] d = {"none", "String", "int", "double", "ISO-8601 date String", "Time in milliseconds as long"};
+    public static final Parcelable.Creator<qw6> CREATOR = new rqd(11);
 
-    public qw6(rw6 rw6Var) {
-        this.a = rw6Var;
+    static {
+        gs9 gs9Var = new gs9((byte) 28);
+        gs9Var.A(4, "com.google.android.gms.cast.metadata.CREATION_DATE", "creationDateTime");
+        gs9Var.A(4, "com.google.android.gms.cast.metadata.RELEASE_DATE", "releaseDate");
+        gs9Var.A(4, "com.google.android.gms.cast.metadata.BROADCAST_DATE", "originalAirdate");
+        gs9Var.A(1, "com.google.android.gms.cast.metadata.TITLE", "title");
+        gs9Var.A(1, "com.google.android.gms.cast.metadata.SUBTITLE", "subtitle");
+        gs9Var.A(1, "com.google.android.gms.cast.metadata.ARTIST", "artist");
+        gs9Var.A(1, "com.google.android.gms.cast.metadata.ALBUM_ARTIST", "albumArtist");
+        gs9Var.A(1, "com.google.android.gms.cast.metadata.ALBUM_TITLE", "albumName");
+        gs9Var.A(1, "com.google.android.gms.cast.metadata.COMPOSER", "composer");
+        gs9Var.A(2, "com.google.android.gms.cast.metadata.DISC_NUMBER", "discNumber");
+        gs9Var.A(2, "com.google.android.gms.cast.metadata.TRACK_NUMBER", "trackNumber");
+        gs9Var.A(2, "com.google.android.gms.cast.metadata.SEASON_NUMBER", "season");
+        gs9Var.A(2, "com.google.android.gms.cast.metadata.EPISODE_NUMBER", "episode");
+        gs9Var.A(1, "com.google.android.gms.cast.metadata.SERIES_TITLE", "seriesTitle");
+        gs9Var.A(1, "com.google.android.gms.cast.metadata.STUDIO", "studio");
+        gs9Var.A(2, "com.google.android.gms.cast.metadata.WIDTH", "width");
+        gs9Var.A(2, "com.google.android.gms.cast.metadata.HEIGHT", "height");
+        gs9Var.A(1, "com.google.android.gms.cast.metadata.LOCATION_NAME", "location");
+        gs9Var.A(3, "com.google.android.gms.cast.metadata.LOCATION_LATITUDE", "latitude");
+        gs9Var.A(3, "com.google.android.gms.cast.metadata.LOCATION_LONGITUDE", "longitude");
+        gs9Var.A(5, "com.google.android.gms.cast.metadata.SECTION_DURATION", "sectionDuration");
+        gs9Var.A(5, "com.google.android.gms.cast.metadata.SECTION_START_TIME_IN_MEDIA", "sectionStartTimeInMedia");
+        gs9Var.A(5, "com.google.android.gms.cast.metadata.SECTION_START_ABSOLUTE_TIME", "sectionStartAbsoluteTime");
+        gs9Var.A(5, "com.google.android.gms.cast.metadata.SECTION_START_TIME_IN_CONTAINER", "sectionStartTimeInContainer");
+        gs9Var.A(2, "com.google.android.gms.cast.metadata.QUEUE_ITEM_ID", "queueItemId");
+        gs9Var.A(1, "com.google.android.gms.cast.metadata.BOOK_TITLE", "bookTitle");
+        gs9Var.A(2, "com.google.android.gms.cast.metadata.CHAPTER_NUMBER", "chapterNumber");
+        gs9Var.A(1, "com.google.android.gms.cast.metadata.CHAPTER_TITLE", "chapterTitle");
+        e = gs9Var;
     }
 
-    public final void onStop(MediaRouter2.RoutingController routingController) {
-        rw6 rw6Var = this.a;
-        gy6 gy6Var = (gy6) rw6Var.w.remove(routingController);
-        if (gy6Var == null) {
-            Log.w("MR2Provider", "onStop: No matching routeController found. routingController=" + routingController);
+    public qw6(int i) {
+        this(new ArrayList(), new Bundle(), i);
+    }
+
+    public static void c(int i, String str) {
+        if (TextUtils.isEmpty(str)) {
+            ue6.j("null and empty keys are not allowed");
             return;
         }
-        s15 s15Var = (s15) rw6Var.s.b;
-        if (gy6Var != s15Var.e) {
-            int i = s15.F;
+        Integer num = (Integer) ((HashMap) e.d).get(str);
+        int intValue = num != null ? num.intValue() : 0;
+        if (intValue == i || intValue == 0) {
             return;
         }
-        oy6 c = s15Var.c();
-        if (s15Var.e() != c) {
-            s15Var.j(c, 2);
+        ue6.j(of4.r("Value for ", str, " must be a ", d[i]));
+    }
+
+    public static boolean f(Bundle bundle, Bundle bundle2) {
+        if (bundle.size() != bundle2.size()) {
+            return false;
+        }
+        for (String str : bundle.keySet()) {
+            Object obj = bundle.get(str);
+            Object obj2 = bundle2.get(str);
+            if ((obj instanceof Bundle) && (obj2 instanceof Bundle) && !f((Bundle) obj, (Bundle) obj2)) {
+                return false;
+            }
+            if (obj == null) {
+                if (obj2 != null || !bundle2.containsKey(str)) {
+                    return false;
+                }
+            } else if (!obj.equals(obj2)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public final void b(String str, String str2) {
+        c(1, str);
+        this.b.putString(str, str2);
+    }
+
+    public final JSONObject d() {
+        Bundle bundle;
+        JSONObject jSONObject = new JSONObject();
+        try {
+            jSONObject.put("metadataType", this.c);
+        } catch (JSONException unused) {
+        }
+        JSONArray b = mfd.b(this.a);
+        if (b.length() != 0) {
+            try {
+                jSONObject.put("images", b);
+            } catch (JSONException unused2) {
+            }
+        }
+        ArrayList arrayList = new ArrayList();
+        int i = this.c;
+        if (i == 0) {
+            Collections.addAll(arrayList, "com.google.android.gms.cast.metadata.TITLE", "com.google.android.gms.cast.metadata.ARTIST", "com.google.android.gms.cast.metadata.SUBTITLE", "com.google.android.gms.cast.metadata.RELEASE_DATE");
+        } else if (i == 1) {
+            Collections.addAll(arrayList, "com.google.android.gms.cast.metadata.TITLE", "com.google.android.gms.cast.metadata.STUDIO", "com.google.android.gms.cast.metadata.SUBTITLE", "com.google.android.gms.cast.metadata.RELEASE_DATE");
+        } else if (i == 2) {
+            Collections.addAll(arrayList, "com.google.android.gms.cast.metadata.TITLE", "com.google.android.gms.cast.metadata.SERIES_TITLE", "com.google.android.gms.cast.metadata.SEASON_NUMBER", "com.google.android.gms.cast.metadata.EPISODE_NUMBER", "com.google.android.gms.cast.metadata.BROADCAST_DATE");
+        } else if (i == 3) {
+            Collections.addAll(arrayList, "com.google.android.gms.cast.metadata.TITLE", "com.google.android.gms.cast.metadata.ARTIST", "com.google.android.gms.cast.metadata.ALBUM_TITLE", "com.google.android.gms.cast.metadata.ALBUM_ARTIST", "com.google.android.gms.cast.metadata.COMPOSER", "com.google.android.gms.cast.metadata.TRACK_NUMBER", "com.google.android.gms.cast.metadata.DISC_NUMBER", "com.google.android.gms.cast.metadata.RELEASE_DATE");
+        } else if (i == 4) {
+            Collections.addAll(arrayList, "com.google.android.gms.cast.metadata.TITLE", "com.google.android.gms.cast.metadata.ARTIST", "com.google.android.gms.cast.metadata.LOCATION_NAME", "com.google.android.gms.cast.metadata.LOCATION_LATITUDE", "com.google.android.gms.cast.metadata.LOCATION_LONGITUDE", "com.google.android.gms.cast.metadata.WIDTH", "com.google.android.gms.cast.metadata.HEIGHT", "com.google.android.gms.cast.metadata.CREATION_DATE");
+        } else if (i == 5) {
+            Collections.addAll(arrayList, "com.google.android.gms.cast.metadata.CHAPTER_TITLE", "com.google.android.gms.cast.metadata.CHAPTER_NUMBER", "com.google.android.gms.cast.metadata.TITLE", "com.google.android.gms.cast.metadata.BOOK_TITLE", "com.google.android.gms.cast.metadata.SUBTITLE");
+        }
+        Collections.addAll(arrayList, "com.google.android.gms.cast.metadata.SECTION_DURATION", "com.google.android.gms.cast.metadata.SECTION_START_TIME_IN_MEDIA", "com.google.android.gms.cast.metadata.SECTION_START_ABSOLUTE_TIME", "com.google.android.gms.cast.metadata.SECTION_START_TIME_IN_CONTAINER", "com.google.android.gms.cast.metadata.QUEUE_ITEM_ID");
+        try {
+            int size = arrayList.size();
+            int i2 = 0;
+            while (true) {
+                bundle = this.b;
+                if (i2 >= size) {
+                    break;
+                }
+                Object obj = arrayList.get(i2);
+                i2++;
+                String str = (String) obj;
+                if (str != null && bundle.containsKey(str)) {
+                    gs9 gs9Var = e;
+                    String str2 = (String) ((HashMap) gs9Var.b).get(str);
+                    if (str2 != null) {
+                        Integer num = (Integer) ((HashMap) gs9Var.d).get(str);
+                        int intValue = num != null ? num.intValue() : 0;
+                        if (intValue != 1) {
+                            if (intValue == 2) {
+                                jSONObject.put(str2, bundle.getInt(str));
+                            } else if (intValue == 3) {
+                                jSONObject.put(str2, bundle.getDouble(str));
+                            } else if (intValue != 4) {
+                                if (intValue == 5) {
+                                    long j = bundle.getLong(str);
+                                    Pattern pattern = ee1.a;
+                                    jSONObject.put(str2, j / 1000.0d);
+                                }
+                            }
+                        }
+                        jSONObject.put(str2, bundle.getString(str));
+                    }
+                }
+            }
+            for (String str3 : bundle.keySet()) {
+                if (!str3.startsWith("com.google.")) {
+                    Object obj2 = bundle.get(str3);
+                    if (obj2 instanceof String) {
+                        jSONObject.put(str3, obj2);
+                    } else if (obj2 instanceof Integer) {
+                        jSONObject.put(str3, obj2);
+                    } else if (obj2 instanceof Double) {
+                        jSONObject.put(str3, obj2);
+                    }
+                }
+            }
+        } catch (JSONException unused3) {
+        }
+        return jSONObject;
+    }
+
+    public final void e(JSONObject jSONObject) {
+        Bundle bundle = this.b;
+        bundle.clear();
+        ArrayList arrayList = this.a;
+        arrayList.clear();
+        this.c = 0;
+        try {
+            this.c = jSONObject.getInt("metadataType");
+        } catch (JSONException unused) {
+        }
+        JSONArray optJSONArray = jSONObject.optJSONArray("images");
+        if (optJSONArray != null) {
+            mfd.c(arrayList, optJSONArray);
+        }
+        ArrayList arrayList2 = new ArrayList();
+        int i = this.c;
+        if (i == 0) {
+            Collections.addAll(arrayList2, "com.google.android.gms.cast.metadata.TITLE", "com.google.android.gms.cast.metadata.ARTIST", "com.google.android.gms.cast.metadata.SUBTITLE", "com.google.android.gms.cast.metadata.RELEASE_DATE");
+        } else if (i == 1) {
+            Collections.addAll(arrayList2, "com.google.android.gms.cast.metadata.TITLE", "com.google.android.gms.cast.metadata.STUDIO", "com.google.android.gms.cast.metadata.SUBTITLE", "com.google.android.gms.cast.metadata.RELEASE_DATE");
+        } else if (i == 2) {
+            Collections.addAll(arrayList2, "com.google.android.gms.cast.metadata.TITLE", "com.google.android.gms.cast.metadata.SERIES_TITLE", "com.google.android.gms.cast.metadata.SEASON_NUMBER", "com.google.android.gms.cast.metadata.EPISODE_NUMBER", "com.google.android.gms.cast.metadata.BROADCAST_DATE");
+        } else if (i == 3) {
+            Collections.addAll(arrayList2, "com.google.android.gms.cast.metadata.TITLE", "com.google.android.gms.cast.metadata.ALBUM_TITLE", "com.google.android.gms.cast.metadata.ARTIST", "com.google.android.gms.cast.metadata.ALBUM_ARTIST", "com.google.android.gms.cast.metadata.COMPOSER", "com.google.android.gms.cast.metadata.TRACK_NUMBER", "com.google.android.gms.cast.metadata.DISC_NUMBER", "com.google.android.gms.cast.metadata.RELEASE_DATE");
+        } else if (i == 4) {
+            Collections.addAll(arrayList2, "com.google.android.gms.cast.metadata.TITLE", "com.google.android.gms.cast.metadata.ARTIST", "com.google.android.gms.cast.metadata.LOCATION_NAME", "com.google.android.gms.cast.metadata.LOCATION_LATITUDE", "com.google.android.gms.cast.metadata.LOCATION_LONGITUDE", "com.google.android.gms.cast.metadata.WIDTH", "com.google.android.gms.cast.metadata.HEIGHT", "com.google.android.gms.cast.metadata.CREATION_DATE");
+        } else if (i == 5) {
+            Collections.addAll(arrayList2, "com.google.android.gms.cast.metadata.CHAPTER_TITLE", "com.google.android.gms.cast.metadata.CHAPTER_NUMBER", "com.google.android.gms.cast.metadata.TITLE", "com.google.android.gms.cast.metadata.BOOK_TITLE", "com.google.android.gms.cast.metadata.SUBTITLE");
+        }
+        Collections.addAll(arrayList2, "com.google.android.gms.cast.metadata.SECTION_DURATION", "com.google.android.gms.cast.metadata.SECTION_START_TIME_IN_MEDIA", "com.google.android.gms.cast.metadata.SECTION_START_ABSOLUTE_TIME", "com.google.android.gms.cast.metadata.SECTION_START_TIME_IN_CONTAINER", "com.google.android.gms.cast.metadata.QUEUE_ITEM_ID");
+        HashSet hashSet = new HashSet(arrayList2);
+        try {
+            Iterator<String> keys = jSONObject.keys();
+            while (keys.hasNext()) {
+                String next = keys.next();
+                if (next != null && !"metadataType".equals(next)) {
+                    gs9 gs9Var = e;
+                    String str = (String) ((HashMap) gs9Var.c).get(next);
+                    if (str == null) {
+                        Object obj = jSONObject.get(next);
+                        if (obj instanceof String) {
+                            bundle.putString(next, (String) obj);
+                        } else if (obj instanceof Integer) {
+                            bundle.putInt(next, ((Integer) obj).intValue());
+                        } else if (obj instanceof Double) {
+                            bundle.putDouble(next, ((Double) obj).doubleValue());
+                        }
+                    } else if (hashSet.contains(str)) {
+                        try {
+                            Object obj2 = jSONObject.get(next);
+                            if (obj2 != null) {
+                                Integer num = (Integer) ((HashMap) gs9Var.d).get(str);
+                                int intValue = num != null ? num.intValue() : 0;
+                                if (intValue != 1) {
+                                    if (intValue != 2) {
+                                        if (intValue == 3) {
+                                            double optDouble = jSONObject.optDouble(next);
+                                            if (!Double.isNaN(optDouble)) {
+                                                bundle.putDouble(str, optDouble);
+                                            }
+                                        } else if (intValue != 4) {
+                                            if (intValue == 5) {
+                                                long optLong = jSONObject.optLong(next);
+                                                Pattern pattern = ee1.a;
+                                                bundle.putLong(str, optLong * 1000);
+                                            }
+                                        } else if (obj2 instanceof String) {
+                                            String str2 = (String) obj2;
+                                            if (mfd.a(str2) != null) {
+                                                bundle.putString(str, str2);
+                                            }
+                                        }
+                                    } else if (obj2 instanceof Integer) {
+                                        bundle.putInt(str, ((Integer) obj2).intValue());
+                                    }
+                                } else if (obj2 instanceof String) {
+                                    bundle.putString(str, (String) obj2);
+                                }
+                            }
+                        } catch (JSONException unused2) {
+                        }
+                    }
+                }
+            }
+        } catch (JSONException unused3) {
         }
     }
 
-    public final void onTransfer(MediaRouter2.RoutingController routingController, MediaRouter2.RoutingController routingController2) {
-        oy6 oy6Var;
-        rw6 rw6Var = this.a;
-        rw6Var.w.remove(routingController);
-        if (routingController2 == rw6Var.r.getSystemController()) {
-            s15 s15Var = (s15) rw6Var.s.b;
-            oy6 c = s15Var.c();
-            if (s15Var.e() != c) {
-                s15Var.j(c, 3);
-                return;
-            }
-            return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        List<MediaRoute2Info> selectedRoutes = routingController2.getSelectedRoutes();
-        if (selectedRoutes.isEmpty()) {
-            Log.w("MR2Provider", "Selected routes are empty. This shouldn't happen.");
-            return;
+        if (!(obj instanceof qw6)) {
+            return false;
         }
-        int i = 0;
-        String id = wd6.f(selectedRoutes.get(0)).getId();
-        rw6Var.w.put(routingController2, new nw6(rw6Var, routingController2, id));
-        s15 s15Var2 = (s15) rw6Var.s.b;
-        ArrayList arrayList = s15Var2.j;
-        int size = arrayList.size();
-        while (true) {
-            if (i >= size) {
-                oy6Var = null;
-                break;
-            }
-            Object obj = arrayList.get(i);
-            i++;
-            oy6Var = (oy6) obj;
-            if (oy6Var.c() == s15Var2.r && TextUtils.equals(id, oy6Var.b)) {
-                break;
-            }
-        }
-        if (oy6Var == null) {
-            Log.w("GlobalMediaRouter", "onSelectRoute: The target RouteInfo is not found for descriptorId=" + id);
-        } else {
-            s15Var2.j(oy6Var, 3);
-        }
-        rw6Var.r(routingController2);
+        qw6 qw6Var = (qw6) obj;
+        return f(this.b, qw6Var.b) && this.a.equals(qw6Var.a);
     }
 
-    public final void onTransferFailure(MediaRoute2Info mediaRoute2Info) {
-        Log.w("MR2Provider", "Transfer failed. requestedRoute=" + mediaRoute2Info);
+    public final int hashCode() {
+        int i = 17;
+        Bundle bundle = this.b;
+        if (bundle != null) {
+            Iterator<String> it = bundle.keySet().iterator();
+            while (it.hasNext()) {
+                Object obj = bundle.get(it.next());
+                i = (i * 31) + (obj != null ? obj.hashCode() : 0);
+            }
+        }
+        return this.a.hashCode() + (i * 31);
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        x3f.p(parcel, 2, this.a);
+        x3f.b(parcel, 3, this.b);
+        int i2 = this.c;
+        x3f.q(parcel, 4, 4);
+        parcel.writeInt(i2);
+        x3f.s(parcel, r);
+    }
+
+    public qw6(ArrayList arrayList, Bundle bundle, int i) {
+        this.a = arrayList;
+        this.b = bundle;
+        this.c = i;
     }
 }

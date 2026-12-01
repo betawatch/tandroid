@@ -1,28 +1,49 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class kq0 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ Object e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public abstract class kq0 {
-    public static void a(e eVar, int i, TLRPC.User user) {
-        if (eVar == null || user == null) {
-            return;
+    public /* synthetic */ kq0(long j, long j2, long j3, o92 o92Var) {
+        this.b = j;
+        this.c = j2;
+        this.d = j3;
+        this.e = o92Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Object obj = this.e;
+        switch (b) {
+            case 0:
+                mq0 mq0Var = (mq0) obj;
+                long j = this.d;
+                long j2 = this.b;
+                long j3 = this.c;
+                mq0Var.c(j2, j3, j, true);
+                r4f.c(mq0Var.currentAccount, j3);
+                break;
+            default:
+                long j4 = this.b;
+                long j5 = this.c;
+                l71.l0 = Long.valueOf(j4 * j5);
+                Long valueOf = Long.valueOf(this.d * j5);
+                l71.m0 = valueOf;
+                ((o92) obj).a(l71.l0, valueOf);
+                break;
         }
-        String r = jfc.r(user);
-        if (!user.bot || !user.bot_can_edit) {
-            e31.b0(eVar).t(hl.T2(xd6.a0(null, null, 2131753037, r)), null).j();
-            return;
-        }
-        String M0 = xd6.M0(2131753036, null);
-        String M02 = xd6.M0(2131748920, null);
-        jq0 jq0Var = new jq0(i, user, (byte) 0);
-        ty4 ty4Var = ty4.s2;
-        py4 py4Var = new py4();
-        py4Var.a = M0;
-        py4Var.b = M02;
-        py4Var.c = jq0Var;
-        ty4.f1(eVar, false, null, py4Var);
+    }
+
+    public /* synthetic */ kq0(mq0 mq0Var, long j, long j2, long j3) {
+        this.e = mq0Var;
+        this.b = j;
+        this.c = j2;
+        this.d = j3;
     }
 }

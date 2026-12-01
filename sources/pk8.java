@@ -1,115 +1,69 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public interface pk8 {
+    void A(int i, qk8 qk8Var, qk8 qk8Var2);
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class pk8 extends kk8 implements Drawable.Callback, d94 {
-    public final String b;
-    public final Drawable d;
-    public final mi2 f;
-    public jk8 h;
-    public TLRPC.WebPage n;
-    public final fm0 r;
-    public final fm0 s;
-    public final kp c = new kp((byte) 12, false);
-    public final Paint e = new Paint(1);
+    void B(rw6 rw6Var);
 
-    public pk8(String str) {
-        mi2 mi2Var = new mi2(-1);
-        this.f = mi2Var;
-        v43 v43Var = v43.h;
-        this.r = new fm0(0, this, v43Var, 320L, false);
-        this.s = new fm0(0, this, v43Var, 320L, false);
-        this.b = str;
-        this.a.q0(hl.M(7.0f));
-        this.d = b00.e(a.b, R.drawable.media_link_24);
-        mi2Var.setCallback(this);
-        mi2Var.b(xrb.w0(null, xrb.o7, false));
-        mi2Var.a = hl.M(15.0f);
-    }
+    void C(rw6 rw6Var);
 
-    @Override // d94
-    public final void B(int i, float f, float f2, e94 e94Var) {
-        jk8 jk8Var = this.h;
-        if (jk8Var != null) {
-            jk8Var.invalidate();
-        }
-    }
+    void D(cxb cxbVar, int i);
 
-    @Override // kk8
-    public final void a(View view) {
-        super.a(view);
-        this.h = (jk8) view;
-    }
+    void E(l74 l74Var);
 
-    @Override // kk8
-    public final void b() {
-        super.b();
-        this.h = null;
-    }
+    void F(l74 l74Var);
 
-    @Override // kk8
-    public final void c(Canvas canvas, int i, int i2) {
-        float f = i;
-        float f2 = i2;
-        ImageReceiver imageReceiver = this.a;
-        imageReceiver.i0(0.0f, 0.0f, f, f2);
-        imageReceiver.h(canvas, null);
-        mi2 mi2Var = this.f;
-        mi2Var.setBounds(0, 0, i, i2);
-        int w0 = xrb.w0(null, xrb.a7, false);
-        fm0 fm0Var = this.s;
-        int f3 = fn2.f(fm0Var.e, w0, TLObject.FLAG_30);
-        Paint paint = this.e;
-        paint.setColor(f3);
-        canvas.drawRoundRect(0.0f, 0.0f, f, f2, hl.M(7.0f), hl.M(7.0f), paint);
-        int f4 = fn2.f(fm0Var.e, xrb.w0(null, xrb.o7, false), -1);
-        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-        kp kpVar = this.c;
-        kpVar.getClass();
-        PorterDuffColorFilter porterDuffColorFilter = (PorterDuffColorFilter) kpVar.c;
-        if (porterDuffColorFilter == null || kpVar.b != f4 || ((PorterDuff.Mode) kpVar.d) != mode) {
-            porterDuffColorFilter = new PorterDuffColorFilter(f4, mode);
-            kpVar.c = porterDuffColorFilter;
-            kpVar.b = f4;
-            kpVar.d = mode;
-        }
-        Drawable drawable = this.d;
-        drawable.setColorFilter(porterDuffColorFilter);
-        or3.e(this.d, f / 2.0f, f2 / 2.0f, hl.M(24.0f), hl.M(24.0f), 17);
-        fm0 fm0Var2 = this.r;
-        or3.b(canvas, drawable, 1.0f - fm0Var2.e);
-        or3.b(canvas, mi2Var, fm0Var2.e);
-    }
+    void G(ce9 ce9Var);
 
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void invalidateDrawable(Drawable drawable) {
-        jk8 jk8Var = this.h;
-        if (jk8Var != null) {
-            jk8Var.invalidate();
-        }
-    }
+    void H(int i, boolean z);
 
-    @Override // d94
-    public final void X(float f, int i) {
-    }
+    void J(ck8 ck8Var);
 
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
-    }
+    void K(nk8 nk8Var);
 
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
-    }
+    void L(gj7 gj7Var);
+
+    void M(int i, int i2);
+
+    void P(boolean z);
+
+    void a(klc klcVar);
+
+    void b(int i);
+
+    void c(ok8 ok8Var);
+
+    void d(boolean z);
+
+    void e(int i);
+
+    void f(int i);
+
+    void g(int i);
+
+    void i(boolean z);
+
+    void l(a00 a00Var);
+
+    void m(f7c f7cVar);
+
+    void o(boolean z);
+
+    void onRenderedFirstFrame();
+
+    void p(int i, boolean z);
+
+    void q(float f);
+
+    void r(int i, jw6 jw6Var);
+
+    void t(int i);
+
+    void v(boolean z);
+
+    void x(t53 t53Var);
+
+    void z(i7c i7cVar);
 }

@@ -1,30 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class k62 implements ngc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ h72 b;
-    public final /* synthetic */ int c;
+import android.content.Context;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-    public /* synthetic */ k62(h72 h72Var, int i, byte b) {
-        this.a = b;
-        this.b = h72Var;
-        this.c = i;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class k62 extends r7 {
+    public final /* synthetic */ byte C0;
+    public final /* synthetic */ jr7 D0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ k62(FrameLayout frameLayout, Context context, r6 r6Var, ysb ysbVar, byte b) {
+        super(context, r6Var, 0, 0, false, ysbVar);
+        this.C0 = b;
+        this.D0 = (jr7) frameLayout;
     }
 
-    @Override // ngc
-    public final void a(Object obj) {
-        byte b = this.a;
-        int i = this.c;
-        h72 h72Var = this.b;
+    @Override // r7, android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        byte b = this.C0;
+        jr7 jr7Var = this.D0;
         switch (b) {
             case 0:
-                h72Var.h0(i, (kk8) obj);
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setText(((ChatAttachAlertPhotoLayout) jr7Var).O.getText());
+                break;
+            case 1:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setText(((zv4) jr7Var).E.getText());
                 break;
             default:
-                h72Var.h0(i, new pk8((String) obj));
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setText(((svb) jr7Var).h.getText());
                 break;
         }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public k62(svb svbVar, Context context, r6 r6Var) {
+        super(context, r6Var, 0);
+        this.C0 = (byte) 2;
+        this.D0 = svbVar;
     }
 }

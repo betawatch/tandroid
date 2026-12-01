@@ -1,44 +1,83 @@
 // default package
 
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class jr0 extends oy0 {
-    public final int S1;
-    public final String T1;
-    public jdc U1;
+public final class jr0 extends una {
+    public final /* synthetic */ rr0 v3;
 
-    public jr0(e eVar, String str, df2 df2Var) {
-        super(eVar, true, false, eVar.getResourceProvider());
-        new FrameLayout(getContext());
-        new ImageView(getContext());
-        this.S1 = eVar.getCurrentAccount();
-        this.T1 = str;
-        X0();
-        this.u1 = 0.6f;
-        this.x1 = true;
-        this.y1 = true;
-        J();
-        U0();
-        ra9 ra9Var = this.n1;
-        int i = this.u0;
-        ra9Var.setPadding(i, 0, i, 0);
-        this.n1.setOnItemClickListener(new l0(this, df2Var, (byte) 3));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jr0(rr0 rr0Var, Context context) {
+        super(context);
+        this.v3 = rr0Var;
     }
 
-    @Override // oy0
-    public final qa9 H0(ra9 ra9Var) {
-        jdc jdcVar = new jdc(ra9Var, getContext(), this.S1, 0, false, new pp0(this, (byte) 1), this.J0);
-        this.U1 = jdcVar;
-        jdcVar.r = false;
-        return jdcVar;
+    @Override // una
+    public final boolean G1() {
+        return this.v3.b;
     }
 
-    @Override // oy0
-    public final CharSequence K0() {
-        return this.T1;
+    @Override // una, tb9, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        int i = 0;
+        for (int i2 = 0; i2 < getChildCount(); i2++) {
+            int bottom = getChildAt(i2).getBottom() - getPaddingTop();
+            if (bottom > i) {
+                i = bottom;
+            }
+        }
+        float f = i;
+        rr0 rr0Var = this.v3;
+        or0 or0Var = rr0Var.K;
+        if (rr0Var.b) {
+            yma ymaVar = rr0Var.r;
+            int i3 = 0;
+            for (int i4 = 0; i4 < ymaVar.getChildCount(); i4++) {
+                int bottom2 = ymaVar.getChildAt(i4).getBottom() - ymaVar.getPaddingTop();
+                if (bottom2 > i3) {
+                    i3 = bottom2;
+                }
+            }
+            f = gl.S1(f, i3, rr0Var.c);
+        }
+        or0Var.setVisibility(rr0Var.w.b() <= 0 ? 8 : 0);
+        or0Var.setTranslationY(f);
+    }
+
+    @Override // una
+    public final int getAnimateToColumnsCount() {
+        return this.v3.e;
+    }
+
+    @Override // una
+    public final float getChangeColumnsProgress() {
+        return this.v3.c;
+    }
+
+    @Override // una
+    public final int getColumnsCount() {
+        return this.v3.d;
+    }
+
+    @Override // una
+    public final bb9 getMovingAdapter() {
+        rr0 rr0Var = this.v3;
+        if (rr0Var.H.E != 0 || rr0Var.a0.H.F1) {
+            return null;
+        }
+        return rr0Var.w;
+    }
+
+    @Override // una
+    public final bb9 getSupportingAdapter() {
+        return this.v3.x;
+    }
+
+    @Override // una
+    public final yma getSupportingListView() {
+        return this.v3.r;
     }
 }

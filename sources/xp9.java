@@ -1,6 +1,65 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public interface xp9 {
+import android.view.View;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class xp9 implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ yp9 b;
+    public final /* synthetic */ zp9 c;
+    public final /* synthetic */ View d;
+
+    public /* synthetic */ xp9(yp9 yp9Var, zp9 zp9Var, View view) {
+        this.b = yp9Var;
+        this.c = zp9Var;
+        this.d = view;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        View view = this.d;
+        zp9 zp9Var = this.c;
+        yp9 yp9Var = this.b;
+        switch (b) {
+            case 0:
+                yp9Var.getClass();
+                if (view != null) {
+                    view.post(new xp9(yp9Var, zp9Var, view));
+                    break;
+                }
+                break;
+            default:
+                if (zp9Var != null) {
+                    yp9Var.getClass();
+                    a87 a87Var = zp9Var.b;
+                    if (a87Var != null) {
+                        a87Var.N0 = true;
+                    }
+                    ArrayList arrayList = zp9Var.n;
+                    int size = arrayList.size();
+                    int i = 0;
+                    while (i < size) {
+                        Object obj = arrayList.get(i);
+                        i++;
+                        orb orbVar = (orb) obj;
+                        if (orbVar instanceof yp9) {
+                            ((yp9) orbVar).x.clear();
+                        }
+                    }
+                } else {
+                    yp9Var.x.clear();
+                }
+                view.invalidate();
+                break;
+        }
+    }
+
+    public /* synthetic */ xp9(yp9 yp9Var, View view, zp9 zp9Var) {
+        this.b = yp9Var;
+        this.d = view;
+        this.c = zp9Var;
+    }
 }

@@ -1,230 +1,359 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import android.view.TextureView;
-import android.view.WindowManager;
-import org.telegram.messenger.voip.OrientationHelper;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.Components.UndoView;
+import j$.util.Objects;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class mqb extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class mqb extends xo5 {
+    public final String b;
+    public final pr5 c;
 
-    public /* synthetic */ mqb(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public mqb(String str, String str2, ce9 ce9Var) {
+        super(str);
+        x1f.f(!ce9Var.isEmpty());
+        this.b = str2;
+        pr5 q = pr5.q(ce9Var);
+        this.c = q;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        switch (this.a) {
-            case 0:
-                ((nqb) this.b).setVisibility(4);
-                break;
-            case 1:
-                nub nubVar = ((cub) this.b).a;
-                if (!nubVar.r1.a()) {
-                    nubVar.T1.setVisibility(8);
+    public static ArrayList d(String str) {
+        ArrayList arrayList = new ArrayList();
+        try {
+            if (str.length() >= 10) {
+                arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(0, 4))));
+                arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(5, 7))));
+                arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(8, 10))));
+                return arrayList;
+            }
+            if (str.length() >= 7) {
+                arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(0, 4))));
+                arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(5, 7))));
+                return arrayList;
+            }
+            if (str.length() >= 4) {
+                arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(0, 4))));
+            }
+            return arrayList;
+        } catch (NumberFormatException unused) {
+            return new ArrayList();
+        }
+    }
+
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    @Override // xo5, ej7
+    public final void b(pw6 pw6Var) {
+        char c;
+        Integer valueOf;
+        String str = this.a;
+        switch (str.hashCode()) {
+            case 82815:
+                if (str.equals("TAL")) {
+                    c = 0;
                     break;
                 }
+                c = 65535;
                 break;
-            case 2:
-                super.onAnimationEnd(animator);
-                km3 km3Var = (km3) ((gb) this.b).b;
-                ((pub) km3Var.b).getTransitionParams().e();
-                ((pub) km3Var.b).getTransitionParams().h = false;
-                ((pub) km3Var.b).getTransitionParams().L1 = 1.0f;
-                break;
-            case 3:
-                ((i1c) this.b).setVisibility(8);
-                break;
-            case 4:
-                super.onAnimationEnd(animator);
-                ((s1c) this.b).d = null;
-                break;
-            case 5:
-                super.onAnimationEnd(animator);
-                ((p3c) this.b).setScrollEnabled(true);
-                break;
-            case 6:
-                xm4 xm4Var = ((e5c) this.b).f;
-                xm4Var.setScaleX(1.0f);
-                xm4Var.setScaleY(1.0f);
-                xm4Var.invalidate();
-                break;
-            case 7:
-                i5c i5cVar = (i5c) this.b;
-                i5cVar.M = 1.0f;
-                i5cVar.h.invalidate();
-                break;
-            case 8:
-                ((j6c) this.b).P = null;
-                break;
-            case 9:
-                ((aac) this.b).M = null;
-                break;
-            case 10:
-                nbc nbcVar = ((mbc) this.b).d;
-                if (animator.equals(nbcVar.L)) {
-                    nbcVar.L = null;
+            case 82878:
+                if (str.equals("TCM")) {
+                    c = 1;
                     break;
                 }
+                c = 65535;
                 break;
-            case 11:
-                UndoView undoView = (UndoView) this.b;
-                undoView.setVisibility(4);
-                undoView.setScaleX(1.0f);
-                undoView.setScaleY(1.0f);
-                undoView.setAlpha(1.0f);
-                break;
-            case 12:
-                iec iecVar = (iec) this.b;
-                if (iecVar.a.getTag() == null) {
-                    iecVar.a.setVisibility(4);
+            case 82897:
+                if (str.equals("TDA")) {
+                    c = 2;
                     break;
                 }
+                c = 65535;
                 break;
-            case 13:
-                super.onAnimationEnd(animator);
-                tfc tfcVar = (tfc) this.b;
-                tfcVar.b = 0.0f;
-                tfcVar.setTranslationY(0.0f);
-                tfcVar.a = null;
-                break;
-            case 14:
-                agc agcVar = (agc) this.b;
-                agcVar.d = null;
-                agcVar.a = null;
-                agcVar.b = false;
-                agcVar.f.c.setAllowDrawCursor(true);
-                break;
-            case 15:
-                xjc xjcVar = (xjc) ((sl2) this.b).b;
-                xjcVar.G = true;
-                xjcVar.invalidate();
-                break;
-            case 16:
-                tmc tmcVar = (tmc) this.b;
-                tmcVar.K = false;
-                tmcVar.setEnabled(true);
-                smc smcVar = tmcVar.E;
-                if (smcVar != null) {
-                    smcVar.a(1.0f);
-                }
-                tmcVar.invalidate();
-                break;
-            case 17:
-                jnc jncVar = (jnc) this.b;
-                jncVar.i = false;
-                jncVar.l.setAlpha(35);
-                jncVar.k.setAlpha(lq7.m1);
-                jncVar.j.setAlpha(35);
-                jncVar.c();
-                break;
-            case 18:
-                vnc vncVar = ((tnc) this.b).c;
-                vncVar.P = false;
-                vncVar.requestLayout();
-                break;
-            case 19:
-                kqc kqcVar = (kqc) this.b;
-                kqcVar.O = 0.0f;
-                kqcVar.P = 0.0f;
-                jqc jqcVar = kqcVar.d;
-                jqcVar.setScaleX(kqcVar.U);
-                jqcVar.setScaleY(kqcVar.U);
-                TextureView textureView = kqcVar.e;
-                if (textureView != null) {
-                    textureView.setScaleX(kqcVar.V);
-                    textureView.setScaleY(kqcVar.V);
-                }
-                kqcVar.setTranslationY(0.0f);
-                kqcVar.setTranslationX(0.0f);
-                kqcVar.a0 = kqcVar.W;
-                kqcVar.c0 = null;
-                break;
-            case 20:
-                nqc nqcVar = (nqc) this.b;
-                nqcVar.R = nqcVar.Q ? 1.0f : 0.0f;
-                nqcVar.a(nqcVar.S, nqcVar.T);
-                break;
-            case 21:
-                ((tqc) this.b).c.e();
-                hl.L3(((tqc) this.b).a);
-                if (((tqc) this.b).getParent() != null) {
-                    WindowManager windowManager = (WindowManager) ((tqc) this.b).a.getSystemService("window");
-                    ((tqc) this.b).setVisibility(8);
-                    try {
-                        windowManager.removeView((tqc) this.b);
-                    } catch (Exception unused) {
-                    }
-                    OrientationHelper.cameraRotationDisabled = false;
+            case 83253:
+                if (str.equals("TP1")) {
+                    c = 3;
                     break;
                 }
+                c = 65535;
                 break;
-            case 22:
-                zqc zqcVar = (zqc) this.b;
-                AnimatorSet animatorSet = zqcVar.R;
-                zqcVar.K = false;
-                zqcVar.U.e = false;
-                if (zqcVar.V && animatorSet != null) {
-                    animatorSet.cancel();
-                    animatorSet.start();
-                }
-                zqcVar.c();
-                break;
-            case 23:
-                ((hrc) this.b).e.setVisibility(8);
-                break;
-            case 24:
-                ((dtc) this.b).f();
-                break;
-            case 25:
-                zuc zucVar = (zuc) this.b;
-                if (zucVar.S0 == animator) {
-                    zucVar.S0 = null;
+            case 83254:
+                if (str.equals("TP2")) {
+                    c = 4;
                     break;
                 }
+                c = 65535;
                 break;
-            case 26:
-                xuc xucVar = (xuc) this.b;
-                xucVar.n = false;
-                xucVar.r = null;
-                xucVar.c.setLayerType(0, null);
+            case 83255:
+                if (str.equals("TP3")) {
+                    c = 5;
+                    break;
+                }
+                c = 65535;
                 break;
-            case 27:
-                fvc fvcVar = (fvc) this.b;
-                fvcVar.O = 0.0f;
-                fvcVar.P = 0.0f;
-                fvcVar.c0 = null;
+            case 83341:
+                if (str.equals("TRK")) {
+                    c = 6;
+                    break;
+                }
+                c = 65535;
                 break;
-            case 28:
-                ewc ewcVar = (ewc) this.b;
-                ewcVar.J = null;
-                ewcVar.j0 = 1.0f;
-                ewcVar.i0 = 0.0f;
-                ewcVar.h0 = 0.0f;
-                ewcVar.b();
+            case 83378:
+                if (str.equals("TT2")) {
+                    c = 7;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 83536:
+                if (str.equals("TXT")) {
+                    c = '\b';
+                    break;
+                }
+                c = 65535;
+                break;
+            case 83552:
+                if (str.equals("TYE")) {
+                    c = '\t';
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2567331:
+                if (str.equals("TALB")) {
+                    c = '\n';
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2569357:
+                if (str.equals("TCOM")) {
+                    c = 11;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2569358:
+                if (str.equals("TCON")) {
+                    c = '\f';
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2569891:
+                if (str.equals("TDAT")) {
+                    c = '\r';
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2570401:
+                if (str.equals("TDRC")) {
+                    c = 14;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2570410:
+                if (str.equals("TDRL")) {
+                    c = 15;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2571565:
+                if (str.equals("TEXT")) {
+                    c = 16;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2575251:
+                if (str.equals("TIT2")) {
+                    c = 17;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2581512:
+                if (str.equals("TPE1")) {
+                    c = 18;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2581513:
+                if (str.equals("TPE2")) {
+                    c = 19;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2581514:
+                if (str.equals("TPE3")) {
+                    c = 20;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2581856:
+                if (str.equals("TPOS")) {
+                    c = 21;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2583398:
+                if (str.equals("TRCK")) {
+                    c = 22;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2584864:
+                if (str.equals("TSST")) {
+                    c = 23;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2590194:
+                if (str.equals("TYER")) {
+                    c = 24;
+                    break;
+                }
+                c = 65535;
                 break;
             default:
-                sxc sxcVar = (sxc) this.b;
-                EditTextBoldCursor editTextBoldCursor = sxcVar.b;
-                if (sxcVar.s == animator) {
-                    sxcVar.s = null;
-                    sxcVar.a.setVisibility(sxcVar.E ? 4 : 0);
-                    editTextBoldCursor.setVisibility(sxcVar.E ? 0 : 4);
-                    if (sxcVar.E && !sxcVar.F) {
-                        editTextBoldCursor.requestFocus();
-                        hl.F3(editTextBoldCursor);
-                        break;
-                    }
-                }
+                c = 65535;
                 break;
         }
+        pr5 pr5Var = this.c;
+        try {
+            switch (c) {
+                case 0:
+                case '\n':
+                    pw6Var.c = (CharSequence) pr5Var.get(0);
+                    break;
+                case 1:
+                case 11:
+                    pw6Var.A = (CharSequence) pr5Var.get(0);
+                    break;
+                case 2:
+                case '\r':
+                    String str2 = (String) pr5Var.get(0);
+                    int parseInt = Integer.parseInt(str2.substring(2, 4));
+                    int parseInt2 = Integer.parseInt(str2.substring(0, 2));
+                    pw6Var.u = Integer.valueOf(parseInt);
+                    pw6Var.v = Integer.valueOf(parseInt2);
+                    break;
+                case 3:
+                case 18:
+                    pw6Var.b = (CharSequence) pr5Var.get(0);
+                    break;
+                case 4:
+                case 19:
+                    pw6Var.d = (CharSequence) pr5Var.get(0);
+                    break;
+                case 5:
+                case 20:
+                    pw6Var.B = (CharSequence) pr5Var.get(0);
+                    break;
+                case 6:
+                case 22:
+                    String str3 = (String) pr5Var.get(0);
+                    String str4 = jhc.a;
+                    String[] split = str3.split("/", -1);
+                    int parseInt3 = Integer.parseInt(split[0]);
+                    valueOf = split.length > 1 ? Integer.valueOf(Integer.parseInt(split[1])) : null;
+                    pw6Var.o = Integer.valueOf(parseInt3);
+                    pw6Var.p = valueOf;
+                    break;
+                case 7:
+                case 17:
+                    pw6Var.a = (CharSequence) pr5Var.get(0);
+                    break;
+                case '\b':
+                case 16:
+                    pw6Var.z = (CharSequence) pr5Var.get(0);
+                    break;
+                case '\t':
+                case 24:
+                    pw6Var.t = Integer.valueOf(Integer.parseInt((String) pr5Var.get(0)));
+                    break;
+                case '\f':
+                    Integer f = vve.f((String) pr5Var.get(0));
+                    if (f != null) {
+                        String a = yo5.a(f.intValue());
+                        if (a != null) {
+                            pw6Var.F = a;
+                            break;
+                        }
+                    } else {
+                        pw6Var.F = (CharSequence) pr5Var.get(0);
+                        break;
+                    }
+                    break;
+                case 14:
+                    ArrayList d = d((String) pr5Var.get(0));
+                    int size = d.size();
+                    if (size != 1) {
+                        if (size != 2) {
+                            if (size == 3) {
+                                pw6Var.v = (Integer) d.get(2);
+                            }
+                        }
+                        pw6Var.u = (Integer) d.get(1);
+                    }
+                    pw6Var.t = (Integer) d.get(0);
+                    break;
+                case 15:
+                    ArrayList d2 = d((String) pr5Var.get(0));
+                    int size2 = d2.size();
+                    if (size2 != 1) {
+                        if (size2 != 2) {
+                            if (size2 == 3) {
+                                pw6Var.y = (Integer) d2.get(2);
+                            }
+                        }
+                        pw6Var.x = (Integer) d2.get(1);
+                    }
+                    pw6Var.w = (Integer) d2.get(0);
+                    break;
+                case 21:
+                    String str5 = (String) pr5Var.get(0);
+                    String str6 = jhc.a;
+                    String[] split2 = str5.split("/", -1);
+                    int parseInt4 = Integer.parseInt(split2[0]);
+                    valueOf = split2.length > 1 ? Integer.valueOf(Integer.parseInt(split2[1])) : null;
+                    pw6Var.D = Integer.valueOf(parseInt4);
+                    pw6Var.E = valueOf;
+                    break;
+                case 23:
+                    pw6Var.C = (CharSequence) pr5Var.get(0);
+                    break;
+            }
+        } catch (NumberFormatException | StringIndexOutOfBoundsException unused) {
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || mqb.class != obj.getClass()) {
+            return false;
+        }
+        mqb mqbVar = (mqb) obj;
+        return this.a.equals(mqbVar.a) && Objects.equals(this.b, mqbVar.b) && this.c.equals(mqbVar.c);
+    }
+
+    public final int hashCode() {
+        int j = et2.j(527, 31, this.a);
+        String str = this.b;
+        return this.c.hashCode() + ((j + (str != null ? str.hashCode() : 0)) * 31);
+    }
+
+    @Override // xo5
+    public final String toString() {
+        return this.a + ": description=" + this.b + ": values=" + this.c;
     }
 }

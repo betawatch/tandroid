@@ -1,16 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
 public final class ga0 {
-    public final long a;
-    public final ta0 b;
-    public final r90 c;
+    public final String a;
+    public final ArrayList b;
 
-    public ga0(long j, ta0 ta0Var, r90 r90Var) {
-        this.a = j;
-        this.b = ta0Var;
-        this.c = r90Var;
+    public ga0(String str, ArrayList arrayList) {
+        if (str == null) {
+            s5d.j("Null userAgent");
+            throw null;
+        }
+        this.a = str;
+        this.b = arrayList;
     }
 
     public final boolean equals(Object obj) {
@@ -21,15 +25,14 @@ public final class ga0 {
             return false;
         }
         ga0 ga0Var = (ga0) obj;
-        return this.a == ga0Var.a && this.b.equals(ga0Var.b) && this.c.equals(ga0Var.c);
+        return this.a.equals(ga0Var.a) && this.b.equals(ga0Var.b);
     }
 
     public final int hashCode() {
-        long j = this.a;
-        return ((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode();
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
     }
 
     public final String toString() {
-        return "PersistedEvent{id=" + this.a + ", transportContext=" + this.b + ", event=" + this.c + "}";
+        return "HeartBeatResult{userAgent=" + this.a + ", usedDates=" + this.b + "}";
     }
 }

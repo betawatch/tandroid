@@ -1,71 +1,41 @@
 // default package
 
-import org.telegram.messenger.support.SparseLongArray;
-import org.telegram.ui.ActionBar.e;
+import android.animation.ObjectAnimator;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class h21 extends d21 implements hq7 {
-    public final e21 d;
-    public SparseLongArray e;
-    public final e f;
-    public final int h;
-    public w21 n;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class h21 implements k21 {
+    public long a;
 
-    public h21(int i, e eVar) {
-        super(eVar.getContext(), eVar.getResourceProvider());
-        this.f = eVar;
-        this.h = i;
-        this.b.setLayoutParams(rwe.i(-2.0f, -2.0f, 8388659, 56.0f, 6.0f, 8.0f, 0.0f));
-        this.a.setLayoutParams(rwe.h(56.0f, 48.0f, 8388659));
-        e21 e21Var = new e21(this, eVar, getContext(), eVar.getCurrentAccount(), eVar.getResourceProvider());
-        this.d = e21Var;
-        e21Var.setPadding(hl.M(4.0f), hl.M(24.0f), hl.M(4.0f), hl.M(0.0f));
-        this.d.setDelegate(new g21(this));
-        this.d.setTop(true);
-        this.d.setClipChildren(false);
-        this.d.setClipToPadding(false);
-        this.d.setVisibility(0);
-        this.d.setBubbleOffset(-hl.M(80.0f));
-        this.d.setHint(xd6.M0(2131745595, null));
-        addView(this.d, rwe.d(-2, 92.5f, 1, 0.0f, 36.0f, 0.0f, 0.0f));
-        this.d.m(null, null, true);
+    public h21(a87 a87Var) {
+        this.a = a87.B0(a87Var.k);
+        a87Var.e1();
     }
 
-    @Override // hq7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == lq7.l3) {
-            this.e = (SparseLongArray) objArr[0];
-        }
+    public final boolean a(dm6 dm6Var) {
+        return dm6Var.b == this.a && dm5.c(dm6Var);
     }
 
-    @Override // a21
-    public int getMeasuredBackgroundHeight() {
-        return hl.M(30.0f) + this.b.getMeasuredHeight();
+    @Override // k21
+    public final void c(l21 l21Var, v11 v11Var, gs0 gs0Var, w52 w52Var) {
+        l21Var.setInOutOffset(l21Var.getMeasuredHeight());
+        w52Var.accept(Float.valueOf(l21Var.getTranslationY()));
+        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(l21Var, l21.IN_OUT_OFFSET_Y2, 0.0f);
+        ofFloat.setDuration(this.a);
+        ofFloat.setInterpolator(mu3.d);
+        byte b = 5;
+        ofFloat.addListener(new v5(v11Var, gs0Var, false, b));
+        ofFloat.addUpdateListener(new kk(w52Var, l21Var, b));
+        ofFloat.start();
     }
 
-    public final void j() {
-        if (this.d.getReactionsWindow() != null) {
-            this.d.b();
-            if (this.d.getReactionsWindow().a != null) {
-                this.d.getReactionsWindow().a.animate().alpha(0.0f).setDuration(180L).start();
-            }
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        lq7.f(wec.t0).b(this, lq7.l3);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        lq7.f(wec.t0).n(this, lq7.l3);
-    }
-
-    public void setBulletin(w21 w21Var) {
-        this.n = w21Var;
+    @Override // k21
+    public final void v(l21 l21Var, v11 v11Var, w11 w11Var, fw fwVar) {
+        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(l21Var, l21.IN_OUT_OFFSET_Y2, l21Var.getHeight());
+        ofFloat.setDuration(175L);
+        ofFloat.setInterpolator(mu3.c);
+        ofFloat.addListener(new v5(v11Var, w11Var, false, (byte) 6));
+        ofFloat.addUpdateListener(new kk(fwVar, l21Var, (byte) 4));
+        ofFloat.start();
     }
 }

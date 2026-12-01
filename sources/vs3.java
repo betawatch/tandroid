@@ -1,100 +1,15 @@
 // default package
 
-import android.text.TextUtils;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class vs3 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
+public interface vs3 {
+    void I(int i, z27 z27Var);
 
-    public /* synthetic */ vs3(int i, int i2, int i3, int i4, int i5, int i6) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
-        this.f = i6;
-    }
+    void N(int i, z27 z27Var, tk2 tk2Var);
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    public static vs3 a(String str) {
-        char c;
-        u0f.f(str.startsWith("Format:"));
-        String[] split = TextUtils.split(str.substring(7), ",");
-        int i = -1;
-        int i2 = -1;
-        int i3 = -1;
-        int i4 = -1;
-        int i5 = -1;
-        for (int i6 = 0; i6 < split.length; i6++) {
-            String c2 = dwd.c(split[i6].trim());
-            c2.getClass();
-            switch (c2.hashCode()) {
-                case 100571:
-                    if (c2.equals("end")) {
-                        c = 0;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case 3556653:
-                    if (c2.equals("text")) {
-                        c = 1;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case 102749521:
-                    if (c2.equals("layer")) {
-                        c = 2;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case 109757538:
-                    if (c2.equals("start")) {
-                        c = 3;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case 109780401:
-                    if (c2.equals("style")) {
-                        c = 4;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                default:
-                    c = 65535;
-                    break;
-            }
-            switch (c) {
-                case 0:
-                    i3 = i6;
-                    break;
-                case 1:
-                    i5 = i6;
-                    break;
-                case 2:
-                    i = i6;
-                    break;
-                case 3:
-                    i2 = i6;
-                    break;
-                case 4:
-                    i4 = i6;
-                    break;
-            }
-        }
-        if (i2 == -1 || i3 == -1 || i5 == -1) {
-            return null;
-        }
-        return new vs3(i, i2, i3, i4, i5, split.length);
-    }
+    void h(int i, z27 z27Var, Exception exc);
+
+    void n(int i, z27 z27Var, int i2);
+
+    void y(int i, z27 z27Var);
 }

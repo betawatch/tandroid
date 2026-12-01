@@ -1,17 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class cca extends u2 {
-    public final int n;
-    public final zda r;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    public cca(int i, zda zdaVar) {
-        this.n = i;
-        this.r = zdaVar;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class cca implements RequestDelegate {
+    public final /* synthetic */ String a;
+    public final /* synthetic */ eca b;
+
+    public cca(eca ecaVar, String str) {
+        this.b = ecaVar;
+        this.a = str;
     }
 
-    public final void o() {
-        super.l(this.r);
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        gl.d3(new bca((Object) this, (Object) this.a, (byte) 0));
     }
 }

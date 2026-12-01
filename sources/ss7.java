@@ -1,23 +1,81 @@
 // default package
 
-import android.widget.ImageView;
+import android.app.AppOpsManager;
+import android.app.Notification;
+import android.app.NotificationManager;
+import android.content.Context;
+import android.content.pm.ApplicationInfo;
+import android.os.Build;
+import android.os.Bundle;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class ss7 extends pob {
-    public ImageView a0;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class ss7 {
+    public static String d;
+    public static rs7 g;
+    public final Context a;
+    public final NotificationManager b;
+    public static final Object c = new Object();
+    public static HashSet e = new HashSet();
+    public static final Object f = new Object();
 
-    @Override // pob, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        int M = xd6.a0 ? hl.M(17.0f) : (i3 - i) - hl.M(41.0f);
-        int D = tn8.D(24.0f, i4 - i2, 2);
-        this.a0.layout(M, D, hl.M(24.0f) + M, hl.M(24.0f) + D);
+    public ss7(Context context) {
+        this.a = context;
+        this.b = (NotificationManager) context.getSystemService("notification");
     }
 
-    @Override // pob, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.a0.measure(i, i2);
+    public static ss7 c(Context context) {
+        return new ss7(context);
+    }
+
+    public final boolean a() {
+        Method method;
+        Integer num;
+        if (Build.VERSION.SDK_INT >= 24) {
+            return vh0.a(this.b);
+        }
+        Context context = this.a;
+        AppOpsManager appOpsManager = (AppOpsManager) context.getSystemService("appops");
+        ApplicationInfo applicationInfo = context.getApplicationInfo();
+        String packageName = context.getApplicationContext().getPackageName();
+        int i = applicationInfo.uid;
+        try {
+            Class<?> cls = Class.forName(AppOpsManager.class.getName());
+            Class<?> cls2 = Integer.TYPE;
+            method = cls.getMethod("checkOpNoThrow", cls2, cls2, String.class);
+            num = (Integer) cls.getDeclaredField("OP_POST_NOTIFICATION").get(Integer.class);
+            num.getClass();
+        } catch (ClassNotFoundException | IllegalAccessException | NoSuchFieldException | NoSuchMethodException | RuntimeException | InvocationTargetException unused) {
+        }
+        return ((Integer) method.invoke(appOpsManager, num, Integer.valueOf(i), packageName)).intValue() == 0;
+    }
+
+    public final void b(int i, String str) {
+        this.b.cancel(str, i);
+    }
+
+    public final void d(int i, Notification notification) {
+        e(null, i, notification);
+    }
+
+    public final void e(String str, int i, Notification notification) {
+        Bundle bundle = notification.extras;
+        if (bundle == null || !bundle.getBoolean("android.support.useSideChannel")) {
+            this.b.notify(str, i, notification);
+            return;
+        }
+        os7 os7Var = new os7(this.a.getPackageName(), i, str, notification);
+        synchronized (f) {
+            rs7 rs7Var = g;
+            if (rs7Var == null) {
+                rs7Var = new rs7(this.a.getApplicationContext());
+                g = rs7Var;
+            }
+            rs7Var.b.obtainMessage(0, os7Var).sendToTarget();
+        }
+        this.b.cancel(str, i);
     }
 }

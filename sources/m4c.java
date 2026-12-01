@@ -1,43 +1,49 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.text.TextUtils;
-import java.lang.ref.WeakReference;
-import java.util.concurrent.ScheduledThreadPoolExecutor;
-import java.util.regex.Pattern;
+import android.app.Activity;
+import android.view.View;
+import java.util.HashMap;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class m4c {
-    public static WeakReference d;
-    public final SharedPreferences a;
-    public er9 b;
-    public final ScheduledThreadPoolExecutor c;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class m4c extends View {
+    public final HashMap a;
+    public final /* synthetic */ n4c b;
 
-    public m4c(SharedPreferences sharedPreferences, ScheduledThreadPoolExecutor scheduledThreadPoolExecutor) {
-        this.c = scheduledThreadPoolExecutor;
-        this.a = sharedPreferences;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public m4c(n4c n4cVar, Activity activity) {
+        super(activity);
+        this.b = n4cVar;
+        this.a = new HashMap();
     }
 
-    public final synchronized w1c a() {
-        w1c w1cVar;
-        String w = this.b.w();
-        Pattern pattern = w1c.d;
-        w1cVar = null;
-        if (!TextUtils.isEmpty(w)) {
-            String[] split = w.split("!", -1);
-            if (split.length == 2) {
-                w1cVar = new w1c(split[0], split[1]);
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        w4c w4cVar = this.b.d;
+        int size = View.MeasureSpec.getSize(i);
+        int M = gl.M(64.0f);
+        int i3 = 0;
+        int i4 = 0;
+        for (int i5 = 0; i5 < w4cVar.b.size(); i5++) {
+            if (w4cVar.b.get(i5) != null && ((o4c) w4cVar.b.get(i5)).c != null) {
+                String str = ((o4c) w4cVar.b.get(i5)).c.title;
+                HashMap hashMap = this.a;
+                Boolean bool = (Boolean) hashMap.get(str);
+                if (bool == null) {
+                    bool = Boolean.valueOf(ctb.A0[0].measureText(str) <= ((float) (((size - gl.M(ve6.a0 ? 18.0f : (w4cVar.isInPreviewMode() ? 11 : 50) + 4)) - (ve6.a0 ? gl.M((w4cVar.isInPreviewMode() ? 11 : 50) + 13) : gl.M(22.0f))) - ((int) Math.ceil((double) ctb.H0.measureText("00:00"))))));
+                    hashMap.put(str, bool);
+                }
+                int M2 = gl.M((!bool.booleanValue() ? 20 : 0) + 64);
+                if (((o4c) w4cVar.b.get(i5)).c.id == 1) {
+                    M = M2;
+                }
+                if (((o4c) w4cVar.b.get(i5)).c.hidden) {
+                    i3++;
+                }
+                i4 += M2;
             }
         }
-        return w1cVar;
-    }
-
-    public final synchronized void b() {
-        this.b = er9.l(this.a, this.c);
-    }
-
-    public final synchronized void c(w1c w1cVar) {
-        this.b.z(w1cVar.c);
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.max(0, i3 > 0 ? (((w4cVar.O.getMeasuredHeight() - w4cVar.O.getPaddingTop()) - w4cVar.O.getPaddingBottom()) - i4) + M : 0), TLObject.FLAG_30));
     }
 }

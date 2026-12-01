@@ -1,224 +1,184 @@
 // default package
 
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.content.res.ColorStateList;
-import android.graphics.Canvas;
-import android.text.SpannableString;
+import android.os.Bundle;
 import android.text.TextUtils;
-import android.text.method.LinkMovementMethod;
-import android.text.style.AbsoluteSizeSpan;
-import android.util.Property;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.TextView;
 import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import org.telegram.messenger.MediaController;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public class fpb extends FrameLayout implements qrb {
-    public final ve1 a;
-    public final s86 b;
-    public int c;
-    public Integer d;
-    public int e;
-    public int f;
-    public int h;
-    public boolean n;
-    public CharSequence r;
-    public final trb s;
-    public int w;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class fpb extends h07 {
+    public final /* synthetic */ gpb g;
 
-    public fpb(int i, trb trbVar, Context context) {
-        super(context);
-        this.c = xrb.J6;
-        this.e = 10;
-        this.f = 17;
-        this.s = trbVar;
-        s86 s86Var = new s86(this);
-        this.b = s86Var;
-        ve1 ve1Var = new ve1(this, context, s86Var, trbVar);
-        this.a = ve1Var;
-        ve1Var.setTextSize(1, 14.0f);
-        ve1Var.setGravity(xd6.a0 ? 5 : 3);
-        ve1Var.setPadding(0, hl.M(10.0f), 0, hl.M(17.0f));
-        ve1Var.setMovementMethod(LinkMovementMethod.getInstance());
-        int i2 = xrb.B6;
-        vsb.X(ve1Var, i2, trbVar);
-        int v0 = xrb.v0(i2, trbVar);
-        this.w = v0;
-        ve1Var.setEmojiColor(v0);
-        vsb.G(ve1Var, this.c, trbVar);
-        ve1Var.setImportantForAccessibility(2);
-        float f = i;
-        addView(ve1Var, rwe.d(-1, -2.0f, (xd6.a0 ? 5 : 3) | 48, f, 0.0f, f, 0.0f));
-        this.n = xd6.a0;
-        setWillNotDraw(false);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fpb(gpb gpbVar) {
+        super((byte) 1);
+        this.g = gpbVar;
     }
 
-    public final void c(ArrayList arrayList, boolean z) {
-        ve1 ve1Var = this.a;
-        if (arrayList != null) {
-            arrayList.add(ObjectAnimator.ofFloat(ve1Var, (Property<ve1, Float>) View.ALPHA, z ? 1.0f : 0.5f));
-        } else {
-            ve1Var.setAlpha(z ? 1.0f : 0.5f);
+    @Override // h07
+    public final void A(String str, Bundle bundle) {
+        t(str);
+    }
+
+    @Override // h07
+    public final void G(long j) {
+        a87 a87Var = MediaController.z().v0;
+        if (a87Var != null) {
+            MediaController.z().k0(a87Var, (float) ((j / 1000.0d) / a87Var.L0()));
         }
     }
 
-    public int getFixedSize() {
-        return this.h;
+    @Override // h07
+    public final void M(int i) {
+        vja.D(i != 1 ? (i == 2 || i == 3) ? 1 : 0 : 2);
+        this.g.f();
+        gl.d3(new ubb(this, (byte) 18));
     }
 
-    public CharSequence getText() {
-        return this.a.getText();
-    }
-
-    public v86 getTextView() {
-        return this.a;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        s86 s86Var = this.b;
-        if (s86Var != null) {
-            canvas.save();
-            ve1 ve1Var = this.a;
-            canvas.translate(ve1Var.getLeft(), ve1Var.getTop());
-            if (s86Var.g(canvas)) {
-                invalidate();
-            }
-            canvas.restore();
+    @Override // h07
+    public final void P(int i) {
+        boolean z = true;
+        if (i != 1 && i != 2) {
+            z = false;
         }
-        super.onDraw(canvas);
-    }
-
-    @Override // android.view.View
-    public void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName(TextView.class.getName());
-        accessibilityNodeInfo.setText(this.r);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3 = this.h;
-        if (i3 == -1) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), TLObject.FLAG_30);
-        } else if (i3 != 0) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hl.M(this.h), TLObject.FLAG_30));
-        } else {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), 0);
+        if (z != vja.J0) {
+            MediaController.z().n0(z ? 2 : 0);
         }
+        this.g.b.w0(vja.J0 ? 1 : 0);
+        gl.d3(new ubb(this, (byte) 18));
     }
 
-    public void setBottomPadding(int i) {
-        this.f = i;
-    }
-
-    public void setFixedSize(int i) {
-        this.h = i;
-    }
-
-    public void setLinkTextColorKey(int i) {
-        this.c = i;
-    }
-
-    public void setLinkTextRippleColor(Integer num) {
-        this.d = num;
-    }
-
-    public void setText(CharSequence charSequence) {
-        if (TextUtils.equals(charSequence, this.r)) {
+    @Override // h07
+    public final void S() {
+        a87 a87Var = MediaController.z().v0;
+        if (a87Var == null || !a87Var.I3()) {
             return;
         }
-        this.r = charSequence;
-        ve1 ve1Var = this.a;
-        if (charSequence == null) {
-            ve1Var.setPadding(0, hl.M(2.0f), 0, 0);
-        } else {
-            ve1Var.setPadding(0, hl.M(this.e), 0, hl.M(this.f));
+        MediaController.z().X(false);
+    }
+
+    @Override // h07
+    public final void V() {
+        a87 a87Var = MediaController.z().v0;
+        if (a87Var == null || !a87Var.I3()) {
+            return;
         }
-        SpannableString spannableString = null;
-        if (charSequence != null) {
-            int length = charSequence.length();
-            for (int i = 0; i < length - 1; i++) {
-                if (charSequence.charAt(i) == '\n') {
-                    int i2 = i + 1;
-                    if (charSequence.charAt(i2) == '\n') {
-                        if (spannableString == null) {
-                            spannableString = new SpannableString(charSequence);
-                        }
-                        spannableString.setSpan(new AbsoluteSizeSpan(10, true), i2, i + 2, 33);
+        MediaController.z().Y();
+    }
+
+    @Override // h07
+    public final void Y(long j) {
+        MediaController.z().W((int) j);
+    }
+
+    @Override // h07
+    public final void f(String str) {
+        boolean equals = "org.telegram.android.musicplayer.repeat".equals(str);
+        gpb gpbVar = this.g;
+        if (equals) {
+            vja.D((vja.O0 + 1) % 3);
+            gpbVar.f();
+        } else if ("org.telegram.android.musicplayer.shuffle".equals(str)) {
+            MediaController.z().n0(vja.J0 ? 0 : 2);
+            gpbVar.b.w0(vja.J0 ? 1 : 0);
+        }
+    }
+
+    @Override // h07
+    public final void k() {
+        MediaController.z().U(MediaController.z().v0, true);
+    }
+
+    @Override // h07
+    public final void n() {
+        a87 a87Var = MediaController.z().v0;
+        if (a87Var != null) {
+            MediaController.z().V(a87Var);
+            return;
+        }
+        gpb gpbVar = this.g;
+        if (gpbVar.d != 0) {
+            q(sw6.q(new StringBuilder(), gpbVar.d, "_0"), null);
+        }
+    }
+
+    @Override // h07
+    public final void q(String str, Bundle bundle) {
+        gpb gpbVar = this.g;
+        v07 v07Var = gpbVar.b;
+        if (TextUtils.isEmpty(str)) {
+            return;
+        }
+        String[] split = str.split("_");
+        if (split.length == 2) {
+            try {
+                long parseLong = Long.parseLong(split[0]);
+                int parseInt = Integer.parseInt(split[1]);
+                ArrayList arrayList = (ArrayList) gpbVar.j.f(parseLong);
+                if (arrayList == null) {
+                    gpbVar.e(new pxa(this, str, bundle, (byte) 24), parseLong);
+                    return;
+                }
+                ArrayList arrayList2 = (ArrayList) gpbVar.k.f(parseLong);
+                if (parseInt < 0 || parseInt >= arrayList.size()) {
+                    return;
+                }
+                gpbVar.d = parseLong;
+                fg7.s1(gpbVar.c).X3.edit().putLong("auto_lastSelectedDialog", parseLong).apply();
+                MediaController.z().q0(arrayList, (a87) arrayList.get(parseInt), 0L, false, null, 0L);
+                v07Var.u0(arrayList2);
+                if (bh3.D(parseLong)) {
+                    TLRPC.User user = (TLRPC.User) gpbVar.h.f(parseLong);
+                    ((i07) v07Var.b).a.setQueueTitle(user != null ? pw2.m(0, user.first_name, user.last_name) : "DELETED USER");
+                } else {
+                    TLRPC.Chat chat = (TLRPC.Chat) gpbVar.i.f(-parseLong);
+                    ((i07) v07Var.b).a.setQueueTitle(chat != null ? chat.title : "DELETED CHAT");
+                }
+            } catch (Exception e) {
+                ae4.g(e, true);
+            }
+        }
+    }
+
+    @Override // h07
+    public final void t(String str) {
+        String str2;
+        gpb gpbVar = this.g;
+        ArrayList arrayList = gpbVar.g;
+        if (str == null || str.length() == 0) {
+            return;
+        }
+        String lowerCase = str.toLowerCase();
+        for (int i = 0; i < arrayList.size(); i++) {
+            long longValue = ((Long) arrayList.get(i)).longValue();
+            if (bh3.D(longValue)) {
+                TLRPC.User user = (TLRPC.User) gpbVar.h.f(longValue);
+                if (user == null) {
+                    continue;
+                } else {
+                    String str3 = user.first_name;
+                    String lowerCase2 = str3 != null ? str3.toLowerCase() : null;
+                    String str4 = user.last_name;
+                    String lowerCase3 = str4 != null ? str4.toLowerCase() : null;
+                    if ((lowerCase2 != null && lowerCase2.contains(lowerCase)) || (lowerCase3 != null && lowerCase3.contains(lowerCase))) {
+                        q(longValue + "_0", null);
+                        return;
                     }
+                }
+            } else {
+                TLRPC.Chat chat = (TLRPC.Chat) gpbVar.i.f(-longValue);
+                if (chat != null && (str2 = chat.title) != null && str2.toLowerCase().contains(lowerCase)) {
+                    q(longValue + "_0", null);
+                    return;
                 }
             }
         }
-        if (spannableString != null) {
-            charSequence = spannableString;
-        }
-        ve1Var.setText(charSequence);
     }
 
-    public void setTextColor(int i) {
-        ve1 ve1Var = this.a;
-        ColorStateList linkTextColors = ve1Var.getLinkTextColors();
-        usb usbVar = vsb.a;
-        ve1Var.setTag(R.id.theme_bind, null);
-        vsb.G(ve1Var, this.c, this.s);
-        if (linkTextColors != null) {
-            ve1Var.setLinkTextColor(linkTextColors);
-        }
-        ve1Var.setTextColor(i);
-    }
-
-    public void setTextColorByKey(int i) {
-        trb trbVar = this.s;
-        ve1 ve1Var = this.a;
-        vsb.X(ve1Var, i, trbVar);
-        ve1Var.setTag(Integer.valueOf(i));
-    }
-
-    public void setTextGravity(int i) {
-        this.a.setGravity(i);
-    }
-
-    public void setTopPadding(int i) {
-        this.e = i;
-    }
-
-    public void updateColors() {
-        try {
-            int v0 = xrb.v0(xrb.B6, this.s);
-            ve1 ve1Var = this.a;
-            if (ve1Var == null || v0 == this.w) {
-                return;
-            }
-            this.w = v0;
-            ve1Var.setEmojiColor(v0);
-        } catch (Exception e) {
-            ed4.g(e, true);
-        }
-    }
-
-    public void a() {
-    }
-
-    @Override // qrb
-    public final void addColorKeys(HashSet hashSet) {
-    }
-
-    public void b() {
-    }
-
-    public fpb(Context context, trb trbVar) {
-        this(24, trbVar, context);
-    }
-
-    public fpb(Context context) {
-        this(24, null, context);
+    @Override // h07
+    public final void x(String str, Bundle bundle) {
+        q(str, bundle);
     }
 }

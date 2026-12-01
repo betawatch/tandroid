@@ -1,27 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class v70 implements cu7 {
+public final class v70 implements gv7 {
     public static final v70 a = new v70();
-    public static final ub4 b = ub4.c("sessionId");
-    public static final ub4 c = ub4.c("firstSessionId");
-    public static final ub4 d = ub4.c("sessionIndex");
-    public static final ub4 e = ub4.c("eventTimestampUs");
-    public static final ub4 f = ub4.c("dataCollectionStatus");
-    public static final ub4 g = ub4.c("firebaseInstallationId");
-    public static final ub4 h = ub4.c("firebaseAuthenticationToken");
+    public static final qc4 b = new qc4("currentCacheSizeBytes", m00.n(m00.m(f19.class, new ux(1))));
+    public static final qc4 c = new qc4("maxCacheSizeBytes", m00.n(m00.m(f19.class, new ux(2))));
 
-    @Override // x34
+    @Override // u44
     public final void a(Object obj, Object obj2) {
-        tda tdaVar = (tda) obj;
-        du7 du7Var = (du7) obj2;
-        du7Var.a(b, tdaVar.a);
-        du7Var.a(c, tdaVar.b);
-        du7Var.e(d, tdaVar.c);
-        du7Var.g(e, tdaVar.d);
-        du7Var.a(f, tdaVar.e);
-        du7Var.a(g, tdaVar.f);
-        du7Var.a(h, tdaVar.g);
+        dab dabVar = (dab) obj;
+        hv7 hv7Var = (hv7) obj2;
+        hv7Var.g(b, dabVar.a);
+        hv7Var.g(c, dabVar.b);
     }
 }

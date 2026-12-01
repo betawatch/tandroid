@@ -1,64 +1,74 @@
 // default package
 
-import java.lang.reflect.Field;
-import sun.misc.Unsafe;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class zdc extends aec {
-    @Override // aec
-    public final boolean h() {
-        if (!super.h()) {
-            return false;
-        }
-        try {
-            Class<?> cls = this.a.getClass();
-            Class<?> cls2 = Long.TYPE;
-            cls.getMethod("getByte", Object.class, cls2);
-            cls.getMethod("putByte", Object.class, cls2, Byte.TYPE);
-            cls.getMethod("getBoolean", Object.class, cls2);
-            cls.getMethod("putBoolean", Object.class, cls2, Boolean.TYPE);
-            cls.getMethod("getFloat", Object.class, cls2);
-            cls.getMethod("putFloat", Object.class, cls2, Float.TYPE);
-            cls.getMethod("getDouble", Object.class, cls2);
-            cls.getMethod("putDouble", Object.class, cls2, Double.TYPE);
-            return true;
-        } catch (Throwable th) {
-            bec.i(th);
-            return false;
-        }
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class zdc extends TextView {
+    public boolean a;
+    public final lm b;
+    public fj2 c;
+
+    public zdc(Activity activity) {
+        super(activity);
+        this.b = new lm(this, 0L, 350L, q53.h);
     }
 
-    @Override // aec
-    public final boolean i() {
-        Unsafe unsafe = this.a;
-        if (unsafe != null) {
-            try {
-                Class<?> cls = unsafe.getClass();
-                cls.getMethod("objectFieldOffset", Field.class);
-                Class<?> cls2 = Long.TYPE;
-                cls.getMethod("getLong", Object.class, cls2);
-                if (bec.c() != null) {
-                    try {
-                        Class<?> cls3 = unsafe.getClass();
-                        cls3.getMethod("getByte", cls2);
-                        cls3.getMethod("putByte", cls2, Byte.TYPE);
-                        cls3.getMethod("getInt", cls2);
-                        cls3.getMethod("putInt", cls2, Integer.TYPE);
-                        cls3.getMethod("getLong", cls2);
-                        cls3.getMethod("putLong", cls2, cls2);
-                        cls3.getMethod("copyMemory", cls2, cls2, cls2);
-                        cls3.getMethod("copyMemory", Object.class, cls2, Object.class, cls2, cls2);
-                        return true;
-                    } catch (Throwable th) {
-                        bec.i(th);
-                        return false;
-                    }
-                }
-            } catch (Throwable th2) {
-                bec.i(th2);
-            }
+    public final void a(boolean z, boolean z2) {
+        this.a = z;
+        boolean z3 = true;
+        if (!z2) {
+            this.b.f(z, true);
         }
-        return false;
+        if (!isPressed() && !z) {
+            z3 = false;
+        }
+        super.setPressed(z3);
+        invalidate();
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        float d = this.b.d(this.a);
+        if (d <= 0.0f) {
+            super.onDraw(canvas);
+            return;
+        }
+        if (d < 1.0f) {
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - d) * 255.0f), 31);
+            float f = 1.0f - (0.2f * d);
+            canvas2.scale(f, f, getWidth() / 2.0f, getHeight() / 2.0f);
+            canvas2.translate(0.0f, gl.M(-12.0f) * d);
+            super.onDraw(canvas2);
+            canvas2.restore();
+        } else {
+            canvas2 = canvas;
+        }
+        if (this.c == null) {
+            fj2 fj2Var = new fj2(gl.M(16.0f), gl.M(2.0f), getCurrentTextColor());
+            this.c = fj2Var;
+            fj2Var.setCallback(this);
+        }
+        this.c.b(getCurrentTextColor());
+        float f2 = 1.0f - d;
+        this.c.setBounds(getWidth() / 2, (getHeight() / 2) + ((int) (gl.M(12.0f) * f2)), getWidth() / 2, (getHeight() / 2) + ((int) (f2 * gl.M(12.0f))));
+        this.c.setAlpha((int) (d * 255.0f));
+        this.c.draw(canvas2);
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final void setPressed(boolean z) {
+        super.setPressed(z || this.a);
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return this.c == drawable || super.verifyDrawable(drawable);
     }
 }

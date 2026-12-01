@@ -1,80 +1,72 @@
 // default package
 
 import android.content.Context;
-import android.credentials.CreateCredentialRequest;
-import android.credentials.CredentialManager;
-import android.credentials.CredentialOption;
-import android.credentials.GetCredentialRequest;
-import android.graphics.drawable.Icon;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.CancellationSignal;
-import android.text.TextUtils;
-import java.util.concurrent.Executor;
-import org.telegram.messenger.beta.R;
+import android.graphics.Canvas;
+import android.graphics.Typeface;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class j33 implements v23 {
-    public final CredentialManager a;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class j33 extends FrameLayout {
+    public final dra a;
+    public final ImageView b;
+    public boolean c;
+    public byte d;
 
-    public j33(Context context) {
-        context.getClass();
-        this.a = (CredentialManager) context.getSystemService("credential");
+    /* JADX WARN: Multi-variable type inference failed */
+    public j33(int i, ysb ysbVar, Context context) {
+        super(context);
+        this.d = i;
+        dra draVar = new dra(context);
+        this.a = draVar;
+        draVar.setTextSize(16);
+        draVar.setGravity(ve6.a0 ? 5 : 3);
+        int i2 = ctb.o6;
+        aub.W(draVar, i2, ysbVar);
+        draVar.setTag(Integer.valueOf(i2));
+        addView(draVar);
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        addView(imageView);
+        setWillNotDraw(false);
     }
 
-    @Override // v23
-    public final boolean isAvailableOnDevice() {
-        return Build.VERSION.SDK_INT >= 34 && this.a != null;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.c) {
+            canvas.drawLine(gl.M(this.d), getMeasuredHeight() - 1, gl.M(23.0f) + getMeasuredWidth(), getMeasuredHeight(), ctb.j0);
+        }
     }
 
-    @Override // v23
-    public final void onCreateCredential(Context context, l13 l13Var, CancellationSignal cancellationSignal, Executor executor, s23 s23Var) {
-        context.getClass();
-        r23 r23Var = (r23) s23Var;
-        CredentialManager credentialManager = this.a;
-        if (credentialManager == null) {
-            r23Var.a(new f13("Your device doesn't support credential manager", (byte) 3));
-            return;
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int M;
+        int i5 = i3 - i;
+        dra draVar = this.a;
+        int textHeight = ((i4 - i2) - draVar.getTextHeight()) / 2;
+        boolean z2 = ve6.a0;
+        ImageView imageView = this.b;
+        if (z2) {
+            M = (getMeasuredWidth() - draVar.getMeasuredWidth()) - gl.M(imageView.getVisibility() == 0 ? this.d : 25.0f);
+        } else {
+            M = gl.M(imageView.getVisibility() == 0 ? this.d : 25.0f);
         }
-        i33 i33Var = new i33(r23Var, (d23) l13Var, this);
-        credentialManager.getClass();
-        Bundle bundle = l13Var.a;
-        j5 j5Var = l13Var.c;
-        Bundle bundle2 = new Bundle();
-        bundle2.putCharSequence("androidx.credentials.BUNDLE_KEY_USER_ID", j5Var.b);
-        String str = j5Var.c;
-        if (!TextUtils.isEmpty(str)) {
-            bundle2.putCharSequence("androidx.credentials.BUNDLE_KEY_USER_DISPLAY_NAME", str);
-        }
-        bundle2.putParcelable("androidx.credentials.BUNDLE_KEY_CREDENTIAL_TYPE_ICON", Icon.createWithResource(context, R.drawable.adx_ic_passkey));
-        bundle.putBundle("androidx.credentials.BUNDLE_KEY_REQUEST_DISPLAY_INFO", bundle2);
-        CreateCredentialRequest.Builder alwaysSendAppInfoToProvider = new CreateCredentialRequest.Builder("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", bundle, l13Var.b).setIsSystemProviderRequired(false).setAlwaysSendAppInfoToProvider(true);
-        alwaysSendAppInfoToProvider.getClass();
-        CreateCredentialRequest build = alwaysSendAppInfoToProvider.build();
-        build.getClass();
-        credentialManager.createCredential(context, build, cancellationSignal, executor, i33Var);
+        draVar.layout(M, textHeight, draVar.getMeasuredWidth() + M, draVar.getMeasuredHeight() + textHeight);
+        int M2 = !ve6.a0 ? (gl.M(this.d) - imageView.getMeasuredWidth()) / 2 : (i5 - imageView.getMeasuredWidth()) - gl.M(25.0f);
+        imageView.layout(M2, 0, imageView.getMeasuredWidth() + M2, imageView.getMeasuredHeight());
     }
 
-    @Override // v23
-    public final void onGetCredential(Context context, sw4 sw4Var, CancellationSignal cancellationSignal, Executor executor, s23 s23Var) {
-        executor.getClass();
-        CredentialManager credentialManager = this.a;
-        if (credentialManager == null) {
-            s23Var.a(new pw4("Your device doesn't support credential manager", (byte) 3));
-            return;
-        }
-        i33 i33Var = new i33(s23Var, this);
-        credentialManager.getClass();
-        Bundle l = ls2.l("androidx.credentials.BUNDLE_KEY_PREFER_IDENTITY_DOC_UI", false);
-        l.putBoolean("androidx.credentials.BUNDLE_KEY_PREFER_IMMEDIATELY_AVAILABLE_CREDENTIALS", sw4Var.b);
-        l.putParcelable("androidx.credentials.BUNDLE_KEY_PREFER_UI_BRANDING_COMPONENT_NAME", null);
-        GetCredentialRequest.Builder builder = new GetCredentialRequest.Builder(l);
-        for (u23 u23Var : sw4Var.a) {
-            builder.addCredentialOption(new CredentialOption.Builder(u23Var.a, u23Var.b, u23Var.c).setIsSystemProviderRequired(false).setAllowedProviders(u23Var.d).build());
-        }
-        GetCredentialRequest build = builder.build();
-        build.getClass();
-        credentialManager.getCredential(context, build, cancellationSignal, executor, i33Var);
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        Typeface typeface = gl.a;
+        this.a.measure(yo8.f(94.0f, size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(gl.M(20.0f), TLObject.FLAG_30));
+        this.b.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(gl.M(50.0f), TLObject.FLAG_30));
+        setMeasuredDimension(size, gl.M(50.0f));
     }
 }

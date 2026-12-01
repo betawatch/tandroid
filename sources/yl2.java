@@ -1,109 +1,72 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.TextView;
-import j$.util.Objects;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.tl.TL_wallet;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public abstract class yl2 {
+    public int a;
+    public mf0 b;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class yl2 extends zbc {
-    public static final /* synthetic */ int b = 0;
+    public abstract void a(int i);
 
-    static {
-        zbc.h(new yl2());
-    }
+    public abstract int b();
 
-    @Override // zbc
-    public final void b(View view, acc accVar, boolean z, jdc jdcVar, odc odcVar) {
-        zl2 zl2Var = (zl2) view;
-        boolean z2 = false;
-        zl2Var.setGrid(accVar.v == 1);
-        TL_wallet.nftItem nftitem = (TL_wallet.nftItem) accVar.H;
-        TextView textView = zl2Var.d;
-        TextView textView2 = zl2Var.c;
-        de0 de0Var = zl2Var.b;
-        mp5 mp5Var = null;
-        if (TextUtils.isEmpty(nftitem.name)) {
-            textView2.setText(xd6.M0(2131742819, null));
-        } else {
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(nftitem.name);
-            int indexOf = nftitem.name.indexOf(35);
-            if (indexOf >= 0) {
-                spannableStringBuilder.setSpan(new xl2(), indexOf, spannableStringBuilder.length(), 33);
+    public abstract boolean c();
+
+    public abstract void d(int i);
+
+    public abstract int e(int i);
+
+    public abstract boolean f();
+
+    public abstract z51 g();
+
+    public abstract double h();
+
+    public abstract int i();
+
+    public abstract int j();
+
+    public abstract long k();
+
+    public abstract float l();
+
+    public abstract int m();
+
+    public abstract long n();
+
+    public abstract int o();
+
+    public abstract long p();
+
+    public abstract int q();
+
+    public abstract long r();
+
+    public abstract String s();
+
+    public abstract String t();
+
+    public abstract int u();
+
+    public abstract int v();
+
+    public abstract long w();
+
+    public abstract boolean x(int i);
+
+    public final void y() {
+        int u;
+        do {
+            u = u();
+            if (u == 0) {
+                return;
             }
-            textView2.setText(spannableStringBuilder);
-        }
-        String b2 = zl2.b(nftitem, "Model");
-        String b3 = zl2.b(nftitem, "Backdrop");
-        if (TextUtils.isEmpty(b2) || TextUtils.isEmpty(b3)) {
-            textView.setText(nftitem.description);
-        } else {
-            textView.setText(xd6.V(null, null, 2131742817, b2, b3));
-        }
-        mp5 c = zl2.c(nftitem, !zl2Var.f);
-        int v0 = xrb.v0(xrb.y6, zl2Var.a);
-        Drawable mutate = zl2Var.getContext().getResources().getDrawable(R.drawable.wallet_nft_placeholder).mutate();
-        mutate.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
-        ShapeDrawable b0 = xrb.b0(hl.M(zl2Var.f ? 11.0f : 8.0f), xrb.p1(0.1f, v0));
-        jn2 jn2Var = new jn2(b0, mutate);
-        zl2Var.h = mutate;
-        zl2Var.n = b0;
-        zl2Var.r = v0;
-        if (c == null) {
-            de0Var.setImageDrawable(jn2Var);
-        } else if (zl2Var.f) {
-            if (nftitem.image_small != null && nftitem.image != null) {
-                mp5Var = zl2.c(nftitem, true);
+            int i = this.a;
+            if (i >= 100) {
+                throw new cv5("Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.");
             }
-            de0Var.a.Z(c, "160_160", mp5Var, "100_100", jn2Var, 0L, null, nftitem, 0);
-            de0Var.f();
-        } else {
-            de0Var.n(c, "46_46", jn2Var, nftitem);
-        }
-        if (z && !zl2Var.f) {
-            z2 = true;
-        }
-        zl2Var.e = z2;
-        zl2Var.updateColors();
-        zl2Var.invalidate();
-    }
-
-    @Override // zbc
-    public final boolean c(acc accVar, acc accVar2) {
-        if (!e(accVar, accVar2)) {
-            return false;
-        }
-        TL_wallet.nftItem nftitem = (TL_wallet.nftItem) accVar.H;
-        TL_wallet.nftItem nftitem2 = (TL_wallet.nftItem) accVar2.H;
-        if (nftitem != nftitem2) {
-            return nftitem != null && nftitem2 != null && Objects.equals(nftitem.name, nftitem2.name) && Objects.equals(nftitem.image, nftitem2.image) && Objects.equals(nftitem.image_small, nftitem2.image_small) && Objects.equals(nftitem.description, nftitem2.description) && Objects.equals(nftitem.attributes, nftitem2.attributes) && Objects.equals(nftitem.extra, nftitem2.extra);
-        }
-        return true;
-    }
-
-    @Override // zbc
-    public final View d(Context context, ra9 ra9Var, int i, trb trbVar) {
-        return new zl2(context, trbVar);
-    }
-
-    @Override // zbc
-    public final boolean e(acc accVar, acc accVar2) {
-        TL_wallet.nftItem nftitem = (TL_wallet.nftItem) accVar.H;
-        TL_wallet.nftItem nftitem2 = (TL_wallet.nftItem) accVar2.H;
-        return (nftitem == null || nftitem2 == null) ? nftitem == nftitem2 : TextUtils.equals(nftitem.address, nftitem2.address);
-    }
-
-    @Override // zbc
-    public final boolean f() {
-        return true;
+            this.a = i + 1;
+            this.a--;
+        } while (x(u));
     }
 }

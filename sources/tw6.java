@@ -1,108 +1,207 @@
 // default package
 
-import android.content.Context;
-import android.content.res.TypedArray;
-import android.graphics.drawable.Drawable;
-import android.net.Uri;
+import android.content.res.Resources;
+import android.graphics.Bitmap;
+import android.media.Rating;
+import android.os.Bundle;
 import android.text.TextUtils;
 import android.util.Log;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.AdapterView;
-import android.widget.ArrayAdapter;
-import android.widget.ImageView;
-import android.widget.ProgressBar;
-import android.widget.TextView;
-import java.io.IOException;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
+import java.util.Arrays;
+import java.util.MissingFormatArgumentException;
+import org.json.JSONArray;
+import org.json.JSONException;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class tw6 extends ArrayAdapter implements AdapterView.OnItemClickListener {
-    public final LayoutInflater a;
-    public final Drawable b;
-    public final Drawable c;
-    public final Drawable d;
-    public final Drawable e;
+public final class tw6 {
+    public final Bundle a;
 
-    public tw6(Context context, ArrayList arrayList) {
-        super(context, 0, arrayList);
-        this.a = LayoutInflater.from(context);
-        TypedArray obtainStyledAttributes = getContext().obtainStyledAttributes(new int[]{R.attr.mediaRouteDefaultIconDrawable, R.attr.mediaRouteTvIconDrawable, R.attr.mediaRouteSpeakerIconDrawable, R.attr.mediaRouteSpeakerGroupIconDrawable});
-        this.b = svd.a(context, obtainStyledAttributes.getResourceId(0, 0));
-        this.c = svd.a(context, obtainStyledAttributes.getResourceId(1, 0));
-        this.d = svd.a(context, obtainStyledAttributes.getResourceId(2, 0));
-        this.e = svd.a(context, obtainStyledAttributes.getResourceId(3, 0));
-        obtainStyledAttributes.recycle();
+    public tw6(Bundle bundle) {
+        this.a = new Bundle(bundle);
     }
 
-    @Override // android.widget.BaseAdapter, android.widget.ListAdapter
-    public final boolean areAllItemsEnabled() {
-        return false;
+    public static boolean f(Bundle bundle) {
+        return "1".equals(bundle.getString("gcm.n.e")) || "1".equals(bundle.getString("gcm.n.e".replace("gcm.n.", "gcm.notification.")));
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:25:0x0079, code lost:
-    
-        if (r0 != null) goto L31;
-     */
-    @Override // android.widget.ArrayAdapter, android.widget.Adapter
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final View getView(int i, View view, ViewGroup viewGroup) {
-        Drawable createFromStream;
-        if (view == null) {
-            view = this.a.inflate(R.layout.mr_chooser_list_item, viewGroup, false);
+    public static String m(String str) {
+        return str.startsWith("gcm.n.") ? str.substring(6) : str;
+    }
+
+    public final boolean a(String str) {
+        String e = e(str);
+        return "1".equals(e) || Boolean.parseBoolean(e);
+    }
+
+    public final Integer b(String str) {
+        String e = e(str);
+        if (TextUtils.isEmpty(e)) {
+            return null;
         }
-        oy6 oy6Var = (oy6) getItem(i);
-        TextView textView = (TextView) view.findViewById(R.id.mr_chooser_route_name);
-        TextView textView2 = (TextView) view.findViewById(R.id.mr_chooser_route_desc);
-        textView.setText(oy6Var.d);
-        String str = oy6Var.e;
-        int i2 = oy6Var.i;
-        if ((i2 == 2 || i2 == 1) && !TextUtils.isEmpty(str)) {
-            textView.setGravity(80);
-            textView2.setVisibility(0);
-            textView2.setText(str);
+        try {
+            return Integer.valueOf(Integer.parseInt(e));
+        } catch (NumberFormatException unused) {
+            Log.w("NotificationParams", "Couldn't parse value of " + m(str) + "(" + e + ") into an int");
+            return null;
+        }
+    }
+
+    public final JSONArray c(String str) {
+        String e = e(str);
+        if (TextUtils.isEmpty(e)) {
+            return null;
+        }
+        try {
+            return new JSONArray(e);
+        } catch (JSONException unused) {
+            Log.w("NotificationParams", "Malformed JSON for key " + m(str) + ": " + e + ", falling back to default");
+            return null;
+        }
+    }
+
+    public final String d(Resources resources, String str, String str2) {
+        String[] strArr;
+        String e = e(str2);
+        if (!TextUtils.isEmpty(e)) {
+            return e;
+        }
+        String e2 = e(str2.concat("_loc_key"));
+        if (TextUtils.isEmpty(e2)) {
+            return null;
+        }
+        int identifier = resources.getIdentifier(e2, "string", str);
+        if (identifier == 0) {
+            Log.w("NotificationParams", m(str2.concat("_loc_key")) + " resource not found: " + str2 + " Default value will be used.");
+            return null;
+        }
+        JSONArray c = c(str2.concat("_loc_args"));
+        if (c == null) {
+            strArr = null;
         } else {
-            textView.setGravity(16);
-            textView2.setVisibility(8);
-            textView2.setText("");
-        }
-        view.setEnabled(oy6Var.g);
-        ImageView imageView = (ImageView) view.findViewById(R.id.mr_chooser_route_icon);
-        if (imageView != null) {
-            Uri uri = oy6Var.f;
-            if (uri != null) {
-                try {
-                    createFromStream = Drawable.createFromStream(getContext().getContentResolver().openInputStream(uri), null);
-                } catch (IOException e) {
-                    Log.w("MediaRouteChooserDialog", "Failed to load " + uri, e);
-                }
+            int length = c.length();
+            strArr = new String[length];
+            for (int i = 0; i < length; i++) {
+                strArr[i] = c.optString(i);
             }
-            int i3 = oy6Var.n;
-            createFromStream = i3 != 1 ? i3 != 2 ? oy6Var.e() ? this.e : this.b : this.d : this.c;
-            imageView.setImageDrawable(createFromStream);
         }
-        return view;
+        if (strArr == null) {
+            return resources.getString(identifier);
+        }
+        try {
+            return resources.getString(identifier, strArr);
+        } catch (MissingFormatArgumentException e3) {
+            Log.w("NotificationParams", "Missing format argument for " + m(str2) + ": " + Arrays.toString(strArr) + " Default value will be used.", e3);
+            return null;
+        }
     }
 
-    @Override // android.widget.BaseAdapter, android.widget.ListAdapter
-    public final boolean isEnabled(int i) {
-        return ((oy6) getItem(i)).g;
+    public final String e(String str) {
+        Bundle bundle = this.a;
+        if (!bundle.containsKey(str) && str.startsWith("gcm.n.")) {
+            String replace = !str.startsWith("gcm.n.") ? str : str.replace("gcm.n.", "gcm.notification.");
+            if (bundle.containsKey(replace)) {
+                str = replace;
+            }
+        }
+        return bundle.getString(str);
     }
 
-    @Override // android.widget.AdapterView.OnItemClickListener
-    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
-        oy6 oy6Var = (oy6) getItem(i);
-        ImageView imageView = (ImageView) view.findViewById(R.id.mr_chooser_route_icon);
-        ProgressBar progressBar = (ProgressBar) view.findViewById(R.id.mr_chooser_route_progress_bar);
-        if (imageView != null && progressBar != null) {
-            imageView.setVisibility(8);
-            progressBar.setVisibility(0);
+    public final Bundle g() {
+        Bundle bundle = this.a;
+        Bundle bundle2 = new Bundle(bundle);
+        for (String str : bundle.keySet()) {
+            if (!str.startsWith("google.c.a.") && !str.equals("from")) {
+                bundle2.remove(str);
+            }
         }
-        oy6Var.l();
+        return bundle2;
+    }
+
+    public final void h(String str, Bitmap bitmap) {
+        Integer num = (Integer) uw6.c.get(str);
+        if (num == null || num.intValue() == 2) {
+            this.a.putParcelable(str, bitmap);
+        } else {
+            ue6.j(sw6.o("The ", str, " key cannot be used to put a Bitmap"));
+        }
+    }
+
+    public final void i(long j, String str) {
+        Integer num = (Integer) uw6.c.get(str);
+        if (num == null || num.intValue() == 0) {
+            this.a.putLong(str, j);
+        } else {
+            ue6.j(sw6.o("The ", str, " key cannot be used to put a long"));
+        }
+    }
+
+    public final void j(String str, k79 k79Var) {
+        Rating rating;
+        float f = k79Var.b;
+        Integer num = (Integer) uw6.c.get(str);
+        if (num != null && num.intValue() != 3) {
+            ue6.j(sw6.o("The ", str, " key cannot be used to put a Rating"));
+            return;
+        }
+        Rating rating2 = k79Var.c;
+        if (rating2 == null) {
+            boolean b = k79Var.b();
+            int i = k79Var.a;
+            if (b) {
+                switch (i) {
+                    case 1:
+                        rating2 = Rating.newHeartRating(i == 1 && f == 1.0f);
+                        k79Var.c = rating2;
+                        break;
+                    case 2:
+                        rating2 = Rating.newThumbRating(i == 2 && f == 1.0f);
+                        k79Var.c = rating2;
+                        break;
+                    case 3:
+                    case 4:
+                    case 5:
+                        rating2 = Rating.newStarRating(i, k79Var.a());
+                        k79Var.c = rating2;
+                        break;
+                    case 6:
+                        if (i != 6 || !k79Var.b()) {
+                            f = -1.0f;
+                        }
+                        rating2 = Rating.newPercentageRating(f);
+                        k79Var.c = rating2;
+                        break;
+                    default:
+                        rating = null;
+                        break;
+                }
+                this.a.putParcelable(str, rating);
+            }
+            rating2 = Rating.newUnratedRating(i);
+            k79Var.c = rating2;
+        }
+        rating = rating2;
+        this.a.putParcelable(str, rating);
+    }
+
+    public final void k(String str, String str2) {
+        Integer num = (Integer) uw6.c.get(str);
+        if (num == null || num.intValue() == 1) {
+            this.a.putCharSequence(str, str2);
+        } else {
+            ue6.j(sw6.o("The ", str, " key cannot be used to put a String"));
+        }
+    }
+
+    public final void l(CharSequence charSequence, String str) {
+        Integer num = (Integer) uw6.c.get(str);
+        if (num == null || num.intValue() == 1) {
+            this.a.putCharSequence(str, charSequence);
+        } else {
+            ue6.j(sw6.o("The ", str, " key cannot be used to put a CharSequence"));
+        }
+    }
+
+    public tw6() {
+        this.a = new Bundle();
     }
 }

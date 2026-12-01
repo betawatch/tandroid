@@ -1,159 +1,117 @@
 // default package
 
-import java.util.Arrays;
-import org.telegram.tgnet.ConnectionsManager;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
+import org.telegram.ui.NotificationsCustomSettingsActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class zt7 {
-    public transient Object[] a;
-    public transient int[] b;
-    public transient int c;
-    public transient int[] d;
-    public transient long[] e;
-    public transient float f;
-    public transient int g;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class zt7 extends sb9 {
+    public final Context c;
+    public ArrayList d = new ArrayList();
+    public ArrayList e = new ArrayList();
+    public yt7 f;
+    public final l0a h;
+    public final /* synthetic */ NotificationsCustomSettingsActivity n;
 
-    public final void a(int i) {
-        if (i > this.e.length) {
-            f(i);
-        }
-        if (i >= this.g) {
-            g(Math.max(2, Integer.highestOneBit(i - 1) << 1));
-        }
+    public zt7(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity, Context context) {
+        this.n = notificationsCustomSettingsActivity;
+        this.c = context;
+        l0a l0aVar = new l0a(true);
+        this.h = l0aVar;
+        l0aVar.a = new hp6(this, (byte) 20);
     }
 
-    public final int b(Object obj) {
-        int c = c(obj);
-        if (c == -1) {
-            return 0;
-        }
-        return this.b[c];
+    @Override // sb9
+    public final boolean D(yc9 yc9Var) {
+        return true;
     }
 
-    public final int c(Object obj) {
-        int b = xse.b(obj);
-        int i = this.d[(r1.length - 1) & b];
-        while (i != -1) {
-            long j = this.e[i];
-            if (((int) (j >>> 32)) == b && mze.a(obj, this.a[i])) {
-                return i;
-            }
-            i = (int) j;
+    public final Object E(int i) {
+        ArrayList arrayList = this.h.e;
+        if (i >= 0 && i < this.d.size()) {
+            return this.d.get(i);
         }
-        return -1;
+        int k = et2.k(1, i, this.d);
+        if (k < 0 || k >= arrayList.size()) {
+            return null;
+        }
+        return arrayList.get(k);
     }
 
-    public final void d(int i) {
-        u0f.e("Initial capacity must be non-negative", i >= 0);
-        int max = Math.max(i, 2);
-        int highestOneBit = Integer.highestOneBit(max);
-        if (max > ((int) (1.0d * highestOneBit)) && (highestOneBit = highestOneBit << 1) <= 0) {
-            highestOneBit = TLObject.FLAG_30;
+    public final void F(String str) {
+        if (this.f != null) {
+            Utilities.g.a(this.f);
+            this.f = null;
         }
-        int[] iArr = new int[highestOneBit];
-        Arrays.fill(iArr, -1);
-        this.d = iArr;
-        this.f = 1.0f;
-        this.a = new Object[i];
-        this.b = new int[i];
-        long[] jArr = new long[i];
-        Arrays.fill(jArr, -1L);
-        this.e = jArr;
-        this.g = Math.max(1, (int) (highestOneBit * 1.0f));
-    }
-
-    public final void e(int i, Object obj) {
-        long j;
-        if (i <= 0) {
-            wd6.i(jl9.j(i, "count must be positive but was: "));
+        byte b = 0;
+        if (str != null) {
+            aq3 aq3Var = Utilities.g;
+            yt7 yt7Var = new yt7(this, str, b);
+            this.f = yt7Var;
+            aq3Var.d(yt7Var, 300L);
             return;
         }
-        long[] jArr = this.e;
-        Object[] objArr = this.a;
-        int[] iArr = this.b;
-        int b = xse.b(obj);
-        int[] iArr2 = this.d;
-        int length = (iArr2.length - 1) & b;
-        int i2 = this.c;
-        int i3 = iArr2[length];
-        if (i3 == -1) {
-            iArr2[length] = i2;
-            j = 4294967295L;
+        this.d.clear();
+        this.e.clear();
+        this.h.f(null, null);
+        l0a l0aVar = this.h;
+        int i = this.n.s;
+        l0aVar.g(null, true, (i == 1 || i == 3) ? false : true, true, false, 0L, false, 0, 0);
+        f();
+    }
+
+    @Override // bc9
+    public final int b() {
+        int size = this.d.size();
+        ArrayList arrayList = this.h.e;
+        return !arrayList.isEmpty() ? arrayList.size() + 1 + size : size;
+    }
+
+    @Override // bc9
+    public final int d(int i) {
+        return i == this.d.size() ? 1 : 0;
+    }
+
+    @Override // bc9
+    public final void t(yc9 yc9Var, int i) {
+        int i2 = yc9Var.f;
+        View view = yc9Var.a;
+        if (i2 != 0) {
+            if (i2 != 1) {
+                return;
+            }
+            ((n85) view).setText(ve6.M0(2131754369, "AddToExceptions"));
+            return;
+        }
+        yfc yfcVar = (yfc) view;
+        int size = this.d.size();
+        ArrayList arrayList = this.d;
+        if (i < size) {
+            yfcVar.f((cu7) arrayList.get(i), (CharSequence) this.e.get(i), i != this.d.size() - 1);
+            yfcVar.setAddButtonVisible(false);
         } else {
-            while (true) {
-                long j2 = jArr[i3];
-                j = 4294967295L;
-                if (((int) (j2 >>> 32)) == b && mze.a(obj, objArr[i3])) {
-                    int i4 = iArr[i3];
-                    iArr[i3] = i;
-                    return;
-                } else {
-                    int i5 = (int) j2;
-                    if (i5 == -1) {
-                        jArr[i3] = (j2 & (-4294967296L)) | (i2 & 4294967295L);
-                        break;
-                    }
-                    i3 = i5;
-                }
-            }
-        }
-        int i6 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-        if (i2 == Integer.MAX_VALUE) {
-            llb.g("Cannot contain more than Integer.MAX_VALUE elements!");
-            return;
-        }
-        int i7 = i2 + 1;
-        int length2 = this.e.length;
-        if (i7 > length2) {
-            int max = Math.max(1, length2 >>> 1) + length2;
-            if (max >= 0) {
-                i6 = max;
-            }
-            if (i6 != length2) {
-                f(i6);
-            }
-        }
-        this.e[i2] = (b << 32) | j;
-        this.a[i2] = obj;
-        this.b[i2] = i;
-        this.c = i7;
-        if (i2 >= this.g) {
-            g(this.d.length << 1);
+            int k = et2.k(1, i, arrayList);
+            ArrayList arrayList2 = this.h.e;
+            yfcVar.d((TLObject) arrayList2.get(k), null, ve6.M0(2131747611, "NotificationsOn"), k != arrayList2.size() - 1);
+            yfcVar.setAddButtonVisible(true);
         }
     }
 
-    public final void f(int i) {
-        this.a = Arrays.copyOf(this.a, i);
-        this.b = Arrays.copyOf(this.b, i);
-        long[] jArr = this.e;
-        int length = jArr.length;
-        long[] copyOf = Arrays.copyOf(jArr, i);
-        if (i > length) {
-            Arrays.fill(copyOf, length, i, -1L);
+    @Override // bc9
+    public final yc9 x(ViewGroup viewGroup, int i) {
+        View yfcVar;
+        if (i != 0) {
+            yfcVar = new n85(this.c, null);
+            yfcVar.setBackgroundColor(0);
+            yfcVar.setTag(-33024);
+        } else {
+            yfcVar = new yfc(4, 0, null, this.c, false, true);
         }
-        this.e = copyOf;
-    }
-
-    public final void g(int i) {
-        if (this.d.length >= 1073741824) {
-            this.g = ConnectionsManager.DEFAULT_DATACENTER_ID;
-            return;
-        }
-        int i2 = ((int) (i * this.f)) + 1;
-        int[] iArr = new int[i];
-        Arrays.fill(iArr, -1);
-        long[] jArr = this.e;
-        int i3 = i - 1;
-        for (int i4 = 0; i4 < this.c; i4++) {
-            int i5 = (int) (jArr[i4] >>> 32);
-            int i6 = i5 & i3;
-            int i7 = iArr[i6];
-            iArr[i6] = i4;
-            jArr[i4] = (i5 << 32) | (i7 & 4294967295L);
-        }
-        this.g = i2;
-        this.d = iArr;
+        return new db9(yfcVar);
     }
 }

@@ -1,84 +1,104 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.view.MotionEvent;
+import android.graphics.Paint;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class kv4 extends nx0 {
-    public final jv4 l1;
-    public ValueAnimator m1;
-    public pta n1;
-    public Boolean o1;
-    public ngc p1;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class kv4 extends LinearLayout {
+    public final o51 a;
+    public final o51 b;
+    public final o51 c;
+    public final long d;
 
-    public kv4(Context context, trb trbVar, String str, float f) {
-        super(1, trbVar, context, false);
-        K(-14737633);
-        jv4 jv4Var = new jv4(wec.t0, context, new j63(), f, str);
-        this.l1 = jv4Var;
-        jv4Var.H.setVisibility(8);
-        jv4Var.setMultipleOnClick(false);
-        jv4Var.setOnBackClickListener(new hv4(this, (byte) 0));
-        jv4Var.setOnSelectListener(new iv4((Object) this, (byte) 0));
-        rqa rqaVar = new rqa(context, null);
-        this.b = rqaVar;
-        int i = this.u0;
-        rqaVar.setPadding(i, 0, i, 0);
-        this.b.addView(jv4Var);
-    }
-
-    @Override // nx0
-    public final boolean D() {
-        return !this.l1.x;
-    }
-
-    public final void E0(boolean z, hv4 hv4Var) {
-        jv4 jv4Var = this.l1;
-        float translationY = jv4Var.getTranslationY();
-        float height = z ? 0.0f : (this.b.getHeight() - jv4Var.h()) + (hl.n * 2.5f);
-        this.o1 = Boolean.valueOf(z);
-        if (z) {
-            pta ptaVar = new pta(jv4Var, pta.p, height);
-            this.n1 = ptaVar;
-            ptaVar.m.a(0.75f);
-            this.n1.m.b(350.0f);
-            this.n1.a(new kk(this, height, hv4Var));
-            this.n1.h();
-            return;
+    public kv4(Context context, int i) {
+        super(context);
+        TLRPC.TL_emojiList a = ac0.a(i);
+        setOrientation(1);
+        ne0 ne0Var = new ne0(context);
+        ne0Var.setImageDrawable(new r69(R.raw.utyan_gallery, gl.M(110.0f), gl.M(110.0f)));
+        if (!gl.P1()) {
+            addView(ne0Var, uxe.r(nr7.u1, nr7.u1, 49));
         }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(translationY, height);
-        this.m1 = ofFloat;
-        ofFloat.addUpdateListener(new gi4((Object) this, (byte) 4));
-        this.m1.addListener(new v5(this, hv4Var, (byte) 25));
-        this.m1.setDuration(450L);
-        this.m1.setInterpolator(v43.h);
-        this.m1.start();
-    }
-
-    public final /* synthetic */ void F0() {
-        super.dismiss();
-    }
-
-    @Override // nx0, android.app.Dialog, android.content.DialogInterface, ag0
-    public final void dismiss() {
-        E0(false, new hv4(this, (byte) 1));
-        super.dismiss();
-    }
-
-    @Override // nx0, android.app.Dialog, android.view.Window.Callback
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() != 0 || motionEvent.getY() >= this.l1.h()) {
-            return super.dispatchTouchEvent(motionEvent);
+        TextView textView = new TextView(context);
+        textView.setTextSize(1, 20.0f);
+        aub.X(textView, ctb.G6, null);
+        textView.setGravity(1);
+        textView.setText(ve6.M0(2131750436, null));
+        textView.setTypeface(gl.o());
+        addView(textView, uxe.t(-2, -2, 49, 0, 15, 0, 7));
+        TextView textView2 = new TextView(context);
+        textView2.setTextSize(1, 14.0f);
+        aub.X(textView2, ctb.c7, null);
+        textView2.setGravity(1);
+        textView2.setText(ve6.M0(bgc.h(i).p() ? 2131750431 : 2131750432, null));
+        textView2.setMaxWidth(gl.M(260.0f));
+        textView2.setLineSpacing(gl.M(2.0f), 1.0f);
+        addView(textView2, uxe.t(-2, -2, 49, 0, 0, 0, 14));
+        o51 o51Var = new o51(null, context, true);
+        this.a = o51Var;
+        o51Var.f();
+        o51Var.i(ve6.M0(2131750435, null), false, true);
+        addView(o51Var, uxe.r(-2, 44, 49));
+        o51 o51Var2 = new o51(null, context, false);
+        this.b = o51Var2;
+        o51Var2.f();
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("c");
+        spannableStringBuilder.setSpan(new zn2(R.drawable.outline_attach_camera_24, 0), 0, 1, 33);
+        spannableStringBuilder.append((CharSequence) "  ").append((CharSequence) ve6.M0(2131750433, null));
+        o51Var2.i(spannableStringBuilder, false, true);
+        addView(o51Var2, uxe.t(-2, 44, 49, 0, 8, 0, 0));
+        o51 o51Var3 = new o51(null, context, false);
+        this.c = o51Var3;
+        o51Var3.f();
+        o51Var3.setVisibility(8);
+        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("c");
+        ArrayList<Long> arrayList = a.document_id;
+        if (arrayList == null || arrayList.isEmpty()) {
+            this.d = 0L;
+        } else {
+            long longValue = a.document_id.get(0).longValue();
+            this.d = longValue;
+            spannableStringBuilder2.setSpan(new gm(longValue, (Paint.FontMetricsInt) null), 0, 1, 33);
+            spannableStringBuilder2.append((CharSequence) "  ");
         }
-        dismiss();
-        return true;
+        spannableStringBuilder2.append((CharSequence) ve6.M0(2131743444, null));
+        o51Var3.i(spannableStringBuilder2, false, true);
+        addView(o51Var3, uxe.t(-2, 44, 49, 0, 1, 0, 0));
     }
 
-    @Override // nx0, android.app.Dialog
-    public final void show() {
-        super.show();
-        E0(true, null);
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_31);
+        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(gl.M(44.0f), TLObject.FLAG_30);
+        o51 o51Var = this.a;
+        o51Var.setUseWrapContent(true);
+        o51 o51Var2 = this.b;
+        o51Var2.setUseWrapContent(true);
+        o51 o51Var3 = this.c;
+        o51Var3.setUseWrapContent(true);
+        o51Var.measure(makeMeasureSpec, makeMeasureSpec2);
+        o51Var2.measure(makeMeasureSpec, makeMeasureSpec2);
+        o51Var3.measure(makeMeasureSpec, makeMeasureSpec2);
+        o51Var.setUseWrapContent(false);
+        o51Var2.setUseWrapContent(false);
+        o51Var3.setUseWrapContent(false);
+        int max = Math.max(Math.max(o51Var.getMeasuredWidth(), o51Var2.getMeasuredWidth()), o51Var3.getMeasuredWidth());
+        o51Var.getLayoutParams().width = gl.M(80.0f) + max;
+        o51Var2.getLayoutParams().width = gl.M(80.0f) + max;
+        o51Var3.getLayoutParams().width = gl.M(80.0f) + max;
+        super.onMeasure(i, i2);
+    }
+
+    public void setUseAnEmojiVisible(boolean z) {
+        this.c.setVisibility(z ? 0 : 8);
     }
 }

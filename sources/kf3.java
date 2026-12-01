@@ -1,193 +1,70 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.PackageManager;
-import android.content.pm.ResolveInfo;
-import android.content.pm.ServiceInfo;
-import android.content.res.AssetManager;
-import android.os.Build;
-import android.os.Handler;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
-import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.concurrent.Executor;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class kf3 {
-    public boolean a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public Object e;
-    public final Serializable f;
-    public final Object g;
-    public Object h;
+public final class kf3 extends xqa implements ljb {
+    public final String r;
+    public final ujb s;
 
-    public kf3(AssetManager assetManager, Executor executor, by8 by8Var, String str, File file) {
-        this.a = false;
-        this.b = executor;
-        this.c = by8Var;
-        this.g = str;
-        this.f = file;
-        int i = Build.VERSION.SDK_INT;
-        byte[] bArr = null;
-        if (i >= 24 && i <= 34) {
-            switch (i) {
-                case 24:
-                case 25:
-                    bArr = tld.e;
-                    break;
-                case 26:
-                    bArr = tld.d;
-                    break;
-                case 27:
-                    bArr = tld.c;
-                    break;
-                case 28:
-                case 29:
-                case lq7.S /* 30 */:
-                    bArr = tld.b;
-                    break;
-                case 31:
-                case 32:
-                case 33:
-                case 34:
-                    bArr = tld.a;
-                    break;
-            }
-        }
-        this.d = bArr;
+    public kf3(String str, ujb ujbVar) {
+        super(new qjb[2], new rjb[2]);
+        this.r = str;
+        q(1024);
+        this.s = ujbVar;
     }
 
-    public final FileInputStream a(AssetManager assetManager, String str) {
+    @Override // xqa
+    public final ya3 f() {
+        return new qjb();
+    }
+
+    @Override // xqa
+    public final ab3 g() {
+        return new cra(this);
+    }
+
+    @Override // ta3
+    public final String getName() {
+        return this.r;
+    }
+
+    @Override // xqa
+    public final wa3 h(Throwable th) {
+        return new mjb("Unexpected decode error", th);
+    }
+
+    @Override // xqa
+    public final wa3 i(ya3 ya3Var, ab3 ab3Var, boolean z) {
+        qjb qjbVar = (qjb) ya3Var;
+        rjb rjbVar = (rjb) ab3Var;
         try {
-            return assetManager.openFd(str).createInputStream();
-        } catch (FileNotFoundException e) {
-            String message = e.getMessage();
-            if (message == null || !message.contains("compressed")) {
-                return null;
+            ByteBuffer byteBuffer = qjbVar.c;
+            byteBuffer.getClass();
+            byte[] array = byteBuffer.array();
+            int limit = byteBuffer.limit();
+            ujb ujbVar = this.s;
+            if (z) {
+                ujbVar.reset();
             }
-            ((by8) this.c).I();
+            kjb s = ujbVar.s(0, limit, array);
+            long j = qjbVar.e;
+            long j2 = qjbVar.r;
+            rjbVar.timeUs = j;
+            rjbVar.a = s;
+            if (j2 != Long.MAX_VALUE) {
+                j = j2;
+            }
+            rjbVar.b = j;
+            rjbVar.shouldBeSkipped = false;
             return null;
+        } catch (mjb e) {
+            return e;
         }
     }
 
-    public final void b(int i, Serializable serializable) {
-        ((Executor) this.b).execute(new uc4((Object) this, i, (Object) serializable, (byte) 1));
-    }
-
-    public final void c() {
-        int i;
-        s15 s15Var = (s15) this.c;
-        PackageManager packageManager = (PackageManager) this.e;
-        ArrayList arrayList = (ArrayList) this.f;
-        if (this.a) {
-            ArrayList arrayList2 = new ArrayList();
-            if (Build.VERSION.SDK_INT >= 30) {
-                Intent intent = new Intent("android.media.MediaRoute2ProviderService");
-                ArrayList arrayList3 = new ArrayList();
-                Iterator<ResolveInfo> it = packageManager.queryIntentServices(intent, 0).iterator();
-                while (it.hasNext()) {
-                    arrayList3.add(it.next().serviceInfo);
-                }
-                arrayList2 = arrayList3;
-            }
-            Iterator<ResolveInfo> it2 = packageManager.queryIntentServices(new Intent("android.media.MediaRouteProviderService"), 0).iterator();
-            int i2 = 0;
-            while (it2.hasNext()) {
-                ServiceInfo serviceInfo = it2.next().serviceInfo;
-                if (serviceInfo != null) {
-                    if ((qy6.c == null ? false : qy6.c().f()) && !arrayList2.isEmpty()) {
-                        int size = arrayList2.size();
-                        int i3 = 0;
-                        while (i3 < size) {
-                            Object obj = arrayList2.get(i3);
-                            i3++;
-                            ServiceInfo serviceInfo2 = (ServiceInfo) obj;
-                            if (!serviceInfo.packageName.equals(serviceInfo2.packageName) || !serviceInfo.name.equals(serviceInfo2.name)) {
-                            }
-                        }
-                    }
-                    String str = serviceInfo.packageName;
-                    String str2 = serviceInfo.name;
-                    int size2 = arrayList.size();
-                    int i4 = 0;
-                    while (true) {
-                        if (i4 >= size2) {
-                            i4 = -1;
-                            break;
-                        }
-                        ComponentName componentName = ((uc9) arrayList.get(i4)).r;
-                        if (componentName.getPackageName().equals(str) && componentName.getClassName().equals(str2)) {
-                            break;
-                        } else {
-                            i4++;
-                        }
-                    }
-                    if (i4 < 0) {
-                        uc9 uc9Var = new uc9((Context) this.b, new ComponentName(serviceInfo.packageName, serviceInfo.name));
-                        uc9Var.G = new o28(this, uc9Var);
-                        if (!uc9Var.x) {
-                            uc9Var.x = true;
-                            uc9Var.r();
-                        }
-                        i = i2 + 1;
-                        arrayList.add(i2, uc9Var);
-                        s15Var.a(uc9Var, false);
-                    } else if (i4 >= i2) {
-                        uc9 uc9Var2 = (uc9) arrayList.get(i4);
-                        if (!uc9Var2.x) {
-                            uc9Var2.x = true;
-                            uc9Var2.r();
-                        }
-                        if (uc9Var2.E == null && uc9Var2.x && (((mx6) uc9Var2.h) != null || !uc9Var2.w.isEmpty())) {
-                            uc9Var2.q();
-                            uc9Var2.n();
-                        }
-                        i = i2 + 1;
-                        Collections.swap(arrayList, i4, i2);
-                    }
-                    i2 = i;
-                }
-            }
-            if (i2 < arrayList.size()) {
-                for (int size3 = arrayList.size() - 1; size3 >= i2; size3--) {
-                    uc9 uc9Var3 = (uc9) arrayList.get(size3);
-                    ny6 d = s15Var.d(uc9Var3);
-                    if (d != null) {
-                        uc9Var3.getClass();
-                        qy6.b();
-                        uc9Var3.f = null;
-                        uc9Var3.h(null);
-                        s15Var.m(d, null);
-                        s15Var.a.b(514, d);
-                        s15Var.l.remove(d);
-                    }
-                    arrayList.remove(uc9Var3);
-                    uc9Var3.G = null;
-                    if (uc9Var3.x) {
-                        uc9Var3.x = false;
-                        uc9Var3.r();
-                    }
-                }
-            }
-        }
-    }
-
-    public kf3(Context context, s15 s15Var) {
-        this.f = new ArrayList();
-        this.g = new ak(this, (byte) 11);
-        this.h = new wk7(this, (byte) 15);
-        this.b = context;
-        this.c = s15Var;
-        this.d = new Handler();
-        this.e = context.getPackageManager();
+    @Override // ljb
+    public final void b(long j) {
     }
 }

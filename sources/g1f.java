@@ -1,24 +1,49 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.app.AppOpsManager;
+import android.content.Context;
+import android.os.Binder;
+import android.os.Build;
+import android.os.Process;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class g1f extends c4 {
-    public static final Parcelable.Creator<g1f> CREATOR = new xqe((byte) 5);
-    public int a;
-    public boolean b;
+public abstract class g1f {
+    public static int a(Context context, String str, int i, int i2, String str2) {
+        int noteProxyOpNoThrow;
+        if (context.checkPermission(str, i, i2) != -1) {
+            String permissionToOp = AppOpsManager.permissionToOp(str);
+            if (permissionToOp != null) {
+                if (str2 == null) {
+                    String[] packagesForUid = context.getPackageManager().getPackagesForUid(i2);
+                    if (packagesForUid != null && packagesForUid.length > 0) {
+                        str2 = packagesForUid[0];
+                    }
+                }
+                int myUid = Process.myUid();
+                String packageName = context.getPackageName();
+                if (myUid != i2 || !Objects.equals(packageName, str2)) {
+                    noteProxyOpNoThrow = ((AppOpsManager) context.getSystemService(AppOpsManager.class)).noteProxyOpNoThrow(permissionToOp, str2);
+                } else if (Build.VERSION.SDK_INT >= 29) {
+                    AppOpsManager appOpsManager = (AppOpsManager) context.getSystemService(AppOpsManager.class);
+                    noteProxyOpNoThrow = appOpsManager == null ? 1 : appOpsManager.checkOpNoThrow(permissionToOp, Binder.getCallingUid(), str2);
+                    if (noteProxyOpNoThrow == 0) {
+                        noteProxyOpNoThrow = appOpsManager != null ? appOpsManager.checkOpNoThrow(permissionToOp, i2, qr.i(context)) : 1;
+                    }
+                } else {
+                    noteProxyOpNoThrow = ((AppOpsManager) context.getSystemService(AppOpsManager.class)).noteProxyOpNoThrow(permissionToOp, str2);
+                }
+                if (noteProxyOpNoThrow != 0) {
+                    return -2;
+                }
+            }
+            return 0;
+        }
+        return -1;
+    }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        int i2 = this.a;
-        u2f.q(parcel, 2, 4);
-        parcel.writeInt(i2);
-        boolean z = this.b;
-        u2f.q(parcel, 3, 4);
-        parcel.writeInt(z ? 1 : 0);
-        u2f.s(parcel, r);
+    public static int b(Context context, String str) {
+        return a(context, str, Process.myPid(), Process.myUid(), context.getPackageName());
     }
 }

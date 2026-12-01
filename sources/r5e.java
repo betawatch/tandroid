@@ -1,19 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class r5e implements cu7 {
+public final class r5e implements gv7 {
     public static final r5e a = new r5e();
+    public static final qc4 b = new qc4("logEventKey", m00.n(nsb.r(uud.class, new mtd(1))));
+    public static final qc4 c = new qc4("eventCount", m00.n(nsb.r(uud.class, new mtd(2))));
+    public static final qc4 d = new qc4("inferenceDurationStats", m00.n(nsb.r(uud.class, new mtd(3))));
 
-    static {
-        irb.z(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, new hpd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)));
-    }
-
-    @Override // x34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // u44
+    public final void a(Object obj, Object obj2) {
+        wzd wzdVar = (wzd) obj;
+        hv7 hv7Var = (hv7) obj2;
+        hv7Var.a(b, wzdVar.a);
+        hv7Var.a(c, wzdVar.b);
+        hv7Var.a(d, wzdVar.c);
     }
 }

@@ -1,47 +1,59 @@
 // default package
 
-import android.text.Editable;
 import android.text.TextUtils;
-import android.text.TextWatcher;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_payments;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class ut0 implements TextWatcher {
-    public boolean a;
-    public final /* synthetic */ EditTextBoldCursor b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ nx7 d;
+public final class ut0 {
+    public final int a;
+    public final long b;
+    public int c;
+    public boolean d;
+    public long f;
+    public boolean h;
+    public boolean i;
+    public String j;
+    public final ArrayList e = new ArrayList();
+    public int g = 1;
 
-    public ut0(EditTextBoldCursor editTextBoldCursor, int i, nx7 nx7Var) {
-        this.b = editTextBoldCursor;
-        this.c = i;
-        this.d = nx7Var;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        EditTextBoldCursor editTextBoldCursor = this.b;
-        CharSequence text = editTextBoldCursor.getText();
-        if (!this.a) {
-            int length = text.length();
-            int i = this.c;
-            if (length > i) {
-                this.a = true;
-                text = text.subSequence(0, i);
-                editTextBoldCursor.setText(text);
-                editTextBoldCursor.setSelection(editTextBoldCursor.length());
-                this.a = false;
-            }
+    public ut0(int i, long j) {
+        this.h = false;
+        this.i = false;
+        this.j = null;
+        this.a = i;
+        this.b = j;
+        if (System.currentTimeMillis() - this.f > 900000) {
+            this.c = 0;
+            this.d = false;
+            this.i = false;
+            this.f = 0L;
+            this.j = null;
+            this.h = false;
+            a();
         }
-        this.d.c(editTextBoldCursor.isFocused(), !TextUtils.isEmpty(text));
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final void a() {
+        if (this.h || this.i || this.d) {
+            return;
+        }
+        this.f = System.currentTimeMillis();
+        this.h = true;
+        TL_payments.getSuggestedStarRefBots getsuggestedstarrefbots = new TL_payments.getSuggestedStarRefBots();
+        int i = this.a;
+        getsuggestedstarrefbots.peer = fg7.s1(i).j1(this.b);
+        getsuggestedstarrefbots.limit = 20;
+        int i2 = this.g;
+        getsuggestedstarrefbots.order_by_date = i2 == 3;
+        getsuggestedstarrefbots.order_by_revenue = i2 == 2;
+        if (TextUtils.isEmpty(this.j)) {
+            getsuggestedstarrefbots.offset = "";
+        } else {
+            getsuggestedstarrefbots.offset = this.j;
+        }
+        ConnectionsManager.getInstance(i).sendRequest(getsuggestedstarrefbots, new xe(this, (byte) 7));
     }
 }

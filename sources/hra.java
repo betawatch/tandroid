@@ -1,46 +1,26 @@
 // default package
 
-import j$.util.Objects;
-import java.util.Locale;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class hra {
-    public final long a;
-    public final long b;
-    public final int c;
+public final class hra extends ey2 {
+    public jn7 a;
+    public boolean b;
+    public /* synthetic */ Object c;
+    public final /* synthetic */ jra d;
+    public int e;
 
-    public hra(long j, int i, long j2) {
-        u0f.f(j < j2);
-        this.a = j;
-        this.b = j2;
-        this.c = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hra(jra jraVar, dy2 dy2Var) {
+        super(dy2Var);
+        this.d = jraVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && hra.class == obj.getClass()) {
-            hra hraVar = (hra) obj;
-            if (this.a == hraVar.a && this.b == hraVar.b && this.c == hraVar.c) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b), Integer.valueOf(this.c));
-    }
-
-    public final String toString() {
-        String str = egc.a;
-        Locale locale = Locale.US;
-        StringBuilder o = tn8.o(this.a, "Segment: startTimeMs=", ", endTimeMs=");
-        o.append(this.b);
-        o.append(", speedDivisor=");
-        o.append(this.c);
-        return o.toString();
+    @Override // ag0
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= TLObject.FLAG_31;
+        return this.d.e(null, this);
     }
 }

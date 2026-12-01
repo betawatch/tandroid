@@ -1,45 +1,140 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import android.media.MediaCodecInfo;
+import android.media.MediaRoute2Info;
+import android.os.Build;
+import java.util.List;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class ue6 extends View {
-    public final Drawable a;
-    public final ImageReceiver b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ue6 implements bq6, cx4, b17, t27, ru2, r27 {
+    public final /* synthetic */ byte a;
 
-    public ue6(cf6 cf6Var, Context context) {
-        super(context);
-        this.a = getContext().getResources().getDrawable(R.drawable.map_pin_photo).mutate();
-        rb0 rb0Var = new rb0((trb) null);
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.b = imageReceiver;
-        rb0Var.q(cf6Var.getUserConfig().f());
-        imageReceiver.U(cf6Var.getUserConfig().f(), rb0Var, null);
+    public static /* bridge */ /* synthetic */ MediaCodecInfo.VideoCapabilities.PerformancePoint d(Object obj) {
+        return (MediaCodecInfo.VideoCapabilities.PerformancePoint) obj;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        int M = hl.M(62.0f);
-        int M2 = hl.M(85.0f);
-        Drawable drawable = this.a;
-        drawable.setBounds(0, 0, M, M2);
-        drawable.draw(canvas);
-        int M3 = hl.M(62.0f);
-        ImageReceiver imageReceiver = this.b;
-        imageReceiver.q0(M3);
-        imageReceiver.i0(hl.M(6.0f), hl.M(6.0f), hl.M(50.0f), hl.M(50.0f));
-        imageReceiver.h(canvas, null);
+    public static /* bridge */ /* synthetic */ MediaRoute2Info f(Object obj) {
+        return (MediaRoute2Info) obj;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(hl.M(62.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hl.M(85.0f), TLObject.FLAG_30));
+    public static /* synthetic */ void g(int i, StringBuilder sb) {
+        sb.append(i);
+        throw new IndexOutOfBoundsException(sb.toString());
+    }
+
+    public static /* synthetic */ void h(Object obj, String str) {
+        throw new IllegalArgumentException(str + obj);
+    }
+
+    public static /* synthetic */ void j(String str) {
+        throw new IllegalArgumentException(str);
+    }
+
+    @Override // bq6
+    public final int a(Object obj) {
+        String str = ((tp6) obj).a;
+        if (str.startsWith("OMX.google") || str.startsWith("c2.android")) {
+            return 1;
+        }
+        return (Build.VERSION.SDK_INT >= 26 || !str.equals("OMX.MTK.AUDIO.DECODER.RAW")) ? 0 : -1;
+    }
+
+    @Override // ru2
+    public final void accept(Object obj) {
+        cl8 cl8Var = (cl8) obj;
+        switch (this.a) {
+            case 19:
+                cl8Var.C0();
+                break;
+            case 20:
+                cl8Var.d0();
+                break;
+            case 21:
+            default:
+                cl8Var.I();
+                break;
+            case 22:
+                cl8Var.E0();
+                break;
+            case 23:
+                cl8Var.C();
+                break;
+        }
+    }
+
+    @Override // r27
+    public final void b(cl8 cl8Var, b07 b07Var, List list) {
+        switch (this.a) {
+            case 27:
+                cl8Var.w0(list);
+                break;
+            default:
+                cl8Var.w0(list);
+                break;
+        }
+    }
+
+    @Override // b17
+    public final void e(a07 a07Var, int i) {
+        switch (this.a) {
+            case 14:
+                a07Var.getClass();
+                break;
+            case 15:
+                a07Var.b(i);
+                break;
+            default:
+                a07Var.getClass();
+                break;
+        }
+    }
+
+    @Override // cx4
+    public final Object i(Object obj) {
+        switch (this.a) {
+            case 8:
+                return new TLRPC.TL_messageEntityBold();
+            case 9:
+                return new TLRPC.TL_messageEntityItalic();
+            case 10:
+                return new TLRPC.TL_messageEntitySpoiler();
+            default:
+                return new TLRPC.TL_messageEntityStrike();
+        }
+    }
+
+    @Override // t27
+    public final Object n(c17 c17Var, b07 b07Var, int i) {
+        switch (this.a) {
+            case 17:
+                c17Var.getClass();
+                throw new ClassCastException();
+            case 18:
+                c17Var.getClass();
+                throw new ClassCastException();
+            case 19:
+            case 20:
+            case 22:
+            case 23:
+            default:
+                c17Var.getClass();
+                throw new ClassCastException();
+            case 21:
+                return c17Var.m(b07Var);
+            case 24:
+                c17Var.getClass();
+                throw new ClassCastException();
+            case 25:
+                jpf jpfVar = c17Var.e;
+                c17Var.q(b07Var);
+                jpfVar.getClass();
+                return ete.c(new dfa(-6));
+        }
+    }
+
+    public /* synthetic */ ue6(byte b) {
+        this.a = b;
     }
 }

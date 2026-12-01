@@ -1,7 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public interface v6f {
-    void a(qx qxVar);
+public final class v6f {
+    public static final ph6 k = new ph6("ApplicationAnalyticsSession", null);
+    public static long l = System.currentTimeMillis();
+    public final ahd a;
+    public String b;
+    public String c;
+    public long d = l;
+    public int e = 1;
+    public String f;
+    public int g;
+    public String h;
+    public boolean i;
+    public int j;
+
+    public v6f(ahd ahdVar) {
+        this.a = ahdVar;
+    }
 }

@@ -1,21 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class rv5 extends mx5 {
-    public final ws4 e;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.ProfileActivity;
 
-    public rv5(ws4 ws4Var) {
-        this.e = ws4Var;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class rv5 extends ClickableSpan {
+    public final /* synthetic */ yx0[] a;
+    public final /* synthetic */ TLRPC.TL_chatInviteImporter b;
+
+    public rv5(yx0[] yx0VarArr, TLRPC.TL_chatInviteImporter tL_chatInviteImporter) {
+        this.a = yx0VarArr;
+        this.b = tL_chatInviteImporter;
     }
 
-    @Override // mx5
-    public final boolean k() {
-        return false;
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        this.a[0].dismiss();
+        e S = LaunchActivity.S();
+        if (S != null) {
+            S.presentFragment(ProfileActivity.P2(this.b.user_id));
+        }
     }
 
-    @Override // mx5
-    public final void l(Throwable th) {
-        this.e.invoke(th);
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setUnderlineText(false);
     }
 }

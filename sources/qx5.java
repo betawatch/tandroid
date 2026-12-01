@@ -1,22 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import java.util.Iterator;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class qx5 extends mx5 {
-    public final /* synthetic */ wx5 e;
+public final class qx5 extends a8c {
+    public final /* synthetic */ du4 b;
 
-    public qx5(wx5 wx5Var) {
-        this.e = wx5Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qx5(Iterator it, du4 du4Var) {
+        super(it);
+        this.b = du4Var;
     }
 
-    @Override // mx5
-    public final boolean k() {
-        return false;
-    }
-
-    @Override // mx5
-    public final void l(Throwable th) {
-        this.e.v();
-        throw null;
+    @Override // a8c
+    public final Object a(Object obj) {
+        return this.b.apply(obj);
     }
 }

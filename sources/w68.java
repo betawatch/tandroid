@@ -1,62 +1,60 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
+import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class w68 extends ra9 {
-    public final /* synthetic */ boolean f3;
-    public final /* synthetic */ g78 g3;
+public final class w68 extends d6 {
+    public final /* synthetic */ p a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public w68(g78 g78Var, Context context, trb trbVar, int i) {
-        super(context, trbVar);
-        this.g3 = g78Var;
-        this.f3 = i;
+    public w68(p pVar) {
+        this.a = pVar;
     }
 
-    @Override // ra9
-    public final Integer Z0(int i) {
-        g78 g78Var = this.g3;
-        if ((i < g78Var.c0 || i >= g78Var.d0) && (i < g78Var.e0 || i >= g78Var.f0)) {
-            return super.Z0(i);
-        }
-        return 0;
-    }
-
-    @Override // ra9, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        g78 g78Var = this.g3;
-        m78 m78Var = g78Var.F;
-        if (!g78Var.H || m78Var == null || g78Var.G == null) {
-            return;
-        }
-        int save = canvas.save();
-        canvas.translate(m78Var.getLeft() + g78Var.G.getLeft(), g78Var.G.getTop());
-        m78Var.draw(canvas);
-        canvas.restoreToCount(save);
-    }
-
-    @Override // ra9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        g78 g78Var = this.g3;
-        g78Var.h();
-        if (g78Var.L != null) {
-            if (g78Var.K == null || !g78Var.b()) {
+    @Override // d6
+    public final void b(int i) {
+        p pVar = this.a;
+        if (i == -1) {
+            if (pVar.Q0) {
                 return;
             }
-            g78Var.K.o(false);
+            pVar.finishFragment();
             return;
         }
-        n78 n78Var = g78Var.q0;
-        v0b v0bVar = this.f3 ? n78Var.c : n78Var.b;
-        if (v0bVar == null || !g78Var.b()) {
+        if (i != 1 || pVar.Q0) {
             return;
         }
-        v0bVar.a();
+        if (pVar.v0 != 3) {
+            gl.u1(pVar.getParentActivity().getCurrentFocus());
+        }
+        byte b = pVar.v0;
+        if (b == 0) {
+            pVar.I0(true);
+            pVar.E0();
+            return;
+        }
+        int i2 = 0;
+        if (b == 1) {
+            while (true) {
+                y69[] y69VarArr = pVar.h;
+                if (i2 >= y69VarArr.length) {
+                    break;
+                }
+                if (y69VarArr[i2].b.f) {
+                    pVar.H0 = pVar.F0.shipping_options.get(i2);
+                    break;
+                }
+                i2++;
+            }
+            pVar.h0();
+            return;
+        }
+        if (b == 2) {
+            pVar.C0();
+        } else if (b == 3) {
+            pVar.Z();
+        } else if (b == 6) {
+            pVar.F0(false);
+        }
     }
 }

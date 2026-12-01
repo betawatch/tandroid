@@ -1,21 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class c7c extends lc3 {
-    public final /* synthetic */ p7c F;
+import java.util.Collections;
+import java.util.List;
 
-    public c7c(p7c p7cVar) {
-        this.F = p7cVar;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class c7c {
+    public static final String c;
+    public static final String d;
+    public final w6c a;
+    public final pr5 b;
+
+    static {
+        String str = jhc.a;
+        c = "0";
+        d = "1";
     }
 
-    @Override // lc3
-    public final void O() {
-        this.F.b.invalidate();
+    public c7c(w6c w6cVar, List list) {
+        if (!list.isEmpty() && (((Integer) Collections.min(list)).intValue() < 0 || ((Integer) Collections.max(list)).intValue() >= w6cVar.a)) {
+            throw new IndexOutOfBoundsException();
+        }
+        this.a = w6cVar;
+        this.b = pr5.q(list);
     }
 
-    @Override // lc3
-    public final void P(ub9 ub9Var) {
-        this.F.b.invalidate();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && c7c.class == obj.getClass()) {
+            c7c c7cVar = (c7c) obj;
+            if (this.a.equals(c7cVar.a) && this.b.equals(c7cVar.b)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return (this.b.hashCode() * 31) + this.a.hashCode();
+    }
+
+    public c7c(w6c w6cVar, int i) {
+        this(w6cVar, pr5.u(Integer.valueOf(i)));
     }
 }

@@ -1,43 +1,38 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashSet;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class mh3 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ gk3 b;
-    public final /* synthetic */ ArrayList c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ boolean e;
-    public final /* synthetic */ HashSet f;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final class mh3 extends co2 {
+    public int E;
+    public final /* synthetic */ Drawable F;
+    public final /* synthetic */ Drawable G;
+    public final /* synthetic */ nj3 H;
 
-    public /* synthetic */ mh3(gk3 gk3Var, int i, ArrayList arrayList, boolean z, HashSet hashSet) {
-        this.b = gk3Var;
-        this.d = i;
-        this.c = arrayList;
-        this.e = z;
-        this.f = hashSet;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mh3(nj3 nj3Var, Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
+        super(drawable, drawable2);
+        this.H = nj3Var;
+        this.F = drawable3;
+        this.G = drawable4;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                this.b.X3(this.d, this.c, this.e, this.f);
-                break;
-            default:
-                this.b.J4(this.c, this.d, false, this.e, this.f);
-                break;
+    @Override // co2, android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        nj3 nj3Var = this.H;
+        int i = nj3Var.b;
+        int f = nj3Var.f(i == 0 ? ctb.s8 : ctb.M8);
+        if (this.E != f) {
+            this.E = f;
+            int f2 = yn2.f(0.1f, nj3Var.f(i == 0 ? ctb.A8 : ctb.P8), f);
+            PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+            this.F.setColorFilter(new PorterDuffColorFilter(f2, mode));
+            this.G.setColorFilter(new PorterDuffColorFilter(f, mode));
         }
-    }
-
-    public /* synthetic */ mh3(gk3 gk3Var, ArrayList arrayList, int i, boolean z, HashSet hashSet) {
-        this.b = gk3Var;
-        this.c = arrayList;
-        this.d = i;
-        this.e = z;
-        this.f = hashSet;
+        super.draw(canvas);
     }
 }

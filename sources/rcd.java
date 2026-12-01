@@ -1,72 +1,55 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.Context;
+import android.os.Bundle;
+import java.util.Set;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class rcd extends c4 {
-    public static final Parcelable.Creator<rcd> CREATOR = new had((byte) 15);
-    public final int a;
-    public final IBinder b;
-    public final gt2 c;
-    public final boolean d;
-    public final boolean e;
+public final class rcd extends ibd implements a35, b35 {
+    public static final su5 l = wcd.a;
+    public final Context c;
+    public final ud9 d;
+    public final su5 e;
+    public final Set f;
+    public final ef4 i;
+    public xpa j;
+    public fcd k;
 
-    public rcd(int i, IBinder iBinder, gt2 gt2Var, boolean z, boolean z2) {
-        this.a = i;
-        this.b = iBinder;
-        this.c = gt2Var;
-        this.d = z;
-        this.e = z2;
+    public rcd(Context context, ud9 ud9Var, ef4 ef4Var) {
+        super((byte) 1);
+        this.c = context;
+        this.d = ud9Var;
+        this.i = ef4Var;
+        this.f = (Set) ef4Var.b;
+        this.e = l;
     }
 
-    public final boolean equals(Object obj) {
-        Object pnfVar;
-        if (obj == null) {
-            return false;
-        }
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof rcd)) {
-            return false;
-        }
-        rcd rcdVar = (rcd) obj;
-        if (!this.c.equals(rcdVar.c)) {
-            return false;
-        }
-        Object obj2 = null;
-        IBinder iBinder = this.b;
-        if (iBinder == null) {
-            pnfVar = null;
-        } else {
-            int i = f5.b;
-            IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.IAccountAccessor");
-            pnfVar = queryLocalInterface instanceof zk5 ? (zk5) queryLocalInterface : new pnf(iBinder, "com.google.android.gms.common.internal.IAccountAccessor", (byte) 4);
-        }
-        IBinder iBinder2 = rcdVar.b;
-        if (iBinder2 != null) {
-            int i2 = f5.b;
-            IInterface queryLocalInterface2 = iBinder2.queryLocalInterface("com.google.android.gms.common.internal.IAccountAccessor");
-            obj2 = queryLocalInterface2 instanceof zk5 ? (zk5) queryLocalInterface2 : new pnf(iBinder2, "com.google.android.gms.common.internal.IAccountAccessor", (byte) 4);
-        }
-        return nze.a(pnfVar, obj2);
+    @Override // ibd
+    public final void U(ldd lddVar) {
+        this.d.post(new dwd((Object) this, (Object) lddVar, false, (byte) 13));
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        u2f.f(parcel, 2, this.b);
-        u2f.k(parcel, 3, this.c, i);
-        u2f.q(parcel, 4, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        u2f.q(parcel, 5, 4);
-        parcel.writeInt(this.e ? 1 : 0);
-        u2f.s(parcel, r);
+    @Override // a35
+    public final void onConnected(Bundle bundle) {
+        this.j.B(this);
+    }
+
+    @Override // b35
+    public final void onConnectionFailed(zt2 zt2Var) {
+        this.k.b(zt2Var);
+    }
+
+    @Override // a35
+    public final void onConnectionSuspended(int i) {
+        fcd fcdVar = this.k;
+        dcd dcdVar = (dcd) fcdVar.f.s.get(fcdVar.b);
+        if (dcdVar != null) {
+            if (dcdVar.k) {
+                dcdVar.k(new zt2(17, null, null));
+            } else {
+                dcdVar.onConnectionSuspended(i);
+            }
+        }
     }
 }

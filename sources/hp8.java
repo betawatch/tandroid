@@ -1,35 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class hp8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jp8 b;
-
-    public /* synthetic */ hp8(jp8 jp8Var, byte b) {
-        this.a = b;
-        this.b = jp8Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        jp8 jp8Var = this.b;
-        switch (b) {
-            case 0:
-                String str = "https://t.me/giftcode/" + jp8Var.M2;
-                gk3 gk3Var = new gk3(se4.j(3, "onlySelect", "dialogsType", true));
-                gk3Var.E2 = new rb8(jp8Var, str, (byte) 9);
-                jp8Var.r1.presentFragment(gk3Var);
-                jp8Var.dismiss();
-                break;
-            default:
-                wo8 wo8Var = new wo8(jp8Var.r1, wec.t0, null, null, null, jp8Var.J0);
-                wo8Var.E2 = true;
-                wo8Var.F2 = true;
-                wo8Var.X1 = true;
-                jp8Var.r1.showDialog(wo8Var);
-                break;
-        }
+public final class hp8 extends uq8 {
+    @Override // uq8, dz7
+    public final void setOffset(float f) {
+        setAutoPlayEnabled(f == 0.0f);
+        super.setOffset(f);
     }
 }

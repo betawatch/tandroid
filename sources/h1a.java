@@ -1,58 +1,44 @@
 // default package
 
-import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.tgnet.ConnectionsManager;
+import android.view.View;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class h1a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ o1a b;
-    public final /* synthetic */ long c;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class h1a extends k99 {
+    public final /* synthetic */ i1a g0;
 
-    public /* synthetic */ h1a(o1a o1aVar, long j, byte b) {
-        this.a = b;
-        this.b = o1aVar;
-        this.c = j;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public h1a(i1a i1aVar, int i, View view, TLRPC.TL_reactionCount tL_reactionCount, ysb ysbVar) {
+        super(null, i, view, tL_reactionCount, true, ysbVar);
+        this.g0 = i1aVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 2;
-        long j = this.c;
-        byte b3 = 1;
-        o1a o1aVar = this.b;
-        switch (b) {
-            case 0:
-                ik6 ik6Var = o1aVar.getMessagesController().R;
-                long j2 = this.c;
-                TLRPC.Dialog dialog = (TLRPC.Dialog) ik6Var.f(j2);
-                if (dialog != null) {
-                    dialog.unread_count = 0;
-                    o1aVar.getMessagesController().S.l(dialog.id);
-                }
-                o1aVar.getMessagesStorage().a.c(new h1a(o1aVar, j2, b3));
-                uh7 messagesStorage = o1aVar.getMessagesStorage();
-                messagesStorage.a.c(new sf7(messagesStorage, 1, j2, (byte) 0));
-                o1aVar.getNotificationCenter().k(3, new Object[0]);
-                o1aVar.getNotificationCenter().k(42, Long.valueOf(j2), Boolean.FALSE, null);
-                break;
-            case 1:
-                hl.d3(new h1a(o1aVar, j, b2));
-                break;
-            case 2:
-                ls7 notificationsController = o1aVar.getNotificationsController();
-                long j3 = this.c;
-                notificationsController.L(null, j3, 0, ConnectionsManager.DEFAULT_DATACENTER_ID, false);
-                LongSparseIntArray longSparseIntArray = new LongSparseIntArray(1);
-                longSparseIntArray.put(j3, 0);
-                o1aVar.getNotificationsController().J(longSparseIntArray);
-                break;
-            default:
-                o1aVar.getMessagesController().V(0, j, false);
-                break;
-        }
+    @Override // k99
+    public final boolean e() {
+        return this.v > 0 || this.t || this.E.l != 1.0f;
+    }
+
+    @Override // k99
+    public final boolean h() {
+        return !e();
+    }
+
+    @Override // k99
+    public final int i() {
+        return 18;
+    }
+
+    @Override // k99
+    public final void r(float f) {
+        int i = this.h;
+        i1a i1aVar = this.g0;
+        boolean z = i1aVar.e;
+        j1a j1aVar = i1aVar.s;
+        this.M = yn2.f(f, i, ctb.v0(z ? ctb.wk : ctb.mb, j1aVar.c));
+        int f2 = yn2.f(f, this.f, i1aVar.e ? ctb.v0(ctb.tk, j1aVar.c) : 0);
+        this.N = f2;
+        this.M = ctb.v(f2, this.M);
+        this.O = yn2.f(f, this.g, i1aVar.e ? 1526726655 : ctb.v0(ctb.nb, j1aVar.c));
     }
 }

@@ -1,31 +1,39 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class ni9 extends zbc {
-    public static final /* synthetic */ int b = 0;
-
-    static {
-        zbc.h(new ni9());
-    }
-
-    @Override // zbc
-    public final void b(View view, acc accVar, boolean z, jdc jdcVar, odc odcVar) {
-        ((oi9) view).i((mk0) accVar.H, (yl9) accVar.I);
-    }
-
-    @Override // zbc
-    public final View d(Context context, ra9 ra9Var, int i, trb trbVar) {
-        oi9 oi9Var = new oi9(i, trbVar, context);
-        oi9Var.setBackground(new kk9(xrb.v0(xrb.d6, trbVar)));
-        return oi9Var;
-    }
-
-    @Override // zbc
-    public final boolean f() {
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class ni9 extends b4 {
+    public final boolean m(bb6 bb6Var) {
+        v3 v3Var;
+        Object obj = this.a;
+        if (obj == null) {
+            if (bb6Var.isDone()) {
+                if (b4.f.b(this, null, b4.h(bb6Var))) {
+                    b4.e(this);
+                    return true;
+                }
+                return false;
+            }
+            y3 y3Var = new y3(this, bb6Var);
+            if (b4.f.b(this, null, y3Var)) {
+                try {
+                    bb6Var.b(y3Var, vp3.a);
+                    return true;
+                } catch (Throwable th) {
+                    try {
+                        v3Var = new v3(th);
+                    } catch (Throwable unused) {
+                        v3Var = v3.b;
+                    }
+                    b4.f.b(this, y3Var, v3Var);
+                    return true;
+                }
+            }
+            obj = this.a;
+        }
+        if (obj instanceof u3) {
+            bb6Var.cancel(((u3) obj).a);
+        }
         return false;
     }
 }

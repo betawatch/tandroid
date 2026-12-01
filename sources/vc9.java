@@ -1,22 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
 public final class vc9 {
-    public hd9 a;
-    public hd9 b;
-    public ga6 c;
-    public l94[] d;
-    public boolean e;
-    public short f;
+    public int a;
+    public int b;
+    public int c;
+    public byte d;
+    public int e;
+    public boolean f;
+    public boolean g;
+    public boolean h;
+    public boolean i;
+    public boolean j;
+    public boolean k;
+    public int l;
+    public long m;
+    public int n;
 
-    public final wn4 a() {
-        boolean z = false;
-        r0f.a("Must set register function", this.a != null);
-        r0f.a("Must set unregister function", this.b != null);
-        r0f.a("Must set holder", this.c != null);
-        ea6 ea6Var = this.c.b;
-        r0f.i(ea6Var, "Key must not be null");
-        return new wn4((Object) new nbd(this, this.c, this.d, this.e, this.f), (Object) new gbb(this, ea6Var, z, (byte) 10), (byte) 23);
+    public final void a(int i) {
+        if ((this.d & i) != 0) {
+            return;
+        }
+        throw new IllegalStateException("Layout state should be one of " + Integer.toBinaryString(i) + " but it is " + Integer.toBinaryString(this.d));
+    }
+
+    public final int b() {
+        return this.g ? this.b - this.c : this.e;
+    }
+
+    public final String toString() {
+        return "State{mTargetPosition=" + this.a + ", mData=null, mItemCount=" + this.e + ", mIsMeasuring=" + this.i + ", mPreviousLayoutItemCount=" + this.b + ", mDeletedInvisibleItemCountSincePreviousLayout=" + this.c + ", mStructureChanged=" + this.f + ", mInPreLayout=" + this.g + ", mRunSimpleAnimations=" + this.j + ", mRunPredictiveAnimations=" + this.k + '}';
     }
 }

@@ -1,40 +1,79 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.MotionEvent;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class j12 extends gg8 {
-    public final /* synthetic */ uq6 a;
-    public final /* synthetic */ s12 b;
+public final class j12 extends uv3 {
+    public final /* synthetic */ j22 d0;
 
-    public j12(s12 s12Var, uq6 uq6Var) {
-        this.b = s12Var;
-        this.a = uq6Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public j12(j22 j22Var, Context context, s12 s12Var, ysb ysbVar) {
+        super(context, s12Var, null, 1, true, ysbVar);
+        this.d0 = j22Var;
     }
 
-    @Override // gg8, mg8
-    public final void L(int i, nic nicVar, final boolean z, final int i2, int i3, final boolean z2) {
-        s12 s12Var = this.b;
-        s12Var.s4 = true;
-        if (s12Var.W3 == null) {
-            return;
+    @Override // uv3
+    public final void g() {
+        super.g();
+        x34 emojiView = getEmojiView();
+        if (emojiView != null) {
+            emojiView.x0 = false;
+            emojiView.x2 = false;
+            emojiView.setShouldDrawBackground(false);
+            emojiView.setBottomInset(this.d0.T.e);
         }
-        final uq6 uq6Var = this.a;
-        uq6Var.s = nicVar;
-        jj.X(s12Var.G3, 0L, s12Var.S0() + 1, new ngc() { // from class: i12
-            @Override // ngc
-            public final void a(Object obj) {
-                ArrayList arrayList = ChatAttachAlertPhotoLayout.A1;
-                arrayList.clear();
-                HashMap hashMap = ChatAttachAlertPhotoLayout.z1;
-                hashMap.clear();
-                arrayList.add(0);
-                hashMap.put(0, uq6Var);
-                j12.this.b.W3.H0(7, true, z, i2, 0, 0L, false, z2, ((Long) obj).longValue());
+    }
+
+    @Override // uv3
+    public final void j(ActionMode actionMode, Menu menu) {
+        e eVar = this.d0.k1;
+        if (eVar instanceof ov1) {
+            ov1.D6(menu, ((ov1) eVar).h, true, true, true, true);
+        }
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        j22 j22Var = this.d0;
+        j12 j12Var = j22Var.Y1;
+        if (!j22Var.A2) {
+            if (motionEvent.getX() <= j12Var.getEditText().getLeft() || motionEvent.getX() >= j12Var.getEditText().getRight() || motionEvent.getY() <= j12Var.getEditText().getTop() || motionEvent.getY() >= j12Var.getEditText().getBottom()) {
+                j22Var.A0(j12Var.getEditText(), false);
+            } else {
+                j22Var.A0(j12Var.getEditText(), true);
             }
-        });
+        }
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.d0.w1();
+    }
+
+    @Override // uv3
+    public final void r() {
+        this.d0.i1();
+    }
+
+    @Override // uv3
+    public final void t(int i, int i2) {
+        j22 j22Var = this.d0;
+        j22Var.w1();
+        if (j22Var.h1) {
+            j22Var.Z0(i2 > 2 && !TextUtils.isEmpty(getEditText().getText().toString().trim()));
+        }
+    }
+
+    @Override // uv3
+    public final void x() {
+        this.d0.q3 = true;
     }
 }

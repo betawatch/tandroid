@@ -1,76 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import java.util.concurrent.locks.LockSupport;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class e0e {
-    public static final e0e b = new e0e(0);
-    public static final e0e c = new e0e(1);
-    public static final e0e d = new e0e(2);
-    public static final e0e e = new e0e(3);
-    public static final e0e f = new e0e(4);
-    public static final e0e g = new e0e(5);
-    public static final e0e h = new e0e(6);
-    public static final e0e i = new e0e(7);
-    public final /* synthetic */ byte a;
-
-    public /* synthetic */ e0e(byte b2) {
-        this.a = b2;
-    }
-
-    public final boolean a(int i2) {
-        switch (this.a) {
-            case 0:
-                switch (i2) {
-                }
-            case 1:
-                switch (i2) {
-                    case 0:
-                    case 1:
-                    case 2:
-                    case 3:
-                    case 4:
-                    case 5:
-                    case 6:
-                    case 7:
-                    case 8:
-                    case 9:
-                    case 10:
-                    case 11:
-                    case 12:
-                    case 13:
-                    case 14:
-                    case 15:
-                        break;
-                    default:
-                        switch (i2) {
-                        }
-                }
-                break;
-            case 2:
-                if (irb.d(i2) != 0) {
-                    break;
-                }
-                break;
-            case 3:
-                if ((i2 != 0 ? i2 != 1 ? i2 != 2 ? i2 != 3 ? null : kte.e : kte.d : kte.c : kte.b) != null) {
-                    break;
-                }
-                break;
-            case 4:
-                if (i2 == 0 || i2 == 1 || i2 == 2 || i2 == 3) {
-                    break;
-                }
-            case 5:
-                switch (i2) {
-                }
-            case 6:
-                switch (i2) {
-                }
-            default:
-                if (i2 == 0 || i2 == 1) {
-                    break;
-                }
+public abstract class e0e {
+    public static Object a(hu4 hu4Var) {
+        Thread currentThread = Thread.currentThread();
+        tk2 tk2Var = tk2.b;
+        g64 a = fwb.a();
+        qy2 a2 = pje.a(d44.a, a, true);
+        wd3 wd3Var = iq3.a;
+        if (a2 != wd3Var && a2.get(tk2Var) == null) {
+            a2 = a2.plus(wd3Var);
         }
-        return true;
+        al0 al0Var = new al0(a2, currentThread, a);
+        al0Var.R(bz2.a, al0Var, hu4Var);
+        g64 g64Var = al0Var.f;
+        if (g64Var != null) {
+            int i = g64.f;
+            g64Var.g(false);
+        }
+        while (!Thread.interrupted()) {
+            try {
+                long h = g64Var != null ? g64Var.h() : Long.MAX_VALUE;
+                if (!(al0Var.v() instanceof hs5)) {
+                    Object a3 = vkd.a(al0Var.v());
+                    br2 br2Var = a3 instanceof br2 ? (br2) a3 : null;
+                    if (br2Var == null) {
+                        return a3;
+                    }
+                    throw br2Var.a;
+                }
+                LockSupport.parkNanos(al0Var, h);
+            } finally {
+                if (g64Var != null) {
+                    int i2 = g64.f;
+                    g64Var.f(false);
+                }
+            }
+        }
+        InterruptedException interruptedException = new InterruptedException();
+        al0Var.i(interruptedException);
+        throw interruptedException;
     }
 }

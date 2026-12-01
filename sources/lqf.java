@@ -1,251 +1,185 @@
 // default package
 
-import java.lang.reflect.Field;
-import java.nio.Buffer;
-import java.nio.ByteOrder;
-import java.security.AccessController;
-import java.util.logging.Level;
-import java.util.logging.Logger;
-import libcore.io.Memory;
-import sun.misc.Unsafe;
+import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+import org.scilab.forge.jlatexmath.TeXFormulaSettingsParser;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
 public abstract class lqf {
-    public static final Unsafe a;
-    public static final Class b;
-    public static final aec c;
-    public static final boolean d;
-    public static final boolean e;
-    public static final long f;
-    public static final boolean g;
+    public static final char[] a;
 
-    /* JADX WARN: Removed duplicated region for block: B:22:0x014e  */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x015f  */
-    /* JADX WARN: Removed duplicated region for block: B:31:0x008b  */
     static {
-        Unsafe unsafe;
-        boolean z;
-        aec aecVar;
-        boolean z2;
-        Field b2;
-        aec aecVar2;
-        kqf kqfVar = null;
-        try {
-            unsafe = (Unsafe) AccessController.doPrivileged(new r2((byte) 7));
-        } catch (Throwable unused) {
-            unsafe = null;
-        }
-        a = unsafe;
-        int i = smf.a;
-        b = Memory.class;
-        Class<?> cls = Long.TYPE;
-        boolean l = l(cls);
-        Class<?> cls2 = Integer.TYPE;
-        boolean l2 = l(cls2);
-        char c2 = 1;
-        byte b3 = 0;
-        if (unsafe != null) {
-            if (l) {
-                kqfVar = new kqf(unsafe, c2 == true ? 1 : 0);
-            } else if (l2) {
-                kqfVar = new kqf(unsafe, b3);
+        char[] cArr = new char[80];
+        a = cArr;
+        Arrays.fill(cArr, ' ');
+    }
+
+    public static void a(StringBuilder sb, int i, String str, Object obj) {
+        if (obj instanceof List) {
+            Iterator it = ((List) obj).iterator();
+            while (it.hasNext()) {
+                a(sb, i, str, it.next());
             }
+            return;
         }
-        c = kqfVar;
-        if (kqfVar != null) {
-            try {
-                Class<?> cls3 = kqfVar.a.getClass();
-                cls3.getMethod("objectFieldOffset", Field.class);
-                cls3.getMethod("getLong", Object.class, cls);
-            } catch (Throwable th) {
-                Logger.getLogger(lqf.class.getName()).logp(Level.WARNING, "com.google.protobuf.UnsafeUtil", "logMissingMethod", "platform method missing - proto runtime falling back to safer methods: ".concat(th.toString()));
+        if (obj instanceof Map) {
+            Iterator it2 = ((Map) obj).entrySet().iterator();
+            while (it2.hasNext()) {
+                a(sb, i, str, (Map.Entry) it2.next());
             }
-            if (b() != null) {
-                z = true;
-                d = z;
-                aecVar = c;
-                if (aecVar != null) {
-                    try {
-                        Class<?> cls4 = aecVar.a.getClass();
-                        cls4.getMethod("objectFieldOffset", Field.class);
-                        cls4.getMethod("arrayBaseOffset", Class.class);
-                        cls4.getMethod("arrayIndexScale", Class.class);
-                        cls4.getMethod("getInt", Object.class, cls);
-                        cls4.getMethod("putInt", Object.class, cls, cls2);
-                        cls4.getMethod("getLong", Object.class, cls);
-                        cls4.getMethod("putLong", Object.class, cls, cls);
-                        cls4.getMethod("getObject", Object.class, cls);
-                        cls4.getMethod("putObject", Object.class, cls, Object.class);
-                        z2 = true;
-                    } catch (Throwable th2) {
-                        Logger.getLogger(lqf.class.getName()).logp(Level.WARNING, "com.google.protobuf.UnsafeUtil", "logMissingMethod", "platform method missing - proto runtime falling back to safer methods: ".concat(th2.toString()));
-                    }
-                    e = z2;
-                    f = m(byte[].class);
-                    m(boolean[].class);
-                    a(boolean[].class);
-                    m(int[].class);
-                    a(int[].class);
-                    m(long[].class);
-                    a(long[].class);
-                    m(float[].class);
-                    a(float[].class);
-                    m(double[].class);
-                    a(double[].class);
-                    m(Object[].class);
-                    a(Object[].class);
-                    b2 = b();
-                    if (b2 != null && (aecVar2 = c) != null) {
-                        aecVar2.a.objectFieldOffset(b2);
-                    }
-                    g = ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN;
+            return;
+        }
+        sb.append('\n');
+        b(i, sb);
+        if (!str.isEmpty()) {
+            StringBuilder sb2 = new StringBuilder();
+            sb2.append(Character.toLowerCase(str.charAt(0)));
+            for (int i2 = 1; i2 < str.length(); i2++) {
+                char charAt = str.charAt(i2);
+                if (Character.isUpperCase(charAt)) {
+                    sb2.append("_");
                 }
-                z2 = false;
-                e = z2;
-                f = m(byte[].class);
-                m(boolean[].class);
-                a(boolean[].class);
-                m(int[].class);
-                a(int[].class);
-                m(long[].class);
-                a(long[].class);
-                m(float[].class);
-                a(float[].class);
-                m(double[].class);
-                a(double[].class);
-                m(Object[].class);
-                a(Object[].class);
-                b2 = b();
-                if (b2 != null) {
-                    aecVar2.a.objectFieldOffset(b2);
-                }
-                g = ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN;
+                sb2.append(Character.toLowerCase(charAt));
             }
+            str = sb2.toString();
         }
-        z = false;
-        d = z;
-        aecVar = c;
-        if (aecVar != null) {
+        sb.append(str);
+        if (obj instanceof String) {
+            sb.append(": \"");
+            sb.append(hgf.a(new eof(((String) obj).getBytes(lpf.a))));
+            sb.append('\"');
+            return;
         }
-        z2 = false;
-        e = z2;
-        f = m(byte[].class);
-        m(boolean[].class);
-        a(boolean[].class);
-        m(int[].class);
-        a(int[].class);
-        m(long[].class);
-        a(long[].class);
-        m(float[].class);
-        a(float[].class);
-        m(double[].class);
-        a(double[].class);
-        m(Object[].class);
-        a(Object[].class);
-        b2 = b();
-        if (b2 != null) {
+        if (obj instanceof eof) {
+            sb.append(": \"");
+            sb.append(hgf.a((eof) obj));
+            sb.append('\"');
+            return;
         }
-        g = ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN;
-    }
-
-    public static void a(Class cls) {
-        if (e) {
-            c.a.arrayIndexScale(cls);
+        if (obj instanceof cpf) {
+            sb.append(" {");
+            c((cpf) obj, sb, i + 2);
+            sb.append("\n");
+            b(i, sb);
+            sb.append("}");
+            return;
         }
-    }
-
-    public static Field b() {
-        Field field;
-        Field field2;
-        int i = smf.a;
-        try {
-            field = Buffer.class.getDeclaredField("effectiveDirectAddress");
-        } catch (Throwable unused) {
-            field = null;
+        if (!(obj instanceof Map.Entry)) {
+            sb.append(": ");
+            sb.append(obj);
+            return;
         }
-        if (field != null) {
-            return field;
-        }
-        try {
-            field2 = Buffer.class.getDeclaredField("address");
-        } catch (Throwable unused2) {
-            field2 = null;
-        }
-        if (field2 == null || field2.getType() != Long.TYPE) {
-            return null;
-        }
-        return field2;
+        int i3 = i + 2;
+        sb.append(" {");
+        Map.Entry entry = (Map.Entry) obj;
+        a(sb, i3, "key", entry.getKey());
+        a(sb, i3, "value", entry.getValue());
+        sb.append("\n");
+        b(i, sb);
+        sb.append("}");
     }
 
-    public static void c(Object obj, long j, byte b2) {
-        aec aecVar = c;
-        long j2 = (-4) & j;
-        int i = aecVar.a.getInt(obj, j2);
-        int i2 = ((~((int) j)) & 3) << 3;
-        aecVar.a.putInt(obj, j2, (i & (~(lq7.d4 << i2))) | ((b2 & 255) << i2));
-    }
-
-    public static void d(Object obj, long j, byte b2) {
-        aec aecVar = c;
-        long j2 = (-4) & j;
-        int i = (((int) j) & 3) << 3;
-        aecVar.a.putInt(obj, j2, (aecVar.a.getInt(obj, j2) & (~(lq7.d4 << i))) | ((b2 & 255) << i));
-    }
-
-    public static int e(Object obj, long j) {
-        return c.a.getInt(obj, j);
-    }
-
-    public static long f(Object obj, long j) {
-        return c.a.getLong(obj, j);
-    }
-
-    public static Object g(Object obj, long j) {
-        return c.a.getObject(obj, j);
-    }
-
-    public static void h(Object obj, long j, int i) {
-        c.a.putInt(obj, j, i);
-    }
-
-    public static void i(Object obj, long j, Object obj2) {
-        c.a.putObject(obj, j, obj2);
-    }
-
-    public static /* bridge */ /* synthetic */ boolean j(Object obj, long j) {
-        return ((byte) ((c.a.getInt(obj, (-4) & j) >>> ((int) (((~j) & 3) << 3))) & lq7.d4)) != 0;
-    }
-
-    public static /* bridge */ /* synthetic */ boolean k(Object obj, long j) {
-        return ((byte) ((c.a.getInt(obj, (-4) & j) >>> ((int) ((j & 3) << 3))) & lq7.d4)) != 0;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public static boolean l(Class cls) {
-        int i = smf.a;
-        try {
-            Class cls2 = b;
-            Class cls3 = Boolean.TYPE;
-            cls2.getMethod("peekLong", cls, cls3);
-            cls2.getMethod("pokeLong", cls, Long.TYPE, cls3);
-            Class cls4 = Integer.TYPE;
-            cls2.getMethod("pokeInt", cls, cls4, cls3);
-            cls2.getMethod("peekInt", cls, cls3);
-            cls2.getMethod("pokeByte", cls, Byte.TYPE);
-            cls2.getMethod("peekByte", cls);
-            cls2.getMethod("pokeByteArray", cls, byte[].class, cls4, cls4);
-            cls2.getMethod("peekByteArray", cls, byte[].class, cls4, cls4);
-            return true;
-        } catch (Throwable unused) {
-            return false;
+    public static void b(int i, StringBuilder sb) {
+        while (i > 0) {
+            int i2 = 80;
+            if (i <= 80) {
+                i2 = i;
+            }
+            sb.append(a, 0, i2);
+            i -= i2;
         }
     }
 
-    public static int m(Class cls) {
-        if (e) {
-            return c.a.arrayBaseOffset(cls);
+    public static void c(cpf cpfVar, StringBuilder sb, int i) {
+        int i2;
+        boolean equals;
+        Method method;
+        Method method2;
+        HashSet hashSet = new HashSet();
+        HashMap hashMap = new HashMap();
+        TreeMap treeMap = new TreeMap();
+        Method[] declaredMethods = cpfVar.getClass().getDeclaredMethods();
+        int length = declaredMethods.length;
+        int i3 = 0;
+        while (true) {
+            i2 = 3;
+            if (i3 >= length) {
+                break;
+            }
+            Method method3 = declaredMethods[i3];
+            if (!Modifier.isStatic(method3.getModifiers()) && method3.getName().length() >= 3) {
+                if (method3.getName().startsWith("set")) {
+                    hashSet.add(method3.getName());
+                } else if (Modifier.isPublic(method3.getModifiers()) && method3.getParameterTypes().length == 0) {
+                    if (method3.getName().startsWith("has")) {
+                        hashMap.put(method3.getName(), method3);
+                    } else if (method3.getName().startsWith("get")) {
+                        treeMap.put(method3.getName(), method3);
+                    }
+                }
+            }
+            i3++;
         }
-        return -1;
+        for (Map.Entry entry : treeMap.entrySet()) {
+            String substring = ((String) entry.getKey()).substring(i2);
+            if (substring.endsWith("List") && !substring.endsWith("OrBuilderList") && !substring.equals("List") && (method2 = (Method) entry.getValue()) != null && method2.getReturnType().equals(List.class)) {
+                a(sb, i, substring.substring(0, substring.length() - 4), cpf.c(method2, cpfVar, new Object[0]));
+            } else if (substring.endsWith(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL) && !substring.equals(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL) && (method = (Method) entry.getValue()) != null && method.getReturnType().equals(Map.class) && !method.isAnnotationPresent(Deprecated.class) && Modifier.isPublic(method.getModifiers())) {
+                a(sb, i, substring.substring(0, substring.length() - 3), cpf.c(method, cpfVar, new Object[0]));
+            } else if (hashSet.contains("set".concat(substring)) && (!substring.endsWith("Bytes") || !treeMap.containsKey("get".concat(substring.substring(0, substring.length() - 5))))) {
+                Method method4 = (Method) entry.getValue();
+                Method method5 = (Method) hashMap.get("has".concat(substring));
+                if (method4 != null) {
+                    Object c = cpf.c(method4, cpfVar, new Object[0]);
+                    if (method5 != null) {
+                        if (!((Boolean) cpf.c(method5, cpfVar, new Object[0])).booleanValue()) {
+                        }
+                        a(sb, i, substring, c);
+                    } else if (c instanceof Boolean) {
+                        if (!((Boolean) c).booleanValue()) {
+                        }
+                        a(sb, i, substring, c);
+                    } else if (c instanceof Integer) {
+                        if (((Integer) c).intValue() == 0) {
+                        }
+                        a(sb, i, substring, c);
+                    } else if (c instanceof Float) {
+                        if (Float.floatToRawIntBits(((Float) c).floatValue()) == 0) {
+                        }
+                        a(sb, i, substring, c);
+                    } else if (c instanceof Double) {
+                        if (Double.doubleToRawLongBits(((Double) c).doubleValue()) == 0) {
+                        }
+                        a(sb, i, substring, c);
+                    } else {
+                        if (c instanceof String) {
+                            equals = c.equals("");
+                        } else if (c instanceof eof) {
+                            equals = c.equals(eof.c);
+                        } else if (c instanceof qnf) {
+                            if (c == ((cpf) ((cpf) ((qnf) c)).h(6, null))) {
+                            }
+                            a(sb, i, substring, c);
+                        } else {
+                            if ((c instanceof Enum) && ((Enum) c).ordinal() == 0) {
+                            }
+                            a(sb, i, substring, c);
+                        }
+                        if (equals) {
+                        }
+                        a(sb, i, substring, c);
+                    }
+                }
+            }
+            i2 = 3;
+        }
     }
 }

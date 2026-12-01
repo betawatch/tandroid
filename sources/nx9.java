@@ -1,105 +1,238 @@
 // default package
 
-import android.app.Application;
-import android.os.Bundle;
-import java.lang.reflect.Constructor;
+import android.media.MediaCodec;
+import android.os.Build;
+import java.nio.ByteBuffer;
+import java.util.Arrays;
+import java.util.HashMap;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class nx9 implements plc {
-    public final Application a;
-    public final olc b;
-    public final Bundle c;
-    public final f56 d;
-    public final oo e;
+public final class nx9 {
+    public final v07 a;
+    public final int b;
+    public final m28 c;
+    public fz0 d;
+    public fz0 e;
+    public fz0 f;
+    public long g;
 
-    public nx9(Application application, mx9 mx9Var, Bundle bundle) {
-        olc olcVar;
-        this.e = mx9Var.g();
-        this.d = mx9Var.m();
-        this.c = bundle;
-        this.a = application;
-        if (application != null) {
-            olcVar = olc.H;
-            if (olcVar == null) {
-                olcVar = new olc(application);
-                olc.H = olcVar;
-            }
-        } else {
-            olcVar = new olc(null);
+    public nx9(v07 v07Var) {
+        this.a = v07Var;
+        synchronized (v07Var) {
+            mf0 mf0Var = ((kd3) v07Var.d).c;
         }
-        this.b = olcVar;
+        this.b = 65536;
+        this.c = new m28(32);
+        fz0 fz0Var = new fz0(0L, 65536);
+        this.d = fz0Var;
+        this.e = fz0Var;
+        this.f = fz0Var;
     }
 
-    @Override // plc
-    public final mlc f(Class cls, o23 o23Var) {
-        AutoCloseable autoCloseable;
-        Application application;
-        o23Var.getClass();
-        String str = (String) o23Var.b(o8f.e);
-        if (str == null) {
-            llb.g("VIEW_MODEL_KEY must always be provided by ViewModelProvider");
-            return null;
+    public static fz0 d(fz0 fz0Var, long j, ByteBuffer byteBuffer, int i) {
+        while (j >= fz0Var.b) {
+            fz0Var = (fz0) fz0Var.d;
         }
-        byte b = 1;
-        if (o23Var.b(amd.a) != null && o23Var.b(amd.b) != null) {
-            Application application2 = (Application) o23Var.b(olc.I);
-            boolean isAssignableFrom = il.class.isAssignableFrom(cls);
-            Constructor a = (!isAssignableFrom || application2 == null) ? ox9.a(cls, ox9.b) : ox9.a(cls, ox9.a);
-            return a == null ? this.b.f(cls, o23Var) : (!isAssignableFrom || application2 == null) ? ox9.b(cls, a, amd.a(o23Var)) : ox9.b(cls, a, application2, amd.a(o23Var));
-        }
-        if (this.d == null) {
-            llb.g("SAVED_STATE_REGISTRY_OWNER_KEY andVIEW_MODEL_STORE_OWNER_KEY must be provided in the creation extras tosuccessfully create a ViewModel.");
-            return null;
-        }
-        f56 f56Var = this.d;
-        if (f56Var == null) {
-            fhc.f("SavedStateViewModelFactory constructed with empty constructor supports only calls to create(modelClass: Class<T>, extras: CreationExtras).");
-            return null;
-        }
-        boolean isAssignableFrom2 = il.class.isAssignableFrom(cls);
-        Constructor a2 = (!isAssignableFrom2 || this.a == null) ? ox9.a(cls, ox9.b) : ox9.a(cls, ox9.a);
-        if (a2 == null) {
-            if (this.a != null) {
-                return this.b.g(cls);
+        while (i > 0) {
+            int min = Math.min(i, (int) (fz0Var.b - j));
+            mj mjVar = (mj) fz0Var.c;
+            byteBuffer.put(mjVar.a, ((int) (j - fz0Var.a)) + mjVar.b, min);
+            i -= min;
+            j += min;
+            if (j == fz0Var.b) {
+                fz0Var = (fz0) fz0Var.d;
             }
-            sh5 sh5Var = sh5.F;
-            if (sh5Var == null) {
-                sh5Var = new sh5((byte) 29);
-                sh5.F = sh5Var;
-            }
-            return sh5Var.g(cls);
         }
-        oo ooVar = this.e;
-        ooVar.getClass();
-        Bundle bundle = this.c;
-        Bundle c = ooVar.c(str);
-        Class[] clsArr = fx9.f;
-        fx9 a3 = z2f.a(c, bundle);
-        gx9 gx9Var = new gx9(str, a3);
-        gx9Var.a(ooVar, f56Var);
-        e56 e56Var = ((p56) f56Var).b;
-        if (e56Var == e56.b || e56Var.compareTo(e56.d) >= 0) {
-            ooVar.g();
-        } else {
-            f56Var.a(new nc3(f56Var, ooVar, b));
-        }
-        mlc b2 = (!isAssignableFrom2 || (application = this.a) == null) ? ox9.b(cls, a2, a3) : ox9.b(cls, a2, application, a3);
-        b2.getClass();
-        nlc nlcVar = b2.a;
-        if (nlcVar.d) {
-            nlc.a(gx9Var);
-            return b2;
-        }
-        synchronized (nlcVar.a) {
-            autoCloseable = (AutoCloseable) nlcVar.b.put("androidx.lifecycle.savedstate.vm.tag", gx9Var);
-        }
-        nlc.a(autoCloseable);
-        return b2;
+        return fz0Var;
     }
 
-    @Override // plc
-    public final /* synthetic */ mlc j(ti2 ti2Var, o23 o23Var) {
-        return irb.a(this, ti2Var, o23Var);
+    public static fz0 e(fz0 fz0Var, long j, byte[] bArr, int i) {
+        while (j >= fz0Var.b) {
+            fz0Var = (fz0) fz0Var.d;
+        }
+        int i2 = i;
+        while (i2 > 0) {
+            int min = Math.min(i2, (int) (fz0Var.b - j));
+            mj mjVar = (mj) fz0Var.c;
+            System.arraycopy(mjVar.a, ((int) (j - fz0Var.a)) + mjVar.b, bArr, i - i2, min);
+            i2 -= min;
+            j += min;
+            if (j == fz0Var.b) {
+                fz0Var = (fz0) fz0Var.d;
+            }
+        }
+        return fz0Var;
+    }
+
+    public static fz0 f(fz0 fz0Var, ya3 ya3Var, ge1 ge1Var, m28 m28Var) {
+        if (ya3Var.getFlag(TLObject.FLAG_30)) {
+            long j = ge1Var.b;
+            int i = 1;
+            m28Var.K(1);
+            fz0 e = e(fz0Var, j, m28Var.a, 1);
+            long j2 = j + 1;
+            byte b = m28Var.a[0];
+            boolean z = (b & 128) != 0;
+            int i2 = b & Byte.MAX_VALUE;
+            m53 m53Var = ya3Var.b;
+            byte[] bArr = m53Var.a;
+            if (bArr == null) {
+                m53Var.a = new byte[16];
+            } else {
+                Arrays.fill(bArr, (byte) 0);
+            }
+            fz0Var = e(e, j2, m53Var.a, i2);
+            long j3 = j2 + i2;
+            if (z) {
+                m28Var.K(2);
+                fz0Var = e(fz0Var, j3, m28Var.a, 2);
+                j3 += 2;
+                i = m28Var.H();
+            }
+            int[] iArr = m53Var.d;
+            if (iArr == null || iArr.length < i) {
+                iArr = new int[i];
+            }
+            int[] iArr2 = m53Var.e;
+            if (iArr2 == null || iArr2.length < i) {
+                iArr2 = new int[i];
+            }
+            if (z) {
+                int i3 = i * 6;
+                m28Var.K(i3);
+                fz0Var = e(fz0Var, j3, m28Var.a, i3);
+                j3 += i3;
+                m28Var.N(0);
+                for (int i4 = 0; i4 < i; i4++) {
+                    iArr[i4] = m28Var.H();
+                    iArr2[i4] = m28Var.E();
+                }
+            } else {
+                iArr[0] = 0;
+                iArr2[0] = ge1Var.a - ((int) (j3 - ge1Var.b));
+            }
+            z6c z6cVar = (z6c) ge1Var.c;
+            String str = jhc.a;
+            byte[] bArr2 = z6cVar.b;
+            byte[] bArr3 = m53Var.a;
+            byte b2 = z6cVar.a;
+            int i5 = z6cVar.c;
+            int i6 = z6cVar.d;
+            m53Var.f = i;
+            m53Var.d = iArr;
+            m53Var.e = iArr2;
+            m53Var.b = bArr2;
+            m53Var.a = bArr3;
+            m53Var.c = b2;
+            m53Var.g = i5;
+            m53Var.h = i6;
+            MediaCodec.CryptoInfo cryptoInfo = m53Var.i;
+            cryptoInfo.numSubSamples = i;
+            cryptoInfo.numBytesOfClearData = iArr;
+            cryptoInfo.numBytesOfEncryptedData = iArr2;
+            cryptoInfo.key = bArr2;
+            cryptoInfo.iv = bArr3;
+            cryptoInfo.mode = b2;
+            if (Build.VERSION.SDK_INT >= 24) {
+                l53 l53Var = m53Var.j;
+                l53Var.getClass();
+                l53Var.a(i5, i6);
+            }
+            long j4 = ge1Var.b;
+            int i7 = (int) (j3 - j4);
+            ge1Var.b = j4 + i7;
+            ge1Var.a -= i7;
+        }
+        if (!ya3Var.hasSupplementalData()) {
+            ya3Var.b(ge1Var.a);
+            return d(fz0Var, ge1Var.b, ya3Var.c, ge1Var.a);
+        }
+        m28Var.K(4);
+        fz0 e2 = e(fz0Var, ge1Var.b, m28Var.a, 4);
+        int E = m28Var.E();
+        ge1Var.b += 4;
+        ge1Var.a -= 4;
+        ya3Var.b(E);
+        fz0 d = d(e2, ge1Var.b, ya3Var.c, E);
+        ge1Var.b += E;
+        int i8 = ge1Var.a - E;
+        ge1Var.a = i8;
+        ByteBuffer byteBuffer = ya3Var.f;
+        if (byteBuffer == null || byteBuffer.capacity() < i8) {
+            ya3Var.f = ByteBuffer.allocate(i8);
+        } else {
+            ya3Var.f.clear();
+        }
+        return d(d, ge1Var.b, ya3Var.f, ge1Var.a);
+    }
+
+    public final void a(fz0 fz0Var) {
+        if (((mj) fz0Var.c) == null) {
+            return;
+        }
+        v07 v07Var = this.a;
+        synchronized (v07Var) {
+            ((kd3) v07Var.d).c.z(fz0Var);
+            fz0 fz0Var2 = fz0Var;
+            while (fz0Var2 != null) {
+                mj mjVar = (mj) fz0Var2.c;
+                mjVar.getClass();
+                v07Var.h0(mjVar);
+                fz0Var2 = (fz0) fz0Var2.d;
+                if (fz0Var2 == null || ((mj) fz0Var2.c) == null) {
+                    fz0Var2 = null;
+                }
+            }
+        }
+        fz0Var.c = null;
+        fz0Var.d = null;
+    }
+
+    public final void b(long j) {
+        fz0 fz0Var;
+        if (j != -1) {
+            while (true) {
+                fz0Var = this.d;
+                if (j < fz0Var.b) {
+                    break;
+                }
+                v07 v07Var = this.a;
+                mj mjVar = (mj) fz0Var.c;
+                synchronized (v07Var) {
+                    ((kd3) v07Var.d).c.y(mjVar);
+                    v07Var.h0(mjVar);
+                }
+                fz0 fz0Var2 = this.d;
+                fz0Var2.c = null;
+                fz0 fz0Var3 = (fz0) fz0Var2.d;
+                fz0Var2.d = null;
+                this.d = fz0Var3;
+            }
+            if (this.e.a < fz0Var.a) {
+                this.e = fz0Var;
+            }
+        }
+    }
+
+    public final int c(int i) {
+        mj a;
+        fz0 fz0Var = this.f;
+        if (((mj) fz0Var.c) == null) {
+            v07 v07Var = this.a;
+            synchronized (v07Var) {
+                a = ((kd3) v07Var.d).c.a();
+                ((HashMap) v07Var.b).put(a, (wk8) v07Var.c);
+                jd3 jd3Var = (jd3) ((kd3) v07Var.d).o.get((wk8) v07Var.c);
+                if (jd3Var != null) {
+                    jd3Var.a();
+                }
+            }
+            fz0 fz0Var2 = new fz0(this.f.b, this.b);
+            fz0Var.c = a;
+            fz0Var.d = fz0Var2;
+        }
+        return Math.min(i, (int) (this.f.b - this.g));
     }
 }

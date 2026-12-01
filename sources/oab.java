@@ -1,28 +1,24 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes3.dex */
-public final class oab {
-    public int a;
-    public View b;
+public final class oab implements RequestDelegate {
+    public final /* synthetic */ long a;
+    public final /* synthetic */ shc b;
+    public final /* synthetic */ dbb c;
 
-    public oab() {
-        ConnectionsManager.generateClassGuid();
+    public oab(dbb dbbVar, long j, shc shcVar) {
+        this.c = dbbVar;
+        this.a = j;
+        this.b = shcVar;
     }
 
-    public final void a(long j, View view, mab mabVar) {
-        int i = wec.t0;
-        this.a = i;
-        this.b = view;
-        ef7 s1 = ef7.s1(i);
-        s1.O1().g0(j, true);
-        view.invalidate();
-        TL_stories.TL_stories_getPeerStories tL_stories_getPeerStories = new TL_stories.TL_stories_getPeerStories();
-        tL_stories_getPeerStories.peer = ef7.s1(this.a).j1(j);
-        ConnectionsManager.getInstance(this.a).sendRequest(tL_stories_getPeerStories, new bs2(this, j, view, mabVar, s1, (byte) 3));
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        gl.d3(new p59((Object) this, (Object) tLObject, this.a, (Object) this.b, (byte) 12));
     }
 }

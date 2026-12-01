@@ -1,97 +1,64 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.ui.Components.NumberTextView;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class gp1 extends AnimatorListenerAdapter {
-    public final /* synthetic */ bv1 a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ xpa c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ qu1 e;
-    public final /* synthetic */ boolean f;
-    public final /* synthetic */ cv1 h;
+public final /* synthetic */ class gp1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ov1 b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ TLObject d;
+    public final /* synthetic */ TLRPC.TL_error e;
+    public final /* synthetic */ int f;
+    public final /* synthetic */ a87 h;
+    public final /* synthetic */ TLRPC.TL_messages_getDiscussionMessage n;
+    public final /* synthetic */ TLRPC.Chat r;
+    public final /* synthetic */ int s;
+    public final /* synthetic */ a87 w;
 
-    public gp1(cv1 cv1Var, bv1 bv1Var, boolean z, xpa xpaVar, boolean z2, qu1 qu1Var, boolean z3) {
-        this.h = cv1Var;
-        this.a = bv1Var;
-        this.b = z;
-        this.c = xpaVar;
-        this.d = z2;
-        this.e = qu1Var;
-        this.f = z3;
+    public /* synthetic */ gp1(ov1 ov1Var, int i, TLObject tLObject, TLRPC.TL_error tL_error, int i2, a87 a87Var, TLRPC.TL_messages_getDiscussionMessage tL_messages_getDiscussionMessage, TLRPC.Chat chat, int i3, a87 a87Var2, byte b) {
+        this.a = b;
+        this.b = ov1Var;
+        this.c = i;
+        this.d = tLObject;
+        this.e = tL_error;
+        this.f = i2;
+        this.h = a87Var;
+        this.n = tL_messages_getDiscussionMessage;
+        this.r = chat;
+        this.s = i3;
+        this.w = a87Var2;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        cv1 cv1Var = this.h;
-        bv1[] bv1VarArr = cv1Var.R2;
-        xpa[] xpaVarArr = cv1Var.S2;
-        de0[] de0VarArr = cv1Var.Q2;
-        Object tag = cv1Var.U2.getTag();
-        NumberTextView numberTextView = cv1Var.U2;
-        if (tag != null) {
-            numberTextView.setVisibility(4);
-            int a7 = cv1Var.a7();
-            cv1Var.U2.a(Math.min(a7 - 1, Math.max(1, a7 - cv1Var.a5[0])), false);
-        } else {
-            numberTextView.setAlpha(1.0f);
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                ov1 ov1Var = this.b;
+                ov1Var.y6(new gp1(ov1Var, this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w, (byte) 1));
+                break;
+            default:
+                ov1 ov1Var2 = this.b;
+                if (this.c == ov1Var2.ed) {
+                    ov1Var2.gd = -1;
+                    TLObject tLObject = this.d;
+                    if (tLObject == null) {
+                        if ("CHANNEL_PRIVATE".equals(this.e.text)) {
+                            fg7.f5(ve6.M0(2131752411, null), ov1Var2);
+                            ov1Var2.hd = 0;
+                            ov1Var2.id = false;
+                            ov1Var2.A0.l1();
+                            break;
+                        }
+                    } else {
+                        ov1Var2.ld = (TLRPC.messages_Messages) tLObject;
+                    }
+                    ov1Var2.Oa(ov1Var2.kd, ov1Var2.ld, this.f, this.h, this.n, this.r, this.s, this.w);
+                    break;
+                }
+                break;
         }
-        cv1Var.U2.setTranslationY(0.0f);
-        xpaVarArr[0].setTranslationX(0.0f);
-        xpaVarArr[1].setTranslationX(0.0f);
-        cv1Var.U2.setTranslationX(cv1Var.V2 + 0.0f);
-        bv1 bv1Var = this.a;
-        bv1Var.setTranslationY(0.0f);
-        xpa xpaVar = this.c;
-        if (!this.b) {
-            bv1Var.setTranslationY(0.0f);
-            xpaVar.setTranslationY(0.0f);
-        }
-        boolean z = this.d;
-        qu1 qu1Var = this.e;
-        if (!z) {
-            qu1Var.setTranslationY(0.0f);
-        }
-        bv1VarArr[0].setTranslationX(0.0f);
-        bv1VarArr[1].setTranslationX(0.0f);
-        de0VarArr[1].setAlpha(1.0f);
-        de0VarArr[1].setScaleX(1.0f);
-        de0VarArr[1].setScaleY(1.0f);
-        de0VarArr[0].setAlpha(1.0f);
-        de0VarArr[0].setScaleX(1.0f);
-        de0VarArr[0].setScaleY(1.0f);
-        xpa xpaVar2 = xpaVarArr[0];
-        xpaVarArr[1] = xpaVar2;
-        xpaVarArr[0] = xpaVar;
-        xpaVar2.setVisibility(4);
-        qu1[] qu1VarArr = cv1Var.T2;
-        qu1 qu1Var2 = qu1VarArr[0];
-        qu1VarArr[1] = qu1Var2;
-        qu1VarArr[0] = qu1Var;
-        qu1Var2.setVisibility(4);
-        bv1 bv1Var2 = bv1VarArr[0];
-        if (bv1Var != bv1Var2) {
-            bv1VarArr[1] = bv1Var2;
-            bv1VarArr[0] = bv1Var;
-            bv1Var2.setVisibility(4);
-        }
-        if (this.f) {
-            de0VarArr[1].setImageBitmap(null);
-            de0VarArr[1].setVisibility(4);
-        }
-        de0 de0Var = de0VarArr[1];
-        de0 de0Var2 = de0VarArr[0];
-        de0VarArr[1] = de0Var2;
-        de0VarArr[0] = de0Var;
-        de0Var2.setAlpha(1.0f);
-        de0VarArr[1].setScaleX(1.0f);
-        de0VarArr[1].setScaleY(1.0f);
-        de0VarArr[1].setVisibility(4);
-        cv1Var.W2[0] = null;
-        cv1Var.P2 = false;
     }
 }

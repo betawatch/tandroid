@@ -1,304 +1,126 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ValueAnimator;
-import android.app.Activity;
 import android.content.Context;
-import android.text.TextUtils;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 import android.view.MotionEvent;
-import android.view.ViewConfiguration;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public class ov5 extends vfc implements hq7 {
-    public final ik6 N1;
-    public final nv5 O1;
-    public final yc P1;
-    public final kv5 Q1;
-    public int R1;
-    public int S1;
-    public int T1;
-    public int U1;
-    public int V1;
-    public int W1;
-    public AnimatorSet X1;
-    public final ArrayList Y1;
-    public final ik6 Z1;
-    public boolean a2;
-    public float b2;
-    public ValueAnimator c2;
-    public bf5 d2;
-    public int e2;
-    public ne5 f2;
-    public yu3 g2;
-    public ArrayList h2;
-    public int i2;
-    public final float j2;
-    public final e k2;
-    public final g6 l2;
-    public int m2;
-    public final br4 n2;
-    public int o2;
-    public final long p2;
-    public boolean q2;
-    public float r2;
-    public boolean s2;
-    public TLRPC.TL_chatInviteExported t2;
+public final class ov5 extends FrameLayout {
+    public final RectF a;
+    public boolean b;
+    public Boolean c;
+    public final /* synthetic */ dw5 d;
 
-    public ov5(Context context, int i, ik6 ik6Var, long j, e eVar, trb trbVar) {
-        super(i, trbVar, context);
-        this.Y1 = new ArrayList();
-        this.Z1 = new ik6();
-        this.b2 = 0.0f;
-        this.l2 = new g6(this, (byte) 7);
-        this.N1 = ik6Var;
-        this.A1 = false;
-        this.k2 = eVar;
-        this.p2 = j;
-        J();
-        this.v1.L.setHint(xd6.M0(2131745490, null));
-        this.j2 = ViewConfiguration.get(context).getScaledTouchSlop();
-        kv5 kv5Var = new kv5(this);
-        this.Q1 = kv5Var;
-        this.o1 = kv5Var;
-        yz9 yz9Var = this.n1;
-        iv5 iv5Var = new iv5(this);
-        this.p1 = iv5Var;
-        yz9Var.setAdapter(iv5Var);
-        this.t1.e(false, false);
-        this.t1.setVisibility(8);
-        ArrayList arrayList = wv2.r(i).f0;
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            TLRPC.User X1 = ef7.s1(this.a).X1(Long.valueOf(((TLRPC.TL_contact) arrayList.get(i2)).user_id));
-            if (X1 != null && !X1.self && !X1.deleted) {
-                this.Y1.add(X1);
-            }
-        }
-        nv5 nv5Var = new nv5(this, context);
-        this.O1 = nv5Var;
-        this.n1.setOnItemClickListener(new rg1(this, j, eVar, ik6Var, context));
-        yz9 yz9Var2 = this.n1;
-        hv5 hv5Var = new hv5();
-        hv5Var.o = v43.f;
-        hv5Var.e = (short) 150;
-        hv5Var.c = (short) 150;
-        hv5Var.d = (short) 150;
-        this.f0 = false;
-        yz9Var2.setItemAnimator(hv5Var);
-        P0();
-        yc ycVar = new yc(this, context, (byte) 3);
-        this.P1 = ycVar;
-        ycVar.setVisibility(8);
-        ycVar.setClipChildren(false);
-        ycVar.addView(nv5Var);
-        this.b.addView(ycVar);
-        br4 br4Var = new br4(trbVar, context, false);
-        this.n2 = br4Var;
-        br4Var.setImageResource(R.drawable.floating_check);
-        br4Var.setOnClickListener(new dg(this, context, j, (byte) 4));
-        br4Var.e(false, false);
-        br4Var.setContentDescription(xd6.M0(2131747973, null));
-        this.b.addView(br4Var, br4.b());
-        ((ViewGroup.MarginLayoutParams) this.t1.getLayoutParams()).topMargin = hl.M(20.0f);
-        ((ViewGroup.MarginLayoutParams) this.t1.getLayoutParams()).leftMargin = hl.M(4.0f);
-        ((ViewGroup.MarginLayoutParams) this.t1.getLayoutParams()).rightMargin = hl.M(4.0f);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ov5(dw5 dw5Var, Context context) {
+        super(context);
+        this.d = dw5Var;
+        this.a = new RectF();
     }
 
-    @Override // vfc
-    public final tfc E0(Context context) {
-        return new gv5(this, context);
-    }
-
-    @Override // vfc
-    public final void F0(MotionEvent motionEvent, l7 l7Var) {
-        e eVar;
-        if (motionEvent.getAction() == 0) {
-            this.r2 = this.x1;
-            return;
-        }
-        if (motionEvent.getAction() != 1 || Math.abs(this.x1 - this.r2) >= this.j2 || this.q2) {
-            return;
-        }
-        Activity X = hl.X(getContext());
-        if (X instanceof LaunchActivity) {
-            LaunchActivity launchActivity = (LaunchActivity) X;
-            eVar = (e) launchActivity.N().getFragmentStack().get(launchActivity.N().getFragmentStack().size() - 1);
-        } else {
-            eVar = null;
-        }
-        if (eVar instanceof cv1) {
-            boolean da = ((cv1) eVar).da();
-            this.q2 = true;
-            hl.e3(new qi5(this, l7Var, (byte) 13), da ? 200L : 0L);
-        } else {
-            this.q2 = true;
-            w0(true);
-            l7Var.requestFocus();
-            hl.d3(new fv5(l7Var, (byte) 0));
-        }
-    }
-
-    @Override // nx0
-    public final void H() {
-        super.H();
-        if (this.q2) {
-            Activity X = hl.X(getContext());
-            if (X instanceof LaunchActivity) {
-                LaunchActivity launchActivity = (LaunchActivity) X;
-                e eVar = (e) launchActivity.N().getFragmentStack().get(launchActivity.N().getFragmentStack().size() - 1);
-                if (eVar instanceof cv1) {
-                    ((cv1) eVar).ha(true, true);
-                }
-            }
-        }
-    }
-
-    @Override // vfc
-    public final void H0(String str) {
-        kv5 kv5Var = this.Q1;
-        if (kv5Var.h != null) {
-            Utilities.g.a(kv5Var.h);
-            kv5Var.h = null;
-        }
-        kv5Var.c.clear();
-        kv5Var.d.clear();
-        kv5Var.e.f(null, null);
-        kv5Var.e.g(null, true, false, false, false, 0L, false, 0, 0);
-        kv5Var.f();
-        boolean isEmpty = TextUtils.isEmpty(str);
-        yz9 yz9Var = kv5Var.n.n1;
-        if (isEmpty) {
-            xa9 adapter = yz9Var.getAdapter();
-            ov5 ov5Var = kv5Var.n;
-            qa9 qa9Var = ov5Var.p1;
-            if (adapter != qa9Var) {
-                ov5Var.n1.setAdapter(qa9Var);
-                return;
-            }
-            return;
-        }
-        xa9 adapter2 = yz9Var.getAdapter();
-        ov5 ov5Var2 = kv5Var.n;
-        qa9 qa9Var2 = ov5Var2.o1;
-        if (adapter2 != qa9Var2) {
-            ov5Var2.n1.setAdapter(qa9Var2);
-        }
-        kv5Var.n.t1.e(true, false);
-        gp3 gp3Var = Utilities.g;
-        jv5 jv5Var = new jv5(kv5Var, str, (byte) 0);
-        kv5Var.h = jv5Var;
-        gp3Var.d(jv5Var, 300L);
-    }
-
-    public boolean N0() {
-        return true;
-    }
-
-    public final void O0(boolean z) {
-        boolean z2 = true;
-        boolean z3 = this.Z1.m() > 0;
-        if (this.a2 != z3) {
-            ValueAnimator valueAnimator = this.c2;
-            if (valueAnimator != null) {
-                valueAnimator.removeAllListeners();
-                this.c2.cancel();
-            }
-            this.a2 = z3;
-            yc ycVar = this.P1;
-            if (z3) {
-                ycVar.setVisibility(0);
-            }
-            if (z) {
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(this.b2, z3 ? 1.0f : 0.0f);
-                this.c2 = ofFloat;
-                ofFloat.addUpdateListener(new gi4((Object) this, (byte) 13));
-                this.c2.addListener(new jg4((byte) 9, this, z3));
-                this.c2.setDuration(150L);
-                this.c2.start();
-            } else {
-                this.b2 = z3 ? 1.0f : 0.0f;
-                this.b.invalidate();
-                if (!z3) {
-                    ycVar.setVisibility(8);
-                }
-            }
-            if (!this.a2 && this.g2 == null) {
-                z2 = false;
-            }
-            this.n2.e(z2, z);
-        }
-    }
-
-    public final void P0() {
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
         int i;
-        this.S1 = -1;
-        this.T1 = -1;
-        this.R1 = -1;
-        this.U1 = -1;
-        boolean z = true;
-        this.W1 = 1;
-        if (this.g2 == null) {
-            ef7 s1 = ef7.s1(this.a);
-            long j = this.p2;
-            TLRPC.Chat M0 = s1.M0(Long.valueOf(j));
-            TLRPC.ChatFull N0 = ef7.s1(this.a).N0(j);
-            if ((M0 == null || TextUtils.isEmpty(gd2.K(M0, false))) && (N0 == null || N0.exported_invite == null)) {
-                z = N0();
-            }
-            if (z) {
-                int i2 = this.W1;
-                this.W1 = i2 + 1;
-                this.R1 = i2;
-            }
-            ArrayList arrayList = this.Y1;
-            int size = arrayList.size();
-            int i3 = this.W1;
-            if (size != 0) {
-                this.S1 = i3;
-                i = arrayList.size() + i3;
-                this.W1 = i;
-                this.T1 = i;
+        float f;
+        dw5 dw5Var = this.d;
+        int M = (dw5Var.P1 - dw5Var.r0) - gl.M(8.0f);
+        int M2 = gl.M(36.0f) + getMeasuredHeight();
+        int i2 = dw5Var.r0;
+        int i3 = gl.m;
+        int i4 = M + i3;
+        int i5 = (M2 + i2) - i3;
+        if (this.b) {
+            int i6 = i3 << 1;
+            if (i4 + i2 < i6) {
+                int min = Math.min(i3, (i6 - i4) - i2);
+                i4 -= min;
+                i5 += min;
+                f = 1.0f - Math.min(1.0f, (min << 1) / gl.m);
             } else {
-                i = i3 + 1;
-                this.W1 = i;
-                this.U1 = i3;
+                f = 1.0f;
             }
+            int i7 = dw5Var.r0;
+            int i8 = i4 + i7;
+            int i9 = gl.m;
+            i = i8 < i9 ? Math.min(i9, (i9 - i4) - i7) : 0;
         } else {
-            int size2 = this.h2.size();
-            int i4 = this.W1;
-            if (size2 != 0) {
-                this.S1 = i4;
-                i = this.h2.size() + i4;
-                this.W1 = i;
-                this.T1 = i;
-            } else {
-                i = i4 + 1;
-                this.W1 = i;
-                this.U1 = i4;
+            i = 0;
+            f = 1.0f;
+        }
+        dw5Var.q0.setBounds(0, i4, getMeasuredWidth(), gl.M(10.0f) + i5 + gl.n);
+        dw5Var.q0.draw(canvas);
+        if (f != 1.0f) {
+            ctb.s0.setColor(ctb.w0(null, ctb.h5, false));
+            float f2 = dw5Var.s0;
+            float f3 = dw5Var.r0 + i4;
+            float measuredWidth = getMeasuredWidth() - dw5Var.s0;
+            float M3 = gl.M(24.0f) + dw5Var.r0 + i4;
+            RectF rectF = this.a;
+            rectF.set(f2, f3, measuredWidth, M3);
+            canvas.drawRoundRect(rectF, gl.M(12.0f) * f, gl.M(12.0f) * f, ctb.s0);
+        }
+        if (i > 0) {
+            ctb.s0.setColor(ctb.w0(null, ctb.h5, false));
+            canvas.drawRect(dw5Var.s0, gl.m - i, getMeasuredWidth() - dw5Var.s0, gl.m, ctb.s0);
+        }
+        boolean z = i > gl.m / 2;
+        Boolean bool = this.c;
+        if (bool == null || bool.booleanValue() != z) {
+            boolean z2 = gl.B(ctb.v0(ctb.h5, dw5Var.H0)) > 0.721f;
+            boolean z3 = gl.B(ctb.v(ctb.v0(ctb.s8, dw5Var.H0), 855638016)) > 0.721f;
+            this.c = Boolean.valueOf(z);
+            if (!z) {
+                z2 = z3;
+            }
+            gl.o3(dw5Var.getWindow(), z2);
+        }
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            dw5 dw5Var = this.d;
+            if (dw5Var.P1 != 0 && motionEvent.getY() < dw5Var.P1) {
+                dw5Var.dismiss();
+                return true;
             }
         }
-        this.W1 = i + 1;
-        this.V1 = i;
+        return super.onInterceptTouchEvent(motionEvent);
     }
 
-    @Override // hq7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == lq7.r && this.g2 != null && this.h2.isEmpty()) {
-            this.h2 = new ArrayList(ef7.s1(this.a).F);
-            this.p1.f();
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.d.D0();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i2);
+        dw5 dw5Var = this.d;
+        dw5Var.Q1 = true;
+        int i3 = dw5Var.s0;
+        setPadding(i3, gl.m, i3, 0);
+        dw5Var.Q1 = false;
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
+        this.b = true;
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return !this.d.I && super.onTouchEvent(motionEvent);
+    }
+
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.d.Q1) {
+            return;
         }
-    }
-
-    @Override // vfc, nx0, android.app.Dialog, android.content.DialogInterface, ag0
-    public final void dismiss() {
-        super.dismiss();
-        lq7.f(this.a).n(this, lq7.r);
+        super.requestLayout();
     }
 }

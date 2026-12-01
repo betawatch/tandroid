@@ -1,84 +1,46 @@
 // default package
 
-import android.util.Property;
+import android.view.KeyEvent;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class tw1 extends Property {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ChatActivityEnterView b;
+public final /* synthetic */ class tw1 implements wq0, ed, ev3, k8 {
+    public final /* synthetic */ ChatActivityEnterView a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tw1(ChatActivityEnterView chatActivityEnterView, byte b) {
-        super(Float.class, "attach_scale");
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = chatActivityEnterView;
-                super(Float.class, "emoji_button_alpha");
-                break;
-            case 2:
-                this.b = chatActivityEnterView;
-                super(Float.class, "attach_layout_translation_x");
-                break;
-            case 3:
-                this.b = chatActivityEnterView;
-                super(Float.class, "message_text_translation_x");
-                break;
-            case 4:
-                this.b = chatActivityEnterView;
-                super(Float.class, "emoji_button_scale");
-                break;
-            default:
-                this.b = chatActivityEnterView;
-                break;
+    public /* synthetic */ tw1(ChatActivityEnterView chatActivityEnterView) {
+        this.a = chatActivityEnterView;
+    }
+
+    @Override // ev3
+    public final void e() {
+        int i = ChatActivityEnterView.X7;
+        ChatActivityEnterView chatActivityEnterView = this.a;
+        chatActivityEnterView.F0.f();
+        mz1 mz1Var = chatActivityEnterView.O3;
+        if (mz1Var != null) {
+            mz1Var.c1(chatActivityEnterView.F0.getTextToUse());
         }
     }
 
-    @Override // android.util.Property
-    public final Object get(Object obj) {
-        byte b = this.a;
-        ChatActivityEnterView chatActivityEnterView = this.b;
-        switch (b) {
-            case 0:
-                return Float.valueOf(chatActivityEnterView.F);
-            case 1:
-                return Float.valueOf(chatActivityEnterView.n);
-            case 2:
-                return Float.valueOf(chatActivityEnterView.y);
-            case 3:
-                return Float.valueOf(chatActivityEnterView.H);
-            default:
-                return Float.valueOf(chatActivityEnterView.h);
+    @Override // k8
+    public final void n(KeyEvent keyEvent) {
+        ChatActivityEnterView chatActivityEnterView;
+        cy1 cy1Var;
+        int i = ChatActivityEnterView.X7;
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (cy1Var = (chatActivityEnterView = this.a).O0) != null && cy1Var.isShowing()) {
+            chatActivityEnterView.O0.dismiss();
         }
     }
 
-    @Override // android.util.Property
-    public final void set(Object obj, Object obj2) {
-        byte b = this.a;
-        ChatActivityEnterView chatActivityEnterView = this.b;
-        switch (b) {
-            case 0:
-                chatActivityEnterView.F = ((Float) obj2).floatValue();
-                chatActivityEnterView.s2();
-                break;
-            case 1:
-                chatActivityEnterView.n = ((Float) obj2).floatValue();
-                chatActivityEnterView.x2();
-                break;
-            case 2:
-                chatActivityEnterView.y = ((Float) obj2).floatValue();
-                chatActivityEnterView.s2();
-                break;
-            case 3:
-                chatActivityEnterView.H = ((Float) obj2).floatValue();
-                chatActivityEnterView.B2();
-                break;
-            default:
-                chatActivityEnterView.h = ((Float) obj2).floatValue();
-                chatActivityEnterView.x2();
-                break;
+    @Override // ed
+    public final void r(hd hdVar, int i) {
+        int i2 = ChatActivityEnterView.X7;
+        ChatActivityEnterView chatActivityEnterView = this.a;
+        chatActivityEnterView.U();
+        iy1 iy1Var = chatActivityEnterView.F0;
+        if (iy1Var != null) {
+            iy1Var.setText("");
         }
     }
 }

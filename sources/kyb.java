@@ -1,53 +1,71 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public enum kyb extends p0c {
-    public kyb() {
-        super("Data", 0);
+import android.os.Bundle;
+import android.view.View;
+import android.widget.LinearLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ProfileActivity;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class kyb implements View.OnClickListener {
+    public final /* synthetic */ k97 a;
+    public final /* synthetic */ ov1 b;
+    public final /* synthetic */ tb9 c;
+    public final /* synthetic */ LinearLayout d;
+    public final /* synthetic */ ix5 e;
+    public final /* synthetic */ ix5 f;
+    public final /* synthetic */ oyb h;
+
+    public kyb(oyb oybVar, k97 k97Var, ov1 ov1Var, tb9 tb9Var, LinearLayout linearLayout, ix5 ix5Var, ix5 ix5Var2) {
+        this.h = oybVar;
+        this.a = k97Var;
+        this.b = ov1Var;
+        this.c = tb9Var;
+        this.d = linearLayout;
+        this.e = ix5Var;
+        this.f = ix5Var2;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:19:0x002f, code lost:
-    
-        r6 = kk1.c(r3, r8.h, r0, r4 - r0);
-     */
-    @Override // p0c
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void c(zxb zxbVar, kk1 kk1Var) {
-        char c;
-        char i = kk1Var.i();
-        if (i == 0) {
-            zxbVar.m(this);
-            zxbVar.f(kk1Var.d());
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        k97 k97Var = this.a;
+        ArrayList arrayList = k97Var.b;
+        ArrayList arrayList2 = k97Var.c;
+        if (arrayList2.isEmpty()) {
             return;
         }
-        if (i == '&') {
-            zxbVar.a(p0c.b);
-            return;
-        }
-        if (i == '<') {
-            zxbVar.a(p0c.h);
-            return;
-        }
-        if (i == 65535) {
-            zxbVar.g(new rxb());
-            return;
-        }
-        kk1Var.b();
-        int i2 = kk1Var.e;
-        int i3 = kk1Var.c;
-        char[] cArr = kk1Var.a;
-        while (true) {
-            int i4 = kk1Var.e;
-            if (i4 >= i3 || (c = cArr[i4]) == '&' || c == '<' || c == 0) {
-                break;
-            } else {
-                kk1Var.e = i4 + 1;
+        int size = arrayList2.size();
+        oyb oybVar = this.h;
+        ov1 ov1Var = this.b;
+        if (size == 1 && (arrayList.size() <= 0 || ((Integer) arrayList.get(0)).intValue() <= 0)) {
+            TLObject tLObject = (TLObject) arrayList2.get(0);
+            if (tLObject == null) {
+                return;
             }
+            Bundle bundle = new Bundle();
+            if (tLObject instanceof TLRPC.User) {
+                bundle.putLong("user_id", ((TLRPC.User) tLObject).id);
+            } else if (tLObject instanceof TLRPC.Chat) {
+                bundle.putLong("chat_id", ((TLRPC.Chat) tLObject).id);
+            }
+            ov1Var.presentFragment(new ProfileActivity(bundle, null));
+            oybVar.b(false);
+            return;
         }
-        String str = "";
-        zxbVar.h(str);
+        if (vja.Y0 > 0 && ov1Var.m1.getKeyboardHeight() < gl.M(20.0f)) {
+            h31 t = new p31(a21.a(oybVar.getContext()), oybVar.a).t(gl.T2(ve6.M0(2131748234, null)), null);
+            ov1Var.C1 = t;
+            t.j = 4000;
+            t.j();
+            vja.P(vja.Y0 - 1);
+        }
+        tb9 tb9Var = this.c;
+        tb9Var.requestLayout();
+        this.d.requestLayout();
+        tb9Var.getAdapter().f();
+        this.e.N(this.f);
     }
 }

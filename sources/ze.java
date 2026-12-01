@@ -1,45 +1,91 @@
 // default package
 
-import android.content.Intent;
-import android.net.Uri;
-import org.telegram.ui.ActionBar.e;
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ze implements fd {
+public final /* synthetic */ class ze implements TextView.OnEditorActionListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ e c;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ hd[] c;
+    public final /* synthetic */ View d;
+    public final /* synthetic */ EditTextBoldCursor e;
+    public final /* synthetic */ Object f;
 
-    public /* synthetic */ ze(byte b, String str, e eVar) {
+    public /* synthetic */ ze(EditTextBoldCursor editTextBoldCursor, int i, Object obj, hd[] hdVarArr, View view, byte b) {
         this.a = b;
-        this.b = str;
-        this.c = eVar;
+        this.e = editTextBoldCursor;
+        this.b = i;
+        this.f = obj;
+        this.c = hdVarArr;
+        this.d = view;
     }
 
-    @Override // fd
-    public final void u(id idVar, int i) {
+    @Override // android.widget.TextView.OnEditorActionListener
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
         byte b = this.a;
-        e eVar = this.c;
-        String str = this.b;
+        View view = this.d;
+        hd[] hdVarArr = this.c;
+        Object obj = this.f;
+        int i2 = this.b;
+        EditTextBoldCursor editTextBoldCursor = this.e;
         switch (b) {
             case 0:
-                try {
-                    Intent intent = new Intent("android.intent.action.VIEW", Uri.fromParts("sms", str, null));
-                    intent.putExtra("sms_body", wv2.r(eVar.getCurrentAccount()).s(1));
-                    eVar.getParentActivity().startActivityForResult(intent, 500);
+                hj hjVar = (hj) editTextBoldCursor;
+                ti7 ti7Var = (ti7) obj;
+                if (i == 6) {
+                    String obj2 = hjVar.getText().toString();
+                    if (obj2.length() > i2) {
+                        gl.A3(hjVar);
+                    } else {
+                        ti7Var.a(obj2);
+                        hd hdVar = hdVarArr[0];
+                        if (hdVar != null) {
+                            hdVar.dismiss();
+                        }
+                        if (view != null) {
+                            view.requestFocus();
+                        }
+                    }
                     break;
-                } catch (Exception e) {
-                    ed4.g(e, true);
-                    return;
                 }
+                break;
             default:
-                try {
-                    eVar.getParentActivity().startActivityForResult(new Intent("android.intent.action.VIEW", Uri.parse("market://details?id=" + str)), 500);
+                w41 w41Var = (w41) editTextBoldCursor;
+                TL_account.TL_businessChatLink tL_businessChatLink = (TL_account.TL_businessChatLink) obj;
+                if (i == 6) {
+                    String obj3 = w41Var.getText().toString();
+                    if (obj3.length() > 32) {
+                        gl.A3(w41Var);
+                    } else {
+                        d51 d = d51.d(i2);
+                        TL_account.TL_businessChatLink c = d.c(tL_businessChatLink.link);
+                        if (c != null) {
+                            TL_account.TL_inputBusinessChatLink tL_inputBusinessChatLink = new TL_account.TL_inputBusinessChatLink();
+                            tL_inputBusinessChatLink.message = c.message;
+                            tL_inputBusinessChatLink.entities = c.entities;
+                            tL_inputBusinessChatLink.title = obj3;
+                            d.b(c, tL_inputBusinessChatLink, null);
+                        }
+                        hd hdVar2 = hdVarArr[0];
+                        if (hdVar2 != null) {
+                            hdVar2.dismiss();
+                        }
+                        if (hdVarArr[0] == z41.e) {
+                            z41.e = null;
+                        }
+                        if (view != null) {
+                            view.requestFocus();
+                        }
+                    }
                     break;
-                } catch (Exception e2) {
-                    ed4.g(e2, true);
                 }
+                break;
         }
+        return false;
     }
 }

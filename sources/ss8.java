@@ -1,83 +1,46 @@
 // default package
 
-import android.content.ClipData;
-import android.content.ClipboardManager;
-import android.content.Intent;
-import android.graphics.RectF;
-import android.net.Uri;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ss8 implements Runnable {
+public final /* synthetic */ class ss8 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ProfileActivity b;
-    public final /* synthetic */ TLRPC.User c;
+    public final /* synthetic */ xs8 b;
 
-    public /* synthetic */ ss8(ProfileActivity profileActivity, TLRPC.User user, byte b) {
+    public /* synthetic */ ss8(xs8 xs8Var, byte b) {
         this.a = b;
-        this.b = profileActivity;
-        this.c = user;
+        this.b = xs8Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        xs8 xs8Var = this.b;
+        switch (b) {
             case 0:
-                ProfileActivity profileActivity = this.b;
-                TLRPC.User user = this.c;
-                RectF rectF = ProfileActivity.Z6;
-                profileActivity.presentFragment(cv1.fa(user.id));
+                xs8Var.G = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xs8Var.invalidate();
                 break;
             case 1:
-                ProfileActivity profileActivity2 = this.b;
-                TLRPC.User user2 = this.c;
-                RectF rectF2 = ProfileActivity.Z6;
-                if (profileActivity2.getParentActivity() != null) {
-                    TLRPC.UserFull userFull = profileActivity2.w2;
-                    yoc.m(user2, false, userFull != null && userFull.video_calls_available, profileActivity2.getParentActivity(), profileActivity2.w2, profileActivity2.getAccountInstance());
-                    break;
-                }
+                xs8Var.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float M = xs8Var.J + gl.M(28.0f);
+                float M2 = xs8Var.K + gl.M(52.0f);
+                float f = xs8Var.E;
+                xs8Var.H = M - (M * f);
+                xs8Var.I = M2 - (f * M2);
+                xs8Var.invalidate();
                 break;
             case 2:
-                ProfileActivity profileActivity3 = this.b;
-                TLRPC.User user3 = this.c;
-                RectF rectF3 = ProfileActivity.Z6;
-                if (profileActivity3.getParentActivity() != null) {
-                    TLRPC.UserFull userFull2 = profileActivity3.w2;
-                    yoc.m(user3, true, userFull2 != null && userFull2.video_calls_available, profileActivity3.getParentActivity(), profileActivity3.w2, profileActivity3.getAccountInstance());
-                    break;
-                }
+                xs8Var.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                int M3 = (gl.q.x - gl.M(36.0f)) - gl.M(52.0f);
+                vs8 vs8Var = xs8Var.c;
+                vs8Var.getLayoutParams().width = gl.M(52.0f) + ((int) (M3 * xs8Var.F));
+                vs8Var.requestLayout();
                 break;
-            case 3:
-                ProfileActivity profileActivity4 = this.b;
-                TLRPC.User user4 = this.c;
-                RectF rectF4 = ProfileActivity.Z6;
-                try {
-                    Intent intent = new Intent("android.intent.action.DIAL", Uri.parse("tel:+" + user4.phone));
-                    intent.addFlags(TLObject.FLAG_28);
-                    profileActivity4.getParentActivity().startActivityForResult(intent, 500);
-                    break;
-                } catch (Exception e) {
-                    ed4.g(e, true);
-                    return;
-                }
             default:
-                ProfileActivity profileActivity5 = this.b;
-                TLRPC.User user5 = this.c;
-                RectF rectF5 = ProfileActivity.Z6;
-                try {
-                    ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", "+" + user5.phone));
-                    if (hl.D3()) {
-                        e31.b0(profileActivity5).i(xd6.M0(2131747014, null)).j();
-                        break;
-                    }
-                } catch (Exception e2) {
-                    ed4.g(e2, true);
-                }
+                xs8Var.s = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xs8Var.e();
                 break;
         }
     }

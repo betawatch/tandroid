@@ -1,158 +1,55 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.os.Looper;
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-import com.google.android.gms.identitycredentials.GetCredentialRequest;
-import com.google.android.gms.location.LocationRequest;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import java.util.Arrays;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.Layout;
+import android.text.Spanned;
+import android.text.TextPaint;
+import android.text.style.LeadingMarginSpan;
+import android.text.style.LineHeightSpan;
+import android.text.style.MetricAffectingSpan;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class sb4 extends y15 implements y89 {
-    public static final zn l = new zn("Fido.FIDO2_API", new ut5(22), new xn());
-    public static final zn m = new zn("IdentityCredentials.API", new ut5(0), new xn());
-    public static final zn n = new zn("ClientNotification.API", new ut5(5), new xn());
-    public static final zn o = new zn("ClientTelemetry.API", new ut5(6), new xn());
-    public static final zn p = new zn("ModuleInstall.API", new ut5(4), new xn());
-    public static final zn q = new zn("SmsRetriever.API", new ut5(11), new xn());
-    public static final zn r = new zn("LocationServices.API", new ut5(14), new xn());
-    public static final zn s = new zn("RecaptchaBase.API", new ut5(19), new xn());
-    public static final zn t = new zn("CloudMessaging.API", new ut5(17), new xn());
-    public static final zn u = new zn("CastApi.API", new ut5(20), new xn());
-    public static byte v = 1;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class sb4 extends MetricAffectingSpan implements LeadingMarginSpan, LineHeightSpan {
+    public final float a;
 
-    public sb4(Context context, x15 x15Var) {
-        super(context, b1d.a, a1d.a, x15Var);
+    public sb4(float f) {
+        this.a = f;
     }
 
-    public final Task f(bx7... bx7VarArr) {
-        boolean z = false;
-        r0f.a("Please provide at least one OptionalModuleApi.", bx7VarArr.length > 0);
-        for (bx7 bx7Var : bx7VarArr) {
-            r0f.i(bx7Var, "Requested API must not be null.");
-        }
-        fo b = fo.b(Arrays.asList(bx7VarArr), false);
-        if (b.a.isEmpty()) {
-            return Tasks.forResult(new gj7(0, true));
-        }
-        tnb b2 = unb.b();
-        b2.c = new l94[]{hnd.a};
-        b2.d = (char) 27301;
-        b2.b = false;
-        b2.a = new ylc(this, b, z, (byte) 6);
-        return e(0, b2.a());
-    }
-
-    public final Task g(GetCredentialRequest getCredentialRequest) {
-        tnb b = unb.b();
-        b.c = new l94[]{wnd.a};
-        b.a = new a8e((Object) getCredentialRequest, (byte) 4);
-        b.d = (char) 32701;
-        Task e = e(0, b.a());
-        e.getClass();
-        return e;
-    }
-
-    public final Intent h() {
-        int l2 = l();
-        int i = l2 - 1;
-        if (l2 == 0) {
-            throw null;
-        }
-        wn wnVar = this.e;
-        Context context = this.a;
-        if (i == 2) {
-            odd.a.a("getFallbackSignInIntent()", new Object[0]);
-            Intent a = odd.a(context, (GoogleSignInOptions) wnVar);
-            a.setAction("com.google.android.gms.auth.APPAUTH_SIGN_IN");
-            return a;
-        }
-        if (i == 3) {
-            return odd.a(context, (GoogleSignInOptions) wnVar);
-        }
-        odd.a.a("getNoImplementationSignInIntent()", new Object[0]);
-        Intent a2 = odd.a(context, (GoogleSignInOptions) wnVar);
-        a2.setAction("com.google.android.gms.auth.NO_IMPL");
-        return a2;
-    }
-
-    public final Task i(fob fobVar) {
-        tnb b = unb.b();
-        b.c = new l94[]{gnd.a};
-        b.b = false;
-        b.a = new es8(fobVar, (byte) 29);
-        return e(2, b.a());
-    }
-
-    public final void j(LocationRequest locationRequest, i25 i25Var, Looper looper) {
-        if (looper == null) {
-            looper = Looper.myLooper();
-            r0f.i(looper, "invalid null looper");
-        }
-        ga6 I = h44.I(looper, i25Var, i25.class.getSimpleName());
-        qx qxVar = new qx(this, I);
-        ylc ylcVar = new ylc(qxVar, locationRequest, false, (byte) 10);
-        vc9 vc9Var = new vc9();
-        vc9Var.e = true;
-        vc9Var.a = ylcVar;
-        vc9Var.b = qxVar;
-        vc9Var.c = I;
-        vc9Var.f = (short) 2436;
-        b(vc9Var.a());
-    }
-
-    public final Task k() {
-        BasePendingResult basePendingResult;
-        byte b = 0;
-        boolean z = l() == 3;
-        odd.a.a("Signing out", new Object[0]);
-        odd.b(this.a);
-        dbd dbdVar = this.i;
-        if (z) {
-            BasePendingResult y5bVar = new y5b(dbdVar, b);
-            y5bVar.a(Status.e);
-            basePendingResult = y5bVar;
-        } else {
-            mdd mddVar = new mdd(dbdVar, (byte) 0);
-            dbdVar.b.d(1, mddVar);
-            basePendingResult = mddVar;
-        }
-        return ild.a(basePendingResult, new jnf((byte) 29));
-    }
-
-    public final synchronized int l() {
-        byte b;
-        b = v;
-        if (b == 1) {
-            Context context = this.a;
-            z15 z15Var = z15.e;
-            int c = z15Var.c(context, 12451000);
-            if (c == 0) {
-                b = 4;
-                v = (byte) 4;
-            } else if (z15Var.a(c, context, null) != null || jt3.a(context, "com.google.android.gms.auth.api.fallback") == 0) {
-                b = 2;
-                v = (byte) 2;
-            } else {
-                b = 3;
-                v = (byte) 3;
+    @Override // android.text.style.LineHeightSpan
+    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
+        if (charSequence instanceof Spanned) {
+            Spanned spanned = (Spanned) charSequence;
+            if (i <= spanned.getSpanStart(this)) {
+                fontMetricsInt.ascent -= gl.M(10.0f);
+                fontMetricsInt.top -= gl.M(10.0f);
+            }
+            if (i2 >= spanned.getSpanEnd(this)) {
+                fontMetricsInt.descent = gl.M(10.0f) + fontMetricsInt.descent;
+                fontMetricsInt.bottom = gl.M(10.0f) + fontMetricsInt.bottom;
             }
         }
-        return b;
     }
 
-    public final Task m(String[] strArr) {
-        tnb b = unb.b();
-        b.a = new a8e(this, strArr);
-        b.c = new l94[]{rnd.b};
-        b.b = false;
-        b.d = (char) 8425;
-        return e(0, b.a());
+    @Override // android.text.style.LeadingMarginSpan
+    public final int getLeadingMargin(boolean z) {
+        return gl.M(2.0f);
+    }
+
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setTextSize(this.a);
+    }
+
+    @Override // android.text.style.MetricAffectingSpan
+    public final void updateMeasureState(TextPaint textPaint) {
+        textPaint.setTextSize(this.a);
+        textPaint.setTextScaleX(1.0f);
+    }
+
+    @Override // android.text.style.LeadingMarginSpan
+    public final void drawLeadingMargin(Canvas canvas, Paint paint, int i, int i2, int i3, int i4, int i5, CharSequence charSequence, int i6, int i7, boolean z, Layout layout) {
     }
 }

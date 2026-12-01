@@ -1,33 +1,37 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.os.IBinder;
+import android.os.IInterface;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class tgd extends c4 {
-    public static final Parcelable.Creator<tgd> CREATOR = new bed(20);
-    public final String a;
-    public final String b;
-    public final int c;
-    public final int d;
-
-    public tgd(int i, int i2, String str, String str2) {
-        this.a = str;
-        this.b = str2;
-        this.c = i;
-        this.d = i2;
+public final class tgd extends t25 {
+    @Override // sg0
+    public final /* bridge */ /* synthetic */ IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch");
+        return queryLocalInterface instanceof sfd ? (sfd) queryLocalInterface : new sfd(iBinder);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.l(parcel, 2, this.a);
-        u2f.l(parcel, 3, this.b);
-        u2f.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        u2f.q(parcel, 5, 4);
-        parcel.writeInt(this.d);
-        u2f.s(parcel, r);
+    @Override // sg0
+    public final int i() {
+        return 12600000;
+    }
+
+    @Override // sg0
+    public final String l() {
+        return "com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch";
+    }
+
+    @Override // sg0
+    public final String n() {
+        return "com.google.android.gms.icing.LIGHTWEIGHT_INDEX_SERVICE";
+    }
+
+    @Override // sg0
+    public final boolean x() {
+        return true;
     }
 }

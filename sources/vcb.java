@@ -1,199 +1,61 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.app.Activity;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes3.dex */
-public abstract class vcb extends FrameLayout implements rl4 {
-    public final ucb a;
-    public final FrameLayout b;
-    public final TextView c;
-    public final FrameLayout d;
-    public final TextView e;
-    public final FrameLayout f;
-    public final TextView h;
-    public float n;
-    public float r;
-    public int s;
-    public ValueAnimator w;
-    public ngc x;
-    public ngc y;
+public final class vcb extends TLObject {
+    public final TL_stories.StoryItem a;
+    public int b;
 
-    public vcb(Activity activity) {
-        super(activity);
-        ucb ucbVar = new ucb(this, activity);
-        this.a = ucbVar;
-        final byte b = 0;
-        ucbVar.setOrientation(0);
-        FrameLayout frameLayout = new FrameLayout(activity);
-        this.b = frameLayout;
-        TextView textView = new TextView(activity);
-        this.c = textView;
-        final byte b2 = 1;
-        textView.setTextSize(1, 14.0f);
-        textView.setTypeface(hl.o());
-        textView.setTextColor(-1);
-        textView.setText(xd6.M0(2131744277, null));
-        frameLayout.addView(textView, rwe.d(-2, -2.0f, 80, 16.0f, 0.0f, 16.0f, 7.0f));
-        ucbVar.addView(frameLayout, rwe.s(-2, -1, lq7.w1, 0.0f, 0.0f, 6.66f, 0.0f));
-        frameLayout.setOnClickListener(new View.OnClickListener(this) { // from class: tcb
-            public final /* synthetic */ vcb b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b3 = b;
-                vcb vcbVar = this.b;
-                switch (b3) {
-                    case 0:
-                        vcbVar.b(-1);
-                        break;
-                    case 1:
-                        vcbVar.b(0);
-                        break;
-                    default:
-                        vcbVar.b(1);
-                        break;
-                }
-            }
-        });
-        c3f.a(frameLayout);
-        FrameLayout frameLayout2 = new FrameLayout(activity);
-        this.d = frameLayout2;
-        TextView textView2 = new TextView(activity);
-        this.e = textView2;
-        textView2.setTextSize(1, 14.0f);
-        textView2.setTypeface(hl.o());
-        textView2.setTextColor(-1);
-        textView2.setText(xd6.M0(2131744231, null));
-        frameLayout2.addView(textView2, rwe.d(-2, -2.0f, 80, 16.0f, 0.0f, 16.0f, 7.0f));
-        ucbVar.addView(frameLayout2, rwe.s(-2, -1, lq7.w1, 0.0f, 0.0f, 6.66f, 0.0f));
-        frameLayout2.setOnClickListener(new View.OnClickListener(this) { // from class: tcb
-            public final /* synthetic */ vcb b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b3 = b2;
-                vcb vcbVar = this.b;
-                switch (b3) {
-                    case 0:
-                        vcbVar.b(-1);
-                        break;
-                    case 1:
-                        vcbVar.b(0);
-                        break;
-                    default:
-                        vcbVar.b(1);
-                        break;
-                }
-            }
-        });
-        c3f.a(frameLayout2);
-        FrameLayout frameLayout3 = new FrameLayout(activity);
-        this.f = frameLayout3;
-        TextView textView3 = new TextView(activity);
-        this.h = textView3;
-        textView3.setTextSize(1, 14.0f);
-        textView3.setTypeface(hl.o());
-        textView3.setTextColor(-1);
-        textView3.setText(xd6.M0(2131744096, null));
-        frameLayout3.addView(textView3, rwe.d(-2, -2.0f, 80, 16.0f, 0.0f, 16.0f, 7.0f));
-        ucbVar.addView(frameLayout3, rwe.t(-2, -1, lq7.w1, 0, 0, 0, 0));
-        final byte b3 = 2;
-        frameLayout3.setOnClickListener(new View.OnClickListener(this) { // from class: tcb
-            public final /* synthetic */ vcb b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b32 = b3;
-                vcb vcbVar = this.b;
-                switch (b32) {
-                    case 0:
-                        vcbVar.b(-1);
-                        break;
-                    case 1:
-                        vcbVar.b(0);
-                        break;
-                    default:
-                        vcbVar.b(1);
-                        break;
-                }
-            }
-        });
-        c3f.a(frameLayout3);
-        addView(ucbVar, rwe.e(-2, -1, lq7.x1));
+    public vcb(TL_stories.StoryItem storyItem) {
+        this.b = 0;
+        this.a = storyItem;
+        boolean z = storyItem.translated;
+        this.b = z ? 1 : 0;
+        int i = (z ? 1 : 0) + (storyItem.detectedLng != null ? 2 : 0);
+        this.b = i;
+        int i2 = i + (storyItem.translatedText != null ? 4 : 0);
+        this.b = i2;
+        this.b = i2 + (storyItem.translatedLng != null ? 8 : 0);
     }
 
-    public final void a(int i) {
-        if (this.s == i) {
-            return;
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(true);
+        this.b = readInt32;
+        boolean z2 = (readInt32 & 1) != 0;
+        TL_stories.StoryItem storyItem = this.a;
+        storyItem.translated = z2;
+        if ((readInt32 & 2) != 0) {
+            storyItem.detectedLng = inputSerializedData.readString(z);
         }
-        this.s = i;
-        ValueAnimator valueAnimator = this.w;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
+        if ((this.b & 4) != 0) {
+            storyItem.translatedText = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.r, i);
-        this.w = ofFloat;
-        ofFloat.addUpdateListener(new opa(this, (byte) 17));
-        this.w.setDuration(320L);
-        this.w.setInterpolator(v43.h);
-        this.w.start();
-    }
-
-    public final void b(int i) {
-        if (this.s != i) {
-            a(i);
-            ngc ngcVar = this.x;
-            if (ngcVar != null) {
-                ngcVar.a(Integer.valueOf(i));
-            }
+        if ((this.b & 8) != 0) {
+            storyItem.translatedLng = inputSerializedData.readString(z);
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (((neb) this).E.H()) {
-            return false;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1);
+        outputSerializedData.writeInt32(this.b);
+        int i = this.b & 2;
+        TL_stories.StoryItem storyItem = this.a;
+        if (i != 0) {
+            outputSerializedData.writeString(storyItem.detectedLng);
         }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override // android.view.View, rl4
-    public final void invalidate() {
-        super.invalidate();
-        this.a.invalidate();
-    }
-
-    @Override // rl4
-    public void setInvert(float f) {
-        this.n = f;
-        this.c.setTextColor(fn2.f(f, -1, -16777216));
-        this.e.setTextColor(fn2.f(f, -1, -16777216));
-        this.h.setTextColor(fn2.f(f, -1, -16777216));
-    }
-
-    public void setOnSwitchModeListener(ngc ngcVar) {
-        this.x = ngcVar;
-    }
-
-    public void setOnSwitchingModeListener(ngc ngcVar) {
-        this.y = ngcVar;
+        if ((this.b & 4) != 0) {
+            storyItem.translatedText.serializeToStream(outputSerializedData);
+        }
+        if ((this.b & 8) != 0) {
+            outputSerializedData.writeString(storyItem.translatedLng);
+        }
     }
 }

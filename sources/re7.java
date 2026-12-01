@@ -1,42 +1,47 @@
 // default package
 
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.SerializedData;
+import android.app.Activity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class re7 {
-    public final String a;
-    public final String[] b;
-    public final String c;
-    public int d;
+public final /* synthetic */ class re7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Activity b;
+    public final /* synthetic */ hd c;
 
-    public re7(String str, String[] strArr, String str2) {
-        this.a = str;
-        this.b = strArr;
-        this.c = str2;
+    public /* synthetic */ re7(Activity activity, hd hdVar, byte b) {
+        this.a = b;
+        this.b = activity;
+        this.c = hdVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof re7) {
-            return this.a.equals(((re7) obj).a);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        hd hdVar = this.c;
+        Activity activity = this.b;
+        switch (b) {
+            case 0:
+                if (!activity.isFinishing()) {
+                    try {
+                        hdVar.dismiss();
+                        break;
+                    } catch (Exception e) {
+                        ae4.g(e, true);
+                    }
+                }
+                break;
+            default:
+                try {
+                    if (!activity.isFinishing()) {
+                        hdVar.dismiss();
+                        break;
+                    }
+                } catch (Exception e2) {
+                    ae4.g(e2, true);
+                    return;
+                }
+                break;
         }
-        return false;
-    }
-
-    public final String toString() {
-        SerializedData serializedData = new SerializedData();
-        serializedData.writeInt32(this.d);
-        serializedData.writeInt32(0);
-        serializedData.writeString(this.a);
-        String[] strArr = this.b;
-        serializedData.writeInt32(strArr != null ? strArr.length : 0);
-        if (strArr != null) {
-            for (String str : strArr) {
-                serializedData.writeString(str);
-            }
-        }
-        serializedData.writeString(this.c);
-        return Utilities.f(serializedData.toByteArray());
     }
 }

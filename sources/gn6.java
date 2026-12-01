@@ -1,549 +1,442 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.ArrayDeque;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-import java.util.TreeSet;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_iv;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.RectF;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.Locale;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class gn6 extends yud {
-    public final ArrayList a;
-    public TL_iv.RichText b;
-    public final ArrayList c = new ArrayList();
-    public final StringBuilder d = new StringBuilder();
-    public final nn6 e = new nn6(new uef((byte) 20), new ak2((byte) 28));
-    public final ArrayDeque f;
+public final class gn6 extends FrameLayout {
+    public int E;
+    public float F;
+    public float G;
+    public boolean H;
+    public boolean I;
+    public boolean J;
+    public final wxb K;
+    public final /* synthetic */ jn6 L;
+    public int a;
+    public final LinearLayout b;
+    public final TextView c;
+    public final TextView d;
+    public final LinearLayout e;
+    public final TextView f;
+    public final TextView h;
+    public TLRPC.TL_chatInviteExported n;
+    public int r;
+    public final Paint s;
+    public final Paint w;
+    public final RectF x;
+    public final ImageView y;
 
-    public gn6(ArrayList arrayList, ArrayDeque arrayDeque) {
-        this.a = arrayList;
-        this.f = arrayDeque;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gn6(jn6 jn6Var, Context context) {
+        super(context);
+        this.L = jn6Var;
+        this.s = new Paint(1);
+        Paint paint = new Paint(1);
+        this.w = paint;
+        this.x = new RectF();
+        this.F = 1.0f;
+        this.K = new wxb();
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.b = linearLayout;
+        linearLayout.setOrientation(1);
+        addView(linearLayout, uxe.d(-1, -2.0f, 16, 64.0f, 0.0f, 30.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setTextSize(1, 16.0f);
+        int i = ctb.G6;
+        aub.X(textView, i, null);
+        textView.setLines(1);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        linearLayout.addView(textView, uxe.o(-1, -2));
+        TextView textView2 = new TextView(context);
+        this.d = textView2;
+        textView2.setTextSize(1, 13.0f);
+        int i2 = ctb.y6;
+        aub.X(textView2, i2, null);
+        linearLayout.addView(textView2, uxe.k(0.0f, 4.33f, 0.0f, 0.0f, -1, -2));
+        ImageView imageView = new ImageView(context);
+        this.y = imageView;
+        imageView.setImageDrawable(context.getDrawable(R.drawable.ic_ab_other));
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        aub.s(imageView, ctb.Li, null, PorterDuff.Mode.SRC_ATOP);
+        imageView.setOnClickListener(new td5(this, (byte) 25));
+        int i3 = ctb.i6;
+        rf0 f0 = ctb.f0(ctb.w0(null, i3, false), 1, -1);
+        wtb M = aub.M(i3);
+        imageView.setBackground(f0);
+        aub.j(imageView, f0, null, M, null);
+        addView(imageView, uxe.d(48, 48.0f, 21, 0.0f, 0.0f, 8.0f, 0.0f));
+        aub.h(ctb.d6, null, this);
+        setWillNotDraw(false);
+        LinearLayout linearLayout2 = new LinearLayout(context);
+        this.e = linearLayout2;
+        linearLayout2.setOrientation(1);
+        TextView textView3 = new TextView(context);
+        this.f = textView3;
+        textView3.setTextSize(1, 16.0f);
+        aub.X(textView3, i, null);
+        textView3.setLines(1);
+        textView3.setEllipsize(truncateAt);
+        textView3.setTypeface(gl.o());
+        textView3.setGravity(5);
+        linearLayout2.addView(textView3, uxe.r(-1, -2, 5));
+        TextView textView4 = new TextView(context);
+        this.h = textView4;
+        textView4.setTextSize(1, 13.0f);
+        aub.X(textView4, i2, null);
+        textView4.setGravity(5);
+        linearLayout2.addView(textView4, uxe.t(-1, -2, 5, 0, 1, 0, 0));
+        addView(linearLayout2, uxe.d(-2, -2.0f, 21, 0.0f, 0.0f, 18.0f, 0.0f));
+        linearLayout2.setVisibility(8);
     }
 
-    public static void A(ArrayList arrayList, List list, int i) {
-        int size = arrayList.size();
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            if (obj instanceof en6) {
-                list.add(((en6) obj).a);
-            } else if (obj instanceof fn6) {
-                C((fn6) obj, list, i);
-            }
+    public final int a(float f, int i) {
+        TLRPC.TL_chatInviteExported tL_chatInviteExported = this.n;
+        if (tL_chatInviteExported != null && tL_chatInviteExported.subscription_pricing != null) {
+            return ctb.w0(null, ctb.lk, false);
         }
+        if (i == 3) {
+            return ctb.w0(null, ctb.ka, false);
+        }
+        if (i != 1) {
+            return i == 2 ? ctb.w0(null, ctb.oa, false) : i == 4 ? ctb.w0(null, ctb.V8, false) : ctb.w0(null, ctb.Fi, false);
+        }
+        if (f > 0.5f) {
+            return yn2.f(1.0f - ((f - 0.5f) / 0.5f), ctb.w0(null, ctb.na, false), ctb.w0(null, ctb.oa, false));
+        }
+        return yn2.f(1.0f - (f / 0.5f), ctb.w0(null, ctb.oa, false), ctb.w0(null, ctb.ka, false));
     }
 
-    public static int B(hl6 hl6Var) {
-        nob nobVar;
-        String str;
-        hl6 hl6Var2 = (hl6) hl6Var.c;
-        if (!(hl6Var2 instanceof e18)) {
-            return -1;
+    public final void b(TLRPC.TL_chatInviteExported tL_chatInviteExported, int i) {
+        int i2;
+        String G;
+        int i3;
+        this.J = false;
+        TLRPC.TL_chatInviteExported tL_chatInviteExported2 = this.n;
+        if (tL_chatInviteExported2 == null || tL_chatInviteExported == null || !tL_chatInviteExported2.link.equals(tL_chatInviteExported.link)) {
+            this.a = -1;
+            this.F = 1.0f;
         }
-        hl6 hl6Var3 = (hl6) hl6Var2.c;
-        if (!(hl6Var3 instanceof nob) || (str = (nobVar = (nob) hl6Var3).g) == null) {
-            return -1;
-        }
-        int i = 3;
-        if (str.length() < 3) {
-            return -1;
-        }
-        int i2 = 0;
-        if (str.charAt(0) != '[' || str.charAt(2) != ']') {
-            return -1;
-        }
-        char charAt = str.charAt(1);
-        if (charAt != ' ') {
-            if (charAt != 'x' && charAt != 'X') {
-                return -1;
-            }
-            i2 = 1;
-        }
-        if (str.length() > 3 && str.charAt(3) == ' ') {
-            i = 4;
-        }
-        nobVar.g = str.substring(i);
-        return i2;
-    }
-
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    public static void C(fn6 fn6Var, List list, int i) {
-        String str;
-        kk5 kk5Var = fn6Var.a;
-        ArrayList arrayList = fn6Var.c;
-        String str2 = kk5Var.a;
-        String lowerCase = str2 == null ? "" : str2.toLowerCase();
-        if (i >= 64) {
-            A(arrayList, list, i + 1);
-        }
-        switch (lowerCase.hashCode()) {
-            case -1857640538:
-                if (lowerCase.equals("summary")) {
-                }
-                A(arrayList, list, i + 1);
-                break;
-            case -1268861541:
-                str = "footer";
-                lowerCase.equals(str);
-                A(arrayList, list, i + 1);
-                break;
-            case -1221270899:
-                str = "header";
-                lowerCase.equals(str);
-                A(arrayList, list, i + 1);
-                break;
-            case -732377866:
-                str = "article";
-                lowerCase.equals(str);
-                A(arrayList, list, i + 1);
-                break;
-            case lq7.w1 /* 112 */:
-                str = "p";
-                lowerCase.equals(str);
-                A(arrayList, list, i + 1);
-                break;
-            case 99473:
-                str = "div";
-                lowerCase.equals(str);
-                A(arrayList, list, i + 1);
-                break;
-            case 108835:
-                str = "nav";
-                lowerCase.equals(str);
-                A(arrayList, list, i + 1);
-                break;
-            case 3343801:
-                str = "main";
-                lowerCase.equals(str);
-                A(arrayList, list, i + 1);
-                break;
-            case 93111608:
-                str = "aside";
-                lowerCase.equals(str);
-                A(arrayList, list, i + 1);
-                break;
-            case 1557721666:
-                if (lowerCase.equals("details")) {
-                    TL_iv.pageBlockDetails pageblockdetails = new TL_iv.pageBlockDetails();
-                    Map map = kk5Var.c;
-                    int i2 = 0;
-                    pageblockdetails.open = map != null && map.containsKey("open");
-                    pageblockdetails.title = new TL_iv.textEmpty();
-                    ArrayList arrayList2 = new ArrayList();
-                    int size = arrayList.size();
-                    while (i2 < size) {
-                        Object obj = arrayList.get(i2);
-                        i2++;
-                        boolean z = obj instanceof fn6;
-                        if (z) {
-                            fn6 fn6Var2 = (fn6) obj;
-                            if ("summary".equalsIgnoreCase(fn6Var2.a.a)) {
-                                StringBuilder sb = new StringBuilder();
-                                w(sb, fn6Var2.c);
-                                String trim = sb.toString().trim();
-                                pageblockdetails.title = trim.isEmpty() ? new TL_iv.textEmpty() : kn6.l(trim);
-                            }
-                        }
-                        if (obj instanceof en6) {
-                            arrayList2.add(((en6) obj).a);
-                        } else if (z) {
-                            C((fn6) obj, arrayList2, i + 1);
-                        }
-                    }
-                    pageblockdetails.blocks.addAll(arrayList2);
-                    list.add(pageblockdetails);
-                    break;
-                }
-                A(arrayList, list, i + 1);
-                break;
-            case 1970241253:
-                str = "section";
-                lowerCase.equals(str);
-                A(arrayList, list, i + 1);
-                break;
-            default:
-                A(arrayList, list, i + 1);
-                break;
-        }
-    }
-
-    public static void w(StringBuilder sb, ArrayList arrayList) {
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            if (obj instanceof en6) {
-                TL_iv.PageBlock pageBlock = ((en6) obj).a;
-                if (pageBlock instanceof TL_iv.pageBlockParagraph) {
-                    if (sb.length() > 0) {
-                        sb.append('\n');
-                    }
-                    sb.append(kn6.o(((TL_iv.pageBlockParagraph) pageBlock).text));
-                } else if (pageBlock instanceof TL_iv.pageBlockHeader) {
-                    if (sb.length() > 0) {
-                        sb.append('\n');
-                    }
-                    sb.append(kn6.o(((TL_iv.pageBlockHeader) pageBlock).text));
-                } else if (pageBlock instanceof TL_iv.pageBlockSubheader) {
-                    if (sb.length() > 0) {
-                        sb.append('\n');
-                    }
-                    sb.append(kn6.o(((TL_iv.pageBlockSubheader) pageBlock).text));
-                }
-            } else if (obj instanceof fn6) {
-                w(sb, ((fn6) obj).c);
-            }
-        }
-    }
-
-    public static void z(ArrayList arrayList, List list) {
-        Iterator it = list.iterator();
-        while (it.hasNext()) {
-            kk5 kk5Var = (kk5) it.next();
-            arrayList.add(kk5Var);
-            ArrayList arrayList2 = kk5Var.f;
-            z(arrayList, arrayList2 == null ? Collections.EMPTY_LIST : DesugarCollections.unmodifiableList(arrayList2));
-        }
-    }
-
-    @Override // yud
-    public final void a(jk0 jk0Var) {
-        for (TL_iv.RichText richText : kn6.p(kn6.n(jk0Var, null))) {
-            TL_iv.pageBlockBlockquote pageblockblockquote = new TL_iv.pageBlockBlockquote();
-            pageblockblockquote.text = richText;
-            pageblockblockquote.caption = new TL_iv.textEmpty();
-            x(pageblockblockquote);
-        }
-    }
-
-    @Override // yud
-    public final void b(h11 h11Var) {
-        TL_iv.pageBlockList pageblocklist = new TL_iv.pageBlockList();
-        for (hl6 hl6Var = (hl6) h11Var.c; hl6Var != null; hl6Var = (hl6) hl6Var.f) {
-            if (hl6Var instanceof p96) {
-                int B = B(hl6Var);
-                TL_iv.TL_pageListItemText tL_pageListItemText = new TL_iv.TL_pageListItemText();
-                if (B >= 0) {
-                    tL_pageListItemText.checkbox = true;
-                    tL_pageListItemText.checked = B == 1;
-                }
-                tL_pageListItemText.text = kn6.b(kn6.n(hl6Var, pageblocklist));
-                pageblocklist.items.add(tL_pageListItemText);
-            }
-        }
-        x(pageblocklist);
-    }
-
-    @Override // yud
-    public final void f(qb4 qb4Var) {
-        TL_iv.pageBlockPreformatted pageblockpreformatted = new TL_iv.pageBlockPreformatted();
-        pageblockpreformatted.text = kn6.b(kn6.l(qb4Var.k));
-        String str = qb4Var.j;
-        if (str == null) {
-            str = "";
-        }
-        pageblockpreformatted.language = str;
-        x(pageblockpreformatted);
-    }
-
-    @Override // yud
-    public final void g(qh5 qh5Var) {
-        TL_iv.RichText b = kn6.b(kn6.n(qh5Var, null));
-        if (this.c.isEmpty()) {
-            this.b = b;
-        }
-        switch (qh5Var.g) {
-            case 1:
-                TL_iv.pageBlockHeading1 pageblockheading1 = new TL_iv.pageBlockHeading1();
-                pageblockheading1.text = b;
-                x(pageblockheading1);
-                break;
-            case 2:
-                TL_iv.pageBlockHeading2 pageblockheading2 = new TL_iv.pageBlockHeading2();
-                pageblockheading2.text = b;
-                x(pageblockheading2);
-                break;
-            case 3:
-                TL_iv.pageBlockHeading3 pageblockheading3 = new TL_iv.pageBlockHeading3();
-                pageblockheading3.text = b;
-                x(pageblockheading3);
-                break;
-            case 4:
-                TL_iv.pageBlockHeading4 pageblockheading4 = new TL_iv.pageBlockHeading4();
-                pageblockheading4.text = b;
-                x(pageblockheading4);
-                break;
-            case 5:
-                TL_iv.pageBlockHeading5 pageblockheading5 = new TL_iv.pageBlockHeading5();
-                pageblockheading5.text = b;
-                x(pageblockheading5);
-                break;
-            case 6:
-                TL_iv.pageBlockHeading6 pageblockheading6 = new TL_iv.pageBlockHeading6();
-                pageblockheading6.text = b;
-                x(pageblockheading6);
-                break;
-            default:
-                TL_iv.pageBlockHeader pageblockheader = new TL_iv.pageBlockHeader();
-                pageblockheader.text = b;
-                x(pageblockheader);
-                break;
-        }
-    }
-
-    @Override // yud
-    public final void h(hk5 hk5Var) {
-        StringBuilder sb = this.d;
-        String str = hk5Var.g;
-        if (str == null) {
+        this.n = tL_chatInviteExported;
+        this.r = i;
+        if (tL_chatInviteExported == null) {
             return;
         }
-        try {
-            this.e.b(sb, str);
-        } catch (Throwable th) {
-            ed4.g(th, true);
-            sb.append(str);
-        }
-    }
-
-    @Override // yud
-    public final void j(nr5 nr5Var) {
-        TL_iv.pageBlockPreformatted pageblockpreformatted = new TL_iv.pageBlockPreformatted();
-        pageblockpreformatted.text = kn6.b(kn6.l(nr5Var.g));
-        pageblockpreformatted.language = "";
-        x(pageblockpreformatted);
-    }
-
-    @Override // yud
-    public final void k(i96 i96Var) {
-        if (!(i96Var instanceof xlb)) {
-            if (!(i96Var instanceof xw5)) {
-                v(i96Var);
-                return;
+        int M = gl.M(30.0f);
+        TL_stars.TL_starsSubscriptionPricing tL_starsSubscriptionPricing = tL_chatInviteExported.subscription_pricing;
+        ImageView imageView = this.y;
+        LinearLayout linearLayout = this.e;
+        if (tL_starsSubscriptionPricing != null) {
+            linearLayout.setVisibility(0);
+            imageView.setVisibility(8);
+            SpannableStringBuilder a1 = l4b.a1(false, "⭐️ ".concat(ve6.E(tL_chatInviteExported.subscription_pricing.amount, ',')), 0.75f, null);
+            TextView textView = this.f;
+            textView.setText(a1);
+            int i4 = tL_chatInviteExported.subscription_pricing.period;
+            TextView textView2 = this.h;
+            if (i4 == 2592000) {
+                textView2.setText(ve6.M0(2131744705, null));
+            } else if (i4 == 300) {
+                textView2.setText("per 5 minutes");
+            } else if (i4 == 60) {
+                textView2.setText("each minute");
             }
-            TL_iv.PageBlock pageblockparagraph = new TL_iv.pageBlockParagraph();
-            pageblockparagraph.text = kn6.h(((xw5) i96Var).g);
-            x(pageblockparagraph);
-            return;
+            M = gl.M(28.0f) + ((int) Math.max(lj5.h(textView.getText(), textView.getPaint()), lj5.h(textView2.getText(), textView2.getPaint())));
+        } else {
+            linearLayout.setVisibility(8);
+            imageView.setVisibility(8);
         }
-        TL_iv.pageBlockTable pageblocktable = new TL_iv.pageBlockTable();
-        pageblocktable.bordered = true;
-        pageblocktable.title = new TL_iv.textEmpty();
-        for (hl6 hl6Var = (hl6) ((xlb) i96Var).c; hl6Var != null; hl6Var = (hl6) hl6Var.f) {
-            boolean z = hl6Var instanceof hmb;
-            if (z || (hl6Var instanceof zlb)) {
-                for (hl6 hl6Var2 = (hl6) hl6Var.c; hl6Var2 != null; hl6Var2 = (hl6) hl6Var2.f) {
-                    if (hl6Var2 instanceof ymb) {
-                        ArrayList<TL_iv.pageTableRow> arrayList = pageblocktable.rows;
-                        TL_iv.pageTableRow pagetablerow = new TL_iv.pageTableRow();
-                        for (hl6 hl6Var3 = (hl6) ((ymb) hl6Var2).c; hl6Var3 != null; hl6Var3 = (hl6) hl6Var3.f) {
-                            if (hl6Var3 instanceof fmb) {
-                                ArrayList<TL_iv.pageTableCell> arrayList2 = pagetablerow.cells;
-                                fmb fmbVar = (fmb) hl6Var3;
-                                TL_iv.pageTableCell pagetablecell = new TL_iv.pageTableCell();
-                                pagetablecell.header = z || fmbVar.g;
-                                dmb dmbVar = fmbVar.h;
-                                if (dmbVar == dmb.b) {
-                                    pagetablecell.align_center = true;
-                                } else if (dmbVar == dmb.c) {
-                                    pagetablecell.align_right = true;
-                                }
-                                pagetablecell.text = kn6.b(kn6.n(fmbVar, null));
-                                pagetablecell.flags |= 128;
-                                arrayList2.add(pagetablecell);
-                            }
-                        }
-                        arrayList.add(pagetablerow);
-                    }
+        ((ViewGroup.MarginLayoutParams) this.b.getLayoutParams()).rightMargin = M;
+        boolean isEmpty = TextUtils.isEmpty(tL_chatInviteExported.title);
+        jn6 jn6Var = this.L;
+        TextView textView3 = this.c;
+        if (!isEmpty) {
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(tL_chatInviteExported.title);
+            zw3.l(spannableStringBuilder, textView3.getPaint().getFontMetricsInt(), false);
+            textView3.setText(spannableStringBuilder);
+        } else if (tL_chatInviteExported.link.startsWith("https://t.me/+")) {
+            StringBuilder sb = new StringBuilder();
+            i2 = ((e) jn6Var).currentAccount;
+            sb.append(fg7.s1(i2).N2);
+            sb.append("/");
+            sb.append(tL_chatInviteExported.link.substring(14));
+            textView3.setText(sb.toString());
+        } else {
+            boolean startsWith = tL_chatInviteExported.link.startsWith("https://t.me/joinchat/");
+            String str = tL_chatInviteExported.link;
+            if (startsWith) {
+                textView3.setText(str.substring(22));
+            } else {
+                boolean startsWith2 = str.startsWith("https://");
+                String str2 = tL_chatInviteExported.link;
+                if (startsWith2) {
+                    textView3.setText(str2.substring(8));
+                } else {
+                    textView3.setText(str2);
                 }
             }
         }
-        x(pageblocktable);
+        int i5 = tL_chatInviteExported.usage;
+        if (i5 == 0 && tL_chatInviteExported.usage_limit == 0 && tL_chatInviteExported.requested == 0) {
+            G = ve6.M0(tL_chatInviteExported.subscription_pricing != null ? 2131747908 : 2131747910, null);
+        } else {
+            int i6 = tL_chatInviteExported.usage_limit;
+            if (i6 > 0 && i5 == 0 && !tL_chatInviteExported.expired && !tL_chatInviteExported.revoked) {
+                G = ve6.G(i6, "CanJoin", new Object[0]);
+            } else if (i6 > 0 && tL_chatInviteExported.expired && tL_chatInviteExported.revoked) {
+                G = ve6.G(i5, "PeopleJoined", new Object[0]) + ", " + ve6.G(tL_chatInviteExported.usage_limit - tL_chatInviteExported.usage, "PeopleJoinedRemaining", new Object[0]);
+            } else {
+                G = i5 > 0 ? ve6.G(i5, "PeopleJoined", new Object[0]) : "";
+                if (tL_chatInviteExported.requested > 0) {
+                    if (tL_chatInviteExported.usage > 0) {
+                        G = G.concat(", ");
+                    }
+                    G = G.concat(ve6.G(tL_chatInviteExported.requested, "JoinRequests", new Object[0]));
+                }
+            }
+        }
+        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(G);
+        if (tL_chatInviteExported.permanent && !tL_chatInviteExported.revoked) {
+            vq3 vq3Var = new vq3();
+            vq3Var.b = gl.M(1.5f);
+            spannableStringBuilder2.append((CharSequence) "  .  ").setSpan(vq3Var, spannableStringBuilder2.length() - 3, spannableStringBuilder2.length() - 2, 0);
+            spannableStringBuilder2.append((CharSequence) ve6.M0(2131747040, null));
+        } else if (tL_chatInviteExported.expired || tL_chatInviteExported.revoked) {
+            if (tL_chatInviteExported.revoked && tL_chatInviteExported.usage == 0) {
+                String M0 = ve6.M0(tL_chatInviteExported.subscription_pricing != null ? 2131747908 : 2131747910, null);
+                spannableStringBuilder2.clear();
+                spannableStringBuilder2.append((CharSequence) M0);
+            }
+            vq3 vq3Var2 = new vq3();
+            vq3Var2.b = gl.M(1.5f);
+            spannableStringBuilder2.append((CharSequence) "  .  ").setSpan(vq3Var2, spannableStringBuilder2.length() - 3, spannableStringBuilder2.length() - 2, 0);
+            boolean z = tL_chatInviteExported.revoked;
+            if (z || (i3 = tL_chatInviteExported.usage_limit) <= 0 || tL_chatInviteExported.usage < i3) {
+                spannableStringBuilder2.append((CharSequence) ve6.M0(z ? 2131745734 : 2131750833, null));
+            } else {
+                spannableStringBuilder2.append((CharSequence) ve6.M0(2131748646, null));
+            }
+        } else if (tL_chatInviteExported.expire_date > 0) {
+            vq3 vq3Var3 = new vq3();
+            vq3Var3.b = gl.M(1.5f);
+            spannableStringBuilder2.append((CharSequence) "  .  ").setSpan(vq3Var3, spannableStringBuilder2.length() - 3, spannableStringBuilder2.length() - 2, 0);
+            long currentTimeMillis = (tL_chatInviteExported.expire_date * 1000) - ((jn6Var.o0 * 1000) + System.currentTimeMillis());
+            if (currentTimeMillis < 0) {
+                currentTimeMillis = 0;
+            }
+            if (currentTimeMillis > 86400000) {
+                spannableStringBuilder2.append((CharSequence) ve6.G((int) (currentTimeMillis / 86400000), "DaysLeft", new Object[0]));
+            } else {
+                long j = currentTimeMillis / 1000;
+                int i7 = (int) (j % 60);
+                long j2 = j / 60;
+                Locale locale = Locale.ENGLISH;
+                spannableStringBuilder2.append((CharSequence) String.format(locale, "%02d", Integer.valueOf((int) (j2 / 60)))).append((CharSequence) String.format(locale, ":%02d", Integer.valueOf((int) (j2 % 60)))).append((CharSequence) String.format(locale, ":%02d", Integer.valueOf(i7)));
+                this.J = true;
+            }
+        }
+        if (tL_chatInviteExported.request_needed) {
+            vq3 vq3Var4 = new vq3();
+            vq3Var4.b = gl.M(1.5f);
+            spannableStringBuilder2.append((CharSequence) "  .  ").setSpan(vq3Var4, spannableStringBuilder2.length() - 3, spannableStringBuilder2.length() - 2, 0);
+            spannableStringBuilder2.append((CharSequence) ve6.M0(2131754194, null));
+        }
+        this.d.setText(spannableStringBuilder2);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:11:0x003e  */
-    @Override // yud
+    /* JADX WARN: Code restructure failed: missing block: B:43:0x010b, code lost:
+    
+        if (r5.revoked == false) goto L60;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:63:0x01bf  */
+    /* JADX WARN: Removed duplicated region for block: B:66:0x0229  */
+    /* JADX WARN: Removed duplicated region for block: B:69:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:70:0x01e0  */
+    @Override // android.view.View
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void m(gx7 gx7Var) {
-        String valueOf;
-        int B;
-        TL_iv.pageBlockOrderedList pageblockorderedlist = new TL_iv.pageBlockOrderedList();
-        boolean z = ((hk0) ((hl6) gx7Var.b)) instanceof vp3;
-        int i = gx7Var.g;
-        for (hl6 hl6Var = (hl6) gx7Var.c; hl6Var != null; hl6Var = (hl6) hl6Var.f) {
-            if (hl6Var instanceof p96) {
-                if (z) {
-                    ArrayDeque arrayDeque = this.f;
-                    if (!arrayDeque.isEmpty()) {
-                        valueOf = (String) arrayDeque.poll();
-                        B = B(hl6Var);
-                        TL_iv.TL_pageListOrderedItemText tL_pageListOrderedItemText = new TL_iv.TL_pageListOrderedItemText();
-                        if (B >= 0) {
-                            tL_pageListOrderedItemText.checkbox = true;
-                            tL_pageListOrderedItemText.checked = B == 1;
-                        }
-                        tL_pageListOrderedItemText.num = valueOf;
-                        tL_pageListOrderedItemText.text = kn6.b(kn6.n(hl6Var, pageblockorderedlist));
-                        pageblockorderedlist.items.add(tL_pageListOrderedItemText);
-                    }
-                }
-                valueOf = String.valueOf(i);
-                i++;
-                B = B(hl6Var);
-                TL_iv.TL_pageListOrderedItemText tL_pageListOrderedItemText2 = new TL_iv.TL_pageListOrderedItemText();
-                if (B >= 0) {
-                }
-                tL_pageListOrderedItemText2.num = valueOf;
-                tL_pageListOrderedItemText2.text = kn6.b(kn6.n(hl6Var, pageblockorderedlist));
-                pageblockorderedlist.items.add(tL_pageListOrderedItemText2);
-            }
+    public final void onDraw(Canvas canvas) {
+        float f;
+        float f2;
+        int i;
+        float f3;
+        float f4;
+        float f5;
+        TLRPC.TL_chatInviteExported tL_chatInviteExported;
+        boolean z;
+        int i2;
+        Canvas canvas2 = canvas;
+        if (this.n == null) {
+            return;
         }
-        x(pageblockorderedlist);
-    }
-
-    @Override // yud
-    public final void n(e18 e18Var) {
-        for (TL_iv.RichText richText : kn6.p(kn6.n(e18Var, null))) {
-            TL_iv.pageBlockParagraph pageblockparagraph = new TL_iv.pageBlockParagraph();
-            pageblockparagraph.text = richText;
-            x(pageblockparagraph);
-        }
-    }
-
-    @Override // yud
-    public final void p(grb grbVar) {
-        x(new TL_iv.pageBlockDivider());
-    }
-
-    public final void x(TL_iv.PageBlock pageBlock) {
-        StringBuilder sb = this.d;
-        int length = sb.length();
-        sb.append((char) 1);
-        sb.length();
-        this.c.add(new en6(length, pageBlock));
-    }
-
-    public final void y() {
-        StringBuilder sb = this.d;
-        ArrayList arrayList = new ArrayList();
-        try {
-            nn6 nn6Var = this.e;
-            int length = sb.length();
-            kk5 kk5Var = nn6Var.b;
-            while (true) {
-                kk5 kk5Var2 = kk5Var.e;
-                if (kk5Var2 == null) {
-                    break;
+        int M = gl.M(32.0f);
+        int measuredHeight = getMeasuredHeight() / 2;
+        TLRPC.TL_chatInviteExported tL_chatInviteExported2 = this.n;
+        boolean z2 = tL_chatInviteExported2.expired;
+        jn6 jn6Var = this.L;
+        if (z2 || tL_chatInviteExported2.revoked) {
+            f = 32.0f;
+            f2 = 1.0f;
+            i = tL_chatInviteExported2.revoked ? 4 : 3;
+            f3 = 0.0f;
+            f4 = 1.0f;
+        } else {
+            if (tL_chatInviteExported2.expire_date <= 0) {
+                f = 32.0f;
+                if (tL_chatInviteExported2.usage_limit > 0) {
+                    f4 = 1.0f;
+                    f2 = 1.0f;
                 } else {
-                    kk5Var = kk5Var2;
+                    i = 0;
+                    f3 = 0.0f;
+                    f4 = 1.0f;
+                    f2 = 1.0f;
                 }
-            }
-            if (length > -1) {
-                kk5Var.b(length);
-            }
-            ArrayList arrayList2 = kk5Var.f;
-            List unmodifiableList = arrayList2 == null ? Collections.EMPTY_LIST : DesugarCollections.unmodifiableList(arrayList2);
-            if (unmodifiableList.size() > 0) {
-                arrayList.addAll(unmodifiableList);
             } else {
-                arrayList.addAll(Collections.EMPTY_LIST);
+                long currentTimeMillis = (jn6Var.o0 * 1000) + System.currentTimeMillis();
+                TLRPC.TL_chatInviteExported tL_chatInviteExported3 = this.n;
+                f = 32.0f;
+                long j = tL_chatInviteExported3.expire_date * 1000;
+                int i3 = tL_chatInviteExported3.start_date;
+                if (i3 <= 0) {
+                    i3 = tL_chatInviteExported3.date;
+                }
+                f2 = 1.0f;
+                long j2 = i3 * 1000;
+                f4 = 1.0f - ((currentTimeMillis - j2) / (j - j2));
+                tL_chatInviteExported2 = tL_chatInviteExported3;
             }
-            nn6Var.b = new kk5("", 0, Collections.EMPTY_MAP, null);
-        } catch (Throwable th) {
-            ed4.g(th, true);
+            int i4 = tL_chatInviteExported2.usage_limit;
+            f3 = Math.min(f4, i4 > 0 ? (i4 - tL_chatInviteExported2.usage) / i4 : f2);
+            if (f3 <= 0.0f) {
+                this.n.expired = true;
+                gl.W3(jn6Var.b);
+                i = 3;
+            } else {
+                i = 1;
+            }
         }
-        ArrayList arrayList3 = new ArrayList();
-        z(arrayList3, arrayList);
-        HashMap hashMap = new HashMap();
-        ArrayList arrayList4 = this.c;
-        int size = arrayList4.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList4.get(i);
-            i++;
-            en6 en6Var = (en6) obj;
-            hashMap.put(Integer.valueOf(en6Var.b), en6Var);
+        int i5 = this.a;
+        if (i != i5 && i5 >= 0) {
+            this.E = i5;
+            this.F = 0.0f;
+            if ((i5 != 2 && i5 != 1) || i == 2 || i == 1) {
+                this.H = false;
+            } else {
+                this.H = true;
+            }
         }
-        TreeSet treeSet = new TreeSet();
-        treeSet.add(0);
-        treeSet.add(Integer.valueOf(sb.length()));
-        for (Integer num : hashMap.keySet()) {
-            treeSet.add(num);
-            treeSet.add(Integer.valueOf(num.intValue() + 1));
+        this.a = i;
+        float f6 = this.F;
+        if (f6 != f2) {
+            float f7 = f6 + 0.064f;
+            this.F = f7;
+            if (f7 >= f2) {
+                f5 = f2;
+                this.F = f5;
+                this.H = false;
+            } else {
+                f5 = f2;
+                invalidate();
+            }
+        } else {
+            f5 = f2;
         }
-        int size2 = arrayList3.size();
-        int i2 = 0;
-        while (i2 < size2) {
-            Object obj2 = arrayList3.get(i2);
-            i2++;
-            kk5 kk5Var3 = (kk5) obj2;
-            treeSet.add(Integer.valueOf(kk5Var3.b));
-            treeSet.add(Integer.valueOf(kk5Var3.d));
-        }
-        ArrayList arrayList5 = new ArrayList();
-        Iterator it = treeSet.iterator();
-        Integer num2 = null;
-        while (it.hasNext()) {
-            Integer num3 = (Integer) it.next();
-            if (num2 != null && num3.intValue() > num2.intValue()) {
-                int intValue = num2.intValue();
-                int intValue2 = num3.intValue();
-                if (intValue2 - intValue == 1 && hashMap.containsKey(num2)) {
-                    arrayList5.add((en6) hashMap.get(num2));
-                } else {
-                    String trim = sb.substring(intValue, intValue2).trim();
-                    if (!trim.isEmpty()) {
-                        TL_iv.pageBlockParagraph pageblockparagraph = new TL_iv.pageBlockParagraph();
-                        pageblockparagraph.text = kn6.b(kn6.l(trim));
-                        arrayList5.add(new en6(intValue, pageblockparagraph));
-                    }
+        int f8 = this.F != f5 ? yn2.f(this.F, a(f3, this.E), a(f3, i)) : a(f3, i);
+        Paint paint = this.s;
+        paint.setColor(f8);
+        canvas2.drawCircle(M, measuredHeight, gl.M(f) / 2.0f, paint);
+        if (!this.H) {
+            TLRPC.TL_chatInviteExported tL_chatInviteExported4 = this.n;
+            if (!tL_chatInviteExported4.expired) {
+                if (tL_chatInviteExported4.expire_date > 0) {
                 }
             }
-            num2 = num3;
-        }
-        Collections.sort(arrayList3, new lb6((byte) 2));
-        fn6 fn6Var = new fn6(null, ConnectionsManager.DEFAULT_DATACENTER_ID);
-        ArrayDeque arrayDeque = new ArrayDeque();
-        arrayDeque.push(fn6Var);
-        int size3 = arrayList5.size();
-        int i3 = 0;
-        int i4 = 0;
-        while (i4 < size3) {
-            Object obj3 = arrayList5.get(i4);
-            i4++;
-            en6 en6Var2 = (en6) obj3;
-            while (i3 < arrayList3.size() && ((kk5) arrayList3.get(i3)).b <= en6Var2.b) {
-                int i5 = i3 + 1;
-                kk5 kk5Var4 = (kk5) arrayList3.get(i3);
-                int i6 = kk5Var4.d;
-                int i7 = kk5Var4.b;
-                if (i6 >= en6Var2.b) {
-                    while (arrayDeque.peek() != fn6Var && ((fn6) arrayDeque.peek()).b <= i7) {
-                        arrayDeque.pop();
-                    }
-                    fn6 fn6Var2 = new fn6(kk5Var4, kk5Var4.d);
-                    ((fn6) arrayDeque.peek()).c.add(fn6Var2);
-                    arrayDeque.push(fn6Var2);
-                }
-                i3 = i5;
+            tL_chatInviteExported = this.n;
+            if (tL_chatInviteExported.subscription_pricing == null) {
+                jn6Var.b0.setBounds(M - gl.M(12.0f), measuredHeight - gl.M(12.0f), gl.M(12.0f) + M, gl.M(12.0f) + measuredHeight);
+                jn6Var.b0.draw(canvas2);
+            } else if (tL_chatInviteExported.revoked) {
+                jn6Var.a0.setBounds(M - gl.M(12.0f), measuredHeight - gl.M(12.0f), gl.M(12.0f) + M, gl.M(12.0f) + measuredHeight);
+                jn6Var.a0.draw(canvas2);
+            } else {
+                jn6Var.Z.setBounds(M - gl.M(12.0f), measuredHeight - gl.M(12.0f), gl.M(12.0f) + M, gl.M(12.0f) + measuredHeight);
+                jn6Var.Z.draw(canvas2);
             }
-            while (arrayDeque.peek() != fn6Var && ((fn6) arrayDeque.peek()).b <= en6Var2.b) {
-                arrayDeque.pop();
+            if (this.I) {
+                return;
             }
-            TL_iv.PageBlock pageBlock = en6Var2.a;
-            ((fn6) arrayDeque.peek()).c.add(en6Var2);
+            canvas2.drawLine(gl.M(70.0f), getMeasuredHeight() - 1, gl.M(23.0f) + getMeasuredWidth(), getMeasuredHeight(), ctb.j0);
+            return;
         }
-        A(fn6Var.c, this.a, 0);
+        f4 = this.G;
+        float f9 = f4;
+        Paint paint2 = this.w;
+        paint2.setColor(f8);
+        float M2 = M - gl.M(20.0f);
+        float M3 = measuredHeight - gl.M(20.0f);
+        float M4 = gl.M(20.0f) + M;
+        float M5 = gl.M(20.0f) + measuredHeight;
+        RectF rectF = this.x;
+        rectF.set(M2, M3, M4, M5);
+        if (this.F == 1.0f || (((i2 = this.E) == 2 || i2 == 1) && !this.H)) {
+            float f10 = (-f9) * 360.0f;
+            canvas.drawArc(rectF, -90.0f, f10, false, paint2);
+            this.K.a(f10, 1.0f, canvas, paint2, rectF);
+            canvas2 = canvas;
+        } else {
+            canvas2.save();
+            boolean z3 = this.H;
+            float f11 = this.F;
+            if (z3) {
+                f11 = 1.0f - f11;
+            }
+            float f12 = (float) ((0.3f * r10) + 0.7d);
+            canvas2.scale(f12, f12, rectF.centerX(), rectF.centerY());
+            float f13 = (-f9) * 360.0f;
+            canvas2.drawArc(rectF, -90.0f, f13, false, paint2);
+            this.K.a(f13, f11, canvas, paint2, rectF);
+            canvas.restore();
+            canvas2 = canvas;
+        }
+        z = ((e) jn6Var).isPaused;
+        if (!z) {
+            invalidate();
+        }
+        this.G = f9;
+        tL_chatInviteExported = this.n;
+        if (tL_chatInviteExported.subscription_pricing == null) {
+        }
+        if (this.I) {
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(60.0f), TLObject.FLAG_30));
+        this.w.setStrokeWidth(gl.M(2.0f));
     }
 }

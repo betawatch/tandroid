@@ -1,10 +1,11 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class hsc implements ValueAnimator.AnimatorUpdateListener {
+public final class hsc extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
     public final /* synthetic */ jsc b;
 
@@ -13,35 +14,18 @@ public final /* synthetic */ class hsc implements ValueAnimator.AnimatorUpdateLi
         this.b = jscVar;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        byte b2 = 2;
         jsc jscVar = this.b;
         switch (b) {
             case 0:
-                jscVar.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                jscVar.k.invalidate();
-                if (jscVar.n > 1.0f && jscVar.r == null) {
-                    ValueAnimator ofInt = ValueAnimator.ofInt(hl.M(12.0f), 0);
-                    jscVar.r = ofInt;
-                    ofInt.addUpdateListener(new hsc(jscVar, b2));
-                    jscVar.r.setDuration(350 - valueAnimator.getCurrentPlayTime());
-                    jscVar.r.start();
-                    break;
-                }
-                break;
-            case 1:
-                jscVar.m = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                jscVar.k.invalidate();
+                jscVar.r = 0;
+                jscVar.invalidate();
                 break;
             default:
-                int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                if (jscVar.i <= jscVar.o / 2) {
-                    intValue = -intValue;
-                }
-                jscVar.p = intValue;
-                jscVar.k.invalidate();
+                jscVar.s = 0;
+                jscVar.invalidate();
                 break;
         }
     }

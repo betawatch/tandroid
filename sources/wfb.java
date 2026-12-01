@@ -1,58 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.ViewGroup;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes3.dex */
-public final class wfb implements s11 {
-    public final float[] a = new float[2];
-    public final /* synthetic */ xfb b;
+public final class wfb extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ugb b;
 
-    public wfb(xfb xfbVar) {
-        this.b = xfbVar;
+    public /* synthetic */ wfb(ugb ugbVar, byte b) {
+        this.a = b;
+        this.b = ugbVar;
     }
 
-    @Override // s11
-    public final boolean a() {
-        return true;
-    }
-
-    @Override // s11
-    public final boolean d() {
-        return true;
-    }
-
-    @Override // s11
-    public final int e(int i) {
-        jgb jgbVar = this.b.y0;
-        t98 w = jgbVar.w();
-        if (w == null) {
-            return 0;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        ugb ugbVar = this.b;
+        switch (b) {
+            case 0:
+                ugbVar.k2 = null;
+                ugbVar.r.setTranslationY(0.0f);
+                ugbVar.r.b(0.0f);
+                break;
+            case 1:
+                ugbVar.n.removeView(ugbVar.N0);
+                ugbVar.N0 = null;
+                ugbVar.o2 = null;
+                ugbVar.q2 = null;
+                ugbVar.d1.M.b(ugbVar.g0 != 1);
+                break;
+            default:
+                egb egbVar = ugbVar.E2;
+                if (egbVar != null) {
+                    if (egbVar.getParent() != null) {
+                        ((ViewGroup) ugbVar.E2.getParent()).removeView(ugbVar.E2);
+                    }
+                    ugbVar.E2 = null;
+                }
+                ugbVar.G2 = null;
+                super.onAnimationEnd(animator);
+                break;
         }
-        z88 z88Var = w.S0;
-        xfb xfbVar = jgbVar.s;
-        float[] fArr = this.a;
-        hl.q1(z88Var, xfbVar, fArr);
-        return (int) (r3.getMeasuredHeight() - (fArr[1] + z88Var.getMeasuredHeight()));
-    }
-
-    @Override // s11
-    public final boolean f(int i) {
-        return false;
-    }
-
-    @Override // s11
-    public final int h(int i) {
-        return 0;
-    }
-
-    @Override // s11
-    public final void b(float f) {
-    }
-
-    @Override // s11
-    public final void c(w21 w21Var) {
-    }
-
-    @Override // s11
-    public final void g(w21 w21Var) {
     }
 }

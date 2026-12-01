@@ -1,91 +1,55 @@
 // default package
 
-import android.graphics.SurfaceTexture;
+import android.media.AudioRecord;
 import j$.util.concurrent.ConcurrentHashMap;
 import org.telegram.messenger.MediaController;
-import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class jq6 implements hjc {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ a77 b;
-    public final /* synthetic */ int[] c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ MediaController e;
+public final /* synthetic */ class jq6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ MediaController b;
+    public final /* synthetic */ boolean c;
 
-    public jq6(MediaController mediaController, int i, a77 a77Var, int[] iArr, boolean z) {
-        this.e = mediaController;
-        this.a = i;
-        this.b = a77Var;
-        this.c = iArr;
-        this.d = z;
+    public /* synthetic */ jq6(MediaController mediaController, boolean z, byte b) {
+        this.a = b;
+        this.b = mediaController;
+        this.c = z;
     }
 
-    @Override // hjc
-    public final void onError(jjc jjcVar, Exception exc) {
-        ed4.g(exc, true);
-    }
-
-    @Override // hjc
-    public final void onRenderedFirstFrame() {
-        ConcurrentHashMap concurrentHashMap = MediaController.W1;
-        MediaController mediaController = this.e;
-        mediaController.E();
-        ix ixVar = mediaController.M0;
-        if (ixVar != null && !ixVar.d) {
-            mediaController.N0 = true;
-            ixVar.setDrawingReady(true);
-            mediaController.O0.setTag(1);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        MediaController mediaController = this.b;
+        switch (b) {
+            case 0:
+                ConcurrentHashMap concurrentHashMap = MediaController.W1;
+                aq3 aq3Var = mediaController.N1;
+                if (mediaController.g1 != null && mediaController.k1 != null) {
+                    boolean z2 = mediaController.e1;
+                    mediaController.e1 = !z2;
+                    if (!z2) {
+                        AudioRecord audioRecord = mediaController.f1;
+                        if (audioRecord != null) {
+                            mediaController.C1 = (byte) 4;
+                            audioRecord.stop();
+                            mediaController.f1.release();
+                            mediaController.f1 = null;
+                            aq3Var.c(new jq6(mediaController, z, (byte) 1));
+                            break;
+                        }
+                    } else {
+                        aq3Var.a(mediaController.P1);
+                        aq3Var.c(new iq6(mediaController, (byte) 5));
+                        break;
+                    }
+                }
+                break;
+            default:
+                ConcurrentHashMap concurrentHashMap2 = MediaController.W1;
+                mediaController.P(z);
+                break;
         }
-        if (mediaController.F0 == null || !go.w()) {
-            return;
-        }
-        mediaController.F0.s0(true);
-    }
-
-    @Override // hjc
-    public final void onStateChanged(boolean z, int i) {
-        MediaController mediaController = this.e;
-        if (this.a != mediaController.n0) {
-            return;
-        }
-        mediaController.L0(this.b, this.c, this.d, z, i);
-    }
-
-    @Override // hjc
-    public final boolean onSurfaceDestroyed(SurfaceTexture surfaceTexture) {
-        if (this.e.F0 == null || !PhotoViewer.C0() || PhotoViewer.r0().S2 == null) {
-            return false;
-        }
-        PhotoViewer.r0().T2 = surfaceTexture;
-        return true;
-    }
-
-    @Override // hjc
-    public final void onVideoSizeChanged(int i, int i2, int i3, float f) {
-        float f2 = i2 == 0 ? 1.0f : (i * f) / i2;
-        MediaController mediaController = this.e;
-        mediaController.P0 = f2;
-        ix ixVar = mediaController.M0;
-        if (ixVar != null) {
-            ixVar.a(f2, 0);
-        }
-    }
-
-    @Override // hjc
-    public final void onSeekFinished(uj ujVar) {
-    }
-
-    @Override // hjc
-    public final void onSeekStarted(uj ujVar) {
-    }
-
-    @Override // hjc
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-    }
-
-    @Override // hjc
-    public final void onRenderedFirstFrame(uj ujVar) {
     }
 }

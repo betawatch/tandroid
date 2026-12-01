@@ -1,23 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class ax9 {
-    public boolean a;
-    public boolean b;
-    public long c = 104857600;
+public final /* synthetic */ class ax9 extends tu4 implements ju4 {
+    public static final ax9 a = new ax9(3, no4.class, "emit", "emit(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", 0);
 
-    public final boolean a() {
-        return this.a || this.b;
-    }
-
-    public void b() {
-        if (a()) {
-            this.b = false;
-            this.a = false;
-        } else {
-            this.a = true;
-            this.b = true;
-        }
+    @Override // ju4
+    public final Object a(Object obj, Object obj2, Object obj3) {
+        return ((no4) obj).c(obj2, (dy2) obj3);
     }
 }

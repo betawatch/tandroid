@@ -1,43 +1,146 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class bxc {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
+import android.content.Context;
+import android.graphics.Rect;
+import android.graphics.SurfaceTexture;
+import android.view.Choreographer;
+import android.view.MotionEvent;
+import android.view.Surface;
+import android.view.TextureView;
+import android.view.View;
 
-    public bxc(float f, float f2, float f3) {
-        this.b = f;
-        this.a = f;
-        this.d = f2;
-        this.e = f3;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public abstract class bxc extends TextureView implements TextureView.SurfaceTextureListener, Choreographer.FrameCallback {
+    public static final ywc[] y = new ywc[3];
+    public final ywc a;
+    public final Rect b;
+    public final Runnable c;
+    public final short d;
+    public axc e;
+    public boolean f;
+    public boolean h;
+    public boolean n;
+    public float r;
+    public float s;
+    public boolean w;
+    public boolean x;
+
+    public bxc(Context context, Runnable runnable, int i) {
+        super(context);
+        this.b = new Rect();
+        this.h = true;
+        this.c = runnable;
+        ywc[] ywcVarArr = y;
+        if (ywcVarArr[i] == null) {
+            ywcVarArr[i] = new ywc(context.getApplicationContext(), i);
+        }
+        ywc ywcVar = ywcVarArr[i];
+        this.a = ywcVar;
+        ywcVar.getClass();
+        this.d = (short) 378;
+        setOpaque(false);
+        setSurfaceTextureListener(this);
     }
 
-    public final void a(float f) {
-        this.b = f;
-        this.a = f;
-        this.c = 0.0f;
+    public abstract void a();
+
+    @Override // android.view.Choreographer.FrameCallback
+    public final void doFrame(long j) {
+        if (!this.f || this.h) {
+            return;
+        }
+        this.c.run();
+        if (this.e != null) {
+            boolean z = isShown() && getWindowVisibility() == 0 && getGlobalVisibleRect(this.b);
+            this.e.e = z ? new zwc(this.r, this.s, this.w, this.x) : null;
+            this.a.c();
+        }
+        Choreographer.getInstance().postFrameCallback(this);
     }
 
-    public final boolean b(float f) {
-        float sqrt = this.e * 2.0f * ((float) Math.sqrt(this.d));
-        while (f > 0.0f) {
-            float min = Math.min(f, 0.0020833334f);
-            float f2 = this.c;
-            float f3 = -this.d;
-            float f4 = this.a;
-            float f5 = ((((f4 - this.b) * f3) - (sqrt * f2)) * min) + f2;
-            this.c = f5;
-            this.a = (f5 * min) + f4;
-            f -= min;
+    @Override // android.view.TextureView, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.f = true;
+        setPaused(this.h);
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        this.n = false;
+        this.f = false;
+        Choreographer.getInstance().removeFrameCallback(this);
+        super.onDetachedFromWindow();
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        this.n = false;
+        short s = this.d;
+        surfaceTexture.setDefaultBufferSize(s, s);
+        axc axcVar = new axc(this, new Surface(surfaceTexture), this.d);
+        this.e = axcVar;
+        ywc ywcVar = this.a;
+        ywcVar.e.add(axcVar);
+        ywcVar.f = (axc[]) ywcVar.e.toArray(new axc[0]);
+        ywcVar.c();
+        setPaused(this.h);
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        this.n = false;
+        axc axcVar = this.e;
+        this.e = null;
+        if (axcVar == null) {
+            return true;
         }
-        boolean z = Math.abs(this.a - this.b) > 0.002f || Math.abs(this.c) > 0.02f;
-        if (!z) {
-            a(this.b);
+        ywc ywcVar = this.a;
+        ywcVar.getClass();
+        axcVar.c = false;
+        ywcVar.e.remove(axcVar);
+        ywcVar.f = (axc[]) ywcVar.e.toArray(new axc[0]);
+        ywcVar.b.post(new roc(ywcVar, axcVar, (byte) 23));
+        return true;
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        short s = this.d;
+        surfaceTexture.setDefaultBufferSize(s, s);
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        axc axcVar;
+        short s = this.d;
+        surfaceTexture.setDefaultBufferSize(s, s);
+        if (this.n || (axcVar = this.e) == null || !axcVar.d) {
+            return;
         }
-        return z;
+        this.n = true;
+        if (getParent() instanceof View) {
+            ((View) getParent()).invalidate();
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    public void setPaused(boolean z) {
+        this.h = z;
+        Choreographer.getInstance().removeFrameCallback(this);
+        if (this.f && !z) {
+            Choreographer.getInstance().postFrameCallback(this);
+            return;
+        }
+        axc axcVar = this.e;
+        if (axcVar != null) {
+            axcVar.e = null;
+            this.a.c();
+        }
     }
 }

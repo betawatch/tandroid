@@ -1,72 +1,190 @@
 // default package
 
-import android.content.Intent;
+import android.app.Notification;
+import android.app.PendingIntent;
+import android.content.Context;
+import android.content.res.Resources;
+import android.graphics.Bitmap;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import androidx.core.graphics.drawable.IconCompat;
 import java.util.ArrayList;
-import org.telegram.messenger.a;
-import org.telegram.ui.PopupNotificationActivity;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class as7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ls7 b;
-    public final /* synthetic */ ArrayList c;
+public final class as7 {
+    public gh6 A;
+    public long B;
+    public boolean C;
+    public final boolean D;
+    public yr7 E;
+    public final Notification F;
+    public final ArrayList G;
+    public final Context a;
+    public final ArrayList b;
+    public final ArrayList c;
+    public final ArrayList d;
+    public CharSequence e;
+    public CharSequence f;
+    public PendingIntent g;
+    public IconCompat h;
+    public int i;
+    public int j;
+    public boolean k;
+    public js7 l;
+    public CharSequence m;
+    public byte n;
+    public int o;
+    public boolean p;
+    public String q;
+    public boolean r;
+    public String s;
+    public boolean t;
+    public String u;
+    public Bundle v;
+    public int w;
+    public int x;
+    public String y;
+    public String z;
 
-    public /* synthetic */ as7(ls7 ls7Var, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = ls7Var;
-        this.c = arrayList;
+    public as7(Context context, String str) {
+        this.b = new ArrayList();
+        this.c = new ArrayList();
+        this.d = new ArrayList();
+        this.k = true;
+        this.t = false;
+        this.w = 0;
+        this.x = 0;
+        this.C = false;
+        Notification notification = new Notification();
+        this.F = notification;
+        this.a = context;
+        this.y = str;
+        notification.when = System.currentTimeMillis();
+        notification.audioStreamType = -1;
+        this.j = 0;
+        this.G = new ArrayList();
+        this.D = true;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                ls7 ls7Var = this.b;
-                ls7Var.x = this.c;
-                Intent intent = new Intent(a.b, (Class<?>) PopupNotificationActivity.class);
-                intent.putExtra("force", true);
-                intent.putExtra("currentAccount", ls7Var.currentAccount);
-                intent.setFlags(268763140);
-                a.b.startActivity(intent);
-                a.b.sendBroadcast(new Intent("android.intent.action.CLOSE_SYSTEM_DIALOGS"));
-                break;
-            case 1:
-                ls7 ls7Var2 = this.b;
-                ArrayList arrayList = this.c;
-                int size = arrayList.size();
-                for (int i = 0; i < size; i++) {
-                    ls7Var2.w.remove(arrayList.get(i));
-                }
-                lq7.e().k(lq7.g4, new Object[0]);
-                break;
-            case 2:
-                ls7 ls7Var3 = this.b;
-                ArrayList arrayList2 = this.c;
-                int size2 = arrayList2.size();
-                for (int i2 = 0; i2 < size2; i2++) {
-                    ls7Var3.w.remove(arrayList2.get(i2));
-                }
-                lq7.e().k(lq7.g4, new Object[0]);
-                break;
-            case 3:
-                ls7 ls7Var4 = this.b;
-                ArrayList arrayList3 = this.c;
-                int size3 = arrayList3.size();
-                for (int i3 = 0; i3 < size3; i3++) {
-                    ls7Var4.w.remove(arrayList3.get(i3));
-                }
-                lq7.e().k(lq7.g4, new Object[0]);
-                break;
-            default:
-                ls7 ls7Var5 = this.b;
-                ArrayList arrayList4 = this.c;
-                int size4 = arrayList4.size();
-                for (int i4 = 0; i4 < size4; i4++) {
-                    ls7Var5.w.remove(arrayList4.get(i4));
-                }
-                lq7.e().k(lq7.g4, new Object[0]);
-                break;
+    public static CharSequence c(CharSequence charSequence) {
+        return charSequence == null ? charSequence : charSequence.length() > 5120 ? charSequence.subSequence(0, 5120) : charSequence;
+    }
+
+    public final void a(int i, PendingIntent pendingIntent, String str) {
+        this.b.add(new pr7(i != 0 ? IconCompat.e(null, "", i) : null, str, pendingIntent, new Bundle(), null, true, 0, true));
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final Notification b() {
+        Notification build;
+        c41 c41Var = new c41(this);
+        as7 as7Var = (as7) c41Var.d;
+        js7 js7Var = as7Var.l;
+        if (js7Var != null) {
+            js7Var.b(c41Var);
         }
+        Notification.Builder builder = (Notification.Builder) c41Var.c;
+        boolean z = c41Var.a;
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 26) {
+            build = builder.build();
+        } else if (i >= 24) {
+            build = builder.build();
+            if (z != 0) {
+                if (build.getGroup() != null && (build.flags & 512) != 0 && z == 2) {
+                    c41.b(build);
+                }
+                if (build.getGroup() != null && (build.flags & 512) == 0 && z == 1) {
+                    c41.b(build);
+                }
+            }
+        } else {
+            builder.setExtras((Bundle) c41Var.e);
+            build = builder.build();
+            if (z != 0) {
+                if (build.getGroup() != null && (build.flags & 512) != 0 && z == 2) {
+                    c41.b(build);
+                }
+                if (build.getGroup() != null && (build.flags & 512) == 0 && z == 1) {
+                    c41.b(build);
+                }
+            }
+        }
+        if (js7Var != null) {
+            as7Var.l.getClass();
+            Bundle bundle = build.extras;
+            if (bundle != null) {
+                js7Var.a(bundle);
+            }
+        }
+        return build;
+    }
+
+    public final void d(String str) {
+        this.f = c(str);
+    }
+
+    public final void e(CharSequence charSequence) {
+        this.e = c(charSequence);
+    }
+
+    public final void f(int i, boolean z) {
+        Notification notification = this.F;
+        if (z) {
+            notification.flags |= i;
+        } else {
+            notification.flags &= ~i;
+        }
+    }
+
+    public final void g(Bitmap bitmap) {
+        IconCompat c;
+        if (bitmap == null) {
+            c = null;
+        } else {
+            if (Build.VERSION.SDK_INT < 27) {
+                Resources resources = this.a.getResources();
+                int dimensionPixelSize = resources.getDimensionPixelSize(R.dimen.compat_notification_large_icon_max_width);
+                int dimensionPixelSize2 = resources.getDimensionPixelSize(R.dimen.compat_notification_large_icon_max_height);
+                if (bitmap.getWidth() > dimensionPixelSize || bitmap.getHeight() > dimensionPixelSize2) {
+                    double min = Math.min(dimensionPixelSize / Math.max(1, bitmap.getWidth()), dimensionPixelSize2 / Math.max(1, bitmap.getHeight()));
+                    bitmap = Bitmap.createScaledBitmap(bitmap, (int) Math.ceil(bitmap.getWidth() * min), (int) Math.ceil(bitmap.getHeight() * min), true);
+                }
+            }
+            c = IconCompat.c(bitmap);
+        }
+        this.h = c;
+    }
+
+    public final void h(Uri uri) {
+        Notification notification = this.F;
+        notification.sound = uri;
+        notification.audioStreamType = 5;
+        notification.audioAttributes = zr7.a(zr7.d(zr7.c(zr7.b(), 4), 5));
+    }
+
+    public final void i(js7 js7Var) {
+        if (this.l != js7Var) {
+            this.l = js7Var;
+            if (js7Var.a != this) {
+                js7Var.a = this;
+                i(js7Var);
+            }
+        }
+    }
+
+    public final void j(String str) {
+        this.m = c(str);
+    }
+
+    public final void k(String str) {
+        this.F.tickerText = c(str);
+    }
+
+    public as7(Context context) {
+        this(context, null);
     }
 }

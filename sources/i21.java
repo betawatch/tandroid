@@ -1,32 +1,30 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Typeface;
-import android.widget.TextView;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class i21 implements zt3 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ l21 b;
+    public final /* synthetic */ su2 c;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public class i21 extends r11 {
-    public final de0 a;
-    public final TextView b;
-
-    public i21(Context context, trb trbVar) {
-        super(context, trbVar);
-        de0 de0Var = new de0(getContext());
-        this.a = de0Var;
-        TextView textView = new TextView(getContext());
-        this.b = textView;
-        addView(de0Var, rwe.i(30.0f, 30.0f, 8388627, 12.0f, 8.0f, 12.0f, 8.0f));
-        textView.setGravity(8388611);
-        textView.setPadding(0, hl.M(8.0f), 0, hl.M(8.0f));
-        vsb.X(textView, xrb.yj, trbVar);
-        textView.setTextSize(1, 15.0f);
-        textView.setTypeface(Typeface.SANS_SERIF);
-        addView(textView, rwe.i(-1.0f, -2.0f, 8388627, 56.0f, 0.0f, 16.0f, 0.0f));
+    public /* synthetic */ i21(su2 su2Var, l21 l21Var, byte b) {
+        this.a = b;
+        this.c = su2Var;
+        this.b = l21Var;
     }
 
-    @Override // a21
-    public CharSequence getAccessibilityText() {
-        return this.b.getText();
+    @Override // zt3
+    public final void a(tua tuaVar, float f, float f2) {
+        byte b = this.a;
+        l21 l21Var = this.b;
+        su2 su2Var = this.c;
+        switch (b) {
+            case 0:
+                ((fw) su2Var).accept(Float.valueOf(l21Var.getTranslationY()));
+                break;
+            default:
+                ((w52) su2Var).accept(Float.valueOf(l21Var.getTranslationY()));
+                break;
+        }
     }
 }

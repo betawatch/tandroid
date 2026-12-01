@@ -1,26 +1,30 @@
 // default package
 
-import android.text.InputFilter;
-import android.text.Spanned;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class i44 extends InputFilter.LengthFilter {
-    public final /* synthetic */ k44 a;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public i44(k44 k44Var) {
-        super(128);
-        this.a = k44Var;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class i44 implements tx9 {
+    @Override // tx9
+    public final int a() {
+        return 0;
     }
 
-    @Override // android.text.InputFilter.LengthFilter, android.text.InputFilter
-    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
-        CharSequence filter = super.filter(charSequence, i, i2, spanned, i3, i4);
-        if (filter != null && filter.length() == 0) {
-            hl.A3(this.a.a);
-            yw0.E.a();
-        }
-        return filter;
+    @Override // tx9
+    public final boolean i() {
+        return true;
+    }
+
+    @Override // tx9
+    public final int m(long j) {
+        return 0;
+    }
+
+    @Override // tx9
+    public final int p(jl4 jl4Var, ya3 ya3Var, int i) {
+        ya3Var.setFlags(4);
+        return -4;
+    }
+
+    @Override // tx9
+    public final void g() {
     }
 }

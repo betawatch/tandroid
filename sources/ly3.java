@@ -1,46 +1,98 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import android.widget.PopupWindow;
+import java.lang.reflect.Field;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class ly3 extends yo {
-    public final /* synthetic */ xy3 c;
+public final class ly3 extends PopupWindow {
+    public static Field f;
+    public static final e8 g = new e8();
+    public ViewTreeObserver.OnScrollChangedListener a;
+    public ViewTreeObserver b;
+    public final ky3 c;
+    public boolean d;
+    public final int e;
 
-    public ly3(xy3 xy3Var) {
-        this.c = xy3Var;
+    public ly3(ky3 ky3Var) {
+        super(ky3Var);
+        this.e = gl.M(gl.P1() ? 40.0f : 32.0f);
+        this.c = ky3Var;
+        setOutsideTouchable(true);
+        setClippingEnabled(true);
+        setInputMethodMode(2);
+        setSoftInputMode(0);
+        ky3Var.setFocusableInTouchMode(true);
+        ky3Var.setOnKeyListener(new w6(this, (byte) 3));
     }
 
-    @Override // yo
-    public final int i(int i) {
-        TLRPC.StickerSet stickerSet;
-        xy3 xy3Var = this.c;
-        u75 u75Var = xy3Var.x1;
-        jy3 jy3Var = xy3Var.o1;
-        hw hwVar = xy3Var.q1;
-        if (hwVar.getAdapter() == null || hwVar.getAdapter().d(i) != 1) {
-            return u75Var.J;
+    public final void a(View view) {
+        if (this.a != null) {
+            ViewTreeObserver viewTreeObserver = view.getWindowToken() != null ? view.getViewTreeObserver() : null;
+            ViewTreeObserver viewTreeObserver2 = this.b;
+            if (viewTreeObserver != viewTreeObserver2) {
+                if (viewTreeObserver2 != null && viewTreeObserver2.isAlive()) {
+                    this.b.removeOnScrollChangedListener(this.a);
+                }
+                this.b = viewTreeObserver;
+                if (viewTreeObserver != null) {
+                    viewTreeObserver.addOnScrollChangedListener(this.a);
+                }
+            }
         }
-        int i2 = 0;
-        int i3 = 0;
-        while (true) {
-            ArrayList[] arrayListArr = jy3Var.c;
-            if (i2 >= arrayListArr.length) {
-                break;
-            }
-            int size = arrayListArr[i2].size();
-            if (jy3Var.c.length > 1) {
-                size = Math.min(u75Var.J << 1, size);
-            }
-            i3 += size + 2;
-            if (i < i3) {
-                break;
-            }
-            i2++;
+    }
+
+    @Override // android.widget.PopupWindow
+    public final void dismiss() {
+        ViewTreeObserver viewTreeObserver;
+        setFocusable(false);
+        try {
+            super.dismiss();
+        } catch (Exception unused) {
         }
-        ArrayList arrayList = jy3Var.b;
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (arrayList == null || i2 >= arrayList.size()) ? null : (TLRPC.TL_messages_stickerSet) jy3Var.b.get(i2);
-        return (tL_messages_stickerSet == null || (stickerSet = tL_messages_stickerSet.set) == null || stickerSet.emojis) ? 5 : 8;
+        if (this.a == null || (viewTreeObserver = this.b) == null) {
+            return;
+        }
+        if (viewTreeObserver.isAlive()) {
+            this.b.removeOnScrollChangedListener(this.a);
+        }
+        this.b = null;
+    }
+
+    @Override // android.widget.PopupWindow
+    public final void showAsDropDown(View view, int i, int i2) {
+        try {
+            super.showAsDropDown(view, i, i2);
+            a(view);
+        } catch (Exception e) {
+            ae4.g(e, true);
+        }
+    }
+
+    @Override // android.widget.PopupWindow
+    public final void showAtLocation(View view, int i, int i2, int i3) {
+        ViewTreeObserver viewTreeObserver;
+        super.showAtLocation(view, i, i2, i3);
+        if (this.a == null || (viewTreeObserver = this.b) == null) {
+            return;
+        }
+        if (viewTreeObserver.isAlive()) {
+            this.b.removeOnScrollChangedListener(this.a);
+        }
+        this.b = null;
+    }
+
+    @Override // android.widget.PopupWindow
+    public final void update(View view, int i, int i2, int i3, int i4) {
+        super.update(view, i, i2, i3, i4);
+        a(view);
+    }
+
+    @Override // android.widget.PopupWindow
+    public final void update(View view, int i, int i2) {
+        super.update(view, i, i2);
+        a(view);
     }
 }

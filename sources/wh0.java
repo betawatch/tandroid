@@ -1,9 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public interface wh0 {
-    void a(gi0 gi0Var);
+import android.util.Log;
+import java.util.Locale;
 
-    void b();
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class wh0 {
+    public int a;
+    public String b;
+    public String c;
+
+    public wh0(String str, String... strArr) {
+        String sb;
+        if (strArr.length == 0) {
+            sb = "";
+        } else {
+            StringBuilder sb2 = new StringBuilder();
+            sb2.append('[');
+            for (String str2 : strArr) {
+                if (sb2.length() > 1) {
+                    sb2.append(",");
+                }
+                sb2.append(str2);
+            }
+            sb2.append("] ");
+            sb = sb2.toString();
+        }
+        this.c = sb;
+        this.b = str;
+        int i = 2;
+        w1f.c(str.length() <= 23, "tag \"%s\" is longer than the %d character maximum", str, 23);
+        while (i <= 7 && !Log.isLoggable(this.b, i)) {
+            i++;
+        }
+        this.a = i;
+    }
+
+    public final void a(String str, Object... objArr) {
+        if (this.a <= 3) {
+            Log.d(this.b, b(str, objArr));
+        }
+    }
+
+    public final String b(String str, Object... objArr) {
+        if (objArr.length > 0) {
+            str = String.format(Locale.US, str, objArr);
+        }
+        return this.c.concat(str);
+    }
+
+    public wh0(String str, int i, String str2) {
+        this.b = str;
+        this.a = i;
+        this.c = str2;
+    }
 }

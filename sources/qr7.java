@@ -1,81 +1,35 @@
 // default package
 
-import android.app.AppOpsManager;
 import android.app.Notification;
-import android.app.NotificationManager;
-import android.content.Context;
-import android.content.pm.ApplicationInfo;
-import android.os.Build;
-import android.os.Bundle;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import java.util.HashSet;
+import android.media.session.MediaSession;
+import android.support.v4.media.session.MediaSessionCompat$Token;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class qr7 {
-    public static String d;
-    public static pr7 g;
-    public final Context a;
-    public final NotificationManager b;
-    public static final Object c = new Object();
-    public static HashSet e = new HashSet();
-    public static final Object f = new Object();
-
-    public qr7(Context context) {
-        this.a = context;
-        this.b = (NotificationManager) context.getSystemService("notification");
+public abstract class qr7 {
+    public static Notification.MediaStyle a() {
+        return new Notification.MediaStyle();
     }
 
-    public static qr7 c(Context context) {
-        return new qr7(context);
-    }
-
-    public final boolean a() {
-        Method method;
-        Integer num;
-        if (Build.VERSION.SDK_INT >= 24) {
-            return lh0.a(this.b);
+    public static Notification.MediaStyle b(Notification.MediaStyle mediaStyle, int[] iArr, MediaSessionCompat$Token mediaSessionCompat$Token) {
+        if (iArr != null) {
+            e(mediaStyle, iArr);
         }
-        Context context = this.a;
-        AppOpsManager appOpsManager = (AppOpsManager) context.getSystemService("appops");
-        ApplicationInfo applicationInfo = context.getApplicationInfo();
-        String packageName = context.getApplicationContext().getPackageName();
-        int i = applicationInfo.uid;
-        try {
-            Class<?> cls = Class.forName(AppOpsManager.class.getName());
-            Class<?> cls2 = Integer.TYPE;
-            method = cls.getMethod("checkOpNoThrow", cls2, cls2, String.class);
-            num = (Integer) cls.getDeclaredField("OP_POST_NOTIFICATION").get(Integer.class);
-            num.getClass();
-        } catch (ClassNotFoundException | IllegalAccessException | NoSuchFieldException | NoSuchMethodException | RuntimeException | InvocationTargetException unused) {
+        if (mediaSessionCompat$Token != null) {
+            c(mediaStyle, (MediaSession.Token) mediaSessionCompat$Token.b);
         }
-        return ((Integer) method.invoke(appOpsManager, num, Integer.valueOf(i), packageName)).intValue() == 0;
+        return mediaStyle;
     }
 
-    public final void b(int i, String str) {
-        this.b.cancel(str, i);
+    public static void c(Notification.MediaStyle mediaStyle, MediaSession.Token token) {
+        mediaStyle.setMediaSession(token);
     }
 
-    public final void d(int i, Notification notification) {
-        e(null, i, notification);
+    public static void d(Notification.Builder builder, Notification.MediaStyle mediaStyle) {
+        builder.setStyle(mediaStyle);
     }
 
-    public final void e(String str, int i, Notification notification) {
-        Bundle bundle = notification.extras;
-        if (bundle == null || !bundle.getBoolean("android.support.useSideChannel")) {
-            this.b.notify(str, i, notification);
-            return;
-        }
-        mr7 mr7Var = new mr7(this.a.getPackageName(), i, str, notification);
-        synchronized (f) {
-            pr7 pr7Var = g;
-            if (pr7Var == null) {
-                pr7Var = new pr7(this.a.getApplicationContext());
-                g = pr7Var;
-            }
-            pr7Var.b.obtainMessage(0, mr7Var).sendToTarget();
-        }
-        this.b.cancel(str, i);
+    public static void e(Notification.MediaStyle mediaStyle, int... iArr) {
+        mediaStyle.setShowActionsInCompactView(iArr);
     }
 }

@@ -1,39 +1,98 @@
 // default package
 
 import android.content.Context;
-import android.net.Uri;
+import android.content.SharedPreferences;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
+import android.os.Bundle;
+import android.util.Log;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class v73 implements xj0 {
-    public static final jjb d = g4f.a(new l40((byte) 1));
-    public final lj7 a;
-    public final uh2 b;
-    public final int c;
+public final class v73 {
+    public final SharedPreferences a;
+    public final ik4 b;
+    public final Object c;
+    public TaskCompletionSource d;
+    public boolean e;
+    public boolean f;
+    public Boolean g;
+    public final TaskCompletionSource h;
 
-    public v73(ed edVar) {
-        this.b = new uh2((Context) edVar.c);
-        lj7 lj7Var = (lj7) d.get();
-        lj7Var.getClass();
-        this.a = lj7Var;
-        this.c = edVar.b;
+    /* JADX WARN: Removed duplicated region for block: B:17:0x0078  */
+    /* JADX WARN: Removed duplicated region for block: B:18:0x007c  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public v73(ik4 ik4Var) {
+        Boolean bool;
+        Boolean bool2;
+        PackageManager packageManager;
+        ApplicationInfo applicationInfo;
+        Bundle bundle;
+        Object obj = new Object();
+        this.c = obj;
+        this.d = new TaskCompletionSource();
+        this.e = false;
+        this.f = false;
+        this.h = new TaskCompletionSource();
+        ik4Var.a();
+        Context context = ik4Var.a;
+        this.b = ik4Var;
+        SharedPreferences sharedPreferences = context.getSharedPreferences("com.google.firebase.crashlytics", 0);
+        this.a = sharedPreferences;
+        if (sharedPreferences.contains("firebase_crashlytics_collection_enabled")) {
+            this.f = false;
+            bool = Boolean.valueOf(sharedPreferences.getBoolean("firebase_crashlytics_collection_enabled", true));
+        } else {
+            bool = null;
+        }
+        if (bool == null) {
+            try {
+                packageManager = context.getPackageManager();
+            } catch (PackageManager.NameNotFoundException e) {
+                Log.e("FirebaseCrashlytics", "Could not read data collection permission from manifest", e);
+            }
+            if (packageManager != null && (applicationInfo = packageManager.getApplicationInfo(context.getPackageName(), 128)) != null && (bundle = applicationInfo.metaData) != null && bundle.containsKey("firebase_crashlytics_collection_enabled")) {
+                bool2 = Boolean.valueOf(applicationInfo.metaData.getBoolean("firebase_crashlytics_collection_enabled"));
+                if (bool2 != null) {
+                    this.f = false;
+                    bool = null;
+                } else {
+                    this.f = true;
+                    bool = Boolean.valueOf(Boolean.TRUE.equals(bool2));
+                }
+            }
+            bool2 = null;
+            if (bool2 != null) {
+            }
+        }
+        this.g = bool;
+        synchronized (obj) {
+            if (a()) {
+                this.d.trySetResult(null);
+                this.e = true;
+            }
+        }
     }
 
-    @Override // xj0
-    public final da6 I(tv6 tv6Var) {
-        byte[] bArr = tv6Var.k;
-        if (bArr != null) {
-            return R(bArr);
+    public final synchronized boolean a() {
+        boolean z;
+        Boolean bool = this.g;
+        if (bool != null) {
+            z = bool.booleanValue();
+        } else {
+            try {
+                z = this.b.h();
+            } catch (IllegalStateException unused) {
+                z = false;
+            }
         }
-        Uri uri = tv6Var.n;
-        if (uri == null) {
-            return null;
+        String j = m00.j("Crashlytics automatic data collection ", z ? "ENABLED" : "DISABLED", " by ", this.g == null ? "global Firebase setting" : this.f ? "firebase_crashlytics_collection_enabled manifest flag" : "API", ".");
+        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+            Log.d("FirebaseCrashlytics", j, null);
         }
-        return this.a.a(new u73(this, uri, (byte) 1));
-    }
-
-    @Override // xj0
-    public final da6 R(byte[] bArr) {
-        return this.a.a(new u73(this, bArr, (byte) 0));
+        return z;
     }
 }

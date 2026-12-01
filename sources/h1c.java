@@ -1,98 +1,40 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.Window;
-import androidx.appcompat.widget.Toolbar;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class h1c implements la3 {
-    public Toolbar a;
-    public int b;
-    public View c;
-    public Drawable d;
-    public Drawable e;
-    public Drawable f;
-    public boolean g;
-    public CharSequence h;
-    public CharSequence i;
-    public CharSequence j;
-    public Window.Callback k;
-    public boolean l;
-    public b9 m;
-    public int n;
-    public Drawable o;
-
-    public final void a(int i) {
-        View view;
-        Toolbar toolbar = this.a;
-        int i2 = this.b ^ i;
-        this.b = i;
-        if (i2 != 0) {
-            if ((i2 & 4) != 0) {
-                if ((i & 4) != 0) {
-                    b();
-                }
-                if ((this.b & 4) != 0) {
-                    Drawable drawable = this.f;
-                    if (drawable == null) {
-                        drawable = this.o;
-                    }
-                    toolbar.setNavigationIcon(drawable);
-                } else {
-                    toolbar.setNavigationIcon((Drawable) null);
-                }
-            }
-            if ((i2 & 3) != 0) {
-                c();
-            }
-            if ((i2 & 8) != 0) {
-                if ((i & 8) != 0) {
-                    toolbar.setTitle(this.h);
-                    toolbar.setSubtitle(this.i);
-                } else {
-                    toolbar.setTitle((CharSequence) null);
-                    toolbar.setSubtitle((CharSequence) null);
-                }
-            }
-            if ((i2 & 16) == 0 || (view = this.c) == null) {
-                return;
-            }
-            if ((i & 16) != 0) {
-                toolbar.addView(view);
-            } else {
-                toolbar.removeView(view);
-            }
-        }
+public enum h1c extends v1c {
+    public h1c() {
+        super("AfterDoctypePublicIdentifier", 58);
     }
 
-    public final void b() {
-        if ((this.b & 4) != 0) {
-            boolean isEmpty = TextUtils.isEmpty(this.j);
-            Toolbar toolbar = this.a;
-            if (isEmpty) {
-                toolbar.setNavigationContentDescription(this.n);
-            } else {
-                toolbar.setNavigationContentDescription(this.j);
-            }
+    @Override // v1c
+    public final void c(fzb fzbVar, wk1 wk1Var) {
+        char d = wk1Var.d();
+        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
+            fzbVar.c = v1c.x0;
+            return;
         }
-    }
-
-    public final void c() {
-        Drawable drawable;
-        int i = this.b;
-        if ((i & 2) == 0) {
-            drawable = null;
-        } else if ((i & 1) != 0) {
-            drawable = this.e;
-            if (drawable == null) {
-                drawable = this.d;
-            }
+        if (d == '\"') {
+            fzbVar.m(this);
+            fzbVar.c = v1c.A0;
+            return;
+        }
+        if (d == '\'') {
+            fzbVar.m(this);
+            fzbVar.c = v1c.B0;
+            return;
+        }
+        qzb qzbVar = v1c.a;
+        if (d == '>') {
+            fzbVar.j();
+            fzbVar.c = qzbVar;
+        } else if (d != 65535) {
+            fzbVar.m(this);
+            fzbVar.c = v1c.D0;
         } else {
-            drawable = this.d;
+            fzbVar.l(this);
+            fzbVar.j();
+            fzbVar.c = qzbVar;
         }
-        this.a.setLogo(drawable);
     }
 }

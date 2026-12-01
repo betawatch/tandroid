@@ -1,214 +1,223 @@
 // default package
 
-import android.util.Log;
-import j$.util.Objects;
-import java.util.Map;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import android.util.SparseArray;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class rna {
-    public final uea a;
-    public final sda b;
-    public final rda c;
-    public final pvb d;
-    public final a83 e;
-    public final yr8 f;
-    public final xx2 g;
-    public hda h;
-    public boolean i;
-    public boolean j;
-    public String k;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class rna extends bb9 {
+    public final Context c;
+    public final byte d;
+    public boolean e;
+    public final /* synthetic */ eoa f;
 
-    public rna(uea ueaVar, sda sdaVar, rda rdaVar, pvb pvbVar, a83 a83Var, yr8 yr8Var, xx2 xx2Var) {
-        ueaVar.getClass();
-        sdaVar.getClass();
-        rdaVar.getClass();
-        pvbVar.getClass();
-        a83Var.getClass();
-        yr8Var.getClass();
-        xx2Var.getClass();
-        this.a = ueaVar;
-        this.b = sdaVar;
-        this.c = rdaVar;
-        this.d = pvbVar;
-        this.e = a83Var;
-        this.f = yr8Var;
-        this.g = xx2Var;
-        this.k = "";
-        czd.b(yie.a(xx2Var), new nna(this, null, (byte) 0));
+    /* JADX WARN: Multi-variable type inference failed */
+    public rna(eoa eoaVar, Context context, int i) {
+        this.f = eoaVar;
+        this.c = context;
+        this.d = i;
     }
 
-    public final void a() {
-        this.i = false;
-        if (this.h == null) {
-            Log.d("FirebaseSessions", "App backgrounded, but local SessionData not initialized");
-            return;
-        }
-        Log.d("FirebaseSessions", "App backgrounded on " + this.f.a());
-        czd.b(yie.a(this.g), new nna(this, null, (byte) 1));
+    @Override // sb9
+    public final boolean D(yc9 yc9Var) {
+        return true;
     }
 
-    public final void b() {
-        byte b = 1;
-        this.i = true;
-        hda hdaVar = this.h;
-        if (hdaVar == null) {
-            this.j = true;
-            Log.d("FirebaseSessions", "App foregrounded, but local SessionData not initialized");
-            return;
+    @Override // bb9
+    public final String F(int i) {
+        ArrayList arrayList = this.f.w1[this.d].e;
+        if (arrayList.isEmpty()) {
+            return "";
         }
-        kx2 kx2Var = null;
-        if (hdaVar == null) {
-            xt5.e("localSessionData");
-            throw null;
-        }
-        Log.d("FirebaseSessions", "App foregrounded on " + this.f.a());
-        if (d(hdaVar) || c(hdaVar)) {
-            czd.b(yie.a(this.g), new ik4(this, hdaVar, kx2Var, b));
-        }
-    }
-
-    public final boolean c(hda hdaVar) {
-        Map map = hdaVar.c;
-        boolean z = true;
-        yr8 yr8Var = this.f;
-        if (map == null) {
-            Log.d("FirebaseSessions", "No process data for " + yr8Var.a());
-            return true;
-        }
-        yr8Var.getClass();
-        wr8 wr8Var = (wr8) map.get(yr8Var.a());
-        if (wr8Var != null && wr8Var.a == yr8Var.c && xt5.a(wr8Var.b, (String) yr8Var.d.getValue())) {
-            z = false;
-        }
-        if (z) {
-            Log.d("FirebaseSessions", "Process " + yr8Var.a() + " is stale");
-        }
-        return z;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:21:0x004b, code lost:
-    
-        if (ps3.c(r8) == false) goto L17;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x0037, code lost:
-    
-        if (ps3.c(r8) == false) goto L17;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean d(hda hdaVar) {
-        long c;
-        lvb lvbVar = hdaVar.b;
-        lda ldaVar = hdaVar.a;
-        if (lvbVar == null) {
-            Log.d("FirebaseSessions", "Session " + ldaVar.a + " has not backgrounded yet");
-            return false;
-        }
-        this.d.getClass();
-        lvb a = pvb.a();
-        int i = ps3.d;
-        long d = goe.d(a.a - lvbVar.a, ts3.c);
-        uea ueaVar = this.a;
-        ps3 c2 = ueaVar.a.c();
-        if (c2 != null) {
-            c = c2.a;
-            if (c > 0) {
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            if (i <= ((ena) arrayList.get(i2)).b) {
+                return ((ena) arrayList.get(i2)).a;
             }
         }
-        ps3 c3 = ueaVar.b.c();
-        if (c3 != null) {
-            c = c3.a;
-            if (c > 0) {
-            }
-        }
-        c = goe.c(30, ts3.e);
-        boolean z = ps3.b(d, c) > 0;
-        if (z) {
-            Log.d("FirebaseSessions", "Session " + ldaVar.a + " is expired");
-        }
-        return z;
+        return ((ena) m00.g(1, arrayList)).a;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:13:0x0063  */
-    /* JADX WARN: Removed duplicated region for block: B:44:0x0032  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x0022  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object e(String str, ona onaVar, kx2 kx2Var) {
-        qna qnaVar;
-        int i;
-        String str2;
-        if (kx2Var instanceof qna) {
-            qnaVar = (qna) kx2Var;
-            int i2 = qnaVar.e;
-            if ((i2 & TLObject.FLAG_31) != 0) {
-                qnaVar.e = i2 - TLObject.FLAG_31;
-                Object obj = qnaVar.c;
-                gy2 gy2Var = gy2.a;
-                i = qnaVar.e;
-                if (i != 0) {
-                    e2f.b(obj);
-                    if (xt5.a(this.k, str)) {
-                        return edc.a;
-                    }
-                    this.k = str;
-                    pk4 pk4Var = pk4.a;
-                    qnaVar.a = str;
-                    qnaVar.b = onaVar;
-                    qnaVar.e = 1;
-                    obj = pk4Var.b(qnaVar);
-                    if (obj == gy2Var) {
-                        return gy2Var;
-                    }
+    @Override // bb9
+    public final void G(tb9 tb9Var, float f, int[] iArr) {
+        int measuredHeight = tb9Var.getChildAt(0).getMeasuredHeight();
+        float e = f * ((e() * measuredHeight) - (tb9Var.getMeasuredHeight() - tb9Var.getPaddingTop()));
+        iArr[0] = (int) (e / measuredHeight);
+        iArr[1] = ((int) e) % measuredHeight;
+    }
+
+    @Override // bb9
+    public final void J(tb9 tb9Var) {
+        if (this.e) {
+            this.e = false;
+            int i = 0;
+            for (int i2 = 0; i2 < tb9Var.getChildCount() && (i = eoa.Q(tb9Var.getChildAt(i2))) == 0; i2++) {
+            }
+            if (i == 0) {
+                this.f.L(this.d, tb9Var, true);
+            }
+        }
+    }
+
+    @Override // bb9
+    public final void K() {
+        this.e = true;
+        zma P = this.f.P(this.d);
+        if (P != null) {
+            eoa.m1(P, null, false);
+        }
+    }
+
+    @Override // bc9
+    public final int b() {
+        tna[] tnaVarArr = this.f.w1;
+        byte b = this.d;
+        tna tnaVar = tnaVarArr[b];
+        if (tnaVar.o) {
+            return tnaVar.e();
+        }
+        if (tnaVar.a.size() == 0 && !tnaVarArr[b].g) {
+            return 1;
+        }
+        if (tnaVarArr[b].a.size() == 0) {
+            tna tnaVar2 = tnaVarArr[b];
+            boolean[] zArr = tnaVar2.i;
+            if ((!zArr[0] || !zArr[1]) && tnaVar2.l) {
+                return 0;
+            }
+        }
+        if (tnaVarArr[b].e() != 0) {
+            return Math.max(tnaVarArr[b].e(), tnaVarArr[b].c().size() + tnaVarArr[b].d());
+        }
+        int size = tnaVarArr[b].c().size() + tnaVarArr[b].d();
+        if (size == 0) {
+            return size;
+        }
+        tna tnaVar3 = tnaVarArr[b];
+        boolean[] zArr2 = tnaVar3.i;
+        if (zArr2[0] && zArr2[1]) {
+            return size;
+        }
+        boolean z = tnaVar3.r;
+        if ((z ? tnaVar3.u : tnaVar3.n) != 0) {
+            return (z ? tnaVar3.u : tnaVar3.n) + size;
+        }
+        return size + 1;
+    }
+
+    @Override // bc9
+    public final int d(int i) {
+        tna[] tnaVarArr = this.f.w1;
+        byte b = this.d;
+        if (tnaVarArr[b].c.size() == 0 && !tnaVarArr[b].g) {
+            return 9;
+        }
+        tna tnaVar = tnaVarArr[b];
+        int i2 = tnaVar.m;
+        if (i < i2 || i >= tnaVar.a.size() + i2) {
+            return 8;
+        }
+        return (b == 2 || b == 4) ? 10 : 7;
+    }
+
+    @Override // bc9
+    public final int e() {
+        return this.f.w1[this.d].e();
+    }
+
+    @Override // bc9
+    public final void t(yc9 yc9Var, int i) {
+        eoa eoaVar = this.f;
+        long j = eoaVar.m1;
+        SparseArray[] sparseArrayArr = eoaVar.c1;
+        tna tnaVar = eoaVar.w1[this.d];
+        ArrayList arrayList = tnaVar.a;
+        int i2 = yc9Var.f;
+        View view = yc9Var.a;
+        if (i2 == 7) {
+            if (view instanceof xja) {
+                xja xjaVar = (xja) view;
+                a87 a87Var = (a87) arrayList.get(i - tnaVar.m);
+                xjaVar.c(a87Var, i != arrayList.size() - 1);
+                if (eoaVar.F1) {
+                    xjaVar.b(sparseArrayArr[(a87.B0(a87Var.k) > j ? 1 : (a87.B0(a87Var.k) == j ? 0 : -1)) == 0 ? (char) 0 : (char) 1].indexOfKey(a87Var.e1()) >= 0, !eoaVar.e1);
+                    return;
                 } else {
-                    if (i != 1) {
-                        llb.g("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    onaVar = qnaVar.b;
-                    str = qnaVar.a;
-                    e2f.b(obj);
+                    xjaVar.b(false, !eoaVar.e1);
+                    return;
                 }
-                for (ez2 ez2Var : ((Map) obj).values()) {
-                    cea ceaVar = new cea(str);
-                    ez2Var.getClass();
-                    String str3 = "App Quality Sessions session changed: " + ceaVar;
-                    if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-                        Log.d("FirebaseCrashlytics", str3, null);
-                    }
-                    wz6 wz6Var = ez2Var.b;
-                    synchronized (wz6Var) {
-                        if (!Objects.equals((String) wz6Var.d, str)) {
-                            wz6.b0((ie4) wz6Var.b, (String) wz6Var.c, str);
-                            wz6Var.d = str;
-                        }
-                    }
-                    int ordinal = onaVar.ordinal();
-                    if (ordinal == 0) {
-                        str2 = "Notified " + bea.a + " of new session " + str;
-                    } else {
-                        if (ordinal != 1) {
-                            throw new jq2();
-                        }
-                        str2 = "Notified " + bea.a + " of new fallback session " + str;
-                    }
-                    Log.d("FirebaseSessions", str2);
-                }
-                return edc.a;
+            }
+            return;
+        }
+        if (i2 == 10 && (view instanceof tja)) {
+            tja tjaVar = (tja) view;
+            a87 a87Var2 = (a87) arrayList.get(i - tnaVar.m);
+            tjaVar.f(a87Var2, i != arrayList.size() - 1);
+            if (eoaVar.F1) {
+                tjaVar.e(sparseArrayArr[(a87.B0(a87Var2.k) > j ? 1 : (a87.B0(a87Var2.k) == j ? 0 : -1)) == 0 ? (char) 0 : (char) 1].indexOfKey(a87Var2.e1()) >= 0, !eoaVar.e1);
+            } else {
+                tjaVar.e(false, !eoaVar.e1);
             }
         }
-        qnaVar = new qna(this, kx2Var);
-        Object obj2 = qnaVar.c;
-        gy2 gy2Var2 = gy2.a;
-        i = qnaVar.e;
-        if (i != 0) {
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // bc9
+    public final yc9 x(ViewGroup viewGroup, int i) {
+        View view;
+        View ui4Var;
+        eoa eoaVar = this.f;
+        sm4 sm4Var = eoaVar.E;
+        ArrayList arrayList = eoaVar.J0;
+        ysb ysbVar = eoaVar.I1;
+        Context context = this.c;
+        if (i != 7) {
+            byte b = 2;
+            byte b2 = this.d;
+            if (i == 8) {
+                sm4 sm4Var2 = new sm4(context, ysbVar);
+                if (b2 == 2) {
+                    sm4Var2.setViewType(4);
+                } else {
+                    sm4Var2.setViewType(3);
+                }
+                sm4Var2.x = false;
+                sm4Var2.setIsSingleCell(true);
+                sm4Var2.setGlobalGradientView(sm4Var);
+                view = sm4Var2;
+            } else {
+                if (i == 9) {
+                    bi G = eoa.G(b2, eoaVar.m1, ysbVar, context);
+                    G.setLayoutParams(new kc9(-1, -1));
+                    return new db9(G);
+                }
+                if (b2 != 4 || arrayList.isEmpty()) {
+                    ui4Var = new ui4(this, context, ysbVar, b);
+                } else {
+                    View view2 = (View) arrayList.get(0);
+                    arrayList.remove(0);
+                    ViewGroup viewGroup2 = (ViewGroup) view2.getParent();
+                    ui4Var = view2;
+                    if (viewGroup2 != null) {
+                        viewGroup2.removeView(view2);
+                        ui4Var = view2;
+                    }
+                }
+                tja tjaVar = (tja) ui4Var;
+                tjaVar.setGlobalGradientView(sm4Var);
+                view = ui4Var;
+                if (b2 == 4) {
+                    eoaVar.K0.add(tjaVar);
+                    view = ui4Var;
+                }
+            }
+        } else {
+            xja xjaVar = new xja(0, ysbVar, context);
+            xjaVar.setGlobalGradientView(sm4Var);
+            view = xjaVar;
         }
-        while (r5.hasNext()) {
-        }
-        return edc.a;
+        return sw6.h(view, view, -1, -2);
     }
 }

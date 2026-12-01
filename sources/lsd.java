@@ -1,51 +1,23 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class lsd extends srd {
-    public final /* synthetic */ tsd s;
+public final class lsd extends c4 {
+    public static final Parcelable.Creator<lsd> CREATOR = new rqd((byte) 10);
+    public final int a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lsd(tsd tsdVar) {
-        super((byte) 4);
-        this.s = tsdVar;
+    public lsd(int i) {
+        this.a = i;
     }
 
-    @Override // srd
-    public final drd B() {
-        return new fsd(this);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        if (!(obj instanceof Map.Entry)) {
-            return false;
-        }
-        Map.Entry entry = (Map.Entry) obj;
-        Object obj2 = this.s.get(entry.getKey());
-        return obj2 != null && obj2.equals(entry.getValue());
-    }
-
-    @Override // srd, java.util.Collection, java.util.Set
-    public final int hashCode() {
-        return maf.a(this.s.entrySet());
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final /* synthetic */ Iterator iterator() {
-        return A().listIterator(0);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.s.d.size();
-    }
-
-    @Override // q8d
-    public final tdc u() {
-        return A().listIterator(0);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        x3f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        x3f.s(parcel, r);
     }
 }

@@ -1,52 +1,199 @@
 // default package
 
+import android.app.Activity;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class i92 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ n92 b;
+public final class i92 extends LinearLayout {
+    public final ysb a;
+    public final TextView b;
+    public final ArrayList c;
+    public final ArrayList d;
 
-    public /* synthetic */ i92(n92 n92Var, byte b) {
-        this.a = b;
-        this.b = n92Var;
+    /* JADX WARN: Removed duplicated region for block: B:15:0x0112  */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x0120  */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x013a  */
+    /* JADX WARN: Removed duplicated region for block: B:86:0x0123  */
+    /* JADX WARN: Removed duplicated region for block: B:88:0x011a  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public i92(Activity activity, View view, int i, ysb ysbVar) {
+        super(activity);
+        int i2;
+        int i3;
+        ArrayList arrayList = new ArrayList();
+        this.c = arrayList;
+        this.d = new ArrayList();
+        this.a = ysbVar;
+        int M = gl.M(18.0f);
+        Paint e = ysbVar != null ? ysbVar.e("paintChatActionBackground") : null;
+        e = e == null ? ctb.T0("paintChatActionBackground") : e;
+        int i4 = ctb.a;
+        setBackground(new dz9(this, view, M, e));
+        setPadding(gl.M(16.0f), gl.M(12.0f), gl.M(16.0f), gl.M(12.0f));
+        setOrientation(1);
+        if (i == 0) {
+            TextView textView = new TextView(activity);
+            this.b = textView;
+            textView.setTextSize(1, 15.0f);
+            aub.X(textView, ctb.Zc, ysbVar);
+            textView.setGravity(1);
+            textView.setMaxWidth(gl.M(210.0f));
+            arrayList.add(textView);
+            addView(textView, uxe.r(-2, -2, 49));
+        } else if (i == 1) {
+            TextView textView2 = new TextView(activity);
+            this.b = textView2;
+            textView2.setTextSize(1, 15.0f);
+            aub.X(textView2, ctb.Zc, ysbVar);
+            textView2.setGravity(1);
+            textView2.setMaxWidth(gl.M(210.0f));
+            arrayList.add(textView2);
+            addView(textView2, uxe.r(-2, -2, 49));
+        } else {
+            u69 u69Var = new u69(activity);
+            u69Var.setAutoRepeat(true);
+            u69Var.f(R.raw.utyan_saved_messages, nr7.E1, nr7.E1, null);
+            u69Var.d();
+            addView(u69Var, uxe.t(-2, -2, 49, 0, 2, 0, 0));
+        }
+        TextView textView3 = new TextView(activity);
+        if (i == 0) {
+            i2 = 2131751092;
+        } else {
+            if (i != 1) {
+                textView3.setText(ve6.M0(2131752140, null));
+                textView3.setTextSize(1, 16.0f);
+                textView3.setTypeface(gl.o());
+                textView3.setGravity(1);
+                aub.X(textView3, ctb.Zc, ysbVar);
+                arrayList.add(textView3);
+                float f = 260.0f;
+                textView3.setMaxWidth(gl.M(260.0f));
+                addView(textView3, uxe.t(-2, -2, (i == 2 ? ve6.a0 ? 5 : 3 : 1) | 48, 0, 8, 0, i == 2 ? 0 : 8));
+                i3 = 0;
+                while (i3 < 4) {
+                    LinearLayout l = of4.l(activity, 0);
+                    addView(l, uxe.t(-2, -2, ve6.a0 ? 5 : 3, 0, 8, 0, 0));
+                    ImageView imageView = new ImageView(activity);
+                    float f2 = f;
+                    int i5 = ctb.Zc;
+                    aub.s(imageView, i5, ysbVar, PorterDuff.Mode.MULTIPLY);
+                    if (i == 0) {
+                        imageView.setImageResource(R.drawable.ic_lock_white);
+                    } else if (i == 2) {
+                        imageView.setImageResource(R.drawable.list_circle);
+                    } else {
+                        imageView.setImageResource(R.drawable.groups_overview_check);
+                    }
+                    this.d.add(imageView);
+                    TextView textView4 = new TextView(activity);
+                    textView4.setTextSize(1, 15.0f);
+                    aub.X(textView4, i5, ysbVar);
+                    this.c.add(textView4);
+                    textView4.setGravity((ve6.a0 ? 5 : 3) | 16);
+                    textView4.setMaxWidth(gl.M(f2));
+                    if (i3 != 0) {
+                        if (i3 != 1) {
+                            if (i3 != 2) {
+                                if (i3 == 3) {
+                                    if (i == 0) {
+                                        textView4.setText(ve6.M0(2131751093, null));
+                                    } else if (i == 2) {
+                                        textView4.setText(ve6.M0(2131752142, null));
+                                    } else {
+                                        textView4.setText(ve6.M0(2131749191, null));
+                                    }
+                                }
+                            } else if (i == 0) {
+                                textView4.setText(ve6.M0(2131751094, null));
+                            } else if (i == 2) {
+                                textView4.setText(ve6.M0(2131752143, null));
+                            } else {
+                                textView4.setText(ve6.M0(2131749192, null));
+                            }
+                        } else if (i == 0) {
+                            textView4.setText(ve6.M0(2131751095, null));
+                        } else if (i == 2) {
+                            textView4.setText(ve6.M0(2131752144, null));
+                        } else {
+                            textView4.setText(ve6.M0(2131749193, null));
+                        }
+                    } else if (i == 0) {
+                        textView4.setText(ve6.M0(2131751096, null));
+                    } else if (i == 2) {
+                        textView4.setText(ve6.M0(2131752145, null));
+                    } else {
+                        textView4.setText(ve6.M0(2131749194, null));
+                    }
+                    if (ve6.a0) {
+                        l.addView(textView4, uxe.o(-2, -2));
+                        if (i == 0) {
+                            l.addView(imageView, uxe.k(8.0f, 3.0f, 0.0f, 0.0f, -2, -2));
+                        } else if (i == 2) {
+                            l.addView(imageView, uxe.k(8.0f, 7.0f, 0.0f, 0.0f, -2, -2));
+                        } else {
+                            l.addView(imageView, uxe.k(8.0f, 3.0f, 0.0f, 0.0f, -2, -2));
+                        }
+                    } else {
+                        if (i == 0) {
+                            l.addView(imageView, uxe.k(0.0f, 4.0f, 8.0f, 0.0f, -2, -2));
+                        } else if (i == 2) {
+                            l.addView(imageView, uxe.k(0.0f, 8.0f, 8.0f, 0.0f, -2, -2));
+                        } else {
+                            l.addView(imageView, uxe.k(0.0f, 4.0f, 8.0f, 0.0f, -2, -2));
+                        }
+                        l.addView(textView4, uxe.o(-2, -2));
+                    }
+                    i3++;
+                    f = f2;
+                }
+            }
+            i2 = 2131749183;
+        }
+        of4.v(15.0f, i2, 1, textView3, null);
+        aub.X(textView3, ctb.Zc, ysbVar);
+        arrayList.add(textView3);
+        float f3 = 260.0f;
+        textView3.setMaxWidth(gl.M(260.0f));
+        addView(textView3, uxe.t(-2, -2, (i == 2 ? ve6.a0 ? 5 : 3 : 1) | 48, 0, 8, 0, i == 2 ? 0 : 8));
+        i3 = 0;
+        while (i3 < 4) {
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        n92 n92Var = this.b;
-        switch (b) {
-            case 0:
-                n92Var.k0();
+    public void setStatusText(CharSequence charSequence) {
+        this.b.setText(charSequence);
+    }
+
+    public void setTextColor(int i) {
+        int i2 = 0;
+        int i3 = 0;
+        while (true) {
+            ArrayList arrayList = this.c;
+            if (i3 >= arrayList.size()) {
                 break;
-            case 1:
-                n92Var.j0();
-                break;
-            case 2:
-                n92Var.b.dismiss();
-                n92Var.finishFragment();
-                break;
-            case 3:
-                n92Var.N.setChecked(n92Var.x0.autotranslation);
-                break;
-            default:
-                n92Var.e.setImageDrawable(n92Var.r);
-                n92Var.c0.o(R.drawable.msg_addphoto, xd6.M0(2131752169, "ChatSetPhotoOrVideo"), true);
-                TLRPC.User user = n92Var.D0;
-                if (user != null) {
-                    user.photo = null;
-                    n92Var.getMessagesController().i4(n92Var.D0, true, false);
-                }
-                n92Var.P0 = true;
-                if (n92Var.S0 == null) {
-                    n92Var.S0 = new p59(R.raw.camera_outline, hl.M(50.0f), hl.M(50.0f), false, null);
-                }
-                n92Var.c0.e.setTranslationX(-hl.M(8.0f));
-                n92Var.c0.e.setAnimation(n92Var.S0);
-                break;
+            }
+            ((TextView) arrayList.get(i3)).setTextColor(i);
+            i3++;
+        }
+        while (true) {
+            ArrayList arrayList2 = this.d;
+            if (i2 >= arrayList2.size()) {
+                return;
+            }
+            ((ImageView) arrayList2.get(i2)).setColorFilter(new PorterDuffColorFilter(ctb.v0(ctb.Zc, this.a), PorterDuff.Mode.MULTIPLY));
+            i2++;
         }
     }
 }

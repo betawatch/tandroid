@@ -1,88 +1,90 @@
 // default package
 
 import android.content.Context;
+import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.view.ViewConfiguration;
+import java.lang.reflect.Field;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class jp8 extends wo8 {
-    public static jp8 N2;
-    public final n8 L2;
-    public final String M2;
+public final class jp8 extends hnc {
+    public final /* synthetic */ np8 A0;
+    public long x0;
+    public boolean y0;
+    public final ip8 z0;
 
-    public jp8(e eVar, int i, TLRPC.User user, hy4 hy4Var, String str, boolean z, trb trbVar) {
-        super(eVar, i, user, hy4Var, null, trbVar);
-        this.M2 = str;
-        w21.a((FrameLayout) this.b, new oy((byte) 11));
-        if (!z) {
-            ra9 ra9Var = this.n1;
-            int i2 = this.u0;
-            ra9Var.setPadding(i2, 0, i2, hl.M(68.0f));
-            n8 n8Var = new n8(getContext(), this.J0);
-            this.L2 = n8Var;
-            n8Var.setOnClickListener(new tt7(this, (byte) 26));
-            n8 n8Var2 = this.L2;
-            n8Var2.e = true;
-            d51 d51Var = n8Var2.a;
-            d51Var.setEnabled(true);
-            d51Var.i(xd6.M0(2131749456, null), false, true);
-            vsb.h(xrb.h5, n8Var2.c, n8Var2.b);
-            this.b.addView(this.L2, rwe.d(-1, 68.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jp8(np8 np8Var, Context context) {
+        super(context);
+        this.A0 = np8Var;
+        try {
+            Field declaredField = hnc.class.getDeclaredField("r");
+            declaredField.setAccessible(true);
+            ip8 ip8Var = new ip8(this, getContext());
+            this.z0 = ip8Var;
+            declaredField.set(this, ip8Var);
+        } catch (Exception e) {
+            ae4.g(e, true);
         }
-        J();
     }
 
-    @Override // nx0
-    public final void H() {
-        super.H();
-        N2 = null;
-    }
-
-    @Override // wo8
-    public final int b1() {
-        return 6;
-    }
-
-    @Override // wo8
-    public final void c1(View view) {
-        ((r76) view).setSlug(this.M2);
-    }
-
-    @Override // wo8
-    public final View d1(Context context, int i) {
-        if (i != 6) {
-            return null;
+    public final boolean A(MotionEvent motionEvent) {
+        ip8 ip8Var;
+        if (motionEvent.getAction() == 0) {
+            this.x0 = System.currentTimeMillis();
+            return true;
         }
-        r76 r76Var = new r76(context, this.J0);
-        r76Var.setPadding(0, 0, 0, hl.M(8.0f));
-        return r76Var;
+        if (motionEvent.getAction() == 1) {
+            if (System.currentTimeMillis() - this.x0 <= ViewConfiguration.getTapTimeout() && (ip8Var = this.z0) != null && ip8Var.isFinished()) {
+                this.y0 = true;
+                float x = motionEvent.getX();
+                float width = getWidth() * 0.45f;
+                np8 np8Var = this.A0;
+                int i = np8Var.w1;
+                if (x <= width) {
+                    int i2 = i - 1;
+                    if (i2 >= 0) {
+                        x(i2, true);
+                    }
+                } else if (i + 1 < np8Var.j1.size()) {
+                    x(np8Var.w1 + 1, true);
+                }
+                this.y0 = false;
+                return false;
+            }
+        } else if (motionEvent.getAction() == 3) {
+            this.x0 = -1L;
+        }
+        return false;
     }
 
-    @Override // wo8
-    public final void f1(boolean z) {
-        super.f1(z);
-        this.K2.setLineSpacing(hl.M(2.0f), 1.0f);
-        ((ViewGroup.MarginLayoutParams) this.K2.getLayoutParams()).bottomMargin = hl.M(14.0f);
-        ((ViewGroup.MarginLayoutParams) this.K2.getLayoutParams()).topMargin = hl.M(12.0f);
-        this.K2.setText(hl.H2(hl.O2(xd6.M0(2131749460, "GiftPremiumAboutThisLink"), xrb.Xc, 0, new hp8(this, (byte) 0), null), hl.T2(xd6.M0(2131749459, "GiftPremiumAboutThisLinkEnd")), "%1$s"));
+    @Override // hnc, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        try {
+            A(motionEvent);
+            return super.onInterceptTouchEvent(motionEvent);
+        } catch (Exception unused) {
+            return false;
+        }
     }
 
-    @Override // wo8
-    public final void g1() {
-        int i = this.a2;
-        this.b2 = i;
-        this.c2 = i + 1;
-        int i2 = i + 2;
-        this.a2 = i2;
-        this.d2 = i2;
-        this.e2 = i2;
-        int size = this.S1.size() + i2;
-        this.f2 = size;
-        this.a2 = size + 1;
-        this.g2 = size;
+    @Override // hnc, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int M = gl.M(100.0f);
+        if (getChildCount() > 0) {
+            getChildAt(0).measure(i, 0);
+            M = getChildAt(0).getMeasuredHeight();
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(M + this.A0.B1, TLObject.FLAG_30));
+    }
+
+    @Override // hnc, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (this.A0.r1) {
+            return false;
+        }
+        return super.onTouchEvent(motionEvent) || A(motionEvent);
     }
 }

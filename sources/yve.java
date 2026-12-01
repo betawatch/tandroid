@@ -1,46 +1,43 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class yve extends oaf {
-    public final AtomicReferenceFieldUpdater a;
-    public final AtomicReferenceFieldUpdater b;
-    public final AtomicReferenceFieldUpdater c;
-    public final AtomicReferenceFieldUpdater d;
-    public final AtomicReferenceFieldUpdater e;
-
-    public yve(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater2, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater3, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater4, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater5) {
-        this.a = atomicReferenceFieldUpdater;
-        this.b = atomicReferenceFieldUpdater2;
-        this.c = atomicReferenceFieldUpdater3;
-        this.d = atomicReferenceFieldUpdater4;
-        this.e = atomicReferenceFieldUpdater5;
+public abstract class yve {
+    public static void a(ByteBuffer byteBuffer, double d) {
+        int i = (int) (d * 1.073741824E9d);
+        byteBuffer.put((byte) (((-16777216) & i) >> 24));
+        byteBuffer.put((byte) ((16711680 & i) >> 16));
+        byteBuffer.put((byte) ((65280 & i) >> 8));
+        byteBuffer.put((byte) (i & nr7.d4));
     }
 
-    @Override // oaf
-    public final void a(e9f e9fVar, e9f e9fVar2) {
-        this.b.lazySet(e9fVar, e9fVar2);
+    public static void b(ByteBuffer byteBuffer, double d) {
+        int i = (int) (d * 65536.0d);
+        byteBuffer.put((byte) (((-16777216) & i) >> 24));
+        byteBuffer.put((byte) ((16711680 & i) >> 16));
+        byteBuffer.put((byte) ((65280 & i) >> 8));
+        byteBuffer.put((byte) (i & nr7.d4));
     }
 
-    @Override // oaf
-    public final void b(e9f e9fVar, Thread thread) {
-        this.a.lazySet(e9fVar, thread);
+    public static void c(ByteBuffer byteBuffer, double d) {
+        short s = (short) (d * 256.0d);
+        byteBuffer.put((byte) ((65280 & s) >> 8));
+        byteBuffer.put((byte) (s & 255));
     }
 
-    @Override // oaf
-    public final boolean c(eef eefVar, mle mleVar, mle mleVar2) {
-        return xbf.a(this.d, eefVar, mleVar, mleVar2);
+    public static void d(int i, ByteBuffer byteBuffer) {
+        f((65535 & i) >> 8, byteBuffer);
+        byteBuffer.put((byte) (i & nr7.d4));
     }
 
-    @Override // oaf
-    public final boolean d(eef eefVar, Object obj, Object obj2) {
-        return xbf.a(this.e, eefVar, obj, obj2);
+    public static void e(int i, ByteBuffer byteBuffer) {
+        d((16777215 & i) >> 8, byteBuffer);
+        byteBuffer.put((byte) (i & nr7.d4));
     }
 
-    @Override // oaf
-    public final boolean e(eef eefVar, e9f e9fVar, e9f e9fVar2) {
-        return xbf.a(this.c, eefVar, e9fVar, e9fVar2);
+    public static void f(int i, ByteBuffer byteBuffer) {
+        byteBuffer.put((byte) (i & nr7.d4));
     }
 }

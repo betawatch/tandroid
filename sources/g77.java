@@ -1,66 +1,77 @@
 // default package
 
 import android.content.Context;
-import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class g77 extends umc {
-    public final /* synthetic */ b87 W;
+public final class g77 extends sb9 {
+    public final /* synthetic */ Context c;
+    public final /* synthetic */ em0 d;
+    public final /* synthetic */ y00 e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ c18 h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public g77(b87 b87Var, Context context, x77 x77Var) {
-        super(context, x77Var);
-        this.W = b87Var;
+    public g77(c18 c18Var, Context context, em0 em0Var, y00 y00Var, boolean z) {
+        this.h = c18Var;
+        this.c = context;
+        this.d = em0Var;
+        this.e = y00Var;
+        this.f = z;
     }
 
-    @Override // umc, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
+    @Override // sb9
+    public final boolean D(yc9 yc9Var) {
+        return true;
+    }
+
+    @Override // bc9
+    public final int b() {
+        return this.h.u0.size();
+    }
+
+    @Override // bc9
+    public final int d(int i) {
+        return ((a87) this.h.u0.get((r1.size() - 1) - i)).U;
+    }
+
+    @Override // bc9
+    public final void t(yc9 yc9Var, int i) {
         boolean z;
-        int i = 0;
-        while (true) {
-            View[] viewArr = this.W.f.e;
-            if (i >= viewArr.length) {
-                z = false;
-                break;
+        s77 d;
+        c18 c18Var = this.h;
+        ArrayList arrayList = c18Var.u0;
+        a87 a87Var = (a87) arrayList.get((arrayList.size() - 1) - i);
+        View view = yc9Var.a;
+        if (!(view instanceof yc2)) {
+            if (view instanceof rl1) {
+                ((rl1) view).setMessageObject(a87Var);
+                return;
             }
-            View view = viewArr[i];
-            if (view != null) {
-                v77 v77Var = (v77) view;
-                if (v77Var.a == 0) {
-                    z = v77Var.e.i;
-                    break;
-                }
-            }
-            i++;
+            return;
         }
-        if (z) {
-            return false;
+        yc2 yc2Var = (yc2) view;
+        v77 v77Var = c18Var.v0;
+        if (v77Var == null || (d = v77Var.d(a87Var)) == null) {
+            z = false;
+        } else {
+            z = d.c != 0;
         }
-        return C(motionEvent);
+        v77 v77Var2 = c18Var.v0;
+        yc2Var.z3(a87Var, v77Var2, v77Var2 != null, z, false, false);
     }
 
-    @Override // umc
-    public final void v() {
-        View view = this.e[0];
-        if (view instanceof v77) {
-            ((v77) view).e.U();
+    @Override // bc9
+    public final yc9 x(ViewGroup viewGroup, int i) {
+        i77 i77Var = this.h.F0;
+        Context context = this.c;
+        if (i == 1) {
+            return new db9(new e77(this, context, i77Var));
         }
-    }
-
-    @Override // umc
-    public final void x(boolean z) {
-        b87 b87Var = this.W;
-        b87Var.e.setSelectedTab(b87Var.f.getPositionAnimated());
-        View[] viewArr = this.e;
-        View view = viewArr[0];
-        if (view instanceof v77) {
-            ((v77) view).e.F();
-        }
-        View view2 = viewArr[1];
-        if (view2 instanceof v77) {
-            ((v77) view2).e.F();
-        }
+        f77 f77Var = new f77(this, context, bgc.t0, i77Var);
+        f77Var.f6 = true;
+        return new db9(f77Var);
     }
 }

@@ -1,208 +1,163 @@
 // default package
 
-import android.os.AsyncTask;
-import java.io.InputStream;
-import java.io.OutputStream;
-import java.net.HttpURLConnection;
-import java.net.URL;
-import java.util.Locale;
-import java.util.Scanner;
-import org.json.JSONObject;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
-import org.telegram.ui.p;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class x58 extends AsyncTask {
-    public final /* synthetic */ bd1 a;
-    public final /* synthetic */ p b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class x58 {
+    private Path a = new Path();
+    public float b = -1.0f;
+    public final ArrayList c = new ArrayList();
 
-    public x58(p pVar, bd1 bd1Var) {
-        this.b = pVar;
-        this.a = bd1Var;
+    public final void a(String str, float f) {
+        try {
+            u58 u58Var = new u58();
+            u58Var.a = new ArrayList();
+            u58Var.b = f * 1.0f;
+            String[] split = str.split(" ");
+            int i = 0;
+            while (i < split.length) {
+                char charAt = split[i].charAt(0);
+                if (charAt == 'C') {
+                    t58 t58Var = new t58();
+                    t58Var.c = (Float.parseFloat(split[i + 1]) - 26.0f) * 0.293f;
+                    t58Var.d = (Float.parseFloat(split[i + 2]) - 28.0f) * 0.293f;
+                    t58Var.e = (Float.parseFloat(split[i + 3]) - 26.0f) * 0.293f;
+                    t58Var.f = (Float.parseFloat(split[i + 4]) - 28.0f) * 0.293f;
+                    t58Var.a = (Float.parseFloat(split[i + 5]) - 26.0f) * 0.293f;
+                    i += 6;
+                    t58Var.b = (Float.parseFloat(split[i]) - 28.0f) * 0.293f;
+                    u58Var.a.add(t58Var);
+                } else if (charAt == 'L') {
+                    v58 v58Var = new v58();
+                    v58Var.a = (Float.parseFloat(split[i + 1]) - 26.0f) * 0.293f;
+                    i += 2;
+                    v58Var.b = (Float.parseFloat(split[i]) - 28.0f) * 0.293f;
+                    u58Var.a.add(v58Var);
+                } else if (charAt == 'M') {
+                    w58 w58Var = new w58();
+                    w58Var.a = (Float.parseFloat(split[i + 1]) - 26.0f) * 0.293f;
+                    i += 2;
+                    w58Var.b = (Float.parseFloat(split[i]) - 28.0f) * 0.293f;
+                    u58Var.a.add(w58Var);
+                }
+                i++;
+            }
+            this.c.add(u58Var);
+        } catch (Exception e) {
+            ae4.g(e, true);
+        }
     }
 
-    /* JADX WARN: Can't wrap try/catch for region: R(20:0|1|2|3|(15:52|53|(3:55|56|(1:58))|(1:7)(2:48|(1:50)(1:51))|8|9|10|11|12|13|14|15|(1:23)(1:19)|20|21)|5|(0)(0)|8|9|10|11|12|13|14|15|(1:17)|23|20|21|(1:(0))) */
-    /* JADX WARN: Code restructure failed: missing block: B:33:0x0150, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:8:0x0026, code lost:
     
-        r15 = move-exception;
+        if (r10 < r11) goto L10;
      */
-    /* JADX WARN: Code restructure failed: missing block: B:34:0x013e, code lost:
-    
-        r15 = r14;
-        r14 = r15;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:36:0x0158, code lost:
-    
-        ed4.g(r14, true);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:37:0x015b, code lost:
-    
-        if (r15 != null) goto L50;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:38:0x015d, code lost:
-    
-        r15.disconnect();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:40:0x0161, code lost:
-    
-        r14 = th;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:41:0x0162, code lost:
-    
-        r4 = r15;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:42:0x0163, code lost:
-    
-        if (r4 != null) goto L55;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:43:0x0165, code lost:
-    
-        r4.disconnect();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:44:0x0168, code lost:
-    
-        throw r14;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:45:0x014e, code lost:
-    
-        r15 = move-exception;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:46:0x013b, code lost:
-    
-        r4 = r14;
-        r14 = r15;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:59:0x0079, code lost:
-    
-        if (r14.endsWith(".smart-glocal.com/cds/v1/tokenize/card") == false) goto L11;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:43:0x0165  */
-    /* JADX WARN: Removed duplicated region for block: B:48:0x0084 A[Catch: all -> 0x0154, Exception -> 0x0156, TryCatch #4 {all -> 0x0154, blocks: (B:3:0x000c, B:53:0x0058, B:56:0x006b, B:58:0x0073, B:7:0x007e, B:8:0x009b, B:48:0x0084, B:50:0x008c, B:51:0x0094), top: B:2:0x000c }] */
-    /* JADX WARN: Removed duplicated region for block: B:7:0x007e A[Catch: all -> 0x0154, Exception -> 0x0156, TRY_ENTER, TryCatch #4 {all -> 0x0154, blocks: (B:3:0x000c, B:53:0x0058, B:56:0x006b, B:58:0x0073, B:7:0x007e, B:8:0x009b, B:48:0x0084, B:50:0x008c, B:51:0x0094), top: B:2:0x000c }] */
-    @Override // android.os.AsyncTask
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final Object doInBackground(Object[] objArr) {
-        JSONObject jSONObject;
-        String string;
-        HttpURLConnection httpURLConnection;
-        OutputStream outputStream;
-        int responseCode;
-        p pVar = this.b;
-        bd1 bd1Var = this.a;
-        HttpURLConnection httpURLConnection2 = null;
-        r4 = null;
-        r4 = null;
-        String str = null;
-        try {
-            try {
-                jSONObject = new JSONObject();
-                JSONObject jSONObject2 = new JSONObject();
-                jSONObject2.put("number", (String) bd1Var.a);
-                jSONObject2.put("expiration_month", String.format(Locale.US, "%02d", (Integer) bd1Var.m));
-                jSONObject2.put("expiration_year", String.valueOf((Integer) bd1Var.n));
-                jSONObject2.put("security_code", String.valueOf((String) bd1Var.b));
-                jSONObject.put("card", jSONObject2);
-            } catch (Throwable th) {
-                th = th;
-            }
-        } catch (Exception e) {
-            e = e;
-            HttpURLConnection httpURLConnection3 = null;
-        }
-        try {
-            if (pVar.D0.native_params != null) {
-                try {
-                    string = new JSONObject(pVar.D0.native_params.data).getString("tokenize_url");
-                    if (string != null) {
-                        try {
-                            if (string.startsWith("https://")) {
-                            }
-                        } catch (Exception unused) {
-                        }
-                    }
-                } catch (Exception unused2) {
+    public final void b(Canvas canvas, Paint paint, float f) {
+        float f2;
+        float f3;
+        if (this.b != f) {
+            this.b = f;
+            ArrayList arrayList = this.c;
+            int size = arrayList.size();
+            u58 u58Var = null;
+            u58 u58Var2 = null;
+            for (int i = 0; i < size; i++) {
+                u58 u58Var3 = (u58) arrayList.get(i);
+                if (u58Var2 != null) {
+                    float f4 = u58Var2.b;
+                    f3 = u58Var3.b;
                 }
-                httpURLConnection = (HttpURLConnection) (string == null ? new URL(string) : pVar.D0.invoice.test ? new URL("https://tgb-playground.smart-glocal.com/cds/v1/tokenize/card") : new URL("https://tgb.smart-glocal.com/cds/v1/tokenize/card")).openConnection();
-                httpURLConnection.setConnectTimeout(30000);
-                httpURLConnection.setReadTimeout(80000);
-                httpURLConnection.setUseCaches(false);
-                httpURLConnection.setDoOutput(true);
-                httpURLConnection.setRequestMethod("POST");
-                httpURLConnection.setRequestProperty("Content-Type", "application/json");
-                httpURLConnection.setRequestProperty("X-PUBLIC-TOKEN", pVar.k0);
-                outputStream = httpURLConnection.getOutputStream();
-                outputStream.write(jSONObject.toString().getBytes("UTF-8"));
-                outputStream.close();
-                responseCode = httpURLConnection.getResponseCode();
-                if (responseCode >= 200 || responseCode >= 300) {
-                    boolean z = g11.a;
-                    InputStream errorStream = httpURLConnection.getErrorStream();
-                    String next = new Scanner(errorStream, "UTF-8").useDelimiter("\\A").next();
-                    errorStream.close();
-                    ed4.d(String.valueOf(next));
+                f3 = u58Var3.b;
+                if (f3 <= f) {
+                    u58Var2 = u58Var3;
+                }
+                if ((u58Var == null || u58Var.b > f3) && f3 >= f) {
+                    u58Var = u58Var3;
+                }
+            }
+            if (u58Var == u58Var2) {
+                u58Var2 = null;
+            }
+            if (u58Var2 != null && u58Var == null) {
+                u58Var = u58Var2;
+                u58Var2 = null;
+            }
+            if (u58Var == null) {
+                return;
+            }
+            ArrayList arrayList2 = u58Var.a;
+            if (u58Var2 != null && u58Var2.a.size() != arrayList2.size()) {
+                return;
+            }
+            this.a.reset();
+            int size2 = arrayList2.size();
+            for (int i2 = 0; i2 < size2; i2++) {
+                Object obj = u58Var2 != null ? u58Var2.a.get(i2) : null;
+                Object obj2 = arrayList2.get(i2);
+                if (obj != null && obj.getClass() != obj2.getClass()) {
+                    return;
+                }
+                if (u58Var2 != null) {
+                    float f5 = u58Var2.b;
+                    f2 = (f - f5) / (u58Var.b - f5);
                 } else {
-                    JSONObject jSONObject3 = new JSONObject();
-                    InputStream inputStream = httpURLConnection.getInputStream();
-                    String next2 = new Scanner(inputStream, "UTF-8").useDelimiter("\\A").next();
-                    inputStream.close();
-                    jSONObject3.put("token", new JSONObject(next2).getJSONObject("data").getString("token"));
-                    jSONObject3.put(TeXSymbolParser.TYPE_ATTR, "card");
-                    str = jSONObject3.toString();
+                    f2 = 1.0f;
                 }
-                httpURLConnection.disconnect();
-                return str;
-            }
-            outputStream.write(jSONObject.toString().getBytes("UTF-8"));
-            outputStream.close();
-            responseCode = httpURLConnection.getResponseCode();
-            if (responseCode >= 200) {
-            }
-            boolean z2 = g11.a;
-            InputStream errorStream2 = httpURLConnection.getErrorStream();
-            String next3 = new Scanner(errorStream2, "UTF-8").useDelimiter("\\A").next();
-            errorStream2.close();
-            ed4.d(String.valueOf(next3));
-            httpURLConnection.disconnect();
-            return str;
-        } catch (Throwable th2) {
-            if (outputStream != null) {
-                try {
-                    outputStream.close();
-                } catch (Throwable th3) {
-                    th2.addSuppressed(th3);
+                if (obj2 instanceof w58) {
+                    w58 w58Var = (w58) obj2;
+                    w58 w58Var2 = (w58) obj;
+                    Path path = this.a;
+                    if (w58Var2 != null) {
+                        float f6 = w58Var2.a;
+                        float O = gl.O(((w58Var.a - f6) * f2) + f6);
+                        float f7 = w58Var2.b;
+                        path.moveTo(O, gl.O(((w58Var.b - f7) * f2) + f7));
+                    } else {
+                        path.moveTo(gl.O(w58Var.a), gl.O(w58Var.b));
+                    }
+                } else if (obj2 instanceof v58) {
+                    v58 v58Var = (v58) obj2;
+                    v58 v58Var2 = (v58) obj;
+                    Path path2 = this.a;
+                    if (v58Var2 != null) {
+                        float f8 = v58Var2.a;
+                        float O2 = gl.O(((v58Var.a - f8) * f2) + f8);
+                        float f9 = v58Var2.b;
+                        path2.lineTo(O2, gl.O(((v58Var.b - f9) * f2) + f9));
+                    } else {
+                        path2.lineTo(gl.O(v58Var.a), gl.O(v58Var.b));
+                    }
+                } else if (obj2 instanceof t58) {
+                    t58 t58Var = (t58) obj2;
+                    t58 t58Var2 = (t58) obj;
+                    Path path3 = this.a;
+                    if (t58Var2 != null) {
+                        float f10 = t58Var2.c;
+                        float O3 = gl.O(((t58Var.c - f10) * f2) + f10);
+                        float f11 = t58Var2.d;
+                        float O4 = gl.O(((t58Var.d - f11) * f2) + f11);
+                        float f12 = t58Var2.e;
+                        float O5 = gl.O(((t58Var.e - f12) * f2) + f12);
+                        float f13 = t58Var2.f;
+                        float O6 = gl.O(((t58Var.f - f13) * f2) + f13);
+                        float f14 = t58Var2.a;
+                        float O7 = gl.O(((t58Var.a - f14) * f2) + f14);
+                        float f15 = t58Var2.b;
+                        path3.cubicTo(O3, O4, O5, O6, O7, gl.O(((t58Var.b - f15) * f2) + f15));
+                    } else {
+                        path3.cubicTo(gl.O(t58Var.c), gl.O(t58Var.d), gl.O(t58Var.e), gl.O(t58Var.f), gl.O(t58Var.a), gl.O(t58Var.b));
+                    }
                 }
             }
-            throw th2;
+            this.a.close();
         }
-        string = null;
-        httpURLConnection = (HttpURLConnection) (string == null ? new URL(string) : pVar.D0.invoice.test ? new URL("https://tgb-playground.smart-glocal.com/cds/v1/tokenize/card") : new URL("https://tgb.smart-glocal.com/cds/v1/tokenize/card")).openConnection();
-        httpURLConnection.setConnectTimeout(30000);
-        httpURLConnection.setReadTimeout(80000);
-        httpURLConnection.setUseCaches(false);
-        httpURLConnection.setDoOutput(true);
-        httpURLConnection.setRequestMethod("POST");
-        httpURLConnection.setRequestProperty("Content-Type", "application/json");
-        httpURLConnection.setRequestProperty("X-PUBLIC-TOKEN", pVar.k0);
-        outputStream = httpURLConnection.getOutputStream();
-    }
-
-    @Override // android.os.AsyncTask
-    public final void onPostExecute(Object obj) {
-        String str = (String) obj;
-        p pVar = this.b;
-        if (pVar.R0) {
-            return;
-        }
-        if (str == null) {
-            jj.t0(xd6.M0(2131747123, null), pVar);
-        } else {
-            pVar.x0 = str;
-            pVar.h0();
-        }
-        pVar.M0(true, false);
-        pVar.I0(false);
+        canvas.drawPath(this.a, paint);
     }
 }

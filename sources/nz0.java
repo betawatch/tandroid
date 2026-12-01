@@ -1,25 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public interface nz0 {
-    void a(float f);
+import android.content.Context;
+import android.view.MotionEvent;
 
-    void b(uz0 uz0Var);
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class nz0 extends o3a {
+    public final /* synthetic */ byte n0;
 
-    void c(String str);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public nz0(Context context, tub tubVar) {
+        super(tubVar, context, false);
+        this.n0 = (byte) 3;
+    }
 
-    void d(long j);
+    @Override // o3a, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.n0) {
+            case 0:
+                if (motionEvent.getAction() == 0) {
+                    getParent().requestDisallowInterceptTouchEvent(true);
+                }
+                break;
+            case 1:
+                if (motionEvent.getAction() == 0) {
+                    getParent().requestDisallowInterceptTouchEvent(true);
+                }
+                break;
+            case 2:
+                if (motionEvent.getAction() == 0) {
+                    getParent().requestDisallowInterceptTouchEvent(true);
+                }
+                break;
+            default:
+                if (motionEvent.getAction() == 0) {
+                    getParent().requestDisallowInterceptTouchEvent(true);
+                }
+                break;
+        }
+        return d(motionEvent);
+    }
 
-    void e(ez0 ez0Var);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ nz0(Context context, boolean z, ysb ysbVar, byte b) {
+        super(ysbVar, context, z);
+        this.n0 = b;
+    }
 
-    void f();
-
-    void g(long j, int i, long j2);
-
-    long h();
-
-    wg i(rz0 rz0Var, qz0 qz0Var);
-
-    mz0 j(Runnable runnable, long j);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ nz0(Context context) {
+        super(context);
+        this.n0 = (byte) 1;
+    }
 }

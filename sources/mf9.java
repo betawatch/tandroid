@@ -1,20 +1,7 @@
 // default package
 
-import android.os.Process;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class mf9 extends Thread {
-    public final byte a;
-
-    public mf9(Runnable runnable) {
-        super(runnable, "fonts-androidx");
-        this.a = (byte) 10;
-    }
-
-    @Override // java.lang.Thread, java.lang.Runnable
-    public final void run() {
-        Process.setThreadPriority(this.a);
-        super.run();
-    }
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public interface mf9 {
+    void f(long j, m28 m28Var);
 }

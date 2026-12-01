@@ -1,43 +1,56 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.ViewTreeObserver;
+import android.view.KeyEvent;
+import android.widget.TextView;
+import androidx.appcompat.widget.SearchView;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class ky1 implements ViewTreeObserver.OnPreDrawListener {
-    public final /* synthetic */ wx1 a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ ChatActivityEnterView d;
+public final class ky1 implements TextView.OnEditorActionListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public ky1(ChatActivityEnterView chatActivityEnterView, wx1 wx1Var, float f, float f2) {
-        this.d = chatActivityEnterView;
-        this.a = wx1Var;
-        this.b = f;
-        this.c = f2;
+    public /* synthetic */ ky1(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // android.view.ViewTreeObserver.OnPreDrawListener
-    public final boolean onPreDraw() {
-        vba vbaVar;
-        wx1 wx1Var = this.a;
-        wx1Var.getViewTreeObserver().removeOnPreDrawListener(this);
-        ChatActivityEnterView chatActivityEnterView = this.d;
-        ww1 ww1Var = chatActivityEnterView.R0;
-        if (chatActivityEnterView.F0 == wx1Var && (vbaVar = chatActivityEnterView.q0) != null && vbaVar.getVisibility() != 0) {
-            float left = (this.b - wx1Var.getLeft()) - chatActivityEnterView.I;
-            float left2 = this.c - ww1Var.getLeft();
-            ValueAnimator duration = ValueAnimator.ofFloat(1.0f, 0.0f).setDuration(150L);
-            duration.setInterpolator(v43.f);
-            duration.addUpdateListener(new jy1(this, left, left2, (byte) 0));
-            duration.addListener(new v5(this, duration, (byte) 11));
-            chatActivityEnterView.q0.setTag(duration);
-            chatActivityEnterView.H = left;
-            chatActivityEnterView.B2();
-            ww1Var.setTranslationX(left2);
-            duration.start();
+    @Override // android.widget.TextView.OnEditorActionListener
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj;
+                if (i == 4) {
+                    chatActivityEnterView.E1();
+                } else if (keyEvent != null && i == 0 && !keyEvent.isShiftPressed()) {
+                    if (chatActivityEnterView.q3) {
+                        if (keyEvent.isCtrlPressed()) {
+                        }
+                    } else if (!keyEvent.isCtrlPressed()) {
+                    }
+                    if (keyEvent.getAction() == 0 && chatActivityEnterView.O2 == null) {
+                        chatActivityEnterView.E1();
+                    }
+                }
+                break;
+            case 1:
+                if (i == 6) {
+                    ((ie3) obj).run();
+                    break;
+                }
+                break;
+            case 2:
+                if (i == 6) {
+                    ((Runnable) obj).run();
+                    break;
+                }
+                break;
+            default:
+                ((SearchView) obj).p();
+                break;
         }
         return true;
     }

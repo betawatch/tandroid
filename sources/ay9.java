@@ -1,36 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public class ay9 extends c2 implements hy2 {
-    public final kx2 e;
+import android.app.Activity;
+import android.graphics.Canvas;
+import org.telegram.ui.SaveToGallerySettingsActivity;
 
-    public ay9(kx2 kx2Var, xx2 xx2Var) {
-        super(xx2Var, true);
-        this.e = kx2Var;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class ay9 extends hn {
+    public boolean s;
+    public final lm w;
+    public final /* synthetic */ SaveToGallerySettingsActivity x;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ay9(SaveToGallerySettingsActivity saveToGallerySettingsActivity, Activity activity) {
+        super(activity, true, true, false);
+        this.x = saveToGallerySettingsActivity;
+        this.w = new lm(this);
+        getDrawable().K = true;
     }
 
-    @Override // wx5
-    public final boolean A() {
-        return true;
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float f = this.s ? 1.0f : 0.0f;
+        lm lmVar = this.w;
+        lmVar.e(false, f);
+        int i = ctb.y6;
+        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.x;
+        setTextColor(yn2.f(lmVar.c, saveToGallerySettingsActivity.getThemedColor(i), saveToGallerySettingsActivity.getThemedColor(ctb.n6)));
+        super.dispatchDraw(canvas);
     }
 
-    @Override // wx5
-    public void f(Object obj) {
-        pbc.c(pue.a(this.e), d3e.a(obj));
-    }
-
-    @Override // wx5
-    public void g(Object obj) {
-        this.e.resumeWith(d3e.a(obj));
-    }
-
-    @Override // hy2
-    public final hy2 getCallerFrame() {
-        kx2 kx2Var = this.e;
-        if (kx2Var instanceof hy2) {
-            return (hy2) kx2Var;
+    public final void e(boolean z, boolean z2) {
+        if (this.s != z) {
+            this.s = z;
+            this.w.e(z2, z ? 1.0f : 0.0f);
+            invalidate();
         }
-        return null;
     }
 }

@@ -1,19 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class x62 extends lc3 {
-    public final /* synthetic */ h72 F;
+import android.animation.ValueAnimator;
 
-    public x62(h72 h72Var) {
-        this.F = h72Var;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class x62 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ b72 b;
+
+    public /* synthetic */ x62(b72 b72Var, byte b) {
+        this.a = b;
+        this.b = b72Var;
     }
 
-    @Override // lc3
-    public final void P(ub9 ub9Var) {
-        if (ub9Var.b() == 0) {
-            h72 h72Var = this.F;
-            h72Var.b.I1(h72Var, 0);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        b72 b72Var = this.b;
+        switch (b) {
+            case 0:
+                b72Var.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                b72Var.invalidate();
+                break;
+            default:
+                b72Var.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                b72Var.invalidate();
+                break;
         }
     }
 }

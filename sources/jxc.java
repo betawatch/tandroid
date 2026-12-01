@@ -1,76 +1,42 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.ui.Wallet.c;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class jxc implements ggc {
+public final /* synthetic */ class jxc implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ nxc b;
-    public final /* synthetic */ m01 c;
-    public final /* synthetic */ c d;
+    public final /* synthetic */ WalletEngine2 b;
+    public final /* synthetic */ lhc c;
+    public final /* synthetic */ TL_wallet.sendTransfer d;
+    public final /* synthetic */ String e;
 
-    public /* synthetic */ jxc(nxc nxcVar, m01 m01Var, c cVar, byte b) {
+    public /* synthetic */ jxc(WalletEngine2 walletEngine2, lhc lhcVar, TL_wallet.sendTransfer sendtransfer, String str, byte b) {
         this.a = b;
-        this.b = nxcVar;
-        this.c = m01Var;
-        this.d = cVar;
+        this.b = walletEngine2;
+        this.c = lhcVar;
+        this.d = sendtransfer;
+        this.e = str;
     }
 
-    @Override // ggc
-    public final void a(Object obj, Object obj2) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        c cVar = this.d;
-        m01 m01Var = this.c;
-        nxc nxcVar = this.b;
+        String str = this.e;
+        TL_wallet.sendTransfer sendtransfer = this.d;
+        lhc lhcVar = this.c;
+        WalletEngine2 walletEngine2 = this.b;
         switch (b) {
             case 0:
-                u45 u45Var = (u45) obj;
-                String str = (String) obj2;
-                m01Var.c(false);
-                if (u45Var != null) {
-                    uxc uxcVar = new uxc();
-                    uxcVar.h = true;
-                    ArrayList arrayList = uxcVar.a;
-                    arrayList.clear();
-                    if (!u45Var.d()) {
-                        arrayList.addAll(u45Var.f());
-                    }
-                    uxcVar.Z();
-                    uxcVar.f = new nnc(nxcVar, cVar, (byte) 28);
-                    nxcVar.presentFragment(uxcVar);
-                    break;
-                } else {
-                    e31.b0(nxcVar).f0(str != null ? str : "NULL_ERROR", false);
-                    break;
-                }
+                walletEngine2.lambda$prepareTonConnectTransfer$4(lhcVar, sendtransfer, str);
+                break;
+            case 1:
+                walletEngine2.lambda$prepareTonConnectTransferPair$7(lhcVar, sendtransfer, str);
+                break;
             default:
-                r45 r45Var = (r45) obj;
-                String str2 = (String) obj2;
-                m01Var.c(false);
-                if (r45Var != null) {
-                    if (!nxcVar.f) {
-                        nxcVar.e.add(r45Var);
-                        uxc uxcVar2 = new uxc();
-                        u45 u45Var2 = r45Var.b;
-                        ArrayList arrayList2 = uxcVar2.a;
-                        arrayList2.clear();
-                        if (!u45Var2.d()) {
-                            arrayList2.addAll(u45Var2.f());
-                        }
-                        uxcVar2.Z();
-                        uxcVar2.f = new kwc(nxcVar, cVar, r45Var, (byte) 4);
-                        nxcVar.presentFragment(uxcVar2);
-                        break;
-                    } else {
-                        r45Var.close();
-                        break;
-                    }
-                } else {
-                    e31.b0(nxcVar).f0(str2 != null ? str2 : "NULL_ERROR", false);
-                    break;
-                }
+                walletEngine2.lambda$prepareSendNFT$28(lhcVar, sendtransfer, str);
+                break;
         }
     }
 }

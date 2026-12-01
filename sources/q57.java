@@ -1,18 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class q57 {
-    public final kt4 a;
-    public final fq2 b;
-    public final c4b c;
-    public final xx2 d;
+import android.view.CollapsibleActionView;
+import android.view.View;
+import android.widget.FrameLayout;
 
-    public q57(kt4 kt4Var, fq2 fq2Var, c4b c4bVar, xx2 xx2Var) {
-        xx2Var.getClass();
-        this.a = kt4Var;
-        this.b = fq2Var;
-        this.c = c4bVar;
-        this.d = xx2Var;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class q57 extends FrameLayout implements pm2 {
+    public final CollapsibleActionView a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public q57(View view) {
+        super(view.getContext());
+        this.a = (CollapsibleActionView) view;
+        addView(view);
+    }
+
+    @Override // pm2
+    public final void onActionViewCollapsed() {
+        this.a.onActionViewCollapsed();
+    }
+
+    @Override // pm2
+    public final void onActionViewExpanded() {
+        this.a.onActionViewExpanded();
     }
 }

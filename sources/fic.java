@@ -1,40 +1,140 @@
 // default package
 
-import org.telegram.messenger.voip.VideoCapturerDevice;
+import android.animation.AnimatorSet;
+import android.graphics.Point;
+import android.view.Window;
+import android.widget.FrameLayout;
+import java.lang.ref.WeakReference;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.security.MessageDigest;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class fic implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ VideoCapturerDevice b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ int d;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class fic implements e24 {
+    public static final long[] d = {128, 64, 32, 16, 8, 4, 2, 1};
+    public boolean a;
+    public int b;
+    public final Object c;
 
-    public /* synthetic */ fic(VideoCapturerDevice videoCapturerDevice, int i, long j) {
-        this.b = videoCapturerDevice;
-        this.d = i;
-        this.c = j;
+    public fic(MessageDigest messageDigest, int i) {
+        ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN);
+        this.c = messageDigest;
+        this.b = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.d;
-        long j = this.c;
-        VideoCapturerDevice videoCapturerDevice = this.b;
-        switch (b) {
-            case 0:
-                videoCapturerDevice.lambda$onStateChanged$6(i, j);
-                break;
-            default:
-                videoCapturerDevice.lambda$onStateChanged$7(j, i);
-                break;
+    public static long b(int i, boolean z, byte[] bArr) {
+        long j = bArr[0] & 255;
+        if (z) {
+            j &= ~d[i - 1];
+        }
+        for (int i2 = 1; i2 < i; i2++) {
+            j = (j << 8) | (bArr[i2] & 255);
+        }
+        return j;
+    }
+
+    public final boolean a() {
+        p34 p34Var;
+        iy1 iy1Var;
+        ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) this.c;
+        if (chatActivityEnterView.m4) {
+            return (chatActivityEnterView.o4 || (iy1Var = chatActivityEnterView.F0) == null || iy1Var.length() <= 0) && (p34Var = chatActivityEnterView.V0.z0) != null && p34Var.b() > 0 && !chatActivityEnterView.Z3;
+        }
+        return false;
+    }
+
+    public final void c() {
+        ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) this.c;
+        vra vraVar = chatActivityEnterView.b2;
+        if (a()) {
+            AnimatorSet animatorSet = chatActivityEnterView.q4;
+            if (animatorSet != null) {
+                animatorSet.cancel();
+            }
+            chatActivityEnterView.t4 = true;
+            this.a = chatActivityEnterView.o4;
+            chatActivityEnterView.o4 = true;
+            nr7.e().k(nr7.j1, 1);
+            int height = ((((vraVar.getHeight() - gl.m) - gl.n) - gl.M(6.0f)) - a.getCurrentActionBarHeight()) - chatActivityEnterView.getHeight();
+            chatActivityEnterView.s4 = height;
+            if (chatActivityEnterView.G2 == 2) {
+                int M = gl.M(175.0f);
+                Point point = gl.q;
+                chatActivityEnterView.s4 = Math.min(height, M + (point.x > point.y ? chatActivityEnterView.n3 : chatActivityEnterView.m3));
+            }
+            if (chatActivityEnterView.I7 == null) {
+                chatActivityEnterView.V0.getLayoutParams().height = chatActivityEnterView.s4;
+            }
+            chatActivityEnterView.V0.setLayerType(2, null);
+            vraVar.requestLayout();
+            if (chatActivityEnterView.i6) {
+                vraVar.setForeground(new mb1(chatActivityEnterView));
+            }
+            this.b = (int) chatActivityEnterView.getTranslationY();
+            mz1 mz1Var = chatActivityEnterView.O3;
+            if (mz1Var != null) {
+                mz1Var.Y0();
+            }
         }
     }
 
-    public /* synthetic */ fic(VideoCapturerDevice videoCapturerDevice, long j, int i) {
-        this.b = videoCapturerDevice;
-        this.c = j;
-        this.d = i;
+    public final long d(ic3 ic3Var, boolean z, boolean z2, int i) {
+        int i2;
+        byte[] bArr = (byte[]) this.c;
+        if (!this.a) {
+            if (!ic3Var.c(bArr, 0, 1, z)) {
+                return -1L;
+            }
+            int i3 = bArr[0] & 255;
+            int i4 = 0;
+            while (true) {
+                if (i4 >= 8) {
+                    i2 = -1;
+                    break;
+                }
+                if ((d[i4] & i3) != 0) {
+                    i2 = i4 + 1;
+                    break;
+                }
+                i4++;
+            }
+            this.b = i2;
+            if (i2 == -1) {
+                qmb.g("No valid varint length mask found");
+                return 0L;
+            }
+            this.a = true;
+        }
+        int i5 = this.b;
+        if (i5 > i) {
+            this.a = false;
+            return -2L;
+        }
+        if (i5 != 1) {
+            ic3Var.c(bArr, 1, i5 - 1, false);
+        }
+        this.a = false;
+        return b(this.b, z2, bArr);
+    }
+
+    public /* synthetic */ fic(FrameLayout frameLayout) {
+        this.c = frameLayout;
+    }
+
+    public fic(Window window) {
+        this.c = new yxb(new WeakReference(window), (byte) 25);
+    }
+
+    public fic(kw4 kw4Var, boolean z, int i) {
+        this.c = kw4Var;
+        this.a = z;
+        this.b = i;
+    }
+
+    public fic() {
+        this.c = new byte[8];
     }
 }

@@ -1,10 +1,104 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class xm0 extends kt7 {
-    @Override // kt7
-    public final CharSequence d(int i) {
-        return xd6.G(i, "Minutes", new Object[0]);
+public final class xm0 extends View {
+    public final gn a;
+    public float b;
+    public ValueAnimator c;
+    public int d;
+    public final Paint e;
+
+    public xm0(Context context) {
+        super(context);
+        this.b = 1.0f;
+        gn gnVar = new gn(false, false, true);
+        this.a = gnVar;
+        gnVar.n(0.3f, 250L, q53.h);
+        gnVar.setCallback(this);
+        gnVar.w(gl.M(11.5f));
+        gnVar.x(gl.o());
+        gnVar.u(-1);
+        gnVar.t("", true, true);
+        gnVar.b = 17;
+        Paint paint = new Paint(1);
+        this.e = paint;
+        paint.setColor(-6915073);
+        setVisibility(8);
+    }
+
+    public final void a(int i, boolean z) {
+        if (!zn0.k()) {
+            i = 0;
+        }
+        if (i > 0) {
+            setVisibility(0);
+        }
+        gn gnVar = this.a;
+        if (z) {
+            gnVar.a();
+            if (i != this.d && i > 0) {
+                ValueAnimator valueAnimator = this.c;
+                if (valueAnimator != null) {
+                    valueAnimator.cancel();
+                    this.c = null;
+                }
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                this.c = ofFloat;
+                ofFloat.addUpdateListener(new g0(this, (byte) 16));
+                this.c.addListener(new h0(this, (byte) 22));
+                m00.o(2.0f, this.c);
+                this.c.setDuration(200L);
+                this.c.start();
+            }
+        }
+        this.d = i;
+        int length = gnVar.i.length();
+        gnVar.t("x" + i, z, true);
+        int length2 = gnVar.i.length();
+        invalidate();
+        if (length != length2) {
+            requestLayout();
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        canvas.save();
+        canvas.translate(gl.M(3.0f), gl.M(3.0f));
+        Rect rect = gl.Q;
+        int M = gl.M(8.0f);
+        gn gnVar = this.a;
+        rect.set(0, 0, M + ((int) gnVar.c()), gl.M(20.0f));
+        RectF rectF = gl.P;
+        rectF.set(rect);
+        if (this.b != 1.0f) {
+            canvas.save();
+            float f = this.b;
+            canvas.scale(f, f, rect.centerX(), rect.centerY());
+        }
+        canvas.drawRoundRect(rectF, gl.M(10.0f), gl.M(10.0f), this.e);
+        rect.set(0, 0, (int) rectF.width(), gl.M(19.0f));
+        gnVar.setBounds(rect);
+        gnVar.draw(canvas);
+        if (this.b != 1.0f) {
+            canvas.restore();
+        }
+        canvas.restore();
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) (this.a.e() + gl.M(15.0f)), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(26.0f), TLObject.FLAG_30));
     }
 }

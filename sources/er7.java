@@ -1,17 +1,32 @@
 // default package
 
-import android.app.Notification;
-import android.app.Person;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class er7 {
-    public static Parcelable a(Person person) {
-        return person;
+public final /* synthetic */ class er7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nr7 b;
+
+    public /* synthetic */ er7(nr7 nr7Var, byte b) {
+        this.a = b;
+        this.b = nr7Var;
     }
 
-    public static Notification.MessagingStyle.Message b(CharSequence charSequence, long j, Person person) {
-        return new Notification.MessagingStyle.Message(charSequence, j, person);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        nr7 nr7Var = this.b;
+        switch (b) {
+            case 0:
+            case 2:
+                nr7Var.c();
+                break;
+            case 1:
+                nr7Var.getClass();
+                nr7Var.i = new er7(nr7Var, (byte) 2);
+                break;
+            default:
+                nr7Var.o();
+                break;
+        }
     }
 }

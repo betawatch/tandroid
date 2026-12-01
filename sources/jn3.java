@@ -1,36 +1,35 @@
 // default package
 
-import org.telegram.messenger.beta.R;
+import java.util.Comparator;
+import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class jn3 implements Runnable {
+public final /* synthetic */ class jn3 implements Comparator {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ on3 b;
-    public final /* synthetic */ String c;
+    public final /* synthetic */ float[] b;
 
-    public /* synthetic */ jn3(on3 on3Var, String str, byte b) {
+    public /* synthetic */ jn3(float[] fArr, byte b) {
         this.a = b;
-        this.b = on3Var;
-        this.c = str;
+        this.b = fArr;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
         byte b = this.a;
-        String str = this.c;
-        on3 on3Var = this.b;
+        float[] fArr = this.b;
+        Integer num = (Integer) obj;
+        Integer num2 = (Integer) obj2;
         switch (b) {
             case 0:
-                on3Var.D(str);
+                tn3[] tn3VarArr = DictationAsr.a;
                 break;
-            default:
-                on3Var.L = str;
-                om3 om3Var = new om3(p7c.F0(p7c.K0(str, null, null)), 0L, null, false);
-                om3Var.e = str;
-                om3Var.f = R.drawable.outline_ai_translate2;
-                on3Var.c(om3Var);
+            case 3:
+                float f = fArr[num.intValue()];
+                float log = f > 0.0f ? (float) Math.log(f) : 0.0f;
+                float f2 = fArr[num2.intValue()];
                 break;
         }
+        return Float.compare(fArr[(num.intValue() * 3) + 2], fArr[(num2.intValue() * 3) + 2]);
     }
 }

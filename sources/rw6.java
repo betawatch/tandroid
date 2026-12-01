@@ -1,352 +1,628 @@
 // default package
 
-import android.content.Context;
-import android.media.MediaRoute2Info;
-import android.media.MediaRouter2;
-import android.media.MediaRouter2$RouteCallback;
-import android.media.RouteDiscoveryPreference;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
-import android.os.Messenger;
+import android.os.IBinder;
 import android.text.TextUtils;
-import android.util.ArrayMap;
-import android.util.ArraySet;
-import android.util.Log;
+import j$.util.Objects;
 import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-import org.telegram.messenger.beta.R;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class rw6 extends hy6 {
-    public final mw6 E;
-    public final h40 F;
-    public ArrayList G;
-    public final ArrayMap H;
-    public final MediaRouter2 r;
-    public final bj4 s;
-    public final ArrayMap w;
-    public final MediaRouter2$RouteCallback x;
-    public final qw6 y;
+public final class rw6 {
+    public static final rw6 M = new rw6(new pw6());
+    public static final String N;
+    public static final String O;
+    public static final String P;
+    public static final String Q;
+    public static final String R;
+    public static final String S;
+    public static final String T;
+    public static final String U;
+    public static final String V;
+    public static final String W;
+    public static final String X;
+    public static final String Y;
+    public static final String Z;
+    public static final String a0;
+    public static final String b0;
+    public static final String c0;
+    public static final String d0;
+    public static final String e0;
+    public static final String f0;
+    public static final String g0;
+    public static final String h0;
+    public static final String i0;
+    public static final String j0;
+    public static final String k0;
+    public static final String l0;
+    public static final String m0;
+    public static final String n0;
+    public static final String o0;
+    public static final String p0;
+    public static final String q0;
+    public static final String r0;
+    public static final String s0;
+    public static final String t0;
+    public static final String u0;
+    public static final String v0;
+    public static final String w0;
+    public final CharSequence A;
+    public final CharSequence B;
+    public final CharSequence C;
+    public final CharSequence D;
+    public final Integer E;
+    public final Integer F;
+    public final CharSequence G;
+    public final CharSequence H;
+    public final CharSequence I;
+    public final Integer J;
+    public final Bundle K;
+    public final pr5 L;
+    public final CharSequence a;
+    public final CharSequence b;
+    public final CharSequence c;
+    public final CharSequence d;
+    public final CharSequence e;
+    public final CharSequence f;
+    public final CharSequence g;
+    public final Long h;
+    public final i79 i;
+    public final i79 j;
+    public final byte[] k;
+    public x31 l;
+    public final Integer m;
+    public final Uri n;
+    public final Integer o;
+    public final Integer p;
+    public final Integer q;
+    public final Boolean r;
+    public final Boolean s;
+    public final Integer t;
+    public final Integer u;
+    public final Integer v;
+    public final Integer w;
+    public final Integer x;
+    public final Integer y;
+    public final Integer z;
 
     static {
-        Log.isLoggable("MR2Provider", 3);
+        String str = jhc.a;
+        N = "0";
+        O = "1";
+        P = "2";
+        Q = "3";
+        R = "4";
+        S = "5";
+        T = "6";
+        U = "8";
+        V = "9";
+        W = "a";
+        X = "b";
+        Y = "c";
+        Z = "d";
+        a0 = "e";
+        b0 = "f";
+        c0 = "g";
+        d0 = "h";
+        e0 = "i";
+        f0 = "j";
+        g0 = "k";
+        h0 = "l";
+        i0 = "m";
+        j0 = "n";
+        k0 = "o";
+        l0 = "p";
+        m0 = "q";
+        n0 = "r";
+        o0 = "s";
+        p0 = "t";
+        q0 = "u";
+        r0 = "v";
+        s0 = "w";
+        t0 = "x";
+        u0 = "y";
+        v0 = "z";
+        w0 = "rs";
     }
 
-    public rw6(Context context, bj4 bj4Var) {
-        super(context, null);
-        this.w = new ArrayMap();
-        this.y = new qw6(this);
-        this.E = new mw6(this);
-        this.G = new ArrayList();
-        this.H = new ArrayMap();
-        this.r = MediaRouter2.getInstance(context);
-        this.s = bj4Var;
-        this.F = new h40(new Handler(Looper.getMainLooper()), (byte) 0);
-        if (Build.VERSION.SDK_INT >= 34) {
-            this.x = new pw6(this, (byte) 1);
-        } else {
-            this.x = new pw6(this, (byte) 0);
-        }
-    }
-
-    public static Messenger n(MediaRouter2.RoutingController routingController) {
-        Bundle controlHints = routingController.getControlHints();
-        if (controlHints == null) {
-            return null;
-        }
-        return (Messenger) controlHints.getParcelable("androidx.mediarouter.media.KEY_MESSENGER");
-    }
-
-    public static String p(gy6 gy6Var) {
-        MediaRouter2.RoutingController routingController;
-        if ((gy6Var instanceof nw6) && (routingController = ((nw6) gy6Var).g) != null) {
-            return routingController.getId();
-        }
-        return null;
-    }
-
-    @Override // hy6
-    public final fy6 c(String str) {
-        Iterator it = this.w.entrySet().iterator();
-        while (it.hasNext()) {
-            nw6 nw6Var = (nw6) ((Map.Entry) it.next()).getValue();
-            if (TextUtils.equals(str, nw6Var.f)) {
-                return nw6Var;
-            }
-        }
-        return null;
-    }
-
-    @Override // hy6
-    public final gy6 d(String str) {
-        return new ow6((String) this.H.get(str), null);
-    }
-
-    @Override // hy6
-    public final gy6 e(String str, String str2) {
-        String str3 = (String) this.H.get(str);
-        for (nw6 nw6Var : this.w.values()) {
-            if (TextUtils.equals(str2, nw6Var.p())) {
-                return new ow6(str3, nw6Var);
-            }
-        }
-        Log.w("MR2Provider", "Could not find the matching GroupRouteController. routeId=" + str + ", routeGroupId=" + str2);
-        return new ow6(str3, null);
-    }
-
-    @Override // hy6
-    public final void f(mx6 mx6Var) {
-        RouteDiscoveryPreference build;
-        String str;
-        int i = qy6.c == null ? 0 : qy6.c().B;
-        MediaRouter2$RouteCallback mediaRouter2$RouteCallback = this.x;
-        mw6 mw6Var = this.E;
-        qw6 qw6Var = this.y;
-        if (i <= 0) {
-            this.r.unregisterRouteCallback(mediaRouter2$RouteCallback);
-            this.r.unregisterTransferCallback(qw6Var);
-            this.r.unregisterControllerCallback(mw6Var);
-            return;
-        }
-        sy6 sy6Var = qy6.c().u;
-        boolean z = sy6Var == null ? false : sy6Var.d;
-        if (mx6Var == null) {
-            mx6Var = new mx6(iy6.c, false);
-        }
-        mx6Var.a();
-        ArrayList c = mx6Var.b.c();
-        if (!z) {
-            c.remove("android.media.intent.category.LIVE_AUDIO");
-        } else if (!c.contains("android.media.intent.category.LIVE_AUDIO")) {
-            c.add("android.media.intent.category.LIVE_AUDIO");
-        }
-        zh2 zh2Var = new zh2();
-        zh2Var.a(c);
-        iy6 b = zh2Var.b();
-        boolean b2 = mx6Var.b();
-        if (b == null) {
-            wd6.i("selector must not be null");
-            return;
-        }
-        Bundle bundle = new Bundle();
-        bundle.putBundle("selector", b.a);
-        bundle.putBoolean("activeScan", b2);
-        MediaRouter2 mediaRouter2 = this.r;
-        b.a();
-        if (b.b.contains(null)) {
-            gd3.c();
-            build = new RouteDiscoveryPreference.Builder(new ArrayList(), false).build();
-        } else {
-            boolean z2 = bundle.getBoolean("activeScan");
-            ArrayList arrayList = new ArrayList();
-            ArrayList c2 = b.c();
-            int size = c2.size();
-            int i2 = 0;
-            while (i2 < size) {
-                Object obj = c2.get(i2);
-                i2++;
-                str = (String) obj;
-                str.getClass();
-                switch (str) {
-                    case "android.media.intent.category.REMOTE_PLAYBACK":
-                        str = "android.media.route.feature.REMOTE_PLAYBACK";
-                        break;
-                    case "android.media.intent.category.LIVE_AUDIO":
-                        str = "android.media.route.feature.LIVE_AUDIO";
-                        break;
-                    case "android.media.intent.category.LIVE_VIDEO":
-                        str = "android.media.route.feature.LIVE_VIDEO";
-                        break;
-                }
-                arrayList.add(str);
-            }
-            build = new RouteDiscoveryPreference.Builder(arrayList, z2).build();
-        }
-        h40 h40Var = this.F;
-        mediaRouter2.registerRouteCallback(h40Var, mediaRouter2$RouteCallback, build);
-        this.r.registerTransferCallback(h40Var, qw6Var);
-        this.r.registerControllerCallback(h40Var, mw6Var);
-    }
-
-    public final MediaRoute2Info o(String str) {
-        if (str == null) {
-            return null;
-        }
-        ArrayList arrayList = this.G;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            MediaRoute2Info f = wd6.f(obj);
-            if (TextUtils.equals(f.getId(), str)) {
-                return f;
-            }
-        }
-        return null;
-    }
-
-    public final void q() {
-        ArrayList arrayList = new ArrayList();
-        ArraySet arraySet = new ArraySet();
-        Iterator<MediaRoute2Info> it = this.r.getRoutes().iterator();
-        while (it.hasNext()) {
-            MediaRoute2Info f = wd6.f(it.next());
-            if (f != null && !arraySet.contains(f) && !f.isSystemRoute()) {
-                arraySet.add(f);
-                arrayList.add(f);
-            }
-        }
-        if (arrayList.equals(this.G)) {
-            return;
-        }
-        this.G = arrayList;
-        ArrayMap arrayMap = this.H;
-        arrayMap.clear();
-        ArrayList arrayList2 = this.G;
-        int size = arrayList2.size();
-        int i = 0;
+    public rw6(pw6 pw6Var) {
+        Boolean bool = pw6Var.r;
+        Integer num = pw6Var.q;
+        Integer num2 = pw6Var.I;
+        int i = 1;
         int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList2.get(i2);
-            i2++;
-            MediaRoute2Info f2 = wd6.f(obj);
-            Bundle extras = f2.getExtras();
-            if (extras == null || extras.getString("androidx.mediarouter.media.KEY_ORIGINAL_ROUTE_ID") == null) {
-                Log.w("MR2Provider", "Cannot find the original route Id. route=" + f2);
-            } else {
-                arrayMap.put(f2.getId(), extras.getString("androidx.mediarouter.media.KEY_ORIGINAL_ROUTE_ID"));
-            }
-        }
-        ArrayList arrayList3 = new ArrayList();
-        ArrayList arrayList4 = this.G;
-        int size2 = arrayList4.size();
-        int i3 = 0;
-        while (i3 < size2) {
-            Object obj2 = arrayList4.get(i3);
-            i3++;
-            MediaRoute2Info f3 = wd6.f(obj2);
-            kx6 x = foa.x(f3);
-            if (f3 != null) {
-                arrayList3.add(x);
-            }
-        }
-        ArrayList arrayList5 = new ArrayList();
-        if (!arrayList3.isEmpty()) {
-            int size3 = arrayList3.size();
-            while (i < size3) {
-                Object obj3 = arrayList3.get(i);
-                i++;
-                kx6 kx6Var = (kx6) obj3;
-                if (kx6Var == null) {
-                    wd6.i("route must not be null");
-                    return;
-                } else {
-                    if (arrayList5.contains(kx6Var)) {
-                        wd6.i("route descriptor already added");
-                        return;
+        if (bool != null) {
+            if (!bool.booleanValue()) {
+                num = -1;
+            } else if (num == null || num.intValue() == -1) {
+                if (num2 != null) {
+                    switch (num2.intValue()) {
+                        case 1:
+                        case 2:
+                        case 3:
+                        case 4:
+                        case 5:
+                        case 6:
+                        case 7:
+                        case 8:
+                        case 9:
+                        case 10:
+                        case 11:
+                        case 12:
+                        case 13:
+                        case 14:
+                        case 15:
+                        case 16:
+                        case 17:
+                        case 18:
+                        case 19:
+                        case 31:
+                        case 32:
+                        case 33:
+                        case 34:
+                        case 35:
+                            break;
+                        case 20:
+                        case 26:
+                        case 27:
+                        case 28:
+                        case 29:
+                        case nr7.S /* 30 */:
+                        default:
+                            i = 0;
+                            break;
+                        case 21:
+                            i = 2;
+                            break;
+                        case 22:
+                            i = 3;
+                            break;
+                        case 23:
+                            i = 4;
+                            break;
+                        case 24:
+                            i = 5;
+                            break;
+                        case 25:
+                            i = 6;
+                            break;
                     }
-                    arrayList5.add(kx6Var);
+                    i2 = i;
                 }
+                num = Integer.valueOf(i2);
+            }
+        } else if (num != null) {
+            boolean z = num.intValue() != -1;
+            bool = Boolean.valueOf(z);
+            if (z && num2 == null) {
+                switch (num.intValue()) {
+                    case 1:
+                        break;
+                    case 2:
+                        i2 = 21;
+                        break;
+                    case 3:
+                        i2 = 22;
+                        break;
+                    case 4:
+                        i2 = 23;
+                        break;
+                    case 5:
+                        i2 = 24;
+                        break;
+                    case 6:
+                        i2 = 25;
+                        break;
+                    default:
+                        i2 = 20;
+                        break;
+                }
+                num2 = Integer.valueOf(i2);
             }
         }
-        g(new ip4(arrayList5, true));
+        this.a = pw6Var.a;
+        this.b = pw6Var.b;
+        this.c = pw6Var.c;
+        this.d = pw6Var.d;
+        this.e = pw6Var.e;
+        this.f = pw6Var.f;
+        this.g = pw6Var.g;
+        this.h = pw6Var.h;
+        this.i = pw6Var.i;
+        this.j = pw6Var.j;
+        this.k = pw6Var.k;
+        this.l = pw6Var.l;
+        this.m = pw6Var.m;
+        this.n = pw6Var.n;
+        this.o = pw6Var.o;
+        this.p = pw6Var.p;
+        this.q = num;
+        this.r = bool;
+        this.s = pw6Var.s;
+        Integer num3 = pw6Var.t;
+        this.t = num3;
+        this.u = num3;
+        this.v = pw6Var.u;
+        this.w = pw6Var.v;
+        this.x = pw6Var.w;
+        this.y = pw6Var.x;
+        this.z = pw6Var.y;
+        this.A = pw6Var.z;
+        this.B = pw6Var.A;
+        this.C = pw6Var.B;
+        this.D = pw6Var.C;
+        this.E = pw6Var.D;
+        this.F = pw6Var.E;
+        this.G = pw6Var.F;
+        this.H = pw6Var.G;
+        this.I = pw6Var.H;
+        this.J = num2;
+        this.L = pw6Var.K;
+        this.K = pw6Var.J;
     }
 
-    public final void r(MediaRouter2.RoutingController routingController) {
-        jx6 jx6Var;
-        nw6 nw6Var = (nw6) this.w.get(routingController);
-        if (nw6Var == null) {
-            Log.w("MR2Provider", "setDynamicRouteDescriptors: No matching routeController found. routingController=" + routingController);
-            return;
-        }
-        List<MediaRoute2Info> selectedRoutes = routingController.getSelectedRoutes();
-        if (selectedRoutes.isEmpty()) {
-            Log.w("MR2Provider", "setDynamicRouteDescriptors: No selected routes. This may happen when the selected routes become invalid.routingController=" + routingController);
-            return;
-        }
-        ArrayList h = foa.h(selectedRoutes);
-        int i = 0;
-        kx6 x = foa.x(wd6.f(selectedRoutes.get(0)));
-        Bundle controlHints = routingController.getControlHints();
-        String string = this.a.getString(R.string.mr_dialog_default_group_name);
-        kx6 kx6Var = null;
-        if (controlHints != null) {
-            try {
-                String string2 = controlHints.getString("androidx.mediarouter.media.KEY_SESSION_NAME");
-                if (!TextUtils.isEmpty(string2)) {
-                    string = string2;
+    public static rw6 b(int i, Bundle bundle) {
+        Bundle bundle2;
+        Bundle bundle3;
+        pw6 pw6Var = new pw6();
+        pw6Var.a = bundle.getCharSequence(N);
+        pw6Var.b = bundle.getCharSequence(O);
+        pw6Var.c = bundle.getCharSequence(P);
+        pw6Var.d = bundle.getCharSequence(Q);
+        pw6Var.e = bundle.getCharSequence(R);
+        pw6Var.f = bundle.getCharSequence(S);
+        pw6Var.g = bundle.getCharSequence(T);
+        pw6Var.n = (Uri) bundle.getParcelable(X);
+        pw6Var.z = bundle.getCharSequence(i0);
+        pw6Var.A = bundle.getCharSequence(j0);
+        pw6Var.B = bundle.getCharSequence(k0);
+        pw6Var.C = bundle.getCharSequence(v0);
+        pw6Var.F = bundle.getCharSequence(n0);
+        pw6Var.G = bundle.getCharSequence(o0);
+        pw6Var.H = bundle.getCharSequence(q0);
+        pw6Var.J = jhc.o(bundle.getBundle(w0));
+        String str = W;
+        if (bundle.containsKey(str)) {
+            String str2 = p0;
+            byte[] bArr = null;
+            Integer valueOf = bundle.containsKey(str2) ? Integer.valueOf(bundle.getInt(str2)) : null;
+            if (i >= 9) {
+                Bundle bundle4 = bundle.getBundle(str);
+                if (bundle4 != null) {
+                    IBinder binder = bundle4.getBinder(x31.e);
+                    if (binder != null) {
+                        if (binder instanceof u31) {
+                            int i2 = u31.b;
+                            bArr = ((u31) binder).a.a;
+                        } else if (Build.VERSION.SDK_INT < 27 || (bArr = v31.b(bundle4)) == null) {
+                            bArr = w31.a(bundle4);
+                        }
+                    }
+                    pw6Var.b(bArr, valueOf);
                 }
-                Bundle bundle = controlHints.getBundle("androidx.mediarouter.media.KEY_GROUP_ROUTE");
-                if (bundle != null) {
-                    kx6Var = new kx6(bundle);
-                }
-            } catch (Exception e) {
-                Log.w("MR2Provider", "Exception while unparceling control hints.", e);
+            } else {
+                pw6Var.b(bundle.getByteArray(str), valueOf);
             }
         }
-        if (kx6Var == null) {
-            jx6Var = new jx6(routingController.getId(), string);
-            Bundle bundle2 = jx6Var.a;
-            bundle2.putInt("connectionState", 2);
-            bundle2.putInt("playbackType", 1);
-        } else {
-            jx6Var = new jx6(kx6Var);
+        String str3 = U;
+        if (bundle.containsKey(str3) && (bundle3 = bundle.getBundle(str3)) != null) {
+            pw6Var.i = i79.a(bundle3);
         }
-        int volume = routingController.getVolume();
-        Bundle bundle3 = jx6Var.a;
-        bundle3.putInt("volume", volume);
-        bundle3.putInt("volumeMax", routingController.getVolumeMax());
-        bundle3.putInt("volumeHandling", routingController.getVolumeHandling());
-        jx6Var.c.clear();
-        jx6Var.a(x.b());
-        ArrayList arrayList = jx6Var.b;
-        arrayList.clear();
-        if (!h.isEmpty()) {
-            int size = h.size();
-            while (i < size) {
-                Object obj = h.get(i);
-                i++;
-                String str = (String) obj;
-                if (TextUtils.isEmpty(str)) {
-                    wd6.i("groupMemberId must not be empty");
-                    return;
-                } else if (!arrayList.contains(str)) {
-                    arrayList.add(str);
-                }
-            }
+        String str4 = V;
+        if (bundle.containsKey(str4) && (bundle2 = bundle.getBundle(str4)) != null) {
+            pw6Var.j = i79.a(bundle2);
         }
-        kx6 b = jx6Var.b();
-        ArrayList h2 = foa.h(routingController.getSelectableRoutes());
-        ArrayList h3 = foa.h(routingController.getDeselectableRoutes());
-        ip4 ip4Var = (ip4) this.n;
-        if (ip4Var == null) {
-            Log.w("MR2Provider", "setDynamicRouteDescriptors: providerDescriptor is not set.");
-            return;
+        String str5 = t0;
+        if (bundle.containsKey(str5)) {
+            long j = bundle.getLong(str5);
+            Long valueOf2 = Long.valueOf(j);
+            x1f.f(j >= 0);
+            pw6Var.h = valueOf2;
         }
-        ArrayList arrayList2 = new ArrayList();
-        List<kx6> list = ip4Var.b;
-        if (!list.isEmpty()) {
-            for (kx6 kx6Var2 : list) {
-                String d = kx6Var2.d();
-                arrayList2.add(new ey6(kx6Var2, h.contains(d) ? 3 : 1, h3.contains(d), h2.contains(d), true));
-            }
+        String str6 = Y;
+        if (bundle.containsKey(str6)) {
+            pw6Var.o = Integer.valueOf(bundle.getInt(str6));
         }
-        nw6Var.o = b;
-        nw6Var.l(b, arrayList2);
+        String str7 = Z;
+        if (bundle.containsKey(str7)) {
+            pw6Var.p = Integer.valueOf(bundle.getInt(str7));
+        }
+        String str8 = a0;
+        if (bundle.containsKey(str8)) {
+            pw6Var.q = Integer.valueOf(bundle.getInt(str8));
+        }
+        String str9 = s0;
+        if (bundle.containsKey(str9)) {
+            pw6Var.r = Boolean.valueOf(bundle.getBoolean(str9));
+        }
+        String str10 = b0;
+        if (bundle.containsKey(str10)) {
+            pw6Var.s = Boolean.valueOf(bundle.getBoolean(str10));
+        }
+        String str11 = c0;
+        if (bundle.containsKey(str11)) {
+            pw6Var.t = Integer.valueOf(bundle.getInt(str11));
+        }
+        String str12 = d0;
+        if (bundle.containsKey(str12)) {
+            pw6Var.u = Integer.valueOf(bundle.getInt(str12));
+        }
+        String str13 = e0;
+        if (bundle.containsKey(str13)) {
+            pw6Var.v = Integer.valueOf(bundle.getInt(str13));
+        }
+        String str14 = f0;
+        if (bundle.containsKey(str14)) {
+            pw6Var.w = Integer.valueOf(bundle.getInt(str14));
+        }
+        String str15 = g0;
+        if (bundle.containsKey(str15)) {
+            pw6Var.x = Integer.valueOf(bundle.getInt(str15));
+        }
+        String str16 = h0;
+        if (bundle.containsKey(str16)) {
+            pw6Var.y = Integer.valueOf(bundle.getInt(str16));
+        }
+        String str17 = l0;
+        if (bundle.containsKey(str17)) {
+            pw6Var.D = Integer.valueOf(bundle.getInt(str17));
+        }
+        String str18 = m0;
+        if (bundle.containsKey(str18)) {
+            pw6Var.E = Integer.valueOf(bundle.getInt(str18));
+        }
+        String str19 = r0;
+        if (bundle.containsKey(str19)) {
+            pw6Var.I = Integer.valueOf(bundle.getInt(str19));
+        }
+        ArrayList<String> stringArrayList = bundle.getStringArrayList(u0);
+        if (stringArrayList != null) {
+            pw6Var.K = pr5.q(stringArrayList);
+        }
+        return new rw6(pw6Var);
     }
 
-    public final void s(String str) {
-        MediaRoute2Info o = o(str);
-        if (o != null) {
-            this.r.transferTo(o);
-            return;
+    public final pw6 a() {
+        pw6 pw6Var = new pw6();
+        pw6Var.a = this.a;
+        pw6Var.b = this.b;
+        pw6Var.c = this.c;
+        pw6Var.d = this.d;
+        pw6Var.e = this.e;
+        pw6Var.f = this.f;
+        pw6Var.g = this.g;
+        pw6Var.h = this.h;
+        pw6Var.i = this.i;
+        pw6Var.j = this.j;
+        pw6Var.k = this.k;
+        pw6Var.l = this.l;
+        pw6Var.m = this.m;
+        pw6Var.n = this.n;
+        pw6Var.o = this.o;
+        pw6Var.p = this.p;
+        pw6Var.q = this.q;
+        pw6Var.r = this.r;
+        pw6Var.s = this.s;
+        pw6Var.t = this.u;
+        pw6Var.u = this.v;
+        pw6Var.v = this.w;
+        pw6Var.w = this.x;
+        pw6Var.x = this.y;
+        pw6Var.y = this.z;
+        pw6Var.z = this.A;
+        pw6Var.A = this.B;
+        pw6Var.B = this.C;
+        pw6Var.D = this.E;
+        pw6Var.C = this.D;
+        pw6Var.E = this.F;
+        pw6Var.F = this.G;
+        pw6Var.G = this.H;
+        pw6Var.H = this.I;
+        pw6Var.I = this.J;
+        pw6Var.K = this.L;
+        pw6Var.J = this.K;
+        return pw6Var;
+    }
+
+    public final Bundle c(int i) {
+        Bundle bundle = new Bundle();
+        CharSequence charSequence = this.a;
+        if (charSequence != null) {
+            bundle.putCharSequence(N, charSequence);
         }
-        Log.w("MR2Provider", "transferTo: Specified route not found. routeId=" + str);
+        CharSequence charSequence2 = this.b;
+        if (charSequence2 != null) {
+            bundle.putCharSequence(O, charSequence2);
+        }
+        CharSequence charSequence3 = this.c;
+        if (charSequence3 != null) {
+            bundle.putCharSequence(P, charSequence3);
+        }
+        CharSequence charSequence4 = this.d;
+        if (charSequence4 != null) {
+            bundle.putCharSequence(Q, charSequence4);
+        }
+        CharSequence charSequence5 = this.e;
+        if (charSequence5 != null) {
+            bundle.putCharSequence(R, charSequence5);
+        }
+        CharSequence charSequence6 = this.f;
+        if (charSequence6 != null) {
+            bundle.putCharSequence(S, charSequence6);
+        }
+        CharSequence charSequence7 = this.g;
+        if (charSequence7 != null) {
+            bundle.putCharSequence(T, charSequence7);
+        }
+        Long l = this.h;
+        if (l != null) {
+            bundle.putLong(t0, l.longValue());
+        }
+        byte[] bArr = this.k;
+        if (bArr != null) {
+            String str = W;
+            if (i >= 9) {
+                x31 x31Var = this.l;
+                if (x31Var == null) {
+                    x31Var = new x31(bArr);
+                    this.l = x31Var;
+                }
+                byte[] bArr2 = x31Var.a;
+                Bundle bundle2 = new Bundle();
+                bundle2.putBinder(x31.e, x31Var.b);
+                if (Build.VERSION.SDK_INT >= 27 && bArr2.length > 0) {
+                    v31 v31Var = x31Var.c;
+                    if (v31Var == null) {
+                        v31Var = v31.a(bArr2);
+                        x31Var.c = v31Var;
+                    }
+                    if (v31Var != null) {
+                        bundle2.putParcelable(x31.f, v31Var.a);
+                        bundle.putBundle(str, bundle2);
+                    }
+                }
+                w31 w31Var = x31Var.d;
+                if (w31Var == null) {
+                    w31Var = new w31(bArr2);
+                    x31Var.d = w31Var;
+                }
+                int i2 = w31.b;
+                bundle2.putBinder(x31.g, w31Var.a);
+                bundle.putBundle(str, bundle2);
+            } else if (bArr.length <= 500000) {
+                bundle.putByteArray(str, bArr);
+            }
+        }
+        Uri uri = this.n;
+        if (uri != null) {
+            bundle.putParcelable(X, uri);
+        }
+        CharSequence charSequence8 = this.A;
+        if (charSequence8 != null) {
+            bundle.putCharSequence(i0, charSequence8);
+        }
+        CharSequence charSequence9 = this.B;
+        if (charSequence9 != null) {
+            bundle.putCharSequence(j0, charSequence9);
+        }
+        CharSequence charSequence10 = this.C;
+        if (charSequence10 != null) {
+            bundle.putCharSequence(k0, charSequence10);
+        }
+        CharSequence charSequence11 = this.G;
+        if (charSequence11 != null) {
+            bundle.putCharSequence(n0, charSequence11);
+        }
+        CharSequence charSequence12 = this.H;
+        if (charSequence12 != null) {
+            bundle.putCharSequence(o0, charSequence12);
+        }
+        CharSequence charSequence13 = this.I;
+        if (charSequence13 != null) {
+            bundle.putCharSequence(q0, charSequence13);
+        }
+        i79 i79Var = this.i;
+        if (i79Var != null) {
+            bundle.putBundle(U, i79Var.c());
+        }
+        i79 i79Var2 = this.j;
+        if (i79Var2 != null) {
+            bundle.putBundle(V, i79Var2.c());
+        }
+        Integer num = this.o;
+        if (num != null) {
+            bundle.putInt(Y, num.intValue());
+        }
+        Integer num2 = this.p;
+        if (num2 != null) {
+            bundle.putInt(Z, num2.intValue());
+        }
+        Integer num3 = this.q;
+        if (num3 != null) {
+            bundle.putInt(a0, num3.intValue());
+        }
+        Boolean bool = this.r;
+        if (bool != null) {
+            bundle.putBoolean(s0, bool.booleanValue());
+        }
+        Boolean bool2 = this.s;
+        if (bool2 != null) {
+            bundle.putBoolean(b0, bool2.booleanValue());
+        }
+        Integer num4 = this.u;
+        if (num4 != null) {
+            bundle.putInt(c0, num4.intValue());
+        }
+        Integer num5 = this.v;
+        if (num5 != null) {
+            bundle.putInt(d0, num5.intValue());
+        }
+        Integer num6 = this.w;
+        if (num6 != null) {
+            bundle.putInt(e0, num6.intValue());
+        }
+        Integer num7 = this.x;
+        if (num7 != null) {
+            bundle.putInt(f0, num7.intValue());
+        }
+        Integer num8 = this.y;
+        if (num8 != null) {
+            bundle.putInt(g0, num8.intValue());
+        }
+        Integer num9 = this.z;
+        if (num9 != null) {
+            bundle.putInt(h0, num9.intValue());
+        }
+        Integer num10 = this.E;
+        if (num10 != null) {
+            bundle.putInt(l0, num10.intValue());
+        }
+        CharSequence charSequence14 = this.D;
+        if (charSequence14 != null) {
+            bundle.putCharSequence(v0, charSequence14);
+        }
+        Integer num11 = this.F;
+        if (num11 != null) {
+            bundle.putInt(m0, num11.intValue());
+        }
+        Integer num12 = this.m;
+        if (num12 != null) {
+            bundle.putInt(p0, num12.intValue());
+        }
+        Integer num13 = this.J;
+        if (num13 != null) {
+            bundle.putInt(r0, num13.intValue());
+        }
+        pr5 pr5Var = this.L;
+        if (!pr5Var.isEmpty()) {
+            bundle.putStringArrayList(u0, new ArrayList<>(pr5Var));
+        }
+        Bundle bundle3 = this.K;
+        if (bundle3 != null) {
+            bundle.putBundle(w0, bundle3);
+        }
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && rw6.class == obj.getClass()) {
+            rw6 rw6Var = (rw6) obj;
+            if (TextUtils.equals(this.a, rw6Var.a) && TextUtils.equals(this.b, rw6Var.b) && TextUtils.equals(this.c, rw6Var.c) && TextUtils.equals(this.d, rw6Var.d) && TextUtils.equals(this.e, rw6Var.e) && TextUtils.equals(this.f, rw6Var.f) && TextUtils.equals(this.g, rw6Var.g) && Objects.equals(this.h, rw6Var.h) && Objects.equals(this.i, rw6Var.i) && Objects.equals(this.j, rw6Var.j) && Arrays.equals(this.k, rw6Var.k) && Objects.equals(this.m, rw6Var.m) && Objects.equals(this.n, rw6Var.n) && Objects.equals(this.o, rw6Var.o) && Objects.equals(this.p, rw6Var.p) && Objects.equals(this.q, rw6Var.q) && Objects.equals(this.r, rw6Var.r) && Objects.equals(this.s, rw6Var.s) && Objects.equals(this.u, rw6Var.u) && Objects.equals(this.v, rw6Var.v) && Objects.equals(this.w, rw6Var.w) && Objects.equals(this.x, rw6Var.x) && Objects.equals(this.y, rw6Var.y) && Objects.equals(this.z, rw6Var.z) && TextUtils.equals(this.A, rw6Var.A) && TextUtils.equals(this.B, rw6Var.B) && TextUtils.equals(this.C, rw6Var.C) && TextUtils.equals(this.D, rw6Var.D) && Objects.equals(this.E, rw6Var.E) && Objects.equals(this.F, rw6Var.F) && TextUtils.equals(this.G, rw6Var.G) && TextUtils.equals(this.H, rw6Var.H) && TextUtils.equals(this.I, rw6Var.I) && Objects.equals(this.J, rw6Var.J) && Objects.equals(this.L, rw6Var.L)) {
+                if ((this.K == null) == (rw6Var.K == null)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, Integer.valueOf(Arrays.hashCode(this.k)), this.m, this.n, this.o, this.p, this.q, this.r, this.s, this.u, this.v, this.w, this.x, this.y, this.z, this.A, this.B, this.C, this.D, this.E, this.F, this.G, this.H, this.I, this.J, Boolean.valueOf(this.K == null), this.L);
     }
 }

@@ -1,32 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class u90 extends n84 {
-    public final Integer a;
+import java.util.List;
 
-    public u90(Integer num) {
-        this.a = num;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class u90 extends a13 {
+    public final List a;
+
+    public u90(List list) {
+        this.a = list;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof n84)) {
+        if (!(obj instanceof a13)) {
             return false;
         }
-        Integer num = this.a;
-        u90 u90Var = (u90) ((n84) obj);
-        return num == null ? u90Var.a == null : num.equals(u90Var.a);
+        return this.a.equals(((u90) ((a13) obj)).a);
     }
 
     public final int hashCode() {
-        Integer num = this.a;
-        return 1000003 ^ (num == null ? 0 : num.hashCode());
+        return 1000003 ^ this.a.hashCode();
     }
 
     public final String toString() {
-        return "ExternalPRequestContext{originAssociatedProductId=" + this.a + "}";
+        return "RolloutsState{rolloutAssignments=" + this.a + "}";
     }
 }

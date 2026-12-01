@@ -1,52 +1,38 @@
 // default package
 
-import android.os.Process;
 import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.util.Date;
-import java.util.Locale;
-import java.util.UUID;
-import java.util.concurrent.atomic.AtomicLong;
+import java.nio.channels.ByteChannel;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class s51 {
-    public static final String b = tn2.k(UUID.randomUUID().toString() + System.currentTimeMillis());
-    public static final AtomicLong c = new AtomicLong(0);
-    public final String a;
+public final class s51 implements ByteChannel {
+    public ByteBuffer a;
 
-    public s51() {
-        long time = new Date().getTime();
-        ByteBuffer allocate = ByteBuffer.allocate(4);
-        allocate.putInt((int) (time / 1000));
-        allocate.order(ByteOrder.BIG_ENDIAN);
-        allocate.position(0);
-        byte[] array = allocate.array();
-        byte b2 = array[0];
-        byte b3 = array[1];
-        byte b4 = array[2];
-        byte b5 = array[3];
-        byte[] a = a(time % 1000);
-        byte b6 = a[0];
-        byte b7 = a[1];
-        byte[] a2 = a(c.incrementAndGet());
-        byte b8 = a2[0];
-        byte b9 = a2[1];
-        byte[] a3 = a(Integer.valueOf(Process.myPid()).shortValue());
-        String g = tn2.g(new byte[]{b2, b3, b4, b5, b6, b7, b8, b9, a3[0], a3[1]});
-        Locale locale = Locale.US;
-        this.a = String.format(locale, "%s%s%s%s", g.substring(0, 12), g.substring(12, 16), g.subSequence(16, 20), b.substring(0, 12)).toUpperCase(locale);
+    @Override // java.nio.channels.Channel
+    public final boolean isOpen() {
+        return true;
     }
 
-    public static byte[] a(long j) {
-        ByteBuffer allocate = ByteBuffer.allocate(2);
-        allocate.putShort((short) j);
-        allocate.order(ByteOrder.BIG_ENDIAN);
-        allocate.position(0);
-        return allocate.array();
+    @Override // java.nio.channels.ReadableByteChannel
+    public final int read(ByteBuffer byteBuffer) {
+        int remaining = byteBuffer.remaining();
+        ByteBuffer byteBuffer2 = this.a;
+        if (byteBuffer2.remaining() <= 0) {
+            return -1;
+        }
+        byteBuffer.put((ByteBuffer) byteBuffer2.duplicate().limit(byteBuffer.remaining() + byteBuffer2.position()));
+        byteBuffer2.position(byteBuffer2.position() + remaining);
+        return remaining;
     }
 
-    public final String toString() {
-        return this.a;
+    @Override // java.nio.channels.WritableByteChannel
+    public final int write(ByteBuffer byteBuffer) {
+        int remaining = byteBuffer.remaining();
+        this.a.put(byteBuffer);
+        return remaining;
+    }
+
+    @Override // java.nio.channels.Channel, java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
     }
 }

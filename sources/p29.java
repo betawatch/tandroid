@@ -1,90 +1,66 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class p29 extends View {
-    public final wl a;
-    public final Drawable b;
-    public float c;
-    public boolean d;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class p29 extends c4 {
+    public static final Parcelable.Creator<p29> CREATOR;
+    public final t29 a;
+    public final yke b;
+    public final ArrayList c;
 
-    public p29(f39 f39Var, Context context, int i, TLRPC.Document document) {
-        super(context);
-        if (document != null) {
-            this.a = wl.l(f39Var.a, 5, document);
-            this.b = null;
-        } else {
-            this.a = null;
-            Drawable mutate = context.getDrawable(i == 0 ? R.drawable.emoji_tabs_faves : R.drawable.msg_emoji_recent).mutate();
-            this.b = mutate;
-            mutate.setColorFilter(new PorterDuffColorFilter(-1711276033, PorterDuff.Mode.SRC_IN));
+    static {
+        wsd.y(2, jud.a, jud.b);
+        CREATOR = new efd((byte) 27);
+    }
+
+    public p29(String str, byte[] bArr, ArrayList arrayList) {
+        yke ykeVar = yke.c;
+        yke o = yke.o(bArr.length, bArr);
+        w1f.h(str);
+        try {
+            this.a = t29.a(str);
+            this.b = o;
+            this.c = arrayList;
+        } catch (s29 e) {
+            throw new IllegalArgumentException(e);
         }
     }
 
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        wl wlVar = this.a;
-        if (wlVar != null) {
-            wlVar.b(this);
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof p29)) {
+            return false;
         }
+        p29 p29Var = (p29) obj;
+        ArrayList arrayList = p29Var.c;
+        if (!this.a.equals(p29Var.a) || !r0f.a(this.b, p29Var.b)) {
+            return false;
+        }
+        ArrayList arrayList2 = this.c;
+        return arrayList2 == null ? arrayList == null : arrayList != null && arrayList2.containsAll(arrayList) && arrayList.containsAll(arrayList2);
     }
 
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        wl wlVar = this.a;
-        if (wlVar != null) {
-            wlVar.o(this);
-        }
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c});
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float f = this.d ? 1.0f : 0.0f;
-        float f2 = this.c;
-        if (f2 != f) {
-            if (Math.abs(f2 - f) >= 0.02f) {
-                float f3 = this.c;
-                f = se4.A(f, f3, 0.35f, f3);
-            }
-            this.c = f;
-            invalidate();
-        }
-        float interpolation = (1.0f - (v43.g.getInterpolation(this.c) * 0.15f)) * hl.M(26.0f);
-        float f4 = interpolation / 2.0f;
-        int width = (int) ((getWidth() / 2.0f) - f4);
-        int height = (int) ((getHeight() / 2.0f) - f4);
-        Drawable drawable = this.a;
-        if (drawable == null) {
-            drawable = this.b;
-        }
-        if (drawable != null) {
-            drawable.setBounds(width, height, (int) (width + interpolation), (int) (height + interpolation));
-            r29.b(canvas, drawable);
-        }
+    public final String toString() {
+        String valueOf = String.valueOf(this.a);
+        String b = kyd.b(this.b.p());
+        return m00.k(nsb.m("PublicKeyCredentialDescriptor{\n type=", valueOf, ", \n id=", b, ", \n transports="), String.valueOf(this.c), "}");
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked == 0) {
-            this.d = true;
-            invalidate();
-        } else if (actionMasked == 1 || actionMasked == 3) {
-            this.d = false;
-            invalidate();
-        }
-        return super.onTouchEvent(motionEvent);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        this.a.getClass();
+        x3f.l(parcel, 2, "public-key");
+        x3f.c(parcel, 3, this.b.p());
+        x3f.p(parcel, 4, this.c);
+        x3f.s(parcel, r);
     }
 }

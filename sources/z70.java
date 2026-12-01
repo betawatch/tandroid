@@ -1,34 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class z70 extends qj2 {
-    public final w70 a;
+public final class z70 {
+    public short a;
+    public short b;
+    public float c;
+    public long d;
+    public long e;
+    public long f;
+    public float g;
+    public int h;
 
-    public z70(w70 w70Var) {
-        this.a = w70Var;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final float a(long j) {
+        if (j < this.d) {
+            return 0.0f;
         }
-        if (!(obj instanceof qj2)) {
-            return false;
+        long j2 = this.f;
+        if (j2 < 0 || j < j2) {
+            return ab6.b((j - r0) / this.a, 0.0f, 1.0f) * 0.5f;
         }
-        qj2 qj2Var = (qj2) obj;
-        Object obj2 = pj2.a;
-        if (obj2.equals(obj2)) {
-            return this.a.equals(((z70) qj2Var).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return ((pj2.a.hashCode() ^ 1000003) * 1000003) ^ this.a.hashCode();
-    }
-
-    public final String toString() {
-        return "ClientInfo{clientType=" + pj2.a + ", androidClientInfo=" + this.a + "}";
+        float f = this.g;
+        return (ab6.b((j - j2) / this.h, 0.0f, 1.0f) * f) + (1.0f - f);
     }
 }

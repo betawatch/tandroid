@@ -1,27 +1,103 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
+import android.content.Context;
+import android.os.Handler;
+import android.os.Looper;
+import java.io.File;
+import java.util.HashMap;
+import java.util.HashSet;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
 public final class e30 {
-    public static final e30 a;
-    public static final e30 b;
-    public static final /* synthetic */ e30[] c;
+    public final r30 b;
+    public boolean g;
+    public boolean h;
+    public boolean i;
+    public final Handler a = new Handler(Looper.getMainLooper());
+    public final Object c = new Object();
+    public final HashMap d = new HashMap();
+    public final HashSet e = new HashSet();
+    public int f = 1;
 
-    static {
-        e30 e30Var = new e30("DISABLED", 0);
-        a = e30Var;
-        e30 e30Var2 = new e30("RNNOISE", 1);
-        b = e30Var2;
-        c = new e30[]{e30Var, e30Var2};
+    public e30(Context context, File file, yq6 yq6Var) {
+        boolean z = false;
+        m30 m30Var = new m30(context, (byte) 0);
+        m30Var.c = file;
+        o30 o30Var = (o30) knd.c.a();
+        if (o30Var == null) {
+            ue6.j("Noise suppression mode is required");
+            throw null;
+        }
+        m30Var.d = o30Var;
+        m30Var.a = false;
+        m30Var.e = new u07(this, yq6Var, (byte) 5);
+        m30Var.f = new ni2(this, yq6Var, z, (byte) 6);
+        m30Var.g = new jpf((byte) 13);
+        this.b = new r30(m30Var);
     }
 
-    public static e30 valueOf(String str) {
-        return (e30) Enum.valueOf(e30.class, str);
+    public final boolean a() {
+        r30 r30Var = this.b;
+        r30Var.getClass();
+        r30.q();
+        w20 w20Var = null;
+        w20Var = null;
+        w20Var = null;
+        w20Var = null;
+        w20Var = null;
+        if (r30Var.G == 5 && r30Var.z != null && r30Var.r == 0 && r30Var.s == r30Var.j()) {
+            r30Var.p();
+            p30 p30Var = r30Var.z;
+            long j = r30Var.j();
+            long length = p30Var.b.length();
+            r30Var.a(p30Var, length);
+            synchronized (r30Var.l) {
+                if (p30Var.d && !p30Var.e) {
+                    p30Var.e = true;
+                    r30Var.k.execute(new f30(r30Var, p30Var, length, j, (byte) 0));
+                    File file = p30Var.b;
+                    byte[] bArr = r30Var.B;
+                    r30Var.C = new w20(file, j, bArr != null ? (byte[]) bArr.clone() : null);
+                    r30Var.s(8);
+                    r30Var.c();
+                    r30Var.t();
+                    r30Var.l("detached_preview");
+                    w20Var = r30Var.C;
+                }
+            }
+        }
+        if (w20Var == null) {
+            return false;
+        }
+        this.b.o();
+        this.h = true;
+        return true;
     }
 
-    public static e30[] values() {
-        return (e30[]) c.clone();
+    public final boolean b() {
+        r30 r30Var = this.b;
+        r30Var.getClass();
+        r30.q();
+        return r30Var.e().a == 5;
+    }
+
+    public final boolean c() {
+        r30 r30Var = this.b;
+        r30Var.getClass();
+        r30.q();
+        if (r30Var.G != 1) {
+            return false;
+        }
+        File file = r30Var.b;
+        if ((!file.isDirectory() && !file.mkdirs()) || !file.canWrite()) {
+            r30Var.g(new IllegalStateException("Output directory is not writable: " + file));
+            return false;
+        }
+        r30Var.h.b("start requested");
+        r30Var.d();
+        r30Var.s(2);
+        r30Var.u(0L, -1L, null);
+        return true;
     }
 }

@@ -1,14 +1,123 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public interface iw5 {
-    void e(RectF rectF);
+public final /* synthetic */ class iw5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jw5 b;
+    public final /* synthetic */ String c;
 
-    void f(Canvas canvas, float f);
+    public /* synthetic */ iw5(jw5 jw5Var, String str, byte b) {
+        this.a = b;
+        this.b = jw5Var;
+        this.c = str;
+    }
 
-    void setScrimHidden(boolean z);
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r15v0, types: [ve6] */
+    /* JADX WARN: Type inference failed for: r2v0 */
+    /* JADX WARN: Type inference failed for: r2v3, types: [boolean, int] */
+    /* JADX WARN: Type inference failed for: r2v6 */
+    /* JADX WARN: Type inference failed for: r8v1 */
+    /* JADX WARN: Type inference failed for: r8v2 */
+    /* JADX WARN: Type inference failed for: r8v7 */
+    /* JADX WARN: Type inference failed for: r8v9 */
+    @Override // java.lang.Runnable
+    public final void run() {
+        String str;
+        String K;
+        ?? r2 = 0;
+        byte b = 1;
+        byte b2 = 2;
+        switch (this.a) {
+            case 0:
+                jw5 jw5Var = this.b;
+                String str2 = this.c;
+                jw5Var.getClass();
+                gl.d3(new iw5(jw5Var, str2, b));
+                break;
+            case 1:
+                jw5 jw5Var2 = this.b;
+                String str3 = this.c;
+                l0a l0aVar = jw5Var2.e;
+                pv3 pv3Var = jw5Var2.n.c2;
+                l0aVar.g(str3, true, pv3Var != null, true, pv3Var != null, 0L, false, 0, 0);
+                aq3 aq3Var = Utilities.g;
+                iw5 iw5Var = new iw5(jw5Var2, str3, (byte) 2);
+                jw5Var2.h = iw5Var;
+                aq3Var.c(iw5Var);
+                break;
+            default:
+                jw5 jw5Var3 = this.b;
+                String str4 = this.c;
+                ArrayList arrayList = jw5Var3.n.U1;
+                String lowerCase = str4.trim().toLowerCase();
+                if (lowerCase.length() != 0) {
+                    String S0 = ve6.D0().S0(lowerCase, true, false);
+                    if (lowerCase.equals(S0) || S0.length() == 0) {
+                        S0 = null;
+                    }
+                    int i = (S0 != null ? 1 : 0) + 1;
+                    String[] strArr = new String[i];
+                    strArr[0] = lowerCase;
+                    if (S0 != null) {
+                        strArr[1] = S0;
+                    }
+                    ArrayList arrayList2 = new ArrayList();
+                    ArrayList arrayList3 = new ArrayList();
+                    int i2 = 0;
+                    while (i2 < arrayList.size()) {
+                        TLObject tLObject = (TLObject) arrayList.get(i2);
+                        boolean z = tLObject instanceof TLRPC.User;
+                        if (z) {
+                            TLRPC.User user = (TLRPC.User) tLObject;
+                            str = pw2.m(r2, user.first_name, user.last_name).toLowerCase();
+                            K = ogc.p(user);
+                        } else {
+                            TLRPC.Chat chat = (TLRPC.Chat) tLObject;
+                            str = chat.title;
+                            K = ae2.K(chat, r2);
+                        }
+                        String S02 = ve6.D0().S0(str, true, r2);
+                        if (str.equals(S02)) {
+                            S02 = null;
+                        }
+                        boolean z2 = r2;
+                        int i3 = r2;
+                        while (true) {
+                            if (i3 < i) {
+                                String str5 = strArr[i3];
+                                ?? r8 = (str.startsWith(str5) || mm9.s(" ", str5, str) || (S02 != null && (S02.startsWith(str5) || mm9.s(" ", str5, S02)))) ? 1 : (K == null || !K.startsWith(str5)) ? z2 : 2;
+                                if (r8 != 0) {
+                                    if (r8 != 1) {
+                                        arrayList3.add(gl.s0(m00.i("@", K), null, "@" + str5));
+                                    } else if (z) {
+                                        TLRPC.User user2 = (TLRPC.User) tLObject;
+                                        arrayList3.add(gl.s0(user2.first_name, user2.last_name, str5));
+                                    } else {
+                                        arrayList3.add(gl.s0(((TLRPC.Chat) tLObject).title, null, str5));
+                                    }
+                                    arrayList2.add(tLObject);
+                                } else {
+                                    z2 = r8;
+                                    i3++;
+                                }
+                            }
+                        }
+                        i2++;
+                        r2 = 0;
+                    }
+                    gl.d3(new vv5(jw5Var3, arrayList2, arrayList3, (byte) 2));
+                    break;
+                } else {
+                    gl.d3(new vv5(jw5Var3, new ArrayList(), new ArrayList(), b2));
+                    break;
+                }
+        }
+    }
 }

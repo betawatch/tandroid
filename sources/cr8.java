@@ -1,430 +1,122 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.PorterDuff;
-import android.media.projection.MediaProjectionManager;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.util.LongSparseArray;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import androidx.core.widget.NestedScrollView;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.PrivacySettingsActivity;
-import org.telegram.ui.ProxyListActivity;
-import org.telegram.ui.SaveToGallerySettingsActivity;
-import org.telegram.ui.SecretMediaViewer;
-import org.telegram.ui.SessionsActivity;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class cr8 implements View.OnClickListener {
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class cr8 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ dr8 b;
 
-    public /* synthetic */ cr8(Object obj, byte b) {
+    public /* synthetic */ cr8(dr8 dr8Var, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = dr8Var;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        mk0 mk0Var;
-        tm9 tm9Var;
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        boolean z = false;
-        Object[] objArr = 0;
-        final byte b2 = 1;
-        Object obj = this.b;
+        byte b2 = 0;
+        dr8 dr8Var = this.b;
         switch (b) {
             case 0:
-                PrivacySettingsActivity privacySettingsActivity = (PrivacySettingsActivity) obj;
-                privacySettingsActivity.getClass();
-                ch2 ch2Var = (ch2) view;
-                int intValue = ((Integer) ch2Var.getTag()).intValue();
-                boolean[] zArr = privacySettingsActivity.a0;
-                boolean z2 = !zArr[intValue];
-                zArr[intValue] = z2;
-                ch2Var.c(z2, true);
+                dr8Var.r();
                 break;
             case 1:
-                nr8 nr8Var = (nr8) obj;
-                if (!nr8Var.a) {
-                    if (nr8Var.y != 0 || !nr8Var.E) {
-                        nr8Var.a(false, true);
-                        break;
-                    } else {
-                        ((Activity) nr8Var.getContext()).startActivityForResult(((MediaProjectionManager) nr8Var.getContext().getSystemService("media_projection")).createScreenCaptureIntent(), 520);
-                        break;
-                    }
-                }
+                dr8Var.m(0L);
                 break;
             case 2:
-                hoc hocVar = (hoc) obj;
-                if (!hocVar.a) {
-                    if (hocVar.x != 0) {
-                        hocVar.a(false, true);
-                        break;
+                cr8 cr8Var = dr8Var.L;
+                okc okcVar = dr8Var.e;
+                if (okcVar != null && dr8Var.G != null) {
+                    long S = okcVar.S();
+                    if (dr8Var.getDuration() > 1) {
+                        float duration = S / dr8Var.getDuration();
+                        if (!dr8Var.G.n1) {
+                            cdb cdbVar = dr8Var.d;
+                            if ((duration < cdbVar.Z || duration > cdbVar.a0) && System.currentTimeMillis() - dr8Var.K > 500) {
+                                dr8Var.K = System.currentTimeMillis();
+                                okc okcVar2 = dr8Var.e;
+                                S = (long) (dr8Var.d.Z * dr8Var.getDuration());
+                                okcVar2.p0(S, false);
+                                dr8Var.w(true);
+                                dr8Var.y(true);
+                                dr8Var.G.setProgress(dr8Var.e.S());
+                            }
+                        }
+                        dr8Var.w(S < dr8Var.J);
+                        dr8Var.y(S < dr8Var.J);
+                        dr8Var.G.setProgress(dr8Var.e.S());
                     } else {
-                        ((Activity) hocVar.getContext()).startActivityForResult(((MediaProjectionManager) hocVar.getContext().getSystemService("media_projection")).createScreenCaptureIntent(), 520);
-                        break;
+                        dr8Var.G.setProgress(dr8Var.e.S());
                     }
+                    if (dr8Var.e.c0()) {
+                        gl.r(cr8Var);
+                        gl.e3(cr8Var, (long) (1000.0f / gl.r));
+                    }
+                    dr8Var.J = S;
+                    break;
                 }
                 break;
             case 3:
-                ((hz8) obj).dismiss();
+                cr8 cr8Var2 = dr8Var.M;
+                if (dr8Var.E != null && dr8Var.e == null && dr8Var.y == null && dr8Var.G != null && !dr8Var.i()) {
+                    long S2 = dr8Var.E.S();
+                    cdb cdbVar2 = dr8Var.d;
+                    if (cdbVar2 != null) {
+                        float f = S2;
+                        float f2 = cdbVar2.E;
+                        float f3 = cdbVar2.C;
+                        if ((f < f2 * f3 || f > cdbVar2.F * f3) && System.currentTimeMillis() - dr8Var.K > 500) {
+                            dr8Var.K = System.currentTimeMillis();
+                            okc okcVar3 = dr8Var.E;
+                            S2 = (long) (dr8Var.d.E * r3.C);
+                            okcVar3.p0(S2, false);
+                        }
+                    }
+                    dr8Var.G.setProgress(S2);
+                    if (dr8Var.E.c0()) {
+                        gl.r(cr8Var2);
+                        gl.e3(cr8Var2, (long) (1000.0f / gl.r));
+                        break;
+                    }
+                }
                 break;
             case 4:
-                w09 w09Var = (w09) obj;
-                ProxyListActivity proxyListActivity = w09Var.s;
-                pia piaVar = w09Var.d;
-                e19 e19Var = new e19(null);
-                e19Var.e = new kga[3];
-                e19Var.f = new fpb[2];
-                e19Var.s = new w59[3];
-                e19Var.E = 1.0f;
-                e19Var.F = new float[2];
-                e19Var.G = true;
-                e19Var.M = new z09(e19Var, (byte) 0);
-                e19Var.K = piaVar;
-                proxyListActivity.presentFragment(e19Var);
-                break;
-            case 5:
-                ((n29) obj).c.b.a.presentFragment(new PremiumPreviewFragment(0, "qr_emoji"));
-                break;
-            case 6:
-                df9 df9Var = (df9) obj;
-                d51 d51Var = df9Var.s;
-                if (d51Var.e0 && !d51Var.R) {
-                    d51Var.setLoading(true);
-                    ef9 ef9Var = df9Var.w;
-                    CharSequence text = ((TextView) df9Var.h.b).getText();
-                    byte[] bArr = df9Var.d.option;
-                    String charSequence = df9Var.n.getText().toString();
-                    int i = ef9.v1;
-                    ef9Var.L0(text, bArr, charSequence);
-                    break;
-                }
-                break;
-            case 7:
-                bf9 bf9Var = (bf9) ((jo0) obj).e;
-                if (bf9Var != null) {
-                    bf9Var.run();
-                    break;
-                }
-                break;
-            case 8:
-                ((ng9) obj).performClick();
-                break;
-            case 9:
-                hj9 hj9Var = (hj9) obj;
-                nl9 nl9Var = hj9Var.h;
-                if (nl9Var != null && (mk0Var = hj9Var.f) != null) {
-                    em9 em9Var = nl9Var.a;
-                    if (em9.w3(mk0Var)) {
-                        TL_iv.pageBlockDetails pageblockdetails = (TL_iv.pageBlockDetails) mk0Var.b;
-                        rk9 rk9Var = em9Var.R3;
-                        if (rk9Var != null) {
-                            rk9Var.d();
-                        }
-                        pageblockdetails.open = !pageblockdetails.open;
-                        em9Var.g3.O(true);
-                        rk9 rk9Var2 = em9Var.R3;
-                        if (rk9Var2 != null) {
-                            rk9Var2.h();
-                            break;
+                cr8 cr8Var3 = dr8Var.N;
+                if (dr8Var.y != null && dr8Var.e == null && !dr8Var.i() && dr8Var.G != null) {
+                    long S3 = dr8Var.y.S();
+                    cdb cdbVar3 = dr8Var.d;
+                    if (cdbVar3 != null) {
+                        float f4 = S3;
+                        float f5 = cdbVar3.s0;
+                        float f6 = cdbVar3.q0;
+                        if ((f4 < f5 * f6 || f4 > cdbVar3.t0 * f6) && System.currentTimeMillis() - dr8Var.K > 500) {
+                            dr8Var.K = System.currentTimeMillis();
+                            okc okcVar4 = dr8Var.y;
+                            S3 = (long) (dr8Var.d.s0 * r4.q0);
+                            okcVar4.p0(S3, false);
+                            dr8Var.w(true);
                         }
                     }
-                }
-                break;
-            case 10:
-                vm9 vm9Var = (vm9) obj;
-                mk0 mk0Var2 = vm9Var.a;
-                if (mk0Var2 != null && (tm9Var = vm9Var.H) != null) {
-                    ((am9) tm9Var).a.p3.B(mk0Var2);
-                    break;
-                }
-                break;
-            case 11:
-                SaveToGallerySettingsActivity saveToGallerySettingsActivity = (SaveToGallerySettingsActivity) obj;
-                if (saveToGallerySettingsActivity.d) {
-                    LongSparseArray l = saveToGallerySettingsActivity.getUserConfig().l(saveToGallerySettingsActivity.a);
-                    zw9 zw9Var = saveToGallerySettingsActivity.c;
-                    l.put(zw9Var.d, zw9Var);
-                    saveToGallerySettingsActivity.getUserConfig().z(saveToGallerySettingsActivity.a, l);
-                }
-                saveToGallerySettingsActivity.finishFragment();
-                break;
-            case 12:
-                ((dy9) obj).onBackPressed();
-                break;
-            case 13:
-                ((i14) obj).f.a(((Integer) view.getTag(R.id.index_tag)).intValue());
-                break;
-            case 14:
-                ((zf5) obj).dismiss();
-                break;
-            case 15:
-                rz9 rz9Var = (rz9) ((ox0) obj).d;
-                Activity activity = rz9Var.G;
-                e eVar = rz9Var.H;
-                int i2 = r61.m1;
-                if (eVar != null && activity != null) {
-                    final r61 r61Var = new r61(b2, activity, z);
-                    r61Var.w0 = false;
-                    r61Var.v0 = false;
-                    int i3 = xrb.d6;
-                    r61Var.L(i3);
-                    LinearLayout linearLayout = new LinearLayout(activity);
-                    linearLayout.setOrientation(1);
-                    FrameLayout frameLayout = new FrameLayout(activity);
-                    frameLayout.addView(linearLayout);
-                    ImageView imageView = new ImageView(activity);
-                    imageView.setBackground(xrb.f0(xrb.v0(xrb.i6, r61Var.J0), 1, -1));
-                    vsb.s(imageView, xrb.Aj, r61Var.J0, PorterDuff.Mode.SRC_ATOP);
-                    imageView.setImageResource(R.drawable.ic_layer_close);
-                    final Object[] objArr2 = objArr == true ? 1 : 0;
-                    imageView.setOnClickListener(new View.OnClickListener() { // from class: dr3
-                        @Override // android.view.View.OnClickListener
-                        public final void onClick(View view2) {
-                            byte b3 = objArr2;
-                            r61 r61Var2 = r61Var;
-                            switch (b3) {
-                                case 0:
-                                    r61Var2.dismiss();
-                                    break;
-                                default:
-                                    r61Var2.dismiss();
-                                    yq3 q = yq3.q(r61Var2.a);
-                                    q.I.clear();
-                                    q.getNotificationCenter().k(lq7.e5, new Object[0]);
-                                    q.getMessagesStorage().a.c(new uq3(q, (byte) 2));
-                                    break;
-                            }
-                        }
-                    });
-                    int M = hl.M(8.0f);
-                    imageView.setPadding(M, M, M, M);
-                    frameLayout.addView(imageView, rwe.d(36, 36.0f, 8388661, 6.0f, 8.0f, 8.0f, 0.0f));
-                    v6b v6bVar = new v6b(activity, r61Var.a);
-                    v6bVar.setStickerNum(9);
-                    v6bVar.getImageReceiver().M(1);
-                    linearLayout.addView(v6bVar, rwe.t(lq7.u1, lq7.u1, 1, 0, 26, 0, 0));
-                    TextView textView = new TextView(activity);
-                    textView.setGravity(1);
-                    int i4 = xrb.j5;
-                    vsb.X(textView, i4, null);
-                    ls2.q(20.0f, 1, 2131751303, textView, null);
-                    linearLayout.addView(textView, rwe.d(-1, -2.0f, 0, 21.0f, 20.0f, 21.0f, 0.0f));
-                    TextView textView2 = new TextView(activity);
-                    textView2.setGravity(1);
-                    textView2.setTextSize(1, 14.0f);
-                    vsb.X(textView2, i4, null);
-                    textView2.setLineSpacing(textView2.getLineSpacingExtra(), textView2.getLineSpacingMultiplier() * 1.1f);
-                    textView2.setText(xd6.a0("DownloadedFilesMessage", null, 2131751302, new Object[0]));
-                    linearLayout.addView(textView2, rwe.d(-1, -2.0f, 0, 28.0f, 7.0f, 28.0f, 0.0f));
-                    TextView textView3 = new TextView(activity);
-                    textView3.setGravity(17);
-                    TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-                    textView3.setEllipsize(truncateAt);
-                    textView3.setSingleLine(true);
-                    textView3.setTextSize(1, 14.0f);
-                    textView3.setTypeface(hl.o());
-                    textView3.setText(xd6.M0(2131748443, null));
-                    vsb.X(textView3, xrb.Ji, null);
-                    int M2 = hl.M(8.0f);
-                    int i5 = xrb.Fi;
-                    int w0 = xrb.w0(null, i5, false);
-                    int o = fn2.o(xrb.w0(null, i3, false), lq7.E1);
-                    hf0 i0 = xrb.i0(M2, M2, M2, M2, w0, o, o);
-                    rsb M3 = vsb.M(i5);
-                    rsb g = vsb.g(i3, lq7.E1);
-                    textView3.setBackground(i0);
-                    vsb.j(textView3, i0, M3, g, null);
-                    linearLayout.addView(textView3, rwe.d(-1, 48.0f, 0, 14.0f, 28.0f, 14.0f, 6.0f));
-                    TextView textView4 = new TextView(activity);
-                    textView4.setGravity(17);
-                    textView4.setEllipsize(truncateAt);
-                    textView4.setSingleLine(true);
-                    textView4.setTextSize(1, 14.0f);
-                    textView4.setTypeface(hl.o());
-                    textView4.setText(xd6.M0(2131752050, null));
-                    vsb.X(textView4, i5, null);
-                    int M4 = hl.M(8.0f);
-                    int o2 = fn2.o(xrb.w0(null, i5, false), lq7.E1);
-                    hf0 i02 = xrb.i0(M4, M4, M4, M4, 0, o2, o2);
-                    rsb g2 = vsb.g(i5, lq7.E1);
-                    textView4.setBackground(i02);
-                    vsb.j(textView4, i02, null, g2, null);
-                    textView4.setLetterSpacing(0.025f);
-                    linearLayout.addView(textView4, rwe.d(-1, 48.0f, 0, 14.0f, 0.0f, 14.0f, 6.0f));
-                    NestedScrollView nestedScrollView = new NestedScrollView(activity);
-                    nestedScrollView.addView(frameLayout);
-                    r61Var.O = nestedScrollView;
-                    textView3.setOnClickListener(new ve3(r61Var, eVar, (byte) 8));
-                    textView4.setOnClickListener(new View.OnClickListener() { // from class: dr3
-                        @Override // android.view.View.OnClickListener
-                        public final void onClick(View view2) {
-                            byte b3 = b2;
-                            r61 r61Var2 = r61Var;
-                            switch (b3) {
-                                case 0:
-                                    r61Var2.dismiss();
-                                    break;
-                                default:
-                                    r61Var2.dismiss();
-                                    yq3 q = yq3.q(r61Var2.a);
-                                    q.I.clear();
-                                    q.getNotificationCenter().k(lq7.e5, new Object[0]);
-                                    q.getMessagesStorage().a.c(new uq3(q, (byte) 2));
-                                    break;
-                            }
-                        }
-                    });
-                    r61Var.show();
-                    break;
-                }
-                break;
-            case 16:
-                xs0 xs0Var = ((tz9) obj).d;
-                xs0Var.setText("");
-                hl.F3(xs0Var);
-                break;
-            case 17:
-                new io8(((g0a) obj).b, 24, true).show();
-                break;
-            case 18:
-                ((g1a) obj).S(false);
-                break;
-            case 19:
-                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) obj;
-                a77 a77Var = secretMediaViewer.g0;
-                if (a77Var != null) {
-                    TLRPC.Message message = a77Var.k;
-                    if (message.destroyTime != 0 || message.ttl == Integer.MAX_VALUE) {
-                        ni5 ni5Var = secretMediaViewer.r;
-                        if (!ni5Var.W) {
-                            secretMediaViewer.m();
-                            break;
-                        } else {
-                            ni5Var.f(true);
-                            break;
-                        }
-                    }
-                }
-                break;
-            case 20:
-                u5a u5aVar = (u5a) obj;
-                if (u5aVar.V1 instanceof TLRPC.User) {
-                    d51 d51Var2 = u5aVar.c2;
-                    if (!d51Var2.R) {
-                        d51Var2.setLoading(true);
-                        u5aVar.Z0((TLRPC.User) u5aVar.V1, null, null);
+                    dr8Var.G.setProgress(S3);
+                    if (dr8Var.y.c0()) {
+                        gl.r(cr8Var3);
+                        gl.e3(cr8Var3, (long) (1000.0f / gl.r));
                         break;
-                    }
-                }
-                break;
-            case 21:
-                Runnable runnable = ((o6a) obj).e;
-                if (runnable != null) {
-                    runnable.run();
-                    break;
-                }
-                break;
-            case 22:
-                z7a z7aVar = (z7a) obj;
-                pj pjVar = z7aVar.y1.a;
-                pj pjVar2 = pj.b;
-                if (pjVar == pjVar2) {
-                    pjVar2 = pj.a;
-                }
-                z7aVar.F0(oj.j(0L, pjVar2), true, false, true);
-                z7aVar.m1.setText("");
-                break;
-            case 23:
-                SessionsActivity sessionsActivity = ((rea) obj).f;
-                if (sessionsActivity.getParentActivity() != null) {
-                    if (sessionsActivity.getParentActivity().checkSelfPermission("android.permission.CAMERA") == 0) {
-                        na1.i0(sessionsActivity.getParentActivity(), 2, new pea(sessionsActivity));
-                        break;
-                    } else {
-                        sessionsActivity.getParentActivity().requestPermissions(new String[]{"android.permission.CAMERA"}, 34);
-                        break;
-                    }
-                }
-                break;
-            case 24:
-                lia liaVar = (lia) ((kw3) obj).w;
-                ArrayList arrayList = liaVar.s;
-                if (!arrayList.isEmpty()) {
-                    liaVar.r = TextUtils.join(" ", arrayList).toString();
-                    liaVar.n = false;
-                    liaVar.d();
-                    liaVar.x = null;
-                    if (liaVar.b != 0) {
-                        liaVar.b = (byte) 0;
-                        kia kiaVar = liaVar.I;
-                        if (kiaVar != null) {
-                            ((jh3) kiaVar).f(0);
-                            break;
-                        }
-                    }
-                }
-                break;
-            case 25:
-                e eVar2 = ((kla) obj).f.y1;
-                if (eVar2 != null && eVar2.getParentLayout() != null) {
-                    ((ActionBarLayout) eVar2.getParentLayout()).p();
-                    break;
-                }
-                break;
-            case 26:
-                ((q0a) obj).run();
-                break;
-            case 27:
-                dna dnaVar = (dna) obj;
-                if (dnaVar.d != null) {
-                    int intValue2 = ((Integer) view.getTag()).intValue();
-                    ana anaVar = dnaVar.d;
-                    int i6 = dnaVar.c[intValue2];
-                    a77 a77Var2 = dnaVar.b[intValue2];
-                    ci4 ci4Var = ((ai4) ((zh4) anaVar).b).d;
-                    SpannableStringBuilder[] spannableStringBuilderArr = ci4.t0;
-                    ci4Var.e(i6, dnaVar, a77Var2, intValue2);
-                    break;
-                }
-                break;
-            case 28:
-                fpa fpaVar = (fpa) obj;
-                if (!fpaVar.y.f) {
-                    if (!fpaVar.x.f) {
-                        if (fpaVar.c == epa.b) {
-                            hl.B3(4.0f, fpaVar, null);
-                            break;
-                        }
-                    } else {
-                        cpa cpaVar = fpaVar.a;
-                        boolean z3 = fpaVar.b;
-                        d6 d6Var = cpaVar.f0;
-                        if (d6Var != null) {
-                            d6Var.b(z3 ? 1 : 0);
-                            break;
-                        }
                     }
                 }
                 break;
             default:
-                ((ava) obj).dismiss();
+                ojc ojcVar = dr8Var.n;
+                if (ojcVar != null) {
+                    rh4 rh4Var = ojcVar.b;
+                    if (rh4Var != null) {
+                        rh4Var.postRunnable(new ph4(rh4Var, b2));
+                    }
+                    ojcVar.a = null;
+                    dr8Var.removeView(dr8Var.n);
+                    dr8Var.n = null;
+                    break;
+                }
                 break;
         }
     }

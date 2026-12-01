@@ -1,117 +1,57 @@
 // default package
 
-import android.content.Context;
 import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import java.util.HashSet;
+import android.widget.TextView;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class x3c extends e {
-    public v3c a;
-    public ra9 b;
-    public long c;
-    public ArrayList d;
-    public HashSet e;
+public final /* synthetic */ class x3c implements c02, rf7, uv7, kb9 {
+    public final /* synthetic */ w4c a;
 
-    public final void Y(int i) {
-        zs7 zs7Var = getNotificationsController().h0;
-        zs7Var.getClass();
-        String p = ls7.p(this.c, i, true);
-        zs7Var.b().edit().remove("notify2_" + p).remove("custom_" + p).remove("notifyuntil_" + p).remove("content_preview_" + p).remove("silent_" + p).remove("stories_" + p).apply();
-        TL_account.updateNotifySettings updatenotifysettings = new TL_account.updateNotifySettings();
-        updatenotifysettings.settings = new TLRPC.TL_inputPeerNotifySettings();
-        TLRPC.TL_inputNotifyForumTopic tL_inputNotifyForumTopic = new TLRPC.TL_inputNotifyForumTopic();
-        tL_inputNotifyForumTopic.peer = getMessagesController().j1(this.c);
-        tL_inputNotifyForumTopic.top_msg_id = i;
-        updatenotifysettings.peer = tL_inputNotifyForumTopic;
-        getConnectionsManager().sendRequest(updatenotifysettings, new hf2((byte) 0));
+    public /* synthetic */ x3c(w4c w4cVar) {
+        this.a = w4cVar;
     }
 
-    public final void Z() {
-        ArrayList arrayList;
-        ArrayList arrayList2 = this.d;
-        if (this.isPaused || this.a == null) {
-            arrayList = null;
-        } else {
-            arrayList = new ArrayList();
-            arrayList.addAll(arrayList2);
+    @Override // rf7
+    public final boolean b(TLRPC.TL_error tL_error) {
+        return this.a.J0(tL_error);
+    }
+
+    @Override // c02
+    public final void e(boolean z, boolean z2) {
+        w4c w4cVar = this.a;
+        w4cVar.V0.j(w4cVar.S0.b(), z, z2);
+    }
+
+    @Override // kb9
+    public final boolean h(float f, float f2, int i, View view) {
+        return this.a.I0(view, f);
+    }
+
+    @Override // uv7
+    public final e8d q0(View view, e8d e8dVar) {
+        int i = e8dVar.a.f(519).d;
+        w4c w4cVar = this.a;
+        w4cVar.h1 = i;
+        s4c s4cVar = w4cVar.s0;
+        if (s4cVar != null) {
+            s4cVar.setPadding(0, 0, 0, i);
         }
-        arrayList2.clear();
-        arrayList2.add(new w3c(1, null));
-        ArrayList l = getMessagesController().h4.l(-this.c);
-        int i = 0;
-        if (l != null) {
-            int i2 = 0;
-            while (i < l.size()) {
-                if (this.e.contains(Integer.valueOf(((TLRPC.TL_forumTopic) l.get(i)).id))) {
-                    arrayList2.add(new w3c(2, (TLRPC.TL_forumTopic) l.get(i)));
-                    i2 = 1;
-                }
-                i++;
-            }
-            i = i2;
+        z2c z2cVar = w4cVar.n;
+        if (z2cVar != null) {
+            ((TextView) z2cVar.d).setTranslationY((-w4cVar.h1) - w4cVar.g1);
         }
-        if (i != 0) {
-            arrayList2.add(new w3c(3, null));
-            arrayList2.add(new w3c(4, null));
-        }
-        arrayList2.add(new w3c(3, null));
-        v3c v3cVar = this.a;
-        if (v3cVar != null) {
-            v3cVar.E(arrayList, arrayList2);
-        }
+        w4cVar.h.setTranslationY(((-w4cVar.Y0) - w4cVar.h1) - w4cVar.g1);
+        w4cVar.B0();
+        return e8d.b;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.fragmentView = frameLayout;
-        this.simpleActionBar.setBackButtonDrawable(new gd0(false));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new fr8(this, (byte) 23));
-        this.simpleActionBar.setTitle(xd6.M0(2131747631, null));
-        ra9 ra9Var = new ra9(context, null);
-        this.b = ra9Var;
-        ra9Var.u1();
-        this.b.setSectionsDrawBackground(true);
-        lc3 lc3Var = new lc3();
-        lc3Var.C = false;
-        lc3Var.m = false;
-        this.b.setItemAnimator(lc3Var);
-        this.b.setLayoutManager(new e76());
-        ra9 ra9Var2 = this.b;
-        v3c v3cVar = new v3c(this);
-        this.a = v3cVar;
-        ra9Var2.setAdapter(v3cVar);
-        this.b.setOnItemClickListener(new u3c(this));
-        frameLayout.addView(this.b);
-        return this.fragmentView;
+    @Override // kb9
+    public final void g() {
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final ra9 getListViewForSimpleGlass() {
-        return this.b;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        this.c = this.arguments.getLong("dialog_id");
-        Z();
-        return super.onFragmentCreate();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        return true;
+    @Override // kb9
+    public final void l(float f) {
     }
 }

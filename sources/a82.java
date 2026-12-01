@@ -1,53 +1,11 @@
 // default package
 
-import android.content.Intent;
+import android.text.Editable;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class a82 implements p32 {
-    public final /* synthetic */ s12 a;
-    public final /* synthetic */ c82 b;
-
-    public a82(c82 c82Var, s12 s12Var) {
-        this.b = c82Var;
-        this.a = s12Var;
-    }
-
-    @Override // p32
-    public final void k(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
-        em9 em9Var = this.b.r;
-        if (!arrayList.isEmpty()) {
-            em9Var.a2((String) arrayList.get(0));
-        } else if (!arrayList3.isEmpty()) {
-            a77 a77Var = (a77) arrayList3.get(0);
-            em9Var.getClass();
-            if (a77Var != null && a77Var.F0() != null) {
-                TLRPC.Document F0 = a77Var.F0();
-                TLRPC.Message message = a77Var.k;
-                em9Var.b2(F0, message != null ? message.attachPath : null);
-            }
-        }
-        this.a.a(true);
-    }
-
-    @Override // p32
-    public final void y() {
-        try {
-            Intent intent = new Intent("android.intent.action.GET_CONTENT");
-            intent.setType("*/*");
-            this.b.b.Z1.startActivityForResult(intent, 21);
-        } catch (Exception e) {
-            ed4.g(e, true);
-        }
-    }
-
-    @Override // p32
-    public final void R() {
-    }
-
-    @Override // p32
-    public final void m(ArrayList arrayList, boolean z, int i, long j) {
-    }
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public interface a82 {
+    void a(TLRPC.MessageMedia messageMedia, Editable editable, xl8 xl8Var, ArrayList arrayList, boolean z, int i, long j);
 }

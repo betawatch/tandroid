@@ -1,38 +1,29 @@
 // default package
 
-import java.io.FileInputStream;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class ida implements lca {
-    public final sda a;
+public final class ida implements cda {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public ida(sda sdaVar) {
-        sdaVar.getClass();
-        this.a = sdaVar;
+    public /* synthetic */ ida(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // lca
-    public final Object e() {
-        return new hda(this.a.a(null), null, null);
-    }
-
-    @Override // lca
-    public final void n(Object obj, ncc nccVar) {
-        byte[] bytes = uy5.d.b(hda.Companion.serializer(), (hda) obj).getBytes(mk1.a);
-        bytes.getClass();
-        nccVar.a.write(bytes);
-    }
-
-    @Override // lca
-    public final Object p(FileInputStream fileInputStream) {
-        try {
-            uy5 uy5Var = uy5.d;
-            String str = new String(ozd.b(fileInputStream), mk1.a);
-            hof hofVar = uy5Var.b;
-            return (hda) uy5Var.a(hda.Companion.serializer(), str);
-        } catch (Exception e) {
-            throw new ky2("Cannot parse session data", e);
+    @Override // cda
+    public final Iterator iterator() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                dda ddaVar = new dda();
+                ddaVar.c = ((ry5) obj).create(ddaVar, ddaVar);
+                return ddaVar;
+            default:
+                return (Iterator) obj;
         }
     }
 }

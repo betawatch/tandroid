@@ -1,59 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class d6c {
-    public static final d6c b;
-    public static final String c;
-    public final sq5 a;
+import androidx.recyclerview.widget.RecyclerView;
 
-    static {
-        qq5 qq5Var = sq5.b;
-        b = new d6c(yc9.e);
-        String str = egc.a;
-        c = "0";
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class d6c extends oc9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ o6c b;
+
+    public /* synthetic */ d6c(o6c o6cVar, byte b) {
+        this.a = b;
+        this.b = o6cVar;
     }
 
-    public d6c(yc9 yc9Var) {
-        this.a = sq5.q(yc9Var);
-    }
-
-    public final boolean a(int i) {
-        int i2 = 0;
-        while (true) {
-            sq5 sq5Var = this.a;
-            if (i2 >= sq5Var.size()) {
-                return false;
-            }
-            c6c c6cVar = (c6c) sq5Var.get(i2);
-            boolean[] zArr = c6cVar.e;
-            int length = zArr.length;
-            int i3 = 0;
-            while (true) {
-                if (i3 >= length) {
+    @Override // oc9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        byte b = this.a;
+        o6c o6cVar = this.b;
+        switch (b) {
+            case 0:
+                if (o6cVar.i()) {
+                    o6cVar.j();
                     break;
                 }
-                if (!zArr[i3]) {
-                    i3++;
-                } else if (c6cVar.b.c == i) {
-                    return true;
+                break;
+            default:
+                if (o6cVar.i()) {
+                    o6cVar.j();
+                    break;
                 }
-            }
-            i2++;
+                break;
         }
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || d6c.class != obj.getClass()) {
-            return false;
-        }
-        return this.a.equals(((d6c) obj).a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
     }
 }

@@ -1,29 +1,19 @@
 // default package
 
-import android.content.Context;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class f6f implements v6f {
-    public final ArrayList a;
+public final class f6f implements gv7 {
+    public static final f6f a = new f6f();
 
-    public f6f(Context context, n5f n5fVar) {
-        ArrayList arrayList = new ArrayList();
-        this.a = arrayList;
-        n5fVar.getClass();
-        arrayList.add(new z7f(context, n5fVar));
+    static {
+        nsb.z(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, new kqd(1)), 2)));
     }
 
-    @Override // v6f
-    public final void a(qx qxVar) {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((v6f) obj).a(qxVar);
+    @Override // u44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
+        throw null;
     }
 }

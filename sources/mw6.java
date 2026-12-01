@@ -1,18 +1,52 @@
 // default package
 
-import android.media.MediaRouter2;
-import android.media.MediaRouter2$ControllerCallback;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class mw6 extends MediaRouter2$ControllerCallback {
-    public final /* synthetic */ rw6 a;
+public final class mw6 extends c4 {
+    public final long a;
+    public final long b;
+    public final boolean c;
+    public final boolean d;
+    public static final ph6 e = new ph6("MediaLiveSeekableRange", null);
+    public static final Parcelable.Creator<mw6> CREATOR = new rqd((byte) 1);
 
-    public mw6(rw6 rw6Var) {
-        this.a = rw6Var;
+    public mw6(long j, long j2, boolean z, boolean z2) {
+        this.a = Math.max(j, 0L);
+        this.b = Math.max(j2, 0L);
+        this.c = z;
+        this.d = z2;
     }
 
-    public final void onControllerUpdated(MediaRouter2.RoutingController routingController) {
-        this.a.r(routingController);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof mw6)) {
+            return false;
+        }
+        mw6 mw6Var = (mw6) obj;
+        return this.a == mw6Var.a && this.b == mw6Var.b && this.c == mw6Var.c && this.d == mw6Var.d;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Long.valueOf(this.a), Long.valueOf(this.b), Boolean.valueOf(this.c), Boolean.valueOf(this.d)});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        x3f.q(parcel, 2, 8);
+        parcel.writeLong(this.a);
+        x3f.q(parcel, 3, 8);
+        parcel.writeLong(this.b);
+        x3f.q(parcel, 4, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        x3f.q(parcel, 5, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        x3f.s(parcel, r);
     }
 }

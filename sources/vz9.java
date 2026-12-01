@@ -1,51 +1,125 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.widget.FrameLayout;
-import java.util.HashSet;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.HorizontalScrollView;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class vz9 extends FrameLayout implements qrb {
-    private final Path a;
-    public jl0 b;
+public abstract class vz9 extends HorizontalScrollView {
+    public boolean a;
+    public LinearLayout b;
+    public ValueAnimator c;
+    public boolean d;
+    public int e;
+    public ValueAnimator f;
 
-    public vz9(Activity activity) {
-        super(activity);
-        this.a = new Path();
+    public vz9(Context context) {
+        super(context);
+        this.e = -1;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.a);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        this.a.rewind();
-        this.a.addRoundRect(hl.M(9.0f), hl.M(9.0f), i - hl.M(9.0f), i2 - hl.M(9.0f), hl.M(16.0f), hl.M(16.0f), Path.Direction.CW);
-    }
-
-    public void setBlurredBackground(jl0 jl0Var) {
-        this.b = jl0Var;
-        setBackground(jl0Var);
-    }
-
-    @Override // qrb
-    public final void updateColors() {
-        jl0 jl0Var = this.b;
-        if (jl0Var != null) {
-            jl0Var.updateColors();
+    public final void a(int i) {
+        if (this.e != i) {
+            this.e = i;
+            ValueAnimator valueAnimator = this.f;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+            }
+            if (getScrollX() == i) {
+                return;
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(getScrollX(), i);
+            this.f = ofFloat;
+            ofFloat.addUpdateListener(new w79(this, (byte) 15));
+            this.f.setInterpolator(q53.h);
+            this.f.setDuration(250L);
+            this.f.addListener(new ya9((Object) this, (byte) 4));
+            this.f.start();
         }
     }
 
-    @Override // qrb
-    public final void addColorKeys(HashSet hashSet) {
+    public final void b(int i, int i2) {
+        int measuredWidth;
+        if (getChildCount() > 0) {
+            int M = gl.M(50.0f);
+            if (i < getScrollX() + M) {
+                measuredWidth = i - M;
+            } else {
+                if (i2 <= (getMeasuredWidth() - M) + getScrollX()) {
+                    return;
+                } else {
+                    measuredWidth = (i2 - getMeasuredWidth()) + M;
+                }
+            }
+            a(aze.b(measuredWidth, 0, getChildAt(0).getMeasuredWidth() - getMeasuredWidth()));
+        }
+    }
+
+    public final void c() {
+        vl vlVar;
+        ml mlVar;
+        r69 r69Var;
+        ValueAnimator valueAnimator;
+        int childCount = this.b.getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            View childAt = this.b.getChildAt(i);
+            if (childAt instanceof d04) {
+                d04 d04Var = (d04) childAt;
+                boolean z = childAt.getRight() - getScrollX() > 0 && childAt.getLeft() - getScrollX() < getMeasuredWidth();
+                boolean z2 = this.d && ((valueAnimator = this.c) == null || !valueAnimator.isRunning());
+                if (!d04Var.E && z && (r69Var = d04Var.e) != null && !r69Var.l0 && !z2) {
+                    d04Var.e.O(true, 0.0f);
+                    d04Var.e.start();
+                }
+                if (d04Var.E != z) {
+                    d04Var.E = z;
+                    if (z) {
+                        d04Var.invalidate();
+                        sp8 sp8Var = d04Var.f;
+                        if (sp8Var != null) {
+                            sp8Var.invalidate();
+                        }
+                        sp8 sp8Var2 = d04Var.f;
+                        if (sp8Var2 != null && (vlVar = d04Var.x) != null && (mlVar = vlVar.k) != null) {
+                            sp8Var2.setImageReceiver(mlVar);
+                        }
+                        ne0 ne0Var = d04Var.d;
+                        if (ne0Var != null) {
+                            ne0Var.invalidate();
+                        }
+                    } else {
+                        d04Var.b();
+                    }
+                    d04Var.c();
+                }
+            }
+        }
+    }
+
+    @Override // android.widget.HorizontalScrollView, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        c();
+    }
+
+    @Override // android.view.View
+    public final void onScrollChanged(int i, int i2, int i3, int i4) {
+        super.onScrollChanged(i, i2, i3, i4);
+        if ((Math.abs(i2 - i4) < 2 || i2 >= getMeasuredHeight() || i2 == 0) && !this.a) {
+            requestDisallowInterceptTouchEvent(false);
+        }
+        c();
+    }
+
+    @Override // android.widget.HorizontalScrollView, android.view.View
+    public boolean onTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() != 0 && motionEvent.getAction() != 1) {
+            motionEvent.getAction();
+        }
+        return super.onTouchEvent(motionEvent);
     }
 }

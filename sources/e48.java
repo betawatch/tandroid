@@ -1,176 +1,40 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class e48 extends FrameLayout implements wq3 {
-    public final TextView a;
-    public final TextView b;
-    public final de0 c;
-    public final u59 d;
-    public int e;
-    public g2a f;
-    public final int h;
-    public final /* synthetic */ g48 n;
+public final /* synthetic */ class e48 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ j58 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public e48(g48 g48Var, Activity activity) {
-        super(activity);
-        int i;
-        this.n = g48Var;
-        i = ((e) g48Var).currentAccount;
-        this.h = yq3.q(i).k();
-        this.d = new u59(this);
-        de0 de0Var = new de0(activity);
-        this.c = de0Var;
-        addView(de0Var, rwe.d(48, 48.0f, (xd6.a0 ? 5 : 3) | 48, 21.0f, 8.0f, 21.0f, 0.0f));
-        TextView textView = new TextView(activity);
-        this.a = textView;
-        vsb.X(textView, xrb.G6, null);
-        tn8.w(textView, 1, 16.0f, 1, 1);
-        textView.setSingleLine(true);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setGravity((xd6.a0 ? 5 : 3) | 16);
-        boolean z = xd6.a0;
-        addView(textView, rwe.d(-2, -2.0f, (z ? 5 : 3) | 48, z ? 21 : 81, 10.0f, z ? 81 : 21, 0.0f));
-        TextView textView2 = new TextView(activity);
-        this.b = textView2;
-        vsb.X(textView2, xrb.z6, null);
-        textView2.setTextSize(1, 13.0f);
-        textView2.setGravity(xd6.a0 ? 5 : 3);
-        textView2.setLines(1);
-        textView2.setMaxLines(1);
-        textView2.setSingleLine(true);
-        textView2.setPadding(0, 0, 0, 0);
-        boolean z2 = xd6.a0;
-        addView(textView2, rwe.d(-2, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 21 : 81, 35.0f, z2 ? 81 : 21, 0.0f));
-        setWillNotDraw(false);
+    public /* synthetic */ e48(j58 j58Var, byte b) {
+        this.a = b;
+        this.b = j58Var;
     }
 
-    @Override // wq3
-    public final void A(boolean z) {
-        a(false);
-    }
-
-    @Override // wq3
-    public final void M(String str) {
-        this.d.e(true, 1.0f);
-        a(true);
-    }
-
-    public final void a(boolean z) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        String s = zc4.s(null, this.f);
-        zc4.H(wec.t0);
-        boolean exists = zc4.J(this.f).exists();
-        boolean isEmpty = TextUtils.isEmpty(s);
-        u59 u59Var = this.d;
-        if (isEmpty) {
-            u59Var.d(null, false, false);
-            return;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        j58 j58Var = this.b;
+        switch (b) {
+            case 0:
+                j58Var.getClass();
+                gl.d3(new zg7(j58Var, tL_error, tLObject, (byte) 21));
+                break;
+            case 1:
+                j58Var.getClass();
+                gl.d3(new cp7(j58Var, tL_error, (byte) 26));
+                break;
+            case 2:
+                j58Var.getClass();
+                gl.d3(new a48(j58Var, (byte) 5));
+                break;
+            default:
+                gl.d3(new cp7(j58Var, tLObject, (byte) 25));
+                break;
         }
-        g2a g2aVar = this.f;
-        String str = g2aVar.c;
-        g48 g48Var = this.n;
-        if (str != null) {
-            if (g2aVar.d != null) {
-                i4 = ((e) g48Var).currentAccount;
-                yq3.q(i4).v(this);
-                u59Var.d(null, false, z);
-                this.e = -1;
-                return;
-            }
-            i3 = ((e) g48Var).currentAccount;
-            yq3.q(i3).a(this.f.c, null, this);
-            this.e = 1;
-            Float s2 = lp5.z().s(this.f.c);
-            u59Var.d(getResources().getDrawable(R.drawable.circle), true, z);
-            u59Var.e(false, s2 != null ? s2.floatValue() : 0.0f);
-            invalidate();
-            return;
-        }
-        if (exists) {
-            i2 = ((e) g48Var).currentAccount;
-            yq3.q(i2).v(this);
-            this.e = -1;
-            u59Var.d(null, false, z);
-            invalidate();
-            return;
-        }
-        i = ((e) g48Var).currentAccount;
-        yq3.q(i).a(s, null, this);
-        this.e = 1;
-        Float s3 = lp5.z().s(s);
-        u59Var.d(getResources().getDrawable(R.drawable.circle), true, z);
-        u59Var.e(z, s3 != null ? s3.floatValue() : 0.0f);
-        invalidate();
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        boolean drawChild = super.drawChild(canvas, view, j);
-        if (view == this.c) {
-            this.d.a(canvas);
-        }
-        return drawChild;
-    }
-
-    @Override // wq3
-    public int getObserverTag() {
-        return this.h;
-    }
-
-    @Override // wq3
-    public final void h(long j, long j2) {
-        this.d.e(true, Math.min(1.0f, j / j2));
-        if (this.e != 1) {
-            a(false);
-        }
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        super.invalidate();
-        this.a.invalidate();
-    }
-
-    @Override // wq3
-    public final void l(long j, long j2) {
-        this.d.e(true, Math.min(1.0f, j / j2));
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        canvas.drawLine(xd6.a0 ? 0.0f : hl.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (xd6.a0 ? hl.M(20.0f) : 0), getMeasuredHeight() - 1, xrb.j0);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        de0 de0Var = this.c;
-        int measuredWidth = ((de0Var.getMeasuredWidth() - hl.M(24.0f)) / 2) + de0Var.getLeft();
-        int measuredHeight = ((de0Var.getMeasuredHeight() - hl.M(24.0f)) / 2) + de0Var.getTop();
-        this.d.f(measuredWidth, measuredHeight, hl.M(24.0f) + measuredWidth, hl.M(24.0f) + measuredHeight);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), tn8.E(64.0f, 1, TLObject.FLAG_30));
-    }
-
-    public void setValue(CharSequence charSequence) {
-        this.b.setText(charSequence);
     }
 }

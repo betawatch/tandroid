@@ -1,40 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class fr1 extends z1c {
-    public final /* synthetic */ cv1 e;
+public final class fr1 implements o7, yt1 {
+    public final /* synthetic */ ov1 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fr1(cv1 cv1Var, Context context, int i, trb trbVar) {
-        super(i, trbVar, context);
-        this.e = cv1Var;
+    public /* synthetic */ fr1(ov1 ov1Var) {
+        this.a = ov1Var;
     }
 
-    @Override // z1c, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        a aVar;
-        if (getAlpha() == 0.0f) {
-            return false;
-        }
-        cv1 cv1Var = this.e;
-        aVar = ((e) cv1Var).actionBar;
-        if (aVar.y() || cv1Var.a8()) {
-            return false;
-        }
-        return super.onTouchEvent(motionEvent);
+    @Override // yt1
+    public final void h(String str) {
+        this.a.ra(str, false);
     }
 
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        if (getTranslationY() != f) {
-            invalidate();
-        }
-        super.setTranslationY(f);
+    @Override // o7
+    public final void h2() {
+        fz9.d(new dm1(this.a, (byte) 0));
+    }
+
+    @Override // yt1
+    public final void m(int i) {
+        this.a.J(i, 0, 0, 0, true, true);
+    }
+
+    @Override // o7
+    public final void z0() {
+    }
+
+    @Override // yt1
+    public final void b(boolean z, boolean z2) {
     }
 }

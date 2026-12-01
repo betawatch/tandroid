@@ -1,119 +1,52 @@
 // default package
 
-import java.io.Serializable;
-import java.util.ArrayList;
+import android.content.Context;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class rh5 extends y1 {
-    public final /* synthetic */ byte a;
-    public final hk0 b;
-    public final Serializable c;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class rh5 extends eoa {
+    public final /* synthetic */ uh5 x2;
 
-    public rh5() {
-        this.a = (byte) 1;
-        this.b = new nr5();
-        this.c = new ArrayList();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rh5(uh5 uh5Var, Context context, wna wnaVar, uh5 uh5Var2, qh5 qh5Var, ysb ysbVar) {
+        super(context, 0L, wnaVar, 0, null, null, null, 8, 0, uh5Var2, qh5Var, 0, ysbVar, null);
+        this.x2 = uh5Var;
     }
 
-    @Override // y1
-    public final void a(CharSequence charSequence) {
-        switch (this.a) {
-            case 1:
-                ((ArrayList) this.c).add(charSequence);
-                break;
-        }
+    @Override // eoa
+    public final int getInitialTab() {
+        return 8;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:21:0x003f A[LOOP:2: B:19:0x003b->B:21:0x003f, LOOP_END] */
-    @Override // y1
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void d() {
-        int i;
-        int i2;
-        switch (this.a) {
-            case 1:
-                ArrayList arrayList = (ArrayList) this.c;
-                int size = arrayList.size();
-                do {
-                    size--;
-                    if (size >= 0) {
-                        CharSequence charSequence = (CharSequence) arrayList.get(size);
-                        int length = charSequence.length();
-                        i2 = 0;
-                        while (true) {
-                            if (i2 < length) {
-                                char charAt = charSequence.charAt(i2);
-                                if (charAt != ' ') {
-                                    switch (charAt) {
-                                    }
-                                }
-                                i2++;
-                            } else {
-                                i2 = -1;
-                            }
-                        }
-                    }
-                    StringBuilder sb = new StringBuilder();
-                    for (i = 0; i < size + 1; i++) {
-                        sb.append((CharSequence) arrayList.get(i));
-                        sb.append('\n');
-                    }
-                    ((nr5) this.b).g = sb.toString();
-                    break;
-                } while (i2 == -1);
-                StringBuilder sb2 = new StringBuilder();
-                while (i < size + 1) {
-                }
-                ((nr5) this.b).g = sb2.toString();
-                break;
-        }
+    @Override // eoa
+    public final String getStoriesHashtag() {
+        return this.x2.b;
     }
 
-    @Override // y1
-    public final hk0 e() {
-        byte b = this.a;
-        hk0 hk0Var = this.b;
-        switch (b) {
-            case 0:
-                return (qh5) hk0Var;
-            default:
-                return (nr5) hk0Var;
-        }
+    @Override // eoa
+    public final String getStoriesHashtagUsername() {
+        return this.x2.c;
     }
 
-    @Override // y1
-    public final void g(wr5 wr5Var) {
-        switch (this.a) {
-            case 0:
-                wr5Var.a((String) this.c, (qh5) this.b);
-                break;
-        }
+    @Override // eoa
+    public final boolean q0() {
+        return true;
     }
 
-    @Override // y1
-    public final al2 h(zp3 zp3Var) {
-        switch (this.a) {
-            case 0:
-                return null;
-            default:
-                if (zp3Var.g >= 4) {
-                    return new al2(-1, zp3Var.c + 4, false);
-                }
-                if (zp3Var.h) {
-                    return al2.a(zp3Var.e);
-                }
-                return null;
-        }
+    @Override // eoa
+    public final void J0(SparseArray sparseArray) {
     }
 
-    public rh5(int i, String str) {
-        this.a = (byte) 0;
-        qh5 qh5Var = new qh5();
-        this.b = qh5Var;
-        qh5Var.g = i;
-        this.c = str;
+    @Override // eoa
+    public final void R0(boolean z) {
+    }
+
+    @Override // eoa
+    public final void T0(float f) {
+    }
+
+    @Override // eoa
+    public final void l1(boolean z) {
     }
 }

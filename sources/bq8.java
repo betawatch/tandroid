@@ -1,86 +1,32 @@
 // default package
 
-import java.util.List;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class bq8 implements hca {
-    public final String a;
-    public final aq8 b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class bq8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ PremiumPreviewFragment b;
 
-    public bq8(String str, aq8 aq8Var) {
-        aq8Var.getClass();
-        this.a = str;
-        this.b = aq8Var;
+    public /* synthetic */ bq8(PremiumPreviewFragment premiumPreviewFragment, byte b) {
+        this.a = b;
+        this.b = premiumPreviewFragment;
     }
 
-    @Override // hca
-    public final String a() {
-        return this.a;
-    }
-
-    @Override // hca
-    public final boolean c() {
-        return false;
-    }
-
-    @Override // hca
-    public final int d(String str) {
-        str.getClass();
-        throw new IllegalStateException("Primitive descriptor does not have elements");
-    }
-
-    @Override // hca
-    public final g3f e() {
-        return this.b;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        PremiumPreviewFragment premiumPreviewFragment = this.b;
+        switch (b) {
+            case 0:
+                premiumPreviewFragment.a.postOnAnimation(new bq8(premiumPreviewFragment, (byte) 2));
+                break;
+            case 1:
+                premiumPreviewFragment.getMediaDataController().U0(false);
+                break;
+            default:
+                premiumPreviewFragment.m0();
+                break;
         }
-        if (!(obj instanceof bq8)) {
-            return false;
-        }
-        bq8 bq8Var = (bq8) obj;
-        return this.a.equals(bq8Var.a) && xt5.a(this.b, bq8Var.b);
-    }
-
-    @Override // hca
-    public final int f() {
-        return 0;
-    }
-
-    @Override // hca
-    public final String g(int i) {
-        throw new IllegalStateException("Primitive descriptor does not have elements");
-    }
-
-    @Override // hca
-    public final List getAnnotations() {
-        return j34.a;
-    }
-
-    @Override // hca
-    public final List h(int i) {
-        throw new IllegalStateException("Primitive descriptor does not have elements");
-    }
-
-    public final int hashCode() {
-        return (this.b.hashCode() * 31) + this.a.hashCode();
-    }
-
-    @Override // hca
-    public final hca i(int i) {
-        throw new IllegalStateException("Primitive descriptor does not have elements");
-    }
-
-    @Override // hca
-    public final boolean isInline() {
-        return false;
-    }
-
-    public final String toString() {
-        return "PrimitiveDescriptor(" + this.a + ')';
     }
 }

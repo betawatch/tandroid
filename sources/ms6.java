@@ -1,48 +1,113 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ms6 implements Runnable {
-    public final /* synthetic */ qu6 a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ byte e;
-    public final /* synthetic */ int f;
-    public final /* synthetic */ long h;
-    public final /* synthetic */ int n;
+import android.content.SharedPreferences;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ ms6(qu6 qu6Var, long j, boolean z, int i, int i2, int i3, long j2, int i4) {
-        this.a = qu6Var;
-        this.b = j;
-        this.c = z;
-        this.d = i;
-        this.e = i2;
-        this.f = i3;
-        this.h = j2;
-        this.n = i4;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ms6 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ov6 b;
+    public final /* synthetic */ SharedPreferences c;
+
+    public /* synthetic */ ms6(ov6 ov6Var, SharedPreferences sharedPreferences, byte b) {
+        this.a = b;
+        this.b = ov6Var;
+        this.c = sharedPreferences;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        long j = this.b;
-        boolean B = ig3.B(j);
-        boolean z = this.c;
-        int i = this.d;
-        byte b = this.e;
-        boolean z2 = z && (i == -1 || (i == 0 && b == 2)) && !B;
-        qu6 qu6Var = this.a;
-        long j2 = this.h;
-        if (z2 || (this.f == 1 && !B)) {
-            qu6Var.f0(b, this.n, j, j2, false);
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final SharedPreferences sharedPreferences = this.c;
+        final ov6 ov6Var = this.b;
+        switch (b) {
+            case 0:
+                gl.d3(new f95(this.b, tL_error, tLObject, this.c, (byte) 25));
+                break;
+            case 1:
+                final byte b2 = 1;
+                gl.d3(new Runnable() { // from class: qt6
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        SharedPreferences sharedPreferences2 = sharedPreferences;
+                        TLObject tLObject2 = tLObject;
+                        ov6 ov6Var2 = ov6Var;
+                        switch (b3) {
+                            case 0:
+                                ov6Var2.getClass();
+                                if (tLObject2 instanceof TLRPC.TL_emojiList) {
+                                    SerializedData serializedData = new SerializedData(tLObject2.getObjectSize());
+                                    tLObject2.serializeToStream(serializedData);
+                                    SharedPreferences.Editor edit = sharedPreferences2.edit();
+                                    ov6Var2.O1 = (TLRPC.TL_emojiList) tLObject2;
+                                    edit.putString("replyicons", Utilities.f(serializedData.toByteArray()));
+                                    edit.putLong("replyicons_last_check", System.currentTimeMillis());
+                                    edit.apply();
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (tLObject2 instanceof TLRPC.TL_emojiList) {
+                                    SerializedData serializedData2 = new SerializedData(tLObject2.getObjectSize());
+                                    tLObject2.serializeToStream(serializedData2);
+                                    SharedPreferences.Editor edit2 = sharedPreferences2.edit();
+                                    ov6Var2.P1 = (TLRPC.TL_emojiList) tLObject2;
+                                    edit2.putString("restrictedstatuses", Utilities.f(serializedData2.toByteArray()));
+                                    edit2.putLong("restrictedstatuses_last_check", System.currentTimeMillis());
+                                    edit2.apply();
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+                break;
+            default:
+                ov6Var.getClass();
+                final byte b3 = 0;
+                gl.d3(new Runnable() { // from class: qt6
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        SharedPreferences sharedPreferences2 = sharedPreferences;
+                        TLObject tLObject2 = tLObject;
+                        ov6 ov6Var2 = ov6Var;
+                        switch (b32) {
+                            case 0:
+                                ov6Var2.getClass();
+                                if (tLObject2 instanceof TLRPC.TL_emojiList) {
+                                    SerializedData serializedData = new SerializedData(tLObject2.getObjectSize());
+                                    tLObject2.serializeToStream(serializedData);
+                                    SharedPreferences.Editor edit = sharedPreferences2.edit();
+                                    ov6Var2.O1 = (TLRPC.TL_emojiList) tLObject2;
+                                    edit.putString("replyicons", Utilities.f(serializedData.toByteArray()));
+                                    edit.putLong("replyicons_last_check", System.currentTimeMillis());
+                                    edit.apply();
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (tLObject2 instanceof TLRPC.TL_emojiList) {
+                                    SerializedData serializedData2 = new SerializedData(tLObject2.getObjectSize());
+                                    tLObject2.serializeToStream(serializedData2);
+                                    SharedPreferences.Editor edit2 = sharedPreferences2.edit();
+                                    ov6Var2.P1 = (TLRPC.TL_emojiList) tLObject2;
+                                    edit2.putString("restrictedstatuses", Utilities.f(serializedData2.toByteArray()));
+                                    edit2.putLong("restrictedstatuses_last_check", System.currentTimeMillis());
+                                    edit2.apply();
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+                break;
         }
-        if (z2) {
-            return;
-        }
-        if (!z) {
-            qu6Var.L1(b, i, j, j2);
-        }
-        qu6Var.getNotificationCenter().k(lq7.W, Long.valueOf(j), Long.valueOf(j2), Integer.valueOf((z && i == -1) ? 0 : i), Boolean.valueOf(z), Integer.valueOf(b));
     }
 }

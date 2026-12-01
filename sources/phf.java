@@ -1,6 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class phf {
+public final class phf {
+    public Object a;
+    public pof b;
+    public mqf c;
+    public boolean d;
+
+    public final void a(Object obj) {
+        this.d = true;
+        pof pofVar = this.b;
+        if (pofVar != null) {
+            bnf bnfVar = pofVar.b;
+            bnfVar.getClass();
+            if (obj == null) {
+                obj = gff.h;
+            }
+            if (gff.f.d(bnfVar, null, obj)) {
+                gff.d(bnfVar);
+                this.a = null;
+                this.b = null;
+                this.c = null;
+            }
+        }
+    }
+
+    public final void finalize() {
+        mqf mqfVar;
+        pof pofVar = this.b;
+        if (pofVar != null) {
+            bnf bnfVar = pofVar.b;
+            if (!bnfVar.isDone()) {
+                if (gff.f.d(bnfVar, null, new ige(new j2("The completer object was garbage collected - this future would otherwise never complete. The tag was: ".concat(String.valueOf(this.a)), (byte) 4)))) {
+                    gff.d(bnfVar);
+                }
+            }
+        }
+        if (this.d || (mqfVar = this.c) == null) {
+            return;
+        }
+        mqfVar.i(null);
+    }
 }

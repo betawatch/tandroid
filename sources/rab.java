@@ -1,113 +1,132 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.text.TextUtils;
 import java.util.ArrayList;
-import org.telegram.ui.Components.r;
+import java.util.List;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes3.dex */
-public final class rab extends yx7 {
-    public final /* synthetic */ Context c;
-    public final /* synthetic */ jgb d;
-    public final /* synthetic */ j63 e;
-    public final /* synthetic */ zfb f;
+public final class rab extends wab {
+    public final String C;
+    public final String D;
+    public final TL_stories.MediaArea E;
+    public final ArrayList F;
+    public boolean G;
+    public String H;
+    public int I;
+    public int J;
 
-    public rab(zfb zfbVar, Context context, jgb jgbVar, j63 j63Var) {
-        this.f = zfbVar;
-        this.c = context;
-        this.d = jgbVar;
-        this.e = j63Var;
+    public rab(int i, String str, String str2) {
+        super(i, 0L, 3, -1, null);
+        this.F = new ArrayList();
+        this.H = "";
+        this.C = str2;
+        this.D = str;
+        this.E = null;
     }
 
-    @Override // yx7
-    public final void a(emc emcVar, Object obj) {
-        FrameLayout frameLayout = (FrameLayout) obj;
-        emcVar.removeView(frameLayout);
-        t98 t98Var = (t98) frameLayout.getChildAt(0);
-        hl.C2(t98Var);
-        this.f.Q0.add(t98Var);
-    }
-
-    @Override // yx7
-    public final int b() {
-        zfb zfbVar = this.f;
-        ArrayList arrayList = zfbVar.y0;
-        return arrayList != null ? arrayList.size() : zfbVar.B0.size();
-    }
-
-    @Override // yx7
-    public final Object e(emc emcVar, int i) {
-        t98 qabVar;
-        Context context = this.c;
-        zfb zfbVar = this.f;
-        sab sabVar = new sab(zfbVar, context);
-        ArrayList arrayList = zfbVar.Q0;
-        boolean isEmpty = arrayList.isEmpty();
-        jgb jgbVar = this.d;
-        if (isEmpty) {
-            qabVar = new qab(this, this.c, jgbVar, zfbVar.I0, this.e);
-        } else {
-            qabVar = (t98) arrayList.remove(0);
-            qabVar.e1.a.getImageReceiver().v0(true, true);
-            if (qabVar.U1 != null) {
-                qabVar.R1.z1();
-                qabVar.R1.setAlpha(1.0f - qabVar.T3);
-            }
-            w79 w79Var = qabVar.V1;
-            if (w79Var != null) {
-                w79Var.k();
-            }
-            w79 w79Var2 = qabVar.h3;
-            if (w79Var2 != null) {
-                w79Var2.k();
-            }
-            r rVar = qabVar.z2;
-            if (rVar != null) {
-                hl.C2(rVar);
-                qabVar.z2.m();
-                qabVar.z2 = null;
-            }
-            qabVar.setActive(false);
-            qabVar.setIsVisible(false);
-            qabVar.B2 = false;
-            qabVar.E2.e(false, 0.0f);
-            qabVar.b1 = null;
-            qabVar.Y2 = false;
-            qabVar.f0();
+    @Override // wab
+    public final a87 f(int i) {
+        if (i < 0) {
+            return null;
         }
-        sabVar.a = qabVar;
-        qabVar.setAccount(zfbVar.z0);
-        qabVar.setDelegate(zfbVar.C0);
-        qabVar.setLongpressed(jgbVar.a1);
-        sabVar.setTag(Integer.valueOf(i));
-        ArrayList arrayList2 = zfbVar.y0;
-        if (arrayList2 != null) {
-            if (jgbVar.R0) {
-                i = (arrayList2.size() - 1) - i;
-            }
-            ArrayList arrayList3 = (ArrayList) arrayList2.get(i);
-            sabVar.c = arrayList3;
-            s9b s9bVar = jgbVar.O0;
-            if ((s9bVar instanceof n9b) || (s9bVar instanceof u9b)) {
-                a77 f = s9bVar.f(((Integer) arrayList3.get(0)).intValue());
-                sabVar.b = f == null ? zfbVar.x0 : a77.B0(f.k);
-            } else {
-                sabVar.b = zfbVar.x0;
-            }
-        } else {
-            sabVar.c = null;
-            sabVar.b = ((Long) zfbVar.B0.get(i)).longValue();
+        ArrayList arrayList = this.i;
+        if (i < arrayList.size()) {
+            return (a87) arrayList.get(i);
         }
-        sabVar.addView(qabVar);
-        qabVar.requestLayout();
-        emcVar.addView(sabVar);
-        return sabVar;
+        return null;
     }
 
-    @Override // yx7
-    public final boolean f(View view, Object obj) {
-        return view == obj;
+    @Override // wab
+    public final int g() {
+        return this.J;
+    }
+
+    @Override // wab
+    public final ArrayList h() {
+        return this.F;
+    }
+
+    @Override // wab
+    public final int i() {
+        return this.i.size();
+    }
+
+    @Override // wab
+    public final boolean k() {
+        return this.G;
+    }
+
+    @Override // wab
+    public final boolean l() {
+        return false;
+    }
+
+    @Override // wab
+    public final boolean q(int i, List list, boolean z) {
+        if (this.G || this.H == null) {
+            return false;
+        }
+        TL_stories.TL_stories_searchPosts tL_stories_searchPosts = new TL_stories.TL_stories_searchPosts();
+        tL_stories_searchPosts.offset = this.H;
+        tL_stories_searchPosts.limit = i;
+        String str = this.C;
+        if (str != null) {
+            tL_stories_searchPosts.flags |= 1;
+            tL_stories_searchPosts.hashtag = str;
+        }
+        TL_stories.MediaArea mediaArea = this.E;
+        if (mediaArea != null) {
+            tL_stories_searchPosts.flags |= 2;
+            tL_stories_searchPosts.area = mediaArea;
+        }
+        this.G = true;
+        String str2 = this.D;
+        boolean isEmpty = TextUtils.isEmpty(str2);
+        TLObject tLObject = null;
+        int i2 = this.c;
+        if (!isEmpty) {
+            TLObject c2 = fg7.s1(i2).c2(str2);
+            if (c2 == null) {
+                fg7.s1(i2).a2().a(str2, null, new b42(this, z, i, list));
+                return true;
+            }
+            tLObject = c2;
+        }
+        if (tLObject != null) {
+            tL_stories_searchPosts.flags |= 4;
+            tL_stories_searchPosts.peer = fg7.k1(tLObject);
+        }
+        this.I = ConnectionsManager.getInstance(i2).sendRequest(tL_stories_searchPosts, new ru9(this, (byte) 10));
+        return true;
+    }
+
+    @Override // wab
+    public final boolean r(int i) {
+        return false;
+    }
+
+    public rab(int i, TL_stories.MediaArea mediaArea) {
+        super(i, 0L, 3, -1, null);
+        this.F = new ArrayList();
+        this.H = "";
+        this.C = null;
+        this.D = null;
+        this.E = mediaArea;
+    }
+
+    @Override // wab
+    public final void j() {
+    }
+
+    @Override // wab
+    public final void s() {
+    }
+
+    @Override // wab
+    public final void x() {
     }
 }

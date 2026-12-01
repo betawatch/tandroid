@@ -1,42 +1,82 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public abstract class gj5 implements Comparable {
-    public final String a;
-    public final fj5 b;
-    public final long c;
-    public final int d;
-    public final long e;
-    public final ur3 f;
-    public final String h;
-    public final String n;
-    public final long r;
-    public final long s;
-    public final boolean w;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.text.TextPaint;
+import android.util.TypedValue;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-    public gj5(String str, fj5 fj5Var, long j, int i, long j2, ur3 ur3Var, String str2, String str3, long j3, long j4, boolean z) {
-        this.a = str;
-        this.b = fj5Var;
-        this.c = j;
-        this.d = i;
-        this.e = j2;
-        this.f = ur3Var;
-        this.h = str2;
-        this.n = str3;
-        this.r = j3;
-        this.s = j4;
-        this.w = z;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public class gj5 extends EditTextBoldCursor {
+    public final TextPaint N1;
+    public String O1;
+    public final Rect P1;
+
+    public gj5(Context context) {
+        super(context);
+        TextPaint textPaint = new TextPaint(1);
+        this.N1 = textPaint;
+        this.P1 = new Rect();
+        textPaint.setColor(ctb.w0(null, ctb.H6, false));
     }
 
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        Long l = (Long) obj;
-        long longValue = l.longValue();
-        long j = this.e;
-        if (j > longValue) {
-            return 1;
+    public String getHintText() {
+        return this.O1;
+    }
+
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, kv3, android.widget.TextView, android.view.View
+    public void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        if (this.O1 != null && length() < this.O1.length()) {
+            int i = 0;
+            float f = 0.0f;
+            while (i < this.O1.length()) {
+                int length = length();
+                TextPaint textPaint = this.N1;
+                float measureText = i < length ? getPaint().measureText(getText(), i, i + 1) : textPaint.measureText(this.O1, i, i + 1);
+                if (i < length()) {
+                    f += measureText;
+                    canvas2 = canvas;
+                } else {
+                    int color = textPaint.getColor();
+                    canvas.save();
+                    String str = this.O1;
+                    textPaint.getTextBounds(str, 0, str.length(), this.P1);
+                    A(i);
+                    canvas2 = canvas;
+                    canvas2.drawText(this.O1, i, i + 1, f, (r5.height() + getHeight()) / 2.0f, (Paint) textPaint);
+                    f += measureText;
+                    canvas2.restore();
+                    textPaint.setColor(color);
+                }
+                i++;
+                canvas = canvas2;
+            }
         }
-        return j < l.longValue() ? -1 : 0;
+        super.onDraw(canvas);
+    }
+
+    @Override // kv3, android.widget.TextView, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        invalidate();
+    }
+
+    public void setHintText(String str) {
+        this.O1 = str;
+        invalidate();
+        setText(getText());
+    }
+
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView
+    public void setTextSize(int i, float f) {
+        super.setTextSize(i, f);
+        this.N1.setTextSize(TypedValue.applyDimension(i, f, getResources().getDisplayMetrics()));
+    }
+
+    public void A(int i) {
     }
 }

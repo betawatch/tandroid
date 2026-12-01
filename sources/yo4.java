@@ -1,97 +1,110 @@
 // default package
 
-import android.content.Context;
-import android.content.pm.PackageManager;
-import android.os.Handler;
-import j$.util.DesugarCollections;
-import j$.util.Objects;
-import java.util.ArrayList;
-import java.util.concurrent.LinkedBlockingDeque;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class yo4 implements rx3 {
-    public final Context a;
-    public final xo4 b;
-    public final Object c = new Object();
-    public Handler d;
-    public ThreadPoolExecutor e;
-    public ThreadPoolExecutor f;
-    public qoe h;
+public final class yo4 implements no4 {
+    public final /* synthetic */ byte a = 0;
+    public final Object b;
+    public final Object c;
+    public final alb d;
 
-    public yo4(Context context, xo4 xo4Var) {
-        w0f.a(context, "Context cannot be null");
-        this.a = context.getApplicationContext();
-        this.b = xo4Var;
+    public yo4(no4 no4Var, qy2 qy2Var) {
+        this.b = qy2Var;
+        this.c = wnd.b(qy2Var);
+        this.d = new wi1(no4Var, null, (byte) 8);
     }
 
-    public final void a() {
-        synchronized (this.c) {
-            this.h = null;
-            Handler handler = this.d;
-            if (handler != null) {
-                handler.removeCallbacks(null);
-            }
-            this.d = null;
-            ThreadPoolExecutor threadPoolExecutor = this.f;
-            if (threadPoolExecutor != null) {
-                threadPoolExecutor.shutdown();
-            }
-            this.e = null;
-            this.f = null;
+    /* JADX WARN: Code restructure failed: missing block: B:38:0x0076, code lost:
+    
+        if (r13 != r2) goto L29;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x003d  */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x0080  */
+    /* JADX WARN: Removed duplicated region for block: B:29:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:32:0x0056  */
+    @Override // no4
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object c(Object obj, dy2 dy2Var) {
+        xo4 xo4Var;
+        Object obj2;
+        int i;
+        byte b = this.a;
+        jec jecVar = jec.a;
+        zy2 zy2Var = zy2.a;
+        alb albVar = this.d;
+        Object obj3 = this.c;
+        Object obj4 = this.b;
+        switch (b) {
+            case 0:
+                if (dy2Var instanceof xo4) {
+                    xo4Var = (xo4) dy2Var;
+                    int i2 = xo4Var.e;
+                    if ((i2 & TLObject.FLAG_31) != 0) {
+                        xo4Var.e = i2 - TLObject.FLAG_31;
+                        obj2 = xo4Var.c;
+                        i = xo4Var.e;
+                        if (i == 0) {
+                            if (i != 1) {
+                                if (i == 2) {
+                                    obj = xo4Var.b;
+                                    this = xo4Var.a;
+                                    l3f.b(obj2);
+                                } else if (i != 3) {
+                                    qmb.g("call to 'resume' before 'invoke' with coroutine");
+                                    return null;
+                                }
+                            }
+                            l3f.b(obj2);
+                            return jecVar;
+                        }
+                        l3f.b(obj2);
+                        if (!((fd9) obj4).a) {
+                            xo4Var.a = this;
+                            xo4Var.b = obj;
+                            xo4Var.e = 2;
+                            obj2 = ((c93) albVar).invoke(obj, xo4Var);
+                            break;
+                        } else {
+                            xo4Var.e = 1;
+                            if (((no4) obj3).c(obj, xo4Var) != zy2Var) {
+                                return jecVar;
+                            }
+                        }
+                        return zy2Var;
+                        if (!((Boolean) obj2).booleanValue()) {
+                            return jecVar;
+                        }
+                        ((fd9) this.b).a = true;
+                        no4 no4Var = (no4) this.c;
+                        xo4Var.a = null;
+                        xo4Var.b = null;
+                        xo4Var.e = 3;
+                        if (no4Var.c(obj, xo4Var) != zy2Var) {
+                            return jecVar;
+                        }
+                        return zy2Var;
+                    }
+                }
+                xo4Var = new xo4(this, dy2Var);
+                obj2 = xo4Var.c;
+                i = xo4Var.e;
+                if (i == 0) {
+                }
+                if (!((Boolean) obj2).booleanValue()) {
+                }
+            default:
+                Object a = l1e.a((qy2) obj4, obj, obj3, (wi1) albVar, dy2Var);
+                return a == zy2Var ? a : jecVar;
         }
     }
 
-    @Override // rx3
-    public final void b(qoe qoeVar) {
-        synchronized (this.c) {
-            this.h = qoeVar;
-        }
-        c();
-    }
-
-    public final void c() {
-        synchronized (this.c) {
-            if (this.h == null) {
-                return;
-            }
-            ThreadPoolExecutor threadPoolExecutor = this.e;
-            if (threadPoolExecutor == null) {
-                ThreadPoolExecutor threadPoolExecutor2 = new ThreadPoolExecutor(0, 1, 15L, TimeUnit.SECONDS, new LinkedBlockingDeque(), new vr2("emojiCompat", (byte) 0));
-                threadPoolExecutor2.allowCoreThreadTimeOut(true);
-                this.f = threadPoolExecutor2;
-                this.e = threadPoolExecutor2;
-                threadPoolExecutor = threadPoolExecutor2;
-            }
-            threadPoolExecutor.execute(new qm4(this, (byte) 6));
-        }
-    }
-
-    public final jp4 d() {
-        try {
-            Context context = this.a;
-            Object[] objArr = {this.b};
-            ArrayList arrayList = new ArrayList(1);
-            Object obj = objArr[0];
-            Objects.requireNonNull(obj);
-            arrayList.add(obj);
-            ip4 a = wo4.a(context, DesugarCollections.unmodifiableList(arrayList));
-            boolean z = a.c;
-            if (z) {
-                oj4.i(se4.o(z ? 1 : 0, "fetchFonts failed (", ")"));
-                return null;
-            }
-            jp4[] jp4VarArr = (jp4[]) a.b.get(0);
-            if (jp4VarArr != null && jp4VarArr.length != 0) {
-                return jp4VarArr[0];
-            }
-            oj4.i("fetchFonts failed (empty result)");
-            return null;
-        } catch (PackageManager.NameNotFoundException e) {
-            fhc.g("provider not found", e);
-            return null;
-        }
+    public yo4(fd9 fd9Var, no4 no4Var, c93 c93Var) {
+        this.b = fd9Var;
+        this.c = no4Var;
+        this.d = c93Var;
     }
 }

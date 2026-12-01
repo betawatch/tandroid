@@ -1,162 +1,66 @@
 // default package
 
-import j$.util.List;
-import java.util.Collection;
-import java.util.Comparator;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-import java.util.function.UnaryOperator;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* JADX WARN: Enum visitor error
+jadx.core.utils.exceptions.JadxRuntimeException: Init of enum field 'EF2' uses external variables
+	at jadx.core.dex.visitors.EnumVisitor.createEnumFieldByConstructor(EnumVisitor.java:451)
+	at jadx.core.dex.visitors.EnumVisitor.processEnumFieldByRegister(EnumVisitor.java:395)
+	at jadx.core.dex.visitors.EnumVisitor.extractEnumFieldsFromFilledArray(EnumVisitor.java:324)
+	at jadx.core.dex.visitors.EnumVisitor.extractEnumFieldsFromInsn(EnumVisitor.java:262)
+	at jadx.core.dex.visitors.EnumVisitor.convertToEnum(EnumVisitor.java:151)
+	at jadx.core.dex.visitors.EnumVisitor.visit(EnumVisitor.java:100)
+ */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class t8d extends q8d implements List, RandomAccess, j$.util.List {
-    public static final r8d n = new r8d(u8d.s, 0);
+public class t8d {
+    public static final p8d c;
+    public static final q8d d;
+    public static final r8d e;
+    public static final /* synthetic */ t8d[] f;
+    public final u8d a;
+    public final byte b;
 
-    @Override // java.util.List
-    public final void add(int i, Object obj) {
-        throw new UnsupportedOperationException();
+    /* JADX INFO: Fake field, exist only in values array */
+    t8d EF0;
+
+    /* JADX INFO: Fake field, exist only in values array */
+    t8d EF1;
+
+    /* JADX INFO: Fake field, exist only in values array */
+    t8d EF2;
+
+    static {
+        t8d t8dVar = new t8d("DOUBLE", 0, u8d.d, 1);
+        t8d t8dVar2 = new t8d("FLOAT", 1, u8d.c, 5);
+        u8d u8dVar = u8d.b;
+        t8d t8dVar3 = new t8d("INT64", 2, u8dVar, 0);
+        t8d t8dVar4 = new t8d("UINT64", 3, u8dVar, 0);
+        u8d u8dVar2 = u8d.a;
+        t8d t8dVar5 = new t8d("INT32", 4, u8dVar2, 0);
+        t8d t8dVar6 = new t8d("FIXED64", 5, u8dVar, 1);
+        t8d t8dVar7 = new t8d("FIXED32", 6, u8dVar2, 5);
+        t8d t8dVar8 = new t8d("BOOL", 7, u8d.e, 0);
+        p8d p8dVar = new p8d("STRING", 8, u8d.f, 2);
+        c = p8dVar;
+        u8d u8dVar3 = u8d.r;
+        q8d q8dVar = new q8d("GROUP", 9, u8dVar3, 3);
+        d = q8dVar;
+        r8d r8dVar = new r8d("MESSAGE", 10, u8dVar3, 2);
+        e = r8dVar;
+        f = new t8d[]{t8dVar, t8dVar2, t8dVar3, t8dVar4, t8dVar5, t8dVar6, t8dVar7, t8dVar8, p8dVar, q8dVar, r8dVar, new s8d("BYTES", 11, u8d.h, 2), new t8d("UINT32", 12, u8dVar2, 0), new t8d("ENUM", 13, u8d.n, 0), new t8d("SFIXED32", 14, u8dVar2, 5), new t8d("SFIXED64", 15, u8dVar, 1), new t8d("SINT32", 16, u8dVar2, 0), new t8d("SINT64", 17, u8dVar, 0)};
     }
 
-    @Override // java.util.List
-    public final boolean addAll(int i, Collection collection) {
-        throw new UnsupportedOperationException();
+    /* JADX WARN: Multi-variable type inference failed */
+    public t8d(String str, int i, u8d u8dVar, int i2) {
+        this.a = u8dVar;
+        this.b = i2;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean contains(Object obj) {
-        return indexOf(obj) >= 0;
+    public static t8d valueOf(String str) {
+        return (t8d) Enum.valueOf(t8d.class, str);
     }
 
-    @Override // java.util.Collection, java.util.List
-    public final boolean equals(Object obj) {
-        Object next;
-        Object next2;
-        int i;
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof List) {
-            List list = (List) obj;
-            int size = size();
-            if (size == list.size()) {
-                if (list instanceof RandomAccess) {
-                    for (0; i < size; i + 1) {
-                        Object obj2 = get(i);
-                        Object obj3 = list.get(i);
-                        i = (obj2 == obj3 || (obj2 != null && obj2.equals(obj3))) ? i + 1 : 0;
-                    }
-                    return true;
-                }
-                r8d listIterator = listIterator(0);
-                Iterator it = list.iterator();
-                while (true) {
-                    if (listIterator.hasNext()) {
-                        if (!it.hasNext() || ((next = listIterator.next()) != (next2 = it.next()) && (next == null || !next.equals(next2)))) {
-                            break;
-                        }
-                    } else if (!it.hasNext()) {
-                        return true;
-                    }
-                }
-            }
-        }
-        return false;
-    }
-
-    @Override // q8d
-    public int h(Object[] objArr) {
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            objArr[i] = get(i);
-        }
-        return size;
-    }
-
-    @Override // java.util.Collection, java.util.List
-    public final int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
-        }
-        return i;
-    }
-
-    @Override // java.util.List
-    public final int indexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            if (obj.equals(get(i))) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
-    public final /* synthetic */ Iterator iterator() {
-        return listIterator(0);
-    }
-
-    @Override // java.util.List
-    public final int lastIndexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        for (int size = size() - 1; size >= 0; size--) {
-            if (obj.equals(get(size))) {
-                return size;
-            }
-        }
-        return -1;
-    }
-
-    @Override // java.util.List
-    public final /* synthetic */ ListIterator listIterator() {
-        return listIterator(0);
-    }
-
-    @Override // java.util.List
-    public final Object remove(int i) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.List, j$.util.List
-    public final /* synthetic */ void replaceAll(UnaryOperator unaryOperator) {
-        List.-CC.$default$replaceAll(this, unaryOperator);
-    }
-
-    @Override // java.util.List
-    public final Object set(int i, Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.List, j$.util.List
-    public final /* synthetic */ void sort(Comparator comparator) {
-        List.-CC.$default$sort(this, comparator);
-    }
-
-    @Override // java.util.List
-    /* renamed from: y */
-    public t8d subList(int i, int i2) {
-        c8f.b(i, i2, size());
-        int i3 = i2 - i;
-        return i3 == size() ? this : i3 == 0 ? u8d.s : new s8d(this, i, i3);
-    }
-
-    @Override // java.util.List
-    /* renamed from: z, reason: merged with bridge method [inline-methods] */
-    public final r8d listIterator(int i) {
-        int size = size();
-        if (i >= 0 && i <= size) {
-            return isEmpty() ? n : new r8d(this, i);
-        }
-        js3.g(c8f.c(i, size, "index"));
-        return null;
+    public static t8d[] values() {
+        return (t8d[]) f.clone();
     }
 }

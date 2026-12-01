@@ -1,40 +1,73 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class j53 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ p53 b;
+import android.graphics.drawable.Drawable;
 
-    public /* synthetic */ j53(p53 p53Var, byte b) {
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class j53 implements Drawable.Callback {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ k53 b;
+
+    public /* synthetic */ j53(k53 k53Var, byte b) {
         this.a = b;
-        this.b = p53Var;
+        this.b = k53Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void invalidateDrawable(Drawable drawable) {
         byte b = this.a;
-        p53 p53Var = this.b;
+        k53 k53Var = this.b;
         switch (b) {
             case 0:
-                p53Var.a.invalidate();
+                if (k53Var.c < 1.0f) {
+                    k53Var.invalidateSelf();
+                    break;
+                }
                 break;
             default:
-                st stVar = p53Var.c;
-                if (stVar.getParent() != null) {
-                    if (p53Var.d) {
-                        hl.C2(stVar);
-                    } else {
-                        try {
-                            p53Var.b.removeView(stVar);
-                        } catch (Exception unused) {
-                        }
-                    }
-                    hk8 hk8Var = p53Var.q;
-                    if (hk8Var != null) {
-                        hk8Var.run();
-                        break;
-                    }
+                if (k53Var.c > 0.0f) {
+                    k53Var.invalidateSelf();
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
+        byte b = this.a;
+        k53 k53Var = this.b;
+        switch (b) {
+            case 0:
+                if (k53Var.c < 1.0f) {
+                    k53Var.scheduleSelf(runnable, j);
+                    break;
+                }
+                break;
+            default:
+                if (k53Var.c > 0.0f) {
+                    k53Var.scheduleSelf(runnable, j);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
+        byte b = this.a;
+        k53 k53Var = this.b;
+        switch (b) {
+            case 0:
+                if (k53Var.c < 1.0f) {
+                    k53Var.unscheduleSelf(runnable);
+                    break;
+                }
+                break;
+            default:
+                if (k53Var.c > 0.0f) {
+                    k53Var.unscheduleSelf(runnable);
+                    break;
                 }
                 break;
         }

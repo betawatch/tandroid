@@ -1,64 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import com.google.android.gms.cast.framework.media.internal.ResourceProvider;
+import java.lang.reflect.InvocationTargetException;
+import java.util.Map;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class k0f extends jbe {
-    private static final k0f zzb;
-    private int zzd;
-    private int zze;
-    private boolean zzf;
-    private long zzg;
-    private boolean zzh;
-    private int zzi;
-
-    static {
-        k0f k0fVar = new k0f();
-        zzb = k0fVar;
-        jbe.k(k0f.class, k0fVar);
-    }
-
-    public static /* synthetic */ void n(k0f k0fVar, boolean z) {
-        k0fVar.zzd |= 8;
-        k0fVar.zzh = z;
-    }
-
-    public static /* synthetic */ void o(k0f k0fVar) {
-        k0fVar.zzd |= 16;
-        k0fVar.zzi = 0;
-    }
-
-    public static /* synthetic */ void p(k0f k0fVar, long j) {
-        k0fVar.zzd |= 4;
-        k0fVar.zzg = j;
-    }
-
-    public static /* synthetic */ void q(k0f k0fVar) {
-        k0fVar.zzd |= 2;
-        k0fVar.zzf = true;
-    }
-
-    public static c0f r() {
-        return (c0f) zzb.f();
-    }
-
-    @Override // jbe
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+public abstract class k0f {
+    public static int a(String str) {
+        try {
+            Map map = ResourceProvider.a;
+            Integer num = (Integer) ResourceProvider.class.getMethod("findResourceByName", String.class).invoke(null, str);
+            if (num != null) {
+                return num.intValue();
+            }
+        } catch (ClassNotFoundException | IllegalAccessException | NoSuchMethodException | InvocationTargetException unused) {
         }
-        if (i2 == 2) {
-            return new bke(zzb, "\u0004\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001င\u0000\u0002ဇ\u0001\u0003ဂ\u0002\u0004ဇ\u0003\u0005င\u0004", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", "zzi"});
-        }
-        if (i2 == 3) {
-            return new k0f();
-        }
-        if (i2 == 4) {
-            return new c0f(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
-        }
-        throw null;
+        return 0;
     }
 }

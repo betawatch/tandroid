@@ -1,32 +1,297 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.animation.AnimatorSet;
+import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewConfiguration;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
+import org.telegram.ui.ContactsActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gh3 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gk3 b;
+public final class gh3 extends e {
+    public static final dh3 y = new dh3((byte) 0);
+    public yk3 a;
+    public ContactsActivity b;
+    public r7 c;
+    public Paint d;
+    public ScrollSlidingTextTabStrip e;
+    public fh3[] f;
+    public AnimatorSet h;
+    public boolean n;
+    public boolean r;
+    public boolean s;
+    public int w;
+    public boolean x;
 
-    public /* synthetic */ gh3(gk3 gk3Var, byte b) {
-        this.a = b;
-        this.b = gk3Var;
+    @Override // org.telegram.ui.ActionBar.e
+    public final void addThemeColorKeys(HashSet hashSet) {
+        super.addThemeColorKeys(hashSet);
+        hashSet.add(Integer.valueOf(ctb.t8));
+        hashSet.add(Integer.valueOf(ctb.A8));
+        hashSet.add(Integer.valueOf(ctb.v8));
+        hashSet.add(Integer.valueOf(ctb.s8));
+        hashSet.add(Integer.valueOf(ctb.d6));
+        yk3 yk3Var = this.a;
+        if (yk3Var != null) {
+            yk3Var.addThemeColorKeys(hashSet);
+        }
+        ContactsActivity contactsActivity = this.b;
+        if (contactsActivity != null) {
+            contactsActivity.addThemeColorKeys(hashSet);
+        }
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        gk3 gk3Var = this.b;
-        switch (b) {
-            case 0:
-                gk3Var.S4(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 1:
-                gk3Var.Y4(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            default:
-                gk3Var.W4(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        float f;
+        ContactsActivity contactsActivity = this.b;
+        yk3 yk3Var = this.a;
+        fh3[] fh3VarArr = this.f;
+        this.actionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        this.actionBar.setTitle(ve6.M0(2131753672, null));
+        xn5 xn5Var = this.parentLayout;
+        if (xn5Var != null && ((ActionBarLayout) xn5Var).T0) {
+            this.actionBar.setOccupyStatusBar(false);
+        }
+        float f2 = 44.0f;
+        this.actionBar.setExtraHeight(gl.M(44.0f));
+        this.actionBar.setAllowOverlayTitle(false);
+        this.actionBar.setAddToContainer(false);
+        this.actionBar.setClipContent(true);
+        this.actionBar.setActionBarMenuOnItemClick(new ro2(this, (byte) 11));
+        this.hasOwnBackground = true;
+        r7 a = this.actionBar.x().a(0, R.drawable.outline_header_search);
+        a.N();
+        a.I = new b20(this, (byte) 9);
+        this.c = a;
+        a.setSearchFieldHint(ve6.M0(2131745556, null));
+        ScrollSlidingTextTabStrip scrollSlidingTextTabStrip = new ScrollSlidingTextTabStrip(context, null);
+        this.e = scrollSlidingTextTabStrip;
+        scrollSlidingTextTabStrip.setUseSameWidth(true);
+        this.actionBar.addView(this.e, uxe.e(-1, 44, 83));
+        this.e.setDelegate(new m25(this));
+        this.w = ViewConfiguration.get(context).getScaledMaximumFlingVelocity();
+        eh3 eh3Var = new eh3(this, context);
+        this.fragmentView = eh3Var;
+        eh3Var.setWillNotDraw(false);
+        yk3Var.setParentFragment(this);
+        contactsActivity.setParentFragment(this);
+        int i = 0;
+        while (i < fh3VarArr.length) {
+            fh3 fh3Var = new fh3(this, context);
+            fh3VarArr[i] = fh3Var;
+            eh3Var.addView(fh3Var, uxe.c(-1.0f, -1));
+            if (i == 0) {
+                fh3 fh3Var2 = fh3VarArr[i];
+                fh3Var2.a = yk3Var;
+                f = f2;
+                fh3Var2.d = yk3Var.f0[0].a;
+                yk3Var.h3();
+                fk3 fk3Var = yk3Var.D0;
+                fh3Var2.e = fk3Var != null ? fk3Var.b0 : null;
+            } else {
+                f = f2;
+                if (i == 1) {
+                    fh3 fh3Var3 = fh3VarArr[i];
+                    fh3Var3.a = contactsActivity;
+                    fh3Var3.d = contactsActivity.d;
+                    fh3Var3.setVisibility(8);
+                }
+            }
+            fh3VarArr[i].d.setScrollingTouchSlop(1);
+            fh3 fh3Var4 = fh3VarArr[i];
+            fh3Var4.b = (FrameLayout) fh3Var4.a.getFragmentView();
+            fh3 fh3Var5 = fh3VarArr[i];
+            fh3Var5.c = fh3Var5.a.getActionBar();
+            fh3 fh3Var6 = fh3VarArr[i];
+            fh3Var6.addView(fh3Var6.b, uxe.c(-1.0f, -1));
+            gl.C2(fh3VarArr[i].c);
+            fh3 fh3Var7 = fh3VarArr[i];
+            fh3Var7.addView(fh3Var7.c, uxe.c(-2.0f, -1));
+            fh3VarArr[i].c.setVisibility(8);
+            int i2 = 0;
+            while (i2 < 2) {
+                tb9 tb9Var = i2 == 0 ? fh3VarArr[i].d : fh3VarArr[i].e;
+                if (tb9Var != null) {
+                    tb9Var.setClipToPadding(false);
+                    tb9Var.setOnScrollListener(new pj1(this, tb9Var.getOnScrollListener(), (byte) 3));
+                }
+                i2++;
+            }
+            i++;
+            f2 = f;
+        }
+        float f3 = f2;
+        eh3Var.addView(this.actionBar, uxe.c(-2.0f, -1));
+        ScrollSlidingTextTabStrip scrollSlidingTextTabStrip2 = this.e;
+        if (scrollSlidingTextTabStrip2 != null) {
+            scrollSlidingTextTabStrip2.a(0, ve6.M0(2131753675, null), null);
+            this.e.a(1, ve6.M0(2131753674, null), null);
+            this.e.setVisibility(0);
+            this.actionBar.setExtraHeight(gl.M(f3));
+            int currentTabId = this.e.getCurrentTabId();
+            if (currentTabId >= 0) {
+                fh3VarArr[0].f = currentTabId;
+            }
+            this.e.c();
+        }
+        q0(false);
+        this.x = this.e.getCurrentTabId() == this.e.getFirstTabId();
+        return this.fragmentView;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final ArrayList getThemeDescriptions() {
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(new cub(this.e.getTabsContainer(), 262148, new Class[]{TextView.class}, (Paint) null, (Drawable[]) null, (bub) null, ctb.I8));
+        arrayList.add(new cub(this.e.getTabsContainer(), 262148, new Class[]{TextView.class}, (Paint) null, (Drawable[]) null, (bub) null, ctb.J8));
+        arrayList.add(new cub(this.e.getTabsContainer(), 65568, new Class[]{TextView.class}, (Paint) null, (Drawable[]) null, (bub) null, ctb.K8));
+        arrayList.add(new cub((View) null, 0, (Class[]) null, (Paint) null, new Drawable[]{this.e.getSelectorDrawable()}, (bub) null, ctb.L8));
+        arrayList.addAll(this.a.getThemeDescriptions());
+        arrayList.addAll(this.b.getThemeDescriptions());
+        return arrayList;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSwipeBackEnabled(MotionEvent motionEvent) {
+        return this.x;
+    }
+
+    public final void n0(TLRPC.User user) {
+        if (fg7.K2(user)) {
+            ij.t0(ve6.M0(2131751062, null), this);
+        } else {
+            fg7.s1(this.currentAccount).u(user.id);
+            ij.t0(ve6.M0(2131743408, null), this);
+        }
+        finishFragment();
+    }
+
+    public final void o0(float f) {
+        fh3[] fh3VarArr = this.f;
+        this.actionBar.setTranslationY(f);
+        for (int i = 0; i < fh3VarArr.length; i++) {
+            int i2 = (int) f;
+            fh3VarArr[i].d.setPinnedSectionOffsetY(i2);
+            b1a b1aVar = fh3VarArr[i].e;
+            if (b1aVar != null) {
+                b1aVar.setPinnedSectionOffsetY(i2);
+            }
+        }
+        this.fragmentView.invalidate();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        yk3 yk3Var = this.a;
+        if (yk3Var != null) {
+            yk3Var.onFragmentDestroy();
+        }
+        ContactsActivity contactsActivity = this.b;
+        if (contactsActivity != null) {
+            contactsActivity.onFragmentDestroy();
+        }
+        super.onFragmentDestroy();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onPause() {
+        super.onPause();
+        yk3 yk3Var = this.a;
+        if (yk3Var != null) {
+            yk3Var.onPause();
+        }
+        ContactsActivity contactsActivity = this.b;
+        if (contactsActivity != null) {
+            contactsActivity.onPause();
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onResume() {
+        super.onResume();
+        yk3 yk3Var = this.a;
+        if (yk3Var != null) {
+            yk3Var.onResume();
+        }
+        ContactsActivity contactsActivity = this.b;
+        if (contactsActivity != null) {
+            contactsActivity.onResume();
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onThemeColorsChanged() {
+        super.onThemeColorsChanged();
+        try {
+            yk3 yk3Var = this.a;
+            if (yk3Var != null && yk3Var.fragmentView != null) {
+                yk3Var.onThemeColorsChanged();
+            }
+        } catch (Exception e) {
+            ae4.g(e, true);
+        }
+        try {
+            ContactsActivity contactsActivity = this.b;
+            if (contactsActivity == null || contactsActivity.fragmentView == null) {
+                return;
+            }
+            contactsActivity.onThemeColorsChanged();
+        } catch (Exception e2) {
+            ae4.g(e2, true);
+        }
+    }
+
+    public final void p0(TLRPC.User user) {
+        if (user != null) {
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
+            String M0 = ve6.M0(2131753677, null);
+            hd hdVar = alertDialog$Builder.a;
+            hdVar.S = M0;
+            hdVar.U = gl.T2(ve6.a0("AreYouSureBlockContact2", null, 2131754104, pw2.m(0, user.first_name, user.last_name)));
+            alertDialog$Builder.j(ve6.M0(2131753678, null), new r82((Object) this, (Object) user, (byte) 23));
+            alertDialog$Builder.g(ve6.M0(2131752562, null), null);
+            showDialog(hdVar);
+            TextView textView = (TextView) hdVar.c(-1);
+            if (textView != null) {
+                aub.X(textView, ctb.q7, null);
+            }
+        }
+    }
+
+    public final void q0(boolean z) {
+        fh3[] fh3VarArr = this.f;
+        for (int i = 0; i < fh3VarArr.length; i++) {
+            fh3VarArr[i].d.G0();
+            b1a b1aVar = fh3VarArr[i].e;
+            if (b1aVar != null) {
+                b1aVar.G0();
+            }
+        }
+        int i2 = 0;
+        while (i2 < 2) {
+            tb9 tb9Var = i2 == 0 ? fh3VarArr[z ? 1 : 0].d : fh3VarArr[z ? 1 : 0].e;
+            if (tb9Var != null) {
+                tb9Var.getAdapter();
+                tb9Var.setPinnedHeaderShadowDrawable(null);
+                if (this.actionBar.getTranslationY() != 0.0f) {
+                    ((b86) tb9Var.getLayoutManager()).g1(0, (int) this.actionBar.getTranslationY());
+                }
+            }
+            i2++;
         }
     }
 }

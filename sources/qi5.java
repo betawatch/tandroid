@@ -1,440 +1,731 @@
 // default package
 
-import android.app.job.JobParameters;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
-import android.net.Uri;
-import android.os.Bundle;
-import android.util.SparseArray;
-import com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService;
+import android.graphics.RectF;
+import android.os.SystemClock;
+import android.text.style.CharacterStyle;
 import com.google.android.gms.tasks.TaskCompletionSource;
+import java.nio.ShortBuffer;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LanguageSelectActivity;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.ProfileActivity;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class qi5 implements Runnable {
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public class qi5 implements py2, le9, bb8, b8c, ml0, z30, tmc, sc2, s30, h33, ud6 {
+    public static qi5 F;
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+    public static final /* synthetic */ qi5 b = new qi5(1);
+    public static final /* synthetic */ qi5 c = new qi5(2);
+    public static final qi5 d = new qi5(3);
+    public static final /* synthetic */ qi5 e = new qi5(4);
+    public static final /* synthetic */ qi5 f = new qi5(5);
+    public static final qi5 h = new qi5(6);
+    public static final qi5 n = new qi5(7);
+    public static final qi5 r = new qi5(8);
+    public static final qi5 s = new qi5(9);
+    public static final qi5 w = new qi5(10);
+    public static final qi5 x = new qi5(11);
+    public static final qi5 y = new qi5(12);
+    public static final /* synthetic */ qi5 E = new qi5(13);
 
-    public /* synthetic */ qi5(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    public /* synthetic */ qi5(byte b2) {
+        this.a = b2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        Object obj;
-        Object obj2;
-        Object obj3;
-        ev5 ev5Var;
-        nf1 nf1Var;
-        int i;
-        int i2;
-        byte b = this.a;
-        byte b2 = 4;
-        Object obj4 = null;
-        byte b3 = 1;
-        int i3 = 0;
-        Object obj5 = this.c;
-        Object obj6 = this.b;
-        switch (b) {
-            case 0:
-                ri5 ri5Var = (ri5) ((cm0) obj6).c;
-                ArrayList arrayList = ri5Var.h;
-                arrayList.clear();
-                arrayList.addAll((ArrayList) obj5);
-                ri5Var.n = false;
-                wa waVar = ri5Var.a;
-                if (waVar != null) {
-                    waVar.g3.O(true);
-                    break;
-                }
-                break;
-            case 1:
-                xi5 xi5Var = (xi5) obj6;
-                u0f.p(xi5Var.k);
-                xi5Var.i.remove((String) obj5);
-                if (xi5Var.m != null) {
-                    xi5Var.e(-9223372036854775807L);
-                    break;
-                }
-                break;
-            case 2:
-                bj4 bj4Var = ((yj5) obj6).c;
-                Uri uri = ((yi5) obj5).y;
-                xb3 xb3Var = (xb3) ((zi5) bj4Var.b).b.d.get(uri);
-                if (xb3Var != null) {
-                    xb3Var.e(uri, true);
-                    break;
-                }
-                break;
-            case 3:
-                TaskCompletionSource taskCompletionSource = (TaskCompletionSource) obj5;
+    @Override // sc2
+    public final boolean A0(long j) {
+        return false;
+    }
+
+    @Override // sc2
+    public final boolean D1(gm gmVar) {
+        return false;
+    }
+
+    @Override // sc2
+    public final boolean E(yc2 yc2Var, TLRPC.TodoItem todoItem) {
+        return false;
+    }
+
+    @Override // bb8
+    public final Object J(dj9 dj9Var) {
+        return Integer.valueOf(((vce) dj9Var).b);
+    }
+
+    @Override // sc2
+    public final boolean J0(yc2 yc2Var, TLRPC.TodoItem todoItem, boolean z) {
+        return false;
+    }
+
+    @Override // sc2
+    public final boolean K() {
+        return false;
+    }
+
+    @Override // ml0
+    public final int K1() {
+        return 0;
+    }
+
+    @Override // sc2
+    public final ri8 M1() {
+        return null;
+    }
+
+    @Override // sc2
+    public final boolean N() {
+        return false;
+    }
+
+    @Override // sc2
+    public final int O() {
+        return 0;
+    }
+
+    @Override // sc2
+    public final boolean O1(long j) {
+        return false;
+    }
+
+    @Override // sc2
+    public final String P0(yc2 yc2Var) {
+        return null;
+    }
+
+    @Override // sc2
+    public final int Q(yc2 yc2Var) {
+        return 0;
+    }
+
+    @Override // sc2
+    public final xv1 S() {
+        return null;
+    }
+
+    @Override // sc2
+    public final boolean S0(yc2 yc2Var, TL_iv.PageBlock pageBlock) {
+        return false;
+    }
+
+    @Override // sc2
+    public final boolean U1(a87 a87Var) {
+        return true;
+    }
+
+    @Override // ml0
+    public final int V() {
+        return 0;
+    }
+
+    @Override // sc2
+    public final boolean Y1(yc2 yc2Var, TLRPC.User user) {
+        return false;
+    }
+
+    @Override // sc2
+    public final boolean Z() {
+        return false;
+    }
+
+    @Override // sc2
+    public final boolean Z1(yc2 yc2Var) {
+        return false;
+    }
+
+    @Override // ud6
+    public final void a() {
+        synchronized (pnd.a) {
+            Object obj = pnd.b;
+            synchronized (obj) {
                 try {
-                    taskCompletionSource.setResult(((jo5) obj6).a());
-                    break;
-                } catch (Exception e) {
-                    taskCompletionSource.setException(e);
-                    return;
+                    if (pnd.c) {
+                        return;
+                    }
+                    long b2 = pnd.b();
+                    synchronized (obj) {
+                        SystemClock.elapsedRealtime();
+                        pnd.d = b2;
+                        pnd.c = true;
+                    }
+                } catch (Throwable th) {
+                    throw th;
                 }
-            case 4:
-                hl.d3(new qi5(((lp5) obj6).h(), (Runnable) obj5, (byte) 5));
-                break;
-            case 5:
-                Runnable runnable = (Runnable) obj5;
-                zc4.L = (SparseArray) obj6;
-                if (runnable != null) {
-                    runnable.run();
-                    break;
-                }
-                break;
-            case 6:
-                lp5 lp5Var = (lp5) obj6;
-                lp5Var.B.add((cp5) obj5);
-                hl.d3(new uc4(lp5Var, obj4, i3, b2));
-                break;
-            case 7:
-                yo5 yo5Var = (yo5) obj6;
-                zo5 zo5Var = yo5Var.a;
-                lp5 lp5Var2 = yo5Var.e;
-                gp5 gp5Var = new gp5(lp5Var2, zo5Var, (String) obj5);
-                zo5Var.t = gp5Var;
-                lp5Var2.n.add(gp5Var);
-                lp5Var2.Q(false);
-                break;
-            case 8:
-                ap5 ap5Var = (ap5) obj6;
-                BitmapDrawable bitmapDrawable = (BitmapDrawable) obj5;
-                lp5 lp5Var3 = ap5Var.e;
-                ro5 ro5Var = lp5Var3.e;
-                zo5 zo5Var2 = ap5Var.c;
-                if (bitmapDrawable instanceof p59) {
-                    p59 p59Var = (p59) bitmapDrawable;
-                    Object obj7 = (Drawable) ro5Var.f(zo5Var2.d);
-                    if (obj7 == null) {
-                        ro5Var.l(zo5Var2.d, p59Var);
-                        obj3 = p59Var;
-                    } else {
-                        p59Var.x(false);
-                        obj3 = obj7;
-                    }
-                    lp5Var3.D(zo5Var2.d);
-                    obj = zo5Var2.d;
-                    obj4 = obj3;
-                } else if (bitmapDrawable instanceof lm) {
-                    lm lmVar = (lm) bitmapDrawable;
-                    if (lmVar.o0) {
-                        String str = zo5Var2.d;
-                        ThreadLocal threadLocal = lp5.I;
-                        Object u = lp5Var3.u(str);
-                        if (u == null) {
-                            ro5Var.l(zo5Var2.d, lmVar);
-                            obj2 = lmVar;
-                        } else {
-                            lmVar.u();
-                            obj2 = u;
-                        }
-                        lp5Var3.D(zo5Var2.d);
-                        obj = zo5Var2.d;
-                        obj4 = obj2;
-                    }
-                    obj = obj4;
-                    obj4 = bitmapDrawable;
-                } else if (tn8.A(bitmapDrawable)) {
-                    BitmapDrawable v = lp5Var3.v(zo5Var2.d);
-                    if (v != null) {
-                        hl.x2(bitmapDrawable.getBitmap());
-                        bitmapDrawable = v;
-                    } else if (zo5Var2.d.endsWith("_f")) {
-                        lp5Var3.d.l(zo5Var2.d, bitmapDrawable);
-                        b3 = 0;
-                    } else if (!zo5Var2.d.endsWith("_isc") && !zo5Var2.d.endsWith("_nocache") && bitmapDrawable.getBitmap().getWidth() <= hl.p * 80.0f && bitmapDrawable.getBitmap().getHeight() <= hl.p * 80.0f) {
-                        lp5Var3.b.l(zo5Var2.d, bitmapDrawable);
-                    } else if (!zo5Var2.d.endsWith("_nocache")) {
-                        lp5Var3.c.l(zo5Var2.d, bitmapDrawable);
-                    }
-                    if (b3 != 0) {
-                        lp5Var3.D(zo5Var2.d);
-                        obj4 = zo5Var2.d;
-                    }
-                    obj = obj4;
-                    obj4 = bitmapDrawable;
-                } else {
-                    obj = null;
-                }
-                lp5Var3.s.d(new uf4((Object) ap5Var, obj4, obj, (byte) 27), zo5Var2.a ? 1L : 0L);
-                break;
-            case 9:
-                ((kp5) obj6).d.v.remove((String) obj5);
-                break;
-            case 10:
-                cq5 cq5Var = (cq5) obj6;
-                Uri uri2 = (Uri) obj5;
-                cq5Var.getClass();
-                try {
-                    LaunchActivity launchActivity = (LaunchActivity) cq5Var.a.getParentActivity();
-                    if (launchActivity != null) {
-                        Bundle bundle = new Bundle();
-                        if (uri2 != null) {
-                            bundle.putParcelable("photoUri", uri2);
-                        }
-                        lb8 lb8Var = new lb8(bundle);
-                        lb8Var.e = false;
-                        lb8Var.f = false;
-                        lb8Var.c = cq5Var;
-                        launchActivity.t0(lb8Var);
-                        break;
-                    }
-                } catch (Exception e2) {
-                    ed4.g(e2, true);
-                    cq5Var.r(false, lp5.G(null, uri2, 800.0f, 800.0f, true), null);
-                    return;
-                }
-                break;
-            case 11:
-                ev5 ev5Var2 = (ev5) obj6;
-                TLObject tLObject = (TLObject) obj5;
-                if (tLObject instanceof Vector) {
-                    Vector vector = (Vector) tLObject;
-                    if (!vector.objects.isEmpty()) {
-                        ev5Var2.m1.put(Long.valueOf(ev5Var2.l1.admin_id), (TLRPC.User) vector.objects.get(0));
-                        ev5Var2.N1.f();
-                        break;
-                    }
-                }
-                break;
-            case 12:
-                yu5 yu5Var = (yu5) obj6;
-                if (((TLRPC.TL_error) obj5) == null && (nf1Var = (ev5Var = yu5Var.a.c).d2) != null) {
-                    TLRPC.TL_chatInviteExported tL_chatInviteExported = ev5Var.l1;
-                    yf1 yf1Var = nf1Var.a;
-                    ArrayList arrayList2 = yf1Var.q0;
-                    int size = arrayList2.size();
-                    int i4 = yf1Var.F.h;
-                    TLRPC.TL_channelAdminLogEvent tL_channelAdminLogEvent = new TLRPC.TL_channelAdminLogEvent();
-                    TLRPC.TL_channelAdminLogEventActionExportedInviteDelete tL_channelAdminLogEventActionExportedInviteDelete = new TLRPC.TL_channelAdminLogEventActionExportedInviteDelete();
-                    tL_channelAdminLogEventActionExportedInviteDelete.invite = tL_chatInviteExported;
-                    tL_channelAdminLogEvent.action = tL_channelAdminLogEventActionExportedInviteDelete;
-                    tL_channelAdminLogEvent.date = (int) (System.currentTimeMillis() / 1000);
-                    tL_channelAdminLogEvent.user_id = wec.h(yf1Var.getAccountInstance().a).n;
-                    i = ((e) yf1Var).currentAccount;
-                    if (new a77(i, tL_channelAdminLogEvent, yf1Var.p0, yf1Var.o0, yf1Var.f, yf1Var.U, true).U >= 0) {
-                        yf1Var.N0();
-                        int size2 = arrayList2.size() - size;
-                        if (size2 > 0) {
-                            yf1Var.E0.N = true;
-                            vf1 vf1Var = yf1Var.F;
-                            vf1Var.p(vf1Var.h, size2);
-                            yf1Var.X0();
-                        }
-                        yf1Var.A0.remove(tL_chatInviteExported.link);
-                        break;
-                    }
-                }
-                break;
-            case 13:
-                l7 l7Var = (l7) obj5;
-                ((ov5) obj6).w0(true);
-                l7Var.requestFocus();
-                hl.d3(new fv5(l7Var, b3));
-                break;
-            case 14:
-                int i5 = JobInfoSchedulerService.a;
-                ((JobInfoSchedulerService) obj6).jobFinished((JobParameters) obj5, false);
-                break;
-            case 15:
-                Bundle bundle2 = new Bundle();
-                bundle2.putLong("user_id", ((TLRPC.ChatFull) obj6).guard_bot_id);
-                ((ca2) obj5).presentFragment(new ProfileActivity(bundle2, null));
-                break;
-            case 16:
-                hl.e3(new a31((oz5) obj6, (v51) obj5, (byte) 3), 150L);
-                break;
-            case 17:
-                LanguageSelectActivity languageSelectActivity = (LanguageSelectActivity) obj6;
-                languageSelectActivity.e = (ArrayList) obj5;
-                languageSelectActivity.c.f();
-                break;
-            case 18:
-                LanguageSelectActivity languageSelectActivity2 = (LanguageSelectActivity) obj6;
-                String str2 = (String) obj5;
-                byte b4 = 17;
-                if (str2.trim().toLowerCase().length() == 0) {
-                    hl.d3(new qi5(languageSelectActivity2, new ArrayList(), b4));
-                    break;
-                } else {
-                    System.currentTimeMillis();
-                    ArrayList arrayList3 = new ArrayList();
-                    int size3 = languageSelectActivity2.h.size();
-                    for (int i6 = 0; i6 < size3; i6++) {
-                        ud6 ud6Var = (ud6) languageSelectActivity2.h.get(i6);
-                        if (ud6Var.a.toLowerCase().startsWith(str2) || ud6Var.b.toLowerCase().startsWith(str2)) {
-                            arrayList3.add(ud6Var);
-                        }
-                    }
-                    int size4 = languageSelectActivity2.f.size();
-                    while (i3 < size4) {
-                        ud6 ud6Var2 = (ud6) languageSelectActivity2.f.get(i3);
-                        if (ud6Var2.a.toLowerCase().startsWith(str2) || ud6Var2.b.toLowerCase().startsWith(str2)) {
-                            arrayList3.add(ud6Var2);
-                        }
-                        i3++;
-                    }
-                    hl.d3(new qi5(languageSelectActivity2, arrayList3, b4));
-                    break;
-                }
-                break;
-            case 19:
-                LaunchActivity launchActivity2 = (LaunchActivity) obj6;
-                TLRPC.TL_chatInviteJoinResultWebView tL_chatInviteJoinResultWebView = (TLRPC.TL_chatInviteJoinResultWebView) obj5;
-                String str3 = LaunchActivity.C1;
-                ef7.s1(launchActivity2.P).j4(tL_chatInviteJoinResultWebView.users, false);
-                bq0 b5 = bq0.b(launchActivity2.P);
-                long j = tL_chatInviteJoinResultWebView.bot_id;
-                b5.c(j, j, tL_chatInviteJoinResultWebView.query_id, false);
-                break;
-            case 20:
-                String str4 = LaunchActivity.C1;
-                jj.r0((u8) obj6, xd6.M0(2131753879, null), xd6.M0(2131751062, null) + "\n" + ((TLRPC.TL_error) obj5).text, null);
-                break;
+            }
+        }
+    }
+
+    @Override // sc2
+    public final CharacterStyle a0(yc2 yc2Var) {
+        return null;
+    }
+
+    @Override // le9
+    public final void accept(Object obj, Object obj2) {
+        ph6 ph6Var = kpd.H;
+        ((ihd) ((srf) obj).k()).Z();
+        ((TaskCompletionSource) obj2).setResult(null);
+    }
+
+    @Override // b8c
+    public final Object apply(Object obj) {
+        return (byte[]) obj;
+    }
+
+    @Override // sc2
+    public final boolean b() {
+        return false;
+    }
+
+    @Override // tmc
+    public qmc c(Class cls, i33 i33Var) {
+        switch (this.a) {
             case 21:
-                w21 w21Var = (w21) obj5;
-                String str5 = LaunchActivity.C1;
-                if (!((LaunchActivity) obj6).R && LaunchActivity.G1) {
-                    w21Var.j();
-                    break;
-                }
-                break;
-            case 22:
-                String str6 = LaunchActivity.C1;
-                ((LaunchActivity) obj6).k0((TL_account.Password) obj5);
-                break;
-            case 23:
-                LaunchActivity launchActivity3 = (LaunchActivity) obj6;
-                lh3 lh3Var = (lh3) obj5;
-                String str7 = LaunchActivity.C1;
-                launchActivity3.p0.getView().setVisibility(4);
-                if (hl.P1()) {
-                    ActionBarLayout actionBarLayout = launchActivity3.q0;
-                    if (actionBarLayout != null && actionBarLayout.getView() != null && launchActivity3.q0.getView().getVisibility() == 0) {
-                        launchActivity3.q0.getView().setVisibility(4);
-                    }
-                    ActionBarLayout actionBarLayout2 = launchActivity3.r0;
-                    if (actionBarLayout2 != null && actionBarLayout2.getView() != null) {
-                        launchActivity3.r0.getView().setVisibility(4);
-                    }
-                }
-                if (lh3Var != null) {
-                    lh3Var.run();
-                    break;
-                }
-                break;
-            case 24:
-                String str8 = LaunchActivity.C1;
-                ((LaunchActivity) obj6).t0((nub) obj5);
-                break;
-            case 25:
-                LaunchActivity launchActivity4 = (LaunchActivity) obj6;
-                m01 m01Var = (m01) obj5;
-                String str9 = LaunchActivity.C1;
-                launchActivity4.P0 = null;
-                launchActivity4.Q0 = null;
-                launchActivity4.R0 = null;
-                launchActivity4.S0 = null;
-                launchActivity4.V0 = null;
-                launchActivity4.T0 = null;
-                if (m01Var != null) {
-                    m01Var.b();
-                    break;
-                }
-                break;
-            case 26:
-                m01 m01Var2 = (m01) obj6;
-                id idVar = (id) obj5;
-                String str10 = LaunchActivity.C1;
-                if (m01Var2 != null) {
-                    m01Var2.b();
-                }
-                idVar.dismiss();
-                break;
-            case 27:
-                LaunchActivity launchActivity5 = (LaunchActivity) obj6;
-                String str11 = (String) obj5;
-                String str12 = LaunchActivity.C1;
-                if (!launchActivity5.p0.getFragmentStack().isEmpty()) {
-                    launchActivity5.p0.getFragmentStack().get(0).presentFragment(new PremiumPreviewFragment(0, Uri.parse(str11).getQueryParameter("ref")));
-                    break;
-                }
-                break;
-            case 28:
-                LaunchActivity launchActivity6 = (LaunchActivity) obj6;
-                TLObject tLObject2 = (TLObject) obj5;
-                String str13 = LaunchActivity.C1;
-                if (tLObject2 instanceof TL_account.resolvedBusinessChatLinks) {
-                    TL_account.resolvedBusinessChatLinks resolvedbusinesschatlinks = (TL_account.resolvedBusinessChatLinks) tLObject2;
-                    ef7.s1(launchActivity6.P).j4(resolvedbusinesschatlinks.users, false);
-                    ef7.s1(launchActivity6.P).c4(resolvedbusinesschatlinks.chats, false);
-                    uh7.a0(launchActivity6.P).n1(resolvedbusinesschatlinks.users, resolvedbusinesschatlinks.chats, true, true);
-                    Bundle bundle3 = new Bundle();
-                    TLRPC.Peer peer = resolvedbusinesschatlinks.peer;
-                    if (peer instanceof TLRPC.TL_peerUser) {
-                        bundle3.putLong("user_id", peer.user_id);
-                    } else if ((peer instanceof TLRPC.TL_peerChat) || (peer instanceof TLRPC.TL_peerChannel)) {
-                        bundle3.putLong("chat_id", peer.channel_id);
-                    }
-                    cv1 cv1Var = new cv1(bundle3);
-                    cv1Var.Ha = resolvedbusinesschatlinks;
-                    launchActivity6.u0(cv1Var, false, true);
-                    break;
-                } else {
-                    launchActivity6.F0(jj.K(launchActivity6, xd6.M0(2131752689, null), xd6.M0(2131752685, null)));
-                    break;
-                }
+                i33Var.getClass();
                 break;
             default:
-                s66 s66Var = (s66) obj6;
-                TLObject tLObject3 = (TLObject) obj5;
-                ArrayList arrayList4 = s66Var.d2;
-                ra9 ra9Var = s66Var.n1;
-                if (tLObject3 != null) {
-                    arrayList4.clear();
-                    arrayList4.addAll(((TLRPC.TL_messages_chats) tLObject3).chats);
-                    s66Var.D2 = false;
-                    s66Var.E2.b(s66Var.i2 + 4);
-                    int i7 = 0;
-                    while (true) {
-                        if (i7 >= ra9Var.getChildCount()) {
-                            i2 = 0;
-                        } else if (ra9Var.getChildAt(i7) instanceof q66) {
-                            i2 = ra9Var.getChildAt(i7).getTop();
-                        } else {
-                            i7++;
-                        }
-                    }
-                    s66Var.y1();
-                    if (s66Var.g2 >= 0 && i2 != 0) {
-                        ((e76) ra9Var.getLayoutManager()).g1(s66Var.g2 + 1, i2);
-                    }
-                }
-                int max = Math.max(arrayList4.size(), s66Var.H2.e);
-                s66Var.s2.j(max, false);
-                s66Var.s2.setBagePosition(max / s66Var.H2.f);
-                p66 p66Var = s66Var.s2;
-                p66Var.I = true;
-                p66Var.requestLayout();
+                i33Var.getClass();
                 break;
         }
+        return i(cls);
+    }
+
+    @Override // sc2
+    public final boolean d0() {
+        return false;
+    }
+
+    public final void f(v44 v44Var) {
+        v44Var.a(y3f.class, mie.a);
+        v44Var.a(lbf.class, qte.a);
+        v44Var.a(b4f.class, rie.a);
+        v44Var.a(o4f.class, bje.a);
+        v44Var.a(g4f.class, xie.a);
+        v44Var.a(k4f.class, gje.a);
+        v44Var.a(gze.class, gee.a);
+        v44Var.a(aze.class, aee.a);
+        v44Var.a(u1f.class, ahe.a);
+        v44Var.a(zaf.class, tre.a);
+        v44Var.a(xye.class, ude.a);
+        v44Var.a(sye.class, ode.a);
+        v44Var.a(z5f.class, vle.a);
+        v44Var.a(kdf.class, nfe.a);
+        v44Var.a(c1f.class, age.a);
+        v44Var.a(l0f.class, hfe.a);
+        v44Var.a(e6f.class, ame.a);
+        v44Var.a(paf.class, fre.a);
+        v44Var.a(taf.class, lre.a);
+        v44Var.a(daf.class, zqe.a);
+        v44Var.a(e5f.class, pke.a);
+        v44Var.a(idf.class, p8e.a);
+        v44Var.a(k5f.class, vke.a);
+        v44Var.a(j6f.class, gme.a);
+        v44Var.a(s7f.class, kne.a);
+        v44Var.a(j7f.class, ene.a);
+        v44Var.a(y6f.class, xme.a);
+        v44Var.a(j8f.class, ioe.a);
+        v44Var.a(m8f.class, ooe.a);
+        v44Var.a(t8f.class, ape.a);
+        v44Var.a(p8f.class, uoe.a);
+        v44Var.a(b5f.class, kke.a);
+        v44Var.a(w8f.class, fpe.a);
+        v44Var.a(z8f.class, jpe.a);
+        v44Var.a(c9f.class, npe.a);
+        v44Var.a(h9f.class, tpe.a);
+        v44Var.a(z9f.class, rqe.a);
+        v44Var.a(w9f.class, wqe.a);
+        v44Var.a(f8f.class, one.a);
+        v44Var.a(v2f.class, eie.a);
+        v44Var.a(z7f.class, wne.a);
+        v44Var.a(v7f.class, sne.a);
+        v44Var.a(ghc.class, boe.a);
+        v44Var.a(vaf.class, pre.a);
+        v44Var.a(vbf.class, kue.a);
+        v44Var.a(ewe.class, gae.a);
+        v44Var.a(wve.class, r9e.a);
+        v44Var.a(sve.class, k9e.a);
+        v44Var.a(awe.class, x9e.a);
+        v44Var.a(lwe.class, rae.a);
+        v44Var.a(jwe.class, lae.a);
+        v44Var.a(pwe.class, xae.a);
+        v44Var.a(swe.class, cbe.a);
+        v44Var.a(mxe.class, jce.a);
+        v44Var.a(uxe.class, oce.a);
+        v44Var.a(xxe.class, sce.a);
+        v44Var.a(j2e.class, u7e.a);
+        v44Var.a(p2e.class, f8e.a);
+        v44Var.a(wm2.class, z7e.a);
+        v44Var.a(e2f.class, she.a);
+        v44Var.a(mze.class, nee.a);
+        v44Var.a(kwd.class, z2e.a);
+        v44Var.a(s9.class, g3e.a);
+        v44Var.a(c0f.class, xee.a);
+        v44Var.a(uwd.class, z3e.a);
+        v44Var.a(su5.class, f4e.a);
+        v44Var.a(vyd.class, g5e.a);
+        v44Var.a(nyd.class, m5e.a);
+        v44Var.a(fxd.class, l4e.a);
+        v44Var.a(axd.class, s4e.a);
+        v44Var.a(wzd.class, r5e.a);
+        v44Var.a(kzd.class, v5e.a);
+        v44Var.a(j0e.class, a6e.a);
+        v44Var.a(d0e.class, e6e.a);
+        v44Var.a(e2e.class, n7e.a);
+        v44Var.a(y1e.class, r7e.a);
+        v44Var.a(t0e.class, j6e.a);
+        v44Var.a(p0e.class, o6e.a);
+        v44Var.a(e1e.class, t6e.a);
+        v44Var.a(a1e.class, x6e.a);
+        v44Var.a(ncf.class, sse.a);
+        v44Var.a(xbf.class, see.a);
+        v44Var.a(gcf.class, cke.a);
+        v44Var.a(ecf.class, xje.a);
+        v44Var.a(zbf.class, vfe.a);
+        v44Var.a(kcf.class, lse.a);
+        v44Var.a(icf.class, ise.a);
+        v44Var.a(rcf.class, yse.a);
+        v44Var.a(ccf.class, ghe.a);
+        v44Var.a(zcf.class, tue.a);
+        v44Var.a(wcf.class, yue.a);
+        v44Var.a(tcf.class, que.a);
+        v44Var.a(abf.class, cte.a);
+        v44Var.a(y1f.class, mhe.a);
+        v44Var.a(a3f.class, iie.a);
+        v44Var.a(mve.class, v8e.a);
+        v44Var.a(g1f.class, tge.a);
+        v44Var.a(r2f.class, xhe.a);
+        v44Var.a(g0f.class, cfe.a);
+        v44Var.a(x4f.class, rje.a);
+        v44Var.a(s4f.class, mje.a);
+        v44Var.a(bwd.class, v2e.a);
+        v44Var.a(obf.class, xte.a);
+        v44Var.a(tbf.class, gue.a);
+        v44Var.a(qbf.class, cue.a);
+        v44Var.a(hve.class, i8e.a);
+        v44Var.a(mye.class, hde.a);
+        v44Var.a(iye.class, dde.a);
+        v44Var.a(cye.class, zce.a);
+        v44Var.a(n5f.class, ble.a);
+        v44Var.a(v5f.class, rle.a);
+        v44Var.a(q5f.class, hle.a);
+        v44Var.a(jyd.class, x4e.a);
+        v44Var.a(dyd.class, b5e.a);
+        v44Var.a(k9f.class, ype.a);
+        v44Var.a(v9f.class, nqe.a);
+        v44Var.a(o9f.class, dqe.a);
+        v44Var.a(s9f.class, iqe.a);
+        v44Var.a(r1e.class, c7e.a);
+        v44Var.a(l1e.class, g7e.a);
+        v44Var.a(fbf.class, lte.a);
+        v44Var.a(cbf.class, gte.a);
+    }
+
+    @Override // sc2
+    public final boolean g() {
+        return true;
+    }
+
+    @Override // ml0
+    public final int g0() {
+        return 0;
+    }
+
+    @Override // ml0
+    public final float g1() {
+        return 0.0f;
+    }
+
+    @Override // ml0
+    public final int h1() {
+        return 0;
+    }
+
+    public qmc i(Class cls) {
+        switch (this.a) {
+            case 21:
+                return new zd6();
+            default:
+                return pwe.a(cls);
+        }
+    }
+
+    @Override // tmc
+    public final qmc j(mj2 mj2Var, i33 i33Var) {
+        switch (this.a) {
+            case 21:
+                return nsb.a(this, mj2Var, i33Var);
+            default:
+                i33Var.getClass();
+                Class a = mj2Var.a();
+                a.getClass();
+                return c(a, i33Var);
+        }
+    }
+
+    @Override // s30
+    public final void j0(ShortBuffer shortBuffer, int i, ShortBuffer shortBuffer2, int i2) {
+        shortBuffer2.put(shortBuffer);
+    }
+
+    @Override // sc2
+    public final boolean l0(yc2 yc2Var, boolean z) {
+        return false;
+    }
+
+    @Override // sc2
+    public final boolean l1() {
+        return false;
+    }
+
+    @Override // sc2
+    public final /* synthetic */ boolean m1(a87 a87Var) {
+        return pp1.a(a87Var);
+    }
+
+    @Override // sc2
+    public final boolean m2(int i) {
+        return false;
+    }
+
+    @Override // sc2
+    public final boolean n1(yc2 yc2Var, int i) {
+        return false;
+    }
+
+    @Override // sc2
+    public final boolean n2(yc2 yc2Var, a87 a87Var) {
+        return false;
+    }
+
+    @Override // sc2
+    public final boolean p0(yc2 yc2Var, TLRPC.Chat chat) {
+        return false;
+    }
+
+    @Override // sc2
+    public final frb p2() {
+        return null;
+    }
+
+    @Override // ml0
+    public final int r1() {
+        return 0;
+    }
+
+    @Override // z30
+    public final void s(ShortBuffer shortBuffer, int i, ShortBuffer shortBuffer2, int i2, int i3) {
+        if (i < i2) {
+            z30.o.s(shortBuffer, i, shortBuffer2, i2, i3);
+            return;
+        }
+        if (i > i2) {
+            z30.m.s(shortBuffer, i, shortBuffer2, i2, i3);
+        } else if (i == i2) {
+            shortBuffer2.put(shortBuffer);
+        } else {
+            ue6.j("Illegal use of PassThroughAudioResampler");
+        }
+    }
+
+    @Override // sc2
+    public final String t(long j) {
+        return null;
+    }
+
+    @Override // sc2
+    public final boolean t0(yc2 yc2Var, TLRPC.PollAnswer pollAnswer) {
+        return false;
+    }
+
+    @Override // ml0
+    public final int u0() {
+        return 0;
+    }
+
+    @Override // ml0
+    public final float w0() {
+        return -1.0f;
+    }
+
+    @Override // sc2
+    public final boolean x0(yc2 yc2Var) {
+        return false;
+    }
+
+    @Override // sc2
+    public final void x1(yc2 yc2Var, TLRPC.WebPage webPage, String str, boolean z) {
+        y01.u(yc2Var.getContext(), str);
+    }
+
+    @Override // ml0
+    public final float y0() {
+        return -1.0f;
+    }
+
+    @Override // sc2
+    public final boolean z1() {
+        return false;
+    }
+
+    @Override // sc2
+    public final void C1() {
+    }
+
+    @Override // sc2
+    public final void T0() {
+    }
+
+    @Override // sc2
+    public final void d() {
+    }
+
+    @Override // ud6
+    public final void e() {
+    }
+
+    @Override // sc2
+    public final void g2() {
+    }
+
+    @Override // sc2
+    public final void h() {
+    }
+
+    @Override // sc2
+    public final void o2() {
+    }
+
+    @Override // sc2
+    public final void q() {
+    }
+
+    @Override // sc2
+    public final void s0() {
+    }
+
+    @Override // sc2
+    public final void A(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void F0(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void G(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void J1(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void L1(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void M0(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void P(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void Q0(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void Q1(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void R(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void T(a87 a87Var) {
+    }
+
+    @Override // sc2
+    public final void U0(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void X0(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void Y(int i) {
+    }
+
+    @Override // sc2
+    public final void Z0(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void e0(a87 a87Var) {
+    }
+
+    @Override // sc2
+    public final void h0(String str) {
+    }
+
+    @Override // sc2
+    public final void i2(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void k0(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void k1(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void l(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void q1(x77 x77Var) {
+    }
+
+    @Override // sc2
+    public final void q2(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void y1(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void B1(yc2 yc2Var, tq0 tq0Var) {
+    }
+
+    @Override // sc2
+    public final void D0(yc2 yc2Var, boolean z) {
+    }
+
+    @Override // sc2
+    public final void L0(yc2 yc2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+    }
+
+    @Override // sc2
+    public final void N1(String str, String str2) {
+    }
+
+    @Override // sc2
+    public final void P1(yc2 yc2Var, a88 a88Var) {
+    }
+
+    @Override // sc2
+    public final void U(yc2 yc2Var, TLRPC.MessageExtendedMedia messageExtendedMedia) {
+    }
+
+    @Override // sc2
+    public final void X1(yc2 yc2Var, TL_keyboard.KeyboardInlineButton keyboardInlineButton) {
+    }
+
+    @Override // sc2
+    public final void i0(yc2 yc2Var, int i) {
+    }
+
+    @Override // sc2
+    public final void m0(yc2 yc2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+    }
+
+    @Override // sc2
+    public final void o1(yc2 yc2Var, boolean z) {
+    }
+
+    @Override // sc2
+    public final void t1(yc2 yc2Var, int i) {
+    }
+
+    @Override // sc2
+    public final void v0(yc2 yc2Var, long j) {
+    }
+
+    @Override // sc2
+    public final void F(yc2 yc2Var, TLRPC.Document document, RectF rectF) {
+    }
+
+    @Override // sc2
+    public final void I1(yc2 yc2Var, TLObject tLObject, boolean z) {
+    }
+
+    @Override // sc2
+    public final void M(yc2 yc2Var, CharacterStyle characterStyle, boolean z) {
+    }
+
+    @Override // sc2
+    public final void N0(yc2 yc2Var, float f2, float f3) {
+    }
+
+    @Override // sc2
+    public final void d2(yc2 yc2Var, float f2, float f3) {
+    }
+
+    @Override // sc2
+    public final void i1(yc2 yc2Var, float f2, float f3) {
+    }
+
+    @Override // sc2
+    public final void l2(yc2 yc2Var, boolean z, boolean z2) {
+    }
+
+    @Override // sc2
+    public final void o0(yc2 yc2Var, int i, int i2) {
+    }
+
+    @Override // s30
+    public final int p1(int i, int i2, int i3) {
+        return i;
+    }
+
+    @Override // sc2
+    public final void u(yc2 yc2Var, float f2, float f3) {
+    }
+
+    @Override // sc2
+    public final void u1(yc2 yc2Var, boolean z, boolean z2) {
+    }
+
+    @Override // sc2
+    public final void W(yc2 yc2Var, TLRPC.User user, float f2, float f3) {
+    }
+
+    @Override // sc2
+    public final void m(yc2 yc2Var, TLRPC.PollAnswer pollAnswer, TLRPC.MessageMedia messageMedia, int i) {
+    }
+
+    @Override // sc2
+    public final void r0(yc2 yc2Var, float f2, float f3, boolean z) {
+    }
+
+    @Override // sc2
+    public final void z(yc2 yc2Var, TLRPC.User user, TLRPC.Document document, String str) {
+    }
+
+    @Override // sc2
+    public final void H(yc2 yc2Var, int i, float f2, float f3, boolean z) {
+    }
+
+    @Override // sc2
+    public final void V0(yc2 yc2Var, TLRPC.ReactionCount reactionCount, boolean z, float f2, float f3) {
+    }
+
+    @Override // sc2
+    public final void b1(yc2 yc2Var, ArrayList arrayList, int i, int i2, int i3) {
+    }
+
+    @Override // sc2
+    public final void W1(yc2 yc2Var, TLRPC.Chat chat, int i, float f2, float f3, boolean z) {
+    }
+
+    @Override // sc2
+    public final void w1(a87 a87Var, String str, String str2, String str3, String str4, int i, int i2) {
     }
 }

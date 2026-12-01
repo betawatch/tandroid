@@ -1,26 +1,15 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.view.View;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class pv9 extends lx2 {
-    public nca a;
-    public jm7 b;
-    public /* synthetic */ Object c;
-    public final /* synthetic */ nca d;
-    public int e;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pv9(nca ncaVar, lx2 lx2Var) {
-        super(lx2Var);
-        this.d = ncaVar;
-    }
-
-    @Override // qf0
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= TLObject.FLAG_31;
-        return this.d.F(this);
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class pv9 extends wl0 {
+    @Override // wl0
+    public final ul0 c(View view, ml0 ml0Var, boolean z) {
+        ul0 c = super.c(view, ml0Var, z);
+        c.P = new x15(gl.O(1.1f), (Math.round(68.85f) << 24) | 16777215, gl.O(1.05f), (Math.round(58.65f) << 24) | 16777215, gl.O(1.15f), -16777216, 0.02f, 0.03f, 0.33f, 3.8f);
+        c.invalidateSelf();
+        return c;
     }
 }

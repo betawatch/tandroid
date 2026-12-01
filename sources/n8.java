@@ -6,36 +6,36 @@ import android.graphics.Paint;
 import android.view.View;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
 public final class n8 extends FrameLayout {
-    public final d51 a;
+    public final o51 a;
     public final View b;
-    public final trb c;
+    public final ysb c;
     public final Paint d;
     public boolean e;
 
-    public n8(Context context, trb trbVar) {
+    public n8(Context context, ysb ysbVar) {
         super(context);
         this.d = new Paint(1);
-        this.c = trbVar;
+        this.c = ysbVar;
         View view = new View(context);
         this.b = view;
-        addView(view, rwe.o(-1, -1));
-        d51 d51Var = new d51(trbVar, context, true);
-        this.a = d51Var;
-        addView(d51Var, rwe.d(-1, 48.0f, 17, 14.0f, 0.0f, 14.0f, 0.0f));
+        addView(view, uxe.o(-1, -1));
+        o51 o51Var = new o51(ysbVar, context, true);
+        this.a = o51Var;
+        addView(o51Var, uxe.d(-1, 48.0f, 17, 14.0f, 0.0f, 14.0f, 0.0f));
     }
 
     public final void a(int i, boolean z) {
         this.e = true;
-        d51 d51Var = this.a;
-        d51Var.k();
-        d51Var.setShowZero(true);
-        d51Var.setEnabled(true);
-        d51Var.c(i, z);
-        d51Var.i(xd6.M0(2131753178, null), z, true);
-        vsb.h(xrb.h5, this.c, this.b);
+        o51 o51Var = this.a;
+        o51Var.k();
+        o51Var.setShowZero(true);
+        o51Var.setEnabled(true);
+        o51Var.c(i, z);
+        o51Var.i(ve6.M0(2131753178, null), z, true);
+        aub.h(ctb.h5, this.c, this.b);
     }
 
     public final void b(boolean z) {
@@ -46,29 +46,29 @@ public final class n8 extends FrameLayout {
     public final void dispatchDraw(Canvas canvas) {
         super.dispatchDraw(canvas);
         if (this.e) {
-            int v0 = xrb.v0(xrb.a7, this.c);
+            int v0 = ctb.v0(ctb.a7, this.c);
             Paint paint = this.d;
             paint.setColor(v0);
-            paint.setAlpha(lq7.d4);
+            paint.setAlpha(nr7.d4);
             canvas.drawRect(0.0f, 0.0f, getWidth(), 1.0f, paint);
         }
     }
 
     public void setCloseStyle(boolean z) {
         this.e = false;
-        d51 d51Var = this.a;
-        d51Var.setShowZero(false);
-        d51Var.setEnabled(true);
-        d51Var.i(xd6.a0("Close", null, 2131751998, new Object[0]), false, true);
+        o51 o51Var = this.a;
+        o51Var.setShowZero(false);
+        o51Var.setEnabled(true);
+        o51Var.i(ve6.a0("Close", null, 2131751998, new Object[0]), false, true);
         this.e = z;
     }
 
     public void setOkStyle(boolean z) {
         this.e = false;
-        d51 d51Var = this.a;
-        d51Var.setShowZero(false);
-        d51Var.setEnabled(true);
-        d51Var.i(z ? xd6.a0("BoostingUseLink", null, 2131753159, new Object[0]) : xd6.a0("OK", null, 2131747550, new Object[0]), false, true);
+        o51 o51Var = this.a;
+        o51Var.setShowZero(false);
+        o51Var.setEnabled(true);
+        o51Var.i(z ? ve6.a0("BoostingUseLink", null, 2131753159, new Object[0]) : ve6.a0("OK", null, 2131747550, new Object[0]), false, true);
     }
 
     @Override // android.view.View

@@ -1,60 +1,45 @@
 // default package
 
+import android.view.View;
 import java.util.ArrayList;
-import org.json.JSONArray;
-import org.json.JSONObject;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class ks8 {
-    public final String a;
-    public final zh2 b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ks8 implements cx4, jb9, nf5 {
+    public final /* synthetic */ ns8 a;
 
-    public ks8(JSONObject jSONObject) {
-        jSONObject.optString("basePlanId");
-        jSONObject.optString("offerId").getClass();
-        this.a = jSONObject.getString("offerIdToken");
-        JSONArray jSONArray = jSONObject.getJSONArray("pricingPhases");
-        zh2 zh2Var = new zh2();
-        ArrayList arrayList = new ArrayList();
-        if (jSONArray != null) {
-            for (int i = 0; i < jSONArray.length(); i++) {
-                JSONObject optJSONObject = jSONArray.optJSONObject(i);
-                if (optJSONObject != null) {
-                    arrayList.add(new js8(optJSONObject));
-                }
-            }
+    public /* synthetic */ ks8(ns8 ns8Var) {
+        this.a = ns8Var;
+    }
+
+    @Override // nf5
+    public final void a(ArrayList arrayList, boolean z, boolean z2) {
+        Iterator it = arrayList.iterator();
+        if (it.hasNext()) {
+            throw null;
         }
-        zh2Var.a = arrayList;
-        this.b = zh2Var;
-        JSONObject optJSONObject2 = jSONObject.optJSONObject("installmentPlanDetails");
-        if (optJSONObject2 != null) {
-            optJSONObject2.getInt("commitmentPaymentsCount");
-            optJSONObject2.optInt("subsequentCommitmentPaymentsCount");
+        this.a.Z();
+    }
+
+    @Override // jb9
+    public final boolean c(int i, View view) {
+        ns8 ns8Var = this.a;
+        if (i < ns8Var.r || i >= ns8Var.s) {
+            return false;
         }
-        JSONObject optJSONObject3 = jSONObject.optJSONObject("transitionPlanDetails");
-        if (optJSONObject3 != null) {
-            optJSONObject3.getString("productId");
-            optJSONObject3.optString("title");
-            optJSONObject3.optString("name");
-            optJSONObject3.optString("description");
-            optJSONObject3.optString("basePlanId");
-            JSONObject optJSONObject4 = optJSONObject3.optJSONObject("pricingPhase");
-            if (optJSONObject4 != null) {
-                optJSONObject4.optString("billingPeriod");
-                optJSONObject4.optString("priceCurrencyCode");
-                optJSONObject4.optString("formattedPrice");
-                optJSONObject4.optLong("priceAmountMicros");
-                optJSONObject4.optInt("recurrenceMode");
-                optJSONObject4.optInt("billingCycleCount");
-            }
+        if (!ns8Var.E) {
+            throw null;
         }
-        ArrayList arrayList2 = new ArrayList();
-        JSONArray optJSONArray = jSONObject.optJSONArray("offerTags");
-        if (optJSONArray != null) {
-            for (int i2 = 0; i2 < optJSONArray.length(); i2++) {
-                arrayList2.add(optJSONArray.getString(i2));
-            }
+        ns8Var.Y(Long.valueOf(ns8Var.getMessagesController().x0.keyAt(i - ns8Var.r)), view);
+        return true;
+    }
+
+    @Override // cx4
+    public final Object i(Object obj) {
+        if (((Integer) obj).intValue() == this.a.x) {
+            return Integer.valueOf(ctb.p1(0.12f, ctb.w0(null, ctb.p7, false)));
         }
+        return null;
     }
 }

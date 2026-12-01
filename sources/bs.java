@@ -1,94 +1,168 @@
 // default package
 
-import android.text.TextUtils;
-import android.view.ViewGroup;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class bs extends la {
-    public final /* synthetic */ cs d;
+public final class bs extends e implements jr7 {
+    public tb9 a;
+    public as b;
+    public boolean c;
+    public TLRPC.GlobalPrivacySettings d;
+    public int e;
+    public final ArrayList f;
+    public final ArrayList h;
 
-    public bs(cs csVar) {
-        this.d = csVar;
+    public bs() {
+        super(null);
+        this.c = false;
+        this.e = -3;
+        this.f = new ArrayList();
+        this.h = new ArrayList();
     }
 
-    @Override // qa9
-    public final boolean D(ub9 ub9Var) {
-        int i = ub9Var.f;
-        return (i == 2 || i == 0) ? false : true;
-    }
-
-    @Override // xa9
-    public final int b() {
-        return this.d.h.size();
-    }
-
-    @Override // xa9
-    public final int d(int i) {
-        ArrayList arrayList = this.d.h;
-        if (i < 0 || i >= arrayList.size()) {
-            return 0;
+    public final void Y(boolean z) {
+        ArrayList arrayList = this.f;
+        arrayList.clear();
+        ArrayList arrayList2 = this.h;
+        arrayList.addAll(arrayList2);
+        arrayList2.clear();
+        arrayList2.add(new zr(0, 0, ve6.N0("ArchiveSettingUnmutedFolders")));
+        arrayList2.add(new zr(1, 1, ve6.N0("ArchiveSettingUnmutedFoldersCheck")));
+        arrayList2.add(new zr(2, 2, ve6.N0("ArchiveSettingUnmutedFoldersInfo")));
+        if (getMessagesController().T0().size() > 1) {
+            arrayList2.add(new zr(0, 3, ve6.N0("ArchiveSettingUnmutedChats")));
+            arrayList2.add(new zr(1, 4, ve6.N0("ArchiveSettingUnmutedChatsCheck")));
+            arrayList2.add(new zr(2, 5, ve6.N0("ArchiveSettingUnmutedChatsInfo")));
         }
-        return ((as) arrayList.get(i)).a;
-    }
-
-    @Override // xa9
-    public final void t(ub9 ub9Var, int i) {
-        boolean z;
-        if (i < 0 || i >= this.d.h.size()) {
+        arrayList2.add(new zr(0, 6, ve6.N0("NewChatsFromNonContacts")));
+        arrayList2.add(new zr(1, 7, ve6.N0("NewChatsFromNonContactsCheck")));
+        arrayList2.add(new zr(2, 8, ve6.N0("ArchiveAndMuteInfo")));
+        as asVar = this.b;
+        if (asVar == null) {
             return;
         }
-        as asVar = (as) this.d.h.get(i);
-        int i2 = i + 1;
-        int i3 = 0;
-        boolean z2 = i2 < this.d.h.size() && ((as) this.d.h.get(i2)).a == asVar.a;
-        int i4 = ub9Var.f;
-        if (i4 == 0) {
-            ((oh5) ub9Var.a).setText(asVar.c);
-            return;
-        }
-        if (i4 == 2) {
-            fpb fpbVar = (fpb) ub9Var.a;
-            if (TextUtils.isEmpty(asVar.c)) {
-                fpbVar.setFixedSize(12);
-                fpbVar.setText(null);
-                return;
-            } else {
-                fpbVar.setFixedSize(0);
-                fpbVar.setText(asVar.c);
-                return;
-            }
-        }
-        if (i4 == 1) {
-            tob tobVar = (tob) ub9Var.a;
-            byte b = asVar.d;
-            if (b == 1) {
-                z = this.d.d.keep_archived_unmuted;
-                tobVar.setCheckBoxIcon(0);
-            } else if (b == 4) {
-                z = this.d.d.keep_archived_folders;
-                tobVar.setCheckBoxIcon(0);
-            } else {
-                if (b != 7) {
-                    return;
-                }
-                cs csVar = this.d;
-                boolean z3 = csVar.d.archive_and_mute_new_noncontact_peers;
-                if (!csVar.getUserConfig().p() && !this.d.getMessagesController().l4.U0.f) {
-                    i3 = R.drawable.permission_locked;
-                }
-                tobVar.setCheckBoxIcon(i3);
-                z = z3;
-            }
-            tobVar.f(asVar.c, z, z2);
+        if (z) {
+            asVar.E(arrayList, arrayList2);
+        } else {
+            asVar.f();
         }
     }
 
-    @Override // xa9
-    public final ub9 x(ViewGroup viewGroup, int i) {
-        cs csVar = this.d;
-        return new ba9(i == 0 ? new oh5(csVar.getParentActivity()) : i == 1 ? new tob(csVar.getParentActivity()) : new fpb(csVar.getParentActivity()));
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        byte b = 1;
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        this.simpleActionBar.setTitle(ve6.M0(2131754128, null));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, b));
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.fragmentView = frameLayout;
+        tb9 tb9Var = new tb9(context, null);
+        this.a = tb9Var;
+        tb9Var.x1();
+        this.a.setLayoutManager(new yr((byte) 0, b, 0 == true ? 1 : 0));
+        this.a.setVerticalScrollBarEnabled(false);
+        this.a.setSectionsDrawBackground(true);
+        this.a.setLayoutAnimation(null);
+        tb9 tb9Var2 = this.a;
+        as asVar = new as(this);
+        this.b = asVar;
+        tb9Var2.setAdapter(asVar);
+        fd3 fd3Var = new fd3();
+        fd3Var.n(350L);
+        fd3Var.o(q53.h);
+        fd3Var.C = false;
+        fd3Var.m = false;
+        this.a.setItemAnimator(fd3Var);
+        frameLayout.addView(this.a, uxe.c(-1.0f, -1));
+        this.a.setOnItemClickListener(new u(this, (byte) 3));
+        getContactsController().B();
+        TLRPC.GlobalPrivacySettings globalPrivacySettings = getContactsController().Y;
+        this.d = globalPrivacySettings;
+        if (globalPrivacySettings == null) {
+            this.d = new TLRPC.TL_globalPrivacySettings();
+        }
+        Y(false);
+        return this.fragmentView;
+    }
+
+    @Override // jr7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i != nr7.k0) {
+            if (i == nr7.N2) {
+                Y(true);
+                return;
+            }
+            return;
+        }
+        TLRPC.GlobalPrivacySettings globalPrivacySettings = getContactsController().Y;
+        this.d = globalPrivacySettings;
+        if (globalPrivacySettings == null) {
+            this.d = new TLRPC.TL_globalPrivacySettings();
+        }
+        if (this.a != null) {
+            for (int i3 = 0; i3 < this.a.getChildCount(); i3++) {
+                View childAt = this.a.getChildAt(i3);
+                this.a.getClass();
+                int S = RecyclerView.S(childAt);
+                if (S >= 0) {
+                    ArrayList arrayList = this.h;
+                    if (S < arrayList.size()) {
+                        byte b = ((zr) arrayList.get(S)).d;
+                        if (b == 1) {
+                            ((zpb) childAt).setChecked(this.d.keep_archived_unmuted);
+                        } else if (b == 4) {
+                            ((zpb) childAt).setChecked(this.d.keep_archived_folders);
+                        } else if (b == 7) {
+                            ((zpb) childAt).setChecked(this.d.archive_and_mute_new_noncontact_peers);
+                        }
+                    }
+                }
+            }
+        }
+        this.c = false;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final tb9 getListViewForSimpleGlass() {
+        return this.a;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        getNotificationCenter().b(this, nr7.k0);
+        return super.onFragmentCreate();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        getNotificationCenter().n(this, nr7.k0);
+        super.onFragmentDestroy();
+        if (this.c) {
+            TL_account.setGlobalPrivacySettings setglobalprivacysettings = new TL_account.setGlobalPrivacySettings();
+            setglobalprivacysettings.settings = this.d;
+            getConnectionsManager().sendRequest(setglobalprivacysettings, new ag2((byte) 0));
+            this.c = false;
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

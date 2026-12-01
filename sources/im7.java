@@ -1,44 +1,54 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import androidx.datastore.core.NativeSharedCounter;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class im7 implements va1, rsc {
-    public final xa1 a;
-    public final /* synthetic */ jm7 b;
+public final class im7 extends alb implements hu4 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mm7 b;
 
-    public im7(jm7 jm7Var, xa1 xa1Var) {
-        this.b = jm7Var;
-        this.a = xa1Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ im7(mm7 mm7Var, dy2 dy2Var, byte b) {
+        super(2, dy2Var);
+        this.a = b;
+        this.b = mm7Var;
     }
 
-    @Override // rsc
-    public final void a(z2a z2aVar, int i) {
-        this.a.a(z2aVar, i);
-    }
-
-    @Override // va1
-    public final sy5 b(Object obj, mt4 mt4Var) {
-        jm7 jm7Var = this.b;
-        wa1 wa1Var = new wa1(jm7Var, this);
-        sy5 E = this.a.E((edc) obj, wa1Var);
-        if (E != null) {
-            jm7.h.set(jm7Var, null);
+    @Override // ag0
+    public final dy2 create(Object obj, dy2 dy2Var) {
+        byte b = this.a;
+        mm7 mm7Var = this.b;
+        switch (b) {
+            case 0:
+                return new im7(mm7Var, dy2Var, (byte) 0);
+            default:
+                return new im7(mm7Var, dy2Var, (byte) 1);
         }
-        return E;
     }
 
-    @Override // va1
-    public final void e(Object obj) {
-        this.a.e(obj);
+    @Override // hu4
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        jec jecVar = jec.a;
+        yy2 yy2Var = (yy2) obj;
+        dy2 dy2Var = (dy2) obj2;
+        switch (b) {
+        }
+        return ((im7) create(yy2Var, dy2Var)).invokeSuspend(jecVar);
     }
 
-    @Override // kx2
-    public final xx2 getContext() {
-        return this.a.e;
-    }
-
-    @Override // kx2
-    public final void resumeWith(Object obj) {
-        this.a.resumeWith(obj);
+    @Override // ag0
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        NativeSharedCounter nativeSharedCounter = wja.b;
+        mm7 mm7Var = this.b;
+        l3f.b(obj);
+        switch (b) {
+            case 0:
+                return new Integer(nativeSharedCounter.nativeGetCounterValue(((wja) mm7Var.i.getValue()).a));
+            default:
+                return new Integer(nativeSharedCounter.nativeIncrementAndGetCounterValue(((wja) mm7Var.i.getValue()).a));
+        }
     }
 }

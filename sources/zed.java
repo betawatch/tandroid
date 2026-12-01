@@ -1,272 +1,545 @@
 // default package
 
+import android.content.Context;
+import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.os.DeadObjectException;
 import android.os.Parcel;
-import android.os.RemoteException;
 import android.text.TextUtils;
-import android.util.Log;
-import com.google.android.gms.cast.CastDevice;
-import java.util.HashSet;
-import java.util.Iterator;
+import com.android.billingclient.api.Purchase;
+import j$.util.Objects;
+import java.util.ArrayList;
+import java.util.concurrent.Callable;
+import org.json.JSONException;
+import org.json.JSONObject;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class zed extends j8d {
-    public final /* synthetic */ byte b = 3;
-    public final Object c;
+public final class zed implements Callable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    public zed(h22 h22Var) {
-        super("com.google.android.gms.cast.framework.ICastStateListener", (byte) 4);
-        this.c = h22Var;
+    public zed(fi0 fi0Var, z29 z29Var, String str) {
+        this.a = (byte) 3;
+        this.b = z29Var;
+        this.c = str;
+        Objects.requireNonNull(fi0Var);
+        this.d = fi0Var;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // j8d
-    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
-        CastDevice castDevice;
-        CastDevice castDevice2;
-        byte b = this.b;
-        byte b2 = 6;
-        Object obj = this.c;
-        boolean z = false;
-        Object[] objArr = 0;
-        switch (b) {
-            case 0:
-                h22 h22Var = (h22) obj;
-                if (i == 1) {
-                    eu7 eu7Var = new eu7(h22Var);
-                    parcel2.writeNoException();
-                    ppd.d(parcel2, eu7Var);
-                    break;
-                } else if (i == 2) {
-                    int readInt = parcel.readInt();
-                    ppd.b(parcel);
-                    h22Var.getClass();
-                    Log.d("CAST_STATE", "onCastStateChanged " + readInt);
-                    parcel2.writeNoException();
-                    break;
-                } else if (i == 3) {
-                    parcel2.writeNoException();
-                    parcel2.writeInt(12451000);
-                    break;
-                } else {
+    private final Object a() {
+        pid pidVar;
+        int readInt;
+        String str;
+        fi0 fi0Var = (fi0) this.b;
+        qu2 qu2Var = (qu2) this.c;
+        pu2 pu2Var = (pu2) this.d;
+        if (!fi0Var.n()) {
+            ri0 ri0Var = aud.h;
+            fi0Var.y(2, 4, ri0Var);
+            qu2Var.d(ri0Var);
+            return null;
+        }
+        String str2 = pu2Var.a;
+        try {
+            grd.g("BillingClient", "Consuming purchase with token: ".concat(str2));
+            synchronized (fi0Var.a) {
+                pidVar = fi0Var.i;
+            }
+            if (pidVar == null) {
+                fi0Var.g(qu2Var, str2, aud.h, nr7.r1, "Service has been reset to null.", null);
+                return null;
+            }
+            boolean z = fi0Var.n;
+            Context context = fi0Var.g;
+            if (z) {
+                String packageName = context.getPackageName();
+                boolean z2 = fi0Var.n;
+                String str3 = fi0Var.c;
+                String str4 = fi0Var.d;
+                long longValue = fi0Var.A.longValue();
+                Bundle bundle = new Bundle();
+                if (z2) {
+                    grd.b(bundle, str3, str4, longValue);
+                }
+                Bundle Z = ((eid) pidVar).Z(packageName, str2, bundle);
+                readInt = Z.getInt("RESPONSE_CODE");
+                str = grd.f("BillingClient", Z);
+            } else {
+                String packageName2 = context.getPackageName();
+                eid eidVar = (eid) pidVar;
+                Parcel X = eidVar.X();
+                X.writeInt(3);
+                X.writeString(packageName2);
+                X.writeString(str2);
+                Parcel Y = eidVar.Y(X, 5);
+                readInt = Y.readInt();
+                Y.recycle();
+                str = "";
+            }
+            ri0 a = aud.a(readInt, str);
+            if (readInt == 0) {
+                grd.g("BillingClient", "Successfully consumed purchase.");
+                qu2Var.d(a);
+                return null;
+            }
+            fi0Var.g(qu2Var, str2, a, 23, "Error consuming purchase with token. Response code: " + readInt, null);
+            return null;
+        } catch (DeadObjectException e) {
+            fi0Var.g(qu2Var, str2, aud.h, 29, "Error consuming purchase!", e);
+            return null;
+        } catch (Exception e2) {
+            fi0Var.g(qu2Var, str2, aud.f, 29, "Error consuming purchase!", e2);
+            return null;
+        }
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:98:0x00ab, code lost:
+    
+        r0 = r1.s(aud.h, nr7.r1, "Service has been reset to null.", r4);
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    private final Object b() {
+        jp jpVar;
+        int i;
+        pid pidVar;
+        int i2;
+        int i3;
+        fi0 fi0Var = (fi0) this.b;
+        ng0 ng0Var = (ng0) this.c;
+        qu8 qu8Var = (qu8) this.d;
+        Exception exc = null;
+        if (!fi0Var.n()) {
+            ri0 ri0Var = aud.h;
+            fi0Var.y(2, 7, ri0Var);
+            cpd cpdVar = opd.b;
+            ((mi0) ng0Var.b).b(ri0Var, wrd.e);
+            return null;
+        }
+        if (!fi0Var.r) {
+            grd.h("BillingClient", "Querying product details is not supported.");
+            ri0 ri0Var2 = aud.m;
+            fi0Var.y(20, 7, ri0Var2);
+            cpd cpdVar2 = opd.b;
+            ((mi0) ng0Var.b).b(ri0Var2, wrd.e);
+            return null;
+        }
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = new ArrayList();
+        int i4 = 0;
+        String str = ((b59) ((opd) qu8Var.b).get(0)).b;
+        opd opdVar = (opd) qu8Var.b;
+        int size = opdVar.size();
+        int i5 = 0;
+        while (true) {
+            if (i5 >= size) {
+                jpVar = new jp(0, "", arrayList, arrayList2);
+                break;
+            }
+            int i6 = i5 + 20;
+            ArrayList arrayList3 = new ArrayList(opdVar.subList(i5, i6 > size ? size : i6));
+            ArrayList<String> arrayList4 = new ArrayList<>();
+            int size2 = arrayList3.size();
+            for (int i7 = i4; i7 < size2; i7++) {
+                arrayList4.add(((b59) arrayList3.get(i7)).a);
+            }
+            Bundle bundle = new Bundle();
+            bundle.putStringArrayList("ITEM_ID_LIST", arrayList4);
+            String str2 = fi0Var.c;
+            bundle.putString("playBillingLibraryVersion", str2);
+            try {
+                synchronized (fi0Var.a) {
+                    try {
+                        pidVar = fi0Var.i;
+                    } finally {
+                        th = th;
+                        i = 43;
+                        while (true) {
+                            try {
+                            } catch (Throwable th) {
+                                th = th;
+                            }
+                        }
+                    }
+                }
+                if (pidVar == null) {
                     break;
                 }
-            case 1:
-                oca ocaVar = (oca) obj;
-                switch (i) {
-                    case 1:
-                        eu7 eu7Var2 = new eu7(ocaVar);
-                        parcel2.writeNoException();
-                        ppd.d(parcel2, eu7Var2);
+                if (fi0Var.s) {
+                    fi0Var.x.getClass();
+                }
+                fi0Var.g.getPackageName();
+                fi0Var.g.getPackageName();
+                fi0Var.g.getPackageName();
+                fi0Var.g.getPackageName();
+                i = 43;
+                try {
+                    Bundle e0 = ((eid) pidVar).e0(true != fi0Var.t ? 17 : 20, fi0Var.g.getPackageName(), str, bundle, grd.d(str2, fi0Var.d, arrayList3, new afd(), fi0Var.A.longValue()));
+                    if (e0 == null) {
+                        jpVar = fi0Var.s(aud.n, 44, "queryProductDetailsAsync got empty product details response.", null);
                         break;
-                    case 2:
-                        Bundle bundle = (Bundle) ppd.a(parcel, Bundle.CREATOR);
-                        ppd.b(parcel);
-                        ((od1) ocaVar).i(bundle);
-                        parcel2.writeNoException();
-                        break;
-                    case 3:
-                        Bundle bundle2 = (Bundle) ppd.a(parcel, Bundle.CREATOR);
-                        ppd.b(parcel);
-                        ((od1) ocaVar).i(bundle2);
-                        parcel2.writeNoException();
-                        break;
-                    case 4:
-                        int i2 = ppd.a;
-                        int i3 = parcel.readInt() != 0 ? 1 : 0;
-                        ppd.b(parcel);
-                        od1 od1Var = (od1) ocaVar;
-                        nhd nhdVar = od1Var.e;
-                        if (nhdVar != null) {
-                            try {
-                                chd chdVar = (chd) nhdVar;
-                                Parcel R = chdVar.R();
-                                R.writeInt(i3);
-                                R.writeInt(0);
-                                chdVar.V(R, 6);
-                            } catch (RemoteException e) {
-                                od1.m.a(e, "Unable to call %s on %s.", "disconnectFromDevice", nhd.class.getSimpleName());
-                            }
-                            od1Var.d(0);
+                    }
+                    if (e0.containsKey("DETAILS_LIST")) {
+                        ArrayList<String> stringArrayList = e0.getStringArrayList("DETAILS_LIST");
+                        if (stringArrayList == null) {
+                            jpVar = fi0Var.s(aud.n, 46, "queryProductDetailsAsync got null response list", null);
+                            break;
                         }
-                        parcel2.writeNoException();
-                        break;
-                    case 5:
-                        od1 od1Var2 = (od1) ocaVar;
-                        r0f.e("Must be called from the main thread.");
-                        kd9 kd9Var = od1Var2.j;
-                        long g = kd9Var == null ? 0L : kd9Var.g() - od1Var2.j.a();
-                        parcel2.writeNoException();
-                        parcel2.writeLong(g);
-                        break;
-                    case 6:
-                        parcel2.writeNoException();
-                        parcel2.writeInt(12451000);
-                        break;
-                    case 7:
-                        Bundle bundle3 = (Bundle) ppd.a(parcel, Bundle.CREATOR);
-                        ppd.b(parcel);
-                        ((od1) ocaVar).k = CastDevice.b(bundle3);
-                        parcel2.writeNoException();
-                        break;
-                    case 8:
-                        Bundle bundle4 = (Bundle) ppd.a(parcel, Bundle.CREATOR);
-                        ppd.b(parcel);
-                        ((od1) ocaVar).k = CastDevice.b(bundle4);
-                        parcel2.writeNoException();
-                        break;
-                    case 9:
-                        Bundle bundle5 = (Bundle) ppd.a(parcel, Bundle.CREATOR);
-                        ppd.b(parcel);
-                        od1 od1Var3 = (od1) ocaVar;
-                        CastDevice b3 = CastDevice.b(bundle5);
-                        if (b3 != null) {
-                            String str = b3.d;
-                            if (!b3.equals(od1Var3.k)) {
-                                Object[] objArr2 = !TextUtils.isEmpty(str) && ((castDevice2 = od1Var3.k) == null || !TextUtils.equals(castDevice2.d, str));
-                                od1Var3.k = b3;
-                                od1.m.b("update to device (%s) with name %s", b3, true != objArr2 ? "unchanged" : "changed");
-                                if (objArr2 != false && (castDevice = od1Var3.k) != null) {
-                                    ppf ppfVar = od1Var3.h;
-                                    if (ppfVar != null) {
-                                        rg6 rg6Var = ppf.v;
-                                        Log.i(rg6Var.a, rg6Var.d("update Cast device to %s", castDevice));
-                                        ppfVar.o = castDevice;
-                                        ppfVar.b();
+                        ArrayList arrayList5 = new ArrayList();
+                        int size3 = stringArrayList.size();
+                        int i8 = 0;
+                        while (i8 < size3) {
+                            try {
+                                ot8 ot8Var = new ot8(stringArrayList.get(i8));
+                                grd.g("BillingClient", "Got product details: ".concat(ot8Var.toString()));
+                                arrayList5.add(ot8Var);
+                                i8++;
+                                opdVar = opdVar;
+                            } catch (JSONException e) {
+                                jpVar = fi0Var.s(aud.a(6, "Error trying to decode SkuDetails."), 47, "Got a JSON exception trying to decode ProductDetails. \n Exception: ", e);
+                            }
+                        }
+                        opd opdVar2 = opdVar;
+                        ArrayList<String> stringArrayList2 = e0.getStringArrayList("UNFETCHED_PRODUCT_LIST");
+                        try {
+                            ArrayList arrayList6 = new ArrayList();
+                            if (stringArrayList2 != null) {
+                                int size4 = stringArrayList2.size();
+                                int i9 = 0;
+                                while (i9 < size4) {
+                                    String str3 = stringArrayList2.get(i9);
+                                    i9++;
+                                    hec hecVar = new hec(str3);
+                                    grd.g("BillingClient", "Got unfetchedProduct: ".concat(hecVar.toString()));
+                                    arrayList6.add(hecVar);
+                                }
+                            } else {
+                                int size5 = arrayList3.size();
+                                int i10 = 0;
+                                while (i10 < size5) {
+                                    Object obj = arrayList3.get(i10);
+                                    i10++;
+                                    b59 b59Var = (b59) obj;
+                                    int size6 = arrayList5.size();
+                                    int i11 = 0;
+                                    while (true) {
+                                        if (i11 >= size6) {
+                                            i2 = size5;
+                                            i3 = size;
+                                            arrayList6.add(new hec(new JSONObject().put("productId", b59Var.a).put(TeXSymbolParser.TYPE_ATTR, b59Var.b).put("statusCode", 0).toString()));
+                                            break;
+                                        }
+                                        Object obj2 = arrayList5.get(i11);
+                                        i11++;
+                                        ot8 ot8Var2 = (ot8) obj2;
+                                        i2 = size5;
+                                        i3 = size;
+                                        if (!b59Var.a.equals(ot8Var2.c) || !b59Var.b.equals(ot8Var2.d)) {
+                                            size5 = i2;
+                                            size = i3;
+                                        }
                                     }
-                                    Iterator it = new HashSet(od1Var3.d).iterator();
-                                    while (it.hasNext()) {
-                                        ((zqf) it.next()).getClass();
-                                    }
+                                    size5 = i2;
+                                    size = i3;
                                 }
                             }
+                            arrayList.addAll(arrayList5);
+                            arrayList2.addAll(arrayList6);
+                            i5 = i6;
+                            opdVar = opdVar2;
+                            size = size;
+                            exc = null;
+                            i4 = 0;
+                        } catch (JSONException e2) {
+                            jpVar = fi0Var.s(aud.a(6, "Error trying to decode SkuDetails."), 47, "Got a JSON exception trying to decode UnfetchedProduct. \n Exception: ", e2);
                         }
-                        parcel2.writeNoException();
-                        break;
-                }
-            case 2:
-                mgd mgdVar = (mgd) obj;
-                nd1 nd1Var = mgdVar.d;
-                if (i == 1) {
-                    String readString = parcel.readString();
-                    ppd.b(parcel);
-                    dn5 f = new od1(mgdVar.a, mgdVar.b, readString, mgdVar.d, mgdVar.e, new ppf(mgdVar.a, nd1Var, mgdVar.e)).f();
-                    parcel2.writeNoException();
-                    ppd.d(parcel2, f);
-                    break;
-                } else if (i == 2) {
-                    boolean z2 = nd1Var.e;
-                    parcel2.writeNoException();
-                    int i4 = ppd.a;
-                    parcel2.writeInt(z2 ? 1 : 0);
-                    break;
-                } else if (i == 3) {
-                    String str2 = mgdVar.b;
-                    parcel2.writeNoException();
-                    parcel2.writeString(str2);
-                    break;
-                } else if (i == 4) {
-                    parcel2.writeNoException();
-                    parcel2.writeInt(12451000);
-                    break;
-                } else {
-                    break;
-                }
-            case 3:
-                if (i == 1) {
-                    long readLong = parcel.readLong();
-                    long readLong2 = parcel.readLong();
-                    ppd.b(parcel);
-                    ((f8e) obj).publishProgress(Long.valueOf(readLong), Long.valueOf(readLong2));
-                    parcel2.writeNoException();
-                    break;
-                } else if (i == 2) {
-                    parcel2.writeNoException();
-                    parcel2.writeInt(12451000);
-                    break;
-                } else {
-                    break;
-                }
-            default:
-                od1 od1Var4 = (od1) obj;
-                if (i == 1) {
-                    String readString2 = parcel.readString();
-                    String readString3 = parcel.readString();
-                    ppd.b(parcel);
-                    god godVar = od1Var4.i;
-                    if (godVar != null && godVar.G == 2) {
-                        tnb b4 = unb.b();
-                        b4.a = new nld(godVar, readString2, readString3, objArr == true ? 1 : 0);
-                        b4.d = (char) 8407;
-                        godVar.e(1, b4.a()).addOnCompleteListener(new a8e(this, b2));
+                    } else {
+                        int a = grd.a("BillingClient", e0);
+                        String f = grd.f("BillingClient", e0);
+                        jpVar = a != 0 ? fi0Var.s(aud.a(a, f), 23, mm9.j(a, "getSkuDetails() failed for queryProductDetailsAsync. Response code: "), null) : fi0Var.s(aud.a(6, f), 45, "getSkuDetails() returned a bundle with neither an error nor a product detail list for queryProductDetailsAsync.", null);
                     }
-                    parcel2.writeNoException();
-                    break;
-                } else if (i == 2) {
-                    String readString4 = parcel.readString();
-                    k46 k46Var = (k46) ppd.a(parcel, k46.CREATOR);
-                    ppd.b(parcel);
-                    god godVar2 = od1Var4.i;
-                    if (godVar2 != null && godVar2.G == 2) {
-                        tnb b5 = unb.b();
-                        b5.a = new er9((Object) godVar2, (Object) readString4, (Object) k46Var, (byte) 22);
-                        b5.d = (char) 8406;
-                        godVar2.e(1, b5.a()).addOnCompleteListener(new ucd((Object) this, (byte) 10));
-                    }
-                    parcel2.writeNoException();
-                    break;
-                } else if (i == 3) {
-                    String readString5 = parcel.readString();
-                    ppd.b(parcel);
-                    god godVar3 = od1Var4.i;
-                    if (godVar3 != null && godVar3.G == 2) {
-                        tnb b6 = unb.b();
-                        b6.a = new ylc(godVar3, readString5, z, (byte) 12);
-                        b6.d = (char) 8409;
-                        godVar3.e(1, b6.a());
-                    }
-                    parcel2.writeNoException();
-                    break;
-                } else if (i == 4) {
-                    int readInt2 = parcel.readInt();
-                    ppd.b(parcel);
-                    od1.g(od1Var4, readInt2);
-                    parcel2.writeNoException();
-                    break;
-                } else if (i == 5) {
-                    parcel2.writeNoException();
-                    parcel2.writeInt(12451000);
-                    break;
-                } else {
-                    break;
+                } catch (DeadObjectException e3) {
+                    e = e3;
+                    jpVar = fi0Var.s(aud.h, i, "queryProductDetailsAsync got a remote exception (try to reconnect).", e);
+                    ((mi0) ng0Var.b).b(aud.a(jpVar.b, (String) jpVar.d), (ArrayList) jpVar.c);
+                    return null;
+                } catch (Exception e4) {
+                    e = e4;
+                    jpVar = fi0Var.s(aud.f, i, "queryProductDetailsAsync got a remote exception (try to reconnect).", e);
+                    ((mi0) ng0Var.b).b(aud.a(jpVar.b, (String) jpVar.d), (ArrayList) jpVar.c);
+                    return null;
                 }
-                break;
+            } catch (DeadObjectException e5) {
+                e = e5;
+                i = 43;
+            } catch (Exception e6) {
+                e = e6;
+            }
         }
-        return true;
+        ((mi0) ng0Var.b).b(aud.a(jpVar.b, (String) jpVar.d), (ArrayList) jpVar.c);
+        return null;
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zed(od1 od1Var) {
-        super("com.google.android.gms.cast.framework.ICastConnectionController", (byte) 4);
-        this.c = od1Var;
+    /* JADX WARN: Code restructure failed: missing block: B:93:0x0088, code lost:
+    
+        r0 = r2.x(aud.h, nr7.r1, "Service has been reset to null", r3);
+     */
+    /* JADX WARN: Removed duplicated region for block: B:31:0x0170  */
+    /* JADX WARN: Removed duplicated region for block: B:48:0x0243  */
+    /* JADX WARN: Removed duplicated region for block: B:50:0x0247  */
+    /* JADX WARN: Removed duplicated region for block: B:60:0x0168 A[SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    private final Object c() {
+        Exception exc;
+        pob x;
+        ArrayList arrayList;
+        pid pidVar;
+        Bundle d0;
+        ri0 a;
+        int i;
+        fi0 fi0Var = (fi0) this.d;
+        Exception exc2 = null;
+        int i2 = 9;
+        if (!fi0Var.n()) {
+            ri0 ri0Var = aud.h;
+            fi0Var.y(2, 9, ri0Var);
+            z29 z29Var = (z29) this.b;
+            cpd cpdVar = opd.b;
+            z29Var.a(ri0Var, wrd.e);
+            return null;
+        }
+        String str = (String) this.c;
+        if (TextUtils.isEmpty(str)) {
+            grd.h("BillingClient", "Please provide a valid product type.");
+            ri0 ri0Var2 = aud.d;
+            fi0Var.y(50, 9, ri0Var2);
+            z29 z29Var2 = (z29) this.b;
+            cpd cpdVar2 = opd.b;
+            z29Var2.a(ri0Var2, wrd.e);
+            return null;
+        }
+        grd.g("BillingClient", "Querying owned items, item type: ".concat(str));
+        ArrayList arrayList2 = new ArrayList();
+        boolean z = fi0Var.n;
+        fi0Var.x.getClass();
+        fi0Var.x.getClass();
+        long longValue = fi0Var.A.longValue();
+        Bundle bundle = new Bundle();
+        grd.b(bundle, fi0Var.c, fi0Var.d, longValue);
+        int i3 = 1;
+        if (z) {
+            bundle.putBoolean("enablePendingPurchases", true);
+        }
+        String str2 = null;
+        while (true) {
+            try {
+                synchronized (fi0Var.a) {
+                    try {
+                        pidVar = fi0Var.i;
+                    } catch (Throwable th) {
+                        th = th;
+                        exc = exc2;
+                        while (true) {
+                            try {
+                                try {
+                                    throw th;
+                                } catch (DeadObjectException e) {
+                                    e = e;
+                                    x = fi0Var.x(aud.h, 52, "Got exception trying to get purchases try to reconnect", e);
+                                    arrayList = (ArrayList) x.b;
+                                    z29 z29Var3 = (z29) this.b;
+                                    ri0 ri0Var3 = (ri0) x.c;
+                                    if (arrayList != null) {
+                                    }
+                                    return exc;
+                                } catch (Exception e2) {
+                                    e = e2;
+                                    x = fi0Var.x(aud.f, 52, "Got exception trying to get purchases try to reconnect", e);
+                                    arrayList = (ArrayList) x.b;
+                                    z29 z29Var32 = (z29) this.b;
+                                    ri0 ri0Var32 = (ri0) x.c;
+                                    if (arrayList != null) {
+                                    }
+                                    return exc;
+                                }
+                            } catch (Throwable th2) {
+                                th = th2;
+                            }
+                        }
+                    }
+                }
+                if (pidVar == null) {
+                    break;
+                }
+                if (fi0Var.n) {
+                    d0 = ((eid) pidVar).d0(fi0Var.w ? 26 : fi0Var.v ? 24 : fi0Var.s ? 19 : i2, fi0Var.g.getPackageName(), str, str2, bundle);
+                } else {
+                    d0 = ((eid) pidVar).c0(fi0Var.g.getPackageName(), str, str2);
+                }
+                ri0 ri0Var4 = aud.f;
+                if (d0 == null) {
+                    grd.h("BillingClient", "getPurchase() got null owned items list");
+                    i = 54;
+                } else {
+                    int a2 = grd.a("BillingClient", d0);
+                    String f = grd.f("BillingClient", d0);
+                    h1 a3 = ri0.a();
+                    a3.a = a2;
+                    a3.c = f;
+                    a = a3.a();
+                    if (a2 != 0) {
+                        grd.h("BillingClient", "getPurchase() failed. Response code: " + a2);
+                        i = 23;
+                    } else if (d0.containsKey("INAPP_PURCHASE_ITEM_LIST") && d0.containsKey("INAPP_PURCHASE_DATA_LIST") && d0.containsKey("INAPP_DATA_SIGNATURE_LIST")) {
+                        ArrayList<String> stringArrayList = d0.getStringArrayList("INAPP_PURCHASE_ITEM_LIST");
+                        ArrayList<String> stringArrayList2 = d0.getStringArrayList("INAPP_PURCHASE_DATA_LIST");
+                        ArrayList<String> stringArrayList3 = d0.getStringArrayList("INAPP_DATA_SIGNATURE_LIST");
+                        if (stringArrayList == null) {
+                            grd.h("BillingClient", "Bundle returned from getPurchase() contains null SKUs list.");
+                            i = 56;
+                        } else if (stringArrayList2 == null) {
+                            grd.h("BillingClient", "Bundle returned from getPurchase() contains null purchases list.");
+                            i = 57;
+                        } else if (stringArrayList3 == null) {
+                            grd.h("BillingClient", "Bundle returned from getPurchase() contains null signatures list.");
+                            i = 58;
+                        } else {
+                            a = aud.g;
+                            i = i3;
+                        }
+                    } else {
+                        grd.h("BillingClient", "Bundle returned from getPurchase() doesn't contain required fields.");
+                        i = 55;
+                    }
+                    if (a == aud.g) {
+                        x = fi0Var.x(a, i, "Purchase bundle invalid", exc2);
+                        break;
+                    }
+                    ArrayList<String> stringArrayList4 = d0.getStringArrayList("INAPP_PURCHASE_ITEM_LIST");
+                    ArrayList<String> stringArrayList5 = d0.getStringArrayList("INAPP_PURCHASE_DATA_LIST");
+                    ArrayList<String> stringArrayList6 = d0.getStringArrayList("INAPP_DATA_SIGNATURE_LIST");
+                    int i4 = 0;
+                    exc = exc2;
+                    boolean z2 = false;
+                    while (i4 < stringArrayList5.size()) {
+                        String str3 = stringArrayList5.get(i4);
+                        String str4 = stringArrayList6.get(i4);
+                        ArrayList<String> arrayList3 = stringArrayList4;
+                        grd.g("BillingClient", "Sku is owned: ".concat(String.valueOf(stringArrayList4.get(i4))));
+                        try {
+                            Purchase purchase = new Purchase(str3, str4);
+                            if (TextUtils.isEmpty(purchase.b())) {
+                                grd.h("BillingClient", "BUG: empty/null token!");
+                                z2 = true;
+                            }
+                            arrayList2.add(purchase);
+                            i4++;
+                            stringArrayList4 = arrayList3;
+                        } catch (JSONException e3) {
+                            x = fi0Var.x(aud.f, 51, "Got an exception trying to decode the purchase!", e3);
+                        }
+                    }
+                    if (z2) {
+                        i2 = 9;
+                        fi0Var.y(26, 9, ri0Var4);
+                    } else {
+                        i2 = 9;
+                    }
+                    str2 = d0.getString("INAPP_CONTINUATION_TOKEN");
+                    grd.g("BillingClient", "Continuation token: ".concat(String.valueOf(str2)));
+                    if (TextUtils.isEmpty(str2)) {
+                        x = new pob(aud.g, arrayList2, (byte) 16);
+                        break;
+                    }
+                    exc2 = exc;
+                    i3 = 1;
+                }
+                a = ri0Var4;
+                if (a == aud.g) {
+                }
+            } catch (DeadObjectException e4) {
+                e = e4;
+                exc = exc2;
+            } catch (Exception e5) {
+                e = e5;
+                exc = exc2;
+            }
+        }
+        exc = exc2;
+        arrayList = (ArrayList) x.b;
+        z29 z29Var322 = (z29) this.b;
+        ri0 ri0Var322 = (ri0) x.c;
+        if (arrayList != null) {
+            z29Var322.a(ri0Var322, arrayList);
+        } else {
+            cpd cpdVar3 = opd.b;
+            z29Var322.a(ri0Var322, wrd.e);
+        }
+        return exc;
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zed(oca ocaVar) {
-        super("com.google.android.gms.cast.framework.ISessionProxy", (byte) 4);
-        this.c = ocaVar;
+    @Override // java.util.concurrent.Callable
+    public final Object call() {
+        Bundle c;
+        pid pidVar;
+        switch (this.a) {
+            case 0:
+                return Boolean.valueOf(((SharedPreferences) this.b).getBoolean((String) this.c, ((Boolean) this.d).booleanValue()));
+            case 1:
+                return a();
+            case 2:
+                return b();
+            case 3:
+                return c();
+            case 4:
+                return Integer.valueOf(((SharedPreferences) this.b).getInt((String) this.c, ((Integer) this.d).intValue()));
+            case 5:
+                return Long.valueOf(((SharedPreferences) this.b).getLong((String) this.c, ((Long) this.d).longValue()));
+            case 6:
+                return ((SharedPreferences) this.b).getString((String) this.c, (String) this.d);
+            default:
+                fi0 fi0Var = (fi0) this.b;
+                String str = (String) this.c;
+                String str2 = (String) this.d;
+                try {
+                    synchronized (fi0Var.a) {
+                        pidVar = fi0Var.i;
+                    }
+                    if (pidVar == null) {
+                        return grd.c(aud.h, nr7.r1);
+                    }
+                    return ((eid) pidVar).a0(fi0Var.g.getPackageName(), str, str2);
+                } catch (DeadObjectException e) {
+                    ri0 ri0Var = aud.h;
+                    String a = itd.a(e);
+                    c = grd.c(ri0Var, 5);
+                    if (a != null) {
+                        c.putString("ADDITIONAL_LOG_DETAILS", a);
+                    }
+                    return c;
+                } catch (Exception e2) {
+                    ri0 ri0Var2 = aud.f;
+                    String a2 = itd.a(e2);
+                    c = grd.c(ri0Var2, 5);
+                    if (a2 != null) {
+                        c.putString("ADDITIONAL_LOG_DETAILS", a2);
+                    }
+                    return c;
+                }
+        }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zed(mgd mgdVar) {
-        super("com.google.android.gms.cast.framework.ISessionProvider", (byte) 4);
-        this.c = mgdVar;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zed(f8e f8eVar) {
-        super("com.google.android.gms.cast.framework.media.internal.IFetchBitmapTaskProgressPublisher", (byte) 4);
-        this.c = f8eVar;
+    public /* synthetic */ zed(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 }

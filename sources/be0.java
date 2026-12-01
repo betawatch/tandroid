@@ -1,42 +1,36 @@
 // default package
 
-import java.util.regex.Pattern;
+import android.R;
+import java.util.concurrent.Executor;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class be0 extends zr5 {
-    public static final Pattern e = Pattern.compile("`+");
-    public static final Pattern f = Pattern.compile("^`+");
+public abstract class be0 {
+    public static ExecutorService a;
+    public static final int[] b = {R.attr.name, R.attr.tint, R.attr.height, R.attr.width, R.attr.alpha, R.attr.autoMirrored, R.attr.tintMode, R.attr.viewportWidth, R.attr.viewportHeight};
+    public static final int[] c = {R.attr.name, R.attr.pivotX, R.attr.pivotY, R.attr.scaleX, R.attr.scaleY, R.attr.rotation, R.attr.translateX, R.attr.translateY};
+    public static final int[] d = {R.attr.name, R.attr.fillColor, R.attr.pathData, R.attr.strokeColor, R.attr.strokeWidth, R.attr.trimPathStart, R.attr.trimPathEnd, R.attr.trimPathOffset, R.attr.strokeLineCap, R.attr.strokeLineJoin, R.attr.strokeMiterLimit, R.attr.strokeAlpha, R.attr.fillAlpha, R.attr.fillType};
+    public static final int[] e = {R.attr.name, R.attr.pathData, R.attr.fillType};
+    public static final int[] f = {R.attr.drawable};
+    public static final int[] g = {R.attr.name, R.attr.animation};
+    public static final int[] h = {R.attr.interpolator, R.attr.duration, R.attr.startOffset, R.attr.repeatCount, R.attr.repeatMode, R.attr.valueFrom, R.attr.valueTo, R.attr.valueType};
+    public static final int[] i = {R.attr.ordering};
+    public static final int[] j = {R.attr.valueFrom, R.attr.valueTo, R.attr.valueType, R.attr.propertyName};
+    public static final int[] k = {R.attr.value, R.attr.interpolator, R.attr.valueType, R.attr.fraction};
+    public static final int[] l = {R.attr.propertyName, R.attr.pathData, R.attr.propertyXName, R.attr.propertyYName};
 
-    @Override // zr5
-    public final hl6 b() {
-        String a;
-        String a2 = a(f);
-        if (a2 == null) {
-            return null;
-        }
-        int i = this.d;
-        do {
-            a = a(e);
-            if (a == null) {
-                this.d = i;
-                return e(a2);
-            }
-        } while (!a.equals(a2));
-        hk2 hk2Var = new hk2((byte) 0);
-        String replace = this.c.substring(i, this.d - a2.length()).replace('\n', ' ');
-        if (replace.length() >= 3 && replace.charAt(0) == ' ' && replace.charAt(replace.length() - 1) == ' ') {
-            int length = replace.length();
-            if (yze.b(' ', replace, 0, length) != length) {
-                replace = ls2.m(1, 1, replace);
+    public static synchronized Executor a() {
+        ExecutorService executorService;
+        synchronized (be0.class) {
+            executorService = a;
+            if (executorService == null) {
+                String str = jhc.a;
+                executorService = Executors.newSingleThreadExecutor(new os2("ExoPlayer:BackgroundExecutor", (byte) 1));
+                a = executorService;
             }
         }
-        hk2Var.h = replace;
-        return hk2Var;
-    }
-
-    @Override // zr5
-    public final char c() {
-        return '`';
+        return executorService;
     }
 }

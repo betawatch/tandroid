@@ -2,7 +2,7 @@ package org.telegram.messenger;
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
 public interface ILocationServiceProvider {
     public static final int PRIORITY_BALANCED_POWER_ACCURACY = 1;
@@ -13,19 +13,19 @@ public interface ILocationServiceProvider {
     public static final int STATUS_SETTINGS_CHANGE_UNAVAILABLE = 2;
     public static final int STATUS_SUCCESS = 0;
 
-    void checkLocationSettings(tl5 tl5Var, yt2 yt2Var);
+    void checkLocationSettings(rm5 rm5Var, su2 su2Var);
 
     boolean checkServices();
 
-    void getLastLocation(yt2 yt2Var);
+    void getLastLocation(su2 su2Var);
 
     void init(Context context);
 
-    tl5 onCreateLocationRequest();
+    rm5 onCreateLocationRequest();
 
-    ul5 onCreateLocationServicesAPI(Context context, ql5 ql5Var, rl5 rl5Var);
+    sm5 onCreateLocationServicesAPI(Context context, om5 om5Var, pm5 pm5Var);
 
-    void removeLocationUpdates(sl5 sl5Var);
+    void removeLocationUpdates(qm5 qm5Var);
 
-    void requestLocationUpdates(tl5 tl5Var, sl5 sl5Var);
+    void requestLocationUpdates(rm5 rm5Var, qm5 qm5Var);
 }

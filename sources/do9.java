@@ -1,222 +1,77 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.MotionEvent;
-import android.view.VelocityTracker;
+import android.content.Context;
 import android.view.View;
-import android.view.ViewConfiguration;
-import android.widget.OverScroller;
+import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class do9 extends sn9 {
-    public final TL_iv.pageBlockMath Z;
-    public final Bitmap a0;
-    public final int b0;
-    public final int c0;
-    public final int d0;
-    public final int e0;
-    public final int f0;
-    public int g0;
-    public float h0;
-    public int i0;
-    public boolean j0;
-    public int k0;
-    public final Paint l0;
-    public int m0;
-    public int n0;
-    public VelocityTracker o0;
-    public OverScroller p0;
-    public final wk7 q0;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final class do9 extends edc {
+    public static final /* synthetic */ int b = 0;
 
-    public do9(wo9 wo9Var, Rect rect, int i, TL_iv.pageBlockMath pageblockmath) {
-        super(wo9Var, rect, i);
-        this.l0 = new Paint(3);
-        this.q0 = new wk7(this, (byte) 18);
-        this.Z = pageblockmath;
-        int i2 = this.c;
-        this.d0 = i2;
-        v16 a = !TextUtils.isEmpty(pageblockmath.source) ? v16.a(pageblockmath.source, hl.M(wo9Var.M + 4), false) : null;
-        if (a != null) {
-            this.a0 = a.a;
-            this.b0 = a.b;
-            this.c0 = a.c;
-        }
-        int M = this.b0 + (hl.M(0.0f) << 1);
-        this.e0 = M;
-        this.f0 = Math.max(0, M - i2);
+    static {
+        edc.h(new do9());
     }
 
-    @Override // sn9
-    public final int J() {
-        Rect rect = this.b;
-        return rect.top + this.c0 + (hl.M(8.0f) << 1) + rect.bottom;
-    }
-
-    @Override // sn9
-    public final int K() {
-        return L();
-    }
-
-    @Override // sn9
-    public final int L() {
-        Rect rect = this.b;
-        return Math.min(this.d0, this.e0) + rect.left + rect.right;
-    }
-
-    @Override // sn9
-    public final boolean R() {
-        if (this.j0) {
-            return true;
-        }
-        OverScroller overScroller = this.p0;
-        return (overScroller == null || overScroller.isFinished()) ? false : true;
-    }
-
-    @Override // sn9
-    public final void X(Canvas canvas) {
-        float f;
-        Canvas canvas2;
-        Bitmap bitmap = this.a0;
-        if (bitmap == null) {
-            return;
-        }
-        wo9 wo9Var = this.a;
-        boolean D = wo9Var.D();
-        cn3 cn3Var = wo9Var.z;
-        int v0 = xrb.v0(D ? xrb.Wc : xrb.Vc, wo9Var.D);
-        Paint paint = this.l0;
-        paint.setColor(v0);
-        int M = this.c0 + (hl.M(8.0f) << 1);
-        int i = this.f0;
-        Rect rect = this.b;
-        if (i > 0) {
-            f = 0.0f;
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(-wo9Var.S, 0.0f, ((wo9Var.C + wo9Var.T) - rect.left) - rect.right, M, lq7.d4, 31);
-            canvas2.save();
-            canvas2.translate(hl.M(0.0f) - this.g0, hl.M(8.0f));
-        } else {
-            f = 0.0f;
-            canvas2 = canvas;
-            canvas2.save();
-            canvas2.translate(((wo9Var.C / 2.0f) - rect.left) - (this.b0 / 2.0f), hl.M(8.0f));
-        }
-        float f2 = f;
-        canvas2.drawBitmap(bitmap, f2, f2, paint);
-        if (i > 0) {
-            canvas2.restore();
-            RectF rectF = hl.P;
-            float f3 = M;
-            rectF.set(-wo9Var.S, f2, hl.M(12.0f) + r3, f3);
-            cn3Var.r(canvas2, rectF, 0, 1.0f);
-            rectF.set(r3 - hl.M(12.0f), f2, ((wo9Var.C + wo9Var.T) - rect.left) - rect.right, f3);
-            cn3Var.r(canvas2, rectF, 2, 1.0f);
-        }
-        canvas2.restore();
-    }
-
-    @Override // sn9
-    public final boolean Z(MotionEvent motionEvent) {
-        VelocityTracker velocityTracker;
-        View view;
-        int i = this.f0;
-        if (i > 0) {
-            int actionMasked = motionEvent.getActionMasked();
-            if (actionMasked == 0) {
-                if (this.k0 == 0 && (view = this.Y) != null) {
-                    ViewConfiguration viewConfiguration = ViewConfiguration.get(view.getContext());
-                    this.k0 = viewConfiguration.getScaledTouchSlop();
-                    this.m0 = viewConfiguration.getScaledMinimumFlingVelocity();
-                    this.n0 = viewConfiguration.getScaledMaximumFlingVelocity();
-                }
-                OverScroller overScroller = this.p0;
-                if (overScroller == null && this.Y != null) {
-                    overScroller = new OverScroller(this.Y.getContext());
-                    this.p0 = overScroller;
-                }
-                if (overScroller != null && !overScroller.isFinished()) {
-                    this.p0.forceFinished(true);
-                }
-                this.h0 = motionEvent.getX();
-                this.i0 = this.g0;
-                this.j0 = false;
-                VelocityTracker velocityTracker2 = this.o0;
-                if (velocityTracker2 == null) {
-                    this.o0 = VelocityTracker.obtain();
-                } else {
-                    velocityTracker2.clear();
-                }
-                this.o0.addMovement(motionEvent);
-                return true;
-            }
-            if (actionMasked == 2) {
-                VelocityTracker velocityTracker3 = this.o0;
-                if (velocityTracker3 != null) {
-                    velocityTracker3.addMovement(motionEvent);
-                }
-                float x = motionEvent.getX() - this.h0;
-                if (!this.j0 && Math.abs(x) > this.k0) {
-                    this.j0 = true;
-                    b0(true);
-                }
-                if (this.j0) {
-                    int i2 = (int) (this.i0 - x);
-                    int i3 = i2 >= 0 ? i2 : 0;
-                    if (i3 <= i) {
-                        i = i3;
-                    }
-                    if (i != this.g0) {
-                        this.g0 = i;
-                        View view2 = this.Y;
-                        if (view2 != null) {
-                            view2.invalidate();
-                            return true;
-                        }
-                    }
-                    return true;
-                }
-            } else if (actionMasked == 1 || actionMasked == 3) {
-                boolean z = this.j0;
-                this.j0 = false;
-                if (z) {
-                    b0(false);
-                    if (actionMasked == 1 && (velocityTracker = this.o0) != null && this.p0 != null && this.Y != null) {
-                        velocityTracker.addMovement(motionEvent);
-                        this.o0.computeCurrentVelocity(1000, this.n0);
-                        float f = -this.o0.getXVelocity();
-                        if (Math.abs(f) > this.m0) {
-                            this.p0.fling(this.g0, 0, (int) f, 0, 0, this.f0, 0, 0);
-                            this.Y.postOnAnimation(this.q0);
-                        }
-                    }
-                }
-                VelocityTracker velocityTracker4 = this.o0;
-                if (velocityTracker4 != null) {
-                    velocityTracker4.recycle();
-                    this.o0 = null;
-                }
-                if (z || actionMasked == 1) {
-                    return true;
+    /* JADX WARN: Code restructure failed: missing block: B:8:0x0021, code lost:
+    
+        if ((r2 instanceof org.telegram.tgnet.tl.TL_iv.pageBlockSlideshow) == false) goto L10;
+     */
+    @Override // edc
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void b(View view, fdc fdcVar, boolean z, oec oecVar, tec tecVar) {
+        eo9 eo9Var = (eo9) view;
+        xk0 xk0Var = (xk0) fdcVar.H;
+        an9 an9Var = (an9) fdcVar.I;
+        ArrayList arrayList = eo9Var.E;
+        eo9Var.a = xk0Var;
+        eo9Var.O = an9Var;
+        eo9Var.c(xk0Var);
+        if (xk0Var != null) {
+            xk0 xk0Var2 = eo9Var.a;
+            if (xk0Var2 != null) {
+                TL_iv.PageBlock pageBlock = xk0Var2.b;
+                if (!(pageBlock instanceof TL_iv.pageBlockCollage)) {
                 }
             }
+            if (xk0Var.g == null) {
+                xk0Var.g = new u37();
+            }
         }
+        eo9Var.p();
+        eo9Var.w.b();
+        if (eo9Var.a0 >= arrayList.size()) {
+            eo9Var.a0 = Math.max(0, arrayList.size() - 1);
+        }
+        eo9Var.b0 = 0.0f;
+        eo9Var.V.e(true, eo9Var.n() ? 1.0f : 0.0f);
+        eo9Var.q(false);
+        eo9Var.requestLayout();
+        eo9Var.invalidate();
+    }
+
+    @Override // edc
+    public final boolean c(fdc fdcVar, fdc fdcVar2) {
+        return fdcVar.d == fdcVar2.d;
+    }
+
+    @Override // edc
+    public final View d(Context context, tb9 tb9Var, int i, ysb ysbVar) {
+        eo9 eo9Var = new eo9(context, ysbVar);
+        eo9Var.setBackground(new nl9(ctb.v0(ctb.d6, ysbVar)));
+        return eo9Var;
+    }
+
+    @Override // edc
+    public final boolean e(fdc fdcVar, fdc fdcVar2) {
+        return fdcVar.d == fdcVar2.d;
+    }
+
+    @Override // edc
+    public final boolean f() {
         return false;
-    }
-
-    @Override // sn9
-    public final void m(SpannableStringBuilder spannableStringBuilder) {
-        TL_iv.pageBlockMath pageblockmath = this.Z;
-        if (pageblockmath == null || TextUtils.isEmpty(pageblockmath.source)) {
-            return;
-        }
-        spannableStringBuilder.append((CharSequence) pageblockmath.source);
     }
 }

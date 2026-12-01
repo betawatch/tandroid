@@ -1,195 +1,740 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Paint;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.util.Property;
 import android.view.View;
+import android.view.ViewPropertyAnimator;
+import android.view.animation.DecelerateInterpolator;
 import java.util.ArrayList;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class xi3 extends hq9 {
-    public boolean T;
-    public fk3 U;
-    public final /* synthetic */ zj3 V;
-    public final /* synthetic */ Context W;
-    public final /* synthetic */ gk3 a0;
+public final class xi3 extends bra {
+    public static final DecelerateInterpolator F = new DecelerateInterpolator();
+    public boolean A;
+    public int B;
+    public int C;
+    public final uk3 D;
+    public final /* synthetic */ xk3 E;
+    public final ArrayList o = new ArrayList();
+    public final ArrayList p = new ArrayList();
+    public final ArrayList q = new ArrayList();
+    public final ArrayList r = new ArrayList();
+    public final ArrayList s = new ArrayList();
+    public final ArrayList t = new ArrayList();
+    public final ArrayList u = new ArrayList();
+    public final ArrayList v = new ArrayList();
+    public final ArrayList w = new ArrayList();
+    public final ArrayList x = new ArrayList();
+    public final ArrayList y = new ArrayList();
+    public tg3 z;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xi3(gk3 gk3Var, Context context, zj3 zj3Var, Context context2) {
-        super(context);
-        this.a0 = gk3Var;
-        this.V = zj3Var;
-        this.W = context2;
-        this.e = 0.0f;
-        this.n = new pn((int[]) null);
-        this.N = true;
+    public xi3(uk3 uk3Var, xk3 xk3Var) {
+        this.E = xk3Var;
+        this.m = false;
+        this.D = uk3Var;
     }
 
-    @Override // hq9
-    public final void d(boolean z) {
-        fk3 fk3Var = this.U;
-        fk3Var.c.G = true;
-        fk3Var.d.N(this.U.a, c());
-        fk3 fk3Var2 = this.U;
-        fk3Var2.d.H = false;
-        fk3Var2.H.H = false;
-        gk3 gk3Var = this.a0;
-        gk3Var.T4(false, true);
-        this.U.a.setClipChildren(true);
-        this.U.a.invalidate();
-        this.U.d.f();
-        this.U.H.f();
-        this.U.a.E1(null, 0.0f, z);
-        gk3Var.E = false;
-        this.V.requestLayout();
-        if (!c()) {
-            gk3Var.R = true;
-            if (gk3Var.O != 0.0f) {
-                gk3Var.S = true;
-            }
-            View view = gk3Var.fragmentView;
-            if (view != null) {
-                view.invalidate();
-            }
+    public final void A() {
+        if (k()) {
+            return;
         }
-        mj3 mj3Var = gk3Var.D0;
-        if (mj3Var != null) {
-            mj3Var.T();
-        }
-        gk3Var.r5(false, true);
-        gk3Var.Y2();
-        gk3Var.p5();
+        e();
     }
 
-    @Override // hq9
-    public final void e(boolean z) {
-        n05 n05Var;
+    public final void B(ArrayList arrayList, yc9 yc9Var) {
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            cm3 cm3Var = (cm3) arrayList.get(size);
+            if (C(cm3Var, yc9Var) && cm3Var.a == null && cm3Var.b == null) {
+                arrayList.remove(cm3Var);
+            }
+        }
+    }
+
+    public final boolean C(cm3 cm3Var, yc9 yc9Var) {
+        if (cm3Var.b == yc9Var) {
+            cm3Var.b = null;
+        } else {
+            if (cm3Var.a != yc9Var) {
+                return false;
+            }
+            cm3Var.a = null;
+        }
+        View view = yc9Var.a;
+        view.setAlpha(1.0f);
+        view.setTranslationX(0.0f);
+        view.setTranslationY(0.0f);
+        d(yc9Var);
+        return true;
+    }
+
+    public final void D() {
+        this.B = ConnectionsManager.DEFAULT_DATACENTER_ID;
+        this.C = ConnectionsManager.DEFAULT_DATACENTER_ID;
+        this.z = null;
+        this.A = false;
+    }
+
+    public final void E(yc9 yc9Var) {
+        yc9Var.a.animate().setInterpolator(F);
+        f(yc9Var);
+    }
+
+    @Override // gc9
+    public final void f(yc9 yc9Var) {
+        View view = yc9Var.a;
+        view.animate().cancel();
+        ArrayList arrayList = this.q;
+        int size = arrayList.size();
+        while (true) {
+            size--;
+            if (size < 0) {
+                break;
+            }
+            if (((dm3) arrayList.get(size)).a == yc9Var) {
+                view.setTranslationY(0.0f);
+                view.setTranslationX(0.0f);
+                v(yc9Var);
+                arrayList.remove(size);
+            }
+        }
+        B(this.r, yc9Var);
+        if (this.o.remove(yc9Var)) {
+            if (view instanceof tg3) {
+                ((tg3) view).setClipProgress(0.0f);
+            } else {
+                view.setAlpha(1.0f);
+            }
+            d(yc9Var);
+        }
+        if (this.p.remove(yc9Var)) {
+            if (view instanceof tg3) {
+                ((tg3) view).setClipProgress(0.0f);
+            } else {
+                view.setAlpha(1.0f);
+            }
+            u(yc9Var);
+        }
+        ArrayList arrayList2 = this.u;
+        for (int size2 = arrayList2.size() - 1; size2 >= 0; size2--) {
+            ArrayList arrayList3 = (ArrayList) arrayList2.get(size2);
+            B(arrayList3, yc9Var);
+            if (arrayList3.isEmpty()) {
+                arrayList2.remove(size2);
+            }
+        }
+        ArrayList arrayList4 = this.t;
+        for (int size3 = arrayList4.size() - 1; size3 >= 0; size3--) {
+            ArrayList arrayList5 = (ArrayList) arrayList4.get(size3);
+            int size4 = arrayList5.size() - 1;
+            while (true) {
+                if (size4 < 0) {
+                    break;
+                }
+                if (((dm3) arrayList5.get(size4)).a == yc9Var) {
+                    view.setTranslationY(0.0f);
+                    view.setTranslationX(0.0f);
+                    v(yc9Var);
+                    arrayList5.remove(size4);
+                    if (arrayList5.isEmpty()) {
+                        arrayList4.remove(size3);
+                    }
+                } else {
+                    size4--;
+                }
+            }
+        }
+        ArrayList arrayList6 = this.s;
+        for (int size5 = arrayList6.size() - 1; size5 >= 0; size5--) {
+            ArrayList arrayList7 = (ArrayList) arrayList6.get(size5);
+            if (arrayList7.remove(yc9Var)) {
+                if (view instanceof tg3) {
+                    ((tg3) view).setClipProgress(1.0f);
+                } else {
+                    view.setAlpha(1.0f);
+                }
+                u(yc9Var);
+                if (arrayList7.isEmpty()) {
+                    arrayList6.remove(size5);
+                }
+            }
+        }
+        this.x.remove(yc9Var);
+        this.v.remove(yc9Var);
+        this.y.remove(yc9Var);
+        this.w.remove(yc9Var);
+        A();
+    }
+
+    @Override // gc9
+    public final void g() {
+        ArrayList arrayList = this.q;
+        int size = arrayList.size();
+        while (true) {
+            size--;
+            if (size < 0) {
+                break;
+            }
+            dm3 dm3Var = (dm3) arrayList.get(size);
+            View view = dm3Var.a.a;
+            view.setTranslationY(0.0f);
+            view.setTranslationX(0.0f);
+            v(dm3Var.a);
+            arrayList.remove(size);
+        }
+        ArrayList arrayList2 = this.o;
+        for (int size2 = arrayList2.size() - 1; size2 >= 0; size2--) {
+            yc9 yc9Var = (yc9) arrayList2.get(size2);
+            View view2 = yc9Var.a;
+            view2.setTranslationY(0.0f);
+            view2.setTranslationX(0.0f);
+            d(yc9Var);
+            arrayList2.remove(size2);
+        }
+        ArrayList arrayList3 = this.p;
+        int size3 = arrayList3.size();
+        while (true) {
+            size3--;
+            if (size3 < 0) {
+                break;
+            }
+            yc9 yc9Var2 = (yc9) arrayList3.get(size3);
+            View view3 = yc9Var2.a;
+            if (view3 instanceof tg3) {
+                ((tg3) view3).setClipProgress(0.0f);
+            } else {
+                view3.setAlpha(1.0f);
+            }
+            u(yc9Var2);
+            arrayList3.remove(size3);
+        }
+        ArrayList arrayList4 = this.r;
+        for (int size4 = arrayList4.size() - 1; size4 >= 0; size4--) {
+            cm3 cm3Var = (cm3) arrayList4.get(size4);
+            yc9 yc9Var3 = cm3Var.a;
+            if (yc9Var3 != null) {
+                C(cm3Var, yc9Var3);
+            }
+            yc9 yc9Var4 = cm3Var.b;
+            if (yc9Var4 != null) {
+                C(cm3Var, yc9Var4);
+            }
+        }
+        arrayList4.clear();
+        if (k()) {
+            ArrayList arrayList5 = this.t;
+            for (int size5 = arrayList5.size() - 1; size5 >= 0; size5--) {
+                ArrayList arrayList6 = (ArrayList) arrayList5.get(size5);
+                for (int size6 = arrayList6.size() - 1; size6 >= 0; size6--) {
+                    dm3 dm3Var2 = (dm3) arrayList6.get(size6);
+                    View view4 = dm3Var2.a.a;
+                    view4.setTranslationY(0.0f);
+                    view4.setTranslationX(0.0f);
+                    v(dm3Var2.a);
+                    arrayList6.remove(size6);
+                    if (arrayList6.isEmpty()) {
+                        arrayList5.remove(arrayList6);
+                    }
+                }
+            }
+            ArrayList arrayList7 = this.s;
+            for (int size7 = arrayList7.size() - 1; size7 >= 0; size7--) {
+                ArrayList arrayList8 = (ArrayList) arrayList7.get(size7);
+                for (int size8 = arrayList8.size() - 1; size8 >= 0; size8--) {
+                    yc9 yc9Var5 = (yc9) arrayList8.get(size8);
+                    View view5 = yc9Var5.a;
+                    if (view5 instanceof tg3) {
+                        ((tg3) view5).setClipProgress(0.0f);
+                    } else {
+                        view5.setAlpha(1.0f);
+                    }
+                    u(yc9Var5);
+                    arrayList8.remove(size8);
+                    if (arrayList8.isEmpty()) {
+                        arrayList7.remove(arrayList8);
+                    }
+                }
+            }
+            ArrayList arrayList9 = this.u;
+            for (int size9 = arrayList9.size() - 1; size9 >= 0; size9--) {
+                ArrayList arrayList10 = (ArrayList) arrayList9.get(size9);
+                for (int size10 = arrayList10.size() - 1; size10 >= 0; size10--) {
+                    cm3 cm3Var2 = (cm3) arrayList10.get(size10);
+                    yc9 yc9Var6 = cm3Var2.a;
+                    if (yc9Var6 != null) {
+                        C(cm3Var2, yc9Var6);
+                    }
+                    yc9 yc9Var7 = cm3Var2.b;
+                    if (yc9Var7 != null) {
+                        C(cm3Var2, yc9Var7);
+                    }
+                    if (arrayList10.isEmpty()) {
+                        arrayList9.remove(arrayList10);
+                    }
+                }
+            }
+            z(this.x);
+            z(this.w);
+            z(this.v);
+            z(this.y);
+            e();
+        }
+    }
+
+    @Override // gc9
+    public final boolean k() {
+        if (!this.p.isEmpty()) {
+            return true;
+        }
+        ArrayList arrayList = this.r;
+        return (arrayList.isEmpty() && this.q.isEmpty() && arrayList.isEmpty() && this.w.isEmpty() && this.x.isEmpty() && this.v.isEmpty() && this.y.isEmpty() && this.t.isEmpty() && this.s.isEmpty() && this.u.isEmpty()) ? false : true;
+    }
+
+    @Override // gc9
+    public final void m() {
+        ArrayList arrayList;
         int i;
-        gk3 gk3Var = this.a0;
-        gk3Var.E = true;
-        gk3Var.F = z;
-        this.V.requestLayout();
-        fk3 fk3Var = gk3Var.f0[0];
-        this.U = fk3Var;
-        if (fk3Var.G == null) {
-            fk3Var.G = new vi3(this.W, null);
-            n05Var = ((e) gk3Var).glassEngine;
-            n05Var.b(this.U.G);
-            this.U.G.setLayoutManager(new wi3(this, this.U));
-            fk3 fk3Var2 = this.U;
-            int i2 = this.U.s;
-            int i3 = gk3Var.Y2;
-            boolean z2 = gk3Var.n2;
-            ArrayList arrayList = gk3Var.K2;
-            i = ((e) gk3Var).currentAccount;
-            fk3Var2.H = new rk3(gk3Var, this.W, i2, i3, z2, arrayList, i, gk3Var.H);
-            fk3 fk3Var3 = this.U;
-            rk3 rk3Var = fk3Var3.H;
-            rk3Var.T = true;
-            fk3Var3.G.setAdapter(rk3Var);
-            fk3 fk3Var4 = this.U;
-            fk3Var4.addView(fk3Var4.G);
+        long j;
+        ArrayList arrayList2 = this.o;
+        boolean isEmpty = arrayList2.isEmpty();
+        ArrayList arrayList3 = this.q;
+        boolean isEmpty2 = arrayList3.isEmpty();
+        ArrayList arrayList4 = this.r;
+        boolean isEmpty3 = arrayList4.isEmpty();
+        ArrayList arrayList5 = this.p;
+        boolean isEmpty4 = arrayList5.isEmpty();
+        if (isEmpty && isEmpty2 && isEmpty4 && isEmpty3) {
+            return;
         }
-        if (!z) {
-            gk3Var.R = false;
-            ub9 M = this.U.a.M((gk3Var.x3() && this.U.s == 0) ? 1 : 0, false);
-            gk3Var.V4((M == null || M.a.getTop() < this.U.a.getPaddingTop()) ? -gk3Var.p3() : 0.0f);
+        long j2 = (!this.A || isEmpty) ? 0L : 180L;
+        int size = arrayList2.size();
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList2.get(i2);
+            i2++;
+            byte b = 0;
+            yc9 yc9Var = (yc9) obj;
+            View view = yc9Var.a;
+            this.x.add(yc9Var);
+            if (!(view instanceof tg3) || this.A) {
+                arrayList = arrayList2;
+                i = size;
+                j = j2;
+                ViewPropertyAnimator animate = view.animate();
+                animate.setDuration(180L).setStartDelay(0L).alpha(0.0f).setListener(new bm3(this, yc9Var, animate, view)).start();
+            } else {
+                tg3 tg3Var = (tg3) view;
+                tg3 tg3Var2 = this.z;
+                arrayList = arrayList2;
+                DecelerateInterpolator decelerateInterpolator = F;
+                if (view == tg3Var2) {
+                    i = size;
+                    if (this.B != Integer.MAX_VALUE) {
+                        int measuredHeight = tg3Var2.getMeasuredHeight();
+                        int i3 = this.B;
+                        this.C = measuredHeight - i3;
+                        this.z.setTopClip(i3);
+                        this.z.setBottomClip(this.C);
+                    } else if (this.C != Integer.MAX_VALUE) {
+                        int measuredHeight2 = tg3Var2.getMeasuredHeight() - this.C;
+                        this.B = measuredHeight2;
+                        this.z.setTopClip(measuredHeight2);
+                        this.z.setBottomClip(this.C);
+                    }
+                    tg3Var.setElevation(-1.0f);
+                    tg3Var.setOutlineProvider(null);
+                    ObjectAnimator duration = ObjectAnimator.ofFloat(tg3Var, rn.h, 1.0f).setDuration(180L);
+                    duration.setInterpolator(decelerateInterpolator);
+                    duration.addListener(new am3(this, yc9Var, tg3Var, b));
+                    duration.start();
+                    j = j2;
+                } else {
+                    i = size;
+                    j = j2;
+                    ObjectAnimator duration2 = ObjectAnimator.ofFloat(tg3Var, (Property<tg3, Float>) View.ALPHA, 1.0f).setDuration(180L);
+                    duration2.setInterpolator(decelerateInterpolator);
+                    duration2.addListener(new am3(this, yc9Var, tg3Var, (byte) 1));
+                    duration2.start();
+                }
+            }
+            arrayList2 = arrayList;
+            size = i;
+            j2 = j;
         }
-        this.U.a.F0();
-        fk3 fk3Var5 = this.U;
-        rk3 rk3Var2 = fk3Var5.H;
-        rk3Var2.h = fk3Var5.s;
-        rk3Var2.f();
-        fk3 fk3Var6 = this.U;
-        fk3Var6.d.N(fk3Var6.a, false);
-        fk3 fk3Var7 = this.U;
-        fk3Var7.d.H = true;
-        fk3Var7.H.H = true;
-        fk3Var7.c.H = false;
-        gk3Var.T4(true, true);
-        gk3Var.A3(this.T);
-        this.U.d.f();
-        this.U.H.f();
-        float f = gk3Var.O;
-        if (z) {
-            f = -f;
+        final long j3 = j2;
+        arrayList2.clear();
+        if (!isEmpty2) {
+            final ArrayList arrayList6 = new ArrayList(arrayList3);
+            this.t.add(arrayList6);
+            arrayList3.clear();
+            final byte b2 = 0;
+            new Runnable(this) { // from class: yl3
+                public final /* synthetic */ xi3 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // java.lang.Runnable
+                public final void run() {
+                    byte b3 = b2;
+                    long j4 = 180;
+                    ArrayList arrayList7 = arrayList6;
+                    switch (b3) {
+                        case 0:
+                            int size2 = arrayList7.size();
+                            int i4 = 0;
+                            while (true) {
+                                xi3 xi3Var = this.b;
+                                if (i4 >= size2) {
+                                    arrayList7.clear();
+                                    xi3Var.t.remove(arrayList7);
+                                    break;
+                                } else {
+                                    Object obj2 = arrayList7.get(i4);
+                                    i4++;
+                                    dm3 dm3Var = (dm3) obj2;
+                                    yc9 yc9Var2 = dm3Var.a;
+                                    int i5 = dm3Var.b;
+                                    int i6 = dm3Var.c;
+                                    int i7 = dm3Var.d;
+                                    int i8 = dm3Var.e;
+                                    View view2 = yc9Var2.a;
+                                    int i9 = i7 - i5;
+                                    int i10 = i8 - i6;
+                                    if (i9 != 0) {
+                                        view2.animate().translationX(0.0f);
+                                    }
+                                    if (i10 != 0) {
+                                        view2.animate().translationY(0.0f);
+                                    }
+                                    if (i6 > i8) {
+                                        xi3Var.C = i6 - i8;
+                                    } else {
+                                        xi3Var.B = i10;
+                                    }
+                                    tg3 tg3Var3 = xi3Var.z;
+                                    if (tg3Var3 != null) {
+                                        if (xi3Var.B != Integer.MAX_VALUE) {
+                                            int measuredHeight3 = tg3Var3.getMeasuredHeight();
+                                            int i11 = xi3Var.B;
+                                            xi3Var.C = measuredHeight3 - i11;
+                                            xi3Var.z.setTopClip(i11);
+                                            xi3Var.z.setBottomClip(xi3Var.C);
+                                        } else if (xi3Var.C != Integer.MAX_VALUE) {
+                                            int measuredHeight4 = tg3Var3.getMeasuredHeight() - xi3Var.C;
+                                            xi3Var.B = measuredHeight4;
+                                            xi3Var.z.setTopClip(measuredHeight4);
+                                            xi3Var.z.setBottomClip(xi3Var.C);
+                                        }
+                                    }
+                                    ViewPropertyAnimator animate2 = view2.animate();
+                                    xi3Var.w.add(yc9Var2);
+                                    animate2.setDuration(180L).setStartDelay(0L).setListener(new bd3(xi3Var, yc9Var2, i9, view2, i10, animate2, (byte) 1)).start();
+                                }
+                            }
+                        default:
+                            int size3 = arrayList7.size();
+                            int i12 = 0;
+                            while (true) {
+                                xi3 xi3Var2 = this.b;
+                                if (i12 >= size3) {
+                                    arrayList7.clear();
+                                    xi3Var2.u.remove(arrayList7);
+                                    break;
+                                } else {
+                                    Object obj3 = arrayList7.get(i12);
+                                    i12++;
+                                    cm3 cm3Var = (cm3) obj3;
+                                    ArrayList arrayList8 = xi3Var2.y;
+                                    yc9 yc9Var3 = cm3Var.a;
+                                    yc9 yc9Var4 = cm3Var.b;
+                                    if (yc9Var3 != null && yc9Var4 != null) {
+                                        AnimatorSet animatorSet = new AnimatorSet();
+                                        animatorSet.setDuration(j4);
+                                        View view3 = yc9Var3.a;
+                                        Property property = View.ALPHA;
+                                        animatorSet.playTogether(ObjectAnimator.ofFloat(view3, (Property<View, Float>) property, 0.0f), ObjectAnimator.ofFloat(yc9Var4.a, (Property<View, Float>) property, 1.0f));
+                                        arrayList8.add(cm3Var.a);
+                                        arrayList8.add(cm3Var.b);
+                                        animatorSet.addListener(new o12(xi3Var2, cm3Var, yc9Var3, animatorSet, (byte) 2));
+                                        animatorSet.start();
+                                    }
+                                    j4 = 180;
+                                }
+                            }
+                            break;
+                    }
+                }
+            }.run();
         }
-        fk3 fk3Var8 = this.U;
-        fk3Var8.a.E1(fk3Var8.G, f, false);
-        this.U.a.setClipChildren(false);
-        this.U.a.F0();
-        gk3Var.Y2();
-        gk3Var.p5();
+        if (!isEmpty3) {
+            final ArrayList arrayList7 = new ArrayList(arrayList4);
+            this.u.add(arrayList7);
+            arrayList4.clear();
+            final byte b3 = 1;
+            new Runnable(this) { // from class: yl3
+                public final /* synthetic */ xi3 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // java.lang.Runnable
+                public final void run() {
+                    byte b32 = b3;
+                    long j4 = 180;
+                    ArrayList arrayList72 = arrayList7;
+                    switch (b32) {
+                        case 0:
+                            int size2 = arrayList72.size();
+                            int i4 = 0;
+                            while (true) {
+                                xi3 xi3Var = this.b;
+                                if (i4 >= size2) {
+                                    arrayList72.clear();
+                                    xi3Var.t.remove(arrayList72);
+                                    break;
+                                } else {
+                                    Object obj2 = arrayList72.get(i4);
+                                    i4++;
+                                    dm3 dm3Var = (dm3) obj2;
+                                    yc9 yc9Var2 = dm3Var.a;
+                                    int i5 = dm3Var.b;
+                                    int i6 = dm3Var.c;
+                                    int i7 = dm3Var.d;
+                                    int i8 = dm3Var.e;
+                                    View view2 = yc9Var2.a;
+                                    int i9 = i7 - i5;
+                                    int i10 = i8 - i6;
+                                    if (i9 != 0) {
+                                        view2.animate().translationX(0.0f);
+                                    }
+                                    if (i10 != 0) {
+                                        view2.animate().translationY(0.0f);
+                                    }
+                                    if (i6 > i8) {
+                                        xi3Var.C = i6 - i8;
+                                    } else {
+                                        xi3Var.B = i10;
+                                    }
+                                    tg3 tg3Var3 = xi3Var.z;
+                                    if (tg3Var3 != null) {
+                                        if (xi3Var.B != Integer.MAX_VALUE) {
+                                            int measuredHeight3 = tg3Var3.getMeasuredHeight();
+                                            int i11 = xi3Var.B;
+                                            xi3Var.C = measuredHeight3 - i11;
+                                            xi3Var.z.setTopClip(i11);
+                                            xi3Var.z.setBottomClip(xi3Var.C);
+                                        } else if (xi3Var.C != Integer.MAX_VALUE) {
+                                            int measuredHeight4 = tg3Var3.getMeasuredHeight() - xi3Var.C;
+                                            xi3Var.B = measuredHeight4;
+                                            xi3Var.z.setTopClip(measuredHeight4);
+                                            xi3Var.z.setBottomClip(xi3Var.C);
+                                        }
+                                    }
+                                    ViewPropertyAnimator animate2 = view2.animate();
+                                    xi3Var.w.add(yc9Var2);
+                                    animate2.setDuration(180L).setStartDelay(0L).setListener(new bd3(xi3Var, yc9Var2, i9, view2, i10, animate2, (byte) 1)).start();
+                                }
+                            }
+                        default:
+                            int size3 = arrayList72.size();
+                            int i12 = 0;
+                            while (true) {
+                                xi3 xi3Var2 = this.b;
+                                if (i12 >= size3) {
+                                    arrayList72.clear();
+                                    xi3Var2.u.remove(arrayList72);
+                                    break;
+                                } else {
+                                    Object obj3 = arrayList72.get(i12);
+                                    i12++;
+                                    cm3 cm3Var = (cm3) obj3;
+                                    ArrayList arrayList8 = xi3Var2.y;
+                                    yc9 yc9Var3 = cm3Var.a;
+                                    yc9 yc9Var4 = cm3Var.b;
+                                    if (yc9Var3 != null && yc9Var4 != null) {
+                                        AnimatorSet animatorSet = new AnimatorSet();
+                                        animatorSet.setDuration(j4);
+                                        View view3 = yc9Var3.a;
+                                        Property property = View.ALPHA;
+                                        animatorSet.playTogether(ObjectAnimator.ofFloat(view3, (Property<View, Float>) property, 0.0f), ObjectAnimator.ofFloat(yc9Var4.a, (Property<View, Float>) property, 1.0f));
+                                        arrayList8.add(cm3Var.a);
+                                        arrayList8.add(cm3Var.b);
+                                        animatorSet.addListener(new o12(xi3Var2, cm3Var, yc9Var3, animatorSet, (byte) 2));
+                                        animatorSet.start();
+                                    }
+                                    j4 = 180;
+                                }
+                            }
+                            break;
+                    }
+                }
+            }.run();
+        }
+        if (!isEmpty4) {
+            final ArrayList arrayList8 = new ArrayList(arrayList5);
+            this.s.add(arrayList8);
+            arrayList5.clear();
+            new Runnable(arrayList8, j3) { // from class: zl3
+                public final /* synthetic */ ArrayList b;
+                public final /* synthetic */ short c;
+
+                /* JADX WARN: Type inference failed for: r1v1, types: [int, short] */
+                {
+                    this.c = (int) j3;
+                }
+
+                @Override // java.lang.Runnable
+                public final void run() {
+                    long j4 = this.c;
+                    ArrayList arrayList9 = this.b;
+                    int size2 = arrayList9.size();
+                    int i4 = 0;
+                    while (true) {
+                        xi3 xi3Var = xi3.this;
+                        if (i4 >= size2) {
+                            arrayList9.clear();
+                            xi3Var.s.remove(arrayList9);
+                            return;
+                        }
+                        Object obj2 = arrayList9.get(i4);
+                        i4++;
+                        yc9 yc9Var2 = (yc9) obj2;
+                        View view2 = yc9Var2.a;
+                        xi3Var.v.add(yc9Var2);
+                        ViewPropertyAnimator animate2 = view2.animate();
+                        animate2.alpha(1.0f).setDuration(180L).setStartDelay(j4).setListener(new bm3(xi3Var, yc9Var2, view2, animate2)).start();
+                    }
+                }
+            }.run();
+        }
+        this.A = false;
     }
 
-    @Override // hq9
-    public final boolean getOccupyStatusbar() {
-        a aVar;
-        a aVar2;
-        gk3 gk3Var = this.a0;
-        aVar = ((e) gk3Var).actionBar;
-        if (aVar == null) {
+    @Override // bra
+    public final void p(yc9 yc9Var) {
+        E(yc9Var);
+        View view = yc9Var.a;
+        if (!(view instanceof tg3)) {
+            view.setAlpha(0.0f);
+        }
+        ArrayList arrayList = this.p;
+        arrayList.add(yc9Var);
+        if (arrayList.size() > 2) {
+            for (int i = 0; i < arrayList.size(); i++) {
+                ((yc9) arrayList.get(i)).a.setAlpha(0.0f);
+                if (((yc9) arrayList.get(i)).a instanceof tg3) {
+                    ((tg3) ((yc9) arrayList.get(i)).a).setMoving(true);
+                }
+            }
+        }
+    }
+
+    @Override // bra
+    public final boolean q(yc9 yc9Var, yc9 yc9Var2, c59 c59Var, int i, int i2, int i3, int i4) {
+        View view = yc9Var.a;
+        if (!(view instanceof tg3)) {
             return false;
         }
-        aVar2 = ((e) gk3Var).actionBar;
-        return aVar2.getOccupyStatusBar();
+        E(yc9Var);
+        E(yc9Var2);
+        View view2 = yc9Var2.a;
+        view.setAlpha(1.0f);
+        view2.setAlpha(0.0f);
+        view2.setTranslationX(0.0f);
+        cm3 cm3Var = new cm3();
+        cm3Var.a = yc9Var;
+        cm3Var.b = yc9Var2;
+        cm3Var.c = i;
+        cm3Var.d = i2;
+        cm3Var.e = i3;
+        cm3Var.f = i4;
+        this.r.add(cm3Var);
+        return true;
     }
 
-    @Override // hq9
-    public final void setOpenProgress(float f) {
-        a aVar;
-        a aVar2;
-        ck3 ck3Var;
-        a aVar3;
-        a aVar4;
-        a aVar5;
-        a aVar6;
-        boolean z = f > 0.0f;
-        if (this.T != z) {
-            this.T = z;
+    @Override // bra
+    public final boolean r(yc9 yc9Var, c59 c59Var, int i, int i2, int i3, int i4) {
+        View view = yc9Var.a;
+        int translationX = i + ((int) view.getTranslationX());
+        View view2 = yc9Var.a;
+        int translationY = i2 + ((int) view2.getTranslationY());
+        E(yc9Var);
+        int i5 = i4 - translationY;
+        if (i3 - translationX != 0) {
+            view.setTranslationX(-r1);
+        } else if (i5 == 0) {
+            v(yc9Var);
+            return false;
         }
-        gk3 gk3Var = this.a0;
-        View view = gk3Var.fragmentView;
-        if (view != null) {
-            view.invalidate();
+        if (i5 != 0) {
+            view.setTranslationY(-i5);
         }
-        aVar = ((e) gk3Var).actionBar;
-        if (aVar.getTitleTextView() != null) {
-            aVar4 = ((e) gk3Var).actionBar;
-            aVar4.getTitleTextView().setAlpha(1.0f - f);
-            aVar5 = ((e) gk3Var).actionBar;
-            if (aVar5.getTitleTextView().getAlpha() > 0.0f) {
-                aVar6 = ((e) gk3Var).actionBar;
-                aVar6.getTitleTextView().setVisibility(0);
+        if (view2 instanceof tg3) {
+            ((tg3) view2).setMoving(true);
+        } else if (view2 instanceof il3) {
+            ((il3) view2).a = true;
+        }
+        dm3 dm3Var = new dm3();
+        dm3Var.a = yc9Var;
+        dm3Var.b = translationX;
+        dm3Var.c = translationY;
+        dm3Var.d = i3;
+        dm3Var.e = i4;
+        this.q.add(dm3Var);
+        return true;
+    }
+
+    @Override // bra
+    public final void s(yc9 yc9Var, c59 c59Var) {
+        E(yc9Var);
+        this.o.add(yc9Var);
+        if (this.A) {
+            return;
+        }
+        tg3 tg3Var = null;
+        int i = 0;
+        while (true) {
+            uk3 uk3Var = this.D;
+            if (i >= uk3Var.getChildCount()) {
+                break;
+            }
+            View childAt = uk3Var.getChildAt(i);
+            if (childAt.getTop() > Integer.MIN_VALUE && (childAt instanceof tg3)) {
+                tg3Var = (tg3) childAt;
+            }
+            i++;
+        }
+        if (yc9Var.a == tg3Var) {
+            this.z = tg3Var;
+        }
+    }
+
+    @Override // bra
+    public final void y() {
+        xk3 xk3Var = this.E;
+        if (xk3Var.c.K0() == 0) {
+            View m = xk3Var.c.m(0);
+            if (m != null) {
+                m.invalidate();
+            }
+            if (xk3Var.w == 2) {
+                xk3Var.w = (byte) 1;
+            }
+            cj3 cj3Var = xk3Var.n;
+            if (cj3Var != null) {
+                cj3Var.b();
             }
         }
-        aVar2 = ((e) gk3Var).actionBar;
-        if (aVar2.getBackButton() != null) {
-            aVar3 = ((e) gk3Var).actionBar;
-            aVar3.getBackButton().setAlpha(f != 1.0f ? 1.0f : 0.0f);
-        }
-        if (gk3Var.Y2 != 0 || gk3Var.a3 != 0) {
-            Paint paint = gk3Var.h1;
-            int i = xrb.d6;
-            paint.setColor(fn2.f(f, gk3Var.getThemedColor(i), gk3Var.getThemedColor(i)));
-        }
-        fk3 fk3Var = this.U;
-        if (fk3Var != null) {
-            fk3Var.a.setOpenRightFragmentProgress(f);
-        }
-        gk3Var.X2();
-        gk3Var.c3();
-        gk3Var.P2();
-        gk3Var.Z2();
-        fk3 fk3Var2 = gk3Var.f0[0];
-        if (fk3Var2 != null && (ck3Var = fk3Var2.a) != null) {
-            ck3Var.requestLayout();
-        }
-        View view2 = gk3Var.fragmentView;
-        if (view2 != null) {
-            view2.invalidate();
+    }
+
+    public final void z(ArrayList arrayList) {
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            ((yc9) arrayList.get(size)).a.animate().cancel();
         }
     }
 }

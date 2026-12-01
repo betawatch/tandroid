@@ -1,34 +1,34 @@
 // default package
 
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.OnSuccessListener;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import android.content.Context;
+import android.hardware.fingerprint.FingerprintManager;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class dk4 implements OnSuccessListener, OnFailureListener {
-    public final /* synthetic */ lk3 a;
-
-    public /* synthetic */ dk4(lk3 lk3Var) {
-        this.a = lk3Var;
-    }
-
-    @Override // com.google.android.gms.tasks.OnFailureListener
-    public final void onFailure(Exception exc) {
-        ed4.g(exc, true);
-        this.a.a(Collections.EMPTY_LIST);
-    }
-
-    @Override // com.google.android.gms.tasks.OnSuccessListener
-    public final void onSuccess(Object obj) {
-        ArrayList arrayList = new ArrayList();
-        for (uhc uhcVar : (List) obj) {
-            if (uhcVar.c == 1) {
-                arrayList.add(uhcVar);
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public abstract class dk4 {
+    public static boolean a(Context context) {
+        try {
+            FingerprintManager fingerprintManager = (FingerprintManager) context.getSystemService("fingerprint");
+            if (fingerprintManager == null) {
+                return false;
             }
+            return fingerprintManager.hasEnrolledFingerprints();
+        } catch (Exception e) {
+            ae4.g(e, true);
+            return false;
         }
-        this.a.a(arrayList);
+    }
+
+    public static boolean b(Context context) {
+        try {
+            FingerprintManager fingerprintManager = (FingerprintManager) context.getSystemService("fingerprint");
+            if (fingerprintManager == null) {
+                return false;
+            }
+            return fingerprintManager.isHardwareDetected();
+        } catch (Exception e) {
+            ae4.g(e, true);
+            return false;
+        }
     }
 }

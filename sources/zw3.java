@@ -1,537 +1,659 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.util.SparseIntArray;
-import android.view.View;
-import android.view.ViewGroup;
+import android.content.SharedPreferences;
+import android.graphics.Bitmap;
+import android.graphics.Paint;
+import android.os.Build;
+import android.text.Spannable;
+import android.text.TextUtils;
 import android.widget.TextView;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
-import java.util.HashSet;
+import java.util.Iterator;
 import java.util.Map;
-import org.telegram.messenger.beta.R;
+import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class zw3 extends xa9 {
-    public final TLRPC.TL_inputStickerSetShortName F;
-    public TLRPC.TL_messages_stickerSet G;
-    public TLRPC.TL_messages_stickerSet H;
-    public String I;
-    public String J;
-    public String[] K;
-    public int L;
-    public final /* synthetic */ ax3 O;
-    public int c;
-    public boolean x;
-    public final HashMap d = new HashMap();
-    public final HashMap e = new HashMap();
-    public final HashMap f = new HashMap();
-    public final ArrayList h = new ArrayList();
-    public final ArrayList n = new ArrayList();
-    public final ArrayList r = new ArrayList();
-    public final ArrayList s = new ArrayList();
-    public final ArrayList w = new ArrayList();
-    public int y = 0;
-    public final SparseIntArray E = new SparseIntArray();
-    public final HashSet M = new HashSet();
-    public final xw3 N = new xw3((Object) this, (byte) 0);
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public abstract class zw3 {
+    public static final HashMap a = new HashMap();
+    public static final int b;
+    public static final int c;
+    public static final Paint d;
+    public static final int[] e;
+    public static final Bitmap[][] f;
+    public static final boolean[][] g;
+    public static final HashMap h;
+    public static final ArrayList i;
+    public static final HashMap j;
+    public static boolean k;
+    public static final pn3 l;
+    public static float m;
+    public static boolean n;
+    public static final String[] o;
 
-    public zw3(ax3 ax3Var) {
-        this.O = ax3Var;
-        TLRPC.TL_inputStickerSetShortName tL_inputStickerSetShortName = new TLRPC.TL_inputStickerSetShortName();
-        this.F = tL_inputStickerSetShortName;
-        tL_inputStickerSetShortName.short_name = "StaticEmoji";
+    static {
+        String[][] strArr = ty3.i;
+        e = new int[]{strArr[0].length, strArr[1].length, strArr[2].length, strArr[3].length, strArr[4].length, strArr[5].length, strArr[6].length, strArr[7].length};
+        f = new Bitmap[8][];
+        g = new boolean[8][];
+        h = new HashMap();
+        i = new ArrayList();
+        j = new HashMap();
+        l = new pn3((byte) 6);
+        n = true;
+        o = new String[]{"😂", "😘", "❤", "😍", "😊", "😁", "👍", "☺", "😔", "😄", "😭", "💋", "😒", "😳", "😜", "🙈", "😉", "😃", "😢", "😝", "😱", "😡", "😏", "😞", "😅", "😚", "🙊", "😌", "😀", "😋", "😆", "👌", "😐", "😕"};
+        b = gl.M(20.0f);
+        c = gl.M(gl.P1() ? 40.0f : 34.0f);
+        int i2 = 0;
+        while (true) {
+            Bitmap[][] bitmapArr = f;
+            if (i2 >= bitmapArr.length) {
+                break;
+            }
+            int i3 = e[i2];
+            bitmapArr[i2] = new Bitmap[i3];
+            g[i2] = new boolean[i3];
+            i2++;
+        }
+        int i4 = 0;
+        while (true) {
+            char[] cArr = ty3.a;
+            if (i4 >= 8) {
+                Paint paint = new Paint();
+                d = paint;
+                paint.setColor(0);
+                return;
+            }
+            int i5 = 0;
+            while (true) {
+                String[] strArr2 = ty3.i[i4];
+                if (i5 < strArr2.length) {
+                    HashMap hashMap = a;
+                    String str = strArr2[i5];
+                    uw3 uw3Var = new uw3();
+                    uw3Var.a = (byte) i4;
+                    uw3Var.b = (short) i5;
+                    hashMap.put(str, uw3Var);
+                    i5++;
+                }
+            }
+            i4++;
+        }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:79:0x02e6  */
+    public static void a(String str) {
+        HashMap hashMap = h;
+        Integer num = (Integer) hashMap.get(str);
+        if (num == null) {
+            num = 0;
+        }
+        if (num.intValue() == 0 && hashMap.size() >= 48) {
+            ArrayList arrayList = i;
+            hashMap.remove((String) m00.g(1, arrayList));
+            arrayList.set(arrayList.size() - 1, str);
+        }
+        hashMap.put(str, Integer.valueOf(num.intValue() + 1));
+    }
+
+    public static boolean b(CharSequence charSequence) {
+        return charSequence != null && charSequence.length() > 2 && charSequence.charAt(charSequence.length() - 2) == 8205 && charSequence.charAt(charSequence.length() - 1) == 10145;
+    }
+
+    public static String c(String str) {
+        int length = str.length();
+        int i2 = 0;
+        while (i2 < length) {
+            char charAt = str.charAt(i2);
+            if (charAt < 55356 || charAt > 55358) {
+                if (charAt == 8419) {
+                    break;
+                }
+                if (charAt >= 8252 && charAt <= 12953 && ty3.j.containsKey(Character.valueOf(charAt))) {
+                    i2++;
+                    str = str.substring(0, i2) + "️" + str.substring(i2);
+                    length++;
+                }
+            } else if (charAt != 55356 || i2 >= length - 1) {
+                i2++;
+            } else {
+                int i3 = i2 + 1;
+                char charAt2 = str.charAt(i3);
+                if (charAt2 == 56879 || charAt2 == 56324 || charAt2 == 56858 || charAt2 == 56703) {
+                    i2 += 2;
+                    str = str.substring(0, i2) + "️" + str.substring(i2);
+                    length++;
+                } else {
+                    i2 = i3;
+                }
+            }
+            i2++;
+        }
+        return str;
+    }
+
+    public static boolean d(CharSequence charSequence) {
+        int[] iArr = new int[1];
+        j(charSequence, iArr);
+        return iArr[0] > 0;
+    }
+
+    public static uw3 e(CharSequence charSequence) {
+        CharSequence charSequence2;
+        if (b(charSequence)) {
+            charSequence = charSequence.subSequence(0, charSequence.length() - 2);
+        }
+        HashMap hashMap = a;
+        uw3 uw3Var = (uw3) hashMap.get(charSequence);
+        return (uw3Var != null || (charSequence2 = (CharSequence) ty3.n.get(charSequence)) == null) ? uw3Var : (uw3) hashMap.get(charSequence2);
+    }
+
+    public static vw3 f(String str) {
+        CharSequence charSequence;
+        vw3 a2 = ms2.a(str, null, null);
+        if (a2 != null) {
+            int i2 = b;
+            a2.setBounds(0, 0, i2, i2);
+        } else {
+            a2 = null;
+        }
+        if (a2 == null) {
+            a2 = g(str);
+        }
+        if (a2 == null && (charSequence = (CharSequence) ty3.n.get(str)) != null) {
+            a2 = g(charSequence);
+        }
+        if (a2 == null) {
+            return null;
+        }
+        int i3 = c;
+        a2.setBounds(0, 0, i3, i3);
+        a2.a = true;
+        return a2;
+    }
+
+    public static vw3 g(CharSequence charSequence) {
+        ks2 a2;
+        uw3 e2 = e(charSequence);
+        int i2 = b;
+        if (e2 == null) {
+            if (charSequence == null || (a2 = ms2.a(charSequence.toString(), null, null)) == null) {
+                return null;
+            }
+            a2.setBounds(0, 0, i2, i2);
+            return a2;
+        }
+        boolean b2 = b(charSequence);
+        yw3 yw3Var = new yw3();
+        yw3Var.c = e2;
+        yw3Var.d = b2;
+        yw3Var.setBounds(0, 0, i2, i2);
+        return yw3Var;
+    }
+
+    public static boolean h(CharSequence charSequence) {
+        CharSequence charSequence2;
+        if (TextUtils.isEmpty(charSequence)) {
+            return false;
+        }
+        HashMap hashMap = a;
+        uw3 uw3Var = (uw3) hashMap.get(charSequence);
+        if (uw3Var == null && (charSequence2 = (CharSequence) ty3.n.get(charSequence)) != null) {
+            uw3Var = (uw3) hashMap.get(charSequence2);
+        }
+        return uw3Var != null;
+    }
+
+    public static void i(final byte b2, final short s) {
+        if (f[b2][s] == null) {
+            boolean[] zArr = g[b2];
+            if (zArr[s]) {
+                return;
+            }
+            zArr[s] = true;
+            Utilities.e.c(new Runnable() { // from class: tw3
+                @Override // java.lang.Runnable
+                public final void run() {
+                    Bitmap bitmap;
+                    byte b3 = b2;
+                    short s2 = s;
+                    try {
+                        bitmap = az3.a.h(b3, s2);
+                    } catch (Exception e2) {
+                        ae4.g(e2, true);
+                        bitmap = null;
+                    }
+                    if (bitmap != null) {
+                        zw3.f[b3][s2] = bitmap;
+                        pn3 pn3Var = zw3.l;
+                        gl.r(pn3Var);
+                        gl.d3(pn3Var);
+                    }
+                    zw3.g[b3][s2] = false;
+                }
+            });
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:108:0x024a  */
+    /* JADX WARN: Removed duplicated region for block: B:118:0x027c A[SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:36:0x01a0 A[Catch: Exception -> 0x0284, TryCatch #0 {Exception -> 0x0284, blocks: (B:9:0x002c, B:24:0x011d, B:36:0x01a0, B:38:0x01a4, B:42:0x01b1, B:44:0x01b7, B:46:0x020c, B:63:0x01df, B:65:0x01e3, B:79:0x01f8, B:81:0x01fc, B:96:0x0217, B:98:0x021f, B:100:0x0223, B:102:0x022e, B:106:0x023c, B:109:0x024c, B:111:0x0256, B:113:0x0259, B:114:0x0273, B:120:0x0148, B:122:0x014f, B:124:0x015b, B:128:0x016b, B:130:0x0171, B:131:0x0178, B:133:0x0180, B:134:0x0187, B:136:0x0191, B:163:0x0076, B:209:0x00d6), top: B:8:0x002c }] */
+    /* JADX WARN: Removed duplicated region for block: B:95:0x0215 A[ADDED_TO_REGION] */
+    /* JADX WARN: Removed duplicated region for block: B:98:0x021f A[Catch: Exception -> 0x0284, TryCatch #0 {Exception -> 0x0284, blocks: (B:9:0x002c, B:24:0x011d, B:36:0x01a0, B:38:0x01a4, B:42:0x01b1, B:44:0x01b7, B:46:0x020c, B:63:0x01df, B:65:0x01e3, B:79:0x01f8, B:81:0x01fc, B:96:0x0217, B:98:0x021f, B:100:0x0223, B:102:0x022e, B:106:0x023c, B:109:0x024c, B:111:0x0256, B:113:0x0259, B:114:0x0273, B:120:0x0148, B:122:0x014f, B:124:0x015b, B:128:0x016b, B:130:0x0171, B:131:0x0178, B:133:0x0180, B:134:0x0187, B:136:0x0191, B:163:0x0076, B:209:0x00d6), top: B:8:0x002c }] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void D(String str) {
-        ww3 ww3Var;
-        ax3 ax3Var;
-        TLRPC.TL_messages_stickerSet n0;
-        int i;
-        ax3 ax3Var2;
-        ww3 ww3Var2;
-        lx3 lx3Var;
-        ArrayList arrayList;
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet;
-        ArrayList arrayList2;
+    public static ArrayList j(CharSequence charSequence, int[] iArr) {
+        boolean z;
+        boolean z2;
+        char charAt;
+        boolean z3;
         int i2;
-        ww3 ww3Var3;
-        ArrayList arrayList3;
-        SparseIntArray sparseIntArray;
-        this.I = str;
-        ax3 ax3Var3 = this.O;
-        ww3 ww3Var4 = ax3Var3.e;
-        lx3 lx3Var2 = ax3Var3.s;
-        xw3 xw3Var = this.N;
-        int i3 = 1;
-        if (str != null) {
-            ax3Var3.f.c(true);
-            ww3Var4.n(false);
-            hl.r(xw3Var);
-            hl.e3(xw3Var, 100L);
-            return;
-        }
-        ww3Var4.n(true);
-        hl.r(xw3Var);
-        int i4 = lx3.C1;
-        qu6 d0 = qu6.d0(lx3Var2.a);
-        this.y = 0;
-        ArrayList arrayList4 = this.s;
-        arrayList4.clear();
-        this.w.clear();
-        SparseIntArray sparseIntArray2 = this.E;
-        sparseIntArray2.clear();
-        ArrayList arrayList5 = this.n;
-        arrayList5.clear();
-        ArrayList arrayList6 = this.h;
-        arrayList6.clear();
-        HashMap hashMap = this.f;
-        hashMap.clear();
-        this.y++;
-        boolean z = false;
-        arrayList4.add(null);
-        ArrayList arrayList7 = this.r;
-        arrayList7.clear();
-        if (ax3Var3.a == 1) {
-            if (lx3Var2.A1 != null && (lx3Var2.F0(0) || lx3Var2.F0(1) || lx3Var2.F0(2) || lx3Var2.F0(3) || lx3Var2.F0(4))) {
-                arrayList4.add(lx3Var2.n1);
-                this.y++;
-            }
-            ArrayList<TLRPC.Document> j0 = d0.j0(2, false);
-            if (!j0.isEmpty()) {
-                TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = this.G;
-                if (tL_messages_stickerSet2 == null) {
-                    tL_messages_stickerSet2 = new TLRPC.TL_messages_stickerSet();
-                    this.G = tL_messages_stickerSet2;
-                }
-                tL_messages_stickerSet2.documents = j0;
-                tL_messages_stickerSet2.set = new TLRPC.TL_stickerSet();
-                this.G.set.title = xd6.M0(2131750798, null);
-                arrayList5.add(this.G);
-            }
-            ArrayList<TLRPC.Document> j02 = d0.j0(0, false);
-            if (!j02.isEmpty()) {
-                TLRPC.TL_messages_stickerSet tL_messages_stickerSet3 = this.H;
-                if (tL_messages_stickerSet3 == null) {
-                    tL_messages_stickerSet3 = new TLRPC.TL_messages_stickerSet();
-                    this.H = tL_messages_stickerSet3;
-                }
-                tL_messages_stickerSet3.documents = j02;
-                if (lx3Var2.z1 != null) {
-                    j02.add(0, lx3Var2.o1);
-                }
-                this.H.set = new TLRPC.TL_stickerSet();
-                this.H.set.title = xd6.M0(2131746083, null);
-                arrayList5.add(this.H);
-            }
-        }
-        arrayList5.addAll(d0.t0(ax3Var3.a == 0 ? 5 : 0));
-        int i5 = 0;
-        while (i5 < arrayList5.size()) {
-            TLRPC.TL_messages_stickerSet tL_messages_stickerSet4 = (TLRPC.TL_messages_stickerSet) arrayList5.get(i5);
-            sparseIntArray2.put(this.y, i5);
-            arrayList4.add(z);
-            this.y += i3;
-            arrayList4.addAll(tL_messages_stickerSet4.documents);
-            this.y = tL_messages_stickerSet4.documents.size() + this.y;
-            String str2 = tL_messages_stickerSet4 == this.H ? "recent" : tL_messages_stickerSet4 == this.G ? "fav" : tL_messages_stickerSet4;
-            int i6 = 0;
-            while (i6 < tL_messages_stickerSet4.documents.size()) {
-                hashMap.put(Long.valueOf(tL_messages_stickerSet4.documents.get(i6).id), str2);
-                i6++;
-                sparseIntArray2 = sparseIntArray2;
-            }
-            SparseIntArray sparseIntArray3 = sparseIntArray2;
-            o14 o14Var = new o14();
-            o14Var.c = tL_messages_stickerSet4.documents;
-            o14Var.b = tL_messages_stickerSet4.set;
-            o14Var.f = true;
-            o14Var.g = false;
-            o14Var.h = true;
-            o14Var.e = true;
-            if (tL_messages_stickerSet4 == this.G) {
-                o14Var.j = R.drawable.emoji_tabs_faves;
-            } else if (tL_messages_stickerSet4 == this.H) {
-                o14Var.j = R.drawable.msg_emoji_recent;
-            }
-            arrayList7.add(o14Var);
-            arrayList6.add(tL_messages_stickerSet4);
-            i5++;
-            sparseIntArray2 = sparseIntArray3;
-            i3 = 1;
-            z = false;
-        }
-        SparseIntArray sparseIntArray4 = sparseIntArray2;
-        if (ax3Var3.a == 0) {
-            ArrayList arrayList8 = d0.t0[1];
-            if (arrayList8 != null) {
-                int i7 = 0;
-                while (i7 < arrayList8.size()) {
-                    TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) arrayList8.get(i7);
-                    if (!(stickerSetCovered instanceof TLRPC.TL_stickerSetNoCovered)) {
-                        if (stickerSetCovered instanceof TLRPC.TL_stickerSetFullCovered) {
-                            TLRPC.TL_messages_stickerSet tL_messages_stickerSet5 = new TLRPC.TL_messages_stickerSet();
-                            TLRPC.StickerSet stickerSet = stickerSetCovered.set;
-                            tL_messages_stickerSet5.set = stickerSet;
-                            tL_messages_stickerSet5.documents = ((TLRPC.TL_stickerSetFullCovered) stickerSetCovered).documents;
-                            ArrayList arrayList9 = arrayList8;
-                            i = i7;
-                            Long valueOf = Long.valueOf(stickerSet.id);
-                            HashMap hashMap2 = this.e;
-                            ArrayList<TLRPC.TL_stickerPack> arrayList10 = (ArrayList) hashMap2.get(valueOf);
-                            tL_messages_stickerSet5.packs = arrayList10;
-                            if (arrayList10 == null) {
-                                HashMap hashMap3 = new HashMap();
-                                lx3Var = lx3Var2;
-                                int i8 = 0;
-                                while (i8 < tL_messages_stickerSet5.documents.size()) {
-                                    TLRPC.Document document = tL_messages_stickerSet5.documents.get(i8);
-                                    if (document == null) {
-                                        ww3Var3 = ww3Var4;
-                                        arrayList2 = arrayList9;
-                                        i2 = i8;
-                                    } else {
-                                        arrayList2 = arrayList9;
-                                        i2 = i8;
-                                        ArrayList j = bw3.j(a77.V(document, null, null), null);
-                                        ww3Var3 = ww3Var4;
-                                        int i9 = 0;
-                                        while (i9 < j.size()) {
-                                            String charSequence = ((zv3) j.get(i9)).c.toString();
-                                            ArrayList arrayList11 = (ArrayList) hashMap3.get(charSequence);
-                                            ArrayList arrayList12 = j;
-                                            if (arrayList11 == null) {
-                                                arrayList3 = new ArrayList();
-                                                hashMap3.put(charSequence, arrayList3);
-                                            } else {
-                                                arrayList3 = arrayList11;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        char charAt2;
+        int i8;
+        int i9;
+        ArrayList arrayList = new ArrayList();
+        if (charSequence != null && charSequence.length() > 0) {
+            StringBuilder sb = new StringBuilder(16);
+            int length = charSequence.length();
+            int i10 = -1;
+            int[] iArr2 = iArr;
+            int i11 = -1;
+            int i12 = 0;
+            int i13 = 0;
+            long j2 = 0;
+            int i14 = 0;
+            boolean z4 = false;
+            boolean z5 = false;
+            while (i13 < length) {
+                try {
+                    char charAt3 = charSequence.charAt(i13);
+                    if ((charAt3 >= 55356 && charAt3 <= 55358) || (j2 != 0 && (j2 & (-4294967296L)) == 0 && (j2 & 65535) == 55356 && charAt3 >= 56806 && charAt3 <= 56831)) {
+                        if (i11 == i10) {
+                            i11 = i13;
+                        } else if (z4) {
+                            i11 = i13;
+                            i14 = 0;
+                            z4 = false;
+                        }
+                        try {
+                            sb.append(charAt3);
+                            i14++;
+                            j2 = (j2 << 16) | charAt3;
+                        } catch (Exception e2) {
+                            e = e2;
+                            z = true;
+                            ae4.g(e, z);
+                            if (iArr2 != null) {
+                                iArr2[0] = 0;
+                            }
+                            return arrayList;
+                        }
+                    } else if ((sb.length() > 0 && (charAt3 == 9792 || charAt3 == 9794 || charAt3 == 9877)) || (j2 > 0 && (61440 & charAt3) == 53248)) {
+                        sb.append(charAt3);
+                        i14++;
+                        z5 = true;
+                        j2 = 0;
+                    } else if (charAt3 == 8419) {
+                        if (i13 > 0 && (((charAt = charSequence.charAt(i12)) >= '0' && charAt <= '9') || charAt == '#' || charAt == '*')) {
+                            i14 = (i13 - i12) + 1;
+                            sb.append(charAt);
+                            sb.append(charAt3);
+                            z5 = true;
+                            i11 = i12;
+                            z4 = false;
+                        }
+                    } else if ((charAt3 == 169 || charAt3 == 174 || (charAt3 >= 8252 && charAt3 <= 12953)) && ty3.k.containsKey(Character.valueOf(charAt3))) {
+                        if (i11 == -1) {
+                            i11 = i13;
+                        } else if (z4) {
+                            i11 = i13;
+                            i14 = 0;
+                            z4 = false;
+                        }
+                        i14++;
+                        sb.append(charAt3);
+                        z5 = true;
+                    } else {
+                        if (i11 != -1) {
+                            sb.setLength(0);
+                            z2 = false;
+                            i11 = -1;
+                            i14 = 0;
+                            z4 = false;
+                            z5 = false;
+                        } else if (charAt3 != 65039 && charAt3 != '\n' && charAt3 != ' ' && charAt3 != '\t') {
+                            z2 = true;
+                        }
+                        if (z5 || (i9 = i13 + 2) >= length) {
+                            z3 = z2;
+                        } else {
+                            int i15 = i13 + 1;
+                            char charAt4 = charSequence.charAt(i15);
+                            z3 = z2;
+                            if (charAt4 == 55356) {
+                                char charAt5 = charSequence.charAt(i9);
+                                if (charAt5 >= 57339 && charAt5 <= 57343) {
+                                    sb.append(charSequence.subSequence(i15, i13 + 3));
+                                    i14 += 2;
+                                    i2 = i9;
+                                    i3 = i2;
+                                    i4 = 0;
+                                    while (i4 < 3) {
+                                        int i16 = i3 + 1;
+                                        if (i16 < length) {
+                                            char charAt6 = charSequence.charAt(i16);
+                                            i8 = i2;
+                                            if (i4 == 1) {
+                                                if (charAt6 == 8205 && sb.length() > 0) {
+                                                    sb.append(charAt6);
+                                                    i14++;
+                                                    i3 = i16;
+                                                    z5 = false;
+                                                    z3 = false;
+                                                }
+                                            } else if (charAt3 == '*' || charAt3 == '#' || (charAt3 >= '0' && charAt3 <= '9')) {
+                                                if (charAt6 >= 65024 && charAt6 <= 65039) {
+                                                    i14++;
+                                                    if (!z5) {
+                                                        z5 = i3 + 2 >= length;
+                                                    }
+                                                    i3 = i16;
+                                                    i11 = i8;
+                                                    z4 = true;
+                                                }
+                                            } else if (i11 != -1 && charAt6 >= 65024 && charAt6 <= 65039) {
+                                                i14++;
+                                                if (!z5) {
+                                                    z5 = i3 + 2 >= length;
+                                                }
+                                                i3 = i16;
                                             }
-                                            ax3 ax3Var4 = ax3Var3;
-                                            i9 = rse.c(i9, 1, document.id, arrayList3);
-                                            ax3Var3 = ax3Var4;
-                                            j = arrayList12;
-                                            document = document;
+                                        } else {
+                                            i8 = i2;
+                                        }
+                                        i4++;
+                                        i2 = i8;
+                                    }
+                                    int i17 = i2;
+                                    if (z3 && iArr2 != null) {
+                                        iArr2[0] = 0;
+                                        iArr2 = null;
+                                    }
+                                    if (z5 && (i6 = i3 + 2) < length) {
+                                        i7 = i3 + 1;
+                                        if (charSequence.charAt(i7) == 55356 && (charAt2 = charSequence.charAt(i6)) >= 57339 && charAt2 <= 57343) {
+                                            sb.append(charSequence.subSequence(i7, i3 + 3));
+                                            i14 += 2;
+                                            i3 = i6;
                                         }
                                     }
-                                    i8 = i2 + 1;
-                                    arrayList9 = arrayList2;
-                                    ww3Var4 = ww3Var3;
-                                    ax3Var3 = ax3Var3;
+                                    if (z5) {
+                                        if (iArr2 != null) {
+                                            iArr2[0] = iArr2[0] + 1;
+                                        }
+                                        if (i11 >= 0 && (i5 = i14 + i11) <= length) {
+                                            CharSequence subSequence = sb.subSequence(0, sb.length());
+                                            xw3 xw3Var = new xw3();
+                                            xw3Var.a = i11;
+                                            xw3Var.b = i5;
+                                            xw3Var.c = subSequence;
+                                            arrayList.add(xw3Var);
+                                        }
+                                        sb.setLength(0);
+                                        i11 = -1;
+                                        i14 = 0;
+                                        z4 = false;
+                                        z5 = false;
+                                    }
+                                    i13 = i3 + 1;
+                                    i12 = i17;
+                                    i10 = -1;
                                 }
-                                ax3Var2 = ax3Var3;
-                                ww3Var2 = ww3Var4;
-                                arrayList = arrayList9;
-                                tL_messages_stickerSet5.packs = new ArrayList<>();
-                                for (Map.Entry entry : hashMap3.entrySet()) {
-                                    TLRPC.TL_stickerPack tL_stickerPack = new TLRPC.TL_stickerPack();
-                                    tL_stickerPack.emoticon = (String) entry.getKey();
-                                    tL_stickerPack.documents = (ArrayList) entry.getValue();
-                                    tL_messages_stickerSet5.packs.add(tL_stickerPack);
-                                }
-                                hashMap2.put(Long.valueOf(tL_messages_stickerSet5.set.id), tL_messages_stickerSet5.packs);
-                            } else {
-                                ax3Var2 = ax3Var3;
-                                ww3Var2 = ww3Var4;
-                                lx3Var = lx3Var2;
-                                arrayList = arrayList9;
+                            } else if (sb.length() >= 2 && sb.charAt(0) == 55356 && sb.charAt(1) == 57332 && charAt4 == 56128) {
+                                do {
+                                    if (i15 < charSequence.length()) {
+                                        sb.append(charSequence.charAt(i15));
+                                    }
+                                    i13 = i15 + 1;
+                                    if (i13 < charSequence.length()) {
+                                        sb.append(charSequence.charAt(i13));
+                                    }
+                                    i14 += 2;
+                                    i15 += 2;
+                                    if (i15 >= charSequence.length()) {
+                                        break;
+                                    }
+                                } while (charSequence.charAt(i15) == 56128);
                             }
-                            tL_messages_stickerSet = tL_messages_stickerSet5;
-                            if (tL_messages_stickerSet.set != null) {
+                        }
+                        i2 = i13;
+                        i3 = i2;
+                        i4 = 0;
+                        while (i4 < 3) {
+                        }
+                        int i172 = i2;
+                        if (z3) {
+                            iArr2[0] = 0;
+                            iArr2 = null;
+                        }
+                        if (z5) {
+                            i7 = i3 + 1;
+                            if (charSequence.charAt(i7) == 55356) {
+                                sb.append(charSequence.subSequence(i7, i3 + 3));
+                                i14 += 2;
+                                i3 = i6;
                             }
-                            sparseIntArray = sparseIntArray4;
+                        }
+                        if (z5) {
+                        }
+                        i13 = i3 + 1;
+                        i12 = i172;
+                        i10 = -1;
+                    }
+                    z2 = false;
+                    if (z5) {
+                    }
+                    z3 = z2;
+                    i2 = i13;
+                    i3 = i2;
+                    i4 = 0;
+                    while (i4 < 3) {
+                    }
+                    int i1722 = i2;
+                    if (z3) {
+                    }
+                    if (z5) {
+                    }
+                    if (z5) {
+                    }
+                    i13 = i3 + 1;
+                    i12 = i1722;
+                    i10 = -1;
+                } catch (Exception e3) {
+                    e = e3;
+                    z = true;
+                }
+            }
+            if (iArr2 != null && sb.length() != 0) {
+                iArr2[0] = 0;
+            }
+        }
+        return arrayList;
+    }
+
+    public static void k(CharSequence charSequence) {
+        uw3 e2 = e(charSequence);
+        if (e2 != null) {
+            i(e2.a, e2.b);
+        }
+    }
+
+    public static CharSequence l(CharSequence charSequence, Paint.FontMetricsInt fontMetricsInt, boolean z) {
+        return m(charSequence, fontMetricsInt, z, null, 0);
+    }
+
+    public static CharSequence m(CharSequence charSequence, Paint.FontMetricsInt fontMetricsInt, boolean z, int[] iArr, int i2) {
+        return n(charSequence, fontMetricsInt, z, iArr, i2, 1.0f, 0);
+    }
+
+    public static CharSequence n(CharSequence charSequence, Paint.FontMetricsInt fontMetricsInt, boolean z, int[] iArr, int i2, float f2, int i3) {
+        int i4;
+        int i5;
+        if (vja.Q0 || charSequence == null || charSequence.length() == 0) {
+            return charSequence;
+        }
+        Spannable newSpannable = (z || !(charSequence instanceof Spannable)) ? Spannable.Factory.getInstance().newSpannable(charSequence) : (Spannable) charSequence;
+        ArrayList j2 = j(newSpannable, iArr);
+        if (j2.isEmpty()) {
+            return charSequence;
+        }
+        gm[] gmVarArr = (gm[]) newSpannable.getSpans(0, newSpannable.length(), gm.class);
+        zn2[] zn2VarArr = (zn2[]) newSpannable.getSpans(0, newSpannable.length(), zn2.class);
+        int i6 = (vja.o() >= 2 ? 100 : 50) - i3;
+        for (int i7 = 0; i7 < j2.size(); i7++) {
+            try {
+                xw3 xw3Var = (xw3) j2.get(i7);
+                if (gmVarArr != null && gmVarArr.length > 0) {
+                    for (gm gmVar : gmVarArr) {
+                        i5 = (gmVar != null && newSpannable.getSpanStart(gmVar) == xw3Var.a && newSpannable.getSpanEnd(gmVar) == xw3Var.b) ? 0 : i5 + 1;
+                    }
+                }
+                if (zn2VarArr != null && zn2VarArr.length > 0) {
+                    for (zn2 zn2Var : zn2VarArr) {
+                        i4 = (zn2Var != null && newSpannable.getSpanStart(zn2Var) == xw3Var.a && newSpannable.getSpanEnd(zn2Var) == xw3Var.b) ? 0 : i4 + 1;
+                    }
+                }
+                vw3 g2 = g(xw3Var.c);
+                if (g2 != null) {
+                    ww3 ww3Var = new ww3(g2, i2);
+                    ww3Var.b = 1.0f;
+                    ww3Var.c = gl.M(20.0f);
+                    ww3Var.a = fontMetricsInt;
+                    if (fontMetricsInt != null) {
+                        int abs = Math.abs(ww3Var.a.ascent) + Math.abs(fontMetricsInt.descent);
+                        ww3Var.c = abs;
+                        if (abs == 0) {
+                            ww3Var.c = gl.M(20.0f);
+                        }
+                    }
+                    CharSequence charSequence2 = xw3Var.c;
+                    ww3Var.d = charSequence2 == null ? null : charSequence2.toString();
+                    ww3Var.b = f2;
+                    newSpannable.setSpan(ww3Var, xw3Var.a, xw3Var.b, 33);
+                }
+            } catch (Exception e2) {
+                ae4.g(e2, true);
+            }
+            if (Build.VERSION.SDK_INT >= 29 && i7 + 1 >= i6) {
+                break;
+            }
+        }
+        return newSpannable;
+    }
+
+    public static CharSequence o(CharSequence charSequence, Paint.FontMetricsInt fontMetricsInt, int i2, Runnable runnable) {
+        TLRPC.Document document;
+        int i3;
+        if (vja.Q0 || charSequence == null || charSequence.length() == 0) {
+            return charSequence;
+        }
+        int i4 = bgc.t0;
+        TLRPC.TL_inputStickerSetShortName tL_inputStickerSetShortName = new TLRPC.TL_inputStickerSetShortName();
+        tL_inputStickerSetShortName.short_name = "RestrictedEmoji";
+        TLRPC.TL_messages_stickerSet m0 = ov6.d0(i4).m0(tL_inputStickerSetShortName, 0, false, true, runnable == null ? null : new dl3(runnable, (byte) 5));
+        Spannable newSpannable = charSequence instanceof Spannable ? (Spannable) charSequence : Spannable.Factory.getInstance().newSpannable(charSequence.toString());
+        ArrayList j2 = j(newSpannable, null);
+        if (j2.isEmpty()) {
+            return charSequence;
+        }
+        gm[] gmVarArr = (gm[]) newSpannable.getSpans(0, newSpannable.length(), gm.class);
+        int i5 = vja.o() >= 2 ? 100 : 50;
+        for (int i6 = 0; i6 < j2.size(); i6++) {
+            try {
+                xw3 xw3Var = (xw3) j2.get(i6);
+                if (gmVarArr != null) {
+                    for (gm gmVar : gmVarArr) {
+                        i3 = (gmVar != null && newSpannable.getSpanStart(gmVar) == xw3Var.a && newSpannable.getSpanEnd(gmVar) == xw3Var.b) ? 0 : i3 + 1;
+                    }
+                }
+                if (m0 != null) {
+                    ArrayList<TLRPC.Document> arrayList = m0.documents;
+                    int size = arrayList.size();
+                    int i7 = 0;
+                    while (i7 < size) {
+                        TLRPC.Document document2 = arrayList.get(i7);
+                        i7++;
+                        document = document2;
+                        if (a87.V(document, null, null).contains(xw3Var.c)) {
                             break;
-                            break;
                         }
-                        ax3Var2 = ax3Var3;
-                        ww3Var2 = ww3Var4;
-                        lx3Var = lx3Var2;
-                        arrayList = arrayList8;
-                        i = i7;
-                        sparseIntArray = sparseIntArray4;
-                        break;
-                        break;
                     }
-                    tL_messages_stickerSet = qu6.d0(lx3Var2.a).n0(qu6.b0(stickerSetCovered.set), false);
-                    if (tL_messages_stickerSet != null) {
-                        ax3Var2 = ax3Var3;
-                        ww3Var2 = ww3Var4;
-                        lx3Var = lx3Var2;
-                        arrayList = arrayList8;
-                        i = i7;
-                        if (tL_messages_stickerSet.set != null) {
-                            for (int i10 = 0; i10 < arrayList7.size(); i10++) {
-                                TLRPC.StickerSet stickerSet2 = ((o14) arrayList7.get(i10)).b;
-                                if (stickerSet2 == null || stickerSet2.id != tL_messages_stickerSet.set.id) {
-                                }
-                            }
-                            arrayList5.add(tL_messages_stickerSet);
-                            arrayList6.add(tL_messages_stickerSet);
-                            sparseIntArray = sparseIntArray4;
-                            sparseIntArray.put(this.y, i5);
-                            i5++;
-                            arrayList4.add(null);
-                            this.y++;
-                            arrayList4.addAll(tL_messages_stickerSet.documents);
-                            this.y = tL_messages_stickerSet.documents.size() + this.y;
-                            for (int i11 = 0; i11 < tL_messages_stickerSet.documents.size(); i11++) {
-                                hashMap.put(Long.valueOf(tL_messages_stickerSet.documents.get(i11).id), tL_messages_stickerSet);
-                            }
-                            o14 o14Var2 = new o14();
-                            o14Var2.c = tL_messages_stickerSet.documents;
-                            o14Var2.b = tL_messages_stickerSet.set;
-                            o14Var2.f = false;
-                            o14Var2.g = true;
-                            o14Var2.h = true;
-                            o14Var2.e = true;
-                            arrayList7.add(o14Var2);
-                        }
-                        sparseIntArray = sparseIntArray4;
-                        break;
-                    }
-                    ax3Var2 = ax3Var3;
-                    ww3Var2 = ww3Var4;
-                    lx3Var = lx3Var2;
-                    arrayList = arrayList8;
-                    i = i7;
-                    sparseIntArray = sparseIntArray4;
-                    break;
-                    break;
-                    i7 = i + 1;
-                    sparseIntArray4 = sparseIntArray;
-                    lx3Var2 = lx3Var;
-                    arrayList8 = arrayList;
-                    ww3Var4 = ww3Var2;
-                    ax3Var3 = ax3Var2;
                 }
+                document = null;
+                gm gmVar2 = document != null ? new gm(document, fontMetricsInt) : new gm(0L, fontMetricsInt);
+                gmVar2.emoji = xw3Var.c.toString();
+                gmVar2.cacheType = i2;
+                newSpannable.setSpan(gmVar2, xw3Var.a, xw3Var.b, 33);
+            } catch (Exception e2) {
+                ae4.g(e2, true);
             }
-            ax3 ax3Var5 = ax3Var3;
-            ww3Var = ww3Var4;
-            boolean z2 = false;
-            for (int i12 = 0; i12 < arrayList6.size(); i12++) {
-                try {
-                    z2 = ((TLRPC.TL_messages_stickerSet) arrayList6.get(i12)).set.title.toLowerCase().contains("staticemoji");
-                } catch (Exception unused) {
-                }
-                if (z2) {
-                    break;
-                }
+            if (Build.VERSION.SDK_INT >= 29 && i6 + 1 >= i5) {
+                break;
             }
-            if (!z2 && (n0 = d0.n0(this.F, false)) != null) {
-                arrayList6.add(n0);
-            }
-            ax3Var = ax3Var5;
-        } else {
-            ww3Var = ww3Var4;
-            ax3Var = ax3Var3;
         }
-        ax3Var.r = true;
-        if (this.c != arrayList6.size()) {
-            HashMap hashMap4 = this.d;
-            hashMap4.clear();
-            for (int i13 = 0; i13 < arrayList6.size(); i13++) {
-                TLRPC.TL_messages_stickerSet tL_messages_stickerSet6 = (TLRPC.TL_messages_stickerSet) arrayList6.get(i13);
-                if (tL_messages_stickerSet6 != null) {
-                    for (int i14 = 0; i14 < tL_messages_stickerSet6.packs.size(); i14++) {
-                        String str3 = tL_messages_stickerSet6.packs.get(i14).emoticon;
-                        ArrayList arrayList13 = (ArrayList) hashMap4.get(str3);
-                        if (arrayList13 == null) {
-                            arrayList13 = new ArrayList();
-                            hashMap4.put(str3, arrayList13);
-                        }
-                        arrayList13.addAll(tL_messages_stickerSet6.packs.get(i14).documents);
-                    }
-                }
-            }
-            this.c = arrayList6.size();
-        }
-        this.x = false;
-        ww3Var.p(arrayList7);
-        this.J = null;
-        f();
+        return newSpannable;
     }
 
-    @Override // xa9
-    public final int b() {
-        return this.y;
+    public static CharSequence p(CharSequence charSequence, TextView textView, Runnable runnable) {
+        return o(charSequence, textView.getPaint().getFontMetricsInt(), 20, runnable);
     }
 
-    @Override // xa9
-    public final int d(int i) {
-        if (i == 0) {
-            return 0;
+    public static void q() {
+        SharedPreferences d1 = fg7.d1();
+        StringBuilder sb = new StringBuilder();
+        for (Map.Entry entry : j.entrySet()) {
+            if (sb.length() != 0) {
+                sb.append(",");
+            }
+            sb.append((String) entry.getKey());
+            sb.append("=");
+            sb.append((String) entry.getValue());
         }
-        if (this.x && i == this.y - 1) {
-            return 3;
-        }
-        if (this.E.get(i, -1) >= 0) {
-            return 1;
-        }
-        if (i < 0) {
-            return 2;
-        }
-        ArrayList arrayList = this.s;
-        return (i >= arrayList.size() || arrayList.get(i) != this.O.s.n1) ? 2 : 4;
+        d1.edit().putString("color", sb.toString()).commit();
     }
 
-    @Override // xa9
-    public final void t(ub9 ub9Var, int i) {
-        TLRPC.StickerSet stickerSet;
-        ax3 ax3Var = this.O;
-        lx3 lx3Var = ax3Var.s;
-        int i2 = ub9Var.f;
-        View view = ub9Var.a;
-        if (i2 == 0) {
-            view.setTag(34);
-            view.setLayoutParams(new gb9(-1, (int) lx3Var.r1));
-            return;
-        }
-        if (i2 == 1) {
-            int i3 = this.E.get(i);
-            if (i3 >= 0) {
-                ArrayList arrayList = this.n;
-                if (i3 < arrayList.size()) {
-                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) arrayList.get(i3);
-                    String str = (tL_messages_stickerSet == null || (stickerSet = tL_messages_stickerSet.set) == null) ? "" : stickerSet.title;
-                    p7b p7bVar = (p7b) view;
-                    if (this.J == null) {
-                        p7bVar.a(0, str);
-                        return;
-                    }
-                    int indexOf = str.toLowerCase().indexOf(this.J.toLowerCase());
-                    if (indexOf < 0) {
-                        p7bVar.a(0, str);
-                        return;
-                    } else {
-                        p7bVar.b(str, 0, null, indexOf, this.J.length());
-                        return;
-                    }
-                }
-                return;
+    public static void r() {
+        SharedPreferences d1 = fg7.d1();
+        StringBuilder sb = new StringBuilder();
+        for (Map.Entry entry : h.entrySet()) {
+            if (sb.length() != 0) {
+                sb.append(",");
             }
-            return;
+            sb.append((String) entry.getKey());
+            sb.append("=");
+            sb.append(entry.getValue());
         }
-        if (i2 != 2) {
-            if (i2 == 3) {
-                vw3 vw3Var = (vw3) view;
-                int i4 = this.L;
-                if (vw3Var.b != i4) {
-                    vw3Var.b = i4;
-                    f5a.D(wec.t0, vw3Var.a);
-                    return;
-                }
-                return;
-            }
-            return;
-        }
-        ArrayList arrayList2 = this.s;
-        TLRPC.Document document = i >= arrayList2.size() ? null : (TLRPC.Document) arrayList2.get(i);
-        ow3 ow3Var = (ow3) view;
-        if (document == lx3Var.o1) {
-            ow3Var.setSticker(null);
-            jn2 jn2Var = ow3Var.a;
-            if (jn2Var == null) {
-                ShapeDrawable b0 = xrb.b0(hl.M(28.0f), -1);
-                int i5 = xrb.Ef;
-                rsb K = vsb.K(0.12f, i5);
-                vsb.k(ow3Var, b0, K.a, -1, 2, K.d, lx3Var.J0, PorterDuff.Mode.SRC_IN);
-                Drawable mutate = ax3Var.getResources().getDrawable(R.drawable.filled_add_sticker).mutate();
-                vsb.x(ow3Var, mutate, i5, lx3Var.J0, PorterDuff.Mode.MULTIPLY);
-                jn2Var = new jn2(b0, mutate);
-                int M = hl.M(56.0f);
-                int M2 = hl.M(56.0f);
-                jn2Var.h = M;
-                jn2Var.n = M2;
-                int M3 = hl.M(24.0f);
-                int M4 = hl.M(24.0f);
-                jn2Var.e = M3;
-                jn2Var.f = M4;
-                jn2Var.r = true;
-                ow3Var.a = jn2Var;
-            }
-            ow3Var.setDrawable(jn2Var);
-            return;
-        }
-        ArrayList arrayList3 = this.w;
-        long longValue = i >= arrayList3.size() ? 0L : ((Long) arrayList3.get(i)).longValue();
-        if (document == null && longValue == 0) {
-            return;
-        }
-        int i6 = ax3Var.a;
-        if (i6 != 0) {
-            ow3Var.a(null, i6 == 1);
-            ow3Var.setSticker(document);
-            return;
-        }
-        if (document != null) {
-            ow3Var.setSticker(null);
-            ow3Var.a(document, ax3Var.a == 1);
-            return;
-        }
-        ow3Var.setSticker(null);
-        boolean z = ax3Var.a == 1;
-        if (ow3Var.h != longValue) {
-            wl wlVar = ow3Var.d;
-            if (wlVar != null) {
-                wlVar.o(ow3Var);
-            }
-            if (longValue == 0) {
-                ow3Var.b = false;
-                ow3Var.h = 0L;
-                ow3Var.d = null;
-                return;
-            }
-            ow3Var.b = true;
-            ow3Var.h = longValue;
-            wl m = wl.m(ow3Var.c, longValue, null, oa6.e(z ? 1 : 16388) ? 3 : 13);
-            ow3Var.d = m;
-            if (ow3Var.w) {
-                m.b(ow3Var);
-            }
-        }
+        d1.edit().putString("emojis2", sb.toString()).commit();
     }
 
-    @Override // xa9
-    public final ub9 x(ViewGroup viewGroup, int i) {
-        View view;
-        ax3 ax3Var = this.O;
-        lx3 lx3Var = ax3Var.s;
-        if (i == 0) {
-            view = new View(ax3Var.getContext());
-        } else if (i == 1) {
-            Context context = ax3Var.getContext();
-            int i2 = lx3.C1;
-            view = new p7b(context, true, false, lx3Var.J0, false);
-        } else if (i == 3) {
-            Context context2 = ax3Var.getContext();
-            boolean z = ax3Var.a == 0;
-            vw3 vw3Var = new vw3(context2);
-            vw3Var.b = -1;
-            de0 de0Var = new de0(context2);
-            vw3Var.a = de0Var;
-            vw3Var.addView(de0Var, rwe.e(36, 36, 17));
-            TextView textView = new TextView(context2);
-            textView.setTextSize(1, 14.0f);
-            textView.setTextColor(-8553090);
-            textView.setText(xd6.M0(z ? 2131747936 : 2131747872, null));
-            vw3Var.addView(textView, rwe.d(-2, -2.0f, 17, 0.0f, 34.0f, 0.0f, 0.0f));
-            view = vw3Var;
-        } else if (i == 4) {
-            jx3 jx3Var = new jx3(lx3Var, ax3Var.getContext());
-            lx3Var.B1.add(jx3Var);
-            jx3Var.e = new gw3(lx3Var, (byte) 2);
-            view = jx3Var;
-        } else {
-            view = new ow3(ax3Var.getContext(), ax3Var.b);
+    public static void s() {
+        ArrayList arrayList = i;
+        arrayList.clear();
+        Iterator it = h.entrySet().iterator();
+        while (it.hasNext()) {
+            arrayList.add((String) ((Map.Entry) it.next()).getKey());
         }
-        return new ba9(view);
+        Collections.sort(arrayList, new i13((byte) 14));
+        while (arrayList.size() > 48) {
+            of4.w(1, arrayList);
+        }
     }
 }

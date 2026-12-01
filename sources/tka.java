@@ -1,60 +1,34 @@
 // default package
 
-import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class tka extends yo {
-    public final /* synthetic */ byte c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ ViewGroup e;
+public final /* synthetic */ class tka implements ti7, ed {
+    public final /* synthetic */ eoa a;
+    public final /* synthetic */ TL_stories.StoryItem b;
 
-    public /* synthetic */ tka(ViewGroup viewGroup, Object obj, byte b) {
-        this.c = b;
-        this.e = viewGroup;
-        this.d = obj;
+    public /* synthetic */ tka(eoa eoaVar, TL_stories.StoryItem storyItem) {
+        this.a = eoaVar;
+        this.b = storyItem;
     }
 
-    @Override // yo
-    public final int i(int i) {
-        int i2;
-        int i3;
-        byte b = this.c;
-        ViewGroup viewGroup = this.e;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                tla tlaVar = (tla) obj;
-                xa9 adapter = tlaVar.n.getAdapter();
-                yma ymaVar = (yma) viewGroup;
-                sma smaVar = ymaVar.L;
-                if (adapter == smaVar) {
-                    if (smaVar.d(i) == 2) {
-                        return tlaVar.r.J;
-                    }
-                    return 1;
-                }
-                if (ymaVar.y1(adapter) == -1) {
-                    return 1;
-                }
-                ((vma) adapter).getClass();
-                return 1;
-            case 1:
-                mdc mdcVar = (mdc) obj;
-                jdc jdcVar = ((odc) viewGroup).g3;
-                if (jdcVar == null) {
-                    return mdcVar.J;
-                }
-                acc G = jdcVar.G(i);
-                return (G == null || (i2 = G.v) == -1) ? mdcVar.J : i2;
-            default:
-                mdc mdcVar2 = (mdc) obj;
-                jdc jdcVar2 = ((odc) viewGroup).g3;
-                if (jdcVar2 == null) {
-                    return mdcVar2.J;
-                }
-                acc G2 = jdcVar2.G(i);
-                return (G2 == null || (i3 = G2.v) == -1) ? mdcVar2.J : i3;
-        }
+    @Override // ti7
+    public final void a(String str) {
+        this.a.y0(this.b, str);
+    }
+
+    @Override // ed
+    public final void r(hd hdVar, int i) {
+        ArrayList arrayList = new ArrayList(1);
+        arrayList.add(this.b);
+        eoa eoaVar = this.a;
+        e eVar = eoaVar.y1;
+        eVar.getMessagesController().O1().r(arrayList, eoaVar.m1);
+        p31.b0(eVar).Q(R.raw.ic_delete, 36, ve6.G(1, "StoriesDeleted", new Object[0])).j();
+        eoaVar.E(false);
     }
 }

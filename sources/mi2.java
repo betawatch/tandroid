@@ -1,117 +1,117 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
+import android.util.Log;
+import com.google.android.gms.cast.MediaError;
+import com.google.android.gms.cast.MediaInfo;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public class mi2 extends Drawable {
-    public static final i94 h = new i94();
-    public float a;
-    public final float b;
-    public long c;
-    public final float[] d;
-    public final Paint e;
-    public float f;
-    public final RectF g;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class mi2 extends ne9 {
+    public final oe9 a;
+    public final yea b;
+    public final ae1 c;
+    public si2 d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
 
-    public mi2(float f, float f2, int i) {
-        this.a = hl.M(18.0f);
-        this.b = hl.M(2.25f);
-        this.c = -1L;
-        this.d = new float[2];
-        Paint paint = new Paint();
-        this.e = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        this.g = new RectF();
-        this.a = f;
-        this.b = f2;
-        b(i);
+    public mi2(ae1 ae1Var, yea yeaVar, oe9 oe9Var) {
+        this.c = ae1Var;
+        this.b = yeaVar;
+        this.a = oe9Var;
     }
 
-    public static void a(float f, float[] fArr) {
-        float f2 = (1520.0f * f) / 5400.0f;
-        fArr[0] = Math.max(0.0f, f2 - 20.0f);
-        fArr[1] = f2;
-        for (int i = 0; i < 4; i++) {
-            i94 i94Var = h;
-            fArr[1] = (i94Var.getInterpolation((f - (i * 1350)) / 667.0f) * 250.0f) + fArr[1];
-            fArr[0] = (i94Var.getInterpolation((f - (r4 + 667)) / 667.0f) * 250.0f) + fArr[0];
+    @Override // ne9
+    public final void a() {
+        Log.d("CAST_CLIENT", "onAdBreakStatusUpdated " + this.c.a());
+    }
+
+    @Override // ne9
+    public final void b(MediaError mediaError) {
+        StringBuilder sb = new StringBuilder("onMediaError ");
+        sb.append(this.c.a());
+        sb.append(" ");
+        Integer num = mediaError.c;
+        sb.append(num);
+        sb.append(" ");
+        sb.append(mediaError.b);
+        Log.d("CAST_CLIENT", sb.toString());
+        this.e = num != null ? num.intValue() : -1;
+    }
+
+    @Override // ne9
+    public final void c() {
+        Log.d("CAST_CLIENT", "onMetadataUpdated " + this.c.a());
+    }
+
+    @Override // ne9
+    public final void d() {
+        Log.d("CAST_CLIENT", "onPreloadStatusUpdated " + this.c.a());
+    }
+
+    @Override // ne9
+    public final void e() {
+        Log.d("CAST_CLIENT", "onQueueStatusUpdated " + this.c.a());
+    }
+
+    @Override // ne9
+    public final void f() {
+        Log.d("CAST_CLIENT", "onSendingRemoteMediaRequest " + this.c.a());
+    }
+
+    @Override // ne9
+    public final void g() {
+        Log.d("CAST_CLIENT", "onStatusUpdated " + this.c.a());
+        int b = this.a.b();
+        if (b != this.f) {
+            Log.d("CAST_CLIENT", "idleReason " + b);
+            this.f = b;
+            if (b == 2) {
+                this.b.b(true);
+                return;
+            }
+            if (b == 4) {
+                int i = this.e;
+                if (i == 104) {
+                    q(true);
+                } else if (i == 102) {
+                    q(false);
+                }
+            }
         }
     }
 
-    public final void b(int i) {
-        this.e.setColor(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        if (this.c < 0) {
-            this.c = SystemClock.elapsedRealtime();
+    public final void p() {
+        this.e = -1;
+        if (this.d == null) {
+            this.d = null;
+            return;
         }
-        float elapsedRealtime = (SystemClock.elapsedRealtime() - this.c) % 5400;
-        float[] fArr = this.d;
-        a(elapsedRealtime, fArr);
-        float f = this.f;
-        float f2 = fArr[0];
-        canvas.drawArc(this.g, f + f2, fArr[1] - f2, false, this.e);
-        invalidateSelf();
+        String h = pi2.h();
+        ri2 b = this.g < this.d.a.size() ? this.d.b(this.g) : pi2.l;
+        ow6 ow6Var = new ow6(new MediaInfo(pi2.i(h, b.d).concat("?index=" + this.g + "&attempt=" + this.h), 1, b.a, b.b, -1L, null, null, null, null, null, null, null, -1L, null, null, null, null), null, Boolean.TRUE, -1L, 1.0d, null, null, null, null, null, null, 0L);
+        w1f.e("Must be called from the main thread.");
+        oe9 oe9Var = this.a;
+        if (oe9Var.w()) {
+            oe9.x(new zjd(oe9Var, ow6Var, (byte) 1));
+        } else {
+            oe9.t();
+        }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public int getIntrinsicHeight() {
-        return (int) (this.a + this.b);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public int getIntrinsicWidth() {
-        return (int) (this.a + this.b);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.e.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setBounds(int i, int i2, int i3, int i4) {
-        float f = i;
-        float f2 = i3 - i;
-        float f3 = this.b;
-        float f4 = this.a;
-        float f5 = i2;
-        float f6 = i4 - i2;
-        this.g.set(dp1.z(f2 - (f3 / 2.0f), f4, 2.0f, f), (((f6 - (f3 / 2.0f)) - f4) / 2.0f) + f5, ((((f3 / 2.0f) + f2) + f4) / 2.0f) + f, ((((f3 / 2.0f) + f6) + f4) / 2.0f) + f5);
-        super.setBounds(i, i2, i3, i4);
-        this.e.setStrokeWidth(f3);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-    }
-
-    public mi2(int i) {
-        this.a = hl.M(18.0f);
-        this.b = hl.M(2.25f);
-        this.c = -1L;
-        this.d = new float[2];
-        Paint paint = new Paint();
-        this.e = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        this.g = new RectF();
-        b(i);
+    public final void q(boolean z) {
+        if (z) {
+            this.g++;
+        } else {
+            int i = this.h + 1;
+            this.h = i;
+            if (i > 3) {
+                this.h = 0;
+                this.g++;
+            }
+        }
+        Log.e("CAST_CLIENT", "next attempt " + this.e + " " + this.g + " " + this.h);
+        p();
     }
 }

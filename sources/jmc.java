@@ -1,110 +1,23 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.view.ContentInfo;
 import android.view.View;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class jmc extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ umc b;
-
-    public /* synthetic */ jmc(umc umcVar, byte b) {
-        this.a = b;
-        this.b = umcVar;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public abstract class jmc {
+    public static String[] a(View view) {
+        return view.getReceiveContentMimeTypes();
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        umc umcVar = this.b;
-        switch (b) {
-            case 0:
-                View[] viewArr = umcVar.e;
-                View[] viewArr2 = umcVar.e;
-                if (viewArr[1] != null) {
-                    umcVar.H();
-                    umcVar.h.put(umcVar.f[1], viewArr2[1]);
-                    umcVar.removeView(viewArr2[1]);
-                    umcVar.G(viewArr2[0], 0.0f);
-                    viewArr2[1] = null;
-                }
-                umcVar.T = null;
-                umcVar.y(true);
-                kmc kmcVar = umcVar.N;
-                if (kmcVar != null) {
-                    kmcVar.w.invalidate();
-                    umcVar.N.w.k1();
-                    umcVar.N.invalidate();
-                }
-                umcVar.v();
-                umcVar.K.e();
-                break;
-            case 1:
-                umcVar.x = null;
-                View[] viewArr3 = umcVar.e;
-                if (viewArr3[1] != null) {
-                    if (!umcVar.G) {
-                        umcVar.H();
-                    }
-                    umcVar.h.put(umcVar.f[1], viewArr3[1]);
-                    umcVar.removeView(viewArr3[1]);
-                    viewArr3[1].setVisibility(8);
-                    viewArr3[1] = null;
-                }
-                umcVar.y = false;
-                umcVar.J = false;
-                kmc kmcVar2 = umcVar.N;
-                if (kmcVar2 != null) {
-                    kmcVar2.setEnabled(true);
-                }
-                umcVar.y(false);
-                umcVar.v();
-                umcVar.K.e();
-                break;
-            case 2:
-                umcVar.x = null;
-                View[] viewArr4 = umcVar.e;
-                View view = viewArr4[1];
-                if (view != null) {
-                    umcVar.removeView(view);
-                    viewArr4[1] = null;
-                }
-                umcVar.y = false;
-                kmc kmcVar3 = umcVar.N;
-                if (kmcVar3 != null) {
-                    kmcVar3.setEnabled(true);
-                    kmc kmcVar4 = umcVar.N;
-                    kmcVar4.K = false;
-                    kmcVar4.a = 1.0f;
-                    kmcVar4.w.k1();
-                    umcVar.N.invalidate();
-                    break;
-                }
-                break;
-            default:
-                umcVar.x = null;
-                View[] viewArr5 = umcVar.e;
-                if (viewArr5[1] != null) {
-                    if (!umcVar.G) {
-                        umcVar.H();
-                    }
-                    umcVar.h.put(umcVar.f[1], viewArr5[1]);
-                    umcVar.removeView(viewArr5[1]);
-                    viewArr5[1].setVisibility(8);
-                    viewArr5[1] = null;
-                }
-                umcVar.y = false;
-                umcVar.J = false;
-                kmc kmcVar5 = umcVar.N;
-                if (kmcVar5 != null) {
-                    kmcVar5.setEnabled(true);
-                }
-                umcVar.y(false);
-                umcVar.v();
-                umcVar.K.e();
-                break;
+    public static fx2 b(View view, fx2 fx2Var) {
+        ContentInfo e = fx2Var.a.e();
+        Objects.requireNonNull(e);
+        ContentInfo performReceiveContent = view.performReceiveContent(e);
+        if (performReceiveContent == null) {
+            return null;
         }
+        return performReceiveContent == e ? fx2Var : new fx2(new dx2(performReceiveContent));
     }
 }

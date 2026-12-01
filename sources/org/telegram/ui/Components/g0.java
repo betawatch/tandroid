@@ -5,7 +5,7 @@ import android.text.TextWatcher;
 import org.telegram.messenger.Utilities;
 import org.telegram.ui.Components.ThemeEditorView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
 public final class g0 implements TextWatcher {
     public final /* synthetic */ h0 a;
@@ -24,26 +24,26 @@ public final class g0 implements TextWatcher {
         int length = obj.length();
         ThemeEditorView.EditorAlert editorAlert = this.a.c;
         if (length != 0) {
-            n34 n34Var = editorAlert.o1;
-            if (n34Var != null) {
-                n34Var.setText(xd6.M0(2131747890, null));
+            k44 k44Var = editorAlert.k1;
+            if (k44Var != null) {
+                k44Var.setText(ve6.M0(2131747890, null));
             }
         } else {
-            xa9 adapter = editorAlert.m1.getAdapter();
+            bc9 adapter = editorAlert.i1.getAdapter();
             ThemeEditorView.EditorAlert editorAlert2 = this.a.c;
-            if (adapter != editorAlert2.r1) {
-                int E0 = editorAlert2.E0();
-                this.a.c.o1.setText(xd6.M0(2131747953, null));
-                this.a.c.o1.c();
+            if (adapter != editorAlert2.n1) {
+                int y0 = editorAlert2.y0();
+                this.a.c.k1.setText(ve6.M0(2131747953, null));
+                this.a.c.k1.c();
                 ThemeEditorView.EditorAlert editorAlert3 = this.a.c;
-                editorAlert3.m1.setAdapter(editorAlert3.r1);
-                this.a.c.r1.f();
-                if (E0 > 0) {
-                    this.a.c.q1.g1(0, -E0);
+                editorAlert3.i1.setAdapter(editorAlert3.n1);
+                this.a.c.n1.f();
+                if (y0 > 0) {
+                    this.a.c.m1.g1(0, -y0);
                 }
             }
         }
-        d0 d0Var = this.a.c.s1;
+        d0 d0Var = this.a.c.o1;
         if (d0Var == null || obj.equals(d0Var.n)) {
             return;
         }
@@ -55,14 +55,14 @@ public final class g0 implements TextWatcher {
         if (obj.length() != 0) {
             int i = d0Var.d + 1;
             d0Var.d = i;
-            d0Var.h = new o69(d0Var, obj, i, (byte) 24);
+            d0Var.h = new q79(d0Var, obj, i, (byte) 24);
             Utilities.g.d(d0Var.h, 300L);
             return;
         }
         d0Var.e.clear();
         ThemeEditorView.EditorAlert editorAlert4 = d0Var.r;
-        int i2 = ThemeEditorView.EditorAlert.G1;
-        editorAlert4.z1 = editorAlert4.E0();
+        int i2 = ThemeEditorView.EditorAlert.C1;
+        editorAlert4.v1 = editorAlert4.y0();
         d0Var.d = -1;
         d0Var.f();
     }

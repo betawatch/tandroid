@@ -1,435 +1,337 @@
 // default package
 
-import android.app.Notification;
-import android.content.ComponentName;
 import android.content.Context;
-import android.content.res.Resources;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.graphics.BlendMode;
-import android.graphics.BlendModeColorFilter;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.ColorMatrix;
-import android.graphics.ColorMatrixColorFilter;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
 import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RecordingCanvas;
-import android.graphics.RectF;
-import android.graphics.Region;
-import android.graphics.RenderEffect;
-import android.graphics.RenderNode;
-import android.graphics.Shader;
-import android.media.AudioDescriptor;
-import android.media.MediaDrm;
-import android.media.MediaFormat;
-import android.media.metrics.LogSessionId;
-import android.media.session.MediaSession;
-import android.os.Build;
-import android.telephony.TelephonyManager;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
 import android.view.View;
-import android.view.WindowInsets;
-import j$.util.Comparator$-CC;
-import j$.util.Comparator$-EL;
-import java.io.ByteArrayInputStream;
-import java.util.Iterator;
-import java.util.List;
-import java.util.TreeSet;
-import java.util.concurrent.Executor;
-import org.telegram.utils.twidget.y;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public abstract class yz {
-    public static float a = -1.0f;
-    public static RenderEffect b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class yz extends zy0 implements cy4 {
+    public final long O1;
+    public final sz P1;
+    public final LinearLayout Q1;
+    public final tz R1;
+    public final TextView S1;
+    public final vz T1;
+    public zx4 U1;
+    public oec V1;
+    public int W1;
 
-    public static ColorFilter A(int i) {
-        BlendMode blendMode;
-        xk1.l();
-        blendMode = BlendMode.SRC_IN;
-        return new BlendModeColorFilter(i, blendMode);
-    }
-
-    public static void a(y yVar, zra zraVar, m4d m4dVar, int i, km2 km2Var, RectF rectF, float[] fArr, h5d h5dVar, float f) {
-        Path path;
-        RenderEffect i2 = i(km2Var, f, Shader.TileMode.CLAMP);
-        Matrix matrix = new Matrix();
-        if (i2 == null || !((Matrix) zraVar.f).invert(matrix) || rectF.isEmpty()) {
-            return;
-        }
-        if (yVar.q(zraVar, new RectF(rectF), y.k(km2Var, new RectF(rectF)))) {
-            int floor = (int) Math.floor(r3.left * f);
-            int floor2 = (int) Math.floor(r3.top * f);
-            int ceil = (int) Math.ceil(r3.right * f);
-            int ceil2 = (int) Math.ceil(r3.bottom * f);
-            if (yVar.p((ceil2 - floor2) * (ceil - floor))) {
-                yVar.w++;
-                RenderNode renderNode = new RenderNode("widget-backdrop");
-                renderNode.setPosition(floor, floor2, ceil, ceil2);
-                RecordingCanvas beginRecording = renderNode.beginRecording();
-                beginRecording.translate(-floor, -floor2);
-                beginRecording.scale(f, f);
-                beginRecording.concat(matrix);
-                yVar.f(beginRecording, m4dVar, i, h5dVar, f, false);
-                renderNode.endRecording();
-                renderNode.setRenderEffect(i2);
-                Canvas canvas = (Canvas) zraVar.d;
-                canvas.save();
-                path = yVar.f;
-                path.rewind();
-                if (fArr == null) {
-                    path.addRect(rectF, Path.Direction.CW);
-                } else {
-                    path.addRoundRect(rectF, fArr, Path.Direction.CW);
-                }
-                canvas.clipPath(path);
-                canvas.drawColor(0, PorterDuff.Mode.CLEAR);
-                float f2 = 1.0f / f;
-                canvas.scale(f2, f2);
-                canvas.drawRenderNode(renderNode);
-                canvas.restore();
-            }
-        }
-    }
-
-    public static Canvas b(y yVar, g5d g5dVar, RectF rectF, km2 km2Var, float f) {
-        Shader.TileMode tileMode;
-        tileMode = Shader.TileMode.DECAL;
-        RenderEffect i = i(km2Var, f, tileMode);
-        if (i == null) {
-            return null;
-        }
-        int floor = ((int) Math.floor(rectF.left * f)) - 1;
-        int floor2 = ((int) Math.floor(rectF.top * f)) - 1;
-        int ceil = ((int) Math.ceil(rectF.right * f)) + 1;
-        int ceil2 = ((int) Math.ceil(rectF.bottom * f)) + 1;
-        if (!yVar.p((ceil2 - floor2) * (ceil - floor))) {
-            return null;
-        }
-        RenderNode renderNode = new RenderNode("widget-filter");
-        g5dVar.d = floor;
-        g5dVar.e = floor2;
-        renderNode.setPosition(floor, floor2, ceil, ceil2);
-        renderNode.setRenderEffect(i);
-        g5dVar.c = renderNode;
-        RecordingCanvas beginRecording = renderNode.beginRecording();
-        beginRecording.translate(-g5dVar.d, -g5dVar.e);
-        beginRecording.scale(f, f);
-        return beginRecording;
-    }
-
-    public static Canvas c(int i, int i2, Object obj) {
-        RenderNode g = rm0.g(obj);
-        g.setPosition(0, 0, i, i2);
-        return g.beginRecording();
-    }
-
-    public static void d(Canvas canvas, Path path) {
-        if (Build.VERSION.SDK_INT >= 26) {
-            canvas.clipOutPath(path);
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r12v1 */
+    /* JADX WARN: Type inference failed for: r12v2, types: [int[], java.lang.String, utb] */
+    /* JADX WARN: Type inference failed for: r12v25 */
+    public yz(Context context, ysb ysbVar, long j, TL_stars.StarGift starGift, ArrayList arrayList, tz4 tz4Var, boolean z) {
+        super(context, null, false, false, 1, ysbVar);
+        bc0 bc0Var;
+        TLRPC.Chat chat;
+        ?? r12;
+        Context context2;
+        ysb ysbVar2;
+        t96 t96Var;
+        long j2 = starGift.id;
+        this.O1 = j2;
+        this.A1 = gl.M(6.0f);
+        this.q1 = 0.2f;
+        o0(yn2.f(0.1f, ctb.v0(ctb.i5, this.H0), ctb.v0(ctb.h5, this.H0)));
+        G();
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.Q1 = linearLayout;
+        byte b = 1;
+        linearLayout.setOrientation(1);
+        linearLayout.setClipChildren(false);
+        linearLayout.setClipToPadding(false);
+        linearLayout.setClickable(true);
+        sz szVar = new sz(this, context);
+        this.P1 = szVar;
+        linearLayout.addView(szVar);
+        o51 o51Var = new o51(ysbVar, context, true);
+        o51Var.f();
+        FrameLayout.LayoutParams d = uxe.d(-1, 48.0f, 80, 16.0f, 16.0f, 16.0f, 16.0f);
+        int i = d.leftMargin;
+        int i2 = this.s0;
+        d.leftMargin = i + i2;
+        d.rightMargin += i2;
+        this.b.addView(o51Var, d);
+        tb9 tb9Var = this.j1;
+        int i3 = this.s0;
+        tb9Var.setPadding(i3, 0, i3, gl.M(64.0f));
+        this.V1.O(false);
+        int i4 = z ? nr7.w3 : nr7.l3;
+        this.U1 = dy4.c(this.a).l(j2, this);
+        tz tzVar = new tz(this, context, ysbVar, new rz(this, (byte) 0), new i10(b), new i10(b), new i10(b), new i10(b), new i10(b), new i10(b), i4);
+        this.R1 = tzVar;
+        tzVar.d(new yya(1, 1));
+        tzVar.setPreviewingAttributes(arrayList);
+        tzVar.removeView(tzVar.Q);
+        szVar.addView(tzVar, 0, uxe.e(-1, i4, 48));
+        ne0 ne0Var = new ne0(context);
+        ne0Var.setRoundRadius(gl.M(45.0f));
+        szVar.addView(ne0Var, uxe.d(90, 90.0f, 49, 0.0f, 42.0f, 0.0f, 0.0f));
+        int i5 = this.a;
+        if (j == 0) {
+            TLRPC.User X1 = fg7.s1(i5).X1(Long.valueOf(bgc.h(this.a).e()));
+            bc0Var = new bc0(0, X1);
+            chat = X1;
+        } else if (j > 0) {
+            TLRPC.User X12 = fg7.s1(i5).X1(Long.valueOf(j));
+            bc0Var = new bc0(0, X12);
+            chat = X12;
         } else {
-            canvas.clipPath(path, Region.Op.DIFFERENCE);
+            TLRPC.Chat M0 = fg7.s1(i5).M0(Long.valueOf(-j));
+            bc0Var = new bc0(M0);
+            chat = M0;
         }
-    }
-
-    public static RenderEffect e() {
-        ColorMatrix colorMatrix = new ColorMatrix();
-        colorMatrix.setSaturation(1.125f);
-        return RenderEffect.createColorFilterEffect(new ColorMatrixColorFilter(colorMatrix));
-    }
-
-    public static Bitmap f(int i, int i2, byte[] bArr) {
-        BitmapFactory.Options options;
-        int i3 = 0;
-        if (i2 != -1) {
-            options = new BitmapFactory.Options();
-            options.inJustDecodeBounds = true;
-            BitmapFactory.decodeByteArray(bArr, 0, i, options);
-            options.inJustDecodeBounds = false;
-            options.inSampleSize = 1;
-            for (int max = Math.max(options.outWidth, options.outHeight); max > i2; max /= 2) {
-                options.inSampleSize <<= 1;
-            }
+        ne0Var.g(chat, bc0Var);
+        TextView textView = new TextView(context);
+        this.S1 = textView;
+        yo8.v(textView, 1, 21.0f);
+        textView.setText(bh3.s(j != 0 ? j : bgc.h(this.a).e()));
+        textView.setGravity(17);
+        textView.setTextColor(-1);
+        textView.setPadding(0, 0, gl.M(36.0f), 0);
+        textView.setSingleLine();
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setMaxLines(1);
+        szVar.addView(textView, uxe.d(-2, -2.0f, 81, 16.0f, 0.0f, 16.0f, 40.0f));
+        TextView textView2 = new TextView(context);
+        textView2.setTextSize(1, 13.0f);
+        textView2.setPadding(gl.M(8.0f), gl.M(8.0f), gl.M(8.0f), gl.M(8.0f));
+        textView2.setGravity(17);
+        textView2.setTextColor(-1342177281);
+        if (z) {
+            textView2.setText(ve6.M0(2131749746, null));
+            context2 = context;
+            r12 = 0;
+            ysbVar2 = ysbVar;
         } else {
-            options = null;
+            textView2.setText(gl.F2(ve6.M0(2131750302, null), false, gl.M(2.6666667f), gl.M(1.0f)));
+            r12 = 0;
+            context2 = context;
+            ysbVar2 = ysbVar;
+            textView2.setOnClickListener(new lz(context, ysbVar, j, starGift, arrayList));
+            f4f.b(textView2, 0.02f, 1.5f);
         }
-        Bitmap decodeByteArray = BitmapFactory.decodeByteArray(bArr, 0, i, options);
-        if (options != null) {
-            options.inSampleSize = 1;
+        szVar.addView(textView2, uxe.d(-1, -2.0f, 87, 16.0f, 0.0f, 16.0f, 12.0f));
+        LinearLayout linearLayout2 = new LinearLayout(context2);
+        linearLayout2.setOrientation(0);
+        linearLayout2.setGravity(17);
+        linearLayout2.setClickable(true);
+        uz uzVar = new uz(this.a, ysbVar2, context2);
+        uzVar.d0 = true;
+        ysb ysbVar3 = ysbVar2;
+        uzVar.h(starGift, true, false, false, false, false);
+        uzVar.setImageSize(gl.M(84.0f));
+        uzVar.setImageLayer(7);
+        uzVar.K.setVisibility(8);
+        uzVar.e.g(r12);
+        uzVar.setRibbonTextOneOf(this.U1.d.availability_total);
+        linearLayout2.addView(uzVar, uxe.l(0.0f, nr7.A1, nr7.A1));
+        ImageView imageView = new ImageView(context);
+        imageView.setImageResource(R.drawable.ic_ab_back);
+        imageView.setScaleX(-1.0f);
+        aub.s(imageView, ctb.m6, ysbVar3, PorterDuff.Mode.SRC_IN);
+        linearLayout2.addView(imageView, uxe.q(24, 24, 0.0f, 16, 12, 0, 12, 0));
+        vz vzVar = new vz(this, context, this.a, ysbVar3);
+        this.T1 = vzVar;
+        vzVar.d.removeView(vzVar.E);
+        vzVar.d0 = true;
+        vzVar.h(starGift, true, false, false, false, false);
+        vzVar.setImageSize(gl.M(100.0f));
+        vzVar.setImageLayer(7);
+        vzVar.K.setVisibility(8);
+        vzVar.e.g(r12);
+        vzVar.setRibbonTextOneOf(this.U1.d.availability_total);
+        vzVar.setRibbonText(ve6.M0(2131750272, r12));
+        linearLayout2.addView(vzVar, uxe.l(0.0f, nr7.A1, nr7.A1));
+        TextView textView3 = new TextView(context);
+        textView3.setTextSize(1, 13.0f);
+        textView3.setGravity(17);
+        textView3.setText(ve6.M0(2131749769, r12));
+        int i6 = ctb.y6;
+        aub.X(textView3, i6, ysbVar3);
+        float i7 = Utilities.i(starGift.availability_remains / starGift.availability_total, 1.0f, 0.0f);
+        FrameLayout frameLayout = new FrameLayout(context);
+        int M = gl.M(14.0f);
+        int i8 = ctb.d6;
+        int v0 = ctb.v0(i8, ysbVar3);
+        int i9 = ctb.G6;
+        Drawable b0 = ctb.b0(M, yn2.f(0.2f, v0, ctb.v0(i9, ysbVar3)));
+        frameLayout.setBackground(b0);
+        vtb o = aub.o(frameLayout, true);
+        o.d = b0;
+        o.e = r12;
+        o.f = r12;
+        utb utbVar = new utb();
+        o.e = utbVar;
+        utbVar.c(i8, i9, 3, 0.2f, ysbVar3);
+        utbVar.g = aub.t(b0);
+        TextView textView4 = new TextView(context);
+        textView4.setTextSize(1, 13.0f);
+        textView4.setGravity(19);
+        textView4.setTypeface(gl.o());
+        aub.X(textView4, i9, ysbVar3);
+        textView4.setText(ve6.H(',', "Gift2AvailabilityLeft", starGift.availability_remains));
+        TextView l = yo8.l(frameLayout, textView4, uxe.d(-1, -1.0f, 3, 11.0f, 0.0f, 11.0f, 0.0f), context);
+        l.setTextSize(1, 13.0f);
+        l.setGravity(21);
+        l.setTypeface(gl.o());
+        aub.X(l, i9, ysbVar3);
+        l.setText(ve6.H(',', "Gift2AvailabilitySold", starGift.availability_total - starGift.availability_remains));
+        frameLayout.addView(l, uxe.d(-1, -1.0f, 5, 11.0f, 0.0f, 11.0f, 0.0f));
+        View wzVar = new wz(context, i7);
+        int M2 = gl.M(14.0f);
+        int i10 = ctb.Fi;
+        Drawable b02 = ctb.b0(M2, ctb.v0(i10, ysbVar3));
+        wtb M3 = aub.M(i10);
+        wzVar.setBackground(b02);
+        aub.j(wzVar, b02, M3, null, ysbVar3);
+        frameLayout.addView(wzVar, uxe.e(-1, -1, nr7.D1));
+        xz xzVar = new xz(context, i7);
+        xzVar.setWillNotDraw(false);
+        frameLayout.addView(xzVar, uxe.e(-1, -1, nr7.D1));
+        TextView textView5 = new TextView(context);
+        textView5.setTextSize(1, 13.0f);
+        textView5.setGravity(19);
+        textView5.setTypeface(gl.o());
+        textView5.setTextColor(-1);
+        textView5.setText(ve6.H(',', "Gift2AvailabilityLeft", starGift.availability_remains));
+        xzVar.addView(textView5, uxe.d(-1, -1.0f, 3, 11.0f, 0.0f, 11.0f, 0.0f));
+        TextView textView6 = new TextView(context);
+        textView6.setTextSize(1, 13.0f);
+        textView6.setGravity(21);
+        textView6.setTypeface(gl.o());
+        textView6.setTextColor(-1);
+        textView6.setText(ve6.H(',', "Gift2AvailabilitySold", starGift.availability_total - starGift.availability_remains));
+        xzVar.addView(textView6, uxe.d(-1, -1.0f, 5, 11.0f, 0.0f, 11.0f, 0.0f));
+        zx4 zx4Var = this.U1;
+        if (zx4Var == null || zx4Var.f == null) {
+            t96Var = null;
+        } else {
+            t96Var = new t96(context, null);
+            t96Var.setTextSize(1, 13.0f);
+            t96Var.setGravity(17);
+            aub.X(t96Var, i6, ysbVar3);
+            t96Var.setText(gl.S2(ve6.V(null, null, 2131750311, ve6.E(starGift.availability_total, ','), Integer.valueOf(this.U1.f.total_rounds), Integer.valueOf(starGift.gifts_per_round), gl.F2(gl.O2(ve6.M0(2131750310, null), -1, 0, new jz(context, ysbVar3, starGift, (byte) 1), null), true, gl.M(2.6666667f), gl.M(1.0f)))));
+            aub.G(t96Var, ctb.J6, ysbVar3);
         }
-        if (decodeByteArray == null) {
-            throw l18.a("Could not decode image data", new IllegalStateException());
-        }
-        ByteArrayInputStream byteArrayInputStream = new ByteArrayInputStream(bArr);
-        try {
-            j64 j64Var = new j64(byteArrayInputStream);
-            byteArrayInputStream.close();
-            switch (j64Var.c()) {
-                case 3:
-                case 4:
-                    i3 = lq7.J2;
-                    break;
-                case 5:
-                case 8:
-                    i3 = lq7.s4;
-                    break;
-                case 6:
-                case 7:
-                    i3 = 90;
-                    break;
+        if (!z) {
+            linearLayout.addView(linearLayout2, uxe.k(0.0f, 20.0f, 0.0f, 10.0f, -1, -2));
+            linearLayout.addView(textView3, uxe.k(40.0f, 0.0f, 40.0f, 15.0f, -1, -2));
+            linearLayout.addView(frameLayout, uxe.k(14.0f, 18.0f, 14.0f, 10.0f, -1, 28));
+            if (t96Var != null) {
+                linearLayout.addView(t96Var, uxe.k(40.0f, 0.0f, 40.0f, 32.0f, -1, -2));
             }
-            if (i3 == 0) {
-                return decodeByteArray;
-            }
-            Matrix matrix = new Matrix();
-            matrix.postRotate(i3);
-            return Bitmap.createBitmap(decodeByteArray, 0, 0, decodeByteArray.getWidth(), decodeByteArray.getHeight(), matrix, false);
-        } finally {
-        }
-    }
-
-    public static void g(Context context, jw2 jw2Var) {
-        try {
-            TelephonyManager telephonyManager = (TelephonyManager) context.getSystemService("phone");
-            telephonyManager.getClass();
-            un7 un7Var = new un7(jw2Var);
-            telephonyManager.registerTelephonyCallback((Executor) jw2Var.b, un7Var);
-            telephonyManager.unregisterTelephonyCallback(un7Var);
-        } catch (RuntimeException unused) {
-            jw2Var.i(5);
-        }
-    }
-
-    public static void h(Canvas canvas, Object obj) {
-        canvas.drawRenderNode(rm0.g(obj));
-    }
-
-    public static RenderEffect i(km2 km2Var, float f, Shader.TileMode tileMode) {
-        BlendMode blendMode;
-        Shader.TileMode tileMode2;
-        RenderEffect renderEffect = null;
-        int i = 0;
-        while (true) {
-            int[] iArr = (int[]) km2Var.b;
-            if (i >= iArr.length) {
-                return renderEffect;
-            }
-            float f2 = ((float[]) km2Var.f)[i];
-            int i2 = iArr[i];
-            if (i2 == 0) {
-                float f3 = f2 * f;
-                float f4 = f3 > 0.5f ? (f3 - 0.5f) / 0.57735f : 0.0f;
-                if (f4 > 0.0f) {
-                    renderEffect = renderEffect == null ? RenderEffect.createBlurEffect(f4, f4, tileMode) : RenderEffect.createBlurEffect(f4, f4, renderEffect, tileMode);
-                }
-            } else if (i2 != 1) {
-                if (i2 == 9) {
-                    if (renderEffect == null) {
-                        renderEffect = RenderEffect.createOffsetEffect(0.0f, 0.0f);
-                    }
-                    RenderEffect createOffsetEffect = RenderEffect.createOffsetEffect(((float[]) km2Var.d)[i] * f, ((float[]) km2Var.e)[i] * f, RenderEffect.createColorFilterEffect(new PorterDuffColorFilter(((int[]) km2Var.c)[i], PorterDuff.Mode.SRC_IN), renderEffect));
-                    float f5 = (f2 / 2.0f) * f;
-                    float f6 = f5 > 0.5f ? (f5 - 0.5f) / 0.57735f : 0.0f;
-                    if (f6 > 0.0f) {
-                        tileMode2 = Shader.TileMode.DECAL;
-                        createOffsetEffect = RenderEffect.createBlurEffect(f6, f6, createOffsetEffect, tileMode2);
-                    }
-                    blendMode = BlendMode.SRC_OVER;
-                    renderEffect = RenderEffect.createBlendModeEffect(createOffsetEffect, renderEffect, blendMode);
-                }
-            } else if (renderEffect == null) {
-                ColorMatrix colorMatrix = new ColorMatrix();
-                colorMatrix.setScale(f2, f2, f2, 1.0f);
-                renderEffect = RenderEffect.createColorFilterEffect(new ColorMatrixColorFilter(colorMatrix));
+            int currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime();
+            zx4 zx4Var2 = this.U1;
+            if (zx4Var2 == null || !zx4Var2.g(currentTime)) {
+                o51Var.i(ve6.M0(2131750298, null), false, true);
             } else {
-                ColorMatrix colorMatrix2 = new ColorMatrix();
-                colorMatrix2.setScale(f2, f2, f2, 1.0f);
-                renderEffect = RenderEffect.createColorFilterEffect(new ColorMatrixColorFilter(colorMatrix2), renderEffect);
+                o51Var.i(ve6.M0(2131750293, null), false, true);
             }
-            i++;
-        }
-    }
-
-    public static void j(g5d g5dVar, float f) {
-        RenderNode g = rm0.g(g5dVar.c);
-        g.endRecording();
-        g5dVar.a.save();
-        float f2 = 1.0f / f;
-        g5dVar.a.scale(f2, f2);
-        g5dVar.a.drawRenderNode(g);
-        g5dVar.a.restore();
-    }
-
-    public static void k(Object obj) {
-        rm0.g(obj).endRecording();
-    }
-
-    public static sq5 l(List list) {
-        if (Build.VERSION.SDK_INT < 31 || list == null) {
-            qq5 qq5Var = sq5.b;
-            return yc9.e;
-        }
-        TreeSet treeSet = new TreeSet(Comparator$-EL.reversed(Comparator$-CC.comparing(new xz((byte) 0))));
-        Iterator it = list.iterator();
-        while (it.hasNext()) {
-            AudioDescriptor b2 = wz.b(it.next());
-            if (b2.getStandard() == 1) {
-                byte[] descriptor = b2.getDescriptor();
-                if (descriptor.length != 3) {
-                    xjd.f("AudioDescriptorUtil", "Invalid SAD length: " + descriptor.length);
+            zx4 zx4Var3 = this.U1;
+            if (zx4Var3 != null && zx4Var3.f != null) {
+                boolean g = zx4Var3.g(currentTime);
+                zx4 zx4Var4 = this.U1;
+                if (g) {
+                    o51Var.g(ve6.a0(null, null, 2131750288, ve6.c0(zx4Var4.f.start_date - currentTime)), false);
                 } else {
-                    byte b3 = descriptor[0];
-                    int i = (b3 & 7) + 1;
-                    if (((b3 >> 3) & 15) == 1) {
-                        treeSet.add(Integer.valueOf(egc.t(i)));
-                    }
+                    o51Var.g(ve6.a0(null, null, 2131750274, ve6.c0(zx4Var4.f.end_date - currentTime)), false);
                 }
             }
-        }
-        return sq5.q(treeSet);
-    }
-
-    public static RenderEffect m() {
-        RenderEffect renderEffect = b;
-        if (renderEffect != null) {
-            return renderEffect;
-        }
-        ColorMatrix colorMatrix = new ColorMatrix();
-        colorMatrix.setSaturation(3.0f);
-        RenderEffect createColorFilterEffect = RenderEffect.createColorFilterEffect(new ColorMatrixColorFilter(colorMatrix));
-        b = createColorFilterEffect;
-        return createColorFilterEffect;
-    }
-
-    public static boolean n(Object obj) {
-        return obj != null && rm0.g(obj).hasDisplayList();
-    }
-
-    public static boolean o() {
-        return Build.VERSION.SDK_INT >= 31;
-    }
-
-    public static Bitmap p(Bitmap bitmap) {
-        return Build.VERSION.SDK_INT >= 31 ? bitmap.asShared() : bitmap;
-    }
-
-    public static boolean q(MediaDrm mediaDrm, String str, int i) {
-        return mediaDrm.requiresSecureDecoder(str, i);
-    }
-
-    public static float r(View view) {
-        float f;
-        int identifier;
-        float f2;
-        if (Build.VERSION.SDK_INT >= 31) {
-            WindowInsets rootWindowInsets = view != null ? view.getRootWindowInsets() : null;
-            if (rootWindowInsets == null) {
-                f2 = -1.0f;
-            } else {
-                f2 = rootWindowInsets.getRoundedCorner(0) != null ? r5.getRadius() : 0.0f;
-            }
-            if (f2 >= 0.0f) {
-                return f2;
-            }
-        }
-        float f3 = a;
-        if (f3 >= 0.0f) {
-            return f3;
-        }
-        try {
-            Resources system = Resources.getSystem();
-            f = system.getIdentifier("rounded_corner_radius_top", "dimen", "android") != 0 ? system.getDimensionPixelSize(r3) : 0.0f;
-            if (f <= 0.0f && (identifier = system.getIdentifier("rounded_corner_radius", "dimen", "android")) != 0) {
-                f = system.getDimensionPixelSize(identifier);
-            }
-        } catch (Exception unused) {
-            f = 0.0f;
-        }
-        float max = Math.max(0.0f, f);
-        a = max;
-        return max;
-    }
-
-    public static void s(Object obj, float f) {
-        rm0.g(obj).setAlpha(f);
-    }
-
-    public static void t(Notification.Action.Builder builder) {
-        builder.setAuthenticationRequired(false);
-    }
-
-    public static void u(int i, Paint paint) {
-        BlendMode blendMode;
-        switch (i) {
-            case 1:
-                blendMode = BlendMode.PLUS;
-                break;
-            case 2:
-                blendMode = BlendMode.SCREEN;
-                break;
-            case 3:
-                blendMode = BlendMode.COLOR_DODGE;
-                break;
-            case 4:
-                blendMode = BlendMode.OVERLAY;
-                break;
-            case 5:
-                blendMode = BlendMode.SOFT_LIGHT;
-                break;
-            case 6:
-                blendMode = BlendMode.COLOR_BURN;
-                break;
-            default:
-                blendMode = null;
-                break;
-        }
-        paint.setBlendMode(blendMode);
-    }
-
-    public static void v(Object obj, float f) {
-        ((RenderNode) obj).setRenderEffect(f > 0.0f ? RenderEffect.createBlurEffect(f, f, Shader.TileMode.CLAMP) : null);
-    }
-
-    public static void w(Object obj, float f, float[] fArr) {
-        rm0.g(obj).setRenderEffect(RenderEffect.createColorFilterEffect(new ColorMatrixColorFilter(fArr), RenderEffect.createBlurEffect(f, f, Shader.TileMode.CLAMP)));
-    }
-
-    public static void x(MediaDrm mediaDrm, byte[] bArr, sj8 sj8Var) {
-        LogSessionId logSessionId;
-        LogSessionId a2 = sj8Var.a();
-        logSessionId = LogSessionId.LOG_SESSION_ID_NONE;
-        if (a2.equals(logSessionId)) {
+            o51Var.setOnClickListener(new lz(this, j, context, ysbVar3, tz4Var, (byte) 1));
             return;
         }
-        MediaDrm.PlaybackComponent playbackComponent = mediaDrm.getPlaybackComponent(bArr);
-        playbackComponent.getClass();
-        playbackComponent.setLogSessionId(a2);
-    }
-
-    public static void y(ep epVar, sj8 sj8Var) {
-        LogSessionId logSessionId;
-        LogSessionId a2 = sj8Var.a();
-        logSessionId = LogSessionId.LOG_SESSION_ID_NONE;
-        if (a2.equals(logSessionId)) {
-            return;
+        if (context != null) {
+            TextView textView7 = new TextView(context);
+            textView7.setTypeface(gl.o());
+            textView7.setGravity(17);
+            textView7.setText(ve6.a0(null, null, 2131749747, starGift.title));
+            textView7.setTextSize(1, 20.0f);
+            aub.X(textView7, i9, ysbVar3);
+            linearLayout.addView(textView7, uxe.t(-1, -2, 17, 20, 14, 20, 6));
+            TextView textView8 = new TextView(context);
+            textView8.setGravity(17);
+            of4.v(14.0f, 2131749745, 1, textView8, null);
+            aub.X(textView8, i9, ysbVar3);
+            linearLayout.addView(textView8, uxe.t(-1, -2, 17, 20, 0, 20, 16));
+            op8 op8Var = new op8(context, ysbVar3);
+            op8Var.a.l(ve6.M0(2131749753, null), false);
+            op8Var.b.setText(ve6.M0(2131749752, null));
+            op8Var.d.setVisibility(8);
+            ImageView imageView2 = op8Var.c;
+            imageView2.setImageResource(R.drawable.msg_emoji_gem);
+            PorterDuff.Mode mode = PorterDuff.Mode.SRC_ATOP;
+            aub.s(imageView2, i9, ysbVar3, mode);
+            linearLayout.addView(op8Var, uxe.k(6.0f, 0.0f, 6.0f, -2.0f, -1, -2));
+            op8 op8Var2 = new op8(context, ysbVar3);
+            op8Var2.a.l(ve6.M0(2131749751, null), false);
+            op8Var2.b.setText(ve6.M0(2131749750, null));
+            op8Var2.d.setVisibility(8);
+            ImageView imageView3 = op8Var2.c;
+            imageView3.setImageResource(R.drawable.menu_feature_cover_24);
+            aub.s(imageView3, i9, ysbVar3, mode);
+            linearLayout.addView(op8Var2, uxe.k(6.0f, 0.0f, 6.0f, -2.0f, -1, -2));
+            op8 op8Var3 = new op8(context, ysbVar3);
+            op8Var3.a.l(ve6.M0(2131749749, null), false);
+            op8Var3.b.setText(ve6.M0(2131749748, null));
+            op8Var3.d.setVisibility(8);
+            ImageView imageView4 = op8Var3.c;
+            imageView4.setImageResource(R.drawable.menu_verification);
+            aub.s(imageView4, i9, ysbVar3, mode);
+            linearLayout.addView(op8Var3, uxe.k(6.0f, 0.0f, 6.0f, 14.0f, -1, -2));
         }
-        ((MediaFormat) epVar.b).setString("log-session-id", a2.getStringId());
+        o51Var.i(wza.f2(ve6.M0(2131743535, null)), false, true);
+        o51Var.setOnClickListener(new k1(this, (byte) 12));
     }
 
-    public static void z(vz6 vz6Var, ComponentName componentName) {
+    @Override // zy0
+    public final sb9 B0(tb9 tb9Var) {
+        oec oecVar = new oec(this.j1, getContext(), this.a, 0, true, new c(this, (byte) 12), this.H0);
+        this.V1 = oecVar;
+        oecVar.r = false;
+        return oecVar;
+    }
+
+    @Override // zy0
+    public final CharSequence E0() {
+        return "";
+    }
+
+    @Override // yx0, android.app.Dialog, android.content.DialogInterface, kg0
+    public final void dismiss() {
+        dy4.c(this.a).n(this.O1, this);
+        super.dismiss();
+    }
+
+    @Override // yx0
+    public final void l0() {
+        super.l0();
         try {
-            MediaSession mediaSession = ((lz6) vz6Var.b).a;
-            mediaSession.getClass();
-            mediaSession.setMediaButtonBroadcastReceiver(componentName);
-        } catch (IllegalArgumentException e) {
-            if (!Build.MANUFACTURER.equals("motorola")) {
-                throw e;
+            int f = yn2.f(0.1f, ctb.v0(ctb.i5, this.H0), ctb.v0(ctb.h5, this.H0));
+            if (f != this.W1) {
+                this.W1 = f;
+                o0(f);
             }
-            xjd.d("MediaSessionLegacyStub", "caught IllegalArgumentException on a motorola device when attempting to set the media button broadcast receiver. See https://github.com/androidx/media/issues/1730 for details.", e);
+        } catch (Exception e) {
+            ae4.g(e, true);
         }
+    }
+
+    @Override // cy4
+    public final void q(zx4 zx4Var) {
+        this.U1 = zx4Var;
     }
 }

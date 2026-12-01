@@ -1,30 +1,47 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
 public final class ug9 {
-    public static final ug9 a;
-    public static final ug9 b;
-    public static final ug9 c;
-    public static final /* synthetic */ ug9[] d;
+    public static final /* synthetic */ Throwable a;
+    public static final /* synthetic */ ug9 b;
 
     static {
-        ug9 ug9Var = new ug9("BY_PRICE", 0);
-        a = ug9Var;
-        ug9 ug9Var2 = new ug9("BY_DATE", 1);
-        b = ug9Var2;
-        ug9 ug9Var3 = new ug9("BY_NUMBER", 2);
-        c = ug9Var3;
-        d = new ug9[]{ug9Var, ug9Var2, ug9Var3};
+        try {
+            b = new ug9();
+        } catch (Throwable th) {
+            a = th;
+        }
     }
 
-    public static ug9 valueOf(String str) {
-        return (ug9) Enum.valueOf(ug9.class, str);
+    public static ug9 a() {
+        String stringBuffer;
+        ug9 ug9Var = b;
+        if (ug9Var != null) {
+            return ug9Var;
+        }
+        Throwable th = a;
+        if (th == null) {
+            stringBuffer = "com.googlecode.mp4parser.RequiresParseDetailAspect";
+        } else {
+            StringBuffer stringBuffer2 = new StringBuffer("Exception while initializing com.googlecode.mp4parser.RequiresParseDetailAspect: ");
+            stringBuffer2.append(th);
+            stringBuffer = stringBuffer2.toString();
+        }
+        qq7 qq7Var = new qq7(stringBuffer);
+        qq7Var.a = th;
+        throw qq7Var;
     }
 
-    public static ug9[] values() {
-        return (ug9[]) d.clone();
+    public static void b(d4d d4dVar) {
+        Object obj = d4dVar.c;
+        if (obj instanceof z1) {
+            if (((z1) obj).isParsed()) {
+                return;
+            }
+            ((z1) obj).parseDetails();
+        } else {
+            throw new RuntimeException("Only methods in subclasses of " + z1.class.getName() + " can  be annotated with ParseDetail");
+        }
     }
 }

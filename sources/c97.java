@@ -1,94 +1,215 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class c97 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ i97 b;
+public abstract class c97 extends FrameLayout {
+    public final g87 E;
+    public final ArrayList F;
+    public final y87 G;
+    public final wl0 H;
+    public TLRPC.Peer a;
+    public final boolean b;
+    public final ov1 c;
+    public final e87 d;
+    public final a97 e;
+    public final h87 f;
+    public ValueAnimator h;
+    public final TLRPC.User n;
+    public final TLRPC.Chat r;
+    public boolean s;
+    public boolean w;
+    public final int x;
+    public boolean y;
 
-    public /* synthetic */ c97(i97 i97Var, byte b) {
-        this.a = b;
-        this.b = i97Var;
+    public c97(Context context, ov1 ov1Var, wl0 wl0Var, e87 e87Var, TLRPC.User user, TLRPC.Chat chat, int i, y87 y87Var, int i2, final boolean z) {
+        super(context);
+        this.E = new g87(this, (byte) 0);
+        this.F = new ArrayList(10);
+        this.b = z;
+        this.c = ov1Var;
+        this.x = i;
+        this.H = wl0Var;
+        this.n = user;
+        this.r = chat;
+        this.d = e87Var;
+        this.G = y87Var;
+        this.f = new h87(this, context, y87Var);
+        a97 a97Var = new a97(context, y87Var);
+        this.e = a97Var;
+        ul0 c = wl0Var.c(a97Var, null, false);
+        c.q(hzd.k(y87Var));
+        c.S.e = true;
+        c.r(gl.M(8.0f));
+        c.s(gl.M(16.0f));
+        a97Var.setBackground(c);
+        int i3 = 0;
+        for (int i4 = 0; i4 < 3; i4++) {
+            if (i4 == 0 && e87Var.a != null) {
+                this.e.a(0, ve6.M0(2131748293, null));
+            } else if (i4 != 1 || e87Var.b == null || z) {
+                if (i4 == 2 && e87Var.c != null && !z) {
+                    this.e.a(2, ve6.M0(2131748296, null));
+                }
+            } else {
+                this.e.a(1, ve6.M0(2131748297, null));
+            }
+            if (i4 == i2) {
+                i3 = this.e.a.size() - 1;
+            }
+        }
+        this.f.setAdapter(new i87(this, context));
+        this.f.setPosition(i3);
+        this.e.setSelectedTab(i3);
+        addView(this.e, uxe.e(-1, 66, 87));
+        addView(this.f, uxe.d(-1, -1.0f, nr7.D1, 0.0f, 0.0f, 0.0f, 66.0f));
+        this.e.setOnTabClick(new dl3(this, (byte) 27));
+        setOnTouchListener(new View.OnTouchListener() { // from class: f87
+            @Override // android.view.View.OnTouchListener
+            public final boolean onTouch(View view, MotionEvent motionEvent) {
+                if (motionEvent.getAction() == 1 && !z) {
+                    c97.this.a(true);
+                }
+                return true;
+            }
+        });
+        this.s = true;
+        setAlpha(0.0f);
+        setScaleX(0.95f);
+        setScaleY(0.95f);
+        animate().alpha(1.0f).scaleX(1.0f).setDuration(250L).setInterpolator(cc2.V).scaleY(1.0f);
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final i97 i97Var = this.b;
-        switch (b) {
-            case 0:
-                final byte b2 = 0;
-                hl.d3(new Runnable() { // from class: b97
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        i97 i97Var2 = i97Var;
-                        switch (b3) {
-                            case 0:
-                                i97Var2.f0(tLObject2, tL_error2);
-                                break;
-                            case 1:
-                                i97Var2.d0(tLObject2, tL_error2);
-                                break;
-                            default:
-                                i97Var2.e0(tLObject2, tL_error2);
-                                break;
+    /* JADX WARN: Code restructure failed: missing block: B:30:0x007e, code lost:
+    
+        if (r3.k != null) goto L40;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:31:0x0089, code lost:
+    
+        r5 = false;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:39:0x0087, code lost:
+    
+        if (r3.l == null) goto L38;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a(boolean z) {
+        int i;
+        if (this.s) {
+            byte b = 0;
+            this.s = false;
+            animate().alpha(0.0f).scaleX(0.95f).scaleY(0.95f).setDuration(250L).setInterpolator(cc2.V).setListener(new fh4((byte) 13, this, z));
+            int i2 = 0;
+            while (true) {
+                View[] viewArr = this.f.e;
+                if (i2 >= viewArr.length) {
+                    break;
+                }
+                View view = viewArr[i2];
+                if (view instanceof w87) {
+                    w87 w87Var = (w87) view;
+                    if (w87Var.a == 0) {
+                        w87Var.k();
+                        break;
+                    }
+                }
+                i2++;
+            }
+            ys1 ys1Var = (ys1) this;
+            ov1 ov1Var = ys1Var.I;
+            dv1 dv1Var = null;
+            ov1Var.eb = null;
+            ov1Var.o5();
+            e87 e87Var = ov1Var.x5;
+            if (e87Var != null) {
+                dv1 dv1Var2 = ov1Var.D5;
+                if (dv1Var2 == null) {
+                    dv1Var2 = e87Var.d;
+                    ov1Var.D5 = dv1Var2;
+                }
+                dv1 dv1Var3 = e87Var.d;
+                if (dv1Var3 == null) {
+                    ov1Var.D5 = null;
+                } else {
+                    dv1Var = dv1Var2;
+                }
+                if (dv1Var != null && dv1Var.m && dv1Var3 != null && dv1Var3.m) {
+                    boolean z2 = true;
+                    if (!dv1Var3.g) {
+                        if (!dv1Var3.h) {
+                            z2 = true ^ TextUtils.isEmpty(dv1Var3.i);
+                        }
+                        if (z2) {
+                            dv1 dv1Var4 = ov1Var.x5.d;
+                            ov1Var.D5 = dv1Var4;
+                            dv1Var4.f = false;
+                            if (ov1Var.hc == 2) {
+                                ov1Var.cc(ov1Var.F5, dv1Var4);
+                            }
                         }
                     }
-                });
-                break;
-            case 1:
-                final byte b3 = 1;
-                hl.d3(new Runnable() { // from class: b97
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        i97 i97Var2 = i97Var;
-                        switch (b32) {
-                            case 0:
-                                i97Var2.f0(tLObject2, tL_error2);
-                                break;
-                            case 1:
-                                i97Var2.d0(tLObject2, tL_error2);
-                                break;
-                            default:
-                                i97Var2.e0(tLObject2, tL_error2);
-                                break;
-                        }
+                }
+                dv1 dv1Var5 = ov1Var.D5;
+                if (dv1Var5 != null) {
+                    dv1Var5.f = false;
+                    e87 e87Var2 = ov1Var.x5;
+                    dv1Var5.b = e87Var2.e;
+                    dv1Var5.c = e87Var2.f;
+                    dv1Var5.f();
+                    if (ov1Var.hc == 2) {
+                        ov1Var.cc(ov1Var.F5, ov1Var.D5);
                     }
-                });
-                break;
-            default:
-                final byte b4 = 2;
-                hl.d3(new Runnable() { // from class: b97
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b4;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        i97 i97Var2 = i97Var;
-                        switch (b32) {
-                            case 0:
-                                i97Var2.f0(tLObject2, tL_error2);
-                                break;
-                            case 1:
-                                i97Var2.d0(tLObject2, tL_error2);
-                                break;
-                            default:
-                                i97Var2.e0(tLObject2, tL_error2);
-                                break;
-                        }
+                } else {
+                    ArrayList arrayList = new ArrayList();
+                    c87 c87Var = ov1Var.x5.b;
+                    if (c87Var != null) {
+                        c87Var.b(arrayList);
                     }
-                });
-                break;
+                    ov1Var.C6();
+                }
+            }
+            if (ov1Var.Tb && z) {
+                gl.e3(new xs1(ys1Var, b), 50L);
+                ov1Var.Tb = false;
+            }
+            Activity parentActivity = ov1Var.getParentActivity();
+            i = ((e) ov1Var).classGuid;
+            gl.W2(parentActivity, i);
+        }
+    }
+
+    public abstract void b();
+
+    public abstract void c(boolean z);
+
+    public void setSendAsPeer(TLRPC.Peer peer) {
+        this.a = peer;
+        int i = 0;
+        while (true) {
+            View[] viewArr = this.f.e;
+            if (i >= viewArr.length) {
+                return;
+            }
+            View view = viewArr[i];
+            if (view != null) {
+                w87 w87Var = (w87) view;
+                if (w87Var.a == 1) {
+                    w87Var.i();
+                }
+            }
+            i++;
         }
     }
 }

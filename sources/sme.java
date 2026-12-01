@@ -1,64 +1,118 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageManager;
-import android.content.pm.ProviderInfo;
-import android.content.pm.ResolveInfo;
-import android.content.pm.Signature;
-import android.os.Build;
-import android.util.Log;
+import android.graphics.Bitmap;
+import android.os.SystemClock;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Iterator;
+import java.util.Arrays;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class sme {
-    /* JADX WARN: Removed duplicated region for block: B:19:0x007c  */
-    /* JADX WARN: Removed duplicated region for block: B:22:? A[RETURN, SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static zo4 a(Context context) {
-        ProviderInfo providerInfo;
-        xo4 xo4Var;
-        ApplicationInfo applicationInfo;
-        jfe lb3Var = Build.VERSION.SDK_INT >= 28 ? new lb3() : new jfe();
-        PackageManager packageManager = context.getPackageManager();
-        w0f.a(packageManager, "Package manager required to locate emoji font provider");
-        Iterator<ResolveInfo> it = packageManager.queryIntentContentProviders(new Intent("androidx.content.action.LOAD_EMOJI_FONT"), 0).iterator();
-        while (true) {
-            if (!it.hasNext()) {
-                providerInfo = null;
-                break;
-            }
-            providerInfo = it.next().providerInfo;
-            if (providerInfo != null && (applicationInfo = providerInfo.applicationInfo) != null && (applicationInfo.flags & 1) == 1) {
-                break;
-            }
-        }
-        if (providerInfo != null) {
+public final class sme extends xl6 {
+    public boolean d = true;
+    public final s7f e;
+    public final yld f;
+    public final hef g;
+    public final h8f h;
+
+    public sme(lp5 lp5Var, yld yldVar, hef hefVar) {
+        w1f.i(lp5Var, "ImageLabelerOptions can not be null");
+        this.f = yldVar;
+        this.g = hefVar;
+        yed yedVar = new yed((byte) 8);
+        yedVar.b = Float.valueOf(lp5Var.a);
+        this.e = new s7f(yedVar);
+        this.h = new h8f(vj7.c().b(), (byte) 1);
+    }
+
+    @Override // ek7
+    public final synchronized void b() {
+        this.f.zzb();
+        hef hefVar = this.g;
+        dp dpVar = new dp();
+        dpVar.c = c3f.b;
+        pob pobVar = new pob((byte) 19, false);
+        pobVar.b = this.e;
+        nmd nmdVar = ymd.f;
+        Object[] objArr = {h3f.b};
+        cbf.a(1, objArr);
+        pobVar.c = new rpd(1, objArr);
+        dpVar.d = new j7f(pobVar);
+        nsb.c(1, new rd1(hefVar, new px(dpVar, 0), n3f.e, hefVar.b(), (byte) 4));
+    }
+
+    @Override // ek7
+    public final synchronized void c() {
+        this.f.zzc();
+        this.d = true;
+        hef hefVar = this.g;
+        dp dpVar = new dp();
+        dpVar.c = c3f.b;
+        nsb.c(1, new rd1(hefVar, new px(dpVar, 0), n3f.d, hefVar.b(), (byte) 4));
+    }
+
+    @Override // xl6
+    public final Object e(jt5 jt5Var) {
+        ArrayList a;
+        synchronized (this) {
+            long elapsedRealtime = SystemClock.elapsedRealtime();
             try {
-                String str = providerInfo.authority;
-                String str2 = providerInfo.packageName;
-                Signature[] i = lb3Var.i(packageManager, str2);
-                ArrayList arrayList = new ArrayList();
-                for (Signature signature : i) {
-                    arrayList.add(signature.toByteArray());
-                }
-                xo4Var = new xo4(str, str2, "emojicompat-emoji-font", Collections.singletonList(arrayList));
-            } catch (PackageManager.NameNotFoundException e) {
-                Log.wtf("emoji2.text.DefaultEmojiConfig", e);
+                a = this.f.a(jt5Var);
+                f(h3f.b, jt5Var, elapsedRealtime);
+                this.d = false;
+            } catch (wj7 e) {
+                f(e.a == 14 ? h3f.c : h3f.d, jt5Var, elapsedRealtime);
+                throw e;
             }
-            if (xo4Var == null) {
-                return new zo4(new yo4(context, xo4Var));
-            }
-            return null;
         }
-        xo4Var = null;
-        if (xo4Var == null) {
+        return a;
+    }
+
+    public final void f(h3f h3fVar, jt5 jt5Var, long j) {
+        long elapsedRealtime = SystemClock.elapsedRealtime() - j;
+        hef hefVar = this.g;
+        n3f n3fVar = n3f.b;
+        hefVar.getClass();
+        long elapsedRealtime2 = SystemClock.elapsedRealtime();
+        boolean z = false;
+        if (hefVar.c(n3fVar, elapsedRealtime2)) {
+            hefVar.i.put(n3fVar, Long.valueOf(elapsedRealtime2));
+            dp dpVar = new dp();
+            dpVar.c = c3f.b;
+            mxd mxdVar = new mxd((byte) 9);
+            dn2 dn2Var = new dn2((byte) 20, z);
+            dn2Var.b = Long.valueOf(Long.MAX_VALUE & elapsedRealtime);
+            dn2Var.c = h3fVar;
+            dn2Var.d = Boolean.valueOf(this.d);
+            Boolean bool = Boolean.TRUE;
+            dn2Var.e = bool;
+            dn2Var.f = bool;
+            mxdVar.b = new u1f(dn2Var);
+            Bitmap bitmap = jt5Var.a;
+            w1f.h(bitmap);
+            int allocationByteCount = bitmap.getAllocationByteCount();
+            whb whbVar = new whb((byte) 17, z);
+            whbVar.b = s0f.b;
+            whbVar.c = Integer.valueOf(allocationByteCount & ConnectionsManager.DEFAULT_DATACENTER_ID);
+            mxdVar.d = new c1f(whbVar);
+            mxdVar.c = this.e;
+            dpVar.e = new y6f(mxdVar);
+            nsb.c(1, new rd1(hefVar, new px(dpVar, 0), n3fVar, hefVar.b(), (byte) 4));
+        }
+        mxd mxdVar2 = new mxd((byte) 2);
+        mxdVar2.d = this.e;
+        mxdVar2.b = h3fVar;
+        mxdVar2.c = Boolean.valueOf(this.d);
+        nsb.c(1, new bef(this.g, new kzd(mxdVar2), elapsedRealtime));
+        long currentTimeMillis = System.currentTimeMillis();
+        h8f h8fVar = this.h;
+        short s = h3fVar.a;
+        long j2 = currentTimeMillis - elapsedRealtime;
+        synchronized (h8fVar) {
+            long elapsedRealtime3 = SystemClock.elapsedRealtime();
+            if (h8fVar.b.get() == -1 || elapsedRealtime3 - h8fVar.b.get() > 1800000) {
+                h8fVar.a.i(new lpb(0, Arrays.asList(new nj7(24305, s, 0, j2, currentTimeMillis, null, null, 0, -1)))).addOnFailureListener(new bi2(h8fVar, elapsedRealtime3, (byte) 11));
+            }
         }
     }
 }

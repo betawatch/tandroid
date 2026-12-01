@@ -1,19 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class z6e implements cu7 {
-    public static final z6e a = new z6e();
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    static {
-        irb.z(irb.p(qhd.class, irb.t(irb.p(qhd.class, new jgd(1)), 2)));
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class z6e extends c4 {
+    public static final Parcelable.Creator<z6e> CREATOR = new zzd((byte) 27);
+    public final int a;
+    public final ije b;
+
+    public z6e(int i, ije ijeVar) {
+        this.a = i;
+        this.b = ijeVar;
     }
 
-    @Override // x34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        x3f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        x3f.k(parcel, 3, this.b, i);
+        x3f.s(parcel, r);
     }
 }

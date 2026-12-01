@@ -1,64 +1,125 @@
 // default package
 
-import android.view.View;
+import j$.util.Objects;
+import java.io.EOFException;
 import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.concurrent.CountDownLatch;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public abstract class uk5 {
-    public static Runnable c;
-    public static Boolean h;
-    public static final HashSet a = new HashSet();
-    public static volatile boolean b = false;
-    public static boolean d = true;
-    public static boolean e = false;
-    public static boolean f = false;
-    public static boolean g = false;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class uk5 implements a7c {
+    public static final kq4 f;
+    public static final kq4 g;
+    public final a7c a;
+    public final kq4 b;
+    public kq4 c;
+    public byte[] d;
+    public int e;
 
-    public static void a() {
-        dx2 dx2Var = lp5.z().p;
-        CountDownLatch countDownLatch = (CountDownLatch) dx2Var.c;
-        if (countDownLatch != null) {
-            countDownLatch.countDown();
-            dx2Var.c = null;
-        }
-        b = false;
-        e = false;
-        g = false;
-        c = null;
-        Iterator it = a.iterator();
-        while (it.hasNext()) {
-            ((View) it.next()).invalidate();
-        }
-        a.clear();
+    static {
+        jq4 jq4Var = new jq4();
+        jq4Var.s = pj7.n("application/id3");
+        f = new kq4(jq4Var);
+        jq4 jq4Var2 = new jq4();
+        jq4Var2.s = pj7.n("application/x-emsg");
+        g = new kq4(jq4Var2);
     }
 
-    public static boolean b(View view) {
-        if (b) {
-            a.add(view);
+    public uk5(a7c a7cVar, int i) {
+        this.a = a7cVar;
+        if (i == 1) {
+            this.b = f;
+        } else {
+            if (i != 3) {
+                ue6.j(mm9.j(i, "Unknown metadataType: "));
+                throw null;
+            }
+            this.b = g;
         }
-        return b;
+        this.d = new byte[0];
+        this.e = 0;
     }
 
-    public static boolean c(View... viewArr) {
-        Boolean bool = h;
-        if (bool == null) {
-            bool = Boolean.valueOf(qia.o() != 2);
-            h = bool;
+    @Override // a7c
+    public final void a(long j, int i, int i2, int i3, z6c z6cVar) {
+        this.c.getClass();
+        int i4 = this.e - i3;
+        m28 m28Var = new m28(Arrays.copyOfRange(this.d, i4 - i2, i4));
+        byte[] bArr = this.d;
+        System.arraycopy(bArr, i4, bArr, 0, i3);
+        this.e = i3;
+        String str = this.c.t;
+        kq4 kq4Var = this.b;
+        String str2 = kq4Var.t;
+        String str3 = kq4Var.t;
+        if (!Objects.equals(str, str2)) {
+            if (!"application/x-emsg".equals(this.c.t)) {
+                ald.f("HlsSampleStreamWrapper", "Ignoring sample for unsupported format: " + this.c.t);
+                return;
+            }
+            m64 c = pr.c(m28Var);
+            kq4 a = c.a();
+            if (a == null || !Objects.equals(str3, a.t)) {
+                ald.f("HlsSampleStreamWrapper", "Ignoring EMSG. Expected it to contain wrapped " + str3 + " but actual wrapped format: " + c.a());
+                return;
+            }
+            byte[] c2 = c.c();
+            c2.getClass();
+            m28Var = new m28(c2);
         }
-        if (!bool.booleanValue()) {
-            return false;
-        }
-        if (b) {
-            a.addAll(Arrays.asList(viewArr));
-        }
-        return b;
+        int a2 = m28Var.a();
+        a7c a7cVar = this.a;
+        a7cVar.e(a2, m28Var);
+        a7cVar.a(j, i, a2, 0, z6cVar);
     }
 
-    public static boolean d() {
-        return b || e || g;
+    @Override // a7c
+    public final void b(m28 m28Var, int i, int i2) {
+        int i3 = this.e + i;
+        byte[] bArr = this.d;
+        if (bArr.length < i3) {
+            bArr = Arrays.copyOf(bArr, (i3 / 2) + i3);
+            this.d = bArr;
+        }
+        m28Var.k(this.e, i, bArr);
+        this.e += i;
+    }
+
+    @Override // a7c
+    public final int c(f83 f83Var, int i, boolean z) {
+        int i2 = this.e + i;
+        byte[] bArr = this.d;
+        if (bArr.length < i2) {
+            bArr = Arrays.copyOf(bArr, (i2 / 2) + i2);
+            this.d = bArr;
+        }
+        int read = f83Var.read(bArr, this.e, i);
+        if (read != -1) {
+            this.e += read;
+            return read;
+        }
+        if (z) {
+            return -1;
+        }
+        throw new EOFException();
+    }
+
+    @Override // a7c
+    public final /* synthetic */ void e(int i, m28 m28Var) {
+        nsb.b(this, m28Var, i);
+    }
+
+    @Override // a7c
+    public final int f(f83 f83Var, int i, boolean z) {
+        return c(f83Var, i, z);
+    }
+
+    @Override // a7c
+    public final void g(kq4 kq4Var) {
+        this.c = kq4Var;
+        this.a.g(this.b);
+    }
+
+    @Override // a7c
+    public final void d(long j) {
     }
 }

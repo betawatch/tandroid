@@ -1,30 +1,17 @@
 // default package
 
-import java.util.Arrays;
+import java.math.RoundingMode;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class a0f {
-    public final qze a;
-    public final Integer b;
-
-    public /* synthetic */ a0f(gbb gbbVar) {
-        this.a = (qze) gbbVar.b;
-        this.b = (Integer) gbbVar.c;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+public abstract class a0f {
+    public static int a(long j, long j2) {
+        if (j > 0 && j2 > 0) {
+            long b0 = jhc.b0(j, 8000000L, j2, RoundingMode.HALF_UP);
+            if (b0 > 0 && b0 <= 2147483647L) {
+                return (int) b0;
+            }
         }
-        if (!(obj instanceof a0f)) {
-            return false;
-        }
-        a0f a0fVar = (a0f) obj;
-        return nze.a(this.a, a0fVar.a) && nze.a(this.b, a0fVar.b) && nze.a(null, null) && nze.a(null, null);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, null});
+        return -2147483647;
     }
 }

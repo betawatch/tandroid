@@ -1,36 +1,76 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import java.io.Serializable;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.Set;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class qr5 extends sq5 {
-    public final /* synthetic */ br5 c;
+public class qr5 extends tg0 implements Serializable {
+    public final transient he9 e;
+    public final transient int f;
 
-    public qr5(br5 br5Var) {
-        this.c = br5Var;
+    public qr5(he9 he9Var, int i) {
+        this.e = he9Var;
+        this.f = i;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        br5 br5Var = this.c;
-        switch (br5Var.d) {
-            case 0:
-                zt7 zt7Var = ((ed9) br5Var.e).e;
-                u0f.j(i, zt7Var.c);
-                return new yt7(zt7Var, i);
-            default:
-                zt7 zt7Var2 = ((ed9) br5Var.e).e;
-                u0f.j(i, zt7Var2.c);
-                return zt7Var2.a[i];
+    @Override // r3
+    public final boolean c(Object obj) {
+        return obj != null && super.c(obj);
+    }
+
+    @Override // r3
+    public final Collection e() {
+        return new vr5(this);
+    }
+
+    @Override // r3
+    public final Collection g() {
+        return (jr5) super.g();
+    }
+
+    @Override // r3
+    public final Iterator h() {
+        return new ur5(this);
+    }
+
+    @Override // r3
+    public final Collection i(Object obj) {
+        pr5 pr5Var = (pr5) this.e.get(obj);
+        if (pr5Var != null) {
+            return pr5Var;
         }
+        nr5 nr5Var = pr5.b;
+        return ce9.e;
     }
 
-    @Override // mq5
-    public final boolean m() {
-        return this.c.m();
+    @Override // r3
+    public final Set j() {
+        he9 he9Var = this.e;
+        bs5 bs5Var = he9Var.b;
+        if (bs5Var != null) {
+            return bs5Var;
+        }
+        fe9 d = he9Var.d();
+        he9Var.b = d;
+        return d;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.c.size();
+    @Override // r3
+    public final boolean k(Object obj, Object obj2) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // r3
+    public final int l() {
+        return this.f;
+    }
+
+    @Override // r3
+    /* renamed from: m, reason: merged with bridge method [inline-methods] */
+    public tr5 a() {
+        return this.e;
     }
 }

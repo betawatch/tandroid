@@ -1,83 +1,180 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import android.net.Uri;
+import android.os.Looper;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.concurrent.CopyOnWriteArrayList;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class ch0 implements ba6 {
-    public final ba6 a;
-    public byte b = 0;
-    public int c = -1;
-    public int d = -1;
+public abstract class ch0 {
+    public final ArrayList a = new ArrayList(1);
+    public final HashSet b = new HashSet(1);
+    public final jp c = new jp((Object) new CopyOnWriteArrayList(), 0, (Object) null, (byte) 9);
+    public final us3 d = new us3(new CopyOnWriteArrayList(), 0, null);
+    public Looper e;
+    public cxb f;
+    public wk8 g;
+    public rb3 h;
 
-    public ch0(ba6 ba6Var) {
-        this.a = ba6Var;
+    public abstract boolean a(jw6 jw6Var);
+
+    public final jp b(z27 z27Var) {
+        return new jp(this.c.d, 0, (Object) z27Var, (byte) 9);
     }
 
-    @Override // ba6
-    public final void I(int i, int i2) {
-        int i3;
-        if (this.b == 1 && i >= (i3 = this.c)) {
-            int i4 = this.d;
-            if (i <= i3 + i4) {
-                this.d = i4 + i2;
-                this.c = Math.min(i, i3);
-                return;
-            }
-        }
-        a();
-        this.c = i;
-        this.d = i2;
-        this.b = (byte) 1;
-    }
+    public abstract cx6 c(z27 z27Var, v07 v07Var, long j);
 
-    @Override // ba6
-    public final void R0(int i, int i2) {
-        int i3;
-        int i4;
-        int i5;
-        if (this.b == 3 && i <= (i4 = this.d + (i3 = this.c)) && (i5 = i + i2) >= i3) {
-            this.c = Math.min(i, i3);
-            this.d = Math.max(i4, i5) - this.c;
-        } else {
-            a();
-            this.c = i;
-            this.d = i2;
-            this.b = (byte) 3;
-        }
-    }
-
-    public final void a() {
-        byte b = this.b;
-        if (b == 0) {
+    public final void d(a37 a37Var) {
+        HashSet hashSet = this.b;
+        boolean isEmpty = hashSet.isEmpty();
+        hashSet.remove(a37Var);
+        if (isEmpty || !hashSet.isEmpty()) {
             return;
         }
-        ba6 ba6Var = this.a;
-        if (b == 1) {
-            ba6Var.I(this.c, this.d);
-        } else if (b == 2) {
-            ba6Var.x0(this.c, this.d);
-        } else if (b == 3) {
-            ba6Var.R0(this.c, this.d);
-        }
-        this.b = (byte) 0;
+        e();
     }
 
-    @Override // ba6
-    public final void f(int i, int i2) {
-        a();
-        this.a.f(i, i2);
+    public final void f(a37 a37Var) {
+        this.e.getClass();
+        HashSet hashSet = this.b;
+        boolean isEmpty = hashSet.isEmpty();
+        hashSet.add(a37Var);
+        if (isEmpty) {
+            g();
+        }
     }
 
-    @Override // ba6
-    public final void x0(int i, int i2) {
-        int i3;
-        if (this.b == 2 && (i3 = this.c) >= i && i3 <= i + i2) {
-            this.d += i2;
-            this.c = i;
-        } else {
-            a();
-            this.c = i;
-            this.d = i2;
-            this.b = (byte) 2;
+    public cxb h() {
+        return null;
+    }
+
+    public abstract jw6 i();
+
+    public boolean j() {
+        return true;
+    }
+
+    public final void l(a37 a37Var, wk8 wk8Var, rb3 rb3Var) {
+        Looper myLooper = Looper.myLooper();
+        Looper looper = this.e;
+        x1f.f(looper == null || looper == myLooper);
+        this.g = wk8Var;
+        this.h = rb3Var;
+        cxb cxbVar = this.f;
+        this.a.add(a37Var);
+        if (this.e == null) {
+            this.e = myLooper;
+            this.b.add(a37Var);
+            rb3Var.getClass();
+            m(rb3Var);
+            return;
         }
+        if (cxbVar != null) {
+            f(a37Var);
+            a37Var.a(this, cxbVar);
+        }
+    }
+
+    public abstract void m(y7c y7cVar);
+
+    public final void n(cxb cxbVar) {
+        this.f = cxbVar;
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((a37) obj).a(this, cxbVar);
+        }
+    }
+
+    public void o(cx6 cx6Var) {
+        xj5 xj5Var = (xj5) cx6Var;
+        xj5Var.b.e.remove(xj5Var);
+        for (wk5 wk5Var : xj5Var.K) {
+            if (wk5Var.U) {
+                for (vk5 vk5Var : wk5Var.M) {
+                    vk5Var.l();
+                    rs3 rs3Var = vk5Var.h;
+                    if (rs3Var != null) {
+                        rs3Var.c(vk5Var.e);
+                        vk5Var.h = null;
+                        vk5Var.g = null;
+                    }
+                }
+            }
+            tj5 tj5Var = wk5Var.d;
+            int m = tj5Var.s.m();
+            sc3 sc3Var = tj5Var.g;
+            Uri b = tj5Var.e[m].b();
+            rc3 rc3Var = (rc3) sc3Var.d.get(b);
+            if (rc3Var != null) {
+                HashMap hashMap = rc3Var.b;
+                x1f.p(hashMap.containsKey(b));
+                qc3 qc3Var = (qc3) hashMap.get(b);
+                qc3Var.getClass();
+                qc3Var.x = false;
+            }
+            tj5Var.o = null;
+            wk5Var.s.g0(wk5Var);
+            wk5Var.I.removeCallbacksAndMessages(null);
+            wk5Var.Y = true;
+            wk5Var.J.clear();
+        }
+        xj5Var.H = null;
+    }
+
+    public final void p(a37 a37Var) {
+        ArrayList arrayList = this.a;
+        arrayList.remove(a37Var);
+        if (!arrayList.isEmpty()) {
+            d(a37Var);
+            return;
+        }
+        this.e = null;
+        this.f = null;
+        this.g = null;
+        this.b.clear();
+        q();
+    }
+
+    public abstract void q();
+
+    public final void r(vs3 vs3Var) {
+        CopyOnWriteArrayList copyOnWriteArrayList = this.d.c;
+        Iterator it = copyOnWriteArrayList.iterator();
+        while (it.hasNext()) {
+            ts3 ts3Var = (ts3) it.next();
+            if (ts3Var.b == vs3Var) {
+                copyOnWriteArrayList.remove(ts3Var);
+            }
+        }
+    }
+
+    public final void s(d37 d37Var) {
+        CopyOnWriteArrayList copyOnWriteArrayList = (CopyOnWriteArrayList) this.c.d;
+        Iterator it = copyOnWriteArrayList.iterator();
+        while (it.hasNext()) {
+            c37 c37Var = (c37) it.next();
+            if (c37Var.b == d37Var) {
+                copyOnWriteArrayList.remove(c37Var);
+            }
+        }
+    }
+
+    public abstract void t(jw6 jw6Var);
+
+    public void e() {
+    }
+
+    public void g() {
+    }
+
+    public void k() {
     }
 }

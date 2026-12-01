@@ -1,93 +1,67 @@
 // default package
 
-import java.lang.reflect.Method;
-import java.util.HashMap;
-import java.util.Map;
+import java.math.RoundingMode;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
 public final class wi2 {
-    public static final wi2 c = new wi2();
-    public final HashMap a = new HashMap();
-    public final HashMap b = new HashMap();
+    public final ed0 a;
+    public final a7c b;
+    public final int c;
+    public final int d;
+    public final long e;
+    public final boolean f;
+    public int g;
+    public int h;
+    public int i;
+    public int j;
+    public int k;
+    public int l;
+    public long m;
+    public long[] n;
+    public int[] o;
 
-    public static void b(HashMap hashMap, vi2 vi2Var, d56 d56Var, Class cls) {
-        d56 d56Var2 = (d56) hashMap.get(vi2Var);
-        if (d56Var2 == null) {
-            hashMap.put(vi2Var, d56Var);
-            return;
+    public wi2(int i, ed0 ed0Var, a7c a7cVar, boolean z) {
+        int i2 = ed0Var.d;
+        this.a = ed0Var;
+        this.f = z;
+        int a = ed0Var.a();
+        boolean z2 = true;
+        if (a != 1 && a != 2) {
+            z2 = false;
         }
-        if (d56Var == d56Var2) {
-            return;
-        }
-        throw new IllegalArgumentException("Method " + vi2Var.b.getName() + " in " + cls.getName() + " already declared with different @OnLifecycleEvent value: previous value " + d56Var2 + ", new value " + d56Var);
+        x1f.f(z2);
+        int i3 = (((i % 10) + 48) << 8) | ((i / 10) + 48);
+        this.c = (a == 2 ? 1667497984 : 1651965952) | i3;
+        long j = ed0Var.b * 1000000;
+        long j2 = ed0Var.c;
+        String str = jhc.a;
+        this.e = jhc.b0(i2, j, j2, RoundingMode.DOWN);
+        this.b = a7cVar;
+        this.d = a == 2 ? i3 | 1650720768 : -1;
+        this.m = -1L;
+        this.n = new long[512];
+        this.o = new int[512];
+        this.g = i2;
     }
 
-    public final ui2 a(Class cls, Method[] methodArr) {
-        int i;
-        Class superclass = cls.getSuperclass();
-        HashMap hashMap = new HashMap();
-        HashMap hashMap2 = this.a;
-        if (superclass != null) {
-            ui2 ui2Var = (ui2) hashMap2.get(superclass);
-            if (ui2Var == null) {
-                ui2Var = a(superclass, null);
-            }
-            hashMap.putAll(ui2Var.b);
+    public final v3a a(int i) {
+        return new v3a((this.e / this.g) * this.o[i], this.n[i]);
+    }
+
+    public final s3a b(long j) {
+        if (this.l == 0) {
+            v3a v3aVar = new v3a(0L, this.m);
+            return new s3a(v3aVar, v3aVar);
         }
-        for (Class<?> cls2 : cls.getInterfaces()) {
-            ui2 ui2Var2 = (ui2) hashMap2.get(cls2);
-            if (ui2Var2 == null) {
-                ui2Var2 = a(cls2, null);
-            }
-            for (Map.Entry entry : ui2Var2.b.entrySet()) {
-                b(hashMap, (vi2) entry.getKey(), (d56) entry.getValue(), cls);
-            }
+        int i = (int) (j / (this.e / this.g));
+        int e = jhc.e(this.o, i, true, true);
+        if (this.o[e] == i) {
+            v3a a = a(e);
+            return new s3a(a, a);
         }
-        if (methodArr == null) {
-            try {
-                methodArr = cls.getDeclaredMethods();
-            } catch (NoClassDefFoundError e) {
-                throw new IllegalArgumentException("The observer class has some methods that use newer APIs which are not available in the current OS version. Lifecycles cannot access even other methods so you should make sure that your observer classes only access framework classes that are available in your min API level OR use lifecycle:compiler annotation processor.", e);
-            }
-        }
-        boolean z = false;
-        for (Method method : methodArr) {
-            hv7 hv7Var = (hv7) method.getAnnotation(hv7.class);
-            if (hv7Var != null) {
-                Class<?>[] parameterTypes = method.getParameterTypes();
-                if (parameterTypes.length <= 0) {
-                    i = 0;
-                } else {
-                    if (!n56.class.isAssignableFrom(parameterTypes[0])) {
-                        wd6.i("invalid parameter type. Must be one and instanceof LifecycleOwner");
-                        return null;
-                    }
-                    i = 1;
-                }
-                d56 value = hv7Var.value();
-                if (parameterTypes.length > 1) {
-                    if (!d56.class.isAssignableFrom(parameterTypes[1])) {
-                        wd6.i("invalid parameter type. second arg must be an event");
-                        return null;
-                    }
-                    if (value != d56.ON_ANY) {
-                        wd6.i("Second arg is supported only for ON_ANY value");
-                        return null;
-                    }
-                    i = 2;
-                }
-                if (parameterTypes.length > 2) {
-                    wd6.i("cannot have more than 2 params");
-                    return null;
-                }
-                b(hashMap, new vi2(i, method), value, cls);
-                z = true;
-            }
-        }
-        ui2 ui2Var3 = new ui2(hashMap);
-        hashMap2.put(cls, ui2Var3);
-        this.b.put(cls, Boolean.valueOf(z));
-        return ui2Var3;
+        v3a a2 = a(e);
+        int i2 = e + 1;
+        return i2 < this.n.length ? new s3a(a2, a(i2)) : new s3a(a2, a2);
     }
 }

@@ -1,40 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import j$.util.Objects;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class vze extends jbe {
-    private static final vze zzb;
-    private int zzd;
-    private int zze;
-
-    static {
-        vze vzeVar = new vze();
-        zzb = vzeVar;
-        jbe.k(vze.class, vzeVar);
-    }
-
-    public static vze n() {
-        return zzb;
-    }
-
-    @Override // jbe
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+public abstract class vze {
+    public static String a(ArrayList arrayList) {
+        int size = arrayList.size();
+        boolean z = false;
+        String str = null;
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            String str2 = ((b7c) obj).a.g.t;
+            if (pj7.m(str2)) {
+                return "video/mp4";
+            }
+            if (pj7.i(str2)) {
+                z = true;
+            } else if (pj7.k(str2)) {
+                if (Objects.equals(str2, "image/heic")) {
+                    str = "image/heif";
+                } else if (Objects.equals(str2, "image/avif")) {
+                    str = "image/avif";
+                }
+            }
         }
-        if (i2 == 2) {
-            return new bke(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", e0e.i});
-        }
-        if (i2 == 3) {
-            return new vze();
-        }
-        if (i2 == 4) {
-            return new kyd(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
-        }
-        throw null;
+        return z ? "audio/mp4" : str != null ? str : "application/mp4";
     }
 }

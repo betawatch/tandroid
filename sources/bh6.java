@@ -1,49 +1,10 @@
 // default package
 
-import org.telegram.ui.Components.EditTextBoldCursor;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class bh6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mi6 b;
-
-    public /* synthetic */ bh6(mi6 mi6Var, byte b) {
-        this.a = b;
-        this.b = mi6Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        mi6 mi6Var = this.b;
-        switch (b) {
-            case 0:
-                mi6Var.N.m();
-                break;
-            case 1:
-                mi6Var.O = null;
-                mi6Var.P = null;
-                mi6Var.o(true);
-                mi6Var.e.n(null, null, mi6Var.f, null);
-                fi1 fi1Var = mi6Var.n;
-                p59 p59Var = mi6Var.K;
-                fi1Var.setAnimation(p59Var);
-                p59Var.H(0);
-                mi6Var.M = true;
-                break;
-            case 2:
-                mi6Var.M = true;
-                break;
-            default:
-                EditTextBoldCursor editTextBoldCursor = mi6Var.c;
-                if (editTextBoldCursor != null) {
-                    editTextBoldCursor.requestFocus();
-                    editTextBoldCursor.setSelection(editTextBoldCursor.length());
-                    hl.F3(editTextBoldCursor);
-                    break;
-                }
-                break;
-        }
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class bh6 extends a19 implements rt4 {
+    @Override // rt4
+    public final Object invoke() {
+        return this.receiver.getClass().getSimpleName();
     }
 }

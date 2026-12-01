@@ -1,22 +1,58 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class ww4 extends qw4 {
-    public static final /* synthetic */ int b = 0;
-    public static final /* synthetic */ int c = 0;
+public abstract class ww4 implements Cloneable {
+    public final yw4 a;
+    public yw4 b;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public ww4(i1 i1Var, String str) {
-        super(str, r2);
-        String concat = "androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/".concat(i1Var.a);
-        if (concat.length() > 0) {
+    public ww4(yw4 yw4Var) {
+        this.a = yw4Var;
+        if (yw4Var.g()) {
+            ue6.j("Default instance must be immutable.");
+            throw null;
+        }
+        this.b = yw4Var.i();
+    }
+
+    public final yw4 a() {
+        yw4 b = b();
+        b.getClass();
+        if (yw4.f(b, true)) {
+            return b;
+        }
+        throw new iec();
+    }
+
+    public final yw4 b() {
+        boolean g = this.b.g();
+        yw4 yw4Var = this.b;
+        if (!g) {
+            return yw4Var;
+        }
+        yw4Var.getClass();
+        g19 g19Var = g19.c;
+        g19Var.getClass();
+        g19Var.a(yw4Var.getClass()).c(yw4Var);
+        yw4Var.h();
+        return this.b;
+    }
+
+    public final void c() {
+        if (this.b.g()) {
             return;
         }
-        wd6.i("type must not be empty");
-        throw null;
+        yw4 i = this.a.i();
+        yw4 yw4Var = this.b;
+        g19 g19Var = g19.c;
+        g19Var.getClass();
+        g19Var.a(i.getClass()).b(i, yw4Var);
+        this.b = i;
+    }
+
+    public final Object clone() {
+        ww4 ww4Var = (ww4) this.a.c(5);
+        ww4Var.b = b();
+        return ww4Var;
     }
 }

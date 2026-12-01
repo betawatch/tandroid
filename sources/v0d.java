@@ -1,60 +1,238 @@
 // default package
 
-import java.math.RoundingMode;
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+import android.text.TextPaint;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class v0d implements r2a {
-    public final yr9 a;
-    public final int b;
-    public final long c;
-    public final long d;
-    public final long e;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class v0d extends View {
+    public ObjectAnimator E;
+    public final View F;
+    public int[] G;
+    public final f20 H;
+    public final Paint I;
+    public float J;
+    public final ysb a;
+    public final Paint b;
+    public final Paint c;
+    public final TextPaint d;
+    public final Paint e;
+    public String f;
+    public int h;
+    public int n;
+    public final RectF r;
+    public boolean s;
+    public final Canvas w;
+    public final Bitmap x;
+    public float y;
 
-    public v0d(yr9 yr9Var, int i, long j, long j2) {
-        this.a = yr9Var;
-        this.b = i;
-        this.c = j;
-        long j3 = (j2 - j) / yr9Var.c;
-        this.d = j3;
-        this.e = i(j3);
-    }
-
-    @Override // r2a
-    public final boolean c() {
-        return true;
-    }
-
-    @Override // r2a
-    public final boolean d() {
-        return false;
-    }
-
-    @Override // r2a
-    public final q2a e(long j) {
-        yr9 yr9Var = this.a;
-        long j2 = this.d - 1;
-        long j3 = egc.j((yr9Var.b * j) / (this.b * 1000000), 0L, j2);
-        int i = yr9Var.c;
-        long j4 = this.c;
-        long i2 = i(j3);
-        t2a t2aVar = new t2a(i2, (i * j3) + j4);
-        if (i2 >= j || j3 == j2) {
-            return new q2a(t2aVar, t2aVar);
+    public v0d(Context context, boolean z, View view, ysb ysbVar) {
+        super(context);
+        this.G = new int[4];
+        this.H = new f20(this);
+        this.I = new Paint(1);
+        this.a = ysbVar;
+        this.r = new RectF();
+        if (z) {
+            Bitmap createBitmap = Bitmap.createBitmap(gl.M(18.0f), gl.M(18.0f), Bitmap.Config.ARGB_4444);
+            this.x = createBitmap;
+            this.w = new Canvas(createBitmap);
         }
-        long j5 = j3 + 1;
-        return new q2a(t2aVar, new t2a(i(j5), (i * j5) + j4));
+        this.F = view;
+        TextPaint textPaint = new TextPaint(1);
+        this.d = textPaint;
+        textPaint.setTextSize(gl.M(14.0f));
+        textPaint.setTypeface(gl.o());
+        Paint paint = new Paint(1);
+        this.c = paint;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(gl.M(2.0f));
+        paint.setColor(0);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        PorterDuff.Mode mode = PorterDuff.Mode.CLEAR;
+        paint.setXfermode(new PorterDuffXfermode(mode));
+        Paint paint2 = new Paint(1);
+        this.b = paint2;
+        paint2.setColor(0);
+        paint2.setXfermode(new PorterDuffXfermode(mode));
+        this.e = new Paint(1);
     }
 
-    @Override // r2a
-    public final long h() {
-        return this.e;
+    private void setProgress(float f) {
+        if (this.y == f) {
+            return;
+        }
+        this.y = f;
+        invalidate();
     }
 
-    public final long i(long j) {
-        long j2 = j * this.b;
-        long j3 = this.a.b;
-        String str = egc.a;
-        return egc.b0(j2, 1000000L, j3, RoundingMode.DOWN);
+    public final void a(boolean z, boolean z2) {
+        if (z == this.s) {
+            return;
+        }
+        this.s = z;
+        if (z2) {
+            ObjectAnimator ofFloat = ObjectAnimator.ofFloat(this, this.H, z ? 1.0f : 0.0f);
+            this.E = ofFloat;
+            ofFloat.setDuration(300L);
+            this.E.start();
+            return;
+        }
+        ObjectAnimator objectAnimator = this.E;
+        if (objectAnimator != null) {
+            objectAnimator.cancel();
+        }
+        this.y = z ? 1.0f : 0.0f;
+        invalidate();
+    }
+
+    public final void b(int i, int i2) {
+        int[] iArr = this.G;
+        if (iArr == null) {
+            iArr = new int[4];
+            this.G = iArr;
+        }
+        iArr[i] = i2;
+        invalidate();
+    }
+
+    public TextPaint getTextPaint() {
+        return this.d;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float f;
+        Canvas canvas2 = canvas;
+        float measuredWidth = getMeasuredWidth();
+        float measuredHeight = getMeasuredHeight();
+        RectF rectF = this.r;
+        rectF.set(0.0f, 0.0f, measuredWidth, measuredHeight);
+        View view = this.F;
+        ysb ysbVar = this.a;
+        ctb.s(this, view, ysbVar);
+        float measuredHeight2 = getMeasuredHeight() / 2;
+        float measuredHeight3 = getMeasuredHeight() / 2;
+        Paint e = ysbVar != null ? ysbVar.e("paintChatActionBackground") : null;
+        if (e == null) {
+            e = ctb.T0("paintChatActionBackground");
+        }
+        canvas2.drawRoundRect(rectF, measuredHeight2, measuredHeight3, e);
+        if (ysbVar == null ? ctb.b1() : ysbVar.h()) {
+            float measuredHeight4 = getMeasuredHeight() / 2;
+            float measuredHeight5 = getMeasuredHeight() / 2;
+            Paint e2 = ysbVar != null ? ysbVar.e("paintChatActionBackgroundDarken") : null;
+            if (e2 == null) {
+                e2 = ctb.T0("paintChatActionBackgroundDarken");
+            }
+            canvas2.drawRoundRect(rectF, measuredHeight4, measuredHeight5, e2);
+        }
+        if (this.J > 0.0f) {
+            canvas2.drawRoundRect(rectF, getMeasuredHeight() / 2, getMeasuredHeight() / 2, this.I);
+        }
+        int i = ctb.Zc;
+        int v0 = ctb.v0(i, ysbVar);
+        TextPaint textPaint = this.d;
+        textPaint.setColor(v0);
+        int D = yo8.D(28.0f, getMeasuredWidth() - this.h, 2);
+        canvas2.drawText(this.f, gl.M(28.0f) + D, gl.M(21.0f), textPaint);
+        canvas2.save();
+        canvas2.translate(D, gl.M(7.0f));
+        Bitmap bitmap = this.x;
+        int i2 = 0;
+        Paint paint = this.e;
+        if (bitmap != null) {
+            float f2 = this.y;
+            float f3 = f2 / 0.5f;
+            if (f2 <= 0.5f) {
+                f = f3;
+            } else {
+                f3 = 2.0f - f3;
+                f = 1.0f;
+            }
+            float M = gl.M(1.0f) * f3;
+            rectF.set(M, M, gl.M(18.0f) - M, gl.M(18.0f) - M);
+            bitmap.eraseColor(0);
+            paint.setColor(ctb.v0(i, ysbVar));
+            float width = rectF.width() / 2.0f;
+            float height = rectF.height() / 2.0f;
+            Canvas canvas3 = this.w;
+            canvas3.drawRoundRect(rectF, width, height, paint);
+            if (f != 1.0f) {
+                float min = Math.min(gl.M(7.0f), (gl.M(7.0f) * f) + M);
+                rectF.set(gl.M(2.0f) + min, gl.M(2.0f) + min, gl.M(16.0f) - min, gl.M(16.0f) - min);
+                canvas3.drawRoundRect(rectF, rectF.width() / 2.0f, rectF.height() / 2.0f, this.b);
+            }
+            if (this.y > 0.5f) {
+                float f4 = 1.0f - f3;
+                Paint paint2 = this.c;
+                canvas3.drawLine(gl.M(7.3f), gl.M(13.0f), (int) (gl.M(7.3f) - (gl.M(2.5f) * f4)), (int) (gl.M(13.0f) - (gl.M(2.5f) * f4)), paint2);
+                canvas3.drawLine(gl.M(7.3f), gl.M(13.0f), (int) ((gl.M(6.0f) * f4) + gl.M(7.3f)), (int) (gl.M(13.0f) - (gl.M(6.0f) * f4)), paint2);
+            }
+            canvas2.drawBitmap(bitmap, 0.0f, 0.0f, (Paint) null);
+        } else {
+            rectF.set(0.0f, 0.0f, gl.M(18.0f), gl.M(18.0f));
+            int[] iArr = this.G;
+            if (iArr[3] != 0) {
+                while (i2 < 4) {
+                    paint.setColor(this.G[i2]);
+                    RectF rectF2 = rectF;
+                    canvas2.drawArc(rectF2, (i2 * 90) - 90, 90.0f, true, paint);
+                    i2++;
+                    rectF = rectF2;
+                    canvas2 = canvas;
+                }
+            } else {
+                RectF rectF3 = rectF;
+                if (iArr[2] != 0) {
+                    while (i2 < 3) {
+                        paint.setColor(this.G[i2]);
+                        RectF rectF4 = rectF3;
+                        canvas.drawArc(rectF4, (i2 * nr7.E1) - 90, 120.0f, true, paint);
+                        rectF3 = rectF4;
+                        i2++;
+                    }
+                } else if (iArr[1] != 0) {
+                    while (i2 < 2) {
+                        paint.setColor(this.G[i2]);
+                        RectF rectF5 = rectF3;
+                        canvas.drawArc(rectF5, (i2 * nr7.J2) - 90, 180.0f, true, paint);
+                        i2++;
+                        rectF3 = rectF5;
+                    }
+                } else {
+                    canvas2 = canvas;
+                    paint.setColor(iArr[0]);
+                    canvas2.drawRoundRect(rectF3, rectF3.width() / 2.0f, rectF3.height() / 2.0f, paint);
+                }
+            }
+            canvas2 = canvas;
+        }
+        canvas2.restore();
+    }
+
+    @Override // android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(yo8.E(56.0f, this.n, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(32.0f), TLObject.FLAG_30));
+    }
+
+    public void setDimAmount(float f) {
+        this.J = f;
+        this.I.setColor(yn2.o(-16777216, (int) (f * 255.0f)));
+        invalidate();
     }
 }

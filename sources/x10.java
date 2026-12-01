@@ -1,317 +1,100 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.RectF;
+import android.app.Activity;
 import android.view.MotionEvent;
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.ProfileActivity;
-import org.telegram.ui.SecretMediaViewer;
+import android.view.accessibility.AccessibilityNodeInfo;
+import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class x10 extends a {
-    public final /* synthetic */ byte H1;
-    public final /* synthetic */ Object I1;
+public final class x10 extends u69 {
+    public final w10 E;
+    public final w10 F;
+    public long G;
+    public final /* synthetic */ float H;
+    public final /* synthetic */ s20 I;
+    public float r;
+    public float s;
+    public int w;
+    public long x;
+    public long y;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ x10(byte b, Context context, Object obj) {
-        super(context, null);
-        this.H1 = b;
-        this.I1 = obj;
+    public x10(s20 s20Var, Activity activity, float f) {
+        super(activity);
+        this.I = s20Var;
+        this.H = f;
+        this.w = 0;
+        this.E = new w10(this, (byte) 0);
+        this.F = new w10(this, (byte) 1);
     }
 
-    @Override // org.telegram.ui.ActionBar.a
-    public final boolean A() {
-        switch (this.H1) {
-            case 2:
-                xi3 xi3Var = ((gk3) this.I1).H3;
-                return xi3Var != null && xi3Var.c();
-            default:
-                return super.A();
-        }
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.addAction(16);
     }
 
-    @Override // org.telegram.ui.ActionBar.a
-    public final void C(boolean z) {
-        switch (this.H1) {
-            case 2:
-                xi3 xi3Var = ((gk3) this.I1).H3;
-                if (xi3Var != null && xi3Var.c() && getBackButton() != null) {
-                    getBackButton().animate().alpha(z ? 1.0f : 0.0f).start();
-                }
-                super.C(z);
-                break;
-            default:
-                super.C(z);
-                break;
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.a
-    public final void H(int i, boolean z) {
-        ImageView imageView;
-        switch (this.H1) {
-            case 6:
-                ProfileActivity profileActivity = (ProfileActivity) this.I1;
-                super.H(i, z);
-                if (!z) {
-                    profileActivity.I5 = i;
-                    profileActivity.V3();
-                    ImageView imageView2 = profileActivity.Y0;
-                    if (imageView2 != null) {
-                        imageView2.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY));
-                    }
-                }
-                if (profileActivity.J0 && (imageView = this.e) != null) {
-                    imageView.setColorFilter(i, PorterDuff.Mode.SRC_IN);
-                    break;
-                }
-                break;
-            default:
-                super.H(i, z);
-                break;
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.a
-    public final boolean Q(View view) {
-        switch (this.H1) {
-            case 2:
-                return super.Q(view) || view == ((gk3) this.I1).n0;
-            default:
-                return super.Q(view);
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.a
-    public final void R(View[] viewArr, boolean[] zArr) {
-        switch (this.H1) {
-            case 2:
-                super.R(viewArr, zArr);
-                ((gk3) this.I1).h.a(true, true);
-                break;
-            default:
-                super.R(viewArr, zArr);
-                break;
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.a, android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.H1) {
-            case 2:
-                gk3 gk3Var = (gk3) this.I1;
-                sj3 sj3Var = gk3Var.Y;
-                if (sj3Var == null || sj3Var.getAlpha() <= 0.0f || !gk3Var.b.f) {
-                    break;
-                }
-                break;
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override // org.telegram.ui.ActionBar.a
-    public final void o(boolean z) {
-        switch (this.H1) {
-            case 2:
-                gk3 gk3Var = (gk3) this.I1;
-                gk3Var.Y.r.getText().clear();
-                if (z && gk3Var.Y.r.isFocused()) {
-                    hl.u1(gk3Var.Y.r);
-                }
-                gk3Var.Y.r.clearFocus();
-                gk3Var.Z.b(false);
-                break;
-            default:
-                super.o(z);
-                break;
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.a, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        switch (this.H1) {
-            case 6:
-                super.onLayout(z, i, i2, i3, i4);
-                ProfileActivity profileActivity = (ProfileActivity) this.I1;
-                RectF rectF = ProfileActivity.Z6;
-                profileActivity.h4(false);
-                break;
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                break;
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.a, android.view.View
+    /* JADX WARN: Code restructure failed: missing block: B:11:0x0028, code lost:
+    
+        if (r6 != 3) goto L19;
+     */
+    @Override // android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.H1) {
-            case 6:
-                ProfileActivity profileActivity = (ProfileActivity) this.I1;
-                i46 i46Var = profileActivity.Y;
-                Rect rect = profileActivity.M2;
-                i46Var.getHitRect(rect);
-                if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                    break;
+        s20 s20Var = this.I;
+        x10 x10Var = s20Var.z1;
+        if (s20Var.I1.x || s20Var.w2 == 1) {
+            return false;
+        }
+        float rawX = motionEvent.getRawX();
+        float rawY = motionEvent.getRawY();
+        int action = motionEvent.getAction();
+        w10 w10Var = this.E;
+        if (action == 0) {
+            this.r = rawX;
+            this.s = rawY;
+            this.G = System.currentTimeMillis();
+            s20Var.w2 = 0;
+            gl.e3(w10Var, 300L);
+            if (getBackground() != null) {
+                getBackground().setHotspot(this.r, this.s);
+            }
+            setPressed(true);
+            return true;
+        }
+        if (action != 1) {
+            if (action == 2) {
+                float f = rawX - this.r;
+                float f2 = rawY - this.s;
+                float f3 = (f2 * f2) + (f * f);
+                float f4 = this.H;
+                if (f3 > f4 * f4 && s20Var.w2 == 0) {
+                    gl.r(w10Var);
+                    setPressed(false);
                 }
-                break;
+            }
+            return true;
         }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        byte b = this.H1;
-        Object obj = this.I1;
-        switch (b) {
-            case 0:
-                super.setAlpha(f);
-                ((i20) obj).b.invalidate();
-                break;
-            case 1:
-                s12 s12Var = (s12) obj;
-                p02 p02Var = s12Var.A2;
-                TextView textView = s12Var.g3;
-                p02 p02Var2 = s12Var.u3;
-                float alpha = getAlpha();
-                super.setAlpha(f);
-                if (alpha != f) {
-                    if (textView != null) {
-                        float f2 = 1.0f - f;
-                        textView.setAlpha(f2);
-                        textView.setVisibility(f2 > 0.0f ? 0 : 8);
-                    }
-                    s12Var.M0();
-                    s12Var.b.invalidate();
-                    if (p02Var != null && p02Var2 != null) {
-                        Object tag = p02Var.getTag();
-                        k12 k12Var = s12Var.v2;
-                        if (tag != null) {
-                            if (k12Var == null) {
-                                float f3 = f == 0.0f ? 1.0f : 0.0f;
-                                if (p02Var2.getAlpha() != f3) {
-                                    p02Var2.setAlpha(f3);
-                                    break;
-                                }
-                            }
-                        } else {
-                            if (k12Var == null || k12Var.M()) {
-                                p02Var2.setAlpha(1.0f - f);
-                                p02Var2.setTranslationY(hl.M(44.0f) * f);
-                            }
-                            p02Var.setTranslationY(hl.M(48.0f) * f);
-                            break;
-                        }
-                    }
-                }
-                break;
-            case 2:
-            case 6:
-            default:
-                super.setAlpha(f);
-                break;
-            case 3:
-                super.setAlpha(f);
-                ((PhotoViewer) obj).f0.invalidate();
-                break;
-            case 4:
-                super.setAlpha(f);
-                ((gm8) obj).b.invalidate();
-                break;
-            case 5:
-                if (getAlpha() != f) {
-                    super.setAlpha(f);
-                    ((io8) obj).b.invalidate();
-                    break;
-                }
-                break;
-            case 7:
-                super.setAlpha(f);
-                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) obj;
-                secretMediaViewer.r.setAlpha(f);
-                secretMediaViewer.n.setAlpha(f);
-                break;
+        gl.r(w10Var);
+        w10 w10Var2 = this.F;
+        gl.r(w10Var2);
+        if (s20Var.w2 == 0 && motionEvent.getAction() == 1 && System.currentTimeMillis() - this.G < 300) {
+            MediaController.z().Y();
+            x10Var.setProgress(0.0f);
+            x10Var.d();
         }
-    }
-
-    @Override // android.view.View
-    public final void setTag(Object obj) {
-        switch (this.H1) {
-            case 5:
-                super.setTag(obj);
-                io8 io8Var = (io8) this.I1;
-                x10 x10Var = io8Var.H1;
-                if (x10Var != null && x10Var.getTag() != null) {
-                    hl.m3(io8Var, fn2.h(xrb.v0(xrb.h5, io8Var.J0)) > 0.699999988079071d);
-                    break;
-                } else {
-                    e eVar = io8Var.l1;
-                    if (eVar != null) {
-                        hl.m3(io8Var, eVar.isLightStatusBar());
-                        break;
-                    }
-                }
-                break;
-            default:
-                super.setTag(obj);
-                break;
+        if (this.w > 0) {
+            this.y = 0L;
+            w10Var2.run();
+            MediaController.z().e0();
         }
-    }
-
-    @Override // org.telegram.ui.ActionBar.a, android.view.View
-    public final void setTranslationY(float f) {
-        View view;
-        switch (this.H1) {
-            case 2:
-                if (f != getTranslationY() && (view = ((gk3) this.I1).fragmentView) != null) {
-                    view.invalidate();
-                }
-                super.setTranslationY(f);
-                break;
-            default:
-                super.setTranslationY(f);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void setVisibility(int i) {
-        switch (this.H1) {
-            case 1:
-                super.setVisibility(i);
-                ((s12) this.I1).M0();
-                break;
-            default:
-                super.setVisibility(i);
-                break;
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.a
-    public final void x() {
-        switch (this.H1) {
-            case 2:
-                super.x();
-                ((gk3) this.I1).h.a(false, true);
-                break;
-            default:
-                super.x();
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ x10(hq7 hq7Var, Context context, trb trbVar, byte b) {
-        super(context, trbVar);
-        this.H1 = b;
-        this.I1 = hq7Var;
+        s20Var.x2 = -1.0f;
+        setPressed(false);
+        s20Var.w2 = 0;
+        this.w = 0;
+        return true;
     }
 }

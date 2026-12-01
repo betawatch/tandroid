@@ -1,81 +1,40 @@
 // default package
 
-import java.util.Map;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.ResultReceiver;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class ey implements Map.Entry, Cloneable {
-    public String a;
-    public String b;
-    public fy c;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class ey extends ResultReceiver {
+    public final WeakReference a;
+    public final int b;
 
-    public final Object clone() {
-        try {
-            return (ey) super.clone();
-        } catch (CloneNotSupportedException e) {
-            llb.h(e);
-            return null;
-        }
+    public ey(jy jyVar, int i) {
+        super(new Handler(Looper.getMainLooper()));
+        this.a = new WeakReference(jyVar);
+        this.b = i;
     }
 
-    @Override // java.util.Map.Entry
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // android.os.ResultReceiver
+    public final void onReceiveResult(int i, Bundle bundle) {
+        jy jyVar = (jy) this.a.get();
+        if (jyVar == null || jyVar.N) {
+            return;
         }
-        if (obj != null && ey.class == obj.getClass()) {
-            ey eyVar = (ey) obj;
-            String str = this.a;
-            String str2 = eyVar.a;
-            if (str == null ? str2 != null : !str.equals(str2)) {
-                return false;
-            }
-            String str3 = this.b;
-            String str4 = eyVar.b;
-            if (str3 != null) {
-                return str3.equals(str4);
-            }
-            if (str4 == null) {
-                return true;
-            }
+        if (this.b != jyVar.c0 || jyVar.b0 < 0) {
+            return;
         }
-        return false;
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object getKey() {
-        return this.a;
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object getValue() {
-        return this.b;
-    }
-
-    @Override // java.util.Map.Entry
-    public final int hashCode() {
-        String str = this.a;
-        int hashCode = (str != null ? str.hashCode() : 0) * 31;
-        String str2 = this.b;
-        return hashCode + (str2 != null ? str2.hashCode() : 0);
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object setValue(Object obj) {
-        String str;
-        String str2 = (String) obj;
-        fy fyVar = this.c;
-        String str3 = this.a;
-        int h = fyVar.h(str3);
-        String str4 = "";
-        if (h != -1 && (str = fyVar.c[h]) != null) {
-            str4 = str;
+        if (i == 0) {
+            jyVar.t();
+            return;
         }
-        int h2 = fyVar.h(str3);
-        if (h2 != -1) {
-            fyVar.c[h2] = str2;
+        if ((i == 3 || i == 1) && !jyVar.d0) {
+            zx zxVar = jyVar.e0;
+            gl.r(zxVar);
+            gl.e3(zxVar, 2500L);
         }
-        this.b = str2;
-        return str4;
     }
 }

@@ -1,13 +1,95 @@
 // default package
 
-import android.content.pm.PackageManager;
-import android.content.pm.Signature;
+import android.content.Context;
+import android.media.AudioFormat;
+import android.media.AudioManager;
+import android.os.Build;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class lb3 extends jfe {
-    @Override // jfe
-    public final Signature[] i(PackageManager packageManager, String str) {
-        return packageManager.getPackageInfo(str, 64).signatures;
+public final class lb3 {
+    public final Context a;
+    public Boolean b;
+
+    public lb3(Context context) {
+        this.a = context == null ? null : context.getApplicationContext();
+    }
+
+    public final v00 a(a00 a00Var, kq4 kq4Var) {
+        Boolean bool;
+        boolean booleanValue;
+        kq4Var.getClass();
+        int i = kq4Var.P;
+        a00Var.getClass();
+        int i2 = Build.VERSION.SDK_INT;
+        if (i2 < 29 || i == -1) {
+            return v00.d;
+        }
+        Boolean bool2 = this.b;
+        if (bool2 != null) {
+            booleanValue = bool2.booleanValue();
+        } else {
+            Context context = this.a;
+            if (context != null) {
+                String parameters = t00.e(context).getParameters("offloadVariableRateSupported");
+                bool = Boolean.valueOf(parameters != null && parameters.equals("offloadVariableRateSupported=1"));
+                this.b = bool;
+            } else {
+                bool = Boolean.FALSE;
+                this.b = bool;
+            }
+            booleanValue = bool.booleanValue();
+        }
+        String str = kq4Var.t;
+        str.getClass();
+        int c = pj7.c(str, kq4Var.l);
+        if (c == 0 || i2 < jhc.s(c)) {
+            return v00.d;
+        }
+        int i3 = kq4Var.O;
+        if (i3 == -1) {
+            i3 = jhc.t(kq4Var.N);
+        }
+        if (i3 == 0) {
+            return v00.d;
+        }
+        try {
+            AudioFormat build = new AudioFormat.Builder().setSampleRate(i).setChannelMask(i3).setEncoding(c).build();
+            if (i2 >= 33) {
+                int directPlaybackSupport = AudioManager.getDirectPlaybackSupport(build, a00Var.b());
+                if ((directPlaybackSupport & 1) == 0) {
+                    return v00.d;
+                }
+                r4 = (directPlaybackSupport & 3) == 3;
+                u00 u00Var = new u00();
+                u00Var.a = true;
+                u00Var.b = r4;
+                u00Var.c = booleanValue;
+                return u00Var.a();
+            }
+            if (i2 < 31) {
+                if (!AudioManager.isOffloadedPlaybackSupported(build, a00Var.b())) {
+                    return v00.d;
+                }
+                u00 u00Var2 = new u00();
+                u00Var2.a = true;
+                u00Var2.c = booleanValue;
+                return u00Var2.a();
+            }
+            int playbackOffloadSupport = AudioManager.getPlaybackOffloadSupport(build, a00Var.b());
+            if (playbackOffloadSupport == 0) {
+                return v00.d;
+            }
+            u00 u00Var3 = new u00();
+            if (i2 > 32 && playbackOffloadSupport == 2) {
+                r4 = true;
+            }
+            u00Var3.a = true;
+            u00Var3.b = r4;
+            u00Var3.c = booleanValue;
+            return u00Var3.a();
+        } catch (IllegalArgumentException unused) {
+            return v00.d;
+        }
     }
 }

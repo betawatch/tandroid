@@ -1,23 +1,21 @@
 // default package
 
-import org.telegram.messenger.MediaController;
+import android.content.Context;
+import android.os.Handler;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class fq6 implements Runnable {
-    public final /* synthetic */ MediaController a;
+public final class fq6 {
+    public final Context a;
+    public boolean b;
+    public m33 c;
+    public short d;
+    public Handler e;
+    public u74 f;
+    public byte g;
 
-    public fq6(MediaController mediaController) {
-        this.a = mediaController;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        MediaController mediaController = this.a;
-        a77 a77Var = mediaController.v0;
-        if (a77Var == null) {
-            return;
-        }
-        zc4.H(a77Var.K1).c0(mediaController.v0.F0(), true, false);
+    public fq6(Context context) {
+        this.a = context;
+        this.c = new m33(context, (byte) 1);
     }
 }

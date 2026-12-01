@@ -1,87 +1,76 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import android.os.Bundle;
+import java.util.HashSet;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class zz6 implements yt4 {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ cz6 b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ d07 d;
+public final class zz6 {
+    public static final fea f;
+    public static final fea g;
+    public static final nk8 h;
+    public static final nk8 i;
+    public final fea a;
+    public final nk8 b;
+    public final pr5 c;
+    public final pr5 d;
+    public final Bundle e;
 
-    public zz6(d07 d07Var, cz6 cz6Var, boolean z) {
-        this.d = d07Var;
-        this.b = cz6Var;
-        this.c = z;
-    }
-
-    @Override // yt4
-    public final void j(Throwable th) {
-        switch (this.a) {
-            case 0:
-                xjd.d("MediaSessionImpl", "Failed calling onPlayRequested", th);
+    static {
+        int i2;
+        HashSet hashSet = new HashSet();
+        ce9 ce9Var = eea.d;
+        int i3 = 0;
+        while (true) {
+            int i4 = ce9Var.d;
+            i2 = ce9Var.d;
+            if (i3 >= i4) {
                 break;
-            default:
-                if (th instanceof UnsupportedOperationException) {
-                    xjd.g("MediaSessionImpl", "UnsupportedOperationException: Make sure to implement MediaSession.Callback.onPlaybackResumption() if you add a media button receiver to your manifest or if you implement the recent media item contract with your MediaLibraryService.", th);
-                } else {
-                    xjd.d("MediaSessionImpl", "Failure calling MediaSession.Callback.onPlaybackResumption(): " + th.getMessage(), th);
-                }
-                d07 d07Var = this.d;
-                egc.L(d07Var.t);
-                if (this.c) {
-                    d07Var.n(this.b);
-                    break;
-                }
-                break;
+            }
+            hashSet.add(new eea(((Integer) ce9Var.get(i3)).intValue()));
+            i3++;
         }
-    }
-
-    @Override // yt4
-    public final void onSuccess(Object obj) {
-        byte b = this.a;
-        d07 d07Var = this.d;
-        boolean z = this.c;
-        cz6 cz6Var = this.b;
-        switch (b) {
-            case 0:
-                if (((Boolean) obj).booleanValue()) {
-                    boolean z2 = d07Var.t.m0(16) && d07Var.t.u() != null;
-                    boolean z3 = d07Var.t.m0(31) || d07Var.t.m0(20);
-                    cz6 q = d07Var.q(cz6Var);
-                    ij8 ij8Var = new ij8();
-                    ij8Var.a.b(1);
-                    jj8 b2 = ij8Var.b();
-                    if (!z2) {
-                        if (z3) {
-                            d07Var.e.getClass();
-                            fq5 b3 = zre.b(new UnsupportedOperationException());
-                            b3.b(new zt4(b3, new zz6(d07Var, q, z, b2), (byte) 0), new ze2(d07Var, (byte) 3));
-                            break;
-                        } else {
-                            xjd.f("MediaSessionImpl", "Play requested without current MediaItem, but playback resumption prevented by missing available commands");
-                        }
-                    }
-                    egc.L(d07Var.t);
-                    if (z) {
-                        d07Var.n(q);
-                        break;
-                    }
-                }
-                break;
-            default:
-                iye.b(d07Var.t, (dz6) obj);
-                egc.L(d07Var.t);
-                if (z) {
-                    d07Var.n(cz6Var);
-                    break;
-                }
-                break;
+        ce9 ce9Var2 = eea.e;
+        for (int i5 = 0; i5 < ce9Var2.d; i5++) {
+            hashSet.add(new eea(((Integer) ce9Var2.get(i5)).intValue()));
         }
+        f = new fea(hashSet);
+        HashSet hashSet2 = new HashSet();
+        for (int i6 = 0; i6 < i2; i6++) {
+            hashSet2.add(new eea(((Integer) ce9Var.get(i6)).intValue()));
+        }
+        g = new fea(hashSet2);
+        ac9 ac9Var = new ac9((byte) 10);
+        ce9 ce9Var3 = eea.f;
+        ac9Var.i(ce9Var3);
+        ac9Var.i(eea.g);
+        ac9Var.i(eea.d);
+        ac9Var.i(eea.e);
+        new fea((HashSet) ac9Var.b);
+        HashSet hashSet3 = new HashSet();
+        for (int i7 = 0; i7 < ce9Var3.d; i7++) {
+            hashSet3.add(new eea(((Integer) ce9Var3.get(i7)).intValue()));
+        }
+        for (int i8 = 0; i8 < i2; i8++) {
+            hashSet3.add(new eea(((Integer) ce9Var.get(i8)).intValue()));
+        }
+        new fea(hashSet3);
+        mk8 mk8Var = new mk8();
+        km4 km4Var = mk8.b;
+        z31 z31Var = mk8Var.a;
+        z31Var.c(km4Var);
+        z31Var.c(mk8.c);
+        h = mk8Var.b();
+        mk8 mk8Var2 = new mk8();
+        mk8Var2.a.c(km4Var);
+        i = mk8Var2.b();
     }
 
-    public zz6(d07 d07Var, cz6 cz6Var, boolean z, jj8 jj8Var) {
-        this.d = d07Var;
-        this.b = cz6Var;
-        this.c = z;
+    public zz6(fea feaVar, nk8 nk8Var, pr5 pr5Var, pr5 pr5Var2, Bundle bundle) {
+        this.a = feaVar;
+        this.b = nk8Var;
+        this.c = pr5Var;
+        this.d = pr5Var2;
+        this.e = bundle;
     }
 }

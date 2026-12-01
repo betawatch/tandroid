@@ -1,70 +1,50 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import java.io.EOFException;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class wp3 extends y1 {
-    public final /* synthetic */ byte a;
-    public final hk0 b;
+public final class wp3 implements a7c {
+    public final byte[] a = new byte[TLObject.FLAG_12];
 
-    public wp3(byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = new grb();
-                break;
-            default:
-                this.b = new vp3();
-                break;
+    @Override // a7c
+    public final void b(m28 m28Var, int i, int i2) {
+        m28Var.O(i);
+    }
+
+    @Override // a7c
+    public final int c(f83 f83Var, int i, boolean z) {
+        byte[] bArr = this.a;
+        int read = f83Var.read(bArr, 0, Math.min(bArr.length, i));
+        if (read != -1) {
+            return read;
         }
-    }
-
-    @Override // y1
-    public final void a(CharSequence charSequence) {
-        byte b = this.a;
-    }
-
-    @Override // y1
-    public final boolean b(hk0 hk0Var) {
-        switch (this.a) {
-            case 0:
-                return true;
-            default:
-                return super.b(hk0Var);
+        if (z) {
+            return -1;
         }
+        throw new EOFException();
     }
 
-    @Override // y1
-    public final hk0 e() {
-        byte b = this.a;
-        hk0 hk0Var = this.b;
-        switch (b) {
-            case 0:
-                return (vp3) hk0Var;
-            default:
-                return (grb) hk0Var;
-        }
+    @Override // a7c
+    public final /* synthetic */ void e(int i, m28 m28Var) {
+        nsb.b(this, m28Var, i);
     }
 
-    @Override // y1
-    public final boolean f() {
-        switch (this.a) {
-            case 0:
-                return true;
-            default:
-                return super.f();
-        }
+    @Override // a7c
+    public final int f(f83 f83Var, int i, boolean z) {
+        return c(f83Var, i, z);
     }
 
-    @Override // y1
-    public final al2 h(zp3 zp3Var) {
-        switch (this.a) {
-            case 0:
-                return al2.a(zp3Var.b);
-            default:
-                return null;
-        }
+    @Override // a7c
+    public final void d(long j) {
     }
 
-    private final void i(CharSequence charSequence) {
+    @Override // a7c
+    public final void g(kq4 kq4Var) {
+    }
+
+    @Override // a7c
+    public final void a(long j, int i, int i2, int i3, z6c z6cVar) {
     }
 }

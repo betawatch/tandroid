@@ -1,22 +1,71 @@
 // default package
 
-import android.os.Bundle;
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.ImageButton;
+import androidx.mediarouter.app.MediaRouteVolumeSlider;
+import java.util.HashMap;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class sy6 {
-    public final byte a;
-    public final boolean b;
-    public final boolean c;
-    public final boolean d;
-    public final Bundle e;
+public abstract class sy6 extends yc9 {
+    public nz6 v;
+    public final ImageButton w;
+    public final MediaRouteVolumeSlider x;
+    public final /* synthetic */ az6 y;
 
-    public sy6(ry6 ry6Var) {
-        this.a = ry6Var.a;
-        this.b = ry6Var.b;
-        this.c = ry6Var.c;
-        this.d = ry6Var.d;
-        Bundle bundle = ry6Var.e;
-        this.e = bundle == null ? Bundle.EMPTY : new Bundle(bundle);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sy6(az6 az6Var, View view, ImageButton imageButton, MediaRouteVolumeSlider mediaRouteVolumeSlider) {
+        super(view);
+        int color;
+        int color2;
+        this.y = az6Var;
+        this.w = imageButton;
+        this.x = mediaRouteVolumeSlider;
+        Context context = az6Var.E;
+        Drawable a = vwd.a(context, R.drawable.mr_cast_mute_button);
+        if (kze.h(context)) {
+            a.setTint(context.getColor(R.color.mr_dynamic_dialog_icon_light));
+        }
+        imageButton.setImageDrawable(a);
+        if (kze.h(context)) {
+            color = context.getColor(R.color.mr_cast_progressbar_progress_and_thumb_light);
+            color2 = context.getColor(R.color.mr_cast_progressbar_background_light);
+        } else {
+            color = context.getColor(R.color.mr_cast_progressbar_progress_and_thumb_dark);
+            color2 = context.getColor(R.color.mr_cast_progressbar_background_dark);
+        }
+        mediaRouteVolumeSlider.a(color, color2);
+    }
+
+    public final void t(nz6 nz6Var) {
+        this.v = nz6Var;
+        int i = nz6Var.p;
+        boolean z = i == 0;
+        ImageButton imageButton = this.w;
+        imageButton.setActivated(z);
+        imageButton.setOnClickListener(new g6(this, (byte) 10));
+        nz6 nz6Var2 = this.v;
+        MediaRouteVolumeSlider mediaRouteVolumeSlider = this.x;
+        mediaRouteVolumeSlider.setTag(nz6Var2);
+        mediaRouteVolumeSlider.setMax(nz6Var.q);
+        mediaRouteVolumeSlider.setProgress(i);
+        mediaRouteVolumeSlider.setOnSeekBarChangeListener(this.y.L);
+    }
+
+    public final void u(boolean z) {
+        ImageButton imageButton = this.w;
+        if (imageButton.isActivated() == z) {
+            return;
+        }
+        imageButton.setActivated(z);
+        HashMap hashMap = this.y.O;
+        if (z) {
+            hashMap.put(this.v.c, Integer.valueOf(this.x.getProgress()));
+        } else {
+            hashMap.remove(this.v.c);
+        }
     }
 }

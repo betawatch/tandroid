@@ -1,93 +1,92 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicInteger;
-import org.telegram.messenger.voip.ConferenceCall;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class bs2 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class bs2 extends Drawable {
+    public final Drawable a;
+    public final Drawable b;
+    public int d;
+    public int e;
+    public final ArrayList c = new ArrayList();
+    public boolean f = false;
+    public final lm g = new lm(new od2(this, 14), 420, q53.h);
+    public int h = nr7.d4;
 
-    public /* synthetic */ bs2(cv1 cv1Var, TLRPC.FileLocation[] fileLocationArr, String str, TLRPC.FileLocation[] fileLocationArr2, long j) {
-        this.a = (byte) 2;
-        this.c = cv1Var;
-        this.d = fileLocationArr;
-        this.e = str;
-        this.f = fileLocationArr2;
-        this.b = j;
+    public bs2(Drawable drawable, Drawable drawable2) {
+        this.a = drawable;
+        this.b = drawable2;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
-        Object obj4 = this.c;
-        switch (b) {
-            case 0:
-                ((ConferenceCall) obj4).lambda$poll$8((TL_phone.getGroupCallChainBlocks) obj3, this.b, (AtomicBoolean) obj2, (AtomicInteger) obj, tLObject, tL_error);
-                break;
-            case 1:
-                ef7 ef7Var = (ef7) obj4;
-                TLRPC.TL_messages_setChatAvailableReactions tL_messages_setChatAvailableReactions = (TLRPC.TL_messages_setChatAvailableReactions) obj3;
-                s82 s82Var = (s82) obj2;
-                t82 t82Var = (t82) obj;
-                ef7Var.getClass();
-                if (tLObject == null) {
-                    hl.d3(new ya7(t82Var, tL_error, (byte) 9));
-                    break;
-                } else {
-                    ef7Var.Y3((TLRPC.Updates) tLObject, false);
-                    long j = this.b;
-                    TLRPC.ChatFull N0 = ef7Var.N0(j);
-                    if (N0 != null) {
-                        if (N0 instanceof TLRPC.TL_chatFull) {
-                            N0.flags |= 262144;
-                        }
-                        if (N0 instanceof TLRPC.TL_channelFull) {
-                            N0.flags |= TLObject.FLAG_30;
-                        }
-                        N0.available_reactions = tL_messages_setChatAvailableReactions.available_reactions;
-                        ef7Var.getMessagesStorage().P1(N0, false);
-                    }
-                    hl.d3(new is6((Object) ef7Var, (Object) s82Var, j, (byte) 5));
-                    break;
-                }
-            case 2:
-                hl.d3(new zr6(tL_error, (cv1) obj4, tLObject, (TLRPC.FileLocation[]) obj3, (String) obj2, (TLRPC.FileLocation[]) obj, this.b));
-                break;
-            default:
-                hl.d3(new pm1(obj4, (Object) tLObject, this.b, obj3, obj2, obj, (byte) 6));
-                break;
+    public final void a(int i, int i2) {
+        this.d = i;
+        this.e = i2;
+    }
+
+    public final void b(boolean z) {
+        if (this.f == z) {
+            return;
+        }
+        this.f = z;
+        ArrayList arrayList = this.c;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((View) obj).invalidate();
+        }
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        float d = this.g.d(this.f);
+        int i = this.h;
+        Drawable drawable = this.a;
+        drawable.setAlpha(i);
+        drawable.setBounds(getBounds());
+        drawable.draw(canvas);
+        if (d > 0.0f) {
+            Drawable drawable2 = this.b;
+            drawable2.setAlpha((int) (this.h * d));
+            drawable2.setBounds(getBounds().left + this.d, getBounds().top + this.e, drawable2.getIntrinsicWidth() + getBounds().left + this.d, drawable2.getIntrinsicHeight() + getBounds().top + this.e);
+            float S1 = gl.S1(0.5f, 1.0f, d);
+            canvas.save();
+            canvas.scale(S1, S1, drawable2.getBounds().centerX(), drawable2.getBounds().centerY());
+            drawable2.draw(canvas);
+            canvas.restore();
         }
     }
 
-    public /* synthetic */ bs2(Object obj, long j, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = j;
-        this.d = obj2;
-        this.e = obj3;
-        this.f = obj4;
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return this.a.getIntrinsicHeight();
     }
 
-    public /* synthetic */ bs2(ConferenceCall conferenceCall, TL_phone.getGroupCallChainBlocks getgroupcallchainblocks, long j, AtomicBoolean atomicBoolean, AtomicInteger atomicInteger) {
-        this.a = (byte) 0;
-        this.c = conferenceCall;
-        this.d = getgroupcallchainblocks;
-        this.b = j;
-        this.e = atomicBoolean;
-        this.f = atomicInteger;
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return this.a.getIntrinsicWidth();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.h = i;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
+        this.b.setColorFilter(colorFilter);
     }
 }

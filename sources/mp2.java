@@ -1,64 +1,25 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_communities;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mp2 implements ggc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pp2 b;
+public final class mp2 extends edc {
+    public static final /* synthetic */ int b = 0;
 
-    public /* synthetic */ mp2(pp2 pp2Var, byte b) {
-        this.a = b;
-        this.b = pp2Var;
+    static {
+        edc.h(new mp2());
     }
 
-    @Override // ggc
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        pp2 pp2Var = this.b;
-        switch (b) {
-            case 0:
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                pp2Var.q.dismiss();
-                pp2Var.q = null;
-                pp2Var.r = 0;
-                if (tL_error == null) {
-                    op2 op2Var = pp2Var.h;
-                    if (op2Var != null) {
-                        op2Var.close();
-                        break;
-                    }
-                } else {
-                    pp2Var.c.g0(tL_error, false);
-                    break;
-                }
-                break;
-            case 1:
-                TL_communities.PeerLinkRequests peerLinkRequests = (TL_communities.PeerLinkRequests) obj;
-                pp2Var.m = false;
-                if (peerLinkRequests != null) {
-                    pp2Var.j.addAll(peerLinkRequests.requests);
-                    String str = peerLinkRequests.next_offset;
-                    pp2Var.k = str;
-                    pp2Var.l = peerLinkRequests.total_count;
-                    pp2Var.n = str == null;
-                    pp2Var.a();
-                    op2 op2Var2 = pp2Var.h;
-                    if (op2Var2 != null) {
-                        op2Var2.V();
-                        break;
-                    }
-                }
-                break;
-            default:
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                if (tL_error2 != null) {
-                    pp2Var.c.g0(tL_error2, false);
-                    break;
-                }
-                break;
-        }
+    @Override // edc
+    public final void b(View view, fdc fdcVar, boolean z, oec oecVar, tec tecVar) {
+        long j = fdcVar.C;
+        ((np2) view).a((int) j, (int) (j >>> 32), fdcVar.k, fdcVar.m, fdcVar.o, fdcVar.r);
+    }
+
+    @Override // edc
+    public final View d(Context context, tb9 tb9Var, int i, ysb ysbVar) {
+        return new np2(ysbVar, context, false);
     }
 }

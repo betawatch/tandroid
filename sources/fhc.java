@@ -1,96 +1,214 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.media.AudioRecordingConfiguration;
-import java.io.InputStream;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.InputSerializedData;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.graphics.Point;
+import android.text.TextUtils;
+import android.util.Property;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
+import org.telegram.ui.UsersSelectActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class fhc implements Vector.TLDeserializer, fd, yj0, zzc {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class fhc extends ViewGroup {
+    public AnimatorSet a;
+    public boolean b;
+    public final ArrayList c;
+    public ag5 d;
+    public ag5 e;
+    public final /* synthetic */ UsersSelectActivity f;
 
-    public /* synthetic */ fhc(byte b) {
-        this.a = b;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fhc(UsersSelectActivity usersSelectActivity, Context context) {
+        super(context);
+        this.f = usersSelectActivity;
+        this.c = new ArrayList();
     }
 
-    public static /* bridge */ /* synthetic */ AudioRecordingConfiguration c(Object obj) {
-        return (AudioRecordingConfiguration) obj;
-    }
-
-    public static /* synthetic */ void d() {
-        throw new ClassCastException();
-    }
-
-    public static /* synthetic */ void e(Object obj, String str) {
-        throw new RuntimeException(str + obj);
-    }
-
-    public static /* synthetic */ void f(String str) {
-        throw new UnsupportedOperationException(str);
-    }
-
-    public static /* synthetic */ void g(String str, Throwable th) {
-        throw new RuntimeException(str, th);
-    }
-
-    public static /* synthetic */ void h(StringBuilder sb, Object obj) {
-        sb.append(obj);
-        throw new IllegalStateException(sb.toString());
-    }
-
-    @Override // yj0
-    public final Object a(Bitmap bitmap) {
-        int i = 0;
-        switch (this.a) {
-            case 6:
-                if (bitmap == null || bitmap.isRecycled()) {
-                    return null;
-                }
-                Bitmap E = Utilities.E(Math.max(bitmap.getWidth() / 90.0f, bitmap.getHeight() / 120.0f), bitmap);
-                E.setHasAlpha(false);
-                return E;
-            case 7:
-                if (bitmap != null && !bitmap.isRecycled()) {
-                    int height = bitmap.getHeight();
-                    i = Utilities.averageBitmapColor(bitmap, 0, (height * 9) / 10, bitmap.getWidth(), height);
-                    break;
-                }
-                break;
-            default:
-                if (bitmap != null && !bitmap.isRecycled()) {
-                    i = Utilities.averageBitmapColor(bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight() / 10);
-                    break;
-                }
-                break;
+    public final void a(ag5 ag5Var, boolean z) {
+        UsersSelectActivity usersSelectActivity = this.f;
+        usersSelectActivity.Q.add(ag5Var);
+        long uid = ag5Var.getUid();
+        if (uid > -9223372036854775801L) {
+            usersSelectActivity.x++;
         }
-        return Integer.valueOf(i);
-    }
-
-    @Override // zzc
-    public final InputStream b() {
-        return a.b.getResources().openRawResource(R.raw.default_pattern);
-    }
-
-    @Override // org.telegram.tgnet.Vector.TLDeserializer
-    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.Int.TLDeserialize(inputSerializedData, i, z);
-    }
-
-    @Override // fd
-    public final void u(id idVar, int i) {
-        switch (this.a) {
-            case 5:
-                idVar.dismiss();
-                break;
-            default:
-                idVar.dismiss();
-                break;
+        usersSelectActivity.P.k(uid, ag5Var);
+        l7 l7Var = usersSelectActivity.c;
+        l7Var.t(false, TextUtils.isEmpty(l7Var.getText()));
+        AnimatorSet animatorSet = this.a;
+        if (animatorSet != null && animatorSet.isRunning()) {
+            this.a.setupEndValues();
+            this.a.cancel();
         }
+        this.b = false;
+        if (z) {
+            AnimatorSet animatorSet2 = new AnimatorSet();
+            this.a = animatorSet2;
+            animatorSet2.addListener(new qeb(this, (byte) 16));
+            this.a.setDuration(150L);
+            this.d = ag5Var;
+            ArrayList arrayList = this.c;
+            arrayList.clear();
+            arrayList.add(ObjectAnimator.ofFloat(this.d, (Property<ag5, Float>) View.SCALE_X, 0.01f, 1.0f));
+            arrayList.add(ObjectAnimator.ofFloat(this.d, (Property<ag5, Float>) View.SCALE_Y, 0.01f, 1.0f));
+            arrayList.add(ObjectAnimator.ofFloat(this.d, (Property<ag5, Float>) View.ALPHA, 0.0f, 1.0f));
+        }
+        addView(ag5Var);
+    }
+
+    public final void b(ag5 ag5Var) {
+        UsersSelectActivity usersSelectActivity = this.f;
+        usersSelectActivity.w = true;
+        long uid = ag5Var.getUid();
+        if (uid > -9223372036854775801L) {
+            usersSelectActivity.x--;
+        }
+        usersSelectActivity.P.l(uid);
+        usersSelectActivity.Q.remove(ag5Var);
+        ag5Var.setOnClickListener(null);
+        AnimatorSet animatorSet = this.a;
+        if (animatorSet != null) {
+            animatorSet.setupEndValues();
+            this.a.cancel();
+        }
+        this.b = false;
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        this.a = animatorSet2;
+        animatorSet2.addListener(new ji8((Object) this, (Object) ag5Var, (byte) 20));
+        this.a.setDuration(150L);
+        this.e = ag5Var;
+        ArrayList arrayList = this.c;
+        arrayList.clear();
+        arrayList.add(ObjectAnimator.ofFloat(this.e, (Property<ag5, Float>) View.SCALE_X, 1.0f, 0.01f));
+        arrayList.add(ObjectAnimator.ofFloat(this.e, (Property<ag5, Float>) View.SCALE_Y, 1.0f, 0.01f));
+        arrayList.add(ObjectAnimator.ofFloat(this.e, (Property<ag5, Float>) View.ALPHA, 1.0f, 0.0f));
+        requestLayout();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int childCount = getChildCount();
+        for (int i5 = 0; i5 < childCount; i5++) {
+            View childAt = getChildAt(i5);
+            childAt.layout(0, 0, childAt.getMeasuredWidth(), childAt.getMeasuredHeight());
+        }
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        Property property;
+        Property property2;
+        ArrayList arrayList;
+        int D;
+        int i3;
+        int childCount = getChildCount();
+        int size = View.MeasureSpec.getSize(i);
+        int M = size - gl.M(26.0f);
+        int M2 = gl.M(10.0f);
+        int M3 = gl.M(10.0f);
+        int i4 = 0;
+        int i5 = 0;
+        int i6 = 0;
+        while (true) {
+            property = View.TRANSLATION_Y;
+            property2 = View.TRANSLATION_X;
+            arrayList = this.c;
+            if (i4 >= childCount) {
+                break;
+            }
+            View childAt = getChildAt(i4);
+            if (childAt instanceof ag5) {
+                childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(gl.M(32.0f), TLObject.FLAG_30));
+                if (childAt != this.e && childAt.getMeasuredWidth() + i5 > M) {
+                    M2 = mm9.v(8.0f, childAt.getMeasuredHeight(), M2);
+                    i5 = 0;
+                }
+                if (childAt.getMeasuredWidth() + i6 > M) {
+                    M3 = mm9.v(8.0f, childAt.getMeasuredHeight(), M3);
+                    i6 = 0;
+                }
+                int M4 = gl.M(13.0f) + i5;
+                if (!this.b) {
+                    ag5 ag5Var = this.e;
+                    if (childAt == ag5Var) {
+                        childAt.setTranslationX(gl.M(13.0f) + i6);
+                        childAt.setTranslationY(M3);
+                    } else if (ag5Var != null) {
+                        float f = M4;
+                        if (childAt.getTranslationX() != f) {
+                            i3 = 1;
+                            arrayList.add(ObjectAnimator.ofFloat(childAt, (Property<View, Float>) property2, f));
+                        } else {
+                            i3 = 1;
+                        }
+                        float f2 = M2;
+                        if (childAt.getTranslationY() != f2) {
+                            float[] fArr = new float[i3];
+                            fArr[0] = f2;
+                            arrayList.add(ObjectAnimator.ofFloat(childAt, (Property<View, Float>) property, fArr));
+                        }
+                    } else {
+                        childAt.setTranslationX(M4);
+                        childAt.setTranslationY(M2);
+                    }
+                }
+                if (childAt != this.e) {
+                    i5 = mm9.v(9.0f, childAt.getMeasuredWidth(), i5);
+                }
+                i6 = mm9.v(9.0f, childAt.getMeasuredWidth(), i6);
+            }
+            i4++;
+        }
+        if (gl.P1()) {
+            D = gl.M(372.0f) / 3;
+        } else {
+            Point point = gl.q;
+            D = yo8.D(158.0f, Math.min(point.x, point.y), 3);
+        }
+        if (M - i5 < D) {
+            M2 += gl.M(40.0f);
+            i5 = 0;
+        }
+        if (M - i6 < D) {
+            M3 += gl.M(40.0f);
+        }
+        UsersSelectActivity usersSelectActivity = this.f;
+        usersSelectActivity.c.measure(View.MeasureSpec.makeMeasureSpec(M - i5, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(32.0f), TLObject.FLAG_30));
+        if (!this.b) {
+            int M5 = gl.M(42.0f) + M3;
+            int M6 = gl.M(16.0f) + i5;
+            usersSelectActivity.S = M2;
+            if (this.a != null) {
+                int M7 = gl.M(42.0f) + M2;
+                if (usersSelectActivity.E != M7) {
+                    arrayList.add(ObjectAnimator.ofInt(usersSelectActivity, "containerHeight", M7));
+                }
+                float f3 = M6;
+                if (usersSelectActivity.c.getTranslationX() != f3) {
+                    arrayList.add(ObjectAnimator.ofFloat(usersSelectActivity.c, (Property<l7, Float>) property2, f3));
+                }
+                float translationY = usersSelectActivity.c.getTranslationY();
+                float f4 = usersSelectActivity.S;
+                if (translationY != f4) {
+                    arrayList.add(ObjectAnimator.ofFloat(usersSelectActivity.c, (Property<l7, Float>) property, f4));
+                }
+                usersSelectActivity.c.setAllowDrawCursor(false);
+                this.a.playTogether(arrayList);
+                this.a.start();
+                this.b = true;
+            } else {
+                usersSelectActivity.E = M5;
+                usersSelectActivity.c.setTranslationX(M6);
+                usersSelectActivity.c.setTranslationY(usersSelectActivity.S);
+            }
+        } else if (this.a != null && !usersSelectActivity.w && this.e == null) {
+            l7 l7Var = usersSelectActivity.c;
+            l7Var.bringPointIntoView(l7Var.getSelectionStart());
+        }
+        setMeasuredDimension(size, usersSelectActivity.E);
     }
 }

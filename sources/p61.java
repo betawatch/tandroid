@@ -1,106 +1,111 @@
 // default package
 
 import android.content.Context;
-import android.text.TextUtils;
+import android.os.Bundle;
 import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public class p61 extends FrameLayout implements qrb {
-    public final zc a;
-    public final hn b;
-    public final hn c;
+public class p61 extends e {
+    public n61 a;
+    public tb9 b;
+    public final ArrayList c;
+    public ArrayList d;
+    public int e;
 
-    public p61(Context context) {
-        super(context);
-        zc zcVar = new zc((byte) 6, context, this);
-        this.a = zcVar;
-        int i = xrb.Fi;
-        zcVar.setBackground(prb.f(i, 24.0f));
-        zcVar.setImportantForAccessibility(1);
-        c3f.b(zcVar, 0.02f, 1.2f);
-        if (xd6.a0) {
-            TextView textView = new TextView(context);
-            textView.setText(xd6.M0(2131752055, null));
-            textView.setGravity(17);
-            ls2.s(textView, 1, 14.0f);
-            vsb.X(textView, xrb.Ji, null);
-            zcVar.addView(textView, rwe.e(-2, -1, 17));
+    public p61(Bundle bundle) {
+        super(bundle);
+        this.c = new ArrayList();
+        this.d = new ArrayList();
+    }
+
+    public final void Y() {
+        ArrayList arrayList;
+        boolean z = this.isPaused;
+        ArrayList arrayList2 = this.c;
+        if (z || this.a == null) {
+            arrayList = null;
+        } else {
+            arrayList = new ArrayList();
+            arrayList.addAll(arrayList2);
         }
-        hn hnVar = new hn(true, true, true);
-        this.b = hnVar;
-        v43 v43Var = v43.h;
-        hnVar.n(0.25f, 300L, v43Var);
-        hnVar.setCallback(zcVar);
-        hnVar.w(hl.M(14.0f));
-        hnVar.t(xd6.M0(2131752055, null), true, true);
-        hnVar.b = 5;
-        hnVar.x(hl.o());
-        int i2 = xrb.Ji;
-        hnVar.u(xrb.w0(null, i2, false));
-        hn hnVar2 = new hn(true, true, true);
-        this.c = hnVar2;
-        hnVar2.n(0.25f, 300L, v43Var);
-        hnVar2.setCallback(zcVar);
-        hnVar2.w(hl.M(14.0f));
-        hnVar2.x(hl.o());
-        hnVar2.u(xrb.v(xrb.w0(null, i, false), xrb.p1(0.7f, xrb.w0(null, i2, false))));
-        hnVar2.t("", true, true);
-        zcVar.setContentDescription(TextUtils.concat(hnVar.i, "\t", hnVar2.i));
-        addView(zcVar, rwe.d(-1, 48.0f, lq7.D1, 16.0f, 16.0f, 16.0f, 16.0f));
-    }
-
-    public final void a(long j, boolean z) {
-        String M0 = z ? xd6.M0(2131752055, null) : xd6.M0(2131752007, null);
-        hn hnVar = this.b;
-        hnVar.t(M0, true, true);
-        String j0 = j <= 0 ? "" : hl.j0(j, false, false);
-        hn hnVar2 = this.c;
-        hnVar2.t(j0, true, true);
-        setDisabled(j <= 0);
-        zc zcVar = this.a;
-        zcVar.invalidate();
-        zcVar.setContentDescription(TextUtils.concat(hnVar.i, "\t", hnVar2.i));
-    }
-
-    @Override // qrb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(xrb.Fi));
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
-    }
-
-    public void setDisabled(boolean z) {
-        zc zcVar = this.a;
-        zcVar.animate().cancel();
-        zcVar.animate().alpha(z ? 0.65f : 1.0f).start();
-        zcVar.setClickable(!z);
-    }
-
-    @Override // qrb
-    public final void updateColors() {
-        try {
-            hn hnVar = this.b;
-            if (hnVar != null) {
-                hnVar.u(xrb.w0(null, xrb.Ji, false));
-            }
-            hn hnVar2 = this.c;
-            if (hnVar2 != null) {
-                hnVar2.u(xrb.v(xrb.w0(null, xrb.Fi, false), xrb.p1(0.7f, xrb.w0(null, xrb.Ji, false))));
-            }
-            zc zcVar = this.a;
-            if (zcVar != null) {
-                zcVar.invalidate();
-            }
-        } catch (Exception e) {
-            ed4.g(e, true);
+        arrayList2.clear();
+        arrayList2.add(new o61(1, null));
+        ArrayList arrayList3 = this.d;
+        int size = arrayList3.size();
+        boolean z2 = false;
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList3.get(i);
+            i++;
+            arrayList2.add(new o61(2, (g61) obj));
+            z2 = true;
         }
+        if (z2) {
+            arrayList2.add(new o61(3, null));
+            arrayList2.add(new o61(4, null));
+        }
+        arrayList2.add(new o61(3, null));
+        n61 n61Var = this.a;
+        if (n61Var != null) {
+            if (arrayList != null) {
+                n61Var.E(arrayList, arrayList2);
+            } else {
+                n61Var.f();
+            }
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.fragmentView = frameLayout;
+        this.simpleActionBar.setBackButtonDrawable(new qd0(false));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 13));
+        this.simpleActionBar.setTitle(ve6.M0(2131747631, null));
+        tb9 tb9Var = new tb9(context, null);
+        this.b = tb9Var;
+        tb9Var.x1();
+        this.b.setSectionsDrawBackground(true);
+        fd3 fd3Var = new fd3();
+        fd3Var.C = false;
+        fd3Var.m = false;
+        this.b.setItemAnimator(fd3Var);
+        this.b.setLayoutManager(new b86());
+        tb9 tb9Var2 = this.b;
+        n61 n61Var = new n61(this);
+        this.a = n61Var;
+        tb9Var2.setAdapter(n61Var);
+        this.b.setOnItemClickListener(new ng0(this, (byte) 20));
+        frameLayout.addView(this.b);
+        Y();
+        return this.fragmentView;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final tb9 getListViewForSimpleGlass() {
+        return this.b;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        this.e = getArguments().getInt(TeXSymbolParser.TYPE_ATTR);
+        Y();
+        return super.onFragmentCreate();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

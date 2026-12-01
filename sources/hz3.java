@@ -1,22 +1,22 @@
 // default package
 
 import android.content.Context;
-import android.view.MotionEvent;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class hz3 extends gz3 {
-    public final /* synthetic */ iz3 P;
+public final class hz3 extends uz3 {
+    public final /* synthetic */ uz3 M1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hz3(iz3 iz3Var, Context context, int i) {
-        super(iz3Var.s, context, i);
-        this.P = iz3Var;
+    public hz3(uz3 uz3Var, e eVar, Context context, ysb ysbVar, ArrayList arrayList) {
+        super(eVar, context, ysbVar, arrayList);
+        this.M1 = uz3Var;
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        this.P.d(motionEvent);
-        return super.onTouchEvent(motionEvent);
+    @Override // uz3
+    public final void B0() {
+        this.M1.dismiss();
     }
 }

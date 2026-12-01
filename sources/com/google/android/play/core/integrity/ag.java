@@ -6,9 +6,9 @@ import android.os.Parcel;
 import android.os.RemoteException;
 import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-final class ag extends y9d {
+final class ag extends bbd {
     final /* synthetic */ Bundle a;
     final /* synthetic */ Activity b;
     final /* synthetic */ TaskCompletionSource c;
@@ -25,30 +25,30 @@ final class ag extends y9d {
         this.e = ajVar;
     }
 
-    @Override // y9d
+    @Override // bbd
     public final void b() {
-        w9d w9dVar;
+        zad zadVar;
         at atVar;
         try {
             aj ajVar = this.e;
-            s9d s9dVar = (s9d) ajVar.a.n;
+            vad vadVar = (vad) ajVar.a.n;
             Bundle bundle = this.a;
             atVar = ajVar.e;
             as a = atVar.a(this.b, this.c, ajVar.a);
-            o9d o9dVar = (o9d) s9dVar;
-            o9dVar.getClass();
+            rad radVar = (rad) vadVar;
+            radVar.getClass();
             Parcel obtain = Parcel.obtain();
-            obtain.writeInterfaceToken(o9dVar.c);
-            int i = e9d.a;
+            obtain.writeInterfaceToken(radVar.c);
+            int i = had.a;
             obtain.writeInt(1);
             bundle.writeToParcel(obtain, 0);
             obtain.writeStrongBinder(a);
-            o9dVar.b(obtain, 3);
+            radVar.b(obtain, 3);
         } catch (RemoteException e) {
             aj ajVar2 = this.e;
             int i2 = this.d;
-            w9dVar = ajVar2.b;
-            w9dVar.a(e, "requestAndShowDialog(%s)", Integer.valueOf(i2));
+            zadVar = ajVar2.b;
+            zadVar.a(e, "requestAndShowDialog(%s)", Integer.valueOf(i2));
             this.c.trySetException(new IntegrityServiceException(-100, e));
         }
     }

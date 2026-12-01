@@ -1,72 +1,51 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class n72 implements Runnable {
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class n72 implements shc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ c82 b;
-    public final /* synthetic */ mk0 c;
+    public final /* synthetic */ shc b;
 
-    public /* synthetic */ n72(c82 c82Var, mk0 mk0Var, byte b) {
+    public /* synthetic */ n72(shc shcVar, byte b) {
         this.a = b;
-        this.b = c82Var;
-        this.c = mk0Var;
+        this.b = shcVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // shc
+    public final void a(Object obj) {
         byte b = this.a;
-        mk0 mk0Var = this.c;
-        c82 c82Var = this.b;
+        shc shcVar = this.b;
         switch (b) {
             case 0:
-                em9 em9Var = c82Var.r;
-                View F1 = em9Var.F1(mk0Var);
-                if (!(F1 instanceof vm9)) {
-                    em9Var.g3.O(false);
-                    break;
-                } else {
-                    ((vm9) F1).g(mk0Var, em9Var.getMapDelegate());
+                shcVar.a(new tl8((String) obj));
+                break;
+            case 1:
+                q0d q0dVar = (q0d) obj;
+                if (q0dVar != null) {
+                    shcVar.a(q0dVar);
                     break;
                 }
-            case 1:
-                c82Var.r.c5(mk0Var, 0);
                 break;
             case 2:
-                c82Var.r.c5(mk0Var, 1);
+                String str = (String) obj;
+                y75.m("disconnect session", str);
+                shcVar.a(str);
                 break;
             case 3:
-                c82Var.r.c5(mk0Var, 2);
+                int[] iArr = (int[]) obj;
+                boolean z = false;
+                if (iArr.length >= 1 && iArr[0] == 0) {
+                    z = true;
+                }
+                shcVar.a(Boolean.valueOf(z));
                 break;
             case 4:
-                c82Var.r.c5(mk0Var, 3);
-                break;
-            case 5:
-                c82Var.r.b5(mk0Var, new TL_iv.pageBlockParagraph());
-                break;
-            case 6:
-                em9 em9Var2 = c82Var.r;
-                ArrayList arrayList = em9.A4;
-                TL_iv.pageBlockBlockquote pageblockblockquote = new TL_iv.pageBlockBlockquote();
-                pageblockblockquote.caption = new TL_iv.textEmpty();
-                em9Var2.a5(this.c, pageblockblockquote, 0, 0, false, false);
-                break;
-            case 7:
-                em9 em9Var3 = c82Var.r;
-                ArrayList arrayList2 = em9.A4;
-                TL_iv.pageBlockPullquote pageblockpullquote = new TL_iv.pageBlockPullquote();
-                pageblockpullquote.caption = new TL_iv.textEmpty();
-                em9Var3.a5(this.c, pageblockpullquote, 0, 0, false, false);
-                break;
-            case 8:
-                c82Var.r.b5(mk0Var, new TL_iv.pageBlockPreformatted());
+                shcVar.a((TL_stars.StarGift) obj);
                 break;
             default:
-                c82Var.r.b5(mk0Var, new TL_iv.pageBlockFooter());
+                shcVar.a((Boolean) obj);
                 break;
         }
     }

@@ -1,91 +1,123 @@
 // default package
 
-import java.util.concurrent.CancellationException;
-import sun.misc.Unsafe;
+import android.app.Dialog;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.PrivacySettingsActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class hs8 extends c2 implements ze1, g8a {
-    public final a11 e;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class hs8 implements ed {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ PrivacySettingsActivity b;
 
-    public hs8(xx2 xx2Var, a11 a11Var) {
-        super(xx2Var, true);
-        this.e = a11Var;
+    public /* synthetic */ hs8(PrivacySettingsActivity privacySettingsActivity, byte b) {
+        this.a = b;
+        this.b = privacySettingsActivity;
     }
 
-    @Override // c2
-    public final void P(Throwable th, boolean z) {
-        if (this.e.c(th, false) || z) {
-            return;
-        }
-        tie.a(this.d, th);
-    }
-
-    @Override // c2
-    public final void Q(Object obj) {
-        this.e.c(null, false);
-    }
-
-    public final void S(q23 q23Var) {
-        Unsafe unsafe;
-        Unsafe unsafe2;
-        a11 a11Var = this.e;
-        a11Var.getClass();
-        long j = a11.s;
-        do {
-            unsafe = ex.a;
-            if (unsafe.compareAndSwapObject(a11Var, a11.s, (Object) null, q23Var)) {
-                return;
-            }
-        } while (unsafe.getObjectVolatile(a11Var, j) == null);
-        while (true) {
-            Object objectVolatile = ex.a.getObjectVolatile(a11Var, j);
-            sy5 sy5Var = c11.q;
-            if (objectVolatile != sy5Var) {
-                if (objectVolatile == c11.r) {
-                    llb.g("Another handler was already registered and successfully invoked");
-                    return;
-                } else {
-                    d85.h(objectVolatile, "Another handler is already registered: ");
-                    return;
+    public final void a() {
+        int i;
+        byte b = this.a;
+        PrivacySettingsActivity privacySettingsActivity = this.b;
+        switch (b) {
+            case 2:
+                js8 js8Var = privacySettingsActivity.a;
+                if (js8Var != null && (i = privacySettingsActivity.s) >= 0) {
+                    js8Var.g(i);
+                    break;
                 }
-            }
-            sy5 sy5Var2 = c11.r;
-            do {
-                unsafe2 = ex.a;
-                if (unsafe2.compareAndSwapObject(a11Var, a11.s, sy5Var, sy5Var2)) {
-                    q23Var.invoke(a11Var.k());
-                    return;
+                break;
+            default:
+                privacySettingsActivity.C0();
+                break;
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // ed
+    public final void r(hd hdVar, int i) {
+        String M0;
+        byte b = this.a;
+        Object[] objArr = 0;
+        PrivacySettingsActivity privacySettingsActivity = this.b;
+        byte b2 = 1;
+        switch (b) {
+            case 0:
+                privacySettingsActivity.getClass();
+                try {
+                    Dialog dialog = privacySettingsActivity.visibleDialog;
+                    if (dialog != null) {
+                        dialog.dismiss();
+                    }
+                } catch (Exception e) {
+                    ae4.g(e, true);
                 }
-            } while (unsafe2.getObjectVolatile(a11Var, j) == sy5Var);
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(privacySettingsActivity.getParentActivity());
+                String M02 = ve6.M0(2131746515, "PrivacyPaymentsClearAlertTitle");
+                hd hdVar2 = alertDialog$Builder.a;
+                hdVar2.S = M02;
+                hdVar2.U = ve6.M0(2131746517, "PrivacyPaymentsClearAlert");
+                alertDialog$Builder.j(ve6.M0(2131752056, "ClearButton"), new hs8(privacySettingsActivity, b2));
+                alertDialog$Builder.g(ve6.M0(2131752562, "Cancel"), null);
+                privacySettingsActivity.showDialog(hdVar2);
+                privacySettingsActivity.showDialog(hdVar2);
+                TextView textView = (TextView) hdVar2.c(-1);
+                if (textView != null) {
+                    aub.X(textView, ctb.q7, null);
+                    break;
+                }
+                break;
+            case 1:
+                privacySettingsActivity.getClass();
+                TLRPC.TL_payments_clearSavedInfo tL_payments_clearSavedInfo = new TLRPC.TL_payments_clearSavedInfo();
+                boolean[] zArr = privacySettingsActivity.a0;
+                tL_payments_clearSavedInfo.credentials = zArr[1];
+                tL_payments_clearSavedInfo.info = zArr[0];
+                privacySettingsActivity.getUserConfig().y = null;
+                privacySettingsActivity.getUserConfig().u(false);
+                privacySettingsActivity.getConnectionsManager().sendRequest(tL_payments_clearSavedInfo, new ag2(objArr == true ? 1 : 0));
+                if (zArr[0]) {
+                    M0 = zArr[1] ? ve6.M0(2131746513, "PrivacyPaymentsPaymentShippingCleared") : ve6.M0(2131746512, "PrivacyPaymentsShippingInfoCleared");
+                } else if (zArr[1]) {
+                    M0 = ve6.M0(2131746514, "PrivacyPaymentsPaymentInfoCleared");
+                }
+                p31.b0(privacySettingsActivity).Q(R.raw.chats_infotip, 36, M0).j();
+                break;
+            case 2:
+            case 3:
+            default:
+                hd o = new AlertDialog$Builder(3, null, privacySettingsActivity.getParentActivity()).o();
+                privacySettingsActivity.c = o;
+                o.j0 = false;
+                if (privacySettingsActivity.T != privacySettingsActivity.U) {
+                    bgc userConfig = privacySettingsActivity.getUserConfig();
+                    boolean z = privacySettingsActivity.U;
+                    userConfig.V = z;
+                    privacySettingsActivity.T = z;
+                    privacySettingsActivity.getUserConfig().u(false);
+                }
+                pw2 contactsController = privacySettingsActivity.getContactsController();
+                fs8 fs8Var = new fs8(privacySettingsActivity, b2);
+                contactsController.K();
+                TLRPC.TL_contacts_deleteContacts tL_contacts_deleteContacts = new TLRPC.TL_contacts_deleteContacts();
+                int size = contactsController.f0.size();
+                for (int i2 = 0; i2 < size; i2++) {
+                    tL_contacts_deleteContacts.id.add(contactsController.getMessagesController().o1(((TLRPC.TL_contact) contactsController.f0.get(i2)).user_id));
+                }
+                contactsController.getConnectionsManager().sendRequest(tL_contacts_deleteContacts, new pl(contactsController, fs8Var, (byte) 26));
+                break;
+            case 4:
+                privacySettingsActivity.getClass();
+                yk6 yk6Var = new yk6();
+                fs8 fs8Var2 = new fs8(privacySettingsActivity, (byte) 2);
+                yk6Var.G = (byte) 3;
+                yk6Var.a = 12;
+                yk6Var.e0 = fs8Var2;
+                privacySettingsActivity.presentFragment(yk6Var);
+                break;
         }
-    }
-
-    @Override // g8a
-    public final Object a(kx2 kx2Var, Object obj) {
-        return this.e.a(kx2Var, obj);
-    }
-
-    @Override // wx5, ix5
-    public final void cancel(CancellationException cancellationException) {
-        if (isCancelled()) {
-            return;
-        }
-        if (cancellationException == null) {
-            cancellationException = new jx5(l(), null, this);
-        }
-        j(cancellationException);
-    }
-
-    @Override // g8a
-    public final Object d(Object obj) {
-        return this.e.d(edc.a);
-    }
-
-    @Override // wx5
-    public final void j(CancellationException cancellationException) {
-        CancellationException M = wx5.M(this, cancellationException);
-        this.e.c(M, true);
-        i(M);
     }
 }

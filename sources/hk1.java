@@ -1,39 +1,67 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import j$.util.Objects;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class hk1 implements an8 {
-    public static hk1 a(String str) {
-        int length = str.length();
-        if (length != 0) {
-            return length != 1 ? length != 2 ? new ck1(str) : new fk1(str.charAt(0), str.charAt(1)) : new ek1(str.charAt(0), (byte) 0);
+public final class hk1 implements fk1 {
+    public final long a;
+    public final long b;
+    public final boolean c;
+    public final a26 d;
+
+    public hk1(long j, long j2, boolean z, a26 a26Var) {
+        x1f.f(j == -9223372036854775807L || j2 == -9223372036854775807L || j <= j2);
+        this.a = j;
+        this.b = j2;
+        this.c = z;
+        this.d = a26Var;
+    }
+
+    @Override // ej7
+    public final kq4 a() {
+        return null;
+    }
+
+    @Override // ej7
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return bk1.f;
-    }
-
-    public static String d(char c) {
-        char[] cArr = new char[6];
-        cArr[0] = '\\';
-        cArr[1] = 'u';
-        cArr[2] = 0;
-        cArr[3] = 0;
-        cArr[4] = 0;
-        cArr[5] = 0;
-        for (int i = 0; i < 4; i++) {
-            cArr[5 - i] = "0123456789ABCDEF".charAt(c & 15);
-            c = (char) (c >> 4);
+        if (obj == null || hk1.class != obj.getClass()) {
+            return false;
         }
-        return String.copyValueOf(cArr);
+        hk1 hk1Var = (hk1) obj;
+        return this.a == hk1Var.a && this.b == hk1Var.b && this.c == hk1Var.c && Objects.equals(this.d, hk1Var.d);
     }
 
-    @Override // an8
-    public final boolean apply(Object obj) {
-        return b(((Character) obj).charValue());
+    public final int hashCode() {
+        int b = (((sye.b(this.b) + ((sye.b(this.a) + 527) * 31)) * 31) + (this.c ? 1 : 0)) * 31;
+        a26 a26Var = this.d;
+        return b + (a26Var != null ? a26Var.hashCode() : 0);
     }
 
-    public abstract boolean b(char c);
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("Chapter: startTimeMs=");
+        long j = this.a;
+        sb.append(j == -9223372036854775807L ? "UNSET" : Long.valueOf(j));
+        long j2 = this.b;
+        String str = "";
+        sb.append(j2 == -9223372036854775807L ? "" : sw6.n(j2, ", endTimeMs="));
+        sb.append(this.c ? ", hidden" : "");
+        a26 a26Var = this.d;
+        if (a26Var != null) {
+            str = ", title=" + a26Var;
+        }
+        sb.append(str);
+        return sb.toString();
+    }
 
-    public hk1 c() {
-        return new ck1(this);
+    @Override // ej7
+    public final void b(pw6 pw6Var) {
     }
 }

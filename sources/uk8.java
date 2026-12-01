@@ -1,29 +1,48 @@
 // default package
 
-import android.graphics.Canvas;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.os.Handler;
+import android.os.Message;
+import java.util.TreeMap;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class uk8 extends kk8 {
-    public final TLRPC.Document b;
-    public final Object c;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class uk8 implements Handler.Callback {
+    public final v07 a;
+    public final red b;
+    public f73 f;
+    public boolean h;
+    public boolean n;
+    public boolean r;
+    public final TreeMap e = new TreeMap();
+    public final Handler d = jhc.q(this);
+    public final pr c = new pr((byte) 1);
 
-    public uk8(Object obj, TLRPC.Document document) {
-        this.b = document;
-        this.c = obj;
-        a77.H2(document);
-        ImageReceiver imageReceiver = this.a;
-        boolean z = a77.t4(document) || a77.M4(document);
-        a77.K2(document, true);
-        imageReceiver.c0(mp5.b(document), "38_38", yp3.f(document, xrb.cd, 1.0f, null), document.size, z ? "webp" : null, obj, 0);
+    public uk8(f73 f73Var, red redVar, v07 v07Var) {
+        this.f = f73Var;
+        this.b = redVar;
+        this.a = v07Var;
     }
 
-    @Override // kk8
-    public final void c(Canvas canvas, int i, int i2) {
-        ImageReceiver imageReceiver = this.a;
-        imageReceiver.i0(0.0f, 0.0f, i, i2);
-        imageReceiver.h(canvas, null);
+    @Override // android.os.Handler.Callback
+    public final boolean handleMessage(Message message) {
+        if (!this.r) {
+            if (message.what != 1) {
+                return false;
+            }
+            sk8 sk8Var = (sk8) message.obj;
+            long j = sk8Var.a;
+            long j2 = sk8Var.b;
+            Long valueOf = Long.valueOf(j2);
+            TreeMap treeMap = this.e;
+            Long l = (Long) treeMap.get(valueOf);
+            if (l == null) {
+                treeMap.put(Long.valueOf(j2), Long.valueOf(j));
+                return true;
+            }
+            if (l.longValue() > j) {
+                treeMap.put(Long.valueOf(j2), Long.valueOf(j));
+            }
+        }
+        return true;
     }
 }

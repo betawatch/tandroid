@@ -1,193 +1,45 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.text.TextUtils;
-import java.io.File;
-import org.telegram.messenger.a;
-import org.telegram.ui.web.HttpGetFileTask;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class ph0 {
-    public static ph0 m;
-    public String a;
-    public int b;
-    public String c;
-    public String d;
-    public long e;
-    public String f;
-    public boolean h;
-    public boolean j;
-    public float k;
-    public HttpGetFileTask l;
-    public boolean g = true;
-    public final nh0 i = new nh0(this, (byte) 0);
+public final class ph0 extends c4 {
+    public static final Parcelable.Creator<ph0> CREATOR = new kbd((byte) 20);
+    public final boolean a;
+    public final String b;
 
-    public ph0() {
-        SharedPreferences sharedPreferences = a.b.getSharedPreferences("beta", 0);
-        this.a = sharedPreferences.getString("version", null);
-        this.b = sharedPreferences.getInt("versionCode", 0);
-        this.c = sharedPreferences.getString("changelog", null);
-        this.d = sharedPreferences.getString("path", null);
-        this.e = sharedPreferences.getLong("lastCheck", 0L);
-        if (d() >= this.b || !(TextUtils.isEmpty(this.d) || new File(this.d).exists())) {
-            this.a = null;
-            this.b = 0;
-            this.d = null;
-            this.c = null;
-            this.e = 0L;
-            f();
+    public ph0(String str, boolean z) {
+        if (z) {
+            w1f.h(str);
         }
+        this.a = z;
+        this.b = str;
     }
 
-    public static String c() {
-        try {
-            return a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionName;
-        } catch (Exception e) {
-            ed4.g(e, true);
-            return "";
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof ph0)) {
+            return false;
+        }
+        ph0 ph0Var = (ph0) obj;
+        return this.a == ph0Var.a && r0f.a(this.b, ph0Var.b);
     }
 
-    public static int d() {
-        try {
-            return a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionCode;
-        } catch (Exception e) {
-            ed4.g(e, true);
-            return 0;
-        }
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), this.b});
     }
 
-    public static ph0 e() {
-        ph0 ph0Var = m;
-        if (ph0Var != null) {
-            return ph0Var;
-        }
-        ph0 ph0Var2 = new ph0();
-        m = ph0Var2;
-        return ph0Var2;
-    }
-
-    public final void a(Runnable runnable, boolean z) {
-        long j;
-        if (this.h) {
-            return;
-        }
-        if (this.g) {
-            z = true;
-        }
-        if (!z) {
-            long currentTimeMillis = System.currentTimeMillis() - this.e;
-            if (a.x) {
-                j = 86400000;
-            } else {
-                boolean z2 = g11.a;
-                j = 1200000;
-            }
-            if (currentTimeMillis < j) {
-                if (runnable != null) {
-                    runnable.run();
-                    return;
-                }
-                return;
-            }
-        }
-        this.h = true;
-        this.g = false;
-        new rk5(new y0(this, runnable, (byte) 3)).execute("https://telegram.org/dl/android/apk-public-beta.json");
-    }
-
-    public final void b(boolean z) {
-        if (this.j || !TextUtils.isEmpty(this.d)) {
-            return;
-        }
-        final byte b = 1;
-        this.j = true;
-        this.k = 0.0f;
-        final byte b2 = 0;
-        lq7.e().k(lq7.U4, new Object[0]);
-        if (!TextUtils.isEmpty(this.f)) {
-            HttpGetFileTask overrideExtension = new HttpGetFileTask(new ngc(this) { // from class: oh0
-                public final /* synthetic */ ph0 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // ngc
-                public final void a(Object obj) {
-                    byte b3 = b2;
-                    ph0 ph0Var = this.b;
-                    switch (b3) {
-                        case 0:
-                            hl.d3(new z20(ph0Var, (File) obj, (byte) 6));
-                            break;
-                        default:
-                            ph0Var.k = ((Float) obj).floatValue();
-                            lq7.e().k(lq7.U4, new Object[0]);
-                            break;
-                    }
-                }
-            }, new ngc(this) { // from class: oh0
-                public final /* synthetic */ ph0 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // ngc
-                public final void a(Object obj) {
-                    byte b3 = b;
-                    ph0 ph0Var = this.b;
-                    switch (b3) {
-                        case 0:
-                            hl.d3(new z20(ph0Var, (File) obj, (byte) 6));
-                            break;
-                        default:
-                            ph0Var.k = ((Float) obj).floatValue();
-                            lq7.e().k(lq7.U4, new Object[0]);
-                            break;
-                    }
-                }
-            }).setOverrideExtension("apk");
-            this.l = overrideExtension;
-            overrideExtension.execute(this.f);
-        } else if (z) {
-            this.j = false;
-        } else {
-            a(new nh0(this, (byte) 1), true);
-        }
-    }
-
-    public final void f() {
-        SharedPreferences.Editor edit = a.b.getSharedPreferences("beta", 0).edit();
-        if (TextUtils.isEmpty(this.a)) {
-            edit.remove("version");
-        } else {
-            edit.putString("version", this.a);
-        }
-        if (TextUtils.isEmpty(this.c)) {
-            edit.remove("changelog");
-        } else {
-            edit.putString("changelog", this.c);
-        }
-        int i = this.b;
-        if (i == 0) {
-            edit.remove("versionCode");
-        } else {
-            edit.putInt("versionCode", i);
-        }
-        if (TextUtils.isEmpty(this.d)) {
-            edit.remove("path");
-        } else {
-            edit.putString("path", this.d);
-        }
-        long j = this.e;
-        if (j == 0) {
-            edit.remove("lastCheck");
-        } else {
-            edit.putLong("lastCheck", j);
-        }
-        edit.apply();
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        x3f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        x3f.l(parcel, 2, this.b);
+        x3f.s(parcel, r);
     }
 }

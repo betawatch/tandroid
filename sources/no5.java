@@ -1,19 +1,14 @@
 // default package
 
-import java.util.concurrent.Executor;
+import android.os.Build;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class no5 extends zi7 implements mo5 {
-    public final l94 f;
+public abstract class no5 {
+    public static final bs5 a;
 
-    public no5(zk6 zk6Var, Executor executor, l94 l94Var) {
-        super(zk6Var, executor);
-        this.f = l94Var;
-    }
-
-    @Override // bx7
-    public final l94[] a() {
-        return new l94[]{this.f};
+    static {
+        Integer valueOf = Integer.valueOf(nr7.a4);
+        a = Build.VERSION.SDK_INT < 32 ? bs5.p(4, 12, valueOf, 6396, 4) : bs5.s(12, valueOf, 6396, 4, 3145980, 82172, 737532, 9126140, 33904892, 202070268, 744444, 67108860, 743676, 3152124, 88316, 81980, 205215996, 3890172);
     }
 }

@@ -1,53 +1,33 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public interface p74 {
-    boolean a(int i, long j);
+public final /* synthetic */ class p74 implements fb6, ru2 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ float b;
 
-    void b(long j, long j2, long j3, List list, no6[] no6VarArr);
+    public /* synthetic */ p74(float f, byte b) {
+        this.a = b;
+        this.b = f;
+    }
 
-    r5c c();
+    @Override // ru2
+    public final void accept(Object obj) {
+        byte b = this.a;
+        float f = this.b;
+        cl8 cl8Var = (cl8) obj;
+        switch (b) {
+            case 1:
+                cl8Var.e(f);
+                break;
+            default:
+                cl8Var.R(f);
+                break;
+        }
+    }
 
-    int d();
-
-    int e(np4 np4Var);
-
-    void enable();
-
-    void f();
-
-    boolean g(long j, ai2 ai2Var, List list);
-
-    void h(boolean z);
-
-    np4 i(int i);
-
-    int j(int i);
-
-    int k(long j, List list);
-
-    void l();
-
-    int length();
-
-    int m();
-
-    np4 n();
-
-    int o();
-
-    boolean p(int i, long j);
-
-    void q(float f);
-
-    Object r();
-
-    void s();
-
-    void t();
-
-    int u(int i);
+    @Override // fb6
+    public final void invoke(Object obj) {
+        ((pk8) obj).q(this.b);
+    }
 }

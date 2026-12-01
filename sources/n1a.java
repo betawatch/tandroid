@@ -1,41 +1,33 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import androidx.appcompat.widget.SearchView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class n1a extends TLObject {
-    public int a;
-    public TLRPC.TL_decryptedMessageLayer b;
-    public TLRPC.EncryptedFile c;
-    public boolean d;
-    public byte e;
+public final class n1a implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ SearchView b;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        inputSerializedData.readInt64(z);
-        this.a = inputSerializedData.readInt32(z);
-        this.b = TLRPC.TL_decryptedMessageLayer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        if (inputSerializedData.readBool(z)) {
-            this.c = TLRPC.EncryptedFile.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        this.d = inputSerializedData.readBool(z);
+    public /* synthetic */ n1a(SearchView searchView, byte b) {
+        this.a = b;
+        this.b = searchView;
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(TLRPC.TL_message_secret_layer72.constructor);
-        outputSerializedData.writeInt64(0L);
-        outputSerializedData.writeInt32(this.a);
-        this.b.serializeToStream(outputSerializedData);
-        outputSerializedData.writeBool(this.c != null);
-        TLRPC.EncryptedFile encryptedFile = this.c;
-        if (encryptedFile != null) {
-            encryptedFile.serializeToStream(outputSerializedData);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        SearchView searchView = this.b;
+        switch (b) {
+            case 0:
+                searchView.r();
+                break;
+            default:
+                b63 b63Var = searchView.i0;
+                if (b63Var instanceof ikb) {
+                    b63Var.b(null);
+                    break;
+                }
+                break;
         }
-        outputSerializedData.writeBool(this.d);
     }
 }

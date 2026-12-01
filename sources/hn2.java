@@ -1,67 +1,76 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class hn2 implements kt4 {
-    public final /* synthetic */ byte a;
+import android.content.Context;
+import android.graphics.Point;
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.Components.p;
 
-    public /* synthetic */ hn2(byte b) {
-        this.a = b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class hn2 extends EditTextBoldCursor {
+    public final /* synthetic */ byte N1;
+    public final /* synthetic */ int O1;
+    public final /* synthetic */ p P1;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ hn2(p pVar, Context context, int i, byte b) {
+        super(context);
+        this.N1 = b;
+        this.P1 = pVar;
+        this.O1 = i;
     }
 
-    @Override // kt4
-    public final Object invoke(Object obj, Object obj2) {
-        in2 in2Var;
-        switch (this.a) {
-            case 0:
-                String str = (String) obj;
-                vx2 vx2Var = (vx2) obj2;
-                str.getClass();
-                vx2Var.getClass();
-                if (str.length() == 0) {
-                    return vx2Var.toString();
-                }
-                return str + ", " + vx2Var;
+    @Override // android.view.View
+    public final boolean getGlobalVisibleRect(Rect rect, Point point) {
+        switch (this.N1) {
             case 1:
-                xx2 xx2Var = (xx2) obj;
-                vx2 vx2Var2 = (vx2) obj2;
-                xx2Var.getClass();
-                vx2Var2.getClass();
-                xx2 minusKey = xx2Var.minusKey(vx2Var2.getKey());
-                g34 g34Var = g34.a;
-                if (minusKey == g34Var) {
-                    return vx2Var2;
-                }
-                ak2 ak2Var = ak2.b;
-                ay2 ay2Var = (ay2) minusKey.get(ak2Var);
-                if (ay2Var == null) {
-                    in2Var = new in2(vx2Var2, minusKey);
-                } else {
-                    xx2 minusKey2 = minusKey.minusKey(ak2Var);
-                    if (minusKey2 == g34Var) {
-                        return new in2(ay2Var, vx2Var2);
-                    }
-                    in2Var = new in2(ay2Var, new in2(vx2Var2, minusKey2));
-                }
-                return in2Var;
-            case 2:
-                return Boolean.valueOf(((Boolean) obj).booleanValue());
-            case 3:
-                return ((xx2) obj).plus((vx2) obj2);
-            case 4:
-                return ((xx2) obj).plus((vx2) obj2);
-            case 5:
-                return Integer.valueOf(((Integer) obj).intValue() + 1);
-            case 6:
-                return obj;
-            case 7:
-                if (obj == null) {
-                    return null;
-                }
-                fhc.d();
-                return null;
+                boolean globalVisibleRect = super.getGlobalVisibleRect(rect, point);
+                rect.bottom = gl.M(40.0f) + rect.bottom;
+                return globalVisibleRect;
             default:
-                return (cvb) obj;
+                return super.getGlobalVisibleRect(rect, point);
+        }
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        switch (this.N1) {
+            case 1:
+                super.invalidate();
+                this.P1.F[this.O1 - 1].invalidate();
+                break;
+            default:
+                super.invalidate();
+                break;
+        }
+    }
+
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.N1) {
+            case 0:
+                EditTextBoldCursor[] editTextBoldCursorArr = this.P1.F;
+                if (getAlpha() == 1.0f && motionEvent.getAction() == 0) {
+                    int i = this.O1 + 1;
+                    if (editTextBoldCursorArr[i].isFocused()) {
+                        gl.F3(editTextBoldCursorArr[i]);
+                    } else {
+                        editTextBoldCursorArr[i].requestFocus();
+                    }
+                }
+                return false;
+            default:
+                if (getAlpha() != 1.0f) {
+                    return false;
+                }
+                if (isFocused()) {
+                    gl.F3(this);
+                    return super.onTouchEvent(motionEvent);
+                }
+                requestFocus();
+                return false;
         }
     }
 }

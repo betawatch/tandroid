@@ -2,59 +2,65 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class nu1 extends v1f {
-    public a77 a;
-    public int b = 0;
-    public boolean c = true;
-    public int d = 0;
-    public int e;
-    public boolean f;
-    public int g;
-    public final /* synthetic */ cv1 h;
+public final /* synthetic */ class nu1 implements phc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ugb b;
+    public final /* synthetic */ View c;
+    public final /* synthetic */ yx0 d;
 
-    public nu1(cv1 cv1Var) {
-        this.h = cv1Var;
+    public /* synthetic */ nu1(yx0 yx0Var, ugb ugbVar, View view, byte b) {
+        this.a = b;
+        this.d = yx0Var;
+        this.b = ugbVar;
+        this.c = view;
     }
 
-    @Override // v1f
-    public final void a() {
-        a77 a77Var = this.a;
-        cv1 cv1Var = this.h;
-        lt1 lt1Var = cv1Var.D0;
-        if (a77Var != null) {
-            lt1Var.O();
-            int indexOf = cv1Var.M6.indexOf(this.a) + cv1Var.D0.K;
-            if (indexOf >= 0) {
-                cv1Var.C0.h1(indexOf, (int) ((this.e + this.g) - cv1Var.R9), this.f);
-            }
-        } else {
-            lt1Var.O();
-            cv1Var.C0.h1(this.b, this.d, this.c);
-        }
-        this.a = null;
-        cv1Var.B3 = true;
-        cv1Var.Fd(false);
-        hl.d3(new io1(this, (byte) 9));
-    }
-
-    @Override // v1f
-    public final void c() {
-        cv1 cv1Var = this.h;
-        cv1Var.ha = cv1Var.getNotificationCenter().p(cv1.Kd, cv1Var.ha, true);
-        yr1 yr1Var = cv1Var.Va;
-        if (yr1Var.n) {
-            yr1Var.e();
-        }
-    }
-
-    @Override // v1f
-    public final void d(View view) {
-        if (view instanceof fc2) {
-            fc2 fc2Var = (fc2) view;
-            fc2Var.setDelegate(null);
-            fc2Var.setResourcesProvider(null);
+    @Override // phc
+    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
+        byte b = this.a;
+        ngb ngbVar = null;
+        View view = this.c;
+        ugb ugbVar = this.b;
+        yx0 yx0Var = this.d;
+        switch (b) {
+            case 0:
+                su1 su1Var = (su1) yx0Var;
+                Runnable runnable = (Runnable) obj2;
+                Long l = (Long) obj4;
+                if (((Boolean) obj3).booleanValue()) {
+                    gl.d3(new xj1(su1Var, l, (byte) 23));
+                    su1Var.dismiss();
+                    ugbVar.Y(null);
+                } else {
+                    if ((view instanceof lja) && view.isAttachedToWindow()) {
+                        ngbVar = pgb.b((lja) view);
+                    }
+                    ugbVar.Y(ngbVar);
+                }
+                gl.d3(runnable);
+                break;
+            default:
+                wza wzaVar = (wza) yx0Var;
+                Runnable runnable2 = (Runnable) obj2;
+                Long l2 = (Long) obj4;
+                if (((Boolean) obj3).booleanValue()) {
+                    gl.d3(new bca(wzaVar, l2, (byte) 17));
+                    ugbVar.Y(null);
+                    zxa zxaVar = wzaVar.Q2;
+                    if (zxaVar != null) {
+                        zxaVar.dismiss();
+                        wzaVar.Q2 = null;
+                    }
+                } else {
+                    if ((view instanceof lja) && view.isAttachedToWindow()) {
+                        ngbVar = pgb.b((lja) view);
+                    }
+                    ugbVar.Y(ngbVar);
+                }
+                gl.d3(runnable2);
+                break;
         }
     }
 }

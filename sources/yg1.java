@@ -1,100 +1,102 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class yg1 {
-    public boolean a;
-    public boolean b;
-    public long c;
-    public boolean d;
-    public boolean e;
-    public int f;
-    public int g;
-    public TL_stories.TL_premium_myBoosts h;
-    public int i = 0;
-    public long j;
-    public TLRPC.Chat k;
-    public boolean l;
-    public boolean m;
+public final class yg1 extends FrameLayout {
+    public final int a;
+    public final ysb b;
+    public final ne0 c;
+    public final View d;
+    public final View e;
+    public final ImageView f;
+    public final TextView h;
+    public final TextView n;
+    public final ImageView r;
+    public boolean s;
 
-    public final void a(TL_stories.TL_premium_myBoosts tL_premium_myBoosts) {
-        this.h = tL_premium_myBoosts;
-        this.i = 0;
-        this.g = 0;
-        this.d = false;
-        this.a = false;
-        this.e = false;
-        this.c = 0L;
-        if (tL_premium_myBoosts.my_boosts.isEmpty()) {
-            this.b = true;
+    public yg1(int i, ysb ysbVar, Context context) {
+        super(context);
+        this.a = i;
+        this.b = ysbVar;
+        ne0 ne0Var = new ne0(context);
+        this.c = ne0Var;
+        ne0Var.setRoundRadius(gl.M(46.0f));
+        addView(ne0Var, uxe.d(46, 46.0f, 19, 13.0f, 0.0f, 13.0f, 0.0f));
+        View view = new View(context);
+        this.d = view;
+        int M = gl.M(11.0f);
+        int i2 = ctb.d6;
+        Drawable K = ctb.K(M, ctb.v0(i2, ysbVar));
+        wtb M2 = aub.M(i2);
+        view.setBackground(K);
+        aub.j(view, K, M2, null, ysbVar);
+        addView(view, uxe.d(22, 22.0f, 19, 40.0f, 15.0f, 0.0f, 0.0f));
+        View view2 = new View(context);
+        this.e = view2;
+        int M3 = gl.M(9.665f);
+        int i3 = ctb.lk;
+        Drawable K2 = ctb.K(M3, ctb.v0(i3, ysbVar));
+        wtb M4 = aub.M(i3);
+        view2.setBackground(K2);
+        aub.j(view2, K2, M4, null, ysbVar);
+        addView(view2, uxe.b(19.33f, 19.33f, 19, 41.33f, 15.0f, 0.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.f = imageView;
+        imageView.setScaleX(0.6f);
+        imageView.setScaleY(0.6f);
+        addView(imageView, uxe.b(19.33f, 19.33f, 19, 41.33f, 15.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, uxe.d(-1, -2.0f, 55, 66.0f, 8.66f, 10.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.h = textView;
+        textView.setMaxLines(1);
+        textView.setSingleLine(true);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        textView.setTypeface(gl.o());
+        textView.setTextSize(1, 16.0f);
+        aub.X(textView, ctb.G6, ysbVar);
+        nr7.i(textView);
+        TextView m = yo8.m(linearLayout, textView, uxe.t(-1, -2, 55, 6, 0, 24, 0), context);
+        this.n = m;
+        m.setMaxLines(1);
+        m.setSingleLine(true);
+        m.setEllipsize(truncateAt);
+        m.setTextSize(1, 14.0f);
+        aub.X(m, ctb.z6, ysbVar);
+        linearLayout.addView(m, uxe.t(-1, -2, 55, 6, 1, 24, 0));
+        ImageView imageView2 = new ImageView(context);
+        this.r = imageView2;
+        aub.s(imageView2, ctb.M6, ysbVar, PorterDuff.Mode.SRC_IN);
+        imageView2.setImageResource(R.drawable.msg_arrowright);
+        imageView2.setScaleType(ImageView.ScaleType.CENTER);
+        addView(imageView2, uxe.d(24, 24.0f, 21, 0.0f, 0.0f, 10.0f, 0.0f));
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        if (this.s) {
+            canvas.drawRect(gl.M(72.0f), getHeight() - 1, getWidth(), getHeight(), ctb.j0);
         }
-        ArrayList<TL_stories.TL_myBoost> arrayList = tL_premium_myBoosts.my_boosts;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            TL_stories.TL_myBoost tL_myBoost = arrayList.get(i);
-            i++;
-            if (this.j == ig3.n(tL_myBoost.peer)) {
-                this.i++;
-            }
-        }
-        if (this.i > 0) {
-            this.d = true;
-        }
-        ArrayList<TL_stories.TL_myBoost> arrayList2 = tL_premium_myBoosts.my_boosts;
-        int size2 = arrayList2.size();
-        int i2 = 0;
-        while (true) {
-            if (i2 >= size2) {
-                break;
-            }
-            TL_stories.TL_myBoost tL_myBoost2 = arrayList2.get(i2);
-            i2++;
-            TL_stories.TL_myBoost tL_myBoost3 = tL_myBoost2;
-            if (tL_myBoost3.peer == null) {
-                this.g = tL_myBoost3.slot;
-                break;
-            }
-        }
-        if (this.g == 0) {
-            ArrayList arrayList3 = new ArrayList();
-            ArrayList<TL_stories.TL_myBoost> arrayList4 = tL_premium_myBoosts.my_boosts;
-            int size3 = arrayList4.size();
-            int i3 = 0;
-            while (i3 < size3) {
-                TL_stories.TL_myBoost tL_myBoost4 = arrayList4.get(i3);
-                i3++;
-                TL_stories.TL_myBoost tL_myBoost5 = tL_myBoost4;
-                TLRPC.Peer peer = tL_myBoost5.peer;
-                if (peer != null && ig3.n(peer) != (-this.k.id)) {
-                    arrayList3.add(tL_myBoost5);
-                }
-            }
-            if (arrayList3.size() == 1 && ((TL_stories.TL_myBoost) arrayList3.get(0)).cooldown_until_date == 0) {
-                TL_stories.TL_myBoost tL_myBoost6 = (TL_stories.TL_myBoost) arrayList3.get(0);
-                this.c = ig3.n(tL_myBoost6.peer);
-                this.g = tL_myBoost6.slot;
-                this.a = true;
-            } else if (arrayList3.size() >= 1) {
-                this.e = true;
-                if (!on0.k()) {
-                    TL_stories.TL_myBoost tL_myBoost7 = (TL_stories.TL_myBoost) arrayList3.get(0);
-                    this.c = ig3.n(tL_myBoost7.peer);
-                    this.g = tL_myBoost7.slot;
-                }
-                this.a = true;
-            } else {
-                this.a = false;
-            }
-        } else {
-            this.a = true;
-        }
-        if (this.m) {
-            this.a = false;
-        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(58.0f), TLObject.FLAG_30));
     }
 }

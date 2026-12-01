@@ -1,33 +1,46 @@
 // default package
 
-import android.content.Context;
 import android.view.View;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class wl7 extends zbc {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class wl7 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bm7 b;
 
-    static {
-        zbc.h(new wl7());
+    public /* synthetic */ wl7(bm7 bm7Var, byte b) {
+        this.a = b;
+        this.b = bm7Var;
     }
 
-    @Override // zbc
-    public final void b(View view, acc accVar, boolean z, jdc jdcVar, odc odcVar) {
-        xl7 xl7Var = (xl7) view;
-        xl7Var.a(accVar.d, accVar.A, (zbb) accVar.H);
-        xl7Var.b(accVar.e, false);
-        boolean z2 = accVar.f;
-        if (xl7Var.h != z2) {
-            xl7Var.h = z2;
-            xl7Var.G.a(z2);
-            xl7Var.invalidate();
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        bm7 bm7Var = this.b;
+        switch (b) {
+            case 0:
+                am7 am7Var = bm7Var.h2;
+                HashSet hashSet = bm7Var.U1;
+                if (hashSet.size() != 0 && am7Var != null) {
+                    ArrayList arrayList = new ArrayList();
+                    for (TLRPC.User user : bm7Var.Z1.values()) {
+                        if (hashSet.contains(Long.valueOf(user.id))) {
+                            arrayList.add(Long.valueOf(user.id));
+                        }
+                    }
+                    am7Var.a(arrayList);
+                    bm7Var.dismiss();
+                    break;
+                }
+                break;
+            default:
+                bm7Var.U1.clear();
+                bm7Var.P1.d.b(true);
+                bm7Var.W0(true, false);
+                break;
         }
-        xl7Var.setOnCheckboxClick(accVar.E);
-    }
-
-    @Override // zbc
-    public final View d(Context context, ra9 ra9Var, int i, trb trbVar) {
-        return new xl7(context, trbVar);
     }
 }

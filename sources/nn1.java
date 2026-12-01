@@ -1,78 +1,110 @@
 // default package
 
-import org.telegram.messenger.MediaController;
-import org.telegram.ui.Components.l;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class nn1 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ cv1 b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ long d;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ov1 b;
+    public final /* synthetic */ hd[] c;
+    public final /* synthetic */ int d;
 
-    public /* synthetic */ nn1(cv1 cv1Var, long j, boolean z) {
-        this.b = cv1Var;
-        this.d = j;
-        this.c = z;
+    public /* synthetic */ nn1(ov1 ov1Var, hd[] hdVarArr, int i, byte b) {
+        this.a = b;
+        this.b = ov1Var;
+        this.c = hdVarArr;
+        this.d = i;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        long j = this.d;
-        boolean z = this.c;
-        cv1 cv1Var = this.b;
+        final int i = this.d;
+        hd[] hdVarArr = this.c;
+        final ov1 ov1Var = this.b;
+        final byte b2 = 0;
         switch (b) {
             case 0:
-                cv1Var.o9(j, z);
+                hd hdVar = hdVarArr[0];
+                if (hdVar != null) {
+                    hdVar.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: lo1
+                        @Override // android.content.DialogInterface.OnCancelListener
+                        public final void onCancel(DialogInterface dialogInterface) {
+                            byte b3 = b2;
+                            int i2 = i;
+                            ov1 ov1Var2 = ov1Var;
+                            switch (b3) {
+                                case 0:
+                                    ov1Var2.getConnectionsManager().cancelRequest(i2, true);
+                                    break;
+                                case 1:
+                                    ov1Var2.getConnectionsManager().cancelRequest(i2, true);
+                                    break;
+                                default:
+                                    ov1Var2.getConnectionsManager().cancelRequest(i2, true);
+                                    break;
+                            }
+                        }
+                    });
+                    ov1Var.showDialog(hdVarArr[0]);
+                    break;
+                }
+                break;
+            case 1:
+                hd hdVar2 = hdVarArr[0];
+                if (hdVar2 != null) {
+                    final byte b3 = 1;
+                    hdVar2.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: lo1
+                        @Override // android.content.DialogInterface.OnCancelListener
+                        public final void onCancel(DialogInterface dialogInterface) {
+                            byte b32 = b3;
+                            int i2 = i;
+                            ov1 ov1Var2 = ov1Var;
+                            switch (b32) {
+                                case 0:
+                                    ov1Var2.getConnectionsManager().cancelRequest(i2, true);
+                                    break;
+                                case 1:
+                                    ov1Var2.getConnectionsManager().cancelRequest(i2, true);
+                                    break;
+                                default:
+                                    ov1Var2.getConnectionsManager().cancelRequest(i2, true);
+                                    break;
+                            }
+                        }
+                    });
+                    ov1Var.showDialog(hdVarArr[0]);
+                    break;
+                }
                 break;
             default:
-                pr1 pr1Var = cv1Var.a0;
-                if (pr1Var != null) {
-                    MediaController z2 = MediaController.z();
-                    if (!pr1Var.N2 && !pr1Var.u3 && z2.I() && !z2.J() && z2.h1 == pr1Var.v3) {
-                        pr1Var.d1 = false;
-                        cx1 cx1Var = pr1Var.c1;
-                        if (cx1Var != null) {
-                            cx1Var.j(jz1.a, false);
-                        }
-                        pr1Var.x4 = true;
-                        pr1Var.u3 = true;
-                        az1 az1Var = pr1Var.O3;
-                        if (az1Var != null) {
-                            az1Var.z0(1);
-                        }
-                        pr1Var.D2(0, true);
-                        if (z) {
-                            pr1Var.P = true;
-                            l lVar = pr1Var.D2;
-                            if (lVar != null) {
-                                lVar.E.f(1, true, false);
+                hd hdVar3 = hdVarArr[0];
+                if (hdVar3 != null) {
+                    final byte b4 = 2;
+                    hdVar3.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: lo1
+                        @Override // android.content.DialogInterface.OnCancelListener
+                        public final void onCancel(DialogInterface dialogInterface) {
+                            byte b32 = b4;
+                            int i2 = i;
+                            ov1 ov1Var2 = ov1Var;
+                            switch (b32) {
+                                case 0:
+                                    ov1Var2.getConnectionsManager().cancelRequest(i2, true);
+                                    break;
+                                case 1:
+                                    ov1Var2.getConnectionsManager().cancelRequest(i2, true);
+                                    break;
+                                default:
+                                    ov1Var2.getConnectionsManager().cancelRequest(i2, true);
+                                    break;
                             }
-                            qu6 d0 = qu6.d0(pr1Var.R);
-                            long j2 = pr1Var.F3;
-                            cv1 cv1Var2 = pr1Var.E3;
-                            d0.h2(j2, (cv1Var2 == null || !cv1Var2.x4) ? 0L : cv1Var2.c(), true);
                         }
-                        long currentTimeMillis = j > 0 ? System.currentTimeMillis() - j : z2.l1;
-                        pr1Var.X1 = currentTimeMillis;
-                        hz1 hz1Var = pr1Var.Z0;
-                        if (hz1Var != null) {
-                            hz1Var.a(currentTimeMillis);
-                        }
-                        pr1Var.j5 = true;
-                        pr1Var.o2();
-                        break;
-                    }
+                    });
+                    ov1Var.showDialog(hdVarArr[0]);
+                    break;
                 }
                 break;
         }
-    }
-
-    public /* synthetic */ nn1(cv1 cv1Var, boolean z, long j) {
-        this.b = cv1Var;
-        this.c = z;
-        this.d = j;
     }
 }

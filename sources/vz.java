@@ -1,62 +1,79 @@
 // default package
 
-import android.media.AudioRecord;
-import android.os.SystemClock;
-import org.telegram.utils.recorder.audio.d;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class vz implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ d b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class vz extends h05 {
+    public final /* synthetic */ yz A0;
+    public final RectF x0;
+    public final RectF y0;
+    Path z0;
 
-    public /* synthetic */ vz(d dVar, byte b) {
-        this.a = b;
-        this.b = dVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vz(yz yzVar, Context context, int i, ysb ysbVar) {
+        super(i, ysbVar, context);
+        this.A0 = yzVar;
+        this.x0 = new RectF();
+        this.y0 = new RectF();
+        this.z0 = new Path();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                d dVar = this.b;
-                try {
-                    if (dVar.n) {
-                        dVar.f(null);
-                        return;
-                    }
-                    byte b = 2;
-                    int minBufferSize = AudioRecord.getMinBufferSize(48000, 16, 2);
-                    if (minBufferSize <= 0) {
-                        minBufferSize = 7680;
-                    }
-                    int max = Math.max(minBufferSize << 1, 7680);
-                    AudioRecord audioRecord = new AudioRecord(0, 48000, 16, 2, max);
-                    dVar.p = audioRecord;
-                    if (audioRecord.getState() != 1) {
-                        throw new IllegalStateException("Unable to initialize AudioRecord");
-                    }
-                    dVar.p.startRecording();
-                    if (dVar.p.getRecordingState() != 3) {
-                        throw new IllegalStateException("Unable to start AudioRecord");
-                    }
-                    dVar.f.b("AudioRecord started: minBufferBytes=" + minBufferSize + ", bufferBytes=" + max + ", sessionId=" + dVar.p.getAudioSessionId());
-                    dVar.r = SystemClock.elapsedRealtime();
-                    m20 m20Var = dVar.g;
-                    ((h30) m20Var.c).i.post(new jt(m20Var, m20Var.a, (byte) 1));
-                    dVar.i.post(new vz(dVar, b));
-                    return;
-                } catch (Throwable th) {
-                    dVar.f(d.a(th));
-                    return;
-                }
-            case 1:
-                this.b.f(null);
-                return;
-            case 2:
-            default:
-                this.b.c();
-                return;
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        yz yzVar = this.A0;
+        tz tzVar = yzVar.R1;
+        boolean drawChild = super.drawChild(canvas, view, j);
+        FrameLayout frameLayout = this.d;
+        if (view == frameLayout) {
+            FrameLayout frameLayout2 = tzVar.b;
+            sz szVar = yzVar.P1;
+            RectF rectF = this.x0;
+            if (!aoc.c(frameLayout2, szVar, rectF)) {
+                return true;
+            }
+            RectF rectF2 = this.y0;
+            if (!aoc.c(frameLayout, this, rectF2)) {
+                return true;
+            }
+            float centerX = rectF2.centerX() - gl.M(40.0f);
+            float centerY = rectF2.centerY() - gl.M(40.0f);
+            if (!rectF.isEmpty()) {
+                canvas.save();
+                canvas.clipPath(this.z0);
+                canvas.scale(0.6f, 0.6f, rectF2.centerX(), rectF2.centerY());
+                mm9.m(tzVar.getHeight(), 2.0f, rectF2.centerY(), rectF2.centerX() - (tzVar.getWidth() / 2.0f), canvas);
+                tzVar.b(tzVar.getWidth() / 2.0f, gl.M(104.0f), tzVar.getWidth(), tzVar.getHeight(), canvas);
+                tzVar.c(tzVar.getWidth() / 2.0f, gl.M(104.0f), tzVar.getWidth(), tzVar.getHeight(), canvas);
+                canvas.restore();
+                canvas.save();
+                canvas.translate(centerX, centerY);
+                canvas.scale(gl.M(80.0f) / rectF.width(), gl.M(80.0f) / rectF.height());
+                tzVar.b.draw(canvas);
+                canvas.restore();
+            }
         }
+        return drawChild;
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        this.z0.rewind();
+        RectF rectF = this.x0;
+        rectF.set(0.0f, 0.0f, i, i2);
+        rectF.inset(gl.M(3.33f), gl.M(4.0f));
+        this.z0.addRoundRect(rectF, gl.M(11.0f), gl.M(11.0f), Path.Direction.CW);
     }
 }

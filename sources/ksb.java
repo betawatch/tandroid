@@ -1,39 +1,96 @@
 // default package
 
 import android.content.Context;
-import java.util.HashSet;
-import org.telegram.ui.f0;
+import android.os.Handler;
+import android.os.Looper;
+import android.view.TextureView;
+import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class ksb extends dz0 implements qrb {
-    public int e;
-    public final /* synthetic */ f0 f;
+public final class ksb extends TextureView {
+    public static Boolean f;
+    public isb a;
+    public final mn b;
+    public final ArrayList c;
+    public Runnable d;
+    public boolean e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ksb(f0 f0Var, Context context) {
+    public ksb(Context context, Runnable runnable) {
         super(context);
-        this.f = f0Var;
+        this.b = new mn(this, (byte) 1);
+        this.c = new ArrayList();
+        this.d = runnable;
+        setOpaque(false);
+        setSurfaceTextureListener(new xu5(this, (byte) 5));
     }
 
-    @Override // qrb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(xrb.Mj));
+    public static void b(Runnable runnable) {
+        if (runnable == null) {
+            return;
+        }
+        if (Thread.currentThread() != Looper.getMainLooper().getThread()) {
+            gl.d3(runnable);
+        } else {
+            runnable.run();
+        }
     }
 
-    @Override // qrb
-    public final void updateColors() {
-        cz0 cz0Var = this.d;
-        if (cz0Var != null) {
-            try {
-                int w0 = xrb.w0(null, xrb.Mj, false);
-                if (w0 != this.e) {
-                    this.e = w0;
-                    cz0Var.setOuterColor(w0);
-                    cz0Var.invalidate();
+    public static boolean c() {
+        Boolean bool = f;
+        if (bool == null) {
+            bool = Boolean.valueOf(fg7.e1().getBoolean("nothanos", false));
+            f = bool;
+        }
+        return bool == null || !bool.booleanValue();
+    }
+
+    public final void a(View view) {
+        int i = 0;
+        int i2 = 0;
+        boolean z = false;
+        while (true) {
+            ArrayList arrayList = this.c;
+            if (i2 >= arrayList.size()) {
+                break;
+            }
+            jsb jsbVar = (jsb) arrayList.get(i2);
+            if (jsbVar.a == view) {
+                Runnable runnable = jsbVar.d;
+                if (runnable != null) {
+                    b(runnable);
+                    jsbVar.d = null;
                 }
-            } catch (Exception e) {
-                ed4.g(e, true);
+                arrayList.remove(i2);
+                i2--;
+                z = true;
+            }
+            i2++;
+        }
+        if (z) {
+            return;
+        }
+        isb isbVar = this.a;
+        ArrayList arrayList2 = isbVar.X;
+        if (isbVar.b.get()) {
+            Handler handler = isbVar.getHandler();
+            if (handler != null) {
+                handler.sendMessage(handler.obtainMessage(5, view));
+                return;
+            }
+            while (i < arrayList2.size()) {
+                hsb hsbVar = (hsb) arrayList2.get(i);
+                if (hsbVar.a.contains(view)) {
+                    Runnable runnable2 = hsbVar.f;
+                    if (runnable2 != null) {
+                        b(runnable2);
+                        hsbVar.f = null;
+                    }
+                    arrayList2.remove(i);
+                    i--;
+                }
+                i++;
             }
         }
     }

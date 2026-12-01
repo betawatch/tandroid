@@ -1,48 +1,35 @@
 // default package
 
-import android.content.pm.PackageInfo;
-import android.net.Uri;
-import android.webkit.WebView;
-import java.util.Set;
-import java.util.WeakHashMap;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public abstract class n3d {
-    public static final boolean a;
-    public static final WeakHashMap b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final class n3d extends TLObject {
+    public final ArrayList a = new ArrayList();
 
-    static {
-        Uri.parse("*");
-        Uri.parse("");
-        a = true;
-        b = new WeakHashMap();
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        for (int i = 0; i < readInt32; i++) {
+            o3d o3dVar = new o3d();
+            o3dVar.readParams(inputSerializedData, z);
+            if (TextUtils.isEmpty(o3dVar.b)) {
+                return;
+            }
+            this.a.add(o3dVar);
+        }
     }
 
-    public static void a(WebView webView, String str, Set set, m3d m3dVar) {
-        if (!q3d.c.b()) {
-            fhc.f("This method is not supported by the current version of the framework and the current WebView APK");
-            return;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        ArrayList arrayList = this.a;
+        outputSerializedData.writeInt32(arrayList.size());
+        for (int i = 0; i < arrayList.size(); i++) {
+            ((o3d) arrayList.get(i)).serializeToStream(outputSerializedData);
         }
-        s3d c = c(webView);
-        c.a.addWebMessageListener(str, (String[]) set.toArray(new String[0]), new py0(new es8(m3dVar, (byte) 27)));
-    }
-
-    public static PackageInfo b() {
-        return (PackageInfo) Class.forName("android.webkit.WebViewFactory").getMethod("getLoadedPackageInfo", null).invoke(null, null);
-    }
-
-    public static s3d c(WebView webView) {
-        if (!q3d.e.b() || !a) {
-            return new s3d(r3d.a.createWebView(webView));
-        }
-        WeakHashMap weakHashMap = b;
-        s3d s3dVar = (s3d) weakHashMap.get(webView);
-        if (s3dVar != null) {
-            return s3dVar;
-        }
-        s3d s3dVar2 = new s3d(r3d.a.createWebView(webView));
-        weakHashMap.put(webView, s3dVar2);
-        return s3dVar2;
     }
 }

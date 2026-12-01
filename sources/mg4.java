@@ -1,22 +1,34 @@
 // default package
 
-import android.content.Context;
 import org.telegram.tgnet.tl.TL_chatlists;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class mg4 extends kg4 {
-    public final /* synthetic */ ng4 F;
+public final /* synthetic */ class mg4 implements shc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mh4 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mg4(ng4 ng4Var, Context context, e eVar, int i, int i2) {
-        super(context, eVar, i, i2);
-        this.F = ng4Var;
+    public /* synthetic */ mg4(mh4 mh4Var, byte b) {
+        this.a = b;
+        this.b = mh4Var;
     }
 
-    @Override // kg4
-    public final void b(TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite) {
-        this.F.e.q0(tL_exportedChatlistInvite);
+    @Override // shc
+    public final void a(Object obj) {
+        byte b = this.a;
+        mh4 mh4Var = this.b;
+        switch (b) {
+            case 0:
+                mh4Var.finishFragment();
+                break;
+            case 1:
+            case 3:
+                mh4Var.r0((TL_chatlists.TL_exportedChatlistInvite) obj);
+                break;
+            case 2:
+            default:
+                mh4Var.q0((TL_chatlists.TL_exportedChatlistInvite) obj);
+                break;
+        }
     }
 }

@@ -1,126 +1,21 @@
 // default package
 
-import android.util.Log;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Dictation.DictationAsr;
+import android.content.Context;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class sm3 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ float[] b;
-    public final /* synthetic */ cn3 c;
-    public final /* synthetic */ q6c d;
-    public final /* synthetic */ boolean[] e;
+public final class sm3 extends tg3 {
+    public final /* synthetic */ byte b5;
 
-    public /* synthetic */ sm3(float[] fArr, cn3 cn3Var, q6c q6cVar, boolean[] zArr) {
-        this.b = fArr;
-        this.c = cn3Var;
-        this.d = q6cVar;
-        this.e = zArr;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ sm3(byte b, Context context, boolean z) {
+        super(context, z);
+        this.b5 = b;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                final boolean[] zArr = this.e;
-                final cn3 cn3Var = this.c;
-                final q6c q6cVar = this.d;
-                final float[] fArr = this.b;
-                an3[] an3VarArr = DictationAsr.a;
-                if (!zArr[0]) {
-                    if (cn3Var != null) {
-                        an3 an3Var = (an3) cn3Var.b;
-                        final Runnable[] runnableArr = {null};
-                        if (!DictationAsr.B(an3Var) && !DictationAsr.z(an3Var) && !DictationAsr.Q(an3Var)) {
-                            ib7 ib7Var = new ib7(runnableArr, zArr, cn3Var, q6cVar, on3.t(cn3Var.t()), new long[2]);
-                            runnableArr[0] = ib7Var;
-                            DictationAsr.i(ib7Var);
-                        }
-                        DictationAsr.l0(an3Var, false, new bn3() { // from class: um3
-                            @Override // bn3
-                            public final void a(boolean z) {
-                                Runnable[] runnableArr2 = runnableArr;
-                                q6c q6cVar2 = q6cVar;
-                                boolean[] zArr2 = zArr;
-                                cn3 cn3Var2 = cn3Var;
-                                float[] fArr2 = fArr;
-                                an3[] an3VarArr2 = DictationAsr.a;
-                                Runnable runnable = runnableArr2[0];
-                                if (runnable != null) {
-                                    DictationAsr.W(runnable);
-                                    runnableArr2[0] = null;
-                                    q6cVar2.b(false, null, 0L, 0L);
-                                }
-                                if (zArr2[0]) {
-                                    return;
-                                }
-                                if (z) {
-                                    new Thread(new sm3(fArr2, cn3Var2, q6cVar2, zArr2), "DictationAsrFile").start();
-                                    return;
-                                }
-                                if (!DictationAsr.Q((an3) cn3Var2.b)) {
-                                    q6cVar2.a(null, null, true);
-                                    return;
-                                }
-                                HashMap hashMap = s6c.U;
-                                Integer num = q6cVar2.a;
-                                hashMap.remove(num);
-                                s6c.T.remove(num);
-                                s6c.s(q6cVar2.b);
-                            }
-                        });
-                        break;
-                    } else {
-                        a77 a77Var = q6cVar.b;
-                        Integer valueOf = Integer.valueOf(s6c.v(a77Var));
-                        int i = a77Var.K1;
-                        s6c.q(valueOf);
-                        s6c.T.remove(valueOf);
-                        s6c.U.remove(valueOf);
-                        HashMap hashMap = s6c.Q;
-                        if (hashMap != null) {
-                            hashMap.remove(valueOf);
-                        }
-                        if (g11.a) {
-                            ed4.b("local transcription of msg_id=" + a77Var.e1() + ": unknown language, no words");
-                        }
-                        TLRPC.Message message = a77Var.k;
-                        message.voiceTranscription = "";
-                        message.voiceTranscriptionWords = null;
-                        message.voiceTranscriptionLocal = true;
-                        message.voiceTranscriptionFinal = true;
-                        message.voiceTranscriptionOpen = true;
-                        message.voiceTranscriptionId = 0L;
-                        s6c.u(a77Var);
-                        lq7 f = lq7.f(i);
-                        Boolean bool = Boolean.TRUE;
-                        f.k(lq7.A1, a77Var, null, null, bool, bool);
-                        break;
-                    }
-                }
-                break;
-            default:
-                float[] fArr2 = this.b;
-                cn3 cn3Var2 = this.c;
-                q6c q6cVar2 = this.d;
-                boolean[] zArr2 = this.e;
-                try {
-                    DictationAsr.g0(fArr2, cn3Var2, q6cVar2, zArr2);
-                    break;
-                } catch (Throwable th) {
-                    Log.e("Dictation", "tinyasr: transcription failed", th);
-                    hl.d3(new rm3(zArr2, q6cVar2, (byte) 1));
-                }
-        }
-    }
-
-    public /* synthetic */ sm3(boolean[] zArr, cn3 cn3Var, q6c q6cVar, float[] fArr) {
-        this.e = zArr;
-        this.c = cn3Var;
-        this.d = q6cVar;
-        this.b = fArr;
+    @Override // tg3
+    public final boolean X() {
+        byte b = this.b5;
+        return false;
     }
 }

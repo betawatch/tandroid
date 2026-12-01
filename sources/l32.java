@@ -1,197 +1,88 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class l32 implements ngc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
+public final class l32 extends rf4 {
+    public final /* synthetic */ byte U;
+    public final /* synthetic */ x12 V;
 
-    public /* synthetic */ l32(n9b n9bVar, boolean z, int i, List list) {
-        this.a = (byte) 2;
-        this.d = n9bVar;
-        this.b = z;
-        this.c = i;
-        this.e = list;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public l32(p52 p52Var, eu euVar) {
+        super(0, 0, euVar);
+        this.U = (byte) 2;
+        this.V = p52Var;
     }
 
-    @Override // ngc
-    public final void a(Object obj) {
-        k5 accountInstance;
-        byte b = this.a;
-        boolean z = this.b;
-        int i = this.c;
-        final byte b2 = 0;
-        char c = 1;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
-        switch (b) {
-            case 0:
-                ((z32) obj3).R.m((ArrayList) obj2, this.b, this.c, ((Long) obj).longValue());
-                break;
-            case 1:
-                TLRPC.BotInlineResult botInlineResult = (TLRPC.BotInlineResult) obj2;
-                Long l = (Long) obj;
-                t98 t98Var = ((p88) obj3).a;
-                TLRPC.User user = t98Var.T2.getAdapter().x0;
-                long j = user != null ? user.id : 0L;
-                HashMap hashMap = new HashMap();
-                hashMap.put("id", botInlineResult.id);
-                hashMap.put("query_id", String.valueOf(botInlineResult.query_id));
-                hashMap.put("bot", String.valueOf(j));
-                TLRPC.User user2 = t98Var.T2.getAdapter().x0;
-                hashMap.put("bot_name", user2 != null ? user2.username : "");
-                e eVar = t98Var.z0.f;
-                accountInstance = t98Var.getAccountInstance();
-                long j2 = j;
-                kba.R(this.c, t98Var.r1, 0L, l.longValue(), accountInstance, null, null, null, null, hashMap, botInlineResult, t98Var.E1.a, eVar, this.b);
-                t98Var.R1.setFieldText("");
-                t98Var.a0(l.longValue() <= 0);
-                qu6.d0(t98Var.s2).w0(j2, false);
-                break;
-            case 2:
-                n9b n9bVar = (n9b) obj3;
-                List list = (List) obj2;
-                p9b p9bVar = n9bVar.q;
-                TLObject c2 = ef7.s1(n9bVar.c).c2(n9bVar.D);
-                n9bVar.G = false;
-                if (c2 == null) {
-                    n9bVar.J = 0;
-                    n9bVar.H = "";
-                    hl.r(p9bVar);
-                    hl.d3(p9bVar);
-                    break;
-                } else {
-                    n9bVar.q(i, list, z);
-                    break;
+    @Override // jc9
+    public final int[] t(View view, Rect rect) {
+        switch (this.U) {
+            case 3:
+                int B = this.n - B();
+                int top = (view.getTop() + rect.top) - view.getScrollY();
+                int height = rect.height() + top;
+                int min = Math.min(0, top);
+                int max = Math.max(0, height - B);
+                if (min == 0) {
+                    min = Math.min(top, max);
                 }
+                return new int[]{0, min};
             default:
-                final scc sccVar = (scc) obj2;
-                final j61 j61Var = new j61(obj3, i, obj, (byte) 7);
-                if (!z) {
-                    tcc tccVar = sccVar.i;
-                    if (!sccVar.a) {
-                        TL_account.resetAuthorization resetauthorization = new TL_account.resetAuthorization();
-                        resetauthorization.hash = sccVar.b;
-                        ConnectionsManager connectionsManager = ConnectionsManager.getInstance(tccVar.a);
-                        final char c3 = c == true ? 1 : 0;
-                        connectionsManager.sendRequest(resetauthorization, new RequestDelegate() { // from class: qcc
-                            @Override // org.telegram.tgnet.RequestDelegate
-                            public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-                                switch (c3) {
-                                    case 0:
-                                        scc sccVar2 = sccVar;
-                                        sccVar2.getClass();
-                                        hl.d3(new rcc(sccVar2, tLObject, j61Var, tL_error));
-                                        break;
-                                    case 1:
-                                        scc sccVar3 = sccVar;
-                                        sccVar3.getClass();
-                                        hl.d3(new rcc(sccVar3, j61Var, tLObject, tL_error, (byte) 2));
-                                        break;
-                                    default:
-                                        scc sccVar4 = sccVar;
-                                        sccVar4.getClass();
-                                        hl.d3(new rcc(sccVar4, j61Var, tLObject, tL_error, (byte) 0));
-                                        break;
-                                }
-                            }
-                        });
-                        break;
-                    } else {
-                        TL_account.updateConnectedBot updateconnectedbot = new TL_account.updateConnectedBot();
-                        updateconnectedbot.deleted = true;
-                        updateconnectedbot.bot = ef7.s1(tccVar.a).o1(sccVar.c);
-                        updateconnectedbot.recipients = new TL_account.TL_inputBusinessBotRecipients();
-                        ConnectionsManager.getInstance(tccVar.a).sendRequest(updateconnectedbot, new RequestDelegate() { // from class: qcc
-                            @Override // org.telegram.tgnet.RequestDelegate
-                            public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-                                switch (b2) {
-                                    case 0:
-                                        scc sccVar2 = sccVar;
-                                        sccVar2.getClass();
-                                        hl.d3(new rcc(sccVar2, tLObject, j61Var, tL_error));
-                                        break;
-                                    case 1:
-                                        scc sccVar3 = sccVar;
-                                        sccVar3.getClass();
-                                        hl.d3(new rcc(sccVar3, j61Var, tLObject, tL_error, (byte) 2));
-                                        break;
-                                    default:
-                                        scc sccVar4 = sccVar;
-                                        sccVar4.getClass();
-                                        hl.d3(new rcc(sccVar4, j61Var, tLObject, tL_error, (byte) 0));
-                                        break;
-                                }
-                            }
-                        });
-                        break;
-                    }
-                } else {
-                    tcc tccVar2 = sccVar.i;
-                    if (!sccVar.a) {
-                        TL_account.changeAuthorizationSettings changeauthorizationsettings = new TL_account.changeAuthorizationSettings();
-                        changeauthorizationsettings.hash = sccVar.b;
-                        changeauthorizationsettings.confirmed = true;
-                        final byte b3 = 2;
-                        ConnectionsManager.getInstance(tccVar2.a).sendRequest(changeauthorizationsettings, new RequestDelegate() { // from class: qcc
-                            @Override // org.telegram.tgnet.RequestDelegate
-                            public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-                                switch (b3) {
-                                    case 0:
-                                        scc sccVar2 = sccVar;
-                                        sccVar2.getClass();
-                                        hl.d3(new rcc(sccVar2, tLObject, j61Var, tL_error));
-                                        break;
-                                    case 1:
-                                        scc sccVar3 = sccVar;
-                                        sccVar3.getClass();
-                                        hl.d3(new rcc(sccVar3, j61Var, tLObject, tL_error, (byte) 2));
-                                        break;
-                                    default:
-                                        scc sccVar4 = sccVar;
-                                        sccVar4.getClass();
-                                        hl.d3(new rcc(sccVar4, j61Var, tLObject, tL_error, (byte) 0));
-                                        break;
-                                }
-                            }
-                        });
-                        break;
-                    } else {
-                        TL_account.confirmBotConnection confirmbotconnection = new TL_account.confirmBotConnection();
-                        confirmbotconnection.bot_id = ef7.s1(tccVar2.a).o1(sccVar.c);
-                        ConnectionsManager.getInstance(tccVar2.a).sendRequestTyped(confirmbotconnection, new sc7(sccVar, j61Var, (byte) 17));
-                        break;
-                    }
-                }
+                return super.t(view, rect);
         }
     }
 
-    public /* synthetic */ l32(Object obj, int i, Object obj2, boolean z, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.e = obj2;
-        this.b = z;
-        this.c = i;
+    @Override // jc9
+    public final void u0(RecyclerView recyclerView, vc9 vc9Var, int i) {
+        switch (this.U) {
+            case 0:
+                k32 k32Var = new k32(this, recyclerView.getContext());
+                k32Var.a = i;
+                v0(k32Var);
+                break;
+            case 1:
+                e42 e42Var = new e42(this, recyclerView.getContext());
+                e42Var.a = i;
+                v0(e42Var);
+                break;
+            case 2:
+                k52 k52Var = new k52(this, recyclerView.getContext());
+                k52Var.a = i;
+                v0(k52Var);
+                break;
+            case 3:
+                s72 s72Var = new s72(this, recyclerView.getContext());
+                s72Var.a = i;
+                v0(s72Var);
+                break;
+            default:
+                c82 c82Var = new c82(this, recyclerView.getContext());
+                c82Var.a = i;
+                v0(c82Var);
+                break;
+        }
     }
 
-    public /* synthetic */ l32(boolean[] zArr, int i, boolean z, scc sccVar) {
-        this.a = (byte) 3;
-        this.d = zArr;
-        this.c = i;
-        this.b = z;
-        this.e = sccVar;
+    @Override // b86
+    public final void y0(vc9 vc9Var, int[] iArr) {
+        switch (this.U) {
+            case 2:
+                super.y0(vc9Var, iArr);
+                iArr[1] = Math.max(iArr[1], ((p52) this.V).g0.getHeight());
+                break;
+            default:
+                super.y0(vc9Var, iArr);
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ l32(x12 x12Var, int i, tb9 tb9Var, byte b) {
+        super(i, 0, tb9Var);
+        this.U = b;
+        this.V = x12Var;
     }
 }

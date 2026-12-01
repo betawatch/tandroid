@@ -1,130 +1,64 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RadialGradient;
 import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Animatable;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.ImageView;
-import java.util.Arrays;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class rub extends ImageView {
-    public static final sx1 x = new sx1(Float.class, "radius", 4);
-    public final Paint a;
-    public final Matrix b;
-    public RadialGradient c;
-    public boolean d;
-    public float e;
-    public float f;
-    public float h;
-    public s59 n;
-    public ColorFilter r;
-    public final int[] s;
-    public final int[] w;
+public final class rub extends FrameLayout {
+    public final /* synthetic */ byte a;
+    public final RectF b;
+    public final /* synthetic */ svb c;
 
-    public rub(Context context) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rub(svb svbVar, Context context, byte b) {
         super(context);
-        this.a = new Paint(1);
-        this.b = new Matrix();
-        this.s = new int[2];
-        this.w = new int[2];
-    }
-
-    public static void a(Bitmap bitmap, View view, s59 s59Var) {
-        Drawable drawable = s59Var.getDrawable();
-        if (drawable != null && s59Var.isAttachedToWindow() && bitmap.isMutable()) {
-            int[] iArr = new int[2];
-            RectF rectF = new RectF(drawable.getBounds());
-            s59Var.getImageMatrix().mapRect(rectF);
-            s59Var.getLocationInWindow(iArr);
-            rectF.offset(s59Var.getPaddingLeft() + iArr[0], s59Var.getPaddingTop() + iArr[1]);
-            if (view != null) {
-                view.getLocationInWindow(iArr);
-                rectF.offset(-iArr[0], -iArr[1]);
-            }
-            int max = Math.max(1, ((int) Math.floor(rectF.left)) - 1);
-            int min = Math.min(bitmap.getWidth(), ((int) Math.ceil(rectF.right)) + 1);
-            int max2 = Math.max(0, ((int) Math.floor(rectF.top)) - 1);
-            int min2 = Math.min(bitmap.getHeight(), ((int) Math.ceil(rectF.bottom)) + 1);
-            if (max >= min || max2 >= min2) {
-                return;
-            }
-            int i = min - max;
-            int[] iArr2 = new int[i];
-            for (int i2 = max2; i2 < min2; i2++) {
-                Arrays.fill(iArr2, bitmap.getPixel(max - 1, i2));
-                bitmap.setPixels(iArr2, 0, i, max, i2, i, 1);
-            }
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.c = svbVar;
+                super(context);
+                this.b = new RectF();
+                break;
+            default:
+                this.c = svbVar;
+                this.b = new RectF();
+                break;
         }
     }
 
-    public final void b(float f, float f2, boolean z) {
-        this.e = f;
-        this.f = f2;
-        this.d = z;
-        RadialGradient radialGradient = this.c;
-        Paint paint = this.a;
-        if (radialGradient == null) {
-            RadialGradient radialGradient2 = new RadialGradient(0.0f, 0.0f, 100.0f, new int[]{-16777216, -16777216, 0}, new float[]{0.0f, 0.6f, 1.0f}, Shader.TileMode.CLAMP);
-            this.c = radialGradient2;
-            paint.setShader(radialGradient2);
-        }
-        paint.setXfermode(new PorterDuffXfermode(z ? PorterDuff.Mode.DST_OUT : PorterDuff.Mode.DST_IN));
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // android.widget.ImageView, android.view.View
+    @Override // android.view.View
     public final void onDraw(Canvas canvas) {
-        if (this.c == null) {
-            super.onDraw(canvas);
-            return;
-        }
-        if (this.h >= 1.0f || this.d) {
-            int saveLayer = canvas.saveLayer(0.0f, 0.0f, getWidth(), getHeight(), null);
-            super.onDraw(canvas);
-            s59 s59Var = this.n;
-            Drawable drawable = s59Var != null ? s59Var.getDrawable() : 0;
-            if (drawable != 0 && this.n.isAttachedToWindow()) {
-                this.n.getLocationInWindow(this.s);
-                getLocationInWindow(this.w);
-                ColorFilter colorFilter = drawable.getColorFilter();
-                canvas.save();
-                canvas.translate(this.n.getPaddingLeft() + (r4[0] - r3[0]), this.n.getPaddingTop() + (r4[1] - r3[1]));
-                canvas.concat(this.n.getImageMatrix());
-                drawable.setColorFilter(this.r);
-                drawable.draw(canvas);
-                drawable.setColorFilter(colorFilter);
-                canvas.restore();
-                if ((drawable instanceof Animatable) && ((Animatable) drawable).isRunning()) {
-                    invalidate();
+        byte b = this.a;
+        svb svbVar = this.c;
+        RectF rectF = this.b;
+        switch (b) {
+            case 0:
+                rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                rub rubVar = svbVar.F0;
+                ivb ivbVar = svbVar.z0;
+                tub tubVar = svbVar.a;
+                ctb.s(rubVar, ivbVar, tubVar);
+                canvas.drawRoundRect(rectF, getMeasuredHeight() / 2, getMeasuredHeight() / 2, tubVar.e("paintChatActionBackground"));
+                if (ctb.b1()) {
+                    canvas.drawRoundRect(rectF, getMeasuredHeight() / 2, getMeasuredHeight() / 2, tubVar.e("paintChatActionBackgroundDarken"));
+                    break;
                 }
-            }
-            float f = this.h;
-            if (f >= 1.0f) {
-                float f2 = f / 100.0f;
-                Matrix matrix = this.b;
-                matrix.setScale(f2, f2);
-                matrix.postTranslate(this.e, this.f);
-                this.c.setLocalMatrix(matrix);
-                canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), this.a);
-            }
-            canvas.restoreToCount(saveLayer);
+                break;
+            default:
+                rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                rub rubVar2 = svbVar.G0;
+                ivb ivbVar2 = svbVar.z0;
+                tub tubVar2 = svbVar.a;
+                ctb.s(rubVar2, ivbVar2, tubVar2);
+                canvas.drawRoundRect(rectF, getMeasuredHeight() / 2, getMeasuredHeight() / 2, tubVar2.e("paintChatActionBackground"));
+                if (ctb.b1()) {
+                    canvas.drawRoundRect(rectF, getMeasuredHeight() / 2, getMeasuredHeight() / 2, tubVar2.e("paintChatActionBackgroundDarken"));
+                    break;
+                }
+                break;
         }
-    }
-
-    public void setRadius(float f) {
-        this.h = f;
-        invalidate();
     }
 }

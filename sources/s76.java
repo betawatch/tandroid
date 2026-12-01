@@ -1,67 +1,78 @@
 // default package
 
-import java.util.ArrayList;
+import android.animation.ValueAnimator;
+import android.graphics.Paint;
+import android.graphics.Path;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class s76 implements hj, fd, tqa {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ c86 b;
+public class s76 {
+    public final bl1 a;
+    public final Paint b;
+    public final Paint c;
+    public final Paint d;
+    public final Path e;
+    public final Path f;
+    public final Path g;
+    public ValueAnimator h;
+    public ValueAnimator i;
+    public int j;
+    public final float[] k;
+    public final float[] l;
+    public int m;
+    public boolean n;
+    public float o;
+    public final ysb p;
 
-    public /* synthetic */ s76(c86 c86Var, byte b) {
-        this.a = b;
-        this.b = c86Var;
-    }
-
-    @Override // tqa
-    public final void l(int i) {
-        byte b = this.a;
-        c86 c86Var = this.b;
-        switch (b) {
-            case 2:
-                if (i >= c86Var.P.size()) {
-                    c86Var.x.setText("");
-                    break;
-                } else {
-                    c86Var.x.setText(xd6.s(c86Var.getConnectionsManager().getCurrentTime() + ((Integer) r0.get(i)).intValue(), false));
-                    break;
-                }
-            default:
-                c86Var.G.clearFocus();
-                c86Var.O = true;
-                ArrayList arrayList = c86Var.R;
-                int size = arrayList.size();
-                x76 x76Var = c86Var.G;
-                if (i < size) {
-                    x76Var.setText(((Integer) arrayList.get(i)).toString());
-                } else {
-                    x76Var.setText("");
-                }
-                c86Var.O = false;
-                break;
+    public s76(bl1 bl1Var, boolean z, ysb ysbVar) {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        Paint paint2 = new Paint(1);
+        this.c = paint2;
+        Paint paint3 = new Paint(1);
+        this.d = paint3;
+        this.e = new Path();
+        this.f = new Path();
+        this.g = new Path();
+        this.n = true;
+        this.o = 1.0f;
+        this.p = ysbVar;
+        this.a = bl1Var;
+        paint2.setStrokeWidth(gl.O(2.0f));
+        Paint.Style style = Paint.Style.STROKE;
+        paint2.setStyle(style);
+        if (!zf0.B1) {
+            paint2.setStrokeJoin(Paint.Join.ROUND);
         }
+        paint2.setColor(bl1Var.h);
+        paint.setStrokeWidth(gl.O(1.0f));
+        paint.setStyle(style);
+        paint.setColor(bl1Var.h);
+        paint3.setStrokeWidth(gl.O(10.0f));
+        paint3.setStyle(style);
+        paint3.setStrokeCap(Paint.Cap.ROUND);
+        paint3.setColor(bl1Var.h);
+        long[] jArr = bl1Var.a;
+        int length = jArr.length;
+        this.k = new float[z ? length << 3 : length << 2];
+        int length2 = jArr.length;
+        this.l = new float[z ? length2 << 3 : length2 << 2];
     }
 
-    @Override // tqa
-    public final void o() {
-        byte b = this.a;
-    }
-
-    @Override // fd
-    public final void u(id idVar, int i) {
-        c86 c86Var = this.b;
-        c86Var.T.a(c86Var.e);
-        c86Var.finishFragment();
-    }
-
-    @Override // hj
-    public final void y(int i, int i2, boolean z) {
-        this.b.Z(i);
-    }
-
-    private final void a() {
-    }
-
-    private final void b() {
+    public void a() {
+        int i;
+        bl1 bl1Var = this.a;
+        int i2 = bl1Var.g;
+        ysb ysbVar = this.p;
+        if (i2 < 0 || !ctb.d1(i2)) {
+            i = yn2.h(ctb.v0(ctb.d6, ysbVar)) < 0.5d ? bl1Var.i : bl1Var.h;
+            this.m = i;
+        } else {
+            i = ctb.v0(bl1Var.g, ysbVar);
+            this.m = i;
+        }
+        this.c.setColor(i);
+        this.b.setColor(this.m);
+        this.d.setColor(this.m);
     }
 }

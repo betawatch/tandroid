@@ -1,63 +1,72 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.Components.ChatActivityEnterView;
+import android.content.Context;
+import android.os.Bundle;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wv1 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ Object f;
+public abstract class wv1 extends FrameLayout {
+    public final vv1 a;
+    public final xn5 b;
+    public View c;
+    public int d;
+    public boolean e;
 
-    public /* synthetic */ wv1(int i, int i2, long j, String str, boolean z) {
-        this.f = str;
-        this.b = i;
-        this.c = z;
-        this.d = j;
-        this.e = i2;
+    public wv1(Context context, xn5 xn5Var, Bundle bundle) {
+        super(context);
+        this.e = true;
+        this.b = xn5Var;
+        vv1 vv1Var = new vv1(this, bundle);
+        this.a = vv1Var;
+        vv1Var.ob = true;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Object obj = this.f;
-        switch (b) {
-            case 0:
-                int i = ChatActivityEnterView.X7;
-                ((ChatActivityEnterView) obj).F1(this.c, this.b, this.e, this.d, false);
-                break;
-            default:
-                final String str = (String) obj;
-                TL_stars.getUniqueStarGift getuniquestargift = new TL_stars.getUniqueStarGift();
-                getuniquestargift.slug = str;
-                final int i2 = this.b;
-                ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i2);
-                final int i3 = this.e;
-                final long j = this.d;
-                final boolean z = this.c;
-                connectionsManager.sendRequest(getuniquestargift, new RequestDelegate() { // from class: ew7
-                    @Override // org.telegram.tgnet.RequestDelegate
-                    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-                        hl.d3(new xv1(tLObject, i2, z, j, i3, str));
-                    }
-                });
-                break;
+    public void a() {
+        int i;
+        vv1 vv1Var = this.a;
+        if (vv1Var.onFragmentCreate()) {
+            this.c = vv1Var.fragmentView;
+            vv1Var.setParentLayout(this.b);
+            View view = this.c;
+            if (view == null) {
+                this.c = vv1Var.createView(getContext());
+            } else {
+                ViewGroup viewGroup = (ViewGroup) view.getParent();
+                if (viewGroup != null) {
+                    vv1Var.onRemoveFromParent();
+                    viewGroup.removeView(this.c);
+                }
+            }
+            jr1 jr1Var = vv1Var.A0;
+            if (jr1Var != null && (i = this.d) != 0) {
+                jr1Var.setPadding(0, i, 0, 0);
+            }
+            vv1Var.Fa();
+            addView(this.c, uxe.c(-1.0f, -1));
+            if (this.e) {
+                vv1Var.onResume();
+            }
         }
     }
 
-    public /* synthetic */ wv1(ChatActivityEnterView chatActivityEnterView, boolean z, int i, int i2, long j) {
-        this.f = chatActivityEnterView;
-        this.c = z;
-        this.b = i;
-        this.e = i2;
-        this.d = j;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        a();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+    }
+
+    public void setTopPadding(int i) {
+        this.d = i;
+    }
+
+    public void b(boolean z) {
     }
 }

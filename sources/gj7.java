@@ -1,27 +1,64 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.util.Arrays;
+import java.util.List;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class gj7 extends c4 {
-    public static final Parcelable.Creator<gj7> CREATOR = new rz6((byte) 29);
-    public final boolean a;
-    public final int b;
+public final class gj7 {
+    public final ej7[] a;
+    public final long b;
 
-    public gj7(int i, boolean z) {
-        this.a = z;
-        this.b = i;
+    public gj7(List list) {
+        this((ej7[]) list.toArray(new ej7[0]));
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        u2f.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        u2f.s(parcel, r);
+    public final gj7 a(ej7... ej7VarArr) {
+        if (ej7VarArr.length == 0) {
+            return this;
+        }
+        String str = jhc.a;
+        ej7[] ej7VarArr2 = this.a;
+        Object[] copyOf = Arrays.copyOf(ej7VarArr2, ej7VarArr2.length + ej7VarArr.length);
+        System.arraycopy(ej7VarArr, 0, copyOf, ej7VarArr2.length, ej7VarArr.length);
+        return new gj7(this.b, (ej7[]) copyOf);
+    }
+
+    public final gj7 b(gj7 gj7Var) {
+        return gj7Var == null ? this : a(gj7Var.a);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && gj7.class == obj.getClass()) {
+            gj7 gj7Var = (gj7) obj;
+            if (Arrays.equals(this.a, gj7Var.a) && this.b == gj7Var.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return sye.b(this.b) + (Arrays.hashCode(this.a) * 31);
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("entries=");
+        sb.append(Arrays.toString(this.a));
+        long j = this.b;
+        sb.append(j == -9223372036854775807L ? "" : sw6.n(j, ", presentationTimeUs="));
+        return sb.toString();
+    }
+
+    public gj7(long j, ej7... ej7VarArr) {
+        this.b = j;
+        this.a = ej7VarArr;
+    }
+
+    public gj7(ej7... ej7VarArr) {
+        this(-9223372036854775807L, ej7VarArr);
     }
 }

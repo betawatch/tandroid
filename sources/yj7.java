@@ -1,111 +1,37 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.CornerPathEffect;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class yj7 extends Drawable {
-    private final Path a;
-    public final Paint b;
-    public final Paint c;
-    public final Paint d;
-    public boolean e;
-    public final mm f;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class yj7 extends xo5 {
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int[] e;
+    public final int[] f;
 
-    public yj7() {
-        Path path = new Path();
-        this.a = path;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        Paint paint2 = new Paint(1);
-        this.c = paint2;
-        Paint paint3 = new Paint(1);
-        this.d = paint3;
-        this.f = new mm(new qg7(this, (byte) 1), 320L, v43.h, 0);
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        paint.setColor(-1);
-        paint2.setPathEffect(new CornerPathEffect(hl.O(2.0f)));
-        paint2.setColor(-1);
-        paint3.setStyle(style);
-        paint3.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        path.moveTo(-hl.O(3.75f), -hl.O(5.4166f));
-        path.lineTo(hl.O(3.75f), 0.0f);
-        path.lineTo(-hl.O(3.75f), hl.O(5.4166f));
-        path.close();
+    public yj7(int i, int i2, int i3, int[] iArr, int[] iArr2) {
+        super("MLLT");
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = iArr;
+        this.f = iArr2;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Canvas canvas2;
-        float O = hl.O(1.66f);
-        Paint paint = this.b;
-        paint.setStrokeWidth(O);
-        float O2 = hl.O(3.32f);
-        Paint paint2 = this.d;
-        paint2.setStrokeWidth(O2);
-        float d = this.f.d(this.e);
-        float centerX = getBounds().centerX();
-        float centerY = getBounds().centerY();
-        float O3 = hl.O(10.66f);
-        RectF rectF = hl.P;
-        rectF.set(centerX - O3, centerY - O3, centerX + O3, O3 + centerY);
-        canvas.drawRoundRect(rectF, hl.O(8.33f), hl.O(8.33f), paint);
-        if (d > 0.0f) {
-            canvas.saveLayerAlpha(rectF, lq7.d4, 31);
-        } else {
-            canvas.save();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        canvas.save();
-        canvas.translate(hl.O(1.0f) + centerX, centerY - hl.O(0.5f));
-        canvas.drawPath(this.a, this.c);
-        canvas.restore();
-        if (d <= 0.0f) {
-            canvas2 = canvas;
-        } else if (this.e) {
-            canvas2 = canvas;
-            canvas2.drawLine(centerX - hl.O(8.33f), centerY - hl.O(8.33f), dp1.e(16.66f, d, centerX - hl.O(8.33f)), dp1.e(16.66f, d, centerY - hl.O(8.33f)), paint2);
-            canvas2.drawLine(centerX - hl.O(8.33f), centerY - hl.O(8.33f), dp1.e(16.66f, d, centerX - hl.O(8.33f)), dp1.e(16.66f, d, centerY - hl.O(8.33f)), paint);
-        } else {
-            canvas2 = canvas;
-            canvas2.drawLine(hl.O(8.33f) + centerX, hl.O(8.33f) + centerY, (hl.O(8.33f) + centerX) - (hl.O(16.66f) * d), (hl.O(8.33f) + centerY) - (hl.O(16.66f) * d), paint2);
-            canvas2.drawLine(hl.O(8.33f) + centerX, hl.O(8.33f) + centerY, (hl.O(8.33f) + centerX) - (hl.O(16.66f) * d), (hl.O(8.33f) + centerY) - (hl.O(16.66f) * d), paint);
+        if (obj == null || yj7.class != obj.getClass()) {
+            return false;
         }
-        canvas2.restore();
+        yj7 yj7Var = (yj7) obj;
+        return this.b == yj7Var.b && this.c == yj7Var.c && this.d == yj7Var.d && Arrays.equals(this.e, yj7Var.e) && Arrays.equals(this.f, yj7Var.f);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return hl.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return hl.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.b.setAlpha(i);
-        this.c.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.c.setColorFilter(colorFilter);
-        this.b.setColorFilter(colorFilter);
+    public final int hashCode() {
+        return Arrays.hashCode(this.f) + ((Arrays.hashCode(this.e) + ((((((527 + this.b) * 31) + this.c) * 31) + this.d) * 31)) * 31);
     }
 }

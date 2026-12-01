@@ -1,38 +1,69 @@
 // default package
 
-import java.util.Comparator;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class yp2 extends zp2 {
-    public final int d;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public abstract class yp2 extends FrameLayout {
+    public a a;
+    public final xz1 b;
+    public final FrameLayout c;
+    public tec d;
+    public boolean e;
+    public final /* synthetic */ aq2 f;
 
-    public yp2(int i) {
-        this.d = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yp2(aq2 aq2Var, Context context) {
+        super(context);
+        this.f = aq2Var;
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.c = frameLayout;
+        frameLayout.setPadding(0, 0, 0, 0);
+        frameLayout.setClipToPadding(true);
+        addView(frameLayout, uxe.e(-1, -1, nr7.D1));
+        xz1 xz1Var = new xz1(getContext());
+        this.b = xz1Var;
+        xz1Var.setupColorKey(ctb.a7);
+        xz1Var.setFadeZoneBottom(gl.M(72.0f) + gl.n);
+        xz1Var.setFadeHeightBottom(gl.M(24.0f));
+        xz1Var.setFadeZoneTop(gl.M(64.0f) + gl.m);
+        xz1Var.a.b(-gl.M(20.0f), false);
+        frameLayout.addView(xz1Var, uxe.g());
     }
 
-    @Override // zp2
-    public final int e() {
-        return this.d;
+    public final void a() {
+        this.d.j(new tp2(this, (byte) 1));
+        xp2 xp2Var = new xp2(this);
+        xp2Var.n(350L);
+        xp2Var.o(q53.h);
+        xp2Var.C = false;
+        xp2Var.m = false;
+        this.d.setItemAnimator(xp2Var);
     }
 
-    @Override // zp2
-    public final zp2 a(int i, int i2) {
-        return this;
+    public float b() {
+        float f = gl.q.y;
+        for (int i = 0; i < this.d.getChildCount(); i++) {
+            View childAt = this.d.getChildAt(i);
+            yc9 U = this.d.U(childAt);
+            if (U != null) {
+                fdc G = this.d.g3.G(U.b());
+                if (G != null && G.d != 99) {
+                    f = Math.min(childAt.getY() + this.c.getPaddingTop(), f);
+                }
+            }
+        }
+        return f;
     }
 
-    @Override // zp2
-    public final zp2 c(boolean z, boolean z2) {
-        return this;
-    }
-
-    @Override // zp2
-    public final zp2 d(boolean z, boolean z2) {
-        return this;
-    }
-
-    @Override // zp2
-    public final zp2 b(Object obj, Object obj2, Comparator comparator) {
-        return this;
+    public void c() {
+        float b = b();
+        a aVar = this.a;
+        if (aVar != null) {
+            aVar.setTranslationY(Math.max(gl.m, b));
+        }
     }
 }

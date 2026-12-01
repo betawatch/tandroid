@@ -1,150 +1,85 @@
 // default package
 
-import java.util.Arrays;
+import android.view.TextureView;
+import org.telegram.messenger.video.VideoPlayerHolderBase;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class lm2 {
-    public static final lm2 h = new lm2(1, 2, 3, null, -1, -1);
-    public static final String i;
-    public static final String j;
-    public static final String k;
-    public static final String l;
-    public static final String m;
-    public static final String n;
-    public final int a;
-    public final int b;
-    public final int c;
-    public final byte[] d;
-    public final int e;
-    public final int f;
-    public int g;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class lm2 extends VideoPlayerHolderBase {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    static {
-        String str = egc.a;
-        i = "0";
-        j = "1";
-        k = "2";
-        l = "3";
-        m = "4";
-        n = "5";
+    public /* synthetic */ lm2(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public lm2(int i2, int i3, int i4, byte[] bArr, int i5, int i6) {
-        this.a = i2;
-        this.b = i3;
-        this.c = i4;
-        this.d = bArr;
-        this.e = i5;
-        this.f = i6;
+    @Override // org.telegram.messenger.video.VideoPlayerHolderBase
+    public final boolean needRepeat() {
+        switch (this.a) {
+            case 0:
+                return !((mm2) this.b).p.o0;
+            default:
+                return super.needRepeat();
+        }
     }
 
-    public static String a(int i2) {
-        return i2 != -1 ? i2 != 1 ? i2 != 2 ? jl9.j(i2, "Undefined color range ") : "Limited range" : "Full range" : "Unset color range";
+    @Override // org.telegram.messenger.video.VideoPlayerHolderBase
+    public final void onRenderedFirstFrame() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                mm2 mm2Var = (mm2) obj;
+                mm2Var.f = true;
+                mm2Var.p.invalidate();
+                break;
+            default:
+                clc clcVar = (clc) obj;
+                TextureView textureView = clcVar.K;
+                if (textureView != null && !clcVar.G) {
+                    textureView.setAlpha(0.0f);
+                    textureView.animate().alpha(1.0f).setListener(new qeb(this, (byte) 17)).setDuration(200L);
+                    break;
+                }
+                break;
+        }
     }
 
-    public static String b(int i2) {
-        return i2 != -1 ? i2 != 6 ? i2 != 1 ? i2 != 2 ? jl9.j(i2, "Undefined color space ") : "BT601" : "BT709" : "BT2020" : "Unset color space";
+    @Override // org.telegram.messenger.video.VideoPlayerHolderBase
+    public final void onStateChanged(boolean z, int i) {
+        switch (this.a) {
+            case 1:
+                clc clcVar = (clc) this.b;
+                lm2 lm2Var = clcVar.I;
+                if (lm2Var != null) {
+                    if (i != 4) {
+                        if (i == 1) {
+                            lm2Var.play();
+                            break;
+                        }
+                    } else {
+                        lm2Var.seekTo(0L);
+                        clcVar.I.play();
+                        break;
+                    }
+                }
+                break;
+            default:
+                super.onStateChanged(z, i);
+                break;
+        }
     }
 
-    public static String c(int i2) {
-        return i2 != -1 ? i2 != 10 ? i2 != 1 ? i2 != 2 ? i2 != 3 ? i2 != 6 ? i2 != 7 ? jl9.j(i2, "Undefined color transfer ") : "HLG" : "ST2084 PQ" : "SDR SMPTE 170M" : "sRGB" : "Linear" : "Gamma 2.2" : "Unset color transfer";
-    }
-
-    public static boolean e(lm2 lm2Var) {
-        if (lm2Var == null) {
-            return true;
+    @Override // org.telegram.messenger.video.VideoPlayerHolderBase
+    public final void onVideoSizeChanged(int i, int i2, int i3, float f) {
+        switch (this.a) {
+            case 0:
+                gl.d3(new km2(this, i, i2, i3, (byte) 0));
+                break;
+            default:
+                super.onVideoSizeChanged(i, i2, i3, f);
+                break;
         }
-        int i2 = lm2Var.a;
-        if (i2 != -1 && i2 != 1 && i2 != 2) {
-            return false;
-        }
-        int i3 = lm2Var.b;
-        if (i3 != -1 && i3 != 2) {
-            return false;
-        }
-        int i4 = lm2Var.c;
-        if ((i4 != -1 && i4 != 3) || lm2Var.d != null) {
-            return false;
-        }
-        int i5 = lm2Var.f;
-        if (i5 != -1 && i5 != 8) {
-            return false;
-        }
-        int i6 = lm2Var.e;
-        return i6 == -1 || i6 == 8;
-    }
-
-    public static int f(int i2) {
-        if (i2 == 1) {
-            return 1;
-        }
-        if (i2 != 9) {
-            return (i2 == 4 || i2 == 5 || i2 == 6 || i2 == 7) ? 2 : -1;
-        }
-        return 6;
-    }
-
-    public static int g(int i2) {
-        if (i2 == 1) {
-            return 3;
-        }
-        if (i2 == 4) {
-            return 10;
-        }
-        if (i2 == 13) {
-            return 2;
-        }
-        if (i2 == 16) {
-            return 6;
-        }
-        if (i2 != 18) {
-            return (i2 == 6 || i2 == 7) ? 3 : -1;
-        }
-        return 7;
-    }
-
-    public final boolean d() {
-        return (this.a == -1 || this.b == -1 || this.c == -1) ? false : true;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && lm2.class == obj.getClass()) {
-            lm2 lm2Var = (lm2) obj;
-            if (this.a == lm2Var.a && this.b == lm2Var.b && this.c == lm2Var.c && Arrays.equals(this.d, lm2Var.d) && this.e == lm2Var.e && this.f == lm2Var.f) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int i2 = this.g;
-        if (i2 != 0) {
-            return i2;
-        }
-        int hashCode = ((((Arrays.hashCode(this.d) + ((((((527 + this.a) * 31) + this.b) * 31) + this.c) * 31)) * 31) + this.e) * 31) + this.f;
-        this.g = hashCode;
-        return hashCode;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("ColorInfo(");
-        sb.append(b(this.a));
-        sb.append(", ");
-        sb.append(a(this.b));
-        sb.append(", ");
-        sb.append(c(this.c));
-        sb.append(", ");
-        sb.append(this.d != null);
-        sb.append(", ");
-        int i2 = this.e;
-        sb.append(i2 != -1 ? dp1.n(i2, "bit Luma") : "NA");
-        sb.append(", ");
-        int i3 = this.f;
-        return b00.k(sb, i3 != -1 ? dp1.n(i3, "bit Chroma") : "NA", ")");
     }
 }

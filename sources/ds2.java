@@ -1,13 +1,141 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class ds2 extends fs2 {
-    public boolean d;
+import j$.util.Objects;
+import java.io.IOException;
 
-    public final es2 u(ts2 ts2Var) {
-        es2 es2Var = new es2(this.a, s(), this.d);
-        q(ts2Var, es2Var);
-        return es2Var;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class ds2 implements d37, vs3 {
+    public final Integer a;
+    public jp b;
+    public us3 c;
+    public final /* synthetic */ fs2 d;
+
+    public ds2(fs2 fs2Var, Integer num) {
+        this.d = fs2Var;
+        this.b = fs2Var.b(null);
+        this.c = new us3(fs2Var.d.c, 0, null);
+        this.a = num;
+    }
+
+    @Override // vs3
+    public final void I(int i, z27 z27Var) {
+        if (a(i, z27Var)) {
+            this.c.e();
+        }
+    }
+
+    @Override // vs3
+    public final void N(int i, z27 z27Var, tk2 tk2Var) {
+        if (a(i, z27Var)) {
+            this.c.a(tk2Var);
+        }
+    }
+
+    @Override // d37
+    public final void O(int i, z27 z27Var, pd6 pd6Var, nw6 nw6Var, int i2) {
+        if (a(i, z27Var)) {
+            jp jpVar = this.b;
+            jpVar.h(new zm((Object) jpVar, (Object) pd6Var, (Object) b(nw6Var, z27Var), i2, (byte) 5));
+        }
+    }
+
+    public final boolean a(int i, z27 z27Var) {
+        z27 z27Var2;
+        Integer num = this.a;
+        fs2 fs2Var = this.d;
+        if (z27Var != null) {
+            z27Var2 = fs2Var.u(num, z27Var);
+            if (z27Var2 == null) {
+                return false;
+            }
+        } else {
+            z27Var2 = null;
+        }
+        int w = fs2Var.w(i, num);
+        jp jpVar = this.b;
+        if (jpVar.b != w || !Objects.equals((z27) jpVar.c, z27Var2)) {
+            this.b = new jp(fs2Var.c.d, w, (Object) z27Var2, (byte) 9);
+        }
+        us3 us3Var = this.c;
+        if (us3Var.a == w && Objects.equals(us3Var.b, z27Var2)) {
+            return true;
+        }
+        this.c = new us3(fs2Var.d.c, w, z27Var2);
+        return true;
+    }
+
+    public final nw6 b(nw6 nw6Var, z27 z27Var) {
+        long j = nw6Var.f;
+        fs2 fs2Var = this.d;
+        Integer num = this.a;
+        long v = fs2Var.v(j, num);
+        long j2 = nw6Var.g;
+        long v2 = fs2Var.v(j2, num);
+        return (v == j && v2 == j2) ? nw6Var : new nw6(nw6Var.a, nw6Var.b, nw6Var.c, nw6Var.d, nw6Var.e, v, v2);
+    }
+
+    @Override // vs3
+    public final void h(int i, z27 z27Var, Exception exc) {
+        if (a(i, z27Var)) {
+            this.c.d(exc);
+        }
+    }
+
+    @Override // d37
+    public final void j(int i, z27 z27Var, nw6 nw6Var) {
+        if (a(i, z27Var)) {
+            jp jpVar = this.b;
+            jpVar.h(new xp6(jpVar, b(nw6Var, z27Var), (byte) 7));
+        }
+    }
+
+    @Override // d37
+    public final void k(int i, z27 z27Var, nw6 nw6Var) {
+        if (a(i, z27Var)) {
+            jp jpVar = this.b;
+            nw6 b = b(nw6Var, z27Var);
+            z27 z27Var2 = (z27) jpVar.c;
+            z27Var2.getClass();
+            jpVar.h(new iv2((Object) jpVar, (Object) z27Var2, (Object) b, (byte) 18));
+        }
+    }
+
+    @Override // vs3
+    public final void n(int i, z27 z27Var, int i2) {
+        if (a(i, z27Var)) {
+            this.c.c(i2);
+        }
+    }
+
+    @Override // d37
+    public final void s(int i, z27 z27Var, pd6 pd6Var, nw6 nw6Var) {
+        if (a(i, z27Var)) {
+            jp jpVar = this.b;
+            jpVar.h(new b37(jpVar, pd6Var, b(nw6Var, z27Var), (byte) 1));
+        }
+    }
+
+    @Override // d37
+    public final void u(int i, z27 z27Var, pd6 pd6Var, nw6 nw6Var) {
+        if (a(i, z27Var)) {
+            jp jpVar = this.b;
+            jpVar.h(new b37(jpVar, pd6Var, b(nw6Var, z27Var), (byte) 0));
+        }
+    }
+
+    @Override // d37
+    public final void w(int i, z27 z27Var, pd6 pd6Var, nw6 nw6Var, IOException iOException, boolean z) {
+        if (a(i, z27Var)) {
+            jp jpVar = this.b;
+            jpVar.h(new rf(jpVar, pd6Var, b(nw6Var, z27Var), iOException, z));
+        }
+    }
+
+    @Override // vs3
+    public final void y(int i, z27 z27Var) {
+        if (a(i, z27Var)) {
+            this.c.b();
+        }
     }
 }

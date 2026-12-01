@@ -1,46 +1,25 @@
 // default package
 
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class uj {
-    public final long a;
-    public final xvb b;
-    public final int c;
-    public final a27 d;
-    public final long e;
-    public final xvb f;
-    public final int g;
-    public final a27 h;
-    public final long i;
-    public final long j;
+public interface uj {
+    void h(nw6 nw6Var);
 
-    public uj(long j, xvb xvbVar, int i, a27 a27Var, long j2, xvb xvbVar2, int i2, a27 a27Var2, long j3, long j4) {
-        this.a = j;
-        this.b = xvbVar;
-        this.c = i;
-        this.d = a27Var;
-        this.e = j2;
-        this.f = xvbVar2;
-        this.g = i2;
-        this.h = a27Var2;
-        this.i = j3;
-        this.j = j4;
-    }
+    void j(va3 va3Var);
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || uj.class != obj.getClass()) {
-            return false;
-        }
-        uj ujVar = (uj) obj;
-        return this.a == ujVar.a && this.c == ujVar.c && this.e == ujVar.e && this.g == ujVar.g && this.i == ujVar.i && this.j == ujVar.j && this.b.equals(ujVar.b) && Objects.equals(this.d, ujVar.d) && Objects.equals(this.f, ujVar.f) && Objects.equals(this.h, ujVar.h);
-    }
+    void k(z74 z74Var, u07 u07Var);
 
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), this.b, Integer.valueOf(this.c), this.d, Long.valueOf(this.e), this.f, Integer.valueOf(this.g), this.h, Long.valueOf(this.i), Long.valueOf(this.j));
-    }
+    void n(tj tjVar, int i, long j);
+
+    void onRenderedFirstFrame(tj tjVar);
+
+    void onSeekStarted(tj tjVar);
+
+    void s(klc klcVar);
+
+    void u(l74 l74Var);
+
+    void w(tj tjVar, nw6 nw6Var);
+
+    void y(tj tjVar, int i);
 }

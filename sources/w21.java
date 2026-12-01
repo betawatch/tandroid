@@ -1,267 +1,128 @@
 // default package
 
-import android.view.View;
-import android.view.ViewParent;
-import android.widget.FrameLayout;
-import j$.util.Objects;
-import java.util.WeakHashMap;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public class w21 {
-    public static w21 x;
-    public int a;
-    public int b;
-    public j11 c;
-    public pta d;
-    public final a21 e;
-    public final m11 f;
-    public final e g;
-    public final FrameLayout h;
-    public final Runnable i;
-    public int j;
-    public boolean k;
-    public boolean l;
-    public boolean m;
-    public boolean n;
-    public boolean o;
-    public int p;
-    public s11 q;
-    public z11 r;
-    public boolean s;
-    public boolean t;
-    public boolean u;
-    public boolean v;
-    public Runnable w;
+public final class w21 extends GestureDetector.SimpleOnGestureListener {
+    public final /* synthetic */ l21 a;
+    public final /* synthetic */ x11 b;
 
-    public w21(e eVar, FrameLayout frameLayout, a21 a21Var, int i) {
-        this.i = new l11(this, (byte) 2);
-        this.s = true;
-        this.v = true;
-        this.e = a21Var;
-        this.o = !(a21Var instanceof b21);
-        this.f = new m11(this, a21Var, frameLayout);
-        this.g = eVar;
-        this.h = frameLayout;
-        this.j = i;
+    public w21(x11 x11Var, l21 l21Var) {
+        this.b = x11Var;
+        this.a = l21Var;
     }
 
-    public static void a(FrameLayout frameLayout, s11 s11Var) {
-        if (frameLayout != null) {
-            frameLayout.setTag(R.id.bulletin_delegate_tag, s11Var);
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onDown(MotionEvent motionEvent) {
+        x11 x11Var = this.b;
+        if (x11Var.s) {
+            return false;
         }
+        um4 um4Var = l21.IN_OUT_OFFSET_Y;
+        l21 l21Var = this.a;
+        x11Var.w = l21Var.c(true);
+        x11Var.x = l21Var.c(false);
+        return true;
     }
 
-    public static void d(FrameLayout frameLayout) {
-        w21 w21Var;
-        int childCount = frameLayout.getChildCount();
-        int i = 0;
-        while (true) {
-            if (i >= childCount) {
-                w21Var = null;
-                break;
-            }
-            View childAt = frameLayout.getChildAt(i);
-            if (childAt instanceof a21) {
-                w21Var = ((a21) childAt).bulletin;
-                break;
-            }
-            i++;
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        final byte b = 0;
+        if (Math.abs(f) <= 2000.0f) {
+            return false;
         }
-        if (w21Var != null) {
-            w21Var.c(0L, ef7.e1().getBoolean("view_animations", true));
-        }
-    }
+        final byte b2 = 1;
+        x11 x11Var = this.b;
+        boolean z = (f < 0.0f && x11Var.w) || (f > 0.0f && x11Var.x);
+        float signum = Math.signum(f);
+        l21 l21Var = this.a;
+        tua tuaVar = new tua(l21Var, tua.o, signum * l21Var.getWidth() * 2.0f);
+        if (!z) {
+            tuaVar.a(new yt3(this) { // from class: u21
+                public final /* synthetic */ w21 b;
 
-    public static void e() {
-        w21 w21Var = x;
-        if (w21Var != null) {
-            w21Var.b();
-        }
-    }
-
-    public static w21 f(FrameLayout frameLayout, a21 a21Var, int i) {
-        return frameLayout == null ? new t11() : new w21(null, frameLayout, a21Var, i);
-    }
-
-    public static w21 g(e eVar, a21 a21Var, int i) {
-        if (eVar == null) {
-            return new t11();
-        }
-        if (eVar instanceof cv1) {
-            wl4 wl4Var = a21.IN_OUT_OFFSET_Y;
-            a21Var.e(-2, 1);
-        } else if (eVar instanceof gk3) {
-            wl4 wl4Var2 = a21.IN_OUT_OFFSET_Y;
-            a21Var.e(-1, 0);
-        }
-        return new w21(eVar, eVar.getBulletinLayoutContainer(), a21Var, i);
-    }
-
-    public static void h(FrameLayout frameLayout) {
-        if (frameLayout != null) {
-            frameLayout.setTag(R.id.bulletin_delegate_tag, null);
-        }
-    }
-
-    public final void b() {
-        c(0L, ef7.e1().getBoolean("view_animations", true));
-    }
-
-    public final void c(long j, boolean z) {
-        a21 a21Var = this.e;
-        if (a21Var == null || !this.m) {
-            return;
-        }
-        byte b = 0;
-        this.m = false;
-        if (x == this) {
-            x = null;
-        }
-        WeakHashMap weakHashMap = hlc.a;
-        byte b2 = 1;
-        if (a21Var.isLaidOut() || this.u) {
-            a21Var.removeCallbacks(this.i);
-            if (z) {
-                a21Var.transitionRunningExit = true;
-                a21Var.delegate = this.q;
-                a21Var.invalidate();
-                if (j >= 0 && !this.l) {
-                    w11 w11Var = new w11();
-                    w11Var.a = j;
-                    this.r = w11Var;
-                } else if (a21Var != null && this.r == null) {
-                    this.r = a21Var.createTransition();
+                {
+                    this.b = this;
                 }
-                z11 z11Var = this.r;
-                Objects.requireNonNull(a21Var);
-                z11Var.p(a21Var, new k11(a21Var, b), new l11(this, b), new gw(this, (byte) 2));
-                return;
-            }
-        }
-        s11 s11Var = this.q;
-        if (s11Var != null && !a21Var.top) {
-            s11Var.b(0.0f);
-            this.q.c(this);
-        }
-        a21Var.onExitTransitionStart();
-        a21Var.onExitTransitionEnd();
-        a21Var.onHide();
-        if (this.h != null) {
-            hl.d3(new l11(this, b2));
-        }
-        a21Var.onDetach();
-        Runnable runnable = this.w;
-        if (runnable != null) {
-            runnable.run();
-        }
-    }
 
-    public final void i(boolean z) {
-        a21 a21Var;
-        boolean z2 = z && this.o;
-        if (this.n == z2 || (a21Var = this.e) == null) {
-            return;
-        }
-        this.n = z2;
-        Runnable runnable = this.i;
-        if (!z2) {
-            a21Var.removeCallbacks(runnable);
-            return;
-        }
-        int i = this.j;
-        if (i >= 0) {
-            a21Var.postDelayed(runnable, i);
-        }
-    }
-
-    public w21 j() {
-        k(false);
-        return this;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r2v3, types: [android.view.View$OnLayoutChangeListener, j11] */
-    public final void k(final boolean z) {
-        FrameLayout frameLayout;
-        if (this.m || (frameLayout = this.h) == 0) {
-            return;
-        }
-        this.m = true;
-        a21 a21Var = this.e;
-        a21Var.setTop(z);
-        CharSequence accessibilityText = a21Var.getAccessibilityText();
-        if (accessibilityText != null) {
-            hl.h2(accessibilityText);
-        }
-        ViewParent parent = a21Var.getParent();
-        m11 m11Var = this.f;
-        if (parent != m11Var) {
-            llb.g("Layout has incorrect parent");
-            return;
-        }
-        w21 w21Var = x;
-        if (w21Var != null) {
-            w21Var.b();
-        }
-        x = this;
-        a21Var.onAttach(this);
-        ?? r2 = new View.OnLayoutChangeListener() { // from class: j11
-            @Override // android.view.View.OnLayoutChangeListener
-            public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-                w21 w21Var2 = w21.this;
-                s11 s11Var = w21Var2.q;
-                if ((s11Var == null || s11Var.a()) && !z) {
-                    s11 s11Var2 = w21Var2.q;
-                    int e = s11Var2 != null ? s11Var2.e(w21Var2.a) : 0;
-                    int i9 = w21Var2.p;
-                    if (i9 != e) {
-                        pta ptaVar = w21Var2.d;
-                        if (ptaVar == null || !ptaVar.f) {
-                            pta ptaVar2 = new pta(new yl4(i9));
-                            qta qtaVar = new qta();
-                            qtaVar.i = e;
-                            qtaVar.b(900.0f);
-                            qtaVar.a(1.0f);
-                            ptaVar2.m = qtaVar;
-                            w21Var2.d = ptaVar2;
-                            byte b = 1;
-                            ptaVar2.b(new h10(w21Var2, b));
-                            w21Var2.d.a(new iw0(w21Var2, b));
-                        } else {
-                            ptaVar.m.i = e;
-                        }
-                        w21Var2.d.h();
+                @Override // yt3
+                public final void a(tua tuaVar2, boolean z2, float f3, float f4) {
+                    byte b3 = b;
+                    w21 w21Var = this.b;
+                    switch (b3) {
+                        case 0:
+                            w21Var.b.E.b();
+                            break;
+                        default:
+                            w21Var.b.E.b();
+                            break;
                     }
                 }
-            }
-        };
-        this.c = r2;
-        frameLayout.addOnLayoutChangeListener(r2);
-        a21Var.addOnLayoutChangeListener(new n11(this, z));
-        if (!this.u) {
-            a21Var.addOnAttachStateChangeListener(new xc(this, (byte) 4));
+            });
+            tuaVar.b(new s10(l21Var, (byte) 2));
         }
-        frameLayout.addView(m11Var);
+        tuaVar.m.a(1.0f);
+        tuaVar.m.b(100.0f);
+        tuaVar.a = f;
+        tuaVar.h();
+        if (z) {
+            tua tuaVar2 = new tua((Object) l21Var, (um4) tua.v, 0.0f);
+            tuaVar2.a(new yt3(this) { // from class: u21
+                public final /* synthetic */ w21 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // yt3
+                public final void a(tua tuaVar22, boolean z2, float f3, float f4) {
+                    byte b3 = b2;
+                    w21 w21Var = this.b;
+                    switch (b3) {
+                        case 0:
+                            w21Var.b.E.b();
+                            break;
+                        default:
+                            w21Var.b.E.b();
+                            break;
+                    }
+                }
+            });
+            tuaVar2.b(new v21());
+            tuaVar.m.a(1.0f);
+            tuaVar.m.b(10.0f);
+            tuaVar.a = f;
+            tuaVar2.h();
+        }
+        x11Var.s = true;
+        return true;
     }
 
-    public final void l() {
-        a21 a21Var = this.e;
-        if (a21Var != null) {
-            a21Var.updatePosition();
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        x11 x11Var = this.b;
+        float f3 = x11Var.h + f;
+        x11Var.h = f3;
+        float f4 = x11Var.n + f2;
+        x11Var.n = f4;
+        if (Utilities.t(0.0f, 0.0f, f3, f4) > gl.e) {
+            x11Var.r = true;
         }
-    }
-
-    public w21() {
-        this.i = new l11(this, (byte) 2);
-        this.o = true;
-        this.s = true;
-        this.v = true;
-        this.e = null;
-        this.f = null;
-        this.g = null;
-        this.h = null;
+        if (!x11Var.d) {
+            return false;
+        }
+        float f5 = x11Var.f - f;
+        x11Var.f = f5;
+        l21 l21Var = this.a;
+        l21Var.setTranslationX(f5);
+        float f6 = x11Var.f;
+        if (f6 != 0.0f && ((f6 >= 0.0f || !x11Var.w) && (f6 <= 0.0f || !x11Var.x))) {
+            return true;
+        }
+        l21Var.setAlpha(1.0f - (Math.abs(f6) / l21Var.getWidth()));
+        return true;
     }
 }

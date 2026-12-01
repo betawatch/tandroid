@@ -1,99 +1,55 @@
 // default package
 
-import android.os.AsyncTask;
-import com.google.android.gms.auth.api.signin.internal.SignInHubActivity;
-import java.util.Set;
-import java.util.concurrent.Executor;
-import java.util.concurrent.Semaphore;
+import android.content.ActivityNotFoundException;
+import android.content.DialogInterface;
+import android.content.Intent;
+import android.os.Build;
+import android.util.Log;
+import com.google.android.gms.common.api.GoogleApiActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class cdd {
-    public ad6 a;
-    public boolean b = false;
-    public boolean c = false;
-    public boolean d = true;
-    public boolean e = false;
-    public Executor f;
-    public volatile nx g;
-    public volatile nx h;
-    public final Semaphore i;
-    public final Set j;
+public final class cdd implements DialogInterface.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Intent b;
+    public final /* synthetic */ Object c;
 
-    public cdd(SignInHubActivity signInHubActivity, Set set) {
-        signInHubActivity.getApplicationContext();
-        this.i = new Semaphore(0);
-        this.j = set;
+    public /* synthetic */ cdd(Intent intent, Object obj, byte b) {
+        this.a = b;
+        this.b = intent;
+        this.c = obj;
     }
 
     public final void a() {
-        if (this.h != null || this.g == null) {
-            return;
-        }
-        this.g.getClass();
-        if (this.f == null) {
-            this.f = AsyncTask.THREAD_POOL_EXECUTOR;
-        }
-        nx nxVar = this.g;
-        Executor executor = this.f;
-        if (nxVar.b == 1) {
-            nxVar.b = 2;
-            executor.execute(nxVar.a);
-            return;
-        }
-        int F = tn8.F(nxVar.b);
-        if (F == 1) {
-            llb.g("Cannot execute task: the task is already running.");
-        } else if (F != 2) {
-            llb.g("We should never reach this state");
-        } else {
-            llb.g("Cannot execute task: the task has already been executed (a task can be executed only once)");
+        byte b = this.a;
+        Object obj = this.c;
+        Intent intent = this.b;
+        switch (b) {
+            case 0:
+                if (intent != null) {
+                    ((GoogleApiActivity) obj).startActivityForResult(intent, 2);
+                    break;
+                }
+                break;
+            default:
+                if (intent != null) {
+                    ((j66) obj).startActivityForResult(intent, 2);
+                    break;
+                }
+                break;
         }
     }
 
-    public final boolean b() {
-        if (this.g == null) {
-            return false;
-        }
-        boolean z = this.b;
-        if (!z) {
-            if (z) {
-                c();
-            } else {
-                this.e = true;
+    @Override // android.content.DialogInterface.OnClickListener
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        try {
+            try {
+                a();
+            } catch (ActivityNotFoundException e) {
+                Log.e("DialogRedirect", true == Build.FINGERPRINT.contains("generic") ? "Failed to start resolution intent. This may occur when resolving Google Play services connection issues on emulators with Google APIs but not Google Play Store." : "Failed to start resolution intent.", e);
             }
+        } finally {
+            dialogInterface.dismiss();
         }
-        nx nxVar = this.h;
-        nx nxVar2 = this.g;
-        if (nxVar != null) {
-            nxVar2.getClass();
-            this.g = null;
-            return false;
-        }
-        nxVar2.getClass();
-        nx nxVar3 = this.g;
-        nxVar3.c.set(true);
-        boolean cancel = nxVar3.a.cancel(false);
-        if (cancel) {
-            this.h = this.g;
-        }
-        this.g = null;
-        return cancel;
-    }
-
-    public final void c() {
-        b();
-        this.g = new nx(this);
-        a();
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder(64);
-        Class<?> cls = getClass();
-        sb.append(cls.getSimpleName());
-        sb.append("{");
-        sb.append(Integer.toHexString(System.identityHashCode(cls)));
-        sb.append(" id=0}");
-        return sb.toString();
     }
 }

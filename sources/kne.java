@@ -1,46 +1,18 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-import java.util.Locale;
-import org.telegram.ui.Dictation.DictationAsr;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class kne implements gv7 {
+    public static final kne a = new kne();
+    public static final qc4 b = new qc4("maxLabels", m00.n(nsb.r(uud.class, new mtd(1))));
+    public static final qc4 c = new qc4("confidenceThreshold", m00.n(nsb.r(uud.class, new mtd(2))));
+    public static final qc4 d = new qc4("customLocalModelOptions", m00.n(nsb.r(uud.class, new mtd(3))));
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public abstract class kne {
-    public static boolean a(Context context) {
-        if (context != null && DictationAsr.F()) {
-            ArrayList arrayList = new ArrayList();
-            HashMap hashMap = vn3.a;
-            LinkedHashMap linkedHashMap = new LinkedHashMap();
-            vn3.b(linkedHashMap, context);
-            ArrayList arrayList2 = new ArrayList(linkedHashMap.values());
-            int size = arrayList2.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList2.get(i);
-                i++;
-                String language = Locale.forLanguageTag((String) obj).getLanguage();
-                if (!TextUtils.isEmpty(language) && !arrayList.contains(language)) {
-                    arrayList.add(language);
-                }
-            }
-            if (arrayList.size() > 1) {
-                arrayList.remove("en");
-            }
-            int size2 = arrayList.size();
-            int i2 = 0;
-            while (i2 < size2) {
-                Object obj2 = arrayList.get(i2);
-                i2++;
-                if (DictationAsr.N((String) obj2) != null) {
-                    return true;
-                }
-            }
-        }
-        return false;
+    @Override // u44
+    public final void a(Object obj, Object obj2) {
+        hv7 hv7Var = (hv7) obj2;
+        hv7Var.a(b, null);
+        hv7Var.a(c, ((s7f) obj).a);
+        hv7Var.a(d, null);
     }
 }

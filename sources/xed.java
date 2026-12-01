@@ -1,61 +1,20 @@
 // default package
 
-import android.content.ContentResolver;
-import android.database.Cursor;
-import android.database.sqlite.SQLiteException;
-import android.net.Uri;
-import android.util.Log;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
+import android.os.Process;
 
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class xed {
-    public static final ConcurrentHashMap h = new ConcurrentHashMap();
-    public static final String[] i = {"key", "value"};
-    public final ContentResolver a;
-    public final Uri b;
-    public volatile HashMap e;
-    public final Object d = new Object();
-    public final Object f = new Object();
-    public final ArrayList g = new ArrayList();
-    public final e53 c = new e53(this, 2);
-
-    public xed(ContentResolver contentResolver, Uri uri) {
-        this.a = contentResolver;
-        this.b = uri;
-    }
-
-    public final HashMap a() {
-        try {
-            HashMap hashMap = new HashMap();
-            Cursor query = this.a.query(this.b, i, null, null, null);
-            if (query == null) {
-                return hashMap;
-            }
-            while (query.moveToNext()) {
+public final class xed extends Thread {
+    @Override // java.lang.Thread, java.lang.Runnable
+    public final void run() {
+        Process.setThreadPriority(19);
+        synchronized (this) {
+            while (true) {
                 try {
-                    hashMap.put(query.getString(0), query.getString(1));
-                } finally {
-                    query.close();
+                    wait();
+                } catch (InterruptedException unused) {
+                    return;
                 }
-            }
-            return hashMap;
-        } catch (SQLiteException | SecurityException unused) {
-            Log.e("ConfigurationContentLoader", "PhenotypeFlag unable to load ContentProvider, using default values");
-            return null;
-        }
-    }
-
-    public final void b() {
-        synchronized (this.f) {
-            Iterator it = this.g.iterator();
-            if (it.hasNext()) {
-                if (it.next() != null) {
-                    throw new ClassCastException();
-                }
-                throw null;
             }
         }
     }

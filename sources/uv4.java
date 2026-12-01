@@ -1,170 +1,46 @@
 // default package
 
-import android.os.Trace;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.concurrent.TimeUnit;
+import android.graphics.Bitmap;
+import android.util.LruCache;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class uv4 implements Runnable {
-    public static final ThreadLocal e = new ThreadLocal();
-    public static final uw6 f = new uw6((byte) 7);
-    public ArrayList a;
-    public long b;
-    public long c;
-    public ArrayList d;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final class uv4 extends LruCache {
+    public final /* synthetic */ byte a;
 
-    public static ub9 c(RecyclerView recyclerView, int i, long j) {
-        int S = recyclerView.e.S();
-        for (int i2 = 0; i2 < S; i2++) {
-            ub9 V = RecyclerView.V(recyclerView.e.R(i2));
-            if (V.c == i && !V.h()) {
-                return null;
-            }
-        }
-        xh2 xh2Var = recyclerView.b;
-        try {
-            recyclerView.k0();
-            ub9 k = xh2Var.k(i, j);
-            if (k != null) {
-                if (!k.g() || k.h()) {
-                    xh2Var.a(k, false);
-                } else {
-                    xh2Var.h(k.a);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ uv4(int i, byte b) {
+        super(i);
+        this.a = b;
+    }
+
+    @Override // android.util.LruCache
+    public final void entryRemoved(boolean z, Object obj, Object obj2, Object obj3) {
+        switch (this.a) {
+            case 0:
+                String str = (String) obj;
+                Bitmap bitmap = (Bitmap) obj2;
+                if (!bitmap.isRecycled() && !vv4.f0.containsKey(str)) {
+                    bitmap.recycle();
+                    break;
                 }
-            }
-            return k;
-        } catch (Exception e2) {
-            ed4.g(e2, true);
-            hl.d3(new qm4(recyclerView, (byte) 12));
-            return null;
-        } finally {
-            recyclerView.l0(false);
+                break;
+            default:
+                super.entryRemoved(z, obj, obj2, obj3);
+                break;
         }
     }
 
-    public final void a(RecyclerView recyclerView, int i, int i2) {
-        if (recyclerView.H && this.b == 0) {
-            this.b = recyclerView.getNanoTime();
-            recyclerView.post(this);
-        }
-        pn pnVar = recyclerView.u0;
-        pnVar.c = i;
-        pnVar.d = i2;
-    }
-
-    public final void b(long j) {
-        tv4 tv4Var;
-        RecyclerView recyclerView;
-        RecyclerView recyclerView2;
-        tv4 tv4Var2;
-        ArrayList arrayList = this.d;
-        ArrayList arrayList2 = this.a;
-        int size = arrayList2.size();
-        int i = 0;
-        for (int i2 = 0; i2 < size; i2++) {
-            RecyclerView recyclerView3 = (RecyclerView) arrayList2.get(i2);
-            int windowVisibility = recyclerView3.getWindowVisibility();
-            pn pnVar = recyclerView3.u0;
-            if (windowVisibility == 0) {
-                pnVar.c(recyclerView3, false);
-                i += pnVar.e;
-            }
-        }
-        arrayList.ensureCapacity(i);
-        int i3 = 0;
-        for (int i4 = 0; i4 < size; i4++) {
-            RecyclerView recyclerView4 = (RecyclerView) arrayList2.get(i4);
-            if (recyclerView4.getWindowVisibility() == 0) {
-                pn pnVar2 = recyclerView4.u0;
-                int abs = Math.abs(pnVar2.d) + Math.abs(pnVar2.c);
-                for (int i5 = 0; i5 < (pnVar2.e << 1); i5 += 2) {
-                    if (i3 >= arrayList.size()) {
-                        tv4Var2 = new tv4();
-                        arrayList.add(tv4Var2);
-                    } else {
-                        tv4Var2 = (tv4) arrayList.get(i3);
-                    }
-                    int[] iArr = pnVar2.b;
-                    int i6 = iArr[i5 + 1];
-                    tv4Var2.a = i6 <= abs;
-                    tv4Var2.b = abs;
-                    tv4Var2.c = i6;
-                    tv4Var2.d = recyclerView4;
-                    tv4Var2.e = iArr[i5];
-                    i3++;
-                }
-            }
-        }
-        Collections.sort(arrayList, f);
-        for (int i7 = 0; i7 < arrayList.size() && (recyclerView = (tv4Var = (tv4) arrayList.get(i7)).d) != null; i7++) {
-            ub9 c = c(recyclerView, tv4Var.e, tv4Var.a ? Long.MAX_VALUE : j);
-            if (c != null && c.b != null && c.g() && !c.h() && (recyclerView2 = (RecyclerView) c.b.get()) != null) {
-                if (recyclerView2.R && recyclerView2.e.S() != 0) {
-                    recyclerView2.s0();
-                }
-                pn pnVar3 = recyclerView2.u0;
-                pnVar3.c(recyclerView2, true);
-                if (pnVar3.e != 0) {
-                    try {
-                        int i8 = l5c.a;
-                        Trace.beginSection("RV Nested Prefetch");
-                        rb9 rb9Var = recyclerView2.v0;
-                        xa9 xa9Var = recyclerView2.x;
-                        rb9Var.d = (byte) 1;
-                        rb9Var.e = xa9Var.b();
-                        rb9Var.g = false;
-                        rb9Var.h = false;
-                        rb9Var.i = false;
-                        for (int i9 = 0; i9 < (pnVar3.e << 1); i9 += 2) {
-                            c(recyclerView2, pnVar3.b[i9], j);
-                        }
-                        Trace.endSection();
-                    } catch (Throwable th) {
-                        int i10 = l5c.a;
-                        Trace.endSection();
-                        throw th;
-                    }
-                } else {
-                    continue;
-                }
-            }
-            tv4Var.a = false;
-            tv4Var.b = 0;
-            tv4Var.c = 0;
-            tv4Var.d = null;
-            tv4Var.e = 0;
-        }
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        ArrayList arrayList = this.a;
-        try {
-            int i = l5c.a;
-            Trace.beginSection("RV Prefetch");
-            if (!arrayList.isEmpty()) {
-                int size = arrayList.size();
-                long j = 0;
-                for (int i2 = 0; i2 < size; i2++) {
-                    RecyclerView recyclerView = (RecyclerView) arrayList.get(i2);
-                    if (recyclerView.getWindowVisibility() == 0) {
-                        j = Math.max(recyclerView.getDrawingTime(), j);
-                    }
-                }
-                if (j != 0) {
-                    b(TimeUnit.MILLISECONDS.toNanos(j) + this.c);
-                }
-            }
-            this.b = 0L;
-            Trace.endSection();
-        } catch (Throwable th) {
-            this.b = 0L;
-            int i3 = l5c.a;
-            Trace.endSection();
-            throw th;
+    @Override // android.util.LruCache
+    public final int sizeOf(Object obj, Object obj2) {
+        switch (this.a) {
+            case 1:
+                return ((y15) obj2).d;
+            case 2:
+                ej8 ej8Var = (ej8) obj2;
+                return Math.max(1, jj8.a(ej8Var.q) + jj8.a(ej8Var.o) + jj8.a(ej8Var.n) + jj8.a(ej8Var.m) + jj8.a(ej8Var.l) + jj8.a(ej8Var.k) + jj8.a(ej8Var.j));
+            default:
+                return super.sizeOf(obj, obj2);
         }
     }
 }

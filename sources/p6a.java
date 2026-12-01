@@ -1,39 +1,78 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class p6a extends FrameLayout {
-    public final trb a;
-    public final TextView b;
+public final class p6a implements TextWatcher {
+    public final w0a a = new w0a(this, 11);
+    public final /* synthetic */ w6a b;
 
-    public p6a(Context context, trb trbVar) {
-        super(context);
-        this.a = trbVar;
-        vsb.h(xrb.e7, trbVar, this);
-        TextView textView = new TextView(getContext());
-        this.b = textView;
-        ls2.s(textView, 1, 14.0f);
-        vsb.X(textView, xrb.f7, trbVar);
-        textView.setGravity((xd6.a0 ? 5 : 3) | 16);
-        addView(textView, rwe.d(-1, -1.0f, (xd6.a0 ? 5 : 3) | 48, 16.0f, 0.0f, 16.0f, 0.0f));
+    public p6a(w6a w6aVar) {
+        this.b = w6aVar;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hl.M(32.0f), TLObject.FLAG_30));
+    public final void a() {
+        boolean z;
+        boolean z2;
+        TLRPC.TL_channelParticipantsSearch tL_channelParticipantsSearch = new TLRPC.TL_channelParticipantsSearch();
+        w6a w6aVar = this.b;
+        String obj = w6aVar.T1.getText().toString();
+        tL_channelParticipantsSearch.q = obj;
+        v6a v6aVar = w6aVar.X1;
+        TLRPC.ChannelParticipantsFilter channelParticipantsFilter = v6aVar.c;
+        if (channelParticipantsFilter instanceof TLRPC.TL_channelParticipantsSearch) {
+            z = !TextUtils.equals(channelParticipantsFilter.q, obj);
+            z2 = false;
+        } else {
+            z = true;
+            z2 = true;
+        }
+        v6aVar.c = tL_channelParticipantsSearch;
+        if (z) {
+            if (z2) {
+                v6aVar.r = false;
+                if (v6aVar.n >= 0) {
+                    ConnectionsManager.getInstance(v6aVar.a).cancelRequest(v6aVar.n, true);
+                    v6aVar.n = -1;
+                }
+                v6aVar.f = false;
+                v6aVar.d.clear();
+                v6aVar.h = false;
+            } else {
+                v6aVar.r = true;
+                v6aVar.h = false;
+            }
+            v6aVar.b();
+        }
+        oec oecVar = w6aVar.Z1;
+        if (oecVar != null) {
+            oecVar.O(true);
+        }
     }
 
-    public void setLetter(CharSequence charSequence) {
-        this.b.setText(charSequence);
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        int length = editable.length();
+        w0a w0aVar = this.a;
+        if (length <= 0) {
+            gl.r(w0aVar);
+            a();
+        } else {
+            gl.r(w0aVar);
+            gl.e3(w0aVar, 300L);
+        }
     }
 
-    public void setTextColor(int i) {
-        vsb.X(this.b, i, this.a);
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

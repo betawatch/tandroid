@@ -1,21 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class t70 implements cu7 {
+public final class t70 implements gv7 {
     public static final t70 a = new t70();
-    public static final ub4 b = ub4.c("processName");
-    public static final ub4 c = ub4.c("pid");
-    public static final ub4 d = ub4.c("importance");
-    public static final ub4 e = ub4.c("defaultProcess");
 
-    @Override // x34
+    static {
+        qc4.c("messagingClientEventExtension");
+    }
+
+    @Override // u44
     public final void a(Object obj, Object obj2) {
-        as8 as8Var = (as8) obj;
-        du7 du7Var = (du7) obj2;
-        du7Var.a(b, as8Var.a);
-        du7Var.e(c, as8Var.b);
-        du7Var.e(d, as8Var.c);
-        du7Var.d(e, as8Var.d);
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

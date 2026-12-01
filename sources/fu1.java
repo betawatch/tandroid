@@ -1,111 +1,155 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import android.graphics.Rect;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class fu1 extends m01 {
-    public final /* synthetic */ byte d;
-    public final /* synthetic */ fc2 e;
-    public final /* synthetic */ mu1 f;
+public final class fu1 extends kh8 {
+    public final ArrayList a;
+    public final int[] b = new int[2];
+    public final /* synthetic */ ov1 c;
 
-    public /* synthetic */ fu1(mu1 mu1Var, fc2 fc2Var, byte b) {
-        this.d = b;
-        this.f = mu1Var;
-        this.e = fc2Var;
+    public fu1(ov1 ov1Var, ArrayList arrayList) {
+        this.c = ov1Var;
+        this.a = arrayList;
     }
 
-    @Override // m01
-    public final void c(boolean z) {
-        byte b = this.d;
-        byte b2 = 7;
-        mu1 mu1Var = this.f;
-        switch (b) {
-            case 0:
-                if (!z) {
-                    hl.e3(new bp1(mu1Var.a, b2), 250L);
-                    break;
-                }
-                break;
-            case 1:
-                if (!z) {
-                    hl.e3(new bp1(mu1Var.a, b2), 250L);
-                    break;
-                }
-                break;
-            case 2:
-                if (!z) {
-                    hl.e3(new bp1(mu1Var.a, b2), 250L);
-                    break;
-                }
-                break;
-            case 3:
-                if (!z) {
-                    hl.e3(new bp1(mu1Var.a, b2), 250L);
-                    break;
-                }
-                break;
-            case 4:
-                if (!z) {
-                    hl.e3(new bp1(mu1Var.a, b2), 250L);
-                    break;
-                }
-                break;
-            default:
-                if (!z) {
-                    hl.e3(new bp1(mu1Var.a, b2), 250L);
-                    break;
-                }
-                break;
+    @Override // kh8, qh8
+    public final rh8 M(a87 a87Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        char c;
+        char c2;
+        ImageReceiver imageReceiver;
+        yc2 yc2Var;
+        a87 messageObject;
+        zp9 zp9Var;
+        TL_iv.PageBlock pageBlock;
+        ImageReceiver imageReceiver2;
+        fu1 fu1Var = this;
+        ov1 ov1Var = fu1Var.c;
+        if (ov1Var.A0 == null || i < 0) {
+            return null;
         }
-    }
-
-    @Override // m01
-    public final void d() {
-        byte b = this.d;
-        fc2 fc2Var = this.e;
-        mu1 mu1Var = this.f;
-        switch (b) {
-            case 0:
-                cv1 cv1Var = mu1Var.a;
-                cv1Var.pc = fc2Var.getMessageObject().e1();
-                cv1Var.qc = 2;
-                cv1Var.rc = null;
-                fc2Var.invalidate();
-                break;
-            case 1:
-                cv1 cv1Var2 = mu1Var.a;
-                cv1Var2.pc = fc2Var.getMessageObject().e1();
-                cv1Var2.qc = 2;
-                cv1Var2.rc = null;
-                fc2Var.invalidate();
-                break;
-            case 2:
-                cv1 cv1Var3 = mu1Var.a;
-                cv1Var3.pc = fc2Var.getMessageObject().e1();
-                cv1Var3.qc = 2;
-                cv1Var3.rc = null;
-                fc2Var.invalidate();
-                break;
-            case 3:
-                cv1 cv1Var4 = mu1Var.a;
-                cv1Var4.pc = fc2Var.getMessageObject().e1();
-                cv1Var4.qc = 2;
-                cv1Var4.rc = null;
-                fc2Var.invalidate();
-                break;
-            case 4:
-                cv1 cv1Var5 = mu1Var.a;
-                cv1Var5.pc = fc2Var.getMessageObject().e1();
-                cv1Var5.qc = 2;
-                cv1Var5.rc = null;
-                fc2Var.invalidate();
-                break;
-            default:
-                cv1 cv1Var6 = mu1Var.a;
-                cv1Var6.pc = fc2Var.getMessageObject().e1();
-                cv1Var6.qc = 2;
-                cv1Var6.rc = null;
-                fc2Var.invalidate();
-                break;
+        ArrayList arrayList = fu1Var.a;
+        if (i >= arrayList.size()) {
+            return null;
         }
+        TL_iv.PageBlock pageBlock2 = (TL_iv.PageBlock) arrayList.get(i);
+        int childCount = ov1Var.A0.getChildCount();
+        int i2 = 0;
+        while (i2 < childCount) {
+            View childAt = ov1Var.A0.getChildAt(i2);
+            boolean z3 = childAt instanceof yc2;
+            int[] iArr = fu1Var.b;
+            if (!z3 || (messageObject = (yc2Var = (yc2) childAt).getMessageObject()) == null || (zp9Var = messageObject.y2) == null) {
+                c = 0;
+                c2 = 1;
+                imageReceiver = null;
+            } else {
+                int[] iArr2 = new int[2];
+                ArrayList arrayList2 = zp9Var.g;
+                int i3 = 0;
+                while (true) {
+                    if (i3 >= arrayList2.size()) {
+                        c = 0;
+                        c2 = 1;
+                        imageReceiver = null;
+                        break;
+                    }
+                    vo9 vo9Var = (vo9) arrayList2.get(i3);
+                    if (vo9Var instanceof ip9) {
+                        ip9 ip9Var = (ip9) vo9Var;
+                        pageBlock = ip9Var.t0;
+                        imageReceiver2 = ip9Var.a0;
+                    } else if (vo9Var instanceof up9) {
+                        up9 up9Var = (up9) vo9Var;
+                        TL_iv.pageBlockVideo pageblockvideo = up9Var.t0;
+                        imageReceiver2 = up9Var.a0;
+                        pageBlock = pageblockvideo;
+                    } else if (vo9Var instanceof ap9) {
+                        ArrayList arrayList3 = ((ap9) vo9Var).a0;
+                        int size = arrayList3.size();
+                        c = 0;
+                        int i4 = 0;
+                        while (i4 < size) {
+                            Object obj = arrayList3.get(i4);
+                            i4++;
+                            c2 = 1;
+                            po9 po9Var = (po9) obj;
+                            if (po9Var.b == pageBlock2) {
+                                Rect rect = vo9Var.b;
+                                iArr2[0] = rect.left;
+                                iArr2[1] = vo9Var.W + rect.top;
+                                imageReceiver = po9Var.c;
+                                break;
+                            }
+                        }
+                        i3++;
+                    } else {
+                        c = 0;
+                        c2 = 1;
+                        if (vo9Var instanceof mp9) {
+                            mp9 mp9Var = (mp9) vo9Var;
+                            ArrayList arrayList4 = mp9Var.a0;
+                            int i5 = mp9Var.d0;
+                            if (i5 >= 0 && i5 < arrayList4.size() && ((po9) arrayList4.get(i5)).b == pageBlock2) {
+                                Rect rect2 = vo9Var.b;
+                                iArr2[0] = rect2.left;
+                                iArr2[1] = vo9Var.W + rect2.top;
+                                imageReceiver = ((po9) arrayList4.get(i5)).c;
+                                break;
+                            }
+                            i3++;
+                        } else {
+                            pageBlock = null;
+                            imageReceiver2 = null;
+                            if (pageBlock == pageBlock2 && imageReceiver2 != null) {
+                                Rect rect3 = vo9Var.b;
+                                iArr2[c] = rect3.left;
+                                iArr2[c2] = vo9Var.W + rect3.top;
+                                imageReceiver = imageReceiver2;
+                                break;
+                            }
+                            i3++;
+                        }
+                    }
+                    c = 0;
+                    c2 = 1;
+                    if (pageBlock == pageBlock2) {
+                        Rect rect32 = vo9Var.b;
+                        iArr2[c] = rect32.left;
+                        iArr2[c2] = vo9Var.W + rect32.top;
+                        imageReceiver = imageReceiver2;
+                        break;
+                    }
+                    continue;
+                    i3++;
+                }
+                if (imageReceiver != null) {
+                    childAt.getLocationInWindow(iArr);
+                    iArr[c] = yc2Var.getTextX() + iArr2[c] + iArr[c];
+                    iArr[c2] = yc2Var.getTextY() + iArr2[c2] + iArr[c2];
+                }
+            }
+            if (imageReceiver != null) {
+                rh8 rh8Var = new rh8();
+                rh8Var.b = iArr[c];
+                rh8Var.c = iArr[c2];
+                rh8Var.d = ov1Var.A0;
+                rh8Var.a = imageReceiver;
+                rh8Var.e = imageReceiver.p();
+                rh8Var.h = imageReceiver.z();
+                rh8Var.j = (int) ((ov1Var.R9 - ov1Var.T9) - gl.M(4.0f));
+                rh8Var.i = (int) (ov1Var.s7(k6c.c) + ov1Var.w.d() + gl.M(9.0f) + ov1Var.ab + ov1Var.sd);
+                return rh8Var;
+            }
+            i2++;
+            fu1Var = this;
+        }
+        return null;
     }
 }

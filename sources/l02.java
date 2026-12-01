@@ -1,259 +1,430 @@
 // default package
 
-import android.content.ContentValues;
-import android.database.sqlite.SQLiteDatabase;
-import android.graphics.Bitmap;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
-import android.os.Bundle;
-import android.os.SystemClock;
-import android.util.Pair;
+import android.net.Uri;
+import android.os.Build;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.util.SparseArray;
+import android.view.View;
 import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ResultCallback;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-import org.telegram.ui.Components.FragmentContextView;
-import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class l02 implements hj, fd, nm3, rp5, ze6, u17, sv9, sh7, ne5, mh7, r73 {
+public final /* synthetic */ class l02 implements ed, pf9, jb9, yl0, g15, h15, m7, n52, gj, a82, q22 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ j22 b;
 
-    public /* synthetic */ l02(long j, ta0 ta0Var) {
-        this.a = (byte) 10;
-        this.b = j;
-        this.c = ta0Var;
+    public /* synthetic */ l02(j22 j22Var, byte b) {
+        this.a = b;
+        this.b = j22Var;
     }
 
-    @Override // mh7
-    public final void A(boolean z) {
-        cv1 cv1Var = ((j5c) this.c).s;
-        if (tn8.A(cv1Var)) {
-            cv1Var.Ga(this.b, false);
-        }
-    }
-
-    @Override // rp5
-    public final void G(int i, Drawable drawable) {
+    /* JADX WARN: Code restructure failed: missing block: B:52:0x01ec, code lost:
+    
+        if (r23 != 0) goto L56;
+     */
+    /* JADX WARN: Type inference failed for: r1v20, types: [maa] */
+    @Override // a82
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a(TLRPC.MessageMedia messageMedia, Editable editable, xl8 xl8Var, ArrayList arrayList, final boolean z, final int i, final long j) {
+        String str;
+        ArrayList arrayList2;
+        final long j2;
+        la7 la7Var;
+        final a87 a87Var;
+        ov1 ov1Var;
+        final a87 a87Var2;
+        final x9a x9aVar;
+        long j3;
+        long j4;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
         byte b = this.a;
-    }
-
-    @Override // sh7
-    public final void a(String str) {
-        pdb pdbVar = (pdb) this.c;
-        ef7.s1(pdbVar.a0.a).O1().q(this.b, str, new hdb(pdbVar, (byte) 2));
-    }
-
-    @Override // sv9
-    public final Object apply(Object obj) {
-        ta0 ta0Var = (ta0) this.c;
-        SQLiteDatabase sQLiteDatabase = (SQLiteDatabase) obj;
-        ContentValues contentValues = new ContentValues();
-        contentValues.put("next_request_ms", Long.valueOf(this.b));
-        String str = ta0Var.a;
-        cq8 cq8Var = ta0Var.c;
-        if (sQLiteDatabase.update("transport_contexts", contentValues, "backend_name = ? and priority = ?", new String[]{str, String.valueOf(dq8.a(cq8Var))}) < 1) {
-            contentValues.put("backend_name", str);
-            contentValues.put("priority", Integer.valueOf(dq8.a(cq8Var)));
-            sQLiteDatabase.insert("transport_contexts", null, contentValues);
-        }
-        return null;
-    }
-
-    @Override // ze6
-    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
-        byte b = this.a;
-        Object obj = this.c;
+        j22 j22Var = this.b;
         switch (b) {
-            case 6:
-                float[] fArr = FragmentContextView.W0;
-                kba.B(((qf6) obj).h.K1).q0(iba.d(messageMedia, this.b, null, null, null, null, true, 0));
-                break;
-            default:
-                String str = LaunchActivity.C1;
-                kba.B(((int[]) obj)[0]).q0(iba.d(messageMedia, this.b, null, null, null, null, true, 0));
-                break;
-        }
-    }
-
-    @Override // nm3
-    public final void c(TLRPC.TL_error tL_error, String str) {
-        ngc ngcVar = (ngc) this.c;
-        if (str == null) {
-            on3.K(tL_error);
-        }
-        hl.e3(new ln3(ngcVar, str), Math.max(0L, (this.b + 1200) - SystemClock.uptimeMillis()));
-    }
-
-    @Override // r73
-    public final t73 createDataSource() {
-        return new fjc(((jjc) this.c).h.createDataSource(), this.b);
-    }
-
-    @Override // ne5
-    public final void g(int i, ArrayList arrayList) {
-        b3c b3cVar = (b3c) this.c;
-        e eVar = b3cVar.b;
-        int size = arrayList.size();
-        int[] iArr = new int[1];
-        TLRPC.TL_messages_invitedUsers tL_messages_invitedUsers = new TLRPC.TL_messages_invitedUsers();
-        tL_messages_invitedUsers.updates = new TLRPC.TL_updates();
-        int i2 = 0;
-        while (i2 < size) {
-            TLRPC.User user = (TLRPC.User) arrayList.get(i2);
-            ef7 messagesController = eVar.getMessagesController();
-            kc kcVar = new kc((byte) 10);
-            long j = this.b;
-            messagesController.j(j, user, i, null, eVar, false, kcVar, null, new fg1(b3cVar, tL_messages_invitedUsers, iArr, size, arrayList, j), false);
-            i2++;
-            size = size;
-            iArr = iArr;
-            tL_messages_invitedUsers = tL_messages_invitedUsers;
-        }
-    }
-
-    @Override // u17
-    public final Object l(d07 d07Var, cz6 cz6Var, int i) {
-        try {
-            return d07Var.o(cz6Var, sq5.u(lv6.a(cz6Var.c, (Bundle) this.c)), 0, this.b);
-        } catch (RuntimeException e) {
-            xjd.g("MediaSessionStub", "Ignoring malformed Bundle for MediaItem", e);
-            return zre.b(e);
-        }
-    }
-
-    @Override // rp5
-    public final void t(ImageReceiver imageReceiver) {
-        byte b = this.a;
-    }
-
-    @Override // fd
-    public final void u(id idVar, int i) {
-        byte b = this.a;
-        long j = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 1:
-                z0a z0aVar = ((gk3) obj).D0.e0;
-                em3 em3Var = (em3) z0aVar.y0.f(j);
-                if (em3Var != null) {
-                    z0aVar.y0.l(j);
-                    z0aVar.u0.remove(em3Var);
-                    z0aVar.w0.remove(em3Var);
-                    z0aVar.v0.remove(em3Var);
-                    z0aVar.f();
-                    uh7.a0(z0aVar.t0).a.c(new jt((Object) z0aVar, j, (byte) 15));
+            case 16:
+                ov1 ov1Var2 = (ov1) j22Var.k1;
+                TLRPC.TL_messageMediaToDo tL_messageMediaToDo = (TLRPC.TL_messageMediaToDo) messageMedia;
+                if (ov1Var2.q5()) {
+                    lca c = lca.c(null, null, null, null, null, null, null, null, null, null, ov1Var2.l6, null, ov1Var2.F5, ov1Var2.m4, null, true, null, null, null, null, z, i, 0, 0, null, null, false, false);
+                    c.l = tL_messageMediaToDo;
+                    c.K = ov1Var2.W6();
+                    c.Q = j;
+                    c.R = ov1Var2.i7();
+                    c.T = ov1Var2.y5;
+                    ov1Var2.getSendMessagesHelper().q0(c);
+                    ov1Var2.D4();
                     break;
                 }
                 break;
             default:
-                ((oj3) obj).a.getMediaDataController().R1(j);
-                break;
-        }
-    }
-
-    @Override // rp5
-    public final void w(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        switch (this.a) {
-            case 4:
-                i01 i01Var = (i01) this.c;
-                long j = this.b;
-                pp5 p = imageReceiver.p();
-                if (z && p != null) {
-                    Bitmap bitmap = p.c;
-                    if (bitmap == null) {
-                        Drawable drawable = p.d;
-                        if (drawable instanceof BitmapDrawable) {
-                            bitmap = ((BitmapDrawable) drawable).getBitmap();
-                        }
+                ov1 ov1Var3 = (ov1) j22Var.k1;
+                TLRPC.TL_messageMediaPoll tL_messageMediaPoll = (TLRPC.TL_messageMediaPoll) messageMedia;
+                if (ov1Var3.q5()) {
+                    long nextLong = Utilities.b.nextLong();
+                    if (editable != null) {
+                        CharSequence[] charSequenceArr = {editable};
+                        ArrayList Y = ov1Var3.getMediaDataController().Y(charSequenceArr, true, true);
+                        str = charSequenceArr[0].toString();
+                        arrayList2 = Y;
+                    } else {
+                        str = null;
+                        arrayList2 = null;
                     }
-                    i01Var.onComplete(new Pair(Long.valueOf(j), bitmap));
-                    break;
-                }
-                break;
-            default:
-                ResultCallback resultCallback = (ResultCallback) this.c;
-                long j2 = this.b;
-                pp5 p2 = imageReceiver.p();
-                if (z && p2 != null && !p2.c.isRecycled()) {
-                    Bitmap bitmap2 = p2.c;
-                    if (bitmap2 == null) {
-                        Drawable drawable2 = p2.d;
-                        if (drawable2 instanceof BitmapDrawable) {
-                            bitmap2 = ((BitmapDrawable) drawable2).getBitmap();
+                    final an8 an8Var = new an8(xl8Var, tL_messageMediaPoll, nextLong, str, arrayList2, arrayList);
+                    final k5 accountInstance = ov1Var3.getAccountInstance();
+                    long j5 = ov1Var3.l6;
+                    a87 a87Var3 = ov1Var3.F5;
+                    a87 a87Var4 = ov1Var3.m4;
+                    final dv1 dv1Var = ov1Var3.D5;
+                    x9a W6 = ov1Var3.W6();
+                    final long i7 = ov1Var3.i7();
+                    final la7 la7Var2 = ov1Var3.y5;
+                    aq3 aq3Var = nca.J;
+                    if (xl8Var != null) {
+                        final ArrayList arrayList3 = new ArrayList();
+                        ArrayList arrayList4 = new ArrayList();
+                        j2 = j5;
+                        ArrayList arrayList5 = new ArrayList();
+                        ArrayList arrayList6 = new ArrayList();
+                        ArrayList arrayList7 = new ArrayList();
+                        ArrayList arrayList8 = new ArrayList();
+                        ArrayList arrayList9 = new ArrayList();
+                        ArrayList arrayList10 = new ArrayList();
+                        a87Var = a87Var3;
+                        final int[] iArr = new int[1];
+                        SparseArray sparseArray = xl8Var.a;
+                        int size = sparseArray.size();
+                        int i6 = 0;
+                        while (i6 < size) {
+                            int i8 = size;
+                            ol8 ol8Var = (ol8) sparseArray.valueAt(i6);
+                            ov1 ov1Var4 = ov1Var3;
+                            int keyAt = sparseArray.keyAt(i6);
+                            SparseArray sparseArray2 = sparseArray;
+                            if (ol8Var instanceof wl8) {
+                                arrayList9.add(((wl8) ol8Var).b);
+                                arrayList10.add(Integer.valueOf(keyAt));
+                            } else if (ol8Var instanceof sl8) {
+                                mca mcaVar = ((sl8) ol8Var).c;
+                                mcaVar.B = keyAt;
+                                arrayList3.add(mcaVar);
+                            } else if (ol8Var instanceof rl8) {
+                                rl8 rl8Var = (rl8) ol8Var;
+                                String str2 = rl8Var.b;
+                                if (TextUtils.isEmpty(str2)) {
+                                    Uri uri = rl8Var.c;
+                                    if (uri != null) {
+                                        arrayList7.add(uri);
+                                        arrayList8.add(Integer.valueOf(keyAt));
+                                    }
+                                } else {
+                                    arrayList4.add(str2);
+                                    arrayList5.add(str2);
+                                    arrayList6.add(Integer.valueOf(keyAt));
+                                }
+                            }
+                            i6++;
+                            size = i8;
+                            ov1Var3 = ov1Var4;
+                            sparseArray = sparseArray2;
                         }
-                    }
-                    if (bitmap2 == null) {
-                        if (resultCallback != null) {
-                            resultCallback.onComplete(null);
+                        ov1 ov1Var5 = ov1Var3;
+                        if (arrayList3.isEmpty()) {
+                            i2 = 0;
+                        } else {
+                            iArr[0] = iArr[0] + 1;
+                            i2 = 1;
+                        }
+                        if (arrayList4.isEmpty() && arrayList7.isEmpty()) {
+                            i4 = i2;
+                            i3 = 1;
+                        } else {
+                            i3 = 1;
+                            iArr[0] = iArr[0] + 1;
+                            i4 = 1;
+                        }
+                        if (arrayList9.isEmpty()) {
+                            i5 = i4;
+                        } else {
+                            iArr[0] = iArr[0] + i3;
+                            i5 = i3;
+                        }
+                        ov1Var = ov1Var5;
+                        accountInstance = accountInstance;
+                        final laa laaVar = new laa(arrayList4, arrayList7, accountInstance, arrayList5, j2, a87Var, a87Var4, dv1Var, z, i, W6, j, i7, la7Var2, an8Var, arrayList6, arrayList8);
+                        a87Var2 = a87Var4;
+                        x9aVar = W6;
+                        ?? r1 = new Runnable() { // from class: maa
+                            @Override // java.lang.Runnable
+                            public final void run() {
+                                ArrayList arrayList11 = arrayList3;
+                                boolean isEmpty = arrayList11.isEmpty();
+                                laa laaVar2 = laaVar;
+                                if (isEmpty) {
+                                    laaVar2.run();
+                                    return;
+                                }
+                                int[] iArr2 = iArr;
+                                int i9 = iArr2[0] - 1;
+                                iArr2[0] = i9;
+                                nca.W(accountInstance, arrayList11, j2, a87Var, a87Var2, null, dv1Var, false, true, null, null, z, i, 0, false, null, x9aVar, 0L, false, j, i7, la7Var2, an8Var, i9 > 0);
+                                nca.J.c(new w0a(laaVar2, (byte) 16));
+                            }
+                        };
+                        an8Var = an8Var;
+                        if (!arrayList9.isEmpty()) {
+                            int i9 = iArr[0] - 1;
+                            iArr[0] = i9;
+                            j3 = i7;
+                            la7Var = la7Var2;
+                            jaa jaaVar = new jaa(an8Var, arrayList9, j2, accountInstance, "", i9 > 0, arrayList10, null, a87Var, a87Var2, z, i, 0, null, x9aVar, 0L, false, j, r1);
+                            an8Var = an8Var;
+                            accountInstance = accountInstance;
+                            a87Var2 = a87Var2;
+                            x9aVar = x9aVar;
+                            j4 = j;
+                            new Thread(jaaVar).start();
+                            break;
+                        } else {
+                            j4 = j;
+                            j3 = i7;
+                            la7Var = la7Var2;
+                            r1.run();
                             break;
                         }
                     } else {
-                        if (resultCallback != null) {
-                            resultCallback.onComplete(new Pair(Long.valueOf(j2), bitmap2));
-                        }
-                        Utilities.e.c(new gf2(j2, bitmap2, (byte) 1));
-                        break;
+                        j2 = j5;
+                        la7Var = la7Var2;
+                        a87Var = a87Var3;
+                        ov1Var = ov1Var3;
+                        a87Var2 = a87Var4;
+                        x9aVar = W6;
+                        j3 = i7;
+                        j4 = j;
                     }
+                    lca c2 = lca.c(null, null, null, null, null, null, null, null, an8Var.a, null, j2, null, a87Var, a87Var2, null, true, null, null, null, null, z, i, 0, 0, null, null, false, false);
+                    c2.b = an8Var.d;
+                    c2.L = true;
+                    c2.w = an8Var.e;
+                    c2.K = x9aVar;
+                    c2.Q = j4;
+                    c2.R = j3;
+                    c2.T = la7Var;
+                    c2.j = an8Var;
+                    nca.B(accountInstance.a).q0(c2);
+                    ov1Var.D4();
+                    break;
                 }
                 break;
         }
     }
 
-    @Override // hj
-    public final void y(int i, int i2, boolean z) {
-        boolean q1;
-        s12 s12Var = (s12) this.c;
-        k12 k12Var = s12Var.v2;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = s12Var.d2;
-        long j = this.b;
-        if (k12Var == chatAttachAlertPhotoLayout || k12Var == s12Var.k2) {
-            q1 = s12Var.q1(z, i, i2, j, s12Var.b1());
-        } else {
-            if (!k12Var.L(z, i, i2, j, s12Var.b1())) {
-                s12Var.A4 = true;
-                s12Var.dismiss();
+    @Override // n52
+    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
+        byte b = this.a;
+        j22 j22Var = this.b;
+        switch (b) {
+            case 12:
+                ((ov1) j22Var.k1).b(messageMedia, i, z, i2, 0L);
+                break;
+            case 15:
+                ((ov1) j22Var.k1).b(messageMedia, i, z, i2, j);
+                break;
+            default:
+                ((ov1) j22Var.k1).b(messageMedia, i, z, i2, j);
+                break;
+        }
+    }
+
+    @Override // jb9
+    public final boolean c(int i, View view) {
+        TLRPC.User user;
+        if (!(view instanceof y12)) {
+            return false;
+        }
+        y12 y12Var = (y12) view;
+        j22 j22Var = this.b;
+        if (j22Var.W0 || (user = y12Var.b) == null) {
+            return false;
+        }
+        j22Var.E0(y12Var.c, user);
+        return true;
+    }
+
+    @Override // pf9
+    public final void e(qf9 qf9Var) {
+        this.b.B0();
+    }
+
+    @Override // q22
+    public final void f(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
+        j22 j22Var = this.b;
+        q22 q22Var = j22Var.Z0;
+        if (q22Var != null) {
+            q22Var.f(arrayList, editable, z, i, i2, j, z2, j2);
+            return;
+        }
+        e eVar = j22Var.k1;
+        if (eVar == null || !(eVar instanceof ov1)) {
+            d22 d22Var = j22Var.d3;
+            if (d22Var != null) {
+                d22Var.n0(arrayList, editable, z, i, i2, j, z2, j2);
+                return;
             }
-            q1 = false;
+            return;
         }
-        rx1 rx1Var = s12Var.b2;
-        if (rx1Var != null) {
-            rx1Var.f(!q1);
-            s12Var.b2 = null;
+        ov1 ov1Var = (ov1) eVar;
+        if (ov1Var.q5()) {
+            ov1Var.E6(editable, null);
+            k5 accountInstance = ov1Var.getAccountInstance();
+            Editable editable2 = editable != null ? editable : null;
+            long j3 = ov1Var.l6;
+            a87 a87Var = ov1Var.F5;
+            a87 a87Var2 = ov1Var.m4;
+            a87 a87Var3 = ov1Var.H5;
+            x9a W6 = ov1Var.W6();
+            aq3 aq3Var = nca.J;
+            new Thread(new jaa(null, arrayList, j3, accountInstance, editable2, false, null, a87Var3, a87Var, a87Var2, z, i, i2, null, W6, j, z2, j2, null)).start();
+            ov1Var.D4();
         }
     }
 
-    public /* synthetic */ l02(on3 on3Var, long j, ngc ngcVar) {
-        this.a = (byte) 3;
-        this.b = j;
-        this.c = ngcVar;
+    @Override // h15
+    public final int g() {
+        return ctb.v0(ctb.d6, this.b.a);
     }
 
-    public /* synthetic */ l02(Object obj, long j, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = j;
+    @Override // yl0
+    public final int l(ysb ysbVar, boolean z) {
+        byte b = this.a;
+        j22 j22Var = this.b;
+        switch (b) {
+            case 4:
+                float f = mb6.e(262144) ? 0.85f : 0.76f;
+                int v0 = ctb.v0(z ? ctb.a7 : ctb.i5, ysbVar);
+                int v02 = ctb.v0(ctb.d6, ysbVar);
+                return j22Var.l3 ? yn2.f(0.75f, v02, j22Var.m3) : hzd.m(f, v0, v02);
+            case 5:
+                if (j22Var.l3) {
+                    return 0;
+                }
+                return z ? 687865855 : -1;
+            case 6:
+                if (j22Var.l3) {
+                    return 0;
+                }
+                return z ? 352321535 : -1;
+            default:
+                if (j22Var.l3) {
+                    if (gl.B(j22Var.m3) <= 0.72f) {
+                        return 1090519039;
+                    }
+                } else if (z) {
+                    return 0;
+                }
+                return TLObject.FLAG_29;
+        }
     }
 
-    private final void h(ImageReceiver imageReceiver) {
+    @Override // m7
+    public final void m(int i) {
+        this.b.g2.getActionBarMenuOnItemClick().b(i);
     }
 
-    private final void i(ImageReceiver imageReceiver) {
+    @Override // g15
+    public final void o(int i) {
+        j22 j22Var = this.b;
+        k15 k15Var = j22Var.e;
+        y05 y05Var = j22Var.H4;
+        if (Build.VERSION.SDK_INT < 31 || y05Var == null || !k15.f().a) {
+            return;
+        }
+        if (azd.a(i, 4) || azd.a(i, 2)) {
+            u15 e = k15Var.e();
+            e.b(0.0f, j22Var.d.getWidth(), j22Var.d.getHeight());
+            y05Var.g(e);
+        }
+        y05Var.c = j22Var.L4;
+        y05Var.d = j22Var.d;
+        y05Var.f(!(k15Var.j > 0));
+        int i2 = k15Var.k;
+        int i3 = k15Var.l;
+        y05Var.t = i2;
+        y05Var.u = i3;
+        y05Var.h();
+        j22Var.M4++;
+        y05Var.e();
     }
 
-    @Override // ne5
-    public final void f(TLRPC.User user) {
+    @Override // ed
+    public final void r(hd hdVar, int i) {
+        byte b = this.a;
+        j22 j22Var = this.b;
+        switch (b) {
+            case 0:
+                j22Var.F4 = true;
+                j22Var.dismiss();
+                break;
+            default:
+                j22Var.D0();
+                break;
+        }
     }
 
-    private final void d(int i, Drawable drawable) {
+    @Override // gj
+    public final void y(int i, int i2, boolean z) {
+        boolean R0;
+        switch (this.a) {
+            case 13:
+                j22 j22Var = this.b;
+                x12 x12Var = j22Var.H1;
+                if (x12Var != j22Var.p1 && x12Var != j22Var.w1) {
+                    if (!x12Var.W(z, i, i2, 0L, j22Var.w0())) {
+                        j22Var.F4 = true;
+                        j22Var.dismiss();
+                        break;
+                    }
+                } else {
+                    j22Var.R0(z, i, 0, j22Var.W1, j22Var.w0());
+                    break;
+                }
+                break;
+            default:
+                j22 j22Var2 = this.b;
+                dy1 dy1Var = j22Var2.m1;
+                long i3 = dy1Var != null ? dy1Var.i() : 0L;
+                l12 l12Var = j22Var2.R1;
+                j22Var2.W1 = i3;
+                l12Var.setEffect(i3);
+                x12 x12Var2 = j22Var2.H1;
+                if (x12Var2 == j22Var2.p1 || x12Var2 == j22Var2.w1) {
+                    R0 = j22Var2.R0(z, i, i2, i3, j22Var2.w0());
+                } else {
+                    if (!x12Var2.W(z, i, i2, i3, j22Var2.w0())) {
+                        j22Var2.dismiss();
+                    }
+                    R0 = false;
+                }
+                dy1 dy1Var2 = j22Var2.m1;
+                if (dy1Var2 != null) {
+                    dy1Var2.f(!R0);
+                    j22Var2.m1 = null;
+                    break;
+                }
+                break;
+        }
     }
 
-    private final void e(int i, Drawable drawable) {
+    @Override // pf9
+    public final void d() {
     }
 }

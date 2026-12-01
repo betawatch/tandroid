@@ -1,363 +1,218 @@
 // default package
 
+import android.app.Application;
+import android.content.Context;
+import android.content.IntentFilter;
+import android.os.Build;
+import android.os.Trace;
 import android.util.Log;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Map;
-import java.util.concurrent.atomic.AtomicInteger;
-import java.util.concurrent.atomic.AtomicLongFieldUpdater;
-import sun.misc.Unsafe;
+import com.google.firebase.FirebaseCommonRegistrar;
+import com.google.firebase.components.ComponentDiscoveryService;
+import com.google.firebase.concurrent.ExecutorsRegistrar;
+import com.google.firebase.provider.FirebaseInitProvider;
+import java.nio.charset.Charset;
+import java.util.ArrayList;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class ik4 extends vjb implements kt4 {
-    public final /* synthetic */ byte a;
-    public byte b;
-    public Object c;
-    public final /* synthetic */ Object d;
+public final class ik4 {
+    public static final Object k = new Object();
+    public static final os l = new os(0);
+    public final Context a;
+    public final String b;
+    public final xk4 c;
+    public final as2 d;
+    public final AtomicBoolean e;
+    public final AtomicBoolean f;
+    public final l56 g;
+    public final n19 h;
+    public final CopyOnWriteArrayList i;
+    public final CopyOnWriteArrayList j;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ik4(Object obj, Object obj2, kx2 kx2Var, byte b) {
-        super(2, kx2Var);
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
+    public ik4(Context context, String str, xk4 xk4Var) {
+        AtomicBoolean atomicBoolean = new AtomicBoolean(false);
+        this.e = atomicBoolean;
+        this.f = new AtomicBoolean();
+        CopyOnWriteArrayList copyOnWriteArrayList = new CopyOnWriteArrayList();
+        this.i = copyOnWriteArrayList;
+        this.j = new CopyOnWriteArrayList();
+        this.a = context;
+        w1f.f(str);
+        this.b = str;
+        this.c = xk4Var;
+        xa0 xa0Var = FirebaseInitProvider.a;
+        Trace.beginSection("Firebase");
+        Trace.beginSection("ComponentDiscovery");
+        ArrayList G = new u07(context, new tr9((Object) ComponentDiscoveryService.class, (byte) 23), false, (byte) 16).G();
+        Trace.endSection();
+        Trace.beginSection("Runtime");
+        pdc pdcVar = pdc.a;
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = new ArrayList();
+        arrayList.addAll(G);
+        arrayList.add(new vr2(new FirebaseCommonRegistrar(), 1 == true ? 1 : 0));
+        arrayList.add(new vr2(new ExecutorsRegistrar(), 1 == true ? 1 : 0));
+        arrayList2.add(ir2.c(context, Context.class, new Class[0]));
+        arrayList2.add(ir2.c(this, ik4.class, new Class[0]));
+        arrayList2.add(ir2.c(xk4Var, xk4.class, new Class[0]));
+        wff wffVar = new wff((byte) 15);
+        if ((Build.VERSION.SDK_INT >= 24 ? vh0.k(context) : true) && FirebaseInitProvider.b.get()) {
+            arrayList2.add(ir2.c(xa0Var, xa0.class, new Class[0]));
+        }
+        as2 as2Var = new as2(pdcVar, arrayList, arrayList2, wffVar);
+        this.d = as2Var;
+        Trace.endSection();
+        this.g = new l56(new zr2(this, context, (byte) 2));
+        this.h = as2Var.c(nc3.class);
+        fk4 fk4Var = new fk4(this);
+        a();
+        if (atomicBoolean.get()) {
+            ae0.e.a.get();
+        }
+        copyOnWriteArrayList.add(fk4Var);
+        Trace.endSection();
     }
 
-    @Override // qf0
-    public final kx2 create(Object obj, kx2 kx2Var) {
-        byte b = this.a;
-        Object obj2 = this.d;
-        switch (b) {
-            case 0:
-                return new ik4((jk4) this.c, (sea) obj2, kx2Var, (byte) 0);
-            case 1:
-                return new ik4((rna) this.c, (hda) obj2, kx2Var, (byte) 1);
-            default:
-                return new ik4((a3d) obj2, kx2Var);
+    public static ik4 c() {
+        ik4 ik4Var;
+        synchronized (k) {
+            ik4Var = (ik4) l.get("[DEFAULT]");
+            if (ik4Var == null) {
+                throw new IllegalStateException("Default FirebaseApp is not initialized in this process " + fo.j() + ". Make sure to call FirebaseApp.initializeApp(Context) first.");
+            }
+            ((nc3) ik4Var.h.get()).c();
+        }
+        return ik4Var;
+    }
+
+    public static ik4 f(Context context) {
+        synchronized (k) {
+            if (l.containsKey("[DEFAULT]")) {
+                return c();
+            }
+            xk4 a = xk4.a(context);
+            if (a == null) {
+                Log.w("FirebaseApp", "Default FirebaseApp failed to initialize because no default options were found. This usually means that com.google.gms:google-services was not applied to your gradle project.");
+                return null;
+            }
+            return g(context, a);
         }
     }
 
-    @Override // kt4
-    public final Object invoke(Object obj, Object obj2) {
-        byte b = this.a;
-        edc edcVar = edc.a;
-        fy2 fy2Var = (fy2) obj;
-        kx2 kx2Var = (kx2) obj2;
-        switch (b) {
-        }
-        return ((ik4) create(fy2Var, kx2Var)).invokeSuspend(edcVar);
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:131:0x01d9, code lost:
-    
-        if (r0.a(r6, r20) == r7) goto L112;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:133:?, code lost:
-    
-        return r7;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:138:0x0222, code lost:
-    
-        if (r5.e(r0, ona.b, r20) == r7) goto L112;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:171:0x028d, code lost:
-    
-        if (r4.b(r20) == r7) goto L136;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:173:?, code lost:
-    
-        return r7;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:177:0x0257, code lost:
-    
-        if (r5 != r7) goto L125;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:73:0x017c, code lost:
-    
-        if (r2.invoke(r0, r20) != r7) goto L85;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0078  */
-    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:48:0x017c -> B:8:0x0180). Please report as a decompilation issue!!! */
-    @Override // qf0
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object invokeSuspend(Object obj) {
-        Object b;
-        edc edcVar;
-        ki1 ki1Var;
-        Object obj2;
-        a11 a11Var;
-        a11 a11Var2;
-        xa1 xa1Var;
-        sj1 sj1Var;
-        byte b2 = this.a;
-        Object obj3 = this.d;
-        edc edcVar2 = edc.a;
-        gy2 gy2Var = gy2.a;
-        byte b3 = 1;
-        switch (b2) {
-            case 0:
-                jk4 jk4Var = (jk4) this.c;
-                uea ueaVar = jk4Var.b;
-                byte b4 = this.b;
-                if (b4 == 0) {
-                    e2f.b(obj);
-                    pk4 pk4Var = pk4.a;
-                    this.b = (byte) 1;
-                    b = pk4Var.b(this);
-                    break;
-                } else {
-                    if (b4 != 1) {
-                        if (b4 != 2) {
-                            llb.g("call to 'resume' before 'invoke' with coroutine");
-                            return null;
-                        }
-                        e2f.b(obj);
-                        Boolean b5 = ueaVar.a.b();
-                        if ((b5 == null && (b5 = ueaVar.b.b()) == null) ? true : b5.booleanValue()) {
-                            mj4 mj4Var = jk4Var.a;
-                            oj4 oj4Var = new oj4((byte) 4);
-                            mj4Var.a();
-                            mj4Var.j.add(oj4Var);
-                        } else {
-                            jyd.a(Log.d("FirebaseSessions", "Sessions SDK disabled. Not listening to lifecycle events."));
-                        }
-                        return edcVar2;
+    public static ik4 g(Context context, xk4 xk4Var) {
+        ik4 ik4Var;
+        AtomicReference atomicReference = gk4.a;
+        if (context.getApplicationContext() instanceof Application) {
+            Application application = (Application) context.getApplicationContext();
+            AtomicReference atomicReference2 = gk4.a;
+            if (atomicReference2.get() == null) {
+                gk4 gk4Var = new gk4();
+                while (true) {
+                    if (atomicReference2.compareAndSet(null, gk4Var)) {
+                        ae0.b(application);
+                        ae0.e.a(gk4Var);
+                        break;
                     }
-                    e2f.b(obj);
-                    b = obj;
-                }
-                Collection values = ((Map) b).values();
-                if (!(values instanceof Collection) || !values.isEmpty()) {
-                    Iterator it = values.iterator();
-                    while (it.hasNext()) {
-                        if (((ez2) it.next()).a.a()) {
-                            this.b = (byte) 2;
-                            break;
-                        }
-                    }
-                }
-                jyd.a(Log.d("FirebaseSessions", "No Sessions subscribers. Not listening to lifecycle events."));
-                return edcVar2;
-            case 1:
-                hda hdaVar = (hda) obj3;
-                rna rnaVar = (rna) this.c;
-                byte b6 = this.b;
-                try {
-                } catch (Exception e) {
-                    Log.d("FirebaseSessions", "App foregrounded, failed to update data. Message: " + e.getMessage());
-                    if (rnaVar.d(hdaVar)) {
-                        lda a = rnaVar.b.a(hdaVar.a);
-                        rnaVar.h = hda.a(hdaVar, a, null, null, 4);
-                        rda rdaVar = rnaVar.c;
-                        czd.b(yie.a(rdaVar.e), new pda(rdaVar, a, null));
-                        String str = a.a;
-                        this.b = (byte) 2;
+                    if (atomicReference2.get() != null) {
                         break;
                     }
                 }
-                if (b6 == 0) {
-                    e2f.b(obj);
-                    a83 a83Var = rnaVar.e;
-                    pna pnaVar = new pna(rnaVar, null, (byte) 1);
-                    this.b = (byte) 1;
-                    break;
-                } else {
-                    if (b6 != 1) {
-                        if (b6 == 2) {
-                            e2f.b(obj);
-                            return edcVar2;
-                        }
-                        llb.g("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    e2f.b(obj);
+            }
+        }
+        if (context.getApplicationContext() != null) {
+            context = context.getApplicationContext();
+        }
+        synchronized (k) {
+            os osVar = l;
+            w1f.j("FirebaseApp name [DEFAULT] already exists!", !osVar.containsKey("[DEFAULT]"));
+            w1f.i(context, "Application context cannot be null.");
+            ik4Var = new ik4(context, "[DEFAULT]", xk4Var);
+            osVar.put("[DEFAULT]", ik4Var);
+        }
+        ik4Var.e();
+        return ik4Var;
+    }
+
+    public final void a() {
+        w1f.j("FirebaseApp was deleted", !this.f.get());
+    }
+
+    public final Object b(Class cls) {
+        a();
+        return this.d.a(cls);
+    }
+
+    public final String d() {
+        StringBuilder sb = new StringBuilder();
+        a();
+        sb.append(kyd.b(this.b.getBytes(Charset.defaultCharset())));
+        sb.append("+");
+        a();
+        sb.append(kyd.b(this.c.b.getBytes(Charset.defaultCharset())));
+        return sb.toString();
+    }
+
+    public final void e() {
+        int i = Build.VERSION.SDK_INT;
+        Context context = this.a;
+        boolean k2 = i >= 24 ? vh0.k(context) : true;
+        String str = this.b;
+        if (k2) {
+            StringBuilder sb = new StringBuilder("Device unlocked: initializing all Firebase APIs for app ");
+            a();
+            sb.append(str);
+            Log.i("FirebaseApp", sb.toString());
+            a();
+            this.d.l("[DEFAULT]".equals(str));
+            ((nc3) this.h.get()).c();
+            return;
+        }
+        StringBuilder sb2 = new StringBuilder("Device in Direct Boot Mode: postponing initialization of Firebase APIs for app ");
+        a();
+        sb2.append(str);
+        Log.i("FirebaseApp", sb2.toString());
+        AtomicReference atomicReference = hk4.b;
+        if (atomicReference.get() == null) {
+            hk4 hk4Var = new hk4(context);
+            while (!atomicReference.compareAndSet(null, hk4Var)) {
+                if (atomicReference.get() != null) {
+                    return;
                 }
-                return edcVar2;
-            default:
-                a3d a3dVar = (a3d) obj3;
-                byte b7 = this.b;
-                if (b7 == 0) {
-                    e2f.b(obj);
-                    if (((AtomicInteger) ((pdd) a3dVar.e).b).get() <= 0) {
-                        llb.g("Check failed.");
-                    }
-                    yue.a(((fy2) a3dVar.b).c());
-                    ki1 ki1Var2 = (ki1) a3dVar.c;
-                    a11Var = (a11) a3dVar.d;
-                    this.c = ki1Var2;
-                    this.b = b3;
-                    a11Var.getClass();
-                    AtomicLongFieldUpdater atomicLongFieldUpdater = a11.c;
-                    Unsafe unsafe = ex.a;
-                    long j = a11.x;
-                    sj1 sj1Var2 = (sj1) unsafe.getObjectVolatile(a11Var, j);
-                    while (!a11Var.s()) {
-                    }
-                    Throwable l = a11Var.l();
-                    int i = fua.a;
-                    throw l;
-                }
-                if (b7 == 1) {
-                    ki1 ki1Var3 = (ki1) this.c;
-                    e2f.b(obj);
-                    ki1Var = ki1Var3;
-                    edcVar = edcVar2;
-                    obj2 = obj;
-                    this.c = null;
-                    this.b = (byte) 2;
-                } else {
-                    if (b7 == 2) {
-                        e2f.b(obj);
-                        edcVar = edcVar2;
-                        edcVar2 = edcVar;
-                        if (((AtomicInteger) ((pdd) a3dVar.e).b).decrementAndGet() == 0) {
-                            return edcVar2;
-                        }
-                        b3 = 1;
-                        yue.a(((fy2) a3dVar.b).c());
-                        ki1 ki1Var22 = (ki1) a3dVar.c;
-                        a11Var = (a11) a3dVar.d;
-                        this.c = ki1Var22;
-                        this.b = b3;
-                        a11Var.getClass();
-                        AtomicLongFieldUpdater atomicLongFieldUpdater2 = a11.c;
-                        Unsafe unsafe2 = ex.a;
-                        long j2 = a11.x;
-                        sj1 sj1Var22 = (sj1) unsafe2.getObjectVolatile(a11Var, j2);
-                        while (!a11Var.s()) {
-                            long andIncrement = atomicLongFieldUpdater2.getAndIncrement(a11Var);
-                            long j3 = c11.b;
-                            a11 a11Var3 = a11Var;
-                            long j4 = andIncrement / j3;
-                            int i2 = (int) (andIncrement % j3);
-                            if (sj1Var22.d == j4) {
-                                a11Var2 = a11Var3;
-                            } else {
-                                a11Var2 = a11Var3;
-                                sj1 h = a11Var2.h(j4, sj1Var22);
-                                if (h == null) {
-                                    a11Var = a11Var2;
-                                } else {
-                                    sj1Var22 = h;
-                                }
-                            }
-                            a11Var = a11Var2;
-                            long j5 = j2;
-                            sj1 sj1Var3 = sj1Var22;
-                            Object C = a11Var.C(sj1Var3, i2, andIncrement, null);
-                            sy5 sy5Var = c11.m;
-                            if (C != sy5Var) {
-                                ki1 ki1Var4 = ki1Var22;
-                                sy5 sy5Var2 = c11.o;
-                                if (C != sy5Var2) {
-                                    edcVar = edcVar2;
-                                    if (C == c11.n) {
-                                        xa1 a2 = szd.a(pue.a(this));
-                                        try {
-                                            Object C2 = a11Var.C(sj1Var3, i2, andIncrement, a2);
-                                            xa1Var = a2;
-                                            if (C2 != sy5Var) {
-                                                if (C2 != sy5Var2) {
-                                                    sj1Var3.b();
-                                                    xa1Var.A(C2, null);
-                                                } else {
-                                                    if (andIncrement < a11Var.o()) {
-                                                        sj1Var3.b();
-                                                    }
-                                                    sj1 sj1Var4 = (sj1) ex.a.getObjectVolatile(a11Var, j5);
-                                                    while (true) {
-                                                        if (a11Var.s()) {
-                                                            xa1Var.resumeWith(new xh9(a11Var.l()));
-                                                        } else {
-                                                            long andIncrement2 = atomicLongFieldUpdater2.getAndIncrement(a11Var);
-                                                            long j6 = c11.b;
-                                                            long j7 = andIncrement2 / j6;
-                                                            int i3 = (int) (andIncrement2 % j6);
-                                                            if (sj1Var4.d == j7) {
-                                                                sj1Var = sj1Var4;
-                                                            } else {
-                                                                sj1 h2 = a11Var.h(j7, sj1Var4);
-                                                                if (h2 != null) {
-                                                                    sj1Var = h2;
-                                                                } else {
-                                                                    continue;
-                                                                }
-                                                            }
-                                                            xa1 xa1Var2 = xa1Var;
-                                                            Object C3 = a11Var.C(sj1Var, i3, andIncrement2, xa1Var2);
-                                                            sj1 sj1Var5 = sj1Var;
-                                                            xa1Var = xa1Var2;
-                                                            if (C3 == c11.m) {
-                                                                xa1Var.a(sj1Var5, i3);
-                                                            } else if (C3 == c11.o) {
-                                                                if (andIncrement2 < a11Var.o()) {
-                                                                    sj1Var5.b();
-                                                                }
-                                                                sj1Var4 = sj1Var5;
-                                                            } else {
-                                                                if (C3 == c11.n) {
-                                                                    throw new IllegalStateException("unexpected");
-                                                                }
-                                                                sj1Var5.b();
-                                                                xa1Var.A(C3, null);
-                                                            }
-                                                        }
-                                                    }
-                                                }
-                                                obj2 = xa1Var.q();
-                                            } else {
-                                                try {
-                                                    xa1Var.a(sj1Var3, i2);
-                                                    obj2 = xa1Var.q();
-                                                } catch (Throwable th) {
-                                                    th = th;
-                                                    xa1Var.z();
-                                                    throw th;
-                                                }
-                                            }
-                                        } catch (Throwable th2) {
-                                            th = th2;
-                                            xa1Var = a2;
-                                        }
-                                    } else {
-                                        sj1Var3.b();
-                                        obj2 = C;
-                                    }
-                                    if (obj2 != gy2Var) {
-                                        ki1Var = ki1Var4;
-                                        this.c = null;
-                                        this.b = (byte) 2;
-                                        break;
-                                    }
-                                    return gy2Var;
-                                }
-                                if (andIncrement < a11Var.o()) {
-                                    sj1Var3.b();
-                                }
-                                ki1Var22 = ki1Var4;
-                                sj1Var22 = sj1Var3;
-                                j2 = j5;
-                            } else {
-                                llb.g("unexpected");
-                            }
-                        }
-                        Throwable l2 = a11Var.l();
-                        int i4 = fua.a;
-                        throw l2;
-                    }
-                    llb.g("call to 'resume' before 'invoke' with coroutine");
-                }
-                return null;
+            }
+            context.registerReceiver(hk4Var, new IntentFilter("android.intent.action.USER_UNLOCKED"));
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ik4(a3d a3dVar, kx2 kx2Var) {
-        super(2, kx2Var);
-        this.a = (byte) 2;
-        this.d = a3dVar;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof ik4)) {
+            return false;
+        }
+        ik4 ik4Var = (ik4) obj;
+        ik4Var.a();
+        return this.b.equals(ik4Var.b);
+    }
+
+    public final boolean h() {
+        boolean z;
+        a();
+        w73 w73Var = (w73) this.g.get();
+        synchronized (w73Var) {
+            z = w73Var.a;
+        }
+        return z;
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode();
+    }
+
+    public final String toString() {
+        ap4 ap4Var = new ap4(this);
+        ap4Var.a(this.b, "name");
+        ap4Var.a(this.c, "options");
+        return ap4Var.toString();
     }
 }

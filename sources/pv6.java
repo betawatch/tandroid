@@ -1,24 +1,74 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class pv6 {
-    public final byte a;
-    public final int b;
-    public final np4 c;
-    public final int d;
-    public final Object e;
-    public final long f;
-    public final long g;
+import android.graphics.Bitmap;
+import android.media.MediaDescription;
+import android.net.Uri;
+import android.os.Bundle;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public pv6(int i, int i2, np4 np4Var, int i3, Object obj, long j, long j2) {
-        this.a = i;
-        this.b = i2;
-        this.c = np4Var;
-        this.d = i3;
-        this.e = obj;
-        this.f = j;
-        this.g = j2;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public abstract class pv6 {
+    public static MediaDescription a(MediaDescription.Builder builder) {
+        return builder.build();
+    }
+
+    public static MediaDescription.Builder b() {
+        return new MediaDescription.Builder();
+    }
+
+    public static CharSequence c(MediaDescription mediaDescription) {
+        return mediaDescription.getDescription();
+    }
+
+    public static Bundle d(MediaDescription mediaDescription) {
+        return mediaDescription.getExtras();
+    }
+
+    public static Bitmap e(MediaDescription mediaDescription) {
+        return mediaDescription.getIconBitmap();
+    }
+
+    public static Uri f(MediaDescription mediaDescription) {
+        return mediaDescription.getIconUri();
+    }
+
+    public static String g(MediaDescription mediaDescription) {
+        return mediaDescription.getMediaId();
+    }
+
+    public static CharSequence h(MediaDescription mediaDescription) {
+        return mediaDescription.getSubtitle();
+    }
+
+    public static CharSequence i(MediaDescription mediaDescription) {
+        return mediaDescription.getTitle();
+    }
+
+    public static void j(MediaDescription.Builder builder, CharSequence charSequence) {
+        builder.setDescription(charSequence);
+    }
+
+    public static void k(MediaDescription.Builder builder, Bundle bundle) {
+        builder.setExtras(bundle);
+    }
+
+    public static void l(MediaDescription.Builder builder, Bitmap bitmap) {
+        builder.setIconBitmap(bitmap);
+    }
+
+    public static void m(MediaDescription.Builder builder, Uri uri) {
+        builder.setIconUri(uri);
+    }
+
+    public static void n(MediaDescription.Builder builder, String str) {
+        builder.setMediaId(str);
+    }
+
+    public static void o(MediaDescription.Builder builder, CharSequence charSequence) {
+        builder.setSubtitle(charSequence);
+    }
+
+    public static void p(MediaDescription.Builder builder, CharSequence charSequence) {
+        builder.setTitle(charSequence);
     }
 }

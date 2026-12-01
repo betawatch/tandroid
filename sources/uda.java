@@ -1,71 +1,23 @@
 // default package
 
-import android.content.Context;
-import android.os.Parcel;
-import android.os.RemoteException;
-import android.util.Log;
+import android.view.View;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class uda {
-    public static final rg6 c = new rg6("SessionManager", null);
-    public final vjd a;
-    public final Context b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class uda implements View.OnClickListener {
+    public final /* synthetic */ cea a;
 
-    public uda(vjd vjdVar, Context context) {
-        this.a = vjdVar;
-        this.b = context;
+    public uda(cea ceaVar) {
+        this.a = ceaVar;
     }
 
-    public final void a(vda vdaVar) {
-        r0f.e("Must be called from the main thread.");
-        try {
-            vjd vjdVar = this.a;
-            pmd pmdVar = new pmd(vdaVar);
-            Parcel R = vjdVar.R();
-            ppd.d(R, pmdVar);
-            vjdVar.V(R, 2);
-        } catch (RemoteException e) {
-            c.a(e, "Unable to call %s on %s.", "addSessionManagerListener", vjd.class.getSimpleName());
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        u69 u69Var = this.a.j1;
+        if (u69Var.b() || u69Var.getAnimatedDrawable() == null) {
+            return;
         }
-    }
-
-    public final void b(boolean z) {
-        rg6 rg6Var = c;
-        r0f.e("Must be called from the main thread.");
-        try {
-            Log.i(rg6Var.a, rg6Var.d("End session for %s", this.b.getPackageName()));
-            vjd vjdVar = this.a;
-            Parcel R = vjdVar.R();
-            int i = ppd.a;
-            R.writeInt(1);
-            R.writeInt(z ? 1 : 0);
-            vjdVar.V(R, 6);
-        } catch (RemoteException e) {
-            rg6Var.a(e, "Unable to call %s on %s.", "endCurrentSession", vjd.class.getSimpleName());
-        }
-    }
-
-    public final od1 c() {
-        r0f.e("Must be called from the main thread.");
-        oca d = d();
-        if (d == null || !(d instanceof od1)) {
-            return null;
-        }
-        return (od1) d;
-    }
-
-    public final oca d() {
-        r0f.e("Must be called from the main thread.");
-        try {
-            vjd vjdVar = this.a;
-            Parcel T = vjdVar.T(vjdVar.R(), 1);
-            dn5 T2 = eu7.T(T.readStrongBinder());
-            T.recycle();
-            return (oca) eu7.U(T2);
-        } catch (RemoteException e) {
-            c.a(e, "Unable to call %s on %s.", "getWrappedCurrentSession", vjd.class.getSimpleName());
-            return null;
-        }
+        u69Var.getAnimatedDrawable().H(40);
+        u69Var.d();
     }
 }

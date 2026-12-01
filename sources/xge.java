@@ -1,120 +1,134 @@
 // default package
 
-import java.nio.charset.Charset;
+import java.math.RoundingMode;
 import java.util.Arrays;
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.Set;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class xge extends LinkedHashMap {
-    public static final xge b;
-    public boolean a = true;
+public final class xge {
+    public final String a;
+    public final char[] b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final byte[] g;
+    public final boolean h;
 
-    static {
-        xge xgeVar = new xge();
-        b = xgeVar;
-        xgeVar.a = false;
-    }
-
-    public static int b(Object obj) {
-        if (!(obj instanceof byte[])) {
-            if (!(obj instanceof kte)) {
-                return obj.hashCode();
+    /* JADX WARN: Removed duplicated region for block: B:15:0x0060 A[LOOP:0: B:13:0x005c->B:15:0x0060, LOOP_END] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public xge(String str, char[] cArr, byte[] bArr, boolean z) {
+        int numberOfLeadingZeros;
+        int i;
+        this.a = str;
+        cArr.getClass();
+        this.b = cArr;
+        try {
+            int length = cArr.length;
+            RoundingMode roundingMode = RoundingMode.UNNECESSARY;
+            if (length <= 0) {
+                throw new IllegalArgumentException("x (0) must be > 0");
             }
-            p4d.b();
-            return 0;
+            switch (bie.a[roundingMode.ordinal()]) {
+                case 1:
+                    if (((length - 1) & length) != 0) {
+                        throw new ArithmeticException("mode was UNNECESSARY, but rounding was necessary");
+                    }
+                case 2:
+                case 3:
+                    numberOfLeadingZeros = 31 - Integer.numberOfLeadingZeros(length);
+                    this.d = numberOfLeadingZeros;
+                    int numberOfTrailingZeros = Integer.numberOfTrailingZeros(numberOfLeadingZeros);
+                    int i2 = 1 << (3 - numberOfTrailingZeros);
+                    this.e = i2;
+                    this.f = numberOfLeadingZeros >> numberOfTrailingZeros;
+                    this.c = length - 1;
+                    this.g = bArr;
+                    boolean[] zArr = new boolean[i2];
+                    for (i = 0; i < this.f; i++) {
+                        int i3 = this.d;
+                        RoundingMode roundingMode2 = RoundingMode.CEILING;
+                        zArr[ocf.a(i << 3, i3)] = true;
+                    }
+                    this.h = z;
+                    return;
+                case 4:
+                case 5:
+                    numberOfLeadingZeros = 32 - Integer.numberOfLeadingZeros(length - 1);
+                    this.d = numberOfLeadingZeros;
+                    int numberOfTrailingZeros2 = Integer.numberOfTrailingZeros(numberOfLeadingZeros);
+                    int i22 = 1 << (3 - numberOfTrailingZeros2);
+                    this.e = i22;
+                    this.f = numberOfLeadingZeros >> numberOfTrailingZeros2;
+                    this.c = length - 1;
+                    this.g = bArr;
+                    boolean[] zArr2 = new boolean[i22];
+                    while (i < this.f) {
+                    }
+                    this.h = z;
+                    return;
+                case 6:
+                case 7:
+                case 8:
+                    int numberOfLeadingZeros2 = Integer.numberOfLeadingZeros(length);
+                    numberOfLeadingZeros = (31 - numberOfLeadingZeros2) + ((((-1257966797) >>> numberOfLeadingZeros2) - length) >>> 31);
+                    this.d = numberOfLeadingZeros;
+                    int numberOfTrailingZeros22 = Integer.numberOfTrailingZeros(numberOfLeadingZeros);
+                    int i222 = 1 << (3 - numberOfTrailingZeros22);
+                    this.e = i222;
+                    this.f = numberOfLeadingZeros >> numberOfTrailingZeros22;
+                    this.c = length - 1;
+                    this.g = bArr;
+                    boolean[] zArr22 = new boolean[i222];
+                    while (i < this.f) {
+                    }
+                    this.h = z;
+                    return;
+                default:
+                    throw new AssertionError();
+            }
+        } catch (ArithmeticException e) {
+            throw new IllegalArgumentException(mm9.j(cArr.length, "Illegal alphabet length "), e);
         }
-        byte[] bArr = (byte[]) obj;
-        int length = bArr.length;
-        Charset charset = oce.a;
-        int i = length;
-        for (byte b2 : bArr) {
-            i = (i * 31) + b2;
-        }
-        if (i == 0) {
-            return 1;
-        }
-        return i;
     }
 
-    public final void c() {
-        if (this.a) {
-            return;
-        }
-        p4d.b();
-    }
-
-    @Override // java.util.LinkedHashMap, java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final void clear() {
-        c();
-        super.clear();
-    }
-
-    @Override // java.util.LinkedHashMap, java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final Set entrySet() {
-        return isEmpty() ? Collections.EMPTY_SET : super.entrySet();
-    }
-
-    @Override // java.util.AbstractMap, java.util.Map
     public final boolean equals(Object obj) {
-        if (!(obj instanceof Map)) {
+        if (!(obj instanceof xge)) {
             return false;
         }
-        Map map = (Map) obj;
-        if (this == map) {
-            return true;
-        }
-        if (size() != map.size()) {
-            return false;
-        }
-        for (Map.Entry entry : entrySet()) {
-            if (!map.containsKey(entry.getKey())) {
-                return false;
-            }
-            Object value = entry.getValue();
-            Object obj2 = map.get(entry.getKey());
-            if (!(((value instanceof byte[]) && (obj2 instanceof byte[])) ? Arrays.equals((byte[]) value, (byte[]) obj2) : value.equals(obj2))) {
-                return false;
-            }
-        }
-        return true;
+        xge xgeVar = (xge) obj;
+        return this.h == xgeVar.h && Arrays.equals(this.b, xgeVar.b);
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
     public final int hashCode() {
-        int i = 0;
-        for (Map.Entry entry : entrySet()) {
-            i += b(entry.getKey()) ^ b(entry.getValue());
+        return Arrays.hashCode(this.b) + (true != this.h ? 1237 : 1231);
+    }
+
+    public final String toString() {
+        return this.a;
+    }
+
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public xge(String str, char[] cArr) {
+        this(str, cArr, r1, false);
+        byte[] bArr = new byte[128];
+        Arrays.fill(bArr, (byte) -1);
+        for (int i = 0; i < cArr.length; i++) {
+            char c = cArr[i];
+            if (!(c < 128)) {
+                ue6.j(zaf.a("Non-ASCII character: %s", Character.valueOf(c)));
+                throw null;
+            }
+            if (!(bArr[c] == -1)) {
+                ue6.j(zaf.a("Duplicate character: %s", Character.valueOf(c)));
+                throw null;
+            }
+            bArr[c] = (byte) i;
         }
-        return i;
-    }
-
-    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final Object put(Object obj, Object obj2) {
-        c();
-        Charset charset = oce.a;
-        obj.getClass();
-        obj2.getClass();
-        return super.put(obj, obj2);
-    }
-
-    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final void putAll(Map map) {
-        c();
-        for (Object obj : map.keySet()) {
-            Charset charset = oce.a;
-            obj.getClass();
-            map.get(obj).getClass();
-        }
-        super.putAll(map);
-    }
-
-    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final Object remove(Object obj) {
-        c();
-        return super.remove(obj);
     }
 }

@@ -1,30 +1,31 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class pq1 implements mh7 {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ qq1 b;
+public final class pq1 implements jr7 {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ ls6 b;
+    public final /* synthetic */ ov1 c;
+    public final /* synthetic */ ov1 d;
 
-    public pq1(qq1 qq1Var, boolean z) {
-        this.b = qq1Var;
-        this.a = z;
+    public pq1(ov1 ov1Var, int i, ls6 ls6Var, ov1 ov1Var2) {
+        this.d = ov1Var;
+        this.a = i;
+        this.b = ls6Var;
+        this.c = ov1Var2;
     }
 
-    @Override // mh7
-    public final void A(boolean z) {
-        cv1 cv1Var = this.b.b;
-        if (z) {
-            TLRPC.User user = cv1Var.f;
-            boolean z2 = this.a;
-            if (user != null || z2) {
-                uh7 messagesStorage = cv1Var.getMessagesStorage();
-                messagesStorage.a.c(new vg7(messagesStorage, cv1Var.l6, new oq1((byte) 1, this, z2), (byte) 0));
-                return;
-            }
+    @Override // jr7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        int i3;
+        int i4 = nr7.C;
+        if (i == i4 && ((Integer) objArr[10]).intValue() == this.a) {
+            this.b.run();
+            gl.e3(new oq1(this.c, i, i2, objArr, (byte) 0), 50L);
+            i3 = ((e) this.d).currentAccount;
+            nr7.f(i3).n(this, i4);
         }
-        cv1Var.Ga(cv1Var.s4, z);
     }
 }

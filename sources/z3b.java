@@ -1,27 +1,97 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class z3b extends zp4 {
-    public final /* synthetic */ r2a b;
-    public final /* synthetic */ ih2 c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableString;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public z3b(ih2 ih2Var, r2a r2aVar, r2a r2aVar2) {
-        super(r2aVar);
-        this.c = ih2Var;
-        this.b = r2aVar2;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class z3b extends FrameLayout {
+    public final ysb a;
+    public final Drawable b;
+    public final Drawable c;
+    public final TextView d;
+    public final hn e;
+    public SpannableString f;
+    public boolean h;
+    public int n;
+    public final lm r;
+
+    public z3b(Context context, ysb ysbVar) {
+        super(context);
+        this.r = new lm(this, 0L, 500L, q53.h);
+        this.a = ysbVar;
+        Drawable e = m00.e(context, R.drawable.star_small_outline);
+        this.b = e;
+        aub.x(this, e, ctb.h5, ysbVar, PorterDuff.Mode.SRC_IN);
+        this.c = m00.e(context, R.drawable.star_small_inner);
+        setWillNotDraw(false);
+        TextView textView = new TextView(context);
+        this.d = textView;
+        yo8.v(textView, 1, 15.0f);
+        aub.X(textView, ctb.G6, ysbVar);
+        addView(textView, uxe.i(-2.0f, -2.0f, 8388627, 48.0f, 0.0f, 0.0f, 0.0f));
+        hn hnVar = new hn(context, false, false, false);
+        this.e = hnVar;
+        hnVar.setTextSize(gl.M(15.0f));
+        aub.U(hnVar, ctb.z6, ysbVar);
+        hnVar.setGravity(ve6.a0 ? 3 : 5);
+        addView(hnVar, uxe.i(-2.0f, 21.0f, 8388629, 0.0f, 0.0f, 19.0f, 0.0f));
     }
 
-    @Override // zp4, r2a
-    public final q2a e(long j) {
-        q2a e = this.b.e(j);
-        t2a t2aVar = e.a;
-        long j2 = t2aVar.a;
-        long j3 = t2aVar.b;
-        long j4 = this.c.b;
-        t2a t2aVar2 = new t2a(j2, j3 + j4);
-        t2a t2aVar3 = e.b;
-        return new q2a(t2aVar2, new t2a(t2aVar3.a, t2aVar3.b + j4));
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        float e = this.r.e(false, this.n);
+        float f = ve6.a0 ? -1.0f : 1.0f;
+        float M = gl.M(24.0f);
+        float M2 = gl.M(24.0f);
+        float M3 = gl.M(2.5f);
+        float width = ve6.a0 ? (getWidth() - gl.M(19.0f)) - M : gl.M(19.0f);
+        int ceil = (int) Math.ceil(e);
+        while (true) {
+            ceil--;
+            if (ceil < 0) {
+                break;
+            }
+            float i = Utilities.i(e - ceil, 1.0f, 0.0f);
+            float f2 = (((ceil - 1) - (1.0f - i)) * M3 * f) + width;
+            float measuredHeight = (getMeasuredHeight() - M2) / 2.0f;
+            int i2 = (int) f2;
+            int i3 = (int) measuredHeight;
+            int i4 = (int) (f2 + M);
+            int i5 = (int) (measuredHeight + M2);
+            Drawable drawable = this.b;
+            drawable.setBounds(i2, i3, i4, i5);
+            int i6 = (int) (i * 255.0f);
+            drawable.setAlpha(i6);
+            drawable.draw(canvas);
+            Drawable drawable2 = this.c;
+            drawable2.setBounds(i2, i3, i4, i5);
+            drawable2.setAlpha(i6);
+            drawable2.draw(canvas);
+        }
+        if (this.h) {
+            ysb ysbVar = this.a;
+            Paint e2 = ysbVar != null ? ysbVar.e("paintDivider") : null;
+            if (e2 == null) {
+                e2 = ctb.j0;
+            }
+            canvas.drawRect(ve6.a0 ? 0.0f : gl.M(22.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (ve6.a0 ? gl.M(22.0f) : 0), getMeasuredHeight(), e2);
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(48.0f), TLObject.FLAG_30));
     }
 }

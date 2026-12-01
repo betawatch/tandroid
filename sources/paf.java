@@ -1,27 +1,24 @@
 // default package
 
-import java.util.Collection;
-import java.util.Comparator;
-import java.util.SortedSet;
+import java.util.Iterator;
+import java.util.Map;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
 public abstract class paf {
-    public static boolean a(Comparator comparator, Collection collection) {
-        Object obj;
-        comparator.getClass();
-        collection.getClass();
-        if (collection instanceof SortedSet) {
-            obj = ((SortedSet) collection).comparator();
-            if (obj == null) {
-                obj = iud.b;
+    public static final void a(StringBuilder sb, Iterator it, smd smdVar) {
+        if (it.hasNext()) {
+            Map.Entry entry = (Map.Entry) it.next();
+            sb.append(smd.a(entry.getKey()));
+            sb.append(" : ");
+            sb.append(smd.a(entry.getValue()));
+            while (it.hasNext()) {
+                sb.append(",\n  ");
+                Map.Entry entry2 = (Map.Entry) it.next();
+                sb.append(smd.a(entry2.getKey()));
+                sb.append(" : ");
+                sb.append(smd.a(entry2.getValue()));
             }
-        } else {
-            if (!(collection instanceof btd)) {
-                return false;
-            }
-            obj = ((btd) collection).s;
         }
-        return comparator.equals(obj);
     }
 }

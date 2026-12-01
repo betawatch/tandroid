@@ -1,111 +1,549 @@
 // default package
 
-import android.animation.ObjectAnimator;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
+import j$.util.DesugarCollections;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeSet;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public abstract class eo6 extends FrameLayout {
-    public TextView a;
-    public TextView b;
-    public cz0 c;
-    public long d;
+public final class eo6 extends bwd {
+    public final ArrayList a;
+    public TL_iv.RichText b;
+    public final ArrayList c = new ArrayList();
+    public final StringBuilder d = new StringBuilder();
+    public final lo6 e = new lo6(new wff((byte) 20), new tk2((byte) 28));
+    public final ArrayDeque f;
 
-    public final void a(ArrayList arrayList, boolean z) {
-        TextView textView = this.b;
-        cz0 cz0Var = this.c;
-        super.setEnabled(z);
-        TextView textView2 = this.a;
-        if (arrayList != null) {
-            arrayList.add(ObjectAnimator.ofFloat(textView2, "alpha", z ? 1.0f : 0.5f));
-            arrayList.add(ObjectAnimator.ofFloat(cz0Var, "alpha", z ? 1.0f : 0.5f));
-            arrayList.add(ObjectAnimator.ofFloat(textView, "alpha", z ? 1.0f : 0.5f));
-        } else {
-            textView2.setAlpha(z ? 1.0f : 0.5f);
-            cz0Var.setAlpha(z ? 1.0f : 0.5f);
-            textView.setAlpha(z ? 1.0f : 0.5f);
-        }
+    public eo6(ArrayList arrayList, ArrayDeque arrayDeque) {
+        this.a = arrayList;
+        this.f = arrayDeque;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (isEnabled()) {
-            return super.dispatchTouchEvent(motionEvent);
-        }
-        return true;
-    }
-
-    public long getSize() {
-        return this.d;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        canvas.drawLine(xd6.a0 ? 0.0f : hl.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (xd6.a0 ? hl.M(20.0f) : 0), getMeasuredHeight() - 1, xrb.j0);
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (isEnabled()) {
-            return super.onInterceptTouchEvent(motionEvent);
-        }
-        return true;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hl.M(80.0f), TLObject.FLAG_30));
-        setMeasuredDimension(View.MeasureSpec.getSize(i), hl.M(80.0f));
-        int measuredWidth = getMeasuredWidth() - hl.M(42.0f);
-        TextView textView = this.b;
-        textView.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(hl.M(30.0f), TLObject.FLAG_30));
-        this.a.measure(View.MeasureSpec.makeMeasureSpec(b00.d(8.0f, measuredWidth - textView.getMeasuredWidth(), hl.M(10.0f)), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hl.M(30.0f), TLObject.FLAG_30));
-        this.c.measure(tn8.f(20.0f, getMeasuredWidth(), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hl.M(30.0f), TLObject.FLAG_30));
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (isEnabled()) {
-            return super.onTouchEvent(motionEvent);
-        }
-        return true;
-    }
-
-    public void setSize(long j) {
-        float max;
-        float f;
-        float f2;
-        this.d = j;
-        this.b.setText(xd6.a0("AutodownloadSizeLimitUpTo", null, 2131753757, hl.j0(j, false, false)));
-        long j2 = j - 512000;
-        if (j2 < 536576) {
-            f2 = Math.max(0.0f, j2 / 536576.0f) * 0.25f;
-        } else {
-            long j3 = j - 1048576;
-            if (j3 < 9437184) {
-                f2 = (Math.max(0.0f, j3 / 9437184.0f) * 0.25f) + 0.25f;
-            } else {
-                long j4 = j - 10485760;
-                if (j4 < 94371840) {
-                    max = Math.max(0.0f, j4 / 9.437184E7f) * 0.25f;
-                    f = 0.5f;
-                } else {
-                    max = Math.max(0.0f, (j - 104857600) / 1.9922944E9f) * 0.25f;
-                    f = 0.75f;
-                }
-                f2 = max + f;
+    public static void A(ArrayList arrayList, List list, int i) {
+        int size = arrayList.size();
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            if (obj instanceof co6) {
+                list.add(((co6) obj).a);
+            } else if (obj instanceof do6) {
+                C((do6) obj, list, i);
             }
         }
-        this.c.setProgress(Math.min(1.0f, f2));
     }
 
-    public void setText(String str) {
-        this.a.setText(str);
+    public static int B(fm6 fm6Var) {
+        tpb tpbVar;
+        String str;
+        fm6 fm6Var2 = (fm6) fm6Var.c;
+        if (!(fm6Var2 instanceof i28)) {
+            return -1;
+        }
+        fm6 fm6Var3 = (fm6) fm6Var2.c;
+        if (!(fm6Var3 instanceof tpb) || (str = (tpbVar = (tpb) fm6Var3).g) == null) {
+            return -1;
+        }
+        int i = 3;
+        if (str.length() < 3) {
+            return -1;
+        }
+        int i2 = 0;
+        if (str.charAt(0) != '[' || str.charAt(2) != ']') {
+            return -1;
+        }
+        char charAt = str.charAt(1);
+        if (charAt != ' ') {
+            if (charAt != 'x' && charAt != 'X') {
+                return -1;
+            }
+            i2 = 1;
+        }
+        if (str.length() > 3 && str.charAt(3) == ' ') {
+            i = 4;
+        }
+        tpbVar.g = str.substring(i);
+        return i2;
+    }
+
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    public static void C(do6 do6Var, List list, int i) {
+        String str;
+        il5 il5Var = do6Var.a;
+        ArrayList arrayList = do6Var.c;
+        String str2 = il5Var.a;
+        String lowerCase = str2 == null ? "" : str2.toLowerCase();
+        if (i >= 64) {
+            A(arrayList, list, i + 1);
+        }
+        switch (lowerCase.hashCode()) {
+            case -1857640538:
+                if (lowerCase.equals("summary")) {
+                }
+                A(arrayList, list, i + 1);
+                break;
+            case -1268861541:
+                str = "footer";
+                lowerCase.equals(str);
+                A(arrayList, list, i + 1);
+                break;
+            case -1221270899:
+                str = "header";
+                lowerCase.equals(str);
+                A(arrayList, list, i + 1);
+                break;
+            case -732377866:
+                str = "article";
+                lowerCase.equals(str);
+                A(arrayList, list, i + 1);
+                break;
+            case nr7.w1 /* 112 */:
+                str = "p";
+                lowerCase.equals(str);
+                A(arrayList, list, i + 1);
+                break;
+            case 99473:
+                str = "div";
+                lowerCase.equals(str);
+                A(arrayList, list, i + 1);
+                break;
+            case 108835:
+                str = "nav";
+                lowerCase.equals(str);
+                A(arrayList, list, i + 1);
+                break;
+            case 3343801:
+                str = "main";
+                lowerCase.equals(str);
+                A(arrayList, list, i + 1);
+                break;
+            case 93111608:
+                str = "aside";
+                lowerCase.equals(str);
+                A(arrayList, list, i + 1);
+                break;
+            case 1557721666:
+                if (lowerCase.equals("details")) {
+                    TL_iv.pageBlockDetails pageblockdetails = new TL_iv.pageBlockDetails();
+                    Map map = il5Var.c;
+                    int i2 = 0;
+                    pageblockdetails.open = map != null && map.containsKey("open");
+                    pageblockdetails.title = new TL_iv.textEmpty();
+                    ArrayList arrayList2 = new ArrayList();
+                    int size = arrayList.size();
+                    while (i2 < size) {
+                        Object obj = arrayList.get(i2);
+                        i2++;
+                        boolean z = obj instanceof do6;
+                        if (z) {
+                            do6 do6Var2 = (do6) obj;
+                            if ("summary".equalsIgnoreCase(do6Var2.a.a)) {
+                                StringBuilder sb = new StringBuilder();
+                                w(sb, do6Var2.c);
+                                String trim = sb.toString().trim();
+                                pageblockdetails.title = trim.isEmpty() ? new TL_iv.textEmpty() : io6.l(trim);
+                            }
+                        }
+                        if (obj instanceof co6) {
+                            arrayList2.add(((co6) obj).a);
+                        } else if (z) {
+                            C((do6) obj, arrayList2, i + 1);
+                        }
+                    }
+                    pageblockdetails.blocks.addAll(arrayList2);
+                    list.add(pageblockdetails);
+                    break;
+                }
+                A(arrayList, list, i + 1);
+                break;
+            case 1970241253:
+                str = "section";
+                lowerCase.equals(str);
+                A(arrayList, list, i + 1);
+                break;
+            default:
+                A(arrayList, list, i + 1);
+                break;
+        }
+    }
+
+    public static void w(StringBuilder sb, ArrayList arrayList) {
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (obj instanceof co6) {
+                TL_iv.PageBlock pageBlock = ((co6) obj).a;
+                if (pageBlock instanceof TL_iv.pageBlockParagraph) {
+                    if (sb.length() > 0) {
+                        sb.append('\n');
+                    }
+                    sb.append(io6.o(((TL_iv.pageBlockParagraph) pageBlock).text));
+                } else if (pageBlock instanceof TL_iv.pageBlockHeader) {
+                    if (sb.length() > 0) {
+                        sb.append('\n');
+                    }
+                    sb.append(io6.o(((TL_iv.pageBlockHeader) pageBlock).text));
+                } else if (pageBlock instanceof TL_iv.pageBlockSubheader) {
+                    if (sb.length() > 0) {
+                        sb.append('\n');
+                    }
+                    sb.append(io6.o(((TL_iv.pageBlockSubheader) pageBlock).text));
+                }
+            } else if (obj instanceof do6) {
+                w(sb, ((do6) obj).c);
+            }
+        }
+    }
+
+    public static void z(ArrayList arrayList, List list) {
+        Iterator it = list.iterator();
+        while (it.hasNext()) {
+            il5 il5Var = (il5) it.next();
+            arrayList.add(il5Var);
+            ArrayList arrayList2 = il5Var.f;
+            z(arrayList, arrayList2 == null ? Collections.EMPTY_LIST : DesugarCollections.unmodifiableList(arrayList2));
+        }
+    }
+
+    @Override // bwd
+    public final void a(uk0 uk0Var) {
+        for (TL_iv.RichText richText : io6.p(io6.n(uk0Var, null))) {
+            TL_iv.pageBlockBlockquote pageblockblockquote = new TL_iv.pageBlockBlockquote();
+            pageblockblockquote.text = richText;
+            pageblockblockquote.caption = new TL_iv.textEmpty();
+            x(pageblockblockquote);
+        }
+    }
+
+    @Override // bwd
+    public final void b(s11 s11Var) {
+        TL_iv.pageBlockList pageblocklist = new TL_iv.pageBlockList();
+        for (fm6 fm6Var = (fm6) s11Var.c; fm6Var != null; fm6Var = (fm6) fm6Var.f) {
+            if (fm6Var instanceof na6) {
+                int B = B(fm6Var);
+                TL_iv.TL_pageListItemText tL_pageListItemText = new TL_iv.TL_pageListItemText();
+                if (B >= 0) {
+                    tL_pageListItemText.checkbox = true;
+                    tL_pageListItemText.checked = B == 1;
+                }
+                tL_pageListItemText.text = io6.b(io6.n(fm6Var, pageblocklist));
+                pageblocklist.items.add(tL_pageListItemText);
+            }
+        }
+        x(pageblocklist);
+    }
+
+    @Override // bwd
+    public final void f(mc4 mc4Var) {
+        TL_iv.pageBlockPreformatted pageblockpreformatted = new TL_iv.pageBlockPreformatted();
+        pageblockpreformatted.text = io6.b(io6.l(mc4Var.k));
+        String str = mc4Var.j;
+        if (str == null) {
+            str = "";
+        }
+        pageblockpreformatted.language = str;
+        x(pageblockpreformatted);
+    }
+
+    @Override // bwd
+    public final void g(oi5 oi5Var) {
+        TL_iv.RichText b = io6.b(io6.n(oi5Var, null));
+        if (this.c.isEmpty()) {
+            this.b = b;
+        }
+        switch (oi5Var.g) {
+            case 1:
+                TL_iv.pageBlockHeading1 pageblockheading1 = new TL_iv.pageBlockHeading1();
+                pageblockheading1.text = b;
+                x(pageblockheading1);
+                break;
+            case 2:
+                TL_iv.pageBlockHeading2 pageblockheading2 = new TL_iv.pageBlockHeading2();
+                pageblockheading2.text = b;
+                x(pageblockheading2);
+                break;
+            case 3:
+                TL_iv.pageBlockHeading3 pageblockheading3 = new TL_iv.pageBlockHeading3();
+                pageblockheading3.text = b;
+                x(pageblockheading3);
+                break;
+            case 4:
+                TL_iv.pageBlockHeading4 pageblockheading4 = new TL_iv.pageBlockHeading4();
+                pageblockheading4.text = b;
+                x(pageblockheading4);
+                break;
+            case 5:
+                TL_iv.pageBlockHeading5 pageblockheading5 = new TL_iv.pageBlockHeading5();
+                pageblockheading5.text = b;
+                x(pageblockheading5);
+                break;
+            case 6:
+                TL_iv.pageBlockHeading6 pageblockheading6 = new TL_iv.pageBlockHeading6();
+                pageblockheading6.text = b;
+                x(pageblockheading6);
+                break;
+            default:
+                TL_iv.pageBlockHeader pageblockheader = new TL_iv.pageBlockHeader();
+                pageblockheader.text = b;
+                x(pageblockheader);
+                break;
+        }
+    }
+
+    @Override // bwd
+    public final void h(fl5 fl5Var) {
+        StringBuilder sb = this.d;
+        String str = fl5Var.g;
+        if (str == null) {
+            return;
+        }
+        try {
+            this.e.b(sb, str);
+        } catch (Throwable th) {
+            ae4.g(th, true);
+            sb.append(str);
+        }
+    }
+
+    @Override // bwd
+    public final void j(ks5 ks5Var) {
+        TL_iv.pageBlockPreformatted pageblockpreformatted = new TL_iv.pageBlockPreformatted();
+        pageblockpreformatted.text = io6.b(io6.l(ks5Var.g));
+        pageblockpreformatted.language = "";
+        x(pageblockpreformatted);
+    }
+
+    @Override // bwd
+    public final void k(ga6 ga6Var) {
+        if (!(ga6Var instanceof cnb)) {
+            if (!(ga6Var instanceof wx5)) {
+                v(ga6Var);
+                return;
+            }
+            TL_iv.PageBlock pageblockparagraph = new TL_iv.pageBlockParagraph();
+            pageblockparagraph.text = io6.h(((wx5) ga6Var).g);
+            x(pageblockparagraph);
+            return;
+        }
+        TL_iv.pageBlockTable pageblocktable = new TL_iv.pageBlockTable();
+        pageblocktable.bordered = true;
+        pageblocktable.title = new TL_iv.textEmpty();
+        for (fm6 fm6Var = (fm6) ((cnb) ga6Var).c; fm6Var != null; fm6Var = (fm6) fm6Var.f) {
+            boolean z = fm6Var instanceof nnb;
+            if (z || (fm6Var instanceof enb)) {
+                for (fm6 fm6Var2 = (fm6) fm6Var.c; fm6Var2 != null; fm6Var2 = (fm6) fm6Var2.f) {
+                    if (fm6Var2 instanceof eob) {
+                        ArrayList<TL_iv.pageTableRow> arrayList = pageblocktable.rows;
+                        TL_iv.pageTableRow pagetablerow = new TL_iv.pageTableRow();
+                        for (fm6 fm6Var3 = (fm6) ((eob) fm6Var2).c; fm6Var3 != null; fm6Var3 = (fm6) fm6Var3.f) {
+                            if (fm6Var3 instanceof lnb) {
+                                ArrayList<TL_iv.pageTableCell> arrayList2 = pagetablerow.cells;
+                                lnb lnbVar = (lnb) fm6Var3;
+                                TL_iv.pageTableCell pagetablecell = new TL_iv.pageTableCell();
+                                pagetablecell.header = z || lnbVar.g;
+                                jnb jnbVar = lnbVar.h;
+                                if (jnbVar == jnb.b) {
+                                    pagetablecell.align_center = true;
+                                } else if (jnbVar == jnb.c) {
+                                    pagetablecell.align_right = true;
+                                }
+                                pagetablecell.text = io6.b(io6.n(lnbVar, null));
+                                pagetablecell.flags |= 128;
+                                arrayList2.add(pagetablecell);
+                            }
+                        }
+                        arrayList.add(pagetablerow);
+                    }
+                }
+            }
+        }
+        x(pageblocktable);
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:11:0x003e  */
+    @Override // bwd
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void m(ky7 ky7Var) {
+        String valueOf;
+        int B;
+        TL_iv.pageBlockOrderedList pageblockorderedlist = new TL_iv.pageBlockOrderedList();
+        boolean z = ((sk0) ((fm6) ky7Var.b)) instanceof pq3;
+        int i = ky7Var.g;
+        for (fm6 fm6Var = (fm6) ky7Var.c; fm6Var != null; fm6Var = (fm6) fm6Var.f) {
+            if (fm6Var instanceof na6) {
+                if (z) {
+                    ArrayDeque arrayDeque = this.f;
+                    if (!arrayDeque.isEmpty()) {
+                        valueOf = (String) arrayDeque.poll();
+                        B = B(fm6Var);
+                        TL_iv.TL_pageListOrderedItemText tL_pageListOrderedItemText = new TL_iv.TL_pageListOrderedItemText();
+                        if (B >= 0) {
+                            tL_pageListOrderedItemText.checkbox = true;
+                            tL_pageListOrderedItemText.checked = B == 1;
+                        }
+                        tL_pageListOrderedItemText.num = valueOf;
+                        tL_pageListOrderedItemText.text = io6.b(io6.n(fm6Var, pageblockorderedlist));
+                        pageblockorderedlist.items.add(tL_pageListOrderedItemText);
+                    }
+                }
+                valueOf = String.valueOf(i);
+                i++;
+                B = B(fm6Var);
+                TL_iv.TL_pageListOrderedItemText tL_pageListOrderedItemText2 = new TL_iv.TL_pageListOrderedItemText();
+                if (B >= 0) {
+                }
+                tL_pageListOrderedItemText2.num = valueOf;
+                tL_pageListOrderedItemText2.text = io6.b(io6.n(fm6Var, pageblockorderedlist));
+                pageblockorderedlist.items.add(tL_pageListOrderedItemText2);
+            }
+        }
+        x(pageblockorderedlist);
+    }
+
+    @Override // bwd
+    public final void n(i28 i28Var) {
+        for (TL_iv.RichText richText : io6.p(io6.n(i28Var, null))) {
+            TL_iv.pageBlockParagraph pageblockparagraph = new TL_iv.pageBlockParagraph();
+            pageblockparagraph.text = richText;
+            x(pageblockparagraph);
+        }
+    }
+
+    @Override // bwd
+    public final void p(lsb lsbVar) {
+        x(new TL_iv.pageBlockDivider());
+    }
+
+    public final void x(TL_iv.PageBlock pageBlock) {
+        StringBuilder sb = this.d;
+        int length = sb.length();
+        sb.append((char) 1);
+        sb.length();
+        this.c.add(new co6(length, pageBlock));
+    }
+
+    public final void y() {
+        StringBuilder sb = this.d;
+        ArrayList arrayList = new ArrayList();
+        try {
+            lo6 lo6Var = this.e;
+            int length = sb.length();
+            il5 il5Var = lo6Var.b;
+            while (true) {
+                il5 il5Var2 = il5Var.e;
+                if (il5Var2 == null) {
+                    break;
+                } else {
+                    il5Var = il5Var2;
+                }
+            }
+            if (length > -1) {
+                il5Var.b(length);
+            }
+            ArrayList arrayList2 = il5Var.f;
+            List unmodifiableList = arrayList2 == null ? Collections.EMPTY_LIST : DesugarCollections.unmodifiableList(arrayList2);
+            if (unmodifiableList.size() > 0) {
+                arrayList.addAll(unmodifiableList);
+            } else {
+                arrayList.addAll(Collections.EMPTY_LIST);
+            }
+            lo6Var.b = new il5("", 0, Collections.EMPTY_MAP, null);
+        } catch (Throwable th) {
+            ae4.g(th, true);
+        }
+        ArrayList arrayList3 = new ArrayList();
+        z(arrayList3, arrayList);
+        HashMap hashMap = new HashMap();
+        ArrayList arrayList4 = this.c;
+        int size = arrayList4.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList4.get(i);
+            i++;
+            co6 co6Var = (co6) obj;
+            hashMap.put(Integer.valueOf(co6Var.b), co6Var);
+        }
+        TreeSet treeSet = new TreeSet();
+        treeSet.add(0);
+        treeSet.add(Integer.valueOf(sb.length()));
+        for (Integer num : hashMap.keySet()) {
+            treeSet.add(num);
+            treeSet.add(Integer.valueOf(num.intValue() + 1));
+        }
+        int size2 = arrayList3.size();
+        int i2 = 0;
+        while (i2 < size2) {
+            Object obj2 = arrayList3.get(i2);
+            i2++;
+            il5 il5Var3 = (il5) obj2;
+            treeSet.add(Integer.valueOf(il5Var3.b));
+            treeSet.add(Integer.valueOf(il5Var3.d));
+        }
+        ArrayList arrayList5 = new ArrayList();
+        Iterator it = treeSet.iterator();
+        Integer num2 = null;
+        while (it.hasNext()) {
+            Integer num3 = (Integer) it.next();
+            if (num2 != null && num3.intValue() > num2.intValue()) {
+                int intValue = num2.intValue();
+                int intValue2 = num3.intValue();
+                if (intValue2 - intValue == 1 && hashMap.containsKey(num2)) {
+                    arrayList5.add((co6) hashMap.get(num2));
+                } else {
+                    String trim = sb.substring(intValue, intValue2).trim();
+                    if (!trim.isEmpty()) {
+                        TL_iv.pageBlockParagraph pageblockparagraph = new TL_iv.pageBlockParagraph();
+                        pageblockparagraph.text = io6.b(io6.l(trim));
+                        arrayList5.add(new co6(intValue, pageblockparagraph));
+                    }
+                }
+            }
+            num2 = num3;
+        }
+        Collections.sort(arrayList3, new jc6((byte) 2));
+        do6 do6Var = new do6(null, ConnectionsManager.DEFAULT_DATACENTER_ID);
+        ArrayDeque arrayDeque = new ArrayDeque();
+        arrayDeque.push(do6Var);
+        int size3 = arrayList5.size();
+        int i3 = 0;
+        int i4 = 0;
+        while (i4 < size3) {
+            Object obj3 = arrayList5.get(i4);
+            i4++;
+            co6 co6Var2 = (co6) obj3;
+            while (i3 < arrayList3.size() && ((il5) arrayList3.get(i3)).b <= co6Var2.b) {
+                int i5 = i3 + 1;
+                il5 il5Var4 = (il5) arrayList3.get(i3);
+                int i6 = il5Var4.d;
+                int i7 = il5Var4.b;
+                if (i6 >= co6Var2.b) {
+                    while (arrayDeque.peek() != do6Var && ((do6) arrayDeque.peek()).b <= i7) {
+                        arrayDeque.pop();
+                    }
+                    do6 do6Var2 = new do6(il5Var4, il5Var4.d);
+                    ((do6) arrayDeque.peek()).c.add(do6Var2);
+                    arrayDeque.push(do6Var2);
+                }
+                i3 = i5;
+            }
+            while (arrayDeque.peek() != do6Var && ((do6) arrayDeque.peek()).b <= co6Var2.b) {
+                arrayDeque.pop();
+            }
+            TL_iv.PageBlock pageBlock = co6Var2.a;
+            ((do6) arrayDeque.peek()).c.add(co6Var2);
+        }
+        A(do6Var.c, this.a, 0);
     }
 }

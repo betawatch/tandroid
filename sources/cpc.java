@@ -1,35 +1,136 @@
 // default package
 
 import android.animation.ValueAnimator;
-import android.view.WindowManager;
+import android.content.SharedPreferences;
+import android.view.animation.LinearInterpolator;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class cpc implements ValueAnimator.AnimatorUpdateListener {
+public final /* synthetic */ class cpc implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ fpc b;
+    public final /* synthetic */ spc b;
 
-    public /* synthetic */ cpc(fpc fpcVar, byte b) {
+    public /* synthetic */ cpc(spc spcVar, byte b) {
         this.a = b;
-        this.b = fpcVar;
+        this.b = spcVar;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        fpc fpcVar = this.b;
+        spc spcVar = this.b;
         switch (b) {
             case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                WindowManager.LayoutParams layoutParams = fpcVar.d;
-                layoutParams.x = (int) floatValue;
-                hl.O3(fpcVar.c, fpcVar.a, layoutParams);
+                spcVar.u0.b();
+                break;
+            case 1:
+                spcVar.u0.b();
+                break;
+            case 2:
+                spcVar.u0.b();
+                break;
+            case 3:
+                zoc zocVar = spcVar.a0;
+                zocVar.d0 = false;
+                zocVar.invalidate();
+                break;
+            case 4:
+                spcVar.u0.b();
+                break;
+            case 5:
+                spcVar.q0 = spcVar.p0;
+                spcVar.y();
+                break;
+            case 6:
+                spcVar.s();
+                break;
+            case 7:
+                int[] iArr = new int[2];
+                spcVar.f0.getLocationOnScreen(iArr);
+                int i = iArr[0];
+                int i2 = iArr[1];
+                spcVar.e.getLocationOnScreen(iArr);
+                spcVar.e.setTranslationX(gl.M(42.0f) + (i - iArr[0]));
+                spcVar.e.setTranslationY(gl.M(44.0f) + (i2 - iArr[1]));
+                spcVar.h.getLocationOnScreen(iArr);
+                spcVar.h.setTranslationX(gl.M(42.0f) + (i - iArr[0]));
+                spcVar.h.setTranslationY(gl.M(44.0f) + (i2 - iArr[1]));
+                spcVar.f.getLocationOnScreen(iArr);
+                spcVar.f.setTranslationX(gl.M(42.0f) + (i - iArr[0]));
+                spcVar.f.setTranslationY(gl.M(44.0f) + (i2 - iArr[1]));
+                spcVar.n.getLocationOnScreen(iArr);
+                spcVar.n.setTranslationX((((spcVar.f0.getWidth() + i) - iArr[0]) - gl.M(49.0f)) - gl.M(60.0f));
+                spcVar.n.setTranslationY(gl.M(44.0f) + (i2 - iArr[1]));
+                spcVar.n.setAlpha(1.0f);
+                spcVar.e.setAlpha(1.0f);
+                spcVar.h.setAlpha(1.0f);
+                spcVar.f.setAlpha(1.0f);
+                spcVar.n.animate().setStartDelay(0L).translationY(0.0f).setInterpolator(new LinearInterpolator()).translationX(0.0f).setDuration(200L).start();
+                spcVar.e.animate().setStartDelay(0L).translationY(0.0f).setInterpolator(new LinearInterpolator()).translationX(0.0f).setDuration(200L).start();
+                spcVar.h.animate().setStartDelay(0L).translationY(0.0f).setInterpolator(new LinearInterpolator()).translationX(0.0f).setDuration(200L).start();
+                spcVar.f.animate().setStartDelay(0L).translationY(0.0f).setInterpolator(new LinearInterpolator()).translationX(0.0f).setDuration(200L).start();
+                break;
+            case 8:
+                spcVar.u0.b();
+                break;
+            case 9:
+                int i3 = vja.b1;
+                if (i3 < 2) {
+                    vja.b1 = i3 + 1;
+                    SharedPreferences.Editor edit = fg7.e1().edit();
+                    edit.putInt("callEncryptionHintDisplayedCount", vja.b1);
+                    edit.apply();
+                    spcVar.O0.setTranslationY(spcVar.O.getY() + gl.M(36.0f));
+                    spcVar.O0.w();
+                    break;
+                }
+                break;
+            case 10:
+                spcVar.u0.b();
+                break;
+            case 11:
+                spcVar.u0.setAlpha(1.0f);
+                spcVar.u0.invalidate();
+                ValueAnimator a = spcVar.a(true);
+                spcVar.I.setAlpha(0.0f);
+                spcVar.J.setAlpha(0.0f);
+                spcVar.O.setAlpha(0.0f);
+                spcVar.Y.setAlpha(0.0f);
+                spcVar.j0.setAlpha(0.0f);
+                spcVar.h0.setAlpha(0.0f);
+                spcVar.i0.setAlpha(0.0f);
+                spcVar.L.setAlpha(0.0f);
+                spcVar.M0.setAlpha(0.0f);
+                spcVar.Z.c0 = true;
+                gl.e3(new roc(spcVar, a, (byte) 4), 32L);
+                break;
+            case 12:
+                spcVar.R0 = false;
+                dsc dscVar = spcVar.N0;
+                boolean z = dscVar != null && dscVar.W;
+                if (spcVar.z0 && spcVar.x0 && !spcVar.C0 && !z) {
+                    spcVar.K0 = System.currentTimeMillis();
+                    spcVar.r(false);
+                    spcVar.q0 = spcVar.p0;
+                    spcVar.y();
+                    break;
+                }
+                break;
+            case 13:
+                if (spcVar.p0 == 3) {
+                    spcVar.E.b(true, false);
+                    csc cscVar = spcVar.w;
+                    if (!cscVar.S) {
+                        cscVar.S = true;
+                        break;
+                    }
+                }
                 break;
             default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                WindowManager.LayoutParams layoutParams2 = fpcVar.d;
-                layoutParams2.y = (int) floatValue2;
-                hl.O3(fpcVar.c, fpcVar.a, layoutParams2);
+                if (!spcVar.G0 && !spcVar.E0) {
+                    spcVar.g();
+                    break;
+                }
                 break;
         }
     }

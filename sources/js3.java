@@ -1,145 +1,87 @@
 // default package
 
-import android.util.Log;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
-import com.google.firebase.concurrent.ExecutorsRegistrar;
-import java.io.IOException;
-import java.util.concurrent.ScheduledExecutorService;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-import org.webrtc.DtmfSender;
-import org.webrtc.EglThread;
-import org.webrtc.JniCommon;
-import org.webrtc.NativeLifecycleLock;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.NinePatchDrawable;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class js3 implements NativeLifecycleLock.NativeDisposer, NativeLifecycleLock.NativePointerCallable, EglThread.ReleaseMonitor, tt4, fw4, Vector.TLDeserializer, w6c, dr2, ha6, ia6, fd, Continuation {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public abstract class js3 {
+    public static final Rect a = new Rect();
 
-    public /* synthetic */ js3(byte b) {
-        this.a = b;
+    public static void a(Canvas canvas, Drawable drawable, float f, float f2, float f3) {
+        float O = f - gl.O(36.0f);
+        float O2 = f2 - gl.O(36.0f);
+        float O3 = f3 / gl.O(72.0f);
+        d(drawable, gl.O(9.66f) + O, gl.O(4.66f) + O2, 53);
+        canvas.save();
+        canvas.scale(O3, O3, f, f2);
+        drawable.draw(canvas);
+        canvas.restore();
     }
 
-    public static /* synthetic */ void d(Object obj, String str) {
-        throw new IOException(str + obj);
+    public static void b(Canvas canvas, Drawable drawable, float f) {
+        if (drawable == null || f == 0.0f) {
+            return;
+        }
+        if (f == 1.0f) {
+            drawable.draw(canvas);
+            return;
+        }
+        canvas.save();
+        canvas.scale(f, f, drawable.getBounds().exactCenterX(), drawable.getBounds().exactCenterY());
+        drawable.draw(canvas);
+        canvas.restore();
     }
 
-    public static /* synthetic */ void e(String str) {
-        throw new IOException(str);
+    public static void c(Rect rect, float f, float f2, int i, int i2, int i3) {
+        int i4 = i3 & 7;
+        int round = i4 != 3 ? i4 != 5 ? Math.round(f - (i / 2.0f)) : Math.round(f - i) : Math.round(f);
+        int i5 = i3 & nr7.w1;
+        int round2 = i5 != 48 ? i5 != 80 ? Math.round(f2 - (i2 / 2.0f)) : Math.round(f2 - i2) : Math.round(f2);
+        rect.set(round, round2, i + round, i2 + round2);
     }
 
-    public static /* synthetic */ void f(String str, Throwable th) {
-        throw new IllegalStateException(str, th);
+    public static void d(Drawable drawable, float f, float f2, int i) {
+        if (drawable == null) {
+            return;
+        }
+        e(drawable, f, f2, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight(), i);
     }
 
-    public static /* synthetic */ void g(String str) {
-        throw new IndexOutOfBoundsException(str);
-    }
-
-    @Override // ia6
-    public final void a(Object obj, ml4 ml4Var) {
-        ((lj8) obj).c(new kj8(ml4Var));
-    }
-
-    @Override // w6c
-    public final Object apply(Object obj) {
-        nda ndaVar = (nda) obj;
-        String R = oda.b.R(ndaVar);
-        R.getClass();
-        ndaVar.getClass();
-        Log.d("FirebaseSessions", "Session Event Type: SESSION_START");
-        byte[] bytes = R.getBytes(mk1.a);
-        bytes.getClass();
-        return bytes;
-    }
-
-    @Override // tt4
-    public final w21 b(e31 e31Var) {
-        return e31Var.k(false);
-    }
-
-    @Override // dr2
-    public final Object b0(km2 km2Var) {
-        switch (this.a) {
-            case 12:
-                return (ScheduledExecutorService) ExecutorsRegistrar.a.get();
-            case 13:
-                return (ScheduledExecutorService) ExecutorsRegistrar.c.get();
-            case 14:
-                return (ScheduledExecutorService) ExecutorsRegistrar.b.get();
-            default:
-                n46 n46Var = ExecutorsRegistrar.a;
-                return kcc.a;
+    public static void e(Drawable drawable, float f, float f2, int i, int i2, int i3) {
+        if (drawable != null) {
+            Rect rect = a;
+            c(rect, f, f2, i, i2, i3);
+            drawable.setBounds(rect);
         }
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        Integer lambda$interToneGap$4;
-        lambda$interToneGap$4 = DtmfSender.lambda$interToneGap$4(j);
-        return lambda$interToneGap$4;
-    }
-
-    @Override // org.telegram.tgnet.Vector.TLDeserializer
-    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.MessageReplyHeader.TLdeserialize(inputSerializedData, i, z);
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativeDisposer
-    public final void dispose(long j) {
-        JniCommon.nativeReleaseRef(j);
-    }
-
-    @Override // ha6
-    public final void invoke(Object obj) {
-        lj8 lj8Var = (lj8) obj;
-        switch (this.a) {
-            case 17:
-                lj8Var.F(new p64(2, new jq2("Player release timed out."), 1003));
-                break;
-            default:
-                lj8Var.onRenderedFirstFrame();
-                break;
+    public static void f(ImageReceiver imageReceiver, float f, float f2, int i, int i2) {
+        if (imageReceiver != null) {
+            Rect rect = a;
+            c(rect, f, f2, i, i2, 17);
+            imageReceiver.j0(rect);
         }
     }
 
-    @Override // fw4
-    public final Object k(Object obj) {
-        int i = a34.U2;
-        return 0;
-    }
-
-    @Override // org.webrtc.EglThread.ReleaseMonitor
-    public final boolean onRelease(EglThread eglThread) {
-        boolean lambda$create$1;
-        lambda$create$1 = EglThread.lambda$create$1(eglThread);
-        return lambda$create$1;
-    }
-
-    @Override // com.google.android.gms.tasks.Continuation
-    public final Object then(Task task) {
-        int i;
-        switch (this.a) {
-            case 21:
-                i = 403;
-                break;
-            default:
-                i = -1;
-                break;
+    public static void g(Drawable drawable, int i, int i2, int i3, int i4) {
+        Rect rect = a;
+        if (drawable.getPadding(rect)) {
+            drawable.setBounds(i - rect.left, i2 - rect.top, i3 + rect.right, i4 + rect.bottom);
+        } else {
+            drawable.setBounds(i, i2, i3, i4);
         }
-        return Integer.valueOf(i);
     }
 
-    @Override // fd
-    public final void u(id idVar, int i) {
-        idVar.dismiss();
-    }
-
-    public /* synthetic */ js3(Object obj, byte b) {
-        this.a = b;
+    public static void h(NinePatchDrawable ninePatchDrawable, Rect rect) {
+        Rect rect2 = a;
+        if (ninePatchDrawable.getPadding(rect2)) {
+            ninePatchDrawable.setBounds(rect.left - rect2.left, rect.top - rect2.top, rect.right + rect2.right, rect.bottom + rect2.bottom);
+        } else {
+            ninePatchDrawable.setBounds(rect);
+        }
     }
 }

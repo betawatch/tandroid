@@ -1,34 +1,68 @@
 // default package
 
-import android.graphics.drawable.ShapeDrawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
+import java.io.File;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class j8b extends FrameLayout implements qrb {
-    public trb a;
-    public ShapeDrawable b;
-    public View c;
+public final class j8b {
+    public String a;
+    public String b;
+    public String c;
+    public CharSequence d;
+    public TLRPC.TL_inputStickerSetItem e;
+    public TLRPC.TL_messageMediaDocument f;
+    public TLRPC.InputFile g;
+    public boolean h;
+    public long i;
+    public TLRPC.StickerSet j;
+    public TLRPC.Document k;
+    public String l;
+    public c m;
+    public gy1 n;
+    public boolean o;
+    public ArrayList p;
+    public ArrayList q;
+    public a87 r;
+    public sjc s;
+    public float t;
+    public float u;
 
-    @Override // qrb
-    public final void updateColors() {
-        try {
-            ShapeDrawable shapeDrawable = this.b;
-            if (shapeDrawable != null) {
-                xrb.A1(xrb.p1(0.12f, xrb.v0(xrb.Ef, this.a)), shapeDrawable);
-                View view = this.c;
-                if (view != null) {
-                    view.invalidate();
-                }
+    public final void a() {
+        ArrayList arrayList = this.q;
+        ArrayList arrayList2 = this.p;
+        int size = arrayList2.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList2.get(i2);
+            i2++;
+            try {
+                ((File) obj).delete();
+            } catch (Exception e) {
+                ae4.g(e, true);
             }
-        } catch (Exception e) {
-            ed4.g(e, true);
         }
+        arrayList2.clear();
+        int size2 = arrayList.size();
+        while (i < size2) {
+            Object obj2 = arrayList.get(i);
+            i++;
+            try {
+                ((File) obj2).delete();
+            } catch (Exception e2) {
+                ae4.g(e2, true);
+            }
+        }
+        arrayList.clear();
     }
 
-    @Override // qrb
-    public final void addColorKeys(HashSet hashSet) {
+    public final float b() {
+        float f = this.m == null ? 0.9f : 1.0f;
+        if (this.s == null) {
+            return f * this.u;
+        }
+        return nsb.A(this.u, 0.5f, this.t * 0.5f, f);
     }
 }

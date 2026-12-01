@@ -5,7 +5,7 @@ import android.animation.AnimatorListenerAdapter;
 import android.animation.AnimatorSet;
 import org.telegram.ui.Components.ThemeEditorView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
 public final class x extends AnimatorListenerAdapter {
     public final /* synthetic */ boolean a;
@@ -18,7 +18,7 @@ public final class x extends AnimatorListenerAdapter {
 
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationCancel(Animator animator) {
-        AnimatorSet[] animatorSetArr = this.b.w1;
+        AnimatorSet[] animatorSetArr = this.b.s1;
         AnimatorSet animatorSet = animatorSetArr[0];
         if (animatorSet == null || !animatorSet.equals(animator)) {
             return;
@@ -29,13 +29,13 @@ public final class x extends AnimatorListenerAdapter {
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationEnd(Animator animator) {
         ThemeEditorView.EditorAlert editorAlert = this.b;
-        AnimatorSet[] animatorSetArr = editorAlert.w1;
+        AnimatorSet[] animatorSetArr = editorAlert.s1;
         AnimatorSet animatorSet = animatorSetArr[0];
         if (animatorSet == null || !animatorSet.equals(animator)) {
             return;
         }
         if (!this.a) {
-            editorAlert.v1[0].setVisibility(4);
+            editorAlert.r1[0].setVisibility(4);
         }
         animatorSetArr[0] = null;
     }

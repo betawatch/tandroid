@@ -1,46 +1,29 @@
 // default package
 
-import android.app.Application;
-import java.lang.reflect.Constructor;
-import java.lang.reflect.InvocationTargetException;
-import java.util.Arrays;
-import java.util.List;
+import java.nio.ByteBuffer;
+import java.nio.channels.WritableByteChannel;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class ox9 {
-    public static final List a = dm2.b(Application.class, fx9.class);
-    public static final List b = dm2.a(fx9.class);
-
-    public static final Constructor a(Class cls, List list) {
-        list.getClass();
-        Constructor<?>[] constructors = cls.getConstructors();
-        constructors.getClass();
-        for (Constructor<?> constructor : constructors) {
-            Class<?>[] parameterTypes = constructor.getParameterTypes();
-            parameterTypes.getClass();
-            List h = ss.h(parameterTypes);
-            if (list.equals(h)) {
-                return constructor;
-            }
-            if (list.size() == h.size() && h.containsAll(list)) {
-                throw new UnsupportedOperationException("Class " + cls.getSimpleName() + " must have parameters in the proper order: " + list);
-            }
-        }
-        return null;
+public final class ox9 extends b2 {
+    public ox9() {
+        super("stsd");
     }
 
-    public static final mlc b(Class cls, Constructor constructor, Object... objArr) {
-        try {
-            return (mlc) constructor.newInstance(Arrays.copyOf(objArr, objArr.length));
-        } catch (IllegalAccessException e) {
-            bv9.g("Failed to access ", cls, e);
-            return null;
-        } catch (InstantiationException e2) {
-            throw new RuntimeException("A " + cls + " cannot be instantiated.", e2);
-        } catch (InvocationTargetException e3) {
-            fhc.g("An exception happened in constructor of " + cls, e3.getCause());
-            return null;
-        }
+    @Override // b2, cz0
+    public final void getBox(WritableByteChannel writableByteChannel) {
+        writableByteChannel.write(d());
+        ByteBuffer allocate = ByteBuffer.allocate(8);
+        yve.f(0, allocate);
+        yve.e(0, allocate);
+        allocate.putInt(this.b.size());
+        writableByteChannel.write((ByteBuffer) allocate.rewind());
+        c(writableByteChannel);
+    }
+
+    @Override // b2, cz0
+    public final long getSize() {
+        long b = b();
+        return 8 + b + (b + 16 >= 4294967296L ? 16 : 8);
     }
 }

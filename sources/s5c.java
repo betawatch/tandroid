@@ -1,69 +1,60 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import android.content.Context;
+import com.google.firebase.messaging.FirebaseMessaging;
+import java.lang.ref.WeakReference;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.ui.Wallet.WalletEngine2;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class s5c {
-    public static final s5c d = new s5c(new r5c[0]);
-    public static final String e;
-    public final int a;
-    public final yc9 b;
-    public int c;
+public final /* synthetic */ class s5c implements Callable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object g;
 
-    static {
-        String str = egc.a;
-        e = "0";
+    public /* synthetic */ s5c(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, Object obj6, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
+        this.f = obj5;
+        this.g = obj6;
     }
 
-    public s5c(r5c... r5cVarArr) {
-        yc9 r = sq5.r(r5cVarArr);
-        this.b = r;
-        this.a = r5cVarArr.length;
-        int i = 0;
-        while (i < r.d) {
-            int i2 = i + 1;
-            for (int i3 = i2; i3 < r.d; i3++) {
-                if (((r5c) r.get(i)).equals(r.get(i3))) {
-                    xjd.d("TrackGroupArray", "", new IllegalArgumentException("Multiple identical TrackGroups added to one TrackGroupArray."));
+    @Override // java.util.concurrent.Callable
+    public final Object call() {
+        r5c r5cVar;
+        Void lambda$emulateSendNFT$23;
+        switch (this.a) {
+            case 0:
+                Context context = (Context) this.b;
+                ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = (ScheduledThreadPoolExecutor) this.c;
+                fj7 fj7Var = (fj7) this.d;
+                ik4 ik4Var = (ik4) this.e;
+                FirebaseMessaging firebaseMessaging = (FirebaseMessaging) this.f;
+                rk4 rk4Var = (rk4) this.g;
+                synchronized (r5c.class) {
+                    WeakReference weakReference = r5c.d;
+                    r5cVar = weakReference != null ? (r5c) weakReference.get() : null;
+                    if (r5cVar == null) {
+                        r5c r5cVar2 = new r5c(context.getSharedPreferences("com.google.android.gms.appid", 0), scheduledThreadPoolExecutor);
+                        r5cVar2.b();
+                        r5c.d = new WeakReference(r5cVar2);
+                        r5cVar = r5cVar2;
+                    }
                 }
-            }
-            i = i2;
+                return new t5c(fj7Var, r5cVar, new gs9(ik4Var, firebaseMessaging, rk4Var), context, scheduledThreadPoolExecutor);
+            default:
+                lambda$emulateSendNFT$23 = ((WalletEngine2) this.b).lambda$emulateSendNFT$23((AtomicBoolean) this.c, (String) this.d, (String) this.e, (String) this.f, (lhc) this.g);
+                return lambda$emulateSendNFT$23;
         }
-    }
-
-    public final r5c a(int i) {
-        return (r5c) this.b.get(i);
-    }
-
-    public final int b(r5c r5cVar) {
-        int indexOf = this.b.indexOf(r5cVar);
-        if (indexOf >= 0) {
-            return indexOf;
-        }
-        return -1;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || s5c.class != obj.getClass()) {
-            return false;
-        }
-        s5c s5cVar = (s5c) obj;
-        return this.a == s5cVar.a && this.b.equals(s5cVar.b);
-    }
-
-    public final int hashCode() {
-        int i = this.c;
-        if (i != 0) {
-            return i;
-        }
-        int hashCode = this.b.hashCode();
-        this.c = hashCode;
-        return hashCode;
-    }
-
-    public final String toString() {
-        return this.b.toString();
     }
 }

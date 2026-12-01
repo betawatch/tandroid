@@ -1,59 +1,56 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_payments;
+import android.content.Context;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class it0 {
-    public final int a;
-    public final long b;
-    public int c;
-    public boolean d;
-    public long f;
-    public boolean h;
-    public boolean i;
-    public String j;
-    public final ArrayList e = new ArrayList();
-    public int g = 1;
+public final class it0 extends ry7 {
+    public final /* synthetic */ byte M;
+    public final /* synthetic */ Object N;
 
-    public it0(int i, long j) {
-        this.h = false;
-        this.i = false;
-        this.j = null;
-        this.a = i;
-        this.b = j;
-        if (System.currentTimeMillis() - this.f > 900000) {
-            this.c = 0;
-            this.d = false;
-            this.i = false;
-            this.f = 0L;
-            this.j = null;
-            this.h = false;
-            a();
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ it0(byte b, Context context, Object obj) {
+        super(context, null);
+        this.M = b;
+        this.N = obj;
     }
 
-    public final void a() {
-        if (this.h || this.i || this.d) {
-            return;
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        byte b = this.M;
+        Object obj = this.N;
+        switch (b) {
+            case 0:
+                mt0 mt0Var = (mt0) obj;
+                jt0 jt0Var = mt0Var.a0;
+                if (jt0Var != null && !jt0Var.isFocusable()) {
+                    mt0Var.a0.setFocusable(true);
+                    mt0Var.a0.setFocusableInTouchMode(true);
+                    int G1 = mt0Var.e.G1(1);
+                    if (G1 >= 0 && G1 < mt0Var.e.g3.E.size()) {
+                        mt0Var.e.G0();
+                        mt0Var.e.C0(G1);
+                    }
+                    mt0Var.a0.requestFocus();
+                }
+                break;
+            default:
+                wj1 wj1Var = (wj1) obj;
+                tec tecVar = wj1Var.X0;
+                jt0 jt0Var2 = wj1Var.O0;
+                if (jt0Var2 != null && !jt0Var2.isFocusable()) {
+                    jt0Var2.setFocusable(true);
+                    jt0Var2.setFocusableInTouchMode(true);
+                    int G12 = tecVar.G1(3);
+                    if (G12 >= 0 && G12 < tecVar.g3.E.size()) {
+                        tecVar.G0();
+                        tecVar.C0(G12);
+                    }
+                    jt0Var2.requestFocus();
+                }
+                break;
         }
-        this.f = System.currentTimeMillis();
-        this.h = true;
-        TL_payments.getSuggestedStarRefBots getsuggestedstarrefbots = new TL_payments.getSuggestedStarRefBots();
-        int i = this.a;
-        getsuggestedstarrefbots.peer = ef7.s1(i).j1(this.b);
-        getsuggestedstarrefbots.limit = 20;
-        int i2 = this.g;
-        getsuggestedstarrefbots.order_by_date = i2 == 3;
-        getsuggestedstarrefbots.order_by_revenue = i2 == 2;
-        if (TextUtils.isEmpty(this.j)) {
-            getsuggestedstarrefbots.offset = "";
-        } else {
-            getsuggestedstarrefbots.offset = this.j;
-        }
-        ConnectionsManager.getInstance(i).sendRequest(getsuggestedstarrefbots, new ye(this, (byte) 7));
+        return super.dispatchTouchEvent(motionEvent);
     }
 }

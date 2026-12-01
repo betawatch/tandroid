@@ -1,31 +1,24 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class y70 extends bh0 {
-    public final ArrayList a;
+public final class y70 implements gv7 {
+    public static final y70 a = new y70();
+    public static final qc4 b = qc4.c("rolloutId");
+    public static final qc4 c = qc4.c("parameterKey");
+    public static final qc4 d = qc4.c("parameterValue");
+    public static final qc4 e = qc4.c("variantId");
+    public static final qc4 f = qc4.c("templateVersion");
 
-    public y70(ArrayList arrayList) {
-        this.a = arrayList;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof bh0)) {
-            return false;
-        }
-        return this.a.equals(((y70) ((bh0) obj)).a);
-    }
-
-    public final int hashCode() {
-        return 1000003 ^ this.a.hashCode();
-    }
-
-    public final String toString() {
-        return "BatchedLogRequest{logRequests=" + this.a + "}";
+    @Override // u44
+    public final void a(Object obj, Object obj2) {
+        sr9 sr9Var = (sr9) obj;
+        hv7 hv7Var = (hv7) obj2;
+        hv7Var.a(b, ((ua0) sr9Var).b);
+        ua0 ua0Var = (ua0) sr9Var;
+        hv7Var.a(c, ua0Var.c);
+        hv7Var.a(d, ua0Var.d);
+        hv7Var.a(e, ua0Var.e);
+        hv7Var.g(f, ua0Var.f);
     }
 }

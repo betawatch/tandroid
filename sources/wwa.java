@@ -1,37 +1,30 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class wwa extends AnimatorListenerAdapter {
+public final /* synthetic */ class wwa implements ed {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ x68 b;
-    public final /* synthetic */ sya c;
+    public final /* synthetic */ wza b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public wwa(sya syaVar, int i, x68 x68Var) {
-        this.c = syaVar;
-        this.a = i;
-        this.b = x68Var;
+    public /* synthetic */ wwa(wza wzaVar, byte b) {
+        this.a = b;
+        this.b = wzaVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        sya syaVar = this.c;
-        syaVar.P1();
-        cxa cxaVar = syaVar.b2;
+    @Override // ed
+    public final void r(hd hdVar, int i) {
         byte b = this.a;
-        cxaVar.setVisibility(b == 0 ? 0 : 8);
-        syaVar.n2.setVisibility(b == 1 ? 0 : 8);
-        syaVar.w2.setVisibility(b == 2 ? 0 : 8);
-        syaVar.y2.setVisibility(b == 3 ? 0 : 8);
-        syaVar.C2();
-        syaVar.X2 = null;
-        x68 x68Var = this.b;
-        if (x68Var != null) {
-            x68Var.run();
+        wza wzaVar = this.b;
+        switch (b) {
+            case 0:
+                wzaVar.S1();
+                break;
+            case 1:
+                cwc.N0(wzaVar.a, wzaVar.H0, wzaVar.getContext());
+                break;
+            default:
+                wzaVar.S1();
+                break;
         }
     }
 }

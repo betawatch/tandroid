@@ -1,26 +1,13 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Rect;
+import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class f29 {
-    public Bitmap a;
-    public int b;
-    public final Rect c = new Rect();
-    public int d;
-    public int e;
-    public float f;
-    public boolean[] g;
-    public float[] h;
-    public int i;
-    public int j;
-    public int k;
-    public int l;
-    public float[] m;
-    public float[] n;
-    public float[] o;
-    public boolean[] p;
-    public int[] q;
+public final class f29 extends h3a {
+    @Override // h3a, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        invalidate();
+    }
 }

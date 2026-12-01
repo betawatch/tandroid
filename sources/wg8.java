@@ -2,8 +2,11 @@
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
+import android.view.ViewGroup;
+import java.lang.reflect.Method;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
 public final class wg8 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -20,10 +23,41 @@ public final class wg8 extends AnimatorListenerAdapter {
         xg8 xg8Var = this.b;
         switch (b) {
             case 0:
-                xg8Var.a.n.setVisibility(8);
+                PhotoViewer photoViewer = (PhotoViewer) xg8Var.b;
+                photoViewer.R1.getNextView().setText((CharSequence) null);
+                ug8 ug8Var = photoViewer.U1;
+                ug8Var.l0 = false;
+                if (ug8Var.m0 >= 0) {
+                    ((ViewGroup.MarginLayoutParams) ug8Var.o0.getLayoutParams()).topMargin = ug8Var.m0;
+                    ug8Var.m0 = -1;
+                    ug8Var.requestLayout();
+                    break;
+                }
                 break;
             default:
-                xg8Var.a.h.setVisibility(8);
+                ((PhotoViewer) xg8Var.b).R1.setTranslationY(0.0f);
+                break;
+        }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                ug8 ug8Var = ((PhotoViewer) this.b.b).U1;
+                Method method = ug8Var.f0;
+                if (method != null) {
+                    try {
+                        method.invoke(ug8Var, null);
+                        break;
+                    } catch (Exception e) {
+                        ae4.g(e, true);
+                        return;
+                    }
+                }
+                break;
+            default:
+                super.onAnimationStart(animator);
                 break;
         }
     }

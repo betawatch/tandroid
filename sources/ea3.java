@@ -1,86 +1,66 @@
 // default package
 
-import java.nio.ByteBuffer;
+import android.content.res.Configuration;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.View;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public class ea3 extends x01 {
-    public np4 a;
-    public final r43 b = new r43();
-    public ByteBuffer c;
-    public boolean d;
-    public long e;
-    public ByteBuffer f;
-    public final byte h;
-    public final int n;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class ea3 extends View implements vsb {
+    Path a;
+    public Paint b;
+    public boolean c;
 
-    static {
-        mv6.a("media3.decoder");
+    @Override // android.view.View
+    public final void onConfigurationChanged(Configuration configuration) {
+        super.onConfigurationChanged(configuration);
+        requestLayout();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ea3(int i, int i2) {
-        this.h = i;
-        this.n = i2;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        canvas.drawPath(this.a, this.b);
     }
 
-    public final ByteBuffer a(int i) {
-        byte b = this.h;
-        if (b == 1) {
-            return ByteBuffer.allocate(i);
-        }
-        if (b == 2) {
-            return ByteBuffer.allocateDirect(i);
-        }
-        ByteBuffer byteBuffer = this.c;
-        throw new da3("Buffer too small (" + (byteBuffer == null ? 0 : byteBuffer.capacity()) + " < " + i + ")");
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(13.0f), TLObject.FLAG_30));
+        setTop(this.c);
     }
 
-    public final void c(int i) {
-        int i2 = i + this.n;
-        ByteBuffer byteBuffer = this.c;
-        if (byteBuffer == null) {
-            this.c = a(i2);
+    public void setTop(boolean z) {
+        this.a.rewind();
+        this.c = z;
+        if (z) {
+            float M = gl.M(14.0f);
+            RectF rectF = gl.P;
+            rectF.set(0.0f, gl.M(4.0f), getMeasuredWidth(), gl.M(4.0f) + (getMeasuredHeight() << 1));
+            this.a.addRoundRect(rectF, M, M, Path.Direction.CW);
             return;
         }
-        int capacity = byteBuffer.capacity();
-        int position = byteBuffer.position();
-        int i3 = i2 + position;
-        if (capacity >= i3) {
-            this.c = byteBuffer;
-            return;
-        }
-        ByteBuffer a = a(i3);
-        a.order(byteBuffer.order());
-        if (position > 0) {
-            byteBuffer.flip();
-            a.put(byteBuffer);
-        }
-        this.c = a;
+        float M2 = gl.M(8.0f);
+        RectF rectF2 = gl.P;
+        rectF2.set(0.0f, ((-getMeasuredHeight()) << 1) - gl.M(4.0f), getMeasuredWidth(), getMeasuredHeight() - gl.M(4.0f));
+        this.a.addRoundRect(rectF2, M2, M2, Path.Direction.CW);
     }
 
-    @Override // x01
-    public void clear() {
-        super.clear();
-        ByteBuffer byteBuffer = this.c;
-        if (byteBuffer != null) {
-            byteBuffer.clear();
+    @Override // vsb
+    public final void updateColors() {
+        try {
+            this.b.setColor(ctb.w0(null, ctb.d6, false));
+            invalidate();
+        } catch (Exception e) {
+            ae4.g(e, true);
         }
-        ByteBuffer byteBuffer2 = this.f;
-        if (byteBuffer2 != null) {
-            byteBuffer2.clear();
-        }
-        this.d = false;
     }
 
-    public final void d() {
-        ByteBuffer byteBuffer = this.c;
-        if (byteBuffer != null) {
-            byteBuffer.flip();
-        }
-        ByteBuffer byteBuffer2 = this.f;
-        if (byteBuffer2 != null) {
-            byteBuffer2.flip();
-        }
+    @Override // vsb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

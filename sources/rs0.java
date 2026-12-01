@@ -1,108 +1,81 @@
 // default package
 
-import android.app.Activity;
-import java.util.HashSet;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.TwoStepVerificationActivity;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class rs0 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-
-    public /* synthetic */ rs0(at0 at0Var, TwoStepVerificationActivity twoStepVerificationActivity, Activity activity, boolean z, long j) {
-        this.a = (byte) 0;
-        this.d = at0Var;
-        this.e = twoStepVerificationActivity;
-        this.f = activity;
-        this.c = z;
-        this.b = j;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class rs0 implements ol1 {
+    @Override // ol1
+    public final long a() {
+        return 0L;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
-        switch (b) {
-            case 0:
-                hl.d3(new ss0((at0) obj3, tL_error, (TwoStepVerificationActivity) obj2, (Activity) obj, this.c, this.b, tLObject));
-                break;
-            case 1:
-                hl.d3(new bf2((kf2) obj3, tLObject, this.b, this.c, (String) obj2, (kc) obj));
-                break;
-            case 2:
-                a37 a37Var = (a37) obj3;
-                a37Var.getClass();
-                hl.d3(new ss0(a37Var, tL_error, tLObject, (TLRPC.TL_chatInviteImporter) obj2, this.c, this.b, (c37) obj));
-                break;
-            case 3:
-                ef7 ef7Var = (ef7) obj3;
-                ik6 ik6Var = (ik6) obj2;
-                af7 af7Var = (af7) obj;
-                TLRPC.TL_channels_sendAsPeers tL_channels_sendAsPeers = null;
-                if (tLObject != null) {
-                    TLRPC.TL_channels_sendAsPeers tL_channels_sendAsPeers2 = (TLRPC.TL_channels_sendAsPeers) tLObject;
-                    if (!tL_channels_sendAsPeers2.peers.isEmpty()) {
-                        hl.d3(new ya7(ef7Var, tL_channels_sendAsPeers2, (byte) 4));
-                        tL_channels_sendAsPeers = tL_channels_sendAsPeers2;
-                    }
-                }
-                hl.d3(new us0((Object) ef7Var, (Object) tL_channels_sendAsPeers, (Object) ik6Var, this.b, (Object) af7Var, this.c, (byte) 4));
-                break;
-            case 4:
-                hl.d3(new us0((z9b) obj3, tL_error, this.c, this.b, (ngc) obj2, (trb) obj));
-                break;
-            case 5:
-                hl.d3(new us0((p2c) obj3, tLObject, this.c, this.b, (HashSet) obj2, (n30) obj));
-                break;
-            default:
-                hl.d3(new ss0((y8c) obj3, (u8c) obj2, tLObject, this.c, tL_error, this.b, (HashSet) obj));
-                break;
-        }
+    @Override // ol1
+    public final long c() {
+        return 0L;
     }
 
-    public /* synthetic */ rs0(rf0 rf0Var, Object obj, boolean z, long j, Object obj2, byte b) {
-        this.a = b;
-        this.d = rf0Var;
-        this.e = obj;
-        this.c = z;
-        this.b = j;
-        this.f = obj2;
+    @Override // ol1
+    public final boolean g() {
+        return true;
     }
 
-    public /* synthetic */ rs0(kf2 kf2Var, long j, boolean z, String str, kc kcVar) {
-        this.a = (byte) 1;
-        this.d = kf2Var;
-        this.b = j;
-        this.c = z;
-        this.e = str;
-        this.f = kcVar;
+    @Override // ol1
+    public final boolean j0(rl1 rl1Var, float f, float f2) {
+        return false;
     }
 
-    public /* synthetic */ rs0(ef7 ef7Var, ik6 ik6Var, long j, af7 af7Var, boolean z) {
-        this.a = (byte) 3;
-        this.d = ef7Var;
-        this.e = ik6Var;
-        this.b = j;
-        this.f = af7Var;
-        this.c = z;
+    @Override // ol1
+    public final e w() {
+        return null;
     }
 
-    public /* synthetic */ rs0(Object obj, boolean z, long j, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.c = z;
-        this.b = j;
-        this.e = obj2;
-        this.f = obj3;
+    @Override // ol1
+    public final void I(long j) {
+    }
+
+    @Override // ol1
+    public final void J(rl1 rl1Var) {
+    }
+
+    @Override // ol1
+    public final void b0(rl1 rl1Var) {
+    }
+
+    @Override // ol1
+    public final void i(rl1 rl1Var) {
+    }
+
+    @Override // ol1
+    public final void o(rl1 rl1Var) {
+    }
+
+    @Override // ol1
+    public final void x(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
+    }
+
+    @Override // ol1
+    public final void C(rl1 rl1Var, int i) {
+    }
+
+    @Override // ol1
+    public final void k(rl1 rl1Var, String str) {
+    }
+
+    @Override // ol1
+    public final void g0(rl1 rl1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
+    }
+
+    @Override // ol1
+    public final void n(rl1 rl1Var, int i, int i2) {
+    }
+
+    @Override // ol1
+    public final void r(rl1 rl1Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
+    }
+
+    @Override // ol1
+    public final void y(rl1 rl1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
     }
 }

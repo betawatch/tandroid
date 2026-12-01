@@ -1,39 +1,61 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
 import android.graphics.Paint;
 import android.graphics.Rect;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
+import android.graphics.RectF;
+import android.graphics.RenderNode;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public abstract class n15 extends FrameLayout {
-    public final LinearLayout a;
-    public float b;
-    public final Rect c;
-    public final Rect d;
-    public final Paint e;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final class n15 extends pte {
+    public final RenderNode a = jl1.o();
+    public final Paint b = new Paint(1);
+    public final /* synthetic */ q15 c;
 
-    public n15(Context context) {
-        super(context);
-        this.c = new Rect();
-        this.d = new Rect();
-        this.e = new Paint(1);
-        setPadding(hl.M(8.0f), hl.M(8.0f), hl.M(8.0f), hl.M(8.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.a = linearLayout;
-        linearLayout.setOrientation(0);
-        addView(linearLayout, rwe.c(-1.0f, -1));
+    public n15(q15 q15Var) {
+        this.c = q15Var;
     }
 
-    public void setLensVisibility(float f) {
-        this.b = f;
-        int M = hl.M(f * 7.0f);
-        Rect rect = this.c;
-        Rect rect2 = this.d;
-        rect2.set(rect);
-        int i = -M;
-        rect2.inset(i, i);
+    @Override // pte
+    public final void a(Rect rect, RectF rectF) {
+        q15 q15Var = this.c;
+        if (q15Var.x || !this.a.hasDisplayList()) {
+            int width = rect.width();
+            int height = rect.height();
+            int i = q15Var.y;
+            float f = (i == 1 || i == 4) ? height : width;
+            r15 r15Var = q15Var.G;
+            r15Var.getClass();
+            LinearGradient l = q15Var.l(r15Var, f, 0.0f, q15Var.K, 1);
+            Paint paint = this.b;
+            paint.setShader(l);
+            this.a.setPosition(0, 0, width, height);
+            this.a.beginRecording().drawRect(0.0f, 0.0f, width, height, paint);
+            this.a.endRecording();
+            paint.setShader(null);
+            q15Var.x = false;
+        }
+    }
+
+    @Override // pte
+    public final void b() {
+        this.a.discardDisplayList();
+    }
+
+    @Override // pte
+    public final void c(Canvas canvas) {
+        canvas.drawRenderNode(this.a);
+    }
+
+    @Override // pte
+    public final boolean d() {
+        return this.a.hasDisplayList();
+    }
+
+    @Override // pte
+    public final void e(float f) {
+        this.a.setAlpha(f);
     }
 }

@@ -1,17 +1,39 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class cb5 extends vd5 {
-    @Override // vd5, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        if (hl.P1()) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(hl.M(420.0f), View.MeasureSpec.getSize(i)), TLObject.FLAG_30), i2);
-        } else {
-            super.onMeasure(i, i2);
+public final class cb5 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ld5 b;
+    public final /* synthetic */ jc5 c;
+
+    public /* synthetic */ cb5(jc5 jc5Var, ld5 ld5Var, byte b) {
+        this.a = b;
+        this.c = jc5Var;
+        this.b = ld5Var;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        jc5 jc5Var = this.c;
+        ld5 ld5Var = this.b;
+        switch (b) {
+            case 0:
+                if (ld5Var.getParent() != null) {
+                    jc5Var.b.removeView(ld5Var);
+                    break;
+                }
+                break;
+            default:
+                if (ld5Var.getParent() != null) {
+                    jc5Var.b.removeView(ld5Var);
+                    break;
+                }
+                break;
         }
     }
 }

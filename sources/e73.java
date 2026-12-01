@@ -1,27 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public enum e73 implements mt7 {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(0),
-    b(1),
-    c(2),
-    d(3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF43(4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF51(5);
+public final class e73 extends a68 {
+    public final /* synthetic */ byte c;
+    public final float d;
 
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    e73(int i) {
-        this.a = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public e73(float f, byte b) {
+        super(0, Float.valueOf(Math.max(f, 0.0f)));
+        this.c = b;
+        switch (b) {
+            case 1:
+                super(2, Float.valueOf(Math.max(f, 0.0f)));
+                this.d = Math.max(f, 0.0f);
+                break;
+            default:
+                this.d = Math.max(f, 0.0f);
+                break;
+        }
     }
 
-    @Override // mt7
-    public final int a() {
-        return this.a;
+    @Override // a68
+    public final String toString() {
+        byte b = this.c;
+        float f = this.d;
+        switch (b) {
+            case 0:
+                return "[Dash: length=" + f + "]";
+            default:
+                return "[Gap: length=" + f + "]";
+        }
     }
 }

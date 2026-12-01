@@ -1,33 +1,24 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class la5 implements hq7 {
-    public final /* synthetic */ long a;
-    public final /* synthetic */ LaunchActivity b;
-    public final /* synthetic */ k5 c;
+public final class la5 extends View {
+    public final /* synthetic */ jc5 a;
 
-    public la5(long j, LaunchActivity launchActivity, k5 k5Var) {
-        this.a = j;
-        this.b = launchActivity;
-        this.c = k5Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public la5(jc5 jc5Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.a = jc5Var;
     }
 
-    @Override // hq7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        ed2 ed2Var;
-        TLRPC.GroupCall groupCall;
-        if (VoIPService.getSharedInstance() != null) {
-            lq7.e().n(this, lq7.u2);
-            VoIPService sharedInstance = VoIPService.getSharedInstance();
-            if (sharedInstance == null || (ed2Var = sharedInstance.groupCall) == null || (groupCall = ed2Var.b) == null || groupCall.id != this.a || this.b.isFinishing()) {
-                return;
-            }
-            lb5.T0(this.b, this.c, null, null, false, null);
+    @Override // android.view.View
+    public final void setAlpha(float f) {
+        if (getAlpha() != f) {
+            super.setAlpha(f);
+            this.a.D0();
         }
     }
 }

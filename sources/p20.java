@@ -1,28 +1,36 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public interface p20 {
-    public static final ByteBuffer a = ByteBuffer.allocateDirect(0).order(ByteOrder.nativeOrder());
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class p20 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ r20 b;
+    public final /* synthetic */ String c;
 
-    boolean a();
+    public /* synthetic */ p20(r20 r20Var, String str, byte b) {
+        this.a = b;
+        this.b = r20Var;
+        this.c = str;
+    }
 
-    ByteBuffer b();
-
-    void c(n20 n20Var);
-
-    void d(ByteBuffer byteBuffer);
-
-    l20 e(l20 l20Var);
-
-    void f();
-
-    long g(long j);
-
-    boolean isActive();
-
-    void reset();
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                r20 r20Var = this.b;
+                String str = this.c;
+                r20Var.f = null;
+                gl.d3(new p20(r20Var, str, (byte) 1));
+                break;
+            default:
+                r20 r20Var2 = this.b;
+                String str2 = this.c;
+                r20Var2.getClass();
+                Utilities.g.c(new q20(r20Var2, str2, new ArrayList(r20Var2.n.m2)));
+                break;
+        }
+    }
 }

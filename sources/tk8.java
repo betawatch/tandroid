@@ -1,207 +1,91 @@
 // default package
 
-import android.net.Uri;
-import android.util.Base64;
-import android.util.SparseArray;
-import org.telegram.tgnet.TLRPC;
+import android.os.Handler;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class tk8 {
-    public final SparseArray a = new SparseArray();
+public final class tk8 implements a7c {
+    public final rx9 a;
+    public final jl4 b = new jl4((byte) 3, false);
+    public final ij7 c = new ij7();
+    public long d = -9223372036854775807L;
+    public final /* synthetic */ uk8 e;
 
-    public static int a(TLRPC.TL_inputMediaPoll tL_inputMediaPoll, TLRPC.InputMedia inputMedia) {
-        if (tL_inputMediaPoll.attached_media == inputMedia) {
-            return -2;
-        }
-        if (tL_inputMediaPoll.solution_media == inputMedia) {
-            return -3;
-        }
-        int size = tL_inputMediaPoll.poll.answers.size();
-        for (int i = 0; i < size; i++) {
-            if (tL_inputMediaPoll.poll.answers.get(i).input_media == inputMedia) {
-                return i;
+    public tk8(uk8 uk8Var, v07 v07Var) {
+        this.e = uk8Var;
+        this.a = new rx9(v07Var, null, null);
+    }
+
+    @Override // a7c
+    public final void a(long j, int i, int i2, int i3, z6c z6cVar) {
+        long j2;
+        long j3;
+        this.a.a(j, i, i2, i3, z6cVar);
+        while (this.a.A(false)) {
+            ij7 ij7Var = this.c;
+            ij7Var.clear();
+            if (this.a.F(this.b, ij7Var, 0, false) == -4) {
+                ij7Var.c();
+            } else {
+                ij7Var = null;
             }
-        }
-        return -1;
-    }
-
-    public static String c(int i, TLRPC.Message message) {
-        SparseArray<String> sparseArray;
-        if (message == null || (sparseArray = message.pollMediaAttachPaths) == null) {
-            return null;
-        }
-        return sparseArray.get(i);
-    }
-
-    public static TLRPC.InputMedia d(TLRPC.TL_inputMediaPoll tL_inputMediaPoll) {
-        TLRPC.InputMedia inputMedia = tL_inputMediaPoll.attached_media;
-        if (inputMedia != null) {
-            return inputMedia;
-        }
-        TLRPC.InputMedia inputMedia2 = tL_inputMediaPoll.solution_media;
-        if (inputMedia2 != null) {
-            return inputMedia2;
-        }
-        int size = tL_inputMediaPoll.poll.answers.size();
-        for (int i = 0; i < size; i++) {
-            TLRPC.InputMedia inputMedia3 = tL_inputMediaPoll.poll.answers.get(i).input_media;
-            if (inputMedia3 != null) {
-                return inputMedia3;
-            }
-        }
-        return null;
-    }
-
-    public static TLRPC.InputMedia e(TLRPC.TL_inputMediaPoll tL_inputMediaPoll, int i) {
-        TLRPC.PollAnswer pollAnswer;
-        if (i == -2) {
-            return tL_inputMediaPoll.attached_media;
-        }
-        if (i == -3) {
-            return tL_inputMediaPoll.solution_media;
-        }
-        if (i < 0 || i >= tL_inputMediaPoll.poll.answers.size() || (pollAnswer = tL_inputMediaPoll.poll.answers.get(i)) == null) {
-            return null;
-        }
-        return pollAnswer.input_media;
-    }
-
-    public static TLRPC.MessageMedia f(TLRPC.TL_messageMediaPoll tL_messageMediaPoll, int i) {
-        TLRPC.PollAnswer pollAnswer;
-        if (i == -2) {
-            return tL_messageMediaPoll.attached_media;
-        }
-        if (i == -3) {
-            return tL_messageMediaPoll.results.solution_media;
-        }
-        if (i < 0 || i >= tL_messageMediaPoll.poll.answers.size() || (pollAnswer = tL_messageMediaPoll.poll.answers.get(i)) == null) {
-            return null;
-        }
-        return pollAnswer.media;
-    }
-
-    public static byte[] g(Uri uri) {
-        try {
-            String queryParameter = uri.getQueryParameter("option");
-            if (queryParameter != null) {
-                return Base64.decode(queryParameter, 9);
-            }
-            return null;
-        } catch (Throwable unused) {
-            return null;
-        }
-    }
-
-    public static void i(TLRPC.TL_inputMediaPoll tL_inputMediaPoll, int i) {
-        TLRPC.PollAnswer pollAnswer;
-        if (i == -2) {
-            tL_inputMediaPoll.attached_media = null;
-            return;
-        }
-        if (i == -3) {
-            tL_inputMediaPoll.solution_media = null;
-        } else {
-            if (i < 0 || i >= tL_inputMediaPoll.poll.answers.size() || (pollAnswer = tL_inputMediaPoll.poll.answers.get(i)) == null) {
-                return;
-            }
-            pollAnswer.input_media = null;
-        }
-    }
-
-    public static void j(TLRPC.Message message, String str, int i) {
-        if (message == null) {
-            return;
-        }
-        SparseArray<String> sparseArray = message.pollMediaAttachPaths;
-        if (sparseArray == null) {
-            sparseArray = new SparseArray<>();
-            message.pollMediaAttachPaths = sparseArray;
-        }
-        sparseArray.put(i, str);
-    }
-
-    public static void k(TLRPC.TL_inputMediaPoll tL_inputMediaPoll, int i, TLRPC.InputMedia inputMedia) {
-        if (i == -2) {
-            tL_inputMediaPoll.attached_media = inputMedia;
-            return;
-        }
-        if (i == -3) {
-            tL_inputMediaPoll.solution_media = inputMedia;
-            return;
-        }
-        if (i < 0 || i >= tL_inputMediaPoll.poll.answers.size()) {
-            return;
-        }
-        TLRPC.PollAnswer pollAnswer = tL_inputMediaPoll.poll.answers.get(i);
-        if (pollAnswer instanceof TLRPC.TL_inputPollAnswer) {
-            pollAnswer.input_media = inputMedia;
-            return;
-        }
-        TLRPC.TL_inputPollAnswer tL_inputPollAnswer = new TLRPC.TL_inputPollAnswer();
-        tL_inputPollAnswer.input_media = inputMedia;
-        tL_inputPollAnswer.text = pollAnswer.text;
-        tL_inputPollAnswer.media = pollAnswer.media;
-        tL_inputPollAnswer.option = pollAnswer.option;
-        tL_inputMediaPoll.poll.answers.set(i, tL_inputPollAnswer);
-    }
-
-    public static void l(TLRPC.TL_messageMediaPoll tL_messageMediaPoll, int i, TLRPC.MessageMedia messageMedia) {
-        if (i == -2) {
-            tL_messageMediaPoll.attached_media = messageMedia;
-            return;
-        }
-        if (i == -3) {
-            tL_messageMediaPoll.results.solution_media = messageMedia;
-            return;
-        }
-        if (i < 0 || i >= tL_messageMediaPoll.poll.answers.size()) {
-            return;
-        }
-        TLRPC.PollAnswer pollAnswer = tL_messageMediaPoll.poll.answers.get(i);
-        if (pollAnswer instanceof TLRPC.TL_inputPollAnswer) {
-            TLRPC.TL_pollAnswer tL_pollAnswer = new TLRPC.TL_pollAnswer();
-            tL_pollAnswer.text = pollAnswer.text;
-            tL_pollAnswer.option = new byte[]{(byte) (i + 48)};
-            tL_pollAnswer.media = messageMedia;
-            tL_messageMediaPoll.poll.answers.set(i, tL_pollAnswer);
-            return;
-        }
-        pollAnswer.media = messageMedia;
-        TLRPC.TL_inputPollAnswer tL_inputPollAnswer = new TLRPC.TL_inputPollAnswer();
-        tL_inputPollAnswer.text = pollAnswer.text;
-        tL_inputPollAnswer.media = pollAnswer.media;
-        tL_inputPollAnswer.option = pollAnswer.option;
-    }
-
-    public final kk8 b(int i) {
-        return (kk8) this.a.get(i);
-    }
-
-    public final void h(int i) {
-        SparseArray sparseArray = this.a;
-        int size = sparseArray.size();
-        for (int i2 = 0; i2 < size; i2++) {
-            if (sparseArray.keyAt(i2) > i) {
-                if (i >= 0) {
-                    SparseArray clone = sparseArray.clone();
-                    sparseArray.clear();
-                    int size2 = clone.size();
-                    for (int i3 = 0; i3 < size2; i3++) {
-                        int keyAt = clone.keyAt(i3);
-                        kk8 kk8Var = (kk8) clone.valueAt(i3);
-                        if (keyAt < i) {
-                            sparseArray.put(keyAt, kk8Var);
+            if (ij7Var != null) {
+                long j4 = ij7Var.e;
+                gj7 a = this.e.c.a(ij7Var);
+                if (a != null) {
+                    m64 m64Var = (m64) a.a[0];
+                    String str = m64Var.a;
+                    String str2 = m64Var.b;
+                    if ("urn:mpeg:dash:event:2012".equals(str) && ("1".equals(str2) || "2".equals(str2) || "3".equals(str2))) {
+                        try {
+                            j3 = jhc.W(jhc.r(m64Var.e));
+                        } catch (p28 unused) {
+                            j3 = -9223372036854775807L;
                         }
-                        if (keyAt > i) {
-                            sparseArray.put(keyAt - 1, kk8Var);
+                        if (j3 != -9223372036854775807L) {
+                            sk8 sk8Var = new sk8(j4, j3);
+                            Handler handler = this.e.d;
+                            handler.sendMessage(handler.obtainMessage(1, sk8Var));
                         }
                     }
-                    return;
                 }
-                return;
             }
         }
-        sparseArray.remove(i);
+        rx9 rx9Var = this.a;
+        nx9 nx9Var = rx9Var.a;
+        synchronized (rx9Var) {
+            int i4 = rx9Var.s;
+            j2 = i4 == 0 ? -1L : rx9Var.j(i4);
+        }
+        nx9Var.b(j2);
+    }
+
+    @Override // a7c
+    public final void b(m28 m28Var, int i, int i2) {
+        this.a.b(m28Var, i, 0);
+    }
+
+    @Override // a7c
+    public final int c(f83 f83Var, int i, boolean z) {
+        return this.a.c(f83Var, i, z);
+    }
+
+    @Override // a7c
+    public final void e(int i, m28 m28Var) {
+        b(m28Var, i, 0);
+    }
+
+    @Override // a7c
+    public final int f(f83 f83Var, int i, boolean z) {
+        return c(f83Var, i, z);
+    }
+
+    @Override // a7c
+    public final void g(kq4 kq4Var) {
+        this.a.g(kq4Var);
+    }
+
+    @Override // a7c
+    public final void d(long j) {
     }
 }

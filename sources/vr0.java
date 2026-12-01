@@ -1,86 +1,507 @@
 // default package
 
-import android.hardware.Sensor;
-import android.hardware.SensorEvent;
-import android.hardware.SensorEventListener;
-import android.hardware.SensorManager;
-import org.json.JSONObject;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.text.SpannableString;
+import android.text.TextUtils;
+import android.util.LongSparseArray;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_bots;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class vr0 implements SensorEventListener {
-    public long a;
-    public float[] b;
-    public float[] c;
-    public float[] d;
-    public final /* synthetic */ wr0 e;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public abstract class vr0 extends FrameLayout implements vsb, jr7 {
+    public static LongSparseArray F;
+    public static LongSparseArray G;
+    public int E;
+    public final e a;
+    public final int b;
+    public final ysb c;
+    public final long d;
+    public final qab e;
+    public final ArrayList f;
+    public final ArrayList h;
+    public final fr0 n;
+    public final wnc r;
+    public Boolean s;
+    public int w;
+    public float x;
+    public ValueAnimator y;
 
-    public vr0(wr0 wr0Var) {
-        this.e = wr0Var;
+    public vr0(Context context, e eVar, long j) {
+        super(context);
+        this.f = new ArrayList();
+        this.h = new ArrayList();
+        this.s = null;
+        this.w = gl.q.y;
+        this.E = Utilities.j(vja.q1, 6, 2);
+        this.a = eVar;
+        int currentAccount = eVar.getCurrentAccount();
+        this.b = currentAccount;
+        ysb resourceProvider = eVar.getResourceProvider();
+        this.c = resourceProvider;
+        this.d = j;
+        setBackgroundColor(ctb.v(ctb.v0(ctb.d6, resourceProvider), ctb.p1(0.04f, ctb.v0(ctb.G6, resourceProvider))));
+        LongSparseArray longSparseArray = G;
+        if (longSparseArray == null) {
+            longSparseArray = new LongSparseArray();
+            G = longSparseArray;
+        }
+        long j2 = currentAccount;
+        LongSparseArray longSparseArray2 = (LongSparseArray) longSparseArray.get(j2);
+        if (longSparseArray2 == null) {
+            LongSparseArray longSparseArray3 = G;
+            LongSparseArray longSparseArray4 = new LongSparseArray();
+            longSparseArray3.put(j2, longSparseArray4);
+            longSparseArray2 = longSparseArray4;
+        }
+        qab qabVar = (qab) longSparseArray2.get(j);
+        if (qabVar == null) {
+            qab qabVar2 = new qab(currentAccount, j, "", null);
+            longSparseArray2.put(j, qabVar2);
+            qabVar = qabVar2;
+        }
+        this.e = qabVar;
+        ala alaVar = (ala) this;
+        fr0 fr0Var = new fr0(alaVar, context);
+        this.n = fr0Var;
+        fr0Var.setAllowDisallowInterceptTouch(true);
+        fr0Var.setAdapter(new mn0((byte) 1, context, alaVar));
+        addView(fr0Var, uxe.e(-1, -1, nr7.D1));
+        wnc k = fr0Var.k(9, true);
+        this.r = k;
+        k.r = 12;
+        k.setPreTabClick(new ng0(alaVar, (byte) 10));
+        addView(k, uxe.e(-1, 42, 48));
+        i(false);
     }
 
-    public final void a() {
-        if (this.b != null) {
-            wr0 wr0Var = this.e;
-            if (wr0Var.k != null) {
-                this.a = System.currentTimeMillis();
-                float[] fArr = this.c;
-                if (fArr == null) {
-                    fArr = new float[9];
-                    this.c = fArr;
-                }
-                float[] fArr2 = this.d;
-                if (fArr2 == null) {
-                    fArr2 = new float[4];
-                    this.d = fArr2;
-                }
-                float[] fArr3 = this.b;
-                if (fArr3.length > 4) {
-                    System.arraycopy(fArr3, 0, fArr2, 0, 4);
-                    SensorManager.getRotationMatrixFromVector(this.c, this.d);
-                } else {
-                    SensorManager.getRotationMatrixFromVector(fArr, fArr3);
-                }
-                SensorManager.getOrientation(this.c, new float[3]);
-                try {
-                    JSONObject jSONObject = new JSONObject();
-                    jSONObject.put("absolute", false);
-                    jSONObject.put("alpha", -r2[0]);
-                    jSONObject.put("beta", -r2[1]);
-                    jSONObject.put("gamma", r2[2]);
-                    wr0Var.k.c("window.Telegram.WebView.receiveEvent('device_orientation_changed', " + jSONObject + ");");
-                } catch (Exception unused) {
-                }
-            }
-        }
-    }
-
-    @Override // android.hardware.SensorEventListener
-    public final void onSensorChanged(SensorEvent sensorEvent) {
-        wr0 wr0Var = this.e;
-        oz ozVar = wr0Var.s;
-        if (ozVar != null) {
-            hl.r(ozVar);
-            wr0Var.s = null;
-        }
-        if (wr0Var.l || wr0Var.k == null) {
+    public final void a(String str) {
+        e eVar = this.a;
+        if (eVar == null || eVar.getParentActivity() == null) {
             return;
         }
-        long currentTimeMillis = System.currentTimeMillis() - this.a;
-        long j = wr0Var.j;
-        if (currentTimeMillis < j) {
-            oz ozVar2 = new oz(this, (byte) 28);
-            wr0Var.s = ozVar2;
-            hl.e3(ozVar2, j - currentTimeMillis);
-        } else {
-            if (sensorEvent.sensor.getType() == 15) {
-                this.b = sensorEvent.values;
+        j22 j22Var = new j22(eVar.getParentActivity(), eVar, false, false, false, this.c);
+        j22Var.X0(1, false);
+        j22Var.c2 = true;
+        j22Var.b2 = false;
+        j22Var.v2.setText(ve6.M0(2131752078, null));
+        j22Var.p1.getClass();
+        ChatAttachAlertPhotoLayout.x0();
+        j22Var.d3 = new v07((Object) this, (Object) j22Var, (Object) str, (byte) 10);
+        j22Var.v0();
+        j22Var.show();
+    }
+
+    public final void b(String str) {
+        qab qabVar;
+        TLRPC.MessageMedia messageMedia;
+        if (TextUtils.isEmpty(str)) {
+            return;
+        }
+        this.e.G.remove(str);
+        this.h.remove(str);
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.f;
+            if (i >= arrayList.size()) {
+                qabVar = null;
+                break;
             }
-            a();
+            qabVar = (qab) arrayList.get(i);
+            if (qabVar != null && TextUtils.equals(qabVar.E, str)) {
+                break;
+            } else {
+                i++;
+            }
+        }
+        if (qabVar != null) {
+            ArrayList arrayList2 = qabVar.i;
+            TL_bots.deletePreviewMedia deletepreviewmedia = new TL_bots.deletePreviewMedia();
+            int i2 = this.b;
+            deletepreviewmedia.bot = fg7.s1(i2).o1(this.d);
+            deletepreviewmedia.lang_code = str;
+            for (int i3 = 0; i3 < arrayList2.size(); i3++) {
+                TL_stories.StoryItem storyItem = ((a87) arrayList2.get(i3)).l;
+                if (storyItem != null && (messageMedia = storyItem.media) != null) {
+                    deletepreviewmedia.media.add(fg7.n5(messageMedia));
+                }
+            }
+            ConnectionsManager.getInstance(i2).sendRequest(deletepreviewmedia, null);
+        }
+        i(true);
+        this.r.e(-1, 0);
+    }
+
+    public abstract boolean c(a87 a87Var);
+
+    public final boolean d() {
+        qab qabVar;
+        View currentView = this.n.getCurrentView();
+        if (!(currentView instanceof rr0) || (qabVar = ((rr0) currentView).a) == null) {
+            return true;
+        }
+        ArrayList arrayList = qabVar.i;
+        for (int i = 0; i < arrayList.size(); i++) {
+            if (!c((a87) arrayList.get(i))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override // jr7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        int i3 = nr7.A5;
+        fr0 fr0Var = this.n;
+        int i4 = 0;
+        if (i != i3) {
+            if (i == nr7.y5) {
+                i(true);
+                View[] viewPages = fr0Var.getViewPages();
+                int length = viewPages.length;
+                while (i4 < length) {
+                    View view = viewPages[i4];
+                    if (view instanceof rr0) {
+                        ((rr0) view).w.f();
+                    }
+                    i4++;
+                }
+                return;
+            }
+            return;
+        }
+        Object obj = objArr[0];
+        qab qabVar = this.e;
+        if (obj == qabVar) {
+            i(true);
+            View[] viewPages2 = fr0Var.getViewPages();
+            int length2 = viewPages2.length;
+            while (i4 < length2) {
+                View view2 = viewPages2[i4];
+                if (view2 instanceof rr0) {
+                    rr0 rr0Var = (rr0) view2;
+                    if (rr0Var.a == qabVar) {
+                        rr0Var.w.f();
+                    }
+                }
+                i4++;
+            }
+            return;
+        }
+        if (this.f.indexOf(obj) >= 0) {
+            for (View view3 : fr0Var.getViewPages()) {
+                if (view3 instanceof rr0) {
+                    rr0 rr0Var2 = (rr0) view3;
+                    if (rr0Var2.a == objArr[0]) {
+                        rr0Var2.w.f();
+                    }
+                }
+            }
         }
     }
 
-    @Override // android.hardware.SensorEventListener
-    public final void onAccuracyChanged(Sensor sensor, int i) {
+    public abstract boolean e(a87 a87Var);
+
+    public final void f() {
+        qab qabVar;
+        View currentView = this.n.getCurrentView();
+        if (!(currentView instanceof rr0) || (qabVar = ((rr0) currentView).a) == null) {
+            return;
+        }
+        ArrayList arrayList = qabVar.i;
+        for (int i = 0; i < arrayList.size(); i++) {
+            if (!c((a87) arrayList.get(i))) {
+                e((a87) arrayList.get(i));
+            }
+        }
+    }
+
+    public abstract boolean g(a87 a87Var);
+
+    public String getBotPreviewsSubtitle() {
+        int i;
+        int i2;
+        TLRPC.MessageMedia messageMedia;
+        StringBuilder sb = new StringBuilder();
+        View currentView = this.n.getCurrentView();
+        if (currentView instanceof rr0) {
+            qab qabVar = ((rr0) currentView).a;
+            if (qabVar != null) {
+                ArrayList arrayList = qabVar.i;
+                i = 0;
+                i2 = 0;
+                for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                    a87 a87Var = (a87) arrayList.get(i3);
+                    TL_stories.StoryItem storyItem = a87Var.l;
+                    if (storyItem != null && (messageMedia = storyItem.media) != null) {
+                        if (a87.J4(messageMedia.document)) {
+                            i2++;
+                        } else if (a87Var.l.media.photo != null) {
+                            i++;
+                        }
+                    }
+                }
+            } else {
+                i = 0;
+                i2 = 0;
+            }
+            if (i == 0 && i2 == 0) {
+                return ve6.M0(2131752990, null);
+            }
+            if (i > 0) {
+                sb.append(ve6.G(i, "Images", new Object[0]));
+            }
+            if (i2 > 0) {
+                if (sb.length() > 0) {
+                    sb.append(", ");
+                }
+                sb.append(ve6.G(i2, "Videos", new Object[0]));
+            }
+        }
+        return sb.toString();
+    }
+
+    public String getCurrentLang() {
+        View view;
+        qab qabVar;
+        fr0 fr0Var = this.n;
+        View[] viewPages = fr0Var.getViewPages();
+        if (Math.abs(fr0Var.getCurrentPosition() - fr0Var.getPositionAnimated()) >= 0.5f || (view = viewPages[1]) == null) {
+            view = viewPages[0];
+        }
+        if (!(view instanceof rr0) || (qabVar = ((rr0) view).a) == null) {
+            return null;
+        }
+        return qabVar.E;
+    }
+
+    public qab getCurrentList() {
+        qab qabVar;
+        View currentView = this.n.getCurrentView();
+        if (!(currentView instanceof rr0) || (qabVar = ((rr0) currentView).a) == null) {
+            return null;
+        }
+        return qabVar;
+    }
+
+    public tb9 getCurrentListView() {
+        View currentView = this.n.getCurrentView();
+        if (currentView instanceof rr0) {
+            return ((rr0) currentView).f;
+        }
+        return null;
+    }
+
+    public int getItemsCount() {
+        qab qabVar;
+        View currentView = this.n.getCurrentView();
+        if (!(currentView instanceof rr0) || (qabVar = ((rr0) currentView).a) == null) {
+            return 0;
+        }
+        return qabVar.i.size();
+    }
+
+    public int getStartedTrackingX() {
+        return 0;
+    }
+
+    public final void h() {
+        qab qabVar;
+        View currentView = this.n.getCurrentView();
+        if (!(currentView instanceof rr0) || (qabVar = ((rr0) currentView).a) == null) {
+            return;
+        }
+        ArrayList arrayList = qabVar.i;
+        for (int i = 0; i < arrayList.size(); i++) {
+            if (c((a87) arrayList.get(i))) {
+                g((a87) arrayList.get(i));
+            }
+        }
+    }
+
+    public final void i(boolean z) {
+        qab qabVar;
+        cdb cdbVar;
+        ArrayList arrayList = new ArrayList(this.e.G);
+        ArrayList arrayList2 = this.h;
+        int size = arrayList2.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList2.get(i);
+            i++;
+            String str = (String) obj;
+            if (!arrayList.contains(str)) {
+                arrayList.add(str);
+            }
+        }
+        dbb O1 = fg7.s1(this.b).O1();
+        long j = this.d;
+        ArrayList E = O1.E(j);
+        if (E != null) {
+            int size2 = E.size();
+            int i2 = 0;
+            while (i2 < size2) {
+                Object obj2 = E.get(i2);
+                i2++;
+                cbb cbbVar = (cbb) obj2;
+                if (cbbVar != null && (cdbVar = cbbVar.c) != null && cdbVar.J0 == j && !TextUtils.isEmpty(cdbVar.K0) && !arrayList.contains(cdbVar.K0)) {
+                    arrayList.add(cdbVar.K0);
+                }
+            }
+        }
+        ArrayList arrayList3 = this.f;
+        ArrayList arrayList4 = new ArrayList(arrayList3);
+        arrayList3.clear();
+        int size3 = arrayList.size();
+        int i3 = 0;
+        while (i3 < size3) {
+            Object obj3 = arrayList.get(i3);
+            i3++;
+            String str2 = (String) obj3;
+            int i4 = 0;
+            while (true) {
+                if (i4 >= arrayList4.size()) {
+                    qabVar = null;
+                    break;
+                } else {
+                    if (TextUtils.equals(((qab) arrayList4.get(i4)).E, str2)) {
+                        qabVar = (qab) arrayList4.get(i4);
+                        break;
+                    }
+                    i4++;
+                }
+            }
+            if (qabVar == null) {
+                qab qabVar2 = new qab(this.b, this.d, str2, null);
+                qabVar2.H(null);
+                qabVar = qabVar2;
+            }
+            arrayList3.add(qabVar);
+        }
+        fr0 fr0Var = this.n;
+        fr0Var.l(true);
+        SpannableString spannableString = new SpannableString("+ ".concat(ve6.M0(2131746430, null)));
+        zn2 zn2Var = new zn2(R.drawable.msg_filled_plus, 0);
+        zn2Var.I = 0.9f;
+        zn2Var.J = 0.9f;
+        zn2Var.H = 0.85f;
+        spannableString.setSpan(zn2Var, 0, 1, 33);
+        wnc wncVar = this.r;
+        wncVar.a(-1, spannableString);
+        wncVar.y.f();
+        boolean z2 = arrayList3.size() + 1 > 1;
+        Boolean bool = this.s;
+        if (bool == null || bool.booleanValue() != z2) {
+            ValueAnimator valueAnimator = this.y;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+            }
+            this.s = Boolean.valueOf(z2);
+            if (!z) {
+                this.x = z2 ? 1.0f : 0.0f;
+                wncVar.setTranslationY(gl.M(z2 ? 0.0f : -42.0f));
+                fr0Var.setTranslationY(gl.M(z2 ? 42.0f : 0.0f));
+                return;
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.x, z2 ? 1.0f : 0.0f);
+            this.y = ofFloat;
+            ofFloat.addUpdateListener(new g0(this, (byte) 18));
+            this.y.addListener(new y7((byte) 6, (Object) this, z2));
+            this.y.setDuration(320L);
+            this.y.setInterpolator(q53.h);
+            this.y.start();
+        }
+    }
+
+    public final void j() {
+        View currentView = this.n.getCurrentView();
+        if (currentView instanceof rr0) {
+            rr0 rr0Var = (rr0) currentView;
+            jr0 jr0Var = rr0Var.f;
+            for (int i = 0; i < jr0Var.getChildCount(); i++) {
+                View childAt = jr0Var.getChildAt(i);
+                if (childAt instanceof ioa) {
+                    ioa ioaVar = (ioa) childAt;
+                    ioaVar.i(rr0Var.a0.c(ioaVar.getMessageObject()), true);
+                }
+            }
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        LongSparseArray longSparseArray = F;
+        if (longSparseArray == null) {
+            longSparseArray = new LongSparseArray();
+            F = longSparseArray;
+        }
+        int i = this.b;
+        long j = i;
+        LongSparseArray longSparseArray2 = (LongSparseArray) longSparseArray.get(j);
+        if (longSparseArray2 == null) {
+            LongSparseArray longSparseArray3 = F;
+            LongSparseArray longSparseArray4 = new LongSparseArray();
+            longSparseArray3.put(j, longSparseArray4);
+            longSparseArray2 = longSparseArray4;
+        }
+        longSparseArray2.put(this.d, this);
+        nr7.f(i).b(this, nr7.A5);
+        nr7.f(i).b(this, nr7.y5);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        LongSparseArray longSparseArray = F;
+        if (longSparseArray == null) {
+            longSparseArray = new LongSparseArray();
+            F = longSparseArray;
+        }
+        int i = this.b;
+        LongSparseArray longSparseArray2 = (LongSparseArray) longSparseArray.get(i);
+        if (longSparseArray2 != null) {
+            longSparseArray2.remove(this.d);
+        }
+        nr7.f(i).n(this, nr7.A5);
+        nr7.f(i).n(this, nr7.y5);
+    }
+
+    public void setVisibleHeight(int i) {
+        this.w = i;
+        View[] viewPages = this.n.getViewPages();
+        if (viewPages != null) {
+            for (View view : viewPages) {
+                if (view instanceof rr0) {
+                    ((rr0) view).setVisibleHeight(i);
+                }
+            }
+        }
+    }
+
+    @Override // vsb
+    public final void updateColors() {
+        ysb ysbVar = this.c;
+        try {
+            setBackgroundColor(ctb.v(ctb.v0(ctb.d6, ysbVar), ctb.p1(0.04f, ctb.v0(ctb.G6, ysbVar))));
+            invalidate();
+        } catch (Exception e) {
+            ae4.g(e, true);
+        }
+    }
+
+    @Override // vsb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

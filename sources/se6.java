@@ -1,26 +1,115 @@
 // default package
 
-import android.text.InputFilter;
-import android.text.Spanned;
+import android.text.TextUtils;
+import java.io.File;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class se6 implements InputFilter {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class se6 {
+    public String a;
+    public String b;
+    public String c;
+    public String d;
+    public String e;
+    public String f;
+    public boolean g;
+    public int h;
+    public int i;
+    public boolean j;
+    public int k;
 
-    @Override // android.text.InputFilter
-    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
-        switch (this.a) {
-            case 0:
-                if (charSequence != null) {
-                    String charSequence2 = charSequence.toString();
-                    if (charSequence2.contains("\n")) {
-                        return charSequence2.replaceAll("\n", "");
-                    }
+    public static se6 a(String str) {
+        se6 se6Var = null;
+        if (str != null && str.length() != 0) {
+            String[] split = str.split("\\|");
+            if (split.length >= 4) {
+                se6Var = new se6();
+                se6Var.a = split[0];
+                se6Var.b = split[1];
+                se6Var.c = split[2].toLowerCase();
+                se6Var.d = split[3];
+                if (split.length >= 5) {
+                    se6Var.h = Utilities.z(split[4]).intValue();
                 }
-                return null;
-            default:
-                return String.valueOf(charSequence).replaceAll("[^\\d_\\p{L}\\x{200c}\\x{00b7}\\x{0d80}-\\x{0dff}]", "");
+                se6Var.e = split.length >= 6 ? split[5] : "";
+                se6Var.f = split.length >= 7 ? split[6] : se6Var.c;
+                if (split.length >= 8) {
+                    se6Var.g = Utilities.z(split[7]).intValue() == 1;
+                }
+                if (split.length >= 9) {
+                    se6Var.i = Utilities.z(split[8]).intValue();
+                }
+                if (split.length >= 10) {
+                    se6Var.k = Utilities.z(split[9]).intValue();
+                } else {
+                    se6Var.k = ConnectionsManager.DEFAULT_DATACENTER_ID;
+                }
+                if (!TextUtils.isEmpty(se6Var.e)) {
+                    se6Var.e = se6Var.e.replace("-", "_");
+                }
+            }
         }
+        return se6Var;
+    }
+
+    public final String b() {
+        if (this.d == null || i() || j()) {
+            boolean j = j();
+            String str = this.c;
+            return j ? m00.i("unofficial_", str) : str;
+        }
+        return "local_" + this.c;
+    }
+
+    public final String c() {
+        return this.c.replace("_", "-");
+    }
+
+    public final File d() {
+        if (j()) {
+            return new File(a.h(), m00.k(new StringBuilder("unofficial_base_"), this.c, ".xml"));
+        }
+        return null;
+    }
+
+    public final File e() {
+        if (i()) {
+            return new File(a.h(), m00.k(new StringBuilder("remote_"), this.c, ".xml"));
+        }
+        if (j()) {
+            return new File(a.h(), m00.k(new StringBuilder("unofficial_"), this.c, ".xml"));
+        }
+        if (TextUtils.isEmpty(this.d)) {
+            return null;
+        }
+        return new File(this.d);
+    }
+
+    public final String f() {
+        String str = this.e;
+        if (str == null) {
+            str = "";
+        }
+        TextUtils.isEmpty(this.f);
+        return this.a + "|" + this.b + "|" + this.c + "|" + this.d + "|" + this.h + "|" + str + "|" + this.f + "|" + (this.g ? 1 : 0) + "|" + this.i + "|" + this.k;
+    }
+
+    public final boolean g() {
+        return (!j() || TextUtils.isEmpty(this.e) || this.e.equals(this.c)) ? false : true;
+    }
+
+    public final boolean h() {
+        return (TextUtils.isEmpty(this.d) || i() || j()) ? false : true;
+    }
+
+    public final boolean i() {
+        return "remote".equals(this.d);
+    }
+
+    public final boolean j() {
+        return "unofficial".equals(this.d);
     }
 }

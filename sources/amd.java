@@ -1,78 +1,129 @@
 // default package
 
+import android.app.PendingIntent;
 import android.os.Bundle;
-import java.util.LinkedHashMap;
+import android.os.Looper;
+import android.os.Message;
+import android.text.TextUtils;
+import android.util.Log;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class amd {
-    public static final cj7 a = new cj7((byte) 25);
-    public static final jfe b = new jfe();
-    public static final sh5 c = new sh5(25);
+public final class amd extends ud9 {
+    public final /* synthetic */ sg0 a;
 
-    public static final fx9 a(o23 o23Var) {
-        o23Var.getClass();
-        mx9 mx9Var = (mx9) o23Var.b(a);
-        if (mx9Var == null) {
-            wd6.i("CreationExtras must have a value by `SAVED_STATE_REGISTRY_OWNER_KEY`");
-            return null;
-        }
-        rlc rlcVar = (rlc) o23Var.b(b);
-        if (rlcVar == null) {
-            wd6.i("CreationExtras must have a value by `VIEW_MODEL_STORE_OWNER_KEY`");
-            return null;
-        }
-        Bundle bundle = (Bundle) o23Var.b(c);
-        String str = (String) o23Var.b(o8f.e);
-        if (str == null) {
-            wd6.i("CreationExtras must have a value by `VIEW_MODEL_KEY`");
-            return null;
-        }
-        lx9 d = mx9Var.g().d();
-        hx9 hx9Var = d instanceof hx9 ? (hx9) d : null;
-        if (hx9Var == null) {
-            llb.g("enableSavedStateHandles() wasn't called prior to createSavedStateHandle() call");
-            return null;
-        }
-        LinkedHashMap linkedHashMap = c(rlcVar).b;
-        fx9 fx9Var = (fx9) linkedHashMap.get(str);
-        if (fx9Var != null) {
-            return fx9Var;
-        }
-        Class[] clsArr = fx9.f;
-        hx9Var.a();
-        Bundle bundle2 = hx9Var.c;
-        Bundle bundle3 = bundle2 != null ? bundle2.getBundle(str) : null;
-        Bundle bundle4 = hx9Var.c;
-        if (bundle4 != null) {
-            bundle4.remove(str);
-        }
-        Bundle bundle5 = hx9Var.c;
-        if (bundle5 != null && bundle5.isEmpty()) {
-            hx9Var.c = null;
-        }
-        fx9 a2 = z2f.a(bundle3, bundle);
-        linkedHashMap.put(str, a2);
-        return a2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public amd(sg0 sg0Var, Looper looper) {
+        super(looper, (byte) 4);
+        this.a = sg0Var;
     }
 
-    public static final void b(mx9 mx9Var) {
-        e56 e56Var = mx9Var.m().b;
-        if (e56Var != e56.b && e56Var != e56.c) {
-            wd6.i("Failed requirement.");
-        } else if (mx9Var.g().d() == null) {
-            hx9 hx9Var = new hx9(mx9Var.g(), (rlc) mx9Var);
-            mx9Var.g().f("androidx.lifecycle.internal.SavedStateHandlesProvider", hx9Var);
-            mx9Var.m().a(new n99(hx9Var, (byte) 2));
+    @Override // android.os.Handler
+    public final void handleMessage(Message message) {
+        Boolean bool;
+        wed wedVar;
+        sg0 sg0Var = this.a;
+        int i = sg0Var.C.get();
+        int i2 = message.arg1;
+        int i3 = message.what;
+        if (i != i2) {
+            if ((i3 == 2 || i3 == 1 || i3 == 7) && (wedVar = (wed) message.obj) != null) {
+                wedVar.c();
+                return;
+            }
+            return;
         }
-    }
-
-    public static final ix9 c(rlc rlcVar) {
-        o8f o8fVar = new o8f((byte) 25);
-        qlc f = rlcVar.f();
-        o23 d = rlcVar instanceof rg5 ? ((rg5) rlcVar).d() : m23.b;
-        f.getClass();
-        d.getClass();
-        return (ix9) new er9(f, o8fVar, d).t(hc9.a(ix9.class), "androidx.lifecycle.internal.SavedStateHandlesVM");
+        if ((i3 == 1 || i3 == 7 || i3 == 4 || i3 == 5) && !sg0Var.r()) {
+            wed wedVar2 = (wed) message.obj;
+            if (wedVar2 != null) {
+                wedVar2.c();
+                return;
+            }
+            return;
+        }
+        int i4 = message.what;
+        if (i4 == 4) {
+            sg0Var.z = new zt2(message.arg2, null, null);
+            if (!sg0Var.A) {
+                TextUtils.isEmpty(sg0Var.l());
+            }
+            zt2 zt2Var = sg0Var.z;
+            if (zt2Var == null) {
+                zt2Var = new zt2(8, null, null);
+            }
+            sg0Var.o.a(zt2Var);
+            sg0Var.s(zt2Var);
+            return;
+        }
+        if (i4 == 5) {
+            zt2 zt2Var2 = sg0Var.z;
+            if (zt2Var2 == null) {
+                zt2Var2 = new zt2(8, null, null);
+            }
+            sg0Var.o.a(zt2Var2);
+            sg0Var.s(zt2Var2);
+            return;
+        }
+        if (i4 == 3) {
+            Object obj = message.obj;
+            zt2 zt2Var3 = new zt2(message.arg2, obj instanceof PendingIntent ? (PendingIntent) obj : null, null);
+            sg0Var.o.a(zt2Var3);
+            sg0Var.s(zt2Var3);
+            return;
+        }
+        if (i4 == 6) {
+            sg0Var.A(5, null);
+            ac9 ac9Var = sg0Var.t;
+            if (ac9Var != null) {
+                ((a35) ac9Var.b).onConnectionSuspended(message.arg2);
+            }
+            sg0Var.t(message.arg2);
+            sg0Var.y(5, 1, null);
+            return;
+        }
+        if (i4 == 2 && !sg0Var.q()) {
+            wed wedVar3 = (wed) message.obj;
+            if (wedVar3 != null) {
+                wedVar3.c();
+                return;
+            }
+            return;
+        }
+        int i5 = message.what;
+        if (i5 != 2 && i5 != 1 && i5 != 7) {
+            StringBuilder sb = new StringBuilder(String.valueOf(i5).length() + 34);
+            sb.append("Don't know how to handle message: ");
+            sb.append(i5);
+            Log.wtf("GmsClient", sb.toString(), new Exception());
+            return;
+        }
+        wed wedVar4 = (wed) message.obj;
+        synchronized (wedVar4) {
+            bool = wedVar4.a;
+            if (wedVar4.b) {
+                String obj2 = wedVar4.toString();
+                StringBuilder sb2 = new StringBuilder(obj2.length() + 47);
+                sb2.append("Callback proxy ");
+                sb2.append(obj2);
+                sb2.append(" being reused. This is not safe.");
+                Log.w("GmsClient", sb2.toString());
+            }
+        }
+        if (bool != null) {
+            sg0 sg0Var2 = wedVar4.f;
+            int i6 = wedVar4.d;
+            if (i6 != 0) {
+                sg0Var2.A(1, null);
+                Bundle bundle = wedVar4.e;
+                wedVar4.b(new zt2(i6, bundle != null ? (PendingIntent) bundle.getParcelable("pendingIntent") : null, null));
+            } else if (!wedVar4.a()) {
+                sg0Var2.A(1, null);
+                wedVar4.b(new zt2(8, null, null));
+            }
+        }
+        synchronized (wedVar4) {
+            wedVar4.b = true;
+        }
+        wedVar4.c();
     }
 }

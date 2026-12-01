@@ -1,106 +1,213 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.graphics.Canvas;
-import android.graphics.Paint;
 import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.graphics.Region;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.messenger.beta.R;
+import android.graphics.RectF;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes3.dex */
-public final class mxb extends View implements rl4 {
-    public final Drawable a;
-    public final int b;
-    public Bitmap c;
-    public final Paint d;
-    public final Paint e;
+public class mxb extends Path {
+    public final int a = gl.M(10.0f);
+    public final float[] b;
+    public ArrayList c;
+    public ArrayList d;
+    public float e;
     public float f;
-    public final mm h;
-    private final Path n;
+    public float g;
+    public float h;
+    public float i;
+    public float j;
+    public float k;
 
-    public mxb(Activity activity) {
-        super(activity);
-        Paint paint = new Paint(1);
-        this.d = paint;
-        Paint paint2 = new Paint(3);
-        this.e = paint2;
-        this.h = new mm(this, 0L, 350L, v43.h);
-        this.n = new Path();
-        this.a = activity.getResources().getDrawable(R.drawable.media_dual_camera2_shadow).mutate();
-        this.b = R.drawable.media_dual_camera2;
-        paint.setColor(-1);
-        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+    public mxb() {
+        this.b = new float[]{r2, r2, r2, r2, 0.0f, 0.0f, 0.0f, 0.0f};
+        float M = gl.M(2.0f);
     }
 
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        if (this.c == null) {
-            this.c = BitmapFactory.decodeResource(getResources(), this.b);
+    public static int c(ArrayList arrayList) {
+        if (arrayList == null) {
+            return 0;
         }
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        Bitmap bitmap = this.c;
-        if (bitmap != null) {
-            bitmap.recycle();
-            this.c = null;
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        float e = this.h.e(false, this.f);
-        Drawable drawable = this.a;
-        int intrinsicWidth = drawable.getIntrinsicWidth();
-        int intrinsicHeight = drawable.getIntrinsicHeight();
-        Rect rect = hl.Q;
-        rect.set((getWidth() - intrinsicWidth) / 2, (getHeight() - intrinsicHeight) / 2, (getWidth() + intrinsicWidth) / 2, (getHeight() + intrinsicHeight) / 2);
-        if (e <= 0.0f) {
-            drawable.setBounds(rect);
-            drawable.draw(canvas);
-        } else if (e < 1.0f) {
-            canvas.save();
-            this.n.rewind();
-            this.n.addCircle(getWidth() / 2.0f, getHeight() / 2.0f, hl.M(16.0f) * e, Path.Direction.CW);
-            canvas.clipPath(this.n, Region.Op.DIFFERENCE);
-            drawable.setBounds(rect);
-            drawable.draw(canvas);
-            canvas.restore();
-        }
-        if (e > 0.0f) {
-            canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), lq7.d4, 31);
-            canvas.drawCircle(getWidth() / 2.0f, getHeight() / 2.0f, hl.M(16.0f) * e, this.d);
-            canvas.save();
-            Bitmap bitmap = this.c;
-            if (bitmap != null) {
-                canvas.drawBitmap(bitmap, (Rect) null, rect, this.e);
+        int i = 0;
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            if (arrayList.get(i2) != null) {
+                i += ((fxb) arrayList.get(i2)).e;
             }
-            canvas.restore();
-            canvas.restore();
+        }
+        return i;
+    }
+
+    public final void a(float f, float f2, float f3, float f4, float f5, float f6, ArrayList arrayList) {
+        float f7;
+        float f8 = f;
+        float f9 = f3;
+        if (arrayList == null || arrayList.isEmpty()) {
+            rewind();
+            return;
+        }
+        float f10 = 0.0f;
+        if (Math.abs(this.e - f4) <= 1.0f && Math.abs(this.f - f5) <= 0.01f && Math.abs(this.g - 0.0f) <= 0.1f && Math.abs(this.h - f6) <= 1.0f && Math.abs(this.i - f8) <= 1.0f && Math.abs(this.j - f2) <= 1.0f && Math.abs(this.k - f9) <= 1.0f) {
+            ArrayList arrayList2 = this.c;
+            if (arrayList2 != null && arrayList2.size() == arrayList.size()) {
+                for (int i = 0; i < arrayList2.size(); i++) {
+                    if (((Integer) arrayList2.get(i)).intValue() == (arrayList.get(i) == null ? 0 : ((fxb) arrayList.get(i)).b)) {
+                    }
+                }
+            }
+            ArrayList arrayList3 = this.d;
+            if (arrayList3 == null || arrayList3.size() != arrayList.size()) {
+                return;
+            }
+            for (int i2 = 0; i2 < arrayList3.size(); i2++) {
+                if (((Float) arrayList3.get(i2)).floatValue() != (arrayList.get(i2) == null ? 0.0f : ((fxb) arrayList.get(i2)).a.e(false, ((fxb) arrayList.get(i2)).c))) {
+                    return;
+                }
+            }
+        }
+        ArrayList arrayList4 = this.c;
+        if (arrayList4 == null) {
+            this.c = new ArrayList();
+        } else {
+            arrayList4.clear();
+        }
+        int i3 = 0;
+        while (i3 < arrayList.size()) {
+            i3 = of4.g(arrayList.get(i3) == null ? 0 : ((fxb) arrayList.get(i3)).b, i3, 1, this.c);
+        }
+        ArrayList arrayList5 = this.d;
+        if (arrayList5 == null) {
+            this.d = new ArrayList();
+        } else {
+            arrayList5.clear();
+        }
+        for (int i4 = 0; i4 < arrayList.size(); i4++) {
+            this.d.add(Float.valueOf(arrayList.get(i4) == null ? 0.0f : ((fxb) arrayList.get(i4)).a.e(false, ((fxb) arrayList.get(i4)).c)));
+        }
+        this.i = f8;
+        this.j = f2;
+        this.k = f9;
+        this.g = 0.0f;
+        this.f = f5;
+        this.e = f4;
+        this.h = f6;
+        ArrayList arrayList6 = this.d;
+        rewind();
+        float round = Math.round(gl.O(3.3333f));
+        int i5 = 0;
+        for (int i6 = 0; i6 < arrayList.size(); i6++) {
+            if (arrayList.get(i6) != null) {
+                i5 = Math.max(i5, ((fxb) arrayList.get(i6)).b);
+            }
+        }
+        int max = Math.max(0, (int) (((f2 - this.a) - f8) / round));
+        int min = Math.min(i5 - 1, (int) Math.ceil(((f9 + r13) - f8) / round));
+        while (max <= min) {
+            float f11 = max;
+            float M = (f11 * round) + f8 + gl.M(2.0f);
+            float f12 = f10;
+            int i7 = 0;
+            for (int i8 = 0; i8 < arrayList.size(); i8++) {
+                short s = (arrayList.get(i8) == null || max >= ((fxb) arrayList.get(i8)).b) ? (short) 0 : ((fxb) arrayList.get(i8)).d[max];
+                if (f11 < ((Float) arrayList6.get(i8)).floatValue() && max + 1 > ((Float) arrayList6.get(i8)).floatValue()) {
+                    s = (short) ((((Float) arrayList6.get(i8)).floatValue() - f11) * s);
+                } else if (f11 > ((Float) arrayList6.get(i8)).floatValue()) {
+                    s = 0;
+                }
+                i7 += s;
+            }
+            float f13 = f5 <= f12 ? f12 : (i7 / f5) * f4 * 0.6f;
+            if (M < f2 || M > f9) {
+                f13 *= f12;
+                if (f13 <= f12) {
+                    f7 = f12;
+                    max++;
+                    f8 = f;
+                    f9 = f3;
+                    f10 = f7;
+                }
+            }
+            f7 = f12;
+            float max2 = Math.max(f13, gl.S1(gl.O(0.66f), gl.O(1.5f), f7));
+            RectF rectF = gl.P;
+            rectF.set(M, gl.S1(f6 - max2, et2.B(f4, max2, 2.0f, f6), f7), gl.O(1.66f) + M, gl.S1(f6, of4.y(f4, max2, 2.0f, f6), f7));
+            addRoundRect(rectF, this.b, Path.Direction.CW);
+            max++;
+            f8 = f;
+            f9 = f3;
+            f10 = f7;
         }
     }
 
-    @Override // rl4
-    public void setInvert(float f) {
-        this.a.setColorFilter(new PorterDuffColorFilter(fn2.f(f, -1, -16777216), PorterDuff.Mode.MULTIPLY));
-        this.d.setColor(fn2.f(f, -1, -16777216));
-    }
-
-    public void setValue(boolean z) {
-        this.f = z ? 1.0f : 0.0f;
-        invalidate();
+    public final void b(float f, float f2, float f3, float f4, long j, float f5, float f6, float f7, fxb fxbVar) {
+        ArrayList arrayList;
+        float f8 = f;
+        float f9 = f2;
+        float f10 = f3;
+        if (fxbVar == null) {
+            rewind();
+            return;
+        }
+        int i = fxbVar.b;
+        lm lmVar = fxbVar.a;
+        float e = lmVar.e(false, fxbVar.c);
+        if (0 == j && Math.abs(this.e - f5) <= 1.0f && Math.abs(this.f - f6) <= 0.01f && Math.abs(this.g - f4) <= 0.1f && Math.abs(this.h - f7) <= 1.0f && Math.abs(this.i - f8) <= 1.0f && Math.abs(this.j - f9) <= 1.0f && Math.abs(this.k - f10) <= 1.0f && (arrayList = this.c) != null && arrayList.size() == 1) {
+            ArrayList arrayList2 = this.d;
+            if (Math.abs(((arrayList2 == null || arrayList2.isEmpty()) ? 0.0f : ((Float) this.d.get(0)).floatValue()) - e) <= 0.01f) {
+                return;
+            }
+        }
+        ArrayList arrayList3 = this.c;
+        if (arrayList3 == null) {
+            this.c = new ArrayList();
+        } else {
+            arrayList3.clear();
+        }
+        this.c.add(Integer.valueOf(i));
+        ArrayList arrayList4 = this.d;
+        if (arrayList4 == null) {
+            this.d = new ArrayList();
+        } else {
+            arrayList4.clear();
+        }
+        this.d.add(Float.valueOf(e));
+        this.i = f8;
+        this.j = f9;
+        this.k = f10;
+        this.g = f4;
+        this.f = f6;
+        this.e = f5;
+        this.h = f7;
+        float e2 = lmVar.e(false, fxbVar.c);
+        rewind();
+        float round = Math.round(gl.O(3.3333f));
+        int max = Math.max(0, (int) (((f9 - this.a) - f8) / round));
+        int min = Math.min(i - 1, (int) Math.ceil(((r13 + f10) - f8) / round));
+        while (max <= min) {
+            float f11 = max;
+            float M = (f11 * round) + f8 + gl.M(2.0f);
+            float f12 = f6 <= 0.0f ? 0.0f : (fxbVar.d[max] / f6) * f5 * 0.6f;
+            if (f11 < e2 && max + 1 > e2) {
+                f12 *= e2 - f11;
+            } else if (f11 > e2) {
+                f12 = 0.0f;
+            }
+            if (M < f9 || M > f10) {
+                f12 *= f4;
+                if (f12 <= 0.0f) {
+                    max++;
+                    f8 = f;
+                    f9 = f2;
+                    f10 = f3;
+                }
+            }
+            float max2 = Math.max(f12, gl.S1(gl.O(0.66f), gl.O(1.5f), f4));
+            RectF rectF = gl.P;
+            rectF.set(M, gl.S1(f7 - max2, et2.B(f5, max2, 2.0f, f7), f4), gl.O(1.66f) + M, gl.S1(f7, of4.y(f5, max2, 2.0f, f7), f4));
+            addRoundRect(rectF, this.b, Path.Direction.CW);
+            max++;
+            f8 = f;
+            f9 = f2;
+            f10 = f3;
+        }
     }
 }

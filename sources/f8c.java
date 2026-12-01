@@ -1,47 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class f8c implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ y8c b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ a77 d;
-    public final /* synthetic */ long e;
-    public final /* synthetic */ int f;
+import android.content.Context;
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import android.view.View;
 
-    public /* synthetic */ f8c(y8c y8cVar, String str, a77 a77Var, long j, int i, byte b) {
-        this.a = b;
-        this.b = y8cVar;
-        this.c = str;
-        this.d = a77Var;
-        this.e = j;
-        this.f = i;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class f8c extends tb9 {
+    public final /* synthetic */ u8c f3;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public f8c(u8c u8cVar, Context context) {
+        super(context, null);
+        this.f3 = u8cVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.c;
-        switch (b) {
-            case 0:
-                y8c y8cVar = this.b;
-                a77 a77Var = this.d;
-                long j = this.e;
-                int i = this.f;
-                uve.b(str, new j8c(y8cVar, a77Var, j, i), new j8c(y8cVar, a77Var, j, i), false);
-                break;
-            default:
-                if (str == null) {
-                    str = "und";
-                }
-                a77 a77Var2 = this.d;
-                a77Var2.k.originalLanguage = str;
-                y8c y8cVar2 = this.b;
-                y8cVar2.getMessagesStorage().Z1(this.e, a77Var2.k);
-                y8cVar2.w.remove(Integer.valueOf(this.f));
-                y8cVar2.e(a77Var2);
-                break;
+    @Override // tb9, android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            float y = motionEvent.getY();
+            u8c u8cVar = this.f3;
+            if (y < u8cVar.A0(true) - getTop()) {
+                u8cVar.dismiss();
+                return true;
+            }
         }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override // androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean onRequestFocusInDescendants(int i, Rect rect) {
+        return true;
+    }
+
+    @Override // androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.ViewParent
+    public final void requestChildFocus(View view, View view2) {
     }
 }

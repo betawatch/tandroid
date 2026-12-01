@@ -1,79 +1,76 @@
 // default package
 
-import android.os.Build;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import android.location.Location;
+import android.view.View;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class e52 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ChatAttachAlertPhotoLayout b;
+    public final /* synthetic */ p52 b;
 
-    public /* synthetic */ e52(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, byte b) {
+    public /* synthetic */ e52(p52 p52Var, byte b) {
         this.a = b;
-        this.b = chatAttachAlertPhotoLayout;
+        this.b = p52Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
+        Location location;
         byte b = this.a;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.b;
+        p52 p52Var = this.b;
         switch (b) {
             case 0:
-                boolean z = ChatAttachAlertPhotoLayout.x1;
-                chatAttachAlertPhotoLayout.b.c.removeView(chatAttachAlertPhotoLayout.Q);
-                chatAttachAlertPhotoLayout.Q = null;
+            case 3:
+                p52Var.d0();
                 break;
             case 1:
-                boolean z2 = ChatAttachAlertPhotoLayout.x1;
-                chatAttachAlertPhotoLayout.x.setVisibility(8);
+                p52Var.q0();
                 break;
             case 2:
-                boolean z3 = ChatAttachAlertPhotoLayout.x1;
-                chatAttachAlertPhotoLayout.x0(false);
-                chatAttachAlertPhotoLayout.o0 = null;
-                break;
-            case 3:
-                boolean z4 = ChatAttachAlertPhotoLayout.x1;
-                chatAttachAlertPhotoLayout.x0(false);
-                chatAttachAlertPhotoLayout.o0 = null;
+                double[] dArr = p52Var.d.z4;
+                p52Var.v0(dArr[0], dArr[1]);
                 break;
             case 4:
-                boolean z5 = ChatAttachAlertPhotoLayout.x1;
-                chatAttachAlertPhotoLayout.H.f();
+                p52Var.getClass();
+                gl.d3(new e52(p52Var, (byte) 7));
                 break;
             case 5:
-                boolean z6 = ChatAttachAlertPhotoLayout.x1;
-                chatAttachAlertPhotoLayout.S();
-                break;
-            case 6:
-                boolean z7 = ChatAttachAlertPhotoLayout.x1;
-                s12 s12Var = chatAttachAlertPhotoLayout.b;
-                if (rr.b(s12Var.Z1.getParentActivity(), "android.permission.CAMERA") == 0) {
-                    chatAttachAlertPhotoLayout.m0();
+                cg6 cg6Var = p52Var.f0;
+                p52Var.r0();
+                if (!p52Var.C0) {
+                    n35 n35Var = p52Var.V;
+                    if (n35Var != null && (location = p52Var.A0) != null) {
+                        location.setLatitude(((bn5) n35Var.d().b).a);
+                        p52Var.A0.setLongitude(((bn5) p52Var.V.d().b).b);
+                    }
+                    cg6Var.L(p52Var.A0);
+                    cg6Var.H();
                     break;
                 } else {
-                    try {
-                        s12Var.Z1.getParentActivity().requestPermissions(new String[]{"android.permission.CAMERA"}, 18);
-                        break;
-                    } catch (Exception unused) {
-                        return;
-                    }
-                }
-            default:
-                boolean z8 = ChatAttachAlertPhotoLayout.x1;
-                try {
-                    int i = Build.VERSION.SDK_INT;
-                    s12 s12Var2 = chatAttachAlertPhotoLayout.b;
-                    if (i >= 33) {
-                        s12Var2.Z1.getParentActivity().requestPermissions(new String[]{"android.permission.READ_MEDIA_VIDEO", "android.permission.READ_MEDIA_IMAGES"}, 4);
-                    } else {
-                        s12Var2.Z1.getParentActivity().requestPermissions(new String[]{"android.permission.READ_EXTERNAL_STORAGE"}, 4);
-                    }
+                    p52Var.C0 = false;
                     break;
-                } catch (Exception unused2) {
-                    return;
                 }
+            case 6:
+                View view = p52Var.d0;
+                if (view.getTag() == null) {
+                    view.animate().alpha(0.0f).setDuration(180L).start();
+                    break;
+                }
+                break;
+            case 7:
+                View view2 = p52Var.d0;
+                view2.setTag(1);
+                view2.animate().alpha(0.0f).setDuration(180L).start();
+                p52Var.r0();
+                break;
+            case 8:
+                p52Var.v0(0.0d, 0.0d);
+                break;
+            default:
+                p52Var.d.e.g();
+                p52Var.invalidate();
+                break;
         }
     }
 }

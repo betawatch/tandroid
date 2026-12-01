@@ -1,70 +1,51 @@
 // default package
 
-import android.media.MediaDataSource;
-import android.net.Uri;
-import java.io.IOException;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteDatabase;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class mbb extends MediaDataSource {
-    public final Uri a;
-    public final long b;
-    public volatile je4 c;
-    public long d = -1;
-    public volatile boolean e;
+public final /* synthetic */ class mbb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ obb b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ int d;
 
-    public mbb(long j, Uri uri) {
-        this.a = uri;
-        this.b = j;
+    public /* synthetic */ mbb(obb obbVar, long j, int i, byte b) {
+        this.a = b;
+        this.b = obbVar;
+        this.c = j;
+        this.d = i;
     }
 
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-        this.e = true;
-        je4 je4Var = this.c;
-        if (je4Var != null) {
-            try {
-                je4Var.close();
-            } catch (Throwable unused) {
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.d;
+        long j = this.c;
+        obb obbVar = this.b;
+        switch (b) {
+            case 0:
+                vi7 vi7Var = obbVar.b;
+                SQLiteDatabase sQLiteDatabase = vi7Var.b;
+                try {
+                    Locale locale = Locale.US;
+                    sQLiteDatabase.executeFast("DELETE FROM stories WHERE dialog_id = " + j + " AND story_id = " + i).stepThis().dispose();
+                    break;
+                } catch (Throwable th) {
+                    vi7Var.p(th, true);
+                    return;
+                }
+            default:
+                vi7 vi7Var2 = obbVar.b;
+                SQLiteDatabase sQLiteDatabase2 = vi7Var2.b;
+                try {
+                    Locale locale2 = Locale.US;
+                    sQLiteDatabase2.executeFast("REPLACE INTO stories_counter VALUES(" + j + ", 0, " + i + ")").stepThis().dispose();
+                    break;
+                } catch (Throwable th2) {
+                    vi7Var2.p(th2, true);
+                }
         }
-    }
-
-    @Override // android.media.MediaDataSource
-    public final long getSize() {
-        return this.b;
-    }
-
-    @Override // android.media.MediaDataSource
-    public final synchronized int readAt(long j, byte[] bArr, int i, int i2) {
-        if (this.e) {
-            throw new IOException("closed");
-        }
-        if (j >= this.b) {
-            return -1;
-        }
-        if (i2 == 0) {
-            return 0;
-        }
-        if (this.c == null || j != this.d) {
-            je4 je4Var = this.c;
-            this.c = null;
-            if (je4Var != null) {
-                je4Var.close();
-            }
-            je4 je4Var2 = new je4();
-            je4Var2.open(new z73(j, this.a));
-            this.c = je4Var2;
-            this.d = j;
-        }
-        int read = this.c.read(bArr, i, i2);
-        if (this.e) {
-            throw new IOException("closed");
-        }
-        if (read <= 0) {
-            return read == 0 ? 0 : -1;
-        }
-        this.d += read;
-        return read;
     }
 }

@@ -1,7 +1,1188 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public interface vx2 extends xx2 {
-    wx2 getKey();
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
+import android.os.Build;
+import android.os.VibrationEffect;
+import android.os.Vibrator;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.WindowManager;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import java.util.WeakHashMap;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PhotoViewer;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class vx2 {
+    public static TextPaint f0;
+    public static volatile vx2 g0;
+    public final ImageReceiver A;
+    public final ImageReceiver B;
+    public y18 C;
+    private Path D;
+    public boolean E;
+    public float F;
+    public StaticLayout G;
+    public long H;
+    public int I;
+    public Drawable J;
+    public boolean K;
+    public ActionBarPopupWindow$ActionBarPopupWindowLayout L;
+    public float M;
+    public final Paint N;
+    public dp8 O;
+    public p21 P;
+    public FrameLayout Q;
+    public boolean R;
+    public boolean S;
+    public TLRPC.TL_messages_stickerSet T;
+    public final rx2 U;
+    public int V;
+    public TLRPC.Document W;
+    public gca X;
+    public String Y;
+    public TLRPC.BotInlineResult Z;
+    public int a;
+    public TLRPC.InputStickerSet a0;
+    public int b;
+    public Object b0;
+    public float c;
+    public ysb c0;
+    public float d;
+    public VibrationEffect d0;
+    public boolean e0;
+    public float f;
+    public float g;
+    public View h;
+    public boolean i;
+    public ls6 j;
+    public m8 k;
+    public tx2 l;
+    public boolean m;
+    public boolean n;
+    public ArrayList o;
+    public boolean p;
+    public int r;
+    public final d25 s;
+    public final wl0 t;
+    public final ColorDrawable u;
+    public Bitmap v;
+    public Activity w;
+    public WindowManager.LayoutParams x;
+    public yc y;
+    public rt z;
+    public float e = 0.0f;
+    public lt5 q = lt5.e;
+
+    public vx2() {
+        d25 d25Var = new d25();
+        this.s = d25Var;
+        this.t = new wl0(d25Var, d25Var, d25Var);
+        this.u = new ColorDrawable(1895825408);
+        this.A = new ImageReceiver(null);
+        this.B = new ImageReceiver(null);
+        this.E = false;
+        this.I = gl.M(200.0f);
+        this.N = new Paint(1);
+        this.U = new rx2(this);
+    }
+
+    public static vx2 e() {
+        vx2 vx2Var;
+        vx2 vx2Var2 = g0;
+        if (vx2Var2 != null) {
+            return vx2Var2;
+        }
+        synchronized (PhotoViewer.class) {
+            vx2Var = g0;
+            if (vx2Var == null) {
+                vx2Var = new vx2();
+                g0 = vx2Var;
+            }
+        }
+        return vx2Var;
+    }
+
+    public final boolean a(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        float f;
+        int i;
+        float f2;
+        int i2;
+        String str;
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout2;
+        ia9 ia9Var;
+        String str2;
+        ia9 ia9Var2;
+        tx2 tx2Var = this.l;
+        if (tx2Var == null) {
+            return false;
+        }
+        TLRPC.TL_messageMediaPoll d = tx2Var.d();
+        TLRPC.PollAnswer g = this.l.g();
+        if (d == null || d.poll == null || g == null) {
+            return false;
+        }
+        TLRPC.PollAnswerVoters E1 = a87.E1(d, g.option);
+        boolean z = E1 != null && E1.voters > 0 && a87.A(d);
+        boolean z2 = (a87.V4(d) || d.poll.closed || this.l.c()) ? false : true;
+        boolean z3 = !z2 && a87.D(d);
+        if (z) {
+            ia9 ia9Var3 = new ia9(this.r, this.c0, actionBarPopupWindow$ActionBarPopupWindowLayout.getContext());
+            ix5 ix5Var = new ix5(actionBarPopupWindow$ActionBarPopupWindowLayout, this.c0);
+            View view = ix5Var.G;
+            int b = actionBarPopupWindow$ActionBarPopupWindowLayout.b(view);
+            int i3 = ctb.E8;
+            ix5Var.W(ctb.p1(0.06f, ctb.v0(i3, this.c0)));
+            zl0 k = hzd.k(this.c0);
+            if (view != null) {
+                ia9Var = ia9Var3;
+                str2 = null;
+                ul0 c = this.t.c(view, null, true);
+                c.q(k);
+                view.setBackground(c);
+            } else {
+                ia9Var = ia9Var3;
+                str2 = null;
+            }
+            ix5Var.b(R.drawable.ic_ab_back, ve6.M0(2131753741, str2), new jx2(actionBarPopupWindow$ActionBarPopupWindowLayout, (byte) 0), false);
+            ix5Var.k();
+            a87 x = this.l.x();
+            Activity activity = this.w;
+            if ((activity instanceof LaunchActivity) && x != null) {
+                LaunchActivity launchActivity = (LaunchActivity) activity;
+                e lastFragment = (launchActivity.N() == null || launchActivity.N().getLastFragment() == null) ? null : launchActivity.N().getLastFragment();
+                if (lastFragment != null) {
+                    tec a = ia9Var.a(lastFragment, a87.B0(x.k), x.e1(), g.option, E1.voters, new gy1((Object) this, (Object) lastFragment, (byte) 11));
+                    ia9Var2 = ia9Var;
+                    ix5Var.q(a);
+                    ia9Var2.setText(ve6.G(E1.voters, "PollVotesCount", new Object[0]));
+                    ia9Var2.a.d(E1.recent_voters, false);
+                    ia9Var2.setLayoutParams(uxe.o(-1, 48));
+                    int i4 = ctb.I5;
+                    rf0 Y = ctb.Y(ctb.v0(i4, this.c0), 12, 0);
+                    wtb M = aub.M(i4);
+                    ysb ysbVar = this.c0;
+                    ia9Var2.setBackground(Y);
+                    aub.j(ia9Var2, Y, null, M, ysbVar);
+                    ia9Var2.setOnClickListener(new w0(actionBarPopupWindow$ActionBarPopupWindowLayout, b, (byte) 5));
+                    actionBarPopupWindow$ActionBarPopupWindowLayout.addView(ia9Var2);
+                    View j8Var = new j8(actionBarPopupWindow$ActionBarPopupWindowLayout.getContext(), this.c0);
+                    j8Var.setTag(R.id.fit_width_tag, 1);
+                    f = 0.06f;
+                    aub.i(j8Var, aub.K(0.06f, i3), this.c0);
+                    i = -1;
+                    j8Var.setLayoutParams(uxe.o(-1, 8));
+                    actionBarPopupWindow$ActionBarPopupWindowLayout.addView(j8Var);
+                }
+            }
+            ia9Var2 = ia9Var;
+            ia9Var2.setText(ve6.G(E1.voters, "PollVotesCount", new Object[0]));
+            ia9Var2.a.d(E1.recent_voters, false);
+            ia9Var2.setLayoutParams(uxe.o(-1, 48));
+            int i42 = ctb.I5;
+            rf0 Y2 = ctb.Y(ctb.v0(i42, this.c0), 12, 0);
+            wtb M2 = aub.M(i42);
+            ysb ysbVar2 = this.c0;
+            ia9Var2.setBackground(Y2);
+            aub.j(ia9Var2, Y2, null, M2, ysbVar2);
+            ia9Var2.setOnClickListener(new w0(actionBarPopupWindow$ActionBarPopupWindowLayout, b, (byte) 5));
+            actionBarPopupWindow$ActionBarPopupWindowLayout.addView(ia9Var2);
+            View j8Var2 = new j8(actionBarPopupWindow$ActionBarPopupWindowLayout.getContext(), this.c0);
+            j8Var2.setTag(R.id.fit_width_tag, 1);
+            f = 0.06f;
+            aub.i(j8Var2, aub.K(0.06f, i3), this.c0);
+            i = -1;
+            j8Var2.setLayoutParams(uxe.o(-1, 8));
+            actionBarPopupWindow$ActionBarPopupWindowLayout.addView(j8Var2);
+        } else {
+            f = 0.06f;
+            i = -1;
+        }
+        if (z2) {
+            i2 = i;
+            str = null;
+            f2 = f;
+            r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_select, ve6.M0(2131746875, null), false, this.c0).setOnClickListener(new ix2(this, (byte) 2));
+        } else {
+            f2 = f;
+            i2 = i;
+            str = null;
+        }
+        if (z3) {
+            actionBarPopupWindow$ActionBarPopupWindowLayout2 = actionBarPopupWindow$ActionBarPopupWindowLayout;
+            r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout2, R.drawable.msg_unvote, ve6.M0(2131743471, str), false, this.c0).setOnClickListener(new ix2(this, (byte) 3));
+        } else {
+            actionBarPopupWindow$ActionBarPopupWindowLayout2 = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        }
+        if (!z && (z2 || z3)) {
+            View j8Var3 = new j8(actionBarPopupWindow$ActionBarPopupWindowLayout2.getContext(), this.c0);
+            j8Var3.setTag(R.id.fit_width_tag, 1);
+            aub.i(j8Var3, aub.K(f2, ctb.E8), this.c0);
+            j8Var3.setLayoutParams(uxe.o(i2, 8));
+            actionBarPopupWindow$ActionBarPopupWindowLayout2.addView(j8Var3);
+        }
+        return z || z2 || z3;
+    }
+
+    public final void b() {
+        if (this.w == null || this.K) {
+            return;
+        }
+        gl.r(this.U);
+        this.F = 1.0f;
+        this.H = System.currentTimeMillis();
+        this.z.invalidate();
+        this.W = null;
+        this.a0 = null;
+        this.Y = null;
+        this.l = null;
+        this.E = false;
+        gl.e3(new gx2(this, (byte) 0), 200L);
+        dp8 dp8Var = this.O;
+        if (dp8Var != null) {
+            dp8Var.animate().alpha(0.0f).translationY(gl.M(56.0f)).setDuration(150L).setInterpolator(q53.f).start();
+        }
+        FrameLayout frameLayout = this.Q;
+        if (frameLayout != null) {
+            frameLayout.animate().alpha(0.0f).setDuration(150L).scaleX(0.6f).scaleY(0.6f).setInterpolator(q53.f).start();
+        }
+        nr7.e().k(nr7.k1, 8);
+    }
+
+    public final void c() {
+        k63 reactionsWindow;
+        p21 p21Var = this.P;
+        if (p21Var != null && (reactionsWindow = p21Var.getReactionsWindow()) != null && !reactionsWindow.r) {
+            reactionsWindow.d();
+            return;
+        }
+        this.K = false;
+        d();
+        b();
+    }
+
+    public final void d() {
+        m8 m8Var = this.k;
+        if (m8Var != null) {
+            m8Var.dismiss();
+            this.k = null;
+            return;
+        }
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.L;
+        if (actionBarPopupWindow$ActionBarPopupWindowLayout != null) {
+            yo8.t(actionBarPopupWindow$ActionBarPopupWindowLayout.animate().alpha(0.0f).scaleX(0.8f).scaleY(0.8f).translationY(gl.M(-12.0f)), q53.h, 320L);
+            this.L = null;
+            this.K = false;
+            if (this.R) {
+                b();
+            }
+        }
+    }
+
+    public final /* synthetic */ void f(Bitmap bitmap, Bitmap bitmap2) {
+        this.A.v0(true, false);
+        this.v = bitmap;
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        BitmapShader bitmapShader = new BitmapShader(bitmap, tileMode, tileMode);
+        Matrix matrix = new Matrix();
+        matrix.setScale(15.0f, 15.0f);
+        bitmapShader.setLocalMatrix(matrix);
+        if (Build.VERSION.SDK_INT >= 33) {
+            bitmapShader.setFilterMode(2);
+        }
+        Paint paint = this.N;
+        paint.setFilterBitmap(true);
+        paint.setShader(bitmapShader);
+        d25 d25Var = this.s;
+        d25Var.a(bitmap2);
+        fl0.d(d25Var, this.y);
+        this.t.d();
+        this.e0 = false;
+        rt rtVar = this.z;
+        if (rtVar != null) {
+            rtVar.invalidate();
+        }
+    }
+
+    public final void g(Canvas canvas) {
+        int min;
+        Drawable drawable;
+        if (this.z != null) {
+            boolean z = this.K;
+            byte b = 1;
+            ImageReceiver imageReceiver = this.A;
+            if (z && this.v == null && this.w != null && !this.e0) {
+                this.e0 = true;
+                imageReceiver.v0(false, false);
+                fz9.d(new o92(this, (byte) 11));
+            }
+            if (this.v != null) {
+                boolean z2 = this.K;
+                float f = this.M;
+                if (z2) {
+                    if (f != 1.0f) {
+                        float f2 = f + 0.13333334f;
+                        this.M = f2;
+                        if (f2 > 1.0f) {
+                            this.M = 1.0f;
+                        }
+                        this.z.invalidate();
+                    }
+                } else if (f != 0.0f) {
+                    float f3 = f - 0.13333334f;
+                    this.M = f3;
+                    if (f3 < 0.0f) {
+                        this.M = 0.0f;
+                    }
+                    this.z.invalidate();
+                }
+                float f4 = this.M;
+                if (f4 != 0.0f && this.v != null) {
+                    Paint paint = this.N;
+                    paint.setAlpha((int) (f4 * 255.0f));
+                    if (paint.getAlpha() != 255) {
+                        canvas.drawColor(ctb.p1(this.M, ctb.v0(ctb.a7, this.c0)));
+                    }
+                    canvas.drawPaint(paint);
+                }
+            }
+            int i = (int) (this.F * 180.0f);
+            ColorDrawable colorDrawable = this.u;
+            colorDrawable.setAlpha(i);
+            colorDrawable.setBounds(0, 0, this.z.getWidth(), this.z.getHeight());
+            colorDrawable.draw(canvas);
+            canvas.save();
+            lt5 lt5Var = this.q;
+            int i2 = lt5Var.d;
+            int i3 = lt5Var.b;
+            int i4 = i2 + i3;
+            if (this.V == 1) {
+                min = Math.min(this.z.getWidth(), this.z.getHeight() - i4) - gl.M(40.0f);
+            } else {
+                boolean z3 = this.S;
+                rt rtVar = this.z;
+                min = (int) (z3 ? Math.min(rtVar.getWidth(), this.z.getHeight() - i4) - gl.O(40.0f) : Math.min(rtVar.getWidth(), this.z.getHeight() - i4) / 1.8f);
+            }
+            float max = Math.max((min / 2) + i3 + (this.G != null ? gl.M(40.0f) : 0), ((this.z.getHeight() - i4) - this.I) / 2);
+            if (this.S) {
+                max += gl.M(40.0f);
+            }
+            canvas.translate(this.z.getWidth() / 2, this.e + max);
+            int i5 = (int) (min * ((this.F * 0.8f) / 0.8f));
+            if (this.V == 3) {
+                canvas.translate(0.0f, gl.M(70.0f));
+            }
+            boolean z4 = this.S;
+            float f5 = this.F;
+            ImageReceiver imageReceiver2 = this.B;
+            if (z4) {
+                float f6 = i5;
+                float f7 = 0.6669f * f6;
+                imageReceiver.setAlpha(f5);
+                float f8 = f6 - f7;
+                float f9 = f6 / 2.0f;
+                imageReceiver.i0((f8 - f9) - (0.0546875f * f6), (f8 / 2.0f) - f9, f7, f7);
+                imageReceiver.h(canvas, null);
+                imageReceiver2.setAlpha(this.F);
+                float f10 = (-i5) / 2.0f;
+                imageReceiver2.i0(f10, f10, f6, f6);
+                imageReceiver2.h(canvas, null);
+            } else {
+                imageReceiver.setAlpha(f5);
+                float f11 = (-i5) / 2.0f;
+                float f12 = i5;
+                imageReceiver.i0(f11, f11, f12, f12);
+                imageReceiver.h(canvas, null);
+            }
+            if (this.C != null) {
+                canvas.save();
+                float f13 = (-i5) / 2.0f;
+                canvas.translate(f13, f13);
+                float f14 = i5;
+                canvas.scale(f14 / this.C.getWidth(), f14 / this.C.getHeight());
+                this.C.setAlpha(this.F);
+                Path path = this.D;
+                if (path == null) {
+                    path = new Path();
+                    this.D = path;
+                }
+                path.rewind();
+                RectF rectF = gl.P;
+                rectF.set(0.0f, 0.0f, this.C.getWidth(), this.C.getHeight());
+                float f15 = f14 / 8.0f;
+                this.D.addRoundRect(rectF, f15, f15, Path.Direction.CW);
+                canvas.clipPath(this.D);
+                this.C.draw(canvas);
+                canvas.restore();
+            }
+            if (this.V == 1 && !this.m && (drawable = this.J) != null) {
+                int intrinsicWidth = drawable.getIntrinsicWidth();
+                int intrinsicHeight = this.J.getIntrinsicHeight();
+                int M = (int) (imageReceiver.Q0.top - gl.M(((this.d / gl.M(60.0f)) * 6.0f) + 17.0f));
+                this.J.setAlpha((int) ((1.0f - this.g) * 255.0f));
+                this.J.setBounds((-intrinsicWidth) / 2, (-intrinsicHeight) + M, intrinsicWidth / 2, M);
+                this.J.draw(canvas);
+            }
+            if (this.G != null) {
+                if (this.S) {
+                    canvas.translate((-r2.getWidth()) / 2.0f, ((-imageReceiver2.O0) / 2.0f) - gl.M(30.0f));
+                } else {
+                    canvas.translate((-r2.getWidth()) / 2.0f, ((-imageReceiver.O0) / 2.0f) - gl.M(30.0f));
+                }
+                f0.setAlpha((int) (this.F * 255.0f));
+                this.G.draw(canvas);
+            }
+            canvas.restore();
+            boolean z5 = this.E;
+            float f16 = this.F;
+            if (z5) {
+                if (f16 != 1.0f) {
+                    long currentTimeMillis = System.currentTimeMillis();
+                    long j = currentTimeMillis - this.H;
+                    this.H = currentTimeMillis;
+                    this.F = (j / 120.0f) + this.F;
+                    this.z.invalidate();
+                    if (this.F > 1.0f) {
+                        this.F = 1.0f;
+                        return;
+                    }
+                    return;
+                }
+                return;
+            }
+            if (f16 != 0.0f) {
+                long currentTimeMillis2 = System.currentTimeMillis();
+                long j2 = currentTimeMillis2 - this.H;
+                this.H = currentTimeMillis2;
+                this.F -= j2 / 120.0f;
+                this.z.invalidate();
+                float f17 = this.F;
+                if (f17 < 0.0f) {
+                    this.F = 0.0f;
+                    f17 = 0.0f;
+                }
+                if (f17 == 0.0f) {
+                    imageReceiver.g0(null);
+                    gl.L3(this.w);
+                    gl.d3(new gx2(this, b));
+                    Bitmap bitmap = this.v;
+                    if (bitmap != null) {
+                        bitmap.recycle();
+                        this.v = null;
+                    }
+                    gl.U3(this.O, false, 1.0f, true, false);
+                    this.M = 0.0f;
+                    try {
+                        if (this.y.getParent() != null) {
+                            ((WindowManager) this.w.getSystemService("window")).removeView(this.y);
+                        }
+                    } catch (Exception e) {
+                        ae4.g(e, true);
+                    }
+                }
+            }
+        }
+    }
+
+    public final boolean h(MotionEvent motionEvent, tb9 tb9Var, tx2 tx2Var, ysb ysbVar) {
+        int i;
+        this.l = tx2Var;
+        if (tx2Var != null) {
+            this.m = tx2Var.i();
+            this.n = this.l.n();
+        }
+        tx2 tx2Var2 = this.l;
+        if ((tx2Var2 == null || tx2Var2.h()) && motionEvent.getAction() == 0) {
+            int x = (int) motionEvent.getX();
+            int y = (int) motionEvent.getY();
+            int childCount = tb9Var.getChildCount();
+            int i2 = 0;
+            while (true) {
+                if (i2 < childCount) {
+                    View childAt = tb9Var.getChildAt(i2);
+                    if (childAt == null) {
+                        break;
+                    }
+                    int top = childAt.getTop();
+                    int bottom = childAt.getBottom();
+                    int left = childAt.getLeft();
+                    int right = childAt.getRight();
+                    if (top > y || bottom < y || left > x || right < x) {
+                        i2++;
+                    } else {
+                        boolean z = childAt instanceof x7b;
+                        ImageReceiver imageReceiver = this.A;
+                        if (z) {
+                            if (((x7b) childAt).a.E()) {
+                                imageReceiver.q0(0);
+                                i = 0;
+                            }
+                            i = -1;
+                        } else if (childAt instanceof u7b) {
+                            if (((u7b) childAt).a.getImageReceiver().n() != null) {
+                                imageReceiver.q0(0);
+                                i = 0;
+                            }
+                            i = -1;
+                        } else {
+                            i = 2;
+                            if (childAt instanceof zx2) {
+                                zx2 zx2Var = (zx2) childAt;
+                                if (zx2Var.a.n() != null) {
+                                    byte b = zx2Var.Q;
+                                    if (b == 6) {
+                                        imageReceiver.q0(0);
+                                        i = 0;
+                                    } else if (b == 2 && zx2Var.w) {
+                                        imageReceiver.q0(gl.M(6.0f));
+                                        i = 1;
+                                    }
+                                }
+                                i = -1;
+                            } else if (childAt instanceof nz3) {
+                                imageReceiver.q0(0);
+                            } else if (!(childAt instanceof g34) || ((g34) childAt).getSpan() == null) {
+                                if ((childAt instanceof bkb) && (((bkb) childAt).b instanceof vl)) {
+                                    imageReceiver.q0(0);
+                                }
+                                i = -1;
+                            } else {
+                                imageReceiver.q0(0);
+                            }
+                        }
+                        if (i != -1) {
+                            this.a = x;
+                            this.b = y;
+                            this.h = childAt;
+                            ls6 ls6Var = new ls6((Object) this, (Object) tb9Var, i, (Object) ysbVar, (byte) 18);
+                            this.j = ls6Var;
+                            gl.e3(ls6Var, 200L);
+                            return true;
+                        }
+                    }
+                } else {
+                    break;
+                }
+            }
+        }
+        return false;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:132:0x017e  */
+    /* JADX WARN: Removed duplicated region for block: B:70:0x016f  */
+    /* JADX WARN: Removed duplicated region for block: B:73:0x0178  */
+    /* JADX WARN: Removed duplicated region for block: B:76:0x01a7  */
+    /* JADX WARN: Removed duplicated region for block: B:82:0x02d5  */
+    /* JADX WARN: Removed duplicated region for block: B:87:0x01db  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean i(MotionEvent motionEvent, tb9 tb9Var, Object obj, tx2 tx2Var, ysb ysbVar) {
+        int i;
+        int i2;
+        tx2 tx2Var2;
+        View view;
+        View view2;
+        TLRPC.Document document;
+        this.l = tx2Var;
+        if (tx2Var != null) {
+            this.m = tx2Var.i();
+            this.n = this.l.n();
+        }
+        tx2 tx2Var3 = this.l;
+        if ((tx2Var3 == null || tx2Var3.h()) && (this.j != null || this.E)) {
+            byte b = 1;
+            if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3 || motionEvent.getAction() == 6) {
+                gl.e3(new fw2(tb9Var, obj, b), 150L);
+                ls6 ls6Var = this.j;
+                if (ls6Var != null) {
+                    gl.r(ls6Var);
+                    this.j = null;
+                    return false;
+                }
+                if (this.E) {
+                    b();
+                    View view3 = this.h;
+                    if (view3 != null) {
+                        if (view3 instanceof x7b) {
+                            ((x7b) view3).setScaled(false);
+                        } else if (view3 instanceof u7b) {
+                            ((u7b) view3).setScaled(false);
+                        } else if (view3 instanceof zx2) {
+                            ((zx2) view3).setScaled(false);
+                        }
+                        this.h = null;
+                    }
+                }
+            } else if (motionEvent.getAction() != 0) {
+                if (this.E) {
+                    if (motionEvent.getAction() == 2) {
+                        if (this.V != 1 || this.m) {
+                            int x = (int) motionEvent.getX();
+                            int y = (int) motionEvent.getY();
+                            int childCount = tb9Var.getChildCount();
+                            int i3 = 0;
+                            while (true) {
+                                if (i3 < childCount) {
+                                    View childAt = tb9Var.getChildAt(i3);
+                                    if (childAt == null) {
+                                        break;
+                                    }
+                                    int top = childAt.getTop();
+                                    int bottom = childAt.getBottom();
+                                    int left = childAt.getLeft();
+                                    int right = childAt.getRight();
+                                    if (top > y || bottom < y || left > x || right < x) {
+                                        i3++;
+                                    } else {
+                                        boolean z = childAt instanceof x7b;
+                                        ImageReceiver imageReceiver = this.A;
+                                        if (z) {
+                                            imageReceiver.q0(0);
+                                        } else if (childAt instanceof u7b) {
+                                            imageReceiver.q0(0);
+                                        } else {
+                                            if (childAt instanceof zx2) {
+                                                zx2 zx2Var = (zx2) childAt;
+                                                byte b2 = zx2Var.Q;
+                                                if (b2 == 6) {
+                                                    imageReceiver.q0(0);
+                                                    i2 = 0;
+                                                } else if (b2 == 2 && zx2Var.w) {
+                                                    imageReceiver.q0(gl.M(6.0f));
+                                                    i2 = 1;
+                                                } else {
+                                                    i2 = -1;
+                                                }
+                                                i = i2;
+                                            } else {
+                                                if (childAt instanceof nz3) {
+                                                    imageReceiver.q0(0);
+                                                } else if (!(childAt instanceof g34) || ((g34) childAt).getSpan() == null) {
+                                                    i = -1;
+                                                } else {
+                                                    imageReceiver.q0(0);
+                                                }
+                                                i = 2;
+                                            }
+                                            if (i != -1 && childAt != this.h) {
+                                                tx2Var2 = this.l;
+                                                if (tx2Var2 != null) {
+                                                    tx2Var2.q();
+                                                }
+                                                view = this.h;
+                                                if (!(view instanceof x7b)) {
+                                                    ((x7b) view).setScaled(false);
+                                                } else if (view instanceof u7b) {
+                                                    ((u7b) view).setScaled(false);
+                                                } else if (view instanceof zx2) {
+                                                    ((zx2) view).setScaled(false);
+                                                }
+                                                this.h = childAt;
+                                                this.i = false;
+                                                this.K = false;
+                                                this.R = false;
+                                                d();
+                                                gl.S3(this.O, false);
+                                                view2 = this.h;
+                                                if (!(view2 instanceof x7b)) {
+                                                    x7b x7bVar = (x7b) view2;
+                                                    TLRPC.Document sticker = x7bVar.getSticker();
+                                                    gca stickerPath = x7bVar.getStickerPath();
+                                                    String V = a87.V(x7bVar.getSticker(), null, Integer.valueOf(this.r));
+                                                    tx2 tx2Var4 = this.l;
+                                                    j(sticker, stickerPath, V, tx2Var4 != null ? tx2Var4.D(false) : null, null, i, x7bVar.E, x7bVar.getParentObject(), ysbVar, 0);
+                                                    x7bVar.setScaled(true);
+                                                } else if (view2 instanceof u7b) {
+                                                    u7b u7bVar = (u7b) view2;
+                                                    TLRPC.Document sticker2 = u7bVar.getSticker();
+                                                    String V2 = a87.V(u7bVar.getSticker(), null, Integer.valueOf(this.r));
+                                                    tx2 tx2Var5 = this.l;
+                                                    j(sticker2, null, V2, tx2Var5 != null ? tx2Var5.D(false) : null, null, i, false, u7bVar.getParentObject(), ysbVar, 0);
+                                                    u7bVar.setScaled(true);
+                                                    this.i = u7bVar.h;
+                                                } else if (view2 instanceof zx2) {
+                                                    zx2 zx2Var2 = (zx2) view2;
+                                                    TLRPC.Document document2 = zx2Var2.getDocument();
+                                                    tx2 tx2Var6 = this.l;
+                                                    j(document2, null, null, tx2Var6 != null ? tx2Var6.D(true) : null, zx2Var2.getBotInlineResult(), i, false, zx2Var2.getBotInlineResult() != null ? zx2Var2.getInlineBot() : zx2Var2.getParentObject(), ysbVar, 0);
+                                                    if (i != 1 || this.m) {
+                                                        zx2Var2.setScaled(true);
+                                                    }
+                                                } else if (view2 instanceof nz3) {
+                                                    TLRPC.Document document3 = ((nz3) view2).getDocument();
+                                                    if (document3 != null) {
+                                                        j(document3, null, a87.V(document3, null, Integer.valueOf(this.r)), null, null, i, false, null, ysbVar, 0);
+                                                    }
+                                                } else if (view2 instanceof g34) {
+                                                    gm span = ((g34) view2).getSpan();
+                                                    if (span != null) {
+                                                        TLRPC.Document document4 = span.document;
+                                                        if (document4 == null) {
+                                                            document4 = vl.e(this.r, span.getDocumentId());
+                                                        }
+                                                        document = document4;
+                                                    } else {
+                                                        document = null;
+                                                    }
+                                                    if (document != null) {
+                                                        j(document, null, a87.V(document, null, Integer.valueOf(this.r)), null, null, i, false, null, ysbVar, 0);
+                                                    }
+                                                } else if (view2 instanceof bkb) {
+                                                    Drawable drawable = ((bkb) view2).b;
+                                                    TLRPC.Document document5 = drawable instanceof vl ? ((vl) drawable).e : null;
+                                                    if (document5 != null) {
+                                                        j(document5, null, a87.V(document5, null, Integer.valueOf(this.r)), null, null, i, false, null, ysbVar, 0);
+                                                    }
+                                                }
+                                                if (Build.VERSION.SDK_INT >= 26) {
+                                                    Vibrator vibrator = (Vibrator) this.z.getContext().getSystemService("vibrator");
+                                                    if (this.d0 == null) {
+                                                        this.d0 = VibrationEffect.createWaveform(new long[]{0, 2}, -1);
+                                                    }
+                                                    vibrator.cancel();
+                                                    vibrator.vibrate(this.d0);
+                                                    return true;
+                                                }
+                                            }
+                                        }
+                                        i = 0;
+                                        if (i != -1) {
+                                            tx2Var2 = this.l;
+                                            if (tx2Var2 != null) {
+                                            }
+                                            view = this.h;
+                                            if (!(view instanceof x7b)) {
+                                            }
+                                            this.h = childAt;
+                                            this.i = false;
+                                            this.K = false;
+                                            this.R = false;
+                                            d();
+                                            gl.S3(this.O, false);
+                                            view2 = this.h;
+                                            if (!(view2 instanceof x7b)) {
+                                            }
+                                            if (Build.VERSION.SDK_INT >= 26) {
+                                            }
+                                        }
+                                    }
+                                } else {
+                                    break;
+                                }
+                            }
+                        } else if (!this.K) {
+                            if (this.F == 1.0f) {
+                                if (this.c == -10000.0f) {
+                                    this.c = motionEvent.getY();
+                                    this.d = 0.0f;
+                                    this.e = 0.0f;
+                                    return true;
+                                }
+                                float y2 = motionEvent.getY();
+                                float f = (y2 - this.c) + this.d;
+                                this.d = f;
+                                this.c = y2;
+                                if (f > 0.0f) {
+                                    this.d = 0.0f;
+                                } else if (f < (-gl.M(60.0f))) {
+                                    this.d = -gl.M(60.0f);
+                                }
+                                float f2 = this.d;
+                                float M = gl.M(200.0f);
+                                this.e = (-((1.0f - (1.0f / (((Math.abs(f2) * 0.55f) / M) + 1.0f))) * M)) * (f2 >= 0.0f ? -1.0f : 1.0f);
+                                this.z.invalidate();
+                                if (this.d <= (-gl.M(55.0f))) {
+                                    rx2 rx2Var = this.U;
+                                    gl.r(rx2Var);
+                                    rx2Var.run();
+                                    return true;
+                                }
+                            }
+                        }
+                    }
+                    return true;
+                }
+                if (this.j != null) {
+                    if (motionEvent.getAction() != 2) {
+                        gl.r(this.j);
+                        this.j = null;
+                        return false;
+                    }
+                    if (Math.hypot(this.a - motionEvent.getX(), this.b - motionEvent.getY()) > gl.M(10.0f)) {
+                        gl.r(this.j);
+                        this.j = null;
+                        return false;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:24:0x0382  */
+    /* JADX WARN: Removed duplicated region for block: B:32:0x03b8  */
+    /* JADX WARN: Removed duplicated region for block: B:44:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:45:0x038b  */
+    /* JADX WARN: Removed duplicated region for block: B:93:0x0282  */
+    /* JADX WARN: Removed duplicated region for block: B:96:0x028c  */
+    /* JADX WARN: Type inference failed for: r14v1 */
+    /* JADX WARN: Type inference failed for: r14v2, types: [boolean, int] */
+    /* JADX WARN: Type inference failed for: r14v4 */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void j(TLRPC.Document document, gca gcaVar, String str, String str2, TLRPC.BotInlineResult botInlineResult, int i, boolean z, Object obj, ysb ysbVar, int i2) {
+        ImageReceiver imageReceiver;
+        ImageReceiver imageReceiver2;
+        ImageReceiver imageReceiver3;
+        ?? r14;
+        TLRPC.InputStickerSet inputStickerSet;
+        ImageReceiver imageReceiver4;
+        ImageReceiver imageReceiver5;
+        String str3;
+        int i3;
+        boolean z2;
+        if (this.w == null || this.y == null) {
+            return;
+        }
+        this.c0 = ysbVar;
+        this.p = z;
+        this.G = null;
+        this.u.setColor((gl.B(ctb.v0(ctb.d6, ysbVar)) > 0.721f ? 1 : (gl.B(ctb.v0(ctb.d6, ysbVar)) == 0.721f ? 0 : -1)) < 0 ? 1895825408 : 1692853990);
+        this.S = false;
+        ImageReceiver imageReceiver6 = this.A;
+        imageReceiver6.p1 = null;
+        ImageReceiver imageReceiver7 = this.B;
+        rx2 rx2Var = this.U;
+        if (i == 0 || i == 2 || i == 3) {
+            imageReceiver = imageReceiver7;
+            if (document == null && gcaVar == null) {
+                return;
+            }
+            if (f0 == null) {
+                TextPaint textPaint = new TextPaint(1);
+                f0 = textPaint;
+                textPaint.setTextSize(gl.M(24.0f));
+            }
+            imageReceiver.f();
+            this.S = false;
+            if (document != null) {
+                int i4 = 0;
+                while (true) {
+                    if (i4 >= document.attributes.size()) {
+                        inputStickerSet = null;
+                        break;
+                    }
+                    TLRPC.DocumentAttribute documentAttribute = document.attributes.get(i4);
+                    int i5 = i4;
+                    if ((documentAttribute instanceof TLRPC.TL_documentAttributeSticker) && (inputStickerSet = documentAttribute.stickerset) != null) {
+                        break;
+                    } else {
+                        i4 = i5 + 1;
+                    }
+                }
+                if (str != null) {
+                    imageReceiver4 = imageReceiver;
+                    imageReceiver5 = imageReceiver6;
+                    this.G = new StaticLayout(gl.H2(TextUtils.ellipsize(zw3.m(str, f0.getFontMetricsInt(), false, null, 0), f0, gl.M(200.0f), TextUtils.TruncateAt.END), "", "…"), f0, gl.M(200.0f), Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
+                } else {
+                    imageReceiver4 = imageReceiver;
+                    imageReceiver5 = imageReceiver6;
+                }
+                if (inputStickerSet != null || i == 2) {
+                    gl.r(rx2Var);
+                    str3 = "…";
+                    gl.e3(rx2Var, i2 > 0 ? i2 : 1300L);
+                } else {
+                    str3 = "…";
+                }
+                TLRPC.TL_messages_stickerSet n0 = ov6.d0(this.r).n0(inputStickerSet, true);
+                if (n0 != null && n0.documents.isEmpty()) {
+                    inputStickerSet = null;
+                }
+                this.a0 = inputStickerSet;
+                TLRPC.PhotoSize x = vd4.x(document.thumbs, 90, false, null, false);
+                if (a87.N4(document)) {
+                    imageReceiver6 = imageReceiver5;
+                    imageReceiver6.Z(jq5.b(document), null, jq5.c(x, document), null, null, 0L, "webp", this.a0, 1);
+                } else {
+                    imageReceiver6 = imageReceiver5;
+                    imageReceiver6.b0(jq5.b(document), null, jq5.c(x, document), null, "webp", this.a0, 1);
+                    if (a87.W3(document)) {
+                        this.S = true;
+                        ImageReceiver imageReceiver8 = imageReceiver4;
+                        imageReceiver8.b0(jq5.d(a87.F1(document), document), null, null, null, "tgs", this.a0, 1);
+                        imageReceiver = imageReceiver8;
+                        if (a87.B4(document)) {
+                            imageReceiver6.p1 = ctb.n0(ysbVar);
+                        }
+                        if (this.G == null) {
+                            int i6 = 0;
+                            while (true) {
+                                if (i6 >= document.attributes.size()) {
+                                    break;
+                                }
+                                TLRPC.DocumentAttribute documentAttribute2 = document.attributes.get(i6);
+                                if ((documentAttribute2 instanceof TLRPC.TL_documentAttributeSticker) && !TextUtils.isEmpty(documentAttribute2.alt)) {
+                                    this.G = new StaticLayout(gl.H2(TextUtils.ellipsize(zw3.m(documentAttribute2.alt, f0.getFontMetricsInt(), false, null, 0), f0, gl.M(200.0f), TextUtils.TruncateAt.END), "", str3), f0, gl.M(200.0f), Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
+                                    break;
+                                }
+                                i6++;
+                            }
+                        }
+                    }
+                }
+                imageReceiver = imageReceiver4;
+                if (a87.B4(document)) {
+                }
+                if (this.G == null) {
+                }
+            } else if (gcaVar != null) {
+                imageReceiver6.e0(gcaVar.a, null, null, gcaVar.e ? "tgs" : null, 0L);
+                if (gcaVar.g != null) {
+                    if (this.C == null) {
+                        y18 y18Var = new y18(this.z.getContext());
+                        this.C = y18Var;
+                        imageReceiver2 = imageReceiver;
+                        imageReceiver3 = imageReceiver6;
+                        this.z.addView(y18Var, new FrameLayout.LayoutParams(512, 512));
+                    } else {
+                        imageReceiver2 = imageReceiver;
+                        imageReceiver3 = imageReceiver6;
+                    }
+                    r14 = 0;
+                    this.C.b(gcaVar.g.G, true, true, false);
+                } else {
+                    imageReceiver2 = imageReceiver;
+                    imageReceiver3 = imageReceiver6;
+                    r14 = 0;
+                }
+                if (str != null) {
+                    this.G = new StaticLayout(gl.H2(TextUtils.ellipsize(zw3.m(str, f0.getFontMetricsInt(), r14, null, r14), f0, gl.M(200.0f), TextUtils.TruncateAt.END), "", "…"), f0, gl.M(200.0f), Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
+                }
+                this.l.getClass();
+                gl.r(rx2Var);
+                gl.e3(rx2Var, i2 > 0 ? i2 : 1300L);
+                if (imageReceiver3.y() == null) {
+                    i3 = 0;
+                    imageReceiver3.y().H(0);
+                } else {
+                    i3 = 0;
+                }
+                if (this.S && imageReceiver2.y() != null) {
+                    imageReceiver2.y().H(i3);
+                }
+                this.V = i;
+                this.W = document;
+                this.X = gcaVar;
+                this.Y = str2;
+                this.Z = botInlineResult;
+                this.b0 = obj;
+                this.c0 = ysbVar;
+                this.z.invalidate();
+                if (this.E) {
+                    gl.e2(this.w);
+                    try {
+                        if (this.y.getParent() != null) {
+                            ((WindowManager) this.w.getSystemService("window")).removeView(this.y);
+                        }
+                        z2 = true;
+                    } catch (Exception e) {
+                        z2 = true;
+                        ae4.g(e, true);
+                    }
+                    ((WindowManager) this.w.getSystemService("window")).addView(this.y, this.x);
+                    this.E = z2;
+                    this.F = 0.0f;
+                    this.c = -10000.0f;
+                    this.g = 0.0f;
+                    this.d = 0.0f;
+                    this.e = 0.0f;
+                    this.H = System.currentTimeMillis();
+                    nr7.e().k(nr7.j1, 8);
+                    return;
+                }
+                return;
+            }
+        } else {
+            if (document != null) {
+                TLRPC.PhotoSize x2 = vd4.x(document.thumbs, 90, false, null, false);
+                TLRPC.VideoSize J0 = a87.J0(document);
+                jq5 b = jq5.b(document);
+                b.p = (byte) 2;
+                if (J0 != null) {
+                    imageReceiver = imageReceiver7;
+                    imageReceiver6.Y(b, null, jq5.d(J0, document), null, jq5.c(x2, document), "90_90_b", null, document.size, null, "gif" + document, 0);
+                } else {
+                    imageReceiver = imageReceiver7;
+                    imageReceiver6.Z(b, null, jq5.c(x2, document), "90_90_b", null, document.size, null, "gif" + document, 0);
+                }
+            } else {
+                imageReceiver = imageReceiver7;
+                if (botInlineResult == null || botInlineResult.content == null) {
+                    return;
+                }
+                TLRPC.WebDocument webDocument = botInlineResult.thumb;
+                if ((webDocument instanceof TLRPC.TL_webDocument) && "video/mp4".equals(webDocument.mime_type)) {
+                    imageReceiver6.Y(jq5.p(b3d.c(botInlineResult.content)), null, jq5.p(b3d.c(botInlineResult.thumb)), null, jq5.p(b3d.c(botInlineResult.thumb)), "90_90_b", null, botInlineResult.content.size, null, "gif" + botInlineResult, 1);
+                } else {
+                    imageReceiver6.Z(jq5.p(b3d.c(botInlineResult.content)), null, jq5.p(b3d.c(botInlineResult.thumb)), "90_90_b", null, botInlineResult.content.size, null, "gif" + botInlineResult, 1);
+                }
+            }
+            gl.r(rx2Var);
+            gl.e3(rx2Var, 2000L);
+        }
+        imageReceiver2 = imageReceiver;
+        imageReceiver3 = imageReceiver6;
+        if (imageReceiver3.y() == null) {
+        }
+        if (this.S) {
+            imageReceiver2.y().H(i3);
+        }
+        this.V = i;
+        this.W = document;
+        this.X = gcaVar;
+        this.Y = str2;
+        this.Z = botInlineResult;
+        this.b0 = obj;
+        this.c0 = ysbVar;
+        this.z.invalidate();
+        if (this.E) {
+        }
+    }
+
+    public final void k() {
+        ls6 ls6Var = this.j;
+        if (ls6Var != null) {
+            gl.r(ls6Var);
+            this.j = null;
+        }
+        View view = this.h;
+        if (view != null) {
+            if (view instanceof x7b) {
+                ((x7b) view).setScaled(false);
+            } else if (view instanceof u7b) {
+                ((u7b) view).setScaled(false);
+            } else if (view instanceof zx2) {
+                ((zx2) view).setScaled(false);
+            }
+            this.h = null;
+        }
+    }
+
+    public final void l(tx2 tx2Var) {
+        this.l = tx2Var;
+        if (tx2Var != null) {
+            this.m = tx2Var.i();
+            this.n = this.l.n();
+        }
+    }
+
+    public final void m(Activity activity) {
+        int i = bgc.t0;
+        this.r = i;
+        ImageReceiver imageReceiver = this.A;
+        imageReceiver.d = i;
+        imageReceiver.m0(ConnectionsManager.DEFAULT_DATACENTER_ID);
+        int i2 = this.r;
+        ImageReceiver imageReceiver2 = this.B;
+        imageReceiver2.d = i2;
+        imageReceiver2.m0(ConnectionsManager.DEFAULT_DATACENTER_ID);
+        if (this.w == activity) {
+            return;
+        }
+        this.w = activity;
+        this.J = activity.getResources().getDrawable(R.drawable.preview_arrow);
+        this.y = new yc((byte) 16, (Context) activity, (Object) this);
+        aoc aocVar = new aoc(this.y);
+        yc ycVar = this.y;
+        wl0 wl0Var = this.t;
+        wl0Var.h = aocVar;
+        wl0Var.i = ycVar;
+        wl0Var.g = new kd9(0, false);
+        this.y.setFocusable(true);
+        this.y.setFocusableInTouchMode(true);
+        this.y.setSystemUiVisibility(1792);
+        yc ycVar2 = this.y;
+        hx2 hx2Var = new hx2(this);
+        WeakHashMap weakHashMap = lmc.a;
+        dmc.i(ycVar2, hx2Var);
+        rt rtVar = new rt(this, activity);
+        this.z = rtVar;
+        rtVar.setFocusable(false);
+        this.y.addView(this.z, uxe.e(-1, -1, 51));
+        this.z.setOnTouchListener(new a7(this, (byte) 3));
+        fg7.s1(this.r);
+        this.I = fg7.d1().getInt("kbd_height", gl.M(200.0f));
+        WindowManager.LayoutParams layoutParams = new WindowManager.LayoutParams();
+        this.x = layoutParams;
+        layoutParams.height = -1;
+        layoutParams.format = -3;
+        layoutParams.width = -1;
+        layoutParams.gravity = 48;
+        layoutParams.type = 99;
+        layoutParams.flags = -2147286784;
+        gl.m(layoutParams);
+        imageReceiver.S0 = true;
+        imageReceiver.K0 = true;
+        imageReceiver.p0(this.z);
+        imageReceiver2.S0 = true;
+        imageReceiver2.K0 = true;
+        imageReceiver2.p0(this.z);
+    }
+
+    public final boolean n(View view) {
+        if (!(view instanceof x7b)) {
+            return false;
+        }
+        Activity X = gl.X(view.getContext());
+        if (X == null) {
+            return true;
+        }
+        m(X);
+        x7b x7bVar = (x7b) view;
+        View view2 = this.h;
+        if (view2 instanceof x7b) {
+            ((x7b) view2).setScaled(false);
+        } else if (view2 instanceof u7b) {
+            ((u7b) view2).setScaled(false);
+        } else if (view2 instanceof zx2) {
+            ((zx2) view2).setScaled(false);
+        }
+        this.h = x7bVar;
+        TLRPC.Document sticker = x7bVar.getSticker();
+        gca stickerPath = x7bVar.getStickerPath();
+        String V = a87.V(x7bVar.getSticker(), null, Integer.valueOf(this.r));
+        tx2 tx2Var = this.l;
+        j(sticker, stickerPath, V, tx2Var != null ? tx2Var.D(false) : null, null, 0, x7bVar.E, x7bVar.getParentObject(), this.c0, 0);
+        rx2 rx2Var = this.U;
+        gl.r(rx2Var);
+        gl.e3(rx2Var, 16L);
+        x7bVar.setScaled(true);
+        return true;
+    }
 }

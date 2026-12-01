@@ -1,80 +1,54 @@
 // default package
 
-import java.util.ListIterator;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class jpd extends tdc implements ListIterator {
-    public final int b;
-    public int c;
-    public final drd d;
+public final class jpd extends opd {
+    public final transient int c;
+    public final transient int d;
+    public final /* synthetic */ opd e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jpd(drd drdVar, int i) {
-        super((byte) 10);
-        int size = drdVar.size();
-        if (i < 0 || i > size) {
-            js3.g(t9f.c(i, size, "index"));
-            throw null;
-        }
-        this.b = size;
+    public jpd(opd opdVar, int i, int i2) {
+        this.e = opdVar;
         this.c = i;
-        this.d = drdVar;
+        this.d = i2;
     }
 
-    public final Object a(int i) {
-        return this.d.get(i);
+    @Override // java.util.List
+    public final Object get(int i) {
+        qaf.a(i, this.d);
+        return this.e.get(i + this.c);
     }
 
-    @Override // java.util.ListIterator
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
+    @Override // xod
+    public final int i() {
+        return this.e.j() + this.c + this.d;
     }
 
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final boolean hasNext() {
-        return this.c < this.b;
+    @Override // xod
+    public final int j() {
+        return this.e.j() + this.c;
     }
 
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        return this.c > 0;
+    @Override // xod
+    public final boolean l() {
+        return true;
     }
 
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final Object next() {
-        if (!hasNext()) {
-            d85.m();
-            return null;
-        }
-        int i = this.c;
-        this.c = i + 1;
-        return a(i);
+    @Override // xod
+    public final Object[] m() {
+        return this.e.m();
     }
 
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        return this.c;
+    @Override // opd, java.util.List
+    /* renamed from: n, reason: merged with bridge method [inline-methods] */
+    public final opd subList(int i, int i2) {
+        qaf.c(i, i2, this.d);
+        int i3 = this.c;
+        return this.e.subList(i + i3, i2 + i3);
     }
 
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        if (!hasPrevious()) {
-            d85.m();
-            return null;
-        }
-        int i = this.c - 1;
-        this.c = i;
-        return a(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override // java.util.ListIterator
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.d;
     }
 }

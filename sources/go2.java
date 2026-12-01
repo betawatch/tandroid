@@ -1,44 +1,40 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class go2 extends FrameLayout implements qrb {
-    public final de0 a;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class go2 extends xo5 {
+    public final String b;
+    public final String c;
+    public final String d;
 
-    public go2(Context context) {
-        super(context);
-        de0 de0Var = new de0(context);
-        this.a = de0Var;
-        de0Var.setRoundRadius(hl.M(20.0f));
-        addView(de0Var, rwe.d(72, 72.0f, 81, 0.0f, 0.0f, 0.0f, 28.0f));
+    public go2(String str, String str2, String str3) {
+        super("COMM");
+        this.b = str;
+        this.c = str2;
+        this.d = str3;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        Drawable drawable = xrb.R0;
-        de0 de0Var = this.a;
-        or3.a(canvas, drawable, (de0Var.getWidth() / 2.0f) + de0Var.getLeft(), (de0Var.getHeight() / 2.0f) + de0Var.getTop(), de0Var.getHeight());
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || go2.class != obj.getClass()) {
+            return false;
+        }
+        go2 go2Var = (go2) obj;
+        return this.c.equals(go2Var.c) && this.b.equals(go2Var.b) && Objects.equals(this.d, go2Var.d);
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.M(136.0f), TLObject.FLAG_30));
+    public final int hashCode() {
+        int j = et2.j(et2.j(527, 31, this.b), 31, this.c);
+        String str = this.d;
+        return j + (str != null ? str.hashCode() : 0);
     }
 
-    @Override // qrb
-    public final void addColorKeys(HashSet hashSet) {
-    }
-
-    @Override // qrb
-    public final void updateColors() {
+    @Override // xo5
+    public final String toString() {
+        return this.a + ": language=" + this.b + ", description=" + this.c + ", text=" + this.d;
     }
 }

@@ -1,31 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import android.graphics.Typeface;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class zp4 implements r2a {
-    public final r2a a;
+public final class zp4 {
+    public final Typeface a;
+    public final int b;
 
-    public zp4(r2a r2aVar) {
-        this.a = r2aVar;
+    public zp4(int i) {
+        this.a = null;
+        this.b = i;
     }
 
-    @Override // r2a
-    public final boolean c() {
-        return this.a.c();
-    }
-
-    @Override // r2a
-    public final boolean d() {
-        return this.a.d();
-    }
-
-    @Override // r2a
-    public q2a e(long j) {
-        return this.a.e(j);
-    }
-
-    @Override // r2a
-    public long h() {
-        return this.a.h();
+    public zp4(Typeface typeface) {
+        this.a = typeface;
+        this.b = 0;
     }
 }

@@ -1,164 +1,263 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.database.Cursor;
-import android.media.RingtoneManager;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.Switch;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class zs7 {
-    public final int a;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public class zs7 extends FrameLayout {
+    public final TextView a;
+    public final hn b;
+    public final TextView c;
+    public final ImageView d;
+    public final ys7 e;
+    public boolean f;
+    public boolean h;
+    public boolean n;
+    public final byte r;
+    public boolean s;
 
-    public zs7(int i) {
-        this.a = i;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:14:0x00d6  */
-    /* JADX WARN: Removed duplicated region for block: B:17:0x00e0  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(TLRPC.NotificationSound notificationSound, SharedPreferences.Editor editor, long j, long j2, int i) {
-        String str;
-        String str2;
-        String str3;
-        TLRPC.NotificationSound notificationSound2;
-        String str4;
-        if (notificationSound == null) {
-            return;
+    /* JADX WARN: Multi-variable type inference failed */
+    public zs7(Context context, int i, int i2, boolean z, ysb ysbVar) {
+        super(context);
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        float f5;
+        float f6;
+        this.h = true;
+        setWillNotDraw(false);
+        this.r = i2;
+        if (z) {
+            ImageView imageView = new ImageView(context);
+            this.d = imageView;
+            imageView.setFocusable(false);
+            imageView.setScaleType(ImageView.ScaleType.CENTER);
+            addView(imageView, uxe.d(48, 48.0f, (ve6.a0 ? 5 : 3) | 16, 8.0f, 0.0f, 8.0f, 0.0f));
         }
-        if (j != 0) {
-            String p = ls7.p(j, j2, true);
-            str = b00.i("sound_", p);
-            str3 = b00.i("sound_path_", p);
-            str2 = b00.i("sound_document_id_", p);
-        } else if (i == 0) {
-            str = "GroupSound";
-            str2 = "GroupSoundDocId";
-            str3 = "GroupSoundPath";
-        } else if (i == 3) {
-            str = "StoriesSound";
-            str2 = "StoriesSoundDocId";
-            str3 = "StoriesSoundPath";
-        } else if (i == 1) {
-            str = "GlobalSound";
-            str2 = "GlobalSoundDocId";
-            str3 = "GlobalSoundPath";
-        } else if (i == 4 || i == 5) {
-            str = "ReactionSound";
-            str2 = "ReactionSoundDocId";
-            str3 = "ReactionSoundPath";
+        TextView textView = new TextView(context);
+        this.a = textView;
+        aub.X(textView, ctb.G6, ysbVar);
+        yo8.w(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
+        textView.setGravity((ve6.a0 ? 5 : 3) | 16);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        boolean z2 = ve6.a0;
+        int i3 = (z2 ? 5 : 3) | 48;
+        if (z2) {
+            f = 80.0f;
         } else {
-            str = "ChannelSound";
-            str2 = "ChannelSoundDocId";
-            str3 = "ChannelSoundPath";
+            f = z ? 64 : i;
         }
-        String str5 = str3;
-        String str6 = str;
-        String str7 = str2;
-        if (notificationSound instanceof TLRPC.TL_notificationSoundLocal) {
-            TLRPC.TL_notificationSoundLocal tL_notificationSoundLocal = (TLRPC.TL_notificationSoundLocal) notificationSound;
-            if ("Default".equalsIgnoreCase(tL_notificationSoundLocal.data)) {
-                notificationSound2 = new TLRPC.TL_notificationSoundDefault();
-            } else if ("NoSound".equalsIgnoreCase(tL_notificationSoundLocal.data)) {
-                notificationSound2 = new TLRPC.TL_notificationSoundNone();
+        int i4 = (i2 - 70) / 2;
+        float f7 = i4 + 13;
+        if (z2) {
+            f2 = z ? 64 : i;
+        } else {
+            f2 = 80.0f;
+        }
+        addView(textView, uxe.d(-1, -2.0f, i3, f, f7, f2, 0.0f));
+        hn hnVar = new hn(context, false, false, false);
+        this.b = hnVar;
+        hnVar.b(0.55f, 320L, q53.h);
+        int i5 = ctb.z6;
+        aub.U(hnVar, i5, ysbVar);
+        hnVar.setTextSize(gl.M(13.0f));
+        hnVar.setGravity(ve6.a0 ? 5 : 3);
+        hnVar.setPadding(0, 0, 0, 0);
+        hnVar.setEllipsizeByGradient(true);
+        boolean z3 = ve6.a0;
+        int i6 = (z3 ? 5 : 3) | 48;
+        if (z3) {
+            f3 = 80.0f;
+        } else {
+            f3 = z ? 64 : i;
+        }
+        float f8 = (29 - (z ? 2 : 0)) + i4;
+        if (z3) {
+            f4 = z ? 64 : i;
+        } else {
+            f4 = 80.0f;
+        }
+        addView(hnVar, uxe.d(-1, -2.0f, i6, f3, f8, f4, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.c = textView2;
+        aub.X(textView2, i5, ysbVar);
+        textView2.setTextSize(1, 13.0f);
+        textView2.setGravity(ve6.a0 ? 5 : 3);
+        textView2.setLines(0);
+        textView2.setMaxLines(0);
+        textView2.setSingleLine(false);
+        textView2.setEllipsize(null);
+        textView2.setPadding(0, 0, 0, 0);
+        textView2.setVisibility(8);
+        boolean z4 = ve6.a0;
+        int i7 = (z4 ? 5 : 3) | 48;
+        if (z4) {
+            f5 = 80.0f;
+        } else {
+            f5 = z ? 64 : i;
+        }
+        float f9 = (38 - (z ? 2 : 0)) + i4;
+        if (z4) {
+            f6 = z ? 64 : i;
+        } else {
+            f6 = 80.0f;
+        }
+        addView(textView2, uxe.d(-2, -2.0f, i7, f5, f9, f6, 0.0f));
+        ys7 ys7Var = new ys7(this, context, ysbVar);
+        this.e = ys7Var;
+        int i8 = ctb.M6;
+        int i9 = ctb.N6;
+        int i10 = ctb.d6;
+        ys7Var.d(i8, i9, i10, i10);
+        addView(ys7Var, uxe.d(37, 40.0f, (ve6.a0 ? 3 : 5) | 16, 21.0f, 0.0f, 21.0f, 0.0f));
+        ys7Var.setFocusable(false);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void b(CharSequence charSequence, CharSequence charSequence2, int i, boolean z, int i2, boolean z2, boolean z3, boolean z4) {
+        this.a.setText(charSequence);
+        ImageView imageView = this.d;
+        if (imageView != null) {
+            imageView.setImageResource(i);
+            aub.s(imageView, ctb.J5, null, PorterDuff.Mode.MULTIPLY);
+        }
+        boolean z5 = this.s;
+        ys7 ys7Var = this.e;
+        ys7Var.b(i2, z, z5);
+        setMultiline(z2);
+        boolean z6 = this.n;
+        hn hnVar = this.b;
+        TextView textView = this.c;
+        if (z6) {
+            textView.setText(charSequence2);
+        } else {
+            hnVar.c(charSequence2, z4, true);
+        }
+        if (this.n) {
+            hnVar = textView;
+        }
+        hnVar.setVisibility(0);
+        ys7Var.setContentDescription(charSequence);
+        this.f = z3;
+    }
+
+    public Switch getCheckBox() {
+        return this.e;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        if (this.f) {
+            boolean z = ve6.a0;
+            ImageView imageView = this.d;
+            if (z) {
+                M = 0.0f;
             } else {
-                String str8 = tL_notificationSoundLocal.title;
-                if (str8 != null) {
-                    try {
-                        RingtoneManager ringtoneManager = new RingtoneManager(a.b);
-                        ringtoneManager.setType(2);
-                        Cursor cursor = ringtoneManager.getCursor();
-                        while (cursor.moveToNext()) {
-                            String string = cursor.getString(1);
-                            str4 = cursor.getString(2) + "/" + cursor.getString(0);
-                            if (str8.equalsIgnoreCase(string)) {
-                                break;
-                            }
-                        }
-                    } catch (Throwable th) {
-                        ed4.g(th, true);
-                    }
-                }
-                str4 = null;
-                if (str4 == null) {
-                    return;
-                } else {
-                    tL_notificationSoundLocal.data = str4;
-                }
+                M = gl.M(imageView != null ? 64.0f : 20.0f);
             }
-            if (!(notificationSound2 instanceof TLRPC.TL_notificationSoundDefault)) {
-                editor.putString(str6, "Default");
-                editor.putString(str5, "Default");
-                editor.remove(str7);
-                return;
-            }
-            if (notificationSound2 instanceof TLRPC.TL_notificationSoundNone) {
-                editor.putString(str6, "NoSound");
-                editor.putString(str5, "NoSound");
-                editor.remove(str7);
-                return;
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (ve6.a0) {
+                i = gl.M(imageView != null ? 64.0f : 20.0f);
             } else {
-                if (notificationSound2 instanceof TLRPC.TL_notificationSoundLocal) {
-                    TLRPC.TL_notificationSoundLocal tL_notificationSoundLocal2 = (TLRPC.TL_notificationSoundLocal) notificationSound2;
-                    editor.putString(str6, tL_notificationSoundLocal2.title);
-                    editor.putString(str5, tL_notificationSoundLocal2.data);
-                    editor.remove(str7);
-                    return;
-                }
-                if (notificationSound2 instanceof TLRPC.TL_notificationSoundRingtone) {
-                    TLRPC.TL_notificationSoundRingtone tL_notificationSoundRingtone = (TLRPC.TL_notificationSoundRingtone) notificationSound2;
-                    editor.putLong(str7, tL_notificationSoundRingtone.id);
-                    qu6.d0(this.a).A0.g(true);
-                    qu6.d0(this.a).A0.c(tL_notificationSoundRingtone.id);
-                    return;
-                }
-                return;
+                i = 0;
+            }
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, ctb.j0);
+        }
+        if (this.h) {
+            int M2 = ve6.a0 ? gl.M(76.0f) : sw6.y(76.0f, getMeasuredWidth(), 1);
+            canvas.drawRect(M2, yo8.D(22.0f, getMeasuredHeight(), 2), M2 + 2, gl.M(22.0f) + r0, ctb.j0);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.Switch");
+        StringBuilder sb = new StringBuilder();
+        sb.append(this.a.getText());
+        if (this.n) {
+            TextView textView = this.c;
+            if (textView != null && !TextUtils.isEmpty(textView.getText())) {
+                sb.append("\n");
+                sb.append(textView.getText());
+            }
+        } else {
+            hn hnVar = this.b;
+            if (hnVar != null && !TextUtils.isEmpty(hnVar.getText())) {
+                sb.append("\n");
+                sb.append(hnVar.getText());
             }
         }
-        notificationSound2 = notificationSound;
-        if (!(notificationSound2 instanceof TLRPC.TL_notificationSoundDefault)) {
+        accessibilityNodeInfo.setContentDescription(sb);
+        accessibilityNodeInfo.setCheckable(true);
+        accessibilityNodeInfo.setChecked(this.e.h);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        if (this.n) {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), 0);
+        } else {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(this.r), TLObject.FLAG_30));
         }
     }
 
-    public final SharedPreferences b() {
-        return ef7.s1(this.a).X3;
+    public void setAnimationsEnabled(boolean z) {
+        this.s = z;
     }
 
-    public final int c(int i, long j, long j2, String str) {
-        String p = ls7.p(j, j2, true);
-        SharedPreferences b = b();
-        StringBuilder sb = new StringBuilder(str);
-        sb.append(p);
-        return b.contains(sb.toString()) ? uv6.g(str, p, b(), i) : uv6.g(str, ls7.p(j, 0L, true), b(), i);
+    public void setChecked(boolean z) {
+        this.e.c(z, true);
     }
 
-    public final long d(long j, long j2) {
-        String p = ls7.p(j, j2, true);
-        if (b().contains("sound_document_id_" + p)) {
-            return b().getLong("sound_document_id_" + p, 0L);
+    public void setDrawLine(boolean z) {
+        this.h = z;
+    }
+
+    public void setMultiline(boolean z) {
+        this.n = z;
+        hn hnVar = this.b;
+        TextView textView = this.c;
+        if (z) {
+            textView.setVisibility(0);
+            hnVar.setVisibility(8);
+            textView.setPadding(0, 0, 0, gl.M(14.0f));
+        } else {
+            textView.setVisibility(8);
+            hnVar.setVisibility(0);
+            hnVar.setPadding(0, 0, 0, 0);
         }
-        String p2 = ls7.p(j, 0L, true);
-        return b().getLong("sound_document_id_" + p2, 0L);
     }
 
-    public final boolean e(long j, long j2) {
-        String p = ls7.p(j, j2, false);
-        if (b().contains("custom_" + p)) {
-            return b().getBoolean("custom_" + p, false);
+    public void setValue(CharSequence charSequence) {
+        if (this.n) {
+            this.c.setText(charSequence);
+        } else {
+            this.b.c(charSequence, true, true);
         }
-        String p2 = ls7.p(j, 0L, false);
-        return b().getBoolean("custom_" + p2, false);
     }
 
-    public final String f(long j, long j2) {
-        String p = ls7.p(j, j2, false);
-        if (b().contains("sound_path_" + p)) {
-            return b().getString("sound_path_" + p, null);
-        }
-        String p2 = ls7.p(j, 0L, false);
-        return b().getString("sound_path_" + p2, null);
+    public int a(int i) {
+        return i;
+    }
+
+    public zs7(Context context) {
+        this(context, 21, 70, false, null);
     }
 }

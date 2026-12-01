@@ -1,107 +1,85 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
+import java.util.Arrays;
+import java.util.Random;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class ppa extends View {
-    public final ImageReceiver a;
-    public final rb0 b;
-    public final Paint c;
-    public float d;
-    public boolean e;
-    public ValueAnimator f;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class ppa {
+    public final Random a;
+    public final int[] b;
+    public final int[] c;
 
-    public ppa(Context context) {
-        super(context);
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.a = imageReceiver;
-        this.b = new rb0((trb) null);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        imageReceiver.q0(hl.M(28.0f));
-        paint.setStrokeWidth(hl.M(2.0f));
-        paint.setStyle(Paint.Style.STROKE);
-    }
-
-    public final void a(boolean z, boolean z2) {
-        ValueAnimator valueAnimator = this.f;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
+    public ppa(int[] iArr, Random random) {
+        this.b = iArr;
+        this.a = random;
+        this.c = new int[iArr.length];
+        for (int i = 0; i < iArr.length; i++) {
+            this.c[iArr[i]] = i;
         }
-        if (!z2) {
-            this.d = z ? 1.0f : 0.0f;
-            invalidate();
-            return;
+    }
+
+    public final ppa a() {
+        return new ppa(new Random(this.a.nextLong()));
+    }
+
+    public final ppa b(int i, int i2) {
+        int[] iArr;
+        Random random;
+        int[] iArr2 = new int[i2];
+        int[] iArr3 = new int[i2];
+        int i3 = 0;
+        while (true) {
+            iArr = this.b;
+            random = this.a;
+            if (i3 >= i2) {
+                break;
+            }
+            iArr2[i3] = random.nextInt(iArr.length + 1);
+            int i4 = i3 + 1;
+            int nextInt = random.nextInt(i4);
+            iArr3[i3] = iArr3[nextInt];
+            iArr3[nextInt] = i3 + i;
+            i3 = i4;
         }
-        ValueAnimator duration = ValueAnimator.ofFloat(this.d, z ? 1.0f : 0.0f).setDuration(200L);
-        duration.setInterpolator(v43.f);
-        duration.addUpdateListener(new opa(this, (byte) 0));
-        duration.addListener(new gs9((Object) this, (byte) 16));
-        duration.start();
-        this.f = duration;
-    }
-
-    @Override // android.view.View
-    public final boolean isSelected() {
-        return this.d == 1.0f;
-    }
-
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.I();
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.K();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        canvas.save();
-        float f = (this.d * 0.1f) + 0.9f;
-        canvas.scale(f, f);
-        int w0 = xrb.w0(null, xrb.m5, false);
-        Paint paint = this.c;
-        paint.setColor(w0);
-        paint.setAlpha((int) (Color.alpha(paint.getColor()) * this.d));
-        float strokeWidth = paint.getStrokeWidth();
-        RectF rectF = hl.P;
-        rectF.set(strokeWidth, strokeWidth, getWidth() - strokeWidth, getHeight() - strokeWidth);
-        canvas.drawArc(rectF, -90.0f, this.d * 360.0f, false, paint);
-        canvas.restore();
-        if (this.e) {
-            return;
+        Arrays.sort(iArr2);
+        int[] iArr4 = new int[iArr.length + i2];
+        int i5 = 0;
+        int i6 = 0;
+        for (int i7 = 0; i7 < iArr.length + i2; i7++) {
+            if (i5 >= i2 || i6 != iArr2[i5]) {
+                int i8 = i6 + 1;
+                int i9 = iArr[i6];
+                iArr4[i7] = i9;
+                if (i9 >= i) {
+                    iArr4[i7] = i9 + i2;
+                }
+                i6 = i8;
+            } else {
+                iArr4[i7] = iArr3[i5];
+                i5++;
+            }
         }
-        float strokeWidth2 = paint.getStrokeWidth() * 2.5f * this.d;
-        float f2 = 2.0f * strokeWidth2;
-        float width = getWidth() - f2;
-        float height = getHeight() - f2;
-        ImageReceiver imageReceiver = this.a;
-        imageReceiver.i0(strokeWidth2, strokeWidth2, width, height);
-        imageReceiver.h(canvas, null);
+        return new ppa(iArr4, new Random(random.nextLong()));
     }
 
-    public void setAvatar(TLObject tLObject) {
-        rb0 rb0Var = this.b;
-        rb0Var.k(tLObject);
-        this.a.U(tLObject, rb0Var, null);
+    public final int c() {
+        return this.b.length;
     }
 
-    public void setHideAvatar(boolean z) {
-        this.e = z;
-        invalidate();
+    public final int d(int i) {
+        int i2 = this.c[i] - 1;
+        if (i2 >= 0) {
+            return this.b[i2];
+        }
+        return -1;
+    }
+
+    public ppa() {
+        this(new Random());
+    }
+
+    public ppa(Random random) {
+        this(new int[0], random);
     }
 }

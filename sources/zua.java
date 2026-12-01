@@ -1,81 +1,81 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Rect;
+import android.graphics.Color;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class zua extends n15 implements d94 {
-    public static final /* synthetic */ int w = 0;
-    public final e94 f;
-    public final hl9 h;
-    public final m15[] n;
-    public final trb r;
-    public int s;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class zua {
+    public final String a;
+    public final int b;
+    public final Integer c;
+    public final Integer d;
+    public final float e;
+    public final boolean f;
+    public final boolean g;
+    public final boolean h;
+    public final boolean i;
+    public final int j;
 
-    public zua(Context context, trb trbVar, hl9 hl9Var) {
-        super(context);
-        this.f = new e94(0, this, v43.h, 1600L);
-        this.h = hl9Var;
-        this.r = trbVar;
-        int i = xrb.Nl;
-        int p1 = xrb.p1(0.09411765f, xrb.v0(i, trbVar));
-        xrb.p1(0.1254902f, xrb.v0(i, trbVar));
-        this.e.setColor(p1);
-        this.n = new m15[]{m15.c(context, trbVar, l15.I, 2131749406), m15.c(context, trbVar, l15.x, 2131749423), m15.c(context, trbVar, l15.L, 2131749404)};
-        int i2 = 0;
-        while (true) {
-            m15[] m15VarArr = this.n;
-            if (i2 >= m15VarArr.length) {
-                m15VarArr[0].f(true, false);
-                return;
-            } else {
-                this.a.addView(m15VarArr[i2], rwe.l(1.0f, 0, -1));
-                this.n[i2].setOnClickListener(new w0(this, i2, (byte) 25));
-                i2++;
+    public zua(String str, int i, Integer num, Integer num2, float f, boolean z, boolean z2, boolean z3, boolean z4, int i2) {
+        this.a = str;
+        this.b = i;
+        this.c = num;
+        this.d = num2;
+        this.e = f;
+        this.f = z;
+        this.g = z2;
+        this.h = z3;
+        this.i = z4;
+        this.j = i2;
+    }
+
+    public static int a(String str) {
+        boolean z;
+        try {
+            int parseInt = Integer.parseInt(str.trim());
+            switch (parseInt) {
+                case 1:
+                case 2:
+                case 3:
+                case 4:
+                case 5:
+                case 6:
+                case 7:
+                case 8:
+                case 9:
+                    z = true;
+                    break;
+                default:
+                    z = false;
+                    break;
             }
+            if (z) {
+                return parseInt;
+            }
+        } catch (NumberFormatException unused) {
+        }
+        pp1.s("Ignoring unknown alignment: ", str, "SsaStyle");
+        return -1;
+    }
+
+    public static boolean b(String str) {
+        try {
+            int parseInt = Integer.parseInt(str);
+            return parseInt == 1 || parseInt == -1;
+        } catch (NumberFormatException e) {
+            ald.g("SsaStyle", "Failed to parse boolean value: '" + str + "'", e);
+            return false;
         }
     }
 
-    @Override // d94
-    public final void B(int i, float f, float f2, e94 e94Var) {
-        b();
-        invalidate();
-    }
-
-    public final void a(int i) {
-        int i2 = this.s;
-        if (i2 != i) {
-            m15[] m15VarArr = this.n;
-            m15VarArr[i2].f(false, true);
-            m15VarArr[i].f(true, true);
-            this.s = i;
-            this.f.a(i);
-            this.h.a(Integer.valueOf(i));
+    public static Integer c(String str) {
+        try {
+            long parseLong = str.startsWith("&H") ? Long.parseLong(str.substring(2), 16) : Long.parseLong(str);
+            x1f.f(parseLong <= 4294967295L);
+            return Integer.valueOf(Color.argb(vve.b(((parseLong >> 24) & 255) ^ 255), vve.b(parseLong & 255), vve.b((parseLong >> 8) & 255), vve.b((parseLong >> 16) & 255)));
+        } catch (IllegalArgumentException e) {
+            ald.g("SsaStyle", "Failed to parse color expression: '" + str + "'", e);
+            return null;
         }
-    }
-
-    public final void b() {
-        float f = this.f.f;
-        float V1 = hl.V1(f / 3.0f, hl.M(8.0f), getMeasuredWidth() - hl.M(8.0f));
-        float V12 = hl.V1((f + 1.0f) / 3.0f, hl.M(8.0f), getMeasuredWidth() - hl.M(8.0f));
-        int measuredHeight = getMeasuredHeight() - hl.M(8.0f);
-        Rect rect = this.c;
-        rect.set((int) V1, hl.M(8.0f), (int) V12, measuredHeight);
-        int M = hl.M(this.b * 7.0f);
-        Rect rect2 = this.d;
-        rect2.set(rect);
-        int i = -M;
-        rect2.inset(i, i);
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        b();
-    }
-
-    @Override // d94
-    public final void X(float f, int i) {
     }
 }

@@ -1,19 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class vod implements cu7 {
-    public static final vod a = new vod();
+public abstract class vod {
+    public static final ha4 a;
+    public static final ha4 b;
+    public static final ha4 c;
+    public static final ha4 d;
+    public static final ha4[] e;
 
     static {
-        irb.z(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, new jgd(1)), 2)), 3)));
-    }
-
-    @Override // x34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+        ha4 ha4Var = new ha4("client_side_logging", 1L);
+        ha4 ha4Var2 = new ha4("cxless_client_minimal", 1L);
+        a = ha4Var2;
+        ha4 ha4Var3 = new ha4("cxless_caf_control", 1L);
+        ha4 ha4Var4 = new ha4("module_flag_control", 1L);
+        b = ha4Var4;
+        ha4 ha4Var5 = new ha4("discovery_hint_supply", 1L);
+        ha4 ha4Var6 = new ha4("relay_casting_set_active_account", 1L);
+        ha4 ha4Var7 = new ha4("analytics_proto_enum_translation", 1L);
+        c = ha4Var7;
+        ha4 ha4Var8 = new ha4("integer_to_integer_map", 1L);
+        d = ha4Var8;
+        e = new ha4[]{ha4Var, ha4Var2, ha4Var3, ha4Var4, ha4Var5, ha4Var6, ha4Var7, ha4Var8, new ha4("relay_casting_set_remote_casting_mode", 1L), new ha4("get_relay_access_token", 1L), new ha4("get_cast_settings", 1L), new ha4("set_bundle_setting", 1L), new ha4("get_client_updated_info", 1L)};
     }
 }

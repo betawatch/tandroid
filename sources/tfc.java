@@ -1,178 +1,107 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
+import android.graphics.Paint;
+import android.text.SpannableStringBuilder;
+import android.text.TextPaint;
+import android.text.style.ReplacementSpan;
 import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public class tfc extends FrameLayout {
-    public ValueAnimator a;
-    public float b;
-    public boolean c;
-    public Boolean d;
-    public final /* synthetic */ vfc e;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final class tfc extends ReplacementSpan {
+    public View a;
+    public float d;
+    public boolean e;
+    public long f;
+    public boolean n;
+    public boolean r;
+    public int b = 1;
+    public int c = 2;
+    public final q53 h = new q53(0.0f, 0.5f, 0.5f, 1.0f);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tfc(vfc vfcVar, Context context) {
-        super(context);
-        this.e = vfcVar;
-        this.c = false;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipRect(0, getPaddingTop(), getMeasuredWidth(), getMeasuredHeight());
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float f;
-        canvas.save();
-        vfc vfcVar = this.e;
-        Drawable drawable = vfcVar.q1;
-        RectF rectF = vfcVar.w1;
-        int M = hl.M(6.0f) + (vfcVar.x1 - vfcVar.t0);
-        int M2 = (vfcVar.x1 - vfcVar.t0) - hl.M(13.0f);
-        int M3 = hl.M(50.0f) + getMeasuredHeight();
-        int i = vfcVar.t0;
-        int i2 = hl.m;
-        int i3 = M2 + i2;
-        int i4 = M + i2;
-        int i5 = (M3 + i) - i2;
-        float translationY = getTranslationY() + i + i3;
-        int i6 = hl.m;
-        if (translationY < (i6 << 1)) {
-            int min = (int) Math.min(i6, ((r8 - i3) - vfcVar.t0) - getTranslationY());
-            i3 -= min;
-            i5 += min;
-            f = 1.0f - Math.min(1.0f, (min << 1) / hl.m);
-        } else {
-            f = 1.0f;
-        }
-        float translationY2 = getTranslationY() + vfcVar.t0 + i3;
-        float f2 = hl.m;
-        int min2 = translationY2 < f2 ? (int) Math.min(f2, ((r7 - i3) - vfcVar.t0) - getTranslationY()) : 0;
-        drawable.setBounds(0, i3, getMeasuredWidth(), i5);
-        drawable.draw(canvas);
-        if (!vfcVar.M1) {
-            if (f != 1.0f) {
-                xrb.s0.setColor(vfcVar.z1);
-                rectF.set(vfcVar.u0, vfcVar.t0 + i3, getMeasuredWidth() - vfcVar.u0, hl.M(24.0f) + vfcVar.t0 + i3);
-                canvas.drawRoundRect(rectF, hl.M(12.0f) * f, hl.M(12.0f) * f, xrb.s0);
-            }
-            int M4 = hl.M(36.0f);
-            rectF.set((getMeasuredWidth() - M4) / 2, i4, (getMeasuredWidth() + M4) / 2, hl.M(4.0f) + i4);
-            xrb.s0.setColor(xrb.w0(null, vfcVar.C1, false));
-            canvas.drawRoundRect(rectF, hl.M(2.0f), hl.M(2.0f), xrb.s0);
-        }
-        if (min2 > 0) {
-            xrb.s0.setColor(vfcVar.z1);
-        }
-        boolean z = min2 > hl.m / 2;
-        Boolean bool = this.d;
-        if (bool == null || bool.booleanValue() != z) {
-            boolean z2 = hl.B(xrb.v0(xrb.h5, vfcVar.J0)) > 0.721f;
-            boolean z3 = hl.B(xrb.v(xrb.v0(xrb.s8, vfcVar.J0), 855638016)) > 0.721f;
-            this.d = Boolean.valueOf(z);
-            if (!z) {
-                z2 = z3;
-            }
-            hl.o3(vfcVar.getWindow(), z2);
-        }
-        canvas.restore();
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            float y = motionEvent.getY();
-            vfc vfcVar = this.e;
-            if (y < vfcVar.x1) {
-                vfcVar.dismiss();
-                return true;
-            }
-        }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.e.M0();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int M;
-        int size = View.MeasureSpec.getSize(i2);
-        this.c = true;
-        vfc vfcVar = this.e;
-        yz9 yz9Var = vfcVar.n1;
-        int i3 = vfcVar.u0;
-        setPadding(i3, hl.m, i3, 0);
-        this.c = false;
-        int paddingTop = size - getPaddingTop();
-        if (vfcVar.d) {
-            M = hl.M(8.0f);
-            vfcVar.s0(false);
-            int i4 = vfcVar.x1;
-            if (i4 != 0) {
-                float f = i4;
-                this.b = f;
-                setTranslationY(f);
-                ValueAnimator valueAnimator = this.a;
-                if (valueAnimator != null) {
-                    valueAnimator.removeAllListeners();
-                    this.a.cancel();
+    public static CharSequence a(TextView textView, String str) {
+        int i;
+        int i2;
+        SpannableStringBuilder spannableStringBuilder = null;
+        int i3 = 0;
+        while (i3 < str.length()) {
+            if (str.charAt(i3) == 8230) {
+                i2 = 1;
+            } else {
+                if (str.charAt(i3) == '.' && (i = i3 + 2) < str.length() && str.charAt(i3 + 1) == '.' && str.charAt(i) == '.') {
+                    i2 = 3;
                 }
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(this.b, 0.0f);
-                this.a = ofFloat;
-                ofFloat.addUpdateListener(new o3c(this, (byte) 5));
-                this.a.setDuration(250L);
-                this.a.setInterpolator(hb.w);
-                this.a.addListener(new mqb(this, (byte) 13));
-                this.a.start();
-            } else if (this.a != null) {
-                setTranslationY(this.b);
+                i3++;
             }
-        } else {
-            M = (paddingTop - ((paddingTop / 5) * 3)) + hl.M(8.0f);
-            vfcVar.r0 = true;
+            if (spannableStringBuilder == null) {
+                spannableStringBuilder = new SpannableStringBuilder(str);
+            }
+            tfc tfcVar = new tfc();
+            tfcVar.a = textView;
+            tfcVar.n = false;
+            spannableStringBuilder.setSpan(tfcVar, i3, i3 + i2, 33);
+            i3 += i2 - 1;
+            i3++;
         }
-        if (yz9Var.getPaddingTop() != M) {
-            this.c = true;
-            yz9Var.setPadding(0, M, 0, 0);
-            this.c = false;
-        }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
+        return spannableStringBuilder == null ? str : spannableStringBuilder;
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return !this.e.J && super.onTouchEvent(motionEvent);
+    public final void b(rl1 rl1Var) {
+        this.a = rl1Var;
+        this.n = false;
     }
 
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.c) {
-            return;
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        float f2;
+        TextPaint textPaint = (TextPaint) paint;
+        float measureText = paint.measureText("…") / 3.0f;
+        float f3 = -(this.r ? textPaint.getFontMetrics().ascent : textPaint.getFontMetrics().top);
+        float f4 = (textPaint.getFontMetrics().bottom - textPaint.getFontMetrics().top) * (this.n ? 0.05f : 0.0365f);
+        float f5 = f3 - f4;
+        if (!this.e) {
+            float f6 = this.d + 0.053333335f;
+            this.d = f6;
+            if (f6 > 1.0f) {
+                this.d = 0.0f;
+                int i6 = this.b - 1;
+                this.b = i6;
+                this.c--;
+                if (i6 < 0) {
+                    this.b = 1;
+                    this.c = 2;
+                    this.e = true;
+                    this.f = System.currentTimeMillis();
+                }
+            }
+        } else if (System.currentTimeMillis() - this.f > 1000) {
+            this.e = false;
         }
-        super.requestLayout();
+        for (int i7 = 0; i7 < 3; i7++) {
+            float f7 = measureText / 2.0f;
+            float f8 = (i7 * measureText) + f + f7;
+            if (i7 == this.b) {
+                f8 = gl.S1(f8, et2.i(measureText, i7 + 1, f, f7), this.d);
+                float f9 = this.d;
+                f2 = gl.S1(f5, f5 - f7, this.h.getInterpolation(f9 < 0.5f ? f9 / 0.5f : of4.y(f9, 0.5f, 0.5f, 1.0f)));
+            } else {
+                if (i7 == this.c) {
+                    f8 = gl.S1(f8, et2.i(measureText, i7 - 1, f, f7), this.d);
+                }
+                f2 = f5;
+            }
+            canvas.drawCircle(f8, f2, f4, paint);
+        }
+        View view = this.a;
+        if (view != null) {
+            view.invalidate();
+        }
     }
 
-    @Override // android.view.View
-    public void setTranslationY(float f) {
-        super.setTranslationY(f);
-        invalidate();
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return (int) paint.measureText("…");
     }
 }

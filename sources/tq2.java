@@ -1,233 +1,174 @@
 // default package
 
-import android.content.Intent;
-import android.content.IntentSender;
-import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
-import android.util.Log;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
+import android.hardware.GeomagneticField;
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
+import android.location.Location;
+import android.os.SystemClock;
+import android.view.WindowManager;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class tq2 {
-    public final HashMap a = new HashMap();
-    public final HashMap b = new HashMap();
-    public final HashMap c = new HashMap();
-    public ArrayList d = new ArrayList();
-    public final transient HashMap e = new HashMap();
-    public final HashMap f = new HashMap();
-    public final Bundle g = new Bundle();
-    public final /* synthetic */ zq2 h;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class tq2 implements SensorEventListener {
+    public float E;
+    public boolean F;
+    public float G;
+    public boolean H;
+    public long I;
+    public final jf6 a;
+    public SensorManager b;
+    public Sensor c;
+    public Sensor d;
+    public Sensor e;
+    public boolean f;
+    public final float[] h = new float[9];
+    public final float[] n = new float[9];
+    public final float[] r = new float[4];
+    public final float[] s = new float[3];
+    public final float[] w = new float[3];
+    public boolean x;
+    public float y;
 
-    public tq2(zq2 zq2Var) {
-        this.h = zq2Var;
+    public tq2(jf6 jf6Var) {
+        this.a = jf6Var;
     }
 
-    public final boolean a(int i, int i2, Intent intent) {
-        String str = (String) this.a.get(Integer.valueOf(i));
-        if (str == null) {
-            return false;
-        }
-        w9 w9Var = (w9) this.e.get(str);
-        if (w9Var != null) {
-            r9 r9Var = w9Var.a;
-            if (this.d.contains(str)) {
-                r9Var.k(w9Var.b.a(intent, i2));
-                this.d.remove(str);
-                return true;
-            }
-        }
-        this.f.remove(str);
-        this.g.putParcelable(str, new q9(intent, i2));
-        return true;
-    }
-
-    public final void b(int i, t9 t9Var, Object obj) {
-        s9 s9Var;
-        Intent putExtra;
-        int i2;
-        Bundle bundleExtra;
-        byte b = t9Var.a;
-        Bundle bundle = null;
-        zq2 zq2Var = this.h;
-        switch (b) {
-            case 0:
-                String[] strArr = (String[]) obj;
-                strArr.getClass();
-                if (strArr.length == 0) {
-                    s9Var = new s9(k34.a);
-                    break;
-                } else {
-                    for (String str : strArr) {
-                        if (rr.b(zq2Var, str) == 0) {
-                        }
-                    }
-                    int b2 = dn6.b(strArr.length);
-                    if (b2 < 16) {
-                        b2 = 16;
-                    }
-                    LinkedHashMap linkedHashMap = new LinkedHashMap(b2);
-                    for (String str2 : strArr) {
-                        linkedHashMap.put(str2, Boolean.TRUE);
-                    }
-                    s9Var = new s9(linkedHashMap);
-                    break;
-                }
-            default:
-                s9Var = null;
-                break;
-        }
-        if (s9Var != null) {
-            new Handler(Looper.getMainLooper()).post(new jq((Object) this, i, (Object) s9Var, (byte) 1));
+    public final void a(Location location) {
+        if (location == null) {
             return;
         }
-        byte b3 = 2;
-        switch (t9Var.a) {
-            case 0:
-                String[] strArr2 = (String[]) obj;
-                strArr2.getClass();
-                putExtra = new Intent("androidx.activity.result.contract.action.REQUEST_PERMISSIONS").putExtra("androidx.activity.result.contract.extra.PERMISSIONS", strArr2);
-                putExtra.getClass();
-                break;
-            case 1:
-                putExtra = (Intent) obj;
-                putExtra.getClass();
-                break;
-            case 2:
-                pt5 pt5Var = (pt5) obj;
-                pt5Var.getClass();
-                putExtra = new Intent("androidx.activity.result.contract.action.INTENT_SENDER_REQUEST").putExtra("androidx.activity.result.contract.extra.INTENT_SENDER_REQUEST", pt5Var);
-                putExtra.getClass();
-                break;
-            default:
-                pt5 pt5Var2 = (pt5) obj;
-                putExtra = new Intent("androidx.activity.result.contract.action.INTENT_SENDER_REQUEST");
-                Intent intent = pt5Var2.b;
-                if (intent != null && (bundleExtra = intent.getBundleExtra("androidx.activity.result.contract.extra.ACTIVITY_OPTIONS_BUNDLE")) != null) {
-                    putExtra.putExtra("androidx.activity.result.contract.extra.ACTIVITY_OPTIONS_BUNDLE", bundleExtra);
-                    intent.removeExtra("androidx.activity.result.contract.extra.ACTIVITY_OPTIONS_BUNDLE");
-                    if (intent.getBooleanExtra("androidx.fragment.extra.ACTIVITY_OPTIONS_BUNDLE", false)) {
-                        pt5Var2 = new pt5(pt5Var2.a, null, pt5Var2.c, pt5Var2.d);
-                    }
-                }
-                putExtra.putExtra("androidx.activity.result.contract.extra.INTENT_SENDER_REQUEST", pt5Var2);
-                if (mr4.K(2)) {
-                    Log.v("FragmentManager", "CreateIntent created the following intent: " + putExtra);
-                    break;
-                }
-                break;
-        }
-        if (putExtra.getExtras() != null && putExtra.getExtras().getClassLoader() == null) {
-            putExtra.setExtrasClassLoader(zq2Var.getClassLoader());
-        }
-        if (putExtra.hasExtra("androidx.activity.result.contract.extra.ACTIVITY_OPTIONS_BUNDLE")) {
-            bundle = putExtra.getBundleExtra("androidx.activity.result.contract.extra.ACTIVITY_OPTIONS_BUNDLE");
-            putExtra.removeExtra("androidx.activity.result.contract.extra.ACTIVITY_OPTIONS_BUNDLE");
-        }
-        Bundle bundle2 = bundle;
-        if ("androidx.activity.result.contract.action.REQUEST_PERMISSIONS".equals(putExtra.getAction())) {
-            String[] stringArrayExtra = putExtra.getStringArrayExtra("androidx.activity.result.contract.extra.PERMISSIONS");
-            if (stringArrayExtra == null) {
-                stringArrayExtra = new String[0];
-            }
-            n9.v(zq2Var, stringArrayExtra, i);
-            return;
-        }
-        if (!"androidx.activity.result.contract.action.INTENT_SENDER_REQUEST".equals(putExtra.getAction())) {
-            zq2Var.startActivityForResult(putExtra, i, bundle2);
-            return;
-        }
-        pt5 pt5Var3 = (pt5) putExtra.getParcelableExtra("androidx.activity.result.contract.extra.INTENT_SENDER_REQUEST");
         try {
-            i2 = i;
-            try {
-                zq2Var.startIntentSenderForResult(pt5Var3.a, i2, pt5Var3.b, pt5Var3.c, pt5Var3.d, 0, bundle2);
-            } catch (IntentSender.SendIntentException e) {
-                e = e;
-                new Handler(Looper.getMainLooper()).post(new jq(this, i2, e, b3));
-            }
-        } catch (IntentSender.SendIntentException e2) {
-            e = e2;
-            i2 = i;
+            this.y = new GeomagneticField((float) location.getLatitude(), (float) location.getLongitude(), (float) location.getAltitude(), System.currentTimeMillis()).getDeclination();
+        } catch (Exception e) {
+            ae4.g(e, true);
         }
     }
 
-    public final v9 c(String str, t9 t9Var, r9 r9Var) {
-        d(str);
-        this.e.put(str, new w9(r9Var, t9Var));
-        HashMap hashMap = this.f;
-        if (hashMap.containsKey(str)) {
-            Object obj = hashMap.get(str);
-            hashMap.remove(str);
-            r9Var.k(obj);
-        }
-        Bundle bundle = this.g;
-        q9 q9Var = (q9) bundle.getParcelable(str);
-        if (q9Var != null) {
-            bundle.remove(str);
-            r9Var.k(t9Var.a(q9Var.b, q9Var.a));
-        }
-        return new v9(this, str, t9Var, (byte) 1);
-    }
-
-    public final void d(String str) {
-        HashMap hashMap = this.b;
-        if (((Integer) hashMap.get(str)) != null) {
+    /* JADX WARN: Removed duplicated region for block: B:24:0x0081  */
+    /* JADX WARN: Removed duplicated region for block: B:31:0x0099  */
+    /* JADX WARN: Removed duplicated region for block: B:69:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:70:0x008d  */
+    @Override // android.hardware.SensorEventListener
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onSensorChanged(SensorEvent sensorEvent) {
+        int i;
+        int i2;
+        int i3;
+        WindowManager windowManager;
+        if (!this.f) {
             return;
         }
-        s3 s3Var = z59.a;
-        int nextInt = z59.a.a().nextInt(2147418112);
-        while (true) {
-            int i = nextInt + 65536;
-            Integer valueOf = Integer.valueOf(i);
-            HashMap hashMap2 = this.a;
-            if (!hashMap2.containsKey(valueOf)) {
-                hashMap2.put(Integer.valueOf(i), str);
-                hashMap.put(str, Integer.valueOf(i));
+        if (sensorEvent.sensor.getType() == 11) {
+            try {
+                float[] fArr = sensorEvent.values;
+                if (fArr.length > 4) {
+                    System.arraycopy(fArr, 0, this.r, 0, 4);
+                    SensorManager.getRotationMatrixFromVector(this.h, this.r);
+                } else {
+                    SensorManager.getRotationMatrixFromVector(this.h, fArr);
+                }
+            } catch (Exception unused) {
                 return;
-            } else {
-                s3 s3Var2 = z59.a;
-                nextInt = z59.a.a().nextInt(2147418112);
             }
+        } else if (sensorEvent.sensor.getType() == 1) {
+            System.arraycopy(sensorEvent.values, 0, this.s, 0, 3);
+            this.x = true;
+            return;
+        } else {
+            if (sensorEvent.sensor.getType() != 2) {
+                return;
+            }
+            System.arraycopy(sensorEvent.values, 0, this.w, 0, 3);
+            if (!this.x || !SensorManager.getRotationMatrix(this.h, null, this.s, this.w)) {
+                return;
+            }
+        }
+        try {
+            windowManager = (WindowManager) a.b.getSystemService("window");
+        } catch (Exception e) {
+            ae4.g(e, true);
+        }
+        if (windowManager != null && windowManager.getDefaultDisplay() != null) {
+            i = windowManager.getDefaultDisplay().getRotation();
+            i2 = nr7.M1;
+            if (i == 1) {
+                i3 = nr7.N1;
+                if (i != 2) {
+                    if (i != 3) {
+                        i3 = 2;
+                        i2 = 1;
+                    } else {
+                        i2 = 130;
+                        i3 = 1;
+                    }
+                }
+            } else {
+                i3 = 129;
+                i2 = 2;
+            }
+            if (SensorManager.remapCoordinateSystem(this.h, i2, i3, this.n)) {
+                return;
+            }
+            float[] fArr2 = this.n;
+            float f = fArr2[1] - fArr2[2];
+            float f2 = fArr2[4] - fArr2[5];
+            if (f == 0.0f && f2 == 0.0f) {
+                return;
+            }
+            float degrees = (((float) Math.toDegrees(Math.atan2(f, f2))) + this.y) % 360.0f;
+            if (degrees < 0.0f) {
+                degrees += 360.0f;
+            }
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            if (this.F) {
+                float exp = 1.0f - ((float) Math.exp((-(this.I == 0 ? 0.02f : Math.min(0.25f, (elapsedRealtime - r9) / 1000.0f))) / 0.12f));
+                float f3 = this.E;
+                float f4 = (degrees - f3) % 360.0f;
+                if (f4 > 180.0f) {
+                    f4 -= 360.0f;
+                } else if (f4 <= -180.0f) {
+                    f4 += 360.0f;
+                }
+                degrees = ((f4 * exp) + f3) % 360.0f;
+                if (degrees < 0.0f) {
+                    degrees += 360.0f;
+                }
+                this.E = degrees;
+            } else {
+                this.E = degrees;
+                this.F = true;
+            }
+            this.I = elapsedRealtime;
+            if (this.H) {
+                float f5 = (degrees - this.G) % 360.0f;
+                if (f5 > 180.0f) {
+                    f5 -= 360.0f;
+                } else if (f5 <= -180.0f) {
+                    f5 += 360.0f;
+                }
+                if (Math.abs(f5) < 0.3f) {
+                    return;
+                }
+            }
+            this.G = this.E;
+            this.H = true;
+            this.a.b.P0(false);
+            return;
+        }
+        i = 0;
+        i2 = nr7.M1;
+        if (i == 1) {
+        }
+        if (SensorManager.remapCoordinateSystem(this.h, i2, i3, this.n)) {
         }
     }
 
-    public final void e(String str) {
-        Integer num;
-        if (!this.d.contains(str) && (num = (Integer) this.b.remove(str)) != null) {
-            this.a.remove(num);
-        }
-        this.e.remove(str);
-        HashMap hashMap = this.f;
-        if (hashMap.containsKey(str)) {
-            StringBuilder p = tn8.p("Dropping pending result for request ", str, ": ");
-            p.append(hashMap.get(str));
-            Log.w("ActivityResultRegistry", p.toString());
-            hashMap.remove(str);
-        }
-        Bundle bundle = this.g;
-        if (bundle.containsKey(str)) {
-            StringBuilder p2 = tn8.p("Dropping pending result for request ", str, ": ");
-            p2.append(bundle.getParcelable(str));
-            Log.w("ActivityResultRegistry", p2.toString());
-            bundle.remove(str);
-        }
-        HashMap hashMap2 = this.c;
-        x9 x9Var = (x9) hashMap2.get(str);
-        if (x9Var != null) {
-            ArrayList arrayList = x9Var.b;
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                x9Var.a.b((k56) obj);
-            }
-            arrayList.clear();
-            hashMap2.remove(str);
-        }
+    @Override // android.hardware.SensorEventListener
+    public final void onAccuracyChanged(Sensor sensor, int i) {
     }
 }

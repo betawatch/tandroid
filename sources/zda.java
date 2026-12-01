@@ -1,68 +1,26 @@
 // default package
 
-import android.os.Bundle;
-import android.os.SystemClock;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.Switch;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class zda {
-    public static final String e;
-    public static final String f;
-    public static final String g;
-    public static final String h;
-    public final int a;
-    public final Bundle b;
-    public final long c;
-    public final mda d;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class zda implements View.OnClickListener {
+    public final /* synthetic */ qz1 a;
+    public final /* synthetic */ TLRPC.TL_authorization b;
+    public final /* synthetic */ cea c;
 
-    static {
-        String str = egc.a;
-        e = "0";
-        f = "1";
-        g = "2";
-        h = "3";
+    public zda(cea ceaVar, qz1 qz1Var, TLRPC.TL_authorization tL_authorization) {
+        this.c = ceaVar;
+        this.a = qz1Var;
+        this.b = tL_authorization;
     }
 
-    public zda(int i, Bundle bundle, long j, mda mdaVar) {
-        boolean z = true;
-        if (mdaVar != null && i >= 0 && i != 1) {
-            z = false;
-        }
-        u0f.f(z);
-        this.a = i;
-        this.b = new Bundle(bundle);
-        this.c = j;
-        if (mdaVar == null && i < 0) {
-            mdaVar = new mda(i);
-        }
-        this.d = mdaVar;
-    }
-
-    public static zda a(Bundle bundle) {
-        mda mdaVar;
-        int i = bundle.getInt(e, -1);
-        Bundle o = egc.o(bundle.getBundle(f));
-        long j = bundle.getLong(g, SystemClock.elapsedRealtime());
-        Bundle bundle2 = bundle.getBundle(h);
-        if (bundle2 != null) {
-            int i2 = bundle2.getInt(mda.d, 1000);
-            String string = bundle2.getString(mda.e, "");
-            Bundle o2 = egc.o(bundle2.getBundle(mda.f));
-            if (o2 == null) {
-                o2 = Bundle.EMPTY;
-            }
-            mdaVar = new mda(string, i2, o2);
-        } else {
-            mdaVar = i != 0 ? new mda(i) : null;
-        }
-        mda mdaVar2 = mdaVar;
-        if (o == null) {
-            o = Bundle.EMPTY;
-        }
-        return new zda(i, o, j, mdaVar2);
-    }
-
-    public zda(int i) {
-        this(i, Bundle.EMPTY, SystemClock.elapsedRealtime(), null);
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        ((Switch) this.a.f).c(!r3.h, true);
+        this.b.encrypted_requests_disabled = !r3.h;
+        this.c.z0();
     }
 }

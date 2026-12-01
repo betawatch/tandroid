@@ -1,56 +1,57 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class q44 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ t44 b;
+public final class q44 extends e {
+    public long a;
+    public TLRPC.Chat b;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public m44 f;
+    public bp0 h;
 
-    public /* synthetic */ q44(t44 t44Var, byte b) {
-        this.a = b;
-        this.b = t44Var;
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        this.simpleActionBar.setActionBarMenuOnItemClick(new ro2(this, (byte) 14));
+        this.simpleActionBar.setTitle(ve6.M0(2131743628, null));
+        FrameLayout frameLayout = new FrameLayout(context);
+        m44 m44Var = new m44(this, new o92(this, (byte) 27), new pv3(this, (byte) 7), null, (byte) 0);
+        this.f = m44Var;
+        m44Var.x1();
+        this.f.setSectionsDrawBackground(true);
+        frameLayout.addView(this.f, uxe.e(-1, -1, nr7.D1));
+        this.fragmentView = frameLayout;
+        return frameLayout;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        t44 t44Var = this.b;
-        switch (b) {
-            case 0:
-                if (animator == t44Var.c0) {
-                    t44Var.c0 = null;
-                    break;
-                }
-                break;
-            case 1:
-                if (animator == t44Var.d0) {
-                    t44Var.d0 = null;
-                    break;
-                }
-                break;
-            case 2:
-                if (animator == t44Var.R) {
-                    t44Var.R = null;
-                    t44Var.Q = 0.0f;
-                    break;
-                }
-                break;
-            case 3:
-                if (animator == t44Var.S) {
-                    t44Var.S = null;
-                    break;
-                }
-                break;
-            default:
-                if (!t44Var.n0) {
-                    hl.C2(t44Var.J);
-                    t44Var.J = null;
-                    break;
-                }
-                break;
-        }
+    @Override // org.telegram.ui.ActionBar.e
+    public final tb9 getListViewForSimpleGlass() {
+        return this.f;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        this.b = getMessagesController().M0(Long.valueOf(-this.a));
+        return super.onFragmentCreate();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

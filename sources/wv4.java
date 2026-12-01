@@ -1,94 +1,44 @@
 // default package
 
-import java.nio.ShortBuffer;
-import org.telegram.messenger.video.AudioBufferConverter;
-import org.telegram.messenger.video.AudioConversions;
-import org.telegram.messenger.video.AudioDecoder;
+import android.content.Context;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class wv4 extends h00 {
-    public final AudioDecoder b;
-    public final AudioBufferConverter c = new AudioBufferConverter();
-    public long d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public ShortBuffer i;
-    public boolean j;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final class wv4 extends View {
+    public int a;
+    public final /* synthetic */ zv4 b;
 
-    public wv4(String str) {
-        this.b = new AudioDecoder(str);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wv4(zv4 zv4Var, Context context) {
+        super(context);
+        this.b = zv4Var;
     }
 
-    @Override // h00
-    public final short a() {
-        if (!this.j) {
-            oj4.i("Audio input has no remaining value.");
-            return (short) 0;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        zv4 zv4Var = this.b;
+        lr0 lr0Var = zv4Var.e;
+        ArrayList arrayList = zv4Var.c0;
+        int size = View.MeasureSpec.getSize(i);
+        int i4 = this.a;
+        if (i4 != -1) {
+            setMeasuredDimension(size, i4);
+            return;
         }
-        int i = this.f;
-        if (i < this.e) {
-            this.f = i + 1;
-            return (short) 0;
-        }
-        f();
-        ShortBuffer shortBuffer = this.i;
-        short s = (shortBuffer == null || shortBuffer.remaining() <= 0) ? (short) 0 : this.i.get();
-        f();
-        ShortBuffer shortBuffer2 = this.i;
-        if (shortBuffer2 != null && shortBuffer2.remaining() >= 1) {
-            return s;
-        }
-        this.j = false;
-        return s;
-    }
-
-    @Override // h00
-    public final int b() {
-        return this.b.getSampleRate();
-    }
-
-    @Override // h00
-    public final boolean c() {
-        return this.j;
-    }
-
-    @Override // h00
-    public final void d() {
-        this.i = null;
-        this.j = false;
-        AudioDecoder audioDecoder = this.b;
-        audioDecoder.stop();
-        audioDecoder.release();
-    }
-
-    @Override // h00
-    public final void e(int i, int i2) {
-        this.g = i;
-        this.h = i2;
-        this.j = true;
-        this.b.start();
-        this.e = AudioConversions.usToShorts(this.d, this.g, this.h);
-        this.f = 0;
-    }
-
-    public final void f() {
-        ShortBuffer shortBuffer = this.i;
-        if (shortBuffer == null || shortBuffer.remaining() <= 0) {
-            AudioDecoder audioDecoder = this.b;
-            AudioDecoder.DecodedBufferData decode = audioDecoder.decode();
-            if (decode.index < 0) {
-                this.i = null;
-                return;
+        if (zv4Var.f0 == zv4.m0) {
+            i3 = arrayList.size();
+        } else {
+            List list = zv4Var.g0;
+            if (list != null) {
+                i3 = (zv4Var.e0 ? arrayList.size() : 0) + list.size() + (zv4Var.d0 ? 1 : 0);
+            } else {
+                i3 = 0;
             }
-            this.i = this.c.convert(decode.byteBuffer.asShortBuffer(), audioDecoder.getSampleRate(), audioDecoder.getChannelCount(), this.g, this.h);
-            audioDecoder.releaseOutputBuffer(decode.index);
         }
-    }
-
-    public wv4(String str, int i) {
-        this.b = new AudioDecoder(str, i);
+        setMeasuredDimension(size, Math.max(0, (gl.q.y - gl.M(62.0f)) - (((int) (((int) (size / lr0Var.J)) * zv4Var.P)) * ((int) Math.ceil(i3 / lr0Var.J)))));
     }
 }

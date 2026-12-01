@@ -1,15 +1,37 @@
 // default package
 
-import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public interface p32 {
-    void R();
+public final /* synthetic */ class p32 implements u32 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ TLRPC.User b;
 
-    void k(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2);
+    public /* synthetic */ p32(TLRPC.User user, byte b) {
+        this.a = b;
+        this.b = user;
+    }
 
-    void m(ArrayList arrayList, boolean z, int i, long j);
-
-    void y();
+    @Override // u32
+    public final String run() {
+        ob8 f;
+        StringBuilder sb;
+        String str;
+        byte b = this.a;
+        TLRPC.User user = this.b;
+        switch (b) {
+            case 0:
+                f = ob8.f();
+                sb = new StringBuilder("+");
+                str = user.phone;
+                break;
+            default:
+                f = ob8.f();
+                sb = new StringBuilder("+");
+                str = user.phone;
+                break;
+        }
+        return nsb.l(sb, str, f);
+    }
 }

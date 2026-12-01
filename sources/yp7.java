@@ -1,294 +1,159 @@
 // default package
 
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
+import android.graphics.drawable.Drawable;
+import android.util.Pair;
+import android.view.View;
+import java.util.Comparator;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.Stories.ProfileStoriesView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public abstract class yp7 {
-    public static final char[] a = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z', ' ', '$', '%', '*', '+', '-', '.', '/', ':'};
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class yp7 implements Comparator {
+    public final /* synthetic */ byte a;
 
-    public static void a(sj0 sj0Var, StringBuilder sb, int i, boolean z) {
-        while (i > 1) {
-            if (sj0Var.d() < 11) {
-                throw op4.a();
-            }
-            int f = sj0Var.f(11);
-            sb.append(f(f / 45));
-            sb.append(f(f % 45));
-            i -= 2;
-        }
-        if (i == 1) {
-            if (sj0Var.d() < 6) {
-                throw op4.a();
-            }
-            sb.append(f(sj0Var.f(6)));
-        }
-        if (z) {
-            for (int length = sb.length(); length < sb.length(); length++) {
-                if (sb.charAt(length) == '%') {
-                    if (length < sb.length() - 1) {
-                        int i2 = length + 1;
-                        if (sb.charAt(i2) == '%') {
-                            sb.deleteCharAt(i2);
-                        }
-                    }
-                    sb.setCharAt(length, (char) 29);
+    public /* synthetic */ yp7(byte b) {
+        this.a = b;
+    }
+
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                return Integer.compare(((View) obj).getTop(), ((View) obj2).getTop());
+            case 1:
+                long j = bgc.h(((Integer) obj).intValue()).Z;
+                long j2 = bgc.h(((Integer) obj2).intValue()).Z;
+                if (j > j2) {
+                    return 1;
                 }
-            }
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:131:0x011b A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:80:0x00b3  */
-    /* JADX WARN: Removed duplicated region for block: B:94:0x00d0  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static void b(sj0 sj0Var, StringBuilder sb, int i, lk1 lk1Var, ArrayList arrayList) {
-        Charset forName;
-        boolean z;
-        byte b;
-        if ((i << 3) > sj0Var.d()) {
-            throw op4.a();
-        }
-        byte[] bArr = new byte[i];
-        int i2 = 0;
-        for (int i3 = 0; i3 < i; i3++) {
-            bArr[i3] = (byte) sj0Var.f(8);
-        }
-        if (lk1Var == null) {
-            Charset charset = zgb.b;
-            boolean z2 = true;
-            if (i <= 2 || !(((b = bArr[0]) == -2 && bArr[1] == -1) || (b == -1 && bArr[1] == -2))) {
-                boolean z3 = charset != null;
-                boolean z4 = i > 3 && bArr[0] == -17 && bArr[1] == -69 && bArr[2] == -65;
-                int i4 = 0;
-                int i5 = 0;
-                int i6 = 0;
-                int i7 = 0;
-                int i8 = 0;
-                int i9 = 0;
-                int i10 = 0;
-                int i11 = 0;
-                int i12 = 0;
-                int i13 = 0;
-                int i14 = 0;
-                boolean z5 = z3;
-                boolean z6 = true;
-                while (i6 < i && (z2 || z5 || z6)) {
-                    Charset charset2 = charset;
-                    byte b2 = bArr[i6];
-                    boolean z7 = z2;
-                    int i15 = b2 & 255;
-                    if (z6) {
-                        if (i7 <= 0) {
-                            z = z6;
-                            if ((b2 & 128) != 0) {
-                                if ((b2 & 64) != 0) {
-                                    int i16 = i7 + 1;
-                                    if ((b2 & 32) == 0) {
-                                        i9++;
-                                    } else {
-                                        i16 = i7 + 2;
-                                        if ((b2 & 16) == 0) {
-                                            i10++;
-                                        } else {
-                                            i7 += 3;
-                                            if ((b2 & 8) == 0) {
-                                                i11++;
-                                            }
-                                        }
-                                    }
-                                    i7 = i16;
-                                }
-                            }
-                        } else if ((b2 & 128) != 0) {
-                            i7--;
-                            if (z7) {
-                                if (i15 > 127 && i15 < 160) {
-                                    z7 = false;
-                                } else if (i15 > 159 && (i15 < 192 || i15 == 215 || i15 == 247)) {
-                                    i12++;
-                                }
-                            }
-                            if (z5) {
-                                if (i8 > 0) {
-                                    if (i15 >= 64 && i15 != 127 && i15 <= 252) {
-                                        i8--;
-                                    }
-                                    z5 = false;
-                                } else {
-                                    if (i15 != 128 && i15 != 160 && i15 <= 239) {
-                                        if (i15 <= 160 || i15 >= 224) {
-                                            if (i15 > 127) {
-                                                i8++;
-                                                int i17 = i13 + 1;
-                                                if (i17 > i4) {
-                                                    i4 = i17;
-                                                    i13 = i4;
-                                                } else {
-                                                    i13 = i17;
-                                                }
-                                            } else {
-                                                i13 = 0;
-                                            }
-                                            i14 = 0;
-                                        } else {
-                                            i5++;
-                                            int i18 = i14 + 1;
-                                            if (i18 > i2) {
-                                                i2 = i18;
-                                                i14 = i2;
-                                            } else {
-                                                i14 = i18;
-                                            }
-                                            i13 = 0;
-                                        }
-                                    }
-                                    z5 = false;
-                                }
-                            }
-                            i6++;
-                            charset = charset2;
-                            z2 = z7;
-                        }
-                        z6 = false;
-                        if (z7) {
-                        }
-                        if (z5) {
-                        }
-                        i6++;
-                        charset = charset2;
-                        z2 = z7;
-                    } else {
-                        z = z6;
-                    }
-                    z6 = z;
-                    if (z7) {
-                    }
-                    if (z5) {
-                    }
-                    i6++;
-                    charset = charset2;
-                    z2 = z7;
+                return j < j2 ? -1 : 0;
+            case 2:
+                return ((TL_account.TL_businessWeeklyOpen) obj).start_minute - ((TL_account.TL_businessWeeklyOpen) obj2).start_minute;
+            case 3:
+                return ((Integer) obj2).intValue() - ((Integer) obj).intValue();
+            case 4:
+                int g1 = j58.g1((String) obj);
+                int g12 = j58.g1((String) obj2);
+                if (g1 < g12) {
+                    return -1;
                 }
-                Charset charset3 = charset;
-                boolean z8 = z2;
-                boolean z9 = z6;
-                boolean z10 = (!z9 || i7 <= 0) ? z9 : false;
-                boolean z11 = (!z5 || i8 <= 0) ? z5 : false;
-                if (!z10 || (!z4 && i9 + i10 + i11 <= 0)) {
-                    if (!z11 || (!zgb.d && i2 < 3 && i4 < 3)) {
-                        if (z8) {
-                            if (!z11) {
-                                forName = StandardCharsets.ISO_8859_1;
-                            } else if ((i2 != 2 || i5 != 2) && i12 * 10 < i) {
-                                forName = StandardCharsets.ISO_8859_1;
-                            }
-                        } else if (!z11) {
-                            forName = z10 ? StandardCharsets.UTF_8 : zgb.a;
-                        }
-                    }
-                    forName = charset3;
-                } else {
-                    forName = StandardCharsets.UTF_8;
+                return g1 > g12 ? 1 : 0;
+            case 5:
+                int g13 = j58.g1((String) obj);
+                int g14 = j58.g1((String) obj2);
+                if (g13 < g14) {
+                    return -1;
                 }
-            } else {
-                forName = StandardCharsets.UTF_16;
-            }
-        } else {
-            forName = Charset.forName(lk1Var.name());
+                return g13 > g14 ? 1 : 0;
+            case 6:
+                Drawable[] drawableArr = PhotoViewer.e9;
+                return ((a87) obj).e1() - ((a87) obj2).e1();
+            case 7:
+                float f = ((in8) obj).a;
+                float f2 = ((in8) obj2).a;
+                if (f > f2) {
+                    return -1;
+                }
+                return f < f2 ? 1 : 0;
+            case 8:
+                return (int) ((((tq8) obj).a * 100.0f) - (((tq8) obj2).a * 100.0f));
+            case 9:
+                return (int) (((View) obj).getY() - ((View) obj2).getY());
+            case 10:
+                int i = obj instanceof ww8 ? ((ww8) obj).g : obj instanceof sf7 ? ((sf7) obj).d : 0;
+                int i2 = obj2 instanceof ww8 ? ((ww8) obj2).g : obj2 instanceof sf7 ? ((sf7) obj2).d : 0;
+                if (i < i2) {
+                    return -1;
+                }
+                return i > i2 ? 1 : 0;
+            case 11:
+                int i3 = ProfileStoriesView.t0;
+                return (int) (((a09) obj2).i - ((a09) obj).i);
+            case 12:
+                return Long.compare(((uja) obj).b, ((uja) obj2).b);
+            case 13:
+                return ((q59) obj).c - ((q59) obj2).c;
+            case 14:
+                return (int) (n99.j((TLObject) obj) - n99.j((TLObject) obj2));
+            case 15:
+                return Float.compare(((pb9) obj).a, ((pb9) obj2).a);
+            case 16:
+                return ((so9) obj).d - ((so9) obj2).d;
+            case 17:
+                return ((fy9) obj2).c() - ((fy9) obj).c();
+            case 18:
+                return ((fy9) obj).k - ((fy9) obj2).k;
+            case 19:
+                return ((fy9) obj2).c() - ((fy9) obj).c();
+            case 20:
+                int i4 = ((j0a) obj).b;
+                int i5 = ((j0a) obj2).b;
+                if (i4 < i5) {
+                    return 1;
+                }
+                return i4 > i5 ? -1 : 0;
+            case 21:
+                return gl.A(((TLRPC.Message) obj).seq_out, ((TLRPC.Message) obj2).seq_out);
+            case 22:
+                int i6 = ((p2a) obj).b.out_seq_no;
+                int i7 = ((p2a) obj2).b.out_seq_no;
+                if (i6 > i7) {
+                    return 1;
+                }
+                return i6 < i7 ? -1 : 0;
+            case 23:
+                Pair pair = (Pair) obj;
+                Pair pair2 = (Pair) obj2;
+                if (((Float) pair.first).floatValue() > ((Float) pair2.first).floatValue()) {
+                    return 1;
+                }
+                return ((Float) pair2.first).floatValue() > ((Float) pair.first).floatValue() ? -1 : 0;
+            case 24:
+                Pair pair3 = (Pair) obj;
+                Pair pair4 = (Pair) obj2;
+                if (((Float) pair3.first).floatValue() > ((Float) pair4.first).floatValue()) {
+                    return 1;
+                }
+                return ((Float) pair4.first).floatValue() > ((Float) pair3.first).floatValue() ? -1 : 0;
+            case 25:
+                return ((r80) ((g03) obj)).a.compareTo(((r80) ((g03) obj2)).a);
+            case 26:
+                long j3 = bgc.h(((Integer) obj).intValue()).Z;
+                long j4 = bgc.h(((Integer) obj2).intValue()).Z;
+                if (j3 > j4) {
+                    return 1;
+                }
+                return j3 < j4 ? -1 : 0;
+            case 27:
+                int i8 = ((xia) obj).c;
+                int i9 = ((xia) obj2).c;
+                if (i8 < i9) {
+                    return 1;
+                }
+                return i8 > i9 ? -1 : 0;
+            case 28:
+                uja ujaVar = (uja) obj;
+                uja ujaVar2 = (uja) obj2;
+                uja ujaVar3 = vja.x1;
+                long j5 = ujaVar3 == ujaVar ? -200000L : 0L;
+                if (!ujaVar.d) {
+                    j5 += 100000;
+                }
+                long j6 = ujaVar3 == ujaVar2 ? -200000L : 0L;
+                if (!ujaVar2.d) {
+                    j6 += 100000;
+                }
+                return Long.compare(ujaVar.b + j5, ujaVar2.b + j6);
+            default:
+                return ((ena) obj2).c - ((ena) obj).c;
         }
-        sb.append(new String(bArr, forName));
-        arrayList.add(bArr);
     }
 
-    public static void c(sj0 sj0Var, StringBuilder sb, int i) {
-        if (zgb.c == null) {
-            throw op4.a();
-        }
-        if (i * 13 > sj0Var.d()) {
-            throw op4.a();
-        }
-        byte[] bArr = new byte[i << 1];
-        int i2 = 0;
-        while (i > 0) {
-            int f = sj0Var.f(13);
-            int i3 = ((f / 96) << 8) | (f % 96);
-            int i4 = i3 + (i3 < 2560 ? 41377 : 42657);
-            bArr[i2] = (byte) ((i4 >> 8) & lq7.d4);
-            bArr[i2 + 1] = (byte) (i4 & lq7.d4);
-            i2 += 2;
-            i--;
-        }
-        sb.append(new String(bArr, zgb.c));
-    }
-
-    public static void d(sj0 sj0Var, StringBuilder sb, int i) {
-        if (zgb.b == null) {
-            throw op4.a();
-        }
-        if (i * 13 > sj0Var.d()) {
-            throw op4.a();
-        }
-        byte[] bArr = new byte[i << 1];
-        int i2 = 0;
-        while (i > 0) {
-            int f = sj0Var.f(13);
-            int i3 = ((f / lq7.V2) << 8) | (f % lq7.V2);
-            int i4 = i3 + (i3 < 7936 ? 33088 : 49472);
-            bArr[i2] = (byte) (i4 >> 8);
-            bArr[i2 + 1] = (byte) i4;
-            i2 += 2;
-            i--;
-        }
-        sb.append(new String(bArr, zgb.b));
-    }
-
-    public static void e(sj0 sj0Var, StringBuilder sb, int i) {
-        while (i >= 3) {
-            if (sj0Var.d() < 10) {
-                throw op4.a();
-            }
-            int f = sj0Var.f(10);
-            if (f >= 1000) {
-                throw op4.a();
-            }
-            sb.append(f(f / 100));
-            sb.append(f((f / 10) % 10));
-            sb.append(f(f % 10));
-            i -= 3;
-        }
-        if (i == 2) {
-            if (sj0Var.d() < 7) {
-                throw op4.a();
-            }
-            int f2 = sj0Var.f(7);
-            if (f2 >= 100) {
-                throw op4.a();
-            }
-            sb.append(f(f2 / 10));
-            sb.append(f(f2 % 10));
-            return;
-        }
-        if (i == 1) {
-            if (sj0Var.d() < 4) {
-                throw op4.a();
-            }
-            int f3 = sj0Var.f(4);
-            if (f3 >= 10) {
-                throw op4.a();
-            }
-            sb.append(f(f3));
-        }
-    }
-
-    public static char f(int i) {
-        if (i < 45) {
-            return a[i];
-        }
-        throw op4.a();
+    public /* synthetic */ yp7(Object obj, byte b) {
+        this.a = b;
     }
 }

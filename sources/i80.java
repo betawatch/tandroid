@@ -1,44 +1,31 @@
 // default package
 
-import java.util.List;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class i80 extends pz2 {
-    public final List a;
-    public final String b;
+public final class i80 extends lh0 {
+    public final ArrayList a;
 
-    public i80(String str, List list) {
-        this.a = list;
-        this.b = str;
+    public i80(ArrayList arrayList) {
+        this.a = arrayList;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof pz2)) {
+        if (!(obj instanceof lh0)) {
             return false;
         }
-        i80 i80Var = (i80) ((pz2) obj);
-        if (!this.a.equals(i80Var.a)) {
-            return false;
-        }
-        String str = i80Var.b;
-        String str2 = this.b;
-        return str2 == null ? str == null : str2.equals(str);
+        return this.a.equals(((i80) ((lh0) obj)).a);
     }
 
     public final int hashCode() {
-        int hashCode = (this.a.hashCode() ^ 1000003) * 1000003;
-        String str = this.b;
-        return hashCode ^ (str == null ? 0 : str.hashCode());
+        return 1000003 ^ this.a.hashCode();
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("FilesPayload{files=");
-        sb.append(this.a);
-        sb.append(", orgId=");
-        return b00.k(sb, this.b, "}");
+        return "BatchedLogRequest{logRequests=" + this.a + "}";
     }
 }

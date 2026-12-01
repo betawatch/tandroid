@@ -1,45 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class wa7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ef7 b;
-    public final /* synthetic */ y44 c;
+    public final /* synthetic */ fg7 b;
+    public final /* synthetic */ u54 c;
+    public final /* synthetic */ ConcurrentHashMap d;
+    public final /* synthetic */ ConcurrentHashMap e;
 
-    public /* synthetic */ wa7(ef7 ef7Var, y44 y44Var, byte b) {
+    public /* synthetic */ wa7(fg7 fg7Var, u54 u54Var, ConcurrentHashMap concurrentHashMap, ConcurrentHashMap concurrentHashMap2, byte b) {
         this.a = b;
-        this.b = ef7Var;
-        this.c = y44Var;
+        this.b = fg7Var;
+        this.c = u54Var;
+        this.d = concurrentHashMap;
+        this.e = concurrentHashMap2;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        y44 y44Var = this.c;
-        ef7 ef7Var = this.b;
+        ConcurrentHashMap concurrentHashMap = this.e;
+        ConcurrentHashMap concurrentHashMap2 = this.d;
+        u54 u54Var = this.c;
+        fg7 fg7Var = this.b;
+        byte b2 = 0;
         switch (b) {
             case 0:
-                ik6 ik6Var = y44Var.c;
-                int m = ik6Var.m();
-                for (int i = 0; i < m; i++) {
-                    ef7Var.getNotificationCenter().k(50, Long.valueOf(ik6Var.j(i)), ik6Var.n(i), Boolean.FALSE);
-                }
+                u54Var.b(fg7Var.currentAccount, concurrentHashMap2, concurrentHashMap, 0);
+                gl.d3(new xb7(fg7Var, u54Var, b2));
                 break;
             case 1:
-                ik6 ik6Var2 = y44Var.c;
-                int m2 = ik6Var2.m();
-                for (int i2 = 0; i2 < m2; i2++) {
-                    ef7Var.getNotificationCenter().k(50, Long.valueOf(ik6Var2.j(i2)), ik6Var2.n(i2), Boolean.FALSE);
-                }
+                u54Var.b(fg7Var.currentAccount, concurrentHashMap2, concurrentHashMap, 0);
+                gl.d3(new xb7(fg7Var, u54Var, (byte) 2));
                 break;
             default:
-                ik6 ik6Var3 = y44Var.c;
-                if (!ik6Var3.i()) {
-                    int m3 = ik6Var3.m();
-                    for (int i3 = 0; i3 < m3; i3++) {
-                        ef7Var.getNotificationCenter().k(1, Long.valueOf(ik6Var3.j(i3)), ik6Var3.n(i3), Boolean.FALSE, 0);
-                    }
+                fg7 fg7Var2 = this.b;
+                vi7 messagesStorage = fg7Var2.getMessagesStorage();
+                u54 u54Var2 = this.c;
+                ArrayList arrayList = u54Var2.a;
+                wa7 wa7Var = new wa7(fg7Var2, u54Var2, this.d, this.e, (byte) 1);
+                messagesStorage.getClass();
+                if (!arrayList.isEmpty()) {
+                    messagesStorage.J(new hv6(messagesStorage, arrayList, wa7Var, (byte) 3));
                     break;
                 }
                 break;

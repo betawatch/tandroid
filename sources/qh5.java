@@ -1,12 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class qh5 extends hk0 {
-    public int g;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-    @Override // hl6
-    public final void a(yud yudVar) {
-        yudVar.g(this);
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class qh5 implements tma {
+    @Override // tma
+    public final boolean X() {
+        return false;
+    }
+
+    @Override // tma
+    public final tb9 e() {
+        return null;
+    }
+
+    @Override // tma
+    public final TLRPC.Chat f() {
+        return null;
+    }
+
+    @Override // tma
+    public final boolean g(TLRPC.ChatParticipant chatParticipant, boolean z, boolean z2, View view) {
+        return false;
+    }
+
+    @Override // tma
+    public final boolean t() {
+        return true;
+    }
+
+    @Override // tma
+    public final void I() {
+    }
+
+    @Override // tma
+    public final void V() {
     }
 }

@@ -1,30 +1,23 @@
 // default package
 
-import j$.util.Objects;
+import android.view.View;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes3.dex */
-public final class d15 {
-    public final boolean a;
-    public final boolean b;
+public final class d15 implements lc9 {
+    public final /* synthetic */ k15 a;
 
-    public d15(boolean z, boolean z2) {
-        this.a = z;
-        this.b = z2;
+    public d15(k15 k15Var) {
+        this.a = k15Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof d15)) {
-            return false;
-        }
-        d15 d15Var = (d15) obj;
-        return this.a == d15Var.a && this.b == d15Var.b;
+    @Override // lc9
+    public final void b(View view) {
+        this.a.i++;
     }
 
-    public final int hashCode() {
-        return Objects.hash(Boolean.valueOf(this.a), Boolean.valueOf(this.b));
+    @Override // lc9
+    public final void c() {
+        this.a.i++;
     }
 }

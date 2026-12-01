@@ -1,19 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class oge implements cu7 {
-    public static final oge a = new oge();
+import android.os.Bundle;
 
-    static {
-        irb.z(irb.p(qhd.class, irb.t(irb.p(qhd.class, new jgd(1)), 2)));
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class oge extends wed {
+    public final /* synthetic */ sg0 g;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public oge(sg0 sg0Var, int i, Bundle bundle) {
+        super(sg0Var, i, bundle);
+        this.g = sg0Var;
     }
 
-    @Override // x34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // wed
+    public final boolean a() {
+        this.g.o.a(zt2.f);
+        return true;
+    }
+
+    @Override // wed
+    public final void b(zt2 zt2Var) {
+        sg0 sg0Var = this.g;
+        sg0Var.o.a(zt2Var);
+        sg0Var.s(zt2Var);
     }
 }

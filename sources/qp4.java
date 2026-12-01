@@ -1,93 +1,115 @@
 // default package
 
-import android.text.SpannableStringBuilder;
-import android.text.Spanned;
-import android.text.TextPaint;
-import android.text.style.URLSpan;
-import android.view.View;
-import java.util.Locale;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.CornerPathEffect;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class qp4 extends URLSpan {
-    public static final /* synthetic */ int e = 0;
-    public final String a;
-    public final TLRPC.TL_messageEntityFormattedDate b;
-    public final pqb c;
-    public final boolean d;
+public final class qp4 extends Drawable {
+    public final Drawable a;
+    private final Path b;
+    public boolean c = true;
+    public final Paint d;
+    public final Paint e;
 
-    public qp4(qp4 qp4Var, boolean z) {
-        super(qp4Var.a);
-        this.a = qp4Var.a;
-        this.b = qp4Var.b;
-        this.c = qp4Var.c;
-        this.d = z;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r4v0 */
-    /* JADX WARN: Type inference failed for: r4v1 */
-    /* JADX WARN: Type inference failed for: r4v2 */
-    /* JADX WARN: Type inference failed for: r4v3, types: [android.text.SpannableStringBuilder] */
-    /* JADX WARN: Type inference failed for: r4v4 */
-    /* JADX WARN: Type inference failed for: r4v5 */
-    public static CharSequence a(CharSequence charSequence, boolean z) {
-        if (charSequence instanceof Spanned) {
-            Spanned spanned = (Spanned) charSequence;
-            qp4[] qp4VarArr = (qp4[]) spanned.getSpans(0, spanned.length(), qp4.class);
-            int length = qp4VarArr.length;
-            ?? r4 = 0;
-            int i = 0;
-            while (i < length) {
-                qp4 qp4Var = qp4VarArr[i];
-                TLRPC.TL_messageEntityFormattedDate tL_messageEntityFormattedDate = qp4Var.b;
-                if (tL_messageEntityFormattedDate.flags != 0 && (qp4Var.d != z || (z && tL_messageEntityFormattedDate.relative))) {
-                    if (r4 == 0) {
-                        charSequence = new SpannableStringBuilder(spanned);
-                        r4 = charSequence;
-                    }
-                    int spanStart = r4.getSpanStart(qp4Var);
-                    int spanEnd = r4.getSpanEnd(qp4Var);
-                    if (spanStart >= 0 && spanEnd >= spanStart) {
-                        String A = z ? xd6.A(qp4Var.b, System.currentTimeMillis(), Locale.getDefault(), false) : qp4Var.a;
-                        r4.removeSpan(qp4Var);
-                        r4.replace(spanStart, spanEnd, A);
-                        r4.setSpan(new qp4(qp4Var, z), spanStart, A.length() + spanStart, 33);
-                    }
-                }
-                i++;
-                r4 = r4;
-            }
+    public qp4(Context context, int i, int i2) {
+        this.a = context.getResources().getDrawable(i);
+        if (i2 < 0) {
+            this.b = null;
+            this.d = null;
+            this.e = null;
+            return;
         }
-        return charSequence;
+        this.b = new Path();
+        Paint paint = new Paint(1);
+        this.d = paint;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setColor(-16777216);
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+        paint.setPathEffect(new CornerPathEffect(gl.M(1.0f)));
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        Paint paint2 = new Paint(1);
+        this.e = paint2;
+        paint2.setStyle(Paint.Style.FILL);
+        int[] iArr = ctb.r8;
+        paint2.setColor(ctb.w0(null, iArr[i2 % iArr.length], false));
+        paint2.setPathEffect(new CornerPathEffect(gl.M(1.0f)));
     }
 
-    public static CharSequence b(SpannableStringBuilder spannableStringBuilder) {
-        return a(spannableStringBuilder, false);
+    public final int a(float f) {
+        return gl.V1(f, getBounds().left, getBounds().right);
     }
 
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        int i = textPaint.linkColor;
-        int color = textPaint.getColor();
-        super.updateDrawState(textPaint);
-        pqb pqbVar = this.c;
-        if (pqbVar != null) {
-            pqbVar.a(textPaint);
+    public final int b(float f) {
+        return gl.V1(f, getBounds().top, getBounds().bottom);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Path path = this.b;
+        Drawable drawable = this.a;
+        if (path == null) {
+            drawable.setBounds(getBounds());
+            drawable.draw(canvas);
+            return;
         }
-        textPaint.setUnderlineText(i == color);
+        canvas.saveLayerAlpha(getBounds().left, getBounds().top, getBounds().right, getBounds().bottom, nr7.d4);
+        drawable.setBounds(getBounds());
+        drawable.draw(canvas);
+        boolean z = this.c;
+        Paint paint = this.d;
+        if (z) {
+            this.b.rewind();
+            this.b.moveTo(a(0.4871f), b(0.6025f));
+            this.b.lineTo(a(0.8974f), b(0.6025f));
+            this.b.lineTo(a(1.0f), b(0.7564f));
+            this.b.lineTo(a(0.8974f), b(0.9102f));
+            this.b.lineTo(a(0.4871f), b(0.9102f));
+            this.b.close();
+            this.c = false;
+            paint.setStrokeWidth(gl.M(3.0f));
+        }
+        canvas.drawPath(this.b, paint);
+        canvas.drawPath(this.b, this.e);
+        canvas.restore();
     }
 
-    public qp4(String str, pqb pqbVar, TLRPC.TL_messageEntityFormattedDate tL_messageEntityFormattedDate) {
-        super(str);
-        this.a = str;
-        this.b = tL_messageEntityFormattedDate;
-        this.c = pqbVar;
-        this.d = false;
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return this.a.getIntrinsicHeight();
     }
 
-    @Override // android.text.style.URLSpan, android.text.style.ClickableSpan
-    public final void onClick(View view) {
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return this.a.getIntrinsicWidth();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return this.a.getOpacity();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        super.setBounds(i, i2, i3, i4);
+        this.c = true;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
     }
 }

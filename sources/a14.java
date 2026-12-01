@@ -1,38 +1,58 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class a14 extends FrameLayout {
-    public final /* synthetic */ a34 a;
+public final class a14 extends tb9 {
+    public boolean f3;
+    public boolean g3;
+    public final /* synthetic */ x34 h3;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a14(a34 a34Var, Context context) {
-        super(context);
-        this.a = a34Var;
+    public a14(x34 x34Var, Context context) {
+        super(context, null);
+        this.h3 = x34Var;
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        a34 a34Var = this.a;
-        f14 f14Var = a34Var.J;
-        a04 a04Var = a34Var.W;
-        n14 n14Var = a34Var.Q;
-        if (view != n14Var && view != a04Var) {
-            return super.drawChild(canvas, view, j);
+    @Override // tb9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        vx2 e = vx2.e();
+        x34 x34Var = this.h3;
+        return super.onInterceptTouchEvent(motionEvent) || e.h(motionEvent, x34Var.i0, x34Var.h2, this.o2);
+    }
+
+    @Override // tb9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        x34 x34Var = this.h3;
+        if (x34Var.r0 && x34Var.o0.H > 1) {
+            this.f3 = true;
+            x34Var.j0.g1(0, 0);
+            x34Var.p0.setVisibility(0);
+            x34Var.q0.k(0, 0);
+            x34Var.r0 = false;
+            this.f3 = false;
         }
-        canvas.save();
-        float y = f14Var.getY() + f14Var.getMeasuredHeight() + 1.0f;
-        if (view == n14Var && a04Var != null) {
-            y = Math.max(y, a04Var.getY() + a04Var.getMeasuredHeight() + 1.0f);
+        super.onLayout(z, i, i2, i3, i4);
+        x34Var.k(true);
+    }
+
+    @Override // tb9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        if (this.g3) {
+            return;
         }
-        canvas.clipRect(0.0f, y - (hl.M(16.0f) * a34Var.b.e), getMeasuredWidth(), getMeasuredHeight());
-        boolean drawChild = super.drawChild(canvas, view, j);
-        canvas.restore();
-        return drawChild;
+        this.h3.o0.f();
+        this.g3 = true;
+    }
+
+    @Override // tb9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.f3) {
+            return;
+        }
+        super.requestLayout();
     }
 }

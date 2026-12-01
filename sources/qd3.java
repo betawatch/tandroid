@@ -1,19 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class qd3 implements Comparable {
-    public final boolean a;
-    public final boolean b;
+import java.math.BigInteger;
 
-    public qd3(np4 np4Var, int i) {
-        this.a = (np4Var.e & 1) != 0;
-        this.b = uv6.c(i, false);
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class qd3 implements t3a {
+    public final /* synthetic */ rd3 a;
+
+    public qd3(rd3 rd3Var) {
+        this.a = rd3Var;
     }
 
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        qd3 qd3Var = (qd3) obj;
-        return zp2.a.c(this.b, qd3Var.b).c(this.a, qd3Var.a).e();
+    @Override // t3a
+    public final boolean c() {
+        return true;
+    }
+
+    @Override // t3a
+    public final boolean d() {
+        return false;
+    }
+
+    @Override // t3a
+    public final s3a e(long j) {
+        rd3 rd3Var = this.a;
+        long j2 = rd3Var.b;
+        BigInteger valueOf = BigInteger.valueOf((rd3Var.d.i * j) / 1000000);
+        long j3 = rd3Var.c;
+        v3a v3aVar = new v3a(j, jhc.j((valueOf.multiply(BigInteger.valueOf(j3 - j2)).divide(BigInteger.valueOf(rd3Var.f)).longValue() + j2) - 30000, rd3Var.b, j3 - 1));
+        return new s3a(v3aVar, v3aVar);
+    }
+
+    @Override // t3a
+    public final long h() {
+        return (this.a.f * 1000000) / r5.d.i;
     }
 }

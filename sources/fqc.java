@@ -1,63 +1,82 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ValueAnimator;
-import android.view.View;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.transition.TransitionSet;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class fqc implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+public final class fqc extends LinearLayout {
+    public HashMap a;
+    public ArrayList b;
+    public ArrayList c;
+    public TransitionSet d;
+    public boolean e;
+    public boolean f;
+    public Runnable h;
+    public noc n;
+    public TextPaint r;
 
-    public /* synthetic */ fqc(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    public final void a(int i, String str, String str2) {
+        HashMap hashMap = this.a;
+        if (hashMap.get(str2) != null) {
+            return;
+        }
+        eqc eqcVar = new eqc(getContext(), this.n, i);
+        eqcVar.a = str2;
+        int M = gl.q.x - gl.M(120.0f);
+        TextView textView = eqcVar.c;
+        StaticLayout c = m5b.c(str, textView.getPaint(), M, Layout.Alignment.ALIGN_NORMAL, 0.0f, TextUtils.TruncateAt.END, M, 10, true);
+        if (c != null) {
+            M = 0;
+            for (int i2 = 0; i2 < c.getLineCount(); i2++) {
+                M = (int) Math.max(M, Math.ceil(c.getLineWidth(i2)));
+            }
+        }
+        textView.setMaxWidth(M);
+        textView.setText(str);
+        eqcVar.b.setImageResource(i);
+        hashMap.put(str2, eqcVar);
+        if (this.e) {
+            this.b.add(eqcVar);
+        } else {
+            this.f = true;
+            addView(eqcVar, uxe.t(-2, -2, 1, 4, 0, 0, 4));
+        }
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                View view = (View) obj2;
-                View view2 = (View) obj;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float f = 1.0f - floatValue;
-                view.setTranslationY(hl.M(8.0f) * f);
-                view.setAlpha(floatValue);
-                view2.setTranslationY((-hl.M(6.0f)) * floatValue);
-                view2.setAlpha(f);
-                break;
-            case 1:
-                zqc zqcVar = (zqc) obj2;
-                jnc jncVar = (jnc) obj;
-                jncVar.h = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                jncVar.c();
-                int i = jncVar.h;
-                if (((i >= 0 && i <= 2) || (i >= 180 && i <= 182)) && zqcVar.S) {
-                    zqcVar.R.pause();
-                    AnimatorSet animatorSet = zqcVar.Q;
-                    if (animatorSet != null) {
-                        animatorSet.pause();
-                        break;
-                    }
+    public final CharSequence b(String str) {
+        return str == null ? "" : TextUtils.ellipsize(str, this.r, gl.M(300.0f), TextUtils.TruncateAt.END);
+    }
+
+    public final void c(String str) {
+        eqc eqcVar = (eqc) this.a.remove(str);
+        this.n.m.remove(eqcVar);
+        if (eqcVar != null) {
+            if (!this.e) {
+                this.f = true;
+                removeView(eqcVar);
+            } else {
+                if (this.b.remove(eqcVar)) {
+                    return;
                 }
-                break;
-            case 2:
-                ((csc) obj2).d = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ((r12) obj).invalidate();
-                break;
-            default:
-                jsc jscVar = (jsc) obj2;
-                jscVar.g = (int) ((((Float) valueAnimator.getAnimatedValue()).floatValue() * (jscVar.c - r0)) + jscVar.e);
-                jscVar.h = (int) ((((Float) valueAnimator.getAnimatedValue()).floatValue() * (jscVar.d - r0)) + jscVar.f);
-                ((wqc) obj).invalidate();
-                break;
+                this.c.add(eqcVar);
+            }
         }
+    }
+
+    public int getChildsHight() {
+        int childCount = getChildCount();
+        return mm9.y(32.0f, childCount, childCount > 0 ? gl.M(16.0f) : 0);
+    }
+
+    public void setOnViewsUpdated(Runnable runnable) {
+        this.h = runnable;
     }
 }

@@ -1,61 +1,32 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.EditTextBoldCursor;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class l41 extends EditTextBoldCursor {
-    public final ll N1;
-    public int O1;
-    public final hn P1;
-    public final /* synthetic */ trb Q1;
+public final /* synthetic */ class l41 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ s41 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public l41(Activity activity, trb trbVar) {
-        super(activity);
-        this.Q1 = trbVar;
-        this.N1 = new ll(this);
-        hn hnVar = new hn(false, true, true);
-        this.P1 = hnVar;
-        hnVar.n(0.2f, 160L, v43.h);
-        hnVar.w(hl.M(15.33f));
-        hnVar.setCallback(this);
-        hnVar.b = 5;
+    public /* synthetic */ l41(s41 s41Var, byte b) {
+        this.a = b;
+        this.b = s41Var;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        int a = this.N1.a(xrb.v0(this.O1 < 0 ? xrb.p7 : xrb.P5, this.Q1), false);
-        hn hnVar = this.P1;
-        hnVar.u(a);
-        hnVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
-        hnVar.draw(canvas);
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.M(36.0f), TLObject.FLAG_30));
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, pu3, android.widget.TextView
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        super.onTextChanged(charSequence, i, i2, i3);
-        hn hnVar = this.P1;
-        if (hnVar != null) {
-            this.O1 = 32 - charSequence.length();
-            hnVar.a();
-            hnVar.t(this.O1 > 4 ? "" : String.valueOf(this.O1), true, true);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        s41 s41Var = this.b;
+        switch (b) {
+            case 0:
+                s41Var.i0();
+                break;
+            case 1:
+                s41Var.m0();
+                break;
+            default:
+                l41 l41Var = s41Var.e;
+                gl.r(l41Var);
+                gl.e3(l41Var, 5000L);
+                break;
         }
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.P1 || super.verifyDrawable(drawable);
     }
 }

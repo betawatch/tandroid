@@ -1,28 +1,15 @@
 // default package
 
-import android.os.SystemClock;
-import j$.util.Collection;
-import java.util.WeakHashMap;
+import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes3.dex */
-public final class mvc implements Runnable {
-    public final /* synthetic */ nvc a;
+public final class mvc {
+    public final /* synthetic */ TL_wallet.nftItem a;
+    public final /* synthetic */ cwc b;
 
-    public mvc(nvc nvcVar) {
-        this.a = nvcVar;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        long uptimeMillis = SystemClock.uptimeMillis();
-        nvc nvcVar = this.a;
-        WeakHashMap weakHashMap = nvcVar.e;
-        Collection.-EL.removeIf(weakHashMap.entrySet(), new hh((byte) 3, uptimeMillis));
-        if (weakHashMap.isEmpty()) {
-            nvcVar.a();
-        } else {
-            nvcVar.d.postDelayed(this, 250L);
-        }
+    public mvc(cwc cwcVar, TL_wallet.nftItem nftitem) {
+        this.b = cwcVar;
+        this.a = nftitem;
     }
 }

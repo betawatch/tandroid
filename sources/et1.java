@@ -1,51 +1,97 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.content.SharedPreferences;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class et1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ a77 b;
+public final class et1 implements yt1 {
+    public final /* synthetic */ ov1 a;
+    public final /* synthetic */ ov1 b;
 
-    public /* synthetic */ et1(kba kbaVar, a77 a77Var) {
-        this.a = (byte) 2;
-        this.b = a77Var;
+    public et1(ov1 ov1Var, ov1 ov1Var2) {
+        this.b = ov1Var;
+        this.a = ov1Var2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        TLRPC.Message message;
-        byte b = this.a;
-        a77 a77Var = this.b;
-        switch (b) {
-            case 0:
-                a77Var.q = false;
-                break;
-            case 1:
-                s6c.f(a77Var);
-                break;
-            case 2:
-                if (a77Var != null && (message = a77Var.k) != null) {
-                    message.reqId = 0;
-                    break;
-                }
-                break;
-            case 3:
-                o40 o40Var = (o40) xrb.e5.remove(a77Var);
-                if (o40Var != null) {
-                    o40Var.i = null;
-                    break;
-                }
-                break;
-            default:
-                lq7.f(a77Var.K1).k(lq7.A1, a77Var);
-                break;
+    @Override // yt1
+    public final void b(boolean z, boolean z2) {
+        c21 c21Var;
+        int i;
+        ov1 ov1Var = this.b;
+        if (!z) {
+            a87 a87Var = (a87) ov1Var.X4.get(Integer.valueOf(ov1Var.Z4));
+            if (a87Var == null) {
+                a87Var = (a87) ov1Var.G6[0].get(ov1Var.Z4);
+            }
+            ov1Var.Hc(a87Var);
+            return;
         }
+        ArrayList arrayList = new ArrayList(ov1Var.V4);
+        ArrayList arrayList2 = new ArrayList(ov1Var.X4.values());
+        h31 h31Var = null;
+        if (z2) {
+            i = ((e) ov1Var).currentAccount;
+            SharedPreferences sharedPreferences = fg7.s1(i).X3;
+            if (ov1Var.V4.isEmpty()) {
+                sharedPreferences.edit().remove("pin_" + ov1Var.l6).commit();
+            } else {
+                sharedPreferences.edit().putInt("pin_" + ov1Var.l6, ((Integer) ov1Var.V4.get(0)).intValue()).commit();
+            }
+            ov1Var.ed(0, true);
+        } else {
+            ov1Var.getNotificationCenter().k(nr7.t0, Long.valueOf(ov1Var.l6), arrayList, Boolean.FALSE, null, null, 0, 0, Boolean.TRUE);
+        }
+        h31 h31Var2 = ov1Var.P3;
+        if (h31Var2 != null) {
+            h31Var2.b();
+        }
+        ov1Var.Q3 = true;
+        int i2 = ov1Var.R3 + 1;
+        ov1Var.R3 = i2;
+        boolean z3 = ov1Var.x4;
+        ov1 ov1Var2 = this.a;
+        int a7 = z3 ? ov1Var2.a7() : ov1Var.a7();
+        if (!ov1Var.x4) {
+            ov1Var2 = ov1Var;
+        }
+        ArrayList arrayList3 = new ArrayList(ov1Var2.V4);
+        gaa gaaVar = new gaa(this, z2, arrayList, arrayList2, a7, i2);
+        dt1 dt1Var = new dt1(this, z2, arrayList3, i2);
+        mv1 mv1Var = ov1Var.Da;
+        if (ov1Var.getParentActivity() == null) {
+            dt1Var.run();
+        } else {
+            if (z2) {
+                e31 e31Var = new e31(ov1Var.getParentActivity(), mv1Var);
+                e31Var.g(R.raw.ic_unpin, 28, 28, "Pin", "Line");
+                e31Var.b.setText(ve6.M0(2131746943, null));
+                e31Var.c.setText(ve6.M0(2131746942, null));
+                c21Var = e31Var;
+            } else {
+                o21 o21Var = new o21(ov1Var.getParentActivity(), mv1Var);
+                o21Var.g(R.raw.ic_unpin, 28, 28, "Pin", "Line");
+                o21Var.b.setText(ve6.G(a7, "MessagesUnpinned", new Object[0]));
+                c21Var = o21Var;
+            }
+            f31 f31Var = new f31(mv1Var, ov1Var.getParentActivity(), true);
+            f31Var.b = gaaVar;
+            f31Var.c = dt1Var;
+            c21Var.setButton(f31Var);
+            h31Var = h31.g(ov1Var, c21Var, 5000);
+        }
+        ov1Var.P3 = h31Var;
     }
 
-    public /* synthetic */ et1(a77 a77Var, byte b) {
-        this.a = b;
-        this.b = a77Var;
+    @Override // yt1
+    public final void h(String str) {
+        this.b.ra(str, false);
+    }
+
+    @Override // yt1
+    public final void m(int i) {
+        this.b.J(i, 0, 0, 0, true, true);
     }
 }

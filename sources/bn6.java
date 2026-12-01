@@ -1,68 +1,84 @@
 // default package
 
-import java.util.AbstractMap;
-import java.util.Collection;
-import java.util.Map;
-import java.util.Set;
+import android.util.SparseIntArray;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class bn6 extends AbstractMap {
-    public final Map a;
-    public final an6 b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class bn6 extends soe {
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public final SparseIntArray h = new SparseIntArray();
+    public final SparseIntArray i = new SparseIntArray();
+    public final ArrayList j = new ArrayList();
+    public final ArrayList k = new ArrayList();
+    public final /* synthetic */ jn6 l;
 
-    public bn6(Map map, an6 an6Var) {
-        map.getClass();
-        this.a = map;
-        this.b = an6Var;
+    public bn6(jn6 jn6Var) {
+        this.l = jn6Var;
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
-    public final void clear() {
-        this.a.clear();
-    }
-
-    @Override // java.util.AbstractMap, java.util.Map
-    public final boolean containsKey(Object obj) {
-        return this.a.containsKey(obj);
-    }
-
-    @Override // java.util.AbstractMap, java.util.Map
-    public final Set entrySet() {
-        return new c3(this, (byte) 1);
-    }
-
-    @Override // java.util.AbstractMap, java.util.Map
-    public final Object get(Object obj) {
-        Map map = this.a;
-        Object obj2 = map.get(obj);
-        if (obj2 != null || map.containsKey(obj)) {
-            return this.b.c(obj, obj2);
+    public static void f(int i, int i2, SparseIntArray sparseIntArray) {
+        if (i2 >= 0) {
+            sparseIntArray.put(i2, i);
         }
-        return null;
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
-    public final Set keySet() {
-        return this.a.keySet();
+    @Override // soe
+    public final boolean a(int i, int i2) {
+        return b(i, i2);
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
-    public final Object remove(Object obj) {
-        Map map = this.a;
-        if (map.containsKey(obj)) {
-            return this.b.c(obj, map.remove(obj));
+    @Override // soe
+    public final boolean b(int i, int i2) {
+        int i3;
+        int i4;
+        int i5 = this.b;
+        jn6 jn6Var = this.l;
+        if (((i >= i5 && i < this.c) || (i >= this.d && i < this.e)) && ((i2 >= (i4 = jn6Var.E) && i2 < jn6Var.F) || (i2 >= jn6Var.I && i2 < jn6Var.J))) {
+            TLRPC.TL_chatInviteExported tL_chatInviteExported = (i2 < i4 || i2 >= jn6Var.F) ? (TLRPC.TL_chatInviteExported) jn6Var.k0.get(i2 - jn6Var.I) : (TLRPC.TL_chatInviteExported) jn6Var.j0.get(i2 - i4);
+            int i6 = this.b;
+            return ((i < i6 || i >= this.c) ? (TLRPC.TL_chatInviteExported) this.k.get(i - this.d) : (TLRPC.TL_chatInviteExported) this.j.get(i - i6)).link.equals(tL_chatInviteExported.link);
         }
-        return null;
+        int i7 = this.f;
+        if (i >= i7 && i < this.g && i2 >= (i3 = jn6Var.V) && i2 < jn6Var.W) {
+            return i - i7 == i2 - i3;
+        }
+        int i8 = this.h.get(i, -1);
+        return i8 >= 0 && i8 == this.i.get(i2, -1);
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
-    public final int size() {
-        return this.a.size();
+    @Override // soe
+    public final int c() {
+        return this.l.Y;
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
-    public final Collection values() {
-        return new q3((AbstractMap) this, (byte) 3);
+    @Override // soe
+    public final int d() {
+        return this.a;
+    }
+
+    public final void e(SparseIntArray sparseIntArray) {
+        sparseIntArray.clear();
+        jn6 jn6Var = this.l;
+        f(1, jn6Var.r, sparseIntArray);
+        f(2, jn6Var.s, sparseIntArray);
+        f(3, jn6Var.w, sparseIntArray);
+        f(4, jn6Var.x, sparseIntArray);
+        f(5, jn6Var.y, sparseIntArray);
+        f(6, jn6Var.M, sparseIntArray);
+        f(7, jn6Var.O, sparseIntArray);
+        f(8, jn6Var.P, sparseIntArray);
+        f(9, jn6Var.R, sparseIntArray);
+        f(10, jn6Var.S, sparseIntArray);
+        f(11, jn6Var.T, sparseIntArray);
+        f(12, jn6Var.Q, sparseIntArray);
+        f(13, jn6Var.G, sparseIntArray);
     }
 }

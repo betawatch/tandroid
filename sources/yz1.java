@@ -1,275 +1,31 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.graphics.PointF;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.animation.Interpolator;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class yz1 extends FrameLayout implements d94 {
-    public static final int[] s = {R.drawable.msg_input_attach2, R.drawable.pagedown, R.drawable.mentionbutton, R.drawable.reactionbutton, R.drawable.menu_poll_notify, R.drawable.pagedown, R.drawable.pagedown};
-    public final String[] a;
-    public final trb b;
-    public final cl0 c;
-    public final ll0 d;
-    public final wz6[] e;
-    public final xz1[] f;
-    public x41 h;
-    public y41 n;
-    public int r;
+public interface yz1 {
+    vra C();
 
-    public yz1(Context context, trb trbVar, cl0 cl0Var, ll0 ll0Var) {
-        super(context);
-        this.a = new String[]{xd6.M0(2131753938, null), xd6.M0(2131754810, null), xd6.M0(2131754837, null), xd6.M0(2131754785, null), xd6.M0(2131754799, null), xd6.M0(2131754773, null), xd6.M0(2131754774, null)};
-        this.e = new wz6[7];
-        this.f = new xz1[7];
-        this.r = 83;
-        this.d = ll0Var;
-        this.c = cl0Var;
-        this.b = trbVar;
-    }
+    void J(int i, int i2, int i3, int i4, boolean z, boolean z2);
 
-    @Override // d94
-    public final void B(int i, float f, float f2, e94 e94Var) {
-        int i2 = i >> 16;
-        int i3 = i & 65535;
-        if (i2 >= 0) {
-            wz6[] wz6VarArr = this.e;
-            if (i2 >= wz6VarArr.length || wz6VarArr[i2] == null) {
-                return;
-            }
-            if (i3 == 1 || i3 == 2) {
-                a();
-            }
-        }
-    }
+    boolean K();
 
-    public final void a() {
-        float f = 0.0f;
-        int i = 0;
-        while (true) {
-            wz6[] wz6VarArr = this.e;
-            if (i >= wz6VarArr.length) {
-                return;
-            }
-            wz6 wz6Var = wz6VarArr[i];
-            if (wz6Var != null) {
-                fv1 fv1Var = (fv1) wz6Var.b;
-                float f2 = ((fm0) wz6Var.c).e;
-                float f3 = ((fm0) wz6Var.d).e;
-                fv1Var.setVisibility(f2 > 0.0f ? 0 : 8);
-                fv1Var.setAlpha(f2);
-                fv1Var.setScaleX(hl.S1(0.7f, 1.0f, f2));
-                fv1Var.setScaleY(hl.S1(0.7f, 1.0f, f2));
-                if (i != 0) {
-                    fv1Var.setTranslationY(((1.0f - f2) * hl.M(80.0f)) - f);
-                }
-                f += (hl.M((f3 * 10.0f) + 10.0f) + hl.M(44.0f)) * f2;
-            }
-            i++;
-        }
-    }
+    long M();
 
-    public final xz1 b(int i) {
-        xz1[] xz1VarArr = this.f;
-        if (xz1VarArr[i] == null) {
-            xz1 xz1Var = new xz1();
-            xz1Var.a = 0;
-            xz1Var.b = false;
-            xz1Var.c = true;
-            xz1VarArr[i] = xz1Var;
-        }
-        return xz1VarArr[i];
-    }
+    long a();
 
-    public final void c(int i, int i2, boolean z) {
-        b(i).a = i2;
-        wz6 wz6Var = this.e[i];
-        if (wz6Var != null) {
-            ((fv1) wz6Var.b).a(i2, z);
-            ((fm0) wz6Var.d).a(i2 > 0, z);
-        }
-    }
+    long c();
 
-    public final void d(boolean z) {
-        b(1).b = z;
-        wz6 wz6Var = this.e[1];
-        if (wz6Var != null) {
-            ((fv1) wz6Var.b).c(z, true);
-        }
-    }
+    TLRPC.Chat f();
 
-    public final void e(final int i, boolean z, boolean z2) {
-        Interpolator interpolator;
-        long j;
-        Interpolator interpolator2;
-        long j2;
-        int i2;
-        int i3;
-        wz6[] wz6VarArr = this.e;
-        wz6 wz6Var = wz6VarArr[i];
-        if (wz6Var != null || z) {
-            if (wz6Var == null) {
-                int i4 = i << 16;
-                int i5 = i4 | 1;
-                if (i == 0) {
-                    interpolator = v43.h;
-                    j = 300;
-                } else {
-                    interpolator = un.a;
-                    j = 280;
-                }
-                fm0 fm0Var = new fm0(i5, this, interpolator, j, false);
-                byte b = 2;
-                int i6 = i4 | 2;
-                if (i == 0) {
-                    interpolator2 = v43.h;
-                    j2 = 300;
-                } else {
-                    interpolator2 = un.a;
-                    j2 = 280;
-                }
-                fm0 fm0Var2 = new fm0(i6, this, interpolator2, j2, false);
-                if (i == 0) {
-                    i2 = 50;
-                    i3 = 32;
-                } else {
-                    i2 = 56;
-                    i3 = 48;
-                }
-                int i7 = i3;
-                Context context = getContext();
-                int i8 = s[i];
-                trb trbVar = this.b;
-                fv1 fv1Var = new fv1(context, trbVar);
-                ev1 d = ev1.d(context, this.d, this.c, trbVar, i8, i7);
-                fv1Var.b = d;
-                fv1Var.addView(d, rwe.e(i2, i2, 80));
-                d.setIconPadding(hl.M(2.0f));
-                c3f.b(fv1Var, 0.13f, 2.0f);
-                float f = i2 / 2.0f;
-                fv1Var.setPivotX(hl.M(f));
-                fv1Var.setPivotY(hl.M(f + 8.0f));
-                fv1Var.setVisibility(8);
-                fv1Var.setContentDescription(this.a[i]);
-                fv1Var.setOnClickListener(new ib(this, i, b));
-                fv1Var.setOnLongClickListener(new View.OnLongClickListener() { // from class: wz1
-                    @Override // android.view.View.OnLongClickListener
-                    public final boolean onLongClick(View view) {
-                        jm1 jm1Var;
-                        boolean z3;
-                        y41 y41Var = yz1.this.n;
-                        if (y41Var != null) {
-                            cv1 cv1Var = ((gl1) y41Var).b;
-                            byte b2 = 2;
-                            byte b3 = i;
-                            if (b3 == 2) {
-                                jm1Var = new jm1(cv1Var, (byte) 0);
-                                z3 = true;
-                            } else if (b3 == 3) {
-                                jm1Var = new jm1(cv1Var, (byte) 1);
-                                z3 = false;
-                            } else if (b3 == 4) {
-                                jm1Var = new jm1(cv1Var, (byte) 2);
-                                z3 = 2;
-                            }
-                            Activity parentActivity = cv1Var.getParentActivity();
-                            zm5 parentLayout = cv1Var.getParentLayout();
-                            qt1 qt1Var = cv1Var.m1;
-                            trb resourceProvider = cv1Var.getResourceProvider();
-                            ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(parentActivity, null);
-                            actionBarPopupWindow$ActionBarPopupWindowLayout.setMinimumWidth(hl.M(200.0f));
-                            a8 a8Var = new a8(0, resourceProvider, parentActivity, true, true);
-                            a8Var.setMinimumWidth(hl.M(200.0f));
-                            a8Var.j(!z3 ? xd6.M0(2131746091, null) : z3 ? xd6.M0(2131746093, null) : xd6.M0(2131746092, null), R.drawable.msg_seen, null);
-                            a8Var.setOnClickListener(new ql3(jm1Var, (byte) 6));
-                            actionBarPopupWindow$ActionBarPopupWindowLayout.addView(a8Var);
-                            m8 m8Var = new m8(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
-                            m8Var.e = true;
-                            m8Var.c = (short) 220;
-                            m8Var.setOutsideTouchable(true);
-                            m8Var.setClippingEnabled(true);
-                            m8Var.setAnimationStyle(R.style.PopupContextAnimation);
-                            m8Var.setFocusable(true);
-                            actionBarPopupWindow$ActionBarPopupWindowLayout.measure(View.MeasureSpec.makeMeasureSpec(hl.M(1000.0f), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(hl.M(1000.0f), TLObject.FLAG_31));
-                            m8Var.setInputMethodMode(2);
-                            m8Var.setSoftInputMode(0);
-                            m8Var.getContentView().setFocusableInTouchMode(true);
-                            PointF pointF = new PointF();
-                            xmc.b(view, qt1Var, pointF);
-                            float width = ((pointF.x + view.getWidth()) - actionBarPopupWindow$ActionBarPopupWindowLayout.getMeasuredWidth()) + hl.M(8.0f);
-                            float measuredHeight = pointF.y - actionBarPopupWindow$ActionBarPopupWindowLayout.getMeasuredHeight();
-                            if (hl.P1()) {
-                                ViewGroup view2 = parentLayout.getView();
-                                width += view2.getX() + view2.getPaddingLeft();
-                                measuredHeight += view2.getY() + view2.getPaddingTop();
-                            }
-                            m8Var.showAtLocation(qt1Var, 51, (int) width, (int) measuredHeight);
-                            cv1Var.i9 = m8Var;
-                            cv1Var.w6(cv1Var.y1, false);
-                            cv1Var.i9.setOnDismissListener(new x6(cv1Var, b2));
-                            try {
-                                view.performHapticFeedback(0, 2);
-                            } catch (Exception unused) {
-                            }
-                            return true;
-                        }
-                        return false;
-                    }
-                });
-                if (i == 6) {
-                    ev1 ev1Var = fv1Var.b;
-                    ev1Var.h = -1.0f;
-                    ev1Var.a();
-                }
-                if (i == 1) {
-                    fv1Var.d = true;
-                    py2 py2Var = fv1Var.c;
-                    if (py2Var != null) {
-                        py2Var.setReverse(true);
-                    }
-                }
-                addView(fv1Var, rwe.e(i2, i2 + 8, this.r));
-                wz6VarArr[i] = new wz6(fv1Var, fm0Var, fm0Var2, false, (byte) 18);
-                xz1 xz1Var = this.f[i];
-                if (xz1Var != null) {
-                    fv1Var.a(xz1Var.a, false);
-                    fm0Var.a(false, false);
-                    fm0Var2.a(xz1Var.a > 0, false);
-                    fv1Var.c(xz1Var.b, false);
-                    fv1Var.b(xz1Var.c, false);
-                }
-                a();
-            }
-            ((fm0) wz6VarArr[i].c).a(z, z2);
-        }
-    }
+    yd2 getGroupCall();
 
-    @Override // android.view.View
-    public final boolean hasOverlappingRendering() {
-        return false;
-    }
+    TLRPC.User i();
 
-    public void setGravity(int i) {
-        this.r = i;
-    }
+    boolean n();
 
-    public void setOnClickListener(x41 x41Var) {
-        this.h = x41Var;
-    }
+    g92 p();
 
-    public void setOnLongClickListener(y41 y41Var) {
-        this.n = y41Var;
-    }
-
-    @Override // d94
-    public final void X(float f, int i) {
-    }
+    void r();
 }

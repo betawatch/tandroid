@@ -1,12 +1,79 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class we5 extends ka {
-    public final String c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import org.telegram.ui.Components.RadialProgressView;
+import org.telegram.ui.ProfileActivity;
 
-    public we5(String str) {
-        super(5, true);
-        this.c = str;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class we5 extends RadialProgressView {
+    public final /* synthetic */ byte O = 0;
+    public final Paint P;
+    public final /* synthetic */ Object Q;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public we5(af5 af5Var, Context context) {
+        super(context, null);
+        this.Q = af5Var;
+        Paint paint = new Paint(1);
+        this.P = paint;
+        paint.setColor(1426063360);
+    }
+
+    @Override // org.telegram.ui.Components.RadialProgressView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        byte b = this.O;
+        Object obj = this.Q;
+        Paint paint = this.P;
+        switch (b) {
+            case 0:
+                af5 af5Var = (af5) obj;
+                ne0 ne0Var = af5Var.b;
+                if (ne0Var.getImageReceiver().E() && ne0Var.getAlpha() > 0.0f) {
+                    paint.setAlpha((int) (ne0Var.getAlpha() * ne0Var.getImageReceiver().i1 * 85.0f));
+                    canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, getMeasuredWidth() / 2.0f, paint);
+                }
+                af5Var.y.setProgressColor(yn2.o(-1, (int) (ne0Var.getAlpha() * ne0Var.getImageReceiver().i1 * 255.0f)));
+                super.onDraw(canvas);
+                break;
+            case 1:
+                ProfileActivity profileActivity = (ProfileActivity) obj;
+                av8 av8Var = profileActivity.f0;
+                if (av8Var != null && av8Var.getImageReceiver().E()) {
+                    paint.setAlpha((int) (profileActivity.f0.getImageReceiver().i1 * 85.0f));
+                    canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, getMeasuredWidth() / 2.0f, paint);
+                }
+                super.onDraw(canvas);
+                break;
+            default:
+                qga qgaVar = (qga) obj;
+                ne0 ne0Var2 = qgaVar.H;
+                if (ne0Var2 != null && ne0Var2.getImageReceiver().E()) {
+                    paint.setAlpha((int) (qgaVar.H.getImageReceiver().i1 * 85.0f));
+                    canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, getMeasuredWidth() / 2.0f, paint);
+                }
+                super.onDraw(canvas);
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public we5(qga qgaVar, Context context) {
+        super(context, null);
+        this.Q = qgaVar;
+        Paint paint = new Paint(1);
+        this.P = paint;
+        paint.setColor(1426063360);
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public we5(ProfileActivity profileActivity, Context context) {
+        super(context, null);
+        this.Q = profileActivity;
+        Paint paint = new Paint(1);
+        this.P = paint;
+        paint.setColor(1426063360);
     }
 }

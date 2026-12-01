@@ -1,55 +1,82 @@
 // default package
 
-import android.content.Context;
-import android.os.Build;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import java.util.Set;
-import java.util.concurrent.Executor;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class tb3 implements th5, uh5 {
-    public final n46 a;
-    public final Context b;
-    public final k09 c;
-    public final Set d;
-    public final Executor e;
+public final class tb3 {
+    public final a41 a;
+    public final pg9 b;
+    public final hh0 c;
+    public final p73 d;
+    public final long e;
+    public final long f;
 
-    public tb3(Context context, String str, Set set, k09 k09Var, Executor executor) {
-        this.a = new n46(new gr2(context, str, (byte) 1));
-        this.d = set;
-        this.e = executor;
-        this.c = k09Var;
-        this.b = context;
+    public tb3(long j, pg9 pg9Var, hh0 hh0Var, a41 a41Var, long j2, p73 p73Var) {
+        this.e = j;
+        this.b = pg9Var;
+        this.c = hh0Var;
+        this.f = j2;
+        this.a = a41Var;
+        this.d = p73Var;
     }
 
-    public final synchronized int a() {
-        long currentTimeMillis = System.currentTimeMillis();
-        wh5 wh5Var = (wh5) this.a.get();
-        if (!wh5Var.g(currentTimeMillis)) {
-            return 1;
+    public final tb3 a(long j, pg9 pg9Var) {
+        long K;
+        p73 b = this.b.b();
+        p73 b2 = pg9Var.b();
+        if (b == null || b2 == null || !b.U() || b.b0(j) == 0 || b2.b0(j) == 0) {
+            return new tb3(j, pg9Var, this.c, this.a, this.f, b2);
         }
-        wh5Var.e();
-        return 3;
-    }
-
-    public final Task b() {
-        if (Build.VERSION.SDK_INT >= 24 ? lh0.j(this.b) : true) {
-            return Tasks.call(this.e, new sb3(this, (byte) 0));
-        }
-        return Tasks.forResult("");
-    }
-
-    public final void c() {
-        if (this.d.size() <= 0) {
-            Tasks.forResult(null);
-            return;
-        }
-        if (Build.VERSION.SDK_INT >= 24 ? lh0.j(this.b) : true) {
-            Tasks.call(this.e, new sb3(this, (byte) 1));
+        long b0 = b.b0(j);
+        long Z = b.Z();
+        long f = b.f(Z);
+        long j2 = b0 + Z;
+        long j3 = j2 - 1;
+        long j4 = b.j(j3, j) + b.f(j3);
+        long Z2 = b2.Z();
+        long f2 = b2.f(Z2);
+        long j5 = this.f;
+        if (j4 == f2) {
+            K = (j2 - Z2) + j5;
         } else {
-            Tasks.forResult(null);
+            if (j4 < f2) {
+                throw new uh0();
+            }
+            K = f2 < f ? j5 - (b2.K(f, j) - Z) : (b.K(f2, j) - Z2) + j5;
         }
+        return new tb3(j, pg9Var, this.c, this.a, K, b2);
+    }
+
+    public final long b(long j) {
+        p73 p73Var = this.d;
+        p73Var.getClass();
+        long j2 = this.e;
+        long l = p73Var.l(j2, j) + this.f;
+        p73Var.getClass();
+        return (p73Var.g0(j2, j) + l) - 1;
+    }
+
+    public final long c() {
+        p73 p73Var = this.d;
+        p73Var.getClass();
+        return p73Var.b0(this.e);
+    }
+
+    public final long d(long j) {
+        long e = e(j);
+        p73 p73Var = this.d;
+        p73Var.getClass();
+        return p73Var.j(j - this.f, this.e) + e;
+    }
+
+    public final long e(long j) {
+        p73 p73Var = this.d;
+        p73Var.getClass();
+        return p73Var.f(j - this.f);
+    }
+
+    public final boolean f(long j, long j2) {
+        p73 p73Var = this.d;
+        p73Var.getClass();
+        return p73Var.U() || j2 == -9223372036854775807L || d(j) <= j2;
     }
 }

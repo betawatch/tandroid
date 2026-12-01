@@ -1,49 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class mlb implements loa, d94 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qlb b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 
-    public /* synthetic */ mlb(qlb qlbVar, byte b) {
-        this.a = b;
-        this.b = qlbVar;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class mlb extends ou7 {
+    public final /* synthetic */ nlb z0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mlb(nlb nlbVar, Context context) {
+        super(13, null, context);
+        this.z0 = nlbVar;
     }
 
-    @Override // d94
-    public final void B(int i, float f, float f2, e94 e94Var) {
-        byte b = this.a;
-        qlb qlbVar = this.b;
-        switch (b) {
-            case 1:
-                qlbVar.G0();
-                break;
-            case 2:
-                qlbVar.G0();
-                break;
-            default:
-                qlbVar.X.setAlpha(f);
-                break;
+    @Override // ou7, android.widget.LinearLayout, android.view.View
+    public final void onDraw(Canvas canvas) {
+        int w0 = ctb.w0(null, ctb.j5, false);
+        nlb nlbVar = this.z0;
+        Paint paint = nlbVar.e;
+        if (w0 != nlbVar.a) {
+            nlbVar.a = w0;
+            setTextColor(w0);
         }
-    }
-
-    @Override // d94
-    public final void X(float f, int i) {
-        byte b = this.a;
-    }
-
-    @Override // loa
-    public final int c() {
-        return this.b.b0;
-    }
-
-    private final void a(float f, int i) {
-    }
-
-    private final void b(float f, int i) {
-    }
-
-    private final void d(float f, int i) {
+        super.onDraw(canvas);
+        float M = gl.M(31.0f);
+        paint.setColor(ctb.w0(null, ctb.h7, false));
+        canvas.drawLine(gl.M(2.0f), M, getMeasuredWidth() - gl.M(2.0f), M, paint);
+        float measuredHeight = getMeasuredHeight() - gl.M(31.0f);
+        canvas.drawLine(gl.M(2.0f), measuredHeight, getMeasuredWidth() - gl.M(2.0f), measuredHeight, paint);
     }
 }

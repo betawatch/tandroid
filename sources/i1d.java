@@ -1,107 +1,137 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.messenger.MediaController;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class i1d extends s44 {
-    public final Paint n;
-    private Path r;
+public final /* synthetic */ class i1d implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    public i1d(j1d j1dVar, Context context) {
-        super(j1dVar, context);
-        Paint paint = new Paint(1);
-        this.n = paint;
-        this.r = new Path();
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+    public /* synthetic */ i1d(Object obj, Object obj2, boolean z, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = z;
     }
 
-    @Override // s44
-    public final int a(float f, float f2) {
-        float M = hl.M(1.0f);
-        float M2 = hl.M(19.5f);
-        float f3 = M + M2;
-        float f4 = f3 * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f4;
-        float z = dp1.z(getMeasuredHeight(), f4, 2.0f, f3);
-        if (f > f3 - M2 && f2 > z - M2 && f < f3 + M2 && f2 < z + M2) {
-            return 1;
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // java.lang.Runnable
+    public final void run() {
+        int i;
+        TLRPC.WallPaperSettings wallPaperSettings;
+        boolean z;
+        TLRPC.WallPaperSettings wallPaperSettings2;
+        TLRPC.WallPaperSettings wallPaperSettings3;
+        TLRPC.Document document;
+        int i2;
+        int writeFrame;
+        byte b = this.a;
+        boolean z2 = true;
+        boolean z3 = this.b;
+        Object obj = this.d;
+        Object obj2 = this.c;
+        byte b2 = 2;
+        switch (b) {
+            case 0:
+                WallpapersListActivity wallpapersListActivity = (WallpapersListActivity) obj2;
+                TLObject tLObject = (TLObject) obj;
+                ArrayList arrayList = wallpapersListActivity.Y;
+                HashMap hashMap = wallpapersListActivity.Z;
+                boolean z4 = wallpapersListActivity.r;
+                HashMap hashMap2 = wallpapersListActivity.e0;
+                ArrayList arrayList2 = wallpapersListActivity.b0;
+                if (tLObject instanceof TL_account.TL_wallPapers) {
+                    TL_account.TL_wallPapers tL_wallPapers = (TL_account.TL_wallPapers) tLObject;
+                    wallpapersListActivity.d0.clear();
+                    hashMap2.clear();
+                    if (z4 != 1 && z4 != 2) {
+                        arrayList2.clear();
+                        hashMap.clear();
+                        arrayList.clear();
+                        arrayList.addAll(tL_wallPapers.wallpapers);
+                        arrayList2.addAll(wallpapersListActivity.c0);
+                    }
+                    int size = tL_wallPapers.wallpapers.size();
+                    int i3 = 0;
+                    while (i3 < size) {
+                        TLRPC.WallPaper wallPaper = tL_wallPapers.wallpapers.get(i3);
+                        if (!"fqv01SQemVIBAAAApND8LDRUhRU".equals(wallPaper.slug)) {
+                            if ((wallPaper instanceof TLRPC.TL_wallPaper) && !(wallPaper.document instanceof TLRPC.TL_documentEmpty)) {
+                                hashMap.put(wallPaper.slug, wallPaper);
+                                if (wallPaper.pattern && (document = wallPaper.document) != null && !hashMap2.containsKey(Long.valueOf(document.id))) {
+                                    wallpapersListActivity.d0.add(wallPaper);
+                                    hashMap2.put(Long.valueOf(wallPaper.document.id), wallPaper);
+                                }
+                                if (z4 != z2 && ((!(z = wallPaper.pattern) || ((wallPaperSettings3 = wallPaper.settings) != null && wallPaperSettings3.background_color != 0)) && ((z4 != b2 || z) && (ctb.I.o() || (wallPaperSettings2 = wallPaper.settings) == null || wallPaperSettings2.intensity >= 0)))) {
+                                    arrayList2.add(wallPaper);
+                                }
+                            } else if (wallPaper.settings.background_color != 0 && (ctb.I.o() || (wallPaperSettings = wallPaper.settings) == null || wallPaperSettings.intensity >= 0)) {
+                                TLRPC.WallPaperSettings wallPaperSettings4 = wallPaper.settings;
+                                int i4 = wallPaperSettings4.second_background_color;
+                                o1d o1dVar = (i4 == 0 || (i = wallPaperSettings4.third_background_color) == 0) ? new o1d(wallPaperSettings4.background_color, i4, wallPaperSettings4.rotation, null) : new o1d(wallPaperSettings4.background_color, i4, i, wallPaperSettings4.fourth_background_color, null);
+                                o1dVar.a = wallPaper.slug;
+                                o1dVar.h = wallPaperSettings4.intensity / 100.0f;
+                                o1dVar.f = gl.r1(wallPaperSettings4.rotation, false);
+                                o1dVar.k = wallPaper;
+                                arrayList2.add(o1dVar);
+                            }
+                        }
+                        i3++;
+                        z2 = true;
+                        b2 = 2;
+                    }
+                    wallpapersListActivity.A0();
+                    wallpapersListActivity.getMessagesStorage().q1(1, tL_wallPapers.wallpapers);
+                }
+                hd hdVar = wallpapersListActivity.M;
+                if (hdVar != null) {
+                    hdVar.dismiss();
+                    if (!z3) {
+                        wallpapersListActivity.G.C0(0);
+                        break;
+                    }
+                }
+                break;
+            default:
+                mv3 mv3Var = (mv3) obj2;
+                ByteBuffer byteBuffer = (ByteBuffer) obj;
+                MediaController mediaController = (MediaController) mv3Var.b;
+                while (byteBuffer.hasRemaining()) {
+                    int remaining = byteBuffer.remaining();
+                    ByteBuffer byteBuffer2 = mediaController.z1;
+                    if (remaining > byteBuffer2.remaining()) {
+                        i2 = byteBuffer.limit();
+                        byteBuffer.limit(byteBuffer.position() + byteBuffer2.remaining());
+                    } else {
+                        i2 = -1;
+                    }
+                    byteBuffer2.put(byteBuffer);
+                    if (byteBuffer2.position() == byteBuffer2.limit() || z3) {
+                        writeFrame = mediaController.writeFrame(byteBuffer2, !z3 ? byteBuffer2.limit() : byteBuffer.position());
+                        if (writeFrame != 0) {
+                            byteBuffer2.rewind();
+                            mediaController.l1 += (byteBuffer2.limit() / 2) / (mediaController.B1 / 1000);
+                            mediaController.m1++;
+                        } else {
+                            ae4.d("writing frame failed");
+                        }
+                    }
+                    if (i2 != -1) {
+                        byteBuffer.limit(i2);
+                    }
+                }
+                mediaController.N1.c(new tq6(mv3Var, byteBuffer, b2));
+                break;
         }
-        float f5 = f3 + measuredWidth;
-        return (f <= f5 - M2 || f2 <= z - M2 || f >= f5 + M2 || f2 >= z + M2) ? 0 : 2;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        super.onDraw(canvas);
-        int saveCount = canvas.getSaveCount();
-        float showAlpha = getShowAlpha();
-        if (showAlpha <= 0.0f) {
-            return;
-        }
-        if (showAlpha < 1.0f) {
-            int i = (int) (showAlpha * 255.0f);
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), i, 31);
-        } else {
-            canvas2 = canvas;
-        }
-        float M = hl.M(2.0f);
-        float O = hl.O(5.66f);
-        float M2 = M + O + hl.M(15.0f);
-        float f = M2 * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f;
-        float measuredHeight = getMeasuredHeight() - f;
-        RectF rectF = hl.P;
-        float f2 = M2 + measuredWidth;
-        float f3 = M2 + measuredHeight;
-        rectF.set(M2, M2, f2, f3);
-        float M3 = hl.M(12.0f);
-        float min = Math.min(M3, measuredWidth / 2.0f);
-        float f4 = measuredHeight / 2.0f;
-        float min2 = Math.min(M3, f4);
-        this.r.rewind();
-        float f5 = min * 2.0f;
-        float f6 = M2 + f5;
-        float f7 = 2.0f * min2;
-        float f8 = M2 + f7;
-        rectF.set(M2, M2, f6, f8);
-        this.r.arcTo(rectF, 180.0f, 90.0f);
-        float f9 = f2 - f5;
-        rectF.set(f9, M2, f2, f8);
-        this.r.arcTo(rectF, 270.0f, 90.0f);
-        Path path = this.r;
-        Paint paint = this.a;
-        canvas2.drawPath(path, paint);
-        this.r.rewind();
-        float f10 = f3 - f7;
-        rectF.set(M2, f10, f6, f3);
-        this.r.arcTo(rectF, 180.0f, -90.0f);
-        rectF.set(f9, f10, f2, f3);
-        this.r.arcTo(rectF, 90.0f, -90.0f);
-        canvas2.drawPath(this.r, paint);
-        float f11 = M2 + f4;
-        Paint paint2 = this.c;
-        canvas2.drawCircle(M2, f11, O, paint2);
-        Paint paint3 = this.b;
-        canvas2.drawCircle(M2, f11, (O - hl.M(1.0f)) + 1.0f, paint3);
-        canvas2.drawCircle(f2, f11, O, paint2);
-        canvas2.drawCircle(f2, f11, (O - hl.M(1.0f)) + 1.0f, paint3);
-        canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), lq7.d4, 31);
-        float f12 = M2 + min2;
-        float f13 = f3 - min2;
-        canvas.drawLine(M2, f12, M2, f13, paint);
-        canvas.drawLine(f2, f12, f2, f13, paint);
-        Paint paint4 = this.n;
-        canvas.drawCircle(f2, f11, (hl.M(1.0f) + O) - 1.0f, paint4);
-        canvas.drawCircle(M2, f11, (O + hl.M(1.0f)) - 1.0f, paint4);
-        canvas.restoreToCount(saveCount);
     }
 }

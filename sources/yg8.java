@@ -1,236 +1,142 @@
 // default package
 
-import android.view.MotionEvent;
-import android.view.View;
-import android.webkit.WebView;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.text.TextUtils;
 import java.util.ArrayList;
-import java.util.Locale;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.RadialProgressView;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public abstract class yg8 extends FrameLayout {
-    public TLRPC.WebPage E;
-    public float F;
-    public boolean G;
-    public boolean H;
-    public int I;
-    public int J;
-    public float K;
-    public boolean L;
-    public a68 M;
-    public int a;
-    public PhotoViewer b;
-    public LinearLayout c;
-    public TextView d;
-    public TextView e;
-    public qv3 f;
-    public tb h;
-    public RadialProgressView n;
-    public a8 r;
-    public String s;
-    public ArrayList w;
-    public String x;
-    public boolean y;
+public final class yg8 extends kh8 {
+    public final mq5 a;
+    public final /* synthetic */ qh8 b;
+    public final /* synthetic */ a87 c;
+    public final /* synthetic */ sr6 d;
+    public final /* synthetic */ boolean e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ PhotoViewer g;
 
-    public final void a(boolean z) {
-        a68 a68Var = this.M;
-        boolean z2 = this.H;
-        if (z) {
-            if (z2) {
+    public yg8(PhotoViewer photoViewer, qh8 qh8Var, a87 a87Var, sr6 sr6Var, boolean z, boolean z2) {
+        this.g = photoViewer;
+        this.b = qh8Var;
+        this.c = a87Var;
+        this.d = sr6Var;
+        this.e = z;
+        this.f = z2;
+        this.a = photoViewer.B4.p();
+    }
+
+    @Override // kh8, qh8
+    public final void L(int i, sjc sjcVar, boolean z, int i2, int i3, boolean z2) {
+        e0(sjcVar, z, i2, false, z2);
+    }
+
+    @Override // kh8, qh8
+    public final rh8 M(a87 a87Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        qh8 qh8Var = this.b;
+        if (qh8Var != null) {
+            return qh8Var.M(this.c, null, 0, z, false);
+        }
+        return null;
+    }
+
+    @Override // kh8, qh8
+    public final a87 V() {
+        return this.c;
+    }
+
+    @Override // kh8, qh8
+    public final void c(sjc sjcVar) {
+        sr6 sr6Var = this.d;
+        if (sr6Var.w || sr6Var.v || sr6Var.u || sjcVar != null || !TextUtils.isEmpty(sr6Var.a)) {
+            e0(sjcVar, false, 0, true, false);
+        }
+    }
+
+    public final void e0(sjc sjcVar, boolean z, int i, boolean z2, boolean z3) {
+        PhotoViewer photoViewer = this.g;
+        if (photoViewer.k4 != null) {
+            dv1 dv1Var = null;
+            a87 a87Var = this.c;
+            a87 a87Var2 = z2 ? a87Var : null;
+            sr6 sr6Var = this.d;
+            if (a87Var2 != null && !TextUtils.isEmpty(sr6Var.a)) {
+                a87Var2.y1 = sr6Var.a;
+                a87Var2.z1 = sr6Var.n;
+            }
+            if (z2 || a87Var == null) {
+                ov1 ov1Var = photoViewer.k4;
+                a87Var = ov1Var.F5;
+                dv1Var = ov1Var.D5;
+            }
+            dv1 dv1Var2 = dv1Var;
+            a87 a87Var3 = a87Var;
+            if (!sr6Var.b) {
+                a87 a87Var4 = a87Var2;
+                if (sr6Var.h != null) {
+                    k5 accountInstance = photoViewer.k4.getAccountInstance();
+                    String str = sr6Var.h;
+                    String str2 = sr6Var.c;
+                    long a = photoViewer.k4.a();
+                    ov1 ov1Var2 = photoViewer.k4;
+                    nca.Y(accountInstance, str, str2, null, a, a87Var3, ov1Var2.m4, dv1Var2, sr6Var.n, sr6Var.r, null, sr6Var.x, a87Var4, sjcVar, z, i, z3, sr6Var.a, ov1Var2.W6(), 0L, 0L, photoViewer.k4.i7(), photoViewer.k4.y5);
+                    return;
+                }
+                if (sr6Var.I != null) {
+                    k5 accountInstance2 = photoViewer.k4.getAccountInstance();
+                    String str3 = sr6Var.I;
+                    String str4 = sr6Var.c;
+                    long a2 = photoViewer.k4.a();
+                    ov1 ov1Var3 = photoViewer.k4;
+                    nca.Y(accountInstance2, str3, str4, null, a2, a87Var3, ov1Var3.m4, dv1Var2, sr6Var.n, sr6Var.r, null, sr6Var.x, a87Var4, sjcVar, z, i, z3, sr6Var.a, ov1Var3.W6(), 0L, 0L, photoViewer.k4.i7(), photoViewer.k4.y5);
+                    return;
+                }
                 return;
             }
-            hl.r(a68Var);
-        } else if (z2) {
-            hl.e3(a68Var, 500L);
+            ov1 ov1Var4 = photoViewer.k4;
+            if (sjcVar != null) {
+                k5 accountInstance3 = ov1Var4.getAccountInstance();
+                String str5 = sr6Var.I;
+                long a3 = photoViewer.k4.a();
+                ov1 ov1Var5 = photoViewer.k4;
+                a87 a87Var5 = ov1Var5.m4;
+                ArrayList arrayList = sr6Var.n;
+                a87 a87Var6 = a87Var2;
+                int i2 = sr6Var.x;
+                boolean z4 = sr6Var.M;
+                nca.a0(i2, i, a3, 0L, 0L, photoViewer.k4.i7(), accountInstance3, dv1Var2, a87Var3, a87Var5, a87Var6, photoViewer.k4.y5, ov1Var5.W6(), sjcVar, sr6Var.a, str5, null, arrayList, null, null, z, z3, z4);
+                return;
+            }
+            a87 a87Var7 = a87Var2;
+            k5 accountInstance4 = ov1Var4.getAccountInstance();
+            String str6 = sr6Var.I;
+            long a4 = photoViewer.k4.a();
+            ov1 ov1Var6 = photoViewer.k4;
+            a87 a87Var8 = ov1Var6.m4;
+            ArrayList arrayList2 = sr6Var.n;
+            int i3 = sr6Var.x;
+            boolean z5 = sr6Var.M;
+            nca.a0(i3, i, a4, 0L, 0L, photoViewer.k4.i7(), accountInstance4, dv1Var2, a87Var3, a87Var8, a87Var7, photoViewer.k4.y5, ov1Var6.W6(), null, sr6Var.a, str6, null, arrayList2, null, null, z, z3, z5);
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0047 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:7:0x0040  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final String b(int i) {
-        float f;
-        int i2;
-        ArrayList arrayList = this.w;
-        int videoDuration = getVideoDuration() / 1000;
-        if (videoDuration > 100) {
-            if (videoDuration <= 250) {
-                i2 = ((int) (i / 2.0f)) / 25;
-            } else if (videoDuration <= 500) {
-                i2 = ((int) (i / 4.0f)) / 25;
-            } else if (videoDuration <= 1000) {
-                i2 = ((int) (i / 5.0f)) / 25;
-            } else {
-                f = i / 10.0f;
-            }
-            if (i2 >= arrayList.size()) {
-                return (String) arrayList.get(i2);
-            }
-            return null;
-        }
-        f = i;
-        i2 = (int) (f / 25.0f);
-        if (i2 >= arrayList.size()) {
-        }
-    }
-
-    public final boolean c() {
-        return this.y && "inapp".equals(ef7.s1(this.a).l4.R0.f);
-    }
-
-    public final boolean d() {
-        if (this.n.getVisibility() != 0) {
-            wh8 a = rc3.b().a();
-            if (a != null) {
-                a.b();
-                hl.e3(new ug8(this, (byte) 0), 300L);
-                return true;
-            }
-            this.h.setVisibility(0);
-            PhotoViewer photoViewer = this.b;
-            if (photoViewer.E != null && photoViewer.g0 != null) {
-                photoViewer.V();
-                photoViewer.V8.i(photoViewer.E, null, true);
-                return true;
-            }
-        }
+    @Override // kh8, qh8
+    public final boolean h() {
         return false;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (this.L) {
-            return false;
-        }
-        return super.dispatchTouchEvent(motionEvent);
+    @Override // kh8, qh8
+    public final mq5 k(int i) {
+        return this.a;
     }
 
-    public final void e() {
-        if (this.H && this.y) {
-            h("pauseVideo();");
-            this.H = false;
-            a(true);
-        }
+    @Override // kh8, qh8
+    public final boolean o() {
+        return this.b != null && this.e;
     }
 
-    public final void f() {
-        if (this.H || !this.y) {
-            return;
-        }
-        h("playVideo();");
-        this.H = true;
-        a(false);
-    }
-
-    public final void g(String str) {
-        int videoDuration = getVideoDuration() / 1000;
-        ArrayList arrayList = this.w;
-        arrayList.clear();
-        if (videoDuration > 15) {
-            String[] split = str.split("\\|");
-            String k = b00.k(new StringBuilder(), split[0].split("\\$")[0], "2/");
-            String str2 = split[0].split("\\$N")[1];
-            String str3 = split.length == 3 ? split[2].split("M#")[1] : split.length == 2 ? split[1].split("t#")[1] : split[3].split("M#")[1];
-            int ceil = (int) (videoDuration <= 100 ? Math.ceil(videoDuration / 25.0f) : videoDuration <= 250 ? Math.ceil((videoDuration / 2.0f) / 25.0f) : videoDuration <= 500 ? Math.ceil((videoDuration / 4.0f) / 25.0f) : videoDuration <= 1000 ? Math.ceil((videoDuration / 5.0f) / 25.0f) : Math.ceil((videoDuration / 10.0f) / 25.0f));
-            for (int i = 0; i < ceil; i++) {
-                Locale locale = Locale.ROOT;
-                arrayList.add(k + "M" + i + str2 + "&sigh=" + str3);
-            }
-        }
-    }
-
-    public float getBufferedPosition() {
-        return this.K;
-    }
-
-    public int getCurrentPosition() {
-        return this.J;
-    }
-
-    public int getEmbedHeight() {
-        TLRPC.WebPage webPage = this.E;
-        if (webPage != null) {
-            return webPage.embed_height;
-        }
-        return 0;
-    }
-
-    public int getEmbedWidth() {
-        TLRPC.WebPage webPage = this.E;
-        if (webPage != null) {
-            return webPage.embed_width;
-        }
-        return 0;
-    }
-
-    public int getVideoDuration() {
-        return this.I;
-    }
-
-    public WebView getWebView() {
-        return this.f;
-    }
-
-    public final void h(String str) {
-        this.f.evaluateJavascript(str, null);
-    }
-
-    public final void i(long j) {
-        boolean z = this.H;
-        this.J = (int) j;
-        if (z) {
-            e();
-            hl.e3(new jt((Object) this, j, (byte) 25), 100L);
-        } else {
-            h("seekTo(" + Math.round(j / 1000.0f) + ", true);");
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        qv3 qv3Var = this.f;
-        if (qv3Var.getParent() == this) {
-            TLRPC.WebPage webPage = this.E;
-            int i3 = webPage.embed_width;
-            if (i3 == 0) {
-                i3 = 100;
-            }
-            int i4 = webPage.embed_height;
-            int i5 = i4 != 0 ? i4 : 100;
-            int size = View.MeasureSpec.getSize(i);
-            int size2 = View.MeasureSpec.getSize(i2);
-            float f = i3;
-            float f2 = i5;
-            float min = Math.min(size / f, size2 / f2);
-            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) qv3Var.getLayoutParams();
-            int i6 = (int) (f * min);
-            layoutParams.width = i6;
-            int i7 = (int) (f2 * min);
-            layoutParams.height = i7;
-            layoutParams.topMargin = (size2 - i7) / 2;
-            layoutParams.leftMargin = (size - i6) / 2;
-        }
-        super.onMeasure(i, i2);
-    }
-
-    public void setPlaybackSpeed(float f) {
-        this.F = f;
-        if (this.n.getVisibility() == 0) {
-            this.G = true;
-        } else if (this.y) {
-            h("setPlaybackSpeed(" + f + ");");
-        }
-    }
-
-    public void setTouchDisabled(boolean z) {
-        this.L = z;
+    @Override // kh8, qh8
+    public final boolean q() {
+        return this.b != null && this.f;
     }
 }

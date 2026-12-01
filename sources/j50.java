@@ -1,16 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class j50 implements cu7 {
-    public static final j50 a = new j50();
-    public static final ub4 b = ub4.c("privacyContext");
-    public static final ub4 c = ub4.c("productIdOrigin");
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-    @Override // x34
-    public final void a(Object obj, Object obj2) {
-        du7 du7Var = (du7) obj2;
-        du7Var.a(b, ((a80) ((lq2) obj)).a);
-        du7Var.a(c, kq2.a);
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class j50 extends c4 {
+    public static final Parcelable.Creator<j50> CREATOR = new zzd((byte) 13);
+    public final boolean a;
+
+    public j50(boolean z) {
+        this.a = z;
+    }
+
+    public final boolean equals(Object obj) {
+        return (obj instanceof j50) && this.a == ((j50) obj).a;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        x3f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        x3f.s(parcel, r);
     }
 }

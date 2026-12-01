@@ -1,229 +1,59 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.ColorFilter;
-import android.graphics.ColorMatrix;
-import android.graphics.ColorMatrixColorFilter;
-import android.graphics.Matrix;
+import android.content.Context;
+import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.Shader;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-import android.util.SparseIntArray;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.Button;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class otb implements trb {
-    public trb a;
-    public final SparseIntArray b = new SparseIntArray();
-    public final Paint c = new Paint(3);
-    public final Paint d = new Paint(3);
-    public final Paint e;
-    public final TextPaint f;
-    public final TextPaint g;
-    public final TextPaint h;
-    public Bitmap i;
-    public BitmapShader j;
-    public Matrix k;
-    public final /* synthetic */ nub l;
-    public final /* synthetic */ nub m;
+public final class otb extends View {
+    public static final /* synthetic */ int c = 0;
+    public final Paint a;
+    public int[] b;
 
-    public otb(nub nubVar) {
-        this.m = nubVar;
-        this.l = nubVar;
-        Paint paint = new Paint(3);
-        this.e = paint;
-        TextPaint textPaint = new TextPaint();
-        this.f = textPaint;
-        TextPaint textPaint2 = new TextPaint();
-        this.g = textPaint2;
-        TextPaint textPaint3 = new TextPaint();
-        this.h = textPaint3;
-        textPaint.setTextSize(hl.M(Math.max(16, qia.S0) - 2));
-        textPaint2.setTextSize(hl.M(Math.max(16, qia.S0) - 2));
-        textPaint3.setTextSize(hl.M(15.0f));
-        textPaint3.setTypeface(hl.o());
-        paint.setColor(352321536);
+    public otb(Context context) {
+        super(context);
+        this.a = new Paint(1);
+        this.b = new int[7];
     }
 
-    @Override // trb
-    public final boolean a() {
-        fub fubVar = this.m.r1;
-        if (fubVar != null) {
-            return fubVar.a();
-        }
-        fub fubVar2 = this.l.r1;
-        if (fubVar2 != null) {
-            return fubVar2.a();
-        }
-        trb trbVar = this.a;
-        return trbVar != null ? trbVar.a() : xrb.I.o();
-    }
-
-    @Override // trb
-    public final void b(float f, float f2, int i, int i2) {
-        BitmapShader bitmapShader;
-        Bitmap bitmap = this.i;
-        if (bitmap == null || (bitmapShader = this.j) == null) {
-            xrb.q(f, f2, i, i2);
-        } else {
-            xrb.r(bitmap, bitmapShader, this.k, i, i2, f, f2);
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float measuredWidth = getMeasuredWidth() * 0.5f;
+        float measuredHeight = getMeasuredHeight() * 0.5f;
+        float M = gl.M(5.0f);
+        float M2 = gl.M(20.0f) - M;
+        Paint.Style style = Paint.Style.FILL;
+        Paint paint = this.a;
+        paint.setStyle(style);
+        int i = 0;
+        paint.setColor(this.b[0]);
+        canvas.drawCircle(measuredWidth, measuredHeight, M, paint);
+        double d = 0.0d;
+        while (i < 6) {
+            float sin = (((float) Math.sin(d)) * M2) + measuredWidth;
+            float cos = measuredHeight - (((float) Math.cos(d)) * M2);
+            i++;
+            paint.setColor(this.b[i]);
+            canvas.drawCircle(sin, cos, M, paint);
+            d += 1.0471975511965976d;
         }
     }
 
-    @Override // trb
-    public final ColorFilter c() {
-        return xrb.v3;
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setText(ve6.M0(2131751972, "ColorPickerMainColor"));
+        accessibilityNodeInfo.setClassName(Button.class.getName());
+        accessibilityNodeInfo.setEnabled(true);
     }
 
-    @Override // trb
-    public final Paint d(String str) {
-        str.getClass();
-        switch (str) {
-            case "paintChatActionText2":
-                return this.g;
-            case "paintChatActionBackground":
-                return this.c;
-            case "paintChatBotButton":
-                return this.h;
-            case "paintChatActionBackgroundDarken":
-                return this.e;
-            case "paintChatActionBackgroundSelected":
-                return this.d;
-            case "paintChatActionText":
-                return this.f;
-            default:
-                trb trbVar = this.a;
-                return trbVar != null ? trbVar.d(str) : xrb.T0(str);
-        }
-    }
-
-    @Override // trb
-    public final boolean e() {
-        return qia.D0;
-    }
-
-    @Override // trb
-    public final int f(int i) {
-        return h(i);
-    }
-
-    @Override // trb
-    public final boolean g() {
-        trb trbVar = this.a;
-        return trbVar != null ? trbVar.g() : xrb.b1();
-    }
-
-    @Override // trb
-    public final Drawable getDrawable(String str) {
-        trb trbVar = this.a;
-        return trbVar != null ? trbVar.getDrawable(str) : xrb.P0(str);
-    }
-
-    @Override // trb
-    public final int h(int i) {
-        trb trbVar = this.a;
-        return trbVar != null ? trbVar.h(i) : xrb.w0(null, i, false);
-    }
-
-    @Override // trb
-    public final int j(int i) {
-        trb trbVar = this.a;
-        return trbVar != null ? trbVar.j(i) : h(i);
-    }
-
-    public final void k(Drawable drawable, Drawable drawable2, Float f) {
-        int i = xrb.cd;
-        int h = h(i);
-        int h2 = h(xrb.dd);
-        if (drawable == null) {
-            drawable = drawable2;
-        }
-        boolean z = drawable instanceof sj7;
-        TextPaint textPaint = this.g;
-        TextPaint textPaint2 = this.f;
-        if ((z || (drawable instanceof BitmapDrawable)) && qia.o() != 0 && oa6.e(32)) {
-            Bitmap bitmap = z ? ((sj7) drawable).k : drawable instanceof BitmapDrawable ? ((BitmapDrawable) drawable).getBitmap() : null;
-            if (this.i != bitmap) {
-                this.i = bitmap;
-                Bitmap bitmap2 = this.i;
-                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-                this.j = new BitmapShader(bitmap2, tileMode, tileMode);
-                if (this.k == null) {
-                    this.k = new Matrix();
-                }
-            }
-            textPaint2.setColor(-1);
-            textPaint.setColor(-1);
-            textPaint2.linkColor = -1;
-            this.h.setColor(-1);
-        } else {
-            this.i = null;
-            this.j = null;
-            int i2 = xrb.Zc;
-            textPaint2.setColor(h(i2));
-            textPaint.setColor(h(i2));
-            textPaint2.linkColor = h(xrb.ad);
-        }
-        Paint paint = this.c;
-        paint.setColor(h);
-        Paint paint2 = this.d;
-        paint2.setColor(h2);
-        if (this.j == null || !(this.b.indexOfKey(i) < 0 || z || (drawable instanceof BitmapDrawable))) {
-            paint.setColorFilter(null);
-            paint.setShader(null);
-            paint2.setColorFilter(null);
-            paint2.setShader(null);
-            return;
-        }
-        ColorMatrix colorMatrix = new ColorMatrix();
-        if (z) {
-            if (((sj7) drawable).q >= 0.0f) {
-                colorMatrix.setSaturation(1.6f);
-                hl.m2(colorMatrix, a() ? 0.97f : 0.92f);
-                hl.h(colorMatrix, a() ? 0.12f : -0.06f);
-            } else {
-                colorMatrix.setSaturation(1.1f);
-                hl.m2(colorMatrix, a() ? 0.4f : 0.8f);
-                hl.h(colorMatrix, a() ? 0.08f : -0.06f);
-            }
-        } else {
-            colorMatrix.setSaturation(1.6f);
-            hl.m2(colorMatrix, a() ? 0.9f : 0.84f);
-            hl.h(colorMatrix, a() ? -0.04f : 0.06f);
-        }
-        if (z) {
-            float f2 = ((sj7) drawable).q;
-            if (f != null) {
-                f2 = f.floatValue();
-            }
-            if (f2 >= 0.0f) {
-                colorMatrix.setSaturation(1.8f);
-                hl.m2(colorMatrix, 0.97f);
-                hl.h(colorMatrix, 0.03f);
-            } else {
-                colorMatrix.setSaturation(0.5f);
-                hl.m2(colorMatrix, 0.35f);
-                hl.h(colorMatrix, 0.03f);
-            }
-        } else {
-            colorMatrix.setSaturation(1.6f);
-            hl.m2(colorMatrix, 0.97f);
-            hl.h(colorMatrix, 0.06f);
-        }
-        paint.setShader(this.j);
-        paint.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
-        paint.setAlpha(lq7.d4);
-        paint2.setShader(this.j);
-        ColorMatrix colorMatrix2 = new ColorMatrix(colorMatrix);
-        hl.m2(colorMatrix2, 0.85f);
-        paint2.setColorFilter(new ColorMatrixColorFilter(colorMatrix2));
-        paint2.setAlpha(lq7.d4);
-    }
-
-    @Override // trb
-    public final void i(int i, int i2) {
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(gl.M(62.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(62.0f), TLObject.FLAG_30));
     }
 }

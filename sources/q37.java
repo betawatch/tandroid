@@ -1,50 +1,35 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.webrtc.MediaStream;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.VideoTrack;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class q37 implements Runnable {
-    public final /* synthetic */ String a;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ ef7 c;
-    public final /* synthetic */ uh7 d;
-    public final /* synthetic */ x37 e;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class q37 implements NativeLifecycleLock.NativePointerCallable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ MediaStream b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ VideoTrack d;
 
-    public q37(x37 x37Var, String str, String str2, ef7 ef7Var, uh7 uh7Var) {
-        this.e = x37Var;
-        this.a = str;
-        this.b = str2;
-        this.c = ef7Var;
-        this.d = uh7Var;
+    public /* synthetic */ q37(MediaStream mediaStream, long j, VideoTrack videoTrack, byte b) {
+        this.a = b;
+        this.b = mediaStream;
+        this.c = j;
+        this.d = videoTrack;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        x37 x37Var = this.e;
-        if (x37Var.z0 == this) {
-            x37Var.z0 = null;
-            TLRPC.User user = x37Var.x0;
-            if (user != null || x37Var.w0) {
-                if (x37Var.w0) {
-                    return;
-                }
-                x37Var.T(true, user, this.a, "");
-                return;
-            }
-            String str = this.b;
-            x37Var.r0 = str;
-            ef7 ef7Var = this.c;
-            TLObject c2 = ef7Var.c2(str);
-            if (c2 instanceof TLRPC.User) {
-                x37Var.R((TLRPC.User) c2);
-                return;
-            }
-            TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername = new TLRPC.TL_contacts_resolveUsername();
-            tL_contacts_resolveUsername.username = x37Var.r0;
-            x37Var.u0 = ConnectionsManager.getInstance(x37Var.f).sendRequest(tL_contacts_resolveUsername, new au0((Object) this, str, (Object) ef7Var, (Object) this.d, (byte) 9));
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
+    public final Object call(long j) {
+        Boolean lambda$addTrack$2;
+        Boolean lambda$addPreservedTrack$4;
+        switch (this.a) {
+            case 0:
+                lambda$addTrack$2 = this.b.lambda$addTrack$2(this.c, this.d, j);
+                return lambda$addTrack$2;
+            default:
+                lambda$addPreservedTrack$4 = this.b.lambda$addPreservedTrack$4(this.c, this.d, j);
+                return lambda$addPreservedTrack$4;
         }
     }
 }

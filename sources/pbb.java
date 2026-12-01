@@ -1,30 +1,30 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class pbb implements ngc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rbb b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final class pbb extends ImageReceiver {
+    public final /* synthetic */ Runnable[] K1;
+    public final /* synthetic */ aw0 L1;
 
-    public /* synthetic */ pbb(rbb rbbVar, byte b) {
-        this.a = b;
-        this.b = rbbVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public pbb(Runnable[] runnableArr, aw0 aw0Var) {
+        super(null);
+        this.K1 = runnableArr;
+        this.L1 = aw0Var;
     }
 
-    @Override // ngc
-    public final void a(Object obj) {
-        byte b = this.a;
-        rbb rbbVar = this.b;
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) obj;
-        switch (b) {
-            case 0:
-                rbbVar.d(tL_messages_stickerSet);
-                break;
-            default:
-                rbbVar.b(tL_messages_stickerSet);
-                break;
+    @Override // org.telegram.messenger.ImageReceiver
+    public final boolean h0(Drawable drawable, String str, int i, boolean z, int i2) {
+        boolean h0 = super.h0(drawable, str, i, z, i2);
+        Runnable runnable = this.K1[0];
+        if (runnable != null) {
+            gl.r(runnable);
+            ((y1b) this.L1.d).run();
         }
+        gl.d3(new hoa((Object) this, (byte) 29));
+        return h0;
     }
 }

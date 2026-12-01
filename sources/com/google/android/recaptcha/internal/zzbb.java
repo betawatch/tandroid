@@ -1,30 +1,30 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-final class zzbb extends vjb implements kt4 {
+final class zzbb extends alb implements hu4 {
     int zza;
     final /* synthetic */ zzbo zzb;
     final /* synthetic */ String zzc;
     private /* synthetic */ Object zzd;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzbb(zzbo zzboVar, String str, kx2 kx2Var) {
-        super(2, kx2Var);
+    public zzbb(zzbo zzboVar, String str, dy2 dy2Var) {
+        super(2, dy2Var);
         this.zzb = zzboVar;
         this.zzc = str;
     }
 
-    @Override // qf0
-    public final kx2 create(Object obj, kx2 kx2Var) {
-        zzbb zzbbVar = new zzbb(this.zzb, this.zzc, kx2Var);
+    @Override // ag0
+    public final dy2 create(Object obj, dy2 dy2Var) {
+        zzbb zzbbVar = new zzbb(this.zzb, this.zzc, dy2Var);
         zzbbVar.zzd = obj;
         return zzbbVar;
     }
 
-    @Override // kt4
+    @Override // hu4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzbb) create((zzhk) obj, (kx2) obj2)).invokeSuspend(edc.a);
+        return ((zzbb) create((zzhk) obj, (dy2) obj2)).invokeSuspend(jec.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:10:0x0065, code lost:
@@ -67,14 +67,14 @@ final class zzbb extends vjb implements kt4 {
     /* JADX WARN: Type inference failed for: r0v13 */
     /* JADX WARN: Type inference failed for: r0v14 */
     /* JADX WARN: Type inference failed for: r0v6 */
-    @Override // qf0
+    @Override // ag0
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Object invokeSuspend(Object obj) {
         zzhk zzhkVar;
         Object obj2 = this.zza;
-        gy2 gy2Var = gy2.a;
+        zy2 zy2Var = zy2.a;
         try {
         } catch (Exception unused) {
             zzbo zzboVar = this.zzb;
@@ -84,7 +84,7 @@ final class zzbb extends vjb implements kt4 {
             zzhkVar = obj2;
         }
         if (obj2 == 0) {
-            e2f.b(obj);
+            l3f.b(obj);
             zzhk zzhkVar2 = (zzhk) this.zzd;
             zzbo zzboVar2 = this.zzb;
             String str = this.zzc;
@@ -94,13 +94,13 @@ final class zzbb extends vjb implements kt4 {
             obj2 = zzhkVar2;
         } else if (obj2 == 1) {
             zzhk zzhkVar3 = (zzhk) this.zzd;
-            e2f.b(obj);
+            l3f.b(obj);
             obj2 = zzhkVar3;
         } else if (obj2 != 2) {
-            e2f.b(obj);
+            l3f.b(obj);
         } else {
             zzhk zzhkVar4 = (zzhk) this.zzd;
-            e2f.b(obj);
+            l3f.b(obj);
             zzhkVar = zzhkVar4;
             this.zzd = null;
             this.zza = 3;

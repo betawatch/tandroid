@@ -1,26 +1,59 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.drawable.ColorDrawable;
+import android.graphics.Typeface;
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class idc extends ColorDrawable {
-    public final int a;
-    public final trb b;
+public final class idc extends MetricAffectingSpan {
+    public final CharSequence a;
+    public final int b;
+    public final int c;
+    public final byte d;
+    public final urb e;
 
-    public idc(int i, trb trbVar) {
-        super(xrb.v0(i, trbVar));
-        this.a = i;
-        this.b = trbVar;
+    public idc(CharSequence charSequence, int i, int i2, byte b, urb urbVar) {
+        this.a = charSequence;
+        this.b = i;
+        this.c = i2;
+        this.d = b;
+        this.e = urbVar;
     }
 
-    @Override // android.graphics.drawable.ColorDrawable, android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        int v0 = xrb.v0(this.a, this.b);
-        if (getColor() != v0) {
-            setColor(v0);
+    public final void a() {
+        gl.g(this.a.subSequence(this.b, this.c).toString());
+    }
+
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setTextSize(gl.M(vja.S0 - 1));
+        byte b = this.d;
+        if (b == 2) {
+            textPaint.setColor(-1);
+        } else if (b == 1) {
+            textPaint.setColor(ctb.w0(null, ctb.Wc, false));
+        } else {
+            textPaint.setColor(ctb.w0(null, ctb.Vc, false));
         }
-        super.draw(canvas);
+        urb urbVar = this.e;
+        if (urbVar != null) {
+            urbVar.a(textPaint);
+        } else {
+            textPaint.setTypeface(Typeface.MONOSPACE);
+            textPaint.setUnderlineText(false);
+        }
+    }
+
+    @Override // android.text.style.MetricAffectingSpan
+    public final void updateMeasureState(TextPaint textPaint) {
+        textPaint.setTextSize(gl.M(vja.S0 - 1));
+        textPaint.setFlags(textPaint.getFlags() | 128);
+        urb urbVar = this.e;
+        if (urbVar != null) {
+            urbVar.a(textPaint);
+        } else {
+            textPaint.setTypeface(Typeface.MONOSPACE);
+        }
     }
 }

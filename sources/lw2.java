@@ -1,16 +1,26 @@
 // default package
 
-import android.content.ClipData;
-import android.view.ContentInfo;
+import java.text.CollationKey;
+import java.text.Collator;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public interface lw2 {
-    int a();
+public final class lw2 extends Collator {
+    @Override // java.text.Collator
+    public final int compare(String str, String str2) {
+        if (str == null || str2 == null) {
+            return 0;
+        }
+        return str.compareTo(str2);
+    }
 
-    ClipData b();
+    @Override // java.text.Collator
+    public final CollationKey getCollationKey(String str) {
+        return null;
+    }
 
-    ContentInfo e();
-
-    int f();
+    @Override // java.text.Collator
+    public final int hashCode() {
+        return 0;
+    }
 }

@@ -1,248 +1,330 @@
 // default package
 
 import android.content.Context;
+import android.content.res.TypedArray;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 import android.os.Build;
+import android.os.Handler;
+import android.util.AttributeSet;
+import android.util.Log;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
+import android.widget.AdapterView;
+import android.widget.ListAdapter;
+import android.widget.PopupWindow;
+import java.lang.reflect.Method;
+import java.util.WeakHashMap;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class wa6 extends e {
-    public FrameLayout a;
-    public ra9 b;
-    public e76 c;
-    public h93 d;
-    public w21 e;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public abstract class wa6 implements opa {
+    public static final Method Q;
+    public static final Method R;
+    public static final Method S;
+    public a63 E;
+    public View F;
+    public AdapterView.OnItemClickListener G;
+    public final Handler L;
+    public Rect N;
+    public boolean O;
+    public final mp P;
+    public final Context a;
+    public ListAdapter b;
+    public dt3 c;
     public int f;
-    public final lk3 h;
-    public final boolean[] n;
-    public final ArrayList r;
-    public final ArrayList s;
+    public int h;
+    public boolean r;
+    public boolean s;
+    public boolean w;
+    public final int d = -2;
+    public int e = -2;
+    public final short n = 1002;
+    public int x = 0;
+    public final int y = ConnectionsManager.DEFAULT_DATACENTER_ID;
+    public final ua6 H = new ua6(this, 1);
+    public final t24 I = new t24(this, 3);
+    public final va6 J = new va6(this);
+    public final ua6 K = new ua6(this, 0);
+    public final Rect M = new Rect();
 
-    public wa6() {
-        super(null);
-        this.h = new lk3(this, (byte) 23);
-        this.n = new boolean[3];
-        this.r = new ArrayList();
-        this.s = new ArrayList();
+    static {
+        int i = Build.VERSION.SDK_INT;
+        Class cls = Boolean.TYPE;
+        if (i <= 28) {
+            try {
+                Q = PopupWindow.class.getDeclaredMethod("setClipToScreenEnabled", cls);
+            } catch (NoSuchMethodException unused) {
+                Log.i("ListPopupWindow", "Could not find method setClipToScreenEnabled() on PopupWindow. Oh well.");
+            }
+            try {
+                S = PopupWindow.class.getDeclaredMethod("setEpicenterBounds", Rect.class);
+            } catch (NoSuchMethodException unused2) {
+                Log.i("ListPopupWindow", "Could not find method setEpicenterBounds(Rect) on PopupWindow. Oh well.");
+            }
+        }
+        if (Build.VERSION.SDK_INT <= 23) {
+            try {
+                R = PopupWindow.class.getDeclaredMethod("getMaxAvailableHeight", View.class, Integer.TYPE, cls);
+            } catch (NoSuchMethodException unused3) {
+                Log.i("ListPopupWindow", "Could not find method getMaxAvailableHeight(View, int, boolean) on PopupWindow. Oh well.");
+            }
+        }
     }
 
-    public final int Y(int i) {
-        if (i == 3) {
-            return 0;
+    public wa6(Context context, AttributeSet attributeSet, int i) {
+        int resourceId;
+        this.a = context;
+        this.L = new Handler(context.getMainLooper());
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, m69.o, i, 0);
+        this.f = obtainStyledAttributes.getDimensionPixelOffset(0, 0);
+        int dimensionPixelOffset = obtainStyledAttributes.getDimensionPixelOffset(1, 0);
+        this.h = dimensionPixelOffset;
+        if (dimensionPixelOffset != 0) {
+            this.r = true;
         }
-        if (i == 28700) {
-            return 1;
+        obtainStyledAttributes.recycle();
+        mp mpVar = new mp(context, attributeSet, i, 0);
+        TypedArray obtainStyledAttributes2 = context.obtainStyledAttributes(attributeSet, m69.s, i, 0);
+        if (obtainStyledAttributes2.hasValue(2)) {
+            mpVar.setOverlapAnchor(obtainStyledAttributes2.getBoolean(2, false));
         }
-        return i == this.f ? 2 : -1;
+        mpVar.setBackgroundDrawable((!obtainStyledAttributes2.hasValue(0) || (resourceId = obtainStyledAttributes2.getResourceId(0, 0)) == 0) ? obtainStyledAttributes2.getDrawable(0) : vwd.a(context, resourceId));
+        obtainStyledAttributes2.recycle();
+        this.P = mpVar;
+        mpVar.setInputMethodMode(1);
     }
 
-    public final void Z(int i) {
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.s;
-            if (i2 >= arrayList.size()) {
+    @Override // opa
+    public final boolean a() {
+        return this.P.isShowing();
+    }
+
+    public final int b() {
+        return this.f;
+    }
+
+    public final void c(int i) {
+        this.f = i;
+    }
+
+    @Override // opa
+    public final void dismiss() {
+        mp mpVar = this.P;
+        mpVar.dismiss();
+        mpVar.setContentView(null);
+        this.c = null;
+        this.L.removeCallbacks(this.H);
+    }
+
+    @Override // opa
+    public final dt3 e() {
+        return this.c;
+    }
+
+    public final Drawable f() {
+        return this.P.getBackground();
+    }
+
+    @Override // opa
+    public final void h() {
+        int i;
+        int a;
+        int paddingBottom;
+        dt3 dt3Var;
+        dt3 dt3Var2 = this.c;
+        Context context = this.a;
+        mp mpVar = this.P;
+        if (dt3Var2 == null) {
+            dt3 q = q(context, !this.O);
+            this.c = q;
+            q.setAdapter(this.b);
+            this.c.setOnItemClickListener(this.G);
+            this.c.setFocusable(true);
+            this.c.setFocusableInTouchMode(true);
+            this.c.setOnItemSelectedListener(new ra6(this, (byte) 0));
+            this.c.setOnScrollListener(this.J);
+            mpVar.setContentView(this.c);
+        }
+        Drawable background = mpVar.getBackground();
+        Rect rect = this.M;
+        if (background != null) {
+            background.getPadding(rect);
+            int i2 = rect.top;
+            i = rect.bottom + i2;
+            if (!this.r) {
+                this.h = -i2;
+            }
+        } else {
+            rect.setEmpty();
+            i = 0;
+        }
+        boolean z = mpVar.getInputMethodMode() == 2;
+        View view = this.F;
+        int i3 = this.h;
+        if (Build.VERSION.SDK_INT <= 23) {
+            Method method = R;
+            if (method != null) {
+                try {
+                    a = ((Integer) method.invoke(mpVar, view, Integer.valueOf(i3), Boolean.valueOf(z))).intValue();
+                } catch (Exception unused) {
+                    Log.i("ListPopupWindow", "Could not call getMaxAvailableHeightMethod(View, int, boolean) on PopupWindow. Using the public version.");
+                }
+            }
+            a = mpVar.getMaxAvailableHeight(view, i3);
+        } else {
+            a = sa6.a(mpVar, view, i3, z);
+        }
+        int i4 = this.d;
+        if (i4 == -1) {
+            paddingBottom = a + i;
+        } else {
+            int i5 = this.e;
+            int a2 = this.c.a(i5 != -2 ? i5 != -1 ? View.MeasureSpec.makeMeasureSpec(i5, TLObject.FLAG_30) : View.MeasureSpec.makeMeasureSpec(context.getResources().getDisplayMetrics().widthPixels - (rect.left + rect.right), TLObject.FLAG_30) : View.MeasureSpec.makeMeasureSpec(context.getResources().getDisplayMetrics().widthPixels - (rect.left + rect.right), TLObject.FLAG_31), a);
+            paddingBottom = a2 + (a2 > 0 ? this.c.getPaddingBottom() + this.c.getPaddingTop() + i : 0);
+        }
+        boolean z2 = mpVar.getInputMethodMode() == 2;
+        mpVar.setWindowLayoutType(this.n);
+        if (mpVar.isShowing()) {
+            View view2 = this.F;
+            WeakHashMap weakHashMap = lmc.a;
+            if (view2.isAttachedToWindow()) {
+                int i6 = this.e;
+                if (i6 == -1) {
+                    i6 = -1;
+                } else if (i6 == -2) {
+                    i6 = this.F.getWidth();
+                }
+                if (i4 == -1) {
+                    i4 = z2 ? paddingBottom : -1;
+                    int i7 = this.e;
+                    if (z2) {
+                        mpVar.setWidth(i7 == -1 ? -1 : 0);
+                        mpVar.setHeight(0);
+                    } else {
+                        mpVar.setWidth(i7 == -1 ? -1 : 0);
+                        mpVar.setHeight(-1);
+                    }
+                } else if (i4 == -2) {
+                    i4 = paddingBottom;
+                }
+                mpVar.setOutsideTouchable(true);
+                View view3 = this.F;
+                int i8 = i6;
+                int i9 = this.f;
+                int i10 = this.h;
+                int i11 = i8 < 0 ? -1 : i8;
+                if (i4 < 0) {
+                    i4 = -1;
+                }
+                mpVar.update(view3, i9, i10, i11, i4);
                 return;
             }
-            if (((qa6) arrayList.get(i2)).e == i) {
-                this.b.i1(new wg((Object) this, i2, (byte) 11), 700, true);
-                return;
-            }
-            i2++;
-        }
-    }
-
-    public final void a0(int i) {
-        int Y = Y(i);
-        if (Y == -1) {
             return;
         }
-        this.n[Y] = true;
-        c0();
-        b0();
-    }
-
-    public final void b0() {
-        ArrayList arrayList = this.r;
-        arrayList.clear();
-        ArrayList arrayList2 = this.s;
-        arrayList.addAll(arrayList2);
-        arrayList2.clear();
-        arrayList2.add(new qa6(1, 0, 0, 0, null));
-        arrayList2.add(new qa6(2, 0, 0, 0, oa6.c() <= 0 ? xd6.M0(2131748617, null) : oa6.c() >= 100 ? xd6.M0(2131748616, null) : xd6.a0(null, null, 2131748618, String.format("%d%%", Integer.valueOf(oa6.c())))));
-        arrayList2.add(new qa6(0, 0, 0, 0, xd6.M0(2131748594, null)));
-        arrayList2.add(qa6.c(R.drawable.msg2_sticker, 3, xd6.M0(2131748596, null)));
-        boolean[] zArr = this.n;
-        if (zArr[0]) {
-            arrayList2.add(qa6.b(1, xd6.M0(2131748608, null)));
-            arrayList2.add(qa6.b(2, xd6.M0(2131748610, null)));
+        int i12 = this.e;
+        if (i12 == -1) {
+            i12 = -1;
+        } else if (i12 == -2) {
+            i12 = this.F.getWidth();
         }
-        arrayList2.add(qa6.c(R.drawable.msg2_smile_status, 28700, xd6.M0(2131748601, null)));
-        if (zArr[1]) {
-            arrayList2.add(qa6.b(16388, xd6.M0(2131748608, null)));
-            arrayList2.add(qa6.b(8200, xd6.M0(2131748607, null)));
-            arrayList2.add(qa6.b(4112, xd6.M0(2131748610, null)));
+        if (i4 == -1) {
+            i4 = -1;
+        } else if (i4 == -2) {
+            i4 = paddingBottom;
         }
-        arrayList2.add(qa6.c(R.drawable.msg2_ask_question, this.f, xd6.M0(2131748602, null)));
-        if (zArr[2]) {
-            arrayList2.add(qa6.b(32, xd6.N0("LiteOptionsBackground")));
-            if (!hl.P1()) {
-                arrayList2.add(qa6.b(64, xd6.N0("LiteOptionsTopics")));
-            }
-            arrayList2.add(qa6.b(128, xd6.N0("LiteOptionsSpoiler")));
-            if (qia.o() < 1) {
-                boolean z = g11.a;
-            } else {
-                arrayList2.add(qa6.b(256, xd6.N0("LiteOptionsBlur2")));
-            }
-            if (Build.VERSION.SDK_INT >= 33) {
-                if (qia.o() < 1) {
-                    boolean z2 = g11.a;
-                } else {
-                    arrayList2.add(qa6.b(262144, xd6.N0("LiteOptionsLiquidGlass")));
+        mpVar.setWidth(i12);
+        mpVar.setHeight(i4);
+        if (Build.VERSION.SDK_INT <= 28) {
+            Method method2 = Q;
+            if (method2 != null) {
+                try {
+                    method2.invoke(mpVar, Boolean.TRUE);
+                } catch (Exception unused2) {
+                    Log.i("ListPopupWindow", "Could not call setClipToScreenEnabled() on PopupWindow. Oh well.");
                 }
             }
-            arrayList2.add(qa6.b(32768, xd6.N0("LiteOptionsScale")));
-            if (frb.c()) {
-                arrayList2.add(qa6.b(65536, xd6.N0("LiteOptionsThanos")));
-            }
+        } else {
+            ta6.b(mpVar, true);
         }
-        arrayList2.add(qa6.c(R.drawable.msg2_call_earpiece, 512, xd6.M0(2131748603, null)));
-        arrayList2.add(qa6.c(R.drawable.msg2_videocall, 1024, xd6.M0(2131748606, null)));
-        arrayList2.add(qa6.c(R.drawable.msg2_gif, 2048, xd6.M0(2131748609, null)));
-        arrayList2.add(qa6.c(R.drawable.photo_star, 131072, xd6.M0(2131748599, null)));
-        arrayList2.add(new qa6(2, 0, 0, 0, ""));
-        arrayList2.add(new qa6(5, 0, 0, 1, xd6.M0(2131748592, null)));
-        arrayList2.add(new qa6(2, 0, 0, 0, xd6.N0("LiteSmoothTransitionsInfo")));
-        this.d.E(arrayList, arrayList2);
-    }
-
-    public final void c0() {
-        if (this.b != null) {
-            for (int i = 0; i < this.b.getChildCount(); i++) {
-                View childAt = this.b.getChildAt(i);
-                if (childAt != null) {
-                    this.b.getClass();
-                    int S = RecyclerView.S(childAt);
-                    if (S >= 0) {
-                        ArrayList arrayList = this.s;
-                        if (S < arrayList.size()) {
-                            qa6 qa6Var = (qa6) arrayList.get(S);
-                            int i2 = qa6Var.a;
-                            if (i2 == 3 || i2 == 4) {
-                                va6 va6Var = (va6) childAt;
-                                ImageView imageView = va6Var.e;
-                                wa6 wa6Var = va6Var.E;
-                                int i3 = qa6Var.e;
-                                if (i2 == 3) {
-                                    boolean z = Integer.bitCount(i3) > 1;
-                                    va6Var.w = z;
-                                    if (z) {
-                                        va6Var.c(qa6Var, true);
-                                        int Y = wa6Var.Y(i3);
-                                        imageView.clearAnimation();
-                                        tn8.t(imageView.animate().rotation((Y < 0 || !wa6Var.n[Y]) ? 0.0f : 180.0f), v43.h, 240L);
-                                    }
-                                    va6Var.f.c(oa6.e(i3), true);
-                                } else {
-                                    va6Var.h.a(oa6.e(i3), true);
-                                }
-                                va6Var.b(oa6.f(), true);
-                            } else if (i2 == 1) {
-                                ((ua6) childAt).a();
-                            }
-                        }
-                    }
+        mpVar.setOutsideTouchable(true);
+        mpVar.setTouchInterceptor(this.I);
+        if (this.w) {
+            mpVar.setOverlapAnchor(this.s);
+        }
+        if (Build.VERSION.SDK_INT <= 28) {
+            Method method3 = S;
+            if (method3 != null) {
+                try {
+                    method3.invoke(mpVar, this.N);
+                } catch (Exception e) {
+                    Log.e("ListPopupWindow", "Could not invoke setEpicenterBounds on PopupWindow", e);
                 }
             }
-            if (this.e == null || oa6.f()) {
-                return;
+        } else {
+            ta6.a(mpVar, this.N);
+        }
+        mpVar.showAsDropDown(this.F, this.f, this.h, this.x);
+        this.c.setSelection(-1);
+        if ((!this.O || this.c.isInTouchMode()) && (dt3Var = this.c) != null) {
+            dt3Var.setListSelectionHidden(true);
+            dt3Var.requestLayout();
+        }
+        if (this.O) {
+            return;
+        }
+        this.L.post(this.K);
+    }
+
+    public final void j(Drawable drawable) {
+        this.P.setBackgroundDrawable(drawable);
+    }
+
+    public final void k(int i) {
+        this.h = i;
+        this.r = true;
+    }
+
+    public final int n() {
+        if (this.r) {
+            return this.h;
+        }
+        return 0;
+    }
+
+    public void p(ListAdapter listAdapter) {
+        a63 a63Var = this.E;
+        if (a63Var == null) {
+            this.E = new a63(this, (byte) 1);
+        } else {
+            ListAdapter listAdapter2 = this.b;
+            if (listAdapter2 != null) {
+                listAdapter2.unregisterDataSetObserver(a63Var);
             }
-            this.e.b();
-            this.e = null;
+        }
+        this.b = listAdapter;
+        if (listAdapter != null) {
+            listAdapter.registerDataSetObserver(this.E);
+        }
+        dt3 dt3Var = this.c;
+        if (dt3Var != null) {
+            dt3Var.setAdapter(this.b);
         }
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        byte b = 1;
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.simpleActionBar.setTitle(xd6.M0(2131746787, null));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new co5(this, (byte) 4));
-        zm5 zm5Var = this.parentLayout;
-        if (zm5Var != null && ((ActionBarLayout) zm5Var).U0) {
-            this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_close);
+    public dt3 q(Context context, boolean z) {
+        return new dt3(context, z);
+    }
+
+    public final void r(int i) {
+        Drawable background = this.P.getBackground();
+        if (background == null) {
+            this.e = i;
+            return;
         }
-        this.a = new FrameLayout(context);
-        ra9 ra9Var = new ra9(context, null);
-        this.b = ra9Var;
-        ra9Var.u1();
-        ra9 ra9Var2 = this.b;
-        e76 e76Var = new e76();
-        this.c = e76Var;
-        ra9Var2.setLayoutManager(e76Var);
-        ra9 ra9Var3 = this.b;
-        h93 h93Var = new h93(this, b);
-        this.d = h93Var;
-        ra9Var3.setAdapter(h93Var);
-        this.b.setSectionsDrawBackground(true);
-        lc3 lc3Var = new lc3();
-        lc3Var.n(350L);
-        lc3Var.o(v43.h);
-        lc3Var.C = false;
-        lc3Var.m = false;
-        this.b.setItemAnimator(lc3Var);
-        this.a.addView(this.b, rwe.c(-1.0f, -1));
-        this.b.setOnItemClickListener(new n25((Object) this, (byte) 24));
-        this.fragmentView = this.a;
-        this.f = hl.P1() ? 360864 : 360928;
-        b0();
-        return this.fragmentView;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final ra9 getListViewForSimpleGlass() {
-        return this.b;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onBecomeFullyHidden() {
-        super.onBecomeFullyHidden();
-        HashSet hashSet = oa6.n;
-        if (hashSet != null) {
-            hashSet.remove(this.h);
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onBecomeFullyVisible() {
-        super.onBecomeFullyVisible();
-        oa6.a(this.h);
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        oa6.k();
-        wl.t();
-        xrb.s1(true);
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        return true;
+        Rect rect = this.M;
+        background.getPadding(rect);
+        this.e = rect.left + rect.right + i;
     }
 }

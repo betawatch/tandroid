@@ -1,19 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class ele implements cu7 {
-    public static final ele a = new ele();
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    static {
-        irb.z(irb.r(qtd.class, irb.v(irb.r(qtd.class, new isd(1)), 2)));
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class ele extends c4 {
+    public static final Parcelable.Creator<ele> CREATOR = new z8e((byte) 17);
+    public final int a;
+    public final szd b;
+
+    public ele(int i, szd szdVar) {
+        this.a = i;
+        this.b = szdVar;
     }
 
-    @Override // x34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        x3f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        x3f.k(parcel, 3, this.b, i);
+        x3f.s(parcel, r);
     }
 }

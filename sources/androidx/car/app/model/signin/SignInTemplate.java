@@ -7,16 +7,16 @@ import j$.util.Objects;
 import java.util.Collections;
 import java.util.List;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class SignInTemplate implements hob {
+public final class SignInTemplate implements npb {
     private final List<Action> mActionList;
     private final ActionStrip mActionStrip;
     private final CarText mAdditionalText;
     private final Action mHeaderAction;
     private final CarText mInstructions;
     private final boolean mIsLoading;
-    private final uoa mSignInMethod;
+    private final bqa mSignInMethod;
     private final CarText mTitle;
 
     private SignInTemplate() {
@@ -62,10 +62,10 @@ public final class SignInTemplate implements hob {
         return this.mInstructions;
     }
 
-    public uoa getSignInMethod() {
-        uoa uoaVar = this.mSignInMethod;
-        Objects.requireNonNull(uoaVar);
-        return uoaVar;
+    public bqa getSignInMethod() {
+        bqa bqaVar = this.mSignInMethod;
+        Objects.requireNonNull(bqaVar);
+        return bqaVar;
     }
 
     public CarText getTitle() {
@@ -84,7 +84,7 @@ public final class SignInTemplate implements hob {
         return "SignInTemplate";
     }
 
-    public SignInTemplate(toa toaVar) {
+    public SignInTemplate(aqa aqaVar) {
         throw null;
     }
 }

@@ -1,21 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class pn9 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class pn9 implements ed {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ en9 b;
 
-    public pn9(int i, int i2, int i3, int i4, int i5, int i6) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
-        this.f = i6;
+    public /* synthetic */ pn9(en9 en9Var, byte b) {
+        this.a = b;
+        this.b = en9Var;
+    }
+
+    @Override // ed
+    public final void r(hd hdVar, int i) {
+        byte b = this.a;
+        en9 en9Var = this.b;
+        switch (b) {
+            case 1:
+                en9Var.b();
+                break;
+            default:
+                en9Var.b();
+                break;
+        }
     }
 }

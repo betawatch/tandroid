@@ -1,32 +1,34 @@
 // default package
 
-import android.content.Context;
+import android.text.TextUtils;
 import android.view.View;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class hy1 extends View {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ orc b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class hy1 implements hb9 {
+    public final /* synthetic */ ChatActivityEnterView a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ hy1(Context context, orc orcVar, byte b) {
-        super(context);
-        this.a = b;
-        this.b = orcVar;
+    public hy1(ChatActivityEnterView chatActivityEnterView) {
+        this.a = chatActivityEnterView;
     }
 
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        switch (this.a) {
-            case 0:
-                super.setAlpha(f);
-                this.b.setLanguagePillAlpha(f);
-                break;
-            default:
-                super.setAlpha(f);
-                this.b.setPillAlpha(f);
-                break;
+    @Override // hb9
+    public final void c(int i, View view) {
+        if (view instanceof np0) {
+            String command = ((np0) view).getCommand();
+            if (TextUtils.isEmpty(command)) {
+                return;
+            }
+            ChatActivityEnterView chatActivityEnterView = this.a;
+            if (chatActivityEnterView.c()) {
+                ij.I(chatActivityEnterView.D3, chatActivityEnterView.F3, new t01(this, command, (byte) 21), chatActivityEnterView.K4);
+                return;
+            }
+            ov1 ov1Var = chatActivityEnterView.E3;
+            if (ov1Var == null || !ov1Var.p5(view)) {
+                ij.X(chatActivityEnterView.R, chatActivityEnterView.F3, 1, new gy1(this, command, (byte) 0));
+            }
         }
     }
 }

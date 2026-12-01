@@ -1,36 +1,47 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import java.util.concurrent.CancellationException;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class iy5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ny5 b;
-    public final /* synthetic */ TLRPC.TL_chatInviteJoinResultWebView c;
-    public final /* synthetic */ long d;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class iy5 extends CancellationException {
+    public final transient hy5 a;
 
-    public /* synthetic */ iy5(ny5 ny5Var, TLRPC.TL_chatInviteJoinResultWebView tL_chatInviteJoinResultWebView, long j, byte b) {
-        this.a = b;
-        this.b = ny5Var;
-        this.c = tL_chatInviteJoinResultWebView;
-        this.d = j;
+    public iy5(String str, Throwable th, hy5 hy5Var) {
+        super(str);
+        this.a = hy5Var;
+        if (th != null) {
+            initCause(th);
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_chatInviteJoinResultWebView tL_chatInviteJoinResultWebView = this.c;
-        ny5 ny5Var = this.b;
-        switch (b) {
-            case 0:
-                ef7.s1(ny5Var.a).j4(tL_chatInviteJoinResultWebView.users, false);
-                bq0.b(ny5Var.a).c(this.d, tL_chatInviteJoinResultWebView.bot_id, tL_chatInviteJoinResultWebView.query_id, false);
-                break;
-            default:
-                ef7.s1(ny5Var.a).j4(tL_chatInviteJoinResultWebView.users, false);
-                bq0.b(ny5Var.a).c(this.d, tL_chatInviteJoinResultWebView.bot_id, tL_chatInviteJoinResultWebView.query_id, false);
-                break;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
+        if (!(obj instanceof iy5)) {
+            return false;
+        }
+        iy5 iy5Var = (iy5) obj;
+        return vu5.a(iy5Var.getMessage(), getMessage()) && vu5.a(iy5Var.a, this.a) && vu5.a(iy5Var.getCause(), getCause());
+    }
+
+    @Override // java.lang.Throwable
+    public final Throwable fillInStackTrace() {
+        setStackTrace(new StackTraceElement[0]);
+        return this;
+    }
+
+    public final int hashCode() {
+        String message = getMessage();
+        message.getClass();
+        int hashCode = (this.a.hashCode() + (message.hashCode() * 31)) * 31;
+        Throwable cause = getCause();
+        return hashCode + (cause != null ? cause.hashCode() : 0);
+    }
+
+    @Override // java.lang.Throwable
+    public final String toString() {
+        return super.toString() + "; job=" + this.a;
     }
 }

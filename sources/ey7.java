@@ -1,200 +1,119 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
 import android.view.View;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
 import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class ey7 extends View {
-    public final int a;
-    public final RectF b;
-    public final hn c;
-    public final cy7 d;
-    public final ArrayList e;
-    public final int[] f;
-    public final ArrayList h;
-    public float n;
-    public ValueAnimator r;
-    public boolean s;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class ey7 extends e {
+    public final CharSequence a;
+    public final ArrayList b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public gg7 f;
+    public cp7 h;
+    public tec n;
+    public boolean r;
 
-    public ey7(Context context, int i) {
-        super(context);
-        this.b = new RectF();
-        v43 v43Var = v43.f;
-        hn hnVar = new hn(false, false, false);
-        this.c = hnVar;
-        this.e = new ArrayList();
-        this.f = new int[]{R.raw.star_reaction_effect1, R.raw.star_reaction_effect2, R.raw.star_reaction_effect3, R.raw.star_reaction_effect4, R.raw.star_reaction_effect5};
-        this.h = new ArrayList();
-        this.s = true;
-        this.a = i;
-        hnVar.setCallback(this);
-        hnVar.r(false, true);
-        hnVar.w(hl.M(40.0f));
-        hnVar.x(hl.o1("fonts/num.otf"));
-        hnVar.s(hl.M(12.0f), hl.M(3.5f), 0);
-        hnVar.N = hl.q.x;
-        hnVar.u(-1);
-        hnVar.b = 17;
-        this.d = new cy7(this, (byte) 0);
+    public ey7(CharSequence charSequence, ArrayList arrayList, int i, int i2, int i3) {
+        super(null);
+        this.a = charSequence;
+        this.b = arrayList;
+        this.c = i;
+        this.d = i2;
+        this.e = i3;
+        this.r = !arrayList.isEmpty();
     }
 
-    public final void a(float f, cy7 cy7Var) {
-        ValueAnimator valueAnimator = this.r;
-        if (valueAnimator != null) {
-            this.r = null;
-            valueAnimator.cancel();
+    public final boolean Y() {
+        ArrayList arrayList = this.b;
+        return arrayList.size() == 1 && ((by7) arrayList.get(0)).a == 0 && ((by7) arrayList.get(0)).b == 1439;
+    }
+
+    public final boolean Z() {
+        ArrayList arrayList = this.b;
+        if (arrayList.size() >= this.e) {
+            return false;
         }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.n, f);
-        this.r = ofFloat;
-        ofFloat.addUpdateListener(new gi4(this, (byte) 28));
-        this.r.addListener(new pl4(this, f, cy7Var, (byte) 2));
-        this.r.setInterpolator(v43.h);
-        this.r.setDuration(320L);
-        this.r.start();
+        return arrayList.isEmpty() || Y() || ((by7) m00.g(1, arrayList)).b < Math.min(1438, this.d + (-2));
     }
 
-    public final void b() {
-        this.s = true;
-        hl.r(this.d);
-        this.c.t("", true, true);
-        invalidate();
-        a(0.0f, new cy7(this, (byte) 1));
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        this.simpleActionBar.setTitle(this.a);
+        this.simpleActionBar.setActionBarMenuOnItemClick(new ev5(this, (byte) 15));
+        FrameLayout frameLayout = new FrameLayout(context);
+        tec tecVar = new tec(this, new fw4(this, (byte) 25), new hp6(this, (byte) 25), null);
+        this.n = tecVar;
+        tecVar.x1();
+        this.n.setSectionsDrawBackground(true);
+        frameLayout.addView(this.n, uxe.c(-1.0f, -1));
+        this.fragmentView = frameLayout;
+        return frameLayout;
     }
 
-    public final void c(fy7 fy7Var) {
-        this.b.set(fy7Var.getX() - getX(), fy7Var.getY() - getY(), (fy7Var.getX() - getX()) + fy7Var.getWidth(), (fy7Var.getY() - getY()) + fy7Var.getHeight());
+    @Override // org.telegram.ui.ActionBar.e
+    public final tb9 getListViewForSimpleGlass() {
+        return this.n;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        float f2;
-        RectF rectF;
-        int i;
-        ey7 ey7Var = this;
-        Canvas canvas2 = canvas;
-        float f3 = 1.0f;
-        float S1 = hl.S1(1.0f, 1.8f, ey7Var.n);
-        float f4 = 90.0f;
-        int M = (int) (hl.M(90.0f) * S1);
-        boolean z = false;
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = ey7Var.e;
-            int size = arrayList.size();
-            f = 255.0f;
-            f2 = 2.0f;
-            rectF = ey7Var.b;
-            if (i2 >= size) {
-                break;
-            }
-            p59 p59Var = (p59) arrayList.get(i2);
-            if (p59Var.b0 >= p59Var.e[0]) {
-                arrayList.remove(i2);
-                i2--;
-            } else {
-                float f5 = M / 2.0f;
-                p59Var.setBounds((int) (((hl.M(15.0f) * S1) + rectF.left) - f5), (int) (rectF.centerY() - f5), (int) ls2.i(hl.M(15.0f), S1, rectF.left, f5), (int) (rectF.centerY() + f5));
-                p59Var.setAlpha((int) (ey7Var.n * 255.0f));
-                p59Var.draw(canvas2);
-            }
-            i2++;
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onBecomeFullyHidden() {
+        cp7 cp7Var = this.h;
+        if (cp7Var != null) {
+            cp7Var.run();
         }
-        float centerX = rectF.centerX();
-        float M2 = rectF.top - hl.M(1.0f);
-        canvas2.save();
-        canvas2.translate(centerX, M2);
-        int i3 = 0;
-        while (true) {
-            ArrayList arrayList2 = ey7Var.h;
-            if (i3 >= arrayList2.size()) {
-                canvas2.restore();
-                return;
-            }
-            dy7 dy7Var = (dy7) arrayList2.get(i3);
-            float f6 = dy7Var.c;
-            float f7 = dy7Var.b;
-            ImageReceiver imageReceiver = dy7Var.f;
-            float e = dy7Var.i.e(z, f3);
-            float d = dy7Var.j.d(dy7Var.h);
-            float f8 = f4;
-            float M3 = hl.M(23.0f) + dy7Var.g.c;
-            float M4 = hl.M(18.0f);
-            float f9 = f;
-            float f10 = f2;
-            float f11 = f3;
-            float S12 = hl.S1(0.0f, hl.S1(f3, 0.0f, d), Utilities.l(Math.min(hl.y1(e, f3, 0.85f), hl.y1(e, 0.0f, 0.12f))));
-            Paint paint = dy7Var.e;
-            int i4 = (int) (S12 * f9);
-            paint.setAlpha(i4);
-            p59 p59Var2 = dy7Var.d;
-            if (p59Var2 != null) {
-                p59Var2.setAlpha(i4);
-            }
-            imageReceiver.setAlpha(S12);
-            canvas2.save();
-            double d2 = e;
-            float sin = (float) Math.sin(Math.pow(d2, 0.44999998807907104d) * 3.141592653589793d * 3.0d);
-            float f12 = (f7 * f10) - f11;
-            canvas2.translate(hl.M(4.0f) * f12, 0.0f);
-            float f13 = 1.5f * ((f6 * f10) - f11);
-            canvas2.rotate(f13);
-            int i5 = i3;
-            canvas2.translate(0.0f, ((float) Math.pow(d2, 0.800000011920929d)) * (-hl.M(200.0f)));
-            canvas2.translate(hl.M(5.0f) * sin * ((float) Math.pow(d2, 0.5d)), 0.0f);
-            canvas2.rotate(((float) (Math.sin((Math.pow(d2, 0.44999998807907104d) - 0.15000000596046448d) * 3.141592653589793d * 3.0d) * Utilities.l((float) Math.pow(d2, 0.20000000298023224d)))) * (-6.0f));
-            float S13 = hl.S1(0.4f, f11, S12);
-            canvas2.scale(S13, S13);
-            canvas2.translate((-M3) / f10, (-M4) / f10);
-            float f14 = M4 / f10;
-            canvas2.drawRoundRect(0.0f, 0.0f, M3, M4, f14, f14, paint);
-            imageReceiver.h(canvas2, null);
-            Canvas canvas3 = canvas2;
-            dy7Var.g.c(hl.M(18.0f), f14, S12, -1, canvas3);
-            canvas2 = canvas3;
-            canvas2.restore();
-            if (p59Var2 != null) {
-                canvas2.save();
-                canvas2.translate(hl.M(4.0f) * f12, 0.0f);
-                canvas2.rotate(f13);
-                canvas2.translate(0.0f, (-hl.M(200.0f)) * ((float) Math.pow(d2, 0.800000011920929d)));
-                canvas2.translate(sin * hl.M(5.0f) * ((float) Math.pow(d2, 0.5d)), 0.0f);
-                int M5 = hl.M(f8);
-                int i6 = (-M5) / 2;
-                int i7 = M5 / 2;
-                p59Var2.setBounds(i6, hl.M(8.0f) + i6, i7, hl.M(8.0f) + i7);
-                p59Var2.draw(canvas2);
-                canvas2.restore();
-            }
-            if (e >= 1.0f || d >= 1.0f) {
-                ((dy7) arrayList2.get(i5)).f.K();
-                arrayList2.remove(i5);
-                i = i5 - 1;
-            } else {
-                i = i5;
-            }
-            i3 = i + 1;
-            ey7Var = this;
-            f4 = f8;
-            f = f9;
-            f2 = f10;
-            f3 = 1.0f;
-            z = false;
+        super.onBecomeFullyHidden();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        if (this.r) {
+            return;
+        }
+        ArrayList arrayList = this.b;
+        if (arrayList.isEmpty()) {
+            return;
+        }
+        arrayList.clear();
+        gg7 gg7Var = this.f;
+        if (gg7Var != null) {
+            gg7Var.run();
         }
     }
 
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.c || super.verifyDrawable(drawable);
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onThemeColorsChanged() {
+        super.onThemeColorsChanged();
+        try {
+            if (this.n != null) {
+                for (int i = 0; i < this.n.getChildCount(); i++) {
+                    View childAt = this.n.getChildAt(i);
+                    if ((childAt instanceof zpb) && ((zpb) childAt).b == -1) {
+                        aub.h(this.r ? ctb.f6 : ctb.e6, null, childAt);
+                    }
+                }
+            }
+        } catch (Exception e) {
+            ae4.g(e, true);
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

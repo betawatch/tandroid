@@ -1,44 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import android.animation.ValueAnimator;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class ly0 extends za9 {
-    public final /* synthetic */ za9 a;
-    public final /* synthetic */ my0 b;
+public final /* synthetic */ class ly0 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sy0 b;
 
-    public ly0(my0 my0Var, za9 za9Var) {
-        this.b = my0Var;
-        this.a = za9Var;
+    public /* synthetic */ ly0(sy0 sy0Var, byte b) {
+        this.a = b;
+        this.b = sy0Var;
     }
 
-    @Override // za9
-    public final void a() {
-        this.a.a();
-    }
-
-    @Override // za9
-    public final void b(int i, int i2) {
-        this.a.b(i + (!((oy0) this.b.f).J1 ? 1 : 0), i2);
-    }
-
-    @Override // za9
-    public final void c(int i, int i2, Object obj) {
-        this.a.c(i + (!((oy0) this.b.f).J1 ? 1 : 0), i2, obj);
-    }
-
-    @Override // za9
-    public final void d(int i, int i2) {
-        this.a.d(i + (!((oy0) this.b.f).J1 ? 1 : 0), i2);
-    }
-
-    @Override // za9
-    public final void e(int i, int i2) {
-        int i3 = !((oy0) this.b.f).J1 ? 1 : 0;
-        this.a.e(i + i3, i2 + i3);
-    }
-
-    @Override // za9
-    public final void f(int i, int i2) {
-        this.a.f(i + (!((oy0) this.b.f).J1 ? 1 : 0), i2);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        sy0 sy0Var = this.b;
+        switch (b) {
+            case 0:
+                sy0Var.W = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                sy0Var.invalidate();
+                break;
+            case 1:
+                sy0Var.M = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                break;
+            default:
+                sy0Var.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                sy0Var.invalidate();
+                break;
+        }
     }
 }

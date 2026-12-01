@@ -1,75 +1,27 @@
 // default package
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class j9c implements h26, g26 {
+    public final /* synthetic */ dac a;
+    public final /* synthetic */ a87 b;
+    public final /* synthetic */ h21 c;
+    public final /* synthetic */ cq2 d;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class j9c extends kb9 {
-    public final /* synthetic */ byte a = 1;
-    public int b;
-    public final /* synthetic */ Object c;
-
-    public j9c(bn0 bn0Var, int i) {
-        this.c = bn0Var;
-        this.b = i;
+    public /* synthetic */ j9c(dac dacVar, a87 a87Var, h21 h21Var, cq2 cq2Var) {
+        this.a = dacVar;
+        this.b = a87Var;
+        this.c = h21Var;
+        this.d = cq2Var;
     }
 
-    @Override // kb9
-    public final void a(RecyclerView recyclerView, int i) {
-        sxc sxcVar;
-        switch (this.a) {
-            case 0:
-                if (i == 0) {
-                    this.b = 0;
-                    break;
-                }
-                break;
-            default:
-                if (i == 1 && (sxcVar = ((zuc) ((bn0) this.c).c).o0) != null) {
-                    sxcVar.a();
-                    break;
-                }
-                break;
-        }
+    @Override // h26
+    public final void a(String str) {
+        gl.d3(new s1b(this.a, this.b, str, this.c, this.d, (byte) 8));
     }
 
-    @Override // kb9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        byte b = this.a;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                m9c m9cVar = (m9c) obj;
-                aac aacVar = m9cVar.n1;
-                this.b += i2;
-                if (recyclerView.getScrollState() == 1 && Math.abs(this.b) > hl.M(96.0f)) {
-                    View findFocus = aacVar.findFocus();
-                    if (findFocus == null) {
-                        findFocus = aacVar;
-                    }
-                    hl.u1(findFocus);
-                }
-                if (i2 != 0 && aacVar.c()) {
-                    m9cVar.o1 = aacVar.getContentTopOffset();
-                    m9cVar.b.invalidate();
-                    break;
-                }
-                break;
-            default:
-                int i3 = this.b;
-                zuc zucVar = (zuc) ((bn0) obj).c;
-                if (i3 != 0) {
-                    recyclerView.post(new gtc(zucVar, (byte) 9));
-                    break;
-                } else {
-                    zucVar.H0();
-                    break;
-                }
-        }
-    }
-
-    public j9c(m9c m9cVar) {
-        this.c = m9cVar;
+    @Override // g26
+    public final void o(Exception exc) {
+        gl.d3(new gxa((Object) this.a, (Object) this.b, (Object) this.c, (Object) this.d, (byte) 17));
     }
 }

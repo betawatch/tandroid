@@ -1,176 +1,83 @@
 // default package
 
-import android.os.Bundle;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.io.Serializable;
+import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.tl.TL_communities;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wo2 implements lgc, qu7, mgc {
+public final /* synthetic */ class wo2 implements lhc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ hp2 b;
+    public final /* synthetic */ ap2 b;
 
-    public /* synthetic */ wo2(hp2 hp2Var, byte b) {
+    public /* synthetic */ wo2(ap2 ap2Var, byte b) {
         this.a = b;
-        this.b = hp2Var;
+        this.b = ap2Var;
     }
 
-    @Override // qu7
-    public final a7d O(View view, a7d a7dVar) {
-        x6d x6dVar = a7dVar.a;
-        os5 f = x6dVar.f(527);
-        hp2 hp2Var = this.b;
-        hp2Var.N1 = f;
-        hp2Var.O1 = x6dVar.f(519);
-        hp2Var.z1.j(hl.M(56.0f) + hp2Var.N1.b, hp2Var.N1.d, false);
-        hp2Var.B1.invalidate();
-        return a7d.b;
-    }
-
-    @Override // mgc
-    public final Boolean e(acc accVar, View view, Integer num, Float f, Float f2) {
-        boolean z;
-        long j;
-        boolean z2;
-        boolean z3;
-        int i = hp2.P1;
-        Object obj = accVar.H;
-        boolean z4 = obj instanceof TLRPC.Chat;
-        hp2 hp2Var = this.b;
-        boolean z5 = true;
-        if (!z4) {
-            if (obj instanceof TLRPC.User) {
-                TLRPC.User user = (TLRPC.User) obj;
-                long j2 = user.id;
-                boolean v = jfc.v(user);
-                TLRPC.Chat chat = hp2Var.p1;
-                z = chat != null && ((user.bot && user.bot_can_edit) || gd2.y(27, chat));
-                j = j2;
-                z2 = v;
-                z3 = false;
-            }
-            z5 = false;
-            return Boolean.valueOf(z5);
-        }
-        TLRPC.Chat chat2 = (TLRPC.Chat) obj;
-        long j3 = -chat2.id;
-        boolean V = gd2.V(chat2);
-        TLRPC.Chat chat3 = hp2Var.p1;
-        z = chat3 != null && (chat2.creator || gd2.y(27, chat3));
-        j = j3;
-        z3 = V;
-        z2 = false;
-        if (z) {
-            jw5 I = jw5.I(hp2Var.c, null, view);
-            I.b(R.drawable.msg_cancel, xd6.M0(2131751872, null), new em1(hp2Var, z2, z3, j, (byte) 2), true);
-            I.Z(hp2Var.u1.d.Y0(view, true));
-            I.c0();
-            return Boolean.valueOf(z5);
-        }
-        z5 = false;
-        return Boolean.valueOf(z5);
-    }
-
-    @Override // lgc
-    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        long j;
-        TLRPC.Chat chat;
+    @Override // lhc
+    public final void a(Object obj, Object obj2) {
+        ArrayList<TL_communities.CommunityPeer> arrayList;
+        TLRPC.ChatPhoto chatPhoto;
         byte b = this.a;
-        hp2 hp2Var = this.b;
-        acc accVar = (acc) obj;
-        View view = (View) obj2;
+        int i = 0;
+        ap2 ap2Var = this.b;
         switch (b) {
             case 0:
-                hp2Var.H0(accVar);
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                if (tL_error != null) {
+                    p31.b0(ap2Var).g0(tL_error, false);
+                    break;
+                }
                 break;
-            case 1:
             default:
-                int i = hp2.P1;
-                hp2Var.E0(accVar);
-                break;
-            case 2:
-                int i2 = hp2.P1;
-                hp2Var.H0(accVar);
-                break;
-            case 3:
-                int i3 = hp2.P1;
-                e eVar = hp2Var.t1;
-                if (!hp2Var.E0(accVar)) {
-                    int i4 = accVar.d;
-                    boolean z = false;
-                    if (i4 != 101) {
-                        if (i4 != 100) {
-                            Object obj3 = accVar.H;
-                            if (obj3 instanceof TLRPC.Chat) {
-                                TLRPC.Chat chat2 = (TLRPC.Chat) obj3;
-                                z = gd2.V(chat2);
-                                j = -chat2.id;
-                                chat = chat2;
-                            } else if (obj3 instanceof TLRPC.User) {
-                                j = ((TLRPC.User) obj3).id;
-                                chat = null;
-                            }
-                            int b2 = qp2.b(hp2Var.a, j);
-                            if (b2 != 1 && b2 != 2) {
-                                if (b2 != 3) {
-                                    if (b2 == 4) {
-                                        ls2.u(null, z ? 2131751887 : 2131751884, new e31((FrameLayout) hp2Var.b, hp2Var.J0), R.raw.e_hand_2, 36);
-                                        break;
-                                    }
-                                } else {
-                                    ny5 ny5Var = new ny5(hp2Var.getContext(), chat, null, hp2Var.t1, hp2Var.J0);
-                                    ny5Var.s1 = new e31((FrameLayout) hp2Var.b, hp2Var.J0);
-                                    ny5Var.show();
-                                    break;
-                                }
-                            } else {
-                                if (eVar instanceof cv1) {
-                                    cv1 cv1Var = (cv1) eVar;
-                                    TLRPC.Chat chat3 = cv1Var.e;
-                                    TLRPC.User i5 = cv1Var.i();
-                                    if ((chat3 != null && chat3.id == (-j)) || (i5 != null && i5.id == j)) {
-                                        hp2Var.dismiss();
-                                        break;
-                                    }
-                                }
-                                Bundle bundle = new Bundle();
-                                if (j > 0) {
-                                    bundle.putLong("user_id", j);
-                                } else {
-                                    bundle.putLong("chat_id", -j);
-                                }
-                                if (!gd2.c0(chat)) {
-                                    eVar.presentFragment(new cv1(bundle));
-                                } else if (gd2.a(chat)) {
-                                    cv1 cv1Var2 = new cv1(bundle);
-                                    up4.a(cv1Var2, th7.a(j, ef7.s1(hp2Var.a).Y3.getLong(uv6.n(chat.id, "forumlasttopic"), 1L)));
-                                    eVar.presentFragment(cv1Var2);
-                                } else {
-                                    eVar.presentFragment(new r3c(bundle));
-                                }
-                                hp2Var.dismiss();
-                                break;
-                            }
-                        } else {
-                            hp2Var.n1.F(1);
-                            hp2Var.G1.e();
-                            break;
-                        }
-                    } else {
-                        hp2Var.q1 = !hp2Var.q1;
-                        ef7.s1(hp2Var.a).s5(hp2Var.o1, hp2Var.q1);
-                        if (!(view instanceof sob)) {
-                            hp2Var.u1.d.g3.O(false);
-                            break;
-                        } else {
-                            ((sob) view).getCheckBox().c(hp2Var.q1, true);
-                            break;
-                        }
+                ArrayList arrayList2 = (ArrayList) obj;
+                arrayList2.add(fdc.l(nr7.V1, ap2Var.s));
+                if (ae2.y(1, ap2Var.J)) {
+                    TLRPC.Chat chat = ap2Var.J;
+                    fdc c = fdc.c(nr7.W1, R.drawable.outline_profile_photo, ve6.M0((chat == null || (chatPhoto = chat.photo) == null || (chatPhoto instanceof TLRPC.TL_chatPhotoEmpty)) ? 2131751808 : 2131751809, null));
+                    c.r = true;
+                    arrayList2.add(c);
+                    arrayList2.add(fdc.F(2, gl.M(14.0f)));
+                    arrayList2.add(fdc.u(0, ve6.M0(2131751831, null)));
+                    arrayList2.add(fdc.j(7, ap2Var.r));
+                    arrayList2.add(fdc.F(1, gl.M(14.0f)));
+                }
+                if (ae2.w(2, ap2Var.J)) {
+                    arrayList2.add(fdc.u(3, ve6.M0(2131751829, null)));
+                    fdc z = fdc.z(nr7.f2, ve6.M0(2131751800, null), ve6.M0(2131751799, null));
+                    z.M(ap2Var.n);
+                    arrayList2.add(z);
+                    fdc z2 = fdc.z(nr7.g2, ve6.M0(2131751798, null), ve6.M0(2131751797, null));
+                    z2.M(!ap2Var.n);
+                    arrayList2.add(z2);
+                    arrayList2.add(fdc.F(4, gl.M(14.0f)));
+                }
+                if (ae2.N(ap2Var.J)) {
+                    String M0 = ve6.M0(2131751922, null);
+                    TLRPC.ChatFull chatFull = ap2Var.K;
+                    arrayList2.add(fdc.d(nr7.X1, R.drawable.msg_admins, M0, chatFull != null ? Integer.toString(chatFull.admins_count) : ""));
+                    String M02 = ve6.M0(2131751852, null);
+                    TLRPC.ChatFull chatFull2 = ap2Var.K;
+                    arrayList2.add(fdc.d(nr7.Y1, R.drawable.community_requests_outline_24, M02, chatFull2 != null ? Integer.toString(chatFull2.requests_pending) : ""));
+                    String M03 = ve6.M0(2131751838, null);
+                    TLRPC.ChatFull chatFull3 = ap2Var.K;
+                    arrayList2.add(fdc.d(nr7.Z1, R.drawable.msg_user_remove, M03, chatFull3 != null ? Integer.toString(chatFull3.kicked_count) : ""));
+                }
+                arrayList2.add(fdc.F(5, gl.M(14.0f)));
+                fdc c2 = fdc.c(nr7.b2, R.drawable.msg_groups_create, ve6.M0(2131751875, null));
+                c2.r = true;
+                arrayList2.add(c2);
+                TLRPC.ChatFull chatFull4 = ap2Var.K;
+                if (chatFull4 != null && (arrayList = chatFull4.linked_peers) != null) {
+                    int size = arrayList.size();
+                    while (i < size) {
+                        TL_communities.CommunityPeer communityPeer = arrayList.get(i);
+                        i++;
+                        arrayList2.add(fdc.x(ap2Var.getMessagesController().b2(bh3.n(communityPeer.peer))));
                     }
+                    break;
                 }
                 break;
         }

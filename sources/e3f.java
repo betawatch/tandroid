@@ -1,17 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class e3f {
-    public static final z2a a(Object obj) {
-        if (obj != fe3.a) {
-            return (z2a) obj;
+public final class e3f implements m4f {
+    public m4f[] a;
+
+    @Override // m4f
+    public final boolean zza(Class cls) {
+        for (m4f m4fVar : this.a) {
+            if (m4fVar.zza(cls)) {
+                return true;
+            }
         }
-        llb.g("Does not contain segment");
-        return null;
+        return false;
     }
 
-    public static final boolean b(Object obj) {
-        return obj == fe3.a;
+    @Override // m4f
+    public final a7f zzb(Class cls) {
+        for (m4f m4fVar : this.a) {
+            if (m4fVar.zza(cls)) {
+                return m4fVar.zzb(cls);
+            }
+        }
+        String name = cls.getName();
+        throw new UnsupportedOperationException(name.length() != 0 ? "No factory is available for message type: ".concat(name) : new String("No factory is available for message type: "));
     }
 }

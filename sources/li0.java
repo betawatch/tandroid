@@ -1,32 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class li0 {
-    public final long a;
-    public final long b;
-    public final long c;
-    public long d = 0;
-    public long e;
-    public long f;
-    public long g;
-    public long h;
+import java.util.concurrent.atomic.AtomicInteger;
 
-    public li0(long j, long j2, long j3, long j4, long j5, long j6) {
-        this.a = j;
-        this.b = j2;
-        this.e = j3;
-        this.f = j4;
-        this.g = j5;
-        this.c = j6;
-        this.h = a(j2, 0L, j3, j4, j5, j6);
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class li0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ AtomicInteger b;
+    public final /* synthetic */ AtomicInteger c;
+    public final /* synthetic */ hv6 d;
+
+    public /* synthetic */ li0(AtomicInteger atomicInteger, AtomicInteger atomicInteger2, hv6 hv6Var, byte b) {
+        this.a = b;
+        this.b = atomicInteger;
+        this.c = atomicInteger2;
+        this.d = hv6Var;
     }
 
-    public static long a(long j, long j2, long j3, long j4, long j5, long j6) {
-        if (j4 + 1 >= j5 || j2 + 1 >= j3) {
-            return j4;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        hv6 hv6Var = this.d;
+        AtomicInteger atomicInteger = this.c;
+        AtomicInteger atomicInteger2 = this.b;
+        switch (b) {
+            case 0:
+                if (atomicInteger2.incrementAndGet() == atomicInteger.get() && hv6Var != null) {
+                    hv6Var.run();
+                    break;
+                }
+                break;
+            case 1:
+                if (atomicInteger2.incrementAndGet() == atomicInteger.get() && hv6Var != null) {
+                    hv6Var.run();
+                    break;
+                }
+                break;
+            default:
+                if (atomicInteger2.incrementAndGet() == atomicInteger.get() && hv6Var != null) {
+                    hv6Var.run();
+                    break;
+                }
+                break;
         }
-        long j7 = (long) ((j - j2) * ((j5 - j4) / (j3 - j2)));
-        return egc.j(((j7 + j4) - j6) - (j7 / 20), j4, j5 - 1);
     }
 }

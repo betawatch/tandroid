@@ -1,29 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class b37 implements Runnable {
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class b37 implements ru2 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ k37 b;
+    public final /* synthetic */ jp b;
+    public final /* synthetic */ pd6 c;
+    public final /* synthetic */ nw6 d;
 
-    public /* synthetic */ b37(k37 k37Var, byte b) {
+    public /* synthetic */ b37(jp jpVar, pd6 pd6Var, nw6 nw6Var, byte b) {
         this.a = b;
-        this.b = k37Var;
+        this.b = jpVar;
+        this.c = pd6Var;
+        this.d = nw6Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // ru2
+    public final void accept(Object obj) {
         byte b = this.a;
-        k37 k37Var = this.b;
+        nw6 nw6Var = this.d;
+        pd6 pd6Var = this.c;
+        jp jpVar = this.b;
+        d37 d37Var = (d37) obj;
         switch (b) {
             case 0:
-                k37Var.e();
-                break;
-            case 1:
-                k37.k(k37Var.q, true, true);
+                d37Var.u(jpVar.b, (z27) jpVar.c, pd6Var, nw6Var);
                 break;
             default:
-                k37Var.e();
+                d37Var.s(jpVar.b, (z27) jpVar.c, pd6Var, nw6Var);
                 break;
         }
     }

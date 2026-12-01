@@ -1,19 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class n4e implements cu7 {
-    public static final n4e a = new n4e();
+public final class n4e extends i5e {
+    public final int d;
 
-    static {
-        irb.z(irb.o(ogd.class, irb.s(irb.o(ogd.class, new lfd(1)), 2)));
+    public n4e(int i, byte[] bArr) {
+        super(bArr);
+        i5e.k(0, i, bArr.length);
+        this.d = i;
     }
 
-    @Override // x34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // i5e
+    public final byte h(int i) {
+        int i2 = this.d;
+        if (((i2 - (i + 1)) | i) >= 0) {
+            return this.b[i];
         }
-        throw null;
+        if (i < 0) {
+            throw new ArrayIndexOutOfBoundsException(mm9.j(i, "Index < 0: "));
+        }
+        throw new ArrayIndexOutOfBoundsException(m00.h(i, i2, "Index > length: ", ", "));
+    }
+
+    @Override // i5e
+    public final byte i(int i) {
+        return this.b[i];
+    }
+
+    @Override // i5e
+    public final int j() {
+        return this.d;
     }
 }

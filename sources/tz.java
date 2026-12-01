@@ -1,27 +1,78 @@
 // default package
 
-import android.content.ContentResolver;
-import android.database.ContentObserver;
-import android.net.Uri;
-import android.os.Handler;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.view.View;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class tz extends ContentObserver {
-    public final ContentResolver a;
-    public final Uri b;
-    public final /* synthetic */ uz c;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class tz extends sza {
+    Path H0;
+    public final float[] I0;
+    public final /* synthetic */ short J0;
+    public final /* synthetic */ yz K0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tz(uz uzVar, Handler handler, ContentResolver contentResolver, Uri uri) {
-        super(handler);
-        this.c = uzVar;
-        this.a = contentResolver;
-        this.b = uri;
+    /* JADX WARN: Multi-variable type inference failed */
+    public tz(yz yzVar, Context context, ysb ysbVar, rz rzVar, i10 i10Var, i10 i10Var2, i10 i10Var3, i10 i10Var4, i10 i10Var5, i10 i10Var6, int i) {
+        super(context, ysbVar, rzVar, i10Var, null, i10Var2, i10Var3, i10Var4, i10Var5, i10Var6);
+        this.K0 = yzVar;
+        this.J0 = i;
+        this.H0 = new Path();
+        this.I0 = new float[8];
     }
 
-    @Override // android.database.ContentObserver
-    public final void onChange(boolean z) {
-        this.c.l();
+    @Override // sza, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        canvas.clipPath(this.H0);
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view == this.b) {
+            return true;
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override // sza
+    public final int getFinalHeight() {
+        return gl.M(this.J0);
+    }
+
+    @Override // sza
+    public final float getRealHeight() {
+        return gl.M(this.J0);
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        vz vzVar = this.K0.T1;
+        if (vzVar != null) {
+            vzVar.invalidate();
+        }
+    }
+
+    @Override // sza
+    public final void k(int i) {
+        this.K0.T1.setRibbonColor(i);
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        float M = gl.M(12.0f);
+        float[] fArr = this.I0;
+        fArr[3] = M;
+        fArr[2] = M;
+        fArr[1] = M;
+        fArr[0] = M;
+        this.H0.rewind();
+        this.H0.addRoundRect(0.0f, 0.0f, i, i2, this.I0, Path.Direction.CW);
     }
 }

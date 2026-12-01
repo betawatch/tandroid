@@ -1,59 +1,33 @@
 // default package
 
-import android.os.SystemClock;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class jf2 implements oo6 {
-    public long a;
-    public long b;
-    public boolean c;
-    public Object d;
-    public Object e;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class jf2 implements rvb {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ kf2 b;
 
-    public final void a(long j) {
-        this.a = j;
-        if (this.c) {
-            ((skb) this.d).getClass();
-            this.b = SystemClock.elapsedRealtime();
+    public /* synthetic */ jf2(kf2 kf2Var, byte b) {
+        this.a = b;
+        this.b = kf2Var;
+    }
+
+    @Override // rvb
+    public final void a(TLRPC.WallPaper wallPaper) {
+        byte b = this.a;
+        kf2 kf2Var = this.b;
+        switch (b) {
+            case 0:
+                rf2 rf2Var = kf2Var.a;
+                rf2Var.N1.d();
+                rf2Var.dismiss();
+                break;
+            default:
+                rf2 rf2Var2 = kf2Var.a;
+                rf2Var2.N1.d();
+                rf2Var2.dismiss();
+                break;
         }
-    }
-
-    public final void b() {
-        if (this.c) {
-            return;
-        }
-        ((skb) this.d).getClass();
-        this.b = SystemClock.elapsedRealtime();
-        this.c = true;
-    }
-
-    @Override // oo6
-    public final void c(yi8 yi8Var) {
-        if (this.c) {
-            a(g());
-        }
-        this.e = yi8Var;
-    }
-
-    @Override // oo6
-    public final yi8 f() {
-        return (yi8) this.e;
-    }
-
-    @Override // oo6
-    public final long g() {
-        long j = this.a;
-        if (!this.c) {
-            return j;
-        }
-        ((skb) this.d).getClass();
-        long elapsedRealtime = SystemClock.elapsedRealtime() - this.b;
-        return (((yi8) this.e).a == 1.0f ? egc.T(elapsedRealtime) : elapsedRealtime * r6.c) + j;
-    }
-
-    @Override // oo6
-    public final boolean h() {
-        return false;
     }
 }

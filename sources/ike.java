@@ -1,9 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
 public abstract class ike {
-    public static String a(int i) {
-        return se4.o(i, "activity with result code: ", " indicating not RESULT_OK");
+    public static final by2 a(qy2 qy2Var) {
+        if (qy2Var.get(qi5.c) == null) {
+            qy2Var = qy2Var.plus(new jy5());
+        }
+        return new by2(qy2Var);
+    }
+
+    public static final Object b(hu4 hu4Var, dy2 dy2Var) {
+        cz9 cz9Var = new cz9(dy2Var, dy2Var.getContext());
+        return v7f.a(cz9Var, cz9Var, hu4Var);
     }
 }

@@ -1,44 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class xdf {
-    public static void a(int i, int i2) {
-        String a;
-        if (i < 0 || i >= i2) {
-            if (i < 0) {
-                a = ref.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
-            } else {
-                if (i2 < 0) {
-                    wd6.i(jl9.j(i2, "negative size: "));
-                    return;
-                }
-                a = ref.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-            }
-            throw new IndexOutOfBoundsException(a);
-        }
+public final class xdf extends cpf {
+    private static final xdf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private int zzh;
+
+    static {
+        xdf xdfVar = new xdf();
+        zzb = xdfVar;
+        cpf.e(xdf.class, xdfVar);
     }
 
-    public static void b(int i, int i2) {
-        if (i < 0 || i > i2) {
-            js3.g(d(i, i2, "index"));
+    @Override // cpf
+    public final Object h(int i, cpf cpfVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-    }
-
-    public static void c(int i, int i2, int i3) {
-        if (i < 0 || i2 < i || i2 > i3) {
-            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? d(i, i3, "start index") : (i2 < 0 || i2 > i3) ? d(i2, i3, "end index") : ref.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
+        if (i2 == 2) {
+            return new zqf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001ဋ\u0000\u0002ဋ\u0001\u0003᠌\u0002\u0004င\u0003", new Object[]{"zzd", "zze", "zzf", "zzg", tk2.s, "zzh"});
         }
-    }
-
-    public static String d(int i, int i2, String str) {
-        if (i < 0) {
-            return ref.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+        if (i2 == 3) {
+            return new xdf();
         }
-        if (i2 >= 0) {
-            return ref.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        if (i2 == 4) {
+            return new dje(zzb);
         }
-        wd6.i(jl9.j(i2, "negative size: "));
-        return null;
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

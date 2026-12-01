@@ -1,14 +1,40 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class t8c {
-    public g9b a;
-    public String d;
-    public final ArrayList b = new ArrayList();
-    public final ArrayList c = new ArrayList();
-    public int e = 80;
-    public int f = -1;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class t8c extends bc9 {
+    public Context c;
+    public View d;
+    public int e;
+
+    public final void D(View view) {
+        if (this.d == view) {
+            return;
+        }
+        this.e++;
+        this.d = view;
+        g(1);
+    }
+
+    @Override // bc9
+    public final int b() {
+        return 2;
+    }
+
+    @Override // bc9
+    public final int d(int i) {
+        if (i == 0) {
+            return 0;
+        }
+        return this.e;
+    }
+
+    @Override // bc9
+    public final yc9 x(ViewGroup viewGroup, int i) {
+        return i == 0 ? new db9(new s8c(this.c, (byte) 0)) : new db9(this.d);
+    }
 }

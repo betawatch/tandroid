@@ -1,101 +1,558 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
+import android.animation.TimeInterpolator;
+import android.animation.ValueAnimator;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Region;
+import android.graphics.drawable.Drawable;
+import android.os.Build;
+import android.text.Layout;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.StaticLayout;
+import android.text.style.ForegroundColorSpan;
+import android.view.Choreographer;
+import android.view.View;
 import android.widget.TextView;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import java.lang.reflect.Array;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Stack;
+import java.util.WeakHashMap;
+import java.util.concurrent.atomic.AtomicReference;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class lua implements TextWatcher {
-    public boolean a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ EditTextBoldCursor c;
-    public final /* synthetic */ nx7 d;
-    public final /* synthetic */ int[] e;
-    public final /* synthetic */ TextView f;
+public final class lua extends Drawable {
+    public static final short A;
+    public static final byte B;
+    public static final float[] C;
+    public static final float[][] D;
+    private static final Path E;
+    public static Paint F;
+    public static WeakHashMap G;
+    public final Paint[] a;
+    public final float[] b;
+    public final Stack c;
+    public int d;
+    public final float[] e;
+    public final int[] f;
+    public RectF g;
+    public final ArrayList h;
+    public View i;
+    public long j;
+    public float k;
+    public float l;
+    public float m;
+    public float n;
+    public boolean o;
+    public boolean p;
+    public Runnable q;
+    public ValueAnimator r;
+    public int s;
+    public TimeInterpolator t;
+    public boolean u;
+    public PorterDuffColorFilter v;
+    public int w;
+    public int x;
+    public boolean y;
+    public final RectF z;
 
-    public lua(int i, EditTextBoldCursor editTextBoldCursor, nx7 nx7Var, int[] iArr, TextView textView) {
-        this.b = i;
-        this.c = editTextBoldCursor;
-        this.d = nx7Var;
-        this.e = iArr;
-        this.f = textView;
+    static {
+        short s = vja.o() != 2 ? (short) 100 : (short) 150;
+        A = s;
+        B = vja.o() != 2 ? (byte) 10 : (byte) 30;
+        C = new float[]{0.3f, 0.6f, 1.0f};
+        D = (float[][]) Array.newInstance((Class<?>) Float.TYPE, 3, s * 5);
+        E = new Path();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:15:0x00f5  */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x0107  */
-    @Override // android.text.TextWatcher
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void afterTextChanged(Editable editable) {
-        double d;
-        if (this.a) {
-            return;
+    public lua() {
+        float[] fArr = C;
+        this.a = new Paint[fArr.length];
+        this.b = new float[fArr.length];
+        this.c = new Stack();
+        this.e = new float[14];
+        this.f = new int[fArr.length];
+        this.h = new ArrayList();
+        this.n = -1.0f;
+        this.s = nr7.d4;
+        this.t = new ob1((byte) 1);
+        this.z = new RectF();
+        for (int i = 0; i < fArr.length; i++) {
+            this.a[i] = new Paint();
+            Paint[] paintArr = this.a;
+            if (i == 0) {
+                paintArr[i].setStrokeWidth(gl.M(1.4f));
+                this.a[i].setStyle(Paint.Style.STROKE);
+                this.a[i].setStrokeCap(Paint.Cap.ROUND);
+            } else {
+                paintArr[i].setStrokeWidth(gl.M(1.2f));
+                this.a[i].setStyle(Paint.Style.STROKE);
+                this.a[i].setStrokeCap(Paint.Cap.ROUND);
+            }
+            this.b[i] = this.a[i].getStrokeWidth() * 0.5f;
         }
-        try {
-            d = TextUtils.isEmpty(editable) ? 0.0d : Double.parseDouble(editable.toString());
-            try {
-                if (d > ef7.s1(this.b).l4.W2.f() / 1.0E9d) {
-                    this.a = true;
-                    d = ef7.s1(this.b).l4.W2.f() / 1.0E9d;
-                    this.c.setText(Double.toString(d));
-                    EditTextBoldCursor editTextBoldCursor = this.c;
-                    editTextBoldCursor.setSelection(editTextBoldCursor.getText().length());
-                    nx7 nx7Var = this.d;
-                    int[] iArr = this.e;
-                    int i = -iArr[0];
-                    iArr[0] = i;
-                    hl.B3(i, nx7Var, null);
-                } else if (d > 0.0d && d < ef7.s1(this.b).l4.V2.f() / 1.0E9d) {
-                    this.a = true;
-                    d = ef7.s1(this.b).l4.V2.f() / 1.0E9d;
-                    this.c.setText(Double.toString(d));
-                    EditTextBoldCursor editTextBoldCursor2 = this.c;
-                    editTextBoldCursor2.setSelection(editTextBoldCursor2.getText().length());
-                    nx7 nx7Var2 = this.d;
-                    int[] iArr2 = this.e;
-                    int i2 = -iArr2[0];
-                    iArr2[0] = i2;
-                    hl.B3(i2, nx7Var2, null);
-                }
-            } catch (Exception unused) {
-                this.a = true;
-                this.c.setText(d <= 0.0d ? "" : Double.toString(d));
-                EditTextBoldCursor editTextBoldCursor3 = this.c;
-                editTextBoldCursor3.setSelection(editTextBoldCursor3.getText().length());
-                this.a = false;
-                this.d.c(this.c.isFocused(), !TextUtils.isEmpty(this.c.getText()));
-                TextView textView = this.f;
-                if (d != 0.0d) {
+        vja.o();
+        i(0);
+    }
+
+    public static void a(View view, Layout layout, int i, int i2, Spanned spanned, Stack stack, ArrayList arrayList, ArrayList arrayList2) {
+        int i3;
+        int i4;
+        if (layout != null) {
+            vrb[] vrbVarArr = (vrb[]) spanned.getSpans(0, layout.getText().length(), vrb.class);
+            for (int i5 = 0; i5 < Math.min(100, vrbVarArr.length); i5++) {
+                if (vrbVarArr[i5].b()) {
+                    int spanStart = spanned.getSpanStart(vrbVarArr[i5]);
+                    int spanEnd = spanned.getSpanEnd(vrbVarArr[i5]);
+                    if (i == -1 && i2 == -1) {
+                        int lineForOffset = layout.getLineForOffset(spanEnd);
+                        int i6 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+                        int i7 = TLObject.FLAG_31;
+                        for (int lineForOffset2 = layout.getLineForOffset(spanStart); lineForOffset2 <= lineForOffset; lineForOffset2++) {
+                            i6 = Math.min(i6, (int) layout.getLineLeft(lineForOffset2));
+                            i7 = Math.max(i7, (int) layout.getLineRight(lineForOffset2));
+                        }
+                        i3 = i6;
+                        i4 = i7;
+                    } else {
+                        i3 = i;
+                        i4 = i2;
+                    }
+                    layout.getSelectionPath(spanStart, spanEnd, new gua(view, layout, stack, arrayList, i3, i4, arrayList2));
                 }
             }
-        } catch (Exception unused2) {
-            d = 0.0d;
+            if (!(view instanceof TextView) || stack == null) {
+                return;
+            }
+            stack.clear();
         }
-        this.a = false;
-        this.d.c(this.c.isFocused(), !TextUtils.isEmpty(this.c.getText()));
-        TextView textView2 = this.f;
-        if (d != 0.0d) {
-            textView2.animate().alpha(0.0f).start();
-            this.f.setText("");
+    }
+
+    public static void b(View view, Layout layout, int i, int i2, Stack stack, ArrayList arrayList) {
+        if (layout.getText() instanceof Spanned) {
+            a(view, layout, i, i2, (Spanned) layout.getText(), stack, arrayList, null);
+        }
+    }
+
+    public static void c(View view, Layout layout, Stack stack, ArrayList arrayList) {
+        if (layout.getText() instanceof Spanned) {
+            a(view, layout, -1, -1, (Spanned) layout.getText(), stack, arrayList, null);
+        }
+    }
+
+    public static void d(Canvas canvas, ArrayList arrayList) {
+        if (arrayList.isEmpty()) {
             return;
         }
-        textView2.animate().alpha(1.0f).start();
-        TextView textView3 = this.f;
-        StringBuilder sb = new StringBuilder("≈");
-        di0.h();
-        sb.append(di0.f("USD", 2, (long) (d * ef7.s1(this.b).l4.k.i * 100.0d), false));
-        textView3.setText(sb.toString());
+        E.rewind();
+        for (int i = 0; i < arrayList.size(); i++) {
+            Rect bounds = ((lua) arrayList.get(i)).getBounds();
+            E.addRect(bounds.left, bounds.top, bounds.right, bounds.bottom, Path.Direction.CW);
+        }
+        canvas.clipPath(E, Region.Op.DIFFERENCE);
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public static void g(Canvas canvas, Layout layout) {
+        if (!(canvas instanceof tra)) {
+            layout.draw(canvas);
+            return;
+        }
+        int alpha = layout.getPaint().getAlpha();
+        layout.getPaint().setAlpha((int) (alpha * 0.4f));
+        WeakHashMap weakHashMap = G;
+        if (weakHashMap == null) {
+            weakHashMap = new WeakHashMap();
+            G = weakHashMap;
+        }
+        ArrayList arrayList = (ArrayList) weakHashMap.get(layout);
+        if (arrayList == null) {
+            arrayList = new ArrayList();
+            int lineCount = layout.getLineCount();
+            for (int i = 0; i < lineCount; i++) {
+                arrayList.add(new RectF(layout.getLineLeft(i), layout.getLineTop(i), layout.getLineRight(i), layout.getLineBottom(i)));
+            }
+            G.put(layout, arrayList);
+        }
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            canvas.drawRect((RectF) arrayList.get(i2), layout.getPaint());
+        }
+        layout.getPaint().setAlpha(alpha);
     }
 
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public static void h(View view, boolean z, int i, int i2, AtomicReference atomicReference, int i3, Layout layout, List list, Canvas canvas, boolean z2) {
+        StaticLayout staticLayout;
+        AtomicReference atomicReference2;
+        vrb[] vrbVarArr;
+        int i4;
+        if (list == null || list.isEmpty()) {
+            g(canvas, layout);
+            return;
+        }
+        Layout layout2 = (Layout) atomicReference.get();
+        int i5 = 0;
+        if (layout2 == null || !layout.getText().toString().equals(layout2.getText().toString()) || layout.getWidth() != layout2.getWidth() || layout.getHeight() != layout2.getHeight()) {
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(layout.getText());
+            if (layout.getText() instanceof Spanned) {
+                Spanned spanned = (Spanned) layout.getText();
+                vrb[] vrbVarArr2 = (vrb[]) spanned.getSpans(0, spanned.length(), vrb.class);
+                int i6 = 0;
+                while (i6 < Math.min(100, vrbVarArr2.length)) {
+                    vrb vrbVar = vrbVarArr2[i6];
+                    if (vrbVar.b()) {
+                        int spanStart = spanned.getSpanStart(vrbVar);
+                        int spanEnd = spanned.getSpanEnd(vrbVar);
+                        ww3[] ww3VarArr = (ww3[]) spanned.getSpans(spanStart, spanEnd, ww3.class);
+                        int length = ww3VarArr.length;
+                        while (true) {
+                            vrbVarArr = vrbVarArr2;
+                            if (i5 >= length) {
+                                break;
+                            }
+                            ww3 ww3Var = ww3VarArr[i5];
+                            spannableStringBuilder.setSpan(new wh2(ww3Var, (byte) 3), spanned.getSpanStart(ww3Var), spanned.getSpanEnd(ww3Var), spanned.getSpanFlags(vrbVar));
+                            spannableStringBuilder.removeSpan(ww3Var);
+                            i5++;
+                            vrbVarArr2 = vrbVarArr;
+                            i6 = i6;
+                            length = length;
+                            ww3VarArr = ww3VarArr;
+                        }
+                        i4 = i6;
+                        spannableStringBuilder.setSpan(new ForegroundColorSpan(0), spanStart, spanEnd, spanned.getSpanFlags(vrbVar));
+                        spannableStringBuilder.removeSpan(vrbVar);
+                    } else {
+                        vrbVarArr = vrbVarArr2;
+                        i4 = i6;
+                    }
+                    i6 = i4 + 1;
+                    vrbVarArr2 = vrbVarArr;
+                    i5 = 0;
+                }
+            }
+            if (i3 == 1) {
+                staticLayout = new StaticLayout(spannableStringBuilder, layout.getPaint(), layout.getWidth(), Layout.Alignment.ALIGN_CENTER, 1.0f, gl.M(1.66f), false);
+            } else if (Build.VERSION.SDK_INT >= 24) {
+                layout2 = StaticLayout.Builder.obtain(spannableStringBuilder, 0, spannableStringBuilder.length(), layout.getPaint(), layout.getWidth()).setBreakStrategy(1).setHyphenationFrequency(0).setAlignment(layout.getAlignment()).setLineSpacing(layout.getSpacingAdd(), layout.getSpacingMultiplier()).build();
+                atomicReference2 = atomicReference;
+                atomicReference2.set(layout2);
+            } else {
+                staticLayout = new StaticLayout(spannableStringBuilder, layout.getPaint(), layout.getWidth(), layout.getAlignment(), layout.getSpacingMultiplier(), layout.getSpacingAdd(), false);
+            }
+            atomicReference2 = atomicReference;
+            layout2 = staticLayout;
+            atomicReference2.set(layout2);
+        }
+        if (list.isEmpty()) {
+            g(canvas, layout);
+        } else {
+            canvas.save();
+            canvas.translate(0.0f, i2);
+            layout2.draw(canvas);
+            canvas.restore();
+        }
+        if (list.isEmpty()) {
+            return;
+        }
+        E.rewind();
+        Iterator it = list.iterator();
+        while (it.hasNext()) {
+            Rect bounds = ((lua) it.next()).getBounds();
+            E.addRect(bounds.left, bounds.top, bounds.right, bounds.bottom, Path.Direction.CW);
+        }
+        int i7 = 0;
+        if (!list.isEmpty() && ((lua) list.get(0)).n != -1.0f) {
+            canvas.save();
+            Path path = E;
+            canvas.clipPath(path);
+            path.rewind();
+            if (!list.isEmpty()) {
+                ((lua) list.get(0)).e(path);
+            }
+            canvas.clipPath(path);
+            canvas.translate(0.0f, -view.getPaddingTop());
+            g(canvas, layout);
+            canvas.restore();
+            i7 = 0;
+        }
+        boolean z3 = ((lua) list.get(i7)).n != -1.0f;
+        if (z3) {
+            int measuredWidth = view.getMeasuredWidth();
+            if (z2 && (view.getParent() instanceof View)) {
+                measuredWidth = ((View) view.getParent()).getMeasuredWidth();
+            }
+            canvas.saveLayer(0.0f, 0.0f, measuredWidth, view.getMeasuredHeight(), null, 31);
+        } else {
+            canvas.save();
+        }
+        canvas.translate(0.0f, -view.getPaddingTop());
+        Iterator it2 = list.iterator();
+        while (it2.hasNext()) {
+            lua luaVar = (lua) it2.next();
+            luaVar.u = z;
+            if (luaVar.i != view) {
+                luaVar.i = view;
+            }
+            boolean z4 = luaVar.p;
+            luaVar.p = false;
+            if (z4) {
+                luaVar.i(yn2.f(Math.max(0.0f, luaVar.n), i, (i3 == 1 ? layout.getPaint() : ctb.o2).getColor()));
+            } else {
+                luaVar.i(i);
+            }
+            luaVar.draw(canvas);
+        }
+        if (z3) {
+            Path path2 = E;
+            path2.rewind();
+            ((lua) list.get(0)).e(path2);
+            if (F == null) {
+                Paint paint = new Paint(1);
+                F = paint;
+                paint.setColor(-16777216);
+                F.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+            }
+            canvas.drawPath(path2, F);
+        }
+        canvas.restore();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        int i;
+        Rect bounds = getBounds();
+        if (bounds.isEmpty()) {
+            return;
+        }
+        nua nuaVar = nua.q;
+        if (nuaVar == null) {
+            nuaVar = new nua();
+            nua.q = nuaVar;
+        }
+        int i2 = nuaVar.k;
+        jl4[] jl4VarArr = nuaVar.c;
+        if (jl4VarArr[0] == null) {
+            jl4VarArr[0] = new jl4(i2);
+            nuaVar.g = new Paint();
+            nuaVar.i = new ArrayList(100);
+            float f = i2;
+            int i3 = (int) (f / 10.0f);
+            int M = (int) ((f / gl.M(200.0f)) * 60.0f);
+            int i4 = 0;
+            while (true) {
+                if (i4 >= 10) {
+                    break;
+                }
+                int i5 = 0;
+                for (int i6 = 10; i5 < i6; i6 = 10) {
+                    lua luaVar = new lua();
+                    luaVar.x = i2;
+                    int i7 = i3 * i4;
+                    int i8 = i3 * i5;
+                    luaVar.setBounds(i7, i8 - gl.M(5.0f), gl.M(3.0f) + i7 + i3, gl.M(5.0f) + i8 + i3);
+                    int min = Math.min(A * 5, M);
+                    luaVar.d = min;
+                    while (true) {
+                        Stack stack = luaVar.c;
+                        if (luaVar.h.size() + stack.size() < min) {
+                            stack.push(new hua());
+                        }
+                    }
+                    luaVar.i(-1);
+                    nuaVar.i.add(luaVar);
+                    i5++;
+                }
+                i4++;
+            }
+            i = 128;
+            nuaVar.a(new Canvas((Bitmap) jl4VarArr[0].b), new Rect(0, 0, i2, i2));
+            nuaVar.g.setShader((BitmapShader) jl4VarArr[0].c);
+            nuaVar.h = System.currentTimeMillis();
+        } else {
+            i = 128;
+            if (nuaVar.p && !mb6.e(128)) {
+                nuaVar.d = 0;
+                nuaVar.a(new Canvas((Bitmap) jl4VarArr[0].b), new Rect(0, 0, i2, i2));
+                nuaVar.g.setShader((BitmapShader) jl4VarArr[0].c);
+                nuaVar.h = System.currentTimeMillis();
+                nuaVar.p = false;
+            }
+        }
+        Paint paint = nuaVar.g;
+        paint.setColorFilter(this.v);
+        canvas.drawRect(bounds, paint);
+        if (mb6.e(i)) {
+            li2 d = li2.d();
+            li2.c();
+            d.c.add(this);
+            nua nuaVar2 = nua.q;
+            if (nuaVar2 == null) {
+                nuaVar2 = new nua();
+                nua.q = nuaVar2;
+            }
+            int i9 = bounds.left;
+            int i10 = nuaVar2.k;
+            int i11 = ((i9 % i10) + i10) % i10;
+            int i12 = ((bounds.top % i10) + i10) % i10;
+            int min2 = Math.min(bounds.width(), i10) + i11;
+            int min3 = Math.min(bounds.height(), i10) + i12;
+            Rect rect = nuaVar2.m;
+            rect.union(i11, i12, Math.min(min2, i10), Math.min(min3, i10));
+            if (min2 > i10) {
+                rect.union(0, i12, min2 - i10, Math.min(min3, i10));
+            }
+            if (min3 > i10) {
+                rect.union(i11, 0, Math.min(min2, i10), min3 - i10);
+            }
+            if (min2 > i10 && min3 > i10) {
+                rect.union(0, 0, min2 - i10, min3 - i10);
+            }
+            if (nuaVar2.l || rect.isEmpty()) {
+                return;
+            }
+            nuaVar2.l = true;
+            Choreographer.getInstance().postFrameCallback(nuaVar2.n);
+        }
+    }
+
+    public final void e(Path path) {
+        path.addCircle(this.k, this.l, aze.a(this.n, 0.0f, 1.0f) * this.m, Path.Direction.CW);
+    }
+
+    public final boolean f() {
+        return this.m > 0.0f && this.n > 0.0f;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    public final void i(int i) {
+        if (this.w == i) {
+            return;
+        }
+        int i2 = 0;
+        while (true) {
+            float[] fArr = C;
+            if (i2 >= fArr.length) {
+                this.v = new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN);
+                this.w = i;
+                return;
+            } else {
+                this.a[i2].setColor(yn2.o(i, (int) (this.s * fArr[i2])));
+                i2++;
+            }
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void invalidateSelf() {
+        super.invalidateSelf();
+        View view = this.i;
+        if (view != null) {
+            if (view.getParent() != null && this.u) {
+                ((View) view.getParent()).invalidate();
+            } else if (view instanceof tf0) {
+                ((tf0) view).p();
+            } else {
+                view.invalidate();
+            }
+        }
+    }
+
+    public final void j(float f, float f2, float f3) {
+        RectF rectF = this.g;
+        if (rectF == null) {
+            rectF = new RectF();
+            this.g = rectF;
+        }
+        if (rectF.left == 0.0f && rectF.right == f2 && rectF.top == f && rectF.bottom == f3) {
+            return;
+        }
+        rectF.left = 0.0f;
+        rectF.top = f;
+        rectF.right = f2;
+        rectF.bottom = f3;
+        invalidateSelf();
+    }
+
+    public final void k(float f, float f2, float f3, boolean z) {
+        this.k = f;
+        this.l = f2;
+        this.m = f3;
+        this.n = z ? 1.0f : 0.0f;
+        this.o = z;
+        ValueAnimator valueAnimator = this.r;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        int alpha = this.o ? nr7.d4 : this.a[C.length - 1].getAlpha();
+        ValueAnimator duration = ValueAnimator.ofFloat(this.n, z ? 0.0f : 1.0f).setDuration((long) aze.a(this.m * 0.3f, 250.0f, 550.0f));
+        this.r = duration;
+        duration.setInterpolator(this.t);
+        this.r.addUpdateListener(new ox0(this, alpha, (byte) 4));
+        this.r.addListener(new ya9((Object) this, (byte) 19));
+        this.r.start();
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        RectF rectF = this.z;
+        rectF.set(rect);
+        rectF.inset(0.0f, gl.M(2.5f));
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.s = i;
+        int i2 = 0;
+        while (true) {
+            float[] fArr = C;
+            if (i2 >= fArr.length) {
+                return;
+            }
+            this.a[i2].setAlpha((int) (fArr[i2] * i));
+            i2++;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        super.setBounds(i, i2, i3, i4);
+        Iterator it = this.h.iterator();
+        while (it.hasNext()) {
+            hua huaVar = (hua) it.next();
+            if (!getBounds().contains((int) huaVar.a, (int) huaVar.b)) {
+                it.remove();
+            }
+            Stack stack = this.c;
+            if (stack.size() < this.d) {
+                stack.push(huaVar);
+            }
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        for (Paint paint : this.a) {
+            paint.setColorFilter(colorFilter);
+        }
     }
 }

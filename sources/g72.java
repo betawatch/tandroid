@@ -1,11 +1,37 @@
 // default package
 
-import android.text.Editable;
-import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public interface g72 {
-    void a(TLRPC.MessageMedia messageMedia, Editable editable, tk8 tk8Var, ArrayList arrayList, boolean z, int i, long j);
+public final /* synthetic */ class g72 implements n52, ed {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ shc b;
+
+    public /* synthetic */ g72(shc shcVar, byte b) {
+        this.a = b;
+        this.b = shcVar;
+    }
+
+    @Override // n52
+    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
+        this.b.a(new vl8(messageMedia));
+    }
+
+    @Override // ed
+    public final void r(hd hdVar, int i) {
+        byte b = this.a;
+        shc shcVar = this.b;
+        switch (b) {
+            case 1:
+                if (shcVar != null) {
+                    shcVar.a(Boolean.FALSE);
+                    break;
+                }
+                break;
+            default:
+                shcVar.a(hdVar.g(i, true, true));
+                break;
+        }
+    }
 }

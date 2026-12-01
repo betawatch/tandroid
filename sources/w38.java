@@ -1,110 +1,90 @@
 // default package
 
-import android.os.SystemClock;
-import org.telegram.messenger.Utilities;
+import android.content.Context;
+import android.content.DialogInterface;
+import android.os.Bundle;
+import android.util.Base64;
+import org.json.JSONObject;
 import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class w38 implements RequestDelegate {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ byte[] b;
-    public final /* synthetic */ TL_account.getPasswordSettings c;
-    public final /* synthetic */ String d;
-    public final /* synthetic */ g48 e;
+public final class w38 implements l33 {
+    public final /* synthetic */ qk6 a;
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ int c;
 
-    public w38(g48 g48Var, boolean z, byte[] bArr, TL_account.getPasswordSettings getpasswordsettings, String str) {
-        this.e = g48Var;
-        this.a = z;
-        this.b = bArr;
-        this.c = getpasswordsettings;
-        this.d = str;
+    public w38(qk6 qk6Var, Context context, int i) {
+        this.a = qk6Var;
+        this.b = context;
+        this.c = i;
     }
 
-    public final void a() {
-        int i;
-        zm5 zm5Var;
-        zm5 zm5Var2;
-        int i2;
-        g48 g48Var = this.e;
-        if (g48Var.Z == null) {
+    @Override // l33
+    public final void a(Object obj) {
+        nx4 nx4Var = (nx4) obj;
+        boolean z = nx4Var instanceof sq7;
+        qk6 qk6Var = this.a;
+        if (z) {
+            qk6Var.a(0L, null, "EMPTY");
             return;
         }
-        if (!this.a) {
-            i2 = ((e) g48Var).currentAccount;
-            wec h = wec.h(i2);
-            byte[] bArr = this.b;
-            byte[] bArr2 = this.e.f1;
-            h.m0 = SystemClock.elapsedRealtime();
-            h.k0 = bArr;
-            h.l0 = bArr2;
+        if (nx4Var instanceof kx4) {
+            qk6Var.a(0L, null, "CANCELLED");
+        } else if (nx4Var instanceof ox4) {
+            qk6Var.a(0L, null, "CANCELLED");
+        } else if (nx4Var != null) {
+            qk6Var.a(0L, null, nx4Var.getMessage());
         }
-        hl.u1(this.e.Z[0]);
-        g48 g48Var2 = this.e;
-        g48Var2.g1 = true;
-        long j = g48Var2.c;
-        g48 g48Var3 = new g48(j == 0 ? 8 : 0, j, g48Var2.h, g48Var2.r, g48Var2.d, g48Var2.e, g48Var2.n, g48Var2.E, g48Var2.K);
-        g48 g48Var4 = this.e;
-        g48Var3.e1 = g48Var4.e1;
-        i = ((e) g48Var4).currentAccount;
-        ((e) g48Var3).currentAccount = i;
-        g48 g48Var5 = this.e;
-        g48Var3.f1 = g48Var5.f1;
-        g48Var3.d1 = g48Var5.d1;
-        g48Var3.c1 = g48Var5.c1;
-        g48Var3.D1 = g48Var5.D1;
-        zm5Var = ((e) g48Var5).parentLayout;
-        if (zm5Var != null) {
-            zm5Var2 = ((e) this.e).parentLayout;
-            if (((ActionBarLayout) zm5Var2).h()) {
-                this.e.i1 = g48Var3;
-                return;
+    }
+
+    @Override // l33
+    public final void onResult(Object obj) {
+        final qk6 qk6Var = this.a;
+        i33 i33Var = ((qx4) obj).a;
+        TL_account.finishPasskeyLogin finishpasskeylogin = new TL_account.finishPasskeyLogin();
+        finishpasskeylogin.credential = new TL_account.inputPasskeyCredentialPublicKey();
+        try {
+            JSONObject jSONObject = new JSONObject(((Bundle) i33Var.a).getString("androidx.credentials.BUNDLE_KEY_AUTHENTICATION_RESPONSE_JSON"));
+            finishpasskeylogin.credential.id = jSONObject.getString("id");
+            finishpasskeylogin.credential.raw_id = jSONObject.getString("rawId");
+            JSONObject jSONObject2 = jSONObject.getJSONObject("response");
+            TL_account.inputPasskeyResponseLogin inputpasskeyresponselogin = new TL_account.inputPasskeyResponseLogin();
+            TLRPC.TL_dataJSON tL_dataJSON = new TLRPC.TL_dataJSON();
+            inputpasskeyresponselogin.client_data = tL_dataJSON;
+            tL_dataJSON.data = new String(Base64.decode(jSONObject2.getString("clientDataJSON"), 8));
+            inputpasskeyresponselogin.authenticator_data = Base64.decode(jSONObject2.getString("authenticatorData"), 8);
+            inputpasskeyresponselogin.signature = Base64.decode(jSONObject2.getString("signature"), 8);
+            String str = new String(Base64.decode(jSONObject2.getString("userHandle"), 8));
+            inputpasskeyresponselogin.user_handle = str;
+            int parseInt = Integer.parseInt(str.split(":")[0]);
+            final long parseLong = Long.parseLong(inputpasskeyresponselogin.user_handle.split(":")[1]);
+            finishpasskeylogin.credential.response = inputpasskeyresponselogin;
+            hd hdVar = new hd(3, null, this.b);
+            hdVar.q(500L);
+            int i = this.c;
+            if (parseInt != ConnectionsManager.getInstance(i).getCurrentDatacenterId()) {
+                int currentDatacenterId = ConnectionsManager.getInstance(i).getCurrentDatacenterId();
+                long currentAuthKeyId = ConnectionsManager.getInstance(i).getCurrentAuthKeyId();
+                ConnectionsManager.getInstance(i).setDefaultDatacenterId(parseInt);
+                finishpasskeylogin.flags |= 1;
+                finishpasskeylogin.from_dc_id = currentDatacenterId;
+                finishpasskeylogin.from_auth_key_id = currentAuthKeyId;
             }
+            final int sendRequestTyped = ConnectionsManager.getInstance(i).sendRequestTyped(finishpasskeylogin, new hc((byte) 0), new xx4(hdVar, qk6Var, parseLong, (byte) 4), parseInt, 72);
+            final int i2 = this.c;
+            hdVar.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: v38
+                @Override // android.content.DialogInterface.OnCancelListener
+                public final void onCancel(DialogInterface dialogInterface) {
+                    ConnectionsManager.getInstance(i2).cancelRequest(sendRequestTyped, true);
+                    qk6Var.a(Long.valueOf(parseLong), null, "CANCELLED");
+                }
+            });
+        } catch (Exception e) {
+            ae4.g(e, true);
+            qk6Var.a(0L, null, e.getMessage());
         }
-        this.e.presentFragment(g48Var3, true);
-    }
-
-    public final void b() {
-        int i;
-        TL_account.updatePasswordSettings updatepasswordsettings = new TL_account.updatePasswordSettings();
-        g48 g48Var = this.e;
-        TL_account.Password password = g48Var.K;
-        TLRPC.PasswordKdfAlgo passwordKdfAlgo = password.current_algo;
-        if (passwordKdfAlgo instanceof TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) {
-            updatepasswordsettings.password = vv9.d(this.b, password.srp_id, password.srp_B, (TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) passwordKdfAlgo);
-        }
-        TL_account.passwordInputSettings passwordinputsettings = new TL_account.passwordInputSettings();
-        updatepasswordsettings.new_settings = passwordinputsettings;
-        passwordinputsettings.new_secure_settings = new TLRPC.TL_secureSecretSettings();
-        TLRPC.TL_secureSecretSettings tL_secureSecretSettings = updatepasswordsettings.new_settings.new_secure_settings;
-        tL_secureSecretSettings.secure_secret = new byte[0];
-        tL_secureSecretSettings.secure_algo = new TLRPC.TL_securePasswordKdfAlgoUnknown();
-        TL_account.passwordInputSettings passwordinputsettings2 = updatepasswordsettings.new_settings;
-        passwordinputsettings2.new_secure_settings.secure_secret_id = 0L;
-        passwordinputsettings2.flags |= 4;
-        i = ((e) g48Var).currentAccount;
-        ConnectionsManager.getInstance(i).sendRequest(this.c, new t38(this, (byte) 2));
-    }
-
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        int i;
-        if (tL_error == null) {
-            Utilities.e.c(new vd7((Object) this, (Object) tLObject, (Object) this.d, this.a, (byte) 8));
-            return;
-        }
-        if (!"SRP_ID_INVALID".equals(tL_error.text)) {
-            hl.d3(new bu6((Object) this, this.a, (Object) tL_error, (byte) 9));
-            return;
-        }
-        TL_account.getPassword getpassword = new TL_account.getPassword();
-        i = ((e) this.e).currentAccount;
-        ConnectionsManager.getInstance(i).sendRequest(getpassword, new s81((byte) 7, this, this.a), 8);
     }
 }

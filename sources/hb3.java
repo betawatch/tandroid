@@ -1,24 +1,41 @@
 // default package
 
-import android.os.Handler;
+import android.view.View;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class hb3 implements bs3 {
-    public final zr3 a;
-    public wr3 b;
-    public boolean c;
-    public final /* synthetic */ ib3 d;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class hb3 implements fb6, jb9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public hb3(ib3 ib3Var, zr3 zr3Var) {
-        this.d = ib3Var;
-        this.a = zr3Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ hb3(tj tjVar, int i, qk8 qk8Var, qk8 qk8Var2) {
+        this.b = tjVar;
+        this.a = i;
     }
 
-    @Override // bs3
-    public final void release() {
-        Handler handler = this.d.K;
-        handler.getClass();
-        egc.X(handler, new fe2(this, (byte) 26));
+    @Override // jb9
+    public final boolean c(int i, View view) {
+        x89 x89Var;
+        y89 y89Var = (y89) this.b;
+        if (this.a == 5 || (x89Var = y89Var.h0) == null || !(view instanceof w89)) {
+            return false;
+        }
+        x89Var.j(y89Var, ((w89) view).e, true, false);
+        return true;
+    }
+
+    @Override // fb6
+    public final void invoke(Object obj) {
+        tj tjVar = (tj) this.b;
+        uj ujVar = (uj) obj;
+        ujVar.getClass();
+        ujVar.y(tjVar, this.a);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ hb3(y89 y89Var, int i) {
+        this.b = y89Var;
+        this.a = i;
     }
 }

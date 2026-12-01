@@ -1,51 +1,37 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class e08 extends FrameLayout {
-    Path a;
-    public final /* synthetic */ f08 b;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public e08(f08 f08Var, Context context) {
-        super(context);
-        this.b = f08Var;
-        this.a = new Path();
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class e08 extends sb9 {
+    @Override // sb9
+    public final boolean D(yc9 yc9Var) {
+        return true;
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        float f;
-        f08 f08Var = this.b;
-        if (f08Var.h != null) {
-            if (f08Var.f) {
-                if (view == f08Var.d) {
-                    f = f08Var.e;
-                    canvas.save();
-                    this.a.rewind();
-                    this.a.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (f * getMeasuredWidth()) / 2.0f, Path.Direction.CW);
-                    canvas.clipPath(this.a);
-                    boolean drawChild = super.drawChild(canvas, view, j);
-                    canvas.restore();
-                    return drawChild;
-                }
-            } else if (view == f08Var.c) {
-                f = 1.0f - f08Var.e;
-                canvas.save();
-                this.a.rewind();
-                this.a.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (f * getMeasuredWidth()) / 2.0f, Path.Direction.CW);
-                canvas.clipPath(this.a);
-                boolean drawChild2 = super.drawChild(canvas, view, j);
-                canvas.restore();
-                return drawChild2;
-            }
+    @Override // bc9
+    public final int b() {
+        return d08.a().size();
+    }
+
+    @Override // bc9
+    public final void t(yc9 yc9Var, int i) {
+        tz7 tz7Var = (tz7) yc9Var.a;
+        d08 d08Var = (d08) d08.a().get(i);
+        tz7Var.getClass();
+        tz7Var.setTypeface(d08Var.b());
+        String str = d08Var.c;
+        if (str == null) {
+            str = ve6.N0(d08Var.b);
         }
-        return super.drawChild(canvas, view, j);
+        tz7Var.setText(str);
+    }
+
+    @Override // bc9
+    public final yc9 x(ViewGroup viewGroup, int i) {
+        tz7 tz7Var = new tz7(viewGroup.getContext());
+        tz7Var.setLayoutParams(new kc9(-1, -2));
+        return new db9(tz7Var);
     }
 }

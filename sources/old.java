@@ -1,52 +1,57 @@
 // default package
 
+import android.os.Binder;
+import android.os.IBinder;
+import android.os.IInterface;
 import android.os.Parcel;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.Arrays;
 
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class old implements xld, eof, hd9 {
-    public static final xge a(Object obj, Object obj2) {
-        xge xgeVar = (xge) obj;
-        xge xgeVar2 = (xge) obj2;
-        if (!xgeVar2.isEmpty()) {
-            if (!xgeVar.a) {
-                if (xgeVar.isEmpty()) {
-                    xgeVar = new xge();
-                } else {
-                    xge xgeVar3 = new xge(xgeVar);
-                    xgeVar3.a = true;
-                    xgeVar = xgeVar3;
-                }
-            }
-            xgeVar.c();
-            if (!xgeVar2.isEmpty()) {
-                xgeVar.putAll(xgeVar2);
-            }
+public abstract class old extends Binder implements IInterface {
+    @Override // android.os.Binder
+    public boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i <= 16777215) {
+            parcel.enforceInterface(getInterfaceDescriptor());
+        } else if (super.onTransact(i, parcel, parcel2, i2)) {
+            return true;
         }
-        return xgeVar;
+        zxd zxdVar = (zxd) this;
+        if (i == 1) {
+            zxdVar.init(iv7.T(parcel.readStrongBinder()));
+            parcel2.writeNoException();
+            return true;
+        }
+        if (i == 2) {
+            String readString = parcel.readString();
+            int i3 = xqd.a;
+            boolean booleanFlagValue = zxdVar.getBooleanFlagValue(readString, parcel.readInt() != 0, parcel.readInt());
+            parcel2.writeNoException();
+            parcel2.writeInt(booleanFlagValue ? 1 : 0);
+            return true;
+        }
+        if (i == 3) {
+            int intFlagValue = zxdVar.getIntFlagValue(parcel.readString(), parcel.readInt(), parcel.readInt());
+            parcel2.writeNoException();
+            parcel2.writeInt(intFlagValue);
+            return true;
+        }
+        if (i == 4) {
+            long longFlagValue = zxdVar.getLongFlagValue(parcel.readString(), parcel.readLong(), parcel.readInt());
+            parcel2.writeNoException();
+            parcel2.writeLong(longFlagValue);
+            return true;
+        }
+        if (i != 5) {
+            return false;
+        }
+        String stringFlagValue = zxdVar.getStringFlagValue(parcel.readString(), parcel.readString(), parcel.readInt());
+        parcel2.writeNoException();
+        parcel2.writeString(stringFlagValue);
+        return true;
     }
 
-    @Override // hd9
-    public final void accept(Object obj, Object obj2) {
-        sle sleVar = (sle) ((fqf) obj).k();
-        c8e c8eVar = new c8e((TaskCompletionSource) obj2, (byte) 2);
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken("com.google.android.gms.auth.api.phone.internal.ISmsRetrieverApiService");
-        int i = pqd.a;
-        obtain.writeStrongBinder(c8eVar);
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            sleVar.a.transact(1, obtain, obtain2, 0);
-            obtain2.readException();
-        } finally {
-            obtain.recycle();
-            obtain2.recycle();
-        }
-    }
-
-    @Override // xld
-    public final byte[] c(int i, int i2, byte[] bArr) {
-        return Arrays.copyOfRange(bArr, i, i2 + i);
+    @Override // android.os.IInterface
+    public IBinder asBinder() {
+        return this;
     }
 }

@@ -1,83 +1,18 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import android.view.WindowManager;
+import android.graphics.Point;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class gx0 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nx0 b;
-
-    public /* synthetic */ gx0(nx0 nx0Var, byte b) {
-        this.a = b;
-        this.b = nx0Var;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        byte b = this.a;
-        nx0 nx0Var = this.b;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = nx0Var.A0;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    nx0Var.A0 = null;
-                    nx0Var.B0 = (byte) 0;
-                    break;
-                }
-                break;
-            default:
-                AnimatorSet animatorSet2 = nx0Var.A0;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    nx0Var.A0 = null;
-                    nx0Var.B0 = (byte) 0;
-                    break;
-                }
-                break;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final class gx0 extends y22 {
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        if (gl.P1() && !gl.E && !gl.O1()) {
+            Point point = gl.q;
+            i = View.MeasureSpec.makeMeasureSpec((int) (Math.min(point.x, point.y) * 0.8f), TLObject.FLAG_30);
         }
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        nx0 nx0Var = this.b;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = nx0Var.A0;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    nx0Var.A0 = null;
-                    nx0Var.B0 = (byte) 0;
-                    nx0Var.w();
-                    ix0 ix0Var = nx0Var.z0;
-                    if (ix0Var != null) {
-                        ix0Var.w();
-                    }
-                    if (nx0Var.K) {
-                        nx0Var.c.setLayerType(0, null);
-                    }
-                    if (nx0Var.W) {
-                        WindowManager.LayoutParams attributes = nx0Var.getWindow().getAttributes();
-                        attributes.flags &= -1025;
-                        nx0Var.getWindow().setAttributes(attributes);
-                    }
-                }
-                if (nx0Var.L0) {
-                    lq7.e().k(100, 512);
-                }
-                nx0Var.M0.e();
-                break;
-            default:
-                AnimatorSet animatorSet2 = nx0Var.A0;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    nx0Var.A0 = null;
-                    nx0Var.B0 = (byte) 0;
-                    hl.d3(new fv0(this, (byte) 5));
-                }
-                lq7.e().k(100, 512);
-                break;
-        }
+        super.onMeasure(i, i2);
     }
 }

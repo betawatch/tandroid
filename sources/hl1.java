@@ -1,42 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class hl1 implements fgc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ cv1 b;
+public interface hl1 {
+    void a(float f, float f2, boolean z);
 
-    public /* synthetic */ hl1(cv1 cv1Var, byte b) {
-        this.a = b;
-        this.b = cv1Var;
-    }
-
-    @Override // fgc
-    public final Object run() {
-        byte b = this.a;
-        cv1 cv1Var = this.b;
-        switch (b) {
-            case 0:
-                return cv1Var.getSimpleMenuOverlay();
-            default:
-                if (oa6.e(65536) && frb.c()) {
-                    frb frbVar = cv1Var.y0;
-                    if (frbVar == null || frbVar.e) {
-                        if (cv1Var.getParentActivity() != null && frb.c() && cv1Var.A0 != null && cv1Var.m1 != null) {
-                            frb frbVar2 = cv1Var.y0;
-                            if (frbVar2 != null) {
-                                hl.C2(frbVar2);
-                            }
-                            frb frbVar3 = new frb(cv1Var.getParentActivity(), new lj1(cv1Var, r1, (byte) 4));
-                            cv1Var.y0 = frbVar3;
-                            frb[] frbVarArr = {frbVar3};
-                            qt1 qt1Var = cv1Var.m1;
-                            qt1Var.addView(frbVar3, qt1Var.indexOfChild(cv1Var.A0) + 1, rwe.c(-1.0f, -1));
-                        }
-                    }
-                    return cv1Var.y0;
-                }
-                return null;
-        }
-    }
+    void invalidate();
 }

@@ -11,38 +11,38 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
 public final class b6 extends FrameLayout {
     public final /* synthetic */ byte a;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public b6(Context context, int i, String str, CharSequence charSequence, trb trbVar) {
+    public b6(Context context, int i, String str, CharSequence charSequence, ysb ysbVar) {
         super(context);
         this.a = (byte) 4;
         ImageView imageView = new ImageView(context);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        int i2 = xrb.G6;
-        vsb.s(imageView, i2, trbVar, PorterDuff.Mode.SRC_IN);
+        int i2 = ctb.G6;
+        aub.s(imageView, i2, ysbVar, PorterDuff.Mode.SRC_IN);
         imageView.setImageResource(i);
-        addView(imageView, rwe.d(24, 24.0f, 51, 0.0f, 5.0f, 18.0f, 0.0f));
+        addView(imageView, uxe.d(24, 24.0f, 51, 0.0f, 5.0f, 18.0f, 0.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
-        addView(linearLayout, rwe.d(-1, -2.0f, 55, 42.0f, 0.0f, 0.0f, 0.0f));
-        v86 v86Var = new v86(context, null);
-        v86Var.setTypeface(hl.o());
-        v86Var.setTextSize(1, 14.0f);
-        vsb.X(v86Var, i2, trbVar);
-        int i3 = xrb.Xc;
-        vsb.G(v86Var, i3, trbVar);
-        v86Var.setText(str);
-        linearLayout.addView(v86Var, rwe.t(-1, -2, 55, 0, 0, 0, 2));
-        v86 v86Var2 = new v86(context, null);
-        v86Var2.setTextSize(1, 14.0f);
-        vsb.X(v86Var2, xrb.y6, trbVar);
-        vsb.G(v86Var2, i3, trbVar);
-        v86Var2.setText(charSequence);
-        linearLayout.addView(v86Var2, rwe.t(-1, -2, 55, 0, 0, 0, 0));
+        addView(linearLayout, uxe.d(-1, -2.0f, 55, 42.0f, 0.0f, 0.0f, 0.0f));
+        t96 t96Var = new t96(context, null);
+        t96Var.setTypeface(gl.o());
+        t96Var.setTextSize(1, 14.0f);
+        aub.X(t96Var, i2, ysbVar);
+        int i3 = ctb.Xc;
+        aub.G(t96Var, i3, ysbVar);
+        t96Var.setText(str);
+        linearLayout.addView(t96Var, uxe.t(-1, -2, 55, 0, 0, 0, 2));
+        t96 t96Var2 = new t96(context, null);
+        t96Var2.setTextSize(1, 14.0f);
+        aub.X(t96Var2, ctb.y6, ysbVar);
+        aub.G(t96Var2, i3, ysbVar);
+        t96Var2.setText(charSequence);
+        linearLayout.addView(t96Var2, uxe.t(-1, -2, 55, 0, 0, 0, 0));
     }
 
     @Override // android.view.ViewGroup, android.view.View
@@ -91,16 +91,16 @@ public final class b6 extends FrameLayout {
     public final void onDraw(Canvas canvas) {
         switch (this.a) {
             case 1:
-                int intrinsicHeight = xrb.i3.getIntrinsicHeight();
-                xrb.i3.setBounds(0, 0, getMeasuredWidth(), intrinsicHeight);
-                xrb.i3.draw(canvas);
-                canvas.drawRect(0.0f, intrinsicHeight, getMeasuredWidth(), getMeasuredHeight(), xrb.j2);
+                int intrinsicHeight = ctb.i3.getIntrinsicHeight();
+                ctb.i3.setBounds(0, 0, getMeasuredWidth(), intrinsicHeight);
+                ctb.i3.draw(canvas);
+                canvas.drawRect(0.0f, intrinsicHeight, getMeasuredWidth(), getMeasuredHeight(), ctb.j2);
                 break;
             case 29:
-                int intrinsicHeight2 = xrb.i3.getIntrinsicHeight();
-                xrb.i3.setBounds(0, 0, getMeasuredWidth(), intrinsicHeight2);
-                xrb.i3.draw(canvas);
-                canvas.drawRect(0.0f, intrinsicHeight2, getMeasuredWidth(), getMeasuredHeight(), xrb.j2);
+                int intrinsicHeight2 = ctb.i3.getIntrinsicHeight();
+                ctb.i3.setBounds(0, 0, getMeasuredWidth(), intrinsicHeight2);
+                ctb.i3.draw(canvas);
+                canvas.drawRect(0.0f, intrinsicHeight2, getMeasuredWidth(), getMeasuredHeight(), ctb.j2);
                 break;
             default:
                 super.onDraw(canvas);
@@ -152,16 +152,16 @@ public final class b6 extends FrameLayout {
                 super.onMeasure(i, i2);
                 break;
             case 2:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.M(50.0f), TLObject.FLAG_30));
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(50.0f), TLObject.FLAG_30));
                 break;
             case 3:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.M(50.0f), TLObject.FLAG_30));
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(50.0f), TLObject.FLAG_30));
                 break;
             case 4:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i), hl.M(325.0f)), View.MeasureSpec.getMode(i)), i2);
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i), gl.M(325.0f)), View.MeasureSpec.getMode(i)), i2);
                 break;
             case 6:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hl.M(58.0f), TLObject.FLAG_30));
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(58.0f), TLObject.FLAG_30));
                 break;
             case 7:
                 super.onMeasure(i, i2);
@@ -176,16 +176,16 @@ public final class b6 extends FrameLayout {
                 super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_30));
                 break;
             case 11:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hl.M(12.0f), TLObject.FLAG_30));
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(12.0f), TLObject.FLAG_30));
                 break;
             case 12:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.M(86.0f), TLObject.FLAG_30));
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(86.0f), TLObject.FLAG_30));
                 break;
             case 13:
                 setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
                 break;
             case 16:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hl.M(120.0f), TLObject.FLAG_30));
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(120.0f), TLObject.FLAG_30));
                 break;
             case 20:
                 super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
@@ -224,20 +224,20 @@ public final class b6 extends FrameLayout {
     public b6(int i, Context context, String str) {
         super(context);
         this.a = (byte) 21;
-        setPadding(0, hl.M(7.0f), 0, hl.M(7.0f));
-        ImageView k = se4.k(context, i);
+        setPadding(0, gl.M(7.0f), 0, gl.M(7.0f));
+        ImageView k = of4.k(context, i);
         k.setScaleType(ImageView.ScaleType.CENTER);
-        int i2 = xrb.j5;
-        vsb.s(k, i2, null, PorterDuff.Mode.MULTIPLY);
-        boolean z = xd6.a0;
-        addView(k, rwe.d(24, 24.0f, (z ? 5 : 3) | 16, z ? 0.0f : 22.0f, 0.0f, z ? 22.0f : 0.0f, 0.0f));
+        int i2 = ctb.j5;
+        aub.s(k, i2, null, PorterDuff.Mode.MULTIPLY);
+        boolean z = ve6.a0;
+        addView(k, uxe.d(24, 24.0f, (z ? 5 : 3) | 16, z ? 0.0f : 22.0f, 0.0f, z ? 22.0f : 0.0f, 0.0f));
         TextView textView = new TextView(context);
-        vsb.X(textView, i2, null);
+        aub.X(textView, i2, null);
         textView.setTextSize(1, 14.0f);
-        textView.setGravity(xd6.a0 ? 5 : 3);
+        textView.setGravity(ve6.a0 ? 5 : 3);
         textView.setText(str);
-        boolean z2 = xd6.a0;
-        addView(textView, rwe.d(-1, -2.0f, 23, z2 ? 0.0f : 61.0f, 0.0f, z2 ? 61.0f : 0.0f, 0.0f));
+        boolean z2 = ve6.a0;
+        addView(textView, uxe.d(-1, -2.0f, 23, z2 ? 0.0f : 61.0f, 0.0f, z2 ? 61.0f : 0.0f, 0.0f));
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */

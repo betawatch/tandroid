@@ -1,51 +1,90 @@
 // default package
 
-import android.content.Context;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
+import android.os.Build;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class s52 extends r7 {
-    public final /* synthetic */ byte A0;
-    public final /* synthetic */ Object B0;
+public final /* synthetic */ class s52 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ChatAttachAlertPhotoLayout b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ s52(FrameLayout frameLayout, Context context, r6 r6Var, trb trbVar, byte b) {
-        super(context, r6Var, 0, 0, false, trbVar);
-        this.A0 = b;
-        this.B0 = frameLayout;
+    public /* synthetic */ s52(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, byte b) {
+        this.a = b;
+        this.b = chatAttachAlertPhotoLayout;
     }
 
-    @Override // r7, android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        byte b = this.A0;
-        Object obj = this.B0;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.b;
         switch (b) {
             case 0:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setText(((ChatAttachAlertPhotoLayout) obj).y.getText());
+                boolean z = ChatAttachAlertPhotoLayout.J1;
+                chatAttachAlertPhotoLayout.N.setVisibility(8);
                 break;
             case 1:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setText(((j62) obj).y.getText());
+                boolean z2 = ChatAttachAlertPhotoLayout.J1;
+                chatAttachAlertPhotoLayout.M0(false);
+                chatAttachAlertPhotoLayout.z0 = null;
                 break;
             case 2:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setText(((cv4) obj).E.getText());
+                boolean z3 = ChatAttachAlertPhotoLayout.J1;
+                chatAttachAlertPhotoLayout.M0(false);
+                chatAttachAlertPhotoLayout.z0 = null;
                 break;
+            case 3:
+                boolean z4 = ChatAttachAlertPhotoLayout.J1;
+                chatAttachAlertPhotoLayout.S.f();
+                break;
+            case 4:
+                boolean z5 = ChatAttachAlertPhotoLayout.J1;
+                chatAttachAlertPhotoLayout.g0();
+                break;
+            case 5:
+                boolean z6 = ChatAttachAlertPhotoLayout.J1;
+                kqa kqaVar = chatAttachAlertPhotoLayout.d.h2;
+                ActionBarPopupWindow$ActionBarPopupWindowLayout popupLayout = chatAttachAlertPhotoLayout.N.getPopupLayout();
+                tqa menuOverlay = kqaVar.getMenuOverlay();
+                if (menuOverlay != null && kqaVar.c.a[0] != null && kqaVar.getTitlesAlpha() > 0.0f) {
+                    if (!menuOverlay.e(kqaVar) || !menuOverlay.I) {
+                        menuOverlay.f(kqaVar, null, popupLayout);
+                        break;
+                    } else {
+                        menuOverlay.a(true);
+                        break;
+                    }
+                }
+                break;
+            case 6:
+                boolean z7 = ChatAttachAlertPhotoLayout.J1;
+                j22 j22Var = chatAttachAlertPhotoLayout.d;
+                if (qr.b(j22Var.k1.getParentActivity(), "android.permission.CAMERA") == 0) {
+                    chatAttachAlertPhotoLayout.B0();
+                    break;
+                } else {
+                    try {
+                        j22Var.k1.getParentActivity().requestPermissions(new String[]{"android.permission.CAMERA"}, 18);
+                        break;
+                    } catch (Exception unused) {
+                        return;
+                    }
+                }
             default:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setText(((nub) obj).h.getText());
-                break;
+                boolean z8 = ChatAttachAlertPhotoLayout.J1;
+                try {
+                    int i = Build.VERSION.SDK_INT;
+                    j22 j22Var2 = chatAttachAlertPhotoLayout.d;
+                    if (i >= 33) {
+                        j22Var2.k1.getParentActivity().requestPermissions(new String[]{"android.permission.READ_MEDIA_VIDEO", "android.permission.READ_MEDIA_IMAGES"}, 4);
+                    } else {
+                        j22Var2.k1.getParentActivity().requestPermissions(new String[]{"android.permission.READ_EXTERNAL_STORAGE"}, 4);
+                    }
+                    break;
+                } catch (Exception unused2) {
+                    return;
+                }
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public s52(nub nubVar, Context context, r6 r6Var) {
-        super(context, r6Var, 0);
-        this.A0 = (byte) 3;
-        this.B0 = nubVar;
     }
 }

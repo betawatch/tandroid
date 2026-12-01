@@ -1,262 +1,134 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ProxyListActivity;
+import android.net.Uri;
+import android.os.Looper;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class w09 extends FrameLayout implements qrb {
-    public final TextView a;
-    public final TextView b;
-    public final ImageView c;
-    public pia d;
-    public Drawable e;
-    public final yg2 f;
-    public boolean h;
-    public boolean n;
-    public int r;
-    public final /* synthetic */ ProxyListActivity s;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class w09 extends ch0 {
+    public final l83 i;
+    public final d38 j;
+    public final xs3 k;
+    public final qcf l;
+    public final int m;
+    public final kq4 n;
+    public boolean o = true;
+    public long p = -9223372036854775807L;
+    public boolean q;
+    public boolean r;
+    public boolean s;
+    public y7c t;
+    public jw6 u;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public w09(ProxyListActivity proxyListActivity, Context context) {
-        super(context);
-        this.s = proxyListActivity;
-        TextView textView = new TextView(context);
-        this.a = textView;
-        vsb.X(textView, xrb.G6, null);
-        tn8.w(textView, 1, 16.0f, 1, 1);
-        textView.setSingleLine(true);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        textView.setGravity((xd6.a0 ? 5 : 3) | 16);
-        boolean z = xd6.a0;
-        addView(textView, rwe.d(-2, -2.0f, (z ? 5 : 3) | 48, z ? 56 : 21, 10.0f, z ? 21 : 56, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        textView2.setTextSize(1, 13.0f);
-        textView2.setGravity(xd6.a0 ? 5 : 3);
-        textView2.setLines(1);
-        textView2.setMaxLines(1);
-        textView2.setSingleLine(true);
-        textView2.setCompoundDrawablePadding(hl.M(6.0f));
-        textView2.setEllipsize(truncateAt);
-        textView2.setPadding(0, 0, 0, 0);
-        boolean z2 = xd6.a0;
-        addView(textView2, rwe.d(-2, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 56 : 21, 35.0f, z2 ? 21 : 56, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.c = imageView;
-        imageView.setImageResource(R.drawable.msg_info);
-        vsb.s(imageView, xrb.A6, null, PorterDuff.Mode.MULTIPLY);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setContentDescription(xd6.M0(2131751292, null));
-        addView(imageView, rwe.d(48, 48.0f, (xd6.a0 ? 3 : 5) | 48, 8.0f, 8.0f, 8.0f, 0.0f));
-        imageView.setOnClickListener(new cr8(this, (byte) 4));
-        yg2 yg2Var = new yg2(21, null, context);
-        this.f = yg2Var;
-        yg2Var.b(xrb.i7, xrb.g7, xrb.k7);
-        yg2Var.setDrawBackgroundAsArc(14);
-        yg2Var.setVisibility(8);
-        addView(yg2Var, rwe.d(24, 24.0f, (xd6.a0 ? 5 : 3) | 16, 16.0f, 0.0f, 8.0f, 0.0f));
-        setWillNotDraw(false);
+    public w09(jw6 jw6Var, l83 l83Var, d38 d38Var, xs3 xs3Var, qcf qcfVar, int i, kq4 kq4Var) {
+        this.u = jw6Var;
+        this.i = l83Var;
+        this.j = d38Var;
+        this.k = xs3Var;
+        this.l = qcfVar;
+        this.m = i;
+        this.n = kq4Var;
     }
 
-    public final void a(boolean z, boolean z2) {
-        if (this.n == z && z2) {
+    @Override // ch0
+    public final boolean a(jw6 jw6Var) {
+        ew6 ew6Var = i().b;
+        ew6Var.getClass();
+        ew6 ew6Var2 = jw6Var.b;
+        return ew6Var2 != null && ew6Var2.a.equals(ew6Var.a) && ew6Var2.h == ew6Var.h && Objects.equals(ew6Var2.f, ew6Var.f);
+    }
+
+    @Override // ch0
+    public final cx6 c(z27 z27Var, v07 v07Var, long j) {
+        n83 createDataSource = this.i.createDataSource();
+        y7c y7cVar = this.t;
+        if (y7cVar != null) {
+            createDataSource.addTransferListener(y7cVar);
+        }
+        ew6 ew6Var = i().b;
+        ew6Var.getClass();
+        Uri uri = ew6Var.a;
+        this.g.getClass();
+        return new u09(uri, createDataSource, new v07(this.j.b, (byte) 11), this.k, new us3(this.d.c, 0, z27Var), this.l, b(z27Var), this, v07Var, ew6Var.f, this.m, this.n, jhc.T(ew6Var.h), null);
+    }
+
+    @Override // ch0
+    public final synchronized jw6 i() {
+        return this.u;
+    }
+
+    @Override // ch0
+    public final void m(y7c y7cVar) {
+        this.t = y7cVar;
+        Looper myLooper = Looper.myLooper();
+        myLooper.getClass();
+        wk8 wk8Var = this.g;
+        wk8Var.getClass();
+        xs3 xs3Var = this.k;
+        xs3Var.w(myLooper, wk8Var);
+        xs3Var.a();
+        u();
+    }
+
+    @Override // ch0
+    public final void o(cx6 cx6Var) {
+        u09 u09Var = (u09) cx6Var;
+        if (u09Var.P) {
+            for (rx9 rx9Var : u09Var.M) {
+                rx9Var.l();
+                rs3 rs3Var = rx9Var.h;
+                if (rs3Var != null) {
+                    rs3Var.c(rx9Var.e);
+                    rx9Var.h = null;
+                    rx9Var.g = null;
+                }
+            }
+        }
+        u09Var.y.g0(u09Var);
+        u09Var.I.removeCallbacksAndMessages(null);
+        u09Var.J = null;
+        u09Var.k0 = true;
+    }
+
+    @Override // ch0
+    public final void q() {
+        this.k.release();
+    }
+
+    @Override // ch0
+    public final synchronized void t(jw6 jw6Var) {
+        this.u = jw6Var;
+    }
+
+    public final void u() {
+        long j = this.p;
+        boolean z = this.q;
+        boolean z2 = this.r;
+        jw6 i = i();
+        cxb fraVar = new fra(-9223372036854775807L, -9223372036854775807L, j, j, 0L, 0L, z, false, false, null, i, z2 ? i.c : null);
+        if (this.o) {
+            fraVar = new jl6(fraVar, (byte) 1);
+        }
+        n(fraVar);
+    }
+
+    public final void v(long j, t3a t3aVar, boolean z) {
+        if (this.s && t3aVar.d()) {
             return;
         }
-        this.n = z;
-        float M = xd6.a0 ? -hl.M(32.0f) : hl.M(32.0f);
-        float f = 0.0f;
-        float f2 = 1.0f;
-        if (z2) {
-            if (z) {
-                f2 = 0.0f;
-                f = 1.0f;
-            }
-            ValueAnimator duration = ValueAnimator.ofFloat(f2, f).setDuration(200L);
-            duration.setInterpolator(v43.f);
-            duration.addUpdateListener(new sm1(this, M, (byte) 7));
-            duration.addListener(new jg4((byte) 26, this, z));
-            duration.start();
+        this.s = !t3aVar.d();
+        if (j == -9223372036854775807L) {
+            j = this.p;
+        }
+        boolean c = t3aVar.c();
+        if (!this.o && this.p == j && this.q == c && this.r == z) {
             return;
         }
-        if (!z) {
-            M = 0.0f;
-        }
-        this.a.setTranslationX(M);
-        this.b.setTranslationX(M);
-        ImageView imageView = this.c;
-        imageView.setTranslationX(M);
-        boolean z3 = xd6.a0;
-        int M2 = hl.M(32.0f);
-        if (!z3) {
-            M2 = -M2;
-        }
-        yg2 yg2Var = this.f;
-        yg2Var.setTranslationX(M2 + M);
-        imageView.setVisibility(z ? 8 : 0);
-        imageView.setAlpha(1.0f);
-        imageView.setScaleX(1.0f);
-        imageView.setScaleY(1.0f);
-        yg2Var.setVisibility(z ? 0 : 8);
-        yg2Var.setAlpha(1.0f);
-        yg2Var.setScaleX(1.0f);
-        yg2Var.setScaleY(1.0f);
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:12:0x00e7  */
-    /* JADX WARN: Removed duplicated region for block: B:15:? A[RETURN, SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b() {
-        int i;
-        Drawable drawable;
-        pia piaVar = qia.x1;
-        pia piaVar2 = this.d;
-        TextView textView = this.b;
-        if (piaVar == piaVar2) {
-            ProxyListActivity proxyListActivity = this.s;
-            if (proxyListActivity.d) {
-                int i2 = proxyListActivity.c;
-                if (i2 == 3 || i2 == 5) {
-                    i = xrb.s6;
-                    if (piaVar2.b != 0) {
-                        textView.setText(xd6.M0(2131751769, null) + ", " + xd6.a0("Ping", null, 2131746955, Long.valueOf(this.d.b)));
-                    } else {
-                        textView.setText(xd6.M0(2131751769, null));
-                    }
-                    pia piaVar3 = this.d;
-                    if (!piaVar3.c && !piaVar3.d) {
-                        piaVar3.e = 0L;
-                    }
-                } else {
-                    i = xrb.z6;
-                    textView.setText(xd6.M0(2131751766, null));
-                }
-                this.r = xrb.w0(null, i, false);
-                textView.setTag(Integer.valueOf(i));
-                textView.setTextColor(this.r);
-                drawable = this.e;
-                if (drawable == null) {
-                    drawable.setColorFilter(new PorterDuffColorFilter(this.r, PorterDuff.Mode.MULTIPLY));
-                    return;
-                }
-                return;
-            }
-        }
-        if (piaVar2.c) {
-            textView.setText(xd6.M0(2131752098, null));
-            i = xrb.z6;
-        } else if (piaVar2.d) {
-            if (piaVar2.b != 0) {
-                textView.setText(xd6.M0(2131753746, null) + ", " + xd6.a0("Ping", null, 2131746955, Long.valueOf(this.d.b)));
-            } else {
-                textView.setText(xd6.M0(2131753746, null));
-            }
-            i = xrb.w6;
-        } else {
-            textView.setText(xd6.M0(2131743560, null));
-            i = xrb.p7;
-        }
-        this.r = xrb.w0(null, i, false);
-        textView.setTag(Integer.valueOf(i));
-        textView.setTextColor(this.r);
-        drawable = this.e;
-        if (drawable == null) {
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        b();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        canvas.drawLine(xd6.a0 ? 0.0f : hl.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (xd6.a0 ? hl.M(20.0f) : 0), getMeasuredHeight() - 1, xrb.j0);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), tn8.E(64.0f, 1, TLObject.FLAG_30));
-    }
-
-    public void setChecked(boolean z) {
-        TextView textView = this.b;
-        if (!z) {
-            textView.setCompoundDrawablesWithIntrinsicBounds((Drawable) null, (Drawable) null, (Drawable) null, (Drawable) null);
-            return;
-        }
-        Drawable drawable = this.e;
-        if (drawable == null) {
-            drawable = getResources().getDrawable(R.drawable.proxy_check).mutate();
-            this.e = drawable;
-        }
-        if (drawable != null) {
-            drawable.setColorFilter(new PorterDuffColorFilter(this.r, PorterDuff.Mode.MULTIPLY));
-        }
-        boolean z2 = xd6.a0;
-        Drawable drawable2 = this.e;
-        if (z2) {
-            textView.setCompoundDrawablesWithIntrinsicBounds((Drawable) null, (Drawable) null, drawable2, (Drawable) null);
-        } else {
-            textView.setCompoundDrawablesWithIntrinsicBounds(drawable2, (Drawable) null, (Drawable) null, (Drawable) null);
-        }
-    }
-
-    public void setProxy(pia piaVar) {
-        String str;
-        y09 y09Var = piaVar.a;
-        if (y09Var.a == 3) {
-            str = b00.k(new StringBuilder(), y09Var.b, " (WEB)");
-        } else {
-            str = y09Var.b + ":" + piaVar.a.c;
-        }
-        this.a.setText(str);
-        this.d = piaVar;
-    }
-
-    public void setValue(CharSequence charSequence) {
-        this.b.setText(charSequence);
-    }
-
-    @Override // qrb
-    public final void updateColors() {
-        int w0;
-        TextView textView = this.b;
-        if (textView != null) {
-            try {
-                if (!(textView.getTag() instanceof Integer) || (w0 = xrb.w0(null, ((Integer) textView.getTag()).intValue(), false)) == this.r) {
-                    return;
-                }
-                this.r = w0;
-                textView.setTextColor(w0);
-                Drawable drawable = this.e;
-                if (drawable != null) {
-                    drawable.setColorFilter(new PorterDuffColorFilter(this.r, PorterDuff.Mode.MULTIPLY));
-                }
-            } catch (Exception e) {
-                ed4.g(e, true);
-            }
-        }
-    }
-
-    @Override // qrb
-    public final void addColorKeys(HashSet hashSet) {
+        this.p = j;
+        this.q = c;
+        this.r = z;
+        this.o = false;
+        u();
     }
 }

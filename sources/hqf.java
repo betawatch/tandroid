@@ -1,31 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class hqf {
-    public static final hqf e = new hqf(new int[0], new Object[0], false);
-    public final int[] a;
-    public final Object[] b;
-    public int c = -1;
-    public boolean d;
+public final class hqf implements kqf {
+    public final kqf[] a;
 
-    public hqf(int[] iArr, Object[] objArr, boolean z) {
-        this.a = iArr;
-        this.b = objArr;
-        this.d = z;
+    public hqf(kqf... kqfVarArr) {
+        this.a = kqfVarArr;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // kqf
+    public final zqf zzb(Class cls) {
+        for (int i = 0; i < 2; i++) {
+            kqf kqfVar = this.a[i];
+            if (kqfVar.zzc(cls)) {
+                return kqfVar.zzb(cls);
+            }
         }
-        if (obj == null || !(obj instanceof hqf)) {
-            return false;
-        }
-        return true;
+        kic.f("No factory is available for message type: ".concat(cls.getName()));
+        return null;
     }
 
-    public final int hashCode() {
-        return 506991;
+    @Override // kqf
+    public final boolean zzc(Class cls) {
+        for (int i = 0; i < 2; i++) {
+            if (this.a[i].zzc(cls)) {
+                return true;
+            }
+        }
+        return false;
     }
 }

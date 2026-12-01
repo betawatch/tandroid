@@ -1,23 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class de1 extends lib implements Comparable {
-    public long s;
+import android.database.ContentObserver;
+import android.os.Handler;
 
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        de1 de1Var = (de1) obj;
-        if (isEndOfStream() != de1Var.isEndOfStream()) {
-            return isEndOfStream() ? 1 : -1;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class de1 extends ContentObserver {
+    public final /* synthetic */ byte a;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ de1(Handler handler, byte b) {
+        super(handler);
+        this.a = b;
+    }
+
+    @Override // android.database.ContentObserver
+    public final void onChange(boolean z) {
+        switch (this.a) {
+            case 0:
+                fo.C(fo.g());
+                break;
+            default:
+                xrf.e.set(true);
+                break;
         }
-        long j = this.e - de1Var.e;
-        if (j == 0) {
-            j = this.s - de1Var.s;
-            if (j == 0) {
-                return 0;
-            }
-        }
-        return j > 0 ? 1 : -1;
     }
 }

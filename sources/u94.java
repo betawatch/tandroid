@@ -1,112 +1,60 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
+import android.view.KeyEvent;
 import android.view.View;
-import android.widget.FrameLayout;
 import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class u94 extends FrameLayout {
-    public final de0 a;
-    public final g35 b;
-    public final int c;
-    public final /* synthetic */ x94 d;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class u94 implements TextView.OnEditorActionListener {
+    public final /* synthetic */ t94 a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ a87 c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ hd[] e;
+    public final /* synthetic */ View f;
+    public final /* synthetic */ x94 g;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public u94(x94 x94Var, Context context) {
-        super(context);
-        this.d = x94Var;
-        g35 g35Var = new g35();
-        this.b = g35Var;
-        boolean z = x94Var.f;
-        trb trbVar = x94Var.a;
-        if (!z) {
-            this.c = hl.M(150.0f);
-            de0 de0Var = new de0(context);
-            this.a = de0Var;
-            de0Var.setRoundRadius((int) (hl.M(65.0f) / 2.0f));
-            addView(de0Var, rwe.d(65, 65.0f, 1, 0.0f, 32.0f, 0.0f, 0.0f));
-            TLRPC.User f = wec.h(wec.t0).f();
-            rb0 rb0Var = new rb0((trb) null);
-            rb0Var.q(f);
-            de0Var.getImageReceiver().U(f, rb0Var, null);
-            TextView textView = new TextView(context);
-            ls2.s(textView, 1, 20.0f);
-            tn8.x(textView, xrb.G6, trbVar, null, 2131743452);
-            addView(textView, rwe.d(-2, -2.0f, 1, 0.0f, 111.0f, 0.0f, 0.0f));
-            g35Var.m = true;
-            g35Var.a = true;
-            g35Var.d(xrb.w0(null, xrb.Dk, false), xrb.w0(null, xrb.Ck, false), 0, 0);
-            Paint.Style style = Paint.Style.STROKE;
-            Paint paint = g35Var.c;
-            paint.setStyle(style);
-            paint.setStrokeCap(Paint.Cap.ROUND);
-            paint.setStrokeWidth(hl.O(3.3f));
-            return;
-        }
-        if (z) {
-            vb vbVar = new vb(context, (byte) 2);
-            addView(vbVar, rwe.e(-1, lq7.T2, 55));
-            t94 t94Var = new t94(context, 1, 1, (byte) 0);
-            t94Var.setStarParticlesView(vbVar);
-            Bitmap createBitmap = Bitmap.createBitmap(50, 50, Bitmap.Config.ARGB_8888);
-            Canvas canvas = new Canvas(createBitmap);
-            int i = xrb.Dk;
-            canvas.drawColor(fn2.f(0.5f, xrb.v0(i, trbVar), xrb.v0(xrb.h5, trbVar)));
-            t94Var.setBackgroundBitmap(createBitmap);
-            au4 au4Var = t94Var.b;
-            au4Var.z = i;
-            au4Var.A = xrb.Ck;
-            au4Var.b();
-            addView(t94Var, rwe.e(lq7.p2, lq7.p2, 1));
-            t94Var.m(100L);
-            TextView textView2 = new TextView(context);
-            textView2.setTextSize(1, 20.0f);
-            textView2.setTypeface(hl.o());
-            tn8.x(textView2, xrb.G6, trbVar, null, 2131743897);
-            textView2.setGravity(17);
-            addView(textView2, rwe.d(-2, -2.0f, 1, 33.0f, 150.0f, 33.0f, 0.0f));
-            TextView textView3 = new TextView(context);
-            textView3.setTextSize(1, 14.0f);
-            tn8.x(textView3, xrb.z6, trbVar, null, 2131743893);
-            textView3.setGravity(17);
-            addView(textView3, rwe.d(-2, -2.0f, 1, 33.0f, 183.0f, 33.0f, 20.0f));
-        }
+    public u94(x94 x94Var, t94 t94Var, int i, a87 a87Var, boolean z, hd[] hdVarArr, View view) {
+        this.g = x94Var;
+        this.a = t94Var;
+        this.b = i;
+        this.c = a87Var;
+        this.d = z;
+        this.e = hdVarArr;
+        this.f = view;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        if (!this.d.f) {
-            Rect rect = hl.Q;
-            this.a.getHitRect(rect);
-            RectF rectF = hl.P;
-            rectF.set(rect);
-            rectF.inset(-hl.M(5.0f), -hl.M(5.0f));
-            g35 g35Var = this.b;
-            g35Var.c(rectF);
-            for (int i = 0; i < 7; i++) {
-                float f = (i * 51.42857f) - 90.0f;
-                float f2 = f + 5.0f;
-                canvas.drawArc(hl.P, f2, ((51.42857f + f) - 5.0f) - f2, false, g35Var.c);
-            }
+    @Override // android.widget.TextView.OnEditorActionListener
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        if (i != 6) {
+            return false;
         }
-        super.dispatchDraw(canvas);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3 = this.c;
-        if (i3 > 0) {
-            i2 = View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30);
+        t94 t94Var = this.a;
+        if (t94Var.getText().toString().length() > this.b) {
+            gl.A3(t94Var);
+            return true;
         }
-        super.onMeasure(i, i2);
+        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
+        CharSequence[] charSequenceArr = {t94Var.getText()};
+        x94 x94Var = this.g;
+        tL_textWithEntities.entities = ov6.d0(x94Var.a).Y(charSequenceArr, true, true);
+        CharSequence charSequence = charSequenceArr[0];
+        tL_textWithEntities.text = charSequence == null ? "" : charSequence.toString();
+        x94Var.a(this.c, tL_textWithEntities, this.d);
+        hd[] hdVarArr = this.e;
+        hd hdVar = hdVarArr[0];
+        if (hdVar != null) {
+            hdVar.dismiss();
+        }
+        if (hdVarArr[0] == x94.i) {
+            x94.i = null;
+        }
+        View view = this.f;
+        if (view != null) {
+            view.requestFocus();
+        }
+        return true;
     }
 }

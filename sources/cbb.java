@@ -1,481 +1,632 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Point;
-import android.graphics.RectF;
-import android.graphics.drawable.GradientDrawable;
-import android.text.SpannableStringBuilder;
-import android.text.style.CharacterStyle;
-import android.text.style.URLSpan;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.OverScroller;
-import androidx.core.widget.NestedScrollView;
-import java.lang.reflect.Field;
+import android.content.Intent;
+import android.text.TextUtils;
+import android.util.LongSparseArray;
+import android.webkit.MimeTypeMap;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.messenger.MediaController;
 import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_bots;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.Stories.recorder.StoryUploadingService;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes3.dex */
-public class cbb extends NestedScrollView implements iw5 {
-    public final hqb W;
-    public final pta a0;
-    public final bbb b0;
-    public boolean c0;
-    public float d0;
-    public float e0;
-    public float f0;
-    public float g0;
-    public float h0;
-    public float i0;
-    public float j0;
-    public final OverScroller k0;
-    public boolean l0;
-    public int m0;
-    public int n0;
-    public int o0;
-    public int p0;
-    public int q0;
-    public final FrameLayout r0;
-    public boolean s0;
-    public boolean t0;
-    public int u0;
-    public boolean v0;
-    public boolean w0;
+public final class cbb implements jr7 {
+    public long E;
+    public a87 F;
+    public sjc G;
+    public boolean H;
+    public boolean I;
+    public boolean J;
+    public final long K;
+    public a87 L;
+    public TL_bots.botPreviewMedia M;
+    public final /* synthetic */ dbb N;
+    public final boolean b;
+    public final cdb c;
+    public boolean d;
+    public String e;
+    public final String f;
+    public float h;
+    public float n;
+    public float r;
+    public boolean s;
+    public boolean w;
+    public int x;
+    public long y = -1;
+    public final long a = Utilities.b.nextLong();
 
-    public cbb(Context context, j63 j63Var) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.q0 = -1;
-        new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0, fn2.o(-16777216, 51)});
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.r0 = frameLayout;
-        setClipChildren(false);
-        setOverScrollMode(2);
-        lq7.i(this);
-        bbb bbbVar = new bbb(this, getContext());
-        this.b0 = bbbVar;
-        hqb hqbVar = new hqb(bbbVar, j63Var);
-        this.W = hqbVar;
-        hqbVar.h0 = false;
-        frameLayout.addView(bbbVar, -1, -2);
-        addView(frameLayout, new ViewGroup.LayoutParams(-1, -2));
-        paint.setColor(-16777216);
-        setFadingEdgeLength(hl.M(12.0f));
-        setVerticalFadingEdgeEnabled(true);
-        setWillNotDraw(false);
-        pta ptaVar = new pta((Object) bbbVar, (wl4) pta.p, 0.0f);
-        this.a0 = ptaVar;
-        ptaVar.m.b(100.0f);
-        ptaVar.f(1.0f);
-        ptaVar.b(new h10(this, (byte) 18));
-        ptaVar.m.a(1.0f);
-        try {
-            NestedScrollView.class.getDeclaredMethod("a", null).setAccessible(true);
-        } catch (Exception e) {
-            ed4.g(e, true);
+    public cbb(dbb dbbVar, cdb cdbVar) {
+        this.N = dbbVar;
+        this.c = cdbVar;
+        this.b = cdbVar.g;
+        File file = cdbVar.N0;
+        if (file != null) {
+            this.f = file.getAbsolutePath();
         }
-        try {
-            Field declaredField = NestedScrollView.class.getDeclaredField("d");
-            declaredField.setAccessible(true);
-            this.k0 = (OverScroller) declaredField.get(this);
-        } catch (Exception e2) {
-            this.k0 = null;
-            ed4.g(e2, true);
+        boolean z = cdbVar.w;
+        this.I = z;
+        this.J = z;
+        long j = cdbVar.J0;
+        if (j != 0) {
+            this.K = j;
+            return;
+        }
+        if (cdbVar.g) {
+            this.K = cdbVar.e;
+            return;
+        }
+        TLRPC.InputPeer inputPeer = cdbVar.v0;
+        if (inputPeer == null || (inputPeer instanceof TLRPC.TL_inputPeerSelf)) {
+            this.K = bgc.h(dbbVar.a).n;
+        } else {
+            this.K = bh3.m(inputPeer);
         }
     }
 
-    @Override // androidx.core.widget.NestedScrollView
-    public final boolean A(int i, int i2) {
-        if (i2 == 0) {
-            this.a0.d();
-            this.c0 = true;
-            this.d0 = this.b0.getTranslationY();
+    public final void a() {
+        dbb dbbVar = this.N;
+        int i = dbbVar.a;
+        boolean z = this.J;
+        cdb cdbVar = this.c;
+        if (z) {
+            dbbVar.w.b(cdbVar);
+            ((ArrayList) dbbVar.b.f(this.K)).remove(this);
         }
-        return true;
+        this.w = true;
+        if (cdbVar.D()) {
+            MediaController.z().d(this.F);
+        }
+        vd4.H(i).b(this.e, false);
+        if (this.x >= 0) {
+            ConnectionsManager.getInstance(i).cancelRequest(this.x, true);
+        }
+        b();
     }
 
-    @Override // androidx.core.widget.NestedScrollView
-    public final void C(int i) {
-        OverScroller overScroller;
-        if (this.c0 && i == 0) {
-            this.c0 = false;
-            if (this.d0 == 0.0f || (overScroller = this.k0) == null || !overScroller.isFinished()) {
-                return;
+    public final void b() {
+        LongSparseArray longSparseArray;
+        vr0 vr0Var;
+        LongSparseArray longSparseArray2;
+        LongSparseArray longSparseArray3;
+        vr0 vr0Var2;
+        LongSparseArray longSparseArray4;
+        HashMap hashMap;
+        ArrayList arrayList;
+        dbb dbbVar = this.N;
+        int i = dbbVar.a;
+        nr7.f(i).n(this, nr7.U1);
+        nr7.f(i).n(this, nr7.V1);
+        nr7.f(i).n(this, nr7.W1);
+        nr7.f(i).n(this, nr7.c2);
+        nr7.f(i).n(this, nr7.a2);
+        nr7.f(i).n(this, nr7.b2);
+        boolean z = this.J;
+        long j = this.K;
+        if (!z && (arrayList = (ArrayList) dbbVar.b.f(j)) != null) {
+            arrayList.remove(this);
+        }
+        ArrayList arrayList2 = (ArrayList) dbbVar.c.f(j);
+        if (arrayList2 != null) {
+            arrayList2.remove(this);
+            if (arrayList2.isEmpty()) {
+                dbbVar.d = 0;
+            } else {
+                dbbVar.d++;
             }
-            K(this.f0);
         }
+        boolean z2 = this.b;
+        cdb cdbVar = this.c;
+        if (z2 && (hashMap = (HashMap) dbbVar.e.f(j)) != null) {
+            hashMap.remove(Integer.valueOf(cdbVar.f));
+        }
+        if (this.M != null) {
+            wab z3 = dbbVar.z(4, -1, this.K, false);
+            if (cdbVar == null || !cdbVar.g) {
+                if (z3 instanceof qab) {
+                    ((qab) z3).I(this.M);
+                }
+                String str = cdbVar.K0;
+                TL_bots.botPreviewMedia botpreviewmedia = this.M;
+                LongSparseArray longSparseArray5 = vr0.G;
+                if (longSparseArray5 != null && (longSparseArray2 = (LongSparseArray) longSparseArray5.get(i)) != null) {
+                    qab qabVar = (qab) longSparseArray2.get(j);
+                    int i2 = qabVar.c;
+                    ArrayList arrayList3 = qabVar.G;
+                    if (i2 == i) {
+                        if (TextUtils.equals(qabVar.E, str)) {
+                            qabVar.I(botpreviewmedia);
+                        } else if (!TextUtils.isEmpty(str) && !arrayList3.contains(str)) {
+                            arrayList3.add(str);
+                            tab tabVar = qabVar.q;
+                            gl.r(tabVar);
+                            gl.d3(tabVar);
+                        }
+                    }
+                }
+                LongSparseArray longSparseArray6 = vr0.F;
+                if (longSparseArray6 != null && (longSparseArray = (LongSparseArray) longSparseArray6.get(i)) != null && (vr0Var = (vr0) longSparseArray.get(j)) != null) {
+                    ArrayList arrayList4 = vr0Var.f;
+                    for (int i3 = 0; i3 < arrayList4.size(); i3++) {
+                        qab qabVar2 = (qab) arrayList4.get(i3);
+                        if (qabVar2.c == i && TextUtils.equals(qabVar2.E, str)) {
+                            qabVar2.I(botpreviewmedia);
+                        }
+                    }
+                }
+            } else {
+                if (z3 instanceof qab) {
+                    ((qab) z3).G(cdbVar.L0, this.M);
+                }
+                String str2 = cdbVar.K0;
+                TLRPC.InputMedia inputMedia = cdbVar.L0;
+                TL_bots.botPreviewMedia botpreviewmedia2 = this.M;
+                LongSparseArray longSparseArray7 = vr0.G;
+                if (longSparseArray7 != null && (longSparseArray4 = (LongSparseArray) longSparseArray7.get(i)) != null) {
+                    qab qabVar3 = (qab) longSparseArray4.get(j);
+                    int i4 = qabVar3.c;
+                    ArrayList arrayList5 = qabVar3.G;
+                    if (i4 == i) {
+                        if (TextUtils.equals(qabVar3.E, str2)) {
+                            qabVar3.G(inputMedia, botpreviewmedia2);
+                        } else if (!TextUtils.isEmpty(str2) && !arrayList5.contains(str2)) {
+                            arrayList5.add(str2);
+                            tab tabVar2 = qabVar3.q;
+                            gl.r(tabVar2);
+                            gl.d3(tabVar2);
+                        }
+                    }
+                }
+                LongSparseArray longSparseArray8 = vr0.F;
+                if (longSparseArray8 != null && (longSparseArray3 = (LongSparseArray) longSparseArray8.get(i)) != null && (vr0Var2 = (vr0) longSparseArray3.get(j)) != null) {
+                    ArrayList arrayList6 = vr0Var2.f;
+                    for (int i5 = 0; i5 < arrayList6.size(); i5++) {
+                        qab qabVar4 = (qab) arrayList6.get(i5);
+                        if (qabVar4.c == i && TextUtils.equals(qabVar4.E, str2)) {
+                            qabVar4.G(inputMedia, botpreviewmedia2);
+                        }
+                    }
+                }
+            }
+            this.M = null;
+        }
+        nr7.f(i).k(nr7.y5, new Object[0]);
+        if (cdbVar != null && !cdbVar.h && !this.d) {
+            cdbVar.i(false);
+            this.d = true;
+        }
+        nr7.e().k(nr7.E5, this.e);
     }
 
-    public final void D() {
-        if (this.v0) {
-            this.v0 = false;
-            float scrollY = getScrollY();
-            float f = this.b0.x;
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            ofFloat.addUpdateListener(new vab(this, scrollY, f, (byte) 0));
-            ofFloat.setDuration(250L);
-            ofFloat.setInterpolator(v43.f);
-            ofFloat.start();
-        }
-    }
-
-    public final void E(boolean z) {
-        if (!this.v0 || z) {
-            this.v0 = true;
-            float scrollY = getScrollY();
-            float f = this.b0.x;
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            ofFloat.addUpdateListener(new vab(this, scrollY, f, (byte) 1));
-            ofFloat.setDuration(250L);
-            ofFloat.setInterpolator(v43.f);
-            ofFloat.start();
-        }
-    }
-
-    public final void J() {
-        scrollTo(0, 0);
-        this.v0 = false;
-        bbb bbbVar = this.b0;
-        bbbVar.x = 0.0f;
-        bbbVar.invalidate();
-    }
-
-    public final void K(float f) {
-        pta ptaVar = this.a0;
-        if (!ptaVar.f) {
-            ptaVar.a = f;
-            ptaVar.h();
-        }
-        if (getScrollY() < hl.M(2.0f)) {
-            D();
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:32:0x0084  */
-    /* JADX WARN: Removed duplicated region for block: B:35:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Code restructure failed: missing block: B:66:0x0164, code lost:
+    
+        if (r1.isEmpty() == false) goto L70;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:128:0x0298  */
+    /* JADX WARN: Removed duplicated region for block: B:173:0x0194  */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x0078  */
+    /* JADX WARN: Removed duplicated region for block: B:56:0x0128  */
+    /* JADX WARN: Removed duplicated region for block: B:74:0x0187  */
+    /* JADX WARN: Removed duplicated region for block: B:78:0x01a8  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void L(int i, int i2) {
-        int i3;
-        SpannableStringBuilder spannableStringBuilder;
-        String str;
-        if (i != 0 && i2 != 0) {
-            bbb bbbVar = this.b0;
-            abb abbVar = bbbVar.r[0];
-            CharSequence charSequence = abbVar.n;
-            xab xabVar = abbVar.o;
-            if (xabVar != null) {
-                spannableStringBuilder = xabVar.k;
-                str = xabVar.l;
-            } else {
-                spannableStringBuilder = null;
-                str = null;
+    public final void c(TLRPC.InputFile inputFile) {
+        TLRPC.TL_inputMediaPhoto tL_inputMediaPhoto;
+        boolean z;
+        TL_stories.TL_stories_sendStory tL_stories_sendStory;
+        TL_stories.TL_stories_sendStory tL_stories_sendStory2;
+        CharSequence charSequence;
+        ArrayList arrayList;
+        TLRPC.MessageMedia messageMedia;
+        TLRPC.TL_inputMediaPhoto tL_inputMediaPhoto2;
+        int i = this.N.a;
+        if (this.w) {
+            return;
+        }
+        cdb cdbVar = this.c;
+        cdbVar.getClass();
+        ArrayList arrayList2 = cdbVar.F0;
+        byte b = 0;
+        if (cdbVar.n && !cdbVar.j && (messageMedia = cdbVar.t) != null) {
+            if (messageMedia instanceof TLRPC.TL_messageMediaDocument) {
+                TLRPC.TL_inputMediaDocument tL_inputMediaDocument = new TLRPC.TL_inputMediaDocument();
+                TLRPC.TL_inputDocument tL_inputDocument = new TLRPC.TL_inputDocument();
+                TLRPC.MessageMedia messageMedia2 = cdbVar.t;
+                TLRPC.Document document = messageMedia2.document;
+                tL_inputDocument.id = document.id;
+                tL_inputDocument.access_hash = document.access_hash;
+                tL_inputDocument.file_reference = document.file_reference;
+                tL_inputMediaDocument.id = tL_inputDocument;
+                tL_inputMediaDocument.spoiler = messageMedia2.spoiler;
+                tL_inputMediaPhoto2 = tL_inputMediaDocument;
+            } else if (messageMedia instanceof TLRPC.TL_messageMediaPhoto) {
+                TLRPC.TL_inputMediaPhoto tL_inputMediaPhoto3 = new TLRPC.TL_inputMediaPhoto();
+                TLRPC.TL_inputPhoto tL_inputPhoto = new TLRPC.TL_inputPhoto();
+                TLRPC.Photo photo = cdbVar.t.photo;
+                tL_inputPhoto.id = photo.id;
+                tL_inputPhoto.access_hash = photo.access_hash;
+                tL_inputPhoto.file_reference = photo.file_reference;
+                tL_inputMediaPhoto3.id = tL_inputPhoto;
+                tL_inputMediaPhoto2 = tL_inputMediaPhoto3;
             }
-            int hashCode = charSequence.hashCode();
-            int hashCode2 = spannableStringBuilder != null ? spannableStringBuilder.hashCode() : 0;
-            int hashCode3 = str != null ? str.hashCode() : 0;
-            Point point = hl.q;
-            boolean z = point.x > point.y;
-            if (this.m0 != hashCode || this.n0 != hashCode2 || this.o0 != hashCode3 || this.l0 != z || this.p0 != i2 || bbbVar.J) {
-                this.m0 = hashCode;
-                this.n0 = hashCode2;
-                this.o0 = hashCode3;
-                this.l0 = z;
-                this.p0 = i2;
-                bbbVar.measure(View.MeasureSpec.makeMeasureSpec(i, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(i2, TLObject.FLAG_31));
-                abb[] abbVarArr = bbbVar.r;
-                int a = abbVarArr[0].a(i2);
-                abb abbVar2 = abbVarArr[1];
-                i3 = hl.V1(bbbVar.I, a, abbVar2 != null ? abbVar2.a(i2) : 0);
-                if (i3 < 0) {
-                    ((ViewGroup.MarginLayoutParams) this.r0.getLayoutParams()).topMargin = i3;
-                    this.q0 = -1;
+            z = true;
+            tL_inputMediaPhoto = tL_inputMediaPhoto2;
+            TLRPC.InputMedia inputMedia = tL_inputMediaPhoto;
+            inputMedia = tL_inputMediaPhoto;
+            if (tL_inputMediaPhoto == null && inputFile != null) {
+                if (cdbVar.D()) {
+                    TLRPC.TL_inputMediaUploadedPhoto tL_inputMediaUploadedPhoto = new TLRPC.TL_inputMediaUploadedPhoto();
+                    tL_inputMediaUploadedPhoto.file = inputFile;
+                    MimeTypeMap singleton = MimeTypeMap.getSingleton();
+                    int lastIndexOf = this.e.lastIndexOf(46);
+                    tL_inputMediaUploadedPhoto.mime_type = singleton.getMimeTypeFromExtension(lastIndexOf != -1 ? this.e.substring(lastIndexOf + 1).toLowerCase() : "txt");
+                    ArrayList arrayList3 = cdbVar.U0;
+                    inputMedia = tL_inputMediaUploadedPhoto;
+                    if (arrayList3 != null) {
+                        if (arrayList3.isEmpty()) {
+                            ArrayList arrayList4 = cdbVar.V0;
+                            inputMedia = tL_inputMediaUploadedPhoto;
+                            if (arrayList4 != null) {
+                                inputMedia = tL_inputMediaUploadedPhoto;
+                            }
+                        }
+                        tL_inputMediaUploadedPhoto.flags |= 1;
+                        ArrayList arrayList5 = cdbVar.V0;
+                        if (arrayList5 != null) {
+                            tL_inputMediaUploadedPhoto.stickers.addAll(arrayList5);
+                        }
+                        tL_inputMediaUploadedPhoto.stickers = new ArrayList<>(cdbVar.U0);
+                        inputMedia = tL_inputMediaUploadedPhoto;
+                    }
+                } else {
+                    TLRPC.TL_inputMediaUploadedDocument tL_inputMediaUploadedDocument = new TLRPC.TL_inputMediaUploadedDocument();
+                    tL_inputMediaUploadedDocument.file = inputFile;
+                    TLRPC.TL_documentAttributeVideo tL_documentAttributeVideo = new TLRPC.TL_documentAttributeVideo();
+                    if (cdbVar.c0 != null) {
+                        int i2 = 0;
+                        while (true) {
+                            if (i2 >= cdbVar.c0.attributes.size()) {
+                                break;
+                            }
+                            if (cdbVar.c0.attributes.get(i2) instanceof TLRPC.TL_documentAttributeVideo) {
+                                tL_documentAttributeVideo = (TLRPC.TL_documentAttributeVideo) cdbVar.c0.attributes.get(i2);
+                                break;
+                            }
+                            i2++;
+                        }
+                    } else {
+                        nca.w(this.e, tL_documentAttributeVideo, null);
+                    }
+                    tL_inputMediaUploadedDocument.attributes.add(tL_documentAttributeVideo);
+                    tL_documentAttributeVideo.supports_streaming = true;
+                    int i3 = tL_documentAttributeVideo.flags;
+                    tL_documentAttributeVideo.flags = i3 | 4;
+                    tL_documentAttributeVideo.preload_prefix_size = (int) this.y;
+                    if (cdbVar.e0 >= 0) {
+                        tL_documentAttributeVideo.flags = i3 | 20;
+                        tL_documentAttributeVideo.video_start_ts = (r13 - (cdbVar.Z * cdbVar.h0)) / 1000.0d;
+                    }
+                    ArrayList arrayList6 = cdbVar.U0;
+                    if (arrayList6 != null && (!arrayList6.isEmpty() || ((arrayList = cdbVar.V0) != null && !arrayList.isEmpty()))) {
+                        tL_inputMediaUploadedDocument.flags |= 1;
+                        ArrayList<TLRPC.InputDocument> arrayList7 = new ArrayList<>(cdbVar.U0);
+                        tL_inputMediaUploadedDocument.stickers = arrayList7;
+                        ArrayList arrayList8 = cdbVar.V0;
+                        if (arrayList8 != null) {
+                            arrayList7.addAll(arrayList8);
+                        }
+                        tL_inputMediaUploadedDocument.attributes.add(new TLRPC.TL_documentAttributeHasStickers());
+                    }
+                    tL_inputMediaUploadedDocument.nosound_video = cdbVar.y == null && (cdbVar.Y || !cdbVar.K);
+                    tL_inputMediaUploadedDocument.mime_type = "video/mp4";
+                    inputMedia = tL_inputMediaUploadedDocument;
+                }
+            }
+            int f = (!bgc.h(i).p() ? fg7.s1(i).l4.s1 : fg7.s1(i).l4.r1).f();
+            long j = cdbVar.J0;
+            long j2 = this.K;
+            if (this.b) {
+                if (j != 0) {
+                    TL_bots.addPreviewMedia addpreviewmedia = new TL_bots.addPreviewMedia();
+                    addpreviewmedia.bot = fg7.s1(i).o1(cdbVar.J0);
+                    addpreviewmedia.media = inputMedia;
+                    addpreviewmedia.lang_code = cdbVar.K0;
+                    tL_stories_sendStory2 = addpreviewmedia;
+                } else {
+                    TL_stories.TL_stories_sendStory tL_stories_sendStory3 = new TL_stories.TL_stories_sendStory();
+                    tL_stories_sendStory3.random_id = this.a;
+                    tL_stories_sendStory3.peer = fg7.s1(i).j1(j2);
+                    tL_stories_sendStory3.media = inputMedia;
+                    tL_stories_sendStory3.privacy_rules.addAll(arrayList2);
+                    tL_stories_sendStory3.pinned = cdbVar.G0;
+                    tL_stories_sendStory3.noforwards = !cdbVar.H0;
+                    tL_stories_sendStory3.albums = cdbVar.w0 != null ? new ArrayList<>(cdbVar.w0) : null;
+                    TLRPC.InputDocument inputDocument = cdbVar.z;
+                    if (inputDocument != null) {
+                        tL_stories_sendStory3.flags |= 512;
+                        tL_stories_sendStory3.music = inputDocument;
+                    }
+                    CharSequence charSequence2 = cdbVar.C0;
+                    if (charSequence2 != null) {
+                        tL_stories_sendStory3.flags |= 3;
+                        CharSequence[] charSequenceArr = {charSequence2};
+                        if (charSequence2.length() > f) {
+                            charSequenceArr[0] = charSequenceArr[0].subSequence(0, f);
+                        }
+                        if (fg7.s1(i).l5()) {
+                            tL_stories_sendStory3.entities = ov6.d0(i).Y(charSequenceArr, true, true);
+                        } else {
+                            tL_stories_sendStory3.entities.clear();
+                        }
+                        if (charSequenceArr[0].length() > f) {
+                            charSequenceArr[0] = charSequenceArr[0].subSequence(0, f);
+                        }
+                        tL_stories_sendStory3.caption = charSequenceArr[0].toString();
+                    }
+                    if (cdbVar.n) {
+                        tL_stories_sendStory3.flags |= 64;
+                        tL_stories_sendStory3.fwd_from_id = fg7.s1(i).m1(cdbVar.q);
+                        tL_stories_sendStory3.fwd_from_story = cdbVar.r;
+                        tL_stories_sendStory3.fwd_modified = !z;
+                    }
+                    int i4 = cdbVar.I0;
+                    if (i4 == Integer.MAX_VALUE) {
+                        tL_stories_sendStory3.pinned = true;
+                    } else {
+                        tL_stories_sendStory3.flags |= 8;
+                        tL_stories_sendStory3.period = i4;
+                    }
+                    tL_stories_sendStory = tL_stories_sendStory3;
+                    if (cdbVar.T0 != null) {
+                        for (int i5 = 0; i5 < cdbVar.T0.size(); i5++) {
+                            TL_stories.MediaArea mediaArea = ((qjc) cdbVar.T0.get(i5)).N;
+                            if (mediaArea != null) {
+                                tL_stories_sendStory3.media_areas.add(mediaArea);
+                            }
+                        }
+                        boolean isEmpty = tL_stories_sendStory3.media_areas.isEmpty();
+                        tL_stories_sendStory = tL_stories_sendStory3;
+                        if (!isEmpty) {
+                            tL_stories_sendStory3.flags |= 32;
+                            tL_stories_sendStory = tL_stories_sendStory3;
+                        }
+                    }
+                    tL_stories_sendStory2 = tL_stories_sendStory;
+                }
+            } else if (j != 0) {
+                TL_bots.editPreviewMedia editpreviewmedia = new TL_bots.editPreviewMedia();
+                editpreviewmedia.bot = fg7.s1(i).o1(cdbVar.J0);
+                editpreviewmedia.media = cdbVar.L0;
+                editpreviewmedia.new_media = inputMedia;
+                editpreviewmedia.lang_code = cdbVar.K0;
+                tL_stories_sendStory2 = editpreviewmedia;
+            } else {
+                TL_stories.TL_stories_editStory tL_stories_editStory = new TL_stories.TL_stories_editStory();
+                tL_stories_editStory.id = cdbVar.f;
+                tL_stories_editStory.peer = fg7.s1(i).j1(j2);
+                tL_stories_editStory.flags |= 16;
+                TLRPC.InputDocument inputDocument2 = cdbVar.z;
+                if (inputDocument2 != null) {
+                    tL_stories_editStory.music = inputDocument2;
+                } else {
+                    tL_stories_editStory.music = new TLRPC.TL_inputDocumentEmpty();
+                }
+                if (inputMedia != null && cdbVar.j) {
+                    tL_stories_editStory.flags |= 1;
+                    tL_stories_editStory.media = inputMedia;
+                }
+                if (cdbVar.k && (charSequence = cdbVar.C0) != null) {
+                    tL_stories_editStory.flags |= 2;
+                    CharSequence[] charSequenceArr2 = {charSequence};
+                    if (charSequence.length() > f) {
+                        charSequenceArr2[0] = charSequenceArr2[0].subSequence(0, f);
+                    }
+                    if (fg7.s1(i).l5()) {
+                        tL_stories_editStory.entities = ov6.d0(i).Y(charSequenceArr2, true, true);
+                    } else {
+                        tL_stories_editStory.entities.clear();
+                    }
+                    if (charSequenceArr2[0].length() > f) {
+                        charSequenceArr2[0] = charSequenceArr2[0].subSequence(0, f);
+                    }
+                    tL_stories_editStory.caption = charSequenceArr2[0].toString();
+                }
+                if (cdbVar.l) {
+                    tL_stories_editStory.flags |= 4;
+                    tL_stories_editStory.privacy_rules.addAll(arrayList2);
+                }
+                ArrayList arrayList9 = cdbVar.m;
+                if (arrayList9 != null) {
+                    tL_stories_editStory.media_areas.addAll(arrayList9);
+                }
+                if (cdbVar.T0 != null) {
+                    for (int i6 = 0; i6 < cdbVar.T0.size(); i6++) {
+                        TL_stories.MediaArea mediaArea2 = ((qjc) cdbVar.T0.get(i6)).N;
+                        if (mediaArea2 != null) {
+                            tL_stories_editStory.media_areas.add(mediaArea2);
+                        }
+                    }
+                }
+                boolean isEmpty2 = tL_stories_editStory.media_areas.isEmpty();
+                tL_stories_sendStory = tL_stories_editStory;
+                if (!isEmpty2) {
+                    tL_stories_editStory.flags |= 8;
+                    tL_stories_sendStory = tL_stories_editStory;
+                }
+                tL_stories_sendStory2 = tL_stories_sendStory;
+            }
+            zab zabVar = new zab(this, b);
+            boolean z2 = r11.a;
+            this.x = ConnectionsManager.getInstance(i).sendRequest(tL_stories_sendStory2, zabVar, 64);
+        }
+        tL_inputMediaPhoto = null;
+        z = false;
+        TLRPC.InputMedia inputMedia2 = tL_inputMediaPhoto;
+        inputMedia2 = tL_inputMediaPhoto;
+        if (tL_inputMediaPhoto == null) {
+            if (cdbVar.D()) {
+            }
+        }
+        int f2 = (!bgc.h(i).p() ? fg7.s1(i).l4.s1 : fg7.s1(i).l4.r1).f();
+        long j3 = cdbVar.J0;
+        long j22 = this.K;
+        if (this.b) {
+        }
+        zab zabVar2 = new zab(this, b);
+        boolean z22 = r11.a;
+        this.x = ConnectionsManager.getInstance(i).sendRequest(tL_stories_sendStory2, zabVar2, 64);
+    }
+
+    public final void d() {
+        cdb cdbVar = this.c;
+        if (cdbVar.b0) {
+            TLRPC.TL_inputFileStoryDocument tL_inputFileStoryDocument = new TLRPC.TL_inputFileStoryDocument();
+            TLRPC.Document document = this.c.c0;
+            int i = fg7.s5;
+            TLRPC.TL_inputDocument tL_inputDocument = new TLRPC.TL_inputDocument();
+            tL_inputDocument.id = document.id;
+            tL_inputDocument.access_hash = document.access_hash;
+            tL_inputDocument.file_reference = document.file_reference;
+            tL_inputFileStoryDocument.doc = tL_inputDocument;
+            c(tL_inputFileStoryDocument);
+        } else if ((cdbVar.g || (cdbVar.n && cdbVar.t != null)) && !cdbVar.j && cdbVar.o0 == null) {
+            c(null);
+            return;
+        }
+        web webVar = this.c.E0;
+        byte b = 1;
+        this.H = webVar != null && webVar.a == 1;
+        nr7.f(this.N.a).a(this, nr7.U1);
+        nr7.f(this.N.a).a(this, nr7.V1);
+        nr7.f(this.N.a).a(this, nr7.W1);
+        nr7.f(this.N.a).a(this, nr7.c2);
+        nr7.f(this.N.a).a(this, nr7.a2);
+        nr7.f(this.N.a).a(this, nr7.b2);
+        boolean D = this.c.D();
+        this.s = D;
+        if (D) {
+            TLRPC.TL_message tL_message = new TLRPC.TL_message();
+            tL_message.id = 1;
+            String absolutePath = cdb.w(this.N.a, "mp4").getAbsolutePath();
+            tL_message.attachPath = absolutePath;
+            this.e = absolutePath;
+            this.F = new a87(this.N.a, tL_message, null, false, false);
+            this.c.s(new bbb(this, b));
+        } else {
+            File w = cdb.w(this.N.a, "jpg");
+            this.e = w.getAbsolutePath();
+            Utilities.i.c(new y1b(this, w, (byte) 15));
+        }
+        Intent intent = new Intent(a.b, (Class<?>) StoryUploadingService.class);
+        intent.putExtra("path", this.e);
+        intent.putExtra("currentAccount", this.N.a);
+        try {
+            a.b.startService(intent);
+        } catch (Throwable th) {
+            ae4.g(th, true);
+        }
+    }
+
+    @Override // jr7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        dbb dbbVar = this.N;
+        int i3 = dbbVar.a;
+        if (i == nr7.a2) {
+            if (objArr[0] == this.F) {
+                this.e = (String) objArr[1];
+                e();
+                return;
+            }
+            return;
+        }
+        int i4 = nr7.b2;
+        int i5 = nr7.D5;
+        if (i == i4) {
+            if (objArr[0] == this.F) {
+                String str = (String) objArr[1];
+                long longValue = ((Long) objArr[2]).longValue();
+                long longValue2 = ((Long) objArr[3]).longValue();
+                float floatValue = ((Float) objArr[4]).floatValue();
+                this.n = floatValue;
+                this.h = (this.r * 0.7f) + (floatValue * 0.3f);
+                nr7.f(i3).k(i5, this.e, Float.valueOf(this.h));
+                if (this.y < 0 && this.n * this.E >= 1000.0f) {
+                    this.y = longValue;
+                }
+                vd4.H(i3).o(str, false, Math.max(1L, longValue), longValue2, Float.valueOf(this.n));
+                if (longValue2 <= 0 || this.y >= 0) {
                     return;
                 }
+                this.y = longValue2;
                 return;
             }
-        }
-        i3 = -1;
-        if (i3 < 0) {
-        }
-    }
-
-    @Override // androidx.core.widget.NestedScrollView, android.view.View
-    public final void computeScroll() {
-        OverScroller overScroller;
-        super.computeScroll();
-        if (this.c0 || this.d0 == 0.0f || (overScroller = this.k0) == null || !overScroller.isFinished()) {
             return;
         }
-        K(0.0f);
-    }
-
-    @Override // androidx.core.widget.NestedScrollView
-    public final boolean d(int i, int i2, int i3, int[] iArr, int[] iArr2) {
-        iArr[1] = 0;
-        if (this.c0) {
-            float f = this.d0;
-            float f2 = 0.0f;
-            if ((f > 0.0f && i2 > 0) || (f < 0.0f && i2 < 0)) {
-                float f3 = i2;
-                float f4 = f - f3;
-                if (f > 0.0f) {
-                    if (f4 < 0.0f) {
-                        this.d0 = 0.0f;
-                        iArr[1] = (int) (f3 + f4 + 0.0f);
-                    } else {
-                        this.d0 = f4;
-                        iArr[1] = i2;
-                        f2 = f4;
-                    }
-                } else if (f4 > 0.0f) {
-                    this.d0 = 0.0f;
-                    iArr[1] = (int) (f3 + f4 + 0.0f);
-                } else {
-                    this.d0 = f4;
-                    iArr[1] = i2;
-                    f2 = f4;
+        if (i == nr7.c2) {
+            if (objArr[0] == this.F) {
+                if (!this.b) {
+                    cdb cdbVar = this.c;
+                    cdbVar.w = true;
+                    TLRPC.TL_error tL_error = new TLRPC.TL_error();
+                    cdbVar.x = tL_error;
+                    tL_error.code = 400;
+                    tL_error.text = "FILE_PREPARE_FAILED";
+                    this.d = true;
+                    this.J = true;
+                    this.I = true;
+                    dbbVar.w.d(cdbVar);
                 }
-                this.b0.setTranslationY(f2);
-                this.W.v();
-                return true;
+                b();
+                return;
             }
-        }
-        return false;
-    }
-
-    @Override // androidx.core.widget.NestedScrollView, android.view.View
-    public final void draw(Canvas canvas) {
-        if (this.t0) {
             return;
         }
-        int width = getWidth();
-        int height = getHeight();
-        int scrollY = getScrollY();
-        int save = canvas.save();
-        int i = height + scrollY;
-        canvas.clipRect(0, scrollY, width, this.u0 + i);
-        canvas.clipRect(0, scrollY, width, i);
-        super.draw(canvas);
-        canvas.restoreToCount(save);
-    }
-
-    @Override // iw5
-    public final void e(RectF rectF) {
-        abb abbVar;
-        bbb bbbVar = this.b0;
-        abb[] abbVarArr = bbbVar.r;
-        if (abbVarArr == null || (abbVar = abbVarArr[0]) == null || abbVar.p == null) {
+        if (i == nr7.U1) {
+            String str2 = (String) objArr[0];
+            String str3 = this.e;
+            if (str3 == null || !str2.equals(str3)) {
+                return;
+            }
+            c((TLRPC.InputFile) objArr[1]);
             return;
         }
-        float f = bbbVar.G;
-        float V1 = (hl.V1(bbbVar.x, abbVar.m, abbVar.l) + bbbVar.H) - bbbVar.r[0].p.b();
-        float width = getWidth() - bbbVar.G;
-        int i = bbbVar.H;
-        abb abbVar2 = bbbVar.r[0];
-        rectF.set(f, V1, width, hl.V1(bbbVar.x, abbVar2.m, abbVar2.l) + i);
-        float x = bbbVar.getX() - getScrollX();
-        FrameLayout frameLayout = this.r0;
-        rectF.offset(frameLayout.getX() + x, frameLayout.getY() + (bbbVar.getY() - getScrollY()));
-    }
-
-    @Override // iw5
-    public final void f(Canvas canvas, float f) {
-        abb abbVar;
-        bbb bbbVar = this.b0;
-        abb[] abbVarArr = bbbVar.r;
-        abb[] abbVarArr2 = bbbVar.r;
-        if (abbVarArr == null || (abbVar = abbVarArr[0]) == null || abbVar.p == null) {
-            draw(canvas);
+        if (i == nr7.V1) {
+            String str4 = (String) objArr[0];
+            String str5 = this.e;
+            if (str5 == null || !str4.equals(str5)) {
+                return;
+            }
+            nr7.e().k(nr7.S4, 1, ve6.M0(2131744098, null));
+            b();
             return;
         }
-        canvas.save();
-        float x = bbbVar.getX() - getScrollX();
-        FrameLayout frameLayout = this.r0;
-        float x2 = frameLayout.getX() + x + bbbVar.G;
-        float y = frameLayout.getY() + (bbbVar.getY() - getScrollY()) + bbbVar.H;
-        abb abbVar2 = abbVarArr2[0];
-        canvas.translate(x2, (y + hl.V1(bbbVar.x, abbVar2.m, abbVar2.l)) - abbVarArr2[0].p.b());
-        xab xabVar = abbVarArr2[0].p;
-        int width = getWidth();
-        int i = bbbVar.G;
-        xabVar.a(canvas, (width - i) - i);
-        canvas.restore();
-    }
-
-    @Override // androidx.core.widget.NestedScrollView
-    public final void g(int i, int i2, int i3, int i4, int[] iArr, int i5, int[] iArr2) {
-        float f;
-        if (i4 != 0) {
-            int round = Math.round((1.0f - Math.abs((-this.d0) / this.r0.getTop())) * i4);
-            if (round != 0) {
-                boolean z = this.c0;
-                bbb bbbVar = this.b0;
-                if (z) {
-                    float f2 = this.d0 - round;
-                    this.d0 = f2;
-                    bbbVar.setTranslationY(f2);
-                } else if (!this.a0.f) {
-                    OverScroller overScroller = this.k0;
-                    float currVelocity = overScroller != null ? overScroller.getCurrVelocity() : Float.NaN;
-                    if (Float.isNaN(currVelocity)) {
-                        f = 0.0f;
-                    } else {
-                        Point point = hl.q;
-                        float min = Math.min(point.x > point.y ? 3000.0f : 5000.0f, currVelocity);
-                        round = (int) ((round * min) / currVelocity);
-                        f = min * (-this.e0);
-                    }
-                    if (round != 0) {
-                        float f3 = this.d0 - round;
-                        this.d0 = f3;
-                        bbbVar.setTranslationY(f3);
-                    }
-                    K(f);
-                }
-            }
+        if (i == nr7.W1 && ((String) objArr[0]).equals(this.e)) {
+            float min = Math.min(1.0f, ((Long) objArr[1]).longValue() / ((Long) objArr[2]).longValue());
+            this.r = min;
+            this.h = (min * 0.7f) + (this.n * 0.3f);
+            nr7.f(i3).k(i5, this.e, Float.valueOf(this.h));
         }
-        this.W.v();
     }
 
-    @Override // androidx.core.widget.NestedScrollView, android.view.View
-    public float getBottomFadingEdgeStrength() {
-        return 1.0f;
-    }
-
-    public float getMaxTop() {
-        FrameLayout frameLayout = this.r0;
-        return frameLayout.getTop() - (frameLayout.getBottom() - getMeasuredHeight());
-    }
-
-    public int getPendingMarginTopDiff() {
-        int i = this.q0;
-        if (i >= 0) {
-            return i - ((ViewGroup.MarginLayoutParams) this.r0.getLayoutParams()).topMargin;
+    public final void e() {
+        cdb cdbVar = this.c;
+        cdbVar.getClass();
+        vd4 H = vd4.H(this.N.a);
+        String str = this.e;
+        boolean z = !cdbVar.K;
+        if (this.s) {
+            sjc sjcVar = this.G;
+            r6 = Math.max(1, (int) (sjcVar != null ? sjcVar.q : 0L));
         }
-        return 0;
-    }
-
-    public float getProgressToBlackout() {
-        return Utilities.i((getScrollY() - this.b0.getTranslationY()) / Math.min(this.p0, hl.M(40.0f)), 1.0f, 0.0f);
-    }
-
-    public float getTextTop() {
-        return (this.b0.getTranslationY() + this.r0.getTop()) - getScrollY();
-    }
-
-    @Override // androidx.core.widget.NestedScrollView, android.view.View
-    public float getTopFadingEdgeStrength() {
-        return 1.0f;
-    }
-
-    @Override // androidx.core.widget.NestedScrollView
-    public final void i(int i) {
-        super.i(i);
-        this.e0 = Math.signum(i);
-        this.f0 = 0.0f;
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        super.invalidate();
-        if (getParent() != null) {
-            ((View) getParent()).invalidate();
-        }
-        this.W.v();
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x002c, code lost:
-    
-        if (r6.getY() >= (r0.getTranslationY() + (r5.r0.getTop() - getScrollY()))) goto L10;
-     */
-    @Override // androidx.core.widget.NestedScrollView, android.view.ViewGroup
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        bbb bbbVar = this.b0;
-        if (bbbVar.x == 1.0f && !this.s0) {
-            if (motionEvent.getAction() == 0) {
-            }
-            if (motionEvent.getAction() == 0) {
-                this.w0 = true;
-                invalidate();
-            } else if (this.w0 && (motionEvent.getAction() == 1 || motionEvent.getAction() == 3)) {
-                this.w0 = false;
-                invalidate();
-            }
-            return super.onInterceptTouchEvent(motionEvent);
-        }
-        if (this.w0) {
-            this.w0 = false;
-            invalidate();
-        }
-        return false;
-    }
-
-    @Override // androidx.core.widget.NestedScrollView, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        L(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
-        super.onMeasure(i, i2);
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x002c, code lost:
-    
-        if (r6.getY() >= (r0.getTranslationY() + (r5.r0.getTop() - getScrollY()))) goto L10;
-     */
-    @Override // androidx.core.widget.NestedScrollView, android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        bbb bbbVar = this.b0;
-        if (bbbVar.x == 1.0f && !this.s0) {
-            if (motionEvent.getAction() == 0) {
-            }
-            if (motionEvent.getAction() == 0) {
-                this.w0 = true;
-                invalidate();
-            } else if (this.w0 && (motionEvent.getAction() == 1 || motionEvent.getAction() == 3)) {
-                this.w0 = false;
-                invalidate();
-            }
-            return super.onTouchEvent(motionEvent);
-        }
-        if (this.w0) {
-            this.w0 = false;
-            invalidate();
-        }
-        return false;
-    }
-
-    @Override // android.view.View
-    public final void scrollBy(int i, int i2) {
-        super.scrollBy(i, i2);
-        invalidate();
-    }
-
-    @Override // iw5
-    public /* bridge */ /* synthetic */ void setScrimHidden(boolean z) {
-        se4.a(this, z);
-    }
-
-    public void F(hm hmVar) {
-    }
-
-    public void I(xab xabVar) {
-    }
-
-    public void G(CharacterStyle characterStyle, View view) {
-    }
-
-    public void H(URLSpan uRLSpan, View view, lqa lqaVar) {
+        H.i0(str, false, z, r6, cdbVar.K ? 33554432 : 16777216, true);
     }
 }

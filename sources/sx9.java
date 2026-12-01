@@ -1,40 +1,72 @@
 // default package
 
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class sx9 extends tx9 {
-    public final /* synthetic */ TLRPC.Chat b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class sx9 extends h2 {
+    public static final /* synthetic */ mi4 n;
+    public static final /* synthetic */ mi4 r;
+    public static final /* synthetic */ mi4 s;
+    public static final /* synthetic */ mi4 w;
+    public long e;
+    public long[] f;
+    public int h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sx9(String str, TLRPC.Chat chat) {
-        super(str);
-        this.b = chat;
+    static {
+        ba4 ba4Var = new ba4(sx9.class, "SampleSizeBox.java");
+        n = ba4Var.e(ba4Var.d("getSampleSize", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "long"));
+        ba4Var.e(ba4Var.d("setSampleSize", "com.coremedia.iso.boxes.SampleSizeBox", "long", "sampleSize", "void"));
+        ba4Var.e(ba4Var.d("getSampleSizeAtIndex", "com.coremedia.iso.boxes.SampleSizeBox", "int", "index", "long"));
+        r = ba4Var.e(ba4Var.d("getSampleCount", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "long"));
+        ba4Var.e(ba4Var.d("getSampleSizes", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "[J"));
+        s = ba4Var.e(ba4Var.d("setSampleSizes", "com.coremedia.iso.boxes.SampleSizeBox", "[J", "sampleSizes", "void"));
+        w = ba4Var.e(ba4Var.d("toString", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "java.lang.String"));
     }
 
-    @Override // tx9
-    public final String a() {
-        return xd6.M0(2131754814, null);
+    @Override // h2, z1
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        this.e = wve.g(byteBuffer);
+        int a = e1e.a(wve.g(byteBuffer));
+        this.h = a;
+        if (this.e == 0) {
+            this.f = new long[a];
+            for (int i = 0; i < this.h; i++) {
+                this.f[i] = wve.g(byteBuffer);
+            }
+        }
     }
 
-    @Override // tx9
-    public final String b() {
-        return this.b.title;
+    @Override // h2, z1
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        byteBuffer.putInt((int) this.e);
+        if (this.e != 0) {
+            byteBuffer.putInt(this.h);
+            return;
+        }
+        byteBuffer.putInt(this.f.length);
+        long[] jArr = this.f;
+        for (long j : jArr) {
+            byteBuffer.putInt((int) j);
+        }
     }
 
-    @Override // tx9
-    public final void c(e eVar) {
-        eVar.presentFragment(cv1.fa(-this.b.id));
+    @Override // z1
+    public final long getContentSize() {
+        return (this.e == 0 ? this.f.length << 2 : 0) + 12;
     }
 
-    @Override // tx9
-    public final void d(ImageReceiver imageReceiver) {
-        rb0 rb0Var = new rb0((trb) null);
-        TLRPC.Chat chat = this.b;
-        rb0Var.p(chat);
-        imageReceiver.U(chat, rb0Var, null);
+    public final String toString() {
+        d4d b = ba4.b(w, this, this);
+        ug9.a().getClass();
+        ug9.b(b);
+        StringBuilder sb = new StringBuilder("SampleSizeBox[sampleSize=");
+        pp1.r(ba4.b(n, this, this));
+        sb.append(this.e);
+        sb.append(";sampleCount=");
+        pp1.r(ba4.b(r, this, this));
+        return sw6.q(sb, this.e > 0 ? this.h : this.f.length, "]");
     }
 }

@@ -1,24 +1,94 @@
 // default package
 
-import android.os.SystemClock;
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-import android.text.style.UpdateAppearance;
+import android.content.SharedPreferences;
+import android.util.Log;
+import java.io.File;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.TimeUnit;
+import org.telegram.messenger.voip.OpusDred;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Dictation.DictationAsr;
+import org.telegram.ui.Dictation.DictationLid;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class qo3 extends CharacterStyle implements UpdateAppearance {
-    public long a;
+public final /* synthetic */ class qo3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ File b;
 
-    public final float a(long j) {
-        if (this.a == 0) {
-            return 0.5f;
-        }
-        return (uo3.b(Math.max(0.0f, Math.min(1.0f, (j - r0) / 300.0f))) * 0.5f) + 0.5f;
+    public /* synthetic */ qo3(File file, byte b) {
+        this.a = b;
+        this.b = file;
     }
 
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setAlpha((int) (a(SystemClock.uptimeMillis()) * textPaint.getAlpha()));
+    @Override // java.lang.Runnable
+    public final void run() {
+        int c;
+        byte b = this.a;
+        File file = this.b;
+        switch (b) {
+            case 0:
+                ExecutorService executorService = DictationLid.a;
+                SharedPreferences e1 = fg7.e1();
+                boolean z = true;
+                long[] jArr = {0};
+                try {
+                    CountDownLatch e = xo3.e();
+                    if (e != null) {
+                        try {
+                            e.await(20000L, TimeUnit.MILLISECONDS);
+                        } catch (InterruptedException unused) {
+                        }
+                    }
+                    TLRPC.TL_transcriptionModel f = xo3.f(xo3.a(), "tinylid");
+                    if (f == null && !file.exists()) {
+                        Log.d("Dictation", "tinylid: not on the server");
+                    }
+                    if (xo3.i(f, file)) {
+                        Log.d("Dictation", "tinylid: a newer model on the server, updating");
+                    }
+                    c = xo3.c(f, file, true, new ku2(jArr, (byte) 27));
+                    if (c >= 0) {
+                        e1.edit().putLong("tinylid_checked", System.currentTimeMillis()).apply();
+                    }
+                } catch (Throwable th) {
+                    th = th;
+                    z = false;
+                }
+                if (c > 0) {
+                    DictationLid.e = true;
+                    DictationLid.g = true;
+                    try {
+                        DictationLid.a.execute(new qo3(file, (byte) 2));
+                    } catch (Throwable th2) {
+                        th = th2;
+                        try {
+                            Log.d("Dictation", "tinylid: download failed: " + th);
+                            break;
+                        } finally {
+                            if (!z) {
+                                DictationLid.h = false;
+                            }
+                            DictationLid.f = false;
+                            DictationLid.g();
+                            DictationAsr.K("tinylid.bin");
+                        }
+                    }
+                    return;
+                }
+                return;
+            case 1:
+                DictationLid.f(file);
+                return;
+            case 2:
+                DictationLid.f(file);
+                DictationLid.h = false;
+                DictationLid.g();
+                return;
+            default:
+                OpusDred.lambda$loadDocument$10(file);
+                return;
+        }
     }
 }

@@ -1,102 +1,180 @@
 // default package
 
-import java.util.HashMap;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import android.content.ContentValues;
+import android.content.Context;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
+import android.graphics.RectF;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.TwoStepVerificationActivity;
+import org.webrtc.AudioTrack;
+import org.webrtc.MediaStream;
+import org.webrtc.NativeLifecycleLock;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bt0 implements RequestDelegate {
+public final /* synthetic */ class bt0 implements ecc, xe3, ed, NativeLifecycleLock.NativePointerCallable, ib9, tf7, uw9, ulb {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ kt0 b;
-    public final /* synthetic */ long c;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    public /* synthetic */ bt0(kt0 kt0Var, long j, byte b) {
+    public /* synthetic */ bt0(Object obj, long j, Object obj2, byte b) {
         this.a = b;
-        this.b = kt0Var;
-        this.c = j;
+        this.c = obj;
+        this.b = j;
+        this.d = obj2;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-        switch (this.a) {
-            case 0:
-                final byte b = 1;
-                final kt0 kt0Var = this.b;
-                final long j = this.c;
-                hl.d3(new Runnable() { // from class: dt0
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b2 = b;
-                        long j2 = j;
-                        TLObject tLObject2 = tLObject;
-                        kt0 kt0Var2 = kt0Var;
-                        switch (b2) {
-                            case 0:
-                                boolean z = tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats;
-                                HashMap hashMap = kt0Var2.e;
-                                if (z) {
-                                    hashMap.put(Long.valueOf(j2), (TLRPC.TL_payments_starsRevenueStats) tLObject2);
-                                } else {
-                                    hashMap.put(Long.valueOf(j2), null);
-                                }
-                                kt0Var2.d.put(Long.valueOf(j2), Long.valueOf(System.currentTimeMillis()));
-                                lq7.f(kt0Var2.a).k(lq7.D3, Long.valueOf(j2));
-                                break;
-                            default:
-                                boolean z2 = tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats;
-                                HashMap hashMap2 = kt0Var2.c;
-                                if (z2) {
-                                    hashMap2.put(Long.valueOf(j2), (TLRPC.TL_payments_starsRevenueStats) tLObject2);
-                                } else {
-                                    hashMap2.put(Long.valueOf(j2), null);
-                                }
-                                kt0Var2.b.put(Long.valueOf(j2), Long.valueOf(System.currentTimeMillis()));
-                                lq7.f(kt0Var2.a).k(lq7.D3, Long.valueOf(j2));
-                                break;
-                        }
-                    }
-                });
+    @Override // tf7
+    public final void a(boolean z, TLRPC.TL_chatAdminRights tL_chatAdminRights, String str) {
+        gl.d3(new gt0((uv8) this.c, this.b, tL_chatAdminRights, str, z, (yk3) this.d));
+    }
+
+    @Override // uw9
+    public final Object apply(Object obj) {
+        String str = (String) this.c;
+        SQLiteDatabase sQLiteDatabase = (SQLiteDatabase) obj;
+        byte b = ((jh6) this.d).a;
+        Cursor rawQuery = sQLiteDatabase.rawQuery("SELECT 1 FROM log_event_dropped WHERE log_source = ? AND reason = ?", new String[]{str, Integer.toString(b)});
+        try {
+            boolean z = rawQuery.getCount() > 0;
+            rawQuery.close();
+            long j = this.b;
+            if (z) {
+                sQLiteDatabase.execSQL(yo8.n(j, "UPDATE log_event_dropped SET events_dropped_count = events_dropped_count + ", " WHERE log_source = ? AND reason = ?"), new String[]{str, Integer.toString(b)});
+                return null;
+            }
+            ContentValues contentValues = new ContentValues();
+            contentValues.put("log_source", str);
+            contentValues.put("reason", Integer.valueOf(b));
+            contentValues.put("events_dropped_count", Long.valueOf(j));
+            sQLiteDatabase.insert("log_event_dropped", null, contentValues);
+            return null;
+        } catch (Throwable th) {
+            rawQuery.close();
+            throw th;
+        }
+    }
+
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
+    public final Object call(long j) {
+        Boolean lambda$addTrack$0;
+        lambda$addTrack$0 = ((MediaStream) this.c).lambda$addTrack$0(this.b, (AudioTrack) this.d, j);
+        return lambda$addTrack$0;
+    }
+
+    @Override // xe3
+    public final void f(n19 n19Var) {
+        ((d03) n19Var.get()).d((String) this.c, this.b, (ya0) this.d);
+    }
+
+    @Override // ib9
+    public final boolean f0(View view) {
+        return false;
+    }
+
+    @Override // ecc
+    public final void g(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
+        ((mt0) this.c).o0(true, this.b, tL_inputCheckPasswordSRP, (TwoStepVerificationActivity) this.d);
+    }
+
+    @Override // ib9
+    public final void h(float f, float f2, int i, View view) {
+        ProfileActivity profileActivity = (ProfileActivity) this.c;
+        Context context = (Context) this.d;
+        RectF rectF = ProfileActivity.Z6;
+        profileActivity.x2(context, this.b, view, i, f, f2);
+    }
+
+    @Override // ulb
+    public final Object n() {
+        la0 la0Var = (la0) this.c;
+        db0 db0Var = (db0) this.d;
+        ww9 ww9Var = (ww9) la0Var.c;
+        long e = ((rk2) la0Var.g).e() + this.b;
+        ww9Var.getClass();
+        ww9Var.c(new u02(e, db0Var));
+        return null;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // ed
+    public final void r(hd hdVar, int i) {
+        byte b = this.a;
+        int i2 = 0;
+        Object[] objArr = 0;
+        Object[] objArr2 = 0;
+        long j = this.b;
+        Object obj = this.d;
+        Object obj2 = this.c;
+        switch (b) {
+            case 2:
+                c33 c33Var = (c33) obj2;
+                o51 o51Var = (o51) obj;
+                if (!o51Var.R) {
+                    o51Var.setLoading(true);
+                    TL_phone.getGroupCallStreamRtmpUrl getgroupcallstreamrtmpurl = new TL_phone.getGroupCallStreamRtmpUrl();
+                    getgroupcallstreamrtmpurl.peer = fg7.s1(c33Var.a).j1(j);
+                    getgroupcallstreamrtmpurl.revoke = true;
+                    ConnectionsManager.getInstance(c33Var.a).sendRequest(getgroupcallstreamrtmpurl, new a33(c33Var, o51Var, objArr == true ? 1 : 0));
+                    break;
+                }
+                break;
+            case 3:
+                e eVar = (e) obj2;
+                TwoStepVerificationActivity twoStepVerificationActivity = new TwoStepVerificationActivity();
+                xn1 xn1Var = new xn1((Object) eVar, this.b, (e) twoStepVerificationActivity, obj, (byte) 3);
+                twoStepVerificationActivity.a0 = (byte) 1;
+                twoStepVerificationActivity.c0 = xn1Var;
+                twoStepVerificationActivity.w0(new f45(eVar, twoStepVerificationActivity, objArr2 == true ? 1 : 0));
+                break;
+            case 4:
+                jc5 jc5Var = (jc5) obj2;
+                fg7.s1(jc5Var.j1.a).k(jc5Var.U0(), (TLRPC.User) obj, null, (e) jc5Var.X1.N().getFragmentStack().get(jc5Var.X1.N().getFragmentStack().size() - 1), false, new ht((Object) jc5Var, j, (byte) 16), null);
+                break;
+            case 9:
+                wza wzaVar = (wza) obj2;
+                x01 g = hdVar.g(-1, true, true);
+                g.d();
+                TL_stars.deleteStarGift deletestargift = new TL_stars.deleteStarGift();
+                deletestargift.stargift = (TL_stars.InputSavedStarGift) obj;
+                ConnectionsManager.getInstance(wzaVar.a).sendRequest(deletestargift, new zb7((Object) wzaVar, (Object) g, this.b, (byte) 16));
                 break;
             default:
-                final byte b2 = 0;
-                final kt0 kt0Var2 = this.b;
-                final long j2 = this.c;
-                hl.d3(new Runnable() { // from class: dt0
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b22 = b2;
-                        long j22 = j2;
-                        TLObject tLObject2 = tLObject;
-                        kt0 kt0Var22 = kt0Var2;
-                        switch (b22) {
-                            case 0:
-                                boolean z = tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats;
-                                HashMap hashMap = kt0Var22.e;
-                                if (z) {
-                                    hashMap.put(Long.valueOf(j22), (TLRPC.TL_payments_starsRevenueStats) tLObject2);
-                                } else {
-                                    hashMap.put(Long.valueOf(j22), null);
-                                }
-                                kt0Var22.d.put(Long.valueOf(j22), Long.valueOf(System.currentTimeMillis()));
-                                lq7.f(kt0Var22.a).k(lq7.D3, Long.valueOf(j22));
-                                break;
-                            default:
-                                boolean z2 = tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats;
-                                HashMap hashMap2 = kt0Var22.c;
-                                if (z2) {
-                                    hashMap2.put(Long.valueOf(j22), (TLRPC.TL_payments_starsRevenueStats) tLObject2);
-                                } else {
-                                    hashMap2.put(Long.valueOf(j22), null);
-                                }
-                                kt0Var22.b.put(Long.valueOf(j22), Long.valueOf(System.currentTimeMillis()));
-                                lq7.f(kt0Var22.a).k(lq7.D3, Long.valueOf(j22));
-                                break;
-                        }
-                    }
-                });
+                teb tebVar = (teb) obj2;
+                ArrayList arrayList = (ArrayList) obj;
+                tebVar.d.put(Long.valueOf(j), arrayList);
+                int size = arrayList.size();
+                while (i2 < size) {
+                    Object obj3 = arrayList.get(i2);
+                    i2++;
+                    tebVar.b.k(((Long) obj3).longValue(), Boolean.TRUE);
+                }
+                tebVar.j(true);
+                tebVar.f(true);
+                tebVar.g(true);
+                hdVar.dismiss();
+                tebVar.y.M = true;
                 break;
         }
+    }
+
+    public /* synthetic */ bt0(Object obj, Object obj2, long j, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = j;
+    }
+
+    @Override // ib9
+    public final void H(View view, float f, float f2) {
     }
 }

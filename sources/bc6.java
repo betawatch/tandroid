@@ -3,95 +3,155 @@
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.os.Build;
+import android.text.Layout;
 import android.view.View;
-import org.telegram.messenger.beta.R;
+import android.view.ViewGroup;
+import android.widget.TextView;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class bc6 extends View {
-    public final Drawable a;
-    public final Paint b;
-    public final Paint c;
-    public final mm d;
-    public boolean e;
+public final class bc6 extends ViewGroup {
+    public int E;
+    public boolean F;
+    public final /* synthetic */ cc6 G;
+    public final long a;
+    public boolean b;
+    public long c;
+    public final ImageReceiver d;
+    public final TextView e;
+    public final op3 f;
+    public final Paint h;
+    public final lm n;
+    public final lm r;
+    public final RectF s;
+    private final Path w;
+    public int x;
+    public int y;
 
-    public bc6(Context context) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public bc6(cc6 cc6Var, Context context, long j) {
         super(context);
+        this.G = cc6Var;
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.d = imageReceiver;
         Paint paint = new Paint(1);
-        this.b = paint;
-        Paint paint2 = new Paint(1);
-        this.c = paint2;
-        this.d = new mm(this, 0L, 320L, v43.h);
-        c3f.a(this);
-        this.a = context.getResources().getDrawable(R.drawable.media_live_on).mutate();
-        Paint.Style style = Paint.Style.STROKE;
-        paint2.setStyle(style);
-        paint2.setColor(-65536);
-        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        paint.setStyle(style);
-        paint.setColor(-1);
+        this.h = paint;
+        q53 q53Var = q53.h;
+        this.n = new lm(this, 0L, 320L, q53Var);
+        this.r = new lm(this, 0L, 320L, q53Var);
+        this.s = new RectF();
+        this.w = new Path();
+        this.a = j;
+        TextView textView = new TextView(context);
+        this.e = textView;
+        textView.setTextSize(1, 14.0f);
+        textView.setTextColor(-1);
+        textView.setIncludeFontPadding(false);
+        addView(textView);
+        op3 op3Var = new op3(textView);
+        this.f = op3Var;
+        op3Var.c(-9717249, -1, true);
+        imageReceiver.q0(gl.M(11.0f));
+        paint.setColor(-13946053);
+        setWillNotDraw(false);
     }
 
-    public final void a(boolean z, boolean z2) {
-        if (this.e == z) {
-            return;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        boolean z = false;
+        float e = this.n.e(false, this.y);
+        float e2 = this.r.e(false, this.E);
+        RectF rectF = this.s;
+        float f = 0.0f;
+        rectF.set(0.0f, 0.0f, e, e2);
+        this.w.rewind();
+        this.w.addRoundRect(rectF, gl.M(14.0f), gl.M(14.0f), Path.Direction.CW);
+        canvas.drawPath(this.w, this.h);
+        if (Build.VERSION.SDK_INT >= 29) {
+            cc6 cc6Var = this.G;
+            if (cc6Var.b != null && canvas.isHardwareAccelerated()) {
+                View view = this;
+                float f2 = 0.0f;
+                while (true) {
+                    if (view == cc6Var.d) {
+                        z = true;
+                        break;
+                    }
+                    f += view.getX();
+                    f2 += view.getY();
+                    Object parent = view.getParent();
+                    if (!(parent instanceof View)) {
+                        break;
+                    } else {
+                        view = (View) parent;
+                    }
+                }
+                if (z) {
+                    canvas.save();
+                    canvas.clipPath(this.w);
+                    canvas.translate(-f, -f2);
+                    float f3 = cc6Var.c;
+                    canvas.scale(f3, f3);
+                    canvas.drawRenderNode(cc6Var.b);
+                    canvas.restore();
+                }
+            }
         }
-        this.e = z;
-        if (!z2) {
-            this.d.a(z);
-        }
-        invalidate();
+        canvas.save();
+        canvas.clipPath(this.w);
+        super.dispatchDraw(canvas);
+        canvas.restore();
+        this.d.h(canvas, null);
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float d = this.d.d(!this.e);
-        int width = getWidth();
-        Drawable drawable = this.a;
-        drawable.setBounds((width - drawable.getIntrinsicWidth()) / 2, (getHeight() - drawable.getIntrinsicHeight()) / 2, (drawable.getIntrinsicWidth() + getWidth()) / 2, (drawable.getIntrinsicHeight() + getHeight()) / 2);
-        Rect bounds = drawable.getBounds();
-        float width2 = (bounds.width() * 0.325f) + bounds.left;
-        float height = (bounds.height() * 0.152f) + bounds.top;
-        float height2 = bounds.bottom - (bounds.height() * 0.152f);
-        float width3 = bounds.right - (bounds.width() * 0.101f);
-        if (d > 0.0f) {
-            float M = hl.M(4.0f);
-            Paint paint = this.c;
-            paint.setStrokeWidth(M);
-            canvas.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, lq7.d4, 31);
-            drawable.draw(canvas);
-            if (this.e) {
-                canvas.drawLine(width3 - hl.M(4.0f), height2 - hl.M(4.0f), hl.S1(width3 - hl.M(4.0f), hl.M(4.0f) + width2, d), hl.S1(height2 - hl.M(4.0f), hl.M(4.0f) + height, d), paint);
-                canvas2 = canvas;
-            } else {
-                canvas2 = canvas;
-                canvas2.drawLine(width2 + hl.M(4.0f), height + hl.M(4.0f), hl.S1(hl.M(4.0f) + width2, width3 - hl.M(4.0f), d), hl.S1(hl.M(4.0f) + height, height2 - hl.M(4.0f), d), paint);
-            }
-            canvas2.restore();
-        } else {
-            canvas2 = canvas;
-            drawable.draw(canvas2);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.d.I();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.d.K();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        TextView textView = this.e;
+        Layout layout = textView.getLayout();
+        int M = gl.M(19.0f);
+        int i5 = 0;
+        if (layout != null && layout.getLineCount() > 0) {
+            i5 = layout.getLineBaseline(0);
         }
-        if (d > 0.0f) {
-            float M2 = hl.M(2.0f);
-            Paint paint2 = this.b;
-            paint2.setStrokeWidth(M2);
-            if (!this.e) {
-                canvas.drawLine(width2, height, hl.S1(width2, width3, d), hl.S1(height, height2, d), paint2);
-            } else {
-                canvas2.drawLine(width3, height2, hl.S1(width3, width2, d), hl.S1(height2, height, d), paint2);
-            }
-        }
+        int i6 = M - i5;
+        textView.layout(gl.M(32.0f), i6, textView.getMeasuredWidth() + gl.M(32.0f), textView.getMeasuredHeight() + i6);
+        this.d.i0(gl.M(4.0f), gl.M(3.0f), gl.M(22.0f), gl.M(22.0f));
+        setPivotX(0.0f);
+        setPivotY(i4 - i2);
     }
 
     @Override // android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(hl.M(45.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hl.M(45.0f), TLObject.FLAG_30));
+        int size = View.MeasureSpec.getSize(i);
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(Math.max(0, size - gl.M(44.0f)), TLObject.FLAG_31);
+        TextView textView = this.e;
+        textView.measure(makeMeasureSpec, 0);
+        this.y = gl.M(44.0f) + textView.getMeasuredWidth();
+        int e = sw6.e(8.0f, textView.getMeasuredHeight(), gl.M(28.0f));
+        this.E = e;
+        setMeasuredDimension(size, e);
+        if (!this.F) {
+            this.F = true;
+            this.n.e(true, this.y);
+            this.r.e(true, this.E);
+        }
+        invalidate();
     }
 }

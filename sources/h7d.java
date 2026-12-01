@@ -1,6 +1,149 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public interface h7d {
+import android.content.Context;
+import android.view.MenuItem;
+import android.view.View;
+import androidx.appcompat.widget.ActionBarContextView;
+import java.lang.ref.WeakReference;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class h7d extends f9 implements i57 {
+    public final Context c;
+    public final k57 d;
+    public ni2 e;
+    public WeakReference f;
+    public final /* synthetic */ i7d h;
+
+    public h7d(i7d i7dVar, Context context, ni2 ni2Var) {
+        this.h = i7dVar;
+        this.c = context;
+        this.e = ni2Var;
+        k57 k57Var = new k57(context);
+        k57Var.l = true;
+        this.d = k57Var;
+        k57Var.e = this;
+    }
+
+    @Override // i57
+    public final boolean B(k57 k57Var, MenuItem menuItem) {
+        ni2 ni2Var = this.e;
+        if (ni2Var != null) {
+            return ((rda) ni2Var.b).z(this, menuItem);
+        }
+        return false;
+    }
+
+    @Override // i57
+    public final void T1(k57 k57Var) {
+        if (this.e != null) {
+            h();
+            b9 b9Var = this.h.f.d;
+            if (b9Var != null) {
+                b9Var.l();
+            }
+        }
+    }
+
+    @Override // f9
+    public final void b() {
+        i7d i7dVar = this.h;
+        if (i7dVar.i != this) {
+            return;
+        }
+        if (i7dVar.p) {
+            i7dVar.j = this;
+            i7dVar.k = this.e;
+        } else {
+            this.e.A(this);
+        }
+        this.e = null;
+        i7dVar.a(false);
+        ActionBarContextView actionBarContextView = i7dVar.f;
+        if (actionBarContextView.w == null) {
+            actionBarContextView.e();
+        }
+        i7dVar.c.setHideOnContentScrollEnabled(i7dVar.t);
+        i7dVar.i = null;
+    }
+
+    @Override // f9
+    public final View c() {
+        WeakReference weakReference = this.f;
+        if (weakReference != null) {
+            return (View) weakReference.get();
+        }
+        return null;
+    }
+
+    @Override // f9
+    public final k57 d() {
+        return this.d;
+    }
+
+    @Override // f9
+    public final vkb e() {
+        return new vkb(this.c);
+    }
+
+    @Override // f9
+    public final CharSequence f() {
+        return this.h.f.getSubtitle();
+    }
+
+    @Override // f9
+    public final CharSequence g() {
+        return this.h.f.getTitle();
+    }
+
+    @Override // f9
+    public final void h() {
+        if (this.h.i != this) {
+            return;
+        }
+        k57 k57Var = this.d;
+        k57Var.w();
+        try {
+            this.e.I(this, k57Var);
+        } finally {
+            k57Var.v();
+        }
+    }
+
+    @Override // f9
+    public final boolean i() {
+        return this.h.f.J;
+    }
+
+    @Override // f9
+    public final void l(View view) {
+        this.h.f.setCustomView(view);
+        this.f = new WeakReference(view);
+    }
+
+    @Override // f9
+    public final void m(int i) {
+        n(this.h.a.getResources().getString(i));
+    }
+
+    @Override // f9
+    public final void n(CharSequence charSequence) {
+        this.h.f.setSubtitle(charSequence);
+    }
+
+    @Override // f9
+    public final void o(int i) {
+        p(this.h.a.getResources().getString(i));
+    }
+
+    @Override // f9
+    public final void p(CharSequence charSequence) {
+        this.h.f.setTitle(charSequence);
+    }
+
+    @Override // f9
+    public final void q(boolean z) {
+        this.a = z;
+        this.h.f.setTitleOptional(z);
+    }
 }

@@ -1,6 +1,85 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.animation.AccelerateInterpolator;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.PathInterpolator;
+import java.util.List;
+import org.telegram.messenger.beta.R;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public enum l7d extends p7d {
+public final class l7d extends o7d {
+    public static final PathInterpolator e = new PathInterpolator(0.0f, 1.1f, 0.0f, 1.0f);
+    public static final ea4 f = new ea4((byte) 0);
+    public static final DecelerateInterpolator g = new DecelerateInterpolator(1.5f);
+    public static final AccelerateInterpolator h = new AccelerateInterpolator(1.5f);
+
+    public static void e(View view, p7d p7dVar) {
+        c7d i = i(view);
+        if (i != null) {
+            i.b(p7dVar);
+            return;
+        }
+        if (view instanceof ViewGroup) {
+            ViewGroup viewGroup = (ViewGroup) view;
+            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
+                e(viewGroup.getChildAt(i2), p7dVar);
+            }
+        }
+    }
+
+    public static void f(View view, p7d p7dVar, e8d e8dVar, boolean z) {
+        c7d i = i(view);
+        if (i != null) {
+            i.a = e8dVar;
+            if (!z) {
+                i.c(p7dVar);
+                z = true;
+            }
+        }
+        if (view instanceof ViewGroup) {
+            ViewGroup viewGroup = (ViewGroup) view;
+            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
+                f(viewGroup.getChildAt(i2), p7dVar, e8dVar, z);
+            }
+        }
+    }
+
+    public static void g(View view, e8d e8dVar, List list) {
+        c7d i = i(view);
+        if (i != null) {
+            i.d(e8dVar, list);
+            return;
+        }
+        if (view instanceof ViewGroup) {
+            ViewGroup viewGroup = (ViewGroup) view;
+            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
+                g(viewGroup.getChildAt(i2), e8dVar, list);
+            }
+        }
+    }
+
+    public static void h(View view, p7d p7dVar, whb whbVar) {
+        c7d i = i(view);
+        if (i != null) {
+            i.e(p7dVar, whbVar);
+            return;
+        }
+        if (view instanceof ViewGroup) {
+            ViewGroup viewGroup = (ViewGroup) view;
+            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
+                h(viewGroup.getChildAt(i2), p7dVar, whbVar);
+            }
+        }
+    }
+
+    public static c7d i(View view) {
+        Object tag = view.getTag(R.id.tag_window_insets_animation_callback);
+        if (tag instanceof k7d) {
+            return ((k7d) tag).a;
+        }
+        return null;
+    }
 }

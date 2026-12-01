@@ -1,79 +1,41 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
+import org.telegram.messenger.video.VideoPlayerHolderBase;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class qkc extends View implements rl4 {
-    public Paint a;
-    public Paint b;
-    public hn c;
-    public boolean d;
-    public mm e;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class qkc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ VideoPlayerHolderBase b;
 
-    public final void a(long j, boolean z) {
-        long j2 = j % 60;
-        long j3 = (j - j2) / 60;
-        StringBuilder sb = new StringBuilder(5);
-        if (j3 < 10) {
-            sb.append('0');
+    public /* synthetic */ qkc(VideoPlayerHolderBase videoPlayerHolderBase, byte b) {
+        this.a = b;
+        this.b = videoPlayerHolderBase;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        VideoPlayerHolderBase videoPlayerHolderBase = this.b;
+        switch (b) {
+            case 0:
+                videoPlayerHolderBase.lambda$new$13();
+                break;
+            case 1:
+                videoPlayerHolderBase.lambda$start$1();
+                break;
+            case 2:
+                videoPlayerHolderBase.lambda$new$14();
+                break;
+            case 3:
+                videoPlayerHolderBase.lambda$play$6();
+                break;
+            case 4:
+                videoPlayerHolderBase.lambda$pause$4();
+                break;
+            default:
+                videoPlayerHolderBase.lambda$loopBack$9();
+                break;
         }
-        sb.append(j3);
-        sb.append(':');
-        if (j2 < 10) {
-            sb.append('0');
-        }
-        sb.append(j2);
-        this.c.t(sb, z, true);
-    }
-
-    public final void b(boolean z, boolean z2) {
-        this.d = z;
-        if (!z2) {
-            this.e.e(true, z ? 1.0f : 0.0f);
-        }
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Paint paint = this.b;
-        hn hnVar = this.c;
-        super.onDraw(canvas);
-        float e = this.e.e(false, this.d ? 1.0f : 0.0f);
-        float M = hl.M(12.66f) * e;
-        float c = hnVar.c() + M;
-        RectF rectF = hl.P;
-        rectF.set(((getWidth() - c) / 2.0f) - hl.M(8.0f), hl.M(18.0f), ((getWidth() + c) / 2.0f) + hl.M(8.0f), hl.M(40.0f));
-        canvas.drawRoundRect(rectF, hl.M(18.0f), hl.M(18.0f), this.a);
-        if (e > 0.0f) {
-            paint.setAlpha((int) (Utilities.i((((float) Math.sin(((System.currentTimeMillis() % 2000) / 1000.0f) * 3.141592653589793d)) / 4.0f) + 0.75f, 1.0f, 0.0f) * 255.0f));
-            invalidate();
-            canvas.drawCircle(rectF.left + hl.M(10.66f), rectF.centerY(), hl.M(4.0f) * e, paint);
-        }
-        hnVar.setBounds((int) (rectF.left + M), ((int) rectF.top) - hl.M(1.0f), (int) rectF.right, (int) rectF.bottom);
-        hnVar.draw(canvas);
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hl.M(45.0f), TLObject.FLAG_30));
-    }
-
-    @Override // rl4
-    public void setInvert(float f) {
-        this.a.setColor(fn2.f(f, 1056964608, TLObject.FLAG_28));
-        this.c.u(fn2.f(f, -1, -16777216));
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return this.c == drawable || super.verifyDrawable(drawable);
     }
 }

@@ -1,46 +1,34 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.RectF;
-import android.view.View;
-import org.telegram.ui.ProfileActivity;
+import android.content.Context;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class dt8 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ProfileActivity b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class dt8 implements l19 {
+    public final /* synthetic */ byte a = 0;
+    public final l19 b;
+    public final fo3 c;
 
-    public /* synthetic */ dt8(ProfileActivity profileActivity, byte b) {
-        this.a = b;
-        this.b = profileActivity;
+    public dt8(fo3 fo3Var, l19 l19Var) {
+        this.c = fo3Var;
+        this.b = l19Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // m19
+    public final Object get() {
         byte b = this.a;
-        ProfileActivity profileActivity = this.b;
+        fo3 fo3Var = this.c;
+        l19 l19Var = this.b;
         switch (b) {
             case 0:
-                RectF rectF = ProfileActivity.Z6;
-                View view = profileActivity.fragmentView;
-                if (view != null) {
-                    view.invalidate();
-                }
-                profileActivity.h4(true);
-                break;
-            case 1:
-                RectF rectF2 = ProfileActivity.Z6;
-                profileActivity.h4(true);
-                break;
-            case 2:
-                RectF rectF3 = ProfileActivity.Z6;
-                profileActivity.y0.setAlpha((int) (((Float) valueAnimator.getAnimatedValue()).floatValue() * 255.0f));
-                break;
+                return new ct8((Context) fo3Var.b, (yhc) l19Var.get());
             default:
-                RectF rectF4 = ProfileActivity.Z6;
-                profileActivity.n3(valueAnimator.getAnimatedFraction());
-                break;
+                return new ve9((rr) l19Var.get(), (qy2) fo3Var.b);
         }
+    }
+
+    public dt8(l19 l19Var, fo3 fo3Var) {
+        this.b = l19Var;
+        this.c = fo3Var;
     }
 }

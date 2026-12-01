@@ -1,33 +1,38 @@
 // default package
 
-import android.content.Context;
-import android.os.Vibrator;
-import android.text.Spanned;
+import android.text.Editable;
+import android.text.TextWatcher;
 import org.telegram.ui.Components.NumberTextView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class wh extends il2 {
-    public final /* synthetic */ Context b;
-    public final /* synthetic */ NumberTextView c;
+public final class wh implements TextWatcher {
+    public final /* synthetic */ short a;
+    public final /* synthetic */ NumberTextView b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wh(int i, Context context, NumberTextView numberTextView) {
-        super(i);
-        this.b = context;
-        this.c = numberTextView;
+    /* JADX WARN: Multi-variable type inference failed */
+    public wh(int i, NumberTextView numberTextView) {
+        this.a = i;
+        this.b = numberTextView;
     }
 
-    @Override // il2, android.text.InputFilter
-    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
-        CharSequence filter = super.filter(charSequence, i, i2, spanned, i3, i4);
-        if (filter != null && charSequence != null && filter.length() != charSequence.length()) {
-            Vibrator vibrator = (Vibrator) this.b.getSystemService("vibrator");
-            if (vibrator != null) {
-                vibrator.vibrate(200L);
-            }
-            hl.A3(this.c);
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        int codePointCount = this.a - Character.codePointCount(editable, 0, editable.length());
+        NumberTextView numberTextView = this.b;
+        if (codePointCount >= 30) {
+            gl.S3(numberTextView, false);
+        } else {
+            numberTextView.a(codePointCount, numberTextView.getVisibility() == 0);
+            gl.S3(numberTextView, true);
         }
-        return filter;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

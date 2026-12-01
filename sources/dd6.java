@@ -1,410 +1,332 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.CornerPathEffect;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
+import android.content.Context;
+import android.media.AudioManager;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.tgnet.tl.TL_stories;
+import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public class dd6 extends Drawable {
-    public Rect A;
-    public final float[] B;
-    public final RectF C;
-    public boolean D;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public abstract class dd6 implements jr7 {
+    public static dd6 N;
     public int E;
-    public Paint F;
-    public LinearGradient G;
-    public Matrix H;
-    public int I;
-    public Paint J;
-    public LinearGradient K;
-    public Matrix L;
-    public final trb a;
-    public long b;
-    public long c;
-    public LinearGradient d;
-    public LinearGradient e;
-    public final Matrix f;
-    public final Matrix g;
-    public int h;
-    public int i;
-    public int j;
-    public int k;
-    public int l;
-    public int m;
+    public volatile boolean F;
+    public volatile boolean G;
+    public boolean I;
+    public Runnable J;
+    public Runnable K;
+    public ArrayList L;
+    public ArrayList M;
+    public final TL_stories.StoryItem a;
+    public final long b;
+    public final int c;
+    public final Context d;
+    public final int e;
+    public final TLRPC.InputGroupCall f;
+    public final boolean h;
     public boolean n;
-    public Integer o;
-    public Integer p;
-    public Integer q;
-    public Integer r;
-    public int s;
-    public float t;
-    public float u;
-    public long v;
-    public final Paint w;
-    public final Paint x;
-    private Path y;
-    private Path z;
+    public TLRPC.GroupCall s;
+    public boolean x;
+    public TLRPC.GroupCallParticipant y;
+    public boolean r = false;
+    public boolean w = false;
+    public float H = 1.0f;
 
-    public dd6() {
-        this.b = -1L;
-        this.c = -1L;
-        this.f = new Matrix();
-        this.g = new Matrix();
-        this.l = xrb.h5;
-        this.m = xrb.i5;
-        this.t = 1.0f;
-        this.u = 1.0f;
-        this.w = new Paint(1);
-        Paint paint = new Paint(1);
-        this.x = paint;
-        this.z = new Path();
-        this.B = new float[8];
-        this.C = new RectF();
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(hl.p > 2.0f ? 2.0f : 1.0f);
+    public dd6(Context context, int i, TL_stories.StoryItem storyItem, long j, int i2, boolean z, TLRPC.InputGroupCall inputGroupCall, boolean z2) {
+        this.d = context;
+        this.e = i;
+        this.f = inputGroupCall;
+        this.a = storyItem;
+        this.b = j;
+        this.c = i2;
+        this.h = z;
+        this.n = z2;
+        ae4.b("[LivePlayer] setup to call " + inputGroupCall.id);
+        nr7.f(i).a(this, nr7.w2);
     }
 
-    public final void a() {
-        if (c() || d()) {
-            return;
-        }
-        this.c = SystemClock.elapsedRealtime();
-    }
-
-    public void b(Canvas canvas, Path path) {
-        canvas.drawPath(path, this.w);
-        if (this.n) {
-            canvas.drawPath(path, this.x);
-        }
-    }
-
-    public final boolean c() {
-        return this.c > 0 && ((float) (SystemClock.elapsedRealtime() - this.c)) >= 320.0f;
-    }
-
-    public final boolean d() {
-        return this.c > 0 && ((float) (SystemClock.elapsedRealtime() - this.c)) < 320.0f;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:52:0x022a  */
-    /* JADX WARN: Removed duplicated region for block: B:63:0x02eb  */
-    /* JADX WARN: Removed duplicated region for block: B:71:0x030f  */
-    /* JADX WARN: Removed duplicated region for block: B:73:0x035a  */
-    /* JADX WARN: Removed duplicated region for block: B:76:0x03a4  */
-    /* JADX WARN: Removed duplicated region for block: B:79:? A[RETURN, SYNTHETIC] */
-    @Override // android.graphics.drawable.Drawable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void draw(Canvas canvas) {
-        long j;
-        boolean z;
-        float f;
-        boolean z2;
-        Path path;
-        boolean z3;
-        if (c()) {
-            return;
-        }
-        Rect bounds = getBounds();
-        Paint paint = this.w;
-        if (paint.getAlpha() <= 0) {
-            return;
-        }
-        int width = bounds.width();
-        if (width <= 0) {
-            width = hl.M(200.0f);
-        }
-        int min = (int) (Math.min(hl.M(400.0f), width) * this.t);
-        Integer num = this.o;
-        trb trbVar = this.a;
-        int intValue = num != null ? num.intValue() : xrb.v0(this.l, trbVar);
-        Integer num2 = this.p;
-        int intValue2 = num2 != null ? num2.intValue() : xrb.v0(this.m, trbVar);
-        Integer num3 = this.q;
-        int intValue3 = num3 != null ? num3.intValue() : xrb.v0(this.l, trbVar);
-        Integer num4 = this.r;
-        int intValue4 = num4 != null ? num4.intValue() : xrb.v0(this.m, trbVar);
-        LinearGradient linearGradient = this.d;
-        Matrix matrix = this.g;
-        Matrix matrix2 = this.f;
-        Paint paint2 = this.x;
-        if (linearGradient == null || min != this.s || intValue != this.h || intValue2 != this.i || intValue3 != this.j || intValue4 != this.k) {
-            this.s = min;
-            this.h = intValue;
-            this.i = intValue2;
-            float f2 = this.s;
-            int i = this.h;
-            Shader.TileMode tileMode = Shader.TileMode.REPEAT;
-            LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, f2, 0.0f, new int[]{i, this.i, i}, new float[]{0.0f, 0.67f, 1.0f}, tileMode);
-            this.d = linearGradient2;
-            linearGradient2.setLocalMatrix(matrix2);
-            paint.setShader(this.d);
-            this.j = intValue3;
-            this.k = intValue4;
-            float f3 = this.s;
-            int i2 = this.j;
-            LinearGradient linearGradient3 = new LinearGradient(0.0f, 0.0f, f3, 0.0f, new int[]{i2, i2, this.k, i2}, new float[]{0.0f, 0.4f, 0.67f, 1.0f}, tileMode);
-            this.e = linearGradient3;
-            linearGradient3.setLocalMatrix(matrix);
-            paint2.setShader(this.e);
-        }
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j2 = this.b;
-        if (j2 < 0) {
-            this.b = elapsedRealtime;
-            j = elapsedRealtime;
+    public static dd6 g(Context context, int i, TL_stories.StoryItem storyItem, long j, int i2, boolean z, TLRPC.InputGroupCall inputGroupCall, boolean z2, boolean z3) {
+        dd6 wu9Var;
+        if (!z || z2) {
+            wu9Var = new wu9(context, i, storyItem, j, i2, z, inputGroupCall, z2, z3);
         } else {
-            j = j2;
+            wu9Var = new dv9(context, i, storyItem, j, i2, true, inputGroupCall, false);
+            dv9.Z.add(wu9Var);
+            AudioManager audioManager = (AudioManager) context.getSystemService(MediaStreamTrack.AUDIO_TRACK_KIND);
+            audioManager.setMode(0);
+            audioManager.setBluetoothScoOn(false);
         }
-        long j3 = this.v;
-        if (j3 > 0) {
-            f = Math.min(1.0f, (elapsedRealtime - j) / j3) * this.s;
-            z = 3;
-        } else {
-            z = 3;
-            float pow = ((float) Math.pow((((elapsedRealtime - j) / 2000.0f) * this.u) / 4.0f, 0.8500000238418579d)) * 4.0f * hl.p;
-            float f4 = this.s;
-            f = (pow * f4) % f4;
+        wu9Var.n();
+        return wu9Var;
+    }
+
+    public final void A() {
+        this.J = null;
+        if (this.w) {
+            return;
         }
-        float f5 = (elapsedRealtime - this.b) / 550.0f;
-        float interpolation = this.c > 0 ? 1.0f - v43.g.getInterpolation(Math.min(1.0f, (elapsedRealtime - r10) / 320.0f)) : 0.0f;
-        boolean d = d();
-        boolean z4 = false;
-        RectF rectF = this.C;
-        if (d) {
-            int max = Math.max(hl.M(200.0f), bounds.width() / 3);
-            if (interpolation < 1.0f) {
-                if (this.J == null) {
-                    this.J = new Paint(1);
-                    this.I = max;
-                    this.K = new LinearGradient(0.0f, 0.0f, max, 0.0f, new int[]{-1, 16777215}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-                    Matrix matrix3 = new Matrix();
-                    this.L = matrix3;
-                    this.K.setLocalMatrix(matrix3);
-                    this.J.setShader(this.K);
-                    this.J.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-                } else if (this.I != max) {
-                    this.I = max;
-                    LinearGradient linearGradient4 = new LinearGradient(0.0f, 0.0f, max, 0.0f, new int[]{-1, 16777215}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-                    this.K = linearGradient4;
-                    linearGradient4.setLocalMatrix(this.L);
-                    this.J.setShader(this.K);
+        z(a.o());
+        TL_phone.checkGroupCall checkgroupcall = new TL_phone.checkGroupCall();
+        checkgroupcall.call = this.f;
+        int i = this.E;
+        checkgroupcall.sources.add(Integer.valueOf(i));
+        ConnectionsManager.getInstance(this.e).sendRequest(checkgroupcall, new cd6(this, i, (byte) 0));
+    }
+
+    public final void B() {
+        this.K = null;
+        if (this.w) {
+            return;
+        }
+        TL_phone.getGroupCall getgroupcall = new TL_phone.getGroupCall();
+        getgroupcall.call = this.f;
+        ConnectionsManager.getInstance(this.e).sendRequest(getgroupcall, new ad6(this, (byte) 1));
+    }
+
+    public final void C(boolean z) {
+        if (this.w || this.r == z) {
+            return;
+        }
+        if (this.n && z) {
+            return;
+        }
+        this.r = z;
+        nr7.f(this.e).k(nr7.F2, Long.valueOf(j()));
+    }
+
+    public final void E(boolean z) {
+        if (this.w) {
+            z = false;
+        }
+        if (this.I != z) {
+            this.I = z;
+            Runnable runnable = this.J;
+            if (!z) {
+                if (runnable != null) {
+                    gl.r(runnable);
+                    this.J = null;
                 }
-                rectF.set(bounds);
-                rectF.inset(-paint2.getStrokeWidth(), -paint2.getStrokeWidth());
-                canvas.saveLayerAlpha(rectF, lq7.d4, 31);
-                z2 = true;
-                if (this.D) {
-                    int max2 = Math.max(hl.M(200.0f), bounds.width() / 3);
-                    if (f5 < 1.0f) {
-                        if (this.F == null) {
-                            z3 = true;
-                            this.F = new Paint(1);
-                            this.E = max2;
-                            this.G = new LinearGradient(0.0f, 0.0f, max2, 0.0f, new int[]{16777215, -1}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-                            Matrix matrix4 = new Matrix();
-                            this.H = matrix4;
-                            this.G.setLocalMatrix(matrix4);
-                            this.F.setShader(this.G);
-                            this.F.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-                        } else {
-                            z3 = true;
-                            if (this.E != max2) {
-                                this.E = max2;
-                                LinearGradient linearGradient5 = new LinearGradient(0.0f, 0.0f, max2, 0.0f, new int[]{16777215, -1}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-                                this.G = linearGradient5;
-                                linearGradient5.setLocalMatrix(this.H);
-                                this.F.setShader(this.G);
-                            }
-                        }
-                        rectF.set(bounds);
-                        rectF.inset(-paint2.getStrokeWidth(), -paint2.getStrokeWidth());
-                        canvas.saveLayerAlpha(rectF, lq7.d4, 31);
-                        z4 = z3;
-                    }
-                }
-                matrix2.setTranslate(f, 0.0f);
-                this.d.setLocalMatrix(matrix2);
-                matrix.setTranslate(f, 0.0f);
-                this.e.setLocalMatrix(matrix);
-                path = this.y;
-                if (path == null) {
-                    Rect rect = this.A;
-                    if (rect == null || !rect.equals(bounds)) {
-                        this.z.rewind();
-                        this.A = bounds;
-                        rectF.set(bounds);
-                        this.z.addRoundRect(rectF, this.B, Path.Direction.CW);
-                    }
-                    path = this.z;
-                }
-                b(canvas, path);
-                if (z4) {
-                    canvas.save();
-                    int width2 = bounds.width() + this.E;
-                    this.H.setTranslate(bounds.left + ((f5 * (width2 + r2)) - this.E), 0.0f);
-                    this.G.setLocalMatrix(this.H);
-                    int strokeWidth = (int) paint2.getStrokeWidth();
-                    canvas.drawRect(bounds.left - strokeWidth, bounds.top - strokeWidth, bounds.right + strokeWidth, bounds.bottom + strokeWidth, this.F);
-                    canvas.restore();
-                    canvas.restore();
-                }
-                if (z2) {
-                    canvas.save();
-                    int width3 = bounds.width() + this.I;
-                    this.L.setTranslate(bounds.right - ((interpolation * (width3 + r1)) - this.I), 0.0f);
-                    this.K.setLocalMatrix(this.L);
-                    int strokeWidth2 = (int) paint2.getStrokeWidth();
-                    canvas.drawRect(bounds.left - strokeWidth2, bounds.top - strokeWidth2, bounds.right + strokeWidth2, bounds.bottom + strokeWidth2, this.J);
-                    canvas.restore();
-                    canvas.restore();
-                }
-                if (c()) {
-                    invalidateSelf();
+                Runnable runnable2 = this.K;
+                if (runnable2 != null) {
+                    gl.r(runnable2);
+                    this.K = null;
                     return;
                 }
                 return;
             }
-        }
-        z2 = false;
-        if (this.D) {
-        }
-        matrix2.setTranslate(f, 0.0f);
-        this.d.setLocalMatrix(matrix2);
-        matrix.setTranslate(f, 0.0f);
-        this.e.setLocalMatrix(matrix);
-        path = this.y;
-        if (path == null) {
-        }
-        b(canvas, path);
-        if (z4) {
-        }
-        if (z2) {
-        }
-        if (c()) {
+            if (runnable != null) {
+                gl.r(runnable);
+            }
+            bd6 bd6Var = new bd6(this, (byte) 1);
+            this.J = bd6Var;
+            gl.e3(bd6Var, 4000L);
+            Runnable runnable3 = this.K;
+            if (runnable3 != null) {
+                gl.r(runnable3);
+            }
+            bd6 bd6Var2 = new bd6(this, (byte) 2);
+            this.K = bd6Var2;
+            gl.e3(bd6Var2, o() ? 5000 : 20000);
         }
     }
 
-    public final void e(RectF rectF) {
-        super.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
-        this.A = null;
-    }
-
-    public final void f(int i, int i2) {
-        this.o = Integer.valueOf(i);
-        this.p = Integer.valueOf(i2);
-        this.n = false;
-    }
-
-    public final void g(int i, int i2, int i3, int i4) {
-        this.o = Integer.valueOf(i);
-        this.p = Integer.valueOf(i2);
-        this.n = true;
-        this.q = Integer.valueOf(i3);
-        this.r = Integer.valueOf(i4);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    public final void h(float f) {
-        if (this.y != null) {
-            this.w.setPathEffect(new CornerPathEffect(f));
-            this.x.setPathEffect(new CornerPathEffect(f));
-            return;
+    public final void F(float f) {
+        aj8 aj8Var;
+        float l = Utilities.l(f);
+        hd6 hd6Var = hd6.E;
+        if (hd6Var != null && hd6Var.b == this && (aj8Var = hd6Var.a) != null && aj8Var.f() && hd6Var.a.c != 0) {
+            hd6 hd6Var2 = hd6.E;
+            l = (hd6Var2 == null || !hd6Var2.y) ? 1.0f : 0.0f;
         }
-        float[] fArr = this.B;
-        boolean z = (fArr[0] == f && fArr[2] == f && fArr[4] == f && fArr[6] == f) ? false : true;
-        fArr[1] = f;
-        fArr[0] = f;
-        fArr[3] = f;
-        fArr[2] = f;
-        fArr[5] = f;
-        fArr[4] = f;
-        fArr[7] = f;
-        fArr[6] = f;
-        if (this.A == null || !z) {
-            return;
+        ae4.b("setVolume(" + l + ")");
+        if (Math.abs(l - this.H) >= 0.01f) {
+            this.H = l;
+            if (this.w) {
+                return;
+            }
+            a();
         }
-        this.z.rewind();
-        Rect rect = this.A;
-        RectF rectF = this.C;
-        rectF.set(rect);
-        this.z.addRoundRect(rectF, fArr, Path.Direction.CW);
     }
 
-    public final void i(float[] fArr) {
-        if (fArr == null || fArr.length != 8) {
-            return;
-        }
-        boolean z = false;
-        for (int i = 0; i < 8; i++) {
-            float[] fArr2 = this.B;
-            float f = fArr2[i];
-            float f2 = fArr[i];
-            if (f != f2) {
-                fArr2[i] = f2;
-                z = true;
+    public final void G() {
+        TL_stories.TL_updateStory tL_updateStory = new TL_stories.TL_updateStory();
+        int i = this.e;
+        tL_updateStory.peer = fg7.s1(i).y1(this.b);
+        TL_stories.TL_storyItemDeleted tL_storyItemDeleted = new TL_stories.TL_storyItemDeleted();
+        tL_updateStory.story = tL_storyItemDeleted;
+        tL_storyItemDeleted.id = this.c;
+        fg7.s1(i).O1().b0(tL_updateStory);
+        h();
+    }
+
+    public abstract void a();
+
+    public boolean b() {
+        return false;
+    }
+
+    public boolean c() {
+        return true;
+    }
+
+    public abstract void d();
+
+    @Override // jr7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == nr7.w2) {
+            long longValue = ((Long) objArr[0]).longValue();
+            TLRPC.GroupCall groupCall = (TLRPC.GroupCall) objArr[1];
+            if (this.b == longValue) {
+                eyb.a(this.s, groupCall);
+                this.s = groupCall;
+                nr7.f(this.e).k(nr7.F2, Long.valueOf(groupCall.id));
             }
         }
-        if (this.A == null || !z) {
+    }
+
+    public final boolean e() {
+        if (this.s == null || o()) {
+            return false;
+        }
+        return !this.s.messages_enabled;
+    }
+
+    public final void h() {
+        if (this.w) {
             return;
         }
-        this.z.rewind();
-        Rect rect = this.A;
-        RectF rectF = this.C;
-        rectF.set(rect);
-        this.z.addRoundRect(rectF, fArr, Path.Direction.CW);
-    }
-
-    public final void j(float f) {
-        h(hl.M(f));
-    }
-
-    public final void k() {
-        Path path = this.y;
-        if (path != null) {
-            RectF rectF = hl.P;
-            path.computeBounds(rectF, false);
-            e(rectF);
+        this.w = true;
+        E(false);
+        int i = this.e;
+        nr7.f(i).n(this, nr7.w2);
+        ae4.b("[LivePlayer] destroyed");
+        if (this.x) {
+            TL_phone.leaveGroupCall leavegroupcall = new TL_phone.leaveGroupCall();
+            leavegroupcall.call = this.f;
+            leavegroupcall.source = this.E;
+            ConnectionsManager.getInstance(i).sendRequest(leavegroupcall, new ad6(this, (byte) 3));
+        }
+        t();
+        if (N == this) {
+            N = null;
+            nr7.f(i).k(nr7.F2, Long.valueOf(j()));
         }
     }
 
-    public final void l(Path path) {
-        this.y = path;
+    public final boolean i(TLRPC.InputGroupCall inputGroupCall) {
+        TLRPC.InputGroupCall inputGroupCall2 = this.f;
+        return inputGroupCall2 == inputGroupCall || inputGroupCall2.id == inputGroupCall.id;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.w.setAlpha(i);
-        this.x.setAlpha(i);
-        if (i > 0) {
-            invalidateSelf();
+    public final long j() {
+        TLRPC.GroupCall groupCall = this.s;
+        if (groupCall != null) {
+            return groupCall.id;
         }
+        TLRPC.InputGroupCall inputGroupCall = this.f;
+        if (inputGroupCall != null) {
+            return inputGroupCall.id;
+        }
+        return 0L;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.w.setColorFilter(colorFilter);
+    public final int k() {
+        TLRPC.GroupCall groupCall = this.s;
+        return (groupCall == null || (groupCall.flags & 16) == 0) ? ConnectionsManager.DEFAULT_DATACENTER_ID : groupCall.stream_dc_id;
     }
 
-    public dd6(trb trbVar) {
-        this();
-        this.a = trbVar;
+    public final TLRPC.Peer l() {
+        TLRPC.GroupCall groupCall = this.s;
+        if (groupCall == null) {
+            return null;
+        }
+        return groupCall.default_send_as;
+    }
+
+    public final long m() {
+        TLRPC.GroupCall groupCall = this.s;
+        if (groupCall == null) {
+            return 0L;
+        }
+        return groupCall.send_paid_messages_stars;
+    }
+
+    public void n() {
+        if (this.w) {
+            return;
+        }
+        int nextInt = (Utilities.b.nextInt() & ConnectionsManager.DEFAULT_DATACENTER_ID) | 1;
+        s(nextInt, "{\"fingerprints\": [], \"ufrag\": \"\", \"pwd\": \"\", \"ssrc\": " + nextInt + ", \"ssrc-groups\": []}");
+    }
+
+    public final boolean o() {
+        TLRPC.GroupCall groupCall = this.s;
+        if (groupCall != null && groupCall.creator) {
+            return true;
+        }
+        long j = this.b;
+        int i = this.e;
+        return j >= 0 ? bgc.h(i).e() == j : ae2.w(14, fg7.s1(i).M0(Long.valueOf(-j)));
+    }
+
+    public final boolean p() {
+        return !this.w && this.r;
+    }
+
+    public boolean q() {
+        return false;
+    }
+
+    public boolean r() {
+        return false;
+    }
+
+    public final void s(int i, String str) {
+        this.E = i;
+        this.F = true;
+        TL_phone.joinGroupCall joingroupcall = new TL_phone.joinGroupCall();
+        boolean z = !this.n;
+        joingroupcall.muted = z;
+        joingroupcall.video_stopped = z;
+        joingroupcall.call = this.f;
+        TLRPC.TL_dataJSON tL_dataJSON = new TLRPC.TL_dataJSON();
+        joingroupcall.params = tL_dataJSON;
+        tL_dataJSON.data = str;
+        TLRPC.TL_inputPeerUser tL_inputPeerUser = new TLRPC.TL_inputPeerUser();
+        joingroupcall.join_as = tL_inputPeerUser;
+        tL_inputPeerUser.user_id = bgc.h(k5.a(this.e).a).e();
+        ConnectionsManager.getInstance(this.e).sendRequest(joingroupcall, new cd6(this, i, (byte) 1));
+    }
+
+    public abstract void t();
+
+    public abstract void x();
+
+    public abstract void y(TLRPC.TL_dataJSON tL_dataJSON, boolean z);
+
+    public abstract void z(boolean z);
+
+    public void H() {
+    }
+
+    public void f() {
+    }
+
+    public void u() {
+    }
+
+    public void v() {
+    }
+
+    public void D(boolean z) {
+    }
+
+    public void w(TLRPC.TL_error tL_error) {
     }
 }

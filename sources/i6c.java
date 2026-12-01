@@ -1,53 +1,51 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class i6c {
-    public final HashSet a = new HashSet();
-    public final HashMap b = new HashMap();
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class i6c extends edc {
+    public static final /* synthetic */ int b = 0;
 
-    public static String c(int i, String str) {
-        if (str.length() <= (i << 1) + 1) {
-            return str;
-        }
-        return str.substring(0, i) + "…" + str.substring(str.length() - i);
+    static {
+        edc.h(new i6c());
     }
 
-    public final String a(String str) {
-        if (str == null) {
-            return null;
+    @Override // edc
+    public final void b(View view, fdc fdcVar, boolean z, oec oecVar, tec tecVar) {
+        j6c j6cVar = (j6c) view;
+        boolean z2 = false;
+        if (fdcVar.s) {
+            j6cVar.f();
+        } else {
+            Object obj = fdcVar.H;
+            if (obj == null) {
+                if (fdcVar.d == -2) {
+                    j6cVar.c();
+                } else {
+                    j6cVar.d((fdcVar.z & 1) != 0, fdcVar.r, fdcVar.e);
+                }
+            } else if (obj instanceof TLRPC.TL_forumTopic) {
+                boolean z3 = fdcVar.J;
+                long j = fdcVar.y;
+                if (z3) {
+                    j6cVar.b(j, (TLRPC.TL_forumTopic) obj, fdcVar.e);
+                } else {
+                    j6cVar.g(j, (TLRPC.TL_forumTopic) obj, fdcVar.e);
+                }
+            }
         }
-        String str2 = (String) this.b.get(str);
-        return str2 == null ? str : str2;
+        j6cVar.M = azd.a(fdcVar.z, 8) ? gl.M(10.0f) : 0;
+        if (tecVar != null && tecVar.k3 && j6cVar.s) {
+            z2 = true;
+        }
+        j6cVar.setReorder(z2);
     }
 
-    public final void b(int i, ArrayList arrayList) {
-        HashMap hashMap = new HashMap();
-        int size = arrayList.size();
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            String str = (String) obj;
-            String c = c(i, str);
-            ArrayList arrayList2 = (ArrayList) hashMap.get(c);
-            if (arrayList2 == null) {
-                arrayList2 = new ArrayList();
-                hashMap.put(c, arrayList2);
-            }
-            arrayList2.add(str);
-        }
-        for (ArrayList arrayList3 : hashMap.values()) {
-            if (arrayList3.size() == 1) {
-                String str2 = (String) arrayList3.get(0);
-                this.b.put(str2, c(i, str2));
-            } else {
-                b(i + 1, arrayList3);
-            }
-        }
+    @Override // edc
+    public final View d(Context context, tb9 tb9Var, int i, ysb ysbVar) {
+        return new j6c(i, ysbVar, context);
     }
 }

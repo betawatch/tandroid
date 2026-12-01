@@ -1,42 +1,60 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class hn1 implements ngc {
+public final /* synthetic */ class hn1 implements su2 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ Long d;
-    public final /* synthetic */ Object e;
+    public final /* synthetic */ ov1 b;
 
-    public /* synthetic */ hn1(Object obj, long j, long j2, Long l, byte b) {
+    public /* synthetic */ hn1(ov1 ov1Var, byte b) {
         this.a = b;
-        this.e = obj;
-        this.b = j;
-        this.c = j2;
-        this.d = l;
+        this.b = ov1Var;
     }
 
-    @Override // ngc
-    public final void a(Object obj) {
-        int i;
-        byte b = this.a;
-        Object obj2 = this.e;
-        switch (b) {
+    @Override // su2
+    public final void accept(Object obj) {
+        switch (this.a) {
             case 0:
-                ((cv1) obj2).R9(this.b, this.c, this.d, (Boolean) obj);
-                break;
-            default:
-                Boolean bool = (Boolean) obj;
-                i = ((e) ((qq1) obj2).b).currentAccount;
-                boolean z = false;
-                e1b v = e1b.v(i, false);
-                if (this.d.longValue() > 0 && bool.booleanValue()) {
-                    z = true;
+                Integer num = (Integer) obj;
+                int intValue = num.intValue();
+                ov1 ov1Var = this.b;
+                if (intValue != 0) {
+                    ov1Var.hd(true);
+                    ov1Var.J(num.intValue(), 0, 0, 0, false, true);
+                    break;
+                } else {
+                    ov1Var.A1 = 0;
+                    ov1Var.hd(true);
+                    ov1Var.getMessagesController().B3(ov1Var.l6, ov1Var.c());
+                    break;
                 }
-                v.h0(this.b, this.c, z, true);
+            case 1:
+                Integer num2 = (Integer) obj;
+                int intValue2 = num2.intValue();
+                ov1 ov1Var2 = this.b;
+                if (intValue2 != 0) {
+                    int i = ov1Var2.B1 - 1;
+                    ov1Var2.B1 = i;
+                    if (i <= 0) {
+                        ov1Var2.getMessagesController().A3(ov1Var2.l6, ov1Var2.c());
+                    }
+                    ov1Var2.gd(true);
+                    ov1Var2.J(num2.intValue(), 0, 0, 0, false, true);
+                    break;
+                } else {
+                    ov1Var2.B1 = 0;
+                    ov1Var2.gd(true);
+                    ov1Var2.getMessagesController().A3(ov1Var2.l6, ov1Var2.c());
+                    break;
+                }
+            default:
+                boolean booleanValue = ((Boolean) obj).booleanValue();
+                ov1 ov1Var3 = this.b;
+                ov1Var3.x7 = booleanValue;
+                if (!booleanValue) {
+                    ov1Var3.M6();
+                    break;
+                }
                 break;
         }
     }

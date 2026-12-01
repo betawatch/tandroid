@@ -1,76 +1,33 @@
 // default package
 
-import java.util.HashMap;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-import org.telegram.ui.PhotoViewer;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class i52 implements ngc {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ w52 e;
+public final /* synthetic */ class i52 implements gj {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ p52 b;
+    public final /* synthetic */ TLRPC.TL_messageMediaVenue c;
 
-    public /* synthetic */ i52(o52 o52Var, boolean z, boolean z2, int i) {
-        this.e = o52Var;
-        this.b = z;
-        this.c = z2;
-        this.d = i;
+    public /* synthetic */ i52(p52 p52Var, TLRPC.TL_messageMediaVenue tL_messageMediaVenue, byte b) {
+        this.a = b;
+        this.b = p52Var;
+        this.c = tL_messageMediaVenue;
     }
 
-    @Override // ngc
-    public final void a(Object obj) {
+    @Override // gj
+    public final void y(int i, int i2, boolean z) {
         byte b = this.a;
-        w52 w52Var = this.e;
+        p52 p52Var = this.b;
         switch (b) {
             case 0:
-                Long l = (Long) obj;
-                s12 s12Var = ((q52) w52Var).b.b;
-                if (s12Var != null) {
-                    s12Var.F3 = true;
-                }
-                s12Var.W3.H0(7, true, this.b, this.d, 0, 0L, s12Var.b1(), this.c, l.longValue());
-                HashMap hashMap = ChatAttachAlertPhotoLayout.z1;
-                hashMap.clear();
-                ChatAttachAlertPhotoLayout.y1.clear();
-                ChatAttachAlertPhotoLayout.A1.clear();
-                hashMap.clear();
-                PhotoViewer.r0();
-                PhotoViewer.r0().z(PhotoViewer.r0().Q, false);
-                PhotoViewer.r0().v2 = true;
+                p52Var.F0.b(this.c, p52Var.G0, z, i, 0L);
+                p52Var.d.W(true);
                 break;
             default:
-                Long l2 = (Long) obj;
-                PhotoViewer.r0();
-                PhotoViewer.r0().P = false;
-                PhotoViewer.r0().v2 = false;
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((o52) w52Var).c;
-                s12 s12Var2 = chatAttachAlertPhotoLayout.b;
-                s12Var2.s4 = true;
-                s12Var2.F3 = true;
-                chatAttachAlertPhotoLayout.c0(false);
-                q12 q12Var = s12Var2.W3;
-                boolean z = this.b;
-                q12Var.H0(z ? 4 : 8, true, this.c, this.d, 0, 0L, s12Var2.b1(), z, l2.longValue());
-                ChatAttachAlertPhotoLayout.y1.clear();
-                ChatAttachAlertPhotoLayout.A1.clear();
-                ChatAttachAlertPhotoLayout.z1.clear();
-                chatAttachAlertPhotoLayout.H.f();
-                chatAttachAlertPhotoLayout.w.f();
-                s12Var2.a(true);
-                PhotoViewer.r0();
-                PhotoViewer.r0().z(PhotoViewer.r0().Q, false);
-                PhotoViewer.r0().v2 = true;
+                p52Var.F0.b(this.c, p52Var.G0, z, i, 0L);
+                p52Var.d.W(true);
                 break;
         }
-    }
-
-    public /* synthetic */ i52(q52 q52Var, boolean z, int i, boolean z2) {
-        this.e = q52Var;
-        this.b = z;
-        this.d = i;
-        this.c = z2;
     }
 }

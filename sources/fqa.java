@@ -1,64 +1,61 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
+import android.view.View;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class fqa extends pg0 {
-    public final int F;
-    public final np4 G;
-    public long H;
-    public boolean I;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class fqa implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ kqa b;
 
-    public fqa(t73 t73Var, z73 z73Var, np4 np4Var, int i, Object obj, long j, long j2, long j3, int i2, np4 np4Var2) {
-        super(t73Var, z73Var, np4Var, i, obj, j, j2, -9223372036854775807L, -9223372036854775807L, j3);
-        this.F = i2;
-        this.G = np4Var2;
+    public /* synthetic */ fqa(kqa kqaVar, byte b) {
+        this.a = b;
+        this.b = kqaVar;
     }
 
-    @Override // wc6
-    public final void a() {
-        v5b v5bVar = this.r;
-        uh2 uh2Var = this.y;
-        uh2Var.getClass();
-        int i = 0;
-        for (pw9 pw9Var : (pw9[]) uh2Var.c) {
-            if (pw9Var.I != 0) {
-                pw9Var.I = 0L;
-                pw9Var.C = true;
-            }
-        }
-        v5c X = uh2Var.X(this.F);
-        X.g(this.G);
-        try {
-            long open = v5bVar.open(this.b.b(this.H));
-            if (open != -1) {
-                open += this.H;
-            }
-            ob3 ob3Var = new ob3(v5bVar, this.H, open);
-            while (true) {
-                long j = this.H;
-                if (i == -1) {
-                    X.a(this.h, 1, (int) j, 0, null);
-                    tle.a(v5bVar);
-                    this.I = true;
-                    return;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        kqa kqaVar = this.b;
+        switch (b) {
+            case 0:
+                if (!kqaVar.O && kqaVar.N) {
+                    kqaVar.x(true);
+                    break;
+                } else {
+                    d6 d6Var = kqaVar.k0;
+                    if (d6Var != null) {
+                        d6Var.b(-1);
+                        break;
+                    }
                 }
-                this.H = j + i;
-                i = X.f(ob3Var, ConnectionsManager.DEFAULT_DATACENTER_ID, true);
-            }
-        } catch (Throwable th) {
-            tle.a(v5bVar);
-            throw th;
+                break;
+            case 1:
+                if (kqaVar.s.length() != 0) {
+                    kqaVar.s.setText("");
+                } else if (kqaVar.L()) {
+                    while (kqaVar.L()) {
+                        kqaVar.W();
+                    }
+                } else if (kqaVar.Q()) {
+                    kqaVar.t();
+                }
+                kqaVar.s.requestFocus();
+                gl.F3(kqaVar.s);
+                break;
+            default:
+                if (kqaVar.s.length() == 0) {
+                    if (!kqaVar.Q()) {
+                        kqaVar.x(true);
+                        break;
+                    } else {
+                        kqaVar.t();
+                        break;
+                    }
+                } else {
+                    kqaVar.s.setText("");
+                    break;
+                }
         }
-    }
-
-    @Override // mo6
-    public final boolean d() {
-        return this.I;
-    }
-
-    @Override // wc6
-    public final void c() {
     }
 }

@@ -1,48 +1,47 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_iv;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class dp9 extends zbc {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class dp9 extends vo9 {
+    public final Paint Z;
 
-    static {
-        zbc.h(new dp9());
+    public dp9(zp9 zp9Var, Rect rect, int i) {
+        super(zp9Var, rect, i);
+        this.Z = new Paint(1);
     }
 
-    @Override // zbc
-    public final void b(View view, acc accVar, boolean z, jdc jdcVar, odc odcVar) {
-        TL_iv.RichText richText;
-        ep9 ep9Var = (ep9) view;
-        mk0 mk0Var = (mk0) accVar.H;
-        cp9 cp9Var = (cp9) accVar.I;
-        tj9 tj9Var = ep9Var.r;
-        ep9Var.a = mk0Var;
-        ep9Var.s = cp9Var;
-        ep9Var.f(hl.M(16.0f), hl.M(1.0f), hl.M(16.0f), hl.M(8.0f));
-        ep9Var.c(mk0Var);
-        if (cp9Var != null) {
-            richText = (TL_iv.RichText) ((ll9) cp9Var).a.u3.get(Long.valueOf(mk0Var.t));
-        } else {
-            richText = null;
-        }
-        if (String.valueOf(tj9Var.getText()).equals(cq9.l(richText))) {
-            return;
-        }
-        tj9Var.setTextSilently(bw3.m(cq9.r(richText, null, true), tj9Var.getPaint().getFontMetricsInt(), false, null, 0));
-        tj9Var.f();
+    @Override // vo9
+    public final int J() {
+        Rect rect = this.b;
+        return gl.M(12.0f) + rect.top + rect.bottom;
     }
 
-    @Override // zbc
-    public final View d(Context context, ra9 ra9Var, int i, trb trbVar) {
-        return new ep9(context, trbVar);
+    @Override // vo9
+    public final int L() {
+        return gl.M(32.0f);
     }
 
-    @Override // zbc
-    public final boolean f() {
-        return false;
+    @Override // vo9
+    public final void X(Canvas canvas) {
+        zp9 zp9Var = this.a;
+        int i = zp9Var.C;
+        int i2 = zp9Var.S;
+        int i3 = i + i2 + zp9Var.T;
+        Rect rect = this.b;
+        int i4 = rect.left;
+        int i5 = ((i3 - i4) - rect.right) / 2;
+        float f = (((r1 - i5) / 2.0f) - i2) + i4;
+        float M = (gl.M(12.0f) - gl.M(1.0f)) / 2.0f;
+        int v0 = ctb.v0(zp9Var.D() ? ctb.nl : ctb.ml, zp9Var.D);
+        Paint paint = this.Z;
+        paint.setColor(v0);
+        RectF rectF = gl.P;
+        rectF.set(f, M, i5 + f, gl.M(1.0f) + M);
+        canvas.drawRoundRect(rectF, gl.M(0.5f), gl.M(0.5f), paint);
     }
 }

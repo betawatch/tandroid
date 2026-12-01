@@ -1,142 +1,82 @@
 // default package
 
-import android.os.Bundle;
-import android.view.View;
-import java.io.Serializable;
+import android.opengl.GLES20;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class bd0 implements lgc, fd {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dd0 b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public class bd0 {
+    public int a;
+    public int b;
+    public int c;
 
-    public /* synthetic */ bd0(dd0 dd0Var, byte b) {
-        this.a = b;
-        this.b = dd0Var;
+    public bd0(String str, String str2) {
+        int l = ct9.l(35633, str);
+        this.b = l;
+        int l2 = ct9.l(35632, str2);
+        this.c = l2;
+        int glCreateProgram = GLES20.glCreateProgram();
+        GLES20.glAttachShader(glCreateProgram, l);
+        GLES20.glAttachShader(glCreateProgram, l2);
+        GLES20.glBindAttribLocation(glCreateProgram, 0, "aPosition");
+        GLES20.glBindAttribLocation(glCreateProgram, 1, "aTextureCoord");
+        GLES20.glLinkProgram(glCreateProgram);
+        int[] iArr = new int[1];
+        GLES20.glGetProgramiv(glCreateProgram, 35714, iArr, 0);
+        if (iArr[0] == 0) {
+            String glGetProgramInfoLog = GLES20.glGetProgramInfoLog(glCreateProgram);
+            GLES20.glDeleteProgram(glCreateProgram);
+            qmb.g(m00.i("Unable to link program: ", glGetProgramInfoLog));
+            throw null;
+        }
+        this.a = glCreateProgram;
+        int glGetUniformLocation = GLES20.glGetUniformLocation(glCreateProgram, "sTexture");
+        GLES20.glUseProgram(glCreateProgram);
+        GLES20.glUniform1i(glGetUniformLocation, 0);
     }
 
-    @Override // lgc
-    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        acc accVar = (acc) obj;
-        final View view = (View) obj2;
-        final dd0 dd0Var = this.b;
-        if (dd0Var.c.h(accVar)) {
-            return;
+    public static bd0 a(int i, byte[] bArr) {
+        yg5 yg5Var = new yg5();
+        yg5Var.a = bArr;
+        yg5Var.b = Math.min(i, bArr.length);
+        if (yg5Var.b() != -1590787827) {
+            return null;
         }
-        int i = accVar.d;
-        if (i == 2 || accVar.a == 17) {
-            Bundle bundle = new Bundle();
-            bundle.putLong("user_id", dd0Var.getUserConfig().e());
-            bundle.putInt("chatMode", 5);
-            bundle.putString("quick_reply", "away");
-            dd0Var.presentFragment(new cv1(bundle));
-            return;
+        yg5Var.c();
+        yg5Var.b();
+        int b = yg5Var.b();
+        if (yg5Var.d || b <= 0) {
+            return null;
         }
-        final byte b = 1;
-        if (i == 1) {
-            dd0Var.r = !dd0Var.r;
-            dd0Var.b.g3.O(true);
-            dd0Var.Y(true);
-            return;
+        int b2 = yg5Var.b();
+        yg5Var.c();
+        int b3 = yg5Var.b();
+        yg5Var.b();
+        if (yg5Var.d || b2 < 0) {
+            return null;
         }
-        if (i == 6) {
-            v41 v41Var = dd0Var.c;
-            dd0Var.s = true;
-            v41Var.h = true;
-            dd0Var.b.g3.O(true);
-            dd0Var.Y(true);
-            return;
+        long j = yg5Var.c + b2;
+        if (j > i) {
+            return null;
         }
-        final byte b2 = 0;
-        if (i == 7) {
-            v41 v41Var2 = dd0Var.c;
-            dd0Var.s = false;
-            v41Var2.h = false;
-            dd0Var.b.g3.O(true);
-            dd0Var.Y(true);
-            return;
-        }
-        if (i == 3) {
-            dd0Var.x = (byte) 0;
-            dd0Var.b.g3.O(true);
-            dd0Var.Y(true);
-            return;
-        }
-        if (i == 4) {
-            dd0Var.x = (byte) 1;
-            dd0Var.b.g3.O(true);
-            dd0Var.Y(true);
-            return;
-        }
-        if (i == 5) {
-            dd0Var.x = (byte) 2;
-            dd0Var.b.g3.O(true);
-            dd0Var.Y(true);
-        } else {
-            if (i == 8) {
-                jj.x(dd0Var.getParentActivity(), xd6.M0(2131752796, null), xd6.M0(2131752798, null), dd0Var.F, new hj() { // from class: cd0
-                    @Override // hj
-                    public final void y(int i2, int i3, boolean z) {
-                        byte b3 = b2;
-                        View view2 = view;
-                        dd0 dd0Var2 = dd0Var;
-                        switch (b3) {
-                            case 0:
-                                dd0Var2.F = i2;
-                                ((pob) view2).w(xd6.Q(i2), true);
-                                dd0Var2.Y(true);
-                                break;
-                            default:
-                                dd0Var2.G = i2;
-                                ((pob) view2).w(xd6.Q(i2), true);
-                                dd0Var2.Y(true);
-                                break;
-                        }
-                    }
-                });
-                return;
-            }
-            if (i == 9) {
-                jj.x(dd0Var.getParentActivity(), xd6.M0(2131752799, null), xd6.M0(2131752798, null), dd0Var.G, new hj() { // from class: cd0
-                    @Override // hj
-                    public final void y(int i2, int i3, boolean z) {
-                        byte b3 = b;
-                        View view2 = view;
-                        dd0 dd0Var2 = dd0Var;
-                        switch (b3) {
-                            case 0:
-                                dd0Var2.F = i2;
-                                ((pob) view2).w(xd6.Q(i2), true);
-                                dd0Var2.Y(true);
-                                break;
-                            default:
-                                dd0Var2.G = i2;
-                                ((pob) view2).w(xd6.Q(i2), true);
-                                dd0Var2.Y(true);
-                                break;
-                        }
-                    }
-                });
-            } else if (i == 10) {
-                boolean z = !dd0Var.w;
-                dd0Var.w = z;
-                ((tob) view).setChecked(z);
-                dd0Var.Y(true);
-            }
-        }
+        int i2 = (int) j;
+        return new bd0(b3, i2, i - i2);
     }
 
-    @Override // fd
-    public final void u(id idVar, int i) {
-        byte b = this.a;
-        dd0 dd0Var = this.b;
-        switch (b) {
-            case 1:
-                dd0Var.b0();
-                break;
-            default:
-                dd0Var.finishFragment();
-                break;
-        }
+    public final void b() {
+        GLES20.glDeleteProgram(this.a);
+        GLES20.glDeleteShader(this.b);
+        GLES20.glDeleteShader(this.c);
+    }
+
+    public /* synthetic */ bd0(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+    }
+
+    public bd0() {
+        this.a = 0;
+        this.b = 0;
+        this.c = 0;
     }
 }

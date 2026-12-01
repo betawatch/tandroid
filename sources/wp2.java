@@ -1,34 +1,71 @@
 // default package
 
-import java.io.Serializable;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class wp2 extends hx7 implements Serializable {
-    public final p03 a;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final class wp2 extends FrameLayout {
+    public final lm a;
+    public float b;
+    private final Path c;
+    public final /* synthetic */ aq2 d;
 
-    public wp2(p03 p03Var) {
-        this.a = p03Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wp2(aq2 aq2Var, Context context) {
+        super(context);
+        this.d = aq2Var;
+        this.a = new lm(250L, this, q53.h);
+        this.c = new Path();
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        return this.a.compare(obj, obj2);
-    }
-
-    @Override // java.util.Comparator
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        aq2 aq2Var = this.d;
+        View[] viewPages = aq2Var.j1.getViewPages();
+        this.b = 0.0f;
+        for (View view : viewPages) {
+            if (view != null) {
+                yp2 yp2Var = (yp2) view;
+                this.b = (yp2Var.b() * Utilities.i(1.0f - Math.abs(yp2Var.getTranslationX() / yp2Var.getMeasuredWidth()), 1.0f, 0.0f)) + this.b;
+                if (yp2Var.getVisibility() == 0) {
+                    yp2Var.c();
+                }
+            }
         }
-        return (obj instanceof wp2) && this.a == ((wp2) obj).a;
+        float e = this.a.e(false, this.b <= ((float) gl.m) ? 1.0f : 0.0f);
+        float max = (Math.max(gl.m, this.b) - (gl.m * e)) - (gl.M(10.0f) * Math.max(aq2Var.h1.e, aq2Var.i1.e));
+        this.b = max;
+        RectF rectF = gl.P;
+        rectF.set(aq2Var.s0, max, getWidth() - aq2Var.s0, gl.M(8.0f) + getHeight());
+        float V1 = gl.V1(e, gl.M(14.0f), 0);
+        canvas.drawRoundRect(rectF, V1, V1, aq2Var.F1);
+        canvas.save();
+        this.c.rewind();
+        this.c.addRoundRect(rectF, V1, V1, Path.Direction.CW);
+        canvas.clipPath(this.c);
+        super.dispatchDraw(canvas);
+        canvas.restore();
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() != 0 || motionEvent.getY() >= this.b) {
+            return super.dispatchTouchEvent(motionEvent);
+        }
+        this.d.dismiss();
+        return true;
     }
 
-    public final String toString() {
-        return this.a.toString();
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_30));
     }
 }

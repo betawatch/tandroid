@@ -1,90 +1,61 @@
 // default package
 
 import android.content.Context;
-import android.text.TextUtils;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class ska extends g0a {
-    public final /* synthetic */ yma J;
+public final /* synthetic */ class ska implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ eoa b;
+    public final /* synthetic */ ysb c;
+    public final /* synthetic */ a87 d;
+    public final /* synthetic */ int e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ska(yma ymaVar, Context context, e eVar, int i, long j, trb trbVar) {
-        super(context, eVar, i, j, trbVar);
-        this.J = ymaVar;
+    public /* synthetic */ ska(eoa eoaVar, ysb ysbVar, int i, a87 a87Var) {
+        this.b = eoaVar;
+        this.c = ysbVar;
+        this.e = i;
+        this.d = a87Var;
     }
 
-    @Override // g0a
-    public final void b(boolean z) {
-        vka vkaVar = this.J.L0;
-        vkaVar.setAlpha(1.0f - this.F);
-        vkaVar.setPivotX(vkaVar.getWidth() / 2.0f);
-        vkaVar.setScaleX(((1.0f - this.F) * 0.2f) + 0.8f);
-        vkaVar.setPivotY(hl.M(48.0f));
-        vkaVar.setScaleY(((1.0f - this.F) * 0.2f) + 0.8f);
-    }
-
-    @Override // g0a
-    public final boolean f(k89 k89Var) {
-        gla glaVar;
-        yma ymaVar = this.J;
-        r7 r7Var = ymaVar.q0;
-        if (r7Var == null) {
-            return false;
-        }
-        ymaVar.Z0 = k89Var;
-        String obj = r7Var.getSearchField().getText().toString();
-        ymaVar.X0 = (obj.length() == 0 && ymaVar.Z0 == null) ? false : true;
-        ymaVar.z1(false);
-        int i = ymaVar.n0[0].F;
-        if (i == 11) {
-            kma kmaVar = ymaVar.V;
-            if (kmaVar != null) {
-                kmaVar.E(ymaVar.Z0, obj);
-            }
-            hl.u1(r7Var.getSearchField());
-            return true;
-        }
-        if (i == 12 && (glaVar = ymaVar.W) != null) {
-            jv1 jv1Var = glaVar.a;
-            bs1 bs1Var = jv1Var.D1;
-            if (bs1Var != null) {
-                bs1Var.e(k89Var, true);
-            }
-            boolean z = (TextUtils.isEmpty(jv1Var.I3) && jv1Var.F3 == null) ? false : true;
-            jv1Var.H3 = z;
-            jv1Var.r0 = z;
-            jv1Var.Oc(false);
-            jv1Var.pd();
-        }
-        return true;
-    }
-
-    @Override // g0a
-    public final void h(boolean z) {
-        super.h(z);
-        yma ymaVar = this.J;
-        ska skaVar = ymaVar.M0;
-        g(ymaVar.Y0 && (ymaVar.getSelectedTab() == 11 || ymaVar.getSelectedTab() == 12) && skaVar.a());
-        r7 r7Var = ymaVar.p0;
-        if (r7Var != null) {
-            int i = (a() && ymaVar.y1.getUserConfig().p()) ? R.drawable.navbar_search_tag : R.drawable.outline_header_search;
-            s59 s59Var = r7Var.y;
-            if (s59Var != null && r7Var.E != i) {
-                if (z) {
-                    r7Var.E = i;
-                    hl.M3(s59Var, i);
-                } else {
-                    r7Var.E = i;
-                    s59Var.setImageResource(i);
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                hd[] hdVarArr = {new hd(3, this.c, this.b.getContext())};
+                int i = this.e;
+                int v0 = nca.B(i).v0(this.d, null, new hi0(hdVarArr, (byte) 10));
+                if (v0 != 0) {
+                    gl.e3(new wka(hdVarArr, i, v0, (byte) 0), 500L);
+                    break;
                 }
-            }
+                break;
+            default:
+                eoa eoaVar = this.b;
+                Context context = eoaVar.getContext();
+                ysb ysbVar = this.c;
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ysbVar, context);
+                hd hdVar = alertDialog$Builder.a;
+                hdVar.Q0 = false;
+                a87 a87Var = this.d;
+                if (a87Var.b4()) {
+                    hdVar.S = ve6.M0(2131744473, null);
+                    hdVar.U = ve6.M0(2131744474, null);
+                } else {
+                    hdVar.S = ve6.M0(2131744478, null);
+                    hdVar.U = ve6.M0(2131744479, null);
+                }
+                alertDialog$Builder.j(ve6.M0(2131744490, null), new zm(eoaVar, ysbVar, a87Var, this.e, (byte) 10));
+                yo8.y(null, 2131752562, alertDialog$Builder, null);
+                break;
         }
-        r7 r7Var2 = ymaVar.q0;
-        if (r7Var2 != null) {
-            r7Var2.setSearchFieldHint(xd6.M0((skaVar != null && skaVar.a() && ymaVar.getSelectedTab() == 11) ? 2131745588 : 2131745556, null));
-        }
+    }
+
+    public /* synthetic */ ska(eoa eoaVar, ysb ysbVar, a87 a87Var, int i) {
+        this.b = eoaVar;
+        this.c = ysbVar;
+        this.d = a87Var;
+        this.e = i;
     }
 }

@@ -1,92 +1,46 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class i71 extends mmc {
-    public m8 a;
-    public final /* synthetic */ Context b;
-    public final /* synthetic */ n05 c;
-    public final /* synthetic */ e d;
-    public final /* synthetic */ poa e;
-    public final /* synthetic */ x71 f;
+public final class i71 extends l61 {
+    public final /* synthetic */ j71 f0;
 
-    public i71(x71 x71Var, Context context, n05 n05Var, e eVar, poa poaVar) {
-        this.f = x71Var;
-        this.b = context;
-        this.c = n05Var;
-        this.d = eVar;
-        this.e = poaVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public i71(j71 j71Var, Context context) {
+        super(context, 11, l61.a0, 0, l61.b0);
+        this.f0 = j71Var;
     }
 
-    @Override // mmc
-    public final void b(View view, int i, int i2) {
-        x71 x71Var = this.f;
-        ra9 a = x71Var.a(view);
-        ArrayList arrayList = x71Var.f;
-        a.setAdapter(((v71) arrayList.get(i)).c);
-        if (((v71) arrayList.get(i)).b == 1 || ((v71) arrayList.get(i)).b == 4) {
-            view.getContext();
-            a.setLayoutManager(new u75(3));
+    @Override // l61
+    public final void c(int i, boolean z) {
+        l71 l71Var = (l71) this.f0.f;
+        if (!z) {
+            l71Var.b.s1();
+            return;
+        }
+        int i2 = -1;
+        if (i == 8) {
+            i = -1;
+        }
+        int i3 = 0;
+        while (true) {
+            if (i3 < l71Var.g0.size()) {
+                h71 h71Var = (h71) l71Var.g0.get(i3);
+                if (h71Var != null && h71Var.a == 11 && h71Var.f == i) {
+                    i2 = i3;
+                    break;
+                }
+                i3++;
+            } else {
+                break;
+            }
+        }
+        if (i2 >= 0) {
+            l71Var.b.j1(new xd(i2, (byte) 2), 0, true);
         } else {
-            view.getContext();
-            a.setLayoutManager(new e76());
+            l71Var.b.s1();
         }
-        a.setTag(Integer.valueOf(((v71) arrayList.get(i)).b));
-        view.setTag(Integer.valueOf(((v71) arrayList.get(i)).b));
-        if (this.e != null) {
-            ((va9) x71Var.n).M(view);
-        }
-    }
-
-    @Override // mmc
-    public final View d(int i) {
-        Context context = this.b;
-        ra9 ra9Var = new ra9(context, null);
-        n05 n05Var = this.c;
-        if (n05Var != null) {
-            n05Var.b(ra9Var);
-        }
-        lc3 lc3Var = (lc3) ra9Var.getItemAnimator();
-        lc3Var.C = false;
-        lc3Var.m = false;
-        ra9Var.setClipToPadding(false);
-        if (i != 1 && i != 4 && n05Var != null) {
-            ra9Var.setSections(false);
-        }
-        ra9Var.setCaptureSectionsDecoratorAllowed(true);
-        x71 x71Var = this.f;
-        if (i == 1) {
-            ra9Var.setPadding(hl.M(2.0f), 0, 0, x71Var.w);
-        } else {
-            ra9Var.setPadding(0, 0, 0, x71Var.w);
-        }
-        ra9Var.setOnItemClickListener(new h71(this, ra9Var));
-        ra9Var.setOnItemLongClickListener(new ie((Object) this, (Object) ra9Var, (Object) this.d, (byte) 9));
-        return this.e == null ? ra9Var : new w71(ra9Var, context);
-    }
-
-    @Override // mmc
-    public final int e() {
-        return this.f.f.size();
-    }
-
-    @Override // mmc
-    public final int f(int i) {
-        return ((v71) this.f.f.get(i)).b;
-    }
-
-    @Override // mmc
-    public final CharSequence g(int i) {
-        return ((v71) this.f.f.get(i)).a;
-    }
-
-    @Override // mmc
-    public final int h(int i) {
-        return ((v71) this.f.f.get(i)).b;
     }
 }

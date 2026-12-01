@@ -1,115 +1,147 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.io.UnsupportedEncodingException;
-import java.nio.ByteBuffer;
-import java.util.HashMap;
-import org.chromium.support_lib_boundary.WebViewProviderFactoryBoundaryInterface;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.text.TextWatcher;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class lg5 extends h2 {
-    public static final /* synthetic */ yj3 E;
-    public static final /* synthetic */ yj3 F;
-    public static final /* synthetic */ yj3 G;
-    public static final /* synthetic */ yj3 x;
-    public static final /* synthetic */ yj3 y;
-    public String e;
-    public String f;
-    public long h;
-    public long n;
-    public long r;
-    public boolean s;
-    public long w;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class lg5 extends sb9 {
+    public final Context c;
+    public final /* synthetic */ ng5 d;
 
-    static {
-        f94 f94Var = new f94(lg5.class, "HandlerBox.java");
-        x = f94Var.e(f94Var.d("getHandlerType", "com.coremedia.iso.boxes.HandlerBox", "", "", "java.lang.String"));
-        y = f94Var.e(f94Var.d("setName", "com.coremedia.iso.boxes.HandlerBox", "java.lang.String", "name", "void"));
-        E = f94Var.e(f94Var.d("setHandlerType", "com.coremedia.iso.boxes.HandlerBox", "java.lang.String", "handlerType", "void"));
-        F = f94Var.e(f94Var.d("getName", "com.coremedia.iso.boxes.HandlerBox", "", "", "java.lang.String"));
-        f94Var.e(f94Var.d("getHumanReadableTrackType", "com.coremedia.iso.boxes.HandlerBox", "", "", "java.lang.String"));
-        G = f94Var.e(f94Var.d("toString", "com.coremedia.iso.boxes.HandlerBox", "", "", "java.lang.String"));
-        HashMap hashMap = new HashMap();
-        hashMap.put("odsm", "ObjectDescriptorStream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
-        hashMap.put("crsm", "ClockReferenceStream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
-        hashMap.put("sdsm", "SceneDescriptionStream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
-        hashMap.put("m7sm", "MPEG7Stream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
-        hashMap.put("ocsm", "ObjectContentInfoStream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
-        hashMap.put("ipsm", "IPMP Stream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
-        hashMap.put("mjsm", "MPEG-J Stream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
-        hashMap.put("mdir", "Apple Meta Data iTunes Reader");
-        hashMap.put("mp7b", "MPEG-7 binary XML");
-        hashMap.put("mp7t", "MPEG-7 XML");
-        hashMap.put("vide", "Video Track");
-        hashMap.put("soun", "Sound Track");
-        hashMap.put("hint", "Hint Track");
-        hashMap.put("appl", "Apple specific");
-        hashMap.put("meta", "Timed Metadata track - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
-        DesugarCollections.unmodifiableMap(hashMap);
+    public lg5(ng5 ng5Var, Context context) {
+        this.d = ng5Var;
+        this.c = context;
     }
 
-    @Override // h2, z1
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        this.w = tue.g(byteBuffer);
-        this.e = tue.b(byteBuffer);
-        this.h = tue.g(byteBuffer);
-        this.n = tue.g(byteBuffer);
-        this.r = tue.g(byteBuffer);
-        if (byteBuffer.remaining() <= 0) {
-            this.s = false;
+    @Override // sb9
+    public final boolean D(yc9 yc9Var) {
+        return yc9Var.f == 0;
+    }
+
+    @Override // bc9
+    public final int b() {
+        return this.d.H;
+    }
+
+    @Override // bc9
+    public final int d(int i) {
+        ng5 ng5Var = this.d;
+        if ((i >= ng5Var.F && i < ng5Var.G) || i == ng5Var.K) {
+            return 0;
+        }
+        if (i == ng5Var.E || i == ng5Var.I) {
+            return 4;
+        }
+        if (i == ng5Var.y || i == ng5Var.L) {
+            return 1;
+        }
+        return i == ng5Var.J ? 5 : 0;
+    }
+
+    @Override // bc9
+    public final void t(yc9 yc9Var, int i) {
+        int i2;
+        ng5 ng5Var = this.d;
+        boolean z = ng5Var.O;
+        int i3 = yc9Var.f;
+        View view = yc9Var.a;
+        if (i3 == 0) {
+            q8b q8bVar = (q8b) view;
+            if (i == ng5Var.K) {
+                q8bVar.b(false, false);
+                q8bVar.d(ng5Var.r, false, false);
+                q8bVar.setDeleteAction(new td5(this, (byte) 6));
+                return;
+            }
+            i2 = ((e) ng5Var).currentAccount;
+            ArrayList t0 = ov6.d0(i2).t0(ng5Var.d0());
+            int i4 = i - ng5Var.F;
+            TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) t0.get(i4);
+            q8bVar.d((TLRPC.TL_messages_stickerSet) t0.get(i4), i4 != t0.size() - 1, false);
+            q8bVar.setDeleteAction(null);
+            TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = ng5Var.r;
+            q8bVar.b(tL_messages_stickerSet.set.id == (tL_messages_stickerSet2 != null ? tL_messages_stickerSet2.set.id : ng5Var.c0(ng5Var.w) != null ? ng5Var.c0(ng5Var.w).id : 0L), false);
             return;
         }
-        byte[] bArr = new byte[byteBuffer.remaining()];
-        byteBuffer.get(bArr);
-        try {
-            String str = new String(bArr, "UTF-8");
-            this.f = str;
-            if (!str.endsWith(WebViewProviderFactoryBoundaryInterface.MULTI_COOKIE_VALUE_SEPARATOR)) {
-                this.s = false;
-            } else {
-                this.f = ls2.m(1, 0, this.f);
-                this.s = true;
+        if (i3 == 1) {
+            if (i != ng5Var.y) {
+                if (i == ng5Var.L) {
+                    ((lqb) view).setText(ve6.M0(2131754422, null));
+                    return;
+                }
+                return;
             }
-        } catch (UnsupportedEncodingException e) {
-            throw new Error(e);
+            String M0 = ve6.M0(z ? 2131752086 : 2131752071, null);
+            int indexOf = M0.indexOf("@stickers");
+            if (indexOf == -1) {
+                ((lqb) view).setText(M0);
+                return;
+            }
+            try {
+                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(M0);
+                spannableStringBuilder.setSpan(new ui(this, r4 ? (byte) 1 : (byte) 0), indexOf, indexOf + 9, 18);
+                ((lqb) view).setText(spannableStringBuilder);
+                return;
+            } catch (Exception e) {
+                ae4.g(e, true);
+                ((lqb) view).setText(M0);
+                return;
+            }
+        }
+        if (i3 == 4) {
+            if (i == ng5Var.I) {
+                ((mi5) view).setText(ve6.M0(2131754427, null));
+                return;
+            } else {
+                ((mi5) view).setText(ve6.M0(z ? 2131752087 : 2131752072, null));
+                return;
+            }
+        }
+        if (i3 == 5) {
+            kg5 kg5Var = (kg5) view;
+            boolean z2 = ng5Var.K > 0;
+            TLRPC.TL_messages_stickerSet tL_messages_stickerSet3 = ng5Var.r;
+            kg5Var.b = z2;
+            gv3 gv3Var = kg5Var.a;
+            TextWatcher textWatcher = kg5Var.f;
+            gv3Var.removeTextChangedListener(textWatcher);
+            if (tL_messages_stickerSet3 == null) {
+                gv3Var.setText("");
+            } else {
+                String str = tL_messages_stickerSet3.set.short_name;
+                gv3Var.setText(str);
+                gv3Var.setSelection(str.length());
+            }
+            gv3Var.addTextChangedListener(textWatcher);
         }
     }
 
-    @Override // h2, z1
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        byteBuffer.putInt((int) this.w);
-        byteBuffer.put(tv5.d(this.e));
-        byteBuffer.putInt((int) this.h);
-        byteBuffer.putInt((int) this.n);
-        byteBuffer.putInt((int) this.r);
-        String str = this.f;
-        if (str != null) {
-            byteBuffer.put(a7f.a(str));
+    @Override // bc9
+    public final yc9 x(ViewGroup viewGroup, int i) {
+        View q8bVar;
+        Context context = this.c;
+        if (i == 0) {
+            q8bVar = new q8b(context, 3);
+            aub.h(ctb.d6, null, q8bVar);
+        } else if (i == 1) {
+            q8bVar = new lqb(context);
+        } else if (i != 5) {
+            q8bVar = new mi5(context);
+            aub.h(ctb.d6, null, q8bVar);
+        } else {
+            ng5 ng5Var = this.d;
+            kg5 kg5Var = new kg5(ng5Var, context);
+            ng5Var.P = kg5Var;
+            q8bVar = kg5Var;
         }
-        if (this.s) {
-            byteBuffer.put((byte) 0);
-        }
-    }
-
-    @Override // z1
-    public final long getContentSize() {
-        boolean z = this.s;
-        String str = this.f;
-        return z ? a7f.b(str) + 25 : a7f.b(str) + 24;
-    }
-
-    public final String toString() {
-        a3d b = f94.b(G, this, this);
-        qf9.a().getClass();
-        qf9.b(b);
-        StringBuilder sb = new StringBuilder("HandlerBox[handlerType=");
-        dp1.r(f94.b(x, this, this));
-        sb.append(this.e);
-        sb.append(";name=");
-        dp1.r(f94.b(F, this, this));
-        return b00.k(sb, this.f, "]");
+        q8bVar.setLayoutParams(new kc9(-1, -2));
+        return new db9(q8bVar);
     }
 }

@@ -1,57 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class x90 {
+public final class x90 extends d13 {
     public final String a;
-    public final String b;
-    public final String c;
 
-    public x90(String str, String str2, String str3) {
-        if (str == null) {
-            p4d.j("Null crashlyticsInstallId");
-            throw null;
-        }
+    public x90(String str) {
         this.a = str;
-        this.b = str2;
-        this.c = str3;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof x90) {
-            x90 x90Var = (x90) obj;
-            if (this.a.equals(x90Var.a)) {
-                String str = x90Var.b;
-                String str2 = this.b;
-                if (str2 != null ? str2.equals(str) : str == null) {
-                    String str3 = x90Var.c;
-                    String str4 = this.c;
-                    if (str4 != null ? str4.equals(str3) : str3 == null) {
-                        return true;
-                    }
-                }
-            }
+        if (!(obj instanceof d13)) {
+            return false;
         }
-        return false;
+        return this.a.equals(((x90) ((d13) obj)).a);
     }
 
     public final int hashCode() {
-        int hashCode = (this.a.hashCode() ^ 1000003) * 1000003;
-        String str = this.b;
-        int hashCode2 = (hashCode ^ (str == null ? 0 : str.hashCode())) * 1000003;
-        String str2 = this.c;
-        return hashCode2 ^ (str2 != null ? str2.hashCode() : 0);
+        return 1000003 ^ this.a.hashCode();
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("InstallIds{crashlyticsInstallId=");
-        sb.append(this.a);
-        sb.append(", firebaseInstallationId=");
-        sb.append(this.b);
-        sb.append(", firebaseAuthenticationToken=");
-        return b00.k(sb, this.c, "}");
+        return m00.k(new StringBuilder("User{identifier="), this.a, "}");
     }
 }

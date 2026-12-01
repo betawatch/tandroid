@@ -1,51 +1,49 @@
 // default package
 
-import java.io.Serializable;
+import android.view.View;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class oi1 implements loa, fd, lgc {
-    public final /* synthetic */ kj1 a;
+public final /* synthetic */ class oi1 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ui1 b;
 
-    public /* synthetic */ oi1(kj1 kj1Var) {
-        this.a = kj1Var;
+    public /* synthetic */ oi1(ui1 ui1Var, byte b) {
+        this.a = b;
+        this.b = ui1Var;
     }
 
-    @Override // loa
-    public final int c() {
-        return this.a.R0;
-    }
-
-    @Override // lgc
-    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        kj1 kj1Var = this.a;
-        pi1 pi1Var = kj1Var.s1;
-        int i = kj1Var.o0;
-        long j = kj1Var.p0;
-        int i2 = ((acc) obj).d;
-        if (i2 != 1) {
-            if (i2 == 4) {
-                kj1Var.m0.presentFragment(new pg1(j));
-            }
-        } else {
-            if (kj1Var.r0 >= ef7.s1(i).l4.c2.f()) {
-                kj1Var.j1 = !kj1Var.j1;
-                hl.r(pi1Var);
-                hl.e3(pi1Var, 1000L);
-                kj1Var.X0.g3.O(true);
-                return;
-            }
-            if (kj1Var.q0 != null) {
-                s66 s66Var = new s66(30, kj1Var.o0, kj1Var.n0, kj1Var.getContext(), kj1Var.m0);
-                s66Var.t1(j);
-                s66Var.r1(kj1Var.q0, true);
-                ef7.s1(i).G0().b(j, kj1Var.q0, new y0(kj1Var, s66Var, (byte) 16));
-            }
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        ui1 ui1Var = this.b;
+        switch (b) {
+            case 0:
+                ui1Var.g0(view);
+                break;
+            case 1:
+                ui1Var.x.n(ui1Var.E != null, new li1(ui1Var, (byte) 2), new o1(ui1Var, (byte) 11), 0);
+                ui1Var.L.H(0);
+                ui1Var.L.K(43);
+                ui1Var.n.d();
+                break;
+            case 2:
+                if (!ui1Var.l0) {
+                    ui1Var.k0();
+                    break;
+                } else if (ui1Var.c0) {
+                    ui1Var.c0 = false;
+                    ui1Var.m0();
+                    break;
+                }
+                break;
+            default:
+                if (!ui1Var.c0) {
+                    ui1Var.c0 = true;
+                    ui1Var.m0();
+                    break;
+                }
+                break;
         }
-    }
-
-    @Override // fd
-    public final void u(id idVar, int i) {
-        this.a.m0.presentFragment(new nbc(6, null));
     }
 }

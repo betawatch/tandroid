@@ -1,55 +1,40 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.view.MotionEvent;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class qr1 extends ov1 {
-    public final /* synthetic */ cv1 d;
+public final class qr1 extends f3c {
+    public final /* synthetic */ ov1 e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qr1(cv1 cv1Var, Context context) {
-        super(context);
-        this.d = cv1Var;
+    public qr1(ov1 ov1Var, Context context, int i, ysb ysbVar) {
+        super(i, ysbVar, context);
+        this.e = ov1Var;
     }
 
-    @Override // android.view.View
-    public final boolean hasOverlappingRendering() {
-        return false;
+    @Override // f3c, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        a aVar;
+        if (getAlpha() == 0.0f) {
+            return false;
+        }
+        ov1 ov1Var = this.e;
+        aVar = ((e) ov1Var).actionBar;
+        if (aVar.C() || ov1Var.a8()) {
+            return false;
+        }
+        return super.onTouchEvent(motionEvent);
     }
 
     @Override // android.view.View
     public final void setTranslationY(float f) {
+        if (getTranslationY() != f) {
+            invalidate();
+        }
         super.setTranslationY(f);
-        cv1 cv1Var = this.d;
-        pr1 pr1Var = cv1Var.a0;
-        if (pr1Var != null) {
-            pr1Var.invalidate();
-        }
-        if (getVisibility() != 8) {
-            cv1Var.F7(true);
-            FrameLayout frameLayout = cv1Var.R;
-            if (frameLayout != null) {
-                frameLayout.setTranslationY(f);
-            }
-            cv1Var.M7();
-            cv1Var.O7();
-            View view = cv1Var.fragmentView;
-            if (view != null) {
-                view.invalidate();
-            }
-        }
-    }
-
-    @Override // android.view.View
-    public final void setVisibility(int i) {
-        FrameLayout frameLayout;
-        super.setVisibility(i);
-        if (i != 8 || (frameLayout = this.d.R) == null) {
-            return;
-        }
-        frameLayout.setTranslationY(0.0f);
     }
 }

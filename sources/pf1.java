@@ -1,43 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class pf1 extends jb2 {
-    public int W;
-    public fv0 X;
-    public final /* synthetic */ yf1 Y;
+public final /* synthetic */ class pf1 implements wa9, g15 {
+    public final /* synthetic */ kg1 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pf1(yf1 yf1Var, ra9 ra9Var, trb trbVar) {
-        super(null, ra9Var, trbVar);
-        this.Y = yf1Var;
-        this.W = -1;
+    @Override // wa9
+    public final void e() {
+        this.a.g1();
     }
 
-    @Override // jb2, lc3
-    public final void N() {
-        super.N();
-        fv0 fv0Var = this.X;
-        if (fv0Var != null) {
-            hl.r(fv0Var);
-        }
-        fv0 fv0Var2 = new fv0(this, (byte) 24);
-        this.X = fv0Var2;
-        hl.d3(fv0Var2);
-    }
-
-    @Override // jb2
-    public final void V() {
-        if (this.W == -1) {
-            this.W = this.Y.getNotificationCenter().p(yf1.S0, this.W, false);
-        }
-        fv0 fv0Var = this.X;
-        if (fv0Var != null) {
-            hl.r(fv0Var);
-            this.X = null;
-        }
-        if (g11.a) {
-            ed4.b("admin logs chatItemAnimator disable notifications");
-        }
+    @Override // g15
+    public final void o(int i) {
+        this.a.Q0(i);
     }
 }

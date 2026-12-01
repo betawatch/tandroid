@@ -1,230 +1,318 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.net.Uri;
-import android.text.TextUtils;
 import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_toncenter;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.Wallet.c;
-import org.telegram.ui.WallpapersListActivity;
-import org.telegram.utils.twidget.z;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class rtc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class rtc extends xhb {
+    public rda n;
+    public int o;
+    public boolean p;
+    public stc q;
+    public ac9 r;
 
-    public /* synthetic */ rtc(int i, Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = obj;
-        this.d = obj2;
+    @Override // xhb
+    public final void a(long j) {
+        this.g = j;
+        this.p = j != 0;
+        stc stcVar = this.q;
+        this.o = stcVar != null ? stcVar.e : 0;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // java.lang.Runnable
-    public final void run() {
-        f5d f5dVar;
-        Object[] objArr = 0;
-        switch (this.a) {
-            case 0:
-                int i = this.b;
-                otc otcVar = (otc) this.c;
-                c cVar = (c) this.d;
-                ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i);
-                connectionsManager.sendRequestTyped(new TL_toncenter.getOnrampProviders(), new ic(objArr == true ? 1 : 0), new p((Object) otcVar, (Object) cVar, (Object) connectionsManager, (byte) 28));
-                break;
-            case 1:
-                Context context = (Context) this.c;
-                int i2 = this.b;
-                String str = ((TL_wallet.walletTransaction[]) this.d)[0].tx_hash;
-                if (!TextUtils.isEmpty(str)) {
-                    String str2 = ef7.s1(i2).l4.P1.f;
-                    if (TextUtils.isEmpty(str2)) {
-                        str2 = "https://tonviewer.com/";
-                    } else if (!str2.endsWith("/")) {
-                        str2 = str2.concat("/");
-                    }
-                    StringBuilder l = b00.l(str2, "transaction/");
-                    l.append(Uri.encode(str));
-                    n01.w(context, l.toString(), false);
-                    break;
-                }
-                break;
-            case 2:
-                bvc bvcVar = (bvc) this.c;
-                int i3 = this.b;
-                Bitmap[] bitmapArr = (Bitmap[]) this.d;
-                if (bvcVar.f0 == i3) {
-                    bvcVar.i(bitmapArr);
-                    bvcVar.a.run();
-                    break;
-                }
-                break;
-            case 3:
-                hxc hxcVar = (hxc) this.c;
-                int i4 = this.b;
-                mzc mzcVar = (mzc) this.d;
-                int i5 = i4 + 1;
-                ArrayList arrayList = hxcVar.w;
-                if (i5 < arrayList.size()) {
-                    ((mzc) arrayList.get(i5)).a.requestFocus();
-                    break;
-                } else {
-                    hl.u1(mzcVar);
-                    break;
-                }
-            case 4:
-                gzc gzcVar = (gzc) this.c;
-                int i6 = this.b;
-                mzc mzcVar2 = (mzc) this.d;
-                int i7 = i6 + 1;
-                ArrayList arrayList2 = gzcVar.d;
-                if (i7 < arrayList2.size()) {
-                    ((mzc) arrayList2.get(i7)).a.requestFocus();
-                    break;
-                } else {
-                    hl.u1(mzcVar2);
-                    break;
-                }
-            case 5:
-                int i8 = this.b;
-                String str3 = (String) this.c;
-                ngc ngcVar = (ngc) this.d;
-                yzc[] yzcVarArr = yzc.f;
-                yzc yzcVar = yzcVarArr[i8];
-                if (yzcVar == null) {
-                    yzcVar = new yzc(i8);
-                    yzcVarArr[i8] = yzcVar;
-                }
-                yzcVar.d(str3, true, null, null, ngcVar);
-                break;
-            case 6:
-                p0d p0dVar = (p0d) this.c;
-                int i9 = this.b;
-                TLObject tLObject = (TLObject) this.d;
-                HashMap hashMap = p0dVar.e;
-                WallpapersListActivity wallpapersListActivity = p0dVar.F;
-                ArrayList arrayList3 = p0dVar.d;
-                if (i9 == p0dVar.w) {
-                    p0dVar.s = 0;
-                    int size = arrayList3.size();
-                    if (tLObject != null) {
-                        TLRPC.messages_BotResults messages_botresults = (TLRPC.messages_BotResults) tLObject;
-                        p0dVar.r = messages_botresults.next_offset;
-                        int size2 = messages_botresults.results.size();
-                        for (int i10 = 0; i10 < size2; i10++) {
-                            TLRPC.BotInlineResult botInlineResult = messages_botresults.results.get(i10);
-                            if ("photo".equals(botInlineResult.type) && !hashMap.containsKey(botInlineResult.id)) {
-                                yq6 yq6Var = new yq6();
-                                TLRPC.Photo photo = botInlineResult.photo;
-                                if (photo != null) {
-                                    TLRPC.PhotoSize x = zc4.x(photo.sizes, hl.Z0(false), false, null, false);
-                                    TLRPC.PhotoSize x2 = zc4.x(botInlineResult.photo.sizes, lq7.q5, false, null, false);
-                                    if (x != null) {
-                                        yq6Var.E = x.w;
-                                        yq6Var.F = x.h;
-                                        yq6Var.L = x;
-                                        yq6Var.K = botInlineResult.photo;
-                                        yq6Var.G = x.size;
-                                        yq6Var.M = x2;
-                                        yq6Var.B = botInlineResult.id;
-                                        yq6Var.H = false;
-                                        arrayList3.add(yq6Var);
-                                        hashMap.put(yq6Var.B, yq6Var);
+    @Override // xhb
+    public final long b(m28 m28Var) {
+        if ((m28Var.a[0] & 1) == 1) {
+            return -1L;
+        }
+        rda rdaVar = this.n;
+        rdaVar.getClass();
+        byte b = m28Var.a[0];
+        stc stcVar = (stc) rdaVar.a;
+        js5[] js5VarArr = (js5[]) rdaVar.d;
+        int i = js5VarArr[(b >> 1) & (nr7.d4 >>> (8 - o8f.a(js5VarArr.length - 1)))].b ? stcVar.f : stcVar.e;
+        long j = this.p ? (this.o + i) / 4 : 0;
+        byte[] bArr = m28Var.a;
+        int length = bArr.length;
+        int i2 = m28Var.c + 4;
+        if (length < i2) {
+            byte[] copyOf = Arrays.copyOf(bArr, i2);
+            m28Var.L(copyOf.length, copyOf);
+        } else {
+            m28Var.M(i2);
+        }
+        byte[] bArr2 = m28Var.a;
+        int i3 = m28Var.c;
+        bArr2[i3 - 4] = (byte) (j & 255);
+        bArr2[i3 - 3] = (byte) ((j >>> 8) & 255);
+        bArr2[i3 - 2] = (byte) ((j >>> 16) & 255);
+        bArr2[i3 - 1] = (byte) ((j >>> 24) & 255);
+        this.p = true;
+        this.o = i;
+        return j;
+    }
+
+    @Override // xhb
+    public final boolean c(m28 m28Var, long j, whb whbVar) {
+        rda rdaVar;
+        if (this.n != null) {
+            ((kq4) whbVar.b).getClass();
+            return false;
+        }
+        stc stcVar = this.q;
+        int i = 4;
+        if (stcVar == null) {
+            o8f.c(1, m28Var, false);
+            m28Var.s();
+            int A = m28Var.A();
+            int s = m28Var.s();
+            int o = m28Var.o();
+            int i2 = o <= 0 ? -1 : o;
+            int o2 = m28Var.o();
+            int i3 = o2 <= 0 ? -1 : o2;
+            m28Var.o();
+            int A2 = m28Var.A();
+            int pow = (int) Math.pow(2.0d, A2 & 15);
+            int pow2 = (int) Math.pow(2.0d, (A2 & nr7.O3) >> 4);
+            m28Var.A();
+            this.q = new stc(A, s, i2, i3, pow, pow2, Arrays.copyOf(m28Var.a, m28Var.c));
+        } else {
+            ac9 ac9Var = this.r;
+            if (ac9Var == null) {
+                this.r = o8f.b(m28Var, true, true);
+            } else {
+                int i4 = m28Var.c;
+                byte[] bArr = new byte[i4];
+                System.arraycopy(m28Var.a, 0, bArr, 0, i4);
+                short s2 = stcVar.a;
+                int i5 = 5;
+                o8f.c(5, m28Var, false);
+                int A3 = m28Var.A() + 1;
+                ne1 ne1Var = new ne1(m28Var.a);
+                int i6 = 3;
+                ne1Var.n(m28Var.b << 3);
+                int i7 = 0;
+                while (true) {
+                    int i8 = 2;
+                    int i9 = 16;
+                    int i10 = i6;
+                    if (i7 >= A3) {
+                        int i11 = 6;
+                        int f = ne1Var.f(6) + 1;
+                        for (int i12 = 0; i12 < f; i12++) {
+                            if (ne1Var.f(16) != 0) {
+                                throw p28.a("placeholder of time domain transforms not zeroed out", null);
+                            }
+                        }
+                        int i13 = 1;
+                        int f2 = ne1Var.f(6) + 1;
+                        int i14 = 0;
+                        while (i14 < f2) {
+                            int f3 = ne1Var.f(i9);
+                            if (f3 == 0) {
+                                int i15 = 8;
+                                ne1Var.n(8);
+                                ne1Var.n(16);
+                                ne1Var.n(16);
+                                ne1Var.n(6);
+                                ne1Var.n(8);
+                                int f4 = ne1Var.f(4) + 1;
+                                int i16 = 0;
+                                while (i16 < f4) {
+                                    ne1Var.n(i15);
+                                    i16++;
+                                    i15 = 8;
+                                }
+                            } else {
+                                if (f3 != i13) {
+                                    throw p28.a("floor type greater than 1 not decodable: " + f3, null);
+                                }
+                                int f5 = ne1Var.f(i5);
+                                int[] iArr = new int[f5];
+                                int i17 = -1;
+                                for (int i18 = 0; i18 < f5; i18++) {
+                                    int f6 = ne1Var.f(i);
+                                    iArr[i18] = f6;
+                                    if (f6 > i17) {
+                                        i17 = f6;
                                     }
-                                } else if (botInlineResult.content != null) {
-                                    int i11 = 0;
-                                    while (true) {
-                                        if (i11 < botInlineResult.content.attributes.size()) {
-                                            TLRPC.DocumentAttribute documentAttribute = botInlineResult.content.attributes.get(i11);
-                                            if (documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) {
-                                                yq6Var.E = documentAttribute.w;
-                                                yq6Var.F = documentAttribute.h;
-                                            } else {
-                                                i11++;
-                                            }
-                                        }
+                                }
+                                int i19 = i17 + 1;
+                                int[] iArr2 = new int[i19];
+                                int i20 = 0;
+                                while (i20 < i19) {
+                                    iArr2[i20] = ne1Var.f(i10) + 1;
+                                    int f7 = ne1Var.f(i8);
+                                    if (f7 > 0) {
+                                        ne1Var.n(8);
                                     }
-                                    TLRPC.WebDocument webDocument = botInlineResult.thumb;
-                                    if (webDocument != null) {
-                                        yq6Var.D = webDocument.url;
-                                    } else {
-                                        yq6Var.D = null;
+                                    int i21 = 0;
+                                    for (int i22 = 1; i21 < (i22 << f7); i22 = 1) {
+                                        ne1Var.n(8);
+                                        i21++;
                                     }
-                                    TLRPC.WebDocument webDocument2 = botInlineResult.content;
-                                    yq6Var.C = webDocument2.url;
-                                    yq6Var.G = webDocument2.size;
-                                    yq6Var.B = botInlineResult.id;
-                                    yq6Var.H = false;
-                                    arrayList3.add(yq6Var);
-                                    hashMap.put(yq6Var.B, yq6Var);
+                                    i20++;
+                                    i10 = 3;
+                                    i8 = 2;
+                                }
+                                ne1Var.n(i8);
+                                int f8 = ne1Var.f(4);
+                                int i23 = 0;
+                                int i24 = 0;
+                                for (int i25 = 0; i25 < f5; i25++) {
+                                    i23 += iArr2[iArr[i25]];
+                                    while (i24 < i23) {
+                                        ne1Var.n(f8);
+                                        i24++;
+                                    }
+                                }
+                            }
+                            i14++;
+                            i10 = 3;
+                            i11 = 6;
+                            i8 = 2;
+                            i = 4;
+                            i9 = 16;
+                            i5 = 5;
+                            i13 = 1;
+                        }
+                        int f9 = ne1Var.f(i11) + 1;
+                        int i26 = 0;
+                        while (i26 < f9) {
+                            if (ne1Var.f(16) > 2) {
+                                throw p28.a("residueType greater than 2 is not decodable", null);
+                            }
+                            ne1Var.n(24);
+                            ne1Var.n(24);
+                            ne1Var.n(24);
+                            int f10 = ne1Var.f(i11) + 1;
+                            ne1Var.n(8);
+                            int[] iArr3 = new int[f10];
+                            for (int i27 = 0; i27 < f10; i27++) {
+                                iArr3[i27] = ((ne1Var.e() ? ne1Var.f(5) : 0) << 3) + ne1Var.f(3);
+                            }
+                            for (int i28 = 0; i28 < f10; i28++) {
+                                for (int i29 = 0; i29 < 8; i29++) {
+                                    if ((iArr3[i28] & (1 << i29)) != 0) {
+                                        ne1Var.n(8);
+                                    }
+                                }
+                            }
+                            i26++;
+                            i11 = 6;
+                        }
+                        int f11 = ne1Var.f(i11) + 1;
+                        for (int i30 = 0; i30 < f11; i30++) {
+                            int f12 = ne1Var.f(16);
+                            if (f12 != 0) {
+                                ald.c("VorbisUtil", "mapping type other than 0 not supported: " + f12);
+                            } else {
+                                int f13 = ne1Var.e() ? ne1Var.f(4) + 1 : 1;
+                                if (ne1Var.e()) {
+                                    int f14 = ne1Var.f(8) + 1;
+                                    for (int i31 = 0; i31 < f14; i31++) {
+                                        int i32 = s2 - 1;
+                                        ne1Var.n(o8f.a(i32));
+                                        ne1Var.n(o8f.a(i32));
+                                    }
+                                }
+                                if (ne1Var.f(2) != 0) {
+                                    throw p28.a("to reserved bits must be zero after mapping coupling steps", null);
+                                }
+                                if (f13 > 1) {
+                                    for (int i33 = 0; i33 < s2; i33++) {
+                                        ne1Var.n(4);
+                                    }
+                                }
+                                for (int i34 = 0; i34 < f13; i34++) {
+                                    ne1Var.n(8);
+                                    ne1Var.n(8);
+                                    ne1Var.n(8);
                                 }
                             }
                         }
-                        p0dVar.f = size == arrayList3.size() || p0dVar.r == null;
-                    }
-                    if (size != arrayList3.size()) {
-                        int i12 = size % wallpapersListActivity.O;
-                        float f = size;
-                        int ceil = (int) Math.ceil(f / r15);
-                        if (i12 != 0) {
-                            p0dVar.g(((int) Math.ceil(f / wallpapersListActivity.O)) - 1);
+                        int f15 = ne1Var.f(6) + 1;
+                        js5[] js5VarArr = new js5[f15];
+                        for (int i35 = 0; i35 < f15; i35++) {
+                            boolean e = ne1Var.e();
+                            ne1Var.f(16);
+                            ne1Var.f(16);
+                            ne1Var.f(8);
+                            js5VarArr[i35] = new js5((byte) 4, e);
                         }
-                        wallpapersListActivity.I.p(ceil, ((int) Math.ceil(arrayList3.size() / wallpapersListActivity.O)) - ceil);
-                    }
-                    wallpapersListActivity.L.c();
-                    break;
-                }
-                break;
-            default:
-                z zVar = (z) this.c;
-                int i13 = this.b;
-                String str4 = (String) this.d;
-                if (!zVar.A && (f5dVar = zVar.R) != null) {
-                    if (i13 != 13) {
-                        boolean equals = "1".equals(str4);
-                        if (f5dVar.z != equals) {
-                            f5dVar.z = equals;
-                            o8f o8fVar = f5dVar.d;
-                            if (o8fVar != null) {
-                                o8fVar.getClass();
-                                z4d.F();
-                                break;
+                        if (!ne1Var.e()) {
+                            throw p28.a("framing bit after modes not set as expected", null);
+                        }
+                        rdaVar = new rda(stcVar, ac9Var, bArr, js5VarArr);
+                    } else {
+                        if (ne1Var.f(24) != 5653314) {
+                            throw p28.a("expected code book to start with [0x56, 0x43, 0x42] at " + ((ne1Var.d << 3) + ne1Var.e), null);
+                        }
+                        int f16 = ne1Var.f(16);
+                        int f17 = ne1Var.f(24);
+                        if (ne1Var.e()) {
+                            ne1Var.n(5);
+                            for (int i36 = 0; i36 < f17; i36 += ne1Var.f(o8f.a(f17 - i36))) {
+                            }
+                        } else {
+                            boolean e2 = ne1Var.e();
+                            for (int i37 = 0; i37 < f17; i37++) {
+                                if (!e2) {
+                                    ne1Var.n(5);
+                                } else if (ne1Var.e()) {
+                                    ne1Var.n(5);
+                                }
                             }
                         }
-                    } else if (f5dVar.d != null && !TextUtils.isEmpty(str4)) {
-                        hl.g(str4);
-                        e S = hl.D3() ? LaunchActivity.S() : null;
-                        if (S != null) {
-                            if (str4.length() > 80) {
-                                str4 = str4.substring(0, 80).concat("…");
-                            }
-                            e31.b0(S).Q(R.raw.copy, 36, xd6.a0(null, null, 2131742416, str4)).j();
-                            break;
+                        int f18 = ne1Var.f(4);
+                        if (f18 > 2) {
+                            throw p28.a("lookup type greater than 2 not decodable: " + f18, null);
                         }
+                        if (f18 == 1 || f18 == 2) {
+                            ne1Var.n(32);
+                            ne1Var.n(32);
+                            int f19 = ne1Var.f(4) + 1;
+                            ne1Var.n(1);
+                            ne1Var.n((int) ((f18 == 1 ? f16 != 0 ? (long) Math.floor(Math.pow(f17, 1.0d / f16)) : 0L : f16 * f17) * f19));
+                        }
+                        i7++;
+                        i6 = i10;
                     }
                 }
-                break;
+            }
         }
+        rdaVar = null;
+        this.n = rdaVar;
+        if (rdaVar == null) {
+            return true;
+        }
+        stc stcVar2 = (stc) rdaVar.a;
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(stcVar2.g);
+        arrayList.add((byte[]) rdaVar.c);
+        gj7 a = ttc.a(pr5.r((String[]) ((ac9) rdaVar.b).b));
+        jq4 jq4Var = new jq4();
+        jq4Var.r = pj7.n("audio/ogg");
+        jq4Var.s = pj7.n("audio/vorbis");
+        jq4Var.i = stcVar2.d;
+        jq4Var.j = stcVar2.c;
+        jq4Var.M = stcVar2.a;
+        jq4Var.O = stcVar2.b;
+        jq4Var.v = arrayList;
+        jq4Var.l = a;
+        whbVar.b = new kq4(jq4Var);
+        return true;
     }
 
-    public /* synthetic */ rtc(Object obj, int i, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
-        this.d = obj2;
+    @Override // xhb
+    public final void d(boolean z) {
+        super.d(z);
+        if (z) {
+            this.n = null;
+            this.q = null;
+            this.r = null;
+        }
+        this.o = 0;
+        this.p = false;
     }
 }

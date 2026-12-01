@@ -1,67 +1,48 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.ui.p;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class d68 extends FrameLayout {
-    public final Paint a;
-    public float b;
-    public pta c;
-    public final /* synthetic */ p d;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class d68 extends c4 {
+    public static final Parcelable.Creator<d68> CREATOR = new efd((byte) 9);
+    public boolean a;
+    public boolean b;
+    public qd1 c;
+    public boolean d;
+    public epa e;
+    public ArrayList f;
+    public m78 h;
+    public p7c n;
+    public boolean r;
+    public String s;
+    public Bundle w;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d68(p pVar, Context context) {
-        super(context);
-        this.d = pVar;
-        this.a = new Paint(1);
-        setWillNotDraw(false);
-    }
-
-    public final void a(boolean z, boolean z2) {
-        pta ptaVar = this.c;
-        if (ptaVar != null) {
-            ptaVar.d();
-        }
-        float f = z ? 1.0f : 0.0f;
-        if (!z2) {
-            this.b = f;
-            TextView textView = this.d.V;
-            if (textView != null) {
-                textView.setAlpha((f * 0.2f) + 0.8f);
-            }
-            invalidate();
-            return;
-        }
-        float f2 = this.b;
-        if (f2 == f) {
-            return;
-        }
-        pta ptaVar2 = new pta(new yl4(f2 * 100.0f));
-        qta qtaVar = new qta(f * 100.0f);
-        qtaVar.b(z ? 500.0f : 650.0f);
-        qtaVar.a(1.0f);
-        ptaVar2.m = qtaVar;
-        this.c = ptaVar2;
-        ptaVar2.b(new h10(this, (byte) 11));
-        this.c.a(new iw0(this, (byte) 6));
-        this.c.h();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        int i = xrb.O6;
-        p pVar = this.d;
-        canvas.drawColor(pVar.getThemedColor(i));
-        int themedColor = pVar.getThemedColor(xrb.Vi);
-        Paint paint = this.a;
-        paint.setColor(themedColor);
-        canvas.drawCircle(xd6.a0 ? getWidth() - hl.M(28.0f) : hl.M(28.0f), -hl.M(28.0f), Math.max(getWidth(), getHeight()) * this.b, paint);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        boolean z = this.a;
+        x3f.q(parcel, 1, 4);
+        parcel.writeInt(z ? 1 : 0);
+        boolean z2 = this.b;
+        x3f.q(parcel, 2, 4);
+        parcel.writeInt(z2 ? 1 : 0);
+        x3f.k(parcel, 3, this.c, i);
+        boolean z3 = this.d;
+        x3f.q(parcel, 4, 4);
+        parcel.writeInt(z3 ? 1 : 0);
+        x3f.k(parcel, 5, this.e, i);
+        x3f.h(parcel, 6, this.f);
+        x3f.k(parcel, 7, this.h, i);
+        x3f.k(parcel, 8, this.n, i);
+        boolean z4 = this.r;
+        x3f.q(parcel, 9, 4);
+        parcel.writeInt(z4 ? 1 : 0);
+        x3f.l(parcel, 10, this.s);
+        x3f.b(parcel, 11, this.w);
+        x3f.s(parcel, r);
     }
 }

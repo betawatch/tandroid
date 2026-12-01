@@ -1,148 +1,166 @@
 // default package
 
-import android.content.ContentUris;
-import android.content.Context;
-import android.content.pm.PackageManager;
-import android.content.pm.ProviderInfo;
-import android.content.pm.Signature;
-import android.content.res.Resources;
-import android.database.Cursor;
-import android.net.Uri;
-import android.os.Build;
-import android.os.Trace;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.List;
+import java.io.Serializable;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class wo4 {
-    public static final sk6 a = new sk6(2);
-    public static final p03 b = new p03(20);
+public final class wo4 implements no4 {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ no4 b;
+    public final /* synthetic */ Serializable c;
 
-    public static ip4 a(Context context, List list) {
-        ip4 ip4Var;
-        h5f.a("FontProvider.getFontFamilyResult");
-        try {
-            ArrayList arrayList = new ArrayList();
-            int i = 0;
-            while (true) {
-                if (i >= list.size()) {
-                    ip4Var = new ip4(arrayList);
-                    break;
-                }
-                xo4 xo4Var = (xo4) list.get(i);
-                ProviderInfo b2 = b(context.getPackageManager(), xo4Var, context.getResources());
-                if (b2 == null) {
-                    ip4Var = new ip4();
-                    break;
-                }
-                arrayList.add(c(context, xo4Var, b2.authority));
-                i++;
-            }
-            return ip4Var;
-        } finally {
-            Trace.endSection();
-        }
+    public wo4(no4 no4Var, id9 id9Var) {
+        this.b = no4Var;
+        this.c = id9Var;
     }
 
-    public static ProviderInfo b(PackageManager packageManager, xo4 xo4Var, Resources resources) {
-        p03 p03Var = b;
-        sk6 sk6Var = a;
-        h5f.a("FontProvider.getProvider");
-        try {
-            List list = xo4Var.d;
-            String str = xo4Var.a;
-            String str2 = xo4Var.b;
-            if (list == null) {
-                list = pre.b(resources, 0);
-            }
-            vo4 vo4Var = new vo4();
-            vo4Var.a = str;
-            vo4Var.b = str2;
-            vo4Var.c = list;
-            ProviderInfo providerInfo = (ProviderInfo) sk6Var.a(vo4Var);
-            if (providerInfo == null) {
-                providerInfo = packageManager.resolveContentProvider(str, 0);
-                if (providerInfo == null) {
-                    throw new PackageManager.NameNotFoundException("No package found for authority: " + str);
-                }
-                if (!providerInfo.packageName.equals(str2)) {
-                    throw new PackageManager.NameNotFoundException("Found content provider " + str + ", but package was not " + str2);
-                }
-                Signature[] signatureArr = packageManager.getPackageInfo(providerInfo.packageName, 64).signatures;
-                ArrayList arrayList = new ArrayList();
-                for (Signature signature : signatureArr) {
-                    arrayList.add(signature.toByteArray());
-                }
-                Collections.sort(arrayList, p03Var);
-                for (int i = 0; i < list.size(); i++) {
-                    ArrayList arrayList2 = new ArrayList((Collection) list.get(i));
-                    Collections.sort(arrayList2, p03Var);
-                    if (arrayList.size() == arrayList2.size()) {
-                        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                            if (!Arrays.equals((byte[]) arrayList.get(i2), (byte[]) arrayList2.get(i2))) {
-                                break;
-                            }
-                        }
-                        sk6Var.b(vo4Var, providerInfo);
-                    }
-                }
-                Trace.endSection();
-                return null;
-            }
-            return providerInfo;
-        } finally {
-            Trace.endSection();
-        }
-    }
-
-    /* JADX WARN: Finally extract failed */
-    public static jp4[] c(Context context, xo4 xo4Var, String str) {
-        h5f.a("FontProvider.query");
-        try {
-            ArrayList arrayList = new ArrayList();
-            Uri build = new Uri.Builder().scheme("content").authority(str).build();
-            Uri build2 = new Uri.Builder().scheme("content").authority(str).appendPath("file").build();
-            uo4 bj4Var = Build.VERSION.SDK_INT < 24 ? new bj4(context, build) : new yj3(context, build);
-            Cursor cursor = null;
-            try {
-                String[] strArr = {"_id", "file_id", "font_ttc_index", "font_variation_settings", "font_weight", "font_italic", "result_code"};
-                h5f.a("ContentQueryWrapper.query");
+    /* JADX WARN: Code restructure failed: missing block: B:24:0x006a, code lost:
+    
+        if (r11.c(r10, r0) == r3) goto L23;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:26:?, code lost:
+    
+        return r3;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:29:0x0054, code lost:
+    
+        if (r11 != r3) goto L19;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:10:0x002c  */
+    /* JADX WARN: Removed duplicated region for block: B:14:0x0072  */
+    /* JADX WARN: Removed duplicated region for block: B:17:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:23:0x005e  */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x006e  */
+    /* JADX WARN: Removed duplicated region for block: B:28:0x0043  */
+    /* JADX WARN: Removed duplicated region for block: B:39:0x0094  */
+    /* JADX WARN: Removed duplicated region for block: B:47:0x00a1  */
+    /* JADX WARN: Type inference failed for: r9v14 */
+    @Override // no4
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object c(Object obj, dy2 dy2Var) {
+        vo4 vo4Var;
+        int i;
+        bp4 bp4Var;
+        Object obj2;
+        int i2;
+        ?? r9;
+        wo4 wo4Var;
+        byte b = this.a;
+        Object obj3 = jec.a;
+        Object obj4 = zy2.a;
+        boolean z = true;
+        switch (b) {
+            case 0:
                 try {
-                    cursor = bj4Var.t(build, strArr, new String[]{xo4Var.c});
-                    Trace.endSection();
-                    if (cursor != null && cursor.getCount() > 0) {
-                        int columnIndex = cursor.getColumnIndex("result_code");
-                        ArrayList arrayList2 = new ArrayList();
-                        int columnIndex2 = cursor.getColumnIndex("_id");
-                        int columnIndex3 = cursor.getColumnIndex("file_id");
-                        int columnIndex4 = cursor.getColumnIndex("font_ttc_index");
-                        int columnIndex5 = cursor.getColumnIndex("font_weight");
-                        int columnIndex6 = cursor.getColumnIndex("font_italic");
-                        while (cursor.moveToNext()) {
-                            int i = columnIndex != -1 ? cursor.getInt(columnIndex) : 0;
-                            arrayList2.add(new jp4(columnIndex3 == -1 ? ContentUris.withAppendedId(build, cursor.getLong(columnIndex2)) : ContentUris.withAppendedId(build2, cursor.getLong(columnIndex3)), columnIndex4 != -1 ? cursor.getInt(columnIndex4) : 0, columnIndex5 != -1 ? cursor.getInt(columnIndex5) : 400, columnIndex6 != -1 && cursor.getInt(columnIndex6) == 1, i));
+                    if (dy2Var instanceof vo4) {
+                        vo4Var = (vo4) dy2Var;
+                        int i3 = vo4Var.d;
+                        if ((i3 & TLObject.FLAG_31) != 0) {
+                            vo4Var.d = i3 - TLObject.FLAG_31;
+                            Object obj5 = vo4Var.b;
+                            i = vo4Var.d;
+                            if (i != 0) {
+                                l3f.b(obj5);
+                                no4 no4Var = this.b;
+                                vo4Var.a = this;
+                                vo4Var.d = 1;
+                                Object c = no4Var.c(obj, vo4Var);
+                                this = c;
+                                if (c == obj4) {
+                                    obj3 = obj4;
+                                    this = c;
+                                }
+                            } else {
+                                if (i != 1) {
+                                    qmb.g("call to 'resume' before 'invoke' with coroutine");
+                                    return null;
+                                }
+                                wo4 wo4Var2 = vo4Var.a;
+                                l3f.b(obj5);
+                                this = wo4Var2;
+                            }
+                            return obj3;
                         }
-                        arrayList = arrayList2;
                     }
-                    if (cursor != null) {
-                        cursor.close();
+                    if (i != 0) {
                     }
-                    bj4Var.close();
-                    return (jp4[]) arrayList.toArray(new jp4[0]);
-                } finally {
+                    return obj3;
+                } catch (Throwable th) {
+                    ((id9) this.c).a = th;
+                    throw th;
                 }
-            } catch (Throwable th) {
-                if (cursor != null) {
-                    cursor.close();
+                vo4Var = new vo4(this, dy2Var);
+                Object obj52 = vo4Var.b;
+                i = vo4Var.d;
+            default:
+                if (dy2Var instanceof bp4) {
+                    bp4Var = (bp4) dy2Var;
+                    int i4 = bp4Var.c;
+                    if ((i4 & TLObject.FLAG_31) != 0) {
+                        bp4Var.c = i4 - TLObject.FLAG_31;
+                        obj2 = bp4Var.b;
+                        i2 = bp4Var.c;
+                        if (i2 != 0) {
+                            l3f.b(obj2);
+                            b93 b93Var = (b93) this.c;
+                            bp4Var.a = this;
+                            bp4Var.e = obj;
+                            bp4Var.c = 1;
+                            obj2 = b93Var.invoke(obj, bp4Var);
+                            this = this;
+                            break;
+                        } else {
+                            if (i2 != 1) {
+                                if (i2 != 2) {
+                                    qmb.g("call to 'resume' before 'invoke' with coroutine");
+                                    return null;
+                                }
+                                wo4 wo4Var3 = bp4Var.a;
+                                l3f.b(obj2);
+                                wo4Var = wo4Var3;
+                                if (z) {
+                                    return obj3;
+                                }
+                                throw new j1(wo4Var);
+                            }
+                            obj = bp4Var.e;
+                            wo4 wo4Var4 = bp4Var.a;
+                            l3f.b(obj2);
+                            r9 = wo4Var4;
+                        }
+                        if (!((Boolean) obj2).booleanValue()) {
+                            no4 no4Var2 = r9.b;
+                            bp4Var.a = r9;
+                            bp4Var.e = null;
+                            bp4Var.c = 2;
+                            wo4Var = r9;
+                            break;
+                        } else {
+                            z = false;
+                            wo4Var = r9;
+                        }
+                        if (z) {
+                        }
+                    }
                 }
-                bj4Var.close();
-                throw th;
-            }
-        } finally {
+                bp4Var = new bp4(this, dy2Var);
+                obj2 = bp4Var.b;
+                i2 = bp4Var.c;
+                if (i2 != 0) {
+                }
+                if (!((Boolean) obj2).booleanValue()) {
+                }
+                if (z) {
+                }
         }
+    }
+
+    public wo4(b93 b93Var, no4 no4Var) {
+        this.c = b93Var;
+        this.b = no4Var;
     }
 }

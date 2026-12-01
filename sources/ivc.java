@@ -1,55 +1,48 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import j$.util.Objects;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes3.dex */
-public final class ivc extends in {
-    public final /* synthetic */ byte s;
-    public final /* synthetic */ lvc w;
+public final class ivc implements jr7 {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ TL_wallet.walletTransaction[] b;
+    public final /* synthetic */ cj5 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ivc(lvc lvcVar, Context context, byte b) {
-        super(context, false, true, true, true, true);
-        this.s = b;
-        this.w = lvcVar;
+    public ivc(int i, TL_wallet.walletTransaction[] wallettransactionArr, cj5 cj5Var) {
+        this.a = i;
+        this.b = wallettransactionArr;
+        this.c = cj5Var;
     }
 
-    public final /* synthetic */ void e(Canvas canvas) {
-        super.onDraw(canvas);
-    }
-
-    public final /* synthetic */ void f(Canvas canvas) {
-        super.onDraw(canvas);
-    }
-
-    @Override // in, android.view.View
-    public final void onDraw(Canvas canvas) {
-        byte b = this.s;
-        byte b2 = 16;
-        lvc lvcVar = this.w;
-        switch (b) {
-            case 0:
-                float c = getDrawable().c();
-                float a = lvcVar.a();
-                float min = (((c > 0.0f ? Math.min(1.0f, lvcVar.V / c) : 1.0f) - a) * lvcVar.U) + a;
-                lvcVar.b = min;
-                int save = canvas.save();
-                canvas.scale(min, min, 0.0f, getHeight() / 2.0f);
-                float e = (1.0f - lvcVar.U) * lvcVar.g0.e(false, lvcVar.e0);
-                hn drawable = getDrawable();
-                Objects.requireNonNull(drawable);
-                lvcVar.c(e, new dxb(drawable, b2), new nnc(this, canvas, (byte) 20));
-                canvas.restoreToCount(save);
-                break;
-            default:
-                float e2 = (1.0f - lvcVar.U) * lvcVar.g0.e(false, lvcVar.e0);
-                hn drawable2 = getDrawable();
-                Objects.requireNonNull(drawable2);
-                lvcVar.c(e2, new dxb(drawable2, b2), new nnc(this, canvas, (byte) 21));
-                break;
+    @Override // jr7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        TL_wallet.walletTransaction[] wallettransactionArr;
+        TL_wallet.walletTransaction wallettransaction;
+        if (i == nr7.c4 || i == nr7.d4) {
+            ArrayList arrayList = c.D(this.a).H().c;
+            int size = arrayList.size();
+            int i3 = 0;
+            while (true) {
+                wallettransactionArr = this.b;
+                if (i3 >= size) {
+                    wallettransaction = null;
+                    break;
+                }
+                Object obj = arrayList.get(i3);
+                i3++;
+                wallettransaction = (TL_wallet.walletTransaction) obj;
+                TL_wallet.walletTransaction wallettransaction2 = wallettransactionArr[0];
+                if (wallettransaction == wallettransaction2 || c.z0(wallettransaction2, wallettransaction)) {
+                    break;
+                }
+            }
+            if (wallettransaction != null) {
+                wallettransactionArr[0] = wallettransaction;
+                this.c.a(wallettransaction);
+            }
         }
     }
 }

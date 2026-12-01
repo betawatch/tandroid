@@ -1,21 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public interface s11 {
-    boolean a();
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class s11 extends ga6 {
+    public char g;
 
-    void b(float f);
-
-    void c(w21 w21Var);
-
-    boolean d();
-
-    int e(int i);
-
-    boolean f(int i);
-
-    void g(w21 w21Var);
-
-    int h(int i);
+    @Override // ga6, fm6
+    public final void a(bwd bwdVar) {
+        bwdVar.b(this);
+    }
 }

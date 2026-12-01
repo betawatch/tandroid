@@ -1,59 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public enum czb extends p0c {
-    public czb() {
-        super("AfterAttributeName", 35);
+public enum czb implements Parcelable {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF7("present"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF17("supported"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF27("not-supported");
+
+    public static final Parcelable.Creator<czb> CREATOR = new ujd((byte) 8);
+    public final String a;
+
+    czb(String str) {
+        this.a = str;
     }
 
-    @Override // p0c
-    public final void c(zxb zxbVar, kk1 kk1Var) {
-        char d = kk1Var.d();
-        bzb bzbVar = p0c.Y;
-        if (d == 0) {
-            zxbVar.m(this);
-            zxbVar.i.u((char) 65533);
-            zxbVar.c = bzbVar;
-            return;
-        }
-        if (d != ' ') {
-            if (d != '\"' && d != '\'') {
-                if (d == '/') {
-                    zxbVar.c = p0c.f0;
-                    return;
-                }
-                kyb kybVar = p0c.a;
-                if (d == 65535) {
-                    zxbVar.l(this);
-                    zxbVar.c = kybVar;
-                    return;
-                }
-                if (d == '\t' || d == '\n' || d == '\f' || d == '\r') {
-                    return;
-                }
-                switch (d) {
-                    case lq7.w0 /* 60 */:
-                        break;
-                    case lq7.x0 /* 61 */:
-                        zxbVar.c = p0c.a0;
-                        break;
-                    case lq7.y0 /* 62 */:
-                        zxbVar.k();
-                        zxbVar.c = kybVar;
-                        break;
-                    default:
-                        zxbVar.i.A();
-                        kk1Var.q();
-                        zxbVar.c = bzbVar;
-                        break;
-                }
-                return;
+    public static czb a(String str) {
+        for (czb czbVar : values()) {
+            if (str.equals(czbVar.a)) {
+                return czbVar;
             }
-            zxbVar.m(this);
-            zxbVar.i.A();
-            zxbVar.i.u(d);
-            zxbVar.c = bzbVar;
         }
+        throw new dzb(sw6.o("TokenBindingStatus ", str, " not supported"));
+    }
+
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override // java.lang.Enum
+    public final String toString() {
+        return this.a;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.a);
     }
 }

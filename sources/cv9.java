@@ -1,48 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class cv9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jv9 b;
-    public final /* synthetic */ Runnable c;
+import android.view.Surface;
 
-    public /* synthetic */ cv9(jv9 jv9Var, Runnable runnable, byte b) {
-        this.a = b;
-        this.b = jv9Var;
-        this.c = runnable;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final class cv9 implements kw9 {
+    public final dv9 a;
+    public final kw9 b;
+
+    public cv9(dv9 dv9Var, kw9 kw9Var) {
+        this.a = dv9Var;
+        this.b = kw9Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Runnable runnable = this.c;
-        jv9 jv9Var = this.b;
-        switch (b) {
-            case 0:
-                if (!jv9Var.h) {
-                    runnable.run();
-                    break;
-                }
-                break;
-            default:
-                if (!jv9Var.h) {
-                    jv9Var.h = true;
-                    jv9Var.e.C();
-                    jv9Var.b.removeCallbacks(jv9Var.n);
-                    d74 d74Var = jv9Var.f;
-                    if (d74Var != null) {
-                        d74Var.g1();
-                        jv9Var.f = null;
-                    }
-                    jv9Var.g = null;
-                    jv9Var.a.quitSafely();
-                }
-                if (runnable != null) {
-                    runnable.run();
-                    break;
-                }
-                break;
+    @Override // kw9
+    public final void a(int i, int i2) {
+        if (this.a.W != i || this.a.X != i2) {
+            this.a.W = i;
+            this.a.X = i2;
+            gl.d3(new ba9(this, (byte) 24));
         }
+        this.b.a(i, i2);
+    }
+
+    @Override // kw9
+    public final boolean b() {
+        return this.b.b();
+    }
+
+    @Override // kw9
+    public final Surface getSurface() {
+        return this.b.getSurface();
     }
 }

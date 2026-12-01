@@ -1,27 +1,10 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class m63 {
-    public final np4 a;
-    public final sq5 b;
-    public final f3a c;
-    public final String d;
-    public final ArrayList e;
-    public final ArrayList f;
-    public final ArrayList g;
-    public final ArrayList h;
-
-    public m63(np4 np4Var, ArrayList arrayList, f3a f3aVar, String str, ArrayList arrayList2, ArrayList arrayList3, ArrayList arrayList4, ArrayList arrayList5) {
-        this.a = np4Var;
-        this.b = sq5.q(arrayList);
-        this.c = f3aVar;
-        this.d = str;
-        this.e = arrayList2;
-        this.f = arrayList3;
-        this.g = arrayList4;
-        this.h = arrayList5;
+public abstract class m63 extends fm6 {
+    @Override // fm6
+    public final void a(bwd bwdVar) {
+        bwdVar.d(this);
     }
 }

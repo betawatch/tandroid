@@ -1,139 +1,80 @@
 // default package
 
-import android.content.ContentResolver;
-import android.content.Context;
-import android.net.Uri;
-import android.os.Binder;
-import android.os.Build;
-import android.os.Process;
-import android.util.Log;
-import j$.util.concurrent.ConcurrentHashMap;
+import java.util.AbstractSet;
+import java.util.Collection;
+import java.util.Iterator;
 
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class ofd {
-    public static final Object f = new Object();
-    public static Context g;
-    public static volatile Boolean h;
-    public final er9 a;
-    public final String b;
-    public final String c;
-    public final Object d;
-    public volatile xed e = null;
+public final class ofd extends cga {
+    public final oq2 b;
+    public final /* synthetic */ uhd c;
 
-    public ofd(er9 er9Var, String str, Object obj) {
-        if (((Uri) er9Var.b) == null) {
-            wd6.i("Must pass a valid SharedPreferences file name or ContentProvider URI");
-            throw null;
-        }
-        this.a = er9Var;
-        String valueOf = String.valueOf((String) er9Var.c);
-        this.c = str.length() != 0 ? valueOf.concat(str) : new String(valueOf);
-        String valueOf2 = String.valueOf((String) er9Var.d);
-        this.b = str.length() != 0 ? valueOf2.concat(str) : new String(valueOf2);
-        this.d = obj;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ofd(uhd uhdVar, oq2 oq2Var) {
+        super((byte) 2);
+        this.c = uhdVar;
+        oq2Var.getClass();
+        this.b = oq2Var;
     }
 
-    public static void b(Context context) {
-        Context applicationContext;
-        if (g == null) {
-            synchronized (f) {
-                if ((Build.VERSION.SDK_INT < 24 || !context.isDeviceProtectedStorage()) && (applicationContext = context.getApplicationContext()) != null) {
-                    context = applicationContext;
-                }
-                if (g != context) {
-                    h = null;
-                }
-                g = context;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final void clear() {
+        Iterator it = iterator();
+        while (true) {
+            d3 d3Var = (d3) it;
+            if (!d3Var.hasNext()) {
+                return;
             }
+            d3Var.next();
+            d3Var.remove();
         }
     }
 
-    public static Object c(ohd ohdVar) {
-        try {
-            return ohdVar.zzp();
-        } catch (SecurityException unused) {
-            long clearCallingIdentity = Binder.clearCallingIdentity();
-            try {
-                return ohdVar.zzp();
-            } finally {
-                Binder.restoreCallingIdentity(clearCallingIdentity);
-            }
-        }
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.b.containsKey(obj);
     }
 
-    public static boolean e() {
-        if (h == null) {
-            Context context = g;
-            if (context == null) {
-                return false;
-            }
-            h = Boolean.valueOf(d0f.a(context, "com.google.android.providers.gsf.permission.READ_GSERVICES", Binder.getCallingPid(), Binder.getCallingUid(), Binder.getCallingPid() == Process.myPid() ? context.getPackageName() : null) == 0);
-        }
-        return h.booleanValue();
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean containsAll(Collection collection) {
+        return this.b.keySet().containsAll(collection);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:22:0x0091 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x0092  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object a() {
-        Object obj;
-        String b;
-        Object obj2 = null;
-        if (g == null) {
-            llb.g("Must call PhenotypeFlag.init() first");
-            return null;
-        }
-        if (e() ? ((Boolean) c(new qx7("gms:phenotype:phenotype_flag:debug_bypass_phenotype"))).booleanValue() : false) {
-            String str = this.b;
-            Log.w("PhenotypeFlag", str.length() != 0 ? "Bypass reading Phenotype values for flag: ".concat(str) : new String("Bypass reading Phenotype values for flag: "));
-        } else if (((Uri) this.a.b) != null) {
-            if (this.e == null) {
-                ContentResolver contentResolver = g.getContentResolver();
-                Uri uri = (Uri) this.a.b;
-                ConcurrentHashMap concurrentHashMap = xed.h;
-                xed xedVar = (xed) concurrentHashMap.get(uri);
-                if (xedVar == null) {
-                    xedVar = new xed(contentResolver, uri);
-                    xed xedVar2 = (xed) concurrentHashMap.putIfAbsent(uri, xedVar);
-                    if (xedVar2 == null) {
-                        xedVar.a.registerContentObserver(xedVar.b, false, xedVar.c);
-                    } else {
-                        xedVar = xedVar2;
-                    }
-                }
-                this.e = xedVar;
-            }
-            String str2 = (String) c(new gbb(this, this.e, (byte) 13));
-            if (str2 != null) {
-                obj = d(str2);
-                if (obj == null) {
-                    return obj;
-                }
-                String str3 = this.c;
-                if (e()) {
-                    try {
-                        b = vqf.b(g.getContentResolver(), str3);
-                    } catch (SecurityException unused) {
-                        long clearCallingIdentity = Binder.clearCallingIdentity();
-                        try {
-                            b = vqf.b(g.getContentResolver(), str3);
-                        } finally {
-                            Binder.restoreCallingIdentity(clearCallingIdentity);
-                        }
-                    }
-                    if (b != null) {
-                        obj2 = d(b);
-                    }
-                }
-                return obj2 != null ? obj2 : this.d;
-            }
-        }
-        obj = null;
-        if (obj == null) {
-        }
+    @Override // java.util.AbstractSet, java.util.Collection, java.util.Set
+    public final boolean equals(Object obj) {
+        return this == obj || this.b.keySet().equals(obj);
     }
 
-    public abstract Object d(String str);
+    @Override // java.util.AbstractSet, java.util.Collection, java.util.Set
+    public final int hashCode() {
+        return this.b.keySet().hashCode();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean isEmpty() {
+        return this.b.isEmpty();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final Iterator iterator() {
+        return new d3((AbstractSet) this, this.b.entrySet().iterator(), (byte) 7);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean remove(Object obj) {
+        Collection collection = (Collection) this.b.remove(obj);
+        if (collection == null) {
+            return false;
+        }
+        int size = collection.size();
+        collection.clear();
+        this.c.d -= size;
+        return size > 0;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.b.size();
+    }
 }

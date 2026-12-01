@@ -1,7 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
+import java.io.ByteArrayOutputStream;
+import java.util.zip.CRC32;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
 public abstract class dod {
-    public static final l94[] a = {new l94("app_client", 4), new l94("carrier_auth", 1), new l94("wear3_oem_companion", 1), new l94("wear_consent", 2), new l94("wear_consent_recordoptin", 1), new l94("wear_consent_supervised", 1), new l94("wear_fast_pair_account_key_sync", 1), new l94("wear_get_related_configs", 1), new l94("wear_get_node_id", 1), new l94("wear_retry_connection", 1), new l94("wear_set_cloud_sync_setting_by_node", 1), new l94("wear_update_config", 1), new l94("wear_update_connection_retry_strategy", 1), new l94("wearable_services", 1)};
+    public static final byte[] a = {-119, 80, 78, 71, 13, 10, 26, 10};
+
+    public static long a(int i, byte[] bArr) {
+        return ((bArr[i] & 255) << 24) | ((bArr[i + 1] & 255) << 16) | ((bArr[i + 2] & 255) << 8) | (bArr[i + 3] & 255);
+    }
+
+    public static void b(long j, byte[] bArr, int i) {
+        bArr[i] = (byte) (j >>> 24);
+        bArr[i + 1] = (byte) (j >>> 16);
+        bArr[i + 2] = (byte) (j >>> 8);
+        bArr[i + 3] = (byte) j;
+    }
+
+    public static boolean c(int i, String str, byte[] bArr) {
+        for (int i2 = 0; i2 < 4; i2++) {
+            if (bArr[i + i2] != str.charAt(i2)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public static void d(ByteArrayOutputStream byteArrayOutputStream, String str, byte[] bArr, CRC32 crc32) {
+        byte[] bArr2 = new byte[8];
+        b(bArr.length, bArr2, 0);
+        for (int i = 0; i < 4; i++) {
+            bArr2[i + 4] = (byte) str.charAt(i);
+        }
+        byteArrayOutputStream.write(bArr2, 0, 8);
+        byteArrayOutputStream.write(bArr, 0, bArr.length);
+        crc32.reset();
+        crc32.update(bArr2, 4, 4);
+        crc32.update(bArr, 0, bArr.length);
+        byte[] bArr3 = new byte[4];
+        b(crc32.getValue(), bArr3, 0);
+        byteArrayOutputStream.write(bArr3, 0, 4);
+    }
 }

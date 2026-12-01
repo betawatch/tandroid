@@ -1,21 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class sp3 extends mx5 {
-    public final rp3 e;
-
-    public sp3(rp3 rp3Var) {
-        this.e = rp3Var;
-    }
-
-    @Override // mx5
-    public final boolean k() {
-        return false;
-    }
-
-    @Override // mx5
-    public final void l(Throwable th) {
-        this.e.dispose();
-    }
+public final class sp3 {
+    public int a;
+    public int b;
+    public int c;
+    public boolean d;
+    public boolean e;
 }

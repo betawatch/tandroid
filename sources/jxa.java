@@ -1,26 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class jxa {
-    public final int a;
-    public final float b;
-    public final float c;
-    public final byte d;
-    public final int e;
-    public final float f;
-    public final pxa g;
-    public final o69 h;
+import org.telegram.messenger.beta.R;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public jxa(int i, float f, float f2, int i2, int i3, float f3, pxa pxaVar, o69 o69Var) {
-        this.a = i;
-        this.b = f;
-        this.c = f2;
-        this.d = i2;
-        this.e = i3;
-        this.f = f3;
-        this.g = pxaVar;
-        this.h = o69Var;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class jxa implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wza b;
+    public final /* synthetic */ ov1 c;
+    public final /* synthetic */ long d;
+
+    public /* synthetic */ jxa(wza wzaVar, ov1 ov1Var, long j, byte b) {
+        this.a = b;
+        this.b = wzaVar;
+        this.c = ov1Var;
+        this.d = j;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        long j = this.d;
+        ov1 ov1Var = this.c;
+        wza wzaVar = this.b;
+        switch (b) {
+            case 0:
+                h31 I = p31.b0(ov1Var).I(R.raw.forward, ve6.M0(2131749835, null), gl.T2(ve6.a0(null, null, 2131749836, wzaVar.n1(), bh3.s(j))));
+                I.u = true;
+                I.j();
+                break;
+            default:
+                h31 I2 = p31.b0(ov1Var).I(R.raw.forward, ve6.M0(2131749835, null), gl.T2(ve6.a0(null, null, 2131749836, wzaVar.n1(), bh3.s(j))));
+                I2.u = true;
+                I2.j();
+                break;
+        }
     }
 }

@@ -1,45 +1,57 @@
 // default package
 
-import java.util.HashMap;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class mk6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xk6 b;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class mk6 extends y7d {
-    public final HashMap l;
-    public final HashMap m;
-
-    public mk6(rg0 rg0Var) {
-        super(new un6(rg0Var, false));
-        this.l = new HashMap();
-        this.m = new HashMap();
+    public /* synthetic */ mk6(xk6 xk6Var, byte b) {
+        this.a = b;
+        this.b = xk6Var;
     }
 
-    @Override // rg0
-    public final ew6 c(a27 a27Var, wz6 wz6Var, long j) {
-        return this.k.c(a27Var, wz6Var, j);
-    }
-
-    @Override // y7d, rg0
-    public final xvb h() {
-        return new lk6(((un6) this.k).o, (byte) 0);
-    }
-
-    @Override // y7d, rg0
-    public final boolean j() {
-        return false;
-    }
-
-    @Override // rg0
-    public final void o(ew6 ew6Var) {
-        this.k.o(ew6Var);
-        a27 a27Var = (a27) this.m.remove(ew6Var);
-        if (a27Var != null) {
-            this.l.remove(a27Var);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        xk6 xk6Var = this.b;
+        switch (b) {
+            case 0:
+                uk6 uk6Var = xk6Var.a;
+                yk6 yk6Var = xk6Var.h0;
+                uk6 uk6Var2 = xk6Var.b;
+                if (uk6Var2 != null) {
+                    if (yk6Var.d0) {
+                        uk6Var.clearFocus();
+                        uk6Var2.clearFocus();
+                    } else if (uk6Var.length() != 0) {
+                        uk6Var2.requestFocus();
+                        if (!xk6Var.U) {
+                            uk6Var2.setSelection(uk6Var2.length());
+                        }
+                        yk6Var.L1(uk6Var2);
+                    } else {
+                        uk6Var.requestFocus();
+                        yk6Var.L1(uk6Var);
+                    }
+                }
+                if (yk6Var.G == 0) {
+                    xk6Var.s();
+                    break;
+                }
+                break;
+            case 1:
+                xk6Var.postDelayed(new mk6(xk6Var, (byte) 2), 200L);
+                break;
+            case 2:
+                xk6Var.h(null);
+                break;
+            case 3:
+                xk6Var.t(true);
+                break;
+            default:
+                xk6Var.h0.L1(xk6Var.b);
+                break;
         }
-    }
-
-    @Override // y7d
-    public final a27 z(a27 a27Var) {
-        return a27Var;
     }
 }

@@ -1,29 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import android.os.Binder;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class zn5 implements di7 {
-    public final String a;
-
-    public zn5(String str) {
-        this.a = str;
-    }
-
-    @Override // di7
-    public final np4 a() {
-        return null;
-    }
-
-    @Override // di7
-    public final byte[] c() {
-        return null;
-    }
-
-    public String toString() {
-        return this.a;
-    }
-
-    @Override // di7
-    public void b(rv6 rv6Var) {
-    }
+public abstract class zn5 extends Binder implements ao5 {
+    public static final /* synthetic */ int a = 0;
 }

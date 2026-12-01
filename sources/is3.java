@@ -1,409 +1,198 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.os.Build;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ListAdapter;
-import android.widget.ListView;
-import java.lang.reflect.Field;
-import java.lang.reflect.InvocationTargetException;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import java.io.File;
+import java.io.IOException;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public class is3 extends ListView {
-    public final Rect a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public gs3 h;
-    public boolean n;
-    public final boolean r;
-    public boolean s;
-    public ca6 w;
-    public p1 x;
+public final class is3 {
+    public final int a;
+    public final ArrayList b = new ArrayList();
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public File g;
 
-    public is3(Context context, boolean z) {
-        super(context, null, R.attr.dropDownListViewStyle);
-        this.a = new Rect();
-        this.b = 0;
-        this.c = 0;
-        this.d = 0;
-        this.e = 0;
-        this.r = z;
-        setCacheColorHint(0);
+    public is3(int i) {
+        this.a = i;
+        if (this.e || this.f) {
+            return;
+        }
+        this.f = true;
+        es3 es3Var = new es3(this, (byte) 0);
+        vi7 a0 = vi7.a0(i);
+        a0.a.c(new kd7((Object) a0, true, (Object) es3Var, (byte) 17));
     }
 
-    public final int a(int i, int i2) {
-        int listPaddingTop = getListPaddingTop();
-        int listPaddingBottom = getListPaddingBottom();
-        int dividerHeight = getDividerHeight();
-        Drawable divider = getDivider();
-        ListAdapter adapter = getAdapter();
-        int i3 = listPaddingTop + listPaddingBottom;
-        if (adapter == null) {
-            return i3;
-        }
-        if (dividerHeight <= 0 || divider == null) {
-            dividerHeight = 0;
-        }
-        int count = adapter.getCount();
-        int i4 = 0;
-        View view = null;
-        for (int i5 = 0; i5 < count; i5++) {
-            int itemViewType = adapter.getItemViewType(i5);
-            if (itemViewType != i4) {
-                view = null;
-                i4 = itemViewType;
+    public final void a(hs3 hs3Var) {
+        String str;
+        StringBuilder sb;
+        long j;
+        int i = this.a;
+        vi7 a0 = vi7.a0(i);
+        StringBuilder sb2 = new StringBuilder("StoryDraft append ");
+        sb2.append(hs3Var.a);
+        sb2.append(" (edit=");
+        sb2.append(hs3Var.G);
+        if (hs3Var.G) {
+            StringBuilder sb3 = new StringBuilder(", storyId=");
+            sb3.append(hs3Var.H);
+            sb3.append(", ");
+            if (hs3Var.J != 0) {
+                sb = new StringBuilder("documentId=");
+                j = hs3Var.J;
+            } else {
+                sb = new StringBuilder("photoId=");
+                j = hs3Var.K;
             }
-            view = adapter.getView(i5, view, this);
-            ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
-            if (layoutParams == null) {
-                layoutParams = generateDefaultLayoutParams();
-                view.setLayoutParams(layoutParams);
-            }
-            int i6 = layoutParams.height;
-            view.measure(i, i6 > 0 ? View.MeasureSpec.makeMeasureSpec(i6, TLObject.FLAG_30) : 0);
-            view.forceLayout();
-            if (i5 > 0) {
-                i3 += dividerHeight;
-            }
-            i3 += view.getMeasuredHeight();
-            if (i3 >= i2) {
-                return i2;
-            }
-        }
-        return i3;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:12:0x0168  */
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0179  */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x0161  */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x014a A[ADDED_TO_REGION] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean b(int i, MotionEvent motionEvent) {
-        boolean z;
-        boolean z2;
-        View childAt;
-        View childAt2;
-        int actionMasked = motionEvent.getActionMasked();
-        boolean z3 = true;
-        if (actionMasked == 1) {
-            z = false;
+            sb.append(j);
+            sb3.append(sb.toString());
+            sb3.append(", expireDate=");
+            sb3.append(hs3Var.L);
+            str = sb3.toString();
         } else {
-            if (actionMasked != 2) {
-                if (actionMasked != 3) {
-                    z = true;
-                    z3 = false;
-                    if (z || z3) {
-                        this.s = false;
-                        setPressed(false);
-                        drawableStateChanged();
-                        childAt2 = getChildAt(this.f - getFirstVisiblePosition());
-                        if (childAt2 != null) {
-                            childAt2.setPressed(false);
-                        }
-                    }
-                    ca6 ca6Var = this.w;
-                    if (!z) {
-                        if (ca6Var == null) {
-                            ca6Var = new ca6(this);
-                            this.w = ca6Var;
-                        }
-                        ca6Var.F = true;
-                        ca6Var.onTouch(this, motionEvent);
-                    } else if (ca6Var != null) {
-                        if (ca6Var.F) {
-                            ca6Var.d();
-                        }
-                        ca6Var.F = false;
-                    }
-                    return z;
-                }
-                z3 = false;
-                z = false;
-                if (z) {
-                }
-                this.s = false;
-                setPressed(false);
-                drawableStateChanged();
-                childAt2 = getChildAt(this.f - getFirstVisiblePosition());
-                if (childAt2 != null) {
-                }
-                ca6 ca6Var2 = this.w;
-                if (!z) {
-                }
-                return z;
-            }
-            z = true;
+            str = "";
         }
-        int findPointerIndex = motionEvent.findPointerIndex(i);
-        if (findPointerIndex >= 0) {
-            int x = (int) motionEvent.getX(findPointerIndex);
-            int y = (int) motionEvent.getY(findPointerIndex);
-            int pointToPosition = pointToPosition(x, y);
-            if (pointToPosition != -1) {
-                View childAt3 = getChildAt(pointToPosition - getFirstVisiblePosition());
-                float f = x;
-                float f2 = y;
-                this.s = true;
-                ds3.a(this, f, f2);
-                if (!isPressed()) {
-                    setPressed(true);
+        sb2.append(str);
+        sb2.append(", now=");
+        sb2.append(System.currentTimeMillis());
+        sb2.append(")");
+        ae4.b(sb2.toString());
+        a0.a.c(new gs3(a0, hs3Var, (byte) 1));
+        nr7.f(i).k(nr7.B5, new Object[0]);
+    }
+
+    public final void b(cdb cdbVar) {
+        ArrayList arrayList = new ArrayList(1);
+        arrayList.add(cdbVar);
+        c(arrayList);
+    }
+
+    public final void c(ArrayList arrayList) {
+        byte b;
+        String str;
+        StringBuilder sb;
+        long j;
+        if (arrayList != null) {
+            ArrayList arrayList2 = new ArrayList();
+            int i = 0;
+            while (true) {
+                b = 1;
+                if (i >= arrayList.size()) {
+                    break;
                 }
-                layoutChildren();
-                int i2 = this.f;
-                if (i2 != -1 && (childAt = getChildAt(i2 - getFirstVisiblePosition())) != null && childAt != childAt3 && childAt.isPressed()) {
-                    childAt.setPressed(false);
-                }
-                this.f = pointToPosition;
-                ds3.a(childAt3, f - childAt3.getLeft(), f2 - childAt3.getTop());
-                if (!childAt3.isPressed()) {
-                    childAt3.setPressed(true);
-                }
-                Drawable selector = getSelector();
-                boolean z4 = (selector == null || pointToPosition == -1) ? false : true;
-                if (z4) {
-                    selector.setVisible(false, false);
-                }
-                int left = childAt3.getLeft();
-                int top = childAt3.getTop();
-                int right = childAt3.getRight();
-                int bottom = childAt3.getBottom();
-                Rect rect = this.a;
-                rect.set(left, top, right, bottom);
-                rect.left -= this.b;
-                rect.top -= this.c;
-                rect.right += this.d;
-                rect.bottom += this.e;
-                if (d11.a()) {
-                    z2 = fs3.a(this);
-                } else {
-                    Field field = hs3.a;
-                    if (field != null) {
-                        try {
-                            z2 = field.getBoolean(this);
-                        } catch (IllegalAccessException e) {
-                            e.printStackTrace();
+                cdb cdbVar = (cdb) arrayList.get(i);
+                if (cdbVar != null) {
+                    StringBuilder sb2 = new StringBuilder("StoryDraft delete ");
+                    sb2.append(cdbVar.b);
+                    sb2.append(" (edit=");
+                    sb2.append(cdbVar.g);
+                    if (cdbVar.g) {
+                        StringBuilder sb3 = new StringBuilder(", storyId=");
+                        sb3.append(cdbVar.f);
+                        sb3.append(", ");
+                        if (cdbVar.H != 0) {
+                            sb = new StringBuilder("documentId=");
+                            j = cdbVar.H;
+                        } else {
+                            sb = new StringBuilder("photoId=");
+                            j = cdbVar.I;
                         }
-                    }
-                    z2 = false;
-                }
-                if (childAt3.isEnabled() != z2) {
-                    boolean z5 = !z2;
-                    if (d11.a()) {
-                        fs3.b(this, z5);
+                        sb.append(j);
+                        sb3.append(sb.toString());
+                        sb3.append(", expireDate=");
+                        sb3.append(cdbVar.J);
+                        str = sb3.toString();
                     } else {
-                        Field field2 = hs3.a;
-                        if (field2 != null) {
-                            try {
-                                field2.set(this, Boolean.valueOf(z5));
-                            } catch (IllegalAccessException e2) {
-                                e2.printStackTrace();
-                            }
-                        }
+                        str = "";
                     }
-                    if (pointToPosition != -1) {
-                        refreshDrawableState();
-                    }
+                    sb2.append(str);
+                    sb2.append(", now=");
+                    sb2.append(System.currentTimeMillis());
+                    sb2.append(")");
+                    ae4.b(sb2.toString());
+                    arrayList2.add(Long.valueOf(cdbVar.b));
+                    cdbVar.i(true);
                 }
-                if (z4) {
-                    float exactCenterX = rect.exactCenterX();
-                    float exactCenterY = rect.exactCenterY();
-                    selector.setVisible(getVisibility() == 0, false);
-                    selector.setHotspot(exactCenterX, exactCenterY);
-                }
-                Drawable selector2 = getSelector();
-                if (selector2 != null && pointToPosition != -1) {
-                    selector2.setHotspot(f, f2);
-                }
-                gs3 gs3Var = this.h;
-                if (gs3Var != null) {
-                    gs3Var.b = false;
-                }
-                refreshDrawableState();
-                if (actionMasked == 1) {
-                    performItemClick(childAt3, pointToPosition, getItemIdAtPosition(pointToPosition));
-                }
-                z3 = false;
-                z = true;
+                i++;
             }
-            if (z) {
+            if (arrayList2.isEmpty()) {
+                return;
             }
-            this.s = false;
-            setPressed(false);
-            drawableStateChanged();
-            childAt2 = getChildAt(this.f - getFirstVisiblePosition());
-            if (childAt2 != null) {
-            }
-            ca6 ca6Var22 = this.w;
-            if (!z) {
-            }
-            return z;
+            this.b.removeAll(arrayList);
+            int i2 = this.a;
+            vi7 a0 = vi7.a0(i2);
+            a0.a.c(new c51(a0, arrayList2, b));
+            nr7.f(i2).k(nr7.B5, new Object[0]);
         }
-        z3 = false;
-        z = false;
+    }
+
+    public final void d(cdb cdbVar) {
+        if (cdbVar == null) {
+            return;
+        }
+        e(cdbVar);
+        ArrayList arrayList = this.b;
+        arrayList.remove(cdbVar);
+        byte b = 0;
+        if (!cdbVar.w) {
+            arrayList.add(0, cdbVar);
+        }
+        hs3 hs3Var = new hs3(cdbVar);
+        int i = this.a;
+        vi7 a0 = vi7.a0(i);
+        a0.a.c(new gs3(a0, hs3Var, b));
+        nr7.f(i).k(nr7.B5, new Object[0]);
+    }
+
+    public final void e(cdb cdbVar) {
+        if (cdbVar == null) {
+            return;
+        }
+        if (cdbVar.b == 0) {
+            cdbVar.b = Utilities.b.nextLong();
+        }
+        cdbVar.d = System.currentTimeMillis();
+        cdbVar.c = true;
+        boolean z = cdbVar.M;
+        File file = cdbVar.L;
         if (z) {
-        }
-        this.s = false;
-        setPressed(false);
-        drawableStateChanged();
-        childAt2 = getChildAt(this.f - getFirstVisiblePosition());
-        if (childAt2 != null) {
-        }
-        ca6 ca6Var222 = this.w;
-        if (!z) {
-        }
-        return z;
-    }
-
-    @Override // android.widget.ListView, android.widget.AbsListView, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        Drawable selector;
-        Rect rect = this.a;
-        if (!rect.isEmpty() && (selector = getSelector()) != null) {
-            selector.setBounds(rect);
-            selector.draw(canvas);
-        }
-        super.dispatchDraw(canvas);
-    }
-
-    @Override // android.widget.AbsListView, android.view.ViewGroup, android.view.View
-    public final void drawableStateChanged() {
-        if (this.x == null) {
-            super.drawableStateChanged();
-            gs3 gs3Var = this.h;
-            if (gs3Var != null) {
-                gs3Var.b = true;
-            }
-            Drawable selector = getSelector();
-            if (selector != null && this.s && isPressed()) {
-                selector.setState(getDrawableState());
+            cdbVar.L = f(file);
+        } else if (file != null) {
+            File w = cdb.w(this.a, cdbVar.K ? "mp4" : "jpg");
+            try {
+                gl.E(cdbVar.L, w);
+                cdbVar.L = f(w);
+                cdbVar.M = true;
+            } catch (IOException e) {
+                ae4.g(e, true);
             }
         }
+        cdbVar.Z0 = f(cdbVar.Z0);
+        cdbVar.P0 = f(cdbVar.P0);
+        cdbVar.O0 = f(cdbVar.O0);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean hasFocus() {
-        return this.r || super.hasFocus();
-    }
-
-    @Override // android.view.View
-    public final boolean hasWindowFocus() {
-        return this.r || super.hasWindowFocus();
-    }
-
-    @Override // android.view.View
-    public final boolean isFocused() {
-        return this.r || super.isFocused();
-    }
-
-    @Override // android.view.View
-    public final boolean isInTouchMode() {
-        return (this.r && this.n) || super.isInTouchMode();
-    }
-
-    @Override // android.widget.ListView, android.widget.AbsListView, android.widget.AdapterView, android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        this.x = null;
-        super.onDetachedFromWindow();
-    }
-
-    @Override // android.view.View
-    public boolean onHoverEvent(MotionEvent motionEvent) {
-        int i = Build.VERSION.SDK_INT;
-        if (i < 26) {
-            return super.onHoverEvent(motionEvent);
+    public final File f(File file) {
+        if (file == null) {
+            return null;
         }
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked == 10 && this.x == null) {
-            p1 p1Var = new p1(this, (byte) 27);
-            this.x = p1Var;
-            post(p1Var);
-        }
-        boolean onHoverEvent = super.onHoverEvent(motionEvent);
-        if (actionMasked != 9 && actionMasked != 7) {
-            setSelection(-1);
-            return onHoverEvent;
-        }
-        int pointToPosition = pointToPosition((int) motionEvent.getX(), (int) motionEvent.getY());
-        if (pointToPosition != -1 && pointToPosition != getSelectedItemPosition()) {
-            View childAt = getChildAt(pointToPosition - getFirstVisiblePosition());
-            if (childAt.isEnabled()) {
-                requestFocus();
-                if (i < 30 || !es3.d) {
-                    setSelectionFromTop(pointToPosition, childAt.getTop() - getTop());
-                } else {
-                    try {
-                        es3.a.invoke(this, Integer.valueOf(pointToPosition), childAt, Boolean.FALSE, -1, -1);
-                        es3.b.invoke(this, Integer.valueOf(pointToPosition));
-                        es3.c.invoke(this, Integer.valueOf(pointToPosition));
-                    } catch (IllegalAccessException e) {
-                        e.printStackTrace();
-                    } catch (InvocationTargetException e2) {
-                        e2.printStackTrace();
-                    }
-                }
-            }
-            Drawable selector = getSelector();
-            if (selector != null && this.s && isPressed()) {
-                selector.setState(getDrawableState());
+        if (this.g == null) {
+            File file2 = new File(vd4.A(4), "drafts");
+            this.g = file2;
+            if (!file2.exists()) {
+                this.g.mkdir();
             }
         }
-        return onHoverEvent;
-    }
-
-    @Override // android.widget.AbsListView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            this.f = pointToPosition((int) motionEvent.getX(), (int) motionEvent.getY());
-        }
-        p1 p1Var = this.x;
-        if (p1Var != null) {
-            is3 is3Var = (is3) p1Var.b;
-            is3Var.x = null;
-            is3Var.removeCallbacks(p1Var);
-        }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    public void setListSelectionHidden(boolean z) {
-        this.n = z;
-    }
-
-    @Override // android.widget.AbsListView
-    public void setSelector(Drawable drawable) {
-        gs3 gs3Var = null;
-        if (drawable != null) {
-            gs3 gs3Var2 = new gs3();
-            Drawable drawable2 = gs3Var2.a;
-            if (drawable2 != null) {
-                drawable2.setCallback(null);
+        if (!file.getAbsolutePath().startsWith(this.g.getAbsolutePath())) {
+            File file3 = new File(this.g, file.getName());
+            if (file.renameTo(file3)) {
+                return file3;
             }
-            gs3Var2.a = drawable;
-            drawable.setCallback(gs3Var2);
-            gs3Var2.b = true;
-            gs3Var = gs3Var2;
         }
-        this.h = gs3Var;
-        super.setSelector(gs3Var);
-        Rect rect = new Rect();
-        if (drawable != null) {
-            drawable.getPadding(rect);
-        }
-        this.b = rect.left;
-        this.c = rect.top;
-        this.d = rect.right;
-        this.e = rect.bottom;
+        return file;
     }
 }

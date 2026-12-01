@@ -1,142 +1,44 @@
 // default package
 
+import android.view.MotionEvent;
 import android.view.View;
-import android.view.animation.Interpolator;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.List;
+import android.view.ViewConfiguration;
+import android.view.ViewParent;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public abstract class cb9 {
-    public du8 a;
-    public ArrayList b;
-    public short c;
-    public short d;
-    public short e;
-    public short f;
-    public short g;
-    public Interpolator h;
-    public Interpolator i;
-    public Interpolator j;
-    public Interpolator k;
-    public short l;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class cb9 implements View.OnTouchListener {
+    public float a;
+    public float b;
+    public boolean c;
 
-    public static int b(ub9 ub9Var) {
-        int i = ub9Var.l;
-        int i2 = i & 14;
-        if (ub9Var.h()) {
-            return 4;
-        }
-        if ((i & 4) != 0) {
-            return i2;
-        }
-        int i3 = ub9Var.d;
-        int b = ub9Var.b();
-        return (i3 == -1 || b == -1 || i3 == b) ? i2 : i2 | 2048;
-    }
-
-    public abstract boolean a(ub9 ub9Var, a49 a49Var, a49 a49Var2);
-
-    public boolean c(ub9 ub9Var, List list) {
-        return ub9Var.a instanceof el3;
-    }
-
-    public final void d(ub9 ub9Var) {
-        du8 du8Var = this.a;
-        if (du8Var != null) {
-            RecyclerView recyclerView = (RecyclerView) du8Var.b;
-            boolean z = true;
-            ub9Var.q(true);
-            View view = ub9Var.a;
-            if (ub9Var.j != null && ub9Var.k == null) {
-                ub9Var.j = null;
+    @Override // android.view.View.OnTouchListener
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        ViewParent parent = view.getParent();
+        if (parent != null) {
+            if (motionEvent.getAction() == 0) {
+                this.a = motionEvent.getX();
+                this.b = motionEvent.getY();
+                this.c = true;
+                parent.requestDisallowInterceptTouchEvent(true);
             }
-            ub9Var.k = null;
-            if ((ub9Var.l & 16) == 0) {
-                xh2 xh2Var = recyclerView.b;
-                recyclerView.C0();
-                wz6 wz6Var = recyclerView.e;
-                ih2 ih2Var = (ih2) wz6Var.c;
-                h44 h44Var = (h44) wz6Var.b;
-                int indexOfChild = ((RecyclerView) h44Var.b).indexOfChild(view);
-                if (indexOfChild == -1) {
-                    wz6Var.x0(view);
-                } else if (ih2Var.x(indexOfChild)) {
-                    ih2Var.z(indexOfChild);
-                    wz6Var.x0(view);
-                    h44Var.W(indexOfChild);
-                } else {
-                    z = false;
+            if (motionEvent.getAction() == 2) {
+                float x = this.a - motionEvent.getX();
+                float y = this.b - motionEvent.getY();
+                float scaledTouchSlop = ViewConfiguration.get(view.getContext()).getScaledTouchSlop();
+                if (this.c) {
+                    if (Math.sqrt((y * y) + (x * x)) > scaledTouchSlop) {
+                        this.c = false;
+                        parent.requestDisallowInterceptTouchEvent(false);
+                        return false;
+                    }
                 }
-                if (z) {
-                    ub9 V = RecyclerView.V(view);
-                    xh2Var.l(V);
-                    xh2Var.i(V);
-                }
-                recyclerView.D0(!z);
-                if (z || !ub9Var.l()) {
-                    return;
-                }
-                recyclerView.removeDetachedView(view, false);
+            } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                this.c = false;
+                parent.requestDisallowInterceptTouchEvent(false);
+                return false;
             }
         }
-    }
-
-    public final void e() {
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
-        for (int i = 0; i < size; i++) {
-            r99 r99Var = (r99) arrayList.get(i);
-            r99Var.a.k(r99Var.b, r99Var.c, r99Var.d, false);
-        }
-        arrayList.clear();
-    }
-
-    public abstract void f(ub9 ub9Var);
-
-    public abstract void g();
-
-    public long h() {
-        return this.c;
-    }
-
-    public long i() {
-        return Math.max(this.f, this.g);
-    }
-
-    public long j() {
-        return this.e;
-    }
-
-    public abstract boolean k();
-
-    public a49 l(rb9 rb9Var, ub9 ub9Var, int i, List list) {
-        a49 a49Var = new a49((byte) 4);
-        View view = ub9Var.a;
-        a49Var.b = view.getLeft();
-        a49Var.c = view.getTop();
-        view.getRight();
-        view.getBottom();
-        return a49Var;
-    }
-
-    public abstract void m();
-
-    /* JADX WARN: Type inference failed for: r1v1, types: [int, short] */
-    public final void n(long j) {
-        ?? r1 = (int) j;
-        this.c = r1;
-        this.e = r1;
-        this.d = r1;
-        this.f = r1;
-        this.g = r1;
-    }
-
-    public final void o(Interpolator interpolator) {
-        this.h = interpolator;
-        this.i = interpolator;
-        this.j = interpolator;
-        this.k = interpolator;
+        return false;
     }
 }

@@ -1,54 +1,147 @@
 // default package
 
-import java.io.Serializable;
+import android.os.Looper;
+import java.util.Map;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class cn7 extends hx7 implements Serializable {
-    public static final cn7 b = new cn7(0);
-    public static final cn7 c = new cn7(1);
-    public final /* synthetic */ byte a;
+public class cn7 {
+    public static final Object k = new Object();
+    public final Object a = new Object();
+    public final hx9 b = new hx9();
+    public int c = 0;
+    public boolean d;
+    public volatile Object e;
+    public volatile Object f;
+    public int g;
+    public boolean h;
+    public boolean i;
+    public final mv3 j;
 
-    public /* synthetic */ cn7(byte b2) {
-        this.a = b2;
+    public cn7() {
+        Object obj = k;
+        this.f = obj;
+        this.j = new mv3(this, (byte) 23);
+        this.e = obj;
+        this.g = -1;
     }
 
-    @Override // hx7
-    public final hx7 a() {
-        switch (this.a) {
-            case 0:
-                return c;
-            default:
-                return b;
+    public static void a(String str) {
+        wr.a().getClass();
+        if (Looper.getMainLooper().getThread() == Thread.currentThread()) {
+            return;
+        }
+        qmb.g(sw6.o("Cannot invoke ", str, " on a background thread"));
+    }
+
+    public final void b(yc6 yc6Var) {
+        if (yc6Var.b) {
+            if (!yc6Var.e()) {
+                yc6Var.a(false);
+                return;
+            }
+            int i = yc6Var.c;
+            int i2 = this.g;
+            if (i >= i2) {
+                return;
+            }
+            yc6Var.c = i2;
+            yc6Var.a.C0(this.e);
         }
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                Comparable comparable = (Comparable) obj;
-                Comparable comparable2 = (Comparable) obj2;
-                comparable.getClass();
-                comparable2.getClass();
-                return comparable.compareTo(comparable2);
-            default:
-                Comparable comparable3 = (Comparable) obj;
-                Comparable comparable4 = (Comparable) obj2;
-                comparable3.getClass();
-                if (comparable3 == comparable4) {
-                    return 0;
+    public final void c(yc6 yc6Var) {
+        if (this.h) {
+            this.i = true;
+            return;
+        }
+        this.h = true;
+        do {
+            this.i = false;
+            if (yc6Var != null) {
+                b(yc6Var);
+                yc6Var = null;
+            } else {
+                hx9 hx9Var = this.b;
+                fx9 fx9Var = new fx9(hx9Var);
+                hx9Var.c.put(fx9Var, Boolean.FALSE);
+                while (fx9Var.hasNext()) {
+                    b((yc6) ((Map.Entry) fx9Var.next()).getValue());
+                    if (this.i) {
+                        break;
+                    }
                 }
-                return comparable4.compareTo(comparable3);
+            }
+        } while (this.i);
+        this.h = false;
+    }
+
+    public final void d(l66 l66Var, jv7 jv7Var) {
+        Object obj;
+        a("observe");
+        if (l66Var.m().b != c66.a) {
+            xc6 xc6Var = new xc6(this, l66Var, jv7Var);
+            hx9 hx9Var = this.b;
+            ex9 h = hx9Var.h(jv7Var);
+            if (h != null) {
+                obj = h.b;
+            } else {
+                ex9 ex9Var = new ex9(jv7Var, xc6Var);
+                hx9Var.d++;
+                ex9 ex9Var2 = hx9Var.b;
+                if (ex9Var2 == null) {
+                    hx9Var.a = ex9Var;
+                    hx9Var.b = ex9Var;
+                } else {
+                    ex9Var2.c = ex9Var;
+                    ex9Var.d = ex9Var2;
+                    hx9Var.b = ex9Var;
+                }
+                obj = null;
+            }
+            yc6 yc6Var = (yc6) obj;
+            if (yc6Var == null) {
+                l66Var.m().a(xc6Var);
+            } else {
+                if (yc6Var.d(l66Var)) {
+                    return;
+                }
+                ue6.j("Cannot add the same observer with different lifecycles");
+            }
         }
     }
 
-    public final String toString() {
-        switch (this.a) {
-            case 0:
-                return "Ordering.natural()";
-            default:
-                return "Ordering.natural().reverse()";
+    public final void g(Object obj) {
+        boolean z;
+        synchronized (this.a) {
+            z = this.f == k;
+            this.f = obj;
         }
+        if (z) {
+            wr.a().b(this.j);
+        }
+    }
+
+    public void h(jv7 jv7Var) {
+        a("removeObserver");
+        yc6 yc6Var = (yc6) this.b.i(jv7Var);
+        if (yc6Var == null) {
+            return;
+        }
+        yc6Var.c();
+        yc6Var.a(false);
+    }
+
+    public final void i(Object obj) {
+        a("setValue");
+        this.g++;
+        this.e = obj;
+        c(null);
+    }
+
+    public void e() {
+    }
+
+    public void f() {
     }
 }

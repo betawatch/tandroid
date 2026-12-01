@@ -1,146 +1,255 @@
 // default package
 
 import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Shader;
 import android.graphics.Typeface;
-import android.text.TextUtils;
-import android.view.MotionEvent;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.RadioButton;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class spb extends FrameLayout {
-    public TextView a;
-    public TextView b;
-    public RadioButton c;
-    public boolean d;
-    public int e;
-    public float f;
-    public boolean h;
-    public byte n;
+public final class spb {
+    public final TextPaint a;
+    public StaticLayout b;
+    public float c;
+    public float d;
+    public float e;
+    public int f;
+    public Layout.Alignment g;
+    public float h;
+    public boolean i;
+    public View j;
+    public cm k;
+    public byte l;
+    public PorterDuffColorFilter m;
+    public int n;
+    public boolean o;
+    public float p;
+    public LinearGradient q;
+    public Matrix r;
+    public Paint s;
+    public int t;
 
-    static {
-        new qm("animationProgress", (byte) 18);
+    public spb(CharSequence charSequence, float f, Typeface typeface) {
+        this.e = 9999.0f;
+        this.f = 1;
+        this.g = Layout.Alignment.ALIGN_NORMAL;
+        this.l = (byte) 0;
+        this.p = -1.0f;
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        textPaint.setTextSize(gl.M(f));
+        textPaint.setTypeface(typeface);
+        p(charSequence);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    public void setAnimationProgress(float f) {
-        this.f = f;
-        getMeasuredWidth();
-        hl.M(40.0f);
-        getMeasuredHeight();
+    public final void a() {
+        Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
+        if (this.g != alignment) {
+            this.g = alignment;
+            p(this.b.getText());
+        }
     }
 
-    public final void b(String str, String str2, boolean z) {
-        TextView textView = this.a;
-        textView.setText(str);
-        TextView textView2 = this.b;
-        textView2.setText(str2);
-        this.c.a(false, false);
-        this.d = z;
-        textView2.setVisibility(0);
-        textView2.setLines(1);
-        textView2.setMaxLines(1);
-        textView2.setSingleLine(true);
-        textView2.setEllipsize(TextUtils.TruncateAt.END);
-        textView2.setPadding(0, 0, 0, 0);
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView.getLayoutParams();
-        layoutParams.height = -2;
-        layoutParams.topMargin = hl.M(10.0f);
-        textView.setLayoutParams(layoutParams);
-        setWillNotDraw(!z);
+    public final float b() {
+        float f = 0.0f;
+        for (int i = 0; i < this.b.getLineCount(); i++) {
+            f = Math.max(f, this.b.getLineWidth(i));
+        }
+        return f;
     }
 
-    public final void c() {
-        RadioButton radioButton = this.c;
-        TextView textView = this.b;
-        TextView textView2 = this.a;
-        byte b = this.n;
-        boolean z = this.h;
-        boolean z2 = xd6.a0;
-        if (z == z2) {
+    public final void c(float f, float f2, float f3, int i, Canvas canvas) {
+        if (this.b == null) {
             return;
         }
-        this.h = z2;
-        textView2.setGravity((z2 ? 5 : 3) | 16);
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView2.getLayoutParams();
-        boolean z3 = xd6.a0;
-        layoutParams.gravity = (z3 ? 5 : 3) | 48;
-        layoutParams.leftMargin = hl.M(z3 ? b : 64.0f);
-        layoutParams.rightMargin = hl.M(xd6.a0 ? 64.0f : b);
-        textView2.setLayoutParams(layoutParams);
-        textView.setGravity(xd6.a0 ? 5 : 3);
-        FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) textView.getLayoutParams();
-        boolean z4 = xd6.a0;
-        layoutParams2.gravity = (z4 ? 5 : 3) | 48;
-        layoutParams2.leftMargin = hl.M(z4 ? b : 64.0f);
-        layoutParams2.rightMargin = hl.M(xd6.a0 ? 64.0f : b);
-        textView.setLayoutParams(layoutParams2);
-        FrameLayout.LayoutParams layoutParams3 = (FrameLayout.LayoutParams) radioButton.getLayoutParams();
-        layoutParams3.gravity = (xd6.a0 ? 5 : 3) | 16;
-        radioButton.setLayoutParams(layoutParams3);
+        TextPaint textPaint = this.a;
+        textPaint.setColor(i);
+        textPaint.linkColor = i;
+        int alpha = textPaint.getAlpha();
+        if (f3 != 1.0f) {
+            textPaint.setAlpha((int) (alpha * f3));
+        }
+        canvas.save();
+        canvas.translate(f, f2 - (this.f > 1 ? 0.0f : this.b.getHeight() / 2.0f));
+        d(canvas);
+        canvas.restore();
+        textPaint.setAlpha(alpha);
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.d) {
-            canvas.drawLine(xd6.a0 ? 0.0f : hl.M(64.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (xd6.a0 ? hl.M(64.0f) : 0), getMeasuredHeight() - 1, xrb.j0);
+    public final void d(Canvas canvas) {
+        if (this.b != null) {
+            float f = this.p;
+            if (f >= 0.0f && this.c > f) {
+                canvas.saveLayerAlpha(0.0f, -this.t, f - 1.0f, r1.getHeight() + this.t, nr7.d4, 31);
+            }
+            canvas.save();
+            canvas.translate(-this.d, 0.0f);
+            boolean z = this.o;
+            StaticLayout staticLayout = this.b;
+            TextPaint textPaint = this.a;
+            if (z) {
+                canvas.drawText(staticLayout.getText().toString(), 0.0f, -textPaint.getFontMetricsInt().ascent, textPaint);
+            } else {
+                staticLayout.draw(canvas);
+            }
+            if (this.i) {
+                if (this.m == null || textPaint.getColor() != this.n) {
+                    int color = textPaint.getColor();
+                    this.n = color;
+                    this.m = new PorterDuffColorFilter(color, PorterDuff.Mode.SRC_IN);
+                }
+                gm.drawAnimatedEmojis(canvas, this.b, this.k, 0.0f, null, 0.0f, 0.0f, 0.0f, 1.0f, this.m);
+            }
+            canvas.restore();
+            float f2 = this.p;
+            if (f2 < 0.0f || this.c <= f2) {
+                return;
+            }
+            if (this.q == null) {
+                this.q = new LinearGradient(0.0f, 0.0f, gl.M(8.0f), 0.0f, new int[]{16777215, -1}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+                this.r = new Matrix();
+                Paint paint = new Paint(1);
+                this.s = paint;
+                paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+                this.s.setShader(this.q);
+            }
+            canvas.save();
+            this.r.reset();
+            this.r.postTranslate(this.p - gl.M(8.0f), 0.0f);
+            this.q.setLocalMatrix(this.r);
+            canvas.drawRect(this.p - gl.M(8.0f), 0.0f, this.p, this.b.getHeight(), this.s);
+            canvas.restore();
+            canvas.restore();
         }
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        TextView textView = this.b;
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setCheckable(true);
-        RadioButton radioButton = this.c;
-        accessibilityNodeInfo.setChecked(radioButton.f);
-        accessibilityNodeInfo.setContentDescription(xd6.M0(radioButton.f ? 2131747611 : 2131747613, null));
-        StringBuilder sb = new StringBuilder();
-        sb.append(this.a.getText());
-        if (!TextUtils.isEmpty(textView.getText())) {
-            sb.append("\n");
-            sb.append(textView.getText());
+    public final void e(Canvas canvas, float f, float f2) {
+        f(canvas, f, f2, 1.0f);
+    }
+
+    public final void f(Canvas canvas, float f, float f2, float f3) {
+        if (this.b == null) {
+            return;
         }
-        accessibilityNodeInfo.setContentDescription(sb);
-        accessibilityNodeInfo.setClassName("android.widget.RadioButton");
+        canvas.save();
+        canvas.translate(f, f2 - (this.f > 1 ? 0.0f : this.b.getHeight() / 2.0f));
+        TextPaint textPaint = this.a;
+        int alpha = textPaint.getAlpha();
+        textPaint.setAlpha((int) (alpha * f3));
+        d(canvas);
+        textPaint.setAlpha(alpha);
+        canvas.restore();
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hl.M(this.b.getVisibility() == 0 ? 64.0f : this.e) + (this.d ? 1 : 0), TLObject.FLAG_30));
+    public final Paint.FontMetricsInt g() {
+        return this.a.getFontMetricsInt();
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        motionEvent.getX();
-        return super.onTouchEvent(motionEvent);
+    public final float h() {
+        return this.b.getHeight();
     }
 
-    @Override // android.view.View
-    public void setBackgroundColor(int i) {
-        clearAnimation();
-        super.setBackgroundColor(i);
+    public final CharSequence i() {
+        StaticLayout staticLayout = this.b;
+        return (staticLayout == null || staticLayout.getText() == null) ? "" : this.b.getText();
     }
 
-    public void setChecked(boolean z) {
-        this.c.a(z, true);
+    public final float j() {
+        float f = this.p;
+        float f2 = this.c;
+        return f >= 0.0f ? Math.min(f, f2) : f2;
     }
 
-    public void setHeight(int i) {
-        this.e = i;
+    public final void k(float f) {
+        if (this.h != f) {
+            this.h = f;
+            p(this.b.getText());
+        }
     }
 
-    @Override // android.view.View
-    public void setPressed(boolean z) {
-        super.setPressed(z);
+    public final void l(int i) {
+        this.f = i;
+        p(this.b.getText());
     }
 
-    public void setTypeface(Typeface typeface) {
-        this.a.setTypeface(typeface);
+    public final void m(int i) {
+        this.a.setColor(i);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void n(int i) {
+        if (this.l != i) {
+            this.l = i;
+            if (this.i) {
+                gm.release(this.j, this.k);
+                this.k = gm.update(this.l, this.j, this.k, this.b);
+            }
+        }
+    }
+
+    public final void o(float f) {
+        this.e = f;
+        p(this.b.getText());
+    }
+
+    public final void p(CharSequence charSequence) {
+        StaticLayout staticLayout;
+        if (this.f > 1) {
+            staticLayout = StaticLayout.Builder.obtain(charSequence, 0, charSequence.length(), this.a, (int) Math.max(this.e, 1.0f)).setAlignment(this.g).setMaxLines(this.f).setLineSpacing(this.h, 1.0f).build();
+            this.b = staticLayout;
+        } else {
+            StaticLayout staticLayout2 = new StaticLayout(gl.K2(charSequence), this.a, (int) Math.max(this.e, 1.0f), this.g, 1.0f, this.h, false);
+            this.b = staticLayout2;
+            staticLayout = staticLayout2;
+        }
+        if (this.g == Layout.Alignment.ALIGN_CENTER) {
+            this.c = staticLayout.getWidth();
+            this.d = 0.0f;
+        } else {
+            this.c = 0.0f;
+            this.d = staticLayout.getWidth();
+            for (int i = 0; i < this.b.getLineCount(); i++) {
+                this.c = Math.max(this.c, this.b.getLineWidth(i));
+                this.d = Math.min(this.d, this.b.getLineLeft(i));
+            }
+        }
+        View view = this.j;
+        if (view == null || !view.isAttachedToWindow()) {
+            return;
+        }
+        this.k = gm.update(this.l, this.j, this.k, this.b);
+    }
+
+    public final void q(View view) {
+        byte b = 1;
+        this.i = true;
+        this.j = view;
+        if (view.isAttachedToWindow()) {
+            this.k = gm.update(this.l, view, this.k, this.b);
+        }
+        view.addOnAttachStateChangeListener(new gm0(this, view, b));
+    }
+
+    public spb(String str, float f) {
+        this(str, f, null);
+    }
+
+    public spb(CharSequence charSequence, TextPaint textPaint) {
+        this.e = 9999.0f;
+        this.f = 1;
+        this.g = Layout.Alignment.ALIGN_NORMAL;
+        this.l = (byte) 0;
+        this.p = -1.0f;
+        this.a = textPaint;
+        p(charSequence);
     }
 }

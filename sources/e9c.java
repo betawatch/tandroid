@@ -1,44 +1,151 @@
 // default package
 
-import java.util.HashMap;
+import android.animation.ValueAnimator;
+import android.graphics.drawable.GradientDrawable;
+import android.text.SpannableStringBuilder;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class e9c {
-    public final ta0 a;
-    public final String b;
-    public final z34 c;
-    public final w6c d;
-    public final f9c e;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class e9c extends zy0 {
+    public ImageView O1;
+    public FrameLayout P1;
+    public o51 Q1;
+    public CharSequence R1;
+    public boolean S1;
+    public CharSequence T1;
+    public bv3 U1;
+    public String V1;
+    public String W1;
+    public int X1;
+    public String[] Y1;
+    public String[] Z1;
+    public oec a2;
+    public boolean b2;
+    public int c2;
+    public int d2;
+    public int e2;
 
-    public e9c(ta0 ta0Var, String str, z34 z34Var, w6c w6cVar, f9c f9cVar) {
-        this.a = ta0Var;
-        this.b = str;
-        this.c = z34Var;
-        this.d = w6cVar;
-        this.e = f9cVar;
+    @Override // zy0
+    public final sb9 B0(tb9 tb9Var) {
+        oec oecVar = new oec(tb9Var, getContext(), this.a, 0, true, new x8c(this, (byte) 0), this.H0);
+        this.a2 = oecVar;
+        oecVar.r = false;
+        return oecVar;
     }
 
-    public final void a(p90 p90Var, g9c g9cVar) {
-        w6c w6cVar = this.d;
-        if (w6cVar == null) {
-            p4d.j("Null transformer");
-            return;
+    @Override // zy0
+    public final CharSequence E0() {
+        return "Translate";
+    }
+
+    @Override // zy0
+    public final void G0(float f) {
+        ImageView imageView = this.O1;
+        float f2 = 1.0f - f;
+        imageView.setAlpha(f2);
+        imageView.setScaleX(gl.S1(0.6f, 1.0f, f2));
+        imageView.setScaleY(gl.S1(0.6f, 1.0f, f2));
+    }
+
+    public final void T0(ix5 ix5Var, LinearLayout linearLayout, boolean z, String str, Runnable runnable) {
+        int i = ctb.E8;
+        int i2 = ctb.F8;
+        a8 a8Var = new a8(1, this.H0, getContext(), false, false);
+        a8Var.setPadding(gl.M(18.0f), 0, gl.M(18.0f), 0);
+        a8Var.setText(str);
+        a8Var.setChecked(z);
+        a8Var.d(ctb.v0(i, this.H0), ctb.v0(i2, this.H0));
+        a8Var.setSelectorColor(ctb.p1(0.12f, ctb.v0(i, this.H0)));
+        a8Var.setOnClickListener(new q(ix5Var, z, runnable, (byte) 1));
+        linearLayout.addView(a8Var, uxe.o(-1, -2));
+    }
+
+    public final void U0() {
+        if (this.c2 >= 0) {
+            ConnectionsManager.getInstance(this.a).cancelRequest(this.c2, true);
+            this.c2 = -1;
         }
-        f9c f9cVar = this.e;
-        dd3 dd3Var = f9cVar.c;
-        ta0 b = this.a.b(p90Var.c);
-        q90 q90Var = new q90();
-        q90Var.h = new HashMap();
-        q90Var.f = Long.valueOf(f9cVar.a.e());
-        q90Var.g = Long.valueOf(f9cVar.b.e());
-        q90Var.a = this.b;
-        q90Var.e = new v34(this.c, (byte[]) w6cVar.apply(p90Var.b));
-        q90Var.c = p90Var.a;
-        ja0 ja0Var = p90Var.d;
-        if (ja0Var != null) {
-            q90Var.d = ja0Var.a;
+    }
+
+    public final void V0() {
+        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
+        byte b = 1;
+        byte b2 = 0;
+        CharSequence[] charSequenceArr = {this.R1};
+        tL_textWithEntities.entities = ov6.d0(this.a).Y(charSequenceArr, true, true);
+        CharSequence charSequence = charSequenceArr[0];
+        tL_textWithEntities.text = charSequence == null ? "" : charSequence.toString();
+        if (this.U1 != null) {
+            this.Q1.setLoading(true);
         }
-        dd3Var.b.execute(new co1(dd3Var, b, g9cVar, q90Var.b(), (byte) 12));
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        spannableStringBuilder.append((CharSequence) ve6.M0(2131748525, null));
+        spannableStringBuilder.setSpan(new ee6(null, gl.M(120.0f), 0, null), 0, spannableStringBuilder.length(), 33);
+        this.T1 = spannableStringBuilder;
+        this.S1 = true;
+        TLRPC.TL_messages_translateText tL_messages_translateText = new TLRPC.TL_messages_translateText();
+        tL_messages_translateText.to_lang = this.W1;
+        tL_messages_translateText.flags |= 2;
+        tL_messages_translateText.text.add(tL_textWithEntities);
+        int i = this.X1;
+        if (i != 1) {
+            tL_messages_translateText.flags |= 4;
+            tL_messages_translateText.tone = this.Y1[i];
+        }
+        this.c2 = ConnectionsManager.getInstance(this.a).sendRequestTyped(tL_messages_translateText, new hc(b2), new x8c(this, b));
+        this.a2.O(true);
+    }
+
+    @Override // zy0, yx0
+    public final void b0() {
+        super.b0();
+        ValueAnimator valueAnimator = this.N0;
+        FrameLayout frameLayout = this.P1;
+        if (valueAnimator != null) {
+            frameLayout.setTranslationY(-((Float) valueAnimator.getAnimatedValue()).floatValue());
+        } else {
+            frameLayout.setTranslationY(0.0f);
+        }
+    }
+
+    @Override // yx0
+    public final void l0() {
+        FrameLayout frameLayout = this.P1;
+        try {
+            super.l0();
+            int v0 = ctb.v0(ctb.a7, this.H0);
+            if (v0 != this.e2) {
+                this.e2 = v0;
+                o0(v0);
+            }
+            if (frameLayout == null || !(frameLayout.getBackground() instanceof GradientDrawable) || v0 == this.d2) {
+                return;
+            }
+            this.d2 = v0;
+            ((GradientDrawable) frameLayout.getBackground()).setColors(new int[]{ctb.p1(0.0f, v0), v0, v0});
+        } catch (Exception e) {
+            ae4.g(e, true);
+        }
+    }
+
+    @Override // yx0, android.app.Dialog
+    public final void show() {
+        o51 o51Var = this.Q1;
+        super.show();
+        vy0 vy0Var = this.k1;
+        if (vy0Var != null) {
+            vy0Var.setTitle("Translate");
+        }
+        this.a2.O(false);
+        V0();
+        if (this.U1 != null) {
+            o51Var.setText("Use This Translation");
+            o51Var.setOnClickListener(new w8c(this, (byte) 3));
+        }
     }
 }

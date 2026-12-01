@@ -1,35 +1,38 @@
 // default package
 
-import android.os.Build;
-import java.lang.reflect.Field;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class sze {
-    public static Boolean a;
-    public static int b;
+public final class sze extends lce {
+    private static final sze zzb;
+    private int zzd;
+    private int zzf;
+    private jde zze = xke.e;
+    private String zzg = "";
 
-    public static boolean a() {
-        Boolean bool;
-        int intValue;
-        Boolean bool2 = a;
-        if (bool2 != null) {
-            return bool2.booleanValue();
+    static {
+        sze szeVar = new sze();
+        zzb = szeVar;
+        lce.k(sze.class, szeVar);
+    }
+
+    @Override // lce
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        try {
-            Field declaredField = Build.VERSION.class.getDeclaredField("SEM_PLATFORM_INT");
-            declaredField.setAccessible(true);
-            intValue = ((Integer) declaredField.get(null)).intValue();
-        } catch (Exception unused) {
-            bool = Boolean.FALSE;
-            a = bool;
+        if (i2 == 2) {
+            return new dle(zzb, "\u0004\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001\u001a\u0002င\u0000\u0003ဈ\u0001", new Object[]{"zzd", "zze", "zzf", "zzg"});
         }
-        if (intValue < 100000) {
-            return false;
+        if (i2 == 3) {
+            return new sze();
         }
-        b = intValue - 90000;
-        bool = Boolean.TRUE;
-        a = bool;
-        return bool.booleanValue();
+        if (i2 == 4) {
+            return new mzd(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
     }
 }

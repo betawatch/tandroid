@@ -1,117 +1,63 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.view.MotionEvent;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
+import android.view.View;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class z06 extends LinearLayout {
-    public final TextView a;
-    public final y06 b;
-    public ImageView c;
-    public ImageView d;
-    public float e;
-    public boolean f;
-    public ValueAnimator h;
-    public final ImageView n;
-    public final /* synthetic */ b16 r;
+public final /* synthetic */ class z06 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ z16 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public z06(b16 b16Var, Context context) {
-        super(context);
-        this.r = b16Var;
-        setOrientation(0);
-        int i = xrb.i6;
-        c06 c06Var = b16Var.G1;
-        setBackground(xrb.f0(xrb.v0(i, c06Var), 2, -1));
-        y06 y06Var = new y06(this, context);
-        this.b = y06Var;
-        addView(y06Var, rwe.t(-2, -2, 19, 16, 0, 16, 0));
-        ImageView imageView = new ImageView(context);
-        this.c = imageView;
-        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
-        imageView.setScaleType(scaleType);
-        ImageView imageView2 = this.c;
-        int i2 = xrb.E8;
-        PorterDuff.Mode mode = PorterDuff.Mode.SRC_ATOP;
-        vsb.s(imageView2, i2, c06Var, mode);
-        y06Var.addView(this.c, rwe.e(-2, -2, 17));
-        ImageView imageView3 = new ImageView(context);
-        this.d = imageView3;
-        imageView3.setScaleType(scaleType);
-        vsb.s(this.d, i2, c06Var, mode);
-        this.d.setVisibility(8);
-        y06Var.addView(this.d, rwe.e(-2, -2, 17));
-        TextView textView = new TextView(context);
-        this.a = textView;
-        vsb.X(textView, i2, c06Var);
-        textView.setTextSize(1, 16.0f);
-        addView(textView, rwe.t(-2, -2, 19, 0, 0, 16, 0));
-        ImageView imageView4 = new ImageView(context);
-        this.n = imageView4;
-        imageView4.setImageResource(R.drawable.msg_text_check);
-        imageView4.setScaleType(scaleType);
-        vsb.s(imageView4, xrb.h7, c06Var, PorterDuff.Mode.MULTIPLY);
-        imageView4.setVisibility(8);
-        addView(imageView4, rwe.o(50, -1));
+    public /* synthetic */ z06(z16 z16Var, byte b) {
+        this.a = b;
+        this.b = z16Var;
     }
 
-    public final void a(int i, boolean z, boolean z2) {
-        if (!z2) {
-            this.c.setImageResource(i);
-            return;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        byte b2 = 0;
+        byte b3 = 1;
+        z16 z16Var = this.b;
+        switch (b) {
+            case 0:
+                if (!z16Var.J0) {
+                    z16Var.F0(0);
+                    break;
+                } else {
+                    z16Var.u0(null, true);
+                    break;
+                }
+            case 1:
+                int i = z16Var.W0;
+                z16Var.F0(1);
+                z16Var.postDelayed(new d16(z16Var, b3), 350L);
+                n16 n16Var = new n16(z16Var, z16Var.getContext(), z16Var.G1);
+                z16Var.Q1 = n16Var;
+                n16Var.u1 = new g16(z16Var);
+                n16Var.E0(new l22(z16Var, (byte) 4));
+                n16Var.setOnDismissListener(new i16(z16Var, n16Var, i, b2));
+                n16Var.show();
+                z16Var.r0(true);
+                break;
+            case 2:
+                z16Var.g0();
+                m8 m8Var = z16Var.H1;
+                if (m8Var != null && m8Var.isShowing()) {
+                    z16Var.H1.d(true);
+                    break;
+                }
+                break;
+            case 3:
+                z16Var.o0();
+                break;
+            default:
+                z16Var.F0(2);
+                if (!(z16Var.I0 instanceof vqb)) {
+                    z16Var.f0(true);
+                    break;
+                }
+                break;
         }
-        ValueAnimator valueAnimator = this.h;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.h = null;
-            a(i, false, false);
-            return;
-        }
-        this.f = z;
-        this.d.setImageResource(i);
-        this.d.setVisibility(0);
-        this.d.setAlpha(1.0f);
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        this.h = ofFloat;
-        ofFloat.addUpdateListener(new d20((byte) 4, this, z));
-        this.h.addListener(new cf5((Object) this, (byte) 8));
-        this.h.setInterpolator(v43.h);
-        this.h.setDuration(420L);
-        this.h.start();
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return true;
-    }
-
-    @Override // android.view.View
-    public final boolean performClick() {
-        b16 b16Var = this.r;
-        m8 m8Var = b16Var.H1;
-        if (m8Var != null && m8Var.isShowing()) {
-            b16Var.H1.d(true);
-        }
-        return super.performClick();
-    }
-
-    public void setIcon(int i) {
-        a(i, true, false);
-    }
-
-    @Override // android.view.View
-    public void setSelected(boolean z) {
-        this.n.setVisibility(z ? 0 : 8);
-    }
-
-    public void setText(CharSequence charSequence) {
-        this.a.setText(charSequence);
     }
 }

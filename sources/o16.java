@@ -1,32 +1,46 @@
 // default package
 
-import org.telegram.ui.LanguageSelectActivity;
+import android.app.Activity;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class o16 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ LanguageSelectActivity b;
+public final class o16 extends ov1 {
+    public final /* synthetic */ z16 Nd;
 
-    public /* synthetic */ o16(LanguageSelectActivity languageSelectActivity, byte b) {
-        this.a = b;
-        this.b = languageSelectActivity;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public o16(z16 z16Var) {
+        super(null);
+        this.Nd = z16Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        LanguageSelectActivity languageSelectActivity = this.b;
-        switch (b) {
-            case 0:
-                languageSelectActivity.k0();
-                break;
-            case 1:
-                languageSelectActivity.a.f();
-                break;
-            default:
-                languageSelectActivity.g0();
-                break;
-        }
+    @Override // ov1
+    public final boolean W7() {
+        return false;
+    }
+
+    @Override // ov1, yz1
+    public final long a() {
+        return 0L;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final Activity getParentActivity() {
+        return gl.X(this.Nd.getContext());
+    }
+
+    @Override // ov1, org.telegram.ui.ActionBar.e
+    public final ysb getResourceProvider() {
+        return this.Nd.G1;
+    }
+
+    @Override // ov1, yz1
+    public final TLRPC.User i() {
+        return bgc.h(this.currentAccount).f();
+    }
+
+    @Override // ov1, org.telegram.ui.ActionBar.e
+    public final boolean isLightStatusBar() {
+        return false;
     }
 }

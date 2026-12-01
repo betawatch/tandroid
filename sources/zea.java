@@ -1,6 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class zea extends q2 {
+public interface zea {
+    void C(sda sdaVar);
+
+    void E(sda sdaVar, boolean z);
+
+    void F(sda sdaVar, int i);
+
+    void L(sda sdaVar, int i);
+
+    void Q(sda sdaVar, String str);
+
+    void S(sda sdaVar, String str);
+
+    void o(sda sdaVar, int i);
+
+    void q(sda sdaVar);
+
+    void r(sda sdaVar, int i);
 }

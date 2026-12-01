@@ -1,91 +1,26 @@
 // default package
 
-import java.io.File;
-import org.telegram.messenger.Utilities;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public enum po5 {
+    c(-15431455, "BLUE"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF4(-15497247, "BLUE_ALT"),
+    d(-13276952, "BLUE_DEEP"),
+    e(-15431455, "BLUE_LIGHT"),
+    f(-1996271, "ORANGE"),
+    h(-1940716, "ORANGE_DEEP"),
+    n(-14175180, "GREEN"),
+    r(-2148011, "RED"),
+    s(-14836538, "CYAN"),
+    w(-6335009, "PURPLE"),
+    x(-9534569, "GRAY");
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class po5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lp5 b;
-    public final /* synthetic */ String c;
+    public final int a;
+    public final int b;
 
-    public /* synthetic */ po5(lp5 lp5Var, String str, byte b) {
-        this.a = b;
-        this.b = lp5Var;
-        this.c = str;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.c;
-        lp5 lp5Var = this.b;
-        switch (b) {
-            case 0:
-                zo5 zo5Var = (zo5) lp5Var.g.get(str);
-                if (zo5Var != null) {
-                    gp5 gp5Var = zo5Var.t;
-                    if (gp5Var != null) {
-                        gp5 gp5Var2 = new gp5(lp5Var, gp5Var.a, gp5Var.c);
-                        zo5Var.t = gp5Var2;
-                        lp5Var.n.add(gp5Var2);
-                    }
-                    lp5Var.Q(false);
-                    break;
-                }
-                break;
-            case 1:
-                zo5 zo5Var2 = (zo5) lp5Var.g.get(str);
-                if (zo5Var2 != null) {
-                    yo5 yo5Var = zo5Var2.s;
-                    if (yo5Var != null) {
-                        yo5 yo5Var2 = new yo5(lp5Var, yo5Var.a);
-                        zo5Var2.s = yo5Var2;
-                        lp5Var.o.add(yo5Var2);
-                    }
-                    lp5Var.P(false);
-                    break;
-                }
-                break;
-            case 2:
-                zo5 zo5Var3 = (zo5) lp5Var.g.get(str);
-                if (zo5Var3 != null) {
-                    zo5Var3.c(null, null);
-                    break;
-                }
-                break;
-            case 3:
-                lp5Var.w.remove(str);
-                break;
-            default:
-                String x = lp5.x(str, "jpg");
-                String str2 = Utilities.a(str) + "." + x;
-                File file = new File(zc4.A(4), str2);
-                if (!file.exists()) {
-                    mp5 g = mp5.g(str);
-                    zo5 zo5Var4 = new zo5(lp5Var);
-                    zo5Var4.m = 1;
-                    zo5Var4.d = Utilities.a(str);
-                    zo5Var4.f = null;
-                    zo5Var4.i = g;
-                    zo5Var4.g = x;
-                    zo5Var4.j = null;
-                    byte b2 = g.p;
-                    if (b2 != 0) {
-                        zo5Var4.l = b2;
-                    }
-                    zo5Var4.e = str2;
-                    lp5Var.g.put(str2, zo5Var4);
-                    zo5Var4.q = new File(zc4.A(4), se4.p(Utilities.a(g.g), "_temp.jpg"));
-                    zo5Var4.p = file;
-                    yo5 yo5Var3 = new yo5(lp5Var, zo5Var4);
-                    zo5Var4.s = yo5Var3;
-                    lp5Var.o.add(yo5Var3);
-                    lp5Var.P(false);
-                    break;
-                }
-                break;
-        }
+    po5(int i, String str) {
+        this.a = r2;
+        this.b = i;
     }
 }

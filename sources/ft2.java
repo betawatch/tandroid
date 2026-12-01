@@ -1,53 +1,46 @@
 // default package
 
-import android.os.Bundle;
+import java.util.function.IntSupplier;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class ft2 {
-    public static final String f;
-    public static final String g;
-    public static final String h;
-    public static final String i;
-    public static final String j;
-    public static final String k;
-    public final int a;
-    public final int b;
-    public final String c;
-    public final int d;
-    public final Bundle e;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class ft2 extends ys2 {
+    public int d;
+    public IntSupplier e;
+    public int f;
+    public int g;
+    public Integer h;
 
-    static {
-        String str = egc.a;
-        f = "0";
-        g = "1";
-        h = "2";
-        i = "3";
-        j = "4";
-        k = "5";
+    public final void u() {
+        this.h = 25;
     }
 
-    public ft2(int i2, int i3, String str, int i4, Bundle bundle, int i5) {
-        this.a = i2;
-        this.b = i3;
-        this.c = str;
-        this.d = i4;
-        this.e = bundle;
-    }
-
-    public static ft2 a(Bundle bundle) {
-        int i2 = bundle.getInt(f, 0);
-        int i3 = bundle.getInt(j, 0);
-        String string = bundle.getString(g);
-        string.getClass();
-        String str = h;
-        u0f.f(bundle.containsKey(str));
-        int i4 = bundle.getInt(str);
-        Bundle bundle2 = bundle.getBundle(i);
-        int i5 = bundle.getInt(k, 0);
-        if (bundle2 == null) {
-            bundle2 = Bundle.EMPTY;
+    public final gt2 v(mt2 mt2Var) {
+        IntSupplier hv9Var;
+        IntSupplier intSupplier = this.e;
+        if (intSupplier != null) {
+            hv9Var = intSupplier;
+        } else {
+            int i = this.d;
+            r(i >= this.f && i <= this.g, Integer.valueOf(i));
+            hv9Var = new hv9(this.d);
         }
-        return new ft2(i2, i3, string, i4, bundle2, i5);
+        gt2 gt2Var = new gt2(s(), hv9Var, this.f, this.g, this.h, this.a);
+        q(mt2Var, gt2Var);
+        return gt2Var;
+    }
+
+    public final void w(int i) {
+        this.d = i;
+        this.e = null;
+    }
+
+    public final void x(int i, int i2) {
+        if (i > i2) {
+            ue6.j(m00.h(i, i2, "range ", ".."));
+        } else {
+            this.f = i;
+            this.g = i2;
+        }
     }
 }

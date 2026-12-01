@@ -1,16 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class ktb extends lc3 {
-    public final /* synthetic */ nub F;
+import android.location.Address;
+import android.location.Geocoder;
+import java.util.List;
+import java.util.Locale;
+import org.telegram.messenger.a;
+import org.telegram.ui.ThemeActivity;
 
-    public ktb(nub nubVar) {
-        this.F = nubVar;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ktb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ThemeActivity b;
+
+    public /* synthetic */ ktb(ThemeActivity themeActivity, byte b) {
+        this.a = b;
+        this.b = themeActivity;
     }
 
-    @Override // lc3
-    public final void P(ub9 ub9Var) {
-        this.F.w0.k1();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 0;
+        ThemeActivity themeActivity = this.b;
+        switch (b) {
+            case 0:
+                themeActivity.b.j1(new ltb(themeActivity, b2), 700, true);
+                break;
+            default:
+                String str = null;
+                try {
+                    List<Address> fromLocation = new Geocoder(a.b, Locale.getDefault()).getFromLocation(ctb.x, ctb.y, 1);
+                    if (fromLocation.size() > 0) {
+                        str = fromLocation.get(0).getLocality();
+                    }
+                } catch (Exception unused) {
+                }
+                gl.d3(new sdb(themeActivity, str, (byte) 10));
+                break;
+        }
     }
 }

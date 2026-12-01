@@ -1,48 +1,136 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class x87 extends jb2 {
-    public Runnable W;
+public final class x87 extends Drawable {
+    public final /* synthetic */ byte a;
+    public boolean b;
+    public Object c;
+    public Object d;
+    public Object e;
 
-    @Override // jb2, lc3
-    public final void N() {
-        super.N();
-        Runnable runnable = this.W;
-        if (runnable != null) {
-            hl.r(runnable);
-            this.W = null;
-        }
-        w87 w87Var = new w87(this, (byte) 0);
-        this.W = w87Var;
-        hl.d3(w87Var);
-    }
-
-    @Override // jb2
-    public final void V() {
-        Runnable runnable = this.W;
-        if (runnable != null) {
-            hl.r(runnable);
-            this.W = null;
-        }
-        if (g11.a) {
-            ed4.b("chatItemAnimator disable notifications");
+    public x87(byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.c = new Paint(1);
+                Paint paint = new Paint(1);
+                this.d = paint;
+                this.e = new Matrix();
+                paint.setStyle(Paint.Style.STROKE);
+                paint.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, gl.M(28.0f), new int[]{1308622847, 0, 452984831}, new float[]{0.0f, 0.5f, 1.0f}, Shader.TileMode.CLAMP));
+                break;
         }
     }
 
-    @Override // jb2, lc3, cb9
-    public final void g() {
-        super.g();
-        Runnable runnable = this.W;
-        if (runnable != null) {
-            hl.r(runnable);
-        }
-        w87 w87Var = new w87(this, (byte) 1);
-        this.W = w87Var;
-        hl.d3(w87Var);
+    public final void b(int i, int i2) {
+        ((Paint) this.c).setShader(new LinearGradient(0.0f, 0.0f, 0.0f, gl.M(28.0f), new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
     }
 
-    @Override // lc3
-    public final void F() {
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                r69 r69Var = (r69) this.d;
+                r69 r69Var2 = (r69) this.c;
+                Rect rect = gl.Q;
+                rect.set(getBounds().centerX() - gl.M(12.0f), getBounds().centerY() - gl.M(12.0f), gl.M(12.0f) + getBounds().centerX(), gl.M(12.0f) + getBounds().centerY());
+                if (((r69) this.e).v()) {
+                    r69 r69Var3 = (r69) this.e;
+                    boolean z = this.b;
+                    if (r69Var3 != (z ? r69Var2 : r69Var)) {
+                        if (z) {
+                            r69Var = r69Var2;
+                        }
+                        this.e = r69Var;
+                        r69Var.H(r69Var.e[0] - 1);
+                    }
+                }
+                ((r69) this.e).setBounds(rect);
+                ((r69) this.e).draw(canvas);
+                break;
+            default:
+                Paint paint = (Paint) this.d;
+                float M = gl.M(10.0f);
+                RectF rectF = gl.P;
+                rectF.set(getBounds());
+                Matrix matrix = (Matrix) this.e;
+                matrix.reset();
+                matrix.postTranslate(rectF.left, rectF.top);
+                canvas.drawRoundRect(rectF, M, M, (Paint) this.c);
+                if (this.b) {
+                    float M2 = gl.M(1.0f);
+                    paint.setStrokeWidth(M2);
+                    matrix.reset();
+                    matrix.postTranslate(rectF.left, rectF.top);
+                    float f = M2 / 2.0f;
+                    rectF.inset(f, f);
+                    canvas.drawRoundRect(rectF, M, M, paint);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        switch (this.a) {
+            case 0:
+                return gl.M(24.0f);
+            default:
+                return super.getIntrinsicHeight();
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        switch (this.a) {
+            case 0:
+                return gl.M(24.0f);
+            default:
+                return super.getIntrinsicWidth();
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        byte b = this.a;
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        switch (this.a) {
+            case 0:
+                ((r69) this.c).setAlpha(i);
+                ((r69) this.d).setAlpha(i);
+                break;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        switch (this.a) {
+            case 0:
+                ((r69) this.c).setColorFilter(colorFilter);
+                ((r69) this.d).setColorFilter(colorFilter);
+                break;
+        }
+    }
+
+    private final void a(int i) {
+    }
+
+    private final void c(ColorFilter colorFilter) {
     }
 }

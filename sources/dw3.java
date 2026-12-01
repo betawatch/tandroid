@@ -1,43 +1,56 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
+import android.os.Build;
+import android.os.Bundle;
+import android.text.SpannableStringBuilder;
+import android.view.inputmethod.EditorInfo;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class dw3 implements rp5 {
-    public final /* synthetic */ ew3 a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ a77 c;
-    public final /* synthetic */ fw3 d;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public abstract class dw3 {
+    public static final String[] a = new String[0];
 
-    public dw3(fw3 fw3Var, ew3 ew3Var, boolean z, a77 a77Var) {
-        this.d = fw3Var;
-        this.a = ew3Var;
-        this.b = z;
-        this.c = a77Var;
-    }
-
-    @Override // rp5
-    public final void t(ImageReceiver imageReceiver) {
-        a77 a77Var;
-        if (this.b && (a77Var = this.c) != null && a77Var.F2() && imageReceiver.y() != null && imageReceiver.y().y == null) {
-            try {
-                this.d.H.performHapticFeedback(3, 1);
-            } catch (Exception unused) {
+    public static String[] a(EditorInfo editorInfo) {
+        if (Build.VERSION.SDK_INT >= 25) {
+            String[] strArr = editorInfo.contentMimeTypes;
+            if (strArr != null) {
+                return strArr;
+            }
+        } else {
+            Bundle bundle = editorInfo.extras;
+            if (bundle != null) {
+                String[] stringArray = bundle.getStringArray("androidx.core.view.inputmethod.EditorInfoCompat.CONTENT_MIME_TYPES");
+                if (stringArray == null) {
+                    stringArray = editorInfo.extras.getStringArray("android.support.v13.view.inputmethod.EditorInfoCompat.CONTENT_MIME_TYPES");
+                }
+                if (stringArray != null) {
+                    return stringArray;
+                }
             }
         }
+        return a;
     }
 
-    @Override // rp5
-    public final void w(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        ImageReceiver imageReceiver2 = this.a.r;
-        if (imageReceiver2.y() != null) {
-            imageReceiver2.y().I(0, false, true);
+    public static void b(EditorInfo editorInfo, String[] strArr) {
+        if (Build.VERSION.SDK_INT >= 25) {
+            editorInfo.contentMimeTypes = strArr;
+            return;
         }
+        Bundle bundle = editorInfo.extras;
+        if (bundle == null) {
+            bundle = new Bundle();
+            editorInfo.extras = bundle;
+        }
+        bundle.putStringArray("androidx.core.view.inputmethod.EditorInfoCompat.CONTENT_MIME_TYPES", strArr);
+        editorInfo.extras.putStringArray("android.support.v13.view.inputmethod.EditorInfoCompat.CONTENT_MIME_TYPES", strArr);
     }
 
-    @Override // rp5
-    public final void G(int i, Drawable drawable) {
+    public static void c(EditorInfo editorInfo, CharSequence charSequence, int i, int i2) {
+        if (editorInfo.extras == null) {
+            editorInfo.extras = new Bundle();
+        }
+        editorInfo.extras.putCharSequence("androidx.core.view.inputmethod.EditorInfoCompat.CONTENT_SURROUNDING_TEXT", charSequence != null ? new SpannableStringBuilder(charSequence) : null);
+        editorInfo.extras.putInt("androidx.core.view.inputmethod.EditorInfoCompat.CONTENT_SELECTION_HEAD", i);
+        editorInfo.extras.putInt("androidx.core.view.inputmethod.EditorInfoCompat.CONTENT_SELECTION_END", i2);
     }
 }

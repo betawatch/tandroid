@@ -1,31 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import android.content.Context;
+import android.media.session.MediaSession;
+import android.os.Bundle;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class p07 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ v07 b;
-    public final /* synthetic */ yj8 c;
-
-    public /* synthetic */ p07(v07 v07Var, yj8 yj8Var, byte b) {
-        this.a = b;
-        this.b = v07Var;
-        this.c = yj8Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        yj8 yj8Var = this.c;
-        v07 v07Var = this.b;
-        switch (b) {
-            case 0:
-                v07Var.p.N(v07Var.f0(yj8Var));
-                v07Var.l.w(yj8Var.q().a(17) ? yj8Var.y0() : xvb.a);
-                break;
-            default:
-                v07Var.p.N(v07Var.f0(yj8Var));
-                break;
-        }
+public final class p07 extends n07 {
+    @Override // n07, k07
+    public final MediaSession a(Context context, String str, Bundle bundle) {
+        return jl1.f(context, str, bundle);
     }
 }

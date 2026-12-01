@@ -1,45 +1,230 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class fh0 extends c4 {
-    public static final Parcelable.Creator<fh0> CREATOR = new had((byte) 20);
-    public final boolean a;
-    public final String b;
+public abstract class fh0 implements zk8 {
+    public boolean E;
+    public boolean F;
+    public z27 H;
+    public se3 J;
+    public final byte b;
+    public jf9 d;
+    public int e;
+    public wk8 f;
+    public xlb h;
+    public byte n;
+    public tx9 r;
+    public kq4[] s;
+    public long w;
+    public long x;
+    public final Object a = new Object();
+    public final jl4 c = new jl4((byte) 3, false);
+    public long y = Long.MIN_VALUE;
+    public cxb G = cxb.a;
+    public long I = -9223372036854775807L;
 
-    public fh0(String str, boolean z) {
-        if (z) {
-            r0f.h(str);
-        }
-        this.a = z;
-        this.b = str;
+    /* JADX WARN: Multi-variable type inference failed */
+    public fh0(int i) {
+        this.b = i;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final int A(jl4 jl4Var, ya3 ya3Var, int i) {
+        boolean z = (i & 1) != 0;
+        tx9 tx9Var = this.r;
+        tx9Var.getClass();
+        int p = tx9Var.p(jl4Var, ya3Var, i);
+        if (p == -4) {
+            if (ya3Var.isEndOfStream()) {
+                if (!z) {
+                    this.y = Long.MIN_VALUE;
+                }
+                return this.E ? -4 : -3;
+            }
+            long j = ya3Var.e + this.w;
+            ya3Var.e = j;
+            if (!z) {
+                this.y = Math.max(this.y, j);
+                return p;
+            }
+        } else if (p == -5) {
+            kq4 kq4Var = (kq4) jl4Var.c;
+            kq4Var.getClass();
+            long j2 = kq4Var.y;
+            if (j2 != Long.MAX_VALUE) {
+                jq4 a = kq4Var.a();
+                a.x = j2 + this.w;
+                jl4Var.c = new kq4(a);
+            }
         }
-        if (!(obj instanceof fh0)) {
-            return false;
-        }
-        fh0 fh0Var = (fh0) obj;
-        return this.a == fh0Var.a && nze.a(this.b, fh0Var.b);
+        return p;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), this.b});
+    public abstract void B(long j, long j2);
+
+    public final void C(kq4[] kq4VarArr, tx9 tx9Var, long j, long j2, z27 z27Var) {
+        x1f.p(!this.E);
+        this.r = tx9Var;
+        this.H = z27Var;
+        J();
+        if (this.y == Long.MIN_VALUE) {
+            this.y = j;
+        }
+        this.s = kq4VarArr;
+        this.w = j2;
+        y(kq4VarArr, j, j2, z27Var);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        u2f.l(parcel, 2, this.b);
-        u2f.s(parcel, r);
+    public final void D(long j, boolean z, boolean z2) {
+        this.E = false;
+        this.x = j;
+        this.y = j;
+        if (!z2) {
+            z2 = F(j) != 0;
+        }
+        s(j, z, z2);
+    }
+
+    public final int F(long j) {
+        tx9 tx9Var = this.r;
+        tx9Var.getClass();
+        return tx9Var.m(j - this.w);
+    }
+
+    public int G(kq4 kq4Var) {
+        return "application/x-camera-motion".equals(kq4Var.t) ? sw6.a(4, 0, 0, 0) : sw6.a(0, 0, 0, 0);
+    }
+
+    public int H() {
+        return 0;
+    }
+
+    public boolean I(long j) {
+        return false;
+    }
+
+    public final void J() {
+        z27 z27Var;
+        if (this.G.p() || (z27Var = this.H) == null) {
+            this.I = -9223372036854775807L;
+            return;
+        }
+        int b = this.G.b(z27Var.a);
+        if (b == -1) {
+            this.I = -9223372036854775807L;
+            return;
+        }
+        this.I = this.G.f(b, new zwb(), false).d;
+        int i = z27Var.b;
+        if (i != -1) {
+            this.I = da.c.a(i).e[z27Var.c];
+            return;
+        }
+        int i2 = z27Var.e;
+        if (i2 != -1) {
+            da.c.a(i2).getClass();
+            this.I = 0L;
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:11:0x0028  */
+    /* JADX WARN: Removed duplicated region for block: B:15:0x002a  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final l74 e(Throwable th, kq4 kq4Var, boolean z, int i) {
+        int i2;
+        if (kq4Var != null && !this.F) {
+            this.F = true;
+            try {
+                i2 = G(kq4Var) & 7;
+            } catch (l74 unused) {
+            } finally {
+                this.F = false;
+            }
+            return new l74(1, th, i, l(), this.e, kq4Var, kq4Var != null ? 4 : i2, this.H, z);
+        }
+        i2 = 4;
+        return new l74(1, th, i, l(), this.e, kq4Var, kq4Var != null ? 4 : i2, this.H, z);
+    }
+
+    public long g(long j, long j2) {
+        if (this.n == 1) {
+            return (o() || n()) ? 1000000L : 10000L;
+        }
+        return 10000L;
+    }
+
+    public np6 h() {
+        return null;
+    }
+
+    public String l() {
+        return "CameraMotionRenderer";
+    }
+
+    public final boolean m() {
+        return this.y == Long.MIN_VALUE;
+    }
+
+    public boolean n() {
+        return m();
+    }
+
+    public boolean o() {
+        return true;
+    }
+
+    public final boolean p() {
+        if (m()) {
+            return this.E;
+        }
+        tx9 tx9Var = this.r;
+        tx9Var.getClass();
+        return tx9Var.i();
+    }
+
+    public abstract void q();
+
+    public abstract void s(long j, boolean z, boolean z2);
+
+    public final void u() {
+        se3 se3Var;
+        synchronized (this.a) {
+            se3Var = this.J;
+        }
+        if (se3Var != null) {
+            se3Var.g.getClass();
+        }
+    }
+
+    public void f() {
+    }
+
+    public void t() {
+    }
+
+    public void v() {
+    }
+
+    public void w() {
+    }
+
+    public void x() {
+    }
+
+    public void z() {
+    }
+
+    public void E(float f, float f2) {
+    }
+
+    @Override // zk8
+    public void d(int i, Object obj) {
+    }
+
+    public void r(boolean z, boolean z2) {
+    }
+
+    public void y(kq4[] kq4VarArr, long j, long j2, z27 z27Var) {
     }
 }

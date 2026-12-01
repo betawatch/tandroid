@@ -1,70 +1,131 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
-import java.util.Locale;
+import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class jj1 extends FrameLayout {
-    public final trb a;
-    public final gm b;
-    public final TextView c;
-    public final TextView d;
-    public final DecimalFormat e;
-    public boolean f;
+public final /* synthetic */ class jj1 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    public jj1(Context context, trb trbVar) {
-        super(context);
-        this.a = trbVar;
-        LinearLayout i = jl9.i(context, 1);
-        addView(i, rwe.d(-1, -2.0f, lq7.D1, 17.0f, 9.0f, 130.0f, 9.0f));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setTextSize(1, 16.0f);
-        vsb.X(textView, xrb.G6, trbVar);
-        i.addView(textView, rwe.o(-1, -2));
-        TextView textView2 = new TextView(context);
-        this.d = textView2;
-        textView2.setTextSize(1, 13.0f);
-        vsb.X(textView2, xrb.y6, trbVar);
-        i.addView(textView2, rwe.k(0.0f, 4.0f, 0.0f, 0.0f, -1, -2));
-        gm gmVar = new gm(context);
-        this.b = gmVar;
-        gmVar.setTypeface(hl.o());
-        gmVar.setTextSize(1, 13.0f);
-        addView(gmVar, rwe.d(-2, -2.0f, 21, 0.0f, 0.0f, 18.0f, 0.0f));
-        DecimalFormatSymbols decimalFormatSymbols = new DecimalFormatSymbols(Locale.US);
-        decimalFormatSymbols.setDecimalSeparator('.');
-        DecimalFormat decimalFormat = new DecimalFormat("#.##", decimalFormatSymbols);
-        this.e = decimalFormat;
-        decimalFormat.setMinimumFractionDigits(2);
-        decimalFormat.setMaximumFractionDigits(12);
-        decimalFormat.setGroupingUsed(false);
+    public /* synthetic */ jj1(Object obj, Object obj2, boolean z, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = z;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.f) {
-            trb trbVar = this.a;
-            Paint d = trbVar != null ? trbVar.d("paintDivider") : xrb.j0;
-            if (d != null) {
-                canvas.drawLine(xd6.a0 ? 0.0f : hl.M(17.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (xd6.a0 ? hl.M(17.0f) : 0), getMeasuredHeight() - 1, d);
-            }
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        TLRPC.TL_chatInviteExported tL_chatInviteExported;
+        byte b = this.a;
+        int i = 0;
+        Object obj = this.d;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                gl.d3(new ge7(obj2, (Object) tL_error, (Object) tLObject, obj, this.b, (byte) 6));
+                break;
+            case 1:
+                gl.d3(new kg(obj2, this.b, (Object) tLObject, obj, (byte) 12));
+                break;
+            case 2:
+                gl.d3(new ge7(obj2, (Object) tL_error, (Object) tLObject, obj, this.b, (byte) 8));
+                break;
+            case 3:
+                gl.d3(new kg(obj2, (Object) tLObject, obj, this.b, (byte) 16));
+                break;
+            case 4:
+                gl.d3(new kg(obj2, (Object) tLObject, obj, this.b, (byte) 20));
+                break;
+            case 5:
+                jn6 jn6Var = (jn6) obj2;
+                TLRPC.TL_chatInviteExported tL_chatInviteExported2 = (TLRPC.TL_chatInviteExported) obj;
+                if (tL_error == null) {
+                    TLRPC.TL_messages_exportedChatInvites tL_messages_exportedChatInvites = (TLRPC.TL_messages_exportedChatInvites) tLObject;
+                    if (tL_messages_exportedChatInvites.invites.size() > 0 && tL_chatInviteExported2 != null) {
+                        while (i < tL_messages_exportedChatInvites.invites.size()) {
+                            if (((TLRPC.TL_chatInviteExported) tL_messages_exportedChatInvites.invites.get(i)).link.equals(tL_chatInviteExported2.link)) {
+                                tL_chatInviteExported = (TLRPC.TL_chatInviteExported) tL_messages_exportedChatInvites.invites.remove(i);
+                                gl.d3(new ym6(jn6Var, tL_chatInviteExported, tL_error, tLObject, this.b, (byte) 0));
+                                break;
+                            } else {
+                                i++;
+                            }
+                        }
+                    }
+                }
+                tL_chatInviteExported = null;
+                gl.d3(new ym6(jn6Var, tL_chatInviteExported, tL_error, tLObject, this.b, (byte) 0));
+            case 6:
+                gl.d3(new kg((ov6) obj2, tL_error, tLObject, (String) obj, this.b));
+                break;
+            case 7:
+                gl.d3(new kg(obj2, (Object) tLObject, obj, this.b, (byte) 27));
+                break;
+            case 8:
+                fg7 fg7Var = (fg7) obj2;
+                fg7Var.getClass();
+                gl.d3(new kg((Object) fg7Var, (Object) tLObject, this.b, obj, (byte) 29));
+                break;
+            case 9:
+                gl.d3(new we7(obj2, obj, (Object) tLObject, this.b, (byte) 1));
+                break;
+            case 10:
+                pq7 pq7Var = (pq7) obj2;
+                pq7Var.getClass();
+                gl.d3(new we7((Object) pq7Var, (Object) tLObject, obj, this.b, (byte) 3));
+                break;
+            case 11:
+                gl.d3(new ge7(obj2, (Object) tL_error, this.b, (Object) tLObject, obj, (byte) 16));
+                break;
+            case 12:
+                l0a l0aVar = (l0a) obj2;
+                String str = (String) obj;
+                gl6 gl6Var = l0aVar.h;
+                ArrayList arrayList = l0aVar.g;
+                int i2 = l0aVar.m;
+                if (tL_error == null) {
+                    TLRPC.TL_channels_channelParticipants tL_channels_channelParticipants = (TLRPC.TL_channels_channelParticipants) tLObject;
+                    l0aVar.n = str.toLowerCase();
+                    fg7.s1(i2).j4(tL_channels_channelParticipants.users, false);
+                    fg7.s1(i2).c4(tL_channels_channelParticipants.chats, false);
+                    arrayList.clear();
+                    gl6Var.b();
+                    arrayList.addAll(tL_channels_channelParticipants.participants);
+                    long e = bgc.h(i2).e();
+                    int size = tL_channels_channelParticipants.participants.size();
+                    while (i < size) {
+                        TLRPC.ChannelParticipant channelParticipant = tL_channels_channelParticipants.participants.get(i);
+                        long B1 = a87.B1(channelParticipant.peer);
+                        if (this.b || B1 != e) {
+                            gl6Var.k(B1, channelParticipant);
+                        } else {
+                            arrayList.remove(channelParticipant);
+                        }
+                        i++;
+                    }
+                    break;
+                }
+                break;
+            case 13:
+                gl.d3(new we7(obj2, obj, (Object) tLObject, this.b, (byte) 15));
+                break;
+            default:
+                gl.d3(new we7(obj2, (Object) tLObject, this.b, obj, (byte) 16));
+                break;
         }
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    public /* synthetic */ jj1(Object obj, boolean z, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = z;
+        this.d = obj2;
     }
 }

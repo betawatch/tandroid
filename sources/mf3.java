@@ -1,22 +1,95 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class mf3 extends RuntimeException {
-    public final transient xx2 a;
+import android.content.Context;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.regex.Pattern;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-    public mf3(xx2 xx2Var) {
-        this.a = xx2Var;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class mf3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sf3 b;
+
+    public /* synthetic */ mf3(sf3 sf3Var, byte b) {
+        this.a = b;
+        this.b = sf3Var;
     }
 
-    @Override // java.lang.Throwable
-    public final Throwable fillInStackTrace() {
-        setStackTrace(new StackTraceElement[0]);
-        return this;
-    }
-
-    @Override // java.lang.Throwable
-    public final String getLocalizedMessage() {
-        return this.a.toString();
+    @Override // java.lang.Runnable
+    public final void run() {
+        Context context;
+        boolean z;
+        CharSequence charSequence;
+        byte b = this.a;
+        sf3 sf3Var = this.b;
+        boolean z2 = false;
+        switch (b) {
+            case 0:
+                sf3Var.Y0(false);
+                break;
+            default:
+                Context context2 = sf3Var.getContext();
+                ysb ysbVar = sf3Var.H0;
+                int i = sf3Var.a;
+                long j = sf3Var.h2;
+                ArrayList<Long> arrayList = sf3Var.i2.joined_chat_ids;
+                nf3 nf3Var = new nf3(sf3Var, (byte) 5);
+                Pattern pattern = ij.a;
+                LinearLayout i2 = mm9.i(context2, 1);
+                hd[] hdVarArr = new hd[1];
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ysbVar, context2);
+                String M0 = ve6.M0(2131751916, null);
+                hd hdVar = alertDialog$Builder.a;
+                hdVar.S = M0;
+                hdVar.U = gl.T2(ve6.G(arrayList.size(), "CommunityBanWillRemoveFromChats", bh3.r(i, j)));
+                alertDialog$Builder.j(ve6.M0(2131747550, null), null);
+                alertDialog$Builder.g(ve6.M0(2131752562, null), null);
+                alertDialog$Builder.n(i2);
+                int size = arrayList.size();
+                int i3 = 0;
+                while (i3 < size) {
+                    Long l = arrayList.get(i3);
+                    i3++;
+                    Long l2 = l;
+                    hd hdVar2 = hdVar;
+                    long longValue = l2.longValue();
+                    TLRPC.Chat M02 = fg7.s1(i).M0(l2);
+                    TLRPC.ChatFull N0 = fg7.s1(i).N0(longValue);
+                    if (M02 == null) {
+                        hdVar = hdVar2;
+                    } else {
+                        o81 o81Var = new o81(ysbVar, context2, z2);
+                        int i4 = size;
+                        ((TextView) o81Var.c).setText(bh3.l(M02));
+                        TextView textView = (TextView) o81Var.d;
+                        if (N0 != null) {
+                            context = context2;
+                            z = false;
+                            charSequence = ve6.G(N0.participants_count, "Members", new Object[0]);
+                        } else {
+                            context = context2;
+                            z = false;
+                            charSequence = null;
+                        }
+                        textView.setText(charSequence);
+                        ((ne0) o81Var.b).g(M02, new bc0(M02));
+                        o81Var.setBackground(ctb.L0(z));
+                        o81Var.setOnClickListener(new cg(hdVarArr, nf3Var, longValue, (byte) 1));
+                        i2.addView(o81Var, uxe.o(-1, -2));
+                        hdVar = hdVar2;
+                        z2 = z;
+                        context2 = context;
+                        size = i4;
+                    }
+                }
+                hd hdVar3 = hdVar;
+                hdVarArr[z2 ? 1 : 0] = hdVar3;
+                hdVar3.show();
+                break;
+        }
     }
 }

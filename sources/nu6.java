@@ -1,9 +1,67 @@
 // default package
 
-import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public interface nu6 {
-    void b(String str, ArrayList arrayList);
+public final /* synthetic */ class nu6 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ov6 b;
+    public final /* synthetic */ byte c;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ nu6(ov6 ov6Var, int i, byte b) {
+        this.a = b;
+        this.b = ov6Var;
+        this.c = i;
+    }
+
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = 2;
+        byte b2 = 7;
+        switch (this.a) {
+            case 0:
+                ov6 ov6Var = this.b;
+                Long[] lArr = ov6Var.G0;
+                Long valueOf = Long.valueOf(System.currentTimeMillis() / 1000);
+                byte b3 = this.c;
+                lArr[b3] = valueOf;
+                if (!(tLObject instanceof TL_account.TL_emojiStatusesNotModified)) {
+                    if (tLObject instanceof TL_account.TL_emojiStatuses) {
+                        TL_account.TL_emojiStatuses tL_emojiStatuses = (TL_account.TL_emojiStatuses) tLObject;
+                        ov6Var.E0[b3] = tL_emojiStatuses.hash;
+                        ov6Var.F0[b3] = tL_emojiStatuses.statuses;
+                        ov6Var.getMessagesStorage().a.c(new qd4(ov6Var, b3, tL_emojiStatuses, b2));
+                        gl.d3(new ns6(ov6Var, b));
+                        break;
+                    }
+                } else {
+                    ov6Var.I0[b3] = false;
+                    break;
+                }
+                break;
+            case 1:
+                this.b.A1(this.c, tLObject instanceof TLRPC.TL_messages_savedGifs ? ((TLRPC.TL_messages_savedGifs) tLObject).gifs : null, true, 0, true);
+                break;
+            default:
+                byte b4 = this.c;
+                if (b4 == 3 || b4 == 7) {
+                    if (tLObject instanceof TLRPC.TL_messages_stickers) {
+                        r2 = ((TLRPC.TL_messages_stickers) tLObject).stickers;
+                    }
+                } else if (b4 == 2) {
+                    if (tLObject instanceof TLRPC.TL_messages_favedStickers) {
+                        r2 = ((TLRPC.TL_messages_favedStickers) tLObject).stickers;
+                    }
+                } else if (tLObject instanceof TLRPC.TL_messages_recentStickers) {
+                    r2 = ((TLRPC.TL_messages_recentStickers) tLObject).stickers;
+                }
+                this.b.A1(b4, r2, false, 0, true);
+                break;
+        }
+    }
 }

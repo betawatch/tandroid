@@ -1,198 +1,162 @@
 // default package
 
+import android.app.Activity;
+import android.net.Uri;
+import android.os.Build;
+import android.view.ViewPropertyAnimator;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
 import java.io.File;
-import java.io.IOException;
-import java.util.ArrayList;
 import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes3.dex */
-public final class nr3 {
-    public final int a;
-    public final ArrayList b = new ArrayList();
+public final class nr3 extends ImageView {
+    public int a;
+    public FrameLayout b;
     public boolean c;
     public boolean d;
     public boolean e;
-    public boolean f;
-    public File g;
+    public fj2 f;
+    public efb h;
+    public mr3 n;
+    public cdb r;
+    public kr3 s;
+    public Uri w;
+    public boolean x;
+    public boolean y;
 
-    public nr3(int i) {
-        this.a = i;
-        if (this.e || this.f) {
-            return;
-        }
-        this.f = true;
-        jr3 jr3Var = new jr3(this, (byte) 0);
-        uh7 a0 = uh7.a0(i);
-        a0.a.c(new jc7((Object) a0, true, (Object) jr3Var, (byte) 17));
-    }
-
-    public final void a(mr3 mr3Var) {
-        String str;
-        StringBuilder sb;
-        long j;
-        int i = this.a;
-        uh7 a0 = uh7.a0(i);
-        StringBuilder sb2 = new StringBuilder("StoryDraft append ");
-        sb2.append(mr3Var.a);
-        sb2.append(" (edit=");
-        sb2.append(mr3Var.G);
-        if (mr3Var.G) {
-            StringBuilder sb3 = new StringBuilder(", storyId=");
-            sb3.append(mr3Var.H);
-            sb3.append(", ");
-            if (mr3Var.J != 0) {
-                sb = new StringBuilder("documentId=");
-                j = mr3Var.J;
-            } else {
-                sb = new StringBuilder("photoId=");
-                j = mr3Var.K;
-            }
-            sb.append(j);
-            sb3.append(sb.toString());
-            sb3.append(", expireDate=");
-            sb3.append(mr3Var.L);
-            str = sb3.toString();
-        } else {
-            str = "";
-        }
-        sb2.append(str);
-        sb2.append(", now=");
-        sb2.append(System.currentTimeMillis());
-        sb2.append(")");
-        ed4.b(sb2.toString());
-        a0.a.c(new lr3(a0, mr3Var, (byte) 1));
-        lq7.f(i).k(lq7.B5, new Object[0]);
-    }
-
-    public final void b(zbb zbbVar) {
-        ArrayList arrayList = new ArrayList(1);
-        arrayList.add(zbbVar);
-        c(arrayList);
-    }
-
-    public final void c(ArrayList arrayList) {
-        byte b;
-        String str;
-        StringBuilder sb;
-        long j;
-        if (arrayList != null) {
-            ArrayList arrayList2 = new ArrayList();
-            int i = 0;
-            while (true) {
-                b = 1;
-                if (i >= arrayList.size()) {
-                    break;
-                }
-                zbb zbbVar = (zbb) arrayList.get(i);
-                if (zbbVar != null) {
-                    StringBuilder sb2 = new StringBuilder("StoryDraft delete ");
-                    sb2.append(zbbVar.b);
-                    sb2.append(" (edit=");
-                    sb2.append(zbbVar.g);
-                    if (zbbVar.g) {
-                        StringBuilder sb3 = new StringBuilder(", storyId=");
-                        sb3.append(zbbVar.f);
-                        sb3.append(", ");
-                        if (zbbVar.H != 0) {
-                            sb = new StringBuilder("documentId=");
-                            j = zbbVar.H;
-                        } else {
-                            sb = new StringBuilder("photoId=");
-                            j = zbbVar.I;
-                        }
-                        sb.append(j);
-                        sb3.append(sb.toString());
-                        sb3.append(", expireDate=");
-                        sb3.append(zbbVar.J);
-                        str = sb3.toString();
-                    } else {
-                        str = "";
-                    }
-                    sb2.append(str);
-                    sb2.append(", now=");
-                    sb2.append(System.currentTimeMillis());
-                    sb2.append(")");
-                    ed4.b(sb2.toString());
-                    arrayList2.add(Long.valueOf(zbbVar.b));
-                    zbbVar.i(true);
-                }
-                i++;
-            }
-            if (arrayList2.isEmpty()) {
+    public final void a() {
+        efb efbVar = this.h;
+        int i = Build.VERSION.SDK_INT;
+        if ((i <= 28 || r11.b) && getContext().checkSelfPermission("android.permission.WRITE_EXTERNAL_STORAGE") != 0) {
+            Activity X = gl.X(getContext());
+            if (X != null) {
+                X.requestPermissions(new String[]{"android.permission.WRITE_EXTERNAL_STORAGE"}, nr7.x1);
                 return;
             }
-            this.b.removeAll(arrayList);
-            int i2 = this.a;
-            uh7 a0 = uh7.a0(i2);
-            a0.a.c(new r41(a0, arrayList2, b));
-            lq7.f(i2).k(lq7.B5, new Object[0]);
+            return;
+        }
+        if (this.c || this.r == null) {
+            return;
+        }
+        if (this.w != null) {
+            if (i >= 30) {
+                getContext().getContentResolver().delete(this.w, null);
+                this.w = null;
+            } else if (i < 29) {
+                try {
+                    new File(this.w.toString()).delete();
+                } catch (Exception e) {
+                    ae4.g(e, true);
+                }
+                this.w = null;
+            }
+        }
+        this.c = true;
+        mr3 mr3Var = this.n;
+        if (mr3Var != null) {
+            mr3Var.a();
+            this.n = null;
+        }
+        kr3 kr3Var = this.s;
+        if (kr3Var != null) {
+            kr3Var.a(true);
+            this.s = null;
+        }
+        if (efbVar != null) {
+            this.e = true;
+            efbVar.a(new hr3(this, (byte) 0));
+        }
+        d();
+        if (efbVar == null) {
+            b();
         }
     }
 
-    public final void d(zbb zbbVar) {
-        if (zbbVar == null) {
+    public final void b() {
+        cdb cdbVar;
+        if (!this.e || (cdbVar = this.r) == null) {
             return;
         }
-        e(zbbVar);
-        ArrayList arrayList = this.b;
-        arrayList.remove(zbbVar);
         byte b = 0;
-        if (!zbbVar.w) {
-            arrayList.add(0, zbbVar);
+        this.e = false;
+        byte b2 = 1;
+        if (cdbVar.D()) {
+            this.d = true;
+            mr3 mr3Var = new mr3(getContext());
+            this.n = mr3Var;
+            mr3Var.setOnCancelListener(new hr3(this, (byte) 1));
+            this.b.addView(this.n);
+            File t0 = gl.t0(false);
+            this.s = new kr3(this.a, this.r, t0, new ir3(this, t0, b), new jr3(this, (byte) 0), new hr3(this, (byte) 2));
+        } else {
+            this.d = false;
+            File r0 = gl.r0("png", false);
+            if (r0 == null) {
+                this.n.b(R.raw.error, 3500, ve6.N0("UnknownError"));
+                this.c = false;
+                d();
+                return;
+            }
+            Utilities.i.c(new ir3(this, r0, b2));
         }
-        mr3 mr3Var = new mr3(zbbVar);
-        int i = this.a;
-        uh7 a0 = uh7.a0(i);
-        a0.a.c(new lr3(a0, mr3Var, b));
-        lq7.f(i).k(lq7.B5, new Object[0]);
+        d();
     }
 
-    public final void e(zbb zbbVar) {
-        if (zbbVar == null) {
-            return;
+    public final void c(String str) {
+        mr3 mr3Var = this.n;
+        if (mr3Var != null) {
+            mr3Var.a();
+            this.n = null;
         }
-        if (zbbVar.b == 0) {
-            zbbVar.b = Utilities.b.nextLong();
-        }
-        zbbVar.d = System.currentTimeMillis();
-        zbbVar.c = true;
-        boolean z = zbbVar.M;
-        File file = zbbVar.L;
-        if (z) {
-            zbbVar.L = f(file);
-        } else if (file != null) {
-            File w = zbb.w(this.a, zbbVar.K ? "mp4" : "jpg");
-            try {
-                hl.E(zbbVar.L, w);
-                zbbVar.L = f(w);
-                zbbVar.M = true;
-            } catch (IOException e) {
-                ed4.g(e, true);
-            }
-        }
-        zbbVar.Z0 = f(zbbVar.Z0);
-        zbbVar.P0 = f(zbbVar.P0);
-        zbbVar.O0 = f(zbbVar.O0);
+        mr3 mr3Var2 = new mr3(getContext());
+        this.n = mr3Var2;
+        mr3Var2.b(R.raw.error, 3500, str);
+        this.b.addView(this.n);
     }
 
-    public final File f(File file) {
-        if (file == null) {
-            return null;
-        }
-        if (this.g == null) {
-            File file2 = new File(zc4.A(4), "drafts");
-            this.g = file2;
-            if (!file2.exists()) {
-                this.g.mkdir();
+    public final void d() {
+        boolean z = this.x;
+        boolean z2 = this.c;
+        boolean z3 = false;
+        if (z != (z2 && !this.d)) {
+            boolean z4 = z2 && !this.d;
+            this.x = z4;
+            if (z4) {
+                gl.N3(this, this.f);
+            } else {
+                gl.M3(this, R.drawable.media_download);
             }
         }
-        if (!file.getAbsolutePath().startsWith(this.g.getAbsolutePath())) {
-            File file3 = new File(this.g, file.getName());
-            if (file.renameTo(file3)) {
-                return file3;
+        if (this.y != (this.c && this.d)) {
+            clearAnimation();
+            ViewPropertyAnimator animate = animate();
+            if (this.c && this.d) {
+                z3 = true;
             }
+            this.y = z3;
+            animate.alpha(z3 ? 0.4f : 1.0f).start();
         }
-        return file;
+    }
+
+    public void setEntry(cdb cdbVar) {
+        this.w = null;
+        this.r = cdbVar;
+        kr3 kr3Var = this.s;
+        if (kr3Var != null) {
+            kr3Var.a(true);
+            this.s = null;
+        }
+        mr3 mr3Var = this.n;
+        if (mr3Var != null) {
+            mr3Var.a();
+            this.n = null;
+        }
+        if (cdbVar == null) {
+            this.c = false;
+            d();
+        }
     }
 }

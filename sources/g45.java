@@ -1,88 +1,156 @@
 // default package
 
-import org.telegram.messenger.Utilities;
+import android.content.Context;
 import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.c;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class g45 implements ggc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
+public final /* synthetic */ class g45 implements RequestDelegate {
+    public final /* synthetic */ byte a = 2;
+    public final /* synthetic */ long b;
     public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+    public final /* synthetic */ int d;
     public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object g;
+    public final /* synthetic */ Object h;
+    public final /* synthetic */ Object i;
 
-    public /* synthetic */ g45(Object obj, Object obj2, Object obj3, boolean z, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.e = obj3;
-        this.b = z;
+    public /* synthetic */ g45(hd hdVar, k5 k5Var, cz5 cz5Var, long j, Context context, e eVar, int i, TLRPC.Peer peer) {
+        this.e = hdVar;
+        this.f = k5Var;
+        this.g = cz5Var;
+        this.b = j;
+        this.h = context;
+        this.c = eVar;
+        this.d = i;
+        this.i = peer;
     }
 
-    @Override // ggc
-    public final void a(Object obj, Object obj2) {
-        switch (this.a) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.i;
+        Object obj2 = this.h;
+        Object obj3 = this.g;
+        Object obj4 = this.c;
+        Object obj5 = this.f;
+        Object obj6 = this.e;
+        switch (b) {
             case 0:
-                c cVar = (c) this.c;
-                u45 u45Var = (u45) this.d;
-                ggc ggcVar = (ggc) this.e;
-                boolean z = this.b;
-                TL_wallet.proofChallenge proofchallenge = (TL_wallet.proofChallenge) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                if (proofchallenge != null) {
-                    int currentTime = ConnectionsManager.getInstance(cVar.a).getCurrentTime();
-                    StringBuilder sb = new StringBuilder("received proof challenge, expires at ");
-                    ls2.v(sb, proofchallenge.expires, ", now = ", currentTime, ", expires in ");
-                    sb.append(proofchallenge.expires - currentTime);
-                    sb.append("s");
-                    c.S(sb.toString());
-                    Utilities.d.c(new i45(cVar, z, u45Var, proofchallenge, currentTime, ggcVar));
-                    break;
-                } else {
-                    u45Var.close();
-                    ggcVar.a(null, tL_error == null ? "NULL_ERROR" : tL_error.text);
-                    break;
-                }
+                final ConnectionsManager connectionsManager = (ConnectionsManager) obj6;
+                final TwoStepVerificationActivity twoStepVerificationActivity = (TwoStepVerificationActivity) obj5;
+                final e eVar = (e) obj4;
+                final ct0 ct0Var = (ct0) obj3;
+                final hz hzVar = (hz) obj2;
+                final TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP = (TLRPC.TL_inputCheckPasswordSRP) obj;
+                final long j = this.b;
+                final int i = this.d;
+                gl.d3(new Runnable() { // from class: h45
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        TLRPC.TL_error tL_error2 = TLRPC.TL_error.this;
+                        ConnectionsManager connectionsManager2 = connectionsManager;
+                        TwoStepVerificationActivity twoStepVerificationActivity2 = twoStepVerificationActivity;
+                        e eVar2 = eVar;
+                        long j2 = j;
+                        ct0 ct0Var2 = ct0Var;
+                        hz hzVar2 = hzVar;
+                        int i2 = i;
+                        if (tL_error2 == null) {
+                            TLRPC.TL_payments_withdrawStarsRevenueToWallet tL_payments_withdrawStarsRevenueToWallet = new TLRPC.TL_payments_withdrawStarsRevenueToWallet();
+                            tL_payments_withdrawStarsRevenueToWallet.ton = true;
+                            tL_payments_withdrawStarsRevenueToWallet.peer = fg7.s1(i2).j1(bgc.h(i2).e());
+                            tL_payments_withdrawStarsRevenueToWallet.tmp_password = ((TL_account.tmpPassword) tLObject).tmp_password;
+                            connectionsManager2.sendRequest(tL_payments_withdrawStarsRevenueToWallet, new js0(i2, ct0Var2, tL_inputCheckPasswordSRP, twoStepVerificationActivity2, hzVar2, eVar2, j2));
+                            return;
+                        }
+                        if ("SRP_ID_INVALID".equals(tL_error2.text)) {
+                            connectionsManager2.sendRequest(new TL_account.getPassword(), new i45(twoStepVerificationActivity2, eVar2, j2, ct0Var2, hzVar2, i2), 8);
+                            return;
+                        }
+                        p45.a[i2] = false;
+                        twoStepVerificationActivity2.s0();
+                        if (p45.h(tL_error2, twoStepVerificationActivity2)) {
+                            return;
+                        }
+                        if (!"PASSWORD_MISSING".equals(tL_error2.text)) {
+                            if (!"PASSWORD_HASH_INVALID".equals(tL_error2.text)) {
+                                twoStepVerificationActivity2.finishFragment();
+                            }
+                            p31.e0(tL_error2);
+                            return;
+                        }
+                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, twoStepVerificationActivity2.getResourceProvider(), twoStepVerificationActivity2.getParentActivity());
+                        String M0 = ve6.M0(2131751254, null);
+                        hd hdVar = alertDialog$Builder.a;
+                        hdVar.S = M0;
+                        hdVar.U = ve6.M0(2131749266, null);
+                        alertDialog$Builder.g(ve6.M0(2131752562, null), null);
+                        alertDialog$Builder.j(ve6.M0(2131751248, null), new j45(twoStepVerificationActivity2, (byte) 0));
+                        twoStepVerificationActivity2.showDialog(hdVar);
+                    }
+                });
+                break;
+            case 1:
+                gl.d3(new ps0((hd) obj6, tLObject, (k5) obj5, (cz5) obj3, this.b, (Context) obj2, (e) obj4, this.d, (TLRPC.Peer) obj));
+                break;
             default:
-                a75 a75Var = (a75) this.c;
-                ft ftVar = (ft) this.d;
-                w65 w65Var = (w65) this.e;
-                boolean z2 = this.b;
-                u45 u45Var2 = (u45) obj;
-                String str = (String) obj2;
-                if (u45Var2 != null && str == null) {
-                    u45 b = u45Var2.b();
-                    c55 c55Var = new c55(b, ftVar, (byte) 5);
-                    String str2 = w65Var.e;
-                    TL_wallet.tonConnectSession tonconnectsession = w65Var.a;
-                    if (!"sendTransaction".equals(str2) || !ef7.s1(a75Var.a).Y3.contains(a75.k(tonconnectsession.id, w65Var.b).concat(".transfer"))) {
-                        s65 s65Var = new s65(a75Var, w65Var, c55Var, z2, b);
-                        if (!tonconnectsession.closed) {
-                            TL_wallet.tonConnectRegisterKey tonconnectregisterkey = new TL_wallet.tonConnectRegisterKey();
-                            tonconnectregisterkey.session_id = tonconnectsession.id;
-                            tonconnectregisterkey.client_id = tonconnectsession.client_id;
-                            a75Var.f.sendRequestTyped(tonconnectregisterkey, new ic((byte) 0), new nu0((Object) c55Var, (Object) b, (Object) w65Var, (Object) s65Var, (byte) 10));
-                            break;
-                        } else {
-                            s65Var.a(null);
+                Context context = (Context) obj6;
+                ysb ysbVar = (ysb) obj5;
+                byte[] bArr = (byte[]) obj4;
+                Runnable runnable = (Runnable) obj3;
+                p31 p31Var = (p31) obj2;
+                Runnable runnable2 = (Runnable) obj;
+                if (tLObject == null) {
+                    if (tL_error != null && "AD_EXPIRED".equalsIgnoreCase(tL_error.text)) {
+                        gl.e3(new zf9(runnable, p31Var, context, ysbVar, (byte) 1), 200L);
+                        break;
+                    }
+                } else if (!(tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultChooseOption)) {
+                    if (!(tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultReported)) {
+                        if (tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultAdsHidden) {
+                            gl.e3(new q79((Object) runnable, (Object) p31Var, this.d, (byte) 2), 200L);
                             break;
                         }
                     } else {
-                        a75Var.B(w65Var, b, c55Var);
+                        gl.e3(new zf9(runnable, p31Var, context, ysbVar, (byte) 0), 200L);
                         break;
                     }
                 } else {
-                    if (str == null) {
-                        str = "Recovery phrase is unavailable";
-                    }
-                    ftVar.a(str);
+                    gl.d3(new ji3((TLRPC.TL_channels_sponsoredMessageReportResultChooseOption) tLObject, context, ysbVar, this.b, bArr, runnable, p31Var, runnable2, (byte) 1));
                     break;
                 }
                 break;
         }
+    }
+
+    public /* synthetic */ g45(Context context, ysb ysbVar, long j, byte[] bArr, Runnable runnable, p31 p31Var, Runnable runnable2, int i) {
+        this.e = context;
+        this.f = ysbVar;
+        this.b = j;
+        this.c = bArr;
+        this.g = runnable;
+        this.h = p31Var;
+        this.i = runnable2;
+        this.d = i;
+    }
+
+    public /* synthetic */ g45(ConnectionsManager connectionsManager, TwoStepVerificationActivity twoStepVerificationActivity, e eVar, long j, ct0 ct0Var, hz hzVar, int i, TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
+        this.e = connectionsManager;
+        this.f = twoStepVerificationActivity;
+        this.c = eVar;
+        this.b = j;
+        this.g = ct0Var;
+        this.h = hzVar;
+        this.d = i;
+        this.i = tL_inputCheckPasswordSRP;
     }
 }

@@ -1,40 +1,31 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class g0b implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ e1b b;
+public final class g0b {
+    public vf7 a;
+    public ysb b;
+    public int c;
+    public int d;
+    public float e;
 
-    public /* synthetic */ g0b(e1b e1bVar, byte b) {
-        this.a = b;
-        this.b = e1bVar;
-    }
-
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        e1b e1bVar = this.b;
-        switch (b) {
-            case 0:
-                hl.d3(new jza(e1bVar, tLObject, (byte) 1));
-                break;
-            case 1:
-                hl.d3(new jza(e1bVar, tLObject, (byte) 2));
-                break;
-            case 2:
-                hl.d3(new jza(e1bVar, tLObject, (byte) 3));
-                break;
-            case 3:
-                hl.d3(new jza(e1bVar, tLObject, (byte) 4));
-                break;
-            default:
-                hl.d3(new jza(e1bVar, tLObject, (byte) 0));
-                break;
+    public final void a(vf7 vf7Var) {
+        this.a = vf7Var;
+        if (vf7Var == null) {
+            this.c = ctb.v0(ctb.A8, this.b);
+            this.d = ctb.v0(ctb.s8, this.b);
+            this.c = yn2.f(this.e, this.c, 603979776);
+            this.d = yn2.f(this.e, this.d, -1);
+            return;
         }
+        int c = vf7Var.c(ctb.I.o());
+        int d = vf7Var.d(ctb.I.o());
+        ysb ysbVar = this.b;
+        int f = yn2.f(0.75f, d, c);
+        int v0 = gl.B(f) > 0.721f ? ctb.v0(ctb.v6, ysbVar) : ctb.a(0.08f, -0.08f, f);
+        this.c = v0;
+        this.d = gl.B(v0) > 0.721f ? -16777216 : -1;
+        this.c = yn2.f(this.e, this.c, 603979776);
+        this.d = yn2.f(this.e, this.d, -1);
     }
 }

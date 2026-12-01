@@ -1,230 +1,132 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.PopupNotificationActivity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.TextUtils;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.ui.Components.Switch;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class mm8 implements az1 {
-    public final /* synthetic */ PopupNotificationActivity a;
+public final class mm8 extends FrameLayout {
+    public final TextView a;
+    public final TextView b;
+    public final ImageView c;
+    public final Switch d;
+    public boolean e;
+    public boolean f;
+    public final ysb h;
 
-    public mm8(PopupNotificationActivity popupNotificationActivity) {
-        this.a = popupNotificationActivity;
+    public mm8(Context context, ysb ysbVar) {
+        super(context);
+        this.h = ysbVar;
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        imageView.setFocusable(false);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        addView(imageView, uxe.d(28, 28.0f, (ve6.a0 ? 5 : 3) | 48, 18.0f, 16.0f, 18.0f, 9.0f));
+        TextView textView = new TextView(context);
+        this.a = textView;
+        aub.X(textView, ctb.G6, ysbVar);
+        yo8.w(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
+        textView.setGravity((ve6.a0 ? 5 : 3) | 16);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        boolean z = ve6.a0;
+        addView(textView, uxe.d(-1, -2.0f, (z ? 5 : 3) | 48, z ? 66.0f : 64.0f, 8.0f, z ? 64.0f : 66.0f, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        aub.X(textView2, ctb.z6, ysbVar);
+        textView2.setTextSize(1, 13.0f);
+        textView2.setGravity(ve6.a0 ? 5 : 3);
+        textView2.setLines(0);
+        textView2.setMaxLines(0);
+        textView2.setSingleLine(false);
+        textView2.setEllipsize(null);
+        textView2.setLineSpacing(gl.M(1.66f), 1.0f);
+        boolean z2 = ve6.a0;
+        addView(textView2, uxe.d(-2, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 66.0f : 64.0f, 31.0f, z2 ? 64.0f : 66.0f, 10.0f));
+        Switch r3 = new Switch(context, ysbVar);
+        this.d = r3;
+        int i = ctb.M6;
+        int i2 = ctb.N6;
+        int i3 = ctb.d6;
+        r3.d(i, i2, i3, i3);
+        addView(r3, uxe.d(37, 40.0f, (ve6.a0 ? 3 : 5) | 48, 21.0f, 10.0f, 19.0f, 0.0f));
+        r3.setFocusable(false);
     }
 
-    @Override // az1
-    public final int E0() {
-        return 0;
+    public final void a(String str, String str2, po5 po5Var, int i, boolean z) {
+        this.a.setText(str);
+        ysb ysbVar = this.h;
+        boolean b = ysbVar != null ? ysbVar.b() : ctb.I.o();
+        x87 x87Var = new x87((byte) 1);
+        x87Var.b(po5Var.a, po5Var.b);
+        x87Var.b = b;
+        ImageView imageView = this.c;
+        imageView.setBackground(x87Var);
+        imageView.setImageResource(i);
+        boolean z2 = this.e;
+        Switch r0 = this.d;
+        r0.b(0, z, z2);
+        this.b.setText(str2);
+        r0.setContentDescription(str);
     }
 
-    @Override // az1
-    public final TL_stories.StoryItem F0() {
-        return null;
-    }
-
-    @Override // az1
-    public final boolean H0(long j) {
-        return false;
-    }
-
-    @Override // az1
-    public final boolean L0() {
-        return false;
-    }
-
-    @Override // az1
-    public final ru1 R() {
-        return null;
-    }
-
-    @Override // az1
-    public final boolean T0() {
-        return false;
-    }
-
-    @Override // az1
-    public final boolean e0() {
-        return true;
-    }
-
-    @Override // az1
-    public final boolean e1() {
-        return false;
-    }
-
-    @Override // az1
-    public final boolean g() {
-        return false;
-    }
-
-    @Override // az1
-    public final int j() {
-        return 0;
-    }
-
-    @Override // az1
-    public final TLRPC.Peer l() {
-        return null;
-    }
-
-    @Override // az1
-    public final void o1() {
-        PopupNotificationActivity popupNotificationActivity = this.a;
-        a77 a77Var = popupNotificationActivity.R;
-        if (a77Var != null) {
-            ef7.s1(a77Var.K1).P4(0, popupNotificationActivity.L, a77.B0(popupNotificationActivity.R.k), 0L, null);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        if (this.f) {
+            ysb ysbVar = this.h;
+            Paint e = ysbVar != null ? ysbVar.e("paintDivider") : ctb.j0;
+            if (e == null) {
+                e = ctb.j0;
+            }
+            Paint paint = e;
+            if (paint != null) {
+                canvas.drawLine(ve6.a0 ? 0.0f : gl.M(19.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (ve6.a0 ? gl.M(19.0f) : 0), getMeasuredHeight() - 1, paint);
+            }
         }
     }
 
-    @Override // az1
-    public final void x(CharSequence charSequence, boolean z, int i, int i2, long j) {
-        PopupNotificationActivity popupNotificationActivity = this.a;
-        ArrayList arrayList = popupNotificationActivity.b0;
-        if (popupNotificationActivity.R == null) {
-            return;
+    public Switch getCheckBox() {
+        return this.d;
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.Switch");
+        StringBuilder sb = new StringBuilder();
+        sb.append(this.a.getText());
+        TextView textView = this.b;
+        if (textView != null && !TextUtils.isEmpty(textView.getText())) {
+            sb.append("\n");
+            sb.append(textView.getText());
         }
-        int i3 = popupNotificationActivity.T;
-        if (i3 >= 0 && i3 < arrayList.size()) {
-            arrayList.remove(popupNotificationActivity.T);
-        }
-        ef7.s1(popupNotificationActivity.R.K1).r3(a77.B0(popupNotificationActivity.R.k), popupNotificationActivity.R.e1(), Math.max(0, popupNotificationActivity.R.e1()), popupNotificationActivity.R.k.date, true, 0L, 0, true, 0);
-        popupNotificationActivity.R = null;
-        popupNotificationActivity.f();
+        accessibilityNodeInfo.setContentDescription(sb);
+        accessibilityNodeInfo.setCheckable(true);
+        accessibilityNodeInfo.setChecked(this.d.h);
     }
 
-    @Override // az1
-    public final TLRPC.TL_channels_sendAsPeers y() {
-        return null;
+    public void setAnimationsEnabled(boolean z) {
+        this.e = z;
     }
 
-    @Override // az1
-    public final void B1() {
+    public void setChecked(boolean z) {
+        this.d.b(0, z, true);
     }
 
-    @Override // az1
-    public final void C() {
+    public void setDivider(boolean z) {
+        this.f = z;
+        invalidate();
     }
 
-    @Override // az1
-    public final void C1(int i) {
-    }
-
-    @Override // az1
-    public final void D(boolean z) {
-    }
-
-    @Override // az1
-    public final void D1() {
-    }
-
-    @Override // az1
-    public final void E1(boolean z) {
-    }
-
-    @Override // az1
-    public final void J() {
-    }
-
-    @Override // az1
-    public final void O1() {
-    }
-
-    @Override // az1
-    public final void P1() {
-    }
-
-    @Override // az1
-    public final void S0() {
-    }
-
-    @Override // az1
-    public final void S1() {
-    }
-
-    @Override // az1
-    public final void V() {
-    }
-
-    @Override // az1
-    public final void W0() {
-    }
-
-    @Override // az1
-    public final void X0() {
-    }
-
-    @Override // az1
-    public final void Z0() {
-    }
-
-    @Override // az1
-    public final void a() {
-    }
-
-    @Override // az1
-    public final void d1(CharSequence charSequence) {
-    }
-
-    @Override // az1
-    public final void e() {
-    }
-
-    @Override // az1
-    public final void f0() {
-    }
-
-    @Override // az1
-    public final void g1() {
-    }
-
-    @Override // az1
-    public final void i0() {
-    }
-
-    @Override // az1
-    public final void m0() {
-    }
-
-    @Override // az1
-    public final void n() {
-    }
-
-    @Override // az1
-    public final void o(float f) {
-    }
-
-    @Override // az1
-    public final void p(boolean z) {
-    }
-
-    @Override // az1
-    public final void s() {
-    }
-
-    @Override // az1
-    public final void w() {
-    }
-
-    @Override // az1
-    public final void z0(int i) {
-    }
-
-    @Override // az1
-    public final void B(float f, int i) {
-    }
-
-    @Override // az1
-    public final void R0(CharSequence charSequence, boolean z, boolean z2) {
-    }
-
-    @Override // az1
-    public final void b1(View view, CharSequence charSequence, boolean z) {
-    }
-
-    @Override // az1
-    public final void H1(int i, int i2, int i3, long j, long j2, boolean z) {
+    public void setValue(CharSequence charSequence) {
+        this.b.setText(charSequence);
     }
 }

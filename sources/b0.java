@@ -4,7 +4,7 @@ import android.view.View;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.tl.TL_aicompose;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class b0 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -24,23 +24,23 @@ public final /* synthetic */ class b0 implements View.OnClickListener {
                 f0Var.dismiss();
                 break;
             default:
-                TL_aicompose.AiComposeTone aiComposeTone = f0Var.S1;
+                TL_aicompose.AiComposeTone aiComposeTone = f0Var.O1;
                 if (aiComposeTone instanceof TL_aicompose.TL_aiComposeTone) {
-                    int i = f0Var.c2 + 1;
-                    f0Var.c2 = i;
-                    TL_aicompose.aiComposeToneExample[] aicomposetoneexampleArr = f0Var.d2;
+                    int i = f0Var.Y1 + 1;
+                    f0Var.Y1 = i;
+                    TL_aicompose.aiComposeToneExample[] aicomposetoneexampleArr = f0Var.Z1;
                     byte b2 = 0;
                     if (i >= aicomposetoneexampleArr.length) {
-                        f0Var.c2 = 0;
+                        f0Var.Y1 = 0;
                         i = 0;
                     }
                     if (aicomposetoneexampleArr[i] == null) {
                         TL_aicompose.getToneExample gettoneexample = new TL_aicompose.getToneExample();
                         gettoneexample.tone = TL_aicompose.InputAiComposeTone.from(aiComposeTone);
                         gettoneexample.num = i;
-                        ConnectionsManager.getInstance(f0Var.a).sendRequestTyped(gettoneexample, new ic((byte) 0), new d0(f0Var, i, b2));
+                        ConnectionsManager.getInstance(f0Var.a).sendRequestTyped(gettoneexample, new hc((byte) 0), new d0(f0Var, i, b2));
                     }
-                    f0Var.b2.O(true);
+                    f0Var.X1.O(true);
                     break;
                 }
                 break;

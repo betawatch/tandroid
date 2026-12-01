@@ -1,54 +1,22 @@
 // default package
 
-import android.content.Context;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class ff0 extends xpa {
-    public final /* synthetic */ byte N0;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class ff0 extends c4 {
+    public static final Parcelable.Creator<ff0> CREATOR = new zre((byte) 21);
+    public int a;
+    public String b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ff0(Context context, byte b) {
-        super(context);
-        this.N0 = b;
-    }
-
-    @Override // xpa
-    public final boolean k(CharSequence charSequence) {
-        switch (this.N0) {
-            case 0:
-                return l(bw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
-            case 4:
-                return l(bw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
-            case 5:
-                return l(bw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
-            default:
-                return super.k(charSequence);
-        }
-    }
-
-    @Override // xpa
-    public final boolean l(CharSequence charSequence, boolean z) {
-        switch (this.N0) {
-            case 1:
-                return super.l(bw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
-            case 2:
-                return super.l(bw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), z);
-            default:
-                return super.l(charSequence, z);
-        }
-    }
-
-    @Override // xpa, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.N0) {
-            case 3:
-                super.onMeasure(i, i2);
-                setPivotY(getMeasuredHeight() / 2.0f);
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        int i2 = this.a;
+        x3f.q(parcel, 2, 4);
+        parcel.writeInt(i2);
+        x3f.l(parcel, 3, this.b);
+        x3f.s(parcel, r);
     }
 }

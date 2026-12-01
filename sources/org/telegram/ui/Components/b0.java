@@ -26,7 +26,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.ThemeEditorView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
 public final class b0 extends FrameLayout {
     public LinearGradient E;
@@ -53,7 +53,7 @@ public final class b0 extends FrameLayout {
     public b0(ThemeEditorView.EditorAlert editorAlert, Context context) {
         super(context);
         this.J = editorAlert;
-        this.b = hl.M(20.0f);
+        this.b = gl.M(20.0f);
         this.n = new EditTextBoldCursor[4];
         this.s = new float[]{0.0f, 0.0f, 1.0f};
         this.w = 1.0f;
@@ -61,7 +61,7 @@ public final class b0 extends FrameLayout {
         this.I = new DecelerateInterpolator();
         setWillNotDraw(false);
         this.e = new Paint(1);
-        this.f = b00.e(context, R.drawable.knob_shadow);
+        this.f = m00.e(context, R.drawable.knob_shadow);
         Paint paint = new Paint();
         this.c = paint;
         paint.setAntiAlias(true);
@@ -73,18 +73,18 @@ public final class b0 extends FrameLayout {
         LinearLayout linearLayout = new LinearLayout(context);
         this.a = linearLayout;
         linearLayout.setOrientation(0);
-        addView(linearLayout, rwe.e(-2, -2, 49));
+        addView(linearLayout, uxe.e(-2, -2, 49));
         int i = 0;
         while (i < 4) {
             this.n[i] = new EditTextBoldCursor(context);
             this.n[i].setInputType(2);
             this.n[i].setTextColor(-14606047);
             this.n[i].setCursorColor(-14606047);
-            this.n[i].setCursorSize(hl.M(20.0f));
+            this.n[i].setCursorSize(gl.M(20.0f));
             this.n[i].setCursorWidth(1.5f);
             this.n[i].setTextSize(1, 18.0f);
             this.n[i].setBackground(null);
-            vsb.F(this.n[i], xrb.u5, xrb.v5, xrb.q7, null);
+            aub.F(this.n[i], ctb.u5, ctb.v5, ctb.q7, null);
             this.n[i].setMaxLines(1);
             this.n[i].setTag(Integer.valueOf(i));
             this.n[i].setGravity(17);
@@ -100,15 +100,15 @@ public final class b0 extends FrameLayout {
             byte b = 5;
             this.n[i].setImeOptions((i == 3 ? 6 : 5) | TLObject.FLAG_28);
             this.n[i].setFilters(new InputFilter[]{new InputFilter.LengthFilter(3)});
-            this.a.addView(this.n[i], rwe.k(0.0f, 0.0f, i != 3 ? 16.0f : 0.0f, 0.0f, 55, 36));
+            this.a.addView(this.n[i], uxe.k(0.0f, 0.0f, i != 3 ? 16.0f : 0.0f, 0.0f, 55, 36));
             this.n[i].addTextChangedListener(new a0(this, i));
-            this.n[i].setOnEditorActionListener(new mh(b));
+            this.n[i].setOnEditorActionListener(new lh(b));
             i++;
         }
     }
 
     public final void a(Canvas canvas, int i, int i2, int i3) {
-        int M = hl.M(13.0f);
+        int M = gl.M(13.0f);
         Drawable drawable = this.f;
         drawable.setBounds(i - M, i2 - M, i + M, M + i2);
         drawable.draw(canvas);
@@ -116,9 +116,9 @@ public final class b0 extends FrameLayout {
         paint.setColor(-1);
         float f = i;
         float f2 = i2;
-        canvas.drawCircle(f, f2, hl.M(11.0f), paint);
+        canvas.drawCircle(f, f2, gl.M(11.0f), paint);
         paint.setColor(i3);
-        canvas.drawCircle(f, f2, hl.M(9.0f), paint);
+        canvas.drawCircle(f, f2, gl.M(9.0f), paint);
     }
 
     public final int b() {
@@ -131,8 +131,8 @@ public final class b0 extends FrameLayout {
         int blue = Color.blue(i);
         int alpha = Color.alpha(i);
         ThemeEditorView.EditorAlert editorAlert = this.J;
-        if (!editorAlert.E1) {
-            editorAlert.E1 = true;
+        if (!editorAlert.A1) {
+            editorAlert.A1 = true;
             EditTextBoldCursor[] editTextBoldCursorArr = this.n;
             editTextBoldCursorArr[0].setText(String.valueOf(red));
             editTextBoldCursorArr[1].setText(String.valueOf(green));
@@ -142,7 +142,7 @@ public final class b0 extends FrameLayout {
                 EditTextBoldCursor editTextBoldCursor = editTextBoldCursorArr[i2];
                 editTextBoldCursor.setSelection(editTextBoldCursor.length());
             }
-            editorAlert.E1 = false;
+            editorAlert.A1 = false;
         }
         this.E = null;
         this.y = null;
@@ -153,20 +153,20 @@ public final class b0 extends FrameLayout {
 
     public final void d(boolean z) {
         ThemeEditorView.EditorAlert editorAlert = this.J;
-        if (editorAlert.D1 == z) {
+        if (editorAlert.z1 == z) {
             return;
         }
-        AnimatorSet animatorSet = editorAlert.C1;
+        AnimatorSet animatorSet = editorAlert.y1;
         if (animatorSet != null) {
             animatorSet.cancel();
         }
-        editorAlert.D1 = z;
+        editorAlert.z1 = z;
         AnimatorSet animatorSet2 = new AnimatorSet();
-        editorAlert.C1 = animatorSet2;
-        animatorSet2.playTogether(ObjectAnimator.ofInt(editorAlert.Z, sn.d, z ? 0 : 51), ObjectAnimator.ofFloat(editorAlert.b, (Property<ViewGroup, Float>) View.ALPHA, z ? 0.2f : 1.0f));
-        editorAlert.C1.setDuration(150L);
-        editorAlert.C1.setInterpolator(this.I);
-        editorAlert.C1.start();
+        editorAlert.y1 = animatorSet2;
+        animatorSet2.playTogether(ObjectAnimator.ofInt(editorAlert.Y, rn.d, z ? 0 : 51), ObjectAnimator.ofFloat(editorAlert.b, (Property<ViewGroup, Float>) View.ALPHA, z ? 0.2f : 1.0f));
+        editorAlert.y1.setDuration(150L);
+        editorAlert.y1.setInterpolator(this.I);
+        editorAlert.y1.start();
     }
 
     @Override // android.view.View
@@ -175,7 +175,7 @@ public final class b0 extends FrameLayout {
         int width = getWidth() / 2;
         int i = this.b;
         int i2 = width - (i << 1);
-        int height = (getHeight() / 2) - hl.M(8.0f);
+        int height = (getHeight() / 2) - gl.M(8.0f);
         Bitmap bitmap = this.h;
         int i3 = this.r;
         canvas.drawBitmap(bitmap, i2 - i3, height - i3, (Paint) null);
@@ -193,7 +193,7 @@ public final class b0 extends FrameLayout {
         int i5 = this.r;
         int i6 = i2 + i5 + i;
         int i7 = height - i5;
-        int M = hl.M(9.0f);
+        int M = gl.M(9.0f);
         int i8 = this.r << 1;
         LinearGradient linearGradient = this.y;
         if (linearGradient == null) {
@@ -220,7 +220,7 @@ public final class b0 extends FrameLayout {
         }
         paint.setShader(linearGradient2);
         canvas.drawRect(i10, f3, M + i10, f4, paint);
-        a(canvas, i10 + i9, (int) se4.A(1.0f, this.w, f5, f3), (Color.HSVToColor(fArr) & 16777215) | (((int) (this.w * 255.0f)) << 24));
+        a(canvas, i10 + i9, (int) of4.A(1.0f, this.w, f5, f3), (Color.HSVToColor(fArr) & 16777215) | (((int) (this.w * 255.0f)) << 24));
     }
 
     @Override // android.widget.FrameLayout, android.view.View
@@ -232,7 +232,7 @@ public final class b0 extends FrameLayout {
 
     @Override // android.view.View
     public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        int d = b00.d(20.0f, (i / 2) - (this.b << 1), 1);
+        int d = m00.d(20.0f, (i / 2) - (this.b << 1), 1);
         this.r = d;
         int i5 = d << 1;
         int i6 = d << 1;
@@ -240,7 +240,7 @@ public final class b0 extends FrameLayout {
         int[] iArr = new int[13];
         float[] fArr = {0.0f, 1.0f, 1.0f};
         for (int i7 = 0; i7 < 13; i7++) {
-            fArr[0] = ((i7 * 30) + lq7.J2) % 360;
+            fArr[0] = ((i7 * 30) + nr7.J2) % 360;
             iArr[i7] = Color.HSVToColor(fArr);
         }
         iArr[12] = iArr[0];
@@ -313,7 +313,7 @@ public final class b0 extends FrameLayout {
         int i4 = this.b;
         int i5 = i4 << 1;
         int i6 = width - i5;
-        int height = (getHeight() / 2) - hl.M(8.0f);
+        int height = (getHeight() / 2) - gl.M(8.0f);
         int i7 = x - i6;
         int i8 = y - height;
         double sqrt = Math.sqrt((i8 * i8) + (i7 * i7));
@@ -356,11 +356,11 @@ public final class b0 extends FrameLayout {
                             int b = b();
                             i3 = 0;
                             while (i3 < themeEditorView.e.size()) {
-                                int i13 = ((xsb) themeEditorView.e.get(i3)).e;
-                                if ((i3 == 0 && i13 == xrb.Ee) || i13 == xrb.Fe || i13 == xrb.Ge || i13 == xrb.He || i13 == xrb.d6 || i13 == xrb.a7) {
+                                int i13 = ((cub) themeEditorView.e.get(i3)).e;
+                                if ((i3 == 0 && i13 == ctb.Ee) || i13 == ctb.Fe || i13 == ctb.Ge || i13 == ctb.He || i13 == ctb.d6 || i13 == ctb.a7) {
                                     b |= -16777216;
                                 }
-                                ((xsb) themeEditorView.e.get(i3)).e(b, z6, true);
+                                ((cub) themeEditorView.e.get(i3)).e(b, z6, true);
                                 i3++;
                                 z6 = false;
                             }
@@ -369,8 +369,8 @@ public final class b0 extends FrameLayout {
                             int green = Color.green(b);
                             int blue = Color.blue(b);
                             int alpha = Color.alpha(b);
-                            if (!editorAlert.E1) {
-                                editorAlert.E1 = true;
+                            if (!editorAlert.A1) {
+                                editorAlert.A1 = true;
                                 EditTextBoldCursor[] editTextBoldCursorArr = this.n;
                                 editTextBoldCursorArr[0].setText(String.valueOf(red));
                                 editTextBoldCursorArr[1].setText(String.valueOf(green));
@@ -380,7 +380,7 @@ public final class b0 extends FrameLayout {
                                     EditTextBoldCursor editTextBoldCursor = editTextBoldCursorArr[i14];
                                     editTextBoldCursor.setSelection(editTextBoldCursor.length());
                                 }
-                                editorAlert.E1 = false;
+                                editorAlert.A1 = false;
                             }
                             invalidate();
                             return true;
@@ -407,7 +407,7 @@ public final class b0 extends FrameLayout {
                         int green2 = Color.green(b2);
                         int blue2 = Color.blue(b2);
                         int alpha2 = Color.alpha(b2);
-                        if (!editorAlert.E1) {
+                        if (!editorAlert.A1) {
                         }
                         invalidate();
                         return true;
@@ -436,7 +436,7 @@ public final class b0 extends FrameLayout {
                 int green22 = Color.green(b22);
                 int blue22 = Color.blue(b22);
                 int alpha22 = Color.alpha(b22);
-                if (!editorAlert.E1) {
+                if (!editorAlert.A1) {
                 }
                 invalidate();
                 return true;
@@ -473,7 +473,7 @@ public final class b0 extends FrameLayout {
             int green222 = Color.green(b222);
             int blue222 = Color.blue(b222);
             int alpha222 = Color.alpha(b222);
-            if (!editorAlert.E1) {
+            if (!editorAlert.A1) {
             }
             invalidate();
             return true;
@@ -519,7 +519,7 @@ public final class b0 extends FrameLayout {
         int green2222 = Color.green(b2222);
         int blue2222 = Color.blue(b2222);
         int alpha2222 = Color.alpha(b2222);
-        if (!editorAlert.E1) {
+        if (!editorAlert.A1) {
         }
         invalidate();
         return true;

@@ -1,66 +1,116 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteCursor;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class pt6 implements RequestDelegate {
+public final /* synthetic */ class pt6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ qu6 b;
-    public final /* synthetic */ byte c;
+    public final /* synthetic */ ov6 b;
+    public final /* synthetic */ long c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ pt6(qu6 qu6Var, int i, byte b) {
+    public /* synthetic */ pt6(ov6 ov6Var, long j, byte b) {
         this.a = b;
-        this.b = qu6Var;
-        this.c = i;
+        this.b = ov6Var;
+        this.c = j;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = 2;
-        byte b2 = 7;
-        switch (this.a) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        int i;
+        byte b = this.a;
+        ov6 ov6Var = this.b;
+        long j = this.c;
+        switch (b) {
             case 0:
-                qu6 qu6Var = this.b;
-                Long[] lArr = qu6Var.G0;
-                Long valueOf = Long.valueOf(System.currentTimeMillis() / 1000);
-                byte b3 = this.c;
-                lArr[b3] = valueOf;
-                if (!(tLObject instanceof TL_account.TL_emojiStatusesNotModified)) {
-                    if (tLObject instanceof TL_account.TL_emojiStatuses) {
-                        TL_account.TL_emojiStatuses tL_emojiStatuses = (TL_account.TL_emojiStatuses) tLObject;
-                        qu6Var.E0[b3] = tL_emojiStatuses.hash;
-                        qu6Var.F0[b3] = tL_emojiStatuses.statuses;
-                        qu6Var.getMessagesStorage().a.c(new uc4(qu6Var, b3, tL_emojiStatuses, b2));
-                        hl.d3(new pr6(qu6Var, b));
-                        break;
+                gl6 gl6Var = ov6Var.z1;
+                ArrayList arrayList = (ArrayList) gl6Var.f(j);
+                if (arrayList != null) {
+                    for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                        TLRPC.Message message = (TLRPC.Message) arrayList.get(i2);
+                        int i3 = ov6Var.currentAccount;
+                        ui7 a = ui7.a(j, a87.b2(i3, message, ae2.b0(i3, j), false));
+                        ov6Var.A1.remove(a);
+                        ov6Var.getNotificationCenter().k(70, null, a);
                     }
-                } else {
-                    qu6Var.I0[b3] = false;
-                    break;
                 }
+                gl6Var.l(j);
                 break;
             case 1:
-                this.b.A1(this.c, tLObject instanceof TLRPC.TL_messages_savedGifs ? ((TLRPC.TL_messages_savedGifs) tLObject).gifs : null, true, 0, true);
+                ov6 ov6Var2 = this.b;
+                ArrayList[] arrayListArr = ov6Var2.v0;
+                arrayListArr[0].remove(Long.valueOf(j));
+                ov6Var2.w0[0].remove(Long.valueOf(j));
+                long[] jArr = ov6Var2.q0;
+                ArrayList[] arrayListArr2 = ov6Var2.t0;
+                jArr[0] = ov6Var2.q(arrayListArr2[0], false);
+                ov6Var2.getNotificationCenter().k(63, new Object[0]);
+                ov6Var2.K1(false, arrayListArr2[0], arrayListArr[0], ov6Var2.r0[0], jArr[0], ov6Var2.s0);
+                break;
+            case 2:
+                final long j2 = this.c;
+                int i4 = 0;
+                final ov6 ov6Var3 = this.b;
+                ov6Var3.getClass();
+                double d = 0.0d;
+                try {
+                    SQLiteCursor queryFinalized = ov6Var3.getMessagesStorage().b.queryFinalized(String.format(Locale.US, "SELECT (SELECT mid FROM messages_v2 WHERE uid = %1$d AND out = 1 ORDER BY mid DESC LIMIT 1), (SELECT MAX(+date) FROM messages_v2 WHERE uid = %1$d AND out = 1)", Long.valueOf(j2)), new Object[0]);
+                    if (queryFinalized.next()) {
+                        i4 = queryFinalized.intValue(0);
+                        i = queryFinalized.intValue(1);
+                    } else {
+                        i = 0;
+                    }
+                    queryFinalized.dispose();
+                    if (i4 > 0 && ov6Var3.getUserConfig().E != 0) {
+                        d = i - ov6Var3.getUserConfig().E;
+                    }
+                } catch (Exception e) {
+                    ae4.g(e, true);
+                }
+                final double d2 = d;
+                gl.d3(new Runnable() { // from class: nt6
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        ov6 ov6Var4;
+                        long j3;
+                        TLRPC.TL_topPeer tL_topPeer;
+                        int i5 = 0;
+                        while (true) {
+                            ov6Var4 = ov6.this;
+                            int size = ov6Var4.j1.size();
+                            j3 = j2;
+                            if (i5 >= size) {
+                                tL_topPeer = null;
+                                break;
+                            }
+                            tL_topPeer = (TLRPC.TL_topPeer) ov6Var4.j1.get(i5);
+                            if (tL_topPeer.peer.user_id == j3) {
+                                break;
+                            } else {
+                                i5++;
+                            }
+                        }
+                        if (tL_topPeer == null) {
+                            tL_topPeer = new TLRPC.TL_topPeer();
+                            TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
+                            tL_topPeer.peer = tL_peerUser;
+                            tL_peerUser.user_id = j3;
+                            ov6Var4.j1.add(tL_topPeer);
+                        }
+                        tL_topPeer.rating = Math.exp(d2 / ov6Var4.getMessagesController().S2) + tL_topPeer.rating;
+                        Collections.sort(ov6Var4.j1, new jc6((byte) 6));
+                        ov6Var4.getMessagesStorage().a.c(new gu6(ov6Var4, j3, 0, tL_topPeer.rating));
+                        ov6Var4.getNotificationCenter().k(nr7.S0, new Object[0]);
+                    }
+                });
                 break;
             default:
-                byte b4 = this.c;
-                if (b4 == 3 || b4 == 7) {
-                    if (tLObject instanceof TLRPC.TL_messages_stickers) {
-                        r2 = ((TLRPC.TL_messages_stickers) tLObject).stickers;
-                    }
-                } else if (b4 == 2) {
-                    if (tLObject instanceof TLRPC.TL_messages_favedStickers) {
-                        r2 = ((TLRPC.TL_messages_favedStickers) tLObject).stickers;
-                    }
-                } else if (tLObject instanceof TLRPC.TL_messages_recentStickers) {
-                    r2 = ((TLRPC.TL_messages_recentStickers) tLObject).stickers;
-                }
-                this.b.A1(b4, r2, false, 0, true);
+                ov6Var.q1.l(j);
                 break;
         }
     }

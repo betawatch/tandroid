@@ -1,81 +1,80 @@
 // default package
 
-import android.database.DataSetObserver;
-import org.telegram.ui.ProfileActivity;
+import android.graphics.Matrix;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class f53 extends DataSetObserver {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class f53 {
+    public float a;
+    public float b;
+    public float f;
+    public float h;
+    public boolean j;
+    public final /* synthetic */ h53 l;
+    public float c = 0.0f;
+    public float d = 0.0f;
+    public float e = 1.0f;
+    public final float g = 0.0f;
+    public float i = 0.0f;
+    public final Matrix k = new Matrix();
 
-    public /* synthetic */ f53(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public f53(h53 h53Var, int i, int i2) {
+        this.l = h53Var;
+        this.a = i;
+        this.b = i2;
     }
 
-    @Override // android.database.DataSetObserver
-    public final void onChanged() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                djb djbVar = (djb) obj;
-                djbVar.a = true;
-                djbVar.notifyDataSetChanged();
-                break;
-            case 1:
-                y96 y96Var = (y96) obj;
-                if (y96Var.P.isShowing()) {
-                    y96Var.g();
-                    break;
-                }
-                break;
-            case 2:
-                nv8 nv8Var = (nv8) obj;
-                ProfileActivity profileActivity = nv8Var.n;
-                int realCount = profileActivity.o0.getRealCount();
-                if (profileActivity.B0 == 0 && realCount > 1 && realCount <= 20 && profileActivity.N.F) {
-                    profileActivity.B0 = (byte) 1;
-                }
-                nv8Var.a(false);
-                nv8Var.b(1.0f);
-                if (profileActivity.r0 != null) {
-                    if (!profileActivity.T0.y()) {
-                        nv8Var.c();
-                        break;
-                    } else {
-                        hl.e3(new hk8(nv8Var, (byte) 11), 500L);
-                        break;
-                    }
-                }
-                break;
-            default:
-                ((emc) obj).f();
-                break;
-        }
+    public final float a() {
+        return (this.h + this.g) % 180.0f != 0.0f ? this.a : this.b;
     }
 
-    @Override // android.database.DataSetObserver
-    public final void onInvalidated() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                djb djbVar = (djb) obj;
-                djbVar.a = false;
-                djbVar.notifyDataSetInvalidated();
-                break;
-            case 1:
-                ((y96) obj).dismiss();
-                break;
-            case 2:
-            default:
-                super.onInvalidated();
-                break;
-            case 3:
-                ((emc) obj).f();
-                break;
+    public final float b() {
+        return (this.h + this.g) % 180.0f != 0.0f ? this.b : this.a;
+    }
+
+    public final boolean c() {
+        return Math.abs(this.c) > 1.0E-5f || Math.abs(this.d) > 1.0E-5f || Math.abs(this.e - this.f) > 1.0E-5f || Math.abs(this.i) > 1.0E-5f || Math.abs(this.h) > 1.0E-5f;
+    }
+
+    public final void d(float f) {
+        Matrix matrix = this.k;
+        matrix.reset();
+        this.c = 0.0f;
+        this.d = 0.0f;
+        this.i = 0.0f;
+        this.h = f;
+        h();
+        float f2 = this.f;
+        this.e = f2;
+        matrix.postScale(f2, f2);
+    }
+
+    public final void e(float f) {
+        this.i += f;
+        this.k.postRotate(f, 0.0f, 0.0f);
+    }
+
+    public final void f(float f, float f2, float f3) {
+        this.e *= f;
+        this.k.postScale(f, f, f2, f3);
+    }
+
+    public final void g(float f, float f2) {
+        this.c += f;
+        this.d += f2;
+        this.k.postTranslate(f, f2);
+    }
+
+    public final void h() {
+        float f = this.h;
+        float f2 = this.g;
+        float f3 = (f + f2) % 180.0f != 0.0f ? this.b : this.a;
+        float f4 = (f + f2) % 180.0f != 0.0f ? this.a : this.b;
+        h53 h53Var = this.l;
+        if (h53Var.y) {
+            this.f = h53Var.a.getCropWidth() / f3;
+        } else {
+            this.f = Math.max(h53Var.a.getCropWidth() / f3, h53Var.a.getCropHeight() / f4);
         }
     }
 }

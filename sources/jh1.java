@@ -1,63 +1,80 @@
 // default package
 
-import android.animation.ValueAnimator;
+import java.util.HashMap;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class jh1 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public boolean b = false;
-    public final /* synthetic */ hq7 c;
+public final /* synthetic */ class jh1 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ TLObject b;
+    public final /* synthetic */ TLRPC.TL_error c;
+    public final /* synthetic */ shc d;
 
-    public /* synthetic */ jh1(hq7 hq7Var, byte b) {
-        this.a = b;
-        this.c = hq7Var;
+    public /* synthetic */ jh1(i2b i2bVar, TLObject tLObject, TLRPC.TL_error tL_error, shc shcVar) {
+        this.b = tLObject;
+        this.c = tL_error;
+        this.d = shcVar;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        hq7 hq7Var = this.c;
+        shc shcVar = this.d;
+        TLRPC.TL_error tL_error = this.c;
+        TLObject tLObject = this.b;
         switch (b) {
             case 0:
-                yh1 yh1Var = (yh1) hq7Var;
-                yh1Var.o0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                yh1Var.n0.invalidate();
-                if (!this.b && yh1Var.o0 > 0.5f) {
-                    this.b = true;
+                if (tLObject == null) {
+                    e Q = LaunchActivity.Q();
+                    if (tL_error == null || Q == null || !"CHANNEL_PRIVATE".equals(tL_error.text)) {
+                        p31.Y().g0(tL_error, false);
+                    } else {
+                        LaunchActivity launchActivity = LaunchActivity.H1;
+                        if (launchActivity == null || !launchActivity.isFinishing()) {
+                            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, Q.getResourceProvider(), Q.getContext());
+                            String M0 = ve6.M0(R.string.AppName, null);
+                            hd hdVar = alertDialog$Builder.a;
+                            hdVar.S = M0;
+                            HashMap hashMap = new HashMap();
+                            int i = ctb.L5;
+                            hashMap.put("info1", Integer.valueOf(ctb.w0(null, i, false)));
+                            hashMap.put("info2", Integer.valueOf(ctb.w0(null, i, false)));
+                            alertDialog$Builder.l(R.raw.not_available, 52, ctb.w0(null, i, false), hashMap);
+                            hdVar.X = true;
+                            hdVar.S = ve6.M0(2131752291, null);
+                            hdVar.U = ve6.M0(2131752407, null);
+                            m00.u(null, 2131751998, alertDialog$Builder, null);
+                        }
+                    }
+                    shcVar.a(null);
                     break;
-                }
-                break;
-            case 1:
-                n78 n78Var = (n78) hq7Var;
-                n78Var.Z = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                n78Var.Y.invalidate();
-                if (!this.b && n78Var.Z > 0.5f) {
-                    this.b = true;
-                    break;
-                }
-                break;
-            case 2:
-                qfb qfbVar = (qfb) hq7Var;
-                qfbVar.F2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                afb afbVar = qfbVar.E2;
-                if (afbVar != null) {
-                    afbVar.invalidate();
-                }
-                if (!this.b && qfbVar.F2 > 0.5f) {
-                    this.b = true;
+                } else {
+                    shcVar.a((TL_stories.TL_premium_boostsStatus) tLObject);
                     break;
                 }
                 break;
             default:
-                nub nubVar = (nub) hq7Var;
-                nubVar.k2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                nubVar.j2.invalidate();
-                if (!this.b && nubVar.k2 > 0.5f) {
-                    this.b = true;
+                if (!(tLObject instanceof TLRPC.TL_payments_paymentFormStarGift)) {
+                    i2b.c(tL_error == null ? "NO_PAYMENT_FORM" : tL_error.text);
+                    shcVar.a(null);
+                    break;
+                } else {
+                    shcVar.a((TLRPC.TL_payments_paymentFormStarGift) tLObject);
                     break;
                 }
-                break;
         }
+    }
+
+    public /* synthetic */ jh1(TLObject tLObject, shc shcVar, TLRPC.TL_error tL_error) {
+        this.b = tLObject;
+        this.d = shcVar;
+        this.c = tL_error;
     }
 }

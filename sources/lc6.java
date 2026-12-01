@@ -1,77 +1,84 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import android.view.Surface;
-import android.view.TextureView;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class lc6 implements iv9, TextureView.SurfaceTextureListener {
-    public final xh8 a;
-    public volatile Surface b;
-    public boolean c;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class lc6 extends ReplacementSpan {
+    public final /* synthetic */ byte a;
+    public final Object b;
+    public final Paint c;
+    public final spb d;
 
-    public lc6(xh8 xh8Var) {
-        this.a = xh8Var;
-        xh8Var.setSurfaceTextureListener(this);
-        SurfaceTexture surfaceTexture = xh8Var.getSurfaceTexture();
-        if (surfaceTexture != null) {
-            this.b = new Surface(surfaceTexture);
+    public lc6(byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = new RectF();
+                this.c = new Paint(1);
+                this.d = new spb(ve6.M0(2131748571, null), 9.0f, gl.o());
+                break;
+            default:
+                this.b = new RectF();
+                this.c = new Paint(1);
+                this.d = new spb(ve6.M0(2131748571, null), 8.0f, gl.o());
+                break;
         }
     }
 
-    @Override // iv9
-    public final boolean b() {
-        return true;
-    }
-
-    public final void c(SurfaceTexture surfaceTexture) {
-        if (this.c) {
-            if (surfaceTexture != null) {
-                bu9.I(this, new hb6(surfaceTexture, (byte) 2));
-            }
-        } else {
-            this.c = true;
-            Surface surface = this.b;
-            this.b = null;
-            bu9.I(this, new kc6(surface, surfaceTexture, (byte) 1));
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        byte b = this.a;
+        spb spbVar = this.d;
+        Object obj = this.b;
+        Paint paint2 = this.c;
+        switch (b) {
+            case 0:
+                float M = ((i3 + i5) / 2.0f) + gl.M(0.0f);
+                RectF rectF = (RectF) obj;
+                rectF.set(f, M - gl.M(6.0f), spbVar.j() + f + gl.M(8.0f), gl.M(6.0f) + M);
+                paint2.setColor(-572850);
+                canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, paint2);
+                this.d.c(gl.M(4.0f) + f, M, 1.0f, -1, canvas);
+                break;
+            case 1:
+                float M2 = ((i3 + i5) / 2.0f) + gl.M(1.33f);
+                RectF rectF2 = (RectF) obj;
+                rectF2.set(f, M2 - gl.M(7.0f), spbVar.j() + f + gl.M(12.0f), gl.M(7.0f) + M2);
+                paint2.setColor(-572850);
+                canvas.drawRoundRect(rectF2, rectF2.height() / 2.0f, rectF2.height() / 2.0f, paint2);
+                this.d.c(gl.M(6.0f) + f, M2, 1.0f, -1, canvas);
+                break;
+            default:
+                float M3 = ((i3 + i5) / 2.0f) + gl.M(1.0f);
+                paint2.setColor(ctb.v0(ctb.Fi, (ysb) obj));
+                RectF rectF3 = gl.P;
+                rectF3.set(f, M3 - gl.M(9.0f), gl.M(16.0f) + f + spbVar.c, gl.M(9.0f) + M3);
+                canvas.drawRoundRect(rectF3, gl.M(9.0f), gl.M(9.0f), paint2);
+                this.d.c(f + gl.M(8.0f), M3, 1.0f, -1, canvas);
+                break;
         }
     }
 
-    @Override // iv9
-    public final Surface getSurface() {
-        return this.b;
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        if (this.c) {
-            return;
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        switch (this.a) {
+            case 0:
+                return (int) (this.d.j() + gl.M(8.0f));
+            case 1:
+                return (int) (this.d.j() + gl.M(12.0f));
+            default:
+                return (int) (gl.M(16.0f) + this.d.c);
         }
-        this.b = new Surface(surfaceTexture);
-        bu9.I(this, null);
     }
 
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        if (this.c) {
-            return false;
-        }
-        Surface surface = this.b;
-        this.b = null;
-        bu9.I(this, new kc6(surface, surfaceTexture, (byte) 0));
-        return false;
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-    }
-
-    @Override // iv9
-    public final void a(int i, int i2) {
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+    public lc6(ysb ysbVar) {
+        this.a = (byte) 2;
+        this.b = ysbVar;
+        this.d = new spb(ve6.M0(2131744886, null), 12.0f, gl.o());
+        this.c = new Paint(1);
     }
 }

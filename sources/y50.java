@@ -1,28 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class y50 implements cu7 {
+public final class y50 implements gv7 {
     public static final y50 a = new y50();
-    public static final ub4 b = ub4.c("identifier");
-    public static final ub4 c = ub4.c("version");
-    public static final ub4 d = ub4.c("displayVersion");
-    public static final ub4 e = ub4.c("organization");
-    public static final ub4 f = ub4.c("installationUuid");
-    public static final ub4 g = ub4.c("developmentPlatform");
-    public static final ub4 h = ub4.c("developmentPlatformVersion");
+    public static final qc4 b = qc4.c("requestTimeMs");
+    public static final qc4 c = qc4.c("requestUptimeMs");
+    public static final qc4 d = qc4.c("clientInfo");
+    public static final qc4 e = qc4.c("logSource");
+    public static final qc4 f = qc4.c("logSourceName");
+    public static final qc4 g = qc4.c("logEvent");
+    public static final qc4 h = qc4.c("qosTier");
 
-    @Override // x34
+    @Override // u44
     public final void a(Object obj, Object obj2) {
-        tz2 tz2Var = (tz2) obj;
-        du7 du7Var = (du7) obj2;
-        du7Var.a(b, ((o80) tz2Var).a);
-        o80 o80Var = (o80) tz2Var;
-        du7Var.a(c, o80Var.b);
-        du7Var.a(d, o80Var.c);
-        du7Var.a(e, null);
-        du7Var.a(f, o80Var.d);
-        du7Var.a(g, o80Var.e);
-        du7Var.a(h, o80Var.f);
+        lh6 lh6Var = (lh6) obj;
+        hv7 hv7Var = (hv7) obj2;
+        hv7Var.g(b, ((na0) lh6Var).a);
+        na0 na0Var = (na0) lh6Var;
+        hv7Var.g(c, na0Var.b);
+        hv7Var.a(d, na0Var.c);
+        hv7Var.a(e, na0Var.d);
+        hv7Var.a(f, na0Var.e);
+        hv7Var.a(g, na0Var.f);
+        hv7Var.a(h, g39.a);
     }
 }

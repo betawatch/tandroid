@@ -1,24 +1,44 @@
 // default package
 
-import android.view.animation.Interpolator;
-import java.util.Collections;
+import android.app.RemoteInput;
+import android.os.Build;
+import android.os.Bundle;
+import java.util.HashSet;
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class me9 implements Iterable {
-    public final h96 a;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class me9 {
+    public final String a;
+    public final Bundle b;
+    public final HashSet c;
 
-    public me9(le9 le9Var, Interpolator interpolator, long j) {
-        this.a = new h96(new wn4(this, le9Var, false, (byte) 24), interpolator, j);
+    public me9(String str, Bundle bundle, HashSet hashSet) {
+        this.a = str;
+        this.b = bundle;
+        this.c = hashSet;
     }
 
-    public final void h(Object obj, boolean z) {
-        this.a.m(obj != null ? Collections.singletonList(obj) : null, z);
-    }
-
-    @Override // java.lang.Iterable
-    public final Iterator iterator() {
-        return this.a.b.iterator();
+    public static RemoteInput[] a(me9[] me9VarArr) {
+        if (me9VarArr == null) {
+            return null;
+        }
+        RemoteInput[] remoteInputArr = new RemoteInput[me9VarArr.length];
+        for (int i = 0; i < me9VarArr.length; i++) {
+            me9 me9Var = me9VarArr[i];
+            me9Var.getClass();
+            RemoteInput.Builder addExtras = new RemoteInput.Builder("extra_voice_reply").setLabel(me9Var.a).setChoices(null).setAllowFreeFormInput(true).addExtras(me9Var.b);
+            if (Build.VERSION.SDK_INT >= 26) {
+                Iterator it = me9Var.c.iterator();
+                while (it.hasNext()) {
+                    t00.j(addExtras, (String) it.next());
+                }
+            }
+            if (Build.VERSION.SDK_INT >= 29) {
+                qr.s(addExtras);
+            }
+            remoteInputArr[i] = addExtras.build();
+        }
+        return remoteInputArr;
     }
 }

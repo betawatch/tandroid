@@ -1,60 +1,32 @@
 // default package
 
-import android.database.ContentObserver;
-import android.database.Cursor;
-import android.os.Handler;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class e53 extends ContentObserver {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class e53 extends AnimatorListenerAdapter {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ h53 e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public e53(djb djbVar) {
-        super(new Handler());
-        this.a = (byte) 0;
-        this.b = djbVar;
+    public e53(h53 h53Var, boolean z, boolean z2, boolean z3, boolean z4) {
+        this.e = h53Var;
+        this.a = z;
+        this.b = z2;
+        this.c = z3;
+        this.d = z4;
     }
 
-    @Override // android.database.ContentObserver
-    public final boolean deliverSelfNotifications() {
-        switch (this.a) {
-            case 0:
-                return true;
-            default:
-                return super.deliverSelfNotifications();
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        h53 h53Var = this.e;
+        h53Var.G = false;
+        if (this.a) {
+            return;
         }
-    }
-
-    @Override // android.database.ContentObserver
-    public final void onChange(boolean z) {
-        Cursor cursor;
-        switch (this.a) {
-            case 0:
-                djb djbVar = (djb) this.b;
-                if (!djbVar.b || (cursor = djbVar.c) == null || cursor.isClosed()) {
-                    return;
-                }
-                djbVar.a = djbVar.c.requery();
-                return;
-            case 1:
-                hl.d3(new qm4(this, (byte) 11));
-                return;
-            default:
-                xed xedVar = (xed) this.b;
-                synchronized (xedVar.d) {
-                    xedVar.e = null;
-                }
-                ((xed) this.b).b();
-                return;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ e53(Object obj, byte b) {
-        super(null);
-        this.a = b;
-        this.b = obj;
+        h53Var.d(this.b, this.c, this.d, true);
     }
 }

@@ -1,80 +1,132 @@
 // default package
 
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
 import android.graphics.RectF;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vs8 implements ngc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ProfileActivity b;
+public final class vs8 extends TextView {
+    public final /* synthetic */ byte a = 1;
+    public final Object b;
+    public final Object c;
+    public final /* synthetic */ FrameLayout d;
 
-    public /* synthetic */ vs8(ProfileActivity profileActivity, byte b) {
-        this.a = b;
-        this.b = profileActivity;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vs8(mpc mpcVar, Context context) {
+        super(context);
+        this.d = mpcVar;
+        Paint paint = new Paint();
+        this.b = paint;
+        this.c = new Paint[mpcVar.e.length];
+        tk7 tk7Var = mpcVar.S;
+        tk7Var.setBounds(0, 0, 80, 80);
+        tk7 tk7Var2 = mpcVar.T;
+        tk7Var2.setBounds(0, 0, 80, 80);
+        dp dpVar = mpcVar.Q;
+        dpVar.j(0.0f, 0.0f, 80.0f, 80.0f);
+        dp dpVar2 = mpcVar.R;
+        dpVar2.j(0.0f, 0.0f, 80.0f, 80.0f);
+        tk7Var.setAlpha(nr7.d4);
+        tk7Var2.setAlpha(nr7.d4);
+        Canvas canvas = (Canvas) dpVar.b;
+        PorterDuff.Mode mode = PorterDuff.Mode.CLEAR;
+        canvas.drawColor(0, mode);
+        ((Canvas) dpVar2.b).drawColor(0, mode);
+        tk7Var.draw((Canvas) dpVar.b);
+        tk7Var2.draw((Canvas) dpVar2.b);
+        paint.setColor(-1);
     }
 
-    @Override // ngc
-    public final void a(Object obj) {
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        int i;
         byte b = this.a;
-        ProfileActivity profileActivity = this.b;
+        Object obj = this.c;
+        FrameLayout frameLayout = this.d;
+        Object obj2 = this.b;
         switch (b) {
             case 0:
-                View view = (View) obj;
-                RectF rectF = ProfileActivity.Z6;
-                if (view instanceof zob) {
-                    zob zobVar = (zob) view;
-                    zobVar.a.setLoading(profileActivity.o5);
-                    zobVar.b.setLoading(profileActivity.o5);
+                Paint paint = (Paint) obj2;
+                mpc mpcVar = (mpc) frameLayout;
+                vs8 vs8Var = mpcVar.c;
+                mpcVar.Q.j(-getX(), -getY(), mpcVar.getWidth() - getX(), mpcVar.getHeight() - getY());
+                mpcVar.R.j(-getX(), -getY(), mpcVar.getWidth() - getX(), mpcVar.getHeight() - getY());
+                RectF rectF = gl.P;
+                rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                Paint[] paintArr = (Paint[]) obj;
+                paintArr[mpcVar.w].setAlpha(nr7.d4);
+                float M = gl.M(8.0f) + ((int) ((1.0f - mpcVar.E) * (gl.M(26.0f) - gl.M(8.0f))));
+                canvas.drawRoundRect(rectF, M, M, paintArr[mpcVar.w]);
+                float f = mpcVar.s;
+                if (f > 0.0f && (i = mpcVar.w + 1) < paintArr.length) {
+                    paintArr[i].setAlpha((int) (f * 255.0f));
+                    canvas.drawRoundRect(rectF, M, M, paintArr[mpcVar.w + 1]);
+                }
+                float f2 = mpcVar.E;
+                if (f2 < 1.0f) {
+                    paint.setAlpha((int) ((1.0f - f2) * 255.0f));
+                    canvas.drawRoundRect(rectF, M, M, paint);
+                }
+                super.onDraw(canvas);
+                if (mpcVar.P) {
+                    canvas.drawText(ve6.M0(2131742884, null), getWidth() / 2, (int) ((getHeight() / 2) - ((vs8Var.getPaint().ascent() + vs8Var.getPaint().descent()) / 2.0f)), vs8Var.getPaint());
                     break;
                 }
                 break;
-            case 1:
-                RectF rectF2 = ProfileActivity.Z6;
-                profileActivity.v2((Boolean) obj);
-                break;
-            case 2:
-                View view2 = (View) obj;
-                RectF rectF3 = ProfileActivity.Z6;
-                if (view2 instanceof oh5) {
-                    ((oh5) view2).setTextColor(xrb.v0(xrb.L6, profileActivity.A0));
-                } else if (view2 instanceof zob) {
-                    ((zob) view2).updateColors();
-                } else if (view2 instanceof pob) {
-                    ((pob) view2).updateColors();
-                } else if (view2 instanceof t1) {
-                    ((t1) view2).updateColors();
-                } else if (view2 instanceof wr7) {
-                    ((wr7) view2).getCheckBox().invalidate();
-                } else if (view2 instanceof ay8) {
-                    ay8 ay8Var = (ay8) view2;
-                    nj2 nj2Var = ay8Var.r;
-                    int M = hl.M(8.0f);
-                    int i = xrb.o6;
-                    trb trbVar = ay8Var.a;
-                    int p1 = xrb.p1(0.1f, xrb.v0(i, trbVar));
-                    int p12 = xrb.p1(0.22f, xrb.v0(i, trbVar));
-                    nj2Var.setBackground(xrb.i0(M, M, M, M, p1, p12, p12));
-                    nj2Var.setTextColor(xrb.v0(i, trbVar));
-                } else if (view2 instanceof jw8) {
-                    ((jw8) view2).updateColors();
-                }
-                lv8 lv8Var = profileActivity.d;
-                profileActivity.a.getClass();
-                lv8Var.d(RecyclerView.S(view2));
-                profileActivity.d.getClass();
-                break;
             default:
-                RectF rectF4 = ProfileActivity.Z6;
-                profileActivity.getClass();
-                ArrayList arrayList = new ArrayList(1);
-                arrayList.add((TLRPC.InputStickerSet) obj);
-                profileActivity.showDialog(new xy3(profileActivity, profileActivity.getParentActivity(), profileActivity.A0, arrayList));
+                RectF rectF2 = (RectF) obj2;
+                rectF2.set(0.0f, 0.0f, getWidth(), getHeight());
+                krc krcVar = (krc) frameLayout;
+                noc nocVar = (noc) obj;
+                nocVar.d(((View) krcVar.getParent()).getX() + krcVar.getX() + ((View) getParent()).getX() + getX(), ((View) krcVar.getParent()).getY() + krcVar.getY() + ((View) getParent()).getY() + getY());
+                canvas.drawRoundRect(rectF2, gl.M(16.0f), gl.M(16.0f), nocVar.b());
+                super.onDraw(canvas);
                 break;
         }
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 0:
+                mpc mpcVar = (mpc) this.d;
+                dp dpVar = mpcVar.Q;
+                super.onSizeChanged(i, i2, i3, i4);
+                int i5 = 0;
+                while (true) {
+                    Paint[] paintArr = (Paint[]) this.c;
+                    if (i5 >= paintArr.length) {
+                        break;
+                    } else {
+                        if (i5 == 0) {
+                            paintArr[i5] = (Paint) dpVar.a;
+                        } else if (i5 == 1) {
+                            paintArr[i5] = (Paint) mpcVar.R.a;
+                        } else {
+                            paintArr[i5] = (Paint) dpVar.a;
+                        }
+                        i5++;
+                    }
+                }
+            default:
+                super.onSizeChanged(i, i2, i3, i4);
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vs8(krc krcVar, Activity activity, noc nocVar) {
+        super(activity);
+        this.d = krcVar;
+        this.c = nocVar;
+        this.b = new RectF();
+        nocVar.a(this);
     }
 }

@@ -1,46 +1,71 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.View;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class fb2 implements ValueAnimator.AnimatorUpdateListener {
+public final /* synthetic */ class fb2 implements bub {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ jb2 c;
-    public final /* synthetic */ View d;
 
-    public /* synthetic */ fb2(jb2 jb2Var, View view, float f, byte b) {
+    public /* synthetic */ fb2(e eVar, byte b) {
         this.a = b;
-        this.c = jb2Var;
-        this.d = view;
-        this.b = f;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // bub
+    public final void a(float f) {
         byte b = this.a;
-        float f = this.b;
-        View view = this.d;
-        jb2 jb2Var = this.c;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float measuredHeight = jb2Var.G.getMeasuredHeight();
-                cv1 cv1Var = jb2Var.F;
-                eq0 eq0Var = (eq0) view;
-                float measuredHeight2 = ((((measuredHeight - cv1Var.R9) - cv1Var.ab) / 2.0f) - (eq0Var.getMeasuredHeight() / 2.0f)) + cv1Var.R9;
-                eq0Var.setTranslationY(((((float) eq0Var.getTop()) > measuredHeight2 ? measuredHeight2 - eq0Var.getTop() : 0.0f) * floatValue) + ((1.0f - floatValue) * f));
-                break;
-            default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float measuredHeight3 = jb2Var.G.getMeasuredHeight();
-                cv1 cv1Var2 = jb2Var.F;
-                efc efcVar = (efc) view;
-                float measuredHeight4 = ((((measuredHeight3 - cv1Var2.R9) - cv1Var2.ab) / 2.0f) - (efcVar.getMeasuredHeight() / 2.0f)) + cv1Var2.R9;
-                efcVar.setTranslationY(((((float) efcVar.getTop()) > measuredHeight4 ? measuredHeight4 - efcVar.getTop() : 0.0f) * floatValue2) + ((1.0f - floatValue2) * f));
-                break;
-        }
+    }
+
+    @Override // bub
+    public final void b() {
+        byte b = this.a;
+    }
+
+    private final void c() {
+    }
+
+    private final void d() {
+    }
+
+    private final void e() {
+    }
+
+    private final void f() {
+    }
+
+    private final void g() {
+    }
+
+    private final void h() {
+    }
+
+    private final void i() {
+    }
+
+    private final void j() {
+    }
+
+    private final void k(float f) {
+    }
+
+    private final void l(float f) {
+    }
+
+    private final void m(float f) {
+    }
+
+    private final void n(float f) {
+    }
+
+    private final void o(float f) {
+    }
+
+    private final void p(float f) {
+    }
+
+    private final void q(float f) {
+    }
+
+    private final void r(float f) {
     }
 }

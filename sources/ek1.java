@@ -1,49 +1,114 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class ek1 extends dk1 {
-    public final /* synthetic */ byte a;
-    public final char b;
+import java.util.concurrent.atomic.AtomicReferenceArray;
 
-    public /* synthetic */ ek1(char c, byte b) {
-        this.a = b;
-        this.b = c;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class ek1 extends b4a {
+    public final l11 g;
+    public final /* synthetic */ AtomicReferenceArray h;
+
+    public ek1(long j, ek1 ek1Var, l11 l11Var, int i) {
+        super(j, ek1Var, i);
+        this.g = l11Var;
+        this.h = new AtomicReferenceArray(n11.b << 1);
     }
 
-    @Override // hk1
-    public final boolean b(char c) {
-        switch (this.a) {
-            case 0:
-                if (c == this.b) {
-                }
-                break;
-            default:
-                if (c != this.b) {
-                }
-                break;
+    @Override // b4a
+    public final int g() {
+        return n11.b;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:51:0x0042, code lost:
+    
+        n(r5, null);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:52:0x0045, code lost:
+    
+        if (r0 == false) goto L57;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:53:0x0047, code lost:
+    
+        r2.getClass();
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:54:0x004a, code lost:
+    
+        return;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:55:?, code lost:
+    
+        return;
+     */
+    @Override // b4a
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void h(int i, qy2 qy2Var) {
+        int i2 = n11.b;
+        boolean z = i >= i2;
+        if (z) {
+            i -= i2;
         }
+        this.h.get(i << 1);
+        while (true) {
+            Object l = l(i);
+            boolean z2 = l instanceof utc;
+            l11 l11Var = this.g;
+            if (z2 || (l instanceof vtc)) {
+                if (k(i, l, z ? n11.j : n11.k)) {
+                    n(i, null);
+                    m(i, !z);
+                    if (z) {
+                        l11Var.getClass();
+                        return;
+                    }
+                    return;
+                }
+            } else {
+                if (l == n11.j || l == n11.k) {
+                    break;
+                }
+                if (l != n11.g && l != n11.f) {
+                    if (l == n11.i || l == n11.d || l == n11.l) {
+                        return;
+                    }
+                    b95.h(l, "unexpected state: ");
+                    return;
+                }
+            }
+        }
+    }
+
+    public final boolean k(int i, Object obj, Object obj2) {
+        AtomicReferenceArray atomicReferenceArray;
+        int i2 = (i << 1) + 1;
+        do {
+            atomicReferenceArray = this.h;
+            if (atomicReferenceArray.compareAndSet(i2, obj, obj2)) {
+                return true;
+            }
+        } while (atomicReferenceArray.get(i2) == obj);
         return false;
     }
 
-    @Override // dk1, hk1
-    public final hk1 c() {
-        switch (this.a) {
-            case 0:
-                return new ek1(this.b, (byte) 1);
-            default:
-                return new ek1(this.b, (byte) 0);
-        }
+    public final Object l(int i) {
+        return this.h.get((i << 1) + 1);
     }
 
-    public final String toString() {
-        byte b = this.a;
-        char c = this.b;
-        switch (b) {
-            case 0:
-                return "CharMatcher.is('" + hk1.d(c) + "')";
-            default:
-                return "CharMatcher.isNot('" + hk1.d(c) + "')";
+    public final void m(int i, boolean z) {
+        if (z) {
+            l11 l11Var = this.g;
+            l11Var.getClass();
+            l11Var.F((this.d * n11.b) + i);
         }
+        i();
+    }
+
+    public final void n(int i, Object obj) {
+        this.h.set(i << 1, obj);
+    }
+
+    public final void o(int i, yd3 yd3Var) {
+        this.h.set((i << 1) + 1, yd3Var);
     }
 }

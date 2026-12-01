@@ -1,37 +1,38 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class rob extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ tob c;
+public final class rob extends ReplacementSpan {
+    public float a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ Paint d;
 
-    public /* synthetic */ rob(tob tobVar, int i, byte b) {
-        this.a = b;
-        this.c = tobVar;
-        this.b = i;
+    public rob(int i, Paint paint, String str) {
+        this.b = str;
+        this.c = i;
+        this.d = paint;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        int i = this.b;
-        tob tobVar = this.c;
-        switch (b) {
-            case 0:
-                tobVar.r = 0;
-                tobVar.setBackgroundColor(i);
-                tobVar.invalidate();
-                break;
-            default:
-                tobVar.setBackgroundColor(i);
-                tobVar.r = 0;
-                tobVar.invalidate();
-                break;
-        }
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        float f2 = (i3 + i5) / 2.0f;
+        float M = gl.M(19.0f);
+        paint.setColor(this.c);
+        float f3 = M / 2.0f;
+        canvas.drawRoundRect(f, f2 - f3, f + this.a + gl.M(11.33f), f2 + f3, f3, f3, this.d);
+        canvas.drawText(this.b, gl.O(5.66f) + f, i5 - gl.M(6.0f), paint);
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        float O = gl.O(11.33f);
+        float measureText = paint.measureText(this.b);
+        this.a = measureText;
+        return (int) (O + measureText);
     }
 }

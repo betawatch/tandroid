@@ -1,59 +1,9 @@
 // default package
 
-import android.net.Uri;
-import java.io.IOException;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public interface n18 {
+    void F(float f);
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class n18 implements wc6 {
-    public final long a;
-    public final z73 b;
-    public final byte c;
-    public final v5b d;
-    public final m18 e;
-    public volatile Object f;
-
-    public n18(a3d a3dVar) {
-        this.d = new v5b((t73) a3dVar.b);
-        this.b = (z73) a3dVar.c;
-        this.c = (byte) 4;
-        this.e = (m18) a3dVar.d;
-        this.a = rc6.h.getAndIncrement();
-    }
-
-    @Override // wc6
-    public final void a() {
-        this.d.b = 0L;
-        x73 x73Var = new x73(this.d, this.b);
-        try {
-            x73Var.a.open(x73Var.b);
-            x73Var.d = true;
-            Uri uri = this.d.a.getUri();
-            uri.getClass();
-            this.f = this.e.w(uri, x73Var);
-            try {
-                x73Var.close();
-            } catch (IOException unused) {
-            }
-        } finally {
-            String str = egc.a;
-            try {
-                x73Var.close();
-            } catch (IOException unused2) {
-            }
-        }
-    }
-
-    @Override // wc6
-    public final void c() {
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public n18(t73 t73Var, z73 z73Var, int i, m18 m18Var) {
-        this.d = new v5b(t73Var);
-        this.b = z73Var;
-        this.c = i;
-        this.e = m18Var;
-        this.a = rc6.h.getAndIncrement();
-    }
+    float get();
 }

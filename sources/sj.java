@@ -1,21 +1,35 @@
 // default package
 
-import android.util.Log;
+import android.content.Context;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class sj {
-    public final /* synthetic */ tj a;
+public final class sj {
+    public volatile Object a;
+    public final Object b;
+    public volatile Object c;
 
-    public final void a(ru2 ru2Var) {
-        tj tjVar = this.a;
-        synchronized (tjVar) {
-            ((ArrayList) tjVar.b).add(ru2Var);
-            Object obj = tjVar.c;
-            if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-                Log.d("FirebaseCrashlytics", "Could not register handler for breadcrumbs events.", null);
-            }
+    public sj(hy7 hy7Var) {
+        q9f q9fVar = new q9f((byte) 18);
+        qi5 qi5Var = new qi5((byte) 28);
+        this.c = q9fVar;
+        this.b = new ArrayList();
+        this.a = qi5Var;
+        hy7Var.a(new ag(this));
+    }
+
+    public final boolean a() {
+        try {
+            Context context = (Context) this.b;
+            return context.getPackageManager().getApplicationInfo(context.getPackageName(), 128).metaData.getBoolean("com.google.android.play.billingclient.enableBillingOverridesTesting", false);
+        } catch (Exception e) {
+            grd.i("BillingClient", "Unable to retrieve metadata value for enableBillingOverridesTesting.", e);
+            return false;
         }
+    }
+
+    public /* synthetic */ sj(Object obj) {
+        this.b = obj;
     }
 }

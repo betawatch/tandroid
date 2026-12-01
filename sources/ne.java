@@ -1,35 +1,70 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import android.app.Activity;
+import android.content.Intent;
+import android.net.Uri;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ne implements Runnable {
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ne implements ed {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ TLRPC.Updates c;
+    public final /* synthetic */ Activity b;
 
-    public /* synthetic */ ne(int i, TLRPC.Updates updates, byte b) {
+    public /* synthetic */ ne(Activity activity, byte b) {
         this.a = b;
-        this.b = i;
-        this.c = updates;
+        this.b = activity;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // ed
+    public final void r(hd hdVar, int i) {
         byte b = this.a;
-        TLRPC.Updates updates = this.c;
-        int i = this.b;
+        Activity activity = this.b;
         switch (b) {
             case 0:
-                ef7.s1(i).Y3(updates, false);
-                break;
+                try {
+                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+                    activity.startActivity(intent);
+                    break;
+                } catch (Exception e) {
+                    ae4.g(e, true);
+                    return;
+                }
             case 1:
-                ConnectionsManager.lambda$onUnparsedMessageReceived$12(i, updates);
-                break;
+                try {
+                    Intent intent2 = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                    intent2.setData(Uri.parse("package:" + a.b.getPackageName()));
+                    activity.startActivity(intent2);
+                    break;
+                } catch (Exception e2) {
+                    ae4.g(e2, true);
+                    return;
+                }
+            case 2:
+                try {
+                    Intent intent3 = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                    intent3.setData(Uri.parse("package:" + a.b.getPackageName()));
+                    activity.startActivity(intent3);
+                    break;
+                } catch (Exception e3) {
+                    ae4.g(e3, true);
+                    return;
+                }
+            case 3:
+                try {
+                    Intent intent4 = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                    intent4.setData(Uri.parse("package:" + a.b.getPackageName()));
+                    activity.startActivity(intent4);
+                    break;
+                } catch (Exception e4) {
+                    ae4.g(e4, true);
+                    return;
+                }
             default:
-                ef7.s1(i).Y3(updates, false);
+                Intent intent5 = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                intent5.setData(Uri.fromParts("package", activity.getPackageName(), null));
+                activity.startActivity(intent5);
                 break;
         }
     }

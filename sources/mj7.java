@@ -1,72 +1,29 @@
 // default package
 
-import java.util.concurrent.Delayed;
-import java.util.concurrent.Executor;
-import java.util.concurrent.Future;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class mj7 extends ure implements ScheduledFuture, da6, Future {
-    public final u2 b;
-    public final ScheduledFuture c;
+public final class mj7 {
+    public final SparseArray a;
+    public zy3 b;
 
-    public mj7(u2 u2Var, ScheduledFuture scheduledFuture) {
-        this.b = u2Var;
-        this.c = scheduledFuture;
+    public mj7(int i) {
+        this.a = new SparseArray(i);
     }
 
-    @Override // da6
-    public final void b(Runnable runnable, Executor executor) {
-        this.b.b(runnable, executor);
-    }
-
-    @Override // java.util.concurrent.Future
-    public final boolean cancel(boolean z) {
-        boolean e = e(z);
-        if (e) {
-            this.c.cancel(z);
+    public final void a(zy3 zy3Var, int i, int i2) {
+        int a = zy3Var.a(i);
+        SparseArray sparseArray = this.a;
+        mj7 mj7Var = (mj7) sparseArray.get(a);
+        if (mj7Var == null) {
+            mj7Var = new mj7(1);
+            sparseArray.put(zy3Var.a(i), mj7Var);
         }
-        return e;
-    }
-
-    @Override // java.lang.Comparable
-    public final int compareTo(Delayed delayed) {
-        return this.c.compareTo(delayed);
-    }
-
-    @Override // ure
-    public final Object d() {
-        return this.b;
-    }
-
-    public final boolean e(boolean z) {
-        return this.b.cancel(z);
-    }
-
-    @Override // java.util.concurrent.Future
-    public final Object get() {
-        return this.b.get();
-    }
-
-    @Override // java.util.concurrent.Delayed
-    public final long getDelay(TimeUnit timeUnit) {
-        return this.c.getDelay(timeUnit);
-    }
-
-    @Override // java.util.concurrent.Future
-    public final boolean isCancelled() {
-        return this.b.isCancelled();
-    }
-
-    @Override // java.util.concurrent.Future
-    public final boolean isDone() {
-        return this.b.isDone();
-    }
-
-    @Override // java.util.concurrent.Future
-    public final Object get(long j, TimeUnit timeUnit) {
-        return this.b.get(j, timeUnit);
+        if (i2 > i) {
+            mj7Var.a(zy3Var, i + 1, i2);
+        } else {
+            mj7Var.b = zy3Var;
+        }
     }
 }

@@ -1,179 +1,73 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.beta.R;
+import android.animation.ValueAnimator;
+import java.net.URL;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class ge1 extends Drawable {
-    public final /* synthetic */ byte a;
-    public float b;
-    public final Drawable c;
-    public final Object d;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class ge1 {
+    public int a;
+    public long b;
+    public Object c;
 
-    public ge1(Context context, int i) {
-        this.a = (byte) 2;
-        this.b = 0.75f;
-        this.c = b00.e(context, R.drawable.filled_stream_crown);
-        mob mobVar = new mob(String.valueOf(i), 8.0f, hl.o1("fonts/num.otf"));
-        this.d = mobVar;
-        mobVar.a.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+    public ge1(int i, URL url, long j) {
+        this.a = i;
+        this.c = url;
+        this.b = j;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        byte b = this.a;
-        Drawable drawable = this.c;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                he1 he1Var = (he1) obj;
-                int i = he1Var.e;
-                Matrix matrix = he1Var.i;
-                he1Var.f = getBounds().width();
-                RectF rectF = hl.P;
-                rectF.set(getBounds());
-                he1Var.a(this.b, canvas, rectF, null);
-                dkb dkbVar = (dkb) drawable;
-                if (dkbVar != null) {
-                    dkbVar.c = he1Var.a;
-                    int i2 = he1Var.f;
-                    float f = (((i << 1) + i2) * he1Var.g) - i;
-                    int i3 = (int) (i2 * 0.5f);
-                    int width = getBounds().width();
-                    float f2 = width / dkbVar.e;
-                    float height = getBounds().height() / dkbVar.f;
-                    float max = dkbVar.s ? Math.max(f2, height) : Math.min(f2, height);
-                    matrix.reset();
-                    matrix.setScale(1.0f / max, 0.0f, i / 2.0f, 0.0f);
-                    matrix.setTranslate((f - dkbVar.getBounds().left) - (i / max), 0.0f);
-                    he1Var.b.setLocalMatrix(matrix);
-                    int i4 = i3 / 2;
-                    dkbVar.setBounds(getBounds().centerX() - i4, getBounds().centerY() - i4, getBounds().centerX() + i4, getBounds().centerY() + i4);
-                    dkbVar.draw(canvas);
-                }
-                he1Var.o.invalidate();
-                break;
-            case 1:
-                float f3 = getBounds().left;
-                float f4 = getBounds().top;
-                float f5 = getBounds().right;
-                float f6 = getBounds().bottom;
-                float f7 = this.b;
-                canvas.drawRoundRect(f3, f4, f5, f6, f7, f7, (Paint) obj);
-                or3.e(this.c, getBounds().exactCenterX(), getBounds().exactCenterY(), hl.M(36.0f), hl.M(36.0f), 17);
-                drawable.draw(canvas);
-                break;
-            default:
-                Rect bounds = getBounds();
-                canvas.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, lq7.d4, 31);
-                drawable.setBounds(bounds);
-                drawable.draw(canvas);
-                ((mob) obj).c(bounds.centerX() - (((mob) obj).c / 2.0f), hl.M(0.15f) + bounds.centerY(), drawable.getAlpha() / 255.0f, -1, canvas);
-                canvas.restore();
-                break;
+    public final void a(xk0 xk0Var, fg9 fg9Var) {
+        int i;
+        int b = m3f.b(xk0Var);
+        long j = xk0Var != null ? xk0Var.a : Long.MIN_VALUE;
+        boolean z = j == this.b && this.a >= 0;
+        this.b = j;
+        ValueAnimator valueAnimator = (ValueAnimator) this.c;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.c = null;
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getAlpha() {
-        switch (this.a) {
-            case 2:
-                return this.c.getAlpha();
-            default:
-                return super.getAlpha();
+        if (!z || (i = this.a) == b) {
+            this.a = b;
+            fg9Var.d(b);
+            return;
         }
+        ValueAnimator ofInt = ValueAnimator.ofInt(i, b);
+        ofInt.addUpdateListener(new kk(this, fg9Var, (byte) 26));
+        ofInt.setInterpolator(q53.f);
+        ofInt.setDuration(200L);
+        this.c = ofInt;
+        ofInt.start();
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        switch (this.a) {
-            case 2:
-                return (int) (this.c.getIntrinsicHeight() * this.b);
-            default:
-                return super.getIntrinsicHeight();
+    public final synchronized long b(int i) {
+        if (i != 429 && (i < 500 || i >= 600)) {
+            return 86400000L;
         }
+        return (long) Math.min(Math.pow(2.0d, this.a) + ((long) (Math.random() * 1000.0d)), 1800000.0d);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        switch (this.a) {
-            case 2:
-                return (int) (this.c.getIntrinsicWidth() * this.b);
-            default:
-                return super.getIntrinsicWidth();
+    public final synchronized boolean c() {
+        boolean z;
+        if (this.a != 0) {
+            ((whc) this.c).a.getClass();
+            z = System.currentTimeMillis() > this.b;
         }
+        return z;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        switch (this.a) {
-            case 0:
-            case 1:
-                return -3;
-            default:
-                return -2;
+    public final synchronized void d() {
+        this.a = 0;
+    }
+
+    public final synchronized void e(int i) {
+        if ((i >= 200 && i < 300) || i == 401 || i == 404) {
+            d();
+            return;
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        switch (this.a) {
-            case 0:
-                he1 he1Var = (he1) this.d;
-                he1Var.a.setAlpha(i);
-                he1Var.c.setAlpha(i);
-                break;
-            case 1:
-                break;
-            default:
-                this.c.setAlpha(i);
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        switch (this.a) {
-            case 0:
-            case 1:
-                break;
-            default:
-                this.c.setColorFilter(colorFilter);
-                break;
-        }
-    }
-
-    private final void a(int i) {
-    }
-
-    private final void b(ColorFilter colorFilter) {
-    }
-
-    private final void c(ColorFilter colorFilter) {
-    }
-
-    public ge1(he1 he1Var, dkb dkbVar) {
-        this.a = (byte) 0;
-        this.d = he1Var;
-        this.c = dkbVar;
-    }
-
-    public ge1(Context context, float f) {
-        this.a = (byte) 1;
-        Paint paint = new Paint(1);
-        this.d = paint;
-        this.c = context.getResources().getDrawable(R.drawable.msg_filled_menu_groups);
-        paint.setColor(xrb.p1(0.1552f, -16777216));
-        this.b = f;
+        this.a++;
+        long b = b(i);
+        ((whc) this.c).a.getClass();
+        this.b = System.currentTimeMillis() + b;
     }
 }

@@ -1,61 +1,102 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.List;
+import android.text.SpannableStringBuilder;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_phone;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class a33 implements us4 {
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class a33 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ c33 b;
+    public final /* synthetic */ o51 c;
 
-    public /* synthetic */ a33(Object obj, Object obj2, byte b) {
+    public /* synthetic */ a33(c33 c33Var, o51 o51Var, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
+        this.b = c33Var;
+        this.c = o51Var;
     }
 
-    @Override // us4
-    public final Object invoke() {
-        String[] names;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        edc edcVar = edc.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
+        final o51 o51Var = this.c;
+        final c33 c33Var = this.b;
         switch (b) {
             case 0:
-                ((ws4) obj2).invoke(((ec9) obj).a);
-                return edcVar;
-            case 1:
-                ((ws4) obj2).invoke(((ec9) obj).a);
-                return edcVar;
+                final byte b2 = 0;
+                gl.d3(new Runnable() { // from class: z23
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        TLObject tLObject2 = tLObject;
+                        o51 o51Var2 = o51Var;
+                        c33 c33Var2 = c33Var;
+                        switch (b3) {
+                            case 0:
+                                o51Var2.setLoading(false);
+                                if (tLObject2 != null && (tLObject2 instanceof TL_phone.groupCallStreamRtmpUrl)) {
+                                    TL_phone.groupCallStreamRtmpUrl groupcallstreamrtmpurl = (TL_phone.groupCallStreamRtmpUrl) tLObject2;
+                                    c33Var2.S1 = groupcallstreamrtmpurl.url;
+                                    c33Var2.T1 = groupcallstreamrtmpurl.key;
+                                    c33Var2.U1 = new SpannableStringBuilder(c33Var2.T1);
+                                    c33Var2.V1.O(true);
+                                    break;
+                                }
+                                break;
+                            default:
+                                o51Var2.setLoading(false);
+                                if (tLObject2 instanceof TL_phone.groupCallStreamRtmpUrl) {
+                                    TL_phone.groupCallStreamRtmpUrl groupcallstreamrtmpurl2 = (TL_phone.groupCallStreamRtmpUrl) tLObject2;
+                                    c33Var2.S1 = groupcallstreamrtmpurl2.url;
+                                    c33Var2.T1 = groupcallstreamrtmpurl2.key;
+                                    c33Var2.U1 = new SpannableStringBuilder(c33Var2.T1);
+                                    c33Var2.V1.O(true);
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+                break;
             default:
-                hca hcaVar = (hca) obj2;
-                LinkedHashMap linkedHashMap = new LinkedHashMap();
-                tjd.a((uy5) obj, hcaVar);
-                int f = hcaVar.f();
-                for (int i = 0; i < f; i++) {
-                    List h = hcaVar.h(i);
-                    ArrayList arrayList = new ArrayList();
-                    for (Object obj3 : h) {
-                        if (obj3 instanceof dz5) {
-                            arrayList.add(obj3);
+                final byte b3 = 1;
+                gl.d3(new Runnable() { // from class: z23
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        TLObject tLObject2 = tLObject;
+                        o51 o51Var2 = o51Var;
+                        c33 c33Var2 = c33Var;
+                        switch (b32) {
+                            case 0:
+                                o51Var2.setLoading(false);
+                                if (tLObject2 != null && (tLObject2 instanceof TL_phone.groupCallStreamRtmpUrl)) {
+                                    TL_phone.groupCallStreamRtmpUrl groupcallstreamrtmpurl = (TL_phone.groupCallStreamRtmpUrl) tLObject2;
+                                    c33Var2.S1 = groupcallstreamrtmpurl.url;
+                                    c33Var2.T1 = groupcallstreamrtmpurl.key;
+                                    c33Var2.U1 = new SpannableStringBuilder(c33Var2.T1);
+                                    c33Var2.V1.O(true);
+                                    break;
+                                }
+                                break;
+                            default:
+                                o51Var2.setLoading(false);
+                                if (tLObject2 instanceof TL_phone.groupCallStreamRtmpUrl) {
+                                    TL_phone.groupCallStreamRtmpUrl groupcallstreamrtmpurl2 = (TL_phone.groupCallStreamRtmpUrl) tLObject2;
+                                    c33Var2.S1 = groupcallstreamrtmpurl2.url;
+                                    c33Var2.T1 = groupcallstreamrtmpurl2.key;
+                                    c33Var2.U1 = new SpannableStringBuilder(c33Var2.T1);
+                                    c33Var2.V1.O(true);
+                                    break;
+                                }
+                                break;
                         }
                     }
-                    dz5 dz5Var = (dz5) (arrayList.size() == 1 ? arrayList.get(0) : null);
-                    if (dz5Var != null && (names = dz5Var.names()) != null) {
-                        for (String str : names) {
-                            String str2 = xt5.a(hcaVar.e(), jca.c) ? "enum value" : "property";
-                            if (linkedHashMap.containsKey(str)) {
-                                throw new cz5("The suggested name '" + str + "' for " + str2 + ' ' + hcaVar.g(i) + " is already one of the names for " + str2 + ' ' + hcaVar.g(((Number) dn6.a(linkedHashMap, str)).intValue()) + " in " + hcaVar);
-                            }
-                            linkedHashMap.put(str, Integer.valueOf(i));
-                        }
-                    }
-                }
-                return linkedHashMap.isEmpty() ? k34.a : linkedHashMap;
+                });
+                break;
         }
     }
 }

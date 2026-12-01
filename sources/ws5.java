@@ -1,40 +1,56 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import org.telegram.ui.Components.r;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class ws5 extends de0 {
-    public final he1 H;
-    public final /* synthetic */ Paint I;
-    public final /* synthetic */ r J;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public abstract class ws5 {
+    public mo6 a;
+    public fm6 b;
+    public String c;
+    public int d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ws5(r rVar, Context context, Paint paint) {
-        super(context);
-        this.J = rVar;
-        this.I = paint;
-        this.H = new he1();
+    public final String a(Pattern pattern) {
+        mo6 mo6Var = this.a;
+        mo6Var.g = this.d;
+        String c = mo6Var.c(pattern);
+        this.d = this.a.g;
+        return c;
     }
 
-    @Override // de0, android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.J.o0) {
-            float min = Math.min(getWidth(), getHeight()) * 0.5f;
-            RectF rectF = hl.P;
-            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-            canvas.drawRoundRect(rectF, min, min, this.I);
-            rectF.inset(hl.M(1.0f), hl.M(1.0f));
-            int width = getWidth();
-            he1 he1Var = this.H;
-            he1Var.f = width;
-            he1Var.a(min, canvas, rectF, null);
-            invalidate();
+    public fm6 b() {
+        String a = a(eb0.e);
+        String str = null;
+        byte b = 1;
+        if (a != null) {
+            String m = et2.m(1, 1, a);
+            ep5 ep5Var = new ep5("mailto:".concat(m), str, b);
+            ep5Var.b(new tpb(m));
+            return ep5Var;
         }
+        String a2 = a(eb0.f);
+        if (a2 == null) {
+            return null;
+        }
+        String m2 = et2.m(1, 1, a2);
+        ep5 ep5Var2 = new ep5(m2, str, b);
+        ep5Var2.b(new tpb(m2));
+        return ep5Var2;
+    }
+
+    public char c() {
+        return '<';
+    }
+
+    public final void d() {
+        mo6 mo6Var = this.a;
+        mo6Var.g = this.d;
+        mo6Var.c(mo6.k);
+        this.d = this.a.g;
+    }
+
+    public final tpb e(String str) {
+        this.a.getClass();
+        return new tpb(str);
     }
 }

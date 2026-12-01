@@ -1,73 +1,44 @@
 // default package
 
-import android.graphics.RectF;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ts8 implements Runnable {
+public final class ts8 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ProfileActivity b;
-    public final /* synthetic */ TLRPC.TL_error c;
-    public final /* synthetic */ TLObject d;
-    public final /* synthetic */ TLRPC.TL_channels_getParticipants e;
+    public final /* synthetic */ xs8 b;
 
-    public /* synthetic */ ts8(ProfileActivity profileActivity, TLRPC.TL_error tL_error, TLObject tLObject, TLRPC.TL_channels_getParticipants tL_channels_getParticipants, byte b) {
+    public /* synthetic */ ts8(xs8 xs8Var, byte b) {
         this.a = b;
-        this.b = profileActivity;
-        this.c = tL_error;
-        this.d = tLObject;
-        this.e = tL_channels_getParticipants;
+        this.b = xs8Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        xs8 xs8Var = this.b;
+        switch (b) {
             case 0:
-                RectF rectF = ProfileActivity.Z6;
-                ProfileActivity profileActivity = this.b;
-                if (this.c == null) {
-                    TLRPC.TL_channels_channelParticipants tL_channels_channelParticipants = (TLRPC.TL_channels_channelParticipants) this.d;
-                    profileActivity.getMessagesController().j4(tL_channels_channelParticipants.users, false);
-                    profileActivity.getMessagesController().c4(tL_channels_channelParticipants.chats, false);
-                    if (tL_channels_channelParticipants.users.size() < 200) {
-                        profileActivity.D1 = true;
-                    }
-                    if (this.e.offset == 0) {
-                        profileActivity.C1.b();
-                        profileActivity.v2.participants = new TLRPC.TL_chatParticipants();
-                        profileActivity.getMessagesStorage().n1(tL_channels_channelParticipants.users, tL_channels_channelParticipants.chats, true, true);
-                        uh7 messagesStorage = profileActivity.getMessagesStorage();
-                        messagesStorage.a.c(new dh7(messagesStorage, profileActivity.f1, tL_channels_channelParticipants.participants, (byte) 6));
-                    }
-                    for (int i = 0; i < tL_channels_channelParticipants.participants.size(); i++) {
-                        TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant = new TLRPC.TL_chatChannelParticipant();
-                        TLRPC.ChannelParticipant channelParticipant = tL_channels_channelParticipants.participants.get(i);
-                        tL_chatChannelParticipant.channelParticipant = channelParticipant;
-                        tL_chatChannelParticipant.inviter_id = channelParticipant.inviter_id;
-                        long B1 = a77.B1(channelParticipant.peer);
-                        tL_chatChannelParticipant.user_id = B1;
-                        tL_chatChannelParticipant.date = tL_chatChannelParticipant.channelParticipant.date;
-                        if (profileActivity.C1.h(B1) < 0) {
-                            TLRPC.ChatFull chatFull = profileActivity.v2;
-                            if (chatFull.participants == null) {
-                                chatFull.participants = new TLRPC.TL_chatParticipants();
-                            }
-                            profileActivity.v2.participants.participants.add(tL_chatChannelParticipant);
-                            profileActivity.C1.k(tL_chatChannelParticipant.user_id, tL_chatChannelParticipant);
-                        }
-                    }
+                super.onAnimationEnd(animator);
+                if (xs8Var.getParent() != null) {
+                    ((ViewGroup) xs8Var.getParent()).removeView(xs8Var);
+                    break;
                 }
-                profileActivity.B1 = false;
-                profileActivity.i3();
-                profileActivity.Y3(true, false);
+                break;
+            case 1:
+                if (xs8Var.getParent() != null) {
+                    ((ViewGroup) xs8Var.getParent()).removeView(xs8Var);
+                    break;
+                }
                 break;
             default:
-                RectF rectF2 = ProfileActivity.Z6;
-                ProfileActivity profileActivity2 = this.b;
-                profileActivity2.getNotificationCenter().d(new ts8(profileActivity2, this.c, this.d, this.e, (byte) 0));
+                super.onAnimationEnd(animator);
+                if (xs8Var.getParent() != null) {
+                    ((ViewGroup) xs8Var.getParent()).removeView(xs8Var);
+                    break;
+                }
                 break;
         }
     }

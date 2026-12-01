@@ -1,80 +1,25 @@
 // default package
 
-import android.graphics.Matrix;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class k43 {
-    public float a;
-    public float b;
-    public float f;
-    public float h;
-    public boolean j;
-    public final /* synthetic */ m43 l;
-    public float c = 0.0f;
-    public float d = 0.0f;
-    public float e = 1.0f;
-    public final float g = 0.0f;
-    public float i = 0.0f;
-    public final Matrix k = new Matrix();
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class k43 extends c4 {
+    public static final Parcelable.Creator<k43> CREATOR = new s31((byte) 14);
+    public final Bundle a;
 
-    public k43(m43 m43Var, int i, int i2) {
-        this.l = m43Var;
-        this.a = i;
-        this.b = i2;
+    public k43(Bundle bundle) {
+        bundle.getClass();
+        this.a = bundle;
     }
 
-    public final float a() {
-        return (this.h + this.g) % 180.0f != 0.0f ? this.a : this.b;
-    }
-
-    public final float b() {
-        return (this.h + this.g) % 180.0f != 0.0f ? this.b : this.a;
-    }
-
-    public final boolean c() {
-        return Math.abs(this.c) > 1.0E-5f || Math.abs(this.d) > 1.0E-5f || Math.abs(this.e - this.f) > 1.0E-5f || Math.abs(this.i) > 1.0E-5f || Math.abs(this.h) > 1.0E-5f;
-    }
-
-    public final void d(float f) {
-        Matrix matrix = this.k;
-        matrix.reset();
-        this.c = 0.0f;
-        this.d = 0.0f;
-        this.i = 0.0f;
-        this.h = f;
-        h();
-        float f2 = this.f;
-        this.e = f2;
-        matrix.postScale(f2, f2);
-    }
-
-    public final void e(float f) {
-        this.i += f;
-        this.k.postRotate(f, 0.0f, 0.0f);
-    }
-
-    public final void f(float f, float f2, float f3) {
-        this.e *= f;
-        this.k.postScale(f, f, f2, f3);
-    }
-
-    public final void g(float f, float f2) {
-        this.c += f;
-        this.d += f2;
-        this.k.postTranslate(f, f2);
-    }
-
-    public final void h() {
-        float f = this.h;
-        float f2 = this.g;
-        float f3 = (f + f2) % 180.0f != 0.0f ? this.b : this.a;
-        float f4 = (f + f2) % 180.0f != 0.0f ? this.a : this.b;
-        m43 m43Var = this.l;
-        if (m43Var.y) {
-            this.f = m43Var.a.getCropWidth() / f3;
-        } else {
-            this.f = Math.max(m43Var.a.getCropWidth() / f3, m43Var.a.getCropHeight() / f4);
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = x3f.r(parcel, 20293);
+        x3f.b(parcel, 1, this.a);
+        x3f.s(parcel, r);
     }
 }

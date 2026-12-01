@@ -1,38 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.ImageView;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class tp8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ aq8 b;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class tp8 extends ImageView {
-    public final byte a;
-    public final /* synthetic */ vp8 b;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public tp8(vp8 vp8Var, Context context, int i, int i2) {
-        super(context);
-        this.b = vp8Var;
-        this.a = i;
-        setBackground(xrb.f0(1090519039, 1, -1));
-        setScaleType(ImageView.ScaleType.CENTER);
-        setImageResource(i2);
-        setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.MULTIPLY));
-        setOnClickListener(new ib(this, i, (byte) 5));
+    public /* synthetic */ tp8(aq8 aq8Var, byte b) {
+        this.a = b;
+        this.b = aq8Var;
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.Button");
-    }
-
-    @Override // android.widget.ImageView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(hl.M(40.0f), hl.M(40.0f));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        aq8 aq8Var = this.b;
+        switch (b) {
+            case 0:
+                y01.u(aq8Var.getContext(), "https://" + fg7.s1(aq8Var.P1).N2 + "/nft/" + aq8Var.u2.slug);
+                break;
+            case 1:
+                try {
+                    aq8Var.c.performHapticFeedback(3, 2);
+                } catch (Exception unused) {
+                }
+                aq8Var.f2.c(aq8Var.B2);
+                break;
+            default:
+                aq8Var.F2[0].setVisibility(8);
+                break;
+        }
     }
 }

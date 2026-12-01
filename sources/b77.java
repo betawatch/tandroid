@@ -1,34 +1,51 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class b77 extends a77 {
-    public final /* synthetic */ byte u3;
-    public final /* synthetic */ e77 v3;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class b77 extends View {
+    public final ArrayList a;
+    public final int b;
+    public final ViewGroup c;
+    public final ac6 d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public b77(e77 e77Var, int i, TLRPC.TL_message tL_message, int i2) {
-        super(i, tL_message, true, false);
-        this.v3 = e77Var;
-        this.u3 = i2;
+    public b77(ViewGroup viewGroup, int i) {
+        super(viewGroup.getContext());
+        this.a = new ArrayList();
+        this.d = new ac6(this, (byte) 24);
+        this.c = viewGroup;
+        this.b = i;
     }
 
-    @Override // a77
-    public final boolean m5() {
-        if (this.v3.k) {
-            return false;
+    public final void a() {
+        ArrayList arrayList = this.a;
+        boolean isEmpty = arrayList.isEmpty();
+        ac6 ac6Var = this.d;
+        int i = this.b;
+        if (isEmpty && getVisibility() != 8) {
+            nr7.f(i).e.remove(ac6Var);
+            nr7.f(i).d(ac6Var);
+        } else {
+            if (arrayList.isEmpty() || getVisibility() == 0) {
+                return;
+            }
+            nr7.f(i).e.remove(ac6Var);
+            setVisibility(0);
         }
-        return super.m5();
     }
 
-    @Override // a77
-    public final void n0(TLRPC.User user) {
-        super.n0(user);
-        if (this.u3 == 2) {
-            this.v3.b(this);
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        ArrayList arrayList = this.a;
+        if (arrayList.isEmpty()) {
+            return;
+        }
+        for (int i = 0; i < arrayList.size(); i++) {
+            ((a77) arrayList.get(i)).a(canvas);
         }
     }
 }

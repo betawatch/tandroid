@@ -1,19 +1,68 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public interface z93 {
-    void a(long j);
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
 
-    Object c();
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class z93 implements eb9, ed {
+    public final /* synthetic */ da3 a;
 
-    Object d();
+    public /* synthetic */ z93(da3 da3Var) {
+        this.a = da3Var;
+    }
 
-    void e(Object obj);
+    @Override // ed
+    public final void r(hd hdVar, int i) {
+        int i2;
+        int i3;
+        int i4;
+        da3 da3Var = this.a;
+        ga3 ga3Var = da3Var.w3;
+        ArrayList arrayList = da3Var.n3;
+        arrayList.clear();
+        int i5 = 0;
+        while (true) {
+            ca3[] ca3VarArr = da3Var.o3;
+            if (i5 >= ca3VarArr.length) {
+                i2 = ((e) ga3Var).currentAccount;
+                z6b.c(i2).l(0);
+                i3 = ((e) ga3Var).currentAccount;
+                z6b.c(i3).l(1);
+                i4 = ((e) ga3Var).currentAccount;
+                z6b.c(i4).l(2);
+                da3Var.f3 = true;
+                da3Var.I1();
+                da3Var.J1(true);
+                return;
+            }
+            ca3 ca3Var = ca3VarArr[i5];
+            if (ca3Var.c > 0) {
+                arrayList.add(Integer.valueOf(ca3Var.d));
+            }
+            i5++;
+        }
+    }
 
-    void flush();
-
-    String getName();
-
-    void release();
+    @Override // eb9
+    public final int run() {
+        da3 da3Var = this.a;
+        ArrayList arrayList = da3Var.k3;
+        int i = 0;
+        while (true) {
+            if (i >= arrayList.size()) {
+                i = -1;
+                break;
+            }
+            if (((y93) arrayList.get(i)).a == 5) {
+                break;
+            }
+            i++;
+        }
+        if (i < 0) {
+            return -1;
+        }
+        da3Var.h3.g1(i, gl.M(60.0f));
+        return i;
+    }
 }

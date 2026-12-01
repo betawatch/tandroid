@@ -1,61 +1,61 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class p90 {
-    public final Integer a;
-    public final Object b;
-    public final cq8 c;
-    public final ja0 d;
+public final class p90 extends w03 {
+    public final Double a;
+    public final int b;
+    public final boolean c;
+    public final int d;
+    public final long e;
+    public final long f;
 
-    public p90(Integer num, Object obj, cq8 cq8Var, ja0 ja0Var) {
-        this.a = num;
-        if (obj == null) {
-            p4d.j("Null payload");
-            throw null;
-        }
-        this.b = obj;
-        this.c = cq8Var;
-        this.d = ja0Var;
-    }
-
-    public static p90 a(Object obj) {
-        return new p90(null, obj, cq8.a, null);
+    public p90(Double d, int i, boolean z, int i2, long j, long j2) {
+        this.a = d;
+        this.b = i;
+        this.c = z;
+        this.d = i2;
+        this.e = j;
+        this.f = j2;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof p90)) {
-            return false;
-        }
-        p90 p90Var = (p90) obj;
-        Integer num = p90Var.a;
-        Integer num2 = this.a;
-        if (num2 == null) {
-            if (num != null) {
-                return false;
+        if (obj instanceof w03) {
+            w03 w03Var = (w03) obj;
+            Double d = this.a;
+            if (d != null ? d.equals(((p90) w03Var).a) : ((p90) w03Var).a == null) {
+                p90 p90Var = (p90) w03Var;
+                if (this.b == p90Var.b && this.c == p90Var.c && this.d == p90Var.d && this.e == p90Var.e && this.f == p90Var.f) {
+                    return true;
+                }
             }
-        } else if (!num2.equals(num)) {
-            return false;
         }
-        if (!this.b.equals(p90Var.b) || !this.c.equals(p90Var.c)) {
-            return false;
-        }
-        ja0 ja0Var = p90Var.d;
-        ja0 ja0Var2 = this.d;
-        return ja0Var2 == null ? ja0Var == null : ja0Var2.equals(ja0Var);
+        return false;
     }
 
     public final int hashCode() {
-        Integer num = this.a;
-        int hashCode = ((((((num == null ? 0 : num.hashCode()) ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003;
-        ja0 ja0Var = this.d;
-        return (hashCode ^ (ja0Var != null ? ja0Var.hashCode() : 0)) * 1000003;
+        Double d = this.a;
+        int hashCode = ((((((((d == null ? 0 : d.hashCode()) ^ 1000003) * 1000003) ^ this.b) * 1000003) ^ (this.c ? 1231 : 1237)) * 1000003) ^ this.d) * 1000003;
+        long j = this.e;
+        long j2 = this.f;
+        return ((hashCode ^ ((int) ((j >>> 32) ^ j))) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2));
     }
 
     public final String toString() {
-        return "Event{code=" + this.a + ", payload=" + this.b + ", priority=" + this.c + ", productData=" + this.d + ", eventContext=null}";
+        StringBuilder sb = new StringBuilder("Device{batteryLevel=");
+        sb.append(this.a);
+        sb.append(", batteryVelocity=");
+        sb.append(this.b);
+        sb.append(", proximityOn=");
+        sb.append(this.c);
+        sb.append(", orientation=");
+        sb.append(this.d);
+        sb.append(", ramUsed=");
+        sb.append(this.e);
+        sb.append(", diskUsed=");
+        return sw6.q(sb, this.f, "}");
     }
 }

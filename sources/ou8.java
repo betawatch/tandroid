@@ -1,16 +1,40 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.graphics.RectF;
+import java.util.ArrayList;
+import java.util.Arrays;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class ou8 extends og4 {
-    @Override // og4, android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        canvas.save();
-        canvas.translate(hl.M(2.0f), 0.0f);
-        super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
-        canvas.restore();
+public final /* synthetic */ class ou8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ TLRPC.User b;
+
+    public /* synthetic */ ou8(TLRPC.User user, byte b) {
+        this.a = b;
+        this.b = user;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLRPC.User user = this.b;
+        switch (b) {
+            case 0:
+                RectF rectF = ProfileActivity.Z6;
+                gl.g("@" + ogc.p(user));
+                break;
+            case 1:
+                qq8.b1(new ArrayList(Arrays.asList(user)));
+                break;
+            case 2:
+                qq8.b1(new ArrayList(Arrays.asList(user)));
+                break;
+            default:
+                qq8.b1(new ArrayList(Arrays.asList(user)));
+                break;
+        }
     }
 }

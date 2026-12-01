@@ -1,114 +1,77 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-import android.text.style.ImageSpan;
-import org.telegram.ui.ActionBar.e;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class y02 implements TextWatcher {
-    public boolean a;
-    public boolean b;
-    public final /* synthetic */ e c;
-    public final /* synthetic */ s12 d;
+public final class y02 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ i12 c;
 
-    public y02(s12 s12Var, e eVar) {
-        this.d = s12Var;
-        this.c = eVar;
+    public /* synthetic */ y02(i12 i12Var, boolean z, byte b) {
+        this.a = b;
+        this.c = i12Var;
+        this.b = z;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        boolean z;
-        int i;
-        s12 s12Var = this.d;
-        in inVar = s12Var.t1;
-        w02 w02Var = s12Var.M2;
-        int i2 = s12Var.G3;
-        in inVar2 = s12Var.u1;
-        if (this.b != TextUtils.isEmpty(editable)) {
-            k12 k12Var = s12Var.v2;
-            if (k12Var != null) {
-                k12Var.E(k12Var.getSelectedItemsCount());
-            }
-            this.b = !this.b;
-        }
-        boolean z2 = false;
-        if (this.a) {
-            for (ImageSpan imageSpan : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
-                editable.removeSpan(imageSpan);
-            }
-            bw3.l(editable, w02Var.getEditText().getPaint().getFontMetricsInt(), false);
-            this.a = false;
-        }
-        int codePointCount = Character.codePointCount(editable, 0, editable.length());
-        s12Var.F1 = codePointCount;
-        s12Var.o1.a(codePointCount > 0, true);
-        int i3 = s12Var.E1;
-        if (i3 <= 0 || (i = i3 - s12Var.F1) > 100) {
-            inVar2.animate().alpha(0.0f).scaleX(0.5f).scaleY(0.5f).setDuration(100L).setListener(new lb1(this, (byte) 12));
-            inVar.setAlpha(0.0f);
-            z = true;
-        } else {
-            if (i < -9999) {
-                i = -9999;
-            }
-            long j = i;
-            inVar2.c(xd6.E(j, ','), inVar2.getVisibility() == 0, true);
-            if (inVar2.getVisibility() != 0) {
-                inVar2.setVisibility(0);
-                inVar2.setAlpha(0.0f);
-                inVar2.setScaleX(0.5f);
-                inVar2.setScaleY(0.5f);
-            }
-            inVar2.animate().setListener(null).cancel();
-            inVar2.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(100L).start();
-            if (i < 0) {
-                vsb.U(inVar2, xrb.p7, s12Var.J0);
-                z = false;
-            } else {
-                vsb.U(inVar2, xrb.y6, s12Var.J0);
-                z = true;
-            }
-            inVar.c(xd6.E(j, ','), false, true);
-            inVar.setAlpha(1.0f);
-        }
-        if (s12Var.R2 != z) {
-            s12Var.R2 = z;
-            s12Var.F2.invalidate();
-        }
-        if (!s12Var.f4 && !ef7.s1(i2).M3() && !wec.h(i2).p() && s12Var.F1 > ef7.s1(i2).l4.p1.f() && s12Var.F1 < ef7.s1(i2).l4.q1.f()) {
-            s12Var.f4 = true;
-            s12Var.z1(this.c);
-        }
-        if (s12Var.W1) {
-            if (w02Var.getEditText().getLineCount() > 2 && !TextUtils.isEmpty(w02Var.getText().toString().trim())) {
-                z2 = true;
-            }
-            s12Var.x1(z2);
-        }
-        s12Var.J0(true);
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        if (i3 - i2 >= 1) {
-            this.a = true;
-        }
-        s12 s12Var = this.d;
-        if (s12Var.B4 == null) {
-            s12Var.P0();
-        }
-        if (s12Var.B4.getAdapter() != null) {
-            s12Var.B4.setReversed(true);
-            s12Var.B4.getAdapter().U(charSequence, s12Var.M2.getEditText().getSelectionStart(), null, false, false);
-            s12Var.F1();
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        int M;
+        byte b = this.a;
+        boolean z = this.b;
+        i12 i12Var = this.c;
+        switch (b) {
+            case 0:
+                j22 j22Var = i12Var.e;
+                if (z) {
+                    j22Var.B2.setVisibility(8);
+                    M = gl.M(36.0f);
+                } else {
+                    j22Var.I2.setVisibility(8);
+                    M = 0;
+                }
+                for (int i = 0; i < j22Var.G1.size(); i++) {
+                    ((e32) j22Var.G1.valueAt(i)).setMeasureOffsetY(M);
+                }
+                if (i12Var.a == animator) {
+                    i12Var.a = null;
+                    break;
+                }
+                break;
+            default:
+                j22 j22Var2 = i12Var.e;
+                j22Var2.F2 = z;
+                if (!z) {
+                    j22Var2.G2.setVisibility(8);
+                    break;
+                }
+                break;
         }
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                j22 j22Var = this.c.e;
+                if (this.b) {
+                    j22Var.I2.setAlpha(0.0f);
+                    j22Var.I2.setVisibility(0);
+                    int M = gl.M(36.0f);
+                    for (int i = 0; i < j22Var.G1.size(); i++) {
+                        ((e32) j22Var.G1.valueAt(i)).setMeasureOffsetY(M);
+                    }
+                    break;
+                } else {
+                    j22Var.B2.setAlpha(0.0f);
+                    j22Var.B2.setVisibility(0);
+                    break;
+                }
+            default:
+                super.onAnimationStart(animator);
+                break;
+        }
     }
 }

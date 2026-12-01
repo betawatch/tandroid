@@ -1,18 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public abstract class gmd {
-    public static final im0 a = new im0("experimental_settings_allowed", true);
-    public static final im0 b = new im0("audio_recorder_v2_enabled", true);
-    public static final w44 c = new w44("audio_recorder_noise_suppression", e30.a);
-    public static final w44 d = new w44("round_video_output_resolution", ys9.b);
-    public static final w44 e = new w44("round_video_camera_resolution", us9.a);
-    public static final w44 f = new w44("round_video_frame_rate", vs9.b);
-    public static final nt5 g = new nt5();
-    public static final im0 h = new im0("round_video_composition", true);
-    public static final w44 i = new w44("round_video_last_camera", ts9.a);
-    public static final w44 j = new w44("header_done_button_style", epa.a);
-    public static final w44 k = new w44("header_done_button_shape", dpa.b);
-    public static final im0 l = new im0("mtproto_rust_engine", false);
+import android.os.Looper;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class gmd {
+    public static final ph6 c = new ph6("MediaRouterOPTListener", null);
+    public final iod a;
+    public final ud9 b;
+
+    public gmd(iod iodVar) {
+        w1f.h(iodVar);
+        this.a = iodVar;
+        this.b = new ud9(Looper.getMainLooper(), (byte) 3);
+    }
 }

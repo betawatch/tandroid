@@ -1,54 +1,146 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class ob5 extends lne {
-    public final /* synthetic */ ArrayList a;
-    public final /* synthetic */ ArrayList b;
-    public final /* synthetic */ rb5 c;
+public final class ob5 extends soe {
+    public final /* synthetic */ jc5 a;
 
-    public ob5(rb5 rb5Var, ArrayList arrayList, ArrayList arrayList2) {
-        this.c = rb5Var;
-        this.a = arrayList;
-        this.b = arrayList2;
+    public ob5(jc5 jc5Var) {
+        this.a = jc5Var;
     }
 
-    @Override // lne
+    @Override // soe
     public final boolean a(int i, int i2) {
         return true;
     }
 
-    @Override // lne
+    @Override // soe
     public final boolean b(int i, int i2) {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        rb5 rb5Var = this.c;
-        if (i < size && i2 < rb5Var.e.size()) {
-            return ((fd2) arrayList.get(i)).equals(rb5Var.e.get(i2));
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        jc5 jc5Var = this.a;
+        ec5 ec5Var = jc5Var.E1;
+        int i8 = ec5Var.x;
+        if (i8 >= 0) {
+            if (i == jc5Var.S4) {
+                if (i2 != i8) {
+                    if (i2 != i8) {
+                        return false;
+                    }
+                }
+                return true;
+            }
+            if (i2 == i8) {
+                return false;
+            }
         }
-        int size2 = i - arrayList.size();
-        ArrayList arrayList2 = rb5Var.e;
-        ArrayList arrayList3 = rb5Var.e;
-        ArrayList arrayList4 = rb5Var.f;
-        int size3 = i2 - arrayList2.size();
-        ArrayList arrayList5 = this.b;
-        if (size3 < 0 || size3 >= arrayList4.size() || size2 < 0 || size2 >= arrayList5.size()) {
-            return a77.B1((i < arrayList.size() ? ((fd2) arrayList.get(i)).a : (TLRPC.GroupCallParticipant) arrayList5.get(size2)).peer) == a77.B1((i2 < arrayList3.size() ? ((fd2) arrayList3.get(i2)).a : (TLRPC.GroupCallParticipant) arrayList4.get(size3)).peer);
+        int i9 = ec5Var.y;
+        if (i9 >= 0) {
+            if (i == jc5Var.f5) {
+                if (i2 != i9) {
+                    if (i2 != i9) {
+                        return false;
+                    }
+                }
+                return true;
+            }
+            if (i2 == i9) {
+                return false;
+            }
         }
-        return a77.B1(((TLRPC.GroupCallParticipant) arrayList5.get(size2)).peer) == a77.B1(((TLRPC.GroupCallParticipant) arrayList4.get(size3)).peer);
+        int i10 = ec5Var.E;
+        if (i10 >= 0) {
+            if (i == jc5Var.g5) {
+                if (i2 != i10) {
+                    if (i2 != i10) {
+                        return false;
+                    }
+                }
+                return true;
+            }
+            if (i2 == i10) {
+                return false;
+            }
+        }
+        int i11 = ec5Var.L;
+        if (i11 >= 0) {
+            if (i == jc5Var.R4) {
+                if (i2 != i11) {
+                    if (i2 != i11) {
+                        return false;
+                    }
+                }
+                return true;
+            }
+            if (i2 == i11) {
+                return false;
+            }
+        }
+        int i12 = ec5Var.K;
+        if (i12 >= 0) {
+            if (i == jc5Var.e5) {
+                if (i2 != i12) {
+                    if (i2 != i12) {
+                        return false;
+                    }
+                }
+                return true;
+            }
+            if (i2 == i12) {
+                return false;
+            }
+        }
+        int i13 = ec5Var.J;
+        if (i13 < 0 || i13 != i2 || i != jc5Var.d5) {
+            int i14 = jc5Var.y2 - 1;
+            int i15 = ec5Var.G - 1;
+            if (i == i14) {
+                if (i2 != i15) {
+                    return false;
+                }
+            } else {
+                if (i2 == i15) {
+                    return false;
+                }
+                if (i2 >= ec5Var.H && i2 < ec5Var.I && i >= (i7 = jc5Var.b5) && i < jc5Var.c5) {
+                    return ((zd2) jc5Var.u2.get(i - i7)).equals((zd2) jc5Var.f2.get(i2 - ec5Var.H));
+                }
+                if (i2 < ec5Var.d || i2 >= ec5Var.e || i < (i6 = jc5Var.T4) || i >= jc5Var.U4) {
+                    if (i2 >= ec5Var.f && i2 < ec5Var.h && i >= (i5 = jc5Var.V4) && i < jc5Var.W4) {
+                        return ((Long) jc5Var.v2.get(i - i5)).equals((Long) jc5Var.P2.j.get(i2 - ec5Var.f));
+                    }
+                    if (i2 >= ec5Var.n && i2 < ec5Var.r && i >= (i4 = jc5Var.X4) && i < jc5Var.Y4) {
+                        return ((Long) jc5Var.w2.get(i - i4)).equals((Long) jc5Var.P2.m.get(i2 - ec5Var.n));
+                    }
+                    if (i2 < ec5Var.s || i2 >= ec5Var.w || i < (i3 = jc5Var.Z4) || i >= jc5Var.a5) {
+                        return false;
+                    }
+                    return ((Long) jc5Var.x2.get(i - i3)).equals((Long) jc5Var.P2.l.get(i2 - ec5Var.s));
+                }
+                TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) jc5Var.t2.get(i - i6);
+                if (a87.B1(groupCallParticipant.peer) != a87.B1(((TLRPC.GroupCallParticipant) jc5Var.P2.g.get(i2 - ec5Var.d)).peer)) {
+                    return false;
+                }
+                if (i != i2 && groupCallParticipant.lastActiveDate != groupCallParticipant.active_date) {
+                    return false;
+                }
+            }
+        }
+        return true;
     }
 
-    @Override // lne
+    @Override // soe
     public final int c() {
-        rb5 rb5Var = this.c;
-        return rb5Var.f.size() + rb5Var.e.size();
+        return this.a.E1.G;
     }
 
-    @Override // lne
+    @Override // soe
     public final int d() {
-        return this.b.size() + this.a.size();
+        return this.a.y2;
     }
 }

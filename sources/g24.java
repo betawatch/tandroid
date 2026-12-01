@@ -1,119 +1,48 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class g24 extends b84 {
-    public final jqa X;
-    public final /* synthetic */ a34 Y;
+public final /* synthetic */ class g24 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ Object d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public g24(a34 a34Var) {
-        super(100, true);
-        this.Y = a34Var;
-        this.X = new jqa();
-        this.O = new cr1(this, (byte) 5);
+    public /* synthetic */ g24(Object obj, float f, int i, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = f;
+        this.c = i;
     }
 
-    @Override // b84
-    public final jqa B1(int i) {
-        ArrayList<TLRPC.DocumentAttribute> arrayList;
-        TLRPC.Document document;
-        a34 a34Var = this.Y;
-        f24 f24Var = a34Var.k0;
-        xa9 adapter = a34Var.i0.getAdapter();
-        f24 f24Var2 = a34Var.o0;
-        TLRPC.Document document2 = null;
-        r4 = null;
-        ArrayList<TLRPC.DocumentAttribute> arrayList2 = null;
-        if (adapter != f24Var2) {
-            if (f24Var.y.isEmpty()) {
-                arrayList = null;
-                return D1(document2, arrayList);
-            }
-            TLRPC.BotInlineResult botInlineResult = (TLRPC.BotInlineResult) f24Var.y.get(i);
-            document = botInlineResult.document;
-            if (document != null) {
-                arrayList2 = document.attributes;
-            } else {
-                TLRPC.WebDocument webDocument = botInlineResult.content;
-                if (webDocument != null) {
-                    arrayList2 = webDocument.attributes;
-                } else {
-                    TLRPC.WebDocument webDocument2 = botInlineResult.thumb;
-                    if (webDocument2 != null) {
-                        arrayList2 = webDocument2.attributes;
-                    }
-                }
-            }
-            arrayList = arrayList2;
-            document2 = document;
-            return D1(document2, arrayList);
-        }
-        int i2 = f24Var2.I;
-        if (i <= i2) {
-            if (i == i2) {
-                return null;
-            }
-            document2 = (TLRPC.Document) a34Var.j1.get(i);
-            arrayList = document2.attributes;
-            return D1(document2, arrayList);
-        }
-        TLRPC.BotInlineResult botInlineResult2 = (TLRPC.BotInlineResult) f24Var2.y.get((i - i2) - 1);
-        document = botInlineResult2.document;
-        if (document != null) {
-            arrayList2 = document.attributes;
-        } else {
-            TLRPC.WebDocument webDocument3 = botInlineResult2.content;
-            if (webDocument3 != null) {
-                arrayList2 = webDocument3.attributes;
-            } else {
-                TLRPC.WebDocument webDocument4 = botInlineResult2.thumb;
-                if (webDocument4 != null) {
-                    arrayList2 = webDocument4.attributes;
-                }
-            }
-        }
-        arrayList = arrayList2;
-        document2 = document;
-        return D1(document2, arrayList);
-    }
-
-    public final jqa D1(TLRPC.Document document, List list) {
-        TLRPC.PhotoSize x;
-        int i;
-        int i2;
-        jqa jqaVar = this.X;
-        jqaVar.b = 100.0f;
-        jqaVar.a = 100.0f;
-        if (document != null && (x = zc4.x(document.thumbs, 90, false, null, false)) != null && (i = x.w) != 0 && (i2 = x.h) != 0) {
-            jqaVar.a = i;
-            jqaVar.b = i2;
-        }
-        if (list != null) {
-            for (int i3 = 0; i3 < list.size(); i3++) {
-                TLRPC.DocumentAttribute documentAttribute = (TLRPC.DocumentAttribute) list.get(i3);
-                if ((documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute instanceof TLRPC.TL_documentAttributeVideo)) {
-                    jqaVar.a = documentAttribute.w;
-                    jqaVar.b = documentAttribute.h;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        float f = this.b;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                x34 x34Var = ((h24) obj).G;
+                try {
+                    d86 d86Var = new d86(x34Var.Q.getContext(), 0, f);
+                    d86Var.a = i;
+                    x34Var.R.v0(d86Var);
                     break;
+                } catch (Exception e) {
+                    ae4.g(e, true);
+                    return;
                 }
-            }
+            default:
+                h6a h6aVar = (h6a) obj;
+                try {
+                    d86 d86Var2 = new d86(h6aVar.i0.getContext(), 0, f);
+                    d86Var2.a = i;
+                    h6aVar.s0.v0(d86Var2);
+                    break;
+                } catch (Exception e2) {
+                    ae4.g(e2, true);
+                }
         }
-        return jqaVar;
-    }
-
-    @Override // fb9
-    public final int z() {
-        a34 a34Var = this.Y;
-        xa9 adapter = a34Var.i0.getAdapter();
-        f24 f24Var = a34Var.k0;
-        if (adapter == f24Var && f24Var.y.isEmpty()) {
-            return 0;
-        }
-        return A() - 1;
     }
 }

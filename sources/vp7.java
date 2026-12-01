@@ -1,17 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class vp7 extends p89 {
-    public static final vp7 c;
+import android.content.Context;
+import android.view.MotionEvent;
 
-    static {
-        vp7 vp7Var = new vp7();
-        c = vp7Var;
-        vp7Var.setStackTrace(p89.b);
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class vp7 extends ub4 {
+    public final /* synthetic */ int F;
+    public final /* synthetic */ mn0 G;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vp7(mn0 mn0Var, Context context, cq7 cq7Var, ysb ysbVar, zh7 zh7Var, int i) {
+        super(context, cq7Var, ysbVar, zh7Var);
+        this.G = mn0Var;
+        this.F = i;
     }
 
-    public static vp7 a() {
-        return p89.a ? new vp7() : c;
+    @Override // ub4, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return !((gq7) this.G.c).y0(this.F) && super.onInterceptTouchEvent(motionEvent);
     }
 }

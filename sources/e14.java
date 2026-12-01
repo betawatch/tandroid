@@ -1,45 +1,57 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
-import j$.util.Objects;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class e14 extends z24 {
-    public final /* synthetic */ a34 d;
+public final /* synthetic */ class e14 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ r34 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public e14(a34 a34Var) {
-        super(a34Var, 1);
-        this.d = a34Var;
+    public /* synthetic */ e14(r34 r34Var, byte b) {
+        this.a = b;
+        this.b = r34Var;
     }
 
-    @Override // z24, kb9
-    public final void a(RecyclerView recyclerView, int i) {
-        if (i == 0) {
-            this.d.g0 = false;
-        }
-        super.a(recyclerView, i);
-    }
-
-    @Override // z24, kb9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        a34 a34Var = this.d;
-        b14 b14Var = a34Var.R;
-        a34Var.U(b14Var.H0());
-        super.b(recyclerView, i, i2);
-        a24 a24Var = a34Var.T;
-        if (a24Var == null || a34Var.Q.getAdapter() != a24Var) {
-            return;
-        }
-        a24 a24Var2 = a24Var.y.a;
-        if (a24Var2.G.W.G || a24Var2.F) {
-            return;
-        }
-        if (b14Var.M0() + 20 > a24Var.b()) {
-            z14 z14Var = a24Var.y;
-            Objects.requireNonNull(z14Var);
-            hl.d3(new xw3(z14Var, (byte) 5));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        r34 r34Var = this.b;
+        byte b2 = 0;
+        switch (b) {
+            case 0:
+                j14 j14Var = r34Var.x.R.H0;
+                if (!j14Var.G) {
+                    j14Var.d(true);
+                    Utilities.B(new e14(r34Var, (byte) 1), new q34(r34Var, b2));
+                    break;
+                }
+                break;
+            default:
+                ArrayList arrayList = r34Var.r;
+                ArrayList arrayList2 = r34Var.h;
+                s34 s34Var = r34Var.x;
+                x34 x34Var = s34Var.R;
+                if (s34Var.N == r34Var.b) {
+                    arrayList2.remove(arrayList);
+                    s34Var.F = r34Var.c;
+                    s34Var.G = r34Var.d;
+                    s34Var.H = r34Var.e;
+                    s34Var.I = r34Var.f;
+                    s34Var.J = arrayList2;
+                    s34Var.K = r34Var.n;
+                    s34Var.L = new ArrayList(arrayList);
+                    x34Var.H0.d(false);
+                    bc9 adapter = x34Var.E0.getAdapter();
+                    s34 s34Var2 = x34Var.A0;
+                    if (adapter != s34Var2) {
+                        x34Var.E0.setAdapter(s34Var2);
+                    }
+                    s34Var.f();
+                    break;
+                }
+                break;
         }
     }
 }

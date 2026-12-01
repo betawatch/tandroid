@@ -1,37 +1,53 @@
 // default package
 
-import android.content.DialogInterface;
 import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class lj0 implements DialogInterface.OnClickListener {
-    public final /* synthetic */ byte a = 1;
-    public final Object b;
+public final class lj0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final WeakReference b;
 
-    public lj0(mj0 mj0Var) {
-        this.b = new WeakReference(mj0Var);
-    }
-
-    @Override // android.content.DialogInterface.OnClickListener
-    public final void onClick(DialogInterface dialogInterface, int i) {
-        byte b = this.a;
-        Object obj = this.b;
+    public lj0(xj0 xj0Var, byte b) {
+        this.a = b;
         switch (b) {
-            case 0:
-                WeakReference weakReference = (WeakReference) obj;
-                if (weakReference.get() != null) {
-                    ((mj0) weakReference.get()).e(true);
-                    break;
-                }
+            case 2:
+                this.b = new WeakReference(xj0Var);
                 break;
             default:
-                ((ej4) obj).D0.e(true);
+                this.b = new WeakReference(xj0Var);
                 break;
         }
     }
 
-    public lj0(ej4 ej4Var) {
-        this.b = ej4Var;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        WeakReference weakReference = this.b;
+        switch (b) {
+            case 0:
+                if (weakReference.get() != null) {
+                    ((mj0) weakReference.get()).Y();
+                    break;
+                }
+                break;
+            case 1:
+                if (weakReference.get() != null) {
+                    ((xj0) weakReference.get()).n = false;
+                    break;
+                }
+                break;
+            default:
+                if (weakReference.get() != null) {
+                    ((xj0) weakReference.get()).o = false;
+                    break;
+                }
+                break;
+        }
+    }
+
+    public lj0(mj0 mj0Var) {
+        this.a = (byte) 0;
+        this.b = new WeakReference(mj0Var);
     }
 }

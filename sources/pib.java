@@ -1,13 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import android.os.AsyncTask;
+import java.util.Locale;
+import org.telegram.ui.p;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public interface pib {
-    fib e(int i, int i2, byte[] bArr);
+public final class pib extends AsyncTask {
+    public final /* synthetic */ String a;
+    public final /* synthetic */ nd1 b;
+    public final /* synthetic */ fo3 c;
+    public final /* synthetic */ wm8 d;
 
-    void l(byte[] bArr, int i, int i2, oib oibVar, xt2 xt2Var);
+    public pib(wm8 wm8Var, String str, nd1 nd1Var, fo3 fo3Var) {
+        this.d = wm8Var;
+        this.a = str;
+        this.b = nd1Var;
+        this.c = fo3Var;
+    }
 
-    int r();
+    @Override // android.os.AsyncTask
+    public final Object doInBackground(Object[] objArr) {
+        wm8 wm8Var = this.d;
+        try {
+            gs9 c = sib.c(e5f.a(this.b), new pu2(this.a));
+            Object obj = wm8Var.b;
+            return new qib(c, null);
+        } catch (tib e) {
+            Object obj2 = wm8Var.b;
+            return new qib(null, e);
+        }
+    }
 
-    void reset();
+    @Override // android.os.AsyncTask
+    public final void onPostExecute(Object obj) {
+        qib qibVar = (qib) obj;
+        Object obj2 = this.d.b;
+        gs9 gs9Var = qibVar.a;
+        fo3 fo3Var = this.c;
+        if (gs9Var != null) {
+            p pVar = (p) fo3Var.b;
+            if (pVar.R0) {
+                return;
+            }
+            pVar.x0 = String.format(Locale.US, "{\"type\":\"%1$s\", \"id\":\"%2$s\"}", (String) gs9Var.c, (String) gs9Var.b);
+            gl.d3(new a78(fo3Var, (byte) 0));
+            return;
+        }
+        tib tibVar = qibVar.b;
+        if (tibVar != null) {
+            fo3Var.L(tibVar);
+        } else {
+            fo3Var.L(new RuntimeException("Somehow got neither a token response or an error response"));
+        }
+    }
 }

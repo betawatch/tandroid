@@ -1,262 +1,573 @@
 // default package
 
-import java.nio.charset.Charset;
+import android.content.SharedPreferences;
+import android.util.Base64;
+import android.util.LongSparseArray;
 import java.util.Arrays;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class bgc {
-    public final /* synthetic */ byte a;
+public final class bgc extends bg0 {
+    public static int t0;
+    public static volatile bgc[] u0 = new bgc[4];
+    public int E;
+    public int F;
+    public int G;
+    public int H;
+    public boolean I;
+    public boolean J;
+    public int K;
+    public int L;
+    public long M;
+    public long N;
+    public long O;
+    public long P;
+    public boolean Q;
+    public int R;
+    public int S;
+    public boolean T;
+    public boolean U;
+    public boolean V;
+    public boolean W;
+    public boolean X;
+    public boolean Y;
+    public int Z;
+    public final Object a;
+    public TLRPC.TL_help_termsOfService a0;
+    public volatile boolean b;
+    public long b0;
+    public TLRPC.User c;
+    public String c0;
+    public boolean d;
+    public String d0;
+    public int e;
+    public String e0;
+    public int f;
+    public String f0;
+    public long g0;
+    public int h;
+    public long h0;
+    public long i0;
+    public long j0;
+    public volatile byte[] k0;
+    public volatile byte[] l0;
+    public volatile long m0;
+    public long n;
+    public LongSparseArray n0;
+    public LongSparseArray o0;
+    public LongSparseArray p0;
+    public int q0;
+    public int r;
+    public boolean r0;
+    public int s;
+    public long s0;
+    public boolean w;
+    public boolean x;
+    public TL_account.tmpPassword y;
 
-    public /* synthetic */ bgc(byte b) {
-        this.a = b;
+    public bgc(int i) {
+        super(i);
+        this.a = new Object();
+        this.e = -210000;
+        this.f = -1;
+        this.x = true;
+        this.K = -1;
+        this.L = -1;
+        this.M = -1L;
+        this.N = -1L;
+        this.O = -1L;
+        this.P = -1L;
+        this.V = true;
+        this.W = true;
+        this.q0 = 0;
+        this.r0 = false;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:21:0x0049  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final String a(int i, int i2, byte[] bArr) {
-        switch (this.a) {
-            case 0:
-                if ((i | i2 | ((bArr.length - i) - i2)) < 0) {
-                    throw new ArrayIndexOutOfBoundsException(String.format("buffer length=%d, index=%d, size=%d", Integer.valueOf(bArr.length), Integer.valueOf(i), Integer.valueOf(i2)));
+    public static int c() {
+        int i = 0;
+        for (int i2 = 0; i2 < 4; i2++) {
+            if (h(k5.a(i2).a).o()) {
+                i++;
+            }
+        }
+        return i;
+    }
+
+    public static bgc h(int i) {
+        bgc bgcVar;
+        bgc bgcVar2 = u0[i];
+        if (bgcVar2 != null) {
+            return bgcVar2;
+        }
+        synchronized (bgc.class) {
+            bgcVar = u0[i];
+            if (bgcVar == null) {
+                bgc[] bgcVarArr = u0;
+                bgc bgcVar3 = new bgc(i);
+                bgcVarArr[i] = bgcVar3;
+                bgcVar = bgcVar3;
+            }
+        }
+        return bgcVar;
+    }
+
+    public static int k() {
+        int i = -1;
+        while (i < 4) {
+            int i2 = i < 0 ? t0 : i;
+            if (h(i2).o() && !ConnectionsManager.getInstance(i2).isTestBackend()) {
+                return i2;
+            }
+            i++;
+        }
+        return t0;
+    }
+
+    public static boolean n() {
+        for (int i = 0; i < 4; i++) {
+            if (h(k5.a(i).a).o() && h(k5.a(i).a).getUserConfig().p()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static boolean q(int i) {
+        return i >= 0 && i < 4 && h(i).o();
+    }
+
+    public final void a(TLRPC.User user, final TLRPC.User user2) {
+        if (user != null && user2 != null && user.premium != user2.premium) {
+            final byte b = 0;
+            gl.d3(new Runnable(this) { // from class: zfc
+                public final /* synthetic */ bgc b;
+
+                {
+                    this.b = this;
                 }
-                int i3 = i + i2;
-                char[] cArr = new char[i2];
-                int i4 = 0;
-                while (i < i3) {
-                    byte b = bArr[i];
-                    if (b < 0) {
-                        while (i < i3) {
-                            int i5 = i + 1;
-                            byte b2 = bArr[i];
-                            if (b2 >= 0) {
-                                int i6 = i4 + 1;
-                                cArr[i4] = (char) b2;
-                                while (i5 < i3) {
-                                    byte b3 = bArr[i5];
-                                    if (b3 >= 0) {
-                                        i5++;
-                                        cArr[i6] = (char) b3;
-                                        i6++;
-                                    } else {
-                                        i4 = i6;
-                                        i = i5;
-                                    }
-                                }
-                                i4 = i6;
-                                i = i5;
-                            } else if (b2 < -32) {
-                                if (i5 >= i3) {
-                                    throw eu5.a();
-                                }
-                                i += 2;
-                                byte b4 = bArr[i5];
-                                int i7 = i4 + 1;
-                                if (b2 < -62 || x6f.a(b4)) {
-                                    throw eu5.a();
-                                }
-                                cArr[i4] = (char) (((b2 & 31) << 6) | (b4 & 63));
-                                i4 = i7;
-                            } else if (b2 < -16) {
-                                if (i5 >= i3 - 1) {
-                                    throw eu5.a();
-                                }
-                                int i8 = i + 2;
-                                byte b5 = bArr[i5];
-                                i += 3;
-                                byte b6 = bArr[i8];
-                                int i9 = i4 + 1;
-                                if (x6f.a(b5) || ((b2 == -32 && b5 < -96) || ((b2 == -19 && b5 >= -96) || x6f.a(b6)))) {
-                                    throw eu5.a();
-                                }
-                                cArr[i4] = (char) (((b2 & 15) << 12) | ((b5 & 63) << 6) | (b6 & 63));
-                                i4 = i9;
-                            } else {
-                                if (i5 >= i3 - 2) {
-                                    throw eu5.a();
-                                }
-                                byte b7 = bArr[i5];
-                                int i10 = i + 3;
-                                byte b8 = bArr[i + 2];
-                                i += 4;
-                                byte b9 = bArr[i10];
-                                int i11 = i4 + 1;
-                                if (x6f.a(b7) || (((b7 + 112) + (b2 << 28)) >> 30) != 0 || x6f.a(b8) || x6f.a(b9)) {
-                                    throw eu5.a();
-                                }
-                                int i12 = ((b2 & 7) << 18) | ((b7 & 63) << 12) | ((b8 & 63) << 6) | (b9 & 63);
-                                cArr[i4] = (char) ((i12 >>> 10) + 55232);
-                                cArr[i11] = (char) ((i12 & 1023) + 56320);
-                                i4 += 2;
-                            }
-                        }
-                        return new String(cArr, 0, i4);
+
+                @Override // java.lang.Runnable
+                public final void run() {
+                    byte b2 = b;
+                    TLRPC.User user3 = user2;
+                    bgc bgcVar = this.b;
+                    switch (b2) {
+                        case 0:
+                            bgcVar.getMessagesController().A5(user3.premium);
+                            nr7.f(bgcVar.currentAccount).k(nr7.i5, new Object[0]);
+                            nr7.e().k(nr7.k5, new Object[0]);
+                            bgcVar.getMediaDataController().U0(false);
+                            bgcVar.getMediaDataController().V0(false, null);
+                            dbb O1 = bgcVar.getMessagesController().O1();
+                            O1.R = false;
+                            O1.S = null;
+                            break;
+                        default:
+                            bgcVar.getMessagesController().A5(user3.premium);
+                            nr7.f(bgcVar.currentAccount).k(nr7.i5, new Object[0]);
+                            bgcVar.getMediaDataController().U0(true);
+                            break;
                     }
-                    i++;
-                    cArr[i4] = (char) b;
-                    i4++;
                 }
-                while (i < i3) {
+            });
+        } else if (user == null) {
+            final byte b2 = 1;
+            gl.d3(new Runnable(this) { // from class: zfc
+                public final /* synthetic */ bgc b;
+
+                {
+                    this.b = this;
                 }
-                return new String(cArr, 0, i4);
-            default:
-                Charset charset = st5.a;
-                String str = new String(bArr, i, i2, charset);
-                if (str.indexOf(65533) < 0 || Arrays.equals(str.getBytes(charset), Arrays.copyOfRange(bArr, i, i2 + i))) {
-                    return str;
+
+                @Override // java.lang.Runnable
+                public final void run() {
+                    byte b22 = b2;
+                    TLRPC.User user3 = user2;
+                    bgc bgcVar = this.b;
+                    switch (b22) {
+                        case 0:
+                            bgcVar.getMessagesController().A5(user3.premium);
+                            nr7.f(bgcVar.currentAccount).k(nr7.i5, new Object[0]);
+                            nr7.e().k(nr7.k5, new Object[0]);
+                            bgcVar.getMediaDataController().U0(false);
+                            bgcVar.getMediaDataController().V0(false, null);
+                            dbb O1 = bgcVar.getMessagesController().O1();
+                            O1.R = false;
+                            O1.S = null;
+                            break;
+                        default:
+                            bgcVar.getMessagesController().A5(user3.premium);
+                            nr7.f(bgcVar.currentAccount).k(nr7.i5, new Object[0]);
+                            bgcVar.getMediaDataController().U0(true);
+                            break;
+                    }
                 }
-                throw eu5.a();
+            });
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:79:0x017f  */
-    /* JADX WARN: Removed duplicated region for block: B:81:0x0183  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int b(String str, byte[] bArr, int i, int i2) {
-        int i3;
-        char charAt;
-        int i4;
-        int i5;
-        char charAt2;
-        char c = 2048;
-        char c2 = 128;
-        char c3 = 55296;
-        switch (this.a) {
-            case 0:
-                int length = str.length();
-                int i6 = i2 + i;
-                int i7 = 0;
-                while (i7 < length) {
-                    int i8 = i7 + i;
-                    if (i8 < i6 && (charAt = str.charAt(i7)) < 128) {
-                        bArr[i8] = (byte) charAt;
-                        i7++;
-                    }
-                    if (i7 != length) {
-                        return i + length;
-                    }
-                    int i9 = i + i7;
-                    while (i7 < length) {
-                        char charAt3 = str.charAt(i7);
-                        if (charAt3 < 128 && i9 < i6) {
-                            bArr[i9] = (byte) charAt3;
-                            i9++;
-                        } else if (charAt3 < 2048 && i9 <= i6 - 2) {
-                            int i10 = i9 + 1;
-                            bArr[i9] = (byte) ((charAt3 >>> 6) | 960);
-                            i9 += 2;
-                            bArr[i10] = (byte) ((charAt3 & '?') | 128);
-                        } else {
-                            if ((charAt3 >= 55296 && 57343 >= charAt3) || i9 > i6 - 3) {
-                                if (i9 > i6 - 4) {
-                                    if (55296 <= charAt3 && charAt3 <= 57343 && ((i3 = i7 + 1) == str.length() || !Character.isSurrogatePair(charAt3, str.charAt(i3)))) {
-                                        throw new cgc(i7, length);
-                                    }
-                                    p4d.m(charAt3, i9);
-                                    return 0;
-                                }
-                                int i11 = i7 + 1;
-                                if (i11 != str.length()) {
-                                    char charAt4 = str.charAt(i11);
-                                    if (Character.isSurrogatePair(charAt3, charAt4)) {
-                                        int codePoint = Character.toCodePoint(charAt3, charAt4);
-                                        bArr[i9] = (byte) ((codePoint >>> 18) | lq7.O3);
-                                        bArr[i9 + 1] = (byte) (((codePoint >>> 12) & 63) | 128);
-                                        int i12 = i9 + 3;
-                                        bArr[i9 + 2] = (byte) (((codePoint >>> 6) & 63) | 128);
-                                        i9 += 4;
-                                        bArr[i12] = (byte) ((codePoint & 63) | 128);
-                                        i7 = i11;
-                                    } else {
-                                        i7 = i11;
-                                    }
-                                }
-                                throw new cgc(i7 - 1, length);
-                            }
-                            bArr[i9] = (byte) ((charAt3 >>> '\f') | 480);
-                            int i13 = i9 + 2;
-                            bArr[i9 + 1] = (byte) (((charAt3 >>> 6) & 63) | 128);
-                            i9 += 3;
-                            bArr[i13] = (byte) ((charAt3 & '?') | 128);
-                        }
-                        i7++;
-                    }
-                    return i9;
-                }
-                if (i7 != length) {
-                }
+    public final void b() {
+        j().edit().clear().apply();
+        this.R = 0;
+        this.S = 0;
+        this.c = null;
+        this.n = 0L;
+        this.d = false;
+        this.h = 0;
+        this.e = -210000;
+        this.f = -1;
+        this.T = false;
+        this.U = false;
+        this.K = -1;
+        this.L = -1;
+        this.M = -1L;
+        this.N = -1L;
+        this.O = -1L;
+        this.P = -1L;
+        this.E = 0;
+        this.F = 0;
+        this.G = 0;
+        this.H = 0;
+        this.w = false;
+        this.I = true;
+        this.V = true;
+        this.X = false;
+        this.W = true;
+        this.x = true;
+        this.J = true;
+        this.a0 = null;
+        this.Q = false;
+        this.Y = false;
+        this.Z = (int) (System.currentTimeMillis() / 1000);
+        this.r = ((int) (System.currentTimeMillis() / 1000)) - 82800;
+        this.s = ((int) (System.currentTimeMillis() / 1000)) - 90000;
+        t();
+        int i = 0;
+        while (true) {
+            if (i >= 4) {
+                vja.y = false;
+                vja.w = false;
+                vja.q = 0;
+                vja.s = 0L;
+                vja.t = 0L;
+                vja.u = 0;
+                vja.r = "";
+                vja.v = new byte[0];
+                vja.x = 3600;
+                vja.A = 0;
+                vja.C = true;
+                vja.d0 = true;
+                vja.B = false;
+                vja.z = false;
+                vja.I = 0;
+                vja.J = 0;
+                vja.K = 0L;
+                vja.L = 0;
+                vja.M = 0L;
+                vja.N = 0;
+                vja.O = false;
+                vja.P = false;
+                vja.Y0 = 3;
+                vja.Z0 = 3;
+                vja.a1 = 3;
+                vja.b0 = 2;
+                vja.R = 0;
+                vja.x();
                 break;
-            default:
-                long j = i;
-                long j2 = i2 + j;
-                int length2 = str.length();
-                if (length2 > i2 || bArr.length - i2 < i) {
-                    throw new ArrayIndexOutOfBoundsException("Failed writing " + str.charAt(length2 - 1) + " at index " + (i + i2));
+            }
+            if (h(k5.a(i).a).o()) {
+                break;
+            } else {
+                i++;
+            }
+        }
+        u(true);
+    }
+
+    public final String d() {
+        String str;
+        synchronized (this.a) {
+            TLRPC.User user = this.c;
+            if (user == null || (str = user.phone) == null) {
+                str = "";
+            }
+        }
+        return str;
+    }
+
+    public final long e() {
+        long j;
+        synchronized (this.a) {
+            TLRPC.User user = this.c;
+            j = user != null ? user.id : 0L;
+        }
+        return j;
+    }
+
+    public final TLRPC.User f() {
+        TLRPC.User user;
+        synchronized (this.a) {
+            user = this.c;
+        }
+        return user;
+    }
+
+    public final long[] g(int i) {
+        SharedPreferences j = j();
+        StringBuilder sb = new StringBuilder("2dialogsLoadOffsetId");
+        sb.append(i == 0 ? "" : Integer.valueOf(i));
+        int i2 = j.getInt(sb.toString(), this.J ? 0 : -1);
+        StringBuilder sb2 = new StringBuilder("2dialogsLoadOffsetDate");
+        sb2.append(i == 0 ? "" : Integer.valueOf(i));
+        int i3 = j.getInt(sb2.toString(), this.J ? 0 : -1);
+        StringBuilder sb3 = new StringBuilder("2dialogsLoadOffsetUserId");
+        sb3.append(i == 0 ? "" : Integer.valueOf(i));
+        long b1 = gl.b1(j, sb3.toString(), this.J ? 0L : -1L);
+        StringBuilder sb4 = new StringBuilder("2dialogsLoadOffsetChatId");
+        sb4.append(i == 0 ? "" : Integer.valueOf(i));
+        long b12 = gl.b1(j, sb4.toString(), this.J ? 0L : -1L);
+        StringBuilder sb5 = new StringBuilder("2dialogsLoadOffsetChannelId");
+        sb5.append(i == 0 ? "" : Integer.valueOf(i));
+        long b13 = gl.b1(j, sb5.toString(), this.J ? 0L : -1L);
+        StringBuilder sb6 = new StringBuilder("2dialogsLoadOffsetAccess");
+        sb6.append(i != 0 ? Integer.valueOf(i) : "");
+        return new long[]{i2, i3, b1, b12, b13, j.getLong(sb6.toString(), this.J ? 0L : -1L)};
+    }
+
+    public final int i() {
+        int i;
+        synchronized (this.a) {
+            i = this.e;
+            this.e = i - 1;
+        }
+        return i;
+    }
+
+    public final SharedPreferences j() {
+        if (this.currentAccount == 0) {
+            return a.b.getSharedPreferences("userconfing", 0);
+        }
+        return pp1.k(new StringBuilder("userconfig"), this.currentAccount, a.b, 0);
+    }
+
+    public final LongSparseArray l(int i) {
+        if (i == 1) {
+            LongSparseArray longSparseArray = this.n0;
+            if (longSparseArray != null) {
+                return longSparseArray;
+            }
+            LongSparseArray c = b4f.c(a.b.getSharedPreferences("users_save_gallery_exceptions_" + this.currentAccount, 0));
+            this.n0 = c;
+            return c;
+        }
+        if (i == 2) {
+            LongSparseArray longSparseArray2 = this.p0;
+            if (longSparseArray2 != null) {
+                return longSparseArray2;
+            }
+            LongSparseArray c2 = b4f.c(a.b.getSharedPreferences("groups_save_gallery_exceptions_" + this.currentAccount, 0));
+            this.p0 = c2;
+            return c2;
+        }
+        if (i != 4) {
+            return null;
+        }
+        LongSparseArray longSparseArray3 = this.o0;
+        if (longSparseArray3 != null) {
+            return longSparseArray3;
+        }
+        LongSparseArray c3 = b4f.c(a.b.getSharedPreferences("channels_save_gallery_exceptions_" + this.currentAccount, 0));
+        this.o0 = c3;
+        return c3;
+    }
+
+    public final int m(int i) {
+        SharedPreferences j = j();
+        StringBuilder sb = new StringBuilder("2totalDialogsLoadCount");
+        sb.append(i == 0 ? "" : Integer.valueOf(i));
+        return j.getInt(sb.toString(), 0);
+    }
+
+    public final boolean o() {
+        boolean z;
+        synchronized (this.a) {
+            z = this.c != null;
+        }
+        return z;
+    }
+
+    public final boolean p() {
+        TLRPC.User user = this.c;
+        if (user == null) {
+            return false;
+        }
+        return user.premium;
+    }
+
+    public final void r() {
+        byte[] decode;
+        byte[] decode2;
+        byte[] decode3;
+        synchronized (this.a) {
+            if (this.b) {
+                return;
+            }
+            SharedPreferences j = j();
+            if (this.currentAccount == 0) {
+                t0 = j.getInt("selectedAccount", 0);
+            }
+            this.d = j.getBoolean("registeredForPush", false);
+            this.e = j.getInt("lastSendMessageId", -210000);
+            this.h = j.getInt("contactsSavedCount", 0);
+            this.f = j.getInt("lastBroadcastId", -1);
+            this.r = j.getInt("lastContactsSyncTime", ((int) (System.currentTimeMillis() / 1000)) - 82800);
+            this.s = j.getInt("lastHintsSyncTime", ((int) (System.currentTimeMillis() / 1000)) - 90000);
+            this.w = j.getBoolean("draftsLoaded", false);
+            this.x = j.getBoolean("unreadDialogsLoaded", false);
+            this.I = j.getBoolean("contactsReimported", false);
+            this.E = j.getInt("ratingLoadTime", 0);
+            this.F = j.getInt("botRatingLoadTime", 0);
+            this.G = j.getInt("botGuestRatingLoadTime", 0);
+            this.H = j.getInt("webappRatingLoadTime", 0);
+            this.Z = j.getInt("loginTime", this.currentAccount);
+            this.V = j.getBoolean("syncContacts", true);
+            this.X = j.getBoolean("showCallsTab", false);
+            this.W = j.getBoolean("suggestContacts", true);
+            this.Y = j.getBoolean("hasSecureData", false);
+            this.T = j.getBoolean("notificationsSettingsLoaded4", false);
+            this.U = j.getBoolean("notificationsSignUpSettingsLoaded", false);
+            this.b0 = j.getLong("autoDownloadConfigLoadTime", 0L);
+            this.J = j.contains("2dialogsLoadOffsetId") || j.getBoolean("hasValidDialogLoadIds", false);
+            this.R = j.getInt("sharingMyLocationUntil", 0);
+            this.S = j.getInt("lastMyLocationShareTime", 0);
+            this.Q = j.getBoolean("filtersLoaded", false);
+            this.c0 = j.getString("premiumGiftsStickerPack", null);
+            this.g0 = j.getLong("lastUpdatedPremiumGiftsStickerPack", 0L);
+            this.e0 = j.getString("genericAnimationsStickerPack", null);
+            this.i0 = j.getLong("lastUpdatedGenericAnimations", 0L);
+            try {
+                String string = j.getString("terms", null);
+                if (string != null && (decode3 = Base64.decode(string, 0)) != null) {
+                    SerializedData serializedData = new SerializedData(decode3);
+                    this.a0 = TLRPC.TL_help_termsOfService.TLdeserialize(serializedData, serializedData.readInt32(false), false);
+                    serializedData.cleanup();
                 }
-                int i14 = 0;
-                while (i14 < length2 && (charAt2 = str.charAt(i14)) < 128) {
-                    bec.j(bArr, j, (byte) charAt2);
-                    i14++;
-                    j++;
-                }
-                if (i14 != length2) {
-                    while (i14 < length2) {
-                        char charAt5 = str.charAt(i14);
-                        if (charAt5 >= c2 || j >= j2) {
-                            if (charAt5 >= c || j > j2 - 2) {
-                                i4 = i14;
-                                if ((charAt5 >= c3 && 57343 >= charAt5) || j > j2 - 3) {
-                                    if (j > j2 - 4) {
-                                        if (55296 <= charAt5 && charAt5 <= 57343 && ((i5 = i4 + 1) == length2 || !Character.isSurrogatePair(charAt5, str.charAt(i5)))) {
-                                            throw new cgc(i4, length2);
-                                        }
-                                        throw new ArrayIndexOutOfBoundsException("Failed writing " + charAt5 + " at index " + j);
-                                    }
-                                    i14 = i4 + 1;
-                                    if (i14 != length2) {
-                                        char charAt6 = str.charAt(i14);
-                                        if (Character.isSurrogatePair(charAt5, charAt6)) {
-                                            int codePoint2 = Character.toCodePoint(charAt5, charAt6);
-                                            bec.j(bArr, j, (byte) ((codePoint2 >>> 18) | lq7.O3));
-                                            bec.j(bArr, j + 1, (byte) (((codePoint2 >>> 12) & 63) | 128));
-                                            long j3 = j + 3;
-                                            bec.j(bArr, j + 2, (byte) (((codePoint2 >>> 6) & 63) | 128));
-                                            j += 4;
-                                            bec.j(bArr, j3, (byte) ((codePoint2 & 63) | 128));
-                                        }
-                                    } else {
-                                        i14 = i4;
-                                    }
-                                    throw new cgc(i14 - 1, length2);
-                                }
-                                bec.j(bArr, j, (byte) ((charAt5 >>> '\f') | 480));
-                                long j4 = j + 2;
-                                bec.j(bArr, j + 1, (byte) (((charAt5 >>> 6) & 63) | c2));
-                                j += 3;
-                                bec.j(bArr, j4, (byte) ((charAt5 & '?') | 128));
-                            } else {
-                                i4 = i14;
-                                long j5 = j + 1;
-                                bec.j(bArr, j, (byte) ((charAt5 >>> 6) | 960));
-                                j += 2;
-                                bec.j(bArr, j5, (byte) ((charAt5 & '?') | c2));
-                            }
-                            i14 = i4;
-                        } else {
-                            bec.j(bArr, j, (byte) charAt5);
-                            j++;
-                        }
-                        i14++;
-                        c = 2048;
-                        c2 = 128;
-                        c3 = 55296;
-                    }
-                }
-                return (int) j;
+            } catch (Exception e) {
+                ae4.g(e, true);
+            }
+            int i = j.getInt("6migrateOffsetId", 0);
+            this.K = i;
+            if (i != -1) {
+                this.L = j.getInt("6migrateOffsetDate", 0);
+                this.M = gl.b1(j, "6migrateOffsetUserId", 0L);
+                this.N = gl.b1(j, "6migrateOffsetChatId", 0L);
+                this.O = gl.b1(j, "6migrateOffsetChannelId", 0L);
+                this.P = j.getLong("6migrateOffsetAccess", 0L);
+            }
+            String string2 = j.getString("tmpPassword", null);
+            if (string2 != null && (decode2 = Base64.decode(string2, 0)) != null) {
+                SerializedData serializedData2 = new SerializedData(decode2);
+                this.y = TL_account.tmpPassword.TLdeserialize(serializedData2, serializedData2.readInt32(false), false);
+                serializedData2.cleanup();
+            }
+            String string3 = j.getString("user", null);
+            if (string3 != null && (decode = Base64.decode(string3, 0)) != null) {
+                SerializedData serializedData3 = new SerializedData(decode);
+                this.c = TLRPC.User.TLdeserialize(serializedData3, serializedData3.readInt32(false), false);
+                serializedData3.cleanup();
+            }
+            TLRPC.User user = this.c;
+            if (user != null) {
+                a(null, user);
+                this.n = this.c.id;
+            }
+            this.b = true;
+        }
+    }
+
+    public final void s() {
+        if (this.r0 || System.currentTimeMillis() - this.s0 < 60000) {
+            return;
+        }
+        this.r0 = true;
+        getConnectionsManager().sendRequest(new TLRPC.TL_messages_getDefaultHistoryTTL(), new ru9(this, (byte) 20));
+    }
+
+    public final void t() {
+        this.m0 = 0L;
+        if (this.k0 != null) {
+            Arrays.fill(this.k0, (byte) 0);
+            this.k0 = null;
+        }
+        if (this.l0 != null) {
+            Arrays.fill(this.l0, (byte) 0);
+            this.l0 = null;
+        }
+    }
+
+    public final void u(boolean z) {
+        nr7.f(this.currentAccount).d(new agc((byte) 0, this, z));
+    }
+
+    public final void v(TLRPC.User user) {
+        synchronized (this.a) {
+            TLRPC.User user2 = this.c;
+            this.c = user;
+            this.n = user.id;
+            a(user2, user);
+        }
+    }
+
+    public final void w(int i, int i2, int i3, long j, long j2, long j3, long j4) {
+        SharedPreferences.Editor edit = j().edit();
+        StringBuilder sb = new StringBuilder("2dialogsLoadOffsetId");
+        sb.append(i == 0 ? "" : Integer.valueOf(i));
+        edit.putInt(sb.toString(), i2);
+        StringBuilder sb2 = new StringBuilder("2dialogsLoadOffsetDate");
+        sb2.append(i == 0 ? "" : Integer.valueOf(i));
+        edit.putInt(sb2.toString(), i3);
+        StringBuilder sb3 = new StringBuilder("2dialogsLoadOffsetUserId");
+        sb3.append(i == 0 ? "" : Integer.valueOf(i));
+        edit.putLong(sb3.toString(), j);
+        StringBuilder sb4 = new StringBuilder("2dialogsLoadOffsetChatId");
+        sb4.append(i == 0 ? "" : Integer.valueOf(i));
+        edit.putLong(sb4.toString(), j2);
+        StringBuilder sb5 = new StringBuilder("2dialogsLoadOffsetChannelId");
+        sb5.append(i == 0 ? "" : Integer.valueOf(i));
+        edit.putLong(sb5.toString(), j3);
+        StringBuilder sb6 = new StringBuilder("2dialogsLoadOffsetAccess");
+        sb6.append(i != 0 ? Integer.valueOf(i) : "");
+        edit.putLong(sb6.toString(), j4);
+        edit.putBoolean("hasValidDialogLoadIds", true);
+        edit.commit();
+    }
+
+    public final void x(int i, boolean z) {
+        j().edit().putBoolean("2pinnedDialogsLoaded" + i, z).commit();
+    }
+
+    public final void y(int i, int i2) {
+        SharedPreferences.Editor edit = j().edit();
+        StringBuilder sb = new StringBuilder("2totalDialogsLoadCount");
+        sb.append(i == 0 ? "" : Integer.valueOf(i));
+        edit.putInt(sb.toString(), i2).commit();
+    }
+
+    public final void z(int i, LongSparseArray longSparseArray) {
+        if (i == 1) {
+            this.n0 = longSparseArray;
+            b4f.e(pp1.k(new StringBuilder("users_save_gallery_exceptions_"), this.currentAccount, a.b, 0), this.n0);
+        } else if (i == 2) {
+            this.p0 = longSparseArray;
+            b4f.e(pp1.k(new StringBuilder("groups_save_gallery_exceptions_"), this.currentAccount, a.b, 0), this.p0);
+        } else if (i == 4) {
+            this.o0 = longSparseArray;
+            b4f.e(pp1.k(new StringBuilder("channels_save_gallery_exceptions_"), this.currentAccount, a.b, 0), this.o0);
         }
     }
 }

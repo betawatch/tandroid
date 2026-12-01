@@ -1,60 +1,26 @@
 // default package
 
-import java.util.ArrayDeque;
-import java.util.concurrent.Executor;
-import java.util.concurrent.RejectedExecutionException;
-import java.util.logging.Logger;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class gca implements Executor {
-    public static final Logger f = Logger.getLogger(gca.class.getName());
-    public final Executor a;
-    public final ArrayDeque b = new ArrayDeque();
-    public int c = 1;
-    public long d = 0;
-    public final zt4 e = new zt4(this);
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class gca {
+    public String a;
+    public String b;
+    public boolean c;
+    public String d;
+    public boolean e;
+    public TLRPC.TL_inputStickerSetItem f;
+    public sjc g;
 
-    public gca(Executor executor) {
-        r0f.h(executor);
-        this.a = executor;
-    }
-
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        r0f.h(runnable);
-        synchronized (this.b) {
-            int i = this.c;
-            if (i == 4 || i == 3) {
-                this.b.add(runnable);
-                return;
-            }
-            long j = this.d;
-            gw9 gw9Var = new gw9(runnable, (byte) 1);
-            this.b.add(gw9Var);
-            this.c = 2;
-            try {
-                this.a.execute(this.e);
-                if (this.c == 2) {
-                    synchronized (this.b) {
-                        if (this.d == j && this.c == 2) {
-                            this.c = 3;
-                        }
-                    }
-                }
-            } catch (Error | RuntimeException e) {
-                synchronized (this.b) {
-                    int i2 = this.c;
-                    boolean z = (i2 == 1 || i2 == 2) && this.b.removeLastOccurrence(gw9Var);
-                    if (!(e instanceof RejectedExecutionException) || z) {
-                        throw e;
-                    }
-                }
-            }
-        }
-    }
-
-    public final String toString() {
-        return "SequentialExecutor@" + System.identityHashCode(this) + "{" + this.a + "}";
+    public final void a(int i, TLRPC.InputFile inputFile, Runnable runnable) {
+        TLRPC.TL_messages_uploadMedia tL_messages_uploadMedia = new TLRPC.TL_messages_uploadMedia();
+        tL_messages_uploadMedia.peer = new TLRPC.TL_inputPeerSelf();
+        TLRPC.TL_inputMediaUploadedDocument tL_inputMediaUploadedDocument = new TLRPC.TL_inputMediaUploadedDocument();
+        tL_messages_uploadMedia.media = tL_inputMediaUploadedDocument;
+        tL_inputMediaUploadedDocument.file = inputFile;
+        tL_inputMediaUploadedDocument.mime_type = this.d;
+        ConnectionsManager.getInstance(i).sendRequest(tL_messages_uploadMedia, new fca(this, runnable), 2);
     }
 }

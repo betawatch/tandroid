@@ -1,47 +1,43 @@
 // default package
 
-import android.os.Bundle;
-import org.json.JSONObject;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class d23 extends l13 {
-    public final String d;
+public final class d23 {
+    public final /* synthetic */ byte a;
+    public final String b;
+    public final String c;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public d23(String str) {
-        super(r0, r7, r2);
-        str.getClass();
-        try {
-            JSONObject jSONObject = new JSONObject(str).getJSONObject("user");
-            String string = jSONObject.getString("name");
-            String string2 = jSONObject.isNull("displayName") ? null : jSONObject.getString("displayName");
-            string.getClass();
-            j5 j5Var = new j5(string, string2, (byte) 1);
-            Bundle bundle = new Bundle();
-            bundle.putString("androidx.credentials.BUNDLE_KEY_SUBTYPE", "androidx.credentials.BUNDLE_VALUE_SUBTYPE_CREATE_PUBLIC_KEY_CREDENTIAL_REQUEST");
-            bundle.putString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON", str);
-            bundle.putByteArray("androidx.credentials.BUNDLE_KEY_CLIENT_DATA_HASH", null);
-            Bundle bundle2 = new Bundle();
-            bundle2.putString("androidx.credentials.BUNDLE_KEY_SUBTYPE", "androidx.credentials.BUNDLE_VALUE_SUBTYPE_CREATE_PUBLIC_KEY_CREDENTIAL_REQUEST");
-            bundle2.putString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON", str);
-            bundle2.putByteArray("androidx.credentials.BUNDLE_KEY_CLIENT_DATA_HASH", null);
-            this.d = str;
-            if (str.length() != 0) {
-                try {
-                    new JSONObject(str);
+    public d23(String str, String str2, byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                w1f.c(str.length() <= 23, "tag \"%s\" is longer than the %d character maximum", str, 23);
+                this.b = str;
+                this.c = (str2 == null || str2.length() <= 0) ? null : str2;
+                return;
+            default:
+                this.b = str;
+                this.c = str2;
+                if (str.length() > 0) {
                     return;
-                } catch (Exception unused) {
                 }
-            }
-            wd6.i("requestJson must not be empty, and must be a valid JSON");
-            throw null;
-        } catch (Exception unused2) {
-            wd6.i("user.name must be defined in requestJson");
-            throw null;
+                ue6.j("userId should not be empty");
+                throw null;
         }
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 3:
+                return this.b + ", " + this.c;
+            default:
+                return super.toString();
+        }
+    }
+
+    public /* synthetic */ d23(String str, String str2, byte b, boolean z) {
+        this.a = b;
+        this.b = str;
+        this.c = str2;
     }
 }

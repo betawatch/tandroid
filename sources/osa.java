@@ -1,71 +1,71 @@
 // default package
 
-import android.app.Activity;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.Dictation.DictationAsr;
+import java.util.Map;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class osa implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qsa b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class osa implements Map.Entry, Comparable {
+    public final Comparable a;
+    public Object b;
+    public final /* synthetic */ nsa c;
 
-    public /* synthetic */ osa(qsa qsaVar, byte b) {
-        this.a = b;
-        this.b = qsaVar;
+    public osa(nsa nsaVar, Comparable comparable, Object obj) {
+        this.c = nsaVar;
+        this.a = comparable;
+        this.b = obj;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        qsa qsaVar = this.b;
-        switch (b) {
-            case 0:
-                DictationAsr.d0(!DictationAsr.y());
-                qsaVar.f0();
-                break;
-            default:
-                Activity parentActivity = qsaVar.getParentActivity();
-                trb resourceProvider = qsaVar.getResourceProvider();
-                int i = xrb.N6;
-                u1 u1Var = new u1((byte) 10, parentActivity, false);
-                u1Var.setOrientation(1);
-                u1Var.addView(new lsa(i, resourceProvider, parentActivity), rwe.t(-1, lq7.E1, 1, 0, 16, 0, 10));
-                TextView textView = new TextView(parentActivity);
-                textView.setTextSize(1, 20.0f);
-                int i2 = xrb.j5;
-                textView.setTextColor(xrb.v0(i2, resourceProvider));
-                textView.setTypeface(hl.o());
-                textView.setGravity(1);
-                textView.setText(xd6.M0(2131744934, null));
-                u1Var.addView(textView, rwe.t(-1, -2, 1, 32, 0, 32, 9));
-                TextView textView2 = new TextView(parentActivity);
-                textView2.setTextSize(1, 14.0f);
-                textView2.setTextColor(xrb.v0(xrb.z6, resourceProvider));
-                textView2.setGravity(1);
-                textView2.setText(xd6.M0(2131744935, null));
-                u1Var.addView(textView2, rwe.t(-1, -2, 1, 32, 0, 32, 25));
-                int v0 = xrb.v0(i2, resourceProvider);
-                u1Var.addView(u3f.a(parentActivity, resourceProvider, R.drawable.speech_privacy_lock, v0, xd6.M0(2131744945, null), xd6.M0(2131744944, null)), rwe.t(-1, -2, 7, 32, 0, 32, 16));
-                u1Var.addView(u3f.a(parentActivity, resourceProvider, R.drawable.speech_privacy_cube, v0, xd6.M0(2131744941, null), xd6.M0(2131744940, null)), rwe.t(-1, -2, 7, 32, 0, 32, 16));
-                u1Var.addView(u3f.a(parentActivity, resourceProvider, R.drawable.speech_privacy_download, v0, xd6.M0(2131744943, null), xd6.M0(2131744942, null)), rwe.t(-1, -2, 7, 32, 0, 32, 16));
-                d51 d51Var = new d51(resourceProvider, parentActivity, true);
-                d51Var.setRoundRadius(24);
-                d51Var.i(sya.l2(xd6.M0(2131743535, null)), false, true);
-                d51Var.setOnClickListener(new g5(r1, (byte) 3));
-                u1Var.addView(d51Var, rwe.k(14.0f, 18.0f, 14.0f, 0.0f, -1, 48));
-                FrameLayout frameLayout = new FrameLayout(parentActivity);
-                frameLayout.addView(u1Var, rwe.e(-1, -2, 1));
-                nx0 i3 = tn8.i(parentActivity, false, 1, resourceProvider);
-                i3.O = frameLayout;
-                i3.U0 = (byte) 49;
-                i3.show();
-                nx0[] nx0VarArr = {i3};
-                i3.L(xrb.h5);
-                break;
+    @Override // java.lang.Comparable
+    public final int compareTo(Object obj) {
+        return this.a.compareTo(((osa) obj).a);
+    }
+
+    @Override // java.util.Map.Entry
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof Map.Entry) {
+                Map.Entry entry = (Map.Entry) obj;
+                Object key = entry.getKey();
+                Comparable comparable = this.a;
+                if (comparable == null ? key == null : comparable.equals(key)) {
+                    Object obj2 = this.b;
+                    Object value = entry.getValue();
+                    if (obj2 == null ? value == null : obj2.equals(value)) {
+                    }
+                }
+            }
+            return false;
         }
+        return true;
+    }
+
+    @Override // java.util.Map.Entry
+    public final Object getKey() {
+        return this.a;
+    }
+
+    @Override // java.util.Map.Entry
+    public final Object getValue() {
+        return this.b;
+    }
+
+    @Override // java.util.Map.Entry
+    public final int hashCode() {
+        Comparable comparable = this.a;
+        int hashCode = comparable == null ? 0 : comparable.hashCode();
+        Object obj = this.b;
+        return hashCode ^ (obj != null ? obj.hashCode() : 0);
+    }
+
+    @Override // java.util.Map.Entry
+    public final Object setValue(Object obj) {
+        this.c.c();
+        Object obj2 = this.b;
+        this.b = obj;
+        return obj2;
+    }
+
+    public final String toString() {
+        return this.a + "=" + this.b;
     }
 }

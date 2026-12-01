@@ -1,54 +1,108 @@
 // default package
 
-import java.io.InputStream;
-import java.util.ArrayDeque;
-import java.util.Arrays;
+import android.content.Context;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.text.Layout;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.TextUtils;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public abstract class k51 {
-    public static byte[] a(ArrayDeque arrayDeque, int i) {
-        if (arrayDeque.isEmpty()) {
-            return new byte[0];
-        }
-        byte[] bArr = (byte[]) arrayDeque.remove();
-        if (bArr.length == i) {
-            return bArr;
-        }
-        int length = i - bArr.length;
-        byte[] copyOf = Arrays.copyOf(bArr, i);
-        while (length > 0) {
-            byte[] bArr2 = (byte[]) arrayDeque.remove();
-            int min = Math.min(length, bArr2.length);
-            System.arraycopy(bArr2, 0, copyOf, i - length, min);
-            length -= min;
-        }
-        return copyOf;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public class k51 extends t96 {
+    private final Path M;
+    public final RectF N;
+    public l51 O;
+    public l51 P;
+
+    public k51(Context context) {
+        super(context, null);
+        this.M = new Path();
+        this.N = new RectF();
     }
 
-    public static byte[] b(InputStream inputStream) {
-        inputStream.getClass();
-        ArrayDeque arrayDeque = new ArrayDeque(20);
-        int i = 128;
-        int i2 = 0;
-        while (i2 < 2147483639) {
-            int min = Math.min(i, 2147483639 - i2);
-            byte[] bArr = new byte[min];
-            arrayDeque.add(bArr);
-            int i3 = 0;
-            while (i3 < min) {
-                int read = inputStream.read(bArr, i3, min - i3);
-                if (read == -1) {
-                    return a(arrayDeque, i2);
+    @Override // android.widget.TextView, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        if (this.P == null || getMeasuredWidth() <= 0) {
+            return;
+        }
+        SpannableString spannableString = new SpannableString(" btn");
+        spannableString.setSpan(this.P, 1, spannableString.length(), 33);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(TextUtils.ellipsize(getText(), getPaint(), (((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - this.P.a()) - gl.M(4.0f), TextUtils.TruncateAt.END));
+        spannableStringBuilder.append((CharSequence) spannableString);
+        setText(spannableStringBuilder);
+        this.P = null;
+    }
+
+    @Override // t96, android.widget.TextView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        l51 l51Var;
+        Runnable runnable;
+        l51 l51Var2;
+        Layout layout;
+        int action = motionEvent.getAction();
+        float x = motionEvent.getX() - getPaddingLeft();
+        int y = ((int) motionEvent.getY()) - getPaddingTop();
+        if ((getText() instanceof Spanned) && (layout = getLayout()) != null && y >= 0 && y < layout.getHeight()) {
+            int lineForVertical = layout.getLineForVertical(y);
+            Spanned spanned = (Spanned) getText();
+            l51[] l51VarArr = (l51[]) spanned.getSpans(layout.getLineStart(lineForVertical), layout.getLineEnd(lineForVertical), l51.class);
+            for (int i = 0; i < l51VarArr.length; i++) {
+                l51Var = l51VarArr[i];
+                layout.getSelectionPath(spanned.getSpanStart(l51Var), spanned.getSpanEnd(l51Var), this.M);
+                Path path = this.M;
+                RectF rectF = this.N;
+                path.computeBounds(rectF, true);
+                if (rectF.contains(x, y)) {
+                    break;
                 }
-                i3 += read;
-                i2 += read;
             }
-            i = que.d(i * (i < 4096 ? 4 : 2));
         }
-        if (inputStream.read() == -1) {
-            return a(arrayDeque, 2147483639);
+        l51Var = null;
+        if (action == 0) {
+            this.O = l51Var;
+            if (l51Var != null) {
+                h51 h51Var = l51Var.e;
+                if (h51Var == null) {
+                    h51Var = new h51(this);
+                    l51Var.e = h51Var;
+                }
+                h51Var.c(true);
+                return true;
+            }
+        } else if (action == 1 || action == 3) {
+            l51 l51Var3 = this.O;
+            if (l51Var3 != null) {
+                h51 h51Var2 = l51Var3.e;
+                if (h51Var2 == null) {
+                    h51Var2 = new h51(this);
+                    l51Var3.e = h51Var2;
+                }
+                h51Var2.c(false);
+                if (action == 1 && (runnable = this.O.d) != null) {
+                    runnable.run();
+                }
+            }
+            this.O = null;
+        } else if (action == 2 && (l51Var2 = this.O) != null && l51Var2 != l51Var) {
+            h51 h51Var3 = l51Var2.e;
+            if (h51Var3 == null) {
+                h51Var3 = new h51(this);
+                l51Var2.e = h51Var3;
+            }
+            h51Var3.c(false);
+            this.O = null;
         }
-        throw new OutOfMemoryError("input is too large to fit in a byte array");
+        return this.O != null || super.onTouchEvent(motionEvent);
+    }
+
+    public k51(Context context, ysb ysbVar) {
+        super(context, ysbVar);
+        this.M = new Path();
+        this.N = new RectF();
     }
 }

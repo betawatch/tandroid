@@ -1,27 +1,25 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class ewe extends c4 {
-    public static final Parcelable.Creator<ewe> CREATOR = new xqe((byte) 17);
-    public Bundle a;
-    public l94[] b;
-    public int c;
-    public it2 d;
+public abstract class ewe {
+    public static final void a(qy2 qy2Var) {
+        hy5 hy5Var = (hy5) qy2Var.get(qi5.c);
+        if (hy5Var != null && !hy5Var.isActive()) {
+            throw hy5Var.getCancellationException();
+        }
+    }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.b(parcel, 1, this.a);
-        u2f.o(parcel, 2, this.b, i);
-        int i2 = this.c;
-        u2f.q(parcel, 3, 4);
-        parcel.writeInt(i2);
-        u2f.k(parcel, 4, this.d, i);
-        u2f.s(parcel, r);
+    public static final hy5 b(qy2 qy2Var) {
+        hy5 hy5Var = (hy5) qy2Var.get(qi5.c);
+        if (hy5Var != null) {
+            return hy5Var;
+        }
+        b95.h(qy2Var, "Current context doesn't contain Job in it: ");
+        return null;
+    }
+
+    public static final lq3 c(hy5 hy5Var, boolean z, ly5 ly5Var) {
+        return hy5Var instanceof vy5 ? ((vy5) hy5Var).z(z, ly5Var) : hy5Var.invokeOnCompletion(ly5Var.k(), z, new ky5(1, ly5Var, ly5.class, "invoke", "invoke(Ljava/lang/Throwable;)V", 0));
     }
 }

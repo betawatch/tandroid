@@ -1,82 +1,121 @@
 // default package
 
-import android.text.TextUtils;
-import android.view.KeyEvent;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.List;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class xx1 implements View.OnKeyListener {
-    public final /* synthetic */ ChatActivityEnterView a;
+public final class xx1 extends xca {
+    public final /* synthetic */ ChatActivityEnterView H;
 
-    public xx1(ChatActivityEnterView chatActivityEnterView) {
-        this.a = chatActivityEnterView;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xx1(ChatActivityEnterView chatActivityEnterView, final Context context, final ov1 ov1Var, fg7 fg7Var, final boolean z, TLRPC.Peer peer, TLRPC.TL_channels_sendAsPeers tL_channels_sendAsPeers, final he heVar, ysb ysbVar) {
+        super(context);
+        this.H = chatActivityEnterView;
+        this.b = true;
+        this.c = (short) 150;
+        this.f = -1L;
+        this.j = new on((int[]) null);
+        e();
+        this.z = new ArrayList();
+        this.G = new ArrayList();
+        this.r = peer;
+        this.s = tL_channels_sendAsPeers;
+        g56 g56Var = new g56((byte) 22, context, this);
+        this.t = g56Var;
+        g56Var.setLayoutParams(uxe.c(-2.0f, -2));
+        setContentView(g56Var);
+        setWidth(-2);
+        setHeight(-2);
+        setBackgroundDrawable(null);
+        Drawable mutate = context.getDrawable(R.drawable.popup_fixed_alert4).mutate();
+        aub.x(g56Var, mutate, ctb.G8, ysbVar, PorterDuff.Mode.MULTIPLY);
+        g56Var.setBackground(mutate);
+        Rect rect = new Rect();
+        mutate.getPadding(rect);
+        g56Var.setPadding(rect.left, rect.top, rect.right, rect.bottom);
+        int width = (int) ((ov1Var == null ? gl.q.x : ov1Var.m1.getWidth()) * 0.75f);
+        rca rcaVar = new rca(context, width, gl.M(450.0f));
+        this.o = rcaVar;
+        rcaVar.setOrientation(1);
+        TextView textView = new TextView(context);
+        this.p = textView;
+        aub.X(textView, ctb.m5, ysbVar);
+        textView.setTextSize(1, 16.0f);
+        textView.setText(ve6.M0(2131745320, null));
+        textView.setTypeface(gl.o(), 1);
+        int M = gl.M(18.0f);
+        textView.setPadding(M, gl.M(12.0f), M, gl.M(12.0f));
+        rcaVar.addView(textView);
+        FrameLayout frameLayout = new FrameLayout(context);
+        final ArrayList<TLRPC.TL_sendAsPeer> arrayList = tL_channels_sendAsPeers.peers;
+        tb9 tb9Var = new tb9(context, null);
+        this.v = tb9Var;
+        b86 b86Var = new b86();
+        this.w = b86Var;
+        tb9Var.setLayoutManager(b86Var);
+        tb9Var.setAdapter(new sca(ysbVar, arrayList, fg7Var, width, peer));
+        tb9Var.j(new tca(this));
+        tb9Var.setOnItemClickListener(new hb9(arrayList, context, ov1Var, z, heVar) { // from class: qca
+            public final /* synthetic */ List b;
+            public final /* synthetic */ Context c;
+            public final /* synthetic */ ov1 d;
+            public final /* synthetic */ he e;
+
+            {
+                this.e = heVar;
+            }
+
+            @Override // hb9
+            public final void c(int i, View view) {
+                xx1.this.k(this.b, this.c, this.d, this.e, view, i);
+            }
+        });
+        tb9Var.setOverScrollMode(2);
+        frameLayout.addView(tb9Var);
+        View view = new View(context);
+        this.u = view;
+        Drawable drawable = context.getDrawable(R.drawable.header_shadow);
+        drawable.setAlpha(nr7.i2);
+        view.setBackground(drawable);
+        view.setAlpha(0.0f);
+        frameLayout.addView(view, uxe.c(4.0f, -1));
+        rcaVar.addView(frameLayout, uxe.c(-2.0f, -1));
+        g56Var.addView(rcaVar);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:63:0x00d3, code lost:
-    
-        if (r7.getAction() != 0) goto L70;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:65:0x00d7, code lost:
-    
-        if (r4.O2 != null) goto L70;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:66:0x00d9, code lost:
-    
-        r4.E1();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:67:0x00dc, code lost:
-    
-        return true;
-     */
-    @Override // android.view.View.OnKeyListener
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean onKey(View view, int i, KeyEvent keyEvent) {
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        if (keyEvent != null) {
-            chatActivityEnterView.E0 = keyEvent.isShiftPressed();
-            chatActivityEnterView.D0 = keyEvent.isCtrlPressed();
+    @Override // xca, m8, android.widget.PopupWindow
+    public final void dismiss() {
+        ArrayList arrayList = this.z;
+        ChatActivityEnterView chatActivityEnterView = this.H;
+        if (chatActivityEnterView.r0 != this) {
+            super.dismiss();
+            return;
         }
-        if (i == 4 && !chatActivityEnterView.o3 && chatActivityEnterView.U0() && keyEvent.getAction() == 1) {
-            if (cx2.g0 != null && cx2.e().E) {
-                cx2.e().c();
-                return true;
-            }
-            if (chatActivityEnterView.U2 != 1 || chatActivityEnterView.b3 == null) {
-                if (keyEvent.getAction() == 1) {
-                    if (chatActivityEnterView.U2 == 1 && chatActivityEnterView.b3 != null) {
-                        ef7.s1(chatActivityEnterView.R).Y3.edit().putInt("hidekeyboard_" + chatActivityEnterView.F3, chatActivityEnterView.b3.e1()).commit();
-                    }
-                    if (chatActivityEnterView.G2 != 0) {
-                        chatActivityEnterView.Z1(0, true);
-                        py1 py1Var = chatActivityEnterView.V0;
-                        if (py1Var != null) {
-                            py1Var.r(true);
-                        }
-                        chatActivityEnterView.F0.requestFocus();
-                        return true;
-                    }
-                    if (chatActivityEnterView.o4) {
-                        chatActivityEnterView.a2(false, true, false, true);
-                        return true;
-                    }
-                    if (chatActivityEnterView.q4 == null) {
-                        if (chatActivityEnterView.b3 != null && chatActivityEnterView.U2 != 1 && TextUtils.isEmpty(chatActivityEnterView.F0.getTextToUse())) {
-                            chatActivityEnterView.i2(1, 1, true, true);
-                            return true;
-                        }
-                        chatActivityEnterView.i2(0, 0, true, false);
-                    }
-                }
-                return true;
-            }
-        } else if (i == 66 && !keyEvent.isShiftPressed()) {
-            if (chatActivityEnterView.q3) {
-            }
+        chatActivityEnterView.r0 = null;
+        int i = 0;
+        if (!this.q) {
+            l(new tua[0]);
+            chatActivityEnterView.q0.a(true, true, 0.0f);
+            return;
         }
-        return false;
+        int size = arrayList.size();
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((tua) obj).d();
+        }
+        arrayList.clear();
+        super.dismiss();
     }
 }

@@ -1,73 +1,46 @@
 // default package
 
-import java.io.ByteArrayOutputStream;
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class g09 implements y34 {
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class g09 implements Runnable {
     public final /* synthetic */ byte a;
-    public final HashMap b;
-    public final HashMap c;
+    public final /* synthetic */ k09 b;
 
-    public g09(byte b) {
+    public /* synthetic */ g09(k09 k09Var, byte b) {
         this.a = b;
-        switch (b) {
-            case 2:
-                this.b = new HashMap();
-                this.c = new HashMap();
-                break;
-            case 3:
-                this.b = new HashMap();
-                this.c = new HashMap();
-                break;
-            default:
-                this.b = new HashMap();
-                this.c = new HashMap();
-                break;
-        }
+        this.b = k09Var;
     }
 
-    @Override // y34
-    public final /* bridge */ /* synthetic */ y34 a(Class cls, cu7 cu7Var) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        HashMap hashMap = this.c;
-        HashMap hashMap2 = this.b;
+        k09 k09Var = this.b;
         switch (b) {
-            case 1:
-                hashMap2.put(cls, cu7Var);
-                hashMap.remove(cls);
-                break;
-            case 2:
-                hashMap2.put(cls, cu7Var);
-                hashMap.remove(cls);
+            case 0:
+                if (!k09Var.T && !k09Var.S) {
+                    k09Var.a(1.0f);
+                    break;
+                }
                 break;
             default:
-                hashMap2.put(cls, cu7Var);
-                hashMap.remove(cls);
+                if (!k09Var.T && !k09Var.S) {
+                    fl0.d(k09Var.F, k09Var.h);
+                    k09Var.G.d();
+                    owc owcVar = k09Var.r;
+                    g09 g09Var = new g09(k09Var, (byte) 0);
+                    iwc iwcVar = owcVar.E;
+                    if (iwcVar == null) {
+                        g09Var.run();
+                        break;
+                    } else if (iwcVar.b == null) {
+                        iwcVar.d = g09Var;
+                        break;
+                    } else {
+                        g09Var.run();
+                        break;
+                    }
+                }
                 break;
         }
-        return this;
-    }
-
-    public final void b(Object obj, ByteArrayOutputStream byteArrayOutputStream) {
-        HashMap hashMap = this.c;
-        HashMap hashMap2 = this.b;
-        f09 f09Var = new f09(byteArrayOutputStream, hashMap2, hashMap);
-        if (obj == null) {
-            return;
-        }
-        cu7 cu7Var = (cu7) hashMap2.get(obj.getClass());
-        if (cu7Var != null) {
-            cu7Var.a(obj, f09Var);
-            return;
-        }
-        throw new a44("No encoder for " + obj.getClass());
-    }
-
-    public g09(HashMap hashMap, HashMap hashMap2) {
-        this.a = (byte) 0;
-        this.b = hashMap;
-        this.c = hashMap2;
     }
 }

@@ -1,48 +1,106 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Picture;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class jl extends FrameLayout {
-    public boolean a;
-    public int b;
-    public in c;
-    public in d;
+public abstract class jl extends o96 implements z94 {
+    public final aa4 Q0;
+    public Picture R0;
+    public float S0;
+    public int T0;
+    public Paint U0;
 
-    public in getSubtitleTextView() {
-        return this.d;
+    public jl(Context context) {
+        super(context);
+        this.Q0 = new aa4(0, this, q53.h, 320L, 1.0f);
+        this.T0 = 0;
     }
 
-    public in getTitle() {
-        return this.c;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        in inVar = this.d;
-        in inVar2 = this.c;
-        int D = tn8.D(42.0f, a.getCurrentActionBarHeight(), 2) + (this.a ? hl.m : 0);
-        int i5 = this.b;
-        if (inVar.getVisibility() != 8) {
-            inVar2.layout(i5, (hl.M(1.0f) + D) - inVar2.getPaddingTop(), inVar2.getMeasuredWidth() + i5, inVar2.getPaddingBottom() + ((hl.M(1.3f) + (inVar2.getTextHeight() + D)) - inVar2.getPaddingTop()));
-        } else {
-            inVar2.layout(i5, (hl.M(11.0f) + D) - inVar2.getPaddingTop(), inVar2.getMeasuredWidth() + i5, inVar2.getPaddingBottom() + ((hl.M(11.0f) + (inVar2.getTextHeight() + D)) - inVar2.getPaddingTop()));
+    @Override // z94
+    public final void D(float f, int i) {
+        if (f == 1.0f) {
+            if (this.R0 != null) {
+                this.R0 = null;
+                super.setLayerType(this.T0, this.U0);
+            }
+            invalidate();
         }
-        inVar.layout(i5, hl.M(20.0f) + D, inVar.getMeasuredWidth() + i5, hl.M(24.0f) + inVar.getTextHeight() + D);
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        in inVar = this.c;
-        int paddingRight = inVar.getPaddingRight() + size;
-        int M = paddingRight - hl.M(16.0f);
-        inVar.measure(View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(inVar.getPaddingRight() + hl.M(32.0f), TLObject.FLAG_31));
-        this.d.measure(View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(hl.M(20.0f), TLObject.FLAG_31));
-        setMeasuredDimension(paddingRight, View.MeasureSpec.getSize(i2));
+    @Override // android.view.View
+    public int getLayerType() {
+        return this.T0;
+    }
+
+    public final void n(Canvas canvas, float f, float f2) {
+        if (f >= 1.0f && f2 == 0.0f) {
+            super.onDraw(canvas);
+            return;
+        }
+        canvas.save();
+        canvas.translate(0.0f, f2);
+        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (f * 255.0f));
+        super.onDraw(canvas);
+        canvas.restore();
+        canvas.restore();
+    }
+
+    public final boolean o(CharSequence charSequence, boolean z) {
+        CharSequence text = getText();
+        if (TextUtils.equals(text, charSequence)) {
+            return l(charSequence, false);
+        }
+        aa4 aa4Var = this.Q0;
+        if (!z || !isAttachedToWindow() || !isLaidOut() || getVisibility() != 0 || getAlpha() <= 0.0f || getWidth() <= 0 || getHeight() <= 0 || TextUtils.isEmpty(text)) {
+            aa4Var.c(1.0f);
+            if (this.R0 != null) {
+                this.R0 = null;
+                super.setLayerType(this.T0, this.U0);
+            }
+            invalidate();
+        } else {
+            Picture picture = new Picture();
+            n(picture.beginRecording(getWidth(), getHeight()), 1.0f, 0.0f);
+            picture.endRecording();
+            aa4Var.c(0.0f);
+            this.R0 = picture;
+            this.S0 = getTranslationX();
+            super.setLayerType(0, null);
+            aa4Var.a(1.0f);
+        }
+        invalidate();
+        return l(charSequence, false);
+    }
+
+    @Override // o96, dra, android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.R0 == null) {
+            super.onDraw(canvas);
+            return;
+        }
+        float f = this.Q0.f;
+        int M = gl.M(6.0f);
+        canvas.save();
+        canvas.translate(this.S0 - getTranslationX(), (-M) * f);
+        float f2 = 1.0f - f;
+        canvas.saveLayerAlpha(0.0f, 0.0f, this.R0.getWidth(), this.R0.getHeight(), (int) (255.0f * f2));
+        canvas.drawPicture(this.R0);
+        canvas.restore();
+        canvas.restore();
+        n(canvas, f, M * f2);
+    }
+
+    @Override // android.view.View
+    public final void setLayerType(int i, Paint paint) {
+        this.T0 = i;
+        this.U0 = paint;
+        if (this.R0 == null) {
+            super.setLayerType(i, paint);
+        }
     }
 }

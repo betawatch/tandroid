@@ -1,41 +1,84 @@
 // default package
 
-import android.content.DialogInterface;
-import android.view.KeyEvent;
-import android.view.View;
-import org.telegram.messenger.voip.VoIPService;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class k41 implements DialogInterface.OnShowListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ KeyEvent.Callback b;
-    public final /* synthetic */ Object c;
+public final class k41 {
+    public static volatile k41[] g = new k41[4];
+    public static final Object[] h = new Object[4];
+    public final int a;
+    public long b;
+    public TL_account.connectedBots c;
+    public final ArrayList d = new ArrayList();
+    public boolean e;
+    public boolean f;
 
-    public /* synthetic */ k41(KeyEvent.Callback callback, Object obj, byte b) {
-        this.a = b;
-        this.b = callback;
-        this.c = obj;
+    static {
+        for (int i = 0; i < 4; i++) {
+            h[i] = new Object();
+        }
     }
 
-    @Override // android.content.DialogInterface.OnShowListener
-    public final void onShow(DialogInterface dialogInterface) {
-        byte b = this.a;
-        Object obj = this.c;
-        KeyEvent.Callback callback = this.b;
-        switch (b) {
-            case 0:
-                View view = (View) callback;
-                l41 l41Var = (l41) obj;
-                if (view != null) {
-                    view.clearFocus();
+    public k41(int i) {
+        this.a = i;
+    }
+
+    public static k41 a(int i) {
+        k41 k41Var;
+        k41 k41Var2 = g[i];
+        if (k41Var2 != null) {
+            return k41Var2;
+        }
+        synchronized (h[i]) {
+            k41Var = g[i];
+            if (k41Var == null) {
+                k41[] k41VarArr = g;
+                k41 k41Var3 = new k41(i);
+                k41VarArr[i] = k41Var3;
+                k41Var = k41Var3;
+            }
+        }
+        return k41Var;
+    }
+
+    public final void b() {
+        this.f = false;
+        c(null);
+    }
+
+    public final void c(shc shcVar) {
+        boolean z;
+        if (shcVar != null) {
+            this.d.add(shcVar);
+        }
+        if (this.e) {
+            return;
+        }
+        if (System.currentTimeMillis() - this.b > 60000 || !(z = this.f)) {
+            this.e = true;
+            ConnectionsManager.getInstance(this.a).sendRequest(new TL_account.getConnectedBots(), new xe(this, (byte) 8));
+        } else if (z) {
+            d();
+        }
+    }
+
+    public final void d() {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.d;
+            if (i >= arrayList.size()) {
+                arrayList.clear();
+                nr7.f(this.a).k(nr7.b4, new Object[0]);
+                return;
+            } else {
+                if (arrayList.get(i) != null) {
+                    ((shc) arrayList.get(i)).a(this.c);
                 }
-                l41Var.requestFocus();
-                hl.F3(l41Var);
-                break;
-            default:
-                VoIPService.lambda$toggleSpeakerphoneOrShowRouteSheet$91((nx0) callback, (Integer) obj, dialogInterface);
-                break;
+                i++;
+            }
         }
     }
 }

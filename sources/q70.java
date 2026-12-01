@@ -1,27 +1,17 @@
 // default package
 
-import android.os.Build;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class q70 implements cu7 {
+public final class q70 implements gv7 {
     public static final q70 a = new q70();
-    public static final ub4 b = ub4.c("packageName");
-    public static final ub4 c = ub4.c("versionName");
-    public static final ub4 d = ub4.c("appBuildVersion");
-    public static final ub4 e = ub4.c("deviceManufacturer");
-    public static final ub4 f = ub4.c("currentProcessDetails");
-    public static final ub4 g = ub4.c("appProcessDetails");
+    public static final qc4 b = new qc4("logSource", m00.n(m00.m(f19.class, new ux(1))));
+    public static final qc4 c = new qc4("logEventDropped", m00.n(m00.m(f19.class, new ux(2))));
 
-    @Override // x34
+    @Override // u44
     public final void a(Object obj, Object obj2) {
-        yj yjVar = (yj) obj;
-        du7 du7Var = (du7) obj2;
-        du7Var.a(b, yjVar.a);
-        du7Var.a(c, yjVar.b);
-        du7Var.a(d, yjVar.c);
-        du7Var.a(e, Build.MANUFACTURER);
-        du7Var.a(f, yjVar.d);
-        du7Var.a(g, yjVar.e);
+        mh6 mh6Var = (mh6) obj;
+        hv7 hv7Var = (hv7) obj2;
+        hv7Var.a(b, mh6Var.a);
+        hv7Var.a(c, mh6Var.b);
     }
 }

@@ -1,19 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class pye implements cu7 {
-    public static final pye a = new pye();
+public abstract class pye {
+    public static final Charset a = Charset.forName("UTF-8");
+    public static final byte[] b;
 
     static {
-        irb.z(irb.q(mrd.class, irb.u(irb.q(mrd.class, new hpd(1)), 2)));
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        b = bArr;
+        ByteBuffer.wrap(bArr);
+        int length = bArr.length;
+        try {
+            if (length < 0) {
+                throw oze.b();
+            }
+            if (length > Integer.MAX_VALUE) {
+                throw oze.a();
+            }
+        } catch (oze e) {
+            throw new IllegalArgumentException(e);
+        }
     }
 
-    @Override // x34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static int a(long j) {
+        return (int) (j ^ (j >>> 32));
+    }
+
+    public static wxe b(Object obj, Object obj2) {
+        wxe wxeVar = (wxe) ((yne) obj);
+        sxe sxeVar = (sxe) wxeVar.d(5);
+        sxeVar.a(wxeVar);
+        yne yneVar = (yne) obj2;
+        if (sxeVar.a.getClass().isInstance(yneVar)) {
+            sxeVar.a((wxe) yneVar);
+            return sxeVar.e();
         }
-        throw null;
+        ue6.j("mergeFrom(MessageLite) can only merge messages of the same type.");
+        return null;
     }
 }

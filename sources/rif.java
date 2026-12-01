@@ -1,51 +1,6 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class rif extends c4 {
-    public static final Parcelable.Creator<rif> CREATOR = new i9f((byte) 19);
-    public final long a;
-    public final wje b;
-    public final wje c;
-    public final wje d;
-
-    public rif(long j, byte[] bArr, byte[] bArr2, byte[] bArr3) {
-        r0f.h(bArr);
-        wje o = wje.o(bArr.length, bArr);
-        r0f.h(bArr2);
-        wje o2 = wje.o(bArr2.length, bArr2);
-        r0f.h(bArr3);
-        wje o3 = wje.o(bArr3.length, bArr3);
-        this.a = j;
-        this.b = o;
-        this.c = o2;
-        this.d = o3;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof rif)) {
-            return false;
-        }
-        rif rifVar = (rif) obj;
-        return this.a == rifVar.a && nze.a(this.b, rifVar.b) && nze.a(this.c, rifVar.c) && nze.a(this.d, rifVar.d);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Long.valueOf(this.a), this.b, this.c, this.d});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.q(parcel, 1, 8);
-        parcel.writeLong(this.a);
-        u2f.c(parcel, 2, this.b.p());
-        u2f.c(parcel, 3, this.c.p());
-        u2f.c(parcel, 4, this.d.p());
-        u2f.s(parcel, r);
-    }
+public abstract class rif {
 }

@@ -1,31 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class gs2 extends fs2 {
-    public double d;
-    public double e;
-    public double f;
-    public double g;
+import java.util.List;
 
-    public final hs2 u(ts2 ts2Var) {
-        double d = this.d;
-        r(d >= this.e && d <= this.f, Double.valueOf(d));
-        hs2 hs2Var = new hs2(s(), this.d, this.e, this.f, this.g, this.a);
-        q(ts2Var, hs2Var);
-        return hs2Var;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class gs2 implements fda {
+    public final fda a;
+    public final pr5 b;
+
+    public gs2(fda fdaVar, List list) {
+        this.a = fdaVar;
+        this.b = pr5.q(list);
     }
 
-    public final void v(double d) {
-        if (d >= 0.0d) {
-            this.g = d;
-        } else {
-            throw new IllegalArgumentException("precision " + d);
-        }
+    @Override // fda
+    public final long e() {
+        return this.a.e();
     }
 
-    public final void w() {
-        this.e = 0.0d;
-        this.f = Double.MAX_VALUE;
+    @Override // fda
+    public final boolean f() {
+        return this.a.f();
+    }
+
+    @Override // fda
+    public final boolean r(de6 de6Var) {
+        return this.a.r(de6Var);
+    }
+
+    @Override // fda
+    public final long s() {
+        return this.a.s();
+    }
+
+    @Override // fda
+    public final void t(long j) {
+        this.a.t(j);
     }
 }

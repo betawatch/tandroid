@@ -1,53 +1,62 @@
 // default package
 
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class ui2 {
-    public final HashMap a = new HashMap();
-    public final HashMap b;
+public final class ui2 implements t3a {
+    public final int a;
+    public final int[] b;
+    public final long[] c;
+    public final long[] d;
+    public final long[] e;
+    public final long f;
 
-    public ui2(HashMap hashMap) {
-        this.b = hashMap;
-        for (Map.Entry entry : hashMap.entrySet()) {
-            d56 d56Var = (d56) entry.getValue();
-            List list = (List) this.a.get(d56Var);
-            if (list == null) {
-                list = new ArrayList();
-                this.a.put(d56Var, list);
-            }
-            list.add((vi2) entry.getKey());
+    public ui2(int[] iArr, long[] jArr, long[] jArr2, long[] jArr3) {
+        this.b = iArr;
+        this.c = jArr;
+        this.d = jArr2;
+        this.e = jArr3;
+        int length = iArr.length;
+        this.a = length;
+        if (length <= 0) {
+            this.f = 0L;
+        } else {
+            int i = length - 1;
+            this.f = jArr2[i] + jArr3[i];
         }
     }
 
-    public static void a(List list, n56 n56Var, d56 d56Var, Object obj) {
-        if (list != null) {
-            for (int size = list.size() - 1; size >= 0; size--) {
-                vi2 vi2Var = (vi2) list.get(size);
-                Method method = vi2Var.b;
-                try {
-                    byte b = vi2Var.a;
-                    if (b == 0) {
-                        method.invoke(obj, null);
-                    } else if (b == 1) {
-                        method.invoke(obj, n56Var);
-                    } else if (b == 2) {
-                        method.invoke(obj, n56Var, d56Var);
-                    }
-                } catch (IllegalAccessException e) {
-                    llb.h(e);
-                    return;
-                } catch (InvocationTargetException e2) {
-                    fhc.g("Failed to call observer method", e2.getCause());
-                    return;
-                }
-            }
+    @Override // t3a
+    public final boolean c() {
+        return true;
+    }
+
+    @Override // t3a
+    public final boolean d() {
+        return false;
+    }
+
+    @Override // t3a
+    public final s3a e(long j) {
+        long[] jArr = this.e;
+        int f = jhc.f(jArr, j, true);
+        long j2 = jArr[f];
+        long[] jArr2 = this.c;
+        v3a v3aVar = new v3a(j2, jArr2[f]);
+        if (j2 >= j || f == this.a - 1) {
+            return new s3a(v3aVar, v3aVar);
         }
+        int i = f + 1;
+        return new s3a(v3aVar, new v3a(jArr[i], jArr2[i]));
+    }
+
+    @Override // t3a
+    public final long h() {
+        return this.f;
+    }
+
+    public final String toString() {
+        return "ChunkIndex(length=" + this.a + ", sizes=" + Arrays.toString(this.b) + ", offsets=" + Arrays.toString(this.c) + ", timeUs=" + Arrays.toString(this.e) + ", durationsUs=" + Arrays.toString(this.d) + ")";
     }
 }

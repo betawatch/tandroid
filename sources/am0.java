@@ -1,83 +1,36 @@
 // default package
 
-import android.os.Bundle;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PrivacyControlActivity;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class am0 implements Runnable {
+public final /* synthetic */ class am0 implements yl0 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ long c;
+    public final /* synthetic */ ysb b;
 
-    public /* synthetic */ am0(int i, long j, byte b) {
+    public /* synthetic */ am0(ysb ysbVar, byte b) {
         this.a = b;
-        this.b = i;
-        this.c = j;
+        this.b = ysbVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // yl0
+    public final int l(ysb ysbVar, boolean z) {
         byte b = this.a;
-        long j = this.c;
-        int i = this.b;
+        ysb ysbVar2 = this.b;
         switch (b) {
             case 0:
-                e S = LaunchActivity.S();
-                if (S != null) {
-                    S.presentFragment(cv1.ea(i, j));
-                    break;
+                if (hzd.d(bgc.t0, ysbVar2)) {
+                    return ctb.p1(mb6.e(262144) ? 0.85f : 0.76f, ctb.v0(ctb.Je, ysbVar));
                 }
-                break;
+                return yn2.o(ctb.v0(ctb.Je, ysbVar), nr7.d4);
             case 1:
-                kba.B(i).q0(iba.b("/privacy", this.c, null, null, null, false, null, null, null, true, 0, 0, null, false));
-                break;
-            case 2:
-                try {
-                    SQLitePreparedStatement executeFast = uh7.a0(i).b.executeFast("REPLACE INTO search_recent VALUES(?, ?)");
-                    executeFast.requery();
-                    executeFast.bindLong(1, j);
-                    executeFast.bindInteger(2, (int) (System.currentTimeMillis() / 1000));
-                    executeFast.step();
-                    executeFast.dispose();
-                    break;
-                } catch (Exception e) {
-                    ed4.g(e, true);
-                    return;
+                if (hzd.d(bgc.t0, ysbVar2)) {
+                    return ctb.p1(mb6.e(262144) ? 0.85f : 0.76f, ctb.v0(ctb.Te, ysbVar));
                 }
+                return yn2.o(ctb.v0(z ? ctb.s8 : ctb.Te, ysbVar), nr7.d4);
             default:
-                e S2 = LaunchActivity.S();
-                if (S2 != null) {
-                    if (j < 0) {
-                        long j2 = -j;
-                        if (!gd2.V(ef7.s1(i).M0(Long.valueOf(j2)))) {
-                            Bundle bundle = new Bundle();
-                            bundle.putLong("chat_id", j2);
-                            bundle.putInt(TeXSymbolParser.TYPE_ATTR, 3);
-                            lg2 lg2Var = new lg2(bundle);
-                            lg2Var.A0(ef7.s1(i).N0(j2));
-                            S2.presentFragment(lg2Var);
-                            break;
-                        } else {
-                            S2.presentFragment(new tm8(j2));
-                            break;
-                        }
-                    } else {
-                        S2.presentFragment(new PrivacyControlActivity(10, false));
-                        break;
-                    }
+                if (hzd.d(bgc.t0, ysbVar2)) {
+                    return ctb.p1(mb6.e(262144) ? 0.85f : 0.76f, ctb.v0(ctb.Te, ysbVar));
                 }
-                break;
+                return yn2.o(ctb.v0(z ? ctb.s8 : ctb.Te, ysbVar), nr7.d4);
         }
-    }
-
-    public /* synthetic */ am0(long j, int i, byte b) {
-        this.a = b;
-        this.c = j;
-        this.b = i;
     }
 }

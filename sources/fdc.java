@@ -1,48 +1,388 @@
 // default package
 
+import android.text.TextUtils;
+import android.util.LongSparseArray;
 import android.view.View;
-import android.widget.FrameLayout;
+import j$.util.Objects;
+import java.util.HashMap;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class fdc extends FrameLayout {
-    public int a;
-    public boolean b;
+public final class fdc extends ja {
+    public static int K = 10000;
+    public static LongSparseArray L;
+    public static HashMap M;
+    public int A;
+    public float B;
+    public long C;
+    public shc D;
+    public View.OnClickListener E;
+    public View.OnClickListener F;
+    public shc G;
+    public Object H;
+    public Object I;
+    public boolean J;
+    public View c;
+    public int d;
+    public boolean e;
+    public boolean f;
+    public boolean g;
+    public boolean h;
+    public int i;
+    public boolean j;
+    public int k;
+    public co2 l;
+    public CharSequence m;
+    public CharSequence n;
+    public CharSequence o;
+    public CharSequence p;
+    public String[] q;
+    public boolean r;
+    public boolean s;
+    public boolean t;
+    public boolean u;
+    public int v;
+    public int w;
+    public boolean x;
+    public long y;
+    public int z;
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3 = this.a;
-        View view = getParent() instanceof View ? (View) getParent() : null;
-        if (this.b && view != null) {
-            i3 = view.getPaddingBottom() + view.getPaddingTop() + i3;
-        }
-        if (view != null && view.getMeasuredHeight() > 0) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(view.getMeasuredHeight() - i3, TLObject.FLAG_30));
-            return;
-        }
-        if (View.MeasureSpec.getMode(i2) != 0) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2) - i3, TLObject.FLAG_30));
-            return;
-        }
-        int size = View.MeasureSpec.getSize(i2);
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30);
-        measureChildren(makeMeasureSpec, i2);
-        int i4 = 0;
-        for (int i5 = 0; i5 < getChildCount(); i5++) {
-            i4 = Math.max(i4, getChildAt(i5).getMeasuredHeight());
-        }
-        if (size > 0) {
-            i4 = Math.min(i4, size - i3);
-        }
-        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(i4, TLObject.FLAG_30));
+    public fdc(int i) {
+        super(i, false);
+        this.g = true;
+        this.v = -1;
+        this.J = true;
     }
 
-    public void setMinusHeight(int i) {
-        this.a = i;
+    public static fdc A(int i, CharSequence charSequence) {
+        fdc fdcVar = new fdc(35);
+        fdcVar.d = i;
+        fdcVar.m = charSequence;
+        return fdcVar;
     }
 
-    public void setMinusPadding(boolean z) {
-        this.b = z;
+    public static fdc B(String str, CharSequence charSequence, int i) {
+        fdc fdcVar = new fdc(41);
+        fdcVar.d = i;
+        fdcVar.m = charSequence;
+        fdcVar.p = str;
+        return fdcVar;
+    }
+
+    public static fdc C(int i, CharSequence charSequence) {
+        fdc fdcVar = new fdc(7);
+        fdcVar.d = i;
+        fdcVar.m = charSequence;
+        return fdcVar;
+    }
+
+    public static fdc D(CharSequence charSequence) {
+        fdc fdcVar = new fdc(7);
+        fdcVar.m = charSequence;
+        return fdcVar;
+    }
+
+    public static fdc E(int i) {
+        fdc fdcVar = new fdc(28);
+        fdcVar.A = i;
+        return fdcVar;
+    }
+
+    public static fdc F(int i, int i2) {
+        fdc fdcVar = new fdc(28);
+        fdcVar.d = i;
+        fdcVar.A = i2;
+        return fdcVar;
+    }
+
+    public static fdc G(int i, String str) {
+        fdc fdcVar = new fdc(39);
+        fdcVar.d = i;
+        fdcVar.m = str;
+        fdcVar.A = 1;
+        return fdcVar;
+    }
+
+    public static edc H(int i) {
+        LongSparseArray longSparseArray = L;
+        if (longSparseArray == null) {
+            return null;
+        }
+        return (edc) longSparseArray.get(i);
+    }
+
+    public static fdc L(Class cls) {
+        if (M == null) {
+            M = new HashMap();
+        }
+        if (L == null) {
+            L = new LongSparseArray();
+        }
+        edc edcVar = (edc) M.get(cls);
+        if (edcVar != null) {
+            return new fdc(edcVar.a);
+        }
+        qmb.f(cls, "UItemFactory was not setuped: ");
+        return null;
+    }
+
+    public static fdc b(String str) {
+        fdc fdcVar = new fdc(1);
+        fdcVar.m = str;
+        return fdcVar;
+    }
+
+    public static fdc c(int i, int i2, String str) {
+        fdc fdcVar = new fdc(3);
+        fdcVar.d = i;
+        fdcVar.k = i2;
+        fdcVar.m = str;
+        return fdcVar;
+    }
+
+    public static fdc d(int i, int i2, String str, String str2) {
+        fdc fdcVar = new fdc(3);
+        fdcVar.d = i;
+        fdcVar.k = i2;
+        fdcVar.m = str;
+        fdcVar.o = str2;
+        return fdcVar;
+    }
+
+    public static fdc e(int i, String str) {
+        fdc fdcVar = new fdc(3);
+        fdcVar.d = i;
+        fdcVar.m = str;
+        return fdcVar;
+    }
+
+    public static fdc f(String str, CharSequence charSequence, int i) {
+        fdc fdcVar = new fdc(3);
+        fdcVar.d = i;
+        fdcVar.m = str;
+        fdcVar.o = charSequence;
+        return fdcVar;
+    }
+
+    public static fdc g(CharSequence charSequence) {
+        fdc fdcVar = new fdc(7);
+        fdcVar.m = charSequence;
+        fdcVar.r = true;
+        return fdcVar;
+    }
+
+    public static fdc h(int i, int i2, h6b h6bVar) {
+        fdc fdcVar = new fdc(i + 18);
+        fdcVar.A = i2;
+        fdcVar.H = h6bVar;
+        return fdcVar;
+    }
+
+    public static fdc i(int i, CharSequence charSequence) {
+        fdc fdcVar = new fdc(4);
+        fdcVar.d = i;
+        fdcVar.m = charSequence;
+        return fdcVar;
+    }
+
+    public static fdc j(int i, View view) {
+        fdc fdcVar = new fdc(-1);
+        fdcVar.d = i;
+        fdcVar.c = view;
+        fdcVar.A = -1;
+        return fdcVar;
+    }
+
+    public static fdc k(View view) {
+        fdc fdcVar = new fdc(-1);
+        fdcVar.c = view;
+        fdcVar.A = -1;
+        return fdcVar;
+    }
+
+    public static fdc l(int i, View view) {
+        fdc fdcVar = new fdc(-4);
+        fdcVar.d = i;
+        fdcVar.c = view;
+        fdcVar.A = -1;
+        return fdcVar;
+    }
+
+    public static fdc m(View view) {
+        fdc fdcVar = new fdc(-4);
+        fdcVar.c = view;
+        fdcVar.A = -1;
+        return fdcVar;
+    }
+
+    public static fdc n(View view, int i) {
+        fdc fdcVar = new fdc(-4);
+        fdcVar.c = view;
+        fdcVar.A = i;
+        return fdcVar;
+    }
+
+    public static fdc o(int i, String str, String str2) {
+        fdc fdcVar = new fdc(40);
+        fdcVar.d = i;
+        fdcVar.m = str;
+        fdcVar.p = str2;
+        return fdcVar;
+    }
+
+    public static fdc p(int i) {
+        fdc fdcVar = new fdc(34);
+        fdcVar.A = i;
+        return fdcVar;
+    }
+
+    public static fdc q(int i, int i2) {
+        fdc fdcVar = new fdc(34);
+        fdcVar.d = i;
+        fdcVar.A = i2;
+        return fdcVar;
+    }
+
+    public static fdc r(View view, boolean z) {
+        fdc fdcVar = new fdc(-3);
+        fdcVar.c = view;
+        fdcVar.A = 0;
+        fdcVar.z = z ? 1 : 0;
+        return fdcVar;
+    }
+
+    public static fdc s(String str) {
+        fdc fdcVar = new fdc(31);
+        fdcVar.m = str;
+        return fdcVar;
+    }
+
+    public static fdc t(String str, String str2, View.OnClickListener onClickListener) {
+        fdc fdcVar = new fdc(31);
+        fdcVar.m = str;
+        fdcVar.n = str2;
+        fdcVar.E = onClickListener;
+        return fdcVar;
+    }
+
+    public static fdc u(int i, String str) {
+        fdc fdcVar = new fdc(0);
+        fdcVar.d = i;
+        fdcVar.m = str;
+        return fdcVar;
+    }
+
+    public static fdc v(String str) {
+        fdc fdcVar = new fdc(0);
+        fdcVar.m = str;
+        return fdcVar;
+    }
+
+    public static fdc w(tj1 tj1Var) {
+        fdc fdcVar = new fdc(24);
+        fdcVar.H = tj1Var;
+        return fdcVar;
+    }
+
+    public static fdc x(TLObject tLObject) {
+        fdc fdcVar = new fdc(32);
+        fdcVar.H = tLObject;
+        return fdcVar;
+    }
+
+    public static fdc y(int i, CharSequence charSequence) {
+        fdc fdcVar = new fdc(10);
+        fdcVar.d = i;
+        fdcVar.m = charSequence;
+        return fdcVar;
+    }
+
+    public static fdc z(int i, String str, String str2) {
+        fdc fdcVar = new fdc(44);
+        fdcVar.d = i;
+        fdcVar.m = str;
+        fdcVar.o = str2;
+        return fdcVar;
+    }
+
+    public final boolean I(Class cls) {
+        HashMap hashMap;
+        edc edcVar;
+        return this.a >= 10000 && (hashMap = M) != null && (edcVar = (edc) hashMap.get(cls)) != null && edcVar.a == this.a;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:27:0x0032, code lost:
+    
+        if (r4.m == null) goto L39;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean J(fdc fdcVar) {
+        int i = this.a;
+        if (i != fdcVar.a || this.d != fdcVar.d || this.g != fdcVar.g) {
+            return false;
+        }
+        if (i != 0 && i != 1) {
+            if (i != 3) {
+                if (i != 7) {
+                    if (i != 26) {
+                        if (i != 34 || this.A != fdcVar.A) {
+                            return false;
+                        }
+                    }
+                } else if (this.m == null) {
+                }
+            } else if (this.H != fdcVar.H || !TextUtils.equals(this.m, fdcVar.m) || !TextUtils.equals(this.o, fdcVar.o) || this.k != fdcVar.k || this.r != fdcVar.r || this.s != fdcVar.s) {
+                return false;
+            }
+            return true;
+        }
+        return TextUtils.equals(this.m, fdcVar.m);
+    }
+
+    public final boolean K(fdc fdcVar) {
+        return this.d == fdcVar.d && this.i == fdcVar.i && this.y == fdcVar.y && this.k == fdcVar.k && this.j == fdcVar.j && this.t == fdcVar.t && this.s == fdcVar.s && this.u == fdcVar.u && this.r == fdcVar.r && this.c == fdcVar.c && TextUtils.equals(this.m, fdcVar.m) && TextUtils.equals(this.n, fdcVar.n) && TextUtils.equals(this.o, fdcVar.o) && this.c == fdcVar.c && this.A == fdcVar.A && Math.abs(this.B - fdcVar.B) < 0.01f && this.C == fdcVar.C && this.l == fdcVar.l && Objects.equals(this.H, fdcVar.H) && Objects.equals(this.I, fdcVar.I);
+    }
+
+    public final void M(boolean z) {
+        this.e = z;
+        if (this.a == 11) {
+            this.a = 12;
+        }
+    }
+
+    @Override // ja
+    public final boolean a(ja jaVar) {
+        edc H;
+        if (this == jaVar) {
+            return true;
+        }
+        if (fdc.class != jaVar.getClass()) {
+            return false;
+        }
+        fdc fdcVar = (fdc) jaVar;
+        int i = this.a;
+        if (i == fdcVar.a) {
+            return i == 31 ? TextUtils.equals(this.m, fdcVar.m) && TextUtils.equals(this.n, fdcVar.n) : i == 28 ? this.A == fdcVar.A : (i == 35 || i == 37) ? this.d == fdcVar.d && TextUtils.equals(this.m, fdcVar.m) && this.e == fdcVar.e : (i < 10000 || (H = H(i)) == null) ? J(fdcVar) : H.c(this, fdcVar);
+        }
+        return false;
+    }
+
+    public final boolean equals(Object obj) {
+        edc H;
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || fdc.class != obj.getClass()) {
+            return false;
+        }
+        fdc fdcVar = (fdc) obj;
+        int i = this.a;
+        if (i == fdcVar.a) {
+            return (i == 36 || i == 35) ? this.d == fdcVar.d : i == 28 ? this.d == fdcVar.d : i == 31 ? TextUtils.equals(this.m, fdcVar.m) : (i < 10000 || (H = H(i)) == null) ? K(fdcVar) : H.e(this, fdcVar);
+        }
+        return false;
     }
 }

@@ -13,14 +13,14 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes3.dex */
 public final class b {
     public boolean i;
     public boolean j;
     public boolean l;
     public final /* synthetic */ c n;
-    public final i6c a = new i6c();
+    public final n7c a = new n7c();
     public final ArrayList b = new ArrayList();
     public final ArrayList c = new ArrayList();
     public final HashSet d = new HashSet();
@@ -50,7 +50,7 @@ public final class b {
         if (TextUtils.isEmpty(optString) || TextUtils.isEmpty(optString2)) {
             return null;
         }
-        return se4.q(optString, ":", optString2);
+        return of4.q(optString, ":", optString2);
     }
 
     public final void a() {
@@ -182,7 +182,7 @@ public final class b {
             }
             JSONObject jSONObject5 = z2 ? optJSONObject4 : (JSONObject) arrayList.get(0);
             long parseLong = Long.parseLong(jSONObject5.getString("value"));
-            if (z2 && parseLong < ef7.s1(cVar.a).l4.x0.f()) {
+            if (z2 && parseLong < fg7.s1(cVar.a).l4.x0.f()) {
                 return null;
             }
             TL_wallet.walletTransaction wallettransaction = new TL_wallet.walletTransaction();
@@ -281,7 +281,7 @@ public final class b {
         gettransactions.limit = 10;
         gettransactions.offset = "";
         this.j = true;
-        this.k = ConnectionsManager.getInstance(this.n.a).sendRequestTyped(gettransactions, new ic((byte) 0), new v45(this, gettransactions, (byte) 1));
+        this.k = ConnectionsManager.getInstance(this.n.a).sendRequestTyped(gettransactions, new hc((byte) 0), new t55(this, gettransactions, (byte) 1));
     }
 
     public final void i() {
@@ -295,21 +295,21 @@ public final class b {
         gettransactions.offset = this.h;
         this.l = true;
         byte b = 0;
-        this.m = ConnectionsManager.getInstance(this.n.a).sendRequestTyped(gettransactions, new ic(b), new v45(this, gettransactions, b));
+        this.m = ConnectionsManager.getInstance(this.n.a).sendRequestTyped(gettransactions, new hc(b), new t55(this, gettransactions, b));
     }
 
     public final void j() {
         c cVar = this.n;
-        lq7.f(cVar.a).k(lq7.d4, this, cVar);
+        nr7.f(cVar.a).k(nr7.d4, this, cVar);
     }
 
     public final void l() {
         int i;
         TL_wallet.WalletTransactionPeer walletTransactionPeer;
         String str;
-        i6c i6cVar = this.a;
-        HashMap hashMap = i6cVar.b;
-        HashSet hashSet = i6cVar.a;
+        n7c n7cVar = this.a;
+        HashMap hashMap = n7cVar.b;
+        HashSet hashSet = n7cVar.a;
         c cVar = this.n;
         ArrayList arrayList = cVar.p;
         cVar.v0(arrayList);
@@ -337,9 +337,9 @@ public final class b {
                             wallettransaction2.normalMessageBodyHash = wallettransaction.normalMessageBodyHash;
                         }
                         arrayList.remove(size);
-                        y45 y45Var = (y45) cVar.u.remove(wallettransaction);
-                        if (y45Var != null) {
-                            y45Var.c();
+                        w55 w55Var = (w55) cVar.u.remove(wallettransaction);
+                        if (w55Var != null) {
+                            w55Var.c();
                         }
                     }
                 }
@@ -359,7 +359,7 @@ public final class b {
         arrayList3.clear();
         arrayList3.addAll(arrayList);
         arrayList3.addAll(arrayList2);
-        List.-EL.sort(arrayList3, new p03((byte) 24));
+        List.-EL.sort(arrayList3, new i13((byte) 24));
         hashSet.clear();
         hashMap.clear();
         int size3 = arrayList3.size();
@@ -372,6 +372,6 @@ public final class b {
             }
         }
         hashMap.clear();
-        i6cVar.b(4, new ArrayList(hashSet));
+        n7cVar.b(4, new ArrayList(hashSet));
     }
 }

@@ -1,47 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class qf9 {
-    public static final /* synthetic */ Throwable a;
-    public static final /* synthetic */ qf9 b;
+import android.view.animation.Interpolator;
+import java.util.Collections;
+import java.util.Iterator;
 
-    static {
-        try {
-            b = new qf9();
-        } catch (Throwable th) {
-            a = th;
-        }
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class qf9 implements Iterable {
+    public final fa6 a;
+
+    public qf9(pf9 pf9Var, Interpolator interpolator, long j) {
+        this.a = new fa6(new ap4(this, pf9Var, false, (byte) 23), interpolator, j);
     }
 
-    public static qf9 a() {
-        String stringBuffer;
-        qf9 qf9Var = b;
-        if (qf9Var != null) {
-            return qf9Var;
-        }
-        Throwable th = a;
-        if (th == null) {
-            stringBuffer = "com.googlecode.mp4parser.RequiresParseDetailAspect";
-        } else {
-            StringBuffer stringBuffer2 = new StringBuffer("Exception while initializing com.googlecode.mp4parser.RequiresParseDetailAspect: ");
-            stringBuffer2.append(th);
-            stringBuffer = stringBuffer2.toString();
-        }
-        op7 op7Var = new op7(stringBuffer);
-        op7Var.a = th;
-        throw op7Var;
+    public final void h(Object obj, boolean z) {
+        this.a.m(obj != null ? Collections.singletonList(obj) : null, z);
     }
 
-    public static void b(a3d a3dVar) {
-        Object obj = a3dVar.c;
-        if (obj instanceof z1) {
-            if (((z1) obj).isParsed()) {
-                return;
-            }
-            ((z1) obj).parseDetails();
-        } else {
-            throw new RuntimeException("Only methods in subclasses of " + z1.class.getName() + " can  be annotated with ParseDetail");
-        }
+    @Override // java.lang.Iterable
+    public final Iterator iterator() {
+        return this.a.b.iterator();
     }
 }

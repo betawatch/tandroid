@@ -1,57 +1,67 @@
 // default package
 
-import android.content.Context;
+import android.media.session.MediaSession;
+import android.os.Bundle;
 import android.text.TextUtils;
-import android.view.View;
-import android.widget.TextView;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class ifa extends zbc {
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class ifa {
+    public static final String f;
+    public static final String g;
+    public static final String h;
+    public static final String i;
+    public static final String j;
+    public static final String k;
+    public static final String l;
+    public static final String m;
+    public static final String n;
+    public static final String o;
+    public final int a;
+    public final String b;
+    public final w27 c;
+    public final Bundle d;
+    public final MediaSession.Token e;
+
     static {
-        zbc.h(new ifa());
+        String str = jhc.a;
+        f = "0";
+        g = "1";
+        h = "2";
+        i = "3";
+        j = "4";
+        k = "5";
+        l = "6";
+        m = "7";
+        n = "8";
+        o = "9";
     }
 
-    public static acc i(int i, int i2, int i3, int i4, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3) {
-        acc K = acc.K(ifa.class);
-        K.d = i;
-        K.k = i4;
-        K.m = charSequence;
-        K.n = charSequence2;
-        K.o = charSequence3;
-        K.C = (i3 << 32) | (i2 & 4294967295L);
-        return K;
+    public ifa(int i2, String str, w27 w27Var, Bundle bundle, MediaSession.Token token) {
+        str.getClass();
+        this.a = i2;
+        this.b = str;
+        this.c = w27Var;
+        this.d = bundle;
+        this.e = token;
     }
 
-    @Override // zbc
-    public final void b(View view, acc accVar, boolean z, jdc jdcVar, odc odcVar) {
-        long j = accVar.C;
-        int i = (int) j;
-        int i2 = (int) (j >>> 32);
-        jfa jfaVar = (jfa) view;
-        int i3 = accVar.k;
-        CharSequence charSequence = accVar.m;
-        CharSequence charSequence2 = accVar.n;
-        CharSequence charSequence3 = accVar.o;
-        TextView textView = jfaVar.e;
-        TextView textView2 = jfaVar.f;
-        jfaVar.n = (i == 0 && i2 == 0) ? false : true;
-        jfaVar.c.setVisibility(i3 != 0 ? 0 : 8);
-        textView.setTranslationX(i3 == 0 ? hl.M(2.0f) : 0.0f);
-        textView2.setTranslationX(i3 == 0 ? hl.M(2.0f) : 0.0f);
-        jfaVar.b.b(i, i2);
-        jfaVar.d.setImageResource(i3);
-        textView.setText(charSequence);
-        boolean isEmpty = TextUtils.isEmpty(charSequence2);
-        jfaVar.r = !isEmpty;
-        textView2.setVisibility(isEmpty ? 8 : 0);
-        textView2.setText(charSequence2);
-        jfaVar.setValue(charSequence3);
-        jfaVar.updateColors();
+    public final boolean equals(Object obj) {
+        if (obj instanceof ifa) {
+            ifa ifaVar = (ifa) obj;
+            if (this.a == ifaVar.a && TextUtils.equals(this.b, ifaVar.b) && this.c == ifaVar.c && Objects.equals(this.e, ifaVar.e)) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override // zbc
-    public final View d(Context context, ra9 ra9Var, int i, trb trbVar) {
-        return new jfa(context, trbVar);
+    public final int hashCode() {
+        return Objects.hash(Integer.valueOf(this.a), 0, 1011001300, 10, this.b, "", null, this.c, this.e, null);
+    }
+
+    public final String toString() {
+        return "SessionToken {pkg=" + this.b + " type=0 libraryVersion=1011001300 interfaceVersion=10 service= IMediaSession=" + this.c + " extras=" + this.d + "}";
     }
 }

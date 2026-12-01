@@ -1,13 +1,11 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.content.DialogInterface;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class o36 implements ngc {
+public final /* synthetic */ class o36 implements DialogInterface.OnDismissListener {
     public final /* synthetic */ byte a;
     public final /* synthetic */ LaunchActivity b;
 
@@ -16,44 +14,23 @@ public final /* synthetic */ class o36 implements ngc {
         this.b = launchActivity;
     }
 
-    @Override // ngc
-    public final void a(Object obj) {
-        e lastFragment;
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
+        byte b2 = 0;
         LaunchActivity launchActivity = this.b;
         switch (b) {
             case 0:
-                TLRPC.User user = (TLRPC.User) obj;
                 String str = LaunchActivity.C1;
-                ef7.s1(launchActivity.P).G3(null, user, null, 0, null, false, false);
+                launchActivity.w1 = false;
+                break;
+            case 1:
+                String str2 = LaunchActivity.C1;
+                gl.e3(new v26(launchActivity, (byte) 10), 30000L);
                 break;
             default:
-                boolean booleanValue = ((Boolean) obj).booleanValue();
-                String str2 = LaunchActivity.C1;
-                if (launchActivity.p0 != null && booleanValue && oa6.c() < 100 && (lastFragment = launchActivity.p0.getLastFragment()) != null && !(lastFragment instanceof wa6)) {
-                    int b2 = oa6.b();
-                    e31 b0 = e31.b0(lastFragment);
-                    dh0 dh0Var = new dh0(b2 / 100.0f, lastFragment.getThemedColor(xrb.Y5));
-                    String M0 = xd6.M0(2131748461, null);
-                    String a0 = xd6.a0("LowPowerEnabledSubtitle", null, 2131748462, String.format("%d%%", Integer.valueOf(b2)));
-                    String M02 = xd6.M0(2131751392, null);
-                    x16 x16Var = new x16(launchActivity, (byte) 9);
-                    b0.getClass();
-                    Context X = b0.X();
-                    trb trbVar = b0.c;
-                    t21 t21Var = new t21(X, trbVar);
-                    t21Var.a.setImageDrawable(dh0Var);
-                    t21Var.b.setText(M0);
-                    t21Var.c.setText(a0);
-                    u21 u21Var = new u21(trbVar, b0.X(), true);
-                    u21Var.e(M02);
-                    u21Var.b = x16Var;
-                    t21Var.setButton(u21Var);
-                    w21 b3 = b0.b(t21Var, 2750);
-                    b3.j = 5000;
-                    b3.j();
-                    break;
-                }
+                String str3 = LaunchActivity.C1;
+                gl.e3(new v26(launchActivity, b2), 30000L);
                 break;
         }
     }

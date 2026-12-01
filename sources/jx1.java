@@ -1,26 +1,58 @@
 // default package
 
+import android.app.Activity;
 import android.view.View;
+import android.widget.ImageView;
+import org.telegram.messenger.beta.R;
 import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class jx1 implements ha9 {
-    public final /* synthetic */ ChatActivityEnterView a;
+public final class jx1 implements View.OnClickListener {
+    public final /* synthetic */ ov1 a;
+    public final /* synthetic */ Activity b;
+    public final /* synthetic */ ChatActivityEnterView c;
 
-    public /* synthetic */ jx1(ChatActivityEnterView chatActivityEnterView) {
-        this.a = chatActivityEnterView;
+    public jx1(ChatActivityEnterView chatActivityEnterView, ov1 ov1Var, Activity activity) {
+        this.c = chatActivityEnterView;
+        this.a = ov1Var;
+        this.b = activity;
     }
 
-    @Override // ha9
-    public final boolean d(int i, View view) {
-        if (!(view instanceof cp0)) {
-            return false;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        String str;
+        int i;
+        ChatActivityEnterView chatActivityEnterView = this.c;
+        ImageView imageView = chatActivityEnterView.x2;
+        ov1 ov1Var = this.a;
+        if (ov1Var == null) {
+            return;
         }
-        String str = ((cp0) view).getCommand() + " ";
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        chatActivityEnterView.setFieldText(str);
-        chatActivityEnterView.n0.c();
-        return true;
+        chatActivityEnterView.V2 = !chatActivityEnterView.V2;
+        i53 i53Var = chatActivityEnterView.f0;
+        if (i53Var == null) {
+            i53Var = new i53(this.b, R.drawable.input_notify_on, ctb.Nl);
+            chatActivityEnterView.f0 = i53Var;
+        }
+        i53Var.a(chatActivityEnterView.V2, true);
+        imageView.setImageDrawable(chatActivityEnterView.f0);
+        fg7.s1(chatActivityEnterView.R).X3.edit().putBoolean("silent_" + chatActivityEnterView.F3, chatActivityEnterView.V2).commit();
+        ot7.n(chatActivityEnterView.R).c0(chatActivityEnterView.F3, ov1Var.c(), true);
+        ov1Var.h6();
+        UndoView undoView = ov1Var.N3;
+        if (undoView != null) {
+            undoView.j(!chatActivityEnterView.V2 ? 54 : 55, 0L, null);
+        }
+        if (chatActivityEnterView.V2) {
+            str = "AccDescrChanSilentOn";
+            i = 2131754902;
+        } else {
+            str = "AccDescrChanSilentOff";
+            i = 2131754903;
+        }
+        imageView.setContentDescription(ve6.M0(i, str));
+        chatActivityEnterView.y2(true);
     }
 }

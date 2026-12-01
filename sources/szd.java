@@ -1,56 +1,71 @@
 // default package
 
-import sun.misc.Unsafe;
+import android.net.Uri;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.util.Log;
+import com.google.android.gms.wearable.internal.DataItemAssetParcelable;
+import java.util.HashMap;
+import java.util.Map;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class szd {
-    public static final xa1 a(kx2 kx2Var) {
-        Unsafe unsafe;
-        xa1 xa1Var;
-        xa1 xa1Var2;
-        if (!(kx2Var instanceof lp3)) {
-            return new xa1(1, kx2Var);
+public final class szd extends c4 {
+    public static final Parcelable.Creator<szd> CREATOR = new zzd(0);
+    public final Uri a;
+    public final HashMap b;
+    public final byte[] c;
+
+    public szd(Uri uri, Bundle bundle, byte[] bArr) {
+        this.a = uri;
+        HashMap hashMap = new HashMap();
+        ClassLoader classLoader = DataItemAssetParcelable.class.getClassLoader();
+        w1f.h(classLoader);
+        bundle.setClassLoader(classLoader);
+        for (String str : bundle.keySet()) {
+            Parcelable parcelable = bundle.getParcelable(str);
+            w1f.h(parcelable);
+            hashMap.put(str, (DataItemAssetParcelable) parcelable);
         }
-        lp3 lp3Var = (lp3) kx2Var;
-        long j = lp3.n;
-        loop0: while (true) {
-            unsafe = ex.a;
-            Object objectVolatile = unsafe.getObjectVolatile(lp3Var, j);
-            xa1Var = null;
-            sy5 sy5Var = pbc.b;
-            if (objectVolatile == null) {
-                unsafe.putObjectVolatile(lp3Var, j, sy5Var);
-                xa1Var2 = null;
-                break;
-            }
-            if (objectVolatile instanceof xa1) {
-                do {
-                    unsafe = ex.a;
-                    if (unsafe.compareAndSwapObject(lp3Var, lp3.n, objectVolatile, sy5Var)) {
-                        xa1Var2 = (xa1) objectVolatile;
-                        break loop0;
-                    }
-                } while (unsafe.getObjectVolatile(lp3Var, j) == objectVolatile);
-            } else if (objectVolatile != sy5Var && !(objectVolatile instanceof Throwable)) {
-                d85.h(objectVolatile, "Inconsistent state ");
-                return null;
-            }
+        this.b = hashMap;
+        this.c = bArr;
+    }
+
+    public final String toString() {
+        boolean isLoggable = Log.isLoggable("DataItem", 3);
+        StringBuilder sb = new StringBuilder("DataItemParcelable[@");
+        sb.append(Integer.toHexString(hashCode()));
+        byte[] bArr = this.c;
+        sb.append(",dataSz=".concat((bArr == null ? "null" : Integer.valueOf(bArr.length)).toString()));
+        HashMap hashMap = this.b;
+        sb.append(", numAssets=" + hashMap.size());
+        sb.append(", uri=".concat(String.valueOf(this.a)));
+        if (!isLoggable) {
+            sb.append("]");
+            return sb.toString();
         }
-        if (xa1Var2 != null) {
-            long j2 = xa1.n;
-            Object objectVolatile2 = unsafe.getObjectVolatile(xa1Var2, j2);
-            if (!(objectVolatile2 instanceof gq2) || ((gq2) objectVolatile2).d == null) {
-                unsafe.putIntVolatile(xa1Var2, xa1.f, 536870911);
-                unsafe.putObjectVolatile(xa1Var2, j2, h9.a);
-                xa1Var = xa1Var2;
-            } else {
-                xa1Var2.n();
-            }
-            if (xa1Var != null) {
-                return xa1Var;
-            }
+        sb.append("]\n  assets: ");
+        for (String str : hashMap.keySet()) {
+            sb.append("\n    " + str + ": " + String.valueOf(hashMap.get(str)));
         }
-        return new xa1(2, kx2Var);
+        sb.append("\n  ]");
+        return sb.toString();
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        x3f.k(parcel, 2, this.a, i);
+        Bundle bundle = new Bundle();
+        ClassLoader classLoader = DataItemAssetParcelable.class.getClassLoader();
+        w1f.h(classLoader);
+        bundle.setClassLoader(classLoader);
+        for (Map.Entry entry : this.b.entrySet()) {
+            bundle.putParcelable((String) entry.getKey(), new DataItemAssetParcelable((DataItemAssetParcelable) entry.getValue()));
+        }
+        x3f.b(parcel, 4, bundle);
+        x3f.c(parcel, 5, this.c);
+        x3f.s(parcel, r);
     }
 }

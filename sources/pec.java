@@ -1,20 +1,20 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.view.View;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class pec extends c4 {
-    public static final Parcelable.Creator<pec> CREATOR = new xqe((byte) 29);
-    public String a;
-    public String b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class pec implements qhc, rhc {
+    public final /* synthetic */ qec a;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.l(parcel, 2, this.a);
-        u2f.l(parcel, 3, this.b);
-        u2f.s(parcel, r);
+    @Override // rhc
+    public final Boolean e(fdc fdcVar, View view, Integer num, Float f, Float f2) {
+        return Boolean.valueOf(this.a.b0(fdcVar, view));
+    }
+
+    @Override // qhc
+    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        this.a.a0((fdc) obj, (View) obj2);
     }
 }

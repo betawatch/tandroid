@@ -1,95 +1,321 @@
 // default package
 
-import java.util.Iterator;
+import android.content.pm.PackageManager;
+import android.content.pm.Signature;
+import android.location.Location;
+import android.os.Parcel;
+import android.text.Editable;
+import android.util.Log;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.nio.ShortBuffer;
+import java.nio.channels.FileLock;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class mge extends xde {
-    public static final Object[] F;
-    public static final mge G;
-    public final transient int E;
-    public final transient Object[] s;
-    public final transient int w;
-    public final transient Object[] x;
-    public final transient int y;
+public class mge implements le9, b8c, xi0, d22, ml0, tmc, be4, h33, s30, rk2 {
+    public static mge E;
+    public static final mge a = new mge();
+    public static final mge b = new mge();
+    public static final mge c = new mge();
+    public static final /* synthetic */ mge d = new mge();
+    public static final mge e = new mge();
+    public static final mge f = new mge();
+    public static final mge h = new mge();
+    public static final mge n = new mge();
+    public static final mge r = new mge();
+    public static final mge s = new mge();
+    public static final mge w = new mge();
+    public static final mge x = new mge();
+    public static final /* synthetic */ mge y = new mge();
 
-    static {
-        Object[] objArr = new Object[0];
-        F = objArr;
-        G = new mge(0, 0, 0, objArr, objArr);
-    }
-
-    public mge(int i, int i2, int i3, Object[] objArr, Object[] objArr2) {
-        super((byte) 5);
-        this.s = objArr;
-        this.w = i;
-        this.x = objArr2;
-        this.y = i2;
-        this.E = i3;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        if (obj != null) {
-            Object[] objArr = this.x;
-            if (objArr.length != 0) {
-                int a = fbf.a(obj.hashCode());
-                while (true) {
-                    int i = a & this.y;
-                    Object obj2 = objArr[i];
-                    if (obj2 == null) {
-                        return false;
-                    }
-                    if (obj2.equals(obj)) {
-                        return true;
-                    }
-                    a = i + 1;
-                }
-            }
-        }
+    @Override // d22
+    public final boolean B0() {
         return false;
     }
 
-    @Override // xde, java.util.Collection, java.util.Set
-    public final int hashCode() {
-        return this.w;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        bde bdeVar = this.n;
-        if (bdeVar == null) {
-            bdeVar = bde.z(this.E, this.s);
-            this.n = bdeVar;
-        }
-        return bdeVar.listIterator(0);
-    }
-
-    @Override // q8d
-    public final int p(Object[] objArr) {
-        Object[] objArr2 = this.s;
-        int i = this.E;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override // q8d
-    public final int q() {
-        return this.E;
-    }
-
-    @Override // q8d
-    public final int s() {
+    @Override // ml0
+    public final int K1() {
         return 0;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.E;
+    @Override // ml0
+    public final int V() {
+        return 0;
     }
 
-    @Override // q8d
-    public final Object[] x() {
-        return this.s;
+    @Override // le9
+    public final void accept(Object obj, Object obj2) {
+        ayd aydVar = (ayd) obj;
+        TaskCompletionSource taskCompletionSource = (TaskCompletionSource) obj2;
+        r26 r26Var = new r26(Long.MAX_VALUE, 0, false, null, null);
+        gxe gxeVar = aydVar.B;
+        ha4 ha4Var = null;
+        ha4[] ha4VarArr = gxeVar == null ? null : gxeVar.b;
+        if (ha4VarArr != null) {
+            int length = ha4VarArr.length;
+            int i = 0;
+            while (true) {
+                if (i >= length) {
+                    break;
+                }
+                ha4 ha4Var2 = ha4VarArr[i];
+                if ("get_last_location_with_request".equals(ha4Var2.a)) {
+                    ha4Var = ha4Var2;
+                    break;
+                }
+                i++;
+            }
+            if (ha4Var != null && ha4Var.b() >= 1) {
+                hdf hdfVar = (hdf) aydVar.k();
+                rud rudVar = new rud(taskCompletionSource, (byte) 0);
+                Parcel R = hdfVar.R();
+                int i2 = ard.a;
+                R.writeInt(1);
+                r26Var.writeToParcel(R, 0);
+                ard.c(R, rudVar);
+                hdfVar.V(R, 82);
+                return;
+            }
+        }
+        hdf hdfVar2 = (hdf) aydVar.k();
+        Parcel R2 = hdfVar2.R();
+        Parcel obtain = Parcel.obtain();
+        try {
+            try {
+                hdfVar2.b.transact(7, R2, obtain, 0);
+                obtain.readException();
+                R2.recycle();
+                Location location = (Location) ard.a(obtain, Location.CREATOR);
+                obtain.recycle();
+                taskCompletionSource.setResult(location);
+            } catch (RuntimeException e2) {
+                obtain.recycle();
+                throw e2;
+            }
+        } catch (Throwable th) {
+            R2.recycle();
+            throw th;
+        }
+    }
+
+    @Override // b8c
+    public final Object apply(Object obj) {
+        return (byte[]) obj;
+    }
+
+    @Override // be4
+    public final String b() {
+        return null;
+    }
+
+    @Override // tmc
+    public final qmc c(Class cls, i33 i33Var) {
+        i33Var.getClass();
+        return new ms4(true);
+    }
+
+    @Override // rk2
+    public final long e() {
+        return System.currentTimeMillis();
+    }
+
+    public final boolean f(int i) {
+        return 4 <= i || Log.isLoggable("FirebaseCrashlytics", i);
+    }
+
+    public final void g(String str) {
+        if (f(3)) {
+            Log.d("FirebaseCrashlytics", str, null);
+        }
+    }
+
+    @Override // ml0
+    public final int g0() {
+        return 0;
+    }
+
+    @Override // ml0
+    public final float g1() {
+        return 0.0f;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:13:0x0078  */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x0041 A[EXC_TOP_SPLITTER, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:31:0x0032  */
+    /* JADX WARN: Removed duplicated region for block: B:8:0x001f  */
+    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:26:0x0072 -> B:10:0x0075). Please report as a decompilation issue!!! */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object h(FileOutputStream fileOutputStream, dy2 dy2Var) {
+        hm7 hm7Var;
+        int i;
+        FileOutputStream fileOutputStream2;
+        long j;
+        hm7 hm7Var2;
+        if (dy2Var instanceof hm7) {
+            hm7Var = (hm7) dy2Var;
+            int i2 = hm7Var.e;
+            if ((i2 & TLObject.FLAG_31) != 0) {
+                hm7Var.e = i2 - TLObject.FLAG_31;
+                Object obj = hm7Var.c;
+                i = hm7Var.e;
+                if (i == 0) {
+                    if (i != 1) {
+                        qmb.g("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    j = hm7Var.b;
+                    FileOutputStream fileOutputStream3 = hm7Var.a;
+                    l3f.b(obj);
+                    fileOutputStream2 = fileOutputStream3;
+                    hm7Var2 = hm7Var;
+                    j <<= 1;
+                    if (j <= 60000) {
+                        FileLock lock = fileOutputStream2.getChannel().lock(0L, Long.MAX_VALUE, false);
+                        lock.getClass();
+                        return lock;
+                    }
+                    try {
+                    } catch (IOException e2) {
+                        String message = e2.getMessage();
+                        if (message == null || gib.f(0, 2, message, "Resource deadlock would occur") < 0) {
+                            throw e2;
+                        }
+                        hm7Var2.a = fileOutputStream2;
+                        hm7Var2.b = j;
+                        hm7Var2.e = 1;
+                        Object a2 = zne.a(j, hm7Var2);
+                        zy2 zy2Var = zy2.a;
+                        if (a2 == zy2Var) {
+                            return zy2Var;
+                        }
+                    }
+                    FileLock lock2 = fileOutputStream2.getChannel().lock(0L, Long.MAX_VALUE, false);
+                    lock2.getClass();
+                    return lock2;
+                }
+                l3f.b(obj);
+                fileOutputStream2 = fileOutputStream;
+                j = 10;
+                hm7Var2 = hm7Var;
+                if (j <= 60000) {
+                }
+            }
+        }
+        hm7Var = new hm7(this, dy2Var);
+        Object obj2 = hm7Var.c;
+        i = hm7Var.e;
+        if (i == 0) {
+        }
+    }
+
+    @Override // ml0
+    public final int h1() {
+        return 0;
+    }
+
+    public Signature[] i(PackageManager packageManager, String str) {
+        return packageManager.getPackageInfo(str, 64).signatures;
+    }
+
+    @Override // tmc
+    public final /* synthetic */ qmc j(mj2 mj2Var, i33 i33Var) {
+        return nsb.a(this, mj2Var, i33Var);
+    }
+
+    @Override // s30
+    public final void j0(ShortBuffer shortBuffer, int i, ShortBuffer shortBuffer2, int i2) {
+        int min = Math.min(shortBuffer.remaining(), shortBuffer2.remaining() / 2);
+        for (int i3 = 0; i3 < min; i3++) {
+            short s2 = shortBuffer.get();
+            shortBuffer2.put(s2);
+            shortBuffer2.put(s2);
+        }
+    }
+
+    public final void k(String str) {
+        if (f(2)) {
+            Log.v("FirebaseCrashlytics", str, null);
+        }
+    }
+
+    public final void l(String str, Exception exc) {
+        if (f(5)) {
+            Log.w("FirebaseCrashlytics", str, exc);
+        }
+    }
+
+    @Override // d22
+    public final void p(p1 p1Var) {
+        p1Var.run();
+    }
+
+    @Override // s30
+    public final int p1(int i, int i2, int i3) {
+        return i << 1;
+    }
+
+    @Override // ml0
+    public final int r1() {
+        return 0;
+    }
+
+    @Override // ml0
+    public final int u0() {
+        return 0;
+    }
+
+    @Override // ml0
+    public final float w0() {
+        return -1.0f;
+    }
+
+    @Override // d22
+    public final boolean x() {
+        return false;
+    }
+
+    @Override // ml0
+    public final float y0() {
+        return -1.0f;
+    }
+
+    @Override // d22
+    public final void L() {
+    }
+
+    @Override // be4
+    public final void a() {
+    }
+
+    @Override // d22
+    public final void b0() {
+    }
+
+    @Override // xi0
+    public final long d(long j) {
+        return j;
+    }
+
+    @Override // d22
+    public final void f0(Object obj) {
+    }
+
+    @Override // d22
+    public final void q0(TLRPC.User user) {
+    }
+
+    @Override // d22
+    public final void n0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
+    }
+
+    @Override // d22
+    public final void z0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
     }
 }

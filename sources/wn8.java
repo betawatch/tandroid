@@ -1,130 +1,430 @@
 // default package
 
+import android.animation.ValueAnimator;
 import android.content.Context;
+import android.graphics.Canvas;
 import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.util.SparseIntArray;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewConfiguration;
+import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class wn8 extends FrameLayout implements zx7 {
-    public final trb a;
-    public final ArrayList b;
-    public final vn8 c;
-    public final vn8 d;
-    public final vn8 e;
-    public final boolean f;
+public final class wn8 extends FrameLayout {
+    public boolean E;
+    public float F;
+    public ValueAnimator G;
+    public int H;
+    public final on I;
+    public final ysb J;
+    public int K;
+    public un8 L;
+    public final Rect M;
+    public boolean N;
+    public float O;
+    public float P;
+    public Runnable Q;
+    public boolean R;
+    public final SparseIntArray a;
+    public float b;
+    public float c;
+    public final tq3 d;
+    public boolean e;
+    public boolean f;
+    public boolean h;
+    public final Paint n;
+    public final Paint r;
+    public int s;
+    private Path w;
+    public final RectF x;
+    public final ArrayList y;
 
-    public wn8(Context context, trb trbVar) {
+    public wn8(Context context, ysb ysbVar) {
         super(context);
-        this.b = new ArrayList();
-        this.a = trbVar;
-        for (l46 l46Var : l46.values()) {
-            if (l46Var.e) {
-                this.b.add(l46Var);
-            }
-            if (this.b.size() == 3) {
-                break;
-            }
-        }
-        if (this.b.size() < 3) {
-            ed4.g(new IllegalArgumentException("There should be at least 3 premium icons!"), true);
-            this.f = true;
-        } else {
-            this.c = a(context, 0);
-            this.d = a(context, 1);
-            this.e = a(context, 2);
-            setClipChildren(false);
-        }
-    }
-
-    public final vn8 a(Context context, int i) {
-        l46 l46Var = (l46) this.b.get(i);
-        vn8 vn8Var = new vn8(context);
-        yya yyaVar = new yya(20);
-        vn8Var.e = yyaVar;
+        this.a = new SparseIntArray();
+        this.c = -1.0f;
         Paint paint = new Paint(1);
-        vn8Var.f = paint;
-        yyaVar.r = (byte) 12;
-        yyaVar.s = (byte) 8;
-        yyaVar.t = (byte) 6;
-        if (i == 1) {
-            yyaVar.N = 1001;
-        }
-        if (i == 0) {
-            yyaVar.N = 1002;
-        }
-        yyaVar.O = this.a;
-        yyaVar.P = xrb.Qk;
-        yyaVar.c();
-        paint.setColor(-1);
-        vn8Var.setLayoutParams(rwe.d(-2, -2.0f, 17, 0.0f, 52.0f, 0.0f, 0.0f));
-        vn8Var.setForeground(l46Var.c);
-        vn8Var.setBackgroundResource(l46Var.b);
-        vn8Var.setPadding(hl.M(8.0f));
-        vn8Var.setBackgroundOuterPadding(hl.M(32.0f));
-        addView(vn8Var);
-        return vn8Var;
+        this.n = paint;
+        this.r = new Paint();
+        this.s = 0;
+        this.w = new Path();
+        this.x = new RectF();
+        this.y = new ArrayList();
+        this.H = -1;
+        this.I = new on((int[]) null);
+        this.K = -1;
+        this.M = new Rect();
+        this.J = ysbVar;
+        this.d = new tq3(context, new b32(this, ViewConfiguration.get(context).getScaledTouchSlop(), (byte) 2));
+        paint.setColor(-16777216);
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
+    public final void a(float f, float f2) {
+        ValueAnimator duration = ValueAnimator.ofFloat(this.b, f).setDuration((long) (Math.max(0.5f, Math.abs(this.b - f) - Math.min(0.2f, f2)) * 300.0f));
+        duration.setInterpolator(q53.f);
+        this.I.d();
+        duration.addUpdateListener(new tn8(this, (byte) 0));
+        duration.addListener(new t7(this, f, (byte) 4));
+        duration.start();
+    }
+
+    @Override // android.view.ViewGroup
+    public final void addView(View view, int i, ViewGroup.LayoutParams layoutParams) {
+        super.addView(view, i, layoutParams);
+        c(true);
+    }
+
+    public final void b(boolean z) {
         if (this.f) {
             return;
         }
-        int min = Math.min(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
-        int M = hl.M(76.0f);
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.c.getLayoutParams();
-        layoutParams.height = M;
-        layoutParams.width = M;
-        float f = M;
-        layoutParams.bottomMargin = (int) ((min * 0.1f) + f);
-        FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) this.d.getLayoutParams();
-        layoutParams2.height = M;
-        layoutParams2.width = M;
-        int i3 = (int) (f * 0.95f);
-        layoutParams2.rightMargin = i3;
-        FrameLayout.LayoutParams layoutParams3 = (FrameLayout.LayoutParams) this.e.getLayoutParams();
-        layoutParams3.height = M;
-        layoutParams3.width = M;
-        layoutParams3.leftMargin = i3;
+        if (z) {
+            a(0.0f, 0.0f);
+            return;
+        }
+        this.H = -1;
+        this.b = 0.0f;
+        c(true);
     }
 
-    @Override // zx7
-    public void setOffset(float f) {
+    public final void c(boolean z) {
+        float f;
+        float f2;
+        if (this.O != this.c || this.P != this.b) {
+            ArrayList arrayList = this.y;
+            if (!arrayList.isEmpty()) {
+                for (int i = 0; i < arrayList.size(); i++) {
+                    ((vn8) arrayList.get(i)).a(this.c, this.b);
+                }
+            }
+            this.O = this.c;
+            this.P = this.b;
+        }
+        View childAt = getChildAt(0);
+        int i2 = this.H;
+        View childAt2 = (i2 < 0 || i2 >= getChildCount()) ? null : getChildAt(this.H);
+        childAt.setTranslationX((-this.b) * getWidth() * 0.5f);
+        float f3 = ((1.0f - this.b) * 0.05f) + 0.95f;
+        childAt.setScaleX(f3);
+        childAt.setScaleY(f3);
+        if (childAt2 != null) {
+            childAt2.setTranslationX((1.0f - this.b) * getWidth());
+        }
+        for (int i3 = 0; i3 < getChildCount(); i3++) {
+            View childAt3 = getChildAt(i3);
+            if (i3 == 0) {
+                if (this.b == 1.0f && childAt3.getVisibility() != 4) {
+                    childAt3.setVisibility(4);
+                }
+                if (this.b != 1.0f && childAt3.getVisibility() != 0) {
+                    childAt3.setVisibility(0);
+                }
+            } else if (i3 == this.H) {
+                if (this.b == 0.0f && childAt3.getVisibility() != 4) {
+                    childAt3.setVisibility(4);
+                }
+                if (this.b != 0.0f && childAt3.getVisibility() != 0) {
+                    childAt3.setVisibility(0);
+                }
+            } else {
+                childAt3.setVisibility(4);
+            }
+        }
+        float measuredWidth = childAt.getMeasuredWidth();
+        float measuredHeight = childAt.getMeasuredHeight();
+        if (childAt2 != null) {
+            f = childAt2.getMeasuredWidth();
+            f2 = this.F;
+            if (f2 == 0.0f) {
+                f2 = childAt2.getMeasuredHeight();
+            }
+        } else {
+            f = 0.0f;
+            f2 = 0.0f;
+        }
+        if (childAt.getMeasuredWidth() == 0 || childAt.getMeasuredHeight() == 0) {
+            return;
+        }
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = (ActionBarPopupWindow$ActionBarPopupWindowLayout) getParent();
+        float f4 = this.b;
+        float f5 = ((f - measuredWidth) * f4) + measuredWidth;
+        float A = of4.A(f2, measuredHeight, f4, measuredHeight) + actionBarPopupWindow$ActionBarPopupWindowLayout.getPaddingBottom() + actionBarPopupWindow$ActionBarPopupWindowLayout.getPaddingTop();
+        actionBarPopupWindow$ActionBarPopupWindowLayout.a = false;
+        actionBarPopupWindow$ActionBarPopupWindowLayout.setBackScaleX((f5 + (actionBarPopupWindow$ActionBarPopupWindowLayout.getPaddingRight() + actionBarPopupWindow$ActionBarPopupWindowLayout.getPaddingLeft())) / actionBarPopupWindow$ActionBarPopupWindowLayout.getMeasuredWidth());
+        if (z) {
+            actionBarPopupWindow$ActionBarPopupWindowLayout.setBackScaleY(Math.min(1.0f, A / actionBarPopupWindow$ActionBarPopupWindowLayout.getMeasuredHeight()));
+        }
+        actionBarPopupWindow$ActionBarPopupWindowLayout.a = true;
+        for (int i4 = 0; i4 < getChildCount(); i4++) {
+            View childAt4 = getChildAt(i4);
+            childAt4.setPivotX(0.0f);
+            childAt4.setPivotY(0.0f);
+        }
+        invalidate();
+    }
+
+    public final boolean d(View view, MotionEvent motionEvent) {
+        Rect rect = this.M;
+        view.getHitRect(rect);
+        if (rect.contains((int) motionEvent.getX(), (int) motionEvent.getY()) && (view.canScrollHorizontally(-1) || (view instanceof w7))) {
+            return true;
+        }
+        if (view instanceof ViewGroup) {
+            ViewGroup viewGroup = (ViewGroup) view;
+            for (int i = 0; i < viewGroup.getChildCount(); i++) {
+                if (d(viewGroup.getChildAt(i), motionEvent)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        if (getChildCount() != 0) {
+            View childAt = getChildAt(0);
+            float top = childAt.getTop();
+            float measuredWidth = childAt.getMeasuredWidth();
+            float measuredHeight = childAt.getMeasuredHeight();
+            int i = this.H;
+            if (i != -1 && i < getChildCount()) {
+                View childAt2 = getChildAt(this.H);
+                float top2 = childAt2.getTop();
+                float measuredWidth2 = childAt2.getMeasuredWidth();
+                float f = this.F;
+                if (f == 0.0f) {
+                    f = childAt2.getMeasuredHeight();
+                }
+                if (childAt.getMeasuredWidth() != 0 && childAt.getMeasuredHeight() != 0 && childAt2.getMeasuredWidth() != 0 && childAt2.getMeasuredHeight() != 0) {
+                    top = gl.S1(top, top2, this.b);
+                    measuredWidth = gl.S1(measuredWidth, measuredWidth2, this.b);
+                    measuredHeight = gl.S1(measuredHeight, f, this.b);
+                }
+            }
+            int save = canvas.save();
+            this.w.rewind();
+            int M = gl.M(12.0f);
+            boolean z = this.R;
+            RectF rectF = this.x;
+            if (z) {
+                rectF.set(getWidth() - measuredWidth, top, getWidth(), measuredHeight + top);
+            } else {
+                rectF.set(0.0f, top, measuredWidth, measuredHeight + top);
+            }
+            float f2 = M;
+            this.w.addRoundRect(rectF, f2, f2, Path.Direction.CW);
+            canvas.clipPath(this.w);
+            super.dispatchDraw(canvas);
+            canvas.restoreToCount(save);
+            if (this.L == null || this.K == rectF.height()) {
+                return;
+            }
+            un8 un8Var = this.L;
+            int height = (int) rectF.height();
+            this.K = height;
+            e[] eVarArr = (e[]) ((ku2) un8Var).b;
+            e eVar = eVarArr[0];
+            if (eVar == null || eVar.getFragmentView() == null || !eVarArr[0].isInPreviewMode()) {
+                return;
+            }
+            ViewGroup.LayoutParams layoutParams = eVarArr[0].getFragmentView().getLayoutParams();
+            if (layoutParams instanceof ViewGroup.MarginLayoutParams) {
+                ((ViewGroup.MarginLayoutParams) layoutParams).bottomMargin = gl.M(48.0f) + height;
+                eVarArr[0].getFragmentView().setLayoutParams(layoutParams);
+            }
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        boolean z;
+        int action = motionEvent.getAction() & nr7.d4;
+        if (this.f) {
+            z = true;
+        } else if (((GestureDetector) this.d.a).onTouchEvent(motionEvent) || !(action == 1 || action == 3)) {
+            z = this.e;
+        } else {
+            if (this.e) {
+                this.e = false;
+                this.h = false;
+                a(this.b >= 0.5f ? 1.0f : 0.0f, 0.0f);
+            } else if (this.h) {
+                this.e = false;
+                this.h = false;
+            }
+            z = false;
+        }
+        if (!z) {
+            int actionMasked = motionEvent.getActionMasked();
+            RectF rectF = this.x;
+            if (rectF != null) {
+                rectF.contains(motionEvent.getX(), motionEvent.getY());
+            }
+            if (actionMasked == 0 && !rectF.contains(motionEvent.getX(), motionEvent.getY())) {
+                callOnClick();
+                return true;
+            }
+            int i = this.H;
+            if (i < 0 || i >= getChildCount()) {
+                return super.dispatchTouchEvent(motionEvent);
+            }
+            View childAt = getChildAt(0);
+            View childAt2 = getChildAt(this.H);
+            if (this.b > 0.5f) {
+                childAt = childAt2;
+            }
+            if (!childAt.dispatchTouchEvent(motionEvent) && actionMasked != 0 && !onTouchEvent(motionEvent)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        Canvas canvas2;
+        int indexOfChild = indexOfChild(view);
+        if (this.N) {
+            float f = this.b * 2.0f;
+            float min = indexOfChild == 0 ? 1.0f - Math.min(1.0f, f) : Math.max(0.0f, f - 1.0f);
+            if (min <= 0.0f) {
+                return false;
+            }
+            if (min >= 1.0f) {
+                return super.drawChild(canvas, view, j);
+            }
+            int saveLayerAlpha = canvas.saveLayerAlpha(view.getX(), view.getY(), view.getX() + view.getWidth(), view.getY() + view.getHeight(), (int) (min * 255.0f));
+            boolean drawChild = super.drawChild(canvas, view, j);
+            canvas.restoreToCount(saveLayerAlpha);
+            return drawChild;
+        }
+        int save = canvas.save();
+        if (indexOfChild != 0) {
+            int i = this.s;
+            Paint paint = this.r;
+            if (i == 0) {
+                paint.setColor(ctb.v0(ctb.G8, this.J));
+            } else {
+                paint.setColor(i);
+            }
+            canvas.drawRect(view.getX(), 0.0f, view.getMeasuredWidth() + view.getX(), getMeasuredHeight(), paint);
+        }
+        boolean drawChild2 = super.drawChild(canvas, view, j);
+        if (indexOfChild == 0) {
+            int i2 = (int) (this.b * 64.0f);
+            Paint paint2 = this.n;
+            paint2.setAlpha(i2);
+            canvas2 = canvas;
+            canvas2.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint2);
+        } else {
+            canvas2 = canvas;
+        }
+        canvas2.restoreToCount(save);
+        return drawChild2;
+    }
+
+    public final void e(int i) {
         if (this.f) {
             return;
         }
-        float abs = Math.abs(f / getMeasuredWidth());
-        float interpolation = v43.i.getInterpolation(abs);
-        int right = getRight();
-        vn8 vn8Var = this.e;
-        vn8Var.setTranslationX(((vn8Var.getWidth() * 1.5f) + (right - vn8Var.getRight()) + hl.M(32.0f)) * interpolation);
-        vn8Var.setTranslationY(hl.M(16.0f) * interpolation);
-        float i = Utilities.i(hl.S1(1.0f, 1.5f, interpolation), 1.0f, 0.0f);
-        vn8Var.setScaleX(i);
-        vn8Var.setScaleY(i);
-        int top = getTop();
-        vn8 vn8Var2 = this.c;
-        vn8Var2.setTranslationY((((top - vn8Var2.getTop()) - (vn8Var2.getHeight() * 1.8f)) - hl.M(32.0f)) * abs);
-        vn8Var2.setTranslationX(hl.M(16.0f) * abs);
-        float i2 = Utilities.i(hl.S1(1.0f, 1.8f, abs), 1.0f, 0.0f);
-        vn8Var2.setScaleX(i2);
-        vn8Var2.setScaleY(i2);
-        float interpolation2 = v43.g.getInterpolation(abs);
-        int left = getLeft();
-        vn8 vn8Var3 = this.d;
-        vn8Var3.setTranslationX((((left - vn8Var3.getLeft()) - (vn8Var3.getWidth() * 2.5f)) + hl.M(32.0f)) * interpolation2);
-        vn8Var3.setTranslationY(((vn8Var3.getHeight() * 2.5f) + (getBottom() - vn8Var3.getBottom()) + hl.M(32.0f)) * interpolation2);
-        float i3 = Utilities.i(hl.S1(1.0f, 2.5f, abs), 1.0f, 0.0f);
-        vn8Var3.setScaleX(i3);
-        vn8Var3.setScaleY(i3);
-        float f2 = abs < 0.4f ? abs / 0.4f : 1.0f;
-        vn8Var.h = f2;
-        vn8Var2.h = f2;
-        vn8Var3.h = f2;
+        this.H = i;
+        this.F = this.a.get(i);
+        a(1.0f, 0.0f);
+    }
+
+    public final void f(int i, int i2, boolean z) {
+        this.a.put(i, i2);
+        int i3 = this.H;
+        if (i != i3 || i3 < 0 || i3 >= getChildCount()) {
+            return;
+        }
+        ValueAnimator valueAnimator = this.G;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.G = null;
+        }
+        if (!z) {
+            this.F = i2;
+            c(true);
+            return;
+        }
+        View childAt = getChildAt(this.H);
+        float f = this.F;
+        if (f == 0.0f) {
+            f = childAt.getMeasuredHeight();
+        }
+        ValueAnimator duration = ValueAnimator.ofFloat(f, i2).setDuration(240L);
+        duration.setInterpolator(mu3.e);
+        duration.addUpdateListener(new tn8(this, (byte) 1));
+        this.f = true;
+        duration.addListener(new ta8(this, (byte) 17));
+        duration.start();
+        this.G = duration;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        for (int i5 = 0; i5 < getChildCount(); i5++) {
+            View childAt = getChildAt(i5);
+            if ((childAt.getLayoutParams() instanceof FrameLayout.LayoutParams) && ((FrameLayout.LayoutParams) childAt.getLayoutParams()).gravity == 80) {
+                if (this.R) {
+                    int i6 = i3 - i;
+                    int i7 = i4 - i2;
+                    childAt.layout(i6 - childAt.getMeasuredWidth(), i7 - childAt.getMeasuredHeight(), i6, i7);
+                } else {
+                    int i8 = i4 - i2;
+                    childAt.layout(0, i8 - childAt.getMeasuredHeight(), childAt.getMeasuredWidth(), i8);
+                }
+            } else if (this.R) {
+                int i9 = i3 - i;
+                childAt.layout(i9 - childAt.getMeasuredWidth(), 0, i9, childAt.getMeasuredHeight());
+            } else {
+                childAt.layout(0, 0, childAt.getMeasuredWidth(), childAt.getMeasuredHeight());
+            }
+        }
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        c(true);
+    }
+
+    public void setForegroundColor(int i) {
+        this.s = i;
+    }
+
+    public void setForegroundOnGlass(boolean z) {
+        if (this.N != z) {
+            this.N = z;
+            invalidate();
+        }
+    }
+
+    public void setOnForegroundOpenFinished(Runnable runnable) {
+        this.Q = runnable;
+    }
+
+    public void setOnHeightUpdateListener(un8 un8Var) {
+        this.L = un8Var;
+    }
+
+    public void setStickToRight(boolean z) {
+        this.R = z;
+    }
+
+    public void setSwipeBackDisallowed(boolean z) {
+        this.E = z;
     }
 }

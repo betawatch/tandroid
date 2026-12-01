@@ -1,75 +1,182 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
-import android.view.ActionMode;
-import android.view.Menu;
-import org.telegram.messenger.beta.R;
+import android.util.SparseIntArray;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class x84 extends lu3 {
-    public final ll f2;
-    public int g2;
-    public final hn h2;
-    public final /* synthetic */ int i2;
-    public final /* synthetic */ trb j2;
+public class x84 extends s85 {
+    public final boolean Q;
+    public final SparseIntArray R;
+    public final SparseIntArray S;
+    public int T;
+    public int U;
+    public int V;
+    public int W;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public x84(Activity activity, trb trbVar, int i, trb trbVar2) {
-        super(activity, trbVar);
-        this.i2 = i;
-        this.j2 = trbVar2;
-        this.f2 = new ll(this);
-        hn hnVar = new hn(false, true, true);
-        this.h2 = hnVar;
-        hnVar.n(0.2f, 160L, v43.h);
-        hnVar.w(hl.M(15.33f));
-        hnVar.setCallback(this);
-        hnVar.b = 5;
+    public x84(int i, boolean z) {
+        super(i);
+        this.R = new SparseIntArray();
+        this.S = new SparseIntArray();
+        this.Q = z;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        int a = this.f2.a(xrb.v0(this.g2 < 0 ? xrb.p7 : xrb.P5, this.j2), false);
-        hn hnVar = this.h2;
-        hnVar.u(a);
-        hnVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
-        hnVar.draw(canvas);
+    public static pra A1(pra praVar) {
+        if (praVar == null) {
+            return null;
+        }
+        float f = praVar.a;
+        float f2 = 100.0f;
+        if (f == 0.0f) {
+            praVar.a = 100.0f;
+            f = 100.0f;
+        }
+        float f3 = praVar.b;
+        if (f3 == 0.0f) {
+            praVar.b = 100.0f;
+        } else {
+            f2 = f3;
+        }
+        float f4 = f / f2;
+        if (f4 <= 4.0f && f4 >= 0.2f) {
+            return praVar;
+        }
+        float max = Math.max(f, f2);
+        praVar.a = max;
+        praVar.b = max;
+        return praVar;
     }
 
-    @Override // org.telegram.ui.Components.EditTextBoldCursor
-    public final void o(ActionMode actionMode, Menu menu) {
-        if (menu.findItem(R.id.menu_bold) != null) {
+    public pra B1(int i) {
+        return new pra(100.0f, 100.0f);
+    }
+
+    public final boolean C1(int i) {
+        z1();
+        return this.S.get(i, ConnectionsManager.DEFAULT_DATACENTER_ID) != Integer.MAX_VALUE;
+    }
+
+    @Override // s85, jc9
+    public final int H(qi2 qi2Var, vc9 vc9Var) {
+        return vc9Var.b();
+    }
+
+    @Override // s85, jc9
+    public final int u(qi2 qi2Var, vc9 vc9Var) {
+        return 1;
+    }
+
+    @Override // s85, b86, jc9
+    public final boolean x0() {
+        return false;
+    }
+
+    public final void z1() {
+        int i;
+        int min;
+        boolean z;
+        float f;
+        SparseIntArray sparseIntArray = this.R;
+        if (sparseIntArray.size() == z() && this.W == this.m && this.T == this.J) {
             return;
         }
-        menu.removeItem(android.R.id.shareText);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(xd6.M0(2131753656, null));
-        spannableStringBuilder.setSpan(new xbc(hl.o()), 0, spannableStringBuilder.length(), 33);
-        menu.add(R.id.menu_groupbolditalic, R.id.menu_bold, 6, spannableStringBuilder);
-        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(xd6.M0(2131748833, null));
-        spannableStringBuilder2.setSpan(new xbc(hl.o1("fonts/rmediumitalic.ttf")), 0, spannableStringBuilder2.length(), 33);
-        menu.add(R.id.menu_groupbolditalic, R.id.menu_italic, 7, spannableStringBuilder2);
-        menu.add(R.id.menu_groupbolditalic, R.id.menu_link, 8, xd6.M0(2131751701, null));
-        menu.add(R.id.menu_groupbolditalic, R.id.menu_regular, 9, xd6.M0(2131746056, null));
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, pu3, android.widget.TextView
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        super.onTextChanged(charSequence, i, i2, i3);
-        hn hnVar = this.h2;
-        if (hnVar != null) {
-            this.g2 = this.i2 - charSequence.length();
-            hnVar.a();
-            hnVar.t(this.g2 > 4 ? "" : String.valueOf(this.g2), true, true);
+        int i2 = this.m;
+        this.W = i2;
+        float f2 = i2;
+        if (f2 == 0.0f) {
+            f2 = 100.0f;
         }
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.h2 || super.verifyDrawable(drawable);
+        sparseIntArray.clear();
+        SparseIntArray sparseIntArray2 = this.S;
+        sparseIntArray2.clear();
+        boolean z2 = false;
+        this.V = 0;
+        this.U = 0;
+        int z3 = z();
+        this.T = z3;
+        if (z3 == 0) {
+            return;
+        }
+        int M = gl.M(100.0f);
+        int i3 = this.J;
+        boolean z4 = this.Q;
+        int i4 = z3 + (z4 ? 1 : 0);
+        int i5 = 0;
+        int i6 = 0;
+        int i7 = i3;
+        while (i5 < i4) {
+            pra A1 = i5 < z3 ? A1(B1(i5)) : null;
+            if (A1 == null) {
+                z = i6 != 0 ? true : z2;
+                i = M;
+                min = i3;
+            } else {
+                i = M;
+                min = Math.min(i3, (int) Math.floor((((A1.a / A1.b) * M) / f2) * i3));
+                boolean z5 = i7 < min || (min > 33 && i7 < min + (-15));
+                if (A1.c) {
+                    sparseIntArray.put(i5, i7);
+                    this.V++;
+                    f = f2;
+                    i7 = i3;
+                    i6 = 0;
+                    i5++;
+                    M = i;
+                    f2 = f;
+                    z2 = false;
+                } else {
+                    z = z5;
+                }
+            }
+            if (z) {
+                if (i7 == 0 || i6 == 0) {
+                    f = f2;
+                } else {
+                    int i8 = i7 / i6;
+                    int i9 = i5 - i6;
+                    f = f2;
+                    int i10 = i9;
+                    while (true) {
+                        int i11 = i9 + i6;
+                        if (i10 >= i11) {
+                            break;
+                        }
+                        if (i10 == i11 - 1) {
+                            sparseIntArray.put(i10, sparseIntArray.get(i10) + i7);
+                        } else {
+                            sparseIntArray.put(i10, sparseIntArray.get(i10) + i8);
+                        }
+                        i7 -= i8;
+                        i10++;
+                    }
+                    sparseIntArray2.put(i5 - 1, this.V);
+                }
+                if (i5 == z3) {
+                    break;
+                }
+                this.V++;
+                i7 = i3;
+                i6 = 0;
+            } else {
+                f = f2;
+                if (i7 < min) {
+                    min = i7;
+                }
+            }
+            if (this.V == 0) {
+                this.U = Math.max(this.U, i5);
+            }
+            if (i5 == z3 - 1 && !z4) {
+                sparseIntArray2.put(i5, this.V);
+            }
+            i6++;
+            i7 -= min;
+            sparseIntArray.put(i5, min);
+            i5++;
+            M = i;
+            f2 = f;
+            z2 = false;
+        }
+        this.V++;
     }
 }

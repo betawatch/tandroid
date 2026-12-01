@@ -1,116 +1,295 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.Layout;
-import android.text.TextUtils;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.io.UnsupportedEncodingException;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.net.URLEncoder;
+import java.security.Security;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Map;
+import java.util.Scanner;
+import javax.net.ssl.HttpsURLConnection;
+import org.json.JSONException;
+import org.json.JSONObject;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class sib {
-    public final int a;
-    public final fl1 b;
-    public final trb c;
-    public final p59 d;
-    public TL_account.TL_birthday e;
-    public mob f;
-    public mob[] g;
-    public mob[] h;
-    public boolean i;
-    public mob j;
-    public final RectF k = new RectF();
-    public final Paint l = new Paint(1);
-    public final w41 m;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public abstract class sib {
+    public static final uib a = new uib();
 
-    public sib(int i, fl1 fl1Var, trb trbVar) {
-        this.a = i;
-        this.b = fl1Var;
-        this.c = trbVar;
-        p59 p59Var = new p59(R.raw.cake, hl.M(66.0f), hl.M(66.0f), true, null);
-        this.d = p59Var;
-        p59Var.C(false);
-        this.m = new w41(fl1Var);
-    }
-
-    public final void a(Canvas canvas) {
-        int M = hl.M(66.0f);
-        fl1 fl1Var = this.b;
-        int width = (fl1Var.getWidth() - M) / 2;
-        int M2 = hl.M(13.0f) + M;
-        p59 p59Var = this.d;
-        p59Var.setBounds(width, hl.M(13.0f), width + M, M2);
-        p59Var.draw(canvas);
-        this.f.c((fl1Var.getWidth() - this.f.j()) / 2.0f, hl.M(19.0f) + M, 1.0f, -1, canvas);
-        int h = (int) (this.f.h() + hl.M(19.0f) + M + hl.M(17.0f));
-        int i = 0;
-        for (int i2 = 0; i2 < this.g.length; i2++) {
-            i = (int) (Math.max(this.g[i2].j(), this.h[i2].j()) + hl.M(9.0f) + hl.M(9.0f) + i);
+    public static HttpURLConnection a(String str, pu2 pu2Var) {
+        Throwable th;
+        OutputStream outputStream;
+        HttpURLConnection httpURLConnection = (HttpURLConnection) new URL("https://api.stripe.com/v1/tokens").openConnection();
+        httpURLConnection.setConnectTimeout(30000);
+        httpURLConnection.setReadTimeout(80000);
+        httpURLConnection.setUseCaches(false);
+        HashMap hashMap = new HashMap();
+        hashMap.put("Accept-Charset", "UTF-8");
+        hashMap.put("Accept", "application/json");
+        hashMap.put("User-Agent", "Stripe/v1 JavaBindings/3.5.0");
+        hashMap.put("Authorization", "Bearer " + pu2Var.a);
+        String[] strArr = {"os.name", "os.version", "os.arch", "java.version", "java.vendor", "java.vm.version", "java.vm.vendor"};
+        HashMap hashMap2 = new HashMap();
+        for (int i = 0; i < 7; i++) {
+            String str2 = strArr[i];
+            hashMap2.put(str2, System.getProperty(str2));
         }
-        int width2 = (fl1Var.getWidth() - i) / 2;
-        int i3 = 0;
-        while (i3 < this.g.length) {
-            float max = Math.max(this.g[i3].j(), this.h[i3].j()) + hl.M(9.0f) + hl.M(9.0f);
-            float f = width2;
-            float f2 = (max / 2.0f) + f;
-            int i4 = (int) (f + max);
-            mob mobVar = this.g[i3];
-            mobVar.c(f2 - (mobVar.j() / 2.0f), h, 0.75f, -1, canvas);
-            mob mobVar2 = this.h[i3];
-            mobVar2.c(f2 - (mobVar2.j() / 2.0f), hl.M(16.0f) + h, 1.0f, -1, canvas);
-            i3++;
-            width2 = i4;
+        hashMap2.put("bindings.version", "3.5.0");
+        hashMap2.put("lang", "Java");
+        hashMap2.put("publisher", "Stripe");
+        hashMap.put("X-Stripe-Client-User-Agent", new JSONObject(hashMap2).toString());
+        for (Map.Entry entry : hashMap.entrySet()) {
+            httpURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
         }
-        if (this.i) {
-            int M3 = hl.M(38.0f) + h;
-            canvas.save();
-            float j = this.j.j() + hl.M(26.0f);
-            float M4 = hl.M(30.0f);
-            float f3 = M3;
-            RectF rectF = this.k;
-            rectF.set((fl1Var.getWidth() - j) / 2.0f, f3, (fl1Var.getWidth() + j) / 2.0f, f3 + M4);
-            float a = this.m.a(0.1f);
-            canvas.scale(a, a, rectF.centerX(), rectF.centerY());
-            float f4 = M4 / 2.0f;
-            canvas.drawRoundRect(rectF, f4, f4, this.l);
-            this.j.c(hl.M(13.0f) + rectF.left, rectF.centerY(), 1.0f, -1, canvas);
-            canvas.restore();
+        if (httpURLConnection instanceof HttpsURLConnection) {
+            ((HttpsURLConnection) httpURLConnection).setSSLSocketFactory(a);
+        }
+        httpURLConnection.setDoOutput(true);
+        httpURLConnection.setRequestMethod("POST");
+        httpURLConnection.setRequestProperty("Content-Type", "application/x-www-form-urlencoded;charset=UTF-8");
+        try {
+            outputStream = httpURLConnection.getOutputStream();
+            try {
+                outputStream.write(str.getBytes("UTF-8"));
+                outputStream.close();
+                return httpURLConnection;
+            } catch (Throwable th2) {
+                th = th2;
+                if (outputStream == null) {
+                    throw th;
+                }
+                outputStream.close();
+                throw th;
+            }
+        } catch (Throwable th3) {
+            th = th3;
+            outputStream = null;
         }
     }
 
-    public final void b() {
-        jj.l(this.b.getContext(), xd6.M0(2131751629, null), xd6.M0(2131751628, null), this.e, new hl9(this, (byte) 19), null, true, false, this.c).p1();
+    public static String b(HashMap hashMap) {
+        StringBuilder sb = new StringBuilder();
+        for (rib ribVar : d(null, hashMap)) {
+            if (sb.length() > 0) {
+                sb.append("&");
+            }
+            String str = ribVar.a;
+            String str2 = ribVar.b;
+            sb.append((str == null ? null : URLEncoder.encode(str, "UTF-8")) + "=" + (str2 == null ? null : URLEncoder.encode(str2, "UTF-8")));
+        }
+        return sb.toString();
     }
 
-    public final void c(a77 a77Var) {
-        TLRPC.TL_messageActionSuggestBirthday tL_messageActionSuggestBirthday = (TLRPC.TL_messageActionSuggestBirthday) a77Var.k.action;
-        this.e = tL_messageActionSuggestBirthday.birthday;
-        mob mobVar = new mob(TextUtils.concat(a77Var.v, ":"), 13.0f, null);
-        mobVar.l(6);
-        Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
-        mobVar.a();
-        mobVar.o(hl.M(174.0f) - hl.M(32.0f));
-        this.f = mobVar;
-        int i = (tL_messageActionSuggestBirthday.birthday.flags & 1) != 0 ? 3 : 2;
-        mob[] mobVarArr = new mob[i];
-        this.g = mobVarArr;
-        this.h = new mob[i];
-        mobVarArr[0] = new mob(xd6.M0(2131751631, null), 11.0f, null);
-        this.h[0] = new mob(String.valueOf(tL_messageActionSuggestBirthday.birthday.day), 11.0f, hl.o());
-        this.g[1] = new mob(xd6.M0(2131751630, null), 11.0f, null);
-        mob[] mobVarArr2 = this.h;
-        int i2 = tL_messageActionSuggestBirthday.birthday.month - 1;
-        mobVarArr2[1] = new mob((i2 < 0 || i2 >= 12) ? String.valueOf(i2) : xd6.M0(new int[]{2131748832, 2131750786, 2131748429, 2131754158, 2131748408, 2131748810, 2131748812, 2131753880, 2131745285, 2131747549, 2131747554, 2131751562}[i2], null), 11.0f, hl.o());
-        if ((tL_messageActionSuggestBirthday.birthday.flags & 1) != 0) {
-            this.g[2] = new mob(xd6.M0(2131751626, null), 11.0f, null);
-            this.h[2] = new mob(String.valueOf(tL_messageActionSuggestBirthday.birthday.year), 11.0f, hl.o());
+    /* JADX WARN: Code restructure failed: missing block: B:27:0x005d, code lost:
+    
+        if (r4 == null) goto L40;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:28:0x0081, code lost:
+    
+        java.security.Security.setProperty("networkaddress.cache.ttl", r4);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:29:0x007d, code lost:
+    
+        java.security.Security.setProperty("networkaddress.cache.ttl", "-1");
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:37:0x007b, code lost:
+    
+        if (r4 == null) goto L40;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:12:0x0020 A[EXC_TOP_SPLITTER, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x0085  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static gs9 c(HashMap hashMap, pu2 pu2Var) {
+        String str;
+        int i;
+        String str2;
+        String str3;
+        Boolean bool = Boolean.TRUE;
+        gs9 gs9Var = null;
+        try {
+            str = Security.getProperty("networkaddress.cache.ttl");
+        } catch (SecurityException unused) {
+            str = null;
         }
-        this.i = !a77Var.O3();
-        trb trbVar = this.c;
-        this.l.setColor(xrb.p1(0.12f, trbVar != null ? trbVar.a() : xrb.I.o() ? -1 : -16777216));
-        this.j = new mob(xd6.M0(2131744040, null), 14.0f, hl.o());
+        try {
+            Security.setProperty("networkaddress.cache.ttl", "0");
+        } catch (SecurityException unused2) {
+            bool = Boolean.FALSE;
+            if (!pu2Var.a.trim().isEmpty()) {
+            }
+        }
+        if (!pu2Var.a.trim().isEmpty()) {
+            throw new g50("No API key provided. (HINT: set your API key using 'Stripe.apiKey = <API-KEY>'. You can generate API keys from the Stripe web interface. See https://stripe.com/api for details or email support@stripe.com if you have questions.", null);
+        }
+        try {
+            jp f = f(hashMap, pu2Var);
+            i = f.b;
+            str2 = (String) f.c;
+            Map map = (Map) f.d;
+            List list = map == null ? null : (List) map.get("Request-Id");
+            str3 = (list == null || list.size() <= 0) ? null : (String) list.get(0);
+        } catch (JSONException unused3) {
+            if (bool.booleanValue()) {
+            }
+        } catch (Throwable th) {
+            if (bool.booleanValue()) {
+                if (str == null) {
+                    Security.setProperty("networkaddress.cache.ttl", "-1");
+                } else {
+                    Security.setProperty("networkaddress.cache.ttl", str);
+                }
+            }
+            throw th;
+        }
+        if (i < 200 || i >= 300) {
+            g(i, str2, str3);
+            throw null;
+        }
+        gs9Var = e6f.a(str2);
+        if (bool.booleanValue()) {
+        }
+        return gs9Var;
+    }
+
+    public static LinkedList d(String str, Map map) {
+        LinkedList linkedList = new LinkedList();
+        for (Map.Entry entry : map.entrySet()) {
+            String str2 = (String) entry.getKey();
+            Object value = entry.getValue();
+            if (str != null) {
+                str2 = of4.r(str, "[", str2, "]");
+            }
+            linkedList.addAll(e(value, str2));
+        }
+        return linkedList;
+    }
+
+    public static List e(Object obj, String str) {
+        if (obj instanceof Map) {
+            return d(str, (Map) obj);
+        }
+        if (!(obj instanceof List)) {
+            if ("".equals(obj)) {
+                throw new od1(m00.j("You cannot set '", str, "' to an empty string. We interpret empty strings as null in requests. You may set '", str, "' to null to delete the property."), null, null);
+            }
+            if (obj == null) {
+                LinkedList linkedList = new LinkedList();
+                linkedList.add(new rib(str, ""));
+                return linkedList;
+            }
+            LinkedList linkedList2 = new LinkedList();
+            linkedList2.add(new rib(str, obj.toString()));
+            return linkedList2;
+        }
+        List list = (List) obj;
+        LinkedList linkedList3 = new LinkedList();
+        Iterator it = list.iterator();
+        String p = of4.p(str, "[]");
+        if (list.isEmpty()) {
+            linkedList3.add(new rib(str, ""));
+            return linkedList3;
+        }
+        while (it.hasNext()) {
+            linkedList3.addAll(e(it.next(), p));
+        }
+        return linkedList3;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:27:0x0081  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static jp f(HashMap hashMap, pu2 pu2Var) {
+        HttpURLConnection httpURLConnection;
+        String next;
+        HttpURLConnection httpURLConnection2 = null;
+        try {
+            try {
+                httpURLConnection = a(b(hashMap), pu2Var);
+                try {
+                    try {
+                        int responseCode = httpURLConnection.getResponseCode();
+                        if (responseCode < 200 || responseCode >= 300) {
+                            InputStream errorStream = httpURLConnection.getErrorStream();
+                            next = new Scanner(errorStream, "UTF-8").useDelimiter("\\A").next();
+                            errorStream.close();
+                        } else {
+                            InputStream inputStream = httpURLConnection.getInputStream();
+                            next = new Scanner(inputStream, "UTF-8").useDelimiter("\\A").next();
+                            inputStream.close();
+                        }
+                        Map<String, List<String>> headerFields = httpURLConnection.getHeaderFields();
+                        jp jpVar = new jp((byte) 16, false);
+                        jpVar.b = responseCode;
+                        jpVar.c = next;
+                        jpVar.d = headerFields;
+                        httpURLConnection.disconnect();
+                        return jpVar;
+                    } catch (IOException e) {
+                        e = e;
+                        throw new f1("IOException during API request to Stripe (https://api.stripe.com/v1/tokens): " + e.getMessage() + " Please check your internet connection and try again. If this problem persists, you should check Stripe's service status at https://twitter.com/stripestatus, or let us know at support@stripe.com.", null, e);
+                    }
+                } catch (Throwable th) {
+                    th = th;
+                    httpURLConnection2 = httpURLConnection;
+                    if (httpURLConnection2 != null) {
+                        httpURLConnection2.disconnect();
+                    }
+                    throw th;
+                }
+            } catch (IOException e2) {
+                e = e2;
+                httpURLConnection = null;
+            } catch (Throwable th2) {
+                th = th2;
+                if (httpURLConnection2 != null) {
+                }
+                throw th;
+            }
+        } catch (UnsupportedEncodingException e3) {
+            throw new od1("Unable to encode parameters to UTF-8. Please contact support@stripe.com for assistance.", null, e3);
+        }
+    }
+
+    public static void g(int i, String str, String str2) {
+        String str3;
+        try {
+            JSONObject jSONObject = new JSONObject(str).getJSONObject("error");
+            d5f.a(jSONObject.optString("charge"));
+            d5f.a(jSONObject.optString("code"));
+            d5f.a(jSONObject.optString("decline_code"));
+            str3 = d5f.a(jSONObject.optString("message"));
+            d5f.a(jSONObject.optString("param"));
+            d5f.a(jSONObject.optString(TeXSymbolParser.TYPE_ATTR));
+        } catch (JSONException unused) {
+            str3 = "An improperly formatted error response was found.";
+        }
+        if (i == 429) {
+            throw new h79(str3, str2, null);
+        }
+        switch (i) {
+            case 400:
+                throw new od1(str3, str2, null);
+            case 401:
+                throw new g50(str3, str2);
+            case 402:
+                throw new od1(str3, str2, null);
+            case 403:
+                throw new gb8(str3, str2);
+            case 404:
+                throw new od1(str3, str2, null);
+            default:
+                throw new g1(str3, str2, null);
+        }
     }
 }

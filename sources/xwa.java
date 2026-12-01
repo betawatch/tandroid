@@ -1,56 +1,48 @@
 // default package
 
-import android.content.Context;
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class xwa extends ClickableSpan {
-    public final /* synthetic */ boolean[] a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Context c;
-    public final /* synthetic */ trb d;
+public final /* synthetic */ class xwa implements RequestDelegate {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ wza b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ long d;
     public final /* synthetic */ long e;
-    public final /* synthetic */ String f;
-    public final /* synthetic */ String h;
+    public final /* synthetic */ Object f;
 
-    public xwa(boolean[] zArr, int i, Context context, trb trbVar, long j, String str, String str2) {
-        this.a = zArr;
-        this.b = i;
-        this.c = context;
-        this.d = trbVar;
-        this.e = j;
-        this.f = str;
-        this.h = str2;
+    public /* synthetic */ xwa(wza wzaVar, long j, long j2, shc shcVar, long j3) {
+        this.b = wzaVar;
+        this.c = j;
+        this.d = j2;
+        this.f = shcVar;
+        this.e = j3;
     }
 
-    @Override // android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        boolean[] zArr = this.a;
-        if (zArr[0]) {
-            return;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.f;
+        switch (b) {
+            case 0:
+                wza wzaVar = this.b;
+                wzaVar.getClass();
+                gl.d3(new dxa(wzaVar, (hd) obj, tLObject, this.c, this.d, this.e, tL_error));
+                break;
+            default:
+                gl.d3(new dxa(this.b, tLObject, this.c, this.d, (shc) obj, tL_error, this.e));
+                break;
         }
-        zArr[0] = true;
-        int i = this.b;
-        f fVar = new f(zArr, i, this.c, this.d, (byte) 9);
-        long j = this.e;
-        String str = this.f;
-        if (j != 0) {
-            fVar.a(Long.valueOf(j), str);
-            return;
-        }
-        TL_stars.getUniqueStarGift getuniquestargift = new TL_stars.getUniqueStarGift();
-        getuniquestargift.slug = this.h.concat("-1");
-        ConnectionsManager.getInstance(i).sendRequest(getuniquestargift, new bwa(fVar, str, (byte) 1));
     }
 
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setColor(textPaint.linkColor);
-        textPaint.setUnderlineText(false);
+    public /* synthetic */ xwa(wza wzaVar, hd hdVar, long j, long j2, long j3) {
+        this.b = wzaVar;
+        this.f = hdVar;
+        this.c = j;
+        this.d = j2;
+        this.e = j3;
     }
 }

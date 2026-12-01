@@ -1,257 +1,231 @@
 // default package
 
+import android.animation.ValueAnimator;
+import android.app.Dialog;
 import android.content.Context;
-import android.graphics.drawable.BitmapDrawable;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.os.Build;
+import android.os.Bundle;
 import android.view.View;
 import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
+import android.view.Window;
+import android.view.WindowManager;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class ldb extends la {
-    public final Context d;
-    public final trb e;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class ldb extends Dialog {
+    public float E;
+    public ValueAnimator F;
+    public boolean G;
+    public k96 H;
+    public km9 I;
+    public final int a;
+    public final hdb b;
+    public final u1 c;
+    public final o81 d;
+    public final ImageView e;
     public final jdb f;
-    public ra9 h;
-    public final /* synthetic */ pdb n;
+    public final Rect h;
+    public Bitmap n;
+    public BitmapShader r;
+    public Paint s;
+    public Matrix w;
+    public final b97 x;
+    public final b97 y;
 
-    public ldb(pdb pdbVar, Context context, trb trbVar, jdb jdbVar, g98 g98Var) {
-        this.n = pdbVar;
-        this.d = context;
-        this.e = trbVar;
+    /* JADX WARN: Multi-variable type inference failed */
+    public ldb(Context context, final int i) {
+        super(context, R.style.TransparentDialog);
+        d73 d73Var = new d73();
+        this.h = new Rect();
+        this.G = false;
+        this.a = i;
+        hdb hdbVar = new hdb((byte) 0, context, this);
+        this.b = hdbVar;
+        byte b = 11;
+        hdbVar.setOnClickListener(new mxa(this, b));
+        u1 u1Var = new u1(b, context, 0 == true ? 1 : 0);
+        this.c = u1Var;
+        final byte b2 = 1;
+        u1Var.setOrientation(1);
+        hdbVar.addView(u1Var, uxe.d(-2, -2.0f, 17, 8.0f, 8.0f, 8.0f, 8.0f));
+        idb idbVar = new idb(this, context);
+        idbVar.setWillNotDraw(false);
+        u1Var.addView(idbVar, uxe.q(-1, -2, 1.0f, 49, 0, 0, 0, 0));
+        FrameLayout frameLayout = new FrameLayout(context);
+        frameLayout.setBackgroundColor(-14737633);
+        idbVar.addView(frameLayout, uxe.e(-1, 56, 55));
+        TextView textView = new TextView(context);
+        textView.setText(ve6.M0(2131744279, null));
+        textView.setTextColor(-1);
+        et2.s(textView, 1, 18.0f);
+        TextView l = yo8.l(frameLayout, textView, uxe.d(-1, -2.0f, 55, 18.0f, 8.33f, 18.0f, 0.0f), context);
+        l.setText(ve6.M0(2131744280, null));
+        l.setTextColor(-8421505);
+        l.setTextSize(1, 14.0f);
+        frameLayout.addView(l, uxe.d(-1, -2.0f, 55, 18.0f, 31.0f, 18.0f, 0.0f));
+        o81 o81Var = new o81(this, context);
+        this.d = o81Var;
+        idbVar.addView(o81Var, uxe.d(-1, -1.0f, nr7.D1, 0.0f, 56.0f, 0.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.e = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        o81Var.addView(imageView, uxe.e(-1, -1, nr7.D1));
+        jdb jdbVar = new jdb(this, context, gl.p);
         this.f = jdbVar;
+        o81Var.addView(jdbVar, uxe.e(-2, -2, 17));
+        ix5 I = ix5.I(hdbVar, d73Var, hdbVar);
+        b97 b97Var = new b97(getContext(), R.raw.position_below, ve6.M0(2131744290, null), R.raw.position_above, ve6.M0(2131744289, null), d73Var);
+        this.x = b97Var;
+        final Object[] objArr = 0 == true ? 1 : 0;
+        b97Var.setOnClickListener(new View.OnClickListener(this) { // from class: gdb
+            public final /* synthetic */ ldb b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b3 = objArr;
+                int i2 = i;
+                ldb ldbVar = this.b;
+                switch (b3) {
+                    case 0:
+                        k96 k96Var = ldbVar.H;
+                        boolean z = k96Var.f;
+                        k96Var.f = !z;
+                        ldbVar.x.a(z, true);
+                        ldbVar.f.b(i2, ldbVar.H, true);
+                        break;
+                    default:
+                        k96 k96Var2 = ldbVar.H;
+                        boolean z2 = k96Var2.e;
+                        k96Var2.e = !z2;
+                        ldbVar.y.a(z2, true);
+                        ldbVar.f.b(i2, ldbVar.H, true);
+                        break;
+                }
+            }
+        });
+        I.q(b97Var);
+        b97 b97Var2 = new b97(context, R.raw.media_shrink, ve6.M0(2131748645, null), R.raw.media_enlarge, ve6.M0(2131748644, null), d73Var);
+        this.y = b97Var2;
+        b97Var2.setOnClickListener(new View.OnClickListener(this) { // from class: gdb
+            public final /* synthetic */ ldb b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b3 = b2;
+                int i2 = i;
+                ldb ldbVar = this.b;
+                switch (b3) {
+                    case 0:
+                        k96 k96Var = ldbVar.H;
+                        boolean z = k96Var.f;
+                        k96Var.f = !z;
+                        ldbVar.x.a(z, true);
+                        ldbVar.f.b(i2, ldbVar.H, true);
+                        break;
+                    default:
+                        k96 k96Var2 = ldbVar.H;
+                        boolean z2 = k96Var2.e;
+                        k96Var2.e = !z2;
+                        ldbVar.y.a(z2, true);
+                        ldbVar.f.b(i2, ldbVar.H, true);
+                        break;
+                }
+            }
+        });
+        I.q(b97Var2);
+        I.k();
+        I.b(R.drawable.msg_select, ve6.M0(2131754203, null), new fdb(this, (byte) 2), false);
+        I.b(R.drawable.msg_delete, ve6.M0(2131751318, null), new fdb(this, (byte) 3), true);
+        u1Var.addView(I.F, uxe.p(-2, -2, 0.0f, 85));
+        hdbVar.setFitsSystemWindows(true);
+        hdbVar.setOnApplyWindowInsetsListener(new kdb(this));
     }
 
-    @Override // qa9
-    public final boolean D(ub9 ub9Var) {
-        int i = ub9Var.f;
-        return (i == 3 && this.n.a0.z1) || i == 7 || i == 9 || i == 10;
-    }
-
-    @Override // xa9
-    public final int b() {
-        ArrayList arrayList = this.n.M;
-        if (arrayList == null) {
-            return 0;
+    public final void a(boolean z, fdb fdbVar) {
+        ValueAnimator valueAnimator = this.F;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
         }
-        return arrayList.size();
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.E, z ? 1.0f : 0.0f);
+        this.F = ofFloat;
+        ofFloat.addUpdateListener(new mia(this, (byte) 20));
+        this.F.addListener(new pw((Object) this, z, (Object) fdbVar, (byte) 13));
+        this.F.setInterpolator(q53.h);
+        this.F.setDuration(z ? 420L : 320L);
+        this.F.start();
     }
 
-    @Override // xa9
-    public final int d(int i) {
-        ArrayList arrayList = this.n.M;
-        if (arrayList == null || i < 0 || i >= arrayList.size()) {
-            return -1;
-        }
-        return ((fdb) arrayList.get(i)).a;
+    public final /* synthetic */ void b() {
+        super.dismiss();
     }
 
-    @Override // xa9
-    public final void t(ub9 ub9Var, int i) {
-        int i2;
-        int i3;
-        pdb pdbVar = this.n;
-        udb udbVar = pdbVar.a0;
-        ArrayList arrayList = pdbVar.M;
-        if (arrayList == null || i < 0 || i >= arrayList.size()) {
+    @Override // android.app.Dialog, android.content.DialogInterface
+    public final void dismiss() {
+        if (this.G) {
             return;
         }
-        fdb fdbVar = (fdb) arrayList.get(i);
-        int i4 = ub9Var.f;
-        View view = ub9Var.a;
-        boolean z = true;
-        int i5 = i + 1;
-        fdb fdbVar2 = i5 < arrayList.size() ? (fdb) arrayList.get(i5) : null;
-        boolean z2 = fdbVar2 != null && ((i3 = fdbVar2.a) == i4 || (i3 == 9 && fdbVar2.q == 1));
-        if (i4 == 3) {
-            tdb tdbVar = (tdb) view;
-            boolean z3 = fdbVar.n;
-            tdbVar.d(z3, !z3);
-            byte b = fdbVar.i;
-            float f = 1.0f;
-            if (b > 0) {
-                tdbVar.e(b, fdbVar.j, fdbVar.g);
-                tdbVar.b(false, 1.0f);
-            } else {
-                TLRPC.User user = fdbVar.g;
-                if (user != null) {
-                    tdbVar.setUser(user);
-                    if (fdbVar.l && !fdbVar.k) {
-                        f = 0.5f;
-                    }
-                    tdbVar.b(false, f);
-                } else {
-                    TLRPC.Chat chat = fdbVar.h;
-                    if (chat != null) {
-                        int i6 = udb.X1;
-                        tdbVar.a(udbVar.K0(chat), chat);
-                    }
-                }
-            }
-            if (!fdbVar.k && !fdbVar.l) {
-                z = false;
-            }
-            tdbVar.c(z, false);
-            tdbVar.setDivider(z2);
-            tdbVar.setRedCheckbox(fdbVar.m);
-            tdbVar.w = udbVar.z1;
-            return;
+        km9 km9Var = this.I;
+        if (km9Var != null) {
+            km9Var.a(this.H);
+            this.I = null;
         }
-        if (i4 != 2) {
-            if (i4 == 0) {
-                view.setLayoutParams(new gb9(-1, hl.M(56.0f)));
-                return;
-            }
-            if (i4 == -1) {
-                if (fdbVar.o > 0) {
-                    ra9 ra9Var = this.h;
-                    i2 = Math.max(((ra9Var == null || ra9Var.getMeasuredHeight() <= 0) ? hl.q.y : this.h.getMeasuredHeight() + pdbVar.U) - fdbVar.o, hl.M(120.0f));
-                    view.setTag(33);
-                } else {
-                    i2 = fdbVar.p;
-                    if (i2 >= 0) {
-                        view.setTag(null);
-                    } else {
-                        i2 = (int) (hl.q.y * 0.3f);
-                        view.setTag(33);
-                    }
-                }
-                view.setLayoutParams(new gb9(-1, i2));
-                return;
-            }
-            if (i4 == 1) {
-                view.setLayoutParams(new gb9(-1, Math.min(hl.M(150.0f), this.f.L)));
-                return;
-            }
-            if (i4 == 4) {
-                edb edbVar = (edb) view;
-                CharSequence charSequence = fdbVar.e;
-                CharSequence charSequence2 = fdbVar.f;
-                edbVar.a.setText(charSequence);
-                edbVar.b.setText(charSequence2);
-                return;
-            }
-            if (i4 == 11) {
-                edb edbVar2 = (edb) view;
-                edbVar2.a.setText(fdbVar.e);
-                edbVar2.b.setText((CharSequence) null);
-                return;
-            }
-            if (i4 == 5) {
-                try {
-                    ((u6b) view).b.getImageReceiver().w0(false);
-                    return;
-                } catch (Exception unused) {
-                    return;
-                }
-            }
-            if (i4 == 6) {
-                fpb fpbVar = (fpb) view;
-                if (fdbVar.e == null) {
-                    fpbVar.setFixedSize(12);
-                    fpbVar.setText(null);
-                    return;
-                } else {
-                    fpbVar.setFixedSize(0);
-                    fpbVar.setText(fdbVar.e);
-                    return;
-                }
-            }
-            if (i4 == 7) {
-                byte b2 = fdbVar.c;
-                if (b2 == 0) {
-                    ((pob) view).l(fdbVar.e, udbVar.w1, z2);
-                    return;
-                } else if (b2 == 1) {
-                    ((pob) view).l(fdbVar.e, udbVar.x1, z2);
-                    return;
-                } else {
-                    if (b2 == 2) {
-                        ((pob) view).l(fdbVar.e, udbVar.v1, z2);
-                        return;
-                    }
-                    return;
-                }
-            }
-            if (i4 == 9) {
-                BitmapDrawable bitmapDrawable = fdbVar.d;
-                if (bitmapDrawable != null) {
-                    ((pob) view).v(fdbVar.e, bitmapDrawable, z2);
-                    return;
-                } else {
-                    ((pob) view).q(fdbVar.e, fdbVar.f, false, z2);
-                    return;
-                }
-            }
-            if (i4 == 8) {
-                ((oh5) view).setText(fdbVar.e);
-                return;
-            }
-            if (i4 == 10) {
-                int i7 = udb.X1;
-                int f2 = (int) ef7.s1(udbVar.a).l4.Q1.f();
-                int[] a = wqa.a(new int[]{0, 1, 10, 50, 100, lq7.d3, lq7.Y3, 400, 500, 1000, 2500, 5000, 7500, 9000, 10000}, f2);
-                int j = Utilities.j(udbVar.B1, f2, 0);
-                qja qjaVar = new qja((byte) 14);
-                vqa vqaVar = new vqa();
-                vqaVar.c = a;
-                vqaVar.d = (byte) 20;
-                vqaVar.e = qjaVar;
-                ((wqa) view).d(j, vqaVar, new hl9(this, (byte) 17));
-            }
-        }
+        this.G = true;
+        a(false, new fdb(this, (byte) 1));
+        this.b.invalidate();
     }
 
-    @Override // xa9
-    public final ub9 x(ViewGroup viewGroup, int i) {
-        View pobVar;
-        View view;
-        Context context = this.d;
-        if (i == -1) {
-            view = new odb(context);
-        } else if (i == 0) {
-            View view2 = new View(context);
-            view2.setTag(35);
-            view = view2;
-        } else if (i == 1) {
-            View view3 = new View(context);
-            view3.setTag(34);
-            view = view3;
-        } else {
-            trb trbVar = this.e;
-            if (i == 3) {
-                view = new tdb(context, trbVar);
-            } else if (i == 4) {
-                view = new edb(trbVar, context, true);
-            } else if (i == 11) {
-                view = new edb(trbVar, context, false);
-            } else if (i == 8) {
-                View oh5Var = new oh5(context, trbVar);
-                vsb.h(xrb.h5, trbVar, oh5Var);
-                view = oh5Var;
-            } else if (i == 5) {
-                u6b u6bVar = new u6b(context, null, 1, trbVar);
-                u6bVar.d.setText(xd6.M0(2131747890, null));
-                u6bVar.e.setText(xd6.M0(2131745527, null));
-                u6bVar.a.setTranslationY(hl.M(24.0f));
-                view = u6bVar;
-            } else if (i == 6) {
-                View fpbVar = new fpb(context, trbVar);
-                fpbVar.setBackgroundColor(-15921907);
-                view = fpbVar;
-            } else {
-                if (i == 7) {
-                    pobVar = new pob(23, this.e, this.d, true, true);
-                } else if (i == 9) {
-                    pobVar = new pob(23, this.e, this.d, true, false);
-                } else {
-                    view = i == 10 ? new wqa(context, trbVar) : new a72(context, (byte) 26);
-                }
-                view = pobVar;
-            }
+    @Override // android.app.Dialog
+    public final boolean isShowing() {
+        return !this.G;
+    }
+
+    @Override // android.app.Dialog
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        Window window = getWindow();
+        window.setWindowAnimations(R.style.DialogNoAnimation);
+        ViewGroup.LayoutParams layoutParams = new ViewGroup.LayoutParams(-1, -1);
+        hdb hdbVar = this.b;
+        setContentView(hdbVar, layoutParams);
+        WindowManager.LayoutParams attributes = window.getAttributes();
+        attributes.width = -1;
+        attributes.height = -1;
+        attributes.gravity = nr7.D1;
+        attributes.dimAmount = 0.0f;
+        int i = attributes.flags & (-3);
+        attributes.softInputMode = 16;
+        attributes.flags = i | (-1945959040);
+        if (Build.VERSION.SDK_INT >= 28) {
+            attributes.layoutInDisplayCutoutMode = 1;
         }
-        return new ba9(view);
+        window.setAttributes(attributes);
+        hdbVar.setSystemUiVisibility(256);
+        gl.k3(hdbVar, !ctb.I.o());
+    }
+
+    @Override // android.app.Dialog
+    public final void show() {
+        if (gl.L1(getContext())) {
+            super.show();
+            gl.k2(new km9(this, (byte) 15), 14.0f);
+            a(true, null);
+        }
     }
 }

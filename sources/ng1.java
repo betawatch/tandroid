@@ -1,33 +1,161 @@
 // default package
 
 import android.content.Context;
+import android.text.TextUtils;
 import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_payments;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class ng1 extends zbc {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ng1 implements View.OnClickListener {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ o51 b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ TLRPC.User d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ yx0 f;
+    public final /* synthetic */ boolean h;
+    public final /* synthetic */ ysb n;
+    public final /* synthetic */ Object r;
+    public final /* synthetic */ Object s;
+    public final /* synthetic */ Object w;
 
-    static {
-        zbc.h(new ng1());
+    public /* synthetic */ ng1(o51 o51Var, vob vobVar, fg7 fg7Var, long j, TLRPC.User user, String[] strArr, int i, yx0 yx0Var, boolean z, ysb ysbVar) {
+        this.b = o51Var;
+        this.r = vobVar;
+        this.s = fg7Var;
+        this.c = j;
+        this.d = user;
+        this.w = strArr;
+        this.e = i;
+        this.f = yx0Var;
+        this.h = z;
+        this.n = ysbVar;
     }
 
-    @Override // zbc
-    public final void b(View view, acc accVar, boolean z, jdc jdcVar, odc odcVar) {
-        og1 og1Var = (og1) view;
-        CharSequence charSequence = accVar.m;
-        CharSequence charSequence2 = accVar.n;
-        og1Var.setText(charSequence);
-        og1Var.r.setText(charSequence2);
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        Object obj = this.w;
+        Object obj2 = this.s;
+        Object obj3 = this.r;
+        switch (b) {
+            case 0:
+                long[] jArr = (long[]) obj3;
+                final TL_payments.starRefProgram starrefprogram = (TL_payments.starRefProgram) obj2;
+                final Context context = (Context) obj;
+                final o51 o51Var = this.b;
+                if (!o51Var.R) {
+                    o51Var.setLoading(true);
+                    final long j = jArr[0];
+                    TL_payments.connectStarRefBot connectstarrefbot = new TL_payments.connectStarRefBot();
+                    final int i = this.e;
+                    connectstarrefbot.bot = fg7.s1(i).o1(starrefprogram.bot_id);
+                    connectstarrefbot.peer = fg7.s1(i).j1(j);
+                    ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i);
+                    final yx0 yx0Var = this.f;
+                    final long j2 = this.c;
+                    final boolean z = this.h;
+                    final ysb ysbVar = this.n;
+                    final TLRPC.User user = this.d;
+                    connectionsManager.sendRequest(connectstarrefbot, new RequestDelegate() { // from class: og1
+                        @Override // org.telegram.tgnet.RequestDelegate
+                        public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+                            gl.d3(new sg1(o51.this, tLObject, i, j, yx0Var, starrefprogram, j2, z, context, ysbVar, user, tL_error));
+                        }
+                    });
+                    break;
+                }
+                break;
+            default:
+                vob vobVar = (vob) obj3;
+                om8 om8Var = vobVar.h;
+                final fg7 fg7Var = (fg7) obj2;
+                String[] strArr = (String[]) obj;
+                final o51 o51Var2 = this.b;
+                if (!o51Var2.R) {
+                    EditTextBoldCursor textView = om8Var.getTextView();
+                    if (textView.getText().toString().trim().length() > 16) {
+                        float f = -vobVar.E;
+                        vobVar.E = f;
+                        gl.B3(f, textView, null);
+                        jx0.E.a();
+                        break;
+                    } else {
+                        o51Var2.setLoading(true);
+                        gl.u1(om8Var);
+                        final TLRPC.TL_messages_editChatParticipantRank tL_messages_editChatParticipantRank = new TLRPC.TL_messages_editChatParticipantRank();
+                        final long j3 = this.c;
+                        tL_messages_editChatParticipantRank.peer = fg7Var.j1(j3);
+                        final TLRPC.User user2 = this.d;
+                        tL_messages_editChatParticipantRank.participant = fg7.n1(user2);
+                        tL_messages_editChatParticipantRank.rank = strArr[0];
+                        ConnectionsManager connectionsManager2 = ConnectionsManager.getInstance(this.e);
+                        hc hcVar = new hc((byte) 0);
+                        final yx0 yx0Var2 = this.f;
+                        final boolean z2 = this.h;
+                        final ysb ysbVar2 = this.n;
+                        connectionsManager2.sendRequestTyped(tL_messages_editChatParticipantRank, hcVar, new lhc() { // from class: nob
+                            @Override // lhc
+                            public final void a(Object obj4, Object obj5) {
+                                TLRPC.Updates updates = (TLRPC.Updates) obj4;
+                                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj5;
+                                yx0 yx0Var3 = yx0Var2;
+                                if (updates == null) {
+                                    if (tL_error != null) {
+                                        yo8.u(yx0Var3.E, ysbVar2, tL_error, false);
+                                        o51Var2.setLoading(false);
+                                        return;
+                                    }
+                                    return;
+                                }
+                                long j4 = -j3;
+                                long j5 = user2.id;
+                                TLRPC.TL_messages_editChatParticipantRank tL_messages_editChatParticipantRank2 = tL_messages_editChatParticipantRank;
+                                String str = tL_messages_editChatParticipantRank2.rank;
+                                fg7 fg7Var2 = fg7.this;
+                                fg7Var2.D5(j4, j5, str);
+                                fg7Var2.Y3(updates, false);
+                                yx0Var3.dismiss();
+                                e S = LaunchActivity.S();
+                                if (TextUtils.isEmpty(tL_messages_editChatParticipantRank2.rank) || S == null) {
+                                    return;
+                                }
+                                h31 I = p31.b0(S).I(R.raw.contact_check, ve6.M0(z2 ? 2131743933 : 2131743932, null), tL_messages_editChatParticipantRank2.rank);
+                                l21 l21Var = I.e;
+                                if (l21Var.getLayoutParams() instanceof FrameLayout.LayoutParams) {
+                                    ((FrameLayout.LayoutParams) l21Var.getLayoutParams()).width = -2;
+                                    ((FrameLayout.LayoutParams) l21Var.getLayoutParams()).gravity |= 1;
+                                }
+                                I.j();
+                            }
+                        });
+                        break;
+                    }
+                }
+                break;
+        }
     }
 
-    @Override // zbc
-    public final View d(Context context, ra9 ra9Var, int i, trb trbVar) {
-        return new og1(context, trbVar);
-    }
-
-    @Override // zbc
-    public final boolean f() {
-        return false;
+    public /* synthetic */ ng1(o51 o51Var, long[] jArr, int i, TL_payments.starRefProgram starrefprogram, yx0 yx0Var, long j, boolean z, Context context, ysb ysbVar, TLRPC.User user) {
+        this.b = o51Var;
+        this.r = jArr;
+        this.e = i;
+        this.s = starrefprogram;
+        this.f = yx0Var;
+        this.c = j;
+        this.h = z;
+        this.w = context;
+        this.n = ysbVar;
+        this.d = user;
     }
 }

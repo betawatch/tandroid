@@ -1,20 +1,18 @@
 // default package
 
-import android.view.View;
-import java.io.Serializable;
+import android.text.TextPaint;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class kdc implements lgc, mgc {
-    public final /* synthetic */ ldc a;
-
-    @Override // mgc
-    public final Boolean e(acc accVar, View view, Integer num, Float f, Float f2) {
-        return Boolean.valueOf(this.a.b0(accVar, view));
+public final class kdc extends jdc {
+    public kdc(String str) {
+        super(str.replace((char) 8238, ' '), (urb) null);
     }
 
-    @Override // lgc
-    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.a0((acc) obj, (View) obj2);
+    @Override // jdc, android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        super.updateDrawState(textPaint);
+        textPaint.setTypeface(gl.o());
+        textPaint.setUnderlineText(false);
     }
 }

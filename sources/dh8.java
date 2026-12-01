@@ -1,24 +1,13 @@
 // default package
 
-import android.widget.TextView;
+import android.view.animation.DecelerateInterpolator;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class dh8 extends v46 {
-    public TextView N;
-    public TextView O;
-
-    @Override // v46
-    public final void b() {
-        TextView textView = this.N;
-        if (textView == null) {
-            return;
-        }
-        super.b();
-        vsb.X(textView, xrb.j5, null);
-    }
-
-    @Override // v46
-    public void setSize(int i) {
-    }
+public final class dh8 {
+    public static final dh8 e = new dh8();
+    public DecelerateInterpolator b;
+    public short a = 200;
+    public boolean c = true;
+    public boolean d = true;
 }

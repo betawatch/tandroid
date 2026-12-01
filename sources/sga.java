@@ -1,62 +1,101 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class sga extends uga {
-    public final /* synthetic */ byte f;
-    public final /* synthetic */ rga g;
-    public final /* synthetic */ vga h;
+import java.util.concurrent.atomic.AtomicReference;
 
-    public /* synthetic */ sga(vga vgaVar, rga rgaVar, byte b) {
-        this.f = b;
-        this.h = vgaVar;
-        this.g = rgaVar;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class sga extends alb implements hu4 {
+    public final /* synthetic */ byte a;
+    public boolean b;
+    public final /* synthetic */ uga c;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ sga(uga ugaVar, dy2 dy2Var, byte b) {
+        super(2, dy2Var);
+        this.a = b;
+        this.c = ugaVar;
     }
 
-    @Override // uga
-    public final void a() {
-        byte b = this.f;
-        vga vgaVar = this.h;
+    @Override // ag0
+    public final dy2 create(Object obj, dy2 dy2Var) {
+        byte b = this.a;
+        uga ugaVar = this.c;
         switch (b) {
             case 0:
-                mga mgaVar = vgaVar.h;
-                float f = mgaVar.i;
-                float f2 = mgaVar.j;
-                this.d = f;
-                this.e = f2;
-                break;
+                return new sga(ugaVar, dy2Var, (byte) 0);
             default:
-                mga mgaVar2 = vgaVar.h;
-                float f3 = mgaVar2.d;
-                float f4 = mgaVar2.e;
-                this.d = f3;
-                this.e = f4;
-                break;
+                return new sga(ugaVar, dy2Var, (byte) 1);
         }
     }
 
-    @Override // uga
-    public final void b(float f, float f2) {
-        byte b = this.f;
-        rga rgaVar = this.g;
-        vga vgaVar = this.h;
+    @Override // hu4
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        jec jecVar = jec.a;
+        yy2 yy2Var = (yy2) obj;
+        dy2 dy2Var = (dy2) obj2;
+        switch (b) {
+        }
+        return ((sga) create(yy2Var, dy2Var)).invokeSuspend(jecVar);
+    }
+
+    @Override // ag0
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        uga ugaVar = this.c;
+        zy2 zy2Var = zy2.a;
         switch (b) {
             case 0:
-                mga mgaVar = vgaVar.h;
-                mgaVar.i = f;
-                mgaVar.j = f2;
-                this.d = f;
-                this.e = f2;
-                rgaVar.a();
-                break;
+                boolean z = this.b;
+                if (!z) {
+                    l3f.b(obj);
+                    mo4 data = ugaVar.b.getData();
+                    final AtomicReference atomicReference = ugaVar.c;
+                    no4 no4Var = new no4() { // from class: rga
+                        @Override // no4
+                        public final Object c(Object obj2, dy2 dy2Var) {
+                            atomicReference.set((iea) obj2);
+                            return jec.a;
+                        }
+
+                        public final boolean equals(Object obj2) {
+                            if ((obj2 instanceof no4) && (obj2 instanceof rga)) {
+                                return new fa(atomicReference).equals(new fa(atomicReference));
+                            }
+                            return false;
+                        }
+
+                        public final int hashCode() {
+                            return ((((((((((AtomicReference.class.hashCode() + ((atomicReference != null ? r1.hashCode() : 0) * 31)) * 31) + 113762) * 31) - 869290769) * 31) + 1237) * 31) + 2) * 31) + 2;
+                        }
+                    };
+                    this.b = true;
+                    if (data.k(no4Var, this) == zy2Var) {
+                        return zy2Var;
+                    }
+                } else {
+                    if (!z) {
+                        qmb.g("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    l3f.b(obj);
+                }
+                return jec.a;
             default:
-                mga mgaVar2 = vgaVar.h;
-                mgaVar2.d = f;
-                mgaVar2.e = f2;
-                this.d = f;
-                this.e = f2;
-                rgaVar.a();
-                break;
+                boolean z2 = this.b;
+                if (z2) {
+                    if (z2) {
+                        l3f.b(obj);
+                        return obj;
+                    }
+                    qmb.g("call to 'resume' before 'invoke' with coroutine");
+                    return null;
+                }
+                l3f.b(obj);
+                mo4 data2 = ugaVar.b.getData();
+                this.b = true;
+                Object a = rse.a(data2, this);
+                return a == zy2Var ? zy2Var : a;
         }
     }
 }

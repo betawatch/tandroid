@@ -1,21 +1,76 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.Components.Switch;
+import android.app.Notification;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class vr7 extends Switch {
-    public final /* synthetic */ wr7 b0;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class vr7 extends js7 {
+    public final /* synthetic */ byte e;
+    public Object f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vr7(wr7 wr7Var, Context context, trb trbVar) {
-        super(context, trbVar);
-        this.b0 = wr7Var;
+    public vr7(byte b) {
+        this.e = b;
+        switch (b) {
+            case 1:
+                this.f = new ArrayList();
+                break;
+        }
     }
 
-    @Override // org.telegram.ui.Components.Switch
-    public final int a(int i) {
-        return this.b0.a(i);
+    @Override // js7
+    public final void b(c41 c41Var) {
+        switch (this.e) {
+            case 0:
+                Notification.BigTextStyle bigText = new Notification.BigTextStyle((Notification.Builder) c41Var.c).setBigContentTitle(this.b).bigText((CharSequence) this.f);
+                if (this.d) {
+                    bigText.setSummaryText(this.c);
+                    break;
+                }
+                break;
+            default:
+                Notification.InboxStyle bigContentTitle = new Notification.InboxStyle((Notification.Builder) c41Var.c).setBigContentTitle(this.b);
+                if (this.d) {
+                    bigContentTitle.setSummaryText(this.c);
+                }
+                ArrayList arrayList = (ArrayList) this.f;
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    bigContentTitle.addLine((CharSequence) obj);
+                }
+                break;
+        }
+    }
+
+    @Override // js7
+    public final String c() {
+        switch (this.e) {
+            case 0:
+                return "androidx.core.app.NotificationCompat$BigTextStyle";
+            default:
+                return "androidx.core.app.NotificationCompat$InboxStyle";
+        }
+    }
+
+    public final void d(String str) {
+        if (str != null) {
+            ((ArrayList) this.f).add(as7.c(str));
+        }
+    }
+
+    public final void e(String str) {
+        this.f = as7.c(str);
+    }
+
+    public final void f(String str) {
+        this.b = as7.c(str);
+    }
+
+    public final void g(String str) {
+        this.c = as7.c(str);
+        this.d = true;
     }
 }

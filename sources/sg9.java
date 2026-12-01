@@ -2,60 +2,170 @@
 
 import android.content.Context;
 import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
 import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
 import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class sg9 extends zbc {
-    public static final /* synthetic */ int b = 0;
+public final class sg9 extends LinearLayout {
+    public static final /* synthetic */ int c = 0;
+    public TLRPC.RequestPeerType a;
+    public ArrayList b;
 
-    static {
-        zbc.h(new sg9());
-    }
-
-    @Override // zbc
-    public final void b(View view, acc accVar, boolean z, jdc jdcVar, odc odcVar) {
-        tg9 tg9Var = (tg9) view;
-        TL_stars.starGiftAttributePattern stargiftattributepattern = (TL_stars.starGiftAttributePattern) accVar.H;
-        int i = accVar.A;
-        String str = (String) accVar.m;
-        boolean z2 = accVar.e;
-        trb trbVar = tg9Var.P;
-        s59 s59Var = tg9Var.c;
-        rg9 rg9Var = tg9Var.b0;
-        if (rg9Var == null || tg9Var.a0 != stargiftattributepattern.document.id) {
-            tg9Var.a0 = stargiftattributepattern.document.id;
-            if (rg9Var != null) {
-                rg9Var.o(s59Var);
+    public final void a(Boolean bool, int i, int i2) {
+        if (bool != null) {
+            boolean booleanValue = bool.booleanValue();
+            ArrayList arrayList = this.b;
+            if (booleanValue) {
+                arrayList.add(tg9.a(gl.T2(ve6.M0(i, null))));
+            } else {
+                arrayList.add(tg9.a(gl.T2(ve6.M0(i2, null))));
             }
-            rg9 rg9Var2 = new rg9(3, tg9Var.W, stargiftattributepattern.document);
-            tg9Var.b0 = rg9Var2;
-            vsb.x(tg9Var, rg9Var2, xrb.E8, trbVar, PorterDuff.Mode.SRC_IN);
         }
-        if (s59Var.isAttachedToWindow()) {
-            tg9Var.b0.b(s59Var);
-        }
-        CharSequence charSequence = stargiftattributepattern.name;
-        if (!TextUtils.isEmpty(str)) {
-            charSequence = hl.v1(charSequence, str, trbVar);
-        }
-        if (i > 0) {
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(charSequence);
-            spannableStringBuilder.append((CharSequence) "  ");
-            int length = spannableStringBuilder.length();
-            spannableStringBuilder.append((CharSequence) Integer.toString(i));
-            spannableStringBuilder.setSpan(new xbc(hl.o()), length, spannableStringBuilder.length(), 33);
-            charSequence = spannableStringBuilder;
-        }
-        tg9Var.j(charSequence, 0, tg9Var.b0);
-        tg9Var.setChecked(z2);
     }
 
-    @Override // zbc
-    public final View d(Context context, ra9 ra9Var, int i, trb trbVar) {
-        return new tg9(i, trbVar, context);
+    /* JADX WARN: Type inference failed for: r13v1, types: [boolean] */
+    public void set(TLRPC.RequestPeerType requestPeerType) {
+        ArrayList arrayList = this.b;
+        if (this.a != requestPeerType) {
+            this.a = requestPeerType;
+            removeAllViews();
+            arrayList.clear();
+            if (requestPeerType instanceof TLRPC.TL_requestPeerTypeUser) {
+                a(((TLRPC.TL_requestPeerTypeUser) requestPeerType).premium, 2131747058, 2131747059);
+            } else {
+                boolean z = requestPeerType instanceof TLRPC.TL_requestPeerTypeBroadcast;
+                if (z) {
+                    a(requestPeerType.has_username, 2131747066, 2131747067);
+                    Boolean bool = requestPeerType.bot_participant;
+                    if (bool != null && bool.booleanValue()) {
+                        arrayList.add(tg9.a(gl.T2(ve6.M0(2131747069, null))));
+                    }
+                    Boolean bool2 = requestPeerType.creator;
+                    if (bool2 != null && bool2.booleanValue()) {
+                        arrayList.add(tg9.a(gl.T2(ve6.M0(2131747068, null))));
+                    }
+                } else {
+                    a(requestPeerType.has_username, 2131747060, 2131747061);
+                    a(requestPeerType.forum, 2131747064, 2131747065);
+                    Boolean bool3 = requestPeerType.bot_participant;
+                    if (bool3 != null && bool3.booleanValue()) {
+                        arrayList.add(tg9.a(gl.T2(ve6.M0(2131747063, null))));
+                    }
+                    Boolean bool4 = requestPeerType.creator;
+                    if (bool4 != null && bool4.booleanValue()) {
+                        arrayList.add(tg9.a(gl.T2(ve6.M0(2131747062, null))));
+                    }
+                }
+                Boolean bool5 = requestPeerType.creator;
+                if (bool5 == null || !bool5.booleanValue()) {
+                    TLRPC.TL_chatAdminRights tL_chatAdminRights = requestPeerType.user_admin_rights;
+                    SpannableStringBuilder T2 = gl.T2(ve6.M0(2131747056, null));
+                    SpannableStringBuilder T22 = gl.T2(ve6.M0(2131747057, null));
+                    if (tL_chatAdminRights != null) {
+                        ArrayList arrayList2 = new ArrayList();
+                        if (tL_chatAdminRights.change_info) {
+                            sw6.r(1, z ? ve6.M0(2131751281, null) : ve6.M0(2131751280, null), arrayList2);
+                        }
+                        if (tL_chatAdminRights.post_messages && z) {
+                            sw6.r(1, ve6.M0(2131751269, null), arrayList2);
+                        }
+                        if (tL_chatAdminRights.edit_messages && z) {
+                            sw6.r(1, ve6.M0(2131751276, null), arrayList2);
+                        }
+                        if (tL_chatAdminRights.delete_messages) {
+                            sw6.r(1, ve6.M0(z ? 2131751278 : 2131751273, null), arrayList2);
+                        }
+                        if (tL_chatAdminRights.ban_users && !z) {
+                            sw6.r(1, ve6.M0(2131751285, null), arrayList2);
+                        }
+                        if (tL_chatAdminRights.invite_users) {
+                            sw6.r(1, ve6.M0(2131751287, null), arrayList2);
+                        }
+                        if (tL_chatAdminRights.pin_messages && !z) {
+                            sw6.r(1, ve6.M0(2131751270, null), arrayList2);
+                        }
+                        if (tL_chatAdminRights.add_admins) {
+                            sw6.r(1, ve6.M0(2131751288, null), arrayList2);
+                        }
+                        if (tL_chatAdminRights.anonymous && !z) {
+                            sw6.r(1, ve6.M0(2131751260, null), arrayList2);
+                        }
+                        if (tL_chatAdminRights.manage_call) {
+                            sw6.r(1, ve6.M0(2131744550, null), arrayList2);
+                        }
+                        if (tL_chatAdminRights.manage_topics && !z) {
+                            sw6.r(1, ve6.M0(2131748438, null), arrayList2);
+                        }
+                        if (arrayList2.size() == 1) {
+                            arrayList.add(tg9.a(TextUtils.concat(T22, " ", ((tg9) arrayList2.get(0)).b)));
+                        } else if (!arrayList2.isEmpty()) {
+                            SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(T2);
+                            valueOf.append((CharSequence) " ");
+                            for (int i = 0; i < arrayList2.size(); i++) {
+                                if (i > 0) {
+                                    valueOf.append((CharSequence) ", ");
+                                }
+                                valueOf.append((CharSequence) ((tg9) arrayList2.get(i)).b.toString().toLowerCase());
+                            }
+                            valueOf.append((CharSequence) ".");
+                            arrayList.add(tg9.a(valueOf));
+                        }
+                    }
+                }
+            }
+            if (arrayList.isEmpty()) {
+                return;
+            }
+            mi5 mi5Var = new mi5(getContext(), 20);
+            mi5Var.setText(ve6.M0(2131747055, null));
+            int i2 = ctb.d6;
+            aub.h(i2, null, mi5Var);
+            addView(mi5Var, uxe.o(-1, -2));
+            View zl4Var = new zl4(getContext(), 9, (byte) 1);
+            zl4Var.setBackground(null);
+            aub.h(i2, null, zl4Var);
+            addView(zl4Var, uxe.o(-1, -2));
+            int size = arrayList.size();
+            int i3 = 0;
+            while (i3 < size) {
+                Object obj = arrayList.get(i3);
+                i3++;
+                tg9 tg9Var = (tg9) obj;
+                Context context = getContext();
+                u1 u1Var = new u1((byte) 8, context, false);
+                aub.h(ctb.d6, null, u1Var);
+                u1Var.setOrientation(0);
+                ImageView imageView = new ImageView(context);
+                imageView.setScaleType(ImageView.ScaleType.CENTER);
+                imageView.setImageResource(tg9Var.a <= 0 ? R.drawable.list_check : R.drawable.list_circle);
+                aub.s(imageView, ctb.L6, null, PorterDuff.Mode.MULTIPLY);
+                u1Var.addView(imageView, uxe.q(20, 20, 0.0f, 51, ((tg9Var.a ? 1 : 0) << 4) + 17, -1, 0, 0));
+                TextView textView = new TextView(context);
+                textView.setTextSize(1, 14.0f);
+                aub.X(textView, ctb.z6, null);
+                textView.setSingleLine(false);
+                textView.setText(tg9Var.b);
+                u1Var.addView(textView, uxe.t(-1, -2, 1, 6, 4, 24, 4));
+                addView(u1Var, uxe.o(-1, -2));
+            }
+            int i4 = ctb.d6;
+            View zl4Var2 = new zl4(getContext(), 12, (byte) 1);
+            zl4Var2.setBackground(null);
+            aub.h(i4, null, zl4Var2);
+            addView(zl4Var2, uxe.o(-1, -2));
+            Drawable W0 = ctb.W0(getContext(), R.drawable.greydivider_bottom, ctb.b7);
+            View zl4Var3 = new zl4(getContext(), 12, (byte) 1);
+            zl4Var3.setBackground(W0);
+            addView(zl4Var3, uxe.o(-1, -2));
+        }
     }
 }

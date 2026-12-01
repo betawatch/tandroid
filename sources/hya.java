@@ -1,151 +1,206 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Camera;
+import android.graphics.BitmapShader;
 import android.graphics.Canvas;
+import android.graphics.CornerPathEffect;
 import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.RectF;
+import android.graphics.Path;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
 import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
 public final class hya extends View {
-    public float E;
-    public float F;
-    public final Camera G;
-    public final cn3 H;
-    public final RectF I;
-    public cya a;
-    public cya b;
-    public cya c;
-    public float d;
-    public float e;
-    public float f;
-    public boolean h;
-    public boolean n;
-    public boolean r;
-    public bya s;
-    public bya w;
-    public bya x;
-    public float y;
+    public final TextPaint a;
+    public final j96 b;
+    public final Paint c;
+    public final Paint d;
+    public StaticLayout e;
+    public boolean f;
+    public int h;
+    public int n;
+    public BitmapShader r;
+    public Matrix s;
+    public Matrix w;
+    public CharSequence x;
 
     public hya(Context context) {
         super(context);
-        this.G = new Camera();
-        this.H = new cn3((byte) 8);
-        this.I = new RectF();
+        this.h = gl.M(6.0f);
+        this.n = gl.M(2.0f);
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        textPaint.setColor(-1);
+        textPaint.setTextSize(gl.M(13.0f));
+        Paint paint = new Paint(1);
+        this.c = paint;
+        paint.setPathEffect(new CornerPathEffect(gl.M(9.66f)));
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        paint2.setPathEffect(new CornerPathEffect(gl.M(9.66f)));
+        this.b = new j96(true);
     }
 
-    public final void a(Canvas canvas, bya byaVar, float f, float f2, float f3, int[] iArr, int[] iArr2, int[] iArr3) {
-        if (byaVar != null) {
-            Matrix matrix = byaVar.d;
-            Paint paint = byaVar.c;
-            float f4 = (f - 0.5f) / 1.5f;
-            float l = Utilities.l(1.0f - Math.abs(f4));
-            float max = Math.max(0.8f * f2, hl.M(180.0f));
-            float v = dp1.v(f4, max, 1.8f, f2 / 2.0f);
-            float min = Math.min(hl.M(176.0f), f3) / 2.0f;
-            float f5 = v - max;
-            float f6 = v + max;
-            canvas.saveLayerAlpha(f5, 0.0f, f6, f3, lq7.d4, 31);
-            matrix.reset();
-            matrix.postTranslate(v, min);
-            byaVar.e.setLocalMatrix(matrix);
-            paint.setAlpha((int) (l * 255.0f));
-            canvas.drawRect(f5, 0.0f, f6, f3, paint);
-            canvas.save();
-            float M = hl.M(90.0f);
-            RectF rectF = this.I;
-            rectF.set(f5, 0.0f, f5 + M, f3);
-            cn3 cn3Var = this.H;
-            cn3Var.r(canvas, rectF, 0, 1.0f);
-            rectF.set(f6 - M, 0.0f, f6, f3);
-            cn3Var.r(canvas, rectF, 2, 1.0f);
-            canvas.restore();
-            canvas.restore();
-            for (int i = 0; i < iArr.length; i++) {
-                float width = (getWidth() / (iArr.length - 1)) * i;
-                iArr[i] = xrb.v(iArr[i], xrb.p1(l * ((width < f5 || width > f6) ? 0.0f : Math.min(Utilities.l((width - f5) / max), Utilities.l(1.0f - ((width - (f6 - max)) / max)))), byaVar.g));
-            }
-            for (int i2 = 0; i2 < iArr2.length; i2++) {
-                float width2 = (getWidth() / (iArr2.length - 1)) * i2;
-                iArr2[i2] = xrb.v(iArr2[i2], xrb.p1(l * ((width2 < f5 || width2 > f6) ? 0.0f : Math.min(Utilities.l((width2 - f5) / max), Utilities.l(1.0f - ((width2 - (f6 - max)) / max)))), byaVar.f));
-            }
-            for (int i3 = 0; i3 < iArr3.length; i3++) {
-                float width3 = (getWidth() / (iArr2.length - 1)) * i3;
-                iArr3[i3] = xrb.v(iArr3[i3], xrb.p1(l * ((width3 < f5 || width3 > f6) ? 0.0f : Math.min(Utilities.l((width3 - f5) / max), Utilities.l(1.0f - ((width3 - (f6 - max)) / max)))), byaVar.h));
-            }
-        }
-    }
-
-    public final void b(Canvas canvas, cya cyaVar, float f, boolean z) {
-        if (cyaVar == null) {
+    public final void a(int i, CharSequence charSequence) {
+        if (i <= 0) {
+            this.x = charSequence;
             return;
         }
-        ImageReceiver imageReceiver = cyaVar.d;
-        float f2 = f;
-        if (z) {
-            f2 = Math.max(0.5f, f2);
+        this.e = new StaticLayout(charSequence, this.a, i - gl.M(18.0f), Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
+        j96 j96Var = this.b;
+        j96Var.rewind();
+        int i2 = this.h;
+        int i3 = this.n;
+        j96Var.e = i2;
+        j96Var.f = i3;
+        if (this.f) {
+            j96Var.e(null, 0, 0.0f, 0.0f);
+            float width = this.e.getWidth();
+            float f = Float.MIN_VALUE;
+            float f2 = 0.0f;
+            for (int i4 = 0; i4 < this.e.getLineCount(); i4++) {
+                width = Math.min(width, this.e.getLineLeft(i4));
+                f = Math.min(f, this.e.getLineTop(i4));
+                f2 = Math.max(f2, this.e.getLineRight(i4));
+                this.e.getLineBottom(i4);
+            }
+            this.b.addRect(width, f, f2, this.e.getHeight(), Path.Direction.CW);
+        } else {
+            j96Var.e(this.e, 0, 0.0f, 0.0f);
+            StaticLayout staticLayout = this.e;
+            staticLayout.getSelectionPath(0, staticLayout.getText().length(), j96Var);
+            j96Var.a();
         }
-        float f3 = imageReceiver.L0;
-        float f4 = imageReceiver.M0;
-        float f5 = imageReceiver.N0;
-        float f6 = imageReceiver.O0;
-        float alpha = imageReceiver.getAlpha();
-        float f7 = (f2 - 0.5f) / 1.5f;
-        float l = Utilities.l(1.0f - Math.abs(f7));
-        float width = (getWidth() / 2.0f) - (hl.M(220.0f) * f7);
-        float M = hl.M(80.0f);
-        float S1 = hl.S1(0.85f, 1.0f, l);
-        float M2 = hl.M(160.0f);
-        canvas.save();
-        float f8 = ((M2 / 2.0f) * f7) + width;
-        canvas.translate(f8, M);
-        Camera camera = this.G;
-        camera.save();
-        camera.rotateY(f7 * (-30.0f));
-        camera.applyToCanvas(canvas);
-        camera.restore();
-        canvas.translate(-f8, -M);
-        float f9 = M2 * S1;
-        float f10 = f9 / 2.0f;
-        imageReceiver.i0(width - f10, M - f10, f9, f9);
-        imageReceiver.setAlpha(l);
-        imageReceiver.h(canvas, null);
-        imageReceiver.i0(f3, f4, f5, f6);
-        imageReceiver.setAlpha(alpha);
-        canvas.restore();
+        invalidate();
     }
 
-    public final void c() {
-        boolean z = (this.a == null && this.b == null && this.c == null && this.s == null && this.w == null && this.x == null) ? false : true;
-        this.c = null;
-        this.b = null;
-        this.a = null;
-        this.f = 0.0f;
-        this.e = 0.0f;
-        this.d = 0.0f;
-        this.r = false;
-        this.n = false;
-        this.h = false;
-        this.x = null;
-        this.w = null;
-        this.s = null;
-        this.F = 0.0f;
-        this.E = 0.0f;
-        this.y = 0.0f;
-        if (z) {
-            invalidate();
+    public final void b(int i, TL_stars.SavedStarGift savedStarGift) {
+        if (savedStarGift == null || savedStarGift.from_id == null || !(savedStarGift.gift instanceof TL_stars.TL_starGiftUnique)) {
+            setVisibility(8);
+            return;
+        }
+        setVisibility(0);
+        long e = bgc.h(i).e();
+        long n = bh3.n(savedStarGift.from_id);
+        long n2 = bh3.n(savedStarGift.gift.owner_id);
+        if (e == n) {
+            set(gl.T2(ve6.a0(null, null, savedStarGift.gift.crafted ? 2131749389 : 2131749390, ve6.r(savedStarGift.date, false))));
+        } else if (e == n2) {
+            set(gl.T2(ve6.a0(null, null, 2131749356, bh3.r(i, n), ve6.r(savedStarGift.date, false))));
+        } else {
+            set(gl.T2(ve6.a0(null, null, 2131749355, bh3.r(i, n), bh3.r(i, n2), ve6.r(savedStarGift.date, false))));
         }
     }
 
     @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        b(canvas, this.a, this.d, this.h);
-        b(canvas, this.b, this.e, this.n);
-        b(canvas, this.c, this.f, this.r);
+    public final void onDraw(Canvas canvas) {
+        Matrix matrix;
+        super.onDraw(canvas);
+        if (this.e != null) {
+            canvas.save();
+            canvas.translate((getWidth() - this.e.getWidth()) / 2.0f, gl.M(16.0f));
+            Matrix matrix2 = this.s;
+            if (matrix2 != null) {
+                matrix2.reset();
+                this.w.reset();
+                View view = this;
+                while (true) {
+                    matrix = this.w;
+                    if (view == null) {
+                        break;
+                    }
+                    matrix.postConcat(view.getMatrix());
+                    view = view.getParent() instanceof View ? (View) view.getParent() : null;
+                }
+                matrix.invert(this.s);
+                this.s.preTranslate((-this.h) / 2, -gl.M(16.0f));
+                this.s.preScale(12.0f, 12.0f);
+                this.r.setLocalMatrix(this.s);
+            }
+            Paint paint = this.c;
+            j96 j96Var = this.b;
+            canvas.drawPath(j96Var, paint);
+            int p1 = ctb.p1(0.35f, -16777216);
+            Paint paint2 = this.d;
+            paint2.setColor(p1);
+            canvas.drawPath(j96Var, paint2);
+            this.e.draw(canvas);
+            canvas.restore();
+        }
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        CharSequence charSequence = this.x;
+        if (charSequence != null) {
+            a(size, charSequence);
+        }
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30);
+        StaticLayout staticLayout = this.e;
+        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(staticLayout == null ? 0 : staticLayout.getHeight() + gl.M(32.0f), TLObject.FLAG_30));
+        setPivotX(getMeasuredWidth() / 2.0f);
+        setPivotY(getMeasuredHeight());
+    }
+
+    public void set(a87 a87Var) {
+        TLRPC.Message message;
+        if (a87Var == null || (message = a87Var.k) == null || message.action == null) {
+            setVisibility(8);
+            return;
+        }
+        int i = a87Var.K1;
+        long e = bgc.h(i).e();
+        TLRPC.MessageAction messageAction = a87Var.k.action;
+        if (messageAction instanceof TLRPC.TL_messageActionStarGift) {
+            setVisibility(8);
+            return;
+        }
+        if (!(messageAction instanceof TLRPC.TL_messageActionStarGiftUnique)) {
+            setVisibility(8);
+            return;
+        }
+        TLRPC.TL_messageActionStarGiftUnique tL_messageActionStarGiftUnique = (TLRPC.TL_messageActionStarGiftUnique) messageAction;
+        TLRPC.Peer peer = tL_messageActionStarGiftUnique.from_id;
+        if (peer == null) {
+            setVisibility(8);
+            return;
+        }
+        long n = bh3.n(peer);
+        long n2 = bh3.n(tL_messageActionStarGiftUnique.peer);
+        if (e == n) {
+            set(gl.T2(ve6.a0(null, null, (tL_messageActionStarGiftUnique.craft || tL_messageActionStarGiftUnique.gift.crafted) ? 2131749389 : 2131749390, ve6.r(a87Var.k.date, false))));
+        } else if (e == n2) {
+            set(gl.T2(ve6.a0(null, null, 2131749356, bh3.r(i, n), ve6.r(a87Var.k.date, false))));
+        } else {
+            set(gl.T2(ve6.a0(null, null, 2131749355, bh3.r(i, n), bh3.r(i, n2), ve6.r(a87Var.k.date, false))));
+        }
+        setVisibility(0);
+    }
+
+    public void setFullRect(boolean z) {
+        this.f = z;
+    }
+
+    public void setRoundRadius(float f) {
+        this.c.setPathEffect(new CornerPathEffect(f));
+        this.d.setPathEffect(new CornerPathEffect(f));
+    }
+
+    @Override // android.view.View
+    public void setTranslationY(float f) {
+        super.setTranslationY(f);
+        invalidate();
+    }
+
+    public void set(CharSequence charSequence) {
+        a(getMeasuredWidth(), charSequence);
     }
 }

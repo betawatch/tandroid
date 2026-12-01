@@ -1,34 +1,50 @@
 // default package
 
-import java.text.Collator;
-import java.util.Comparator;
-import org.telegram.tgnet.TLRPC;
+import android.view.ViewPropertyAnimator;
+import java.util.ArrayList;
+import org.telegram.ui.ContactsActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class hv2 implements Comparator {
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class hv2 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Collator b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ ContactsActivity b;
 
-    public /* synthetic */ hv2(Object obj, Collator collator, byte b) {
+    public /* synthetic */ hv2(ContactsActivity contactsActivity, byte b) {
         this.a = b;
-        this.c = obj;
-        this.b = collator;
+        this.b = contactsActivity;
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Collator collator = this.b;
-        Object obj3 = this.c;
+        ContactsActivity contactsActivity = this.b;
         switch (b) {
             case 0:
-                wv2 wv2Var = (wv2) obj3;
-                return collator.compare(jfc.k(wv2Var.getMessagesController().X1(Long.valueOf(((TLRPC.TL_contact) obj).user_id)), true), jfc.k(wv2Var.getMessagesController().X1(Long.valueOf(((TLRPC.TL_contact) obj2).user_id)), true));
+                contactsActivity.f0 = null;
+                break;
             default:
-                ik6 ik6Var = (ik6) obj3;
-                return collator.compare(jfc.k((TLRPC.User) ik6Var.f(((TLRPC.TL_contact) obj).user_id), true), jfc.k((TLRPC.User) ik6Var.f(((TLRPC.TL_contact) obj2).user_id), true));
+                aa4 aa4Var = contactsActivity.a;
+                aa4Var.c(contactsActivity.r ? 0.0f : 1.0f);
+                mv2 mv2Var = contactsActivity.b;
+                float f = aa4Var.f;
+                ArrayList arrayList = mv2Var.O;
+                mv2Var.M = f;
+                byte b2 = 0;
+                for (int i = 0; i < arrayList.size(); i++) {
+                    ((w56) arrayList.get(i)).setLetterProgress(f);
+                }
+                contactsActivity.b.Y(contactsActivity.r ? 1 : 2, false);
+                contactsActivity.d.z0(0);
+                ViewPropertyAnimator withEndAction = contactsActivity.d.animate().alpha(1.0f).setDuration(220L).setInterpolator(q53.h).withEndAction(new hv2(contactsActivity, b2));
+                contactsActivity.f0 = withEndAction;
+                withEndAction.start();
+                if (contactsActivity.r) {
+                    aa4Var.e = (byte) 80;
+                    aa4Var.a(1.0f);
+                    break;
+                }
+                break;
         }
     }
 }

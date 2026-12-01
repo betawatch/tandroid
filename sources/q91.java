@@ -1,147 +1,45 @@
 // default package
 
-import android.os.SystemClock;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import org.telegram.messenger.voip.VideoCapturerDevice;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.LaunchActivity;
-import org.webrtc.RendererCommon;
+import android.os.Bundle;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class q91 extends ViewGroup {
-    public final p91 E;
-    public final FrameLayout a;
-    public final kqc b;
-    public final int c;
-    public final int d;
-    public boolean e;
-    public boolean f;
-    public boolean h;
-    public float n;
-    public volatile long r;
-    public volatile int s;
-    public volatile int w;
-    public volatile boolean x;
-    public final o91 y;
+public final class q91 extends sf5 {
+    public final /* synthetic */ int w0;
+    public final /* synthetic */ e x0;
 
-    public q91(LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.c = hl.M(6.0f);
-        this.d = hl.M(6.0f);
-        this.h = true;
-        this.y = new o91(this, (byte) 0);
-        this.E = new p91(this, (byte) 0);
-        FrameLayout frameLayout = new FrameLayout(launchActivity);
-        this.a = frameLayout;
-        frameLayout.setBackgroundColor(-14999773);
-        frameLayout.setOutlineProvider(new dl0(this, (byte) 2));
-        frameLayout.setClipToOutline(true);
-        frameLayout.setElevation(hl.M(2.0f));
-        kqc kqcVar = new kqc(launchActivity, false, true, false, false);
-        this.b = kqcVar;
-        RendererCommon.ScalingType scalingType = RendererCommon.ScalingType.SCALE_ASPECT_FILL;
-        jqc jqcVar = kqcVar.d;
-        jqcVar.setScalingType(scalingType);
-        jqcVar.setEnableHardwareScaler(true);
-        jqcVar.setMirror(true);
-        kqcVar.b0 = (byte) 0;
-        View view = kqcVar.h;
-        if (view != null) {
-            view.setVisibility(8);
-        }
-        frameLayout.addView(kqcVar);
-        frameLayout.setAlpha(0.0f);
-        frameLayout.setScaleX(0.6f);
-        frameLayout.setScaleY(0.6f);
-        frameLayout.setVisibility(4);
-        addView(frameLayout);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public q91(Bundle bundle, int i, e eVar) {
+        super(bundle);
+        this.w0 = i;
+        this.x0 = eVar;
     }
 
-    public final void a() {
-        if (this.e) {
-            return;
-        }
-        this.e = true;
-        this.b.d.b(VideoCapturerDevice.getEglBase().getEglBaseContext(), null);
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (sharedInstance != null) {
-            sharedInstance.addExtraLocalSink(this.E);
-        }
-        c();
-    }
-
-    public final void b() {
-        if (this.e) {
-            this.e = false;
-            VoIPService sharedInstance = VoIPService.getSharedInstance();
-            if (sharedInstance != null) {
-                sharedInstance.removeExtraLocalSink(this.E);
-            }
-            hl.r(this.y);
-            this.x = false;
-            this.b.d.e();
-        }
-    }
-
-    public final void c() {
-        if (this.e) {
-            VoIPService sharedInstance = VoIPService.getSharedInstance();
-            boolean z = (sharedInstance == null || sharedInstance.getVideoState(false) != 2 || sharedInstance.isScreencast()) ? false : true;
-            boolean z2 = SystemClock.elapsedRealtime() - this.r < 1000;
-            if (sharedInstance != null && this.h != sharedInstance.isFrontFaceCamera()) {
-                boolean isFrontFaceCamera = sharedInstance.isFrontFaceCamera();
-                this.h = isFrontFaceCamera;
-                this.b.d.setMirror(isFrontFaceCamera);
-            }
-            int i = this.s;
-            int i2 = this.w;
-            float f = (i <= 0 || i2 <= 0) ? 0.0f : i / i2;
-            if (f > 0.0f && Math.abs(f - this.n) > 0.01f) {
-                this.n = f;
-                requestLayout();
-            }
-            boolean z3 = z && z2;
-            FrameLayout frameLayout = this.a;
-            if (this.f == z3) {
+    @Override // sf5
+    public final void q0(HashSet hashSet) {
+        int size = hashSet.size();
+        int i = this.w0;
+        if (size == 1) {
+            TLRPC.User X1 = fg7.s1(i).X1((Long) hashSet.iterator().next());
+            TLRPC.UserFull Y1 = fg7.s1(i).Y1(X1.id);
+            if (Y1 == null) {
+                TLRPC.TL_users_getFullUser tL_users_getFullUser = new TLRPC.TL_users_getFullUser();
+                tL_users_getFullUser.id = fg7.s1(i).o1(X1.id);
+                ConnectionsManager.getInstance(i).sendRequest(tL_users_getFullUser, new se7((Object) this, i, (Object) X1, (byte) 2));
                 return;
             }
-            this.f = z3;
-            frameLayout.animate().cancel();
-            if (!z3) {
-                frameLayout.animate().alpha(0.0f).scaleX(0.6f).scaleY(0.6f).setDuration(180L).setInterpolator(v43.g).withEndAction(new o91(this, (byte) 1)).start();
-            } else {
-                frameLayout.setVisibility(0);
-                frameLayout.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(220L).setInterpolator(v43.h).withEndAction(null).start();
-            }
+            dqc.m(X1, false, Y1.video_calls_available, getParentActivity(), Y1, k5.a(i));
+        } else {
+            TL_phone.createConferenceCall createconferencecall = new TL_phone.createConferenceCall();
+            createconferencecall.random_id = Utilities.b.nextInt();
+            ConnectionsManager.getInstance(i).sendRequest(createconferencecall, new se7(i, (Object) hashSet, (Object) this.x0, (byte) 3));
         }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5 = this.c;
-        int i6 = (i3 - i) - i5;
-        FrameLayout frameLayout = this.a;
-        frameLayout.layout(i6 - frameLayout.getMeasuredWidth(), i5, i6, frameLayout.getMeasuredHeight() + i5);
-        frameLayout.setPivotX(frameLayout.getMeasuredWidth());
-        frameLayout.setPivotY(0.0f);
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        setMeasuredDimension(size, size2);
-        float f = this.n;
-        if (f <= 0.0f) {
-            f = 0.75f;
-        }
-        float sqrt = (float) Math.sqrt(((0.1f * r6) * r7) / f);
-        float f2 = f * sqrt;
-        float min = Math.min(1.0f, Math.min((size * 0.42f) / Math.max(1.0f, f2), (size2 * 0.42f) / Math.max(1.0f, sqrt)));
-        this.a.measure(View.MeasureSpec.makeMeasureSpec(Math.max(1, Math.round(f2 * min)), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(Math.max(1, Math.round(sqrt * min)), TLObject.FLAG_30));
+        finishFragment();
     }
 }

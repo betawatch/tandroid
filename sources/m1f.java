@@ -1,95 +1,64 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class m1f extends c4 {
-    public static final Parcelable.Creator<m1f> CREATOR = new xqe(26);
-    public final String a;
-    public final wlf b;
-    public final int c;
-    public final byte[] d;
+public final class m1f extends lce {
+    private static final m1f zzb;
+    private int zzd;
+    private int zze;
+    private boolean zzf;
+    private long zzg;
+    private boolean zzh;
+    private int zzi;
 
     static {
-        ArrayList arrayList = new ArrayList();
+        m1f m1fVar = new m1f();
+        zzb = m1fVar;
+        lce.k(m1f.class, m1fVar);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:18:0x0047  */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0061 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:22:0x0062  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x0018  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public m1f(String str, wlf wlfVar, int i, byte[] bArr) {
-        String str2;
-        String str3;
-        String str4;
-        boolean z = true;
-        if (i != -1) {
-            if (i >= 0) {
-                String[] strArr = tif.a;
-                if (i < 10) {
-                    str4 = strArr[i];
-                    if (str4 == null) {
-                        z = false;
-                    }
-                }
-            } else {
-                String[] strArr2 = tif.a;
-            }
-            str4 = null;
-            if (str4 == null) {
-            }
-        }
-        StringBuilder sb = new StringBuilder(32);
-        sb.append("Invalid section type ");
-        sb.append(i);
-        r0f.a(sb.toString(), z);
-        this.a = str;
-        this.b = wlfVar;
-        this.c = i;
-        this.d = bArr;
-        if (i != -1) {
-            if (i >= 0) {
-                String[] strArr3 = tif.a;
-                if (i < 10) {
-                    str3 = strArr3[i];
-                    if (str3 == null) {
-                        StringBuilder sb2 = new StringBuilder(32);
-                        sb2.append("Invalid section type ");
-                        sb2.append(i);
-                        str2 = sb2.toString();
-                        if (str2 != null) {
-                            return;
-                        }
-                        wd6.i(str2);
-                        throw null;
-                    }
-                }
-            } else {
-                String[] strArr4 = tif.a;
-            }
-            str3 = null;
-            if (str3 == null) {
-            }
-        }
-        str2 = (str == null || bArr == null) ? null : "Both content and blobContent set";
-        if (str2 != null) {
-        }
+    public static /* synthetic */ void n(m1f m1fVar, boolean z) {
+        m1fVar.zzd |= 8;
+        m1fVar.zzh = z;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.l(parcel, 1, this.a);
-        u2f.k(parcel, 3, this.b, i);
-        u2f.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        u2f.c(parcel, 5, this.d);
-        u2f.s(parcel, r);
+    public static /* synthetic */ void o(m1f m1fVar, int i) {
+        m1fVar.zzd |= 16;
+        m1fVar.zzi = i;
+    }
+
+    public static /* synthetic */ void p(m1f m1fVar, long j) {
+        m1fVar.zzd |= 4;
+        m1fVar.zzg = j;
+    }
+
+    public static /* synthetic */ void q(m1f m1fVar) {
+        m1fVar.zzd |= 2;
+        m1fVar.zzf = true;
+    }
+
+    public static e1f r() {
+        return (e1f) zzb.f();
+    }
+
+    @Override // lce
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new dle(zzb, "\u0004\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001င\u0000\u0002ဇ\u0001\u0003ဂ\u0002\u0004ဇ\u0003\u0005င\u0004", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", "zzi"});
+        }
+        if (i2 == 3) {
+            return new m1f();
+        }
+        if (i2 == 4) {
+            return new e1f(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
     }
 }

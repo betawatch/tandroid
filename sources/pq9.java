@@ -1,50 +1,42 @@
 // default package
 
-import java.io.File;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class pq9 implements hq7 {
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final class pq9 extends ViewGroup {
     public final int a;
-    public final String b;
-    public boolean c;
+    public final /* synthetic */ qq9 b;
 
-    public pq9(String str, int i) {
-        this.a = i;
-        this.b = str;
-        lq7.f(i).a(this, lq7.U1);
-        lq7.f(i).a(this, lq7.V1);
-        zc4.H(i).i0(false, ConnectionsManager.FileTypeAudio, str, true);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public pq9(qq9 qq9Var, Context context) {
+        super(context);
+        this.b = qq9Var;
+        this.a = gl.M(16.0f);
+        setClipChildren(false);
+        setClipToPadding(false);
     }
 
-    public final void a() {
-        int i = this.a;
-        lq7.f(i).n(this, lq7.U1);
-        lq7.f(i).n(this, lq7.V1);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        sq9 sq9Var = this.b.w;
+        int measuredWidth = sq9Var.getMeasuredWidth();
+        int measuredHeight = sq9Var.getMeasuredHeight();
+        int i5 = this.a;
+        sq9Var.layout(-i5, 0, measuredWidth - i5, measuredHeight);
     }
 
-    @Override // hq7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == lq7.U1) {
-            String str = (String) objArr[0];
-            if (this.c || !str.equals(this.b)) {
-                return;
-            }
-            TLRPC.InputFile inputFile = (TLRPC.InputFile) objArr[1];
-            TL_account.uploadRingtone uploadringtone = new TL_account.uploadRingtone();
-            uploadringtone.file = inputFile;
-            uploadringtone.file_name = inputFile.name;
-            String E = zc4.E(new File(inputFile.name));
-            uploadringtone.mime_type = E;
-            if ("ogg".equals(E)) {
-                uploadringtone.mime_type = "audio/ogg";
-            } else {
-                uploadringtone.mime_type = "audio/mpeg";
-            }
-            ConnectionsManager.getInstance(this.a).sendRequest(uploadringtone, new o35(this, (byte) 29));
-        }
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int i3 = this.a;
+        int max = Math.max(0, size + i3);
+        sq9 sq9Var = this.b.w;
+        sq9Var.measure(View.MeasureSpec.makeMeasureSpec(max, TLObject.FLAG_31), i2);
+        int measuredWidth = sq9Var.getMeasuredWidth();
+        setMeasuredDimension(Math.max(0, measuredWidth - i3), sq9Var.getMeasuredHeight());
     }
 }

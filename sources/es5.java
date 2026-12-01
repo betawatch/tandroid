@@ -1,721 +1,258 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
 import android.content.Context;
-import android.content.SharedPreferences;
-import android.graphics.Matrix;
-import android.util.Log;
-import java.io.InputStream;
-import java.util.ArrayList;
-import java.util.Vector;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.messenger.a;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.TextUtils;
+import android.util.Property;
+import android.view.View;
+import android.view.animation.OvershootInterpolator;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class es5 {
-    public static final v43 B = new v43(0.0d, 0.5d, 0.0d, 1.0d);
-    public w01 A;
-    public final ee9 a;
-    public boolean b;
-    public boolean c;
-    public long d;
-    public boolean e;
-    public boolean f;
-    public fk8 g;
-    public fk8 h;
-    public double i;
-    public boolean j;
-    public float k;
-    public boolean l;
-    public int n;
-    public int o;
-    public double p;
-    public double q;
-    public ValueAnimator r;
-    public final qga s;
-    public Matrix t;
-    public long v;
-    public float w;
-    public ValueAnimator x;
-    public boolean z;
-    public final fk8[] m = new fk8[3];
-    public final float[] u = new float[2];
-    public final bs5 y = new bs5(this, (byte) 1);
+public final class es5 extends yx0 implements jr7 {
+    public final TextView[] h1;
+    public final TextView i1;
+    public final r76 j1;
+    public final ov1 k1;
+    public final u69 l1;
+    public final ds5 m1;
+    public boolean n1;
+    public final r69 o1;
+    public final TextView[] p1;
+    public final String q1;
 
-    /* JADX WARN: Type inference failed for: r3v6, types: [nga] */
-    public es5(ee9 ee9Var) {
-        final byte b = 1;
-        this.a = ee9Var;
-        Context context = ee9Var.getContext();
-        lk3 lk3Var = new lk3(this, (byte) 19);
-        final qga qgaVar = new qga();
-        qgaVar.b = new ArrayList();
-        qgaVar.c = new ArrayList();
-        qgaVar.i = null;
-        final byte b2 = 0;
-        qgaVar.j = new AtomicBoolean(false);
-        qgaVar.k = new AtomicBoolean(false);
-        qgaVar.l = new Runnable() { // from class: nga
-            /* JADX WARN: Removed duplicated region for block: B:133:0x042c  */
-            /* JADX WARN: Removed duplicated region for block: B:23:0x00a4 A[Catch: Exception -> 0x0101, TryCatch #1 {Exception -> 0x0101, blocks: (B:5:0x000c, B:6:0x0018, B:8:0x001f, B:12:0x0045, B:14:0x0062, B:16:0x0085, B:18:0x0089, B:20:0x0094, B:21:0x00a1, B:23:0x00a4, B:25:0x00b5, B:26:0x00be, B:28:0x00c1, B:30:0x00dc, B:32:0x00fa, B:35:0x00fd), top: B:4:0x000c }] */
-            @Override // java.lang.Runnable
-            /*
-                Code decompiled incorrectly, please refer to instructions dump.
-            */
-            public final void run() {
-                mga mgaVar;
-                int e;
-                double d;
-                long j;
-                ArrayList arrayList;
-                String string;
-                String[] split;
-                int i;
-                switch (b2) {
-                    case 0:
-                        qga qgaVar2 = qgaVar;
-                        if (qgaVar2.j.get()) {
-                            return;
-                        }
-                        qgaVar2.k.set(false);
-                        qgaVar2.j.set(true);
-                        long currentTimeMillis = System.currentTimeMillis();
-                        synchronized (qgaVar2) {
-                            if (qgaVar2.b.size() < 8) {
-                                qgaVar2.j.set(false);
-                            } else {
-                                ArrayList f = qga.f(qgaVar2.b);
-                                ArrayList arrayList2 = new ArrayList();
-                                arrayList2.add((oga) f.get(0));
-                                double d2 = 0.0d;
-                                for (int i2 = 1; i2 < f.size(); i2++) {
-                                    oga ogaVar = (oga) f.get(i2 - 1);
-                                    oga ogaVar2 = (oga) f.get(i2);
-                                    ogaVar.getClass();
-                                    d2 += ogaVar.a(ogaVar2.a, ogaVar2.b);
-                                }
-                                double d3 = d2 / 47.0d;
-                                int i3 = 1;
-                                double d4 = 0.0d;
-                                while (i3 < f.size()) {
-                                    int i4 = i3 - 1;
-                                    oga ogaVar3 = (oga) f.get(i4);
-                                    oga ogaVar4 = (oga) f.get(i3);
-                                    ogaVar3.getClass();
-                                    ArrayList arrayList3 = arrayList2;
-                                    double a = ogaVar3.a(ogaVar4.a, ogaVar4.b);
-                                    double d5 = d4 + a;
-                                    if (d5 >= d3) {
-                                        double d6 = (d3 - d4) / a;
-                                        j = currentTimeMillis;
-                                        oga ogaVar5 = new oga(((((oga) f.get(i3)).a - ((oga) f.get(i4)).a) * d6) + ((oga) f.get(i4)).a, ((((oga) f.get(i3)).b - ((oga) f.get(i4)).b) * d6) + ((oga) f.get(i4)).b);
-                                        arrayList = arrayList3;
-                                        arrayList.add(ogaVar5);
-                                        f.add(i3, ogaVar5);
-                                        d4 = 0.0d;
-                                    } else {
-                                        j = currentTimeMillis;
-                                        arrayList = arrayList3;
-                                        d4 = d5;
-                                    }
-                                    i3++;
-                                    arrayList2 = arrayList;
-                                    currentTimeMillis = j;
-                                }
-                                long j2 = currentTimeMillis;
-                                ArrayList arrayList4 = arrayList2;
-                                if (arrayList4.size() == 47) {
-                                    arrayList4.add((oga) b00.g(1, f));
-                                }
-                                ArrayList f2 = qga.f(arrayList4);
-                                oga b3 = qga.b(f2);
-                                double atan2 = Math.atan2(b3.b - ((oga) f2.get(0)).b, b3.a - ((oga) f2.get(0)).a);
-                                oga b4 = qga.b(f2);
-                                double cos = Math.cos(atan2);
-                                double sin = Math.sin(atan2);
-                                int i5 = 0;
-                                while (i5 < f2.size()) {
-                                    oga ogaVar6 = (oga) f2.get(i5);
-                                    double d7 = ogaVar6.a;
-                                    double d8 = b4.a;
-                                    double d9 = d7 - d8;
-                                    double d10 = sin;
-                                    double d11 = ogaVar6.b;
-                                    double d12 = b4.b;
-                                    double d13 = d11 - d12;
-                                    ogaVar6.b = (d13 * cos) + (d9 * d10) + d12;
-                                    ogaVar6.a = ((d9 * cos) - (d13 * d10)) + d8;
-                                    i5++;
-                                    sin = d10;
-                                }
-                                oga b5 = qga.b(f2);
-                                double d14 = -b5.a;
-                                double d15 = -b5.b;
-                                for (int i6 = 0; i6 < f2.size(); i6++) {
-                                    oga ogaVar7 = (oga) f2.get(i6);
-                                    ogaVar7.a += d14;
-                                    ogaVar7.b += d15;
-                                }
-                                u16 a2 = qga.a(f2);
-                                double d16 = a2.d - a2.b;
-                                double d17 = a2.e - a2.c;
-                                for (int i7 = 0; i7 < f2.size(); i7++) {
-                                    oga ogaVar8 = (oga) f2.get(i7);
-                                    ogaVar8.a = (250.0d / d16) * ogaVar8.a;
-                                    ogaVar8.b = (250.0d / d17) * ogaVar8.b;
-                                }
-                                oga b6 = qga.b(f2);
-                                double d18 = Double.MAX_VALUE;
-                                int i8 = -1;
-                                int i9 = -1;
-                                for (int i10 = 0; i10 < qgaVar2.c.size(); i10++) {
-                                    ArrayList arrayList5 = ((pga) qgaVar2.c.get(i10)).b;
-                                    double d19 = -0.37081471193057003d;
-                                    double d20 = qga.d(f2, b6, arrayList5, -0.37081471193057003d);
-                                    double d21 = d18;
-                                    double d22 = -1.5707963267948966d;
-                                    double d23 = 1.5707963267948966d;
-                                    double d24 = 0.37081471193057003d;
-                                    double d25 = qga.d(f2, b6, arrayList5, 0.37081471193057003d);
-                                    while (Math.abs(d23 - d22) > 0.06981317007977318d) {
-                                        if (d20 < d25) {
-                                            double d26 = (0.3819660112501051d * d24) + (0.6180339887498949d * d22);
-                                            double d27 = qga.d(f2, b6, arrayList5, d26);
-                                            d = d19;
-                                            d19 = d26;
-                                            d25 = d20;
-                                            d20 = d27;
-                                            d23 = d24;
-                                        } else {
-                                            double d28 = (0.6180339887498949d * d23) + (0.3819660112501051d * d19);
-                                            double d29 = qga.d(f2, b6, arrayList5, d28);
-                                            d = d28;
-                                            d20 = d25;
-                                            d25 = d29;
-                                            d22 = d19;
-                                            d19 = d24;
-                                        }
-                                        d24 = d;
-                                    }
-                                    double min = Math.min(d20, d25);
-                                    if (min < d21) {
-                                        i8 = ((pga) qgaVar2.c.get(i10)).a;
-                                        d18 = min;
-                                        i9 = i10;
-                                    } else {
-                                        d18 = d21;
-                                    }
-                                }
-                                int i11 = 1.0d - (d18 / qga.n) < 0.8d ? -1 : i8;
-                                if (i11 >= 0 && i11 < v01.c.size() && arrayList4.size() >= 1) {
-                                    mga mgaVar2 = new mga(v01.o(i11));
-                                    if (i11 == 4) {
-                                        int e2 = qga.e(0, arrayList4);
-                                        if (e2 > 0) {
-                                            if (e2 > 10) {
-                                                e2 -= 2;
-                                            }
-                                            oga ogaVar9 = (oga) arrayList4.get(e2);
-                                            oga ogaVar10 = (oga) arrayList4.get(e2 / 2);
-                                            oga ogaVar11 = (oga) arrayList4.get(0);
-                                            mgaVar2.b = (float) ogaVar9.a;
-                                            mgaVar2.c = (float) ogaVar9.b;
-                                            mgaVar2.i = (float) ogaVar10.a;
-                                            mgaVar2.j = (float) ogaVar10.b;
-                                            mgaVar2.d = (float) ogaVar11.a;
-                                            mgaVar2.e = (float) ogaVar11.b;
-                                            mgaVar2.k = 16.0f;
-                                        }
-                                    } else {
-                                        oga b7 = qga.b(arrayList4);
-                                        mgaVar2.b = (float) b7.a;
-                                        mgaVar2.c = (float) b7.b;
-                                        u16 a3 = qga.a(arrayList4);
-                                        mgaVar2.d = ((float) (a3.d - a3.b)) / 2.0f;
-                                        mgaVar2.e = ((float) (a3.e - a3.c)) / 2.0f;
-                                        if (i11 == 2 && (e = qga.e(1, arrayList4)) > 0) {
-                                            oga ogaVar12 = (oga) arrayList4.get(e);
-                                            mgaVar2.h = (float) Math.atan2(ogaVar12.b - mgaVar2.c, ogaVar12.a - mgaVar2.b);
-                                        }
-                                    }
-                                    mgaVar = mgaVar2;
-                                    if (g11.a) {
-                                        StringBuilder sb = new StringBuilder("took ");
-                                        sb.append(System.currentTimeMillis() - j2);
-                                        sb.append("ms to ");
-                                        sb.append(mgaVar != null ? "" : "not ");
-                                        sb.append("detect a shape");
-                                        sb.append(mgaVar != null ? " (template#" + i9 + " shape#" + i11 + ")" : "");
-                                        Log.i("shapedetector", sb.toString());
-                                    }
-                                    hl.d3(new d66(qgaVar2, mgaVar, i9, f2));
-                                    qgaVar2.j.set(false);
-                                }
-                                mgaVar = null;
-                                if (g11.a) {
-                                }
-                                hl.d3(new d66(qgaVar2, mgaVar, i9, f2));
-                                qgaVar2.j.set(false);
-                            }
-                        }
-                        return;
-                    default:
-                        qga qgaVar3 = qgaVar;
-                        try {
-                            InputStream open = a.b.getAssets().open("shapes.dat");
-                            while (open.available() > 5) {
-                                pga pgaVar = new pga();
-                                pgaVar.a = open.read();
-                                int read = open.read();
-                                int read2 = open.read() - 64;
-                                int read3 = open.read() - 64;
-                                if (open.available() < (read << 1)) {
-                                    if (qgaVar3.h && (string = qgaVar3.g.getString("moretemplates", null)) != null) {
-                                        split = string.split("\\|");
-                                        int size = qgaVar3.c.size();
-                                        for (i = 0; i < split.length; i++) {
-                                            pga pgaVar2 = new pga();
-                                            String[] split2 = split[i].split(",");
-                                            if (split2.length > 1) {
-                                                pgaVar2.a = Integer.parseInt(split2[0]);
-                                                for (int i12 = 1; i12 < split2.length; i12 += 2) {
-                                                    pgaVar2.b.add(new oga(Double.parseDouble(split2[i12]), Double.parseDouble(split2[i12 + 1])));
-                                                }
-                                                pgaVar2.c = qgaVar3.g.getInt("score" + (size + i), 0);
-                                                qgaVar3.c.add(pgaVar2);
-                                            }
-                                        }
-                                    }
-                                    open.close();
-                                    return;
-                                }
-                                for (int i13 = 0; i13 < read; i13++) {
-                                    pgaVar.b.add(new oga((open.read() - read2) - 127, (open.read() - read3) - 127));
-                                }
-                                pgaVar.c = qgaVar3.g.getInt("score" + qgaVar3.c.size(), 0);
-                                qgaVar3.c.add(pgaVar);
-                            }
-                            if (qgaVar3.h) {
-                                split = string.split("\\|");
-                                int size2 = qgaVar3.c.size();
-                                while (i < split.length) {
-                                }
-                            }
-                            open.close();
-                            return;
-                        } catch (Exception e3) {
-                            ed4.g(e3, true);
-                            return;
-                        }
-                }
+    public es5(Context context, String str, ov1 ov1Var, ysb ysbVar) {
+        super(1, ysbVar, context, false);
+        this.h1 = new TextView[2];
+        this.p1 = new TextView[2];
+        kc5 kc5Var = new kc5(this, (byte) 15);
+        this.u0 = false;
+        this.t0 = false;
+        this.k1 = ov1Var;
+        this.q1 = str;
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.N = frameLayout;
+        TextView textView = new TextView(context);
+        yo8.v(textView, 1, 20.0f);
+        int i = ctb.j5;
+        aub.X(textView, i, ysbVar);
+        textView.setSingleLine(true);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        frameLayout.addView(textView, uxe.d(-2, -2.0f, 51, 17.0f, 20.0f, 17.0f, 0.0f));
+        r69 r69Var = new r69(R.raw.import_finish, gl.M(120.0f), gl.M(120.0f), false, null);
+        this.o1 = r69Var;
+        r69Var.E(true);
+        u69 u69Var = new u69(context);
+        this.l1 = u69Var;
+        u69Var.setAutoRepeat(true);
+        u69Var.f(R.raw.import_loop, nr7.E1, nr7.E1, null);
+        u69Var.d();
+        frameLayout.addView(u69Var, uxe.d(nr7.p2, 160.0f, 49, 17.0f, 79.0f, 17.0f, 0.0f));
+        u69Var.getAnimatedDrawable().N(nr7.H2, kc5Var);
+        TextView textView2 = new TextView(context);
+        this.i1 = textView2;
+        yo8.v(textView2, 1, 24.0f);
+        aub.X(textView2, i, ysbVar);
+        frameLayout.addView(textView2, uxe.d(-2, -2.0f, 49, 17.0f, 262.0f, 17.0f, 0.0f));
+        r76 r76Var = new r76(getContext());
+        this.j1 = r76Var;
+        int i2 = ctb.Fi;
+        r76Var.setProgressColor(ctb.v0(i2, this.H0));
+        r76Var.setBackColor(ctb.v0(ctb.G5, this.H0));
+        frameLayout.addView(r76Var, uxe.d(-1, 4.0f, 51, 50.0f, 307.0f, 50.0f, 0.0f));
+        ds5 ds5Var = new ds5(context);
+        View view = new View(context);
+        ds5Var.a = view;
+        int M = gl.M(4.0f);
+        int v0 = ctb.v0(i2, ysbVar);
+        int i3 = ctb.Hi;
+        int v02 = ctb.v0(i3, ysbVar);
+        Drawable i0 = ctb.i0(M, M, M, M, v0, v02, v02);
+        wtb M2 = aub.M(i2);
+        wtb M3 = aub.M(i3);
+        view.setBackground(i0);
+        aub.j(view, i0, M2, M3, ysbVar);
+        ds5Var.addView(view, uxe.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        ds5Var.d = linearLayout;
+        linearLayout.setOrientation(0);
+        ds5Var.addView(linearLayout, uxe.e(-2, -2, 17));
+        u69 u69Var2 = new u69(context);
+        ds5Var.c = u69Var2;
+        int M4 = gl.M(20.0f);
+        int i4 = ctb.Ji;
+        ShapeDrawable K = ctb.K(M4, ctb.v0(i4, ysbVar));
+        wtb M5 = aub.M(i4);
+        u69Var2.setBackground(K);
+        aub.j(u69Var2, K, M5, null, ysbVar);
+        u69Var2.setScaleType(ImageView.ScaleType.CENTER);
+        aub.s(u69Var2, i2, ysbVar, PorterDuff.Mode.MULTIPLY);
+        u69Var2.f(R.raw.import_check, 26, 26, null);
+        u69Var2.setScaleX(0.8f);
+        u69Var2.setScaleY(0.8f);
+        linearLayout.addView(u69Var2, uxe.r(20, 20, 16));
+        TextView textView3 = new TextView(context);
+        ds5Var.b = textView3;
+        textView3.setLines(1);
+        textView3.setSingleLine(true);
+        textView3.setGravity(1);
+        textView3.setEllipsize(truncateAt);
+        textView3.setGravity(17);
+        of4.x(textView3, i4, ysbVar, 1, 14.0f);
+        linearLayout.addView(textView3, uxe.t(-2, -2, 16, 10, 0, 0, 0));
+        this.m1 = ds5Var;
+        ds5Var.setBackground(null);
+        ds5Var.setText(ve6.M0(2131749008, null));
+        ds5Var.setVisibility(4);
+        view.setOnClickListener(new td5(this, (byte) 9));
+        view.setPivotY(gl.M(48.0f));
+        view.setScaleY(0.04f);
+        frameLayout.addView(ds5Var, uxe.d(-1, 50.0f, 51, 34.0f, 247.0f, 34.0f, 0.0f));
+        for (int i5 = 0; i5 < 2; i5++) {
+            this.h1[i5] = new TextView(context);
+            this.h1[i5].setTextSize(1, 16.0f);
+            this.h1[i5].setTypeface(gl.o());
+            aub.X(this.h1[i5], ctb.j5, ysbVar);
+            frameLayout.addView(this.h1[i5], uxe.d(-2, -2.0f, 49, 17.0f, 340.0f, 17.0f, 0.0f));
+            this.p1[i5] = new TextView(context);
+            this.p1[i5].setTextSize(1, 14.0f);
+            aub.X(this.p1[i5], ctb.r5, ysbVar);
+            this.p1[i5].setGravity(1);
+            frameLayout.addView(this.p1[i5], uxe.d(-2, -2.0f, 49, 30.0f, 368.0f, 30.0f, 44.0f));
+            TextView[] textViewArr = this.p1;
+            if (i5 == 0) {
+                textViewArr[i5].setText(ve6.M0(2131748993, null));
+            } else {
+                textViewArr[i5].setAlpha(0.0f);
+                this.p1[i5].setTranslationY(gl.M(10.0f));
+                this.h1[i5].setAlpha(0.0f);
+                this.h1[i5].setTranslationY(gl.M(10.0f));
             }
-        };
-        qgaVar.f = context;
-        qgaVar.e = lk3Var;
-        SharedPreferences sharedPreferences = context.getSharedPreferences("shapedetector_conf", 0);
-        qgaVar.g = sharedPreferences;
-        qgaVar.h = sharedPreferences.getBoolean("learning", false);
-        qgaVar.a = sharedPreferences.getInt("scoreall", 0);
-        qga.m.postRunnable(new Runnable() { // from class: nga
-            /* JADX WARN: Removed duplicated region for block: B:133:0x042c  */
-            /* JADX WARN: Removed duplicated region for block: B:23:0x00a4 A[Catch: Exception -> 0x0101, TryCatch #1 {Exception -> 0x0101, blocks: (B:5:0x000c, B:6:0x0018, B:8:0x001f, B:12:0x0045, B:14:0x0062, B:16:0x0085, B:18:0x0089, B:20:0x0094, B:21:0x00a1, B:23:0x00a4, B:25:0x00b5, B:26:0x00be, B:28:0x00c1, B:30:0x00dc, B:32:0x00fa, B:35:0x00fd), top: B:4:0x000c }] */
-            @Override // java.lang.Runnable
-            /*
-                Code decompiled incorrectly, please refer to instructions dump.
-            */
-            public final void run() {
-                mga mgaVar;
-                int e;
-                double d;
-                long j;
-                ArrayList arrayList;
-                String string;
-                String[] split;
-                int i;
-                switch (b) {
-                    case 0:
-                        qga qgaVar2 = qgaVar;
-                        if (qgaVar2.j.get()) {
-                            return;
-                        }
-                        qgaVar2.k.set(false);
-                        qgaVar2.j.set(true);
-                        long currentTimeMillis = System.currentTimeMillis();
-                        synchronized (qgaVar2) {
-                            if (qgaVar2.b.size() < 8) {
-                                qgaVar2.j.set(false);
-                            } else {
-                                ArrayList f = qga.f(qgaVar2.b);
-                                ArrayList arrayList2 = new ArrayList();
-                                arrayList2.add((oga) f.get(0));
-                                double d2 = 0.0d;
-                                for (int i2 = 1; i2 < f.size(); i2++) {
-                                    oga ogaVar = (oga) f.get(i2 - 1);
-                                    oga ogaVar2 = (oga) f.get(i2);
-                                    ogaVar.getClass();
-                                    d2 += ogaVar.a(ogaVar2.a, ogaVar2.b);
-                                }
-                                double d3 = d2 / 47.0d;
-                                int i3 = 1;
-                                double d4 = 0.0d;
-                                while (i3 < f.size()) {
-                                    int i4 = i3 - 1;
-                                    oga ogaVar3 = (oga) f.get(i4);
-                                    oga ogaVar4 = (oga) f.get(i3);
-                                    ogaVar3.getClass();
-                                    ArrayList arrayList3 = arrayList2;
-                                    double a = ogaVar3.a(ogaVar4.a, ogaVar4.b);
-                                    double d5 = d4 + a;
-                                    if (d5 >= d3) {
-                                        double d6 = (d3 - d4) / a;
-                                        j = currentTimeMillis;
-                                        oga ogaVar5 = new oga(((((oga) f.get(i3)).a - ((oga) f.get(i4)).a) * d6) + ((oga) f.get(i4)).a, ((((oga) f.get(i3)).b - ((oga) f.get(i4)).b) * d6) + ((oga) f.get(i4)).b);
-                                        arrayList = arrayList3;
-                                        arrayList.add(ogaVar5);
-                                        f.add(i3, ogaVar5);
-                                        d4 = 0.0d;
-                                    } else {
-                                        j = currentTimeMillis;
-                                        arrayList = arrayList3;
-                                        d4 = d5;
-                                    }
-                                    i3++;
-                                    arrayList2 = arrayList;
-                                    currentTimeMillis = j;
-                                }
-                                long j2 = currentTimeMillis;
-                                ArrayList arrayList4 = arrayList2;
-                                if (arrayList4.size() == 47) {
-                                    arrayList4.add((oga) b00.g(1, f));
-                                }
-                                ArrayList f2 = qga.f(arrayList4);
-                                oga b3 = qga.b(f2);
-                                double atan2 = Math.atan2(b3.b - ((oga) f2.get(0)).b, b3.a - ((oga) f2.get(0)).a);
-                                oga b4 = qga.b(f2);
-                                double cos = Math.cos(atan2);
-                                double sin = Math.sin(atan2);
-                                int i5 = 0;
-                                while (i5 < f2.size()) {
-                                    oga ogaVar6 = (oga) f2.get(i5);
-                                    double d7 = ogaVar6.a;
-                                    double d8 = b4.a;
-                                    double d9 = d7 - d8;
-                                    double d10 = sin;
-                                    double d11 = ogaVar6.b;
-                                    double d12 = b4.b;
-                                    double d13 = d11 - d12;
-                                    ogaVar6.b = (d13 * cos) + (d9 * d10) + d12;
-                                    ogaVar6.a = ((d9 * cos) - (d13 * d10)) + d8;
-                                    i5++;
-                                    sin = d10;
-                                }
-                                oga b5 = qga.b(f2);
-                                double d14 = -b5.a;
-                                double d15 = -b5.b;
-                                for (int i6 = 0; i6 < f2.size(); i6++) {
-                                    oga ogaVar7 = (oga) f2.get(i6);
-                                    ogaVar7.a += d14;
-                                    ogaVar7.b += d15;
-                                }
-                                u16 a2 = qga.a(f2);
-                                double d16 = a2.d - a2.b;
-                                double d17 = a2.e - a2.c;
-                                for (int i7 = 0; i7 < f2.size(); i7++) {
-                                    oga ogaVar8 = (oga) f2.get(i7);
-                                    ogaVar8.a = (250.0d / d16) * ogaVar8.a;
-                                    ogaVar8.b = (250.0d / d17) * ogaVar8.b;
-                                }
-                                oga b6 = qga.b(f2);
-                                double d18 = Double.MAX_VALUE;
-                                int i8 = -1;
-                                int i9 = -1;
-                                for (int i10 = 0; i10 < qgaVar2.c.size(); i10++) {
-                                    ArrayList arrayList5 = ((pga) qgaVar2.c.get(i10)).b;
-                                    double d19 = -0.37081471193057003d;
-                                    double d20 = qga.d(f2, b6, arrayList5, -0.37081471193057003d);
-                                    double d21 = d18;
-                                    double d22 = -1.5707963267948966d;
-                                    double d23 = 1.5707963267948966d;
-                                    double d24 = 0.37081471193057003d;
-                                    double d25 = qga.d(f2, b6, arrayList5, 0.37081471193057003d);
-                                    while (Math.abs(d23 - d22) > 0.06981317007977318d) {
-                                        if (d20 < d25) {
-                                            double d26 = (0.3819660112501051d * d24) + (0.6180339887498949d * d22);
-                                            double d27 = qga.d(f2, b6, arrayList5, d26);
-                                            d = d19;
-                                            d19 = d26;
-                                            d25 = d20;
-                                            d20 = d27;
-                                            d23 = d24;
-                                        } else {
-                                            double d28 = (0.6180339887498949d * d23) + (0.3819660112501051d * d19);
-                                            double d29 = qga.d(f2, b6, arrayList5, d28);
-                                            d = d28;
-                                            d20 = d25;
-                                            d25 = d29;
-                                            d22 = d19;
-                                            d19 = d24;
-                                        }
-                                        d24 = d;
-                                    }
-                                    double min = Math.min(d20, d25);
-                                    if (min < d21) {
-                                        i8 = ((pga) qgaVar2.c.get(i10)).a;
-                                        d18 = min;
-                                        i9 = i10;
-                                    } else {
-                                        d18 = d21;
-                                    }
-                                }
-                                int i11 = 1.0d - (d18 / qga.n) < 0.8d ? -1 : i8;
-                                if (i11 >= 0 && i11 < v01.c.size() && arrayList4.size() >= 1) {
-                                    mga mgaVar2 = new mga(v01.o(i11));
-                                    if (i11 == 4) {
-                                        int e2 = qga.e(0, arrayList4);
-                                        if (e2 > 0) {
-                                            if (e2 > 10) {
-                                                e2 -= 2;
-                                            }
-                                            oga ogaVar9 = (oga) arrayList4.get(e2);
-                                            oga ogaVar10 = (oga) arrayList4.get(e2 / 2);
-                                            oga ogaVar11 = (oga) arrayList4.get(0);
-                                            mgaVar2.b = (float) ogaVar9.a;
-                                            mgaVar2.c = (float) ogaVar9.b;
-                                            mgaVar2.i = (float) ogaVar10.a;
-                                            mgaVar2.j = (float) ogaVar10.b;
-                                            mgaVar2.d = (float) ogaVar11.a;
-                                            mgaVar2.e = (float) ogaVar11.b;
-                                            mgaVar2.k = 16.0f;
-                                        }
-                                    } else {
-                                        oga b7 = qga.b(arrayList4);
-                                        mgaVar2.b = (float) b7.a;
-                                        mgaVar2.c = (float) b7.b;
-                                        u16 a3 = qga.a(arrayList4);
-                                        mgaVar2.d = ((float) (a3.d - a3.b)) / 2.0f;
-                                        mgaVar2.e = ((float) (a3.e - a3.c)) / 2.0f;
-                                        if (i11 == 2 && (e = qga.e(1, arrayList4)) > 0) {
-                                            oga ogaVar12 = (oga) arrayList4.get(e);
-                                            mgaVar2.h = (float) Math.atan2(ogaVar12.b - mgaVar2.c, ogaVar12.a - mgaVar2.b);
-                                        }
-                                    }
-                                    mgaVar = mgaVar2;
-                                    if (g11.a) {
-                                        StringBuilder sb = new StringBuilder("took ");
-                                        sb.append(System.currentTimeMillis() - j2);
-                                        sb.append("ms to ");
-                                        sb.append(mgaVar != null ? "" : "not ");
-                                        sb.append("detect a shape");
-                                        sb.append(mgaVar != null ? " (template#" + i9 + " shape#" + i11 + ")" : "");
-                                        Log.i("shapedetector", sb.toString());
-                                    }
-                                    hl.d3(new d66(qgaVar2, mgaVar, i9, f2));
-                                    qgaVar2.j.set(false);
-                                }
-                                mgaVar = null;
-                                if (g11.a) {
-                                }
-                                hl.d3(new d66(qgaVar2, mgaVar, i9, f2));
-                                qgaVar2.j.set(false);
-                            }
-                        }
-                        return;
-                    default:
-                        qga qgaVar3 = qgaVar;
-                        try {
-                            InputStream open = a.b.getAssets().open("shapes.dat");
-                            while (open.available() > 5) {
-                                pga pgaVar = new pga();
-                                pgaVar.a = open.read();
-                                int read = open.read();
-                                int read2 = open.read() - 64;
-                                int read3 = open.read() - 64;
-                                if (open.available() < (read << 1)) {
-                                    if (qgaVar3.h && (string = qgaVar3.g.getString("moretemplates", null)) != null) {
-                                        split = string.split("\\|");
-                                        int size2 = qgaVar3.c.size();
-                                        for (i = 0; i < split.length; i++) {
-                                            pga pgaVar2 = new pga();
-                                            String[] split2 = split[i].split(",");
-                                            if (split2.length > 1) {
-                                                pgaVar2.a = Integer.parseInt(split2[0]);
-                                                for (int i12 = 1; i12 < split2.length; i12 += 2) {
-                                                    pgaVar2.b.add(new oga(Double.parseDouble(split2[i12]), Double.parseDouble(split2[i12 + 1])));
-                                                }
-                                                pgaVar2.c = qgaVar3.g.getInt("score" + (size2 + i), 0);
-                                                qgaVar3.c.add(pgaVar2);
-                                            }
-                                        }
-                                    }
-                                    open.close();
-                                    return;
-                                }
-                                for (int i13 = 0; i13 < read; i13++) {
-                                    pgaVar.b.add(new oga((open.read() - read2) - 127, (open.read() - read3) - 127));
-                                }
-                                pgaVar.c = qgaVar3.g.getInt("score" + qgaVar3.c.size(), 0);
-                                qgaVar3.c.add(pgaVar);
-                            }
-                            if (qgaVar3.h) {
-                                split = string.split("\\|");
-                                int size22 = qgaVar3.c.size();
-                                while (i < split.length) {
-                                }
-                            }
-                            open.close();
-                            return;
-                        } catch (Exception e3) {
-                            ed4.g(e3, true);
-                            return;
-                        }
-                }
-            }
-        });
-        this.s = qgaVar;
+        }
+        if (this.k1 != null) {
+            textView.setText(ve6.M0(2131748992, null));
+            eca A = this.k1.getSendMessagesHelper().A(this.k1.a());
+            this.i1.setText(String.format("%d%%", Integer.valueOf(A.l)));
+            this.j1.a(false, A.l / 100.0f);
+            this.h1[0].setText(ve6.a0("ImportCount", null, 2131749009, gl.j0(A.i, false, false), gl.j0(A.h, false, false)));
+            this.p1[1].setText(ve6.M0(2131749007, null));
+            this.h1[1].setText(ve6.M0(2131749006, null));
+            this.k1.getNotificationCenter().b(this, nr7.v1);
+            return;
+        }
+        textView.setText(ve6.M0(2131748982, null));
+        ica icaVar = (ica) nca.B(this.a).G.get(str);
+        this.i1.setText(String.format("%d%%", Integer.valueOf(icaVar.j)));
+        this.j1.a(false, icaVar.j / 100.0f);
+        this.h1[0].setText(ve6.a0("ImportCount", null, 2131749009, gl.j0(icaVar.i, false, false), gl.j0(icaVar.h, false, false)));
+        this.p1[1].setText(ve6.M0(2131748987, null));
+        this.h1[1].setText(ve6.M0(2131748986, null));
+        nr7.f(this.a).b(this, nr7.w1);
     }
 
-    public final void a(s01 s01Var, boolean z, yd9 yd9Var) {
-        de9 de9Var;
-        if (this.l) {
-            ee9 ee9Var = this.a;
-            if (ee9Var.getPainting().G || this.g == null) {
+    @Override // yx0
+    public final void F() {
+        super.F();
+        ov1 ov1Var = this.k1;
+        if (ov1Var != null) {
+            ov1Var.getNotificationCenter().n(this, nr7.v1);
+        } else {
+            nr7.f(this.a).n(this, nr7.w1);
+        }
+    }
+
+    @Override // jr7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        int i3 = nr7.v1;
+        r76 r76Var = this.j1;
+        TextView[] textViewArr = this.h1;
+        TextView textView = this.i1;
+        u69 u69Var = this.l1;
+        if (i == i3) {
+            if (objArr.length > 1) {
+                dismiss();
                 return;
             }
-            w01 currentBrush = s01Var == null ? ee9Var.getCurrentBrush() : s01Var;
-            if ((currentBrush instanceof r01) || (currentBrush instanceof t01)) {
-                currentBrush = new u01();
+            ov1 ov1Var = this.k1;
+            eca A = ov1Var.getSendMessagesHelper().A(ov1Var.a());
+            if (A == null) {
+                y0();
+                return;
             }
-            w01 w01Var = currentBrush;
-            this.l = false;
-            if (w01Var instanceof s01) {
-                ee9Var.getPainting().E = false;
+            if (!this.n1 && ((180 - u69Var.getAnimatedDrawable().b0) * 16.6d) + 3000.0d >= A.p) {
+                u69Var.setAutoRepeat(false);
+                this.n1 = true;
             }
-            r08 painting = ee9Var.getPainting();
-            painting.f.f(new o08(painting, (byte) 1));
-            this.n = 0;
-            this.o = 0;
-            this.j = false;
-            this.b = false;
-            if (z && (de9Var = ee9Var.a) != null) {
-                de9Var.B();
+            textView.setText(String.format("%d%%", Integer.valueOf(A.l)));
+            textViewArr[0].setText(ve6.a0("ImportCount", null, 2131749009, gl.j0(A.i, false, false), gl.j0(A.h, false, false)));
+            r76Var.a(true, A.l / 100.0f);
+            return;
+        }
+        if (i == nr7.w1) {
+            if (objArr.length > 1) {
+                dismiss();
+                return;
             }
-            jqa jqaVar = ee9Var.getPainting().g;
-            fk8 fk8Var = this.g;
-            float a = vxe.a((float) fk8Var.a, (float) fk8Var.b, 0.0f, 0.0f);
-            fk8 fk8Var2 = this.g;
-            float max = Math.max(a, vxe.a((float) fk8Var2.a, (float) fk8Var2.b, jqaVar.a, 0.0f));
-            fk8 fk8Var3 = this.g;
-            float a2 = vxe.a((float) fk8Var3.a, (float) fk8Var3.b, 0.0f, jqaVar.b);
-            fk8 fk8Var4 = this.g;
-            float max2 = Math.max(max, Math.max(a2, vxe.a((float) fk8Var4.a, (float) fk8Var4.b, jqaVar.a, jqaVar.b))) / 0.84f;
-            ValueAnimator valueAnimator = this.r;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.r = null;
+            ica icaVar = (ica) nca.B(this.a).G.get(this.q1);
+            if (icaVar == null) {
+                y0();
+                return;
             }
-            ValueAnimator valueAnimator2 = this.x;
-            if (valueAnimator2 != null) {
-                valueAnimator2.cancel();
-                this.x = null;
+            if (!this.n1 && ((180 - u69Var.getAnimatedDrawable().b0) * 16.6d) + 3000.0d >= icaVar.n) {
+                u69Var.setAutoRepeat(false);
+                this.n1 = true;
             }
-            fk8 fk8Var5 = this.g;
-            fk8 fk8Var6 = new fk8(fk8Var5.a, fk8Var5.b, 1.0d);
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            this.x = ofFloat;
-            ofFloat.addUpdateListener(new uv1(this, fk8Var6, w01Var, max2));
-            this.x.addListener(new ds5(this, fk8Var6, max2, w01Var, z, yd9Var));
-            this.x.setDuration(450L);
-            this.x.setInterpolator(v43.h);
-            this.x.start();
-            if (z) {
-                yw0.h.a();
-            }
+            textView.setText(String.format("%d%%", Integer.valueOf(icaVar.j)));
+            textViewArr[0].setText(ve6.a0("ImportCount", null, 2131749009, gl.j0(icaVar.i, false, false), gl.j0(icaVar.h, false, false)));
+            r76Var.a(true, icaVar.j / 100.0f);
         }
     }
 
-    public final void b(o48 o48Var) {
-        ee9 ee9Var = this.a;
-        int currentColor = ee9Var.getCurrentColor();
-        float currentWeight = ee9Var.getCurrentWeight();
-        w01 currentBrush = ee9Var.getCurrentBrush();
-        o48Var.c = currentColor;
-        o48Var.d = currentWeight;
-        o48Var.e = currentBrush;
-        if (this.f) {
-            this.i = 0.0d;
+    @Override // yx0
+    public final void l0() {
+        try {
+            super.l0();
+            r76 r76Var = this.j1;
+            if (r76Var != null) {
+                r76Var.setProgressColor(ctb.v0(ctb.Fi, this.H0));
+                r76Var.setBackColor(ctb.v0(ctb.G5, this.H0));
+            }
+        } catch (Exception e) {
+            ae4.g(e, true);
         }
-        o48Var.a = this.i;
-        r08 painting = ee9Var.getPainting();
-        boolean z = this.f;
-        cs5 cs5Var = new cs5(this, o48Var, (byte) 0);
-        boolean z2 = false;
-        if (painting.L == null) {
-            painting.f.f(new r07(painting, o48Var, z, z2, cs5Var, (byte) 1));
-        }
-        this.f = false;
     }
 
-    public final void c(boolean z, float f) {
-        int i = this.n;
-        fk8[] fk8VarArr = this.m;
-        if (i <= 2) {
-            fk8[] fk8VarArr2 = new fk8[i];
-            System.arraycopy(fk8VarArr, 0, fk8VarArr2, 0, i);
-            b(new o48(fk8VarArr2));
-            return;
-        }
-        Vector vector = new Vector();
-        fk8 fk8Var = fk8VarArr[0];
-        fk8 fk8Var2 = fk8VarArr[1];
-        fk8 fk8Var3 = fk8VarArr[2];
-        if (fk8Var3 == null || fk8Var2 == null || fk8Var == null) {
-            return;
-        }
-        fk8 b = fk8Var2.b(fk8Var);
-        fk8 b2 = fk8Var3.b(fk8Var2);
-        float f2 = 1.0f;
-        int min = (int) Math.min(48.0d, Math.max(Math.floor(b.a(b2) / 1.0f), 24.0d));
-        float f3 = 1.0f / min;
-        int i2 = 0;
-        float f4 = 0.0f;
-        while (i2 < min) {
-            float f5 = f2 - f4;
-            double d = f5;
-            float f6 = f3;
-            double pow = Math.pow(d, 2.0d);
-            int i3 = i2;
-            double d2 = f4 * f4;
-            double d3 = f5 * f5;
-            double d4 = f4;
-            double d5 = (b2.a * d2) + (fk8Var2.a * 2.0d * d4 * d) + (b.a * d3);
-            double d6 = (b2.b * d2) + (fk8Var2.b * 2.0d * d4 * d) + (b.b * d3);
-            double S1 = ((((b2.c * d2) + ((fk8Var2.c * ((2.0f * f5) * f4)) + (b.c * pow))) - 1.0d) * hl.S1(f, 1.0f, xxe.a(this.o / 16.0f, 0.0f, 1.0f))) + 1.0d;
-            fk8 fk8Var4 = new fk8(d5, d6, S1);
-            if (this.c) {
-                fk8Var4.d = true;
-                this.c = false;
-            }
-            vector.add(fk8Var4);
-            this.p += S1;
-            this.q += 1.0d;
-            f4 += f6;
-            f2 = 1.0f;
-            f3 = f6;
-            i2 = i3 + 1;
-        }
-        if (z) {
-            b2.d = true;
-        }
-        vector.add(b2);
-        fk8[] fk8VarArr3 = new fk8[vector.size()];
-        vector.toArray(fk8VarArr3);
-        b(new o48(fk8VarArr3));
-        System.arraycopy(fk8VarArr, 1, fk8VarArr, 0, 2);
-        if (z) {
-            this.n = 0;
-        } else {
-            this.n = 2;
-        }
+    public final void y0() {
+        this.n1 = true;
+        this.l1.setAutoRepeat(false);
+        ds5 ds5Var = this.m1;
+        ds5Var.setVisibility(0);
+        AnimatorSet animatorSet = new AnimatorSet();
+        animatorSet.setDuration(250L);
+        animatorSet.setInterpolator(q53.g);
+        Property property = View.ALPHA;
+        TextView textView = this.i1;
+        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property, 0.0f);
+        Property property2 = View.TRANSLATION_Y;
+        ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property2, -gl.M(10.0f));
+        TextView[] textViewArr = this.p1;
+        ObjectAnimator ofFloat3 = ObjectAnimator.ofFloat(textViewArr[0], (Property<TextView, Float>) property, 0.0f);
+        ObjectAnimator ofFloat4 = ObjectAnimator.ofFloat(textViewArr[0], (Property<TextView, Float>) property2, -gl.M(10.0f));
+        TextView[] textViewArr2 = this.h1;
+        animatorSet.playTogether(ofFloat, ofFloat2, ofFloat3, ofFloat4, ObjectAnimator.ofFloat(textViewArr2[0], (Property<TextView, Float>) property, 0.0f), ObjectAnimator.ofFloat(textViewArr2[0], (Property<TextView, Float>) property2, -gl.M(10.0f)), ObjectAnimator.ofFloat(textViewArr[1], (Property<TextView, Float>) property, 1.0f), ObjectAnimator.ofFloat(textViewArr[1], (Property<TextView, Float>) property2, 0.0f), ObjectAnimator.ofFloat(textViewArr2[1], (Property<TextView, Float>) property, 1.0f), ObjectAnimator.ofFloat(textViewArr2[1], (Property<TextView, Float>) property2, 0.0f), ObjectAnimator.ofFloat(this.j1, (Property<r76, Float>) property, 0.0f), ObjectAnimator.ofFloat(ds5Var.d, (Property<LinearLayout, Float>) property2, gl.M(8.0f), 0.0f));
+        ds5Var.a.animate().scaleY(1.0f).setInterpolator(new OvershootInterpolator(1.02f)).setDuration(250L).start();
+        ds5Var.c.animate().scaleY(1.0f).scaleX(1.0f).setInterpolator(new OvershootInterpolator(1.02f)).setDuration(250L).start();
+        ds5Var.c.d();
+        animatorSet.start();
     }
 }

@@ -1,75 +1,162 @@
 // default package
 
-import android.os.CountDownTimer;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.Date;
-import org.telegram.tgnet.tl.TL_stories;
+import android.animation.ValueAnimator;
+import android.graphics.Paint;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class s89 extends CountDownTimer {
-    public final /* synthetic */ x89 a;
+public final class s89 extends oc9 {
+    public boolean a;
+    public boolean b;
+    public ValueAnimator c;
+    public ValueAnimator d;
+    public final /* synthetic */ y89 e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public s89(x89 x89Var) {
-        super(Long.MAX_VALUE, 1000L);
-        this.a = x89Var;
+    public s89(y89 y89Var) {
+        this.e = y89Var;
     }
 
-    @Override // android.os.CountDownTimer
-    public final void onTick(long j) {
-        x89 x89Var = this.a;
-        ra9 ra9Var = x89Var.n1;
-        ArrayList arrayList = x89Var.T1;
-        ArrayList arrayList2 = new ArrayList(arrayList.size());
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            TL_stories.TL_myBoost tL_myBoost = (TL_stories.TL_myBoost) obj;
-            if (tL_myBoost.cooldown_until_date > 0) {
-                arrayList2.add(tL_myBoost);
+    public static ValueAnimator c(float f, float f2, su2 su2Var, Runnable runnable) {
+        ValueAnimator duration = ValueAnimator.ofFloat(f, f2).setDuration((long) (Math.abs(f2 - f) * 150.0f));
+        duration.addUpdateListener(new w79(su2Var, (byte) 3));
+        duration.addListener(new ta8(runnable, (byte) 28));
+        duration.start();
+        return duration;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // oc9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        y89 y89Var = this.e;
+        rg2 rg2Var = y89Var.a0;
+        Object[] objArr = 0;
+        Object[] objArr2 = 0;
+        final byte b = 1;
+        boolean z = rg2Var.K0() != 0;
+        if (z != this.a) {
+            ValueAnimator valueAnimator = this.c;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
             }
-            if (tL_myBoost.cooldown_until_date * 1000 < System.currentTimeMillis()) {
-                tL_myBoost.cooldown_until_date = 0;
-            }
-        }
-        if (arrayList2.isEmpty()) {
-            return;
-        }
-        for (int i2 = 0; i2 < ra9Var.getChildCount(); i2++) {
-            View childAt = ra9Var.getChildAt(i2);
-            if (childAt instanceof w6a) {
-                w6a w6aVar = (w6a) childAt;
-                if (arrayList2.contains(w6aVar.getBoost())) {
-                    xpa xpaVar = w6aVar.e;
-                    ff0 ff0Var = w6aVar.d;
-                    int i3 = w6aVar.K.cooldown_until_date;
-                    if (i3 > 0) {
-                        w6aVar.setSubtitle(xd6.a0(null, null, 2131753579, w6a.f((i3 * 1000) - System.currentTimeMillis())));
-                        ff0Var.setAlpha(0.65f);
-                        xpaVar.setAlpha(0.65f);
-                        w6aVar.i(false, 0.3f);
-                    } else {
-                        w6aVar.setSubtitle(xd6.a0(null, null, 2131753646, xd6.D0().n0().format(new Date(w6aVar.K.expires * 1000))));
-                        if (ff0Var.getAlpha() < 1.0f) {
-                            ff0Var.animate().alpha(1.0f).start();
-                            xpaVar.animate().alpha(1.0f).start();
-                            w6aVar.i(true, 1.0f);
-                        } else {
-                            ff0Var.setAlpha(1.0f);
-                            xpaVar.setAlpha(1.0f);
-                            w6aVar.i(false, 1.0f);
-                        }
+            float f = y89Var.r;
+            float f2 = z ? 1.0f : 0.0f;
+            final Object[] objArr3 = objArr2 == true ? 1 : 0;
+            su2 su2Var = new su2(this) { // from class: q89
+                public final /* synthetic */ s89 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // su2
+                public final void accept(Object obj) {
+                    byte b2 = objArr3;
+                    s89 s89Var = this.b;
+                    Float f3 = (Float) obj;
+                    switch (b2) {
+                        case 0:
+                            y89 y89Var2 = s89Var.e;
+                            Paint paint = y89Var2.h;
+                            float floatValue = f3.floatValue();
+                            y89Var2.r = floatValue;
+                            paint.setAlpha((int) (floatValue * 255.0f));
+                            y89Var2.invalidate();
+                            break;
+                        default:
+                            y89 y89Var3 = s89Var.e;
+                            Paint paint2 = y89Var3.n;
+                            float floatValue2 = f3.floatValue();
+                            y89Var3.s = floatValue2;
+                            paint2.setAlpha((int) (floatValue2 * 255.0f));
+                            y89Var3.invalidate();
+                            break;
                     }
                 }
-            }
-        }
-    }
+            };
+            final Object[] objArr4 = objArr == true ? 1 : 0;
+            this.c = c(f, f2, su2Var, new Runnable(this) { // from class: r89
+                public final /* synthetic */ s89 b;
 
-    @Override // android.os.CountDownTimer
-    public final void onFinish() {
+                {
+                    this.b = this;
+                }
+
+                @Override // java.lang.Runnable
+                public final void run() {
+                    byte b2 = objArr4;
+                    s89 s89Var = this.b;
+                    switch (b2) {
+                        case 0:
+                            s89Var.c = null;
+                            break;
+                        default:
+                            s89Var.d = null;
+                            break;
+                    }
+                }
+            });
+            this.a = z;
+        }
+        boolean z2 = rg2Var.M0() != y89Var.b0.b() - 1;
+        if (z2 != this.b) {
+            ValueAnimator valueAnimator2 = this.d;
+            if (valueAnimator2 != null) {
+                valueAnimator2.cancel();
+            }
+            this.d = c(y89Var.s, z2 ? 1.0f : 0.0f, new su2(this) { // from class: q89
+                public final /* synthetic */ s89 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // su2
+                public final void accept(Object obj) {
+                    byte b2 = b;
+                    s89 s89Var = this.b;
+                    Float f3 = (Float) obj;
+                    switch (b2) {
+                        case 0:
+                            y89 y89Var2 = s89Var.e;
+                            Paint paint = y89Var2.h;
+                            float floatValue = f3.floatValue();
+                            y89Var2.r = floatValue;
+                            paint.setAlpha((int) (floatValue * 255.0f));
+                            y89Var2.invalidate();
+                            break;
+                        default:
+                            y89 y89Var3 = s89Var.e;
+                            Paint paint2 = y89Var3.n;
+                            float floatValue2 = f3.floatValue();
+                            y89Var3.s = floatValue2;
+                            paint2.setAlpha((int) (floatValue2 * 255.0f));
+                            y89Var3.invalidate();
+                            break;
+                    }
+                }
+            }, new Runnable(this) { // from class: r89
+                public final /* synthetic */ s89 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // java.lang.Runnable
+                public final void run() {
+                    byte b2 = b;
+                    s89 s89Var = this.b;
+                    switch (b2) {
+                        case 0:
+                            s89Var.c = null;
+                            break;
+                        default:
+                            s89Var.d = null;
+                            break;
+                    }
+                }
+            });
+            this.b = z2;
+        }
     }
 }

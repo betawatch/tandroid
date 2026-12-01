@@ -1,60 +1,34 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.util.Log;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class und extends c4 implements Parcelable {
-    public static final Parcelable.Creator<und> CREATOR = new rid(25);
-    public final String a;
-    public final String b;
-    public final String c;
+public final /* synthetic */ class und implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ iod b;
 
-    public und(String str, String str2, String str3) {
-        r0f.h(str);
-        this.a = str;
-        r0f.h(str2);
-        this.b = str2;
-        r0f.h(str3);
-        this.c = str3;
+    public /* synthetic */ und(iod iodVar, byte b) {
+        this.a = b;
+        this.b = iodVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        iod iodVar = this.b;
+        switch (b) {
+            case 0:
+                ph6 ph6Var = iod.i;
+                Log.i(ph6Var.a, ph6Var.d("transfer with type = %d has timed out", Integer.valueOf(iodVar.e)));
+                iodVar.b(101);
+                break;
+            default:
+                ic9 ic9Var = new ic9(iodVar, (byte) 28);
+                yea yeaVar = iodVar.f;
+                w1f.h(yeaVar);
+                yeaVar.a(ic9Var);
+                break;
         }
-        if (!(obj instanceof und)) {
-            return false;
-        }
-        und undVar = (und) obj;
-        return this.a.equals(undVar.a) && nze.a(undVar.b, this.b) && nze.a(undVar.c, this.c);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        String str = this.a;
-        int i = 0;
-        for (char c : str.toCharArray()) {
-            i += c;
-        }
-        String trim = str.trim();
-        int length = trim.length();
-        if (length > 25) {
-            trim = trim.substring(0, 10) + "..." + trim.substring(length - 10, length) + "::" + i;
-        }
-        return b00.k(irb.m("Channel{token=", trim, ", nodeId=", this.b, ", path="), this.c, "}");
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.l(parcel, 2, this.a);
-        u2f.l(parcel, 3, this.b);
-        u2f.l(parcel, 4, this.c);
-        u2f.s(parcel, r);
     }
 }

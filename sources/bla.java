@@ -1,62 +1,27 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.util.Property;
-import android.view.KeyEvent;
-import android.view.View;
-import android.view.ViewTreeObserver;
-import androidx.recyclerview.widget.RecyclerView;
+import android.content.Context;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class bla implements ViewTreeObserver.OnPreDrawListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ KeyEvent.Callback c;
+public final class bla extends wy8 {
+    public final /* synthetic */ eoa W;
 
-    public /* synthetic */ bla(KeyEvent.Callback callback, int i, byte b) {
-        this.a = b;
-        this.c = callback;
-        this.b = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public bla(eoa eoaVar, e eVar, Context context, int i, long j, ysb ysbVar, wl0 wl0Var) {
+        super(eVar, context, i, j, ysbVar, wl0Var);
+        this.W = eoaVar;
     }
 
-    @Override // android.view.ViewTreeObserver.OnPreDrawListener
-    public final boolean onPreDraw() {
-        byte b = this.a;
-        int i = this.b;
-        KeyEvent.Callback callback = this.c;
-        switch (b) {
-            case 0:
-                yma ymaVar = (yma) callback;
-                ymaVar.n0[i].getViewTreeObserver().removeOnPreDrawListener(this);
-                ymaVar.N(i);
-                break;
-            default:
-                vfc vfcVar = (vfc) callback;
-                yz9 yz9Var = vfcVar.n1;
-                yz9Var.getViewTreeObserver().removeOnPreDrawListener(this);
-                int childCount = yz9Var.getChildCount();
-                AnimatorSet animatorSet = new AnimatorSet();
-                for (int i2 = 0; i2 < childCount; i2++) {
-                    View childAt = yz9Var.getChildAt(i2);
-                    yz9Var.getClass();
-                    int S = RecyclerView.S(childAt);
-                    if (S >= i) {
-                        if (S == 1 && yz9Var.getAdapter() == vfcVar.o1 && (childAt instanceof p75)) {
-                            childAt = ((p75) childAt).getTextView();
-                        }
-                        childAt.setAlpha(0.0f);
-                        int min = (int) ((Math.min(yz9Var.getMeasuredHeight(), Math.max(0, childAt.getTop())) / yz9Var.getMeasuredHeight()) * 100.0f);
-                        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(childAt, (Property<View, Float>) View.ALPHA, 0.0f, 1.0f);
-                        ofFloat.setStartDelay(min);
-                        ofFloat.setDuration(200L);
-                        animatorSet.playTogether(ofFloat);
-                    }
-                }
-                animatorSet.start();
-                break;
-        }
-        return true;
+    @Override // wy8
+    public final void q(boolean z) {
+        eoa eoaVar = this.W;
+        TextView textView = eoaVar.t0;
+        textView.setVisibility(0);
+        textView.animate().alpha(z ? 1.0f : 0.0f).scaleX(z ? 1.0f : 0.4f).scaleY(z ? 1.0f : 0.4f).withEndAction(new a88((byte) 13, (Object) this, z)).start();
+        eoaVar.G1(true);
+        eoaVar.Q0();
     }
 }

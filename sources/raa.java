@@ -1,38 +1,38 @@
 // default package
 
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
 public final /* synthetic */ class raa implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ kba b;
-    public final /* synthetic */ TLRPC.TL_error c;
-    public final /* synthetic */ e d;
-    public final /* synthetic */ TLRPC.TL_messages_editMessage e;
+    public final /* synthetic */ nca b;
+    public final /* synthetic */ TLRPC.Message c;
+    public final /* synthetic */ int d;
 
-    public /* synthetic */ raa(kba kbaVar, TLRPC.TL_error tL_error, e eVar, TLRPC.TL_messages_editMessage tL_messages_editMessage, byte b) {
+    public /* synthetic */ raa(nca ncaVar, TLRPC.Message message, int i, byte b) {
         this.a = b;
-        this.b = kbaVar;
-        this.c = tL_error;
-        this.d = eVar;
-        this.e = tL_messages_editMessage;
+        this.b = ncaVar;
+        this.c = message;
+        this.d = i;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        TLRPC.TL_messages_editMessage tL_messages_editMessage = this.e;
-        e eVar = this.d;
-        TLRPC.TL_error tL_error = this.c;
-        kba kbaVar = this.b;
+        int i = this.d;
+        TLRPC.Message message = this.c;
+        nca ncaVar = this.b;
         switch (b) {
             case 0:
-                jj.c0(kbaVar.currentAccount, tL_error, eVar, tL_messages_editMessage, new Object[0]);
+                message.send_state = 2;
+                ncaVar.getNotificationCenter().k(23, Integer.valueOf(message.id));
+                ncaVar.c0(message.id);
+                ncaVar.h0(message.id, i != 0);
                 break;
             default:
-                jj.c0(kbaVar.currentAccount, tL_error, eVar, tL_messages_editMessage, new Object[0]);
+                message.send_state = 0;
+                ncaVar.getNotificationCenter().k(20, Integer.valueOf(i));
                 break;
         }
     }

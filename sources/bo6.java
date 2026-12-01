@@ -1,90 +1,67 @@
 // default package
 
-import android.util.SparseArray;
-import java.util.Arrays;
-import java.util.List;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.NoSuchElementException;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class bo6 implements r2a {
-    public final bi2 a;
-    public final SparseArray b;
-    public final long c;
-    public final int d;
-
-    public bo6(SparseArray sparseArray, long j, int i, long j2, long j3) {
-        bi2 bi2Var;
-        int i2;
-        this.b = sparseArray;
-        this.c = j;
-        this.d = i;
-        List list = (List) sparseArray.get(i);
-        if (list == null || list.isEmpty()) {
-            bi2Var = null;
-        } else {
-            int size = list.size();
-            int[] iArr = new int[size];
-            long[] jArr = new long[size];
-            long[] jArr2 = new long[size];
-            long[] jArr3 = new long[size];
-            int i3 = 0;
-            for (int i4 = 0; i4 < size; i4++) {
-                ao6 ao6Var = (ao6) list.get(i4);
-                jArr3[i4] = ao6Var.a;
-                jArr[i4] = ao6Var.b;
-            }
-            while (true) {
-                i2 = size - 1;
-                if (i3 >= i2) {
-                    break;
-                }
-                int i5 = i3 + 1;
-                iArr[i3] = (int) (jArr[i5] - jArr[i3]);
-                jArr2[i3] = jArr3[i5] - jArr3[i3];
-                i3 = i5;
-            }
-            int i6 = i2;
-            while (i6 > 0 && jArr3[i6] >= j) {
-                i6--;
-            }
-            iArr[i6] = (int) ((j2 + j3) - jArr[i6]);
-            jArr2[i6] = j - jArr3[i6];
-            if (i6 < i2) {
-                xjd.f("MatroskaExtractor", "Discarding trailing cue points with timestamps greater than total duration.");
-                int i7 = i6 + 1;
-                iArr = Arrays.copyOf(iArr, i7);
-                jArr = Arrays.copyOf(jArr, i7);
-                jArr2 = Arrays.copyOf(jArr2, i7);
-                jArr3 = Arrays.copyOf(jArr3, i7);
-            }
-            bi2Var = new bi2(iArr, jArr, jArr2, jArr3);
+public abstract class bo6 {
+    public static Object a(Map map, Object obj) {
+        map.getClass();
+        if (map instanceof tn6) {
+            return ((tn6) map).a();
         }
-        this.a = bi2Var;
-    }
-
-    @Override // r2a
-    public final boolean c() {
-        List list = (List) this.b.get(this.d);
-        return (list == null || list.isEmpty()) ? false : true;
-    }
-
-    @Override // r2a
-    public final boolean d() {
-        return false;
-    }
-
-    @Override // r2a
-    public final q2a e(long j) {
-        bi2 bi2Var = this.a;
-        if (bi2Var != null) {
-            return bi2Var.e(j);
+        Object obj2 = map.get(obj);
+        if (obj2 != null || map.containsKey(obj)) {
+            return obj2;
         }
-        t2a t2aVar = t2a.c;
-        return new q2a(t2aVar, t2aVar);
+        throw new NoSuchElementException("Key " + obj + " is missing in the map.");
     }
 
-    @Override // r2a
-    public final long h() {
-        return this.c;
+    public static int b(int i) {
+        return i < 0 ? i : i < 3 ? i + 1 : i < 1073741824 ? (int) ((i / 0.75f) + 1.0f) : ConnectionsManager.DEFAULT_DATACENTER_ID;
+    }
+
+    public static Map c(z18... z18VarArr) {
+        if (z18VarArr.length <= 0) {
+            return h44.a;
+        }
+        LinkedHashMap linkedHashMap = new LinkedHashMap(b(z18VarArr.length));
+        d(linkedHashMap, z18VarArr);
+        return linkedHashMap;
+    }
+
+    public static final void d(LinkedHashMap linkedHashMap, z18[] z18VarArr) {
+        for (z18 z18Var : z18VarArr) {
+            linkedHashMap.put(z18Var.a, z18Var.b);
+        }
+    }
+
+    public static Map e(ArrayList arrayList) {
+        int size = arrayList.size();
+        if (size == 0) {
+            return h44.a;
+        }
+        int i = 0;
+        if (size == 1) {
+            z18 z18Var = (z18) arrayList.get(0);
+            z18Var.getClass();
+            Map singletonMap = Collections.singletonMap(z18Var.a, z18Var.b);
+            singletonMap.getClass();
+            return singletonMap;
+        }
+        LinkedHashMap linkedHashMap = new LinkedHashMap(b(arrayList.size()));
+        int size2 = arrayList.size();
+        while (i < size2) {
+            Object obj = arrayList.get(i);
+            i++;
+            z18 z18Var2 = (z18) obj;
+            linkedHashMap.put(z18Var2.a, z18Var2.b);
+        }
+        return linkedHashMap;
     }
 }

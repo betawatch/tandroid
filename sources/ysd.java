@@ -1,74 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class ysd extends gaf {
-    @Override // gaf
-    public final ssd a(zxd zxdVar) {
-        ssd ssdVar;
-        ssd ssdVar2 = ssd.d;
-        synchronized (zxdVar) {
-            ssdVar = zxdVar.b;
-            if (ssdVar != ssdVar2) {
-                zxdVar.b = ssdVar2;
-            }
+public final class ysd implements gv7 {
+    public static final ysd a = new ysd();
+
+    static {
+        nsb.z(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, new ogd(1)), 2)), 3)), 4)));
+    }
+
+    @Override // u44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return ssdVar;
-    }
-
-    @Override // gaf
-    public final atd b(zxd zxdVar) {
-        atd atdVar;
-        atd atdVar2 = atd.c;
-        synchronized (zxdVar) {
-            atdVar = zxdVar.c;
-            if (atdVar != atdVar2) {
-                zxdVar.c = atdVar2;
-            }
-        }
-        return atdVar;
-    }
-
-    @Override // gaf
-    public final void c(atd atdVar, atd atdVar2) {
-        atdVar.b = atdVar2;
-    }
-
-    @Override // gaf
-    public final void d(atd atdVar, Thread thread) {
-        atdVar.a = thread;
-    }
-
-    @Override // gaf
-    public final boolean e(zxd zxdVar, ssd ssdVar, ssd ssdVar2) {
-        synchronized (zxdVar) {
-            if (zxdVar.b != ssdVar) {
-                return false;
-            }
-            zxdVar.b = ssdVar2;
-            return true;
-        }
-    }
-
-    @Override // gaf
-    public final boolean f(gtd gtdVar, Object obj, Object obj2) {
-        synchronized (gtdVar) {
-            if (gtdVar.a != obj) {
-                return false;
-            }
-            gtdVar.a = obj2;
-            return true;
-        }
-    }
-
-    @Override // gaf
-    public final boolean g(gtd gtdVar, atd atdVar, atd atdVar2) {
-        synchronized (gtdVar) {
-            if (gtdVar.c != atdVar) {
-                return false;
-            }
-            gtdVar.c = atdVar2;
-            return true;
-        }
+        throw null;
     }
 }

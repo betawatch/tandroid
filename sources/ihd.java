@@ -1,42 +1,15 @@
 // default package
 
-import android.util.Base64;
-import android.util.Log;
-import java.io.IOException;
+import android.os.IBinder;
 
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class ihd extends ofd {
-    public final Object i;
-    public String j;
-    public mke k;
-
-    public ihd(er9 er9Var, String str, mke mkeVar) {
-        super(er9Var, str, mkeVar);
-        this.i = new Object();
+public final class ihd extends n9d {
+    public ihd(IBinder iBinder) {
+        super(iBinder, "com.google.android.gms.cast.internal.ICastDeviceController", (byte) 3);
     }
 
-    @Override // ofd
-    public final Object d(String str) {
-        mke mkeVar;
-        try {
-            synchronized (this.i) {
-                if (!str.equals(this.j)) {
-                    mke g = mke.g(Base64.decode(str, 3));
-                    this.j = str;
-                    this.k = g;
-                }
-                mkeVar = this.k;
-            }
-            return mkeVar;
-        } catch (IOException | IllegalArgumentException unused) {
-            String str2 = this.b;
-            StringBuilder sb = new StringBuilder(String.valueOf(str).length() + str2.length() + 27);
-            sb.append("Invalid byte[] value for ");
-            sb.append(str2);
-            sb.append(": ");
-            sb.append(str);
-            Log.e("PhenotypeFlag", sb.toString());
-            return null;
-        }
+    public final void Z() {
+        W(R(), 1);
     }
 }

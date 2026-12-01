@@ -1,24 +1,40 @@
 // default package
 
-import android.webkit.WebView;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class lv0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mv0 b;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class lv0 implements WebView.FindListener {
-    public final /* synthetic */ nv0 a;
-
-    public lv0(nv0 nv0Var) {
-        this.a = nv0Var;
+    public /* synthetic */ lv0(mv0 mv0Var, byte b) {
+        this.a = b;
+        this.b = mv0Var;
     }
 
-    @Override // android.webkit.WebView.FindListener
-    public final void onFindResultReceived(int i, int i2, boolean z) {
-        nv0 nv0Var = this.a;
-        nv0Var.H = i;
-        nv0Var.I = i2;
-        Runnable runnable = nv0Var.J;
-        if (runnable != null) {
-            runnable.run();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        mv0 mv0Var = this.b;
+        switch (b) {
+            case 0:
+                yv0 yv0Var = mv0Var.e;
+                cw0 cw0Var = yv0Var.R;
+                if (cw0Var != null) {
+                    yv0Var.h = false;
+                    cw0Var.B(false, null);
+                    break;
+                }
+                break;
+            case 1:
+                cw0 cw0Var2 = mv0Var.e.R;
+                if (cw0Var2 != null) {
+                    cw0Var2.G(!r2.canGoBack(), !r2.canGoForward());
+                    break;
+                }
+                break;
+            default:
+                y01.u(mv0Var.e.getContext(), "https://play.google.com/store/apps/details?id=com.google.android.webview");
+                break;
         }
     }
 }

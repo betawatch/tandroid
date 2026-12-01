@@ -1,28 +1,41 @@
 // default package
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class vw4 implements g4b {
-    public final TaskCompletionSource a;
+public final class vw4 implements m77 {
+    public static final vw4 b = new vw4(0);
+    public final /* synthetic */ byte a;
 
-    public vw4(TaskCompletionSource taskCompletionSource) {
-        this.a = taskCompletionSource;
+    public /* synthetic */ vw4(byte b2) {
+        this.a = b2;
     }
 
-    @Override // g4b
-    public final boolean a(Exception exc) {
-        return false;
-    }
-
-    @Override // g4b
-    public final boolean b(ia0 ia0Var) {
-        int i = ia0Var.b;
-        if (i != 3 && i != 4 && i != 5) {
-            return false;
+    @Override // m77
+    public final l79 a(Class cls) {
+        switch (this.a) {
+            case 0:
+                if (!yw4.class.isAssignableFrom(cls)) {
+                    ue6.j("Unsupported message type: ".concat(cls.getName()));
+                    return null;
+                }
+                try {
+                    return (l79) yw4.d(cls.asSubclass(yw4.class)).c(3);
+                } catch (Exception e) {
+                    kic.g("Unable to get message info for ".concat(cls.getName()), e);
+                    return null;
+                }
+            default:
+                throw new IllegalStateException("This should never be called.");
         }
-        this.a.trySetResult(ia0Var.a);
-        return true;
+    }
+
+    @Override // m77
+    public final boolean b(Class cls) {
+        switch (this.a) {
+            case 0:
+                return yw4.class.isAssignableFrom(cls);
+            default:
+                return false;
+        }
     }
 }

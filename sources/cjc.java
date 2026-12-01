@@ -1,65 +1,147 @@
 // default package
 
-import java.nio.ByteBuffer;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class cjc extends o3 {
-    public static final /* synthetic */ yj3 h;
-    public static final /* synthetic */ yj3 n;
-    public static final /* synthetic */ yj3 r;
-    public int e;
-    public int[] f;
+public abstract class cjc {
+    public final os a;
+    public final os b;
+    public final os c;
 
-    static {
-        f94 f94Var = new f94(cjc.class, "VideoMediaHeaderBox.java");
-        h = f94Var.e(f94Var.d("getGraphicsmode", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "", "", "int"));
-        n = f94Var.e(f94Var.d("getOpcolor", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "", "", "[I"));
-        r = f94Var.e(f94Var.d("toString", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "", "", "java.lang.String"));
-        f94Var.e(f94Var.d("setOpcolor", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "[I", "opcolor", "void"));
-        f94Var.e(f94Var.d("setGraphicsmode", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "int", "graphicsmode", "void"));
+    public cjc(os osVar, os osVar2, os osVar3) {
+        this.a = osVar;
+        this.b = osVar2;
+        this.c = osVar3;
     }
 
-    @Override // h2, z1
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        this.e = tue.f(byteBuffer);
-        this.f = new int[3];
-        for (int i = 0; i < 3; i++) {
-            this.f[i] = tue.f(byteBuffer);
+    public abstract djc a();
+
+    public final Class b(Class cls) {
+        String name = cls.getName();
+        os osVar = this.c;
+        Class cls2 = (Class) osVar.get(name);
+        if (cls2 != null) {
+            return cls2;
+        }
+        Class<?> cls3 = Class.forName(cls.getPackage().getName() + "." + cls.getSimpleName() + "Parcelizer", false, cls.getClassLoader());
+        osVar.put(cls.getName(), cls3);
+        return cls3;
+    }
+
+    public final Method c(String str) {
+        os osVar = this.a;
+        Method method = (Method) osVar.get(str);
+        if (method != null) {
+            return method;
+        }
+        System.currentTimeMillis();
+        Method declaredMethod = Class.forName(str, true, cjc.class.getClassLoader()).getDeclaredMethod("read", cjc.class);
+        osVar.put(str, declaredMethod);
+        return declaredMethod;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final Method d(Class cls) {
+        String name = cls.getName();
+        os osVar = this.b;
+        Method method = (Method) osVar.get(name);
+        if (method != null) {
+            return method;
+        }
+        Class b = b(cls);
+        System.currentTimeMillis();
+        Method declaredMethod = b.getDeclaredMethod("write", cls, cjc.class);
+        osVar.put(cls.getName(), declaredMethod);
+        return declaredMethod;
+    }
+
+    public abstract boolean e(int i);
+
+    public final int f(int i, int i2) {
+        return !e(i2) ? i : ((djc) this).e.readInt();
+    }
+
+    public final Parcelable g(Parcelable parcelable, int i) {
+        if (!e(i)) {
+            return parcelable;
+        }
+        return ((djc) this).e.readParcelable(djc.class.getClassLoader());
+    }
+
+    public final ejc h() {
+        String readString = ((djc) this).e.readString();
+        if (readString == null) {
+            return null;
+        }
+        try {
+            return (ejc) c(readString).invoke(null, a());
+        } catch (ClassNotFoundException e) {
+            kic.g("VersionedParcel encountered ClassNotFoundException", e);
+            return null;
+        } catch (IllegalAccessException e2) {
+            kic.g("VersionedParcel encountered IllegalAccessException", e2);
+            return null;
+        } catch (NoSuchMethodException e3) {
+            kic.g("VersionedParcel encountered NoSuchMethodException", e3);
+            return null;
+        } catch (InvocationTargetException e4) {
+            if (e4.getCause() instanceof RuntimeException) {
+                throw ((RuntimeException) e4.getCause());
+            }
+            kic.g("VersionedParcel encountered InvocationTargetException", e4);
+            return null;
         }
     }
 
-    @Override // h2, z1
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        uue.d(this.e, byteBuffer);
-        for (int i : this.f) {
-            uue.d(i, byteBuffer);
+    public abstract void i(int i);
+
+    public final void j(int i, int i2) {
+        i(i2);
+        ((djc) this).e.writeInt(i);
+    }
+
+    public final void k(Parcelable parcelable, int i) {
+        i(i);
+        ((djc) this).e.writeParcelable(parcelable, 0);
+    }
+
+    public final void l(ejc ejcVar) {
+        if (ejcVar == null) {
+            ((djc) this).e.writeString(null);
+            return;
         }
-    }
-
-    @Override // z1
-    public final long getContentSize() {
-        return 12L;
-    }
-
-    public final String toString() {
-        a3d b = f94.b(r, this, this);
-        qf9.a().getClass();
-        qf9.b(b);
-        StringBuilder sb = new StringBuilder("VideoMediaHeaderBox[graphicsmode=");
-        dp1.r(f94.b(h, this, this));
-        sb.append(this.e);
-        sb.append(";opcolor0=");
-        yj3 yj3Var = n;
-        dp1.r(f94.b(yj3Var, this, this));
-        sb.append(this.f[0]);
-        sb.append(";opcolor1=");
-        dp1.r(f94.b(yj3Var, this, this));
-        sb.append(this.f[1]);
-        sb.append(";opcolor2=");
-        dp1.r(f94.b(yj3Var, this, this));
-        return jl9.k(sb, this.f[2], "]");
+        try {
+            ((djc) this).e.writeString(b(ejcVar.getClass()).getName());
+            djc a = a();
+            try {
+                d(ejcVar.getClass()).invoke(null, ejcVar, a);
+                Parcel parcel = a.e;
+                int i = a.i;
+                if (i >= 0) {
+                    int i2 = a.d.get(i);
+                    int dataPosition = parcel.dataPosition();
+                    parcel.setDataPosition(i2);
+                    parcel.writeInt(dataPosition - i2);
+                    parcel.setDataPosition(dataPosition);
+                }
+            } catch (ClassNotFoundException e) {
+                kic.g("VersionedParcel encountered ClassNotFoundException", e);
+            } catch (IllegalAccessException e2) {
+                kic.g("VersionedParcel encountered IllegalAccessException", e2);
+            } catch (NoSuchMethodException e3) {
+                kic.g("VersionedParcel encountered NoSuchMethodException", e3);
+            } catch (InvocationTargetException e4) {
+                if (e4.getCause() instanceof RuntimeException) {
+                    throw ((RuntimeException) e4.getCause());
+                }
+                kic.g("VersionedParcel encountered InvocationTargetException", e4);
+            }
+        } catch (ClassNotFoundException e5) {
+            kic.g(ejcVar.getClass().getSimpleName().concat(" does not have a Parcelizer"), e5);
+        }
     }
 }

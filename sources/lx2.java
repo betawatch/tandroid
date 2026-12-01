@@ -1,59 +1,98 @@
 // default package
 
-import sun.misc.Unsafe;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public abstract class lx2 extends qf0 {
-    private final xx2 _context;
-    private transient kx2 intercepted;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class lx2 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    public lx2(kx2 kx2Var) {
-        this(kx2Var, kx2Var != null ? kx2Var.getContext() : null);
+    public /* synthetic */ lx2(rx2 rx2Var, ArrayList arrayList, boolean z) {
+        this.a = (byte) 0;
+        this.c = rx2Var;
+        this.d = arrayList;
+        this.b = z;
     }
 
-    @Override // kx2
-    public xx2 getContext() {
-        xx2 xx2Var = this._context;
-        xx2Var.getClass();
-        return xx2Var;
-    }
-
-    public final kx2 intercepted() {
-        kx2 kx2Var = this.intercepted;
-        if (kx2Var != null) {
-            return kx2Var;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        boolean z = this.b;
+        Object obj = this.d;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = (ArrayList) obj;
+                vx2 vx2Var = ((rx2) obj2).a;
+                if (vx2Var.w != null && vx2Var.l != null) {
+                    int intValue = ((Integer) arrayList.get(((Integer) view.getTag()).intValue())).intValue();
+                    if (intValue == 0) {
+                        vx2Var.l.z(vx2Var.W);
+                    } else if (intValue == 1) {
+                        vx2Var.l.r(vx2Var.W);
+                    } else if (intValue == 2) {
+                        vx2Var.l.r(null);
+                    } else if (intValue == 3) {
+                        vx2Var.l.F(vx2Var.W);
+                    } else if (intValue == 4) {
+                        vx2Var.l.o(vx2Var.W);
+                    } else if (intValue == 5) {
+                        ov6.d0(vx2Var.r).d(2, vx2Var.b0, vx2Var.W, (int) (System.currentTimeMillis() / 1000), this.b);
+                    }
+                    vx2Var.d();
+                    break;
+                }
+                break;
+            case 1:
+                c71 c71Var = (c71) obj2;
+                Runnable runnable = (Runnable) obj;
+                e Q = LaunchActivity.Q();
+                if (Q != null) {
+                    Q.presentFragment(new PremiumPreviewFragment(0, z ? "lastseen" : "readtime"));
+                    c71Var.dismiss();
+                    if (runnable != null) {
+                        runnable.run();
+                        break;
+                    }
+                }
+                break;
+            case 2:
+                Runnable runnable2 = (Runnable) obj2;
+                Runnable runnable3 = (Runnable) obj;
+                if (!z) {
+                    runnable2 = runnable3;
+                }
+                runnable2.run();
+                break;
+            default:
+                wm8 wm8Var = (wm8) obj2;
+                Runnable runnable4 = (Runnable) obj;
+                if (z) {
+                    ((eoa) wm8Var.b).J.p();
+                }
+                runnable4.run();
+                break;
         }
-        ay2 ay2Var = (ay2) getContext().get(ak2.b);
-        kx2 lp3Var = ay2Var != null ? new lp3(ay2Var, this) : this;
-        this.intercepted = lp3Var;
-        return lp3Var;
     }
 
-    @Override // qf0
-    public void releaseIntercepted() {
-        Unsafe unsafe;
-        long j;
-        kx2 kx2Var = this.intercepted;
-        if (kx2Var != null && kx2Var != this) {
-            vx2 vx2Var = getContext().get(ak2.b);
-            vx2Var.getClass();
-            lp3 lp3Var = (lp3) kx2Var;
-            do {
-                unsafe = ex.a;
-                j = lp3.n;
-            } while (unsafe.getObjectVolatile(lp3Var, j) == pbc.b);
-            Object objectVolatile = unsafe.getObjectVolatile(lp3Var, j);
-            xa1 xa1Var = objectVolatile instanceof xa1 ? (xa1) objectVolatile : null;
-            if (xa1Var != null) {
-                xa1Var.n();
-            }
-        }
-        this.intercepted = hq2.b;
+    public /* synthetic */ lx2(wm8 wm8Var, boolean z, Runnable runnable) {
+        this.a = (byte) 3;
+        this.c = wm8Var;
+        this.b = z;
+        this.d = runnable;
     }
 
-    public lx2(kx2 kx2Var, xx2 xx2Var) {
-        super(kx2Var);
-        this._context = xx2Var;
+    public /* synthetic */ lx2(boolean z, Object obj, Runnable runnable, byte b) {
+        this.a = b;
+        this.b = z;
+        this.c = obj;
+        this.d = runnable;
     }
 }

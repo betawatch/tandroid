@@ -1,32 +1,103 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.view.KeyEvent;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.ui.ExternalActionActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class i91 extends zbc {
-    public static final /* synthetic */ int b = 0;
+public final /* synthetic */ class i91 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object g;
+    public final /* synthetic */ Object h;
 
-    static {
-        zbc.h(new i91());
+    public /* synthetic */ i91(int i, TLRPC.InputGroupCall inputGroupCall, String[] strArr, FrameLayout frameLayout, t96 t96Var, yx0 yx0Var, ysb ysbVar) {
+        this.a = (byte) 0;
+        this.b = i;
+        this.c = inputGroupCall;
+        this.d = strArr;
+        this.e = frameLayout;
+        this.f = t96Var;
+        this.g = yx0Var;
+        this.h = ysbVar;
     }
 
-    @Override // zbc
-    public final void b(View view, acc accVar, boolean z, jdc jdcVar, odc odcVar) {
-        j91 j91Var = (j91) view;
-        TLRPC.Chat chat = (TLRPC.Chat) accVar.H;
-        View.OnClickListener onClickListener = accVar.E;
-        j91Var.c = chat;
-        jz8 jz8Var = j91Var.b;
-        jz8Var.setTag(Long.valueOf(chat.id));
-        j91Var.a.z(chat, null, null, (!gd2.T(chat) || chat.megagroup) ? chat.has_geo ? xd6.M0(2131748388, null) : !gd2.t0(chat) ? xd6.M0(2131748387, null).toLowerCase() : xd6.M0(2131748384, null).toLowerCase() : !gd2.t0(chat) ? xd6.M0(2131752291, null).toLowerCase() : xd6.M0(2131752280, null).toLowerCase(), false, false);
-        jz8Var.setOnClickListener(onClickListener);
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.h;
+        Object obj2 = this.g;
+        Object obj3 = this.f;
+        Object obj4 = this.e;
+        Object obj5 = this.d;
+        Object obj6 = this.c;
+        switch (b) {
+            case 0:
+                TLRPC.InputGroupCall inputGroupCall = (TLRPC.InputGroupCall) obj6;
+                String[] strArr = (String[]) obj5;
+                FrameLayout frameLayout = (FrameLayout) obj4;
+                t96 t96Var = (t96) obj3;
+                yx0 yx0Var = (yx0) obj2;
+                ysb ysbVar = (ysb) obj;
+                boolean z = tLObject instanceof TLRPC.Updates;
+                int i = this.b;
+                if (z) {
+                    fg7.s1(i).Y3((TLRPC.Updates) tLObject, false);
+                }
+                TL_phone.exportGroupCallInvite exportgroupcallinvite = new TL_phone.exportGroupCallInvite();
+                exportgroupcallinvite.call = inputGroupCall;
+                ConnectionsManager.getInstance(i).sendRequest(exportgroupcallinvite, new tn0((Object) strArr, (Object) frameLayout, (Object) t96Var, (Object) yx0Var, (Object) ysbVar, (byte) 2));
+                break;
+            case 1:
+                ExternalActionActivity externalActionActivity = (ExternalActionActivity) obj6;
+                int[] iArr = (int[]) obj5;
+                hd hdVar = (hd) obj4;
+                TL_account.getAuthorizationForm getauthorizationform = (TL_account.getAuthorizationForm) obj3;
+                String str = (String) obj2;
+                String str2 = (String) obj;
+                ArrayList arrayList = ExternalActionActivity.y;
+                TL_account.authorizationForm authorizationform = (TL_account.authorizationForm) tLObject;
+                if (authorizationform == null) {
+                    gl.d3(new kw2(externalActionActivity, hdVar, tL_error, (byte) 22));
+                    break;
+                } else {
+                    TL_account.getPassword getpassword = new TL_account.getPassword();
+                    int i2 = this.b;
+                    iArr[0] = ConnectionsManager.getInstance(i2).sendRequest(getpassword, new i91(externalActionActivity, hdVar, i2, authorizationform, getauthorizationform, str, str2, (byte) 2));
+                    break;
+                }
+            case 2:
+                String str3 = (String) obj2;
+                String str4 = (String) obj;
+                ArrayList arrayList2 = ExternalActionActivity.y;
+                gl.d3(new h94((ExternalActionActivity) obj6, (hd) obj5, tLObject, this.b, (TL_account.authorizationForm) obj4, (TL_account.getAuthorizationForm) obj3, str3, str4));
+                break;
+            default:
+                gl.d3(new oy1((gk6) obj6, tLObject, tL_error, (lt8) obj5, this.b, (ot8) obj4, (TLRPC.TL_inputStorePaymentAuthCode) obj3, (String) obj2, (TLRPC.TL_payments_canPurchaseStore) obj));
+                break;
+        }
     }
 
-    @Override // zbc
-    public final View d(Context context, ra9 ra9Var, int i, trb trbVar) {
-        return new j91(context);
+    public /* synthetic */ i91(KeyEvent.Callback callback, Object obj, int i, Object obj2, TLObject tLObject, String str, Object obj3, byte b) {
+        this.a = b;
+        this.c = callback;
+        this.d = obj;
+        this.b = i;
+        this.e = obj2;
+        this.f = tLObject;
+        this.g = str;
+        this.h = obj3;
     }
 }

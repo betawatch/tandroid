@@ -1,88 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class za0 implements fd, rm2 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ob0 b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class za0 {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final byte e;
+    public final ni2 f;
 
-    public /* synthetic */ za0(ob0 ob0Var, byte b) {
-        this.a = b;
-        this.b = ob0Var;
-    }
-
-    @Override // rm2
-    public final void c(int i, int i2, boolean z) {
-        ob0 ob0Var = this.b;
-        if (i2 == 0) {
-            jb0 jb0Var = ob0Var.Z;
-            int i3 = jb0Var.c;
-            if (i3 != i && (i3 == 0 || i == 0)) {
-                jb0 a = jb0Var.a();
-                ob0Var.Z = a;
-                ob0Var.a.b(a, true);
-                ob0Var.r0();
-            }
-            ob0Var.Z.c = i;
-        } else if (i2 == 1) {
-            jb0 jb0Var2 = ob0Var.Z;
-            int i4 = jb0Var2.d;
-            if (i4 != i && (i4 == 0 || i == 0)) {
-                jb0 a2 = jb0Var2.a();
-                ob0Var.Z = a2;
-                ob0Var.a.b(a2, true);
-                ob0Var.r0();
-            }
-            ob0Var.Z.d = i;
-        } else if (i2 == 2) {
-            jb0 jb0Var3 = ob0Var.Z;
-            int i5 = jb0Var3.e;
-            if (i5 != i && (i5 == 0 || i == 0)) {
-                jb0 a3 = jb0Var3.a();
-                ob0Var.Z = a3;
-                ob0Var.a.b(a3, true);
-                ob0Var.r0();
-            }
-            ob0Var.Z.e = i;
-        } else if (i2 == 3) {
-            jb0 jb0Var4 = ob0Var.Z;
-            int i6 = jb0Var4.f;
-            if (i6 != i && (i6 == 0 || i == 0)) {
-                jb0 a4 = jb0Var4.a();
-                ob0Var.Z = a4;
-                ob0Var.a.b(a4, true);
-                ob0Var.r0();
-            }
-            ob0Var.Z.f = i;
+    /* JADX WARN: Multi-variable type inference failed */
+    public za0(String str, String str2, String str3, String str4, int i, ni2 ni2Var) {
+        if (str == null) {
+            s5d.j("Null appIdentifier");
+            throw null;
         }
-        lq7.e().k(lq7.u4, new Object[0]);
-        ob0Var.a.invalidate();
-    }
-
-    @Override // rm2
-    public final int d(int i) {
-        return 0;
-    }
-
-    @Override // fd
-    public final void u(id idVar, int i) {
-        byte b = this.a;
-        ob0 ob0Var = this.b;
-        switch (b) {
-            case 0:
-                ob0Var.finishFragment();
-                break;
-            default:
-                ob0Var.finishFragment();
-                break;
+        this.a = str;
+        if (str2 == null) {
+            s5d.j("Null versionCode");
+            throw null;
         }
+        this.b = str2;
+        if (str3 == null) {
+            s5d.j("Null versionName");
+            throw null;
+        }
+        this.c = str3;
+        if (str4 == null) {
+            s5d.j("Null installUuid");
+            throw null;
+        }
+        this.d = str4;
+        this.e = i;
+        this.f = ni2Var;
     }
 
-    @Override // rm2
-    public final void a(boolean z) {
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof za0) {
+            za0 za0Var = (za0) obj;
+            return this.a.equals(za0Var.a) && this.b.equals(za0Var.b) && this.c.equals(za0Var.c) && this.d.equals(za0Var.d) && this.e == za0Var.e && this.f == za0Var.f;
+        }
+        return false;
     }
 
-    @Override // rm2
-    public final void b() {
+    public final int hashCode() {
+        return ((((((((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003) ^ this.d.hashCode()) * 1000003) ^ this.e) * 1000003) ^ this.f.hashCode();
+    }
+
+    public final String toString() {
+        return "AppData{appIdentifier=" + this.a + ", versionCode=" + this.b + ", versionName=" + this.c + ", installUuid=" + this.d + ", deliveryMechanism=" + ((int) this.e) + ", developmentPlatformProvider=" + this.f + "}";
     }
 }

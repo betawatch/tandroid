@@ -1,46 +1,64 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.os.Handler;
+import android.os.Message;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class xp3 extends TLRPC.TL_document {
-    public final TLRPC.ThemeSettings a;
-    public final TLRPC.Document b;
-    public final wrb c;
-    public final vrb d;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class xp3 implements Handler.Callback {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public xp3(TLRPC.ThemeSettings themeSettings) {
-        this.a = themeSettings;
-        wrb O0 = xrb.O0(xrb.q0(themeSettings));
-        this.c = O0;
-        O0.getClass();
-        vrb vrbVar = new vrb();
-        wrb.g(vrbVar, themeSettings);
-        vrbVar.b = O0;
-        this.d = vrbVar;
-        TLRPC.WallPaper wallPaper = themeSettings.wallpaper;
-        if (!(wallPaper instanceof TLRPC.TL_wallPaper)) {
-            this.id = -2147483648L;
-            this.dc_id = TLObject.FLAG_31;
-            return;
+    public /* synthetic */ xp3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override // android.os.Handler.Callback
+    public final boolean handleMessage(Message message) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((bq3) obj).handleMessage(message);
+                return true;
+            case 1:
+                ib6 ib6Var = (ib6) obj;
+                gb6 gb6Var = ib6Var.c;
+                gb6Var.getClass();
+                Iterator it = ib6Var.d.iterator();
+                while (it.hasNext()) {
+                    hb6 hb6Var = (hb6) it.next();
+                    if (!hb6Var.d && hb6Var.c) {
+                        km4 f = hb6Var.b.f();
+                        hb6Var.b = new z31();
+                        hb6Var.c = false;
+                        gb6Var.e(hb6Var.a, f);
+                    }
+                    zlb zlbVar = ib6Var.b;
+                    zlbVar.getClass();
+                    if (zlbVar.a.hasMessages(1)) {
+                        return true;
+                    }
+                }
+                return true;
+            default:
+                aa0 aa0Var = (aa0) obj;
+                int i = message.what;
+                if (i == 1) {
+                    ((xib) aa0Var.g).a();
+                } else if (i == 2) {
+                    ((yib) aa0Var.h).a();
+                } else if (i == 3) {
+                    ((zib) aa0Var.i).a();
+                } else {
+                    if (i != 4) {
+                        return false;
+                    }
+                    ((ajb) aa0Var.j).a();
+                }
+                return true;
         }
-        TLRPC.Document document = ((TLRPC.TL_wallPaper) wallPaper).document;
-        this.b = document;
-        this.id = document.id;
-        this.access_hash = document.access_hash;
-        this.file_reference = document.file_reference;
-        this.user_id = document.user_id;
-        this.date = document.date;
-        this.file_name = document.file_name;
-        this.mime_type = document.mime_type;
-        this.size = document.size;
-        this.thumbs = document.thumbs;
-        this.version = document.version;
-        this.dc_id = document.dc_id;
-        this.key = document.key;
-        this.iv = document.iv;
-        this.attributes = document.attributes;
     }
 }

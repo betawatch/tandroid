@@ -1,75 +1,124 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.style.ReplacementSpan;
+import android.content.Context;
+import android.graphics.Point;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.Locale;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class k78 extends ReplacementSpan {
-    public final /* synthetic */ byte a;
-    public int b;
-    public final Object c;
+public final class k78 extends FrameLayout {
+    public final TextView a;
+    public final TextView b;
+    public final TextView c;
+    public final ne0 d;
 
-    public k78(int i) {
-        this.a = (byte) 1;
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.b = i;
-        paint.setColor(xrb.p1(0.3f, xrb.w0(null, xrb.ee, false)));
+    public k78(Context context) {
+        super(context);
+        ne0 ne0Var = new ne0(context);
+        this.d = ne0Var;
+        ne0Var.getImageReceiver().q0(gl.M(8.0f));
+        addView(ne0Var, uxe.d(100, 100.0f, ve6.a0 ? 5 : 3, 10.0f, 10.0f, 10.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.a = textView;
+        int i = ctb.G6;
+        aub.X(textView, i, null);
+        textView.setTextSize(1, 16.0f);
+        textView.setLines(1);
+        textView.setTypeface(gl.o());
+        textView.setMaxLines(1);
+        textView.setSingleLine(true);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        textView.setGravity((ve6.a0 ? 5 : 3) | 48);
+        boolean z = ve6.a0;
+        addView(textView, uxe.d(-1, -2.0f, (z ? 5 : 3) | 48, z ? 10.0f : 123.0f, 9.0f, z ? 123.0f : 10.0f, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        aub.X(textView2, i, null);
+        textView2.setTextSize(1, 14.0f);
+        textView2.setMaxLines(3);
+        textView2.setEllipsize(truncateAt);
+        textView2.setGravity((ve6.a0 ? 5 : 3) | 48);
+        boolean z2 = ve6.a0;
+        addView(textView2, uxe.d(-1, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 10.0f : 123.0f, 33.0f, z2 ? 123.0f : 10.0f, 0.0f));
+        TextView textView3 = new TextView(context);
+        this.c = textView3;
+        aub.X(textView3, ctb.z6, null);
+        yo8.w(textView3, 1, 14.0f, 1, 1);
+        textView3.setSingleLine(true);
+        textView3.setEllipsize(truncateAt);
+        textView3.setGravity((ve6.a0 ? 5 : 3) | 48);
+        boolean z3 = ve6.a0;
+        addView(textView3, uxe.d(-1, -2.0f, (z3 ? 5 : 3) | 48, z3 ? 10.0f : 123.0f, 90.0f, z3 ? 123.0f : 10.0f, 9.0f));
     }
 
-    public final void a(int i) {
-        h78 h78Var = (h78) this.c;
-        if (h78Var != null) {
-            h78Var.a = i / 2.0f;
-            h78Var.d();
-            this.b = i;
+    public final void a(String str, String str2, TLRPC.WebDocument webDocument, String str3, Object obj) {
+        int min;
+        TextView textView = this.a;
+        textView.setText(str);
+        TextView textView2 = this.b;
+        textView2.setText(str2);
+        TextView textView3 = this.c;
+        textView3.setText(str3);
+        if (gl.P1()) {
+            min = gl.Q0();
+        } else {
+            Point point = gl.q;
+            min = Math.min(point.x, point.y);
         }
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        byte b = this.a;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                h78 h78Var = (h78) obj;
-                if (h78Var != null) {
-                    int i6 = (i3 + i5) / 2;
-                    int i7 = this.b;
-                    h78Var.setBounds((int) (hl.M(3.0f) + f), i6 - this.b, (int) (f + hl.M(5.0f) + i7), i6 + i7);
-                    h78Var.draw(canvas);
-                    break;
-                }
-                break;
-            default:
-                float M = ((i3 + i5) / 2.0f) + hl.M(1.33f);
-                float M2 = hl.M(6.66f);
-                RectF rectF = hl.P;
-                float f2 = M2 / 2.0f;
-                rectF.set(f, M - f2, this.b + f, M + f2);
-                Paint paint2 = (Paint) obj;
-                paint2.setColor(xrb.p1(0.3f, xrb.w0(null, xrb.ee, false)));
-                canvas.drawRoundRect(rectF, f2, f2, paint2);
-                break;
+        float M = 640.0f / (((int) (min * 0.7f)) - gl.M(2.0f));
+        int i = (int) (640.0f / M);
+        int i2 = (int) (360.0f / M);
+        ne0 ne0Var = this.d;
+        if (webDocument == null || !webDocument.mime_type.startsWith("image/")) {
+            textView.setLayoutParams(uxe.d(-1, -2.0f, (ve6.a0 ? 5 : 3) | 48, 17.0f, 9.0f, 17.0f, 0.0f));
+            textView2.setLayoutParams(uxe.d(-1, -2.0f, (ve6.a0 ? 5 : 3) | 48, 17.0f, 33.0f, 17.0f, 0.0f));
+            textView3.setLayoutParams(uxe.d(-1, -2.0f, (ve6.a0 ? 5 : 3) | 48, 17.0f, 90.0f, 17.0f, 9.0f));
+            ne0Var.setVisibility(8);
+            return;
         }
+        boolean z = ve6.a0;
+        textView.setLayoutParams(uxe.d(-1, -2.0f, (z ? 5 : 3) | 48, z ? 10.0f : 123.0f, 9.0f, z ? 123.0f : 10.0f, 0.0f));
+        boolean z2 = ve6.a0;
+        textView2.setLayoutParams(uxe.d(-1, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 10.0f : 123.0f, 33.0f, z2 ? 123.0f : 10.0f, 0.0f));
+        boolean z3 = ve6.a0;
+        textView3.setLayoutParams(uxe.d(-1, -2.0f, (z3 ? 5 : 3) | 48, z3 ? 10.0f : 123.0f, 90.0f, z3 ? 123.0f : 10.0f, 0.0f));
+        ne0Var.setVisibility(0);
+        Locale locale = Locale.US;
+        ne0Var.getImageReceiver().Z(jq5.p(b3d.c(webDocument)), of4.n(i, i2, "_"), null, null, null, -1L, null, obj, 1);
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        switch (this.a) {
-            case 0:
-                return hl.M(3.0f) + hl.M(3.0f) + this.b;
-            default:
-                return this.b;
+    public final void b(TLRPC.TL_messageMediaInvoice tL_messageMediaInvoice, String str) {
+        a(tL_messageMediaInvoice.title, tL_messageMediaInvoice.description, tL_messageMediaInvoice.webPhoto, str, tL_messageMediaInvoice);
+    }
+
+    public final void c(TLRPC.PaymentReceipt paymentReceipt, String str) {
+        a(paymentReceipt.title, paymentReceipt.description, paymentReceipt.photo, str, paymentReceipt);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        k78 k78Var;
+        int i3;
+        int i4;
+        if (this.d.getVisibility() != 8) {
+            i4 = View.MeasureSpec.makeMeasureSpec(gl.M(120.0f), TLObject.FLAG_30);
+            k78Var = this;
+            i3 = i;
+        } else {
+            TextView textView = this.b;
+            k78Var = this;
+            i3 = i;
+            k78Var.measureChildWithMargins(textView, i3, 0, i2, 0);
+            ((FrameLayout.LayoutParams) k78Var.c.getLayoutParams()).topMargin = gl.M(3.0f) + textView.getMeasuredHeight() + gl.M(33.0f);
+            i4 = 0;
         }
-    }
-
-    public k78(boolean z, int i, int i2) {
-        this.a = (byte) 0;
-        this.b = hl.M(21.0f);
-        this.c = z ? h78.c(i, i2) : h78.a(i, i2);
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i3), TLObject.FLAG_30), i4);
     }
 }

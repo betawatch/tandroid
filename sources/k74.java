@@ -1,20 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class k74 {
-    public boolean a;
-    public xi8 b;
-    public int c;
-    public boolean d;
-    public byte e;
+public interface k74 {
+    Map b(byte[] bArr);
 
-    public k74(xi8 xi8Var) {
-        this.b = xi8Var;
-    }
+    j74 d();
 
-    public final void a(int i) {
-        this.a |= i > 0;
-        this.c += i;
-    }
+    nt4 g(byte[] bArr);
+
+    byte[] h();
+
+    void j(byte[] bArr, byte[] bArr2);
+
+    void l(byte[] bArr);
+
+    void m(red redVar);
+
+    byte[] n(byte[] bArr, byte[] bArr2);
+
+    void r(byte[] bArr);
+
+    void release();
+
+    i74 u(byte[] bArr, List list, int i, HashMap hashMap);
+
+    int w();
+
+    void y(byte[] bArr, wk8 wk8Var);
+
+    boolean z(String str, byte[] bArr);
 }

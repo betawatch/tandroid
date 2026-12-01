@@ -1,93 +1,31 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.view.MotionEvent;
+import android.view.View;
+import android.view.WindowInsets;
+import org.telegram.ui.SecretMediaViewer;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class pw0 extends rv0 {
-    public final /* synthetic */ byte U0;
-    public final /* synthetic */ Object V0;
+public final /* synthetic */ class pw0 implements View.OnApplyWindowInsetsListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ pw0(Object obj, Context context, trb trbVar, int i, byte b) {
-        super(i, trbVar, context, true);
-        this.U0 = b;
-        this.V0 = obj;
+    public /* synthetic */ pw0(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // rv0
-    public final void B(boolean z, String str) {
-        switch (this.U0) {
-            case 0:
-                xw0 xw0Var = (xw0) this.V0;
-                Paint paint = xw0Var.R;
-                if (z) {
-                    xw0Var.j();
-                    xw0Var.Z0.a(xw0Var.o() ? xw0Var.x0.e : jfc.r(ef7.s1(xw0Var.I).X1(Long.valueOf(xw0Var.J))), str);
-                    xw0Var.Z0.b(hl.B(paint.getColor()) <= 0.721f, false);
-                    xw0Var.Z0.setBackgroundColor(paint.getColor());
-                    xw0Var.Y0 = str;
-                }
-                cw cwVar = xw0Var.Z0;
-                xw0Var.X0 = z;
-                hl.U3(cwVar, z, 1.0f, true, false);
-                invalidate();
-                break;
-        }
-    }
-
-    @Override // rv0
-    public final void H(nv0 nv0Var) {
-        byte b = this.U0;
-        Object obj = this.V0;
+    @Override // android.view.View.OnApplyWindowInsetsListener
+    public final WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
+        byte b = this.a;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                xw0 xw0Var = (xw0) obj;
-                xw0Var.x.setWebView(nv0Var);
-                wr0 wr0Var = xw0Var.D0;
-                if (wr0Var != null) {
-                    wr0Var.k = nv0Var;
-                }
-                xw0Var.o0.setWebView(nv0Var);
-                xw0Var.K();
-                break;
-            default:
-                ((o22) obj).K.setWebView(nv0Var);
-                break;
-        }
-    }
-
-    @Override // rv0
-    public final void I(nv0 nv0Var) {
-        switch (this.U0) {
-            case 0:
-                xw0 xw0Var = (xw0) this.V0;
-                wr0 wr0Var = xw0Var.D0;
-                if (wr0Var != null && wr0Var.k == nv0Var) {
-                    wr0Var.k = null;
-                    wr0Var.b();
-                }
-                xw0Var.o0.setWebView(null);
-                break;
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.U0) {
+                return ((ix0) obj).r(view, windowInsets);
             case 1:
-                if (motionEvent.getAction() == 0) {
-                    o22 o22Var = (o22) this.V0;
-                    if (!o22Var.Q) {
-                        o22Var.Q = true;
-                        o22Var.n.O();
-                    }
-                }
-                return super.dispatchTouchEvent(motionEvent);
+                return ((yx0) obj).S(windowInsets);
             default:
-                return super.dispatchTouchEvent(motionEvent);
+                return ((SecretMediaViewer) obj).f(windowInsets);
         }
     }
 }

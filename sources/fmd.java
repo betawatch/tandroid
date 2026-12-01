@@ -1,100 +1,70 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.ActivityInfo;
-import android.content.pm.ResolveInfo;
-import android.content.res.XmlResourceParser;
-import android.os.Bundle;
-import android.util.Log;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
+import org.json.JSONException;
+import org.json.JSONObject;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class fmd {
-    public static volatile ArrayList a;
-    public static final Object b = new Object();
+public final class fmd extends ynd {
+    public final /* synthetic */ byte r;
+    public final /* synthetic */ double s;
+    public final /* synthetic */ oe9 t;
 
-    public static String a(XmlResourceParser xmlResourceParser, String str) {
-        String attributeValue = xmlResourceParser.getAttributeValue("http://schemas.android.com/apk/res/android", str);
-        return attributeValue == null ? xmlResourceParser.getAttributeValue(null, str) : attributeValue;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ fmd(oe9 oe9Var, double d, byte b) {
+        super(oe9Var, false);
+        this.r = b;
+        this.t = oe9Var;
+        this.s = d;
     }
 
-    public static jia b(XmlResourceParser xmlResourceParser) {
-        String a2 = a(xmlResourceParser, "targetClass");
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = new ArrayList();
-        while (true) {
-            int next = xmlResourceParser.next();
-            if (next != 1) {
-                if (next != 2) {
-                    if (next == 3 && xmlResourceParser.getName().equals("share-target")) {
-                        break;
-                    }
-                } else {
-                    String name = xmlResourceParser.getName();
-                    name.getClass();
-                    if (name.equals("data")) {
-                        a(xmlResourceParser, "scheme");
-                        a(xmlResourceParser, "host");
-                        a(xmlResourceParser, "port");
-                        a(xmlResourceParser, "path");
-                        a(xmlResourceParser, "pathPattern");
-                        a(xmlResourceParser, "pathPrefix");
-                        arrayList.add(new iia(a(xmlResourceParser, "mimeType")));
-                    } else if (name.equals("category")) {
-                        arrayList2.add(a(xmlResourceParser, "name"));
-                    }
+    @Override // ynd
+    public final void n() {
+        byte b = this.r;
+        double d = this.s;
+        oe9 oe9Var = this.t;
+        switch (b) {
+            case 0:
+                jjd jjdVar = oe9Var.c;
+                qjd o = o();
+                jjdVar.getClass();
+                if (Double.isInfinite(d) || Double.isNaN(d)) {
+                    throw new IllegalArgumentException("Volume cannot be " + d);
                 }
-            } else {
-                break;
-            }
-        }
-        if (arrayList.isEmpty() || a2 == null || arrayList2.isEmpty()) {
-            return null;
-        }
-        return new jia((iia[]) arrayList.toArray(new iia[arrayList.size()]), a2, (String[]) arrayList2.toArray(new String[arrayList2.size()]));
-    }
-
-    public static ArrayList c(Context context) {
-        jia b2;
-        ArrayList arrayList = new ArrayList();
-        Intent intent = new Intent("android.intent.action.MAIN");
-        intent.addCategory("android.intent.category.LAUNCHER");
-        intent.setPackage(context.getPackageName());
-        List<ResolveInfo> queryIntentActivities = context.getPackageManager().queryIntentActivities(intent, 128);
-        if (queryIntentActivities != null) {
-            Iterator<ResolveInfo> it = queryIntentActivities.iterator();
-            while (it.hasNext()) {
-                ActivityInfo activityInfo = it.next().activityInfo;
-                Bundle bundle = activityInfo.metaData;
-                if (bundle != null && bundle.containsKey("android.app.shortcuts")) {
-                    ArrayList arrayList2 = new ArrayList();
-                    XmlResourceParser loadXmlMetaData = activityInfo.loadXmlMetaData(context.getPackageManager(), "android.app.shortcuts");
-                    if (loadXmlMetaData == null) {
-                        h22.b(activityInfo.name, "Failed to open android.app.shortcuts meta-data resource of ");
-                        return null;
-                    }
-                    while (true) {
-                        try {
-                            int next = loadXmlMetaData.next();
-                            if (next == 1) {
-                                break;
-                            }
-                            if (next == 2 && loadXmlMetaData.getName().equals("share-target") && (b2 = b(loadXmlMetaData)) != null) {
-                                arrayList2.add(b2);
-                            }
-                        } catch (Exception e) {
-                            Log.e("ShareTargetXmlParser", "Failed to parse the Xml resource: ", e);
-                        }
-                    }
-                    loadXmlMetaData.close();
-                    arrayList.addAll(arrayList2);
+                JSONObject jSONObject = new JSONObject();
+                long l = jjdVar.l();
+                try {
+                    jSONObject.put("requestId", l);
+                    jSONObject.put(TeXSymbolParser.TYPE_ATTR, "SET_VOLUME");
+                    jSONObject.put("mediaSessionId", jjdVar.p());
+                    JSONObject jSONObject2 = new JSONObject();
+                    jSONObject2.put("level", d);
+                    jSONObject.put("volume", jSONObject2);
+                } catch (JSONException unused) {
                 }
-            }
+                jjdVar.n(l, jSONObject.toString());
+                jjdVar.n.a(l, o);
+                return;
+            default:
+                jjd jjdVar2 = oe9Var.c;
+                qjd o2 = o();
+                if (jjdVar2.f == null) {
+                    throw new xid();
+                }
+                JSONObject jSONObject3 = new JSONObject();
+                long l2 = jjdVar2.l();
+                try {
+                    jSONObject3.put("requestId", l2);
+                    jSONObject3.put(TeXSymbolParser.TYPE_ATTR, "SET_PLAYBACK_RATE");
+                    jSONObject3.put("playbackRate", d);
+                    w1f.i(jjdVar2.f, "mediaStatus should not be null");
+                    jSONObject3.put("mediaSessionId", jjdVar2.f.b);
+                } catch (JSONException unused2) {
+                }
+                jjdVar2.n(l2, jSONObject3.toString());
+                jjdVar2.u.a(l2, o2);
+                return;
         }
-        return arrayList;
     }
 }

@@ -1,25 +1,25 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.widget.ImageButton;
 
-/* loaded from: classes.dex */
-public final class eo4 extends lx2 {
-    public zn4 a;
-    public /* synthetic */ Object b;
-    public int c;
-    public final /* synthetic */ zn4 d;
-    public Object e;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class eo4 extends ImageButton {
+    public final /* synthetic */ jo4 a;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public eo4(zn4 zn4Var, kx2 kx2Var) {
-        super(kx2Var);
-        this.d = zn4Var;
+    public eo4(jo4 jo4Var, Context context) {
+        super(context);
+        this.a = jo4Var;
     }
 
-    @Override // qf0
-    public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.c |= TLObject.FLAG_31;
-        return this.d.c(null, this);
+    @Override // android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (this.a.N) {
+            return false;
+        }
+        return super.dispatchTouchEvent(motionEvent);
     }
 }

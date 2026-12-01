@@ -1,156 +1,188 @@
 // default package
 
+import android.R;
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.app.FragmentManager;
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
 import android.content.Context;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageInfo;
-import android.content.pm.Signature;
-import android.content.pm.SigningInfo;
-import android.os.Build;
+import android.content.DialogInterface;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.content.res.Resources;
 import android.util.Log;
-import java.util.Arrays;
-import org.telegram.tgnet.ConnectionsManager;
+import android.util.TypedValue;
+import com.google.android.gms.common.api.GoogleApiActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class y25 {
-    public static y25 b;
-    public final Context a;
+public final class y25 extends z25 {
+    public static final Object d = new Object();
+    public static final y25 e = new y25();
+    public oc4 c;
 
-    public y25(Context context) {
-        this.a = context.getApplicationContext();
+    public static AlertDialog e(Activity activity, int i, cdd cddVar, DialogInterface.OnCancelListener onCancelListener) {
+        if (i == 0) {
+            return null;
+        }
+        TypedValue typedValue = new TypedValue();
+        activity.getTheme().resolveAttribute(R.attr.alertDialogTheme, typedValue, true);
+        AlertDialog.Builder builder = "Theme.Dialog.Alert".equals(activity.getResources().getResourceEntryName(typedValue.resourceId)) ? new AlertDialog.Builder(activity, 5) : null;
+        if (builder == null) {
+            builder = new AlertDialog.Builder(activity);
+        }
+        builder.setMessage(ycd.b(activity, i));
+        builder.setOnCancelListener(onCancelListener);
+        String c = ycd.c(activity, i);
+        if (c != null) {
+            builder.setPositiveButton(c, cddVar);
+        }
+        String a = ycd.a(activity, i);
+        if (a != null) {
+            builder.setTitle(a);
+        }
+        Log.w("GoogleApiAvailability", mm9.j(i, "Creating dialog for Google Play services availability issue. ConnectionResult="), new IllegalArgumentException());
+        return builder.create();
     }
 
-    public static y25 a(Context context) {
-        y25 y25Var;
-        r0f.h(context);
-        synchronized (y25.class) {
-            y25Var = b;
-            if (y25Var == null) {
-                mef.a(context);
-                y25Var = new y25(context);
-                b = y25Var;
+    public static void h(Activity activity, AlertDialog alertDialog, String str, DialogInterface.OnCancelListener onCancelListener) {
+        try {
+            if (activity instanceof jr4) {
+                ks4 u = ((jr4) activity).u();
+                skb skbVar = new skb();
+                w1f.i(alertDialog, "Cannot display null dialog");
+                alertDialog.setOnCancelListener(null);
+                alertDialog.setOnDismissListener(null);
+                skbVar.B0 = alertDialog;
+                skbVar.C0 = onCancelListener;
+                skbVar.y0 = false;
+                skbVar.z0 = true;
+                u.getClass();
+                ud0 ud0Var = new ud0(u);
+                ud0Var.o = true;
+                ud0Var.f(0, skbVar, str);
+                ud0Var.e(false, true);
+                return;
             }
+        } catch (NoClassDefFoundError unused) {
         }
-        return y25Var;
+        FragmentManager fragmentManager = activity.getFragmentManager();
+        a64 a64Var = new a64();
+        w1f.i(alertDialog, "Cannot display null dialog");
+        alertDialog.setOnCancelListener(null);
+        alertDialog.setOnDismissListener(null);
+        a64Var.a = alertDialog;
+        a64Var.b = onCancelListener;
+        a64Var.show(fragmentManager, str);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:42:0x00f0, code lost:
-    
-        r5 = r9;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static final boolean b(PackageInfo packageInfo, boolean z) {
-        ygd ygdVar;
-        ygd ygdVar2;
-        int i;
-        if (packageInfo != null) {
-            if (z && ("com.android.vending".equals(packageInfo.packageName) || "com.google.android.gms".equals(packageInfo.packageName))) {
-                ApplicationInfo applicationInfo = packageInfo.applicationInfo;
-                z = (applicationInfo == null || (applicationInfo.flags & lq7.M1) == 0) ? false : true;
-            }
-            try {
-                ygdVar = z ? ccf.c : ccf.b;
-                int i2 = Build.VERSION.SDK_INT;
-                if (i2 < 28) {
-                    Signature[] signatureArr = packageInfo.signatures;
-                    byte[] bArr = null;
-                    if (signatureArr != null && signatureArr.length == 1) {
-                        bArr = signatureArr[0].toByteArray();
-                    }
-                    if (bArr != null) {
-                        pfd pfdVar = igd.n;
-                        Object[] objArr = {bArr};
-                        q8f.a(1, objArr);
-                        ygdVar2 = new ygd(1, objArr);
-                    } else {
-                        pfd pfdVar2 = igd.n;
-                        ygdVar2 = ygd.w;
-                    }
-                } else {
-                    if (i2 < 28) {
-                        throw new IllegalStateException();
-                    }
-                    SigningInfo signingInfo = packageInfo.signingInfo;
-                    if (signingInfo == null || signingInfo.hasMultipleSigners() || signingInfo.getSigningCertificateHistory() == null) {
-                        pfd pfdVar3 = igd.n;
-                        ygdVar2 = ygd.w;
-                    } else {
-                        pfd pfdVar4 = igd.n;
-                        Object[] objArr2 = new Object[4];
-                        Signature[] signingCertificateHistory = signingInfo.getSigningCertificateHistory();
-                        int length = signingCertificateHistory.length;
-                        int i3 = 0;
-                        int i4 = 0;
-                        while (i3 < length) {
-                            byte[] byteArray = signingCertificateHistory[i3].toByteArray();
-                            byteArray.getClass();
-                            int length2 = objArr2.length;
-                            int i5 = i4 + 1;
-                            if (i5 < 0) {
-                                throw new IllegalArgumentException("cannot store more than Integer.MAX_VALUE elements");
-                            }
-                            if (i5 <= length2) {
-                                i = length2;
-                            } else {
-                                i = (length2 >> 1) + length2 + 1;
-                                if (i < i5) {
-                                    i = Integer.highestOneBit(i4) << 1;
-                                }
-                                if (i < 0) {
-                                    i = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                                }
-                            }
-                            if (i > length2) {
-                                objArr2 = Arrays.copyOf(objArr2, i);
-                            }
-                            objArr2[i4] = byteArray;
-                            i3++;
-                            i4 = i5;
-                        }
-                        ygdVar2 = i4 == 0 ? ygd.w : new ygd(i4, objArr2);
-                    }
-                }
-            } catch (IllegalArgumentException unused) {
-                Log.i("GoogleSignatureVerifier", "package info is not set correctly");
-                if ((z ? c(packageInfo, ccf.a) : c(packageInfo, ccf.a[0])) != null) {
-                }
-            }
-            if (ygdVar2.isEmpty()) {
-                throw new IllegalArgumentException("Unable to obtain package certificate history.");
-            }
-            igd y = ygdVar2.y();
-            int size = y.size();
-            int i6 = 0;
-            while (i6 < size) {
-                byte[] bArr2 = (byte[]) y.get(i6);
-                pfd listIterator = ygdVar.listIterator(0);
-                do {
-                    int i7 = i6 + 1;
-                    if (listIterator.hasNext()) {
-                    }
-                } while (!Arrays.equals(bArr2, (byte[]) listIterator.next()));
-                return true;
-            }
-        }
-        return false;
+    @Override // z25
+    public final Intent a(int i, Context context, String str) {
+        return super.a(i, context, str);
     }
 
-    public static dwe c(PackageInfo packageInfo, dwe... dweVarArr) {
-        Signature[] signatureArr = packageInfo.signatures;
-        if (signatureArr != null) {
-            if (signatureArr.length != 1) {
-                Log.w("GoogleSignatureVerifier", "Package has more than one signature.");
-                return null;
-            }
-            k1f k1fVar = new k1f(packageInfo.signatures[0].toByteArray());
-            for (int i = 0; i < dweVarArr.length; i++) {
-                if (dweVarArr[i].equals(k1fVar)) {
-                    return dweVarArr[i];
-                }
-            }
+    @Override // z25
+    public final int b(Context context) {
+        return super.c(context, z25.a);
+    }
+
+    public final void d(GoogleApiActivity googleApiActivity, int i, GoogleApiActivity googleApiActivity2) {
+        AlertDialog e2 = e(googleApiActivity, i, new cdd(super.a(i, googleApiActivity, "d"), googleApiActivity, (byte) 0), googleApiActivity2);
+        if (e2 == null) {
+            return;
         }
-        return null;
+        h(googleApiActivity, e2, "GooglePlayServicesErrorDialog", googleApiActivity2);
+    }
+
+    public final void f(Activity activity, j66 j66Var, int i, DialogInterface.OnCancelListener onCancelListener) {
+        AlertDialog e2 = e(activity, i, new cdd(super.a(i, activity, "d"), j66Var, (byte) 1), onCancelListener);
+        if (e2 == null) {
+            return;
+        }
+        h(activity, e2, "GooglePlayServicesErrorDialog", onCancelListener);
+    }
+
+    public final void g(Context context, int i, PendingIntent pendingIntent) {
+        int i2;
+        Log.w("GoogleApiAvailability", of4.o(i, "GMS core API Availability. ConnectionResult=", ", tag=null"), new IllegalArgumentException());
+        if (i == 18) {
+            new ucd(this, context).sendEmptyMessageDelayed(1, 120000L);
+            return;
+        }
+        if (pendingIntent == null) {
+            if (i == 6) {
+                Log.w("GoogleApiAvailability", "Missing resolution for ConnectionResult.RESOLUTION_REQUIRED. Call GoogleApiAvailability#showErrorNotification(Context, ConnectionResult) instead.");
+                return;
+            }
+            return;
+        }
+        String f = i == 6 ? ycd.f(context, "common_google_play_services_resolution_required_title") : ycd.a(context, i);
+        if (f == null) {
+            f = context.getResources().getString(org.telegram.messenger.beta.R.string.common_google_play_services_notification_ticker);
+        }
+        String e2 = (i == 6 || i == 19) ? ycd.e(context, "common_google_play_services_resolution_required_text", ycd.d(context)) : ycd.b(context, i);
+        Resources resources = context.getResources();
+        Object systemService = context.getSystemService("notification");
+        w1f.h(systemService);
+        NotificationManager notificationManager = (NotificationManager) systemService;
+        as7 as7Var = new as7(context, null);
+        as7Var.t = true;
+        as7Var.f(16, true);
+        as7Var.e = as7.c(f);
+        vr7 vr7Var = new vr7((byte) 0);
+        vr7Var.f = as7.c(e2);
+        as7Var.i(vr7Var);
+        PackageManager packageManager = context.getPackageManager();
+        Boolean bool = aoe.a;
+        if (bool == null) {
+            bool = Boolean.valueOf(packageManager.hasSystemFeature("android.hardware.type.watch"));
+            aoe.a = bool;
+        }
+        boolean booleanValue = bool.booleanValue();
+        int i3 = R.drawable.stat_sys_warning;
+        if (booleanValue) {
+            int i4 = context.getApplicationInfo().icon;
+            if (i4 != 0) {
+                i3 = i4;
+            }
+            as7Var.F.icon = i3;
+            as7Var.j = 2;
+            if (aoe.a(context)) {
+                as7Var.a(org.telegram.messenger.beta.R.drawable.common_full_open_on_phone, pendingIntent, resources.getString(org.telegram.messenger.beta.R.string.common_open_on_phone));
+            } else {
+                as7Var.g = pendingIntent;
+            }
+        } else {
+            as7Var.F.icon = R.drawable.stat_sys_warning;
+            as7Var.k(resources.getString(org.telegram.messenger.beta.R.string.common_google_play_services_notification_ticker));
+            as7Var.F.when = System.currentTimeMillis();
+            as7Var.g = pendingIntent;
+            as7Var.d(e2);
+        }
+        if (p1f.a()) {
+            w1f.k(p1f.a());
+            synchronized (d) {
+            }
+            NotificationChannel notificationChannel = notificationManager.getNotificationChannel("com.google.android.gms.availability");
+            String string = context.getResources().getString(org.telegram.messenger.beta.R.string.common_google_play_services_notification_channel_name);
+            if (notificationChannel == null) {
+                notificationManager.createNotificationChannel(new NotificationChannel("com.google.android.gms.availability", string, 4));
+            } else if (!string.contentEquals(notificationChannel.getName())) {
+                notificationChannel.setName(string);
+                notificationManager.createNotificationChannel(notificationChannel);
+            }
+            as7Var.y = "com.google.android.gms.availability";
+        }
+        Notification b = as7Var.b();
+        if (i == 1 || i == 2 || i == 3) {
+            s35.a.set(false);
+            i2 = 10436;
+        } else {
+            i2 = 39789;
+        }
+        notificationManager.notify(i2, b);
     }
 }

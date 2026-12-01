@@ -1,12 +1,17 @@
 // default package
 
-import android.content.res.Configuration;
-import android.os.Build;
+import android.os.IInterface;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class j3e {
-    public static zd6 a(Configuration configuration) {
-        return Build.VERSION.SDK_INT >= 24 ? new zd6(new ce6(lh0.i(configuration))) : zd6.a(configuration.locale);
-    }
+public interface j3e extends IInterface {
+    boolean getBooleanFlagValue(String str, boolean z, int i);
+
+    int getIntFlagValue(String str, int i, int i2);
+
+    long getLongFlagValue(String str, long j, int i);
+
+    String getStringFlagValue(String str, String str2, int i);
+
+    void init(bo5 bo5Var);
 }

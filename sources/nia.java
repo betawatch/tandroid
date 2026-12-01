@@ -1,56 +1,91 @@
 // default package
 
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.view.View;
+import android.graphics.Canvas;
+import android.text.TextUtils;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class nia extends zbc {
-    public static final /* synthetic */ int b = 0;
+public final class nia extends uv3 {
+    public boolean d0;
+    public int e0;
+    public int f0;
+    public ValueAnimator g0;
+    public final /* synthetic */ ija h0;
 
-    static {
-        zbc.h(new nia());
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public nia(ija ijaVar, Context context, uia uiaVar, ysb ysbVar) {
+        super(context, uiaVar, null, 1, true, ysbVar);
+        this.h0 = ijaVar;
     }
 
-    public static acc i(lq6 lq6Var, ogc ogcVar) {
-        acc K = acc.K(nia.class);
-        K.H = lq6Var;
-        K.I = ogcVar;
-        return K;
+    @Override // uv3
+    public final void c() {
+        this.h0.O0();
     }
 
-    @Override // zbc
-    public final void b(View view, acc accVar, boolean z, jdc jdcVar, odc odcVar) {
-        oia oiaVar = (oia) view;
-        Object obj = accVar.H;
-        if (obj instanceof a77) {
-            oiaVar.f((a77) obj, z);
-        } else if (obj instanceof lq6) {
-            lq6 lq6Var = (lq6) obj;
-            oiaVar.setTag(lq6Var);
-            oiaVar.f(lq6Var.e, z);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        if (this.d0) {
+            gv3 editText = this.h0.j1.getEditText();
+            editText.setOffsetY(editText.getOffsetY() - ((this.f0 - editText.getScrollY()) + (this.e0 - editText.getMeasuredHeight())));
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(editText.getOffsetY(), 0.0f);
+            ofFloat.addUpdateListener(new mia(editText, (byte) 0));
+            ValueAnimator valueAnimator = this.g0;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+            }
+            this.g0 = ofFloat;
+            ofFloat.setDuration(200L);
+            ofFloat.setInterpolator(q53.f);
+            ofFloat.start();
+            this.d0 = false;
         }
-        Object obj2 = accVar.I;
-        if (obj2 instanceof ogc) {
-            oiaVar.setNeedPlayMessageListener((ogc) obj2);
+        super.dispatchDraw(canvas);
+    }
+
+    @Override // uv3
+    public final void g() {
+        super.g();
+        x34 emojiView = getEmojiView();
+        ija ijaVar = this.h0;
+        if (emojiView != null) {
+            emojiView.x0 = false;
+            emojiView.x2 = false;
+            emojiView.setShouldDrawBackground(false);
+            emojiView.setBottomInset(ijaVar.x2.d);
         }
-        oiaVar.e(accVar.e, false);
+        FrameLayout frameLayout = ijaVar.T1;
+        if (frameLayout != null) {
+            frameLayout.bringToFront();
+        }
+        lia liaVar = ijaVar.i1;
+        if (liaVar != null) {
+            liaVar.bringToFront();
+        }
+        lia liaVar2 = ijaVar.l1;
+        if (liaVar2 != null) {
+            liaVar2.bringToFront();
+        }
     }
 
-    @Override // zbc
-    public final boolean c(acc accVar, acc accVar2) {
-        return accVar.d == accVar2.d && accVar.H == accVar2.H;
-    }
-
-    @Override // zbc
-    public final View d(Context context, ra9 ra9Var, int i, trb trbVar) {
-        oia oiaVar = new oia(0, trbVar, context);
-        oiaVar.setCheckForButtonPress(true);
-        return oiaVar;
-    }
-
-    @Override // zbc
-    public final boolean e(acc accVar, acc accVar2) {
-        return accVar.d == accVar2.d && accVar.H == accVar2.H;
+    @Override // uv3
+    public final void t(int i, int i2) {
+        ija ijaVar = this.h0;
+        lia liaVar = ijaVar.i1;
+        if (TextUtils.isEmpty(getEditText().getText())) {
+            getEditText().animate().cancel();
+            getEditText().setOffsetY(0.0f);
+            this.d0 = false;
+        } else {
+            this.d0 = true;
+            this.e0 = getEditText().getMeasuredHeight();
+            this.f0 = getEditText().getScrollY();
+            invalidate();
+        }
+        ijaVar.m2 = liaVar.getTop() + ijaVar.l2;
+        liaVar.invalidate();
     }
 }

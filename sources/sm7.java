@@ -1,47 +1,60 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class sm7 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final float g;
-    public final int h;
-    public final int i;
-    public final boolean j;
-    public final boolean k;
-    public final int l;
-    public final int m;
-    public final int n;
-    public final boolean o;
-    public final int p;
-    public final int q;
-    public final int r;
-    public final int s;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
-    public sm7(int i, int i2, int i3, int i4, int i5, int i6, float f, int i7, int i8, boolean z, boolean z2, int i9, int i10, int i11, boolean z3, int i12, int i13, int i14, int i15) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
-        this.f = i6;
-        this.g = f;
-        this.h = i7;
-        this.i = i8;
-        this.j = z;
-        this.k = z2;
-        this.l = i9;
-        this.m = i10;
-        this.n = i11;
-        this.o = z3;
-        this.p = i12;
-        this.q = i13;
-        this.r = i14;
-        this.s = i15;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class sm7 extends r3 {
+    public final r3 e;
+    public final uh4 f;
+
+    public sm7(r3 r3Var, uh4 uh4Var) {
+        r3Var.getClass();
+        this.e = r3Var;
+        this.f = uh4Var;
+    }
+
+    @Override // r3
+    public final void b() {
+        this.e.b();
+    }
+
+    @Override // r3
+    public final Map d() {
+        return new zn6(this.e.a(), new hp6(this, (byte) 14));
+    }
+
+    @Override // r3
+    public final Collection e() {
+        return new q3(this, (byte) 0);
+    }
+
+    @Override // r3
+    public final Set f() {
+        return this.e.j();
+    }
+
+    @Override // r3
+    public final Iterator h() {
+        return new qx5(this.e.g().iterator(), new wn6(this.f));
+    }
+
+    @Override // r3
+    public final Collection i(Object obj) {
+        return lye.b((List) this.e.i(obj), new un6(this.f, obj));
+    }
+
+    @Override // r3
+    public final boolean k(Object obj, Object obj2) {
+        return i(obj).remove(obj2);
+    }
+
+    @Override // r3
+    public final int l() {
+        return this.e.l();
     }
 }

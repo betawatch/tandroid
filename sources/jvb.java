@@ -1,79 +1,142 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class jvb implements cw4 {
-    public static final jvb a;
-    private static final hca descriptor;
+import android.R;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.util.StateSet;
+import android.view.MotionEvent;
+import android.view.View;
 
-    static {
-        jvb jvbVar = new jvb();
-        a = jvbVar;
-        ek8 ek8Var = new ek8("com.google.firebase.sessions.Time", jvbVar, 3);
-        ek8Var.j("ms", false);
-        ek8Var.j("us", true);
-        ek8Var.j("seconds", true);
-        descriptor = ek8Var;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class jvb extends View {
+    public spb a;
+    public spb b;
+    public boolean c;
+    public final lm d;
+    public final rf0 e;
+    public final ColorMatrixColorFilter f;
+    public final Paint h;
+    public final Paint n;
+    public final /* synthetic */ svb r;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jvb(svb svbVar, Context context) {
+        super(context);
+        this.r = svbVar;
+        this.d = new lm(this, 0L, 350L, q53.h);
+        rf0 Y = ctb.Y(285212671, 8, 8);
+        this.e = Y;
+        this.h = new Paint(1);
+        this.n = new Paint(1);
+        Y.setCallback(this);
+        ColorMatrix colorMatrix = new ColorMatrix();
+        gl.i(colorMatrix, 0.35f);
+        gl.m2(colorMatrix, 0.9f);
+        this.f = new ColorMatrixColorFilter(colorMatrix);
     }
 
-    @Override // cw4
-    public final lz5[] a() {
-        hk6 hk6Var = hk6.a;
-        return new lz5[]{hk6Var, hk6Var, hk6Var};
-    }
-
-    @Override // lz5
-    public final void b(c30 c30Var, Object obj) {
-        lvb lvbVar = (lvb) obj;
-        lvbVar.getClass();
-        hca hcaVar = descriptor;
-        c30 a2 = c30Var.a(hcaVar);
-        long j = lvbVar.a;
-        long j2 = lvbVar.c;
-        long j3 = lvbVar.b;
-        a2.f(hcaVar, 0, j);
-        if (a2.p(hcaVar) || j3 != j * 1000) {
-            a2.f(hcaVar, 1, j3);
+    public final CharSequence a() {
+        spb spbVar = this.a;
+        if (spbVar != null) {
+            return spbVar.i();
         }
-        if (a2.p(hcaVar) || j2 != j / 1000) {
-            a2.f(hcaVar, 2, j2);
-        }
-        a2.l(hcaVar);
+        return null;
     }
 
-    @Override // lz5
-    public final Object c(npf npfVar) {
-        hca hcaVar = descriptor;
-        npf a2 = npfVar.a(hcaVar);
-        int i = 0;
-        long j = 0;
-        long j2 = 0;
-        long j3 = 0;
-        boolean z = true;
-        while (z) {
-            int b = a2.b(hcaVar);
-            if (b == -1) {
-                z = false;
-            } else if (b == 0) {
-                j = a2.h(hcaVar, 0);
-                i |= 1;
-            } else if (b == 1) {
-                j2 = a2.h(hcaVar, 1);
-                i |= 2;
-            } else {
-                if (b != 2) {
-                    throw new cz5(b);
-                }
-                j3 = a2.h(hcaVar, 2);
-                i |= 4;
+    public final void b(SpannableStringBuilder spannableStringBuilder, boolean z) {
+        boolean z2;
+        if (spannableStringBuilder != null) {
+            this.b = new spb(spannableStringBuilder, 12.0f, null);
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        this.c = z2;
+        if (!z) {
+            this.d.f(z2, true);
+        }
+        invalidate();
+    }
+
+    public final void c(CharSequence charSequence) {
+        this.a = new spb(charSequence, 14.0f, gl.o());
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float height = getHeight() / 2.0f;
+        RectF rectF = gl.P;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        svb svbVar = this.r;
+        ivb ivbVar = svbVar.z0;
+        tub tubVar = svbVar.a;
+        ctb.s(this, ivbVar, tubVar);
+        Paint e = tubVar.e("paintChatActionBackground");
+        ColorFilter colorFilter = e.getColorFilter();
+        e.setColorFilter(this.f);
+        canvas.drawRoundRect(rectF, height, height, e);
+        e.setColorFilter(colorFilter);
+        if (svbVar.O1) {
+            float f = svbVar.p1;
+            if (f > 0.0f) {
+                int o = yn2.o(-16777216, (int) (f * 255.0f * svbVar.q1));
+                Paint paint = this.n;
+                paint.setColor(o);
+                canvas.drawRoundRect(rectF, height, height, paint);
             }
         }
-        a2.o(hcaVar);
-        return new lvb(i, j, j2, j3);
+        Paint paint2 = this.h;
+        paint2.setColor(520093695);
+        canvas.drawRoundRect(rectF, height, height, paint2);
+        float d = this.d.d(this.c);
+        spb spbVar = this.a;
+        if (spbVar != null) {
+            spbVar.p = getWidth() - gl.M(14.0f);
+            spbVar.c((getWidth() - this.a.j()) / 2.0f, ((gl.M(24.0f) * 0.0f) + (getHeight() / 2.0f)) - (gl.M(7.0f) * d), 1.0f, -1, canvas);
+        }
+        if (this.b != null) {
+            canvas.save();
+            canvas.scale(d, d, getWidth() / 2.0f, (getHeight() / 2.0f) + gl.M(11.0f));
+            spb spbVar2 = this.b;
+            spbVar2.p = getWidth() - gl.M(14.0f);
+            spbVar2.c((getWidth() - this.b.j()) / 2.0f, gl.M(11.0f) + (0.0f * gl.M(24.0f)) + (getHeight() / 2.0f), 1.0f, ctb.p1(0.75f, -1), canvas);
+            canvas.restore();
+        }
+        int width = getWidth();
+        int height2 = getHeight();
+        rf0 rf0Var = this.e;
+        rf0Var.setBounds(0, 0, width, height2);
+        rf0Var.draw(canvas);
     }
 
-    @Override // lz5
-    public final hca d() {
-        return descriptor;
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        boolean z;
+        int action = motionEvent.getAction();
+        rf0 rf0Var = this.e;
+        if (action == 0) {
+            rf0Var.setHotspot(motionEvent.getX(), motionEvent.getY());
+            rf0Var.setState(new int[]{R.attr.state_enabled, R.attr.state_pressed});
+            z = true;
+        } else {
+            if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                rf0Var.setState(StateSet.NOTHING);
+            }
+            z = false;
+        }
+        return super.onTouchEvent(motionEvent) || z;
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.e || super.verifyDrawable(drawable);
     }
 }

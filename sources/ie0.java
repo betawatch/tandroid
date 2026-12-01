@@ -1,150 +1,306 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.view.MotionEvent;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.ui.Wallet.c;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.GradientDrawable;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class ie0 extends LinearLayout implements hq7 {
-    public final int a;
-    public final trb b;
-    public final TextView c;
-    public final v86 d;
-    public pj e;
-    public final gn2[] f;
-    public boolean h;
-    public boolean n;
+public final class ie0 extends GradientDrawable {
+    public final int[] a;
+    public final os b;
+    public final os c;
+    public final os d;
+    public final ArrayList e;
+    public final Paint f;
+    public boolean g;
 
-    public ie0(Context context, int i, pj pjVar, trb trbVar) {
-        super(context);
-        this.f = new gn2[1];
-        this.a = i;
-        this.b = trbVar;
-        this.e = pjVar;
-        setOrientation(1);
-        setPadding(hl.M(18.0f), hl.M(9.0f), hl.M(18.0f), hl.M(9.0f));
-        int M = hl.M(24.0f);
-        int i2 = xrb.wj;
-        Drawable b0 = xrb.b0(M, xrb.v0(i2, trbVar));
-        rsb M2 = vsb.M(i2);
-        setBackground(b0);
-        vsb.j(this, b0, M2, null, trbVar);
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setTextSize(1, 13.0f);
-        vsb.X(textView, xrb.yj, trbVar);
-        textView.setGravity(17);
-        addView(textView, rwe.q(-2, -2, 0.0f, 17, 0, 0, 0, 0));
-        v86 v86Var = new v86(context, trbVar);
-        this.d = v86Var;
-        v86Var.setTextSize(1, 12.0f);
-        v86Var.setText(hl.F2(hl.O2(xd6.M0(2131750066, null), -1, 0, new he0(context, trbVar, (byte) 0), null), true, hl.M(2.6666667f), hl.M(1.0f)));
-        v86Var.setGravity(17);
-        addView(v86Var, rwe.q(-2, -2, 0.0f, 17, 0, 1, 0, 0));
-        b();
+    public ie0(GradientDrawable.Orientation orientation, int[] iArr) {
+        super(orientation, iArr);
+        this.b = new os(0);
+        this.c = new os(0);
+        this.d = new os(0);
+        this.e = new ArrayList();
+        Paint paint = new Paint(1);
+        this.f = paint;
+        this.g = false;
+        setDither(true);
+        this.a = iArr;
+        paint.setDither(true);
+    }
+
+    public static GradientDrawable.Orientation c(int i) {
+        return i != 0 ? i != 90 ? i != 135 ? i != 180 ? i != 225 ? i != 270 ? i != 315 ? GradientDrawable.Orientation.BL_TR : GradientDrawable.Orientation.BR_TL : GradientDrawable.Orientation.RIGHT_LEFT : GradientDrawable.Orientation.TR_BL : GradientDrawable.Orientation.TOP_BOTTOM : GradientDrawable.Orientation.TL_BR : GradientDrawable.Orientation.LEFT_RIGHT : GradientDrawable.Orientation.BOTTOM_TOP;
+    }
+
+    public static Rect d(GradientDrawable.Orientation orientation, int i, int i2) {
+        Rect rect = new Rect();
+        switch (ge0.a[orientation.ordinal()]) {
+            case 1:
+                int i3 = i / 2;
+                rect.left = i3;
+                rect.top = 0;
+                rect.right = i3;
+                rect.bottom = i2;
+                break;
+            case 2:
+                rect.left = i;
+                rect.top = 0;
+                rect.right = 0;
+                rect.bottom = i2;
+                break;
+            case 3:
+                rect.left = i;
+                int i4 = i2 / 2;
+                rect.top = i4;
+                rect.right = 0;
+                rect.bottom = i4;
+                break;
+            case 4:
+                rect.left = i;
+                rect.top = i2;
+                rect.right = 0;
+                rect.bottom = 0;
+                break;
+            case 5:
+                int i5 = i / 2;
+                rect.left = i5;
+                rect.top = i2;
+                rect.right = i5;
+                rect.bottom = 0;
+                break;
+            case 6:
+                rect.left = 0;
+                rect.top = i2;
+                rect.right = i;
+                rect.bottom = 0;
+                break;
+            case 7:
+                rect.left = 0;
+                int i6 = i2 / 2;
+                rect.top = i6;
+                rect.right = i;
+                rect.bottom = i6;
+                break;
+            default:
+                rect.left = 0;
+                rect.top = 0;
+                rect.right = i;
+                rect.bottom = i2;
+                break;
+        }
+        return rect;
     }
 
     public final void a() {
-        this.h = true;
-        this.e = pj.b;
-        setPadding(hl.M(14.0f), hl.M(7.0f), hl.M(12.0f), hl.M(7.0f));
-        int M = hl.M(18.0f);
-        int i = xrb.h5;
-        trb trbVar = this.b;
-        ShapeDrawable b0 = xrb.b0(M, xrb.v0(i, trbVar));
-        rsb M2 = vsb.M(i);
-        setBackground(b0);
-        vsb.j(this, b0, M2, null, trbVar);
-        setElevation(hl.M(2.0f));
-        int i2 = xrb.G6;
-        TextView textView = this.c;
-        vsb.X(textView, i2, trbVar);
-        textView.setTextSize(1, 14.0f);
-        this.d.setVisibility(8);
-        int i3 = this.a;
-        if (c.D(i3).A() == 0) {
-            c.D(i3).M();
-        }
-        b();
-    }
-
-    public final void b() {
-        pj pjVar = pj.b;
-        oj j = (this.h || (this.n && this.e == pjVar)) ? oj.j(c.D(this.a).A(), pjVar) : e1b.u(this.a, this.e).p();
-        if (this.h) {
-            this.c.setText(hl.F2(h3b.a1(true, xd6.a0(null, null, 2131749563, "⭐️ ".concat(j.o(2).d())), 0.85f, this.f), true, hl.M(2.0f), hl.M(0.5f)));
+        if (this.g) {
             return;
         }
-        pj pjVar2 = this.e;
-        if (pjVar2 == pj.a) {
-            this.c.setText(h3b.a1(false, xd6.a0(null, null, 2131750067, xd6.E(j.a(), ',')), 0.6f, null));
-            v86 v86Var = this.d;
-            int i = xrb.xj;
-            vsb.X(v86Var, i, this.b);
-            vsb.G(this.d, i, this.b);
-            this.d.setText(hl.F2(hl.O2(xd6.M0(2131750066, null), -1, 0, new oz(this, (byte) 7), null), true, hl.M(2.6666667f), hl.M(1.0f)));
+        for (int size = this.e.size() - 1; size >= 0; size--) {
+            aq3 aq3Var = Utilities.e;
+            Runnable[] runnableArr = (Runnable[]) this.e.remove(size);
+            aq3Var.getClass();
+            for (Runnable runnable : runnableArr) {
+                aq3Var.a(runnable);
+            }
+        }
+        for (int i = this.b.c - 1; i >= 0; i--) {
+            Bitmap bitmap = (Bitmap) this.b.g(i);
+            if (bitmap != null) {
+                bitmap.recycle();
+            }
+        }
+        this.c.clear();
+        this.d.clear();
+        this.g = true;
+    }
+
+    public final he0 b(Canvas canvas, final ViewGroup viewGroup) {
+        if (this.g) {
+            super.draw(canvas);
+            return null;
+        }
+        Rect bounds = getBounds();
+        int width = (int) (bounds.width() * 0.5f);
+        int height = (int) (bounds.height() * 0.5f);
+        os osVar = this.b;
+        int i = osVar.c;
+        int i2 = 0;
+        while (true) {
+            os osVar2 = this.d;
+            if (i2 >= i) {
+                he0 he0Var = (he0) osVar2.remove(viewGroup);
+                if (he0Var != null) {
+                    he0Var.dispose();
+                }
+                mu5 mu5Var = new mu5(width, height);
+                osVar.put(mu5Var, null);
+                this.c.put(mu5Var, Boolean.TRUE);
+                final ee0 g = g(new mu5[]{mu5Var}, new fe0(this, viewGroup), 0L);
+                he0 he0Var2 = (he0) osVar2.put(viewGroup, new he0() { // from class: ce0
+                    @Override // he0
+                    public final void dispose() {
+                        ie0.this.d.remove(viewGroup);
+                        g.dispose();
+                    }
+                });
+                super.draw(canvas);
+                return he0Var2;
+            }
+            mu5 mu5Var2 = (mu5) osVar.f(i2);
+            if (mu5Var2.a == width && mu5Var2.b == height) {
+                Bitmap bitmap = (Bitmap) osVar.i(i2);
+                if (bitmap != null) {
+                    canvas.drawBitmap(bitmap, (Rect) null, bounds, this.f);
+                } else {
+                    super.draw(canvas);
+                }
+                return (he0) osVar2.get(viewGroup);
+            }
+            i2++;
+        }
+    }
+
+    @Override // android.graphics.drawable.GradientDrawable, android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Bitmap bitmap;
+        Boolean bool;
+        if (this.g) {
+            super.draw(canvas);
             return;
         }
-        if (pjVar2 == pjVar) {
-            this.c.setText(h3b.a1(true, hl.T2(xd6.a0(null, null, 2131750065, this.n ? j.o(2).d() : j.b())), 0.6f, this.f));
-            this.f[0].a(xrb.xj);
-            StringBuilder sb = new StringBuilder(10);
-            sb.append('~');
-            di0.h();
-            sb.append(di0.f("USD", 2, (long) (j.c() * ef7.s1(this.a).l4.k.i * 100.0d), false));
-            v86 v86Var2 = this.d;
-            int i2 = xrb.yj;
-            int i3 = xrb.wj;
-            usb usbVar = vsb.a;
-            vsb.m(v86Var2, i2, i3, 3, 0.33f, this.b);
-            vsb.n(this.d, 2, i2, i3, 3, 0.33f, this.b);
-            this.d.setText(sb);
+        Rect bounds = getBounds();
+        int width = bounds.width();
+        int height = bounds.height();
+        os osVar = this.b;
+        int i = osVar.c;
+        float f = Float.MAX_VALUE;
+        Bitmap bitmap2 = null;
+        for (int i2 = 0; i2 < i; i2++) {
+            mu5 mu5Var = (mu5) osVar.f(i2);
+            float f2 = f;
+            float sqrt = (float) Math.sqrt(Math.pow(height - mu5Var.b, 2.0d) + Math.pow(width - mu5Var.a, 2.0d));
+            if (sqrt >= f2 || (bitmap = (Bitmap) osVar.i(i2)) == null || ((bool = (Boolean) this.c.get(mu5Var)) != null && bool.booleanValue())) {
+                f = f2;
+            } else {
+                bitmap2 = bitmap;
+                f = sqrt;
+            }
+        }
+        if (bitmap2 != null) {
+            canvas.drawBitmap(bitmap2, (Rect) null, bounds, this.f);
+        } else {
+            super.draw(canvas);
         }
     }
 
-    @Override // hq7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i != lq7.z3) {
-            if (i != lq7.c4) {
+    public final /* synthetic */ void e(Runnable[] runnableArr, Bitmap bitmap, mu5 mu5Var, int i, jyd[] jydVarArr) {
+        ArrayList arrayList = this.e;
+        if (!arrayList.contains(runnableArr)) {
+            if (bitmap != null) {
+                bitmap.recycle();
                 return;
             }
-            if (!this.h && !this.n) {
-                return;
+            return;
+        }
+        os osVar = this.b;
+        if (bitmap != null) {
+            osVar.put(mu5Var, bitmap);
+        } else {
+            osVar.remove(mu5Var);
+            this.c.remove(mu5Var);
+        }
+        runnableArr[i] = null;
+        boolean z = true;
+        if (runnableArr.length > 1) {
+            for (Runnable runnable : runnableArr) {
+                if (runnable != null) {
+                    break;
+                }
             }
         }
-        b();
+        z = false;
+        if (!z) {
+            arrayList.remove(runnableArr);
+        }
+        jyd jydVar = jydVarArr[0];
+        if (jydVar != null) {
+            jydVar.b(mu5Var.a, mu5Var.b);
+            if (z) {
+                return;
+            }
+            jydVarArr[0].a();
+            jydVarArr[0] = null;
+        }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        return isEnabled() && super.dispatchTouchEvent(motionEvent);
+    public final ee0 f(yl6 yl6Var, jyd jydVar, long j) {
+        mu5[] mu5VarArr = (mu5[]) yl6Var.b;
+        if (!this.g) {
+            ArrayList arrayList = new ArrayList(mu5VarArr.length);
+            for (mu5 mu5Var : mu5VarArr) {
+                os osVar = this.b;
+                if (!osVar.containsKey(mu5Var)) {
+                    osVar.put(mu5Var, null);
+                    arrayList.add(mu5Var);
+                }
+            }
+            if (!arrayList.isEmpty()) {
+                return g((mu5[]) arrayList.toArray(new mu5[0]), jydVar, j);
+            }
+        }
+        return null;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        b();
-        int i = this.a;
-        lq7.f(i).b(this, lq7.z3);
-        lq7.f(i).b(this, lq7.D3);
-        lq7.f(i).b(this, lq7.c4);
+    public final void finalize() {
+        try {
+            a();
+        } finally {
+            super.finalize();
+        }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        int i = this.a;
-        lq7.f(i).n(this, lq7.z3);
-        lq7.f(i).n(this, lq7.D3);
-        lq7.f(i).n(this, lq7.c4);
+    public final ee0 g(mu5[] mu5VarArr, jyd jydVar, long j) {
+        ie0 ie0Var;
+        if (mu5VarArr.length == 0) {
+            return null;
+        }
+        jyd[] jydVarArr = {jydVar};
+        Runnable[] runnableArr = new Runnable[mu5VarArr.length];
+        this.e.add(runnableArr);
+        int i = 0;
+        while (i < mu5VarArr.length) {
+            mu5 mu5Var = mu5VarArr[i];
+            if (mu5Var.a == 0 || mu5Var.b == 0) {
+                ie0Var = this;
+            } else {
+                aq3 aq3Var = Utilities.e;
+                ie0Var = this;
+                de0 de0Var = new de0(ie0Var, mu5Var, runnableArr, i, jydVarArr);
+                runnableArr[i] = de0Var;
+                aq3Var.d(de0Var, j);
+            }
+            i++;
+            this = ie0Var;
+        }
+        return new ee0(this, jydVarArr, runnableArr, mu5VarArr);
     }
 
-    public ie0(int i, trb trbVar, Context context) {
-        this(context, i, pj.a, trbVar);
+    @Override // android.graphics.drawable.GradientDrawable, android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        super.setAlpha(i);
+        this.f.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.GradientDrawable, android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        super.setColorFilter(colorFilter);
+        this.f.setColorFilter(colorFilter);
     }
 }

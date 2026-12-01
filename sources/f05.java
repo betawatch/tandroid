@@ -1,31 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class f05 implements cmc {
-    public int a;
-    public final /* synthetic */ p04 b;
-    public final /* synthetic */ n05 c;
+public final /* synthetic */ class f05 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ h05 b;
+    public final /* synthetic */ boolean c;
 
-    public f05(n05 n05Var, p04 p04Var) {
-        this.c = n05Var;
-        this.b = p04Var;
-        this.a = p04Var.getScrollX();
+    public /* synthetic */ f05(h05 h05Var, boolean z, byte b) {
+        this.a = b;
+        this.b = h05Var;
+        this.c = z;
     }
 
-    @Override // cmc
-    public final void b(float f, int i, int i2) {
-        int scrollX = this.b.getScrollX();
-        this.c.h(scrollX - this.a, 0);
-        this.a = scrollX;
-    }
-
-    @Override // cmc
-    public final void c(int i) {
-        this.c.g++;
-    }
-
-    @Override // cmc
-    public final void a(int i) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        h05 h05Var = this.b;
+        switch (b) {
+            case 0:
+                if (!z) {
+                    h05Var.H.setVisibility(8);
+                    break;
+                }
+                break;
+            default:
+                if (!z) {
+                    h05Var.w.setVisibility(8);
+                    break;
+                }
+                break;
+        }
     }
 }

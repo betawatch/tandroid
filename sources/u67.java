@@ -1,22 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class u67 {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public float e;
-    public float f;
-    public float g;
-    public float h;
-    public boolean i;
-    public boolean j;
-    public boolean k;
-    public boolean l;
-    public fc2 m;
-    public float n;
-    public boolean o;
-    public boolean p;
+public final class u67 extends CharacterStyle {
+    public final /* synthetic */ byte a;
+
+    public u67(v67 v67Var) {
+        this.a = (byte) 0;
+    }
+
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        switch (this.a) {
+            case 0:
+                textPaint.setTypeface(gl.o());
+                int alpha = textPaint.getAlpha();
+                textPaint.setColor(ctb.w0(null, ctb.n6, false));
+                textPaint.setAlpha(alpha);
+                break;
+            case 1:
+                textPaint.setTextSize(textPaint.getTextSize() * 0.8f);
+                textPaint.setColor(ctb.T2.getColor());
+                break;
+            case 2:
+                textPaint.setColor(ctb.o2.linkColor);
+                break;
+            case 3:
+                break;
+            default:
+                textPaint.setAlpha(128);
+                break;
+        }
+    }
+
+    public /* synthetic */ u67(byte b) {
+        this.a = b;
+    }
+
+    private final void a(TextPaint textPaint) {
+    }
 }

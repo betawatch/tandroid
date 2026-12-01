@@ -1,36 +1,32 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
+import org.telegram.ui.Components.FragmentContextView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class or4 implements Parcelable {
-    public static final Parcelable.Creator<or4> CREATOR = new h31((byte) 19);
-    public ArrayList a;
-    public ArrayList b;
-    public ld0[] c;
-    public int d;
-    public String e;
-    public ArrayList f;
-    public ArrayList h;
-    public ArrayList n;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class or4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ FragmentContextView b;
 
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
+    public /* synthetic */ or4(FragmentContextView fragmentContextView, byte b) {
+        this.a = b;
+        this.b = fragmentContextView;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeStringList(this.a);
-        parcel.writeStringList(this.b);
-        parcel.writeTypedArray(this.c, i);
-        parcel.writeInt(this.d);
-        parcel.writeString(this.e);
-        parcel.writeStringList(this.f);
-        parcel.writeTypedList(this.h);
-        parcel.writeTypedList(this.n);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        FragmentContextView fragmentContextView = this.b;
+        switch (b) {
+            case 0:
+                float[] fArr = FragmentContextView.W0;
+                fragmentContextView.O.g = 0.0f;
+                fragmentContextView.M.invalidate();
+                break;
+            default:
+                float[] fArr2 = FragmentContextView.W0;
+                fragmentContextView.o(true);
+                break;
+        }
     }
 }

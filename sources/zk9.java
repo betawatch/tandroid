@@ -1,32 +1,62 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class zk9 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ em9 b;
-    public final /* synthetic */ cb9 c;
+    public final /* synthetic */ ql9 b;
 
-    public /* synthetic */ zk9(em9 em9Var, cb9 cb9Var, byte b) {
+    public /* synthetic */ zk9(ql9 ql9Var, byte b) {
         this.a = b;
-        this.b = em9Var;
-        this.c = cb9Var;
+        this.b = ql9Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        cb9 cb9Var = this.c;
-        em9 em9Var = this.b;
+        ql9 ql9Var = this.b;
         switch (b) {
             case 0:
-                em9Var.setItemAnimator(cb9Var);
+                ql9Var.F0();
                 break;
             case 1:
-                em9Var.setItemAnimator(cb9Var);
+                if (ql9Var.L0 != 0) {
+                    ql9Var.b0.setVisibility(8);
+                    break;
+                }
+                break;
+            case 2:
+                if (ql9Var.L0 != 1) {
+                    ql9Var.i0.setVisibility(8);
+                    break;
+                }
+                break;
+            case 3:
+                if (ql9Var.L0 != 2) {
+                    ql9Var.w0.setVisibility(8);
+                    break;
+                }
+                break;
+            case 4:
+                ql9Var.m0();
+                break;
+            case 5:
+                ql9Var.v0(2147483646, 0, true);
+                aa7 aa7Var = ql9Var.P0;
+                if (aa7Var != null) {
+                    aa7Var.f(false);
+                    ql9Var.P0 = null;
+                    break;
+                }
                 break;
             default:
-                em9Var.setItemAnimator(cb9Var);
+                ql9Var.v0(0, 0, false);
+                aa7 aa7Var2 = ql9Var.P0;
+                if (aa7Var2 != null) {
+                    aa7Var2.f(true);
+                    ql9Var.P0 = null;
+                    break;
+                }
                 break;
         }
     }

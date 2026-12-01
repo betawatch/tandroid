@@ -1,48 +1,24 @@
 // default package
 
-import android.view.View;
+import android.app.Activity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class z1a implements qu7, fd {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ c2a b;
+public final class z1a extends ei5 {
+    public final /* synthetic */ fk3 f0;
 
-    public /* synthetic */ z1a(c2a c2aVar, byte b) {
-        this.a = b;
-        this.b = c2aVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public z1a(fk3 fk3Var, tb9 tb9Var, Activity activity, int i) {
+        super(tb9Var, activity, i);
+        this.f0 = fk3Var;
     }
 
-    @Override // qu7
-    public final a7d O(View view, a7d a7dVar) {
-        os5 I0 = hl.I0(a7dVar, false);
-        c2a c2aVar = this.b;
-        c2aVar.e = I0;
-        c2aVar.c.setPadding(I0.a, I0.b, I0.c, I0.d);
-        c2aVar.b.requestLayout();
-        return a7d.b;
-    }
-
-    @Override // fd
-    public final void u(id idVar, int i) {
-        byte b = this.a;
-        c2a c2aVar = this.b;
-        switch (b) {
-            case 1:
-                id idVar2 = c2aVar.d0;
-                if (idVar2 != null) {
-                    idVar2.dismiss();
-                    break;
-                }
-                break;
-            default:
-                id idVar3 = c2aVar.d0;
-                if (idVar3 != null) {
-                    idVar3.dismiss();
-                    c2aVar.d0 = null;
-                }
-                c2aVar.dismiss();
-                break;
-        }
+    @Override // oec
+    public final void O(boolean z) {
+        super.O(z);
+        v1a v1aVar = this.f0.v0;
+        v1aVar.e(false, z);
+        v1aVar.d.setText(ve6.M0(2131747890, null));
+        v1aVar.e.setVisibility(8);
     }
 }

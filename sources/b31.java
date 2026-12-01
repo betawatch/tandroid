@@ -1,158 +1,57 @@
 // default package
 
-import android.app.Activity;
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-import org.telegram.messenger.voip.GroupCallMessage;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PremiumPreviewFragment;
+import android.content.Context;
+import android.graphics.Typeface;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class b31 extends ClickableSpan {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class b31 extends c21 {
+    public final u69 a;
+    public final hn b;
+    public final hn c;
 
-    public /* synthetic */ b31(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public b31(Context context, ysb ysbVar) {
+        super(context, ysbVar);
+        int i = ctb.yj;
+        getThemedColor(i);
+        setBackground(getThemedColor(ctb.wj));
+        u69 u69Var = new u69(context);
+        this.a = u69Var;
+        u69Var.setScaleType(ImageView.ScaleType.CENTER);
+        addView(u69Var, uxe.h(56.0f, 48.0f, 8388627));
+        getThemedColor(i);
+        getThemedColor(ctb.xj);
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, uxe.i(-1.0f, -2.0f, 8388627, 52.0f, 8.0f, 8.0f, 8.0f));
+        hn hnVar = new hn(context, true, true, true);
+        this.b = hnVar;
+        hnVar.setPadding(gl.M(4.0f), 0, gl.M(4.0f), 0);
+        aub.U(hnVar, i, ysbVar);
+        hnVar.setTextSize(gl.M(14.0f));
+        hnVar.setTypeface(gl.o());
+        hnVar.setEllipsizeByGradient(true);
+        linearLayout.addView(hnVar, uxe.o(-1, 20));
+        hn hnVar2 = new hn(context, true, true, true);
+        this.c = hnVar2;
+        hnVar2.setPadding(gl.M(4.0f), 0, gl.M(4.0f), 0);
+        aub.U(hnVar2, i, ysbVar);
+        hnVar2.setTypeface(Typeface.SANS_SERIF);
+        hnVar2.setTextSize(gl.M(13.0f));
+        hnVar2.setEllipsizeByGradient(true);
+        linearLayout.addView(hnVar2, uxe.o(-1, 18));
     }
 
-    @Override // android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        GroupCallMessage groupCallMessage;
-        int i;
-        int i2;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((e31) obj).a.presentFragment(new PremiumPreviewFragment(0, "settings"));
-                break;
-            case 1:
-                ve1 ve1Var = (ve1) obj;
-                n01.u(ve1Var.getContext(), "https://fragment.com/username/" + ((we1) ve1Var.N).e.r);
-                break;
-            case 2:
-                ((yf1) obj).finishFragment();
-                break;
-            case 3:
-                ((tu0) obj).run();
-                break;
-            case 4:
-                m42 m42Var = (m42) obj;
-                zuc.N0(m42Var.n, m42Var.a, m42Var.getContext());
-                break;
-            case 5:
-                yb5 yb5Var = (yb5) obj;
-                vb5 vb5Var = yb5Var.J;
-                if (vb5Var != null && (groupCallMessage = yb5Var.I) != null) {
-                    ((p95) vb5Var).a(groupCallMessage);
-                    break;
-                }
-                break;
-            case 6:
-                ((ActionBarLayout) ((LaunchActivity) obj).N()).S(new PremiumPreviewFragment(0, "gift"));
-                break;
-            case 7:
-                s66 s66Var = ((k66) obj).c;
-                dn0.E0(s66Var.r1, s66Var.J0, s66Var.V1, null);
-                break;
-            case 8:
-                ((mi6) obj).p(false);
-                break;
-            case 9:
-                break;
-            case 10:
-                ((gfb) obj).S1.T();
-                break;
-            case 11:
-                kyc kycVar = (kyc) obj;
-                Activity parentActivity = kycVar.getParentActivity();
-                i = ((e) kycVar).currentAccount;
-                zuc.N0(i, kycVar.getResourceProvider(), parentActivity);
-                break;
-            default:
-                azc azcVar = (azc) obj;
-                Activity parentActivity2 = azcVar.getParentActivity();
-                i2 = ((e) azcVar).currentAccount;
-                zuc.N0(i2, azcVar.getResourceProvider(), parentActivity2);
-                break;
-        }
+    @Override // l21
+    public CharSequence getAccessibilityText() {
+        return ((Object) this.b.getText()) + ".\n" + ((Object) this.c.getText());
     }
 
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                break;
-            case 1:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                break;
-            case 2:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                break;
-            case 3:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                break;
-            case 4:
-                textPaint.setColor(xrb.v0(xrb.Fi, ((m42) obj).a));
-                textPaint.setUnderlineText(false);
-                break;
-            case 5:
-                break;
-            case 6:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                break;
-            case 7:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                int i = xrb.Xc;
-                s66 s66Var = ((k66) obj).c;
-                int i2 = s66.R2;
-                textPaint.setColor(xrb.v0(i, s66Var.J0));
-                break;
-            case 8:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                break;
-            case 9:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                Integer num = ((wo8) obj).p2;
-                if (num != null) {
-                    textPaint.setColor(num.intValue());
-                    break;
-                }
-                break;
-            case 10:
-                textPaint.setUnderlineText(false);
-                break;
-            case 11:
-                textPaint.setColor(((kyc) obj).getThemedColor(xrb.Fi));
-                textPaint.setUnderlineText(false);
-                break;
-            default:
-                textPaint.setColor(((azc) obj).getThemedColor(xrb.Fi));
-                textPaint.setUnderlineText(false);
-                break;
-        }
-    }
-
-    private final void a(View view) {
-    }
-
-    private final void b(TextPaint textPaint) {
+    @Override // l21
+    public final void onShow() {
+        super.onShow();
+        this.a.d();
     }
 }

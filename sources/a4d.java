@@ -1,15 +1,61 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class a4d {
-    public final x43 a;
-    public final long b;
-    public final long c;
+import org.telegram.tgnet.ConnectionsManager;
 
-    public a4d(x43 x43Var, long j, long j2) {
-        this.a = x43Var;
-        this.b = j;
-        this.c = j2;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class a4d implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ d4d b;
+    public final /* synthetic */ c4d c;
+
+    public /* synthetic */ a4d(d4d d4dVar, c4d c4dVar, byte b) {
+        this.a = b;
+        this.b = d4dVar;
+        this.c = c4dVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        c4d c4dVar = this.c;
+        d4d d4dVar = this.b;
+        switch (b) {
+            case 0:
+                if (((c4d) d4dVar.c) == c4dVar) {
+                    d4dVar.d = null;
+                    d4dVar.p(c4dVar);
+                    break;
+                }
+                break;
+            case 1:
+                if (((c4d) d4dVar.c) == c4dVar) {
+                    a4d a4dVar = (a4d) d4dVar.d;
+                    if (a4dVar != null) {
+                        gl.r(a4dVar);
+                        d4dVar.d = null;
+                    }
+                    int i = c4dVar.d;
+                    if (i != 0) {
+                        a4d a4dVar2 = new a4d(d4dVar, c4dVar, (byte) 2);
+                        d4dVar.e = a4dVar2;
+                        gl.e3(a4dVar2, 20000L);
+                        ku2 ku2Var = c4dVar.a;
+                        ((ConnectionsManager) ku2Var.b).checkWebProxyInternal(c4dVar.b, i, new b4d(d4dVar, c4dVar));
+                        break;
+                    } else {
+                        d4dVar.p(c4dVar);
+                        break;
+                    }
+                }
+                break;
+            default:
+                if (((c4d) d4dVar.c) == c4dVar) {
+                    d4dVar.e = null;
+                    d4dVar.p(c4dVar);
+                    break;
+                }
+                break;
+        }
     }
 }

@@ -1,31 +1,168 @@
 // default package
 
+import android.app.PendingIntent;
+import android.content.Context;
+import android.content.Intent;
 import android.os.CancellationSignal;
+import androidx.credentials.playservices.CredentialProviderPlayServicesImpl;
+import androidx.credentials.playservices.controllers.identityauth.HiddenActivity;
+import java.util.Collection;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class q23 implements ws4 {
+public final /* synthetic */ class q23 implements tt4 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
 
-    public /* synthetic */ q23(Object obj, byte b) {
+    public /* synthetic */ q23(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
         this.a = b;
         this.b = obj;
+        this.e = obj2;
+        this.c = obj3;
+        this.d = obj4;
     }
 
-    @Override // ws4
+    @Override // tt4
     public final Object invoke(Object obj) {
+        Object obj2;
         byte b = this.a;
-        edc edcVar = edc.a;
-        Object obj2 = this.b;
+        jec jecVar = jec.a;
+        Object obj3 = this.d;
+        Object obj4 = this.c;
+        Object obj5 = this.e;
+        Object obj6 = this.b;
         switch (b) {
             case 0:
-                ((CancellationSignal) obj2).cancel();
-                break;
+                CancellationSignal cancellationSignal = (CancellationSignal) obj6;
+                v23 v23Var = (v23) obj5;
+                Context context = v23Var.e;
+                Executor executor = (Executor) obj4;
+                l33 l33Var = (l33) obj3;
+                a23 a23Var = (a23) obj;
+                PendingIntent pendingIntent = a23Var.a;
+                g23 g23Var = a23Var.b;
+                if (pendingIntent != null) {
+                    Intent intent = new Intent(context, (Class<?>) HiddenActivity.class);
+                    v33.a(v23Var.i, intent, "CREATE_PUBLIC_KEY_CREDENTIAL");
+                    intent.putExtra("EXTRA_FLOW_PENDING_INTENT", pendingIntent);
+                    try {
+                        context.startActivity(intent);
+                    } catch (Exception unused) {
+                        CredentialProviderPlayServicesImpl.Companion.getClass();
+                        if (!j43.a(cancellationSignal)) {
+                            Executor executor2 = v23Var.g;
+                            if (executor2 == null) {
+                                vu5.e("executor");
+                                throw null;
+                            }
+                            executor2.execute(new p23(v23Var, (byte) 0));
+                        }
+                    }
+                } else if (g23Var == null) {
+                    CredentialProviderPlayServicesImpl.Companion.getClass();
+                    if (!j43.a(cancellationSignal)) {
+                        executor.execute(new o23(l33Var, (byte) 1));
+                    }
+                    return jecVar;
+                }
+                if (g23Var != null) {
+                    h23 a = tke.a(g23Var.a, g23Var.b);
+                    if (a instanceof y23) {
+                        CredentialProviderPlayServicesImpl.Companion.getClass();
+                        if (!j43.a(cancellationSignal)) {
+                            executor.execute(new fw2((Object) l33Var, a, (byte) 10));
+                        }
+                        return jecVar;
+                    }
+                }
+                if (pendingIntent == null) {
+                    CredentialProviderPlayServicesImpl.Companion.getClass();
+                    if (!j43.a(cancellationSignal)) {
+                        executor.execute(new o23(l33Var, (byte) 0));
+                    }
+                }
+                return jecVar;
+            case 1:
+                CancellationSignal cancellationSignal2 = (CancellationSignal) obj6;
+                lx4 lx4Var = (lx4) obj5;
+                Context context2 = lx4Var.e;
+                Executor executor3 = (Executor) obj4;
+                l33 l33Var2 = (l33) obj3;
+                ya8 ya8Var = (ya8) obj;
+                CredentialProviderPlayServicesImpl.Companion.getClass();
+                if (!j43.a(cancellationSignal2)) {
+                    Intent intent2 = new Intent(context2, (Class<?>) HiddenActivity.class);
+                    v33.a(lx4Var.i, intent2, "BEGIN_SIGN_IN");
+                    intent2.putExtra("EXTRA_FLOW_PENDING_INTENT", ya8Var.a);
+                    try {
+                        context2.startActivity(intent2);
+                    } catch (Exception unused2) {
+                        CredentialProviderPlayServicesImpl.Companion.getClass();
+                        if (!j43.a(cancellationSignal2)) {
+                            executor3.execute(new o23(l33Var2, (byte) 9));
+                        }
+                    }
+                }
+                return jecVar;
             default:
-                ((xa1) obj2).resumeWith(edcVar);
-                break;
+                String str = (String) obj5;
+                String str2 = (String) obj4;
+                po8 po8Var = (po8) obj3;
+                dn7 dn7Var = (dn7) obj;
+                ((ui5) obj6).getClass();
+                po8 po8Var2 = ui5.c;
+                po8 po8Var3 = ui5.d;
+                String str3 = "";
+                if (((String) awe.a(dn7Var, po8Var3, "")).equals(str)) {
+                    po8 d = ui5.d(dn7Var, str);
+                    if (d != null && !d.a.equals(str2)) {
+                        ui5.f(dn7Var, str);
+                        HashSet hashSet = new HashSet((Collection) awe.a(dn7Var, po8Var, new HashSet()));
+                        hashSet.add(str);
+                        dn7Var.d(po8Var, hashSet);
+                    }
+                    return null;
+                }
+                long longValue = ((Long) awe.a(dn7Var, po8Var2, 0L)).longValue();
+                if (longValue + 1 == 30) {
+                    long longValue2 = ((Long) awe.a(dn7Var, po8Var2, 0L)).longValue();
+                    Set hashSet2 = new HashSet();
+                    String str4 = null;
+                    for (Map.Entry entry : dn7Var.a().entrySet()) {
+                        if (entry.getValue() instanceof Set) {
+                            Set<String> set = (Set) entry.getValue();
+                            for (String str5 : set) {
+                                if (str4 == null || str4.compareTo(str5) > 0) {
+                                    str3 = ((po8) entry.getKey()).a;
+                                    str4 = str5;
+                                    hashSet2 = set;
+                                }
+                            }
+                        }
+                    }
+                    obj2 = null;
+                    HashSet hashSet3 = new HashSet(hashSet2);
+                    hashSet3.remove(str4);
+                    str3.getClass();
+                    dn7Var.d(new po8(str3), hashSet3);
+                    longValue = longValue2 - 1;
+                    dn7Var.d(po8Var2, Long.valueOf(longValue));
+                } else {
+                    obj2 = null;
+                }
+                HashSet hashSet4 = new HashSet((Collection) awe.a(dn7Var, po8Var, new HashSet()));
+                hashSet4.add(str);
+                dn7Var.d(po8Var, hashSet4);
+                dn7Var.d(po8Var2, Long.valueOf(longValue + 1));
+                dn7Var.d(po8Var3, str);
+                return obj2;
         }
-        return edcVar;
     }
 }

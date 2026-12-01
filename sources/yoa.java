@@ -1,57 +1,90 @@
 // default package
 
-import android.view.View;
+import android.location.Address;
+import android.location.Geocoder;
+import android.text.TextUtils;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class yoa implements View.OnClickListener {
+public final /* synthetic */ class yoa implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ cpa b;
+    public final /* synthetic */ FrameLayout b;
+    public final /* synthetic */ double c;
+    public final /* synthetic */ double d;
 
-    public /* synthetic */ yoa(cpa cpaVar, byte b) {
+    public /* synthetic */ yoa(FrameLayout frameLayout, double d, double d2, byte b) {
         this.a = b;
-        this.b = cpaVar;
+        this.b = frameLayout;
+        this.c = d;
+        this.d = d2;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        cpa cpaVar = this.b;
-        switch (b) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
             case 0:
-                if (!cpaVar.M && cpaVar.L) {
-                    cpaVar.o(true);
-                    break;
-                } else {
-                    d6 d6Var = cpaVar.f0;
-                    if (d6Var != null) {
-                        d6Var.b(-1);
-                        break;
+                apa apaVar = (apa) this.b;
+                double d = this.c;
+                double d2 = this.d;
+                try {
+                    List<Address> fromLocation = new Geocoder(a.b, ve6.D0().y).getFromLocation(d, d2, 1);
+                    if (fromLocation.isEmpty()) {
+                        String c = pg6.c(d2, d);
+                        apaVar.L = c;
+                        if (c == null) {
+                            apaVar.L = "";
+                        } else {
+                            apaVar.L = "🌊 " + ((Object) apaVar.L);
+                        }
+                    } else {
+                        Address address = fromLocation.get(0);
+                        StringBuilder sb = new StringBuilder();
+                        HashSet hashSet = new HashSet();
+                        hashSet.add(address.getSubAdminArea());
+                        hashSet.add(address.getAdminArea());
+                        hashSet.add(address.getLocality());
+                        hashSet.add(address.getCountryName());
+                        Iterator it = hashSet.iterator();
+                        while (it.hasNext()) {
+                            String str = (String) it.next();
+                            if (!TextUtils.isEmpty(str)) {
+                                if (sb.length() > 0) {
+                                    sb.append(", ");
+                                }
+                                sb.append(str);
+                            }
+                        }
+                        apaVar.L = sb.toString();
+                        String b = pg6.b(address.getCountryCode());
+                        if (b != null && zw3.g(b) != null) {
+                            apaVar.L = b + " " + ((Object) apaVar.L);
+                        }
                     }
+                } catch (Exception unused) {
                 }
+                gl.d3(new yoa(apaVar, d, d2, (byte) 1));
                 break;
             case 1:
-                if (cpaVar.s.length() != 0) {
-                    cpaVar.s.setText("");
-                } else if (cpaVar.C()) {
-                    cpaVar.n();
-                }
-                cpaVar.s.requestFocus();
-                hl.F3(cpaVar.s);
+                apa apaVar2 = (apa) this.b;
+                double d3 = this.c;
+                double d4 = this.d;
+                apaVar2.I = d3;
+                apaVar2.J = d4;
+                apaVar2.H = false;
+                CharSequence charSequence = apaVar2.L;
+                dra draVar = apaVar2.d;
+                CharSequence m = zw3.m(charSequence, draVar.getPaint().getFontMetricsInt(), false, null, 0);
+                apaVar2.L = m;
+                draVar.l(m, false);
                 break;
             default:
-                if (cpaVar.s.length() == 0) {
-                    if (!cpaVar.C()) {
-                        cpaVar.o(true);
-                        break;
-                    } else {
-                        cpaVar.n();
-                        break;
-                    }
-                } else {
-                    cpaVar.s.setText("");
-                    break;
-                }
+                ((p52) this.b).v0(this.c, this.d);
+                break;
         }
     }
 }

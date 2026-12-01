@@ -3,9 +3,9 @@
 import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_aicompose;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class h implements ngc {
+public final /* synthetic */ class h implements shc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ b1 b;
 
@@ -14,7 +14,7 @@ public final /* synthetic */ class h implements ngc {
         this.b = b1Var;
     }
 
-    @Override // ngc
+    @Override // shc
     public final void a(Object obj) {
         byte b = this.a;
         int i = 0;
@@ -23,41 +23,41 @@ public final /* synthetic */ class h implements ngc {
         switch (b) {
             case 0:
                 TL_aicompose.AiComposeTone aiComposeTone = (TL_aicompose.AiComposeTone) obj;
-                a1 a1Var = b1Var.u2;
-                ni5 ni5Var = b1Var.y2;
-                if (ni5Var != null) {
-                    ni5Var.f(true);
+                a1 a1Var = b1Var.q2;
+                lj5 lj5Var = b1Var.u2;
+                if (lj5Var != null) {
+                    lj5Var.f(true);
                 }
                 if (!(aiComposeTone instanceof u0)) {
                     if (aiComposeTone != null) {
                         if (a1Var.getSelectedTone() != aiComposeTone) {
                             a1Var.d(aiComposeTone, true);
-                            b1Var.m1();
-                            b1Var.Q2.O(true);
+                            b1Var.g1();
+                            b1Var.M2.O(true);
                             break;
                         } else {
-                            if (b1Var.X2 || b1Var.X1) {
-                                b1Var.b1();
+                            if (b1Var.T2 || b1Var.T1) {
+                                b1Var.V0();
                             }
                             a1Var.c(-1, true);
-                            b1Var.X1 = false;
-                            b1Var.Y1 = null;
-                            b1Var.Z1 = null;
-                            b1Var.Y2[1] = null;
-                            if (b1Var.i1() && fc.b(b1Var.a, b1Var.g2) != null) {
-                                fc.e(b1Var.a, b1Var.g2, null);
-                                iw1 iw1Var = b1Var.T2;
-                                if (iw1Var != null) {
-                                    iw1Var.run();
+                            b1Var.T1 = false;
+                            b1Var.U1 = null;
+                            b1Var.V1 = null;
+                            b1Var.U2[1] = null;
+                            if (b1Var.c1() && ec.b(b1Var.a, b1Var.c2) != null) {
+                                ec.e(b1Var.a, b1Var.c2, null);
+                                uw1 uw1Var = b1Var.P2;
+                                if (uw1Var != null) {
+                                    uw1Var.run();
                                 }
                             }
-                            b1Var.u1(true);
-                            b1Var.m1();
-                            b1Var.Q2.O(true);
+                            b1Var.o1(true);
+                            b1Var.g1();
+                            b1Var.M2.O(true);
                             break;
                         }
                     } else {
-                        ArrayList arrayList = b1Var.r2.b;
+                        ArrayList arrayList = b1Var.n2.b;
                         int i2 = 0;
                         while (i < arrayList.size()) {
                             if (arrayList.get(i) instanceof TL_aicompose.TL_aiComposeTone) {
@@ -66,61 +66,61 @@ public final /* synthetic */ class h implements ngc {
                             i++;
                         }
                         int i3 = i2 + 1;
-                        boolean p = wec.h(b1Var.a).p();
+                        boolean p = bgc.h(b1Var.a).p();
                         int i4 = b1Var.a;
-                        if (i3 <= (p ? ef7.s1(i4).l4.e0.f() : ef7.s1(i4).l4.d0.f())) {
-                            s0 s0Var = new s0(b1Var.getContext(), b1Var.J0);
-                            s0Var.f2 = new h(b1Var, b2);
+                        if (i3 <= (p ? fg7.s1(i4).l4.e0.f() : fg7.s1(i4).l4.d0.f())) {
+                            s0 s0Var = new s0(b1Var.getContext(), b1Var.H0);
+                            s0Var.b2 = new h(b1Var, b2);
                             s0Var.show();
                             break;
                         } else {
-                            b1.s1(new e31(b1Var.D2, b1Var.J0), b1Var.a);
+                            b1.m1(new p31(b1Var.z2, b1Var.H0), b1Var.a);
                             break;
                         }
                     }
                 } else {
                     a1Var.d(aiComposeTone, true);
-                    b1Var.Q2.O(true);
-                    hl.e3(new a(b1Var, (byte) 3), 150L);
+                    b1Var.M2.O(true);
+                    gl.e3(new a(b1Var, (byte) 3), 150L);
                     break;
                 }
                 break;
             case 1:
                 TL_aicompose.AiComposeTone aiComposeTone2 = (TL_aicompose.AiComposeTone) obj;
-                b1Var.r2.b.add(0, aiComposeTone2);
-                b1Var.w1();
-                new e31(b1Var.D2, b1Var.J0).p(aiComposeTone2.emoji_id, xd6.a0(null, null, 2131754953, aiComposeTone2.title), xd6.M0(2131754954, null)).j();
+                b1Var.n2.b.add(0, aiComposeTone2);
+                b1Var.q1();
+                new p31(b1Var.z2, b1Var.H0).p(aiComposeTone2.emoji_id, ve6.a0(null, null, 2131754953, aiComposeTone2.title), ve6.M0(2131754954, null)).j();
                 break;
             case 2:
                 TL_aicompose.AiComposeTone aiComposeTone3 = (TL_aicompose.AiComposeTone) obj;
                 if (aiComposeTone3 instanceof TL_aicompose.TL_aiComposeTone) {
-                    jc jcVar = b1Var.r2;
+                    ic icVar = b1Var.n2;
                     TL_aicompose.TL_aiComposeTone tL_aiComposeTone = (TL_aicompose.TL_aiComposeTone) aiComposeTone3;
-                    ArrayList arrayList2 = jcVar.b;
+                    ArrayList arrayList2 = icVar.b;
                     while (true) {
                         if (i < arrayList2.size()) {
                             if ((arrayList2.get(i) instanceof TL_aicompose.TL_aiComposeTone) && ((TL_aicompose.TL_aiComposeTone) arrayList2.get(i)).id == tL_aiComposeTone.id) {
                                 arrayList2.set(i, tL_aiComposeTone);
-                                jcVar.c();
+                                icVar.c();
                             } else {
                                 i++;
                             }
                         }
                     }
                 }
-                b1Var.w1();
+                b1Var.q1();
                 break;
             default:
                 int intValue = ((Integer) obj).intValue();
-                a1 a1Var2 = b1Var.t2;
+                a1 a1Var2 = b1Var.p2;
                 if (a1Var2.getSelectedTab() != intValue) {
-                    ni5 ni5Var2 = b1Var.y2;
-                    if (ni5Var2 != null) {
-                        ni5Var2.f(true);
+                    lj5 lj5Var2 = b1Var.u2;
+                    if (lj5Var2 != null) {
+                        lj5Var2.f(true);
                     }
                     a1Var2.c(intValue, true);
-                    b1Var.m1();
-                    b1Var.Q2.O(true);
+                    b1Var.g1();
+                    b1Var.M2.O(true);
                     break;
                 }
                 break;

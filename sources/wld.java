@@ -1,286 +1,134 @@
 // default package
 
 import android.content.Context;
-import android.content.Intent;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-import android.os.Parcel;
-import android.util.Log;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
+import java.lang.ref.ReferenceQueue;
 import java.util.Set;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class wld extends j8d implements IInterface {
-    public static final rg6 i = new rg6("MediaRouterProxy", null);
-    public final qy6 b;
-    public final nd1 c;
-    public final HashMap d;
-    public final end e;
-    public final boolean f;
+public final /* synthetic */ class wld implements wr2, tie, du3 {
+    public final /* synthetic */ byte a;
 
-    public wld(Context context, qy6 qy6Var, nd1 nd1Var, sb4 sb4Var) {
-        super("com.google.android.gms.cast.framework.internal.IMediaRouter", (byte) 4);
-        this.d = new HashMap();
-        this.b = qy6Var;
-        this.c = nd1Var;
-        int i2 = Build.VERSION.SDK_INT;
-        boolean z = false;
-        rg6 rg6Var = i;
-        if (i2 <= 32) {
-            Log.i(rg6Var.a, rg6Var.d("Don't need to set MediaRouterParams for Android S v2 or below", new Object[0]));
-            return;
-        }
-        rg6Var.b("Set up MediaRouterParams based on module flag and CastOptions for Android T or above", new Object[0]);
-        this.e = new end(nd1Var);
-        Intent intent = new Intent(context, (Class<?>) t27.class);
-        intent.setPackage(context.getPackageName());
-        boolean isEmpty = context.getPackageManager().queryBroadcastReceivers(intent, 0).isEmpty();
-        this.f = !isEmpty;
-        if (!isEmpty) {
-            oef.a(qaf.b0);
-        }
-        sb4Var.m(new String[]{"com.google.android.gms.cast.FLAG_OUTPUT_SWITCHER_ENABLED"}).addOnCompleteListener(new ylc(this, nd1Var, z, (byte) 11));
+    public /* synthetic */ wld(byte b) {
+        this.a = b;
     }
 
-    public final void T(wz6 wz6Var) {
-        this.b.getClass();
-        qy6.b();
-        s15 c = qy6.c();
-        c.D = wz6Var;
-        cn3 cn3Var = wz6Var != null ? new cn3((Object) c, (Object) wz6Var, (byte) 6) : null;
-        cn3 cn3Var2 = c.C;
-        if (cn3Var2 != null) {
-            cn3Var2.o();
-        }
-        c.C = cn3Var;
-        if (cn3Var != null) {
-            c.l();
-        }
-    }
-
-    public final void U(iy6 iy6Var, int i2) {
-        Set set = (Set) this.d.get(iy6Var);
-        if (set != null) {
-            Iterator it = set.iterator();
-            while (it.hasNext()) {
-                this.b.a(iy6Var, (jy6) it.next(), i2);
-            }
-        }
-    }
-
-    public final void V(iy6 iy6Var) {
-        Set set = (Set) this.d.get(iy6Var);
-        if (set != null) {
-            Iterator it = set.iterator();
-            while (it.hasNext()) {
-                this.b.h((jy6) it.next());
-            }
-        }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // j8d
-    public final boolean d(int i2, Parcel parcel, Parcel parcel2) {
-        shd shdVar = null;
-        Bundle bundle = null;
-        HashMap hashMap = this.d;
+    public static boolean b(int i, byte[] bArr) {
+        int i2;
         int i3 = 0;
-        qy6 qy6Var = this.b;
-        switch (i2) {
-            case 1:
-                Bundle bundle2 = (Bundle) ppd.a(parcel, Bundle.CREATOR);
-                IBinder readStrongBinder = parcel.readStrongBinder();
-                if (readStrongBinder != null) {
-                    IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.cast.framework.internal.IMediaRouterCallback");
-                    shdVar = queryLocalInterface instanceof shd ? (shd) queryLocalInterface : new shd(readStrongBinder, "com.google.android.gms.cast.framework.internal.IMediaRouterCallback", (byte) 3);
-                }
-                ppd.b(parcel);
-                iy6 b = iy6.b(bundle2);
-                if (b != null) {
-                    if (!hashMap.containsKey(b)) {
-                        hashMap.put(b, new HashSet());
-                    }
-                    ((Set) hashMap.get(b)).add(new xid(shdVar));
-                }
-                parcel2.writeNoException();
-                return true;
-            case 2:
-                Bundle bundle3 = (Bundle) ppd.a(parcel, Bundle.CREATOR);
-                int readInt = parcel.readInt();
-                ppd.b(parcel);
-                iy6 b2 = iy6.b(bundle3);
-                if (b2 != null) {
-                    if (Looper.myLooper() == Looper.getMainLooper()) {
-                        U(b2, readInt);
-                    } else {
-                        new qc9(Looper.getMainLooper(), (byte) 3).post(new jq((Object) this, (Object) b2, readInt, (byte) 6));
-                    }
-                }
-                parcel2.writeNoException();
-                return true;
-            case 3:
-                Bundle bundle4 = (Bundle) ppd.a(parcel, Bundle.CREATOR);
-                ppd.b(parcel);
-                iy6 b3 = iy6.b(bundle4);
-                if (b3 != null) {
-                    if (Looper.myLooper() == Looper.getMainLooper()) {
-                        V(b3);
-                    } else {
-                        new qc9(Looper.getMainLooper(), (byte) 3).post(new zt4((Object) this, (Object) b3, (byte) 19));
-                    }
-                }
-                parcel2.writeNoException();
-                return true;
-            case 4:
-                Bundle bundle5 = (Bundle) ppd.a(parcel, Bundle.CREATOR);
-                int readInt2 = parcel.readInt();
-                ppd.b(parcel);
-                iy6 b4 = iy6.b(bundle5);
-                if (b4 != null) {
-                    qy6Var.getClass();
-                    qy6.b();
-                    s15 c = qy6.c();
-                    ArrayList arrayList = c.j;
-                    if (!b4.d()) {
-                        if ((readInt2 & 2) != 0 || !c.p) {
-                            sy6 sy6Var = c.u;
-                            Object[] objArr = sy6Var != null && sy6Var.c && c.f();
-                            int size = arrayList.size();
-                            for (int i4 = 0; i4 < size; i4++) {
-                                oy6 oy6Var = (oy6) arrayList.get(i4);
-                                if (((readInt2 & 1) != 0 && oy6Var.d()) || ((objArr != false && !oy6Var.d() && oy6Var.c() != c.r) || !oy6Var.h(b4))) {
+        while (true) {
+            if (i3 >= i) {
+                break;
+            }
+            if (bArr[i3] >= 0) {
+                i3++;
+            } else {
+                while (i3 < i) {
+                    int i4 = i3 + 1;
+                    i2 = bArr[i3];
+                    if (i2 < 0) {
+                        if (i2 >= -32) {
+                            if (i2 >= -16) {
+                                if (i4 < i - 2) {
+                                    int i5 = i3 + 2;
+                                    int i6 = bArr[i4];
+                                    if (i6 <= -65) {
+                                        if ((((i6 + nr7.w1) + (i2 << 28)) >> 30) == 0) {
+                                            int i7 = i3 + 3;
+                                            if (bArr[i5] <= 65471) {
+                                                i3 += 4;
+                                                if (bArr[i7] > 65471) {
+                                                }
+                                            }
+                                        }
+                                    }
+                                    i2 = -1;
+                                    break;
+                                }
+                                i2 = prf.a(bArr, i4, i);
+                                break;
+                            }
+                            if (i4 < i - 1) {
+                                int i8 = i3 + 2;
+                                char c = bArr[i4];
+                                if (c <= 65471 && ((i2 != -32 || c >= 65440) && (i2 != -19 || c < 65440))) {
+                                    i3 += 3;
+                                    if (bArr[i8] > 65471) {
+                                    }
+                                }
+                                i2 = -1;
+                                break;
+                            }
+                            i2 = prf.a(bArr, i4, i);
+                            break;
+                        }
+                        if (i4 < i) {
+                            if (i2 >= -62) {
+                                i3 += 2;
+                                if (bArr[i4] > 65471) {
                                 }
                             }
+                            i2 = -1;
+                            break;
                         }
-                        i3 = 1;
+                        break;
                     }
+                    i3 = i4;
                 }
-                parcel2.writeNoException();
-                parcel2.writeInt(i3);
-                return true;
-            case 5:
-                String readString = parcel.readString();
-                ppd.b(parcel);
-                rg6 rg6Var = i;
-                rg6Var.b("select route with routeId = %s", readString);
-                qy6Var.getClass();
-                qy6.b();
-                ArrayList arrayList2 = qy6.c().j;
-                int size2 = arrayList2.size();
-                int i5 = 0;
-                while (true) {
-                    if (i5 < size2) {
-                        Object obj = arrayList2.get(i5);
-                        i5++;
-                        oy6 oy6Var2 = (oy6) obj;
-                        if (oy6Var2.c.equals(readString)) {
-                            rg6Var.b("media route is found and selected", new Object[0]);
-                            qy6.b();
-                            qy6.c().i(oy6Var2, 3);
-                        }
-                    }
-                }
-                parcel2.writeNoException();
-                return true;
-            case 6:
-                qy6Var.getClass();
-                qy6.b();
-                oy6 oy6Var3 = qy6.c().v;
-                if (oy6Var3 == null) {
-                    llb.g("There is no default route.  The media router has not yet been fully initialized.");
-                    return false;
-                }
-                qy6.b();
-                qy6.c().i(oy6Var3, 3);
-                parcel2.writeNoException();
-                return true;
-            case 7:
-                qy6Var.getClass();
-                qy6.b();
-                oy6 oy6Var4 = qy6.c().v;
-                if (oy6Var4 == null) {
-                    llb.g("There is no default route.  The media router has not yet been fully initialized.");
-                    return false;
-                }
-                boolean equals = qy6.f().c.equals(oy6Var4.c);
-                parcel2.writeNoException();
-                int i6 = ppd.a;
-                parcel2.writeInt(equals ? 1 : 0);
-                return true;
-            case 8:
-                String readString2 = parcel.readString();
-                ppd.b(parcel);
-                qy6Var.getClass();
-                qy6.b();
-                ArrayList arrayList3 = qy6.c().j;
-                int size3 = arrayList3.size();
-                int i7 = 0;
-                while (true) {
-                    if (i7 < size3) {
-                        Object obj2 = arrayList3.get(i7);
-                        i7++;
-                        oy6 oy6Var5 = (oy6) obj2;
-                        if (oy6Var5.c.equals(readString2)) {
-                            bundle = oy6Var5.s;
-                        }
-                    }
-                }
-                parcel2.writeNoException();
-                if (bundle == null) {
-                    parcel2.writeInt(0);
-                    return true;
-                }
-                parcel2.writeInt(1);
-                bundle.writeToParcel(parcel2, 1);
-                return true;
-            case 9:
-                qy6Var.getClass();
-                String str = qy6.f().c;
-                parcel2.writeNoException();
-                parcel2.writeString(str);
-                return true;
-            case 10:
-                parcel2.writeNoException();
-                parcel2.writeInt(12451000);
-                return true;
-            case 11:
-                Iterator it = hashMap.values().iterator();
-                while (it.hasNext()) {
-                    Iterator it2 = ((Set) it.next()).iterator();
-                    while (it2.hasNext()) {
-                        qy6Var.h((jy6) it2.next());
-                    }
-                }
-                hashMap.clear();
-                parcel2.writeNoException();
-                return true;
-            case 12:
-                qy6Var.getClass();
-                qy6.b();
-                oy6 oy6Var6 = qy6.c().w;
-                if (oy6Var6 != null && qy6.f().c.equals(oy6Var6.c)) {
-                    i3 = 1;
-                }
-                parcel2.writeNoException();
-                int i8 = ppd.a;
-                parcel2.writeInt(i3);
-                return true;
-            case 13:
-                int readInt3 = parcel.readInt();
-                ppd.b(parcel);
-                qy6Var.getClass();
-                qy6.j(readInt3);
-                parcel2.writeNoException();
-                return true;
-            default:
-                return false;
+            }
         }
+        i2 = 0;
+        return i2 == 0;
+    }
+
+    @Override // wr2
+    public final Object X(dn2 dn2Var) {
+        switch (this.a) {
+            case 0:
+                return new xj7();
+            default:
+                rj2 rj2Var = new rj2();
+                rv rvVar = new rv((byte) 15);
+                ReferenceQueue referenceQueue = rj2Var.a;
+                Set set = rj2Var.b;
+                set.add(new sxd(rj2Var, referenceQueue, set, rvVar));
+                Thread thread = new Thread(new dwd(referenceQueue, set, (byte) 16), "MlKitCleaner");
+                thread.setDaemon(true);
+                thread.start();
+                return rj2Var;
+        }
+    }
+
+    @Override // du3
+    public final bd0 a(Context context, String str, cu3 cu3Var) {
+        bd0 bd0Var = new bd0();
+        bd0Var.a = cu3Var.b(context, str);
+        int i = 1;
+        int a = cu3Var.a(context, str, true);
+        bd0Var.b = a;
+        int i2 = bd0Var.a;
+        if (i2 == 0) {
+            i2 = 0;
+            if (a == 0) {
+                i = 0;
+                bd0Var.c = i;
+                return bd0Var;
+            }
+        }
+        if (a < i2) {
+            i = -1;
+        }
+        bd0Var.c = i;
+        return bd0Var;
+    }
+
+    @Override // tie
+    public final dle zzb(Class cls) {
+        throw new IllegalStateException("This should never be called.");
+    }
+
+    @Override // tie
+    public final boolean zzc(Class cls) {
+        return false;
     }
 }

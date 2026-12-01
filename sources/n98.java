@@ -1,15 +1,54 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class n98 extends i97 {
-    @Override // org.telegram.ui.ActionBar.e
-    public final trb getResourceProvider() {
-        return new j63();
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final class n98 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xa8 b;
+
+    public /* synthetic */ n98(xa8 xa8Var, byte b) {
+        this.a = b;
+        this.b = xa8Var;
     }
 
-    @Override // i97, org.telegram.ui.ActionBar.e
-    public final boolean isLightStatusBar() {
-        return false;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        r98 r98Var;
+        Runnable runnable;
+        byte b = this.a;
+        xa8 xa8Var = this.b;
+        switch (b) {
+            case 0:
+                xa8Var.j3 = 0.0f;
+                xa8Var.h3.setAlpha(1.0f);
+                xa8Var.h3.setVisibility(8);
+                xa8Var.h3.k();
+                break;
+            default:
+                super.onAnimationEnd(animator);
+                xa8Var.D2.e();
+                xa8Var.x2 = xa8Var.e2;
+                p98 p98Var = xa8Var.R1;
+                if (p98Var != null && (runnable = p98Var.x) != null) {
+                    runnable.run();
+                    p98Var.x = null;
+                }
+                if (xa8Var.A1 && !xa8Var.l2) {
+                    nhb nhbVar = ((ehb) xa8Var.G1).d;
+                    if (nhbVar.y) {
+                        nhbVar.y = false;
+                        nhbVar.U();
+                    }
+                }
+                if (!xa8Var.l2 && (r98Var = xa8Var.T2) != null) {
+                    r98Var.setVisibility(8);
+                }
+                xa8Var.L2 = true;
+                xa8Var.invalidate();
+                break;
+        }
     }
 }

@@ -5,7 +5,7 @@ import android.animation.AnimatorListenerAdapter;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
 public final class g extends AnimatorListenerAdapter {
     public final /* synthetic */ int a;
@@ -31,17 +31,17 @@ public final class g extends AnimatorListenerAdapter {
             oVar.i0.i();
             oVar.b1.a(oVar.v0[0].getBackgroundColor(), true);
             oVar.c1.a(oVar.v0[1].getBackgroundColor(), true);
-            sw swVar = oVar.L;
-            if (swVar != null) {
-                swVar.z();
+            rw rwVar = oVar.L;
+            if (rwVar != null) {
+                rwVar.z();
             }
             for (int size = arrayList.size() - 1; size > this.a; size--) {
                 arrayList2.add(arrayList.remove(size));
             }
             oVar.Q0.Q(oVar.v0[0].b);
-            ypb ypbVar = oVar.Q0;
-            ypbVar.z0 = oVar.v0[0].d;
-            ypbVar.e(true);
+            erb erbVar = oVar.Q0;
+            erbVar.z0 = oVar.v0[0].d;
+            erbVar.e(true);
             oVar.g0(false);
             oVar.d0();
             oVar.v0[1].a();
@@ -51,11 +51,11 @@ public final class g extends AnimatorListenerAdapter {
             while (i < size2) {
                 Object obj = arrayList2.get(i);
                 i++;
-                if (obj instanceof zv) {
-                    ((zv) obj).a();
+                if (obj instanceof yv) {
+                    ((yv) obj).a();
                 }
                 if (obj instanceof TLRPC.WebPage) {
-                    g2d.o((TLRPC.WebPage) obj);
+                    j3d.o((TLRPC.WebPage) obj);
                 }
             }
         } else {

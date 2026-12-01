@@ -1,18 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public abstract class p89 extends Exception {
-    public static final boolean a;
-    public static final StackTraceElement[] b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class p89 extends ja {
+    public final m99 c;
 
-    static {
-        a = System.getProperty("surefire.test.class.path") != null;
-        b = new StackTraceElement[0];
+    public p89(int i, m99 m99Var) {
+        super(i, false);
+        this.c = m99Var;
     }
 
-    @Override // java.lang.Throwable
-    public final synchronized Throwable fillInStackTrace() {
-        return null;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && p89.class == obj.getClass()) {
+            p89 p89Var = (p89) obj;
+            int i = this.a;
+            int i2 = p89Var.a;
+            if (i == i2 && (i == 0 || i == 3)) {
+                m99 m99Var = this.c;
+                return m99Var != null && m99Var.equals(p89Var.c);
+            }
+            if (i == i2) {
+                return true;
+            }
+        }
+        return false;
     }
 }

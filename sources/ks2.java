@@ -1,70 +1,135 @@
 // default package
 
-import android.content.SharedPreferences;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class ks2 extends is2 {
-    public final float d;
-    public final int e;
-    public volatile float f;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class ks2 extends vw3 {
+    public static final Paint i = new Paint(2);
+    public static final Rect j = new Rect();
+    public ls2 c;
+    public ls2 d;
+    public lm e;
+    public lm f;
+    public ls2 g;
+    public ls2 h;
 
-    public ks2(String str, int i, float f) {
-        super(str);
-        this.d = f;
-        this.e = i;
-        this.f = f;
-    }
-
-    @Override // is2
-    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
-        if (!(jSONValue instanceof TLRPC.TL_jsonNumber)) {
-            return false;
-        }
-        float f = (float) ((TLRPC.TL_jsonNumber) jSONValue).value;
-        if (Float.isNaN(f) || Float.isInfinite(f)) {
-            return false;
-        }
-        float max = Math.max(-3.4028235E38f, Math.min(Float.MAX_VALUE, f));
-        if (max == this.f) {
-            return false;
-        }
-        this.f = max;
-        editor.putFloat(e(), max);
-        return true;
-    }
-
-    @Override // is2
-    public final boolean c(SharedPreferences.Editor editor) {
-        if (this.e != 2) {
-            return false;
-        }
-        float f = this.f;
-        float f2 = this.d;
-        if (f == f2) {
-            return false;
-        }
-        this.f = f2;
-        editor.remove(e());
-        return true;
-    }
-
-    @Override // is2
-    public final void d(SharedPreferences sharedPreferences) {
-        try {
-            this.f = Math.max(-3.4028235E38f, Math.min(Float.MAX_VALUE, sharedPreferences.getFloat(e(), this.d)));
-        } catch (ClassCastException e) {
-            ed4.g(e, true);
-            this.f = this.d;
+    public static void c(Canvas canvas, ls2 ls2Var, Rect rect, float f) {
+        int i2;
+        Bitmap bitmap = (Bitmap) ls2.e.get(ls2Var.c);
+        if (bitmap != null) {
+            Paint paint = ls2Var.d ? ms2.b : i;
+            if (f < 1.0f) {
+                i2 = paint.getAlpha();
+                paint.setAlpha((int) (i2 * f));
+            } else {
+                i2 = nr7.d4;
+            }
+            canvas.drawBitmap(bitmap, (Rect) null, rect, paint);
+            if (f < 1.0f) {
+                paint.setAlpha(i2);
+            }
         }
     }
 
-    public final float f() {
-        return this.f;
+    @Override // vw3
+    public final boolean a() {
+        ls2 ls2Var = this.c;
+        SparseArray sparseArray = ls2.e;
+        return sparseArray.indexOfKey(ls2Var.c) >= 0 && sparseArray.indexOfKey(this.d.c) >= 0;
     }
 
-    public final String toString() {
-        return this.a + "=" + this.f;
+    @Override // vw3
+    public final void b() {
+        if (a()) {
+            return;
+        }
+        this.c.a();
+        this.d.a();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds;
+        if (!a()) {
+            b();
+            Paint paint = zw3.d;
+            paint.setColor(this.b);
+            Rect bounds2 = getBounds();
+            canvas.drawCircle(bounds2.centerX(), bounds2.centerY(), bounds2.width() * 0.4f, paint);
+            return;
+        }
+        if (this.a) {
+            Rect bounds3 = getBounds();
+            int centerX = bounds3.centerX();
+            int centerY = bounds3.centerY();
+            boolean z = this.a;
+            int i2 = z ? zw3.c : zw3.b;
+            bounds = j;
+            bounds.left = centerX - (i2 / 2);
+            bounds.right = ((z ? zw3.c : zw3.b) / 2) + centerX;
+            bounds.top = centerY - ((z ? zw3.c : zw3.b) / 2);
+            bounds.bottom = ((z ? zw3.c : zw3.b) / 2) + centerY;
+        } else {
+            bounds = getBounds();
+        }
+        Rect rect = bounds;
+        if (canvas.quickReject(rect.left, rect.top, rect.right, rect.bottom, Canvas.EdgeType.AA)) {
+            return;
+        }
+        byte b = 15;
+        if (this.g != null) {
+            lm lmVar = this.e;
+            if (lmVar == null) {
+                lm lmVar2 = new lm(0.0f, new od2(this, b), 0L, 320L, q53.g);
+                this.e = lmVar2;
+                lmVar = lmVar2;
+            }
+            float e = lmVar.e(false, 1.0f);
+            c(canvas, this.g, rect, Math.min(1.0f, e * 1.5f));
+            c(canvas, this.c, rect, 1.0f - e);
+            if (e >= 1.0f) {
+                this.c = this.g;
+                this.g = null;
+            }
+        } else {
+            c(canvas, this.c, rect, 1.0f);
+        }
+        if (this.h == null) {
+            c(canvas, this.d, rect, 1.0f);
+            return;
+        }
+        lm lmVar3 = this.f;
+        if (lmVar3 == null) {
+            lm lmVar4 = new lm(0.0f, new od2(this, b), 0L, 320L, q53.g);
+            this.f = lmVar4;
+            lmVar3 = lmVar4;
+        }
+        float e2 = lmVar3.e(false, 1.0f);
+        c(canvas, this.h, rect, Math.min(1.0f, 1.5f * e2));
+        c(canvas, this.d, rect, 1.0f - e2);
+        if (e2 >= 1.0f) {
+            this.d = this.h;
+            this.h = null;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i2) {
+        i.setAlpha(i2);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

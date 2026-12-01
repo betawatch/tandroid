@@ -1,61 +1,85 @@
 // default package
 
-import android.content.SharedPreferences;
-import org.telegram.ui.Dictation.DictationAsr;
+import android.content.Context;
+import android.widget.TextView;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class qm1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ jr7 e;
 
-    public /* synthetic */ qm1(boolean[] zArr, byte b) {
-        this.a = b;
-        this.b = zArr;
+    public /* synthetic */ qm1(ov1 ov1Var, long j, boolean z, boolean z2) {
+        this.a = (byte) 0;
+        this.e = ov1Var;
+        this.d = j;
+        this.b = z;
+        this.c = z2;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        boolean[] zArr = this.b;
+        int i = 2131751871;
+        long j = this.d;
+        boolean z = this.c;
+        boolean z2 = this.b;
+        jr7 jr7Var = this.e;
         switch (b) {
             case 0:
-                zArr[0] = true;
+                ((ov1) jr7Var).b9(j, z2, z);
                 break;
             case 1:
-                an3[] an3VarArr = DictationAsr.a;
-                zArr[0] = true;
+                ap2 ap2Var = (ap2) jr7Var;
+                String M0 = ve6.M0(2131751872, null);
+                if (z2) {
+                    i = 2131751874;
+                } else if (z) {
+                    i = 2131751873;
+                }
+                ij.s0(ap2Var, M0, ve6.M0(i, null), ve6.M0(2131746040, null), true, new uo2(ap2Var, j, (byte) 0));
                 break;
             case 2:
-                an3[] an3VarArr2 = DictationAsr.a;
-                zArr[0] = true;
-                break;
-            case 3:
-                zArr[0] = true;
-                break;
-            case 4:
-                zArr[0] = true;
-                break;
-            case 5:
-                zArr[0] = true;
-                break;
-            case 6:
-                zArr[0] = true;
-                break;
-            case 7:
-                zArr[0] = true;
-                break;
-            case 8:
-                if (!zArr[0]) {
-                    SharedPreferences e1 = ef7.e1();
-                    e1.edit().putInt("showchattagsinfo", e1.getInt("showchattagsinfo", 3) - 1).apply();
-                    zArr[0] = true;
+                aq2 aq2Var = (aq2) jr7Var;
+                Context context = aq2Var.getContext();
+                ysb ysbVar = aq2Var.H0;
+                String M02 = ve6.M0(2131751872, null);
+                if (z2) {
+                    i = 2131751874;
+                } else if (z) {
+                    i = 2131751873;
+                }
+                hd M = ij.M(context, ysbVar, M02, ve6.M0(i, null), ve6.M0(2131746040, null), new ht((Object) aq2Var, j, (byte) 10));
+                M.show();
+                TextView textView = (TextView) M.c(-1);
+                if (textView != null) {
+                    aub.X(textView, ctb.q7, null);
                     break;
                 }
                 break;
             default:
-                zArr[0] = true;
+                fg7 fg7Var = (fg7) jr7Var;
+                ArrayList arrayList = z2 ? fg7Var.m0 : fg7Var.l0;
+                if (!z) {
+                    arrayList.remove(Long.valueOf(j));
+                    break;
+                } else if (!arrayList.contains(Long.valueOf(j))) {
+                    arrayList.add(Long.valueOf(j));
+                    break;
+                }
                 break;
         }
+    }
+
+    public /* synthetic */ qm1(jr7 jr7Var, boolean z, boolean z2, long j, byte b) {
+        this.a = b;
+        this.e = jr7Var;
+        this.b = z;
+        this.c = z2;
+        this.d = j;
     }
 }

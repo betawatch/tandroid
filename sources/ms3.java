@@ -1,19 +1,59 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class ms3 {
-    public final String a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final long e;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
 
-    public ms3(String str, int i, int i2, int i3, long j) {
-        this.a = str;
-        this.c = i;
-        this.b = i2;
-        this.d = i3;
-        this.e = j;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class ms3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ns3 b;
+
+    public /* synthetic */ ms3(ns3 ns3Var, byte b) {
+        this.a = b;
+        this.b = ns3Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ns3 ns3Var = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    int i = ns3Var.x + 0;
+                    Bitmap bitmap = ns3Var.b;
+                    if (bitmap == null || bitmap.getWidth() != ns3Var.y || ns3Var.b.getHeight() != i) {
+                        Bitmap bitmap2 = ns3Var.b;
+                        if (bitmap2 != null) {
+                            bitmap2.recycle();
+                        }
+                        ns3Var.b = Bitmap.createBitmap(ns3Var.y, i, Bitmap.Config.ARGB_8888);
+                        ns3Var.c = new Canvas(ns3Var.b);
+                    }
+                    ns3Var.b.eraseColor(0);
+                    ns3Var.c.save();
+                    ns3Var.c.translate(0.0f, 0);
+                    ns3Var.c(ns3Var.c);
+                    ns3Var.c.restore();
+                    ns3Var.b.prepareToDraw();
+                } catch (Exception e) {
+                    ae4.g(e, true);
+                    ns3Var.F = true;
+                }
+                gl.d3(ns3Var.I);
+                break;
+            default:
+                ns3Var.f = false;
+                ns3Var.g();
+                if (!ns3Var.a) {
+                    ns3Var.j();
+                    break;
+                } else if (ns3Var.w == ns3Var.K) {
+                    ns3Var.H = true;
+                    break;
+                }
+                break;
+        }
     }
 }

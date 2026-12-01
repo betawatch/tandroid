@@ -1,32 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class a60 implements cu7 {
+public final class a60 implements gv7 {
     public static final a60 a = new a60();
-    public static final ub4 b = ub4.c("arch");
-    public static final ub4 c = ub4.c("model");
-    public static final ub4 d = ub4.c("cores");
-    public static final ub4 e = ub4.c("ram");
-    public static final ub4 f = ub4.c("diskSpace");
-    public static final ub4 g = ub4.c("simulator");
-    public static final ub4 h = ub4.c("state");
-    public static final ub4 i = ub4.c("manufacturer");
-    public static final ub4 j = ub4.c("modelClass");
+    public static final qc4 b = qc4.c("arch");
+    public static final qc4 c = qc4.c("libraryName");
+    public static final qc4 d = qc4.c("buildId");
 
-    @Override // x34
+    @Override // u44
     public final void a(Object obj, Object obj2) {
-        uz2 uz2Var = (uz2) obj;
-        du7 du7Var = (du7) obj2;
-        du7Var.e(b, ((r80) uz2Var).a);
-        r80 r80Var = (r80) uz2Var;
-        du7Var.a(c, r80Var.b);
-        du7Var.e(d, r80Var.c);
-        du7Var.g(e, r80Var.d);
-        du7Var.g(f, r80Var.e);
-        du7Var.d(g, r80Var.f);
-        du7Var.e(h, r80Var.g);
-        du7Var.a(i, r80Var.h);
-        du7Var.a(j, r80Var.i);
+        e03 e03Var = (e03) obj;
+        hv7 hv7Var = (hv7) obj2;
+        hv7Var.a(b, ((q80) e03Var).a);
+        q80 q80Var = (q80) e03Var;
+        hv7Var.a(c, q80Var.b);
+        hv7Var.a(d, q80Var.c);
     }
 }

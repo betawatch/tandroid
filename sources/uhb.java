@@ -1,68 +1,75 @@
 // default package
 
-import android.os.SystemClock;
-import j$.util.Objects;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class uhb {
+public final class uhb implements Comparable, Parcelable {
+    public static final Parcelable.Creator<uhb> CREATOR = new q07((byte) 20);
+    public static final String d;
+    public static final String e;
+    public static final String f;
     public final int a;
-    public Object b;
-    public int c;
-    public int d;
-    public boolean e;
-    public long f;
-    public final /* synthetic */ q90 g;
+    public final int b;
+    public final int c;
 
-    public uhb(q90 q90Var, int i) {
-        this.g = q90Var;
-        this.a = i;
+    static {
+        String str = jhc.a;
+        d = "0";
+        e = "1";
+        f = "2";
     }
 
-    public final void a() {
-        long duration;
-        q90 q90Var = this.g;
-        uvb uvbVar = (uvb) q90Var.e;
-        ukb ukbVar = (ukb) q90Var.f;
-        d74 d74Var = (d74) q90Var.a;
-        xvb y0 = d74Var.y0();
-        Object l = y0.p() ? null : y0.l(d74Var.A());
-        int k0 = d74Var.k0();
-        int L = d74Var.L();
-        long k = d74Var.k();
-        if (l == null || k0 != -1) {
-            duration = k0 != -1 ? d74Var.getDuration() : -9223372036854775807L;
-        } else {
-            y0.g(l, uvbVar);
-            k -= egc.i0(uvbVar.e);
-            duration = egc.i0(uvbVar.d);
+    public uhb(Parcel parcel) {
+        this.a = parcel.readInt();
+        this.b = parcel.readInt();
+        this.c = parcel.readInt();
+    }
+
+    @Override // java.lang.Comparable
+    public final int compareTo(Object obj) {
+        uhb uhbVar = (uhb) obj;
+        int i = this.a - uhbVar.a;
+        return (i == 0 && (i = this.b - uhbVar.b) == 0) ? this.c - uhbVar.c : i;
+    }
+
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        boolean i = d74Var.i();
-        if (!i || duration == -9223372036854775807L || k < duration) {
-            ukbVar.g(3);
-            if (i && duration != -9223372036854775807L) {
-                ukbVar.a.sendEmptyMessageDelayed(3, (int) Math.ceil((duration - k) / d74Var.f().a));
+        if (obj != null && uhb.class == obj.getClass()) {
+            uhb uhbVar = (uhb) obj;
+            if (this.a == uhbVar.a && this.b == uhbVar.b && this.c == uhbVar.c) {
+                return true;
             }
-            this.e = false;
-            return;
         }
-        ((skb) q90Var.d).getClass();
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        boolean z = this.e;
-        int i2 = this.a;
-        if (z && Objects.equals(l, this.b) && k0 == this.c && L == this.d) {
-            if (elapsedRealtime - this.f >= i2) {
-                ((y64) q90Var.c).a.t1(new p64(2, new whb(3, i2), 1003));
-                return;
-            }
-            return;
-        }
-        this.e = true;
-        this.f = elapsedRealtime;
-        this.b = l;
-        this.c = k0;
-        this.d = L;
-        ukbVar.g(3);
-        ukbVar.a.sendEmptyMessageDelayed(3, i2);
+        return false;
+    }
+
+    public final int hashCode() {
+        return (((this.a * 31) + this.b) * 31) + this.c;
+    }
+
+    public final String toString() {
+        return this.a + "." + this.b + "." + this.c;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeInt(this.a);
+        parcel.writeInt(this.b);
+        parcel.writeInt(this.c);
+    }
+
+    public uhb(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
     }
 }

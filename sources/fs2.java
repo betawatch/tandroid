@@ -1,84 +1,98 @@
 // default package
 
-import android.view.View;
+import android.os.Handler;
 import java.util.HashMap;
+import java.util.Iterator;
+import java.util.concurrent.CopyOnWriteArrayList;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class fs2 {
-    public int a = 1;
-    public Object b;
-    public Object c;
+public abstract class fs2 extends ch0 {
+    public final HashMap i = new HashMap();
+    public Handler j;
 
-    public abstract int a(View view);
-
-    public abstract int b(View view);
-
-    public abstract int c(View view);
-
-    public abstract int d(View view);
-
-    public abstract int e();
-
-    public abstract int f();
-
-    public abstract int g();
-
-    public abstract int h();
-
-    public abstract int i();
-
-    public abstract int j();
-
-    public abstract int k();
-
-    public abstract int l(View view);
-
-    public abstract int m(View view);
-
-    public final void n() {
-        this.a = 2;
-    }
-
-    public final void o(String str) {
-        this.b = str;
-    }
-
-    public abstract void p(int i);
-
-    public final void q(ts2 ts2Var, is2 is2Var) {
-        String str = (String) this.c;
-        if (str != null && !str.isEmpty()) {
-            is2Var.b = (String) this.c;
-        }
-        HashMap hashMap = ts2Var.a;
-        String str2 = is2Var.a;
-        if (hashMap.containsKey(str2)) {
-            llb.g(b00.i("Config key registered twice: ", str2));
-        } else if (ts2Var.b.add(is2Var.e())) {
-            hashMap.put(str2, is2Var);
-        } else {
-            d85.n(is2Var.e(), "Config storage key used twice: ");
+    @Override // ch0
+    public final void e() {
+        for (es2 es2Var : this.i.values()) {
+            es2Var.a.d(es2Var.b);
         }
     }
 
-    public final void r(boolean z, Number number) {
-        if (z) {
-            return;
+    @Override // ch0
+    public final void g() {
+        for (es2 es2Var : this.i.values()) {
+            es2Var.a.f(es2Var.b);
         }
-        throw new IllegalStateException("Config key " + s() + ": default " + number + " is outside its range");
     }
 
-    public final String s() {
-        String str = (String) this.b;
-        if (str != null && !str.isEmpty()) {
-            return (String) this.b;
+    @Override // ch0
+    public void k() {
+        Iterator it = this.i.values().iterator();
+        while (it.hasNext()) {
+            ((es2) it.next()).a.k();
         }
-        llb.g("Config key without a name");
-        return null;
     }
 
-    public final void t(String str) {
-        this.c = str;
+    @Override // ch0
+    public void q() {
+        HashMap hashMap = this.i;
+        for (es2 es2Var : hashMap.values()) {
+            ch0 ch0Var = es2Var.a;
+            ds2 ds2Var = es2Var.c;
+            ch0Var.p(es2Var.b);
+            ch0Var.s(ds2Var);
+            ch0Var.r(ds2Var);
+        }
+        hashMap.clear();
+    }
+
+    public abstract z27 u(Integer num, z27 z27Var);
+
+    public abstract void x(Integer num, ch0 ch0Var, cxb cxbVar);
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r1v2, types: [a37, cs2] */
+    public final void y(final Integer num, ch0 ch0Var) {
+        HashMap hashMap = this.i;
+        x1f.f(!hashMap.containsKey(num));
+        ?? r1 = new a37() { // from class: cs2
+            @Override // a37
+            public final void a(ch0 ch0Var2, cxb cxbVar) {
+                fs2.this.x(num, ch0Var2, cxbVar);
+            }
+        };
+        ds2 ds2Var = new ds2(this, num);
+        hashMap.put(num, new es2(ch0Var, r1, ds2Var));
+        Handler handler = this.j;
+        handler.getClass();
+        ch0Var.getClass();
+        CopyOnWriteArrayList copyOnWriteArrayList = (CopyOnWriteArrayList) ch0Var.c.d;
+        c37 c37Var = new c37();
+        c37Var.a = handler;
+        c37Var.b = ds2Var;
+        copyOnWriteArrayList.add(c37Var);
+        Handler handler2 = this.j;
+        handler2.getClass();
+        CopyOnWriteArrayList copyOnWriteArrayList2 = ch0Var.d.c;
+        ts3 ts3Var = new ts3();
+        ts3Var.a = handler2;
+        ts3Var.b = ds2Var;
+        copyOnWriteArrayList2.add(ts3Var);
+        wk8 wk8Var = this.g;
+        wk8Var.getClass();
+        rb3 rb3Var = this.h;
+        rb3Var.getClass();
+        ch0Var.l(r1, wk8Var, rb3Var);
+        if (this.b.isEmpty()) {
+            ch0Var.d(r1);
+        }
+    }
+
+    public long v(long j, Integer num) {
+        return j;
+    }
+
+    public int w(int i, Integer num) {
+        return i;
     }
 }

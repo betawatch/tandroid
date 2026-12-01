@@ -1,46 +1,67 @@
 // default package
 
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import android.content.Context;
+import android.text.InputFilter;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public abstract class g54 {
-    public static final Pattern a = Pattern.compile("[\\\\&]");
-    public static final Pattern b = Pattern.compile("\\\\[!\"#$%&'()*+,./:;<=>?@\\[\\\\\\]^_`{|}~-]|&(?:#x[a-f0-9]{1,6}|#[0-9]{1,7}|[a-z][a-z0-9]{1,31});", 2);
-    public static final Pattern c;
-    public static final jfe d;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class g54 extends LinearLayout {
+    public final gv3 a;
+    public final TextView b;
+    public f54 c;
 
-    static {
-        Pattern.compile("(%[a-fA-F0-9]{0,2}|[^:/?#@!$&'()*+,;=a-zA-Z0-9\\-._~])");
-        c = Pattern.compile("[ \t\r\n]+");
-        d = new jfe();
+    public g54(Context context, ysb ysbVar) {
+        super(context);
+        setOrientation(0);
+        gv3 gv3Var = new gv3(context, ysbVar);
+        this.a = gv3Var;
+        gv3Var.setLines(1);
+        gv3Var.setSingleLine(true);
+        InputFilter[] inputFilterArr = {new e54(this)};
+        gv3Var.setInputType(TLObject.FLAG_14);
+        gv3Var.setFilters(inputFilterArr);
+        gv3Var.setTextSize(1, 16.0f);
+        aub.X(gv3Var, ctb.Le, ysbVar);
+        aub.G(gv3Var, ctb.Yc, ysbVar);
+        aub.C(gv3Var, ctb.lg, ysbVar);
+        int i = ctb.Me;
+        aub.l(gv3Var, 34, i, ysbVar);
+        aub.D(gv3Var, i, ysbVar);
+        aub.l(gv3Var, 30, ctb.Ne, ysbVar);
+        aub.l(gv3Var, 36, ctb.mg, ysbVar);
+        gv3Var.setBackground(null);
+        gv3Var.setHint(ve6.M0(2131753462, null));
+        gv3Var.addTextChangedListener(new b7(this, (byte) 22));
+        gv3Var.setImeOptions(6);
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setTextSize(1, 16.0f);
+        aub.X(textView, ctb.j5, ysbVar);
+        if (!ve6.a0) {
+            addView(textView, uxe.t(-2, -2, 16, 20, 0, 0, 0));
+            addView(gv3Var, uxe.t(-1, -2, 16, 36, 0, 20, 0));
+        } else {
+            LinearLayout.LayoutParams t = uxe.t(-1, -2, 16, 20, 0, 36, 0);
+            t.weight = 1.0f;
+            addView(gv3Var, t);
+            addView(textView, uxe.t(-2, -2, 16, 0, 0, 20, 0));
+        }
     }
 
-    public static String a(String str) {
-        if (!a.matcher(str).find()) {
-            return str;
-        }
-        Matcher matcher = b.matcher(str);
-        if (!matcher.find()) {
-            return str;
-        }
-        StringBuilder sb = new StringBuilder(str.length() + 16);
-        int i = 0;
-        do {
-            sb.append((CharSequence) str, i, matcher.start());
-            String group = matcher.group();
-            d.getClass();
-            if (group.charAt(0) == '\\') {
-                sb.append((CharSequence) group, 1, group.length());
-            } else {
-                sb.append(gk5.a(group));
-            }
-            i = matcher.end();
-        } while (matcher.find());
-        if (i != str.length()) {
-            sb.append((CharSequence) str, i, str.length());
-        }
-        return sb.toString();
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(50.0f), TLObject.FLAG_30));
+    }
+
+    public void setAfterTextChangedListener(f54 f54Var) {
+        this.c = f54Var;
+    }
+
+    public void setCount(int i) {
+        this.b.setText(String.valueOf(i));
     }
 }

@@ -1,37 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
 public abstract class a5f {
-    public static boolean a(String str) {
-        if (str == null || str.length() == 0) {
-            return false;
+    public static String a(String str, String str2) {
+        int length = str.length() - str2.length();
+        if (length < 0 || length > 1) {
+            ue6.j("Invalid input received");
+            return null;
         }
-        int length = str.length();
-        for (int i = 0; i < length; i++) {
-            char charAt = str.charAt(i);
-            if (charAt != '\t' && charAt != ' ' && charAt != '\"' && charAt != ',' && charAt != '/' && charAt != '{' && charAt != '}' && charAt != '(' && charAt != ')') {
-                switch (charAt) {
-                    case lq7.u0 /* 58 */:
-                    case lq7.v0 /* 59 */:
-                    case lq7.w0 /* 60 */:
-                    case lq7.x0 /* 61 */:
-                    case lq7.y0 /* 62 */:
-                    case lq7.z0 /* 63 */:
-                    case '@':
-                        break;
-                    default:
-                        switch (charAt) {
-                            case lq7.b1 /* 91 */:
-                            case lq7.c1 /* 92 */:
-                            case lq7.d1 /* 93 */:
-                                break;
-                            default:
-                        }
-                }
+        StringBuilder sb = new StringBuilder(str2.length() + str.length());
+        for (int i = 0; i < str.length(); i++) {
+            sb.append(str.charAt(i));
+            if (str2.length() > i) {
+                sb.append(str2.charAt(i));
             }
-            return false;
         }
-        return true;
+        return sb.toString();
     }
 }

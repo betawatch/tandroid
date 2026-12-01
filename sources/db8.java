@@ -1,45 +1,49 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import android.os.Bundle;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class db8 extends FrameLayout {
-    public ImageView a;
-    public ImageView b;
-    public TextView c;
-    public int d;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class db8 extends i79 {
+    public static final String c;
+    public final float b;
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(this.d, TLObject.FLAG_30), tn8.E(2.0f, this.d, TLObject.FLAG_30));
+    static {
+        String str = jhc.a;
+        c = "1";
     }
 
-    public void setItemSize(int i) {
-        this.d = i;
+    public db8(float f) {
+        x1f.e("percent must be in the range of [0, 100]", f >= 0.0f && f <= 100.0f);
+        this.b = f;
     }
 
-    public void setType(int i) {
-        TextView textView = this.c;
-        ImageView imageView = this.b;
-        ImageView imageView2 = this.a;
-        if (i == 0) {
-            imageView2.setImageResource(R.drawable.permissions_camera1);
-            imageView.setImageResource(R.drawable.permissions_camera2);
-            textView.setText(xd6.M0(2131752566, null));
-            imageView2.setLayoutParams(rwe.d(44, 44.0f, 17, 5.0f, 0.0f, 0.0f, 27.0f));
-            imageView.setLayoutParams(rwe.d(44, 44.0f, 17, 5.0f, 0.0f, 0.0f, 27.0f));
-            return;
+    @Override // i79
+    public final boolean b() {
+        return this.b != -1.0f;
+    }
+
+    @Override // i79
+    public final Bundle c() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(i79.a, 1);
+        bundle.putFloat(c, this.b);
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof db8) {
+            return this.b == ((db8) obj).b;
         }
-        imageView2.setImageResource(R.drawable.permissions_gallery1);
-        imageView.setImageResource(R.drawable.permissions_gallery2);
-        textView.setText(xd6.M0(2131750429, null));
-        imageView2.setLayoutParams(rwe.d(44, 44.0f, 17, 0.0f, 0.0f, 2.0f, 27.0f));
-        imageView.setLayoutParams(rwe.d(44, 44.0f, 17, 0.0f, 0.0f, 2.0f, 27.0f));
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Float.valueOf(this.b));
+    }
+
+    public db8() {
+        this.b = -1.0f;
     }
 }

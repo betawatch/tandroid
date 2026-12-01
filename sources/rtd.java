@@ -1,16 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class rtd {
-    public static final l94 a;
-    public static final l94[] b;
+public final class rtd implements gv7 {
+    public static final rtd a = new rtd();
 
     static {
-        l94 l94Var = new l94("wallet", 1L);
-        l94 l94Var2 = new l94("wallet_biometric_auth_keys", 1L);
-        l94 l94Var3 = new l94("wallet_payment_dynamic_update", 2L);
-        a = l94Var3;
-        b = new l94[]{l94Var, l94Var2, l94Var3, new l94("wallet_1p_initialize_buyflow", 1L), new l94("wallet_warm_up_ui_process", 1L), new l94("wallet_get_setup_wizard_intent", 4L), new l94("wallet_get_payment_card_recognition_intent", 1L)};
+        nsb.z(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, new ogd(1)), 2)), 3)));
+    }
+
+    @Override // u44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

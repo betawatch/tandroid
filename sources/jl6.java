@@ -1,77 +1,61 @@
 // default package
 
-import android.os.Build;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class jl6 extends xq4 {
+    public final /* synthetic */ byte f;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class jl6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ol6 b;
-
-    public /* synthetic */ jl6(ol6 ol6Var, byte b) {
-        this.a = b;
-        this.b = ol6Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ jl6(cxb cxbVar, byte b) {
+        super(cxbVar);
+        this.f = b;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        j15 j15Var;
-        m15[] m15VarArr;
-        byte b = this.a;
-        ol6 ol6Var = this.b;
-        switch (b) {
+    @Override // xq4, cxb
+    public final int e(int i, int i2, boolean z) {
+        switch (this.f) {
             case 0:
-                if (Build.VERSION.SDK_INT >= 31 && (j15Var = ol6Var.X) != null) {
-                    j15Var.c.d = 0L;
-                    ol6Var.Y.c.d = 0L;
-                    ol6Var.c0();
-                    break;
-                }
-                break;
-            case 1:
-                ol6Var.o0();
-                break;
-            case 2:
-                k91.j0(ol6Var);
-                break;
-            case 3:
-                ol6Var.p0();
-                break;
-            case 4:
-                new eo7(ol6Var, ol6Var.getParentActivity()).show();
-                break;
-            case 5:
-                ol6Var.presentFragment(new k91(ls2.l("needFinishFragment", false)));
-                break;
-            case 6:
-                ol6Var.g0();
-                break;
-            case 7:
-                ol6Var.h0(false);
-                break;
-            case 8:
-                if (ol6Var.getParentActivity() != null && (m15VarArr = ol6Var.O) != null) {
-                    float width = ((r0.getWidth() / 2.0f) + (ol6Var.b.getWidth() - ((m15VarArr[5].getX() + ol6Var.J.getX()) + r0.getWidth()))) / hl.p;
-                    ni5 ni5Var = new ni5(ol6Var.getParentActivity(), 3);
-                    ol6Var.U = ni5Var;
-                    ni5Var.setTranslationY(hl.M(4.0f) + (-ol6Var.P));
-                    ol6Var.U.setPadding(hl.M(7.33f), 0, hl.M(7.33f), 0);
-                    ol6Var.U.q(false);
-                    ol6Var.U.j(true);
-                    ol6Var.U.u(xd6.M0(2131743946, null));
-                    ol6Var.U.o(1.0f, (-width) + 7.33f);
-                    ol6Var.b.addView(ol6Var.U, rwe.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, 72.0f));
-                    ni5 ni5Var2 = ol6Var.U;
-                    ni5Var2.r0 = new jl6(ol6Var, (byte) 9);
-                    ni5Var2.d = 8000L;
-                    ni5Var2.w();
-                    pi5.r.b();
-                    break;
-                }
-                break;
+                cxb cxbVar = this.e;
+                int e = cxbVar.e(i, i2, z);
+                return e == -1 ? cxbVar.a(z) : e;
             default:
-                hl.C2(ol6Var.U);
-                break;
+                return super.e(i, i2, z);
+        }
+    }
+
+    @Override // xq4, cxb
+    public final zwb f(int i, zwb zwbVar, boolean z) {
+        switch (this.f) {
+            case 1:
+                super.f(i, zwbVar, z);
+                zwbVar.f = true;
+                return zwbVar;
+            default:
+                return super.f(i, zwbVar, z);
+        }
+    }
+
+    @Override // xq4, cxb
+    public final int k(int i, int i2, boolean z) {
+        switch (this.f) {
+            case 0:
+                cxb cxbVar = this.e;
+                int k = cxbVar.k(i, i2, z);
+                return k == -1 ? cxbVar.c(z) : k;
+            default:
+                return super.k(i, i2, z);
+        }
+    }
+
+    @Override // xq4, cxb
+    public final bxb m(int i, bxb bxbVar, long j) {
+        switch (this.f) {
+            case 1:
+                super.m(i, bxbVar, j);
+                bxbVar.j = true;
+                return bxbVar;
+            default:
+                return super.m(i, bxbVar, j);
         }
     }
 }

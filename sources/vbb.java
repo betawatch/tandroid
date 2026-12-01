@@ -1,70 +1,39 @@
 // default package
 
-import android.media.MediaExtractor;
-import android.media.MediaFormat;
-import org.telegram.messenger.MediaController;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class vbb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zbb b;
-    public final /* synthetic */ uk7 c;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final class vbb extends xa8 {
+    public final /* synthetic */ wbb V3;
 
-    public /* synthetic */ vbb(zbb zbbVar, uk7 uk7Var, byte b) {
-        this.a = b;
-        this.b = zbbVar;
-        this.c = uk7Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vbb(wbb wbbVar, Context context, nhb nhbVar, va8 va8Var, d73 d73Var) {
+        super(context, nhbVar, va8Var, d73Var);
+        this.V3 = wbbVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        vbb vbbVar;
-        byte b = this.a;
-        uk7 uk7Var = this.c;
-        zbb zbbVar = this.b;
-        switch (b) {
-            case 0:
-                uk7Var.a(zbbVar.d1);
-                return;
-            default:
-                zbbVar.getClass();
-                byte b2 = 0;
-                try {
-                    try {
-                        ybb ybbVar = zbbVar.d1;
-                        if (ybbVar == null) {
-                            ybbVar = new ybb();
-                            zbbVar.d1 = ybbVar;
-                        }
-                        MediaExtractor mediaExtractor = new MediaExtractor();
-                        mediaExtractor.setDataSource(zbbVar.L.getAbsolutePath());
-                        int t = MediaController.t(mediaExtractor, false);
-                        mediaExtractor.selectTrack(t);
-                        MediaFormat trackFormat = mediaExtractor.getTrackFormat(t);
-                        if (trackFormat.containsKey("color-transfer")) {
-                            ybbVar.b = trackFormat.getInteger("color-transfer");
-                        }
-                        if (trackFormat.containsKey("color-standard")) {
-                            ybbVar.a = trackFormat.getInteger("color-standard");
-                        }
-                        if (trackFormat.containsKey("color-range")) {
-                            trackFormat.getInteger("color-range");
-                        }
-                        zbbVar.d1 = zbbVar.d1;
-                        vbbVar = new vbb(zbbVar, uk7Var, b2);
-                    } catch (Exception e) {
-                        ed4.g(e, true);
-                        zbbVar.d1 = zbbVar.d1;
-                        vbbVar = new vbb(zbbVar, uk7Var, b2);
-                    }
-                    hl.d3(vbbVar);
-                    return;
-                } catch (Throwable th) {
-                    zbbVar.d1 = zbbVar.d1;
-                    hl.d3(new vbb(zbbVar, uk7Var, b2));
-                    throw th;
-                }
+    @Override // xa8
+    public final boolean C0() {
+        return getParent() != null && ((Integer) ((View) getParent()).getTag()).intValue() == this.V3.f.getCurrentItem();
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        if (tl5.c) {
+            tl5.b.add(this);
+        } else {
+            super.invalidate();
+        }
+    }
+
+    @Override // android.view.View
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        if (tl5.c) {
+            tl5.b.add(this);
+        } else {
+            super.invalidate(i, i2, i3, i4);
         }
     }
 }

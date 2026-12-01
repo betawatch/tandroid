@@ -1,19 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class z79 extends v4a {
-    public final /* synthetic */ b89 e;
+import androidx.recyclerview.widget.RecyclerView;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public z79(b89 b89Var, y79 y79Var) {
-        super(y79Var);
-        this.e = b89Var;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class z79 extends oc9 {
+    public final /* synthetic */ b86 a;
+    public final /* synthetic */ f89 b;
+
+    public z79(f89 f89Var, b86 b86Var) {
+        this.b = f89Var;
+        this.a = b86Var;
     }
 
-    @Override // v4a, android.widget.PopupWindow
-    public final void dismiss() {
-        super.dismiss();
-        this.e.n = null;
+    @Override // oc9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        int loadCount;
+        f89 f89Var = this.b;
+        if (f89Var.x && f89Var.y && !f89Var.w) {
+            int M0 = this.a.M0();
+            int b = f89Var.f.b() - 1;
+            loadCount = f89Var.getLoadCount();
+            if (M0 >= b - loadCount) {
+                f89Var.c();
+            }
+        }
     }
 }

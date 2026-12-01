@@ -1,256 +1,48 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.ColorSpace;
-import android.graphics.HardwareRenderer;
-import android.graphics.Paint;
-import android.graphics.RecordingCanvas;
-import android.graphics.Rect;
-import android.graphics.RenderNode;
-import android.hardware.HardwareBuffer;
-import android.media.Image;
-import android.media.ImageReader;
+import android.content.pm.PackageInfo;
+import android.net.Uri;
+import android.webkit.WebView;
+import java.util.Set;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class q4d extends s4d {
-    public final RenderNode e;
-    public Bitmap f;
-    public Paint g;
-    public Rect h;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public abstract class q4d {
+    public static final boolean a;
+    public static final WeakHashMap b;
 
-    public q4d(int i, int i2, int i3, int i4, String str) {
-        super(i, i2, i3, i4);
-        RenderNode renderNode = new RenderNode(str);
-        this.e = renderNode;
-        renderNode.setPosition(i, i2, i3, i4);
+    static {
+        Uri.parse("*");
+        Uri.parse("");
+        a = true;
+        b = new WeakHashMap();
     }
 
-    @Override // s4d
-    public final Canvas a() {
-        return this.e.beginRecording(this.c - this.a, this.d - this.b);
-    }
-
-    @Override // s4d
-    public final void b() {
-        this.e.discardDisplayList();
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:41:0x0173  */
-    /* JADX WARN: Removed duplicated region for block: B:44:0x0196  */
-    /* JADX WARN: Removed duplicated region for block: B:51:0x01af  */
-    /* JADX WARN: Removed duplicated region for block: B:54:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:80:0x014c  */
-    /* JADX WARN: Removed duplicated region for block: B:82:0x0151  */
-    @Override // s4d
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void c(Canvas canvas, float f) {
-        long j;
-        long j2;
-        Paint paint;
-        Rect rect;
-        Bitmap bitmap;
-        HardwareRenderer hardwareRenderer;
-        ImageReader imageReader;
-        Image acquireNextImage;
-        if (this.e.hasDisplayList()) {
-            if (canvas.isHardwareAccelerated()) {
-                this.e.setAlpha(f);
-                canvas.drawRenderNode(this.e);
-                return;
-            }
-            if (f > 0.0f) {
-                int i = this.c;
-                int i2 = this.a;
-                long j3 = i - i2;
-                int i3 = this.d;
-                int i4 = this.b;
-                long j4 = i3 - i4;
-                if (j3 <= 0 || j4 <= 0 || j3 > 2147483647L || j4 > 2147483647L) {
-                    return;
-                }
-                if (this.f == null) {
-                    double d = j3;
-                    double d2 = j4;
-                    double min = Math.min(Math.min(1.0d, Math.sqrt(1.6777216E7d / (d * d2))), 8192.0d / Math.max(j3, j4));
-                    int max = (int) Math.max(1.0d, Math.floor(d * min));
-                    int max2 = (int) Math.max(1.0d, Math.floor(d2 * min));
-                    RenderNode renderNode = this.e;
-                    float f2 = max / j3;
-                    float f3 = max2 / j4;
-                    if (max <= 0 || max2 <= 0) {
-                        j = j3;
-                        j2 = j4;
-                    } else {
-                        j = j3;
-                        try {
-                            imageReader = ImageReader.newInstance(max, max2, 1, 1, 768L);
-                            try {
-                                try {
-                                    hardwareRenderer = new HardwareRenderer();
-                                    try {
-                                        hardwareRenderer.setOpaque(false);
-                                        hardwareRenderer.setSurface(imageReader.getSurface());
-                                        xk1.p();
-                                        j2 = j4;
-                                    } catch (Throwable th) {
-                                        th = th;
-                                        j2 = j4;
-                                    }
-                                } catch (Throwable th2) {
-                                    th = th2;
-                                    j2 = j4;
-                                    imageReader = imageReader;
-                                    hardwareRenderer = null;
-                                    try {
-                                        ed4.g(th, true);
-                                        if (hardwareRenderer != null) {
-                                            hardwareRenderer.destroy();
-                                        }
-                                        if (imageReader != null) {
-                                            imageReader.close();
-                                        }
-                                        bitmap = null;
-                                        this.f = bitmap;
-                                        if (bitmap == null) {
-                                        }
-                                        paint = this.g;
-                                        if (paint == null) {
-                                        }
-                                        paint.setAlpha(Math.round(Math.min(1.0f, f) * 255.0f));
-                                        if (this.f.getWidth() != j) {
-                                        }
-                                        rect = this.h;
-                                        if (rect == null) {
-                                        }
-                                        rect.set(i2, i4, i, i3);
-                                        canvas.drawBitmap(this.f, (Rect) null, this.h, this.g);
-                                    } catch (Throwable th3) {
-                                        if (hardwareRenderer != null) {
-                                            hardwareRenderer.destroy();
-                                        }
-                                        if (imageReader != null) {
-                                            imageReader.close();
-                                        }
-                                        throw th3;
-                                    }
-                                }
-                                try {
-                                    RenderNode renderNode2 = new RenderNode("widget-sandbox-software");
-                                    renderNode2.setPosition(0, 0, max, max2);
-                                    RecordingCanvas beginRecording = renderNode2.beginRecording(max, max2);
-                                    beginRecording.scale(f2, f3);
-                                    beginRecording.translate(-i2, -i4);
-                                    renderNode.setAlpha(1.0f);
-                                    beginRecording.drawRenderNode(renderNode);
-                                    renderNode2.endRecording();
-                                    hardwareRenderer.setContentRoot(renderNode2);
-                                    hardwareRenderer.createRenderRequest().setWaitForPresent(true).syncAndDraw();
-                                    acquireNextImage = imageReader.acquireNextImage();
-                                } catch (Throwable th4) {
-                                    th = th4;
-                                    imageReader = imageReader;
-                                    ed4.g(th, true);
-                                    if (hardwareRenderer != null) {
-                                    }
-                                    if (imageReader != null) {
-                                    }
-                                    bitmap = null;
-                                    this.f = bitmap;
-                                    if (bitmap == null) {
-                                    }
-                                    paint = this.g;
-                                    if (paint == null) {
-                                    }
-                                    paint.setAlpha(Math.round(Math.min(1.0f, f) * 255.0f));
-                                    if (this.f.getWidth() != j) {
-                                    }
-                                    rect = this.h;
-                                    if (rect == null) {
-                                    }
-                                    rect.set(i2, i4, i, i3);
-                                    canvas.drawBitmap(this.f, (Rect) null, this.h, this.g);
-                                }
-                            } catch (Throwable th5) {
-                                th = th5;
-                                j2 = j4;
-                            }
-                        } catch (Throwable th6) {
-                            th = th6;
-                            j2 = j4;
-                            hardwareRenderer = null;
-                            imageReader = null;
-                        }
-                        if (acquireNextImage != null) {
-                            try {
-                                HardwareBuffer hardwareBuffer = acquireNextImage.getHardwareBuffer();
-                                if (hardwareBuffer != null) {
-                                    try {
-                                        Bitmap wrapHardwareBuffer = Bitmap.wrapHardwareBuffer(hardwareBuffer, ColorSpace.get(ColorSpace.Named.SRGB));
-                                        bitmap = wrapHardwareBuffer == null ? null : wrapHardwareBuffer.copy(Bitmap.Config.ARGB_8888, false);
-                                        hardwareRenderer.destroy();
-                                        imageReader.close();
-                                        this.f = bitmap;
-                                        if (bitmap == null) {
-                                            return;
-                                        }
-                                    } finally {
-                                        hardwareBuffer.close();
-                                    }
-                                }
-                            } finally {
-                                acquireNextImage.close();
-                            }
-                        }
-                        hardwareRenderer.destroy();
-                        imageReader.close();
-                    }
-                    bitmap = null;
-                    this.f = bitmap;
-                    if (bitmap == null) {
-                    }
-                } else {
-                    j = j3;
-                    j2 = j4;
-                }
-                paint = this.g;
-                if (paint == null) {
-                    paint = new Paint(2);
-                    this.g = paint;
-                }
-                paint.setAlpha(Math.round(Math.min(1.0f, f) * 255.0f));
-                if (this.f.getWidth() != j && this.f.getHeight() == j2) {
-                    canvas.drawBitmap(this.f, i2, i4, this.g);
-                    return;
-                }
-                rect = this.h;
-                if (rect == null) {
-                    rect = new Rect();
-                    this.h = rect;
-                }
-                rect.set(i2, i4, i, i3);
-                canvas.drawBitmap(this.f, (Rect) null, this.h, this.g);
-            }
+    public static void a(WebView webView, String str, Set set, p4d p4dVar) {
+        if (!t4d.c.b()) {
+            kic.f("This method is not supported by the current version of the framework and the current WebView APK");
+            return;
         }
+        v4d c = c(webView);
+        c.a.addWebMessageListener(str, (String[]) set.toArray(new String[0]), new az0(new ic9(p4dVar, (byte) 22)));
     }
 
-    @Override // s4d
-    public final void d() {
-        this.e.endRecording();
+    public static PackageInfo b() {
+        return (PackageInfo) Class.forName("android.webkit.WebViewFactory").getMethod("getLoadedPackageInfo", null).invoke(null, null);
     }
 
-    @Override // s4d
-    public final boolean e() {
-        return this.e.hasDisplayList();
-    }
-
-    @Override // s4d
-    public final void f() {
-        long j = this.c - this.a;
-        long j2 = this.d - this.b;
-        this.e.setUseCompositingLayer(j > 0 && j2 > 0 && j <= 4096 && j2 <= 4096 && j * j2 <= 8388608, null);
+    public static v4d c(WebView webView) {
+        if (!t4d.e.b() || !a) {
+            return new v4d(u4d.a.createWebView(webView));
+        }
+        WeakHashMap weakHashMap = b;
+        v4d v4dVar = (v4d) weakHashMap.get(webView);
+        if (v4dVar != null) {
+            return v4dVar;
+        }
+        v4d v4dVar2 = new v4d(u4d.a.createWebView(webView));
+        weakHashMap.put(webView, v4dVar2);
+        return v4dVar2;
     }
 }

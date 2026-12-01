@@ -1,35 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import android.app.Activity;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class kq1 extends m8 {
-    public final /* synthetic */ cv1 o;
+public final class kq1 extends rl1 {
+    public final /* synthetic */ ov1 z2;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kq1(cv1 cv1Var, iq1 iq1Var) {
-        super(iq1Var, -2, -2);
-        this.o = cv1Var;
+    public kq1(ov1 ov1Var, ysb ysbVar, Activity activity) {
+        super(ysbVar, activity, false);
+        this.z2 = ov1Var;
     }
 
-    @Override // m8, android.widget.PopupWindow
-    public final void dismiss() {
-        d(true);
-        cv1 cv1Var = this.o;
-        if (cv1Var.i9 == this) {
-            cv1Var.i9 = null;
-            cv1Var.n9 = null;
-            cv1Var.m9 = null;
-            cv1Var.C0.R = true;
-            if (cv1Var.j9) {
-                cv1Var.x6(false, true, 0.0f);
-            } else {
-                cv1Var.j9 = true;
-            }
-            pr1 pr1Var = cv1Var.a0;
-            if (pr1Var == null || pr1Var.getEditField() == null) {
-                return;
-            }
-            cv1Var.a0.getEditField().setAllowDrawCursor(true);
-        }
+    @Override // rl1, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        float y = getY();
+        ov1 ov1Var = this.z2;
+        j0(ov1Var.g1.getY() + y, ov1Var.m1.getBackgroundSizeY());
     }
 }

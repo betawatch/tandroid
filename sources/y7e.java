@@ -1,40 +1,19 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class y7e extends c4 {
-    public static final Parcelable.Creator<y7e> CREATOR = new xyd((byte) 17);
-    public int a;
-    public int b;
-    public int c;
-    public boolean d;
-    public boolean e;
-    public float f;
+public final class y7e implements gv7 {
+    public static final y7e a = new y7e();
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        int i2 = this.a;
-        u2f.q(parcel, 2, 4);
-        parcel.writeInt(i2);
-        int i3 = this.b;
-        u2f.q(parcel, 3, 4);
-        parcel.writeInt(i3);
-        int i4 = this.c;
-        u2f.q(parcel, 4, 4);
-        parcel.writeInt(i4);
-        boolean z = this.d;
-        u2f.q(parcel, 5, 4);
-        parcel.writeInt(z ? 1 : 0);
-        boolean z2 = this.e;
-        u2f.q(parcel, 6, 4);
-        parcel.writeInt(z2 ? 1 : 0);
-        float f = this.f;
-        u2f.q(parcel, 7, 4);
-        parcel.writeFloat(f);
-        u2f.s(parcel, r);
+    static {
+        nsb.z(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, new ogd(1)), 2)), 3)), 4)));
+    }
+
+    @Override // u44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

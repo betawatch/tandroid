@@ -1,21 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_ephemeral;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class t54 {
-    public final q54[] a;
-    public final long[] b;
-    public final String c;
-    public final String d;
+public class t54 {
+    public final ArrayList a = new ArrayList();
+    public final gl6 b = new gl6();
+    public final gl6 c = new gl6();
 
-    public t54(String str, String str2, long[] jArr, q54[] q54VarArr) {
-        this.c = str;
-        this.d = str2;
-        this.b = jArr;
-        this.a = q54VarArr;
-    }
-
-    public final String a() {
-        return this.c + "/" + this.d;
+    public final void a(TL_ephemeral.EphemeralMessage ephemeralMessage, TLRPC.TL_message tL_message, a87 a87Var) {
+        long B0 = a87.B0(tL_message);
+        this.a.add(ephemeralMessage);
+        gl6 gl6Var = this.b;
+        TLRPC.TL_messages_messages tL_messages_messages = (TLRPC.TL_messages_messages) gl6Var.f(B0);
+        if (tL_messages_messages == null) {
+            tL_messages_messages = new TLRPC.TL_messages_messages();
+            gl6Var.k(B0, tL_messages_messages);
+        }
+        tL_messages_messages.messages.add(tL_message);
+        gl6 gl6Var2 = this.c;
+        ArrayList arrayList = (ArrayList) gl6Var2.f(B0);
+        if (arrayList == null) {
+            arrayList = of4.t(gl6Var2, B0);
+        }
+        arrayList.add(a87Var);
     }
 }

@@ -1,2062 +1,2269 @@
 // default package
 
-import android.util.Pair;
+import android.app.Activity;
+import android.content.Context;
+import android.content.res.Configuration;
+import android.os.Bundle;
+import android.os.Looper;
+import android.os.Parcelable;
+import android.util.Log;
 import android.util.SparseArray;
+import android.view.View;
+import android.view.ViewGroup;
 import j$.util.DesugarCollections;
-import java.math.RoundingMode;
+import java.io.FileDescriptor;
+import java.io.PrintWriter;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.PriorityQueue;
-import java.util.UUID;
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.LinkedHashSet;
+import java.util.ListIterator;
+import java.util.Map;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.atomic.AtomicInteger;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class js4 implements p84 {
-    public static final byte[] P = {-94, 57, 79, 82, 90, -101, 79, 20, -94, 68, 108, 66, 124, 100, -115, -12};
-    public static final np4 Q;
-    public long A;
-    public long B;
-    public is4 C;
-    public int D;
-    public int E;
-    public int F;
+public abstract class js4 {
+    public final ds4 A;
+    public final dk7 B;
+    public u9 C;
+    public u9 D;
+    public u9 E;
+    public ArrayDeque F;
     public boolean G;
     public boolean H;
-    public r84 I;
-    public v5c[] J;
-    public v5c[] K;
-    public boolean L;
-    public boolean M;
-    public long N;
-    public long O;
-    public final nib a;
-    public final int b;
-    public final List c;
-    public final byte[] h;
-    public final i18 i;
-    public final rwb j;
-    public final sv4 o;
-    public final pj8 p;
-    public final o15 q;
-    public yc9 r;
-    public byte s;
-    public int t;
-    public long u;
+    public boolean I;
+    public boolean J;
+    public boolean K;
+    public ArrayList L;
+    public ArrayList M;
+    public ArrayList N;
+    public ms4 O;
+    public final mv3 P;
+    public boolean b;
+    public ArrayList e;
+    public cw7 g;
+    public final ArrayList n;
+    public final ap4 o;
+    public final CopyOnWriteArrayList p;
+    public final as4 q;
+    public final as4 r;
+    public final as4 s;
+    public final as4 t;
+    public final cs4 u;
     public int v;
-    public i18 w;
-    public long x;
-    public int y;
-    public long z;
-    public final vz6 k = new vz6((byte) 25);
-    public final i18 l = new i18(16);
-    public final i18 e = new i18(hkd.a);
-    public final i18 f = new i18(6);
-    public final i18 g = new i18();
-    public final ArrayDeque m = new ArrayDeque();
-    public final ArrayDeque n = new ArrayDeque();
-    public final SparseArray d = new SparseArray();
+    public ir4 w;
+    public bte x;
+    public gr4 y;
+    public gr4 z;
+    public final ArrayList a = new ArrayList();
+    public final rda c = new rda((byte) 6);
+    public ArrayList d = new ArrayList();
+    public final zr4 f = new zr4(this);
+    public ud0 h = null;
+    public boolean i = false;
+    public final bs4 j = new bs4(this);
+    public final AtomicInteger k = new AtomicInteger();
+    public final Map l = DesugarCollections.synchronizedMap(new HashMap());
+    public final Map m = DesugarCollections.synchronizedMap(new HashMap());
 
-    static {
-        mp4 mp4Var = new mp4();
-        mp4Var.s = oi7.n("application/x-emsg");
-        Q = new np4(mp4Var);
-    }
+    /* JADX WARN: Type inference failed for: r0v16, types: [as4] */
+    /* JADX WARN: Type inference failed for: r0v17, types: [as4] */
+    /* JADX WARN: Type inference failed for: r0v18, types: [as4] */
+    /* JADX WARN: Type inference failed for: r0v19, types: [as4] */
+    public js4() {
+        DesugarCollections.synchronizedMap(new HashMap());
+        this.n = new ArrayList();
+        this.o = new ap4(this);
+        this.p = new CopyOnWriteArrayList();
+        final byte b = 0;
+        this.q = new su2(this) { // from class: as4
+            public final /* synthetic */ js4 b;
 
-    public js4(nib nibVar, int i, rwb rwbVar, List list, pj8 pj8Var) {
-        this.a = nibVar;
-        this.b = i;
-        this.j = rwbVar;
-        this.c = DesugarCollections.unmodifiableList(list);
-        this.p = pj8Var;
-        byte[] bArr = new byte[16];
-        this.h = bArr;
-        this.i = new i18(bArr);
-        qq5 qq5Var = sq5.b;
-        this.r = yc9.e;
-        this.A = -9223372036854775807L;
-        this.z = -9223372036854775807L;
-        this.B = -9223372036854775807L;
-        this.I = r84.v;
-        this.J = new v5c[0];
-        this.K = new v5c[0];
-        this.o = new sv4(new yu3(this, (byte) 23));
-        this.q = new o15((byte) 19);
-        this.N = -1L;
-        this.O = -1L;
-    }
-
-    public static int g(int i) {
-        int i2 = (i & 1) != 0 ? 64 : 0;
-        return (i & 2) != 0 ? i2 | 128 : i2;
-    }
-
-    public static ur3 i(ArrayList arrayList) {
-        int size = arrayList.size();
-        ArrayList arrayList2 = null;
-        for (int i = 0; i < size; i++) {
-            hk7 hk7Var = (hk7) arrayList.get(i);
-            if (hk7Var.b == 1886614376) {
-                if (arrayList2 == null) {
-                    arrayList2 = new ArrayList();
-                }
-                byte[] bArr = hk7Var.e.a;
-                i19 b = o1f.b(bArr);
-                UUID uuid = b == null ? null : (UUID) b.c;
-                if (uuid == null) {
-                    xjd.f("FragmentedMp4Extractor", "Skipped pssh atom (failed to extract uuid)");
-                } else {
-                    arrayList2.add(new tr3(uuid, null, "video/mp4", bArr));
-                }
+            {
+                this.b = this;
             }
-        }
-        if (arrayList2 == null) {
-            return null;
-        }
-        return new ur3(null, false, (tr3[]) arrayList2.toArray(new tr3[0]));
-    }
 
-    public static void k(i18 i18Var, int i, q5c q5cVar) {
-        i18Var.N(i + 8);
-        int m = i18Var.m();
-        byte[] bArr = az0.a;
-        if ((m & 1) != 0) {
-            throw l18.d("Overriding TrackEncryptionBox parameters is unsupported.");
-        }
-        boolean z = (m & 2) != 0;
-        int E = i18Var.E();
-        if (E == 0) {
-            Arrays.fill(q5cVar.l, 0, q5cVar.e, false);
-            return;
-        }
-        int i2 = q5cVar.e;
-        i18 i18Var2 = q5cVar.n;
-        if (E != i2) {
-            StringBuilder l = jl9.l(E, "Senc sample count ", " is different from fragment sample count");
-            l.append(q5cVar.e);
-            throw l18.a(l.toString(), null);
-        }
-        Arrays.fill(q5cVar.l, 0, E, z);
-        i18Var2.K(i18Var.a());
-        q5cVar.k = true;
-        q5cVar.o = true;
-        i18Var.k(0, i18Var2.c, i18Var2.a);
-        i18Var2.N(0);
-        q5cVar.o = false;
-    }
-
-    public static Pair l(long j, i18 i18Var) {
-        long G;
-        long G2;
-        i18 i18Var2 = i18Var;
-        i18Var2.N(8);
-        int e = az0.e(i18Var2.m());
-        i18Var2.O(4);
-        long C = i18Var2.C();
-        if (e == 0) {
-            G = i18Var2.C();
-            G2 = i18Var2.C();
-        } else {
-            G = i18Var2.G();
-            G2 = i18Var2.G();
-        }
-        long j2 = G2 + j;
-        String str = egc.a;
-        long b0 = egc.b0(G, 1000000L, C, RoundingMode.DOWN);
-        i18Var2.O(2);
-        int H = i18Var2.H();
-        int[] iArr = new int[H];
-        long[] jArr = new long[H];
-        long[] jArr2 = new long[H];
-        long[] jArr3 = new long[H];
-        long j3 = j2;
-        long j4 = b0;
-        int i = 0;
-        while (i < H) {
-            int m = i18Var2.m();
-            if ((Integer.MIN_VALUE & m) != 0) {
-                throw l18.a("Unhandled indirect reference", null);
-            }
-            long C2 = i18Var2.C();
-            iArr[i] = m & ConnectionsManager.DEFAULT_DATACENTER_ID;
-            jArr[i] = j3;
-            jArr3[i] = j4;
-            G += C2;
-            long[] jArr4 = jArr2;
-            long[] jArr5 = jArr3;
-            long b02 = egc.b0(G, 1000000L, C, RoundingMode.DOWN);
-            jArr4[i] = b02 - jArr5[i];
-            i18Var2.O(4);
-            j3 += iArr[i];
-            i++;
-            H = H;
-            i18Var2 = i18Var;
-            j4 = b02;
-            jArr2 = jArr4;
-            jArr3 = jArr5;
-        }
-        return Pair.create(Long.valueOf(b0), new bi2(iArr, jArr, jArr2, jArr3));
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:167:0x00ed, code lost:
-    
-        r2 = r3.a;
-        r4 = r3.b;
-        r7 = "video/hevc";
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:168:0x00f8, code lost:
-    
-        if (r49.s != 3) goto L87;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:170:0x00fc, code lost:
-    
-        if (r3.n != false) goto L50;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:171:0x00fe, code lost:
-    
-        r6 = r3.d.d[r3.f];
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:172:0x010d, code lost:
-    
-        r49.D = r6;
-        r6 = r3.d.a.g;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:173:0x011b, code lost:
-    
-        if (j$.util.Objects.equals(r6.t, "video/avc") == false) goto L56;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:175:0x011f, code lost:
-    
-        if ((r9 & 64) == 0) goto L61;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:176:0x0131, code lost:
-    
-        r6 = false;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:177:0x0132, code lost:
-    
-        r49.G = !r6;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:178:0x013a, code lost:
-    
-        if (r3.f >= r3.i) goto L79;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:179:0x013c, code lost:
-    
-        ((ob3) r1).m(r49.D, false);
-        r1 = r3.b();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:180:0x0148, code lost:
-    
-        if (r1 == null) goto L74;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:181:0x014a, code lost:
-    
-        r2 = r4.n;
-        r1 = r1.d;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:182:0x014e, code lost:
-    
-        if (r1 == 0) goto L69;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:183:0x0150, code lost:
-    
-        r2.O(r1);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:184:0x0153, code lost:
-    
-        r1 = r3.f;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:185:0x0157, code lost:
-    
-        if (r4.k == false) goto L74;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:187:0x015d, code lost:
-    
-        if (r4.l[r1] == false) goto L74;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:188:0x015f, code lost:
-    
-        r2.O(r2.H() * 6);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:190:0x016c, code lost:
-    
-        if (r3.c() != false) goto L77;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:191:0x016e, code lost:
-    
-        r49.C = null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:192:0x0171, code lost:
-    
-        r49.s = 3;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:193:0x0175, code lost:
-    
-        return 0;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:195:0x017f, code lost:
-    
-        if (r3.d.a.h != r37) goto L82;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:196:0x0181, code lost:
-    
-        r49.D -= 8;
-        ((ob3) r1).m(8, false);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:197:0x018f, code lost:
-    
-        r6 = "audio/ac4".equals(r3.d.a.g.t);
-        r9 = r49.D;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:198:0x019f, code lost:
-    
-        if (r6 == false) goto L85;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:199:0x01a1, code lost:
-    
-        r49.E = r3.d(r9, 7);
-        bn7.b(r49.D, r13);
-        r2.e(7, r13);
-        r9 = r49.E + 7;
-        r49.E = r9;
-        r6 = 0;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:200:0x01be, code lost:
-    
-        r49.D += r9;
-        r49.s = 4;
-        r49.F = r6;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:201:0x01b7, code lost:
-    
-        r6 = 0;
-        r9 = r3.d(r9, 0);
-        r49.E = r9;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:202:0x012e, code lost:
-    
-        r6 = r37;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:204:0x0128, code lost:
-    
-        if (j$.util.Objects.equals(r6.t, "video/hevc") == false) goto L61;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:206:0x012c, code lost:
-    
-        if ((r9 & 128) == 0) goto L61;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:207:0x0107, code lost:
-    
-        r6 = r4.h[r3.f];
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:208:0x01c8, code lost:
-    
-        r6 = r3.d;
-        r9 = r6.a;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:209:0x01ce, code lost:
-    
-        if (r3.n != false) goto L90;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:210:0x01d0, code lost:
-    
-        r10 = r6.f[r3.f];
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:211:0x01dd, code lost:
-    
-        if (r5 == null) goto L93;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:212:0x01df, code lost:
-    
-        r10 = r5.a(r10);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:213:0x01e3, code lost:
-    
-        r4 = r9.k;
-        r6 = r9.g;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:214:0x01e7, code lost:
-    
-        if (r4 == 0) goto L166;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:215:0x01e9, code lost:
-    
-        r9 = r49.f;
-        r13 = r9.a;
-        r13[0] = 0;
-        r13[1] = 0;
-        r13[2] = 0;
-        r14 = 4 - r4;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:216:0x01fb, code lost:
-    
-        r39 = r12;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:217:0x0201, code lost:
-    
-        if (r49.E >= r49.D) goto L604;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:218:0x0203, code lost:
-    
-        r4 = r49.F;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:219:0x0205, code lost:
-    
-        if (r4 != 0) goto L150;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:221:0x020a, code lost:
-    
-        if (r49.K.length > 0) goto L104;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:223:0x020e, code lost:
-    
-        if (r49.G != false) goto L107;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:224:0x0225, code lost:
-    
-        r4 = 0;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:225:0x0226, code lost:
-    
-        r40 = r5;
-        r23 = r3;
-        ((ob3) r1).c(r13, r14, r4 + r4, false);
-        r9.N(0);
-        r5 = r9.m();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:226:0x023a, code lost:
-    
-        if (r5 < 0) goto L605;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:227:0x023c, code lost:
-    
-        r49.F = r5 - r4;
-        r5 = r49.e;
-        r5.N(0);
-        r2.e(4, r5);
-        r49.E += 4;
-        r49.D += r14;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:228:0x0255, code lost:
-    
-        if (r49.K.length <= 0) goto L139;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:229:0x0257, code lost:
-    
-        if (r4 <= 0) goto L139;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:230:0x0259, code lost:
-    
-        r3 = hkd.c(r6);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:231:0x025d, code lost:
-    
-        if (r3 == null) goto L139;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:233:0x0263, code lost:
-    
-        switch(r3.hashCode()) {
-            case -1662541442: goto L124;
-            case 1331836730: goto L121;
-            case 1331856911: goto L118;
-            default: goto L126;
-        };
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:235:0x026d, code lost:
-    
-        if (r3.equals("video/vvc") == false) goto L126;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:236:0x026f, code lost:
-    
-        r3 = 2;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:237:0x0283, code lost:
-    
-        switch(r3) {
-            case 0: goto L136;
-            case 1: goto L133;
-            case 2: goto L130;
-            default: goto L139;
-        };
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:239:0x0291, code lost:
-    
-        if (((r13[r34] & 248) >> 3) != 23) goto L139;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:240:0x02ad, code lost:
-    
-        r3 = true;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:241:0x02b0, code lost:
-    
-        r49.H = r3;
-        r2.e(r4, r9);
-        r49.E += r4;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:242:0x02ba, code lost:
-    
-        if (r4 <= 0) goto L607;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:244:0x02be, code lost:
-    
-        if (r49.G != false) goto L608;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:246:0x02c4, code lost:
-    
-        if (hkd.d(r13, r4, r6) == false) goto L609;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:247:0x02c6, code lost:
-    
-        r49.G = true;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:249:0x02c9, code lost:
-    
-        r3 = r23;
-        r12 = r39;
-        r5 = r40;
-        r35 = 6;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:254:0x029c, code lost:
-    
-        if ((r13[4] & 31) != r35) goto L139;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:256:0x02ab, code lost:
-    
-        if (((r13[4] & 126) >> 1) != 39) goto L139;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:258:0x0276, code lost:
-    
-        if (r3.equals("video/avc") == false) goto L126;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:259:0x0278, code lost:
-    
-        r3 = 1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:261:0x027e, code lost:
-    
-        if (r3.equals(r7) != false) goto L127;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:262:0x0282, code lost:
-    
-        r3 = 0;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:263:0x0280, code lost:
-    
-        r3 = 65535;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:264:0x02af, code lost:
-    
-        r3 = false;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:267:0x02da, code lost:
-    
-        throw l18.a("Invalid NAL length", null);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:268:0x0210, code lost:
-    
-        r4 = hkd.e(r6);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:269:0x0220, code lost:
-    
-        if ((r4 + r4) > (r49.D - r49.E)) goto L107;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:270:0x0222, code lost:
-    
-        r4 = r4;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:271:0x02db, code lost:
-    
-        r23 = r3;
-        r40 = r5;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:272:0x02e1, code lost:
-    
-        if (r49.H == false) goto L163;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:273:0x02e3, code lost:
-    
-        r3 = r49.g;
-        r3.K(r4);
-        r51 = r7;
-        ((ob3) r1).c(r3.a, 0, r49.F, false);
-        r2.e(r49.F, r3);
-        r4 = r49.F;
-        r5 = hkd.m(r3.c, r3.a);
-        r3.N(0);
-        r3.M(r5);
-        r5 = r6.v;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:274:0x030d, code lost:
-    
-        if (r5 != (-1)) goto L157;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:276:0x0311, code lost:
-    
-        if (r15.a == 0) goto L160;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:277:0x0313, code lost:
-    
-        r15.o(0);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:278:0x031e, code lost:
-    
-        r15.a(r10, r3);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:279:0x0329, code lost:
-    
-        if ((r23.a() & 4) == 0) goto L164;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:280:0x032b, code lost:
-    
-        r15.d(0);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:281:0x0337, code lost:
-    
-        r49.E += r4;
-        r49.F -= r4;
-        r7 = r51;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:284:0x0319, code lost:
-    
-        if (r15.a == r5) goto L160;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:285:0x031b, code lost:
-    
-        r15.o(r5);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:286:0x0330, code lost:
-    
-        r51 = r7;
-        r4 = r2.f(r1, r4, false);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:288:0x0344, code lost:
-    
-        r40 = r5;
-        r14 = r3;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:289:0x0383, code lost:
-    
-        r1 = r14.a();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:290:0x0389, code lost:
-    
-        if (r49.G != false) goto L177;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:291:0x038b, code lost:
-    
-        r1 = r1 | 67108864;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:292:0x038e, code lost:
-    
-        r19 = r1;
-        r1 = r14.b();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:293:0x0394, code lost:
-    
-        if (r1 == null) goto L180;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:294:0x0396, code lost:
-    
-        r22 = r1.c;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:295:0x039d, code lost:
-    
-        r17 = r10;
-        r2.a(r17, r19, r49.D, 0, r22);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:297:0x03ae, code lost:
-    
-        if (r39.isEmpty() != false) goto L611;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:298:0x03b0, code lost:
-    
-        r1 = (gs4) r39.removeFirst();
-        r49.y -= r1.c;
-        r2 = r1.a;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:299:0x03c1, code lost:
-    
-        if (r1.b == false) goto L187;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:300:0x03c3, code lost:
-    
-        r2 = r2 + r17;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:301:0x03c5, code lost:
-    
-        r4 = r40;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:302:0x03c7, code lost:
-    
-        if (r40 == null) goto L190;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:303:0x03c9, code lost:
-    
-        r2 = r4.a(r2);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:304:0x03cd, code lost:
-    
-        r6 = r2;
-        r2 = r49.J;
-        r3 = r2.length;
-        r12 = 0;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:305:0x03d2, code lost:
-    
-        if (r12 >= r3) goto L612;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:306:0x03d4, code lost:
-    
-        r2[r12].a(r6, 1, r1.c, r49.y, null);
-        r12 = r12 + 1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:308:0x03e2, code lost:
-    
-        r40 = r4;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:311:0x03e9, code lost:
-    
-        if (r14.c() != false) goto L197;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:312:0x03eb, code lost:
-    
-        r49.C = null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:313:0x03ee, code lost:
-    
-        r49.s = 3;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:314:0x03f2, code lost:
-    
-        return 0;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:315:0x039b, code lost:
-    
-        r22 = null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:316:0x0348, code lost:
-    
-        r14 = r3;
-        r40 = r5;
-        r39 = r12;
-        r3 = r14.l;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:317:0x034f, code lost:
-    
-        if (r3 == null) goto L614;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:319:0x0357, code lost:
-    
-        if (h8d.e(r6.t) == false) goto L614;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:320:0x0359, code lost:
-    
-        r4 = h8d.h(r1, r49.D, r14.m);
-        r14.m = r4;
-        r4 = r4.a();
-        r4.w = r3.x;
-        irb.w(r4, r2);
-        r14.l = null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:322:0x0371, code lost:
-    
-        r3 = r49.E;
-        r4 = r49.D;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:323:0x0375, code lost:
-    
-        if (r3 >= r4) goto L613;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:324:0x0377, code lost:
-    
-        r49.E += r2.f(r1, r4 - r3, false);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:326:0x01d7, code lost:
-    
-        r10 = r4.i[r3.f];
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:603:0x0924, code lost:
-    
-        throw l18.d("Atom size less than header length (unsupported).");
-     */
-    /* JADX WARN: Removed duplicated region for block: B:137:0x0078  */
-    /* JADX WARN: Removed duplicated region for block: B:140:0x008b  */
-    /* JADX WARN: Removed duplicated region for block: B:143:0x008e A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:144:0x0081  */
-    /* JADX WARN: Removed duplicated region for block: B:457:0x090d  */
-    /* JADX WARN: Removed duplicated region for block: B:464:0x092d  */
-    /* JADX WARN: Removed duplicated region for block: B:470:0x0b4b A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:473:0x0976  */
-    /* JADX WARN: Removed duplicated region for block: B:605:0x0925  */
-    @Override // p84
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int b(q84 q84Var, w11 w11Var) {
-        long j;
-        long j2;
-        long j3;
-        long j4;
-        String v;
-        String v2;
-        long j5;
-        long j6;
-        long b0;
-        long C;
-        int i;
-        char c;
-        boolean z;
-        char c2;
-        int i2;
-        long j7;
-        int i3;
-        long j8;
-        long j9;
-        long C2;
-        long C3;
-        q84 q84Var2 = q84Var;
-        while (true) {
-            byte b = this.s;
-            ArrayDeque arrayDeque = this.m;
-            sv4 sv4Var = this.o;
-            o15 o15Var = this.q;
-            int i4 = this.b;
-            SparseArray sparseArray = this.d;
-            i18 i18Var = this.i;
-            boolean z2 = true;
-            if (b != 0) {
-                ArrayDeque arrayDeque2 = this.n;
-                rwb rwbVar = this.j;
-                if (b == 1) {
-                    int i5 = (int) (this.u - this.v);
-                    i18 i18Var2 = this.w;
-                    if (i18Var2 != null) {
-                        ((ob3) q84Var).c(i18Var2.a, 8, i5, false);
-                        int i6 = this.t;
-                        hk7 hk7Var = new hk7(i6, i18Var2);
-                        if (!arrayDeque.isEmpty()) {
-                            ((gk7) arrayDeque.peek()).f.add(hk7Var);
-                        } else if (i6 == 1936286840) {
-                            ob3 ob3Var = (ob3) q84Var;
-                            Pair l = l(ob3Var.d, i18Var2);
-                            o15Var.y((bi2) l.second);
-                            LinkedHashMap linkedHashMap = (LinkedHashMap) o15Var.a;
-                            this.B = ((Long) l.first).longValue();
-                            if (this.M) {
-                                i = 1;
-                            } else {
-                                i = 1;
-                                this.I.m0(linkedHashMap.size() == 1 ? (r2a) l.second : o15Var.H());
-                                this.L = true;
-                            }
-                            if ((i4 & 256) != 0 && !this.M && linkedHashMap.size() > i) {
-                                this.N = ob3Var.d;
-                            }
-                        } else if (i6 == 1701671783 && this.J.length != 0) {
-                            i18Var2.N(8);
-                            int e = az0.e(i18Var2.m());
-                            if (e == 0) {
-                                v = i18Var2.v();
-                                v.getClass();
-                                v2 = i18Var2.v();
-                                v2.getClass();
-                                long C4 = i18Var2.C();
-                                long C5 = i18Var2.C();
-                                RoundingMode roundingMode = RoundingMode.DOWN;
-                                long b02 = egc.b0(C5, 1000000L, C4, roundingMode);
-                                long j10 = this.B;
-                                long j11 = j10 != -9223372036854775807L ? j10 + b02 : -9223372036854775807L;
-                                j5 = b02;
-                                j6 = j11;
-                                b0 = egc.b0(i18Var2.C(), 1000L, C4, roundingMode);
-                                C = i18Var2.C();
-                            } else if (e != 1) {
-                                b00.p(e, "Skipping unsupported emsg version: ", "FragmentedMp4Extractor");
-                            } else {
-                                long C6 = i18Var2.C();
-                                long G = i18Var2.G();
-                                RoundingMode roundingMode2 = RoundingMode.DOWN;
-                                j6 = egc.b0(G, 1000000L, C6, roundingMode2);
-                                long b03 = egc.b0(i18Var2.C(), 1000L, C6, roundingMode2);
-                                long C7 = i18Var2.C();
-                                v = i18Var2.v();
-                                v.getClass();
-                                v2 = i18Var2.v();
-                                v2.getClass();
-                                b0 = b03;
-                                C = C7;
-                                j5 = -9223372036854775807L;
-                            }
-                            String str = v;
-                            String str2 = v2;
-                            byte[] bArr = new byte[i18Var2.a()];
-                            i18Var2.k(0, i18Var2.a(), bArr);
-                            i18 i18Var3 = new i18(this.k.t(new q54(str, str2, b0, C, bArr)));
-                            int a = i18Var3.a();
-                            for (v5c v5cVar : this.J) {
-                                i18Var3.N(0);
-                                v5cVar.e(a, i18Var3);
-                            }
-                            if (j6 == -9223372036854775807L) {
-                                arrayDeque2.addLast(new gs4(a, j5, true));
-                                this.y += a;
-                            } else if (arrayDeque2.isEmpty()) {
-                                if (rwbVar != null) {
-                                    if (rwbVar.f()) {
-                                        j6 = rwbVar.a(j6);
-                                    } else {
-                                        arrayDeque2.addLast(new gs4(a, j6, false));
-                                        this.y += a;
-                                    }
-                                }
-                                long j12 = j6;
-                                for (v5c v5cVar2 : this.J) {
-                                    v5cVar2.a(j12, 1, a, 0, null);
-                                }
-                            } else {
-                                arrayDeque2.addLast(new gs4(a, j6, false));
-                                this.y += a;
-                            }
-                        }
-                    } else {
-                        ((ob3) q84Var).m(i5, false);
-                    }
-                    m(((ob3) q84Var).d);
-                } else if (b != 2) {
-                    int i7 = 2;
-                    if (b == 5) {
-                        i18Var.K(16);
-                        ob3 ob3Var2 = (ob3) q84Var;
-                        if (ob3Var2.c(i18Var.a, 0, 16, true)) {
-                            i18Var.N(0);
-                            int m = i18Var.m();
-                            int m2 = i18Var.m();
-                            if (m == 16 && m2 == 1835430511) {
-                                i18Var.O(4);
-                                long C8 = i18Var.C();
-                                long j13 = ob3Var2.c - C8;
-                                if (C8 <= 0 || C8 > 2147483647L || j13 < 0 || j13 < this.O) {
-                                    j(new qc0(this.A, this.O), w11Var);
-                                } else {
-                                    w11Var.a = j13;
-                                    this.s = (byte) 6;
-                                }
-                            } else {
-                                j(new qc0(this.A, this.O), w11Var);
-                            }
-                        } else {
-                            j(new qc0(this.A, this.O), w11Var);
-                        }
-                        byte b2 = this.s;
-                        if (b2 == 6 || b2 == 0) {
-                            return 1;
-                        }
-                    } else if (b != 6) {
-                        is4 is4Var = this.C;
-                        if (is4Var != null) {
-                            c = 6;
-                            z = true;
-                            c2 = 5;
+            @Override // su2
+            public final void accept(Object obj) {
+                byte b2 = b;
+                js4 js4Var = this.b;
+                switch (b2) {
+                    case 0:
+                        Configuration configuration = (Configuration) obj;
+                        if (js4Var.M()) {
+                            js4Var.i(false, configuration);
                             break;
                         }
-                        int size = sparseArray.size();
-                        c = 6;
-                        c2 = 5;
-                        int i8 = 0;
-                        is4 is4Var2 = null;
-                        long j14 = Long.MAX_VALUE;
-                        while (i8 < size) {
-                            is4 is4Var3 = (is4) sparseArray.valueAt(i8);
-                            boolean z3 = z2;
-                            boolean z4 = is4Var3.n;
-                            q5c q5cVar = is4Var3.b;
-                            int i9 = size;
-                            if (z4) {
-                                i2 = i8;
-                                if (is4Var3.h == q5cVar.d) {
-                                    i8 = i2 + 1;
-                                    size = i9;
-                                    z2 = z3;
-                                }
-                                if (z4) {
-                                }
-                                if (j7 >= j14) {
-                                }
-                                i8 = i2 + 1;
-                                size = i9;
-                                z2 = z3;
-                            } else {
-                                i2 = i8;
-                                if (is4Var3.f == is4Var3.d.b) {
-                                    i8 = i2 + 1;
-                                    size = i9;
-                                    z2 = z3;
-                                }
-                                j7 = z4 ? is4Var3.d.c[is4Var3.f] : q5cVar.f[is4Var3.h];
-                                if (j7 >= j14) {
-                                    is4Var2 = is4Var3;
-                                    j14 = j7;
-                                }
-                                i8 = i2 + 1;
-                                size = i9;
-                                z2 = z3;
-                            }
+                        break;
+                    case 1:
+                        Integer num = (Integer) obj;
+                        if (js4Var.M() && num.intValue() == 80) {
+                            js4Var.m(false);
+                            break;
                         }
-                        z = z2;
-                        if (is4Var2 == null) {
-                            int i10 = (int) (this.x - ((ob3) q84Var2).d);
-                            if (i10 < 0) {
-                                throw l18.a("Offset to end of mdat was negative.", null);
-                            }
-                            ((ob3) q84Var2).m(i10, false);
-                            h();
-                        } else {
-                            int i11 = (int) ((!is4Var2.n ? is4Var2.d.c[is4Var2.f] : is4Var2.b.f[is4Var2.h]) - ((ob3) q84Var2).d);
-                            if (i11 < 0) {
-                                xjd.f("FragmentedMp4Extractor", "Ignoring negative offset to sample data.");
-                                i11 = 0;
-                            }
-                            ((ob3) q84Var2).m(i11, false);
-                            this.C = is4Var2;
-                            is4Var = is4Var2;
+                        break;
+                    case 2:
+                        nm7 nm7Var = (nm7) obj;
+                        if (js4Var.M()) {
+                            boolean z = nm7Var.a;
+                            js4Var.n(false);
+                            break;
                         }
-                    } else {
-                        ob3 ob3Var3 = (ob3) q84Var2;
-                        long j15 = ((ob3) q84Var2).c - ob3Var3.d;
-                        i18Var.K(8);
-                        if (ob3Var3.d(i18Var.a, 0, 8, true)) {
-                            i18Var.N(0);
-                            int m3 = i18Var.m();
-                            if (i18Var.m() != 1835430497) {
-                                j(new qc0(this.A, this.O), w11Var);
-                            } else {
-                                int i12 = (int) j15;
-                                i18 i18Var4 = new i18(i12);
-                                ob3Var3.c(i18Var4.a, 0, i12, false);
-                                i18Var4.N(m3 == 1 ? 16 : 8);
-                                SparseArray sparseArray2 = new SparseArray();
-                                SparseArray sparseArray3 = new SparseArray();
-                                while (i18Var4.a() >= 8) {
-                                    int i13 = i18Var4.b;
-                                    long C9 = i18Var4.C();
-                                    int m4 = i18Var4.m();
-                                    if (C9 == 1) {
-                                        if (i18Var4.a() < 8) {
-                                            break;
-                                        }
-                                        C9 = i18Var4.u();
-                                    } else if (C9 == 0) {
-                                        C9 = i18Var4.c - i13;
-                                    }
-                                    if (C9 < (C9 == 1 ? 16 : 8)) {
-                                        break;
-                                    }
-                                    long j16 = i13;
-                                    if (C9 > i18Var4.c - j16) {
-                                        break;
-                                    }
-                                    if (m4 != 1952871009) {
-                                        j8 = C9;
-                                        j9 = j16;
-                                    } else if (C9 < r10 + 16) {
-                                        i18Var4.N((int) (j16 + C9));
-                                    } else {
-                                        int e2 = az0.e(i18Var4.m());
-                                        int m5 = i18Var4.m();
-                                        is4 is4Var4 = (is4) sparseArray.get(m5);
-                                        if (is4Var4 == null) {
-                                            i18Var4.N((int) (j16 + C9));
-                                        } else {
-                                            long j17 = is4Var4.d.a.c;
-                                            int m6 = i18Var4.m();
-                                            int i14 = (m6 >> 4) & 3;
-                                            int i15 = (m6 >> 2) & 3;
-                                            int i16 = m6 & 3;
-                                            j8 = C9;
-                                            long C10 = i18Var4.C();
-                                            int i17 = i14 + 1;
-                                            int i18 = i15 + 1;
-                                            j9 = j16;
-                                            int i19 = i16 + 1;
-                                            if (((e2 == 1 ? 16L : 8L) + i17 + i18 + i19) * C10 > i18Var4.a()) {
-                                                i18Var4.N((int) (j9 + j8));
-                                            } else {
-                                                int i20 = (int) C10;
-                                                long[] jArr = new long[i20];
-                                                long[] jArr2 = new long[i20];
-                                                for (int i21 = 0; i21 < i20; i21++) {
-                                                    if (e2 == 1) {
-                                                        C2 = i18Var4.G();
-                                                        C3 = i18Var4.G();
-                                                    } else {
-                                                        C2 = i18Var4.C();
-                                                        C3 = i18Var4.C();
-                                                    }
-                                                    long j18 = C3;
-                                                    long j19 = C2;
-                                                    i18Var4.O(i17 + i18 + i19);
-                                                    if (j17 != -9223372036854775807L) {
-                                                        j19 = egc.b0(j19, 1000000L, j17, RoundingMode.DOWN);
-                                                    }
-                                                    jArr[i21] = j19;
-                                                    jArr2[i21] = j18;
-                                                }
-                                                sparseArray2.put(m5, jArr);
-                                                sparseArray3.put(m5, jArr2);
-                                            }
-                                        }
-                                    }
-                                    i18Var4.N((int) (j9 + j8));
-                                }
-                                if (sparseArray2.size() == 0) {
-                                    j(new qc0(this.A, this.O), w11Var);
-                                } else {
-                                    int i22 = -1;
-                                    int i23 = -1;
-                                    int i24 = 0;
-                                    while (i24 < sparseArray2.size()) {
-                                        int keyAt = sparseArray2.keyAt(i24);
-                                        is4 is4Var5 = (is4) sparseArray.get(keyAt);
-                                        if (is4Var5 != null) {
-                                            int i25 = is4Var5.d.a.b;
-                                            if (i22 == -1 && i25 == i7) {
-                                                i22 = keyAt;
-                                            } else if (i23 == -1 && i25 == 1) {
-                                                i23 = keyAt;
-                                            }
-                                        }
-                                        i24++;
-                                        i7 = 2;
-                                    }
-                                    if (i22 == -1) {
-                                        if (i23 != -1) {
-                                            i3 = i23;
-                                            j(new hs4(sparseArray2, sparseArray3, this.A, this.O, i3), w11Var);
-                                        } else {
-                                            i22 = sparseArray2.keyAt(0);
-                                        }
-                                    }
-                                    i3 = i22;
-                                    j(new hs4(sparseArray2, sparseArray3, this.A, this.O, i3), w11Var);
-                                }
-                            }
-                        } else {
-                            j(new qc0(this.A, this.O), w11Var);
+                        break;
+                    default:
+                        ei8 ei8Var = (ei8) obj;
+                        if (js4Var.M()) {
+                            boolean z2 = ei8Var.a;
+                            js4Var.s(false);
+                            break;
                         }
-                        if (this.s == 0) {
-                            return 1;
+                        break;
+                }
+            }
+        };
+        final byte b2 = 1;
+        this.r = new su2(this) { // from class: as4
+            public final /* synthetic */ js4 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // su2
+            public final void accept(Object obj) {
+                byte b22 = b2;
+                js4 js4Var = this.b;
+                switch (b22) {
+                    case 0:
+                        Configuration configuration = (Configuration) obj;
+                        if (js4Var.M()) {
+                            js4Var.i(false, configuration);
+                            break;
                         }
-                    }
+                        break;
+                    case 1:
+                        Integer num = (Integer) obj;
+                        if (js4Var.M() && num.intValue() == 80) {
+                            js4Var.m(false);
+                            break;
+                        }
+                        break;
+                    case 2:
+                        nm7 nm7Var = (nm7) obj;
+                        if (js4Var.M()) {
+                            boolean z = nm7Var.a;
+                            js4Var.n(false);
+                            break;
+                        }
+                        break;
+                    default:
+                        ei8 ei8Var = (ei8) obj;
+                        if (js4Var.M()) {
+                            boolean z2 = ei8Var.a;
+                            js4Var.s(false);
+                            break;
+                        }
+                        break;
+                }
+            }
+        };
+        final byte b3 = 2;
+        this.s = new su2(this) { // from class: as4
+            public final /* synthetic */ js4 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // su2
+            public final void accept(Object obj) {
+                byte b22 = b3;
+                js4 js4Var = this.b;
+                switch (b22) {
+                    case 0:
+                        Configuration configuration = (Configuration) obj;
+                        if (js4Var.M()) {
+                            js4Var.i(false, configuration);
+                            break;
+                        }
+                        break;
+                    case 1:
+                        Integer num = (Integer) obj;
+                        if (js4Var.M() && num.intValue() == 80) {
+                            js4Var.m(false);
+                            break;
+                        }
+                        break;
+                    case 2:
+                        nm7 nm7Var = (nm7) obj;
+                        if (js4Var.M()) {
+                            boolean z = nm7Var.a;
+                            js4Var.n(false);
+                            break;
+                        }
+                        break;
+                    default:
+                        ei8 ei8Var = (ei8) obj;
+                        if (js4Var.M()) {
+                            boolean z2 = ei8Var.a;
+                            js4Var.s(false);
+                            break;
+                        }
+                        break;
+                }
+            }
+        };
+        final byte b4 = 3;
+        this.t = new su2(this) { // from class: as4
+            public final /* synthetic */ js4 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // su2
+            public final void accept(Object obj) {
+                byte b22 = b4;
+                js4 js4Var = this.b;
+                switch (b22) {
+                    case 0:
+                        Configuration configuration = (Configuration) obj;
+                        if (js4Var.M()) {
+                            js4Var.i(false, configuration);
+                            break;
+                        }
+                        break;
+                    case 1:
+                        Integer num = (Integer) obj;
+                        if (js4Var.M() && num.intValue() == 80) {
+                            js4Var.m(false);
+                            break;
+                        }
+                        break;
+                    case 2:
+                        nm7 nm7Var = (nm7) obj;
+                        if (js4Var.M()) {
+                            boolean z = nm7Var.a;
+                            js4Var.n(false);
+                            break;
+                        }
+                        break;
+                    default:
+                        ei8 ei8Var = (ei8) obj;
+                        if (js4Var.M()) {
+                            boolean z2 = ei8Var.a;
+                            js4Var.s(false);
+                            break;
+                        }
+                        break;
+                }
+            }
+        };
+        this.u = new cs4(this);
+        this.v = -1;
+        this.A = new ds4(this);
+        this.B = new dk7((byte) 20);
+        this.F = new ArrayDeque();
+        this.P = new mv3(this, (byte) 10);
+    }
+
+    public static HashSet F(ud0 ud0Var) {
+        HashSet hashSet = new HashSet();
+        for (int i = 0; i < ud0Var.a.size(); i++) {
+            gr4 gr4Var = ((zs4) ud0Var.a.get(i)).b;
+            if (gr4Var != null && ud0Var.g) {
+                hashSet.add(gr4Var);
+            }
+        }
+        return hashSet;
+    }
+
+    public static boolean K(int i) {
+        return Log.isLoggable("FragmentManager", i);
+    }
+
+    public static boolean L(gr4 gr4Var) {
+        ArrayList q = gr4Var.M.c.q();
+        int size = q.size();
+        boolean z = false;
+        int i = 0;
+        while (i < size) {
+            Object obj = q.get(i);
+            i++;
+            gr4 gr4Var2 = (gr4) obj;
+            if (gr4Var2 != null) {
+                z = L(gr4Var2);
+            }
+            if (z) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static boolean N(gr4 gr4Var) {
+        if (gr4Var == null) {
+            return true;
+        }
+        if (gr4Var.U) {
+            return gr4Var.K == null || N(gr4Var.N);
+        }
+        return false;
+    }
+
+    public static boolean O(gr4 gr4Var) {
+        if (gr4Var == null) {
+            return true;
+        }
+        js4 js4Var = gr4Var.K;
+        return gr4Var == js4Var.z && O(js4Var.y);
+    }
+
+    public static void e0(gr4 gr4Var) {
+        if (K(2)) {
+            Log.v("FragmentManager", "show: " + gr4Var);
+        }
+        if (gr4Var.R) {
+            gr4Var.R = false;
+            gr4Var.a0 = !gr4Var.a0;
+        }
+    }
+
+    public final boolean A(boolean z) {
+        boolean z2;
+        ud0 ud0Var;
+        z(z);
+        if (!this.i && (ud0Var = this.h) != null) {
+            ud0Var.r = false;
+            ud0Var.d();
+            if (K(3)) {
+                Log.d("FragmentManager", "Reversing mTransitioningOp " + this.h + " as part of execPendingActions for actions " + this.a);
+            }
+            this.h.e(false, false);
+            this.a.add(0, this.h);
+            ArrayList arrayList = this.h.a;
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                gr4 gr4Var = ((zs4) obj).b;
+                if (gr4Var != null) {
+                    gr4Var.y = false;
+                }
+            }
+            this.h = null;
+        }
+        boolean z3 = false;
+        while (true) {
+            ArrayList arrayList2 = this.L;
+            ArrayList arrayList3 = this.M;
+            synchronized (this.a) {
+                if (this.a.isEmpty()) {
+                    z2 = false;
                 } else {
-                    int size2 = sparseArray.size();
-                    is4 is4Var6 = null;
-                    long j20 = Long.MAX_VALUE;
-                    for (int i26 = 0; i26 < size2; i26++) {
-                        q5c q5cVar2 = ((is4) sparseArray.valueAt(i26)).b;
-                        if (q5cVar2.o) {
-                            long j21 = q5cVar2.c;
-                            if (j21 < j20) {
-                                is4Var6 = (is4) sparseArray.valueAt(i26);
-                                j20 = j21;
+                    try {
+                        int size2 = this.a.size();
+                        z2 = false;
+                        for (int i2 = 0; i2 < size2; i2++) {
+                            z2 |= ((gs4) this.a.get(i2)).a(arrayList2, arrayList3);
+                        }
+                    } finally {
+                    }
+                }
+            }
+            if (!z2) {
+                h0();
+                v();
+                ((HashMap) this.c.b).values().removeAll(Collections.singleton(null));
+                return z3;
+            }
+            z3 = true;
+            this.b = true;
+            try {
+                W(this.L, this.M);
+            } finally {
+                d();
+            }
+        }
+    }
+
+    public final void B(ArrayList arrayList, ArrayList arrayList2, int i, int i2) {
+        String str;
+        boolean z;
+        int i3;
+        boolean z2;
+        boolean z3;
+        int i4;
+        int i5;
+        rda rdaVar = this.c;
+        ArrayList arrayList3 = this.n;
+        boolean z4 = ((ud0) arrayList.get(i)).o;
+        ArrayList arrayList4 = this.N;
+        if (arrayList4 == null) {
+            this.N = new ArrayList();
+        } else {
+            arrayList4.clear();
+        }
+        this.N.addAll(rdaVar.r());
+        gr4 gr4Var = this.z;
+        int i6 = i;
+        boolean z5 = false;
+        while (i6 < i2) {
+            ud0 ud0Var = (ud0) arrayList.get(i6);
+            boolean booleanValue = ((Boolean) arrayList2.get(i6)).booleanValue();
+            ArrayList arrayList5 = this.N;
+            if (booleanValue) {
+                z = z4;
+                i3 = i6;
+                z2 = z5;
+                int i7 = 1;
+                ArrayList arrayList6 = ud0Var.a;
+                int size = arrayList6.size() - 1;
+                while (size >= 0) {
+                    zs4 zs4Var = (zs4) arrayList6.get(size);
+                    int i8 = zs4Var.a;
+                    if (i8 != i7) {
+                        if (i8 != 3) {
+                            switch (i8) {
+                                case 8:
+                                    gr4Var = null;
+                                    break;
+                                case 9:
+                                    gr4Var = zs4Var.b;
+                                    break;
+                                case 10:
+                                    zs4Var.i = zs4Var.h;
+                                    break;
+                            }
+                            size--;
+                            i7 = 1;
+                        }
+                        arrayList5.add(zs4Var.b);
+                        size--;
+                        i7 = 1;
+                    }
+                    arrayList5.remove(zs4Var.b);
+                    size--;
+                    i7 = 1;
+                }
+            } else {
+                ArrayList arrayList7 = ud0Var.a;
+                int i9 = 0;
+                while (i9 < arrayList7.size()) {
+                    zs4 zs4Var2 = (zs4) arrayList7.get(i9);
+                    boolean z6 = z4;
+                    int i10 = zs4Var2.a;
+                    int i11 = i6;
+                    int i12 = 1;
+                    if (i10 != 1) {
+                        z3 = z5;
+                        if (i10 != 2) {
+                            if (i10 == 3 || i10 == 6) {
+                                arrayList5.remove(zs4Var2.b);
+                                gr4 gr4Var2 = zs4Var2.b;
+                                if (gr4Var2 == gr4Var) {
+                                    arrayList7.add(i9, new zs4(9, gr4Var2));
+                                    i9++;
+                                    gr4Var = null;
+                                }
+                            } else if (i10 == 7) {
+                                i12 = 1;
+                            } else if (i10 == 8) {
+                                arrayList7.add(i9, new zs4(9, gr4Var, 0));
+                                zs4Var2.c = true;
+                                i9++;
+                                gr4Var = zs4Var2.b;
+                            }
+                            i12 = 1;
+                        } else {
+                            gr4 gr4Var3 = zs4Var2.b;
+                            int i13 = gr4Var3.P;
+                            int size2 = arrayList5.size() - 1;
+                            boolean z7 = false;
+                            while (size2 >= 0) {
+                                int i14 = size2;
+                                gr4 gr4Var4 = (gr4) arrayList5.get(size2);
+                                if (gr4Var4.P != i13) {
+                                    i4 = i13;
+                                } else if (gr4Var4 == gr4Var3) {
+                                    i4 = i13;
+                                    z7 = true;
+                                } else {
+                                    if (gr4Var4 == gr4Var) {
+                                        i4 = i13;
+                                        arrayList7.add(i9, new zs4(9, gr4Var4, 0));
+                                        i9++;
+                                        i5 = 0;
+                                        gr4Var = null;
+                                    } else {
+                                        i4 = i13;
+                                        i5 = 0;
+                                    }
+                                    zs4 zs4Var3 = new zs4(3, gr4Var4, i5);
+                                    zs4Var3.d = zs4Var2.d;
+                                    zs4Var3.f = zs4Var2.f;
+                                    zs4Var3.e = zs4Var2.e;
+                                    zs4Var3.g = zs4Var2.g;
+                                    arrayList7.add(i9, zs4Var3);
+                                    arrayList5.remove(gr4Var4);
+                                    i9++;
+                                    gr4Var = gr4Var;
+                                }
+                                size2 = i14 - 1;
+                                i13 = i4;
+                            }
+                            i12 = 1;
+                            if (z7) {
+                                arrayList7.remove(i9);
+                                i9--;
+                            } else {
+                                zs4Var2.a = 1;
+                                zs4Var2.c = true;
+                                arrayList5.add(gr4Var3);
                             }
                         }
-                    }
-                    if (is4Var6 == null) {
-                        this.s = (byte) 3;
+                        i9 += i12;
+                        z4 = z6;
+                        i6 = i11;
+                        z5 = z3;
                     } else {
-                        int i27 = (int) (j20 - ((ob3) q84Var).d);
-                        if (i27 < 0) {
-                            throw l18.a("Offset to encryption data was negative.", null);
+                        z3 = z5;
+                    }
+                    arrayList5.add(zs4Var2.b);
+                    i9 += i12;
+                    z4 = z6;
+                    i6 = i11;
+                    z5 = z3;
+                }
+                z = z4;
+                i3 = i6;
+                z2 = z5;
+            }
+            z5 = z2 || ud0Var.g;
+            i6 = i3 + 1;
+            z4 = z;
+        }
+        boolean z8 = z4;
+        boolean z9 = z5;
+        this.N.clear();
+        if (!z8 && this.v >= 1) {
+            for (int i15 = i; i15 < i2; i15++) {
+                ArrayList arrayList8 = ((ud0) arrayList.get(i15)).a;
+                int size3 = arrayList8.size();
+                int i16 = 0;
+                while (i16 < size3) {
+                    Object obj = arrayList8.get(i16);
+                    i16++;
+                    gr4 gr4Var5 = ((zs4) obj).b;
+                    if (gr4Var5 != null && gr4Var5.K != null) {
+                        rdaVar.w(g(gr4Var5));
+                    }
+                }
+            }
+        }
+        String str2 = "Unknown cmd: ";
+        int i17 = i;
+        while (i17 < i2) {
+            ud0 ud0Var2 = (ud0) arrayList.get(i17);
+            if (((Boolean) arrayList2.get(i17)).booleanValue()) {
+                ud0Var2.c(-1);
+                js4 js4Var = ud0Var2.q;
+                ArrayList arrayList9 = ud0Var2.a;
+                boolean z10 = true;
+                for (int size4 = arrayList9.size() - 1; size4 >= 0; size4--) {
+                    zs4 zs4Var4 = (zs4) arrayList9.get(size4);
+                    gr4 gr4Var6 = zs4Var4.b;
+                    if (gr4Var6 != null) {
+                        if (gr4Var6.Z != null) {
+                            gr4Var6.j().a = z10;
                         }
-                        ob3 ob3Var4 = (ob3) q84Var;
-                        ob3Var4.m(i27, false);
-                        q5c q5cVar3 = is4Var6.b;
-                        i18 i18Var5 = q5cVar3.n;
-                        ob3Var4.c(i18Var5.a, 0, i18Var5.c, false);
-                        i18Var5.N(0);
-                        q5cVar3.o = false;
+                        int i18 = ud0Var2.f;
+                        char c = 8194;
+                        char c2 = 4097;
+                        if (i18 != 4097) {
+                            if (i18 != 8194) {
+                                c = 4100;
+                                if (i18 != 8197) {
+                                    c2 = 4099;
+                                    if (i18 != 4099) {
+                                        c = i18 != 4100 ? (char) 0 : (char) 8197;
+                                    }
+                                }
+                            }
+                            c = c2;
+                        }
+                        if (gr4Var6.Z != null || c != 0) {
+                            gr4Var6.j();
+                            gr4Var6.Z.getClass();
+                        }
+                        gr4Var6.j();
+                        gr4Var6.Z.getClass();
+                    }
+                    switch (zs4Var4.a) {
+                        case 1:
+                            gr4Var6.M(zs4Var4.d, zs4Var4.e, zs4Var4.f, zs4Var4.g);
+                            z10 = true;
+                            js4Var.a0(gr4Var6, true);
+                            js4Var.V(gr4Var6);
+                        case 2:
+                        default:
+                            kk4.e(zs4Var4.a, str2);
+                            return;
+                        case 3:
+                            gr4Var6.M(zs4Var4.d, zs4Var4.e, zs4Var4.f, zs4Var4.g);
+                            js4Var.a(gr4Var6);
+                            z10 = true;
+                        case 4:
+                            gr4Var6.M(zs4Var4.d, zs4Var4.e, zs4Var4.f, zs4Var4.g);
+                            js4Var.getClass();
+                            e0(gr4Var6);
+                            z10 = true;
+                        case 5:
+                            gr4Var6.M(zs4Var4.d, zs4Var4.e, zs4Var4.f, zs4Var4.g);
+                            js4Var.a0(gr4Var6, true);
+                            js4Var.J(gr4Var6);
+                            z10 = true;
+                        case 6:
+                            gr4Var6.M(zs4Var4.d, zs4Var4.e, zs4Var4.f, zs4Var4.g);
+                            js4Var.c(gr4Var6);
+                            z10 = true;
+                        case 7:
+                            gr4Var6.M(zs4Var4.d, zs4Var4.e, zs4Var4.f, zs4Var4.g);
+                            js4Var.a0(gr4Var6, true);
+                            js4Var.h(gr4Var6);
+                            z10 = true;
+                        case 8:
+                            js4Var.c0(null);
+                            z10 = true;
+                        case 9:
+                            js4Var.c0(gr4Var6);
+                            z10 = true;
+                        case 10:
+                            zs4Var4.i = gr4Var6.d0;
+                            js4Var.b0(gr4Var6, zs4Var4.h);
+                            z10 = true;
                     }
                 }
             } else {
-                int i28 = this.v;
-                i18 i18Var6 = this.l;
-                if (i28 == 0) {
-                    if (!((ob3) q84Var).c(i18Var6.a, 0, 8, true)) {
-                        long j22 = this.N;
-                        if (j22 == -1) {
-                            sv4Var.d(0);
-                            return -1;
+                ud0Var2.c(1);
+                js4 js4Var2 = ud0Var2.q;
+                ArrayList arrayList10 = ud0Var2.a;
+                int size5 = arrayList10.size();
+                int i19 = 0;
+                while (i19 < size5) {
+                    zs4 zs4Var5 = (zs4) arrayList10.get(i19);
+                    gr4 gr4Var7 = zs4Var5.b;
+                    if (gr4Var7 != null) {
+                        if (gr4Var7.Z != null) {
+                            gr4Var7.j().a = false;
                         }
-                        w11Var.a = j22;
-                        this.N = -1L;
-                        this.I.m0(o15Var.H());
-                        this.M = true;
-                        return 1;
+                        int i20 = ud0Var2.f;
+                        if (gr4Var7.Z != null || i20 != 0) {
+                            gr4Var7.j();
+                            gr4Var7.Z.getClass();
+                        }
+                        gr4Var7.j();
+                        gr4Var7.Z.getClass();
                     }
-                    this.v = 8;
-                    i18Var6.N(0);
-                    this.u = i18Var6.C();
-                    this.t = i18Var6.m();
+                    switch (zs4Var5.a) {
+                        case 1:
+                            str = str2;
+                            gr4Var7.M(zs4Var5.d, zs4Var5.e, zs4Var5.f, zs4Var5.g);
+                            js4Var2.a0(gr4Var7, false);
+                            js4Var2.a(gr4Var7);
+                            i19++;
+                            str2 = str;
+                        case 2:
+                        default:
+                            kk4.e(zs4Var5.a, str2);
+                            return;
+                        case 3:
+                            str = str2;
+                            gr4Var7.M(zs4Var5.d, zs4Var5.e, zs4Var5.f, zs4Var5.g);
+                            js4Var2.V(gr4Var7);
+                            i19++;
+                            str2 = str;
+                        case 4:
+                            str = str2;
+                            gr4Var7.M(zs4Var5.d, zs4Var5.e, zs4Var5.f, zs4Var5.g);
+                            js4Var2.J(gr4Var7);
+                            i19++;
+                            str2 = str;
+                        case 5:
+                            str = str2;
+                            gr4Var7.M(zs4Var5.d, zs4Var5.e, zs4Var5.f, zs4Var5.g);
+                            js4Var2.a0(gr4Var7, false);
+                            e0(gr4Var7);
+                            i19++;
+                            str2 = str;
+                        case 6:
+                            str = str2;
+                            gr4Var7.M(zs4Var5.d, zs4Var5.e, zs4Var5.f, zs4Var5.g);
+                            js4Var2.h(gr4Var7);
+                            i19++;
+                            str2 = str;
+                        case 7:
+                            str = str2;
+                            gr4Var7.M(zs4Var5.d, zs4Var5.e, zs4Var5.f, zs4Var5.g);
+                            js4Var2.a0(gr4Var7, false);
+                            js4Var2.c(gr4Var7);
+                            i19++;
+                            str2 = str;
+                        case 8:
+                            js4Var2.c0(gr4Var7);
+                            str = str2;
+                            i19++;
+                            str2 = str;
+                        case 9:
+                            js4Var2.c0(null);
+                            str = str2;
+                            i19++;
+                            str2 = str;
+                        case 10:
+                            zs4Var5.h = gr4Var7.d0;
+                            js4Var2.b0(gr4Var7, zs4Var5.i);
+                            str = str2;
+                            i19++;
+                            str2 = str;
+                    }
                 }
-                long j23 = this.u;
-                if (j23 == 1) {
-                    ((ob3) q84Var).c(i18Var6.a, 8, 8, false);
-                    this.v += 8;
-                    this.u = i18Var6.G();
-                } else if (j23 == 0) {
-                    long j24 = ((ob3) q84Var).c;
-                    if (j24 == -1 && !arrayDeque.isEmpty()) {
-                        j24 = ((gk7) arrayDeque.peek()).e;
+            }
+            i17++;
+            str2 = str2;
+        }
+        boolean booleanValue2 = ((Boolean) arrayList2.get(i2 - 1)).booleanValue();
+        if (z9 && !arrayList3.isEmpty()) {
+            LinkedHashSet linkedHashSet = new LinkedHashSet();
+            int size6 = arrayList.size();
+            int i21 = 0;
+            while (i21 < size6) {
+                Object obj2 = arrayList.get(i21);
+                i21++;
+                linkedHashSet.addAll(F((ud0) obj2));
+            }
+            if (this.h == null) {
+                int size7 = arrayList3.size();
+                int i22 = 0;
+                while (i22 < size7) {
+                    Object obj3 = arrayList3.get(i22);
+                    i22++;
+                    if (obj3 != null) {
+                        kic.d();
+                        return;
                     }
-                    if (j24 != -1) {
-                        j = -1;
-                        this.u = (j24 - ((ob3) q84Var).d) + this.v;
-                        j2 = this.u;
-                        int i29 = this.v;
-                        j3 = i29;
-                        if (j2 < j3) {
-                            j4 = j3;
-                        } else {
-                            if (this.t != 1718773093 || i29 != 8) {
+                    Iterator it = linkedHashSet.iterator();
+                    if (it.hasNext()) {
+                        throw null;
+                    }
+                }
+                int size8 = arrayList3.size();
+                int i23 = 0;
+                while (i23 < size8) {
+                    Object obj4 = arrayList3.get(i23);
+                    i23++;
+                    if (obj4 != null) {
+                        kic.d();
+                        return;
+                    }
+                    Iterator it2 = linkedHashSet.iterator();
+                    if (it2.hasNext()) {
+                        throw null;
+                    }
+                }
+            }
+        }
+        for (int i24 = i; i24 < i2; i24++) {
+            ud0 ud0Var3 = (ud0) arrayList.get(i24);
+            if (booleanValue2) {
+                for (int size9 = ud0Var3.a.size() - 1; size9 >= 0; size9--) {
+                    gr4 gr4Var8 = ((zs4) ud0Var3.a.get(size9)).b;
+                    if (gr4Var8 != null) {
+                        g(gr4Var8).j();
+                    }
+                }
+            } else {
+                ArrayList arrayList11 = ud0Var3.a;
+                int size10 = arrayList11.size();
+                int i25 = 0;
+                while (i25 < size10) {
+                    Object obj5 = arrayList11.get(i25);
+                    i25++;
+                    gr4 gr4Var9 = ((zs4) obj5).b;
+                    if (gr4Var9 != null) {
+                        g(gr4Var9).j();
+                    }
+                }
+            }
+        }
+        Q(this.v, true);
+        int i26 = i;
+        Iterator it3 = f(i26, i2, arrayList).iterator();
+        while (it3.hasNext()) {
+            zd3 zd3Var = (zd3) it3.next();
+            zd3Var.e = booleanValue2;
+            synchronized (zd3Var.b) {
+                zd3Var.e();
+                ArrayList arrayList12 = zd3Var.b;
+                ListIterator listIterator = arrayList12.listIterator(arrayList12.size());
+                if (listIterator.hasPrevious()) {
+                    throw null;
+                }
+            }
+            zd3Var.b();
+        }
+        while (i26 < i2) {
+            ud0 ud0Var4 = (ud0) arrayList.get(i26);
+            if (((Boolean) arrayList2.get(i26)).booleanValue() && ud0Var4.s >= 0) {
+                ud0Var4.s = -1;
+            }
+            if (ud0Var4.p != null) {
+                for (int i27 = 0; i27 < ud0Var4.p.size(); i27++) {
+                    ((Runnable) ud0Var4.p.get(i27)).run();
+                }
+                ud0Var4.p = null;
+            }
+            i26++;
+        }
+        if (!z9 || arrayList3.size() <= 0) {
+            return;
+        }
+        arrayList3.get(0).getClass();
+        kic.d();
+    }
+
+    public final gr4 C(int i) {
+        rda rdaVar = this.c;
+        ArrayList arrayList = (ArrayList) rdaVar.a;
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            gr4 gr4Var = (gr4) arrayList.get(size);
+            if (gr4Var != null && gr4Var.O == i) {
+                return gr4Var;
+            }
+        }
+        for (ws4 ws4Var : ((HashMap) rdaVar.b).values()) {
+            if (ws4Var != null) {
+                gr4 gr4Var2 = ws4Var.c;
+                if (gr4Var2.O == i) {
+                    return gr4Var2;
+                }
+            }
+        }
+        return null;
+    }
+
+    public final gr4 D(String str) {
+        rda rdaVar = this.c;
+        ArrayList arrayList = (ArrayList) rdaVar.a;
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            gr4 gr4Var = (gr4) arrayList.get(size);
+            if (gr4Var != null && str.equals(gr4Var.Q)) {
+                return gr4Var;
+            }
+        }
+        for (ws4 ws4Var : ((HashMap) rdaVar.b).values()) {
+            if (ws4Var != null) {
+                gr4 gr4Var2 = ws4Var.c;
+                if (str.equals(gr4Var2.Q)) {
+                    return gr4Var2;
+                }
+            }
+        }
+        return null;
+    }
+
+    public final void E() {
+        Iterator it = e().iterator();
+        while (it.hasNext()) {
+            ((zd3) it.next()).getClass();
+        }
+    }
+
+    public final ViewGroup G(gr4 gr4Var) {
+        ViewGroup viewGroup = gr4Var.W;
+        if (viewGroup != null) {
+            return viewGroup;
+        }
+        if (gr4Var.P <= 0 || !this.x.c()) {
+            return null;
+        }
+        View b = this.x.b(gr4Var.P);
+        if (b instanceof ViewGroup) {
+            return (ViewGroup) b;
+        }
+        return null;
+    }
+
+    public final ds4 H() {
+        gr4 gr4Var = this.y;
+        return gr4Var != null ? gr4Var.K.H() : this.A;
+    }
+
+    public final dk7 I() {
+        gr4 gr4Var = this.y;
+        return gr4Var != null ? gr4Var.K.I() : this.B;
+    }
+
+    public final void J(gr4 gr4Var) {
+        if (K(2)) {
+            Log.v("FragmentManager", "hide: " + gr4Var);
+        }
+        if (gr4Var.R) {
+            return;
+        }
+        gr4Var.R = true;
+        gr4Var.a0 = !gr4Var.a0;
+        d0(gr4Var);
+    }
+
+    public final boolean M() {
+        gr4 gr4Var = this.y;
+        if (gr4Var == null) {
+            return true;
+        }
+        return gr4Var.t() && this.y.p().M();
+    }
+
+    public final boolean P() {
+        return this.H || this.I;
+    }
+
+    public final void Q(int i, boolean z) {
+        ir4 ir4Var;
+        if (this.w == null && i != -1) {
+            qmb.g("No activity");
+            return;
+        }
+        if (z || i != this.v) {
+            this.v = i;
+            rda rdaVar = this.c;
+            HashMap hashMap = (HashMap) rdaVar.b;
+            ArrayList arrayList = (ArrayList) rdaVar.a;
+            int size = arrayList.size();
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                ws4 ws4Var = (ws4) hashMap.get(((gr4) obj).e);
+                if (ws4Var != null) {
+                    ws4Var.j();
+                }
+            }
+            for (ws4 ws4Var2 : hashMap.values()) {
+                if (ws4Var2 != null) {
+                    ws4Var2.j();
+                    gr4 gr4Var = ws4Var2.c;
+                    if (gr4Var.x && !gr4Var.v()) {
+                        rdaVar.x(ws4Var2);
+                    }
+                }
+            }
+            f0();
+            if (this.G && (ir4Var = this.w) != null && this.v == 7) {
+                ir4Var.e.invalidateOptionsMenu();
+                this.G = false;
+            }
+        }
+    }
+
+    public final void R() {
+        if (this.w != null) {
+            this.H = false;
+            this.I = false;
+            this.O.g = false;
+            for (gr4 gr4Var : this.c.r()) {
+                if (gr4Var != null) {
+                    gr4Var.M.R();
+                }
+            }
+        }
+    }
+
+    public final boolean S() {
+        return T(-1, 0);
+    }
+
+    public final boolean T(int i, int i2) {
+        A(false);
+        z(true);
+        gr4 gr4Var = this.z;
+        if (gr4Var != null && i < 0 && gr4Var.l().S()) {
+            return true;
+        }
+        boolean U = U(this.L, this.M, i, i2);
+        if (U) {
+            this.b = true;
+            try {
+                W(this.L, this.M);
+            } finally {
+                d();
+            }
+        }
+        h0();
+        v();
+        ((HashMap) this.c.b).values().removeAll(Collections.singleton(null));
+        return U;
+    }
+
+    public final boolean U(ArrayList arrayList, ArrayList arrayList2, int i, int i2) {
+        boolean z = (i2 & 1) != 0;
+        int i3 = -1;
+        if (!this.d.isEmpty()) {
+            if (i >= 0) {
+                int size = this.d.size() - 1;
+                while (true) {
+                    if (size < 0) {
+                        i3 = size;
+                        break;
+                    }
+                    ud0 ud0Var = (ud0) this.d.get(size);
+                    if (i < 0 || i != ud0Var.s) {
+                        size--;
+                    } else if (z) {
+                        i3 = size;
+                        while (i3 > 0) {
+                            ud0 ud0Var2 = (ud0) this.d.get(i3 - 1);
+                            if (i < 0 || i != ud0Var2.s) {
                                 break;
                             }
-                            this.u = j3;
-                            j2 = j3;
-                            j4 = j2;
+                            i3--;
                         }
-                        if (this.N == j) {
-                            if (this.t == 1936286840) {
-                                i18Var.K((int) j2);
-                                System.arraycopy(i18Var6.a, 0, i18Var.a, 0, 8);
-                                ((ob3) q84Var).c(i18Var.a, 8, (int) (this.u - this.v), false);
-                                o15Var.y((bi2) l(((ob3) q84Var).e(), i18Var).second);
-                            } else {
-                                ((ob3) q84Var).m((int) (j2 - j4), true);
-                            }
-                            h();
-                        } else {
-                            long j25 = ((ob3) q84Var).d - i29;
-                            int i30 = this.t;
-                            if ((i30 == 1836019558 || i30 == 1835295092) && !this.L) {
-                                long j26 = ((ob3) q84Var).c;
-                                if (j26 == j || this.O != j || (i4 & 512) == 0) {
-                                    this.I.m0(new qc0(this.A, j25));
-                                    this.L = true;
-                                } else {
-                                    this.O = j25;
-                                    w11Var.a = j26 - 16;
-                                    this.s = (byte) 5;
-                                }
-                            }
-                            if (this.t == 1836019558) {
-                                int size3 = sparseArray.size();
-                                for (int i31 = 0; i31 < size3; i31++) {
-                                    q5c q5cVar4 = ((is4) sparseArray.valueAt(i31)).b;
-                                    q5cVar4.getClass();
-                                    q5cVar4.c = j25;
-                                    q5cVar4.b = j25;
-                                }
-                            }
-                            int i32 = this.t;
-                            if (i32 == 1835295092) {
-                                this.C = null;
-                                this.x = j25 + this.u;
-                                this.s = (byte) 2;
-                            } else if (i32 == 1836019574 || i32 == 1953653099 || i32 == 1835297121 || i32 == 1835626086 || i32 == 1937007212 || i32 == 1836019558 || i32 == 1953653094 || i32 == 1836475768 || i32 == 1701082227 || i32 == 1835365473) {
-                                ob3 ob3Var5 = (ob3) q84Var;
-                                long j27 = ob3Var5.d;
-                                long j28 = this.u;
-                                long j29 = (j27 + j28) - 8;
-                                if (j28 != this.v && i32 == 1835365473) {
-                                    i18Var.K(8);
-                                    ob3Var5.d(i18Var.a, 0, 8, false);
-                                    az0.a(i18Var);
-                                    ob3Var5.m(i18Var.b, false);
-                                    ob3Var5.f = 0;
-                                }
-                                arrayDeque.push(new gk7(this.t, j29));
-                                if (this.u == this.v) {
-                                    m(j29);
-                                } else {
-                                    h();
-                                }
-                            } else if (i32 == 1751411826 || i32 == 1835296868 || i32 == 1836476516 || i32 == 1936286840 || i32 == 1937011556 || i32 == 1937011827 || i32 == 1668576371 || i32 == 1937011555 || i32 == 1937011578 || i32 == 1937013298 || i32 == 1937007471 || i32 == 1668232756 || i32 == 1937011571 || i32 == 1952867444 || i32 == 1952868452 || i32 == 1953196132 || i32 == 1953654136 || i32 == 1953658222 || i32 == 1886614376 || i32 == 1935763834 || i32 == 1935763823 || i32 == 1936027235 || i32 == 1970628964 || i32 == 1935828848 || i32 == 1936158820 || i32 == 1701606260 || i32 == 1835362404 || i32 == 1701671783 || i32 == 1969517665 || i32 == 1801812339 || i32 == 1768715124) {
-                                if (this.v != 8) {
-                                    throw l18.d("Leaf atom defines extended atom size (unsupported).");
-                                }
-                                if (this.u > 2147483647L) {
-                                    throw l18.d("Leaf atom with length > 2147483647 (unsupported).");
-                                }
-                                i18 i18Var7 = new i18((int) this.u);
-                                System.arraycopy(i18Var6.a, 0, i18Var7.a, 0, 8);
-                                this.w = i18Var7;
-                                this.s = (byte) 1;
-                            } else {
-                                if (this.u > 2147483647L) {
-                                    throw l18.d("Skipping atom with length > 2147483647 (unsupported).");
-                                }
-                                this.w = null;
-                                this.s = (byte) 1;
-                            }
-                        }
-                        if (this.s == 5) {
-                            return 1;
-                        }
+                    } else if (size != this.d.size() - 1) {
+                        i3 = size + 1;
                     }
                 }
-                j = -1;
-                j2 = this.u;
-                int i292 = this.v;
-                j3 = i292;
-                if (j2 < j3) {
-                }
-                if (this.N == j) {
-                }
-                if (this.s == 5) {
-                }
+            } else {
+                i3 = z ? 0 : this.d.size() - 1;
             }
-            q84Var2 = q84Var;
         }
+        if (i3 < 0) {
+            return false;
+        }
+        for (int size2 = this.d.size() - 1; size2 >= i3; size2--) {
+            arrayList.add((ud0) this.d.remove(size2));
+            arrayList2.add(Boolean.TRUE);
+        }
+        return true;
     }
 
-    @Override // p84
-    public final boolean c(q84 q84Var) {
-        yc9 yc9Var;
-        pra a = hmd.a(q84Var, true);
-        if (a != null) {
-            yc9Var = sq5.u(a);
-        } else {
-            qq5 qq5Var = sq5.b;
-            yc9Var = yc9.e;
+    public final void V(gr4 gr4Var) {
+        if (K(2)) {
+            Log.v("FragmentManager", "remove: " + gr4Var + " nesting=" + gr4Var.J);
         }
-        this.r = yc9Var;
-        return a == null;
+        boolean v = gr4Var.v();
+        if (gr4Var.S && v) {
+            return;
+        }
+        rda rdaVar = this.c;
+        synchronized (((ArrayList) rdaVar.a)) {
+            ((ArrayList) rdaVar.a).remove(gr4Var);
+        }
+        gr4Var.w = false;
+        if (L(gr4Var)) {
+            this.G = true;
+        }
+        gr4Var.x = true;
+        d0(gr4Var);
     }
 
-    @Override // p84
-    public final void d(long j, long j2) {
-        SparseArray sparseArray = this.d;
-        int size = sparseArray.size();
-        for (int i = 0; i < size; i++) {
-            ((is4) sparseArray.valueAt(i)).e();
+    public final void W(ArrayList arrayList, ArrayList arrayList2) {
+        if (arrayList.isEmpty()) {
+            return;
         }
-        this.n.clear();
-        this.y = 0;
-        ((PriorityQueue) this.o.e).clear();
-        this.z = j2;
-        this.m.clear();
-        this.O = -1L;
-        h();
-    }
-
-    @Override // p84
-    public final List e() {
-        return this.r;
-    }
-
-    @Override // p84
-    public final void f(r84 r84Var) {
-        int i;
-        int i2 = this.b;
-        if ((i2 & 32) == 0) {
-            r84Var = new zi4(r84Var, this.a);
+        if (arrayList.size() != arrayList2.size()) {
+            qmb.g("Internal error with the back stack records");
+            return;
         }
-        this.I = r84Var;
-        h();
-        v5c[] v5cVarArr = new v5c[2];
-        this.J = v5cVarArr;
-        int i3 = 0;
-        pj8 pj8Var = this.p;
-        if (pj8Var != null) {
-            v5cVarArr[0] = pj8Var;
-            i = 1;
-        } else {
-            i = 0;
-        }
-        int i4 = 100;
-        if ((i2 & 4) != 0) {
-            v5cVarArr[i] = this.I.e0(100, 5);
-            i4 = 101;
+        int size = arrayList.size();
+        int i = 0;
+        int i2 = 0;
+        while (i < size) {
+            if (!((ud0) arrayList.get(i)).o) {
+                if (i2 != i) {
+                    B(arrayList, arrayList2, i2, i);
+                }
+                i2 = i + 1;
+                if (((Boolean) arrayList2.get(i)).booleanValue()) {
+                    while (i2 < size && ((Boolean) arrayList2.get(i2)).booleanValue() && !((ud0) arrayList.get(i2)).o) {
+                        i2++;
+                    }
+                }
+                B(arrayList, arrayList2, i, i2);
+                i = i2 - 1;
+            }
             i++;
         }
-        v5c[] v5cVarArr2 = (v5c[]) egc.V(i, this.J);
-        this.J = v5cVarArr2;
-        for (v5c v5cVar : v5cVarArr2) {
-            v5cVar.g(Q);
-        }
-        List list = this.c;
-        this.K = new v5c[list.size()];
-        while (i3 < this.K.length) {
-            v5c e0 = this.I.e0(i4, 3);
-            e0.g((np4) list.get(i3));
-            this.K[i3] = e0;
-            i3++;
-            i4++;
+        if (i2 != size) {
+            B(arrayList, arrayList2, i2, size);
         }
     }
 
-    public final void h() {
-        this.s = (byte) 0;
-        this.v = 0;
-    }
-
-    public final void j(r2a r2aVar, w11 w11Var) {
-        this.I.m0(r2aVar);
-        this.L = true;
-        w11Var.a = this.O;
-        h();
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:440:0x0804, code lost:
-    
-        h();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:441:0x0807, code lost:
-    
-        return;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void m(long j) {
-        fi7 fi7Var;
+    public final void X(Bundle bundle) {
+        ap4 ap4Var;
         int i;
-        fi7 fi7Var2;
-        ArrayList arrayList;
         int i2;
-        bd3 bd3Var;
-        int i3;
-        ArrayList arrayList2;
-        bd3 bd3Var2;
-        ArrayList arrayList3;
-        int i4;
-        ArrayList arrayList4;
-        ArrayList arrayList5;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        ArrayList arrayList6;
-        byte[] bArr;
-        int i9;
-        boolean z;
-        int i10;
-        int i11;
-        ArrayList arrayList7;
-        ArrayList arrayList8;
-        int i12;
-        int i13;
-        int i14;
-        boolean z2;
-        boolean z3;
-        int i15;
-        bd3 bd3Var3;
-        int i16;
-        int i17;
-        int i18;
-        int i19;
+        Bundle bundle2;
+        ws4 ws4Var;
+        Bundle bundle3;
+        Bundle bundle4;
+        for (String str : bundle.keySet()) {
+            if (str.startsWith("result_") && (bundle4 = bundle.getBundle(str)) != null) {
+                bundle4.setClassLoader(this.w.b.getClassLoader());
+                this.m.put(str.substring(7), bundle4);
+            }
+        }
+        HashMap hashMap = new HashMap();
+        for (String str2 : bundle.keySet()) {
+            if (str2.startsWith("fragment_") && (bundle3 = bundle.getBundle(str2)) != null) {
+                bundle3.setClassLoader(this.w.b.getClassLoader());
+                hashMap.put(str2.substring(9), bundle3);
+            }
+        }
+        rda rdaVar = this.c;
+        HashMap hashMap2 = (HashMap) rdaVar.c;
+        HashMap hashMap3 = (HashMap) rdaVar.b;
+        hashMap2.clear();
+        hashMap2.putAll(hashMap);
+        ls4 ls4Var = (ls4) bundle.getParcelable("state");
+        if (ls4Var == null) {
+            return;
+        }
+        hashMap3.clear();
+        ArrayList arrayList = ls4Var.a;
+        int size = arrayList.size();
+        int i3 = 0;
         while (true) {
-            ArrayDeque arrayDeque = this.m;
-            if (arrayDeque.isEmpty() || ((gk7) arrayDeque.peek()).e != j) {
+            ap4Var = this.o;
+            if (i3 >= size) {
                 break;
             }
-            gk7 gk7Var = (gk7) arrayDeque.pop();
-            int i20 = gk7Var.b;
-            ArrayList arrayList9 = gk7Var.g;
-            ArrayList arrayList10 = gk7Var.f;
-            int i21 = 12;
-            SparseArray sparseArray = this.d;
-            int i22 = this.b;
-            if (i20 == 1836019574) {
-                ur3 i23 = i(arrayList10);
-                gk7 u = gk7Var.u(1836475768);
-                u.getClass();
-                SparseArray sparseArray2 = new SparseArray();
-                ArrayList arrayList11 = u.f;
-                int size = arrayList11.size();
-                long j2 = -9223372036854775807L;
-                int i24 = 0;
-                while (i24 < size) {
-                    hk7 hk7Var = (hk7) arrayList11.get(i24);
-                    int i25 = hk7Var.b;
-                    i18 i18Var = hk7Var.e;
-                    if (i25 == 1953654136) {
-                        i18Var.N(i21);
-                        arrayList3 = arrayList11;
-                        Pair create = Pair.create(Integer.valueOf(i18Var.m()), new bd3(i18Var.m() - 1, i18Var.m(), i18Var.m(), i18Var.m()));
-                        sparseArray2.put(((Integer) create.first).intValue(), (bd3) create.second);
+            Object obj = arrayList.get(i3);
+            i3++;
+            Bundle H = rdaVar.H((String) obj, null);
+            if (H != null) {
+                gr4 gr4Var = (gr4) this.O.b.get(((vs4) H.getParcelable("state")).b);
+                if (gr4Var != null) {
+                    if (K(2)) {
+                        i2 = 2;
+                        Log.v("FragmentManager", "restoreSaveState: re-attaching retained " + gr4Var);
                     } else {
-                        arrayList3 = arrayList11;
-                        if (i25 == 1835362404) {
-                            i18Var.N(8);
-                            j2 = az0.e(i18Var.m()) == 0 ? i18Var.C() : i18Var.G();
-                        }
+                        i2 = 2;
                     }
-                    i24++;
-                    arrayList11 = arrayList3;
-                    i21 = 12;
-                }
-                gk7 u2 = gk7Var.u(1835365473);
-                fi7 f = u2 != null ? az0.f(u2) : null;
-                vv4 vv4Var = new vv4();
-                hk7 v = gk7Var.v(1969517665);
-                if (v != null) {
-                    fi7 k = az0.k(v, (i22 & 1024) != 0);
-                    vv4Var.b(k);
-                    fi7Var = k;
+                    ws4Var = new ws4(ap4Var, rdaVar, gr4Var, H);
+                    bundle2 = H;
                 } else {
-                    fi7Var = null;
+                    i2 = 2;
+                    bundle2 = H;
+                    ws4Var = new ws4(this.o, this.c, this.w.b.getClassLoader(), H(), H);
                 }
-                hk7 v2 = gk7Var.v(1836476516);
-                v2.getClass();
-                fi7 fi7Var3 = new fi7(az0.g(v2.e));
-                ArrayList j3 = az0.j(gk7Var, vv4Var, j2, i23, (i22 & 16) != 0, false, new fs4(this, (byte) 0), false);
-                int size2 = j3.size();
-                if (sparseArray.size() == 0) {
-                    String a = sye.a(j3);
-                    int i26 = 0;
-                    while (i26 < size2) {
-                        w5c w5cVar = (w5c) j3.get(i26);
-                        n5c n5cVar = w5cVar.a;
-                        boolean z4 = n5cVar.m;
-                        int i27 = n5cVar.a;
-                        np4 np4Var = n5cVar.g;
-                        int i28 = size2;
-                        String str = a;
-                        long j4 = n5cVar.e;
-                        int i29 = n5cVar.b;
-                        if (z4) {
-                            v5c e0 = this.I.e0(i26, i29);
-                            e0.d(j4);
-                            i = i26;
-                            mp4 a2 = np4Var.a();
-                            fi7Var2 = fi7Var3;
-                            a2.r = oi7.n(str);
-                            if (i29 == 1) {
-                                int i30 = vv4Var.a;
-                                i2 = i28;
-                                arrayList = j3;
-                                if (i30 != -1 && (i3 = vv4Var.b) != -1) {
-                                    a2.Q = i30;
-                                    a2.R = i3;
-                                }
-                            } else {
-                                arrayList = j3;
-                                i2 = i28;
-                            }
-                            nye.f(i29, f, a2, np4Var.m, fi7Var, fi7Var2);
-                            if (sparseArray2.size() == 1) {
-                                bd3Var = (bd3) sparseArray2.valueAt(0);
-                            } else {
-                                bd3Var = (bd3) sparseArray2.get(i27);
-                                bd3Var.getClass();
-                            }
-                            sparseArray.put(i27, new is4(e0, w5cVar, bd3Var, new np4(a2)));
-                            this.A = Math.max(this.A, j4);
-                        } else {
-                            arrayList = j3;
-                            i = i26;
-                            fi7Var2 = fi7Var3;
-                            i2 = i28;
-                        }
-                        i26 = i + 1;
-                        a = str;
-                        fi7Var3 = fi7Var2;
-                        size2 = i2;
-                        j3 = arrayList;
+                gr4 gr4Var2 = ws4Var.c;
+                gr4Var2.b = bundle2;
+                gr4Var2.K = this;
+                if (K(i2)) {
+                    Log.v("FragmentManager", "restoreSaveState: active (" + gr4Var2.e + "): " + gr4Var2);
+                }
+                ws4Var.l(this.w.b.getClassLoader());
+                rdaVar.w(ws4Var);
+                ws4Var.e = this.v;
+            }
+        }
+        ms4 ms4Var = this.O;
+        ms4Var.getClass();
+        ArrayList arrayList2 = new ArrayList(ms4Var.b.values());
+        int size2 = arrayList2.size();
+        int i4 = 0;
+        while (i4 < size2) {
+            Object obj2 = arrayList2.get(i4);
+            i4++;
+            gr4 gr4Var3 = (gr4) obj2;
+            if (hashMap3.get(gr4Var3.e) == null) {
+                if (K(2)) {
+                    Log.v("FragmentManager", "Discarding retained Fragment " + gr4Var3 + " that was not found in the set of active Fragments " + ls4Var.a);
+                }
+                this.O.f(gr4Var3);
+                gr4Var3.K = this;
+                ws4 ws4Var2 = new ws4(ap4Var, rdaVar, gr4Var3);
+                ws4Var2.e = 1;
+                ws4Var2.j();
+                gr4Var3.x = true;
+                ws4Var2.j();
+            }
+        }
+        ArrayList arrayList3 = ls4Var.b;
+        ((ArrayList) rdaVar.a).clear();
+        if (arrayList3 != null) {
+            int size3 = arrayList3.size();
+            int i5 = 0;
+            while (i5 < size3) {
+                Object obj3 = arrayList3.get(i5);
+                i5++;
+                String str3 = (String) obj3;
+                gr4 l = rdaVar.l(str3);
+                if (l == null) {
+                    qmb.g(sw6.o("No instantiated fragment for (", str3, ")"));
+                    return;
+                }
+                if (K(2)) {
+                    Log.v("FragmentManager", "restoreSaveState: added (" + str3 + "): " + l);
+                }
+                rdaVar.c(l);
+            }
+        }
+        if (ls4Var.c != null) {
+            this.d = new ArrayList(ls4Var.c.length);
+            int i6 = 0;
+            while (true) {
+                vd0[] vd0VarArr = ls4Var.c;
+                if (i6 >= vd0VarArr.length) {
+                    break;
+                }
+                vd0 vd0Var = vd0VarArr[i6];
+                ArrayList arrayList4 = vd0Var.b;
+                ud0 ud0Var = new ud0(this);
+                int[] iArr = vd0Var.a;
+                int i7 = 0;
+                int i8 = 0;
+                while (i7 < iArr.length) {
+                    zs4 zs4Var = new zs4();
+                    int i9 = i7 + 1;
+                    zs4Var.a = iArr[i7];
+                    if (K(2)) {
+                        Log.v("FragmentManager", "Instantiate " + ud0Var + " op #" + i8 + " base fragment #" + iArr[i9]);
                     }
-                    this.I.C();
+                    zs4Var.h = c66.values()[vd0Var.c[i8]];
+                    zs4Var.i = c66.values()[vd0Var.d[i8]];
+                    int i10 = i7 + 2;
+                    zs4Var.c = iArr[i9] != 0;
+                    int i11 = iArr[i10];
+                    zs4Var.d = i11;
+                    int i12 = iArr[i7 + 3];
+                    zs4Var.e = i12;
+                    int i13 = i7 + 5;
+                    int i14 = iArr[i7 + 4];
+                    zs4Var.f = i14;
+                    i7 += 6;
+                    int[] iArr2 = iArr;
+                    int i15 = iArr2[i13];
+                    zs4Var.g = i15;
+                    ud0Var.b = i11;
+                    ud0Var.c = i12;
+                    ud0Var.d = i14;
+                    ud0Var.e = i15;
+                    ud0Var.b(zs4Var);
+                    i8++;
+                    iArr = iArr2;
+                }
+                ud0Var.f = vd0Var.e;
+                ud0Var.h = vd0Var.f;
+                ud0Var.g = true;
+                ud0Var.i = vd0Var.n;
+                ud0Var.j = vd0Var.r;
+                ud0Var.k = vd0Var.s;
+                ud0Var.l = vd0Var.w;
+                ud0Var.m = vd0Var.x;
+                ud0Var.n = vd0Var.y;
+                ud0Var.o = vd0Var.E;
+                ud0Var.s = vd0Var.h;
+                for (int i16 = 0; i16 < arrayList4.size(); i16++) {
+                    String str4 = (String) arrayList4.get(i16);
+                    if (str4 != null) {
+                        ((zs4) ud0Var.a.get(i16)).b = rdaVar.l(str4);
+                    }
+                }
+                ud0Var.c(1);
+                if (K(2)) {
+                    StringBuilder l2 = mm9.l(i6, "restoreAllState: back stack #", " (index ");
+                    l2.append(ud0Var.s);
+                    l2.append("): ");
+                    l2.append(ud0Var);
+                    Log.v("FragmentManager", l2.toString());
+                    PrintWriter printWriter = new PrintWriter(new nh6());
+                    ud0Var.g("  ", printWriter, false);
+                    printWriter.close();
+                }
+                this.d.add(ud0Var);
+                i6++;
+            }
+            i = 0;
+        } else {
+            i = 0;
+            this.d = new ArrayList();
+        }
+        this.k.set(ls4Var.d);
+        String str5 = ls4Var.e;
+        if (str5 != null) {
+            gr4 l3 = rdaVar.l(str5);
+            this.z = l3;
+            r(l3);
+        }
+        ArrayList arrayList5 = ls4Var.f;
+        if (arrayList5 != null) {
+            for (int i17 = i; i17 < arrayList5.size(); i17++) {
+                this.l.put((String) arrayList5.get(i17), (wd0) ls4Var.h.get(i17));
+            }
+        }
+        this.F = new ArrayDeque(ls4Var.n);
+    }
+
+    public final Bundle Y() {
+        int i;
+        ArrayList arrayList;
+        vd0[] vd0VarArr;
+        Bundle bundle;
+        Bundle bundle2 = new Bundle();
+        E();
+        x();
+        A(true);
+        this.H = true;
+        this.O.g = true;
+        rda rdaVar = this.c;
+        rdaVar.getClass();
+        HashMap hashMap = (HashMap) rdaVar.b;
+        ArrayList arrayList2 = new ArrayList(hashMap.size());
+        Iterator it = hashMap.values().iterator();
+        while (true) {
+            if (!it.hasNext()) {
+                break;
+            }
+            ws4 ws4Var = (ws4) it.next();
+            if (ws4Var != null) {
+                gr4 gr4Var = ws4Var.c;
+                String str = gr4Var.e;
+                Bundle bundle3 = new Bundle();
+                gr4 gr4Var2 = ws4Var.c;
+                if (gr4Var2.a == -1 && (bundle = gr4Var2.b) != null) {
+                    bundle3.putAll(bundle);
+                }
+                bundle3.putParcelable("state", new vs4(gr4Var2));
+                if (gr4Var2.a > 0) {
+                    Bundle bundle4 = new Bundle();
+                    gr4Var2.G(bundle4);
+                    if (!bundle4.isEmpty()) {
+                        bundle3.putBundle("savedInstanceState", bundle4);
+                    }
+                    ws4Var.a.N(gr4Var2, bundle4, false);
+                    Bundle bundle5 = new Bundle();
+                    gr4Var2.h0.h(bundle5);
+                    if (!bundle5.isEmpty()) {
+                        bundle3.putBundle("registryState", bundle5);
+                    }
+                    Bundle Y = gr4Var2.M.Y();
+                    if (!Y.isEmpty()) {
+                        bundle3.putBundle("childFragmentManager", Y);
+                    }
+                    SparseArray<? extends Parcelable> sparseArray = gr4Var2.c;
+                    if (sparseArray != null) {
+                        bundle3.putSparseParcelableArray("viewState", sparseArray);
+                    }
+                    Bundle bundle6 = gr4Var2.d;
+                    if (bundle6 != null) {
+                        bundle3.putBundle("viewRegistryState", bundle6);
+                    }
+                }
+                Bundle bundle7 = gr4Var2.f;
+                if (bundle7 != null) {
+                    bundle3.putBundle("arguments", bundle7);
+                }
+                rdaVar.H(str, bundle3);
+                arrayList2.add(gr4Var.e);
+                if (K(2)) {
+                    Log.v("FragmentManager", "Saved state of " + gr4Var + ": " + gr4Var.b);
+                }
+            }
+        }
+        HashMap hashMap2 = (HashMap) this.c.c;
+        if (!hashMap2.isEmpty()) {
+            rda rdaVar2 = this.c;
+            synchronized (((ArrayList) rdaVar2.a)) {
+                if (((ArrayList) rdaVar2.a).isEmpty()) {
+                    arrayList = null;
                 } else {
-                    ArrayList arrayList12 = j3;
-                    int i31 = 0;
-                    int i32 = 0;
-                    while (true) {
-                        arrayList2 = arrayList12;
-                        if (i31 >= size2) {
-                            break;
-                        }
-                        if (((w5c) arrayList2.get(i31)).a.m) {
-                            i32++;
-                        }
-                        i31++;
-                        arrayList12 = arrayList2;
-                    }
-                    u0f.p(sparseArray.size() == i32);
-                    for (int i33 = 0; i33 < size2; i33++) {
-                        w5c w5cVar2 = (w5c) arrayList2.get(i33);
-                        n5c n5cVar2 = w5cVar2.a;
-                        boolean z5 = n5cVar2.m;
-                        int i34 = n5cVar2.a;
-                        if (z5) {
-                            is4 is4Var = (is4) sparseArray.get(i34);
-                            if (sparseArray2.size() == 1) {
-                                bd3Var2 = (bd3) sparseArray2.valueAt(0);
-                            } else {
-                                bd3Var2 = (bd3) sparseArray2.get(i34);
-                                bd3Var2.getClass();
-                            }
-                            is4Var.d = w5cVar2;
-                            is4Var.e = bd3Var2;
-                            if (is4Var.l == null) {
-                                is4Var.a.g(is4Var.m);
-                            }
-                            is4Var.e();
+                    arrayList = new ArrayList(((ArrayList) rdaVar2.a).size());
+                    ArrayList arrayList3 = (ArrayList) rdaVar2.a;
+                    int size = arrayList3.size();
+                    int i2 = 0;
+                    while (i2 < size) {
+                        Object obj = arrayList3.get(i2);
+                        i2++;
+                        gr4 gr4Var3 = (gr4) obj;
+                        arrayList.add(gr4Var3.e);
+                        if (K(2)) {
+                            Log.v("FragmentManager", "saveAllState: adding fragment (" + gr4Var3.e + "): " + gr4Var3);
                         }
                     }
                 }
-            } else if (i20 == 1836019558) {
-                int size3 = arrayList9.size();
-                int i35 = 0;
-                while (i35 < size3) {
-                    gk7 gk7Var2 = (gk7) arrayList9.get(i35);
-                    if (gk7Var2.b == 1953653094) {
-                        hk7 v3 = gk7Var2.v(1952868452);
-                        ArrayList arrayList13 = gk7Var2.f;
-                        v3.getClass();
-                        i18 i18Var2 = v3.e;
-                        i18Var2.N(8);
-                        int m = i18Var2.m();
-                        byte[] bArr2 = az0.a;
-                        is4 is4Var2 = (is4) sparseArray.get(i18Var2.m());
-                        if (is4Var2 == null) {
-                            i4 = size3;
-                            is4Var2 = null;
-                        } else {
-                            q5c q5cVar = is4Var2.b;
-                            if ((m & 1) != 0) {
-                                long G = i18Var2.G();
-                                q5cVar.b = G;
-                                q5cVar.c = G;
-                            }
-                            bd3 bd3Var4 = is4Var2.e;
-                            int m2 = (m & 2) != 0 ? i18Var2.m() - 1 : bd3Var4.a;
-                            int m3 = (m & 8) != 0 ? i18Var2.m() : bd3Var4.b;
-                            if ((m & 16) != 0) {
-                                i4 = size3;
-                                i7 = i18Var2.m();
-                            } else {
-                                i4 = size3;
-                                i7 = bd3Var4.c;
-                            }
-                            q5cVar.a = new bd3(m2, m3, i7, (m & 32) != 0 ? i18Var2.m() : bd3Var4.d);
-                        }
-                        if (is4Var2 != null) {
-                            q5c q5cVar2 = is4Var2.b;
-                            long j5 = q5cVar2.p;
-                            boolean z6 = q5cVar2.q;
-                            is4Var2.e();
-                            is4Var2.n = true;
-                            hk7 v4 = gk7Var2.v(1952867444);
-                            if (v4 == null || (i22 & 2) != 0) {
-                                q5cVar2.p = j5;
-                                q5cVar2.q = z6;
-                            } else {
-                                i18 i18Var3 = v4.e;
-                                i18Var3.N(8);
-                                q5cVar2.p = az0.e(i18Var3.m()) == 1 ? i18Var3.G() : i18Var3.C();
-                                q5cVar2.q = true;
-                            }
-                            int size4 = arrayList13.size();
-                            int i36 = 0;
-                            int i37 = 0;
-                            int i38 = 0;
-                            while (true) {
-                                i8 = 1953658222;
-                                if (i36 >= size4) {
-                                    break;
-                                }
-                                hk7 hk7Var2 = (hk7) arrayList13.get(i36);
-                                ArrayList arrayList14 = arrayList9;
-                                if (hk7Var2.b == 1953658222) {
-                                    i18 i18Var4 = hk7Var2.e;
-                                    i18Var4.N(12);
-                                    int E = i18Var4.E();
-                                    if (E > 0) {
-                                        i38 += E;
-                                        i37++;
-                                    }
-                                }
-                                i36++;
-                                arrayList9 = arrayList14;
-                            }
-                            arrayList4 = arrayList9;
-                            is4Var2.h = 0;
-                            is4Var2.g = 0;
-                            is4Var2.f = 0;
-                            q5cVar2.d = i37;
-                            q5cVar2.e = i38;
-                            if (q5cVar2.g.length < i37) {
-                                q5cVar2.f = new long[i37];
-                                q5cVar2.g = new int[i37];
-                            }
-                            if (q5cVar2.h.length < i38) {
-                                int i39 = (i38 * lq7.I1) / 100;
-                                q5cVar2.h = new int[i39];
-                                q5cVar2.i = new long[i39];
-                                q5cVar2.j = new boolean[i39];
-                                q5cVar2.l = new boolean[i39];
-                            }
-                            int i40 = 0;
-                            int i41 = 0;
-                            int i42 = 0;
-                            while (true) {
-                                long j6 = 0;
-                                if (i40 < size4) {
-                                    hk7 hk7Var3 = (hk7) arrayList13.get(i40);
-                                    if (hk7Var3.b == i8) {
-                                        int i43 = i41 + 1;
-                                        i18 i18Var5 = hk7Var3.e;
-                                        i18Var5.N(8);
-                                        int m4 = i18Var5.m();
-                                        byte[] bArr3 = az0.a;
-                                        i10 = size4;
-                                        n5c n5cVar3 = is4Var2.d.a;
-                                        i11 = i40;
-                                        bd3 bd3Var5 = q5cVar2.a;
-                                        String str2 = egc.a;
-                                        arrayList7 = arrayList10;
-                                        q5cVar2.g[i41] = i18Var5.E();
-                                        long[] jArr = q5cVar2.f;
-                                        i12 = i35;
-                                        i13 = i22;
-                                        long j7 = q5cVar2.b;
-                                        jArr[i41] = j7;
-                                        if ((m4 & 1) != 0) {
-                                            jArr[i41] = j7 + i18Var5.m();
-                                        }
-                                        boolean z7 = (m4 & 4) != 0;
-                                        int i44 = bd3Var5.d;
-                                        if (z7) {
-                                            i44 = i18Var5.m();
-                                        }
-                                        boolean z8 = (m4 & 256) != 0;
-                                        boolean z9 = z7;
-                                        boolean z10 = (m4 & 512) != 0;
-                                        boolean z11 = (m4 & 1024) != 0;
-                                        boolean z12 = (m4 & 2048) != 0;
-                                        boolean z13 = z11;
-                                        uq5 uq5Var = n5cVar3.i;
-                                        int i45 = i41;
-                                        uq5 uq5Var2 = n5cVar3.j;
-                                        if (uq5Var != null) {
-                                            i14 = i44;
-                                            z2 = z8;
-                                            if (uq5Var.b != 1 || uq5Var2 == null) {
-                                                arrayList8 = arrayList13;
-                                            } else {
-                                                if (uq5Var.a(0) == 0) {
-                                                    arrayList8 = arrayList13;
-                                                } else {
-                                                    long a3 = uq5Var.a(0);
-                                                    long j8 = n5cVar3.d;
-                                                    RoundingMode roundingMode = RoundingMode.DOWN;
-                                                    long b0 = egc.b0(a3, 1000000L, j8, roundingMode);
-                                                    arrayList8 = arrayList13;
-                                                    i19 = b0 + egc.b0(uq5Var2.a(0), 1000000L, n5cVar3.c, roundingMode) >= n5cVar3.e ? 0 : 0;
-                                                }
-                                                j6 = uq5Var2.a(i19);
-                                            }
-                                        } else {
-                                            arrayList8 = arrayList13;
-                                            i14 = i44;
-                                            z2 = z8;
-                                        }
-                                        int[] iArr = q5cVar2.h;
-                                        long[] jArr2 = q5cVar2.i;
-                                        boolean[] zArr = q5cVar2.j;
-                                        boolean z14 = n5cVar3.b == 2 && (i13 & 1) != 0;
-                                        int i46 = q5cVar2.g[i45] + i42;
-                                        long j9 = n5cVar3.c;
-                                        long j10 = q5cVar2.p;
-                                        while (i42 < i46) {
-                                            int m5 = z2 ? i18Var5.m() : bd3Var5.b;
-                                            boolean[] zArr2 = zArr;
-                                            if (m5 < 0) {
-                                                throw l18.a("Unexpected negative value: " + m5, null);
-                                            }
-                                            if (z10) {
-                                                z3 = z14;
-                                                i15 = i18Var5.m();
-                                            } else {
-                                                z3 = z14;
-                                                i15 = bd3Var5.c;
-                                            }
-                                            if (i15 < 0) {
-                                                throw l18.a("Unexpected negative value: " + i15, null);
-                                            }
-                                            int m6 = z13 ? i18Var5.m() : (i42 == 0 && z9) ? i14 : bd3Var5.d;
-                                            if (z12) {
-                                                bd3Var3 = bd3Var5;
-                                                i16 = i18Var5.m();
-                                                i18 = i42;
-                                                i17 = i46;
-                                            } else {
-                                                bd3Var3 = bd3Var5;
-                                                i16 = 0;
-                                                i17 = i46;
-                                                i18 = i42;
-                                            }
-                                            long b02 = egc.b0((i16 + j10) - j6, 1000000L, j9, RoundingMode.DOWN);
-                                            jArr2[i18] = b02;
-                                            if (!q5cVar2.q) {
-                                                jArr2[i18] = b02 + is4Var2.d.i;
-                                            }
-                                            iArr[i18] = i15;
-                                            zArr2[i18] = ((m6 >> 16) & 1) == 0 && (!z3 || i18 == 0);
-                                            j10 += m5;
-                                            i42 = i18 + 1;
-                                            i46 = i17;
-                                            zArr = zArr2;
-                                            z14 = z3;
-                                            bd3Var5 = bd3Var3;
-                                        }
-                                        q5cVar2.p = j10;
-                                        i41 = i43;
-                                        i42 = i46;
-                                    } else {
-                                        i10 = size4;
-                                        i11 = i40;
-                                        arrayList7 = arrayList10;
-                                        arrayList8 = arrayList13;
-                                        i12 = i35;
-                                        i13 = i22;
-                                    }
-                                    i40 = i11 + 1;
-                                    size4 = i10;
-                                    arrayList10 = arrayList7;
-                                    i22 = i13;
-                                    i35 = i12;
-                                    arrayList13 = arrayList8;
-                                    i8 = 1953658222;
-                                } else {
-                                    arrayList5 = arrayList10;
-                                    ArrayList arrayList15 = arrayList13;
-                                    i5 = i35;
-                                    i6 = i22;
-                                    n5c n5cVar4 = is4Var2.d.a;
-                                    bd3 bd3Var6 = q5cVar2.a;
-                                    bd3Var6.getClass();
-                                    int i47 = bd3Var6.a;
-                                    p5c[] p5cVarArr = n5cVar4.n;
-                                    p5c p5cVar = p5cVarArr == null ? null : p5cVarArr[i47];
-                                    hk7 v5 = gk7Var2.v(1935763834);
-                                    if (v5 != null) {
-                                        p5cVar.getClass();
-                                        i18 i18Var6 = v5.e;
-                                        short s = p5cVar.d;
-                                        i18Var6.N(8);
-                                        int m7 = i18Var6.m();
-                                        byte[] bArr4 = az0.a;
-                                        if ((m7 & 1) == 1) {
-                                            i18Var6.O(8);
-                                        }
-                                        int A = i18Var6.A();
-                                        int E2 = i18Var6.E();
-                                        if (E2 > q5cVar2.e) {
-                                            StringBuilder l = jl9.l(E2, "Saiz sample count ", " is greater than fragment sample count");
-                                            l.append(q5cVar2.e);
-                                            throw l18.a(l.toString(), null);
-                                        }
-                                        if (A == 0) {
-                                            boolean[] zArr3 = q5cVar2.l;
-                                            i9 = 0;
-                                            for (int i48 = 0; i48 < E2; i48++) {
-                                                int A2 = i18Var6.A();
-                                                i9 += A2;
-                                                zArr3[i48] = A2 > s;
-                                            }
-                                            z = false;
-                                        } else {
-                                            i9 = A * E2;
-                                            z = false;
-                                            Arrays.fill(q5cVar2.l, 0, E2, A > s);
-                                        }
-                                        Arrays.fill(q5cVar2.l, E2, q5cVar2.e, z);
-                                        if (i9 > 0) {
-                                            q5cVar2.n.K(i9);
-                                            q5cVar2.k = true;
-                                            q5cVar2.o = true;
-                                        }
-                                    }
-                                    hk7 v6 = gk7Var2.v(1935763823);
-                                    if (v6 != null) {
-                                        i18 i18Var7 = v6.e;
-                                        i18Var7.N(8);
-                                        int m8 = i18Var7.m();
-                                        byte[] bArr5 = az0.a;
-                                        if ((m8 & 1) == 1) {
-                                            i18Var7.O(8);
-                                        }
-                                        int E3 = i18Var7.E();
-                                        if (E3 != 1) {
-                                            throw l18.a("Unexpected saio entry count: " + E3, null);
-                                        }
-                                        q5cVar2.c += az0.e(m8) == 0 ? i18Var7.C() : i18Var7.G();
-                                    }
-                                    hk7 v7 = gk7Var2.v(1936027235);
-                                    if (v7 != null) {
-                                        k(v7.e, 0, q5cVar2);
-                                    }
-                                    String str3 = p5cVar != null ? p5cVar.b : null;
-                                    i18 i18Var8 = null;
-                                    i18 i18Var9 = null;
-                                    int i49 = 0;
-                                    while (true) {
-                                        arrayList6 = arrayList15;
-                                        if (i49 >= arrayList15.size()) {
-                                            break;
-                                        }
-                                        hk7 hk7Var4 = (hk7) arrayList6.get(i49);
-                                        i18 i18Var10 = hk7Var4.e;
-                                        int i50 = hk7Var4.b;
-                                        if (i50 == 1935828848) {
-                                            i18Var10.N(12);
-                                            if (i18Var10.m() == 1936025959) {
-                                                i18Var8 = i18Var10;
-                                            }
-                                        } else if (i50 == 1936158820) {
-                                            i18Var10.N(12);
-                                            if (i18Var10.m() == 1936025959) {
-                                                i18Var9 = i18Var10;
-                                            }
-                                        }
-                                        i49++;
-                                        arrayList15 = arrayList6;
-                                    }
-                                    if (i18Var8 != null && i18Var9 != null) {
-                                        i18Var8.N(8);
-                                        int e = az0.e(i18Var8.m());
-                                        i18Var8.O(4);
-                                        if (e == 1) {
-                                            i18Var8.O(4);
-                                        }
-                                        if (i18Var8.m() != 1) {
-                                            throw l18.d("Entry count in sbgp != 1 (unsupported).");
-                                        }
-                                        i18Var9.N(8);
-                                        int e2 = az0.e(i18Var9.m());
-                                        i18Var9.O(4);
-                                        long C = e2 >= 1 ? i18Var9.C() : 0L;
-                                        if (e2 >= 2) {
-                                            i18Var9.O(4);
-                                        }
-                                        if (i18Var9.C() != 1) {
-                                            throw l18.d("Entry count in sgpd != 1 (unsupported).");
-                                        }
-                                        if (e2 >= 1 && C == 0) {
-                                            i18Var9.O(4);
-                                        }
-                                        i18Var9.O(1);
-                                        int A3 = i18Var9.A();
-                                        int i51 = (A3 & lq7.O3) >> 4;
-                                        int i52 = A3 & 15;
-                                        boolean z15 = i18Var9.A() == 1;
-                                        if (z15) {
-                                            int A4 = i18Var9.A();
-                                            byte[] bArr6 = new byte[16];
-                                            i18Var9.k(0, 16, bArr6);
-                                            if (A4 == 0) {
-                                                int A5 = i18Var9.A();
-                                                byte[] bArr7 = new byte[A5];
-                                                i18Var9.k(0, A5, bArr7);
-                                                bArr = bArr7;
-                                            } else {
-                                                bArr = null;
-                                            }
-                                            q5cVar2.k = true;
-                                            q5cVar2.m = new p5c(z15, str3, A4, bArr6, i51, i52, bArr);
-                                        }
-                                    }
-                                    int size5 = arrayList6.size();
-                                    for (int i53 = 0; i53 < size5; i53++) {
-                                        hk7 hk7Var5 = (hk7) arrayList6.get(i53);
-                                        if (hk7Var5.b == 1970628964) {
-                                            i18 i18Var11 = hk7Var5.e;
-                                            i18Var11.N(8);
-                                            byte[] bArr8 = this.h;
-                                            i18Var11.k(0, 16, bArr8);
-                                            if (Arrays.equals(bArr8, P)) {
-                                                k(i18Var11, 16, q5cVar2);
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                            i35 = i5 + 1;
-                            size3 = i4;
-                            arrayList9 = arrayList4;
-                            arrayList10 = arrayList5;
-                            i22 = i6;
-                        }
-                    } else {
-                        i4 = size3;
-                    }
-                    arrayList4 = arrayList9;
-                    arrayList5 = arrayList10;
-                    i5 = i35;
-                    i6 = i22;
-                    i35 = i5 + 1;
-                    size3 = i4;
-                    arrayList9 = arrayList4;
-                    arrayList10 = arrayList5;
-                    i22 = i6;
-                }
-                ur3 i54 = i(arrayList10);
-                if (i54 != null) {
-                    int size6 = sparseArray.size();
-                    for (int i55 = 0; i55 < size6; i55++) {
-                        is4 is4Var3 = (is4) sparseArray.valueAt(i55);
-                        n5c n5cVar5 = is4Var3.d.a;
-                        bd3 bd3Var7 = is4Var3.b.a;
-                        String str4 = egc.a;
-                        int i56 = bd3Var7.a;
-                        p5c[] p5cVarArr2 = n5cVar5.n;
-                        p5c p5cVar2 = p5cVarArr2 == null ? null : p5cVarArr2[i56];
-                        ur3 a4 = i54.a(p5cVar2 != null ? p5cVar2.b : null);
-                        mp4 a5 = is4Var3.m.a();
-                        a5.w = a4;
-                        np4 np4Var2 = new np4(a5);
-                        if (is4Var3.l != null) {
-                            is4Var3.l = np4Var2;
-                        } else {
-                            is4Var3.a.g(np4Var2);
-                        }
+            }
+            int size2 = this.d.size();
+            if (size2 > 0) {
+                vd0VarArr = new vd0[size2];
+                for (i = 0; i < size2; i++) {
+                    vd0VarArr[i] = new vd0((ud0) this.d.get(i));
+                    if (K(2)) {
+                        StringBuilder l = mm9.l(i, "saveAllState: adding back stack #", ": ");
+                        l.append(this.d.get(i));
+                        Log.v("FragmentManager", l.toString());
                     }
                 }
-                if (this.z != -9223372036854775807L) {
-                    int size7 = sparseArray.size();
-                    for (int i57 = 0; i57 < size7; i57++) {
-                        is4 is4Var4 = (is4) sparseArray.valueAt(i57);
-                        long j11 = this.z;
-                        int i58 = is4Var4.f;
-                        while (true) {
-                            q5c q5cVar3 = is4Var4.b;
-                            if (i58 < q5cVar3.e && q5cVar3.i[i58] <= j11) {
-                                if (q5cVar3.j[i58]) {
-                                    is4Var4.i = i58;
-                                }
-                                i58++;
-                            }
-                        }
-                    }
-                    this.z = -9223372036854775807L;
-                }
-            } else if (!arrayDeque.isEmpty()) {
-                ((gk7) arrayDeque.peek()).g.add(gk7Var);
+            } else {
+                vd0VarArr = null;
+            }
+            ls4 ls4Var = new ls4();
+            ls4Var.e = null;
+            ArrayList arrayList4 = new ArrayList();
+            ls4Var.f = arrayList4;
+            ArrayList arrayList5 = new ArrayList();
+            ls4Var.h = arrayList5;
+            ls4Var.a = arrayList2;
+            ls4Var.b = arrayList;
+            ls4Var.c = vd0VarArr;
+            ls4Var.d = this.k.get();
+            gr4 gr4Var4 = this.z;
+            if (gr4Var4 != null) {
+                ls4Var.e = gr4Var4.e;
+            }
+            arrayList4.addAll(this.l.keySet());
+            arrayList5.addAll(this.l.values());
+            ls4Var.n = new ArrayList(this.F);
+            bundle2.putParcelable("state", ls4Var);
+            for (String str2 : this.m.keySet()) {
+                bundle2.putBundle(m00.i("result_", str2), (Bundle) this.m.get(str2));
+            }
+            for (String str3 : hashMap2.keySet()) {
+                bundle2.putBundle(m00.i("fragment_", str3), (Bundle) hashMap2.get(str3));
+            }
+        } else if (K(2)) {
+            Log.v("FragmentManager", "saveAllState: no fragments!");
+            return bundle2;
+        }
+        return bundle2;
+    }
+
+    public final void Z() {
+        synchronized (this.a) {
+            if (this.a.size() == 1) {
+                this.w.c.removeCallbacks(this.P);
+                this.w.c.post(this.P);
+                h0();
             }
         }
     }
 
-    @Override // p84
-    public final p84 a() {
-        return this;
+    public final ws4 a(gr4 gr4Var) {
+        String str = gr4Var.c0;
+        if (str != null) {
+            ys4.c(gr4Var, str);
+        }
+        if (K(2)) {
+            Log.v("FragmentManager", "add: " + gr4Var);
+        }
+        ws4 g = g(gr4Var);
+        gr4Var.K = this;
+        rda rdaVar = this.c;
+        rdaVar.w(g);
+        if (!gr4Var.S) {
+            rdaVar.c(gr4Var);
+            gr4Var.x = false;
+            gr4Var.a0 = false;
+            if (L(gr4Var)) {
+                this.G = true;
+            }
+        }
+        return g;
     }
 
-    @Override // p84
-    public final void release() {
+    public final void a0(gr4 gr4Var, boolean z) {
+        ViewGroup G = G(gr4Var);
+        if (G == null || !(G instanceof kr4)) {
+            return;
+        }
+        ((kr4) G).setDrawDisappearingViewsLast(!z);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void b(ir4 ir4Var, bte bteVar, gr4 gr4Var) {
+        ms4 ms4Var;
+        if (this.w != null) {
+            qmb.g("Already attached");
+            return;
+        }
+        this.w = ir4Var;
+        this.x = bteVar;
+        this.y = gr4Var;
+        CopyOnWriteArrayList copyOnWriteArrayList = this.p;
+        if (gr4Var != 0) {
+            copyOnWriteArrayList.add(new es4(gr4Var));
+        } else if (ir4Var != null) {
+            copyOnWriteArrayList.add(ir4Var);
+        }
+        if (this.y != null) {
+            h0();
+        }
+        if (ir4Var != null) {
+            cw7 p = ir4Var.e.p();
+            this.g = p;
+            ir4 ir4Var2 = gr4Var != 0 ? gr4Var : ir4Var;
+            p.getClass();
+            bs4 bs4Var = this.j;
+            bs4Var.getClass();
+            n66 m = ir4Var2.m();
+            if (m.b != c66.a) {
+                bs4Var.b.add(new aw7(p, m, bs4Var));
+                p.c();
+                bs4Var.c = new m13(0, p, cw7.class, "updateEnabledCallbacks", "updateEnabledCallbacks()V", 0, (byte) 3);
+            }
+        }
+        if (gr4Var != 0) {
+            ms4 ms4Var2 = gr4Var.K.O;
+            HashMap hashMap = ms4Var2.c;
+            ms4Var = (ms4) hashMap.get(gr4Var.e);
+            if (ms4Var == null) {
+                ms4Var = new ms4(ms4Var2.e);
+                hashMap.put(gr4Var.e, ms4Var);
+            }
+            this.O = ms4Var;
+        } else if (ir4Var != null) {
+            ms4Var = (ms4) new wm8(ir4Var.e.f(), ms4.h).r(ms4.class);
+            this.O = ms4Var;
+        } else {
+            ms4Var = new ms4(false);
+            this.O = ms4Var;
+        }
+        ms4Var.g = P();
+        this.c.d = this.O;
+        ir4 ir4Var3 = this.w;
+        if (ir4Var3 != null && gr4Var == 0) {
+            no g = ir4Var3.g();
+            g.f("android:support:fragments", new kr2(this, (byte) 2));
+            Bundle c = g.c("android:support:fragments");
+            if (c != null) {
+                X(c);
+            }
+        }
+        ir4 ir4Var4 = this.w;
+        if (ir4Var4 != null) {
+            mr2 mr2Var = ir4Var4.e.x;
+            String concat = "FragmentManager:".concat(gr4Var != 0 ? m00.k(new StringBuilder(), gr4Var.e, ":") : "");
+            this.C = mr2Var.c(concat.concat("StartActivityForResult"), new s9((byte) 1), new tq3(this));
+            this.D = mr2Var.c(concat.concat("StartIntentSenderForResult"), new s9((byte) 3), new uh4((Object) this, (byte) 4));
+            this.E = mr2Var.c(concat.concat("RequestPermissions"), new s9((byte) 0), new fo3((Object) this, (byte) 5));
+        }
+        ir4 ir4Var5 = this.w;
+        if (ir4Var5 != null) {
+            ir4Var5.e.o(this.q);
+        }
+        ir4 ir4Var6 = this.w;
+        if (ir4Var6 != null) {
+            ir4Var6.e.E.add(this.r);
+        }
+        ir4 ir4Var7 = this.w;
+        if (ir4Var7 != null) {
+            ir4Var7.e.G.add(this.s);
+        }
+        ir4 ir4Var8 = this.w;
+        if (ir4Var8 != null) {
+            ir4Var8.e.H.add(this.t);
+        }
+        ir4 ir4Var9 = this.w;
+        if (ir4Var9 == null || gr4Var != 0) {
+            return;
+        }
+        vn3 vn3Var = ir4Var9.e.c;
+        ((CopyOnWriteArrayList) vn3Var.c).add(this.u);
+        ((Runnable) vn3Var.b).run();
+    }
+
+    public final void b0(gr4 gr4Var, c66 c66Var) {
+        if (gr4Var == this.c.l(gr4Var.e) && (gr4Var.L == null || gr4Var.K == this)) {
+            gr4Var.d0 = c66Var;
+        } else {
+            x22.h("Fragment ", gr4Var, " is not an active fragment of FragmentManager ", this);
+        }
+    }
+
+    public final void c(gr4 gr4Var) {
+        if (K(2)) {
+            Log.v("FragmentManager", "attach: " + gr4Var);
+        }
+        if (gr4Var.S) {
+            gr4Var.S = false;
+            if (gr4Var.w) {
+                return;
+            }
+            this.c.c(gr4Var);
+            if (K(2)) {
+                Log.v("FragmentManager", "add from attach: " + gr4Var);
+            }
+            if (L(gr4Var)) {
+                this.G = true;
+            }
+        }
+    }
+
+    public final void c0(gr4 gr4Var) {
+        if (gr4Var != null) {
+            if (gr4Var != this.c.l(gr4Var.e) || (gr4Var.L != null && gr4Var.K != this)) {
+                x22.h("Fragment ", gr4Var, " is not an active fragment of FragmentManager ", this);
+                return;
+            }
+        }
+        gr4 gr4Var2 = this.z;
+        this.z = gr4Var;
+        r(gr4Var2);
+        r(this.z);
+    }
+
+    public final void d() {
+        this.b = false;
+        this.M.clear();
+        this.L.clear();
+    }
+
+    public final void d0(gr4 gr4Var) {
+        ViewGroup G = G(gr4Var);
+        if (G != null) {
+            fr4 fr4Var = gr4Var.Z;
+            if ((fr4Var == null ? 0 : fr4Var.e) + (fr4Var == null ? 0 : fr4Var.d) + (fr4Var == null ? 0 : fr4Var.c) + (fr4Var == null ? 0 : fr4Var.b) > 0) {
+                if (G.getTag(R.id.visible_removing_fragment_view_tag) == null) {
+                    G.setTag(R.id.visible_removing_fragment_view_tag, gr4Var);
+                }
+                gr4 gr4Var2 = (gr4) G.getTag(R.id.visible_removing_fragment_view_tag);
+                fr4 fr4Var2 = gr4Var.Z;
+                boolean z = fr4Var2 != null ? fr4Var2.a : false;
+                if (gr4Var2.Z != null) {
+                    gr4Var2.j().a = z;
+                }
+            }
+        }
+    }
+
+    public final HashSet e() {
+        zd3 zd3Var;
+        HashSet hashSet = new HashSet();
+        ArrayList p = this.c.p();
+        int size = p.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = p.get(i);
+            i++;
+            ViewGroup viewGroup = ((ws4) obj).c.W;
+            if (viewGroup != null) {
+                I().getClass();
+                Object tag = viewGroup.getTag(R.id.special_effects_controller_view_tag);
+                if (tag instanceof zd3) {
+                    zd3Var = (zd3) tag;
+                } else {
+                    zd3Var = new zd3(viewGroup);
+                    viewGroup.setTag(R.id.special_effects_controller_view_tag, zd3Var);
+                }
+                hashSet.add(zd3Var);
+            }
+        }
+        return hashSet;
+    }
+
+    public final HashSet f(int i, int i2, ArrayList arrayList) {
+        ViewGroup viewGroup;
+        zd3 zd3Var;
+        HashSet hashSet = new HashSet();
+        while (i < i2) {
+            ArrayList arrayList2 = ((ud0) arrayList.get(i)).a;
+            int size = arrayList2.size();
+            int i3 = 0;
+            while (i3 < size) {
+                Object obj = arrayList2.get(i3);
+                i3++;
+                gr4 gr4Var = ((zs4) obj).b;
+                if (gr4Var != null && (viewGroup = gr4Var.W) != null) {
+                    I().getClass();
+                    Object tag = viewGroup.getTag(R.id.special_effects_controller_view_tag);
+                    if (tag instanceof zd3) {
+                        zd3Var = (zd3) tag;
+                    } else {
+                        zd3Var = new zd3(viewGroup);
+                        viewGroup.setTag(R.id.special_effects_controller_view_tag, zd3Var);
+                    }
+                    hashSet.add(zd3Var);
+                }
+            }
+            i++;
+        }
+        return hashSet;
+    }
+
+    public final void f0() {
+        ArrayList p = this.c.p();
+        int size = p.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = p.get(i);
+            i++;
+            ws4 ws4Var = (ws4) obj;
+            gr4 gr4Var = ws4Var.c;
+            if (gr4Var.X) {
+                if (this.b) {
+                    this.K = true;
+                } else {
+                    gr4Var.X = false;
+                    ws4Var.j();
+                }
+            }
+        }
+    }
+
+    public final ws4 g(gr4 gr4Var) {
+        String str = gr4Var.e;
+        rda rdaVar = this.c;
+        ws4 ws4Var = (ws4) ((HashMap) rdaVar.b).get(str);
+        if (ws4Var != null) {
+            return ws4Var;
+        }
+        ws4 ws4Var2 = new ws4(this.o, rdaVar, gr4Var);
+        ws4Var2.l(this.w.b.getClassLoader());
+        ws4Var2.e = this.v;
+        return ws4Var2;
+    }
+
+    public final void g0(IllegalStateException illegalStateException) {
+        Log.e("FragmentManager", illegalStateException.getMessage());
+        Log.e("FragmentManager", "Activity state:");
+        PrintWriter printWriter = new PrintWriter(new nh6());
+        ir4 ir4Var = this.w;
+        if (ir4Var == null) {
+            try {
+                w("  ", null, printWriter, new String[0]);
+                throw illegalStateException;
+            } catch (Exception e) {
+                Log.e("FragmentManager", "Failed dumping state", e);
+                throw illegalStateException;
+            }
+        }
+        try {
+            ir4Var.e.dump("  ", null, printWriter, new String[0]);
+            throw illegalStateException;
+        } catch (Exception e2) {
+            Log.e("FragmentManager", "Failed dumping state", e2);
+            throw illegalStateException;
+        }
+    }
+
+    public final void h(gr4 gr4Var) {
+        if (K(2)) {
+            Log.v("FragmentManager", "detach: " + gr4Var);
+        }
+        if (gr4Var.S) {
+            return;
+        }
+        gr4Var.S = true;
+        if (gr4Var.w) {
+            if (K(2)) {
+                Log.v("FragmentManager", "remove from detach: " + gr4Var);
+            }
+            rda rdaVar = this.c;
+            synchronized (((ArrayList) rdaVar.a)) {
+                ((ArrayList) rdaVar.a).remove(gr4Var);
+            }
+            gr4Var.w = false;
+            if (L(gr4Var)) {
+                this.G = true;
+            }
+            d0(gr4Var);
+        }
+    }
+
+    public final void h0() {
+        synchronized (this.a) {
+            if (!this.a.isEmpty()) {
+                bs4 bs4Var = this.j;
+                bs4Var.a = true;
+                rt4 rt4Var = bs4Var.c;
+                if (rt4Var != null) {
+                    rt4Var.invoke();
+                }
+                if (K(3)) {
+                    Log.d("FragmentManager", "FragmentManager " + this + " enabling OnBackPressedCallback, caused by non-empty pending actions");
+                }
+                return;
+            }
+            boolean z = this.d.size() + (this.h != null ? 1 : 0) > 0 && O(this.y);
+            if (K(3)) {
+                Log.d("FragmentManager", "OnBackPressedCallback for FragmentManager " + this + " enabled state is " + z);
+            }
+            bs4 bs4Var2 = this.j;
+            bs4Var2.a = z;
+            rt4 rt4Var2 = bs4Var2.c;
+            if (rt4Var2 != null) {
+                rt4Var2.invoke();
+            }
+        }
+    }
+
+    public final void i(boolean z, Configuration configuration) {
+        if (z && this.w != null) {
+            g0(new IllegalStateException("Do not call dispatchConfigurationChanged() on host. Host implements OnConfigurationChangedProvider and automatically dispatches configuration changes to fragments."));
+            throw null;
+        }
+        for (gr4 gr4Var : this.c.r()) {
+            if (gr4Var != null) {
+                gr4Var.onConfigurationChanged(configuration);
+                if (z) {
+                    gr4Var.M.i(true, configuration);
+                }
+            }
+        }
+    }
+
+    public final boolean j() {
+        if (this.v >= 1) {
+            for (gr4 gr4Var : this.c.r()) {
+                if (gr4Var != null) {
+                    if (!gr4Var.R ? gr4Var.M.j() : false) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+    public final boolean k() {
+        if (this.v < 1) {
+            return false;
+        }
+        ArrayList arrayList = null;
+        boolean z = false;
+        for (gr4 gr4Var : this.c.r()) {
+            if (gr4Var != null && N(gr4Var)) {
+                if (!gr4Var.R ? gr4Var.M.k() : false) {
+                    if (arrayList == null) {
+                        arrayList = new ArrayList();
+                    }
+                    arrayList.add(gr4Var);
+                    z = true;
+                }
+            }
+        }
+        if (this.e != null) {
+            for (int i = 0; i < this.e.size(); i++) {
+                gr4 gr4Var2 = (gr4) this.e.get(i);
+                if (arrayList == null || !arrayList.contains(gr4Var2)) {
+                    gr4Var2.getClass();
+                }
+            }
+        }
+        this.e = arrayList;
+        return z;
+    }
+
+    public final void l() {
+        boolean z = true;
+        this.J = true;
+        A(true);
+        x();
+        ir4 ir4Var = this.w;
+        rda rdaVar = this.c;
+        if (ir4Var != null) {
+            z = ((ms4) rdaVar.d).f;
+        } else {
+            Context context = ir4Var.b;
+            if (context instanceof Activity) {
+                z = true ^ ((Activity) context).isChangingConfigurations();
+            }
+        }
+        if (z) {
+            Iterator it = this.l.values().iterator();
+            while (it.hasNext()) {
+                ArrayList arrayList = ((wd0) it.next()).a;
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    ((ms4) rdaVar.d).d((String) obj, false);
+                }
+            }
+        }
+        u(-1);
+        ir4 ir4Var2 = this.w;
+        if (ir4Var2 != null) {
+            ir4Var2.e.E.remove(this.r);
+        }
+        ir4 ir4Var3 = this.w;
+        if (ir4Var3 != null) {
+            ir4Var3.e.y.remove(this.q);
+        }
+        ir4 ir4Var4 = this.w;
+        if (ir4Var4 != null) {
+            ir4Var4.e.G.remove(this.s);
+        }
+        ir4 ir4Var5 = this.w;
+        if (ir4Var5 != null) {
+            ir4Var5.e.H.remove(this.t);
+        }
+        ir4 ir4Var6 = this.w;
+        if (ir4Var6 != null && this.y == null) {
+            vn3 vn3Var = ir4Var6.e.c;
+            CopyOnWriteArrayList copyOnWriteArrayList = (CopyOnWriteArrayList) vn3Var.c;
+            cs4 cs4Var = this.u;
+            copyOnWriteArrayList.remove(cs4Var);
+            if (((HashMap) vn3Var.d).remove(cs4Var) == null) {
+                ((Runnable) vn3Var.b).run();
+            } else {
+                kic.d();
+            }
+        }
+        this.w = null;
+        this.x = null;
+        this.y = null;
+        if (this.g != null) {
+            Iterator it2 = this.j.b.iterator();
+            while (it2.hasNext()) {
+                ((gb1) it2.next()).cancel();
+            }
+            this.g = null;
+        }
+        u9 u9Var = this.C;
+        if (u9Var != null) {
+            u9Var.d.e(u9Var.b);
+            u9 u9Var2 = this.D;
+            u9Var2.d.e(u9Var2.b);
+            u9 u9Var3 = this.E;
+            u9Var3.d.e(u9Var3.b);
+        }
+    }
+
+    public final void m(boolean z) {
+        if (z && this.w != null) {
+            g0(new IllegalStateException("Do not call dispatchLowMemory() on host. Host implements OnTrimMemoryProvider and automatically dispatches low memory callbacks to fragments."));
+            throw null;
+        }
+        for (gr4 gr4Var : this.c.r()) {
+            if (gr4Var != null) {
+                gr4Var.V = true;
+                if (z) {
+                    gr4Var.M.m(true);
+                }
+            }
+        }
+    }
+
+    public final void n(boolean z) {
+        if (z && this.w != null) {
+            g0(new IllegalStateException("Do not call dispatchMultiWindowModeChanged() on host. Host implements OnMultiWindowModeChangedProvider and automatically dispatches multi-window mode changes to fragments."));
+            throw null;
+        }
+        for (gr4 gr4Var : this.c.r()) {
+            if (gr4Var != null && z) {
+                gr4Var.M.n(true);
+            }
+        }
+    }
+
+    public final void o() {
+        ArrayList q = this.c.q();
+        int size = q.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = q.get(i);
+            i++;
+            gr4 gr4Var = (gr4) obj;
+            if (gr4Var != null) {
+                gr4Var.u();
+                gr4Var.M.o();
+            }
+        }
+    }
+
+    public final boolean p() {
+        if (this.v >= 1) {
+            for (gr4 gr4Var : this.c.r()) {
+                if (gr4Var != null) {
+                    if (!gr4Var.R ? gr4Var.M.p() : false) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+    public final void q() {
+        if (this.v >= 1) {
+            for (gr4 gr4Var : this.c.r()) {
+                if (gr4Var != null && !gr4Var.R) {
+                    gr4Var.M.q();
+                }
+            }
+        }
+    }
+
+    public final void r(gr4 gr4Var) {
+        if (gr4Var != null) {
+            if (gr4Var == this.c.l(gr4Var.e)) {
+                gr4Var.K.getClass();
+                boolean O = O(gr4Var);
+                Boolean bool = gr4Var.s;
+                if (bool == null || bool.booleanValue() != O) {
+                    gr4Var.s = Boolean.valueOf(O);
+                    ks4 ks4Var = gr4Var.M;
+                    ks4Var.h0();
+                    ks4Var.r(ks4Var.z);
+                }
+            }
+        }
+    }
+
+    public final void s(boolean z) {
+        if (z && this.w != null) {
+            g0(new IllegalStateException("Do not call dispatchPictureInPictureModeChanged() on host. Host implements OnPictureInPictureModeChangedProvider and automatically dispatches picture-in-picture mode changes to fragments."));
+            throw null;
+        }
+        for (gr4 gr4Var : this.c.r()) {
+            if (gr4Var != null && z) {
+                gr4Var.M.s(true);
+            }
+        }
+    }
+
+    public final boolean t() {
+        if (this.v < 1) {
+            return false;
+        }
+        boolean z = false;
+        for (gr4 gr4Var : this.c.r()) {
+            if (gr4Var != null && N(gr4Var)) {
+                if (!gr4Var.R ? gr4Var.M.t() : false) {
+                    z = true;
+                }
+            }
+        }
+        return z;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder(128);
+        sb.append("FragmentManager{");
+        sb.append(Integer.toHexString(System.identityHashCode(this)));
+        sb.append(" in ");
+        gr4 gr4Var = this.y;
+        if (gr4Var != null) {
+            sb.append(gr4Var.getClass().getSimpleName());
+            sb.append("{");
+            sb.append(Integer.toHexString(System.identityHashCode(this.y)));
+            sb.append("}");
+        } else {
+            ir4 ir4Var = this.w;
+            if (ir4Var != null) {
+                sb.append(ir4Var.getClass().getSimpleName());
+                sb.append("{");
+                sb.append(Integer.toHexString(System.identityHashCode(this.w)));
+                sb.append("}");
+            } else {
+                sb.append("null");
+            }
+        }
+        sb.append("}}");
+        return sb.toString();
+    }
+
+    public final void u(int i) {
+        try {
+            this.b = true;
+            for (ws4 ws4Var : ((HashMap) this.c.b).values()) {
+                if (ws4Var != null) {
+                    ws4Var.e = i;
+                }
+            }
+            Q(i, false);
+            Iterator it = e().iterator();
+            while (it.hasNext()) {
+                ((zd3) it.next()).c();
+            }
+            this.b = false;
+            A(true);
+        } catch (Throwable th) {
+            this.b = false;
+            throw th;
+        }
+    }
+
+    public final void v() {
+        if (this.K) {
+            this.K = false;
+            f0();
+        }
+    }
+
+    public final void w(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
+        int size;
+        String p = of4.p(str, "    ");
+        rda rdaVar = this.c;
+        ArrayList arrayList = (ArrayList) rdaVar.a;
+        String p2 = of4.p(str, "    ");
+        HashMap hashMap = (HashMap) rdaVar.b;
+        if (!hashMap.isEmpty()) {
+            printWriter.print(str);
+            printWriter.println("Active Fragments:");
+            for (ws4 ws4Var : hashMap.values()) {
+                printWriter.print(str);
+                if (ws4Var != null) {
+                    gr4 gr4Var = ws4Var.c;
+                    printWriter.println(gr4Var);
+                    gr4Var.i(p2, fileDescriptor, printWriter, strArr);
+                } else {
+                    printWriter.println("null");
+                }
+            }
+        }
+        int size2 = arrayList.size();
+        if (size2 > 0) {
+            printWriter.print(str);
+            printWriter.println("Added Fragments:");
+            for (int i = 0; i < size2; i++) {
+                gr4 gr4Var2 = (gr4) arrayList.get(i);
+                printWriter.print(str);
+                printWriter.print("  #");
+                printWriter.print(i);
+                printWriter.print(": ");
+                printWriter.println(gr4Var2.toString());
+            }
+        }
+        ArrayList arrayList2 = this.e;
+        if (arrayList2 != null && (size = arrayList2.size()) > 0) {
+            printWriter.print(str);
+            printWriter.println("Fragments Created Menus:");
+            for (int i2 = 0; i2 < size; i2++) {
+                gr4 gr4Var3 = (gr4) this.e.get(i2);
+                printWriter.print(str);
+                printWriter.print("  #");
+                printWriter.print(i2);
+                printWriter.print(": ");
+                printWriter.println(gr4Var3.toString());
+            }
+        }
+        int size3 = this.d.size();
+        if (size3 > 0) {
+            printWriter.print(str);
+            printWriter.println("Back Stack:");
+            for (int i3 = 0; i3 < size3; i3++) {
+                ud0 ud0Var = (ud0) this.d.get(i3);
+                printWriter.print(str);
+                printWriter.print("  #");
+                printWriter.print(i3);
+                printWriter.print(": ");
+                printWriter.println(ud0Var.toString());
+                ud0Var.g(p, printWriter, true);
+            }
+        }
+        printWriter.print(str);
+        printWriter.println("Back Stack Index: " + this.k.get());
+        synchronized (this.a) {
+            int size4 = this.a.size();
+            if (size4 > 0) {
+                printWriter.print(str);
+                printWriter.println("Pending Actions:");
+                for (int i4 = 0; i4 < size4; i4++) {
+                    Object obj = (gs4) this.a.get(i4);
+                    printWriter.print(str);
+                    printWriter.print("  #");
+                    printWriter.print(i4);
+                    printWriter.print(": ");
+                    printWriter.println(obj);
+                }
+            }
+        }
+        printWriter.print(str);
+        printWriter.println("FragmentManager misc state:");
+        printWriter.print(str);
+        printWriter.print("  mHost=");
+        printWriter.println(this.w);
+        printWriter.print(str);
+        printWriter.print("  mContainer=");
+        printWriter.println(this.x);
+        if (this.y != null) {
+            printWriter.print(str);
+            printWriter.print("  mParent=");
+            printWriter.println(this.y);
+        }
+        printWriter.print(str);
+        printWriter.print("  mCurState=");
+        printWriter.print(this.v);
+        printWriter.print(" mStateSaved=");
+        printWriter.print(this.H);
+        printWriter.print(" mStopped=");
+        printWriter.print(this.I);
+        printWriter.print(" mDestroyed=");
+        printWriter.println(this.J);
+        if (this.G) {
+            printWriter.print(str);
+            printWriter.print("  mNeedMenuInvalidate=");
+            printWriter.println(this.G);
+        }
+    }
+
+    public final void x() {
+        Iterator it = e().iterator();
+        while (it.hasNext()) {
+            ((zd3) it.next()).c();
+        }
+    }
+
+    public final void y(gs4 gs4Var, boolean z) {
+        if (!z) {
+            if (this.w == null) {
+                if (this.J) {
+                    qmb.g("FragmentManager has been destroyed");
+                    return;
+                } else {
+                    qmb.g("FragmentManager has not been attached to a host.");
+                    return;
+                }
+            }
+            if (P()) {
+                qmb.g("Can not perform this action after onSaveInstanceState");
+                return;
+            }
+        }
+        synchronized (this.a) {
+            if (this.w == null) {
+                if (!z) {
+                    throw new IllegalStateException("Activity has been destroyed");
+                }
+            } else {
+                this.a.add(gs4Var);
+                Z();
+            }
+        }
+    }
+
+    public final void z(boolean z) {
+        if (this.b) {
+            qmb.g("FragmentManager is already executing transactions");
+            return;
+        }
+        if (this.w == null) {
+            if (this.J) {
+                qmb.g("FragmentManager has been destroyed");
+                return;
+            } else {
+                qmb.g("FragmentManager has not been attached to a host.");
+                return;
+            }
+        }
+        if (Looper.myLooper() != this.w.c.getLooper()) {
+            qmb.g("Must be called from main thread of fragment host");
+            return;
+        }
+        if (!z && P()) {
+            qmb.g("Can not perform this action after onSaveInstanceState");
+        } else if (this.L == null) {
+            this.L = new ArrayList();
+            this.M = new ArrayList();
+        }
     }
 }

@@ -1,42 +1,36 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
+import j$.util.DesugarCollections;
+import java.util.List;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class fqf extends v15 {
-    @Override // hg0
-    public final /* synthetic */ IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+public abstract class fqf {
+    public static final bqf a = new bqf();
+    public static final dqf b = new dqf();
+
+    public void a(long j, Object obj) {
+        Object unmodifiableList;
+        List list = (List) nrf.g(obj, j);
+        if (list instanceof zpf) {
+            unmodifiableList = ((zpf) list).zzd();
+        } else {
+            if (bqf.c.isAssignableFrom(list.getClass())) {
+                return;
+            }
+            if ((list instanceof wqf) && (list instanceof kpf)) {
+                snf snfVar = (snf) ((kpf) list);
+                boolean z = snfVar.a;
+                if (z && z) {
+                    snfVar.a = false;
+                    return;
+                }
+                return;
+            }
+            unmodifiableList = DesugarCollections.unmodifiableList(list);
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.phone.internal.ISmsRetrieverApiService");
-        return queryLocalInterface instanceof sle ? (sle) queryLocalInterface : new sle(iBinder);
+        nrf.i(obj, j, unmodifiableList);
     }
 
-    @Override // hg0
-    public final l94[] f() {
-        return nnd.b;
-    }
-
-    @Override // hg0
-    public final int i() {
-        return 12451000;
-    }
-
-    @Override // hg0
-    public final String l() {
-        return "com.google.android.gms.auth.api.phone.internal.ISmsRetrieverApiService";
-    }
-
-    @Override // hg0
-    public final String n() {
-        return "com.google.android.gms.auth.api.phone.service.SmsRetrieverApiService.START";
-    }
-
-    @Override // hg0
-    public final boolean x() {
-        return true;
-    }
+    public abstract void b(long j, Object obj, Object obj2);
 }

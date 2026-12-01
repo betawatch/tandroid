@@ -1,30 +1,42 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class f5c {
-    public static final f5c a;
-    public static final f5c b;
-    public static final f5c c;
-    public static final /* synthetic */ f5c[] d;
+public final /* synthetic */ class f5c implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ q5c b;
 
-    static {
-        f5c f5cVar = new f5c("TOP", 0);
-        a = f5cVar;
-        f5c f5cVar2 = new f5c("LEFT", 1);
-        b = f5cVar2;
-        f5c f5cVar3 = new f5c("BOTTOM", 2);
-        c = f5cVar3;
-        d = new f5c[]{f5cVar, f5cVar2, f5cVar3};
+    public /* synthetic */ f5c(q5c q5cVar, byte b) {
+        this.a = b;
+        this.b = q5cVar;
     }
 
-    public static f5c valueOf(String str) {
-        return (f5c) Enum.valueOf(f5c.class, str);
-    }
-
-    public static f5c[] values() {
-        return (f5c[]) d.clone();
+    @Override // java.lang.Runnable
+    public final void run() {
+        b86 b86Var;
+        byte b = this.a;
+        q5c q5cVar = this.b;
+        switch (b) {
+            case 0:
+                q5cVar.P = null;
+                q5cVar.j();
+                break;
+            default:
+                long j = q5cVar.b;
+                if (!q5cVar.d && q5cVar.y > 0.0f && (b86Var = (b86) q5cVar.r.getLayoutManager()) != null && b86Var.M0() >= q5cVar.s.c.size() - 3) {
+                    if (!q5cVar.i()) {
+                        v3c v3cVar = fg7.s1(q5cVar.a).h4;
+                        long j2 = -j;
+                        if (!v3cVar.e(j2)) {
+                            v3cVar.o(j2);
+                            break;
+                        }
+                    } else {
+                        q5cVar.j();
+                        break;
+                    }
+                }
+                break;
+        }
     }
 }

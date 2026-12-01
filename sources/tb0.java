@@ -1,15 +1,39 @@
 // default package
 
-import android.content.Context;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class tb0 extends dc0 {
-    public final /* synthetic */ zi4 H;
+public final class tb0 {
+    public int a;
+    public boolean b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tb0(zi4 zi4Var, Context context, trb trbVar, wb0 wb0Var) {
-        super(context, trbVar, wb0Var);
-        this.H = zi4Var;
+    public final tb0 a() {
+        tb0 tb0Var = new tb0();
+        tb0Var.c = this.c;
+        tb0Var.d = this.d;
+        tb0Var.e = this.e;
+        tb0Var.f = this.f;
+        tb0Var.b = this.b;
+        return tb0Var;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof tb0)) {
+            return false;
+        }
+        tb0 tb0Var = (tb0) obj;
+        return this.c == tb0Var.c && this.d == tb0Var.d && this.e == tb0Var.e && this.f == tb0Var.f;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Integer.valueOf(this.a), Integer.valueOf(this.c), Integer.valueOf(this.d), Integer.valueOf(this.e), Integer.valueOf(this.f));
     }
 }

@@ -1,33 +1,19 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class sj3 extends tr4 {
-    public final /* synthetic */ byte L;
+public final class sj3 extends x5a {
+    public final /* synthetic */ yk3 e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ sj3(Context context, trb trbVar, byte b) {
-        super(context, trbVar);
-        this.L = b;
+    public sj3(yk3 yk3Var, rj3 rj3Var) {
+        super(rj3Var);
+        this.e = yk3Var;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.L) {
-            case 0:
-                if (motionEvent.getAction() != 0 || getAlpha() >= 0.25f) {
-                    break;
-                }
-                break;
-            default:
-                if (motionEvent.getAction() != 0 || getAlpha() >= 0.25f) {
-                    break;
-                }
-                break;
-        }
-        return super.dispatchTouchEvent(motionEvent);
+    @Override // x5a, android.widget.PopupWindow
+    public final void dismiss() {
+        super.dismiss();
+        this.e.N0 = null;
     }
 }

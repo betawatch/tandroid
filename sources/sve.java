@@ -1,36 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class sve extends jbe {
-    private static final sve zzb;
-    private int zzd;
-    private int zze;
-
-    static {
-        sve sveVar = new sve();
-        zzb = sveVar;
-        jbe.k(sve.class, sveVar);
-    }
-
-    @Override // jbe
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new bke(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", e0e.g});
-        }
-        if (i2 == 3) {
-            return new sve();
-        }
-        if (i2 == 4) {
-            return new kyd(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
-        }
-        throw null;
+public abstract class sve {
+    public static dy2 a(dy2 dy2Var) {
+        dy2 intercepted;
+        dy2Var.getClass();
+        ey2 ey2Var = dy2Var instanceof ey2 ? (ey2) dy2Var : null;
+        return (ey2Var == null || (intercepted = ey2Var.intercepted()) == null) ? dy2Var : intercepted;
     }
 }

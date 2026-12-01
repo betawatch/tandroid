@@ -1,11 +1,204 @@
 // default package
 
-import android.media.MediaFormat;
+import android.util.Log;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.NoSuchElementException;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class zd3 implements ric {
-    @Override // ric
-    public final void b(long j, long j2, np4 np4Var, MediaFormat mediaFormat) {
+public final class zd3 {
+    public final ViewGroup a;
+    public final ArrayList b;
+    public final ArrayList c;
+    public boolean d;
+    public boolean e;
+
+    public zd3(ViewGroup viewGroup) {
+        viewGroup.getClass();
+        this.a = viewGroup;
+        this.b = new ArrayList();
+        this.c = new ArrayList();
+    }
+
+    public final void a(ArrayList arrayList, boolean z) {
+        if (js4.K(2)) {
+            Log.v("FragmentManager", "Collecting Effects");
+        }
+        Iterator it = arrayList.iterator();
+        if (it.hasNext()) {
+            throw null;
+        }
+        ListIterator listIterator = arrayList.listIterator(arrayList.size());
+        if (listIterator.hasPrevious()) {
+            throw null;
+        }
+        if (js4.K(2)) {
+            Log.v("FragmentManager", "Executing operations from null to null");
+        }
+        if (arrayList.isEmpty()) {
+            throw new NoSuchElementException("List is empty.");
+        }
+        throw null;
+    }
+
+    public final void b() {
+        if (!this.a.isAttachedToWindow()) {
+            c();
+            this.e = false;
+            return;
+        }
+        synchronized (this.b) {
+            ArrayList arrayList = new ArrayList(this.c);
+            this.c.clear();
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                ota otaVar = (ota) obj;
+                if (!this.b.isEmpty()) {
+                    throw null;
+                }
+                otaVar.getClass();
+            }
+            int size2 = arrayList.size();
+            int i2 = 0;
+            while (i2 < size2) {
+                Object obj2 = arrayList.get(i2);
+                i2++;
+                ota otaVar2 = (ota) obj2;
+                if (this.d) {
+                    if (js4.K(2)) {
+                        Log.v("FragmentManager", "SpecialEffectsController: Completing non-seekable operation " + otaVar2);
+                    }
+                    otaVar2.b();
+                    throw null;
+                }
+                if (js4.K(2)) {
+                    Log.v("FragmentManager", "SpecialEffectsController: Cancelling operation " + otaVar2);
+                }
+                otaVar2.a(this.a);
+                this.d = false;
+                this.c.add(otaVar2);
+            }
+            if (this.b.isEmpty()) {
+                return;
+            }
+            e();
+            ArrayList arrayList2 = new ArrayList(this.b);
+            if (arrayList2.isEmpty()) {
+                return;
+            }
+            this.b.clear();
+            this.c.addAll(arrayList2);
+            if (js4.K(2)) {
+                Log.v("FragmentManager", "SpecialEffectsController: Executing pending operations");
+            }
+            a(arrayList2, this.e);
+            throw null;
+        }
+    }
+
+    public final void c() {
+        String str;
+        String str2;
+        if (js4.K(2)) {
+            Log.v("FragmentManager", "SpecialEffectsController: Forcing all operations to complete");
+        }
+        boolean isAttachedToWindow = this.a.isAttachedToWindow();
+        synchronized (this.b) {
+            e();
+            d(this.b);
+            ArrayList arrayList = new ArrayList(this.c);
+            int size = arrayList.size();
+            int i = 0;
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                ((ota) obj).getClass();
+            }
+            int size2 = arrayList.size();
+            int i3 = 0;
+            while (i3 < size2) {
+                Object obj2 = arrayList.get(i3);
+                i3++;
+                ota otaVar = (ota) obj2;
+                if (js4.K(2)) {
+                    if (isAttachedToWindow) {
+                        str2 = "";
+                    } else {
+                        str2 = "Container " + this.a + " is not attached to window. ";
+                    }
+                    Log.v("FragmentManager", "SpecialEffectsController: " + str2 + "Cancelling running operation " + otaVar);
+                }
+                otaVar.a(this.a);
+            }
+            ArrayList arrayList2 = new ArrayList(this.b);
+            int size3 = arrayList2.size();
+            int i4 = 0;
+            while (i4 < size3) {
+                Object obj3 = arrayList2.get(i4);
+                i4++;
+                ((ota) obj3).getClass();
+            }
+            int size4 = arrayList2.size();
+            while (i < size4) {
+                Object obj4 = arrayList2.get(i);
+                i++;
+                ota otaVar2 = (ota) obj4;
+                if (js4.K(2)) {
+                    if (isAttachedToWindow) {
+                        str = "";
+                    } else {
+                        str = "Container " + this.a + " is not attached to window. ";
+                    }
+                    Log.v("FragmentManager", "SpecialEffectsController: " + str + "Cancelling pending operation " + otaVar2);
+                }
+                otaVar2.a(this.a);
+            }
+        }
+    }
+
+    public final void d(ArrayList arrayList) {
+        if (arrayList.size() > 0) {
+            throw null;
+        }
+        ArrayList arrayList2 = new ArrayList();
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((ota) obj).getClass();
+            bn2.d(null, arrayList2);
+        }
+        List k = vm2.k(vm2.m(arrayList2));
+        int size2 = k.size();
+        for (int i2 = 0; i2 < size2; i2++) {
+            nta ntaVar = (nta) k.get(i2);
+            ntaVar.getClass();
+            ViewGroup viewGroup = this.a;
+            viewGroup.getClass();
+            if (!ntaVar.a) {
+                ntaVar.c(viewGroup);
+            }
+            ntaVar.a = true;
+        }
+    }
+
+    public final void e() {
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((ota) obj).getClass();
+        }
     }
 }

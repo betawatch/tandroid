@@ -1,32 +1,19 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class iyd {
-    public final f2f a;
-    public final Boolean b;
-    public final q6f c;
+public final class iyd implements gv7 {
+    public static final iyd a = new iyd();
 
-    public /* synthetic */ iyd(jwd jwdVar) {
-        this.a = (f2f) jwdVar.b;
-        this.b = (Boolean) jwdVar.c;
-        this.c = (q6f) jwdVar.d;
+    static {
+        nsb.z(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, new ogd(1)), 2)));
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // u44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (!(obj instanceof iyd)) {
-            return false;
-        }
-        iyd iydVar = (iyd) obj;
-        return nze.a(this.a, iydVar.a) && nze.a(this.b, iydVar.b) && nze.a(null, null) && nze.a(this.c, iydVar.c);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, this.c});
+        throw null;
     }
 }

@@ -1,361 +1,352 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import android.animation.ValueAnimator;
-import android.graphics.drawable.Drawable;
-import android.util.SparseArray;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Point;
+import android.text.Layout;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.WindowManager;
+import android.widget.FrameLayout;
+import android.widget.OverScroller;
 import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.SecretMediaViewer;
-import org.telegram.ui.Stories.ProfileStoriesView;
-import org.telegram.ui.UsersSelectActivity;
+import androidx.core.widget.NestedScrollView;
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class fh8 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+public abstract class fh8 extends NestedScrollView {
+    public final Paint W;
+    public final tua a0;
+    public boolean b0;
+    public float c0;
+    public float d0;
+    public float e0;
+    public final Method f0;
+    public final OverScroller g0;
+    public boolean h0;
+    public int i0;
+    public int j0;
+    public float k0;
+    public boolean l0;
+    public int m0;
+    public final ih8 n0;
+    public final FrameLayout o0;
 
-    public fh8(w99 w99Var, ul4 ul4Var, fb9 fb9Var) {
-        this.a = (byte) 7;
-        this.c = w99Var;
-        this.b = ul4Var;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 21:
-                ((bnc) this.b).a();
-                break;
-            default:
-                super.onAnimationCancel(animator);
-                break;
+    public fh8(Context context, ih8 ih8Var, FrameLayout frameLayout) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.W = paint;
+        this.k0 = 1.0f;
+        this.m0 = -1;
+        this.n0 = ih8Var;
+        this.o0 = frameLayout;
+        setClipChildren(false);
+        setOverScrollMode(2);
+        paint.setColor(-16777216);
+        setFadingEdgeLength(gl.M(12.0f));
+        setVerticalFadingEdgeEnabled(true);
+        setWillNotDraw(false);
+        tua tuaVar = new tua((Object) ih8Var, (um4) tua.p, 0.0f);
+        this.a0 = tuaVar;
+        tuaVar.m.b(100.0f);
+        tuaVar.f(1.0f);
+        tuaVar.b(new s10(this, (byte) 11));
+        tuaVar.a(new tw0(this, (byte) 8));
+        tuaVar.m.a(1.0f);
+        try {
+            Method declaredMethod = NestedScrollView.class.getDeclaredMethod("a", null);
+            this.f0 = declaredMethod;
+            declaredMethod.setAccessible(true);
+        } catch (Exception e) {
+            this.f0 = null;
+            ae4.g(e, true);
+        }
+        try {
+            Field declaredField = NestedScrollView.class.getDeclaredField("d");
+            declaredField.setAccessible(true);
+            this.g0 = (OverScroller) declaredField.get(this);
+        } catch (Exception e2) {
+            this.g0 = null;
+            ae4.g(e2, true);
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                ((gh8) obj).h = null;
-                ((Runnable) obj2).run();
-                break;
-            case 1:
-                ((io8) obj).v1 = false;
-                ((wn8) obj2).setOffset(0.0f);
-                super.onAnimationEnd(animator);
-                break;
-            case 2:
-                wo8 wo8Var = (wo8) obj;
-                wo8Var.C2 = false;
-                wo8Var.B2 = 1.0f;
-                wo8Var.n2.invalidate();
-                Drawable drawable = (Drawable) obj2;
-                if (drawable != null) {
-                    ValueAnimator ofInt = ValueAnimator.ofInt(0, lq7.d4);
-                    ofInt.addUpdateListener(new lk(this, drawable, (byte) 20));
-                    ofInt.start();
+    @Override // androidx.core.widget.NestedScrollView
+    public final boolean A(int i, int i2) {
+        if (i2 == 0) {
+            this.a0.d();
+            this.b0 = true;
+            this.c0 = this.n0.getTranslationY();
+            F();
+        }
+        return true;
+    }
+
+    @Override // androidx.core.widget.NestedScrollView
+    public final void C(int i) {
+        OverScroller overScroller;
+        if (this.b0 && i == 0) {
+            this.b0 = false;
+            if (this.c0 != 0.0f && (overScroller = this.g0) != null && overScroller.isFinished()) {
+                float f = this.e0;
+                tua tuaVar = this.a0;
+                if (!tuaVar.f) {
+                    tuaVar.a = f;
+                    tuaVar.h();
                 }
-                super.onAnimationEnd(animator);
-                break;
-            case 3:
-                ep8 ep8Var = (ep8) obj;
-                PremiumPreviewFragment premiumPreviewFragment = ep8Var.n;
-                ((bp8) obj2).setVisibility(8);
-                for (int i = 0; i < premiumPreviewFragment.V.getChildCount(); i++) {
-                    View childAt = premiumPreviewFragment.V.getChildAt(i);
-                    if (childAt != ep8Var.e) {
-                        childAt.setTranslationY(0.0f);
-                    }
-                }
-                break;
-            case 4:
-                ProfileStoriesView profileStoriesView = (ProfileStoriesView) obj;
-                boolean[] zArr = (boolean[]) obj2;
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    int i2 = ProfileStoriesView.t0;
-                    if (qia.o() > 0) {
-                        hl.X3(profileStoriesView);
-                        hl.e3(new hk8(profileStoriesView, (byte) 18), 180L);
-                    }
-                }
-                profileStoriesView.a0 = 1.0f;
-                profileStoriesView.invalidate();
-                break;
-            case 5:
-                g79 g79Var = (g79) obj;
-                boolean[] zArr2 = (boolean[]) obj2;
-                if (!zArr2[0]) {
-                    zArr2[0] = true;
-                    g79Var.t0.b(g79Var.A0, false);
-                }
-                g79Var.setRotationY(0.0f);
-                g79Var.B0 = 1.0f;
-                break;
-            case 6:
-                t99 t99Var = (t99) obj;
-                my6 my6Var = t99Var.e;
-                if (((ValueAnimator) my6Var.h) != null) {
-                    ((ra9) my6Var.e).W1 = false;
-                    ArrayList arrayList = t99Var.b;
-                    int size = arrayList.size();
-                    int i3 = 0;
-                    while (i3 < size) {
-                        Object obj3 = arrayList.get(i3);
-                        i3++;
-                        View view = (View) obj3;
-                        if (view instanceof sm5) {
-                            ((sm5) view).b(false, true);
-                        }
-                        view.setTranslationY(0.0f);
-                        ((e76) my6Var.f).getClass();
-                        fb9.w0(view);
-                        ((ra9) my6Var.e).removeView(view);
-                        v1f v1fVar = (v1f) my6Var.r;
-                        if (v1fVar != null) {
-                            v1fVar.d(view);
-                        }
-                    }
-                    ((ra9) my6Var.e).setScrollEnabled(true);
-                    ((ra9) my6Var.e).setVerticalScrollBarEnabled(true);
-                    boolean z = g11.a;
-                    int childCount = ((ra9) my6Var.e).getChildCount();
-                    for (int i4 = 0; i4 < childCount; i4++) {
-                        View childAt2 = ((ra9) my6Var.e).getChildAt(i4);
-                        if (childAt2 instanceof sm5) {
-                            ((sm5) childAt2).b(false, false);
-                        }
-                        childAt2.setTranslationY(0.0f);
-                    }
-                    ArrayList arrayList2 = (ArrayList) obj2;
-                    int size2 = arrayList2.size();
-                    int i5 = 0;
-                    while (i5 < size2) {
-                        Object obj4 = arrayList2.get(i5);
-                        i5++;
-                        View view2 = (View) obj4;
-                        if (view2 instanceof sm5) {
-                            ((sm5) view2).b(false, false);
-                        }
-                        view2.setTranslationY(0.0f);
-                    }
-                    u99 u99Var = t99Var.d;
-                    if (u99Var != null) {
-                        u99Var.E();
-                    }
-                    v1f v1fVar2 = (v1f) my6Var.r;
-                    if (v1fVar2 != null) {
-                        v1fVar2.a();
-                    }
-                    ((SparseArray) my6Var.s).clear();
-                    my6Var.h = null;
-                    break;
-                }
-                break;
-            case 7:
-                ul4 ul4Var = (ul4) obj2;
-                ul4Var.setAlpha(1.0f);
-                fb9.w0(ul4Var);
-                w99 w99Var = (w99) obj;
-                w99Var.c.remove(ul4Var);
-                w99Var.a.removeView(ul4Var);
-                break;
-            case 8:
-                super.onAnimationEnd(animator);
-                w99 w99Var2 = (w99) ((w32) obj).d;
-                w99Var2.g.remove((AnimatorSet) obj2);
-                if (w99Var2.g.isEmpty()) {
-                    w99Var2.b.clear();
-                    w99Var2.d = true;
-                    w99Var2.a.invalidate();
-                    break;
-                }
-                break;
-            case 9:
-                nk9 nk9Var = (nk9) obj;
-                nk9Var.F = false;
-                nk9Var.w.setAlpha(1.0f);
-                nk9Var.w.p2.setVisibility(0);
-                nk9Var.y.s(hl.M(22.0f));
-                nk9Var.y.setAlpha(lq7.d4);
-                ha2 ha2Var = nk9Var.s;
-                ha2Var.e = true;
-                ha2Var.invalidate();
-                ((Runnable) obj2).run();
-                break;
-            case 10:
-                so9 so9Var = (so9) obj;
-                so9Var.b = true;
-                so9Var.f = null;
-                View view3 = (View) obj2;
-                if (view3 != null) {
-                    view3.invalidate();
-                    break;
-                }
-                break;
-            case 11:
-                xi3 xi3Var = (xi3) obj;
-                if (xi3Var.h != null) {
-                    xi3Var.h = null;
-                    xi3Var.n.e();
-                    ((ej3) obj2).onTransitionAnimationEnd(true, false);
-                    xi3Var.e = 1.0f;
-                    xi3Var.g();
-                    xi3Var.d(false);
-                    break;
-                }
-                break;
-            case 12:
-                zb1 zb1Var = (zb1) obj;
-                ((gt9) obj2).setDraw(true);
-                if (zb1Var.getParent() instanceof ViewGroup) {
-                    ((ViewGroup) zb1Var.getParent()).removeView(zb1Var);
-                    break;
-                }
-                break;
-            case 13:
-                ng8 ng8Var = (ng8) obj2;
-                if (ng8Var != null) {
-                    ng8Var.a.v0(true, true);
-                }
-                ((SecretMediaViewer) obj).s = false;
-                hl.d3(new q0a(this, (byte) 2));
-                break;
-            case 14:
-                ((u4a) obj2).run();
-                f5a f5aVar = (f5a) obj;
-                u3a u3aVar = f5aVar.Y0;
-                if (u3aVar != null) {
-                    u3aVar.dismiss();
-                    f5aVar.Y0 = null;
-                    break;
-                }
-                break;
-            case 15:
-                s6a s6aVar = (s6a) obj;
-                s6aVar.removeView((bf5) obj2);
-                s6aVar.h.clear();
-                s6aVar.b = null;
-                s6aVar.c = false;
-                ((t6a) s6aVar.n).b.setAllowDrawCursor(true);
-                break;
-            case 16:
-                uba ubaVar = (uba) obj;
-                try {
-                    ((WindowManager) obj2).removeViewImmediate(ubaVar.B);
-                } catch (Exception unused) {
-                }
-                yaa yaaVar = ubaVar.C;
-                if (yaaVar != null) {
-                    hl.r(yaaVar);
-                    break;
-                }
-                break;
-            case 17:
-                q7b q7bVar = (q7b) obj;
-                q7bVar.b = 0.0f;
-                q7bVar.invalidate();
-                ((oy9) obj2).invalidate();
-                break;
-            case 18:
-                s6a s6aVar2 = (s6a) obj;
-                s6aVar2.removeView((bf5) obj2);
-                s6aVar2.h.clear();
-                s6aVar2.b = null;
-                s6aVar2.c = false;
-                rdb rdbVar = (rdb) s6aVar2.n;
-                rdbVar.b.setAllowDrawCursor(true);
-                gdb gdbVar = rdbVar.h;
-                if (gdbVar != null) {
-                    gdbVar.run();
-                }
-                if (rdbVar.M) {
-                    rdbVar.fullScroll(lq7.N1);
-                    rdbVar.M = false;
-                    break;
-                }
-                break;
-            case 19:
-                hjb hjbVar = (hjb) obj;
-                hjbVar.b.remove((gjb) obj2);
-                hjbVar.i();
-                break;
-            case 20:
-                agc agcVar = (agc) obj;
-                agcVar.removeView((bf5) obj2);
-                agcVar.e = null;
-                agcVar.a = null;
-                agcVar.b = false;
-                UsersSelectActivity usersSelectActivity = agcVar.f;
-                usersSelectActivity.c.setAllowDrawCursor(true);
-                if (usersSelectActivity.Q.isEmpty()) {
-                    usersSelectActivity.c.t(true, true);
-                    break;
-                }
-                break;
-            case 21:
-                ((bnc) obj2).c();
-                break;
-            case 22:
-                ((Runnable) obj2).run();
-                noc nocVar = (noc) obj;
-                nocVar.f0.setScaleX(1.15f);
-                nocVar.f0.setScaleY(1.15f);
-                ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) nocVar.f0.getLayoutParams();
-                marginLayoutParams.leftMargin = hl.M(10.0f);
-                marginLayoutParams.rightMargin = hl.M(10.0f);
-                nocVar.f0.setVisibility(8);
-                break;
-            case 23:
-                TextView textView = ((hrc) obj).d;
-                textView.setText((String) obj2);
-                textView.setTranslationY(0.0f);
-                textView.setAlpha(1.0f);
-                break;
-            case 24:
-                ((hrc) obj).removeView((grc) obj2);
-                break;
-            default:
-                ((l6d) obj2).a.d(1.0f);
-                h6d.e((View) obj);
-                break;
+            }
+            E();
         }
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 21:
-                ((bnc) this.b).b();
-                break;
-            default:
-                super.onAnimationStart(animator);
-                break;
+    public boolean D() {
+        return true;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:16:0x004b, code lost:
+    
+        if (r4 > 2) goto L24;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:17:0x0051, code lost:
+    
+        r10 = r10 - r2.getMeasuredHeight();
+        r9 = r1.getPaddingBottom();
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:28:0x005c, code lost:
+    
+        r1 = java.lang.Math.min(r5, r4);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:29:0x0060, code lost:
+    
+        if (r1 <= 1) goto L42;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:30:0x0062, code lost:
+    
+        r4 = r1 - 1;
+        r5 = r9.getLineStart(r4);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:32:0x006c, code lost:
+    
+        if (r5 >= r9.getLineEnd(r4)) goto L44;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:34:0x0076, code lost:
+    
+        if (java.lang.Character.isWhitespace(r3.charAt(r5)) == false) goto L43;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:35:0x0078, code lost:
+    
+        r5 = r5 + 1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:37:0x007e, code lost:
+    
+        r10 = r10 - (r2.getPaint().getFontMetricsInt(null) * r1);
+        r9 = gl.M(8.0f);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:39:0x007b, code lost:
+    
+        r1 = r1 - 1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:42:0x004f, code lost:
+    
+        if (r4 <= 5) goto L22;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x0093  */
+    /* JADX WARN: Removed duplicated region for block: B:27:? A[RETURN, SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void H(int i, int i2) {
+        int i3;
+        int fontMetricsInt;
+        int M;
+        if (i != 0 && i2 != 0) {
+            ih8 ih8Var = this.n0;
+            TextView currentView = ih8Var.getCurrentView();
+            CharSequence text = currentView.getText();
+            int hashCode = text.hashCode();
+            Point point = gl.q;
+            boolean z = point.x > point.y;
+            if (this.i0 != hashCode || this.h0 != z || this.j0 != i2) {
+                this.i0 = hashCode;
+                this.h0 = z;
+                this.j0 = i2;
+                currentView.measure(View.MeasureSpec.makeMeasureSpec(i, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(i2, TLObject.FLAG_31));
+                Layout layout = currentView.getLayout();
+                int lineCount = layout.getLineCount();
+                int i4 = z ? 2 : 5;
+                i3 = fontMetricsInt - M;
+                if (i3 < 0) {
+                    if (this.l0) {
+                        this.m0 = i3;
+                        return;
+                    } else {
+                        ((ViewGroup.MarginLayoutParams) this.o0.getLayoutParams()).topMargin = i3;
+                        this.m0 = -1;
+                        return;
+                    }
+                }
+                return;
+            }
+        }
+        i3 = -1;
+        if (i3 < 0) {
         }
     }
 
-    public /* synthetic */ fh8(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = obj2;
+    @Override // androidx.core.widget.NestedScrollView, android.view.View
+    public final void computeScroll() {
+        OverScroller overScroller;
+        super.computeScroll();
+        if (!this.b0 && this.c0 != 0.0f && (overScroller = this.g0) != null && overScroller.isFinished()) {
+            tua tuaVar = this.a0;
+            if (!tuaVar.f) {
+                tuaVar.a = 0.0f;
+                tuaVar.h();
+            }
+        }
+        G();
     }
 
-    public /* synthetic */ fh8(Object obj, View view, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = view;
+    @Override // androidx.core.widget.NestedScrollView
+    public final boolean d(int i, int i2, int i3, int[] iArr, int[] iArr2) {
+        iArr[1] = 0;
+        if (this.b0) {
+            float f = this.c0;
+            if ((f > 0.0f && i2 > 0) || (f < 0.0f && i2 < 0)) {
+                float f2 = i2;
+                float f3 = f - f2;
+                if (f > 0.0f) {
+                    if (f3 < 0.0f) {
+                        this.c0 = 0.0f;
+                        iArr[1] = (int) (f2 + f3 + 0.0f);
+                    } else {
+                        this.c0 = f3;
+                        iArr[1] = i2;
+                    }
+                } else if (f3 > 0.0f) {
+                    this.c0 = 0.0f;
+                    iArr[1] = (int) (f2 + f3 + 0.0f);
+                } else {
+                    this.c0 = f3;
+                    iArr[1] = i2;
+                }
+                G();
+                this.n0.setTranslationY(this.c0);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // androidx.core.widget.NestedScrollView, android.view.View
+    public final void draw(Canvas canvas) {
+        int width = getWidth();
+        int height = getHeight();
+        int scrollY = getScrollY();
+        int save = canvas.save();
+        int i = height + scrollY;
+        canvas.clipRect(0, scrollY, width, i);
+        int i2 = (int) (this.k0 * 127.0f);
+        Paint paint = this.W;
+        paint.setAlpha(i2);
+        canvas.drawRect(0.0f, this.n0.getTranslationY() + this.o0.getTop(), width, i, paint);
+        super.draw(canvas);
+        canvas.restoreToCount(save);
+    }
+
+    @Override // androidx.core.widget.NestedScrollView
+    public final void g(int i, int i2, int i3, int i4, int[] iArr, int i5, int[] iArr2) {
+        float f;
+        if (i4 != 0) {
+            int round = Math.round((1.0f - Math.abs((-this.c0) / (this.o0.getTop() - (a.getCurrentActionBarHeight() + (D() ? gl.m : 0))))) * i4);
+            if (round != 0) {
+                boolean z = this.b0;
+                ih8 ih8Var = this.n0;
+                if (z) {
+                    float f2 = this.c0 - round;
+                    this.c0 = f2;
+                    ih8Var.setTranslationY(f2);
+                } else {
+                    tua tuaVar = this.a0;
+                    if (!tuaVar.f) {
+                        OverScroller overScroller = this.g0;
+                        float currVelocity = overScroller != null ? overScroller.getCurrVelocity() : Float.NaN;
+                        if (Float.isNaN(currVelocity)) {
+                            f = 0.0f;
+                        } else {
+                            Point point = gl.q;
+                            float min = Math.min(point.x > point.y ? 3000.0f : 5000.0f, currVelocity);
+                            round = (int) ((round * min) / currVelocity);
+                            f = min * (-this.d0);
+                        }
+                        if (round != 0) {
+                            float f3 = this.c0 - round;
+                            this.c0 = f3;
+                            ih8Var.setTranslationY(f3);
+                        }
+                        if (!tuaVar.f) {
+                            tuaVar.a = f;
+                            tuaVar.h();
+                        }
+                    }
+                }
+            }
+            G();
+        }
+    }
+
+    @Override // androidx.core.widget.NestedScrollView, android.view.View
+    public float getBottomFadingEdgeStrength() {
+        return 1.0f;
+    }
+
+    public int getPendingMarginTopDiff() {
+        int i = this.m0;
+        if (i >= 0) {
+            return i - ((ViewGroup.MarginLayoutParams) this.o0.getLayoutParams()).topMargin;
+        }
+        return 0;
+    }
+
+    @Override // androidx.core.widget.NestedScrollView, android.view.View
+    public float getTopFadingEdgeStrength() {
+        return 1.0f;
+    }
+
+    @Override // androidx.core.widget.NestedScrollView
+    public final void i(int i) {
+        super.i(i);
+        this.d0 = Math.signum(i);
+        this.e0 = 0.0f;
+    }
+
+    @Override // androidx.core.widget.NestedScrollView, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        H(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
+        super.onMeasure(i, i2);
+    }
+
+    @Override // androidx.core.widget.NestedScrollView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            if (motionEvent.getY() < this.n0.getTranslationY() + (this.o0.getTop() - getScrollY())) {
+                return false;
+            }
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    public void E() {
+    }
+
+    public void F() {
+    }
+
+    public void G() {
     }
 }

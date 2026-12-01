@@ -1,40 +1,33 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import org.telegram.messenger.camera.CameraView;
+import android.hardware.camera2.CameraCharacteristics;
+import android.util.Range;
+import android.util.Size;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes3.dex */
-public final class fs9 extends CameraView {
-    private final Path a;
-    public final /* synthetic */ hs9 b;
+public final class fs9 {
+    public final String a;
+    public final vt9 b;
+    public final CameraCharacteristics c;
+    public final Size d;
+    public final int e;
+    public final wt9 f;
+    public final xt9 g;
+    public final Range h;
+    public final jp i;
+    public final float j;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fs9(hs9 hs9Var, Context context) {
-        super(context, true, false);
-        this.b = hs9Var;
-        this.a = new Path();
-    }
-
-    @Override // org.telegram.messenger.camera.CameraView, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        this.a.rewind();
-        this.a.addCircle(getWidth() / 2.0f, getHeight() / 2.0f, Math.min(getWidth() / 2.0f, getHeight() / 2.0f), Path.Direction.CW);
-        canvas.clipPath(this.a);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // org.telegram.messenger.camera.CameraView
-    public final void receivedAmplitude(double d) {
-        ((zb1) this.b).G.setAmplitude(d);
-    }
-
-    @Override // org.telegram.messenger.camera.CameraView
-    public final boolean square() {
-        return true;
+    public fs9(String str, vt9 vt9Var, CameraCharacteristics cameraCharacteristics, Size size, int i, wt9 wt9Var, xt9 xt9Var, Range range, jp jpVar, float f) {
+        this.a = str;
+        this.b = vt9Var;
+        this.c = cameraCharacteristics;
+        this.d = size;
+        this.e = i;
+        this.f = wt9Var;
+        this.g = xt9Var;
+        this.h = range;
+        this.i = jpVar;
+        this.j = f;
     }
 }

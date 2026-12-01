@@ -1,15 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class w5f {
-    public final s0f a;
-    public final q6f b;
-    public final a0f c;
+public final class w5f implements gv7 {
+    public static final w5f a = new w5f();
 
-    public /* synthetic */ w5f(jwd jwdVar) {
-        this.a = (s0f) jwdVar.b;
-        this.b = (q6f) jwdVar.c;
-        this.c = (a0f) jwdVar.d;
+    static {
+        nsb.z(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, new kqd(3)), 4)), 5)));
+    }
+
+    @Override // u44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

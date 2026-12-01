@@ -1,34 +1,24 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.R;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class hkb extends kt7 {
-    public final /* synthetic */ ikb z0;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class hkb {
+    public final TextView a;
+    public final TextView b;
+    public final ImageView c;
+    public final ImageView d;
+    public final ImageView e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hkb(ikb ikbVar, Context context) {
-        super(13, null, context);
-        this.z0 = ikbVar;
-    }
-
-    @Override // kt7, android.widget.LinearLayout, android.view.View
-    public final void onDraw(Canvas canvas) {
-        int w0 = xrb.w0(null, xrb.j5, false);
-        ikb ikbVar = this.z0;
-        Paint paint = ikbVar.e;
-        if (w0 != ikbVar.a) {
-            ikbVar.a = w0;
-            setTextColor(w0);
-        }
-        super.onDraw(canvas);
-        float M = hl.M(31.0f);
-        paint.setColor(xrb.w0(null, xrb.h7, false));
-        canvas.drawLine(hl.M(2.0f), M, getMeasuredWidth() - hl.M(2.0f), M, paint);
-        float measuredHeight = getMeasuredHeight() - hl.M(31.0f);
-        canvas.drawLine(hl.M(2.0f), measuredHeight, getMeasuredWidth() - hl.M(2.0f), measuredHeight, paint);
+    public hkb(View view) {
+        this.a = (TextView) view.findViewById(R.id.text1);
+        this.b = (TextView) view.findViewById(R.id.text2);
+        this.c = (ImageView) view.findViewById(R.id.icon1);
+        this.d = (ImageView) view.findViewById(R.id.icon2);
+        this.e = (ImageView) view.findViewById(org.telegram.messenger.beta.R.id.edit_query);
     }
 }

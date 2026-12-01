@@ -1,34 +1,126 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ds9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hs9 b;
+import android.hardware.camera2.CameraCaptureSession;
+import android.hardware.camera2.CaptureRequest;
+import android.hardware.camera2.CaptureResult;
+import android.hardware.camera2.TotalCaptureResult;
+import android.os.SystemClock;
 
-    public /* synthetic */ ds9(hs9 hs9Var, byte b) {
-        this.a = b;
-        this.b = hs9Var;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final class ds9 extends CameraCaptureSession.CaptureCallback {
+    public final /* synthetic */ is9 a;
+
+    public ds9(is9 is9Var) {
+        this.a = is9Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        hs9 hs9Var = this.b;
-        switch (b) {
-            case 0:
-                hs9Var.c();
-                break;
-            default:
-                hs9Var.a.animate().scaleX(1.0f).scaleY(1.0f).setInterpolator(v43.h).setDuration(280L).start();
-                hs9Var.c = System.currentTimeMillis();
-                hs9Var.invalidate();
-                try {
-                    hs9Var.performHapticFeedback(3);
-                } catch (Exception unused) {
+    @Override // android.hardware.camera2.CameraCaptureSession.CaptureCallback
+    public final void onCaptureCompleted(CameraCaptureSession cameraCaptureSession, CaptureRequest captureRequest, TotalCaptureResult totalCaptureResult) {
+        int i;
+        is9 is9Var = this.a;
+        ms9 ms9Var = is9Var.j;
+        if (cameraCaptureSession == is9Var.z) {
+            if (is9Var.P) {
+                Object tag = captureRequest.getTag();
+                if ((tag instanceof Integer) && ((Integer) tag).intValue() == is9Var.T) {
+                    is9Var.Q++;
+                    Integer num = (Integer) totalCaptureResult.get(CaptureResult.FLASH_MODE);
+                    Integer num2 = (Integer) totalCaptureResult.get(CaptureResult.FLASH_STATE);
+                    boolean z = !is9Var.O ? !(num == null || num.intValue() == 0) : !(num != null && num.intValue() == 2);
+                    boolean z2 = !is9Var.O || num2 == null || num2.intValue() == 3 || num2.intValue() == 4;
+                    if (z && z2) {
+                        ms9Var.b("torch result confirmed: enabled=" + is9Var.O + ", resultMode=" + num + ", flashState=" + num2 + ", frames=" + is9Var.Q + ", retries=" + is9Var.R);
+                        is9Var.P = false;
+                    } else {
+                        int i2 = is9Var.Q;
+                        if (i2 == 3 && (i = is9Var.R) == 0) {
+                            is9Var.R = i + 1;
+                            is9Var.Q = 0;
+                            ms9Var.b("torch result not applied; rebuilding request: enabled=" + is9Var.O + ", resultMode=" + num + ", flashState=" + num2);
+                            is9Var.a();
+                        } else if (i2 >= 6) {
+                            ms9Var.b("torch result failed: enabled=" + is9Var.O + ", resultMode=" + num + ", flashState=" + num2 + ", retries=" + is9Var.R);
+                            is9Var.P = false;
+                        }
+                    }
                 }
-                hl.e3(hs9Var.h, 59500L);
-                break;
+            }
+            Long l = (Long) totalCaptureResult.get(CaptureResult.SENSOR_TIMESTAMP);
+            if (l == null || l.longValue() <= is9Var.W0) {
+                return;
+            }
+            long elapsedRealtimeNanos = SystemClock.elapsedRealtimeNanos();
+            if (is9Var.V0 == 0) {
+                is9Var.V0 = l.longValue();
+                is9Var.X0 = 1L;
+            } else {
+                long longValue = l.longValue() - is9Var.W0;
+                is9Var.Z0++;
+                is9Var.a1 += longValue;
+                double d = longValue;
+                is9Var.b1 = (d * d) + is9Var.b1;
+                long j = is9Var.c1;
+                if (j == 0 || longValue < j) {
+                    is9Var.c1 = longValue;
+                }
+                is9Var.d1 = Math.max(is9Var.d1, longValue);
+                if (longValue > 50000000) {
+                    is9Var.e1++;
+                }
+                if (longValue > 100000000) {
+                    is9Var.f1++;
+                }
+                is9Var.X0++;
+            }
+            long j2 = is9Var.Y0;
+            if (j2 != 0) {
+                long j3 = elapsedRealtimeNanos - j2;
+                is9Var.g1++;
+                is9Var.h1 += j3;
+                is9Var.i1 = Math.max(is9Var.i1, j3);
+            }
+            is9Var.Y0 = elapsedRealtimeNanos;
+            is9Var.W0 = l.longValue();
+            long longValue2 = l.longValue() - is9Var.V0;
+            if (longValue2 >= 3000000000L) {
+                float f = ((is9Var.X0 - 1) * 1.0E9f) / longValue2;
+                xt9 xt9Var = is9Var.I;
+                byte b = xt9Var == null ? (byte) 0 : xt9Var.a;
+                StringBuilder sb = new StringBuilder("camera capture rate: measuredFps=");
+                sb.append(f);
+                sb.append(", requestedFps=");
+                sb.append((int) is9Var.h.a);
+                sb.append(", activeFps=");
+                sb.append(b == 0 ? "unknown" : Integer.valueOf(b));
+                sb.append(", targetMet=");
+                sb.append(b == 0 || f >= ((float) b) * 0.85f);
+                sb.append(", fpsRange=");
+                sb.append(is9Var.J);
+                sb.append(", sensorIntervalMs={avg=");
+                sb.append(is9.d(is9Var.a1, is9Var.Z0));
+                sb.append(", min=");
+                sb.append(is9Var.c1 / 1000000.0f);
+                sb.append(", max=");
+                sb.append(is9Var.d1 / 1000000.0f);
+                sb.append(", jitter=");
+                sb.append(is9.U(is9Var.b1, is9Var.a1, is9Var.Z0));
+                sb.append("}, sensorGaps={over50ms=");
+                sb.append(is9Var.e1);
+                sb.append(", over100ms=");
+                sb.append(is9Var.f1);
+                sb.append("}, callbackIntervalMs={avg=");
+                sb.append(is9.d(is9Var.h1, is9Var.g1));
+                sb.append(", max=");
+                sb.append(is9Var.i1 / 1000000.0f);
+                sb.append("}");
+                ms9Var.b(sb.toString());
+                is9Var.N();
+                is9Var.V0 = l.longValue();
+                is9Var.W0 = l.longValue();
+                is9Var.X0 = 1L;
+                is9Var.Y0 = elapsedRealtimeNanos;
+            }
         }
     }
 }

@@ -1,0 +1,35 @@
+// default package
+
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.tgnet.tl.TL_stars;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class rza extends AnimatorListenerAdapter {
+    public final /* synthetic */ sza a;
+
+    public rza(sza szaVar) {
+        this.a = szaVar;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        sza szaVar = this.a;
+        hoa hoaVar = szaVar.p0;
+        szaVar.z0 = szaVar.y0;
+        szaVar.d(szaVar.b0);
+        TL_stars.starGiftAttributeModel[] stargiftattributemodelArr = szaVar.e;
+        int i = 2 - szaVar.y0;
+        stargiftattributemodelArr[i] = (TL_stars.starGiftAttributeModel) szaVar.d0.f;
+        l4b.d1(szaVar.d[i].getImageReceiver(), stargiftattributemodelArr[2 - szaVar.y0].document, nr7.p2);
+        TL_stars.starGiftAttributePattern stargiftattributepattern = (TL_stars.starGiftAttributePattern) szaVar.e0.f;
+        if (stargiftattributepattern != null) {
+            vl l = vl.l(bgc.t0, 7, stargiftattributepattern.document);
+            l.m = true;
+            l.u();
+        }
+        gl.r(hoaVar);
+        gl.e3(hoaVar, 2500L);
+    }
+}

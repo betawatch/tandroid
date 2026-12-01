@@ -1,136 +1,122 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import java.util.WeakHashMap;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import java.util.Arrays;
+import org.json.JSONObject;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class p75 extends FrameLayout implements qrb {
-    public static final /* synthetic */ int h = 0;
-    public final gm a;
-    public final si b;
-    public final FrameLayout.LayoutParams c;
-    public final trb d;
-    public int e;
-    public boolean f;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class p75 implements lhc {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ byte[] c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object g;
 
-    public p75(int i, trb trbVar, Context context) {
-        super(context);
-        this.e = 32;
-        this.d = trbVar;
-        vsb.h(xrb.e7, trbVar, this);
-        gm gmVar = new gm(getContext());
-        this.a = gmVar;
-        boolean z = true;
-        gmVar.setTextSize(1, 14.0f);
-        gmVar.setTypeface(hl.o());
-        int i2 = xrb.f7;
-        vsb.X(gmVar, i2, trbVar);
-        gmVar.setGravity((xd6.a0 ? 5 : 3) | 16);
-        float f = i;
-        addView(gmVar, rwe.d(-1, -1.0f, (xd6.a0 ? 5 : 3) | 48, f, 0.0f, f, 0.0f));
-        si siVar = new si(getContext(), z, z, z, (byte) 2);
-        this.b = siVar;
-        siVar.setPadding(hl.M(2.0f), 0, hl.M(2.0f), 0);
-        siVar.b(0.9f, 420L, v43.h);
-        siVar.setTextSize(hl.M(14.0f));
-        vsb.U(siVar, i2, trbVar);
-        siVar.setGravity(xd6.a0 ? 3 : 5);
-        FrameLayout.LayoutParams d = rwe.d(-2, -1.0f, (xd6.a0 ? 3 : 5) | 48, f, 0.0f, f, 0.0f);
-        this.c = d;
-        addView(siVar, d);
-        WeakHashMap weakHashMap = hlc.a;
-        new vkc(R.id.tag_accessibility_heading, Boolean.class, 0, 28, (byte) 2).a(this, Boolean.TRUE);
+    public /* synthetic */ p75(y75 y75Var, byte[] bArr, u75 u75Var, a65 a65Var, boolean z, s55 s55Var) {
+        this.d = y75Var;
+        this.c = bArr;
+        this.e = u75Var;
+        this.f = a65Var;
+        this.b = z;
+        this.g = s55Var;
     }
 
-    public final void a(CharSequence charSequence, View.OnClickListener onClickListener) {
-        si siVar = this.b;
-        siVar.c(charSequence, true, true);
-        siVar.setOnClickListener(onClickListener);
-        siVar.setVisibility(0);
+    @Override // lhc
+    public final void a(Object obj, Object obj2) {
+        int i;
+        String str;
+        String str2;
+        switch (this.a) {
+            case 0:
+                y75 y75Var = (y75) this.d;
+                byte[] bArr = this.c;
+                u75 u75Var = (u75) this.e;
+                a65 a65Var = (a65) this.f;
+                boolean z = this.b;
+                s55 s55Var = (s55) this.g;
+                TLRPC.Bool bool = (TLRPC.Bool) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                if (bArr != null) {
+                    Arrays.fill(bArr, (byte) 0);
+                }
+                if (tL_error == null) {
+                    if (bool instanceof TLRPC.TL_boolTrue) {
+                        u75Var.o = true;
+                        if (!z && u75Var.l < 0) {
+                            if (!"disconnect".equals(u75Var.e)) {
+                                if (!"signData".equals(u75Var.e)) {
+                                    if (!"signMessage".equals(u75Var.e)) {
+                                        y75Var.B(u75Var, s55Var, a65Var);
+                                        break;
+                                    } else {
+                                        WalletEngine2 walletEngine2 = y75Var.b.b;
+                                        if (walletEngine2 != null && y75Var.A(u75Var) && !y75Var.i(u75Var)) {
+                                            walletEngine2.signMessage(s55Var, u75Var.f, "ton-connect:" + u75Var.a.id + ":" + u75Var.b, new zu0((Object) y75Var, (Object) u75Var, (Object) s55Var, (Object) a65Var, (byte) 8));
+                                            break;
+                                        } else {
+                                            y75Var.y(u75Var, s55Var, null, 0, "Wallet unavailable or request expired", a65Var);
+                                            break;
+                                        }
+                                    }
+                                } else if (y75Var.A(u75Var) && !y75Var.i(u75Var)) {
+                                    Utilities.e.c(new po1(y75Var, s55Var, u75Var, a65Var, (byte) 26));
+                                    break;
+                                } else {
+                                    y75Var.y(u75Var, s55Var, null, 0, "Request expired or wallet changed", a65Var);
+                                    break;
+                                }
+                            } else {
+                                y75Var.y(u75Var, s55Var, new JSONObject(), -1, null, a65Var);
+                                break;
+                            }
+                        } else {
+                            if (z) {
+                                i = nr7.W4;
+                                str = "User declined the request";
+                            } else {
+                                i = u75Var.l;
+                                str = u75Var.j;
+                            }
+                            y75Var.y(u75Var, s55Var, null, i, str, a65Var);
+                            break;
+                        }
+                    }
+                } else if ("TONCONNECT_REQUEST_ALREADY_CLAIMED".equals(tL_error.text) || "TONCONNECT_REQUEST_EXPIRED".equals(tL_error.text) || "TONCONNECT_REQUEST_NOT_FOUND".equals(tL_error.text)) {
+                    u75Var.n = true;
+                }
+                a65Var.a(y75.z(tL_error, "claimRequest"));
+                break;
+            default:
+                boolean z2 = this.b;
+                z5d z5dVar = (z5d) this.d;
+                TLRPC.WidgetQueryType widgetQueryType = (TLRPC.WidgetQueryType) this.e;
+                byte[] bArr2 = this.c;
+                int[] iArr = (int[]) this.f;
+                fn3 fn3Var = (fn3) this.g;
+                TLRPC.TL_messages_botWidgetQueryAnswer tL_messages_botWidgetQueryAnswer = (TLRPC.TL_messages_botWidgetQueryAnswer) obj;
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
+                if (!z2 && tL_error2 != null && (str2 = tL_error2.text) != null && (str2.startsWith("INPUT_METHOD_INVALID") || tL_error2.text.startsWith("INPUT_CONSTRUCTOR_INVALID"))) {
+                    d6d.k[z5dVar.b] = true;
+                    d6d.z(z5dVar, widgetQueryType, bArr2, iArr, fn3Var);
+                    break;
+                } else {
+                    fn3Var.a(tL_messages_botWidgetQueryAnswer, tL_error2);
+                    break;
+                }
+        }
     }
 
-    public final void b(CharSequence charSequence, CharSequence charSequence2, View.OnClickListener onClickListener) {
-        this.a.setText(charSequence);
-        si siVar = this.b;
-        siVar.c(charSequence2, false, true);
-        siVar.setOnClickListener(onClickListener);
-        siVar.setVisibility(0);
-    }
-
-    public CharSequence getText() {
-        return this.a.getText();
-    }
-
-    public TextView getTextView() {
-        return this.a;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hl.M(this.e), TLObject.FLAG_30));
-    }
-
-    public void setLayerHeight(int i) {
-        this.e = i;
-        requestLayout();
-    }
-
-    public void setNoBackground(boolean z) {
-        this.f = z;
-        updateColors();
-    }
-
-    public void setRightText(CharSequence charSequence) {
-        si siVar = this.b;
-        siVar.c(charSequence, true, true);
-        siVar.setVisibility(0);
-    }
-
-    public void setRightTextMargin(int i) {
-        float f = i;
-        int M = hl.M(f);
-        FrameLayout.LayoutParams layoutParams = this.c;
-        layoutParams.leftMargin = M;
-        layoutParams.rightMargin = hl.M(f);
-        this.b.setLayoutParams(layoutParams);
-    }
-
-    public void setText(CharSequence charSequence) {
-        this.a.setText(charSequence);
-        si siVar = this.b;
-        siVar.setVisibility(8);
-        siVar.setOnClickListener(null);
-    }
-
-    public void setTextColor(int i) {
-        gm gmVar = this.a;
-        trb trbVar = this.d;
-        vsb.X(gmVar, i, trbVar);
-        vsb.U(this.b, i, trbVar);
-    }
-
-    @Override // qrb
-    public final void updateColors() {
-        boolean z = this.f;
-        trb trbVar = this.d;
-        setBackgroundColor(z ? 0 : xrb.v0(xrb.e7, trbVar));
-        int i = xrb.f7;
-        this.a.setTextColor(xrb.v0(i, trbVar));
-        this.b.setTextColor(xrb.v0(i, trbVar));
-    }
-
-    @Override // qrb
-    public final void addColorKeys(HashSet hashSet) {
-    }
-
-    public p75(Context context, trb trbVar) {
-        this(16, trbVar, context);
+    public /* synthetic */ p75(boolean z, z5d z5dVar, TLRPC.WidgetQueryType widgetQueryType, byte[] bArr, int[] iArr, fn3 fn3Var) {
+        this.b = z;
+        this.d = z5dVar;
+        this.e = widgetQueryType;
+        this.c = bArr;
+        this.f = iArr;
+        this.g = fn3Var;
     }
 }

@@ -1,54 +1,66 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
-import sun.misc.Unsafe;
+import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public abstract class z2a extends xr2 implements up7 {
-    public static final /* synthetic */ AtomicIntegerFieldUpdater e = AtomicIntegerFieldUpdater.newUpdater(z2a.class, "cleanedAndPointers$volatile");
-    public static final /* synthetic */ long f = ex.a.objectFieldOffset(z2a.class.getDeclaredField("cleanedAndPointers$volatile"));
-    private volatile /* synthetic */ int cleanedAndPointers$volatile;
-    public final long d;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class z2a implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e3a b;
 
-    public z2a(long j, z2a z2aVar, int i) {
-        super(z2aVar);
-        this.d = j;
-        this.cleanedAndPointers$volatile = i << 16;
+    public /* synthetic */ z2a(e3a e3aVar, byte b) {
+        this.a = b;
+        this.b = e3aVar;
     }
 
-    @Override // xr2
-    public final boolean d() {
-        return ex.a.getIntVolatile(this, f) == g() && c() != null;
-    }
-
-    public final boolean f() {
-        return e.addAndGet(this, -65536) == g() && c() != null;
-    }
-
-    public abstract int g();
-
-    public abstract void h(int i, xx2 xx2Var);
-
-    public final void i() {
-        if (e.incrementAndGet(this) == g()) {
-            e();
-        }
-    }
-
-    public final boolean j() {
-        while (true) {
-            Unsafe unsafe = ex.a;
-            long j = f;
-            int intVolatile = unsafe.getIntVolatile(this, j);
-            if (intVolatile == this.g() && this.c() != null) {
-                return false;
-            }
-            z2a z2aVar = this;
-            if (unsafe.compareAndSwapInt(z2aVar, j, intVolatile, intVolatile + 65536)) {
-                return true;
-            }
-            this = z2aVar;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        e3a e3aVar = this.b;
+        switch (b) {
+            case 0:
+                z2a z2aVar = e3aVar.a0;
+                if (e3aVar.x != null) {
+                    e3aVar.b0 = r1.S() / e3aVar.x.U();
+                    d3a d3aVar = e3aVar.O;
+                    if (d3aVar != null) {
+                        d3aVar.Cc = (e3aVar.x.U() - e3aVar.x.S()) / 1000;
+                        e3aVar.O.W3();
+                        r3a seekBarWaveform = e3aVar.O.getSeekBarWaveform();
+                        if (seekBarWaveform != null) {
+                            float f = e3aVar.b0;
+                            seekBarWaveform.J = true;
+                            seekBarWaveform.K = f;
+                            yc2 yc2Var = seekBarWaveform.n;
+                            if (yc2Var != null) {
+                                yc2Var.invalidate();
+                            }
+                        }
+                    }
+                    if (e3aVar.x.c0()) {
+                        gl.r(z2aVar);
+                        gl.e3(z2aVar, 16L);
+                        break;
+                    }
+                }
+                break;
+            case 1:
+                e3aVar.c();
+                break;
+            case 2:
+                e3aVar.b();
+                break;
+            default:
+                if (e3aVar.d == null) {
+                    gl.d3(new z2a(e3aVar, (byte) 2));
+                    yc2 yc2Var2 = e3aVar.P;
+                    if (yc2Var2 != null) {
+                        yc2Var2.setVisibility(0);
+                        e3aVar.P.invalidate();
+                    }
+                }
+                MediaController.z().J0();
+                break;
         }
     }
 }

@@ -1,127 +1,117 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.RectF;
-import java.util.ArrayList;
+import android.util.Log;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_payments;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.DataSettingsActivity;
-import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class n8c implements ngc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+public final class n8c extends FrameLayout implements vsb {
+    private Path a;
+    public final Paint b;
+    public Boolean c;
+    public final /* synthetic */ u8c d;
 
-    public /* synthetic */ n8c(Object obj, long j, TLObject tLObject, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = j;
-        this.d = tLObject;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public n8c(u8c u8cVar, Context context) {
+        super(context);
+        this.d = u8cVar;
+        this.a = new Path();
+        Paint paint = new Paint(1);
+        this.b = paint;
+        paint.setColor(ctb.v0(ctb.h5, u8cVar.H0));
+        ctb.m(paint);
     }
 
-    /* JADX WARN: Type inference failed for: r0v10, types: [boolean] */
-    @Override // ngc
-    public final void a(Object obj) {
-        ?? r0;
-        byte b = this.a;
-        boolean z = true;
-        long j = this.b;
-        Object obj2 = this.d;
-        Object obj3 = this.c;
-        switch (b) {
-            case 0:
-                y8c y8cVar = (y8c) obj3;
-                a77 a77Var = (a77) obj2;
-                TLRPC.TL_textWithEntities tL_textWithEntities = (TLRPC.TL_textWithEntities) obj;
-                TLRPC.Message message = a77Var.k;
-                message.summaryText = tL_textWithEntities;
-                if (tL_textWithEntities == null) {
-                    message.summarizedOpen = false;
-                }
-                y8cVar.getMessagesStorage().Z1(j, a77Var.k);
-                lq7.f(y8cVar.currentAccount).k(lq7.M1, a77Var, Boolean.TRUE);
-                break;
-            case 1:
-                DataSettingsActivity dataSettingsActivity = (DataSettingsActivity) obj3;
-                Long l = (Long) obj;
-                hl.r((n73) obj2);
-                if (!dataSettingsActivity.W && System.currentTimeMillis() - j <= 120) {
-                    z = false;
-                }
-                dataSettingsActivity.W = z;
-                dataSettingsActivity.Y = l.longValue();
-                dataSettingsActivity.X = false;
-                if (dataSettingsActivity.a != null && (r0 = dataSettingsActivity.s) >= 0) {
-                    dataSettingsActivity.r0(r0 == true ? 1 : 0);
-                    break;
-                }
-                break;
-            case 2:
-                Runnable runnable = (Runnable) obj;
-                ((id) obj2).q(150L);
-                gk3 gk3Var = ((cj3) obj3).b;
-                Boolean bool = gk3Var.H.bot_participant;
-                if (bool != null && bool.booleanValue()) {
-                    gk3Var.getMessagesController().k(this.b, gk3Var.getMessagesController().X1(Long.valueOf(gk3Var.I)), null, gk3Var, false, runnable, new td(runnable, (byte) 12));
-                    break;
-                } else {
-                    runnable.run();
-                    break;
-                }
-                break;
-            case 3:
-                gx4 gx4Var = (gx4) obj3;
-                gx4Var.d(j).c = (ArrayList) obj;
-                gx4Var.f(j, (TL_payments.TL_StarGiftAuctionState) obj2);
-                break;
-            case 4:
-                ((ngc) obj2).a(j == ((l55) obj3).l() ? (u45) obj : null);
-                break;
-            case 5:
-                TLRPC.TL_messageActionStarGiftOnchainOffer tL_messageActionStarGiftOnchainOffer = (TLRPC.TL_messageActionStarGiftOnchainOffer) obj2;
-                ((qf7) obj3).run();
-                if (!((Boolean) obj).booleanValue()) {
-                    yv7.g(j);
-                    yv7.s(2131749504, tL_messageActionStarGiftOnchainOffer.gift);
-                    break;
-                }
-                break;
-            case 6:
-                String str = (String) obj2;
-                lw7.v((TL_stars.TL_starGiftUnique) obj3, ((Boolean) obj).booleanValue() ? xd6.a0(null, null, 2131749496, str, lw7.l(j)) : xd6.a0(null, null, 2131749573, str));
-                break;
-            case 7:
-                RectF rectF = ProfileActivity.Z6;
-                ((ProfileActivity) obj3).u2((Context) obj2, j, (TL_payments.connectedBotStarRef) obj);
-                break;
-            default:
-                sya syaVar = (sya) obj3;
-                ef7 ef7Var = (ef7) obj2;
-                TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = (TL_stories.TL_premium_boostsStatus) obj;
-                if (tL_premium_boostsStatus != null && tL_premium_boostsStatus.level < ef7Var.l4.g2.f()) {
-                    zg1 G0 = ef7Var.G0();
-                    long j2 = this.b;
-                    G0.b(j2, tL_premium_boostsStatus, new p8c((Object) syaVar, (Object) tL_premium_boostsStatus, j2, (Object) ef7Var, (byte) 8));
-                    break;
-                } else {
-                    syaVar.f2.setLoading(false);
-                    syaVar.B2(true);
-                    break;
-                }
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        u8c u8cVar = this.d;
+        float A0 = u8cVar.A0(true);
+        float V1 = gl.V1(aze.a(A0 / gl.O(24.0f), 0.0f, 1.0f), 0, gl.M(12.0f));
+        u8cVar.s1.setTranslationY(Math.max(gl.m, A0));
+        boolean z = A0 <= ((float) gl.m) / 2.0f;
+        Boolean bool = this.c;
+        if (bool == null || bool.booleanValue() != z) {
+            this.c = Boolean.valueOf(z);
+            gl.o3(u8cVar.getWindow(), gl.B(z ? ctb.v0(ctb.h5, u8cVar.H0) : ctb.v(ctb.v0(ctb.s8, u8cVar.H0), 855638016)) > 0.721f);
+        }
+        u8cVar.E.setTranslationY(Math.max(u8cVar.E.getHeight() + gl.M(56.0f) + gl.m, A0) + getTranslationY() + ((-r1.getTop()) - u8cVar.E.getHeight()));
+        this.a.rewind();
+        RectF rectF = gl.P;
+        rectF.set(0.0f, A0, getWidth(), getHeight() + V1);
+        this.a.addRoundRect(rectF, V1, V1, Path.Direction.CW);
+        canvas.drawPath(this.a, this.b);
+        super.dispatchDraw(canvas);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        u8c u8cVar = this.d;
+        prb prbVar = u8cVar.F1;
+        erb erbVar = u8cVar.E1;
+        if (erbVar != null && prbVar != null) {
+            if (motionEvent.getAction() == 0 || motionEvent.getAction() == 1) {
+                Log.d("TA2", "container dispatch act=" + motionEvent.getAction() + " inSel=" + erbVar.w());
+            }
+            if (erbVar.w() && prbVar.onTouchEvent(motionEvent)) {
+                Log.d("TA2", "overlay consumed (handle)");
+                return true;
+            }
+            boolean b = prbVar.b(motionEvent);
+            if (motionEvent.getAction() == 1) {
+                Log.d("TA2", "checkOnTap=" + b);
+            }
+            if (b) {
+                motionEvent.setAction(3);
+            }
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        setTag(R.id.bulletin_delegate_tag, new az((byte) 17));
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        setTag(R.id.bulletin_delegate_tag, null);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_30));
+    }
+
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        u8c u8cVar = this.d;
+        u8cVar.E.setTranslationY(Math.max(u8cVar.E.getHeight() + gl.M(56.0f) + gl.m, u8cVar.A0(true)) + ((-r0.getTop()) - u8cVar.E.getHeight()) + f);
+    }
+
+    @Override // vsb
+    public final void updateColors() {
+        try {
+            this.b.setColor(ctb.v0(ctb.h5, this.d.H0));
+            invalidate();
+        } catch (Exception e) {
+            ae4.g(e, true);
         }
     }
 
-    public /* synthetic */ n8c(Object obj, Object obj2, long j, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = j;
+    @Override // vsb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

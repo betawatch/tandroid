@@ -1,51 +1,72 @@
 // default package
 
-import java.util.Map;
-import java.util.Set;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class tqf implements nmd {
-    public transient d9f a;
-    public transient e3 b;
+public final class tqf implements arf {
+    public final qnf a;
+    public final krf b;
 
-    public final Map a() {
-        e3 e3Var = this.b;
-        if (e3Var != null) {
-            return e3Var;
-        }
-        arf arfVar = (arf) this;
-        e3 e3Var2 = new e3(arfVar, arfVar.c, (byte) 1);
-        this.b = e3Var2;
-        return e3Var2;
+    public tqf(krf krfVar, vof vofVar, qnf qnfVar) {
+        this.b = krfVar;
+        this.a = qnfVar;
     }
 
-    public final Set b() {
-        d9f d9fVar = this.a;
-        if (d9fVar != null) {
-            return d9fVar;
+    @Override // arf
+    public final void a(Object obj) {
+        this.b.getClass();
+        jrf jrfVar = ((cpf) obj).zzc;
+        if (jrfVar.d) {
+            jrfVar.d = false;
         }
-        arf arfVar = (arf) this;
-        d9f d9fVar2 = new d9f(arfVar, arfVar.c);
-        this.a = d9fVar2;
-        return d9fVar2;
+        obj.getClass();
+        throw new ClassCastException();
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof nmd) {
-            return a().equals(((tqf) ((nmd) obj)).a());
-        }
-        return false;
+    @Override // arf
+    public final boolean b(cpf cpfVar, cpf cpfVar2) {
+        this.b.getClass();
+        return cpfVar.zzc.equals(cpfVar2.zzc);
     }
 
-    public final int hashCode() {
-        return ((vp2) ((e3) a()).d).hashCode();
+    @Override // arf
+    public final void c(Object obj, Object obj2) {
+        brf.o(this.b, obj, obj2);
     }
 
-    public final String toString() {
-        return ((vp2) ((e3) a()).d).toString();
+    @Override // arf
+    public final int d(cpf cpfVar) {
+        this.b.getClass();
+        jrf jrfVar = cpfVar.zzc;
+        int i = jrfVar.c;
+        if (i != -1) {
+            return i;
+        }
+        jrfVar.c = 0;
+        return 0;
+    }
+
+    @Override // arf
+    public final int e(cpf cpfVar) {
+        this.b.getClass();
+        cpfVar.zzc.getClass();
+        return 506991;
+    }
+
+    @Override // arf
+    public final boolean f(Object obj) {
+        et2.t(obj);
+        throw null;
+    }
+
+    @Override // arf
+    public final void g(Object obj, jge jgeVar) {
+        et2.t(obj);
+        throw null;
+    }
+
+    @Override // arf
+    public final cpf zzc() {
+        qnf qnfVar = this.a;
+        return qnfVar instanceof cpf ? (cpf) ((cpf) qnfVar).h(4, null) : ((bpf) ((cpf) qnfVar).h(5, null)).b();
     }
 }

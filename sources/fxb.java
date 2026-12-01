@@ -1,153 +1,96 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.view.KeyEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
+import android.media.MediaExtractor;
+import android.media.MediaFormat;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.Stories.recorder.FfmpegAudioWaveformLoader;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class fxb extends FrameLayout {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ixb b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final class fxb {
+    public final lm a;
+    public final int b;
+    public final short[] d;
+    public short e;
+    public final MediaExtractor f;
+    public final MediaFormat g;
+    public final long h;
+    public final FfmpegAudioWaveformLoader k;
+    public final /* synthetic */ nxb l;
+    public int c = 0;
+    public final Object i = new Object();
+    public boolean j = false;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ fxb(ixb ixbVar, Activity activity, byte b) {
-        super(activity);
-        this.a = b;
-        this.b = ixbVar;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        fc2 fc2Var;
-        switch (this.a) {
-            case 0:
-                ixb ixbVar = this.b;
-                if (ixbVar.y <= 0.0f || ixbVar.w == null) {
-                    canvas2 = canvas;
+    public fxb(nxb nxbVar, String str, int i) {
+        this.l = nxbVar;
+        this.a = new lm(nxbVar, 0L, 600L, q53.h);
+        int i2 = 0;
+        MediaExtractor mediaExtractor = new MediaExtractor();
+        this.f = mediaExtractor;
+        String str2 = null;
+        try {
+            mediaExtractor.setDataSource(str);
+            int trackCount = mediaExtractor.getTrackCount();
+            while (true) {
+                if (i2 < trackCount) {
+                    MediaFormat trackFormat = this.f.getTrackFormat(i2);
+                    str2 = trackFormat.getString("mime");
+                    if (str2 != null && str2.startsWith("audio/")) {
+                        this.f.selectTrack(i2);
+                        this.g = trackFormat;
+                        break;
+                    }
+                    i2++;
                 } else {
-                    ixbVar.x.reset();
-                    float width = getWidth() / ixbVar.r.getWidth();
-                    ixbVar.x.postScale(width, width);
-                    ixbVar.s.setLocalMatrix(ixbVar.x);
-                    ixbVar.w.setAlpha((int) (ixbVar.y * 255.0f));
-                    canvas2 = canvas;
-                    canvas2.drawRect(0.0f, 0.0f, getWidth(), getHeight(), ixbVar.w);
+                    break;
                 }
-                if (ixbVar.O && (fc2Var = ixbVar.L) != null) {
-                    fc2Var.c6 = ixbVar.P;
-                    fc2Var.invalidate();
-                    ixbVar.O = false;
-                }
-                super.dispatchDraw(canvas2);
-                break;
-            default:
-                super.dispatchDraw(canvas);
-                break;
+            }
+            MediaFormat mediaFormat = this.g;
+            if (mediaFormat != null) {
+                this.h = mediaFormat.getLong("durationUs") / 1000000;
+            }
+        } catch (Exception e) {
+            ae4.g(e, true);
+        }
+        int min = Math.min(Math.round((((this.h * 1000) / Math.min(nxbVar.h != null ? r8.e : !nxbVar.s.isEmpty() ? nxbVar.getBaseDuration() : nxbVar.F ? nxbVar.I : this.h * 1000, nxbVar.getMaxScrollDuration())) * i) / Math.round(gl.O(3.3333f))), 4000);
+        this.b = min;
+        this.d = new short[min];
+        if (this.h <= 0 || this.g == null) {
+            return;
+        }
+        if ("audio/mpeg".equals(str2) || "audio/mp3".equals(str2) || "audio/mp4a".equals(str2) || "audio/mp4a-latm".equals(str2)) {
+            this.k = new FfmpegAudioWaveformLoader(str, min, new g9b(this, (byte) 6));
+        } else {
+            Utilities.h.c(new ubb(this, (byte) 28));
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchKeyEventPreIme(KeyEvent keyEvent) {
-        switch (this.a) {
-            case 0:
-                if (keyEvent == null || keyEvent.getKeyCode() != 4 || keyEvent.getAction() != 1) {
-                    return super.dispatchKeyEventPreIme(keyEvent);
-                }
-                this.b.b(true);
-                return true;
-            default:
-                return super.dispatchKeyEventPreIme(keyEvent);
+    public final void a() {
+        FfmpegAudioWaveformLoader ffmpegAudioWaveformLoader = this.k;
+        if (ffmpegAudioWaveformLoader != null) {
+            ffmpegAudioWaveformLoader.destroy();
+        }
+        Utilities.h.a(new ubb(this, (byte) 28));
+        synchronized (this.i) {
+            this.j = true;
         }
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        switch (this.a) {
-            case 1:
-                ixb ixbVar = this.b;
-                if (view != ixbVar.K && view != ixbVar.J) {
-                    return super.drawChild(canvas, view, j);
-                }
-                canvas.save();
-                canvas.clipRect(0.0f, hl.S1(ixbVar.M, 0.0f, ixbVar.y), getWidth(), hl.S1(ixbVar.N, getHeight(), ixbVar.y));
-                boolean drawChild = super.drawChild(canvas, view, j);
-                canvas.restore();
-                return drawChild;
-            default:
-                return super.drawChild(canvas, view, j);
+    public final void b(short[] sArr, int i) {
+        for (int i2 = 0; i2 < i; i2++) {
+            int i3 = this.c + i2;
+            short[] sArr2 = this.d;
+            if (i3 >= sArr2.length) {
+                break;
+            }
+            sArr2[i3] = sArr[i2];
+            short s = this.e;
+            short s2 = sArr[i2];
+            if (s < s2) {
+                this.e = s2;
+            }
         }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 0:
-                super.onLayout(z, i, i2, i3, i4);
-                this.b.d();
-                break;
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                break;
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 2:
-                int size = View.MeasureSpec.getSize(i);
-                int size2 = View.MeasureSpec.getSize(i2);
-                ixb ixbVar = this.b;
-                ixbVar.e();
-                for (int i3 = 0; i3 < getChildCount(); i3++) {
-                    View childAt = getChildAt(i3);
-                    ViewGroup viewGroup = ixbVar.T;
-                    if (childAt == viewGroup) {
-                        float f = ixbVar.U;
-                        if (f > 0.0f) {
-                            viewGroup.measure(View.MeasureSpec.makeMeasureSpec(Math.min(size, (int) f), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_31));
-                        }
-                    }
-                    ViewGroup viewGroup2 = ixbVar.R;
-                    if (childAt == viewGroup2) {
-                        float f2 = ixbVar.S;
-                        if (f2 > 0.0f) {
-                            viewGroup2.measure(View.MeasureSpec.makeMeasureSpec(Math.min(size, (int) f2), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_31));
-                        }
-                    }
-                    w79 w79Var = ixbVar.Q;
-                    if (childAt == w79Var) {
-                        childAt.measure(View.MeasureSpec.makeMeasureSpec(w79Var.getTotalWidth(), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_31));
-                    } else {
-                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_31));
-                    }
-                }
-                setMeasuredDimension(size, size2);
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 0:
-                super.onSizeChanged(i, i2, i3, i4);
-                ixb ixbVar = this.b;
-                uk0.c(ixbVar.F, ixbVar.b);
-                ixbVar.G.d();
-                break;
-            default:
-                super.onSizeChanged(i, i2, i3, i4);
-                break;
-        }
+        this.c += i;
+        this.l.invalidate();
     }
 }

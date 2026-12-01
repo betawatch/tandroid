@@ -1,134 +1,32 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.Locale;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class bt9 extends e {
-    public static final int[] d = {750000, 1000000, 1200000, 2000000};
-    public final /* synthetic */ byte a;
-    public ra9 b;
-    public qa9 c;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final class bt9 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final Object f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ bt9(Bundle bundle, byte b) {
-        super(bundle);
-        this.a = b;
+    public bt9(int i, int i2, int i3, int i4, int i5, int i6, byte[] bArr) {
+        this.a = i2;
+        this.b = i3;
+        this.c = i4;
+        this.d = i5;
+        this.f = bArr;
+        this.e = i6;
     }
 
-    public static String a0(int i) {
-        if (i % 1000000 == 0) {
-            return (i / 1000000) + " Mbps";
-        }
-        if (i > 1000000) {
-            return String.format(Locale.US, "%.1f Mbps", Float.valueOf(i / 1000000.0f));
-        }
-        return (i / 1000) + " kbps";
-    }
-
-    public final void b0(int i) {
-        if (i != 1) {
-            if (MediaController.v0(this.currentAccount) && i == 2) {
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                alertDialog$Builder.a.S = xd6.M0(2131753907, null);
-                alertDialog$Builder.e(new CharSequence[]{xd6.M0(2131753906, null), xd6.M0(2131753905, null)}, new r20(this, (byte) 0));
-                showDialog(alertDialog$Builder.a);
-                return;
-            }
-            return;
-        }
-        im0 im0Var = gmd.b;
-        boolean z = !MediaController.v0(this.currentAccount);
-        synchronized (im0Var) {
-            im0Var.e = z;
-            im0Var.d = true;
-            im0Var.c = true;
-            sfa.a.edit().putBoolean("audio_recorder_v2_enabled", z).apply();
-        }
-        ((s20) this.c).f();
-    }
-
-    public final void c0(int i, CharSequence[] charSequenceArr, vd8 vd8Var) {
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-        String M0 = xd6.M0(i, null);
-        id idVar = alertDialog$Builder.a;
-        idVar.S = M0;
-        alertDialog$Builder.e(charSequenceArr, new oh((Object) this, (Object) vd8Var, (byte) 10));
-        showDialog(idVar);
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        byte b = 0;
-        switch (this.a) {
-            case 0:
-                setHasOwnBackground(true);
-                this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-                this.simpleActionBar.setTitle(xd6.M0(2131745704, null));
-                this.simpleActionBar.setActionBarMenuOnItemClick(new fr8(this, (byte) 11));
-                FrameLayout frameLayout = new FrameLayout(context);
-                this.fragmentView = frameLayout;
-                ra9 ra9Var = new ra9(context, null);
-                this.b = ra9Var;
-                ra9Var.u1();
-                this.b.setSectionsDrawBackground(true);
-                this.b.setLayoutManager(new e76());
-                this.b.setVerticalScrollBarEnabled(false);
-                ra9 ra9Var2 = this.b;
-                ox0 ox0Var = new ox0(context);
-                this.c = ox0Var;
-                ra9Var2.setAdapter(ox0Var);
-                this.b.setOnItemClickListener(new h79(this, (byte) 3));
-                frameLayout.addView(this.b, rwe.c(-1.0f, -1));
-                break;
-            default:
-                setHasOwnBackground(true);
-                this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-                this.simpleActionBar.setTitle(xd6.M0(2131753904, null));
-                this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 4));
-                FrameLayout frameLayout2 = new FrameLayout(context);
-                this.fragmentView = frameLayout2;
-                ra9 ra9Var3 = new ra9(context, null);
-                this.b = ra9Var3;
-                ra9Var3.setSectionsDrawBackground(true);
-                this.b.u1();
-                this.b.setLayoutManager(new e76());
-                this.b.setVerticalScrollBarEnabled(false);
-                ra9 ra9Var4 = this.b;
-                s20 s20Var = new s20(this, context, b);
-                this.c = s20Var;
-                ra9Var4.setAdapter(s20Var);
-                this.b.setOnItemClickListener(new u(this, (byte) 5));
-                frameLayout2.addView(this.b, rwe.c(-1.0f, -1));
-                break;
-        }
-        return this.fragmentView;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final ra9 getListViewForSimpleGlass() {
-        switch (this.a) {
-        }
-        return this.b;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        byte b = this.a;
-        return true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        byte b = this.a;
-        return true;
+    public bt9(int i, int i2, int i3, int i4, int i5, ByteBuffer byteBuffer) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = i5;
+        this.f = byteBuffer;
     }
 }

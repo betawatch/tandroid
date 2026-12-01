@@ -1,74 +1,283 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class jm2 {
-    public final int a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public int i;
-    public final /* synthetic */ km2 j;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class jm2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nm2 b;
 
-    public jm2(km2 km2Var, int i, int i2) {
-        this.j = km2Var;
-        this.a = i;
-        this.b = i2;
-        a();
+    public /* synthetic */ jm2(nm2 nm2Var, byte b) {
+        this.a = b;
+        this.b = nm2Var;
     }
 
-    public final void a() {
-        km2 km2Var = this.j;
-        int[] iArr = (int[]) km2Var.b;
-        int[] iArr2 = (int[]) km2Var.c;
-        int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
-        int i2 = Integer.MIN_VALUE;
-        int i3 = Integer.MIN_VALUE;
-        int i4 = 0;
-        int i5 = Integer.MAX_VALUE;
-        int i6 = Integer.MAX_VALUE;
-        int i7 = Integer.MIN_VALUE;
-        for (int i8 = this.a; i8 <= this.b; i8++) {
-            int i9 = iArr[i8];
-            i4 += iArr2[i9];
-            int i10 = (i9 >> 10) & 31;
-            int i11 = (i9 >> 5) & 31;
-            int i12 = i9 & 31;
-            if (i10 > i7) {
-                i7 = i10;
-            }
-            if (i10 < i) {
-                i = i10;
-            }
-            if (i11 > i2) {
-                i2 = i11;
-            }
-            if (i11 < i5) {
-                i5 = i11;
-            }
-            if (i12 > i3) {
-                i3 = i12;
-            }
-            if (i12 < i6) {
-                i6 = i12;
-            }
+    /* JADX WARN: Removed duplicated region for block: B:73:0x0174  */
+    /* JADX WARN: Removed duplicated region for block: B:79:0x0185  */
+    /* JADX WARN: Removed duplicated region for block: B:86:0x019c  */
+    /* JADX WARN: Removed duplicated region for block: B:89:0x01b0  */
+    /* JADX WARN: Removed duplicated region for block: B:95:0x01c6 A[ADDED_TO_REGION, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:96:0x019f  */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        lm2 lm2Var;
+        long j;
+        lm2 lm2Var2;
+        boolean z;
+        boolean z2;
+        long k;
+        float f;
+        lm2 lm2Var3;
+        byte b = this.a;
+        dm2 dm2Var = null;
+        boolean z3 = true;
+        nm2 nm2Var = this.b;
+        switch (b) {
+            case 0:
+                if (!nm2Var.f0 && !nm2Var.o0) {
+                    mm2 mm2Var = nm2Var.k0;
+                    if (mm2Var != null && (lm2Var = mm2Var.d) != null) {
+                        lm2Var.setVolume(0.0f);
+                    }
+                    mm2 mm2Var2 = nm2Var.h0;
+                    nm2Var.k0 = mm2Var2;
+                    if (mm2Var2 != null && mm2Var2.n != null) {
+                        Runnable runnable = nm2Var.m0;
+                        if (runnable != null) {
+                            runnable.run();
+                        }
+                        mm2 mm2Var3 = nm2Var.k0;
+                        lm2 lm2Var4 = mm2Var3.d;
+                        if (lm2Var4 != null) {
+                            lm2Var4.setVolume(mm2Var3.n.P);
+                        }
+                        FrameLayout frameLayout = new FrameLayout(nm2Var.getContext());
+                        ImageView imageView = new ImageView(nm2Var.getContext());
+                        imageView.setImageResource(R.drawable.menu_lightbulb);
+                        imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+                        imageView.setScaleType(ImageView.ScaleType.CENTER);
+                        frameLayout.addView(imageView, uxe.d(24, 24.0f, 19, 12.0f, 12.0f, 12.0f, 12.0f));
+                        TextView textView = new TextView(nm2Var.getContext());
+                        of4.v(13.0f, 2131744351, 1, textView, null);
+                        textView.setTextColor(-1);
+                        frameLayout.addView(textView, uxe.d(-1, -2.0f, 23, 47.0f, 8.0f, 24.0f, 8.0f));
+                        ix5 I = ix5.I(nm2Var.a, nm2Var.b, nm2Var);
+                        if (nm2Var.k0.n.K) {
+                            dsa dsaVar = new dsa(nm2Var.getContext(), 0);
+                            dsaVar.b = 0.0f;
+                            dsaVar.c = 1.5f;
+                            dsaVar.c(nm2Var.k0.n.P);
+                            dsaVar.h = new wf2(nm2Var, (byte) 25);
+                            dsaVar.S = gl.M(220.0f);
+                            I.q(dsaVar);
+                            I.o(true);
+                        }
+                        I.e0 = (short) 220;
+                        I.b(R.drawable.menu_camera_retake, ve6.M0(2131744460, null), new jm2(nm2Var, (byte) 4), false);
+                        I.b(R.drawable.msg_delete, ve6.M0(2131751555, null), new jm2(nm2Var, (byte) 5), true);
+                        I.o(true);
+                        I.r(frameLayout, uxe.o(nr7.w3, -2));
+                        I.p = new jc((byte) 10);
+                        I.i = (byte) 1;
+                        I.g0 = true;
+                        I.u = true;
+                        I.v = false;
+                        int M = gl.M(12.0f);
+                        int M2 = gl.M(10.0f);
+                        I.l = M;
+                        I.k = M2;
+                        I.p = new jm2(nm2Var, (byte) 6);
+                        I.c0();
+                        try {
+                            nm2Var.performHapticFeedback(0, 1);
+                            break;
+                        } catch (Exception unused) {
+                            return;
+                        }
+                    }
+                }
+                break;
+            case 1:
+                nm2Var.invalidate();
+                break;
+            case 2:
+                if (nm2Var.g0) {
+                    nm2Var.g0 = false;
+                    nm2Var.invalidate();
+                    break;
+                }
+                break;
+            case 3:
+                long position = nm2Var.getPosition();
+                mm2 mainPart = nm2Var.getMainPart();
+                if (mainPart == null) {
+                    j = 0;
+                } else {
+                    cdb cdbVar = mainPart.n;
+                    j = cdbVar.X + ((long) (cdbVar.V * cdbVar.h0));
+                }
+                int i = 0;
+                while (i < nm2Var.h.size()) {
+                    mm2 mm2Var4 = (mm2) nm2Var.h.get(i);
+                    if (mm2Var4.n != null && (lm2Var2 = mm2Var4.d) != null) {
+                        long duration = lm2Var2.getDuration();
+                        long k2 = Utilities.k((position + j) - mm2Var4.n.X, duration, 0L);
+                        if (!nm2Var.o0 || nm2Var.r0) {
+                            float f2 = k2;
+                            cdb cdbVar2 = mm2Var4.n;
+                            float f3 = duration;
+                            if (f2 > cdbVar2.V * f3 && f2 < cdbVar2.W * f3) {
+                                z = z3;
+                                cdb cdbVar3 = mm2Var4.n;
+                                float f4 = duration;
+                                z2 = z;
+                                k = Utilities.k(k2, (long) (cdbVar3.W * f4), (long) (cdbVar3.V * f4));
+                                if (mm2Var4.d.isPlaying() != z2) {
+                                    lm2 lm2Var5 = mm2Var4.d;
+                                    if (z2) {
+                                        lm2Var5.play();
+                                    } else {
+                                        lm2Var5.pause();
+                                    }
+                                }
+                                lm2 lm2Var6 = mm2Var4.d;
+                                if (!nm2Var.w0) {
+                                    cdb cdbVar4 = mm2Var4.n;
+                                    if (!cdbVar4.Y && nm2Var.o0) {
+                                        f = cdbVar4.P;
+                                        lm2Var6.setVolume(f);
+                                        if (Math.abs((mm2Var4.g >= 0 ? mm2Var4.g : mm2Var4.d.getCurrentPosition()) - k) <= 450 && mm2Var4.g < 0) {
+                                            lm2 lm2Var7 = mm2Var4.d;
+                                            mm2Var4.g = k;
+                                            lm2Var7.seekTo(k, nm2Var.q0, new od2(mm2Var4, (byte) 8));
+                                        }
+                                    }
+                                }
+                                f = 0.0f;
+                                lm2Var6.setVolume(f);
+                                if (Math.abs((mm2Var4.g >= 0 ? mm2Var4.g : mm2Var4.d.getCurrentPosition()) - k) <= 450) {
+                                    lm2 lm2Var72 = mm2Var4.d;
+                                    mm2Var4.g = k;
+                                    lm2Var72.seekTo(k, nm2Var.q0, new od2(mm2Var4, (byte) 8));
+                                }
+                            }
+                        }
+                        z = false;
+                        cdb cdbVar32 = mm2Var4.n;
+                        float f42 = duration;
+                        z2 = z;
+                        k = Utilities.k(k2, (long) (cdbVar32.W * f42), (long) (cdbVar32.V * f42));
+                        if (mm2Var4.d.isPlaying() != z2) {
+                        }
+                        lm2 lm2Var62 = mm2Var4.d;
+                        if (!nm2Var.w0) {
+                        }
+                        f = 0.0f;
+                        lm2Var62.setVolume(f);
+                        if (Math.abs((mm2Var4.g >= 0 ? mm2Var4.g : mm2Var4.d.getCurrentPosition()) - k) <= 450) {
+                        }
+                    }
+                    i++;
+                    z3 = true;
+                }
+                nxb nxbVar = nm2Var.s0;
+                if (nxbVar != null) {
+                    nxbVar.setProgress(position);
+                }
+                dr8 dr8Var = nm2Var.t0;
+                if (dr8Var != null) {
+                    dr8Var.w(true);
+                    nm2Var.t0.y(true);
+                }
+                if (nm2Var.o0 && nm2Var.r0) {
+                    gl.e3(nm2Var.x0, (long) (1000.0f / gl.r));
+                    break;
+                }
+                break;
+            case 4:
+                mm2 mm2Var5 = nm2Var.k0;
+                if (mm2Var5 != null) {
+                    mm2Var5.a(null);
+                    nm2Var.q();
+                    nm2Var.invalidate();
+                    Runnable runnable2 = nm2Var.n0;
+                    if (runnable2 != null) {
+                        runnable2.run();
+                        break;
+                    }
+                }
+                break;
+            case 5:
+                mm2 mm2Var6 = nm2Var.k0;
+                if (mm2Var6 != null && nm2Var.h.indexOf(mm2Var6) >= 0) {
+                    dm2 dm2Var2 = nm2Var.f;
+                    int indexOf = dm2Var2.e.indexOf(mm2Var6.h);
+                    ArrayList arrayList = dm2Var2.e;
+                    if (indexOf >= 0 && indexOf < arrayList.size()) {
+                        ArrayList arrayList2 = new ArrayList(arrayList);
+                        arrayList2.remove(indexOf);
+                        StringBuilder sb = new StringBuilder();
+                        int i2 = 0;
+                        for (int i3 = 0; i3 < arrayList2.size(); i3++) {
+                            cm2 cm2Var = (cm2) arrayList2.get(i3);
+                            if (cm2Var.c != i2) {
+                                sb.append("/");
+                                i2 = cm2Var.c;
+                            }
+                            sb.append(".");
+                        }
+                        dm2Var = new dm2(sb.toString());
+                    }
+                    if (dm2Var.e.size() <= 1) {
+                        nm2Var.b();
+                        nm2Var.invalidate();
+                    }
+                    nm2Var.o(dm2Var);
+                    nm2Var.g0 = true;
+                    nm2Var.q();
+                    nm2Var.invalidate();
+                    Runnable runnable3 = nm2Var.n0;
+                    if (runnable3 != null) {
+                        runnable3.run();
+                    }
+                    ugb ugbVar = ((igb) nm2Var).y0;
+                    ugbVar.J0.a(false, true);
+                    int size = dm2Var.e.size();
+                    im2 im2Var = ugbVar.H0;
+                    if (size > 1) {
+                        ugbVar.A0 = dm2Var;
+                        im2Var.a(new em2(dm2Var, false), true);
+                        ugbVar.H0.b(true, true);
+                    } else {
+                        im2Var.b(false, true);
+                    }
+                    ugbVar.m0(true);
+                    gw4 gw4Var = ugbVar.N0;
+                    if (gw4Var != null) {
+                        gw4Var.setMultipleOnClick(ugbVar.B0.i());
+                        ugbVar.N0.setMaxCount(Math.min(10, dm2.b() - ugbVar.B0.getFilledCount()));
+                        break;
+                    }
+                }
+                break;
+            default:
+                mm2 mm2Var7 = nm2Var.k0;
+                if (mm2Var7 != null && (lm2Var3 = mm2Var7.d) != null) {
+                    lm2Var3.setVolume(0.0f);
+                    break;
+                }
+                break;
         }
-        this.d = i;
-        this.e = i7;
-        this.f = i5;
-        this.g = i2;
-        this.h = i6;
-        this.i = i3;
-        this.c = i4;
-    }
-
-    public final int b() {
-        return ((this.i - this.h) + 1) * ((this.g - this.f) + 1) * ((this.e - this.d) + 1);
     }
 }

@@ -1,21 +1,67 @@
 // default package
 
-import java.util.ArrayList;
+import android.app.Application;
+import java.lang.reflect.InvocationTargetException;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public interface smc {
-    void J(ArrayList arrayList);
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class smc extends qi5 {
+    public static smc H;
+    public static final tk2 I = new tk2(29);
+    public final Application G;
 
-    void V();
+    public smc(Application application) {
+        super((byte) 29);
+        this.G = application;
+    }
 
-    void a(float f);
+    @Override // qi5, tmc
+    public final qmc c(Class cls, i33 i33Var) {
+        i33Var.getClass();
+        if (this.G != null) {
+            return i(cls);
+        }
+        Application application = (Application) i33Var.b(I);
+        if (application != null) {
+            return k(cls, application);
+        }
+        if (!hl.class.isAssignableFrom(cls)) {
+            return pwe.a(cls);
+        }
+        ue6.j("CreationExtras must have an application by `APPLICATION_KEY`");
+        return null;
+    }
 
-    boolean b();
+    @Override // qi5
+    public final qmc i(Class cls) {
+        Application application = this.G;
+        if (application != null) {
+            return k(cls, application);
+        }
+        kic.f("AndroidViewModelFactory constructed with empty constructor works only with create(modelClass: Class<T>, extras: CreationExtras).");
+        return null;
+    }
 
-    void c(int i, boolean z);
-
-    void d();
-
-    boolean z(int i);
+    public final qmc k(Class cls, Application application) {
+        if (!hl.class.isAssignableFrom(cls)) {
+            return pwe.a(cls);
+        }
+        try {
+            qmc qmcVar = (qmc) cls.getConstructor(Application.class).newInstance(application);
+            qmcVar.getClass();
+            return qmcVar;
+        } catch (IllegalAccessException e) {
+            dw9.g("Cannot create an instance of ", cls, e);
+            return null;
+        } catch (InstantiationException e2) {
+            dw9.g("Cannot create an instance of ", cls, e2);
+            return null;
+        } catch (NoSuchMethodException e3) {
+            dw9.g("Cannot create an instance of ", cls, e3);
+            return null;
+        } catch (InvocationTargetException e4) {
+            dw9.g("Cannot create an instance of ", cls, e4);
+            return null;
+        }
+    }
 }

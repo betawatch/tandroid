@@ -1,21 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import android.graphics.Bitmap;
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public interface ypf {
-    void a(Object obj);
+public final class ypf extends c4 {
+    public static final Parcelable.Creator<ypf> CREATOR = new kaf((byte) 28);
+    public final float[] a;
+    public final Bitmap b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int h;
 
-    boolean b(aof aofVar, aof aofVar2);
+    public ypf(float[] fArr, Bitmap bitmap, int i, int i2, int i3, int i4, int i5) {
+        this.a = fArr;
+        this.b = bitmap;
+        this.c = i;
+        this.d = i2;
+        this.e = i3;
+        this.f = i4;
+        this.h = i5;
+    }
 
-    void c(Object obj, Object obj2);
-
-    int d(aof aofVar);
-
-    void e(Object obj, fge fgeVar);
-
-    int f(aof aofVar);
-
-    boolean g(Object obj);
-
-    aof zzc();
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        float[] fArr = this.a;
+        if (fArr != null) {
+            int r2 = x3f.r(parcel, 1);
+            parcel.writeFloatArray(fArr);
+            x3f.s(parcel, r2);
+        }
+        x3f.k(parcel, 2, this.b, i);
+        x3f.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        x3f.q(parcel, 4, 4);
+        parcel.writeInt(this.d);
+        x3f.q(parcel, 5, 4);
+        parcel.writeInt(this.e);
+        x3f.q(parcel, 6, 4);
+        parcel.writeInt(this.f);
+        x3f.q(parcel, 7, 4);
+        parcel.writeInt(this.h);
+        x3f.s(parcel, r);
+    }
 }

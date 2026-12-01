@@ -1,258 +1,52 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.TextUtils;
-import android.util.Property;
-import android.view.View;
-import android.view.animation.OvershootInterpolator;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class hr5 extends nx0 implements hq7 {
-    public final TextView[] l1;
-    public final TextView m1;
-    public final u66 n1;
-    public final cv1 o1;
-    public final s59 p1;
-    public final gr5 q1;
-    public boolean r1;
-    public final p59 s1;
-    public final TextView[] t1;
-    public final String u1;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public abstract class hr5 extends ir5 {
+    public Object[] a;
+    public int b;
+    public boolean c;
 
-    public hr5(Context context, String str, cv1 cv1Var, trb trbVar) {
-        super(1, trbVar, context, false);
-        this.l1 = new TextView[2];
-        this.t1 = new TextView[2];
-        ub5 ub5Var = new ub5(this, (byte) 14);
-        this.w0 = false;
-        this.v0 = false;
-        this.o1 = cv1Var;
-        this.u1 = str;
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.O = frameLayout;
-        TextView textView = new TextView(context);
-        tn8.v(textView, 1, 20.0f);
-        int i = xrb.j5;
-        vsb.X(textView, i, trbVar);
-        textView.setSingleLine(true);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        frameLayout.addView(textView, rwe.d(-2, -2.0f, 51, 17.0f, 20.0f, 17.0f, 0.0f));
-        p59 p59Var = new p59(R.raw.import_finish, hl.M(120.0f), hl.M(120.0f), false, null);
-        this.s1 = p59Var;
-        p59Var.E(true);
-        s59 s59Var = new s59(context);
-        this.p1 = s59Var;
-        s59Var.setAutoRepeat(true);
-        s59Var.f(R.raw.import_loop, lq7.E1, lq7.E1, null);
-        s59Var.d();
-        frameLayout.addView(s59Var, rwe.d(lq7.p2, 160.0f, 49, 17.0f, 79.0f, 17.0f, 0.0f));
-        s59Var.getAnimatedDrawable().N(lq7.H2, ub5Var);
-        TextView textView2 = new TextView(context);
-        this.m1 = textView2;
-        tn8.v(textView2, 1, 24.0f);
-        vsb.X(textView2, i, trbVar);
-        frameLayout.addView(textView2, rwe.d(-2, -2.0f, 49, 17.0f, 262.0f, 17.0f, 0.0f));
-        u66 u66Var = new u66(getContext());
-        this.n1 = u66Var;
-        int i2 = xrb.Fi;
-        u66Var.setProgressColor(xrb.v0(i2, this.J0));
-        u66Var.setBackColor(xrb.v0(xrb.G5, this.J0));
-        frameLayout.addView(u66Var, rwe.d(-1, 4.0f, 51, 50.0f, 307.0f, 50.0f, 0.0f));
-        gr5 gr5Var = new gr5(context);
-        View view = new View(context);
-        gr5Var.a = view;
-        int M = hl.M(4.0f);
-        int v0 = xrb.v0(i2, trbVar);
-        int i3 = xrb.Hi;
-        int v02 = xrb.v0(i3, trbVar);
-        Drawable i0 = xrb.i0(M, M, M, M, v0, v02, v02);
-        rsb M2 = vsb.M(i2);
-        rsb M3 = vsb.M(i3);
-        view.setBackground(i0);
-        vsb.j(view, i0, M2, M3, trbVar);
-        gr5Var.addView(view, rwe.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        gr5Var.d = linearLayout;
-        linearLayout.setOrientation(0);
-        gr5Var.addView(linearLayout, rwe.e(-2, -2, 17));
-        s59 s59Var2 = new s59(context);
-        gr5Var.c = s59Var2;
-        int M4 = hl.M(20.0f);
-        int i4 = xrb.Ji;
-        ShapeDrawable K = xrb.K(M4, xrb.v0(i4, trbVar));
-        rsb M5 = vsb.M(i4);
-        s59Var2.setBackground(K);
-        vsb.j(s59Var2, K, M5, null, trbVar);
-        s59Var2.setScaleType(ImageView.ScaleType.CENTER);
-        vsb.s(s59Var2, i2, trbVar, PorterDuff.Mode.MULTIPLY);
-        s59Var2.f(R.raw.import_check, 26, 26, null);
-        s59Var2.setScaleX(0.8f);
-        s59Var2.setScaleY(0.8f);
-        linearLayout.addView(s59Var2, rwe.r(20, 20, 16));
-        TextView textView3 = new TextView(context);
-        gr5Var.b = textView3;
-        textView3.setLines(1);
-        textView3.setSingleLine(true);
-        textView3.setGravity(1);
-        textView3.setEllipsize(truncateAt);
-        textView3.setGravity(17);
-        se4.x(textView3, i4, trbVar, 1, 14.0f);
-        linearLayout.addView(textView3, rwe.t(-2, -2, 16, 10, 0, 0, 0));
-        this.q1 = gr5Var;
-        gr5Var.setBackground(null);
-        gr5Var.setText(xd6.M0(2131749008, null));
-        gr5Var.setVisibility(4);
-        view.setOnClickListener(new uc5(this, (byte) 9));
-        view.setPivotY(hl.M(48.0f));
-        view.setScaleY(0.04f);
-        frameLayout.addView(gr5Var, rwe.d(-1, 50.0f, 51, 34.0f, 247.0f, 34.0f, 0.0f));
-        for (int i5 = 0; i5 < 2; i5++) {
-            this.l1[i5] = new TextView(context);
-            this.l1[i5].setTextSize(1, 16.0f);
-            this.l1[i5].setTypeface(hl.o());
-            vsb.X(this.l1[i5], xrb.j5, trbVar);
-            frameLayout.addView(this.l1[i5], rwe.d(-2, -2.0f, 49, 17.0f, 340.0f, 17.0f, 0.0f));
-            this.t1[i5] = new TextView(context);
-            this.t1[i5].setTextSize(1, 14.0f);
-            vsb.X(this.t1[i5], xrb.r5, trbVar);
-            this.t1[i5].setGravity(1);
-            frameLayout.addView(this.t1[i5], rwe.d(-2, -2.0f, 49, 30.0f, 368.0f, 30.0f, 44.0f));
-            TextView[] textViewArr = this.t1;
-            if (i5 == 0) {
-                textViewArr[i5].setText(xd6.M0(2131748993, null));
-            } else {
-                textViewArr[i5].setAlpha(0.0f);
-                this.t1[i5].setTranslationY(hl.M(10.0f));
-                this.l1[i5].setAlpha(0.0f);
-                this.l1[i5].setTranslationY(hl.M(10.0f));
+    public hr5(int i) {
+        e2e.b(i, "initialCapacity");
+        this.a = new Object[i];
+        this.b = 0;
+    }
+
+    public final void c(Object obj) {
+        obj.getClass();
+        e(1);
+        Object[] objArr = this.a;
+        int i = this.b;
+        this.b = i + 1;
+        objArr[i] = obj;
+    }
+
+    public final void d(Iterable iterable) {
+        if (iterable instanceof Collection) {
+            Collection collection = (Collection) iterable;
+            e(collection.size());
+            if (collection instanceof jr5) {
+                this.b = ((jr5) collection).i(this.b, this.a);
+                return;
             }
         }
-        if (this.o1 != null) {
-            textView.setText(xd6.M0(2131748992, null));
-            bba A = this.o1.getSendMessagesHelper().A(this.o1.a());
-            this.m1.setText(String.format("%d%%", Integer.valueOf(A.l)));
-            this.n1.a(false, A.l / 100.0f);
-            this.l1[0].setText(xd6.a0("ImportCount", null, 2131749009, hl.j0(A.i, false, false), hl.j0(A.h, false, false)));
-            this.t1[1].setText(xd6.M0(2131749007, null));
-            this.l1[1].setText(xd6.M0(2131749006, null));
-            this.o1.getNotificationCenter().b(this, lq7.v1);
-            return;
-        }
-        textView.setText(xd6.M0(2131748982, null));
-        fba fbaVar = (fba) kba.B(this.a).G.get(str);
-        this.m1.setText(String.format("%d%%", Integer.valueOf(fbaVar.j)));
-        this.n1.a(false, fbaVar.j / 100.0f);
-        this.l1[0].setText(xd6.a0("ImportCount", null, 2131749009, hl.j0(fbaVar.i, false, false), hl.j0(fbaVar.h, false, false)));
-        this.t1[1].setText(xd6.M0(2131748987, null));
-        this.l1[1].setText(xd6.M0(2131748986, null));
-        lq7.f(this.a).b(this, lq7.w1);
-    }
-
-    public final void E0() {
-        this.r1 = true;
-        this.p1.setAutoRepeat(false);
-        gr5 gr5Var = this.q1;
-        gr5Var.setVisibility(0);
-        AnimatorSet animatorSet = new AnimatorSet();
-        animatorSet.setDuration(250L);
-        animatorSet.setInterpolator(v43.g);
-        Property property = View.ALPHA;
-        TextView textView = this.m1;
-        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property, 0.0f);
-        Property property2 = View.TRANSLATION_Y;
-        ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property2, -hl.M(10.0f));
-        TextView[] textViewArr = this.t1;
-        ObjectAnimator ofFloat3 = ObjectAnimator.ofFloat(textViewArr[0], (Property<TextView, Float>) property, 0.0f);
-        ObjectAnimator ofFloat4 = ObjectAnimator.ofFloat(textViewArr[0], (Property<TextView, Float>) property2, -hl.M(10.0f));
-        TextView[] textViewArr2 = this.l1;
-        animatorSet.playTogether(ofFloat, ofFloat2, ofFloat3, ofFloat4, ObjectAnimator.ofFloat(textViewArr2[0], (Property<TextView, Float>) property, 0.0f), ObjectAnimator.ofFloat(textViewArr2[0], (Property<TextView, Float>) property2, -hl.M(10.0f)), ObjectAnimator.ofFloat(textViewArr[1], (Property<TextView, Float>) property, 1.0f), ObjectAnimator.ofFloat(textViewArr[1], (Property<TextView, Float>) property2, 0.0f), ObjectAnimator.ofFloat(textViewArr2[1], (Property<TextView, Float>) property, 1.0f), ObjectAnimator.ofFloat(textViewArr2[1], (Property<TextView, Float>) property2, 0.0f), ObjectAnimator.ofFloat(this.n1, (Property<u66, Float>) property, 0.0f), ObjectAnimator.ofFloat(gr5Var.d, (Property<LinearLayout, Float>) property2, hl.M(8.0f), 0.0f));
-        gr5Var.a.animate().scaleY(1.0f).setInterpolator(new OvershootInterpolator(1.02f)).setDuration(250L).start();
-        gr5Var.c.animate().scaleY(1.0f).scaleX(1.0f).setInterpolator(new OvershootInterpolator(1.02f)).setDuration(250L).start();
-        gr5Var.c.d();
-        animatorSet.start();
-    }
-
-    @Override // nx0
-    public final void H() {
-        super.H();
-        cv1 cv1Var = this.o1;
-        if (cv1Var != null) {
-            cv1Var.getNotificationCenter().n(this, lq7.v1);
-        } else {
-            lq7.f(this.a).n(this, lq7.w1);
+        Iterator it = iterable.iterator();
+        while (it.hasNext()) {
+            a(it.next());
         }
     }
 
-    @Override // hq7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = lq7.v1;
-        u66 u66Var = this.n1;
-        TextView[] textViewArr = this.l1;
-        TextView textView = this.m1;
-        s59 s59Var = this.p1;
-        if (i == i3) {
-            if (objArr.length > 1) {
-                dismiss();
-                return;
-            }
-            cv1 cv1Var = this.o1;
-            bba A = cv1Var.getSendMessagesHelper().A(cv1Var.a());
-            if (A == null) {
-                E0();
-                return;
-            }
-            if (!this.r1 && ((180 - s59Var.getAnimatedDrawable().b0) * 16.6d) + 3000.0d >= A.p) {
-                s59Var.setAutoRepeat(false);
-                this.r1 = true;
-            }
-            textView.setText(String.format("%d%%", Integer.valueOf(A.l)));
-            textViewArr[0].setText(xd6.a0("ImportCount", null, 2131749009, hl.j0(A.i, false, false), hl.j0(A.h, false, false)));
-            u66Var.a(true, A.l / 100.0f);
-            return;
-        }
-        if (i == lq7.w1) {
-            if (objArr.length > 1) {
-                dismiss();
-                return;
-            }
-            fba fbaVar = (fba) kba.B(this.a).G.get(this.u1);
-            if (fbaVar == null) {
-                E0();
-                return;
-            }
-            if (!this.r1 && ((180 - s59Var.getAnimatedDrawable().b0) * 16.6d) + 3000.0d >= fbaVar.n) {
-                s59Var.setAutoRepeat(false);
-                this.r1 = true;
-            }
-            textView.setText(String.format("%d%%", Integer.valueOf(fbaVar.j)));
-            textViewArr[0].setText(xd6.a0("ImportCount", null, 2131749009, hl.j0(fbaVar.i, false, false), hl.j0(fbaVar.h, false, false)));
-            u66Var.a(true, fbaVar.j / 100.0f);
-        }
-    }
-
-    @Override // nx0
-    public final void q0() {
-        try {
-            super.q0();
-            u66 u66Var = this.n1;
-            if (u66Var != null) {
-                u66Var.setProgressColor(xrb.v0(xrb.Fi, this.J0));
-                u66Var.setBackColor(xrb.v0(xrb.G5, this.J0));
-            }
-        } catch (Exception e) {
-            ed4.g(e, true);
+    public final void e(int i) {
+        Object[] objArr = this.a;
+        int b = ir5.b(objArr.length, this.b + i);
+        if (b > objArr.length || this.c) {
+            this.a = Arrays.copyOf(this.a, b);
+            this.c = false;
         }
     }
 }

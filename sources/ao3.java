@@ -1,33 +1,51 @@
 // default package
 
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.TimeUnit;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import org.telegram.ui.Components.d;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ao3 implements Runnable {
+public final /* synthetic */ class ao3 implements jo3, ny4 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ CountDownLatch b;
+    public final /* synthetic */ io3 b;
 
-    public /* synthetic */ ao3(CountDownLatch countDownLatch, byte b) {
+    public /* synthetic */ ao3(io3 io3Var, byte b) {
         this.a = b;
-        this.b = countDownLatch;
+        this.b = io3Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    public final int a(float f, float f2) {
+        io3 io3Var = this.b;
+        RectF rectF = io3Var.y;
+        if (io3Var.p(rectF)) {
+            return io3Var.x.a(f, f2, rectF);
+        }
+        return 0;
+    }
+
+    @Override // ny4
+    public final void b(Canvas canvas) {
         byte b = this.a;
-        CountDownLatch countDownLatch = this.b;
+        io3 io3Var = this.b;
         switch (b) {
-            case 0:
-                try {
-                    countDownLatch.await(20000L, TimeUnit.MILLISECONDS);
-                    break;
-                } catch (InterruptedException unused) {
-                    return;
-                }
+            case 3:
+                d dVar = io3Var.f;
+                dVar.a.b2.getLocationInWindow(new int[2]);
+                io3Var.w.getLocationInWindow(new int[2]);
+                canvas.save();
+                canvas.translate(r0[0] - r3[0], r0[1] - r3[1]);
+                dVar.a(canvas);
+                canvas.restore();
+                break;
             default:
-                countDownLatch.countDown();
+                d dVar2 = io3Var.f;
+                dVar2.a.b2.getLocationInWindow(new int[2]);
+                io3Var.w.getLocationInWindow(new int[2]);
+                canvas.save();
+                canvas.translate(r0[0] - r3[0], r0[1] - r3[1]);
+                dVar2.a(canvas);
+                canvas.restore();
                 break;
         }
     }

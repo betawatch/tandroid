@@ -1,359 +1,274 @@
 // default package
 
-import j$.util.Objects;
+import android.app.PendingIntent;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.media.MediaDescription;
+import android.media.browse.MediaBrowser;
+import android.net.Uri;
+import android.os.Bundle;
+import android.os.SystemClock;
+import android.service.media.MediaBrowserService;
+import android.support.v4.media.session.PlaybackStateCompat;
+import java.io.File;
 import java.util.ArrayList;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.MusicBrowserService;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class gpb extends zn5 {
-    public final String b;
-    public final sq5 c;
+public final class gpb {
+    public static volatile gpb p;
+    public final Context a;
+    public final v07 b;
+    public int c;
+    public long d;
+    public boolean e;
+    public boolean f;
+    public Paint m;
+    public RectF n;
+    public final ArrayList g = new ArrayList();
+    public final gl6 h = new gl6();
+    public final gl6 i = new gl6();
+    public final gl6 j = new gl6();
+    public final gl6 k = new gl6();
+    public final gl6 l = new gl6();
+    public final ArrayList o = new ArrayList();
 
-    public gpb(String str, String str2, yc9 yc9Var) {
-        super(str);
-        u0f.f(!yc9Var.isEmpty());
-        this.b = str2;
-        sq5 q = sq5.q(yc9Var);
-        this.c = q;
-    }
-
-    public static ArrayList d(String str) {
+    public gpb(Context context) {
+        this.a = context;
+        int i = bgc.t0;
+        this.c = i;
+        this.d = gl.b1(fg7.s1(i).X3, "auto_lastSelectedDialog", 0L);
+        v07 v07Var = new v07(context, "TelegramMediaSession", (ComponentName) null, (PendingIntent) null);
+        this.b = v07Var;
+        i07 i07Var = (i07) v07Var.b;
+        i07Var.a.setFlags(3);
+        v07Var.p0(new fpb(this), null);
+        i07Var.a.setSessionActivity(PendingIntent.getActivity(context, 99, new Intent(context, (Class<?>) LaunchActivity.class), 167772160));
+        Bundle bundle = new Bundle();
+        bundle.putBoolean("com.google.android.gms.car.media.ALWAYS_RESERVE_SPACE_FOR.ACTION_QUEUE", true);
+        bundle.putBoolean("com.google.android.gms.car.media.ALWAYS_RESERVE_SPACE_FOR.ACTION_SKIP_TO_PREVIOUS", true);
+        bundle.putBoolean("com.google.android.gms.car.media.ALWAYS_RESERVE_SPACE_FOR.ACTION_SKIP_TO_NEXT", true);
+        i07Var.a.setExtras(bundle);
+        v07Var.m0(true);
         ArrayList arrayList = new ArrayList();
-        try {
-            if (str.length() >= 10) {
-                arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(0, 4))));
-                arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(5, 7))));
-                arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(8, 10))));
-                return arrayList;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        a87 a87Var = MediaController.z().v0;
+        if (a87Var != null) {
+            r3 = MediaController.z().G() ? 2477828L : 2477830L;
+            if (a87Var.I3()) {
+                r3 |= 48;
             }
-            if (str.length() >= 7) {
-                arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(0, 4))));
-                arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(5, 7))));
-                return arrayList;
-            }
-            if (str.length() >= 4) {
-                arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(0, 4))));
-            }
-            return arrayList;
-        } catch (NumberFormatException unused) {
-            return new ArrayList();
         }
+        v07Var.t0(new PlaybackStateCompat(0, 0L, 0L, 1.0f, r3, 0, null, elapsedRealtime, arrayList, -1L, null));
+        f();
+        v07Var.w0(vja.J0 ? 1 : 0);
+        nr7.e().a(new rw2(this, (byte) 4), nr7.f4);
     }
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    @Override // zn5, di7
-    public final void b(rv6 rv6Var) {
-        char c;
-        Integer valueOf;
-        String str = this.a;
-        switch (str.hashCode()) {
-            case 82815:
-                if (str.equals("TAL")) {
-                    c = 0;
-                    break;
+    public static gpb a(MusicBrowserService musicBrowserService) {
+        if (p == null) {
+            synchronized (gpb.class) {
+                if (p == null) {
+                    p = new gpb(musicBrowserService.getApplicationContext());
                 }
-                c = 65535;
-                break;
-            case 82878:
-                if (str.equals("TCM")) {
-                    c = 1;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 82897:
-                if (str.equals("TDA")) {
-                    c = 2;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 83253:
-                if (str.equals("TP1")) {
-                    c = 3;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 83254:
-                if (str.equals("TP2")) {
-                    c = 4;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 83255:
-                if (str.equals("TP3")) {
-                    c = 5;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 83341:
-                if (str.equals("TRK")) {
-                    c = 6;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 83378:
-                if (str.equals("TT2")) {
-                    c = 7;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 83536:
-                if (str.equals("TXT")) {
-                    c = '\b';
-                    break;
-                }
-                c = 65535;
-                break;
-            case 83552:
-                if (str.equals("TYE")) {
-                    c = '\t';
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2567331:
-                if (str.equals("TALB")) {
-                    c = '\n';
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2569357:
-                if (str.equals("TCOM")) {
-                    c = 11;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2569358:
-                if (str.equals("TCON")) {
-                    c = '\f';
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2569891:
-                if (str.equals("TDAT")) {
-                    c = '\r';
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2570401:
-                if (str.equals("TDRC")) {
-                    c = 14;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2570410:
-                if (str.equals("TDRL")) {
-                    c = 15;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2571565:
-                if (str.equals("TEXT")) {
-                    c = 16;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2575251:
-                if (str.equals("TIT2")) {
-                    c = 17;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2581512:
-                if (str.equals("TPE1")) {
-                    c = 18;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2581513:
-                if (str.equals("TPE2")) {
-                    c = 19;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2581514:
-                if (str.equals("TPE3")) {
-                    c = 20;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2581856:
-                if (str.equals("TPOS")) {
-                    c = 21;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2583398:
-                if (str.equals("TRCK")) {
-                    c = 22;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2584864:
-                if (str.equals("TSST")) {
-                    c = 23;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2590194:
-                if (str.equals("TYER")) {
-                    c = 24;
-                    break;
-                }
-                c = 65535;
-                break;
-            default:
-                c = 65535;
-                break;
-        }
-        sq5 sq5Var = this.c;
-        try {
-            switch (c) {
-                case 0:
-                case '\n':
-                    rv6Var.c = (CharSequence) sq5Var.get(0);
-                    break;
-                case 1:
-                case 11:
-                    rv6Var.A = (CharSequence) sq5Var.get(0);
-                    break;
-                case 2:
-                case '\r':
-                    String str2 = (String) sq5Var.get(0);
-                    int parseInt = Integer.parseInt(str2.substring(2, 4));
-                    int parseInt2 = Integer.parseInt(str2.substring(0, 2));
-                    rv6Var.u = Integer.valueOf(parseInt);
-                    rv6Var.v = Integer.valueOf(parseInt2);
-                    break;
-                case 3:
-                case 18:
-                    rv6Var.b = (CharSequence) sq5Var.get(0);
-                    break;
-                case 4:
-                case 19:
-                    rv6Var.d = (CharSequence) sq5Var.get(0);
-                    break;
-                case 5:
-                case 20:
-                    rv6Var.B = (CharSequence) sq5Var.get(0);
-                    break;
-                case 6:
-                case 22:
-                    String str3 = (String) sq5Var.get(0);
-                    String str4 = egc.a;
-                    String[] split = str3.split("/", -1);
-                    int parseInt3 = Integer.parseInt(split[0]);
-                    valueOf = split.length > 1 ? Integer.valueOf(Integer.parseInt(split[1])) : null;
-                    rv6Var.o = Integer.valueOf(parseInt3);
-                    rv6Var.p = valueOf;
-                    break;
-                case 7:
-                case 17:
-                    rv6Var.a = (CharSequence) sq5Var.get(0);
-                    break;
-                case '\b':
-                case 16:
-                    rv6Var.z = (CharSequence) sq5Var.get(0);
-                    break;
-                case '\t':
-                case 24:
-                    rv6Var.t = Integer.valueOf(Integer.parseInt((String) sq5Var.get(0)));
-                    break;
-                case '\f':
-                    Integer f = que.f((String) sq5Var.get(0));
-                    if (f != null) {
-                        String a = ao5.a(f.intValue());
-                        if (a != null) {
-                            rv6Var.F = a;
-                            break;
-                        }
-                    } else {
-                        rv6Var.F = (CharSequence) sq5Var.get(0);
-                        break;
-                    }
-                    break;
-                case 14:
-                    ArrayList d = d((String) sq5Var.get(0));
-                    int size = d.size();
-                    if (size != 1) {
-                        if (size != 2) {
-                            if (size == 3) {
-                                rv6Var.v = (Integer) d.get(2);
-                            }
-                        }
-                        rv6Var.u = (Integer) d.get(1);
-                    }
-                    rv6Var.t = (Integer) d.get(0);
-                    break;
-                case 15:
-                    ArrayList d2 = d((String) sq5Var.get(0));
-                    int size2 = d2.size();
-                    if (size2 != 1) {
-                        if (size2 != 2) {
-                            if (size2 == 3) {
-                                rv6Var.y = (Integer) d2.get(2);
-                            }
-                        }
-                        rv6Var.x = (Integer) d2.get(1);
-                    }
-                    rv6Var.w = (Integer) d2.get(0);
-                    break;
-                case 21:
-                    String str5 = (String) sq5Var.get(0);
-                    String str6 = egc.a;
-                    String[] split2 = str5.split("/", -1);
-                    int parseInt4 = Integer.parseInt(split2[0]);
-                    valueOf = split2.length > 1 ? Integer.valueOf(Integer.parseInt(split2[1])) : null;
-                    rv6Var.D = Integer.valueOf(parseInt4);
-                    rv6Var.E = valueOf;
-                    break;
-                case 23:
-                    rv6Var.C = (CharSequence) sq5Var.get(0);
-                    break;
             }
-        } catch (NumberFormatException | StringIndexOutOfBoundsException unused) {
         }
+        return p;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || gpb.class != obj.getClass()) {
+    public static boolean b() {
+        int i;
+        int elapsedRealtime = (int) (SystemClock.elapsedRealtime() / 1000);
+        if (vja.r.length() <= 0) {
             return false;
         }
-        gpb gpbVar = (gpb) obj;
-        return this.a.equals(gpbVar.a) && Objects.equals(this.b, gpbVar.b) && this.c.equals(gpbVar.c);
+        if (vja.w) {
+            return true;
+        }
+        return !(vja.x == 0 || (i = vja.A) == 0 || i + vja.x > elapsedRealtime) || elapsedRealtime + 5 < vja.A;
     }
 
-    public final int hashCode() {
-        int j = ls2.j(527, 31, this.a);
-        String str = this.b;
-        return this.c.hashCode() + ((j + (str != null ? str.hashCode() : 0)) * 31);
+    public final void c(String str, hp6 hp6Var) {
+        long j;
+        byte b = 23;
+        if (!this.e) {
+            this.o.add(new epb(str, hp6Var));
+            if (this.f) {
+                return;
+            }
+            this.f = true;
+            int i = this.c;
+            vi7 a0 = vi7.a0(i);
+            a0.a.c(new q79(this, a0, i, (byte) 23));
+            return;
+        }
+        if (str != null && str.startsWith("__CHAT_")) {
+            try {
+                j = Long.parseLong(str.substring(7));
+            } catch (Exception e) {
+                ae4.g(e, true);
+            }
+            if (j == 0 && this.j.f(j) == null) {
+                e(new pxa(this, hp6Var, str, b), j);
+                return;
+            } else {
+                ((MediaBrowserService.Result) hp6Var.b).sendResult(d(str));
+            }
+        }
+        j = 0;
+        if (j == 0) {
+        }
+        ((MediaBrowserService.Result) hp6Var.b).sendResult(d(str));
     }
 
-    @Override // zn5
-    public final String toString() {
-        return this.a + ": description=" + this.b + ": values=" + this.c;
+    /* JADX WARN: Code restructure failed: missing block: B:13:0x0062, code lost:
+    
+        if ((r0 instanceof org.telegram.tgnet.TLRPC.TL_fileLocationUnavailable) == false) goto L24;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:43:0x0084, code lost:
+    
+        if ((r0 instanceof org.telegram.tgnet.TLRPC.TL_fileLocationUnavailable) == false) goto L24;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x0090  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final ArrayList d(String str) {
+        long j;
+        TLRPC.FileLocation fileLocation;
+        TLRPC.FileLocation fileLocation2;
+        ArrayList arrayList = new ArrayList();
+        int i = 0;
+        if ("__ROOT__".equals(str)) {
+            int i2 = 0;
+            while (true) {
+                ArrayList arrayList2 = this.g;
+                if (i2 >= arrayList2.size()) {
+                    break;
+                }
+                long longValue = ((Long) arrayList2.get(i2)).longValue();
+                MediaDescription.Builder mediaId = new MediaDescription.Builder().setMediaId("__CHAT_" + longValue);
+                Bitmap bitmap = null;
+                if (bh3.D(longValue)) {
+                    TLRPC.User user = (TLRPC.User) this.h.f(longValue);
+                    if (user != null) {
+                        mediaId.setTitle(pw2.m(i, user.first_name, user.last_name));
+                        TLRPC.UserProfilePhoto userProfilePhoto = user.photo;
+                        if (userProfilePhoto != null) {
+                            fileLocation2 = userProfilePhoto.photo_small;
+                        }
+                    } else {
+                        mediaId.setTitle("DELETED USER");
+                    }
+                    fileLocation2 = null;
+                } else {
+                    TLRPC.Chat chat = (TLRPC.Chat) this.i.f(-longValue);
+                    if (chat != null) {
+                        mediaId.setTitle(chat.title);
+                        TLRPC.ChatPhoto chatPhoto = chat.photo;
+                        if (chatPhoto != null) {
+                            fileLocation2 = chatPhoto.photo_small;
+                        }
+                    } else {
+                        mediaId.setTitle("DELETED CHAT");
+                    }
+                    fileLocation = null;
+                    if (fileLocation != null) {
+                        vd4.H(this.c);
+                        File L = vd4.L(fileLocation, null, true, true);
+                        try {
+                            BitmapFactory.Options options = new BitmapFactory.Options();
+                            options.inSampleSize = 2;
+                            Bitmap decodeFile = BitmapFactory.decodeFile(L.toString(), options);
+                            if (decodeFile != null) {
+                                Bitmap createBitmap = Bitmap.createBitmap(decodeFile.getWidth(), decodeFile.getHeight(), Bitmap.Config.ARGB_8888);
+                                createBitmap.eraseColor(i);
+                                Canvas canvas = new Canvas(createBitmap);
+                                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+                                BitmapShader bitmapShader = new BitmapShader(decodeFile, tileMode, tileMode);
+                                if (this.m == null) {
+                                    this.m = new Paint(1);
+                                    this.n = new RectF();
+                                }
+                                this.m.setShader(bitmapShader);
+                                this.n.set(0.0f, 0.0f, decodeFile.getWidth(), decodeFile.getHeight());
+                                canvas.drawRoundRect(this.n, decodeFile.getWidth(), decodeFile.getHeight(), this.m);
+                                bitmap = createBitmap;
+                            }
+                        } catch (Throwable th) {
+                            ae4.g(th, true);
+                        }
+                        if (bitmap != null) {
+                            mediaId.setIconBitmap(bitmap);
+                        }
+                    }
+                    if (fileLocation != null || bitmap == null) {
+                        mediaId.setIconUri(Uri.parse("android.resource://" + this.a.getPackageName() + "/drawable/contact_blue"));
+                    }
+                    arrayList.add(new MediaBrowser.MediaItem(mediaId.build(), 1));
+                    i2++;
+                    i = 0;
+                }
+                fileLocation = fileLocation2;
+                if (fileLocation != null) {
+                }
+                if (fileLocation != null) {
+                }
+                mediaId.setIconUri(Uri.parse("android.resource://" + this.a.getPackageName() + "/drawable/contact_blue"));
+                arrayList.add(new MediaBrowser.MediaItem(mediaId.build(), 1));
+                i2++;
+                i = 0;
+            }
+        } else if (str != null && str.startsWith("__CHAT_")) {
+            try {
+                j = Long.parseLong(str.replace("__CHAT_", ""));
+            } catch (Exception e) {
+                ae4.g(e, true);
+                j = 0;
+            }
+            ArrayList arrayList3 = (ArrayList) this.j.f(j);
+            if (arrayList3 != null) {
+                for (int i3 = 0; i3 < arrayList3.size(); i3++) {
+                    a87 a87Var = (a87) arrayList3.get(i3);
+                    MediaDescription.Builder mediaId2 = new MediaDescription.Builder().setMediaId(j + "_" + i3);
+                    mediaId2.setTitle(a87Var.y1(true));
+                    mediaId2.setSubtitle(a87Var.w1(true));
+                    arrayList.add(new MediaBrowser.MediaItem(mediaId2.build(), 2));
+                }
+            }
+        }
+        return arrayList;
+    }
+
+    public final void e(Runnable runnable, long j) {
+        gl6 gl6Var = this.l;
+        ArrayList arrayList = (ArrayList) gl6Var.f(j);
+        if (arrayList != null) {
+            arrayList.add(runnable);
+            return;
+        }
+        ArrayList arrayList2 = new ArrayList();
+        arrayList2.add(runnable);
+        gl6Var.k(j, arrayList2);
+        int i = this.c;
+        vi7 a0 = vi7.a0(i);
+        a0.a.c(new bb7((Object) this, (Object) a0, j, i, (byte) 19));
+    }
+
+    public final void f() {
+        int i = vja.O0;
+        this.b.v0(i != 1 ? i != 2 ? 0 : 1 : 2);
     }
 }

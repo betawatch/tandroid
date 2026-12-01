@@ -1,233 +1,123 @@
 // default package
 
-import android.os.Build;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.a;
+import java.math.RoundingMode;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
 public final class eg0 {
-    public final n05 a;
-    public final g15 b;
-    public final ll0 c;
-    public final ll0 d;
-    public final h15 e;
-    public final ll0 f;
-    public final b05 g;
-    public final j15 h;
-    public final j15 i;
-    public Runnable j;
-    public final e15 k;
-    public boolean l;
-    public FrameLayout m;
-    public ViewGroup n;
-    public bl5 o;
+    public final String a;
+    public final char[] b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final byte[] g;
+    public final boolean h;
 
-    public eg0(n05 n05Var, k05 k05Var) {
-        this.a = n05Var;
-        n05Var.a = new m0(this, (byte) 29);
-        n05Var.d = new y05(hl.M(48.0f));
-        g15 g15Var = new g15();
-        this.b = g15Var;
-        g15Var.a(k05Var.g());
-        n05Var.E.add(new l05(g15Var, k05Var));
-        if (Build.VERSION.SDK_INT < 31) {
-            this.k = i15.a;
-            this.g = null;
-            this.h = null;
-            this.i = null;
-            ll0 ll0Var = new ll0(g15Var, g15Var, g15Var);
-            this.c = ll0Var;
-            ll0Var.j = n05Var;
-            this.e = null;
-            this.d = ll0Var;
-            this.f = ll0Var;
-            return;
-        }
-        b05 b05Var = new b05();
-        this.g = b05Var;
-        j15 j15Var = new j15(g15Var);
-        j15Var.f = g15Var;
-        j15Var.h = b05Var.d(2);
-        this.h = j15Var;
-        j15 j15Var2 = new j15(g15Var);
-        this.i = j15Var2;
-        j15Var2.f = g15Var;
-        j15Var2.h = b05Var.d(3);
-        ll0 ll0Var2 = new ll0(j15Var, j15Var2, g15Var);
-        this.c = ll0Var2;
-        ll0Var2.j = n05Var;
-        ll0Var2.k = true;
-        h15 h15Var = new h15(j15Var, j15Var2);
-        this.e = h15Var;
-        ll0 ll0Var3 = new ll0(j15Var2, j15Var2, g15Var);
-        this.f = ll0Var3;
-        ll0Var3.j = n05Var;
-        ll0 ll0Var4 = new ll0(h15Var, j15Var2, g15Var);
-        this.d = ll0Var4;
-        ll0Var4.j = n05Var;
-        ll0Var4.k = true;
-        this.k = b05Var.d(1);
-    }
-
-    public static int e(int i) {
-        return Math.max(hl.M(8.0f), hl.M(48.0f) - i);
-    }
-
-    public static int f(int i) {
-        int currentActionBarHeight = a.getCurrentActionBarHeight();
-        return hl.M(7.0f) + ((i + currentActionBarHeight) - ((currentActionBarHeight - hl.M(46.0f)) / 2));
-    }
-
-    public static void g(ViewGroup viewGroup, int i, int i2, int i3, int i4) {
-        int i5 = -e(i);
-        int i6 = (i + i3) - i5;
-        int i7 = -e(i2);
-        hl.w3(viewGroup, 0, i5, 0, i7);
-        viewGroup.setPadding(0, i6, 0, (i2 + i4) - i7);
-    }
-
-    public final t05 a(View view) {
-        t05 t05Var = new t05(this.k);
-        u05 u05Var = new u05(hl.M(32.0f));
-        u05 u05Var2 = new u05(hl.M(56.0f));
-        u05 u05Var3 = new u05(hl.M(48.0f));
-        if (t05Var.y != 1) {
-            t05Var.y = 1;
-            t05Var.w = true;
-            t05Var.x = true;
-            t05Var.invalidateSelf();
-        }
-        t05Var.H = this.b;
-        t05Var.w = true;
-        t05Var.updateColors();
-        t05Var.invalidateSelf();
-        t05Var.J = (short) 160;
-        g15 g15Var = t05Var.H;
-        if (g15Var != null) {
-            t05Var.I = xrb.p1(0.627451f, g15Var.b);
-        }
-        t05Var.w = true;
-        t05Var.invalidateSelf();
-        t05Var.E = u05Var;
-        t05Var.w = true;
-        t05Var.invalidateSelf();
-        t05Var.F = u05Var2;
-        t05Var.w = true;
-        t05Var.invalidateSelf();
-        t05Var.L = (short) 210;
-        g15 g15Var2 = t05Var.H;
-        if (g15Var2 != null) {
-            t05Var.K = xrb.p1(0.8235294f, g15Var2.b);
-        }
-        t05Var.x = true;
-        t05Var.invalidateSelf();
-        t05Var.G = u05Var3;
-        t05Var.x = true;
-        t05Var.invalidateSelf();
-        this.a.c.add(new m05(view, t05Var));
-        return t05Var;
-    }
-
-    public final t05 b(View view) {
-        t05 t05Var = new t05(this.k);
-        u05 u05Var = new u05(hl.M(28.0f));
-        u05 u05Var2 = new u05(hl.M(40.0f));
-        u05 u05Var3 = new u05(hl.M(30.0f));
-        if (t05Var.y != 4) {
-            t05Var.y = 4;
-            t05Var.w = true;
-            t05Var.x = true;
-            t05Var.invalidateSelf();
-        }
-        t05Var.H = this.b;
-        t05Var.w = true;
-        t05Var.updateColors();
-        t05Var.invalidateSelf();
-        t05Var.J = (short) 160;
-        g15 g15Var = t05Var.H;
-        if (g15Var != null) {
-            t05Var.I = xrb.p1(0.627451f, g15Var.b);
-        }
-        t05Var.w = true;
-        t05Var.invalidateSelf();
-        t05Var.E = u05Var;
-        t05Var.w = true;
-        t05Var.invalidateSelf();
-        t05Var.F = u05Var2;
-        t05Var.w = true;
-        t05Var.invalidateSelf();
-        t05Var.L = (short) 210;
-        g15 g15Var2 = t05Var.H;
-        if (g15Var2 != null) {
-            t05Var.K = xrb.p1(0.8235294f, g15Var2.b);
-        }
-        t05Var.x = true;
-        t05Var.invalidateSelf();
-        t05Var.G = u05Var3;
-        t05Var.x = true;
-        t05Var.invalidateSelf();
-        this.a.c.add(new m05(view, t05Var));
-        return t05Var;
-    }
-
-    public final j15 c() {
-        if (n05.f().a) {
-            return this.i;
-        }
-        return null;
-    }
-
-    public final j15 d() {
-        if (n05.f().a) {
-            return this.h;
-        }
-        return null;
-    }
-
-    public final void h(FrameLayout frameLayout, ra9 ra9Var, View view, trb trbVar) {
-        this.m = frameLayout;
-        this.n = ra9Var;
-        ra9Var.setCaptureSectionsDecoratorAllowed(true);
-        this.o = new dg0(ra9Var, frameLayout, (byte) 1);
-        this.a.b(ra9Var);
-        ra9Var.setClipToPadding(false);
-        j(frameLayout, view, trbVar);
-    }
-
-    public final void i(FrameLayout frameLayout, View view, trb trbVar) {
-        this.m = frameLayout;
-        this.n = null;
-        j(frameLayout, view, trbVar);
-    }
-
-    public final void j(FrameLayout frameLayout, View view, trb trbVar) {
-        if (view != null) {
-            hl.C2(view);
-            frameLayout.addView(view, rwe.e(-1, -2, 48));
-            boolean z = view instanceof cpa;
-            ll0 ll0Var = this.c;
-            if (z) {
-                cpa cpaVar = (cpa) view;
-                cpaVar.setExtraHeight(hl.M(6.0f));
-                ol0 l = cyd.l(trbVar);
-                cpaVar.S = ll0Var;
-                cpaVar.T = l;
-                cpaVar.s();
-                cpaVar.v0 = this.d;
-                cpaVar.w0 = this.e;
-                return;
+    /* JADX WARN: Removed duplicated region for block: B:13:0x007a A[LOOP:0: B:11:0x0076->B:13:0x007a, LOOP_END] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public eg0(String str, char[] cArr, byte[] bArr, boolean z) {
+        int i;
+        this.a = str;
+        cArr.getClass();
+        this.b = cArr;
+        try {
+            int length = cArr.length;
+            RoundingMode roundingMode = RoundingMode.UNNECESSARY;
+            RoundingMode roundingMode2 = RoundingMode.UNNECESSARY;
+            if (length > 0) {
+                switch (hu5.a[roundingMode2.ordinal()]) {
+                    case 1:
+                        xye.b((length > 0) & (((length + (-1)) & length) == 0));
+                    case 2:
+                    case 3:
+                        i = 31 - Integer.numberOfLeadingZeros(length);
+                        break;
+                    case 4:
+                    case 5:
+                        i = 32 - Integer.numberOfLeadingZeros(length - 1);
+                        break;
+                    case 6:
+                    case 7:
+                    case 8:
+                        int numberOfLeadingZeros = Integer.numberOfLeadingZeros(length);
+                        i = (31 - numberOfLeadingZeros) + ((~(~(((-1257966797) >>> numberOfLeadingZeros) - length))) >>> 31);
+                        break;
+                    default:
+                        b95.g();
+                        break;
+                }
+                this.d = i;
+                int numberOfTrailingZeros = Integer.numberOfTrailingZeros(i);
+                int i2 = 1 << (3 - numberOfTrailingZeros);
+                this.e = i2;
+                this.f = i >> numberOfTrailingZeros;
+                this.c = cArr.length - 1;
+                this.g = bArr;
+                boolean[] zArr = new boolean[i2];
+                for (int i3 = 0; i3 < this.f; i3++) {
+                    int i4 = this.d;
+                    RoundingMode roundingMode3 = RoundingMode.CEILING;
+                    zArr[rve.b(i3 << 3, i4)] = true;
+                }
+                this.h = z;
             }
-            if (view instanceof a) {
-                a aVar = (a) view;
-                aVar.setAddToContainer(false);
-                aVar.setCenterTitleAndGlass(true);
-                aVar.setExtraHeight(hl.M(6.0f));
-                aVar.U0 = true;
-                aVar.P(ll0Var, cyd.l(trbVar), false);
+            ue6.j(of4.o(length, "x (", ") must be > 0"));
+            i = 0;
+            this.d = i;
+            int numberOfTrailingZeros2 = Integer.numberOfTrailingZeros(i);
+            int i22 = 1 << (3 - numberOfTrailingZeros2);
+            this.e = i22;
+            this.f = i >> numberOfTrailingZeros2;
+            this.c = cArr.length - 1;
+            this.g = bArr;
+            boolean[] zArr2 = new boolean[i22];
+            while (i3 < this.f) {
             }
+            this.h = z;
+        } catch (ArithmeticException e) {
+            throw new IllegalArgumentException("Illegal alphabet length " + cArr.length, e);
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof eg0)) {
+            return false;
+        }
+        eg0 eg0Var = (eg0) obj;
+        return this.h == eg0Var.h && Arrays.equals(this.b, eg0Var.b);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(this.b) + (this.h ? 1231 : 1237);
+    }
+
+    public final String toString() {
+        return this.a;
+    }
+
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public eg0(String str, char[] cArr) {
+        this(str, cArr, r1, false);
+        byte[] bArr = new byte[128];
+        Arrays.fill(bArr, (byte) -1);
+        for (int i = 0; i < cArr.length; i++) {
+            char c = cArr[i];
+            if (!(c < 128)) {
+                ue6.j(b5f.a("Non-ASCII character: %s", Character.valueOf(c)));
+                throw null;
+            }
+            if (!(bArr[c] == -1)) {
+                ue6.j(b5f.a("Duplicate character: %s", Character.valueOf(c)));
+                throw null;
+            }
+            bArr[c] = (byte) i;
         }
     }
 }

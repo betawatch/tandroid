@@ -1,108 +1,88 @@
 // default package
 
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import android.os.SystemClock;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Map;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class ica implements hca, y71 {
-    public final hca a;
-    public final String b;
-    public final Set c;
+public final class ica {
+    public String e;
+    public String f;
+    public String g;
+    public long h;
+    public long i;
+    public int j;
+    public double k;
+    public long l;
+    public long m;
+    public final /* synthetic */ nca o;
+    public final HashMap a = new HashMap();
+    public final HashMap b = new HashMap();
+    public final HashMap c = new HashMap();
+    public final ArrayList d = new ArrayList();
+    public int n = ConnectionsManager.DEFAULT_DATACENTER_ID;
 
-    public ica(hca hcaVar) {
-        Set set;
-        hcaVar.getClass();
-        this.a = hcaVar;
-        this.b = hcaVar.a() + '?';
-        if (hcaVar instanceof y71) {
-            set = ((y71) hcaVar).b();
-        } else {
-            HashSet hashSet = new HashSet(hcaVar.f());
-            int f = hcaVar.f();
-            for (int i = 0; i < f; i++) {
-                hashSet.add(hcaVar.g(i));
+    public ica(nca ncaVar) {
+        this.o = ncaVar;
+    }
+
+    public final void a(String str, long j, float f) {
+        this.b.put(str, Float.valueOf(f));
+        Long valueOf = Long.valueOf(j);
+        HashMap hashMap = this.c;
+        hashMap.put(str, valueOf);
+        this.i = 0L;
+        Iterator it = hashMap.entrySet().iterator();
+        while (it.hasNext()) {
+            this.i = ((Long) ((Map.Entry) it.next()).getValue()).longValue() + this.i;
+        }
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j2 = this.i;
+        if (j2 != this.m) {
+            if (elapsedRealtime != this.l) {
+                double d = (j2 - r0) / ((elapsedRealtime - r2) / 1000.0d);
+                double d2 = this.k;
+                if (d2 == 0.0d) {
+                    this.k = d;
+                } else {
+                    d = (d * 0.01d) + (0.99d * d2);
+                    this.k = d;
+                }
+                this.n = (int) (((this.h - j2) * 1000) / d);
+                this.m = j2;
+                this.l = elapsedRealtime;
             }
-            set = hashSet;
         }
-        this.c = set;
-    }
-
-    @Override // hca
-    public final String a() {
-        return this.b;
-    }
-
-    @Override // y71
-    public final Set b() {
-        return this.c;
-    }
-
-    @Override // hca
-    public final boolean c() {
-        return true;
-    }
-
-    @Override // hca
-    public final int d(String str) {
-        str.getClass();
-        return this.a.d(str);
-    }
-
-    @Override // hca
-    public final g3f e() {
-        return this.a.e();
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+        int i = (int) ((j2 / this.h) * 100.0f);
+        if (this.j != i) {
+            this.j = i;
+            this.o.getNotificationCenter().k(nr7.w1, this.e);
         }
-        if (obj instanceof ica) {
-            return xt5.a(this.a, ((ica) obj).a);
+    }
+
+    public final void b() {
+        TLRPC.TL_stickers_createStickerSet tL_stickers_createStickerSet = new TLRPC.TL_stickers_createStickerSet();
+        tL_stickers_createStickerSet.user_id = new TLRPC.TL_inputUserSelf();
+        tL_stickers_createStickerSet.title = this.f;
+        tL_stickers_createStickerSet.short_name = this.e;
+        String str = this.g;
+        if (str != null) {
+            tL_stickers_createStickerSet.software = str;
+            tL_stickers_createStickerSet.flags |= 8;
         }
-        return false;
-    }
-
-    @Override // hca
-    public final int f() {
-        return this.a.f();
-    }
-
-    @Override // hca
-    public final String g(int i) {
-        return this.a.g(i);
-    }
-
-    @Override // hca
-    public final List getAnnotations() {
-        return this.a.getAnnotations();
-    }
-
-    @Override // hca
-    public final List h(int i) {
-        return this.a.h(i);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode() * 31;
-    }
-
-    @Override // hca
-    public final hca i(int i) {
-        return this.a.i(i);
-    }
-
-    @Override // hca
-    public final boolean isInline() {
-        return this.a.isInline();
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(this.a);
-        sb.append('?');
-        return sb.toString();
+        ArrayList arrayList = this.d;
+        int size = arrayList.size();
+        for (int i = 0; i < size; i++) {
+            TLRPC.TL_inputStickerSetItem tL_inputStickerSetItem = ((gca) arrayList.get(i)).f;
+            if (tL_inputStickerSetItem != null) {
+                tL_stickers_createStickerSet.stickers.add(tL_inputStickerSetItem);
+            }
+        }
+        this.o.getConnectionsManager().sendRequest(tL_stickers_createStickerSet, new hca(this, tL_stickers_createStickerSet));
     }
 }

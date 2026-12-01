@@ -1,26 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class tp1 implements qm8 {
-    public boolean a = true;
-    public final /* synthetic */ w79 b;
+import android.view.View;
 
-    public tp1(w79 w79Var) {
-        this.b = w79Var;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class tp1 implements View.OnAttachStateChangeListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ tl b;
+
+    public /* synthetic */ tp1(tl tlVar, byte b) {
+        this.a = b;
+        this.b = tlVar;
     }
 
-    @Override // qm8
-    public final void a(float f, float f2) {
-        w79 w79Var = this.b;
-        if (f == 0.0f && !this.a) {
-            w79Var.p(false);
-            this.a = true;
-        } else if (f == 1.0f && this.a) {
-            w79Var.setAlpha(1.0f - f2);
-            if (f2 == 1.0f) {
-                this.a = false;
-            }
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewAttachedToWindow(View view) {
+        byte b = this.a;
+        tl tlVar = this.b;
+        switch (b) {
+            case 0:
+                tlVar.a();
+                break;
+            case 1:
+                tlVar.a();
+                break;
+            default:
+                tlVar.a();
+                break;
+        }
+    }
+
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewDetachedFromWindow(View view) {
+        byte b = this.a;
+        tl tlVar = this.b;
+        switch (b) {
+            case 0:
+                tlVar.b();
+                break;
+            case 1:
+                tlVar.b();
+                break;
+            default:
+                tlVar.b();
+                break;
         }
     }
 }

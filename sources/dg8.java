@@ -1,219 +1,113 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.Spanned;
-import android.text.style.ClickableSpan;
-import java.util.ArrayList;
+import android.graphics.PointF;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.LinearInterpolator;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class dg8 extends nta {
-    public final hqb V;
-    public ArrayList W;
-    public boolean a0;
-    public Layout b0;
-    public dm c0;
-    public boolean d0;
-    public dd6 e0;
-    public Layout f0;
-    private Path g0;
+public final class dg8 extends uc9 {
+    public final float k;
+    public final LinearInterpolator i = new LinearInterpolator();
+    public final DecelerateInterpolator j = new DecelerateInterpolator(1.5f);
+    public int l = 0;
+    public int m = 0;
 
-    public dg8(Context context, bg8 bg8Var, hqb hqbVar, final ggc ggcVar, final igc igcVar) {
-        super(context);
-        final byte b = 0;
-        setClearLinkOnLongPress(false);
-        setDisablePaddingsOffsetY(false);
-        this.G = new u86(this) { // from class: cg8
-            public final /* synthetic */ dg8 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // u86
-            public final void a(ClickableSpan clickableSpan) {
-                byte b2 = b;
-                Object obj = ggcVar;
-                dg8 dg8Var = this.b;
-                switch (b2) {
-                    case 0:
-                        ((ggc) obj).a(clickableSpan, dg8Var);
-                        break;
-                    default:
-                        ((igc) obj).a(clickableSpan, dg8Var, new a68(dg8Var, (byte) 19));
-                        break;
-                }
-            }
-        };
-        final byte b2 = 1;
-        this.H = new u86(this) { // from class: cg8
-            public final /* synthetic */ dg8 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // u86
-            public final void a(ClickableSpan clickableSpan) {
-                byte b22 = b2;
-                Object obj = igcVar;
-                dg8 dg8Var = this.b;
-                switch (b22) {
-                    case 0:
-                        ((ggc) obj).a(clickableSpan, dg8Var);
-                        break;
-                    default:
-                        ((igc) obj).a(clickableSpan, dg8Var, new a68(dg8Var, (byte) 19));
-                        break;
-                }
-            }
-        };
-        this.V = hqbVar;
-        d7f.a(this, 16.0f, 8.0f, 16.0f, 8.0f);
-        setLinkTextColor(-8796932);
-        setTextColor(-1);
-        setHighlightColor(872415231);
-        setGravity(rwe.y() | 16);
-        setTextSize(1, 16.0f);
-        setOnClickListener(new tt7(bg8Var, (byte) 15));
+    public dg8(Context context) {
+        this.k = 25.0f / context.getResources().getDisplayMetrics().densityDpi;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:26:0x0091  */
-    @Override // android.view.View
+    @Override // uc9
+    public final PointF a(int i) {
+        jc9 jc9Var = this.c;
+        if (jc9Var instanceof b86) {
+            return ((b86) jc9Var).D0(i);
+        }
+        return null;
+    }
+
+    @Override // uc9
+    public final void d(int i, int i2, tc9 tc9Var) {
+        if (this.b.y.r() == 0) {
+            h();
+            return;
+        }
+        int i3 = this.l;
+        int i4 = i3 - i;
+        if (i3 * i4 <= 0) {
+            i4 = 0;
+        }
+        this.l = i4;
+        int i5 = this.m;
+        int i6 = i5 - i2;
+        int i7 = i5 * i6 > 0 ? i6 : 0;
+        this.m = i7;
+        if (i4 == 0 && i7 == 0) {
+            PointF a = a(this.a);
+            if (a == null || (a.x == 0.0f && a.y == 0.0f)) {
+                tc9Var.d = this.a;
+                h();
+            } else {
+                uc9.b(a);
+                this.l = (int) (a.x * 10000.0f);
+                this.m = (int) (a.y * 10000.0f);
+                tc9Var.b((int) (this.l * 1.2f), (int) (this.m * 1.2f), (int) (((int) Math.ceil(10000.0f * this.k)) * 1.2f), this.i);
+            }
+        }
+    }
+
+    @Override // uc9
+    public final void f() {
+        this.m = 0;
+        this.l = 0;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:11:0x0038, code lost:
+    
+        if (r4 >= 0) goto L13;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:14:0x005d  */
+    /* JADX WARN: Removed duplicated region for block: B:17:? A[RETURN, SYNTHETIC] */
+    @Override // uc9
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.d0) {
-            Layout layout = getLayout();
-            Path path = this.g0;
-            if (path != null) {
-                if (this.f0 != layout) {
-                    path.rewind();
+    public final void g(View view, tc9 tc9Var) {
+        int i;
+        int ceil;
+        jc9 jc9Var = this.c;
+        if (jc9Var != null && jc9Var.d()) {
+            kc9 kc9Var = (kc9) view.getLayoutParams();
+            int w = jc9.w(view) - ((ViewGroup.MarginLayoutParams) kc9Var).leftMargin;
+            int x = jc9.x(view) + ((ViewGroup.MarginLayoutParams) kc9Var).rightMargin;
+            int C = jc9Var.C();
+            int D = jc9Var.m - jc9Var.D();
+            if (w <= C || x >= D) {
+                int i2 = x - w;
+                int i3 = (D - C) - i2;
+                int i4 = i2 + i3;
+                i = i3 - w;
+                if (i <= 0) {
+                    i = i4 - x;
                 }
-                if (this.e0 == null) {
-                    dd6 dd6Var = new dd6();
-                    this.e0 = dd6Var;
-                    dd6Var.l(this.g0);
-                    this.e0.j(4.0f);
-                    this.e0.g(xrb.p1(0.3f, -1), xrb.p1(0.1f, -1), xrb.p1(0.2f, -1), xrb.p1(0.7f, -1));
-                    this.e0.setCallback(this);
+                ceil = (int) Math.ceil(((int) Math.ceil(Math.abs(i) * this.k)) / 0.3356d);
+                if (Math.max(nr7.J2, ceil) <= 0) {
+                    tc9Var.b(-i, 0, Math.max(400, ceil), this.j);
+                    return;
                 }
-                this.e0.setBounds(0, 0, getWidth(), getHeight());
-                this.e0.draw(canvas);
-            } else {
-                this.g0 = new Path();
+                return;
             }
-            if (layout != null) {
-                float M = hl.M(16.0f);
-                float M2 = hl.M(8.0f);
-                float f = 0.0f;
-                int i = 0;
-                while (i < layout.getLineCount()) {
-                    float f2 = M / 3.0f;
-                    float lineLeft = layout.getLineLeft(i) - f2;
-                    float lineRight = layout.getLineRight(i) + f2;
-                    if (i == 0) {
-                        f = layout.getLineTop(i) - (M2 / 3.0f);
-                    }
-                    float lineBottom = layout.getLineBottom(i);
-                    float f3 = i >= layout.getLineCount() + (-1) ? (M2 / 3.0f) + lineBottom : lineBottom;
-                    this.g0.addRect(getPaddingLeft() + lineLeft, getPaddingTop() + f, getPaddingLeft() + lineRight, getPaddingTop() + f3, Path.Direction.CW);
-                    i++;
-                    f = f3;
-                }
-            }
-            this.f0 = layout;
-            if (this.e0 == null) {
-            }
-            this.e0.setBounds(0, 0, getWidth(), getHeight());
-            this.e0.draw(canvas);
         }
-        if (this.d0) {
-            canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), lq7.H2, 31);
-        }
-        if (this.W != null && this.a0) {
-            canvas.save();
-            canvas.translate(getPaddingLeft(), getPaddingTop());
-            for (int i2 = 0; i2 < this.W.size(); i2++) {
-                b59 b59Var = (b59) this.W.get(i2);
-                int width = (getWidth() - getPaddingLeft()) - getPaddingRight();
-                int M3 = this.a0 ? hl.M(32.0f) : 0;
-                getPaint();
-                b59Var.a(canvas, width + M3, -1);
-            }
-            canvas.restore();
-        }
-        super.dispatchDraw(canvas);
-        if (this.d0) {
-            canvas.restore();
-        }
-        canvas.save();
-        canvas.translate(getPaddingLeft(), getPaddingTop());
-        canvas.clipRect(0.0f, getScrollY(), getWidth() - getPaddingRight(), (getScrollY() + getHeight()) - (getPaddingBottom() * 0.75f));
-        hm.drawAnimatedEmojis(canvas, getLayout(), this.c0, 0.0f, this.b, 0.0f, 0.0f, 0.0f, 1.0f);
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        hm.release(this, this.c0);
-        this.W = f59.g(null, this.W);
-    }
-
-    @Override // nta, android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        hqb hqbVar = this.V;
-        if (hqbVar != null && hqbVar.w()) {
-            canvas.save();
-            canvas.translate(getPaddingLeft(), getPaddingTop());
-            if (getStaticTextLayout() != null && hqbVar.p0 == this) {
-                hqbVar.V(canvas);
-            }
-            canvas.restore();
-        }
-        super.onDraw(canvas);
-        if (this.b0 != getLayout()) {
-            this.c0 = hm.update(0, this, this.c0, getLayout());
-            this.W = f59.g(getLayout(), this.W);
-            boolean z = getLayout() != null && (getLayout().getText() instanceof Spanned) && ((e59[]) ((Spanned) getLayout().getText()).getSpans(0, getLayout().getText().length(), e59.class)).length > 0;
-            this.a0 = z;
-            d7f.a(this, 16.0f, 8.0f, (z ? 32 : 0) + 16, 8.0f);
-            this.b0 = getLayout();
+        i = 0;
+        ceil = (int) Math.ceil(((int) Math.ceil(Math.abs(i) * this.k)) / 0.3356d);
+        if (Math.max(nr7.J2, ceil) <= 0) {
         }
     }
 
-    @Override // nta, android.widget.TextView
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        super.onTextChanged(charSequence, i, i2, i3);
-        this.c0 = hm.update(0, this, this.c0, getLayout());
-        this.W = f59.g(getLayout(), this.W);
-    }
-
-    public void setLoading(boolean z) {
-        if (this.d0 == z) {
-            return;
-        }
-        this.d0 = z;
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public void setPressed(boolean z) {
-        boolean z2 = z != isPressed();
-        super.setPressed(z);
-        if (z2) {
-            invalidate();
-        }
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.e0 || super.verifyDrawable(drawable);
+    @Override // uc9
+    public final void e() {
     }
 }

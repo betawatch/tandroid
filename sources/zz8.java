@@ -1,29 +1,34 @@
 // default package
 
-import java.util.HashMap;
+import android.graphics.RectF;
+import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.Stories.ProfileStoriesView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public abstract class zz8 {
-    public static final g09 a;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class zz8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dv8 b;
 
-    static {
-        HashMap hashMap = new HashMap();
-        HashMap hashMap2 = new HashMap();
-        hashMap.put(zz8.class, k70.a);
-        hashMap2.remove(zz8.class);
-        hashMap.put(rj2.class, d70.a);
-        hashMap2.remove(rj2.class);
-        hashMap.put(svb.class, m70.a);
-        hashMap2.remove(svb.class);
-        hashMap.put(og6.class, g70.a);
-        hashMap2.remove(og6.class);
-        hashMap.put(mg6.class, f70.a);
-        hashMap2.remove(mg6.class);
-        hashMap.put(t15.class, e70.a);
-        hashMap2.remove(t15.class);
-        hashMap.put(z8b.class, l70.a);
-        hashMap2.remove(z8b.class);
-        a = new g09(new HashMap(hashMap), new HashMap(hashMap2));
+    public /* synthetic */ zz8(dv8 dv8Var, byte b) {
+        this.a = b;
+        this.b = dv8Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        dv8 dv8Var = this.b;
+        switch (b) {
+            case 0:
+                int i = ProfileStoriesView.t0;
+                ProfileActivity profileActivity = dv8Var.v0;
+                RectF rectF = ProfileActivity.Z6;
+                profileActivity.Z2(false);
+                break;
+            default:
+                dv8Var.invalidate();
+                break;
+        }
     }
 }

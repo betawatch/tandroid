@@ -1,26 +1,32 @@
 // default package
 
-import java.util.HashSet;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public abstract class mv6 {
-    public static final HashSet a = new HashSet();
-    public static String b = "media3.common";
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class mv6 {
+    public final boolean a;
+    public final String b;
+    public final String c;
 
-    public static synchronized void a(String str) {
-        synchronized (mv6.class) {
-            if (a.add(str)) {
-                b += ", " + str;
-            }
-        }
+    public mv6(String str, String str2, boolean z) {
+        this.a = z;
+        this.b = str;
+        this.c = str2;
     }
 
-    public static synchronized String b() {
-        String str;
-        synchronized (mv6.class) {
-            str = b;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return str;
+        if (obj == null || mv6.class != obj.getClass()) {
+            return false;
+        }
+        mv6 mv6Var = (mv6) obj;
+        return this.a == mv6Var.a && Objects.equals(this.b, mv6Var.b) && Objects.equals(this.c, mv6Var.c);
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Boolean.valueOf(this.a), this.b, this.c);
     }
 }

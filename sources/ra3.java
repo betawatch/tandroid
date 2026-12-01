@@ -1,95 +1,112 @@
 // default package
 
-import android.content.Context;
-import android.media.AudioFormat;
-import android.media.AudioManager;
-import android.os.Build;
+import java.lang.reflect.Array;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class ra3 {
-    public final Context a;
-    public Boolean b;
+public abstract class ra3 {
+    public static final Object[] a = new Object[0];
 
-    public ra3(Context context) {
-        this.a = context == null ? null : context.getApplicationContext();
+    public static final String a(Object obj) {
+        return Integer.toHexString(System.identityHashCode(obj));
     }
 
-    public final k00 a(nz nzVar, np4 np4Var) {
-        Boolean bool;
-        boolean booleanValue;
-        np4Var.getClass();
-        int i = np4Var.P;
-        nzVar.getClass();
-        int i2 = Build.VERSION.SDK_INT;
-        if (i2 < 29 || i == -1) {
-            return k00.d;
-        }
-        Boolean bool2 = this.b;
-        if (bool2 != null) {
-            booleanValue = bool2.booleanValue();
-        } else {
-            Context context = this.a;
-            if (context != null) {
-                String parameters = i00.e(context).getParameters("offloadVariableRateSupported");
-                bool = Boolean.valueOf(parameters != null && parameters.equals("offloadVariableRateSupported=1"));
-                this.b = bool;
-            } else {
-                bool = Boolean.FALSE;
-                this.b = bool;
+    public static final Object[] b(Collection collection) {
+        int size = collection.size();
+        if (size != 0) {
+            Iterator it = collection.iterator();
+            if (it.hasNext()) {
+                Object[] objArr = new Object[size];
+                int i = 0;
+                while (true) {
+                    int i2 = i + 1;
+                    objArr[i] = it.next();
+                    if (i2 >= objArr.length) {
+                        if (!it.hasNext()) {
+                            return objArr;
+                        }
+                        int i3 = ((i2 * 3) + 1) >>> 1;
+                        if (i3 <= i2) {
+                            i3 = 2147483645;
+                            if (i2 >= 2147483645) {
+                                throw new OutOfMemoryError();
+                            }
+                        }
+                        objArr = Arrays.copyOf(objArr, i3);
+                    } else if (!it.hasNext()) {
+                        return Arrays.copyOf(objArr, i2);
+                    }
+                    i = i2;
+                }
             }
-            booleanValue = bool.booleanValue();
         }
-        String str = np4Var.t;
-        str.getClass();
-        int c = oi7.c(str, np4Var.l);
-        if (c == 0 || i2 < egc.s(c)) {
-            return k00.d;
+        return a;
+    }
+
+    public static final Object[] c(Collection collection, Object[] objArr) {
+        Object[] objArr2;
+        int size = collection.size();
+        int i = 0;
+        if (size != 0) {
+            Iterator it = collection.iterator();
+            if (it.hasNext()) {
+                if (size <= objArr.length) {
+                    objArr2 = objArr;
+                } else {
+                    Object newInstance = Array.newInstance(objArr.getClass().getComponentType(), size);
+                    newInstance.getClass();
+                    objArr2 = (Object[]) newInstance;
+                }
+                while (true) {
+                    int i2 = i + 1;
+                    objArr2[i] = it.next();
+                    if (i2 >= objArr2.length) {
+                        if (!it.hasNext()) {
+                            return objArr2;
+                        }
+                        int i3 = ((i2 * 3) + 1) >>> 1;
+                        if (i3 <= i2) {
+                            i3 = 2147483645;
+                            if (i2 >= 2147483645) {
+                                throw new OutOfMemoryError();
+                            }
+                        }
+                        objArr2 = Arrays.copyOf(objArr2, i3);
+                    } else if (!it.hasNext()) {
+                        if (objArr2 != objArr) {
+                            return Arrays.copyOf(objArr2, i2);
+                        }
+                        objArr[i2] = null;
+                        return objArr;
+                    }
+                    i = i2;
+                }
+            } else if (objArr.length > 0) {
+                objArr[0] = null;
+            }
+        } else if (objArr.length > 0) {
+            objArr[0] = null;
+            return objArr;
         }
-        int i3 = np4Var.O;
-        if (i3 == -1) {
-            i3 = egc.t(np4Var.N);
-        }
-        if (i3 == 0) {
-            return k00.d;
+        return objArr;
+    }
+
+    public static final String d(dy2 dy2Var) {
+        Object bj9Var;
+        if (dy2Var instanceof fq3) {
+            return ((fq3) dy2Var).toString();
         }
         try {
-            AudioFormat build = new AudioFormat.Builder().setSampleRate(i).setChannelMask(i3).setEncoding(c).build();
-            if (i2 >= 33) {
-                int directPlaybackSupport = AudioManager.getDirectPlaybackSupport(build, nzVar.b());
-                if ((directPlaybackSupport & 1) == 0) {
-                    return k00.d;
-                }
-                r4 = (directPlaybackSupport & 3) == 3;
-                j00 j00Var = new j00();
-                j00Var.a = true;
-                j00Var.b = r4;
-                j00Var.c = booleanValue;
-                return j00Var.a();
-            }
-            if (i2 < 31) {
-                if (!AudioManager.isOffloadedPlaybackSupported(build, nzVar.b())) {
-                    return k00.d;
-                }
-                j00 j00Var2 = new j00();
-                j00Var2.a = true;
-                j00Var2.c = booleanValue;
-                return j00Var2.a();
-            }
-            int playbackOffloadSupport = AudioManager.getPlaybackOffloadSupport(build, nzVar.b());
-            if (playbackOffloadSupport == 0) {
-                return k00.d;
-            }
-            j00 j00Var3 = new j00();
-            if (i2 > 32 && playbackOffloadSupport == 2) {
-                r4 = true;
-            }
-            j00Var3.a = true;
-            j00Var3.b = r4;
-            j00Var3.c = booleanValue;
-            return j00Var3.a();
-        } catch (IllegalArgumentException unused) {
-            return k00.d;
+            bj9Var = dy2Var + '@' + a(dy2Var);
+        } catch (Throwable th) {
+            bj9Var = new bj9(th);
         }
+        if (cj9.a(bj9Var) != null) {
+            bj9Var = dy2Var.getClass().getName() + '@' + a(dy2Var);
+        }
+        return (String) bj9Var;
     }
 }

@@ -1,64 +1,60 @@
 // default package
 
-import j$.util.Objects;
+import android.graphics.Bitmap;
+import java.io.BufferedInputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.RandomAccessFile;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class r00 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final boolean d;
-    public final boolean e;
-    public final int f;
-    public final nz g;
-    public final int h;
-    public final int i;
-    public final boolean j;
-    public final boolean k;
+public abstract class r00 {
+    public String a;
+    public long b;
+    public String c;
+    public String d;
+    public String e;
+    public String f;
+    public short g;
+    public String h;
+    public String i;
+    public short j;
+    public short k;
+    public String l;
+    public String m;
+    public String n;
+    public Bitmap o;
+    public Bitmap p;
+    public File q;
 
-    public r00(q00 q00Var) {
-        this.a = q00Var.a;
-        this.b = q00Var.b;
-        this.c = q00Var.c;
-        this.d = q00Var.d;
-        this.e = q00Var.e;
-        this.f = q00Var.f;
-        this.g = q00Var.g;
-        this.h = q00Var.h;
-        this.i = q00Var.i;
-        this.j = q00Var.j;
-        this.k = q00Var.k;
-    }
-
-    public final q00 a() {
-        q00 q00Var = new q00();
-        q00Var.a = this.a;
-        q00Var.b = this.b;
-        q00Var.c = this.c;
-        q00Var.d = this.d;
-        q00Var.e = this.e;
-        q00Var.f = this.f;
-        q00Var.g = this.g;
-        q00Var.h = this.h;
-        q00Var.i = this.i;
-        q00Var.j = this.j;
-        q00Var.k = this.k;
-        return q00Var;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public static r00 a(File file) {
+        byte b;
+        try {
+            byte[] bArr = new byte[12];
+            RandomAccessFile randomAccessFile = new RandomAccessFile(file, "r");
+            randomAccessFile.readFully(bArr, 0, 8);
+            randomAccessFile.close();
+            BufferedInputStream bufferedInputStream = new BufferedInputStream(new FileInputStream(file));
+            if (bArr[4] == 102 && bArr[5] == 116 && bArr[6] == 121 && bArr[7] == 112) {
+                return new sl6(bufferedInputStream);
+            }
+            if (bArr[0] == 102 && bArr[1] == 76 && bArr[2] == 97 && bArr[3] == 99) {
+                oy7 oy7Var = new oy7(file);
+                if (oy7Var.s) {
+                    return null;
+                }
+                return oy7Var;
+            }
+            if (file.getAbsolutePath().endsWith("mp3") || (((b = bArr[0]) == 73 && bArr[1] == 68 && bArr[2] == 51) || (b == 84 && bArr[1] == 65 && bArr[2] == 71))) {
+                return new cm6(bufferedInputStream, file.length());
+            }
+            oy7 oy7Var2 = new oy7(file);
+            if (oy7Var2.s) {
+                return null;
+            }
+            return oy7Var2;
+        } catch (Exception unused) {
+            return null;
         }
-        if (obj == null || r00.class != obj.getClass()) {
-            return false;
-        }
-        r00 r00Var = (r00) obj;
-        return this.a == r00Var.a && this.b == r00Var.b && this.c == r00Var.c && this.d == r00Var.d && this.e == r00Var.e && this.f == r00Var.f && this.h == r00Var.h && this.i == r00Var.i && this.j == r00Var.j && this.k == r00Var.k && this.g.equals(r00Var.g);
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.a), Integer.valueOf(this.b), Integer.valueOf(this.c), Boolean.valueOf(this.d), Boolean.valueOf(this.e), Integer.valueOf(this.f), this.g, Integer.valueOf(this.h), Integer.valueOf(this.i), Boolean.valueOf(this.k), Boolean.valueOf(this.j));
     }
 }

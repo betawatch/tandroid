@@ -1,65 +1,82 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class d52 implements yt2 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ boolean c;
+public final class d52 {
+    public static final pm i = new pm("headerAlpha", (byte) 9);
+    public final a a;
+    public final kqa b;
+    public final tr9 c;
+    public float d;
+    public float e;
+    public boolean f;
+    public boolean g = true;
+    public boolean h = true;
 
-    public /* synthetic */ d52(byte b, Object obj, boolean z) {
-        this.a = b;
-        this.b = obj;
-        this.c = z;
+    public d52(a aVar, kqa kqaVar, tr9 tr9Var) {
+        this.a = aVar;
+        this.b = kqaVar;
+        this.c = tr9Var;
+        a();
     }
 
-    @Override // yt2
-    public final void accept(Object obj) {
-        byte b = this.a;
-        boolean z = false;
-        boolean z2 = this.c;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = (ArrayList) obj2;
-                View view = (View) obj;
-                boolean z3 = ChatAttachAlertPhotoLayout.x1;
-                if (view instanceof ib8) {
-                    ib8 ib8Var = (ib8) view;
-                    uq6 photoEntry = ib8Var.getPhotoEntry();
-                    if (photoEntry != null && arrayList.contains(Integer.valueOf(photoEntry.C)) && z2) {
-                        z = true;
+    public final void a() {
+        boolean z = this.h;
+        float f = (z || !this.g) ? 0.0f : this.d;
+        float max = (z && this.g) ? Math.max(this.d, this.e) : 0.0f;
+        a aVar = this.a;
+        aVar.setAlpha(f);
+        aVar.setVisibility(f > 0.0f ? 0 : 4);
+        kqa kqaVar = this.b;
+        kqaVar.setAlpha(max);
+        kqaVar.setVisibility(max > 0.0f ? 0 : 4);
+    }
+
+    public final void b(float f) {
+        float f2 = this.d;
+        if (f2 != f) {
+            this.d = f;
+            a();
+            j22 j22Var = (j22) this.c.b;
+            if (f == 0.0f) {
+                x12 x12Var = j22Var.I1;
+                if (x12Var == null) {
+                    x12Var = j22Var.H1;
+                }
+                j22Var.p1(x12Var);
+            }
+            if ((f2 < 0.5f) != (f < 0.5f) || f == 0.0f) {
+                j22Var.F(true);
+            }
+            s12 s12Var = j22Var.d;
+            d12 d12Var = j22Var.M1;
+            d12 d12Var2 = j22Var.B2;
+            if (s12Var != null) {
+                s12Var.invalidate();
+            }
+            if (d12Var != null && d12Var2 != null) {
+                Object tag = d12Var.getTag();
+                x12 x12Var2 = j22Var.H1;
+                if (tag == null) {
+                    if (x12Var2 == null || x12Var2.X()) {
+                        d12Var2.setAlpha(1.0f - f);
+                        d12Var2.setTranslationY(gl.M(44.0f) * f);
                     }
-                    ib8Var.setHasSpoiler(z);
-                    break;
-                }
-                break;
-            case 1:
-                ArrayList arrayList2 = (ArrayList) obj2;
-                View view2 = (View) obj;
-                boolean z4 = ChatAttachAlertPhotoLayout.x1;
-                if (view2 instanceof ib8) {
-                    ib8 ib8Var2 = (ib8) view2;
-                    uq6 photoEntry2 = ib8Var2.getPhotoEntry();
-                    if (photoEntry2 != null && arrayList2.contains(Integer.valueOf(photoEntry2.C)) && z2) {
-                        z = true;
+                    d12Var.setTranslationY(gl.M(48.0f) * f);
+                } else if (x12Var2 == null) {
+                    float f3 = f == 0.0f ? 1.0f : 0.0f;
+                    if (d12Var2.getAlpha() != f3) {
+                        d12Var2.setAlpha(f3);
                     }
-                    ib8Var2.setHighQuality(z);
-                    break;
                 }
-                break;
-            default:
-                Float f = (Float) obj;
-                s11 s11Var = ((n11) obj2).b.q;
-                if (s11Var != null && !z2) {
-                    s11Var.b(r4.e.getHeight() - f.floatValue());
-                    break;
-                }
-                break;
+            }
+            c52 c52Var = j22Var.C1;
+            if (c52Var == null || j22Var.H1 != c52Var) {
+                return;
+            }
+            c52Var.invalidate();
         }
     }
 }

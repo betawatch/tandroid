@@ -1,181 +1,27 @@
 // default package
 
-import java.math.BigDecimal;
-import java.math.BigInteger;
-import java.math.MathContext;
-import org.telegram.tgnet.tl.TL_stars;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
 public final class oj {
-    public final pj a;
-    public final long b;
+    public static final oj a;
+    public static final oj b;
+    public static final /* synthetic */ oj[] c;
 
-    public oj(long j, pj pjVar) {
-        this.a = pjVar;
-        this.b = j;
+    static {
+        oj ojVar = new oj("STARS", 0);
+        a = ojVar;
+        oj ojVar2 = new oj("TON", 1);
+        b = ojVar2;
+        c = new oj[]{ojVar, ojVar2};
     }
 
-    public static oj h(long j, pj pjVar) {
-        if (pjVar == null) {
-            return null;
-        }
-        return new oj(j * 1000000000, pjVar);
+    public static oj valueOf(String str) {
+        return (oj) Enum.valueOf(oj.class, str);
     }
 
-    public static oj i(String str, pj pjVar) {
-        try {
-            BigDecimal multiply = new BigDecimal(str).multiply(BigDecimal.valueOf(1000000000L));
-            if (multiply.compareTo(BigDecimal.valueOf(Long.MAX_VALUE)) > 0) {
-                return null;
-            }
-            return j(multiply.longValue(), pjVar);
-        } catch (NumberFormatException unused) {
-            return null;
-        }
-    }
-
-    public static oj j(long j, pj pjVar) {
-        if (pjVar == null) {
-            return null;
-        }
-        return new oj(j, pjVar);
-    }
-
-    public static oj k(double d, pj pjVar) {
-        pj pjVar2 = pj.b;
-        if (pjVar == pjVar2) {
-            return new oj((long) ((d / ef7.s1(wec.t0).l4.k.i) * 1.0E9d), pjVar2).o(2);
-        }
-        pj pjVar3 = pj.a;
-        return pjVar == pjVar3 ? new oj((long) (((d * 100000.0d) / ef7.s1(wec.t0).l4.A3.i) * 1.0E9d), pjVar3).o(0) : h(0L, pjVar);
-    }
-
-    public static oj m(TL_stars.StarsAmount starsAmount) {
-        if (starsAmount instanceof TL_stars.TL_starsAmount) {
-            return j((starsAmount.amount * 1000000000) + starsAmount.nanos, pj.a);
-        }
-        if (starsAmount instanceof TL_stars.TL_starsTonAmount) {
-            return j(starsAmount.amount, pj.b);
-        }
-        return null;
-    }
-
-    public static oj n(TL_stars.StarsAmount starsAmount) {
-        oj m = m(starsAmount);
-        return m != null ? m : j(0L, pj.a);
-    }
-
-    public final long a() {
-        return this.b / 1000000000;
-    }
-
-    public final String b() {
-        BigDecimal divide = new BigDecimal(this.b).divide(BigDecimal.valueOf(1000000000L), MathContext.UNLIMITED);
-        return (divide.signum() == 0 ? new BigDecimal(BigInteger.ZERO, 0) : divide.stripTrailingZeros()).toPlainString();
-    }
-
-    public final double c() {
-        return this.b / 1.0E9d;
-    }
-
-    public final String d() {
-        StringBuilder sb = new StringBuilder(xd6.E(a(), ','));
-        long j = this.b % 1000000000;
-        if (j == 0) {
-            return sb.toString();
-        }
-        sb.append('.');
-        String l = Long.toString(j);
-        int length = 9 - l.length();
-        for (int i = 0; i < length; i++) {
-            sb.append('0');
-        }
-        int length2 = l.length();
-        while (length2 > 0 && l.charAt(length2 - 1) == '0') {
-            length2--;
-        }
-        sb.append((CharSequence) l, 0, length2);
-        return sb.toString();
-    }
-
-    public final oj e(pj pjVar) {
-        return this.a == pjVar ? this : k(f(), pjVar);
-    }
-
-    public final boolean equals(Object obj) {
-        oj ojVar;
-        if (this == obj) {
-            return true;
-        }
-        return (obj instanceof oj) && (this == (ojVar = (oj) obj) || (this.a == ojVar.a && this.b == ojVar.b));
-    }
-
-    public final double f() {
-        pj pjVar = this.a;
-        if (pjVar == pj.a) {
-            return ((c() / 1000.0d) * ef7.s1(wec.t0).l4.A3.i) / 100.0d;
-        }
-        if (pjVar == pj.b) {
-            return c() * ef7.s1(wec.t0).l4.k.i;
-        }
-        return 0.0d;
-    }
-
-    public final String g() {
-        long j = this.b % 1000000000;
-        pj pjVar = this.a;
-        if (j == 0) {
-            int ordinal = pjVar.ordinal();
-            return ordinal != 0 ? ordinal == 1 ? xd6.H(' ', "TonCount", (int) a()) : "" : xd6.H(' ', "StarsCount", (int) a());
-        }
-        int ordinal2 = pjVar.ordinal();
-        return ordinal2 != 0 ? ordinal2 != 1 ? "" : xd6.a0(null, null, 2131743695, b()) : xd6.a0(null, null, 2131744762, b());
-    }
-
-    public final boolean l() {
-        return this.b == 0;
-    }
-
-    public final oj o(int i) {
-        long j = 9 - i;
-        if (j <= 0) {
-            return this;
-        }
-        long j2 = 1;
-        for (int i2 = 0; i2 < j; i2++) {
-            j2 *= 10;
-        }
-        return j((this.b / j2) * j2, this.a);
-    }
-
-    public final oj p() {
-        oj o = o(2);
-        if (o.b == this.b) {
-            return this;
-        }
-        long j = 1;
-        for (int i = 0; i < 7; i++) {
-            j *= 10;
-        }
-        return j(o.b + j, this.a);
-    }
-
-    public final TL_stars.StarsAmount q() {
-        pj pjVar = pj.a;
-        long j = this.b;
-        pj pjVar2 = this.a;
-        if (pjVar2 == pjVar) {
-            TL_stars.TL_starsAmount tL_starsAmount = new TL_stars.TL_starsAmount();
-            tL_starsAmount.amount = j / 1000000000;
-            tL_starsAmount.nanos = (int) (j % 1000000000);
-            return tL_starsAmount;
-        }
-        if (pjVar2 != pj.b) {
-            return null;
-        }
-        TL_stars.TL_starsTonAmount tL_starsTonAmount = new TL_stars.TL_starsTonAmount();
-        tL_starsTonAmount.amount = j;
-        return tL_starsTonAmount;
+    public static oj[] values() {
+        return (oj[]) c.clone();
     }
 }

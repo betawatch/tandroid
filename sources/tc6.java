@@ -1,15 +1,16 @@
 // default package
 
-import java.io.IOException;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public interface tc6 {
-    void R0(wc6 wc6Var, long j, long j2, int i);
-
-    uc6 c2(wc6 wc6Var, long j, long j2, IOException iOException, int i);
-
-    void f0(wc6 wc6Var, long j, long j2);
-
-    void w(wc6 wc6Var, long j, long j2, boolean z);
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final class tc6 {
+    public int a;
+    public boolean b;
+    public long c;
+    public int d;
+    public boolean e;
+    public TLRPC.TL_textWithEntities f;
+    public long g;
+    public int h;
 }

@@ -1,158 +1,141 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Bitmap;
-import android.graphics.Paint;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.MotionEvent;
 import android.view.View;
-import android.view.animation.LinearInterpolator;
-import java.util.ArrayList;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class jnc {
-    public final ep a;
-    public final ep b;
-    public ep c;
-    public ep d;
-    public boolean e;
-    public int f;
-    public int g;
-    public int h;
-    public boolean i;
-    public final Paint j;
-    public final Paint k;
-    public final Paint l;
-    public final ArrayList m;
+public final class jnc extends xnc {
+    public boolean W;
+    private final Path a0;
+    public final /* synthetic */ knc b0;
 
-    public jnc() {
-        ep epVar = new ep(80, 80);
-        this.a = epVar;
-        ep epVar2 = new ep(80, 80);
-        this.b = epVar2;
-        this.f = 0;
-        this.g = 0;
-        Paint paint = new Paint(1);
-        this.j = paint;
-        Paint paint2 = new Paint(1);
-        this.k = paint2;
-        Paint paint3 = new Paint(1);
-        this.l = paint3;
-        this.m = new ArrayList();
-        epVar2.j(0.0f, 0.0f, 80.0f, 80.0f);
-        epVar.j(0.0f, 0.0f, 80.0f, 80.0f);
-        paint.setColor(-1);
-        paint.setAlpha(35);
-        paint2.setColor(-16777216);
-        paint2.setAlpha(lq7.m1);
-        paint3.setColor(-16777216);
-        paint3.setAlpha(35);
-        ((Paint) epVar2.a).setAlpha(lq7.J2);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jnc(knc kncVar, Context context) {
+        super(context, null);
+        this.b0 = kncVar;
+        this.a0 = new Path();
     }
 
-    public final void a(View view) {
-        this.m.add(view);
+    @Override // xnc
+    public final boolean d(MotionEvent motionEvent) {
+        Object b0 = ((mm6) this.b0).b0();
+        if (b0 instanceof lm6) {
+            return ((lm6) b0).W(motionEvent, false);
+        }
+        return false;
     }
 
-    public final Paint b() {
-        return this.i ? this.k : (Paint) this.b.a;
-    }
-
-    public final void c() {
-        ArrayList arrayList = this.m;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((View) obj).invalidate();
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        if (this.W) {
+            this.a0.rewind();
+            float O = gl.O(24.0f);
+            RectF rectF = gl.P;
+            rectF.set(0.0f, gl.m, getWidth(), getHeight());
+            this.a0.addRoundRect(rectF, O, O, Path.Direction.CW);
+            canvas.save();
+            canvas.clipPath(this.a0);
+        }
+        super.dispatchDraw(canvas);
+        if (this.W) {
+            canvas.restore();
         }
     }
 
-    public final void d(float f, float f2) {
-        float f3 = this.g * 1.12f;
-        float f4 = -f;
-        float f5 = -f2;
-        this.b.l(f4 - ((f3 - this.f) / 2.0f), f5 - ((f3 - this.g) / 2.0f), f3 / ((Bitmap) r1.c).getHeight(), this.h);
-        this.d.j(f4, f5, this.f - f, this.g - f2);
+    @Override // xnc
+    public final boolean g(MotionEvent motionEvent) {
+        Object b0 = ((mm6) this.b0).b0();
+        if (b0 instanceof lm6) {
+            return ((lm6) b0).W(motionEvent, true);
+        }
+        return false;
     }
 
-    public final void e(boolean z) {
-        if (!this.i || z) {
-            this.i = z;
-        } else {
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(1.0f, 0.0f);
-            final byte b = 0;
-            ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: inc
-                public final /* synthetic */ jnc b;
+    @Override // xnc
+    public float getAvailableTranslationX() {
+        return getMeasuredWidth();
+    }
 
-                {
-                    this.b = this;
-                }
+    @Override // xnc
+    public long getManualScrollDuration() {
+        return 320L;
+    }
 
-                @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                    byte b2 = b;
-                    jnc jncVar = this.b;
-                    jncVar.getClass();
-                    switch (b2) {
-                        case 0:
-                            float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                            int i = (int) (35.0f * floatValue);
-                            jncVar.l.setAlpha(i);
-                            jncVar.k.setAlpha((int) (floatValue * 102.0f));
-                            jncVar.j.setAlpha(i);
-                            jncVar.c();
-                            break;
-                        default:
-                            float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                            ((Paint) jncVar.b.a).setAlpha((int) (180.0f * floatValue2));
-                            ((Paint) jncVar.a.a).setAlpha((int) (floatValue2 * 255.0f));
-                            jncVar.c();
-                            break;
-                    }
-                }
-            });
-            ofFloat.setInterpolator(new LinearInterpolator());
-            ofFloat.setDuration(80L);
-            ofFloat.addListener(new mqb(this, (byte) 17));
-            ofFloat.start();
-            ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
-            final byte b2 = 1;
-            ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: inc
-                public final /* synthetic */ jnc b;
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+    }
 
-                {
-                    this.b = this;
-                }
+    @Override // xnc
+    public final void r(View view, View view2, int i, int i2) {
+        this.b0.Y();
+    }
 
-                @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                    byte b22 = b2;
-                    jnc jncVar = this.b;
-                    jncVar.getClass();
-                    switch (b22) {
-                        case 0:
-                            float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                            int i = (int) (35.0f * floatValue);
-                            jncVar.l.setAlpha(i);
-                            jncVar.k.setAlpha((int) (floatValue * 102.0f));
-                            jncVar.j.setAlpha(i);
-                            jncVar.c();
-                            break;
-                        default:
-                            float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                            ((Paint) jncVar.b.a).setAlpha((int) (180.0f * floatValue2));
-                            ((Paint) jncVar.a.a).setAlpha((int) (floatValue2 * 255.0f));
-                            jncVar.c();
-                            break;
-                    }
-                }
-            });
-            ofFloat2.setInterpolator(new LinearInterpolator());
-            ofFloat2.setStartDelay(80L);
-            ofFloat2.setDuration(80L);
-            ofFloat2.start();
+    @Override // android.view.View
+    public void setLayoutParams(ViewGroup.LayoutParams layoutParams) {
+        super.setLayoutParams(layoutParams);
+    }
+
+    public void setTabletLayout(boolean z) {
+        if (this.W == z) {
+            return;
         }
-        c();
+        this.W = z;
+        invalidate();
+    }
+
+    @Override // xnc
+    public final void t() {
+        yk3 yk3Var;
+        knc kncVar = this.b0;
+        mm6 mm6Var = (mm6) kncVar;
+        if (mm6Var.J != null) {
+            mm6Var.t0(mm6Var.c.getCurrentPosition(), true);
+            mm6Var.u0(false, 0.0f);
+        }
+        mm6Var.c0();
+        jnc jncVar = mm6Var.c;
+        if (jncVar != null) {
+            int currentPosition = jncVar.getCurrentPosition();
+            mm6Var.h0(true);
+            if (currentPosition != 3) {
+                mm6Var.a0(3);
+            }
+            Integer num = mm6Var.M;
+            if (num != null && currentPosition == mm6Var.w && (yk3Var = mm6Var.N) != null) {
+                yk3Var.P4(num.intValue());
+                mm6Var.M = null;
+            }
+        }
+        if (mm6Var.y) {
+            mm6Var.y = false;
+            gl.d3(new hm6(mm6Var, (byte) 6));
+        }
+        kncVar.Y();
+    }
+
+    @Override // xnc
+    public final void v(boolean z) {
+        knc kncVar = this.b0;
+        mm6 mm6Var = (mm6) kncVar;
+        boolean z2 = !z;
+        if (mm6Var.J != null) {
+            float positionAnimated = mm6Var.c.getPositionAnimated();
+            mm6Var.u0(z2, positionAnimated);
+            if (!z) {
+                mm6Var.t0(Math.round(positionAnimated), true);
+            }
+        }
+        mm6Var.i0();
+        mm6Var.c0();
+        mm6Var.b.invalidate();
+        kncVar.Y();
+        kncVar.checkSystemBarColors();
     }
 }

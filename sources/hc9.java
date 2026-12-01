@@ -1,24 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
 public abstract class hc9 {
-    public static final ic9 a;
-
-    static {
-        ic9 ic9Var = null;
-        try {
-            ic9Var = (ic9) Class.forName("kotlin.reflect.jvm.internal.ReflectionFactoryImpl").newInstance();
-        } catch (ClassCastException | ClassNotFoundException | IllegalAccessException | InstantiationException unused) {
-        }
-        if (ic9Var == null) {
-            ic9Var = new ic9();
-        }
-        a = ic9Var;
+    public void d(Rect rect, View view, RecyclerView recyclerView, vc9 vc9Var) {
+        ((kc9) view.getLayoutParams()).b();
+        rect.set(0, 0, 0, 0);
     }
 
-    public static ti2 a(Class cls) {
-        a.getClass();
-        return new ti2(cls);
+    public void f(Canvas canvas, RecyclerView recyclerView) {
+    }
+
+    public void g(Canvas canvas, RecyclerView recyclerView) {
     }
 }

@@ -1,27 +1,66 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class x21 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ d21 b;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
 
-    public /* synthetic */ x21(d21 d21Var, byte b) {
-        this.a = b;
-        this.b = d21Var;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class x21 extends FrameLayout {
+    public final lm a;
+    public final lm b;
+    public final Paint c;
+    public final RectF d;
+    public final long e;
+    public final /* synthetic */ y21 f;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public x21(y21 y21Var, Activity activity) {
+        super(activity);
+        this.f = y21Var;
+        q53 q53Var = q53.h;
+        this.a = new lm(320L, this, q53Var);
+        this.b = new lm(320L, this, q53Var);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setColor(268435455);
+        paint.setStrokeWidth(gl.M(1.66f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        this.d = new RectF();
+        this.e = System.currentTimeMillis();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        d21 d21Var = this.b;
-        switch (b) {
-            case 0:
-                d21Var.performHapticFeedback(3, 2);
-                break;
-            default:
-                d21Var.performHapticFeedback(3, 2);
-                break;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        y21 y21Var = this.f;
+        float e = this.a.e(false, y21Var.a);
+        float d = this.b.d(y21Var.a >= 1.0f);
+        float width = getWidth() / 2.0f;
+        float height = getHeight() / 2.0f;
+        float O = width - gl.O(13.0f);
+        float O2 = height - gl.O(13.0f);
+        float O3 = gl.O(13.0f) + width;
+        float O4 = gl.O(13.0f) + height;
+        RectF rectF = this.d;
+        rectF.set(O, O2, O3, O4);
+        float currentTimeMillis = ((System.currentTimeMillis() - this.e) * 0.45f) % 5400.0f;
+        float max = Math.max(0.0f, ((1520.0f * currentTimeMillis) / 5400.0f) - 20.0f);
+        for (int i = 0; i < 4; i++) {
+            ea4 ea4Var = fj2.h;
+            ea4Var.getInterpolation((currentTimeMillis - (i * 1350)) / 667.0f);
+            max += ea4Var.getInterpolation((currentTimeMillis - (r8 + 667)) / 667.0f) * 250.0f;
         }
+        int p1 = ctb.p1((1.0f - d) * 1.0f, -1);
+        Paint paint = this.c;
+        paint.setColor(p1);
+        canvas.drawArc(rectF, (-90.0f) - max, Math.max(0.02f, e) * (-360.0f), false, paint);
+        if (e < 1.0f && d < 1.0f) {
+            invalidate();
+        }
+        super.onDraw(canvas);
     }
 }

@@ -1,55 +1,19 @@
 // default package
 
-import org.webrtc.DataChannel;
-import org.webrtc.NativeLifecycleLock;
+import java.io.Closeable;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class a73 implements NativeLifecycleLock.NativeRunnable, NativeLifecycleLock.NativeCallable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ DataChannel b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class a73 implements Closeable {
+    public m19 a;
+    public pt5 b;
+    public m19 c;
+    public f33 d;
+    public m19 e;
+    public m19 f;
 
-    public /* synthetic */ a73(DataChannel dataChannel, byte b) {
-        this.a = b;
-        this.b = dataChannel;
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativeCallable
-    public final Object call() {
-        DataChannel.State lambda$state$4;
-        String lambda$label$2;
-        Integer lambda$id$3;
-        Long lambda$bufferedAmount$5;
-        byte b = this.a;
-        DataChannel dataChannel = this.b;
-        switch (b) {
-            case 1:
-                lambda$state$4 = dataChannel.lambda$state$4();
-                return lambda$state$4;
-            case 2:
-            default:
-                lambda$bufferedAmount$5 = dataChannel.lambda$bufferedAmount$5();
-                return lambda$bufferedAmount$5;
-            case 3:
-                lambda$label$2 = dataChannel.lambda$label$2();
-                return lambda$label$2;
-            case 4:
-                lambda$id$3 = dataChannel.lambda$id$3();
-                return lambda$id$3;
-        }
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativeRunnable
-    public final void run() {
-        byte b = this.a;
-        DataChannel dataChannel = this.b;
-        switch (b) {
-            case 0:
-                dataChannel.lambda$close$6();
-                break;
-            default:
-                dataChannel.lambda$unregisterObserver$1();
-                break;
-        }
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
+        ((ww9) this.e.get()).close();
     }
 }

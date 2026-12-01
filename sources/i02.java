@@ -1,72 +1,21 @@
 // default package
 
-import android.view.KeyEvent;
-import android.widget.LinearLayout;
-import org.telegram.messenger.Utilities;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class i02 {
+    public int a;
+    public boolean b;
+    public boolean c;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class i02 implements et3 {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ float d;
-    public final /* synthetic */ KeyEvent.Callback e;
-
-    public /* synthetic */ i02(s12 s12Var, float f, float f2, boolean z) {
-        this.e = s12Var;
-        this.c = f;
-        this.d = f2;
-        this.b = z;
+    public i02() {
+        this.a = 0;
+        this.b = false;
+        this.c = false;
     }
 
-    @Override // et3
-    public final void a(pta ptaVar, float f, float f2) {
-        byte b = this.a;
-        float f3 = this.d;
-        float f4 = this.c;
-        boolean z = this.b;
-        KeyEvent.Callback callback = this.e;
-        switch (b) {
-            case 0:
-                s12 s12Var = (s12) callback;
-                LinearLayout linearLayout = s12Var.i3;
-                LinearLayout linearLayout2 = s12Var.k3;
-                float f5 = f / 500.0f;
-                d12 d12Var = s12Var.Y1;
-                k12 k12Var = s12Var.v2;
-                d12Var.getClass();
-                d12Var.b(k12Var, f5);
-                s12Var.U2.setAlpha(hl.S1(f4, f3, f5));
-                s12Var.I1(s12Var.v2, 0);
-                s12Var.I1(s12Var.w2, 0);
-                if (!(s12Var.w2 instanceof j62) || z) {
-                    f5 = 1.0f - f5;
-                }
-                float i = Utilities.i(f5, 1.0f, 0.0f);
-                linearLayout2.setAlpha(i);
-                float f6 = 1.0f - i;
-                linearLayout.setAlpha(f6);
-                linearLayout.setTranslationX(i * (-hl.M(16.0f)));
-                linearLayout2.setTranslationX(f6 * hl.M(16.0f));
-                break;
-            default:
-                vba vbaVar = (vba) callback;
-                if (z) {
-                    if (f > f4 / 2.0f || !vbaVar.s) {
-                    }
-                } else if (f < f3 / 2.0f || !vbaVar.r) {
-                }
-                vbaVar.s = !z;
-                vbaVar.r = z;
-                break;
-        }
-    }
-
-    public /* synthetic */ i02(vba vbaVar, boolean z, float f, float f2) {
-        this.e = vbaVar;
-        this.b = z;
-        this.c = f;
-        this.d = f2;
+    public /* synthetic */ i02(int i, boolean z, boolean z2) {
+        this.a = i;
+        this.c = z;
+        this.b = z2;
     }
 }

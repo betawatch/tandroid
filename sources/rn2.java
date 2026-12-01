@@ -1,45 +1,128 @@
 // default package
 
-import java.util.HashMap;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.messenger.beta.R;
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class rn2 {
-    public static final rn2 a;
-    public static final HashMap b;
-    public static final /* synthetic */ rn2[] c;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class rn2 extends View {
+    public final Paint a;
+    public final Paint b;
+    public final Paint c;
+    public float d;
+    public float e;
+    public final Drawable f;
+    public final float[] h;
+    public final /* synthetic */ vn2 n;
 
-    /* JADX INFO: Fake field, exist only in values array */
-    rn2 EF0;
-
-    static {
-        rn2 rn2Var = new rn2("X86_32", 0);
-        rn2 rn2Var2 = new rn2("X86_64", 1);
-        rn2 rn2Var3 = new rn2("ARM_UNKNOWN", 2);
-        rn2 rn2Var4 = new rn2("PPC", 3);
-        rn2 rn2Var5 = new rn2("PPC64", 4);
-        rn2 rn2Var6 = new rn2("ARMV6", 5);
-        rn2 rn2Var7 = new rn2("ARMV7", 6);
-        rn2 rn2Var8 = new rn2("UNKNOWN", 7);
-        a = rn2Var8;
-        rn2 rn2Var9 = new rn2("ARMV7S", 8);
-        rn2 rn2Var10 = new rn2("ARM64", 9);
-        c = new rn2[]{rn2Var, rn2Var2, rn2Var3, rn2Var4, rn2Var5, rn2Var6, rn2Var7, rn2Var8, rn2Var9, rn2Var10};
-        HashMap hashMap = new HashMap(4);
-        b = hashMap;
-        hashMap.put("armeabi-v7a", rn2Var7);
-        hashMap.put("armeabi", rn2Var6);
-        hashMap.put("arm64-v8a", rn2Var10);
-        hashMap.put("x86", rn2Var);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rn2(vn2 vn2Var, Context context) {
+        super(context);
+        this.n = vn2Var;
+        this.a = new Paint(1);
+        this.b = new Paint(1);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.h = new float[3];
+        setPadding(gl.M(14.0f), gl.M(3.0f), gl.M(14.0f), gl.M(3.0f));
+        paint.setColor(-1);
+        paint.setStyle(Paint.Style.FILL_AND_STROKE);
+        paint.setStrokeWidth(gl.M(3.0f));
+        this.f = context.getDrawable(R.drawable.knob_shadow);
     }
 
-    public static rn2 valueOf(String str) {
-        return (rn2) Enum.valueOf(rn2.class, str);
+    public final void a(MotionEvent motionEvent) {
+        float f;
+        this.d = (motionEvent.getX() - getPaddingLeft()) / ((getWidth() - getPaddingLeft()) - getPaddingRight());
+        float y = (motionEvent.getY() - getPaddingTop()) / ((getHeight() - getPaddingTop()) - getPaddingBottom());
+        this.e = y;
+        float[] fArr = this.h;
+        fArr[0] = y * 360.0f;
+        float f2 = this.d;
+        if (f2 <= 0.22f) {
+            f = 1.0f - (f2 / 0.22f);
+        } else {
+            if (f2 < 0.78f) {
+                fArr[1] = 1.0f;
+                fArr[2] = 1.0f;
+                int HSVToColor = Color.HSVToColor(fArr);
+                vn2 vn2Var = this.n;
+                vn2Var.l1 = HSVToColor;
+                vn2Var.z0(HSVToColor, 0);
+                invalidate();
+            }
+            f = (f2 - 0.78f) / 0.22000003f;
+        }
+        fArr[1] = gl.S1(1.0f, 0.0f, f);
+        float f3 = this.d;
+        fArr[2] = f3 > 0.22f ? gl.S1(1.0f, 0.0f, (f3 - 0.78f) / 0.22000003f) : 1.0f;
+        int HSVToColor2 = Color.HSVToColor(fArr);
+        vn2 vn2Var2 = this.n;
+        vn2Var2.l1 = HSVToColor2;
+        vn2Var2.z0(HSVToColor2, 0);
+        invalidate();
     }
 
-    public static rn2[] values() {
-        return (rn2[]) c.clone();
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        RectF rectF = gl.P;
+        rectF.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
+        canvas.drawRoundRect(rectF, gl.M(8.0f), gl.M(8.0f), this.a);
+        canvas.drawRoundRect(rectF, gl.M(8.0f), gl.M(8.0f), this.b);
+        float M = gl.M(13.0f);
+        Paint paint = this.c;
+        float strokeWidth = M - (paint.getStrokeWidth() / 2.0f);
+        float M2 = gl.M(16.0f);
+        int width = (getWidth() - getPaddingLeft()) - getPaddingRight();
+        int height = (getHeight() - getPaddingTop()) - getPaddingBottom();
+        float f = width;
+        float a = aze.a(this.d * f, M2, f - M2) + getPaddingLeft();
+        float f2 = height;
+        float a2 = aze.a(this.e * f2, M2, f2 - M2) + getPaddingTop();
+        Rect rect = gl.Q;
+        Drawable drawable = this.f;
+        drawable.getPadding(rect);
+        int i = (int) ((a - M) - rect.left);
+        int i2 = (int) ((a2 - M) - rect.top);
+        float f3 = rect.bottom;
+        drawable.setBounds(i, i2, (int) (a + M + f3), (int) (a2 + M + f3));
+        drawable.draw(canvas);
+        canvas.drawCircle(a, a2, M, paint);
+        nz7.G1(a, a2, strokeWidth, yn2.o(this.n.l1, nr7.d4), canvas);
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        this.a.setShader(new LinearGradient(0.0f, getPaddingTop(), 0.0f, i2 - getPaddingBottom(), new int[]{-65536, -256, -16711936, -16711681, -16776961, -65281, -65536}, (float[]) null, Shader.TileMode.CLAMP));
+        this.b.setShader(new LinearGradient(getPaddingLeft(), 0.0f, i - getPaddingRight(), 0.0f, new int[]{-1, 0, 0, -16777216}, new float[]{0.06f, 0.22f, 0.78f, 0.94f}, Shader.TileMode.MIRROR));
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked == 0) {
+            getParent().requestDisallowInterceptTouchEvent(true);
+            a(motionEvent);
+        } else if (actionMasked == 1) {
+            getParent().requestDisallowInterceptTouchEvent(false);
+            a(motionEvent);
+        } else if (actionMasked == 2) {
+            a(motionEvent);
+        } else if (actionMasked == 3) {
+            getParent().requestDisallowInterceptTouchEvent(false);
+        }
+        return true;
     }
 }

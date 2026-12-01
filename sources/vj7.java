@@ -1,49 +1,60 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Matrix;
-import android.graphics.Shader;
-import android.os.Build;
-import java.lang.ref.WeakReference;
+import android.content.Context;
+import com.google.mlkit.common.internal.MlKitComponentDiscoveryService;
+import java.util.ArrayList;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
 public final class vj7 {
-    public final Shader.TileMode a;
-    public final Matrix b = new Matrix();
-    public boolean c;
-    public BitmapShader d;
-    public WeakReference e;
+    public static final Object b = new Object();
+    public static vj7 c;
+    public as2 a;
 
-    public vj7(Shader.TileMode tileMode) {
-        this.a = tileMode;
+    public static vj7 c() {
+        vj7 vj7Var;
+        synchronized (b) {
+            w1f.j("MlKitContext has not been initialized", c != null);
+            vj7Var = c;
+            w1f.h(vj7Var);
+        }
+        return vj7Var;
     }
 
-    public final void a(boolean z) {
-        BitmapShader bitmapShader;
-        if (this.c != z) {
-            this.c = z;
-            if (Build.VERSION.SDK_INT < 33 || (bitmapShader = this.d) == null) {
-                return;
+    public static vj7 d(Context context, Executor executor) {
+        vj7 vj7Var;
+        synchronized (b) {
+            boolean z = false;
+            w1f.j("MlKitContext is already initialized", c == null);
+            vj7 vj7Var2 = new vj7();
+            c = vj7Var2;
+            Context applicationContext = context.getApplicationContext();
+            if (applicationContext != null) {
+                context = applicationContext;
             }
-            bitmapShader.setFilterMode(z ? 1 : 2);
+            ArrayList G = new u07(context, new tr9((Object) MlKitComponentDiscoveryService.class, (byte) 23), z, (byte) 16).G();
+            ArrayList arrayList = new ArrayList();
+            ArrayList arrayList2 = new ArrayList();
+            x22 x22Var = xr2.q;
+            arrayList.addAll(G);
+            arrayList2.add(ir2.c(context, Context.class, new Class[0]));
+            arrayList2.add(ir2.c(vj7Var2, vj7.class, new Class[0]));
+            as2 as2Var = new as2(executor, arrayList, arrayList2, x22Var);
+            vj7Var2.a = as2Var;
+            as2Var.l(true);
+            vj7Var = c;
         }
+        return vj7Var;
     }
 
-    public final boolean b(Bitmap bitmap) {
-        WeakReference weakReference = this.e;
-        if (weakReference != null && weakReference.get() == bitmap) {
-            return false;
-        }
-        this.e = new WeakReference(bitmap);
-        Shader.TileMode tileMode = this.a;
-        BitmapShader bitmapShader = new BitmapShader(bitmap, tileMode, tileMode);
-        this.d = bitmapShader;
-        bitmapShader.setLocalMatrix(this.b);
-        if (Build.VERSION.SDK_INT >= 33) {
-            this.d.setFilterMode(this.c ? 1 : 2);
-        }
-        return true;
+    public final Object a(Class cls) {
+        w1f.j("MlKitContext has been deleted", c == this);
+        w1f.h(this.a);
+        return this.a.a(cls);
+    }
+
+    public final Context b() {
+        return (Context) a(Context.class);
     }
 }

@@ -1,86 +1,19 @@
 // default package
 
-import android.text.TextUtils;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.c;
+import android.accounts.Account;
+import java.util.HashMap;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class t35 implements ggc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ c b;
-
-    public /* synthetic */ t35(c cVar, byte b) {
-        this.a = b;
-        this.b = cVar;
-    }
-
-    @Override // ggc
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        c cVar = this.b;
-        switch (b) {
-            case 0:
-                TL_wallet.existingBalance existingbalance = (TL_wallet.existingBalance) obj;
-                cVar.E = -1;
-                if (existingbalance != null) {
-                    cVar.i = Boolean.valueOf(existingbalance.has_balance);
-                    cVar.j = existingbalance.url;
-                }
-                Boolean bool = cVar.i;
-                if (bool != null && bool.booleanValue() && !TextUtils.isEmpty(cVar.j)) {
-                    cVar.W();
-                    break;
-                }
-                break;
-            case 1:
-                TL_wallet.WalletState walletState = (TL_wallet.WalletState) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                cVar.C = -1;
-                if (walletState == null) {
-                    StringBuilder sb = new StringBuilder("requesting gasless info: ");
-                    sb.append(tL_error != null ? tL_error.text : "NULL_ERROR");
-                    c.m(sb.toString());
-                    break;
-                } else {
-                    long currentTimeMillis = System.currentTimeMillis();
-                    if (walletState instanceof TL_wallet.TL_walletState) {
-                        TL_wallet.WalletState walletState2 = cVar.e;
-                        if ((walletState2 instanceof TL_wallet.TL_walletState) && cVar.l) {
-                            TL_wallet.TL_walletState tL_walletState = (TL_wallet.TL_walletState) walletState2;
-                            TL_wallet.TL_walletState tL_walletState2 = (TL_wallet.TL_walletState) walletState;
-                            if (currentTimeMillis - cVar.k < 30000) {
-                                tL_walletState2.balance = tL_walletState.balance;
-                            } else {
-                                cVar.l = false;
-                            }
-                            cVar.e = walletState;
-                            cVar.Y();
-                            cVar.W();
-                            break;
-                        }
-                    }
-                    cVar.l = false;
-                    cVar.e = walletState;
-                    cVar.Y();
-                    cVar.W();
-                }
-                break;
-            default:
-                TLRPC.Updates updates = (TLRPC.Updates) obj;
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                cVar.D = -1;
-                if (updates != null) {
-                    Utilities.d.c(new vf4(cVar, updates, (byte) 15));
-                    break;
-                } else {
-                    StringBuilder sb2 = new StringBuilder("requesting gasless info: ");
-                    sb2.append(tL_error2 != null ? tL_error2.text : "NULL_ERROR");
-                    c.m(sb2.toString());
-                    break;
-                }
-        }
-    }
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class t35 {
+    public HashSet a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public String e;
+    public Account f;
+    public String g;
+    public HashMap h;
+    public String i;
 }

@@ -1,90 +1,64 @@
 // default package
 
-import android.content.Context;
-import android.content.DialogInterface;
-import android.os.Bundle;
-import android.util.Base64;
-import org.json.JSONObject;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.PasscodeActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class t28 implements s23 {
-    public final /* synthetic */ sj6 a;
-    public final /* synthetic */ Context b;
-    public final /* synthetic */ int c;
+public final /* synthetic */ class t28 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ PasscodeActivity b;
 
-    public t28(sj6 sj6Var, Context context, int i) {
-        this.a = sj6Var;
-        this.b = context;
-        this.c = i;
+    public /* synthetic */ t28(PasscodeActivity passcodeActivity, byte b) {
+        this.a = b;
+        this.b = passcodeActivity;
     }
 
-    @Override // s23
-    public final void a(Object obj) {
-        qw4 qw4Var = (qw4) obj;
-        boolean z = qw4Var instanceof qp7;
-        sj6 sj6Var = this.a;
-        if (z) {
-            sj6Var.a(0L, null, "EMPTY");
-            return;
-        }
-        if (qw4Var instanceof nw4) {
-            sj6Var.a(0L, null, "CANCELLED");
-        } else if (qw4Var instanceof rw4) {
-            sj6Var.a(0L, null, "CANCELLED");
-        } else if (qw4Var != null) {
-            sj6Var.a(0L, null, qw4Var.getMessage());
-        }
-    }
-
-    @Override // s23
-    public final void onResult(Object obj) {
-        final sj6 sj6Var = this.a;
-        o23 o23Var = ((tw4) obj).a;
-        TL_account.finishPasskeyLogin finishpasskeylogin = new TL_account.finishPasskeyLogin();
-        finishpasskeylogin.credential = new TL_account.inputPasskeyCredentialPublicKey();
-        try {
-            JSONObject jSONObject = new JSONObject(((Bundle) o23Var.a).getString("androidx.credentials.BUNDLE_KEY_AUTHENTICATION_RESPONSE_JSON"));
-            finishpasskeylogin.credential.id = jSONObject.getString("id");
-            finishpasskeylogin.credential.raw_id = jSONObject.getString("rawId");
-            JSONObject jSONObject2 = jSONObject.getJSONObject("response");
-            TL_account.inputPasskeyResponseLogin inputpasskeyresponselogin = new TL_account.inputPasskeyResponseLogin();
-            TLRPC.TL_dataJSON tL_dataJSON = new TLRPC.TL_dataJSON();
-            inputpasskeyresponselogin.client_data = tL_dataJSON;
-            tL_dataJSON.data = new String(Base64.decode(jSONObject2.getString("clientDataJSON"), 8));
-            inputpasskeyresponselogin.authenticator_data = Base64.decode(jSONObject2.getString("authenticatorData"), 8);
-            inputpasskeyresponselogin.signature = Base64.decode(jSONObject2.getString("signature"), 8);
-            String str = new String(Base64.decode(jSONObject2.getString("userHandle"), 8));
-            inputpasskeyresponselogin.user_handle = str;
-            int parseInt = Integer.parseInt(str.split(":")[0]);
-            final long parseLong = Long.parseLong(inputpasskeyresponselogin.user_handle.split(":")[1]);
-            finishpasskeylogin.credential.response = inputpasskeyresponselogin;
-            id idVar = new id(3, null, this.b);
-            idVar.q(500L);
-            int i = this.c;
-            if (parseInt != ConnectionsManager.getInstance(i).getCurrentDatacenterId()) {
-                int currentDatacenterId = ConnectionsManager.getInstance(i).getCurrentDatacenterId();
-                long currentAuthKeyId = ConnectionsManager.getInstance(i).getCurrentAuthKeyId();
-                ConnectionsManager.getInstance(i).setDefaultDatacenterId(parseInt);
-                finishpasskeylogin.flags |= 1;
-                finishpasskeylogin.from_dc_id = currentDatacenterId;
-                finishpasskeylogin.from_auth_key_id = currentAuthKeyId;
-            }
-            final int sendRequestTyped = ConnectionsManager.getInstance(i).sendRequestTyped(finishpasskeylogin, new ic((byte) 0), new ax4(idVar, sj6Var, parseLong, (byte) 4), parseInt, 72);
-            final int i2 = this.c;
-            idVar.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: s28
-                @Override // android.content.DialogInterface.OnCancelListener
-                public final void onCancel(DialogInterface dialogInterface) {
-                    ConnectionsManager.getInstance(i2).cancelRequest(sendRequestTyped, true);
-                    sj6Var.a(Long.valueOf(parseLong), null, "CANCELLED");
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        PasscodeActivity passcodeActivity = this.b;
+        switch (b) {
+            case 0:
+                passcodeActivity.n.postDelayed(passcodeActivity.T, 3000L);
+                passcodeActivity.S = true;
+                break;
+            case 1:
+                oh4 oh4Var = passcodeActivity.W;
+                if (oh4Var != null) {
+                    gl.d3(oh4Var);
+                    passcodeActivity.W = null;
                 }
-            });
-        } catch (Exception e) {
-            ed4.g(e, true);
-            sj6Var.a(0L, null, e.getMessage());
+                passcodeActivity.finishFragment();
+                break;
+            case 2:
+                passcodeActivity.presentFragment(new PasscodeActivity(0), true);
+                a96 a96Var = passcodeActivity.V;
+                if (a96Var != null) {
+                    gl.d3(a96Var);
+                    passcodeActivity.V = null;
+                    break;
+                }
+                break;
+            case 3:
+                gl.e3(new t28(passcodeActivity, (byte) 4), passcodeActivity.p0() ? 150L : 1000L);
+                break;
+            case 4:
+                if (passcodeActivity.p0()) {
+                    for (rl2 rl2Var : passcodeActivity.n.f) {
+                        rl2Var.A(0.0f);
+                    }
+                    break;
+                } else {
+                    passcodeActivity.f.a(0.0f);
+                    break;
+                }
+            case 5:
+                passcodeActivity.S = false;
+                gl.S3(passcodeActivity.r, false);
+                break;
+            default:
+                passcodeActivity.w0();
+                break;
         }
     }
 }

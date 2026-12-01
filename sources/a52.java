@@ -1,71 +1,195 @@
 // default package
 
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import java.nio.charset.StandardCharsets;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class a52 implements hj, ha9, f8d {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ChatAttachAlertPhotoLayout b;
+public final class a52 extends EditTextBoldCursor {
+    public final /* synthetic */ byte N1 = 1;
+    public final kl O1;
+    public int P1;
+    public final gn Q1;
+    public final /* synthetic */ Object R1;
 
-    public /* synthetic */ a52(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, byte b) {
-        this.a = b;
-        this.b = chatAttachAlertPhotoLayout;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public a52(nzc nzcVar, Activity activity) {
+        super(activity);
+        this.R1 = nzcVar;
+        this.P1 = 960;
+        this.O1 = new kl(this);
+        gn gnVar = new gn(false, true, true);
+        this.Q1 = gnVar;
+        gnVar.n(0.2f, 160L, q53.h);
+        gnVar.w(gl.M(15.33f));
+        gnVar.b = 5;
+        gnVar.setCallback(this);
     }
 
-    @Override // f8d
-    public final void b(float f) {
-        boolean z = ChatAttachAlertPhotoLayout.x1;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.b;
-        x52 x52Var = chatAttachAlertPhotoLayout.Q;
-        if (x52Var != null) {
-            chatAttachAlertPhotoLayout.C0 = f;
-            x52Var.setZoom(f);
-        }
-        chatAttachAlertPhotoLayout.x0(true);
-    }
-
-    @Override // ha9
-    public final boolean d(int i, View view) {
-        boolean z = ChatAttachAlertPhotoLayout.x1;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.b;
-        s12 s12Var = chatAttachAlertPhotoLayout.b;
-        if (!s12Var.Q2) {
-            if (i == 0 && chatAttachAlertPhotoLayout.U0 == chatAttachAlertPhotoLayout.V0) {
-                q12 q12Var = s12Var.W3;
-                if (q12Var != null) {
-                    q12Var.H0(0, false, true, 0, 0, 0L, s12Var.b1(), false, 0L);
-                }
-                return true;
-            }
-            if (view instanceof ib8) {
-                yb9 yb9Var = chatAttachAlertPhotoLayout.J;
-                boolean z2 = !((ib8) view).a();
-                chatAttachAlertPhotoLayout.L = z2;
-                yb9Var.d(i, view, z2);
-            }
-        }
-        return false;
-    }
-
-    @Override // hj
-    public final void y(int i, int i2, boolean z) {
-        byte b = this.a;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.b;
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        byte b = this.N1;
+        Object obj = this.R1;
+        kl klVar = this.O1;
+        gn gnVar = this.Q1;
         switch (b) {
             case 0:
-                boolean z2 = ChatAttachAlertPhotoLayout.x1;
-                s12 s12Var = chatAttachAlertPhotoLayout.b;
-                s12Var.F0();
-                s12Var.W3.H0(7, false, z, i, 0, 0L, s12Var.b1(), false, 0L);
+                super.dispatchDraw(canvas);
+                gnVar.u(klVar.a(ctb.v0(this.P1 <= 0 ? ctb.p7 : ctb.P5, ((c52) obj).c), false));
+                int M = gl.M(48.0f) + ((getWidth() + getScrollX()) - getPaddingRight());
+                int height = getHeight() + getScrollY();
+                gnVar.setBounds(M - gl.M(48.0f), height - Math.min(gl.M(44.0f), getHeight()), M, height);
+                gnVar.draw(canvas);
+                break;
+            case 1:
+                super.dispatchDraw(canvas);
+                gnVar.u(klVar.a(ctb.v0(this.P1 < 0 ? ctb.p7 : ctb.P5, ((ag6) obj).getResourceProvider()), false));
+                gnVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
+                gnVar.draw(canvas);
+                break;
+            case 2:
+                super.dispatchDraw(canvas);
+                gnVar.u(klVar.a(ctb.v0(this.P1 < 0 ? ctb.p7 : ctb.P5, (ysb) obj), false));
+                gnVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
+                gnVar.draw(canvas);
                 break;
             default:
-                boolean z3 = ChatAttachAlertPhotoLayout.x1;
-                s12 s12Var2 = chatAttachAlertPhotoLayout.b;
-                s12Var2.F0();
-                s12Var2.W3.H0(4, true, z, i, 0, 0L, s12Var2.b1(), false, 0L);
+                super.dispatchDraw(canvas);
+                gnVar.u(klVar.a(ctb.v0(this.P1 <= 0 ? ctb.p7 : ctb.P5, ((nzc) obj).getResourceProvider()), false));
+                int M2 = gl.M(48.0f) + ((getWidth() + getScrollX()) - getPaddingRight());
+                int height2 = getHeight() + getScrollY();
+                gnVar.setBounds(M2 - gl.M(48.0f), height2 - Math.min(gl.M(44.0f), getHeight()), M2, height2);
+                gnVar.draw(canvas);
                 break;
         }
+    }
+
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.N1) {
+            case 2:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(36.0f), TLObject.FLAG_30));
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
+        }
+    }
+
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, kv3, android.widget.TextView
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.N1;
+        gn gnVar = this.Q1;
+        switch (b) {
+            case 0:
+                super.onTextChanged(charSequence, i, i2, i3);
+                if (gnVar != null) {
+                    this.P1 = 960 - charSequence.toString().getBytes(StandardCharsets.UTF_8).length;
+                    gnVar.a();
+                    int i4 = this.P1;
+                    gnVar.t(i4 <= 100 ? Integer.toString(i4) : "", isAttachedToWindow(), true);
+                    invalidate();
+                    break;
+                }
+                break;
+            case 1:
+                super.onTextChanged(charSequence, i, i2, i3);
+                if (gnVar != null) {
+                    this.P1 = 96 - charSequence.length();
+                    gnVar.a();
+                    gnVar.t(this.P1 <= 12 ? String.valueOf(this.P1) : "", true, true);
+                    break;
+                }
+                break;
+            case 2:
+                super.onTextChanged(charSequence, i, i2, i3);
+                if (gnVar != null) {
+                    this.P1 = 32 - charSequence.length();
+                    gnVar.a();
+                    gnVar.t(this.P1 <= 4 ? String.valueOf(this.P1) : "", true, true);
+                    break;
+                }
+                break;
+            default:
+                super.onTextChanged(charSequence, i, i2, i3);
+                if (gnVar != null) {
+                    this.P1 = 960 - charSequence.toString().getBytes(StandardCharsets.UTF_8).length;
+                    gnVar.a();
+                    int i5 = this.P1;
+                    gnVar.t(i5 <= 100 ? Integer.toString(i5) : "", isAttachedToWindow(), true);
+                    invalidate();
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        switch (this.N1) {
+            case 0:
+                if (drawable == this.Q1 || super.verifyDrawable(drawable)) {
+                }
+                break;
+            case 1:
+                if (drawable == this.Q1 || super.verifyDrawable(drawable)) {
+                }
+                break;
+            case 2:
+                if (drawable == this.Q1 || super.verifyDrawable(drawable)) {
+                }
+                break;
+            default:
+                if (drawable == this.Q1 || super.verifyDrawable(drawable)) {
+                }
+                break;
+        }
+        return true;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public a52(Activity activity, ysb ysbVar) {
+        super(activity);
+        this.R1 = ysbVar;
+        this.O1 = new kl(this);
+        gn gnVar = new gn(false, true, true);
+        this.Q1 = gnVar;
+        gnVar.n(0.2f, 160L, q53.h);
+        gnVar.w(gl.M(15.33f));
+        gnVar.setCallback(this);
+        gnVar.b = 5;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public a52(c52 c52Var, Context context) {
+        super(context);
+        this.R1 = c52Var;
+        this.P1 = 960;
+        this.O1 = new kl(this);
+        gn gnVar = new gn(false, true, true);
+        this.Q1 = gnVar;
+        gnVar.n(0.2f, 160L, q53.h);
+        gnVar.w(gl.M(15.33f));
+        gnVar.b = 5;
+        gnVar.setCallback(this);
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public a52(ag6 ag6Var, Activity activity) {
+        super(activity);
+        this.R1 = ag6Var;
+        this.O1 = new kl(this);
+        gn gnVar = new gn(false, true, true);
+        this.Q1 = gnVar;
+        gnVar.n(0.2f, 160L, q53.h);
+        gnVar.w(gl.M(15.33f));
+        gnVar.setCallback(this);
+        gnVar.b = 5;
     }
 }

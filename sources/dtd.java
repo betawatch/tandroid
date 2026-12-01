@@ -1,19 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class dtd implements cu7 {
-    public static final dtd a = new dtd();
+public abstract class dtd implements Cloneable {
+    public final ftd a;
+    public ftd b;
+    public boolean c = false;
 
-    static {
-        irb.z(irb.o(ogd.class, irb.s(irb.o(ogd.class, irb.s(irb.o(ogd.class, new lfd(1)), 2)), 3)));
+    public dtd(ftd ftdVar) {
+        this.a = ftdVar;
+        this.b = (ftd) ftdVar.a(4);
     }
 
-    @Override // x34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public final void a(ftd ftdVar) {
+        b();
+        ftd ftdVar2 = this.b;
+        c4e c4eVar = c4e.c;
+        c4eVar.getClass();
+        c4eVar.a(ftdVar2.getClass()).d(ftdVar2, ftdVar);
+    }
+
+    public final void b() {
+        if (this.c) {
+            ftd ftdVar = (ftd) this.b.a(4);
+            ftd ftdVar2 = this.b;
+            c4e c4eVar = c4e.c;
+            c4eVar.getClass();
+            c4eVar.a(ftdVar.getClass()).d(ftdVar, ftdVar2);
+            this.b = ftdVar;
+            this.c = false;
         }
-        throw null;
+    }
+
+    public final ftd c() {
+        boolean z = this.c;
+        ftd ftdVar = this.b;
+        if (z) {
+            return ftdVar;
+        }
+        c4e c4eVar = c4e.c;
+        c4eVar.getClass();
+        c4eVar.a(ftdVar.getClass()).b(ftdVar);
+        this.c = true;
+        return this.b;
+    }
+
+    public final /* synthetic */ Object clone() {
+        dtd dtdVar = (dtd) this.a.a(5);
+        dtdVar.a(c());
+        return dtdVar;
     }
 }

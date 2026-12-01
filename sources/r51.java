@@ -1,53 +1,80 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.nio.charset.Charset;
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Set;
+import android.net.Uri;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class r51 {
-    public static final String c;
-    public static final Set d;
-    public static final r51 e;
-    public static final r51 f;
-    public final String a;
-    public final String b;
+public final class r51 extends cg0 {
+    public final q51 a;
+    public Uri b;
+    public byte[] c;
+    public int d;
+    public int e;
+    public boolean f;
 
-    static {
-        String a = v3f.a("hts/frbslgiggolai.o/0clgbthfra=snpoo", "tp:/ieaeogn.ogepscmvc/o/ac?omtjo_rt3");
-        c = a;
-        String a2 = v3f.a("hts/frbslgigp.ogepscmv/ieo/eaybtho", "tp:/ieaeogn-agolai.o/1frlglgc/aclg");
-        String a3 = v3f.a("AzSCki82AwsLzKd5O8zo", "IayckHiZRO1EFl1aGoK");
-        d = DesugarCollections.unmodifiableSet(new HashSet(Arrays.asList(new z34("proto"), new z34("json"))));
-        e = new r51(a, null);
-        f = new r51(a2, a3);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public r51(byte[] bArr) {
+        super(false);
+        q51 q51Var = new q51(bArr);
+        this.a = q51Var;
+        x1f.f(bArr.length > 0);
     }
 
-    public r51(String str, String str2) {
-        this.a = str;
-        this.b = str2;
+    @Override // n83
+    public final void close() {
+        if (this.f) {
+            this.f = false;
+            transferEnded();
+        }
+        this.b = null;
+        this.c = null;
     }
 
-    public static r51 a(byte[] bArr) {
-        String str = new String(bArr, Charset.forName("UTF-8"));
-        if (!str.startsWith("1$")) {
-            wd6.i("Version marker missing from extras");
-            return null;
+    @Override // n83
+    public final Uri getUri() {
+        return this.b;
+    }
+
+    @Override // n83
+    public final long open(t83 t83Var) {
+        transferInitializing(t83Var);
+        Uri uri = t83Var.a;
+        long j = t83Var.f;
+        this.b = uri;
+        byte[] bArr = this.a.a;
+        this.c = bArr;
+        long j2 = t83Var.e;
+        if (j2 > bArr.length) {
+            throw new q83(2008);
         }
-        String[] split = str.substring(2).split("\\Q\\\\E", 2);
-        if (split.length != 2) {
-            wd6.i("Extra is not a valid encoded LegacyFlgDestination");
-            return null;
+        int i = (int) j2;
+        this.d = i;
+        int length = bArr.length - i;
+        this.e = length;
+        if (j != -1) {
+            this.e = (int) Math.min(length, j);
         }
-        String str2 = split[0];
-        if (str2.isEmpty()) {
-            wd6.i("Missing endpoint in CCTDestination extras");
-            return null;
+        this.f = true;
+        transferStarted(t83Var);
+        return j != -1 ? j : this.e;
+    }
+
+    @Override // f83
+    public final int read(byte[] bArr, int i, int i2) {
+        if (i2 == 0) {
+            return 0;
         }
-        String str3 = split[1];
-        return new r51(str2, str3.isEmpty() ? null : str3);
+        int i3 = this.e;
+        if (i3 == 0) {
+            return -1;
+        }
+        int min = Math.min(i2, i3);
+        byte[] bArr2 = this.c;
+        bArr2.getClass();
+        System.arraycopy(bArr2, this.d, bArr, i, min);
+        this.d += min;
+        this.e -= min;
+        bytesTransferred(min);
+        return min;
     }
 }

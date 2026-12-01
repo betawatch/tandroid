@@ -1,10 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import java.io.Serializable;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class rwd extends zi7 implements aib {
-    @Override // bx7
-    public final l94[] a() {
-        return new l94[]{cx7.c};
+public final class rwd extends uvd implements Serializable {
+    public final uvd a;
+
+    public rwd(uvd uvdVar) {
+        this.a = uvdVar;
+    }
+
+    @Override // uvd
+    public final uvd a() {
+        return this.a;
+    }
+
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        return this.a.compare(obj2, obj);
+    }
+
+    @Override // java.util.Comparator
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof rwd) {
+            return this.a.equals(((rwd) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return -this.a.hashCode();
+    }
+
+    public final String toString() {
+        return this.a.toString().concat(".reverse()");
     }
 }

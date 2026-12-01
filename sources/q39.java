@@ -1,36 +1,44 @@
 // default package
 
-import android.hardware.Sensor;
-import android.hardware.SensorEvent;
-import android.hardware.SensorEventListener;
+import android.content.Context;
+import android.graphics.drawable.GradientDrawable;
+import android.text.TextUtils;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class q39 implements SensorEventListener {
-    public final /* synthetic */ v39 a;
+public final class q39 extends FrameLayout {
+    public final TextView a;
+    public final TextView b;
+    public final /* synthetic */ h49 c;
 
-    public q39(v39 v39Var) {
-        this.a = v39Var;
-    }
-
-    @Override // android.hardware.SensorEventListener
-    public final void onSensorChanged(SensorEvent sensorEvent) {
-        float[] fArr = sensorEvent.values;
-        float f = fArr[0];
-        v39 v39Var = this.a;
-        v39Var.I6 = f;
-        float f2 = fArr[1];
-        v39Var.J6 = f2;
-        float f3 = fArr[2];
-        if (v39Var.M6) {
-            return;
-        }
-        v39Var.K6 = f;
-        v39Var.L6 = f2;
-        v39Var.M6 = true;
-    }
-
-    @Override // android.hardware.SensorEventListener
-    public final void onAccuracyChanged(Sensor sensor, int i) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public q39(h49 h49Var, Context context) {
+        super(context);
+        this.c = h49Var;
+        TextView textView = new TextView(context);
+        this.a = textView;
+        textView.setTextColor(h49Var.y);
+        textView.setTextSize(1, 15.0f);
+        textView.setTypeface(gl.o());
+        textView.setSingleLine();
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setGravity(16);
+        addView(textView, uxe.d(-1, -1.0f, 51, 15.0f, 8.0f, 15.0f, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        textView2.setTextColor(-1);
+        textView2.setTextSize(1, 13.0f);
+        textView2.setTypeface(gl.o());
+        textView2.setGravity(17);
+        textView2.setPadding(gl.M(10.0f), 0, gl.M(10.0f), 0);
+        textView2.setText(ve6.M0(2131743523, null));
+        GradientDrawable gradientDrawable = new GradientDrawable();
+        gradientDrawable.setColor(620756991);
+        gradientDrawable.setCornerRadius(gl.M(13.0f));
+        textView2.setBackground(gradientDrawable);
+        textView2.setOnClickListener(new gs8(this, (byte) 5));
+        addView(textView2, uxe.d(-2, 26.0f, 21, 0.0f, 4.0f, 12.0f, 0.0f));
     }
 }

@@ -1,167 +1,260 @@
 // default package
 
-import android.graphics.Point;
-import android.graphics.Rect;
-import java.io.File;
-import org.telegram.messenger.ImageReceiver;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewConfiguration;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class ro9 extends eo9 {
-    public final TL_iv.pageBlockVideo t0;
-    public final TLRPC.Document u0;
-    public final TLRPC.PhotoSize v0;
-    public final TLRPC.TL_photoStrippedSize w0;
-    public final boolean x0;
-    public final boolean y0;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class ro9 extends View implements drb {
+    public boolean E;
+    public ba9 F;
+    public final int a;
+    public ysb b;
+    public a87 c;
+    public TL_iv.RichMessage d;
+    public zp9 e;
+    public int f;
+    public int h;
+    public int n;
+    public int r;
+    public boolean s;
+    public erb w;
+    public int x;
+    public int y;
 
-    public ro9(wo9 wo9Var, Rect rect, int i, TL_iv.pageBlockVideo pageblockvideo, boolean z) {
-        super(wo9Var, rect, i, z);
-        int i2;
-        int i3;
-        int i4;
-        this.t0 = pageblockvideo;
-        TLRPC.Document s = wo9Var.s(pageblockvideo.video_id);
-        this.u0 = s;
-        boolean J4 = a77.J4(s);
-        this.y0 = J4;
-        int i5 = 0;
-        this.x0 = J4 || a77.s3(s, false);
-        int i6 = 100;
-        if (s != null) {
-            this.v0 = zc4.x(s.thumbs, lq7.q5, false, null, true);
-            this.w0 = zc4.R(s.thumbs);
-            while (true) {
-                if (i5 >= this.u0.attributes.size()) {
-                    i2 = 100;
-                    i3 = 100;
-                    break;
-                }
-                TLRPC.DocumentAttribute documentAttribute = this.u0.attributes.get(i5);
-                if (documentAttribute instanceof TLRPC.TL_documentAttributeVideo) {
-                    i3 = documentAttribute.w;
-                    i2 = documentAttribute.h;
-                    break;
-                }
-                i5++;
+    public ro9(int i, ysb ysbVar, Context context) {
+        super(context);
+        this.x = -1;
+        this.y = -1;
+        this.E = true;
+        this.a = i;
+        this.b = ysbVar;
+        nr7.i(this);
+    }
+
+    @Override // drb
+    public final void k(ArrayList arrayList) {
+        if (this.e != null) {
+            int i = this.f;
+            int i2 = this.h;
+            for (int i3 = 0; i3 < this.e.n.size(); i3++) {
+                arrayList.add(new eq9((orb) this.e.n.get(i3), i, i2, (byte) 3));
             }
-            if (i3 <= 0 || i2 <= 0) {
-                TLRPC.PhotoSize photoSize = this.v0;
-                if (photoSize != null) {
-                    int i7 = photoSize.w;
-                    i6 = photoSize.h;
-                    i4 = i7;
-                } else {
-                    i4 = 100;
-                }
-                int i8 = i6;
-                i6 = i4;
-                i2 = i8;
-            } else {
-                i6 = i3;
+        }
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        zp9 zp9Var = this.e;
+        if (zp9Var != null) {
+            zp9Var.b(this);
+            this.e.a0(0);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        zp9 zp9Var = this.e;
+        if (zp9Var != null) {
+            zp9Var.f(this);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.e != null) {
+            float height = (getHeight() - this.h) - this.r;
+            boolean z = this.e.t() > (getHeight() - this.h) - this.r;
+            canvas.save();
+            if (z) {
+                canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), nr7.d4, 31);
             }
+            canvas.translate(this.f, this.h);
+            zp9 zp9Var = this.e;
+            zp9Var.R(this.f, Math.max(0, (getWidth() - this.e.C) - this.f));
+            zp9Var.w.linkColor = ctb.v0(zp9Var.D() ? ctb.Yc : ctb.Xc, zp9Var.D);
+            zp9Var.h(canvas, null, height > 0.0f, 0.0f, height);
+            if (this.e.B()) {
+                this.e.i(canvas, null);
+            }
+            if (z) {
+                canvas.translate(-this.f, -this.h);
+                canvas.save();
+                RectF rectF = gl.P;
+                rectF.set(0.0f, getHeight() - gl.M(24.0f), getWidth(), getHeight());
+                this.e.z.s(canvas, rectF, 3, 1.0f);
+                canvas.restore();
+                canvas.restore();
+            }
+            canvas.restore();
+            erb erbVar = this.w;
+            if (erbVar == null || !erbVar.w()) {
+                return;
+            }
+            int i = this.f;
+            int i2 = this.h;
+            for (int i3 = 0; i3 < this.e.n.size(); i3++) {
+                orb orbVar = (orb) this.e.n.get(i3);
+                canvas.save();
+                canvas.translate(orbVar.getX() + i, orbVar.getY() + i2);
+                this.w.Y(canvas, this, i3);
+                canvas.restore();
+            }
+        }
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        TL_iv.RichMessage richMessage;
+        int size = View.MeasureSpec.getSize(i);
+        int i3 = (size - this.f) - this.n;
+        if (i3 <= 0 || (richMessage = this.d) == null) {
+            this.e = null;
         } else {
-            this.v0 = null;
-            this.w0 = null;
-            i2 = 100;
-        }
-        int i9 = this.c;
-        int max = (int) ((i9 / Math.max(1, i6)) * i2);
-        Point point = hl.q;
-        int max2 = (int) (Math.max(point.x, point.y) * 0.55f);
-        if (max > max2) {
-            i9 = (int) ((max2 / Math.max(1, i2)) * i6);
-            max = max2;
-        }
-        this.e0 = i9;
-        this.f0 = max;
-        n0();
-    }
-
-    @Override // eo9
-    public final boolean j0() {
-        if (this.y0) {
-            boolean z = qia.a;
-            return oa6.e(1024);
-        }
-        boolean z2 = qia.a;
-        return oa6.e(2048);
-    }
-
-    @Override // eo9
-    public final void k0(boolean z) {
-        TLRPC.Document document = this.u0;
-        if (document == null) {
-            return;
-        }
-        TLRPC.TL_photoStrippedSize tL_photoStrippedSize = this.w0;
-        mp5 c = tL_photoStrippedSize != null ? mp5.c(tL_photoStrippedSize, document) : null;
-        TLRPC.PhotoSize photoSize = this.v0;
-        mp5 c2 = photoSize != null ? mp5.c(photoSize, document) : null;
-        ImageReceiver imageReceiver = this.a0;
-        wo9 wo9Var = this.a;
-        if (!z || !this.x0 || (!j0() && !this.o0)) {
-            imageReceiver.Y(null, null, c2, null, c, "b1", null, document.size, "mp4", wo9Var.b, 1);
-            return;
-        }
-        imageReceiver.u0 = true;
-        imageReceiver.M(1);
-        imageReceiver.Y(mp5.b(document), "g", c2, null, c, "b1", null, document.size, "mp4", wo9Var.b, 1);
-    }
-
-    @Override // eo9
-    public final boolean l0() {
-        TLRPC.Document document = this.u0;
-        if (document == null) {
-            return false;
-        }
-        if (this.x0) {
-            return j0() && yq3.q(this.a.a).c(4, document.size);
-        }
-        return true;
-    }
-
-    @Override // eo9
-    public final boolean m0() {
-        TLRPC.Document document = this.u0;
-        if (document != null) {
-            wo9 wo9Var = this.a;
-            zc4.H(wo9Var.a);
-            File J = zc4.J(document);
-            zc4.H(wo9Var.a);
-            File K = zc4.K(document, null, true, true);
-            if ((J == null || !J.exists()) && (K == null || !K.exists())) {
-                return false;
+            zp9 zp9Var = this.e;
+            if (zp9Var == null || zp9Var.K(richMessage, i3)) {
+                zp9 zp9Var2 = this.e;
+                if (zp9Var2 != null) {
+                    zp9Var2.f(this);
+                }
+                zp9 zp9Var3 = new zp9(this.c, i3, (zp9) null);
+                this.e = zp9Var3;
+                zp9Var3.O = this.s;
+                zp9Var3.D = this.b;
+                zp9Var3.v = true;
+                zp9Var3.c(null, null);
+                if (isAttachedToWindow()) {
+                    this.e.b(this);
+                    this.e.a0(0);
+                }
             }
         }
-        return true;
+        zp9 zp9Var4 = this.e;
+        int t = (zp9Var4 != null ? zp9Var4.t() : 0) + this.h + this.r;
+        int i4 = this.y;
+        if (i4 > 0 && t > i4) {
+            t = i4;
+        }
+        int i5 = this.x;
+        if (i5 > 0 && t < i5) {
+            t = i5;
+        }
+        int mode = View.MeasureSpec.getMode(i2);
+        if (mode == Integer.MIN_VALUE) {
+            t = Math.min(t, View.MeasureSpec.getSize(i2));
+        } else if (mode == 1073741824) {
+            t = View.MeasureSpec.getSize(i2);
+        }
+        setMeasuredDimension(size, t);
     }
 
-    @Override // eo9
-    public final TL_iv.PageBlock o0() {
-        return this.t0;
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        Runnable runnable;
+        if (!this.E) {
+            return super.onTouchEvent(motionEvent);
+        }
+        if (this.w != null) {
+            int action = motionEvent.getAction();
+            if (action == 0) {
+                this.w.j0(this, (int) motionEvent.getX(), (int) motionEvent.getY());
+                ba9 ba9Var = this.F;
+                if (ba9Var == null) {
+                    ba9Var = new ba9(this, (byte) 12);
+                    this.F = ba9Var;
+                }
+                removeCallbacks(ba9Var);
+                postDelayed(this.F, ViewConfiguration.getLongPressTimeout());
+            } else if ((action == 1 || action == 2 || action == 3) && (runnable = this.F) != null) {
+                removeCallbacks(runnable);
+            }
+        }
+        if (this.e != null) {
+            motionEvent.offsetLocation(-this.f, -this.h);
+            boolean L = this.e.L(motionEvent);
+            motionEvent.offsetLocation(this.f, this.h);
+            if (L) {
+                return true;
+            }
+        }
+        return super.onTouchEvent(motionEvent);
     }
 
-    @Override // eo9
-    public final String p0() {
-        return zc4.s(null, this.u0);
+    public void set(TL_iv.RichMessage richMessage) {
+        if (this.d == richMessage) {
+            return;
+        }
+        this.d = richMessage;
+        a87 a87Var = this.c;
+        if (a87Var == null) {
+            TLRPC.TL_message tL_message = new TLRPC.TL_message();
+            tL_message.out = true;
+            a87 a87Var2 = new a87(this.a, tL_message, false, false);
+            this.c = a87Var2;
+            a87Var = a87Var2;
+        }
+        a87Var.k.rich_message = richMessage;
+        zp9 zp9Var = this.e;
+        if (zp9Var != null) {
+            zp9Var.f(this);
+        }
+        this.e = null;
+        requestLayout();
+        invalidate();
     }
 
-    @Override // eo9
-    public final boolean q0() {
-        return this.x0;
+    public void setAllowActions(boolean z) {
+        this.E = z;
     }
 
-    @Override // eo9
-    public final boolean r0() {
-        return this.y0;
+    public void setMaxHeight(int i) {
+        this.y = i;
     }
 
-    @Override // eo9
-    public final boolean s0() {
-        TL_iv.pageBlockVideo pageblockvideo = this.t0;
-        return pageblockvideo != null && pageblockvideo.spoiler;
+    public void setMinHeight(int i) {
+        this.x = i;
+    }
+
+    @Override // android.view.View
+    public final void setPadding(int i, int i2, int i3, int i4) {
+        if (this.f == i && this.h == i2 && this.n == i3 && this.r == i4) {
+            return;
+        }
+        this.f = i;
+        this.h = i2;
+        this.n = i3;
+        this.r = i4;
+        requestLayout();
+        invalidate();
+    }
+
+    public void setResourcesProvider(ysb ysbVar) {
+        this.b = ysbVar;
+        zp9 zp9Var = this.e;
+        if (zp9Var != null) {
+            zp9Var.D = ysbVar;
+        }
+    }
+
+    public void setTextSelectionHelper(erb erbVar) {
+        this.w = erbVar;
+    }
+
+    public void setTranslationLoading(boolean z) {
+        this.s = z;
+        zp9 zp9Var = this.e;
+        if (zp9Var != null) {
+            zp9Var.O = z;
+        }
+        invalidate();
     }
 }

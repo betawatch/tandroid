@@ -1,40 +1,29 @@
 // default package
 
-import android.util.Log;
-import java.util.concurrent.atomic.AtomicReference;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
 public final class kz2 {
-    public static final jfe c = new jfe();
-    public final dx7 a;
-    public final AtomicReference b = new AtomicReference(null);
+    public String a;
+    public String b;
+    public String c;
+    public String d;
 
-    public kz2(dx7 dx7Var) {
-        this.a = dx7Var;
-        dx7Var.a(new hu2(this, (byte) 2));
-    }
-
-    public final jfe a() {
-        kz2 kz2Var = (kz2) this.b.get();
-        return kz2Var == null ? c : kz2Var.a();
-    }
-
-    public final boolean b() {
-        kz2 kz2Var = (kz2) this.b.get();
-        return kz2Var != null && kz2Var.b();
-    }
-
-    public final boolean c() {
-        kz2 kz2Var = (kz2) this.b.get();
-        return kz2Var != null && kz2Var.c();
-    }
-
-    public final void d(String str, long j, oa0 oa0Var) {
-        String i = b00.i("Deferring native open session: ", str);
-        if (Log.isLoggable("FirebaseCrashlytics", 2)) {
-            Log.v("FirebaseCrashlytics", i, null);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        this.a.a(new ps0((Object) str, j, (Object) oa0Var, (byte) 1));
+        if (obj != null && kz2.class == obj.getClass()) {
+            kz2 kz2Var = (kz2) obj;
+            if (Objects.equals(this.a, kz2Var.a) && Objects.equals(this.c, kz2Var.c)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a, this.c);
     }
 }

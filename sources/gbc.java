@@ -1,36 +1,104 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class gbc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nbc b;
-    public final /* synthetic */ byte[] c;
+import java.nio.ByteBuffer;
 
-    public /* synthetic */ gbc(nbc nbcVar, byte[] bArr, byte b) {
-        this.a = b;
-        this.b = nbcVar;
-        this.c = bArr;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class gbc extends of0 {
+    public int i;
+    public int j;
+    public boolean k;
+    public int l;
+    public byte[] m;
+    public int n;
+    public long o;
+
+    @Override // of0, z20
+    public final boolean a() {
+        return super.a() && this.n == 0;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte[] bArr = this.c;
-        nbc nbcVar = this.b;
-        switch (b) {
-            case 0:
-                nbcVar.r0(bArr);
-                break;
-            default:
-                nbcVar.A0();
-                nbcVar.W = bArr;
-                nbcVar.getMessagesController().v4(0L, "VALIDATE_PASSWORD");
-                nbc nbcVar2 = new nbc(9, nbcVar.V);
-                nbcVar2.I = nbcVar.I;
-                nbcVar2.H = nbcVar.H;
-                nbcVar.presentFragment(nbcVar2, true);
-                break;
+    @Override // of0, z20
+    public final ByteBuffer b() {
+        int i;
+        if (super.a() && (i = this.n) > 0) {
+            l(i).put(this.m, 0, this.n).flip();
+            this.n = 0;
         }
+        return super.b();
+    }
+
+    @Override // z20
+    public final void d(ByteBuffer byteBuffer) {
+        int position = byteBuffer.position();
+        int limit = byteBuffer.limit();
+        int i = limit - position;
+        if (i != 0) {
+            int min = Math.min(i, this.l);
+            this.o += min / this.b.d;
+            this.l -= min;
+            byteBuffer.position(position + min);
+            if (this.l > 0) {
+                return;
+            }
+            int i2 = i - min;
+            int length = (this.n + i2) - this.m.length;
+            ByteBuffer l = l(length);
+            int i3 = jhc.i(length, 0, this.n);
+            l.put(this.m, 0, i3);
+            int i4 = jhc.i(length - i3, 0, i2);
+            byteBuffer.limit(byteBuffer.position() + i4);
+            l.put(byteBuffer);
+            byteBuffer.limit(limit);
+            int i5 = i2 - i4;
+            int i6 = this.n - i3;
+            this.n = i6;
+            byte[] bArr = this.m;
+            System.arraycopy(bArr, i3, bArr, 0, i6);
+            byteBuffer.get(this.m, this.n, i5);
+            this.n += i5;
+            l.flip();
+        }
+    }
+
+    @Override // of0, z20
+    public final long g(long j) {
+        return Math.max(0L, j - jhc.Z(this.b.a, this.j + this.i));
+    }
+
+    @Override // of0
+    public final v20 h(v20 v20Var) {
+        if (!jhc.N(v20Var.c)) {
+            throw new y20(v20Var);
+        }
+        this.k = true;
+        return (this.i == 0 && this.j == 0) ? v20.e : v20Var;
+    }
+
+    @Override // of0
+    public final void i() {
+        if (this.k) {
+            this.k = false;
+            int i = this.j;
+            int i2 = this.b.d;
+            this.m = new byte[i * i2];
+            this.l = this.i * i2;
+        }
+        this.n = 0;
+    }
+
+    @Override // of0
+    public final void j() {
+        if (this.k) {
+            if (this.n > 0) {
+                this.o += r0 / this.b.d;
+            }
+            this.n = 0;
+        }
+    }
+
+    @Override // of0
+    public final void k() {
+        this.m = jhc.b;
     }
 }

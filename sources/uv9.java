@@ -1,141 +1,66 @@
 // default package
 
-import android.database.Cursor;
-import android.database.sqlite.SQLiteDatabase;
-import android.database.sqlite.SQLiteDatabaseLockedException;
-import android.os.SystemClock;
-import android.util.Base64;
-import j$.util.Objects;
-import java.io.Closeable;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Iterator;
+import android.graphics.Canvas;
+import android.graphics.RecordingCanvas;
+import android.graphics.RenderEffect;
+import android.graphics.RenderNode;
+import android.graphics.Shader;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class uv9 implements Closeable {
-    public static final z34 f = new z34("proto");
-    public final yx9 a;
-    public final yj2 b;
-    public final yj2 c;
-    public final s90 d;
-    public final j09 e;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class uv9 implements c25, vl0 {
+    public final RenderNode a;
+    public final fg9 b;
+    public boolean c;
 
-    public uv9(yj2 yj2Var, yj2 yj2Var2, s90 s90Var, yx9 yx9Var, j09 j09Var) {
-        this.a = yx9Var;
-        this.b = yj2Var;
-        this.c = yj2Var2;
-        this.d = s90Var;
-        this.e = j09Var;
+    public uv9(fg9 fg9Var) {
+        RenderNode renderNode = new RenderNode("rtmpStreamGlass");
+        this.a = renderNode;
+        this.b = fg9Var;
+        float max = Math.max(0.0f, ((((gl.O(9.0f) * 0.57735f) + 0.5f) / 5.0f) - 0.5f) / 0.57735f);
+        renderNode.setRenderEffect(RenderEffect.createBlurEffect(max, max, Shader.TileMode.CLAMP));
+        renderNode.setPivotX(0.0f);
+        renderNode.setPivotY(0.0f);
+        renderNode.setScaleX(5.0f);
+        renderNode.setScaleY(5.0f);
     }
 
-    public static Long b(SQLiteDatabase sQLiteDatabase, ta0 ta0Var) {
-        StringBuilder sb = new StringBuilder("backend_name = ? and priority = ?");
-        ArrayList arrayList = new ArrayList(Arrays.asList(ta0Var.a, String.valueOf(dq8.a(ta0Var.c))));
-        byte[] bArr = ta0Var.b;
-        if (bArr != null) {
-            sb.append(" and extras = ?");
-            arrayList.add(Base64.encodeToString(bArr, 0));
+    public final void a(int i, int i2) {
+        if (this.c || i <= 0 || i2 <= 0 || !k15.f().a) {
+            return;
+        }
+        int i3 = (i + 4) / 5;
+        int i4 = (i2 + 4) / 5;
+        this.a.setPosition(0, 0, i3, i4);
+        this.c = true;
+        RecordingCanvas beginRecording = this.a.beginRecording(i3, i4);
+        try {
+            beginRecording.scale(0.2f, 0.2f);
+            this.b.m(beginRecording);
+        } finally {
+            this.a.endRecording();
+            this.c = false;
+        }
+    }
+
+    @Override // vl0
+    public final ul0 b() {
+        return new tv9(this);
+    }
+
+    @Override // c25
+    public final void e(float f, float f2, float f3, float f4, Canvas canvas) {
+        canvas.save();
+        canvas.clipRect(f, f2, f3, f4);
+        if (k15.f().a && canvas.isHardwareAccelerated()) {
+            canvas.drawRenderNode(this.a);
         } else {
-            sb.append(" and extras is null");
+            canvas.drawColor(-14933463);
         }
-        Cursor query = sQLiteDatabase.query("transport_contexts", new String[]{"_id"}, sb.toString(), (String[]) arrayList.toArray(new String[0]), null, null, null);
-        try {
-            return !query.moveToNext() ? null : Long.valueOf(query.getLong(0));
-        } finally {
-            query.close();
-        }
+        canvas.restore();
     }
 
-    public static String g(Iterable iterable) {
-        StringBuilder sb = new StringBuilder("(");
-        Iterator it = iterable.iterator();
-        while (it.hasNext()) {
-            sb.append(((ga0) it.next()).a);
-            if (it.hasNext()) {
-                sb.append(',');
-            }
-        }
-        sb.append(')');
-        return sb.toString();
-    }
-
-    public static Object h(Cursor cursor, sv9 sv9Var) {
-        try {
-            return sv9Var.apply(cursor);
-        } finally {
-            cursor.close();
-        }
-    }
-
-    public final SQLiteDatabase a() {
-        yx9 yx9Var = this.a;
-        Objects.requireNonNull(yx9Var);
-        yj2 yj2Var = this.c;
-        long e = yj2Var.e();
-        while (true) {
-            try {
-                return yx9Var.getWritableDatabase();
-            } catch (SQLiteDatabaseLockedException e2) {
-                if (yj2Var.e() >= this.d.c + e) {
-                    throw new okb("Timed out while trying to open db.", e2);
-                }
-                SystemClock.sleep(50L);
-            }
-        }
-    }
-
-    public final Object c(sv9 sv9Var) {
-        SQLiteDatabase a = a();
-        a.beginTransaction();
-        try {
-            Object apply = sv9Var.apply(a);
-            a.setTransactionSuccessful();
-            return apply;
-        } finally {
-            a.endTransaction();
-        }
-    }
-
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-        this.a.close();
-    }
-
-    public final ArrayList d(SQLiteDatabase sQLiteDatabase, ta0 ta0Var, int i) {
-        ArrayList arrayList = new ArrayList();
-        Long b = b(sQLiteDatabase, ta0Var);
-        if (b == null) {
-            return arrayList;
-        }
-        h(sQLiteDatabase.query("events", new String[]{"_id", "transport_name", "timestamp_ms", "uptime_ms", "payload_encoding", "payload", "code", "inline", "product_id", "pseudonymous_id", "experiment_ids_clear_blob", "experiment_ids_encrypted_blob"}, "context_id = ?", new String[]{b.toString()}, null, null, null, String.valueOf(i)), new u78((Object) this, (Object) arrayList, (Object) ta0Var, (byte) 9));
-        return arrayList;
-    }
-
-    public final void e(long j, lg6 lg6Var, String str) {
-        c(new ps0((Object) str, (Object) lg6Var, j, (byte) 8));
-    }
-
-    public final Object f(pkb pkbVar) {
-        SQLiteDatabase a = a();
-        yj2 yj2Var = this.c;
-        long e = yj2Var.e();
-        while (true) {
-            try {
-                a.beginTransaction();
-                try {
-                    Object n = pkbVar.n();
-                    a.setTransactionSuccessful();
-                    return n;
-                } finally {
-                    a.endTransaction();
-                }
-            } catch (SQLiteDatabaseLockedException e2) {
-                if (yj2Var.e() >= this.d.c + e) {
-                    throw new okb("Timed out while trying to acquire the lock.", e2);
-                }
-                SystemClock.sleep(50L);
-            }
-        }
+    @Override // vl0
+    public final void c(ul0 ul0Var) {
     }
 }

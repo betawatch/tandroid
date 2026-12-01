@@ -1,197 +1,418 @@
 // default package
 
-import android.graphics.Bitmap;
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.Utilities;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.Region;
+import android.text.Layout;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.text.style.CharacterStyle;
+import android.text.style.ClickableSpan;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import android.view.ViewConfiguration;
+import android.widget.TextView;
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
+import java.util.ArrayList;
+import java.util.Stack;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public abstract class rua {
-    public static final float[][] a;
-    public static final b6c b;
+public class rua extends TextView implements mrb {
+    public static Field S;
+    public static Class T;
+    public static Method U;
+    public final ysb E;
+    public CharacterStyle F;
+    public s96 G;
+    public s96 H;
+    public u96 I;
+    public PorterDuffColorFilter J;
+    public final boolean K;
+    public boolean L;
+    public boolean M;
+    public boolean N;
+    public Layout O;
+    public int P;
+    public boolean Q;
+    public Object R;
+    public final yk0 a;
+    public final ArrayList b;
+    public final Stack c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public int h;
+    private Path n;
+    public boolean r;
+    public byte s;
+    public cm w;
+    public boolean x;
+    public final q96 y;
 
-    static {
-        float[][] fArr = {new float[]{83.33f, 24.0f, 27.33f, 0.22f, 68.66f, 75.33f, 25.33f, 0.21f, 0.0f, 86.0f, 25.33f, 0.12f, -68.66f, 75.33f, 25.33f, 0.21f, -82.66f, 13.66f, 27.33f, 0.22f, -80.0f, -33.33f, 20.0f, 0.24f, -46.5f, -63.16f, 27.0f, 0.21f, 1.0f, -82.66f, 20.0f, 0.15f, 46.5f, -63.16f, 27.0f, 0.21f, 80.0f, -33.33f, 19.33f, 0.24f, 115.66f, -63.0f, 20.0f, 0.15f, 134.0f, -10.66f, 20.0f, 0.18f, 118.66f, 55.66f, 20.0f, 0.15f, 124.33f, 98.33f, 20.0f, 0.11f, -128.0f, 98.33f, 20.0f, 0.11f, -108.0f, 55.66f, 20.0f, 0.15f, -123.33f, -10.66f, 20.0f, 0.18f, -116.0f, -63.33f, 20.0f, 0.15f}, new float[]{27.33f, -57.66f, 20.0f, 0.12f, 59.0f, -32.0f, 19.33f, 0.22f, 77.0f, 4.33f, 22.66f, 0.2f, 100.0f, 40.33f, 18.0f, 0.12f, 58.66f, 59.0f, 20.0f, 0.18f, 73.33f, 100.33f, 22.66f, 0.15f, 75.0f, 155.0f, 22.0f, 0.11f, -27.33f, -57.33f, 20.0f, 0.12f, -59.0f, -32.33f, 19.33f, 0.2f, -77.0f, 4.66f, 23.33f, 0.2f, -98.66f, 41.0f, 18.66f, 0.12f, -58.0f, 59.33f, 19.33f, 0.18f, -73.33f, 100.0f, 22.0f, 0.15f, -75.66f, 155.0f, 22.0f, 0.11f}, new float[]{-0.83f, -52.16f, 12.33f, 0.2f, 26.66f, -40.33f, 16.0f, 0.2f, 44.16f, -20.5f, 12.33f, 0.2f, 53.0f, 7.33f, 16.0f, 0.2f, 31.0f, 23.66f, 14.66f, 0.2f, 0.0f, 32.0f, 13.33f, 0.2f, -29.0f, 23.66f, 14.0f, 0.2f, -53.0f, 7.33f, 16.0f, 0.2f, -44.5f, -20.16f, 12.33f, 0.2f, -27.33f, -40.33f, 16.0f, 0.2f, 43.66f, 50.0f, 14.66f, 0.2f, -41.66f, 48.0f, 14.66f, 0.2f}, new float[]{-0.16f, -103.5f, 20.33f, 0.15f, 39.66f, -77.33f, 26.66f, 0.15f, 70.66f, -46.33f, 21.33f, 0.15f, 84.5f, -3.83f, 29.66f, 0.15f, 65.33f, 56.33f, 24.66f, 0.15f, 0.0f, 67.66f, 24.66f, 0.15f, -65.66f, 56.66f, 24.66f, 0.15f, -85.0f, -4.0f, 29.33f, 0.15f, -70.66f, -46.33f, 21.33f, 0.15f, -40.33f, -77.66f, 26.66f, 0.15f, 62.66f, -109.66f, 21.33f, 0.11f, 103.166f, -67.5f, 20.33f, 0.11f, 110.33f, 37.66f, 20.66f, 0.11f, 94.166f, 91.16f, 20.33f, 0.11f, 38.83f, 91.16f, 20.33f, 0.11f, 0.0f, 112.5f, 20.33f, 0.11f, -38.83f, 91.16f, 20.33f, 0.11f, -94.166f, 91.16f, 20.33f, 0.11f, -110.33f, 37.66f, 20.66f, 0.11f, -103.166f, -67.5f, 20.33f, 0.11f, -62.66f, -109.66f, 21.33f, 0.11f}};
-        a = fArr;
-        short s = 0;
-        for (float[] fArr2 : fArr) {
-            s = (short) Math.max((int) s, fArr2.length / 4);
-        }
-        b = new b6c(s);
+    public rua(ysb ysbVar, Context context, boolean z) {
+        super(context);
+        ArrayList arrayList = new ArrayList();
+        this.b = arrayList;
+        this.c = new Stack();
+        this.n = new Path();
+        this.r = true;
+        this.s = (byte) 0;
+        this.x = true;
+        this.K = true;
+        this.O = null;
+        this.y = new q96(this);
+        this.E = ysbVar;
+        this.a = new yk0(this, arrayList, new f51((byte) 14, this, z));
     }
 
-    public static void a(Canvas canvas, int i, Drawable drawable, float f, float f2, float f3, float f4) {
-        if (f3 <= 0.0f) {
+    public ClickableSpan a(int i, int i2) {
+        Layout layout = getLayout();
+        if (layout == null) {
+            return null;
+        }
+        int paddingLeft = i - getPaddingLeft();
+        int paddingTop = i2 - getPaddingTop();
+        int lineForVertical = layout.getLineForVertical(paddingTop);
+        float f = paddingLeft;
+        int offsetForHorizontal = layout.getOffsetForHorizontal(lineForVertical, f);
+        float lineLeft = layout.getLineLeft(lineForVertical);
+        if (lineLeft <= f && layout.getLineWidth(lineForVertical) + lineLeft >= f && paddingTop >= 0 && paddingTop <= layout.getHeight()) {
+            ClickableSpan[] clickableSpanArr = (ClickableSpan[]) new SpannableString(layout.getText()).getSpans(offsetForHorizontal, offsetForHorizontal, ClickableSpan.class);
+            if (clickableSpanArr.length != 0 && !gl.B1()) {
+                return clickableSpanArr[0];
+            }
+        }
+        return null;
+    }
+
+    public final void b() {
+        rua ruaVar;
+        ArrayList arrayList = this.b;
+        if (arrayList == null) {
             return;
         }
-        int i2 = 0;
-        while (true) {
-            float[] fArr = a[i];
-            if (i2 >= fArr.length) {
-                return;
-            }
-            float f5 = fArr[i2];
-            float f6 = fArr[i2 + 1];
-            float f7 = fArr[i2 + 2];
-            float f8 = fArr[i2 + 3];
-            if (f < f2 && i == 0) {
-                f6 = f5;
-                f5 = f6;
-            }
-            float f9 = f5 * f4;
-            float f10 = f6 * f4;
-            float f11 = f7 * f4;
-            drawable.setBounds((int) (hl.M(f9) - (hl.M(f11) / 2.0f)), (int) (hl.M(f10) - (hl.M(f11) / 2.0f)), (int) ((hl.M(f11) / 2.0f) + hl.M(f9)), (int) ((hl.M(f11) / 2.0f) + hl.M(f10)));
-            drawable.setAlpha((int) Utilities.i(f3 * 255.0f * f8, 255.0f, 0.0f));
-            drawable.draw(canvas);
-            i2 += 4;
-        }
-    }
-
-    public static void b(Canvas canvas, int i, Paint paint, Bitmap bitmap, float f, float f2, float f3) {
-        b6c b6cVar;
-        if (f3 <= 0.0f) {
+        Stack stack = this.c;
+        stack.addAll(arrayList);
+        arrayList.clear();
+        if (this.d) {
+            invalidate();
             return;
         }
-        float width = bitmap.getWidth();
-        float height = bitmap.getHeight();
-        int i2 = 0;
-        int i3 = 0;
-        while (true) {
-            b6cVar = b;
-            if (i3 >= b6cVar.b) {
-                break;
+        if (getLayout() == null || !(getText() instanceof Spanned)) {
+            ruaVar = this;
+        } else {
+            short s = lua.A;
+            int measuredWidth = getMeasuredWidth();
+            Layout layout = getLayout();
+            if (measuredWidth <= 0) {
+                measuredWidth = -2;
             }
-            b6c.d((float[]) b6cVar.d, i3, 0.0f, 0.0f, width, height);
-            i3++;
+            int i = measuredWidth;
+            ruaVar = this;
+            lua.a(ruaVar, layout, 0, i, (Spanned) getText(), stack, arrayList, null);
         }
-        while (true) {
-            float[] fArr = a[i];
-            if (i2 >= fArr.length) {
-                t4.b(canvas, b6cVar, fArr.length / 4, paint);
-                return;
-            }
-            float f4 = fArr[i2];
-            float f5 = fArr[i2 + 1];
-            float f6 = fArr[i2 + 2];
-            float f7 = fArr[i2 + 3];
-            if (f < f2 && i == 0) {
-                f5 = f4;
-                f4 = f5;
-            }
-            float f8 = f4 * 1.0f;
-            float f9 = f5 * 1.0f;
-            float f10 = f6 * 1.0f;
-            int i4 = i2 / 4;
-            b6c.d((float[]) b6cVar.c, i4, hl.M(f8) - (hl.M(f10) / 2.0f), hl.M(f9) - (hl.M(f10) / 2.0f), (hl.M(f10) / 2.0f) + hl.M(f8), (hl.M(f10) / 2.0f) + hl.M(f9));
-            b6cVar.s(i4, fn2.o(-1, (int) (255.0f * f3 * f7)));
-            i2 += 4;
+        ruaVar.invalidate();
+    }
+
+    public final void c(float f, float f2) {
+        this.e = false;
+        ArrayList arrayList = this.b;
+        if (arrayList.isEmpty()) {
+            this.d = true;
+            b();
+            return;
+        }
+        this.f = true;
+        int i = this.h + 1;
+        this.h = i;
+        ((lua) arrayList.get(0)).q = new qua(this, i, (byte) 0);
+        float hypot = (float) Math.hypot(getWidth(), getHeight());
+        int size = arrayList.size();
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            ((lua) obj).k(f, f2, hypot, false);
         }
     }
 
-    public static void c(Canvas canvas, ul ulVar, int i, float f, float f2, RectF rectF, float f3) {
-        float f4;
-        float f5;
-        float f6;
-        float f7 = f2;
-        if (f7 > 0.0f) {
-            float l = Utilities.l(((f7 >= 0.85f ? 1.0f : f7 / 0.85f) - 0.2f) / 0.8f);
-            float f8 = rectF.left;
-            float f9 = rectF.top;
-            float width = rectF.width();
-            float height = rectF.height();
-            float f10 = (width / 2.0f) + f8;
-            float f11 = (height / 2.0f) + f9;
-            float O = hl.O(96.0f);
-            float min = Math.min(f8, (i - O) / 2.0f);
-            float f12 = dp1.f(f, O, 2.0f, f9);
-            float max = Math.max(width, O);
-            float max2 = Math.max(height, O);
-            float f13 = max / 2.0f;
-            float f14 = min + f13;
-            float f15 = max2 / 2.0f;
-            float f16 = f12 + f15;
-            float O2 = hl.O(24.0f);
-            float O3 = hl.O(16.0f);
-            float O4 = hl.O(12.0f);
-            float O5 = hl.O(8.0f);
-            float f17 = O2 * 2.0f;
-            float f18 = f17 * 2.0f;
-            float f19 = (f17 + f13) * (-0.5f);
-            float f20 = (O3 + f15) * (-0.9396926f);
-            float f21 = f12 + max2;
-            float f22 = min - O3;
-            float f23 = max2 / 4.0f;
-            float f24 = (f16 - f23) - O5;
-            float f25 = min + max;
-            float f26 = f25 + O3;
-            float f27 = f16 + f23 + O5;
-            float f28 = min - f17;
-            float f29 = f25 + f17;
-            float f30 = f14 + f19;
-            float f31 = (f12 - f17) + O4;
-            float f32 = f14 - f19;
-            float f33 = (f21 + f17) - O4;
-            float f34 = f28 - O5;
-            float f35 = f16 + f20;
-            float f36 = f29 + O5;
-            float f37 = f16 - f20;
-            int i2 = 0;
-            float f38 = 1.0f;
-            float[] fArr = {f14, f12 - O2, 20.0f, f14, f21 + O2, 20.0f, f22, f24, 23.0f, f26, f24, 18.0f, f22, f27, 24.0f, f26 - hl.O(4.0f), f27, 24.0f, f28, f16, 19.0f, f29, f16, 19.0f, f30, f31, 17.0f, f32, f31, 17.0f, f30, f33, 20.0f, f32, f33, 20.0f, f34, f35, 20.0f, f36, f35, 19.0f, f34, f37, 21.0f, f36, f37, 18.0f, min - f18, f16, 19.0f, f25 + f18, f16, 19.0f};
-            float[] fArr2 = {0.02f, 0.42f, 0.0f, 0.32f, 0.0f, 0.4f, 0.0f, 0.4f, 0.0f, 0.4f, 0.0f, 0.4f, 0.14f, 0.6f, 0.16f, 0.64f, 0.14f, 0.7f, 0.14f, 0.9f, 0.2f, 0.75f, 0.2f, 0.85f, 0.09f, 0.45f, 0.09f, 0.45f, 0.09f, 0.45f, 0.11f, 0.45f, 0.14f, 0.75f, 0.2f, 0.8f};
-            int i3 = 0;
-            for (int i4 = 54; i3 < i4; i4 = 54) {
-                float f39 = fArr[i3];
-                float f40 = fArr[i3 + 1];
-                float O6 = hl.O(fArr[i3 + 2]) * 0.5f;
-                float f41 = fArr2[i2];
-                float f42 = fArr2[i2 + 1];
-                float f43 = f38 - l;
-                if (f43 < f41) {
-                    f4 = max2;
-                    f5 = f38;
-                } else {
-                    float l2 = f38 - Utilities.l((f43 - f41) / (f42 - f41));
-                    f4 = max2;
-                    f5 = l2;
+    public final void d(boolean z) {
+        int length = (getLayout() == null || getLayout().getText() == null) ? 0 : getLayout().getText().length();
+        if (!z && this.O == getLayout() && this.P == length) {
+            return;
+        }
+        this.w = gm.update(this.s, this, this.w, getLayout());
+        this.O = getLayout();
+        this.P = length;
+    }
+
+    @Override // android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        CharacterStyle characterStyle;
+        q96 q96Var = this.y;
+        if (q96Var != null) {
+            Layout layout = getLayout();
+            ClickableSpan a = a((int) motionEvent.getX(), (int) motionEvent.getY());
+            if (a != null && motionEvent.getAction() == 0) {
+                u96 u96Var = new u96(a, this.E, motionEvent.getX(), motionEvent.getY(), 0);
+                u96Var.d(ctb.v0(ctb.Ce, this.E));
+                this.I = u96Var;
+                q96Var.a(u96Var, null);
+                SpannableString spannableString = new SpannableString(layout.getText());
+                int spanStart = spannableString.getSpanStart(this.I.i);
+                int spanEnd = spannableString.getSpanEnd(this.I.i);
+                j96 b = this.I.b();
+                b.d(layout, spanStart, this.K ? 0.0f : getPaddingTop());
+                layout.getSelectionPath(spanStart, spanEnd, b);
+                gl.e3(new os9((Object) this, (Object) u96Var, (Object) a, (byte) 24), ViewConfiguration.getLongPressTimeout());
+                return true;
+            }
+            if (motionEvent.getAction() == 1) {
+                q96Var.e(true);
+                u96 u96Var2 = this.I;
+                if (u96Var2 != null && (characterStyle = u96Var2.i) == a) {
+                    s96 s96Var = this.G;
+                    if (s96Var != null) {
+                        s96Var.a((ClickableSpan) characterStyle);
+                    } else if (characterStyle != null) {
+                        ((ClickableSpan) characterStyle).onClick(this);
+                    }
+                    this.I = null;
+                    return true;
                 }
-                float[] fArr3 = fArr;
-                if (i3 == 18 || i3 == 19 || i3 == 6 || i3 == 7) {
-                    f5 = v43.i.getInterpolation(f5);
-                }
-                float f44 = l;
-                float f45 = f38;
-                float B = uv6.B(f45, f7, hl.M(12.0f), f40);
-                if (f5 < f45) {
-                    f39 = hl.S1(f10, f39, v43.i.getInterpolation(f5));
-                    B = hl.S1(f11, B, f5);
-                    O6 = hl.S1(hl.O(8.0f), O6, f5);
-                }
-                if (B > f21 + hl.M(8.0f)) {
-                    f38 = 1.0f;
-                    f6 = 1.0f - Utilities.l((((B - f12) - f4) - hl.M(8.0f)) / hl.M(56.0f));
-                } else {
-                    f38 = 1.0f;
-                    f6 = 1.0f;
-                }
-                float l3 = (f38 - Utilities.l(vxe.a(f14, f16, f39, B) / (max * 2.0f))) * f3 * 0.5f * f6;
-                if (f5 < f45) {
-                    l3 = hl.S1(0.0f, l3, f5);
-                }
-                ulVar.setBounds((int) (f39 - O6), (int) (B - O6), (int) (f39 + O6), (int) (B + O6));
-                ulVar.w = (int) (l3 * 255.0f);
-                ulVar.draw(canvas);
-                i3 += 3;
-                i2 += 2;
-                f7 = f2;
-                fArr = fArr3;
-                max2 = f4;
-                l = f44;
+                this.I = null;
+            }
+            if (motionEvent.getAction() == 3) {
+                q96Var.e(true);
+                this.I = null;
             }
         }
+        if (this.I != null || (this.r && ((GestureDetector) ((tq3) this.a.d).a).onTouchEvent(motionEvent))) {
+            return true;
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override // mrb
+    public Layout getStaticTextLayout() {
+        return getLayout();
+    }
+
+    @Override // android.view.View, lrb
+    public final void invalidate() {
+        if (!this.Q) {
+            this.Q = true;
+            try {
+                if (T == null) {
+                    Field declaredField = TextView.class.getDeclaredField("mEditor");
+                    S = declaredField;
+                    declaredField.setAccessible(true);
+                    Class<?> cls = Class.forName("android.widget.Editor");
+                    T = cls;
+                    try {
+                        Method declaredMethod = cls.getDeclaredMethod("invalidateTextDisplayList", null);
+                        U = declaredMethod;
+                        declaredMethod.setAccessible(true);
+                    } catch (Exception unused) {
+                    }
+                }
+            } catch (Throwable th) {
+                ae4.g(th, true);
+            }
+        }
+        super.invalidate();
+        if (isHardwareAccelerated()) {
+            try {
+                if (U != null) {
+                    Object obj = this.R;
+                    if (obj == null) {
+                        obj = S.get(this);
+                        this.R = obj;
+                    }
+                    if (obj != null) {
+                        U.invoke(obj, null);
+                    }
+                }
+            } catch (Exception unused2) {
+            }
+        }
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        d(true);
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public void onDraw(Canvas canvas) {
+        ArrayList arrayList;
+        Canvas canvas2;
+        int paddingLeft = getPaddingLeft();
+        int paddingTop = getPaddingTop();
+        canvas.save();
+        if (!this.L) {
+            canvas.translate(this.M ? 0.0f : paddingLeft, this.N ? 0.0f : paddingTop);
+        }
+        q96 q96Var = this.y;
+        if (q96Var != null && q96Var.g(canvas)) {
+            invalidate();
+        }
+        canvas.restore();
+        ArrayList arrayList2 = this.b;
+        if (arrayList2.isEmpty()) {
+            super.onDraw(canvas);
+        } else {
+            canvas.save();
+            this.n.rewind();
+            int size = arrayList2.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList2.get(i);
+                i++;
+                Rect bounds = ((lua) obj).getBounds();
+                this.n.addRect(bounds.left + paddingLeft, bounds.top + paddingTop, bounds.right + paddingLeft, bounds.bottom + paddingTop, Path.Direction.CW);
+            }
+            canvas.clipPath(this.n, Region.Op.DIFFERENCE);
+            zw3.n = this.x;
+            super.onDraw(canvas);
+            zw3.n = true;
+            canvas.restore();
+            if (((lua) arrayList2.get(0)).f()) {
+                canvas.save();
+                canvas.clipPath(this.n);
+                this.n.rewind();
+                ((lua) arrayList2.get(0)).e(this.n);
+                canvas.clipPath(this.n);
+                super.onDraw(canvas);
+                canvas.restore();
+            }
+        }
+        d(false);
+        if (this.w != null) {
+            canvas.save();
+            canvas.translate(paddingLeft, paddingTop);
+            gm.drawAnimatedEmojis(canvas, getLayout(), this.w, 0.0f, arrayList2, 0.0f, getHeight(), 0.0f, 1.0f, this.J);
+            arrayList = arrayList2;
+            canvas.restore();
+        } else {
+            arrayList = arrayList2;
+        }
+        if (arrayList.isEmpty()) {
+            return;
+        }
+        boolean z = ((lua) arrayList.get(0)).n != -1.0f;
+        if (z) {
+            canvas2 = canvas;
+            canvas2.saveLayer(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), null, 31);
+        } else {
+            canvas2 = canvas;
+            canvas2.save();
+        }
+        canvas2.translate(paddingLeft, gl.M(2.0f) + paddingTop);
+        int size2 = arrayList.size();
+        int i2 = 0;
+        while (i2 < size2) {
+            Object obj2 = arrayList.get(i2);
+            i2++;
+            lua luaVar = (lua) obj2;
+            luaVar.i(getPaint().getColor());
+            luaVar.draw(canvas2);
+        }
+        if (z) {
+            this.n.rewind();
+            ((lua) arrayList.get(0)).e(this.n);
+            canvas2.drawPath(this.n, ctb.Gm);
+        }
+        canvas2.restore();
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        b();
+        if (this.e) {
+            c((getWidth() / 2.0f) - getPaddingLeft(), ((getHeight() / 2.0f) - getPaddingTop()) + getScrollY());
+        }
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        b();
+    }
+
+    @Override // android.widget.TextView
+    public void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        super.onTextChanged(charSequence, i, i2, i3);
+        b();
+        d(true);
+    }
+
+    public void setDisablePaddingsOffset(boolean z) {
+        this.L = z;
+    }
+
+    public void setDisablePaddingsOffsetX(boolean z) {
+        this.M = z;
+    }
+
+    public void setDisablePaddingsOffsetY(boolean z) {
+        this.N = z;
+    }
+
+    public void setLoading(CharacterStyle characterStyle) {
+        if (this.F != characterStyle) {
+            q96 q96Var = this.y;
+            q96Var.f();
+            this.F = characterStyle;
+            be6 j = q96.j(getLayout(), characterStyle, getPaddingTop());
+            if (j != null) {
+                int v0 = ctb.v0(ctb.Ce, this.E);
+                j.g(ctb.p1(0.8f, v0), ctb.p1(1.3f, v0), ctb.p1(1.0f, v0), ctb.p1(4.0f, v0));
+                j.x.setStrokeWidth(gl.O(1.25f));
+                q96Var.b(j, null);
+            }
+        }
+    }
+
+    public void setOnLinkLongPressListener(s96 s96Var) {
+        this.H = s96Var;
+    }
+
+    public void setOnLinkPressListener(s96 s96Var) {
+        this.G = s96Var;
+    }
+
+    @Override // android.widget.TextView
+    public void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        this.h++;
+        this.e = false;
+        this.f = false;
+        this.d = false;
+        super.setText(charSequence, bufferType);
+    }
+
+    @Override // android.widget.TextView
+    public void setTextColor(int i) {
+        super.setTextColor(i);
+        this.J = new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN);
+    }
+
+    public void setUseAlphaForEmoji(boolean z) {
+        this.x = z;
+    }
+
+    public void setClearLinkOnLongPress(boolean z) {
+    }
+
+    public rua(Context context) {
+        this(null, context, true);
     }
 }

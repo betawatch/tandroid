@@ -1,23 +1,30 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.Context;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class u5f extends c4 {
-    public static final Parcelable.Creator<u5f> CREATOR = new i9f((byte) 3);
-    public final int a;
-
-    public u5f(int i) {
-        this.a = i;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public abstract class u5f {
+    public static t96 a(Context context, float f, int i, boolean z, ysb ysbVar) {
+        int i2 = ctb.Xc;
+        t96 t96Var = new t96(context, null);
+        t96Var.setTextSize(1, f);
+        aub.X(t96Var, i, ysbVar);
+        aub.G(t96Var, i2, ysbVar);
+        if (z) {
+            t96Var.setTypeface(gl.o());
+        }
+        return t96Var;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        u2f.s(parcel, r);
+    public static TextView b(Context context, float f, int i, boolean z, ysb ysbVar) {
+        TextView textView = new TextView(context);
+        textView.setTextSize(1, f);
+        aub.X(textView, i, ysbVar);
+        if (z) {
+            textView.setTypeface(gl.o());
+        }
+        return textView;
     }
 }

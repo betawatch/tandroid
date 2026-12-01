@@ -1,22 +1,33 @@
 // default package
 
-import java.io.FileDescriptor;
-import java.io.PrintWriter;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public interface fbd {
-    void a();
+public final class fbd extends bbd {
+    public final /* synthetic */ TaskCompletionSource h;
+    public final /* synthetic */ bbd n;
+    public final /* synthetic */ q9d r;
 
-    boolean b(cdd cddVar);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fbd(q9d q9dVar, TaskCompletionSource taskCompletionSource, TaskCompletionSource taskCompletionSource2, bbd bbdVar) {
+        super(taskCompletionSource);
+        this.h = taskCompletionSource2;
+        this.n = bbdVar;
+        this.r = q9dVar;
+    }
 
-    jg0 c(jg0 jg0Var);
-
-    void d();
-
-    void e(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr);
-
-    void f();
-
-    boolean g();
+    @Override // bbd
+    public final void b() {
+        synchronized (this.r.f) {
+            q9d q9dVar = this.r;
+            TaskCompletionSource taskCompletionSource = this.h;
+            q9dVar.e.add(taskCompletionSource);
+            taskCompletionSource.getTask().addOnCompleteListener(new whb(q9dVar, taskCompletionSource, false, (byte) 8));
+            if (this.r.l.getAndIncrement() > 0) {
+                this.r.b.b("Already connected to the service.", new Object[0]);
+            }
+            q9d.b(this.r, this.n);
+        }
+    }
 }

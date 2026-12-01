@@ -1,47 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import com.google.android.gms.tasks.Task;
+import java.util.concurrent.Executor;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class mxe extends jbe {
-    private static final mxe zzb;
-    private int zzd;
-    private hce zze = vje.e;
-    private String zzf = "";
-    private boolean zzg;
-
-    static {
-        mxe mxeVar = new mxe();
-        zzb = mxeVar;
-        jbe.k(mxe.class, mxeVar);
-    }
-
-    public static /* synthetic */ void n(mxe mxeVar, boolean z) {
-        mxeVar.zzd |= 2;
-        mxeVar.zzg = z;
-    }
-
-    public static mxe o() {
-        return zzb;
-    }
-
-    @Override // jbe
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new bke(zzb, "\u0004\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001\u001b\u0002ဈ\u0000\u0003ဇ\u0001", new Object[]{"zzd", "zze", cxe.class, "zzf", "zzg"});
-        }
-        if (i2 == 3) {
-            return new mxe();
-        }
-        if (i2 == 4) {
-            return new mwe(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
-        }
-        throw null;
+public abstract class mxe {
+    public static l26 a() {
+        k26 k26Var = (k26) vj7.c().a(k26.class);
+        nge ngeVar = k26Var.b;
+        ngeVar.getClass();
+        b8f b8fVar = k26Var.a;
+        l26 l26Var = new l26(ngeVar, b8fVar, (Executor) k26Var.c.a.get());
+        rda rdaVar = new rda();
+        rdaVar.c = l26Var.f;
+        mxd mxdVar = new mxd((byte) 7);
+        mxdVar.c = l26.e();
+        rdaVar.d = new qye(mxdVar);
+        px pxVar = new px(rdaVar, 1);
+        Task task = b8fVar.e;
+        nsb.c(1, new rd1(b8fVar, pxVar, rre.c, task.isSuccessful() ? (String) task.getResult() : y56.c.a(b8fVar.g), (byte) 3));
+        ((nge) l26Var.d.get()).b.incrementAndGet();
+        return l26Var;
     }
 }

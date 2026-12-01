@@ -1,15 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class llc {
-    public static final ed d = new ed(20, (byte) 12);
-    public int a;
-    public a49 b;
-    public a49 c;
+public final class llc extends i33 {
+    public final m28 b;
+    public final m28 c;
+    public int d;
+    public boolean e;
+    public boolean f;
+    public int g;
 
-    public static llc a() {
-        llc llcVar = (llc) d.V();
-        return llcVar == null ? new llc() : llcVar;
+    public llc(a7c a7cVar) {
+        super(a7cVar);
+        this.b = new m28(kld.a);
+        this.c = new m28(4);
     }
 }

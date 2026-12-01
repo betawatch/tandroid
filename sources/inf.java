@@ -1,6 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class inf {
+public final class inf {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final eod e;
+    public final String f;
+    public final Boolean g;
+    public final Boolean h;
+    public final Boolean i;
+    public final Integer j;
+    public final Integer k;
+
+    public /* synthetic */ inf(y2f y2fVar) {
+        this.a = y2fVar.a;
+        this.b = y2fVar.b;
+        this.c = y2fVar.c;
+        this.d = y2fVar.d;
+        this.e = (eod) y2fVar.k;
+        this.f = y2fVar.e;
+        this.g = y2fVar.f;
+        this.h = y2fVar.g;
+        this.i = y2fVar.h;
+        this.j = y2fVar.i;
+        this.k = y2fVar.j;
+    }
 }

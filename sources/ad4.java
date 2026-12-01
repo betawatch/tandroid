@@ -1,102 +1,65 @@
 // default package
 
-import java.util.ArrayList;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class ad4 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ bd4 b;
+    public final /* synthetic */ fd4 b;
+    public final /* synthetic */ boolean c;
 
-    public /* synthetic */ ad4(bd4 bd4Var, byte b) {
+    public /* synthetic */ ad4(fd4 fd4Var, boolean z, byte b) {
         this.a = b;
-        this.b = bd4Var;
+        this.b = fd4Var;
+        this.c = z;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:25:0x0066, code lost:
-    
-        if (r6 < r8) goto L28;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:30:0x008f  */
-    /* JADX WARN: Removed duplicated region for block: B:83:0x0111 A[LOOP:1: B:81:0x0107->B:83:0x0111, LOOP_END] */
     @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public final void run() {
-        jc4 jc4Var;
-        int i;
-        int i2;
         byte b = this.a;
-        bd4 bd4Var = this.b;
+        boolean z = this.c;
+        fd4 fd4Var = this.b;
         switch (b) {
             case 0:
-                bd4Var.b(false);
-                break;
-            default:
-                boolean z = bd4Var.b;
-                int i3 = bd4Var.a;
-                int f = (z ? ef7.s1(i3).l4.o3 : ef7.s1(i3).l4.p3).f();
-                ((ArrayList) bd4Var.e).clear();
-                if (bd4Var.b && !((ArrayList) bd4Var.d).isEmpty()) {
-                    jc4Var = (jc4) ((ArrayList) bd4Var.d).get(0);
-                    if (jc4Var.j && jc4Var.W0 >= 1048576 && !jc4Var.a && jc4Var.Y != 3) {
-                        if (jc4Var.k) {
-                            long j = jc4Var.a0;
-                            int i4 = jc4Var.J;
-                            if (i4 <= 0) {
-                                i4 = 1048576;
-                            }
-                            break;
+                try {
+                    fd4Var.i(0, z, false);
+                    break;
+                } catch (Exception unused) {
+                    fd4Var.h(0, false);
+                    return;
+                }
+            case 1:
+                String str = fd4Var.P0;
+                if (r11.a) {
+                    ae4.b("finished downloading file to " + fd4Var.L0 + " time = " + (System.currentTimeMillis() - fd4Var.d1) + " dc = " + fd4Var.T + " size = " + gl.j0(fd4Var.b0, false, false));
+                }
+                if (z) {
+                    int i = fd4Var.b1;
+                    if (i == 50331648) {
+                        z6b.c(fd4Var.R).g(a.f(), 3, 1);
+                    } else if (i == 33554432) {
+                        z6b.c(fd4Var.R).g(a.f(), 2, 1);
+                    } else if (i == 16777216) {
+                        z6b.c(fd4Var.R).g(a.f(), 4, 1);
+                    } else if (i == 67108864) {
+                        if (str == null || !(str.toLowerCase().endsWith("mp3") || str.toLowerCase().endsWith("m4a"))) {
+                            z6b.c(fd4Var.R).g(a.f(), 5, 1);
+                        } else {
+                            z6b.c(fd4Var.R).g(a.f(), 7, 1);
                         }
-                        ((gp3) bd4Var.f).a((ad4) bd4Var.g);
-                        ((gp3) bd4Var.f).d((ad4) bd4Var.g, 250L);
-                        i = 0;
-                        boolean z2 = false;
-                        int i5 = 0;
-                        while (i < ((ArrayList) bd4Var.d).size()) {
-                            jc4 jc4Var2 = i > 0 ? (jc4) ((ArrayList) bd4Var.d).get(i - 1) : null;
-                            jc4 jc4Var3 = (jc4) ((ArrayList) bd4Var.d).get(i);
-                            if (jc4Var == null || jc4Var3 == jc4Var || (jc4Var3.p0 == jc4Var.p0 && cr3.d())) {
-                                if (i > 0 && !z2) {
-                                    if (bd4Var.b && jc4Var2 != null && jc4Var2.j && jc4Var2.W0 >= 1048576 && jc4Var3.W0 <= 0) {
-                                        z2 = true;
-                                    }
-                                    if (i5 > 0 && jc4Var3.W0 == 0) {
-                                        z2 = true;
-                                    }
-                                }
-                                if (jc4Var3.a) {
-                                    f++;
-                                } else {
-                                    if (!z2 && i < f) {
-                                        ((ArrayList) bd4Var.e).add(jc4Var3);
-                                    } else if (jc4Var3.S && !jc4Var3.Z) {
-                                        jc4Var3.j();
-                                    }
-                                    i5 = jc4Var3.W0;
-                                }
-                            } else if (jc4Var3.S && !jc4Var3.Z) {
-                                jc4Var3.j();
-                            }
-                            i++;
-                        }
-                        for (i2 = 0; i2 < ((ArrayList) bd4Var.e).size(); i2++) {
-                            ((jc4) ((ArrayList) bd4Var.e).get(i2)).p();
-                        }
-                        bd4Var.c = false;
-                        break;
                     }
                 }
-                jc4Var = null;
-                i = 0;
-                boolean z22 = false;
-                int i52 = 0;
-                while (i < ((ArrayList) bd4Var.d).size()) {
+                fd4Var.g0.c(fd4Var, fd4Var.L0);
+                break;
+            default:
+                fd4Var.Q = 0L;
+                fd4Var.c(null, true, true);
+                fd4Var.y = z;
+                if (fd4Var.j0 != 0 && !fd4Var.e && !fd4Var.j && !fd4Var.r0) {
+                    fd4Var.r();
                 }
-                while (i2 < ((ArrayList) bd4Var.e).size()) {
-                }
-                bd4Var.c = false;
+                fd4Var.q(-1);
                 break;
         }
     }

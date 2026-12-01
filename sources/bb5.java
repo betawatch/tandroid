@@ -1,55 +1,15 @@
 // default package
 
-import android.animation.ValueAnimator;
-import java.util.HashSet;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class bb5 extends lc3 {
-    public float F;
-    public ValueAnimator G;
-    public final HashSet H = new HashSet();
-    public final HashSet I = new HashSet();
-    public float J;
-    public float K;
-    public final /* synthetic */ lb5 L;
+public final class bb5 extends rs8 {
+    public final /* synthetic */ jc5 F;
 
-    public bb5(lb5 lb5Var) {
-        this.L = lb5Var;
-    }
-
-    @Override // lc3, cb9
-    public final void g() {
-        super.g();
-        this.I.clear();
-        this.H.clear();
-        this.K = Float.MAX_VALUE;
-        this.L.J1.invalidate();
-    }
-
-    @Override // lc3, cb9
-    public final void m() {
-        boolean isEmpty = this.p.isEmpty();
-        boolean isEmpty2 = this.r.isEmpty();
-        boolean isEmpty3 = this.q.isEmpty();
-        ValueAnimator valueAnimator = this.G;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.G = null;
-        }
-        if (!isEmpty || !isEmpty2 || !isEmpty3) {
-            this.F = 0.0f;
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            this.G = ofFloat;
-            ofFloat.addUpdateListener(new gi4(this, (byte) 7));
-            this.G.addListener(new mn2(this, (byte) 27));
-            this.G.setDuration(350L);
-            this.G.setInterpolator(v43.f);
-            this.G.start();
-            lb5 lb5Var = this.L;
-            lb5Var.J1.invalidate();
-            lb5Var.T3.invalidate();
-        }
-        super.m();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public bb5(jc5 jc5Var, LaunchActivity launchActivity, boolean z) {
+        super(launchActivity, z);
+        this.F = jc5Var;
     }
 }

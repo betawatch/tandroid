@@ -1,137 +1,221 @@
 // default package
 
-import java.lang.reflect.Constructor;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.HashMap;
+import android.graphics.Bitmap;
+import android.net.Uri;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
 public abstract class q56 {
-    public static final HashMap a = new HashMap();
-    public static final HashMap b = new HashMap();
+    public static final /* synthetic */ int a = 0;
 
-    public static void a(Constructor constructor, Object obj) {
-        try {
-            constructor.newInstance(obj).getClass();
-            throw new ClassCastException();
-        } catch (IllegalAccessException e) {
-            throw new RuntimeException(e);
-        } catch (InstantiationException e2) {
-            throw new RuntimeException(e2);
-        } catch (InvocationTargetException e3) {
-            throw new RuntimeException(e3);
+    static {
+        bs5.s("android.media.metadata.TITLE", "android.media.metadata.ARTIST", "android.media.metadata.DURATION", "android.media.metadata.ALBUM", "android.media.metadata.AUTHOR", "android.media.metadata.WRITER", "android.media.metadata.COMPOSER", "android.media.metadata.COMPILATION", "android.media.metadata.DATE", "android.media.metadata.YEAR", "android.media.metadata.GENRE", "android.media.metadata.TRACK_NUMBER", "android.media.metadata.NUM_TRACKS", "android.media.metadata.DISC_NUMBER", "android.media.metadata.ALBUM_ARTIST", "android.media.metadata.ART", "android.media.metadata.ART_URI", "android.media.metadata.ALBUM_ART", "android.media.metadata.ALBUM_ART_URI", "android.media.metadata.USER_RATING", "android.media.metadata.RATING", "android.media.metadata.DISPLAY_TITLE", "android.media.metadata.DISPLAY_SUBTITLE", "android.media.metadata.DISPLAY_DESCRIPTION", "android.media.metadata.DISPLAY_ICON", "android.media.metadata.DISPLAY_ICON_URI", "android.media.metadata.MEDIA_ID", "android.media.metadata.MEDIA_URI", "android.media.metadata.BT_FOLDER_TYPE", "android.media.metadata.ADVERTISEMENT", "android.media.metadata.DOWNLOAD_STATUS", "androidx.media3.session.EXTRAS_KEY_MEDIA_TYPE_COMPAT");
+    }
+
+    public static long a(int i) {
+        switch (i) {
+            case 0:
+                return 0L;
+            case 1:
+                return 1L;
+            case 2:
+                return 2L;
+            case 3:
+                return 3L;
+            case 4:
+                return 4L;
+            case 5:
+                return 5L;
+            case 6:
+                return 6L;
+            default:
+                ue6.j(mm9.j(i, "Unrecognized FolderType: "));
+                return 0L;
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public static int b(Class cls) {
-        Constructor constructor;
-        boolean z;
-        HashMap hashMap = a;
-        Integer num = (Integer) hashMap.get(cls);
-        if (num != null) {
-            return num.intValue();
+    public static uw6 b(rw6 rw6Var, String str, Uri uri, long j, Bitmap bitmap) {
+        Long l;
+        tw6 tw6Var = new tw6();
+        tw6Var.k("android.media.metadata.MEDIA_ID", str);
+        CharSequence charSequence = rw6Var.a;
+        Bundle bundle = rw6Var.K;
+        Integer num = rw6Var.q;
+        Uri uri2 = rw6Var.n;
+        if (charSequence != null) {
+            tw6Var.l(charSequence, "android.media.metadata.TITLE");
         }
-        int i = 1;
-        if (cls.getCanonicalName() != null) {
-            int i2 = 0;
-            ArrayList arrayList = null;
-            try {
-                Package r4 = cls.getPackage();
-                String canonicalName = cls.getCanonicalName();
-                String name = r4 != null ? r4.getName() : "";
-                name.getClass();
-                if (name.length() != 0) {
-                    canonicalName.getClass();
-                    canonicalName = canonicalName.substring(name.length() + 1);
-                }
-                canonicalName.getClass();
-                String concat = jhb.c(canonicalName, ".", "_").concat("_LifecycleAdapter");
-                if (name.length() != 0) {
-                    concat = name + '.' + concat;
-                }
-                constructor = Class.forName(concat).getDeclaredConstructor(cls);
-                if (!constructor.isAccessible()) {
-                    constructor.setAccessible(true);
-                }
-            } catch (ClassNotFoundException unused) {
-                constructor = null;
-            } catch (NoSuchMethodException e) {
-                llb.h(e);
-                return 0;
-            }
-            HashMap hashMap2 = b;
-            if (constructor != null) {
-                hashMap2.put(cls, dm2.a(constructor));
-            } else {
-                wi2 wi2Var = wi2.c;
-                HashMap hashMap3 = wi2Var.b;
-                Boolean bool = (Boolean) hashMap3.get(cls);
-                if (bool != null) {
-                    z = bool.booleanValue();
-                } else {
-                    try {
-                        Method[] declaredMethods = cls.getDeclaredMethods();
-                        int length = declaredMethods.length;
-                        int i3 = 0;
-                        while (true) {
-                            if (i3 >= length) {
-                                hashMap3.put(cls, Boolean.FALSE);
-                                z = false;
-                                break;
-                            }
-                            if (((hv7) declaredMethods[i3].getAnnotation(hv7.class)) != null) {
-                                wi2Var.a(cls, declaredMethods);
-                                z = true;
-                                break;
-                            }
-                            i3++;
-                        }
-                    } catch (NoClassDefFoundError e2) {
-                        throw new IllegalArgumentException("The observer class has some methods that use newer APIs which are not available in the current OS version. Lifecycles cannot access even other methods so you should make sure that your observer classes only access framework classes that are available in your min API level OR use lifecycle:compiler annotation processor.", e2);
-                    }
-                }
-                if (!z) {
-                    Class superclass = cls.getSuperclass();
-                    if (superclass != null && m56.class.isAssignableFrom(superclass)) {
-                        superclass.getClass();
-                        if (b(superclass) != 1) {
-                            Object obj = hashMap2.get(superclass);
-                            obj.getClass();
-                            arrayList = new ArrayList((Collection) obj);
-                        }
-                    }
-                    Class<?>[] interfaces = cls.getInterfaces();
-                    interfaces.getClass();
-                    int length2 = interfaces.length;
-                    while (true) {
-                        if (i2 < length2) {
-                            Class<?> cls2 = interfaces[i2];
-                            if (cls2 != null && m56.class.isAssignableFrom(cls2)) {
-                                cls2.getClass();
-                                if (b(cls2) == 1) {
-                                    break;
-                                }
-                                if (arrayList == null) {
-                                    arrayList = new ArrayList();
-                                }
-                                Object obj2 = hashMap2.get(cls2);
-                                obj2.getClass();
-                                arrayList.addAll((Collection) obj2);
-                            }
-                            i2++;
-                        } else if (arrayList != null) {
-                            hashMap2.put(cls, arrayList);
-                        }
-                    }
+        CharSequence charSequence2 = rw6Var.e;
+        if (charSequence2 != null) {
+            tw6Var.l(charSequence2, "android.media.metadata.DISPLAY_TITLE");
+        }
+        CharSequence charSequence3 = rw6Var.f;
+        if (charSequence3 != null) {
+            tw6Var.l(charSequence3, "android.media.metadata.DISPLAY_SUBTITLE");
+        }
+        CharSequence charSequence4 = rw6Var.g;
+        if (charSequence4 != null) {
+            tw6Var.l(charSequence4, "android.media.metadata.DISPLAY_DESCRIPTION");
+        }
+        CharSequence charSequence5 = rw6Var.b;
+        if (charSequence5 != null) {
+            tw6Var.l(charSequence5, "android.media.metadata.ARTIST");
+        }
+        CharSequence charSequence6 = rw6Var.c;
+        if (charSequence6 != null) {
+            tw6Var.l(charSequence6, "android.media.metadata.ALBUM");
+        }
+        CharSequence charSequence7 = rw6Var.d;
+        if (charSequence7 != null) {
+            tw6Var.l(charSequence7, "android.media.metadata.ALBUM_ARTIST");
+        }
+        if (rw6Var.u != null) {
+            tw6Var.i(r7.intValue(), "android.media.metadata.YEAR");
+        }
+        CharSequence charSequence8 = rw6Var.A;
+        if (charSequence8 != null) {
+            tw6Var.l(charSequence8, "android.media.metadata.WRITER");
+        }
+        CharSequence charSequence9 = rw6Var.B;
+        if (charSequence9 != null) {
+            tw6Var.l(charSequence9, "android.media.metadata.COMPOSER");
+        }
+        if (uri != null) {
+            tw6Var.k("android.media.metadata.MEDIA_URI", uri.toString());
+        }
+        if (uri2 != null) {
+            tw6Var.k("android.media.metadata.DISPLAY_ICON_URI", uri2.toString());
+            tw6Var.k("android.media.metadata.ALBUM_ART_URI", uri2.toString());
+            tw6Var.k("android.media.metadata.ART_URI", uri2.toString());
+        }
+        if (bitmap != null) {
+            tw6Var.h("android.media.metadata.DISPLAY_ICON", bitmap);
+            tw6Var.h("android.media.metadata.ALBUM_ART", bitmap);
+        }
+        if (num != null && num.intValue() != -1) {
+            tw6Var.i(a(num.intValue()), "android.media.metadata.BT_FOLDER_TYPE");
+        }
+        if (j == -9223372036854775807L && (l = rw6Var.h) != null) {
+            j = l.longValue();
+        }
+        if (j == -9223372036854775807L) {
+            j = -1;
+        }
+        tw6Var.i(j, "android.media.metadata.DURATION");
+        k79 d = d(rw6Var.i);
+        if (d != null) {
+            tw6Var.j("android.media.metadata.USER_RATING", d);
+        }
+        k79 d2 = d(rw6Var.j);
+        if (d2 != null) {
+            tw6Var.j("android.media.metadata.RATING", d2);
+        }
+        if (rw6Var.J != null) {
+            tw6Var.i(r6.intValue(), "androidx.media3.session.EXTRAS_KEY_MEDIA_TYPE_COMPAT");
+        }
+        if (bundle != null) {
+            for (String str2 : bundle.keySet()) {
+                Object obj = bundle.get(str2);
+                if (obj == null || (obj instanceof CharSequence)) {
+                    tw6Var.l((CharSequence) obj, str2);
+                } else if ((obj instanceof Byte) || (obj instanceof Short) || (obj instanceof Integer) || (obj instanceof Long)) {
+                    tw6Var.i(((Number) obj).longValue(), str2);
                 }
             }
-            i = 2;
         }
-        hashMap.put(cls, Integer.valueOf(i));
-        return i;
+        return new uw6(tw6Var.a);
+    }
+
+    public static i79 c(k79 k79Var) {
+        if (k79Var == null) {
+            return null;
+        }
+        float f = k79Var.b;
+        int i = k79Var.a;
+        switch (i) {
+            case 1:
+                if (k79Var.b()) {
+                    return new vi5(i == 1 && f == 1.0f);
+                }
+                return new vi5();
+            case 2:
+                if (k79Var.b()) {
+                    return new mwb(i == 2 && f == 1.0f);
+                }
+                return new mwb();
+            case 3:
+                return k79Var.b() ? new e0b(3, k79Var.a()) : new e0b(3);
+            case 4:
+                return k79Var.b() ? new e0b(4, k79Var.a()) : new e0b(4);
+            case 5:
+                return k79Var.b() ? new e0b(5, k79Var.a()) : new e0b(5);
+            case 6:
+                if (!k79Var.b()) {
+                    return new db8();
+                }
+                if (i != 6 || !k79Var.b()) {
+                    f = -1.0f;
+                }
+                return new db8(f);
+            default:
+                return null;
+        }
+    }
+
+    public static k79 d(i79 i79Var) {
+        if (i79Var != null) {
+            int e = e(i79Var);
+            if (!i79Var.b()) {
+                switch (e) {
+                    case 1:
+                    case 2:
+                    case 3:
+                    case 4:
+                    case 5:
+                    case 6:
+                        return new k79(e, -1.0f);
+                    default:
+                        return null;
+                }
+            }
+            switch (e) {
+                case 1:
+                    return new k79(1, ((vi5) i79Var).c ? 1.0f : 0.0f);
+                case 2:
+                    return new k79(2, ((mwb) i79Var).c ? 1.0f : 0.0f);
+                case 3:
+                case 4:
+                case 5:
+                    return k79.d(((e0b) i79Var).c, e);
+                case 6:
+                    return k79.c(((db8) i79Var).b);
+            }
+        }
+        return null;
+    }
+
+    public static int e(i79 i79Var) {
+        if (i79Var instanceof vi5) {
+            return 1;
+        }
+        if (i79Var instanceof mwb) {
+            return 2;
+        }
+        if (!(i79Var instanceof e0b)) {
+            return i79Var instanceof db8 ? 6 : 0;
+        }
+        int i = ((e0b) i79Var).b;
+        int i2 = 3;
+        if (i != 3) {
+            i2 = 4;
+            if (i != 4) {
+                i2 = 5;
+                if (i != 5) {
+                    return 0;
+                }
+            }
+        }
+        return i2;
     }
 }

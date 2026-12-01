@@ -1,80 +1,47 @@
 // default package
 
-import android.content.Intent;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.CancellationSignal;
-import android.util.Log;
-import androidx.credentials.playservices.CredentialProviderPlayServicesImpl;
-import java.util.concurrent.Executor;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
 public abstract class d2f {
-    public static void a(int i, int i2, Intent intent, Executor executor, s23 s23Var, CancellationSignal cancellationSignal) {
-        tw4 tw4Var;
-        String string;
-        Bundle bundle;
-        boolean z = b33.c;
-        if (i != z) {
-            Log.w("GetCredentialController", "Returned request code " + (z ? 1 : 0) + " which  does not match what was given " + i);
-            return;
-        }
-        w23 w23Var = b33.a;
-        if (i2 != -1) {
-            qw4 pw4Var = new pw4(ike.a(i2), (byte) 2);
-            if (i2 == 0) {
-                pw4Var = new nw4("activity is cancelled by the user.");
-            }
-            CredentialProviderPlayServicesImpl.Companion.getClass();
-            if (o33.a(cancellationSignal)) {
-                return;
-            }
-            executor.execute(new k33(s23Var, pw4Var, (byte) 2));
-            return;
-        }
-        if (intent == null) {
-            CredentialProviderPlayServicesImpl.Companion.getClass();
-            if (o33.a(cancellationSignal)) {
-                return;
-            }
-            executor.execute(new u13(s23Var, (byte) 10));
-            return;
-        }
-        int i3 = Build.VERSION.SDK_INT;
-        qw4 qw4Var = null;
-        if (i3 >= 34) {
-            tw4Var = u4.d(intent);
-        } else {
-            Bundle bundleExtra = intent.getBundleExtra("android.service.credentials.extra.GET_CREDENTIAL_RESPONSE");
-            tw4Var = (bundleExtra == null || (string = bundleExtra.getString("androidx.credentials.provider.extra.EXTRA_CREDENTIAL_TYPE")) == null || (bundle = bundleExtra.getBundle("androidx.credentials.provider.extra.EXTRA_CREDENTIAL_DATA")) == null) ? null : new tw4(xje.a(string, bundle));
-        }
-        if (tw4Var != null) {
-            CredentialProviderPlayServicesImpl.Companion.getClass();
-            if (o33.a(cancellationSignal)) {
-                return;
-            }
-            executor.execute(new c39(s23Var, tw4Var, (byte) 22));
-            return;
-        }
-        if (i3 >= 34) {
-            qw4Var = u4.c(intent);
-        } else {
-            int i4 = qw4.a;
-            Bundle bundleExtra2 = intent.getBundleExtra("android.service.credentials.extra.GET_CREDENTIAL_EXCEPTION");
-            if (bundleExtra2 != null) {
-                String string2 = bundleExtra2.getString("androidx.credentials.provider.extra.CREATE_CREDENTIAL_EXCEPTION_TYPE");
-                if (string2 == null) {
-                    wd6.i("Bundle was missing exception type.");
-                    return;
+    public static final int a(int i, int i2, int i3) {
+        if (i3 > 0) {
+            if (i < i2) {
+                int i4 = i2 % i3;
+                if (i4 < 0) {
+                    i4 += i3;
                 }
-                qw4Var = x8e.b(bundleExtra2.getCharSequence("androidx.credentials.provider.extra.CREATE_CREDENTIAL_EXCEPTION_MESSAGE"), string2);
+                int i5 = i % i3;
+                if (i5 < 0) {
+                    i5 += i3;
+                }
+                int i6 = (i4 - i5) % i3;
+                if (i6 < 0) {
+                    i6 += i3;
+                }
+                return i2 - i6;
+            }
+        } else {
+            if (i3 >= 0) {
+                ue6.j("Step is zero.");
+                return 0;
+            }
+            if (i > i2) {
+                int i7 = -i3;
+                int i8 = i % i7;
+                if (i8 < 0) {
+                    i8 += i7;
+                }
+                int i9 = i2 % i7;
+                if (i9 < 0) {
+                    i9 += i7;
+                }
+                int i10 = (i8 - i9) % i7;
+                if (i10 < 0) {
+                    i10 += i7;
+                }
+                return i10 + i2;
             }
         }
-        CredentialProviderPlayServicesImpl.Companion.getClass();
-        if (o33.a(cancellationSignal)) {
-            return;
-        }
-        executor.execute(new k33(s23Var, qw4Var, (byte) 1));
+        return i2;
     }
 }

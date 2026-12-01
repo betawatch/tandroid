@@ -1,26 +1,36 @@
 // default package
 
+import android.graphics.Rect;
+import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class b14 extends u75 {
-    public final /* synthetic */ a34 Q;
+public final class b14 extends hc9 {
+    public final /* synthetic */ x34 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public b14(a34 a34Var) {
-        super(8);
-        this.Q = a34Var;
+    public b14(x34 x34Var) {
+        this.a = x34Var;
     }
 
-    @Override // fb9
-    public final void u0(RecyclerView recyclerView, rb9 rb9Var, int i) {
-        try {
-            mw3 mw3Var = new mw3((byte) 2, recyclerView.getContext(), this);
-            mw3Var.a = i;
-            v0(mw3Var);
-        } catch (Exception e) {
-            ed4.g(e, true);
+    @Override // hc9
+    public final void d(Rect rect, View view, RecyclerView recyclerView, vc9 vc9Var) {
+        int S = RecyclerView.S(view);
+        x34 x34Var = this.a;
+        bc9 adapter = x34Var.i0.getAdapter();
+        c34 c34Var = x34Var.o0;
+        if (adapter == c34Var && S == c34Var.J) {
+            rect.set(0, 0, 0, 0);
+            return;
         }
+        if (S == 0) {
+            c34Var.getClass();
+        }
+        rect.left = 0;
+        rect.bottom = 0;
+        rect.top = gl.M(2.0f);
+        d34 d34Var = x34Var.j0;
+        c34Var.getClass();
+        rect.right = d34Var.C1(S) ? 0 : gl.M(2.0f);
     }
 }

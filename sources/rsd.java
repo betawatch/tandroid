@@ -1,14 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class rsd {
-    public static final rsd b = new rsd(new qsd("Failure occurred while trying to finish a future.", (byte) 0));
-    public static final rsd c = new rsd(new qsd("Failure.exception is unexpectedly null.", (byte) 1));
-    public final Throwable a;
+import java.util.Iterator;
 
-    public rsd(Throwable th) {
-        th.getClass();
-        this.a = th;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class rsd extends gqd {
+    public final transient atd c;
+    public final transient usd d;
+
+    public rsd(atd atdVar, usd usdVar) {
+        this.c = atdVar;
+        this.d = usdVar;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.c.get(obj) != null;
+    }
+
+    @Override // xod
+    public final int h(Object[] objArr) {
+        return this.d.h(objArr);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* synthetic */ Iterator iterator() {
+        return this.d.listIterator(0);
+    }
+
+    @Override // gqd, xod
+    public final opd k() {
+        return this.d;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.c.h;
     }
 }

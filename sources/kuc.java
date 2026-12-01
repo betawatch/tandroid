@@ -1,32 +1,39 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.ShapeDrawable;
+import android.content.Intent;
+import android.net.Uri;
+import android.view.View;
+import java.io.Serializable;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes3.dex */
-public final class kuc extends jk3 {
-    public final ShapeDrawable H;
-    public final /* synthetic */ zuc I;
+public final /* synthetic */ class kuc implements ed, qhc, rhc {
+    public final /* synthetic */ cwc a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kuc(zuc zucVar, Context context) {
-        super(context);
-        this.I = zucVar;
-        this.H = xrb.b0(hl.M(22.0f), zucVar.getThemedColor(xrb.d6));
+    public /* synthetic */ kuc(cwc cwcVar) {
+        this.a = cwcVar;
     }
 
-    @Override // jk3, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        int ceil = (int) Math.ceil(getMetadata().g.a);
-        if (ceil > 0) {
-            ShapeDrawable shapeDrawable = this.H;
-            shapeDrawable.getPaint().setColor(this.I.getThemedColor(xrb.d6));
-            shapeDrawable.setBounds(0, 0, getWidth(), ceil);
-            shapeDrawable.setAlpha((int) (getMetadata().c.a * 255.0f));
-            shapeDrawable.draw(canvas);
+    @Override // rhc
+    public final Boolean e(fdc fdcVar, View view, Integer num, Float f, Float f2) {
+        return Boolean.valueOf(this.a.b0(fdcVar, view));
+    }
+
+    @Override // qhc
+    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        this.a.a0((fdc) obj, (View) obj2);
+    }
+
+    @Override // ed
+    public final void r(hd hdVar, int i) {
+        cwc cwcVar = this.a;
+        try {
+            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+            intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+            cwcVar.getParentActivity().startActivity(intent);
+        } catch (Exception e) {
+            ae4.g(e, true);
         }
-        super.dispatchDraw(canvas);
     }
 }

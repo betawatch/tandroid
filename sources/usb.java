@@ -1,145 +1,99 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import android.util.SparseArray;
-import android.view.View;
-import android.view.ViewGroup;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.IdentityHashMap;
+import android.content.res.ColorStateList;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.graphics.drawable.shapes.RectShape;
+import android.graphics.drawable.shapes.RoundRectShape;
+import android.util.StateSet;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class usb implements yt2 {
-    public final IdentityHashMap a = new IdentityHashMap();
-    public boolean b;
-    public boolean c;
-    public HashSet d;
-    public boolean e;
+public abstract class usb {
+    public static final int a = ctb.d6;
+    public static float[] b;
 
-    public final void a() {
-        this.a.clear();
-        this.d = null;
-        this.e = false;
+    public static float[] a(float... fArr) {
+        return fArr.length == 0 ? new float[]{0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f} : fArr.length == 1 ? new float[]{gl.M(fArr[0]), gl.M(fArr[0]), gl.M(fArr[0]), gl.M(fArr[0]), gl.M(fArr[0]), gl.M(fArr[0]), gl.M(fArr[0]), gl.M(fArr[0])} : fArr.length == 2 ? new float[]{gl.M(fArr[0]), gl.M(fArr[0]), gl.M(fArr[0]), gl.M(fArr[0]), gl.M(fArr[1]), gl.M(fArr[1]), gl.M(fArr[1]), gl.M(fArr[1])} : fArr.length == 3 ? new float[]{gl.M(fArr[0]), gl.M(fArr[0]), gl.M(fArr[1]), gl.M(fArr[1]), gl.M(fArr[2]), gl.M(fArr[2]), gl.M(fArr[2]), gl.M(fArr[2])} : fArr.length < 8 ? new float[]{gl.M(fArr[0]), gl.M(fArr[0]), gl.M(fArr[1]), gl.M(fArr[1]), gl.M(fArr[2]), gl.M(fArr[2]), gl.M(fArr[3]), gl.M(fArr[3])} : new float[]{gl.M(fArr[0]), gl.M(fArr[1]), gl.M(fArr[2]), gl.M(fArr[3]), gl.M(fArr[4]), gl.M(fArr[5]), gl.M(fArr[6]), gl.M(fArr[7])};
     }
 
-    @Override // yt2
-    public final void accept(Object obj) {
-        b((View) obj);
+    public static int b(int i) {
+        float[] fArr = b;
+        if (fArr == null) {
+            fArr = new float[3];
+            b = fArr;
+        }
+        Color.colorToHSV(i, fArr);
+        float[] fArr2 = b;
+        float f = fArr2[1];
+        if (f > 0.01f) {
+            fArr2[1] = Math.min(1.0f, Math.max(0.0f, f + (ctb.I.o() ? 0.25f : -0.25f)));
+            float[] fArr3 = b;
+            fArr3[2] = Math.min(1.0f, Math.max(0.0f, fArr3[2] + (ctb.I.o() ? 0.05f : -0.05f)));
+        } else {
+            fArr2[2] = Math.min(1.0f, Math.max(0.0f, fArr2[2] + (ctb.I.o() ? 0.1f : -0.1f)));
+        }
+        return Color.HSVToColor(nr7.K1, b);
+    }
+
+    public static rf0 c(eu9 eu9Var, int i) {
+        ColorStateList colorStateList = new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{i});
+        eu9 eu9Var2 = new eu9((byte) 1);
+        if (eu9.c == null) {
+            Paint paint = new Paint(1);
+            eu9.c = paint;
+            paint.setColor(-1);
+        }
+        eu9Var2.b = eu9.c;
+        return new rf0(colorStateList, eu9Var, eu9Var2);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    public final void b(View view) {
-        mb9 recycledViewPool;
-        if (view == 0 || this.a.put(view, Boolean.TRUE) != null) {
-            return;
-        }
-        int i = 0;
-        if (this.c) {
-            HashSet hashSet = this.d;
-            if (view instanceof qrb) {
-                ((qrb) view).addColorKeys(hashSet);
-            }
-            qsb o = vsb.o(view, false);
-            if (o != null) {
-                for (int i2 = 0; i2 < 6; i2++) {
-                    psb psbVar = o.a[i2];
-                    if (psbVar != null) {
-                        vsb.f(psbVar, hashSet);
-                    }
+    public static rf0 d(int i, int i2, float... fArr) {
+        ColorDrawable colorDrawable;
+        ShapeDrawable shapeDrawable;
+        if (i != 0) {
+            int i3 = 0;
+            while (true) {
+                if (i3 >= Math.min(8, fArr.length)) {
+                    colorDrawable = new ColorDrawable(i);
+                    break;
                 }
-                if (o.b != null) {
-                    for (int i3 = 0; i3 < o.b.size(); i3++) {
-                        vsb.f((psb) o.b.get(i3), hashSet);
-                    }
+                if (fArr[i3] > 0.0f) {
+                    ShapeDrawable shapeDrawable2 = new ShapeDrawable(new RoundRectShape(a(fArr), null, null));
+                    shapeDrawable2.getPaint().setColor(i);
+                    colorDrawable = shapeDrawable2;
+                    break;
                 }
-                if (o.c != null) {
-                    for (int i4 = 0; i4 < o.c.size(); i4++) {
-                        vsb.f((psb) o.c.get(i4), hashSet);
-                    }
-                }
-                psb psbVar2 = o.e;
-                if (psbVar2 != null) {
-                    vsb.f(psbVar2, hashSet);
-                }
-                psb psbVar3 = o.f;
-                if (psbVar3 != null) {
-                    vsb.f(psbVar3, hashSet);
-                }
+                i3++;
             }
         } else {
-            if (view instanceof qrb) {
-                try {
-                    ((qrb) view).updateColors();
-                } catch (Exception e) {
-                    ed4.g(e, true);
-                }
+            colorDrawable = null;
+        }
+        int i4 = 0;
+        while (true) {
+            if (i4 >= Math.min(8, fArr.length)) {
+                shapeDrawable = new ShapeDrawable(new RectShape());
+                shapeDrawable.getPaint().setColor(-1);
+                break;
             }
-            try {
-                vsb.a0(view);
-            } catch (Exception e2) {
-                ed4.g(e2, true);
+            if (fArr[i4] > 0.0f) {
+                shapeDrawable = new ShapeDrawable(new RoundRectShape(a(fArr), null, null));
+                shapeDrawable.getPaint().setColor(-1);
+                break;
             }
-            Drawable background = view.getBackground();
-            if (background instanceof qrb) {
-                try {
-                    ((qrb) background).updateColors();
-                } catch (Exception e3) {
-                    ed4.g(e3, true);
-                }
-                background.invalidateSelf();
-            }
-            Drawable foreground = view.getForeground();
-            if (foreground instanceof qrb) {
-                try {
-                    ((qrb) foreground).updateColors();
-                } catch (Exception e4) {
-                    ed4.g(e4, true);
-                }
-                foreground.invalidateSelf();
-            }
-            view.invalidate();
+            i4++;
         }
-        if (!(view instanceof RecyclerView)) {
-            if (view instanceof ViewGroup) {
-                ViewGroup viewGroup = (ViewGroup) view;
-                while (i < viewGroup.getChildCount()) {
-                    b(viewGroup.getChildAt(i));
-                    i++;
-                }
-                return;
-            }
-            return;
-        }
-        RecyclerView recyclerView = (RecyclerView) view;
-        boolean z = this.b;
-        for (int i5 = 0; i5 < recyclerView.getChildCount(); i5++) {
-            b(recyclerView.getChildAt(i5));
-        }
-        for (int i6 = 0; i6 < recyclerView.getHiddenChildCount(); i6++) {
-            b(recyclerView.X(i6));
-        }
-        for (int i7 = 0; i7 < recyclerView.getAttachedScrapChildCount(); i7++) {
-            b(recyclerView.P(i7));
-        }
-        for (int i8 = 0; i8 < recyclerView.getCachedChildCount(); i8++) {
-            b(recyclerView.Q(i8));
-        }
-        if (!z || (recycledViewPool = recyclerView.getRecycledViewPool()) == null) {
-            return;
-        }
-        ArrayList arrayList = new ArrayList();
-        SparseArray sparseArray = recycledViewPool.a;
-        for (int i9 = 0; i9 < sparseArray.size(); i9++) {
-            ArrayList arrayList2 = ((lb9) sparseArray.valueAt(i9)).a;
-            for (int i10 = 0; i10 < arrayList2.size(); i10++) {
-                arrayList.add(((ub9) arrayList2.get(i10)).a);
-            }
-        }
-        while (i < arrayList.size()) {
-            b((View) arrayList.get(i));
-            i++;
-        }
+        return new rf0(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{i2}), colorDrawable, shapeDrawable);
+    }
+
+    public static rf0 e(int i, float... fArr) {
+        return d(i, b(i), fArr);
+    }
+
+    public static rf0 f(int i, float... fArr) {
+        return e(ctb.w0(null, i, false), fArr);
     }
 }

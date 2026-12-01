@@ -1,104 +1,62 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_payments;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+import android.os.SystemClock;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class yib extends e implements hq7 {
-    public final long a;
-    public gd0 b;
-    public odc c;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class yib {
+    public final int a;
+    public Object b;
+    public int c;
+    public int d;
+    public long e;
+    public boolean f;
+    public long g;
+    public final /* synthetic */ aa0 h;
 
-    public yib(long j) {
-        super(null);
-        this.a = j;
+    public yib(aa0 aa0Var, int i) {
+        this.h = aa0Var;
+        this.a = i;
     }
 
-    public final void Y(ArrayList arrayList, jdc jdcVar) {
-        it0 e = kt0.g(this.currentAccount).e(this.a);
-        ArrayList arrayList2 = e.e;
-        for (int i = 0; i < arrayList2.size(); i++) {
-            Object obj = arrayList2.get(i);
-            int i2 = lg1.b;
-            acc K = acc.K(lg1.class);
-            K.H = obj;
-            K.s = false;
-            arrayList.add(K);
-        }
-        if (e.h) {
-            arrayList.add(acc.p(29));
-            arrayList.add(acc.p(29));
-            arrayList.add(acc.p(29));
-        }
-    }
-
-    public final void Z(acc accVar) {
-        Object obj = accVar.H;
-        if (obj instanceof TL_payments.starRefProgram) {
-            pg1.I0(getParentActivity(), this.currentAccount, (TL_payments.starRefProgram) obj, this.a, this.resourceProvider, false);
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        a aVar = this.actionBar;
-        gd0 gd0Var = new gd0(false);
-        this.b = gd0Var;
-        aVar.setBackButtonDrawable(gd0Var);
-        this.b.k = 240.0f;
-        this.actionBar.setActionBarMenuOnItemClick(new fr8(this, (byte) 19));
-        vsb.h(xrb.d6, null, this.actionBar);
-        a aVar2 = this.actionBar;
-        int i = xrb.G6;
-        vsb.l(aVar2, 1, i, null);
-        vsb.b(this.actionBar, i, null, true);
-        vsb.l(this.actionBar, 3, xrb.z8, null);
-        vsb.l(this.actionBar, 5, i, null);
-        this.actionBar.setTitle(xd6.M0(2131752438, null));
-        rqa rqaVar = new rqa(context, null);
-        odc odcVar = new odc(this, new b8b(this, (byte) 3), new bna(this, (byte) 23), null);
-        this.c = odcVar;
-        rqaVar.addView(odcVar, rwe.e(-1, -1, lq7.D1));
-        this.fragmentView = rqaVar;
-        return rqaVar;
-    }
-
-    @Override // hq7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        odc odcVar;
-        if (i == lq7.M3 && ((Long) objArr[0]).longValue() == this.a && (odcVar = this.c) != null && (odcVar.getAdapter() instanceof jdc)) {
-            ((jdc) this.c.getAdapter()).O(true);
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isLightStatusBar() {
-        if (getLastStoryViewer() == null || getLastStoryViewer().H0) {
-            int w0 = xrb.w0(null, xrb.d6, false);
-            if (this.actionBar.y()) {
-                w0 = xrb.w0(null, xrb.w8, false);
+    public final void a() {
+        aa0 aa0Var = this.h;
+        zlb zlbVar = (zlb) aa0Var.f;
+        z74 z74Var = (z74) aa0Var.a;
+        if (!z74Var.g()) {
+            if (this.f) {
+                zlbVar.g(2);
             }
-            if (fn2.h(w0) > 0.699999988079071d) {
-                return true;
-            }
+            this.f = false;
+            return;
         }
-        return false;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        lq7.f(this.currentAccount).b(this, lq7.M3);
-        return super.onFragmentCreate();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        lq7.f(this.currentAccount).n(this, lq7.M3);
-        super.onFragmentDestroy();
+        cxb y0 = z74Var.y0();
+        Object l = y0.p() ? null : y0.l(z74Var.A());
+        int k0 = z74Var.k0();
+        int L = z74Var.L();
+        long k = z74Var.k();
+        if (l != null && k0 == -1) {
+            k -= jhc.i0(y0.g(l, (zwb) aa0Var.e).e);
+        }
+        ((xlb) aa0Var.d).getClass();
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        boolean z = this.f;
+        int i = this.a;
+        if (z && Objects.equals(l, this.b) && k0 == this.c && L == this.d && k == this.e) {
+            if (elapsedRealtime - this.g >= i) {
+                ((u74) aa0Var.c).a.t1(new l74(2, new bjb(2, i), 1003));
+                return;
+            }
+            return;
+        }
+        this.f = true;
+        this.g = elapsedRealtime;
+        this.b = l;
+        this.c = k0;
+        this.d = L;
+        this.e = k;
+        zlbVar.g(2);
+        zlbVar.a.sendEmptyMessageDelayed(2, i);
     }
 }

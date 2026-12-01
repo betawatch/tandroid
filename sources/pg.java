@@ -1,27 +1,50 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class pg implements gt7 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int[] b;
+import android.content.Context;
+import android.content.Intent;
+import android.net.Uri;
 
-    public /* synthetic */ pg(int[] iArr, byte b) {
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class pg implements ed {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Context b;
+
+    public /* synthetic */ pg(Context context, byte b) {
         this.a = b;
-        this.b = iArr;
+        this.b = context;
     }
 
-    @Override // gt7
-    public final String c(int i) {
+    @Override // ed
+    public final void r(hd hdVar, int i) {
         byte b = this.a;
-        int[] iArr = this.b;
+        Context context = this.b;
         switch (b) {
             case 0:
-                int i2 = iArr[i];
-                return i2 == 0 ? xd6.M0(2131753834, null) : i2 < 10080 ? xd6.G(i2 / 1440, "Days", new Object[0]) : i2 < 44640 ? xd6.G(i2 / 10080, "Weeks", new Object[0]) : i2 < 525600 ? xd6.G(i2 / 44640, "Months", new Object[0]) : xd6.G(i2 / 525600, "Years", new Object[0]);
+                try {
+                    context.startActivity(new Intent("android.settings.MANAGE_UNKNOWN_APP_SOURCES", Uri.parse("package:" + context.getPackageName())));
+                    break;
+                } catch (Exception e) {
+                    ae4.g(e, true);
+                    return;
+                }
+            case 1:
+                y01.u(context, r11.g);
+                break;
+            case 2:
+                try {
+                    context.startActivity(new Intent("android.settings.LOCATION_SOURCE_SETTINGS"));
+                    break;
+                } catch (Exception unused) {
+                    return;
+                }
             default:
-                int i3 = iArr[i];
-                return i3 == 0 ? xd6.M0(2131748053, null) : i3 < 60 ? xd6.G(i3, "Minutes", new Object[0]) : i3 < 1440 ? xd6.G(i3 / 60, "Hours", new Object[0]) : i3 < 10080 ? xd6.G(i3 / 1440, "Days", new Object[0]) : i3 < 44640 ? xd6.G(i3 / 10080, "Weeks", new Object[0]) : i3 < 525600 ? xd6.G(i3 / 44640, "Months", new Object[0]) : xd6.G(i3 / 525600, "Years", new Object[0]);
+                try {
+                    context.startActivity(new Intent("android.settings.LOCATION_SOURCE_SETTINGS"));
+                    break;
+                } catch (Exception unused2) {
+                    return;
+                }
         }
     }
 }

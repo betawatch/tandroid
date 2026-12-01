@@ -1,82 +1,85 @@
 // default package
 
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import android.transition.TransitionSet;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.HashMap;
+import android.view.View;
+import android.view.WindowInsets;
+import android.widget.FrameLayout;
+import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class bpc extends LinearLayout {
-    public HashMap a;
-    public ArrayList b;
-    public ArrayList c;
-    public TransitionSet d;
-    public boolean e;
-    public boolean f;
-    public Runnable h;
-    public jnc n;
-    public TextPaint r;
+public final /* synthetic */ class bpc implements ed, yoc, uv7, isc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ spc b;
 
-    public final void a(int i, String str, String str2) {
-        HashMap hashMap = this.a;
-        if (hashMap.get(str2) != null) {
-            return;
-        }
-        apc apcVar = new apc(getContext(), this.n, i);
-        apcVar.a = str2;
-        int M = hl.q.x - hl.M(120.0f);
-        TextView textView = apcVar.c;
-        StaticLayout c = i4b.c(str, textView.getPaint(), M, Layout.Alignment.ALIGN_NORMAL, 0.0f, TextUtils.TruncateAt.END, M, 10, true);
-        if (c != null) {
-            M = 0;
-            for (int i2 = 0; i2 < c.getLineCount(); i2++) {
-                M = (int) Math.max(M, Math.ceil(c.getLineWidth(i2)));
-            }
-        }
-        textView.setMaxWidth(M);
-        textView.setText(str);
-        apcVar.b.setImageResource(i);
-        hashMap.put(str2, apcVar);
-        if (this.e) {
-            this.b.add(apcVar);
-        } else {
-            this.f = true;
-            addView(apcVar, rwe.t(-2, -2, 1, 4, 0, 0, 4));
-        }
+    public /* synthetic */ bpc(spc spcVar, byte b) {
+        this.a = b;
+        this.b = spcVar;
     }
 
-    public final CharSequence b(String str) {
-        return str == null ? "" : TextUtils.ellipsize(str, this.r, hl.M(300.0f), TextUtils.TruncateAt.END);
-    }
-
-    public final void c(String str) {
-        apc apcVar = (apc) this.a.remove(str);
-        this.n.m.remove(apcVar);
-        if (apcVar != null) {
-            if (!this.e) {
-                this.f = true;
-                removeView(apcVar);
-            } else {
-                if (this.b.remove(apcVar)) {
-                    return;
+    @Override // isc
+    public final void c(jsc jscVar) {
+        byte b = this.a;
+        spc spcVar = this.b;
+        switch (b) {
+            case 4:
+                VoIPService sharedInstance = VoIPService.getSharedInstance();
+                if (sharedInstance != null) {
+                    gl.r(spcVar.S0);
+                    spcVar.R0 = false;
+                    boolean isMicMute = sharedInstance.isMicMute();
+                    boolean z = !isMicMute;
+                    if (spcVar.w0.isTouchExplorationEnabled()) {
+                        jscVar.announceForAccessibility(ve6.M0(!isMicMute ? 2131754724 : 2131754723, null));
+                    }
+                    sharedInstance.setMicMute(z, false, true);
+                    spcVar.q0 = spcVar.p0;
+                    spcVar.y();
+                    break;
                 }
-                this.c.add(apcVar);
-            }
+                break;
+            default:
+                gl.r(spcVar.S0);
+                spcVar.R0 = false;
+                if (spcVar.b.checkSelfPermission("android.permission.CAMERA") == 0) {
+                    spcVar.t();
+                    break;
+                } else {
+                    spcVar.b.requestPermissions(new String[]{"android.permission.CAMERA"}, nr7.m1);
+                    break;
+                }
         }
     }
 
-    public int getChildsHight() {
-        int childCount = getChildCount();
-        return jl9.y(32.0f, childCount, childCount > 0 ? hl.M(16.0f) : 0);
+    @Override // uv7
+    public final e8d q0(View view, e8d e8dVar) {
+        WindowInsets g = e8dVar.g();
+        spc spcVar = this.b;
+        spcVar.r0 = g;
+        ((FrameLayout.LayoutParams) spcVar.j0.getLayoutParams()).bottomMargin = spcVar.r0.getSystemWindowInsetBottom();
+        ((FrameLayout.LayoutParams) spcVar.f0.getLayoutParams()).bottomMargin = spcVar.r0.getSystemWindowInsetBottom();
+        ((FrameLayout.LayoutParams) spcVar.I.getLayoutParams()).topMargin = spcVar.r0.getSystemWindowInsetTop();
+        ((FrameLayout.LayoutParams) spcVar.J.getLayoutParams()).topMargin = spcVar.r0.getSystemWindowInsetTop();
+        ((FrameLayout.LayoutParams) spcVar.L.getLayoutParams()).topMargin = spcVar.r0.getSystemWindowInsetTop() + gl.M(56.0f);
+        ((FrameLayout.LayoutParams) spcVar.Y.getLayoutParams()).topMargin = spcVar.r0.getSystemWindowInsetTop() + gl.M(135.0f);
+        ((FrameLayout.LayoutParams) spcVar.O.getLayoutParams()).topMargin = spcVar.r0.getSystemWindowInsetTop() + gl.M(17.0f);
+        ((FrameLayout.LayoutParams) spcVar.E.getLayoutParams()).topMargin = spcVar.r0.getSystemWindowInsetTop() + gl.M(93.0f);
+        ((FrameLayout.LayoutParams) spcVar.P.getLayoutParams()).topMargin = spcVar.r0.getSystemWindowInsetTop();
+        ((FrameLayout.LayoutParams) spcVar.S.getLayoutParams()).topMargin = spcVar.r0.getSystemWindowInsetTop() + gl.M(118.0f);
+        ((FrameLayout.LayoutParams) spcVar.R.getLayoutParams()).topMargin = spcVar.r0.getSystemWindowInsetTop() + gl.M(380.0f);
+        ((FrameLayout.LayoutParams) spcVar.a0.getLayoutParams()).bottomMargin = spcVar.r0.getSystemWindowInsetBottom();
+        ((FrameLayout.LayoutParams) spcVar.M0.getLayoutParams()).bottomMargin = spcVar.r0.getSystemWindowInsetBottom();
+        spcVar.Z.setInsets(spcVar.r0);
+        spcVar.a0.setInsets(spcVar.r0);
+        spcVar.s.requestLayout();
+        mpc mpcVar = spcVar.o0;
+        if (mpcVar != null) {
+            mpcVar.setBottomPadding(spcVar.r0.getSystemWindowInsetBottom());
+        }
+        return e8d.b;
     }
 
-    public void setOnViewsUpdated(Runnable runnable) {
-        this.h = runnable;
+    @Override // ed
+    public final void r(hd hdVar, int i) {
+        this.b.u0.b();
     }
 }

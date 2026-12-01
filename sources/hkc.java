@@ -1,78 +1,65 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class hkc extends View {
-    public final Paint a;
-    public final hn b;
-    public boolean c;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class hkc extends o3 {
+    public static final /* synthetic */ mi4 h;
+    public static final /* synthetic */ mi4 n;
+    public static final /* synthetic */ mi4 r;
+    public int e;
+    public int[] f;
 
-    public hkc(Activity activity) {
-        super(activity);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.c = true;
-        paint.setColor(TLObject.FLAG_31);
-        hn hnVar = new hn(false, true, true);
-        this.b = hnVar;
-        hnVar.n(0.2f, 200L, v43.h);
-        hnVar.w(hl.M(13.0f));
-        hnVar.u(-1);
-        hnVar.x(hl.o());
-        hnVar.setCallback(this);
-        hnVar.b = 1;
-        StringBuilder sb = new StringBuilder(8);
-        sb.append("00:00:00");
-        if (TextUtils.equals(sb, hnVar.i)) {
-            return;
-        }
-        hnVar.a();
-        hnVar.t(sb, false, true);
+    static {
+        ba4 ba4Var = new ba4(hkc.class, "VideoMediaHeaderBox.java");
+        h = ba4Var.e(ba4Var.d("getGraphicsmode", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "", "", "int"));
+        n = ba4Var.e(ba4Var.d("getOpcolor", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "", "", "[I"));
+        r = ba4Var.e(ba4Var.d("toString", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "", "", "java.lang.String"));
+        ba4Var.e(ba4Var.d("setOpcolor", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "[I", "opcolor", "void"));
+        ba4Var.e(ba4Var.d("setGraphicsmode", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "int", "graphicsmode", "void"));
     }
 
-    public final void a(boolean z) {
-        if (this.c || !z) {
-            this.c = false;
-            animate().cancel();
-            if (z) {
-                tn8.t(animate().translationY(hl.M(6.0f)).alpha(0.0f).scaleX(0.8f).scaleY(0.8f), v43.h, 220L);
-                return;
-            }
-            setTranslationY(hl.M(6.0f));
-            setScaleX(0.8f);
-            setScaleY(0.8f);
-            setAlpha(0.0f);
+    @Override // h2, z1
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        this.e = wve.f(byteBuffer);
+        this.f = new int[3];
+        for (int i = 0; i < 3; i++) {
+            this.f[i] = wve.f(byteBuffer);
         }
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        hn hnVar = this.b;
-        float c = hnVar.c();
-        RectF rectF = hl.P;
-        rectF.set(((getWidth() - c) / 2.0f) - hl.M(6.0f), hl.M(2.0f), ((getWidth() + c) / 2.0f) + hl.M(6.0f), hl.M(23.0f));
-        canvas.drawRoundRect(rectF, hl.M(5.0f), hl.M(5.0f), this.a);
-        hnVar.setBounds((int) rectF.left, ((int) rectF.top) - hl.M(1.0f), (int) rectF.right, (int) rectF.bottom);
-        hnVar.draw(canvas);
+    @Override // h2, z1
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        yve.d(this.e, byteBuffer);
+        for (int i : this.f) {
+            yve.d(i, byteBuffer);
+        }
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hl.M(25.0f), TLObject.FLAG_30));
+    @Override // z1
+    public final long getContentSize() {
+        return 12L;
     }
 
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return this.b == drawable || super.verifyDrawable(drawable);
+    public final String toString() {
+        d4d b = ba4.b(r, this, this);
+        ug9.a().getClass();
+        ug9.b(b);
+        StringBuilder sb = new StringBuilder("VideoMediaHeaderBox[graphicsmode=");
+        pp1.r(ba4.b(h, this, this));
+        sb.append(this.e);
+        sb.append(";opcolor0=");
+        mi4 mi4Var = n;
+        pp1.r(ba4.b(mi4Var, this, this));
+        sb.append(this.f[0]);
+        sb.append(";opcolor1=");
+        pp1.r(ba4.b(mi4Var, this, this));
+        sb.append(this.f[1]);
+        sb.append(";opcolor2=");
+        pp1.r(ba4.b(mi4Var, this, this));
+        return mm9.k(sb, this.f[2], "]");
     }
 }

@@ -1,53 +1,41 @@
 // default package
 
-import android.os.Build;
-import java.util.Locale;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public abstract class d11 {
-    public static final /* synthetic */ int a = 0;
-
-    static {
-        if (Build.VERSION.SDK_INT >= 30) {
-            foa.f(30);
-            foa.f(31);
-            foa.f(33);
-            foa.f(1000000);
-        }
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class d11 extends h11 {
+    @Override // h11
+    public final float a() {
+        return 1.0f;
     }
 
-    public static final boolean a() {
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 33) {
-            return true;
+    @Override // h11
+    public final float c() {
+        return 1.0f;
+    }
+
+    @Override // h11
+    public final int d() {
+        return R.raw.photo_eraser;
+    }
+
+    @Override // h11
+    public final float f() {
+        return 0.35f;
+    }
+
+    @Override // h11
+    public final String h(int i) {
+        if (i == 0) {
+            return "blitWithMaskEraser";
         }
-        if (i >= 32) {
-            String str = Build.VERSION.CODENAME;
-            str.getClass();
-            if (!"REL".equals(str)) {
-                Locale locale = Locale.ROOT;
-                String upperCase = str.toUpperCase(locale);
-                upperCase.getClass();
-                Integer num = upperCase.equals("BAKLAVA") ? r1 : null;
-                String upperCase2 = "Tiramisu".toUpperCase(locale);
-                upperCase2.getClass();
-                r1 = upperCase2.equals("BAKLAVA") ? 0 : null;
-                if (num != null) {
-                    if (r1 == null || num.intValue() >= r1.intValue()) {
-                        return true;
-                    }
-                } else if (r1 == null) {
-                    String upperCase3 = str.toUpperCase(locale);
-                    upperCase3.getClass();
-                    String upperCase4 = "Tiramisu".toUpperCase(locale);
-                    upperCase4.getClass();
-                    if (upperCase3.compareTo(upperCase4) >= 0) {
-                        return true;
-                    }
-                }
-            }
+        if (i == 1) {
+            return "compositeWithMaskEraser";
         }
-        return false;
+        if (i != 2) {
+            return null;
+        }
+        return "brush";
     }
 }

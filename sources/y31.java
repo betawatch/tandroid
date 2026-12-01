@@ -1,129 +1,68 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.PorterDuff;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class y31 extends FrameLayout {
-    public float E;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class y31 implements a7c {
     public final int a;
-    public final rb0 b;
-    public final de0 c;
-    public final LinearLayout d;
-    public final in e;
-    public final in f;
-    public final nj2 h;
-    public final ImageView n;
-    public boolean r;
-    public long s;
-    public long w;
-    public int x;
-    public String y;
+    public final kq4 b;
+    public final wp3 c = new wp3();
+    public kq4 d;
+    public a7c e;
+    public long f;
 
-    public y31(cv1 cv1Var, trb trbVar, Activity activity) {
-        super(activity);
-        this.a = cv1Var.getCurrentAccount();
-        this.r = false;
-        de0 de0Var = new de0(activity);
-        this.c = de0Var;
-        TLRPC.User X1 = cv1Var.getMessagesController().X1(Long.valueOf(this.w));
-        rb0 rb0Var = new rb0((trb) null);
-        this.b = rb0Var;
-        rb0Var.q(X1);
-        de0Var.setRoundRadius(hl.M(16.0f));
-        de0Var.g(X1, rb0Var);
-        addView(de0Var, rwe.d(32, 32.0f, 19, 10.0f, 0.0f, 10.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(activity);
-        this.d = linearLayout;
-        linearLayout.setOrientation(1);
-        in inVar = new in(activity, false, false, false);
-        this.e = inVar;
-        inVar.n = false;
-        inVar.getDrawable().r(true, false);
-        inVar.setTypeface(hl.o());
-        inVar.setTextSize(hl.M(14.0f));
-        inVar.setText(jfc.r(X1));
-        vsb.U(inVar, xrb.G6, trbVar);
-        inVar.setEllipsizeByGradient(true);
-        linearLayout.addView(inVar, rwe.k(0.0f, 0.0f, 0.0f, 1.0f, -1, 17));
-        in inVar2 = new in(activity, false, false, false);
-        this.f = inVar2;
-        inVar2.n = false;
-        inVar2.getDrawable().r(true, false);
-        inVar2.setTextSize(hl.M(13.0f));
-        inVar2.setText(xd6.M0(2131753685, null));
-        vsb.U(inVar2, xrb.Xe, trbVar);
-        inVar2.setEllipsizeByGradient(true);
-        linearLayout.addView(inVar2, rwe.o(-1, 17));
-        addView(linearLayout, rwe.d(-2, -2.0f, 16, 52.0f, 0.0f, 49.0f, 0.0f));
-        nj2 nj2Var = new nj2(activity);
-        this.h = nj2Var;
-        nj2Var.getDrawable().r(true, true);
-        nj2Var.b(0.75f, 350L, v43.h);
-        nj2Var.setScaleProperty(0.6f);
-        nj2Var.setTypeface(hl.o());
-        int M = hl.M(14.0f);
-        int i = xrb.Fi;
-        int v0 = xrb.v0(i, trbVar);
-        int v = xrb.v(xrb.v0(i, trbVar), xrb.p1(0.12f, -1));
-        hf0 i0 = xrb.i0(M, M, M, M, v0, v, v);
-        rsb M2 = vsb.M(i);
-        nj2Var.setBackground(i0);
-        vsb.j(nj2Var, i0, M2, null, trbVar);
-        nj2Var.setTextSize(hl.M(14.0f));
-        nj2Var.setGravity(5);
-        vsb.U(nj2Var, xrb.Ji, trbVar);
-        nj2Var.setPadding(hl.M(13.0f), 0, hl.M(13.0f), 0);
-        nj2Var.setOnClickListener(new k1(this, (byte) 25));
-        nj2Var.setOnWidthUpdatedListener(new x31(this, (byte) 0));
-        nj2Var.setText(xd6.M0(this.r ? 2131753686 : 2131753683, null));
-        addView(nj2Var, rwe.d(64, 28.0f, 21, 0.0f, 0.0f, 46.0f, 0.0f));
-        ImageView imageView = new ImageView(activity);
-        this.n = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageResource(R.drawable.msg_mini_customize);
-        int i2 = xrb.i6;
-        hf0 N = xrb.N(xrb.v0(i2, trbVar), 0, 0);
-        rsb M3 = vsb.M(i2);
-        imageView.setBackground(N);
-        vsb.j(imageView, N, null, M3, trbVar);
-        vsb.s(imageView, xrb.Ue, trbVar, PorterDuff.Mode.MULTIPLY);
-        imageView.setOnClickListener(new c0(this, cv1Var, trbVar, (byte) 11));
-        addView(imageView, rwe.d(32, 32.0f, 21, 8.0f, 0.0f, 6.0f, 0.0f));
+    public y31(int i, int i2, kq4 kq4Var) {
+        this.a = i2;
+        this.b = kq4Var;
     }
 
-    public final void a(int i, long j, long j2, String str) {
-        this.s = j;
-        this.w = j2;
-        this.y = str;
-        this.x = i;
-        this.r = (i & 1) != 0;
-        TLRPC.User X1 = ef7.s1(this.a).X1(Long.valueOf(j2));
-        rb0 rb0Var = this.b;
-        rb0Var.q(X1);
-        this.c.g(X1, rb0Var);
-        this.e.setText(jfc.r(X1));
-        this.f.setText(xd6.M0(this.r ? 2131753684 : 2131753685, null));
-        this.h.setText(xd6.M0(this.r ? 2131753686 : 2131753683, null));
+    @Override // a7c
+    public final void a(long j, int i, int i2, int i3, z6c z6cVar) {
+        long j2 = this.f;
+        if (j2 != -9223372036854775807L && j >= j2) {
+            this.e = this.c;
+        }
+        a7c a7cVar = this.e;
+        String str = jhc.a;
+        a7cVar.a(j, i, i2, i3, z6cVar);
     }
 
-    public final void b() {
-        float f = this.E;
-        float c = this.h.getDrawable().c() + f + r1.getPaddingLeft() + r1.getPaddingRight() + hl.M(12.0f);
-        this.e.setRightPadding(c);
-        this.f.setRightPadding(c);
+    @Override // a7c
+    public final void b(m28 m28Var, int i, int i2) {
+        a7c a7cVar = this.e;
+        String str = jhc.a;
+        a7cVar.e(i, m28Var);
     }
 
-    public void setLeftMargin(float f) {
-        this.E = f;
-        this.c.setTranslationX(f);
-        this.d.setTranslationX(f);
-        b();
+    @Override // a7c
+    public final int c(f83 f83Var, int i, boolean z) {
+        a7c a7cVar = this.e;
+        String str = jhc.a;
+        return a7cVar.f(f83Var, i, z);
+    }
+
+    @Override // a7c
+    public final /* synthetic */ void e(int i, m28 m28Var) {
+        nsb.b(this, m28Var, i);
+    }
+
+    @Override // a7c
+    public final int f(f83 f83Var, int i, boolean z) {
+        return c(f83Var, i, z);
+    }
+
+    @Override // a7c
+    public final void g(kq4 kq4Var) {
+        kq4 kq4Var2 = this.b;
+        if (kq4Var2 != null) {
+            kq4Var = kq4Var.d(kq4Var2);
+        }
+        this.d = kq4Var;
+        a7c a7cVar = this.e;
+        String str = jhc.a;
+        a7cVar.g(kq4Var);
+    }
+
+    @Override // a7c
+    public final void d(long j) {
     }
 }

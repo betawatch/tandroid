@@ -1,42 +1,29 @@
 // default package
 
-import android.graphics.RectF;
+import android.content.Context;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class zgc {
-    public final RectF e = new RectF();
-    public final ygc a = new ygc(0.0f);
-    public final ygc b = new ygc(0.0f);
-    public final ygc c = new ygc(0.0f);
-    public final ygc d = new ygc(0.0f);
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class zgc extends qs4 {
+    public final l7 L;
+    public final /* synthetic */ ahc M;
 
-    public final boolean a(float f) {
-        return this.d.a(f) || (this.c.a(f) || (this.b.a(f) || this.a.a(f)));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zgc(ahc ahcVar, Context context, ysb ysbVar) {
+        super(context, ysbVar);
+        this.M = ahcVar;
+        l7 l7Var = this.r;
+        this.L = l7Var;
+        l7Var.setImeOptions(268435459);
+        l7Var.setHint(ve6.M0(2131742983, null));
+        l7Var.addTextChangedListener(new vk6(this, (byte) 22));
+        l7Var.setOnEditorActionListener(new j(this, (byte) 28));
     }
 
-    public final boolean b(float f, float f2, float f3, float f4) {
-        return this.a.b(f) || this.b.b(f2) || this.c.b(f3) || this.d.b(f4);
-    }
-
-    public final void c(boolean z) {
-        this.a.c(z);
-        this.b.c(z);
-        this.c.c(z);
-        this.d.c(z);
-    }
-
-    public final void d(float f, float f2, float f3, float f4) {
-        this.a.d(f);
-        this.b.d(f2);
-        this.c.d(f3);
-        this.d.d(f4);
-    }
-
-    public final void e(float f, float f2, float f3, float f4) {
-        this.a.c = f;
-        this.b.c = f2;
-        this.c.c = f3;
-        this.d.c = f4;
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        this.M.z0(motionEvent, this.L);
+        return super.onInterceptTouchEvent(motionEvent);
     }
 }

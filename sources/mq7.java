@@ -1,63 +1,48 @@
 // default package
 
-import android.app.PendingIntent;
-import android.os.Bundle;
-import androidx.core.graphics.drawable.IconCompat;
-import java.util.ArrayList;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class mq7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pq7 b;
+    public final /* synthetic */ fz9 c;
+    public final /* synthetic */ String d;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class mq7 {
-    public final IconCompat a;
-    public final CharSequence b;
-    public final PendingIntent c;
-    public boolean d;
-    public final Bundle e;
-    public ArrayList f;
-    public byte g;
-    public boolean h;
-
-    public mq7(int i, PendingIntent pendingIntent, String str) {
-        IconCompat e = i == 0 ? null : IconCompat.e(null, "", i);
-        Bundle bundle = new Bundle();
-        this.d = true;
-        this.h = true;
-        this.a = e;
-        this.b = yq7.c(str);
-        this.c = pendingIntent;
-        this.e = bundle;
-        this.f = null;
-        this.d = true;
-        this.g = (byte) 0;
-        this.h = true;
+    public /* synthetic */ mq7(pq7 pq7Var, fz9 fz9Var, String str, byte b) {
+        this.a = b;
+        this.b = pq7Var;
+        this.c = fz9Var;
+        this.d = str;
     }
 
-    public final void a(id9 id9Var) {
-        ArrayList arrayList = this.f;
-        if (arrayList == null) {
-            arrayList = new ArrayList();
-            this.f = arrayList;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        String str = this.d;
+        fz9 fz9Var = this.c;
+        pq7 pq7Var = this.b;
+        switch (b) {
+            case 0:
+                fz9Var.dismiss();
+                gl.g(str);
+                p31.b0(pq7Var.a).i(ve6.M0(2131742844, null)).j();
+                break;
+            case 1:
+                pq7Var.getClass();
+                fz9Var.dismiss();
+                gl.g("@".concat(str));
+                p31.b0(pq7Var.a).i(ve6.M0(2131743312, null)).j();
+                break;
+            case 2:
+                fz9Var.dismiss();
+                gl.g(str);
+                p31.b0(pq7Var.a).i(ve6.M0(2131752526, null)).j();
+                break;
+            default:
+                fz9Var.dismiss();
+                gl.g(str);
+                p31.b0(pq7Var.a).i(ve6.M0(2131746054, null)).j();
+                break;
         }
-        arrayList.add(id9Var);
-    }
-
-    public final nq7 b() {
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = new ArrayList();
-        ArrayList arrayList3 = this.f;
-        if (arrayList3 != null) {
-            int size = arrayList3.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList3.get(i);
-                i++;
-                id9 id9Var = (id9) obj;
-                id9Var.getClass();
-                arrayList2.add(id9Var);
-            }
-        }
-        if (!arrayList.isEmpty()) {
-        }
-        return new nq7(this.a, this.b, this.c, this.e, arrayList2.isEmpty() ? null : (id9[]) arrayList2.toArray(new id9[arrayList2.size()]), this.d, this.g, this.h);
     }
 }

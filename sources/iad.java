@@ -1,34 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class iad extends wad {
-    public final /* synthetic */ byte b = 0;
-    public final /* synthetic */ Object c;
+public final class iad {
+    public final byte a;
+    public final long b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public iad(jad jadVar, jad jadVar2) {
-        super(jadVar2);
-        this.c = jadVar;
+    /* JADX WARN: Multi-variable type inference failed */
+    public iad(int i, long j) {
+        this.a = i;
+        this.b = j;
     }
 
-    @Override // wad
-    public final void a() {
-        byte b = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                ((jad) obj).F0(1);
-                break;
-            default:
-                ((fg0) obj).a(new gt2(16, null, null));
-                break;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
+        if (!(obj instanceof iad)) {
+            return false;
+        }
+        iad iadVar = (iad) obj;
+        return this.a == iadVar.a && this.b == iadVar.b;
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public iad(mad madVar, vad vadVar, fg0 fg0Var) {
-        super(vadVar);
-        this.c = fg0Var;
+    public final int hashCode() {
+        long j = this.b;
+        return ((this.a ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j));
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("EventRecord{eventType=");
+        sb.append((int) this.a);
+        sb.append(", eventTimestamp=");
+        return sw6.q(sb, this.b, "}");
     }
 }

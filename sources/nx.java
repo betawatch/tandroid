@@ -1,57 +1,44 @@
 // default package
 
+import android.media.MediaCodec;
+import android.os.Build;
 import android.os.Handler;
-import android.os.Looper;
-import android.util.Log;
-import java.util.Iterator;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.atomic.AtomicBoolean;
+import android.os.Message;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class nx implements Runnable {
-    public static Handler f;
-    public final /* synthetic */ cdd e;
-    public volatile int b = 1;
-    public final AtomicBoolean c = new AtomicBoolean();
-    public final AtomicBoolean d = new AtomicBoolean();
-    public final fj7 a = new fj7(this, new ej7(this, 0));
+public final /* synthetic */ class nx implements MediaCodec.OnFrameRenderedListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gq6 b;
 
-    public nx(cdd cddVar) {
-        this.e = cddVar;
+    public /* synthetic */ nx(pp6 pp6Var, gq6 gq6Var, byte b) {
+        this.a = b;
+        this.b = gq6Var;
     }
 
-    public final void a() {
-        cdd cddVar = this.e;
-        Iterator it = cddVar.j.iterator();
-        int i = 0;
-        while (it.hasNext()) {
-            if (((d25) it.next()).a(cddVar)) {
-                i++;
-            }
+    @Override // android.media.MediaCodec.OnFrameRenderedListener
+    public final void onFrameRendered(MediaCodec mediaCodec, long j, long j2) {
+        byte b = this.a;
+        gq6 gq6Var = this.b;
+        switch (b) {
+            case 0:
+                Handler handler = gq6Var.a;
+                if (Build.VERSION.SDK_INT >= 30) {
+                    gq6Var.a(j);
+                    break;
+                } else {
+                    handler.sendMessageAtFrontOfQueue(Message.obtain(handler, 0, (int) (j >> 32), (int) j));
+                    break;
+                }
+            default:
+                Handler handler2 = gq6Var.a;
+                if (Build.VERSION.SDK_INT >= 30) {
+                    gq6Var.a(j);
+                    break;
+                } else {
+                    handler2.sendMessageAtFrontOfQueue(Message.obtain(handler2, 0, (int) (j >> 32), (int) j));
+                    break;
+                }
         }
-        try {
-            cddVar.i.tryAcquire(i, 5L, TimeUnit.SECONDS);
-        } catch (InterruptedException e) {
-            Log.i("GACSignInLoader", "Unexpected InterruptedException", e);
-            Thread.currentThread().interrupt();
-        }
-    }
-
-    public final void b(Object obj) {
-        Handler handler;
-        synchronized (nx.class) {
-            handler = f;
-            if (handler == null) {
-                handler = new Handler(Looper.getMainLooper());
-                f = handler;
-            }
-        }
-        handler.post(new avd((Object) this, obj, false, (byte) 7));
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        this.e.a();
     }
 }

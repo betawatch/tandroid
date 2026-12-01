@@ -1,80 +1,161 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class ei2 implements rw9 {
-    public final fi2 a;
-    public final pw9 b;
-    public final int c;
-    public boolean d;
-    public final /* synthetic */ fi2 e;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.text.TextUtils;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-    public ei2(fi2 fi2Var, fi2 fi2Var2, pw9 pw9Var, int i) {
-        this.e = fi2Var;
-        this.a = fi2Var2;
-        this.b = pw9Var;
-        this.c = i;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class ei2 extends qec {
+    public final fgc e;
+    public final long f;
+    public final dgc h;
+    public String n;
+    public rqa r;
+    public boolean s = false;
+
+    public ei2(fgc fgcVar, long j, dgc dgcVar) {
+        this.e = fgcVar;
+        this.f = j;
+        this.h = dgcVar;
+        di2 di2Var = new di2(this, (byte) 0);
+        if (fgcVar.b) {
+            di2Var.run();
+        } else {
+            fgcVar.e.add(di2Var);
+        }
     }
 
-    @Override // rw9
-    public final int a() {
-        return 0;
+    @Override // qec
+    public final void Y(ArrayList arrayList, oec oecVar) {
+        boolean isEmpty = TextUtils.isEmpty(this.n);
+        long j = this.f;
+        if (isEmpty && j != 0) {
+            fdc c = fdc.c(1, R.drawable.msg_archive_hide, ve6.M0(2131751192, null));
+            c.s = true;
+            arrayList.add(c);
+            arrayList.add(fdc.D(null));
+        }
+        if (TextUtils.isEmpty(this.n)) {
+            pp1.o(2131751191, null, arrayList);
+        }
+        ArrayList arrayList2 = this.e.d;
+        int size = arrayList2.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList2.get(i2);
+            i2++;
+            TLRPC.Chat chat = (TLRPC.Chat) obj;
+            if (chat != null && !ae2.n0(chat)) {
+                i++;
+                if (!TextUtils.isEmpty(this.n)) {
+                    String lowerCase = this.n.toLowerCase();
+                    String J3 = gl.J3(lowerCase);
+                    String lowerCase2 = chat.title.toLowerCase();
+                    String J32 = gl.J3(lowerCase2);
+                    if (!lowerCase2.startsWith(lowerCase) && !mm9.s(" ", lowerCase, lowerCase2) && !J32.startsWith(J3) && !J32.contains(" ".concat(J3))) {
+                    }
+                }
+                long j2 = chat.id;
+                fdc fdcVar = new fdc(11);
+                fdcVar.x = true;
+                fdcVar.y = -j2;
+                fdcVar.M(j == j2);
+                arrayList.add(fdcVar);
+            }
+        }
+        if (TextUtils.isEmpty(this.n) && i == 0) {
+            fdc c2 = fdc.c(2, R.drawable.msg_channel_create, ve6.M0(2131751189, null));
+            c2.r = true;
+            arrayList.add(c2);
+        }
+        arrayList.add(fdc.D(null));
+        rqa rqaVar = this.r;
+        if (rqaVar != null) {
+            rqaVar.setVisibility(i > 5 ? 0 : 8);
+        }
     }
 
-    public final void b() {
-        if (this.d) {
+    @Override // qec
+    public final CharSequence Z() {
+        return ve6.M0(2131751188, null);
+    }
+
+    @Override // qec
+    public final void a0(fdc fdcVar, View view) {
+        int i = fdcVar.d;
+        dgc dgcVar = this.h;
+        if (i == 1) {
+            dgcVar.a(null);
+            finishFragment();
             return;
         }
-        fi2 fi2Var = this.e;
-        kp kpVar = fi2Var.h;
-        int[] iArr = fi2Var.b;
-        int i = this.c;
-        kpVar.i(iArr[i], fi2Var.c[i], 0, null, fi2Var.K);
-        this.d = true;
+        if (i != 2) {
+            if (fdcVar.a == 12) {
+                finishFragment();
+                dgcVar.a(getMessagesController().M0(Long.valueOf(-fdcVar.y)));
+                return;
+            }
+            return;
+        }
+        this.s = true;
+        SharedPreferences e1 = fg7.e1();
+        boolean z = r11.a;
+        presentFragment(new u8(0));
+        e1.edit().putBoolean("channel_intro", true).apply();
     }
 
-    @Override // rw9
-    public final int h(ao4 ao4Var, ea3 ea3Var, int i) {
-        fi2 fi2Var = this.e;
-        if (fi2Var.y()) {
-            return -3;
-        }
-        pg0 pg0Var = fi2Var.M;
-        pw9 pw9Var = this.b;
-        if (pg0Var != null && pg0Var.e(this.c + 1) <= pw9Var.v()) {
-            return -3;
-        }
-        b();
-        return pw9Var.F(ao4Var, ea3Var, i, fi2Var.S);
+    @Override // qec
+    public final boolean b0(fdc fdcVar, View view) {
+        return false;
     }
 
-    @Override // rw9
-    public final boolean j() {
-        fi2 fi2Var = this.e;
-        return !fi2Var.y() && this.b.A(fi2Var.S);
+    @Override // qec, org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        qqa F = this.simpleActionBar.F();
+        getResourceProvider();
+        rqa a = F.a(0, R.drawable.outline_header_search);
+        a.N();
+        a.E0 = new b20(this, (byte) 6);
+        this.r = a;
+        a.setSearchFieldHint(ve6.M0(2131745556, null));
+        this.r.setContentDescription(ve6.M0(2131745556, null));
+        this.r.setVisibility(8);
+        setHasOwnBackground(true);
+        super.createView(context);
+        this.a.x1();
+        this.a.setSectionsDrawBackground(true);
+        return this.fragmentView;
     }
 
-    @Override // rw9
-    public final int n(long j) {
-        fi2 fi2Var = this.e;
-        if (fi2Var.y()) {
-            return 0;
-        }
-        boolean z = fi2Var.S;
-        pw9 pw9Var = this.b;
-        int x = pw9Var.x(j, z);
-        pg0 pg0Var = fi2Var.M;
-        if (pg0Var != null) {
-            x = Math.min(x, pg0Var.e(this.c + 1) - pw9Var.v());
-        }
-        pw9Var.L(x);
-        if (x > 0) {
-            b();
-        }
-        return x;
+    @Override // org.telegram.ui.ActionBar.e
+    public final tb9 getListViewForSimpleGlass() {
+        return this.a;
     }
 
-    @Override // rw9
-    public final void g() {
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onResume() {
+        super.onResume();
+        if (this.s) {
+            fgc fgcVar = this.e;
+            fgcVar.b = false;
+            fgcVar.e.add(new di2(this, (byte) 1));
+            this.s = false;
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

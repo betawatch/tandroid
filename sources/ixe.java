@@ -1,6 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import android.os.IBinder;
+import android.os.IInterface;
+
 /* loaded from: classes.dex */
-public interface ixe {
+public final class ixe extends t25 {
+    @Override // sg0
+    public final /* synthetic */ IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.clearcut.internal.IClearcutLoggerService");
+        return queryLocalInterface instanceof rff ? (rff) queryLocalInterface : new rff(iBinder);
+    }
+
+    @Override // sg0
+    public final int i() {
+        return 11925000;
+    }
+
+    @Override // sg0
+    public final String l() {
+        return "com.google.android.gms.clearcut.internal.IClearcutLoggerService";
+    }
+
+    @Override // sg0
+    public final String n() {
+        return "com.google.android.gms.clearcut.service.START";
+    }
 }

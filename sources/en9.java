@@ -1,190 +1,88 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.ColorMatrix;
-import android.graphics.ColorMatrixColorFilter;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.RadialProgress2;
+import android.text.TextUtils;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes3.dex */
 public final class en9 {
-    public static ColorMatrixColorFilter f;
-    public final ImageReceiver a;
-    public final ImageReceiver b;
-    public Bitmap c;
-    public final RadialProgress2 d;
-    public v27 e;
+    public final xk0 a;
+    public final int b;
+    public final /* synthetic */ hn9 c;
 
-    public en9(bn9 bn9Var, trb trbVar) {
-        this.a = new ImageReceiver(bn9Var);
-        this.b = new ImageReceiver(bn9Var);
-        RadialProgress2 radialProgress2 = new RadialProgress2(bn9Var, trbVar);
-        this.d = radialProgress2;
-        radialProgress2.d = -1;
-        radialProgress2.setColors(1711276032, 2130706432, -1, -2500135);
-        radialProgress2.setIcon(3, false, false);
+    public en9(hn9 hn9Var, xk0 xk0Var, int i) {
+        this.c = hn9Var;
+        this.a = xk0Var;
+        this.b = i;
     }
 
-    public final void a() {
-        String sb;
-        TLRPC.Photo photo;
-        TLRPC.Document document;
-        TLRPC.PhotoSize photoSize;
-        int abs;
-        v27 v27Var = this.e;
-        TLRPC.PhotoSize photoSize2 = null;
-        ImageReceiver imageReceiver = this.a;
-        if (v27Var == null) {
-            imageReceiver.g0(null);
+    public final void a(String str, TL_keyboard.InlineButtonType inlineButtonType) {
+        TL_iv.pageBlockButtonRow d;
+        if (TextUtils.isEmpty(str) || !vn9.c(inlineButtonType) || (d = d()) == null) {
             return;
         }
-        int i = hl.q.x;
-        String n = se4.n(i, i, "_");
-        StringBuilder sb2 = new StringBuilder();
-        v27 v27Var2 = this.e;
-        if (v27Var2 == null) {
-            sb = "null";
-        } else {
-            String str = v27Var2.b ? "v" : v27Var2.c ? "a" : "p";
-            if (v27Var2.e != null) {
-                StringBuilder l = b00.l(str, ":local:");
-                l.append(this.e.e);
-                sb = l.toString();
-            } else {
-                long j = 0;
-                if (v27Var2.b()) {
-                    v27 v27Var3 = this.e;
-                    TLRPC.Document document2 = v27Var3.h;
-                    if (document2 != null) {
-                        j = document2.id;
-                    } else {
-                        TLRPC.Photo photo2 = v27Var3.g;
-                        if (photo2 != null) {
-                            j = photo2.id;
-                        }
-                    }
-                }
-                StringBuilder l2 = b00.l(str, ":");
-                l2.append((int) this.e.a);
-                l2.append(":");
-                l2.append(j);
-                sb = l2.toString();
+        int i = this.b;
+        boolean z = i >= 0 && i < d.buttons.size();
+        if (z || d.buttons.size() < 8) {
+            hn9 hn9Var = this.c;
+            ul9 ul9Var = hn9Var.R3;
+            if (ul9Var != null) {
+                ul9Var.d();
             }
-        }
-        sb2.append(sb);
-        sb2.append("@");
-        sb2.append(n);
-        if (sb2.toString().equals(null)) {
-            return;
-        }
-        this.e.getClass();
-        v27 v27Var4 = this.e;
-        boolean z = v27Var4.b;
-        String str2 = v27Var4.e;
-        if (!z) {
-            if (str2 != null) {
-                imageReceiver.o0(v27Var4.l, v27Var4.m, true);
-                imageReceiver.d0(mp5.g(this.e.e), n, null, null, null, 0);
-                return;
-            } else {
-                if (!v27Var4.b() || (photo = this.e.g) == null) {
-                    imageReceiver.g0(null);
-                    return;
-                }
-                TLRPC.PhotoSize x = zc4.x(photo.sizes, hl.Z0(false), false, null, false);
-                TLRPC.PhotoSize x2 = zc4.x(this.e.g.sizes, 100, false, null, false);
-                imageReceiver.o0(0, 0, false);
-                imageReceiver.Z(mp5.i(x, this.e.g), n, mp5.i(x2, this.e.g), n, null, 0L, null, this.e.g, 0);
-                return;
+            TL_keyboard.PageButton pageButton = z ? d.buttons.get(i) : new TL_keyboard.PageButton();
+            pageButton.text = fr9.f(str);
+            pageButton.type = inlineButtonType;
+            if (pageButton.style == null) {
+                pageButton.style = new TL_keyboard.RichButtonStyle();
             }
-        }
-        if (str2 != null) {
-            imageReceiver.o0(0, 0, false);
-            imageReceiver.Y(mp5.o(this.e.e), "g", null, n, null, n, null, 0L, null, null, 0);
-            return;
-        }
-        if (!v27Var4.b() || (document = this.e.h) == null) {
-            imageReceiver.g0(null);
-            return;
-        }
-        ArrayList<TLRPC.PhotoSize> arrayList = document.thumbs;
-        int Z0 = hl.Z0(false);
-        if (arrayList == null) {
-            photoSize = null;
-        } else {
-            int i2 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-            photoSize = null;
-            for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                TLRPC.PhotoSize photoSize3 = arrayList.get(i3);
-                if (!(photoSize3 instanceof TLRPC.TL_photoStrippedSize) && !(photoSize3 instanceof TLRPC.TL_photoPathSize) && (abs = Math.abs(Math.max(photoSize3.w, photoSize3.h) - Z0)) < i2) {
-                    photoSize = photoSize3;
-                    i2 = abs;
-                }
+            if (!z) {
+                d.buttons.add(pageButton);
             }
-        }
-        ArrayList<TLRPC.PhotoSize> arrayList2 = this.e.h.thumbs;
-        if (arrayList2 != null) {
-            int i4 = 0;
-            while (true) {
-                if (i4 >= arrayList2.size()) {
-                    break;
-                }
-                if (arrayList2.get(i4) instanceof TLRPC.TL_photoStrippedSize) {
-                    photoSize2 = arrayList2.get(i4);
-                    break;
-                }
-                i4++;
+            hn9Var.g3.O(false);
+            ul9 ul9Var2 = hn9Var.R3;
+            if (ul9Var2 != null) {
+                ul9Var2.h();
             }
+            hn9Var.p3.onContentChanged();
         }
-        imageReceiver.o0(0, 0, false);
-        imageReceiver.Y(mp5.b(this.e.h), "g", mp5.c(photoSize, this.e.h), n, mp5.c(photoSize2, this.e.h), n, null, 0L, null, this.e.h, 0);
     }
 
-    public final boolean b() {
-        ImageReceiver imageReceiver;
-        Bitmap n;
-        if (c() && (n = (imageReceiver = this.a).n()) != null && !n.isRecycled()) {
-            ImageReceiver imageReceiver2 = this.b;
-            if ((imageReceiver2.n() == null || imageReceiver.m() == null) && (n != this.c || imageReceiver2.n() == null)) {
-                this.c = n;
-                imageReceiver2.f0(Utilities.D(n, false));
-                ColorMatrixColorFilter colorMatrixColorFilter = f;
-                if (colorMatrixColorFilter == null) {
-                    ColorMatrix colorMatrix = new ColorMatrix();
-                    hl.m2(colorMatrix, 0.9f);
-                    hl.i(colorMatrix, 0.6f);
-                    ColorMatrixColorFilter colorMatrixColorFilter2 = new ColorMatrixColorFilter(colorMatrix);
-                    f = colorMatrixColorFilter2;
-                    colorMatrixColorFilter = colorMatrixColorFilter2;
-                }
-                imageReceiver2.p1 = colorMatrixColorFilter;
-            }
-            if (imageReceiver2.n() != null) {
-                return true;
-            }
+    public final void b() {
+        int i;
+        TL_iv.pageBlockButtonRow d = d();
+        if (d == null || (i = this.b) < 0 || i >= d.buttons.size()) {
+            return;
         }
-        return false;
+        hn9 hn9Var = this.c;
+        ul9 ul9Var = hn9Var.R3;
+        if (ul9Var != null) {
+            ul9Var.d();
+        }
+        d.buttons.remove(i);
+        hn9Var.g3.O(false);
+        ul9 ul9Var2 = hn9Var.R3;
+        if (ul9Var2 != null) {
+            ul9Var2.h();
+        }
+        hn9Var.p3.onContentChanged();
     }
 
     public final boolean c() {
-        v27 v27Var = this.e;
-        if (v27Var != null) {
-            return v27Var.e != null || v27Var.b();
-        }
-        return false;
+        int i;
+        TL_iv.pageBlockButtonRow d = d();
+        return d != null && (i = this.b) >= 0 && i < d.buttons.size();
     }
 
-    public final boolean d() {
-        v27 v27Var = this.e;
-        if (v27Var == null || v27Var.b || v27Var.b()) {
-            return false;
+    public final TL_iv.pageBlockButtonRow d() {
+        xk0 xk0Var = this.a;
+        if (xk0Var == null) {
+            return null;
         }
-        int i = this.e.l;
-        return i == 90 || i == 270;
+        TL_iv.PageBlock pageBlock = xk0Var.b;
+        if (pageBlock instanceof TL_iv.pageBlockButtonRow) {
+            return (TL_iv.pageBlockButtonRow) pageBlock;
+        }
+        return null;
     }
 }

@@ -1,17 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class vi5 {
-    public final gj5 a;
-    public final long b;
-    public final int c;
-    public final boolean d;
+import android.os.Bundle;
+import j$.util.Objects;
 
-    public vi5(gj5 gj5Var, long j, int i) {
-        this.a = gj5Var;
-        this.b = j;
-        this.c = i;
-        this.d = (gj5Var instanceof dj5) && ((dj5) gj5Var).y;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class vi5 extends i79 {
+    public static final String d;
+    public static final String e;
+    public final boolean b;
+    public final boolean c;
+
+    static {
+        String str = jhc.a;
+        d = "1";
+        e = "2";
+    }
+
+    public vi5() {
+        this.b = false;
+        this.c = false;
+    }
+
+    @Override // i79
+    public final boolean b() {
+        return this.b;
+    }
+
+    @Override // i79
+    public final Bundle c() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(i79.a, 0);
+        bundle.putBoolean(d, this.b);
+        bundle.putBoolean(e, this.c);
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof vi5)) {
+            return false;
+        }
+        vi5 vi5Var = (vi5) obj;
+        return this.c == vi5Var.c && this.b == vi5Var.b;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Boolean.valueOf(this.b), Boolean.valueOf(this.c));
+    }
+
+    public vi5(boolean z) {
+        this.b = true;
+        this.c = z;
     }
 }

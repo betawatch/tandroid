@@ -1,172 +1,126 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class nsc implements di7 {
-    public final String a;
-    public final String b;
+import android.text.SpannableStringBuilder;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.c;
 
-    public nsc(String str, String str2) {
-        this.a = dwd.d(str);
-        this.b = str2;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class nsc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rsc b;
+
+    public /* synthetic */ nsc(rsc rscVar, byte b) {
+        this.a = b;
+        this.b = rscVar;
     }
 
-    @Override // di7
-    public final np4 a() {
-        return null;
-    }
-
-    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
-    @Override // di7
-    public final void b(rv6 rv6Var) {
-        String str = this.a;
-        str.getClass();
-        char c = 65535;
-        switch (str.hashCode()) {
-            case -1935137620:
-                if (str.equals("TOTALTRACKS")) {
-                    c = 0;
-                    break;
-                }
-                break;
-            case -215998278:
-                if (str.equals("TOTALDISCS")) {
-                    c = 1;
-                    break;
-                }
-                break;
-            case -113312716:
-                if (str.equals("TRACKNUMBER")) {
-                    c = 2;
-                    break;
-                }
-                break;
-            case 62359119:
-                if (str.equals("ALBUM")) {
-                    c = 3;
-                    break;
-                }
-                break;
-            case 67703139:
-                if (str.equals("GENRE")) {
-                    c = 4;
-                    break;
-                }
-                break;
-            case 79833656:
-                if (str.equals("TITLE")) {
-                    c = 5;
-                    break;
-                }
-                break;
-            case 428414940:
-                if (str.equals("DESCRIPTION")) {
-                    c = 6;
-                    break;
-                }
-                break;
-            case 905239725:
-                if (str.equals("DISCSUBTITLE")) {
-                    c = 7;
-                    break;
-                }
-                break;
-            case 993300766:
-                if (str.equals("DISCNUMBER")) {
-                    c = '\b';
-                    break;
-                }
-                break;
-            case 1746739798:
-                if (str.equals("ALBUMARTIST")) {
-                    c = '\t';
-                    break;
-                }
-                break;
-            case 1939198791:
-                if (str.equals("ARTIST")) {
-                    c = '\n';
-                    break;
-                }
-                break;
-        }
-        String str2 = this.b;
-        switch (c) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        rsc rscVar;
+        byte b = this.a;
+        rsc rscVar2 = this.b;
+        switch (b) {
             case 0:
-                Integer f = que.f(str2);
-                if (f != null) {
-                    rv6Var.p = f;
+                if (!rscVar2.R && rscVar2.W <= 0.0f && (rscVar = ((zsc) rscVar2.a.e).L) != null) {
+                    gl.C2(rscVar);
                     break;
                 }
                 break;
-            case 1:
-                Integer f2 = que.f(str2);
-                if (f2 != null) {
-                    rv6Var.E = f2;
-                    break;
+            default:
+                if (rscVar2.f0 == 0) {
+                    rscVar2.f0 = -1;
+                    rscVar2.invalidate();
+                    try {
+                        rscVar2.performHapticFeedback(3, 2);
+                    } catch (Exception unused) {
+                    }
+                    zsc zscVar = (zsc) rscVar2.a.e;
+                    String trim = zscVar.n.trim();
+                    if (!trim.isEmpty() && zscVar.c == 4) {
+                        c cVar = zscVar.b;
+                        ssc sscVar = new ssc(zscVar, (byte) 1);
+                        rsc rscVar3 = zscVar.L;
+                        ChatActivityEnterView chatActivityEnterView = cVar.a;
+                        int i = ChatActivityEnterView.X7;
+                        ysb ysbVar = chatActivityEnterView.K4;
+                        ov1 ov1Var = chatActivityEnterView.E3;
+                        qx1 qx1Var = chatActivityEnterView.K0;
+                        if (qx1Var != null && qx1Var.getWidth() > 0) {
+                            aa7 aa7Var = chatActivityEnterView.M0;
+                            if (aa7Var != null) {
+                                aa7Var.f(false);
+                            }
+                            gl.r(chatActivityEnterView.p6);
+                            ny1 ny1Var = new ny1(chatActivityEnterView, chatActivityEnterView.getContext(), ysbVar, rscVar3);
+                            chatActivityEnterView.M0 = ny1Var;
+                            ny1Var.setOnDismissListener(new pw1(chatActivityEnterView, (byte) 0));
+                            px pxVar = rscVar3 != null ? new px(rscVar3) : null;
+                            boolean[] zArr = new boolean[1];
+                            if (pxVar != null) {
+                                aa7 aa7Var2 = chatActivityEnterView.M0;
+                                wj4 wj4Var = new wj4();
+                                wj4Var.c = zArr;
+                                wj4Var.d = pxVar;
+                                wj4Var.b = new float[4];
+                                aa7Var2.m0 = wj4Var;
+                                aa7Var2.n0 = pxVar;
+                            }
+                            TLRPC.TL_message tL_message = new TLRPC.TL_message();
+                            tL_message.out = true;
+                            tL_message.peer_id = fg7.s1(chatActivityEnterView.R).y1(chatActivityEnterView.F3);
+                            tL_message.from_id = fg7.s1(chatActivityEnterView.R).y1(bgc.h(chatActivityEnterView.R).e());
+                            CharSequence[] charSequenceArr = {new SpannableStringBuilder(trim)};
+                            a87.d(charSequenceArr[0], true);
+                            tL_message.entities.addAll(ov6.d0(chatActivityEnterView.R).Y(charSequenceArr, true, true));
+                            tL_message.message = charSequenceArr[0].toString();
+                            a87 a87Var = chatActivityEnterView.I3;
+                            if (a87Var != null && !a87Var.p) {
+                                TLRPC.TL_messageReplyHeader tL_messageReplyHeader = new TLRPC.TL_messageReplyHeader();
+                                a87 a87Var2 = chatActivityEnterView.J3;
+                                if (a87Var2 != null) {
+                                    tL_messageReplyHeader.flags |= 2;
+                                    tL_messageReplyHeader.reply_to_top_id = a87Var2.e1();
+                                }
+                                tL_messageReplyHeader.flags |= 16;
+                                tL_messageReplyHeader.reply_to_msg_id = chatActivityEnterView.I3.e1();
+                                tL_message.reply_to = tL_messageReplyHeader;
+                            }
+                            a87 a87Var3 = new a87(chatActivityEnterView.R, tL_message, false, false);
+                            a87 a87Var4 = chatActivityEnterView.I3;
+                            if (a87Var4 != null && !a87Var4.p) {
+                                a87Var3.C = a87Var4;
+                            }
+                            a87Var3.B0 = true;
+                            a87Var3.W2 = Boolean.TRUE;
+                            a87Var3.D = 0;
+                            a87Var3.n0(null);
+                            a87Var3.w1 = true;
+                            chatActivityEnterView.M0.r(of4.u(a87Var3));
+                            qw1 qw1Var = new qw1(chatActivityEnterView, zArr, sscVar, trim, (byte) 0);
+                            chatActivityEnterView.M0.s(qx1Var, true, new f91(qw1Var, (byte) 10));
+                            if (chatActivityEnterView.F3 >= 0) {
+                                chatActivityEnterView.M0.a(ov1Var);
+                                chatActivityEnterView.M0.p(chatActivityEnterView.o7);
+                            }
+                            ix5 I = ix5.I(chatActivityEnterView, ysbVar, qx1Var);
+                            byte b2 = (ov1Var == null || !ogc.D(ov1Var.i())) ? (byte) 0 : (byte) 1;
+                            if (ov1Var != null && ov1Var.L4()) {
+                                I.b(R.drawable.msg_calendar2, ve6.M0(b2 != 0 ? 2131745234 : 2131745579, null), new xj1(chatActivityEnterView, qw1Var, (byte) 26), false);
+                            }
+                            if (b2 == 0 && (chatActivityEnterView.H0 <= 0 || chatActivityEnterView.c())) {
+                                I.b(R.drawable.input_notify_off, ve6.M0(2131745303, null), new no1(qw1Var, (byte) 13), false);
+                            }
+                            I.b0();
+                            chatActivityEnterView.M0.q(I);
+                            chatActivityEnterView.M0.show();
+                            break;
+                        }
+                    }
                 }
-                break;
-            case 2:
-                Integer f3 = que.f(str2);
-                if (f3 != null) {
-                    rv6Var.o = f3;
-                    break;
-                }
-                break;
-            case 3:
-                rv6Var.c = str2;
-                break;
-            case 4:
-                rv6Var.F = str2;
-                break;
-            case 5:
-                rv6Var.a = str2;
-                break;
-            case 6:
-                rv6Var.g = str2;
-                break;
-            case 7:
-                rv6Var.C = str2;
-                break;
-            case '\b':
-                Integer f4 = que.f(str2);
-                if (f4 != null) {
-                    rv6Var.D = f4;
-                    break;
-                }
-                break;
-            case '\t':
-                rv6Var.d = str2;
-                break;
-            case '\n':
-                rv6Var.b = str2;
                 break;
         }
-    }
-
-    @Override // di7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && nsc.class == obj.getClass()) {
-            nsc nscVar = (nsc) obj;
-            if (this.a.equals(nscVar.a) && this.b.equals(nscVar.b)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + ls2.j(527, 31, this.a);
-    }
-
-    public final String toString() {
-        return "VC: " + this.a + "=" + this.b;
     }
 }

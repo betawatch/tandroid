@@ -1,100 +1,70 @@
 // default package
 
-import android.app.Activity;
-import android.view.MotionEvent;
-import android.view.accessibility.AccessibilityNodeInfo;
-import org.telegram.messenger.MediaController;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class m10 extends s59 {
-    public final l10 E;
-    public final l10 F;
-    public long G;
-    public final /* synthetic */ float H;
-    public final /* synthetic */ i20 I;
-    public float r;
-    public float s;
-    public int w;
-    public long x;
-    public long y;
+public final /* synthetic */ class m10 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ix5 b;
+    public final /* synthetic */ ix5 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m10(i20 i20Var, Activity activity, float f) {
-        super(activity);
-        this.I = i20Var;
-        this.H = f;
-        this.w = 0;
-        this.E = new l10(this, (byte) 0);
-        this.F = new l10(this, (byte) 1);
+    public /* synthetic */ m10(ix5 ix5Var, ix5 ix5Var2, byte b) {
+        this.a = b;
+        this.b = ix5Var;
+        this.c = ix5Var2;
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.addAction(16);
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x0028, code lost:
-    
-        if (r6 != 3) goto L19;
-     */
-    @Override // android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        i20 i20Var = this.I;
-        m10 m10Var = i20Var.D1;
-        if (i20Var.M1.x || i20Var.A2 == 1) {
-            return false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ix5 ix5Var = this.c;
+        ix5 ix5Var2 = this.b;
+        switch (b) {
+            case 0:
+                ix5Var2.N(ix5Var);
+                break;
+            case 1:
+                ix5Var2.N(ix5Var);
+                break;
+            case 2:
+                ix5Var2.N(ix5Var);
+                break;
+            case 3:
+                ix5Var2.N(ix5Var);
+                break;
+            case 4:
+                ix5Var2.N(ix5Var);
+                break;
+            case 5:
+                ix5Var2.N(ix5Var);
+                break;
+            case 6:
+                ix5Var2.N(ix5Var);
+                break;
+            case 7:
+                ix5Var2.N(ix5Var);
+                break;
+            case 8:
+                Drawable[] drawableArr = PhotoViewer.e9;
+                ix5Var2.N(ix5Var);
+                break;
+            case 9:
+                ix5Var2.N(ix5Var);
+                break;
+            case 10:
+                ix5Var2.N(ix5Var);
+                break;
+            case 11:
+                ix5Var2.N(ix5Var);
+                break;
+            case 12:
+                ix5Var2.N(ix5Var);
+                break;
+            default:
+                ix5Var2.N(ix5Var);
+                break;
         }
-        float rawX = motionEvent.getRawX();
-        float rawY = motionEvent.getRawY();
-        int action = motionEvent.getAction();
-        l10 l10Var = this.E;
-        if (action == 0) {
-            this.r = rawX;
-            this.s = rawY;
-            this.G = System.currentTimeMillis();
-            i20Var.A2 = 0;
-            hl.e3(l10Var, 300L);
-            if (getBackground() != null) {
-                getBackground().setHotspot(this.r, this.s);
-            }
-            setPressed(true);
-            return true;
-        }
-        if (action != 1) {
-            if (action == 2) {
-                float f = rawX - this.r;
-                float f2 = rawY - this.s;
-                float f3 = (f2 * f2) + (f * f);
-                float f4 = this.H;
-                if (f3 > f4 * f4 && i20Var.A2 == 0) {
-                    hl.r(l10Var);
-                    setPressed(false);
-                }
-            }
-            return true;
-        }
-        hl.r(l10Var);
-        l10 l10Var2 = this.F;
-        hl.r(l10Var2);
-        if (i20Var.A2 == 0 && motionEvent.getAction() == 1 && System.currentTimeMillis() - this.G < 300) {
-            MediaController.z().Y();
-            m10Var.setProgress(0.0f);
-            m10Var.d();
-        }
-        if (this.w > 0) {
-            this.y = 0L;
-            l10Var2.run();
-            MediaController.z().e0();
-        }
-        i20Var.B2 = -1.0f;
-        setPressed(false);
-        i20Var.A2 = 0;
-        this.w = 0;
-        return true;
     }
 }

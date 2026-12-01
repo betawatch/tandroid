@@ -1,44 +1,16 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.GradientDrawable;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import android.widget.TextView;
+import java.util.LinkedHashMap;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class n29 extends FrameLayout {
-    public final TextView a;
-    public final TextView b;
-    public final /* synthetic */ f39 c;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public abstract class n29 {
+    public static final LinkedHashMap a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public n29(f39 f39Var, Context context) {
-        super(context);
-        this.c = f39Var;
-        TextView textView = new TextView(context);
-        this.a = textView;
-        textView.setTextColor(f39Var.y);
-        textView.setTextSize(1, 15.0f);
-        textView.setTypeface(hl.o());
-        textView.setSingleLine();
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setGravity(16);
-        addView(textView, rwe.d(-1, -1.0f, 51, 15.0f, 8.0f, 15.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        textView2.setTextColor(-1);
-        textView2.setTextSize(1, 13.0f);
-        textView2.setTypeface(hl.o());
-        textView2.setGravity(17);
-        textView2.setPadding(hl.M(10.0f), 0, hl.M(10.0f), 0);
-        textView2.setText(xd6.M0(2131743523, null));
-        GradientDrawable gradientDrawable = new GradientDrawable();
-        gradientDrawable.setColor(620756991);
-        gradientDrawable.setCornerRadius(hl.M(13.0f));
-        textView2.setBackground(gradientDrawable);
-        textView2.setOnClickListener(new cr8(this, (byte) 5));
-        addView(textView2, rwe.d(-2, 26.0f, 21, 0.0f, 4.0f, 12.0f, 0.0f));
+    static {
+        z18[] z18VarArr = {new z18(y54.r, new i1((byte) 26)), new z18(y54.f, new i1((byte) 0)), new z18(y54.y, new i1((byte) 16)), new z18(y54.s, new i1((byte) 1)), new z18(y54.w, new i1((byte) 3)), new z18(y54.c, new i1((byte) 10)), new z18(y54.n, new i1((byte) 4)), new z18(y54.e, new i1((byte) 12)), new z18(y54.x, new i1((byte) 14)), new z18(y54.b, new i1((byte) 17)), new z18(y54.d, new i1((byte) 22)), new z18(y54.h, new i1((byte) 24))};
+        LinkedHashMap linkedHashMap = new LinkedHashMap(bo6.b(12));
+        bo6.d(linkedHashMap, z18VarArr);
+        a = linkedHashMap;
     }
 }

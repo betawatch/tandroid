@@ -1,36 +1,72 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class pl0 implements nl0 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ trb b;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Shader;
+import java.lang.ref.WeakReference;
 
-    public /* synthetic */ pl0(trb trbVar, byte b) {
-        this.a = b;
-        this.b = trbVar;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class pl0 extends ezd {
+    public final Paint a;
+    public final Paint b;
+    public final Matrix c;
+    public WeakReference d;
+    public BitmapShader e;
+    public final /* synthetic */ ul0 f;
+
+    public pl0(ul0 ul0Var) {
+        this.f = ul0Var;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Paint(1);
+        this.c = new Matrix();
+        this.d = new WeakReference(null);
+        paint.setFilterBitmap(true);
     }
 
-    @Override // nl0
-    public final int k(trb trbVar, boolean z) {
-        byte b = this.a;
-        trb trbVar2 = this.b;
-        switch (b) {
-            case 0:
-                if (cyd.d(wec.t0, trbVar2)) {
-                    return xrb.p1(oa6.e(262144) ? 0.85f : 0.76f, xrb.v0(xrb.Je, trbVar));
-                }
-                return fn2.o(xrb.v0(xrb.Je, trbVar), lq7.d4);
-            case 1:
-                if (cyd.d(wec.t0, trbVar2)) {
-                    return xrb.p1(oa6.e(262144) ? 0.85f : 0.76f, xrb.v0(xrb.Te, trbVar));
-                }
-                return fn2.o(xrb.v0(z ? xrb.s8 : xrb.Te, trbVar), lq7.d4);
-            default:
-                if (cyd.d(wec.t0, trbVar2)) {
-                    return xrb.p1(oa6.e(262144) ? 0.85f : 0.76f, xrb.v0(xrb.Te, trbVar));
-                }
-                return fn2.o(xrb.v0(z ? xrb.s8 : xrb.Te, trbVar), lq7.d4);
+    @Override // ezd
+    public final void b(Canvas canvas, c25 c25Var) {
+        d25 d25Var = (d25) ul0.w(c25Var);
+        ul0 ul0Var = this.f;
+        tl0 tl0Var = ul0Var.S;
+        int i = ul0Var.c;
+        Bitmap bitmap = d25Var.d;
+        Object obj = this.d.get();
+        Paint paint = this.a;
+        if (bitmap != obj) {
+            this.d = new WeakReference(bitmap);
+            if (bitmap == null || bitmap.isRecycled()) {
+                this.e = null;
+                paint.setShader(null);
+            } else {
+                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+                BitmapShader bitmapShader = new BitmapShader(bitmap, tileMode, tileMode);
+                this.e = bitmapShader;
+                paint.setShader(bitmapShader);
+            }
+        }
+        if (Color.alpha(ul0Var.x) > 0) {
+            ul0Var.e0.c(canvas, 0);
+        }
+        if (this.e != null && bitmap != null && !bitmap.isRecycled() && i > 0) {
+            Matrix matrix = d25Var.b;
+            Matrix matrix2 = this.c;
+            matrix2.set(matrix);
+            matrix2.postTranslate(-ul0Var.d, -ul0Var.e);
+            this.e.setLocalMatrix(matrix2);
+            paint.setAlpha(i);
+            tl0Var.c(canvas, paint);
+        }
+        int p1 = ctb.p1(i / 255.0f, ul0Var.y);
+        if (Color.alpha(p1) > 0) {
+            Paint paint2 = this.b;
+            paint2.setColor(p1);
+            tl0Var.c(canvas, paint2);
         }
     }
 }

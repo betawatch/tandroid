@@ -1,43 +1,203 @@
 // default package
 
+import android.os.Bundle;
+import android.text.TextUtils;
+import android.view.KeyEvent;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.json.JSONObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class ks0 extends a77 {
-    public TL_iv.RichMessage u3;
-    public final /* synthetic */ boolean v3;
-    public final /* synthetic */ TLRPC.BotInlineResult w3;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ks0 implements View.OnClickListener {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ KeyEvent.Callback d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ks0(int i, TLRPC.TL_message tL_message, boolean z, TLRPC.BotInlineResult botInlineResult) {
-        super(i, tL_message, true, true);
-        this.v3 = z;
-        this.w3 = botInlineResult;
+    public /* synthetic */ ks0(xs0 xs0Var, TLRPC.TL_messages_preparedInlineMessage tL_messages_preparedInlineMessage, p pVar, int i, long j, nu0 nu0Var) {
+        this.d = xs0Var;
+        this.e = tL_messages_preparedInlineMessage;
+        this.f = pVar;
+        this.c = i;
+        this.b = j;
+        this.h = nu0Var;
     }
 
-    @Override // a77
-    public final TL_iv.RichMessage E0() {
-        if (!this.v3) {
-            return super.E0();
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        nu0 nu0Var;
+        byte b = this.a;
+        int i = 0;
+        Object obj = this.h;
+        Object obj2 = this.f;
+        Object obj3 = this.e;
+        KeyEvent.Callback callback = this.d;
+        switch (b) {
+            case 0:
+                final xs0 xs0Var = (xs0) callback;
+                final TLRPC.TL_messages_preparedInlineMessage tL_messages_preparedInlineMessage = (TLRPC.TL_messages_preparedInlineMessage) obj3;
+                final p pVar = (p) obj2;
+                nu0 nu0Var2 = (nu0) obj;
+                final e S = LaunchActivity.S();
+                if (S != null) {
+                    xs0Var.S1 = true;
+                    Bundle bundle = new Bundle();
+                    bundle.putBoolean("onlySelect", true);
+                    bundle.putBoolean("canSelectTopics", true);
+                    bundle.putInt("dialogsType", 1);
+                    if (!tL_messages_preparedInlineMessage.peer_types.isEmpty()) {
+                        bundle.putBoolean("allowGroups", false);
+                        bundle.putBoolean("allowMegagroups", false);
+                        bundle.putBoolean("allowLegacyGroups", false);
+                        bundle.putBoolean("allowUsers", false);
+                        bundle.putBoolean("allowChannels", false);
+                        bundle.putBoolean("allowBots", false);
+                        ArrayList<TLRPC.InlineQueryPeerType> arrayList = tL_messages_preparedInlineMessage.peer_types;
+                        int size = arrayList.size();
+                        while (i < size) {
+                            TLRPC.InlineQueryPeerType inlineQueryPeerType = arrayList.get(i);
+                            int i2 = i + 1;
+                            TLRPC.InlineQueryPeerType inlineQueryPeerType2 = inlineQueryPeerType;
+                            if (inlineQueryPeerType2 instanceof TLRPC.TL_inlineQueryPeerTypePM) {
+                                bundle.putBoolean("allowUsers", true);
+                                nu0Var = nu0Var2;
+                            } else {
+                                nu0Var = nu0Var2;
+                                if (inlineQueryPeerType2 instanceof TLRPC.TL_inlineQueryPeerTypeBotPM) {
+                                    bundle.putBoolean("allowBots", true);
+                                } else if (inlineQueryPeerType2 instanceof TLRPC.TL_inlineQueryPeerTypeBroadcast) {
+                                    bundle.putBoolean("allowChannels", true);
+                                } else if (inlineQueryPeerType2 instanceof TLRPC.TL_inlineQueryPeerTypeChat) {
+                                    bundle.putBoolean("allowLegacyGroups", true);
+                                } else if (inlineQueryPeerType2 instanceof TLRPC.TL_inlineQueryPeerTypeMegagroup) {
+                                    bundle.putBoolean("allowMegagroups", true);
+                                }
+                            }
+                            nu0Var2 = nu0Var;
+                            i = i2;
+                        }
+                    }
+                    vs0 vs0Var = new vs0(xs0Var, bundle, pVar);
+                    final int i3 = this.c;
+                    final long j = this.b;
+                    vs0Var.E2 = new sk3() { // from class: ls0
+                        @Override // sk3
+                        public final boolean F() {
+                            return false;
+                        }
+
+                        @Override // sk3
+                        public final boolean q(yk3 yk3Var, ArrayList arrayList2, CharSequence charSequence, boolean z, boolean z2, int i4, int i5, w4c w4cVar) {
+                            TLRPC.TL_forumTopic f;
+                            TLRPC.Message message;
+                            ArrayList arrayList3 = new ArrayList();
+                            int size2 = arrayList2.size();
+                            int i6 = 0;
+                            while (true) {
+                                r5 = null;
+                                r5 = null;
+                                a87 a87Var = null;
+                                if (i6 >= size2) {
+                                    break;
+                                }
+                                Object obj4 = arrayList2.get(i6);
+                                i6++;
+                                ui7 ui7Var = (ui7) obj4;
+                                long j2 = ui7Var.a;
+                                long j3 = ui7Var.b;
+                                if (!bh3.B(j2)) {
+                                    int i7 = i3;
+                                    if (j3 != 0 && (f = fg7.s1(i7).h4.f(-j2, j3)) != null && (message = f.topicStartMessage) != null) {
+                                        a87Var = new a87(i7, message, false, false);
+                                        a87Var.p = true;
+                                    }
+                                    a87 a87Var2 = a87Var;
+                                    HashMap hashMap = new HashMap();
+                                    TLRPC.TL_messages_preparedInlineMessage tL_messages_preparedInlineMessage2 = tL_messages_preparedInlineMessage;
+                                    hashMap.put("query_id", String.valueOf(tL_messages_preparedInlineMessage2.query_id));
+                                    hashMap.put("id", String.valueOf(tL_messages_preparedInlineMessage2.result.id));
+                                    hashMap.put("bot", String.valueOf(j));
+                                    nca.R(i4, j2, 0L, 0L, k5.a(i7), null, a87Var2, a87Var2, null, hashMap, tL_messages_preparedInlineMessage2.result, null, S, z2);
+                                    if (charSequence != null) {
+                                        nca.B(i7).q0(lca.b(charSequence.toString(), j2, a87Var2, a87Var2, null, true, null, null, null, true, 0, 0, null, false));
+                                    }
+                                    arrayList3.add(Long.valueOf(j2));
+                                }
+                            }
+                            xs0 xs0Var2 = xs0.this;
+                            if (!xs0Var2.T1) {
+                                xs0Var2.T1 = true;
+                                pVar.a(arrayList3.size() <= 0 ? "USER_DECLINED" : null, arrayList3);
+                            }
+                            if (w4cVar == null) {
+                                yk3Var.finishFragment();
+                                return true;
+                            }
+                            w4cVar.finishFragment();
+                            yk3Var.removeSelfFromStack();
+                            return true;
+                        }
+
+                        @Override // sk3
+                        public final boolean s(yk3 yk3Var) {
+                            return false;
+                        }
+                    };
+                    S.presentFragment(vs0Var);
+                    xs0Var.dismiss();
+                    nu0Var2.run();
+                    break;
+                }
+                break;
+            default:
+                gk6 gk6Var = (gk6) callback;
+                String str = (String) obj3;
+                String str2 = (String) obj2;
+                String str3 = (String) obj;
+                o51 o51Var = gk6Var.b;
+                if (!o51Var.R) {
+                    o51Var.setLoading(true);
+                    TLRPC.TL_inputStorePaymentAuthCode tL_inputStorePaymentAuthCode = new TLRPC.TL_inputStorePaymentAuthCode();
+                    tL_inputStorePaymentAuthCode.currency = str;
+                    tL_inputStorePaymentAuthCode.amount = this.b;
+                    if (TextUtils.isEmpty(str2)) {
+                        str2 = "";
+                    }
+                    tL_inputStorePaymentAuthCode.phone_code_hash = str2;
+                    tL_inputStorePaymentAuthCode.phone_number = str3;
+                    tL_inputStorePaymentAuthCode.premium_days = this.c;
+                    TLRPC.TL_inputInvoicePremiumAuthCode tL_inputInvoicePremiumAuthCode = new TLRPC.TL_inputInvoicePremiumAuthCode();
+                    tL_inputInvoicePremiumAuthCode.purpose = tL_inputStorePaymentAuthCode;
+                    TLRPC.TL_payments_getPaymentForm tL_payments_getPaymentForm = new TLRPC.TL_payments_getPaymentForm();
+                    tL_payments_getPaymentForm.invoice = tL_inputInvoicePremiumAuthCode;
+                    JSONObject u = ix0.u(null, false);
+                    if (u != null) {
+                        TLRPC.TL_dataJSON tL_dataJSON = new TLRPC.TL_dataJSON();
+                        tL_payments_getPaymentForm.theme_params = tL_dataJSON;
+                        tL_dataJSON.data = u.toString();
+                        tL_payments_getPaymentForm.flags |= 1;
+                    }
+                    gk6Var.w.getConnectionsManager().sendRequest(tL_payments_getPaymentForm, new l95(gk6Var, tL_inputInvoicePremiumAuthCode, tL_inputStorePaymentAuthCode, (byte) 10), 74);
+                    break;
+                }
+                break;
         }
-        TL_iv.RichMessage richMessage = this.u3;
-        if (richMessage != null) {
-            return richMessage;
-        }
-        TL_iv.RichMessage n = z4d.n(z4d.w(this.K1, this.w3));
-        this.u3 = n;
-        return n;
     }
 
-    @Override // a77
-    public final boolean N3() {
-        return false;
-    }
-
-    @Override // a77
-    public final boolean O3() {
-        return false;
+    public /* synthetic */ ks0(gk6 gk6Var, String str, long j, String str2, String str3, int i) {
+        this.d = gk6Var;
+        this.e = str;
+        this.b = j;
+        this.f = str2;
+        this.h = str3;
+        this.c = i;
     }
 }

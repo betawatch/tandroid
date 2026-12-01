@@ -1,80 +1,53 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.RadioButton;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.LinearInterpolator;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class x59 extends FrameLayout {
-    public final TextView a;
-    public final TextView b;
-    public final RadioButton c;
-    public byte d;
+public abstract class x59 {
+    public static final DecelerateInterpolator a = new DecelerateInterpolator();
+    public static final LinearInterpolator b;
+    public static final w59 c;
+    public static final w59 d;
+    public static final w59 e;
+    public static final w59 f;
+    public static final w59 g;
+    public static final w59 h;
+    public static final w59 i;
+    public static final w59 j;
+    public static final w59 k;
+    public static final w59 l;
+    public static final w59 m;
+    public static final w59 n;
+    public static final w59 o;
+    public static final w59 p;
+    public static final w59 q;
+    public static final w59 r;
+    public static final w59 s;
+    public static final w59 t;
 
-    public x59(Context context, trb trbVar) {
-        super(context);
-        this.d = (byte) 50;
-        RadioButton radioButton = new RadioButton(context);
-        this.c = radioButton;
-        radioButton.setSize(hl.M(20.0f));
-        vsb.O(radioButton, xrb.D5, xrb.E5, trbVar);
-        boolean z = xd6.a0;
-        addView(radioButton, rwe.d(22, 22.0f, (z ? 5 : 3) | 48, z ? 0 : 18, 14.0f, z ? 18 : 0, 0.0f));
-        TextView textView = new TextView(context);
-        this.a = textView;
-        vsb.X(textView, xrb.j5, trbVar);
-        tn8.w(textView, 1, 16.0f, 1, 1);
-        textView.setSingleLine(true);
-        textView.setGravity((xd6.a0 ? 5 : 3) | 16);
-        boolean z2 = xd6.a0;
-        addView(textView, rwe.d(-2, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 21 : 51, 13.0f, z2 ? 51 : 21, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        vsb.X(textView2, xrb.y6, trbVar);
-        textView2.setTextSize(1, 14.0f);
-        textView2.setGravity((xd6.a0 ? 5 : 3) | 16);
-        textView2.setVisibility(8);
-        boolean z3 = xd6.a0;
-        addView(textView2, rwe.d(-2, -2.0f, (z3 ? 5 : 3) | 48, z3 ? 21 : 51, 37.0f, z3 ? 51 : 21, 0.0f));
-    }
-
-    public final void a(int i, int i2) {
-        this.c.b(i, i2);
-    }
-
-    public final void b(CharSequence charSequence, boolean z) {
-        this.a.setText(charSequence);
-        this.b.setVisibility(8);
-        this.c.a(z, false);
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.RadioButton");
-        accessibilityNodeInfo.setCheckable(true);
-        accessibilityNodeInfo.setChecked(this.c.f);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        TextView textView = this.b;
-        if (textView.getVisibility() == 0) {
-            textView.measure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i) - hl.M(72.0f), TLObject.FLAG_30), i2);
-        }
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30);
-        int M = hl.M(this.d);
-        if (textView.getVisibility() == 0) {
-            i3 = textView.getMeasuredHeight() + hl.M(4.0f);
-        } else {
-            i3 = 0;
-        }
-        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(M + i3, TLObject.FLAG_30));
+    static {
+        LinearInterpolator linearInterpolator = new LinearInterpolator();
+        b = linearInterpolator;
+        c = y59.j(new DecelerateInterpolator(), 0, nr7.O3, nr7.O3, false);
+        d = y59.j(linearInterpolator, 0, nr7.O3, nr7.O3, false);
+        e = y59.j(new DecelerateInterpolator(), nr7.w3, nr7.O3, nr7.O3, false);
+        f = y59.j(new q53(0.7f, -0.6f, 0.4f, 1.0f), 0, nr7.d3, 560, false);
+        g = y59.j(new q53(0.7f, -0.6f, 0.4f, 1.0f), nr7.d3, 400, 560, true);
+        h = y59.j(new DecelerateInterpolator(), 0, nr7.f2, 560, false);
+        i = y59.j(new DecelerateInterpolator(), 210, 425, 560, false);
+        q53 q53Var = q53.h;
+        j = y59.j(q53Var, 0, nr7.q5, 560, false);
+        k = y59.j(q53Var, 40, nr7.q5, 560, false);
+        l = y59.j(new DecelerateInterpolator(), 0, nr7.Y3, 560, false);
+        m = y59.j(q53Var, 0, 460, 560, false);
+        n = y59.j(q53Var, 0, nr7.v5, 560, false);
+        o = y59.j(new DecelerateInterpolator(), nr7.f2, nr7.Y3, 560, false);
+        p = y59.j(new DecelerateInterpolator(), nr7.d3, 480, 560, false);
+        q = y59.j(q53Var, 60, nr7.q5, 560, false);
+        r = y59.j(q53Var, 90, 380, 560, false);
+        s = y59.j(q53Var, nr7.u1, 440, 560, false);
+        t = y59.j(new DecelerateInterpolator(), nr7.d3, 460, 560, false);
     }
 }

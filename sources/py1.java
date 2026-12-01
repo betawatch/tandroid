@@ -1,29 +1,70 @@
 // default package
 
-import android.content.Context;
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.widget.FrameLayout;
 import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.c;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class py1 extends a34 {
-    public final /* synthetic */ ChatActivityEnterView V2;
+public final /* synthetic */ class py1 implements ny4 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ c b;
+    public final /* synthetic */ FrameLayout c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public py1(ChatActivityEnterView chatActivityEnterView, e eVar, boolean z, Context context, TLRPC.ChatFull chatFull, ViewGroup viewGroup, boolean z2, trb trbVar, boolean z3, boolean z4) {
-        super(eVar, z, true, true, context, true, chatFull, viewGroup, z2, trbVar, z3, z4);
-        this.V2 = chatActivityEnterView;
+    public /* synthetic */ py1(c cVar, FrameLayout frameLayout, byte b) {
+        this.a = b;
+        this.b = cVar;
+        this.c = frameLayout;
     }
 
-    @Override // a34, android.view.View
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        ChatActivityEnterView chatActivityEnterView = this.V2;
-        if (chatActivityEnterView.W0 == null || chatActivityEnterView.d4 != 0) {
-            return;
+    @Override // ny4
+    public final void b(Canvas canvas) {
+        jr1 jr1Var;
+        byte b = this.a;
+        FrameLayout frameLayout = this.c;
+        c cVar = this.b;
+        cVar.getClass();
+        switch (b) {
+            case 0:
+                frameLayout.getLocationInWindow(new int[2]);
+                ChatActivityEnterView chatActivityEnterView = cVar.a;
+                vra vraVar = chatActivityEnterView.b2;
+                vraVar.getLocationInWindow(new int[2]);
+                canvas.save();
+                canvas.translate(r4[0] - r0[0], r4[1] - r0[1]);
+                Drawable backgroundImage = vraVar.getBackgroundImage();
+                if (backgroundImage != null) {
+                    backgroundImage.draw(canvas);
+                }
+                ov1 ov1Var = chatActivityEnterView.E3;
+                jr1Var = ov1Var != null ? ov1Var.A0 : null;
+                if (jr1Var != null && jr1Var.getWidth() > 0) {
+                    canvas.translate(jr1Var.getX(), jr1Var.getY());
+                    jr1Var.draw(canvas);
+                }
+                canvas.restore();
+                break;
+            default:
+                frameLayout.getLocationInWindow(new int[2]);
+                ChatActivityEnterView chatActivityEnterView2 = cVar.a;
+                vra vraVar2 = chatActivityEnterView2.b2;
+                vraVar2.getLocationInWindow(new int[2]);
+                canvas.save();
+                canvas.translate(r4[0] - r0[0], r4[1] - r0[1]);
+                Drawable backgroundImage2 = vraVar2.getBackgroundImage();
+                if (backgroundImage2 != null) {
+                    backgroundImage2.draw(canvas);
+                }
+                ov1 ov1Var2 = chatActivityEnterView2.E3;
+                jr1Var = ov1Var2 != null ? ov1Var2.A0 : null;
+                if (jr1Var != null && jr1Var.getWidth() > 0) {
+                    canvas.translate(jr1Var.getX(), jr1Var.getY());
+                    jr1Var.draw(canvas);
+                }
+                canvas.restore();
+                break;
         }
-        chatActivityEnterView.O3.o(f);
     }
 }

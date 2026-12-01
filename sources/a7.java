@@ -17,7 +17,7 @@ import org.telegram.ui.ExternalActionActivity;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class a7 implements View.OnTouchListener {
     public final /* synthetic */ byte a;
@@ -32,14 +32,14 @@ public final /* synthetic */ class a7 implements View.OnTouchListener {
     public final boolean onTouch(View view, MotionEvent motionEvent) {
         m8 m8Var;
         m8 m8Var2;
-        d74 d74Var;
-        dw5 dw5Var;
+        z74 z74Var;
+        cx5 cx5Var;
         m8 m8Var3;
         m8 m8Var4;
         byte b;
         float f;
         float f2;
-        u4a u4aVar;
+        w5a w5aVar;
         byte b2 = this.a;
         Object obj = this.b;
         switch (b2) {
@@ -62,25 +62,25 @@ public final /* synthetic */ class a7 implements View.OnTouchListener {
                 }
                 return false;
             case 2:
-                m42 m42Var = (m42) obj;
+                c52 c52Var = (c52) obj;
                 if (motionEvent.getActionMasked() == 1 && !view.hasFocus()) {
-                    m42Var.c0();
+                    c52Var.q0();
                 }
                 return false;
             case 3:
-                cx2 cx2Var = (cx2) obj;
+                vx2 vx2Var = (vx2) obj;
                 if (motionEvent.getAction() == 1 || motionEvent.getAction() == 6 || motionEvent.getAction() == 3) {
-                    if (cx2Var.n) {
-                        cx2Var.c();
+                    if (vx2Var.n) {
+                        vx2Var.c();
                     } else {
-                        cx2Var.b();
+                        vx2Var.b();
                     }
                 }
                 return true;
             case 4:
                 m8 m8Var5 = (m8) ((f9) obj).b;
                 if (motionEvent.getActionMasked() == 1 && m8Var5 != null && m8Var5.isShowing()) {
-                    Rect rect = hl.Q;
+                    Rect rect = gl.Q;
                     view.getHitRect(rect);
                     if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
                         m8Var5.d(true);
@@ -133,26 +133,26 @@ public final /* synthetic */ class a7 implements View.OnTouchListener {
                     int i3 = rVar.S.a;
                     if (i3 == 5) {
                         ImageView imageView = rVar.J;
-                        at9 at9Var = rVar.Q;
-                        if (at9Var != null && i3 == 5) {
+                        cu9 cu9Var = rVar.Q;
+                        if (cu9Var != null && i3 == 5) {
                             boolean z = rVar.l0;
                             rVar.l0 = !z;
-                            at9.v();
-                            if (at9Var.b0 == 5 && (d74Var = at9Var.X) != null) {
-                                d74Var.R(!z ? 0.0f : 1.0f);
+                            cu9.v();
+                            if (cu9Var.b0 == 5 && (z74Var = cu9Var.X) != null) {
+                                z74Var.R(!z ? 0.0f : 1.0f);
                             }
-                            nic nicVar = rVar.V;
-                            if (nicVar != null) {
-                                nicVar.t = rVar.l0;
+                            sjc sjcVar = rVar.V;
+                            if (sjcVar != null) {
+                                sjcVar.t = rVar.l0;
                             }
                             imageView.animate().cancel();
-                            tn8.s(imageView.animate(), rVar.l0 ? 1.0f : 0.0f, 180L);
+                            yo8.s(imageView.animate(), rVar.l0 ? 1.0f : 0.0f, 180L);
                         }
                     }
                 } else {
                     if (motionEvent.getActionMasked() == 5 && motionEvent.getPointerCount() == 2) {
-                        zs9 zs9Var = rVar.S;
-                        if (zs9Var.a == 3 && !zs9Var.f) {
+                        bu9 bu9Var = rVar.S;
+                        if (bu9Var.a == 3 && !bu9Var.f) {
                             rVar.C0 = motionEvent.getPointerId(0);
                             rVar.D0 = motionEvent.getPointerId(1);
                             float hypot = (float) Math.hypot(motionEvent.getX(1) - motionEvent.getX(0), motionEvent.getY(1) - motionEvent.getY(0));
@@ -168,8 +168,8 @@ public final /* synthetic */ class a7 implements View.OnTouchListener {
                             rVar.l();
                         } else {
                             float hypot2 = ((float) Math.hypot(motionEvent.getX(findPointerIndex2) - motionEvent.getX(findPointerIndex), motionEvent.getY(findPointerIndex2) - motionEvent.getY(findPointerIndex))) / rVar.A0;
-                            ss9 ss9Var = rVar.T;
-                            float f3 = ss9Var == null ? 1.0f : ss9Var.c;
+                            ut9 ut9Var = rVar.T;
+                            float f3 = ut9Var == null ? 1.0f : ut9Var.c;
                             float max = f3 > 1.0f ? Math.max(0.0f, Math.min(1.0f, (((Math.max(0.0f, hypot2 - 1.0f) / 1.5f) + 1.0f) - 1.0f) / (f3 - 1.0f))) : 0.0f;
                             rVar.B0 = max;
                             rVar.Q.y(max);
@@ -185,8 +185,8 @@ public final /* synthetic */ class a7 implements View.OnTouchListener {
                 }
                 return true;
             case 7:
-                jw5 jw5Var = (jw5) ((WeakReference) obj).get();
-                if (jw5Var == null || (dw5Var = jw5Var.m) == null || !dw5Var.isShowing()) {
+                ix5 ix5Var = (ix5) ((WeakReference) obj).get();
+                if (ix5Var == null || (cx5Var = ix5Var.m) == null || !cx5Var.isShowing()) {
                     view.setOnTouchListener(null);
                     return false;
                 }
@@ -195,33 +195,33 @@ public final /* synthetic */ class a7 implements View.OnTouchListener {
                 }
                 int actionMasked = motionEvent.getActionMasked();
                 if (actionMasked == 2) {
-                    jw5Var.e0((int) motionEvent.getRawX(), (int) motionEvent.getRawY());
+                    ix5Var.e0((int) motionEvent.getRawX(), (int) motionEvent.getRawY());
                 } else if (actionMasked == 1) {
-                    jw5Var.e0((int) motionEvent.getRawX(), (int) motionEvent.getRawY());
-                    View view2 = jw5Var.A0;
+                    ix5Var.e0((int) motionEvent.getRawX(), (int) motionEvent.getRawY());
+                    View view2 = ix5Var.A0;
                     if (view2 != null) {
-                        jw5Var.A0 = null;
+                        ix5Var.A0 = null;
                         view2.setPressed(false);
                         view2.performClick();
                     }
                     view.setOnTouchListener(null);
-                    jw5Var.z0 = null;
+                    ix5Var.z0 = null;
                 } else if (actionMasked == 3) {
-                    View view3 = jw5Var.A0;
+                    View view3 = ix5Var.A0;
                     if (view3 != null) {
                         view3.setPressed(false);
-                        jw5Var.A0 = null;
+                        ix5Var.A0 = null;
                     }
                     view.setOnTouchListener(null);
-                    jw5Var.z0 = null;
+                    ix5Var.z0 = null;
                 }
                 return true;
             case 8:
-                b16 b16Var = (b16) obj;
-                if (motionEvent.getActionMasked() == 0 && (m8Var3 = b16Var.H1) != null && m8Var3.isShowing()) {
-                    view.getHitRect(b16Var.J1);
-                    if (!b16Var.J1.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                        b16Var.H1.d(true);
+                z16 z16Var = (z16) obj;
+                if (motionEvent.getActionMasked() == 0 && (m8Var3 = z16Var.H1) != null && m8Var3.isShowing()) {
+                    view.getHitRect(z16Var.J1);
+                    if (!z16Var.J1.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                        z16Var.H1.d(true);
                     }
                 }
                 return false;
@@ -256,316 +256,316 @@ public final /* synthetic */ class a7 implements View.OnTouchListener {
                 }
                 return true;
             case 10:
-                h47 h47Var = (h47) obj;
-                h47Var.getClass();
-                return cx2.e().i(motionEvent, h47Var.getListView(), h47Var.x, null, h47Var.a);
+                g57 g57Var = (g57) obj;
+                g57Var.getClass();
+                return vx2.e().i(motionEvent, g57Var.getListView(), g57Var.x, null, g57Var.a);
             case 11:
-                v77 v77Var = (v77) obj;
+                w87 w87Var = (w87) obj;
                 if (motionEvent.getAction() == 1) {
-                    v77Var.d0.a(true);
+                    w87Var.d0.a(true);
                 }
                 return true;
             case 12:
-                h08 h08Var = (h08) obj;
-                if (motionEvent.getActionMasked() == 0 && (m8Var4 = h08Var.x1) != null && m8Var4.isShowing()) {
-                    view.getHitRect(h08Var.z1);
-                    if (!h08Var.z1.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                        h08Var.x1.d(true);
+                l18 l18Var = (l18) obj;
+                if (motionEvent.getActionMasked() == 0 && (m8Var4 = l18Var.x1) != null && m8Var4.isShowing()) {
+                    view.getHitRect(l18Var.z1);
+                    if (!l18Var.z1.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                        l18Var.x1.d(true);
                     }
                 }
                 return false;
             case 13:
-                kb8 kb8Var = (kb8) obj;
+                oc8 oc8Var = (oc8) obj;
                 float x3 = motionEvent.getX();
                 float y3 = motionEvent.getY();
-                int M = hl.M(14.0f);
+                int M = gl.M(14.0f);
                 if (motionEvent.getAction() == 0) {
-                    float f4 = kb8Var.f;
+                    float f4 = oc8Var.f;
                     float f5 = M;
                     float f6 = f4 - f5;
                     if (f6 < x3 && f4 + f5 > x3) {
-                        float f7 = kb8Var.h;
+                        float f7 = oc8Var.h;
                         if (f7 - f5 < y3 && f7 + f5 > y3) {
-                            kb8Var.n = (byte) 1;
-                            kb8Var.requestDisallowInterceptTouchEvent(true);
-                            kb8Var.r = x3;
-                            kb8Var.s = y3;
+                            oc8Var.n = (byte) 1;
+                            oc8Var.requestDisallowInterceptTouchEvent(true);
+                            oc8Var.r = x3;
+                            oc8Var.s = y3;
                         }
                     }
-                    float f8 = kb8Var.d;
+                    float f8 = oc8Var.d;
                     float f9 = f6 + f8;
                     if (f9 < x3 && f4 + f5 + f8 > x3) {
-                        float f10 = kb8Var.h;
+                        float f10 = oc8Var.h;
                         if (f10 - f5 < y3 && f10 + f5 > y3) {
-                            kb8Var.n = (byte) 2;
-                            kb8Var.requestDisallowInterceptTouchEvent(true);
-                            kb8Var.r = x3;
-                            kb8Var.s = y3;
+                            oc8Var.n = (byte) 2;
+                            oc8Var.requestDisallowInterceptTouchEvent(true);
+                            oc8Var.r = x3;
+                            oc8Var.s = y3;
                         }
                     }
                     if (f6 < x3 && f4 + f5 > x3) {
-                        float f11 = kb8Var.h;
-                        float f12 = kb8Var.e;
+                        float f11 = oc8Var.h;
+                        float f12 = oc8Var.e;
                         if ((f11 - f5) + f12 < y3 && f11 + f5 + f12 > y3) {
-                            kb8Var.n = (byte) 3;
-                            kb8Var.requestDisallowInterceptTouchEvent(true);
-                            kb8Var.r = x3;
-                            kb8Var.s = y3;
+                            oc8Var.n = (byte) 3;
+                            oc8Var.requestDisallowInterceptTouchEvent(true);
+                            oc8Var.r = x3;
+                            oc8Var.s = y3;
                         }
                     }
                     if (f9 < x3 && f4 + f5 + f8 > x3) {
-                        float f13 = kb8Var.h;
-                        float f14 = kb8Var.e;
+                        float f13 = oc8Var.h;
+                        float f14 = oc8Var.e;
                         if ((f13 - f5) + f14 < y3 && f13 + f5 + f14 > y3) {
-                            kb8Var.n = (byte) 4;
-                            kb8Var.requestDisallowInterceptTouchEvent(true);
-                            kb8Var.r = x3;
-                            kb8Var.s = y3;
+                            oc8Var.n = (byte) 4;
+                            oc8Var.requestDisallowInterceptTouchEvent(true);
+                            oc8Var.r = x3;
+                            oc8Var.s = y3;
                         }
                     }
                     if (f4 < x3 && f4 + f8 > x3) {
-                        float f15 = kb8Var.h;
-                        if (f15 < y3 && f15 + kb8Var.e > y3) {
-                            kb8Var.n = (byte) 5;
-                            kb8Var.requestDisallowInterceptTouchEvent(true);
-                            kb8Var.r = x3;
-                            kb8Var.s = y3;
+                        float f15 = oc8Var.h;
+                        if (f15 < y3 && f15 + oc8Var.e > y3) {
+                            oc8Var.n = (byte) 5;
+                            oc8Var.requestDisallowInterceptTouchEvent(true);
+                            oc8Var.r = x3;
+                            oc8Var.s = y3;
                         }
                     }
-                    kb8Var.n = (byte) 0;
-                    kb8Var.r = x3;
-                    kb8Var.s = y3;
+                    oc8Var.n = (byte) 0;
+                    oc8Var.r = x3;
+                    oc8Var.s = y3;
                 } else if (motionEvent.getAction() == 1) {
-                    kb8Var.n = (byte) 0;
-                } else if (motionEvent.getAction() == 2 && (b = kb8Var.n) != 0) {
-                    float f16 = x3 - kb8Var.r;
-                    float f17 = y3 - kb8Var.s;
+                    oc8Var.n = (byte) 0;
+                } else if (motionEvent.getAction() == 2 && (b = oc8Var.n) != 0) {
+                    float f16 = x3 - oc8Var.r;
+                    float f17 = y3 - oc8Var.s;
                     if (b == 5) {
-                        float f18 = kb8Var.f + f16;
-                        kb8Var.f = f18;
-                        float f19 = kb8Var.h + f17;
-                        kb8Var.h = f19;
-                        int i6 = kb8Var.y;
+                        float f18 = oc8Var.f + f16;
+                        oc8Var.f = f18;
+                        float f19 = oc8Var.h + f17;
+                        oc8Var.h = f19;
+                        int i6 = oc8Var.y;
                         float f20 = i6;
                         if (f18 < f20) {
-                            kb8Var.f = f20;
+                            oc8Var.f = f20;
                         } else {
-                            float f21 = kb8Var.d;
+                            float f21 = oc8Var.d;
                             float f22 = f18 + f21;
-                            float f23 = i6 + kb8Var.w;
+                            float f23 = i6 + oc8Var.w;
                             if (f22 > f23) {
-                                kb8Var.f = f23 - f21;
+                                oc8Var.f = f23 - f21;
                             }
                         }
-                        int i7 = kb8Var.E;
+                        int i7 = oc8Var.E;
                         float f24 = i7;
                         if (f19 < f24) {
-                            kb8Var.h = f24;
+                            oc8Var.h = f24;
                         } else {
-                            float f25 = kb8Var.e;
+                            float f25 = oc8Var.e;
                             float f26 = f19 + f25;
-                            float f27 = i7 + kb8Var.x;
+                            float f27 = i7 + oc8Var.x;
                             if (f26 > f27) {
-                                kb8Var.h = f27 - f25;
+                                oc8Var.h = f27 - f25;
                             }
                         }
                     } else if (b == 1) {
-                        float f28 = kb8Var.d;
+                        float f28 = oc8Var.d;
                         if (f28 - f16 < 160.0f) {
                             f16 = f28 - 160.0f;
                         }
-                        float f29 = kb8Var.f;
+                        float f29 = oc8Var.f;
                         float f30 = f29 + f16;
-                        float f31 = kb8Var.y;
+                        float f31 = oc8Var.y;
                         if (f30 < f31) {
                             f16 = f31 - f29;
                         }
-                        if (kb8Var.H) {
-                            float f32 = kb8Var.e;
+                        if (oc8Var.H) {
+                            float f32 = oc8Var.e;
                             if (f32 - f17 < 160.0f) {
                                 f17 = f32 - 160.0f;
                             }
-                            float f33 = kb8Var.h;
+                            float f33 = oc8Var.h;
                             float f34 = f33 + f17;
-                            float f35 = kb8Var.E;
+                            float f35 = oc8Var.E;
                             if (f34 < f35) {
                                 f17 = f35 - f33;
                             }
-                            kb8Var.f = f29 + f16;
-                            kb8Var.h = f33 + f17;
-                            kb8Var.d = f28 - f16;
-                            kb8Var.e = f32 - f17;
+                            oc8Var.f = f29 + f16;
+                            oc8Var.h = f33 + f17;
+                            oc8Var.d = f28 - f16;
+                            oc8Var.e = f32 - f17;
                         } else {
-                            float f36 = kb8Var.h;
+                            float f36 = oc8Var.h;
                             float f37 = f36 + f16;
-                            float f38 = kb8Var.E;
+                            float f38 = oc8Var.E;
                             if (f37 < f38) {
                                 f16 = f38 - f36;
                             }
-                            kb8Var.f = f29 + f16;
-                            kb8Var.h = f36 + f16;
-                            kb8Var.d = f28 - f16;
-                            kb8Var.e -= f16;
+                            oc8Var.f = f29 + f16;
+                            oc8Var.h = f36 + f16;
+                            oc8Var.d = f28 - f16;
+                            oc8Var.e -= f16;
                         }
                     } else if (b == 2) {
-                        float f39 = kb8Var.d;
+                        float f39 = oc8Var.d;
                         if (f39 + f16 < 160.0f) {
                             f16 = -(f39 - 160.0f);
                         }
-                        float f40 = kb8Var.f;
+                        float f40 = oc8Var.f;
                         float f41 = f40 + f39 + f16;
-                        float f42 = kb8Var.y + kb8Var.w;
+                        float f42 = oc8Var.y + oc8Var.w;
                         if (f41 > f42) {
                             f16 = (f42 - f40) - f39;
                         }
-                        if (kb8Var.H) {
-                            float f43 = kb8Var.e;
+                        if (oc8Var.H) {
+                            float f43 = oc8Var.e;
                             if (f43 - f17 < 160.0f) {
                                 f17 = f43 - 160.0f;
                             }
-                            float f44 = kb8Var.h;
+                            float f44 = oc8Var.h;
                             float f45 = f44 + f17;
-                            float f46 = kb8Var.E;
+                            float f46 = oc8Var.E;
                             if (f45 < f46) {
                                 f17 = f46 - f44;
                             }
-                            kb8Var.h = f44 + f17;
-                            kb8Var.d = f39 + f16;
-                            kb8Var.e = f43 - f17;
+                            oc8Var.h = f44 + f17;
+                            oc8Var.d = f39 + f16;
+                            oc8Var.e = f43 - f17;
                         } else {
-                            float f47 = kb8Var.h;
+                            float f47 = oc8Var.h;
                             float f48 = f47 - f16;
-                            float f49 = kb8Var.E;
+                            float f49 = oc8Var.E;
                             if (f48 < f49) {
                                 f16 = f47 - f49;
                             }
-                            kb8Var.h = f47 - f16;
-                            kb8Var.d = f39 + f16;
-                            kb8Var.e += f16;
+                            oc8Var.h = f47 - f16;
+                            oc8Var.d = f39 + f16;
+                            oc8Var.e += f16;
                         }
                     } else if (b == 3) {
-                        float f50 = kb8Var.d;
+                        float f50 = oc8Var.d;
                         if (f50 - f16 < 160.0f) {
                             f16 = f50 - 160.0f;
                         }
-                        float f51 = kb8Var.f;
+                        float f51 = oc8Var.f;
                         float f52 = f51 + f16;
-                        float f53 = kb8Var.y;
+                        float f53 = oc8Var.y;
                         if (f52 < f53) {
                             f16 = f53 - f51;
                         }
-                        boolean z2 = kb8Var.H;
-                        float f54 = kb8Var.h;
+                        boolean z2 = oc8Var.H;
+                        float f54 = oc8Var.h;
                         if (z2) {
-                            float f55 = kb8Var.e;
+                            float f55 = oc8Var.e;
                             float f56 = f54 + f55 + f17;
-                            float f57 = kb8Var.E + kb8Var.x;
+                            float f57 = oc8Var.E + oc8Var.x;
                             if (f56 > f57) {
                                 f17 = (f57 - f54) - f55;
                             }
-                            kb8Var.f = f51 + f16;
-                            kb8Var.d = f50 - f16;
+                            oc8Var.f = f51 + f16;
+                            oc8Var.d = f50 - f16;
                             float f58 = f55 + f17;
-                            kb8Var.e = f58;
+                            oc8Var.e = f58;
                             if (f58 < 160.0f) {
-                                kb8Var.e = 160.0f;
+                                oc8Var.e = 160.0f;
                             }
                         } else {
                             float f59 = f54 + f50;
                             float f60 = f59 - f16;
-                            int i8 = kb8Var.E;
-                            int i9 = kb8Var.x;
+                            int i8 = oc8Var.E;
+                            int i9 = oc8Var.x;
                             if (f60 > i8 + i9) {
                                 f16 = (f59 - i8) - i9;
                             }
-                            kb8Var.f = f51 + f16;
-                            kb8Var.d = f50 - f16;
-                            kb8Var.e -= f16;
+                            oc8Var.f = f51 + f16;
+                            oc8Var.d = f50 - f16;
+                            oc8Var.e -= f16;
                         }
                     } else if (b == 4) {
-                        float f61 = kb8Var.f;
-                        float f62 = kb8Var.d;
+                        float f61 = oc8Var.f;
+                        float f62 = oc8Var.d;
                         float f63 = f61 + f62 + f16;
-                        float f64 = kb8Var.y + kb8Var.w;
+                        float f64 = oc8Var.y + oc8Var.w;
                         if (f63 > f64) {
                             f16 = (f64 - f61) - f62;
                         }
-                        boolean z3 = kb8Var.H;
-                        float f65 = kb8Var.h;
+                        boolean z3 = oc8Var.H;
+                        float f65 = oc8Var.h;
                         if (z3) {
-                            float f66 = kb8Var.e;
+                            float f66 = oc8Var.e;
                             float f67 = f65 + f66 + f17;
-                            float f68 = kb8Var.E + kb8Var.x;
+                            float f68 = oc8Var.E + oc8Var.x;
                             if (f67 > f68) {
                                 f17 = (f68 - f65) - f66;
                             }
                             f = f62 + f16;
-                            kb8Var.d = f;
+                            oc8Var.d = f;
                             f2 = f66 + f17;
-                            kb8Var.e = f2;
+                            oc8Var.e = f2;
                         } else {
                             float f69 = f65 + f62 + f16;
-                            float f70 = kb8Var.E + kb8Var.x;
+                            float f70 = oc8Var.E + oc8Var.x;
                             if (f69 > f70) {
                                 f16 = (f70 - f65) - f62;
                             }
                             f = f62 + f16;
-                            kb8Var.d = f;
-                            f2 = kb8Var.e + f16;
-                            kb8Var.e = f2;
+                            oc8Var.d = f;
+                            f2 = oc8Var.e + f16;
+                            oc8Var.e = f2;
                         }
                         if (f < 160.0f) {
-                            kb8Var.d = 160.0f;
+                            oc8Var.d = 160.0f;
                         }
                         if (f2 < 160.0f) {
-                            kb8Var.e = 160.0f;
+                            oc8Var.e = 160.0f;
                         }
                     }
-                    kb8Var.r = x3;
-                    kb8Var.s = y3;
-                    kb8Var.invalidate();
+                    oc8Var.r = x3;
+                    oc8Var.s = y3;
+                    oc8Var.invalidate();
                 }
                 return true;
             case 14:
-                ul8 ul8Var = (ul8) obj;
-                if (ul8Var.U == null || motionEvent.getAction() != 0) {
+                zm8 zm8Var = (zm8) obj;
+                if (zm8Var.U == null || motionEvent.getAction() != 0) {
                     return false;
                 }
-                Drawable backgroundDrawable = ((ActionBarPopupWindow$ActionBarPopupWindowLayout) ul8Var.U).getBackgroundDrawable();
-                RectF rectF = hl.P;
+                Drawable backgroundDrawable = ((ActionBarPopupWindow$ActionBarPopupWindowLayout) zm8Var.U).getBackgroundDrawable();
+                RectF rectF = gl.P;
                 rectF.set(backgroundDrawable.getBounds());
-                rectF.offset(ul8Var.U.getX(), ul8Var.U.getY());
+                rectF.offset(zm8Var.U.getX(), zm8Var.U.getY());
                 if (rectF.contains(motionEvent.getX(), motionEvent.getY())) {
                     return false;
                 }
-                ul8Var.b(true);
+                zm8Var.b(true);
                 return true;
             case 15:
-                f5a f5aVar = (f5a) obj;
-                if (motionEvent.getAction() != 0 || (u4aVar = f5aVar.V1) == null) {
+                h6a h6aVar = (h6a) obj;
+                if (motionEvent.getAction() != 0 || (w5aVar = h6aVar.V1) == null) {
                     return false;
                 }
-                u4aVar.run();
+                w5aVar.run();
                 return true;
             case 16:
-                p8b p8bVar = (p8b) obj;
-                if (p8bVar.L1) {
+                t9b t9bVar = (t9b) obj;
+                if (t9bVar.H1) {
                     return false;
                 }
-                return cx2.e().i(motionEvent, p8bVar.m1, p8bVar.B1, p8bVar.g2, p8bVar.J0);
+                return vx2.e().i(motionEvent, t9bVar.i1, t9bVar.x1, t9bVar.c2, t9bVar.H0);
             default:
-                ixb ixbVar = (ixb) obj;
-                if (ixbVar.T == null || motionEvent.getAction() != 0) {
+                oyb oybVar = (oyb) obj;
+                if (oybVar.T == null || motionEvent.getAction() != 0) {
                     return false;
                 }
-                Drawable backgroundDrawable2 = ((ActionBarPopupWindow$ActionBarPopupWindowLayout) ixbVar.T).getBackgroundDrawable();
-                RectF rectF2 = hl.P;
+                Drawable backgroundDrawable2 = ((ActionBarPopupWindow$ActionBarPopupWindowLayout) oybVar.T).getBackgroundDrawable();
+                RectF rectF2 = gl.P;
                 rectF2.set(backgroundDrawable2.getBounds());
-                rectF2.offset(ixbVar.T.getX(), ixbVar.T.getY());
+                rectF2.offset(oybVar.T.getX(), oybVar.T.getY());
                 if (rectF2.contains(motionEvent.getX(), motionEvent.getY())) {
                     return false;
                 }
-                ixbVar.b(true);
+                oybVar.b(true);
                 return true;
         }
     }

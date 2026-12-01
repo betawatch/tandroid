@@ -1,51 +1,96 @@
 // default package
 
-import j$.util.Objects;
+import com.google.android.gms.tasks.CancellationToken;
+import com.google.android.gms.tasks.CancellationTokenSource;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import com.google.android.gms.tasks.Tasks;
+import java.util.concurrent.Callable;
+import java.util.concurrent.Executor;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class ek7 implements di7 {
-    public final float a;
-    public final dk7 b;
-    public final dk7 c;
+public abstract class ek7 {
+    public final AtomicInteger b = new AtomicInteger(0);
+    public final AtomicBoolean c = new AtomicBoolean(false);
+    public final wj4 a = new wj4((byte) 13);
 
-    public ek7(float f, dk7 dk7Var, dk7 dk7Var2) {
-        this.a = f;
-        this.b = dk7Var;
-        this.c = dk7Var2;
-    }
-
-    @Override // di7
-    public final np4 a() {
-        return null;
-    }
-
-    @Override // di7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof ek7)) {
-            return false;
+    public final Task a(final Executor executor, final Callable callable, final CancellationToken cancellationToken) {
+        w1f.k(this.b.get() > 0);
+        if (cancellationToken.isCancellationRequested()) {
+            return Tasks.forCanceled();
         }
-        ek7 ek7Var = (ek7) obj;
-        return Float.compare(this.a, ek7Var.a) == 0 && Objects.equals(this.b, ek7Var.b) && Objects.equals(this.c, ek7Var.c);
+        final CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
+        final TaskCompletionSource taskCompletionSource = new TaskCompletionSource(cancellationTokenSource.getToken());
+        this.a.L(new Runnable() { // from class: ddf
+            @Override // java.lang.Runnable
+            public final void run() {
+                Callable callable2 = callable;
+                TaskCompletionSource taskCompletionSource2 = taskCompletionSource;
+                ek7 ek7Var = ek7.this;
+                AtomicBoolean atomicBoolean = ek7Var.c;
+                CancellationToken cancellationToken2 = cancellationToken;
+                boolean isCancellationRequested = cancellationToken2.isCancellationRequested();
+                CancellationTokenSource cancellationTokenSource2 = cancellationTokenSource;
+                try {
+                    if (isCancellationRequested) {
+                        cancellationTokenSource2.cancel();
+                        return;
+                    }
+                    try {
+                        if (!atomicBoolean.get()) {
+                            ek7Var.b();
+                            atomicBoolean.set(true);
+                        }
+                        if (cancellationToken2.isCancellationRequested()) {
+                            cancellationTokenSource2.cancel();
+                            return;
+                        }
+                        Object call = callable2.call();
+                        if (cancellationToken2.isCancellationRequested()) {
+                            cancellationTokenSource2.cancel();
+                        } else {
+                            taskCompletionSource2.setResult(call);
+                        }
+                    } catch (RuntimeException e) {
+                        throw new wj7("Internal error has occurred when executing ML Kit tasks", e);
+                    }
+                } catch (Exception e2) {
+                    if (cancellationToken2.isCancellationRequested()) {
+                        cancellationTokenSource2.cancel();
+                    } else {
+                        taskCompletionSource2.setException(e2);
+                    }
+                }
+            }
+        }, new Executor() { // from class: laf
+            @Override // java.util.concurrent.Executor
+            public final void execute(Runnable runnable) {
+                try {
+                    executor.execute(runnable);
+                } catch (RuntimeException e) {
+                    if (cancellationToken.isCancellationRequested()) {
+                        cancellationTokenSource.cancel();
+                    } else {
+                        taskCompletionSource.setException(e);
+                    }
+                    throw e;
+                }
+            }
+        });
+        return taskCompletionSource.getTask();
     }
 
-    public final int hashCode() {
-        int floatToIntBits = Float.floatToIntBits(this.a) * 31;
-        dk7 dk7Var = this.b;
-        int hashCode = (floatToIntBits + (dk7Var != null ? dk7Var.hashCode() : 0)) * 31;
-        dk7 dk7Var2 = this.c;
-        return hashCode + (dk7Var2 != null ? dk7Var2.hashCode() : 0);
-    }
+    public abstract void b();
 
-    public final String toString() {
-        return "ReplayGain Xing/Info: peak=" + this.a + ", field 1=" + this.b + ", field 2=" + this.c;
-    }
+    public abstract void c();
 
-    @Override // di7
-    public final void b(rv6 rv6Var) {
+    public final void d(Executor executor) {
+        w1f.k(this.b.get() > 0);
+        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
+        this.a.L(new dwd(this, taskCompletionSource, (byte) 19), executor);
+        taskCompletionSource.getTask();
     }
 }

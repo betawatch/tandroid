@@ -1,70 +1,104 @@
 // default package
 
-import android.graphics.BitmapShader;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class op5 {
-    public Paint A;
-    private Path B;
-    public boolean a;
-    public float b;
-    public long c;
-    public int d;
-    public BitmapShader e;
-    public lm f;
-    public p59 g;
-    public int[] h;
-    public BitmapShader i;
-    public Drawable j;
-    public BitmapShader k;
-    public Drawable l;
-    public Drawable m;
-    public BitmapShader n;
-    public Drawable o;
-    public float p;
-    public float q;
-    public BitmapShader r;
-    public float s;
-    public float t;
-    public float u;
-    public float v;
-    public boolean w;
-    public Drawable x;
-    public RectF y;
-    public ColorFilter z;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class op5 extends hq {
+    public final /* synthetic */ byte e;
+    public final /* synthetic */ iq5 f;
 
-    public final void c() {
-        this.f = null;
-        this.g = null;
-        for (int i = 0; i < 4; i++) {
-            int[] iArr = this.h;
-            iArr[i] = iArr[i];
-        }
-        this.j = null;
-        this.i = null;
-        this.l = null;
-        this.k = null;
-        this.m = null;
-        this.n = null;
-        this.e = null;
-        this.o = null;
-        this.x = null;
-        this.z = null;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public op5(iq5 iq5Var) {
+        super(10485760);
+        this.e = (byte) 2;
+        this.f = iq5Var;
     }
 
-    public final void d(Rect rect) {
-        if (rect != null) {
-            this.u = rect.left;
-            this.v = rect.top;
-            this.t = rect.width();
-            this.s = rect.height();
+    @Override // hq
+    public final void h(Object obj, Object obj2, String str) {
+        byte b = this.e;
+        iq5 iq5Var = this.f;
+        switch (b) {
+            case 0:
+                BitmapDrawable bitmapDrawable = (BitmapDrawable) obj;
+                String str2 = iq5Var.F;
+                if (str2 == null || !str2.equals(str)) {
+                    Integer num = (Integer) iq5Var.a.get(str);
+                    if (num == null || num.intValue() == 0) {
+                        Bitmap bitmap = bitmapDrawable.getBitmap();
+                        if (!bitmap.isRecycled()) {
+                            ArrayList arrayList = new ArrayList();
+                            arrayList.add(bitmap);
+                            gl.y2(arrayList);
+                            break;
+                        }
+                    }
+                }
+                break;
+            case 1:
+                BitmapDrawable bitmapDrawable2 = (BitmapDrawable) obj;
+                String str3 = iq5Var.F;
+                if (str3 == null || !str3.equals(str)) {
+                    Integer num2 = (Integer) iq5Var.a.get(str);
+                    if (num2 == null || num2.intValue() == 0) {
+                        Bitmap bitmap2 = bitmapDrawable2.getBitmap();
+                        if (!bitmap2.isRecycled()) {
+                            ArrayList arrayList2 = new ArrayList();
+                            arrayList2.add(bitmap2);
+                            gl.y2(arrayList2);
+                            break;
+                        }
+                    }
+                }
+                break;
+            default:
+                BitmapDrawable bitmapDrawable3 = (BitmapDrawable) obj;
+                Integer num3 = (Integer) iq5Var.a.get(str);
+                boolean z = bitmapDrawable3 instanceof km;
+                if (z) {
+                    iq5Var.f.remove((km) bitmapDrawable3);
+                }
+                if (num3 == null || num3.intValue() == 0) {
+                    if (z) {
+                        ((km) bitmapDrawable3).u();
+                    }
+                    if (bitmapDrawable3 instanceof r69) {
+                        ((r69) bitmapDrawable3).x(false);
+                        break;
+                    }
+                }
+                break;
         }
+    }
+
+    @Override // hq
+    public final Object o(String str, Object obj) {
+        switch (this.e) {
+            case 2:
+                BitmapDrawable bitmapDrawable = (BitmapDrawable) obj;
+                if (bitmapDrawable instanceof km) {
+                    this.f.f.add((km) bitmapDrawable);
+                }
+                return (BitmapDrawable) super.o(str, bitmapDrawable);
+            default:
+                return super.o(str, obj);
+        }
+    }
+
+    @Override // hq
+    public final int t(Object obj) {
+        switch (this.e) {
+        }
+        return iq5.Z((BitmapDrawable) obj);
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ op5(iq5 iq5Var, int i, byte b) {
+        super(i);
+        this.e = b;
+        this.f = iq5Var;
     }
 }

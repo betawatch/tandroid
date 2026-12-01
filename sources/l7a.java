@@ -1,37 +1,64 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class l7a extends View {
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class l7a implements shc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ n7a b;
+    public final /* synthetic */ o7a b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ l7a(n7a n7aVar, Context context, byte b) {
-        super(context);
+    public /* synthetic */ l7a(o7a o7aVar, byte b) {
         this.a = b;
-        this.b = n7aVar;
+        this.b = o7aVar;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
+    @Override // shc
+    public final void a(Object obj) {
         byte b = this.a;
-        n7a n7aVar = this.b;
+        o7a o7aVar = this.b;
         switch (b) {
             case 0:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.M(n7aVar.d.e), TLObject.FLAG_30));
+                String str = (String) obj;
+                ArrayList arrayList = o7aVar.X1;
+                g87 g87Var = o7aVar.m2;
+                o7aVar.e2 = str;
+                byte b2 = o7aVar.i2;
+                if (b2 == 1) {
+                    gl.r(g87Var);
+                    gl.e3(g87Var, 350L);
+                    break;
+                } else if (b2 == 2) {
+                    if (!TextUtils.isEmpty(str)) {
+                        gl.r(g87Var);
+                        gl.e3(g87Var, 350L);
+                        break;
+                    } else {
+                        gl.r(g87Var);
+                        arrayList.clear();
+                        arrayList.addAll(zn0.f(o7aVar.h2.id));
+                        o7aVar.c1(false, true);
+                        o7aVar.Z0(true);
+                        break;
+                    }
+                } else if (b2 == 3) {
+                    o7aVar.c1(false, true);
+                    o7aVar.Z0(true);
+                    break;
+                }
                 break;
             default:
-                r7a r7aVar = n7aVar.d;
-                int i3 = r7aVar.y.J;
-                if (i3 >= r7aVar.r.getPaddingTop() && !r7aVar.S) {
-                    i3 = 0;
+                List list = (List) obj;
+                ArrayList arrayList2 = o7aVar.X1;
+                if (!TextUtils.isEmpty(o7aVar.e2)) {
+                    arrayList2.clear();
+                    arrayList2.addAll(list);
+                    o7aVar.d1(true, true);
+                    o7aVar.Z0(true);
+                    break;
                 }
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30));
                 break;
         }
     }

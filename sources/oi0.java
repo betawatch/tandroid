@@ -1,9 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public interface oi0 {
-    ni0 c(ob3 ob3Var, long j);
+public final class oi0 {
+    public final ot8 a;
+    public final String b;
 
-    void f();
+    public /* synthetic */ oi0(u07 u07Var) {
+        this.a = (ot8) u07Var.b;
+        this.b = (String) u07Var.c;
+    }
 }

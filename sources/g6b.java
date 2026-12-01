@@ -1,113 +1,80 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.text.TextUtils;
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stats;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class g6b extends qa9 {
-    public int c;
-    public final /* synthetic */ o6b d;
+public abstract class g6b extends f6b {
+    public final int w;
+    public final /* synthetic */ v6b x;
 
-    public g6b(o6b o6bVar) {
-        this.d = o6bVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public g6b(v6b v6bVar, Context context, int i, int i2, yf0 yf0Var) {
+        super(context, i2, yf0Var, null);
+        this.x = v6bVar;
+        this.w = i;
     }
 
-    @Override // qa9
-    public final boolean D(ub9 ub9Var) {
-        return ub9Var.f == 1;
+    @Override // f6b
+    public final void b(h6b h6bVar) {
+        int i;
+        v6b v6bVar = this.x;
+        i = ((e) v6bVar).classGuid;
+        h6bVar.a(this.w, i, v6bVar.a.stats_dc, new jp1(v6bVar, this.r, (byte) 1));
     }
 
-    @Override // xa9
-    public final int b() {
-        o6b o6bVar = this.d;
-        l6b[] l6bVarArr = o6bVar.g3;
-        int length = (l6bVarArr == null ? 0 : l6bVarArr.length) + 1;
-        if (length != this.c) {
-            eu8 eu8Var = o6bVar.t3;
-            if (eu8Var != null) {
-                eu8Var.requestLayout();
+    @Override // f6b
+    public final void c() {
+        int i;
+        if (this.r.c <= 0) {
+            performClick();
+            zf0 zf0Var = this.b;
+            if (zf0Var.u0.H) {
+                long selectedDate = zf0Var.getSelectedDate();
+                h6b h6bVar = this.r;
+                if (this.s == 4) {
+                    h6bVar.e = new gva(h6bVar.d, selectedDate);
+                    g(false);
+                    return;
+                }
+                if (h6bVar.g == null) {
+                    return;
+                }
+                v6b v6bVar = this.x;
+                v6bVar.b0();
+                String str = this.r.g + "_" + selectedDate;
+                cl1 cl1Var = (cl1) v6bVar.V.i(str);
+                if (cl1Var != null) {
+                    this.r.e = cl1Var;
+                    g(false);
+                    return;
+                }
+                TL_stats.TL_loadAsyncGraph tL_loadAsyncGraph = new TL_stats.TL_loadAsyncGraph();
+                tL_loadAsyncGraph.token = this.r.g;
+                if (selectedDate != 0) {
+                    tL_loadAsyncGraph.x = selectedDate;
+                    tL_loadAsyncGraph.flags |= 1;
+                }
+                u6b u6bVar = new u6b();
+                v6bVar.Z = u6bVar;
+                v6bVar.T.getClass();
+                u6bVar.a = RecyclerView.S(this);
+                zf0Var.u0.d(true, false);
+                int i2 = this.w;
+                int sendRequest = ConnectionsManager.getInstance(i2).sendRequest(tL_loadAsyncGraph, new cs8(this, str, u6bVar, (byte) 21), null, null, 0, v6bVar.a.stats_dc, 1, true);
+                ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i2);
+                i = ((e) v6bVar).classGuid;
+                connectionsManager.bindRequestToGuid(sendRequest, i);
             }
-            this.c = length;
         }
-        return length;
     }
 
-    @Override // xa9
-    public final int d(int i) {
-        return i == 0 ? 0 : 1;
-    }
-
-    @Override // xa9
-    public final void t(ub9 ub9Var, int i) {
-        o6b o6bVar;
-        l6b[] l6bVarArr;
-        if (ub9Var.f != 1 || (l6bVarArr = (o6bVar = this.d).g3) == null) {
-            return;
-        }
-        int i2 = i - 1;
-        l6b l6bVar = l6bVarArr[i2];
-        final k6b k6bVar = (k6b) ub9Var.a;
-        boolean z = o6bVar.u3 == i2;
-        k6bVar.getClass();
-        if (!TextUtils.isEmpty(l6bVar.d)) {
-            k6bVar.setContentDescription(l6bVar.d);
-        } else if (TextUtils.isEmpty(l6bVar.a)) {
-            k6bVar.setContentDescription(null);
-        } else {
-            k6bVar.setContentDescription(l6bVar.a);
-        }
-        ValueAnimator valueAnimator = k6bVar.H;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            k6bVar.H = null;
-        }
-        k6bVar.setImageResource(0);
-        k6bVar.a();
-        final boolean E1 = k6bVar.I.E1();
-        k6bVar.x = false;
-        k6bVar.E = 1.0f;
-        wl.g(wec.t0).b(l6bVar.c, new tl() { // from class: i6b
-            @Override // tl
-            public final void a(TLRPC.Document document) {
-                boolean z2 = !E1;
-                k6b k6bVar2 = k6b.this;
-                k6bVar2.setOnlyLastFrame(z2);
-                k6bVar2.g(24, 24, document);
-                k6bVar2.d();
-            }
-        });
-        hl.e3(new lqa((Object) k6bVar, (byte) 20), 60L);
-        k6bVar.l(z, false);
-        k6bVar.setAlpha(o6bVar.w3);
-        k6bVar.setScaleX(o6bVar.w3);
-        k6bVar.setScaleY(o6bVar.w3);
-        k6bVar.j();
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // xa9
-    public final ub9 x(ViewGroup viewGroup, int i) {
-        k6b k6bVar;
-        o6b o6bVar = this.d;
-        if (i == 0) {
-            eu8 eu8Var = new eu8((byte) 11, o6bVar.getContext(), this);
-            o6bVar.t3 = eu8Var;
-            k6bVar = eu8Var;
-        } else {
-            k6bVar = new k6b(o6bVar, o6bVar.getContext());
-        }
-        return new ba9(k6bVar);
-    }
-
-    @Override // xa9
-    public final void y(ub9 ub9Var) {
-        if (ub9Var.f == 1) {
-            k6b k6bVar = (k6b) ub9Var.a;
-            k6bVar.l(this.d.u3 == ub9Var.b() - 1, false);
-            k6bVar.j();
-        }
+    @Override // f6b
+    public final void f() {
+        this.x.b0();
     }
 }

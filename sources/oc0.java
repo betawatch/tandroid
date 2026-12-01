@@ -1,29 +1,24 @@
 // default package
 
-import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class oc0 {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public ArrayList f;
-    public ArrayList g;
-    public boolean h;
-    public int i;
-    public int j;
-    public int k;
-    public ArrayList l;
-    public int m;
-    public int n;
-    public int o;
-    public int p;
-    public int q;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public enum oc0 {
+    d(R.drawable.msg_openprofile, "OPEN_PROFILE", "OpenProfile"),
+    e(R.drawable.msg_channel, "OPEN_CHANNEL", "OpenChannel2"),
+    f(R.drawable.msg_discussion, "OPEN_GROUP", "OpenGroup2"),
+    h(R.drawable.msg_discussion, "SEND_MESSAGE", "SendMessage"),
+    n(R.drawable.msg_mention, "MENTION", "Mention"),
+    r(R.drawable.msg_search, "SEARCH_MESSAGES", "AvatarPreviewSearchMessages");
 
-    public final String toString() {
-        return "AvcDecoderConfigurationRecord{configurationVersion=" + this.a + ", avcProfileIndication=" + this.b + ", profileCompatibility=" + this.c + ", avcLevelIndication=" + this.d + ", lengthSizeMinusOne=" + this.e + ", hasExts=" + this.h + ", chromaFormat=" + this.i + ", bitDepthLumaMinus8=" + this.j + ", bitDepthChromaMinus8=" + this.k + ", lengthSizeMinusOnePaddingBits=" + this.m + ", numberOfSequenceParameterSetsPaddingBits=" + this.n + ", chromaFormatPaddingBits=" + this.o + ", bitDepthLumaMinus8PaddingBits=" + this.p + ", bitDepthChromaMinus8PaddingBits=" + this.q + '}';
+    public final String a;
+    public final int b;
+    public final int c;
+
+    oc0(int i, String str, String str2) {
+        this.a = str2;
+        this.b = r2;
+        this.c = i;
     }
 }

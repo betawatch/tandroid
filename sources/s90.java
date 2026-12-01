@@ -1,53 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class s90 {
-    public static final s90 f = new s90(10485760, lq7.d3, 10000, 81920, 604800000);
-    public final long a;
-    public final int b;
-    public final int c;
+public final class s90 extends z03 {
+    public final t90 a;
+    public final String b;
+    public final String c;
     public final long d;
-    public final int e;
 
-    public s90(long j, int i, int i2, int i3, long j2) {
-        this.a = j;
-        this.b = i;
-        this.c = i2;
-        this.d = j2;
-        this.e = i3;
+    public s90(t90 t90Var, String str, String str2, long j) {
+        this.a = t90Var;
+        this.b = str;
+        this.c = str2;
+        this.d = j;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof s90) {
-            s90 s90Var = (s90) obj;
-            if (this.a == s90Var.a && this.b == s90Var.b && this.c == s90Var.c && this.d == s90Var.d && this.e == s90Var.e) {
-                return true;
-            }
+        if (!(obj instanceof z03)) {
+            return false;
         }
-        return false;
+        s90 s90Var = (s90) ((z03) obj);
+        return this.a.equals(s90Var.a) && this.b.equals(s90Var.b) && this.c.equals(s90Var.c) && this.d == s90Var.d;
     }
 
     public final int hashCode() {
-        long j = this.a;
-        int i = (((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ this.b) * 1000003) ^ this.c) * 1000003;
-        long j2 = this.d;
-        return ((i ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.e;
+        int hashCode = (((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003;
+        long j = this.d;
+        return hashCode ^ ((int) ((j >>> 32) ^ j));
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("EventStoreConfig{maxStorageSizeInBytes=");
+        StringBuilder sb = new StringBuilder("RolloutAssignment{rolloutVariant=");
         sb.append(this.a);
-        sb.append(", loadBatchSize=");
+        sb.append(", parameterKey=");
         sb.append(this.b);
-        sb.append(", criticalSectionEnterTimeoutMs=");
+        sb.append(", parameterValue=");
         sb.append(this.c);
-        sb.append(", eventCleanUpAge=");
-        sb.append(this.d);
-        sb.append(", maxBlobByteSizePerRow=");
-        return jl9.k(sb, this.e, "}");
+        sb.append(", templateVersion=");
+        return sw6.q(sb, this.d, "}");
     }
 }

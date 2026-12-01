@@ -1,32 +1,62 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class yh7 {
-    public final long a;
-    public final String b;
-    public final String c;
-    public final wh7 d;
-    public final String e;
-    public final String f;
-    public final byte g;
-    public final int h;
-    public final String i;
-    public final String j;
-    public final String k;
+import org.telegram.tgnet.TLRPC;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public yh7(long j, String str, String str2, wh7 wh7Var, String str3, String str4, int i, int i2, String str5, String str6, String str7) {
-        this.a = j;
-        this.b = str;
-        this.c = str2;
-        this.d = wh7Var;
-        this.e = str3;
-        this.f = str4;
-        this.g = i;
-        this.h = i2;
-        this.i = str5;
-        this.j = str6;
-        this.k = str7;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class yh7 implements Runnable {
+    public final /* synthetic */ int E;
+    public final /* synthetic */ boolean F;
+    public final /* synthetic */ int G;
+    public final /* synthetic */ long H;
+    public final /* synthetic */ int I;
+    public final /* synthetic */ boolean J;
+    public final /* synthetic */ int K;
+    public final /* synthetic */ boolean L;
+    public final /* synthetic */ boolean M;
+    public final /* synthetic */ txb N;
+    public final /* synthetic */ vi7 a;
+    public final /* synthetic */ TLRPC.TL_messages_messages b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ long e;
+    public final /* synthetic */ int f;
+    public final /* synthetic */ int h;
+    public final /* synthetic */ int n;
+    public final /* synthetic */ int r;
+    public final /* synthetic */ int s;
+    public final /* synthetic */ int w;
+    public final /* synthetic */ int x;
+    public final /* synthetic */ int y;
+
+    public /* synthetic */ yh7(vi7 vi7Var, TLRPC.TL_messages_messages tL_messages_messages, int i, long j, long j2, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, int i10, boolean z, int i11, long j3, int i12, boolean z2, int i13, boolean z3, boolean z4, txb txbVar) {
+        this.a = vi7Var;
+        this.b = tL_messages_messages;
+        this.c = i;
+        this.d = j;
+        this.e = j2;
+        this.f = i2;
+        this.h = i3;
+        this.n = i4;
+        this.r = i5;
+        this.s = i6;
+        this.w = i7;
+        this.x = i8;
+        this.y = i9;
+        this.E = i10;
+        this.F = z;
+        this.G = i11;
+        this.H = j3;
+        this.I = i12;
+        this.J = z2;
+        this.K = i13;
+        this.L = z3;
+        this.M = z4;
+        this.N = txbVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        this.a.getMessagesController().U3(this.b, this.c, this.d, this.e, this.f, this.h, this.n, true, this.r, this.s, this.w, this.x, this.y, this.E, this.F, this.G, this.H, this.I, this.J, this.K, this.L, this.M, this.N);
     }
 }

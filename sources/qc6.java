@@ -1,23 +1,53 @@
 // default package
 
-import android.net.Uri;
-import java.util.Map;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class qc6 {
-    public long a;
-    public z73 b;
-    public long c;
-    public Uri d;
-    public Map e = dd9.h;
-    public long f;
-    public long g;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class qc6 extends TextView {
+    public int a;
+    public final vn3 b;
 
-    public qc6(long j, z73 z73Var, long j2) {
-        this.a = j;
-        this.b = z73Var;
-        this.d = z73Var.a;
-        this.c = j2;
+    public qc6(Context context) {
+        super(context);
+        this.a = -1;
+        this.b = new vn3((byte) 8);
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        int i = this.a;
+        if (i < 0) {
+            i = getLayout() == null ? 0 : (int) getLayout().getLineWidth(0);
+            this.a = i;
+        }
+        if (i <= gl.M(100.0f)) {
+            super.onDraw(canvas);
+            return;
+        }
+        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), nr7.d4, 31);
+        super.onDraw(canvas);
+        canvas.save();
+        RectF rectF = gl.P;
+        rectF.set(getWidth() - gl.M(15.0f), 0.0f, getWidth(), getHeight());
+        this.b.s(canvas, rectF, 2, 1.0f);
+        canvas.restore();
+        canvas.restore();
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(gl.M(100.0f), TLObject.FLAG_31), i2);
+    }
+
+    @Override // android.widget.TextView
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        super.setText(charSequence, bufferType);
+        this.a = -1;
     }
 }

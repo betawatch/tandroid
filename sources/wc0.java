@@ -1,47 +1,118 @@
 // default package
 
 import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class wc0 extends mx5 {
-    public static final /* synthetic */ long n = ex.a.objectFieldOffset(wc0.class.getDeclaredField("_disposer$volatile"));
-    private volatile /* synthetic */ Object _disposer$volatile;
-    public final xa1 e;
-    public rp3 f;
-    public final /* synthetic */ yc0 h;
+public final class wc0 {
+    public final ArrayList a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int g;
+    public final int h;
+    public final int i;
+    public final int j;
+    public final float k;
+    public final String l;
 
-    public wc0(yc0 yc0Var, xa1 xa1Var) {
-        this.h = yc0Var;
-        this.e = xa1Var;
+    public wc0(ArrayList arrayList, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, float f, String str) {
+        this.a = arrayList;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
+        this.f = i5;
+        this.g = i6;
+        this.h = i7;
+        this.i = i8;
+        this.j = i9;
+        this.k = f;
+        this.l = str;
     }
 
-    @Override // mx5
-    public final void l(Throwable th) {
-        xa1 xa1Var = this.e;
-        if (th != null) {
-            sy5 E = xa1Var.E(new iq2(th, false), null);
-            if (E != null) {
-                xa1Var.e(E);
-                xc0 xc0Var = (xc0) ex.a.getObjectVolatile(this, n);
-                if (xc0Var != null) {
-                    xc0Var.b();
-                    return;
-                }
-                return;
+    public static wc0 a(m28 m28Var) {
+        String str;
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        float f;
+        int i7;
+        int i8;
+        try {
+            m28Var.O(4);
+            int A = (m28Var.A() & 3) + 1;
+            if (A == 3) {
+                throw new IllegalStateException();
             }
-            return;
-        }
-        AtomicIntegerFieldUpdater atomicIntegerFieldUpdater = yc0.b;
-        yc0 yc0Var = this.h;
-        if (atomicIntegerFieldUpdater.decrementAndGet(yc0Var) == 0) {
-            de3[] de3VarArr = yc0Var.a;
-            ArrayList arrayList = new ArrayList(de3VarArr.length);
-            for (de3 de3Var : de3VarArr) {
-                arrayList.add(de3Var.getCompleted());
+            ArrayList arrayList = new ArrayList();
+            int A2 = m28Var.A() & 31;
+            for (int i9 = 0; i9 < A2; i9++) {
+                int H = m28Var.H();
+                int i10 = m28Var.b;
+                m28Var.O(H);
+                byte[] bArr = m28Var.a;
+                byte[] bArr2 = new byte[H + 4];
+                System.arraycopy(ul2.a, 0, bArr2, 0, 4);
+                System.arraycopy(bArr, i10, bArr2, 4, H);
+                arrayList.add(bArr2);
             }
-            xa1Var.resumeWith(arrayList);
+            int A3 = m28Var.A();
+            for (int i11 = 0; i11 < A3; i11++) {
+                int H2 = m28Var.H();
+                int i12 = m28Var.b;
+                m28Var.O(H2);
+                byte[] bArr3 = m28Var.a;
+                byte[] bArr4 = new byte[H2 + 4];
+                System.arraycopy(ul2.a, 0, bArr4, 0, 4);
+                System.arraycopy(bArr3, i12, bArr4, 4, H2);
+                arrayList.add(bArr4);
+            }
+            if (A2 > 0) {
+                sn7 k = kld.k(4, ((byte[]) arrayList.get(0)).length, (byte[]) arrayList.get(0));
+                int i13 = k.e;
+                int i14 = k.f;
+                int i15 = k.h + 8;
+                int i16 = k.i + 8;
+                int i17 = k.p;
+                int i18 = k.q;
+                int i19 = k.r;
+                int i20 = k.s;
+                float f2 = k.g;
+                int i21 = k.a;
+                int i22 = k.b;
+                int i23 = k.c;
+                byte[] bArr5 = ul2.a;
+                str = String.format("avc1.%02X%02X%02X", Integer.valueOf(i21), Integer.valueOf(i22), Integer.valueOf(i23));
+                i6 = i20;
+                f = f2;
+                i7 = i18;
+                i8 = i19;
+                i4 = i16;
+                i5 = i17;
+                i2 = i14;
+                i3 = i15;
+                i = i13;
+            } else {
+                str = null;
+                i = -1;
+                i2 = -1;
+                i3 = -1;
+                i4 = -1;
+                i5 = -1;
+                i6 = 16;
+                f = 1.0f;
+                i7 = -1;
+                i8 = -1;
+            }
+            return new wc0(arrayList, A, i, i2, i3, i4, i5, i7, i8, i6, f, str);
+        } catch (ArrayIndexOutOfBoundsException e) {
+            throw p28.a("Error parsing AVC config", e);
         }
     }
 }

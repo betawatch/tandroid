@@ -1,64 +1,51 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.SessionsActivity;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class pea {
+    public static final oea Companion = new oea();
+    public final String a;
+    public final String b;
+    public final int c;
+    public final long d;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class pea implements ma1 {
-    public TLObject a = null;
-    public TLRPC.TL_error b = null;
-    public final /* synthetic */ SessionsActivity c;
-
-    public pea(SessionsActivity sessionsActivity) {
-        this.c = sessionsActivity;
-    }
-
-    @Override // ma1
-    public final boolean C(String str, fa1 fa1Var) {
-        this.a = null;
-        this.b = null;
-        hl.e3(new oq9((Object) this, (Object) str, (Object) fa1Var, (byte) 18), 750L);
-        return true;
-    }
-
-    @Override // ma1
-    public final String e0() {
-        return null;
-    }
-
-    @Override // ma1
-    public final void s(String str) {
-        TLObject tLObject = this.a;
-        byte b = 0;
-        if (!(tLObject instanceof TLRPC.TL_authorization)) {
-            if (this.b != null) {
-                hl.d3(new oea(this, b));
-                return;
-            }
-            return;
+    public /* synthetic */ pea(int i, String str, String str2, int i2, long j) {
+        if (15 != (i & 15)) {
+            q1f.a(i, 15, nea.a.d());
+            throw null;
         }
-        TLRPC.TL_authorization tL_authorization = (TLRPC.TL_authorization) tLObject;
-        boolean z = tL_authorization.password_pending;
-        SessionsActivity sessionsActivity = this.c;
-        if (z) {
-            sessionsActivity.e.add(0, tL_authorization);
-            sessionsActivity.V = 4;
-            sessionsActivity.o0(false);
-        } else {
-            sessionsActivity.d.add(0, tL_authorization);
+        this.a = str;
+        this.b = str2;
+        this.c = i2;
+        this.d = j;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        sessionsActivity.q0();
-        sessionsActivity.a.f();
-        sessionsActivity.r.m(0L, this.a, 11);
+        if (!(obj instanceof pea)) {
+            return false;
+        }
+        pea peaVar = (pea) obj;
+        return vu5.a(this.a, peaVar.a) && vu5.a(this.b, peaVar.b) && this.c == peaVar.c && this.d == peaVar.d;
     }
 
-    @Override // ma1
-    public final void L0(qk7 qk7Var) {
+    public final int hashCode() {
+        int j = (et2.j(this.a.hashCode() * 31, 31, this.b) + this.c) * 31;
+        long j2 = this.d;
+        return j + ((int) (j2 ^ (j2 >>> 32)));
     }
 
-    @Override // ma1
-    public final void onDismiss() {
+    public final String toString() {
+        return "SessionDetails(sessionId=" + this.a + ", firstSessionId=" + this.b + ", sessionIndex=" + this.c + ", sessionStartTimestampUs=" + this.d + ')';
+    }
+
+    public pea(long j, String str, String str2, int i) {
+        str2.getClass();
+        this.a = str;
+        this.b = str2;
+        this.c = i;
+        this.d = j;
     }
 }

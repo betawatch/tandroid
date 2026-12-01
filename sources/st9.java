@@ -1,28 +1,41 @@
 // default package
 
-import org.telegram.messenger.voip.Instance;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class st9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wm8 b;
+    public final /* synthetic */ Exception c;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class st9 implements Instance.OnStateUpdatedListener {
-    public final /* synthetic */ ut9 a;
-
-    public st9(ut9 ut9Var) {
-        this.a = ut9Var;
+    public /* synthetic */ st9(wm8 wm8Var, Exception exc, byte b) {
+        this.a = b;
+        this.b = wm8Var;
+        this.c = exc;
     }
 
-    @Override // org.telegram.messenger.voip.Instance.OnStateUpdatedListener
-    public final void onStateUpdated(int i, boolean z) {
-        ed4.b("[LivePlayer] connectionState = " + i);
-        ut9 ut9Var = this.a;
-        boolean z2 = true;
-        if (i != 3 && i != 1 && i != 2) {
-            z2 = false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Exception exc = this.c;
+        wm8 wm8Var = this.b;
+        switch (b) {
+            case 0:
+                ((cu9) wm8Var.b).h(exc);
+                break;
+            default:
+                cu9 cu9Var = (cu9) wm8Var.b;
+                cu9Var.m.a("recording segment interrupted in state=".concat(mm9.A(cu9Var.b0)), exc);
+                int i = cu9Var.b0;
+                if (i != 3) {
+                    if (i == 2) {
+                        cu9Var.E = true;
+                        break;
+                    }
+                } else {
+                    cu9Var.q();
+                    break;
+                }
+                break;
         }
-        if (ut9Var.G == z2) {
-            return;
-        }
-        ut9Var.G = z2;
-        hl.d3(new dc6(ut9Var, (byte) 3));
     }
 }

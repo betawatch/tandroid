@@ -1,38 +1,112 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stars;
+import android.content.Context;
+import android.view.MenuItem;
+import android.view.View;
+import androidx.appcompat.widget.ActionBarContextView;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class rva implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ w0b b;
-    public final /* synthetic */ TL_stars.TL_starGiftUnique c;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class rva extends f9 implements i57 {
+    public Context c;
+    public ActionBarContextView d;
+    public ni2 e;
+    public WeakReference f;
+    public boolean h;
+    public k57 n;
 
-    public /* synthetic */ rva(w0b w0bVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, byte b) {
-        this.a = b;
-        this.b = w0bVar;
-        this.c = tL_starGiftUnique;
+    @Override // i57
+    public final boolean B(k57 k57Var, MenuItem menuItem) {
+        return ((rda) this.e.b).z(this, menuItem);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TL_stars.TL_starGiftUnique tL_starGiftUnique = this.c;
-        w0b w0bVar = this.b;
-        switch (b) {
-            case 0:
-                if (w0bVar instanceof vg9) {
-                    ((vg9) w0bVar).q(tL_starGiftUnique);
-                    break;
-                }
-                break;
-            default:
-                if (w0bVar instanceof vg9) {
-                    ((vg9) w0bVar).q(tL_starGiftUnique);
-                    break;
-                }
-                break;
+    @Override // i57
+    public final void T1(k57 k57Var) {
+        h();
+        b9 b9Var = this.d.d;
+        if (b9Var != null) {
+            b9Var.l();
         }
+    }
+
+    @Override // f9
+    public final void b() {
+        if (this.h) {
+            return;
+        }
+        this.h = true;
+        this.e.A(this);
+    }
+
+    @Override // f9
+    public final View c() {
+        WeakReference weakReference = this.f;
+        if (weakReference != null) {
+            return (View) weakReference.get();
+        }
+        return null;
+    }
+
+    @Override // f9
+    public final k57 d() {
+        return this.n;
+    }
+
+    @Override // f9
+    public final vkb e() {
+        return new vkb(this.d.getContext());
+    }
+
+    @Override // f9
+    public final CharSequence f() {
+        return this.d.getSubtitle();
+    }
+
+    @Override // f9
+    public final CharSequence g() {
+        return this.d.getTitle();
+    }
+
+    @Override // f9
+    public final void h() {
+        this.e.I(this, this.n);
+    }
+
+    @Override // f9
+    public final boolean i() {
+        return this.d.J;
+    }
+
+    @Override // f9
+    public final void l(View view) {
+        this.d.setCustomView(view);
+        this.f = view != null ? new WeakReference(view) : null;
+    }
+
+    @Override // f9
+    public final void m(int i) {
+        n(this.c.getString(i));
+    }
+
+    @Override // f9
+    public final void n(CharSequence charSequence) {
+        this.d.setSubtitle(charSequence);
+    }
+
+    @Override // f9
+    public final void o(int i) {
+        p(this.c.getString(i));
+    }
+
+    @Override // f9
+    public final void p(CharSequence charSequence) {
+        this.d.setTitle(charSequence);
+    }
+
+    @Override // f9
+    public final void q(boolean z) {
+        this.a = z;
+        this.d.setTitleOptional(z);
     }
 }

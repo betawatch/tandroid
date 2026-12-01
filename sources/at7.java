@@ -1,93 +1,199 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.net.Uri;
-import android.os.Parcelable;
-import android.util.SparseArray;
-import android.widget.TextView;
+import android.app.NotificationChannel;
+import android.graphics.Bitmap;
+import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
+import android.graphics.fonts.Font;
+import android.view.View;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnection;
+import org.webrtc.PeerConnectionFactory;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class at7 extends d6 {
-    public final /* synthetic */ Context a;
-    public final /* synthetic */ dt7 b;
+public final /* synthetic */ class at7 implements ed, xe3, yqa, zqa, b08, oq5, ku7, yl0, uv7, NativeLifecycleLock.NativeDisposer, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativePointerRunnable, mw4 {
+    public final /* synthetic */ byte a;
 
-    public at7(dt7 dt7Var, Context context) {
-        this.b = dt7Var;
-        this.a = context;
+    public /* synthetic */ at7(byte b) {
+        this.a = b;
     }
 
-    @Override // d6
-    public final void b(int i) {
-        int i2;
-        int i3;
-        cpa cpaVar;
-        dt7 dt7Var = this.b;
-        trb trbVar = dt7Var.f;
-        SparseArray sparseArray = dt7Var.J;
-        if (i == -1) {
-            cpaVar = ((e) dt7Var).simpleActionBar;
-            if (cpaVar.y()) {
-                dt7Var.c0();
-                return;
-            } else {
-                dt7Var.finishFragment();
-                return;
-            }
+    public static /* bridge */ /* synthetic */ NotificationChannel e(Object obj) {
+        return (NotificationChannel) obj;
+    }
+
+    public static /* bridge */ /* synthetic */ Font h(Object obj) {
+        return (Font) obj;
+    }
+
+    @Override // b08
+    public final Typeface a() {
+        switch (this.a) {
+            case 12:
+                return gl.o1("fonts/rmedium.ttf");
+            case 13:
+                return gl.o1("fonts/rmediumitalic.ttf");
+            case 14:
+                return Typeface.create("serif", 1);
+            case 15:
+                return gl.o1("fonts/rcondensedbold.ttf");
+            case 16:
+                return gl.o1("fonts/rmono.ttf");
+            default:
+                return gl.o1("fonts/mw_bold.ttf");
         }
-        if (i == 1) {
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, trbVar, dt7Var.getParentActivity());
-            String G = xd6.G(sparseArray.size(), "DeleteTones", new Object[0]);
-            id idVar = alertDialog$Builder.a;
-            idVar.S = G;
-            idVar.U = hl.T2(xd6.G(sparseArray.size(), "DeleteTonesMessage", new Object[0]));
-            alertDialog$Builder.g(xd6.M0(2131752562, null), new xr7((byte) 2));
-            alertDialog$Builder.j(xd6.M0(2131751555, null), new fp6(this, (byte) 22));
-            TextView textView = (TextView) alertDialog$Builder.o().c(-1);
-            if (textView != null) {
-                vsb.X(textView, xrb.q7, trbVar);
-                return;
-            }
+    }
+
+    @Override // zqa
+    public final void b(Object obj, float f) {
+        ry7 ry7Var = (ry7) obj;
+        switch (this.a) {
+            case 6:
+                ry7Var.f = f;
+                if (!ry7Var.E || ry7Var.G) {
+                    ry7Var.c.setStrokeWidth(gl.S1(ry7Var.w, ry7Var.x, f));
+                    ry7Var.f();
+                }
+                ry7Var.invalidate();
+                break;
+            case 7:
+            default:
+                ry7Var.s = f;
+                ry7Var.f();
+                break;
+            case 8:
+                ry7Var.n = f;
+                if (!ry7Var.E || ry7Var.G) {
+                    ry7Var.f();
+                }
+                ry7Var.invalidate();
+                break;
+        }
+    }
+
+    @Override // oq5
+    public final void b0(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        r69 y;
+        if (!z || z2 || (y = imageReceiver.y()) == null) {
             return;
         }
-        if (i == 2) {
-            int size = sparseArray.size();
-            Context context = this.a;
-            if (size == 1) {
-                Intent intent = new Intent(context, (Class<?>) LaunchActivity.class);
-                intent.setAction("android.intent.action.SEND");
-                bt7 bt7Var = (bt7) sparseArray.valueAt(0);
-                i3 = ((e) dt7Var).currentAccount;
-                Uri a = bt7Var.a(i3);
-                if (a != null) {
-                    intent.putExtra("android.intent.extra.STREAM", a);
-                    context.startActivity(intent);
-                }
-            } else {
-                Intent intent2 = new Intent(context, (Class<?>) LaunchActivity.class);
-                intent2.setAction("android.intent.action.SEND_MULTIPLE");
-                ArrayList<? extends Parcelable> arrayList = new ArrayList<>();
-                for (int i4 = 0; i4 < sparseArray.size(); i4++) {
-                    bt7 bt7Var2 = (bt7) sparseArray.valueAt(i4);
-                    i2 = ((e) dt7Var).currentAccount;
-                    Uri a2 = bt7Var2.a(i2);
-                    if (a2 != null) {
-                        arrayList.add(a2);
-                    }
-                }
-                if (!arrayList.isEmpty()) {
-                    intent2.putParcelableArrayListExtra("android.intent.extra.STREAM", arrayList);
-                    context.startActivity(intent2);
-                }
+        y.start();
+    }
+
+    @Override // ku7
+    public final String c(int i) {
+        return i == 0 ? ve6.M0(2131753784, null) : i == 1 ? ve6.a0("AutoLockInTime", null, 2131753783, ve6.G(1, "Minutes", new Object[0])) : i == 2 ? ve6.a0("AutoLockInTime", null, 2131753783, ve6.G(5, "Minutes", new Object[0])) : i == 3 ? ve6.a0("AutoLockInTime", null, 2131753783, ve6.G(1, "Hours", new Object[0])) : i == 4 ? ve6.a0("AutoLockInTime", null, 2131753783, ve6.G(5, "Hours", new Object[0])) : "";
+    }
+
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
+    public final Object call(long j) {
+        Long lambda$getNativePeerConnectionFactory$13;
+        lambda$getNativePeerConnectionFactory$13 = PeerConnectionFactory.lambda$getNativePeerConnectionFactory$13(j);
+        return lambda$getNativePeerConnectionFactory$13;
+    }
+
+    @Override // mw4
+    public final void d(Object obj, kw4 kw4Var, int[] iArr) {
+        fc8 fc8Var = (fc8) obj;
+        dp dpVar = fc8Var.e;
+        if (dpVar.q(kw4Var, new bc8(fc8Var, (byte) 1)) || fc8Var.d == null) {
+            byte b = fc8Var.E;
+            fc8Var.d = (b == 1 || b == 2 || b == 10 || !fc8Var.F) ? (ArrayList) dpVar.e : (ArrayList) dpVar.d;
+            FrameLayout frameLayout = fc8Var.w;
+            if (frameLayout != null) {
+                frameLayout.setVisibility(8);
             }
-            dt7Var.c0();
-            dt7Var.h0();
-            dt7Var.e.f();
+            tb9 tb9Var = fc8Var.r;
+            if (tb9Var != null && tb9Var.getEmptyView() == null) {
+                fc8Var.r.setEmptyView(fc8Var.x);
+            }
+            c30 c30Var = fc8Var.s;
+            if (c30Var != null) {
+                c30Var.f();
+            }
+            fc8Var.h = false;
         }
+    }
+
+    @Override // org.webrtc.NativeLifecycleLock.NativeDisposer
+    public final void dispose(long j) {
+        switch (this.a) {
+            case 23:
+                PeerConnection.lambda$dispose$48(j);
+                break;
+            default:
+                PeerConnectionFactory.lambda$dispose$12(j);
+                break;
+        }
+    }
+
+    @Override // yqa
+    public final float get(Object obj) {
+        ry7 ry7Var = (ry7) obj;
+        switch (this.a) {
+            case 5:
+                return ry7Var.f;
+            case 6:
+            default:
+                return ry7Var.s;
+            case 7:
+                return ry7Var.n;
+        }
+    }
+
+    @Override // yl0
+    public final int l(ysb ysbVar, boolean z) {
+        Bitmap bitmap = w39.a;
+        return (((int) sw6.d(dnd.b[3], 255.0f, 100.0f, 0.5f)) << 24) | 16777215;
+    }
+
+    @Override // uv7
+    public final e8d q0(View view, e8d e8dVar) {
+        return e8d.b;
+    }
+
+    @Override // ed
+    public final void r(hd hdVar, int i) {
+        switch (this.a) {
+            case 2:
+                hdVar.dismiss();
+                break;
+            case 3:
+                e S = LaunchActivity.S();
+                if (S != null) {
+                    S.presentFragment(new cwc());
+                    break;
+                }
+                break;
+            case 27:
+                hdVar.dismiss();
+                break;
+            default:
+                hdVar.dismiss();
+                break;
+        }
+    }
+
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
+    public final void run(long j) {
+        PeerConnectionFactory.lambda$stopAecDump$11(j);
+    }
+
+    @Override // oq5
+    public final void L(ImageReceiver imageReceiver) {
+    }
+
+    @Override // xe3
+    public final void f(n19 n19Var) {
+    }
+
+    @Override // oq5
+    public final void B0(int i, Drawable drawable) {
     }
 }

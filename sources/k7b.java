@@ -1,79 +1,61 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import android.net.Uri;
+import android.os.Handler;
+import java.util.Collections;
+import java.util.Map;
+import java.util.TreeMap;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class k7b extends zbc {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class k7b {
+    public final u25 a;
+    public final qu8 b = new qu8(this, 16);
+    public final zlb c = new zlb(new Handler(jhc.z(), null));
+    public Uri d;
+    public tq3 e;
+    public jp f;
+    public i7b g;
+    public zlb h;
+    public v07 i;
+    public boolean j;
 
-    static {
-        zbc.h(new k7b());
+    public k7b(u25 u25Var) {
+        this.a = u25Var;
     }
 
-    @Override // zbc
-    public final void a(ra9 ra9Var, View view, acc accVar) {
-        l7b l7bVar = (l7b) view;
-        boolean z = false;
-        l7bVar.b(accVar != null && accVar.e, true);
-        if ((ra9Var instanceof odc) && ((odc) ra9Var).k3) {
-            z = true;
-        }
-        l7bVar.c(z);
+    public static pd6 a(r28 r28Var, long j, long j2) {
+        od6 od6Var = new od6(r28Var.a, r28Var.b, j);
+        a7b a7bVar = r28Var.d;
+        od6Var.d = a7bVar.c;
+        od6Var.e = a7bVar.d;
+        od6Var.f = j2;
+        od6Var.g = a7bVar.b;
+        return new pd6(od6Var);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:16:0x006e  */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x0078  */
-    @Override // zbc
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b(View view, acc accVar, boolean z, jdc jdcVar, odc odcVar) {
-        int i = jdcVar.f;
-        l7b l7bVar = (l7b) view;
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) accVar.H;
-        boolean z2 = false;
-        l7bVar.d(tL_messages_stickerSet, z, false);
-        l7bVar.b(accVar.e, false);
-        l7bVar.c(odcVar.k3);
-        l7bVar.setOnOptionsClick(accVar.E);
-        l7bVar.E.setOnClickListener(accVar.F);
-        l7bVar.F.setOnClickListener(accVar.F);
-        l7bVar.G.setOnClickListener(accVar.F);
-        TLRPC.StickerSet stickerSet = tL_messages_stickerSet.set;
-        if (stickerSet == null || !stickerSet.emojis) {
-            return;
+    public final void b() {
+        x1f.p(this.j);
+        Uri uri = this.d;
+        uri.getClass();
+        Uri.Builder buildUpon = uri.buildUpon();
+        tq3 tq3Var = this.e;
+        tq3Var.getClass();
+        vj5 vj5Var = (vj5) tq3Var.a;
+        x1f.p(vj5Var.k);
+        String str = vj5Var.l;
+        String valueOf = String.valueOf(vj5Var.c.b());
+        e2e.a("_HLS_pathway", str);
+        e2e.a("_HLS_throughput", valueOf);
+        for (Map.Entry entry : new TreeMap(he9.g(2, new Object[]{"_HLS_pathway", str, "_HLS_throughput", valueOf}, null)).entrySet()) {
+            buildUpon.appendQueryParameter((String) entry.getKey(), (String) entry.getValue());
         }
-        int i2 = 1;
-        boolean D0 = qu6.d0(i).D0(tL_messages_stickerSet.set.id, true);
-        boolean p = wec.h(i).p();
-        boolean z3 = !p;
-        if (!p) {
-            for (int i3 = 0; i3 < tL_messages_stickerSet.documents.size(); i3++) {
-                if (a77.m3(tL_messages_stickerSet.documents.get(i3))) {
-                }
-            }
-            if (z2) {
-                i2 = D0 ? 4 : 3;
-            } else if (D0 && !tL_messages_stickerSet.set.official) {
-                i2 = 2;
-            }
-            l7bVar.e(i2);
-        }
-        z2 = z3;
-        if (z2) {
-        }
-        l7bVar.e(i2);
-    }
-
-    @Override // zbc
-    public final View d(Context context, ra9 ra9Var, int i, trb trbVar) {
-        l7b l7bVar = new l7b(context, 1);
-        if (ra9Var instanceof odc) {
-            l7bVar.setOnReorderButtonTouchListener(new f8((odc) ra9Var, l7bVar, (byte) 7));
-        }
-        return l7bVar;
+        Map map = Collections.EMPTY_MAP;
+        Uri build = buildUpon.build();
+        build.getClass();
+        r28 r28Var = new r28(this.a.createDataSource(), new t83(build, 1, null, map, 0L, -1L, null, 0), 8, new qcf((byte) 26));
+        v07 v07Var = this.i;
+        v07Var.getClass();
+        v07Var.x0(r28Var, this.b, 0);
     }
 }

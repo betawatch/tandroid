@@ -1,85 +1,21 @@
 // default package
 
-import android.content.ClipboardManager;
-import java.util.ArrayList;
-import org.telegram.utils.twidget.z;
+import android.content.Context;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class gxc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class gxc extends en3 {
+    public final /* synthetic */ ixc M;
 
-    public /* synthetic */ gxc(Object obj, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gxc(ixc ixcVar, Context context) {
+        super(context);
+        this.M = ixcVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        CharSequence text;
-        byte b = this.a;
-        int i = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                hxc hxcVar = (hxc) obj;
-                ArrayList arrayList = hxcVar.w;
-                try {
-                    ClipboardManager clipboardManager = (ClipboardManager) hxcVar.getParentActivity().getSystemService("clipboard");
-                    if (clipboardManager != null && clipboardManager.getPrimaryClip() != null && clipboardManager.getPrimaryClip().getItemCount() != 0 && (text = clipboardManager.getPrimaryClip().getItemAt(0).getText()) != null) {
-                        String[] split = text.toString().trim().toLowerCase().split("\\s+");
-                        for (int i2 = 0; i < arrayList.size() && i2 < split.length; i2++) {
-                            ((mzc) arrayList.get(i)).setText(split[i2]);
-                            i++;
-                        }
-                        hxcVar.c0();
-                        break;
-                    }
-                } catch (Exception unused) {
-                    return;
-                }
-                break;
-            case 1:
-                syc sycVar = (syc) obj;
-                if (!sycVar.r && i == sycVar.K) {
-                    sycVar.M = false;
-                    sycVar.a.g3.O(true);
-                    break;
-                }
-                break;
-            case 2:
-                w2d w2dVar = (w2d) obj;
-                jjc jjcVar = w2dVar.a;
-                if (i == -1) {
-                    if (jjcVar.c0()) {
-                        jjcVar.f0();
-                        w2dVar.n();
-                    }
-                    w2dVar.K = false;
-                    break;
-                } else if (i == 1) {
-                    if (w2dVar.L) {
-                        w2dVar.L = false;
-                        jjcVar.g0();
-                        break;
-                    }
-                } else if (i != -3 && i == -2 && jjcVar.c0()) {
-                    w2dVar.L = true;
-                    jjcVar.f0();
-                    w2dVar.n();
-                    break;
-                }
-                break;
-            default:
-                try {
-                    ((z) obj).h(i);
-                    break;
-                } catch (Exception unused2) {
-                    return;
-                }
-        }
+    @Override // en3, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return !this.M.y && super.onTouchEvent(motionEvent);
     }
 }

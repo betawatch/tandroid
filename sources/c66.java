@@ -1,46 +1,36 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.PremiumPreviewFragment;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class c66 {
+    public static final c66 a;
+    public static final c66 b;
+    public static final c66 c;
+    public static final c66 d;
+    public static final c66 e;
+    public static final /* synthetic */ c66[] f;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class c66 implements fd, ha9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ s66 b;
-
-    public /* synthetic */ c66(s66 s66Var, byte b) {
-        this.a = b;
-        this.b = s66Var;
+    static {
+        c66 c66Var = new c66("DESTROYED", 0);
+        a = c66Var;
+        c66 c66Var2 = new c66("INITIALIZED", 1);
+        b = c66Var2;
+        c66 c66Var3 = new c66("CREATED", 2);
+        c = c66Var3;
+        c66 c66Var4 = new c66("STARTED", 3);
+        d = c66Var4;
+        c66 c66Var5 = new c66("RESUMED", 4);
+        e = c66Var5;
+        f = new c66[]{c66Var, c66Var2, c66Var3, c66Var4, c66Var5};
     }
 
-    @Override // ha9
-    public final boolean d(int i, View view) {
-        s66 s66Var = this.b;
-        s66Var.n1.getOnItemClickListener().d(i, view);
-        if (s66Var.c2 != 19) {
-            try {
-                view.performHapticFeedback(0);
-            } catch (Exception unused) {
-            }
-        }
-        return false;
+    public static c66 valueOf(String str) {
+        return (c66) Enum.valueOf(c66.class, str);
     }
 
-    @Override // fd
-    public final void u(id idVar, int i) {
-        byte b = this.a;
-        s66 s66Var = this.b;
-        switch (b) {
-            case 0:
-                s66Var.F2.presentFragment(new PremiumPreviewFragment(0, null));
-                s66Var.dismiss();
-                idVar.dismiss();
-                break;
-            default:
-                idVar.dismiss();
-                s66Var.a1();
-                break;
-        }
+    public static c66[] values() {
+        return (c66[]) f.clone();
     }
 }

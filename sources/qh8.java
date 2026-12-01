@@ -1,46 +1,121 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class qh8 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rh8 b;
+public interface qh8 {
+    void A(int i);
 
-    public /* synthetic */ qh8(rh8 rh8Var, byte b) {
-        this.a = b;
-        this.b = rh8Var;
-    }
+    CharSequence B(int i);
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        rh8 rh8Var = this.b;
-        switch (b) {
-            case 0:
-                rh8Var.h = false;
-                rh8Var.a = rh8Var.c;
-                rh8Var.invalidate();
-                int i = rh8Var.K;
-                if (i >= 0) {
-                    rh8Var.b(i);
-                    rh8Var.K = -1;
-                    break;
-                }
-                break;
-            default:
-                rh8Var.n = false;
-                rh8Var.h = false;
-                rh8Var.invalidate();
-                int i2 = rh8Var.K;
-                if (i2 >= 0) {
-                    rh8Var.b(i2);
-                    rh8Var.K = -1;
-                }
-                rh8Var.a();
-                break;
-        }
-    }
+    void C();
+
+    int D(int i, sjc sjcVar);
+
+    void E(boolean z);
+
+    void F();
+
+    int G();
+
+    boolean H();
+
+    void I();
+
+    boolean J();
+
+    boolean K();
+
+    void L(int i, sjc sjcVar, boolean z, int i2, int i3, boolean z2);
+
+    rh8 M(a87 a87Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2);
+
+    boolean N();
+
+    boolean O();
+
+    boolean P();
+
+    boolean Q();
+
+    int R(Object obj);
+
+    int S(int i);
+
+    boolean T();
+
+    boolean U();
+
+    a87 V();
+
+    void W();
+
+    void X(int i);
+
+    void Y(ov1 ov1Var);
+
+    void Z(int i);
+
+    long a();
+
+    boolean a0();
+
+    boolean b();
+
+    void b0(int i);
+
+    void c(sjc sjcVar);
+
+    String c0();
+
+    ArrayList d();
+
+    CharSequence d0(int i);
+
+    void e();
+
+    void f(CharSequence charSequence);
+
+    void g(String str, String str2, boolean z);
+
+    boolean h();
+
+    boolean i();
+
+    void j();
+
+    mq5 k(int i);
+
+    boolean l();
+
+    void m();
+
+    void n();
+
+    boolean o();
+
+    boolean p();
+
+    boolean q();
+
+    void r();
+
+    boolean s();
+
+    boolean t();
+
+    HashMap u();
+
+    boolean v();
+
+    boolean w(int i);
+
+    int x();
+
+    boolean y();
+
+    boolean z();
 }

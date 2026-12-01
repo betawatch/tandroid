@@ -1,45 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class m8d extends y9d {
-    public final /* synthetic */ byte h;
-    public final /* synthetic */ Object n;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class m8d implements shc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
     public /* synthetic */ m8d(Object obj, byte b) {
-        this.h = b;
-        this.n = obj;
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // y9d
-    public final void b() {
-        switch (this.h) {
+    @Override // shc
+    public final void a(Object obj) {
+        byte b;
+        byte b2 = this.a;
+        Object obj2 = this.b;
+        switch (b2) {
             case 0:
-                n8d n8dVar = (n8d) ((mca) this.n).b;
-                n8dVar.b.b("unlinkToDeath", new Object[0]);
-                n8dVar.n.asBinder().unlinkToDeath(n8dVar.k, 0);
-                n8dVar.n = null;
-                n8dVar.g = false;
-                return;
-            default:
-                synchronized (((n8d) this.n).f) {
-                    if (((n8d) this.n).l.get() > 0 && ((n8d) this.n).l.decrementAndGet() > 0) {
-                        ((n8d) this.n).b.b("Leaving the connection open for other ongoing calls.", new Object[0]);
-                        return;
-                    }
-                    n8d n8dVar2 = (n8d) this.n;
-                    if (n8dVar2.n != null) {
-                        n8dVar2.b.b("Unbind from service.", new Object[0]);
-                        n8d n8dVar3 = (n8d) this.n;
-                        n8dVar3.a.unbindService(n8dVar3.m);
-                        n8dVar2 = (n8d) this.n;
-                        n8dVar2.g = false;
-                        n8dVar2.n = null;
-                        n8dVar2.m = null;
-                    }
-                    n8dVar2.e();
-                    return;
+                o8d o8dVar = (o8d) obj2;
+                if (((u06) obj) == u06.d && ((b = o8dVar.s) == 2 || b == 3)) {
+                    o8dVar.s = (byte) 1;
                 }
+                o8dVar.h.run();
+                break;
+            default:
+                ((tg3) obj2).l0(true);
+                break;
         }
     }
 }

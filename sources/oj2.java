@@ -1,52 +1,32 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class oj2 extends c4 {
-    public static final Parcelable.Creator<oj2> CREATOR = new rz6((byte) 28);
-    public final int a;
-    public final String b;
+public final class oj2 {
+    public final byte a;
+    public final Method b;
 
-    public oj2(int i, String str) {
+    /* JADX WARN: Multi-variable type inference failed */
+    public oj2(int i, Method method) {
         this.a = i;
-        this.b = str;
+        this.b = method;
+        method.setAccessible(true);
     }
 
     public final boolean equals(Object obj) {
-        if (obj == this) {
+        if (this == obj) {
             return true;
         }
         if (!(obj instanceof oj2)) {
             return false;
         }
         oj2 oj2Var = (oj2) obj;
-        return oj2Var.a == this.a && nze.a(oj2Var.b, this.b);
+        return this.a == oj2Var.a && this.b.getName().equals(oj2Var.b.getName());
     }
 
     public final int hashCode() {
-        return this.a;
-    }
-
-    public final String toString() {
-        int i = this.a;
-        int length = String.valueOf(i).length();
-        String str = this.b;
-        StringBuilder sb = new StringBuilder(length + 1 + String.valueOf(str).length());
-        sb.append(i);
-        sb.append(":");
-        sb.append(str);
-        return sb.toString();
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        u2f.l(parcel, 2, this.b);
-        u2f.s(parcel, r);
+        return this.b.getName().hashCode() + (this.a * 31);
     }
 }

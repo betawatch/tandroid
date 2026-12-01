@@ -1,83 +1,176 @@
 // default package
 
 import android.text.Editable;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import android.text.style.ImageSpan;
+import android.view.KeyEvent;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class h12 implements oc8 {
-    public boolean a;
-    public final /* synthetic */ HashMap b;
-    public final /* synthetic */ ArrayList c;
-    public final /* synthetic */ s12 d;
+public final class h12 implements TextWatcher {
+    public final /* synthetic */ byte a;
+    public boolean b;
+    public boolean c;
+    public final /* synthetic */ KeyEvent.Callback d;
 
-    public h12(s12 s12Var, HashMap hashMap, ArrayList arrayList) {
-        this.d = s12Var;
-        this.b = hashMap;
-        this.c = arrayList;
+    public /* synthetic */ h12(KeyEvent.Callback callback, byte b) {
+        this.a = b;
+        this.d = callback;
     }
 
-    @Override // oc8
-    public final boolean f() {
-        return true;
-    }
-
-    @Override // oc8
-    public final void s(int i, boolean z, boolean z2) {
-        if (z) {
-            return;
-        }
-        HashMap hashMap = this.b;
-        if (hashMap.isEmpty() || this.a) {
-            return;
-        }
-        this.a = true;
-        ArrayList arrayList = new ArrayList();
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList2 = this.c;
-            if (i2 >= arrayList2.size()) {
-                ((cv1) this.d.Z1).u6(i, arrayList, z2);
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        boolean z;
+        int i;
+        byte b = this.a;
+        boolean z2 = false;
+        KeyEvent.Callback callback = this.d;
+        switch (b) {
+            case 0:
+                j22 j22Var = (j22) callback;
+                ysb ysbVar = j22Var.a;
+                hn hnVar = j22Var.B0;
+                g12 g12Var = j22Var.N1;
+                hn hnVar2 = j22Var.A0;
+                if (this.c != TextUtils.isEmpty(editable)) {
+                    x12 x12Var = j22Var.H1;
+                    if (x12Var != null) {
+                        x12Var.P(x12Var.getSelectedItemsCount());
+                    }
+                    this.c = !this.c;
+                }
+                if (this.b) {
+                    for (ImageSpan imageSpan : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
+                        editable.removeSpan(imageSpan);
+                    }
+                    zw3.l(editable, g12Var.getEditText().getPaint().getFontMetricsInt(), false);
+                    this.b = false;
+                }
+                int codePointCount = Character.codePointCount(editable, 0, editable.length());
+                j22Var.M0 = codePointCount;
+                j22Var.v0.a(codePointCount > 0, true);
+                int i2 = j22Var.L0;
+                if (i2 <= 0 || (i = i2 - j22Var.M0) > 100) {
+                    hnVar2.animate().alpha(0.0f).scaleX(0.5f).scaleY(0.5f).setDuration(100L).setListener(new n81((Object) this, (byte) 13));
+                    hnVar.setAlpha(0.0f);
+                    z = true;
+                } else {
+                    if (i < -9999) {
+                        i = -9999;
+                    }
+                    long j = i;
+                    hnVar2.c(ve6.E(j, ','), hnVar2.getVisibility() == 0, true);
+                    if (hnVar2.getVisibility() != 0) {
+                        hnVar2.setVisibility(0);
+                        hnVar2.setAlpha(0.0f);
+                        hnVar2.setScaleX(0.5f);
+                        hnVar2.setScaleY(0.5f);
+                    }
+                    hnVar2.animate().setListener(null).cancel();
+                    hnVar2.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(100L).start();
+                    if (i < 0) {
+                        aub.U(hnVar2, ctb.p7, ysbVar);
+                        z = false;
+                    } else {
+                        aub.U(hnVar2, ctb.y6, ysbVar);
+                        z = true;
+                    }
+                    hnVar.c(ve6.E(j, ','), false, true);
+                    hnVar.setAlpha(1.0f);
+                }
+                if (j22Var.d2 != z) {
+                    j22Var.d2 = z;
+                    j22Var.R1.invalidate();
+                }
+                if (!j22Var.h1) {
+                    if (g12Var.getEditText().getLineCount() > 2 && !TextUtils.isEmpty(g12Var.getText().toString().trim())) {
+                        z2 = true;
+                    }
+                    j22Var.Z0(z2);
+                }
+                j22Var.P(true);
                 return;
-            }
-            Object obj = hashMap.get(arrayList2.get(i2));
-            jba jbaVar = new jba();
-            arrayList.add(jbaVar);
-            yq6 yq6Var = (yq6) obj;
-            String str = yq6Var.h;
-            if (str != null) {
-                jbaVar.c = str;
-            } else {
-                jbaVar.l = yq6Var;
-            }
-            jbaVar.e = yq6Var.c;
-            jbaVar.k = yq6Var.s;
-            CharSequence charSequence = yq6Var.I;
-            jbaVar.d = charSequence != null ? charSequence.toString() : null;
-            jbaVar.i = yq6Var.n;
-            jbaVar.j = yq6Var.r;
-            jbaVar.h = yq6Var.x;
-            TLRPC.BotInlineResult botInlineResult = yq6Var.N;
-            if (botInlineResult != null && yq6Var.H) {
-                jbaVar.m = botInlineResult;
-                jbaVar.n = yq6Var.O;
-            }
-            System.currentTimeMillis();
-            i2++;
+            default:
+                mzc mzcVar = (mzc) callback;
+                if (!this.b) {
+                    mzcVar.f(editable);
+                    return;
+                }
+                this.b = false;
+                this.c = true;
+                try {
+                    editable.append('.');
+                    this.c = false;
+                    mzcVar.c.setSelection(editable.length());
+                    return;
+                } catch (Throwable th) {
+                    this.c = false;
+                    throw th;
+                }
         }
     }
 
-    @Override // oc8
-    public final void k() {
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                mzc mzcVar = (mzc) this.d;
+                izc izcVar = mzcVar.c;
+                if (charSequence.length() > 0 && i2 == charSequence.length() && i3 == 0 && izcVar.getLayout() != null) {
+                    mzcVar.O = izcVar.getLayout().getLineLeft(0) - izcVar.getScrollX();
+                    break;
+                }
+                break;
+        }
     }
 
-    @Override // oc8
-    public final void l(Editable editable) {
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+        KeyEvent.Callback callback = this.d;
+        switch (b) {
+            case 0:
+                j22 j22Var = (j22) callback;
+                if (i3 - i2 >= 1) {
+                    this.b = true;
+                }
+                if (j22Var.G4 == null) {
+                    j22Var.U();
+                }
+                if (j22Var.G4.getAdapter() != null) {
+                    j22Var.G4.setReversed(false);
+                    j22Var.G4.getAdapter().U(charSequence, j22Var.N1.getEditText().getSelectionStart(), null, false, false);
+                    j22Var.l1();
+                    break;
+                }
+                break;
+            default:
+                this.b = i3 > 0 && TextUtils.equals(charSequence, "0");
+                mzc mzcVar = (mzc) callback;
+                if (!mzcVar.S && !this.c) {
+                    if (i2 != 0 || i3 != 0) {
+                        ixc ixcVar = mzcVar.d;
+                        boolean z = i3 > 0 && i3 >= i2;
+                        if (ixcVar.y && ixcVar.r && ixcVar.E == -1) {
+                            u69 u69Var = ixcVar.h;
+                            if (u69Var == null) {
+                                ixcVar.e0 = nsb.f(ixcVar.e0, z ? -160.0f : 160.0f, 360.0f, -360.0f);
+                                break;
+                            } else if (!u69Var.b()) {
+                                ixcVar.h.setProgress(0.0f);
+                                ixcVar.h.d();
+                                break;
+                            }
+                        }
+                    }
+                }
+                break;
+        }
     }
 
-    @Override // oc8
-    public final void p() {
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

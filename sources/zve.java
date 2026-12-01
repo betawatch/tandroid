@@ -1,46 +1,42 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.AbstractCollection;
+import java.util.Iterator;
+import java.util.List;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class zve extends j8d {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ TaskCompletionSource c;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ zve(TaskCompletionSource taskCompletionSource, byte b) {
-        super((byte) 13);
-        this.b = b;
-        this.c = taskCompletionSource;
+public abstract class zve {
+    public static Object a(AbstractCollection abstractCollection, String str) {
+        Iterator it = abstractCollection.iterator();
+        return it.hasNext() ? it.next() : str;
     }
 
-    @Override // j8d
-    public final void P(Status status, tr5 tr5Var) {
-        switch (this.b) {
-            case 0:
-                break;
-            default:
-                status.getClass();
-                n4f.a(status, tr5Var, this.c);
-                break;
+    public static Object b(Iterable iterable) {
+        Object next;
+        if (!(iterable instanceof List)) {
+            Iterator it = iterable.iterator();
+            do {
+                next = it.next();
+            } while (it.hasNext());
+            return next;
         }
-    }
-
-    @Override // j8d
-    public final void f(Status status, y54 y54Var) {
-        switch (this.b) {
-            case 0:
-                status.getClass();
-                n4f.a(status, y54Var, this.c);
-                break;
+        List list = (List) iterable;
+        if (!list.isEmpty()) {
+            return pp1.m(1, list);
         }
+        b95.m();
+        return null;
     }
 
-    private final void T(Status status, y54 y54Var) {
-    }
-
-    private final void U(Status status, tr5 tr5Var) {
+    public static void c(List list, fo8 fo8Var, int i, int i2) {
+        for (int size = list.size() - 1; size > i2; size--) {
+            if (fo8Var.apply(list.get(size))) {
+                list.remove(size);
+            }
+        }
+        for (int i3 = i2 - 1; i3 >= i; i3--) {
+            list.remove(i3);
+        }
     }
 }

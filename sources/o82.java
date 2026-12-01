@@ -1,199 +1,154 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
 import android.view.View;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.TextView;
 import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class o82 extends LinearLayout {
-    public final trb a;
-    public final TextView b;
-    public final ArrayList c;
-    public final ArrayList d;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class o82 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hn9 b;
 
-    /* JADX WARN: Removed duplicated region for block: B:15:0x0112  */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0120  */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x013a  */
-    /* JADX WARN: Removed duplicated region for block: B:86:0x0123  */
-    /* JADX WARN: Removed duplicated region for block: B:88:0x011a  */
+    public /* synthetic */ o82(hn9 hn9Var, byte b) {
+        this.a = b;
+        this.b = hn9Var;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:101:0x016c, code lost:
+    
+        if (r3 <= (r1.getHeight() + r1.getTop())) goto L80;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:85:0x013b, code lost:
+    
+        if (dr9.j(r1, r1.getLeft(), r1.getTop(), r0, r3) == false) goto L81;
+     */
+    @Override // java.lang.Runnable
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public o82(Activity activity, View view, int i, trb trbVar) {
-        super(activity);
-        int i2;
-        int i3;
-        ArrayList arrayList = new ArrayList();
-        this.c = arrayList;
-        this.d = new ArrayList();
-        this.a = trbVar;
-        int M = hl.M(18.0f);
-        Paint d = trbVar != null ? trbVar.d("paintChatActionBackground") : null;
-        d = d == null ? xrb.T0("paintChatActionBackground") : d;
-        int i4 = xrb.a;
-        setBackground(new by9(this, view, M, d));
-        setPadding(hl.M(16.0f), hl.M(12.0f), hl.M(16.0f), hl.M(12.0f));
-        setOrientation(1);
-        if (i == 0) {
-            TextView textView = new TextView(activity);
-            this.b = textView;
-            textView.setTextSize(1, 15.0f);
-            vsb.X(textView, xrb.Zc, trbVar);
-            textView.setGravity(1);
-            textView.setMaxWidth(hl.M(210.0f));
-            arrayList.add(textView);
-            addView(textView, rwe.r(-2, -2, 49));
-        } else if (i == 1) {
-            TextView textView2 = new TextView(activity);
-            this.b = textView2;
-            textView2.setTextSize(1, 15.0f);
-            vsb.X(textView2, xrb.Zc, trbVar);
-            textView2.setGravity(1);
-            textView2.setMaxWidth(hl.M(210.0f));
-            arrayList.add(textView2);
-            addView(textView2, rwe.r(-2, -2, 49));
-        } else {
-            s59 s59Var = new s59(activity);
-            s59Var.setAutoRepeat(true);
-            s59Var.f(R.raw.utyan_saved_messages, lq7.E1, lq7.E1, null);
-            s59Var.d();
-            addView(s59Var, rwe.t(-2, -2, 49, 0, 2, 0, 0));
-        }
-        TextView textView3 = new TextView(activity);
-        if (i == 0) {
-            i2 = 2131751092;
-        } else {
-            if (i != 1) {
-                textView3.setText(xd6.M0(2131752140, null));
-                textView3.setTextSize(1, 16.0f);
-                textView3.setTypeface(hl.o());
-                textView3.setGravity(1);
-                vsb.X(textView3, xrb.Zc, trbVar);
-                arrayList.add(textView3);
-                float f = 260.0f;
-                textView3.setMaxWidth(hl.M(260.0f));
-                addView(textView3, rwe.t(-2, -2, (i == 2 ? xd6.a0 ? 5 : 3 : 1) | 48, 0, 8, 0, i == 2 ? 0 : 8));
-                i3 = 0;
-                while (i3 < 4) {
-                    LinearLayout l = se4.l(activity, 0);
-                    addView(l, rwe.t(-2, -2, xd6.a0 ? 5 : 3, 0, 8, 0, 0));
-                    ImageView imageView = new ImageView(activity);
-                    float f2 = f;
-                    int i5 = xrb.Zc;
-                    vsb.s(imageView, i5, trbVar, PorterDuff.Mode.MULTIPLY);
-                    if (i == 0) {
-                        imageView.setImageResource(R.drawable.ic_lock_white);
-                    } else if (i == 2) {
-                        imageView.setImageResource(R.drawable.list_circle);
+    public final void run() {
+        byte b = this.a;
+        hn9 hn9Var = this.b;
+        switch (b) {
+            case 0:
+                hn9Var.E2();
+                break;
+            case 1:
+                hn9Var.v3();
+                break;
+            case 2:
+                if (hn9Var.F3 != null && !hn9Var.v3.w()) {
+                    if (hn9Var.c5(hn9Var.F3, hn9Var.D3, hn9Var.E3)) {
+                        hn9Var.I3 = true;
+                        break;
                     } else {
-                        imageView.setImageResource(R.drawable.groups_overview_check);
-                    }
-                    this.d.add(imageView);
-                    TextView textView4 = new TextView(activity);
-                    textView4.setTextSize(1, 15.0f);
-                    vsb.X(textView4, i5, trbVar);
-                    this.c.add(textView4);
-                    textView4.setGravity((xd6.a0 ? 5 : 3) | 16);
-                    textView4.setMaxWidth(hl.M(f2));
-                    if (i3 != 0) {
-                        if (i3 != 1) {
-                            if (i3 != 2) {
-                                if (i3 == 3) {
-                                    if (i == 0) {
-                                        textView4.setText(xd6.M0(2131751093, null));
-                                    } else if (i == 2) {
-                                        textView4.setText(xd6.M0(2131752142, null));
-                                    } else {
-                                        textView4.setText(xd6.M0(2131749191, null));
+                        int left = (int) ((hn9Var.D3 - hn9Var.F3.getLeft()) - hn9Var.getLeft());
+                        int top = (int) ((hn9Var.E3 - hn9Var.F3.getTop()) - hn9Var.getTop());
+                        View view = hn9Var.F3;
+                        if (view instanceof zj9) {
+                            zj9 zj9Var = (zj9) view;
+                            zj9Var.getLocationOnScreen(new int[2]);
+                            float f = r7[0] + left;
+                            float f2 = r7[1] + top;
+                            if (!zj9.g(zj9Var.x, f, f2) && !zj9.g(zj9Var.y, f, f2)) {
+                                ArrayList arrayList = zj9Var.E;
+                                int size = arrayList.size();
+                                int i = 0;
+                                while (i < size) {
+                                    Object obj = arrayList.get(i);
+                                    i++;
+                                    if (zj9.g((wj9) obj, f, f2)) {
                                     }
                                 }
-                            } else if (i == 0) {
-                                textView4.setText(xd6.M0(2131751094, null));
-                            } else if (i == 2) {
-                                textView4.setText(xd6.M0(2131752143, null));
-                            } else {
-                                textView4.setText(xd6.M0(2131749192, null));
                             }
-                        } else if (i == 0) {
-                            textView4.setText(xd6.M0(2131751095, null));
-                        } else if (i == 2) {
-                            textView4.setText(xd6.M0(2131752144, null));
-                        } else {
-                            textView4.setText(xd6.M0(2131749193, null));
+                            hn9Var.I3 = true;
+                            break;
                         }
-                    } else if (i == 0) {
-                        textView4.setText(xd6.M0(2131751096, null));
-                    } else if (i == 2) {
-                        textView4.setText(xd6.M0(2131752145, null));
-                    } else {
-                        textView4.setText(xd6.M0(2131749194, null));
+                        View view2 = hn9Var.F3;
+                        if (view2 instanceof qq9) {
+                            qq9 qq9Var = (qq9) view2;
+                            if (hn9Var.l3(qq9Var, left, top)) {
+                                try {
+                                    qq9Var.performHapticFeedback(0);
+                                } catch (Exception unused) {
+                                }
+                                hn9Var.I3 = true;
+                                break;
+                            } else {
+                                TL_iv.pageTableCell o = qq9Var.o(left, top);
+                                if (o != null) {
+                                    ix5 ix5Var = hn9Var.r4;
+                                    if (ix5Var != null) {
+                                        hn9Var.r4 = null;
+                                        ix5Var.v();
+                                    }
+                                    hn9Var.h2(qq9Var);
+                                    hn9Var.G0();
+                                    hn9Var.requestDisallowInterceptTouchEvent(true);
+                                    hn9Var.J3 = true;
+                                    hn9Var.L3 = o;
+                                    hn9Var.M3 = o;
+                                    qq9Var.y(o, o);
+                                    try {
+                                        qq9Var.performHapticFeedback(0);
+                                    } catch (Exception unused2) {
+                                    }
+                                    hn9Var.I3 = true;
+                                    break;
+                                } else {
+                                    hn9Var.S4(hn9Var.F3);
+                                    break;
+                                }
+                            }
+                        } else if (view2 instanceof dr9) {
+                            dr9 dr9Var = (dr9) view2;
+                            wk9 wk9Var = dr9Var.h;
+                            wk9 wk9Var2 = dr9Var.f;
+                            LinearLayout linearLayout = dr9Var.b;
+                            if (!dr9.j(wk9Var2, wk9Var2.getLeft() + linearLayout.getLeft(), wk9Var2.getTop() + linearLayout.getTop(), left, top)) {
+                                if (wk9Var.getVisibility() == 0) {
+                                    break;
+                                }
+                                hn9Var.S4(hn9Var.F3);
+                                break;
+                            }
+                            hn9Var.I3 = true;
+                            break;
+                        } else {
+                            if (view2 instanceof kk9) {
+                                wk9 wk9Var3 = ((kk9) view2).d;
+                                if (wk9Var3.length() == 0 && left >= wk9Var3.getLeft()) {
+                                    if (left <= wk9Var3.getWidth() + wk9Var3.getLeft() && top >= wk9Var3.getTop()) {
+                                        break;
+                                    }
+                                }
+                            }
+                            hn9Var.S4(hn9Var.F3);
+                        }
                     }
-                    if (xd6.a0) {
-                        l.addView(textView4, rwe.o(-2, -2));
-                        if (i == 0) {
-                            l.addView(imageView, rwe.k(8.0f, 3.0f, 0.0f, 0.0f, -2, -2));
-                        } else if (i == 2) {
-                            l.addView(imageView, rwe.k(8.0f, 7.0f, 0.0f, 0.0f, -2, -2));
-                        } else {
-                            l.addView(imageView, rwe.k(8.0f, 3.0f, 0.0f, 0.0f, -2, -2));
-                        }
-                    } else {
-                        if (i == 0) {
-                            l.addView(imageView, rwe.k(0.0f, 4.0f, 8.0f, 0.0f, -2, -2));
-                        } else if (i == 2) {
-                            l.addView(imageView, rwe.k(0.0f, 8.0f, 8.0f, 0.0f, -2, -2));
-                        } else {
-                            l.addView(imageView, rwe.k(0.0f, 4.0f, 8.0f, 0.0f, -2, -2));
-                        }
-                        l.addView(textView4, rwe.o(-2, -2));
-                    }
-                    i3++;
-                    f = f2;
                 }
-            }
-            i2 = 2131749183;
-        }
-        se4.v(15.0f, i2, 1, textView3, null);
-        vsb.X(textView3, xrb.Zc, trbVar);
-        arrayList.add(textView3);
-        float f3 = 260.0f;
-        textView3.setMaxWidth(hl.M(260.0f));
-        addView(textView3, rwe.t(-2, -2, (i == 2 ? xd6.a0 ? 5 : 3 : 1) | 48, 0, 8, 0, i == 2 ? 0 : 8));
-        i3 = 0;
-        while (i3 < 4) {
-        }
-    }
-
-    public void setStatusText(CharSequence charSequence) {
-        this.b.setText(charSequence);
-    }
-
-    public void setTextColor(int i) {
-        int i2 = 0;
-        int i3 = 0;
-        while (true) {
-            ArrayList arrayList = this.c;
-            if (i3 >= arrayList.size()) {
                 break;
-            }
-            ((TextView) arrayList.get(i3)).setTextColor(i);
-            i3++;
-        }
-        while (true) {
-            ArrayList arrayList2 = this.d;
-            if (i2 >= arrayList2.size()) {
-                return;
-            }
-            ((ImageView) arrayList2.get(i2)).setColorFilter(new PorterDuffColorFilter(xrb.v0(xrb.Zc, this.a), PorterDuff.Mode.MULTIPLY));
-            i2++;
+            case 3:
+                vm9 vm9Var = hn9Var.v3;
+                if (vm9Var != null && vm9Var.w()) {
+                    for (int i2 = 0; i2 < hn9Var.getChildCount(); i2++) {
+                        View childAt = hn9Var.getChildAt(i2);
+                        if ((childAt instanceof dr9) || (childAt instanceof qq9) || (childAt instanceof dk9) || (childAt instanceof kk9)) {
+                            childAt.invalidate();
+                        }
+                    }
+                    vm9Var.v();
+                    break;
+                }
+                break;
+            case 4:
+                hn9Var.q3(true);
+                break;
+            default:
+                hn9Var.c3();
+                break;
         }
     }
 }

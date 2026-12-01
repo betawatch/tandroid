@@ -1,23 +1,49 @@
 // default package
 
-import org.telegram.messenger.beta.R;
+import android.content.Context;
+import android.graphics.Typeface;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public enum c31 {
-    d(R.raw.ic_download, 2, "Box", "Arrow"),
-    e(R.raw.ic_save_to_gallery, 0, "Box", "Arrow", "Mask", "Arrow 2", "Splash"),
-    f(R.raw.ic_save_to_music, 2, "Box", "Arrow"),
-    h(R.raw.ic_save_to_gifs, 0, "gif");
+public final class c31 extends c21 {
+    public final ne0 a;
+    public final t96 b;
+    public final t96 c;
 
-    public final int a;
-    public final String[] b;
-    public final byte c;
+    public c31(Context context, ysb ysbVar) {
+        super(context, ysbVar);
+        int i = ctb.yj;
+        getThemedColor(i);
+        setBackground(getThemedColor(ctb.wj));
+        ne0 ne0Var = new ne0(context);
+        this.a = ne0Var;
+        addView(ne0Var, uxe.i(32.0f, 32.0f, 8388627, 12.0f, 0.0f, 12.0f, 0.0f));
+        getThemedColor(i);
+        int i2 = ctb.xj;
+        getThemedColor(i2);
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, uxe.i(-2.0f, -2.0f, 8388627, 52.0f, 8.0f, 8.0f, 8.0f));
+        t96 t96Var = new t96(context, null);
+        this.b = t96Var;
+        t96Var.setPadding(gl.M(4.0f), 0, gl.M(4.0f), 0);
+        aub.X(t96Var, i, ysbVar);
+        t96Var.setTextSize(1, 14.0f);
+        t96Var.setTypeface(gl.o());
+        linearLayout.addView(t96Var);
+        t96 t96Var2 = new t96(context, null);
+        this.c = t96Var2;
+        t96Var2.setPadding(gl.M(4.0f), 0, gl.M(4.0f), 0);
+        aub.X(t96Var2, i, ysbVar);
+        aub.G(t96Var2, i2, ysbVar);
+        t96Var2.setTypeface(Typeface.SANS_SERIF);
+        t96Var2.setTextSize(1, 13.0f);
+        linearLayout.addView(t96Var2);
+    }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    c31(int i, int i2, String... strArr) {
-        this.a = i;
-        this.c = i2;
-        this.b = strArr;
+    @Override // l21
+    public CharSequence getAccessibilityText() {
+        return ((Object) this.b.getText()) + ".\n" + ((Object) this.c.getText());
     }
 }

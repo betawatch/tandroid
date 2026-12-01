@@ -1,35 +1,39 @@
 // default package
 
-import java.io.File;
-import java.util.List;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public interface jg8 {
-    boolean a(int i);
+public final class jg8 extends vm4 {
+    public final /* synthetic */ uh4 e;
+    public final /* synthetic */ PhotoViewer f;
 
-    File b(int i);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jg8(PhotoViewer photoViewer, uh4 uh4Var) {
+        super(false);
+        this.f = photoViewer;
+        this.e = uh4Var;
+    }
 
-    String c(int i);
+    @Override // m3a
+    public final CharSequence d() {
+        PhotoViewer photoViewer = this.f;
+        int[] iArr = photoViewer.m3;
+        String str = ve6.G(iArr[0], "Minutes", new Object[0]) + ' ' + ve6.G(iArr[1], "Seconds", new Object[0]);
+        int[] iArr2 = photoViewer.n3;
+        return ve6.a0("AccDescrPlayerDuration", null, 2131754801, str, ve6.G(iArr2[0], "Minutes", new Object[0]) + ' ' + ve6.G(iArr2[1], "Seconds", new Object[0]));
+    }
 
-    TLObject d(int i);
+    @Override // vm4
+    public final float k() {
+        return this.f.q3.c();
+    }
 
-    boolean e(int i);
-
-    TLRPC.PhotoSize f(TLObject tLObject, int[] iArr);
-
-    Object g();
-
-    TL_iv.PageBlock get(int i);
-
-    List getAll();
-
-    void h(TL_iv.PageBlock pageBlock);
-
-    CharSequence i(int i);
-
-    int j();
+    @Override // vm4
+    public final void l(float f) {
+        this.e.g(f);
+        PhotoViewer photoViewer = this.f;
+        photoViewer.q3.h(false, f);
+        photoViewer.r3.invalidate();
+    }
 }

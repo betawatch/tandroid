@@ -1,66 +1,32 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.content.SharedPreferences;
+import java.util.concurrent.CopyOnWriteArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class bt2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ d07 b;
-    public final /* synthetic */ cz6 c;
+public abstract class bt2 {
+    public final String a;
+    public String b;
+    public final CopyOnWriteArrayList c = new CopyOnWriteArrayList();
 
-    public /* synthetic */ bt2(d07 d07Var, cz6 cz6Var, byte b) {
-        this.a = b;
-        this.b = d07Var;
-        this.c = cz6Var;
+    public bt2(String str) {
+        this.a = str;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        cz6 cz6Var = this.c;
-        d07 d07Var = this.b;
-        switch (b) {
-            case 0:
-                if (!d07Var.i()) {
-                    if (d07Var.x) {
-                        if (!d07.j(cz6Var)) {
-                            if (d07Var.h(cz6Var)) {
-                                d07Var.x = false;
-                            }
-                        }
-                    }
-                    d07Var.e.getClass();
-                    break;
-                }
-                break;
-            case 1:
-                d07Var.g.S(cz6Var, TLObject.FLAG_31, 1, x17.X(new j17((byte) 7)));
-                break;
-            case 2:
-                d07Var.g.S(cz6Var, TLObject.FLAG_31, 9, x17.X(new j17((byte) 12)));
-                break;
-            case 3:
-                d07Var.g.S(cz6Var, TLObject.FLAG_31, 7, x17.X(new j17((byte) 9)));
-                break;
-            case 4:
-                d07Var.g.S(cz6Var, TLObject.FLAG_31, 12, x17.X(new j17((byte) 11)));
-                break;
-            case 5:
-                d07Var.g.S(cz6Var, TLObject.FLAG_31, 11, x17.X(new j17((byte) 8)));
-                break;
-            case 6:
-                d07Var.g.S(cz6Var, TLObject.FLAG_31, 3, x17.X(new j17((byte) 13)));
-                break;
-            case 7:
-                d07Var.g.S(cz6Var, TLObject.FLAG_31, 1, x17.X(new j17((byte) 7)));
-                break;
-            case 8:
-                d07Var.g.Q(cz6Var, TLObject.FLAG_31);
-                break;
-            default:
-                d07Var.g.Q(cz6Var, TLObject.FLAG_31);
-                break;
-        }
+    public final void a(Runnable runnable) {
+        this.c.addIfAbsent(runnable);
+    }
+
+    public abstract boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue);
+
+    public abstract boolean c(SharedPreferences.Editor editor);
+
+    public abstract void d(SharedPreferences sharedPreferences);
+
+    public final String e() {
+        String str = this.b;
+        return str != null ? str : this.a;
     }
 }

@@ -1,68 +1,80 @@
 // default package
 
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import java.util.AbstractSet;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public abstract class zfa extends LinearLayout {
-    public TextView a;
-    public v86 b;
-    public TextView c;
-    public TextView d;
-    public int e;
-    public int f;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class zfa extends AbstractSet {
+    public final /* synthetic */ bs5 a;
+    public final /* synthetic */ bs5 b;
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    public zfa(bs5 bs5Var, bs5 bs5Var2) {
+        this.a = bs5Var;
+        this.b = bs5Var2;
     }
 
-    public void setType(int i) {
-        int i2 = this.f;
-        TextView textView = this.c;
-        v86 v86Var = this.b;
-        TextView textView2 = this.a;
-        TextView textView3 = this.d;
-        this.e = i;
-        if (i != 0) {
-            if (i == 1) {
-                textView2.setText(xd6.M0(2131742353, null));
-                v86Var.setText(xd6.M0(2131742352, null));
-                textView.setText(xd6.M0(2131742350, null));
-                textView3.setVisibility(0);
-                textView3.setText(xd6.M0(2131742351, null));
-                return;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean addAll(Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final void clear() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.a.contains(obj) && this.b.contains(obj);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean containsAll(Collection collection) {
+        return this.a.containsAll(collection) && this.b.containsAll(collection);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean isEmpty() {
+        return Collections.disjoint(this.b, this.a);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final Iterator iterator() {
+        return new px5(this);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean remove(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.AbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean removeAll(Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean retainAll(Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        Iterator it = this.a.iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            if (this.b.contains(it.next())) {
+                i++;
             }
-            if (i == 2) {
-                textView2.setText(xd6.M0(2131749289, null));
-                v86Var.setText(xd6.M0(2131749290, null));
-                textView.setText(xd6.M0(2131749291, null));
-                textView3.setVisibility(8);
-                return;
-            }
-            return;
         }
-        textView2.setText(xd6.a0(null, null, 2131752113, irb.l(new StringBuilder("+"), ef7.s1(i2).X1(Long.valueOf(wec.h(i2).n)).phone, ka8.f())));
-        String M0 = xd6.M0(2131752112, null);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(M0);
-        int indexOf = M0.indexOf("**");
-        int lastIndexOf = M0.lastIndexOf("**");
-        if (indexOf >= 0 && lastIndexOf >= 0 && indexOf != lastIndexOf) {
-            spannableStringBuilder.replace(lastIndexOf, lastIndexOf + 2, (CharSequence) "");
-            spannableStringBuilder.replace(indexOf, indexOf + 2, (CharSequence) "");
-            try {
-                spannableStringBuilder.setSpan(new ecc(xd6.M0(2131752111, null), (pqb) null), indexOf, lastIndexOf - 2, 33);
-            } catch (Exception e) {
-                ed4.g(e, true);
-            }
-        }
-        v86Var.setText(spannableStringBuilder);
-        textView.setText(xd6.M0(2131752109, null));
-        textView3.setVisibility(0);
-        textView3.setText(xd6.M0(2131752110, null));
+        return i;
     }
 }

@@ -1,53 +1,66 @@
 // default package
 
-import android.app.Activity;
+import android.content.Context;
 import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class y79 extends f5a {
-    public final /* synthetic */ a89 f2;
-    public final /* synthetic */ v4a[] g2;
-    public final /* synthetic */ b89 h2;
+public final class y79 extends bc9 {
+    public final /* synthetic */ int c;
+    public final /* synthetic */ Context d;
+    public final /* synthetic */ ysb e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ f89 h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public y79(b89 b89Var, b89 b89Var2, Activity activity, Integer num, a89 a89Var, v4a[] v4aVarArr) {
-        super(b89Var2, activity, false, num, 2, null);
-        this.h2 = b89Var;
-        this.f2 = a89Var;
-        this.g2 = v4aVarArr;
+    public y79(f89 f89Var, int i, Context context, ysb ysbVar, boolean z) {
+        this.h = f89Var;
+        this.c = i;
+        this.d = context;
+        this.e = ysbVar;
+        this.f = z;
     }
 
-    @Override // f5a
-    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
-        int i;
-        if (l != null) {
-            b89 b89Var = this.h2;
-            i = ((e) b89Var).currentAccount;
-            qu6.d0(i).d2("animated_" + l);
-            this.f2.a(true);
-            v4a v4aVar = this.g2[0];
-            if (v4aVar != null) {
-                b89Var.n = null;
-                v4aVar.dismiss();
+    @Override // bc9
+    public final int b() {
+        f89 f89Var = this.h;
+        return f89Var.n.size() + ((f89Var.I.isEmpty() || fg7.s1(this.c).M3()) ? 0 : 1);
+    }
+
+    @Override // bc9
+    public final int d(int i) {
+        return i < this.h.n.size() ? 0 : 1;
+    }
+
+    @Override // bc9
+    public final void t(yc9 yc9Var, int i) {
+        if (yc9Var.f == 0) {
+            ((u79) yc9Var.a).setUserReaction((TLRPC.MessagePeerReaction) this.h.n.get(i));
+        }
+    }
+
+    @Override // bc9
+    public final yc9 x(ViewGroup viewGroup, int i) {
+        FrameLayout u79Var;
+        if (i != 0) {
+            f89 f89Var = this.h;
+            v67 v67Var = f89Var.K;
+            if (v67Var == null) {
+                f89Var.e();
+            } else if (v67Var.getParent() != null) {
+                ((ViewGroup) f89Var.K.getParent()).removeView(f89Var.K);
             }
+            Context context = this.d;
+            u79Var = new FrameLayout(context);
+            View view = new View(context);
+            aub.i(view, aub.K(0.06f, ctb.E8), this.e);
+            u79Var.addView(view, uxe.c(8.0f, -1));
+            u79Var.addView(f89Var.K, uxe.d(-1, -1.0f, 0, 0.0f, 8.0f, 0.0f, 0.0f));
+        } else {
+            u79Var = new u79(0, this.c, this.e, this.d, true, this.f);
         }
-    }
-
-    @Override // f5a
-    public final void q(o4a o4aVar, k89 k89Var) {
-        int i;
-        b89 b89Var = this.h2;
-        i = ((e) b89Var).currentAccount;
-        qu6.d0(i).d2(k89Var.f);
-        this.f2.a(true);
-        v4a v4aVar = this.g2[0];
-        if (v4aVar != null) {
-            b89Var.n = null;
-            v4aVar.dismiss();
-        }
+        return new db9(u79Var);
     }
 }

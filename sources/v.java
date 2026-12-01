@@ -3,7 +3,7 @@
 import android.text.Editable;
 import android.text.TextWatcher;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
 public final class v implements TextWatcher {
     public final /* synthetic */ b1 a;
@@ -16,11 +16,11 @@ public final class v implements TextWatcher {
     public final void afterTextChanged(Editable editable) {
         a1 a1Var;
         b1 b1Var = this.a;
-        a1 a1Var2 = b1Var.t2;
-        if ((a1Var2 != null ? a1Var2.getSelectedTab() : 0) == 1 && (a1Var = b1Var.u2) != null && (a1Var.getSelectedTone() instanceof u0)) {
-            b1Var.b1();
-            b1Var.v1();
-            b1Var.u1(true);
+        a1 a1Var2 = b1Var.p2;
+        if ((a1Var2 != null ? a1Var2.getSelectedTab() : 0) == 1 && (a1Var = b1Var.q2) != null && (a1Var.getSelectedTone() instanceof u0)) {
+            b1Var.V0();
+            b1Var.p1();
+            b1Var.o1(true);
         }
     }
 

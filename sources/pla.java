@@ -1,82 +1,62 @@
 // default package
 
+import android.os.Bundle;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class pla implements iz9, tl6 {
-    public final /* synthetic */ rla a;
+public final class pla extends ov1 {
+    public boolean Nd;
+    public final /* synthetic */ int Od;
+    public final /* synthetic */ eoa Pd;
 
-    public /* synthetic */ pla(rla rlaVar) {
-        this.a = rlaVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public pla(eoa eoaVar, Bundle bundle, int i) {
+        super(bundle);
+        this.Pd = eoaVar;
+        this.Od = i;
+        this.Nd = true;
     }
 
-    @Override // iz9
-    public final boolean C1(int i) {
-        return true;
-    }
-
-    @Override // iz9
-    public final ik6 D0() {
-        return null;
-    }
-
-    @Override // iz9
-    public final ik6 Z0() {
-        return null;
-    }
-
-    @Override // tl6
-    public final boolean a(ul6 ul6Var, boolean z) {
-        int intValue = ((Integer) ul6Var.getTag()).intValue();
-        rla rlaVar = this.a;
-        TLObject E = rlaVar.E(intValue);
-        if (!(E instanceof TLRPC.ChannelParticipant)) {
-            return false;
-        }
-        TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) E;
-        TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant = new TLRPC.TL_chatChannelParticipant();
-        tL_chatChannelParticipant.channelParticipant = channelParticipant;
-        tL_chatChannelParticipant.user_id = a77.B1(channelParticipant.peer);
-        tL_chatChannelParticipant.inviter_id = channelParticipant.inviter_id;
-        tL_chatChannelParticipant.date = channelParticipant.date;
-        return rlaVar.s.G1.g(tL_chatChannelParticipant, true, !z, ul6Var);
-    }
-
-    @Override // iz9
-    public final void p(int i) {
-        rla rlaVar = this.a;
-        rlaVar.f();
-        if (i != 1) {
-            return;
-        }
-        int i2 = rlaVar.r - 1;
-        rlaVar.r = i2;
-        if (i2 != 0) {
-            return;
-        }
-        int i3 = 0;
-        while (true) {
-            yma ymaVar = rlaVar.s;
-            tla[] tlaVarArr = ymaVar.n0;
-            if (i3 >= tlaVarArr.length) {
-                return;
+    @Override // ov1, org.telegram.ui.ActionBar.e
+    public final void onTransitionAnimationStart(boolean z, boolean z2) {
+        eoa eoaVar = this.Pd;
+        qna qnaVar = eoaVar.V;
+        if (this.Nd) {
+            if (this.k0 != null) {
+                Aa("");
+                this.k0.P(qnaVar.x, false);
             }
-            tla tlaVar = tlaVarArr[i3];
-            if (tlaVar.F == 7) {
-                if (rlaVar.h == 0) {
-                    tlaVar.w.e(false, true);
-                } else {
-                    ymaVar.i(tlaVar.h, 0, null);
-                }
+            ms1 ms1Var = this.D1;
+            if (ms1Var != null) {
+                ms1Var.e(qnaVar.y, false);
             }
-            i3++;
+            ov6 mediaDataController = eoaVar.y1.getMediaDataController();
+            int classGuid = getClassGuid();
+            m99 m99Var = qnaVar.y;
+            String str = qnaVar.x;
+            ArrayList arrayList = qnaVar.n;
+            ArrayList arrayList2 = qnaVar.h;
+            int i = qnaVar.w;
+            boolean z3 = qnaVar.s;
+            mediaDataController.R0 = m99Var;
+            mediaDataController.e1 = str;
+            boolean[] zArr = mediaDataController.Y0;
+            zArr[0] = z3;
+            zArr[1] = true;
+            ArrayList arrayList3 = mediaDataController.a1;
+            arrayList3.clear();
+            arrayList3.addAll(arrayList2);
+            mediaDataController.b1.clear();
+            mediaDataController.b1.addAll(arrayList);
+            mediaDataController.n2();
+            int[] iArr = mediaDataController.X0;
+            iArr[0] = i;
+            iArr[1] = 0;
+            mediaDataController.f1 = this.Od;
+            mediaDataController.getNotificationCenter().k(nr7.H0, Integer.valueOf(classGuid), 0, Integer.valueOf(mediaDataController.e0()), Long.valueOf(mediaDataController.getUserConfig().e()), Integer.valueOf(mediaDataController.f1), Integer.valueOf(mediaDataController.k0()), Boolean.TRUE);
+            this.Nd = false;
         }
-    }
-
-    @Override // iz9
-    public final void X1(ArrayList arrayList) {
+        super.onTransitionAnimationStart(z, z2);
     }
 }

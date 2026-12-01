@@ -1,97 +1,75 @@
 // default package
 
-import android.text.Layout;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class oac {
-    public String a;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class oac extends oc9 {
+    public final /* synthetic */ byte a = 1;
     public int b;
-    public boolean c;
-    public int d;
-    public boolean e;
-    public float k;
-    public String l;
-    public Layout.Alignment o;
-    public Layout.Alignment p;
-    public cpb r;
-    public String t;
-    public String u;
-    public String v;
-    public int f = -1;
-    public int g = -1;
-    public int h = -1;
-    public int i = -1;
-    public int j = -1;
-    public int m = -1;
-    public int n = -1;
-    public int q = -1;
-    public float s = Float.MAX_VALUE;
+    public final /* synthetic */ Object c;
 
-    public final void a(oac oacVar) {
-        int i;
-        Layout.Alignment alignment;
-        Layout.Alignment alignment2;
-        String str;
-        if (oacVar != null) {
-            if (!this.c && oacVar.c) {
-                this.b = oacVar.b;
-                this.c = true;
-            }
-            if (this.h == -1) {
-                this.h = oacVar.h;
-            }
-            if (this.i == -1) {
-                this.i = oacVar.i;
-            }
-            if (this.a == null && (str = oacVar.a) != null) {
-                this.a = str;
-            }
-            if (this.f == -1) {
-                this.f = oacVar.f;
-            }
-            if (this.g == -1) {
-                this.g = oacVar.g;
-            }
-            if (this.n == -1) {
-                this.n = oacVar.n;
-            }
-            if (this.o == null && (alignment2 = oacVar.o) != null) {
-                this.o = alignment2;
-            }
-            if (this.p == null && (alignment = oacVar.p) != null) {
-                this.p = alignment;
-            }
-            if (this.q == -1) {
-                this.q = oacVar.q;
-            }
-            if (this.j == -1) {
-                this.j = oacVar.j;
-                this.k = oacVar.k;
-            }
-            if (this.r == null) {
-                this.r = oacVar.r;
-            }
-            if (this.s == Float.MAX_VALUE) {
-                this.s = oacVar.s;
-            }
-            if (this.t == null) {
-                this.t = oacVar.t;
-            }
-            if (this.u == null) {
-                this.u = oacVar.u;
-            }
-            if (this.v == null) {
-                this.v = oacVar.v;
-            }
-            if (!this.e && oacVar.e) {
-                this.d = oacVar.d;
-                this.e = true;
-            }
-            if (this.m != -1 || (i = oacVar.m) == -1) {
-                return;
-            }
-            this.m = i;
+    public oac(mn0 mn0Var, int i) {
+        this.c = mn0Var;
+        this.b = i;
+    }
+
+    @Override // oc9
+    public final void a(RecyclerView recyclerView, int i) {
+        wyc wycVar;
+        switch (this.a) {
+            case 0:
+                if (i == 0) {
+                    this.b = 0;
+                    break;
+                }
+                break;
+            default:
+                if (i == 1 && (wycVar = ((cwc) ((mn0) this.c).c).o0) != null) {
+                    wycVar.a();
+                    break;
+                }
+                break;
         }
+    }
+
+    @Override // oc9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                rac racVar = (rac) obj;
+                fbc fbcVar = racVar.j1;
+                this.b += i2;
+                if (recyclerView.getScrollState() == 1 && Math.abs(this.b) > gl.M(96.0f)) {
+                    View findFocus = fbcVar.findFocus();
+                    if (findFocus == null) {
+                        findFocus = fbcVar;
+                    }
+                    gl.u1(findFocus);
+                }
+                if (i2 != 0 && fbcVar.c()) {
+                    racVar.k1 = fbcVar.getContentTopOffset();
+                    racVar.b.invalidate();
+                    break;
+                }
+                break;
+            default:
+                int i3 = this.b;
+                cwc cwcVar = (cwc) ((mn0) obj).c;
+                if (i3 != 0) {
+                    recyclerView.post(new juc(cwcVar, (byte) 9));
+                    break;
+                } else {
+                    cwcVar.H0();
+                    break;
+                }
+        }
+    }
+
+    public oac(rac racVar) {
+        this.c = racVar;
     }
 }

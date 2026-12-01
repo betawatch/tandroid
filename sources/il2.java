@@ -1,28 +1,79 @@
 // default package
 
-import android.text.InputFilter;
-import android.text.Spanned;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public abstract class il2 implements InputFilter {
-    public final short a;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final class il2 extends CharacterStyle {
+    public final int a;
 
-    /* JADX WARN: Multi-variable type inference failed */
     public il2(int i) {
         this.a = i;
     }
 
-    @Override // android.text.InputFilter
-    public CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
-        int codePointCount = this.a - (Character.codePointCount(spanned, 0, spanned.length()) - Character.codePointCount(spanned, i3, i4));
-        if (codePointCount <= 0) {
-            return "";
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        int i;
+        HashMap hashMap = or8.b;
+        int i2 = this.a & nr7.d4;
+        switch (i2) {
+            case 8:
+            case 18:
+                i2 = 1;
+                break;
+            case 9:
+            case 10:
+            case 14:
+            case 15:
+                i2 = 3;
+                break;
+            case 11:
+            case 13:
+                i2 = 7;
+                break;
+            case 12:
+            case 16:
+            case 17:
+            case 19:
+                i2 = 4;
+                break;
+            case 20:
+                i2 = 6;
+                break;
+            case 21:
+                i2 = 2;
+                break;
         }
-        if (codePointCount >= Character.codePointCount(charSequence, i, i2)) {
-            return null;
+        switch (i2) {
+            case 1:
+                i = ctb.zl;
+                break;
+            case 2:
+                i = ctb.Al;
+                break;
+            case 3:
+                i = ctb.Bl;
+                break;
+            case 4:
+                i = ctb.Cl;
+                break;
+            case 5:
+                i = ctb.Dl;
+                break;
+            case 6:
+                i = ctb.El;
+                break;
+            case 7:
+                i = ctb.Fl;
+                break;
+            default:
+                i = -1;
+                break;
         }
-        int i5 = codePointCount + i;
-        return (Character.isHighSurrogate(charSequence.charAt(i5 + (-1))) && (i5 = i5 + (-1)) == i) ? "" : charSequence.subSequence(i, i5);
+        if (i >= 0) {
+            textPaint.setColor(ctb.w0(null, i, false));
+        }
     }
 }

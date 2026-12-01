@@ -1,128 +1,88 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import org.json.JSONObject;
-import org.telegram.messenger.voip.VoIPPreNotificationService;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.Wallet.c;
-import org.telegram.utils.twidget.z;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class hpc implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object h;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class hpc extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ spc b;
 
-    public /* synthetic */ hpc(Intent intent, TL_phone.PhoneCall phoneCall, Context context, int i, long j, boolean z) {
-        this.e = intent;
-        this.f = phoneCall;
-        this.h = context;
-        this.b = i;
-        this.c = j;
-        this.d = z;
+    public /* synthetic */ hpc(spc spcVar, byte b) {
+        this.a = b;
+        this.b = spcVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        f5d f5dVar;
-        TLRPC.User user;
-        switch (this.a) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        ml mlVar;
+        ml mlVar2;
+        byte b = this.a;
+        spc spcVar = this.b;
+        switch (b) {
             case 0:
-                VoIPPreNotificationService.lambda$show$1((Intent) this.e, (TL_phone.PhoneCall) this.f, (Context) this.h, this.b, this.c, this.d);
+                spcVar.i1 = null;
+                spcVar.f1 = 1.0f;
+                spcVar.Y0 = 0.0f;
+                spcVar.Z0 = 0.0f;
+                spcVar.s.invalidate();
                 break;
-            default:
-                z zVar = (z) this.e;
-                int i = this.b;
-                long j = this.c;
-                JSONObject jSONObject = (JSONObject) this.f;
-                String str = (String) this.h;
-                boolean z = this.d;
-                if (!zVar.A && (f5dVar = zVar.R) != null) {
-                    if (i != 19) {
-                        o8f o8fVar = f5dVar.d;
-                        if (o8fVar == null) {
-                            f5dVar.b(3, null, j);
-                            break;
-                        } else {
-                            o8fVar.getClass();
-                            w4d g = z4d.g(f5dVar);
-                            if (g != null && g.i && (!z || z4d.G(g))) {
-                                TLRPC.TL_widgetQueryTypeData tL_widgetQueryTypeData = new TLRPC.TL_widgetQueryTypeData();
-                                tL_widgetQueryTypeData.with_wallet = z;
-                                z4d.x(g, f5dVar, j, tL_widgetQueryTypeData, str.getBytes(StandardCharsets.UTF_8));
-                                break;
-                            } else {
-                                f5dVar.b(3, null, j);
-                                break;
-                            }
-                        }
-                    } else if (f5dVar.d == null) {
-                        f5dVar.b(3, null, j);
-                        break;
-                    } else {
-                        w4d g2 = z4d.g(f5dVar);
-                        if (g2 != null) {
-                            long j2 = g2.n;
-                            if (j2 != 0) {
-                                user = ef7.s1(g2.b).X1(Long.valueOf(j2));
-                                e S = LaunchActivity.S();
-                                if (g2 != null || !z4d.G(g2) || user == null || !user.bot) {
-                                    f5dVar.b(5, null, j);
-                                    break;
-                                } else if (S != null && S.getContext() != null) {
-                                    byte[] bytes = jSONObject.optString("data").getBytes(StandardCharsets.UTF_8);
-                                    Context context = S.getContext();
-                                    int i2 = g2.b;
-                                    trb resourceProvider = S.getResourceProvider();
-                                    v4d v4dVar = new v4d(g2, f5dVar, j, bytes);
-                                    ArrayList arrayList = o75.a;
-                                    l75 l75Var = new l75(new boolean[]{false}, v4dVar);
-                                    c D = c.D(i2);
-                                    boolean[] zArr = {false};
-                                    rt rtVar = new rt((Object) zArr, (Object) context, i2, (Object) user, (Object) jSONObject, (Object) resourceProvider, (Object) l75Var, (byte) 7);
-                                    if (!D.P()) {
-                                        o75.a.add(rtVar);
-                                        D.D0(rtVar);
-                                        hl.e3(new uf4((Object) rtVar, (Object) zArr, (Object) l75Var, (byte) 20), 10000L);
-                                        break;
-                                    } else {
-                                        rtVar.run();
-                                        break;
-                                    }
-                                } else {
-                                    f5dVar.b(3, null, j);
-                                    break;
-                                }
-                            }
-                        }
-                        user = null;
-                        e S2 = LaunchActivity.S();
-                        if (g2 != null) {
-                        }
-                        f5dVar.b(5, null, j);
+            case 1:
+                jqc.d().a.setAlpha(1.0f);
+                gl.e3(new kpc(this, (byte) 0), 200L);
+                break;
+            case 2:
+                spcVar.L0.e();
+                spcVar.Z.setCornerRadius(-1.0f);
+                spcVar.E0 = false;
+                spcVar.Z.c0 = false;
+                spcVar.q0 = spcVar.p0;
+                spcVar.y();
+                break;
+            case 3:
+                for (ne0 ne0Var : spcVar.W) {
+                    vl vlVar = ne0Var.e;
+                    if (vlVar != null && (mlVar = vlVar.k) != null) {
+                        mlVar.u0 = true;
+                        mlVar.w0(false);
                     }
                 }
                 break;
+            case 4:
+                spcVar.s();
+                for (ne0 ne0Var2 : spcVar.W) {
+                    vl vlVar2 = ne0Var2.e;
+                    if (vlVar2 != null && (mlVar2 = vlVar2.k) != null) {
+                        mlVar2.u0 = false;
+                        mlVar2.x0();
+                    }
+                }
+                spcVar.S.setVisibility(8);
+                break;
+            case 5:
+                spcVar.F.setText(ve6.M0(2131743134, null));
+                spcVar.F.animate().alpha(1.0f).setDuration(70L).setListener(null).start();
+                break;
+            case 6:
+                if (spcVar.a0.getTag() == null) {
+                    spcVar.a0.setVisibility(8);
+                    break;
+                }
+                break;
+            case 7:
+                spcVar.Z.setTranslationX(0.0f);
+                spcVar.Z.setTranslationY(0.0f);
+                spcVar.Z.setScaleY(1.0f);
+                spcVar.Z.setScaleX(1.0f);
+                spcVar.Z.setVisibility(8);
+                break;
+            case 8:
+                spcVar.E.setVisibility(8);
+                break;
+            default:
+                spcVar.f0.setVisibility(8);
+                break;
         }
-    }
-
-    public /* synthetic */ hpc(z zVar, int i, long j, JSONObject jSONObject, String str, boolean z) {
-        this.e = zVar;
-        this.b = i;
-        this.c = j;
-        this.f = jSONObject;
-        this.h = str;
-        this.d = z;
     }
 }

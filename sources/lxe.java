@@ -1,19 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class lxe implements cu7 {
-    public static final lxe a = new lxe();
+import android.content.Context;
+import com.google.android.gms.tasks.TaskExecutors;
+import org.telegram.messenger.a;
 
-    static {
-        irb.z(irb.q(mrd.class, irb.u(irb.q(mrd.class, new hpd(1)), 2)));
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public abstract class lxe {
+    public static void a(String str, h26 h26Var, g26 g26Var) {
+        b(str, h26Var, g26Var, false);
     }
 
-    @Override // x34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static void b(String str, h26 h26Var, g26 g26Var, boolean z) {
+        if (z) {
+            try {
+                Context context = a.b;
+                synchronized (vj7.b) {
+                    try {
+                        vj7.d(context, TaskExecutors.MAIN_THREAD);
+                    } finally {
+                    }
+                }
+            } catch (IllegalStateException e) {
+                if (!z) {
+                    b(str, h26Var, g26Var, true);
+                    return;
+                } else {
+                    g26Var.o(e);
+                    ae4.g(e, false);
+                    return;
+                }
+            } catch (Exception e2) {
+                g26Var.o(e2);
+                ae4.g(e2, true);
+                return;
+            } catch (Throwable th) {
+                g26Var.o(null);
+                ae4.g(th, false);
+                return;
+            }
         }
-        throw null;
+        mxe.a().c(str).addOnSuccessListener(new u25((Object) h26Var, (byte) 20)).addOnFailureListener(new u25((Object) g26Var, (byte) 21));
     }
 }

@@ -1,27 +1,33 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
+import android.content.Context;
+import java.util.UUID;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
 public final class koa {
-    public static final koa a;
-    public static final koa b;
-    public static final /* synthetic */ koa[] c;
+    public static final ir2 b;
+    public final Context a;
 
     static {
-        koa koaVar = new koa("DEFAULT", 0);
-        a = koaVar;
-        koa koaVar2 = new koa("RECORDING", 1);
-        b = koaVar2;
-        c = new koa[]{koaVar, koaVar2};
+        hr2 b2 = ir2.b(koa.class);
+        b2.a(wf3.b(vj7.class));
+        b2.a(wf3.b(Context.class));
+        b2.f = new qgd((byte) 4);
+        b = b2.b();
     }
 
-    public static koa valueOf(String str) {
-        return (koa) Enum.valueOf(koa.class, str);
+    public koa(Context context) {
+        this.a = context;
     }
 
-    public static koa[] values() {
-        return (koa[]) c.clone();
+    public final synchronized String a() {
+        String string = this.a.getSharedPreferences("com.google.mlkit.internal", 0).getString("ml_sdk_instance_id", null);
+        if (string != null) {
+            return string;
+        }
+        String uuid = UUID.randomUUID().toString();
+        this.a.getSharedPreferences("com.google.mlkit.internal", 0).edit().putString("ml_sdk_instance_id", uuid).apply();
+        return uuid;
     }
 }

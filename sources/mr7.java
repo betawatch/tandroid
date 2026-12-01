@@ -1,54 +1,39 @@
 // default package
 
-import android.app.Notification;
-import android.os.Parcel;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class mr7 {
-    public final String a;
-    public final int b;
-    public final String c;
-    public final Notification d;
+public final class mr7 implements jr7 {
+    public final nr7 a;
+    public final WeakReference b;
+    public final int c;
 
-    public mr7(String str, int i, String str2, Notification notification) {
-        this.a = str;
-        this.b = i;
-        this.c = str2;
-        this.d = notification;
+    public mr7(nr7 nr7Var, jr7 jr7Var) {
+        this.a = nr7Var;
+        this.b = new WeakReference(jr7Var);
+        this.c = System.identityHashCode(jr7Var);
     }
 
-    public final void a(cn5 cn5Var) {
-        String str = this.a;
-        int i = this.b;
-        String str2 = this.c;
-        an5 an5Var = (an5) cn5Var;
-        an5Var.getClass();
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken(cn5.g);
-            obtain.writeString(str);
-            obtain.writeInt(i);
-            obtain.writeString(str2);
-            Notification notification = this.d;
-            if (notification != null) {
-                obtain.writeInt(1);
-                notification.writeToParcel(obtain, 0);
-            } else {
-                obtain.writeInt(0);
-            }
-            an5Var.a.transact(1, obtain, null, 1);
-        } finally {
-            obtain.recycle();
+    @Override // jr7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        jr7 jr7Var = (jr7) this.b.get();
+        if (jr7Var != null) {
+            jr7Var.didReceivedNotification(i, i2, objArr);
+        } else {
+            this.a.n(this, i);
         }
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("NotifyTask[packageName:");
-        sb.append(this.a);
-        sb.append(", id:");
-        sb.append(this.b);
-        sb.append(", tag:");
-        return b00.k(sb, this.c, "]");
+    public final boolean equals(Object obj) {
+        jr7 jr7Var;
+        if (this != obj) {
+            return (obj instanceof mr7) && (jr7Var = (jr7) this.b.get()) != null && jr7Var == ((mr7) obj).b.get();
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return this.c;
     }
 }

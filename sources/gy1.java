@@ -1,339 +1,448 @@
 // default package
 
-import android.animation.Animator;
-import android.text.SpannableStringBuilder;
-import android.widget.FrameLayout;
-import java.io.Serializable;
+import android.app.Activity;
+import android.os.Bundle;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.util.Log;
+import android.view.View;
 import java.util.ArrayList;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.Utilities;
+import java.util.LinkedHashSet;
 import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_chatlists;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.Components.c;
-import org.telegram.ui.Components.f;
-import org.telegram.ui.Components.l;
-import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.Dictation.DictationAsr;
+import org.telegram.ui.Dictation.DictationLid;
+import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gy1 implements Runnable {
+public final /* synthetic */ class gy1 implements shc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
+
+    public /* synthetic */ gy1(c cVar, p55 p55Var, nyc nycVar) {
+        this.a = (byte) 28;
+        this.b = p55Var;
+        this.c = nycVar;
+    }
+
+    /* JADX WARN: Finally extract failed */
+    @Override // shc
+    public final void a(Object obj) {
+        a87 threadMessage;
+        ArrayList<TLRPC.Document> arrayList;
+        byte b = this.a;
+        byte b2 = 3;
+        int i = 0;
+        Object obj2 = this.c;
+        Object obj3 = this.b;
+        switch (b) {
+            case 0:
+                Long l = (Long) obj;
+                ChatActivityEnterView chatActivityEnterView = ((hy1) obj3).a;
+                long j = chatActivityEnterView.F3;
+                a87 a87Var = chatActivityEnterView.I3;
+                threadMessage = chatActivityEnterView.getThreadMessage();
+                lca b3 = lca.b((String) obj2, j, a87Var, threadMessage, null, false, null, null, null, true, 0, 0, null, false);
+                ov1 ov1Var = chatActivityEnterView.E3;
+                b3.K = ov1Var != null ? ov1Var.W6() : null;
+                b3.O = chatActivityEnterView.o7;
+                b3.Q = l.longValue();
+                b3.R = chatActivityEnterView.getSendMonoForumPeerId();
+                b3.T = chatActivityEnterView.getSendMessageSuggestionParams();
+                nca.B(chatActivityEnterView.R).q0(b3);
+                chatActivityEnterView.setFieldText("");
+                chatActivityEnterView.n0.c();
+                qx1 qx1Var = chatActivityEnterView.K0;
+                chatActivityEnterView.o7 = 0L;
+                qx1Var.setEffect(0L);
+                return;
+            case 1:
+                j22 j22Var = (j22) obj3;
+                y12 y12Var = (y12) obj2;
+                TLRPC.TL_messages_toggleBotInAttachMenu tL_messages_toggleBotInAttachMenu = new TLRPC.TL_messages_toggleBotInAttachMenu();
+                int i2 = j22Var.N2;
+                tL_messages_toggleBotInAttachMenu.bot = fg7.s1(i2).o1(y12Var.c.bot_id);
+                tL_messages_toggleBotInAttachMenu.enabled = true;
+                tL_messages_toggleBotInAttachMenu.write_allowed = true;
+                ConnectionsManager.getInstance(i2).sendRequest(tL_messages_toggleBotInAttachMenu, new pl(j22Var, y12Var, (byte) 18), 66);
+                return;
+            case 2:
+                j22 j22Var2 = (j22) obj3;
+                ((ov1) obj2).y5 = (la7) obj;
+                boolean R0 = j22Var2.R0(true, 0, 0, j22Var2.W1, j22Var2.w0());
+                dy1 dy1Var = j22Var2.m1;
+                if (dy1Var != null) {
+                    dy1Var.f(!R0);
+                    j22Var2.m1 = null;
+                    return;
+                }
+                return;
+            case 3:
+                ((e32) obj3).getWebViewContainer().D((String) obj2, (String) obj, false);
+                return;
+            case 4:
+                t22 t22Var = (t22) obj3;
+                fg7 fg7Var = (fg7) obj2;
+                Long l2 = (Long) obj;
+                t22Var.u0 = false;
+                TLRPC.User X1 = l2 != null ? fg7Var.X1(l2) : null;
+                t22Var.t0 = X1;
+                t22Var.v0 = X1 == null;
+                if (X1 != null) {
+                    t22Var.f0();
+                    return;
+                }
+                return;
+            case 5:
+                q59 q59Var = (q59) obj2;
+                j22 j22Var3 = ((g82) obj3).d;
+                r59 f = r59.f(j22Var3.N2);
+                long k0 = j22Var3.k0();
+                int i3 = f.a;
+                TLRPC.TL_messages_sendQuickReplyMessages tL_messages_sendQuickReplyMessages = new TLRPC.TL_messages_sendQuickReplyMessages();
+                tL_messages_sendQuickReplyMessages.peer = fg7.s1(i3).j1(k0);
+                tL_messages_sendQuickReplyMessages.shortcut_id = q59Var.a;
+                vi7 a0 = vi7.a0(i3);
+                a0.a.c(new du8((Object) f, (Object) a0, (Object) q59Var, (Object) tL_messages_sendQuickReplyMessages, (byte) 8));
+                j22Var3.dismiss();
+                return;
+            case 6:
+                TL_iv.pageBlockMath pageblockmath = (TL_iv.pageBlockMath) obj2;
+                String str = (String) obj;
+                hn9 hn9Var = ((w82) obj3).K;
+                if (pageblockmath != null) {
+                    pageblockmath.source = str;
+                    hn9Var.g3.O(false);
+                    return;
+                } else {
+                    TL_iv.pageBlockMath pageblockmath2 = new TL_iv.pageBlockMath();
+                    pageblockmath2.source = str;
+                    hn9Var.T1(pageblockmath2);
+                    return;
+                }
+            case 7:
+                h92 h92Var = (h92) obj3;
+                tk7 tk7Var = h92Var.f;
+                tk7Var.r(((TLRPC.WallPaper) obj2).settings.intensity, ((q0d) obj).a);
+                tk7Var.s(tk7Var.f());
+                View view = h92Var.b;
+                if (view != null) {
+                    view.invalidate();
+                    return;
+                }
+                return;
+            case 8:
+                to2 to2Var = (to2) obj3;
+                to2Var.getClass();
+                to2Var.Z(((TLRPC.Chat) obj2).id, ((Boolean) obj).booleanValue());
+                return;
+            case 9:
+                to2 to2Var2 = (to2) obj3;
+                to2Var2.getClass();
+                to2Var2.Y((String) obj2, ((Boolean) obj).booleanValue());
+                return;
+            case 10:
+                aq2 aq2Var = (aq2) obj3;
+                aq2Var.A0((TLRPC.Chat) obj2, aq2Var.k1, ((Boolean) obj).booleanValue());
+                return;
+            case 11:
+                vx2 vx2Var = (vx2) obj3;
+                e eVar = (e) obj2;
+                Long l3 = (Long) obj;
+                Bundle bundle = new Bundle();
+                if (l3.longValue() >= 0) {
+                    bundle.putLong("user_id", l3.longValue());
+                } else {
+                    bundle.putLong("chat_id", -l3.longValue());
+                }
+                eVar.presentFragment(new ProfileActivity(bundle, null));
+                vx2Var.d();
+                return;
+            case 12:
+                rx2 rx2Var = (rx2) obj3;
+                Boolean bool = (Boolean) obj;
+                ((shc) obj2).a(bool);
+                if (bool.booleanValue()) {
+                    rx2Var.a.d();
+                    return;
+                }
+                return;
+            case 13:
+                yk3 yk3Var = (yk3) obj3;
+                Activity activity = (Activity) obj2;
+                if (((Boolean) obj).booleanValue()) {
+                    return;
+                }
+                yk3Var.showDialog(new xs7(activity, !j1f.a(), new ii3(activity, (byte) 0)));
+                return;
+            case 14:
+                final hp3 hp3Var = (hp3) obj3;
+                byte[] bArr = (byte[]) obj2;
+                Integer num = (Integer) obj;
+                jp3 jp3Var = hp3Var.b;
+                if (jp3Var.h || jp3Var.g) {
+                    jp3Var.r = false;
+                    return;
+                }
+                int i4 = jp3Var.v;
+                int[] iArr = jp3.F;
+                final boolean z = i4 >= 0 && i4 < 4 && num.intValue() >= iArr[jp3Var.v];
+                final boolean z2 = num.intValue() >= iArr[0] && num.intValue() - jp3Var.y < 100 && num.intValue() - jp3Var.z >= 100;
+                jp3Var.y = num.intValue();
+                if (z || z2) {
+                    DictationLid.i(0, new so3() { // from class: gp3
+                        @Override // so3
+                        public final void a(float[] fArr, long j2, int i5) {
+                            hp3 hp3Var2 = hp3.this;
+                            boolean z3 = z2;
+                            boolean z4 = z;
+                            jp3 jp3Var2 = hp3Var2.b;
+                            byte b4 = 0;
+                            jp3Var2.r = false;
+                            if (fArr != null) {
+                                jp3Var2.z = i5;
+                                int i6 = 0;
+                                while (true) {
+                                    int[] iArr2 = jp3.F;
+                                    if (i6 >= 4) {
+                                        i6 = 4;
+                                        break;
+                                    } else if (iArr2[i6] > i5) {
+                                        break;
+                                    } else {
+                                        i6++;
+                                    }
+                                }
+                                jp3Var2.v = i6;
+                                et2.w(new StringBuilder("tinyasr: tinylid "), (!z3 || z4) ? "at a step" : "after a pause", "Dictation");
+                                if (jp3Var2.h || jp3Var2.g) {
+                                    return;
+                                }
+                                if (DictationAsr.E()) {
+                                    jp3Var2.c.d(DictationLid.d, fArr, i5);
+                                }
+                                to3 l4 = DictationLid.l(DictationLid.h(i5), fArr);
+                                Log.d("Dictation", "tinyasr: tinylid " + i5 + " ms speech in " + j2 + " ms: " + l4 + " (route " + jp3Var2.l + ")");
+                                if (l4 != null) {
+                                    String str2 = l4.a;
+                                    if (l4.c) {
+                                        vn3 vn3Var = jp3Var2.l;
+                                        tn3 M = DictationAsr.M(str2, vn3Var, false, false);
+                                        vn3 vn3Var2 = M == null ? null : new vn3(M, str2, (ArrayList) vn3Var.d, b4);
+                                        if (vn3Var2 != null) {
+                                            tn3 tn3Var = (tn3) vn3Var2.b;
+                                            vn3 vn3Var3 = jp3Var2.l;
+                                            if (tn3Var == ((tn3) vn3Var3.b) && ((String) vn3Var2.c).equals((String) vn3Var3.c)) {
+                                                jp3Var2.s = true;
+                                                DictationLid.j(str2);
+                                                jp3Var2.k(str2);
+                                            } else if (!jp3Var2.s || l4.b >= 0.8f) {
+                                                jp3Var2.s = true;
+                                                DictationLid.j(str2);
+                                                jp3Var2.k(str2);
+                                                Log.d("Dictation", "tinyasr: switching to " + vn3Var2);
+                                                jp3Var2.i(vn3Var2);
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }, jp3Var.a(), bArr);
+                    return;
+                } else {
+                    jp3Var.r = false;
+                    return;
+                }
+            case 15:
+                hy3 hy3Var = (hy3) obj3;
+                j2d j2dVar = (j2d) obj;
+                ey3 ey3Var = ((ey3[]) obj2)[0];
+                StringBuilder sb = new StringBuilder();
+                sb.append(j2dVar == null ? "🌤" : j2dVar.c);
+                sb.append(" ");
+                sb.append(j2dVar == null ? k2d.a() ? "24°C" : "72°F" : j2dVar.a());
+                CharSequence m = zw3.m(sb.toString(), hy3Var.b.getFontMetricsInt(), false, null, 0);
+                TextPaint textPaint = ey3Var.o.b;
+                StaticLayout staticLayout = new StaticLayout(TextUtils.ellipsize(m, textPaint, gl.q.x * 0.8f, TextUtils.TruncateAt.END), textPaint, 99999, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+                ey3Var.k = staticLayout;
+                ey3Var.l = staticLayout.getLineCount() > 0 ? ey3Var.k.getLineWidth(0) : 0.0f;
+                ey3Var.m = ey3Var.k.getLineCount() > 0 ? ey3Var.k.getLineLeft(0) : 0.0f;
+                ey3Var.b = gl.O(17.6f) + ey3Var.l;
+                ey3Var.c = gl.O(36.0f);
+                hy3Var.invalidate();
+                hy3Var.requestLayout();
+                return;
+            case 16:
+                sz3 sz3Var = (sz3) obj3;
+                boolean[] zArr = (boolean[]) obj2;
+                if (((TLRPC.TL_messages_stickerSet) obj) != null || zArr[0]) {
+                    return;
+                }
+                zArr[0] = true;
+                gl.d3(new rz3(sz3Var, 1 == true ? 1 : 0));
+                return;
+            case 17:
+                LinkedHashSet linkedHashSet = (LinkedHashSet) obj3;
+                i14 i14Var = (i14) obj2;
+                TLRPC.TL_emojiList tL_emojiList = (TLRPC.TL_emojiList) obj;
+                if (tL_emojiList != null) {
+                    linkedHashSet.addAll(tL_emojiList.document_id);
+                }
+                i14Var.run();
+                return;
+            case 18:
+                w24 w24Var = (w24) obj3;
+                x24 x24Var = w24Var.a;
+                x34 x34Var = x24Var.G;
+                ov6.d0(x34Var.d1).X(x34Var.X0, x24Var.w, false, new iv2((Object) w24Var, obj2, obj, (byte) 9), vja.E || bgc.h(x34Var.d1).p(), false, true, false, 25);
+                return;
+            case 19:
+                ArrayList arrayList2 = (ArrayList) obj2;
+                Runnable runnable = (Runnable) obj;
+                x24 x24Var2 = ((w24) obj3).a;
+                if (ConnectionsManager.getInstance(x24Var2.G.d1).getConnectionState() != 3) {
+                    runnable.run();
+                    return;
+                } else {
+                    x24Var2.F(runnable, arrayList2, false);
+                    return;
+                }
+            case 20:
+                r34 r34Var = (r34) obj3;
+                Runnable runnable2 = (Runnable) obj2;
+                ArrayList arrayList3 = (ArrayList) obj;
+                int size = arrayList3.size();
+                while (i < size) {
+                    Object obj4 = arrayList3.get(i);
+                    i++;
+                    TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) obj4;
+                    if (stickerSetCovered instanceof TLRPC.TL_stickerSetFullCovered) {
+                        arrayList = ((TLRPC.TL_stickerSetFullCovered) stickerSetCovered).documents;
+                    } else if (stickerSetCovered instanceof TLRPC.TL_stickerSetNoCovered) {
+                        TLRPC.TL_messages_stickerSet m0 = ov6.d0(r34Var.x.R.d1).m0(ov6.b0(stickerSetCovered.set), Integer.valueOf(stickerSetCovered.set.hash), true, false, null);
+                        arrayList = m0 != null ? m0.documents : null;
+                    } else {
+                        arrayList = stickerSetCovered.covers;
+                    }
+                    if (arrayList != null && !arrayList.isEmpty()) {
+                        r34Var.n.add(new q24(stickerSetCovered, arrayList));
+                    }
+                }
+                runnable2.run();
+                return;
+            case 21:
+                m88 m88Var = (m88) obj2;
+                Integer num2 = (Integer) obj;
+                mh4 mh4Var = ((jh4) obj3).e;
+                if (!mh4Var.getUserConfig().p()) {
+                    mh4Var.showDialog(new np8((e) mh4Var, 35, true));
+                    return;
+                }
+                int intValue = num2.intValue();
+                mh4Var.F = intValue;
+                m88Var.a(intValue, true);
+                ah4 ah4Var = mh4Var.J;
+                if (ah4Var != null) {
+                    ah4Var.d(!mh4Var.getUserConfig().p() ? -1 : mh4Var.F, true);
+                }
+                mh4Var.k0(true);
+                return;
+            case 22:
+                pp4 pp4Var = (pp4) obj3;
+                ArrayList arrayList4 = (ArrayList) obj2;
+                e eVar2 = (e) obj;
+                if (pp4Var.R1 != null || (pp4Var.Q1 instanceof TL_chatlists.TL_chatlists_chatlistInviteAlready)) {
+                    h31 I = p31.b0(eVar2).I(R.raw.folder_in, gl.T2(ve6.a0(null, null, 2131750578, pp4Var.W1)), arrayList4.size() <= 0 ? ve6.G(pp4Var.Y1.size(), "FolderLinkUpdatedSubtitle", new Object[0]) : ve6.G(arrayList4.size(), "FolderLinkUpdatedJoinedSubtitle", new Object[0]));
+                    I.j = 5000;
+                    I.j();
+                    return;
+                } else {
+                    h31 I2 = p31.b0(eVar2).I(R.raw.contact_check, gl.T2(ve6.a0(null, null, 2131750630, pp4Var.W1)), ve6.G(arrayList4.size(), "FolderLinkAddedSubtitle", new Object[0]));
+                    I2.j = 5000;
+                    I2.j();
+                    return;
+                }
+            case 23:
+                n05 n05Var = (n05) obj3;
+                shc shcVar = (shc) obj2;
+                Boolean bool2 = (Boolean) obj;
+                if (shcVar != null) {
+                    shcVar.a(bool2);
+                }
+                if (bool2.booleanValue()) {
+                    n05Var.M0 = true;
+                }
+                n05Var.dismiss();
+                return;
+            case 24:
+                od7 od7Var = (od7) obj2;
+                if (((Object[]) obj)[1] == ((z1b) obj3)) {
+                    od7Var.run();
+                    return;
+                }
+                return;
+            case 25:
+                s55 s55Var = (s55) obj3;
+                try {
+                    ((shc) obj2).a((String) obj);
+                    s55Var.close();
+                    return;
+                } catch (Throwable th) {
+                    s55Var.close();
+                    throw th;
+                }
+            case 26:
+                ((s55) obj3).close();
+                ((myc) obj2).a((String) obj);
+                return;
+            case 27:
+                ((c) obj3).q.put((TL_wallet.walletTransaction) obj, (shc) obj2);
+                return;
+            case 28:
+                p55 p55Var = (p55) obj3;
+                nyc nycVar = (nyc) obj2;
+                String str2 = (String) obj;
+                if (str2 == null) {
+                    c.S("prepare disable backup: done!");
+                    nycVar.a(p55Var, null);
+                    return;
+                } else {
+                    p55Var.close();
+                    c.m("prepare disable backup, failed to save secret phrase to local storage: ".concat(str2));
+                    nycVar.a(null, str2);
+                    return;
+                }
+            default:
+                c cVar = (c) obj3;
+                oyc oycVar = (oyc) obj2;
+                String str3 = (String) obj;
+                if (str3 != null) {
+                    c.m("disableBackupWithoutUpdatingPhrase: ".concat(str3));
+                    oycVar.a(str3);
+                    return;
+                } else {
+                    c.S("sending disableBackup to server");
+                    q58.a(cVar.a, new rb((byte) 6), null, null, null, new bp0(cVar, oycVar, b2), true, true, new l44((ql4) null, (w45) null));
+                    return;
+                }
+        }
+    }
 
     public /* synthetic */ gy1(Object obj, Object obj2, byte b) {
         this.a = b;
         this.b = obj;
         this.c = obj2;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = 1;
-        switch (this.a) {
-            case 0:
-                ((qrc) this.b).a((om3) this.c);
-                break;
-            case 1:
-                c cVar = (c) this.b;
-                xrc xrcVar = (xrc) this.c;
-                cVar.getClass();
-                hl.C2(xrcVar);
-                ChatActivityEnterView chatActivityEnterView = cVar.a;
-                chatActivityEnterView.t1 = false;
-                ChatActivityEnterView.RecordCircle recordCircle = chatActivityEnterView.C2;
-                if (recordCircle != null) {
-                    recordCircle.invalidate();
-                    break;
-                }
-                break;
-            case 2:
-                ((f) this.b).onAnimationEnd((Animator) this.c);
-                break;
-            case 3:
-                l lVar = (l) this.b;
-                io1 io1Var = (io1) this.c;
-                ChatActivityEnterView chatActivityEnterView2 = lVar.W0;
-                chatActivityEnterView2.X1 = chatActivityEnterView2.i1.getAudioRightMs() - chatActivityEnterView2.i1.getAudioLeftMs();
-                MediaController z = MediaController.z();
-                long audioLeftMs = chatActivityEnterView2.i1.getAudioLeftMs();
-                long audioRightMs = chatActivityEnterView2.i1.getAudioRightMs();
-                if (z.I1) {
-                    u20 u20Var = z.G1;
-                    if (u20Var != null) {
-                        h30 h30Var = u20Var.b;
-                        h30Var.getClass();
-                        h30.q();
-                        if (h30Var.G == 5) {
-                            long j = h30Var.j();
-                            long max = Math.max(0L, Math.min(j, audioLeftMs));
-                            long max2 = Math.max(max, Math.min(j, audioRightMs));
-                            if (max2 - max >= Math.min(h30Var.c, j)) {
-                                h30Var.r = max;
-                                h30Var.s = max2;
-                                d74 d74Var = h30Var.A;
-                                if (d74Var != null) {
-                                    d74Var.k1(max);
-                                }
-                                h30Var.f.getClass();
-                                h30Var.m();
-                                hl.d3(io1Var);
-                                break;
-                            }
-                        }
-                    }
-                    tn8.q(audioRightMs, tn8.o(audioLeftMs, "AudioRecorderV2 trim rejected: ", ".."));
-                    hl.d3(io1Var);
-                } else if (z.k1 == null) {
-                    hl.d3(io1Var);
-                    break;
-                } else {
-                    z.N1.c(new zw4((Object) z, (Serializable) new dq6(zc4.A(1), System.currentTimeMillis() + "_" + zc4.s(null, z.g1), (byte) 0), audioLeftMs, audioRightMs, (Object) io1Var, (byte) 5));
-                    break;
-                }
-            case 4:
-                ((s12) this.b).b.removeView((ni5) this.c);
-                break;
-            case 5:
-                s12 s12Var = (s12) this.b;
-                e eVar = (e) this.c;
-                s12Var.a(true);
-                if (eVar != null) {
-                    eVar.presentFragment(new PremiumPreviewFragment(0, "caption_limit"));
-                    break;
-                }
-                break;
-            case 6:
-                s12 s12Var2 = (s12) this.b;
-                EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) this.c;
-                if (!s12Var2.J && editTextBoldCursor.isFocusable() && editTextBoldCursor.hasFocus() && editTextBoldCursor.isShown()) {
-                    hl.F3(editTextBoldCursor);
-                    break;
-                }
-                break;
-            case 7:
-                s12 s12Var3 = (s12) this.b;
-                TLRPC.TL_attachMenuBot tL_attachMenuBot = ((l12) this.c).c;
-                tL_attachMenuBot.side_menu_disclaimer_needed = false;
-                tL_attachMenuBot.inactive = false;
-                s12Var3.y1(tL_attachMenuBot.bot_id, null, false, true);
-                qu6 d0 = qu6.d0(s12Var3.G3);
-                TLRPC.TL_attachMenuBots tL_attachMenuBots = d0.b;
-                if (tL_attachMenuBots != null) {
-                    d0.getMessagesStorage().a.c(new aa7((Object) d0, (Object) tL_attachMenuBots, d0.a, d0.e, (byte) 7));
-                    break;
-                }
-                break;
-            case 8:
-                s12 s12Var4 = (s12) this.b;
-                TLRPC.TL_attachMenuBot tL_attachMenuBot2 = (TLRPC.TL_attachMenuBot) this.c;
-                qu6.d0(s12Var4.G3).H0(false, true, null);
-                if (s12Var4.v2 == s12Var4.u2.get(tL_attachMenuBot2.bot_id)) {
-                    s12Var4.B1(s12Var4.d2);
-                    break;
-                }
-                break;
-            case 9:
-                c22 c22Var = (c22) this.b;
-                ArrayList arrayList = (ArrayList) this.c;
-                c22Var.H = false;
-                c22Var.I = arrayList;
-                c22Var.S();
-                break;
-            case 10:
-                o22 o22Var = (o22) this.b;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) this.c;
-                if (!o22Var.U) {
-                    if (tL_error != null) {
-                        o22Var.b.dismiss();
-                        break;
-                    } else {
-                        hl.e3(o22Var.V, 60000L);
-                        break;
-                    }
-                }
-                break;
-            case 11:
-                o22 o22Var2 = (o22) this.b;
-                w21 Q = new e31(o22Var2.b.c, o22Var2.a).Q(R.raw.contact_check, 36, hl.T2((String) this.c));
-                Q.j = 5000;
-                Q.k(true);
-                break;
-            case 12:
-                hl.d3(new gy1((f32) this.b, ((e32) this.c).run(), (byte) 13));
-                break;
-            case 13:
-                ((f32) this.b).setStatus((CharSequence) this.c);
-                break;
-            case 14:
-                y32 y32Var = (y32) this.b;
-                String str = (String) this.c;
-                y32Var.getClass();
-                ArrayList arrayList2 = new ArrayList(y32Var.Y.w.e);
-                if (y32Var.Y.w.f.isEmpty()) {
-                    arrayList2.addAll(0, (ArrayList) y32Var.Y.w.h);
-                }
-                Utilities.g.c(new lg((Object) y32Var, (Object) str, !y32Var.S.isEmpty(), (Object) arrayList2, (byte) 8));
-                break;
-            case 15:
-                y32 y32Var2 = (y32) this.b;
-                ArrayList arrayList3 = (ArrayList) this.c;
-                z32 z32Var = y32Var2.Y;
-                boolean z2 = z32Var.c0;
-                n32 n32Var = z32Var.r;
-                if (z2) {
-                    xa9 adapter = n32Var.getAdapter();
-                    y32 y32Var3 = z32Var.E;
-                    if (adapter != y32Var3) {
-                        n32Var.setAdapter(y32Var3);
-                    }
-                }
-                y32Var2.s = arrayList3;
-                y32Var2.f();
-                break;
-            case 16:
-                m42 m42Var = (m42) this.b;
-                TLRPC.User user = (TLRPC.User) this.c;
-                s12 s12Var5 = m42Var.b;
-                s12Var5.dismiss();
-                s12Var5.Z1.presentFragment(cv1.fa(user.id));
-                break;
-            case 17:
-                ls2.u(null, 2131742844, new e31((m42) this.b, (trb) this.c), R.raw.copy, 36);
-                break;
-            case 18:
-                x42 x42Var = (x42) this.b;
-                float[] fArr = (float[]) this.c;
-                x42Var.g0(fArr[0], fArr[1]);
-                break;
-            case 19:
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) this.b;
-                k12 k12Var = (k12) this.c;
-                boolean z3 = ChatAttachAlertPhotoLayout.x1;
-                int currentItemTop = k12Var.getCurrentItemTop();
-                int listTopPadding = k12Var.getListTopPadding();
-                n52 n52Var = chatAttachAlertPhotoLayout.F;
-                if (currentItemTop > hl.M(8.0f)) {
-                    listTopPadding -= currentItemTop;
-                }
-                n52Var.scrollBy(0, listTopPadding);
-                break;
-            case 20:
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout2 = (ChatAttachAlertPhotoLayout) this.b;
-                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.c;
-                boolean z4 = ChatAttachAlertPhotoLayout.x1;
-                x52 x52Var = chatAttachAlertPhotoLayout2.Q;
-                if (x52Var != null) {
-                    x52Var.setLayoutParams(layoutParams);
-                    break;
-                }
-                break;
-            case 21:
-                j62 j62Var = (j62) this.b;
-                k12 k12Var2 = (k12) this.c;
-                int currentItemTop2 = k12Var2.getCurrentItemTop();
-                int listTopPadding2 = k12Var2.getListTopPadding();
-                fu fuVar = j62Var.r;
-                if (currentItemTop2 > hl.M(7.0f)) {
-                    listTopPadding2 -= currentItemTop2;
-                }
-                fuVar.scrollBy(0, listTopPadding2);
-                break;
-            case 22:
-                a92 a92Var = (a92) this.b;
-                hm hmVar = (hm) this.c;
-                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(a92Var.h.getText());
-                for (hm hmVar2 : (hm[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), hm.class)) {
-                    if (hmVar2 == hmVar) {
-                        int editTextSelectionEnd = a92Var.h.getEditTextSelectionEnd();
-                        int spanEnd = spannableStringBuilder.getSpanEnd(hmVar2);
-                        int spanStart = spannableStringBuilder.getSpanStart(hmVar2);
-                        a92Var.h.getText().delete(spanStart, spanEnd);
-                        int i = spanEnd - spanStart;
-                        x82 x82Var = a92Var.h;
-                        if (spanEnd <= editTextSelectionEnd) {
-                            editTextSelectionEnd -= i;
-                        }
-                        x82Var.setSelection(editTextSelectionEnd);
-                        break;
-                    }
-                }
-                break;
-            case 23:
-                a92 a92Var2 = (a92) this.b;
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) this.c;
-                if (a92Var2.X == null || !tL_error2.text.equals("BOOSTS_REQUIRED")) {
-                    String str2 = tL_error2.text;
-                    if (str2.equals("REACTIONS_TOO_MANY")) {
-                        str2 = xd6.G(a92Var2.O, "ReactionMaxCountError", new Object[0]);
-                    }
-                    e31.b0(a92Var2).t(str2, null).j();
-                    break;
-                } else {
-                    n89.f(-a92Var2.T, a92Var2.Y, a92Var2.X);
-                    break;
-                }
-                break;
-            case 24:
-                y82 y82Var = (y82) this.b;
-                hm hmVar3 = (hm) this.c;
-                a92 a92Var3 = y82Var.g2;
-                SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(a92Var3.h.getText());
-                for (hm hmVar4 : (hm[]) spannableStringBuilder2.getSpans(0, spannableStringBuilder2.length(), hm.class)) {
-                    if (hmVar4 == hmVar3) {
-                        int editTextSelectionEnd2 = a92Var3.h.getEditTextSelectionEnd();
-                        int spanEnd2 = spannableStringBuilder2.getSpanEnd(hmVar4);
-                        int spanStart2 = spannableStringBuilder2.getSpanStart(hmVar4);
-                        a92Var3.h.getText().delete(spanStart2, spanEnd2);
-                        int i2 = spanEnd2 - spanStart2;
-                        x82 x82Var2 = a92Var3.h;
-                        if (spanEnd2 <= editTextSelectionEnd2) {
-                            editTextSelectionEnd2 -= i2;
-                        }
-                        x82Var2.setSelection(editTextSelectionEnd2);
-                        break;
-                    }
-                }
-                break;
-            case 25:
-                n92 n92Var = (n92) this.b;
-                TLRPC.Chat chat = (TLRPC.Chat) this.c;
-                n92Var.getClass();
-                n92Var.presentFragment(q5b.d0(chat, true));
-                break;
-            case 26:
-                ca2 ca2Var = (ca2) this.b;
-                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) this.c;
-                boolean z5 = tL_error3 == null || !tL_error3.text.equals("CHANNELS_ADMIN_PUBLIC_TOO_MUCH");
-                ca2Var.d0 = z5;
-                if (!z5 && ca2Var.getUserConfig().p() && !ca2Var.e0 && ca2Var.y != null) {
-                    ca2Var.e0 = true;
-                    ca2Var.g0();
-                    ca2Var.getConnectionsManager().sendRequest(new TLRPC.TL_channels_getAdminedPublicChannels(), new o92(ca2Var, b));
-                    break;
-                }
-                break;
-            case 27:
-                ca2 ca2Var2 = (ca2) this.b;
-                String str3 = (String) this.c;
-                TLRPC.TL_channels_checkUsername tL_channels_checkUsername = new TLRPC.TL_channels_checkUsername();
-                tL_channels_checkUsername.username = str3;
-                tL_channels_checkUsername.channel = ca2Var2.getMessagesController().h1(ca2Var2.a0);
-                ca2Var2.i0 = ca2Var2.getConnectionsManager().sendRequest(tL_channels_checkUsername, new fn0((Object) ca2Var2, (Object) str3, (Object) tL_channels_checkUsername, (byte) 18), 2);
-                break;
-            case 28:
-                ea2 ea2Var = (ea2) this.b;
-                a41 a41Var = (a41) this.c;
-                ea2Var.c.d();
-                a41Var.run();
-                break;
-            default:
-                ((va2) this.b).Y((id[]) this.c);
-                break;
-        }
     }
 }

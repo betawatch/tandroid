@@ -1,37 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class sf9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ eh9 b;
+public final class sf9 {
+    public final float a;
+    public final float b;
+    public final float c;
+    public final float d;
+    public final boolean e;
 
-    public /* synthetic */ sf9(eh9 eh9Var, byte b) {
-        this.a = b;
-        this.b = eh9Var;
+    public sf9(float f, float f2, float f3, float f4) {
+        this.a = f;
+        this.b = f2;
+        this.c = f3;
+        this.d = f4;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        eh9 eh9Var = this.b;
-        switch (b) {
-            case 0:
-                vg9 vg9Var = eh9Var.e;
-                if (vg9Var != null) {
-                    vg9Var.s(eh9Var.K);
-                    break;
-                }
-                break;
-            case 1:
-                eh9Var.e.t(ug9.a);
-                break;
-            case 2:
-                eh9Var.e.t(ug9.b);
-                break;
-            default:
-                eh9Var.e.t(ug9.c);
-                break;
-        }
+    public sf9(float f, float f2, float f3, float f4, int i) {
+        this(f, f2, f3, f4);
+        this.e = true;
     }
 }

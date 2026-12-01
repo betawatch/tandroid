@@ -1,77 +1,57 @@
 // default package
 
-import java.util.ListIterator;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class ynd extends tdc implements ListIterator {
-    public final int b;
-    public int c;
-    public final kod d;
+public abstract class ynd extends BasePendingResult {
+    public qu8 o;
+    public final boolean p;
+    public final /* synthetic */ oe9 q;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ynd(kod kodVar, int i) {
-        super((byte) 9);
-        int size = kodVar.size();
-        n9f.b(i, size);
-        this.b = size;
-        this.c = i;
-        this.d = kodVar;
+    public ynd(oe9 oe9Var, boolean z) {
+        super(null);
+        this.q = oe9Var;
+        this.p = z;
     }
 
-    public final Object a(int i) {
-        return this.d.get(i);
+    @Override // com.google.android.gms.common.api.internal.BasePendingResult
+    public final /* synthetic */ dj9 d(Status status) {
+        return new hnd(status, (byte) 1);
     }
 
-    @Override // java.util.ListIterator
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
+    public abstract void n();
 
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final boolean hasNext() {
-        return this.c < this.b;
-    }
-
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        return this.c > 0;
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final Object next() {
-        if (!hasNext()) {
-            d85.m();
-            return null;
+    public final qjd o() {
+        qu8 qu8Var = this.o;
+        if (qu8Var != null) {
+            return qu8Var;
         }
-        int i = this.c;
-        this.c = i + 1;
-        return a(i);
+        qu8 qu8Var2 = new qu8(this, (byte) 29);
+        this.o = qu8Var2;
+        return qu8Var2;
     }
 
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        if (!hasPrevious()) {
-            d85.m();
-            return null;
+    public final void p() {
+        if (!this.p) {
+            Iterator it = this.q.h.iterator();
+            if (it.hasNext()) {
+                throw sw6.l(it);
+            }
+            Iterator it2 = this.q.i.iterator();
+            while (it2.hasNext()) {
+                ((ne9) it2.next()).f();
+            }
         }
-        int i = this.c - 1;
-        this.c = i;
-        return a(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override // java.util.ListIterator
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+        try {
+            synchronized (this.q.a) {
+                n();
+            }
+        } catch (xid unused) {
+            a(new hnd(new Status(2100, null, null, null), (byte) 1));
+        }
     }
 }

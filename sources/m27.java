@@ -1,27 +1,10 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class m27 implements f27 {
-    public final un6 a;
-    public int d;
-    public boolean e;
-    public final ArrayList c = new ArrayList();
-    public final Object b = new Object();
-
-    public m27(rg0 rg0Var, boolean z) {
-        this.a = new un6(rg0Var, z);
-    }
-
-    @Override // f27
-    public final Object a() {
-        return this.b;
-    }
-
-    @Override // f27
-    public final xvb b() {
-        return this.a.o;
+public final /* synthetic */ class m27 implements wt2 {
+    @Override // wt2
+    public final bb6 run() {
+        return dr5.b;
     }
 }

@@ -1,63 +1,35 @@
 // default package
 
-import android.animation.ObjectAnimator;
-import android.graphics.drawable.AnimationDrawable;
+import android.animation.TimeInterpolator;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class wm extends hvd {
-    public final ObjectAnimator a;
-    public final boolean b;
+public final class wm implements TimeInterpolator {
+    public int[] a;
+    public int b;
+    public int c;
 
-    public wm(AnimationDrawable animationDrawable, boolean z, boolean z2) {
-        int i;
-        int numberOfFrames = animationDrawable.getNumberOfFrames() - 1;
-        if (z) {
-            i = numberOfFrames;
-            numberOfFrames = 0;
-        } else {
-            i = 0;
+    @Override // android.animation.TimeInterpolator
+    public final float getInterpolation(float f) {
+        float f2;
+        int i = (int) ((f * this.c) + 0.5f);
+        int i2 = this.b;
+        int[] iArr = this.a;
+        int i3 = 0;
+        while (true) {
+            if (i3 < i2) {
+                int i4 = iArr[i3];
+                if (i < i4) {
+                    f2 = i / this.c;
+                    break;
+                }
+                i -= i4;
+                i3++;
+            } else {
+                f2 = 0.0f;
+                break;
+            }
         }
-        xm xmVar = new xm();
-        int numberOfFrames2 = animationDrawable.getNumberOfFrames();
-        xmVar.b = numberOfFrames2;
-        int[] iArr = xmVar.a;
-        if (iArr == null || iArr.length < numberOfFrames2) {
-            iArr = new int[numberOfFrames2];
-            xmVar.a = iArr;
-        }
-        int i2 = 0;
-        for (int i3 = 0; i3 < numberOfFrames2; i3++) {
-            int duration = animationDrawable.getDuration(z ? (numberOfFrames2 - i3) - 1 : i3);
-            iArr[i3] = duration;
-            i2 += duration;
-        }
-        xmVar.c = i2;
-        ObjectAnimator ofInt = ObjectAnimator.ofInt(animationDrawable, "currentIndex", i, numberOfFrames);
-        cq2.a(ofInt, true);
-        ofInt.setDuration(xmVar.c);
-        ofInt.setInterpolator(xmVar);
-        this.b = z2;
-        this.a = ofInt;
-    }
-
-    @Override // hvd
-    public final boolean a() {
-        return this.b;
-    }
-
-    @Override // hvd
-    public final void b() {
-        this.a.reverse();
-    }
-
-    @Override // hvd
-    public final void c() {
-        this.a.start();
-    }
-
-    @Override // hvd
-    public final void d() {
-        this.a.cancel();
+        return (i3 / i2) + f2;
     }
 }

@@ -3,42 +3,42 @@
 import android.content.Context;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
 public final class c6 extends f6 {
-    public final /* synthetic */ byte d = 1;
+    public final /* synthetic */ byte d = 0;
     public final /* synthetic */ FrameLayout e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public c6(ui3 ui3Var, Context context, zi4 zi4Var) {
-        super(context, null, zi4Var);
-        this.e = ui3Var;
+    public c6(nj3 nj3Var, Context context, wj4 wj4Var) {
+        super(context, null, wj4Var);
+        this.e = nj3Var;
     }
 
-    @Override // f6, le9
-    public final void e(me9 me9Var) {
+    @Override // f6, pf9
+    public final void e(qf9 qf9Var) {
         byte b = this.d;
         FrameLayout frameLayout = this.e;
         switch (b) {
             case 0:
-                super.e(me9Var);
+                super.e(qf9Var);
                 float totalVisibility = getTotalVisibility();
-                b6 b6Var = ((x10) frameLayout).G0;
+                b6 b6Var = ((h20) frameLayout).G0;
                 if (b6Var != null) {
-                    b6Var.setTranslationY(totalVisibility * hl.M(-11.0f));
+                    b6Var.setTranslationY(totalVisibility * gl.M(-11.0f));
                     break;
                 }
                 break;
             default:
-                super.e(me9Var);
-                ((ui3) frameLayout).invalidate();
+                super.e(qf9Var);
+                ((nj3) frameLayout).invalidate();
                 break;
         }
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public c6(x10 x10Var, Context context, trb trbVar, zi4 zi4Var) {
-        super(context, trbVar, zi4Var);
-        this.e = x10Var;
+    public c6(h20 h20Var, Context context, ysb ysbVar, wj4 wj4Var) {
+        super(context, ysbVar, wj4Var);
+        this.e = h20Var;
     }
 }

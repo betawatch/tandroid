@@ -1,41 +1,40 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.os.Bundle;
+import android.os.ResultReceiver;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class q33 extends c4 {
-    public static final Parcelable.Creator<q33> CREATOR = new rid((byte) 0);
-    public final String a;
-    public final String b;
-
-    public q33(String str, String str2) {
-        this.a = str;
-        this.b = str2;
+public final class q33 {
+    public static z13 a(String str, String str2) {
+        return vu5.a(str, "CREATE_CANCELED") ? new x13(str2) : vu5.a(str, "CREATE_INTERRUPTED") ? new b23(str2) : new y13(str2, (byte) 2);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public static nx4 b(String str, String str2) {
+        if (str != null) {
+            int hashCode = str.hashCode();
+            if (hashCode != -1567968963) {
+                if (hashCode != -154594663) {
+                    if (hashCode == 1996705159 && str.equals("GET_NO_CREDENTIALS")) {
+                        return new sq7(str2);
+                    }
+                } else if (str.equals("GET_INTERRUPTED")) {
+                    return new ox4(str2);
+                }
+            } else if (str.equals("GET_CANCELED_TAG")) {
+                return new kx4(str2);
+            }
         }
-        if (!(obj instanceof q33)) {
-            return false;
-        }
-        q33 q33Var = (q33) obj;
-        return nze.a(this.a, q33Var.a) && nze.a(this.b, q33Var.b);
+        return new mx4(str2, (byte) 2);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.l(parcel, 1, this.a);
-        u2f.l(parcel, 2, this.b);
-        u2f.s(parcel, r);
+    public static void c(ResultReceiver resultReceiver, String str, String str2) {
+        resultReceiver.getClass();
+        Bundle bundle = new Bundle();
+        bundle.putBoolean("FAILURE_RESPONSE", true);
+        bundle.putString("EXCEPTION_TYPE", str);
+        bundle.putString("EXCEPTION_MESSAGE", str2);
+        resultReceiver.send(ConnectionsManager.DEFAULT_DATACENTER_ID, bundle);
     }
 }

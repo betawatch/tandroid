@@ -1,46 +1,58 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class m89 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ e c;
+public final class m89 extends hc9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ y89 b;
 
-    public /* synthetic */ m89(long j, e eVar) {
-        this.b = j;
-        this.c = eVar;
+    public /* synthetic */ m89(y89 y89Var, byte b) {
+        this.a = b;
+        this.b = y89Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // hc9
+    public final void d(Rect rect, View view, RecyclerView recyclerView, vc9 vc9Var) {
         byte b = this.a;
-        e eVar = this.c;
-        long j = this.b;
+        y89 y89Var = this.b;
         switch (b) {
             case 0:
-                eVar.presentFragment(q5b.d0(eVar.getMessagesController().M0(Long.valueOf(-j)), true));
+                super.d(rect, view, recyclerView, vc9Var);
+                if (!y89Var.n()) {
+                    int S = RecyclerView.S(view);
+                    if (S == 0) {
+                        rect.left = gl.M(6.0f);
+                    }
+                    rect.right = gl.M(4.0f);
+                    if (S == y89Var.b0.b() - 1) {
+                        if ((!y89Var.V.isEmpty() && !fg7.s1(y89Var.K).M3()) || y89Var.n()) {
+                            rect.right = gl.M(2.0f);
+                            break;
+                        } else {
+                            rect.right = gl.M(6.0f);
+                            break;
+                        }
+                    }
+                } else {
+                    rect.left = 0;
+                    rect.right = 0;
+                    break;
+                }
                 break;
             default:
-                Bundle bundle = new Bundle();
-                if (j >= 0) {
-                    bundle.putLong("user_id", j);
-                } else {
-                    bundle.putLong("chat_id", -j);
+                int S2 = RecyclerView.S(view);
+                if (S2 == 0) {
+                    rect.left = gl.M(8.0f);
                 }
-                bundle.putBoolean("my_profile", true);
-                bundle.putBoolean("open_gifts", true);
-                eVar.presentFragment(new ProfileActivity(bundle, null));
+                if (S2 == y89Var.b0.b() - 1) {
+                    rect.right = gl.M(8.0f);
+                    break;
+                }
                 break;
         }
-    }
-
-    public /* synthetic */ m89(e eVar, long j) {
-        this.c = eVar;
-        this.b = j;
     }
 }

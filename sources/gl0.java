@@ -2,77 +2,68 @@
 
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Color;
 import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.NinePatchDrawable;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class gl0 extends yxd {
-    public NinePatchDrawable d;
-    public long e;
-    public final /* synthetic */ jl0 g;
-    public final oib a = new oib();
-    public final Paint b = new Paint(1);
-    public final Rect c = new Rect();
-    public final Bitmap[] f = new Bitmap[1];
+public final class gl0 implements Runnable {
+    public boolean a;
+    public int b;
+    public int c;
+    public final /* synthetic */ hl0 d;
 
-    public gl0(jl0 jl0Var) {
-        this.g = jl0Var;
+    public gl0(hl0 hl0Var) {
+        this.d = hl0Var;
     }
 
-    @Override // yxd
-    public final void b(Canvas canvas, e15 e15Var) {
-        e15 w = jl0.w(e15Var);
-        jl0 jl0Var = this.g;
-        c(canvas, fn2.k(jl0Var.y, (Color.alpha(jl0Var.y) == 255 || !(w instanceof g15)) ? 0 : ((g15) w).b));
-    }
-
-    public final void c(Canvas canvas, int i) {
-        jl0 jl0Var = this.g;
-        il0 il0Var = jl0Var.S;
-        if (Color.alpha(i) == 0 && Color.alpha(jl0Var.x) == 0) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        Bitmap bitmap;
+        hl0 hl0Var = this.d;
+        Paint paint = hl0Var.w;
+        if (hl0Var.f == null) {
+            hl0Var.f = new Bitmap[2];
+            hl0Var.i = new Canvas[2];
         }
-        if (il0Var.e()) {
-            float f = jl0Var.c / 255.0f;
-            int p1 = xrb.p1(f, i);
-            Paint paint = this.b;
-            paint.setColor(p1);
-            int p12 = xrb.p1(f * jl0Var.X, jl0Var.x);
-            if (Color.alpha(p12) != 0) {
-                paint.setShadowLayer(jl0Var.V, 0.0f, jl0Var.W, p12);
-            } else {
-                paint.clearShadowLayer();
+        int i = (int) (this.b / 15.0f);
+        int i2 = 0;
+        while (i2 < 2) {
+            int i3 = (int) ((i2 == 0 ? hl0Var.s : this.c) / 15.0f);
+            Bitmap bitmap2 = hl0Var.f[i2];
+            if (bitmap2 != null && ((bitmap2.getHeight() != i3 || hl0Var.f[i2].getWidth() != i) && (bitmap = hl0Var.f[i2]) != null)) {
+                bitmap.recycle();
+                hl0Var.f[i2] = null;
             }
-            canvas.drawPath(il0Var.k, paint);
-            return;
+            System.currentTimeMillis();
+            Bitmap[] bitmapArr = hl0Var.f;
+            if (bitmapArr[i2] == null) {
+                try {
+                    bitmapArr[i2] = Bitmap.createBitmap(i, i3, Bitmap.Config.ARGB_8888);
+                    hl0Var.i[i2] = new Canvas(hl0Var.f[i2]);
+                    hl0Var.i[i2].scale(i / hl0Var.e[i2].getWidth(), i3 / hl0Var.e[i2].getHeight());
+                } catch (Throwable th) {
+                    ae4.g(th, true);
+                }
+            }
+            Bitmap[] bitmapArr2 = hl0Var.f;
+            if (i2 == 1) {
+                bitmapArr2[i2].eraseColor(ctb.v0(ctb.d6, hl0Var.y));
+            } else {
+                bitmapArr2[i2].eraseColor(0);
+            }
+            paint.setAlpha(nr7.d4);
+            Utilities.stackBlurBitmap(hl0Var.e[i2], 15);
+            Canvas canvas = hl0Var.i[i2];
+            if (canvas != null) {
+                canvas.drawBitmap(hl0Var.e[i2], 0.0f, 0.0f, paint);
+            }
+            if (this.a) {
+                return;
+            } else {
+                i2++;
+            }
         }
-        oib oibVar = this.a;
-        oibVar.a = 0L;
-        oibVar.b = false;
-        oibVar.a(i);
-        oibVar.a(jl0Var.x);
-        for (float f2 : il0Var.b) {
-            oibVar.c(f2);
-        }
-        oibVar.c(jl0Var.V);
-        oibVar.c(0.0f);
-        oibVar.c(jl0Var.W);
-        long j = oibVar.b ? -1L : oibVar.a;
-        NinePatchDrawable ninePatchDrawable = this.d;
-        Rect rect = this.c;
-        if (ninePatchDrawable == null || this.e != j) {
-            this.e = j;
-            NinePatchDrawable b = eze.b(this.f, i, il0Var.b, jl0Var.V, jl0Var.x, jl0Var.W, Color.alpha(i) == 255 ? i : 1);
-            this.d = b;
-            b.getPadding(rect);
-        }
-        NinePatchDrawable ninePatchDrawable2 = this.d;
-        Rect rect2 = il0Var.m;
-        ninePatchDrawable2.setBounds(rect2.left - rect.left, rect2.top - rect.top, rect2.right + rect.right, rect2.bottom + rect.bottom);
-        ninePatchDrawable2.setAlpha(jl0Var.c);
-        ninePatchDrawable2.draw(canvas);
+        gl.d3(new rz(this, (byte) 12));
     }
 }

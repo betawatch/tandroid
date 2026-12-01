@@ -1,48 +1,36 @@
 // default package
 
-import android.os.SystemClock;
-import org.webrtc.VideoFrame;
-import org.webrtc.VideoSink;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class xu9 {
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public boolean g;
+    public boolean h;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class xu9 implements VideoSink {
-    public volatile uh8 a;
-    public volatile jqc b;
-    public volatile int c;
-    public volatile int d;
-    public volatile long e;
-    public final j99 f = new j99(this, 23);
-    public final /* synthetic */ av9 h;
-
-    public xu9(av9 av9Var) {
-        this.h = av9Var;
-    }
-
-    public final boolean a(long j) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        return this.e < j ? elapsedRealtime - j < 700 : elapsedRealtime - this.e < 5000;
-    }
-
-    @Override // org.webrtc.VideoSink
-    public final void onFrame(VideoFrame videoFrame) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        boolean z = elapsedRealtime - this.e > 5000;
-        this.e = elapsedRealtime;
-        int rotatedWidth = videoFrame.getRotatedWidth();
-        int rotatedHeight = videoFrame.getRotatedHeight();
-        if (rotatedWidth != this.c || rotatedHeight != this.d || z) {
-            this.c = rotatedWidth;
-            this.d = rotatedHeight;
-            hl.d3(this.f);
+    public final void a(int i, int i2) {
+        this.c = i;
+        this.d = i2;
+        this.h = true;
+        if (this.g) {
+            if (i2 != Integer.MIN_VALUE) {
+                this.a = i2;
+            }
+            if (i != Integer.MIN_VALUE) {
+                this.b = i;
+                return;
+            }
+            return;
         }
-        uh8 uh8Var = this.a;
-        jqc jqcVar = this.b;
-        if (uh8Var != null) {
-            uh8Var.onFrame(videoFrame);
+        if (i != Integer.MIN_VALUE) {
+            this.a = i;
         }
-        if (jqcVar != null) {
-            jqcVar.onFrame(videoFrame);
+        if (i2 != Integer.MIN_VALUE) {
+            this.b = i2;
         }
     }
 }

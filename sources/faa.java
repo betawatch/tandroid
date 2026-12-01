@@ -1,0 +1,32 @@
+// default package
+
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class faa implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nca b;
+    public final /* synthetic */ TLRPC.Updates c;
+
+    public /* synthetic */ faa(nca ncaVar, TLRPC.Updates updates, byte b) {
+        this.a = b;
+        this.b = ncaVar;
+        this.c = updates;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLRPC.Updates updates = this.c;
+        nca ncaVar = this.b;
+        switch (b) {
+            case 0:
+                ncaVar.getMessagesController().Y3(updates, false);
+                break;
+            default:
+                ncaVar.getMessagesController().Y3(updates, false);
+                break;
+        }
+    }
+}

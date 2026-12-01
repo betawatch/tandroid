@@ -1,39 +1,59 @@
 // default package
 
+import android.graphics.drawable.Drawable;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class ff8 extends xl4 {
-    public final /* synthetic */ bj4 e;
-    public final /* synthetic */ PhotoViewer f;
+public final class ff8 implements sc8 {
+    public final /* synthetic */ PhotoViewer a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ff8(PhotoViewer photoViewer, bj4 bj4Var) {
-        super(false);
-        this.f = photoViewer;
-        this.e = bj4Var;
+    public /* synthetic */ ff8(PhotoViewer photoViewer) {
+        this.a = photoViewer;
     }
 
-    @Override // k2a
-    public final CharSequence d() {
-        PhotoViewer photoViewer = this.f;
-        int[] iArr = photoViewer.m3;
-        String str = xd6.G(iArr[0], "Minutes", new Object[0]) + ' ' + xd6.G(iArr[1], "Seconds", new Object[0]);
-        int[] iArr2 = photoViewer.n3;
-        return xd6.a0("AccDescrPlayerDuration", null, 2131754801, str, xd6.G(iArr2[0], "Minutes", new Object[0]) + ' ' + xd6.G(iArr2[1], "Seconds", new Object[0]));
+    public final void a() {
+        rcb rcbVar;
+        Drawable[] drawableArr = PhotoViewer.e9;
+        PhotoViewer photoViewer = this.a;
+        if (photoViewer.p7 == null) {
+            return;
+        }
+        pkc pkcVar = photoViewer.l7;
+        boolean z = false;
+        boolean z2 = (pkcVar == null || (rcbVar = pkcVar.b) == null || rcbVar.f == null) ? false : true;
+        if (z2 && pkcVar.d) {
+            z = true;
+        }
+        photoViewer.p0.Q(nr7.J1, z2);
+        photoViewer.q7.a(z, true);
+        photoViewer.p7.setSubtext(ve6.M0(z ? 2131743233 : 2131743234, null));
     }
 
-    @Override // xl4
-    public final float k() {
-        return this.f.q3.c();
+    public final void b(boolean z) {
+        boolean z2 = !z;
+        Drawable[] drawableArr = PhotoViewer.e9;
+        PhotoViewer photoViewer = this.a;
+        if (photoViewer.W0.isClickable() != z2) {
+            photoViewer.W0.setClickable(z2);
+            photoViewer.W0.setVisibility(0);
+            photoViewer.W0.clearAnimation();
+            photoViewer.W0.animate().alpha(!z ? 1.0f : 0.0f).setInterpolator(q53.f).setDuration(150L).withEndAction(new a88((byte) 1, (Object) photoViewer, z2));
+        }
     }
 
-    @Override // xl4
-    public final void l(float f) {
-        this.e.g(f);
-        PhotoViewer photoViewer = this.f;
-        photoViewer.q3.h(false, f);
-        photoViewer.r3.invalidate();
+    public final void c() {
+        PhotoViewer photoViewer = this.a;
+        okc okcVar = photoViewer.G2;
+        if (okcVar == null) {
+            return;
+        }
+        okcVar.o0((long) (okcVar.U() * photoViewer.C8));
+        photoViewer.G2.f0();
+        photoViewer.Y7.setProgress(photoViewer.C8);
+        photoViewer.m();
+        a78 a78Var = new a78(this, (byte) 17);
+        photoViewer.I2 = a78Var;
+        gl.e3(a78Var, 860L);
     }
 }

@@ -1,37 +1,32 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.view.View;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class m62 implements w42, fd {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ngc b;
+public final class m62 extends c86 {
+    public final /* synthetic */ lr0 r;
 
-    public /* synthetic */ m62(ngc ngcVar, byte b) {
-        this.a = b;
-        this.b = ngcVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public m62(lr0 lr0Var, Context context) {
+        super(context);
+        this.r = lr0Var;
     }
 
-    @Override // w42
-    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
-        this.b.a(new rk8(messageMedia));
+    @Override // c86
+    public final int k(int i, View view) {
+        int topScrollOffset;
+        int k = super.k(i, view);
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) this.r.R;
+        int paddingTop = chatAttachAlertPhotoLayout.Q.getPaddingTop();
+        topScrollOffset = chatAttachAlertPhotoLayout.getTopScrollOffset();
+        return k - (paddingTop - topScrollOffset);
     }
 
-    @Override // fd
-    public final void u(id idVar, int i) {
-        byte b = this.a;
-        ngc ngcVar = this.b;
-        switch (b) {
-            case 1:
-                if (ngcVar != null) {
-                    ngcVar.a(Boolean.FALSE);
-                    break;
-                }
-                break;
-            default:
-                ngcVar.a(idVar.g(i, true, true));
-                break;
-        }
+    @Override // c86
+    public final int m(int i) {
+        return super.m(i) << 1;
     }
 }

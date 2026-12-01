@@ -1,69 +1,21 @@
 // default package
 
-import android.graphics.RectF;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
+import android.graphics.Bitmap;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class hf2 implements RequestDelegate {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class hf2 extends svb {
+    public final /* synthetic */ byte m2;
 
-    public /* synthetic */ hf2(byte b) {
-        this.a = b;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ hf2(Object obj, Bitmap bitmap, boolean z, byte b) {
+        super(obj, bitmap, z);
+        this.m2 = b;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = 1;
-        switch (this.a) {
-            case 0:
-                break;
-            case 1:
-                hl.d3(new kc((byte) 10));
-                break;
-            case 2:
-                hl.d3(new vi1(tL_error, b));
-                break;
-            case 3:
-                hl.d3(new ma7(tLObject, b));
-                break;
-            case 4:
-                RectF rectF = ProfileActivity.Z6;
-                break;
-            case 5:
-                hl.d3(new kc((byte) 10));
-                break;
-            case 6:
-                hl.d3(new kc((byte) 10));
-                break;
-            case 7:
-                hl.d3(new kc((byte) 10));
-                break;
-            case 8:
-                hl.d3(new kc((byte) 10));
-                break;
-            case 9:
-                hl.d3(new kc((byte) 10));
-                break;
-            case 10:
-                hl.d3(new kc((byte) 10));
-                break;
-            case 11:
-                hl.d3(new kc((byte) 10));
-                break;
-            case 12:
-                VoIPService.lambda$createGroupInstance$71(tLObject, tL_error);
-                break;
-            default:
-                VoIPService.lambda$callFailed$111(tLObject, tL_error);
-                break;
-        }
-    }
-
-    private final void a(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // svb
+    public final boolean V0() {
+        byte b = this.m2;
+        return true;
     }
 }

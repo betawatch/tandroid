@@ -1,35 +1,65 @@
 // default package
 
-import java.util.Comparator;
-import org.telegram.ui.Dictation.DictationAsr;
+import android.view.View;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class qm3 implements Comparator {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ float[] b;
+public final /* synthetic */ class qm3 implements wm3, jb9 {
+    public final /* synthetic */ ym3 a;
 
-    public /* synthetic */ qm3(float[] fArr, byte b) {
-        this.a = b;
-        this.b = fArr;
+    public /* synthetic */ qm3(ym3 ym3Var) {
+        this.a = ym3Var;
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        byte b = this.a;
-        float[] fArr = this.b;
-        Integer num = (Integer) obj;
-        Integer num2 = (Integer) obj2;
-        switch (b) {
-            case 0:
-                an3[] an3VarArr = DictationAsr.a;
-                break;
-            case 3:
-                float f = fArr[num.intValue()];
-                float log = f > 0.0f ? (float) Math.log(f) : 0.0f;
-                float f2 = fArr[num2.intValue()];
-                break;
+    @Override // wm3
+    public final void a(gl6 gl6Var, ArrayList arrayList) {
+        ym3 ym3Var = this.a;
+        int i = ym3Var.t0;
+        ym3Var.u0 = arrayList;
+        ym3Var.y0 = gl6Var;
+        for (int i2 = 0; i2 < ym3Var.u0.size(); i2++) {
+            xm3 xm3Var = (xm3) ym3Var.u0.get(i2);
+            TLObject tLObject = xm3Var.a;
+            if (tLObject instanceof TLRPC.User) {
+                fg7.s1(i).i4((TLRPC.User) xm3Var.a, true, false);
+            } else if (tLObject instanceof TLRPC.Chat) {
+                fg7.s1(i).a4((TLRPC.Chat) xm3Var.a, true);
+            } else if (tLObject instanceof TLRPC.EncryptedChat) {
+                fg7.s1(i).f4((TLRPC.EncryptedChat) xm3Var.a, true);
+            }
         }
-        return Float.compare(fArr[(num.intValue() * 3) + 2], fArr[(num2.intValue() * 3) + 2]);
+        ym3Var.G(null);
+        ym3Var.f();
+    }
+
+    @Override // jb9
+    public final boolean c(int i, View view) {
+        TLRPC.User X1;
+        hk3 hk3Var = this.a.V;
+        if (hk3Var != null) {
+            Long l = (Long) view.getTag();
+            long longValue = l.longValue();
+            yk3 yk3Var = hk3Var.a;
+            if (yk3Var.getParentActivity() != null && (X1 = yk3Var.getMessagesController().X1(l)) != null) {
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(yk3Var.getParentActivity());
+                String M0 = ve6.M0(2131752191, null);
+                hd hdVar = alertDialog$Builder.a;
+                hdVar.S = M0;
+                hdVar.U = gl.T2(ve6.a0("ChatHintsDeleteAlert", null, 2131752192, pw2.m(0, X1.first_name, X1.last_name)));
+                alertDialog$Builder.j(ve6.M0(2131744504, null), new u02((Object) hk3Var, longValue, (byte) 2));
+                alertDialog$Builder.g(ve6.M0(2131752562, null), null);
+                yk3Var.showDialog(hdVar);
+                TextView textView = (TextView) hdVar.c(-1);
+                if (textView != null) {
+                    aub.X(textView, ctb.q7, yk3Var.getResourceProvider());
+                }
+            }
+        }
+        return true;
     }
 }

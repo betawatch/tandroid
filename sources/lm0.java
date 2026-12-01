@@ -1,94 +1,83 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableString;
-import android.text.TextPaint;
-import android.text.style.ReplacementSpan;
-import android.util.Pair;
-import org.telegram.messenger.beta.R;
+import android.os.Bundle;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PrivacyControlActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class lm0 extends ReplacementSpan {
-    public final Drawable a;
-    public final Drawable b;
-    public boolean c;
-    public boolean d;
-    public final hn e;
-    public final TextPaint f;
-    public final int h;
+public final /* synthetic */ class lm0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ long c;
 
-    public lm0(fc2 fc2Var, TextPaint textPaint, int i) {
-        this.f = textPaint;
-        hn hnVar = new hn(false, false, true);
-        this.e = hnVar;
-        hnVar.n(0.3f, 250L, v43.h);
-        hnVar.setCallback(fc2Var);
-        hnVar.w(hl.M(11.5f));
-        hnVar.x(hl.o());
-        hnVar.t("", true, true);
-        hnVar.b = 17;
-        Drawable mutate = fc2Var.getContext().getDrawable(R.drawable.mini_boost_profile_badge).mutate();
-        this.a = mutate;
-        Drawable mutate2 = fc2Var.getContext().getDrawable(R.drawable.mini_boost_profile_badge2).mutate();
-        this.b = mutate2;
-        mutate.setBounds(0, 0, mutate.getIntrinsicWidth(), mutate.getIntrinsicHeight());
-        mutate2.setBounds(0, 0, mutate2.getIntrinsicWidth(), mutate2.getIntrinsicHeight());
-        this.h = i;
-        hnVar.t(i > 1 ? String.valueOf(i) : "", false, true);
+    public /* synthetic */ lm0(int i, long j, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = j;
     }
 
-    public static Pair a(fc2 fc2Var, TextPaint textPaint, int i) {
-        SpannableString spannableString = new SpannableString("d");
-        lm0 lm0Var = new lm0(fc2Var, textPaint, i);
-        spannableString.setSpan(lm0Var, 0, 1, 33);
-        return new Pair(spannableString, lm0Var);
-    }
-
-    public final int b() {
-        return (int) (this.e.e() + hl.M((this.d ? 8 : 0) + 16));
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        TextPaint textPaint = this.f;
-        int color = textPaint.getColor();
-        hn hnVar = this.e;
-        TextPaint textPaint2 = hnVar.a;
-        TextPaint textPaint3 = hnVar.a;
-        int color2 = textPaint2.getColor();
-        Drawable drawable = this.b;
-        Drawable drawable2 = this.a;
-        if (color != color2) {
-            hnVar.u(textPaint.getColor());
-            int color3 = textPaint3.getColor();
-            PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-            drawable2.setColorFilter(new PorterDuffColorFilter(color3, mode));
-            drawable.setColorFilter(new PorterDuffColorFilter(textPaint3.getColor(), mode));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        long j = this.c;
+        int i = this.b;
+        switch (b) {
+            case 0:
+                e S = LaunchActivity.S();
+                if (S != null) {
+                    S.presentFragment(ov1.ea(i, j));
+                    break;
+                }
+                break;
+            case 1:
+                nca.B(i).q0(lca.b("/privacy", this.c, null, null, null, false, null, null, null, true, 0, 0, null, false));
+                break;
+            case 2:
+                try {
+                    SQLitePreparedStatement executeFast = vi7.a0(i).b.executeFast("REPLACE INTO search_recent VALUES(?, ?)");
+                    executeFast.requery();
+                    executeFast.bindLong(1, j);
+                    executeFast.bindInteger(2, (int) (System.currentTimeMillis() / 1000));
+                    executeFast.step();
+                    executeFast.dispose();
+                    break;
+                } catch (Exception e) {
+                    ae4.g(e, true);
+                    return;
+                }
+            default:
+                e S2 = LaunchActivity.S();
+                if (S2 != null) {
+                    if (j < 0) {
+                        long j2 = -j;
+                        if (!ae2.V(fg7.s1(i).M0(Long.valueOf(j2)))) {
+                            Bundle bundle = new Bundle();
+                            bundle.putLong("chat_id", j2);
+                            bundle.putInt(TeXSymbolParser.TYPE_ATTR, 3);
+                            eh2 eh2Var = new eh2(bundle);
+                            eh2Var.A0(fg7.s1(i).N0(j2));
+                            S2.presentFragment(eh2Var);
+                            break;
+                        } else {
+                            S2.presentFragment(new yn8(j2));
+                            break;
+                        }
+                    } else {
+                        S2.presentFragment(new PrivacyControlActivity(10, false));
+                        break;
+                    }
+                }
+                break;
         }
-        canvas.save();
-        canvas.translate(f + ((!this.d || this.c) ? 0 : hl.M(8.0f)), -hl.M(0.2f));
-        if (this.h == 1) {
-            canvas.translate(hl.M(1.5f), 0.0f);
-            drawable2.draw(canvas);
-        } else {
-            drawable.draw(canvas);
-        }
-        canvas.translate(hl.M(16.0f), 0.0f);
-        Rect rect = hl.Q;
-        rect.set(0, 0, (int) hnVar.c(), (int) hnVar.e);
-        hnVar.setBounds(rect);
-        hnVar.draw(canvas);
-        canvas.restore();
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return b();
+    public /* synthetic */ lm0(long j, int i, byte b) {
+        this.a = b;
+        this.c = j;
+        this.b = i;
     }
 }

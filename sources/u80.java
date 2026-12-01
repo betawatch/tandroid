@@ -1,32 +1,29 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class u80 {
-    public w80 a;
-    public List b;
-    public List c;
-    public Boolean d;
-    public b03 e;
-    public List f;
-    public int g;
-    public byte h;
+public final class u80 extends k03 {
+    public final v80 a;
 
-    public final v80 a() {
-        w80 w80Var;
-        if (this.h == 1 && (w80Var = this.a) != null) {
-            return new v80(w80Var, this.b, this.c, this.d, this.e, this.f, this.g);
+    public u80(v80 v80Var) {
+        this.a = v80Var;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        StringBuilder sb = new StringBuilder();
-        if (this.a == null) {
-            sb.append(" execution");
+        if (!(obj instanceof k03)) {
+            return false;
         }
-        if ((this.h & 1) == 0) {
-            sb.append(" uiOrientation");
-        }
-        llb.g(ls2.n("Missing required properties:", sb));
-        return null;
+        return this.a.equals(((u80) ((k03) obj)).a);
+    }
+
+    public final int hashCode() {
+        return 1000003 ^ this.a.hashCode();
+    }
+
+    public final String toString() {
+        return "ProfilingManagerInfo{profilingTrigger=" + this.a + "}";
     }
 }

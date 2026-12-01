@@ -1,48 +1,43 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Arrays;
+import android.util.Log;
+import java.util.concurrent.CancellationException;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.FutureTask;
+import java.util.concurrent.atomic.AtomicBoolean;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class gk7 extends mw5 {
-    public final long e;
-    public final ArrayList f;
-    public final ArrayList g;
+public final class gk7 extends FutureTask {
+    public final /* synthetic */ mx a;
 
-    public gk7(int i, long j) {
-        super(i, (byte) 1);
-        this.e = j;
-        this.f = new ArrayList();
-        this.g = new ArrayList();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gk7(mx mxVar, fk7 fk7Var) {
+        super(fk7Var);
+        this.a = mxVar;
     }
 
-    @Override // mw5
-    public final String toString() {
-        return mw5.e(this.b) + " leaves: " + Arrays.toString(this.f.toArray()) + " containers: " + Arrays.toString(this.g.toArray());
-    }
-
-    public final gk7 u(int i) {
-        ArrayList arrayList = this.g;
-        int size = arrayList.size();
-        for (int i2 = 0; i2 < size; i2++) {
-            gk7 gk7Var = (gk7) arrayList.get(i2);
-            if (gk7Var.b == i) {
-                return gk7Var;
+    @Override // java.util.concurrent.FutureTask
+    public final void done() {
+        mx mxVar = this.a;
+        AtomicBoolean atomicBoolean = mxVar.d;
+        try {
+            Object obj = get();
+            if (atomicBoolean.get()) {
+                return;
             }
-        }
-        return null;
-    }
-
-    public final hk7 v(int i) {
-        ArrayList arrayList = this.f;
-        int size = arrayList.size();
-        for (int i2 = 0; i2 < size; i2++) {
-            hk7 hk7Var = (hk7) arrayList.get(i2);
-            if (hk7Var.b == i) {
-                return hk7Var;
+            mxVar.b(obj);
+        } catch (InterruptedException e) {
+            Log.w("AsyncTask", e);
+        } catch (CancellationException unused) {
+            if (atomicBoolean.get()) {
+                return;
             }
+            mxVar.b(null);
+        } catch (ExecutionException e2) {
+            kic.g("An error occurred while executing doInBackground()", e2.getCause());
+        } catch (Throwable th) {
+            kic.g("An error occurred while executing doInBackground()", th);
         }
-        return null;
     }
 }

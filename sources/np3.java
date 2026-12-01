@@ -1,86 +1,80 @@
 // default package
 
-import java.util.concurrent.CancellationException;
+import android.graphics.LinearGradient;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import android.text.style.UpdateAppearance;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public abstract class np3 extends snb {
-    public int c;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final class np3 extends CharacterStyle implements UpdateAppearance {
+    public final /* synthetic */ byte a;
+    public final Object b;
 
-    public np3(int i) {
-        super(0L, false);
-        this.c = i;
+    public /* synthetic */ np3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public abstract kx2 d();
-
-    public Throwable f(Object obj) {
-        iq2 iq2Var = obj instanceof iq2 ? (iq2) obj : null;
-        if (iq2Var != null) {
-            return iq2Var.a;
-        }
-        return null;
-    }
-
-    public final void h(Throwable th) {
-        tie.a(d().getContext(), new jy2("Fatal exception in coroutines machinery for " + this + ". Please read KDoc to 'handleFatalException' method and report this incident to maintainers", th));
-    }
-
-    public abstract Object i();
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        try {
-            kx2 d = d();
-            d.getClass();
-            lp3 lp3Var = (lp3) d;
-            lx2 lx2Var = lp3Var.e;
-            Object obj = lp3Var.h;
-            xx2 context = lx2Var.getContext();
-            Object c = smd.c(context, obj);
-            ix5 ix5Var = null;
-            wcc c2 = c != smd.a ? iie.c(lx2Var, context, c) : null;
-            try {
-                xx2 context2 = lx2Var.getContext();
-                Object i = i();
-                Throwable f = f(i);
-                if (f == null) {
-                    int i2 = this.c;
-                    boolean z = true;
-                    if (i2 != 1 && i2 != 2) {
-                        z = false;
-                    }
-                    if (z) {
-                        ix5Var = (ix5) context2.get(sh5.c);
-                    }
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        float A;
+        float A2;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                op3 op3Var = (op3) obj;
+                LinearGradient linearGradient = op3Var.k;
+                if (linearGradient != null && op3Var.m > 0.0f) {
+                    textPaint.setShader(linearGradient);
+                    textPaint.setColor(-1);
+                    break;
                 }
-                if (ix5Var != null && !ix5Var.isActive()) {
-                    CancellationException cancellationException = ix5Var.getCancellationException();
-                    c(cancellationException);
-                    lx2Var.resumeWith(e2f.a(cancellationException));
-                } else if (f != null) {
-                    lx2Var.resumeWith(new xh9(f));
+                break;
+            case 1:
+                psc pscVar = (psc) obj;
+                float f = (rsc.P3 - pscVar.c) / 360.0f;
+                if (f <= 0.0f) {
+                    A = pscVar.d;
+                } else if (f >= 1.0f) {
+                    A = 1.0f;
                 } else {
-                    lx2Var.resumeWith(g(i));
+                    float f2 = pscVar.d;
+                    A = of4.A(1.0f, (float) Math.pow(1.0f - f, 3.0d), 1.0f - f2, f2);
                 }
-                if (c2 == null || c2.S()) {
-                    smd.a(context, c);
+                float max = Math.max(0.0f, Math.min(1.0f, (((rsc.P3 - pscVar.c) / 1500.0f) - 0.2f) / 0.8f));
+                float B = nsb.B(max, 2.0f, 3.0f, max * max);
+                int alpha = textPaint.getAlpha();
+                textPaint.setColor(yn2.f(B, rsc.Q3, rsc.R3));
+                textPaint.setAlpha((int) (alpha * A));
+                float f3 = rsc.S3;
+                if (f3 > 0.0f && B < 1.0f) {
+                    textPaint.setShadowLayer(f3, 0.0f, 0.0f, ctb.p1((1.0f - B) * 0.55f * A, rsc.Q3));
+                    break;
                 }
-            } catch (Throwable th) {
-                if (c2 == null || c2.S()) {
-                    smd.a(context, c);
+                break;
+            default:
+                btc btcVar = (btc) obj;
+                float f4 = (ctc.c2 - btcVar.c) / 360.0f;
+                if (f4 <= 0.0f) {
+                    A2 = btcVar.d;
+                } else if (f4 >= 1.0f) {
+                    A2 = 1.0f;
+                } else {
+                    float f5 = btcVar.d;
+                    A2 = of4.A(1.0f, (float) Math.pow(1.0f - f4, 3.0d), 1.0f - f5, f5);
                 }
-                throw th;
-            }
-        } catch (Throwable th2) {
-            h(th2);
+                float b2 = ctc.b((((ctc.c2 - btcVar.c) / 1900.0f) - 0.2f) / 0.8f);
+                float B2 = nsb.B(b2, 2.0f, 3.0f, b2 * b2);
+                int alpha2 = textPaint.getAlpha();
+                textPaint.setColor(yn2.f(B2, ctc.Y1, ctc.Z1));
+                textPaint.setAlpha((int) (alpha2 * A2));
+                if (B2 < 1.0f) {
+                    textPaint.setShadowLayer(ctc.a2, 0.0f, 0.0f, ctb.p1((1.0f - B2) * 0.55f * A2, ctc.Y1));
+                    break;
+                }
+                break;
         }
-    }
-
-    public void c(CancellationException cancellationException) {
-    }
-
-    public Object g(Object obj) {
-        return obj;
     }
 }

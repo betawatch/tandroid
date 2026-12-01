@@ -1,38 +1,54 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.RectF;
+import android.graphics.Paint;
+import android.text.TextPaint;
 import android.view.View;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
 public final class xrc extends View {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zrc b;
+    public final TextPaint a;
+    public final Paint b;
+    public final float c;
+    public final String d;
+    public volatile Bitmap e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ xrc(zrc zrcVar, Context context, byte b) {
+    public xrc(Context context, String str) {
         super(context);
-        this.a = b;
-        this.b = zrcVar;
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        this.b = new Paint(1);
+        textPaint.setTextAlign(Paint.Align.CENTER);
+        textPaint.setTextSize(gl.M(13.0f));
+        textPaint.setColor(-1);
+        textPaint.setTypeface(gl.o());
+        this.c = textPaint.measureText(str);
+        this.d = str;
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
-        byte b = this.a;
-        zrc zrcVar = this.b;
-        switch (b) {
-            case 0:
-                RectF rectF = hl.P;
-                rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-                zrcVar.j(canvas, rectF, zrcVar.h0 ? -1 : zrcVar.i0, 1.0f);
-                break;
-            default:
-                RectF rectF2 = hl.P;
-                rectF2.set(0.0f, 0.0f, getWidth(), getHeight());
-                zrcVar.e(canvas, rectF2, zrcVar.h0 ? -1 : zrcVar.i0, 1.0f);
-                break;
+        super.onDraw(canvas);
+        if (this.e != null) {
+            canvas.drawBitmap(this.e, 0.0f, 0.0f, this.b);
         }
+    }
+
+    @Override // android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        if (z) {
+            Utilities.e.c(new kpc(this, (byte) 10));
+        }
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(getPaddingRight() + getPaddingLeft() + ((int) this.c), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_30));
     }
 }

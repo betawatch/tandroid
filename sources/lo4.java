@@ -1,229 +1,446 @@
 // default package
 
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.graphics.Point;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.text.TextUtils;
+import android.util.Property;
+import android.util.Size;
+import android.view.Menu;
+import android.view.MenuItem;
+import android.view.SubMenu;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ArrayAdapter;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.ListAdapter;
+import android.widget.PopupWindow;
+import android.widget.RelativeLayout;
+import android.widget.Space;
+import android.widget.TextView;
+import j$.util.Objects;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.List;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_chatlists;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.CheckBoxBase;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class lo4 extends qa9 {
-    public final /* synthetic */ so4 c;
+public final class lo4 {
+    public static final yn4 p = new yn4();
+    public static final List q;
+    public static final List r;
+    public final View a;
+    public final jo4 b;
+    public Menu e;
+    public final int i;
+    public Runnable j;
+    public ig0 k;
+    public final ysb n;
+    public final wl0 o;
+    public final Rect c = new Rect();
+    public final Rect d = new Rect();
+    public ArrayList f = new ArrayList();
+    public MenuItem.OnMenuItemClickListener g = p;
+    public boolean h = true;
+    public final il0 l = new il0(this);
+    public final i13 m = new i13(18);
 
-    public lo4(so4 so4Var) {
-        this.c = so4Var;
+    static {
+        Integer valueOf = Integer.valueOf(R.id.menu_regular);
+        Integer valueOf2 = Integer.valueOf(R.id.menu_bold);
+        Integer valueOf3 = Integer.valueOf(R.id.menu_italic);
+        Integer valueOf4 = Integer.valueOf(R.id.menu_strike);
+        Integer valueOf5 = Integer.valueOf(R.id.menu_mono);
+        Integer valueOf6 = Integer.valueOf(R.id.menu_underline);
+        Integer valueOf7 = Integer.valueOf(R.id.menu_spoiler);
+        Integer valueOf8 = Integer.valueOf(R.id.menu_link);
+        Integer valueOf9 = Integer.valueOf(R.id.menu_quote);
+        q = Arrays.asList(valueOf, valueOf2, valueOf3, valueOf4, valueOf5, valueOf6, valueOf7, valueOf8, valueOf9, Integer.valueOf(R.id.menu_date));
+        r = Arrays.asList(valueOf2, valueOf3, valueOf4, valueOf8, valueOf5, valueOf6, valueOf7, valueOf9);
     }
 
-    @Override // qa9
-    public final boolean D(ub9 ub9Var) {
-        if (ub9Var.f != 2) {
-            return false;
-        }
-        int b = ub9Var.b();
-        so4 so4Var = this.c;
-        return b >= so4Var.m2 && ub9Var.b() <= so4Var.n2;
+    public lo4(Context context, View view, int i, ysb ysbVar, wl0 wl0Var) {
+        this.a = view;
+        this.i = i;
+        this.o = wl0Var;
+        this.n = ysbVar;
+        this.b = new jo4(this, context, view);
     }
 
-    @Override // xa9
-    public final int b() {
-        return this.c.j2;
+    public static AnimatorSet a(RelativeLayout relativeLayout, int i, AnimatorListenerAdapter animatorListenerAdapter) {
+        AnimatorSet animatorSet = new AnimatorSet();
+        animatorSet.playTogether(ObjectAnimator.ofFloat(relativeLayout, (Property<RelativeLayout, Float>) View.ALPHA, 1.0f, 0.0f).setDuration(100L));
+        animatorSet.setStartDelay(i);
+        animatorSet.addListener(animatorListenerAdapter);
+        return animatorSet;
     }
 
-    @Override // xa9
-    public final int d(int i) {
-        if (i == 0) {
-            return 0;
-        }
-        so4 so4Var = this.c;
-        if (i == so4Var.k2 || i == so4Var.o2 || i == so4Var.s2) {
-            return 1;
-        }
-        return (i == so4Var.l2 || i == so4Var.p2) ? 3 : 2;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:19:0x009f  */
-    /* JADX WARN: Removed duplicated region for block: B:32:0x00f4  */
-    /* JADX WARN: Removed duplicated region for block: B:35:0x00ff  */
-    /* JADX WARN: Removed duplicated region for block: B:39:0x00f7  */
-    @Override // xa9
+    /* JADX WARN: Removed duplicated region for block: B:11:0x0046  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void t(ub9 ub9Var, int i) {
-        ArrayList arrayList;
-        TLRPC.Peer peer;
-        long j;
-        TLRPC.Chat chat;
-        String str;
-        String str2;
-        TLRPC.Chat chat2;
-        CheckBoxBase checkBoxBase;
-        float f;
-        String M0;
-        TLRPC.Chat chat3;
-        so4 so4Var = this.c;
-        ArrayList arrayList2 = so4Var.b2;
-        e eVar = so4Var.r1;
-        int i2 = ub9Var.f;
-        View view = ub9Var.a;
-        if (i2 != 2) {
-            if (i2 == 3) {
-                po4 po4Var = (po4) view;
-                if (i == so4Var.p2) {
-                    po4Var.b(xd6.M0(2131750614, null), false);
-                    po4Var.a("", null);
-                    return;
-                } else {
-                    so4Var.t2 = po4Var;
-                    so4Var.e1();
-                    return;
-                }
-            }
-            if (i2 != 1) {
-                if (i2 == 0) {
-                    so4Var.i2 = (ro4) view;
-                    so4Var.d1(false);
-                    return;
-                }
-                return;
-            }
-            fpb fpbVar = (fpb) view;
-            fpbVar.setForeground(xrb.W0(so4Var.getContext(), R.drawable.greydivider, xrb.b7));
-            if (i == so4Var.s2 || i == so4Var.k2 || arrayList2 == null || arrayList2.isEmpty()) {
-                fpbVar.setFixedSize(12);
-                fpbVar.setText("");
-                return;
-            }
-            fpbVar.setFixedSize(0);
-            if (so4Var.W1) {
-                fpbVar.setText(xd6.M0(2131750606, null));
-                return;
-            } else {
-                fpbVar.setText(xd6.M0(2131750607, null));
-                return;
-            }
-        }
-        df5 df5Var = (df5) view;
-        int i3 = so4Var.m2;
-        if (i < i3 || i > so4Var.n2) {
-            int i4 = so4Var.q2;
-            if (i >= i4 && i <= so4Var.r2 && (arrayList = so4Var.e2) != null) {
-                peer = (TLRPC.Peer) arrayList.get(i - i4);
-            }
-            peer = null;
+    public static void e(View view, MenuItem menuItem, boolean z) {
+        boolean z2;
+        ViewGroup viewGroup = (ViewGroup) view;
+        TextView textView = (TextView) viewGroup.getChildAt(0);
+        textView.setEllipsize(null);
+        if (TextUtils.isEmpty(menuItem.getTitle())) {
+            textView.setVisibility(8);
         } else {
-            if (arrayList2 != null) {
-                peer = (TLRPC.Peer) arrayList2.get(i - i3);
-            }
-            peer = null;
+            textView.setVisibility(0);
+            textView.setText(menuItem.getTitle());
         }
-        if (peer != null) {
-            if (!(peer instanceof TLRPC.TL_peerUser)) {
-                if (peer instanceof TLRPC.TL_peerChat) {
-                    j = -peer.chat_id;
-                    chat3 = eVar.getMessagesController().M0(Long.valueOf(peer.chat_id));
-                } else if (peer instanceof TLRPC.TL_peerChannel) {
-                    j = -peer.channel_id;
-                    chat3 = eVar.getMessagesController().M0(Long.valueOf(peer.channel_id));
-                }
-                str = null;
-                chat = chat3;
-                str2 = str;
-                chat2 = chat;
-                if (chat2 instanceof TLRPC.Chat) {
-                }
-                df5Var.setTag(Long.valueOf(j));
-                checkBoxBase = df5Var.getCheckBox().getCheckBoxBase();
-                if (so4Var.c2.contains(Long.valueOf(j))) {
-                }
-                if (checkBoxBase.h != f) {
-                }
-                df5Var.c(so4Var.d2.contains(Long.valueOf(j)), false);
-                df5Var.d(chat2, str, str2);
+        textView.setPaddingRelative(0, 0, 0, 0);
+        if (z) {
+            if (r.contains(Integer.valueOf(menuItem.getItemId()))) {
+                z2 = true;
+                viewGroup.getChildAt(2).setVisibility(z2 ? 0 : 8);
             }
-            j = peer.user_id;
-            TLRPC.User X1 = eVar.getMessagesController().X1(Long.valueOf(peer.user_id));
-            str = jfc.r(X1);
-            if (X1 == null || !X1.bot) {
-                str2 = xd6.M0(2131750696, null);
-                chat2 = X1;
-            } else {
-                str2 = xd6.M0(2131750728, null);
-                chat2 = X1;
-            }
-            if (chat2 instanceof TLRPC.Chat) {
-                TLRPC.Chat chat4 = chat2;
-                String str3 = chat4.title;
-                if (chat4.participants_count != 0) {
-                    boolean V = gd2.V(chat4);
-                    int i5 = chat4.participants_count;
-                    M0 = V ? xd6.H(',', "Subscribers", i5) : xd6.H(',', "Members", i5);
-                } else {
-                    M0 = gd2.V(chat4) ? xd6.M0(2131752280, null) : xd6.M0(2131748384, null);
-                }
-                str2 = M0;
-                str = str3;
-            }
-            df5Var.setTag(Long.valueOf(j));
-            checkBoxBase = df5Var.getCheckBox().getCheckBoxBase();
-            f = so4Var.c2.contains(Long.valueOf(j)) ? 0.5f : 1.0f;
-            if (checkBoxBase.h != f) {
-                checkBoxBase.h = f;
-                checkBoxBase.b();
-            }
-            df5Var.c(so4Var.d2.contains(Long.valueOf(j)), false);
-            df5Var.d(chat2, str, str2);
         }
-        j = 0;
-        chat = null;
-        str = null;
-        str2 = str;
-        chat2 = chat;
-        if (chat2 instanceof TLRPC.Chat) {
-        }
-        df5Var.setTag(Long.valueOf(j));
-        checkBoxBase = df5Var.getCheckBox().getCheckBoxBase();
-        if (so4Var.c2.contains(Long.valueOf(j))) {
-        }
-        if (checkBoxBase.h != f) {
-        }
-        df5Var.c(so4Var.d2.contains(Long.valueOf(j)), false);
-        df5Var.d(chat2, str, str2);
+        z2 = false;
+        viewGroup.getChildAt(2).setVisibility(z2 ? 0 : 8);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r8v3, types: [android.view.View, po4] */
-    /* JADX WARN: Type inference failed for: r8v4, types: [android.view.View, df5] */
-    /* JADX WARN: Type inference failed for: r8v6, types: [android.view.View, fpb] */
-    @Override // xa9
-    public final ub9 x(ViewGroup viewGroup, int i) {
-        ro4 ro4Var;
-        ro4 ro4Var2;
-        so4 so4Var = this.c;
-        if (i == 0) {
-            ro4Var = new ro4(so4Var, so4Var.getContext(), (so4Var.U1 instanceof TL_chatlists.TL_chatlists_chatlistInviteAlready) || so4Var.V1 != null, so4Var.a2, so4Var.Y1, so4Var.Z1);
-            so4Var.i2 = ro4Var;
+    /* JADX WARN: Removed duplicated region for block: B:10:0x00a4  */
+    /* JADX WARN: Removed duplicated region for block: B:13:0x00b4  */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x00bc  */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x00d4  */
+    /* JADX WARN: Removed duplicated region for block: B:23:0x0106  */
+    /* JADX WARN: Removed duplicated region for block: B:28:0x015f  */
+    /* JADX WARN: Removed duplicated region for block: B:34:0x0135  */
+    /* JADX WARN: Removed duplicated region for block: B:35:0x00d7  */
+    /* JADX WARN: Removed duplicated region for block: B:36:0x00bf  */
+    /* JADX WARN: Removed duplicated region for block: B:37:0x00b8  */
+    /* JADX WARN: Removed duplicated region for block: B:39:0x00b0  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final LinearLayout b(Context context, MenuItem menuItem, boolean z, boolean z2, boolean z3) {
+        int v0;
+        int i;
+        int i2;
+        int i3;
+        ImageView imageView;
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setLayoutParams(new ViewGroup.LayoutParams(-2, -2));
+        linearLayout.setOrientation(0);
+        linearLayout.setMinimumWidth(gl.M(48.0f));
+        linearLayout.setMinimumHeight(gl.M(z ? 42.0f : 48.0f));
+        linearLayout.setPaddingRelative(gl.M(16.0f), 0, gl.M(16.0f), 0);
+        TextView textView = new TextView(context);
+        textView.setGravity(17);
+        textView.setSingleLine(true);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setTypeface(gl.o());
+        textView.setTextSize(1, 14.0f);
+        textView.setFocusable(false);
+        textView.setImportantForAccessibility(2);
+        textView.setFocusableInTouchMode(false);
+        int i4 = ctb.i6;
+        ysb ysbVar = this.n;
+        int v02 = ctb.v0(i4, ysbVar);
+        int i5 = this.i;
+        if (i5 == 0) {
+            i = ctb.j5;
+            v0 = ctb.v0(i, ysbVar);
+            aub.X(textView, i, ysbVar);
         } else {
-            ro4Var = null;
-            if (i == 1) {
-                ?? fpbVar = new fpb(so4Var.getContext());
-                vsb.h(xrb.a7, null, fpbVar);
-                ro4Var2 = fpbVar;
-            } else if (i == 2) {
-                ?? df5Var = new df5(so4Var.getContext(), 1, 0, false);
-                vsb.h(xrb.d6, null, df5Var);
-                ro4Var2 = df5Var;
-            } else if (i == 3) {
-                ?? po4Var = new po4(so4Var.getContext());
-                vsb.h(xrb.d6, null, po4Var);
-                ro4Var2 = po4Var;
+            if (i5 == 2) {
+                textView.setTextColor(-328966);
+                i2 = -328966;
+                v02 = 553648127;
+                i = -1;
+                if (!z2) {
+                    i3 = 12;
+                } else {
+                    if (!z3) {
+                        linearLayout.setBackground(ctb.f0(v02, 2, -1));
+                        textView.setPaddingRelative(gl.M(11.0f), 0, 0, 0);
+                        linearLayout.addView(textView, new LinearLayout.LayoutParams(-2, gl.M(z ? 42.0f : 48.0f)));
+                        linearLayout.addView(new Space(context), new LinearLayout.LayoutParams(-1, 1, 1.0f));
+                        ImageView k = of4.k(context, R.drawable.msg_mini_lock3);
+                        k.setScaleType(ImageView.ScaleType.CENTER);
+                        if (i5 != 2) {
+                            if (i < 0) {
+                                i = ctb.G6;
+                            }
+                            wtb K = aub.K(0.4f, i);
+                            PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+                            int i6 = K.a;
+                            float f = K.d;
+                            int P = aub.P(i6, -1, 2, f, ysbVar);
+                            PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(P, mode);
+                            k.setColorFilter(porterDuffColorFilter);
+                            imageView = k;
+                            aub.N(imageView, 5, i6, -1, 2, f, ysbVar, P, porterDuffColorFilter).h = mode;
+                        } else {
+                            imageView = k;
+                            imageView.setColorFilter(new PorterDuffColorFilter(ctb.p1(0.4f, i2), PorterDuff.Mode.SRC_IN));
+                        }
+                        imageView.setVisibility(8);
+                        linearLayout.addView(imageView, uxe.q(-2, -1, 0.0f, 0, 12, 0, 0, 0));
+                        if (menuItem != null) {
+                            e(linearLayout, menuItem, this.j != null);
+                        }
+                        return linearLayout;
+                    }
+                    i3 = 0;
+                }
+                int i7 = !z3 ? 12 : 0;
+                linearLayout.setBackground(ctb.a0(v02, i3, i7, i7, !z2 ? 12 : 0));
+                textView.setPaddingRelative(gl.M(11.0f), 0, 0, 0);
+                linearLayout.addView(textView, new LinearLayout.LayoutParams(-2, gl.M(z ? 42.0f : 48.0f)));
+                linearLayout.addView(new Space(context), new LinearLayout.LayoutParams(-1, 1, 1.0f));
+                ImageView k2 = of4.k(context, R.drawable.msg_mini_lock3);
+                k2.setScaleType(ImageView.ScaleType.CENTER);
+                if (i5 != 2) {
+                }
+                imageView.setVisibility(8);
+                linearLayout.addView(imageView, uxe.q(-2, -1, 0.0f, 0, 12, 0, 0, 0));
+                if (menuItem != null) {
+                }
+                return linearLayout;
             }
-            ro4Var = ro4Var2;
+            if (i5 == 1) {
+                i = ctb.G6;
+                v0 = ctb.v0(i, ysbVar);
+                aub.X(textView, i, ysbVar);
+            } else {
+                v0 = ctb.v0(ctb.G6, ysbVar);
+                i = -1;
+            }
         }
-        return new ba9(ro4Var);
+        i2 = v0;
+        if (!z2) {
+        }
+        if (!z3) {
+        }
+        linearLayout.setBackground(ctb.a0(v02, i3, i7, i7, !z2 ? 12 : 0));
+        textView.setPaddingRelative(gl.M(11.0f), 0, 0, 0);
+        linearLayout.addView(textView, new LinearLayout.LayoutParams(-2, gl.M(z ? 42.0f : 48.0f)));
+        linearLayout.addView(new Space(context), new LinearLayout.LayoutParams(-1, 1, 1.0f));
+        ImageView k22 = of4.k(context, R.drawable.msg_mini_lock3);
+        k22.setScaleType(ImageView.ScaleType.CENTER);
+        if (i5 != 2) {
+        }
+        imageView.setVisibility(8);
+        linearLayout.addView(imageView, uxe.q(-2, -1, 0.0f, 0, 12, 0, 0, 0));
+        if (menuItem != null) {
+        }
+        return linearLayout;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:22:0x006a, code lost:
+    
+        if (r26.h != false) goto L19;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void c() {
+        List list;
+        boolean z;
+        int i;
+        List list2;
+        boolean z2;
+        ArrayList d = d(this.e);
+        Collections.sort(d, this.m);
+        ArrayList arrayList = this.f;
+        jo4 jo4Var = this.b;
+        if (arrayList != null && d.size() == this.f.size()) {
+            int size = d.size();
+            int i2 = 0;
+            while (true) {
+                if (i2 < size) {
+                    MenuItem menuItem = (MenuItem) d.get(i2);
+                    MenuItem menuItem2 = (MenuItem) this.f.get(i2);
+                    if (menuItem.getItemId() != menuItem2.getItemId() || !TextUtils.equals(menuItem.getTitle(), menuItem2.getTitle()) || !Objects.equals(menuItem.getIcon(), menuItem2.getIcon()) || menuItem.getGroupId() != menuItem2.getGroupId()) {
+                        break;
+                    } else {
+                        i2++;
+                    }
+                }
+            }
+        }
+        boolean z3 = jo4Var.F;
+        Rect rect = jo4Var.A;
+        lo4 lo4Var = jo4Var.Q;
+        boolean z4 = true;
+        if (!z3) {
+            jo4Var.G = false;
+            jo4Var.F = true;
+            jo4Var.x.cancel();
+            jo4Var.w.start();
+            jo4Var.D.setEmpty();
+        }
+        MenuItem.OnMenuItemClickListener onMenuItemClickListener = this.g;
+        Size size2 = jo4Var.H;
+        jo4Var.K = onMenuItemClickListener;
+        jo4Var.b();
+        jo4Var.I = null;
+        jo4Var.J = null;
+        jo4Var.N = false;
+        jo4Var.n();
+        qtb qtbVar = jo4Var.g;
+        qtbVar.removeAllViews();
+        qtbVar.setPaddingRelative(0, 0, 0, 0);
+        ho4 ho4Var = jo4Var.h;
+        ArrayAdapter arrayAdapter = (ArrayAdapter) ho4Var.getAdapter();
+        arrayAdapter.clear();
+        ho4Var.setAdapter((ListAdapter) arrayAdapter);
+        jo4Var.f.removeAllViews();
+        jo4Var.b.getWindowVisibleDisplayFrame(rect);
+        int min = Math.min(gl.M(400.0f), rect.width() - (gl.M(16.0f) << 1));
+        LinkedList linkedList = new LinkedList(d);
+        Iterator it = linkedList.iterator();
+        int i3 = min;
+        boolean z5 = true;
+        while (true) {
+            boolean hasNext = it.hasNext();
+            List list3 = r;
+            if (!hasNext) {
+                list = list3;
+                z = z4;
+                break;
+            }
+            MenuItem menuItem3 = (MenuItem) it.next();
+            boolean hasNext2 = it.hasNext();
+            boolean z6 = !hasNext2;
+            z = z4;
+            if (menuItem3 == null || lo4Var.j == null || !list3.contains(Integer.valueOf(menuItem3.getItemId()))) {
+                int i4 = i3;
+                list = list3;
+                LinearLayout b = lo4Var.b(jo4Var.a, menuItem3, false, z5, z6);
+                b.setGravity(17);
+                int i5 = min;
+                b.setPaddingRelative((int) ((z5 ? 1.5d : 1.0d) * b.getPaddingStart()), b.getPaddingTop(), (int) (b.getPaddingEnd() * (hasNext2 ? 1.0d : 1.5d)), b.getPaddingBottom());
+                b.measure(0, 0);
+                min = i5;
+                int min2 = Math.min(b.getMeasuredWidth(), min);
+                boolean z7 = min2 <= i4 - size2.getWidth() ? z : false;
+                boolean z8 = (hasNext2 || min2 > i4) ? false : z;
+                if (!z7 && !z8) {
+                    break;
+                }
+                b.setTag(menuItem3);
+                b.setOnClickListener(jo4Var.L);
+                qtbVar.addView(b);
+                ViewGroup.LayoutParams layoutParams = b.getLayoutParams();
+                layoutParams.width = min2;
+                b.setLayoutParams(layoutParams);
+                i3 = i4 - min2;
+                it.remove();
+                z4 = z;
+                z5 = false;
+            } else {
+                z4 = z;
+            }
+        }
+        if (linkedList.isEmpty()) {
+            i = 0;
+        } else {
+            i = 0;
+            qtbVar.setPaddingRelative(0, 0, size2.getWidth(), 0);
+        }
+        qtbVar.measure(i, i);
+        jo4Var.J = new Size(qtbVar.getMeasuredWidth(), qtbVar.getMeasuredHeight());
+        if (!linkedList.isEmpty()) {
+            ArrayAdapter arrayAdapter2 = (ArrayAdapter) ho4Var.getAdapter();
+            arrayAdapter2.clear();
+            if (lo4Var.j != null) {
+                Collections.sort(linkedList, new i13((byte) 19));
+            }
+            int size3 = linkedList.size();
+            boolean M3 = fg7.s1(bgc.t0).M3();
+            int i6 = 0;
+            while (i6 < size3) {
+                MenuItem menuItem4 = (MenuItem) linkedList.get(i6);
+                if (lo4Var.j == null) {
+                    z2 = z;
+                    list2 = list;
+                } else {
+                    list2 = list;
+                    z2 = list2.contains(Integer.valueOf(menuItem4.getItemId())) ? !M3 : z;
+                }
+                if (z2) {
+                    arrayAdapter2.add(menuItem4);
+                }
+                i6++;
+                list = list2;
+            }
+            ho4Var.setAdapter((ListAdapter) arrayAdapter2);
+            if (jo4Var.M) {
+                ho4Var.setY(0.0f);
+            } else {
+                ho4Var.setY(size2.getHeight());
+            }
+            int count = ho4Var.getAdapter().getCount();
+            int i7 = 0;
+            for (int i8 = 0; i8 < count; i8++) {
+                MenuItem menuItem5 = (MenuItem) ho4Var.getAdapter().getItem(i8);
+                io4 io4Var = jo4Var.q;
+                LinearLayout linearLayout = io4Var.a;
+                e(linearLayout, menuItem5, io4Var.e.Q.j != null ? z : false);
+                linearLayout.measure(0, 0);
+                i7 = Math.max(linearLayout.getMeasuredWidth(), i7);
+            }
+            Size size4 = new Size(Math.max(i7, size2.getWidth()), jo4Var.a(4));
+            jo4Var.I = size4;
+            jo4.m(ho4Var, size4);
+        }
+        jo4Var.p();
+        this.f = d;
+        boolean e = jo4Var.e();
+        Point point = jo4Var.B;
+        PopupWindow popupWindow = jo4Var.c;
+        Rect rect2 = this.d;
+        Rect rect3 = this.c;
+        if (e) {
+            if (!rect2.equals(rect3) && jo4Var.e() && popupWindow.isShowing()) {
+                jo4Var.b();
+                jo4Var.i(rect3);
+                jo4Var.h();
+                popupWindow.update(point.x, point.y, popupWindow.getWidth(), popupWindow.getHeight());
+            }
+        } else if (!jo4Var.e()) {
+            jo4Var.G = false;
+            jo4Var.F = false;
+            jo4Var.w.cancel();
+            jo4Var.x.cancel();
+            jo4Var.b();
+            jo4Var.i(rect3);
+            jo4Var.h();
+            popupWindow.showAtLocation(jo4Var.b, 0, point.x, point.y);
+            jo4Var.v.start();
+        }
+        this.h = false;
+        rect2.set(rect3);
+    }
+
+    public final ArrayList d(Menu menu) {
+        ig0 ig0Var;
+        ArrayList arrayList = new ArrayList();
+        for (int i = 0; menu != null && i < menu.size(); i++) {
+            MenuItem item = menu.getItem(i);
+            if (item.isVisible() && item.isEnabled()) {
+                SubMenu subMenu = item.getSubMenu();
+                if (subMenu != null) {
+                    arrayList.addAll(d(subMenu));
+                } else if ((item.getItemId() != R.id.menu_quote || (ig0Var = this.k) == null || ((Boolean) ig0Var.run()).booleanValue()) && item.getItemId() != 16908353 && item.getItemId() != 16909808 && (item.getItemId() != R.id.menu_regular || this.j == null)) {
+                    arrayList.add(item);
+                }
+            }
+        }
+        return arrayList;
     }
 }

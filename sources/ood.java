@@ -1,20 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class ood {
-    public final Object a;
-    public final Object b;
-    public final Object c;
+public abstract class ood {
+    public static final ha4 a;
+    public static final ha4[] b;
 
-    public ood(Object obj, Object obj2, Object obj3) {
-        this.a = obj;
-        this.b = obj2;
-        this.c = obj3;
-    }
-
-    public final IllegalArgumentException a() {
-        Object obj = this.a;
-        return new IllegalArgumentException(uv6.p(String.valueOf(obj), "=", String.valueOf(this.c), irb.m("Multiple entries with same key: ", String.valueOf(obj), "=", String.valueOf(this.b), " and ")));
+    static {
+        ha4 ha4Var = new ha4("auth_api_credentials_begin_sign_in", 9L);
+        ha4 ha4Var2 = new ha4("auth_api_credentials_sign_out", 2L);
+        a = ha4Var2;
+        b = new ha4[]{ha4Var, ha4Var2, new ha4("auth_api_credentials_authorize", 1L), new ha4("auth_api_credentials_revoke_access", 1L), new ha4("auth_api_credentials_save_password", 4L), new ha4("auth_api_credentials_get_sign_in_intent", 6L), new ha4("auth_api_credentials_save_account_linking_token", 3L), new ha4("auth_api_credentials_get_phone_number_hint_intent", 3L)};
     }
 }

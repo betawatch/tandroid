@@ -1,41 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class era implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gra b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class era extends bzb {
+    public final short c;
+    public final short d;
 
-    public /* synthetic */ era(gra graVar, byte b) {
-        this.a = b;
-        this.b = graVar;
+    public era(bzb bzbVar, int i, int i2) {
+        super(bzbVar);
+        this.c = (short) i;
+        this.d = (short) i2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        gra graVar = this.b;
-        switch (b) {
-            case 0:
-                graVar.W0 = false;
-                if (!graVar.Z0 && graVar.X0) {
-                    graVar.x(true);
-                    break;
-                }
-                break;
-            case 1:
-                graVar.W0 = false;
-                break;
-            case 2:
-                graVar.Z0 = false;
-                if (!graVar.W0 && graVar.X0) {
-                    graVar.x(true);
-                    break;
-                }
-                break;
-            default:
-                graVar.Z0 = false;
-                break;
-        }
+    @Override // bzb
+    public final void a(bk0 bk0Var, byte[] bArr) {
+        bk0Var.b(this.c, this.d);
+    }
+
+    public final String toString() {
+        short s = this.d;
+        return "<" + Integer.toBinaryString((this.c & ((1 << s) - 1)) | (1 << s) | (1 << s)).substring(1) + '>';
     }
 }

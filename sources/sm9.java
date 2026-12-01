@@ -1,82 +1,83 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.Editable;
-import android.text.style.ReplacementSpan;
 import android.view.View;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes3.dex */
-public final class sm9 extends ReplacementSpan {
-    public final TL_iv.textButton a;
-    public vn9 b;
-    public View c;
-    public int d = wec.t0;
-    public trb e;
+public final class sm9 implements jo9 {
+    public final /* synthetic */ u37 a;
+    public final /* synthetic */ xk0 b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ hn9 d;
 
-    public sm9(TL_iv.textButton textbutton) {
-        this.a = textbutton;
+    public sm9(hn9 hn9Var, u37 u37Var, xk0 xk0Var, String str) {
+        this.d = hn9Var;
+        this.a = u37Var;
+        this.b = xk0Var;
+        this.c = str;
     }
 
-    public static boolean c(TL_keyboard.InlineButtonType inlineButtonType) {
-        return (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeUrl) || (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeCopy) || (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeUserProfile);
+    @Override // jo9
+    public final void a() {
+        u37 u37Var = this.a;
+        u37Var.a = (byte) 3;
+        hn9 hn9Var = this.d;
+        hn9Var.h4.remove(u37Var);
+        hn9Var.t3.remove(this.b);
+        hn9Var.g3.O(true);
+        hn9Var.p3.onContentChanged();
     }
 
-    public final void a(int i, trb trbVar, View view) {
-        View view2;
-        vn9 vn9Var = this.b;
-        if (vn9Var != null && (view2 = this.c) != null) {
-            vn9Var.h = null;
-            vn9Var.a.a.h(view2);
+    @Override // jo9
+    public final void e(TLRPC.Document document) {
+        String str = this.c;
+        document.localPath = str;
+        hn9 hn9Var = this.d;
+        vd4.H(hn9Var.n3).g0(str, document);
+        u37 u37Var = this.a;
+        u37Var.h = document;
+        u37Var.a = (byte) 2;
+        TL_iv.PageBlock pageBlock = this.b.b;
+        if (pageBlock instanceof TL_iv.pageBlockDocument) {
+            ((TL_iv.pageBlockDocument) pageBlock).document_id = document.id;
         }
-        this.c = view;
-        this.d = i;
-        this.e = trbVar;
-        this.b = null;
-        b();
+        hn9Var.h4.remove(u37Var);
+        hn9Var.g3.O(false);
+        hn9Var.p3.onContentChanged();
     }
 
-    public final vn9 b() {
-        if (this.b == null) {
-            int i = this.d;
-            int M = hl.M(240.0f);
-            vn9 vn9Var = new vn9(new wo9(i, M, this.e), M, this.a, Boolean.FALSE);
-            this.b = vn9Var;
-            View view = this.c;
-            if (view != null) {
-                vn9Var.a(view);
-            }
+    @Override // jo9
+    public final void g(float f) {
+        this.a.f = f;
+        xk0 xk0Var = this.b;
+        hn9 hn9Var = this.d;
+        View I1 = hn9Var.I1(xk0Var);
+        if (I1 instanceof qk9) {
+            qk9 qk9Var = (qk9) I1;
+            qk9Var.g(qk9Var.i());
+            qk9Var.m();
+            qk9Var.n(false);
+            qk9Var.requestLayout();
+            qk9Var.invalidate();
         }
-        return this.b;
+        hn9Var.p3.onContentChanged();
     }
 
-    public final void d(Editable editable) {
-        int spanStart = editable.getSpanStart(this);
-        int spanEnd = editable.getSpanEnd(this);
-        if (spanStart < 0 || spanEnd <= spanStart) {
-            return;
-        }
-        for (ReplacementSpan replacementSpan : (ReplacementSpan[]) editable.getSpans(spanStart, spanEnd, ReplacementSpan.class)) {
-            if (replacementSpan != this) {
-                int spanStart2 = editable.getSpanStart(replacementSpan);
-                int spanEnd2 = editable.getSpanEnd(replacementSpan);
-                if (spanStart2 < spanEnd && spanEnd2 > spanStart) {
-                    editable.removeSpan(replacementSpan);
-                }
-            }
-        }
+    @Override // jo9
+    public final void c(TLRPC.Photo photo) {
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        b().draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
+    @Override // jo9
+    public final void d(TLRPC.Document document) {
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return b().getSize(paint, charSequence, i, i2, fontMetricsInt);
+    @Override // jo9
+    public final void f(TLRPC.Document document) {
+    }
+
+    @Override // jo9
+    public final void b(int i, int i2) {
     }
 }

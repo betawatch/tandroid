@@ -1,35 +1,54 @@
 // default package
 
-import android.graphics.RuntimeShader;
-import java.util.Arrays;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.io.UnsupportedEncodingException;
+import java.security.SecureRandom;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class tj7 {
-    public final RuntimeShader a;
-    public final float[] b = {1.0f, 1.0f, 0.0f, 0.0f};
-    public final float[] c = {1.0f, 1.0f, 0.0f, 0.0f};
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public abstract class tj7 {
+    public static final SecureRandom a = new SecureRandom();
 
-    public tj7(int i) {
-        sn3.c();
-        this.a = sn3.b(hl.w2(null, i));
+    public static byte[] a(String str) {
+        if (str == null) {
+            return null;
+        }
+        try {
+            return str.getBytes("UTF-8");
+        } catch (UnsupportedEncodingException unused) {
+            return null;
+        }
     }
 
-    public final void a(float[] fArr) {
-        float[] fArr2 = this.b;
-        if (Arrays.equals(fArr, fArr2)) {
-            return;
+    public static String b(InputStream inputStream) {
+        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+        while (true) {
+            int read = inputStream.read();
+            if (read == -1) {
+                if (byteArrayOutputStream.size() == 0) {
+                    return null;
+                }
+            } else {
+                if (read == 10) {
+                    break;
+                }
+                if (read != 13) {
+                    byteArrayOutputStream.write(read);
+                } else {
+                    int read2 = inputStream.read();
+                    if (read2 == -1) {
+                        byteArrayOutputStream.write(read);
+                        break;
+                    }
+                    if (read2 == 10) {
+                        break;
+                    }
+                    byteArrayOutputStream.write(read);
+                    byteArrayOutputStream.write(read2);
+                }
+            }
         }
-        System.arraycopy(fArr, 0, fArr2, 0, 4);
-        this.a.setFloatUniform("transformGradient", fArr2);
-    }
-
-    public final void b(float[] fArr) {
-        float[] fArr2 = this.c;
-        if (Arrays.equals(fArr, fArr2)) {
-            return;
-        }
-        System.arraycopy(fArr, 0, fArr2, 0, 4);
-        this.a.setFloatUniform("transformPattern", fArr2);
+        return byteArrayOutputStream.toString("UTF-8");
     }
 }

@@ -1,27 +1,62 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class lq9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nq9 b;
+import android.graphics.Rect;
+import android.text.Layout;
+import org.telegram.tgnet.tl.TL_iv;
 
-    public /* synthetic */ lq9(nq9 nq9Var, byte b) {
-        this.a = b;
-        this.b = nq9Var;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final class lq9 implements orb {
+    public final /* synthetic */ Layout a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ qq9 d;
+
+    public lq9(qq9 qq9Var, Layout layout, int i, int i2) {
+        this.d = qq9Var;
+        this.a = layout;
+        this.b = i;
+        this.c = i2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        nq9 nq9Var = this.b;
-        switch (b) {
-            case 0:
-                nq9Var.g(false);
-                break;
-            default:
-                lq7.f(nq9Var.c).k(lq7.h5, new Object[0]);
-                break;
+    @Override // orb
+    public final Layout a() {
+        return this.a;
+    }
+
+    @Override // orb
+    public final Rect c() {
+        return null;
+    }
+
+    @Override // orb
+    public final CharSequence getPrefix() {
+        return null;
+    }
+
+    @Override // orb
+    public final int getRow() {
+        return 0;
+    }
+
+    @Override // orb
+    public final CharSequence getText() {
+        TL_iv.RichText richText;
+        xk0 xk0Var = this.d.a;
+        if (xk0Var == null) {
+            return "";
         }
+        TL_iv.PageBlock pageBlock = xk0Var.b;
+        return (!(pageBlock instanceof TL_iv.pageBlockTable) || (richText = ((TL_iv.pageBlockTable) pageBlock).title) == null) ? "" : fr9.r(richText, null, true);
+    }
+
+    @Override // orb
+    public final int getX() {
+        return this.b;
+    }
+
+    @Override // orb
+    public final int getY() {
+        return this.c;
     }
 }

@@ -1,25 +1,32 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class hj1 {
-    public String b;
-    public String c;
-    public long d;
-    public long e;
-    public String f;
-    public boolean g;
-    public String h;
-    public long j;
-    public boolean a = true;
-    public TL_stars.StarsAmount i = TL_stars.StarsAmount.ofStars(0);
+public final /* synthetic */ class hj1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ TLRPC.TL_error b;
 
-    public static hj1 a(String str, String str2) {
-        hj1 hj1Var = new hj1();
-        hj1Var.b = str;
-        hj1Var.c = str2;
-        return hj1Var;
+    public /* synthetic */ hj1(TLRPC.TL_error tL_error, byte b) {
+        this.a = b;
+        this.b = tL_error;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_error tL_error = this.b;
+        switch (b) {
+            case 0:
+                p31.e0(tL_error);
+                break;
+            default:
+                if (tL_error != null) {
+                    p31.e0(tL_error);
+                    break;
+                }
+                break;
+        }
     }
 }

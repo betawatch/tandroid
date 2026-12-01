@@ -1,22 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class p6d extends o6d {
-    public p6d() {
-    }
+public abstract class p6d {
+    public static final ExecutorService a = Executors.newFixedThreadPool(4, new h30((byte) 12));
+    public static File b;
 
-    @Override // o6d, q6d
-    public void c(int i, os5 os5Var) {
-        this.c.setInsets(z6d.a(i), os5Var.d());
-    }
-
-    @Override // o6d, q6d
-    public void i(int i, boolean z) {
-        this.c.setVisible(z6d.a(i), z);
-    }
-
-    public p6d(a7d a7dVar) {
-        super(a7dVar);
+    public static String a(InputStream inputStream) {
+        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+        byte[] bArr = new byte[TLObject.FLAG_14];
+        while (true) {
+            int read = inputStream.read(bArr);
+            if (read == -1) {
+                return new String(byteArrayOutputStream.toByteArray(), StandardCharsets.UTF_8);
+            }
+            byteArrayOutputStream.write(bArr, 0, read);
+        }
     }
 }

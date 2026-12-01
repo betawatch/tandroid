@@ -1,43 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class oaf {
-    public void a(e9f e9fVar, e9f e9fVar2) {
-        e9fVar.b = e9fVar2;
+public final class oaf extends ffc {
+    @Override // ffc
+    public final void m(Object obj, long j, double d) {
+        this.a.putDouble(obj, j, d);
     }
 
-    public void b(e9f e9fVar, Thread thread) {
-        e9fVar.a = thread;
+    @Override // ffc
+    public final void n(Object obj, long j, float f) {
+        this.a.putFloat(obj, j, f);
     }
 
-    public boolean c(eef eefVar, mle mleVar, mle mleVar2) {
-        synchronized (eefVar) {
-            if (eefVar.b != mleVar) {
-                return false;
-            }
-            eefVar.b = mleVar2;
-            return true;
-        }
-    }
-
-    public boolean d(eef eefVar, Object obj, Object obj2) {
-        synchronized (eefVar) {
-            if (eefVar.a != obj) {
-                return false;
-            }
-            eefVar.a = obj2;
-            return true;
-        }
-    }
-
-    public boolean e(eef eefVar, e9f e9fVar, e9f e9fVar2) {
-        synchronized (eefVar) {
-            if (eefVar.c != e9fVar) {
-                return false;
-            }
-            eefVar.c = e9fVar2;
-            return true;
-        }
+    @Override // ffc
+    public final void o(Object obj, long j, boolean z) {
+        this.a.putBoolean(obj, j, z);
     }
 }

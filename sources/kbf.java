@@ -1,7 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
 public abstract class kbf {
-    public static final /* synthetic */ int a = 0;
+    public wtd a(bzd bzdVar) {
+        return (wtd) bud.d.getAndSet(bzdVar, wtd.d);
+    }
+
+    public eud b(bzd bzdVar) {
+        return (eud) bud.c.getAndSet(bzdVar, eud.c);
+    }
+
+    public void c(eud eudVar, eud eudVar2) {
+        bud.b.lazySet(eudVar, eudVar2);
+    }
+
+    public void d(eud eudVar, Thread thread) {
+        bud.a.lazySet(eudVar, thread);
+    }
+
+    public boolean e(bzd bzdVar, wtd wtdVar, wtd wtdVar2) {
+        return mbf.a(bud.d, bzdVar, wtdVar, wtdVar2);
+    }
+
+    public boolean f(kud kudVar, Object obj, Object obj2) {
+        return mbf.a(bud.e, kudVar, obj, obj2);
+    }
+
+    public boolean g(kud kudVar, eud eudVar, eud eudVar2) {
+        return mbf.a(bud.c, kudVar, eudVar, eudVar2);
+    }
 }

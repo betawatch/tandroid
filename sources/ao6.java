@@ -1,37 +1,60 @@
 // default package
 
-import j$.util.Objects;
+import android.content.Context;
+import android.os.Parcel;
+import android.os.RemoteException;
+import android.util.Log;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class ao6 implements Comparable {
-    public final long a;
-    public final long b;
-    public final long c;
+public abstract class ao6 {
+    public static boolean a = false;
+    public static int b = 1;
+    public static final jpf c = new jpf(16);
 
-    public ao6(long j, long j2, long j3) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
-    }
-
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        return Long.compare(this.a, ((ao6) obj).a);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public static synchronized int a(Context context) {
+        synchronized (ao6.class) {
+            w1f.i(context, "Context is null");
+            Log.d("ao6", "preferredRenderer: null");
+            if (a) {
+                return 0;
+            }
+            try {
+                q3e a2 = ibf.a(context);
+                try {
+                    sld Z = a2.Z();
+                    w1f.h(Z);
+                    u0e.a = Z;
+                    xre b0 = a2.b0();
+                    if (wyd.a == null) {
+                        w1f.i(b0, "delegate must not be null");
+                        wyd.a = b0;
+                    }
+                    a = true;
+                    try {
+                        Parcel Q = a2.Q(a2.R(), 9);
+                        int readInt = Q.readInt();
+                        Q.recycle();
+                        if (readInt == 2) {
+                            b = 2;
+                        }
+                        iv7 iv7Var = new iv7(context);
+                        Parcel R = a2.R();
+                        brd.c(R, iv7Var);
+                        R.writeInt(0);
+                        a2.V(R, 10);
+                    } catch (RemoteException e) {
+                        Log.e("ao6", "Failed to retrieve renderer type or log initialization.", e);
+                    }
+                    int i = b;
+                    Log.d("ao6", "loadedRenderer: ".concat(i != 1 ? i != 2 ? "null" : "LATEST" : "LEGACY"));
+                    return 0;
+                } catch (RemoteException e2) {
+                    throw new cr2(e2);
+                }
+            } catch (r35 e3) {
+                return e3.a;
+            }
         }
-        if (!(obj instanceof ao6)) {
-            return false;
-        }
-        ao6 ao6Var = (ao6) obj;
-        return this.a == ao6Var.a && this.b == ao6Var.b && this.c == ao6Var.c;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b), Long.valueOf(this.c));
     }
 }

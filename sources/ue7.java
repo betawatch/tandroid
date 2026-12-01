@@ -1,190 +1,122 @@
 // default package
 
+import android.content.Context;
 import java.util.ArrayList;
-import java.util.Arrays;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.messenger.voip.VoIPGroupNotification;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class ue7 {
-    public boolean b;
-    public int c;
-    public boolean d;
-    public int e;
-    public int f;
-    public int a = 0;
-    public final int[] g = new int[6];
-    public final int[] h = new int[6];
+public final /* synthetic */ class ue7 implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ Object h;
+    public final /* synthetic */ Object n;
+    public final /* synthetic */ Object r;
 
-    public static ue7 a(TLRPC.EmojiStatus emojiStatus) {
-        if (!(emojiStatus instanceof TLRPC.TL_emojiStatusCollectible)) {
-            return null;
-        }
-        TLRPC.TL_emojiStatusCollectible tL_emojiStatusCollectible = (TLRPC.TL_emojiStatusCollectible) emojiStatus;
-        ue7 ue7Var = new ue7();
-        ue7Var.c = -1;
-        ue7Var.d = true;
-        int i = tL_emojiStatusCollectible.edge_color | (-16777216);
-        int[] iArr = ue7Var.g;
-        iArr[0] = i;
-        int i2 = tL_emojiStatusCollectible.center_color | (-16777216);
-        iArr[1] = i2;
-        iArr[2] = i;
-        iArr[3] = i2;
-        int i3 = tL_emojiStatusCollectible.text_color | (-16777216);
-        iArr[4] = i3;
-        iArr[5] = i3;
-        System.arraycopy(iArr, 0, ue7Var.h, 0, 6);
-        ue7Var.a = tL_emojiStatusCollectible.pattern_color | (-16777216);
-        return ue7Var;
+    public /* synthetic */ ue7(fg7 fg7Var, long j, int i, int i2, long j2, TLRPC.TL_messages_affectedHistory tL_messages_affectedHistory, boolean z, un1 un1Var) {
+        this.h = fg7Var;
+        this.c = j;
+        this.b = i;
+        this.e = i2;
+        this.d = j2;
+        this.n = tL_messages_affectedHistory;
+        this.f = z;
+        this.r = un1Var;
     }
 
-    public static ue7 b(TLRPC.TL_help_peerColorOption tL_help_peerColorOption) {
-        if (tL_help_peerColorOption == null) {
-            return null;
-        }
-        ue7 ue7Var = new ue7();
-        ue7Var.c = tL_help_peerColorOption.color_id;
-        ue7Var.d = tL_help_peerColorOption.hidden;
-        int i = tL_help_peerColorOption.flags;
-        if ((i & 8) != 0) {
-            ue7Var.e = tL_help_peerColorOption.channel_min_level;
-        }
-        if ((i & 16) != 0) {
-            ue7Var.f = tL_help_peerColorOption.group_min_level;
-        }
-        System.arraycopy(p(tL_help_peerColorOption.colors), 0, ue7Var.g, 0, 6);
-        System.arraycopy(p(tL_help_peerColorOption.dark_colors), 0, ue7Var.h, 0, 6);
-        return ue7Var;
-    }
-
-    public static int[] p(TLRPC.help_PeerColorSet help_peercolorset) {
-        ArrayList<Integer> arrayList;
-        int[] iArr = new int[6];
-        iArr[0] = 0;
-        iArr[1] = 0;
-        iArr[2] = 0;
-        iArr[3] = 0;
-        iArr[4] = 0;
-        iArr[5] = 0;
-        if (help_peercolorset instanceof TLRPC.TL_help_peerColorSet) {
-            arrayList = ((TLRPC.TL_help_peerColorSet) help_peercolorset).colors;
-        } else if (help_peercolorset instanceof TLRPC.TL_help_peerColorProfileSet) {
-            TLRPC.TL_help_peerColorProfileSet tL_help_peerColorProfileSet = (TLRPC.TL_help_peerColorProfileSet) help_peercolorset;
-            ArrayList<Integer> arrayList2 = tL_help_peerColorProfileSet.palette_colors;
-            ArrayList<Integer> arrayList3 = tL_help_peerColorProfileSet.bg_colors;
-            ArrayList<Integer> arrayList4 = tL_help_peerColorProfileSet.story_colors;
-            ArrayList<Integer> arrayList5 = new ArrayList<>();
-            if (arrayList2 != null) {
-                for (int i = 0; i < Math.min(2, arrayList2.size()); i++) {
-                    arrayList5.add(arrayList2.get(i));
+    /* JADX WARN: Code restructure failed: missing block: B:28:0x008b, code lost:
+    
+        if (0 == 0) goto L20;
+     */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        byte b = this.a;
+        Object obj = this.r;
+        Object obj2 = this.n;
+        Object obj3 = this.h;
+        switch (b) {
+            case 0:
+                final fg7 fg7Var = (fg7) obj3;
+                final long j = this.c;
+                final int i = this.b;
+                final int i2 = this.e;
+                final TLRPC.TL_messages_affectedHistory tL_messages_affectedHistory = (TLRPC.TL_messages_affectedHistory) obj2;
+                final un1 un1Var = (un1) obj;
+                vi7 messagesStorage = fg7Var.getMessagesStorage();
+                messagesStorage.getClass();
+                final ArrayList arrayList = new ArrayList();
+                SQLiteCursor sQLiteCursor = null;
+                try {
+                    try {
+                        SQLiteDatabase sQLiteDatabase = messagesStorage.b;
+                        Locale locale = Locale.US;
+                        sQLiteCursor = sQLiteDatabase.queryFinalized("SELECT mid FROM messages_v2 WHERE uid = " + j + " AND date >= " + i + " AND date <= " + i2, new Object[0]);
+                        while (sQLiteCursor.next()) {
+                            try {
+                                arrayList.add(Integer.valueOf(sQLiteCursor.intValue(0)));
+                            } catch (Exception e) {
+                                messagesStorage.p(e, true);
+                            }
+                        }
+                        sQLiteCursor.dispose();
+                    } catch (Throwable th) {
+                        if (0 != 0) {
+                            sQLiteCursor.dispose();
+                        }
+                        throw th;
+                    }
+                } catch (Exception e2) {
+                    messagesStorage.p(e2, true);
+                    break;
                 }
-            }
-            if (arrayList3 != null) {
-                for (int i2 = 0; i2 < Math.min(2, arrayList3.size()); i2++) {
-                    arrayList5.add(arrayList3.get(i2));
-                }
-            }
-            if (arrayList4 != null) {
-                for (int i3 = 0; i3 < Math.min(2, arrayList4.size()); i3++) {
-                    arrayList5.add(arrayList4.get(i3));
-                }
-            }
-            arrayList = arrayList5;
-        } else {
-            arrayList = null;
+                sQLiteCursor.dispose();
+                fg7Var.getMessagesStorage().P0(j, arrayList, false, true, 0, 0);
+                fg7Var.getMessagesStorage().T1(j, 0L, arrayList, null);
+                final long j2 = this.d;
+                final boolean z = this.f;
+                gl.d3(new Runnable() { // from class: ye7
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        fg7 fg7Var2 = fg7.this;
+                        nr7 notificationCenter = fg7Var2.getNotificationCenter();
+                        long j3 = j2;
+                        notificationCenter.k(nr7.v, arrayList, Long.valueOf(j3), Boolean.FALSE);
+                        int i3 = tL_messages_affectedHistory.offset;
+                        un1 un1Var2 = un1Var;
+                        if (i3 > 0) {
+                            fg7Var2.b0(j, j3, i, i2, z, un1Var2);
+                        } else {
+                            un1Var2.run();
+                        }
+                    }
+                });
+                return;
+            default:
+                VoIPGroupNotification.lambda$request$0((TLObject) obj3, this.b, this.c, this.d, this.e, this.f, (Context) obj2, (String) obj);
+                return;
         }
-        if (arrayList != null) {
-            if (arrayList.size() > 0) {
-                Arrays.fill(iArr, arrayList.get(0).intValue() | (-16777216));
-            }
-            for (int i4 = 0; i4 < Math.min(6, arrayList.size()); i4++) {
-                iArr[i4] = arrayList.get(i4).intValue() | (-16777216);
-            }
-        }
-        return iArr;
     }
 
-    public final int c(boolean z) {
-        return o(z) ? j(z) : h(z);
-    }
-
-    public final int d(boolean z) {
-        if (o(z)) {
-            return (z ? this.h : this.g)[3];
-        }
-        return h(z);
-    }
-
-    public final int e(int i, trb trbVar) {
-        int i2;
-        if (i < 0 || i > 5) {
-            return 0;
-        }
-        if (!this.b || (i2 = this.c) < 0 || i2 >= 7) {
-            return (trbVar != null ? trbVar.a() : xrb.I.o() ? this.h : this.g)[i];
-        }
-        return xrb.v0(xrb.r8[i2], trbVar);
-    }
-
-    public final int f() {
-        return (xrb.I.o() ? this.h : this.g)[0];
-    }
-
-    public final int g() {
-        return (xrb.I.o() ? this.h : this.g)[1];
-    }
-
-    public final int h(boolean z) {
-        return (z ? this.h : this.g)[1];
-    }
-
-    public final int i() {
-        return (xrb.I.o() ? this.h : this.g)[2];
-    }
-
-    public final int j(boolean z) {
-        return (z ? this.h : this.g)[2];
-    }
-
-    public final int k() {
-        return (xrb.I.o() ? this.h : this.g)[4];
-    }
-
-    public final int l(boolean z) {
-        return z ? this.f : this.e;
-    }
-
-    public final int m(boolean z) {
-        if (o(z)) {
-            return (z ? this.h : this.g)[4];
-        }
-        return j(z);
-    }
-
-    public final int n(boolean z) {
-        boolean o = o(z);
-        int[] iArr = this.g;
-        int[] iArr2 = this.h;
-        if (o) {
-            if (z) {
-                iArr = iArr2;
-            }
-            return iArr[5];
-        }
-        if (z) {
-            iArr = iArr2;
-        }
-        return iArr[3];
-    }
-
-    public final boolean o(boolean z) {
-        int[] iArr = this.g;
-        int[] iArr2 = this.h;
-        int i = (z ? iArr2 : iArr)[5];
-        if (z) {
-            iArr = iArr2;
-        }
-        return i != iArr[0];
+    public /* synthetic */ ue7(TLObject tLObject, int i, long j, long j2, int i2, boolean z, Context context, String str) {
+        this.h = tLObject;
+        this.b = i;
+        this.c = j;
+        this.d = j2;
+        this.e = i2;
+        this.f = z;
+        this.n = context;
+        this.r = str;
     }
 }

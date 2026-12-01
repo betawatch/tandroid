@@ -1,25 +1,30 @@
 // default package
 
-import java.util.Map;
+import android.content.DialogInterface;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class wy5 implements cu7 {
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class wy5 implements DialogInterface.OnCancelListener {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ k5 b;
+    public final /* synthetic */ int c;
 
-    @Override // x34
-    public final void a(Object obj, Object obj2) {
+    public /* synthetic */ wy5(k5 k5Var, int i, byte b) {
+        this.a = b;
+        this.b = k5Var;
+        this.c = i;
+    }
+
+    @Override // android.content.DialogInterface.OnCancelListener
+    public final void onCancel(DialogInterface dialogInterface) {
         switch (this.a) {
             case 0:
-                throw new a44("Couldn't find encoder for type " + obj.getClass().getCanonicalName());
-            case 1:
-                Map.Entry entry = (Map.Entry) obj;
-                du7 du7Var = (du7) obj2;
-                du7Var.a(f09.f, entry.getKey());
-                du7Var.a(f09.g, entry.getValue());
-                return;
+                ConnectionsManager.getInstance(this.b.a).cancelRequest(this.c, true);
+                break;
             default:
-                throw new a44("Couldn't find encoder for type " + obj.getClass().getCanonicalName());
+                ConnectionsManager.getInstance(this.b.a).cancelRequest(this.c, true);
+                break;
         }
     }
 }

@@ -1,311 +1,394 @@
 // default package
 
 import android.content.Context;
-import android.content.pm.PackageInfo;
-import android.content.pm.PackageManager;
-import android.content.pm.Signature;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
 import android.text.TextUtils;
-import android.util.JsonReader;
-import android.util.Log;
-import com.google.android.gms.tasks.Tasks;
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.io.OutputStream;
-import java.net.HttpURLConnection;
-import java.net.MalformedURLException;
-import java.net.URL;
-import java.nio.charset.Charset;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
-import java.util.concurrent.ExecutionException;
+import android.view.MotionEvent;
+import android.view.View;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.GregorianCalendar;
+import java.util.HashSet;
+import java.util.Locale;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import java.util.zip.GZIPOutputStream;
-import org.json.JSONException;
-import org.json.JSONObject;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class sj4 {
-    public static final Pattern d = Pattern.compile("[0-9]+s");
-    public static final Charset e = Charset.forName("UTF-8");
-    public final Context a;
-    public final k09 b;
-    public final td1 c;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class sj4 extends tb9 implements vsb {
+    public static final qj4[] k3 = {new qj4(R.drawable.search_media_filled, 2131745127, new TLRPC.TL_inputMessagesFilterPhotoVideo(), 0), new qj4(R.drawable.search_links_filled, 2131745130, new TLRPC.TL_inputMessagesFilterUrl(), 2), new qj4(R.drawable.search_files_filled, 2131745134, new TLRPC.TL_inputMessagesFilterDocument(), 1), new qj4(R.drawable.search_music_filled, 2131745125, new TLRPC.TL_inputMessagesFilterMusic(), 3), new qj4(R.drawable.search_voice_filled, 2131745122, new TLRPC.TL_inputMessagesFilterRoundVoice(), 5)};
+    public static final Pattern l3 = Pattern.compile("20[0-9]{1,2}");
+    public static final Pattern m3 = Pattern.compile("(\\w{3,}) ([0-9]{0,4})");
+    public static final Pattern n3 = Pattern.compile("([0-9]{0,4}) (\\w{2,})");
+    public static final Pattern o3 = Pattern.compile("^([0-9]{1,4})(\\.| |/|\\-)([0-9]{1,4})$");
+    public static final Pattern p3 = Pattern.compile("^([0-9]{1,2})(\\.| |/|\\-)([0-9]{1,2})(\\.| |/|\\-)([0-9]{1,4})$");
+    public static final int[] q3 = {31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+    public final ArrayList f3;
+    public final ArrayList g3;
+    public final rg2 h3;
+    public boolean i3;
+    public final nj4 j3;
 
-    public sj4(Context context, k09 k09Var) {
-        this.a = context;
-        this.b = k09Var;
-        td1 td1Var = new td1();
-        jfe jfeVar = jfe.E;
-        if (jfeVar == null) {
-            Pattern pattern = rgc.b;
-            jfeVar = new jfe();
-            jfe.E = jfeVar;
-        }
-        rgc rgcVar = rgc.c;
-        if (rgcVar == null) {
-            rgcVar = new rgc(jfeVar);
-            rgc.c = rgcVar;
-        }
-        td1Var.c = rgcVar;
-        this.c = td1Var;
+    public sj4(Context context, ysb ysbVar) {
+        super(context, ysbVar);
+        this.f3 = new ArrayList();
+        this.g3 = new ArrayList();
+        this.i3 = true;
+        this.j3 = new nj4(this);
+        rg2 rg2Var = new rg2((byte) 2, this, false);
+        this.h3 = rg2Var;
+        rg2Var.i1(0);
+        setLayoutManager(rg2Var);
+        setAdapter(new zx0(this, (byte) 3));
+        i(new or1((byte) 4));
+        setItemAnimator(new mj4());
+        setWillNotDraw(false);
+        setHideIfEmpty(false);
+        setSelectorRadius(gl.M(28.0f));
+        aub.l(this, 20, ctb.i6, ysbVar);
     }
 
-    public static URL a(String str) {
-        try {
-            return new URL("https://firebaseinstallations.googleapis.com/v1/".concat(str));
-        } catch (MalformedURLException e2) {
-            throw new wj4(e2.getMessage());
-        }
-    }
-
-    public static void b(HttpURLConnection httpURLConnection, String str, String str2, String str3) {
-        InputStream errorStream = httpURLConnection.getErrorStream();
-        String str4 = null;
-        if (errorStream != null) {
-            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(errorStream, e));
-            try {
-                StringBuilder sb = new StringBuilder();
-                while (true) {
-                    String readLine = bufferedReader.readLine();
-                    if (readLine == null) {
-                        break;
-                    }
-                    sb.append(readLine);
-                    sb.append('\n');
-                }
-                str4 = String.format("Error when communicating with the Firebase Installations server API. HTTP response: [%d %s: %s]", Integer.valueOf(httpURLConnection.getResponseCode()), httpURLConnection.getResponseMessage(), sb);
-            } catch (IOException unused) {
-            } catch (Throwable th) {
-                try {
-                    bufferedReader.close();
-                } catch (IOException unused2) {
-                }
-                throw th;
-            }
-            try {
-                bufferedReader.close();
-            } catch (IOException unused3) {
-            }
-        }
-        if (TextUtils.isEmpty(str4)) {
+    public static void F1(int i, int i2, ArrayList arrayList) {
+        int i3 = i2;
+        if (i3 < 0 || i3 >= 12 || i < 0 || i >= q3[i3]) {
             return;
         }
-        Log.w("Firebase-Installations", str4);
-        Log.w("Firebase-Installations", b00.j("Firebase options used while communicating with Firebase server APIs: ", str2, ", ", str3, TextUtils.isEmpty(str) ? "" : b00.i(", ", str)));
-    }
-
-    public static long d(String str) {
-        r0f.a("Invalid Expiration Timestamp.", d.matcher(str).matches());
-        if (str == null || str.length() == 0) {
-            return 0L;
-        }
-        return Long.parseLong(str.substring(0, str.length() - 1));
-    }
-
-    public static y90 e(HttpURLConnection httpURLConnection) {
-        InputStream inputStream = httpURLConnection.getInputStream();
-        JsonReader jsonReader = new JsonReader(new InputStreamReader(inputStream, e));
-        byte b = (byte) (0 | 1);
-        jsonReader.beginObject();
-        long j = 0;
-        String str = null;
-        String str2 = null;
-        String str3 = null;
-        String str4 = null;
-        sa0 sa0Var = null;
-        while (jsonReader.hasNext()) {
-            String nextName = jsonReader.nextName();
-            if (nextName.equals("name")) {
-                str2 = jsonReader.nextString();
-            } else if (nextName.equals("fid")) {
-                str3 = jsonReader.nextString();
-            } else if (nextName.equals("refreshToken")) {
-                str4 = jsonReader.nextString();
-            } else if (nextName.equals("authToken")) {
-                jsonReader.beginObject();
-                while (jsonReader.hasNext()) {
-                    String nextName2 = jsonReader.nextName();
-                    if (nextName2.equals("token")) {
-                        str = jsonReader.nextString();
-                    } else if (nextName2.equals("expiresIn")) {
-                        j = d(jsonReader.nextString());
-                        b = (byte) (b | 1);
+        int i4 = Calendar.getInstance().get(1);
+        long timeInMillis = Calendar.getInstance().getTimeInMillis();
+        GregorianCalendar gregorianCalendar = (GregorianCalendar) Calendar.getInstance();
+        int i5 = i4;
+        while (i5 >= 2013) {
+            if (i3 != 1 || i != 28 || gregorianCalendar.isLeapYear(i5)) {
+                Calendar calendar = Calendar.getInstance();
+                calendar.set(i5, i3, i + 1, 0, 0, 0);
+                long timeInMillis2 = calendar.getTimeInMillis();
+                if (timeInMillis2 <= timeInMillis) {
+                    calendar.set(i5, i2, i + 2, 0, 0, 0);
+                    long timeInMillis3 = calendar.getTimeInMillis() - 1;
+                    if (i5 == i4) {
+                        arrayList.add(new oj4(timeInMillis2, timeInMillis3, ve6.D0().p0().format(timeInMillis2)));
                     } else {
-                        jsonReader.skipValue();
+                        arrayList.add(new oj4(timeInMillis2, timeInMillis3, ve6.D0().C0().format(timeInMillis2)));
                     }
                 }
-                if (b != 1) {
-                    llb.g("Missing required properties: tokenExpirationTimestamp");
-                    return null;
-                }
-                sa0Var = new sa0(str, j, 0);
-                jsonReader.endObject();
-            } else {
-                jsonReader.skipValue();
             }
-        }
-        jsonReader.endObject();
-        jsonReader.close();
-        inputStream.close();
-        return new y90(str2, str3, str4, sa0Var, 1);
-    }
-
-    public static sa0 f(HttpURLConnection httpURLConnection) {
-        InputStream inputStream = httpURLConnection.getInputStream();
-        JsonReader jsonReader = new JsonReader(new InputStreamReader(inputStream, e));
-        byte b = (byte) (0 | 1);
-        jsonReader.beginObject();
-        long j = 0;
-        String str = null;
-        while (jsonReader.hasNext()) {
-            String nextName = jsonReader.nextName();
-            if (nextName.equals("token")) {
-                str = jsonReader.nextString();
-            } else if (nextName.equals("expiresIn")) {
-                j = d(jsonReader.nextString());
-                b = (byte) (b | 1);
-            } else {
-                jsonReader.skipValue();
-            }
-        }
-        jsonReader.endObject();
-        jsonReader.close();
-        inputStream.close();
-        if (b == 1) {
-            return new sa0(str, j, 1);
-        }
-        llb.g("Missing required properties: tokenExpirationTimestamp");
-        return null;
-    }
-
-    public static void g(HttpURLConnection httpURLConnection, String str, String str2) {
-        try {
-            JSONObject jSONObject = new JSONObject();
-            jSONObject.put("fid", str);
-            jSONObject.put("appId", str2);
-            jSONObject.put("authVersion", "FIS_v2");
-            jSONObject.put("sdkVersion", "a:19.1.2");
-            i(httpURLConnection, jSONObject.toString().getBytes("UTF-8"));
-        } catch (JSONException e2) {
-            qja.k(e2);
+            i5--;
+            i3 = i2;
         }
     }
 
-    public static void h(HttpURLConnection httpURLConnection) {
-        try {
-            JSONObject jSONObject = new JSONObject();
-            jSONObject.put("sdkVersion", "a:19.1.2");
-            JSONObject jSONObject2 = new JSONObject();
-            jSONObject2.put("installation", jSONObject);
-            i(httpURLConnection, jSONObject2.toString().getBytes("UTF-8"));
-        } catch (JSONException e2) {
-            qja.k(e2);
-        }
-    }
-
-    public static void i(HttpURLConnection httpURLConnection, byte[] bArr) {
-        OutputStream outputStream = httpURLConnection.getOutputStream();
-        if (outputStream == null) {
-            js3.e("Cannot send request to FIS servers. No OutputStream available.");
+    public static void G1(int i, int i2, ArrayList arrayList) {
+        int i3 = Calendar.getInstance().get(1);
+        long timeInMillis = Calendar.getInstance().getTimeInMillis();
+        if (i2 < 2013 || i2 > i3) {
             return;
         }
-        GZIPOutputStream gZIPOutputStream = new GZIPOutputStream(outputStream);
-        try {
-            gZIPOutputStream.write(bArr);
-        } finally {
-            try {
-                gZIPOutputStream.close();
-                outputStream.close();
-            } catch (IOException unused) {
-            }
+        Calendar calendar = Calendar.getInstance();
+        calendar.set(i2, i, 1, 0, 0, 0);
+        long timeInMillis2 = calendar.getTimeInMillis();
+        if (timeInMillis2 <= timeInMillis) {
+            calendar.add(2, 1);
+            arrayList.add(new oj4(timeInMillis2, calendar.getTimeInMillis() - 1, ve6.D0().u0().format(timeInMillis2)));
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:23:0x00a0 A[Catch: NameNotFoundException -> 0x00e1, TryCatch #0 {NameNotFoundException -> 0x00e1, blocks: (B:8:0x0068, B:10:0x007a, B:17:0x0084, B:21:0x0090, B:23:0x00a0, B:27:0x00b9, B:29:0x00c3, B:31:0x00dc), top: B:7:0x0068 }] */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x00b9 A[Catch: NameNotFoundException -> 0x00e1, TryCatch #0 {NameNotFoundException -> 0x00e1, blocks: (B:8:0x0068, B:10:0x007a, B:17:0x0084, B:21:0x0090, B:23:0x00a0, B:27:0x00b9, B:29:0x00c3, B:31:0x00dc), top: B:7:0x0068 }] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final HttpURLConnection c(URL url, String str) {
-        PackageInfo e2;
-        Signature[] signatureArr;
-        byte[] bArr;
-        MessageDigest messageDigest;
-        try {
-            HttpURLConnection httpURLConnection = (HttpURLConnection) url.openConnection();
-            httpURLConnection.setConnectTimeout(10000);
-            httpURLConnection.setUseCaches(false);
-            httpURLConnection.setReadTimeout(10000);
-            httpURLConnection.addRequestProperty("Content-Type", "application/json");
-            httpURLConnection.addRequestProperty("Accept", "application/json");
-            httpURLConnection.addRequestProperty("Content-Encoding", "gzip");
-            httpURLConnection.addRequestProperty("Cache-Control", "no-cache");
-            Context context = this.a;
-            httpURLConnection.addRequestProperty("X-Android-Package", context.getPackageName());
-            th5 th5Var = (th5) this.b.get();
-            if (th5Var != null) {
-                try {
-                    httpURLConnection.addRequestProperty("x-firebase-client", (String) Tasks.await(((tb3) th5Var).b()));
-                } catch (InterruptedException e3) {
-                    Thread.currentThread().interrupt();
-                    Log.w("ContentValues", "Failed to get heartbeats header", e3);
-                } catch (ExecutionException e4) {
-                    Log.w("ContentValues", "Failed to get heartbeats header", e4);
+    public static void H1(String str, ArrayList arrayList) {
+        arrayList.clear();
+        if (str != null) {
+            String trim = str.trim();
+            if (trim.length() >= 3) {
+                if (ve6.M0(2131745428, null).toLowerCase().startsWith(trim) || "today".startsWith(trim)) {
+                    Calendar calendar = Calendar.getInstance();
+                    int i = calendar.get(1);
+                    int i2 = calendar.get(2);
+                    int i3 = calendar.get(5);
+                    calendar.set(i, i2, i3, 0, 0, 0);
+                    long timeInMillis = calendar.getTimeInMillis();
+                    calendar.set(i, i2, i3 + 1, 0, 0, 0);
+                    arrayList.add(new oj4(timeInMillis, calendar.getTimeInMillis() - 1, ve6.M0(2131745428, null)));
+                    return;
                 }
-            }
-            String str2 = null;
-            try {
-                e2 = x7d.a(context).e(64, context.getPackageName());
-                signatureArr = e2.signatures;
-            } catch (PackageManager.NameNotFoundException e5) {
-                Log.e("ContentValues", "No such package: " + context.getPackageName(), e5);
-            }
-            if (signatureArr != null && signatureArr.length == 1) {
-                int i = 0;
-                while (true) {
-                    if (i >= 2) {
-                        messageDigest = null;
-                        break;
-                    }
-                    try {
-                        messageDigest = MessageDigest.getInstance("SHA1");
-                    } catch (NoSuchAlgorithmException unused) {
-                    }
-                    if (messageDigest != null) {
-                        break;
-                    }
-                    i++;
+                if (ve6.M0(2131745427, null).toLowerCase().startsWith(trim) || "yesterday".startsWith(trim)) {
+                    Calendar calendar2 = Calendar.getInstance();
+                    int i4 = calendar2.get(1);
+                    int i5 = calendar2.get(2);
+                    int i6 = calendar2.get(5);
+                    calendar2.set(i4, i5, i6, 0, 0, 0);
+                    long timeInMillis2 = calendar2.getTimeInMillis() - 86400000;
+                    calendar2.set(i4, i5, i6 + 1, 0, 0, 0);
+                    arrayList.add(new oj4(timeInMillis2, calendar2.getTimeInMillis() - 86400001, ve6.M0(2131745427, null)));
+                    return;
                 }
-                if (messageDigest != null) {
-                    bArr = messageDigest.digest(e2.signatures[0].toByteArray());
-                    if (bArr != null) {
-                        Log.e("ContentValues", "Could not get fingerprint hash for package: " + context.getPackageName());
-                    } else {
-                        int length = bArr.length;
-                        StringBuilder sb = new StringBuilder(length << 1);
-                        for (int i2 = 0; i2 < length; i2++) {
-                            char[] cArr = mjd.a;
-                            sb.append(cArr[(bArr[i2] & 240) >>> 4]);
-                            sb.append(cArr[bArr[i2] & 15]);
+                Calendar calendar3 = Calendar.getInstance();
+                int i7 = -1;
+                if (trim.length() > 3) {
+                    SimpleDateFormat simpleDateFormat = new SimpleDateFormat("EEEE", Locale.ENGLISH);
+                    for (int i8 = 0; i8 < 7; i8++) {
+                        calendar3.set(7, i8);
+                        if (ve6.D0().A0().format(calendar3.getTime()).toLowerCase().startsWith(trim) || simpleDateFormat.format(calendar3.getTime()).toLowerCase().startsWith(trim)) {
+                            i7 = i8;
+                            break;
                         }
-                        str2 = sb.toString();
                     }
-                    httpURLConnection.addRequestProperty("X-Android-Cert", str2);
-                    httpURLConnection.addRequestProperty("x-goog-api-key", str);
-                    return httpURLConnection;
+                }
+                if (i7 >= 0) {
+                    Calendar calendar4 = Calendar.getInstance();
+                    long timeInMillis3 = calendar4.getTimeInMillis();
+                    calendar4.set(7, i7);
+                    if (calendar4.getTimeInMillis() > timeInMillis3) {
+                        calendar4.setTimeInMillis(calendar4.getTimeInMillis() - 604800000);
+                    }
+                    int i9 = calendar4.get(1);
+                    int i10 = calendar4.get(2);
+                    int i11 = calendar4.get(5);
+                    calendar4.set(i9, i10, i11, 0, 0, 0);
+                    long timeInMillis4 = calendar4.getTimeInMillis();
+                    calendar4.set(i9, i10, i11 + 1, 0, 0, 0);
+                    arrayList.add(new oj4(timeInMillis4, calendar4.getTimeInMillis() - 1, ve6.D0().A0().format(timeInMillis4)));
+                    return;
+                }
+                Matcher matcher = o3.matcher(trim);
+                if (matcher.matches()) {
+                    String group = matcher.group(1);
+                    String group2 = matcher.group(3);
+                    int parseInt = Integer.parseInt(group);
+                    int parseInt2 = Integer.parseInt(group2);
+                    if (parseInt <= 0 || parseInt > 31) {
+                        if (parseInt < 2013 || parseInt2 > 12) {
+                            return;
+                        }
+                        G1(parseInt2 - 1, parseInt, arrayList);
+                        return;
+                    }
+                    if (parseInt2 >= 2013 && parseInt <= 12) {
+                        G1(parseInt - 1, parseInt2, arrayList);
+                        return;
+                    } else {
+                        if (parseInt2 <= 12) {
+                            F1(parseInt - 1, parseInt2 - 1, arrayList);
+                            return;
+                        }
+                        return;
+                    }
+                }
+                Matcher matcher2 = p3.matcher(trim);
+                if (matcher2.matches()) {
+                    String group3 = matcher2.group(1);
+                    String group4 = matcher2.group(3);
+                    String group5 = matcher2.group(5);
+                    if (matcher2.group(2).equals(matcher2.group(4))) {
+                        int parseInt3 = Integer.parseInt(group3);
+                        int parseInt4 = Integer.parseInt(group4) - 1;
+                        int parseInt5 = Integer.parseInt(group5);
+                        if (parseInt5 >= 10 && parseInt5 <= 99) {
+                            parseInt5 += 2000;
+                        }
+                        int i12 = parseInt5;
+                        int i13 = Calendar.getInstance().get(1);
+                        int i14 = parseInt3 - 1;
+                        if (parseInt4 < 0 || parseInt4 >= 12 || i14 < 0 || i14 >= q3[parseInt4] || i12 < 2013 || i12 > i13) {
+                            return;
+                        }
+                        Calendar calendar5 = Calendar.getInstance();
+                        calendar5.set(i12, parseInt4, parseInt3, 0, 0, 0);
+                        long timeInMillis5 = calendar5.getTimeInMillis();
+                        calendar5.set(i12, parseInt4, parseInt3 + 1, 0, 0, 0);
+                        arrayList.add(new oj4(timeInMillis5, calendar5.getTimeInMillis() - 1, ve6.D0().C0().format(timeInMillis5)));
+                        return;
+                    }
+                    return;
+                }
+                if (l3.matcher(trim).matches()) {
+                    int intValue = Integer.valueOf(trim).intValue();
+                    int i15 = Calendar.getInstance().get(1);
+                    if (intValue < 2013) {
+                        while (i15 >= 2013) {
+                            Calendar calendar6 = Calendar.getInstance();
+                            calendar6.set(i15, 0, 1, 0, 0, 0);
+                            long timeInMillis6 = calendar6.getTimeInMillis();
+                            calendar6.set(i15 + 1, 0, 1, 0, 0, 0);
+                            arrayList.add(new oj4(timeInMillis6, calendar6.getTimeInMillis() - 1, Integer.toString(i15)));
+                            i15--;
+                        }
+                        return;
+                    }
+                    if (intValue <= i15) {
+                        Calendar calendar7 = Calendar.getInstance();
+                        calendar7.set(intValue, 0, 1, 0, 0, 0);
+                        long timeInMillis7 = calendar7.getTimeInMillis();
+                        calendar7.set(intValue + 1, 0, 1, 0, 0, 0);
+                        arrayList.add(new oj4(timeInMillis7, calendar7.getTimeInMillis() - 1, Integer.toString(intValue)));
+                        return;
+                    }
+                    return;
+                }
+                Matcher matcher3 = m3.matcher(trim);
+                if (matcher3.matches()) {
+                    String group6 = matcher3.group(1);
+                    String group7 = matcher3.group(2);
+                    int I1 = I1(group6);
+                    if (I1 >= 0) {
+                        int intValue2 = Integer.valueOf(group7).intValue();
+                        if (intValue2 > 0 && intValue2 <= 31) {
+                            F1(intValue2 - 1, I1, arrayList);
+                            return;
+                        } else if (intValue2 >= 2013) {
+                            G1(I1, intValue2, arrayList);
+                            return;
+                        }
+                    }
+                }
+                Matcher matcher4 = n3.matcher(trim);
+                if (matcher4.matches()) {
+                    String group8 = matcher4.group(1);
+                    int I12 = I1(matcher4.group(2));
+                    if (I12 >= 0) {
+                        int intValue3 = Integer.valueOf(group8).intValue();
+                        if (intValue3 > 0 && intValue3 <= 31) {
+                            F1(intValue3 - 1, I12, arrayList);
+                            return;
+                        } else if (intValue3 >= 2013) {
+                            G1(I12, intValue3, arrayList);
+                        }
+                    }
+                }
+                if (TextUtils.isEmpty(trim) || trim.length() <= 2) {
+                    return;
+                }
+                int I13 = I1(trim);
+                long timeInMillis8 = Calendar.getInstance().getTimeInMillis();
+                if (I13 >= 0) {
+                    for (int i16 = Calendar.getInstance().get(1); i16 >= 2013; i16--) {
+                        Calendar calendar8 = Calendar.getInstance();
+                        calendar8.set(i16, I13, 1, 0, 0, 0);
+                        long timeInMillis9 = calendar8.getTimeInMillis();
+                        if (timeInMillis9 <= timeInMillis8) {
+                            calendar8.add(2, 1);
+                            arrayList.add(new oj4(timeInMillis9, calendar8.getTimeInMillis() - 1, ve6.D0().u0().format(timeInMillis9)));
+                        }
+                    }
                 }
             }
-            bArr = null;
-            if (bArr != null) {
-            }
-            httpURLConnection.addRequestProperty("X-Android-Cert", str2);
-            httpURLConnection.addRequestProperty("x-goog-api-key", str);
-            return httpURLConnection;
-        } catch (IOException unused2) {
-            throw new wj4("Firebase Installations Service is unavailable. Please try again later.");
         }
+    }
+
+    public static int I1(String str) {
+        String[] strArr = {ve6.M0(2131748832, null).toLowerCase(), ve6.M0(2131750786, null).toLowerCase(), ve6.M0(2131748429, null).toLowerCase(), ve6.M0(2131754158, null).toLowerCase(), ve6.M0(2131748408, null).toLowerCase(), ve6.M0(2131748810, null).toLowerCase(), ve6.M0(2131748812, null).toLowerCase(), ve6.M0(2131753880, null).toLowerCase(), ve6.M0(2131745285, null).toLowerCase(), ve6.M0(2131747549, null).toLowerCase(), ve6.M0(2131747554, null).toLowerCase(), ve6.M0(2131751562, null).toLowerCase()};
+        String[] strArr2 = new String[12];
+        Calendar calendar = Calendar.getInstance();
+        for (int i = 1; i <= 12; i++) {
+            calendar.set(0, 0, 0, 0, 0, 0);
+            calendar.set(2, i);
+            strArr2[i - 1] = calendar.getDisplayName(2, 2, Locale.ENGLISH).toLowerCase();
+        }
+        for (int i2 = 0; i2 < 12; i2++) {
+            if (strArr2[i2].startsWith(str) || strArr[i2].startsWith(str)) {
+                return i2;
+            }
+        }
+        return -1;
+    }
+
+    public final void J1(ArrayList arrayList, ArrayList arrayList2, boolean z) {
+        ArrayList arrayList3 = this.g3;
+        arrayList3.clear();
+        ArrayList arrayList4 = this.f3;
+        arrayList3.addAll(arrayList4);
+        arrayList4.clear();
+        if (arrayList != null) {
+            for (int i = 0; i < arrayList.size(); i++) {
+                Object obj = arrayList.get(i);
+                if (obj instanceof TLRPC.User) {
+                    TLRPC.User user = (TLRPC.User) obj;
+                    qj4 qj4Var = new qj4(R.drawable.search_users_filled, 4, bgc.h(bgc.t0).f().id == user.id ? ve6.M0(2131745621, null) : pw2.m(10, user.first_name, user.last_name));
+                    qj4Var.f = user;
+                    arrayList4.add(qj4Var);
+                } else if (obj instanceof TLRPC.Chat) {
+                    TLRPC.Chat chat = (TLRPC.Chat) obj;
+                    String str = chat.title;
+                    if (str.length() > 12) {
+                        str = str.substring(0, 10).concat("...");
+                    }
+                    qj4 qj4Var2 = new qj4(R.drawable.search_users_filled, 4, str);
+                    qj4Var2.f = chat;
+                    arrayList4.add(qj4Var2);
+                }
+            }
+        }
+        if (arrayList2 != null) {
+            for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+                oj4 oj4Var = (oj4) arrayList2.get(i2);
+                qj4 qj4Var3 = new qj4(R.drawable.search_date_filled, 6, oj4Var.a);
+                qj4Var3.g = oj4Var;
+                arrayList4.add(qj4Var3);
+            }
+        }
+        if (z) {
+            arrayList4.add(new qj4(R.drawable.chats_archive, 2131754135, null, 7));
+        }
+        if (getAdapter() != null) {
+            z31 z31Var = new z31((byte) 4, (Object) getAdapter(), false);
+            k28.a(this.j3, true).b(z31Var);
+            if (arrayList4.isEmpty() || !z31Var.b) {
+                return;
+            }
+            this.h3.g1(0, 0);
+        }
+    }
+
+    public ArrayList<cub> getThemeDescriptions() {
+        ArrayList<cub> arrayList = new ArrayList<>();
+        arrayList.add(new cub(this, 0, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, ctb.e7));
+        arrayList.add(new cub(this, 0, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, ctb.f7));
+        return arrayList;
+    }
+
+    @Override // androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.i3) {
+            canvas.drawRect(0.0f, getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight(), ctb.j0);
+        }
+    }
+
+    @Override // tb9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (isEnabled()) {
+            return super.onInterceptTouchEvent(motionEvent);
+        }
+        return false;
+    }
+
+    @Override // tb9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (isEnabled()) {
+            return super.onTouchEvent(motionEvent);
+        }
+        return false;
+    }
+
+    @Override // vsb
+    public final void updateColors() {
+        for (int i = 0; i < getCachedChildCount(); i++) {
+            View Q = Q(i);
+            if (Q instanceof pj4) {
+                ((pj4) Q).updateColors();
+            }
+        }
+        for (int i2 = 0; i2 < getAttachedScrapChildCount(); i2++) {
+            View P = P(i2);
+            if (P instanceof pj4) {
+                ((pj4) P).updateColors();
+            }
+        }
+    }
+
+    @Override // vsb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

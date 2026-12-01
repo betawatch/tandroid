@@ -1,43 +1,31 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-import java.util.HashSet;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class t61 extends View implements qrb {
-    public Paint a;
-    public Paint b;
-    public float c;
-    public mm d;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class t61 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ l71 b;
+    public final /* synthetic */ p c;
+    public final /* synthetic */ b71 d;
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        RectF rectF = hl.P;
-        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        canvas.drawRoundRect(rectF, hl.M(3.0f), hl.M(3.0f), this.b);
-        rectF.set(0.0f, 0.0f, this.d.e(false, this.c) * getMeasuredWidth(), getMeasuredHeight());
-        canvas.drawRoundRect(rectF, hl.M(3.0f), hl.M(3.0f), this.a);
+    public /* synthetic */ t61(l71 l71Var, p pVar, b71 b71Var, byte b) {
+        this.a = b;
+        this.b = l71Var;
+        this.c = pVar;
+        this.d = b71Var;
     }
 
-    @Override // qrb
-    public final void updateColors() {
-        try {
-            Paint paint = this.a;
-            int i = xrb.N6;
-            paint.setColor(xrb.w0(null, i, false));
-            this.b.setColor(xrb.p1(0.2f, xrb.w0(null, i, false)));
-            invalidate();
-        } catch (Exception e) {
-            ed4.g(e, true);
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                Utilities.e.c(new t61(this.b, this.c, this.d, (byte) 1));
+                break;
+            default:
+                this.b.f0(this.c, this.d);
+                break;
         }
-    }
-
-    @Override // qrb
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

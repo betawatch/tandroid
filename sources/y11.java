@@ -1,117 +1,85 @@
 // default package
 
-import android.animation.AnimatorSet;
-import java.util.LinkedList;
+import android.view.View;
+import android.widget.FrameLayout;
+import j$.util.Objects;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class y11 implements dt3 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+public final class y11 implements View.OnLayoutChangeListener {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ h31 b;
 
-    public /* synthetic */ y11(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    public y11(h31 h31Var, boolean z) {
+        this.b = h31Var;
+        this.a = z;
     }
 
-    @Override // dt3
-    public final void a(pta ptaVar, boolean z, float f, float f2) {
-        byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                fv0 fv0Var = (fv0) obj;
-                ((a21) obj2).setInOutOffset(0.0f);
-                if (!z) {
-                    fv0Var.run();
-                    break;
-                }
-                break;
-            case 1:
-                qn1 qn1Var = (qn1) obj;
-                AnimatorSet animatorSet = ((s12) obj2).A0;
-                if (animatorSet != null && !animatorSet.isRunning()) {
-                    qn1Var.run();
-                    break;
-                }
-                break;
-            case 2:
-                s12 s12Var = (s12) ((a12) obj2).d;
-                s12Var.w2.setTranslationY(0.0f);
-                s12Var.w2.m(s12Var.i4);
-                s12Var.X0.g();
-                s12Var.b.invalidate();
-                ((vq0) obj).run();
-                s12Var.L1(0);
-                break;
-            case 3:
-                n22 n22Var = (n22) obj2;
-                Runnable runnable = (Runnable) obj;
-                if (ptaVar == n22Var.H) {
-                    n22Var.H = null;
-                    if (runnable != null) {
-                        runnable.run();
-                    }
-                    Runnable runnable2 = n22Var.F;
-                    if (runnable2 != null) {
-                        runnable2.run();
-                    }
-                    float f3 = n22Var.h;
-                    if (f3 != -1.0f) {
-                        boolean z2 = n22Var.s;
-                        n22Var.s = true;
-                        n22Var.setOffsetY(f3);
-                        n22Var.h = -1.0f;
-                        n22Var.s = z2;
-                    }
-                    n22Var.n = -2.1474836E9f;
-                    break;
-                }
-                break;
-            case 4:
-                ((rx4) obj2).b(0.0f);
-                ((qm4) obj).run();
-                break;
-            case 5:
-                k28 k28Var = (k28) obj2;
-                sj7 sj7Var = (sj7) obj;
-                LinkedList linkedList = k28Var.V;
-                k28Var.U = null;
-                sj7Var.C = null;
-                sj7Var.x();
-                if (!z) {
-                    sj7Var.h = 1.0f;
-                    sj7Var.x();
-                    if (!linkedList.isEmpty()) {
-                        ((Runnable) linkedList.poll()).run();
-                        k28Var.W.poll();
-                        break;
+    @Override // android.view.View.OnLayoutChangeListener
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        d21 d21Var;
+        h31 h31Var = this.b;
+        l21 l21Var = h31Var.e;
+        l21Var.removeOnLayoutChangeListener(this);
+        if (h31Var.m) {
+            l21Var.onShow();
+            e eVar = h31Var.g;
+            boolean z = this.a;
+            if (z && (eVar instanceof knc)) {
+                eVar = ((knc) eVar).b0();
+            }
+            FrameLayout frameLayout = h31Var.h;
+            if (eVar == null || (d21Var = eVar.getBulletinDelegate()) == null) {
+                if (frameLayout != null) {
+                    Object tag = frameLayout.getTag(R.id.bulletin_delegate_tag);
+                    if (tag instanceof d21) {
+                        d21Var = (d21) tag;
                     }
                 }
-                break;
-            case 6:
-                uba ubaVar = (uba) obj2;
-                pta ptaVar2 = (pta) obj;
-                if (!z) {
-                    ubaVar.z.remove(ptaVar2);
-                    ptaVar.d();
-                    break;
+                d21Var = null;
+            }
+            h31Var.q = d21Var;
+            byte b = 1;
+            if (d21Var == null && eVar != null) {
+                d21Var = new jg0(eVar, b);
+                h31Var.q = d21Var;
+            }
+            tua tuaVar = h31Var.d;
+            if (tuaVar == null || !tuaVar.f) {
+                h31Var.p = d21Var != null ? d21Var.e(h31Var.a) : 0;
+            }
+            d21 d21Var2 = h31Var.q;
+            if (d21Var2 != null) {
+                d21Var2.g(h31Var);
+            }
+            if (eVar != null) {
+                eVar.setupBulletinGlass(h31Var);
+            }
+            if (fg7.e1().getBoolean("view_animations", true) && !h31Var.t) {
+                if (l21Var != null && h31Var.r == null) {
+                    h31Var.r = l21Var.createTransition();
                 }
-                break;
-            default:
-                lx1 lx1Var = (lx1) obj2;
-                pta ptaVar3 = (pta) obj;
-                if (!z) {
-                    lx1Var.z.remove(ptaVar3);
-                    ptaVar.d();
-                    break;
-                } else {
-                    lx1Var.getClass();
-                    break;
-                }
+                l21Var.transitionRunningEnter = true;
+                l21Var.delegate = h31Var.q;
+                l21Var.invalidate();
+                k21 k21Var = h31Var.r;
+                Objects.requireNonNull(l21Var);
+                k21Var.c(l21Var, new v11(l21Var, (byte) 1), new gs0(this, (byte) 11), new w52((byte) 2, this, z));
+                return;
+            }
+            d21 d21Var3 = h31Var.q;
+            l21Var.delegate = d21Var3;
+            if (d21Var3 != null && !z) {
+                d21Var3.b(l21Var.getHeight());
+            }
+            h31Var.l();
+            l21Var.onEnterTransitionStart();
+            l21Var.onEnterTransitionEnd();
+            if (h31Var.v) {
+                h31Var.i(true);
+            }
         }
     }
 }

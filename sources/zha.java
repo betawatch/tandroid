@@ -1,60 +1,96 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class zha extends am3 {
-    public final /* synthetic */ aia n;
+public final class zha {
+    public if9 a;
+    public cf9 b;
+    public Paint c;
+    public Paint d;
+    public Paint e;
+    public Paint f;
+    public Paint g;
+    public qha h;
+    public float i;
+    public float j;
+    public yha k;
+    public vha l;
+    public ArrayList m;
+    public ArrayList n;
+    public Matrix o;
+    public float[] p;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zha(aia aiaVar, Context context, int i, trb trbVar) {
-        super(i, trbVar, context, true, true);
-        this.n = aiaVar;
+    public static float a(float f, float f2, float f3, float f4, float f5, float f6) {
+        float f7 = f5 - f3;
+        float f8 = f6 - f4;
+        float max = Math.max(Math.min((((f2 - f4) * f8) + ((f - f3) * f7)) / ((f8 * f8) + (f7 * f7)), 1.0f), 0.0f);
+        float f9 = ((f7 * max) + f3) - f;
+        float f10 = ((max * f8) + f4) - f2;
+        return (float) Math.sqrt((f10 * f10) + (f9 * f9));
     }
 
-    @Override // am3, xa9
-    public final void t(ub9 ub9Var, int i) {
-        TLRPC.Chat chat;
-        hi5 hi5Var = (hi5) ub9Var.a;
-        dia diaVar = this.n.L;
-        TLRPC.User user = null;
-        if (diaVar.c2 || diaVar.d2) {
-            int i2 = xrb.eh;
-            int i3 = xrb.Wg;
-            vsb.X(hi5Var.b, i2, null);
-            hi5Var.I = i3;
-            hi5Var.w.b(xrb.B5, i3, xrb.C5);
-        }
-        TLRPC.TL_topPeer tL_topPeer = (TLRPC.TL_topPeer) qu6.d0(diaVar.a).j1.get(i);
-        TLRPC.Peer peer = tL_topPeer.peer;
-        long j = peer.user_id;
-        if (j != 0) {
-            user = ef7.s1(diaVar.a).X1(Long.valueOf(tL_topPeer.peer.user_id));
-            chat = null;
-        } else {
-            long j2 = peer.channel_id;
-            if (j2 != 0) {
-                j = -j2;
-                chat = ef7.s1(diaVar.a).M0(Long.valueOf(tL_topPeer.peer.channel_id));
-            } else {
-                long j3 = peer.chat_id;
-                if (j3 != 0) {
-                    j = -j3;
-                    chat = ef7.s1(diaVar.a).M0(Long.valueOf(tL_topPeer.peer.chat_id));
-                } else {
-                    chat = null;
-                    j = 0;
-                }
+    public final void b(Canvas canvas, pra praVar, yha yhaVar) {
+        float width = (yhaVar.d / praVar.a) * canvas.getWidth();
+        float height = (yhaVar.e / praVar.b) * canvas.getHeight();
+        float M = gl.M(5.0f);
+        boolean z = yhaVar.a;
+        canvas.drawCircle(width, height, M, z ? this.d : this.f);
+        canvas.drawCircle((yhaVar.d / praVar.a) * canvas.getWidth(), (yhaVar.e / praVar.b) * canvas.getHeight(), gl.M(5.0f), z ? this.e : this.g);
+    }
+
+    public final void c(float f, float f2, boolean z) {
+        float[] fArr = this.p;
+        fArr[0] = f;
+        fArr[1] = f2;
+        d(z);
+    }
+
+    public final void d(boolean z) {
+        float[] fArr = this.p;
+        qha qhaVar = this.h;
+        if (qhaVar != null) {
+            float f = qhaVar.h;
+            if (f != 0.0f) {
+                float f2 = fArr[0] - qhaVar.b;
+                fArr[0] = f2;
+                fArr[1] = fArr[1] - qhaVar.c;
+                double d = f * (z ? -1 : 1);
+                float cos = (float) ((Math.cos(d) * f2) - (Math.sin(d) * fArr[1]));
+                float d2 = (float) yo8.d(d, fArr[1], Math.sin(d) * fArr[0]);
+                qha qhaVar2 = this.h;
+                fArr[0] = cos + qhaVar2.b;
+                fArr[1] = d2 + qhaVar2.c;
             }
         }
-        boolean z = j == hi5Var.getDialogId();
-        hi5Var.setTag(Long.valueOf(j));
-        hi5Var.a(j, true, user != null ? jfc.k(user, true) : chat != null ? chat.title : "");
-        boolean z2 = diaVar.P1.h(j) >= 0;
-        if (hi5Var.x) {
-            hi5Var.w.a(z2, z);
+    }
+
+    public final void e() {
+        qha qhaVar;
+        if9 if9Var = this.a;
+        if (if9Var == null || if9Var.getPainting() == null || (qhaVar = this.h) == null) {
+            return;
         }
+        qhaVar.f = if9Var.getCurrentWeight();
+        v18 painting = if9Var.getPainting();
+        qha qhaVar2 = this.h;
+        int currentColor = if9Var.getCurrentColor();
+        if (qhaVar2 == null) {
+            painting.getClass();
+        } else if (painting.r != null) {
+            painting.f.f(new k95((Object) painting, (Object) qhaVar2, currentColor, (byte) 21));
+        }
+        this.m.clear();
+        this.n.clear();
+        this.h = null;
+        hf9 hf9Var = if9Var.a;
+        if (hf9Var != null) {
+            hf9Var.n();
+        }
+        if9Var.e.z = true;
     }
 }

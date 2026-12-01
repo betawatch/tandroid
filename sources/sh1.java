@@ -1,37 +1,42 @@
 // default package
 
+import android.app.Activity;
 import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class sh1 implements ngc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wh1 b;
+public final class sh1 extends h6a {
+    public final /* synthetic */ nh1 f2;
+    public final /* synthetic */ x5a[] g2;
+    public final /* synthetic */ ki1 h2;
 
-    public /* synthetic */ sh1(wh1 wh1Var, byte b) {
-        this.a = b;
-        this.b = wh1Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sh1(ki1 ki1Var, ki1 ki1Var2, Activity activity, Integer num, int i, ysb ysbVar, int i2, int i3, nh1 nh1Var, x5a[] x5aVarArr) {
+        super(ki1Var2, activity, true, num, i, true, ysbVar, i2, i3);
+        this.h2 = ki1Var;
+        this.f2 = nh1Var;
+        this.g2 = x5aVarArr;
     }
 
-    @Override // ngc
-    public final void a(Object obj) {
-        byte b = this.a;
-        wh1 wh1Var = this.b;
-        View view = (View) obj;
-        switch (b) {
-            case 0:
-                if (view instanceof xub) {
-                    view.setBackgroundColor(xrb.v0(xrb.i5, wh1Var.b));
-                    break;
-                }
-                break;
-            default:
-                if (view instanceof xub) {
-                    xub xubVar = (xub) view;
-                    xubVar.setFallbackWallpaper(xubVar.H.a.b ? null : wh1Var.w);
-                    break;
-                }
-                break;
+    @Override // h6a
+    public final long getDialogId() {
+        return this.h2.a;
+    }
+
+    @Override // h6a
+    public final float getScrimDrawableTranslationY() {
+        return 0.0f;
+    }
+
+    @Override // h6a
+    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
+        this.f2.a(Long.valueOf(l == null ? 0L : l.longValue()), num, tL_starGiftUnique);
+        x5a x5aVar = this.g2[0];
+        if (x5aVar != null) {
+            this.h2.R = null;
+            x5aVar.dismiss();
         }
     }
 }

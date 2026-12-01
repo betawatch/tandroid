@@ -1,31 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import android.content.Context;
+import android.view.MotionEvent;
+import android.view.VelocityTracker;
+import android.view.ViewConfiguration;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class hx4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jx4 b;
+public final class hx4 {
+    public static final int w = ViewConfiguration.getTapTimeout();
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final ix4 f;
+    public final ix4 g;
+    public boolean h;
+    public boolean i;
+    public boolean j;
+    public boolean k;
+    public boolean l;
+    public MotionEvent m;
+    public MotionEvent n;
+    public boolean o;
+    public float p;
+    public float q;
+    public float r;
+    public float s;
+    public boolean t;
+    public VelocityTracker v;
+    public long u = ViewConfiguration.getLongPressTimeout();
+    public final d1 e = new d1(this, (byte) 5);
 
-    public /* synthetic */ hx4(jx4 jx4Var, byte b) {
-        this.a = b;
-        this.b = jx4Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        jx4 jx4Var = this.b;
-        switch (b) {
-            case 0:
-                jx4Var.E();
-                break;
-            default:
-                String str = "https://t.me/giftcode/" + jx4Var.h;
-                gk3 gk3Var = new gk3(se4.j(3, "onlySelect", "dialogsType", true));
-                gk3Var.E2 = new g44(jx4Var, str, (byte) 4);
-                jx4Var.e.presentFragment(gk3Var);
-                ((kx4) jx4Var).r.dismiss();
-                break;
+    public hx4(Context context, ix4 ix4Var) {
+        this.f = ix4Var;
+        this.g = ix4Var;
+        if (context == null) {
+            ue6.j("Context must not be null");
+            throw null;
         }
+        this.t = true;
+        ViewConfiguration viewConfiguration = ViewConfiguration.get(context);
+        int scaledTouchSlop = viewConfiguration.getScaledTouchSlop();
+        int scaledDoubleTapSlop = viewConfiguration.getScaledDoubleTapSlop();
+        this.c = viewConfiguration.getScaledMinimumFlingVelocity();
+        this.d = viewConfiguration.getScaledMaximumFlingVelocity();
+        this.a = scaledTouchSlop * scaledTouchSlop;
+        this.b = scaledDoubleTapSlop * scaledDoubleTapSlop;
     }
 }

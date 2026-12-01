@@ -1,54 +1,81 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.PremiumPreviewFragment;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class wl1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ cv1 b;
-    public final /* synthetic */ int c;
+    public final /* synthetic */ ov1 b;
+    public final /* synthetic */ boolean c;
 
-    public /* synthetic */ wl1(cv1 cv1Var, int i, byte b) {
-        this.a = b;
-        this.b = cv1Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ wl1(ov1 ov1Var, int i) {
+        this.a = (byte) 4;
+        this.b = ov1Var;
         this.c = i;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
+        yc2 yc2Var;
+        a87 messageObject;
         byte b = this.a;
-        int i = this.c;
-        cv1 cv1Var = this.b;
+        boolean z = this.c;
+        ov1 ov1Var = this.b;
         switch (b) {
             case 0:
-                cv1Var.Z8(i);
+                ov1Var.e = ov1Var.getMessagesController().M0(Long.valueOf(ov1Var.e.id));
+                if (ov1Var.X7()) {
+                    TLRPC.Chat chat = ov1Var.e;
+                    if (chat.in_news || !ae2.r0(chat)) {
+                        ov1Var.ub = false;
+                        if (z && !ov1Var.e.in_news) {
+                            ov1Var.O4(true, false, true);
+                            break;
+                        } else {
+                            ov1Var.Xb(ov1Var.e.in_news ? 2131752488 : 2131752490);
+                        }
+                    }
+                }
+                ov1Var.Nc(false);
                 break;
             case 1:
-                cv1Var.a9(i);
+                ov1Var.presentFragment(new PremiumPreviewFragment(0, z ? "upload_speed" : "download_speed"));
                 break;
             case 2:
-                cv1Var.getConnectionsManager().cancelRequest(i, true);
+                ov1Var.getNotificationsController().G(ov1Var.l6, 0L, !z);
+                ov1Var.Nc(false);
+                ov1Var.Xb(z ? 2131752302 : 2131752380);
                 break;
             case 3:
-                this.b.I(this.c, 0, 0, 0, false, true);
+                ov1Var.getMessagesController().b(!z ? 1 : 0, 0, ov1Var.l6);
+                ov1Var.Xb(z ? 2131752232 : 2131752425);
                 break;
             case 4:
-                cv1Var.B8(i);
-                break;
-            case 5:
-                cv1Var.getConnectionsManager().cancelRequest(i, true);
-                break;
-            case 6:
-                cv1Var.getConnectionsManager().cancelRequest(i, true);
-                break;
-            case 7:
-                cv1Var.A8(i);
-                break;
-            case 8:
-                cv1Var.F9(i);
+                jr1 jr1Var = ov1Var.A0;
+                if (jr1Var != null) {
+                    int childCount = jr1Var.getChildCount();
+                    for (int i = 0; i < childCount; i++) {
+                        View childAt = ov1Var.A0.getChildAt(i);
+                        if ((childAt instanceof yc2) && (messageObject = (yc2Var = (yc2) childAt).getMessageObject()) != null && messageObject.T(ov1Var.V3)) {
+                            yc2Var.J3(z ? 1 : 0, true, true);
+                        }
+                    }
+                }
+                ov1Var.V3 = null;
                 break;
             default:
-                cv1Var.getConnectionsManager().cancelRequest(i, true);
+                ov1Var.ed(0, z);
                 break;
         }
+    }
+
+    public /* synthetic */ wl1(ov1 ov1Var, boolean z, byte b) {
+        this.a = b;
+        this.b = ov1Var;
+        this.c = z;
     }
 }

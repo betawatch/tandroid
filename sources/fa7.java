@@ -1,95 +1,49 @@
 // default package
 
-import android.util.SparseArray;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_update;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class fa7 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ ef7 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ long e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object h;
-    public final /* synthetic */ Object n;
-    public final /* synthetic */ Object r;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class fa7 extends g92 {
+    public final /* synthetic */ ja7 B0;
 
-    public /* synthetic */ fa7(ef7 ef7Var, ArrayList arrayList, long j, TLRPC.updates_ChannelDifference updates_channeldifference, TLRPC.Chat chat, ik6 ik6Var, int i, long j2) {
-        this.b = ef7Var;
-        this.f = arrayList;
-        this.c = j;
-        this.h = updates_channeldifference;
-        this.n = chat;
-        this.r = ik6Var;
-        this.d = i;
-        this.e = j2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fa7(ja7 ja7Var, Context context) {
+        super(context, null, false, null);
+        this.B0 = ja7Var;
     }
 
-    /* JADX WARN: Type inference failed for: r8v1, types: [java.io.Serializable, java.lang.Runnable[]] */
-    @Override // java.lang.Runnable
-    public final void run() {
-        int i = 0;
-        switch (this.a) {
-            case 0:
-                ef7 ef7Var = this.b;
-                boolean[] zArr = (boolean[]) this.f;
-                uh7 uh7Var = (uh7) this.h;
-                long j = this.c;
-                ?? r8 = (Runnable[]) this.n;
-                long j2 = this.e;
-                int i2 = this.d;
-                te7 te7Var = (te7) this.r;
-                if (!zArr[0]) {
-                    hl.d3(new qe(ef7Var, zArr, uh7Var.P(j), r8, j2, i2, te7Var, (byte) 3));
-                    break;
-                }
-                break;
-            default:
-                ef7 ef7Var2 = this.b;
-                ArrayList arrayList = (ArrayList) this.f;
-                long j3 = this.c;
-                TLRPC.updates_ChannelDifference updates_channeldifference = (TLRPC.updates_ChannelDifference) this.h;
-                TLRPC.Chat chat = (TLRPC.Chat) this.n;
-                ik6 ik6Var = (ik6) this.r;
-                int i3 = this.d;
-                long j4 = this.e;
-                if (!arrayList.isEmpty()) {
-                    SparseArray sparseArray = new SparseArray();
-                    int size = arrayList.size();
-                    while (i < size) {
-                        Object obj = arrayList.get(i);
-                        int i4 = i + 1;
-                        TL_update.TL_updateMessageID tL_updateMessageID = (TL_update.TL_updateMessageID) obj;
-                        ArrayList arrayList2 = arrayList;
-                        long[] c2 = ef7Var2.getMessagesStorage().c2(tL_updateMessageID.random_id, -j3, null, tL_updateMessageID.id, 0, -1, 0);
-                        if (c2 != null) {
-                            sparseArray.put(tL_updateMessageID.id, c2);
-                        }
-                        i = i4;
-                        arrayList = arrayList2;
-                    }
-                    if (sparseArray.size() != 0) {
-                        hl.d3(new wb7(ef7Var2, sparseArray, (byte) 1));
-                    }
-                }
-                Utilities.d.c(new qc7(ef7Var2, updates_channeldifference, j3, chat, ik6Var, i3, j4));
-                break;
+    @Override // g92, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        ja7 ja7Var = this.B0;
+        ja7Var.X.i0(ja7Var.c0.getAvatarImageView().getX(), ja7Var.c0.getAvatarImageView().getY(), ja7Var.c0.getAvatarImageView().getWidth(), ja7Var.c0.getAvatarImageView().getHeight());
+        if (ja7Var.Z) {
+            canvas.save();
+            canvas.scale(0.9f, 0.9f, ja7Var.X.r(), ja7Var.X.s());
+            ja7Var.X.h(canvas, null);
+            canvas.restore();
+        }
+        if (ja7Var.Y) {
+            int r = (int) (ja7Var.X.r() - (ctb.T0.getIntrinsicWidth() / 2));
+            int s = (int) (ja7Var.X.s() - (ctb.T0.getIntrinsicHeight() / 2));
+            Drawable drawable = ctb.T0;
+            drawable.setBounds(r, s, drawable.getIntrinsicWidth() + r, ctb.T0.getIntrinsicHeight() + s);
+            ctb.T0.draw(canvas);
         }
     }
 
-    public /* synthetic */ fa7(ef7 ef7Var, boolean[] zArr, uh7 uh7Var, long j, Runnable[] runnableArr, long j2, int i, te7 te7Var) {
-        this.b = ef7Var;
-        this.f = zArr;
-        this.h = uh7Var;
-        this.c = j;
-        this.n = runnableArr;
-        this.e = j2;
-        this.d = i;
-        this.r = te7Var;
+    @Override // g92, android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.B0.X.I();
+    }
+
+    @Override // g92, android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.B0.X.K();
     }
 }

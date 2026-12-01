@@ -1,27 +1,25 @@
 // default package
 
-import j$.util.Objects;
-import java.util.List;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class vo4 {
-    public String a;
-    public String b;
-    public List c;
+public final class vo4 extends ey2 {
+    public wo4 a;
+    public /* synthetic */ Object b;
+    public final /* synthetic */ wo4 c;
+    public int d;
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof vo4)) {
-            return false;
-        }
-        vo4 vo4Var = (vo4) obj;
-        return Objects.equals(this.a, vo4Var.a) && Objects.equals(this.b, vo4Var.b) && Objects.equals(this.c, vo4Var.c);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vo4(wo4 wo4Var, dy2 dy2Var) {
+        super(dy2Var);
+        this.c = wo4Var;
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.a, this.b, this.c);
+    @Override // ag0
+    public final Object invokeSuspend(Object obj) {
+        this.b = obj;
+        this.d |= TLObject.FLAG_31;
+        return this.c.c(null, this);
     }
 }

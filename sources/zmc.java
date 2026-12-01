@@ -1,43 +1,27 @@
 // default package
 
-import java.util.ArrayList;
+import android.graphics.Outline;
+import android.view.View;
+import android.view.ViewOutlineProvider;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class zmc extends cnc {
-    public boolean a = false;
-    public int b = 0;
-    public final /* synthetic */ anc c;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class zmc extends ViewOutlineProvider {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ float b;
 
-    public zmc(anc ancVar) {
-        this.c = ancVar;
+    public zmc(int i, float f) {
+        this.a = i;
+        this.b = f;
     }
 
-    @Override // cnc, bnc
-    public final void b() {
-        if (this.a) {
-            return;
-        }
-        this.a = true;
-        cnc cncVar = (cnc) this.c.e;
-        if (cncVar != null) {
-            cncVar.b();
-        }
-    }
-
-    @Override // bnc
-    public final void c() {
-        int i = this.b + 1;
-        this.b = i;
-        anc ancVar = this.c;
-        if (i == ((ArrayList) ancVar.c).size()) {
-            cnc cncVar = (cnc) ancVar.e;
-            if (cncVar != null) {
-                cncVar.c();
-            }
-            this.b = 0;
-            this.a = false;
-            ancVar.b = false;
-        }
+    @Override // android.view.ViewOutlineProvider
+    public final void getOutline(View view, Outline outline) {
+        int width = view.getWidth();
+        int i = this.a;
+        int height = view.getHeight() - i;
+        float f = this.b;
+        int i2 = this.a;
+        outline.setRoundRect(i2, i2, width - i, height, f);
     }
 }

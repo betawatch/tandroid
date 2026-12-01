@@ -1,34 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import android.app.Activity;
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class uq1 implements o7, mt1 {
-    public final /* synthetic */ cv1 a;
+public final class uq1 extends FrameLayout {
+    public final /* synthetic */ ov1 a;
 
-    public /* synthetic */ uq1(cv1 cv1Var) {
-        this.a = cv1Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public uq1(ov1 ov1Var, Activity activity) {
+        super(activity);
+        this.a = ov1Var;
     }
 
-    @Override // o7
-    public final void L() {
-        dy9.d(new rl1(this.a, (byte) 0));
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0) {
+            this.a.L5(true);
+        }
+        return super.dispatchKeyEvent(keyEvent);
     }
 
-    @Override // mt1
-    public final void N(String str) {
-        this.a.ra(str, false);
-    }
-
-    @Override // mt1
-    public final void a0(int i) {
-        this.a.I(i, 0, 0, 0, true, true);
-    }
-
-    @Override // o7
-    public final void z() {
-    }
-
-    @Override // mt1
-    public final void E(boolean z, boolean z2) {
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int min = Math.min(View.MeasureSpec.getSize(i2), gl.M(300.0f));
+        if (min == 0) {
+            min = gl.M(300.0f);
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(min, TLObject.FLAG_31));
     }
 }

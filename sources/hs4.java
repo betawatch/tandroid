@@ -1,60 +1,26 @@
 // default package
 
-import android.util.SparseArray;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class hs4 implements r2a {
-    public final SparseArray a;
-    public final SparseArray b;
-    public final long c;
-    public final long d;
-    public final int e;
+public final class hs4 implements gs4 {
+    public final int a;
+    public final /* synthetic */ js4 b;
 
-    public hs4(SparseArray sparseArray, SparseArray sparseArray2, long j, long j2, int i) {
-        this.a = sparseArray;
-        this.b = sparseArray2;
-        this.c = j;
-        this.d = j2;
-        this.e = i;
+    public hs4(js4 js4Var, int i) {
+        this.b = js4Var;
+        this.a = i;
     }
 
-    @Override // r2a
-    public final boolean c() {
-        return true;
-    }
-
-    @Override // r2a
-    public final boolean d() {
+    @Override // gs4
+    public final boolean a(ArrayList arrayList, ArrayList arrayList2) {
+        js4 js4Var = this.b;
+        gr4 gr4Var = js4Var.z;
+        int i = this.a;
+        if (gr4Var == null || i >= 0 || !gr4Var.l().T(-1, 0)) {
+            return js4Var.U(arrayList, arrayList2, i, 1);
+        }
         return false;
-    }
-
-    @Override // r2a
-    public final q2a e(long j) {
-        SparseArray sparseArray = this.a;
-        int i = this.e;
-        long[] jArr = (long[]) sparseArray.get(i);
-        SparseArray sparseArray2 = this.b;
-        long[] jArr2 = (long[]) sparseArray2.get(i);
-        if (jArr == null || jArr2 == null) {
-            jArr = (long[]) sparseArray.get(i);
-            jArr2 = (long[]) sparseArray2.get(i);
-            if (jArr == null || jArr2 == null) {
-                jArr = (long[]) sparseArray.valueAt(0);
-                jArr2 = (long[]) sparseArray2.valueAt(0);
-            }
-        }
-        if (jArr.length == 0 || j < jArr[0]) {
-            t2a t2aVar = new t2a(0L, this.d);
-            return new q2a(t2aVar, t2aVar);
-        }
-        int f = egc.f(jArr, j, true);
-        t2a t2aVar2 = new t2a(jArr[f], jArr2[f]);
-        return new q2a(t2aVar2, t2aVar2);
-    }
-
-    @Override // r2a
-    public final long h() {
-        return this.c;
     }
 }

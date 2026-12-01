@@ -1,22 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
+import android.graphics.Path;
+import android.graphics.RectF;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
 public abstract class d0e {
-    public static final Object a(xx2 xx2Var, Object obj, Object obj2, kt4 kt4Var, kx2 kx2Var) {
-        Object c = smd.c(xx2Var, obj2);
-        try {
-            bua buaVar = new bua(kx2Var, xx2Var);
-            pbc.a(2, kt4Var);
-            Object invoke = kt4Var.invoke(obj, buaVar);
-            smd.a(xx2Var, c);
-            if (invoke == gy2.a) {
-                kx2Var.getClass();
-            }
-            return invoke;
-        } catch (Throwable th) {
-            smd.a(xx2Var, c);
-            throw th;
+    public static RectF a;
+
+    public static void a(Path path, RectF rectF, float f) {
+        if (path == null) {
+            return;
         }
+        if (a == null) {
+            a = new RectF();
+        }
+        float f2 = 2.0f * f;
+        path.rewind();
+        a.set(0.0f, -rectF.height(), f2, (-rectF.height()) + f2);
+        path.arcTo(a, 180.0f, 90.0f);
+        a.set(rectF.width() - f2, -rectF.height(), rectF.width(), (-rectF.height()) + f2);
+        path.arcTo(a, 270.0f, 90.0f);
+        a.set(rectF.width() - f2, -f2, rectF.width(), 0.0f);
+        path.arcTo(a, 0.0f, 90.0f);
+        path.quadTo(f, 0.0f, f, 0.0f);
+        path.cubicTo(gl.M(7.62f), gl.M(-0.5f), gl.M(5.807f), gl.M(-1.502f), gl.M(6.02f), gl.M(-1.386f));
+        path.cubicTo(gl.M(4.814f), gl.M(-0.81f), gl.M(2.706f), gl.M(-0.133f), gl.M(3.6f), gl.M(-0.44f));
+        path.cubicTo(gl.M(1.004f), gl.M(-0.206f), gl.M(-0.047f), gl.M(-0.32f), gl.M(0.247f), gl.M(-0.29f));
+        path.cubicTo(gl.M(-0.334f), gl.M(-1.571f), 0.0f, gl.M(-1.155f), gl.M(-0.06f), gl.M(-1.154f));
+        path.cubicTo(gl.M(1.083f), gl.M(-2.123f), gl.M(1.667f), gl.M(-3.667f), gl.M(1.453f), gl.M(-3.12f));
+        path.cubicTo(gl.M(2.1f), gl.M(-4.793f), gl.M(1.24f), gl.M(-6.267f), gl.M(1.67f), gl.M(-5.53f));
+        float f3 = -f;
+        path.quadTo(0.0f, gl.M(2.187f) + f3, 0.0f, f3);
+        path.close();
+        path.offset(rectF.left, rectF.bottom);
     }
 }

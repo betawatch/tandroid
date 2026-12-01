@@ -1,315 +1,1046 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.RectF;
-import android.graphics.Typeface;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
+import android.text.TextUtils;
+import j$.util.Comparator$-CC;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashSet;
-import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class t8a extends FrameLayout implements qrb {
-    public final wk7 E;
-    public final mm F;
-    public final mm G;
-    public final mm H;
-    public final hn I;
-    public final hf0 a;
-    public final int b;
-    public int c;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final class t8a {
+    public int a;
+    public final TL_stories.StoryItem b;
+    public final long c;
     public final int d;
-    public final xpa e;
-    public final xpa f;
-    public final ImageView h;
-    public long n;
-    public final RectF r;
-    public final boolean s;
-    public final boolean w;
-    public final trb x;
-    public boolean y;
+    public boolean e;
+    public final boolean f;
+    public final boolean j;
+    public final boolean k;
+    public boolean l;
+    public String n;
+    public final boolean q;
+    public final ArrayList g = new ArrayList();
+    public final ArrayList h = new ArrayList();
+    public final ArrayList i = new ArrayList();
+    public boolean m = true;
+    public int o = -1;
+    public final HashSet p = new HashSet();
+    public final ArrayList r = new ArrayList();
+    public final i8a s = new i8a();
 
-    /* JADX WARN: Removed duplicated region for block: B:45:0x015d  */
-    /* JADX WARN: Removed duplicated region for block: B:49:0x016d  */
-    /* JADX WARN: Removed duplicated region for block: B:53:0x0185  */
-    /* JADX WARN: Removed duplicated region for block: B:57:0x0193  */
-    /* JADX WARN: Removed duplicated region for block: B:66:0x01cc  */
-    /* JADX WARN: Removed duplicated region for block: B:68:0x018d  */
-    /* JADX WARN: Removed duplicated region for block: B:70:0x0175  */
-    /* JADX WARN: Removed duplicated region for block: B:72:0x0165  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public t8a(trb trbVar, Context context, boolean z, boolean z2) {
-        super(context);
-        int i;
-        int i2;
-        int i3;
-        this.b = -1;
-        this.d = wec.t0;
-        wk7 wk7Var = new wk7(this, (byte) 26);
-        this.E = wk7Var;
-        v43 v43Var = v43.h;
-        this.F = new mm(350L, this, v43Var);
-        this.G = new mm(350L, this, v43Var);
-        this.H = new mm(350L, this, v43Var);
-        hn hnVar = new hn(false, true, false);
-        this.I = hnVar;
-        hnVar.n(0.3f, 320L, v43Var);
-        hnVar.w(hl.M(12.0f));
-        hnVar.x(Typeface.DEFAULT_BOLD);
-        hnVar.b = 17;
-        hnVar.setCallback(this);
-        this.x = trbVar;
-        this.s = z;
-        this.w = z2;
-        ImageView imageView = new ImageView(context);
-        this.h = imageView;
-        boolean z3 = xd6.a0;
-        addView(imageView, rwe.d(46, 46.0f, (z3 ? 5 : 3) | 16, z3 ? 0.0f : 13.0f, 0.0f, z3 ? 13.0f : 0.0f, 0.0f));
-        xpa xpaVar = new xpa(context);
-        this.f = xpaVar;
-        xpaVar.setTextSize(16);
-        xpaVar.setGravity(xd6.a0 ? 5 : 3);
-        xpaVar.setTypeface(hl.o());
-        boolean z4 = xd6.a0;
-        addView(xpaVar, rwe.d(-1, 20.0f, (z4 ? 5 : 3) | 48, z4 ? 16.0f : 73.0f, 9.33f, z4 ? 73.0f : 16.0f, 0.0f));
-        xpa xpaVar2 = new xpa(context);
-        this.e = xpaVar2;
-        xpaVar2.setTextSize(14);
-        vsb.W(xpaVar2, xrb.A6, trbVar);
-        xpaVar2.setGravity(xd6.a0 ? 5 : 3);
-        boolean z5 = xd6.a0;
-        addView(xpaVar2, rwe.d(-1, 20.0f, (z5 ? 5 : 3) | 48, z5 ? 16.0f : 73.0f, 33.0f, z5 ? 73.0f : 16.0f, 0.0f));
-        xpaVar.setTag(Integer.valueOf(z ? z2 ? xrb.q7 : xrb.ij : xrb.fj));
-        vsb.W(xpaVar, z ? z2 ? xrb.q7 : xrb.ij : xrb.fj, trbVar);
-        if (!z) {
-            i = xrb.dj;
-            i2 = xrb.ej;
-        } else {
-            if (z2) {
-                i3 = xrb.nk;
-                imageView.setTag(Integer.valueOf(i3));
-                hf0 h0 = xrb.h0(hl.M(46.0f), xrb.v0(!z ? z2 ? xrb.nk : xrb.gj : xrb.dj, trbVar), xrb.v0(!z ? z2 ? xrb.nk : xrb.gj : xrb.dj, trbVar));
-                this.a = h0;
-                this.c = 0;
-                this.b = !z ? z2 ? xrb.nk : xrb.gj : xrb.dj;
-                if (z) {
-                    Drawable mutate = getResources().getDrawable(R.drawable.pin).mutate();
-                    vsb.x(this, mutate, xrb.ej, trbVar, PorterDuff.Mode.MULTIPLY);
-                    jn2 jn2Var = new jn2(h0, mutate);
-                    int M = hl.M(46.0f);
-                    int M2 = hl.M(46.0f);
-                    jn2Var.h = M;
-                    jn2Var.n = M2;
-                    int M3 = hl.M(24.0f);
-                    int M4 = hl.M(24.0f);
-                    jn2Var.e = M3;
-                    jn2Var.f = M4;
-                    imageView.setBackgroundDrawable(jn2Var);
-                } else {
-                    this.r = new RectF();
-                    hia hiaVar = new hia(getContext(), z2 ? 5 : 4);
-                    vsb.x(this, hiaVar, xrb.hj, trbVar, PorterDuff.Mode.MULTIPLY);
-                    jn2 jn2Var2 = new jn2(h0, hiaVar);
-                    int M5 = hl.M(46.0f);
-                    int M6 = hl.M(46.0f);
-                    jn2Var2.h = M5;
-                    jn2Var2.n = M6;
-                    imageView.setBackgroundDrawable(jn2Var2);
-                    if (!z2) {
-                        hl.r(wk7Var);
-                        hl.e3(wk7Var, 1000L);
-                    }
-                }
-                setWillNotDraw(false);
-            }
-            i = xrb.gj;
-            i2 = xrb.hj;
+    public t8a(int i, long j, TL_stories.StoryItem storyItem) {
+        TL_stories.StoryViews storyViews;
+        this.d = i;
+        this.b = storyItem;
+        this.f = j < 0;
+        this.c = j;
+        TL_stories.StoryViews storyViews2 = storyItem.views;
+        int i2 = storyViews2 == null ? 0 : storyViews2.views_count;
+        this.a = i2;
+        if (i2 < 200) {
+            this.q = true;
         }
-        i3 = i + i2;
-        imageView.setTag(Integer.valueOf(i3));
-        hf0 h02 = xrb.h0(hl.M(46.0f), xrb.v0(!z ? z2 ? xrb.nk : xrb.gj : xrb.dj, trbVar), xrb.v0(!z ? z2 ? xrb.nk : xrb.gj : xrb.dj, trbVar));
-        this.a = h02;
-        this.c = 0;
-        this.b = !z ? z2 ? xrb.nk : xrb.gj : xrb.dj;
+        boolean z = tbb.v(storyItem) && !bgc.h(i).p();
+        this.j = z;
+        if (z && (storyViews = storyItem.views) != null && storyViews.reactions_count > 0) {
+            this.j = false;
+            this.k = true;
+            z = false;
+        }
         if (z) {
+            return;
         }
-        setWillNotDraw(false);
-    }
-
-    private ImageView getImageView() {
-        return this.h;
+        this.l = true;
+        if (storyItem.views != null) {
+            for (int i3 = 0; i3 < storyItem.views.recent_viewers.size(); i3++) {
+                Long l = storyItem.views.recent_viewers.get(i3);
+                long longValue = l.longValue();
+                if (fg7.s1(i).X1(l) != null) {
+                    TL_stories.TL_storyView tL_storyView = new TL_stories.TL_storyView();
+                    tL_storyView.user_id = longValue;
+                    tL_storyView.date = 0;
+                    this.g.add(tL_storyView);
+                }
+            }
+        }
     }
 
     public final void a() {
-        qf6 h = rf6.f(this.d).h(this.n);
-        if (h == null) {
-            b(xd6.M0(2131745338, null), xd6.M0(2131745333, null));
+        String str;
+        String str2;
+        String str3;
+        String str4;
+        if (this.f) {
             return;
         }
-        if (!this.w) {
-            b(xd6.M0(2131745114, null), xd6.M0(2131745113, null));
-            return;
-        }
-        String M0 = xd6.M0(2131744487, null);
-        int i = h.h.k.edit_date;
-        b(M0, xd6.D(i != 0 ? i : r0.date));
-    }
-
-    @Override // qrb
-    public final void addColorKeys(HashSet hashSet) {
-        int i = this.b;
-        if (i >= 0) {
-            hashSet.add(Integer.valueOf(i));
-        }
-    }
-
-    public final void b(String str, String str2) {
-        this.f.l(str, false);
-        this.e.l(str2, false);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        if (this.r != null) {
-            wk7 wk7Var = this.E;
-            hl.r(wk7Var);
-            hl.e3(wk7Var, 1000L);
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        hl.r(this.E);
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float e;
-        int i;
-        Paint U0;
-        boolean z = this.y;
-        trb trbVar = this.x;
-        if (!z || (U0 = xrb.U0("paintDivider", trbVar)) == null) {
-            canvas2 = canvas;
-        } else {
-            canvas2 = canvas;
-            canvas2.drawRect(xd6.a0 ? 0.0f : hl.M(73.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (xd6.a0 ? hl.M(73.0f) : 0), getMeasuredHeight(), U0);
-        }
-        if (this.w) {
-            return;
-        }
-        int i2 = this.d;
-        qf6 h = rf6.f(i2).h(this.n);
-        mm mmVar = this.F;
-        float f = mmVar.c;
-        int currentTime = ConnectionsManager.getInstance(i2).getCurrentTime();
-        mm mmVar2 = this.G;
-        if (h == null || (i = h.c) < currentTime || h.d == Integer.MAX_VALUE) {
-            mmVar2.getClass();
-            e = mmVar2.e(false, 0.0f);
-        } else {
-            f = Math.abs(i - currentTime) / h.d;
-            e = mmVar2.d(true);
-        }
-        float f2 = e;
-        float f3 = f;
-        if (f2 <= 0.0f) {
-            return;
-        }
-        boolean z2 = xd6.a0;
-        RectF rectF = this.r;
-        if (z2) {
-            rectF.set(hl.M(13.0f), (getMeasuredHeight() / 2.0f) - hl.M(15.0f), hl.M(43.0f), (getMeasuredHeight() / 2.0f) + hl.M(15.0f));
-        } else {
-            rectF.set(getMeasuredWidth() - hl.M(43.0f), (getMeasuredHeight() / 2.0f) - hl.M(15.0f), getMeasuredWidth() - hl.M(13.0f), (getMeasuredHeight() / 2.0f) + hl.M(15.0f));
-        }
-        canvas2.save();
-        float S1 = hl.S1(0.6f, 1.0f, f2);
-        canvas2.scale(S1, S1, rectF.centerX(), rectF.centerY());
-        int v0 = xrb.v0(xrb.jj, trbVar);
-        xrb.l2.setColor(v0);
-        int alpha = xrb.l2.getAlpha();
-        float f4 = alpha;
-        xrb.l2.setAlpha((int) (0.2f * f4 * f2));
-        canvas2.drawArc(this.r, -90.0f, 360.0f, false, xrb.l2);
-        xrb.l2.setAlpha((int) (f4 * f2));
-        canvas.drawArc(this.r, -90.0f, mmVar.e(false, f3) * (-360.0f), false, xrb.l2);
-        xrb.l2.setAlpha(alpha);
-        hn hnVar = this.I;
-        if (h != null) {
-            hnVar.t(xd6.C(Math.abs(h.c - currentTime)), true, true);
-        }
-        int length = hnVar.i.length();
-        float e2 = this.H.e(false, length > 4 ? 0.75f : length > 3 ? 0.85f : 1.0f);
-        canvas.scale(e2, e2, rectF.centerX(), rectF.centerY());
-        hnVar.u(v0);
-        hnVar.C = (int) (f2 * 255.0f);
-        hnVar.setBounds((int) rectF.left, (int) (rectF.centerY() - hl.M(13.0f)), (int) rectF.right, (int) (rectF.centerY() + hl.M(12.0f)));
-        hnVar.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hl.M(60.0f), TLObject.FLAG_30));
-    }
-
-    public void setDialogId(long j) {
-        this.n = j;
-        if (this.s) {
-            a();
-        }
-    }
-
-    public void setHasLocation(boolean z) {
-        if (rf6.f(this.d).h(this.n) == null) {
-            this.f.setAlpha(z ? 1.0f : 0.5f);
-            this.e.setAlpha(z ? 1.0f : 0.5f);
-            this.h.setAlpha(z ? 1.0f : 0.5f);
-        }
-        if (this.s) {
-            a();
-        }
-    }
-
-    @Override // qrb
-    public final void updateColors() {
-        int v0;
-        hf0 hf0Var = this.a;
-        if (hf0Var != null) {
-            try {
-                int i = this.b;
-                if (i < 0 || (v0 = xrb.v0(i, this.x)) == this.c) {
-                    return;
-                }
-                this.c = v0;
-                xrb.F1(hf0Var, v0, false);
-                xrb.F1(hf0Var, v0, true);
-                ImageView imageView = this.h;
-                if (imageView != null) {
-                    imageView.invalidate();
-                }
-            } catch (Exception e) {
-                ed4.g(e, true);
+        ArrayList arrayList = this.g;
+        arrayList.clear();
+        i8a i8aVar = this.s;
+        boolean z = i8aVar.b;
+        ArrayList arrayList2 = this.h;
+        if (z || !TextUtils.isEmpty(i8aVar.c)) {
+            if (TextUtils.isEmpty(i8aVar.c)) {
+                str = null;
+                str2 = null;
+                str3 = null;
+                str4 = null;
+            } else {
+                str = i8aVar.c.trim().toLowerCase();
+                str2 = ve6.D0().S0(str, true, false);
+                str4 = m00.i(" ", str);
+                str3 = m00.i(" ", str2);
             }
+            for (int i = 0; i < arrayList2.size(); i++) {
+                TLRPC.User X1 = fg7.s1(this.d).X1(Long.valueOf(((TL_stories.StoryView) arrayList2.get(i)).user_id));
+                boolean z2 = !i8aVar.b || (X1 != null && X1.contact);
+                if (z2 && str != null) {
+                    String lowerCase = pw2.m(0, X1.first_name, X1.last_name).toLowerCase();
+                    String p = ogc.p(X1);
+                    String J3 = gl.J3(lowerCase);
+                    if ((lowerCase == null || (!lowerCase.startsWith(str) && !lowerCase.contains(str4))) && !J3.startsWith(str2) && !J3.contains(str3) && (p == null || (!p.startsWith(str2) && !p.contains(str3)))) {
+                        z2 = false;
+                    }
+                }
+                if (z2) {
+                    arrayList.add((TL_stories.StoryView) arrayList2.get(i));
+                }
+            }
+        } else {
+            arrayList.addAll(arrayList2);
         }
+        if (i8aVar.a) {
+            return;
+        }
+        Collections.sort(arrayList, Comparator$-CC.comparingInt(new mm((byte) 13)));
     }
 
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.I || super.verifyDrawable(drawable);
+    public final int b() {
+        return (this.f ? this.i : this.g).size();
+    }
+
+    public final void c() {
+        if (this.e || !this.m || this.j) {
+            return;
+        }
+        boolean z = this.f;
+        long j = this.c;
+        final byte b = 0;
+        i8a i8aVar = this.s;
+        int i = this.d;
+        TL_stories.StoryItem storyItem = this.b;
+        final byte b2 = 1;
+        if (z) {
+            TL_stories.TL_getStoryReactionsList tL_getStoryReactionsList = new TL_stories.TL_getStoryReactionsList();
+            tL_getStoryReactionsList.forwards_first = i8aVar.a;
+            tL_getStoryReactionsList.id = storyItem.id;
+            tL_getStoryReactionsList.peer = fg7.s1(i).j1(j);
+            tL_getStoryReactionsList.limit = (this.l || this.i.size() < 20) ? 20 : 100;
+            String str = this.n;
+            tL_getStoryReactionsList.offset = str;
+            if (str == null) {
+                tL_getStoryReactionsList.offset = "";
+            } else {
+                tL_getStoryReactionsList.flags |= 2;
+            }
+            this.e = true;
+            ae4.b("SelfStoryViewsPage reactions load next " + storyItem.id + " " + this.l + " offset=" + tL_getStoryReactionsList.offset);
+            int sendRequest = ConnectionsManager.getInstance(i).sendRequest(tL_getStoryReactionsList, new RequestDelegate(this) { // from class: r8a
+                public final /* synthetic */ t8a b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // org.telegram.tgnet.RequestDelegate
+                public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+                    switch (b) {
+                        case 0:
+                            final byte b3 = 1;
+                            final t8a t8aVar = this.b;
+                            final int[] iArr = r2;
+                            gl.d3(new Runnable() { // from class: s8a
+                                @Override // java.lang.Runnable
+                                public final void run() {
+                                    int i2;
+                                    TL_stories.StoryItem storyItem2;
+                                    boolean z2;
+                                    boolean z3;
+                                    boolean z4;
+                                    byte b4 = b3;
+                                    TLRPC.TL_error tL_error2 = tL_error;
+                                    TLObject tLObject2 = tLObject;
+                                    int[] iArr2 = iArr;
+                                    t8a t8aVar2 = t8aVar;
+                                    switch (b4) {
+                                        case 0:
+                                            ArrayList arrayList = t8aVar2.r;
+                                            ArrayList arrayList2 = t8aVar2.h;
+                                            int i3 = t8aVar2.d;
+                                            TL_stories.StoryItem storyItem3 = t8aVar2.b;
+                                            ArrayList arrayList3 = t8aVar2.g;
+                                            if (iArr2[0] != t8aVar2.o) {
+                                                ae4.b("SelfStoryViewsPage " + storyItem3.id + " localId != reqId");
+                                                break;
+                                            } else {
+                                                t8aVar2.e = false;
+                                                t8aVar2.o = -1;
+                                                if (tLObject2 != null) {
+                                                    TL_stories.StoryViewsList storyViewsList = (TL_stories.StoryViewsList) tLObject2;
+                                                    gl6 gl6Var = fg7.s1(i3).O1().M;
+                                                    if (storyViewsList.views != null) {
+                                                        int i4 = 0;
+                                                        while (i4 < storyViewsList.views.size()) {
+                                                            TL_stories.StoryView storyView = storyViewsList.views.get(i4);
+                                                            TL_stories.StoryItem storyItem4 = storyItem3;
+                                                            if (gl6Var.d(storyView.user_id)) {
+                                                                gl6Var.k(storyView.user_id, Boolean.valueOf(storyView.blocked_my_stories_from));
+                                                            }
+                                                            i4++;
+                                                            storyItem3 = storyItem4;
+                                                        }
+                                                    }
+                                                    storyItem2 = storyItem3;
+                                                    fg7.s1(i3).j4(storyViewsList.users, false);
+                                                    fg7.s1(i3).c4(storyViewsList.chats, false);
+                                                    vi7.a0(i3).n1(storyViewsList.users, storyViewsList.chats, true, false);
+                                                    if (t8aVar2.l) {
+                                                        t8aVar2.l = false;
+                                                        for (int i5 = 0; i5 < arrayList3.size(); i5++) {
+                                                            t8aVar2.p.add(Long.valueOf(((TL_stories.StoryView) arrayList3.get(i5)).user_id));
+                                                        }
+                                                        arrayList3.clear();
+                                                        arrayList2.clear();
+                                                    }
+                                                    boolean z5 = t8aVar2.q;
+                                                    ArrayList<TL_stories.StoryView> arrayList4 = storyViewsList.views;
+                                                    if (z5) {
+                                                        arrayList2.addAll(arrayList4);
+                                                        t8aVar2.a();
+                                                    } else {
+                                                        arrayList3.addAll(arrayList4);
+                                                    }
+                                                    if (storyViewsList.views.isEmpty()) {
+                                                        z2 = false;
+                                                        t8aVar2.m = false;
+                                                    } else {
+                                                        t8aVar2.m = true;
+                                                        z2 = false;
+                                                    }
+                                                    String str2 = storyViewsList.next_offset;
+                                                    t8aVar2.n = str2;
+                                                    if (TextUtils.isEmpty(str2)) {
+                                                        t8aVar2.m = z2;
+                                                    }
+                                                    TL_stories.StoryViews storyViews = storyItem2.views;
+                                                    if (storyViews == null) {
+                                                        storyViews = new TL_stories.TL_storyViews();
+                                                        storyItem2.views = storyViews;
+                                                    }
+                                                    if (storyViewsList.count > storyViews.views_count) {
+                                                        storyViews.recent_viewers.clear();
+                                                        int i6 = 0;
+                                                        while (true) {
+                                                            int min = Math.min(3, storyViewsList.users.size());
+                                                            TL_stories.StoryViews storyViews2 = storyItem2.views;
+                                                            if (i6 < min) {
+                                                                i6 = tte.c(i6, 1, storyViewsList.users.get(i6).id, storyViews2.recent_viewers);
+                                                            } else {
+                                                                z3 = true;
+                                                                storyViews2.views_count = storyViewsList.count;
+                                                                storyViews = storyViews2;
+                                                                z4 = true;
+                                                            }
+                                                        }
+                                                    } else {
+                                                        z3 = true;
+                                                        z4 = false;
+                                                    }
+                                                    int i7 = storyViews.reactions_count;
+                                                    int i8 = storyViewsList.reactions_count;
+                                                    if (i7 != i8) {
+                                                        storyViews.reactions_count = i8;
+                                                    } else {
+                                                        z3 = z4;
+                                                    }
+                                                    if (z3) {
+                                                        i2 = 0;
+                                                        nr7.f(i3).k(nr7.y5, new Object[0]);
+                                                    } else {
+                                                        i2 = 0;
+                                                    }
+                                                } else {
+                                                    i2 = 0;
+                                                    storyItem2 = storyItem3;
+                                                    if (tL_error2 != null && "MSG_ID_INVALID".equals(tL_error2.text)) {
+                                                        t8aVar2.a = 0;
+                                                    }
+                                                    t8aVar2.m = false;
+                                                }
+                                                ae4.b("SelfStoryViewsPage " + storyItem2.id + " response  totalItems " + arrayList3.size() + " has next " + t8aVar2.m);
+                                                for (int i9 = i2; i9 < arrayList.size(); i9++) {
+                                                    ((u8a) arrayList.get(i9)).c(t8aVar2);
+                                                }
+                                                if (arrayList3.size() < 20 && t8aVar2.m) {
+                                                    t8aVar2.c();
+                                                    break;
+                                                }
+                                            }
+                                            break;
+                                        default:
+                                            ArrayList arrayList5 = t8aVar2.r;
+                                            TL_stories.StoryItem storyItem5 = t8aVar2.b;
+                                            int i10 = t8aVar2.d;
+                                            ArrayList arrayList6 = t8aVar2.i;
+                                            if (iArr2[0] != t8aVar2.o) {
+                                                ae4.b("SelfStoryViewsPage reactions " + storyItem5.id + " localId != reqId");
+                                                break;
+                                            } else {
+                                                t8aVar2.e = false;
+                                                t8aVar2.o = -1;
+                                                if (tLObject2 != null) {
+                                                    TL_stories.TL_storyReactionsList tL_storyReactionsList = (TL_stories.TL_storyReactionsList) tLObject2;
+                                                    fg7.s1(i10).j4(tL_storyReactionsList.users, false);
+                                                    fg7.s1(i10).c4(tL_storyReactionsList.chats, false);
+                                                    vi7.a0(i10).n1(tL_storyReactionsList.users, tL_storyReactionsList.chats, true, false);
+                                                    if (t8aVar2.l) {
+                                                        t8aVar2.l = false;
+                                                        for (int i11 = 0; i11 < arrayList6.size(); i11++) {
+                                                            t8aVar2.p.add(Long.valueOf(bh3.n(((TL_stories.StoryReaction) arrayList6.get(i11)).peer_id)));
+                                                        }
+                                                        arrayList6.clear();
+                                                        t8aVar2.h.clear();
+                                                    }
+                                                    arrayList6.addAll(tL_storyReactionsList.reactions);
+                                                    if (tL_storyReactionsList.reactions.isEmpty()) {
+                                                        t8aVar2.m = false;
+                                                    } else {
+                                                        t8aVar2.m = true;
+                                                    }
+                                                    String str3 = tL_storyReactionsList.next_offset;
+                                                    t8aVar2.n = str3;
+                                                    if (TextUtils.isEmpty(str3)) {
+                                                        t8aVar2.m = false;
+                                                    }
+                                                    if (storyItem5.views == null) {
+                                                        storyItem5.views = new TL_stories.TL_storyViews();
+                                                    }
+                                                    int i12 = t8aVar2.a;
+                                                    int i13 = tL_storyReactionsList.count;
+                                                    boolean z6 = i12 != i13;
+                                                    t8aVar2.a = i13;
+                                                    if (z6) {
+                                                        nr7.f(i10).k(nr7.y5, new Object[0]);
+                                                    }
+                                                } else {
+                                                    if (tL_error2 != null && "MSG_ID_INVALID".equals(tL_error2.text)) {
+                                                        t8aVar2.a = 0;
+                                                    }
+                                                    t8aVar2.m = false;
+                                                }
+                                                ae4.b("SelfStoryViewsPage reactions " + storyItem5.id + " response  totalItems " + arrayList6.size() + " has next " + t8aVar2.m);
+                                                for (int i14 = 0; i14 < arrayList5.size(); i14++) {
+                                                    ((u8a) arrayList5.get(i14)).c(t8aVar2);
+                                                }
+                                                if (arrayList6.size() < 20 && t8aVar2.m) {
+                                                    t8aVar2.c();
+                                                    break;
+                                                }
+                                            }
+                                            break;
+                                    }
+                                }
+                            });
+                            break;
+                        default:
+                            final byte b4 = 0;
+                            final t8a t8aVar2 = this.b;
+                            final int[] iArr2 = r2;
+                            gl.d3(new Runnable() { // from class: s8a
+                                @Override // java.lang.Runnable
+                                public final void run() {
+                                    int i2;
+                                    TL_stories.StoryItem storyItem2;
+                                    boolean z2;
+                                    boolean z3;
+                                    boolean z4;
+                                    byte b42 = b4;
+                                    TLRPC.TL_error tL_error2 = tL_error;
+                                    TLObject tLObject2 = tLObject;
+                                    int[] iArr22 = iArr2;
+                                    t8a t8aVar22 = t8aVar2;
+                                    switch (b42) {
+                                        case 0:
+                                            ArrayList arrayList = t8aVar22.r;
+                                            ArrayList arrayList2 = t8aVar22.h;
+                                            int i3 = t8aVar22.d;
+                                            TL_stories.StoryItem storyItem3 = t8aVar22.b;
+                                            ArrayList arrayList3 = t8aVar22.g;
+                                            if (iArr22[0] != t8aVar22.o) {
+                                                ae4.b("SelfStoryViewsPage " + storyItem3.id + " localId != reqId");
+                                                break;
+                                            } else {
+                                                t8aVar22.e = false;
+                                                t8aVar22.o = -1;
+                                                if (tLObject2 != null) {
+                                                    TL_stories.StoryViewsList storyViewsList = (TL_stories.StoryViewsList) tLObject2;
+                                                    gl6 gl6Var = fg7.s1(i3).O1().M;
+                                                    if (storyViewsList.views != null) {
+                                                        int i4 = 0;
+                                                        while (i4 < storyViewsList.views.size()) {
+                                                            TL_stories.StoryView storyView = storyViewsList.views.get(i4);
+                                                            TL_stories.StoryItem storyItem4 = storyItem3;
+                                                            if (gl6Var.d(storyView.user_id)) {
+                                                                gl6Var.k(storyView.user_id, Boolean.valueOf(storyView.blocked_my_stories_from));
+                                                            }
+                                                            i4++;
+                                                            storyItem3 = storyItem4;
+                                                        }
+                                                    }
+                                                    storyItem2 = storyItem3;
+                                                    fg7.s1(i3).j4(storyViewsList.users, false);
+                                                    fg7.s1(i3).c4(storyViewsList.chats, false);
+                                                    vi7.a0(i3).n1(storyViewsList.users, storyViewsList.chats, true, false);
+                                                    if (t8aVar22.l) {
+                                                        t8aVar22.l = false;
+                                                        for (int i5 = 0; i5 < arrayList3.size(); i5++) {
+                                                            t8aVar22.p.add(Long.valueOf(((TL_stories.StoryView) arrayList3.get(i5)).user_id));
+                                                        }
+                                                        arrayList3.clear();
+                                                        arrayList2.clear();
+                                                    }
+                                                    boolean z5 = t8aVar22.q;
+                                                    ArrayList<TL_stories.StoryView> arrayList4 = storyViewsList.views;
+                                                    if (z5) {
+                                                        arrayList2.addAll(arrayList4);
+                                                        t8aVar22.a();
+                                                    } else {
+                                                        arrayList3.addAll(arrayList4);
+                                                    }
+                                                    if (storyViewsList.views.isEmpty()) {
+                                                        z2 = false;
+                                                        t8aVar22.m = false;
+                                                    } else {
+                                                        t8aVar22.m = true;
+                                                        z2 = false;
+                                                    }
+                                                    String str2 = storyViewsList.next_offset;
+                                                    t8aVar22.n = str2;
+                                                    if (TextUtils.isEmpty(str2)) {
+                                                        t8aVar22.m = z2;
+                                                    }
+                                                    TL_stories.StoryViews storyViews = storyItem2.views;
+                                                    if (storyViews == null) {
+                                                        storyViews = new TL_stories.TL_storyViews();
+                                                        storyItem2.views = storyViews;
+                                                    }
+                                                    if (storyViewsList.count > storyViews.views_count) {
+                                                        storyViews.recent_viewers.clear();
+                                                        int i6 = 0;
+                                                        while (true) {
+                                                            int min = Math.min(3, storyViewsList.users.size());
+                                                            TL_stories.StoryViews storyViews2 = storyItem2.views;
+                                                            if (i6 < min) {
+                                                                i6 = tte.c(i6, 1, storyViewsList.users.get(i6).id, storyViews2.recent_viewers);
+                                                            } else {
+                                                                z3 = true;
+                                                                storyViews2.views_count = storyViewsList.count;
+                                                                storyViews = storyViews2;
+                                                                z4 = true;
+                                                            }
+                                                        }
+                                                    } else {
+                                                        z3 = true;
+                                                        z4 = false;
+                                                    }
+                                                    int i7 = storyViews.reactions_count;
+                                                    int i8 = storyViewsList.reactions_count;
+                                                    if (i7 != i8) {
+                                                        storyViews.reactions_count = i8;
+                                                    } else {
+                                                        z3 = z4;
+                                                    }
+                                                    if (z3) {
+                                                        i2 = 0;
+                                                        nr7.f(i3).k(nr7.y5, new Object[0]);
+                                                    } else {
+                                                        i2 = 0;
+                                                    }
+                                                } else {
+                                                    i2 = 0;
+                                                    storyItem2 = storyItem3;
+                                                    if (tL_error2 != null && "MSG_ID_INVALID".equals(tL_error2.text)) {
+                                                        t8aVar22.a = 0;
+                                                    }
+                                                    t8aVar22.m = false;
+                                                }
+                                                ae4.b("SelfStoryViewsPage " + storyItem2.id + " response  totalItems " + arrayList3.size() + " has next " + t8aVar22.m);
+                                                for (int i9 = i2; i9 < arrayList.size(); i9++) {
+                                                    ((u8a) arrayList.get(i9)).c(t8aVar22);
+                                                }
+                                                if (arrayList3.size() < 20 && t8aVar22.m) {
+                                                    t8aVar22.c();
+                                                    break;
+                                                }
+                                            }
+                                            break;
+                                        default:
+                                            ArrayList arrayList5 = t8aVar22.r;
+                                            TL_stories.StoryItem storyItem5 = t8aVar22.b;
+                                            int i10 = t8aVar22.d;
+                                            ArrayList arrayList6 = t8aVar22.i;
+                                            if (iArr22[0] != t8aVar22.o) {
+                                                ae4.b("SelfStoryViewsPage reactions " + storyItem5.id + " localId != reqId");
+                                                break;
+                                            } else {
+                                                t8aVar22.e = false;
+                                                t8aVar22.o = -1;
+                                                if (tLObject2 != null) {
+                                                    TL_stories.TL_storyReactionsList tL_storyReactionsList = (TL_stories.TL_storyReactionsList) tLObject2;
+                                                    fg7.s1(i10).j4(tL_storyReactionsList.users, false);
+                                                    fg7.s1(i10).c4(tL_storyReactionsList.chats, false);
+                                                    vi7.a0(i10).n1(tL_storyReactionsList.users, tL_storyReactionsList.chats, true, false);
+                                                    if (t8aVar22.l) {
+                                                        t8aVar22.l = false;
+                                                        for (int i11 = 0; i11 < arrayList6.size(); i11++) {
+                                                            t8aVar22.p.add(Long.valueOf(bh3.n(((TL_stories.StoryReaction) arrayList6.get(i11)).peer_id)));
+                                                        }
+                                                        arrayList6.clear();
+                                                        t8aVar22.h.clear();
+                                                    }
+                                                    arrayList6.addAll(tL_storyReactionsList.reactions);
+                                                    if (tL_storyReactionsList.reactions.isEmpty()) {
+                                                        t8aVar22.m = false;
+                                                    } else {
+                                                        t8aVar22.m = true;
+                                                    }
+                                                    String str3 = tL_storyReactionsList.next_offset;
+                                                    t8aVar22.n = str3;
+                                                    if (TextUtils.isEmpty(str3)) {
+                                                        t8aVar22.m = false;
+                                                    }
+                                                    if (storyItem5.views == null) {
+                                                        storyItem5.views = new TL_stories.TL_storyViews();
+                                                    }
+                                                    int i12 = t8aVar22.a;
+                                                    int i13 = tL_storyReactionsList.count;
+                                                    boolean z6 = i12 != i13;
+                                                    t8aVar22.a = i13;
+                                                    if (z6) {
+                                                        nr7.f(i10).k(nr7.y5, new Object[0]);
+                                                    }
+                                                } else {
+                                                    if (tL_error2 != null && "MSG_ID_INVALID".equals(tL_error2.text)) {
+                                                        t8aVar22.a = 0;
+                                                    }
+                                                    t8aVar22.m = false;
+                                                }
+                                                ae4.b("SelfStoryViewsPage reactions " + storyItem5.id + " response  totalItems " + arrayList6.size() + " has next " + t8aVar22.m);
+                                                for (int i14 = 0; i14 < arrayList5.size(); i14++) {
+                                                    ((u8a) arrayList5.get(i14)).c(t8aVar22);
+                                                }
+                                                if (arrayList6.size() < 20 && t8aVar22.m) {
+                                                    t8aVar22.c();
+                                                    break;
+                                                }
+                                            }
+                                            break;
+                                    }
+                                }
+                            });
+                            break;
+                    }
+                }
+            });
+            this.o = sendRequest;
+            final int[] iArr = {sendRequest};
+            return;
+        }
+        TL_stories.TL_stories_getStoryViewsList tL_stories_getStoryViewsList = new TL_stories.TL_stories_getStoryViewsList();
+        tL_stories_getStoryViewsList.id = storyItem.id;
+        tL_stories_getStoryViewsList.peer = fg7.s1(i).j1(j);
+        if (this.q) {
+            tL_stories_getStoryViewsList.q = "";
+            tL_stories_getStoryViewsList.just_contacts = false;
+            tL_stories_getStoryViewsList.reactions_first = true;
+        } else {
+            String str2 = i8aVar.c;
+            tL_stories_getStoryViewsList.q = str2;
+            if (!TextUtils.isEmpty(str2)) {
+                tL_stories_getStoryViewsList.flags |= 2;
+            }
+            tL_stories_getStoryViewsList.just_contacts = i8aVar.b;
+            tL_stories_getStoryViewsList.reactions_first = i8aVar.a;
+        }
+        tL_stories_getStoryViewsList.limit = (this.l || this.g.size() < 20) ? 20 : 100;
+        String str3 = this.n;
+        tL_stories_getStoryViewsList.offset = str3;
+        if (str3 == null) {
+            tL_stories_getStoryViewsList.offset = "";
+        }
+        this.e = true;
+        ae4.b("SelfStoryViewsPage load next " + storyItem.id + " " + this.l + " offset=" + tL_stories_getStoryViewsList.offset + " q" + tL_stories_getStoryViewsList.q + " " + tL_stories_getStoryViewsList.just_contacts + " " + tL_stories_getStoryViewsList.reactions_first);
+        int sendRequest2 = ConnectionsManager.getInstance(i).sendRequest(tL_stories_getStoryViewsList, new RequestDelegate(this) { // from class: r8a
+            public final /* synthetic */ t8a b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // org.telegram.tgnet.RequestDelegate
+            public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+                switch (b2) {
+                    case 0:
+                        final byte b3 = 1;
+                        final t8a t8aVar = this.b;
+                        final int[] iArr2 = r2;
+                        gl.d3(new Runnable() { // from class: s8a
+                            @Override // java.lang.Runnable
+                            public final void run() {
+                                int i2;
+                                TL_stories.StoryItem storyItem2;
+                                boolean z2;
+                                boolean z3;
+                                boolean z4;
+                                byte b42 = b3;
+                                TLRPC.TL_error tL_error2 = tL_error;
+                                TLObject tLObject2 = tLObject;
+                                int[] iArr22 = iArr2;
+                                t8a t8aVar22 = t8aVar;
+                                switch (b42) {
+                                    case 0:
+                                        ArrayList arrayList = t8aVar22.r;
+                                        ArrayList arrayList2 = t8aVar22.h;
+                                        int i3 = t8aVar22.d;
+                                        TL_stories.StoryItem storyItem3 = t8aVar22.b;
+                                        ArrayList arrayList3 = t8aVar22.g;
+                                        if (iArr22[0] != t8aVar22.o) {
+                                            ae4.b("SelfStoryViewsPage " + storyItem3.id + " localId != reqId");
+                                            break;
+                                        } else {
+                                            t8aVar22.e = false;
+                                            t8aVar22.o = -1;
+                                            if (tLObject2 != null) {
+                                                TL_stories.StoryViewsList storyViewsList = (TL_stories.StoryViewsList) tLObject2;
+                                                gl6 gl6Var = fg7.s1(i3).O1().M;
+                                                if (storyViewsList.views != null) {
+                                                    int i4 = 0;
+                                                    while (i4 < storyViewsList.views.size()) {
+                                                        TL_stories.StoryView storyView = storyViewsList.views.get(i4);
+                                                        TL_stories.StoryItem storyItem4 = storyItem3;
+                                                        if (gl6Var.d(storyView.user_id)) {
+                                                            gl6Var.k(storyView.user_id, Boolean.valueOf(storyView.blocked_my_stories_from));
+                                                        }
+                                                        i4++;
+                                                        storyItem3 = storyItem4;
+                                                    }
+                                                }
+                                                storyItem2 = storyItem3;
+                                                fg7.s1(i3).j4(storyViewsList.users, false);
+                                                fg7.s1(i3).c4(storyViewsList.chats, false);
+                                                vi7.a0(i3).n1(storyViewsList.users, storyViewsList.chats, true, false);
+                                                if (t8aVar22.l) {
+                                                    t8aVar22.l = false;
+                                                    for (int i5 = 0; i5 < arrayList3.size(); i5++) {
+                                                        t8aVar22.p.add(Long.valueOf(((TL_stories.StoryView) arrayList3.get(i5)).user_id));
+                                                    }
+                                                    arrayList3.clear();
+                                                    arrayList2.clear();
+                                                }
+                                                boolean z5 = t8aVar22.q;
+                                                ArrayList<TL_stories.StoryView> arrayList4 = storyViewsList.views;
+                                                if (z5) {
+                                                    arrayList2.addAll(arrayList4);
+                                                    t8aVar22.a();
+                                                } else {
+                                                    arrayList3.addAll(arrayList4);
+                                                }
+                                                if (storyViewsList.views.isEmpty()) {
+                                                    z2 = false;
+                                                    t8aVar22.m = false;
+                                                } else {
+                                                    t8aVar22.m = true;
+                                                    z2 = false;
+                                                }
+                                                String str22 = storyViewsList.next_offset;
+                                                t8aVar22.n = str22;
+                                                if (TextUtils.isEmpty(str22)) {
+                                                    t8aVar22.m = z2;
+                                                }
+                                                TL_stories.StoryViews storyViews = storyItem2.views;
+                                                if (storyViews == null) {
+                                                    storyViews = new TL_stories.TL_storyViews();
+                                                    storyItem2.views = storyViews;
+                                                }
+                                                if (storyViewsList.count > storyViews.views_count) {
+                                                    storyViews.recent_viewers.clear();
+                                                    int i6 = 0;
+                                                    while (true) {
+                                                        int min = Math.min(3, storyViewsList.users.size());
+                                                        TL_stories.StoryViews storyViews2 = storyItem2.views;
+                                                        if (i6 < min) {
+                                                            i6 = tte.c(i6, 1, storyViewsList.users.get(i6).id, storyViews2.recent_viewers);
+                                                        } else {
+                                                            z3 = true;
+                                                            storyViews2.views_count = storyViewsList.count;
+                                                            storyViews = storyViews2;
+                                                            z4 = true;
+                                                        }
+                                                    }
+                                                } else {
+                                                    z3 = true;
+                                                    z4 = false;
+                                                }
+                                                int i7 = storyViews.reactions_count;
+                                                int i8 = storyViewsList.reactions_count;
+                                                if (i7 != i8) {
+                                                    storyViews.reactions_count = i8;
+                                                } else {
+                                                    z3 = z4;
+                                                }
+                                                if (z3) {
+                                                    i2 = 0;
+                                                    nr7.f(i3).k(nr7.y5, new Object[0]);
+                                                } else {
+                                                    i2 = 0;
+                                                }
+                                            } else {
+                                                i2 = 0;
+                                                storyItem2 = storyItem3;
+                                                if (tL_error2 != null && "MSG_ID_INVALID".equals(tL_error2.text)) {
+                                                    t8aVar22.a = 0;
+                                                }
+                                                t8aVar22.m = false;
+                                            }
+                                            ae4.b("SelfStoryViewsPage " + storyItem2.id + " response  totalItems " + arrayList3.size() + " has next " + t8aVar22.m);
+                                            for (int i9 = i2; i9 < arrayList.size(); i9++) {
+                                                ((u8a) arrayList.get(i9)).c(t8aVar22);
+                                            }
+                                            if (arrayList3.size() < 20 && t8aVar22.m) {
+                                                t8aVar22.c();
+                                                break;
+                                            }
+                                        }
+                                        break;
+                                    default:
+                                        ArrayList arrayList5 = t8aVar22.r;
+                                        TL_stories.StoryItem storyItem5 = t8aVar22.b;
+                                        int i10 = t8aVar22.d;
+                                        ArrayList arrayList6 = t8aVar22.i;
+                                        if (iArr22[0] != t8aVar22.o) {
+                                            ae4.b("SelfStoryViewsPage reactions " + storyItem5.id + " localId != reqId");
+                                            break;
+                                        } else {
+                                            t8aVar22.e = false;
+                                            t8aVar22.o = -1;
+                                            if (tLObject2 != null) {
+                                                TL_stories.TL_storyReactionsList tL_storyReactionsList = (TL_stories.TL_storyReactionsList) tLObject2;
+                                                fg7.s1(i10).j4(tL_storyReactionsList.users, false);
+                                                fg7.s1(i10).c4(tL_storyReactionsList.chats, false);
+                                                vi7.a0(i10).n1(tL_storyReactionsList.users, tL_storyReactionsList.chats, true, false);
+                                                if (t8aVar22.l) {
+                                                    t8aVar22.l = false;
+                                                    for (int i11 = 0; i11 < arrayList6.size(); i11++) {
+                                                        t8aVar22.p.add(Long.valueOf(bh3.n(((TL_stories.StoryReaction) arrayList6.get(i11)).peer_id)));
+                                                    }
+                                                    arrayList6.clear();
+                                                    t8aVar22.h.clear();
+                                                }
+                                                arrayList6.addAll(tL_storyReactionsList.reactions);
+                                                if (tL_storyReactionsList.reactions.isEmpty()) {
+                                                    t8aVar22.m = false;
+                                                } else {
+                                                    t8aVar22.m = true;
+                                                }
+                                                String str32 = tL_storyReactionsList.next_offset;
+                                                t8aVar22.n = str32;
+                                                if (TextUtils.isEmpty(str32)) {
+                                                    t8aVar22.m = false;
+                                                }
+                                                if (storyItem5.views == null) {
+                                                    storyItem5.views = new TL_stories.TL_storyViews();
+                                                }
+                                                int i12 = t8aVar22.a;
+                                                int i13 = tL_storyReactionsList.count;
+                                                boolean z6 = i12 != i13;
+                                                t8aVar22.a = i13;
+                                                if (z6) {
+                                                    nr7.f(i10).k(nr7.y5, new Object[0]);
+                                                }
+                                            } else {
+                                                if (tL_error2 != null && "MSG_ID_INVALID".equals(tL_error2.text)) {
+                                                    t8aVar22.a = 0;
+                                                }
+                                                t8aVar22.m = false;
+                                            }
+                                            ae4.b("SelfStoryViewsPage reactions " + storyItem5.id + " response  totalItems " + arrayList6.size() + " has next " + t8aVar22.m);
+                                            for (int i14 = 0; i14 < arrayList5.size(); i14++) {
+                                                ((u8a) arrayList5.get(i14)).c(t8aVar22);
+                                            }
+                                            if (arrayList6.size() < 20 && t8aVar22.m) {
+                                                t8aVar22.c();
+                                                break;
+                                            }
+                                        }
+                                        break;
+                                }
+                            }
+                        });
+                        break;
+                    default:
+                        final byte b4 = 0;
+                        final t8a t8aVar2 = this.b;
+                        final int[] iArr22 = r2;
+                        gl.d3(new Runnable() { // from class: s8a
+                            @Override // java.lang.Runnable
+                            public final void run() {
+                                int i2;
+                                TL_stories.StoryItem storyItem2;
+                                boolean z2;
+                                boolean z3;
+                                boolean z4;
+                                byte b42 = b4;
+                                TLRPC.TL_error tL_error2 = tL_error;
+                                TLObject tLObject2 = tLObject;
+                                int[] iArr222 = iArr22;
+                                t8a t8aVar22 = t8aVar2;
+                                switch (b42) {
+                                    case 0:
+                                        ArrayList arrayList = t8aVar22.r;
+                                        ArrayList arrayList2 = t8aVar22.h;
+                                        int i3 = t8aVar22.d;
+                                        TL_stories.StoryItem storyItem3 = t8aVar22.b;
+                                        ArrayList arrayList3 = t8aVar22.g;
+                                        if (iArr222[0] != t8aVar22.o) {
+                                            ae4.b("SelfStoryViewsPage " + storyItem3.id + " localId != reqId");
+                                            break;
+                                        } else {
+                                            t8aVar22.e = false;
+                                            t8aVar22.o = -1;
+                                            if (tLObject2 != null) {
+                                                TL_stories.StoryViewsList storyViewsList = (TL_stories.StoryViewsList) tLObject2;
+                                                gl6 gl6Var = fg7.s1(i3).O1().M;
+                                                if (storyViewsList.views != null) {
+                                                    int i4 = 0;
+                                                    while (i4 < storyViewsList.views.size()) {
+                                                        TL_stories.StoryView storyView = storyViewsList.views.get(i4);
+                                                        TL_stories.StoryItem storyItem4 = storyItem3;
+                                                        if (gl6Var.d(storyView.user_id)) {
+                                                            gl6Var.k(storyView.user_id, Boolean.valueOf(storyView.blocked_my_stories_from));
+                                                        }
+                                                        i4++;
+                                                        storyItem3 = storyItem4;
+                                                    }
+                                                }
+                                                storyItem2 = storyItem3;
+                                                fg7.s1(i3).j4(storyViewsList.users, false);
+                                                fg7.s1(i3).c4(storyViewsList.chats, false);
+                                                vi7.a0(i3).n1(storyViewsList.users, storyViewsList.chats, true, false);
+                                                if (t8aVar22.l) {
+                                                    t8aVar22.l = false;
+                                                    for (int i5 = 0; i5 < arrayList3.size(); i5++) {
+                                                        t8aVar22.p.add(Long.valueOf(((TL_stories.StoryView) arrayList3.get(i5)).user_id));
+                                                    }
+                                                    arrayList3.clear();
+                                                    arrayList2.clear();
+                                                }
+                                                boolean z5 = t8aVar22.q;
+                                                ArrayList<TL_stories.StoryView> arrayList4 = storyViewsList.views;
+                                                if (z5) {
+                                                    arrayList2.addAll(arrayList4);
+                                                    t8aVar22.a();
+                                                } else {
+                                                    arrayList3.addAll(arrayList4);
+                                                }
+                                                if (storyViewsList.views.isEmpty()) {
+                                                    z2 = false;
+                                                    t8aVar22.m = false;
+                                                } else {
+                                                    t8aVar22.m = true;
+                                                    z2 = false;
+                                                }
+                                                String str22 = storyViewsList.next_offset;
+                                                t8aVar22.n = str22;
+                                                if (TextUtils.isEmpty(str22)) {
+                                                    t8aVar22.m = z2;
+                                                }
+                                                TL_stories.StoryViews storyViews = storyItem2.views;
+                                                if (storyViews == null) {
+                                                    storyViews = new TL_stories.TL_storyViews();
+                                                    storyItem2.views = storyViews;
+                                                }
+                                                if (storyViewsList.count > storyViews.views_count) {
+                                                    storyViews.recent_viewers.clear();
+                                                    int i6 = 0;
+                                                    while (true) {
+                                                        int min = Math.min(3, storyViewsList.users.size());
+                                                        TL_stories.StoryViews storyViews2 = storyItem2.views;
+                                                        if (i6 < min) {
+                                                            i6 = tte.c(i6, 1, storyViewsList.users.get(i6).id, storyViews2.recent_viewers);
+                                                        } else {
+                                                            z3 = true;
+                                                            storyViews2.views_count = storyViewsList.count;
+                                                            storyViews = storyViews2;
+                                                            z4 = true;
+                                                        }
+                                                    }
+                                                } else {
+                                                    z3 = true;
+                                                    z4 = false;
+                                                }
+                                                int i7 = storyViews.reactions_count;
+                                                int i8 = storyViewsList.reactions_count;
+                                                if (i7 != i8) {
+                                                    storyViews.reactions_count = i8;
+                                                } else {
+                                                    z3 = z4;
+                                                }
+                                                if (z3) {
+                                                    i2 = 0;
+                                                    nr7.f(i3).k(nr7.y5, new Object[0]);
+                                                } else {
+                                                    i2 = 0;
+                                                }
+                                            } else {
+                                                i2 = 0;
+                                                storyItem2 = storyItem3;
+                                                if (tL_error2 != null && "MSG_ID_INVALID".equals(tL_error2.text)) {
+                                                    t8aVar22.a = 0;
+                                                }
+                                                t8aVar22.m = false;
+                                            }
+                                            ae4.b("SelfStoryViewsPage " + storyItem2.id + " response  totalItems " + arrayList3.size() + " has next " + t8aVar22.m);
+                                            for (int i9 = i2; i9 < arrayList.size(); i9++) {
+                                                ((u8a) arrayList.get(i9)).c(t8aVar22);
+                                            }
+                                            if (arrayList3.size() < 20 && t8aVar22.m) {
+                                                t8aVar22.c();
+                                                break;
+                                            }
+                                        }
+                                        break;
+                                    default:
+                                        ArrayList arrayList5 = t8aVar22.r;
+                                        TL_stories.StoryItem storyItem5 = t8aVar22.b;
+                                        int i10 = t8aVar22.d;
+                                        ArrayList arrayList6 = t8aVar22.i;
+                                        if (iArr222[0] != t8aVar22.o) {
+                                            ae4.b("SelfStoryViewsPage reactions " + storyItem5.id + " localId != reqId");
+                                            break;
+                                        } else {
+                                            t8aVar22.e = false;
+                                            t8aVar22.o = -1;
+                                            if (tLObject2 != null) {
+                                                TL_stories.TL_storyReactionsList tL_storyReactionsList = (TL_stories.TL_storyReactionsList) tLObject2;
+                                                fg7.s1(i10).j4(tL_storyReactionsList.users, false);
+                                                fg7.s1(i10).c4(tL_storyReactionsList.chats, false);
+                                                vi7.a0(i10).n1(tL_storyReactionsList.users, tL_storyReactionsList.chats, true, false);
+                                                if (t8aVar22.l) {
+                                                    t8aVar22.l = false;
+                                                    for (int i11 = 0; i11 < arrayList6.size(); i11++) {
+                                                        t8aVar22.p.add(Long.valueOf(bh3.n(((TL_stories.StoryReaction) arrayList6.get(i11)).peer_id)));
+                                                    }
+                                                    arrayList6.clear();
+                                                    t8aVar22.h.clear();
+                                                }
+                                                arrayList6.addAll(tL_storyReactionsList.reactions);
+                                                if (tL_storyReactionsList.reactions.isEmpty()) {
+                                                    t8aVar22.m = false;
+                                                } else {
+                                                    t8aVar22.m = true;
+                                                }
+                                                String str32 = tL_storyReactionsList.next_offset;
+                                                t8aVar22.n = str32;
+                                                if (TextUtils.isEmpty(str32)) {
+                                                    t8aVar22.m = false;
+                                                }
+                                                if (storyItem5.views == null) {
+                                                    storyItem5.views = new TL_stories.TL_storyViews();
+                                                }
+                                                int i12 = t8aVar22.a;
+                                                int i13 = tL_storyReactionsList.count;
+                                                boolean z6 = i12 != i13;
+                                                t8aVar22.a = i13;
+                                                if (z6) {
+                                                    nr7.f(i10).k(nr7.y5, new Object[0]);
+                                                }
+                                            } else {
+                                                if (tL_error2 != null && "MSG_ID_INVALID".equals(tL_error2.text)) {
+                                                    t8aVar22.a = 0;
+                                                }
+                                                t8aVar22.m = false;
+                                            }
+                                            ae4.b("SelfStoryViewsPage reactions " + storyItem5.id + " response  totalItems " + arrayList6.size() + " has next " + t8aVar22.m);
+                                            for (int i14 = 0; i14 < arrayList5.size(); i14++) {
+                                                ((u8a) arrayList5.get(i14)).c(t8aVar22);
+                                            }
+                                            if (arrayList6.size() < 20 && t8aVar22.m) {
+                                                t8aVar22.c();
+                                                break;
+                                            }
+                                        }
+                                        break;
+                                }
+                            }
+                        });
+                        break;
+                }
+            }
+        });
+        this.o = sendRequest2;
+        final int[] iArr2 = {sendRequest2};
+    }
+
+    public final void d() {
+        if (this.o >= 0) {
+            ConnectionsManager.getInstance(this.d).cancelRequest(this.o, false);
+        }
+        this.o = -1;
+    }
+
+    public final void e(i8a i8aVar, boolean z, boolean z2) {
+        i8a i8aVar2 = new i8a();
+        i8aVar2.a = i8aVar.a;
+        i8aVar2.b = i8aVar.b;
+        i8aVar2.c = i8aVar.c;
+        int i = 0;
+        if (!z) {
+            i8aVar2.b = false;
+        }
+        if (!z2) {
+            i8aVar2.a = true;
+        }
+        i8a i8aVar3 = this.s;
+        if (i8aVar3.equals(i8aVar2)) {
+            return;
+        }
+        i8aVar3.a = i8aVar2.a;
+        i8aVar3.b = i8aVar2.b;
+        i8aVar3.c = i8aVar2.c;
+        if (this.f || !this.q) {
+            d();
+            this.g.clear();
+            this.i.clear();
+            this.l = true;
+            this.e = false;
+            this.m = true;
+            this.n = "";
+            c();
+            return;
+        }
+        a();
+        while (true) {
+            ArrayList arrayList = this.r;
+            if (i >= arrayList.size()) {
+                return;
+            }
+            ((u8a) arrayList.get(i)).c(this);
+            i++;
+        }
     }
 }

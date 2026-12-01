@@ -1,82 +1,30 @@
 // default package
 
-import android.app.Activity;
-import android.view.MotionEvent;
-import android.view.ViewParent;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import java.util.HashSet;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class ph1 extends FrameLayout implements qrb {
-    public final trb a;
-    public final nsb b;
-    public final e76 c;
-    public final int d;
-    public int e;
+public final /* synthetic */ class ph1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ki1 b;
 
-    public ph1(int i, trb trbVar, Activity activity) {
-        super(activity);
-        this.d = i;
-        this.a = trbVar;
-        nsb nsbVar = new nsb(activity, trbVar, (byte) 1);
-        this.b = nsbVar;
-        nsbVar.setPadding(hl.M(6.0f), hl.M(5.0f), hl.M(6.0f), 0);
-        nsbVar.setClipToPadding(false);
-        nsbVar.setAdapter(new nh1(this, activity, trbVar, i));
-        e76 e76Var = new e76();
-        this.c = e76Var;
-        e76Var.i1(0);
-        nsbVar.setLayoutManager(e76Var);
-        addView(nsbVar, rwe.c(-1.0f, -1));
+    public /* synthetic */ ph1(ki1 ki1Var, byte b) {
+        this.a = b;
+        this.b = ki1Var;
     }
 
-    public final void a(int i, boolean z) {
-        ve7 ve7Var = ef7.s1(this.d).F3;
-        int i2 = 0;
-        if (ve7Var != null) {
-            ArrayList arrayList = ve7Var.c;
-            int i3 = 0;
-            while (true) {
-                if (i3 >= arrayList.size()) {
-                    break;
-                }
-                if (((ue7) arrayList.get(i3)).c == i) {
-                    i2 = i3;
-                    break;
-                }
-                i3++;
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ki1 ki1Var = this.b;
+        switch (b) {
+            case 0:
+                ki1Var.getClass();
+                et2.u(null, 2131752217, p31.b0(ki1Var), R.raw.done, 36);
+                break;
+            default:
+                ki1Var.X0();
+                break;
         }
-        if (i2 != this.e) {
-            this.e = i2;
-            if (!z) {
-                this.c.g1(i2, (hl.q.x - hl.M(56.0f)) / 2);
-            }
-            hl.e0(this.b, new sa((byte) 1, this, z));
-        }
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (getParent() != null) {
-            ViewParent parent = getParent();
-            boolean z = true;
-            if (!canScrollHorizontally(-1) && !canScrollHorizontally(1)) {
-                z = false;
-            }
-            parent.requestDisallowInterceptTouchEvent(z);
-        }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override // qrb
-    public final void updateColors() {
-        hl.e0(this.b, new y0(this, ef7.s1(this.d).F3, (byte) 15));
-    }
-
-    @Override // qrb
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

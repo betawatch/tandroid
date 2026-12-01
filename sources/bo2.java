@@ -1,30 +1,115 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class bo2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ho2 b;
-    public final /* synthetic */ long c;
+import java.io.Serializable;
 
-    public /* synthetic */ bo2(ho2 ho2Var, long j, byte b) {
-        this.a = b;
-        this.b = ho2Var;
-        this.c = j;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class bo2 implements qy2, Serializable {
+    public final qy2 a;
+    public final oy2 b;
+
+    public bo2(oy2 oy2Var, qy2 qy2Var) {
+        qy2Var.getClass();
+        this.a = qy2Var;
+        this.b = oy2Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        long j = this.c;
-        ho2 ho2Var = this.b;
-        switch (b) {
-            case 0:
-                ho2Var.Z(j);
-                break;
-            default:
-                ho2Var.presentFragment(cv1.fa(j));
-                break;
+    public final boolean equals(Object obj) {
+        boolean z;
+        if (this == obj) {
+            return true;
         }
+        if (obj instanceof bo2) {
+            bo2 bo2Var = (bo2) obj;
+            int i = 2;
+            bo2 bo2Var2 = bo2Var;
+            int i2 = 2;
+            while (true) {
+                qy2 qy2Var = bo2Var2.a;
+                bo2Var2 = qy2Var instanceof bo2 ? (bo2) qy2Var : null;
+                if (bo2Var2 == null) {
+                    break;
+                }
+                i2++;
+            }
+            bo2 bo2Var3 = this;
+            while (true) {
+                qy2 qy2Var2 = bo2Var3.a;
+                bo2Var3 = qy2Var2 instanceof bo2 ? (bo2) qy2Var2 : null;
+                if (bo2Var3 == null) {
+                    break;
+                }
+                i++;
+            }
+            if (i2 == i) {
+                while (true) {
+                    oy2 oy2Var = this.b;
+                    if (!vu5.a(bo2Var.get(oy2Var.getKey()), oy2Var)) {
+                        z = false;
+                        break;
+                    }
+                    qy2 qy2Var3 = this.a;
+                    if (!(qy2Var3 instanceof bo2)) {
+                        qy2Var3.getClass();
+                        oy2 oy2Var2 = (oy2) qy2Var3;
+                        z = vu5.a(bo2Var.get(oy2Var2.getKey()), oy2Var2);
+                        break;
+                    }
+                    this = (bo2) qy2Var3;
+                }
+                if (z) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    @Override // qy2
+    public final Object fold(Object obj, hu4 hu4Var) {
+        return hu4Var.invoke(this.a.fold(obj, hu4Var), this.b);
+    }
+
+    @Override // qy2
+    public final oy2 get(py2 py2Var) {
+        py2Var.getClass();
+        while (true) {
+            oy2 oy2Var = this.b.get(py2Var);
+            if (oy2Var != null) {
+                return oy2Var;
+            }
+            qy2 qy2Var = this.a;
+            if (!(qy2Var instanceof bo2)) {
+                return qy2Var.get(py2Var);
+            }
+            this = (bo2) qy2Var;
+        }
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + this.a.hashCode();
+    }
+
+    @Override // qy2
+    public final qy2 minusKey(py2 py2Var) {
+        py2Var.getClass();
+        oy2 oy2Var = this.b;
+        oy2 oy2Var2 = oy2Var.get(py2Var);
+        qy2 qy2Var = this.a;
+        if (oy2Var2 != null) {
+            return qy2Var;
+        }
+        qy2 minusKey = qy2Var.minusKey(py2Var);
+        return minusKey == qy2Var ? this : minusKey == d44.a ? oy2Var : new bo2(oy2Var, minusKey);
+    }
+
+    @Override // qy2
+    public final qy2 plus(qy2 qy2Var) {
+        qy2Var.getClass();
+        return qy2Var == d44.a ? this : (qy2) qy2Var.fold(this, new ao2((byte) 1));
+    }
+
+    public final String toString() {
+        return "[" + ((String) fold("", new ao2((byte) 0))) + ']';
     }
 }

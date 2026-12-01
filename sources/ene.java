@@ -1,69 +1,23 @@
 // default package
 
-import android.content.Context;
-import android.content.pm.PackageManager;
-import android.content.res.Configuration;
-import android.content.res.Resources;
-import android.os.Build;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class ene {
-    public static Boolean a;
-    public static Boolean b;
-    public static Boolean c;
-    public static Boolean d;
-    public static Boolean e;
-    public static Boolean f;
-    public static Boolean g;
+public final class ene implements gv7 {
+    public static final ene a = new ene();
+    public static final qc4 b = new qc4("detectorOptions", m00.n(nsb.r(uud.class, new mtd(1))));
+    public static final qc4 c = new qc4("errorCodes", m00.n(nsb.r(uud.class, new mtd(2))));
+    public static final qc4 d = new qc4("totalInitializationMs", m00.n(nsb.r(uud.class, new mtd(3))));
+    public static final qc4 e = new qc4("loggingInitializationMs", m00.n(nsb.r(uud.class, new mtd(4))));
+    public static final qc4 f = new qc4("otherErrors", m00.n(nsb.r(uud.class, new mtd(5))));
 
-    public static boolean a(Context context) {
-        PackageManager packageManager = context.getPackageManager();
-        Boolean bool = f;
-        if (bool == null) {
-            bool = Boolean.valueOf(Build.VERSION.SDK_INT >= 26 && packageManager.hasSystemFeature("android.hardware.type.automotive"));
-            f = bool;
-        }
-        return bool.booleanValue();
-    }
-
-    public static boolean b(Resources resources) {
-        boolean z = false;
-        if (resources == null) {
-            return false;
-        }
-        Boolean bool = d;
-        if (bool == null) {
-            Configuration configuration = resources.getConfiguration();
-            if ((configuration.screenLayout & 15) <= 3 && configuration.smallestScreenWidthDp >= 600) {
-                z = true;
-            }
-            bool = Boolean.valueOf(z);
-            d = bool;
-        }
-        return bool.booleanValue();
-    }
-
-    public static boolean c(Context context) {
-        Resources resources = context.getResources();
-        if (resources == null) {
-            return false;
-        }
-        Boolean bool = b;
-        if (bool == null) {
-            bool = Boolean.valueOf((resources.getConfiguration().screenLayout & 15) > 3 || b(resources));
-            b = bool;
-        }
-        return bool.booleanValue();
-    }
-
-    public static boolean d(Context context) {
-        PackageManager packageManager = context.getPackageManager();
-        Boolean bool = g;
-        if (bool == null) {
-            bool = Boolean.valueOf(packageManager.hasSystemFeature("com.google.android.tv") || packageManager.hasSystemFeature("android.hardware.type.television") || packageManager.hasSystemFeature("android.software.leanback"));
-            g = bool;
-        }
-        return bool.booleanValue();
+    @Override // u44
+    public final void a(Object obj, Object obj2) {
+        j7f j7fVar = (j7f) obj;
+        hv7 hv7Var = (hv7) obj2;
+        hv7Var.a(b, j7fVar.a);
+        hv7Var.a(c, j7fVar.b);
+        hv7Var.a(d, null);
+        hv7Var.a(e, null);
+        hv7Var.a(f, null);
     }
 }

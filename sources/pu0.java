@@ -1,63 +1,151 @@
 // default package
 
-import android.util.SparseIntArray;
+import android.content.Context;
+import android.os.Bundle;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_keyboard;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class pu0 extends xm5 {
-    public final /* synthetic */ byte d;
+public final /* synthetic */ class pu0 implements lhc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ cw0 b;
+    public final /* synthetic */ aw0 c;
+    public final /* synthetic */ String d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ pu0(trb trbVar, byte b) {
-        super(trbVar);
-        this.d = b;
+    public /* synthetic */ pu0(cw0 cw0Var, aw0 aw0Var, String str, byte b) {
+        this.a = b;
+        this.b = cw0Var;
+        this.c = aw0Var;
+        this.d = str;
     }
 
-    @Override // xm5
-    public final void k() {
-        switch (this.d) {
+    @Override // lhc
+    public final void a(Object obj, Object obj2) {
+        int i;
+        bm7 bm7Var;
+        byte b = this.a;
+        String str = this.d;
+        aw0 aw0Var = this.c;
+        cw0 cw0Var = this.b;
+        switch (b) {
             case 0:
-                SparseIntArray sparseIntArray = (SparseIntArray) this.b;
-                sparseIntArray.append(xrb.h5, -14803426);
-                sparseIntArray.append(xrb.a7, -16777216);
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                TL_keyboard.TL_buttonTypeRequestPeer tL_buttonTypeRequestPeer = (TL_keyboard.TL_buttonTypeRequestPeer) gmb.a((TL_keyboard.KeyboardButton) obj, TL_keyboard.TL_buttonTypeRequestPeer.class);
+                cw0 cw0Var2 = this.b;
+                aw0 aw0Var2 = this.c;
+                String str2 = this.d;
+                if (tL_buttonTypeRequestPeer == null) {
+                    ysb ysbVar = cw0Var2.e;
+                    if (tL_error == null) {
+                        new p31(cw0Var2, ysbVar).f0("UNKNOWN_BUTTON", false);
+                        cw0Var2.u(aw0Var2, "requested_chat_failed", cw0.x(str2, "req_id"));
+                        break;
+                    } else {
+                        new p31(cw0Var2, ysbVar).g0(tL_error, false);
+                        cw0Var2.u(aw0Var2, "requested_chat_failed", cw0.x(str2, "req_id"));
+                        break;
+                    }
+                } else {
+                    TLRPC.RequestPeerType requestPeerType = tL_buttonTypeRequestPeer.peer_type;
+                    if (!(requestPeerType instanceof TLRPC.TL_requestPeerTypeCreateBot)) {
+                        if ((requestPeerType instanceof TLRPC.TL_requestPeerTypeUser) && (i = tL_buttonTypeRequestPeer.max_quantity) > 1) {
+                            TLRPC.TL_requestPeerTypeUser tL_requestPeerTypeUser = (TLRPC.TL_requestPeerTypeUser) requestPeerType;
+                            boolean[] zArr = new boolean[1];
+                            Boolean bool = tL_requestPeerTypeUser.bot;
+                            Boolean bool2 = tL_requestPeerTypeUser.premium;
+                            xu0 xu0Var = new xu0(cw0Var2, zArr, str2, tL_buttonTypeRequestPeer, aw0Var2);
+                            bm7 bm7Var2 = bm7.l2;
+                            e Q = LaunchActivity.Q();
+                            if (Q == null) {
+                                bm7Var = null;
+                            } else {
+                                bm7Var = bm7.l2;
+                                if (bm7Var == null) {
+                                    bm7 bm7Var3 = new bm7(Q, i, bool, bool2, xu0Var);
+                                    bm7Var3.show();
+                                    bm7.l2 = bm7Var3;
+                                    bm7Var = bm7Var3;
+                                }
+                            }
+                            if (bm7Var != null) {
+                                bm7Var.setOnDismissListener(new yu0(cw0Var2, zArr, aw0Var2, str2));
+                                break;
+                            }
+                        } else {
+                            Bundle j = of4.j(15, "onlySelect", "dialogsType", true);
+                            j.putLong("requestPeerBotId", cw0Var2.V.id);
+                            try {
+                                SerializedData serializedData = new SerializedData(tL_buttonTypeRequestPeer.peer_type.getObjectSize());
+                                tL_buttonTypeRequestPeer.peer_type.serializeToStream(serializedData);
+                                j.putByteArray("requestPeerType", serializedData.toByteArray());
+                                serializedData.cleanup();
+                            } catch (Exception e) {
+                                ae4.g(e, true);
+                            }
+                            boolean[] zArr2 = new boolean[1];
+                            ev0 ev0Var = new ev0(cw0Var2, j, zArr2, aw0Var2);
+                            ev0Var.E2 = new xu0(cw0Var2, zArr2, str2, tL_buttonTypeRequestPeer, aw0Var2);
+                            e S = LaunchActivity.S();
+                            if (S != null) {
+                                lg0 lg0Var = new lg0();
+                                lg0Var.a = true;
+                                S.showAsSheet(ev0Var, lg0Var);
+                                break;
+                            }
+                        }
+                    } else {
+                        Context context = cw0Var2.getContext();
+                        int i2 = cw0Var2.N;
+                        TLRPC.User user = cw0Var2.V;
+                        wu0 wu0Var = new wu0((Object) cw0Var2, (Object) aw0Var2, (Object) str2, (Object) tL_buttonTypeRequestPeer, (byte) 0);
+                        ysb ysbVar2 = cw0Var2.e;
+                        w13.e(context, i2, user, (TLRPC.TL_requestPeerTypeCreateBot) requestPeerType, false, wu0Var, ysbVar2, new p31(cw0Var2, ysbVar2));
+                        break;
+                    }
+                }
                 break;
             case 1:
-                SparseIntArray sparseIntArray2 = (SparseIntArray) this.b;
-                sparseIntArray2.append(xrb.h5, -14803426);
-                sparseIntArray2.append(xrb.a7, -16777216);
-                break;
-            case 2:
-                ((SparseIntArray) this.b).put(xrb.zf, fn2.o(-1, 30));
-                break;
-            case 3:
-                SparseIntArray sparseIntArray3 = (SparseIntArray) this.b;
-                sparseIntArray3.append(xrb.h5, -14737633);
-                sparseIntArray3.append(xrb.a7, -13421773);
-                break;
-            case 4:
-                ((SparseIntArray) this.b).put(xrb.zf, -1071635414);
-                break;
-            case 5:
-                SparseIntArray sparseIntArray4 = (SparseIntArray) this.b;
-                sparseIntArray4.put(xrb.zf, fn2.f(0.2f, -16777216, -1));
-                sparseIntArray4.put(xrb.Oe, fn2.f(0.5f, -16777216, -1));
-                break;
-            case 6:
-                ((SparseIntArray) this.b).put(xrb.zf, fn2.o(-1, 30));
-                break;
-            case 7:
-                ((SparseIntArray) this.b).put(xrb.zf, fn2.o(-1, 30));
-                break;
-            case 8:
-                SparseIntArray sparseIntArray5 = (SparseIntArray) this.b;
-                sparseIntArray5.append(xrb.h5, -14737633);
-                sparseIntArray5.append(xrb.a7, -13421773);
-                break;
+                TLRPC.Updates updates = (TLRPC.Updates) obj;
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
+                if (updates == null) {
+                    ysb ysbVar3 = cw0Var.e;
+                    if (tL_error2 == null) {
+                        new p31(cw0Var, ysbVar3).f0("UNKNOWN_BUTTON", false);
+                        cw0Var.u(aw0Var, "requested_chat_failed", cw0.x(str, "req_id"));
+                        break;
+                    } else {
+                        new p31(cw0Var, ysbVar3).g0(tL_error2, false);
+                        cw0Var.u(aw0Var, "requested_chat_failed", cw0.x(str, "req_id"));
+                        break;
+                    }
+                } else {
+                    fg7.s1(cw0Var.N).Y3(updates, false);
+                    cw0Var.u(aw0Var, "requested_chat_sent", cw0.x(str, "req_id"));
+                    break;
+                }
             default:
-                SparseIntArray sparseIntArray6 = (SparseIntArray) this.b;
-                sparseIntArray6.append(xrb.h5, -14803426);
-                sparseIntArray6.append(xrb.a7, -16777216);
-                break;
+                TLRPC.Updates updates2 = (TLRPC.Updates) obj;
+                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
+                if (updates2 == null) {
+                    ysb ysbVar4 = cw0Var.e;
+                    if (tL_error3 == null) {
+                        new p31(cw0Var, ysbVar4).f0("UNKNOWN_BUTTON", false);
+                        cw0Var.u(aw0Var, "requested_chat_failed", cw0.x(str, "req_id"));
+                        break;
+                    } else {
+                        new p31(cw0Var, ysbVar4).g0(tL_error3, false);
+                        cw0Var.u(aw0Var, "requested_chat_failed", cw0.x(str, "req_id"));
+                        break;
+                    }
+                } else {
+                    fg7.s1(cw0Var.N).Y3(updates2, false);
+                    cw0Var.u(aw0Var, "requested_chat_sent", cw0.x(str, "req_id"));
+                    break;
+                }
         }
     }
 }

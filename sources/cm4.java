@@ -1,42 +1,97 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
 public final class cm4 {
-    public final nn4 a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
-    public boolean e = true;
-    public boolean f;
-    public long g;
+    public final vi0 a;
+    public final zi0 b;
+    public wi0 c;
+    public final int d;
 
-    public cm4(nn4 nn4Var) {
-        this.a = nn4Var;
+    public cm4(xi0 xi0Var, zi0 zi0Var, long j, long j2, long j3, long j4, long j5, int i) {
+        this.b = zi0Var;
+        this.d = i;
+        this.a = new vi0(xi0Var, j, j2, j3, j4, j5);
     }
 
-    public final void a() {
-        if (this.f) {
-            boolean z = this.b;
-            nn4 nn4Var = this.a;
-            if (z || this.c || this.d || !this.e) {
-                ln4 ln4Var = nn4Var.b;
-                if (ln4Var.e()) {
-                    ln4Var.G = true;
-                    ln4Var.x.start();
-                    ln4Var.D.setEmpty();
-                    return;
-                }
-                return;
+    public static int b(int i, byte[] bArr) {
+        return ((bArr[i] & 255) << 24) | ((bArr[i + 1] & 255) << 16) | ((bArr[i + 2] & 255) << 8) | (bArr[i + 3] & 255);
+    }
+
+    public static int c(ic3 ic3Var, long j, h21 h21Var) {
+        if (j == ic3Var.d) {
+            return 0;
+        }
+        h21Var.a = j;
+        return 1;
+    }
+
+    public final int a(ic3 ic3Var, h21 h21Var) {
+        boolean z;
+        while (true) {
+            wi0 wi0Var = this.c;
+            wi0Var.getClass();
+            long j = wi0Var.f;
+            long j2 = wi0Var.g;
+            long j3 = wi0Var.h;
+            long j4 = j2 - j;
+            long j5 = this.d;
+            zi0 zi0Var = this.b;
+            if (j4 <= j5) {
+                this.c = null;
+                zi0Var.c();
+                return c(ic3Var, j, h21Var);
             }
-            View view = nn4Var.a;
-            xk0 xk0Var = nn4Var.l;
-            view.removeOnLayoutChangeListener(xk0Var);
-            nn4Var.a.addOnLayoutChangeListener(xk0Var);
-            nn4Var.c();
-            this.g = System.currentTimeMillis();
+            long j6 = j3 - ic3Var.d;
+            if (j6 < 0 || j6 > 262144) {
+                z = false;
+            } else {
+                ic3Var.l((int) j6, false);
+                z = true;
+            }
+            if (!z) {
+                return c(ic3Var, j3, h21Var);
+            }
+            ic3Var.f = 0;
+            yi0 b = zi0Var.b(ic3Var, wi0Var.b);
+            int i = b.a;
+            long j7 = b.b;
+            long j8 = b.c;
+            if (i == -3) {
+                this.c = null;
+                zi0Var.c();
+                return c(ic3Var, j3, h21Var);
+            }
+            if (i == -2) {
+                wi0Var.d = j7;
+                wi0Var.f = j8;
+                wi0Var.h = wi0.a(wi0Var.b, j7, wi0Var.e, j8, wi0Var.g, wi0Var.c);
+            } else {
+                if (i != -1) {
+                    if (i != 0) {
+                        qmb.g("Invalid case");
+                        return 0;
+                    }
+                    long j9 = j8 - ic3Var.d;
+                    if (j9 >= 0 && j9 <= 262144) {
+                        ic3Var.l((int) j9, false);
+                    }
+                    this.c = null;
+                    zi0Var.c();
+                    return c(ic3Var, j8, h21Var);
+                }
+                wi0Var.e = j7;
+                wi0Var.g = j8;
+                wi0Var.h = wi0.a(wi0Var.b, wi0Var.d, j7, wi0Var.f, j8, wi0Var.c);
+            }
+        }
+    }
+
+    public final void d(long j) {
+        wi0 wi0Var = this.c;
+        if (wi0Var == null || wi0Var.a != j) {
+            vi0 vi0Var = this.a;
+            this.c = new wi0(j, vi0Var.a.d(j), vi0Var.c, vi0Var.d, vi0Var.e, vi0Var.f);
         }
     }
 }

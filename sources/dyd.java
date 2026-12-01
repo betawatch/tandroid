@@ -1,27 +1,36 @@
 // default package
 
-/* loaded from: classes.dex */
-public final class dyd implements vzd {
-    public vzd[] a;
+import android.os.Build;
 
-    @Override // vzd
-    public final boolean zza(Class cls) {
-        for (vzd vzdVar : this.a) {
-            if (vzdVar.zza(cls)) {
-                return true;
-            }
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public abstract class dyd {
+    public static int a(tj0 tj0Var, sj0 sj0Var) {
+        byte b = tj0Var.d;
+        if (b != 0) {
+            return b;
         }
-        return false;
+        if (sj0Var != null) {
+            return 15;
+        }
+        return nr7.d4;
     }
 
-    @Override // vzd
-    public final l3e zzb(Class cls) {
-        for (vzd vzdVar : this.a) {
-            if (vzdVar.zza(cls)) {
-                return vzdVar.zzb(cls);
-            }
+    public static boolean b(int i) {
+        return (i & 32768) != 0;
+    }
+
+    public static boolean c(int i) {
+        if (i == 15 || i == 255) {
+            return true;
         }
-        String name = cls.getName();
-        throw new UnsupportedOperationException(name.length() != 0 ? "No factory is available for message type: ".concat(name) : new String("No factory is available for message type: "));
+        if (i == 32768) {
+            return Build.VERSION.SDK_INT >= 30;
+        }
+        if (i != 32783) {
+            return i == 33023 || i == 0;
+        }
+        int i2 = Build.VERSION.SDK_INT;
+        return i2 < 28 || i2 > 29;
     }
 }

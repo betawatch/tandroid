@@ -1,26 +1,39 @@
 // default package
 
-import android.net.Uri;
-import java.net.URL;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class rd9 {
-    public final sr a;
-    public final xx2 b;
+public final class rd9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sd9 b;
 
-    public rd9(sr srVar, xx2 xx2Var) {
-        srVar.getClass();
-        xx2Var.getClass();
-        this.a = srVar;
-        this.b = xx2Var;
+    public /* synthetic */ rd9(sd9 sd9Var, byte b) {
+        this.a = b;
+        this.b = sd9Var;
     }
 
-    public final URL a() {
-        Uri.Builder appendPath = new Uri.Builder().scheme("https").authority("firebase-settings.crashlytics.com").appendPath("spi").appendPath("v2").appendPath("platforms").appendPath("android").appendPath("gmp");
-        sr srVar = this.a;
-        Uri.Builder appendPath2 = appendPath.appendPath(srVar.a).appendPath("settings");
-        yj yjVar = srVar.b;
-        return new URL(appendPath2.appendQueryParameter("build_version", yjVar.c).appendQueryParameter("display_version", yjVar.b).build().toString());
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        sd9 sd9Var = this.b;
+        switch (b) {
+            case 0:
+                SparseArray sparseArray = sd9Var.n;
+                int size = sparseArray.size();
+                for (int i = 0; i < size; i++) {
+                    ((vd9) sparseArray.valueAt(i)).getClass();
+                    vd9.a(null, null);
+                }
+                sparseArray.clear();
+                break;
+            default:
+                yd9 yd9Var = sd9Var.r;
+                if (yd9Var.E == sd9Var) {
+                    yd9Var.p();
+                    break;
+                }
+                break;
+        }
     }
 }

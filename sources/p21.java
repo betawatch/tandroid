@@ -1,119 +1,84 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.view.View;
-import org.telegram.tgnet.ConnectionsManager;
+import android.view.MotionEvent;
+import android.view.WindowManager;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public class p21 extends View {
-    public final Paint a;
-    public long b;
-    public int c;
-    public String d;
-    public int e;
-    public StaticLayout f;
-    public StaticLayout h;
-    public int n;
-    public float r;
-    public final TextPaint s;
-    public long w;
-    public final RectF x;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class p21 extends y89 {
+    public final /* synthetic */ byte n1 = 0;
+    public final /* synthetic */ Object o1;
 
-    public p21(Context context, trb trbVar) {
-        super(context);
-        this.r = 1.0f;
-        this.x = new RectF();
-        TextPaint textPaint = new TextPaint(1);
-        this.s = textPaint;
-        textPaint.setTextSize(hl.M(12.0f));
-        textPaint.setTypeface(hl.o1("fonts/num.otf"));
-        Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(hl.M(2.0f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        setColor(xrb.v0(xrb.yj, trbVar));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public p21(vx2 vx2Var, Context context, int i, ysb ysbVar) {
+        super(4, i, ysbVar, context, null);
+        this.o1 = vx2Var;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        int ceil = this.b > 0 ? (int) Math.ceil(r2 / 1000.0f) : 0;
-        float M = hl.M(1.0f);
-        float M2 = hl.M(1.0f);
-        float measuredWidth = getMeasuredWidth() - hl.M(1.0f);
-        float measuredHeight = getMeasuredHeight() - hl.M(1.0f);
-        RectF rectF = this.x;
-        rectF.set(M, M2, measuredWidth, measuredHeight);
-        int i = this.c;
-        TextPaint textPaint = this.s;
-        if (i != ceil) {
-            this.c = ceil;
-            this.d = String.valueOf(Math.max(0, ceil));
-            StaticLayout staticLayout = this.f;
-            if (staticLayout != null) {
-                this.h = staticLayout;
-                this.r = 0.0f;
-                this.n = this.e;
-            }
-            this.e = (int) Math.ceil(textPaint.measureText(r2));
-            this.f = new StaticLayout(this.d, textPaint, ConnectionsManager.DEFAULT_DATACENTER_ID, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+    @Override // y89, android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        h31 h31Var;
+        switch (this.n1) {
+            case 0:
+                s21 s21Var = (s21) this.o1;
+                if (motionEvent.getAction() == 0) {
+                    h31 h31Var2 = s21Var.n;
+                    if (h31Var2 != null) {
+                        h31Var2.i(false);
+                    }
+                } else if (motionEvent.getAction() == 1 && (h31Var = s21Var.n) != null) {
+                    h31Var.i(true);
+                }
+                break;
         }
-        float f = this.r;
-        if (f < 1.0f) {
-            float f2 = f + 0.10666667f;
-            this.r = f2;
-            if (f2 > 1.0f) {
-                this.r = 1.0f;
-            } else {
-                invalidate();
-            }
-        }
-        int alpha = textPaint.getAlpha();
-        if (this.h != null) {
-            float f3 = this.r;
-            if (f3 < 1.0f) {
-                textPaint.setAlpha((int) ((1.0f - f3) * alpha));
-                canvas.save();
-                canvas.translate(rectF.centerX() - (this.n / 2.0f), ((hl.M(10.0f) * this.r) + (rectF.centerY() - (this.h.getHeight() / 2.0f))) - hl.M(0.5f));
-                this.h.draw(canvas);
-                textPaint.setAlpha(alpha);
-                canvas.restore();
-            }
-        }
-        if (this.f != null) {
-            float f4 = this.r;
-            if (f4 != 1.0f) {
-                textPaint.setAlpha((int) (alpha * f4));
-            }
-            canvas.save();
-            canvas.translate(rectF.centerX() - (this.e / 2.0f), uv6.B(1.0f, this.r, hl.M(10.0f), rectF.centerY() - (this.f.getHeight() / 2.0f)) - hl.M(0.5f));
-            this.f.draw(canvas);
-            if (this.r != 1.0f) {
-                textPaint.setAlpha(alpha);
-            }
-            canvas.restore();
-        }
-        canvas.drawArc(rectF, -90.0f, (Math.max(0L, this.b) / 5000.0f) * (-360.0f), false, this.a);
-        if (this.w != 0) {
-            long currentTimeMillis = System.currentTimeMillis();
-            this.b -= currentTimeMillis - this.w;
-            this.w = currentTimeMillis;
-        } else {
-            this.w = System.currentTimeMillis();
-        }
-        invalidate();
+        return super.dispatchTouchEvent(motionEvent);
     }
 
-    public void setColor(int i) {
-        this.s.setColor(i);
-        this.a.setColor(i);
+    @Override // y89
+    public final void g() {
+        switch (this.n1) {
+            case 1:
+                super.g();
+                vx2 vx2Var = (vx2) this.o1;
+                boolean z = getReactionsWindow() != null;
+                WindowManager.LayoutParams layoutParams = vx2Var.x;
+                if (z) {
+                    layoutParams.flags &= -131073;
+                    layoutParams.softInputMode = 16;
+                } else {
+                    layoutParams.flags |= 131072;
+                }
+                try {
+                    ((WindowManager) vx2Var.w.getSystemService("window")).updateViewLayout(vx2Var.y, vx2Var.x);
+                    break;
+                } catch (Exception e) {
+                    ae4.g(e, true);
+                    return;
+                }
+            default:
+                super.g();
+                break;
+        }
+    }
+
+    @Override // y89
+    public final void j() {
+        switch (this.n1) {
+            case 0:
+                h31 h31Var = h31.x;
+                if (h31Var != null) {
+                    h31Var.i(false);
+                }
+                ((s21) this.o1).d.getReactionsWindow().c.setOnClickListener(new k1(this, (byte) 23));
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public p21(s21 s21Var, e eVar, Context context, int i, ysb ysbVar) {
+        super(3, i, ysbVar, context, eVar);
+        this.o1 = s21Var;
     }
 }

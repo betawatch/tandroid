@@ -1,25 +1,19 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.List;
-
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class zvd {
-    public static final cxd a = new cxd();
-    public static final dxd b = new dxd();
+public final class zvd implements gv7 {
+    public static final zvd a = new zvd();
 
-    public void a(long j, Object obj) {
-        Object unmodifiableList;
-        List list = (List) b9e.l(j, obj);
-        if (list instanceof uvd) {
-            unmodifiableList = ((uvd) list).g();
-        } else if (cxd.c.isAssignableFrom(list.getClass())) {
-            return;
-        } else {
-            unmodifiableList = DesugarCollections.unmodifiableList(list);
-        }
-        b9e.d(j, obj, unmodifiableList);
+    static {
+        nsb.z(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, new mhd(1)), 2)), 3)), 4)));
     }
 
-    public abstract void b(bsd bsdVar, bsd bsdVar2, long j);
+    @Override // u44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
+    }
 }

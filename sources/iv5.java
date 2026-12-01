@@ -1,132 +1,143 @@
 // default package
 
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
 import android.content.Context;
+import android.util.Property;
 import android.view.View;
 import android.view.ViewGroup;
-import org.telegram.messenger.beta.R;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class iv5 extends qa9 {
-    public final /* synthetic */ ov5 c;
+public final class iv5 extends ViewGroup {
+    public AnimatorSet a;
+    public boolean b;
+    public final ArrayList c;
+    public ag5 d;
+    public int e;
+    public final /* synthetic */ jv5 f;
 
-    public iv5(ov5 ov5Var) {
-        this.c = ov5Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public iv5(jv5 jv5Var, Context context) {
+        super(context);
+        this.f = jv5Var;
+        this.c = new ArrayList();
     }
 
-    @Override // qa9
-    public final boolean D(ub9 ub9Var) {
-        int i = ub9Var.f;
-        return i == 3 || i == 1;
+    public final void a(ag5 ag5Var) {
+        jv5 jv5Var = this.f;
+        jv5Var.E.remove(ag5Var.getKey());
+        jv5Var.F.remove(ag5Var);
+        ag5Var.setOnClickListener(null);
+        AnimatorSet animatorSet = this.a;
+        if (animatorSet != null && animatorSet.isRunning()) {
+            this.a.setupEndValues();
+            this.a.cancel();
+        }
+        this.b = false;
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        this.a = animatorSet2;
+        animatorSet2.addListener(new v5(this, ag5Var, (byte) 26));
+        this.a.setInterpolator(q53.h);
+        this.a.setDuration(320L);
+        this.d = ag5Var;
+        ArrayList arrayList = this.c;
+        arrayList.clear();
+        arrayList.add(ObjectAnimator.ofFloat(this.d, (Property<ag5, Float>) View.SCALE_X, 1.0f, 0.75f));
+        arrayList.add(ObjectAnimator.ofFloat(this.d, (Property<ag5, Float>) View.SCALE_Y, 1.0f, 0.75f));
+        arrayList.add(ObjectAnimator.ofFloat(this.d, (Property<ag5, Float>) View.ALPHA, 1.0f, 0.0f));
+        requestLayout();
     }
 
-    public final TLObject E(int i) {
-        ov5 ov5Var = this.c;
-        if (ov5Var.g2 == null) {
-            return (TLObject) ov5Var.Y1.get(i - ov5Var.S1);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int childCount = getChildCount();
+        for (int i5 = 0; i5 < childCount; i5++) {
+            View childAt = getChildAt(i5);
+            childAt.layout(0, 0, childAt.getMeasuredWidth(), childAt.getMeasuredHeight());
         }
-        TLRPC.Dialog dialog = (TLRPC.Dialog) ov5Var.h2.get(i - ov5Var.S1);
-        boolean D = ig3.D(dialog.id);
-        int i2 = ov5Var.a;
-        return D ? ef7.s1(i2).X1(Long.valueOf(dialog.id)) : ef7.s1(i2).M0(Long.valueOf(-dialog.id));
     }
 
-    @Override // xa9
-    public final int b() {
-        return this.c.W1;
-    }
-
-    @Override // xa9
-    public final int d(int i) {
-        ov5 ov5Var = this.c;
-        if (i == ov5Var.R1) {
-            return 1;
-        }
-        if (i == 0) {
-            return 2;
-        }
-        if (i >= ov5Var.S1 && i < ov5Var.T1) {
-            return 3;
-        }
-        if (i == ov5Var.V1) {
-            return 4;
-        }
-        return i == ov5Var.U1 ? 5 : 0;
-    }
-
-    @Override // xa9
-    public final void t(ub9 ub9Var, int i) {
-        int i2 = ub9Var.f;
-        View view = ub9Var.a;
-        if (i2 == 2) {
-            view.requestLayout();
-            return;
-        }
-        if (i2 == 3) {
-            df5 df5Var = (df5) view;
-            TLObject E = E(i);
-            Object object = df5Var.getObject();
-            long j = object instanceof TLRPC.User ? ((TLRPC.User) object).id : object instanceof TLRPC.Chat ? -((TLRPC.Chat) object).id : 0L;
-            ov5 ov5Var = this.c;
-            df5Var.e(E, null, null, i != ov5Var.T1);
-            long j2 = E instanceof TLRPC.User ? ((TLRPC.User) E).id : E instanceof TLRPC.Chat ? -((TLRPC.Chat) E).id : 0L;
-            if (j2 != 0) {
-                ik6 ik6Var = ov5Var.N1;
-                if (ik6Var == null || ik6Var.h(j2) < 0) {
-                    df5Var.c(ov5Var.Z1.h(j2) >= 0, j == j2);
-                    df5Var.setCheckBoxEnabled(true);
-                } else {
-                    df5Var.c(true, false);
-                    df5Var.setCheckBoxEnabled(false);
-                }
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        ArrayList arrayList;
+        int i3;
+        int childCount = getChildCount();
+        int size = View.MeasureSpec.getSize(i);
+        int M = gl.M(8.0f);
+        int i4 = size - (M << 1);
+        int i5 = M;
+        int i6 = i5;
+        int i7 = 0;
+        int i8 = 0;
+        int i9 = 0;
+        int i10 = 0;
+        while (true) {
+            arrayList = this.c;
+            if (i7 >= childCount) {
+                break;
             }
-        }
-    }
-
-    @Override // xa9
-    public final ub9 x(ViewGroup viewGroup, int i) {
-        View view;
-        View view2;
-        Context context = viewGroup.getContext();
-        if (i != 2) {
-            ov5 ov5Var = this.c;
-            int i2 = 0;
-            if (i != 3) {
-                if (i != 4) {
-                    View view3 = null;
-                    boolean z = false;
-                    if (i != 5) {
-                        rl6 rl6Var = new rl6(context);
-                        rl6Var.b(R.drawable.msg_link, 7, xd6.M0(2131743034, null), true);
-                        int i3 = xrb.n5;
-                        rl6Var.a(i3, i3);
-                        view2 = rl6Var;
-                    } else {
-                        qe5 qe5Var = new qe5(context, view3, i2, z ? 1 : 0, (byte) 1);
-                        qe5Var.setLayoutParams(new gb9(-1, -1));
-                        qe5Var.e.setVisibility(8);
-                        yu3 yu3Var = ov5Var.g2;
-                        nta ntaVar = qe5Var.d;
-                        if (yu3Var != null) {
-                            ntaVar.setText(xd6.M0(2131750683, null));
+            View childAt = getChildAt(i7);
+            if (childAt instanceof ag5) {
+                childAt.measure(View.MeasureSpec.makeMeasureSpec(i4, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(gl.M(28.0f), TLObject.FLAG_30));
+                if (childAt != this.d && childAt.getMeasuredWidth() + i9 > i4) {
+                    i6 += gl.M(34.0f);
+                    i9 = 0;
+                }
+                if (childAt.getMeasuredWidth() + i10 > i4) {
+                    i5 += gl.M(34.0f);
+                    i10 = 0;
+                }
+                int i11 = M + i9;
+                if (!this.b) {
+                    ag5 ag5Var = this.d;
+                    if (childAt == ag5Var) {
+                        childAt.setTranslationX(M + i10);
+                        childAt.setTranslationY(i5);
+                    } else if (ag5Var != null) {
+                        float f = i11;
+                        if (childAt.getTranslationX() != f) {
+                            i3 = 1;
+                            arrayList.add(ObjectAnimator.ofFloat(childAt, (Property<View, Float>) View.TRANSLATION_X, f));
                         } else {
-                            ntaVar.setText(xd6.M0(2131747946, null));
+                            i3 = 1;
                         }
-                        qe5Var.setAnimateLayoutChange(true);
-                        view2 = qe5Var;
+                        float f2 = i6;
+                        if (childAt.getTranslationY() != f2) {
+                            float[] fArr = new float[i3];
+                            fArr[0] = f2;
+                            arrayList.add(ObjectAnimator.ofFloat(childAt, (Property<View, Float>) View.TRANSLATION_Y, fArr));
+                        }
+                    } else {
+                        childAt.setTranslationX(i11);
+                        childAt.setTranslationY(i6);
                     }
-                } else {
-                    view2 = new View(context);
                 }
-                return new ba9(view2);
+                if (childAt != this.d) {
+                    int v = mm9.v(6.0f, childAt.getMeasuredWidth(), i9);
+                    i8 = Math.max(i8, i6);
+                    i9 = v;
+                }
+                i10 = mm9.v(6.0f, childAt.getMeasuredWidth(), i10);
             }
-            view = new df5(context, 1, 0, ov5Var.g2 != null);
-        } else {
-            view = new tb((byte) 17, context, this);
+            i7++;
         }
-        view2 = view;
-        return new ba9(view2);
+        int v2 = mm9.v(28.0f, i8, M);
+        if (!this.b) {
+            AnimatorSet animatorSet = this.a;
+            if (animatorSet != null) {
+                this.e = v2;
+                animatorSet.playTogether(arrayList);
+                this.a.start();
+                this.b = true;
+            } else {
+                this.e = Math.max(v2, gl.M(28.0f) + i5 + M);
+            }
+        }
+        jv5 jv5Var = this.f;
+        jv5Var.a.a(jv5Var.F.isEmpty() ? 0.0f : Math.min(v2, jv5Var.x));
+        setMeasuredDimension(size, this.e);
     }
 }

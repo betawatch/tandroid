@@ -1,23 +1,40 @@
 // default package
 
-import android.graphics.Insets;
-import android.view.WindowInsetsAnimation;
-import android.view.animation.Interpolator;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
 public abstract /* synthetic */ class gd3 {
-    public static /* synthetic */ WindowInsetsAnimation.Bounds a(Insets insets, Insets insets2) {
-        return new WindowInsetsAnimation.Bounds(insets, insets2);
-    }
+    public static final /* synthetic */ int[] a;
 
-    public static /* synthetic */ WindowInsetsAnimation b(int i, Interpolator interpolator, long j) {
-        return new WindowInsetsAnimation(i, interpolator, j);
-    }
-
-    public static /* synthetic */ void c() {
-    }
-
-    public static /* synthetic */ void d() {
+    static {
+        int[] iArr = new int[b66.values().length];
+        try {
+            iArr[b66.ON_CREATE.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[b66.ON_START.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            iArr[b66.ON_RESUME.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            iArr[b66.ON_PAUSE.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            iArr[b66.ON_STOP.ordinal()] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            iArr[b66.ON_DESTROY.ordinal()] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            iArr[b66.ON_ANY.ordinal()] = 7;
+        } catch (NoSuchFieldError unused7) {
+        }
+        a = iArr;
     }
 }

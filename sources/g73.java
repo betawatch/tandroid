@@ -1,22 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class g73 extends h2 {
-    public static final /* synthetic */ yj3 e;
+public final class g73 {
+    public final kq4 a;
+    public final pr5 b;
+    public final h4a c;
+    public final String d;
+    public final ArrayList e;
+    public final ArrayList f;
+    public final ArrayList g;
+    public final ArrayList h;
 
-    static {
-        f94 f94Var = new f94(g73.class, "DataEntryUrlBox.java");
-        e = f94Var.e(f94Var.d("toString", "com.coremedia.iso.boxes.DataEntryUrlBox", "", "", "java.lang.String"));
-    }
-
-    @Override // z1
-    public final long getContentSize() {
-        return 4L;
-    }
-
-    public final String toString() {
-        dp1.r(f94.b(e, this, this));
-        return "DataEntryUrlBox[]";
+    public g73(kq4 kq4Var, ArrayList arrayList, h4a h4aVar, String str, ArrayList arrayList2, ArrayList arrayList3, ArrayList arrayList4, ArrayList arrayList5) {
+        this.a = kq4Var;
+        this.b = pr5.q(arrayList);
+        this.c = h4aVar;
+        this.d = str;
+        this.e = arrayList2;
+        this.f = arrayList3;
+        this.g = arrayList4;
+        this.h = arrayList5;
     }
 }

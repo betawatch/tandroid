@@ -1,592 +1,746 @@
 // default package
 
-import android.content.res.Configuration;
+import android.content.Context;
+import android.database.Cursor;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
+import android.os.Build;
+import android.provider.MediaStore;
 import android.text.TextUtils;
-import android.util.Pair;
 import android.view.View;
-import android.view.ViewGroup;
+import android.widget.FrameLayout;
 import androidx.recyclerview.widget.RecyclerView;
-import j$.util.Map;
+import java.io.File;
 import java.util.ArrayList;
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Locale;
-import java.util.Map;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class l6a extends oy0 {
-    public final d51 S1;
-    public final k6a T1;
-    public final p75 U1;
-    public final o6a V1;
-    public final Paint W1;
-    public final ArrayList X1;
-    public final ArrayList Y1;
-    public final HashSet Z1;
-    public final HashSet a2;
-    public final ArrayList b2;
-    public final ArrayList c2;
-    public final HashMap d2;
-    public final ArrayList e2;
-    public final ArrayList f2;
-    public final LinkedHashMap g2;
-    public final mm h2;
-    public String i2;
-    public f6a j2;
-    public int k2;
-    public final TLRPC.Chat l2;
-    public byte m2;
-    public zm0 n2;
-    public int o2;
-    public cn0 p2;
-    public final wk7 q2;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final class l6a extends zy0 implements jr7, rr3, z94 {
+    public boolean A2;
+    public final qm0 O1;
+    public final int P1;
+    public boolean Q1;
+    public final l6a R1;
+    public final ArrayList S1;
+    public final ArrayList T1;
+    public final ArrayList U1;
+    public final ag7 V1;
+    public final shc W1;
+    public a87 X1;
+    public boolean Y1;
+    public boolean Z1;
+    public final FrameLayout a2;
+    public final i22 b2;
+    public final bs3 c2;
+    public final e25 d2;
+    public final xr0 e2;
+    public oec f2;
+    public a87 g2;
+    public String h2;
+    public int i2;
+    public boolean j2;
+    public boolean k2;
+    public boolean l2;
+    public String m2;
+    public int n2;
+    public final j6a o2;
+    public String p2;
+    public boolean q2;
+    public boolean r2;
+    public boolean s2;
+    public TLRPC.User t2;
+    public boolean u2;
+    public boolean v2;
+    public int w2;
+    public String x2;
+    public int y2;
+    public final j6a z2;
 
-    public l6a(e eVar, long j) {
-        super(eVar, false);
-        this.W1 = new Paint(1);
-        this.X1 = new ArrayList();
-        ArrayList arrayList = new ArrayList();
-        this.Y1 = arrayList;
-        this.Z1 = new HashSet();
-        this.a2 = new HashSet();
-        this.b2 = new ArrayList();
-        this.c2 = new ArrayList();
-        this.d2 = new HashMap();
-        this.e2 = new ArrayList();
-        this.f2 = new ArrayList();
-        this.g2 = new LinkedHashMap();
-        this.k2 = hl.M(134.0f);
-        byte b = 25;
-        this.q2 = new wk7(this, b);
-        this.u0 = 0;
-        this.l2 = ef7.s1(this.a).M0(Long.valueOf(-j));
-        ((ViewGroup) this.o1.getParent()).removeView(this.o1);
-        ViewGroup viewGroup = this.b;
-        v43 v43Var = v43.h;
-        this.h2 = new mm(viewGroup, 0L, 350L, v43Var);
-        o6a o6aVar = new o6a(getContext(), this.J0);
-        this.V1 = o6aVar;
-        o6aVar.setOnCloseClickListener(new g6a(this, (byte) 7));
-        o6aVar.setText(K0());
-        o6aVar.setCloseImageVisible(true);
-        o6aVar.f.c(false, 0.0f);
-        k6a k6aVar = new k6a(this, getContext(), this.J0);
-        this.T1 = k6aVar;
-        int i = xrb.h5;
-        vsb.h(i, this.J0, k6aVar);
-        k6aVar.setOnSearchTextChange(new i6a(this, (byte) 0));
-        this.U1 = new p75(getContext(), this.J0);
-        k1();
-        ViewGroup viewGroup2 = this.b;
-        int i2 = this.u0;
-        viewGroup2.addView(o6aVar, rwe.f(-2.0f, -1, 55, i2, 0, i2, 0));
-        ViewGroup viewGroup3 = this.b;
-        int i3 = this.u0;
-        viewGroup3.addView(k6aVar, rwe.f(-2.0f, -1, 55, i3, 0, i3, 0));
-        dr0 dr0Var = new dr0(getContext(), this.J0, (ra9) null);
-        dr0Var.setClickable(true);
-        dr0Var.setOrientation(1);
-        dr0Var.setPadding(hl.M(10.0f), hl.M(10.0f), hl.M(10.0f), hl.M(10.0f));
-        vsb.h(i, this.J0, dr0Var);
-        d51 d51Var = new d51(this.J0, getContext(), true);
-        this.S1 = d51Var;
-        d51Var.setOnClickListener(new h6a(this, (byte) 1));
-        dr0Var.addView(d51Var, rwe.r(-1, 48, 87));
-        ViewGroup viewGroup4 = this.b;
-        int i4 = this.u0;
-        viewGroup4.addView(dr0Var, rwe.f(-2.0f, -1, 87, i4, 0, i4, 0));
-        f6a f6aVar = this.j2;
-        ra9 ra9Var = this.n1;
-        f6aVar.n = arrayList;
-        f6aVar.f = ra9Var;
-        int i5 = this.u0;
-        ra9Var.setPadding(i5, 0, i5, hl.M(60.0f));
-        this.n1.j(new jc8(this, (byte) 19));
-        this.n1.setOnItemClickListener(new pi9(this, b));
-        lc3 lc3Var = new lc3();
-        lc3Var.n(350L);
-        lc3Var.o(v43Var);
-        lc3Var.C = false;
-        lc3Var.m = false;
-        this.n1.setItemAnimator(lc3Var);
-        this.n1.i(new kr(this, (byte) 9));
-        j1(false, true);
-        b1(1, null, true);
-        b1(3, null, true);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Type inference failed for: r1v1, types: [j6a] */
+    /* JADX WARN: Type inference failed for: r1v3, types: [j6a] */
+    public l6a(Context context, boolean z, l6a l6aVar, shc shcVar, d73 d73Var) {
+        super(2, (ysb) d73Var, context, true);
+        wl0 wl0Var;
+        final byte b = 2;
+        final byte b2 = 1;
+        q53 q53Var = q53.h;
+        this.O1 = new qm0(0, this, q53Var, 380L, false);
+        this.S1 = new ArrayList();
+        this.T1 = new ArrayList();
+        this.U1 = new ArrayList();
+        this.n2 = -1;
+        this.o2 = new Runnable(this) { // from class: j6a
+            public final /* synthetic */ l6a b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                switch (b2) {
+                    case 0:
+                        l6a l6aVar2 = this.b;
+                        String[] strArr = {"_id", "artist", "title", "_data", "duration", "album"};
+                        ArrayList arrayList = new ArrayList();
+                        try {
+                            Cursor query = a.b.getContentResolver().query(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, strArr, "is_music != 0", null, "title");
+                            int i = -2000000000;
+                            while (query.moveToNext()) {
+                                try {
+                                    query.getInt(0);
+                                    String string = query.getString(1);
+                                    String string2 = query.getString(2);
+                                    String string3 = query.getString(3);
+                                    int i2 = (int) (query.getLong(4) / 1000);
+                                    query.getString(5);
+                                    File file = new File(string3);
+                                    TLRPC.TL_message tL_message = new TLRPC.TL_message();
+                                    tL_message.out = true;
+                                    tL_message.id = i;
+                                    tL_message.peer_id = new TLRPC.TL_peerUser();
+                                    TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
+                                    tL_message.from_id = tL_peerUser;
+                                    TLRPC.Peer peer = tL_message.peer_id;
+                                    long e = bgc.h(l6aVar2.a).e();
+                                    tL_peerUser.user_id = e;
+                                    peer.user_id = e;
+                                    tL_message.date = (int) (System.currentTimeMillis() / 1000);
+                                    tL_message.message = "";
+                                    tL_message.attachPath = string3;
+                                    TLRPC.TL_messageMediaDocument tL_messageMediaDocument = new TLRPC.TL_messageMediaDocument();
+                                    tL_message.media = tL_messageMediaDocument;
+                                    tL_messageMediaDocument.flags |= 3;
+                                    tL_messageMediaDocument.document = new TLRPC.TL_document();
+                                    tL_message.flags |= 768;
+                                    String E = vd4.E(file);
+                                    TLRPC.Document document = tL_message.media.document;
+                                    document.id = 0L;
+                                    document.access_hash = 0L;
+                                    document.file_reference = new byte[0];
+                                    document.date = tL_message.date;
+                                    StringBuilder sb = new StringBuilder();
+                                    sb.append("audio/");
+                                    if (E.length() <= 0) {
+                                        E = "mp3";
+                                    }
+                                    sb.append(E);
+                                    document.mime_type = sb.toString();
+                                    tL_message.media.document.size = (int) file.length();
+                                    tL_message.media.document.dc_id = 0;
+                                    TLRPC.TL_documentAttributeAudio tL_documentAttributeAudio = new TLRPC.TL_documentAttributeAudio();
+                                    tL_documentAttributeAudio.duration = i2;
+                                    tL_documentAttributeAudio.title = string2;
+                                    tL_documentAttributeAudio.performer = string;
+                                    tL_documentAttributeAudio.flags |= 3;
+                                    tL_message.media.document.attributes.add(tL_documentAttributeAudio);
+                                    TLRPC.TL_documentAttributeFilename tL_documentAttributeFilename = new TLRPC.TL_documentAttributeFilename();
+                                    tL_documentAttributeFilename.file_name = file.getName();
+                                    tL_message.media.document.attributes.add(tL_documentAttributeFilename);
+                                    arrayList.add(new a87(l6aVar2.a, tL_message, false, true));
+                                    i--;
+                                } finally {
+                                }
+                            }
+                            query.close();
+                        } catch (Exception e2) {
+                            ae4.g(e2, true);
+                        }
+                        gl.d3(new iq9(l6aVar2, arrayList, (byte) 26));
+                        return;
+                    case 1:
+                        this.b.X0();
+                        return;
+                    default:
+                        this.b.W0();
+                        return;
+                }
+            }
+        };
+        this.w2 = -1;
+        this.y2 = -2000000000;
+        this.z2 = new Runnable(this) { // from class: j6a
+            public final /* synthetic */ l6a b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                switch (b) {
+                    case 0:
+                        l6a l6aVar2 = this.b;
+                        String[] strArr = {"_id", "artist", "title", "_data", "duration", "album"};
+                        ArrayList arrayList = new ArrayList();
+                        try {
+                            Cursor query = a.b.getContentResolver().query(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, strArr, "is_music != 0", null, "title");
+                            int i = -2000000000;
+                            while (query.moveToNext()) {
+                                try {
+                                    query.getInt(0);
+                                    String string = query.getString(1);
+                                    String string2 = query.getString(2);
+                                    String string3 = query.getString(3);
+                                    int i2 = (int) (query.getLong(4) / 1000);
+                                    query.getString(5);
+                                    File file = new File(string3);
+                                    TLRPC.TL_message tL_message = new TLRPC.TL_message();
+                                    tL_message.out = true;
+                                    tL_message.id = i;
+                                    tL_message.peer_id = new TLRPC.TL_peerUser();
+                                    TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
+                                    tL_message.from_id = tL_peerUser;
+                                    TLRPC.Peer peer = tL_message.peer_id;
+                                    long e = bgc.h(l6aVar2.a).e();
+                                    tL_peerUser.user_id = e;
+                                    peer.user_id = e;
+                                    tL_message.date = (int) (System.currentTimeMillis() / 1000);
+                                    tL_message.message = "";
+                                    tL_message.attachPath = string3;
+                                    TLRPC.TL_messageMediaDocument tL_messageMediaDocument = new TLRPC.TL_messageMediaDocument();
+                                    tL_message.media = tL_messageMediaDocument;
+                                    tL_messageMediaDocument.flags |= 3;
+                                    tL_messageMediaDocument.document = new TLRPC.TL_document();
+                                    tL_message.flags |= 768;
+                                    String E = vd4.E(file);
+                                    TLRPC.Document document = tL_message.media.document;
+                                    document.id = 0L;
+                                    document.access_hash = 0L;
+                                    document.file_reference = new byte[0];
+                                    document.date = tL_message.date;
+                                    StringBuilder sb = new StringBuilder();
+                                    sb.append("audio/");
+                                    if (E.length() <= 0) {
+                                        E = "mp3";
+                                    }
+                                    sb.append(E);
+                                    document.mime_type = sb.toString();
+                                    tL_message.media.document.size = (int) file.length();
+                                    tL_message.media.document.dc_id = 0;
+                                    TLRPC.TL_documentAttributeAudio tL_documentAttributeAudio = new TLRPC.TL_documentAttributeAudio();
+                                    tL_documentAttributeAudio.duration = i2;
+                                    tL_documentAttributeAudio.title = string2;
+                                    tL_documentAttributeAudio.performer = string;
+                                    tL_documentAttributeAudio.flags |= 3;
+                                    tL_message.media.document.attributes.add(tL_documentAttributeAudio);
+                                    TLRPC.TL_documentAttributeFilename tL_documentAttributeFilename = new TLRPC.TL_documentAttributeFilename();
+                                    tL_documentAttributeFilename.file_name = file.getName();
+                                    tL_message.media.document.attributes.add(tL_documentAttributeFilename);
+                                    arrayList.add(new a87(l6aVar2.a, tL_message, false, true));
+                                    i--;
+                                } finally {
+                                }
+                            }
+                            query.close();
+                        } catch (Exception e2) {
+                            ae4.g(e2, true);
+                        }
+                        gl.d3(new iq9(l6aVar2, arrayList, (byte) 26));
+                        return;
+                    case 1:
+                        this.b.X0();
+                        return;
+                    default:
+                        this.b.W0();
+                        return;
+                }
+            }
+        };
+        this.q1 = 0.35f;
+        G();
+        O0();
+        this.y1 = gl.M(4.0f);
+        this.z1 = gl.M(-20.0f);
+        this.Q1 = z;
+        this.P1 = tr3.q(this.a).k();
+        this.R1 = l6aVar;
+        this.W1 = shcVar;
+        e25 d = this.V0.d(new k6a(this));
+        this.d2 = d;
+        final byte b3 = 0;
+        if (Build.VERSION.SDK_INT < 31 || !vja.f()) {
+            this.c2 = null;
+            wl0Var = new wl0(d, d, d);
+        } else {
+            bs3 bs3Var = new bs3(false);
+            this.c2 = bs3Var;
+            this.V0.a(bs3Var);
+            h25 h25Var = new h25(d);
+            h25Var.f = d;
+            h25Var.d = bs3Var;
+            h25Var.e = -2;
+            wl0Var = new wl0(h25Var, h25Var, h25Var);
+            wl0Var.k = true;
+            int M = mb6.e(262144) ? gl.M(8.0f) : gl.M(48.0f);
+            wl0Var.d = M;
+            wl0Var.e = M;
+            wl0Var.j = this.V0;
+        }
+        this.e2 = new xr0(this, (byte) 10);
+        int i = ctb.a7;
+        i22 i22Var = new i22(context, i, d73Var);
+        this.b2 = i22Var;
+        i22Var.setVisibility(4);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.a2 = frameLayout;
+        qs4 qs4Var = new qs4(context, d73Var);
+        qs4Var.r.setOnFocusChangeListener(new wu3(this, (byte) 3));
+        qs4Var.x = true;
+        qs4Var.setPadding(gl.M(3.0f), gl.M(3.0f), gl.M(3.0f), gl.M(3.0f));
+        qs4Var.updateColors();
+        qs4Var.setPadding(gl.M(4.0f), gl.M(4.0f), gl.M(4.0f), gl.M(4.0f));
+        qs4Var.r.addTextChangedListener(new vk6(this, (byte) 11));
+        qs4Var.r.setHint(ve6.M0(2131745556, null));
+        frameLayout.addView(i22Var, uxe.g());
+        frameLayout.addView(qs4Var, uxe.d(-1, 48.0f, 51, 0.0f, 8.0f, 0.0f, 4.0f));
+        qs4Var.setupBlurredBackground(wl0Var.c(qs4Var, hzd.n(d73Var), false));
+        frameLayout.setPadding(gl.M(8.0f) + this.s0, 0, gl.M(8.0f) + this.s0, 0);
+        this.b.addView(frameLayout, uxe.e(-1, -2, 55));
+        p0(i);
+        tb9 tb9Var = this.j1;
+        int i2 = this.s0;
+        tb9Var.setPadding(i2, 0, i2, 0);
+        this.j1.x1();
+        fd3 fd3Var = new fd3();
+        fd3Var.m = false;
+        fd3Var.C = false;
+        fd3Var.o(q53Var);
+        fd3Var.n(350L);
+        this.j1.setItemAnimator(fd3Var);
+        if (z) {
+            this.V1 = null;
+            if (this.Q1 && !this.A2) {
+                this.A2 = true;
+                Utilities.e.c(new Runnable(this) { // from class: j6a
+                    public final /* synthetic */ l6a b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        switch (b3) {
+                            case 0:
+                                l6a l6aVar2 = this.b;
+                                String[] strArr = {"_id", "artist", "title", "_data", "duration", "album"};
+                                ArrayList arrayList = new ArrayList();
+                                try {
+                                    Cursor query = a.b.getContentResolver().query(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, strArr, "is_music != 0", null, "title");
+                                    int i3 = -2000000000;
+                                    while (query.moveToNext()) {
+                                        try {
+                                            query.getInt(0);
+                                            String string = query.getString(1);
+                                            String string2 = query.getString(2);
+                                            String string3 = query.getString(3);
+                                            int i22 = (int) (query.getLong(4) / 1000);
+                                            query.getString(5);
+                                            File file = new File(string3);
+                                            TLRPC.TL_message tL_message = new TLRPC.TL_message();
+                                            tL_message.out = true;
+                                            tL_message.id = i3;
+                                            tL_message.peer_id = new TLRPC.TL_peerUser();
+                                            TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
+                                            tL_message.from_id = tL_peerUser;
+                                            TLRPC.Peer peer = tL_message.peer_id;
+                                            long e = bgc.h(l6aVar2.a).e();
+                                            tL_peerUser.user_id = e;
+                                            peer.user_id = e;
+                                            tL_message.date = (int) (System.currentTimeMillis() / 1000);
+                                            tL_message.message = "";
+                                            tL_message.attachPath = string3;
+                                            TLRPC.TL_messageMediaDocument tL_messageMediaDocument = new TLRPC.TL_messageMediaDocument();
+                                            tL_message.media = tL_messageMediaDocument;
+                                            tL_messageMediaDocument.flags |= 3;
+                                            tL_messageMediaDocument.document = new TLRPC.TL_document();
+                                            tL_message.flags |= 768;
+                                            String E = vd4.E(file);
+                                            TLRPC.Document document = tL_message.media.document;
+                                            document.id = 0L;
+                                            document.access_hash = 0L;
+                                            document.file_reference = new byte[0];
+                                            document.date = tL_message.date;
+                                            StringBuilder sb = new StringBuilder();
+                                            sb.append("audio/");
+                                            if (E.length() <= 0) {
+                                                E = "mp3";
+                                            }
+                                            sb.append(E);
+                                            document.mime_type = sb.toString();
+                                            tL_message.media.document.size = (int) file.length();
+                                            tL_message.media.document.dc_id = 0;
+                                            TLRPC.TL_documentAttributeAudio tL_documentAttributeAudio = new TLRPC.TL_documentAttributeAudio();
+                                            tL_documentAttributeAudio.duration = i22;
+                                            tL_documentAttributeAudio.title = string2;
+                                            tL_documentAttributeAudio.performer = string;
+                                            tL_documentAttributeAudio.flags |= 3;
+                                            tL_message.media.document.attributes.add(tL_documentAttributeAudio);
+                                            TLRPC.TL_documentAttributeFilename tL_documentAttributeFilename = new TLRPC.TL_documentAttributeFilename();
+                                            tL_documentAttributeFilename.file_name = file.getName();
+                                            tL_message.media.document.attributes.add(tL_documentAttributeFilename);
+                                            arrayList.add(new a87(l6aVar2.a, tL_message, false, true));
+                                            i3--;
+                                        } finally {
+                                        }
+                                    }
+                                    query.close();
+                                } catch (Exception e2) {
+                                    ae4.g(e2, true);
+                                }
+                                gl.d3(new iq9(l6aVar2, arrayList, (byte) 26));
+                                return;
+                            case 1:
+                                this.b.X0();
+                                return;
+                            default:
+                                this.b.W0();
+                                return;
+                        }
+                    }
+                });
+            }
+        } else {
+            int i3 = this.a;
+            ag7 ag7Var = new ag7(i3, bgc.h(i3).e());
+            this.V1 = ag7Var;
+            ag7Var.b();
+            X0();
+            W0();
+        }
+        this.j1.setOnScrollListener(new vt7(this, (byte) 17));
+        this.j1.setOnItemClickListener(new hr((Object) this, (Object) shcVar, (Object) d73Var, (byte) 4));
+        this.V0.b(this.j1);
+        this.V0.i(this.b);
+        this.V0.a = new k6a(this);
     }
 
-    public static boolean c1(TLRPC.TL_help_country tL_help_country, String str) {
-        if (TextUtils.isEmpty(str)) {
-            return true;
-        }
-        if (!tn8.A(tL_help_country)) {
+    public static boolean Y0(String str, String str2, String str3) {
+        if (str3 == null) {
             return false;
         }
-        String lowerCase = hl.J3(tL_help_country.default_name).toLowerCase();
-        if (lowerCase.startsWith(str) || jl9.s(" ", str, lowerCase)) {
+        String lowerCase = str3.toLowerCase();
+        if (lowerCase.startsWith(str) || mm9.s(" ", str, lowerCase)) {
             return true;
         }
-        String lowerCase2 = hl.J3(tL_help_country.iso2).toLowerCase();
-        return lowerCase2.startsWith(str) || jl9.s(" ", str, lowerCase2);
+        String J3 = gl.J3(lowerCase);
+        return J3.startsWith(str2) || J3.contains(" ".concat(str2));
     }
 
-    @Override // nx0
-    public final void H() {
-        super.H();
-        hl.r(this.q2);
+    @Override // zy0
+    public final sb9 B0(tb9 tb9Var) {
+        oec oecVar = new oec(tb9Var, getContext(), this.a, 0, false, new i6a(this, (byte) 0), this.H0);
+        this.f2 = oecVar;
+        oecVar.r = false;
+        return oecVar;
     }
 
-    @Override // oy0
-    public final qa9 H0(ra9 ra9Var) {
-        f6a f6aVar = new f6a(this.J0, getContext(), true);
-        this.j2 = f6aVar;
-        return f6aVar;
+    @Override // zy0
+    public final CharSequence E0() {
+        return ve6.M0(2131744254, null);
     }
 
-    @Override // oy0
-    public final CharSequence K0() {
-        byte b = this.m2;
-        return b != 1 ? b != 2 ? b != 3 ? "" : xd6.M0(2131753273, null) : xd6.M0(2131753588, null) : xd6.M0(2131749461, null);
+    @Override // zy0
+    public final void M0(Canvas canvas, View view) {
+        Z0();
+        super.M0(canvas, view);
     }
 
-    @Override // oy0
-    public final void N0(Canvas canvas, int i) {
-        this.o2 = i;
-        float f = hl.m;
-        o6a o6aVar = this.V1;
-        o6aVar.setTranslationY(Math.max(i, (((o6aVar.getMeasuredHeight() - hl.m) - hl.M(40.0f)) / 2.0f) + f));
-        float translationY = o6aVar.getTranslationY() + o6aVar.getMeasuredHeight();
-        this.T1.setTranslationY(translationY);
-        this.n1.setTranslationY((r2.getMeasuredHeight() + o6aVar.getMeasuredHeight()) - hl.M(16.0f));
-        int v0 = xrb.v0(xrb.h5, this.J0);
-        Paint paint = this.W1;
-        paint.setColor(v0);
-        int max = Math.max(0, i);
-        boolean z = max < hl.m;
-        mm mmVar = this.h2;
-        int V1 = hl.V1(mmVar.d(z), max, 0);
-        RectF rectF = hl.P;
-        rectF.set(this.u0, V1, this.b.getWidth() - this.u0, hl.M(14.0f) + this.b.getHeight());
-        float M = (1.0f - mmVar.c) * hl.M(14.0f);
-        canvas.drawRoundRect(rectF, M, M, paint);
+    @Override // rr3
+    public final void N(String str) {
+        a87 a87Var = this.X1;
+        if (a87Var == null || !TextUtils.equals(a87Var.S0(), str)) {
+            return;
+        }
+        this.W1.a(this.X1);
+        l6a l6aVar = this.R1;
+        if (l6aVar != null) {
+            l6aVar.dismiss();
+        }
+        dismiss();
+    }
+
+    public final int T0(boolean z, ArrayList arrayList, String str, ArrayList arrayList2, boolean z2, boolean z3, int i) {
+        int i2;
+        int i3 = 0;
+        if (arrayList2 != null && (!arrayList2.isEmpty() || z2)) {
+            ArrayList arrayList3 = new ArrayList();
+            String str2 = this.h2;
+            String lowerCase = str2 == null ? null : str2.toLowerCase();
+            String J3 = gl.J3(lowerCase);
+            int size = arrayList2.size();
+            int i4 = 0;
+            while (i4 < size) {
+                Object obj = arrayList2.get(i4);
+                i4++;
+                a87 a87Var = (a87) obj;
+                if (!z) {
+                    a87Var.J5(this.h2, true);
+                    arrayList3.add(a87Var);
+                } else if (TextUtils.isEmpty(lowerCase) || arrayList2 == this.T1) {
+                    a87Var.J5(null, true);
+                    arrayList3.add(a87Var);
+                } else {
+                    String y1 = a87Var.y1(true);
+                    String w1 = a87Var.w1(true);
+                    if (Y0(lowerCase, J3, y1) || Y0(lowerCase, J3, w1)) {
+                        a87Var.J5(this.h2, true);
+                        arrayList3.add(a87Var);
+                    }
+                }
+            }
+            if (!arrayList3.isEmpty() || z2) {
+                if (arrayList.isEmpty() || arrayList.size() <= 1) {
+                    i2 = 0;
+                } else {
+                    arrayList.add(fdc.D(null));
+                    i2 = gl.M(12.0f);
+                }
+                this.f2.V();
+                arrayList.add(fdc.v(str));
+                int size2 = arrayList3.size();
+                while (i3 < size2) {
+                    Object obj2 = arrayList3.get(i3);
+                    i3++;
+                    l22 l22Var = new l22(this, (byte) 8);
+                    int i5 = sja.b;
+                    fdc L = fdc.L(sja.class);
+                    L.H = (a87) obj2;
+                    L.I = l22Var;
+                    arrayList.add(L);
+                    i2 += gl.M(56.0f);
+                }
+                if (z2) {
+                    arrayList.add(fdc.p(4));
+                    arrayList.add(fdc.p(4));
+                    arrayList.add(fdc.p(4));
+                    i2 += gl.M(56.0f) * 3;
+                }
+                if (z3 && !z2) {
+                    fdc c = fdc.c(i, R.drawable.arrow_more, ve6.M0(2131745059, null));
+                    c.r = true;
+                    arrayList.add(c);
+                    i2 += gl.M(50.0f);
+                }
+                this.f2.U();
+                return i2;
+            }
+        }
+        return 0;
+    }
+
+    public final void U0() {
+        if (this.w2 >= 0) {
+            ConnectionsManager.getInstance(this.a).cancelRequest(this.w2, true);
+        }
+        this.w2 = -1;
+        this.p2 = "";
+        this.q2 = false;
+        this.U1.clear();
+        this.r2 = false;
+        this.s2 = false;
+    }
+
+    public final void V0() {
+        if (this.n2 >= 0) {
+            ConnectionsManager.getInstance(this.a).cancelRequest(this.n2, true);
+        }
+        this.n2 = -1;
+        this.i2 = 0;
+        this.T1.clear();
+        this.k2 = false;
+        this.l2 = false;
+    }
+
+    public final void W0() {
+        String str;
+        String str2 = fg7.s1(this.a).l4.Q.f;
+        if (TextUtils.isEmpty(str2)) {
+            return;
+        }
+        String str3 = this.x2;
+        String str4 = this.h2;
+        if (str4 == null) {
+            str4 = "";
+        }
+        if (!TextUtils.equals(str3, str4)) {
+            U0();
+        }
+        if (this.r2 || TextUtils.isEmpty(this.h2)) {
+            return;
+        }
+        byte b = 3;
+        if (this.h2.length() >= 3) {
+            if (this.U1.isEmpty() || this.q2) {
+                TLRPC.User user = this.t2;
+                if (user == null) {
+                    TLObject c2 = fg7.s1(this.a).c2(str2);
+                    user = c2 instanceof TLRPC.User ? (TLRPC.User) c2 : null;
+                    this.t2 = user;
+                }
+                byte b2 = 1;
+                if (user == null) {
+                    if (this.u2 || this.v2) {
+                        return;
+                    }
+                    this.u2 = true;
+                    fg7.s1(this.a).a2().a(str2, null, new km9(this, b));
+                    return;
+                }
+                this.r2 = true;
+                TLRPC.User f = bgc.h(this.a).f();
+                TLRPC.TL_messages_getInlineBotResults tL_messages_getInlineBotResults = new TLRPC.TL_messages_getInlineBotResults();
+                tL_messages_getInlineBotResults.bot = fg7.s1(this.a).q1(this.t2);
+                tL_messages_getInlineBotResults.peer = fg7.n1(f);
+                if (this.U1.isEmpty() || (str = this.p2) == null) {
+                    str = "";
+                }
+                tL_messages_getInlineBotResults.offset = str;
+                String str5 = this.h2;
+                String str6 = str5 != null ? str5 : "";
+                this.x2 = str6;
+                tL_messages_getInlineBotResults.query = str6;
+                this.w2 = ConnectionsManager.getInstance(this.a).sendRequestTyped(tL_messages_getInlineBotResults, new hc((byte) 0), new i6a(this, b2));
+                this.f2.O(true);
+            }
+        }
+    }
+
+    public final void X0() {
+        if (this.Q1) {
+            return;
+        }
+        String str = this.m2;
+        String str2 = this.h2;
+        if (str2 == null) {
+            str2 = "";
+        }
+        if (!TextUtils.equals(str, str2)) {
+            V0();
+        }
+        if (this.k2) {
+            return;
+        }
+        ArrayList arrayList = this.T1;
+        if (arrayList.isEmpty() || this.j2) {
+            byte b = 1;
+            this.k2 = true;
+            TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal = new TLRPC.TL_messages_searchGlobal();
+            tL_messages_searchGlobal.filter = new TLRPC.TL_inputMessagesFilterMusic();
+            String str3 = this.h2;
+            String str4 = str3 != null ? str3 : "";
+            this.m2 = str4;
+            tL_messages_searchGlobal.q = str4;
+            tL_messages_searchGlobal.limit = 20;
+            if (arrayList.size() > 0) {
+                a87 a87Var = (a87) m00.g(1, arrayList);
+                tL_messages_searchGlobal.offset_id = a87Var.e1();
+                tL_messages_searchGlobal.offset_rate = this.i2;
+                tL_messages_searchGlobal.offset_peer = fg7.s1(this.a).j1(a87.B1(a87Var.k.peer_id));
+            } else {
+                tL_messages_searchGlobal.offset_rate = 0;
+                tL_messages_searchGlobal.offset_id = 0;
+                tL_messages_searchGlobal.offset_peer = new TLRPC.TL_inputPeerEmpty();
+            }
+            this.n2 = ConnectionsManager.getInstance(this.a).sendRequest(tL_messages_searchGlobal, new ru9(this, b));
+            this.f2.O(true);
+        }
     }
 
     public final void Z0() {
-        if (TextUtils.isEmpty(this.i2)) {
-            return;
-        }
-        this.i2 = null;
-        this.T1.setText("");
-        hl.r(this.q2);
-        ArrayList arrayList = this.b2;
-        arrayList.clear();
-        arrayList.addAll(on0.f(this.l2.id));
-        j1(false, false);
-        j1(true, true);
-    }
-
-    @Override // nx0
-    public final void a0(Configuration configuration) {
-        i1(false, true);
-    }
-
-    public final /* synthetic */ void a1(boolean z, Pair pair) {
-        if (z) {
-            Map map = (Map) pair.first;
-            HashMap hashMap = this.d2;
-            hashMap.putAll(map);
-            this.e2.addAll((Collection) pair.second);
-            Map.-EL.forEach(hashMap, new yy2(this, (byte) 1));
-        }
-        if (this.m2 == 3) {
-            j1(true, true);
-            f1(true);
-        }
-    }
-
-    public final void b1(int i, String str, boolean z) {
-        byte b = 2;
-        TLRPC.Chat chat = this.l2;
-        byte b2 = 1;
-        if (i == 1) {
-            long j = chat.id;
-            j6a j6aVar = new j6a(this, z, (byte) 0);
-            ef7 s1 = ef7.s1(wec.t0);
-            ConnectionsManager connectionsManager = ConnectionsManager.getInstance(wec.t0);
-            TLRPC.TL_channels_getParticipants tL_channels_getParticipants = new TLRPC.TL_channels_getParticipants();
-            tL_channels_getParticipants.channel = s1.h1(j);
-            TLRPC.ChannelParticipantsFilter tL_channelParticipantsRecent = str == null ? new TLRPC.TL_channelParticipantsRecent() : new TLRPC.TL_channelParticipantsSearch();
-            tL_channels_getParticipants.filter = tL_channelParticipantsRecent;
-            if (str == null) {
-                str = "";
-            }
-            tL_channelParticipantsRecent.q = str;
-            tL_channels_getParticipants.offset = 0;
-            tL_channels_getParticipants.limit = 50;
-            connectionsManager.sendRequest(tL_channels_getParticipants, new ql(s1, j6aVar, b));
-            return;
-        }
-        if (i != 2) {
-            if (i != 3) {
-                return;
-            }
-            j6a j6aVar2 = new j6a(this, z, (byte) 1);
-            ConnectionsManager connectionsManager2 = ConnectionsManager.getInstance(wec.t0);
-            TLRPC.TL_help_getCountriesList tL_help_getCountriesList = new TLRPC.TL_help_getCountriesList();
-            tL_help_getCountriesList.lang_code = xd6.D0().B != null ? xd6.D0().B.c() : Locale.getDefault().getCountry();
-            connectionsManager2.sendRequest(tL_help_getCountriesList, new ye(j6aVar2, (byte) 4));
-            return;
-        }
-        long j2 = chat.id;
-        i6a i6aVar = new i6a(this, b2);
-        ef7 s12 = ef7.s1(wec.t0);
-        ConnectionsManager connectionsManager3 = ConnectionsManager.getInstance(wec.t0);
-        TLRPC.TL_contacts_search tL_contacts_search = new TLRPC.TL_contacts_search();
-        tL_contacts_search.q = str;
-        tL_contacts_search.limit = 50;
-        connectionsManager3.sendRequest(tL_contacts_search, new za7((Object) s12, j2, (Object) i6aVar, (byte) 1));
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void d1(int i, ArrayList arrayList) {
-        this.m2 = i;
-        this.i2 = null;
-        HashSet hashSet = this.a2;
-        hashSet.clear();
-        HashSet hashSet2 = this.Z1;
-        hashSet2.clear();
-        ArrayList arrayList2 = this.b2;
-        arrayList2.clear();
-        LinkedHashMap linkedHashMap = this.g2;
-        linkedHashMap.clear();
-        if (i == 1) {
-            arrayList2.addAll(this.c2);
-        } else if (i == 2) {
-            arrayList2.addAll(on0.f(this.l2.id));
-        }
-        if (arrayList != null) {
-            int size = arrayList.size();
-            int i2 = 0;
-            while (i2 < size) {
-                Object obj = arrayList.get(i2);
-                i2++;
-                TLObject tLObject = (TLObject) obj;
-                long j = tLObject instanceof TLRPC.TL_inputPeerChat ? -((TLRPC.TL_inputPeerChat) tLObject).chat_id : 0L;
-                if (tLObject instanceof TLRPC.TL_inputPeerChannel) {
-                    j = -((TLRPC.TL_inputPeerChannel) tLObject).channel_id;
-                }
-                if (tLObject instanceof TLRPC.Chat) {
-                    j = -((TLRPC.Chat) tLObject).id;
-                }
-                if (tLObject instanceof TLRPC.User) {
-                    j = ((TLRPC.User) tLObject).id;
-                }
-                if (tLObject instanceof TLRPC.TL_help_country) {
-                    j = ((TLRPC.TL_help_country) tLObject).default_name.hashCode();
-                }
-                hashSet2.add(Long.valueOf(j));
-                linkedHashMap.put(Long.valueOf(j), tLObject);
-            }
-        }
-        hashSet.addAll(hashSet2);
-        k6a k6aVar = this.T1;
-        k6aVar.setText("");
-        k6aVar.d.b(false);
-        k6aVar.b(false, hashSet2, new g6a(this, (byte) 5), this.f2);
-        k1();
-        j1(false, true);
-        this.V1.setText(K0());
-        h1(false);
-        f1(false);
-    }
-
-    @Override // nx0, android.app.Dialog, android.content.DialogInterface, ag0
-    public final void dismiss() {
-        zm0 zm0Var = this.n2;
-        if (zm0Var != null) {
-            zm0Var.run();
-        }
-    }
-
-    public final void e1(boolean z) {
-        HashSet hashSet = this.Z1;
-        if (hashSet.size() != 0 || z) {
-            byte b = this.m2;
-            LinkedHashMap linkedHashMap = this.g2;
-            if (b == 1) {
-                ArrayList arrayList = new ArrayList();
-                for (TLObject tLObject : linkedHashMap.values()) {
-                    if (tLObject instanceof TLRPC.User) {
-                        TLRPC.User user = (TLRPC.User) tLObject;
-                        if (hashSet.contains(Long.valueOf(user.id))) {
-                            arrayList.add(user);
-                        }
-                    }
-                }
-                cn0 cn0Var = this.p2;
-                if (cn0Var != null) {
-                    cn0Var.c.l1.F(0);
-                    ao0 ao0Var = cn0Var.a;
-                    ArrayList arrayList2 = ao0Var.Y1;
-                    arrayList2.clear();
-                    arrayList2.addAll(arrayList);
-                    if (arrayList.isEmpty()) {
-                        int i = pn0.w;
-                        ao0Var.d2 = 0;
-                    } else {
-                        int i2 = pn0.w;
-                        ao0Var.d2 = 1;
-                    }
-                    ao0Var.i2 = 0;
-                    ao0Var.g1(false, true);
-                    ao0Var.f1(true);
-                    ao0Var.X0();
-                    return;
-                }
-                return;
-            }
-            if (b == 2) {
-                ArrayList arrayList3 = new ArrayList();
-                for (TLObject tLObject2 : linkedHashMap.values()) {
-                    if (tLObject2 instanceof TLRPC.Chat) {
-                        TLRPC.Chat chat = (TLRPC.Chat) tLObject2;
-                        if (hashSet.contains(Long.valueOf(-chat.id))) {
-                            arrayList3.add(chat);
-                        }
-                    }
-                }
-                cn0 cn0Var2 = this.p2;
-                if (cn0Var2 != null) {
-                    dn0 dn0Var = cn0Var2.c;
-                    dn0Var.l1.F(0);
-                    ao0 ao0Var2 = cn0Var2.a;
-                    boolean z2 = !dn0Var.d;
-                    ArrayList arrayList4 = ao0Var2.X1;
-                    arrayList4.clear();
-                    arrayList4.addAll(arrayList3);
-                    ao0Var2.g1(z2, true);
-                    return;
-                }
-                return;
-            }
-            if (b == 3) {
-                ArrayList arrayList5 = new ArrayList();
-                ArrayList arrayList6 = this.f2;
-                int size = arrayList6.size();
-                int i3 = 0;
-                while (i3 < size) {
-                    Object obj = arrayList6.get(i3);
-                    i3++;
-                    TLRPC.TL_help_country tL_help_country = (TLRPC.TL_help_country) obj;
-                    if (hashSet.contains(Long.valueOf(tL_help_country.default_name.hashCode()))) {
-                        arrayList5.add(tL_help_country);
-                    }
-                }
-                cn0 cn0Var3 = this.p2;
-                if (cn0Var3 != null) {
-                    cn0Var3.c.l1.F(0);
-                    ao0 ao0Var3 = cn0Var3.a;
-                    ArrayList arrayList7 = ao0Var3.Z1;
-                    arrayList7.clear();
-                    arrayList7.addAll(arrayList5);
-                    ao0Var3.g1(false, true);
-                }
-            }
-        }
-    }
-
-    public final void f1(boolean z) {
-        ra9 ra9Var = this.n1;
-        if (!z) {
-            ra9Var.y0(0);
-            return;
-        }
-        g76 g76Var = new g76(getContext(), 2, 0.6f);
-        g76Var.a = 1;
-        g76Var.p = hl.M(38.0f);
-        ra9Var.getLayoutManager().v0(g76Var);
-    }
-
-    public final void g1() {
-        byte b = this.m2;
-        String G = b != 1 ? b != 2 ? b != 3 ? "" : xd6.G((int) on0.i(), "BoostingSelectUpToWarningCountriesPlural", new Object[0]) : xd6.G((int) on0.g(), "BoostingSelectUpToWarningChannelsGroupsPlural", new Object[0]) : xd6.M0(2131753257, null);
-        cn0 cn0Var = this.p2;
-        if (cn0Var != null) {
-            new e31(cn0Var.c.c, cn0Var.b).Q(R.raw.chats_infotip, 36, G).k(true);
-        }
-    }
-
-    public final void h1(boolean z) {
-        d51 d51Var = this.S1;
-        d51Var.setShowZero(false);
-        byte b = this.m2;
-        d51Var.i(b != 1 ? (b == 2 || b == 3) ? xd6.M0(2131745666, null) : "" : xd6.M0(2131753274, null), z, true);
-        HashSet hashSet = this.Z1;
-        d51Var.c(hashSet.size(), z);
-        d51Var.setEnabled(hashSet.size() > 0);
-    }
-
-    public final void i1(boolean z, boolean z2) {
-        int i;
-        f6a f6aVar;
-        ArrayList arrayList = this.X1;
-        arrayList.clear();
-        ArrayList arrayList2 = this.Y1;
-        arrayList.addAll(arrayList2);
-        arrayList2.clear();
-        if (this.m2 == 1) {
-            String M0 = xd6.M0(2131749315, null);
-            e6a e6aVar = new e6a(9, false);
-            e6aVar.h = (byte) 1;
-            e6aVar.i = R.drawable.menu_random;
-            e6aVar.f = M0;
-            arrayList2.add(e6aVar);
-        }
-        e6a e6aVar2 = new e6a(10, false);
-        p75 p75Var = this.U1;
-        e6aVar2.p = p75Var;
-        arrayList2.add(e6aVar2);
-        byte b = this.m2;
-        HashSet hashSet = this.Z1;
-        if (b == 3) {
-            ArrayList arrayList3 = this.e2;
-            int size = arrayList3.size();
-            i = 0;
-            int i2 = 0;
-            while (i2 < size) {
-                Object obj = arrayList3.get(i2);
-                i2++;
-                String str = (String) obj;
-                ArrayList arrayList4 = new ArrayList();
-                for (TLRPC.TL_help_country tL_help_country : (List) this.d2.get(str)) {
-                    if (TextUtils.isEmpty(this.i2) || c1(tL_help_country, hl.J3(this.i2).toLowerCase())) {
-                        i += hl.M(44.0f);
-                        boolean contains = hashSet.contains(Long.valueOf(tL_help_country.default_name.hashCode()));
-                        e6a e6aVar3 = new e6a(6, true);
-                        e6aVar3.e = tL_help_country;
-                        e6aVar3.j = contains;
-                        arrayList4.add(e6aVar3);
-                        arrayList3 = arrayList3;
-                    }
-                }
-                ArrayList arrayList5 = arrayList3;
-                if (!arrayList4.isEmpty()) {
-                    int M = hl.M(32.0f) + i;
-                    String upperCase = str.toUpperCase();
-                    e6a e6aVar4 = new e6a(7, false);
-                    e6aVar4.f = upperCase;
-                    arrayList2.add(e6aVar4);
-                    arrayList2.addAll(arrayList4);
-                    i = M;
-                }
-                arrayList3 = arrayList5;
-            }
-        } else {
-            i = 0;
-        }
-        ArrayList arrayList6 = this.b2;
-        int size2 = arrayList6.size();
-        int i3 = 0;
-        while (i3 < size2) {
-            Object obj2 = arrayList6.get(i3);
-            i3++;
-            TLRPC.InputPeer inputPeer = (TLRPC.InputPeer) obj2;
-            i += hl.M(56.0f);
-            boolean contains2 = hashSet.contains(Long.valueOf(ig3.m(inputPeer)));
-            e6a e6aVar5 = new e6a(3, true);
-            e6aVar5.d = inputPeer;
-            e6aVar5.c = null;
-            e6aVar5.j = contains2;
-            arrayList2.add(e6aVar5);
-        }
-        if (arrayList2.isEmpty()) {
-            arrayList2.add(new e6a(5, false));
-            i += hl.M(150.0f);
-        }
-        byte b2 = 0;
-        int max = Math.max(0, ((int) (hl.q.y * 0.6f)) - i);
-        e6a e6aVar6 = new e6a(-1, false);
-        e6aVar6.k = max;
-        arrayList2.add(e6aVar6);
-        if (hashSet.size() > 0 && this.m2 != 3) {
-            p75Var.a(xd6.M0(2131743277, null), new h6a(this, b2));
-        } else if (z) {
-            p75Var.setRightText(null);
-        } else {
-            si siVar = p75Var.b;
-            siVar.c(null, false, true);
-            siVar.setOnClickListener(null);
-            siVar.setVisibility(0);
-        }
-        if (!z2 || (f6aVar = this.j2) == null) {
-            return;
-        }
-        if (z) {
-            f6aVar.E(arrayList, arrayList2);
-        } else {
-            f6aVar.f();
-        }
-    }
-
-    public final void j1(boolean z, boolean z2) {
-        i1(z, z2);
+        float f = gl.q.y;
         int i = 0;
         while (true) {
-            ra9 ra9Var = this.n1;
-            if (i >= ra9Var.getChildCount()) {
-                h1(z);
-                return;
+            tb9 tb9Var = this.j1;
+            if (i >= tb9Var.getChildCount()) {
+                break;
             }
-            View childAt = ra9Var.getChildAt(i);
-            if (childAt instanceof w6a) {
-                int S = RecyclerView.S(childAt) - 1;
-                if (S >= 0) {
-                    ArrayList arrayList = this.Y1;
-                    if (S < arrayList.size()) {
-                        e6a e6aVar = (e6a) arrayList.get(S);
-                        w6a w6aVar = (w6a) childAt;
-                        w6aVar.c(e6aVar.j, z);
-                        w6aVar.i(z, 1.0f);
-                    }
-                }
-                i++;
-            }
-            if (childAt instanceof n6a) {
-                ((n6a) childAt).c(this.Z1.contains(Long.valueOf(r0.getCountry().default_name.hashCode())), true);
+            View childAt = tb9Var.getChildAt(i);
+            if (RecyclerView.S(childAt) >= 1 && childAt.getY() < f) {
+                f = childAt.getY();
             }
             i++;
         }
+        this.a2.setTranslationY(Math.max(org.telegram.ui.ActionBar.a.getCurrentActionBarHeight() + gl.m, f));
+        this.O1.a(f <= ((float) (org.telegram.ui.ActionBar.a.getCurrentActionBarHeight() + gl.m)), true);
     }
 
-    public final void k1() {
-        String H;
-        byte b = this.m2;
-        p75 p75Var = this.U1;
-        if (b == 1) {
-            TLRPC.Chat chat = this.l2;
-            H = xd6.H(',', gd2.V(chat) ? "Subscribers" : "Members", Math.max(0, this.j2.F(chat) - 1));
-            p75Var.setLayerHeight(32);
-        } else if (b == 2) {
-            H = xd6.G((int) on0.g(), "BoostingSelectUpToGroupChannelPlural", new Object[0]);
-            p75Var.setLayerHeight(32);
-        } else if (b != 3) {
-            H = "";
-        } else {
-            H = xd6.G((int) on0.i(), "BoostingSelectUpToCountriesPlural", new Object[0]);
-            p75Var.setLayerHeight(1);
+    @Override // jr7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == nr7.V3) {
+            this.f2.O(true);
         }
-        p75Var.setText(H);
+    }
+
+    @Override // yx0, android.app.Dialog, android.content.DialogInterface, kg0
+    public final void dismiss() {
+        super.dismiss();
+        if (this.g2 != null && MediaController.z().H(this.g2)) {
+            MediaController.z().m(true, true, false, false);
+        }
+        this.g2 = null;
+    }
+
+    @Override // rr3
+    public final int getObserverTag() {
+        return this.P1;
+    }
+
+    @Override // yx0
+    public final void l0() {
+        try {
+            super.l0();
+            e25 e25Var = this.d2;
+            if (e25Var != null) {
+                e25Var.a(ctb.v0(ctb.d6, this.H0));
+            }
+        } catch (Exception e) {
+            ae4.g(e, true);
+        }
+    }
+
+    @Override // android.app.Dialog, android.view.Window.Callback
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        nr7.f(this.a).b(this, nr7.V3);
+    }
+
+    @Override // android.app.Dialog, android.view.Window.Callback
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        nr7.f(this.a).n(this, nr7.V3);
+    }
+
+    @Override // z94
+    public final void v(int i, float f, float f2, aa4 aa4Var) {
+        if (i == 0) {
+            i22 i22Var = this.b2;
+            i22Var.setAlpha(f);
+            i22Var.setVisibility(f > 0.0f ? 0 : 4);
+        }
+    }
+
+    @Override // rr3
+    public final void B(boolean z) {
+    }
+
+    @Override // z94
+    public final void D(float f, int i) {
+    }
+
+    @Override // rr3
+    public final void h(long j, long j2) {
+    }
+
+    @Override // rr3
+    public final void l(long j, long j2) {
     }
 }

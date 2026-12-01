@@ -1,53 +1,46 @@
 // default package
 
-import java.lang.ref.WeakReference;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class aj0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final WeakReference b;
+public final class aj0 extends bzb {
+    public final int c;
+    public final int d;
 
-    public aj0(mj0 mj0Var, byte b) {
-        this.a = b;
-        switch (b) {
-            case 2:
-                this.b = new WeakReference(mj0Var);
-                break;
-            default:
-                this.b = new WeakReference(mj0Var);
-                break;
+    public aj0(bzb bzbVar, int i, int i2) {
+        super(bzbVar);
+        this.c = i;
+        this.d = i2;
+    }
+
+    @Override // bzb
+    public final void a(bk0 bk0Var, byte[] bArr) {
+        int i = 0;
+        while (true) {
+            int i2 = this.d;
+            if (i >= i2) {
+                return;
+            }
+            if (i == 0 || (i == 31 && i2 <= 62)) {
+                bk0Var.b(31, 5);
+                if (i2 > 62) {
+                    bk0Var.b(i2 - 31, 16);
+                } else if (i == 0) {
+                    bk0Var.b(Math.min(i2, 31), 5);
+                } else {
+                    bk0Var.b(i2 - 31, 5);
+                }
+            }
+            bk0Var.b(bArr[this.c + i], 8);
+            i++;
         }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        WeakReference weakReference = this.b;
-        switch (b) {
-            case 0:
-                if (weakReference.get() != null) {
-                    ((bj0) weakReference.get()).Y();
-                    break;
-                }
-                break;
-            case 1:
-                if (weakReference.get() != null) {
-                    ((mj0) weakReference.get()).n = false;
-                    break;
-                }
-                break;
-            default:
-                if (weakReference.get() != null) {
-                    ((mj0) weakReference.get()).o = false;
-                    break;
-                }
-                break;
-        }
-    }
-
-    public aj0(bj0 bj0Var) {
-        this.a = (byte) 0;
-        this.b = new WeakReference(bj0Var);
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("<");
+        sb.append(this.c);
+        sb.append("::");
+        sb.append((r1 + this.d) - 1);
+        sb.append('>');
+        return sb.toString();
     }
 }

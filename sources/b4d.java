@@ -1,14 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class b4d {
-    public static final ara c = new ara((byte) 16);
-    public final c4d a;
-    public final int b;
+import org.telegram.tgnet.RequestTimeDelegate;
 
-    public b4d(c4d c4dVar, int i) {
-        this.a = c4dVar;
-        this.b = i;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class b4d implements RequestTimeDelegate {
+    public final /* synthetic */ d4d a;
+    public final /* synthetic */ c4d b;
+
+    public /* synthetic */ b4d(d4d d4dVar, c4d c4dVar) {
+        this.a = d4dVar;
+        this.b = c4dVar;
+    }
+
+    @Override // org.telegram.tgnet.RequestTimeDelegate
+    public final void run(long j) {
+        gl.d3(new kab(this.a, this.b, j, (byte) 15));
     }
 }

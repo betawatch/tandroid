@@ -1,33 +1,195 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import java.nio.charset.Charset;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class tef extends aof {
+public final class tef extends cpf {
     private static final tef zzb;
     private int zzd;
-    private String zze = "";
+    private pgf zze;
     private long zzf;
+    private int zzg;
+    private kpf zzh;
+    private kpf zzi;
+    private kpf zzj;
+    private kpf zzk;
 
     static {
         tef tefVar = new tef();
         zzb = tefVar;
-        aof.e(tef.class, tefVar);
+        cpf.e(tef.class, tefVar);
     }
 
-    @Override // aof
-    public final Object h(int i, aof aofVar) {
+    public tef() {
+        yqf yqfVar = yqf.d;
+        this.zzh = yqfVar;
+        this.zzi = yqfVar;
+        this.zzj = yqfVar;
+        this.zzk = yqfVar;
+    }
+
+    public static ref l() {
+        return (ref) zzb.j();
+    }
+
+    public static /* synthetic */ void m(tef tefVar, pgf pgfVar) {
+        tefVar.zze = pgfVar;
+        tefVar.zzd |= 1;
+    }
+
+    public static /* synthetic */ void n(tef tefVar, long j) {
+        tefVar.zzd |= 2;
+        tefVar.zzf = j;
+    }
+
+    public static void o(tef tefVar, ArrayList arrayList) {
+        kpf kpfVar = tefVar.zzh;
+        if (!((snf) kpfVar).a) {
+            kpfVar = cpf.b(kpfVar);
+            tefVar.zzh = kpfVar;
+        }
+        Charset charset = lpf.a;
+        if (kpfVar instanceof ArrayList) {
+            ((ArrayList) kpfVar).ensureCapacity(arrayList.size() + kpfVar.size());
+        }
+        int size = kpfVar.size();
+        int size2 = arrayList.size();
+        int i = 0;
+        while (i < size2) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (obj == null) {
+                String o = of4.o(kpfVar.size() - size, "Element at index ", " is null.");
+                int size3 = kpfVar.size();
+                while (true) {
+                    size3--;
+                    if (size3 < size) {
+                        s5d.j(o);
+                        return;
+                    }
+                    kpfVar.remove(size3);
+                }
+            } else {
+                kpfVar.add(obj);
+            }
+        }
+    }
+
+    public static void p(tef tefVar, ArrayList arrayList) {
+        kpf kpfVar = tefVar.zzi;
+        if (!((snf) kpfVar).a) {
+            kpfVar = cpf.b(kpfVar);
+            tefVar.zzi = kpfVar;
+        }
+        Charset charset = lpf.a;
+        if (kpfVar instanceof ArrayList) {
+            ((ArrayList) kpfVar).ensureCapacity(arrayList.size() + kpfVar.size());
+        }
+        int size = kpfVar.size();
+        int size2 = arrayList.size();
+        int i = 0;
+        while (i < size2) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (obj == null) {
+                String o = of4.o(kpfVar.size() - size, "Element at index ", " is null.");
+                int size3 = kpfVar.size();
+                while (true) {
+                    size3--;
+                    if (size3 < size) {
+                        s5d.j(o);
+                        return;
+                    }
+                    kpfVar.remove(size3);
+                }
+            } else {
+                kpfVar.add(obj);
+            }
+        }
+    }
+
+    public static void q(tef tefVar, ArrayList arrayList) {
+        kpf kpfVar = tefVar.zzj;
+        if (!((snf) kpfVar).a) {
+            kpfVar = cpf.b(kpfVar);
+            tefVar.zzj = kpfVar;
+        }
+        Charset charset = lpf.a;
+        if (kpfVar instanceof ArrayList) {
+            ((ArrayList) kpfVar).ensureCapacity(arrayList.size() + kpfVar.size());
+        }
+        int size = kpfVar.size();
+        int size2 = arrayList.size();
+        int i = 0;
+        while (i < size2) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (obj == null) {
+                String o = of4.o(kpfVar.size() - size, "Element at index ", " is null.");
+                int size3 = kpfVar.size();
+                while (true) {
+                    size3--;
+                    if (size3 < size) {
+                        s5d.j(o);
+                        return;
+                    }
+                    kpfVar.remove(size3);
+                }
+            } else {
+                kpfVar.add(obj);
+            }
+        }
+    }
+
+    public static void r(tef tefVar, ArrayList arrayList) {
+        kpf kpfVar = tefVar.zzk;
+        if (!((snf) kpfVar).a) {
+            kpfVar = cpf.b(kpfVar);
+            tefVar.zzk = kpfVar;
+        }
+        Charset charset = lpf.a;
+        if (kpfVar instanceof ArrayList) {
+            ((ArrayList) kpfVar).ensureCapacity(arrayList.size() + kpfVar.size());
+        }
+        int size = kpfVar.size();
+        int size2 = arrayList.size();
+        int i = 0;
+        while (i < size2) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (obj == null) {
+                String o = of4.o(kpfVar.size() - size, "Element at index ", " is null.");
+                int size3 = kpfVar.size();
+                while (true) {
+                    size3--;
+                    if (size3 < size) {
+                        s5d.j(o);
+                        return;
+                    }
+                    kpfVar.remove(size3);
+                }
+            } else {
+                kpfVar.add(obj);
+            }
+        }
+    }
+
+    @Override // cpf
+    public final Object h(int i, cpf cpfVar) {
         int i2 = i - 1;
         if (i2 == 0) {
             return (byte) 1;
         }
         if (i2 == 2) {
-            return new xpf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဂ\u0001", new Object[]{"zzd", "zze", "zzf"});
+            return new zqf(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0004\u0000\u0001ဉ\u0000\u0002စ\u0001\u0003᠌\u0002\u0004\u001b\u0005\u001b\u0006\u001b\u0007\u001b", new Object[]{"zzd", "zze", "zzf", "zzg", qcf.y, "zzh", pef.class, "zzi", lef.class, "zzj", cff.class, "zzk", xef.class});
         }
         if (i2 == 3) {
             return new tef();
         }
         if (i2 == 4) {
-            return new bie(zzb);
+            return new ref(zzb);
         }
         if (i2 != 5) {
             return null;

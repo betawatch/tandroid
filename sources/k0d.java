@@ -1,34 +1,37 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
 import android.view.View;
-import org.telegram.ui.WallpapersListActivity;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class k0d extends View {
-    public int a;
-    public final /* synthetic */ WallpapersListActivity b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final class k0d extends edc {
+    public static final /* synthetic */ int b = 0;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public k0d(WallpapersListActivity wallpapersListActivity, Context context) {
-        super(context);
-        this.b = wallpapersListActivity;
+    static {
+        edc.h(new k0d());
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        WallpapersListActivity wallpapersListActivity = this.b;
-        wallpapersListActivity.s.setColor(this.a);
-        canvas.drawCircle(hl.M(25.0f), hl.M(31.0f), hl.M(18.0f), wallpapersListActivity.s);
-        if (this.a == xrb.w0(null, xrb.d6, false)) {
-            canvas.drawCircle(hl.M(25.0f), hl.M(31.0f), hl.M(18.0f), wallpapersListActivity.w);
+    @Override // edc
+    public final void b(View view, fdc fdcVar, boolean z, oec oecVar, tec tecVar) {
+        l0d l0dVar = (l0d) view;
+        TL_wallet.tonConnectSession tonconnectsession = (TL_wallet.tonConnectSession) fdcVar.H;
+        l0dVar.getClass();
+        TL_wallet.tonConnectManifest tonconnectmanifest = tonconnectsession.manifest;
+        if (tonconnectmanifest != null) {
+            TLRPC.WebDocument webDocument = tonconnectmanifest.icon;
+            if (webDocument != null) {
+                l0dVar.b.q(jq5.p(b3d.c(webDocument)), "28_28", null, tonconnectsession.manifest);
+            }
+            l0dVar.c.setText(tonconnectsession.manifest.name);
+            l0dVar.d.setText(gl.K0(tonconnectsession.manifest.url, false));
         }
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(hl.M(50.0f), hl.M(62.0f));
+    @Override // edc
+    public final View d(Context context, tb9 tb9Var, int i, ysb ysbVar) {
+        return new l0d(context, ysbVar);
     }
 }

@@ -1,123 +1,124 @@
 // default package
 
-import android.view.KeyEvent;
-import android.view.MotionEvent;
-import android.widget.TextView;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PasscodeActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class w28 implements TextView.OnEditorActionListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ g48 b;
+public final class w28 extends vra {
+    public final /* synthetic */ byte m0;
+    public final /* synthetic */ FrameLayout n0;
+    public final /* synthetic */ e o0;
 
-    public /* synthetic */ w28(g48 g48Var, byte b) {
-        this.a = b;
-        this.b = g48Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ w28(e eVar, Context context, FrameLayout frameLayout, byte b) {
+        super(context, null);
+        this.m0 = b;
+        this.o0 = eVar;
+        this.n0 = frameLayout;
     }
 
-    @Override // android.widget.TextView.OnEditorActionListener
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        byte b = this.a;
-        g48 g48Var = this.b;
+    @Override // vra, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int measuredHeight;
+        kqa kqaVar;
+        int measuredHeight2;
+        byte b = this.m0;
+        e eVar = this.o0;
+        FrameLayout frameLayout = this.n0;
         switch (b) {
             case 0:
-                if (i != 5) {
-                    if (i != 6) {
-                        break;
+                PasscodeActivity passcodeActivity = (PasscodeActivity) eVar;
+                if (passcodeActivity.w.getVisibility() == 8 || Q() < gl.M(20.0f)) {
+                    if (passcodeActivity.w.getVisibility() != 8) {
+                        int measuredWidth = getMeasuredWidth();
+                        measuredHeight = getMeasuredHeight() - gl.M(230.0f);
+                        frameLayout.layout(0, 0, measuredWidth, measuredHeight);
                     } else {
-                        g48Var.M.callOnClick();
-                        break;
+                        int measuredWidth2 = getMeasuredWidth();
+                        measuredHeight = getMeasuredHeight();
+                        frameLayout.layout(0, 0, measuredWidth2, measuredHeight);
                     }
+                } else if (passcodeActivity.n0()) {
+                    int measuredWidth3 = getMeasuredWidth();
+                    measuredHeight = Q() + (getMeasuredHeight() - gl.M(230.0f));
+                    frameLayout.layout(0, 0, measuredWidth3, measuredHeight);
                 } else {
-                    g48Var.Z[2].requestFocus();
-                    break;
+                    int measuredWidth4 = getMeasuredWidth();
+                    measuredHeight = getMeasuredHeight();
+                    frameLayout.layout(0, 0, measuredWidth4, measuredHeight);
                 }
-            case 1:
-                if (i != 5) {
-                    break;
-                } else {
-                    int intValue = ((Integer) textView.getTag()).intValue() + 1;
-                    EditTextBoldCursor[] editTextBoldCursorArr = g48Var.Z;
-                    if (intValue < editTextBoldCursorArr.length) {
-                        boolean isFocusable = editTextBoldCursorArr[intValue].isFocusable();
-                        EditTextBoldCursor[] editTextBoldCursorArr2 = g48Var.Z;
-                        if (!isFocusable) {
-                            editTextBoldCursorArr2[intValue].dispatchTouchEvent(MotionEvent.obtain(0L, 0L, 1, 0.0f, 0.0f, 0));
-                            textView.clearFocus();
-                            hl.u1(textView);
-                            break;
-                        } else {
-                            editTextBoldCursorArr2[intValue].requestFocus();
-                            break;
-                        }
-                    }
+                kqaVar = ((e) passcodeActivity).simpleActionBar;
+                View view = kqaVar != null ? ((e) passcodeActivity).simpleActionBar : ((e) passcodeActivity).actionBar;
+                if (view != null && view.getParent() == this) {
+                    view.layout(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
                 }
+                passcodeActivity.w.layout(0, measuredHeight, getMeasuredWidth(), gl.M(230.0f) + measuredHeight);
+                R();
                 break;
-            case 2:
-                if (i != 5) {
-                    break;
-                } else {
-                    int intValue2 = ((Integer) textView.getTag()).intValue() + 1;
-                    EditTextBoldCursor[] editTextBoldCursorArr3 = g48Var.b0;
-                    if (intValue2 < editTextBoldCursorArr3.length) {
-                        boolean isFocusable2 = editTextBoldCursorArr3[intValue2].isFocusable();
-                        EditTextBoldCursor[] editTextBoldCursorArr4 = g48Var.b0;
-                        if (!isFocusable2) {
-                            editTextBoldCursorArr4[intValue2].dispatchTouchEvent(MotionEvent.obtain(0L, 0L, 1, 0.0f, 0.0f, 0));
-                            textView.clearFocus();
-                            hl.u1(textView);
-                            break;
-                        } else {
-                            editTextBoldCursorArr4[intValue2].requestFocus();
-                            break;
-                        }
-                    }
-                }
-                break;
-            case 3:
-                if (i != 6 && i != 5) {
-                    break;
-                } else {
-                    g48Var.M.callOnClick();
-                    break;
-                }
-            case 4:
-                if (i != 5) {
-                    break;
-                } else {
-                    int intValue3 = ((Integer) textView.getTag()).intValue() + 1;
-                    EditTextBoldCursor[] editTextBoldCursorArr5 = g48Var.Z;
-                    if (intValue3 < editTextBoldCursorArr5.length) {
-                        boolean isFocusable3 = editTextBoldCursorArr5[intValue3].isFocusable();
-                        EditTextBoldCursor[] editTextBoldCursorArr6 = g48Var.Z;
-                        if (!isFocusable3) {
-                            editTextBoldCursorArr6[intValue3].dispatchTouchEvent(MotionEvent.obtain(0L, 0L, 1, 0.0f, 0.0f, 0));
-                            textView.clearFocus();
-                            hl.u1(textView);
-                            break;
-                        } else {
-                            editTextBoldCursorArr6[intValue3].requestFocus();
-                            break;
-                        }
-                    }
-                }
-                break;
-            case 5:
-                if (i != 5 && i != 6) {
-                    break;
-                } else {
-                    g48Var.M.callOnClick();
-                    break;
-                }
             default:
-                if (i != 6 && i != 5) {
-                    break;
+                hdb hdbVar = (hdb) frameLayout;
+                scc sccVar = (scc) eVar;
+                if (sccVar.f0.getVisibility() == 8 || Q() < gl.M(20.0f)) {
+                    if (sccVar.f0.getVisibility() != 8) {
+                        int measuredWidth5 = getMeasuredWidth();
+                        measuredHeight2 = getMeasuredHeight() - gl.M(230.0f);
+                        hdbVar.layout(0, 0, measuredWidth5, measuredHeight2);
+                    } else {
+                        int measuredWidth6 = getMeasuredWidth();
+                        measuredHeight2 = getMeasuredHeight();
+                        hdbVar.layout(0, 0, measuredWidth6, measuredHeight2);
+                    }
+                } else if (sccVar.l0()) {
+                    int measuredWidth7 = getMeasuredWidth();
+                    measuredHeight2 = Q() + (getMeasuredHeight() - gl.M(230.0f));
+                    hdbVar.layout(0, 0, measuredWidth7, measuredHeight2);
                 } else {
-                    g48Var.M.callOnClick();
+                    int measuredWidth8 = getMeasuredWidth();
+                    measuredHeight2 = getMeasuredHeight();
+                    hdbVar.layout(0, 0, measuredWidth8, measuredHeight2);
+                }
+                sccVar.f0.layout(0, measuredHeight2, getMeasuredWidth(), gl.M(230.0f) + measuredHeight2);
+                break;
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        kqa kqaVar;
+        byte b = this.m0;
+        FrameLayout frameLayout = this.n0;
+        e eVar = this.o0;
+        switch (b) {
+            case 0:
+                int size = View.MeasureSpec.getSize(i);
+                int size2 = View.MeasureSpec.getSize(i2);
+                setMeasuredDimension(size, size2);
+                PasscodeActivity passcodeActivity = (PasscodeActivity) eVar;
+                frameLayout.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((passcodeActivity.w.getVisibility() == 8 || Q() >= gl.M(20.0f)) ? size2 : size2 - gl.M(230.0f), TLObject.FLAG_30));
+                passcodeActivity.w.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(230.0f), TLObject.FLAG_30));
+                kqaVar = ((e) passcodeActivity).simpleActionBar;
+                View view = kqaVar != null ? ((e) passcodeActivity).simpleActionBar : ((e) passcodeActivity).actionBar;
+                if (view != null && view.getParent() == this) {
+                    view.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_31));
                     break;
                 }
+                break;
+            default:
+                int size3 = View.MeasureSpec.getSize(i);
+                int size4 = View.MeasureSpec.getSize(i2);
+                setMeasuredDimension(size3, size4);
+                scc sccVar = (scc) eVar;
+                if (sccVar.f0.getVisibility() != 8 && Q() < gl.M(20.0f)) {
+                    size4 -= gl.M(230.0f);
+                }
+                ((hdb) frameLayout).measure(View.MeasureSpec.makeMeasureSpec(size3, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size4, TLObject.FLAG_30));
+                sccVar.f0.measure(View.MeasureSpec.makeMeasureSpec(size3, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(230.0f), TLObject.FLAG_30));
+                break;
         }
-        return true;
     }
 }

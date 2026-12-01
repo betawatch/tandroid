@@ -1,50 +1,66 @@
 // default package
 
-import android.os.Build;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.Point;
+import android.graphics.Rect;
 import android.view.View;
-import android.view.WindowInsets;
-import android.view.WindowInsetsController;
-import android.view.inputmethod.InputMethodManager;
-import java.util.concurrent.atomic.AtomicBoolean;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class wra extends du8 {
-    public View c;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public abstract class wra extends vra {
+    public Activity m0;
+    public final Rect n0;
+    public int o0;
+    public boolean p0;
 
-    @Override // du8
-    public final void k() {
-        View view = this.c;
-        WindowInsetsController windowInsetsController = view != null ? view.getWindowInsetsController() : null;
-        if (windowInsetsController == null) {
-            super.k();
-            return;
-        }
-        final AtomicBoolean atomicBoolean = new AtomicBoolean(false);
-        WindowInsetsController.OnControllableInsetsChangedListener onControllableInsetsChangedListener = new WindowInsetsController.OnControllableInsetsChangedListener() { // from class: vra
-            @Override // android.view.WindowInsetsController.OnControllableInsetsChangedListener
-            public final void onControllableInsetsChanged(WindowInsetsController windowInsetsController2, int i) {
-                atomicBoolean.set((i & 8) != 0);
-            }
-        };
-        windowInsetsController.addOnControllableInsetsChangedListener(onControllableInsetsChangedListener);
-        if (!atomicBoolean.get() && view != null) {
-            ((InputMethodManager) view.getContext().getSystemService("input_method")).hideSoftInputFromWindow(view.getWindowToken(), 0);
-        }
-        windowInsetsController.removeOnControllableInsetsChangedListener(onControllableInsetsChangedListener);
-        windowInsetsController.hide(WindowInsets.Type.ime());
+    public wra(Context context, Activity activity) {
+        super(context, null);
+        this.n0 = new Rect();
+        setActivity(activity);
     }
 
-    @Override // du8
-    public final void p() {
-        View view = this.c;
-        if (view != null && Build.VERSION.SDK_INT < 33) {
-            ((InputMethodManager) view.getContext().getSystemService("input_method")).isActive();
+    @Override // vra
+    public int Q() {
+        View rootView = getRootView();
+        Rect rect = this.n0;
+        getWindowVisibleDisplayFrame(rect);
+        if (this.p0) {
+            return ((rootView.getHeight() - (rect.top != 0 ? gl.m : 0)) - gl.p1(rootView)) - (rect.bottom - rect.top);
         }
-        WindowInsetsController windowInsetsController = view != null ? view.getWindowInsetsController() : null;
-        if (windowInsetsController != null) {
-            windowInsetsController.show(WindowInsets.Type.ime());
+        int height = (this.m0.getWindow().getDecorView().getHeight() - gl.p1(rootView)) - rootView.getBottom();
+        if (height <= Math.max(gl.M(10.0f), gl.m)) {
+            return 0;
         }
-        super.p();
+        return height;
+    }
+
+    @Override // vra
+    public void R() {
+        if (this.n == null && this.r.isEmpty()) {
+            return;
+        }
+        this.o0 = Q();
+        Point point = gl.q;
+        post(new a88((byte) 16, (Object) this, point.x > point.y));
+    }
+
+    @Override // vra
+    public int getKeyboardHeight() {
+        return this.o0;
+    }
+
+    @Override // vra, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        R();
+    }
+
+    public void setActivity(Activity activity) {
+        this.m0 = activity;
+    }
+
+    public void setWithoutWindow(boolean z) {
+        this.p0 = z;
     }
 }

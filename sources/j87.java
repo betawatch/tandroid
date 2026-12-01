@@ -1,187 +1,103 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PorterDuff;
+import android.graphics.Canvas;
+import android.graphics.Point;
 import android.graphics.drawable.Drawable;
 import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.ArrayList;
 import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class j87 extends FrameLayout implements qrb {
-    public final ArrayList a;
-    public final ArrayList b;
-    public final ArrayList c;
-    public final jc0 d;
-    public final xpa e;
-    public final int f;
-    public final boolean h;
-    public final ul4 n;
-    public boolean r;
-    public nsb s;
-    public int w;
+public final class j87 extends FrameLayout implements vsb {
+    public final ysb a;
+    public final gn b;
+    public final gn c;
 
-    public j87(Context context, int i, a77 a77Var, TLRPC.Chat chat) {
+    public j87(Context context, ysb ysbVar) {
         super(context);
-        this.a = new ArrayList();
-        this.b = new ArrayList();
-        this.c = new ArrayList();
-        this.f = i;
-        boolean z = a77Var.g4() || a77.Q4(a77Var.k);
-        this.h = z;
-        ul4 ul4Var = new ul4(context, null);
-        this.n = ul4Var;
-        ul4Var.e(xrb.G8, xrb.i6, -1);
-        ul4Var.setViewType(13);
-        ul4Var.setIsSingleCell(false);
-        addView(ul4Var, rwe.c(-1.0f, -2));
-        xpa xpaVar = new xpa(context);
-        this.e = xpaVar;
-        xpaVar.setTextSize(16);
-        xpaVar.setEllipsizeByGradient(true);
-        xpaVar.setRightPadding(hl.M(62.0f));
-        addView(xpaVar, rwe.d(0, -2.0f, 19, 40.0f, 0.0f, 0.0f, 0.0f));
-        jc0 jc0Var = new jc0(context, false);
-        this.d = jc0Var;
-        jc0Var.setStyle(11);
-        jc0Var.setAvatarsTextSize(hl.M(22.0f));
-        addView(jc0Var, rwe.d(56, -1.0f, 21, 0.0f, 0.0f, 0.0f, 0.0f));
-        vsb.W(xpaVar, xrb.E8, null);
-        TLRPC.TL_messages_getMessageReadParticipants tL_messages_getMessageReadParticipants = new TLRPC.TL_messages_getMessageReadParticipants();
-        tL_messages_getMessageReadParticipants.msg_id = a77Var.e1();
-        tL_messages_getMessageReadParticipants.peer = ef7.s1(i).j1(a77.B0(a77Var.k));
-        ImageView imageView = new ImageView(context);
-        addView(imageView, rwe.d(24, 24.0f, 19, 11.0f, 0.0f, 0.0f, 0.0f));
-        Drawable mutate = context.getDrawable(z ? R.drawable.msg_played : R.drawable.msg_seen).mutate();
-        vsb.x(this, mutate, xrb.F8, null, PorterDuff.Mode.MULTIPLY);
-        imageView.setImageDrawable(mutate);
-        jc0Var.setAlpha(0.0f);
-        xpaVar.setAlpha(0.0f);
-        TLRPC.Peer peer = a77Var.k.from_id;
-        ConnectionsManager.getInstance(i).sendRequest(tL_messages_getMessageReadParticipants, new gg(this, peer != null ? peer.user_id : 0L, i, chat));
-        int w0 = xrb.w0(null, xrb.I5, false);
-        this.w = w0;
-        setBackground(xrb.Y(w0, 6, 0));
-        setEnabled(false);
+        this.a = ysbVar;
+        gn gnVar = new gn(true, true, true);
+        this.b = gnVar;
+        q53 q53Var = q53.h;
+        gnVar.n(0.3f, 430L, q53Var);
+        gnVar.x(gl.o());
+        gnVar.u(ctb.v0(ctb.A8, ysbVar));
+        gnVar.w(gl.M(18.0f));
+        gnVar.q(!ve6.a0);
+        gnVar.setCallback(this);
+        Point point = gl.q;
+        gnVar.N = point.x;
+        gn gnVar2 = new gn(true, true, true);
+        this.c = gnVar2;
+        gnVar2.n(0.3f, 430L, q53Var);
+        gnVar2.u(ctb.v0(ctb.B8, ysbVar));
+        gnVar2.w(gl.M(14.0f));
+        gnVar2.q(!ve6.a0);
+        gnVar2.setCallback(this);
+        gnVar2.N = point.x;
     }
 
-    public final ra9 a() {
-        nsb nsbVar = this.s;
-        if (nsbVar != null) {
-            return nsbVar;
-        }
-        nsb nsbVar2 = new nsb(getContext(), null, (byte) 9);
-        this.s = nsbVar2;
-        getContext();
-        nsbVar2.setLayoutManager(new e76());
-        this.s.i(new kr(this, (byte) 6));
-        this.s.setAdapter(new ox0(this, (byte) 4));
-        return this.s;
+    public final void a(CharSequence charSequence, boolean z) {
+        this.c.t(charSequence, z && !ve6.a0, true);
     }
 
-    public final void b() {
-        jc0 jc0Var;
-        ArrayList arrayList = this.c;
-        setEnabled(arrayList.size() > 0);
-        int i = 0;
-        while (true) {
-            jc0Var = this.d;
-            if (i >= 3) {
-                break;
-            }
-            int size = arrayList.size();
-            int i2 = this.f;
-            if (i < size) {
-                jc0Var.b(i, i2, (TLObject) arrayList.get(i));
-            } else {
-                jc0Var.b(i, i2, null);
-            }
-            i++;
-        }
-        if (arrayList.size() == 1) {
-            jc0Var.setTranslationX(hl.M(24.0f));
-        } else if (arrayList.size() == 2) {
-            jc0Var.setTranslationX(hl.M(12.0f));
-        } else {
-            jc0Var.setTranslationX(0.0f);
-        }
-        int M = hl.M((Math.min(2, arrayList.size() - 1) * 12) + 38);
-        xpa xpaVar = this.e;
-        xpaVar.setRightPadding(M);
-        jc0Var.a(false);
-        ArrayList arrayList2 = this.a;
-        if (arrayList2.size() == 1 && arrayList.get(0) != null) {
-            xpaVar.l(wv2.o((TLObject) arrayList.get(0)), false);
-        } else if (arrayList2.size() == 0) {
-            xpaVar.l(xd6.M0(2131747847, null), false);
-        } else {
-            xpaVar.l(xd6.G(arrayList2.size(), this.h ? "MessagePlayed" : "MessageSeen", new Object[0]), false);
-        }
-        xpaVar.animate().alpha(1.0f).setDuration(220L).start();
-        jc0Var.animate().alpha(1.0f).setDuration(220L).start();
-        ul4 ul4Var = this.n;
-        ul4Var.animate().alpha(0.0f).setDuration(220L).setListener(new jg4(ul4Var)).start();
-        nsb nsbVar = this.s;
-        if (nsbVar != null) {
-            nsbVar.getAdapter();
-        }
+    @Override // vsb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(ctb.A8));
+        hashSet.add(Integer.valueOf(ctb.B8));
+    }
+
+    public final void b(CharSequence charSequence, boolean z) {
+        this.b.t(charSequence, z && !ve6.a0, true);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        int M = gl.M(29.0f);
+        int M2 = gl.M(18.83f);
+        gn gnVar = this.c;
+        float V1 = gl.V1(gnVar.i(), M, M2);
+        int paddingLeft = getPaddingLeft();
+        int i = (int) V1;
+        int M3 = i - gl.M(32.0f);
+        int measuredWidth = getMeasuredWidth() - getPaddingRight();
+        int M4 = gl.M(32.0f) + i;
+        gn gnVar2 = this.b;
+        gnVar2.setBounds(paddingLeft, M3, measuredWidth, M4);
+        gnVar2.draw(canvas);
+        gnVar.setBounds(getPaddingLeft(), r0 - gl.M(32.0f), getMeasuredWidth() - getPaddingRight(), gl.M(32.0f) + r0);
+        gnVar.draw(canvas);
     }
 
     @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        View view = (View) getParent();
-        if (view != null && view.getWidth() > 0) {
-            i = View.MeasureSpec.makeMeasureSpec(view.getWidth(), TLObject.FLAG_30);
-        }
-        this.r = true;
-        ul4 ul4Var = this.n;
-        boolean z = ul4Var.getVisibility() == 0;
-        xpa xpaVar = this.e;
-        xpaVar.setVisibility(8);
-        if (z) {
-            ul4Var.setVisibility(8);
-        }
-        super.onMeasure(i, i2);
-        if (z) {
-            ul4Var.getLayoutParams().width = getMeasuredWidth();
-            ul4Var.setVisibility(0);
-        }
-        xpaVar.setVisibility(0);
-        xpaVar.getLayoutParams().width = getMeasuredWidth() - hl.M(40.0f);
-        this.r = false;
-        super.onMeasure(i, i2);
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(56.0f), TLObject.FLAG_30));
+        setPadding(gl.M(18.0f), 0, gl.M(18.0f), 0);
     }
 
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.r) {
-            return;
-        }
-        super.requestLayout();
-    }
-
-    @Override // qrb
+    @Override // vsb
     public final void updateColors() {
         try {
-            int w0 = xrb.w0(null, xrb.I5, false);
-            if (getBackground() != null && w0 != this.w) {
-                this.w = w0;
-                xrb.F1(getBackground(), w0, true);
+            gn gnVar = this.b;
+            ysb ysbVar = this.a;
+            if (gnVar != null) {
+                gnVar.u(ctb.v0(ctb.A8, ysbVar));
+            }
+            gn gnVar2 = this.c;
+            if (gnVar2 != null) {
+                gnVar2.u(ctb.v0(ctb.B8, ysbVar));
             }
             invalidate();
         } catch (Exception e) {
-            ed4.g(e, true);
+            ae4.g(e, true);
         }
     }
 
-    @Override // qrb
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return this.b == drawable || this.c == drawable || super.verifyDrawable(drawable);
     }
 }

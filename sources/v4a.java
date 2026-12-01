@@ -1,157 +1,42 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.View;
-import android.view.ViewTreeObserver;
-import android.view.WindowManager;
-import android.widget.PopupWindow;
-import java.lang.reflect.Field;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public abstract class v4a extends PopupWindow {
-    public static final Field c;
-    public static final e8 d = new e8();
-    public final ViewTreeObserver.OnScrollChangedListener a;
-    public ViewTreeObserver b;
+public final class v4a extends s85 {
+    public final /* synthetic */ byte Q;
+    public final /* synthetic */ h6a R;
 
-    static {
-        Field field = null;
-        try {
-            field = PopupWindow.class.getDeclaredField("mOnScrollChangedListener");
-            field.setAccessible(true);
-        } catch (NoSuchFieldException unused) {
-        }
-        c = field;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ v4a(h6a h6aVar, byte b) {
+        super(40);
+        this.Q = b;
+        this.R = h6aVar;
     }
 
-    public v4a(f5a f5aVar) {
-        super(f5aVar, -2, -2);
-        setFocusable(true);
-        setAnimationStyle(0);
-        setOutsideTouchable(true);
-        setClippingEnabled(true);
-        setInputMethodMode(0);
-        setSoftInputMode(4);
-        Field field = c;
-        if (field != null) {
-            try {
-                this.a = (ViewTreeObserver.OnScrollChangedListener) field.get(this);
-                field.set(this, d);
-            } catch (Exception unused) {
-                this.a = null;
-            }
-        }
-    }
-
-    public final void a() {
-        View rootView = getContentView().getRootView();
-        WindowManager windowManager = (WindowManager) getContentView().getContext().getSystemService("window");
-        WindowManager.LayoutParams layoutParams = (WindowManager.LayoutParams) rootView.getLayoutParams();
-        layoutParams.flags |= 2;
-        layoutParams.dimAmount = 0.2f;
-        windowManager.updateViewLayout(rootView, layoutParams);
-    }
-
-    public final /* synthetic */ void b() {
-        super.dismiss();
-    }
-
-    public final void c(View view) {
-        if (getContentView() instanceof f5a) {
-            ((f5a) getContentView()).r(new u4a(this, (byte) 0));
-        }
-        ViewTreeObserver.OnScrollChangedListener onScrollChangedListener = this.a;
-        if (onScrollChangedListener != null) {
-            ViewTreeObserver viewTreeObserver = view.getWindowToken() != null ? view.getViewTreeObserver() : null;
-            ViewTreeObserver viewTreeObserver2 = this.b;
-            if (viewTreeObserver != viewTreeObserver2) {
-                if (viewTreeObserver2 != null && viewTreeObserver2.isAlive()) {
-                    this.b.removeOnScrollChangedListener(onScrollChangedListener);
+    @Override // jc9
+    public final void u0(RecyclerView recyclerView, vc9 vc9Var, int i) {
+        switch (this.Q) {
+            case 0:
+                try {
+                    kx3 kx3Var = new kx3((byte) 3, recyclerView.getContext(), this);
+                    kx3Var.a = i;
+                    v0(kx3Var);
+                    break;
+                } catch (Exception e) {
+                    ae4.g(e, true);
                 }
-                this.b = viewTreeObserver;
-                if (viewTreeObserver != null) {
-                    viewTreeObserver.addOnScrollChangedListener(onScrollChangedListener);
+            default:
+                try {
+                    kx3 kx3Var2 = new kx3((byte) 5, recyclerView.getContext(), this);
+                    kx3Var2.a = i;
+                    v0(kx3Var2);
+                    break;
+                } catch (Exception e2) {
+                    ae4.g(e2, true);
+                    return;
                 }
-            }
         }
-    }
-
-    @Override // android.widget.PopupWindow
-    public void dismiss() {
-        if (!(getContentView() instanceof f5a)) {
-            super.dismiss();
-            return;
-        }
-        f5a f5aVar = (f5a) getContentView();
-        byte b = 1;
-        u4a u4aVar = new u4a(this, (byte) 1);
-        Integer num = f5aVar.a2;
-        if (num != null) {
-            f5a.e2.put(num, f5aVar.s0.d0());
-        }
-        ValueAnimator valueAnimator = f5aVar.X1;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            f5aVar.X1 = null;
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        f5aVar.X1 = ofFloat;
-        ofFloat.addUpdateListener(new h3a(f5aVar, b));
-        f5aVar.X1.addListener(new fh8(f5aVar, u4aVar, (byte) 14));
-        f5aVar.X1.setDuration(200L);
-        f5aVar.X1.setInterpolator(v43.h);
-        f5aVar.X1.start();
-        w3a w3aVar = f5aVar.g0;
-        if (w3aVar != null) {
-            hl.u1(w3aVar.h);
-        }
-        View rootView = getContentView().getRootView();
-        WindowManager windowManager = (WindowManager) getContentView().getContext().getSystemService("window");
-        if (rootView.getLayoutParams() == null || !(rootView.getLayoutParams() instanceof WindowManager.LayoutParams)) {
-            return;
-        }
-        WindowManager.LayoutParams layoutParams = (WindowManager.LayoutParams) rootView.getLayoutParams();
-        try {
-            int i = layoutParams.flags;
-            if ((i & 2) != 0) {
-                layoutParams.flags = i & (-3);
-                layoutParams.dimAmount = 0.0f;
-                windowManager.updateViewLayout(rootView, layoutParams);
-            }
-        } catch (Exception unused) {
-        }
-    }
-
-    @Override // android.widget.PopupWindow
-    public final void showAsDropDown(View view) {
-        super.showAsDropDown(view);
-        c(view);
-    }
-
-    @Override // android.widget.PopupWindow
-    public final void showAtLocation(View view, int i, int i2, int i3) {
-        ViewTreeObserver viewTreeObserver;
-        super.showAtLocation(view, i, i2, i3);
-        ViewTreeObserver.OnScrollChangedListener onScrollChangedListener = this.a;
-        if (onScrollChangedListener == null || (viewTreeObserver = this.b) == null) {
-            return;
-        }
-        if (viewTreeObserver.isAlive()) {
-            this.b.removeOnScrollChangedListener(onScrollChangedListener);
-        }
-        this.b = null;
-    }
-
-    @Override // android.widget.PopupWindow
-    public final void showAsDropDown(View view, int i, int i2) {
-        super.showAsDropDown(view, i, i2);
-        c(view);
-    }
-
-    @Override // android.widget.PopupWindow
-    public final void showAsDropDown(View view, int i, int i2, int i3) {
-        super.showAsDropDown(view, i, i2, i3);
-        c(view);
     }
 }

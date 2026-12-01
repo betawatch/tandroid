@@ -1,23 +1,35 @@
 // default package
 
-import android.app.Dialog;
-import android.content.DialogInterface;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class cg3 implements DialogInterface.OnCancelListener {
-    public final /* synthetic */ fg3 a;
+public final class cg3 {
+    public static final cg3 c = new cg3(new dk7(18));
+    public static final String d;
+    public static final String e;
+    public final int a = 0;
+    public final int b = 0;
 
-    public cg3(fg3 fg3Var) {
-        this.a = fg3Var;
+    static {
+        String str = jhc.a;
+        d = "1";
+        e = "2";
     }
 
-    @Override // android.content.DialogInterface.OnCancelListener
-    public final void onCancel(DialogInterface dialogInterface) {
-        fg3 fg3Var = this.a;
-        Dialog dialog = fg3Var.w0;
-        if (dialog != null) {
-            fg3Var.onCancel(dialog);
+    public cg3(dk7 dk7Var) {
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof cg3)) {
+            return false;
+        }
+        cg3 cg3Var = (cg3) obj;
+        return this.a == cg3Var.a && this.b == cg3Var.b;
+    }
+
+    public final int hashCode() {
+        return (((16337 + this.a) * 31) + this.b) * 31;
     }
 }

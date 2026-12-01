@@ -1,32 +1,21 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class j86 extends cv1 {
-    public boolean Nd;
-    public final /* synthetic */ TLRPC.User Od;
-    public final /* synthetic */ TLRPC.User[] Pd;
-    public final /* synthetic */ long Qd;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class j86 extends c39 {
+    public final /* synthetic */ m86 p1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public j86(Bundle bundle, TLRPC.User user, TLRPC.User[] userArr, long j) {
-        super(bundle);
-        this.Od = user;
-        this.Pd = userArr;
-        this.Qd = j;
+    public j86(m86 m86Var, Context context, String str, String str2, String str3) {
+        super(context, str, str2, str3, false);
+        this.p1 = m86Var;
     }
 
-    @Override // cv1, org.telegram.ui.ActionBar.e
-    public final void onBecomeFullyVisible() {
-        super.onBecomeFullyVisible();
-        if (this.Nd) {
-            return;
-        }
-        this.Nd = true;
-        e31.b0(this).I(R.raw.contact_check, xd6.a0(null, null, 2131751696, jfc.r(this.Od)), hl.O2(xd6.a0(null, null, 2131751697, jfc.r(this.Pd[0])), -1, 0, new jt((Object) this, this.Qd, (byte) 18), null)).j();
+    @Override // yx0, android.app.Dialog, android.content.DialogInterface, kg0
+    public final void dismiss() {
+        super.dismiss();
+        this.p1.F = null;
     }
 }

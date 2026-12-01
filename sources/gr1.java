@@ -1,82 +1,82 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import org.telegram.ui.ActionBar.a;
+import android.content.SharedPreferences;
+import android.os.Bundle;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class gr1 extends fl1 {
-    public final /* synthetic */ cv1 z2;
+public final class gr1 implements qd2 {
+    public final /* synthetic */ ov1 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gr1(cv1 cv1Var, trb trbVar, Context context) {
-        super(trbVar, context, false);
-        this.z2 = cv1Var;
+    public gr1(ov1 ov1Var) {
+        this.a = ov1Var;
     }
 
-    @Override // fl1, android.view.View
-    public final void onDraw(Canvas canvas) {
-        a aVar;
-        cv1 cv1Var = this.z2;
-        if (cv1Var.T8 == null) {
-            float y = ((cv1Var.A0.getY() + cv1Var.R9) - getY()) - hl.M(4.0f);
-            aVar = ((e) cv1Var).actionBar;
-            if (aVar.getVisibility() == 0 || cv1Var.Ca != null) {
-                y -= a.getCurrentActionBarHeight() / 2.0f;
+    @Override // qd2
+    public final void dismiss() {
+        this.a.j0.U(null, null);
+    }
+
+    @Override // qd2
+    public final void i() {
+        ov1 ov1Var = this.a;
+        ov1Var.Fc(true);
+        p31.A(ov1Var, ov1Var.getMessagesController().p2(ov1Var.l6, ov1Var.c(), null), ov1Var.Da).j();
+    }
+
+    @Override // qd2
+    public final void o() {
+        ov1 ov1Var = this.a;
+        if (ov1Var.l6 == 0 || ov1Var.g4 == 3) {
+            return;
+        }
+        if (ov1Var.f != null) {
+            ov1Var.getMessagesController().i4(ov1Var.f, true, false);
+        }
+        Bundle bundle = new Bundle();
+        bundle.putLong("dialog_id", ov1Var.l6);
+        if (ov1Var.c() != 0) {
+            bundle.putLong("topic_id", ov1Var.c());
+        }
+        ov1Var.presentFragment(new rz8(bundle, ov1Var.Da));
+    }
+
+    @Override // qd2
+    public final void p() {
+        int i;
+        ov1 ov1Var = this.a;
+        i = ((e) ov1Var).currentAccount;
+        SharedPreferences sharedPreferences = fg7.s1(i).X3;
+        boolean z = sharedPreferences.getBoolean("sound_enabled_" + ot7.p(ov1Var.l6, ov1Var.c(), false), true);
+        boolean z2 = !z;
+        sharedPreferences.edit().putBoolean("sound_enabled_" + ot7.p(ov1Var.l6, ov1Var.c(), false), z2).apply();
+        if (p31.a(ov1Var)) {
+            p31.S(z ? 1 : 0, ov1Var.getResourceProvider(), ov1Var).j();
+        }
+        ov1Var.wd(false);
+    }
+
+    @Override // qd2
+    public final void r(int i) {
+        ov1 ov1Var = this.a;
+        if (i != 0) {
+            ov1Var.getNotificationsController().H(ov1Var.l6, i, ov1Var.c());
+            if (p31.a(ov1Var)) {
+                p31.z(ov1Var, 5, i, ov1Var.getResourceProvider()).j();
+                return;
             }
-            if (y <= 0.0f) {
-                super.onDraw(canvas);
-            } else if (y < getMeasuredHeight()) {
-                canvas.save();
-                canvas.clipRect(0.0f, y, getMeasuredWidth(), getMeasuredHeight());
-                super.onDraw(canvas);
-                canvas.restore();
-            }
+            return;
+        }
+        if (ov1Var.getMessagesController().p2(ov1Var.l6, ov1Var.c(), null)) {
+            ov1Var.Fc(true);
+        }
+        if (p31.a(ov1Var)) {
+            p31.z(ov1Var, 4, i, ov1Var.getResourceProvider()).j();
         }
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        a aVar;
-        if (getAlpha() == 0.0f) {
-            return false;
-        }
-        cv1 cv1Var = this.z2;
-        aVar = ((e) cv1Var).actionBar;
-        if (aVar.y() || cv1Var.a8()) {
-            return false;
-        }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override // fl1, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        a aVar;
-        if (getAlpha() == 0.0f) {
-            return false;
-        }
-        cv1 cv1Var = this.z2;
-        aVar = ((e) cv1Var).actionBar;
-        if (aVar.y() || cv1Var.a8()) {
-            return false;
-        }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        super.setAlpha(f);
-        setVisibility(f > 0.0f ? 0 : 4);
-    }
-
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        if (getTranslationY() != f) {
-            invalidate();
-        }
-        super.setTranslationY(f);
+    @Override // qd2
+    public final void h() {
     }
 }

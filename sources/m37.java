@@ -1,32 +1,158 @@
 // default package
 
+import android.os.Handler;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.IdentityHashMap;
+import java.util.Iterator;
+import java.util.concurrent.CopyOnWriteArrayList;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class m37 implements nu6, fx2 {
-    public final /* synthetic */ x37 a;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class m37 {
+    public final wk8 a;
+    public final rb3 b;
+    public final j84 f;
+    public final kb3 i;
+    public final zlb j;
+    public boolean l;
+    public ppa k = new ppa();
+    public final IdentityHashMap d = new IdentityHashMap();
+    public final HashMap e = new HashMap();
+    public final ArrayList c = new ArrayList();
+    public final HashMap g = new HashMap();
+    public final HashSet h = new HashSet();
 
-    public /* synthetic */ m37(x37 x37Var) {
-        this.a = x37Var;
+    public m37(j84 j84Var, kb3 kb3Var, zlb zlbVar, wk8 wk8Var, rb3 rb3Var) {
+        this.a = wk8Var;
+        this.b = rb3Var;
+        this.f = j84Var;
+        this.i = kb3Var;
+        this.j = zlbVar;
     }
 
-    @Override // nu6
-    public final void b(String str, ArrayList arrayList) {
-        x37 x37Var = this.a;
-        x37Var.O = arrayList;
-        x37Var.J = null;
-        x37Var.B0 = null;
-        x37Var.y = null;
-        x37Var.E = null;
-        x37Var.K = null;
-        x37Var.R = null;
-        x37Var.N = null;
-        x37Var.L = null;
-        x37Var.Q = null;
-        x37Var.f();
-        c47 c47Var = x37Var.W;
-        ArrayList arrayList2 = x37Var.O;
-        c47Var.a((arrayList2 == null || arrayList2.isEmpty()) ? false : true);
+    public final cxb a(int i, ArrayList arrayList, ppa ppaVar) {
+        if (!arrayList.isEmpty()) {
+            this.k = ppaVar;
+            for (int i2 = i; i2 < arrayList.size() + i; i2++) {
+                l37 l37Var = (l37) arrayList.get(i2 - i);
+                ArrayList arrayList2 = this.c;
+                if (i2 > 0) {
+                    l37 l37Var2 = (l37) arrayList2.get(i2 - 1);
+                    l37Var.d = l37Var2.a.o.e.o() + l37Var2.d;
+                    l37Var.e = false;
+                    l37Var.c.clear();
+                } else {
+                    l37Var.d = 0;
+                    l37Var.e = false;
+                    l37Var.c.clear();
+                }
+                int o = l37Var.a.o.e.o();
+                for (int i3 = i2; i3 < arrayList2.size(); i3++) {
+                    ((l37) arrayList2.get(i3)).d += o;
+                }
+                arrayList2.add(i2, l37Var);
+                this.e.put(l37Var.b, l37Var);
+                if (this.l) {
+                    e(l37Var);
+                    if (this.d.isEmpty()) {
+                        this.h.add(l37Var);
+                    } else {
+                        k37 k37Var = (k37) this.g.get(l37Var);
+                        if (k37Var != null) {
+                            k37Var.a.d(k37Var.b);
+                        }
+                    }
+                }
+            }
+        }
+        return b();
+    }
+
+    public final cxb b() {
+        ArrayList arrayList = this.c;
+        if (arrayList.isEmpty()) {
+            return cxb.a;
+        }
+        int i = 0;
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            l37 l37Var = (l37) arrayList.get(i2);
+            l37Var.d = i;
+            i += l37Var.a.o.e.o();
+        }
+        return new gl8(arrayList, this.k);
+    }
+
+    public final void c() {
+        Iterator it = this.h.iterator();
+        while (it.hasNext()) {
+            l37 l37Var = (l37) it.next();
+            if (l37Var.c.isEmpty()) {
+                k37 k37Var = (k37) this.g.get(l37Var);
+                if (k37Var != null) {
+                    k37Var.a.d(k37Var.b);
+                }
+                it.remove();
+            }
+        }
+    }
+
+    public final void d(l37 l37Var) {
+        if (l37Var.e && l37Var.c.isEmpty()) {
+            k37 k37Var = (k37) this.g.remove(l37Var);
+            k37Var.getClass();
+            j37 j37Var = k37Var.c;
+            ch0 ch0Var = k37Var.a;
+            ch0Var.p(k37Var.b);
+            ch0Var.s(j37Var);
+            ch0Var.r(j37Var);
+            this.h.remove(l37Var);
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r1v0, types: [a37, f37] */
+    public final void e(l37 l37Var) {
+        so6 so6Var = l37Var.a;
+        ?? r1 = new a37() { // from class: f37
+            @Override // a37
+            public final void a(ch0 ch0Var, cxb cxbVar) {
+                zlb zlbVar = m37.this.f.h;
+                zlbVar.g(2);
+                zlbVar.h(22);
+            }
+        };
+        j37 j37Var = new j37(this, l37Var);
+        this.g.put(l37Var, new k37(so6Var, r1, j37Var));
+        Handler handler = new Handler(jhc.z(), null);
+        CopyOnWriteArrayList copyOnWriteArrayList = (CopyOnWriteArrayList) so6Var.c.d;
+        c37 c37Var = new c37();
+        c37Var.a = handler;
+        c37Var.b = j37Var;
+        copyOnWriteArrayList.add(c37Var);
+        Handler handler2 = new Handler(jhc.z(), null);
+        CopyOnWriteArrayList copyOnWriteArrayList2 = so6Var.d.c;
+        ts3 ts3Var = new ts3();
+        ts3Var.a = handler2;
+        ts3Var.b = j37Var;
+        copyOnWriteArrayList2.add(ts3Var);
+        so6Var.l(r1, this.a, this.b);
+    }
+
+    public final void f(int i, int i2) {
+        for (int i3 = i2 - 1; i3 >= i; i3--) {
+            ArrayList arrayList = this.c;
+            l37 l37Var = (l37) arrayList.remove(i3);
+            this.e.remove(l37Var.b);
+            int i4 = -l37Var.a.o.e.o();
+            for (int i5 = i3; i5 < arrayList.size(); i5++) {
+                ((l37) arrayList.get(i5)).d += i4;
+            }
+            l37Var.e = true;
+            if (this.l) {
+                d(l37Var);
+            }
+        }
     }
 }

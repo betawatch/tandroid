@@ -1,11 +1,91 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.Map;
+import java.util.Set;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public interface ooa {
-    void a(Canvas canvas, RectF rectF, RecyclerView recyclerView);
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class ooa extends alb implements ju4 {
+    public /* synthetic */ roa a;
+    public /* synthetic */ dn7 b;
+
+    @Override // ju4
+    public final Object a(Object obj, Object obj2, Object obj3) {
+        ooa ooaVar = new ooa(3, (dy2) obj3);
+        ooaVar.a = (roa) obj;
+        ooaVar.b = (dn7) obj2;
+        return ooaVar.invokeSuspend(jec.a);
+    }
+
+    @Override // ag0
+    public final Object invokeSuspend(Object obj) {
+        l3f.b(obj);
+        roa roaVar = this.a;
+        dn7 dn7Var = this.b;
+        Set keySet = dn7Var.a().keySet();
+        ArrayList arrayList = new ArrayList(xm2.c(keySet, 10));
+        Iterator it = keySet.iterator();
+        while (it.hasNext()) {
+            arrayList.add(((po8) it.next()).a);
+        }
+        Map<String, ?> all = roaVar.a.getAll();
+        all.getClass();
+        LinkedHashMap linkedHashMap = new LinkedHashMap();
+        Iterator<Map.Entry<String, ?>> it2 = all.entrySet().iterator();
+        while (true) {
+            if (!it2.hasNext()) {
+                break;
+            }
+            Map.Entry<String, ?> next = it2.next();
+            String key = next.getKey();
+            LinkedHashSet linkedHashSet = roaVar.b;
+            if (linkedHashSet != null ? linkedHashSet.contains(key) : true) {
+                linkedHashMap.put(next.getKey(), next.getValue());
+            }
+        }
+        LinkedHashMap linkedHashMap2 = new LinkedHashMap(bo6.b(linkedHashMap.size()));
+        for (Map.Entry entry : linkedHashMap.entrySet()) {
+            Object key2 = entry.getKey();
+            Object value = entry.getValue();
+            if (value instanceof Set) {
+                value = vm2.m((Iterable) value);
+            }
+            linkedHashMap2.put(key2, value);
+        }
+        LinkedHashMap linkedHashMap3 = new LinkedHashMap();
+        for (Map.Entry entry2 : linkedHashMap2.entrySet()) {
+            if (!arrayList.contains((String) entry2.getKey())) {
+                linkedHashMap3.put(entry2.getKey(), entry2.getValue());
+            }
+        }
+        dn7 dn7Var2 = new dn7(new LinkedHashMap(dn7Var.a()), false);
+        for (Map.Entry entry3 : linkedHashMap3.entrySet()) {
+            String str = (String) entry3.getKey();
+            Object value2 = entry3.getValue();
+            if (value2 instanceof Boolean) {
+                str.getClass();
+                dn7Var2.d(new po8(str), value2);
+            } else if (value2 instanceof Float) {
+                str.getClass();
+                dn7Var2.d(new po8(str), value2);
+            } else if (value2 instanceof Integer) {
+                str.getClass();
+                dn7Var2.d(new po8(str), value2);
+            } else if (value2 instanceof Long) {
+                str.getClass();
+                dn7Var2.d(new po8(str), value2);
+            } else if (value2 instanceof String) {
+                str.getClass();
+                dn7Var2.d(new po8(str), value2);
+            } else if (value2 instanceof Set) {
+                str.getClass();
+                dn7Var2.d(new po8(str), (Set) value2);
+            }
+        }
+        return new dn7(new LinkedHashMap(dn7Var2.a()), true);
+    }
 }

@@ -1,36 +1,35 @@
 // default package
 
-import java.util.Arrays;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class lq8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nq8 b;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class lq8 extends zn5 {
-    public final String b;
-    public final byte[] c;
-
-    public lq8(String str, byte[] bArr) {
-        super("PRIV");
-        this.b = str;
-        this.c = bArr;
+    public /* synthetic */ lq8(nq8 nq8Var, byte b) {
+        this.a = b;
+        this.b = nq8Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        nq8 nq8Var = this.b;
+        switch (b) {
+            case 0:
+                String str = "https://t.me/giftcode/" + nq8Var.I2;
+                yk3 yk3Var = new yk3(of4.j(3, "onlySelect", "dialogsType", true));
+                yk3Var.E2 = new vc8(nq8Var, str, (byte) 9);
+                nq8Var.n1.presentFragment(yk3Var);
+                nq8Var.dismiss();
+                break;
+            default:
+                aq8 aq8Var = new aq8(nq8Var.n1, bgc.t0, null, null, null, nq8Var.H0);
+                aq8Var.A2 = true;
+                aq8Var.B2 = true;
+                aq8Var.T1 = true;
+                nq8Var.n1.showDialog(aq8Var);
+                break;
         }
-        if (obj == null || lq8.class != obj.getClass()) {
-            return false;
-        }
-        lq8 lq8Var = (lq8) obj;
-        return this.b.equals(lq8Var.b) && Arrays.equals(this.c, lq8Var.c);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(this.c) + ls2.j(527, 31, this.b);
-    }
-
-    @Override // zn5
-    public final String toString() {
-        return this.a + ": owner=" + this.b;
     }
 }

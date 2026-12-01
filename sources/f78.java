@@ -1,152 +1,204 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import java.util.Calendar;
+import org.telegram.messenger.Utilities;
 import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class f78 extends FrameLayout implements qrb {
-    public final TextView a;
-    public mob b;
-    public final ul c;
-    public final /* synthetic */ g78 d;
+public final class f78 implements TextWatcher {
+    public int a = -1;
+    public boolean b;
+    public int c;
+    public final /* synthetic */ p d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public f78(g78 g78Var, Context context) {
-        super(context);
-        this.d = g78Var;
-        int i = xrb.d6;
-        n78 n78Var = g78Var.q0;
-        vsb.h(i, n78Var.getResourceProvider(), this);
-        TextView textView = new TextView(context);
-        this.a = textView;
-        textView.setTextSize(1, 16.0f);
-        vsb.X(textView, xrb.G6, n78Var.getResourceProvider());
-        boolean z = g78Var.n0;
-        boolean z2 = n78Var.a;
-        if (z) {
-            textView.setText(xd6.M0(z2 ? 2131752270 : 2131743377, null));
-        } else {
-            textView.setText(xd6.M0(z2 ? 2131752283 : 2131743380, null));
-        }
-        addView(textView, rwe.d(-1, -2.0f, 23, 20.0f, 0.0f, 20.0f, 0.0f));
-        this.c = new ul(hl.M(24.0f), 13, this, false);
+    public f78(p pVar) {
+        this.d = pVar;
     }
 
-    public final int a() {
+    /* JADX WARN: Removed duplicated region for block: B:47:0x0155  */
+    /* JADX WARN: Removed duplicated region for block: B:51:0x0161  */
+    /* JADX WARN: Removed duplicated region for block: B:55:0x016f  */
+    /* JADX WARN: Removed duplicated region for block: B:59:0x018a  */
+    /* JADX WARN: Removed duplicated region for block: B:62:0x0175  */
+    @Override // android.text.TextWatcher
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void afterTextChanged(Editable editable) {
         int i;
-        ve7 ve7Var;
-        ue7 d;
         int i2;
-        trb trbVar;
-        trb trbVar2;
-        trb trbVar3;
-        trb trbVar4;
-        g78 g78Var = this.d;
-        n78 n78Var = g78Var.q0;
-        int i3 = g78Var.h;
-        if (i3 >= 0) {
-            if (i3 < 7) {
-                return n78Var.getThemedColor(xrb.r8[i3]);
+        int i3;
+        kz2 kz2Var;
+        p pVar = this.d;
+        if (pVar.p0) {
+            return;
+        }
+        boolean z = true;
+        EditTextBoldCursor editTextBoldCursor = pVar.f[1];
+        int selectionStart = editTextBoldCursor.getSelectionStart();
+        String obj = editTextBoldCursor.getText().toString();
+        if (this.a == 3) {
+            obj = obj.substring(0, this.c).concat(obj.substring(this.c + 1));
+            selectionStart--;
+        }
+        StringBuilder sb = new StringBuilder(obj.length());
+        int i4 = 0;
+        while (i4 < obj.length()) {
+            int i5 = i4 + 1;
+            String substring = obj.substring(i4, i5);
+            if ("0123456789".contains(substring)) {
+                sb.append(substring);
             }
-            if (g78Var.n0) {
-                i2 = ((e) n78Var).currentAccount;
-                ve7Var = ef7.s1(i2).F3;
+            i4 = i5;
+        }
+        pVar.p0 = true;
+        aub.X(pVar.f[1], ctb.G6, pVar.Z0);
+        if (sb.length() > 4) {
+            sb.setLength(4);
+        }
+        if (sb.length() < 2) {
+            this.b = false;
+        }
+        if (!this.b) {
+            if (sb.length() == 1) {
+                int intValue = Utilities.z(sb.toString()).intValue();
+                if (intValue != 1 && intValue != 0) {
+                    sb.insert(0, "0");
+                    selectionStart++;
+                }
+            } else if (sb.length() == 2) {
+                int intValue2 = Utilities.z(sb.toString()).intValue();
+                if (intValue2 > 12 || intValue2 == 0) {
+                    aub.X(pVar.f[1], ctb.p7, pVar.Z0);
+                } else {
+                    z = false;
+                }
+                selectionStart++;
+                if (!z) {
+                }
+                if (sb.length() == 2) {
+                }
+                selectionStart++;
+                editTextBoldCursor.setText(sb);
+                if (selectionStart >= 0) {
+                }
+                pVar.p0 = false;
+            }
+            z = false;
+            if (!z) {
+            }
+            if (sb.length() == 2) {
+            }
+            selectionStart++;
+            editTextBoldCursor.setText(sb);
+            if (selectionStart >= 0) {
+            }
+            pVar.p0 = false;
+        }
+        int i6 = sb.length() > 2 ? 2 : 1;
+        String[] strArr = new String[i6];
+        strArr[0] = sb.substring(0, 2);
+        if (i6 == 2) {
+            strArr[1] = sb.substring(2);
+        }
+        if (sb.length() == 4 && i6 == 2) {
+            int intValue3 = Utilities.z(strArr[0]).intValue();
+            int intValue4 = Utilities.z(strArr[1]).intValue() + 2000;
+            Calendar calendar = Calendar.getInstance();
+            i = ((e) pVar).currentAccount;
+            if (bgc.h(i).d().startsWith("7") || ((kz2Var = pVar.B0) != null && kz2Var.c.equals("7"))) {
+                i2 = 2022;
+                i3 = 1;
             } else {
-                i = ((e) n78Var).currentAccount;
-                ve7Var = ef7.s1(i).G3;
+                i2 = calendar.get(1);
+                i3 = calendar.get(2) + 1;
             }
-            return (ve7Var == null || (d = ve7Var.d(g78Var.h)) == null) ? n78Var.getThemedColor(xrb.r8[0]) : d.f();
-        }
-        int i4 = xrb.s8;
-        if (hl.B(n78Var.getThemedColor(i4)) > 0.8f) {
-            int i5 = xrb.n6;
-            trbVar4 = ((e) n78Var).resourceProvider;
-            return xrb.v0(i5, trbVar4);
-        }
-        if (hl.B(n78Var.getThemedColor(i4)) < 0.2f) {
-            int i6 = xrb.A8;
-            trbVar3 = ((e) n78Var).resourceProvider;
-            return xrb.p1(0.5f, xrb.v0(i6, trbVar3));
-        }
-        int i7 = xrb.d6;
-        trbVar = ((e) n78Var).resourceProvider;
-        int v0 = xrb.v0(i7, trbVar);
-        trbVar2 = ((e) n78Var).resourceProvider;
-        return xrb.v(v0, xrb.p1(0.7f, n78.y0(xrb.v0(i4, trbVar2))));
-    }
-
-    public final void b(boolean z) {
-        g78 g78Var = this.d;
-        long j = g78Var.n;
-        ul ulVar = this.c;
-        if (j != 0) {
-            ulVar.j(j, z);
-            this.b = null;
-        } else {
-            ulVar.g(null, z);
-            if (this.b == null) {
-                this.b = new mob(xd6.M0(g78Var.q0.a ? 2131752269 : 2131743376, null), 16.0f, null);
+            if (intValue4 < i2 || (intValue4 == i2 && intValue3 < i3)) {
+                aub.X(pVar.f[1], ctb.p7, pVar.Z0);
+                if (!z) {
+                }
+                if (sb.length() == 2) {
+                }
+                selectionStart++;
+                editTextBoldCursor.setText(sb);
+                if (selectionStart >= 0) {
+                }
+                pVar.p0 = false;
             }
+            z = false;
+            if (!z) {
+            }
+            if (sb.length() == 2) {
+            }
+            selectionStart++;
+            editTextBoldCursor.setText(sb);
+            if (selectionStart >= 0) {
+            }
+            pVar.p0 = false;
         }
-    }
-
-    public final void c() {
-        boolean z = xd6.a0;
-        ul ulVar = this.c;
-        int M = z ? hl.M(21.0f) : (getWidth() - ulVar.s) - hl.M(21.0f);
-        int height = getHeight();
-        int i = ulVar.s;
-        int i2 = ulVar.s;
-        ulVar.setBounds(M, (height - i) / 2, xd6.a0 ? hl.M(21.0f) + i2 : getWidth() - hl.M(21.0f), (getHeight() + i2) / 2);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        c();
-        Integer valueOf = Integer.valueOf(a());
-        ul ulVar = this.c;
-        ulVar.k(valueOf);
-        mob mobVar = this.b;
-        if (mobVar != null) {
-            mobVar.c((getMeasuredWidth() - this.b.j()) - hl.M(19.0f), getMeasuredHeight() / 2.0f, 1.0f, this.d.q0.getThemedColor(xrb.q6), canvas);
-        } else {
-            ulVar.draw(canvas);
+        int intValue5 = Utilities.z(strArr[0]).intValue();
+        if (intValue5 > 12 || intValue5 == 0) {
+            aub.X(pVar.f[1], ctb.p7, pVar.Z0);
+            if (!z && sb.length() == 4) {
+                pVar.f[pVar.j0 ? (char) 2 : (char) 3].requestFocus();
+            }
+            if (sb.length() == 2) {
+                if (sb.length() > 2 && sb.charAt(2) != '/') {
+                    sb.insert(2, '/');
+                }
+                editTextBoldCursor.setText(sb);
+                if (selectionStart >= 0) {
+                    editTextBoldCursor.setSelection(Math.min(selectionStart, editTextBoldCursor.length()));
+                }
+                pVar.p0 = false;
+            }
+            sb.append('/');
+            selectionStart++;
+            editTextBoldCursor.setText(sb);
+            if (selectionStart >= 0) {
+            }
+            pVar.p0 = false;
         }
+        z = false;
+        if (!z) {
+            pVar.f[pVar.j0 ? (char) 2 : (char) 3].requestFocus();
+        }
+        if (sb.length() == 2) {
+        }
+        selectionStart++;
+        editTextBoldCursor.setText(sb);
+        if (selectionStart >= 0) {
+        }
+        pVar.p0 = false;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.c.a();
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        if (i2 == 0 && i3 == 1) {
+            this.b = TextUtils.indexOf((CharSequence) this.d.f[1].getText(), '/') != -1;
+            this.a = 1;
+            return;
+        }
+        if (i2 != 1 || i3 != 0) {
+            this.a = -1;
+            return;
+        }
+        if (charSequence.charAt(i) != '/' || i <= 0) {
+            this.a = 2;
+            return;
+        }
+        this.b = false;
+        this.a = 3;
+        this.c = i - 1;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.c.b();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hl.M(50.0f), TLObject.FLAG_30));
-    }
-
-    @Override // qrb
-    public final void updateColors() {
-        n78 n78Var = this.d.q0;
-        setBackgroundColor(n78Var.getThemedColor(xrb.d6));
-        this.a.setTextColor(n78Var.getThemedColor(xrb.G6));
-    }
-
-    @Override // qrb
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

@@ -1,63 +1,28 @@
 // default package
 
-import androidx.car.app.g;
-import androidx.car.app.media.OpenMicrophoneResponse;
+import android.text.TextPaint;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public abstract class rc1 {
-    public static final int AUDIO_CONTENT_BUFFER_SIZE = 512;
-    public static final String AUDIO_CONTENT_MIME = "audio/l16";
-    public static final int AUDIO_CONTENT_SAMPLING_RATE = 16000;
-    private static final int RECORDSTATE_RECORDING = 1;
-    private static final int RECORDSTATE_REMOTE_CLOSED = 2;
-    private static final int RECORDSTATE_STOPPED = 0;
-    private final g mCarContext;
-    private OpenMicrophoneResponse mOpenMicrophoneResponse;
-    private int mRecordingState = 0;
-    private final Object mRecordingStateLock = new Object();
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class rc1 implements nwc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ TextPaint b;
 
-    public static rc1 create(g gVar) {
-        throw null;
+    public /* synthetic */ rc1(TextPaint textPaint, byte b) {
+        this.a = b;
+        this.b = textPaint;
     }
 
-    public int read(byte[] bArr, int i, int i2) {
-        synchronized (this.mRecordingStateLock) {
-            int i3 = this.mRecordingState;
-            if (i3 == 0) {
-                throw new IllegalStateException("Called read before calling startRecording or after calling stopRecording");
-            }
-            if (i3 != 2) {
-                return readInternal(bArr, i, i2);
-            }
-            return -1;
+    public final float a(CharSequence charSequence) {
+        byte b = this.a;
+        TextPaint textPaint = this.b;
+        switch (b) {
         }
+        return textPaint.measureText(charSequence, 0, charSequence.length());
     }
 
-    public abstract int readInternal(byte[] bArr, int i, int i2);
-
-    public void startRecording() {
-        synchronized (this.mRecordingStateLock) {
-            if (this.mRecordingState == 0) {
-                throw null;
-            }
-            throw new IllegalStateException("Cannot start recording if it has started and not been stopped");
-        }
+    @Override // nwc
+    public final void b(float f, float f2, int i) {
+        this.b.setShadowLayer(f, 0.0f, f2, i);
     }
-
-    public void stopRecording() {
-        synchronized (this.mRecordingStateLock) {
-            OpenMicrophoneResponse openMicrophoneResponse = this.mOpenMicrophoneResponse;
-            if (openMicrophoneResponse != null) {
-                if (this.mRecordingState != 2) {
-                    openMicrophoneResponse.getCarAudioCallback().onStopRecording();
-                }
-                this.mOpenMicrophoneResponse = null;
-            }
-            stopRecordingInternal();
-            this.mRecordingState = 0;
-        }
-    }
-
-    public abstract void stopRecordingInternal();
 }

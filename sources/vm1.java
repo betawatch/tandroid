@@ -1,60 +1,302 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class vm1 implements yt2 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ cv1 b;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.content.SharedPreferences;
+import android.util.Property;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.r;
 
-    public /* synthetic */ vm1(cv1 cv1Var, byte b) {
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class vm1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ov1 b;
+
+    public /* synthetic */ vm1(ov1 ov1Var, byte b) {
         this.a = b;
-        this.b = cv1Var;
+        this.b = ov1Var;
     }
 
-    @Override // yt2
-    public final void accept(Object obj) {
-        switch (this.a) {
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // java.lang.Runnable
+    public final void run() {
+        as1 as1Var;
+        View sendButton;
+        View sendButton2;
+        byte b = this.a;
+        Object[] objArr = 0;
+        ov1 ov1Var = this.b;
+        switch (b) {
             case 0:
-                Integer num = (Integer) obj;
-                int intValue = num.intValue();
-                cv1 cv1Var = this.b;
-                if (intValue != 0) {
-                    cv1Var.id(true);
-                    cv1Var.I(num.intValue(), 0, 0, 0, false, true);
-                    break;
-                } else {
-                    cv1Var.A1 = 0;
-                    cv1Var.id(true);
-                    cv1Var.getMessagesController().B3(cv1Var.l6, cv1Var.c());
-                    break;
-                }
-            case 1:
-                Integer num2 = (Integer) obj;
-                int intValue2 = num2.intValue();
-                cv1 cv1Var2 = this.b;
-                if (intValue2 != 0) {
-                    int i = cv1Var2.B1 - 1;
-                    cv1Var2.B1 = i;
-                    if (i <= 0) {
-                        cv1Var2.getMessagesController().A3(cv1Var2.l6, cv1Var2.c());
+                ArrayList arrayList = ov1Var.M6;
+                for (int i = 0; i < arrayList.size(); i++) {
+                    TLRPC.Message message = ((a87) arrayList.get(i)).k;
+                    if (message.mentioned && !message.media_unread) {
+                        message.media_unread = false;
                     }
-                    cv1Var2.hd(true);
-                    cv1Var2.I(num2.intValue(), 0, 0, 0, false, true);
-                    break;
-                } else {
-                    cv1Var2.B1 = 0;
-                    cv1Var2.hd(true);
-                    cv1Var2.getMessagesController().A3(cv1Var2.l6, cv1Var2.c());
+                }
+                ov1Var.D6 = 0;
+                ov1Var.getMessagesController().w3(ov1Var.l6, ov1Var.c());
+                ov1Var.E6 = true;
+                ov1Var.kc(false);
+                m8 m8Var = ov1Var.i9;
+                if (m8Var != null) {
+                    m8Var.dismiss();
                     break;
                 }
+                break;
+            case 1:
+                ArrayList arrayList2 = ov1Var.M6;
+                for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+                    ((a87) arrayList2.get(i2)).g5();
+                }
+                ov1Var.A1 = 0;
+                ov1Var.hd(true);
+                ov1Var.getMessagesController().B3(ov1Var.l6, ov1Var.c());
+                m8 m8Var2 = ov1Var.i9;
+                if (m8Var2 != null) {
+                    m8Var2.dismiss();
+                    break;
+                }
+                break;
+            case 2:
+                ArrayList arrayList3 = ov1Var.M6;
+                for (int i3 = 0; i3 < arrayList3.size(); i3++) {
+                    TLRPC.Message message2 = ((a87) arrayList3.get(i3)).k;
+                    if (message2 != null) {
+                        TLRPC.MessageMedia messageMedia = message2.media;
+                        if (messageMedia instanceof TLRPC.TL_messageMediaPoll) {
+                            ((TLRPC.TL_messageMediaPoll) messageMedia).results.has_unread_votes = false;
+                        }
+                    }
+                }
+                ov1Var.B1 = 0;
+                ov1Var.gd(true);
+                ov1Var.getMessagesController().A3(ov1Var.l6, ov1Var.c());
+                m8 m8Var3 = ov1Var.i9;
+                if (m8Var3 != null) {
+                    m8Var3.dismiss();
+                    break;
+                }
+                break;
+            case 3:
+                ov1Var.a0.o1();
+                break;
+            case 4:
+                ov1Var.d5();
+                break;
+            case 5:
+                ov1Var.O4(false, false, false);
+                break;
+            case 6:
+                ov1Var.O4(false, true, false);
+                break;
+            case 7:
+                ov1Var.O4(true, false, false);
+                break;
+            case 8:
+                int childCount = ov1Var.A0.getChildCount();
+                for (int i4 = 0; i4 < childCount; i4++) {
+                    View childAt = ov1Var.A0.getChildAt(i4);
+                    if (childAt instanceof yc2) {
+                        yc2 yc2Var = (yc2) childAt;
+                        if (yc2Var.getMessageObject().D == 4) {
+                            yc2Var.J1();
+                        }
+                    }
+                }
+                break;
+            case 9:
+                ds1 ds1Var = ov1Var.K8;
+                if (ds1Var != null && ds1Var.getParent() != null) {
+                    ov1Var.A0.l1();
+                    ov1Var.M8.setDrawingReady(false);
+                    ov1Var.K8.setTag(null);
+                    ov1Var.m1.removeView(ov1Var.K8);
+                    break;
+                }
+                break;
+            case 10:
+                gl.C2(ov1Var.Y0);
+                break;
+            case 11:
+                TLRPC.UserFull userFull = ov1Var.t8;
+                ov1Var.Gb(userFull != null ? userFull.theme : null);
+                break;
+            case 12:
+                ov1Var.Q4 = null;
+                ov1Var.M7();
+                ov1Var.O7();
+                break;
+            case 13:
+                ov1Var.resumeDelayedFragmentAnimation();
+                is1 is1Var = ov1Var.va;
+                gl.r(is1Var);
+                is1Var.run();
+                ov1Var.getNotificationCenter().o();
+                break;
+            case 14:
+                if (ov1Var.getParentActivity() != null && ov1Var.fragmentView != null && (as1Var = ov1Var.a0) != null && (sendButton = as1Var.getSendButton()) != null && ov1Var.a0.getEditField() != null && ov1Var.a0.getEditField().getText().length() >= 5) {
+                    boolean z = vja.a;
+                    SharedPreferences.Editor edit = fg7.e1().edit();
+                    vja.K = System.currentTimeMillis();
+                    int i5 = vja.J + 1;
+                    vja.J = i5;
+                    edit.putInt("scheduledOrNoSoundHintShows", i5);
+                    edit.putLong("scheduledOrNoSoundHintSeenAt", vja.K);
+                    edit.apply();
+                    if (ov1Var.v2 == null) {
+                        lj5 w4 = ov1Var.w4(280.0f, 3, -1, true);
+                        ov1Var.v2 = w4;
+                        w4.v0 = 0.0f;
+                        w4.w0 = gl.M(56.0f) / 2.0f;
+                        ov1Var.v2.u(ve6.M0(2131745567, null));
+                    }
+                    ov1Var.v2.y(sendButton, true);
+                    ov1Var.w2 = true;
+                    break;
+                }
+                break;
+            case 15:
+                ov1Var.N9 = false;
+                ov1Var.C7(true);
+                break;
+            case 16:
+                ov1Var.I7 = null;
+                r rVar = ov1Var.q3;
+                if (rVar != null) {
+                    au5 cameraContainer = rVar.getCameraContainer();
+                    AnimatorSet animatorSet = new AnimatorSet();
+                    ObjectAnimator ofFloat = ObjectAnimator.ofFloat(cameraContainer, (Property<au5, Float>) View.SCALE_X, 0.5f);
+                    ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(cameraContainer, (Property<au5, Float>) View.SCALE_Y, 0.5f);
+                    Property property = View.ALPHA;
+                    animatorSet.playTogether(ofFloat, ofFloat2, ObjectAnimator.ofFloat(cameraContainer, (Property<au5, Float>) property, 0.0f), ObjectAnimator.ofFloat(ov1Var.q3.getButtonsLayout(), (Property<View, Float>) property, 0.0f), ObjectAnimator.ofInt(ov1Var.q3.getPaint(), rn.b, 0), ObjectAnimator.ofFloat(ov1Var.q3.getMuteImageView(), (Property<View, Float>) property, 0.0f));
+                    animatorSet.addListener(new nq1(ov1Var, objArr == true ? 1 : 0));
+                    animatorSet.start();
+                    break;
+                }
+                break;
+            case 17:
+                if (ov1Var.getParentActivity() != null && ov1Var.fragmentView != null && ov1Var.a0 != null && ov1Var.eb == null && ov1Var.getMessagesController().M1(ov1Var.a()) <= 0 && (sendButton2 = ov1Var.a0.getSendButton()) != null && ov1Var.a0.getEditField() != null && ov1Var.a0.getEditField().getText().length() != 0) {
+                    boolean z2 = vja.a;
+                    SharedPreferences.Editor edit2 = fg7.e1().edit();
+                    vja.M = System.currentTimeMillis();
+                    int i6 = vja.L + 1;
+                    vja.L = i6;
+                    edit2.putInt("scheduledHintShows", i6);
+                    edit2.putLong("scheduledHintSeenAt", vja.M);
+                    edit2.apply();
+                    if (ov1Var.x2 == null) {
+                        lj5 w42 = ov1Var.w4(280.0f, 3, -1, true);
+                        ov1Var.x2 = w42;
+                        w42.v0 = 0.0f;
+                        w42.u(ve6.M0(2131745569, null));
+                    }
+                    ov1Var.x2.y(sendButton2, true);
+                    ov1Var.y2 = true;
+                    break;
+                }
+                break;
+            case 18:
+                ArrayList arrayList4 = ov1Var.M6;
+                ov1Var.Ac = System.currentTimeMillis();
+                if (ov1Var.A0 != null && ov1Var.D0 != null) {
+                    int i7 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+                    int i8 = TLObject.FLAG_31;
+                    for (int i9 = 0; i9 < ov1Var.A0.getChildCount(); i9++) {
+                        View childAt2 = ov1Var.A0.getChildAt(i9);
+                        if (childAt2 instanceof yc2) {
+                            yc2 yc2Var2 = (yc2) childAt2;
+                            if (yc2Var2.getCurrentMessagesGroup() != null) {
+                                for (int i10 = 0; i10 < yc2Var2.getCurrentMessagesGroup().d.size(); i10++) {
+                                    int e1 = ((a87) yc2Var2.getCurrentMessagesGroup().d.get(i10)).e1();
+                                    i7 = Math.min(i7, e1);
+                                    i8 = Math.max(i8, e1);
+                                }
+                            } else if (yc2Var2.getMessageObject() != null) {
+                                int e12 = yc2Var2.getMessageObject().e1();
+                                i7 = Math.min(i7, e12);
+                                i8 = Math.max(i8, e12);
+                            }
+                        }
+                    }
+                    if (i7 <= i8) {
+                        ArrayList arrayList5 = new ArrayList();
+                        for (int i11 = 0; i11 < arrayList4.size(); i11++) {
+                            a87 a87Var = (a87) arrayList4.get(i11);
+                            v77 v77Var = (v77) ov1Var.P6.f(a87Var.c1());
+                            if (v77Var != null) {
+                                ArrayList arrayList6 = v77Var.d;
+                                if (!arrayList5.contains(Long.valueOf(v77Var.a))) {
+                                    for (int i12 = 0; i12 < arrayList6.size(); i12++) {
+                                        a87 a87Var2 = (a87) arrayList6.get(i12);
+                                        if (a87Var2 != null) {
+                                            int e13 = a87Var2.e1();
+                                            ov1Var.getMessagesController().j4.g(a87Var2, e13 >= i7 + (-7) && e13 <= i8 + 7, false);
+                                        }
+                                    }
+                                    arrayList5.add(Long.valueOf(v77Var.a));
+                                }
+                            } else {
+                                int e14 = a87Var.e1();
+                                ov1Var.getMessagesController().j4.g(a87Var, e14 >= i7 + (-7) && e14 <= i8 + 7, false);
+                            }
+                        }
+                    }
+                }
+                if (ov1Var.Z4 > 0 && ov1Var.X4 != null) {
+                    ov1Var.getMessagesController().j4.g((a87) ov1Var.X4.get(Integer.valueOf(ov1Var.Z4)), true, false);
+                }
+                ov1Var.Cd();
+                break;
+            case 19:
+                ov1Var.A7();
+                ov1Var.ed(0, true);
+                break;
+            case 20:
+                ov1Var.x6(false, true, 0.0f);
+                break;
+            case 21:
+                ov1Var.ga();
+                break;
+            case 22:
+                as1 as1Var2 = ov1Var.a0;
+                if (as1Var2 != null) {
+                    as1Var2.R0(true);
+                    break;
+                }
+                break;
+            case 23:
+                ov1Var.x6(false, true, 0.0f);
+                break;
+            case 24:
+                ov1Var.v9();
+                break;
+            case 25:
+                ov1Var.x6(false, true, 0.0f);
+                break;
+            case 26:
+                gl.C2(ov1Var.a1);
+                break;
+            case 27:
+                ov1Var.Pa = null;
+                ov1Var.Oa = -1;
+                View view = ov1Var.fragmentView;
+                if (view != null) {
+                    view.requestLayout();
+                    break;
+                }
+                break;
+            case 28:
+                ov1Var.y9();
+                break;
             default:
-                boolean booleanValue = ((Boolean) obj).booleanValue();
-                cv1 cv1Var3 = this.b;
-                cv1Var3.x7 = booleanValue;
-                if (!booleanValue) {
-                    cv1Var3.M6();
-                    break;
-                }
+                ov1Var.y1.d(true);
                 break;
         }
     }

@@ -1,46 +1,72 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Bitmap;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Shader;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vk7 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bl7 b;
+public final class vk7 {
+    public final Paint a;
+    public final wk7 b;
+    public final wk7 c;
+    public final wk7 d;
+    public final uk7 e;
+    public final uk7 f;
+    public final float[] g;
+    public byte h;
+    public float i;
 
-    public /* synthetic */ vk7(bl7 bl7Var, byte b) {
-        this.a = b;
-        this.b = bl7Var;
+    public vk7() {
+        Paint paint = new Paint();
+        this.a = paint;
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        this.b = new wk7(tileMode);
+        this.c = new wk7(tileMode);
+        this.d = new wk7(Shader.TileMode.REPEAT);
+        this.e = new uk7(R.raw.wallpaper_pos_intensity);
+        this.f = new uk7(R.raw.wallpaper_neg_intensity);
+        this.g = new float[4];
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC));
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        bl7 bl7Var = this.b;
-        switch (b) {
-            case 0:
-                al7 al7Var = bl7Var.l2;
-                HashSet hashSet = bl7Var.Y1;
-                if (hashSet.size() != 0 && al7Var != null) {
-                    ArrayList arrayList = new ArrayList();
-                    for (TLRPC.User user : bl7Var.d2.values()) {
-                        if (hashSet.contains(Long.valueOf(user.id))) {
-                            arrayList.add(Long.valueOf(user.id));
-                        }
-                    }
-                    al7Var.a(arrayList);
-                    bl7Var.dismiss();
-                    break;
-                }
-                break;
-            default:
-                bl7Var.Y1.clear();
-                bl7Var.T1.d.b(true);
-                bl7Var.c1(true, false);
-                break;
+    public final Paint a(Bitmap bitmap, Bitmap bitmap2, Bitmap bitmap3, int i, int i2) {
+        wk7 wk7Var = this.b;
+        boolean b = wk7Var.b(bitmap);
+        wk7 wk7Var2 = this.d;
+        boolean b2 = b | wk7Var2.b(bitmap2);
+        Paint paint = this.a;
+        if (i2 >= 0) {
+            wk7 wk7Var3 = this.c;
+            if ((b2 | wk7Var3.b(bitmap3)) || this.h != 1) {
+                this.h = (byte) 1;
+                uk7 uk7Var = this.e;
+                uk7Var.a.setInputBuffer("shaderPattern", wk7Var2.d);
+                uk7Var.a.setInputBuffer("shaderGradient", wk7Var.d);
+                uk7Var.a.setInputBuffer("shaderGradientSoftLight", wk7Var3.d);
+                uk7Var.a.setFloatUniform("transformGradient", uk7Var.b);
+                uk7Var.a.setFloatUniform("transformPattern", uk7Var.c);
+                paint.setShader(uk7Var.a);
+                return paint;
+            }
+        } else {
+            float a = aze.a((i * (-i2)) / 25500.0f, 0.0f, 1.0f);
+            if (b2 || this.i != a || this.h != 2) {
+                this.h = (byte) 2;
+                this.i = a;
+                uk7 uk7Var2 = this.f;
+                uk7Var2.a.setInputBuffer("shaderPattern", wk7Var2.d);
+                uk7Var2.a.setInputBuffer("shaderGradient", wk7Var.d);
+                uk7Var2.a.setFloatUniform("intensity", a);
+                uk7Var2.a.setFloatUniform("transformGradient", uk7Var2.b);
+                uk7Var2.a.setFloatUniform("transformPattern", uk7Var2.c);
+                paint.setShader(uk7Var2.a);
+                return paint;
+            }
         }
+        return paint;
     }
 }

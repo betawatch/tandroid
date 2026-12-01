@@ -1,43 +1,90 @@
 // default package
 
-import sun.misc.Unsafe;
+import android.animation.Animator;
+import android.animation.ValueAnimator;
+import android.view.View;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public class kx5 extends wx5 {
-    public final boolean d;
+public final class kx5 implements Animator.AnimatorListener {
+    public final /* synthetic */ int E;
+    public final /* synthetic */ yc9 F;
+    public final /* synthetic */ ox5 G;
+    public final float a;
+    public final float b;
+    public final float c;
+    public final float d;
+    public final yc9 e;
+    public final byte f;
+    public final ValueAnimator h;
+    public boolean n;
+    public float r;
+    public float s;
+    public boolean w = false;
+    public boolean x = false;
+    public float y;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kx5() {
-        super(true);
-        boolean z = true;
-        y(null);
-        Unsafe unsafe = ex.a;
-        long j = wx5.a;
-        gh2 gh2Var = (gh2) unsafe.getObjectVolatile(this, j);
-        hh2 hh2Var = gh2Var instanceof hh2 ? (hh2) gh2Var : null;
-        if (hh2Var != null) {
-            wx5 j2 = hh2Var.j();
-            while (!j2.s()) {
-                gh2 gh2Var2 = (gh2) ex.a.getObjectVolatile(j2, j);
-                hh2 hh2Var2 = gh2Var2 instanceof hh2 ? (hh2) gh2Var2 : null;
-                if (hh2Var2 != null) {
-                    j2 = hh2Var2.j();
-                }
-            }
-            this.d = z;
+    /* JADX WARN: Multi-variable type inference failed */
+    public kx5(ox5 ox5Var, yc9 yc9Var, int i, float f, float f2, float f3, float f4, int i2, yc9 yc9Var2) {
+        this.G = ox5Var;
+        this.E = i2;
+        this.F = yc9Var2;
+        this.f = i;
+        this.e = yc9Var;
+        this.a = f;
+        this.b = f2;
+        this.c = f3;
+        this.d = f4;
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.h = ofFloat;
+        ofFloat.addUpdateListener(new me0(this, (byte) 7));
+        ofFloat.setTarget(yc9Var.a);
+        ofFloat.addListener(this);
+        this.y = 0.0f;
+    }
+
+    public final void a(Animator animator) {
+        if (!this.x) {
+            this.e.q(true);
         }
-        z = false;
-        this.d = z;
+        this.x = true;
     }
 
-    @Override // wx5
-    public final boolean s() {
-        return this.d;
+    @Override // android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        this.y = 1.0f;
     }
 
-    @Override // wx5
-    public final boolean t() {
-        return true;
+    @Override // android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        a(animator);
+        if (this.w) {
+            return;
+        }
+        int i = this.E;
+        yc9 yc9Var = this.F;
+        ox5 ox5Var = this.G;
+        if (i <= 0) {
+            ox5Var.y.a(ox5Var.I, yc9Var);
+        } else {
+            ox5Var.a.add(yc9Var.a);
+            this.n = true;
+            if (i > 0) {
+                ox5Var.I.post(new wu4(ox5Var, this, i));
+            }
+        }
+        View view = ox5Var.N;
+        View view2 = yc9Var.a;
+        if (view == view2 && view2 == view) {
+            ox5Var.N = null;
+        }
+    }
+
+    @Override // android.animation.Animator.AnimatorListener
+    public final void onAnimationRepeat(Animator animator) {
+    }
+
+    @Override // android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
     }
 }

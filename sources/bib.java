@@ -1,47 +1,45 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
 public final class bib {
-    public final boolean a;
-    public final boolean b;
-    public final boolean c;
+    public static final bib e;
+    public boolean a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
 
-    public /* synthetic */ bib(j00 j00Var) {
-        this.a = j00Var.a;
-        this.b = j00Var.b;
-        this.c = j00Var.c;
+    static {
+        bib bibVar = new bib();
+        bibVar.a = true;
+        bibVar.b = true;
+        bibVar.c = false;
+        bibVar.d = false;
+        e = bibVar;
+        bibVar.a = true;
+        bibVar.b = true;
+        bibVar.c = false;
+        bibVar.d = false;
     }
 
-    public final tlf a() {
-        km2 km2Var = new km2((byte) 22, false);
-        Boolean bool = Boolean.FALSE;
-        km2Var.b = bool;
-        km2Var.c = Boolean.valueOf(this.a);
-        km2Var.d = Boolean.valueOf(this.b);
-        km2Var.e = bool;
-        km2Var.f = Boolean.valueOf(this.c);
-        return new tlf(km2Var);
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public static String a(String str, Class cls, boolean z) {
+        if (cls == null) {
+            return "ANONYMOUS";
         }
-        if (!(obj instanceof bib)) {
-            return false;
+        if (cls.isArray()) {
+            Class<?> componentType = cls.getComponentType();
+            StringBuffer stringBuffer = new StringBuffer();
+            stringBuffer.append(a(componentType.getName(), componentType, z));
+            stringBuffer.append("[]");
+            return stringBuffer.toString();
         }
-        bib bibVar = (bib) obj;
-        return this.a == bibVar.a && this.b == bibVar.b && this.c == bibVar.c && nze.a(null, null);
-    }
-
-    public final int hashCode() {
-        Boolean valueOf = Boolean.valueOf(this.a);
-        Boolean valueOf2 = Boolean.valueOf(this.b);
-        Boolean valueOf3 = Boolean.valueOf(this.c);
-        Boolean bool = Boolean.FALSE;
-        return Arrays.hashCode(new Object[]{bool, valueOf, valueOf2, bool, valueOf3, null});
+        if (!z) {
+            return str.replace('$', '.');
+        }
+        int lastIndexOf = str.lastIndexOf(46);
+        if (lastIndexOf != -1) {
+            str = str.substring(lastIndexOf + 1);
+        }
+        return str.replace('$', '.');
     }
 }

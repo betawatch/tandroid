@@ -1,65 +1,70 @@
 // default package
 
-import android.text.SpannableStringBuilder;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_bots;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class dp0 extends qa9 {
-    public ArrayList c;
-    public ArrayList d;
-    public ArrayList e;
+public final class dp0 extends vyd {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    @Override // qa9
-    public final boolean D(ub9 ub9Var) {
-        return true;
+    public /* synthetic */ dp0(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final void E(ik6 ik6Var) {
-        ArrayList arrayList = this.c;
-        arrayList.clear();
-        ArrayList arrayList2 = this.d;
-        arrayList2.clear();
-        ArrayList arrayList3 = this.e;
-        arrayList3.clear();
-        for (int i = 0; i < ik6Var.m(); i++) {
-            TL_bots.BotInfo botInfo = (TL_bots.BotInfo) ik6Var.n(i);
-            for (int i2 = 0; i2 < botInfo.commands.size(); i2++) {
-                TLRPC.BotCommand botCommand = botInfo.commands.get(i2);
-                if (botCommand != null && botCommand.command != null) {
-                    arrayList.add("/" + botCommand.command);
-                    arrayList2.add(botCommand.description);
-                    arrayList3.add(Boolean.valueOf(botCommand.ephemeral));
+    @Override // vyd
+    public final void a(int i, CharSequence charSequence) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ae4.b("BotBiometry onAuthenticationError " + i + " \"" + ((Object) charSequence) + "\"");
+                fp0 fp0Var = (fp0) obj;
+                tf2 tf2Var = fp0Var.j;
+                if (tf2Var != null) {
+                    fp0Var.j = null;
+                    tf2Var.a(Boolean.FALSE, null);
+                    break;
                 }
-            }
+                break;
+            default:
+                ae4.b("PasscodeView onAuthenticationError " + i + " \"" + ((Object) charSequence) + "\"");
+                ((o38) obj).o(true);
+                break;
         }
-        f();
     }
 
-    @Override // xa9
-    public final int b() {
-        return this.c.size();
+    @Override // vyd
+    public final void b() {
+        switch (this.a) {
+            case 0:
+                ae4.b("BotBiometry onAuthenticationFailed");
+                break;
+            default:
+                ae4.b("PasscodeView onAuthenticationFailed");
+                ((o38) this.b).o(true);
+                break;
+        }
     }
 
-    @Override // xa9
-    public final void t(ub9 ub9Var, int i) {
-        cp0 cp0Var = (cp0) ub9Var.a;
-        String str = (String) this.c.get(i);
-        if (((Boolean) this.e.get(i)).booleanValue()) {
-            gn2 gn2Var = new gn2(R.drawable.mini_ephemeral_hidden_14, 0);
-            gn2Var.a(xrb.A6);
-            gn2Var.n = 1;
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str);
-            spannableStringBuilder.append((CharSequence) " *");
-            spannableStringBuilder.setSpan(gn2Var, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
-            cp0Var.a.setText(spannableStringBuilder);
-        } else {
-            cp0Var.a.setText(str);
+    @Override // vyd
+    public final void c(rj0 rj0Var) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ae4.b("BotBiometry onAuthenticationSucceeded");
+                fp0 fp0Var = (fp0) obj;
+                tf2 tf2Var = fp0Var.j;
+                if (tf2Var != null) {
+                    fp0Var.j = null;
+                    tf2Var.a(Boolean.TRUE, rj0Var);
+                    break;
+                }
+                break;
+            default:
+                ae4.b("PasscodeView onAuthenticationSucceeded");
+                ((o38) obj).n(true);
+                break;
         }
-        cp0Var.b.setText((CharSequence) this.d.get(i));
-        cp0Var.c = str;
     }
 }

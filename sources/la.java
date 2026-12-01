@@ -1,19 +1,28 @@
 // default package
 
-import java.util.ArrayList;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class la {
+    public final long a;
+    public final long b;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public abstract class la extends qa9 {
-    public final ja c = new ja();
+    public la(long j, long j2) {
+        this.a = j;
+        this.b = j2;
+    }
 
-    public final void E(ArrayList arrayList, ArrayList arrayList2) {
-        if (arrayList2 == null) {
-            arrayList2 = new ArrayList();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        ja jaVar = this.c;
-        jaVar.b = arrayList;
-        jaVar.c = arrayList2;
-        g18.a(jaVar, true).c(this);
+        if (!(obj instanceof la)) {
+            return false;
+        }
+        la laVar = (la) obj;
+        return this.a == laVar.a && this.b == laVar.b;
+    }
+
+    public final int hashCode() {
+        return (((int) this.a) * 31) + ((int) this.b);
     }
 }

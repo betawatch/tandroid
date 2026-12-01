@@ -1,108 +1,142 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.text.TextUtils;
-import java.util.ArrayList;
+import android.os.Bundle;
+import android.view.View;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class ld0 implements Parcelable {
-    public static final Parcelable.Creator<ld0> CREATOR = new h31((byte) 4);
-    public final boolean E;
-    public final int[] a;
-    public final ArrayList b;
-    public final int[] c;
-    public final int[] d;
-    public final int e;
-    public final String f;
-    public final int h;
-    public final int n;
-    public final CharSequence r;
-    public final int s;
-    public final CharSequence w;
-    public final ArrayList x;
-    public final ArrayList y;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ld0 implements qhc, ed {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nd0 b;
 
-    public ld0(kd0 kd0Var) {
-        int size = kd0Var.a.size();
-        this.a = new int[size * 6];
-        if (!kd0Var.g) {
-            llb.g("Not on back stack");
-            throw null;
+    public /* synthetic */ ld0(nd0 nd0Var, byte b) {
+        this.a = b;
+        this.b = nd0Var;
+    }
+
+    @Override // qhc
+    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        fdc fdcVar = (fdc) obj;
+        final View view = (View) obj2;
+        final nd0 nd0Var = this.b;
+        if (nd0Var.c.h(fdcVar)) {
+            return;
         }
-        this.b = new ArrayList(size);
-        this.c = new int[size];
-        this.d = new int[size];
-        int i = 0;
-        for (int i2 = 0; i2 < size; i2++) {
-            cs4 cs4Var = (cs4) kd0Var.a.get(i2);
-            int i3 = i + 1;
-            this.a[i] = cs4Var.a;
-            ArrayList arrayList = this.b;
-            jq4 jq4Var = cs4Var.b;
-            arrayList.add(jq4Var != null ? jq4Var.e : null);
-            int[] iArr = this.a;
-            iArr[i3] = cs4Var.c ? 1 : 0;
-            iArr[i + 2] = cs4Var.d;
-            iArr[i + 3] = cs4Var.e;
-            int i4 = i + 5;
-            iArr[i + 4] = cs4Var.f;
-            i += 6;
-            iArr[i4] = cs4Var.g;
-            this.c[i2] = cs4Var.h.ordinal();
-            this.d[i2] = cs4Var.i.ordinal();
+        int i = fdcVar.d;
+        if (i == 2 || fdcVar.a == 17) {
+            Bundle bundle = new Bundle();
+            bundle.putLong("user_id", nd0Var.getUserConfig().e());
+            bundle.putInt("chatMode", 5);
+            bundle.putString("quick_reply", "away");
+            nd0Var.presentFragment(new ov1(bundle));
+            return;
         }
-        this.e = kd0Var.f;
-        this.f = kd0Var.h;
-        this.h = kd0Var.s;
-        this.n = kd0Var.i;
-        this.r = kd0Var.j;
-        this.s = kd0Var.k;
-        this.w = kd0Var.l;
-        this.x = kd0Var.m;
-        this.y = kd0Var.n;
-        this.E = kd0Var.o;
+        final byte b = 1;
+        if (i == 1) {
+            nd0Var.r = !nd0Var.r;
+            nd0Var.b.g3.O(true);
+            nd0Var.Y(true);
+            return;
+        }
+        if (i == 6) {
+            g51 g51Var = nd0Var.c;
+            nd0Var.s = true;
+            g51Var.h = true;
+            nd0Var.b.g3.O(true);
+            nd0Var.Y(true);
+            return;
+        }
+        final byte b2 = 0;
+        if (i == 7) {
+            g51 g51Var2 = nd0Var.c;
+            nd0Var.s = false;
+            g51Var2.h = false;
+            nd0Var.b.g3.O(true);
+            nd0Var.Y(true);
+            return;
+        }
+        if (i == 3) {
+            nd0Var.x = (byte) 0;
+            nd0Var.b.g3.O(true);
+            nd0Var.Y(true);
+            return;
+        }
+        if (i == 4) {
+            nd0Var.x = (byte) 1;
+            nd0Var.b.g3.O(true);
+            nd0Var.Y(true);
+            return;
+        }
+        if (i == 5) {
+            nd0Var.x = (byte) 2;
+            nd0Var.b.g3.O(true);
+            nd0Var.Y(true);
+        } else {
+            if (i == 8) {
+                ij.x(nd0Var.getParentActivity(), ve6.M0(2131752796, null), ve6.M0(2131752798, null), nd0Var.F, new gj() { // from class: md0
+                    @Override // gj
+                    public final void y(int i2, int i3, boolean z) {
+                        byte b3 = b2;
+                        View view2 = view;
+                        nd0 nd0Var2 = nd0Var;
+                        switch (b3) {
+                            case 0:
+                                nd0Var2.F = i2;
+                                ((vpb) view2).w(ve6.Q(i2), true);
+                                nd0Var2.Y(true);
+                                break;
+                            default:
+                                nd0Var2.G = i2;
+                                ((vpb) view2).w(ve6.Q(i2), true);
+                                nd0Var2.Y(true);
+                                break;
+                        }
+                    }
+                });
+                return;
+            }
+            if (i == 9) {
+                ij.x(nd0Var.getParentActivity(), ve6.M0(2131752799, null), ve6.M0(2131752798, null), nd0Var.G, new gj() { // from class: md0
+                    @Override // gj
+                    public final void y(int i2, int i3, boolean z) {
+                        byte b3 = b;
+                        View view2 = view;
+                        nd0 nd0Var2 = nd0Var;
+                        switch (b3) {
+                            case 0:
+                                nd0Var2.F = i2;
+                                ((vpb) view2).w(ve6.Q(i2), true);
+                                nd0Var2.Y(true);
+                                break;
+                            default:
+                                nd0Var2.G = i2;
+                                ((vpb) view2).w(ve6.Q(i2), true);
+                                nd0Var2.Y(true);
+                                break;
+                        }
+                    }
+                });
+            } else if (i == 10) {
+                boolean z = !nd0Var.w;
+                nd0Var.w = z;
+                ((zpb) view).setChecked(z);
+                nd0Var.Y(true);
+            }
+        }
     }
 
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeIntArray(this.a);
-        parcel.writeStringList(this.b);
-        parcel.writeIntArray(this.c);
-        parcel.writeIntArray(this.d);
-        parcel.writeInt(this.e);
-        parcel.writeString(this.f);
-        parcel.writeInt(this.h);
-        parcel.writeInt(this.n);
-        TextUtils.writeToParcel(this.r, parcel, 0);
-        parcel.writeInt(this.s);
-        TextUtils.writeToParcel(this.w, parcel, 0);
-        parcel.writeStringList(this.x);
-        parcel.writeStringList(this.y);
-        parcel.writeInt(this.E ? 1 : 0);
-    }
-
-    public ld0(Parcel parcel) {
-        this.a = parcel.createIntArray();
-        this.b = parcel.createStringArrayList();
-        this.c = parcel.createIntArray();
-        this.d = parcel.createIntArray();
-        this.e = parcel.readInt();
-        this.f = parcel.readString();
-        this.h = parcel.readInt();
-        this.n = parcel.readInt();
-        Parcelable.Creator creator = TextUtils.CHAR_SEQUENCE_CREATOR;
-        this.r = (CharSequence) creator.createFromParcel(parcel);
-        this.s = parcel.readInt();
-        this.w = (CharSequence) creator.createFromParcel(parcel);
-        this.x = parcel.createStringArrayList();
-        this.y = parcel.createStringArrayList();
-        this.E = parcel.readInt() != 0;
+    @Override // ed
+    public final void r(hd hdVar, int i) {
+        byte b = this.a;
+        nd0 nd0Var = this.b;
+        switch (b) {
+            case 1:
+                nd0Var.b0();
+                break;
+            default:
+                nd0Var.finishFragment();
+                break;
+        }
     }
 }

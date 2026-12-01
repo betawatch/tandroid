@@ -1,7 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import android.util.SparseArray;
+
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public interface dr2 {
-    Object b0(km2 km2Var);
+public final class dr2 {
+    public static final dr2 a;
+    public static final /* synthetic */ dr2[] b;
+
+    /* JADX INFO: Fake field, exist only in values array */
+    dr2 EF0;
+
+    static {
+        dr2 dr2Var = new dr2("NOT_SET", 0);
+        dr2 dr2Var2 = new dr2("EVENT_OVERRIDE", 1);
+        a = dr2Var2;
+        b = new dr2[]{dr2Var, dr2Var2};
+        SparseArray sparseArray = new SparseArray();
+        sparseArray.put(0, dr2Var);
+        sparseArray.put(5, dr2Var2);
+    }
+
+    public static dr2 valueOf(String str) {
+        return (dr2) Enum.valueOf(dr2.class, str);
+    }
+
+    public static dr2[] values() {
+        return (dr2[]) b.clone();
+    }
 }

@@ -1,12 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class m96 extends eg6 {
-    public final byte d;
+public final class m96 extends fm6 {
+    public String g;
+    public String h;
+    public String i;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public m96(int i) {
-        this.d = i;
+    @Override // fm6
+    public final void a(bwd bwdVar) {
+        bwdVar.v(this);
     }
 }

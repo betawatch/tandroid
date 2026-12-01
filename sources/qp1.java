@@ -1,46 +1,29 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class qp1 extends r57 {
-    public final /* synthetic */ cv1 f;
+public final class qp1 extends AnimatorListenerAdapter {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ ov1 d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qp1(cv1 cv1Var, Context context, int i, a77 a77Var) {
-        super(context);
-        this.f = cv1Var;
-        this.a = null;
-        if (!a77Var.g4()) {
-            a77Var.O4();
-        }
-        ul4 ul4Var = new ul4(context, null);
-        this.c = ul4Var;
-        ul4Var.e(xrb.G8, xrb.i6, -1);
-        ul4Var.setViewType(13);
-        ul4Var.setIsSingleCell(false);
-        addView(ul4Var, rwe.c(-1.0f, -2));
-        v86 v86Var = new v86(context, null);
-        this.b = v86Var;
-        v86Var.setTextSize(1, 14.0f);
-        v86Var.setGravity(19);
-        vsb.X(v86Var, xrb.E8, null);
-        vsb.G(v86Var, xrb.Xc, null);
-        v86Var.setEllipsize(TextUtils.TruncateAt.END);
-        v86Var.setSingleLine();
-        v86Var.setLines(1);
-        v86Var.setMaxLines(1);
-        addView(v86Var, rwe.d(-1, -2.0f, 19, 12.0f, 0.0f, 12.0f, 0.0f));
-        TLRPC.TL_channels_getMessageAuthor tL_channels_getMessageAuthor = new TLRPC.TL_channels_getMessageAuthor();
-        tL_channels_getMessageAuthor.channel = ef7.s1(i).h1(-a77.B0(a77Var.k));
-        tL_channels_getMessageAuthor.id = a77Var.e1();
-        v86Var.setAlpha(0.0f);
-        ConnectionsManager.getInstance(i).sendRequest(tL_channels_getMessageAuthor, new g22(this, i, (byte) 3));
-        setBackground(xrb.Y(xrb.w0(null, xrb.I5, false), 6, 0));
-        setEnabled(false);
+    public qp1(ov1 ov1Var, boolean z, boolean z2, boolean z3) {
+        this.d = ov1Var;
+        this.a = z;
+        this.b = z2;
+        this.c = z3;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        ov1 ov1Var = this.d;
+        ov1Var.b3 = null;
+        ov1Var.Y2.setVisibility(this.a ? 0 : 4);
+        ov1Var.a3.setVisibility(this.b ? 0 : 4);
+        ov1Var.Z2.setVisibility(this.c ? 0 : 4);
     }
 }

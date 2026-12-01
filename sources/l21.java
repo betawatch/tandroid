@@ -1,128 +1,430 @@
 // default package
 
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import org.telegram.messenger.Utilities;
+import android.content.Context;
+import android.content.res.Configuration;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Point;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.util.Property;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class l21 extends GestureDetector.SimpleOnGestureListener {
-    public final /* synthetic */ a21 a;
-    public final /* synthetic */ m11 b;
+public abstract class l21 extends FrameLayout implements vsb {
+    public static final um4 IN_OUT_OFFSET_Y = new f21(0);
+    public static final Property<l21, Float> IN_OUT_OFFSET_Y2 = new pm("offsetY", 5);
+    Drawable background;
+    private Drawable backgroundBeforeGlass;
+    private int backgroundColor;
+    private ll0 blurVisibilityDrawable;
+    protected h31 bulletin;
+    private final List<g21> callbacks;
+    private LinearGradient clipGradient;
+    private Matrix clipMatrix;
+    private Paint clipPaint;
+    d21 delegate;
+    private Drawable glassBackground;
+    private boolean hasCustomBackground;
+    public float inOutOffset;
+    public View.OnClickListener onClickListener;
+    private Runnable onGlassBackgroundRemoved;
+    private boolean pillStyle;
+    private final ysb resourcesProvider;
+    private Drawable themeBackground;
+    public boolean top;
+    public boolean transitionRunningEnter;
+    public boolean transitionRunningExit;
+    private int wideScreenGravity;
+    private int wideScreenWidth;
 
-    public l21(m11 m11Var, a21 a21Var) {
-        this.b = m11Var;
-        this.a = a21Var;
+    public l21(Context context, ysb ysbVar) {
+        super(context);
+        this.callbacks = new ArrayList();
+        this.wideScreenWidth = -2;
+        this.wideScreenGravity = 1;
+        this.resourcesProvider = ysbVar;
+        setMinimumHeight(gl.M(48.0f));
+        setBackground(getThemedColor(ctb.wj));
+        this.themeBackground = this.background;
+        f();
+        setPadding(gl.M(16.0f), gl.M(8.0f), gl.M(16.0f), gl.M(8.0f));
+        setWillNotDraw(false);
+        f4f.b(this, 0.02f, 1.5f);
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onDown(MotionEvent motionEvent) {
-        m11 m11Var = this.b;
-        if (m11Var.s) {
-            return false;
-        }
-        wl4 wl4Var = a21.IN_OUT_OFFSET_Y;
-        a21 a21Var = this.a;
-        m11Var.w = a21Var.c(true);
-        m11Var.x = a21Var.c(false);
-        return true;
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        final byte b = 0;
-        if (Math.abs(f) <= 2000.0f) {
-            return false;
-        }
-        final byte b2 = 1;
-        m11 m11Var = this.b;
-        boolean z = (f < 0.0f && m11Var.w) || (f > 0.0f && m11Var.x);
-        float signum = Math.signum(f);
-        a21 a21Var = this.a;
-        pta ptaVar = new pta(a21Var, pta.o, signum * a21Var.getWidth() * 2.0f);
-        if (!z) {
-            ptaVar.a(new dt3(this) { // from class: j21
-                public final /* synthetic */ l21 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // dt3
-                public final void a(pta ptaVar2, boolean z2, float f3, float f4) {
-                    byte b3 = b;
-                    l21 l21Var = this.b;
-                    switch (b3) {
-                        case 0:
-                            l21Var.b.E.b();
-                            break;
-                        default:
-                            l21Var.b.E.b();
-                            break;
-                    }
-                }
-            });
-            ptaVar.b(new h10(a21Var, (byte) 2));
-        }
-        ptaVar.m.a(1.0f);
-        ptaVar.m.b(100.0f);
-        ptaVar.a = f;
-        ptaVar.h();
-        if (z) {
-            pta ptaVar2 = new pta((Object) a21Var, (wl4) pta.v, 0.0f);
-            ptaVar2.a(new dt3(this) { // from class: j21
-                public final /* synthetic */ l21 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // dt3
-                public final void a(pta ptaVar22, boolean z2, float f3, float f4) {
-                    byte b3 = b2;
-                    l21 l21Var = this.b;
-                    switch (b3) {
-                        case 0:
-                            l21Var.b.E.b();
-                            break;
-                        default:
-                            l21Var.b.E.b();
-                            break;
-                    }
-                }
-            });
-            ptaVar2.b(new k21());
-            ptaVar.m.a(1.0f);
-            ptaVar.m.b(10.0f);
-            ptaVar.a = f;
-            ptaVar2.h();
-        }
-        m11Var.s = true;
-        return true;
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        m11 m11Var = this.b;
-        float f3 = m11Var.h + f;
-        m11Var.h = f3;
-        float f4 = m11Var.n + f2;
-        m11Var.n = f4;
-        if (Utilities.t(0.0f, 0.0f, f3, f4) > hl.e) {
-            m11Var.r = true;
-        }
-        if (!m11Var.d) {
-            return false;
-        }
-        float f5 = m11Var.f - f;
-        m11Var.f = f5;
-        a21 a21Var = this.a;
-        a21Var.setTranslationX(f5);
-        float f6 = m11Var.f;
-        if (f6 != 0.0f && ((f6 >= 0.0f || !m11Var.w) && (f6 <= 0.0f || !m11Var.x))) {
+    public static boolean d() {
+        if (gl.P1()) {
             return true;
         }
-        a21Var.setAlpha(1.0f - (Math.abs(f6) / a21Var.getWidth()));
+        Point point = gl.q;
+        return point.x >= point.y;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public void setInOutOffset(float f) {
+        this.inOutOffset = f;
+        updatePosition();
+        h31 h31Var = this.bulletin;
+        if (h31Var == null || !h31Var.k) {
+            return;
+        }
+        invalidate();
+    }
+
+    public void addCallback(g21 g21Var) {
+        this.callbacks.add(g21Var);
+    }
+
+    public final boolean c(boolean z) {
+        if (!d() || this.wideScreenWidth == -1) {
+            return false;
+        }
+        int i = this.wideScreenGravity;
+        if (i != 1) {
+            if (z) {
+                if (i != 5) {
+                    return false;
+                }
+            } else if (i == 5) {
+                return false;
+            }
+        }
         return true;
+    }
+
+    public boolean canHaveGlassBackground() {
+        return !this.hasCustomBackground && this.glassBackground == null && this.backgroundColor == getThemedColor(ctb.wj);
+    }
+
+    public k21 createTransition() {
+        return new qcf((byte) 14);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public void dispatchDraw(Canvas canvas) {
+        h31 h31Var = this.bulletin;
+        if (h31Var == null || !h31Var.k) {
+            dispatchDrawImpl(canvas, false, nr7.d4);
+            return;
+        }
+        ll0 ll0Var = this.blurVisibilityDrawable;
+        if (ll0Var == null) {
+            ll0Var = new ll0(new ng0(this, (byte) 19));
+            this.blurVisibilityDrawable = ll0Var;
+        }
+        ll0 ll0Var2 = ll0Var;
+        if (ll0Var.c == null) {
+            ll0Var2.b(getMeasuredWidth(), getMeasuredHeight(), 6.0f, gl.M(10.0f));
+        }
+        this.blurVisibilityDrawable.i = aze.b((int) mm9.e(this.inOutOffset, getMeasuredHeight(), 1.0f, 255.0f), 0, nr7.d4);
+        this.blurVisibilityDrawable.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
+        this.blurVisibilityDrawable.draw(canvas);
+    }
+
+    public void dispatchDrawImpl(Canvas canvas, boolean z, int i) {
+        d21 d21Var;
+        Canvas canvas2 = canvas;
+        if (this.bulletin == null || i == 0) {
+            return;
+        }
+        this.background.setBounds(getPaddingLeft(), getPaddingTop(), getMeasuredWidth() - getPaddingRight(), getMeasuredBackgroundHeight() - getPaddingBottom());
+        if (!isTransitionRunning() || (d21Var = this.delegate) == null) {
+            this.background.draw(canvas2);
+            super.dispatchDraw(canvas);
+            return;
+        }
+        float h = d21Var.h(this.bulletin.a) - getY();
+        float measuredHeight = (((View) getParent()).getMeasuredHeight() - getBottomOffset()) - getY();
+        boolean z2 = !z && this.delegate.f(this.bulletin.a);
+        canvas2.save();
+        if (!z) {
+            canvas2.clipRect(0.0f, h, getMeasuredWidth(), measuredHeight);
+        }
+        boolean z3 = z2 || i != 255;
+        if (z3) {
+            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), i, 31);
+        }
+        this.background.draw(canvas2);
+        super.dispatchDraw(canvas);
+        if (z2) {
+            if (this.clipPaint == null) {
+                Paint paint = new Paint(1);
+                this.clipPaint = paint;
+                paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+                this.clipGradient = new LinearGradient(0.0f, 0.0f, 0.0f, gl.M(8.0f), this.top ? new int[]{-16777216, 0} : new int[]{0, -16777216}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+                Matrix matrix = new Matrix();
+                this.clipMatrix = matrix;
+                this.clipGradient.setLocalMatrix(matrix);
+                this.clipPaint.setShader(this.clipGradient);
+            }
+            canvas2.save();
+            this.clipMatrix.reset();
+            this.clipMatrix.postTranslate(0.0f, this.top ? h : measuredHeight - gl.M(8.0f));
+            this.clipGradient.setLocalMatrix(this.clipMatrix);
+            if (this.top) {
+                canvas2.drawRect(0.0f, h, getWidth(), h + gl.M(8.0f), this.clipPaint);
+                canvas2 = canvas;
+            } else {
+                canvas2 = canvas;
+                canvas2.drawRect(0.0f, measuredHeight - gl.M(8.0f), getWidth(), measuredHeight, this.clipPaint);
+            }
+            canvas2.restore();
+        }
+        if (z3) {
+            canvas2.restore();
+        }
+        canvas2.restore();
+        invalidate();
+    }
+
+    public void dispatchDrawImplBlur(Canvas canvas, int i) {
+        dispatchDrawImpl(canvas, true, i);
+    }
+
+    public final void e(int i, int i2) {
+        boolean z;
+        boolean z2 = true;
+        if (this.wideScreenWidth != i) {
+            this.wideScreenWidth = i;
+            z = true;
+        } else {
+            z = false;
+        }
+        if (this.wideScreenGravity != i2) {
+            this.wideScreenGravity = i2;
+        } else {
+            z2 = z;
+        }
+        if (d() && z2) {
+            f();
+        }
+    }
+
+    public final void f() {
+        if (this.pillStyle) {
+            setLayoutParams(uxe.e(-2, -2, (this.top ? 48 : 80) | 1));
+            return;
+        }
+        boolean d = d();
+        int i = d ? this.wideScreenWidth : -1;
+        boolean z = this.top;
+        if (d) {
+            r1 = (z ? 48 : 80) | this.wideScreenGravity;
+        } else if (z) {
+            r1 = 48;
+        }
+        setLayoutParams(uxe.e(i, -2, r1));
+    }
+
+    public CharSequence getAccessibilityText() {
+        return null;
+    }
+
+    public float getBottomOffset() {
+        int e;
+        d21 d21Var;
+        h31 h31Var;
+        tua tuaVar;
+        if (this.bulletin == null || !(((d21Var = this.delegate) == null || d21Var.d()) && (tuaVar = (h31Var = this.bulletin).d) != null && tuaVar.f)) {
+            d21 d21Var2 = this.delegate;
+            if (d21Var2 == null) {
+                return 0.0f;
+            }
+            h31 h31Var2 = this.bulletin;
+            e = d21Var2.e(h31Var2 != null ? h31Var2.a : 0);
+        } else {
+            e = h31Var.p;
+        }
+        return e;
+    }
+
+    public h31 getBulletin() {
+        return this.bulletin;
+    }
+
+    public int getMeasuredBackgroundHeight() {
+        return getMeasuredHeight();
+    }
+
+    public int getThemedColor(int i) {
+        return ctb.v0(i, this.resourcesProvider);
+    }
+
+    public float getTopOffset() {
+        if (this.delegate == null) {
+            return 0.0f;
+        }
+        return r0.h(this.bulletin != null ? r1.a : 0);
+    }
+
+    public boolean isAttachedToBulletin() {
+        return this.bulletin != null;
+    }
+
+    public boolean isTransitionRunning() {
+        return this.transitionRunningEnter || this.transitionRunningExit;
+    }
+
+    public void onAttach(h31 h31Var) {
+        this.bulletin = h31Var;
+        int size = this.callbacks.size();
+        for (int i = 0; i < size; i++) {
+            this.callbacks.get(i).d(h31Var);
+        }
+    }
+
+    @Override // android.view.View
+    public void onConfigurationChanged(Configuration configuration) {
+        super.onConfigurationChanged(configuration);
+        f();
+    }
+
+    public void onDetach() {
+        this.bulletin = null;
+        if (this.glassBackground != null) {
+            this.background = this.backgroundBeforeGlass;
+            this.backgroundBeforeGlass = null;
+            this.glassBackground = null;
+            Runnable runnable = this.onGlassBackgroundRemoved;
+            this.onGlassBackgroundRemoved = null;
+            if (runnable != null) {
+                runnable.run();
+            }
+        }
+        int size = this.callbacks.size();
+        for (int i = 0; i < size; i++) {
+            this.callbacks.get(i).c();
+        }
+        ll0 ll0Var = this.blurVisibilityDrawable;
+        if (ll0Var != null) {
+            ll0Var.a();
+        }
+    }
+
+    public void onEnterTransitionEnd() {
+        int size = this.callbacks.size();
+        for (int i = 0; i < size; i++) {
+            this.callbacks.get(i).getClass();
+        }
+    }
+
+    public void onEnterTransitionStart() {
+        int size = this.callbacks.size();
+        for (int i = 0; i < size; i++) {
+            this.callbacks.get(i).getClass();
+        }
+    }
+
+    public void onExitTransitionEnd() {
+        int size = this.callbacks.size();
+        for (int i = 0; i < size; i++) {
+            this.callbacks.get(i).getClass();
+        }
+    }
+
+    public void onExitTransitionStart() {
+        int size = this.callbacks.size();
+        for (int i = 0; i < size; i++) {
+            this.callbacks.get(i).getClass();
+        }
+    }
+
+    public void onHide() {
+        int size = this.callbacks.size();
+        for (int i = 0; i < size; i++) {
+            this.callbacks.get(i).b();
+        }
+    }
+
+    public void onShow() {
+        int size = this.callbacks.size();
+        for (int i = 0; i < size; i++) {
+            this.callbacks.get(i).a();
+        }
+    }
+
+    public void removeCallback(g21 g21Var) {
+        this.callbacks.remove(g21Var);
+    }
+
+    public void setBackground(int i, int i2) {
+        if (this.hasCustomBackground) {
+            return;
+        }
+        this.background = ctb.b0(gl.M(i2), i);
+        this.backgroundColor = i;
+    }
+
+    public void setCustomBackground(Drawable drawable) {
+        this.background = drawable;
+        this.hasCustomBackground = true;
+    }
+
+    public void setGlassBackground(Drawable drawable, Runnable runnable) {
+        this.backgroundBeforeGlass = this.background;
+        this.background = drawable;
+        this.glassBackground = drawable;
+        this.onGlassBackgroundRemoved = runnable;
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public void setOnClickListener(View.OnClickListener onClickListener) {
+        this.onClickListener = onClickListener;
+    }
+
+    public void setTop(boolean z) {
+        if (this.top != z) {
+            this.top = z;
+            f();
+        }
+    }
+
+    public void updateColors() {
+        try {
+            Drawable drawable = this.background;
+            if (drawable != null && drawable == this.themeBackground && (drawable instanceof ShapeDrawable)) {
+                ((ShapeDrawable) drawable).getPaint().setColor(getThemedColor(ctb.wj));
+                invalidate();
+            }
+        } catch (Exception e) {
+            ae4.g(e, true);
+        }
+    }
+
+    public void updatePosition() {
+        float f = 0.0f;
+        if (this.delegate != null) {
+            if (this.top) {
+                f = 0.0f - r0.h(this.bulletin != null ? r2.a : 0);
+            } else {
+                f = 0.0f + getBottomOffset();
+            }
+        }
+        setTranslationY((this.inOutOffset * (this.top ? -1 : 1)) + (-f));
+    }
+
+    @Override // android.view.View
+    public boolean verifyDrawable(Drawable drawable) {
+        return this.background == drawable || super.verifyDrawable(drawable);
+    }
+
+    public void setBackground(int i) {
+        setBackground(i, 16);
+    }
+
+    @Override // vsb
+    public void addColorKeys(HashSet hashSet) {
     }
 }

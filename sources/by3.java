@@ -1,81 +1,53 @@
 // default package
 
-import java.nio.ByteBuffer;
+import android.content.Context;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class by3 {
-    public static final ThreadLocal d = new ThreadLocal();
-    public final int a;
-    public final nca b;
-    public volatile byte c = 0;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class by3 extends t7b {
+    public final /* synthetic */ boolean H3;
+    public final /* synthetic */ cy3 I3;
 
-    public by3(nca ncaVar, int i) {
-        this.b = ncaVar;
-        this.a = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public by3(cy3 cy3Var, Context context, int i, ysb ysbVar, boolean z) {
+        super(i, ysbVar, context);
+        this.I3 = cy3Var;
+        this.H3 = z;
     }
 
-    public final int a(int i) {
-        ii7 b = b();
-        int a = b.a(16);
-        if (a == 0) {
-            return 0;
-        }
-        ByteBuffer byteBuffer = b.b;
-        int i2 = a + b.a;
-        return byteBuffer.getInt(byteBuffer.getInt(i2) + i2 + 4 + (i << 2));
-    }
-
-    public final ii7 b() {
-        ThreadLocal threadLocal = d;
-        ii7 ii7Var = (ii7) threadLocal.get();
-        if (ii7Var == null) {
-            ii7Var = new ii7();
-            threadLocal.set(ii7Var);
-        }
-        ji7 ji7Var = (ji7) this.b.a;
-        int a = ji7Var.a(6);
-        if (a != 0) {
-            int i = a + ji7Var.a;
-            int i2 = ji7Var.b.getInt(i) + i + 4 + (this.a << 2);
-            int i3 = ji7Var.b.getInt(i2) + i2;
-            ByteBuffer byteBuffer = ji7Var.b;
-            ii7Var.b = byteBuffer;
-            if (byteBuffer != null) {
-                ii7Var.a = i3;
-                int i4 = i3 - byteBuffer.getInt(i3);
-                ii7Var.c = i4;
-                ii7Var.d = ii7Var.b.getShort(i4);
-                return ii7Var;
+    @Override // t7b
+    public final q7b[] K1(q7b[] q7bVarArr) {
+        if (q7bVarArr != null && this.H3) {
+            int i = 0;
+            while (true) {
+                if (i >= q7bVarArr.length) {
+                    i = -1;
+                    break;
+                }
+                q7b q7bVar = q7bVarArr[i];
+                if (q7bVar != null && q7bVar.b) {
+                    break;
+                }
+                i++;
             }
-            ii7Var.a = 0;
-            ii7Var.c = 0;
-            ii7Var.d = 0;
+            if (i >= 0) {
+                int length = q7bVarArr.length;
+                q7b[] q7bVarArr2 = new q7b[length];
+                q7bVarArr2[0] = q7bVarArr[i];
+                int i2 = 1;
+                while (i2 < length) {
+                    q7bVarArr2[i2] = q7bVarArr[i2 <= i ? i2 - 1 : i2];
+                    i2++;
+                }
+                return q7bVarArr2;
+            }
         }
-        return ii7Var;
+        return q7bVarArr;
     }
 
-    public final String toString() {
-        int i;
-        StringBuilder sb = new StringBuilder();
-        sb.append(super.toString());
-        sb.append(", id:");
-        ii7 b = b();
-        int a = b.a(4);
-        sb.append(Integer.toHexString(a != 0 ? b.b.getInt(a + b.a) : 0));
-        sb.append(", codepoints:");
-        ii7 b2 = b();
-        int a2 = b2.a(16);
-        if (a2 != 0) {
-            int i2 = a2 + b2.a;
-            i = b2.b.getInt(b2.b.getInt(i2) + i2);
-        } else {
-            i = 0;
-        }
-        for (int i3 = 0; i3 < i; i3++) {
-            sb.append(Integer.toHexString(a(i3)));
-            sb.append(" ");
-        }
-        return sb.toString();
+    @Override // t7b
+    public final void N1(int i) {
+        super.N1(i);
+        this.I3.d(false);
     }
 }

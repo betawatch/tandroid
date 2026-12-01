@@ -1,57 +1,72 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class yw5 extends y1 {
-    public final xw5 a = new xw5();
-    public final StringBuilder b = new StringBuilder();
-    public final int c;
+import android.view.View;
 
-    public yw5(int i) {
-        this.c = i;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class yw5 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ix5 b;
+    public final /* synthetic */ Runnable c;
+
+    public /* synthetic */ yw5(ix5 ix5Var, Runnable runnable, byte b) {
+        this.a = b;
+        this.b = ix5Var;
+        this.c = runnable;
     }
 
-    @Override // y1
-    public final void a(CharSequence charSequence) {
-        StringBuilder sb = this.b;
-        sb.append(charSequence);
-        sb.append('\n');
-    }
-
-    @Override // y1
-    public final void d() {
-        this.a.g = this.b.toString();
-    }
-
-    @Override // y1
-    public final hk0 e() {
-        return this.a;
-    }
-
-    @Override // y1
-    public final al2 h(zp3 zp3Var) {
-        int i;
-        int i2 = zp3Var.e;
-        String str = zp3Var.a;
-        int length = str.length();
-        if (zp3Var.g < 4) {
-            int i3 = i2;
-            while (true) {
-                if (i3 >= length) {
-                    i = length - i2;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        Runnable runnable = this.c;
+        ix5 ix5Var = this.b;
+        switch (b) {
+            case 0:
+                runnable.run();
+                if (ix5Var.O) {
+                    ix5Var.v();
                     break;
                 }
-                if ('$' != str.charAt(i3)) {
-                    i = i3 - i2;
+                break;
+            case 1:
+                ix5Var.v();
+                runnable.run();
+                break;
+            case 2:
+                if (runnable != null) {
+                    int i = -ix5Var.P;
+                    ix5Var.P = i;
+                    gl.B3(i, view, null);
+                    jx0.E.a();
+                    runnable.run();
                     break;
                 }
-                i3++;
-            }
-            int i4 = this.c;
-            if (i == i4 && yze.b(' ', str, i2 + i4, length) == length) {
-                return new al2(-1, -1, true);
-            }
+                break;
+            case 3:
+                runnable.run();
+                if (ix5Var.O) {
+                    ix5Var.v();
+                    break;
+                }
+                break;
+            case 4:
+                if (runnable != null) {
+                    runnable.run();
+                }
+                if (ix5Var.O) {
+                    ix5Var.v();
+                    break;
+                }
+                break;
+            default:
+                if (runnable != null) {
+                    runnable.run();
+                }
+                if (ix5Var.O) {
+                    ix5Var.v();
+                    break;
+                }
+                break;
         }
-        return al2.a(zp3Var.b);
     }
 }

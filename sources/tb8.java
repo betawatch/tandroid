@@ -1,56 +1,36 @@
 // default package
 
-import android.animation.AnimatorSet;
+import android.app.Activity;
+import android.graphics.Rect;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import androidx.core.widget.NestedScrollView;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class tb8 extends FrameLayout {
-    public TextView a;
-    public TextView b;
-    public vb8 c;
-    public AnimatorSet d;
-    public wk7 e;
+public final class tb8 extends NestedScrollView {
+    public View W;
+    public final /* synthetic */ ac8 a0;
 
-    public final void a(String str, int i, float f) {
-        TextView textView = this.a;
-        TextView textView2 = this.b;
-        AnimatorSet animatorSet = this.d;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-            this.d = null;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public tb8(ac8 ac8Var, Activity activity) {
+        super(activity);
+        this.a0 = ac8Var;
+    }
+
+    @Override // androidx.core.widget.NestedScrollView
+    public final int c(Rect rect) {
+        if (this.W == null || this.a0.j1.getTop() != getPaddingTop()) {
+            return 0;
         }
-        hl.r(this.e);
-        textView2.setTag(null);
-        textView.setText(str.substring(0, 1).toUpperCase() + str.substring(1).toLowerCase());
-        if (f > 0.0f) {
-            textView2.setText("+" + ((int) f));
-        } else {
-            textView2.setText(String.valueOf((int) f));
-        }
-        textView2.setAlpha(0.0f);
-        textView.setAlpha(1.0f);
-        vb8 vb8Var = this.c;
-        vb8Var.h = i;
-        vb8Var.n = (byte) 100;
-        vb8Var.a((int) f, false);
+        int c = super.c(rect);
+        int currentActionBarHeight = a.getCurrentActionBarHeight() - (((this.W.getTop() - getScrollY()) + rect.top) + c);
+        return currentActionBarHeight > 0 ? yo8.B(10.0f, currentActionBarHeight, c) : c;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hl.M(40.0f), TLObject.FLAG_30));
-    }
-
-    public void setSeekBarDelegate(ub8 ub8Var) {
-        this.c.setDelegate(new rb8((Object) this, (Object) ub8Var, (byte) 0));
-    }
-
-    @Override // android.view.View
-    public void setTag(Object obj) {
-        super.setTag(obj);
-        this.c.setTag(obj);
+    @Override // androidx.core.widget.NestedScrollView, android.view.ViewGroup, android.view.ViewParent
+    public final void requestChildFocus(View view, View view2) {
+        this.W = view2;
+        super.requestChildFocus(view, view2);
     }
 }

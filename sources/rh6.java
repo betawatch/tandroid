@@ -1,32 +1,39 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class rh6 implements RequestDelegate {
+public final /* synthetic */ class rh6 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ sh6 b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ String d;
+    public final /* synthetic */ yk6 b;
 
-    public /* synthetic */ rh6(sh6 sh6Var, String str, String str2, byte b) {
+    public /* synthetic */ rh6(yk6 yk6Var, byte b) {
         this.a = b;
-        this.b = sh6Var;
-        this.c = str;
-        this.d = str2;
+        this.b = yk6Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        switch (this.a) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        yk6 yk6Var = this.b;
+        switch (b) {
             case 0:
-                hl.d3(new oh6(this.b, tL_error, this.c, this.d, tLObject));
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                yk6Var.c.setAlpha(floatValue);
+                yk6Var.c.setTranslationY((1.0f - floatValue) * gl.M(230.0f));
+                break;
+            case 1:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                yk6Var.c.setAlpha(floatValue2);
+                yk6Var.c.setTranslationY((1.0f - floatValue2) * gl.M(230.0f));
                 break;
             default:
-                hl.d3(new oh6(this.b, tL_error, tLObject, this.c, this.d));
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float f = (0.9f * floatValue3) + 0.1f;
+                yk6Var.W.setScaleX(f);
+                yk6Var.W.setScaleY(f);
+                yk6Var.W.setAlpha(floatValue3);
                 break;
         }
     }

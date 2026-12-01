@@ -1,24 +1,30 @@
 // default package
 
-import android.app.Activity;
-import android.content.Intent;
-import android.os.Build;
-import android.os.Bundle;
-import org.telegram.messenger.GoogleVoiceClientService;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class xy9 extends Activity {
-    @Override // android.app.Activity
-    public final void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        Intent intent = new Intent(this, (Class<?>) GoogleVoiceClientService.class);
-        intent.putExtra("SearchActionVerificationClientExtraIntent", getIntent());
-        if (Build.VERSION.SDK_INT >= 26) {
-            startForegroundService(intent);
-        } else {
-            startService(intent);
-        }
-        finish();
+public final class xy9 {
+    public static final xy9 a;
+    public static final xy9 b;
+    public static final xy9 c;
+    public static final /* synthetic */ xy9[] d;
+
+    static {
+        xy9 xy9Var = new xy9("NETWORK_UNMETERED", 0);
+        a = xy9Var;
+        xy9 xy9Var2 = new xy9("DEVICE_IDLE", 1);
+        b = xy9Var2;
+        xy9 xy9Var3 = new xy9("DEVICE_CHARGING", 2);
+        c = xy9Var3;
+        d = new xy9[]{xy9Var, xy9Var2, xy9Var3};
+    }
+
+    public static xy9 valueOf(String str) {
+        return (xy9) Enum.valueOf(xy9.class, str);
+    }
+
+    public static xy9[] values() {
+        return (xy9[]) d.clone();
     }
 }

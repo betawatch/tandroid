@@ -1,37 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class p7f implements k09 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ d9c b;
+public final class p7f implements gv7 {
+    public static final p7f a = new p7f();
 
-    public /* synthetic */ p7f(d9c d9cVar, byte b) {
-        this.a = b;
-        this.b = d9cVar;
+    static {
+        nsb.z(nsb.q(qsd.class, new kqd(1)));
     }
 
-    @Override // k09
-    public final Object get() {
-        byte b = this.a;
-        d9c d9cVar = this.b;
-        switch (b) {
-            case 0:
-                return d9cVar.a("FIREBASE_ML_SDK", new z34("json"), o8f.y);
-            case 1:
-                return d9cVar.a("FIREBASE_ML_SDK", new z34("proto"), cj7.x);
-            case 2:
-                return d9cVar.a("FIREBASE_ML_SDK", new z34("json"), jnf.y);
-            case 3:
-                return d9cVar.a("FIREBASE_ML_SDK", new z34("proto"), obf.E);
-            case 4:
-                return d9cVar.a("FIREBASE_ML_SDK", new z34("json"), sh5.E);
-            case 5:
-                return d9cVar.a("FIREBASE_ML_SDK", new z34("proto"), ak2.E);
-            case 6:
-                return d9cVar.a("FIREBASE_ML_SDK", new z34("json"), jfe.y);
-            default:
-                return d9cVar.a("FIREBASE_ML_SDK", new z34("proto"), cj7.E);
+    @Override // u44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
+        throw null;
     }
 }

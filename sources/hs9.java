@@ -1,160 +1,111 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import java.io.File;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
+import android.hardware.camera2.CameraDevice;
+import android.os.HandlerThread;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes3.dex */
-public abstract class hs9 extends FrameLayout {
-    public ValueAnimator E;
-    public float F;
-    public final fs9 a;
-    public final File b;
-    public long c;
-    public long d;
-    public final Paint e;
-    public final Paint f;
-    public final ds9 h;
-    public qo0 n;
-    public xb1 r;
-    public float s;
-    public gt9 w;
-    public ValueAnimator x;
-    public boolean y;
+public final class hs9 extends CameraDevice.StateCallback {
+    public final CameraDevice.StateCallback a;
+    public final boolean b;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public final /* synthetic */ is9 f;
 
-    public hs9(Context context) {
-        super(context);
-        this.c = -1L;
-        this.d = -1L;
-        this.e = new Paint(1);
-        Paint paint = new Paint(1);
-        this.f = paint;
-        this.h = new ds9(this, (byte) 0);
-        this.s = 1.0f;
-        this.y = false;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        this.b = zbb.w(wec.t0, "mp4");
-        fs9 fs9Var = new fs9(this, context);
-        this.a = fs9Var;
-        fs9Var.setScaleX(0.0f);
-        fs9Var.setScaleY(0.0f);
-        addView(fs9Var);
-        fs9Var.setDelegate(new es9(this));
-        fs9Var.initTexture();
-        setWillNotDraw(false);
+    public hs9(is9 is9Var, CameraDevice.StateCallback stateCallback, boolean z) {
+        this.f = is9Var;
+        this.a = stateCallback;
+        this.b = z;
+        is9Var.w0++;
     }
 
-    public final void a(boolean z) {
-        xb1 xb1Var = this.r;
-        if (xb1Var != null) {
-            xb1Var.run();
-            this.r = null;
-        }
-        hl.r(this.h);
-        this.a.destroy(true, null);
-        try {
-            this.b.delete();
-        } catch (Exception unused) {
-        }
+    public final void a() {
+        boolean z = this.b;
+        is9 is9Var = this.f;
         if (z) {
-            if (getParent() instanceof ViewGroup) {
-                ((ViewGroup) getParent()).removeView(this);
-                return;
+            if (is9Var.v0 == this) {
+                is9Var.v0 = null;
             }
+        } else if (is9Var.u0 == this) {
+            is9Var.u0 = null;
+        }
+    }
+
+    public final boolean b() {
+        if (this.f.t0) {
+            return false;
+        }
+        boolean z = this.b;
+        is9 is9Var = this.f;
+        return (z ? is9Var.v0 : is9Var.u0) == this;
+    }
+
+    public final void c() {
+        if (this.c) {
             return;
         }
-        ValueAnimator valueAnimator = this.E;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
+        this.c = true;
+        is9 is9Var = this.f;
+        int i = is9Var.w0 - 1;
+        is9Var.w0 = i;
+        HandlerThread handlerThread = is9Var.x0;
+        if (i > 0 || handlerThread == null) {
+            return;
         }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.F, 1.0f);
-        this.E = ofFloat;
-        ofFloat.addUpdateListener(new q79(this, (byte) 6));
-        this.E.addListener(new gs9((Object) this, (byte) 0));
-        this.E.setInterpolator(v43.h);
-        this.E.setDuration(280L);
-        this.E.start();
+        is9Var.x0 = null;
+        is9Var.j.b("camera open results settled after release; quitting thread");
+        handlerThread.quitSafely();
     }
 
-    public final long b() {
-        if (this.c < 0) {
-            return 0L;
+    @Override // android.hardware.camera2.CameraDevice.StateCallback
+    public final void onClosed(CameraDevice cameraDevice) {
+        if (!this.e || this.f.t0) {
+            return;
         }
-        long j = this.d;
-        if (j < 0) {
-            j = System.currentTimeMillis();
-        }
-        return Math.min(59500L, j - this.c);
+        this.a.onClosed(cameraDevice);
     }
 
-    public abstract void c();
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        RectF rectF = hl.P;
-        fs9 fs9Var = this.a;
-        rectF.set(((1.0f - fs9Var.getScaleX()) * (fs9Var.getWidth() / 2.0f)) + fs9Var.getX(), ((1.0f - fs9Var.getScaleY()) * (fs9Var.getHeight() / 2.0f)) + fs9Var.getY(), (fs9Var.getX() + fs9Var.getWidth()) - ((1.0f - fs9Var.getScaleX()) * (fs9Var.getWidth() / 2.0f)), (fs9Var.getY() + fs9Var.getHeight()) - ((1.0f - fs9Var.getScaleY()) * (fs9Var.getHeight() / 2.0f)));
-        float M = hl.M(2.0f);
-        float M2 = hl.M(0.66f);
-        int p1 = xrb.p1(this.s, TLObject.FLAG_29);
-        Paint paint = this.e;
-        paint.setShadowLayer(M, 0.0f, M2, p1);
-        paint.setAlpha((int) (this.s * 255.0f));
-        canvas.drawCircle(rectF.centerX(), rectF.centerY(), Math.min(rectF.width() / 2.0f, rectF.height() / 2.0f) - 1.0f, paint);
-        super.dispatchDraw(canvas);
-        gt9 gt9Var = this.w;
-        if (gt9Var != null && gt9Var.getWidth() > 0 && this.w.getHeight() > 0) {
-            canvas.save();
-            canvas.translate(rectF.left, rectF.top);
-            canvas.scale(rectF.width() / this.w.getWidth(), rectF.height() / this.w.getHeight());
-            float alpha = this.w.getAlpha();
-            this.w.setDraw(true);
-            this.w.setAlpha(1.0f - this.s);
-            this.w.draw(canvas);
-            this.w.setAlpha(alpha);
-            this.w.setDraw(false);
-            canvas.restore();
+    @Override // android.hardware.camera2.CameraDevice.StateCallback
+    public final void onDisconnected(CameraDevice cameraDevice) {
+        boolean b = b();
+        c();
+        if (this.f.t0 || !(this.d || b)) {
+            cameraDevice.close();
+            return;
         }
-        if (this.c > 0) {
-            float i = Utilities.i(b() / 59500.0f, 1.0f, 0.0f);
-            float M3 = hl.M(3.33f);
-            Paint paint2 = this.f;
-            paint2.setStrokeWidth(M3);
-            paint2.setColor(xrb.p1(this.s, -1090519041));
-            paint2.setShadowLayer(hl.M(1.0f), 0.0f, hl.M(0.33f), xrb.p1(this.s, TLObject.FLAG_29));
-            rectF.inset(-hl.M(7.665f), -hl.M(7.665f));
-            canvas.drawArc(rectF, -90.0f, i * 360.0f, false, paint2);
-            if (this.d <= 0) {
-                invalidate();
-            }
-        }
+        a();
+        this.e = true;
+        this.a.onDisconnected(cameraDevice);
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        fs9 fs9Var = this.a;
-        int measuredWidth = ((i3 - i) - fs9Var.getMeasuredWidth()) - hl.M(16.0f);
-        int M = hl.M(72.0f);
-        fs9Var.layout(measuredWidth, M, fs9Var.getMeasuredWidth() + measuredWidth, fs9Var.getMeasuredHeight() + M);
+    @Override // android.hardware.camera2.CameraDevice.StateCallback
+    public final void onError(CameraDevice cameraDevice, int i) {
+        boolean b = b();
+        c();
+        if (!this.f.t0 && (this.d || b)) {
+            a();
+            this.e = true;
+            this.a.onError(cameraDevice, i);
+            return;
+        }
+        this.f.j.b("stale camera error ignored: id=" + cameraDevice.getId() + ", error=" + is9.e(i) + ", warm=" + this.b);
+        cameraDevice.close();
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        int min = (int) (Math.min(size, size2) * 0.43f);
-        this.a.measure(View.MeasureSpec.makeMeasureSpec(min, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(min, TLObject.FLAG_30));
-        setMeasuredDimension(size, size2);
+    @Override // android.hardware.camera2.CameraDevice.StateCallback
+    public final void onOpened(CameraDevice cameraDevice) {
+        boolean b = b();
+        a();
+        c();
+        if (b) {
+            this.d = true;
+            this.e = true;
+            this.f.r0.add(cameraDevice);
+            this.a.onOpened(cameraDevice);
+            return;
+        }
+        this.f.j.b("stale camera open closed: id=" + cameraDevice.getId() + ", warm=" + this.b + ", released=" + this.f.t0);
+        cameraDevice.close();
     }
 }

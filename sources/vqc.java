@@ -1,46 +1,41 @@
 // default package
 
-import android.animation.ValueAnimator;
+import java.util.ArrayList;
+import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class vqc implements ValueAnimator.AnimatorUpdateListener {
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class vqc implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ wqc b;
+    public final /* synthetic */ VoIPService b;
+    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ ArrayList d;
+    public final /* synthetic */ ArrayList e;
+    public final /* synthetic */ String f;
 
-    public /* synthetic */ vqc(wqc wqcVar, byte b) {
+    public /* synthetic */ vqc(VoIPService voIPService, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, String str, byte b) {
         this.a = b;
-        this.b = wqcVar;
+        this.b = voIPService;
+        this.c = arrayList;
+        this.d = arrayList2;
+        this.e = arrayList3;
+        this.f = str;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        wqc wqcVar = this.b;
+        String str = this.f;
+        ArrayList arrayList = this.e;
+        ArrayList arrayList2 = this.d;
+        ArrayList arrayList3 = this.c;
+        VoIPService voIPService = this.b;
         switch (b) {
             case 0:
-                int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                wqcVar.d = intValue;
-                wqcVar.e = intValue;
-                wqcVar.f = intValue;
-                wqcVar.h = intValue;
-                wqcVar.n = intValue;
-                wqcVar.invalidate();
+                voIPService.lambda$startConferenceGroupCall$50(arrayList3, arrayList2, arrayList, str);
                 break;
             default:
-                wqcVar.getClass();
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                wqcVar.d = hl.V1(floatValue, wqcVar.G, hl.M(56.0f));
-                wqcVar.e = hl.V1(floatValue, wqcVar.G, hl.M(36.0f));
-                wqcVar.f = hl.V1(floatValue, wqcVar.G, hl.M(60.0f));
-                wqcVar.h = hl.V1(floatValue, wqcVar.G, hl.M(36.0f));
-                wqcVar.n = hl.V1(floatValue, wqcVar.G, hl.M(64.0f));
-                wqcVar.r = hl.V1(floatValue, 0, hl.M(50.0f));
-                wqcVar.s = hl.V1(floatValue, 0, hl.M(20.0f));
-                wqcVar.w = hl.V1(floatValue, 0, 0);
-                wqcVar.x = hl.V1(floatValue, 0, hl.M(-20.0f));
-                wqcVar.y = hl.V1(floatValue, 0, hl.M(-40.0f));
-                wqcVar.invalidate();
+                voIPService.lambda$startConferenceGroupCall$42(arrayList3, arrayList2, arrayList, str);
                 break;
         }
     }

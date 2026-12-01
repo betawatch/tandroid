@@ -1,494 +1,203 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.app.Activity;
-import android.content.Intent;
-import android.content.SharedPreferences;
-import android.graphics.Bitmap;
-import android.graphics.Point;
-import android.graphics.PorterDuff;
-import android.graphics.RectF;
-import android.graphics.drawable.BitmapDrawable;
-import android.util.Property;
-import android.view.ScaleGestureDetector;
+import android.content.Context;
+import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewConfiguration;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
-import j$.util.Objects;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.LaunchActivity;
+import java.util.Locale;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class wh8 {
-    public final th8 a;
-    public final rc3 b;
-    public byte c = 0;
-    public byte d = 0;
-    public zm4 e;
-    public boolean f;
-    public boolean g;
-    public boolean h;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class wh8 extends FrameLayout {
+    public float a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public int e;
+    public int f;
+    public int h;
+    public final wm4 n;
+    public final tua r;
+    public final /* synthetic */ PhotoViewer s;
 
-    public wh8(rc3 rc3Var, th8 th8Var) {
-        this.b = rc3Var;
-        this.a = th8Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wh8(Context context, PhotoViewer photoViewer) {
+        super(context);
+        this.s = photoViewer;
+        this.a = 1.0f;
+        this.c = true;
+        wm4 wm4Var = new wm4(0.0f);
+        this.n = wm4Var;
+        tua tuaVar = new tua(wm4Var);
+        tuaVar.m = pp1.j(0.0f, 750.0f, 1.0f);
+        tuaVar.b(new s10(this, (byte) 12));
+        this.r = tuaVar;
+        setWillNotDraw(false);
     }
 
-    public final void a(ngc ngcVar) {
-        zm4 zm4Var;
-        if (this.c != 1 || (zm4Var = this.e) == null) {
-            return;
-        }
-        this.e = null;
-        this.c = (byte) 0;
-        zm4Var.N = true;
-        zm4Var.d();
-        hl.e3(new vf4(zm4Var, ngcVar, (byte) 8), 100L);
-        this.b.d();
-    }
-
-    public final void b() {
-        c(true, false);
-    }
-
-    public final void c(boolean z, boolean z2) {
-        byte b = this.c;
-        if (b == 3) {
-            return;
-        }
-        this.c = (byte) 3;
-        this.f = z2;
-        zm4 zm4Var = this.e;
-        rc3 rc3Var = this.b;
-        th8 th8Var = this.a;
-        if (zm4Var == null) {
-            th8Var.e0();
-            rc3Var.j(this, b);
-            return;
-        }
-        this.e = null;
-        boolean z3 = z && b == 1;
-        Objects.requireNonNull(th8Var);
-        a68 a68Var = new a68(th8Var, (byte) 26);
-        if (!zm4Var.N) {
-            zm4Var.N = true;
-            zm4Var.d();
-            pta ptaVar = zm4Var.G;
-            if (ptaVar != null) {
-                ptaVar.d();
-                zm4Var.H.d();
+    public final void a(float f) {
+        PhotoViewer photoViewer = this.s;
+        photoViewer.o3.setAlpha(f);
+        photoViewer.p3.setAlpha(f);
+        if (!this.b) {
+            if (this.c) {
+                setTranslationY((1.0f - f) * gl.O(24.0f));
             }
-            if (z3 && zm4Var.h) {
-                AnimatorSet animatorSet = new AnimatorSet();
-                animatorSet.setDuration(250L);
-                animatorSet.setInterpolator(v43.f);
-                animatorSet.playTogether(ObjectAnimator.ofFloat(zm4Var.j, (Property<ym4, Float>) View.ALPHA, 0.0f), ObjectAnimator.ofFloat(zm4Var.j, (Property<ym4, Float>) View.SCALE_X, 0.1f), ObjectAnimator.ofFloat(zm4Var.j, (Property<ym4, Float>) View.SCALE_Y, 0.1f));
-                animatorSet.addListener(new v5(zm4Var, a68Var, (byte) 21));
-                animatorSet.start();
+            photoViewer.r3.setAlpha(f);
+            return;
+        }
+        photoViewer.o3.setPivotX(r3.getWidth());
+        photoViewer.o3.setPivotY(r3.getHeight());
+        float f2 = 1.0f - f;
+        float f3 = 1.0f - (0.1f * f2);
+        photoViewer.o3.setScaleX(f3);
+        photoViewer.o3.setScaleY(f3);
+        wkc wkcVar = photoViewer.q3;
+        if (wkcVar.y != f2) {
+            wkcVar.y = f2;
+            wkcVar.v.invalidate();
+        }
+    }
+
+    public final void b(float f) {
+        if (this.a != f) {
+            this.a = f;
+            a(f);
+        }
+    }
+
+    public final void c(boolean z) {
+        if (this.b != z) {
+            this.b = z;
+            PhotoViewer photoViewer = this.s;
+            if (z) {
+                setTranslationY(0.0f);
+                photoViewer.r3.setAlpha(1.0f);
             } else {
-                zm4Var.f(a68Var);
+                photoViewer.o3.setScaleX(1.0f);
+                photoViewer.o3.setScaleY(1.0f);
+                wkc wkcVar = photoViewer.q3;
+                if (wkcVar.y != 0.0f) {
+                    wkcVar.y = 0.0f;
+                    wkcVar.v.invalidate();
+                }
+            }
+            a(this.a);
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.n.a = 0.0f;
+        this.h = 0;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        PhotoViewer photoViewer = this.s;
+        float S = photoViewer.G2 != null ? r1.S() / photoViewer.G2.U() : 0.0f;
+        if (photoViewer.W2) {
+            photoViewer.q3.h(false, S);
+        }
+        photoViewer.Y7.setProgress(S);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        Locale locale;
+        String format;
+        this.d = true;
+        PhotoViewer photoViewer = this.s;
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) photoViewer.o3.getLayoutParams();
+        int i4 = this.e;
+        int i5 = this.f;
+        ImageView imageView = photoViewer.p3;
+        if (i4 > i5) {
+            if (imageView.getVisibility() != 0) {
+                photoViewer.p3.setVisibility(0);
+            }
+            i3 = gl.M(48.0f);
+            layoutParams.rightMargin = gl.M(47.0f);
+        } else {
+            if (imageView.getVisibility() != 4) {
+                photoViewer.p3.setVisibility(4);
+            }
+            layoutParams.rightMargin = gl.M(12.0f);
+            i3 = 0;
+        }
+        this.d = false;
+        super.onMeasure(i, i2);
+        okc okcVar = photoViewer.G2;
+        long j = 0;
+        if (okcVar != null) {
+            long U = okcVar.U();
+            if (U != -9223372036854775807L) {
+                j = U;
+            }
+        } else {
+            zg8 zg8Var = photoViewer.g0;
+            if (zg8Var != null && zg8Var.y) {
+                j = zg8Var.getVideoDuration();
             }
         }
-        rc3Var.j(this, b);
-    }
-
-    public final Bitmap d() {
-        Bitmap bitmap;
-        zm4 zm4Var = this.e;
-        if (zm4Var == null) {
-            return null;
+        long j2 = j / 1000;
+        long j3 = j2 / 60;
+        if (j3 > 60) {
+            locale = Locale.ROOT;
+            format = String.format(locale, "%02d:%02d:%02d", Long.valueOf(j3 / 60), Long.valueOf(j3 % 60), Long.valueOf(j2 % 60));
+        } else {
+            locale = Locale.ROOT;
+            format = String.format(locale, "%02d:%02d", Long.valueOf(j3), Long.valueOf(j2 % 60));
         }
-        try {
-            ImageView imageView = zm4Var.n;
-            if (imageView != null && imageView.getVisibility() == 0 && (zm4Var.n.getDrawable() instanceof BitmapDrawable) && (bitmap = ((BitmapDrawable) zm4Var.n.getDrawable()).getBitmap()) != null && !bitmap.isRecycled()) {
-                return bitmap.copy(bitmap.getConfig() != null ? bitmap.getConfig() : Bitmap.Config.ARGB_8888, false);
+        int ceil = (int) Math.ceil(photoViewer.o3.getPaint().measureText(String.format(locale, "%1$s / %1$s", format)));
+        tua tuaVar = this.r;
+        tuaVar.d();
+        int i6 = this.h;
+        wm4 wm4Var = this.n;
+        if (i6 != 0) {
+            float f = ceil;
+            if (wm4Var.a != f) {
+                tuaVar.m.i = f;
+                tuaVar.h();
+                this.h = ceil;
             }
-            xh8 xh8Var = zm4Var.l;
-            if (xh8Var == null || !xh8Var.isAvailable()) {
-                return null;
-            }
-            return zm4Var.l.getBitmap();
-        } catch (Throwable th) {
-            ed4.g(th, true);
-            return null;
         }
-    }
-
-    public final void e() {
-        zm4 zm4Var = this.e;
-        if (zm4Var != null) {
-            zm4Var.l();
+        wkc wkcVar = photoViewer.q3;
+        int measuredWidth = ((getMeasuredWidth() - gl.M(16.0f)) - ceil) - i3;
+        int measuredHeight = getMeasuredHeight();
+        wkcVar.h = measuredWidth;
+        wkcVar.i = measuredHeight;
+        View view = wkcVar.v;
+        if (view != null) {
+            view.invalidate();
         }
-        this.b.d();
+        wm4Var.a = ceil;
+        this.h = ceil;
     }
 
-    public final boolean f() {
-        return this.c != 3;
-    }
-
-    public final boolean g() {
-        if (this.e == null) {
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (this.a < 1.0f) {
             return false;
         }
-        byte b = this.c;
-        return b == 1 || (b == 2 && this.d == 1);
+        PhotoViewer photoViewer = this.s;
+        if (photoViewer.q3.e(motionEvent.getX() - gl.M(2.0f), motionEvent.getY(), motionEvent.getAction())) {
+            getParent().requestDisallowInterceptTouchEvent(true);
+            photoViewer.r3.invalidate();
+        }
+        return true;
     }
 
-    public final void h() {
-        byte b = this.c;
-        if (b == 3) {
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.d) {
             return;
         }
-        if (b != 0) {
-            b();
-        } else {
-            this.c = (byte) 3;
-            this.b.j(this, 0);
-        }
-    }
-
-    public final xh8 i(Activity activity, Bitmap bitmap, boolean z) {
-        rc3 rc3Var;
-        float f;
-        int i;
-        byte b;
-        if (this.c != 0) {
-            p4d.g(this.c, "startFloating in state ");
-            return null;
-        }
-        rc3 rc3Var2 = this.b;
-        ArrayList arrayList = (ArrayList) rc3Var2.c;
-        final byte b2 = 1;
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            wh8 wh8Var = (wh8) arrayList.get(size);
-            if (wh8Var != this && wh8Var.g() && wh8Var.a.R() == this.a.R()) {
-                wh8Var.b();
-            }
-        }
-        final zm4 zm4Var = new zm4(this, activity);
-        this.e = zm4Var;
-        RectF rectF = new RectF();
-        th8 th8Var = zm4Var.b;
-        boolean z2 = zm4Var.d;
-        if (z2) {
-            float M = hl.M(126.0f);
-            SharedPreferences sharedPreferences = (SharedPreferences) zh4.K(true).b;
-            float f2 = sharedPreferences.getFloat("x", -1.0f);
-            float f3 = sharedPreferences.getFloat("y", -1.0f);
-            float p = f2 != -1.0f ? zm4.p(f2, M) : (hl.q.x - M) - zm4.n();
-            float e = (f3 != -1.0f ? zm4.e(f3, M) : zm4.e(zm4.n() + a.getCurrentActionBarHeight(), M)) + hl.m;
-            rectF.set(p, e, p + M, M + e);
-            zm4Var.D = 1.0f;
-            zm4Var.C = 1.0f;
-        } else {
-            zm4.k(rectF, th8Var.T(), th8Var.o0());
-            zm4Var.C = ((SharedPreferences) zh4.K(z2).b).getFloat("scale_factor", 1.0f);
-            Point point = hl.q;
-            zm4Var.D = (Math.min(point.x, point.y) - (zm4.n() * 2.0f)) / zm4Var.i();
-        }
-        zm4Var.A = (int) rectF.width();
-        zm4Var.B = (int) rectF.height();
-        zm4Var.E = rectF.left;
-        zm4Var.F = rectF.top - hl.m;
-        int T = th8Var.T();
-        int o0 = th8Var.o0();
-        float f4 = ((T <= 0 || o0 <= 0) ? 0.5625f : ((float) o0) / ((float) T)) < 1.0f ? 0.6f : 0.45f;
-        qic qicVar = zm4Var.I;
-        qicVar.q = f4;
-        qicVar.a();
-        pta ptaVar = new pta(zm4Var, zm4.W);
-        qta qtaVar = new qta();
-        qtaVar.a(0.75f);
-        qtaVar.b(650.0f);
-        ptaVar.m = qtaVar;
-        final byte b3 = 0;
-        ptaVar.a(new dt3() { // from class: pm4
-            @Override // dt3
-            public final void a(pta ptaVar2, boolean z3, float f5, float f6) {
-                byte b4 = b3;
-                zm4 zm4Var2 = zm4Var;
-                switch (b4) {
-                    case 0:
-                        ((SharedPreferences) zh4.K(zm4Var2.d).b).edit().putFloat("x", f5).apply();
-                        zm4Var2.a.b.d();
-                        break;
-                    default:
-                        ((SharedPreferences) zh4.K(zm4Var2.d).b).edit().putFloat("y", f5).apply();
-                        zm4Var2.a.b.d();
-                        break;
-                }
-            }
-        });
-        zm4Var.G = ptaVar;
-        pta ptaVar2 = new pta(zm4Var, zm4.X);
-        qta qtaVar2 = new qta();
-        qtaVar2.a(0.75f);
-        qtaVar2.b(650.0f);
-        ptaVar2.m = qtaVar2;
-        ptaVar2.a(new dt3() { // from class: pm4
-            @Override // dt3
-            public final void a(pta ptaVar22, boolean z3, float f5, float f6) {
-                byte b4 = b2;
-                zm4 zm4Var2 = zm4Var;
-                switch (b4) {
-                    case 0:
-                        ((SharedPreferences) zh4.K(zm4Var2.d).b).edit().putFloat("x", f5).apply();
-                        zm4Var2.a.b.d();
-                        break;
-                    default:
-                        ((SharedPreferences) zh4.K(zm4Var2.d).b).edit().putFloat("y", f5).apply();
-                        zm4Var2.a.b.d();
-                        break;
-                }
-            }
-        });
-        zm4Var.H = ptaVar2;
-        Activity activity2 = zm4Var.c;
-        int scaledTouchSlop = ViewConfiguration.get(activity2).getScaledTouchSlop();
-        ScaleGestureDetector scaleGestureDetector = new ScaleGestureDetector(activity2, new x33(zm4Var, b2));
-        zm4Var.s = scaleGestureDetector;
-        scaleGestureDetector.setQuickScaleEnabled(false);
-        zm4Var.s.setStylusScaleEnabled(false);
-        zm4Var.t = new yj3(activity2, new vm4(zm4Var, scaledTouchSlop));
-        zm4Var.k = new rm4(zm4Var, activity2, b2);
-        ym4 ym4Var = new ym4(zm4Var, activity2);
-        zm4Var.j = ym4Var;
-        ym4Var.addView(zm4Var.k, rwe.c(-1.0f, -1));
-        rm4 rm4Var = zm4Var.k;
-        if (z2) {
-            rm4Var.setOutlineProvider(xlc.a);
-        } else {
-            float M2 = hl.M(10.0f);
-            yi yiVar = xlc.a;
-            rm4Var.setOutlineProvider(new vlc(0, M2));
-            vsb.h(xrb.Xg, null, zm4Var.k);
-        }
-        zm4Var.k.setClipToOutline(true);
-        ImageView imageView = new ImageView(activity2);
-        zm4Var.n = imageView;
-        imageView.setScaleType(ImageView.ScaleType.FIT_XY);
-        zm4Var.n.setVisibility(8);
-        zm4Var.k.addView(zm4Var.n, rwe.c(-1.0f, -1));
-        byte b4 = 3;
-        if (z2) {
-            wm4 wm4Var = new wm4(zm4Var, activity2);
-            zm4Var.r = wm4Var;
-            zm4Var.k.addView(wm4Var, rwe.c(-1.0f, -1));
-            rc3Var = rc3Var2;
-            f = -1.0f;
-            i = -1;
-        } else {
-            qicVar.n = new h44(zm4Var, b4);
-            zm4Var.o = new rm4(zm4Var, activity2, b3);
-            rm4 rm4Var2 = zm4Var.o;
-            Objects.requireNonNull(rm4Var2);
-            zm4Var.J = new u2a(new qm4(rm4Var2, b3), true);
-            zm4Var.o.setWillNotDraw(false);
-            zm4Var.o.setAlpha(0.0f);
-            View view = new View(activity2);
-            view.setBackgroundColor(1275068416);
-            zm4Var.o.addView(view, rwe.c(-1.0f, -1));
-            int M3 = hl.M(8.0f);
-            ImageView imageView2 = new ImageView(activity2);
-            imageView2.setImageResource(R.drawable.pip_video_close);
-            int i2 = xrb.Yg;
-            PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-            vsb.s(imageView2, i2, null, mode);
-            int i3 = xrb.i6;
-            rc3Var = rc3Var2;
-            hf0 f0 = xrb.f0(xrb.w0(null, i3, false), 1, -1);
-            rsb M4 = vsb.M(i3);
-            imageView2.setBackground(f0);
-            vsb.j(imageView2, f0, null, M4, null);
-            imageView2.setPadding(M3, M3, M3, M3);
-            imageView2.setOnClickListener(new View.OnClickListener() { // from class: nm4
-                @Override // android.view.View.OnClickListener
-                public final void onClick(View view2) {
-                    LaunchActivity launchActivity;
-                    byte b5 = b3;
-                    zm4 zm4Var2 = zm4Var;
-                    switch (b5) {
-                        case 0:
-                            zm4Var2.a.c(true, true);
-                            break;
-                        case 1:
-                            wh8 wh8Var2 = zm4Var2.a;
-                            if (wh8Var2.c == 1) {
-                                rc3 rc3Var3 = wh8Var2.b;
-                                a68 a68Var = new a68(wh8Var2, (byte) 27);
-                                if (rc3Var3.b && (launchActivity = (LaunchActivity) rc3Var3.f) != null && !hl.G1(launchActivity)) {
-                                    a68Var.run();
-                                    break;
-                                } else {
-                                    ((ArrayList) rc3Var3.d).add(a68Var);
-                                    if (((LaunchActivity) rc3Var3.f) != null && !rc3Var3.a) {
-                                        try {
-                                            Intent intent = new Intent(org.telegram.messenger.a.b, ((LaunchActivity) rc3Var3.f).getClass());
-                                            intent.addFlags(TLObject.FLAG_28);
-                                            org.telegram.messenger.a.b.startActivity(intent);
-                                            break;
-                                        } catch (Exception e2) {
-                                            ed4.g(e2, true);
-                                            return;
-                                        }
-                                    }
-                                }
-                            }
-                            break;
-                        default:
-                            zm4Var2.r();
-                            break;
-                    }
-                }
-            });
-            zm4Var.o.addView(imageView2, rwe.d(38, 38.0f, 5, 0.0f, 4.0f, 4.0f, 0.0f));
-            ImageView imageView3 = new ImageView(activity2);
-            imageView3.setImageResource(R.drawable.pip_video_expand);
-            vsb.s(imageView3, i2, null, mode);
-            final byte b5 = 1;
-            hf0 f02 = xrb.f0(xrb.w0(null, i3, false), 1, -1);
-            rsb M5 = vsb.M(i3);
-            imageView3.setBackground(f02);
-            vsb.j(imageView3, f02, null, M5, null);
-            imageView3.setPadding(M3, M3, M3, M3);
-            imageView3.setOnClickListener(new View.OnClickListener() { // from class: nm4
-                @Override // android.view.View.OnClickListener
-                public final void onClick(View view2) {
-                    LaunchActivity launchActivity;
-                    byte b52 = b5;
-                    zm4 zm4Var2 = zm4Var;
-                    switch (b52) {
-                        case 0:
-                            zm4Var2.a.c(true, true);
-                            break;
-                        case 1:
-                            wh8 wh8Var2 = zm4Var2.a;
-                            if (wh8Var2.c == 1) {
-                                rc3 rc3Var3 = wh8Var2.b;
-                                a68 a68Var = new a68(wh8Var2, (byte) 27);
-                                if (rc3Var3.b && (launchActivity = (LaunchActivity) rc3Var3.f) != null && !hl.G1(launchActivity)) {
-                                    a68Var.run();
-                                    break;
-                                } else {
-                                    ((ArrayList) rc3Var3.d).add(a68Var);
-                                    if (((LaunchActivity) rc3Var3.f) != null && !rc3Var3.a) {
-                                        try {
-                                            Intent intent = new Intent(org.telegram.messenger.a.b, ((LaunchActivity) rc3Var3.f).getClass());
-                                            intent.addFlags(TLObject.FLAG_28);
-                                            org.telegram.messenger.a.b.startActivity(intent);
-                                            break;
-                                        } catch (Exception e2) {
-                                            ed4.g(e2, true);
-                                            return;
-                                        }
-                                    }
-                                }
-                            }
-                            break;
-                        default:
-                            zm4Var2.r();
-                            break;
-                    }
-                }
-            });
-            zm4Var.o.addView(imageView3, rwe.d(38, 38.0f, 5, 0.0f, 4.0f, 48.0f, 0.0f));
-            ImageView imageView4 = new ImageView(activity2);
-            zm4Var.p = imageView4;
-            vsb.s(imageView4, i2, null, mode);
-            vsb.R(zm4Var.p, xrb.f0(xrb.w0(null, i3, false), 1, -1), null, vsb.M(i3), null);
-            final byte b6 = 2;
-            zm4Var.p.setOnClickListener(new View.OnClickListener() { // from class: nm4
-                @Override // android.view.View.OnClickListener
-                public final void onClick(View view2) {
-                    LaunchActivity launchActivity;
-                    byte b52 = b6;
-                    zm4 zm4Var2 = zm4Var;
-                    switch (b52) {
-                        case 0:
-                            zm4Var2.a.c(true, true);
-                            break;
-                        case 1:
-                            wh8 wh8Var2 = zm4Var2.a;
-                            if (wh8Var2.c == 1) {
-                                rc3 rc3Var3 = wh8Var2.b;
-                                a68 a68Var = new a68(wh8Var2, (byte) 27);
-                                if (rc3Var3.b && (launchActivity = (LaunchActivity) rc3Var3.f) != null && !hl.G1(launchActivity)) {
-                                    a68Var.run();
-                                    break;
-                                } else {
-                                    ((ArrayList) rc3Var3.d).add(a68Var);
-                                    if (((LaunchActivity) rc3Var3.f) != null && !rc3Var3.a) {
-                                        try {
-                                            Intent intent = new Intent(org.telegram.messenger.a.b, ((LaunchActivity) rc3Var3.f).getClass());
-                                            intent.addFlags(TLObject.FLAG_28);
-                                            org.telegram.messenger.a.b.startActivity(intent);
-                                            break;
-                                        } catch (Exception e2) {
-                                            ed4.g(e2, true);
-                                            return;
-                                        }
-                                    }
-                                }
-                            }
-                            break;
-                        default:
-                            zm4Var2.r();
-                            break;
-                    }
-                }
-            });
-            zm4Var.p.setVisibility(th8Var.z0() ? 0 : 8);
-            zm4Var.o.addView(zm4Var.p, rwe.e(38, 38, 17));
-            xm4 xm4Var = new xm4(zm4Var, activity2);
-            zm4Var.q = xm4Var;
-            xm4Var.setVisibility(th8Var.z0() ? 0 : 8);
-            f = -1.0f;
-            i = -1;
-            zm4Var.o.addView(zm4Var.q, rwe.c(-1.0f, -1));
-            zm4Var.k.addView(zm4Var.o, rwe.c(-1.0f, -1));
-        }
-        View O = th8Var.O();
-        zm4Var.m = O;
-        if (O != null) {
-            hl.C2(O);
-            zm4Var.k.addView(zm4Var.m, 0, rwe.c(f, i));
-        } else {
-            xh8 xh8Var = new xh8(activity2);
-            zm4Var.l = xh8Var;
-            if (z2) {
-                xh8Var.setScaleX(1.0166667f);
-                zm4Var.l.setScaleY(1.0166667f);
-            }
-            zm4Var.k.addView(zm4Var.l, 0, rwe.c(-1.0f, -1));
-        }
-        if (bitmap != null && zm4Var.l != null) {
-            zm4Var.n.setImageBitmap(bitmap);
-            zm4Var.n.setVisibility(0);
-            zm4Var.l.setFirstFrameCallback(new om4(zm4Var, (byte) 3));
-        }
-        zm4Var.a();
-        if (z) {
-            zm4Var.j.setAlpha(0.0f);
-            zm4Var.j.setScaleX(0.1f);
-            zm4Var.j.setScaleY(0.1f);
-            AnimatorSet animatorSet = new AnimatorSet();
-            animatorSet.setDuration(250L);
-            animatorSet.setInterpolator(v43.f);
-            b = 1;
-            animatorSet.playTogether(ObjectAnimator.ofFloat(zm4Var.j, (Property<ym4, Float>) View.ALPHA, 1.0f), ObjectAnimator.ofFloat(zm4Var.j, (Property<ym4, Float>) View.SCALE_X, 1.0f), ObjectAnimator.ofFloat(zm4Var.j, (Property<ym4, Float>) View.SCALE_Y, 1.0f));
-            animatorSet.start();
-        } else {
-            b = 1;
-        }
-        zm4Var.l();
-        xh8 xh8Var2 = zm4Var.l;
-        this.c = b;
-        rc3Var.d();
-        return xh8Var2;
+        super.requestLayout();
     }
 }

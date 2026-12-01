@@ -1,43 +1,49 @@
 // default package
 
-import android.os.Looper;
-import android.util.SparseArray;
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
-import java.util.concurrent.atomic.AtomicInteger;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class kqd implements OnCompleteListener, Runnable {
-    public static final qc9 d = new qc9(Looper.getMainLooper());
-    public static final SparseArray e = new SparseArray(2);
-    public static final AtomicInteger f = new AtomicInteger();
-    public int a;
-    public nwd b;
-    public Task c;
+public final class kqd implements qsd {
+    public final short a;
 
-    public final void a() {
-        if (this.c == null || this.b == null) {
-            return;
-        }
-        e.delete(this.a);
-        d.removeCallbacks(this);
-        nwd nwdVar = this.b;
-        if (nwdVar != null) {
-            Task task = this.c;
-            int i = nwd.d;
-            nwdVar.a(task);
-        }
+    /* JADX WARN: Multi-variable type inference failed */
+    public kqd(int i) {
+        this.a = i;
     }
 
-    @Override // com.google.android.gms.tasks.OnCompleteListener
-    public final void onComplete(Task task) {
-        this.c = task;
-        a();
+    @Override // java.lang.annotation.Annotation
+    public final Class annotationType() {
+        return qsd.class;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        e.delete(this.a);
+    @Override // java.lang.annotation.Annotation
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof qsd)) {
+            return false;
+        }
+        qsd qsdVar = (qsd) obj;
+        return this.a == qsdVar.zza() && jsd.a.equals(qsdVar.zzb());
+    }
+
+    @Override // java.lang.annotation.Annotation
+    public final int hashCode() {
+        return (this.a ^ 14552422) + (jsd.a.hashCode() ^ 2041407134);
+    }
+
+    @Override // java.lang.annotation.Annotation
+    public final String toString() {
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + jsd.a + ')';
+    }
+
+    @Override // qsd
+    public final int zza() {
+        return this.a;
+    }
+
+    @Override // qsd
+    public final jsd zzb() {
+        return jsd.a;
     }
 }

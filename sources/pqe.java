@@ -1,379 +1,242 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import java.io.ByteArrayInputStream;
+import java.io.Closeable;
+import java.io.EOFException;
+import java.util.ArrayDeque;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public enum pqe implements fhd {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(0),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF3(3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF4(4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF5(11),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF6(12),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF7(13),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF9(14),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF11(21),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF13(22),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF14(23),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF8(24),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF10(lq7.W1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(lq7.X1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(lq7.Y1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF12(lq7.Z1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(lq7.g2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(lq7.h2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(lq7.i2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(lq7.j2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(lq7.k2),
-    b(lq7.q2),
-    c(lq7.r2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(lq7.t2),
-    d(lq7.s2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF306(lq7.A2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF319(lq7.B2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF332(lq7.C2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF345(lq7.D2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF358(lq7.E2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF371(lq7.P3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF384(lq7.Q3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF397(lq7.R3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF410(lq7.S3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF423(lq7.T3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF436(lq7.U2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF449(lq7.V2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF462(lq7.W2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF475(lq7.X2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF488(lq7.h5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF501(lq7.i5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF514(lq7.j5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF527(lq7.k5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF540(lq7.l5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF553(lq7.r5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF566(lq7.s5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF579(lq7.t5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF592(lq7.u5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF605(lq7.v5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF618(lq7.B5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF631(lq7.C5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF644(lq7.D5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF657(lq7.E5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF670(lq7.L5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF683(lq7.M5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF696(lq7.N5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF709(lq7.O5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF722(lq7.V5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF735(lq7.W5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF748(lq7.X5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF761(354),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF774(31),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF787(32),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF800(33),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF813(41),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF826(42),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF839(43),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF852(51),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF865(52),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF878(53),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF891(61),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF904(62),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF917(63),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF930(71),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF943(72),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF956(73),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF969(81),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF982(82),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF995(83),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1008(91),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1021(92),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1034(93),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1047(lq7.v1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1060(lq7.w1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1073(lq7.x1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1086(121),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1099(lq7.F1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1112(lq7.G1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1125(lq7.O1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1138(lq7.P1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1151(lq7.Q1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1164(lq7.m1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1177(lq7.n1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1190(lq7.o1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1203(lq7.p1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1216(lq7.K2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1229(lq7.L2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1242(lq7.M2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1255(lq7.N2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1268(100),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1281(101),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1294(lq7.Z3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1307(lq7.a4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1320(lq7.i4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1333(lq7.j4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1346(lq7.d3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1359(lq7.e3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1372(lq7.f3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1385(203),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1398(lq7.h3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1411(lq7.i3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1424(lq7.j3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1437(lq7.k3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1450(lq7.l3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1463(lq7.m3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1476(210),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1489(lq7.n3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1502(lq7.o3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1515(lq7.t4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1528(lq7.u4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1541(lq7.v4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1554(lq7.D4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1567(lq7.N4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1580(lq7.O4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1593(lq7.P4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1606(lq7.X4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1619(lq7.Y4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1632(361),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1645(371),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1658(381),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1671(391),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1684(401),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1697(402),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1710(403),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1723(404),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1736(405),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1749(411),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1762(412),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1775(413),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1788(414),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1801(415),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1814(421),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1827(422),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1840(423),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1853(424),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1866(441),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1879(461),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1892(462),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1905(463),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1918(464),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1931(431),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1944(432),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1957(442),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1970(443),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1983(471),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1996(472),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2009(473),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2022(474),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2035(475),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2048(451),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2061(452),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2074(453),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2087(454),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2100(481),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2113(482),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2126(483),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2139(484),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2152(491),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2165(492),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2178(501),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2191(502),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2204(503),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2217(504),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2230(511),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2243(512),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2256(513),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2269(514),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2282(521),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2295(522),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2308(523),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2321(524);
+public final class pqe implements Closeable {
+    public final ByteArrayInputStream a;
+    public ajc b;
+    public final byte[] c = new byte[8];
+    public final jge d;
 
-    public final short a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    pqe(int i) {
-        this.a = i;
+    public pqe(ByteArrayInputStream byteArrayInputStream) {
+        jge jgeVar = new jge();
+        jgeVar.a = new ArrayDeque(16);
+        this.d = jgeVar;
+        this.a = byteArrayInputStream;
     }
 
-    @Override // fhd
-    public final int zza() {
-        return this.a;
+    public final long a() {
+        h(Byte.MIN_VALUE);
+        g();
+        long f = f();
+        if (f < 0) {
+            kic.f("the maximum supported array length is 9223372036854775807");
+            return 0L;
+        }
+        if (f > 0) {
+            ((ArrayDeque) this.d.a).push(Long.valueOf(f));
+        }
+        return f;
+    }
+
+    public final long b() {
+        boolean z;
+        d();
+        byte b = this.b.a;
+        if (b == 0) {
+            z = true;
+        } else {
+            if (b != 32) {
+                qmb.g(mm9.j((b >> 5) & 7, "expected major type 0 or 1 but found "));
+                return 0L;
+            }
+            z = false;
+        }
+        long f = f();
+        if (f >= 0) {
+            return z ? f : ~f;
+        }
+        kic.f("the maximum supported unsigned/negative integer is 9223372036854775807");
+        return 0L;
+    }
+
+    public final long c() {
+        h((byte) -96);
+        g();
+        long f = f();
+        if (f < 0 || f > 4611686018427387903L) {
+            kic.f("the maximum supported map length is 4611686018427387903L");
+            return 0L;
+        }
+        if (f > 0) {
+            ((ArrayDeque) this.d.a).push(Long.valueOf(f << 1));
+        }
+        return f;
+    }
+
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
+        this.a.close();
+        this.d.a();
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:52:0x008d, code lost:
+    
+        if (r2 != (-2)) goto L42;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final ajc d() {
+        jge jgeVar = this.d;
+        ArrayDeque arrayDeque = (ArrayDeque) jgeVar.a;
+        if (this.b == null) {
+            int read = this.a.read();
+            if (read == -1) {
+                jgeVar.a();
+                return null;
+            }
+            ajc ajcVar = new ajc(read);
+            this.b = ajcVar;
+            long j = -2;
+            byte b = ajcVar.a;
+            if (b != Byte.MIN_VALUE && b != -96 && b != -64) {
+                if (b != -32) {
+                    if (b != 0 && b != 32) {
+                        if (b == 64) {
+                            jgeVar.b(-1L);
+                        } else {
+                            if (b != 96) {
+                                qmb.g(mm9.j((b >> 5) & 7, "invalid major type: "));
+                                return null;
+                            }
+                            jgeVar.b(-2L);
+                        }
+                        long d = jgeVar.d();
+                        if (d == 1) {
+                            arrayDeque.pop();
+                        } else if (d > 1) {
+                            arrayDeque.pop();
+                            arrayDeque.push(Long.valueOf(d - 1));
+                        } else if (d == -4) {
+                            arrayDeque.pop();
+                            arrayDeque.push(-5L);
+                        } else if (d == -5) {
+                            arrayDeque.pop();
+                            arrayDeque.push(-4L);
+                        }
+                    }
+                } else if (ajcVar.b == 31) {
+                    long d2 = jgeVar.d();
+                    if (d2 >= 0) {
+                        et3.d(sw6.n(d2, "expected indefinite length scope but found "));
+                        return null;
+                    }
+                    if (d2 == -5) {
+                        et3.d("expected a value for dangling key in indefinite-length map");
+                        return null;
+                    }
+                    arrayDeque.pop();
+                }
+            }
+            long d3 = jgeVar.d();
+            if (d3 == -1) {
+                j = d3;
+            }
+            et3.d(sw6.n(j, "expected non-string scope but found "));
+            return null;
+        }
+        return this.b;
+    }
+
+    public final boolean e() {
+        h((byte) -32);
+        if (this.b.b > 24) {
+            qmb.g("expected simple value");
+            return false;
+        }
+        int f = (int) f();
+        if (f == 20) {
+            return false;
+        }
+        if (f == 21) {
+            return true;
+        }
+        qmb.g("expected FALSE or TRUE");
+        return false;
+    }
+
+    public final long f() {
+        ajc ajcVar = this.b;
+        byte b = ajcVar.b;
+        if (b < 24) {
+            long j = b;
+            this.b = null;
+            return j;
+        }
+        if (b == 24) {
+            int read = this.a.read();
+            if (read == -1) {
+                throw new EOFException();
+            }
+            this.b = null;
+            return read & 255;
+        }
+        byte[] bArr = this.c;
+        if (b == 25) {
+            i(2, bArr);
+            return ((bArr[0] & 255) << 8) | (bArr[1] & 255);
+        }
+        if (b == 26) {
+            i(4, bArr);
+            return ((bArr[0] & 255) << 24) | ((bArr[1] & 255) << 16) | ((bArr[2] & 255) << 8) | (bArr[3] & 255);
+        }
+        if (b != 27) {
+            et3.d(m00.h(b, (ajcVar.a >> 5) & 7, "invalid additional information ", " for major type "));
+            return 0L;
+        }
+        i(8, bArr);
+        return ((bArr[0] & 255) << 56) | ((bArr[1] & 255) << 48) | ((bArr[2] & 255) << 40) | ((bArr[3] & 255) << 32) | ((bArr[4] & 255) << 24) | ((bArr[5] & 255) << 16) | ((bArr[6] & 255) << 8) | (bArr[7] & 255);
+    }
+
+    public final void g() {
+        d();
+        byte b = this.b.b;
+        if (b != 31) {
+            return;
+        }
+        qmb.g(mm9.j(b, "expected definite length but found "));
+    }
+
+    public final void h(byte b) {
+        d();
+        byte b2 = this.b.a;
+        if (b2 == b) {
+            return;
+        }
+        qmb.g(m00.h((b >> 5) & 7, (b2 >> 5) & 7, "expected major type ", " but found "));
+    }
+
+    public final void i(int i, byte[] bArr) {
+        int i2 = 0;
+        while (i2 != i) {
+            int read = this.a.read(bArr, i2, i - i2);
+            if (read == -1) {
+                throw new EOFException();
+            }
+            i2 += read;
+        }
+        this.b = null;
+    }
+
+    public final byte[] j() {
+        g();
+        long f = f();
+        if (f < 0 || f > 2147483647L) {
+            kic.f("the maximum supported byte/text string length is 2147483647 bytes");
+            return null;
+        }
+        if (this.a.available() < f) {
+            throw new EOFException();
+        }
+        int i = (int) f;
+        byte[] bArr = new byte[i];
+        i(i, bArr);
+        return bArr;
     }
 }

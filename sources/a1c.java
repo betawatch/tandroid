@@ -1,34 +1,44 @@
 // default package
 
-import androidx.appcompat.widget.Toolbar;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class a1c implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Toolbar b;
-
-    public /* synthetic */ a1c(Toolbar toolbar, byte b) {
-        this.a = b;
-        this.b = toolbar;
+public enum a1c extends v1c {
+    public a1c() {
+        super("BeforeDoctypeName", 51);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Toolbar toolbar = this.b;
-        switch (b) {
-            case 0:
-                c1c c1cVar = toolbar.f0;
-                p47 p47Var = c1cVar == null ? null : c1cVar.b;
-                if (p47Var != null) {
-                    p47Var.collapseActionView();
-                    break;
-                }
-                break;
-            default:
-                toolbar.m();
-                break;
+    @Override // v1c
+    public final void c(fzb fzbVar, wk1 wk1Var) {
+        wyb wybVar = fzbVar.m;
+        boolean o = wk1Var.o();
+        b1c b1cVar = v1c.q0;
+        if (o) {
+            wybVar.s();
+            fzbVar.c = b1cVar;
+            return;
+        }
+        char d = wk1Var.d();
+        if (d == 0) {
+            fzbVar.m(this);
+            wybVar.s();
+            wybVar.e.append((char) 65533);
+            fzbVar.c = b1cVar;
+            return;
+        }
+        if (d != ' ') {
+            if (d == 65535) {
+                fzbVar.l(this);
+                wybVar.s();
+                fzbVar.j();
+                fzbVar.c = v1c.a;
+                return;
+            }
+            if (d == '\t' || d == '\n' || d == '\f' || d == '\r') {
+                return;
+            }
+            wybVar.s();
+            wybVar.e.append(d);
+            fzbVar.c = b1cVar;
         }
     }
 }

@@ -1,23 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class mt5 implements lz5 {
-    public static final mt5 a = new mt5();
-    public static final bq8 b = new bq8("kotlin.Int", aq8.d);
+public final class mt5 extends ey2 {
+    public Object a;
+    public /* synthetic */ Object b;
+    public final /* synthetic */ jpf c;
+    public int d;
 
-    @Override // lz5
-    public final void b(c30 c30Var, Object obj) {
-        c30Var.d(((Number) obj).intValue());
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mt5(jpf jpfVar, ey2 ey2Var) {
+        super(ey2Var);
+        this.c = jpfVar;
     }
 
-    @Override // lz5
-    public final Object c(npf npfVar) {
-        return Integer.valueOf(npfVar.d());
-    }
-
-    @Override // lz5
-    public final hca d() {
-        return b;
+    @Override // ag0
+    public final Object invokeSuspend(Object obj) {
+        this.b = obj;
+        this.d |= TLObject.FLAG_31;
+        return this.c.C(null, this);
     }
 }

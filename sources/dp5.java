@@ -1,39 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class dp5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gp5 b;
+public final class dp5 {
+    public static final po8 c = new po8("|S||P|");
+    public static final po8 d = new po8("|S|id");
+    public static final String[] e = {"*", "FCM", "GCM", ""};
+    public final dy5 a;
+    public final String b;
 
-    public /* synthetic */ dp5(gp5 gp5Var, byte b) {
-        this.a = b;
-        this.b = gp5Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        gp5 gp5Var = this.b;
-        switch (b) {
-            case 0:
-                lp5 lp5Var = gp5Var.h;
-                ThreadLocal threadLocal = lp5.I;
-                lp5Var.Q(true);
-                break;
-            case 1:
-                gp5Var.h.u.remove(gp5Var.a.e);
-                hl.d3(new dp5(gp5Var, (byte) 3));
-                break;
-            case 2:
-                lp5 lp5Var2 = gp5Var.h;
-                ThreadLocal threadLocal2 = lp5.I;
-                lp5Var2.Q(true);
-                break;
-            default:
-                zo5 zo5Var = gp5Var.a;
-                lq7.f(zo5Var.o).k(lq7.Z1, zo5Var.e, 1);
-                break;
+    /* JADX WARN: Code restructure failed: missing block: B:10:0x0041, code lost:
+    
+        if (r1.isEmpty() != false) goto L12;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public dp5(ik4 ik4Var) {
+        ik4Var.a();
+        this.a = new dy5(ik4Var.a, "com.google.android.gms.appid");
+        ik4Var.a();
+        xk4 xk4Var = ik4Var.c;
+        String str = xk4Var.e;
+        if (str == null) {
+            ik4Var.a();
+            str = xk4Var.b;
+            if (str.startsWith("1:") || str.startsWith("2:")) {
+                String[] split = str.split(":");
+                if (split.length == 4) {
+                    str = split[1];
+                }
+                str = null;
+            }
         }
+        this.b = str;
     }
 }

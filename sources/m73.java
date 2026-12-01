@@ -1,96 +1,135 @@
 // default package
 
-import android.net.Uri;
-import android.util.Base64;
-import java.net.URLDecoder;
-import java.nio.charset.StandardCharsets;
+import java.util.List;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class m73 extends sf0 {
-    public z73 a;
-    public byte[] b;
-    public int c;
-    public int d;
+public final class m73 extends cxb {
+    public final long e;
+    public final long f;
+    public final long g;
+    public final int h;
+    public final long i;
+    public final long j;
+    public final long k;
+    public final f73 l;
+    public final jw6 m;
+    public final dw6 n;
 
-    @Override // t73
-    public final void close() {
-        if (this.b != null) {
-            this.b = null;
-            transferEnded();
-        }
-        this.a = null;
+    public m73(long j, long j2, long j3, int i, long j4, long j5, long j6, f73 f73Var, jw6 jw6Var, dw6 dw6Var) {
+        x1f.p(f73Var.d == (dw6Var != null));
+        this.e = j;
+        this.f = j2;
+        this.g = j3;
+        this.h = i;
+        this.i = j4;
+        this.j = j5;
+        this.k = j6;
+        this.l = f73Var;
+        this.m = jw6Var;
+        this.n = dw6Var;
     }
 
-    @Override // t73
-    public final Uri getUri() {
-        z73 z73Var = this.a;
-        if (z73Var != null) {
-            return z73Var.a;
+    @Override // cxb
+    public final int b(Object obj) {
+        int intValue;
+        if ((obj instanceof Integer) && (intValue = ((Integer) obj).intValue() - this.h) >= 0 && intValue < h()) {
+            return intValue;
         }
-        return null;
+        return -1;
     }
 
-    @Override // t73
-    public final long open(z73 z73Var) {
-        byte[] decode;
-        transferInitializing(z73Var);
-        this.a = z73Var;
-        Uri uri = z73Var.a;
-        long j = z73Var.f;
-        Uri normalizeScheme = uri.normalizeScheme();
-        String scheme = normalizeScheme.getScheme();
-        u0f.h("data".equals(scheme), "Unsupported scheme: %s", scheme);
-        String schemeSpecificPart = normalizeScheme.getSchemeSpecificPart();
-        String str = egc.a;
-        String[] split = schemeSpecificPart.split(",", -1);
-        if (split.length != 2) {
-            throw new l18("Unexpected URI format: " + normalizeScheme, null, true, 0);
+    @Override // cxb
+    public final zwb f(int i, zwb zwbVar, boolean z) {
+        String str;
+        Integer num;
+        x1f.j(i, h());
+        f73 f73Var = this.l;
+        if (z) {
+            str = f73Var.b(i).a;
+            num = Integer.valueOf(this.h + i);
+        } else {
+            str = null;
+            num = null;
         }
-        String str2 = split[1];
-        if (split[0].contains(";base64")) {
-            try {
-                decode = Base64.decode(str2, 0);
-                this.b = decode;
-            } catch (IllegalArgumentException e) {
-                throw new l18(b00.i("Error while parsing Base64 encoded string: ", str2), e, true, 0);
+        long d = f73Var.d(i);
+        long T = jhc.T(f73Var.b(i).b - f73Var.b(0).b) - this.i;
+        da daVar = da.c;
+        zwbVar.h(str, num, 0, d, T, false);
+        return zwbVar;
+    }
+
+    @Override // cxb
+    public final int h() {
+        return this.l.l.size();
+    }
+
+    @Override // cxb
+    public final Object l(int i) {
+        x1f.j(i, h());
+        return Integer.valueOf(this.h + i);
+    }
+
+    @Override // cxb
+    public final bxb m(int i, bxb bxbVar, long j) {
+        boolean z;
+        long j2;
+        boolean z2;
+        long j3;
+        p73 b;
+        x1f.j(i, 1);
+        f73 f73Var = this.l;
+        boolean z3 = f73Var.d;
+        long j4 = this.k;
+        if (z3 && f73Var.e != -9223372036854775807L && f73Var.b == -9223372036854775807L) {
+            long j5 = 0;
+            if (j > 0) {
+                j4 += j;
+                if (j4 > this.j) {
+                    z = true;
+                    z2 = false;
+                    j4 = -9223372036854775807L;
+                    j2 = -9223372036854775807L;
+                    bxbVar.b(bxb.p, this.m, f73Var, this.e, this.f, this.g, true, (f73Var.d || f73Var.e == j2 || f73Var.b != j2) ? z2 : z, this.n, j4, this.j, 0, h() - 1, this.i);
+                    return bxbVar;
+                }
+            }
+            long j6 = this.i + j4;
+            long d = f73Var.d(0);
+            int i2 = 0;
+            while (i2 < f73Var.l.size() - 1 && j6 >= d) {
+                j6 -= d;
+                i2++;
+                d = f73Var.d(i2);
+            }
+            eb8 b2 = f73Var.b(i2);
+            List list = b2.c;
+            z = true;
+            int size = list.size();
+            j2 = -9223372036854775807L;
+            int i3 = 0;
+            while (true) {
+                if (i3 >= size) {
+                    j3 = j5;
+                    i3 = -1;
+                    break;
+                }
+                j3 = j5;
+                if (((ea) list.get(i3)).b == 2) {
+                    break;
+                }
+                i3++;
+                j5 = j3;
+            }
+            if (i3 != -1 && (b = ((pg9) ((ea) b2.c.get(i3)).c.get(0)).b()) != null && b.b0(d) != j3) {
+                j4 = (b.f(b.K(j6, d)) + j4) - j6;
             }
         } else {
-            decode = URLDecoder.decode(str2, StandardCharsets.US_ASCII.name()).getBytes(StandardCharsets.UTF_8);
-            this.b = decode;
+            z = true;
+            j2 = -9223372036854775807L;
         }
-        long j2 = z73Var.e;
-        if (j2 > decode.length) {
-            this.b = null;
-            throw new w73(2008);
-        }
-        int i = (int) j2;
-        this.c = i;
-        int length = decode.length - i;
-        this.d = length;
-        if (j != -1) {
-            this.d = (int) Math.min(length, j);
-        }
-        transferStarted(z73Var);
-        return j != -1 ? j : this.d;
-    }
-
-    @Override // l73
-    public final int read(byte[] bArr, int i, int i2) {
-        if (i2 == 0) {
-            return 0;
-        }
-        int i3 = this.d;
-        if (i3 == 0) {
-            return -1;
-        }
-        int min = Math.min(i2, i3);
-        byte[] bArr2 = this.b;
-        String str = egc.a;
-        System.arraycopy(bArr2, this.c, bArr, i, min);
-        this.c += min;
-        this.d -= min;
-        bytesTransferred(min);
-        return min;
+        z2 = false;
+        bxbVar.b(bxb.p, this.m, f73Var, this.e, this.f, this.g, true, (f73Var.d || f73Var.e == j2 || f73Var.b != j2) ? z2 : z, this.n, j4, this.j, 0, h() - 1, this.i);
+        return bxbVar;
     }
 }

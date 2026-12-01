@@ -1,96 +1,56 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.ObjectAnimator;
-import android.util.Property;
-import android.view.View;
-import android.widget.ImageView;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import android.content.Context;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class m52 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ChatAttachAlertPhotoLayout b;
+public final class m52 extends dg6 {
+    public final /* synthetic */ byte E = 1;
+    public final /* synthetic */ jr7 F;
 
-    public /* synthetic */ m52(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, byte b) {
-        this.a = b;
-        this.b = chatAttachAlertPhotoLayout;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public m52(bg6 bg6Var, Context context, ysb ysbVar, boolean z) {
+        super(ysbVar, context, false, z);
+        this.F = bg6Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.b;
+    @Override // bc9
+    public final void f() {
+        byte b = this.E;
+        jr7 jr7Var = this.F;
         switch (b) {
             case 0:
-                ImageView imageView = chatAttachAlertPhotoLayout.s0;
-                x52 x52Var = chatAttachAlertPhotoLayout.Q;
-                imageView.setImageResource((x52Var == null || !x52Var.isFrontface()) ? R.drawable.camera_revert2 : R.drawable.camera_revert1);
-                ObjectAnimator.ofFloat(imageView, (Property<ImageView, Float>) View.SCALE_X, 1.0f).setDuration(100L).start();
-                break;
-            case 1:
-                chatAttachAlertPhotoLayout.n0 = null;
-                break;
-            case 2:
-                chatAttachAlertPhotoLayout.k1.e();
-                chatAttachAlertPhotoLayout.e0 = false;
-                x52 x52Var2 = chatAttachAlertPhotoLayout.Q;
-                if (x52Var2 != null) {
-                    x52Var2.invalidateOutline();
-                    chatAttachAlertPhotoLayout.Q.invalidate();
+                p52 p52Var = (p52) jr7Var;
+                m52 m52Var = p52Var.i0;
+                rqa rqaVar = p52Var.N;
+                if (rqaVar != null) {
+                    rqaVar.setShowSearchProgress(m52Var.w);
                 }
-                if (chatAttachAlertPhotoLayout.c0) {
-                    chatAttachAlertPhotoLayout.b.W3.m0();
+                TextView textView = p52Var.M;
+                if (textView != null) {
+                    textView.setText(ve6.a0(null, null, 2131747888, m52Var.h));
                 }
-                x52 x52Var3 = chatAttachAlertPhotoLayout.Q;
-                if (x52Var3 != null) {
-                    x52Var3.setSystemUiVisibility(1028);
-                }
-                n52 n52Var = chatAttachAlertPhotoLayout.F;
-                if (n52Var != null) {
-                    n52Var.invalidate();
-                    break;
-                }
+                super.f();
                 break;
             default:
-                g8d g8dVar = chatAttachAlertPhotoLayout.m0;
-                chatAttachAlertPhotoLayout.k1.e();
-                chatAttachAlertPhotoLayout.p1 = false;
-                chatAttachAlertPhotoLayout.setAlertKeepScreenOn(false);
-                chatAttachAlertPhotoLayout.setCameraOpenProgress(0.0f);
-                chatAttachAlertPhotoLayout.e0 = false;
-                n52 n52Var2 = chatAttachAlertPhotoLayout.F;
-                if (n52Var2 != null) {
-                    n52Var2.invalidate();
+                bg6 bg6Var = (bg6) jr7Var;
+                rqa rqaVar2 = bg6Var.r;
+                if (rqaVar2 != null) {
+                    rqaVar2.setShowSearchProgress(bg6Var.T.w);
                 }
-                x52 x52Var4 = chatAttachAlertPhotoLayout.Q;
-                if (x52Var4 != null) {
-                    x52Var4.invalidateOutline();
-                    chatAttachAlertPhotoLayout.Q.invalidate();
+                TextView textView2 = bg6Var.n;
+                if (textView2 != null) {
+                    textView2.setText(ve6.a0(null, null, 2131747888, bg6Var.T.h));
                 }
-                chatAttachAlertPhotoLayout.c0 = false;
-                zc zcVar = chatAttachAlertPhotoLayout.k0;
-                if (zcVar != null) {
-                    zcVar.setVisibility(8);
-                }
-                if (g8dVar != null) {
-                    g8dVar.setVisibility(8);
-                    g8dVar.setTag(null);
-                }
-                n52 n52Var3 = chatAttachAlertPhotoLayout.r;
-                if (n52Var3 != null) {
-                    n52Var3.setVisibility(8);
-                }
-                x52 x52Var5 = chatAttachAlertPhotoLayout.Q;
-                if (x52Var5 != null) {
-                    x52Var5.setFpsLimit(30);
-                    chatAttachAlertPhotoLayout.Q.setSystemUiVisibility(1024);
-                    break;
-                }
+                super.f();
                 break;
         }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public m52(p52 p52Var, Context context, ysb ysbVar, boolean z) {
+        super(ysbVar, context, z, false);
+        this.F = p52Var;
     }
 }

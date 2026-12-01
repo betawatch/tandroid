@@ -1,27 +1,43 @@
 // default package
 
-import android.os.Build;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class r70 implements cu7 {
+public final class r70 implements gv7 {
     public static final r70 a = new r70();
-    public static final ub4 b = ub4.c("appId");
-    public static final ub4 c = ub4.c("deviceModel");
-    public static final ub4 d = ub4.c("sessionSdkVersion");
-    public static final ub4 e = ub4.c("osVersion");
-    public static final ub4 f = ub4.c("logEnvironment");
-    public static final ub4 g = ub4.c("androidAppInfo");
+    public static final qc4 b = new qc4("projectNumber", m00.n(m00.m(f19.class, new ux(1))));
+    public static final qc4 c = new qc4("messageId", m00.n(m00.m(f19.class, new ux(2))));
+    public static final qc4 d = new qc4("instanceId", m00.n(m00.m(f19.class, new ux(3))));
+    public static final qc4 e = new qc4("messageType", m00.n(m00.m(f19.class, new ux(4))));
+    public static final qc4 f = new qc4("sdkPlatform", m00.n(m00.m(f19.class, new ux(5))));
+    public static final qc4 g = new qc4("packageName", m00.n(m00.m(f19.class, new ux(6))));
+    public static final qc4 h = new qc4("collapseKey", m00.n(m00.m(f19.class, new ux(7))));
+    public static final qc4 i = new qc4("priority", m00.n(m00.m(f19.class, new ux(8))));
+    public static final qc4 j = new qc4("ttl", m00.n(m00.m(f19.class, new ux(9))));
+    public static final qc4 k = new qc4("topic", m00.n(m00.m(f19.class, new ux(10))));
+    public static final qc4 l = new qc4("bulkId", m00.n(m00.m(f19.class, new ux(11))));
+    public static final qc4 m = new qc4("event", m00.n(m00.m(f19.class, new ux(12))));
+    public static final qc4 n = new qc4("analyticsLabel", m00.n(m00.m(f19.class, new ux(13))));
+    public static final qc4 o = new qc4("campaignId", m00.n(m00.m(f19.class, new ux(14))));
+    public static final qc4 p = new qc4("composerLabel", m00.n(m00.m(f19.class, new ux(15))));
 
-    @Override // x34
+    @Override // u44
     public final void a(Object obj, Object obj2) {
-        sr srVar = (sr) obj;
-        du7 du7Var = (du7) obj2;
-        du7Var.a(b, srVar.a);
-        du7Var.a(c, Build.MODEL);
-        du7Var.a(d, "3.0.8");
-        du7Var.a(e, Build.VERSION.RELEASE);
-        du7Var.a(f, jg6.b);
-        du7Var.a(g, srVar.b);
+        zi7 zi7Var = (zi7) obj;
+        hv7 hv7Var = (hv7) obj2;
+        hv7Var.g(b, zi7Var.a);
+        hv7Var.a(c, zi7Var.b);
+        hv7Var.a(d, zi7Var.c);
+        hv7Var.a(e, zi7Var.d);
+        hv7Var.a(f, yi7.b);
+        hv7Var.a(g, zi7Var.e);
+        hv7Var.a(h, zi7Var.f);
+        hv7Var.e(i, zi7Var.g);
+        hv7Var.e(j, zi7Var.h);
+        hv7Var.a(k, zi7Var.i);
+        hv7Var.g(l, 0L);
+        hv7Var.a(m, wi7.b);
+        hv7Var.a(n, zi7Var.j);
+        hv7Var.g(o, 0L);
+        hv7Var.a(p, zi7Var.k);
     }
 }

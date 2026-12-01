@@ -1,27 +1,27 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class kl7 extends lx2 {
-    public Object a;
-    public Object b;
-    public Object c;
-    public /* synthetic */ Object d;
-    public final /* synthetic */ ml7 e;
-    public int f;
+public final class kl7 {
+    public final s6c a;
+    public final b7c b;
+    public final a7c c;
+    public final ibc d;
+    public final boolean e;
+    public final boolean f;
+    public int g;
+    public kq4 h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kl7(ml7 ml7Var, kx2 kx2Var) {
-        super(kx2Var);
-        this.e = ml7Var;
-    }
-
-    @Override // qf0
-    public final Object invokeSuspend(Object obj) {
-        this.d = obj;
-        this.f |= TLObject.FLAG_31;
-        return this.e.c(null, this);
+    public kl7(s6c s6cVar, b7c b7cVar, a7c a7cVar) {
+        this.a = s6cVar;
+        this.b = b7cVar;
+        this.c = a7cVar;
+        int i = s6cVar.b;
+        kq4 kq4Var = s6cVar.g;
+        this.e = i == 2;
+        this.f = Objects.equals(kq4Var.t, "application/x-itut-t35");
+        this.d = "audio/true-hd".equals(kq4Var.t) ? new ibc() : null;
     }
 }

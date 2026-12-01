@@ -1,41 +1,66 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.os.Parcelable;
+import android.os.DeadObjectException;
+import android.os.RemoteException;
+import android.util.Log;
 import com.google.android.gms.common.api.Status;
+import java.util.Map;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class xcd extends y15 {
-    public static final zn m = new zn("Auth.Api.Identity.SignIn.API", new ut5(8), new xn());
-    public final String l;
+public final class xcd extends gdd {
+    public final ug0 b;
 
-    public xcd(Context context, rdd rddVar) {
-        super(context, m, rddVar, x15.c);
-        this.l = zcd.a();
+    public xcd(int i, ug0 ug0Var) {
+        super(i);
+        this.b = ug0Var;
     }
 
-    public static roa f(Intent intent) {
-        Status status = Status.h;
-        if (intent == null) {
-            throw new ao(status);
+    @Override // gdd
+    public final void a(Status status) {
+        try {
+            this.b.o(status);
+        } catch (IllegalStateException e) {
+            Log.w("ApiCallRunner", "Exception reporting failure", e);
         }
-        Parcelable.Creator<Status> creator = Status.CREATOR;
-        byte[] byteArrayExtra = intent.getByteArrayExtra("status");
-        Status status2 = (Status) (byteArrayExtra == null ? null : v2f.a(byteArrayExtra, creator));
-        if (status2 == null) {
-            throw new ao(Status.r);
+    }
+
+    @Override // gdd
+    public final void b(RuntimeException runtimeException) {
+        String simpleName = runtimeException.getClass().getSimpleName();
+        String localizedMessage = runtimeException.getLocalizedMessage();
+        try {
+            this.b.o(new Status(10, sw6.p(simpleName, ": ", localizedMessage, new StringBuilder(simpleName.length() + 2 + String.valueOf(localizedMessage).length())), null, null));
+        } catch (IllegalStateException e) {
+            Log.w("ApiCallRunner", "Exception reporting failure", e);
         }
-        if (!status2.b()) {
-            throw new ao(status2);
+    }
+
+    @Override // gdd
+    public final void c(pob pobVar, boolean z) {
+        Boolean valueOf = Boolean.valueOf(z);
+        Map map = (Map) pobVar.b;
+        ug0 ug0Var = this.b;
+        map.put(ug0Var, valueOf);
+        ug0Var.b(new vdd(pobVar, ug0Var));
+    }
+
+    @Override // gdd
+    public final void d(dcd dcdVar) {
+        try {
+            ug0 ug0Var = this.b;
+            try {
+                try {
+                    ug0Var.n(dcdVar.b);
+                } catch (DeadObjectException e) {
+                    ug0Var.o(new Status(8, e.getLocalizedMessage(), null, null));
+                    throw e;
+                }
+            } catch (RemoteException e2) {
+                ug0Var.o(new Status(8, e2.getLocalizedMessage(), null, null));
+            }
+        } catch (RuntimeException e3) {
+            b(e3);
         }
-        Parcelable.Creator<roa> creator2 = roa.CREATOR;
-        byte[] byteArrayExtra2 = intent.getByteArrayExtra("sign_in_credential");
-        roa roaVar = (roa) (byteArrayExtra2 != null ? v2f.a(byteArrayExtra2, creator2) : null);
-        if (roaVar != null) {
-            return roaVar;
-        }
-        throw new ao(status);
     }
 }

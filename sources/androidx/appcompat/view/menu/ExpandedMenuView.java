@@ -8,34 +8,34 @@ import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ListView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class ExpandedMenuView extends ListView implements k47, i57, AdapterView.OnItemClickListener {
+public final class ExpandedMenuView extends ListView implements j57, h67, AdapterView.OnItemClickListener {
     public static final int[] b = {R.attr.background, R.attr.divider};
-    public l47 a;
+    public k57 a;
 
     public ExpandedMenuView(Context context, AttributeSet attributeSet) {
         super(context, attributeSet);
         setOnItemClickListener(this);
-        er9 v = er9.v(context, attributeSet, b, R.attr.listViewStyle);
-        TypedArray typedArray = (TypedArray) v.c;
+        gs9 s = gs9.s(context, attributeSet, b, R.attr.listViewStyle);
+        TypedArray typedArray = (TypedArray) s.c;
         if (typedArray.hasValue(0)) {
-            setBackgroundDrawable(v.o(0));
+            setBackgroundDrawable(s.k(0));
         }
         if (typedArray.hasValue(1)) {
-            setDivider(v.o(1));
+            setDivider(s.k(1));
         }
-        v.y();
+        s.x();
     }
 
-    @Override // k47
-    public final boolean a(p47 p47Var) {
-        return this.a.q(p47Var, null, 0);
+    @Override // j57
+    public final boolean a(o57 o57Var) {
+        return this.a.q(o57Var, null, 0);
     }
 
-    @Override // i57
-    public final void b(l47 l47Var) {
-        this.a = l47Var;
+    @Override // h67
+    public final void b(k57 k57Var) {
+        this.a = k57Var;
     }
 
     public int getWindowAnimations() {
@@ -50,6 +50,6 @@ public final class ExpandedMenuView extends ListView implements k47, i57, Adapte
 
     @Override // android.widget.AdapterView.OnItemClickListener
     public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
-        a((p47) getAdapter().getItem(i));
+        a((o57) getAdapter().getItem(i));
     }
 }

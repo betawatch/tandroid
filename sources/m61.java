@@ -1,55 +1,39 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class m61 extends x71 {
-    public final /* synthetic */ byte I = 0;
-    public final /* synthetic */ Object J;
+public final /* synthetic */ class m61 implements n06 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ p61 b;
+    public final /* synthetic */ g61 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m61(pf3 pf3Var, Context context, e eVar) {
-        super(context, eVar, null, null);
-        this.J = pf3Var;
+    public /* synthetic */ m61(p61 p61Var, g61 g61Var, byte b) {
+        this.a = b;
+        this.b = p61Var;
+        this.c = g61Var;
     }
 
-    public final void f(boolean z) {
-        cpa cpaVar;
-        cpa cpaVar2;
-        a71 a71Var = (a71) this.J;
-        if (!z) {
-            cpaVar = ((e) a71Var).simpleActionBar;
-            cpaVar.x();
-            return;
-        }
-        fm0 fm0Var = a71Var.T;
-        if (fm0Var != null) {
-            fm0Var.a(true, true);
-        }
-        cpaVar2 = ((e) a71Var).simpleActionBar;
-        cpaVar2.L();
-    }
-
-    @Override // x71, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.I) {
-            case 1:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((((pf3) this.J).q1 - a.getCurrentActionBarHeight()) - hl.m, TLObject.FLAG_30));
+    @Override // n06
+    public final void a(int i) {
+        byte b = this.a;
+        g61 g61Var = this.c;
+        p61 p61Var = this.b;
+        switch (b) {
+            case 0:
+                g61Var.b = i;
+                p61Var.getMessagesController().i4.h(p61Var.e, p61Var.d);
+                gl.W3(p61Var.b);
                 break;
             default:
-                super.onMeasure(i, i2);
+                if (i == 4) {
+                    p61Var.d.remove(g61Var);
+                    p61Var.Y();
+                } else {
+                    g61Var.b = i;
+                    gl.W3(p61Var.b);
+                }
+                p61Var.getMessagesController().i4.h(p61Var.e, p61Var.d);
                 break;
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m61(a71 a71Var, Context context, a71 a71Var2, n05 n05Var, poa poaVar) {
-        super(context, a71Var2, n05Var, poaVar);
-        this.J = a71Var;
     }
 }

@@ -1,158 +1,147 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import org.telegram.messenger.beta.R;
+import android.net.Uri;
+import java.io.InterruptedIOException;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class r09 extends Drawable {
-    public final Drawable a;
-    public final Drawable b;
-    public final Paint c;
-    public final RectF d;
-    public int e;
-    public long f;
-    public float g;
-    public boolean h;
-    public boolean i;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class r09 implements ud6 {
+    public final /* synthetic */ u09 E;
+    public final Uri b;
+    public final a7b c;
+    public final v07 d;
+    public final u09 e;
+    public final rs2 f;
+    public volatile boolean n;
+    public long s;
+    public a7c x;
+    public boolean y;
+    public final h21 h = new h21();
+    public boolean r = true;
+    public final long a = pd6.h.getAndIncrement();
+    public t83 w = b(0, null);
 
-    public r09(Context context) {
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.d = new RectF();
-        this.e = 0;
-        this.a = b00.e(context, R.drawable.outline_shield_plain_24);
-        this.b = b00.e(context, R.drawable.outline_shield_check);
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(hl.M(1.66f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        this.f = SystemClock.elapsedRealtime();
+    public r09(u09 u09Var, Uri uri, n83 n83Var, v07 v07Var, u09 u09Var2, rs2 rs2Var) {
+        this.E = u09Var;
+        this.b = uri;
+        this.c = new a7b(n83Var);
+        this.d = v07Var;
+        this.e = u09Var2;
+        this.f = rs2Var;
     }
 
-    public final void a(Drawable drawable) {
-        Rect bounds = getBounds();
-        drawable.setBounds(dp1.A(2, bounds.centerX(), drawable), dp1.y(2, bounds.centerY(), drawable), dp1.w(2, bounds.centerX(), drawable), dp1.i(2, bounds.centerY(), drawable));
-    }
-
-    public final void b(boolean z, boolean z2, boolean z3) {
-        this.i = z;
-        this.h = z2;
-        this.f = SystemClock.elapsedRealtime();
-        if (!z3) {
-            this.g = this.h ? 1.0f : 0.0f;
-        }
-        invalidateSelf();
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:14:0x00a3  */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x00b6  */
-    @Override // android.graphics.drawable.Drawable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void draw(Canvas canvas) {
-        Canvas canvas2;
-        boolean z;
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j = elapsedRealtime - this.f;
-        this.f = elapsedRealtime;
-        boolean z2 = this.i;
-        Drawable drawable = this.a;
-        if (!z2) {
-            a(drawable);
-            drawable.draw(canvas);
-        } else if (!this.h || this.g != 1.0f) {
-            a(drawable);
-            drawable.draw(canvas);
-            int i = (int) ((1.0f - this.g) * 255.0f);
-            Paint paint = this.c;
-            paint.setAlpha(i);
-            this.e += (int) ((360 * j) / 1000.0f);
-            int width = getBounds().width();
-            int height = getBounds().height();
-            int M = hl.M(4.0f);
-            RectF rectF = this.d;
-            rectF.set((width / 2) - M, (height / 2) - M, r0 + M + M, r4 + M + M);
-            canvas2 = canvas;
-            canvas2.drawArc(rectF, this.e - 90, 90.0f, false, paint);
-            invalidateSelf();
-            if (this.i && (this.h || this.g != 0.0f)) {
-                int i2 = (int) (this.g * 255.0f);
-                Drawable drawable2 = this.b;
-                drawable2.setAlpha(i2);
-                a(drawable2);
-                drawable2.draw(canvas2);
-            }
-            z = this.h;
-            float f = this.g;
-            if (z) {
-                if (f != 0.0f) {
-                    float f2 = f - (j / 300.0f);
-                    this.g = f2;
-                    if (f2 < 0.0f) {
-                        this.g = 0.0f;
-                    }
-                    invalidateSelf();
+    @Override // ud6
+    public final void a() {
+        f83 f83Var;
+        l94 l94Var;
+        int i;
+        int i2 = 0;
+        String str = null;
+        while (i2 == 0 && !this.n) {
+            try {
+                long j = this.h.a;
+                t83 b = b(j, str);
+                this.w = b;
+                long open = this.c.open(b);
+                if (this.n) {
                     return;
                 }
-                return;
-            }
-            if (f != 1.0f) {
-                float f3 = (j / 300.0f) + f;
-                this.g = f3;
-                if (f3 > 1.0f) {
-                    this.g = 1.0f;
+                List list = (List) this.c.a.getResponseHeaders().get("ETag");
+                str = (list == null || list.isEmpty()) ? null : (String) list.get(0);
+                if (open != -1) {
+                    open += j;
+                    u09 u09Var = this.E;
+                    u09Var.I.post(new o09(u09Var, (byte) 0));
                 }
-                invalidateSelf();
-                return;
+                long j2 = open;
+                this.E.K = so5.d(this.c.a.getResponseHeaders());
+                a7b a7bVar = this.c;
+                so5 so5Var = this.E.K;
+                if (so5Var == null || (i = so5Var.f) == -1) {
+                    f83Var = a7bVar;
+                } else {
+                    f83Var = new qo5(a7bVar, i, this);
+                    a7c y = this.E.y(new t09(0, true));
+                    this.x = y;
+                    y.g(u09.m0);
+                }
+                this.d.X(f83Var, this.b, this.c.a.getResponseHeaders(), j, j2, this.e);
+                if (this.E.K != null && (l94Var = (l94) this.d.c) != null) {
+                    l94 a = l94Var.a();
+                    if (a instanceof dl7) {
+                        ((dl7) a).t = true;
+                    }
+                }
+                if (this.r) {
+                    v07 v07Var = this.d;
+                    long j3 = this.s;
+                    l94 l94Var2 = (l94) v07Var.c;
+                    l94Var2.getClass();
+                    l94Var2.d(j, j3);
+                    this.r = false;
+                }
+                while (i2 == 0 && !this.n) {
+                    try {
+                        rs2 rs2Var = this.f;
+                        synchronized (rs2Var) {
+                            while (!rs2Var.b) {
+                                rs2Var.a.getClass();
+                                rs2Var.wait();
+                            }
+                        }
+                        v07 v07Var2 = this.d;
+                        h21 h21Var = this.h;
+                        l94 l94Var3 = (l94) v07Var2.c;
+                        l94Var3.getClass();
+                        ic3 ic3Var = (ic3) v07Var2.d;
+                        ic3Var.getClass();
+                        i2 = l94Var3.b(ic3Var, h21Var);
+                        long P = this.d.P();
+                        if (P > this.E.s + j) {
+                            this.f.d();
+                            u09 u09Var2 = this.E;
+                            u09Var2.I.post(u09Var2.H);
+                            j = P;
+                        }
+                    } catch (InterruptedException unused) {
+                        throw new InterruptedIOException();
+                    }
+                }
+                if (i2 == 1) {
+                    i2 = 0;
+                } else if (this.d.P() != -1) {
+                    this.h.a = this.d.P();
+                }
+                cne.a(this.c);
+            } finally {
+                if (i2 != 1 && this.d.P() != -1) {
+                    this.h.a = this.d.P();
+                }
+                cne.a(this.c);
             }
-            return;
-        }
-        canvas2 = canvas;
-        if (this.i) {
-            int i22 = (int) (this.g * 255.0f);
-            Drawable drawable22 = this.b;
-            drawable22.setAlpha(i22);
-            a(drawable22);
-            drawable22.draw(canvas2);
-        }
-        z = this.h;
-        float f4 = this.g;
-        if (z) {
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return hl.M(24.0f);
+    public final t83 b(long j, String str) {
+        Map map = u09.l0;
+        if (str != null && !str.startsWith("W/")) {
+            jp jpVar = new jp(4);
+            jpVar.y(map.entrySet());
+            jpVar.x("If-Range", str);
+            map = jpVar.f();
+        }
+        Map map2 = Collections.EMPTY_MAP;
+        String str2 = this.E.r;
+        Uri uri = this.b;
+        x1f.l(uri, "The uri must be set.");
+        return new t83(uri, 1, null, map, j, -1L, str2, 6);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return hl.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
-        this.b.setColorFilter(colorFilter);
-        this.c.setColorFilter(colorFilter);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
+    @Override // ud6
+    public final void e() {
+        this.n = true;
     }
 }

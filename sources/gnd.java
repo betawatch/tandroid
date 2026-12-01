@@ -1,17 +1,231 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public abstract class gnd {
-    public static final l94 a;
-    public static final l94 b;
-    public static final l94[] c;
+import android.content.ComponentName;
+import android.content.ServiceConnection;
+import android.os.IBinder;
+import android.os.IInterface;
 
-    static {
-        l94 l94Var = new l94("CLIENT_TELEMETRY", 1L);
-        a = l94Var;
-        l94 l94Var2 = new l94("CLIENT_NOTIFICATION_TELEMETRY", 1L);
-        b = l94Var2;
-        c = new l94[]{l94Var, l94Var2};
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class gnd implements ServiceConnection {
+    public final gi0 a;
+    public final snd b;
+    public final snd c;
+    public final int d;
+    public final /* synthetic */ fi0 e;
+
+    public gnd(fi0 fi0Var, gi0 gi0Var, int i) {
+        this.e = fi0Var;
+        xkd xkdVar = fi0Var.B;
+        this.b = new snd(xkdVar);
+        this.c = new snd(xkdVar);
+        this.a = gi0Var;
+        this.d = i;
+    }
+
+    public final Long a(boolean z) {
+        if (z) {
+            snd sndVar = this.b;
+            if (sndVar.b) {
+                long a = sndVar.a.a();
+                if (!sndVar.b) {
+                    qmb.g("This stopwatch is already stopped.");
+                    return null;
+                }
+                sndVar.b = false;
+                long j = (a - sndVar.d) + sndVar.c;
+                sndVar.c = j;
+                return Long.valueOf(j / 1000000);
+            }
+        } else {
+            snd sndVar2 = this.c;
+            if (sndVar2.b) {
+                long a2 = sndVar2.a.a();
+                if (sndVar2.b) {
+                    sndVar2.b = false;
+                    long j2 = (a2 - sndVar2.d) + sndVar2.c;
+                    sndVar2.c = j2;
+                    return Long.valueOf(j2 / 1000000);
+                }
+                qmb.g("This stopwatch is already stopped.");
+            }
+        }
+        return null;
+    }
+
+    public final void b(ri0 ri0Var, int i, String str, boolean z) {
+        try {
+            use s = nte.s();
+            int i2 = ri0Var.a;
+            s.b();
+            nte.r((nte) s.b, i2);
+            String str2 = ri0Var.c;
+            s.b();
+            nte.o((nte) s.b, str2);
+            s.b();
+            nte.q((nte) s.b, i);
+            if (str != null) {
+                s.b();
+                nte.n((nte) s.b, str);
+            }
+            Long a = a(z);
+            fi0 fi0Var = this.e;
+            if (!z) {
+                xze p = i0f.p();
+                p.b();
+                i0f.n((i0f) p.b, (nte) s.a());
+                if (a != null) {
+                    long longValue = a.longValue();
+                    p.b();
+                    i0f.o((i0f) p.b, longValue);
+                }
+                fi0Var.h.C((i0f) p.a());
+                return;
+            }
+            e1f r = m1f.r();
+            int i3 = this.d;
+            r.c(i3 > 0);
+            r.d(i3);
+            if (a != null) {
+                long longValue2 = a.longValue();
+                r.b();
+                m1f.p((m1f) r.b, longValue2);
+            }
+            bre u = nre.u();
+            u.c(s);
+            u.b();
+            nre.t((nre) u.b, 6);
+            u.d(r);
+            fi0Var.h((nre) u.a());
+        } catch (Throwable th) {
+            grd.i("BillingClient", "Unable to log.", th);
+        }
+    }
+
+    public final void c(ri0 ri0Var) {
+        fi0 fi0Var = this.e;
+        synchronized (fi0Var.a) {
+            if (fi0Var.b == 3) {
+                return;
+            }
+            try {
+                this.a.a(ri0Var);
+            } catch (Throwable th) {
+                grd.i("BillingClient", "Exception while calling onBillingSetupFinished.", th);
+            }
+        }
+    }
+
+    @Override // android.content.ServiceConnection
+    public final void onBindingDied(ComponentName componentName) {
+        grd.h("BillingClient", "Billing service died.");
+        try {
+            fi0 fi0Var = this.e;
+            boolean q = fi0.q(fi0Var);
+            pob pobVar = fi0Var.h;
+            if (q) {
+                bre u = nre.u();
+                u.b();
+                nre.t((nre) u.b, 6);
+                use s = nte.s();
+                s.b();
+                nte.q((nte) s.b, nr7.u1);
+                u.c(s);
+                e1f r = m1f.r();
+                int i = this.d;
+                r.c(i > 0);
+                r.d(i);
+                u.d(r);
+                pobVar.p((nre) u.a());
+            } else {
+                pobVar.y(eue.n());
+            }
+        } catch (Throwable th) {
+            grd.i("BillingClient", "Unable to log.", th);
+        }
+        fi0 fi0Var2 = this.e;
+        synchronized (fi0Var2.a) {
+            if (fi0Var2.b == 3 || fi0Var2.b == 0) {
+                return;
+            }
+            fi0Var2.k(0);
+            fi0Var2.m();
+            try {
+                this.a.b();
+            } catch (Throwable th2) {
+                grd.i("BillingClient", "Exception while calling onBillingServiceDisconnected.", th2);
+            }
+        }
+    }
+
+    @Override // android.content.ServiceConnection
+    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+        pid eidVar;
+        grd.g("BillingClient", "Billing service connected.");
+        fi0 fi0Var = this.e;
+        synchronized (fi0Var.a) {
+            if (fi0Var.b == 3) {
+                return;
+            }
+            int i = oid.b;
+            if (iBinder == null) {
+                eidVar = null;
+            } else {
+                IInterface queryLocalInterface = iBinder.queryLocalInterface("com.android.vending.billing.IInAppBillingService");
+                eidVar = queryLocalInterface instanceof pid ? (pid) queryLocalInterface : new eid(iBinder, "com.android.vending.billing.IInAppBillingService", (byte) 10);
+            }
+            fi0Var.i = eidVar;
+            if (fi0.f(new fk7(this, (byte) 3), 30000L, new zmd(this, (byte) 0), fi0Var.r(), fi0Var.e()) == null) {
+                int i2 = this.d;
+                ri0 u = fi0Var.u();
+                fi0Var.j(25, i2, u);
+                c(u);
+            }
+        }
+    }
+
+    @Override // android.content.ServiceConnection
+    public final void onServiceDisconnected(ComponentName componentName) {
+        grd.h("BillingClient", "Billing service disconnected.");
+        try {
+            fi0 fi0Var = this.e;
+            boolean q = fi0.q(fi0Var);
+            pob pobVar = fi0Var.h;
+            if (q) {
+                bre u = nre.u();
+                u.b();
+                nre.t((nre) u.b, 6);
+                use s = nte.s();
+                s.b();
+                nte.q((nte) s.b, nr7.t1);
+                u.c(s);
+                e1f r = m1f.r();
+                int i = this.d;
+                r.c(i > 0);
+                r.d(i);
+                u.d(r);
+                pobVar.p((nre) u.a());
+            } else {
+                pobVar.I(x0f.n());
+            }
+        } catch (Throwable th) {
+            grd.i("BillingClient", "Unable to log.", th);
+        }
+        snd sndVar = this.c;
+        sndVar.c = 0L;
+        sndVar.b = false;
+        sndVar.a();
+        fi0 fi0Var2 = this.e;
+        synchronized (fi0Var2.a) {
+            if (fi0Var2.b == 3) {
+                return;
+            }
+            fi0Var2.k(0);
+            try {
+                this.a.b();
+            } catch (Throwable th2) {
+                grd.i("BillingClient", "Exception while calling onBillingServiceDisconnected.", th2);
+            }
+        }
     }
 }

@@ -1,121 +1,25 @@
 // default package
 
-import android.util.JsonReader;
-import android.util.Log;
-import j$.util.DesugarArrays;
-import j$.util.Optional;
-import j$.util.function.Function$-CC;
-import java.io.File;
-import java.io.IOException;
-import java.io.StringReader;
-import java.util.function.Function;
-import java.util.regex.Pattern;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.voip.ConferenceCall;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class xz implements Function {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class xz extends FrameLayout {
+    public final /* synthetic */ float a;
 
-    public /* synthetic */ xz(byte b) {
-        this.a = b;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xz(Context context, float f) {
+        super(context);
+        this.a = f;
     }
 
-    public final /* synthetic */ Function andThen(Function function) {
-        byte b = this.a;
-        return Function$-CC.$default$andThen(this, function);
-    }
-
-    @Override // java.util.function.Function
-    public final Object apply(Object obj) {
-        String lambda$poll$9;
-        long j;
-        int[] array;
-        switch (this.a) {
-            case 0:
-                return Integer.valueOf(Integer.bitCount(((Integer) obj).intValue()));
-            case 1:
-                return Long.valueOf(ig3.n((TLRPC.Peer) obj));
-            case 2:
-                return Long.valueOf(((a77) obj).Z0());
-            case 3:
-                lambda$poll$9 = ConferenceCall.lambda$poll$9((ConferenceCall.CallParticipant) obj);
-                return lambda$poll$9;
-            case 4:
-                String name = ((File) obj).getName();
-                name.getClass();
-                if (name.equals("trigger-type-anomaly")) {
-                    return 8;
-                }
-                return !name.equals("trigger-type-oom") ? 0 : 7;
-            case 5:
-                File file = (File) obj;
-                try {
-                    o03 o03Var = q03.g;
-                    String f = q03.f(file);
-                    o03Var.getClass();
-                    try {
-                        JsonReader jsonReader = new JsonReader(new StringReader(f));
-                        try {
-                            k80 h = o03.h(jsonReader);
-                            jsonReader.close();
-                            return Optional.of(h);
-                        } catch (Throwable th) {
-                            try {
-                                jsonReader.close();
-                            } catch (Throwable th2) {
-                                th.addSuppressed(th2);
-                            }
-                            throw th;
-                        }
-                    } catch (IllegalStateException e) {
-                        throw new IOException(e);
-                    }
-                } catch (IOException e2) {
-                    Log.w("FirebaseCrashlytics", "Unable to read the Profiling Manager file ", e2);
-                    return Optional.empty();
-                }
-            case 6:
-                return Integer.valueOf(((a77) obj).e1());
-            case 7:
-                TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) obj;
-                if (channelParticipant == null) {
-                    return null;
-                }
-                return channelParticipant.banned_rights;
-            case 8:
-                return Long.valueOf(ig3.n(((TLRPC.GroupCallParticipant) obj).peer));
-            case 9:
-                return Long.valueOf(ig3.n(((TLRPC.GroupCallParticipant) obj).peer));
-            case 10:
-                return ((ry2) obj).a;
-            case 11:
-                String str = (String) obj;
-                Pattern pattern = Utilities.a;
-                try {
-                    j = Long.parseLong(str);
-                } catch (Exception unused) {
-                    j = 0;
-                }
-                return Long.valueOf(j);
-            case 12:
-                array = DesugarArrays.stream(((String) obj).split(",")).mapToInt(new nm((byte) 8)).toArray();
-                return array;
-            case 13:
-                return String.valueOf((Long) obj);
-            case 14:
-                return ef7.V2((int[]) obj);
-            case 15:
-                return ((ry2) obj).a;
-            default:
-                return ((r8c) obj).b;
-        }
-    }
-
-    public final /* synthetic */ Function compose(Function function) {
-        byte b = this.a;
-        return Function$-CC.$default$compose(this, function);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        canvas.clipRect(0.0f, 0.0f, getWidth() * this.a, getHeight());
+        super.dispatchDraw(canvas);
+        canvas.restore();
     }
 }

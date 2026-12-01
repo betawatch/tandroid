@@ -1,153 +1,122 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PathMeasure;
-import android.graphics.RectF;
-import android.view.View;
-import android.view.animation.LinearInterpolator;
+import android.widget.LinearLayout;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.ArrayDeque;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestTimeDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.WalletEngine2;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes3.dex */
-public final class puc extends View {
-    public ValueAnimator E;
-    public final Paint a;
-    private final Path b;
-    public final PathMeasure c;
-    public final String d;
-    public final RectF e;
-    public final float[] f;
-    public final float[] h;
-    public String n;
-    public float[] r;
-    public float s;
-    public float w;
-    public float x;
-    public float y;
+public final /* synthetic */ class puc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
 
-    public puc(Context context, String str) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Path();
-        this.c = new PathMeasure();
-        this.e = new RectF();
-        this.f = new float[2];
-        this.h = new float[2];
-        this.d = zuc.m0(str.toUpperCase().replace('_', ' ').replace('-', ' ')).concat("   ·   ");
-        paint.setColor(-16747826);
-        paint.setTextSize(hl.M(12.0f));
-        paint.setTypeface(hl.o1("fonts/rmono.ttf"));
+    public /* synthetic */ puc(c cVar, boolean[] zArr, a8 a8Var, puc pucVar) {
+        this.a = (byte) 1;
+        this.b = cVar;
+        this.c = zArr;
+        this.d = a8Var;
+        this.e = pucVar;
     }
 
-    public final void a() {
-        if (!isAttachedToWindow() || this.x <= 0.0f) {
-            return;
-        }
-        ValueAnimator valueAnimator = this.E;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, this.x);
-        this.E = ofFloat;
-        ofFloat.setDuration(Math.max(1L, (long) ((this.x / hl.M(24.0f)) * 1000.0f)));
-        this.E.setInterpolator(new LinearInterpolator());
-        this.E.setRepeatCount(-1);
-        this.E.addUpdateListener(new o3c(this, (byte) 10));
-        this.E.start();
-    }
-
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        a();
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        ValueAnimator valueAnimator = this.E;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.E = null;
-        }
-        super.onDetachedFromWindow();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        super.onDraw(canvas);
-        if (this.r == null || this.w <= 0.0f || this.x <= 0.0f) {
-            return;
-        }
-        int i = 0;
-        float f = 0.0f;
-        while (i < this.n.length()) {
-            float f2 = this.r[i] * this.s;
-            float f3 = ((f2 / 2.0f) + f) - this.y;
-            float f4 = this.w;
-            float f5 = f3 % f4;
-            if (f5 < 0.0f) {
-                f5 += f4;
-            }
-            if (this.n.charAt(i) != ' ') {
-                PathMeasure pathMeasure = this.c;
-                float[] fArr = this.f;
-                if (pathMeasure.getPosTan(f5, fArr, this.h)) {
-                    canvas.save();
-                    canvas.translate(fArr[0], fArr[1]);
-                    canvas.rotate((float) Math.toDegrees(Math.atan2(r7[1], r7[0])));
-                    canvas2 = canvas;
-                    canvas2.drawText(this.n, i, i + 1, (-this.r[i]) / 2.0f, hl.M(3.0f), this.a);
-                    canvas2.restore();
-                    f += f2;
-                    i++;
-                    canvas = canvas2;
+    @Override // java.lang.Runnable
+    public final void run() {
+        q0d g;
+        Object putIfAbsent;
+        TLRPC.TL_wallPaper tL_wallPaper;
+        TLRPC.Document document;
+        switch (this.a) {
+            case 0:
+                ((cwc) this.c).F0((LinearLayout) this.d, (c) this.b, (ix5) this.e);
+                return;
+            case 1:
+                c cVar = (c) this.b;
+                boolean[] zArr = (boolean[]) this.c;
+                a8 a8Var = (a8) this.d;
+                puc pucVar = (puc) this.e;
+                y53 y53Var = cVar.h;
+                if (y53Var.f() == null || zArr[0]) {
+                    return;
                 }
-            }
-            canvas2 = canvas;
-            f += f2;
-            i++;
-            canvas = canvas2;
+                a8Var.setSubtext(y53Var.i());
+                pucVar.run();
+                zArr[0] = true;
+                return;
+            case 2:
+                ((WalletEngine2) this.c).lambda$signMessage$13((lhc) this.d, (String) this.b, (String) this.e);
+                return;
+            case 3:
+                ((WalletEngine2) this.c).lambda$decryptTransactionComment$48((String) this.d, (byte[]) this.b, (lhc) this.e);
+                return;
+            case 4:
+                ((WalletEngine2) this.c).lambda$prepareRotateKey$38((byte[]) this.d, (String) this.b, (phc) this.e);
+                return;
+            case 5:
+                WalletEngine2.lambda$emulateSend$18((AtomicBoolean) this.c, (lhc) this.d, (TL_wallet.walletTransaction) this.b, (String) this.e);
+                return;
+            case 6:
+                b1d b1dVar = (b1d) this.c;
+                String str = (String) this.d;
+                ql5 ql5Var = (ql5) this.b;
+                a1d a1dVar = (a1d) this.e;
+                ConcurrentHashMap concurrentHashMap = d1d.a;
+                if ("fqv01SQemVIBAAAApND8LDRUhRU".equals(str)) {
+                    g = d1d.c();
+                } else {
+                    String a = ql5Var.a();
+                    ConcurrentHashMap concurrentHashMap2 = d1d.a;
+                    Object obj = concurrentHashMap2.get(a);
+                    if (obj == null && (putIfAbsent = concurrentHashMap2.putIfAbsent(a, (obj = new Object()))) != null) {
+                        obj = putIfAbsent;
+                    }
+                    synchronized (obj) {
+                        g = d1d.g(d1d.b(ql5Var));
+                    }
+                }
+                gl.d3(new z0d(b1dVar, g, a1dVar));
+                return;
+            case 7:
+                b1d b1dVar2 = (b1d) this.c;
+                TLObject tLObject = (TLObject) this.d;
+                a1d a1dVar2 = (a1d) this.b;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) this.e;
+                if ((tLObject instanceof TLRPC.TL_wallPaper) && (document = (tL_wallPaper = (TLRPC.TL_wallPaper) tLObject).document) != null) {
+                    a1dVar2.e = document;
+                    a1dVar2.f = tL_wallPaper;
+                    b1dVar2.c(a1dVar2);
+                    return;
+                } else {
+                    if (tL_error != null) {
+                        String str2 = a1dVar2.b;
+                        a.b.getSharedPreferences(ConnectionsManager.getInstance(b1dVar2.a).isTestBackend() ? "wallpaper_patterns_test" : "wallpaper_patterns", 0).edit().putLong(m00.i("rejected_", str2), System.currentTimeMillis()).apply();
+                    }
+                    b1dVar2.a(a1dVar2, null);
+                    return;
+                }
+            default:
+                d4d d4dVar = (d4d) this.c;
+                ((ArrayDeque) d4dVar.b).addLast(new c4d((ku2) this.d, (b29) this.b, (RequestTimeDelegate) this.e));
+                d4dVar.L();
+                return;
         }
     }
 
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        float M = hl.M(12.0f) + hl.M(266.0f);
-        RectF rectF = this.e;
-        rectF.set(((i - hl.M(212.0f)) / 2.0f) - hl.M(12.0f), hl.M(22.0f) - hl.M(12.0f), ((hl.M(212.0f) + i) / 2.0f) + hl.M(12.0f), M);
-        this.b.reset();
-        this.b.addRoundRect(rectF, hl.M(32.0f), hl.M(32.0f), Path.Direction.CW);
-        Path path = this.b;
-        PathMeasure pathMeasure = this.c;
-        pathMeasure.setPath(path, true);
-        this.w = pathMeasure.getLength();
-        Paint paint = this.a;
-        String str = this.d;
-        int max = Math.max(1, Math.round(this.w / paint.measureText(str)));
-        StringBuilder sb = new StringBuilder(str.length() * max);
-        int i5 = 0;
-        for (int i6 = 0; i6 < max; i6++) {
-            sb.append(str);
-        }
-        String sb2 = sb.toString();
-        this.n = sb2;
-        this.r = new float[sb2.length()];
-        float f = 0.0f;
-        while (i5 < this.n.length()) {
-            int i7 = i5 + 1;
-            this.r[i5] = paint.measureText(this.n, i5, i7);
-            f += this.r[i5];
-            i5 = i7;
-        }
-        float f2 = this.w;
-        this.s = f2 / f;
-        this.x = f2 / max;
-        a();
+    public /* synthetic */ puc(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = obj3;
+        this.e = obj4;
     }
 }

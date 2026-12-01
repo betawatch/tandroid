@@ -1,157 +1,201 @@
 // default package
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Point;
+import android.graphics.drawable.BitmapDrawable;
+import android.os.Bundle;
 import android.view.View;
-import android.view.ViewGroup;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class rla extends qa9 {
-    public final Context c;
-    public final jz9 e;
-    public qla f;
-    public final TLRPC.Chat n;
-    public final /* synthetic */ yma s;
-    public ArrayList d = new ArrayList();
-    public int h = 0;
-    public int r = 0;
+public final class rla implements kb9 {
+    public final /* synthetic */ gla a;
+    public final /* synthetic */ eoa b;
 
-    public rla(yma ymaVar, Context context) {
-        this.s = ymaVar;
-        this.c = context;
-        jz9 jz9Var = new jz9(true);
-        this.e = jz9Var;
-        jz9Var.a = new pla(this);
-        this.n = ymaVar.G1.e();
+    public rla(eoa eoaVar, gla glaVar) {
+        this.b = eoaVar;
+        this.a = glaVar;
     }
 
-    @Override // xa9
-    public final void A(ub9 ub9Var) {
-        View view = ub9Var.a;
-        if (view instanceof ul6) {
-            ((ul6) view).a();
+    @Override // kb9
+    public final void g() {
+        e eVar = this.b.y1;
+        if (eVar != null) {
+            Point point = gl.q;
+            if (point.x > point.y) {
+                eVar.finishPreviewFragment();
+            }
         }
     }
 
-    @Override // qa9
-    public final boolean D(ub9 ub9Var) {
+    /* JADX WARN: Removed duplicated region for block: B:89:0x01c1  */
+    /* JADX WARN: Removed duplicated region for block: B:91:0x0218  */
+    @Override // kb9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean h(float f, float f2, int i, View view) {
+        boolean z;
+        int i2;
+        View view2 = view;
+        eoa eoaVar = this.b;
+        rma rmaVar = eoaVar.d0;
+        int i3 = 0;
+        if (eoaVar.r1) {
+            return false;
+        }
+        gla glaVar = this.a;
+        if (glaVar.h.getAdapter() == eoaVar.V) {
+            return false;
+        }
+        if (!eoaVar.F1 || glaVar.F == 11) {
+            int i4 = glaVar.F;
+            if (i4 == 7 && (view2 instanceof yfc)) {
+                if (rmaVar.e.isEmpty()) {
+                    i2 = i;
+                } else {
+                    if (i >= rmaVar.e.size()) {
+                        return false;
+                    }
+                    i2 = ((Integer) rmaVar.e.get(i)).intValue();
+                }
+                if (i2 < 0 || i2 >= rmaVar.d.participants.participants.size()) {
+                    return false;
+                }
+                TLRPC.ChatParticipant chatParticipant = rmaVar.d.participants.participants.get(i2);
+                tb9 tb9Var = (tb9) view2.getParent();
+                while (true) {
+                    if (i3 >= tb9Var.getChildCount()) {
+                        break;
+                    }
+                    View childAt = tb9Var.getChildAt(i3);
+                    if (RecyclerView.S(childAt) == i) {
+                        view2 = childAt;
+                        break;
+                    }
+                    i3++;
+                }
+                return eoaVar.O0(chatParticipant, true, view2);
+            }
+            if (i4 == 1 && (view2 instanceof xja)) {
+                return eoaVar.N0(((xja) view2).getMessage(), view2, 0, true);
+            }
+            if (i4 == 3 && (view2 instanceof aka)) {
+                return eoaVar.N0(((aka) view2).getMessage(), view2, 0, true);
+            }
+            if ((i4 == 2 || i4 == 4) && (view2 instanceof tja)) {
+                return eoaVar.N0(((tja) view2).getMessage(), view2, 0, true);
+            }
+            if (i4 == 5 && (view2 instanceof zx2)) {
+                return eoaVar.N0((a87) ((zx2) view2).getParentObject(), view2, 0, true);
+            }
+            if ((i4 == 0 || (eoa.j0(i4) && eoaVar.p())) && (view2 instanceof ioa)) {
+                a87 messageObject = ((ioa) view2).getMessageObject();
+                if (messageObject != null) {
+                    return eoaVar.N0(messageObject, view2, glaVar.F, true);
+                }
+                return false;
+            }
+            int i5 = glaVar.F;
+            if (i5 != 10) {
+                if (i5 != 11) {
+                    return false;
+                }
+                eoaVar.U.E(view2);
+                return true;
+            }
+            qma qmaVar = eoaVar.T;
+            ArrayList arrayList = qmaVar.d;
+            eoa eoaVar2 = qmaVar.f;
+            if (i >= 0 && i < arrayList.size()) {
+                TLObject tLObject = (TLObject) arrayList.get(i);
+                Bundle bundle = new Bundle();
+                boolean z2 = tLObject instanceof TLRPC.Chat;
+                if (z2) {
+                    bundle.putLong("chat_id", ((TLRPC.Chat) tLObject).id);
+                } else if (tLObject instanceof TLRPC.User) {
+                    bundle.putLong("user_id", ((TLRPC.User) tLObject).id);
+                }
+                ov1 ov1Var = new ov1(bundle);
+                e eVar = eoaVar2.y1;
+                ysb ysbVar = eoaVar2.I1;
+                if (eVar instanceof ProfileActivity) {
+                    ProfileActivity profileActivity = (ProfileActivity) eVar;
+                    if (profileActivity.U != null) {
+                        int measuredWidth = (int) (profileActivity.fragmentView.getMeasuredWidth() / 6.0f);
+                        z = true;
+                        int measuredHeight = (int) (profileActivity.fragmentView.getMeasuredHeight() / 6.0f);
+                        Bitmap createBitmap = Bitmap.createBitmap(measuredWidth, measuredHeight, Bitmap.Config.ARGB_8888);
+                        Canvas canvas = new Canvas(createBitmap);
+                        canvas.scale(0.16666667f, 0.16666667f);
+                        profileActivity.fragmentView.draw(canvas);
+                        Utilities.stackBlurBitmap(createBitmap, Math.max(7, Math.max(measuredWidth, measuredHeight) / nr7.J2));
+                        profileActivity.U.setBackground(new BitmapDrawable(createBitmap));
+                        profileActivity.U.setAlpha(0.0f);
+                        profileActivity.U.setVisibility(0);
+                        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(R.drawable.popup_fixed_alert, 2, ysbVar, eoaVar2.getContext());
+                        aub.h(ctb.G8, ysbVar, actionBarPopupWindow$ActionBarPopupWindowLayout);
+                        if (z2) {
+                            if (!(tLObject instanceof TLRPC.User)) {
+                                return z;
+                            }
+                            eVar.presentFragmentAsPreview(ov1Var);
+                            return z;
+                        }
+                        a8 a8Var = new a8(eoaVar2.getContext(), false, false);
+                        a8Var.j(ve6.M0(2131747530, null), R.drawable.msg_channel, null);
+                        a8Var.setMinimumWidth(nr7.p2);
+                        a8Var.setOnClickListener(new gs8(qmaVar, (byte) 25));
+                        actionBarPopupWindow$ActionBarPopupWindowLayout.addView(a8Var);
+                        a8 a8Var2 = new a8(eoaVar2.getContext(), false, false);
+                        a8Var2.j(ve6.M0(2131746381, null), R.drawable.msg_addbot, null);
+                        a8Var2.setMinimumWidth(nr7.p2);
+                        a8Var2.setOnClickListener(new zd((Object) qmaVar, tLObject, i, (byte) 16));
+                        actionBarPopupWindow$ActionBarPopupWindowLayout.addView(a8Var2);
+                        eVar.presentFragmentAsPreviewWithMenu(ov1Var, actionBarPopupWindow$ActionBarPopupWindowLayout);
+                        return z;
+                    }
+                }
+                z = true;
+                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout2 = new ActionBarPopupWindow$ActionBarPopupWindowLayout(R.drawable.popup_fixed_alert, 2, ysbVar, eoaVar2.getContext());
+                aub.h(ctb.G8, ysbVar, actionBarPopupWindow$ActionBarPopupWindowLayout2);
+                if (z2) {
+                }
+            }
+        } else {
+            jla jlaVar = glaVar.h;
+            hb9 hb9Var = jlaVar.U0;
+            if (hb9Var != null) {
+                hb9Var.c(i, view2);
+                return true;
+            }
+            ib9 ib9Var = jlaVar.V0;
+            if (ib9Var != null) {
+                ib9Var.h(0.0f, 0.0f, i, view2);
+                return true;
+            }
+        }
         return true;
     }
 
-    public final TLObject E(int i) {
-        jz9 jz9Var = this.e;
-        int size = jz9Var.g.size();
-        if (i < 0 || i >= size) {
-            return null;
-        }
-        return (TLObject) jz9Var.g.get(i);
-    }
-
-    public final void F(String str, boolean z) {
-        if (this.f != null) {
-            Utilities.g.a(this.f);
-            this.f = null;
-        }
-        this.d.clear();
-        this.e.f(null, null);
-        this.e.g(null, true, false, true, false, gd2.T(this.n) ? this.n.id : 0L, false, 2, 0);
-        f();
-        byte b = 0;
-        int i = 0;
-        while (true) {
-            tla[] tlaVarArr = this.s.n0;
-            if (i >= tlaVarArr.length) {
-                break;
-            }
-            if (tlaVarArr[i].F == 7 && !TextUtils.isEmpty(str)) {
-                this.s.n0[i].w.e(true, z);
-            }
-            i++;
-        }
-        if (TextUtils.isEmpty(str)) {
-            return;
-        }
-        gp3 gp3Var = Utilities.g;
-        qla qlaVar = new qla(this, str, b);
-        this.f = qlaVar;
-        gp3Var.d(qlaVar, 300L);
-    }
-
-    @Override // xa9
-    public final int b() {
-        return this.h;
-    }
-
-    @Override // xa9
-    public final int d(int i) {
-        return 22;
-    }
-
-    @Override // xa9
-    public final void f() {
-        int size = this.e.g.size();
-        this.h = size;
-        if (size > 0) {
-            yma ymaVar = this.s;
-            if (ymaVar.Y0) {
-                tla tlaVar = ymaVar.n0[0];
-                if (tlaVar.F == 7 && tlaVar.h.getAdapter() != this) {
-                    ymaVar.z1(false);
-                }
+    @Override // kb9
+    public final void l(float f) {
+        e eVar = this.b.y1;
+        if (eVar != null) {
+            Point point = gl.q;
+            if (point.x > point.y) {
+                eVar.movePreviewFragment(f);
             }
         }
-        super.f();
-    }
-
-    @Override // xa9
-    public final void t(ub9 ub9Var, int i) {
-        TLRPC.User X1;
-        SpannableStringBuilder spannableStringBuilder;
-        yma ymaVar = this.s;
-        e eVar = ymaVar.y1;
-        TLObject E = E(i);
-        if (E instanceof TLRPC.ChannelParticipant) {
-            X1 = eVar.getMessagesController().X1(Long.valueOf(a77.B1(((TLRPC.ChannelParticipant) E).peer)));
-        } else if (!(E instanceof TLRPC.ChatParticipant)) {
-            return;
-        } else {
-            X1 = eVar.getMessagesController().X1(Long.valueOf(((TLRPC.ChatParticipant) E).user_id));
-        }
-        jfc.p(X1);
-        jz9 jz9Var = this.e;
-        jz9Var.g.size();
-        String str = jz9Var.n;
-        if (str != null) {
-            String r = jfc.r(X1);
-            spannableStringBuilder = new SpannableStringBuilder(r);
-            int z1 = hl.z1(r, str);
-            if (z1 != -1) {
-                spannableStringBuilder.setSpan(new kp4(xrb.q6, ymaVar.I1), z1, str.length() + z1, 33);
-            }
-        } else {
-            spannableStringBuilder = null;
-        }
-        View view = ub9Var.a;
-        if (view instanceof ul6) {
-            ul6 ul6Var = (ul6) view;
-            ul6Var.setTag(Integer.valueOf(i));
-            ul6Var.c(X1, spannableStringBuilder, null, false);
-        }
-    }
-
-    @Override // xa9
-    public final ub9 x(ViewGroup viewGroup, int i) {
-        yma ymaVar = this.s;
-        ul6 ul6Var = new ul6(this.c, 9, 5, true, ymaVar.I1);
-        vsb.h(xrb.d6, ymaVar.I1, ul6Var);
-        ul6Var.setDelegate(new pla(this));
-        return new ba9(ul6Var);
     }
 }

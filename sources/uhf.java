@@ -1,6 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import android.os.Parcel;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class uhf {
+public final class uhf extends n9d {
+    public final bo5 Z(iv7 iv7Var, String str, int i) {
+        Parcel R = R();
+        vqd.b(R, iv7Var);
+        R.writeString(str);
+        R.writeInt(i);
+        Parcel P = P(R, 2);
+        bo5 T = iv7.T(P.readStrongBinder());
+        P.recycle();
+        return T;
+    }
+
+    public final bo5 a0(iv7 iv7Var, String str, int i) {
+        Parcel R = R();
+        vqd.b(R, iv7Var);
+        R.writeString(str);
+        R.writeInt(i);
+        Parcel P = P(R, 4);
+        bo5 T = iv7.T(P.readStrongBinder());
+        P.recycle();
+        return T;
+    }
+
+    public final bo5 b0(iv7 iv7Var, String str, boolean z, long j) {
+        Parcel R = R();
+        vqd.b(R, iv7Var);
+        R.writeString(str);
+        R.writeInt(z ? 1 : 0);
+        R.writeLong(j);
+        Parcel P = P(R, 7);
+        bo5 T = iv7.T(P.readStrongBinder());
+        P.recycle();
+        return T;
+    }
+
+    public final bo5 c0(iv7 iv7Var, String str, int i, iv7 iv7Var2) {
+        Parcel R = R();
+        vqd.b(R, iv7Var);
+        R.writeString(str);
+        R.writeInt(i);
+        vqd.b(R, iv7Var2);
+        Parcel P = P(R, 8);
+        bo5 T = iv7.T(P.readStrongBinder());
+        P.recycle();
+        return T;
+    }
 }

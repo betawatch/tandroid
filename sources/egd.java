@@ -1,7 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public interface egd {
-    int zza();
+public final class egd extends mq2 {
+    public final /* synthetic */ byte f;
+    public final /* synthetic */ oq2 h;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ egd(oq2 oq2Var, byte b) {
+        super(oq2Var, (byte) 0);
+        this.f = b;
+        this.h = oq2Var;
+    }
+
+    @Override // mq2
+    public final Object b(int i) {
+        byte b = this.f;
+        oq2 oq2Var = this.h;
+        switch (b) {
+            case 0:
+                Object[] objArr = oq2Var.d;
+                objArr.getClass();
+                return objArr[i];
+            case 1:
+                return new vhd(oq2Var, i);
+            default:
+                Object[] objArr2 = oq2Var.e;
+                objArr2.getClass();
+                return objArr2[i];
+        }
+    }
 }

@@ -1,163 +1,195 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Typeface;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Paint;
+import android.view.View;
+import java.util.ArrayList;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class qj3 implements bq5 {
-    public final /* synthetic */ gk3 a;
+public final class qj3 extends kr9 {
+    public boolean T;
+    public xk3 U;
+    public final /* synthetic */ rk3 V;
+    public final /* synthetic */ Context W;
+    public final /* synthetic */ yk3 a0;
 
-    public qj3(gk3 gk3Var) {
-        this.a = gk3Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qj3(yk3 yk3Var, Context context, rk3 rk3Var, Context context2) {
+        super(context);
+        this.a0 = yk3Var;
+        this.V = rk3Var;
+        this.W = context2;
+        this.e = 0.0f;
+        this.n = new on((int[]) null);
+        this.N = true;
     }
 
-    @Override // bq5
-    public final void G(float f) {
-        w21 w21Var = this.a.k4;
-        if (w21Var != null) {
-            ((n21) w21Var.e).setProgress(f * 0.9f);
-        }
-    }
-
-    @Override // bq5
-    public final void N(boolean z, boolean z2) {
-        trb trbVar;
-        trb trbVar2;
-        gk3 gk3Var = this.a;
-        w21 w21Var = gk3Var.k4;
-        if (w21Var != null) {
-            w21Var.b();
-            gk3Var.k4 = null;
-        }
-        Activity parentActivity = gk3Var.getParentActivity();
-        trbVar = ((e) gk3Var).resourceProvider;
-        n21 n21Var = new n21(parentActivity, trbVar);
-        m21 m21Var = new m21(n21Var, parentActivity);
-        n21Var.b = m21Var;
-        m21Var.setWillNotDraw(false);
-        n21Var.addView(m21Var, rwe.i(32.0f, 32.0f, 8388627, 12.0f, 8.0f, 12.0f, 8.0f));
-        de0 de0Var = new de0(parentActivity);
-        n21Var.c = de0Var;
-        de0Var.setRoundRadius(hl.M(14.0f));
-        m21Var.addView(de0Var, rwe.e(28, 28, 17));
-        in inVar = new in(parentActivity, false, false, false);
-        n21Var.d = inVar;
-        inVar.setTypeface(Typeface.SANS_SERIF);
-        inVar.setTextSize(hl.M(15.0f));
-        inVar.setPadding(0, hl.M(8.0f), 0, hl.M(8.0f));
-        n21Var.addView(inVar, rwe.i(-2.0f, 18.0f, 8388627, 56.0f, 0.0f, 8.0f, 0.0f));
-        n21Var.setTextColor(n21Var.getThemedColor(xrb.yj));
-        n21Var.setBackground(n21Var.getThemedColor(xrb.wj));
-        if (z) {
-            de0Var.setImageBitmap(gk3Var.h4.r);
-        } else {
-            de0Var.setImageBitmap(PhotoViewer.r0().B4.n());
-        }
-        Activity parentActivity2 = gk3Var.getParentActivity();
-        trbVar2 = ((e) gk3Var).resourceProvider;
-        u21 u21Var = new u21(trbVar2, parentActivity2, true);
-        u21Var.e(xd6.M0(2131743207, null));
-        u21Var.b = new lh3(this, (byte) 6);
-        n21Var.setButton(u21Var);
-        n21Var.getButton().setVisibility(8);
-        inVar.c(xd6.M0(z2 ? 2131742342 : 2131742344, null), true, true);
-        w21 b = e31.b0(gk3Var).b(n21Var, -1);
-        gk3Var.k4 = b;
-        b.s = false;
-        b.i(false);
-        w21 w21Var2 = gk3Var.k4;
-        w21Var2.t = true;
-        w21Var2.j();
-    }
-
-    @Override // bq5
-    public final void T(final TLRPC.InputFile inputFile, final TLRPC.InputFile inputFile2, final double d, final String str, final TLRPC.PhotoSize photoSize, final TLRPC.PhotoSize photoSize2, final boolean z, final TLRPC.VideoSize videoSize) {
-        hl.d3(new Runnable() { // from class: pj3
-            @Override // java.lang.Runnable
-            public final void run() {
-                a aVar;
-                qj3 qj3Var = qj3.this;
-                gk3 gk3Var = qj3Var.a;
-                TLRPC.InputFile inputFile3 = inputFile;
-                TLRPC.InputFile inputFile4 = inputFile2;
-                TLRPC.VideoSize videoSize2 = videoSize;
-                if (inputFile3 == null && inputFile4 == null && videoSize2 == null) {
-                    gk3Var.i4 = photoSize2.location;
-                    gk3Var.j4 = photoSize.location;
-                } else {
-                    if (gk3Var.i4 == null) {
-                        return;
-                    }
-                    TLRPC.TL_photos_uploadProfilePhoto tL_photos_uploadProfilePhoto = new TLRPC.TL_photos_uploadProfilePhoto();
-                    if (inputFile3 != null) {
-                        tL_photos_uploadProfilePhoto.file = inputFile3;
-                        tL_photos_uploadProfilePhoto.flags |= 1;
-                    }
-                    if (inputFile4 != null) {
-                        tL_photos_uploadProfilePhoto.video = inputFile4;
-                        int i = tL_photos_uploadProfilePhoto.flags;
-                        tL_photos_uploadProfilePhoto.video_start_ts = d;
-                        tL_photos_uploadProfilePhoto.flags = i | 6;
-                    }
-                    if (videoSize2 != null) {
-                        tL_photos_uploadProfilePhoto.video_emoji_markup = videoSize2;
-                        tL_photos_uploadProfilePhoto.flags |= 16;
-                    }
-                    gk3Var.getConnectionsManager().sendRequest(tL_photos_uploadProfilePhoto, new xi1(qj3Var, str, z, (byte) 2));
-                }
-                aVar = ((e) gk3Var).actionBar;
-                aVar.t().requestLayout();
+    @Override // kr9
+    public final void d(boolean z) {
+        xk3 xk3Var = this.U;
+        xk3Var.c.G = true;
+        xk3Var.d.N(this.U.a, c());
+        xk3 xk3Var2 = this.U;
+        xk3Var2.d.H = false;
+        xk3Var2.H.H = false;
+        yk3 yk3Var = this.a0;
+        yk3Var.T4(false, true);
+        this.U.a.setClipChildren(true);
+        this.U.a.invalidate();
+        this.U.d.f();
+        this.U.H.f();
+        this.U.a.H1(null, 0.0f, z);
+        yk3Var.E = false;
+        this.V.requestLayout();
+        if (!c()) {
+            yk3Var.R = true;
+            if (yk3Var.O != 0.0f) {
+                yk3Var.S = true;
             }
-        });
-    }
-
-    @Override // bq5
-    public final boolean f() {
-        return true;
-    }
-
-    @Override // bq5
-    public final ng8 getCloseIntoObject() {
-        gk3 gk3Var = this.a;
-        w21 w21Var = gk3Var.k4;
-        if (w21Var == null) {
-            return null;
+            View view = yk3Var.fragmentView;
+            if (view != null) {
+                view.invalidate();
+            }
         }
-        n21 n21Var = (n21) w21Var.e;
-        ng8 ng8Var = new ng8();
-        int[] iArr = new int[2];
-        de0 de0Var = n21Var.c;
-        de0 de0Var2 = n21Var.c;
-        de0Var.getLocationInWindow(iArr);
-        ng8Var.b = iArr[0];
-        ng8Var.c = iArr[1];
-        ng8Var.d = gk3Var.fragmentView;
-        ImageReceiver imageReceiver = de0Var2.getImageReceiver();
-        ng8Var.a = imageReceiver;
-        ng8Var.e = imageReceiver.p();
-        ng8Var.i = 0;
-        ng8Var.h = ng8Var.a.X0;
-        ng8Var.k = de0Var2.getScaleX();
-        return ng8Var;
+        fk3 fk3Var = yk3Var.D0;
+        if (fk3Var != null) {
+            fk3Var.S();
+        }
+        yk3Var.r5(false, true);
+        yk3Var.Y2();
+        yk3Var.p5();
     }
 
-    @Override // bq5
-    public final String getInitialSearchString() {
-        return null;
+    @Override // kr9
+    public final void e(boolean z) {
+        k15 k15Var;
+        int i;
+        yk3 yk3Var = this.a0;
+        yk3Var.E = true;
+        yk3Var.F = z;
+        this.V.requestLayout();
+        xk3 xk3Var = yk3Var.f0[0];
+        this.U = xk3Var;
+        if (xk3Var.G == null) {
+            xk3Var.G = new oj3(this.W, null);
+            k15Var = ((e) yk3Var).glassEngine;
+            k15Var.b(this.U.G);
+            this.U.G.setLayoutManager(new pj3(this, this.U));
+            xk3 xk3Var2 = this.U;
+            int i2 = this.U.s;
+            int i3 = yk3Var.Y2;
+            boolean z2 = yk3Var.n2;
+            ArrayList arrayList = yk3Var.K2;
+            i = ((e) yk3Var).currentAccount;
+            xk3Var2.H = new jl3(yk3Var, this.W, i2, i3, z2, arrayList, i, yk3Var.H);
+            xk3 xk3Var3 = this.U;
+            jl3 jl3Var = xk3Var3.H;
+            jl3Var.T = true;
+            xk3Var3.G.setAdapter(jl3Var);
+            xk3 xk3Var4 = this.U;
+            xk3Var4.addView(xk3Var4.G);
+        }
+        if (!z) {
+            yk3Var.R = false;
+            yc9 M = this.U.a.M((yk3Var.x3() && this.U.s == 0) ? 1 : 0, false);
+            yk3Var.V4((M == null || M.a.getTop() < this.U.a.getPaddingTop()) ? -yk3Var.p3() : 0.0f);
+        }
+        this.U.a.G0();
+        xk3 xk3Var5 = this.U;
+        jl3 jl3Var2 = xk3Var5.H;
+        jl3Var2.h = xk3Var5.s;
+        jl3Var2.f();
+        xk3 xk3Var6 = this.U;
+        xk3Var6.d.N(xk3Var6.a, false);
+        xk3 xk3Var7 = this.U;
+        xk3Var7.d.H = true;
+        xk3Var7.H.H = true;
+        xk3Var7.c.H = false;
+        yk3Var.T4(true, true);
+        yk3Var.A3(this.T);
+        this.U.d.f();
+        this.U.H.f();
+        float f = yk3Var.O;
+        if (z) {
+            f = -f;
+        }
+        xk3 xk3Var8 = this.U;
+        xk3Var8.a.H1(xk3Var8.G, f, false);
+        this.U.a.setClipChildren(false);
+        this.U.a.G0();
+        yk3Var.Y2();
+        yk3Var.p5();
     }
 
-    @Override // bq5
-    public final boolean w() {
-        return true;
+    @Override // kr9
+    public final boolean getOccupyStatusbar() {
+        a aVar;
+        a aVar2;
+        yk3 yk3Var = this.a0;
+        aVar = ((e) yk3Var).actionBar;
+        if (aVar == null) {
+            return false;
+        }
+        aVar2 = ((e) yk3Var).actionBar;
+        return aVar2.getOccupyStatusBar();
     }
 
-    @Override // bq5
-    public final void S() {
+    @Override // kr9
+    public final void setOpenProgress(float f) {
+        a aVar;
+        a aVar2;
+        uk3 uk3Var;
+        a aVar3;
+        a aVar4;
+        a aVar5;
+        a aVar6;
+        boolean z = f > 0.0f;
+        if (this.T != z) {
+            this.T = z;
+        }
+        yk3 yk3Var = this.a0;
+        View view = yk3Var.fragmentView;
+        if (view != null) {
+            view.invalidate();
+        }
+        aVar = ((e) yk3Var).actionBar;
+        if (aVar.getTitleTextView() != null) {
+            aVar4 = ((e) yk3Var).actionBar;
+            aVar4.getTitleTextView().setAlpha(1.0f - f);
+            aVar5 = ((e) yk3Var).actionBar;
+            if (aVar5.getTitleTextView().getAlpha() > 0.0f) {
+                aVar6 = ((e) yk3Var).actionBar;
+                aVar6.getTitleTextView().setVisibility(0);
+            }
+        }
+        aVar2 = ((e) yk3Var).actionBar;
+        if (aVar2.getBackButton() != null) {
+            aVar3 = ((e) yk3Var).actionBar;
+            aVar3.getBackButton().setAlpha(f != 1.0f ? 1.0f : 0.0f);
+        }
+        if (yk3Var.Y2 != 0 || yk3Var.a3 != 0) {
+            Paint paint = yk3Var.h1;
+            int i = ctb.d6;
+            paint.setColor(yn2.f(f, yk3Var.getThemedColor(i), yk3Var.getThemedColor(i)));
+        }
+        xk3 xk3Var = this.U;
+        if (xk3Var != null) {
+            xk3Var.a.setOpenRightFragmentProgress(f);
+        }
+        yk3Var.X2();
+        yk3Var.c3();
+        yk3Var.P2();
+        yk3Var.Z2();
+        xk3 xk3Var2 = yk3Var.f0[0];
+        if (xk3Var2 != null && (uk3Var = xk3Var2.a) != null) {
+            uk3Var.requestLayout();
+        }
+        View view2 = yk3Var.fragmentView;
+        if (view2 != null) {
+            view2.invalidate();
+        }
     }
 }

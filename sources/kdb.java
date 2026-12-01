@@ -1,53 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class kdb extends lc3 {
-    public final /* synthetic */ pdb F;
+import android.graphics.Insets;
+import android.graphics.Rect;
+import android.os.Build;
+import android.view.View;
+import android.view.WindowInsets;
 
-    public kdb(pdb pdbVar) {
-        this.F = pdbVar;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class kdb implements View.OnApplyWindowInsetsListener {
+    public final /* synthetic */ ldb a;
+
+    public kdb(ldb ldbVar) {
+        this.a = ldbVar;
     }
 
-    @Override // lc3
-    public final void M() {
-        pdb pdbVar = this.F;
-        udb udbVar = pdbVar.a0;
-        int i = udb.X1;
-        udbVar.b.invalidate();
-        pdbVar.e.invalidate();
-    }
-
-    @Override // lc3
-    public final void O() {
-        pdb pdbVar = this.F;
-        udb udbVar = pdbVar.a0;
-        int i = udb.X1;
-        udbVar.b.invalidate();
-        pdbVar.e.invalidate();
-    }
-
-    @Override // lc3
-    public final void P(ub9 ub9Var) {
-        pdb pdbVar = this.F;
-        udb udbVar = pdbVar.a0;
-        int i = udb.X1;
-        udbVar.b.invalidate();
-        pdbVar.e.invalidate();
-        pdbVar.f.invalidate();
-    }
-
-    @Override // lc3
-    public final void Q() {
-        pdb pdbVar = this.F;
-        udb udbVar = pdbVar.a0;
-        int i = udb.X1;
-        udbVar.b.invalidate();
-        pdbVar.e.invalidate();
-    }
-
-    @Override // vpa
-    public final boolean t(ub9 ub9Var) {
-        return true;
+    @Override // android.view.View.OnApplyWindowInsetsListener
+    public final WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
+        WindowInsets windowInsets2;
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        ldb ldbVar = this.a;
+        hdb hdbVar = ldbVar.b;
+        Rect rect = ldbVar.h;
+        int i5 = Build.VERSION.SDK_INT;
+        if (i5 >= 30) {
+            Insets insets = windowInsets.getInsets(647);
+            i = insets.left;
+            i2 = insets.top;
+            i3 = insets.right;
+            i4 = insets.bottom;
+            rect.set(i, i2, i3, i4);
+        } else {
+            rect.set(windowInsets.getStableInsetLeft(), windowInsets.getStableInsetTop(), windowInsets.getStableInsetRight(), windowInsets.getStableInsetBottom());
+        }
+        hdbVar.setPadding(rect.left, rect.top, rect.right, rect.bottom);
+        hdbVar.requestLayout();
+        if (i5 < 30) {
+            return windowInsets.consumeSystemWindowInsets();
+        }
+        windowInsets2 = WindowInsets.CONSUMED;
+        return windowInsets2;
     }
 }

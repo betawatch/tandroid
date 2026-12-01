@@ -1,71 +1,259 @@
 // default package
 
+import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.ShapeDrawable;
 import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
-import org.telegram.tgnet.TLObject;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class m8a extends rqa {
-    public int m0;
-    public final /* synthetic */ s8a n0;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final class m8a extends FrameLayout {
+    public final LinearLayout a;
+    public final Paint b;
+    public final TextView c;
+    public final TextView d;
+    public final RectF e;
+    public float f;
+    public float h;
+    public final RectF n;
+    public float r;
+    public boolean s;
+    public final rf9 w;
+    public ValueAnimator x;
+    public final /* synthetic */ u8a y;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m8a(s8a s8aVar, Context context) {
-        super(context, null);
-        this.n0 = s8aVar;
-        this.m0 = -1;
-    }
+    public m8a(u8a u8aVar, Context context) {
+        super(context);
+        this.y = u8aVar;
+        final byte b = 1;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.e = new RectF();
+        this.n = new RectF();
+        this.r = 1.0f;
+        int i = ctb.i6;
+        d73 d73Var = u8aVar.s;
+        paint.setColor(ctb.v0(i, d73Var));
+        LinearLayout linearLayout = new LinearLayout(context);
+        final byte b2 = 0;
+        linearLayout.setOrientation(0);
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setText(ve6.M0(2131754271, null));
+        int i2 = ctb.j5;
+        aub.X(textView, i2, d73Var);
+        textView.setTextSize(1, 14.0f);
+        textView.setTypeface(gl.o());
+        textView.setPadding(gl.M(12.0f), gl.M(4.0f), gl.M(12.0f), gl.M(4.0f));
+        TextView textView2 = new TextView(context);
+        this.d = textView2;
+        textView2.setText(ve6.M0(2131751737, null));
+        aub.X(textView2, i2, d73Var);
+        textView2.setTextSize(1, 14.0f);
+        textView2.setTypeface(gl.o());
+        textView2.setPadding(gl.M(12.0f), gl.M(4.0f), gl.M(12.0f), gl.M(4.0f));
+        linearLayout.setPadding(0, gl.M(6.0f), 0, gl.M(6.0f));
+        linearLayout.addView(textView, uxe.t(-2, -2, 0, 13, 0, 0, 0));
+        linearLayout.addView(textView2, uxe.t(-2, -2, 0, 0, 0, 0, 0));
+        LinearLayout linearLayout2 = new LinearLayout(getContext());
+        this.a = linearLayout2;
+        linearLayout2.setPadding(gl.M(6.0f), 0, gl.M(6.0f), 0);
+        ShapeDrawable b0 = ctb.b0(gl.M(26.0f), ctb.v0(i, d73Var));
+        wtb M = aub.M(i);
+        linearLayout2.setBackground(b0);
+        aub.j(linearLayout2, b0, M, null, d73Var);
+        linearLayout2.setOrientation(0);
+        rf9 rf9Var = new rf9(getContext());
+        this.w = rf9Var;
+        rf9Var.r = true;
+        rf9Var.a(R.drawable.menu_views_reactions3, false);
+        ImageView imageView = new ImageView(getContext());
+        imageView.setScaleType(ImageView.ScaleType.FIT_XY);
+        imageView.setImageDrawable(rf9Var);
+        imageView.setPadding(gl.M(1.0f), gl.M(1.0f), gl.M(1.0f), gl.M(1.0f));
+        linearLayout2.addView(imageView, uxe.o(26, 26));
+        ImageView imageView2 = new ImageView(getContext());
+        imageView2.setImageResource(R.drawable.arrow_more);
+        linearLayout2.addView(imageView2, uxe.o(16, 26));
+        addView(linearLayout, uxe.c(-2.0f, -2));
+        addView(linearLayout2, uxe.d(-2, -2.0f, 5, 13.0f, 6.0f, 13.0f, 6.0f));
+        textView.setOnClickListener(new View.OnClickListener(this) { // from class: j8a
+            public final /* synthetic */ m8a b;
 
-    @Override // rqa
-    public final boolean O() {
-        return false;
-    }
-
-    @Override // rqa
-    public final boolean P() {
-        return false;
-    }
-
-    @Override // rqa
-    public final void S() {
-        this.n0.n1.invalidate();
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view == this.M) {
-            return true;
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override // rqa, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        s8a s8aVar = this.n0;
-        LinearLayout linearLayout = s8aVar.d2;
-        linearLayout.setTranslationY(((i4 - i2) - linearLayout.getMeasuredHeight()) / 2.0f);
-        fl1 fl1Var = s8aVar.f2;
-        fl1Var.k0(fl1Var.getY() + linearLayout.getY(), getBackgroundSizeY());
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        if (this.m0 != -1) {
-            super.onMeasure(i, i2);
-            int measuredHeight = getMeasuredHeight();
-            int i3 = this.m0;
-            if (measuredHeight < i3) {
-                i2 = View.MeasureSpec.makeMeasureSpec(Math.max(i3, getMeasuredHeight()), TLObject.FLAG_31);
+            {
+                this.b = this;
             }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b3 = b2;
+                m8a m8aVar = this.b;
+                switch (b3) {
+                    case 0:
+                        u8a u8aVar2 = m8aVar.y;
+                        i8a i8aVar = u8aVar2.P;
+                        if (i8aVar.b) {
+                            i8aVar.b = false;
+                            u8aVar2.g(true);
+                            u8aVar2.e();
+                            break;
+                        }
+                        break;
+                    case 1:
+                        u8a u8aVar3 = m8aVar.y;
+                        i8a i8aVar2 = u8aVar3.P;
+                        if (!i8aVar2.b) {
+                            i8aVar2.b = true;
+                            u8aVar3.g(true);
+                            u8aVar3.e();
+                            break;
+                        }
+                        break;
+                    default:
+                        u8a u8aVar4 = m8aVar.y;
+                        l8a l8aVar = new l8a(m8aVar, m8aVar.getContext(), u8aVar4.s);
+                        u8aVar4.f = l8aVar;
+                        LinearLayout linearLayout3 = m8aVar.a;
+                        int M2 = (-linearLayout3.getMeasuredHeight()) - gl.M(8.0f);
+                        l8aVar.a = true;
+                        ((m8) l8aVar.b).showAsDropDown(linearLayout3, 0, M2);
+                        break;
+                }
+            }
+        });
+        textView2.setOnClickListener(new View.OnClickListener(this) { // from class: j8a
+            public final /* synthetic */ m8a b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b3 = b;
+                m8a m8aVar = this.b;
+                switch (b3) {
+                    case 0:
+                        u8a u8aVar2 = m8aVar.y;
+                        i8a i8aVar = u8aVar2.P;
+                        if (i8aVar.b) {
+                            i8aVar.b = false;
+                            u8aVar2.g(true);
+                            u8aVar2.e();
+                            break;
+                        }
+                        break;
+                    case 1:
+                        u8a u8aVar3 = m8aVar.y;
+                        i8a i8aVar2 = u8aVar3.P;
+                        if (!i8aVar2.b) {
+                            i8aVar2.b = true;
+                            u8aVar3.g(true);
+                            u8aVar3.e();
+                            break;
+                        }
+                        break;
+                    default:
+                        u8a u8aVar4 = m8aVar.y;
+                        l8a l8aVar = new l8a(m8aVar, m8aVar.getContext(), u8aVar4.s);
+                        u8aVar4.f = l8aVar;
+                        LinearLayout linearLayout3 = m8aVar.a;
+                        int M2 = (-linearLayout3.getMeasuredHeight()) - gl.M(8.0f);
+                        l8aVar.a = true;
+                        ((m8) l8aVar.b).showAsDropDown(linearLayout3, 0, M2);
+                        break;
+                }
+            }
+        });
+        final byte b3 = 2;
+        linearLayout2.setOnClickListener(new View.OnClickListener(this) { // from class: j8a
+            public final /* synthetic */ m8a b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b32 = b3;
+                m8a m8aVar = this.b;
+                switch (b32) {
+                    case 0:
+                        u8a u8aVar2 = m8aVar.y;
+                        i8a i8aVar = u8aVar2.P;
+                        if (i8aVar.b) {
+                            i8aVar.b = false;
+                            u8aVar2.g(true);
+                            u8aVar2.e();
+                            break;
+                        }
+                        break;
+                    case 1:
+                        u8a u8aVar3 = m8aVar.y;
+                        i8a i8aVar2 = u8aVar3.P;
+                        if (!i8aVar2.b) {
+                            i8aVar2.b = true;
+                            u8aVar3.g(true);
+                            u8aVar3.e();
+                            break;
+                        }
+                        break;
+                    default:
+                        u8a u8aVar4 = m8aVar.y;
+                        l8a l8aVar = new l8a(m8aVar, m8aVar.getContext(), u8aVar4.s);
+                        u8aVar4.f = l8aVar;
+                        LinearLayout linearLayout3 = m8aVar.a;
+                        int M2 = (-linearLayout3.getMeasuredHeight()) - gl.M(8.0f);
+                        l8aVar.a = true;
+                        ((m8) l8aVar.b).showAsDropDown(linearLayout3, 0, M2);
+                        break;
+                }
+            }
+        });
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        Rect rect;
+        float f;
+        if (this.y.U) {
+            boolean z = this.s;
+            TextView textView = this.d;
+            float f2 = 0.5f;
+            TextView textView2 = this.c;
+            if (z) {
+                rect = gl.Q;
+                textView.getHitRect(rect);
+                f = 1.0f;
+            } else {
+                rect = gl.Q;
+                textView2.getHitRect(rect);
+                f = 0.5f;
+                f2 = 1.0f;
+            }
+            RectF rectF = this.n;
+            rectF.set(rect);
+            float f3 = this.r;
+            if (f3 != 1.0f) {
+                f2 = gl.S1(this.f, f2, f3);
+                f = gl.S1(this.h, f, this.r);
+                gl.W1(this.r, this.e, rectF, rectF);
+            }
+            textView2.setAlpha(f2);
+            textView.setAlpha(f);
+            float height = rectF.height() / 2.0f;
+            canvas.drawRoundRect(rectF, height, height, this.b);
         }
-        super.onMeasure(i, i2);
-        int i4 = this.m0;
-        if (i4 == -1) {
-            this.m0 = Math.max(i4, getMeasuredHeight());
-        }
+        super.dispatchDraw(canvas);
     }
 }

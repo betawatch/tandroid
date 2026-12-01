@@ -1,52 +1,123 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import android.content.Context;
+import android.view.View;
+import android.widget.LinearLayout;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class u2c extends kb9 {
-    public int a;
-    public int b;
-    public final /* synthetic */ r3c c;
+public final class u2c extends LinearLayout implements vsb {
+    public final ysb a;
+    public final ne0 b;
+    public final t96 c;
+    public final t96 d;
+    public int e;
+    public int f;
 
-    public u2c(r3c r3cVar) {
-        this.c = r3cVar;
+    public u2c(Context context, ysb ysbVar) {
+        super(context);
+        this.e = 90;
+        this.a = ysbVar;
+        setOrientation(1);
+        ne0 ne0Var = new ne0(context);
+        this.b = ne0Var;
+        ne0Var.getImageReceiver().N(1);
+        ne0Var.getImageReceiver().M(1);
+        ne0Var.setOnClickListener(new mxa(this, (byte) 21));
+        addView(ne0Var, uxe.t(90, 90, 17, 0, 9, 0, 9));
+        t96 t96Var = new t96(context, null);
+        this.c = t96Var;
+        t96Var.setTextSize(1, 20.0f);
+        t96Var.setGravity(17);
+        t96Var.setTypeface(gl.o());
+        t96Var.setTextAlignment(4);
+        addView(t96Var, uxe.t(-1, -2, 17, 48, 0, 48, 10));
+        t96 t96Var2 = new t96(context, null);
+        this.d = t96Var2;
+        t96Var2.setTextSize(1, 14.0f);
+        t96Var2.setGravity(17);
+        t96Var2.setTextAlignment(4);
+        addView(t96Var2, uxe.t(-1, -2, 17, 48, 0, 48, 17));
+        updateColors();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:15:0x0038  */
-    @Override // kb9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        boolean z;
-        boolean z2;
-        r3c r3cVar = this.c;
-        int K0 = r3cVar.G.K0();
-        if (K0 != -1) {
-            ub9 L = recyclerView.L(K0);
-            int top = L != null ? L.a.getTop() : 0;
-            int i3 = this.a;
-            if (i3 == K0) {
-                int i4 = this.b;
-                int i5 = i4 - top;
-                z = top < i4;
-                if (Math.abs(i5) <= 1) {
-                    z2 = false;
-                    if (z2) {
-                        r3cVar.G0(z || !r3cVar.L, true);
-                    }
-                    this.a = K0;
-                    this.b = top;
-                }
-            } else {
-                z = K0 > i3;
-            }
-            z2 = true;
-            if (z2) {
-            }
-            this.a = K0;
-            this.b = top;
+    public final void a(CharSequence charSequence, CharSequence charSequence2) {
+        t96 t96Var = this.c;
+        t96Var.setText(charSequence);
+        t96Var.setVisibility(0);
+        t96 t96Var2 = this.d;
+        t96Var2.setText(charSequence2);
+        t96Var2.setMaxWidth(lj5.a(charSequence2, t96Var2.getPaint()));
+        t96Var2.requestLayout();
+        updateColors();
+    }
+
+    @Override // vsb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(ctb.G6));
+        hashSet.add(Integer.valueOf(ctb.Xc));
+        hashSet.add(Integer.valueOf(ctb.B6));
+    }
+
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    }
+
+    public void setEmoji(int i) {
+        if (this.f != i) {
+            this.f = i;
+            r69 r69Var = new r69(i, gl.M(90.0f), gl.M(90.0f));
+            ne0 ne0Var = this.b;
+            ne0Var.setImageDrawable(r69Var);
+            ne0Var.getImageReceiver().M(2);
         }
+    }
+
+    public void setEmojiSize(int i) {
+        if (this.e != i) {
+            this.e = i;
+            updateColors();
+        }
+    }
+
+    public void setEmojiStatic(int i) {
+        if (this.f != i) {
+            ne0 ne0Var = this.b;
+            ne0Var.b();
+            this.f = i;
+            ne0Var.setImageResource(i);
+        }
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.c.setVisibility(8);
+        t96 t96Var = this.d;
+        t96Var.setText(charSequence);
+        t96Var.setMaxWidth(lj5.a(charSequence, t96Var.getPaint()));
+        t96Var.requestLayout();
+        updateColors();
+    }
+
+    @Override // vsb
+    public final void updateColors() {
+        int i = ctb.G6;
+        ysb ysbVar = this.a;
+        int v0 = ctb.v0(i, ysbVar);
+        t96 t96Var = this.c;
+        t96Var.setTextColor(v0);
+        int i2 = ctb.Xc;
+        t96Var.setLinkTextColor(ctb.v0(i2, ysbVar));
+        if (t96Var.getVisibility() != 0) {
+            i = ctb.B6;
+        }
+        int v02 = ctb.v0(i, ysbVar);
+        t96 t96Var2 = this.d;
+        t96Var2.setTextColor(v02);
+        t96Var2.setLinkTextColor(ctb.v0(i2, ysbVar));
+        int i3 = this.e;
+        this.b.setLayoutParams(uxe.t(i3, i3, 17, 0, t96Var.getVisibility() == 0 ? 0 : 9, 0, 9));
     }
 }

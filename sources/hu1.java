@@ -1,27 +1,69 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.ThemeActivity;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class hu1 implements te7 {
-    public final /* synthetic */ fq1 a;
-    public final /* synthetic */ cv1 b;
-    public final /* synthetic */ mu1 c;
+public final /* synthetic */ class hu1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yu1 b;
 
-    public hu1(mu1 mu1Var, fq1 fq1Var, cv1 cv1Var) {
-        this.c = mu1Var;
-        this.a = fq1Var;
-        this.b = cv1Var;
+    public /* synthetic */ hu1(yu1 yu1Var, byte b) {
+        this.a = b;
+        this.b = yu1Var;
     }
 
-    @Override // te7
-    public final void a() {
-        this.a.c(false);
-        this.c.a.presentFragment(this.b);
-    }
-
-    @Override // te7
-    public final void l(boolean z) {
-        this.a.c(false);
-        this.c.a.presentFragment(this.b);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        yu1 yu1Var = this.b;
+        switch (b) {
+            case 0:
+                ov1 ov1Var = yu1Var.a;
+                ov1Var.v5 = null;
+                ov1Var.w5 = null;
+                break;
+            case 1:
+                ov1 ov1Var2 = yu1Var.a;
+                new np8((e) ov1Var2, 8, true).show();
+                ov1Var2.getMessagesController().O3();
+                break;
+            case 2:
+                ov1 ov1Var3 = yu1Var.a;
+                new np8((e) ov1Var3, 8, true).show();
+                ov1Var3.getMessagesController().O3();
+                break;
+            case 3:
+                ov1 ov1Var4 = yu1Var.a;
+                new np8((e) ov1Var4, 8, true).show();
+                ov1Var4.getMessagesController().O3();
+                break;
+            case 4:
+                yu1Var.a.presentFragment(new PremiumPreviewFragment(0, "similar_channels"));
+                break;
+            case 5:
+                ov1 ov1Var5 = yu1Var.a;
+                ov1Var5.v5 = null;
+                ov1Var5.w5 = null;
+                break;
+            case 6:
+                yu1Var.a.a0.o1();
+                break;
+            case 7:
+                yu1Var.a.a0.o1();
+                break;
+            case 8:
+                ov1 ov1Var6 = yu1Var.a;
+                ThemeActivity themeActivity = new ThemeActivity(0);
+                themeActivity.V0 = true;
+                ov1Var6.presentFragment(themeActivity);
+                break;
+            default:
+                ov1 ov1Var7 = yu1Var.a;
+                ov1Var7.showDialog(new np8((e) ov1Var7, 39, false));
+                break;
+        }
     }
 }

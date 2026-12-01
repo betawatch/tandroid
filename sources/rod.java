@@ -1,19 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class rod implements cu7 {
-    public static final rod a = new rod();
+public abstract class rod {
+    public static final ha4 a;
+    public static final ha4[] b;
 
     static {
-        irb.z(irb.o(ogd.class, irb.s(irb.o(ogd.class, irb.s(irb.o(ogd.class, irb.s(irb.o(ogd.class, new lfd(1)), 2)), 3)), 4)));
-    }
-
-    @Override // x34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+        ha4 ha4Var = new ha4("sms_code_autofill", 2L);
+        ha4 ha4Var2 = new ha4("sms_code_browser", 2L);
+        ha4 ha4Var3 = new ha4("sms_retrieve", 1L);
+        a = ha4Var3;
+        b = new ha4[]{ha4Var, ha4Var2, ha4Var3, new ha4("user_consent", 3L)};
     }
 }

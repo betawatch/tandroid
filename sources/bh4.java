@@ -1,42 +1,20 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class bh4 extends f76 {
-    public final /* synthetic */ yf2 r;
+public final class bh4 extends mi5 {
+    public final ri r;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bh4(yf2 yf2Var, Context context) {
+    public bh4(Context context, ysb ysbVar) {
         super(context);
-        this.r = yf2Var;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x0032, code lost:
-    
-        if ((hl.M(21.0f) + r6.getRight()) > ((ih4) r5.r.J).getMeasuredWidth()) goto L12;
-     */
-    @Override // f76, qb9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void g(View view, pb9 pb9Var) {
-        int j = j(o(), view);
-        if (j > 0 || (j == 0 && view.getLeft() - hl.M(21.0f) < 0)) {
-            j += hl.M(60.0f);
-        } else {
-            if (j >= 0) {
-                if (j == 0) {
-                }
-            }
-            j -= hl.M(60.0f);
-        }
-        int k = k(p(), view);
-        int max = Math.max(lq7.J2, m((int) Math.sqrt((k * k) + (j * j))));
-        if (max > 0) {
-            pb9Var.b(-j, -k, max, this.j);
-        }
+        ri riVar = new ri(context, true, true, true, (byte) 1);
+        this.r = riVar;
+        riVar.setGravity(ve6.a0 ? 3 : 5);
+        aub.U(riVar, ctb.L6, ysbVar);
+        riVar.setTextSize(gl.O(15.0f));
+        addView(riVar, uxe.d(-1, 18.0f, (ve6.a0 ? 3 : 5) | 48, 22.0f, 17.0f, 22.0f, 0.0f));
+        f4f.b(riVar, 0.04f, 1.2f);
     }
 }

@@ -1,78 +1,145 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
+import android.widget.FrameLayout;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class p43 extends Drawable {
-    public final Drawable a;
-    public final Drawable b;
-    public float c;
-    public float d = 255.0f;
+public final class p43 implements y43 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ FrameLayout b;
 
-    public p43(Drawable drawable, Drawable drawable2) {
-        this.a = drawable;
-        this.b = drawable2;
-        if (drawable != null) {
-            drawable.setCallback(new o43(this, (byte) 0));
-        }
-        if (drawable2 != null) {
-            drawable2.setCallback(new o43(this, (byte) 1));
-        }
+    public /* synthetic */ p43(FrameLayout frameLayout, byte b) {
+        this.a = b;
+        this.b = frameLayout;
     }
 
-    public final void a(float f) {
-        this.c = f;
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        int i = (int) ((1.0f - this.c) * this.d);
-        Drawable drawable = this.a;
-        drawable.setAlpha(i);
-        int i2 = (int) (this.d * this.c);
-        Drawable drawable2 = this.b;
-        drawable2.setAlpha(i2);
-        if (i > 0) {
-            drawable.draw(canvas);
-        }
-        if (i2 > 0) {
-            drawable2.draw(canvas);
+    @Override // y43
+    public final boolean a() {
+        byte b = this.a;
+        FrameLayout frameLayout = this.b;
+        switch (b) {
+            case 0:
+                r43 r43Var = (r43) frameLayout;
+                r43Var.d.invalidate();
+                return r43Var.f.j();
+            case 1:
+                w43 w43Var = (w43) frameLayout;
+                w43Var.e.invalidate();
+                return w43Var.h.j();
+            default:
+                sc8 sc8Var = ((tc8) frameLayout).a;
+                if (sc8Var == null) {
+                    return false;
+                }
+                PhotoViewer photoViewer = ((ff8) sc8Var).a;
+                Drawable[] drawableArr = PhotoViewer.e9;
+                return photoViewer.K();
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return this.a.getIntrinsicHeight();
+    @Override // y43
+    public final void b() {
+        byte b = this.a;
+        FrameLayout frameLayout = this.b;
+        switch (b) {
+            case 0:
+                ((r43) frameLayout).f.o();
+                break;
+            case 1:
+                ((w43) frameLayout).h.o();
+                break;
+            default:
+                ((tc8) frameLayout).b.o();
+                break;
+        }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return this.a.getIntrinsicWidth();
+    @Override // y43
+    public final void c() {
+        byte b = this.a;
+        FrameLayout frameLayout = this.b;
+        switch (b) {
+            case 0:
+                ((r43) frameLayout).f.a.g(1, true);
+                break;
+            case 1:
+                ((w43) frameLayout).h.a.g(1, true);
+                break;
+            default:
+                ((tc8) frameLayout).b.a.g(1, true);
+                break;
+        }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -3;
+    @Override // y43
+    public final boolean d() {
+        byte b = this.a;
+        FrameLayout frameLayout = this.b;
+        switch (b) {
+            case 0:
+                r43 r43Var = (r43) frameLayout;
+                o43 o43Var = r43Var.f;
+                boolean m = o43Var.m(-90.0f);
+                o43Var.i();
+                r43Var.d.invalidate();
+                return m;
+            case 1:
+                w43 w43Var = (w43) frameLayout;
+                o43 o43Var2 = w43Var.h;
+                boolean m2 = o43Var2.m(-90.0f);
+                o43Var2.i();
+                w43Var.e.invalidate();
+                return m2;
+            default:
+                sc8 sc8Var = ((tc8) frameLayout).a;
+                if (sc8Var == null) {
+                    return false;
+                }
+                PhotoViewer photoViewer = ((ff8) sc8Var).a;
+                Drawable[] drawableArr = PhotoViewer.e9;
+                return photoViewer.L(-90.0f, false, null);
+        }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void onBoundsChange(Rect rect) {
-        this.a.setBounds(rect);
-        this.b.setBounds(rect);
+    @Override // y43
+    public final void e() {
+        byte b = this.a;
+        FrameLayout frameLayout = this.b;
+        switch (b) {
+            case 0:
+                ((r43) frameLayout).f.k();
+                break;
+            case 1:
+                ((w43) frameLayout).h.k();
+                break;
+            default:
+                ((tc8) frameLayout).b.k();
+                break;
+        }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.d = i;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
+    @Override // y43
+    public final void f(float f) {
+        byte b = this.a;
+        FrameLayout frameLayout = this.b;
+        switch (b) {
+            case 0:
+                ((r43) frameLayout).f.setRotation(f);
+                break;
+            case 1:
+                ((w43) frameLayout).h.setRotation(f);
+                break;
+            default:
+                tc8 tc8Var = (tc8) frameLayout;
+                tc8Var.b.setRotation(f);
+                sc8 sc8Var = tc8Var.a;
+                if (sc8Var != null) {
+                    ((ff8) sc8Var).b(false);
+                    break;
+                }
+                break;
+        }
     }
 }

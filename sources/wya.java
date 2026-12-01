@@ -4,105 +4,70 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
-import android.text.SpannableString;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.messenger.Utilities;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.Components.RadioButton;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class wya extends FrameLayout {
-    public final RadioButton a;
-    public final Drawable b;
+public final class wya extends View {
+    public final kza a;
+    public final ImageReceiver b;
     public final Drawable c;
-    public final in d;
-    public final in e;
-    public final TextView f;
-    public final SpannableString h;
-    public final SpannableString n;
-    public TL_stars.TL_starsGiveawayOption r;
-    public int s;
-    public final mm w;
 
-    public wya(Context context, trb trbVar) {
+    public wya(Context context, TL_stars.StarGift starGift, TLObject tLObject) {
         super(context);
-        this.w = new mm(this, 0L, 500L, v43.h);
-        Drawable e = b00.e(context, R.drawable.star_small_outline);
-        this.b = e;
-        vsb.x(this, e, xrb.h5, trbVar, PorterDuff.Mode.SRC_IN);
-        this.c = b00.e(context, R.drawable.star_small_inner);
-        setWillNotDraw(false);
-        in inVar = new in(context, false, false, false);
-        this.d = inVar;
-        vsb.U(inVar, xrb.G6, trbVar);
-        inVar.setTypeface(hl.o());
-        inVar.setTextSize(hl.M(16.0f));
-        addView(inVar, rwe.d(-1, 20.0f, 51, 64.0f, 8.0f, 80.0f, 0.0f));
-        SpannableString spannableString = new SpannableString("x");
-        this.h = spannableString;
-        spannableString.setSpan(new gd6(hl.M(90.0f), inVar), 0, 1, 33);
-        in inVar2 = new in(context, false, true, true);
-        this.e = inVar2;
-        int i = xrb.z6;
-        vsb.U(inVar2, i, trbVar);
-        inVar2.setTextSize(hl.M(13.0f));
-        addView(inVar2, rwe.d(-1, 14.0f, 51, 64.0f, 31.0f, 80.0f, 0.0f));
-        SpannableString spannableString2 = new SpannableString("x");
-        this.n = spannableString2;
-        spannableString2.setSpan(new gd6(hl.M(70.0f), inVar2), 0, 1, 33);
-        TextView textView = new TextView(context);
-        this.f = textView;
-        vsb.X(textView, i, trbVar);
-        textView.setTextSize(1, 16.0f);
-        textView.setGravity(5);
-        addView(textView, rwe.d(-2, -2.0f, 21, 0.0f, 0.0f, 19.0f, 0.0f));
-        RadioButton radioButton = new RadioButton(context);
-        this.a = radioButton;
-        radioButton.setSize(hl.M(20.0f));
-        vsb.O(radioButton, xrb.j7, xrb.E5, trbVar);
-        addView(radioButton, rwe.d(20, 20.0f, 19, 22.0f, 0.0f, 0.0f, 0.0f));
+        kza kzaVar = new kza(this, starGift, 60, 0.27f);
+        this.a = kzaVar;
+        kzaVar.L = (byte) 3;
+        bc0 bc0Var = new bc0((ysb) null);
+        bc0Var.k(tLObject);
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.b = imageReceiver;
+        imageReceiver.q0(gl.M(30.0f));
+        imageReceiver.U(tLObject, bc0Var, null);
+        Drawable mutate = context.getDrawable(R.drawable.chats_undo).mutate();
+        this.c = mutate;
+        aub.x(this, mutate, ctb.z6, null, PorterDuff.Mode.MULTIPLY);
+        mutate.setBounds(gl.M(-12.0f), gl.M(-12.0f), gl.M(12.0f), gl.M(12.0f));
     }
 
-    public TL_stars.TL_starsGiveawayOption getOption() {
-        return this.r;
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.b.I();
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.b.K();
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        float e = this.w.e(false, this.s);
-        float M = hl.M(24.0f);
-        float M2 = hl.M(24.0f);
-        float M3 = hl.M(2.5f);
-        float M4 = hl.M(64.0f);
-        float M5 = hl.M(8.0f);
-        for (int ceil = ((int) Math.ceil(e)) - 1; ceil >= 0; ceil--) {
-            float i = Utilities.i(e - ceil, 1.0f, 0.0f);
-            float f = (((ceil - 1) - (1.0f - i)) * M3 * 1.0f) + M4;
-            int i2 = (int) f;
-            int i3 = (int) M5;
-            int i4 = (int) (f + M);
-            int i5 = (int) (M5 + M2);
-            Drawable drawable = this.b;
-            drawable.setBounds(i2, i3, i4, i5);
-            int i6 = (int) (i * 255.0f);
-            drawable.setAlpha(i6);
-            drawable.draw(canvas);
-            Drawable drawable2 = this.c;
-            drawable2.setBounds(i2, i3, i4, i5);
-            drawable2.setAlpha(i6);
-            drawable2.draw(canvas);
-        }
-        this.d.setTranslationX((M3 * e) + hl.M(22.0f));
+        int width = (getWidth() / 2) - (gl.M(156.0f) / 2);
+        int height = (getHeight() / 2) - gl.M(30.0f);
+        int M = gl.M(60.0f) + width;
+        int M2 = gl.M(60.0f) + height;
+        kza kzaVar = this.a;
+        kzaVar.setBounds(width, height, M, M2);
+        kzaVar.draw(canvas);
+        canvas.save();
+        canvas.translate(getWidth() / 2.0f, getHeight() / 2.0f);
+        this.c.draw(canvas);
+        canvas.restore();
+        float M3 = gl.M(60.0f);
+        float M4 = gl.M(60.0f);
+        ImageReceiver imageReceiver = this.b;
+        imageReceiver.i0(gl.M(96.0f) + width, height, M3, M4);
+        imageReceiver.h(canvas, null);
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
+    @Override // android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hl.M(56.0f), TLObject.FLAG_30));
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(100.0f), TLObject.FLAG_30));
     }
 }

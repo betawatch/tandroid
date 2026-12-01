@@ -1,23 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class pe9 {
-    public final float a;
-    public final float b;
-    public final float c;
-    public final float d;
-    public final boolean e;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    public pe9(float f, float f2, float f3, float f4) {
-        this.a = f;
-        this.b = f2;
-        this.c = f3;
-        this.d = f4;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class pe9 extends c4 {
+    public static final Parcelable.Creator<pe9> CREATOR = new q07((byte) 17);
+    public final Bundle a;
+    public os b;
+
+    public pe9(Bundle bundle) {
+        this.a = bundle;
     }
 
-    public pe9(float f, float f2, float f3, float f4, int i) {
-        this(f, f2, f3, f4);
-        this.e = true;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        x3f.b(parcel, 2, this.a);
+        x3f.s(parcel, r);
     }
 }

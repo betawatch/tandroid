@@ -1,177 +1,430 @@
 // default package
 
+import android.app.job.JobParameters;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
+import android.net.Uri;
+import android.os.Bundle;
+import android.util.SparseArray;
+import com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService;
+import com.google.android.gms.tasks.TaskCompletionSource;
 import java.util.ArrayList;
-import java.util.Iterator;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LanguageSelectActivity;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class uj5 implements rw9 {
-    public final int a;
-    public final yj5 b;
-    public int c = -1;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class uj5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    public uj5(yj5 yj5Var, int i) {
-        this.b = yj5Var;
-        this.a = i;
+    public /* synthetic */ uj5(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    @Override // rw9
-    public final int a() {
-        return 0;
-    }
-
-    public final void b() {
-        u0f.f(this.c == -1);
-        yj5 yj5Var = this.b;
-        yj5Var.g();
-        yj5Var.b0.getClass();
-        int[] iArr = yj5Var.b0;
-        int i = this.a;
-        int i2 = iArr[i];
-        if (i2 == -1) {
-            if (yj5Var.a0.contains(yj5Var.Z.a(i))) {
-                i2 = -3;
-            }
-            i2 = -2;
-        } else {
-            boolean[] zArr = yj5Var.e0;
-            if (!zArr[i2]) {
-                zArr[i2] = true;
-            }
-            i2 = -2;
-        }
-        this.c = i2;
-    }
-
-    public final boolean c() {
-        int i = this.c;
-        return (i == -1 || i == -3 || i == -2) ? false : true;
-    }
-
-    @Override // rw9
-    public final void g() {
-        int i = this.c;
-        yj5 yj5Var = this.b;
-        if (i == -2) {
-            yj5Var.g();
-            throw new gl2(uv6.o("Unable to bind a sample queue to TrackGroup with MIME type ", yj5Var.Z.a(this.a).d[0].t, "."));
-        }
-        if (i == -1) {
-            yj5Var.B();
-        } else if (i != -3) {
-            yj5Var.B();
-            yj5Var.M[i].C();
-        }
-    }
-
-    @Override // rw9
-    public final int h(ao4 ao4Var, ea3 ea3Var, int i) {
-        np4 np4Var;
-        if (this.c == -3) {
-            ea3Var.addFlag(4);
-            return -4;
-        }
-        if (c()) {
-            int i2 = this.c;
-            yj5 yj5Var = this.b;
-            ArrayList arrayList = yj5Var.E;
-            if (!yj5Var.z()) {
-                int i3 = 0;
-                if (!arrayList.isEmpty()) {
-                    int i4 = 0;
-                    loop0: while (i4 < arrayList.size() - 1) {
-                        int i5 = ((yi5) arrayList.get(i4)).w;
-                        int length = yj5Var.M.length;
-                        for (int i6 = 0; i6 < length; i6++) {
-                            if (yj5Var.e0[i6] && yj5Var.M[i6].E() == i5) {
-                                break loop0;
-                            }
-                        }
-                        i4++;
-                    }
-                    egc.Y(0, i4, arrayList);
-                    yi5 yi5Var = (yi5) arrayList.get(0);
-                    np4 np4Var2 = yi5Var.d;
-                    if (!np4Var2.equals(yj5Var.X)) {
-                        yj5Var.w.i(yj5Var.b, np4Var2, yi5Var.e, yi5Var.f, yi5Var.h);
-                    }
-                    yj5Var.X = np4Var2;
-                }
-                if (arrayList.isEmpty() || ((yi5) arrayList.get(0)).h()) {
-                    int F = yj5Var.M[i2].F(ao4Var, ea3Var, i, yj5Var.k0);
-                    if (F == -5) {
-                        np4 np4Var3 = (np4) ao4Var.c;
-                        np4Var3.getClass();
-                        if (i2 == yj5Var.S) {
-                            int b = que.b(yj5Var.M[i2].E());
-                            while (i3 < arrayList.size() && ((yi5) arrayList.get(i3)).w != b) {
-                                i3++;
-                            }
-                            if (i3 < arrayList.size()) {
-                                np4Var = ((yi5) arrayList.get(i3)).d;
-                            } else {
-                                np4Var = yj5Var.W;
-                                np4Var.getClass();
-                            }
-                            np4Var3 = np4Var3.d(np4Var);
-                        }
-                        ao4Var.c = np4Var3;
-                    }
-                    return F;
-                }
-            }
-        }
-        return -3;
-    }
-
-    @Override // rw9
-    public final boolean j() {
-        if (this.c == -3) {
-            return true;
-        }
-        if (!c()) {
-            return false;
-        }
-        int i = this.c;
-        yj5 yj5Var = this.b;
-        return !yj5Var.z() && yj5Var.M[i].A(yj5Var.k0);
-    }
-
-    @Override // rw9
-    public final int n(long j) {
-        Object next;
+    @Override // java.lang.Runnable
+    public final void run() {
         Object obj;
-        if (!c()) {
-            return 0;
+        Object obj2;
+        Object obj3;
+        dw5 dw5Var;
+        zf1 zf1Var;
+        int i;
+        int i2;
+        byte b = this.a;
+        byte b2 = 4;
+        Object obj4 = null;
+        byte b3 = 1;
+        int i3 = 0;
+        Object obj5 = this.c;
+        Object obj6 = this.b;
+        switch (b) {
+            case 0:
+                vj5 vj5Var = (vj5) obj6;
+                x1f.p(vj5Var.k);
+                vj5Var.i.remove((String) obj5);
+                if (vj5Var.m != null) {
+                    vj5Var.e(-9223372036854775807L);
+                    break;
+                }
+                break;
+            case 1:
+                uh4 uh4Var = ((wk5) obj6).c;
+                Uri uri = ((wj5) obj5).y;
+                rc3 rc3Var = (rc3) ((xj5) uh4Var.b).b.d.get(uri);
+                if (rc3Var != null) {
+                    rc3Var.e(uri, true);
+                    break;
+                }
+                break;
+            case 2:
+                TaskCompletionSource taskCompletionSource = (TaskCompletionSource) obj5;
+                try {
+                    taskCompletionSource.setResult(((gp5) obj6).a());
+                    break;
+                } catch (Exception e) {
+                    taskCompletionSource.setException(e);
+                    return;
+                }
+            case 3:
+                gl.d3(new uj5(((iq5) obj6).h(), (Runnable) obj5, b2));
+                break;
+            case 4:
+                Runnable runnable = (Runnable) obj5;
+                vd4.L = (SparseArray) obj6;
+                if (runnable != null) {
+                    runnable.run();
+                    break;
+                }
+                break;
+            case 5:
+                iq5 iq5Var = (iq5) obj6;
+                iq5Var.B.add((zp5) obj5);
+                gl.d3(new qd4(iq5Var, obj4, i3, b2));
+                break;
+            case 6:
+                vp5 vp5Var = (vp5) obj6;
+                wp5 wp5Var = vp5Var.a;
+                iq5 iq5Var2 = vp5Var.e;
+                dq5 dq5Var = new dq5(iq5Var2, wp5Var, (String) obj5);
+                wp5Var.t = dq5Var;
+                iq5Var2.n.add(dq5Var);
+                iq5Var2.Q(false);
+                break;
+            case 7:
+                xp5 xp5Var = (xp5) obj6;
+                BitmapDrawable bitmapDrawable = (BitmapDrawable) obj5;
+                iq5 iq5Var3 = xp5Var.e;
+                op5 op5Var = iq5Var3.e;
+                wp5 wp5Var2 = xp5Var.c;
+                if (bitmapDrawable instanceof r69) {
+                    r69 r69Var = (r69) bitmapDrawable;
+                    Object obj7 = (Drawable) op5Var.i(wp5Var2.d);
+                    if (obj7 == null) {
+                        op5Var.o(wp5Var2.d, r69Var);
+                        obj3 = r69Var;
+                    } else {
+                        r69Var.x(false);
+                        obj3 = obj7;
+                    }
+                    iq5Var3.D(wp5Var2.d);
+                    obj = wp5Var2.d;
+                    obj4 = obj3;
+                } else if (bitmapDrawable instanceof km) {
+                    km kmVar = (km) bitmapDrawable;
+                    if (kmVar.o0) {
+                        String str = wp5Var2.d;
+                        ThreadLocal threadLocal = iq5.I;
+                        Object u = iq5Var3.u(str);
+                        if (u == null) {
+                            op5Var.o(wp5Var2.d, kmVar);
+                            obj2 = kmVar;
+                        } else {
+                            kmVar.u();
+                            obj2 = u;
+                        }
+                        iq5Var3.D(wp5Var2.d);
+                        obj = wp5Var2.d;
+                        obj4 = obj2;
+                    }
+                    obj = obj4;
+                    obj4 = bitmapDrawable;
+                } else if (yo8.A(bitmapDrawable)) {
+                    BitmapDrawable v = iq5Var3.v(wp5Var2.d);
+                    if (v != null) {
+                        gl.x2(bitmapDrawable.getBitmap());
+                        bitmapDrawable = v;
+                    } else if (wp5Var2.d.endsWith("_f")) {
+                        iq5Var3.d.o(wp5Var2.d, bitmapDrawable);
+                        b3 = 0;
+                    } else if (!wp5Var2.d.endsWith("_isc") && !wp5Var2.d.endsWith("_nocache") && bitmapDrawable.getBitmap().getWidth() <= gl.p * 80.0f && bitmapDrawable.getBitmap().getHeight() <= gl.p * 80.0f) {
+                        iq5Var3.b.o(wp5Var2.d, bitmapDrawable);
+                    } else if (!wp5Var2.d.endsWith("_nocache")) {
+                        iq5Var3.c.o(wp5Var2.d, bitmapDrawable);
+                    }
+                    if (b3 != 0) {
+                        iq5Var3.D(wp5Var2.d);
+                        obj4 = wp5Var2.d;
+                    }
+                    obj = obj4;
+                    obj4 = bitmapDrawable;
+                } else {
+                    obj = null;
+                }
+                iq5Var3.s.d(new ug4((Object) xp5Var, obj4, obj, (byte) 26), wp5Var2.a ? 1L : 0L);
+                break;
+            case 8:
+                ((hq5) obj6).d.v.remove((String) obj5);
+                break;
+            case 9:
+                zq5 zq5Var = (zq5) obj6;
+                Uri uri2 = (Uri) obj5;
+                zq5Var.getClass();
+                try {
+                    LaunchActivity launchActivity = (LaunchActivity) zq5Var.a.getParentActivity();
+                    if (launchActivity != null) {
+                        Bundle bundle = new Bundle();
+                        if (uri2 != null) {
+                            bundle.putParcelable("photoUri", uri2);
+                        }
+                        pc8 pc8Var = new pc8(bundle);
+                        pc8Var.e = false;
+                        pc8Var.f = false;
+                        pc8Var.c = zq5Var;
+                        launchActivity.t0(pc8Var);
+                        break;
+                    }
+                } catch (Exception e2) {
+                    ae4.g(e2, true);
+                    zq5Var.r(false, iq5.G(null, uri2, 800.0f, 800.0f, true), null);
+                    return;
+                }
+                break;
+            case 10:
+                dw5 dw5Var2 = (dw5) obj6;
+                TLObject tLObject = (TLObject) obj5;
+                if (tLObject instanceof Vector) {
+                    Vector vector = (Vector) tLObject;
+                    if (!vector.objects.isEmpty()) {
+                        dw5Var2.i1.put(Long.valueOf(dw5Var2.h1.admin_id), (TLRPC.User) vector.objects.get(0));
+                        dw5Var2.J1.f();
+                        break;
+                    }
+                }
+                break;
+            case 11:
+                xv5 xv5Var = (xv5) obj6;
+                if (((TLRPC.TL_error) obj5) == null && (zf1Var = (dw5Var = xv5Var.a.c).Z1) != null) {
+                    TLRPC.TL_chatInviteExported tL_chatInviteExported = dw5Var.h1;
+                    kg1 kg1Var = zf1Var.a;
+                    ArrayList arrayList = kg1Var.q0;
+                    int size = arrayList.size();
+                    int i4 = kg1Var.F.h;
+                    TLRPC.TL_channelAdminLogEvent tL_channelAdminLogEvent = new TLRPC.TL_channelAdminLogEvent();
+                    TLRPC.TL_channelAdminLogEventActionExportedInviteDelete tL_channelAdminLogEventActionExportedInviteDelete = new TLRPC.TL_channelAdminLogEventActionExportedInviteDelete();
+                    tL_channelAdminLogEventActionExportedInviteDelete.invite = tL_chatInviteExported;
+                    tL_channelAdminLogEvent.action = tL_channelAdminLogEventActionExportedInviteDelete;
+                    tL_channelAdminLogEvent.date = (int) (System.currentTimeMillis() / 1000);
+                    tL_channelAdminLogEvent.user_id = bgc.h(kg1Var.getAccountInstance().a).n;
+                    i = ((e) kg1Var).currentAccount;
+                    if (new a87(i, tL_channelAdminLogEvent, kg1Var.p0, kg1Var.o0, kg1Var.f, kg1Var.U, true).U >= 0) {
+                        kg1Var.N0();
+                        int size2 = arrayList.size() - size;
+                        if (size2 > 0) {
+                            kg1Var.E0.N = true;
+                            hg1 hg1Var = kg1Var.F;
+                            hg1Var.p(hg1Var.h, size2);
+                            kg1Var.X0();
+                        }
+                        kg1Var.A0.remove(tL_chatInviteExported.link);
+                        break;
+                    }
+                }
+                break;
+            case 12:
+                l7 l7Var = (l7) obj5;
+                ((nw5) obj6).r0(true);
+                l7Var.requestFocus();
+                gl.d3(new ew5(l7Var, b3));
+                break;
+            case 13:
+                int i5 = JobInfoSchedulerService.a;
+                ((JobInfoSchedulerService) obj6).jobFinished((JobParameters) obj5, false);
+                break;
+            case 14:
+                Bundle bundle2 = new Bundle();
+                bundle2.putLong("user_id", ((TLRPC.ChatFull) obj6).guard_bot_id);
+                ((wa2) obj5).presentFragment(new ProfileActivity(bundle2, null));
+                break;
+            case 15:
+                gl.e3(new l31((m06) obj6, (g61) obj5, (byte) 3), 150L);
+                break;
+            case 16:
+                LanguageSelectActivity languageSelectActivity = (LanguageSelectActivity) obj6;
+                languageSelectActivity.e = (ArrayList) obj5;
+                languageSelectActivity.c.f();
+                break;
+            case 17:
+                LanguageSelectActivity languageSelectActivity2 = (LanguageSelectActivity) obj6;
+                String str2 = (String) obj5;
+                byte b4 = 16;
+                if (str2.trim().toLowerCase().length() == 0) {
+                    gl.d3(new uj5(languageSelectActivity2, new ArrayList(), b4));
+                    break;
+                } else {
+                    System.currentTimeMillis();
+                    ArrayList arrayList2 = new ArrayList();
+                    int size3 = languageSelectActivity2.h.size();
+                    for (int i6 = 0; i6 < size3; i6++) {
+                        se6 se6Var = (se6) languageSelectActivity2.h.get(i6);
+                        if (se6Var.a.toLowerCase().startsWith(str2) || se6Var.b.toLowerCase().startsWith(str2)) {
+                            arrayList2.add(se6Var);
+                        }
+                    }
+                    int size4 = languageSelectActivity2.f.size();
+                    while (i3 < size4) {
+                        se6 se6Var2 = (se6) languageSelectActivity2.f.get(i3);
+                        if (se6Var2.a.toLowerCase().startsWith(str2) || se6Var2.b.toLowerCase().startsWith(str2)) {
+                            arrayList2.add(se6Var2);
+                        }
+                        i3++;
+                    }
+                    gl.d3(new uj5(languageSelectActivity2, arrayList2, b4));
+                    break;
+                }
+                break;
+            case 18:
+                LaunchActivity launchActivity2 = (LaunchActivity) obj6;
+                TLRPC.TL_chatInviteJoinResultWebView tL_chatInviteJoinResultWebView = (TLRPC.TL_chatInviteJoinResultWebView) obj5;
+                String str3 = LaunchActivity.C1;
+                fg7.s1(launchActivity2.P).j4(tL_chatInviteJoinResultWebView.users, false);
+                mq0 b5 = mq0.b(launchActivity2.P);
+                long j = tL_chatInviteJoinResultWebView.bot_id;
+                b5.c(j, j, tL_chatInviteJoinResultWebView.query_id, false);
+                break;
+            case 19:
+                String str4 = LaunchActivity.C1;
+                ij.r0((u8) obj6, ve6.M0(2131753879, null), ve6.M0(2131751062, null) + "\n" + ((TLRPC.TL_error) obj5).text, null);
+                break;
+            case 20:
+                h31 h31Var = (h31) obj5;
+                String str5 = LaunchActivity.C1;
+                if (!((LaunchActivity) obj6).R && LaunchActivity.G1) {
+                    h31Var.j();
+                    break;
+                }
+                break;
+            case 21:
+                String str6 = LaunchActivity.C1;
+                ((LaunchActivity) obj6).k0((TL_account.Password) obj5);
+                break;
+            case 22:
+                LaunchActivity launchActivity3 = (LaunchActivity) obj6;
+                ie3 ie3Var = (ie3) obj5;
+                String str7 = LaunchActivity.C1;
+                launchActivity3.p0.getView().setVisibility(4);
+                if (gl.P1()) {
+                    ActionBarLayout actionBarLayout = launchActivity3.q0;
+                    if (actionBarLayout != null && actionBarLayout.getView() != null && launchActivity3.q0.getView().getVisibility() == 0) {
+                        launchActivity3.q0.getView().setVisibility(4);
+                    }
+                    ActionBarLayout actionBarLayout2 = launchActivity3.r0;
+                    if (actionBarLayout2 != null && actionBarLayout2.getView() != null) {
+                        launchActivity3.r0.getView().setVisibility(4);
+                    }
+                }
+                if (ie3Var != null) {
+                    ie3Var.run();
+                    break;
+                }
+                break;
+            case 23:
+                String str8 = LaunchActivity.C1;
+                ((LaunchActivity) obj6).t0((svb) obj5);
+                break;
+            case 24:
+                LaunchActivity launchActivity4 = (LaunchActivity) obj6;
+                x01 x01Var = (x01) obj5;
+                String str9 = LaunchActivity.C1;
+                launchActivity4.P0 = null;
+                launchActivity4.Q0 = null;
+                launchActivity4.R0 = null;
+                launchActivity4.S0 = null;
+                launchActivity4.V0 = null;
+                launchActivity4.T0 = null;
+                if (x01Var != null) {
+                    x01Var.b();
+                    break;
+                }
+                break;
+            case 25:
+                x01 x01Var2 = (x01) obj6;
+                hd hdVar = (hd) obj5;
+                String str10 = LaunchActivity.C1;
+                if (x01Var2 != null) {
+                    x01Var2.b();
+                }
+                hdVar.dismiss();
+                break;
+            case 26:
+                LaunchActivity launchActivity5 = (LaunchActivity) obj6;
+                String str11 = (String) obj5;
+                String str12 = LaunchActivity.C1;
+                if (!launchActivity5.p0.getFragmentStack().isEmpty()) {
+                    launchActivity5.p0.getFragmentStack().get(0).presentFragment(new PremiumPreviewFragment(0, Uri.parse(str11).getQueryParameter("ref")));
+                    break;
+                }
+                break;
+            case 27:
+                LaunchActivity launchActivity6 = (LaunchActivity) obj6;
+                TLObject tLObject2 = (TLObject) obj5;
+                String str13 = LaunchActivity.C1;
+                if (tLObject2 instanceof TL_account.resolvedBusinessChatLinks) {
+                    TL_account.resolvedBusinessChatLinks resolvedbusinesschatlinks = (TL_account.resolvedBusinessChatLinks) tLObject2;
+                    fg7.s1(launchActivity6.P).j4(resolvedbusinesschatlinks.users, false);
+                    fg7.s1(launchActivity6.P).c4(resolvedbusinesschatlinks.chats, false);
+                    vi7.a0(launchActivity6.P).n1(resolvedbusinesschatlinks.users, resolvedbusinesschatlinks.chats, true, true);
+                    Bundle bundle3 = new Bundle();
+                    TLRPC.Peer peer = resolvedbusinesschatlinks.peer;
+                    if (peer instanceof TLRPC.TL_peerUser) {
+                        bundle3.putLong("user_id", peer.user_id);
+                    } else if ((peer instanceof TLRPC.TL_peerChat) || (peer instanceof TLRPC.TL_peerChannel)) {
+                        bundle3.putLong("chat_id", peer.channel_id);
+                    }
+                    ov1 ov1Var = new ov1(bundle3);
+                    ov1Var.Ha = resolvedbusinesschatlinks;
+                    launchActivity6.u0(ov1Var, false, true);
+                    break;
+                } else {
+                    launchActivity6.F0(ij.K(launchActivity6, ve6.M0(2131752689, null), ve6.M0(2131752685, null)));
+                    break;
+                }
+            case 28:
+                p76 p76Var = (p76) obj6;
+                TLObject tLObject3 = (TLObject) obj5;
+                ArrayList arrayList3 = p76Var.Z1;
+                tb9 tb9Var = p76Var.j1;
+                if (tLObject3 != null) {
+                    arrayList3.clear();
+                    arrayList3.addAll(((TLRPC.TL_messages_chats) tLObject3).chats);
+                    p76Var.z2 = false;
+                    p76Var.A2.b(p76Var.e2 + 4);
+                    int i7 = 0;
+                    while (true) {
+                        if (i7 >= tb9Var.getChildCount()) {
+                            i2 = 0;
+                        } else if (tb9Var.getChildAt(i7) instanceof n76) {
+                            i2 = tb9Var.getChildAt(i7).getTop();
+                        } else {
+                            i7++;
+                        }
+                    }
+                    p76Var.s1();
+                    if (p76Var.c2 >= 0 && i2 != 0) {
+                        ((b86) tb9Var.getLayoutManager()).g1(p76Var.c2 + 1, i2);
+                    }
+                }
+                int max = Math.max(arrayList3.size(), p76Var.D2.e);
+                p76Var.o2.j(max, false);
+                p76Var.o2.setBagePosition(max / p76Var.D2.f);
+                m76 m76Var = p76Var.o2;
+                m76Var.I = true;
+                m76Var.requestLayout();
+                break;
+            default:
+                ((p76) obj6).T0((qd6) obj5, true);
+                break;
         }
-        int i = this.c;
-        yj5 yj5Var = this.b;
-        if (yj5Var.z()) {
-            return 0;
-        }
-        xj5 xj5Var = yj5Var.M[i];
-        int x = xj5Var.x(j, yj5Var.k0);
-        ArrayList arrayList = yj5Var.E;
-        if (arrayList != null) {
-            if (!arrayList.isEmpty()) {
-                obj = b00.g(1, arrayList);
-            }
-            obj = null;
-        } else {
-            Iterator it = arrayList.iterator();
-            if (it.hasNext()) {
-                do {
-                    next = it.next();
-                } while (it.hasNext());
-                obj = next;
-            }
-            obj = null;
-        }
-        yi5 yi5Var = (yi5) obj;
-        if (yi5Var != null && !yi5Var.h()) {
-            x = Math.min(x, yi5Var.g(i) - xj5Var.v());
-        }
-        xj5Var.L(x);
-        return x;
     }
 }

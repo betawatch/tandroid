@@ -1,67 +1,157 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import java.io.FilterInputStream;
+import java.io.IOException;
+import java.io.InputStream;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class u51 implements Parcelable {
-    public static final Parcelable.Creator<u51> CREATOR = new i9f(15);
-    public final kj a;
+public class u51 extends FilterInputStream {
+    public final /* synthetic */ byte a = 1;
+    public long b;
+    public long c;
 
-    public u51(kj kjVar) {
-        this.a = kjVar;
+    public u51(InputStream inputStream) {
+        super(inputStream);
+        this.c = -1L;
+        this.b = 1048577L;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public static u51 a(int i) {
-        t59 t59Var;
-        if (i == -262) {
-            t59Var = t59.b;
-        } else {
-            t59[] values = t59.values();
-            int length = values.length;
-            int i2 = 0;
-            while (true) {
-                if (i2 >= length) {
-                    for (kt3 kt3Var : kt3.values()) {
-                        if (kt3Var.a == i) {
-                            t59Var = kt3Var;
-                        }
-                    }
-                    throw new t51(se4.o(i, "Algorithm with COSE value ", " not supported"));
-                }
-                t59 t59Var2 = values[i2];
-                if (t59Var2.a == i) {
-                    t59Var = t59Var2;
-                    break;
-                }
-                i2++;
-            }
+    private final synchronized void a(int i) {
+        ((FilterInputStream) this).in.mark(i);
+        this.c = this.b;
+    }
+
+    private final synchronized void b(int i) {
+        this.c = this.b;
+        super.mark(i);
+    }
+
+    private final synchronized void c() {
+        if (!((FilterInputStream) this).in.markSupported()) {
+            throw new IOException("Mark not supported");
         }
-        return new u51(t59Var);
+        if (this.c == -1) {
+            throw new IOException("Mark not set");
+        }
+        ((FilterInputStream) this).in.reset();
+        this.b = this.c;
     }
 
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
+    private final synchronized void d() {
+        super.reset();
+        this.b = this.c;
     }
 
-    public final boolean equals(Object obj) {
-        return (obj instanceof u51) && this.a.a() == ((u51) obj).a.a();
+    @Override // java.io.FilterInputStream, java.io.InputStream
+    public final int available() {
+        switch (this.a) {
+            case 0:
+                return (int) Math.min(((FilterInputStream) this).in.available(), this.b);
+            default:
+                return super.available();
+        }
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
+    @Override // java.io.FilterInputStream, java.io.InputStream
+    public final synchronized void mark(int i) {
+        switch (this.a) {
+            case 0:
+                a(i);
+                break;
+            default:
+                b(i);
+                break;
+        }
     }
 
-    public final String toString() {
-        return uv6.o("COSEAlgorithmIdentifier{algorithm=", String.valueOf(this.a), "}");
+    @Override // java.io.FilterInputStream, java.io.InputStream
+    public int read(byte[] bArr, int i, int i2) {
+        switch (this.a) {
+            case 0:
+                long j = this.b;
+                if (j == 0) {
+                    return -1;
+                }
+                int read = ((FilterInputStream) this).in.read(bArr, i, (int) Math.min(i2, j));
+                if (read != -1) {
+                    this.b -= read;
+                }
+                return read;
+            default:
+                long j2 = this.b;
+                int read2 = super.read(bArr, i, i2);
+                if (read2 > 0) {
+                    this.b = j2 + read2;
+                }
+                return read2;
+        }
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeInt(this.a.a());
+    @Override // java.io.FilterInputStream, java.io.InputStream
+    public final synchronized void reset() {
+        switch (this.a) {
+            case 0:
+                c();
+                break;
+            default:
+                d();
+                break;
+        }
+    }
+
+    @Override // java.io.FilterInputStream, java.io.InputStream
+    public long skip(long j) {
+        switch (this.a) {
+            case 0:
+                long skip = ((FilterInputStream) this).in.skip(Math.min(j, this.b));
+                this.b -= skip;
+                return skip;
+            default:
+                long j2 = this.b;
+                long skip2 = super.skip(j);
+                this.b = j2 + skip2;
+                return skip2;
+        }
+    }
+
+    public u51(InputStream inputStream, long j) {
+        super(inputStream);
+        this.b = j;
+    }
+
+    public u51(FilterInputStream filterInputStream) {
+        this(filterInputStream, 0L);
+    }
+
+    @Override // java.io.FilterInputStream, java.io.InputStream
+    public int read() {
+        switch (this.a) {
+            case 0:
+                if (this.b == 0) {
+                    return -1;
+                }
+                int read = ((FilterInputStream) this).in.read();
+                if (read != -1) {
+                    this.b--;
+                }
+                return read;
+            default:
+                int read2 = super.read();
+                if (read2 >= 0) {
+                    this.b++;
+                }
+                return read2;
+        }
+    }
+
+    @Override // java.io.FilterInputStream, java.io.InputStream
+    public final int read(byte[] bArr) {
+        switch (this.a) {
+            case 1:
+                return read(bArr, 0, bArr.length);
+            default:
+                return super.read(bArr);
+        }
     }
 }

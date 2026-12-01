@@ -1,65 +1,36 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.LaunchActivity;
+import android.content.DialogInterface;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class fb5 extends sb5 {
-    public final /* synthetic */ byte h = 0;
-    public final /* synthetic */ qa9 n;
+public final /* synthetic */ class fb5 implements DialogInterface.OnShowListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hd b;
+    public final /* synthetic */ EditTextBoldCursor c;
+    public final /* synthetic */ Object d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fb5(ud5 ud5Var, Context context) {
-        super(context, true);
-        this.n = ud5Var;
+    public /* synthetic */ fb5(Object obj, hd hdVar, EditTextBoldCursor editTextBoldCursor, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = hdVar;
+        this.c = editTextBoldCursor;
     }
 
-    @Override // sb5, android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        byte b = this.h;
-        qa9 qa9Var = this.n;
+    @Override // android.content.DialogInterface.OnShowListener
+    public final void onShow(DialogInterface dialogInterface) {
+        byte b = this.a;
+        EditTextBoldCursor editTextBoldCursor = this.c;
+        hd hdVar = this.b;
+        Object obj = this.d;
         switch (b) {
             case 0:
-                super.onAttachedToWindow();
-                lb5 lb5Var = ((gb5) qa9Var).N;
-                if (lb5Var.J1.getVisibility() == 0 && lb5Var.F4) {
-                    lb5Var.F0(this, true);
-                    break;
-                }
+                ((lb5) obj).b.f1(null, hdVar, editTextBoldCursor, true);
                 break;
             default:
-                super.onAttachedToWindow();
-                ud5 ud5Var = (ud5) qa9Var;
-                if (ud5Var.r && getParticipant() != null) {
-                    ud5Var.E(this, true);
-                    break;
-                }
+                ((gb5) obj).n1.b.f1(null, hdVar, editTextBoldCursor, true);
                 break;
         }
-    }
-
-    @Override // sb5, android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        byte b = this.h;
-        qa9 qa9Var = this.n;
-        switch (b) {
-            case 0:
-                super.onDetachedFromWindow();
-                lb5 lb5Var = ((gb5) qa9Var).N;
-                lb5 lb5Var2 = lb5.s5;
-                lb5Var.F0(this, false);
-                break;
-            default:
-                super.onDetachedFromWindow();
-                ((ud5) qa9Var).E(this, false);
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fb5(gb5 gb5Var, LaunchActivity launchActivity) {
-        super(launchActivity, false);
-        this.n = gb5Var;
     }
 }

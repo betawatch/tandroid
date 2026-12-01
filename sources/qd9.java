@@ -1,104 +1,51 @@
 // default package
 
-import java.io.BufferedReader;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.net.URLConnection;
-import java.util.Map;
-import javax.net.ssl.HttpsURLConnection;
-import org.json.JSONObject;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class qd9 extends vjb implements kt4 {
-    public byte a;
-    public final /* synthetic */ rd9 b;
-    public final /* synthetic */ Map c;
-    public final /* synthetic */ ki1 d;
-    public final /* synthetic */ h83 e;
+public final class qd9 extends c4 {
+    public static final Parcelable.Creator<qd9> CREATOR = new eqf((byte) 10);
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final String e;
+    public int f;
+    public final String h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qd9(rd9 rd9Var, Map map, ki1 ki1Var, h83 h83Var, kx2 kx2Var) {
-        super(2, kx2Var);
-        this.b = rd9Var;
-        this.c = map;
-        this.d = ki1Var;
-        this.e = h83Var;
+    public qd9(String str, String str2, String str3, String str4, String str5) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = str5;
+        this.h = "fcm-25.1.3";
     }
 
-    @Override // qf0
-    public final kx2 create(Object obj, kx2 kx2Var) {
-        return new qd9(this.b, this.c, this.d, this.e, kx2Var);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        x3f.l(parcel, 1, this.a);
+        x3f.l(parcel, 2, this.b);
+        x3f.l(parcel, 3, this.c);
+        x3f.l(parcel, 4, this.d);
+        x3f.l(parcel, 5, this.e);
+        int i2 = this.f;
+        x3f.q(parcel, 6, 4);
+        parcel.writeInt(i2);
+        x3f.l(parcel, 7, this.h);
+        x3f.s(parcel, r);
     }
 
-    @Override // kt4
-    public final Object invoke(Object obj, Object obj2) {
-        return ((qd9) create((fy2) obj, (kx2) obj2)).invokeSuspend(edc.a);
-    }
-
-    @Override // qf0
-    public final Object invokeSuspend(Object obj) {
-        byte b = this.a;
-        edc edcVar = edc.a;
-        h83 h83Var = this.e;
-        gy2 gy2Var = gy2.a;
-        try {
-        } catch (Exception e) {
-            String message = e.getMessage();
-            if (message == null) {
-                message = e.toString();
-            }
-            this.a = (byte) 3;
-            h83Var.invoke(message, this);
-            if (edcVar == gy2Var) {
-            }
-        }
-        if (b == 0) {
-            e2f.b(obj);
-            URLConnection openConnection = this.b.a().openConnection();
-            openConnection.getClass();
-            HttpsURLConnection httpsURLConnection = (HttpsURLConnection) openConnection;
-            httpsURLConnection.setRequestMethod("GET");
-            httpsURLConnection.setRequestProperty("Accept", "application/json");
-            for (Map.Entry entry : this.c.entrySet()) {
-                httpsURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
-            }
-            int responseCode = httpsURLConnection.getResponseCode();
-            if (responseCode == 200) {
-                InputStream inputStream = httpsURLConnection.getInputStream();
-                BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(inputStream));
-                StringBuilder sb = new StringBuilder();
-                while (true) {
-                    String readLine = bufferedReader.readLine();
-                    if (readLine == null) {
-                        break;
-                    }
-                    sb.append(readLine);
-                }
-                bufferedReader.close();
-                inputStream.close();
-                JSONObject jSONObject = new JSONObject(sb.toString());
-                ki1 ki1Var = this.d;
-                this.a = (byte) 1;
-                if (ki1Var.invoke(jSONObject, this) == gy2Var) {
-                    return gy2Var;
-                }
-            } else {
-                this.a = (byte) 2;
-                h83Var.invoke("Bad response code: " + responseCode, this);
-                if (edcVar == gy2Var) {
-                    return gy2Var;
-                }
-            }
-        } else if (b == 1 || b == 2) {
-            e2f.b(obj);
-        } else {
-            if (b != 3) {
-                llb.g("call to 'resume' before 'invoke' with coroutine");
-                return null;
-            }
-            e2f.b(obj);
-        }
-        return edcVar;
+    public qd9(String str, String str2, String str3, String str4, String str5, int i, String str6) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = str5;
+        this.f = i;
+        this.h = str6;
     }
 }

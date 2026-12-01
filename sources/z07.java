@@ -1,39 +1,17 @@
 // default package
 
-import android.text.TextUtils;
-import j$.util.Objects;
+import android.os.Handler;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public class z07 {
-    public final String a;
-    public final int b;
-    public final int c;
+public final class z07 extends Handler {
+    public pk6 a;
+    public final /* synthetic */ c17 b;
 
-    public z07(String str, int i, int i2) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof z07)) {
-            return false;
-        }
-        z07 z07Var = (z07) obj;
-        int i = z07Var.c;
-        String str = z07Var.a;
-        int i2 = z07Var.b;
-        int i3 = this.c;
-        String str2 = this.a;
-        int i4 = this.b;
-        return (i4 < 0 || i2 < 0) ? TextUtils.equals(str2, str) && i3 == i : TextUtils.equals(str2, str) && i4 == i2 && i3 == i;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.a, Integer.valueOf(this.c));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public z07(c17 c17Var, Looper looper) {
+        super(looper);
+        this.b = c17Var;
     }
 }

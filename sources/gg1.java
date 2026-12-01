@@ -1,282 +1,116 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.util.SparseArray;
+import android.animation.AnimatorSet;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_payments;
+import android.view.ViewTreeObserver;
+import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gg1 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ TLRPC.TL_error c;
-    public final /* synthetic */ TLObject d;
-    public final /* synthetic */ boolean e;
-    public final /* synthetic */ long f;
-    public final /* synthetic */ long h;
-    public final /* synthetic */ Object n;
-    public final /* synthetic */ Object r;
-    public final /* synthetic */ Object s;
-    public final /* synthetic */ Object w;
-    public final /* synthetic */ Object x;
-    public final /* synthetic */ Object y;
+public final class gg1 implements ViewTreeObserver.OnPreDrawListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ View b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    public /* synthetic */ gg1(d51 d51Var, TLObject tLObject, int i, long j, nx0 nx0Var, TL_payments.starRefProgram starrefprogram, long j2, boolean z, Context context, trb trbVar, TLRPC.User user, TLRPC.TL_error tL_error) {
-        this.n = d51Var;
-        this.d = tLObject;
-        this.b = i;
-        this.f = j;
-        this.r = nx0Var;
-        this.s = starrefprogram;
-        this.h = j2;
-        this.e = z;
-        this.w = context;
-        this.x = trbVar;
-        this.y = user;
-        this.c = tL_error;
+    public /* synthetic */ gg1(Object obj, View view, Object obj2, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = view;
+        this.c = obj2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        TL_payments.connectedBotStarRef connectedbotstarref;
-        e S;
-        ArrayList arrayList;
+    @Override // android.view.ViewTreeObserver.OnPreDrawListener
+    public final boolean onPreDraw() {
+        a aVar;
+        a aVar2;
+        a aVar3;
         byte b = this.a;
-        Object obj = this.y;
-        Object obj2 = this.x;
-        long j = this.h;
-        Object obj3 = this.w;
-        Object obj4 = this.s;
-        boolean z = this.e;
-        Object obj5 = this.r;
-        TLObject tLObject = this.d;
-        TLRPC.TL_error tL_error = this.c;
-        Object obj6 = this.n;
+        boolean z = false;
+        Object obj = this.c;
+        View view = this.b;
+        Object obj2 = this.d;
+        byte b2 = 1;
         switch (b) {
             case 0:
-                nx0 nx0Var = (nx0) obj5;
-                TL_payments.starRefProgram starrefprogram = (TL_payments.starRefProgram) obj4;
-                Context context = (Context) obj3;
-                trb trbVar = (trb) obj2;
-                TLRPC.User user = (TLRPC.User) obj;
-                ((d51) obj6).setLoading(false);
-                if (!(tLObject instanceof TL_payments.connectedStarRefBots)) {
-                    if (tL_error != null) {
-                        tn8.u(nx0Var.F, trbVar, tL_error, false);
-                        break;
+                view.getViewTreeObserver().removeOnPreDrawListener(this);
+                kg1 kg1Var = ((hg1) obj2).n;
+                int measuredHeight = kg1Var.w.getMeasuredHeight();
+                int top = view.getTop();
+                view.getBottom();
+                int i = top < 0 ? -top : 0;
+                int measuredHeight2 = view.getMeasuredHeight();
+                if (measuredHeight2 > measuredHeight) {
+                    measuredHeight2 = i + measuredHeight;
+                }
+                View view2 = ((yc9) obj).a;
+                if (!(view2 instanceof yc2)) {
+                    if (view2 instanceof rl1) {
+                        aVar = ((e) kg1Var).actionBar;
+                        if (aVar != null && kg1Var.Y != null) {
+                            float y = view.getY();
+                            aVar2 = ((e) kg1Var).actionBar;
+                            ((rl1) view).j0((y + aVar2.getMeasuredHeight()) - kg1Var.Y.getBackgroundTranslationY(), kg1Var.Y.getBackgroundSizeY());
+                            break;
+                        }
                     }
                 } else {
-                    TL_payments.connectedStarRefBots connectedstarrefbots = (TL_payments.connectedStarRefBots) tLObject;
-                    int i = this.b;
-                    kt0 g = kt0.g(i);
-                    long j2 = this.f;
-                    ht0 d = g.d(j2);
-                    int i2 = d.a;
-                    ef7.s1(i2).j4(connectedstarrefbots.users, false);
-                    d.c = 0;
-                    d.h = false;
-                    d.d = false;
-                    ArrayList arrayList2 = d.e;
-                    arrayList2.clear();
-                    if (d.i != 0) {
-                        ConnectionsManager.getInstance(i2).cancelRequest(d.i, true);
-                        d.i = 0;
-                    }
-                    d.g = false;
-                    d.c = connectedstarrefbots.count;
-                    arrayList2.addAll(connectedstarrefbots.connected_bots);
-                    d.d = connectedstarrefbots.connected_bots.isEmpty() || arrayList2.size() >= d.c;
-                    d.h = false;
-                    lq7.f(i2).k(lq7.N3, Long.valueOf(d.b));
-                    d.a();
-                    nx0Var.dismiss();
-                    int i3 = 0;
-                    while (true) {
-                        if (i3 < connectedstarrefbots.connected_bots.size()) {
-                            connectedbotstarref = connectedstarrefbots.connected_bots.get(i3);
-                            if (connectedbotstarref.bot_id != starrefprogram.bot_id) {
-                                i3++;
-                            }
-                        } else {
-                            connectedbotstarref = null;
-                        }
-                    }
-                    if ((j != j2 || z) && (S = LaunchActivity.S()) != null && (!(S instanceof pg1) || ((pg1) S).S != j2)) {
-                        S.presentFragment(new pg1(j2));
-                    }
-                    if (connectedbotstarref != null) {
-                        it0 e = kt0.g(i).e(j2);
-                        long j3 = connectedbotstarref.bot_id;
-                        ArrayList arrayList3 = e.e;
-                        int i4 = 0;
-                        while (true) {
-                            if (i4 < arrayList3.size()) {
-                                if (((TL_payments.starRefProgram) arrayList3.get(i4)).bot_id == j3) {
-                                    arrayList3.remove(i4);
-                                    e.c--;
-                                    lq7.f(e.a).k(lq7.M3, Long.valueOf(e.b));
-                                } else {
-                                    i4++;
-                                }
-                            }
-                        }
-                        new e31(pg1.J0(context, i, connectedbotstarref, j2, trbVar).F, trbVar).V(Arrays.asList(user), xd6.M0(2131754320, null), xd6.M0(2131754321, null), null).j();
-                        break;
-                    }
+                    int i2 = measuredHeight2 - i;
+                    int heightWithKeyboard = (kg1Var.Y.getHeightWithKeyboard() - gl.M(48.0f)) - kg1Var.w.getTop();
+                    float y2 = view.getY();
+                    aVar3 = ((e) kg1Var).actionBar;
+                    ((yc2) view).D3(i, i2, heightWithKeyboard, 0.0f, (y2 + aVar3.getMeasuredHeight()) - kg1Var.Y.getBackgroundTranslationY(), kg1Var.Y.getMeasuredWidth(), kg1Var.Y.getBackgroundSizeY(), 0, 0, 0);
+                    break;
                 }
                 break;
             default:
-                y32 y32Var = (y32) obj6;
-                k5 k5Var = (k5) obj5;
-                String str = (String) obj4;
-                ArrayList arrayList4 = (ArrayList) obj3;
-                ArrayList arrayList5 = (ArrayList) obj2;
-                ArrayList arrayList6 = (ArrayList) obj;
-                ArrayList arrayList7 = y32Var.Q;
-                SparseArray sparseArray = y32Var.P;
-                ArrayList arrayList8 = y32Var.N;
-                HashMap hashMap = y32Var.R;
-                ArrayList arrayList9 = y32Var.M;
-                ArrayList arrayList10 = y32Var.O;
-                z32 z32Var = y32Var.Y;
-                if (this.b == y32Var.U) {
-                    y32Var.T = false;
-                    m32 m32Var = z32Var.M;
-                    if (tL_error == null) {
-                        n32 n32Var = z32Var.r;
-                        m32Var.e(false, true);
-                        TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
-                        y32Var.H = messages_messages.next_rate;
-                        int i5 = k5Var.a;
-                        n32 n32Var2 = n32Var;
-                        uh7.a0(i5).n1(messages_messages.users, messages_messages.chats, true, true);
-                        ef7.s1(i5).j4(messages_messages.users, false);
-                        ef7.s1(i5).c4(messages_messages.chats, false);
-                        if (!z) {
-                            arrayList10.clear();
-                            sparseArray.clear();
-                            arrayList7.clear();
-                            hashMap.clear();
-                        }
-                        int i6 = messages_messages.count;
-                        y32Var.L = str;
-                        int size = arrayList4.size();
-                        int i7 = 0;
-                        while (i7 < size) {
-                            a77 a77Var = (a77) arrayList4.get(i7);
-                            String str2 = a77Var.Y;
-                            ArrayList arrayList11 = (ArrayList) hashMap.get(str2);
-                            ArrayList arrayList12 = arrayList4;
-                            if (arrayList11 == null) {
-                                arrayList = new ArrayList();
-                                hashMap.put(str2, arrayList);
-                                arrayList7.add(str2);
-                            } else {
-                                arrayList = arrayList11;
-                            }
-                            arrayList.add(a77Var);
-                            arrayList10.add(a77Var);
-                            sparseArray.put(a77Var.e1(), a77Var);
-                            i7++;
-                            arrayList4 = arrayList12;
-                        }
-                        if (arrayList10.size() > i6) {
-                            i6 = arrayList10.size();
-                        }
-                        y32Var.W = arrayList10.size() >= i6;
-                        if (arrayList10.isEmpty()) {
-                            if (TextUtils.isEmpty(y32Var.L) && this.f == 0 && j == 0) {
-                                nta ntaVar = m32Var.d;
-                                v86 v86Var = m32Var.e;
-                                ntaVar.setText(xd6.M0(2131745521, null));
-                                v86Var.setVisibility(0);
-                                v86Var.setText(xd6.M0(2131745526, null));
-                            } else {
-                                nta ntaVar2 = m32Var.d;
-                                v86 v86Var2 = m32Var.e;
-                                ntaVar2.setText(xd6.M0(2131745520, null));
-                                v86Var2.setVisibility(0);
-                                v86Var2.setText(xd6.M0(2131745527, null));
-                            }
-                        }
-                        if (!z) {
-                            arrayList9.clear();
-                            if (arrayList5 != null) {
-                                arrayList9.addAll(arrayList5);
-                            }
-                            if (str.length() >= 3 && (xd6.M0(2131745621, null).toLowerCase().startsWith(str) || "saved messages".startsWith(str))) {
-                                int i8 = 0;
-                                while (true) {
-                                    if (i8 >= arrayList9.size()) {
-                                        arrayList9.add(0, wec.h(wec.t0).f());
-                                    } else if (!(arrayList9.get(i8) instanceof TLRPC.User) || wec.h(wec.t0).f().id != ((TLRPC.User) arrayList9.get(i8)).id) {
-                                        i8++;
-                                    }
-                                }
-                            }
-                            arrayList8.clear();
-                            arrayList8.addAll(arrayList6);
-                            y32Var.a0(arrayList9, arrayList8, TextUtils.isEmpty(y32Var.L));
-                        }
-                        int i9 = -1;
-                        int i10 = 0;
-                        View view = null;
-                        while (true) {
-                            n32 n32Var3 = n32Var2;
-                            if (i10 >= size) {
-                                if (view != null) {
-                                    n32Var3.removeView(view);
-                                }
-                                if ((z32Var.K.getVisibility() == 0 && n32Var3.getChildCount() <= 1) || view != null) {
-                                    z32Var.getViewTreeObserver().addOnPreDrawListener(new w32(y32Var, (ul4) view, i9, (byte) 0));
-                                }
-                                y32Var.f();
-                                break;
-                            } else {
-                                View childAt = n32Var3.getChildAt(i10);
-                                if (childAt instanceof ul4) {
-                                    i9 = RecyclerView.S(childAt);
-                                    view = childAt;
-                                }
-                                i10++;
-                                n32Var2 = n32Var3;
-                            }
-                        }
-                    } else {
-                        m32Var.d.setText(xd6.M0(2131745520, null));
-                        m32Var.e.setVisibility(0);
-                        m32Var.e.setText(xd6.M0(2131745527, null));
-                        m32Var.e(false, true);
-                        break;
+                final j22 j22Var = (j22) obj2;
+                j22Var.d.getViewTreeObserver().removeOnPreDrawListener(this);
+                x12 x12Var = (x12) view;
+                if (j22Var.I1 == x12Var) {
+                    gr0 gr0Var = (gr0) obj;
+                    d52 d52Var = j22Var.i2;
+                    AnimatorSet animatorSet = j22Var.p2;
+                    if (animatorSet != null) {
+                        j22Var.p2 = null;
+                        animatorSet.cancel();
                     }
+                    int currentItemTop = x12Var.getCurrentItemTop();
+                    if (currentItemTop == Integer.MAX_VALUE) {
+                        z = d52Var.f;
+                    } else if (mm9.f(13.0f, j22Var.q0(), currentItemTop) <= x12Var.getButtonsHideOffset()) {
+                        z = true;
+                    }
+                    final float f = d52Var.d;
+                    final float f2 = z ? 1.0f : 0.0f;
+                    tua tuaVar = new tua(new wm4(0.0f));
+                    tuaVar.b(new zt3() { // from class: v02
+                        @Override // zt3
+                        public final void a(tua tuaVar2, float f3, float f4) {
+                            float f5 = f3 / 500.0f;
+                            j22 j22Var2 = j22.this;
+                            p12 p12Var = j22Var2.j1;
+                            x12 x12Var2 = j22Var2.H1;
+                            Float valueOf = Float.valueOf(f5);
+                            p12Var.getClass();
+                            p12Var.a(x12Var2, valueOf);
+                            j22Var2.i2.b(gl.S1(f, f2, f5));
+                            j22Var2.q1(j22Var2.H1, 0);
+                            j22Var2.q1(j22Var2.I1, 0);
+                        }
+                    });
+                    tuaVar.a(new j21(j22Var, gr0Var, b2));
+                    uua uuaVar = new uua(500.0f);
+                    tuaVar.m = uuaVar;
+                    uuaVar.a(1.0f);
+                    tuaVar.m.b(1000.0f);
+                    tuaVar.h();
+                    j22Var.z2 = tuaVar;
+                    break;
                 }
                 break;
         }
-    }
-
-    public /* synthetic */ gg1(y32 y32Var, int i, TLRPC.TL_error tL_error, TLObject tLObject, k5 k5Var, boolean z, String str, ArrayList arrayList, long j, long j2, ArrayList arrayList2, ArrayList arrayList3) {
-        this.n = y32Var;
-        this.b = i;
-        this.c = tL_error;
-        this.d = tLObject;
-        this.r = k5Var;
-        this.e = z;
-        this.s = str;
-        this.w = arrayList;
-        this.f = j;
-        this.h = j2;
-        this.x = arrayList2;
-        this.y = arrayList3;
+        return true;
     }
 }

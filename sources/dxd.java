@@ -1,27 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class dxd extends zvd {
-    @Override // zvd
-    public final void a(long j, Object obj) {
-        ((ljd) ((std) b9e.l(j, obj))).a = false;
+public final class dxd implements gv7 {
+    public static final dxd a = new dxd();
+
+    static {
+        nsb.z(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, new mhd(1)), 2)), 3)));
     }
 
-    @Override // zvd
-    public final void b(bsd bsdVar, bsd bsdVar2, long j) {
-        std stdVar = (std) b9e.l(j, bsdVar);
-        std stdVar2 = (std) b9e.l(j, bsdVar2);
-        int size = stdVar.size();
-        int size2 = stdVar2.size();
-        if (size > 0 && size2 > 0) {
-            if (!((ljd) stdVar).a) {
-                stdVar = stdVar.f(size2 + size);
-            }
-            stdVar.addAll(stdVar2);
+    @Override // u44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (size > 0) {
-            stdVar2 = stdVar;
-        }
-        b9e.d(j, bsdVar, stdVar2);
+        throw null;
     }
 }

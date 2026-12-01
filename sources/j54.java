@@ -1,16 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class j54 {
-    public final k09 a;
+import java.util.regex.Pattern;
 
-    public j54(k09 k09Var) {
-        k09Var.getClass();
-        this.a = k09Var;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class j54 extends ws5 {
+    public static final Pattern e = Pattern.compile("^&(?:#x[a-f0-9]{1,6}|#[0-9]{1,7}|[a-z][a-z0-9]{1,31});", 2);
+
+    @Override // ws5
+    public final fm6 b() {
+        String a = a(e);
+        if (a != null) {
+            return e(el5.a(a));
+        }
+        return null;
     }
 
-    public final void a(nda ndaVar) {
-        ((d9c) ((c9c) this.a.get())).a("FIREBASE_APPQUALITY_SESSION", new z34("json"), new js3(this, (byte) 11)).a(p90.a(ndaVar), new llb((byte) 21));
+    @Override // ws5
+    public final char c() {
+        return '&';
     }
 }

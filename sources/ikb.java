@@ -1,308 +1,459 @@
 // default package
 
+import android.app.SearchableInfo;
+import android.content.ComponentName;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.RectF;
+import android.content.pm.ActivityInfo;
+import android.content.pm.PackageManager;
+import android.content.res.ColorStateList;
+import android.content.res.Resources;
+import android.database.Cursor;
+import android.graphics.drawable.Drawable;
+import android.net.Uri;
+import android.os.Bundle;
+import android.text.SpannableString;
+import android.text.TextUtils;
+import android.text.style.TextAppearanceSpan;
+import android.util.Log;
+import android.util.TypedValue;
+import android.view.LayoutInflater;
 import android.view.View;
-import android.view.accessibility.AccessibilityEvent;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import java.util.HashSet;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.TextView;
+import androidx.appcompat.widget.SearchView;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.List;
+import java.util.WeakHashMap;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class ikb extends FrameLayout implements qrb {
-    public int E;
-    public final s59[] F;
-    public float G;
-    public float H;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class ikb extends b63 implements View.OnClickListener {
+    public static final /* synthetic */ int O = 0;
+    public final WeakHashMap E;
+    public final int F;
+    public byte G;
+    public ColorStateList H;
     public int I;
     public int J;
     public int K;
-    public qbb L;
-    public int a;
-    public final Paint b;
-    public final Paint c;
-    public final Paint d;
-    public final Paint e;
-    public final RectF f;
-    public final hkb h;
-    public final String[] n;
-    public final int[] r;
-    public final p59[] s;
-    public final p59[] w;
-    public final int[] x;
-    public final int[] y;
+    public int L;
+    public int M;
+    public int N;
+    public final int n;
+    public final int r;
+    public final LayoutInflater s;
+    public final SearchView w;
+    public final SearchableInfo x;
+    public final Context y;
 
-    public ikb(Context context, int i) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.c = new Paint(1);
-        Paint paint2 = new Paint(1);
-        this.d = paint2;
-        Paint paint3 = new Paint(1);
-        this.e = paint3;
-        this.f = new RectF();
-        this.n = new String[]{xd6.M0(2131743960, null), xd6.M0(2131743959, null), xd6.M0(2131743964, null), xd6.M0(2131743961, null), xd6.M0(2131743963, null), xd6.M0(2131743962, null)};
-        this.r = new int[]{r7, r7, r7, r7, xrb.Y5, xrb.d9};
-        this.s = new p59[6];
-        this.w = new p59[6];
-        this.x = new int[6];
-        this.y = new int[6];
-        this.F = new s59[2];
-        this.H = 1.0f;
-        int i2 = xrb.c9;
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        paint.setStrokeWidth(hl.M(1.0f));
-        paint2.setStyle(style);
-        Paint.Cap cap = Paint.Cap.ROUND;
-        paint2.setStrokeCap(cap);
-        paint2.setStrokeWidth(hl.M(5.0f));
-        paint3.setStyle(style);
-        paint3.setStrokeCap(cap);
-        paint3.setStrokeWidth(hl.M(2.0f));
-        hkb hkbVar = new hkb(this, context);
-        this.h = hkbVar;
-        this.a = xrb.w0(null, xrb.j5, false);
-        hkbVar.setMinValue(0);
-        hkbVar.setDrawDividers(false);
-        boolean isEmpty = ef7.s1(i).G0.isEmpty();
-        hkbVar.setMaxValue(isEmpty ? 4 : 5);
-        hkbVar.setAllItemsCount(!isEmpty ? 6 : 5);
-        hkbVar.setWrapSelectorWheel(true);
-        hkbVar.setFormatter(new gkb(this));
-        hkbVar.setOnValueChangedListener(new gkb(this));
-        hkbVar.setImportantForAccessibility(2);
-        hkbVar.setValue(qia.m(i));
-        addView(hkbVar, rwe.d(lq7.P1, -1.0f, 5, 21.0f, 0.0f, 21.0f, 0.0f));
-        setWillNotDraw(false);
-        this.E = 0;
-        for (int i3 = 0; i3 < 2; i3++) {
-            this.F[i3] = new s59(context);
-            addView(this.F[i3], rwe.d(28, 28.0f, 21, 0.0f, 0.0f, 184.0f, 0.0f));
-        }
-        p59 a = a(this.h.getValue());
-        if (a != null) {
-            this.F[0].setImageDrawable(a);
-            a.H(a.e[0] - 1);
-        }
-        hl.U3(this.F[0], true, 0.5f, true, false);
-        hl.U3(this.F[1], false, 0.5f, true, false);
-        this.G = this.h.getValue() != 5 ? 0.0f : 1.0f;
-        this.K = this.h.getValue();
+    public ikb(Context context, SearchView searchView, SearchableInfo searchableInfo, WeakHashMap weakHashMap) {
+        int suggestionRowLayout = searchView.getSuggestionRowLayout();
+        this.b = true;
+        this.c = null;
+        this.a = false;
+        this.d = -1;
+        this.e = new z53(this);
+        this.f = new a63(this, (byte) 0);
+        this.r = suggestionRowLayout;
+        this.n = suggestionRowLayout;
+        this.s = (LayoutInflater) context.getSystemService("layout_inflater");
+        this.G = (byte) 1;
+        this.I = -1;
+        this.J = -1;
+        this.K = -1;
+        this.L = -1;
+        this.M = -1;
+        this.N = -1;
+        this.w = searchView;
+        this.x = searchableInfo;
+        this.F = searchView.getSuggestionCommitIconResId();
+        this.y = context;
+        this.E = weakHashMap;
     }
 
-    public final p59 a(int i) {
-        p59[] p59VarArr = this.s;
-        if (p59VarArr[i] == null) {
-            p59VarArr[i] = new p59(i != 1 ? i != 2 ? i != 3 ? i != 4 ? i != 5 ? R.raw.swipe_pin : R.raw.swipe_disabled : R.raw.swipe_delete : R.raw.swipe_mute : R.raw.chats_archive : R.raw.swipe_read, hl.M(28.0f), hl.M(28.0f), true, null);
-            c(i);
+    public static String g(Cursor cursor, int i) {
+        if (i == -1) {
+            return null;
         }
-        return p59VarArr[i];
+        try {
+            return cursor.getString(i);
+        } catch (Exception e) {
+            Log.e("SuggestionsAdapter", "unexpected error retrieving valid column from cursor, did the remote process die?", e);
+            return null;
+        }
     }
 
-    public final void b() {
-        int value;
-        if (this.L != null || this.K == (value = this.h.getValue())) {
-            return;
-        }
-        this.K = value;
-        int i = (this.E + 1) % 2;
-        p59 a = a(value);
-        s59[] s59VarArr = this.F;
-        if (a != null) {
-            if (s59VarArr[i].getVisibility() != 0) {
-                a.I(0, false, false);
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:55:0x0130  */
+    /* JADX WARN: Removed duplicated region for block: B:57:0x0132  */
+    @Override // b63
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a(View view, Cursor cursor) {
+        byte b;
+        byte b2;
+        Drawable e;
+        ActivityInfo activityInfo;
+        int iconResource;
+        String str;
+        hkb hkbVar = (hkb) view.getTag();
+        int i = this.N;
+        int i2 = i != -1 ? cursor.getInt(i) : 0;
+        TextView textView = hkbVar.a;
+        TextView textView2 = hkbVar.b;
+        ImageView imageView = hkbVar.e;
+        if (textView != null) {
+            String g = g(cursor, this.I);
+            textView.setText(g);
+            if (TextUtils.isEmpty(g)) {
+                textView.setVisibility(8);
+            } else {
+                textView.setVisibility(0);
             }
-            s59VarArr[i].setAnimation(a);
-            s59VarArr[i].d();
-        } else {
-            s59VarArr[i].a();
         }
-        hl.U3(s59VarArr[this.E], false, 0.5f, true, true);
-        hl.U3(s59VarArr[i], true, 0.5f, true, true);
-        this.E = i;
-        qbb qbbVar = new qbb(this, (byte) 12);
-        this.L = qbbVar;
-        hl.e3(qbbVar, 150L);
-    }
-
-    public final void c(int i) {
-        p59[] p59VarArr = this.s;
-        if (p59VarArr[i] != null) {
-            int f = fn2.f(0.9f, xrb.w0(null, xrb.d6, false), xrb.w0(null, xrb.c9, false));
-            int i2 = xrb.e9;
-            int w0 = xrb.w0(null, i2, false);
-            p59 p59Var = p59VarArr[i];
-            p59[] p59VarArr2 = this.w;
-            p59 p59Var2 = p59VarArr2[i];
-            int[] iArr = this.y;
-            int[] iArr2 = this.x;
-            if (p59Var == p59Var2 && w0 == iArr2[i] && f == iArr[i]) {
-                return;
+        Context context = this.y;
+        if (textView2 != null) {
+            String g2 = g(cursor, this.K);
+            if (g2 != null) {
+                if (this.H == null) {
+                    TypedValue typedValue = new TypedValue();
+                    context.getTheme().resolveAttribute(R.attr.textColorSearchUrl, typedValue, true);
+                    this.H = context.getResources().getColorStateList(typedValue.resourceId);
+                }
+                SpannableString spannableString = new SpannableString(g2);
+                spannableString.setSpan(new TextAppearanceSpan(null, 0, 0, this.H, null), 0, g2.length(), 33);
+                str = spannableString;
+            } else {
+                str = g(cursor, this.J);
             }
-            p59VarArr2[i] = p59Var;
-            iArr2[i] = w0;
-            iArr[i] = f;
-            if (i != 2) {
-                vsb.x(this, p59VarArr[i], i2, null, PorterDuff.Mode.SRC_IN);
-                return;
+            if (TextUtils.isEmpty(str)) {
+                if (textView != null) {
+                    textView.setSingleLine(false);
+                    textView.setMaxLines(2);
+                }
+            } else if (textView != null) {
+                textView.setSingleLine(true);
+                textView.setMaxLines(1);
             }
-            p59VarArr[i].L(f, "Arrow");
-            p59VarArr[i].L(w0, "Box2");
-            p59VarArr[i].L(w0, "Box1");
+            textView2.setText(str);
+            if (TextUtils.isEmpty(str)) {
+                textView2.setVisibility(8);
+            } else {
+                textView2.setVisibility(0);
+            }
         }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float f;
-        super.onDraw(canvas);
-        hkb hkbVar = this.h;
-        boolean z = hkbVar.getValue() == 5;
-        float f2 = this.G;
-        s59[] s59VarArr = this.F;
-        if (z) {
-            if (f2 != 1.0f) {
-                float f3 = f2 + 0.053333335f;
-                this.G = f3;
-                if (f3 > 1.0f) {
-                    this.G = 1.0f;
-                } else {
-                    s59VarArr[0].invalidate();
-                    s59VarArr[1].invalidate();
-                    invalidate();
+        ImageView imageView2 = hkbVar.c;
+        if (imageView2 != null) {
+            int i3 = this.L;
+            if (i3 == -1) {
+                e = null;
+            } else {
+                e = e(cursor.getString(i3));
+                if (e == null) {
+                    ComponentName searchActivity = this.x.getSearchActivity();
+                    String flattenToShortString = searchActivity.flattenToShortString();
+                    WeakHashMap weakHashMap = this.E;
+                    if (weakHashMap.containsKey(flattenToShortString)) {
+                        Drawable.ConstantState constantState = (Drawable.ConstantState) weakHashMap.get(flattenToShortString);
+                        e = constantState == null ? null : constantState.newDrawable(context.getResources());
+                    } else {
+                        PackageManager packageManager = context.getPackageManager();
+                        try {
+                            activityInfo = packageManager.getActivityInfo(searchActivity, 128);
+                            iconResource = activityInfo.getIconResource();
+                        } catch (PackageManager.NameNotFoundException e2) {
+                            Log.w("SuggestionsAdapter", e2.toString());
+                        }
+                        if (iconResource != 0) {
+                            Drawable drawable = packageManager.getDrawable(searchActivity.getPackageName(), iconResource, activityInfo.applicationInfo);
+                            if (drawable == null) {
+                                StringBuilder l = mm9.l(iconResource, "Invalid icon resource ", " for ");
+                                l.append(searchActivity.flattenToShortString());
+                                Log.w("SuggestionsAdapter", l.toString());
+                            } else {
+                                e = drawable;
+                                weakHashMap.put(flattenToShortString, e != null ? null : e.getConstantState());
+                            }
+                        }
+                        e = null;
+                        weakHashMap.put(flattenToShortString, e != null ? null : e.getConstantState());
+                    }
+                    if (e == null) {
+                        e = context.getPackageManager().getDefaultActivityIcon();
+                    }
                 }
             }
-        } else if (f2 != 0.0f) {
-            float f4 = f2 - 0.053333335f;
-            this.G = f4;
-            if (f4 < 0.0f) {
-                this.G = 0.0f;
+            imageView2.setImageDrawable(e);
+            if (e == null) {
+                imageView2.setVisibility(4);
             } else {
-                s59VarArr[0].invalidate();
-                s59VarArr[1].invalidate();
-                invalidate();
+                imageView2.setVisibility(0);
+                e.setVisible(false, false);
+                e.setVisible(true, false);
             }
         }
-        int i = xrb.M6;
-        int w0 = xrb.w0(null, i, false);
-        Paint paint = this.b;
-        paint.setColor(w0);
-        int w02 = xrb.w0(null, i, false);
-        Paint paint2 = this.d;
-        paint2.setColor(w02);
-        int B = tn8.B(16.0f, hl.M(21.0f) + hl.M(132.0f), getMeasuredWidth());
-        int M = hl.M(21.0f);
-        int D = tn8.D(48.0f, getMeasuredHeight(), 2);
-        float f5 = M;
-        float f6 = D;
-        float measuredHeight = getMeasuredHeight() - D;
-        RectF rectF = this.f;
-        rectF.set(f5, f6, B, measuredHeight);
-        int i2 = this.J;
-        int[] iArr = this.r;
-        if (i2 < 0) {
-            this.J = iArr[hkbVar.getValue()];
-            this.H = 1.0f;
-            this.I = fn2.f(0.9f, xrb.w0(null, xrb.d6, false), xrb.w0(null, this.J, false));
-            f = 1.0f;
+        ImageView imageView3 = hkbVar.d;
+        if (imageView3 != null) {
+            int i4 = this.M;
+            Drawable e3 = i4 == -1 ? null : e(cursor.getString(i4));
+            imageView3.setImageDrawable(e3);
+            if (e3 != null) {
+                imageView3.setVisibility(0);
+                e3.setVisible(false, false);
+                b = 1;
+                e3.setVisible(true, false);
+                b2 = this.G;
+                if (b2 == 2 && (b2 != b || (i2 & b) == 0)) {
+                    imageView.setVisibility(8);
+                    return;
+                }
+                imageView.setVisibility(0);
+                imageView.setTag(textView.getText());
+                imageView.setOnClickListener(this);
+            }
+            imageView3.setVisibility(8);
+        }
+        b = 1;
+        b2 = this.G;
+        if (b2 == 2) {
+        }
+        imageView.setVisibility(0);
+        imageView.setTag(textView.getText());
+        imageView.setOnClickListener(this);
+    }
+
+    @Override // b63
+    public final void b(Cursor cursor) {
+        try {
+            super.b(cursor);
+            if (cursor != null) {
+                this.I = cursor.getColumnIndex("suggest_text_1");
+                this.J = cursor.getColumnIndex("suggest_text_2");
+                this.K = cursor.getColumnIndex("suggest_text_2_url");
+                this.L = cursor.getColumnIndex("suggest_icon_1");
+                this.M = cursor.getColumnIndex("suggest_icon_2");
+                this.N = cursor.getColumnIndex("suggest_flags");
+            }
+        } catch (Exception e) {
+            Log.e("SuggestionsAdapter", "error changing cursor and caching columns", e);
+        }
+    }
+
+    @Override // b63
+    public final String c(Cursor cursor) {
+        String g;
+        String g2;
+        if (cursor == null) {
+            return null;
+        }
+        String g3 = g(cursor, cursor.getColumnIndex("suggest_intent_query"));
+        if (g3 != null) {
+            return g3;
+        }
+        SearchableInfo searchableInfo = this.x;
+        if (searchableInfo.shouldRewriteQueryFromData() && (g2 = g(cursor, cursor.getColumnIndex("suggest_intent_data"))) != null) {
+            return g2;
+        }
+        if (!searchableInfo.shouldRewriteQueryFromText() || (g = g(cursor, cursor.getColumnIndex("suggest_text_1"))) == null) {
+            return null;
+        }
+        return g;
+    }
+
+    public final Drawable d(Uri uri) {
+        int parseInt;
+        String authority = uri.getAuthority();
+        if (TextUtils.isEmpty(authority)) {
+            vka.j(uri, "No authority: ");
+            return null;
+        }
+        try {
+            Resources resourcesForApplication = this.y.getPackageManager().getResourcesForApplication(authority);
+            List<String> pathSegments = uri.getPathSegments();
+            if (pathSegments == null) {
+                vka.j(uri, "No path: ");
+                return null;
+            }
+            int size = pathSegments.size();
+            if (size == 1) {
+                try {
+                    parseInt = Integer.parseInt(pathSegments.get(0));
+                } catch (NumberFormatException unused) {
+                    vka.j(uri, "Single path segment is not a resource ID: ");
+                    return null;
+                }
+            } else {
+                if (size != 2) {
+                    vka.j(uri, "More than two path segments: ");
+                    return null;
+                }
+                parseInt = resourcesForApplication.getIdentifier(pathSegments.get(1), pathSegments.get(0), authority);
+            }
+            if (parseInt != 0) {
+                return resourcesForApplication.getDrawable(parseInt);
+            }
+            vka.j(uri, "No resource found for: ");
+            return null;
+        } catch (PackageManager.NameNotFoundException unused2) {
+            vka.j(uri, "No package found for authority: ");
+            return null;
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:42:0x0109  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Drawable e(String str) {
+        WeakHashMap weakHashMap = this.E;
+        Context context = this.y;
+        Drawable drawable = null;
+        if (str != null && !str.isEmpty() && !"0".equals(str)) {
+            try {
+                int parseInt = Integer.parseInt(str);
+                String str2 = "android.resource://" + context.getPackageName() + "/" + parseInt;
+                Drawable.ConstantState constantState = (Drawable.ConstantState) weakHashMap.get(str2);
+                Drawable newDrawable = constantState == null ? null : constantState.newDrawable();
+                if (newDrawable != null) {
+                    return newDrawable;
+                }
+                Drawable drawable2 = context.getDrawable(parseInt);
+                if (drawable2 != null) {
+                    weakHashMap.put(str2, drawable2.getConstantState());
+                }
+                return drawable2;
+            } catch (Resources.NotFoundException unused) {
+                Log.w("SuggestionsAdapter", "Icon resource not found: ".concat(str));
+                return null;
+            } catch (NumberFormatException unused2) {
+                Drawable.ConstantState constantState2 = (Drawable.ConstantState) weakHashMap.get(str);
+                Drawable newDrawable2 = constantState2 == null ? null : constantState2.newDrawable();
+                if (newDrawable2 != null) {
+                    return newDrawable2;
+                }
+                Uri parse = Uri.parse(str);
+                try {
+                } catch (FileNotFoundException e) {
+                    Log.w("SuggestionsAdapter", "Icon not found: " + parse + ", " + e.getMessage());
+                }
+                if ("android.resource".equals(parse.getScheme())) {
+                    try {
+                        drawable = d(parse);
+                        if (drawable != null) {
+                            weakHashMap.put(str, drawable.getConstantState());
+                        }
+                    } catch (Resources.NotFoundException unused3) {
+                        throw new FileNotFoundException("Resource does not exist: " + parse);
+                    }
+                } else {
+                    InputStream openInputStream = context.getContentResolver().openInputStream(parse);
+                    if (openInputStream == null) {
+                        throw new FileNotFoundException("Failed to open " + parse);
+                    }
+                    try {
+                        Drawable createFromStream = Drawable.createFromStream(openInputStream, null);
+                        try {
+                            openInputStream.close();
+                        } catch (IOException e2) {
+                            Log.e("SuggestionsAdapter", "Error closing icon stream for " + parse, e2);
+                        }
+                        drawable = createFromStream;
+                        if (drawable != null) {
+                        }
+                    } finally {
+                    }
+                }
+            }
+        }
+        return drawable;
+    }
+
+    public final Cursor f(SearchableInfo searchableInfo, String str) {
+        String suggestAuthority;
+        String[] strArr = null;
+        if (searchableInfo == null || (suggestAuthority = searchableInfo.getSuggestAuthority()) == null) {
+            return null;
+        }
+        Uri.Builder fragment = new Uri.Builder().scheme("content").authority(suggestAuthority).query("").fragment("");
+        String suggestPath = searchableInfo.getSuggestPath();
+        if (suggestPath != null) {
+            fragment.appendEncodedPath(suggestPath);
+        }
+        fragment.appendPath("search_suggest_query");
+        String suggestSelection = searchableInfo.getSuggestSelection();
+        if (suggestSelection != null) {
+            strArr = new String[]{str};
         } else {
-            f = 1.0f;
-            if (iArr[hkbVar.getValue()] != this.J) {
-                this.I = fn2.f(this.H, this.I, fn2.f(0.9f, xrb.w0(null, xrb.d6, false), xrb.w0(null, this.J, false)));
-                this.H = 0.0f;
-                this.J = iArr[hkbVar.getValue()];
+            fragment.appendPath(str);
+        }
+        String[] strArr2 = strArr;
+        fragment.appendQueryParameter("limit", String.valueOf(50));
+        return this.y.getContentResolver().query(fragment.build(), null, suggestSelection, strArr2, null);
+    }
+
+    @Override // b63, android.widget.BaseAdapter, android.widget.SpinnerAdapter
+    public final View getDropDownView(int i, View view, ViewGroup viewGroup) {
+        try {
+            return super.getDropDownView(i, view, viewGroup);
+        } catch (RuntimeException e) {
+            Log.w("SuggestionsAdapter", "Search suggestions cursor threw exception.", e);
+            View inflate = this.s.inflate(this.r, viewGroup, false);
+            if (inflate != null) {
+                ((hkb) inflate.getTag()).a.setText(e.toString());
             }
-        }
-        float f7 = this.H;
-        if (f7 != f) {
-            float f8 = f7 + 0.16f;
-            this.H = f8;
-            if (f8 > f) {
-                this.H = f;
-            } else {
-                invalidate();
-            }
-        }
-        int i3 = this.I;
-        int i4 = xrb.d6;
-        int f9 = fn2.f(this.H, i3, fn2.f(0.9f, xrb.w0(null, i4, false), xrb.w0(null, this.J, false)));
-        Paint paint3 = this.c;
-        paint3.setColor(f9);
-        canvas.drawRoundRect(rectF, hl.M(6.0f), hl.M(6.0f), paint3);
-        paint3.setColor(xrb.w0(null, i4, false));
-        paint3.setAlpha(lq7.d4);
-        rectF.set(f5, f6, B - hl.M(58.0f), getMeasuredHeight() - D);
-        rectF.inset(-hl.M(1.0f), -hl.M(1.0f));
-        canvas.drawRoundRect(rectF, hl.M(6.0f), hl.M(6.0f), paint3);
-        paint.setAlpha(31);
-        canvas.drawRoundRect(rectF, hl.M(6.0f), hl.M(6.0f), paint);
-        canvas.save();
-        canvas.clipRect(rectF);
-        paint3.setColor(xrb.w0(null, i, false));
-        paint3.setAlpha(60);
-        canvas.drawCircle(rectF.left + 0.0f, rectF.centerY(), hl.M(15.0f), paint3);
-        float centerY = rectF.centerY() - hl.M(6.0f);
-        paint2.setAlpha(57);
-        canvas.drawLine(rectF.left + hl.M(23.0f) + 0.0f, centerY, rectF.right - hl.M(68.0f), centerY, paint2);
-        float centerY2 = rectF.centerY() + hl.M(6.0f);
-        canvas.drawLine(rectF.left + hl.M(23.0f) + 0.0f, centerY2, rectF.right - hl.M(23.0f), centerY2, paint2);
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityEvent(AccessibilityEvent accessibilityEvent) {
-        super.onInitializeAccessibilityEvent(accessibilityEvent);
-        if (accessibilityEvent.getEventType() == 1) {
-            hkb hkbVar = this.h;
-            int value = hkbVar.getValue() + 1;
-            if (value > hkbVar.getMaxValue() || value < 0) {
-                value = 0;
-            }
-            setContentDescription(this.n[value]);
-            hkbVar.a(true);
+            return inflate;
         }
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setEnabled(true);
-        accessibilityNodeInfo.setContentDescription(this.n[this.h.getValue()]);
-        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, null));
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hl.M(102.0f), TLObject.FLAG_30));
-    }
-
-    @Override // android.view.View
-    public void setBackgroundColor(int i) {
-        super.setBackgroundColor(i);
-        updateColors();
-        int w0 = xrb.w0(null, xrb.j5, false);
-        this.a = w0;
-        hkb hkbVar = this.h;
-        hkbVar.setTextColor(w0);
-        hkbVar.invalidate();
-    }
-
-    @Override // qrb
-    public final void updateColors() {
-        for (int i = 0; i < this.s.length; i++) {
-            c(i);
+    @Override // b63, android.widget.Adapter
+    public final View getView(int i, View view, ViewGroup viewGroup) {
+        try {
+            return super.getView(i, view, viewGroup);
+        } catch (RuntimeException e) {
+            Log.w("SuggestionsAdapter", "Search suggestions cursor threw exception.", e);
+            View inflate = this.s.inflate(this.n, viewGroup, false);
+            inflate.setTag(new hkb(inflate));
+            ((ImageView) inflate.findViewById(R.id.edit_query)).setImageResource(this.F);
+            ((hkb) inflate.getTag()).a.setText(e.toString());
+            return inflate;
         }
     }
 
-    @Override // qrb
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // android.widget.BaseAdapter, android.widget.Adapter
+    public final boolean hasStableIds() {
+        return false;
+    }
+
+    @Override // android.widget.BaseAdapter
+    public final void notifyDataSetChanged() {
+        super.notifyDataSetChanged();
+        Cursor cursor = this.c;
+        Bundle extras = cursor != null ? cursor.getExtras() : null;
+        if (extras != null) {
+            extras.getBoolean("in_progress");
+        }
+    }
+
+    @Override // android.widget.BaseAdapter
+    public final void notifyDataSetInvalidated() {
+        super.notifyDataSetInvalidated();
+        Cursor cursor = this.c;
+        Bundle extras = cursor != null ? cursor.getExtras() : null;
+        if (extras != null) {
+            extras.getBoolean("in_progress");
+        }
+    }
+
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        Object tag = view.getTag();
+        if (tag instanceof CharSequence) {
+            this.w.o((CharSequence) tag);
+        }
     }
 }

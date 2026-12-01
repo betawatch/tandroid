@@ -1,10 +1,14 @@
 // default package
 
-import android.animation.ValueAnimator;
+import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class b51 implements ValueAnimator.AnimatorUpdateListener {
+public final /* synthetic */ class b51 implements RequestDelegate {
     public final /* synthetic */ byte a;
     public final /* synthetic */ d51 b;
 
@@ -13,32 +17,94 @@ public final /* synthetic */ class b51 implements ValueAnimator.AnimatorUpdateLi
         this.b = d51Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        d51 d51Var = this.b;
+        final d51 d51Var = this.b;
         switch (b) {
             case 0:
-                d51Var.U = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
-                d51Var.invalidate();
-                break;
-            case 1:
-                d51Var.d0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                d51Var.invalidate();
-                break;
-            case 2:
-                d51Var.Q = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                d51Var.invalidate();
-                break;
-            case 3:
-                d51Var.getClass();
-                d51Var.L = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                d51Var.invalidate();
+                final byte b2 = 1;
+                gl.d3(new Runnable() { // from class: a51
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        TLObject tLObject2 = tLObject;
+                        d51 d51Var2 = d51Var;
+                        switch (b3) {
+                            case 0:
+                                int i = d51Var2.a;
+                                if (tLObject2 instanceof TL_account.TL_businessChatLink) {
+                                    TL_account.TL_businessChatLink tL_businessChatLink = (TL_account.TL_businessChatLink) tLObject2;
+                                    d51Var2.b.add(tL_businessChatLink);
+                                    nr7.f(i).k(nr7.J1, new Object[0]);
+                                    nr7.f(i).k(nr7.K1, tL_businessChatLink);
+                                    d51Var2.f();
+                                    break;
+                                }
+                                break;
+                            default:
+                                ArrayList arrayList = d51Var2.b;
+                                int i2 = d51Var2.a;
+                                if (tLObject2 instanceof TL_account.businessChatLinks) {
+                                    TL_account.businessChatLinks businesschatlinks = (TL_account.businessChatLinks) tLObject2;
+                                    arrayList.clear();
+                                    arrayList.addAll(businesschatlinks.links);
+                                    fg7.s1(i2).j4(businesschatlinks.users, false);
+                                    fg7.s1(i2).c4(businesschatlinks.chats, false);
+                                    vi7.a0(i2).n1(businesschatlinks.users, businesschatlinks.chats, true, true);
+                                    nr7.f(i2).k(nr7.J1, new Object[0]);
+                                    d51Var2.f();
+                                } else {
+                                    ae4.g(new RuntimeException("Unexpected response from server!"), true);
+                                }
+                                d51Var2.c = false;
+                                d51Var2.d = true;
+                                break;
+                        }
+                    }
+                });
                 break;
             default:
-                d51Var.getClass();
-                d51Var.L = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                d51Var.invalidate();
+                final byte b3 = 0;
+                gl.d3(new Runnable() { // from class: a51
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        TLObject tLObject2 = tLObject;
+                        d51 d51Var2 = d51Var;
+                        switch (b32) {
+                            case 0:
+                                int i = d51Var2.a;
+                                if (tLObject2 instanceof TL_account.TL_businessChatLink) {
+                                    TL_account.TL_businessChatLink tL_businessChatLink = (TL_account.TL_businessChatLink) tLObject2;
+                                    d51Var2.b.add(tL_businessChatLink);
+                                    nr7.f(i).k(nr7.J1, new Object[0]);
+                                    nr7.f(i).k(nr7.K1, tL_businessChatLink);
+                                    d51Var2.f();
+                                    break;
+                                }
+                                break;
+                            default:
+                                ArrayList arrayList = d51Var2.b;
+                                int i2 = d51Var2.a;
+                                if (tLObject2 instanceof TL_account.businessChatLinks) {
+                                    TL_account.businessChatLinks businesschatlinks = (TL_account.businessChatLinks) tLObject2;
+                                    arrayList.clear();
+                                    arrayList.addAll(businesschatlinks.links);
+                                    fg7.s1(i2).j4(businesschatlinks.users, false);
+                                    fg7.s1(i2).c4(businesschatlinks.chats, false);
+                                    vi7.a0(i2).n1(businesschatlinks.users, businesschatlinks.chats, true, true);
+                                    nr7.f(i2).k(nr7.J1, new Object[0]);
+                                    d51Var2.f();
+                                } else {
+                                    ae4.g(new RuntimeException("Unexpected response from server!"), true);
+                                }
+                                d51Var2.c = false;
+                                d51Var2.d = true;
+                                break;
+                        }
+                    }
+                });
                 break;
         }
     }

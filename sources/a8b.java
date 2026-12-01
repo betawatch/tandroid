@@ -1,38 +1,95 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class a8b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ p8b b;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ a8b(p8b p8bVar, byte b) {
-        this.a = b;
-        this.b = p8bVar;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class a8b extends ne0 implements jr7 {
+    public final int H;
+    public int I;
+    public String J;
+
+    public a8b(Context context, int i) {
+        super(context);
+        this.J = "tg_placeholders_android";
+        this.H = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        p8b p8bVar = this.b;
-        switch (b) {
-            case 0:
-                p8bVar.n1.f();
-                break;
-            case 1:
-                p8bVar.n1.f();
-                break;
-            case 2:
-                p8bVar.dismiss();
-                qu6.d0(p8bVar.a).i2(p8bVar.getContext(), p8bVar.M1, 1, p8bVar.F1, false, false);
-                break;
-            case 3:
-                ef7.s1(p8bVar.a).H3("stickers", p8bVar.F1, 1, null);
-                break;
-            default:
-                p8bVar.dismiss();
-                qu6.d0(p8bVar.a).i2(p8bVar.getContext(), p8bVar.M1, 1, p8bVar.F1, false, false);
-                break;
+    @Override // jr7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == nr7.y0) {
+            if (this.J.equals((String) objArr[0])) {
+                v();
+            }
+        }
+    }
+
+    @Override // ne0, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        v();
+        nr7.f(this.H).b(this, nr7.y0);
+    }
+
+    @Override // ne0, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        nr7.f(this.H).n(this, nr7.y0);
+    }
+
+    public void setStickerNum(int i) {
+        if (this.I != i) {
+            this.I = i;
+            v();
+        }
+    }
+
+    public void setStickerPackName(String str) {
+        this.J = str;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:11:0x0033  */
+    /* JADX WARN: Removed duplicated region for block: B:14:0x0041  */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x0049  */
+    /* JADX WARN: Removed duplicated region for block: B:19:0x0056  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void v() {
+        TLRPC.Document document;
+        ilb d;
+        int i = this.H;
+        TLRPC.TL_messages_stickerSet q0 = ov6.d0(i).q0(this.J);
+        if (q0 == null) {
+            q0 = ov6.d0(i).o0(this.J);
+        }
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = q0;
+        if (tL_messages_stickerSet != null) {
+            int size = tL_messages_stickerSet.documents.size();
+            int i2 = this.I;
+            if (size > i2) {
+                document = tL_messages_stickerSet.documents.get(i2);
+                d = document != null ? sq3.d(document.thumbs, ctb.c7, 0.2f, false) : null;
+                if (d != null) {
+                    d.e = 512;
+                    d.f = 512;
+                }
+                if (document == null) {
+                    o(jq5.b(document), "130_130", "tgs", d, tL_messages_stickerSet);
+                    return;
+                } else {
+                    this.a.f();
+                    ov6.d0(i).e1(this.J, false, tL_messages_stickerSet == null);
+                    return;
+                }
+            }
+        }
+        document = null;
+        d = document != null ? sq3.d(document.thumbs, ctb.c7, 0.2f, false) : null;
+        if (d != null) {
+        }
+        if (document == null) {
         }
     }
 }

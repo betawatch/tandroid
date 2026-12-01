@@ -1,14 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public enum c0c extends p0c {
+public enum c0c extends v1c {
     public c0c() {
-        super("Rawtext", 4);
+        super("ScriptDataDoubleEscapedDash", 29);
     }
 
-    @Override // p0c
-    public final void c(zxb zxbVar, kk1 kk1Var) {
-        p0c.d(zxbVar, kk1Var, this, p0c.y);
+    @Override // v1c
+    public final void c(fzb fzbVar, wk1 wk1Var) {
+        char d = wk1Var.d();
+        a0c a0cVar = v1c.S;
+        if (d == 0) {
+            fzbVar.m(this);
+            fzbVar.f((char) 65533);
+            fzbVar.c = a0cVar;
+        } else if (d == '-') {
+            fzbVar.f(d);
+            fzbVar.c = v1c.U;
+        } else if (d == '<') {
+            fzbVar.f(d);
+            fzbVar.c = v1c.V;
+        } else if (d != 65535) {
+            fzbVar.f(d);
+            fzbVar.c = a0cVar;
+        } else {
+            fzbVar.l(this);
+            fzbVar.c = v1c.a;
+        }
     }
 }

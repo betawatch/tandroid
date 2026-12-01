@@ -1,95 +1,35 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stories;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public class gnc {
-    public static long g;
-    public final z9b a;
-    public final int b;
-    public final long c;
-    public int d;
-    public boolean e;
-    public final y1c f = new y1c(this, (byte) 24);
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class gnc extends x1 {
+    public static final Parcelable.Creator<gnc> CREATOR = new w1((byte) 4);
+    public int c;
+    public Parcelable d;
+    public final ClassLoader e;
 
-    public gnc(int i, long j, z9b z9bVar) {
-        this.b = i;
-        this.a = z9bVar;
-        this.c = j;
+    public gnc(Parcel parcel, ClassLoader classLoader) {
+        super(parcel, classLoader);
+        classLoader = classLoader == null ? gnc.class.getClassLoader() : classLoader;
+        this.c = parcel.readInt();
+        this.d = parcel.readParcelable(classLoader);
+        this.e = classLoader;
     }
 
-    public void a(ArrayList arrayList) {
-        TL_stories.PeerStories x = this.a.x(this.c);
-        if (x == null || x.stories == null) {
-            return;
-        }
-        int i = 0;
-        while (i < x.stories.size()) {
-            i = se4.g(x.stories.get(i).id, i, 1, arrayList);
-        }
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("FragmentPager.SavedState{");
+        sb.append(Integer.toHexString(System.identityHashCode(this)));
+        sb.append(" position=");
+        return mm9.k(sb, this.c, "}");
     }
 
-    public final void b(boolean z) {
-        if (this.e == z) {
-            return;
-        }
-        if (z) {
-            this.e = true;
-            c();
-        } else {
-            this.e = false;
-            hl.r(this.f);
-            ConnectionsManager.getInstance(this.b).cancelRequest(this.d, false);
-            this.d = 0;
-        }
-    }
-
-    public final void c() {
-        if (this.e) {
-            long currentTimeMillis = 10000 - (System.currentTimeMillis() - g);
-            if (currentTimeMillis > 0) {
-                y1c y1cVar = this.f;
-                hl.r(y1cVar);
-                hl.e3(y1cVar, currentTimeMillis);
-                return;
-            }
-            if (this.d == 0) {
-                TL_stories.TL_stories_getStoriesViews tL_stories_getStoriesViews = new TL_stories.TL_stories_getStoriesViews();
-                a(tL_stories_getStoriesViews.id);
-                if (!tL_stories_getStoriesViews.id.isEmpty()) {
-                    int i = this.b;
-                    tL_stories_getStoriesViews.peer = ef7.s1(i).j1(this.c);
-                    this.d = ConnectionsManager.getInstance(i).sendRequest(tL_stories_getStoriesViews, new bwa(this, tL_stories_getStoriesViews, (byte) 22));
-                    return;
-                }
-            }
-            this.d = 0;
-            this.e = false;
-        }
-    }
-
-    public boolean d(ArrayList arrayList, TL_stories.TL_stories_storyViews tL_stories_storyViews) {
-        byte b = 0;
-        if (tL_stories_storyViews != null && tL_stories_storyViews.views != null) {
-            long j = this.c;
-            z9b z9bVar = this.a;
-            TL_stories.PeerStories x = z9bVar.x(j);
-            if (x != null && !x.stories.isEmpty()) {
-                for (int i = 0; i < tL_stories_storyViews.views.size(); i++) {
-                    for (int i2 = 0; i2 < x.stories.size(); i2++) {
-                        if (x.stories.get(i2).id == ((Integer) arrayList.get(i)).intValue()) {
-                            x.stories.get(i2).views = tL_stories_storyViews.views.get(i);
-                        }
-                    }
-                }
-                kab kabVar = z9bVar.k;
-                kabVar.b.a.c(new jab(kabVar, x, b));
-                return true;
-            }
-        }
-        return false;
+    @Override // x1, android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        super.writeToParcel(parcel, i);
+        parcel.writeInt(this.c);
+        parcel.writeParcelable(this.d, i);
     }
 }

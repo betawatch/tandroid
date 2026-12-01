@@ -1,32 +1,126 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.common.api.Status;
+import android.content.Context;
+import android.os.Bundle;
+import android.os.Looper;
+import java.io.FileDescriptor;
+import java.io.PrintWriter;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.concurrent.locks.Condition;
+import java.util.concurrent.locks.ReentrantLock;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class acd extends c4 implements zh9 {
-    public static final Parcelable.Creator<acd> CREATOR = new had((byte) 10);
-    public final ArrayList a;
-    public final String b;
+public final class acd implements icd, a35 {
+    public final ReentrantLock a;
+    public final Condition b;
+    public final Context c;
+    public final z25 d;
+    public final tbd e;
+    public final os f;
+    public final HashMap i = new HashMap();
+    public final ef4 j;
+    public final os k;
+    public final su5 l;
+    public volatile ybd m;
+    public int n;
+    public final vbd o;
+    public final hcd p;
 
-    public acd(String str, ArrayList arrayList) {
-        this.a = arrayList;
-        this.b = str;
+    public acd(Context context, vbd vbdVar, ReentrantLock reentrantLock, Looper looper, z25 z25Var, os osVar, ef4 ef4Var, os osVar2, su5 su5Var, ArrayList arrayList, hcd hcdVar) {
+        this.c = context;
+        this.a = reentrantLock;
+        this.d = z25Var;
+        this.f = osVar;
+        this.j = ef4Var;
+        this.k = osVar2;
+        this.l = su5Var;
+        this.o = vbdVar;
+        this.p = hcdVar;
+        int size = arrayList.size();
+        for (int i = 0; i < size; i++) {
+            ((qdd) arrayList.get(i)).c = this;
+        }
+        this.e = new tbd(this, looper, (byte) 1);
+        this.b = reentrantLock.newCondition();
+        this.m = new qu8(this, (byte) 24);
     }
 
-    @Override // zh9
-    public final Status a() {
-        return this.b != null ? Status.e : Status.r;
+    @Override // icd
+    public final void a() {
+        this.m.a();
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.n(parcel, 1, this.a);
-        u2f.l(parcel, 2, this.b);
-        u2f.s(parcel, r);
+    @Override // icd
+    public final boolean b(eed eedVar) {
+        return false;
+    }
+
+    @Override // icd
+    public final ug0 c(ug0 ug0Var) {
+        ug0Var.l();
+        return this.m.c(ug0Var);
+    }
+
+    @Override // icd
+    public final void d() {
+        if (this.m.p1()) {
+            this.i.clear();
+        }
+    }
+
+    @Override // icd
+    public final void e(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
+        printWriter.append((CharSequence) str).append("mState=").println(this.m);
+        Iterator it = ((ms) this.k.keySet()).iterator();
+        while (it.hasNext()) {
+            yn ynVar = (yn) it.next();
+            printWriter.append((CharSequence) str).append((CharSequence) ynVar.c).println(":");
+            t25 t25Var = (t25) this.f.get(ynVar.b);
+            w1f.h(t25Var);
+            t25Var.e(str.concat("  "), fileDescriptor, printWriter, strArr);
+        }
+    }
+
+    @Override // icd
+    public final boolean g() {
+        return this.m instanceof mbd;
+    }
+
+    public final void h() {
+        this.a.lock();
+        try {
+            this.m = new qu8(this, (byte) 24);
+            this.m.K1();
+            this.b.signalAll();
+        } finally {
+            this.a.unlock();
+        }
+    }
+
+    @Override // a35
+    public final void onConnected(Bundle bundle) {
+        this.a.lock();
+        try {
+            this.m.J(bundle);
+        } finally {
+            this.a.unlock();
+        }
+    }
+
+    @Override // a35
+    public final void onConnectionSuspended(int i) {
+        this.a.lock();
+        try {
+            this.m.I0(i);
+        } finally {
+            this.a.unlock();
+        }
+    }
+
+    @Override // icd
+    public final void f() {
     }
 }

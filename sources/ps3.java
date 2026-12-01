@@ -1,200 +1,87 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import android.os.Parcel;
+import android.os.Parcelable;
+import j$.util.Objects;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.UUID;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class ps3 implements Comparable {
-    public static final long b;
-    public static final long c;
-    public static final /* synthetic */ int d = 0;
-    public final long a;
+public final class ps3 implements Comparator, Parcelable {
+    public static final Parcelable.Creator<ps3> CREATOR = new s31(15);
+    public final os3[] a;
+    public int b;
+    public final String c;
+    public final int d;
 
-    static {
-        int i = rs3.a;
-        b = goe.a(4611686018427387903L);
-        c = goe.a(-4611686018427387903L);
+    public ps3(Parcel parcel) {
+        this.c = parcel.readString();
+        os3[] os3VarArr = (os3[]) parcel.createTypedArray(os3.CREATOR);
+        String str = jhc.a;
+        this.a = os3VarArr;
+        this.d = os3VarArr.length;
     }
 
-    public static final void a(StringBuilder sb, int i, int i2, int i3, String str, boolean z) {
-        CharSequence charSequence;
-        sb.append(i);
-        if (i2 != 0) {
-            sb.append('.');
-            String valueOf = String.valueOf(i2);
-            valueOf.getClass();
-            if (i3 < 0) {
-                wd6.i(se4.o(i3, "Desired length ", " is less than zero."));
-                return;
-            }
-            if (i3 <= valueOf.length()) {
-                charSequence = valueOf.subSequence(0, valueOf.length());
-            } else {
-                StringBuilder sb2 = new StringBuilder(i3);
-                int length = i3 - valueOf.length();
-                int i4 = 1;
-                if (1 <= length) {
-                    while (true) {
-                        sb2.append('0');
-                        if (i4 == length) {
-                            break;
-                        } else {
-                            i4++;
-                        }
-                    }
-                }
-                sb2.append((CharSequence) valueOf);
-                charSequence = sb2;
-            }
-            String obj = charSequence.toString();
-            int i5 = -1;
-            int length2 = obj.length() - 1;
-            if (length2 >= 0) {
-                while (true) {
-                    int i6 = length2 - 1;
-                    if (obj.charAt(length2) == '0') {
-                        if (i6 < 0) {
-                            break;
-                        } else {
-                            length2 = i6;
-                        }
-                    } else {
-                        i5 = length2;
-                        break;
-                    }
-                }
-            }
-            int i7 = i5 + 1;
-            if (z || i7 >= 3) {
-                sb.append((CharSequence) obj, 0, ((i5 + 3) / 3) * 3);
-            } else {
-                sb.append((CharSequence) obj, 0, i7);
-            }
-        }
-        sb.append(str);
+    public final ps3 a(String str) {
+        return Objects.equals(this.c, str) ? this : new ps3(str, false, this.a);
     }
 
-    public static int b(long j, long j2) {
-        long j3 = j ^ j2;
-        if (j3 >= 0 && (((int) j3) & 1) != 0) {
-            int i = (((int) j) & 1) - (((int) j2) & 1);
-            return j < 0 ? -i : i;
-        }
-        if (j < j2) {
-            return -1;
-        }
-        return j == j2 ? 0 : 1;
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        os3 os3Var = (os3) obj;
+        os3 os3Var2 = (os3) obj2;
+        UUID uuid = a61.b;
+        return uuid.equals(os3Var.b) ? uuid.equals(os3Var2.b) ? 0 : 1 : os3Var.b.compareTo(os3Var2.b);
     }
 
-    public static final boolean c(long j) {
-        return j == b || j == c;
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
     }
 
-    public static final long d(long j, ts3 ts3Var) {
-        if (j == b) {
-            return Long.MAX_VALUE;
-        }
-        if (j == c) {
-            return Long.MIN_VALUE;
-        }
-        return ts3Var.a.convert(j >> 1, ((((int) j) & 1) == 0 ? ts3.b : ts3.c).a);
-    }
-
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        return b(this.a, ((ps3) obj).a);
-    }
-
+    @Override // java.util.Comparator
     public final boolean equals(Object obj) {
-        if (obj instanceof ps3) {
-            return this.a == ((ps3) obj).a;
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && ps3.class == obj.getClass()) {
+            ps3 ps3Var = (ps3) obj;
+            if (Objects.equals(this.c, ps3Var.c) && Arrays.equals(this.a, ps3Var.a)) {
+                return true;
+            }
         }
         return false;
     }
 
     public final int hashCode() {
-        long j = this.a;
-        return (int) (j ^ (j >>> 32));
+        int i = this.b;
+        if (i != 0) {
+            return i;
+        }
+        String str = this.c;
+        int hashCode = ((str == null ? 0 : str.hashCode()) * 31) + Arrays.hashCode(this.a);
+        this.b = hashCode;
+        return hashCode;
     }
 
-    public final String toString() {
-        int i;
-        long j = this.a;
-        if (j == 0) {
-            return "0s";
-        }
-        if (j == b) {
-            return "Infinity";
-        }
-        if (j == c) {
-            return "-Infinity";
-        }
-        int i2 = 0;
-        boolean z = j < 0;
-        StringBuilder sb = new StringBuilder();
-        if (z) {
-            sb.append('-');
-        }
-        if (j < 0) {
-            j = (((int) j) & 1) + ((-(j >> 1)) << 1);
-            int i3 = rs3.a;
-        }
-        long d2 = d(j, ts3.h);
-        int d3 = c(j) ? 0 : (int) (d(j, ts3.f) % 24);
-        int d4 = c(j) ? 0 : (int) (d(j, ts3.e) % 60);
-        int d5 = c(j) ? 0 : (int) (d(j, ts3.d) % 60);
-        if (c(j)) {
-            i = 0;
-        } else {
-            int i4 = ((int) j) & 1;
-            long j2 = j >> 1;
-            i = (int) (i4 == 1 ? (j2 % 1000) * 1000000 : j2 % 1000000000);
-        }
-        boolean z2 = d2 != 0;
-        boolean z3 = d3 != 0;
-        boolean z4 = d4 != 0;
-        boolean z5 = (d5 == 0 && i == 0) ? false : true;
-        if (z2) {
-            sb.append(d2);
-            sb.append('d');
-            i2 = 1;
-        }
-        if (z3 || (z2 && (z4 || z5))) {
-            int i5 = i2 + 1;
-            if (i2 > 0) {
-                sb.append(' ');
-            }
-            sb.append(d3);
-            sb.append('h');
-            i2 = i5;
-        }
-        if (z4 || (z5 && (z3 || z2))) {
-            int i6 = i2 + 1;
-            if (i2 > 0) {
-                sb.append(' ');
-            }
-            sb.append(d4);
-            sb.append('m');
-            i2 = i6;
-        }
-        if (z5) {
-            int i7 = i2 + 1;
-            if (i2 > 0) {
-                sb.append(' ');
-            }
-            if (d5 != 0 || z2 || z3 || z4) {
-                a(sb, d5, i, 9, "s", false);
-            } else if (i >= 1000000) {
-                a(sb, i / 1000000, i % 1000000, 6, "ms", false);
-            } else if (i >= 1000) {
-                a(sb, i / 1000, i % 1000, 3, "us", false);
-            } else {
-                sb.append(i);
-                sb.append("ns");
-            }
-            i2 = i7;
-        }
-        if (z && i2 > 1) {
-            sb.insert(1, '(').append(')');
-        }
-        return sb.toString();
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.c);
+        parcel.writeTypedArray(this.a, 0);
+    }
+
+    public ps3(String str, boolean z, os3... os3VarArr) {
+        this.c = str;
+        os3VarArr = z ? (os3[]) os3VarArr.clone() : os3VarArr;
+        this.a = os3VarArr;
+        this.d = os3VarArr.length;
+        Arrays.sort(os3VarArr, this);
+    }
+
+    public ps3(String str, ArrayList arrayList) {
+        this(str, false, (os3[]) arrayList.toArray(new os3[0]));
     }
 }

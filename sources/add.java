@@ -1,43 +1,6 @@
 // default package
 
-import android.util.Log;
-import com.google.android.gms.common.api.Status;
-import java.io.IOException;
-import java.net.HttpURLConnection;
-import java.net.URL;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class add implements Runnable {
-    public static final mh0 c = new mh0("RevokeAccessOperation", new String[0]);
-    public final String a;
-    public final y5b b;
-
-    public add(String str) {
-        r0f.f(str);
-        this.a = str;
-        this.b = new y5b(null, (byte) 0);
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        mh0 mh0Var = c;
-        Status status = Status.h;
-        try {
-            HttpURLConnection httpURLConnection = (HttpURLConnection) new URL("https://accounts.google.com/o/oauth2/revoke?token=".concat(this.a)).openConnection();
-            httpURLConnection.setRequestProperty("Content-Type", "application/x-www-form-urlencoded");
-            int responseCode = httpURLConnection.getResponseCode();
-            if (responseCode == 200) {
-                status = Status.e;
-            } else {
-                Log.e(mh0Var.b, mh0Var.b("Unable to revoke access!", new Object[0]));
-            }
-            mh0Var.a("Response Code: " + responseCode, new Object[0]);
-        } catch (IOException e) {
-            Log.e(mh0Var.b, mh0Var.b("IOException when revoking access: ".concat(String.valueOf(e.toString())), new Object[0]));
-        } catch (Exception e2) {
-            Log.e(mh0Var.b, mh0Var.b("Exception when revoking access: ".concat(String.valueOf(e2.toString())), new Object[0]));
-        }
-        this.b.a(status);
-    }
+public final class add extends n9d {
 }

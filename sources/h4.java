@@ -3,29 +3,29 @@
 import java.util.List;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class h4 implements p84 {
+public final class h4 implements l94 {
     public final g4 a = new g4(null, 0, "audio/ac4", (byte) 1);
-    public final i18 b = new i18(TLObject.FLAG_14);
+    public final m28 b = new m28(TLObject.FLAG_14);
     public boolean c;
 
-    @Override // p84
-    public final int b(q84 q84Var, w11 w11Var) {
-        i18 i18Var = this.b;
-        int read = ((ob3) q84Var).read(i18Var.a, 0, TLObject.FLAG_14);
+    @Override // l94
+    public final int b(m94 m94Var, h21 h21Var) {
+        m28 m28Var = this.b;
+        int read = ((ic3) m94Var).read(m28Var.a, 0, TLObject.FLAG_14);
         if (read == -1) {
             return -1;
         }
-        i18Var.N(0);
-        i18Var.M(read);
+        m28Var.N(0);
+        m28Var.M(read);
         boolean z = this.c;
         g4 g4Var = this.a;
         if (!z) {
             g4Var.o = 0L;
             this.c = true;
         }
-        g4Var.b(i18Var);
+        g4Var.b(m28Var);
         return 0;
     }
 
@@ -33,50 +33,50 @@ public final class h4 implements p84 {
     
         return false;
      */
-    @Override // p84
+    @Override // l94
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final boolean c(q84 q84Var) {
-        ob3 ob3Var;
+    public final boolean c(m94 m94Var) {
+        ic3 ic3Var;
         int i;
-        i18 i18Var = new i18(10);
+        m28 m28Var = new m28(10);
         int i2 = 0;
         while (true) {
-            ob3Var = (ob3) q84Var;
-            ob3Var.d(i18Var.a, 0, 10, false);
-            i18Var.N(0);
-            if (i18Var.D() != 4801587) {
+            ic3Var = (ic3) m94Var;
+            ic3Var.d(m28Var.a, 0, 10, false);
+            m28Var.N(0);
+            if (m28Var.D() != 4801587) {
                 break;
             }
-            i18Var.O(3);
-            int z = i18Var.z();
+            m28Var.O(3);
+            int z = m28Var.z();
             i2 += z + 10;
-            ob3Var.a(z, false);
+            ic3Var.a(z, false);
         }
-        ob3Var.f = 0;
-        ob3Var.a(i2, false);
+        ic3Var.f = 0;
+        ic3Var.a(i2, false);
         int i3 = 0;
         int i4 = i2;
         while (true) {
             int i5 = 7;
-            ob3Var.d(i18Var.a, 0, 7, false);
-            i18Var.N(0);
-            int H = i18Var.H();
+            ic3Var.d(m28Var.a, 0, 7, false);
+            m28Var.N(0);
+            int H = m28Var.H();
             if (H != 44096 && H != 44097) {
-                ob3Var.f = 0;
+                ic3Var.f = 0;
                 i4++;
                 if (i4 - i2 >= 8192) {
                     break;
                 }
-                ob3Var.a(i4, false);
+                ic3Var.a(i4, false);
                 i3 = 0;
             } else {
                 i3++;
                 if (i3 >= 4) {
                     return true;
                 }
-                byte[] bArr = i18Var.a;
+                byte[] bArr = m28Var.a;
                 if (bArr.length < 7) {
                     i = -1;
                 } else {
@@ -94,36 +94,36 @@ public final class h4 implements p84 {
                 if (i == -1) {
                     break;
                 }
-                ob3Var.a(i - 7, false);
+                ic3Var.a(i - 7, false);
             }
         }
     }
 
-    @Override // p84
+    @Override // l94
     public final void d(long j, long j2) {
         this.c = false;
         this.a.d();
     }
 
-    @Override // p84
+    @Override // l94
     public final List e() {
-        qq5 qq5Var = sq5.b;
-        return yc9.e;
+        nr5 nr5Var = pr5.b;
+        return ce9.e;
     }
 
-    @Override // p84
-    public final void f(r84 r84Var) {
-        this.a.h(r84Var, new iac(0, 1));
-        r84Var.C();
-        r84Var.m0(new qc0(-9223372036854775807L));
+    @Override // l94
+    public final void f(n94 n94Var) {
+        this.a.h(n94Var, new nbc(0, 1));
+        n94Var.B();
+        n94Var.f0(new ad0(-9223372036854775807L));
     }
 
-    @Override // p84
-    public final p84 a() {
+    @Override // l94
+    public final l94 a() {
         return this;
     }
 
-    @Override // p84
+    @Override // l94
     public final void release() {
     }
 }

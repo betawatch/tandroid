@@ -1,25 +1,23 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class ps5 extends lx2 {
-    public Object a;
-    public /* synthetic */ Object b;
-    public final /* synthetic */ hof c;
-    public int d;
+public final class ps5 extends c4 {
+    public static final Parcelable.Creator<ps5> CREATOR = new z8e((byte) 0);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ps5(hof hofVar, lx2 lx2Var) {
-        super(lx2Var);
-        this.c = hofVar;
+    public final boolean equals(Object obj) {
+        return this == obj || (obj instanceof ps5);
     }
 
-    @Override // qf0
-    public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.d |= TLObject.FLAG_31;
-        return this.c.y(null, this);
+    public final int hashCode() {
+        return 0;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        x3f.s(parcel, x3f.r(parcel, 20293));
     }
 }

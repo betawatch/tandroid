@@ -1,126 +1,202 @@
 // default package
 
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.TextUtils;
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import j$.util.Collection;
+import j$.util.function.Predicate$-CC;
+import j$.util.stream.Collectors;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import java.util.List;
+import java.util.function.Predicate;
+import org.telegram.messenger.beta.R;
+import org.telegram.messenger.voip.ConferenceCall;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class pe5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ re5 b;
-    public final /* synthetic */ String c;
+public abstract class pe5 {
+    public static void a(hd hdVar, x01 x01Var, TLObject tLObject, final int i, Activity activity, TLRPC.TL_inputGroupCallSlug tL_inputGroupCallSlug, TLRPC.TL_error tL_error) {
+        ConferenceCall conferenceCall;
+        TLRPC.GroupCall groupCall;
+        LaunchActivity launchActivity;
+        if (hdVar != null) {
+            hdVar.dismiss();
+        }
+        if (x01Var != null) {
+            x01Var.b();
+        }
+        if (!(tLObject instanceof TL_phone.groupCall)) {
+            if (tL_error != null) {
+                if ("GROUPCALL_INVALID".equalsIgnoreCase(tL_error.text)) {
+                    e S = LaunchActivity.S();
+                    if (S != null) {
+                        et2.u(null, 2131748647, p31.b0(S), R.raw.error, 36);
+                        return;
+                    }
+                    return;
+                }
+                e S2 = LaunchActivity.S();
+                if (S2 != null) {
+                    p31.b0(S2).g0(tL_error, false);
+                    return;
+                }
+                return;
+            }
+            return;
+        }
+        TL_phone.groupCall groupcall = (TL_phone.groupCall) tLObject;
+        fg7.s1(i).j4(groupcall.users, false);
+        fg7.s1(i).c4(groupcall.chats, false);
+        if (VoIPService.getSharedInstance() != null && (conferenceCall = VoIPService.getSharedInstance().conference) != null && (groupCall = conferenceCall.groupCall) != null && groupcall.call.id == groupCall.id && (launchActivity = LaunchActivity.H1) != null) {
+            jc5.N0(launchActivity, k5.a(VoIPService.getSharedInstance().getAccount()), null, null, false, null);
+            return;
+        }
+        ArrayList<TLRPC.GroupCallParticipant> arrayList = groupcall.participants;
+        d73 d73Var = new d73();
+        yx0 yx0Var = new yx0(1, (ysb) d73Var, (Context) activity, false);
+        yx0Var.G();
+        LinearLayout l = of4.l(activity, 1);
+        l.setPadding(gl.M(14.0f), 0, gl.M(14.0f), gl.M(8.0f));
+        FrameLayout frameLayout = new FrameLayout(activity);
+        int M = gl.M(80.0f);
+        int i2 = ctb.Fi;
+        ShapeDrawable K = ctb.K(M, ctb.v0(i2, d73Var));
+        wtb M2 = aub.M(i2);
+        frameLayout.setBackground(K);
+        aub.j(frameLayout, K, M2, null, d73Var);
+        ImageView imageView = new ImageView(activity);
+        imageView.setImageResource(R.drawable.filled_calls_users);
+        frameLayout.addView(imageView, uxe.e(56, 56, 17));
+        l.addView(frameLayout, uxe.t(80, 80, 1, 2, 21, 2, 13));
+        int i3 = ctb.G6;
+        t96 a = u5f.a(activity, 20.0f, i3, true, d73Var);
+        a.setText(ve6.M0(2131749208, null));
+        a.setGravity(17);
+        l.addView(a, uxe.t(-1, -2, 1, 2, 0, 2, 4));
+        List list = (List) Collection.-EL.stream(arrayList).map(new j00((byte) 9)).filter(new Predicate() { // from class: oe5
+            public final /* synthetic */ Predicate and(Predicate predicate) {
+                return Predicate$-CC.$default$and(this, predicate);
+            }
 
-    public /* synthetic */ pe5(re5 re5Var, String str, byte b) {
-        this.a = b;
-        this.b = re5Var;
-        this.c = str;
+            public final /* synthetic */ Predicate negate() {
+                return Predicate$-CC.$default$negate(this);
+            }
+
+            public final /* synthetic */ Predicate or(Predicate predicate) {
+                return Predicate$-CC.$default$or(this, predicate);
+            }
+
+            @Override // java.util.function.Predicate
+            public final boolean test(Object obj) {
+                Long l2 = (Long) obj;
+                return (l2.longValue() == bgc.h(i).e() || l2.longValue() == 0) ? false : true;
+            }
+        }).collect(Collectors.toList());
+        boolean isEmpty = list.isEmpty();
+        t96 a2 = u5f.a(activity, 14.0f, i3, false, d73Var);
+        a2.setText(gl.T2(ve6.M0(2131749214, null)));
+        a2.setGravity(17);
+        a2.setMaxWidth(lj5.a(a2.getText(), a2.getPaint()));
+        l.addView(a2, uxe.t(-1, -2, 1, 2, 0, 2, 23));
+        if (!isEmpty) {
+            View view = new View(activity);
+            view.setBackgroundColor(-14012362);
+            l.addView(view, uxe.n(0.66f, -1, 7, 0, 0, 0, 0));
+            tc0 tc0Var = new tc0(activity, false);
+            tc0Var.setCentered(true);
+            tc0Var.setSize(gl.M(38.0f));
+            int min = Math.min(3, list.size());
+            tc0Var.setCount(min);
+            for (int i4 = 0; i4 < min; i4++) {
+                tc0Var.b(i4, i, fg7.s1(i).X1((Long) list.get(i4)));
+            }
+            tc0Var.a(false);
+            l.addView(tc0Var, uxe.k(2.0f, 11.0f, 5.0f, 0.0f, -1, 58));
+            t96 a3 = u5f.a(activity, 14.0f, ctb.G6, false, d73Var);
+            a3.setGravity(17);
+            if (list.size() == 1) {
+                a3.setText(gl.T2(ve6.a0(null, null, 2131749210, bh3.r(i, ((Long) list.get(0)).longValue()))));
+            } else if (list.size() == 2) {
+                a3.setText(gl.T2(ve6.a0(null, null, 2131749209, bh3.r(i, ((Long) list.get(0)).longValue()), bh3.r(i, ((Long) list.get(1)).longValue()))));
+            } else {
+                a3.setText(gl.T2(ve6.K("GroupCallLinkText2Many", arrayList.size() - 2, ',', bh3.r(i, ((Long) list.get(0)).longValue()), bh3.r(i, ((Long) list.get(1)).longValue()))));
+            }
+            a3.setMaxWidth(lj5.a(a3.getText(), a3.getPaint()));
+            l.addView(a3, uxe.t(-1, -2, 1, 2, 0, 2, 25));
+        }
+        LinearLayout linearLayout = new LinearLayout(activity);
+        linearLayout.setPadding(gl.M(12.0f), gl.M(8.0f), gl.M(12.0f), gl.M(8.0f));
+        linearLayout.setClipToPadding(false);
+        linearLayout.setOrientation(0);
+        int i5 = ctb.i6;
+        rf0 Y = ctb.Y(ctb.v0(i5, d73Var), 20, 20);
+        wtb M3 = aub.M(i5);
+        linearLayout.setBackground(Y);
+        aub.j(linearLayout, Y, null, M3, d73Var);
+        qh2 qh2Var = new qh2(24, d73Var, activity);
+        qh2Var.b(ctb.h7, ctb.j7, ctb.k7);
+        qh2Var.setDrawUnchecked(true);
+        qh2Var.a(fg7.e1().getBoolean("callmiconstart", true), false);
+        qh2Var.setDrawBackgroundAsArc(10);
+        linearLayout.addView(qh2Var, uxe.t(26, 26, 16, 0, 0, 0, 0));
+        TextView textView = new TextView(activity);
+        aub.X(textView, ctb.j5, d73Var);
+        et2.q(14.0f, 1, 2131749215, textView, null);
+        linearLayout.addView(textView, uxe.t(-2, -2, 16, 9, 0, 0, 0));
+        l.addView(linearLayout, uxe.t(-2, 38, 1, 0, 4, 0, 12));
+        f4f.b(linearLayout, 0.025f, 1.5f);
+        linearLayout.setOnClickListener(new td5(qh2Var, (byte) 2));
+        o51 o51Var = new o51(d73Var, activity, true);
+        o51Var.setRoundRadius(24);
+        o51Var.i(ve6.M0(2131749216, null), false, true);
+        l.addView(o51Var, uxe.k(2.0f, 0.0f, 2.0f, 0.0f, -1, 48));
+        yx0Var.N = l;
+        o51Var.setOnClickListener(new nd2(yx0Var, activity, qh2Var, i, tL_inputGroupCallSlug, (byte) 2));
+        yx0Var.G();
+        yx0Var.show();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r15v1, types: [xd6] */
-    /* JADX WARN: Type inference failed for: r3v0 */
-    /* JADX WARN: Type inference failed for: r3v2, types: [boolean, int] */
-    /* JADX WARN: Type inference failed for: r3v4 */
-    /* JADX WARN: Type inference failed for: r9v1 */
-    /* JADX WARN: Type inference failed for: r9v2 */
-    /* JADX WARN: Type inference failed for: r9v5 */
-    /* JADX WARN: Type inference failed for: r9v7 */
-    @Override // java.lang.Runnable
-    public final void run() {
-        String K;
-        String str;
-        ?? r3 = 0;
-        byte b = 1;
-        switch (this.a) {
-            case 0:
-                re5 re5Var = this.b;
-                String str2 = this.c;
-                re5Var.getClass();
-                hl.d3(new pe5(re5Var, str2, b));
-                break;
-            case 1:
-                re5 re5Var2 = this.b;
-                String str3 = this.c;
-                jz9 jz9Var = re5Var2.f;
-                te5 te5Var = re5Var2.J;
-                jz9Var.g(str3, true, te5Var.P || te5Var.Q, true, false, 0L, false, 0, 0);
-                gp3 gp3Var = Utilities.g;
-                pe5 pe5Var = new pe5(re5Var2, str3, (byte) 2);
-                re5Var2.h = pe5Var;
-                gp3Var.c(pe5Var);
-                break;
-            default:
-                re5 re5Var3 = this.b;
-                String str4 = this.c;
-                ArrayList arrayList = re5Var3.r;
-                String lowerCase = str4.trim().toLowerCase();
-                if (!lowerCase.isEmpty()) {
-                    String S0 = xd6.D0().S0(lowerCase, true, false);
-                    if (lowerCase.equals(S0) || S0.isEmpty()) {
-                        S0 = null;
-                    }
-                    int i = (S0 != null ? 1 : 0) + 1;
-                    String[] strArr = new String[i];
-                    strArr[0] = lowerCase;
-                    if (S0 != null) {
-                        strArr[1] = S0;
-                    }
-                    ArrayList arrayList2 = new ArrayList();
-                    ArrayList arrayList3 = new ArrayList();
-                    int i2 = 0;
-                    while (i2 < arrayList.size()) {
-                        TLObject tLObject = (TLObject) arrayList.get(i2);
-                        boolean z = tLObject instanceof TLRPC.User;
-                        if (z) {
-                            TLRPC.User user = (TLRPC.User) tLObject;
-                            str = wv2.m(r3, user.first_name, user.last_name).toLowerCase();
-                            K = jfc.p(user);
-                        } else if (tLObject instanceof TLRPC.Chat) {
-                            TLRPC.Chat chat = (TLRPC.Chat) tLObject;
-                            String str5 = chat.title;
-                            K = gd2.K(chat, r3);
-                            str = str5;
-                        } else {
-                            i2++;
-                            r3 = 0;
-                        }
-                        String S02 = xd6.D0().S0(str, true, r3);
-                        if (str.equals(S02)) {
-                            S02 = null;
-                        }
-                        boolean z2 = r3;
-                        int i3 = r3;
-                        while (true) {
-                            if (i3 < i) {
-                                String str6 = strArr[i3];
-                                ?? r9 = (str.startsWith(str6) || jl9.s(" ", str6, str) || (S02 != null && (S02.startsWith(str6) || jl9.s(" ", str6, S02)))) ? 1 : (K == null || !K.startsWith(str6)) ? z2 : 2;
-                                if (r9 != 0) {
-                                    if (r9 != 1) {
-                                        arrayList3.add(hl.s0(b00.i("@", K), null, "@" + str6));
-                                    } else if (z) {
-                                        TLRPC.User user2 = (TLRPC.User) tLObject;
-                                        arrayList3.add(hl.s0(user2.first_name, user2.last_name, str6));
-                                    } else if (tLObject instanceof TLRPC.Chat) {
-                                        arrayList3.add(hl.s0(((TLRPC.Chat) tLObject).title, null, str6));
-                                    }
-                                    arrayList2.add(tLObject);
-                                } else {
-                                    z2 = r9;
-                                    i3++;
-                                }
-                            }
-                        }
-                        i2++;
-                        r3 = 0;
-                    }
-                    hl.d3(new uf4(re5Var3, arrayList2, arrayList3, (byte) 24));
-                    break;
-                } else {
-                    hl.d3(new uf4(re5Var3, new ArrayList(), new ArrayList(), (byte) 24));
-                    break;
-                }
+    public static void b(Activity activity, int i, String str, x01 x01Var) {
+        hd hdVar;
+        ConferenceCall conferenceCall;
+        LaunchActivity launchActivity;
+        TLRPC.TL_inputGroupCallSlug tL_inputGroupCallSlug = new TLRPC.TL_inputGroupCallSlug();
+        tL_inputGroupCallSlug.slug = str;
+        if (VoIPService.getSharedInstance() != null && (conferenceCall = VoIPService.getSharedInstance().conference) != null) {
+            TLRPC.InputGroupCall inputGroupCall = conferenceCall.inputGroupCall;
+            if ((inputGroupCall instanceof TLRPC.TL_inputGroupCallSlug) && TextUtils.equals(inputGroupCall.slug, tL_inputGroupCallSlug.slug) && (launchActivity = LaunchActivity.H1) != null) {
+                jc5.N0(launchActivity, k5.a(VoIPService.getSharedInstance().getAccount()), null, null, false, null);
+                return;
+            }
+        }
+        if (x01Var == null) {
+            hd hdVar2 = new hd(3, null, activity);
+            hdVar2.q(300L);
+            hdVar = hdVar2;
+        } else {
+            hdVar = null;
+        }
+        TL_phone.getGroupCall getgroupcall = new TL_phone.getGroupCall();
+        getgroupcall.call = tL_inputGroupCallSlug;
+        getgroupcall.limit = 10;
+        int sendRequest = ConnectionsManager.getInstance(i).sendRequest(getgroupcall, new qu0((KeyEvent.Callback) hdVar, (Object) x01Var, i, (Object) activity, (Object) tL_inputGroupCallSlug, (byte) 4));
+        if (x01Var != null) {
+            x01Var.b = new cu2(i, sendRequest, (byte) 4);
+            x01Var.d();
         }
     }
 }

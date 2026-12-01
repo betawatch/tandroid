@@ -1,59 +1,99 @@
 // default package
 
-import android.os.AsyncTask;
-import android.os.Build;
-import android.util.Pair;
-import java.net.HttpURLConnection;
-import java.net.URL;
+import android.app.Activity;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.WeakHashMap;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class gp0 extends AsyncTask {
-    public String a;
-    public long b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ c d;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class gp0 extends e {
+    public tec a;
+    public final ArrayList b;
+    public final HashMap c;
 
-    public gp0(String str, c cVar) {
-        this.c = str;
-        this.d = cVar;
+    public gp0() {
+        super(null);
+        this.b = new ArrayList();
+        this.c = new HashMap();
     }
 
-    @Override // android.os.AsyncTask
-    public final Object doInBackground(Object[] objArr) {
-        try {
-            HttpURLConnection httpURLConnection = (HttpURLConnection) new URL(this.c).openConnection();
-            httpURLConnection.setRequestMethod("GET");
-            httpURLConnection.setRequestProperty("Accept-Encoding", "identity");
-            httpURLConnection.setConnectTimeout(1000);
-            httpURLConnection.setReadTimeout(1000);
-            httpURLConnection.setUseCaches(false);
-            httpURLConnection.setDefaultUseCaches(false);
-            httpURLConnection.setDoOutput(false);
-            httpURLConnection.setDoInput(false);
-            httpURLConnection.getResponseCode();
-            if (Build.VERSION.SDK_INT >= 24) {
-                this.b = httpURLConnection.getContentLengthLong();
-            } else {
-                this.b = httpURLConnection.getContentLength();
+    public final void Y(ArrayList arrayList) {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList2 = this.b;
+            if (i >= arrayList2.size()) {
+                arrayList.add(fdc.D(ve6.M0(2131746582, null)));
+                return;
             }
-            String contentType = httpURLConnection.getContentType();
-            this.a = contentType;
-            if (contentType.contains("; ")) {
-                String str = this.a;
-                this.a = str.substring(0, str.indexOf("; "));
+            ep0 ep0Var = (ep0) arrayList2.get(i);
+            HashMap hashMap = this.c;
+            SpannableStringBuilder spannableStringBuilder = (SpannableStringBuilder) hashMap.get(ep0Var);
+            if (spannableStringBuilder == null) {
+                spannableStringBuilder = new SpannableStringBuilder();
+                spannableStringBuilder.append((CharSequence) "a   ");
+                qc0 qc0Var = new qc0(24.0f, this.currentAccount, null);
+                qc0Var.e(ep0Var.a);
+                spannableStringBuilder.setSpan(qc0Var, 0, 1, 33);
+                spannableStringBuilder.append((CharSequence) ogc.r(ep0Var.a));
+                hashMap.put(ep0Var, spannableStringBuilder);
             }
-            httpURLConnection.getInputStream().close();
-            return null;
-        } catch (Exception e) {
-            ed4.g(e, true);
-            return null;
+            fdc i2 = fdc.i(i, spannableStringBuilder);
+            i2.M(!ep0Var.b);
+            arrayList.add(i2);
+            i++;
         }
     }
 
-    @Override // android.os.AsyncTask
-    public final void onPostExecute(Object obj) {
-        mp0.h.put(this.c, new Pair(this.a, Long.valueOf(this.b)));
-        this.d.a(this.a, Long.valueOf(this.b));
+    public final void Z(fdc fdcVar) {
+        int i;
+        oec oecVar;
+        if (fdcVar.a != 4 || (i = fdcVar.d) < 0) {
+            return;
+        }
+        ArrayList arrayList = this.b;
+        if (i < arrayList.size()) {
+            ep0 ep0Var = (ep0) arrayList.get(fdcVar.d);
+            ep0Var.b = !ep0Var.b;
+            Activity parentActivity = getParentActivity();
+            int i2 = this.currentAccount;
+            long j = ep0Var.a.id;
+            boolean z = ep0Var.b;
+            WeakHashMap weakHashMap = fp0.k;
+            SharedPreferences sharedPreferences = parentActivity.getSharedPreferences("2botbiometry_" + i2, 0);
+            SharedPreferences.Editor edit = sharedPreferences.edit();
+            edit.putBoolean(j + "_disabled", z);
+            if (!z && sharedPreferences.getString(String.valueOf(j), null) == null) {
+                edit.putString(String.valueOf(j), "");
+            }
+            edit.apply();
+            tec tecVar = this.a;
+            if (tecVar == null || (oecVar = tecVar.g3) == null) {
+                return;
+            }
+            oecVar.O(true);
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        this.actionBar.setBackButtonDrawable(new qd0(false));
+        this.actionBar.setAllowOverlayTitle(true);
+        this.actionBar.setTitle(ve6.M0(2131746584, null));
+        this.actionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 8));
+        FrameLayout frameLayout = new FrameLayout(context);
+        aub.h(ctb.a7, this.resourceProvider, frameLayout);
+        tec tecVar = new tec(this, new c(this, (byte) 15), new ng0(this, (byte) 9), new cn0(this, (byte) 3));
+        this.a = tecVar;
+        frameLayout.addView(tecVar, uxe.e(-1, -1, nr7.D1));
+        fp0.c(getParentActivity(), this.currentAccount, new wf2(this, (byte) 7));
+        this.fragmentView = frameLayout;
+        return frameLayout;
     }
 }

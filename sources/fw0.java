@@ -1,58 +1,45 @@
 // default package
 
-import org.telegram.messenger.voip.OpusDred;
-import org.telegram.messenger.voip.VoIPGroupNotification;
-import org.telegram.messenger.voip.VoIPPreNotificationService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
+import android.animation.ValueAnimator;
+import android.graphics.Paint;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class fw0 implements RequestDelegate {
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class fw0 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
+    public final /* synthetic */ ix0 b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
 
-    public /* synthetic */ fw0(int i, byte b) {
+    public /* synthetic */ fw0(ix0 ix0Var, int i, int i2, byte b) {
         this.a = b;
-        this.b = i;
+        this.b = ix0Var;
+        this.c = i;
+        this.d = i2;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        byte b2 = 0;
-        int i = this.b;
+        int i = this.d;
+        int i2 = this.c;
+        ix0 ix0Var = this.b;
         switch (b) {
             case 0:
-                hl.d3(new gw0(i, b2));
-                break;
-            case 1:
-                String str = LaunchActivity.C1;
-                hl.d3(new g36(tLObject, i, (byte) 1));
-                break;
-            case 2:
-                String str2 = LaunchActivity.C1;
-                hl.d3(new g36(tLObject, i, b2));
-                break;
-            case 3:
-                OpusDred.lambda$download$8(i, tLObject, tL_error);
-                break;
-            case 4:
-                hl.d3(new g36(i, tLObject));
-                break;
-            case 5:
-                VoIPGroupNotification.lambda$decline$3(i, tLObject, tL_error);
-                break;
-            case 6:
-                if (tLObject instanceof TLRPC.TL_updates) {
-                    ef7.s1(i).Y3((TLRPC.TL_updates) tLObject, false);
-                    break;
+                Paint paint = ix0Var.R;
+                paint.setColor(yn2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i));
+                ix0Var.F();
+                ix0Var.f.invalidate();
+                bw bwVar = ix0Var.Z0;
+                if (bwVar != null) {
+                    bwVar.b(gl.B(paint.getColor()) <= 0.721f, false);
+                    ix0Var.Z0.setBackgroundColor(paint.getColor());
                 }
+                ix0Var.K();
                 break;
             default:
-                VoIPPreNotificationService.lambda$decline$4(i, tLObject, tL_error);
+                ix0Var.T = yn2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i);
+                ix0Var.i();
                 break;
         }
     }

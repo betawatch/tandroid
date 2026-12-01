@@ -1,170 +1,1060 @@
 // default package
 
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.content.DialogInterface;
+import android.graphics.Paint;
 import android.os.Bundle;
-import android.util.SparseArray;
-import java.io.Serializable;
+import android.text.TextUtils;
+import android.util.Property;
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.io.File;
 import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.Utilities;
+import java.util.HashSet;
+import java.util.List;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.Components.RadialProgressView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class fv2 implements RequestDelegate {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Serializable f;
-    public final /* synthetic */ Object g;
-    public final /* synthetic */ Serializable h;
-    public final /* synthetic */ Serializable i;
-    public final /* synthetic */ Object j;
-    public final /* synthetic */ Object k;
-    public final /* synthetic */ Object l;
-    public final /* synthetic */ Cloneable m;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class fv2 extends e implements jr7, yq5 {
+    public vpb E;
+    public dv2 F;
+    public vpb G;
+    public of7 H;
+    public long I;
+    public boolean J;
+    public boolean K;
+    public boolean L;
+    public String M;
+    public String N;
+    public String O;
+    public ev2 P;
+    public final zq5 Q;
+    public TLRPC.FileLocation R;
+    public byte S;
+    public byte T;
+    public TLRPC.Photo U;
+    public ne0 V;
+    public FrameLayout W;
+    public tec X;
+    public boolean Y;
+    public boolean Z;
+    public nqa a;
+    public a87 a0;
+    public iv3 b;
+    public iv3 c;
+    public iv3 d;
+    public ne0 e;
+    public TextView f;
+    public TextView h;
+    public bc0 n;
+    public final ysb r;
+    public RadialProgressView s;
+    public m81 w;
+    public AnimatorSet x;
+    public vpb y;
 
-    public /* synthetic */ fv2(wv2 wv2Var, HashMap hashMap, SparseArray sparseArray, boolean[] zArr, HashMap hashMap2, TLRPC.TL_contacts_importContacts tL_contacts_importContacts, int i, HashMap hashMap3, boolean z, HashMap hashMap4, ArrayList arrayList, HashMap hashMap5) {
-        this.d = wv2Var;
-        this.e = hashMap;
-        this.j = sparseArray;
-        this.k = zArr;
-        this.f = hashMap2;
-        this.l = tL_contacts_importContacts;
-        this.c = i;
-        this.g = hashMap3;
-        this.b = z;
-        this.h = hashMap4;
-        this.m = arrayList;
-        this.i = hashMap5;
+    public fv2(Bundle bundle, ysb ysbVar) {
+        super(bundle);
+        this.Y = false;
+        this.Z = true;
+        this.r = ysbVar;
+        this.Q = new zq5(0, true, true);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r16v1 */
-    /* JADX WARN: Type inference failed for: r16v2 */
-    /* JADX WARN: Type inference failed for: r16v3 */
-    /* JADX WARN: Type inference failed for: r18v5 */
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        wv2 wv2Var;
-        boolean z;
-        boolean z2;
-        ?? r16;
-        switch (this.a) {
-            case 0:
-                wv2 wv2Var2 = (wv2) this.d;
-                HashMap hashMap = (HashMap) this.e;
-                SparseArray sparseArray = (SparseArray) this.j;
-                boolean[] zArr = (boolean[]) this.k;
-                HashMap hashMap2 = (HashMap) this.f;
-                int i = this.c;
-                HashMap hashMap3 = (HashMap) this.g;
-                boolean z3 = this.b;
-                HashMap hashMap4 = (HashMap) this.h;
-                ArrayList arrayList = (ArrayList) this.m;
-                HashMap hashMap5 = (HashMap) this.i;
-                boolean z4 = true;
-                wv2Var2.n0++;
-                if (tL_error == null) {
-                    if (g11.a) {
-                        ed4.b("contacts imported");
-                    }
-                    TLRPC.TL_contacts_importedContacts tL_contacts_importedContacts = (TLRPC.TL_contacts_importedContacts) tLObject;
-                    if (tL_contacts_importedContacts.retry_contacts.isEmpty()) {
-                        z2 = true;
-                        r16 = 0;
-                    } else {
-                        int i2 = 0;
-                        while (i2 < tL_contacts_importedContacts.retry_contacts.size()) {
-                            hashMap.remove(sparseArray.get((int) tL_contacts_importedContacts.retry_contacts.get(i2).longValue()));
-                            i2++;
-                            z4 = z4;
+    @Override // yq5
+    public final void H(float f) {
+        RadialProgressView radialProgressView = this.s;
+        if (radialProgressView == null) {
+            return;
+        }
+        radialProgressView.setProgress(f);
+    }
+
+    @Override // yq5
+    public final void O(boolean z, boolean z2) {
+        RadialProgressView radialProgressView = this.s;
+        if (radialProgressView == null) {
+            return;
+        }
+        this.T = this.S;
+        radialProgressView.setProgress(0.0f);
+    }
+
+    @Override // yq5
+    public final void T() {
+        gl.d3(new tu2(this, (byte) 0));
+    }
+
+    @Override // yq5
+    public final void U(final TLRPC.InputFile inputFile, final TLRPC.InputFile inputFile2, final double d, String str, final TLRPC.PhotoSize photoSize, final TLRPC.PhotoSize photoSize2, final boolean z, final TLRPC.VideoSize videoSize) {
+        gl.d3(new Runnable() { // from class: uu2
+            @Override // java.lang.Runnable
+            public final void run() {
+                fv2.this.e0(photoSize2, inputFile, inputFile2, photoSize, videoSize, d, z);
+            }
+        });
+    }
+
+    public final String a0() {
+        TLRPC.User X1 = getMessagesController().X1(Long.valueOf(this.I));
+        return (X1 == null || TextUtils.isEmpty(X1.phone)) ? this.M : X1.phone;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void addThemeColorKeys(HashSet hashSet) {
+        super.addThemeColorKeys(hashSet);
+        hashSet.add(Integer.valueOf(ctb.U7));
+        hashSet.add(Integer.valueOf(ctb.T7));
+        hashSet.add(Integer.valueOf(ctb.S7));
+        hashSet.add(Integer.valueOf(ctb.R7));
+        hashSet.add(Integer.valueOf(ctb.Q7));
+        hashSet.add(Integer.valueOf(ctb.P7));
+        hashSet.add(Integer.valueOf(ctb.O7));
+        hashSet.add(Integer.valueOf(ctb.J7));
+        hashSet.add(Integer.valueOf(ctb.l6));
+        hashSet.add(Integer.valueOf(ctb.k6));
+        hashSet.add(Integer.valueOf(ctb.H6));
+        hashSet.add(Integer.valueOf(ctb.t8));
+        hashSet.add(Integer.valueOf(ctb.A8));
+    }
+
+    public final /* synthetic */ void b0(TL_account.TL_birthday tL_birthday) {
+        TLRPC.TL_users_suggestBirthday tL_users_suggestBirthday = new TLRPC.TL_users_suggestBirthday();
+        tL_users_suggestBirthday.id = getMessagesController().o1(this.I);
+        tL_users_suggestBirthday.birthday = tL_birthday;
+        ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_users_suggestBirthday, new xe(this, (byte) 15));
+    }
+
+    public final void c0(TLRPC.User user) {
+        this.R = null;
+        g0(null, null, null, null, null, 0.0d, 2);
+        TLRPC.User X1 = getMessagesController().X1(Long.valueOf(this.I));
+        X1.photo.personal = false;
+        TLRPC.UserFull Y1 = fg7.s1(this.currentAccount).Y1(this.I);
+        if (Y1 != null) {
+            Y1.personal_photo = null;
+            Y1.flags &= -2097153;
+            getMessagesStorage().l2(Y1, true);
+        }
+        TLRPC.Photo photo = this.U;
+        if (photo != null) {
+            X1.photo.photo_id = photo.id;
+            ArrayList<TLRPC.PhotoSize> arrayList = photo.sizes;
+            TLRPC.PhotoSize x = vd4.x(arrayList, 100, false, null, false);
+            TLRPC.PhotoSize x2 = vd4.x(arrayList, 1000, false, null, false);
+            if (x != null) {
+                X1.photo.photo_small = x.location;
+            }
+            if (x2 != null) {
+                X1.photo.photo_big = x2.location;
+            }
+        } else {
+            X1.photo = null;
+            X1.flags &= -33;
+        }
+        ArrayList arrayList2 = new ArrayList();
+        arrayList2.add(user);
+        getMessagesStorage().n1(arrayList2, null, false, true);
+        j0();
+        getNotificationCenter().k(nr7.c0, new Object[0]);
+        getNotificationCenter().k(2, 2);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        final byte b = 1;
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        boolean z = this.J;
+        kqa kqaVar = this.simpleActionBar;
+        if (z) {
+            kqaVar.setTitle(ve6.M0(2131748029, null));
+        } else {
+            kqaVar.setTitle(ve6.M0(2131751239, null));
+        }
+        this.simpleActionBar.setActionBarMenuOnItemClick(new bv2(this));
+        this.a = this.simpleActionBar.C(1, ve6.M0(this.J ? 2131751710 : 2131745666, null), null, null);
+        FrameLayout frameLayout = new FrameLayout(context);
+        FrameLayout frameLayout2 = new FrameLayout(context);
+        this.W = frameLayout2;
+        int i = ctb.d6;
+        ysb ysbVar = this.r;
+        aub.h(i, ysbVar, frameLayout2);
+        ne0 ne0Var = new ne0(context);
+        this.e = ne0Var;
+        ne0Var.setRoundRadius(gl.M(32.0f));
+        this.W.addView(this.e, uxe.d(64, 64.0f, (ve6.a0 ? 5 : 3) | 48, 16.0f, 13.0f, 16.0f, 13.0f));
+        Paint paint = new Paint(1);
+        paint.setColor(1426063360);
+        m81 m81Var = new m81((Object) this, context, (Object) paint, (byte) 6);
+        this.w = m81Var;
+        this.W.addView(m81Var, uxe.d(64, 64.0f, (ve6.a0 ? 5 : 3) | 48, 16.0f, 13.0f, 16.0f, 13.0f));
+        RadialProgressView radialProgressView = new RadialProgressView(context, null);
+        this.s = radialProgressView;
+        radialProgressView.setSize(gl.M(30.0f));
+        this.s.setProgressColor(-1);
+        final byte b2 = 0;
+        this.s.setNoProgress(false);
+        this.W.addView(this.s, uxe.d(64, 64.0f, (ve6.a0 ? 5 : 3) | 48, 16.0f, 13.0f, 16.0f, 13.0f));
+        h0(false, false);
+        TextView textView = new TextView(context);
+        this.f = textView;
+        aub.X(textView, ctb.G6, ysbVar);
+        this.f.setTextSize(1, 18.0f);
+        this.f.setLines(1);
+        this.f.setMaxLines(1);
+        this.f.setSingleLine(true);
+        TextView textView2 = this.f;
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView2.setEllipsize(truncateAt);
+        this.f.setGravity(ve6.a0 ? 5 : 3);
+        this.f.setTypeface(gl.o());
+        FrameLayout frameLayout3 = this.W;
+        TextView textView3 = this.f;
+        boolean z2 = ve6.a0;
+        TextView l = yo8.l(frameLayout3, textView3, uxe.d(-2, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 0.0f : 94.0f, 25.66f, z2 ? 94.0f : 0.0f, 0.0f), context);
+        this.h = l;
+        aub.X(l, ctb.A6, ysbVar);
+        this.h.setTextSize(1, 14.0f);
+        this.h.setLines(1);
+        this.h.setMaxLines(1);
+        this.h.setSingleLine(true);
+        this.h.setEllipsize(truncateAt);
+        this.h.setGravity(ve6.a0 ? 5 : 3);
+        FrameLayout frameLayout4 = this.W;
+        TextView textView4 = this.h;
+        boolean z3 = ve6.a0;
+        frameLayout4.addView(textView4, uxe.d(-2, -2.0f, (z3 ? 5 : 3) | 48, z3 ? 0.0f : 94.0f, 49.66f, z3 ? 94.0f : 0.0f, 0.0f));
+        iv3 iv3Var = new iv3(context, ve6.M0(2131750646, null), false, false, -1, this.r);
+        this.b = iv3Var;
+        iv3Var.d.setImeOptions(5);
+        aub.h(i, ysbVar, this.b);
+        this.b.setDivider(true);
+        this.b.d.setOnEditorActionListener(new TextView.OnEditorActionListener(this) { // from class: yu2
+            public final /* synthetic */ fv2 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.widget.TextView.OnEditorActionListener
+            public final boolean onEditorAction(TextView textView5, int i2, KeyEvent keyEvent) {
+                byte b3 = b2;
+                fv2 fv2Var = this.b;
+                switch (b3) {
+                    case 0:
+                        if (i2 == 5) {
+                            fv2Var.c.d.requestFocus();
+                            hv3 hv3Var = fv2Var.c.d;
+                            hv3Var.setSelection(hv3Var.length());
+                            break;
                         }
-                        z2 = z4;
-                        r16 = 0;
-                        zArr[0] = z2;
-                        if (g11.a) {
-                            ed4.b("result has retry contacts");
+                        break;
+                    case 1:
+                        if (i2 == 6) {
+                            fv2Var.a.performClick();
+                        } else if (i2 == 5) {
+                            fv2Var.d.d.requestFocus();
+                            fv2Var.d.d.setSelection(fv2Var.c.d.length());
                         }
-                    }
-                    for (int i3 = r16; i3 < tL_contacts_importedContacts.popular_invites.size(); i3++) {
-                        TLRPC.TL_popularContact tL_popularContact = tL_contacts_importedContacts.popular_invites.get(i3);
-                        tv2 tv2Var = (tv2) hashMap2.get(sparseArray.get((int) tL_popularContact.client_id));
-                        if (tv2Var != null) {
-                            tv2Var.l = tL_popularContact.importers;
+                        break;
+                    default:
+                        if (i2 == 6) {
+                            fv2Var.a.performClick();
+                            break;
                         }
-                    }
-                    boolean z5 = z2;
-                    wv2Var2.getMessagesStorage().n1(tL_contacts_importedContacts.users, null, z5, z5);
-                    ArrayList arrayList2 = new ArrayList();
-                    for (int i4 = r16; i4 < tL_contacts_importedContacts.imported.size(); i4++) {
-                        TLRPC.TL_contact tL_contact = new TLRPC.TL_contact();
-                        tL_contact.user_id = tL_contacts_importedContacts.imported.get(i4).user_id;
-                        arrayList2.add(tL_contact);
-                    }
-                    wv2Var = wv2Var2;
-                    hl.d3(new lv2((byte) 0, 2, arrayList2, wv2Var, tL_contacts_importedContacts.users));
-                    z = r16;
-                } else {
-                    wv2Var = wv2Var2;
-                    boolean z6 = false;
-                    int i5 = 0;
-                    for (TLRPC.TL_contacts_importContacts tL_contacts_importContacts = (TLRPC.TL_contacts_importContacts) this.l; i5 < tL_contacts_importContacts.contacts.size(); tL_contacts_importContacts = tL_contacts_importContacts) {
-                        hashMap.remove(sparseArray.get((int) tL_contacts_importContacts.contacts.get(i5).client_id));
-                        i5++;
-                        z6 = z6;
-                    }
-                    z = z6;
-                    zArr[z ? 1 : 0] = true;
-                    if (g11.a) {
-                        jl9.r(tL_error.text, new StringBuilder("import contacts error "));
+                        break;
+                }
+                return true;
+            }
+        });
+        this.b.d.setOnFocusChangeListener(new cv2());
+        this.b.setText(this.N);
+        iv3 iv3Var2 = new iv3(context, ve6.M0(2131748778, null), false, false, -1, this.r);
+        this.c = iv3Var2;
+        iv3Var2.d.setImeOptions(5);
+        aub.h(i, ysbVar, this.c);
+        this.c.d.setOnEditorActionListener(new TextView.OnEditorActionListener(this) { // from class: yu2
+            public final /* synthetic */ fv2 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.widget.TextView.OnEditorActionListener
+            public final boolean onEditorAction(TextView textView5, int i2, KeyEvent keyEvent) {
+                byte b3 = b;
+                fv2 fv2Var = this.b;
+                switch (b3) {
+                    case 0:
+                        if (i2 == 5) {
+                            fv2Var.c.d.requestFocus();
+                            hv3 hv3Var = fv2Var.c.d;
+                            hv3Var.setSelection(hv3Var.length());
+                            break;
+                        }
+                        break;
+                    case 1:
+                        if (i2 == 6) {
+                            fv2Var.a.performClick();
+                        } else if (i2 == 5) {
+                            fv2Var.d.d.requestFocus();
+                            fv2Var.d.d.setSelection(fv2Var.c.d.length());
+                        }
+                        break;
+                    default:
+                        if (i2 == 6) {
+                            fv2Var.a.performClick();
+                            break;
+                        }
+                        break;
+                }
+                return true;
+            }
+        });
+        this.c.setText(this.O);
+        iv3 iv3Var3 = new iv3(context, ve6.M0(2131754388, null), true, true, getMessagesController().l4.E.f(), this.r);
+        this.d = iv3Var3;
+        aub.G(iv3Var3.d, ctb.Xc, ysbVar);
+        this.d.d.setImeOptions(6);
+        aub.h(i, ysbVar, this.d);
+        final byte b3 = 2;
+        this.d.d.setOnEditorActionListener(new TextView.OnEditorActionListener(this) { // from class: yu2
+            public final /* synthetic */ fv2 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.widget.TextView.OnEditorActionListener
+            public final boolean onEditorAction(TextView textView5, int i2, KeyEvent keyEvent) {
+                byte b32 = b3;
+                fv2 fv2Var = this.b;
+                switch (b32) {
+                    case 0:
+                        if (i2 == 5) {
+                            fv2Var.c.d.requestFocus();
+                            hv3 hv3Var = fv2Var.c.d;
+                            hv3Var.setSelection(hv3Var.length());
+                            break;
+                        }
+                        break;
+                    case 1:
+                        if (i2 == 6) {
+                            fv2Var.a.performClick();
+                        } else if (i2 == 5) {
+                            fv2Var.d.d.requestFocus();
+                            fv2Var.d.d.setSelection(fv2Var.c.d.length());
+                        }
+                        break;
+                    default:
+                        if (i2 == 6) {
+                            fv2Var.a.performClick();
+                            break;
+                        }
+                        break;
+                }
+                return true;
+            }
+        });
+        if (!this.J) {
+            final TLRPC.User X1 = getMessagesController().X1(Long.valueOf(this.I));
+            vpb vpbVar = new vpb(context, ysbVar);
+            this.y = vpbVar;
+            vpbVar.o(R.drawable.msg_addphoto, ve6.a0(null, null, 2131744043, X1.first_name), true);
+            this.y.setBackground(ctb.K0(ysbVar, true));
+            vpb vpbVar2 = this.y;
+            int i2 = ctb.v6;
+            int i3 = ctb.u6;
+            vpbVar2.g(i2, i3);
+            final r69 r69Var = new r69(R.raw.photo_suggest_icon, gl.M(50.0f), gl.M(50.0f), false, null);
+            this.y.e.setTranslationX(-gl.M(8.0f));
+            this.y.e.setAnimation(r69Var);
+            this.y.setOnClickListener(new View.OnClickListener(this) { // from class: av2
+                public final /* synthetic */ fv2 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    byte b4 = b2;
+                    final r69 r69Var2 = r69Var;
+                    TLRPC.User user = X1;
+                    final fv2 fv2Var = this.b;
+                    final byte b5 = 1;
+                    final byte b6 = 0;
+                    switch (b4) {
+                        case 0:
+                            fv2Var.S = (byte) 1;
+                            zq5 zq5Var = fv2Var.Q;
+                            zq5Var.M = user;
+                            TLRPC.UserProfilePhoto userProfilePhoto = user.photo;
+                            zq5Var.n((userProfilePhoto != null ? userProfilePhoto.photo_small : null) != null, new jc((byte) 10), new DialogInterface.OnDismissListener() { // from class: wu2
+                                @Override // android.content.DialogInterface.OnDismissListener
+                                public final void onDismiss(DialogInterface dialogInterface) {
+                                    byte b7 = b5;
+                                    r69 r69Var3 = r69Var2;
+                                    fv2 fv2Var2 = fv2Var;
+                                    switch (b7) {
+                                        case 0:
+                                            if (!fv2Var2.Q.g()) {
+                                                r69Var3.K(86);
+                                                fv2Var2.E.e.d();
+                                                break;
+                                            } else {
+                                                r69Var3.I(0, false, false);
+                                                break;
+                                            }
+                                        default:
+                                            if (!fv2Var2.Q.g()) {
+                                                r69Var3.K(85);
+                                                fv2Var2.y.e.d();
+                                                break;
+                                            } else {
+                                                r69Var3.I(0, false, false);
+                                                break;
+                                            }
+                                    }
+                                }
+                            }, 2);
+                            r69Var2.H(0);
+                            r69Var2.K(43);
+                            fv2Var.y.e.d();
+                            break;
+                        default:
+                            fv2Var.S = (byte) 2;
+                            zq5 zq5Var2 = fv2Var.Q;
+                            zq5Var2.M = user;
+                            TLRPC.UserProfilePhoto userProfilePhoto2 = user.photo;
+                            zq5Var2.n((userProfilePhoto2 != null ? userProfilePhoto2.photo_small : null) != null, new jc((byte) 10), new DialogInterface.OnDismissListener() { // from class: wu2
+                                @Override // android.content.DialogInterface.OnDismissListener
+                                public final void onDismiss(DialogInterface dialogInterface) {
+                                    byte b7 = b6;
+                                    r69 r69Var3 = r69Var2;
+                                    fv2 fv2Var2 = fv2Var;
+                                    switch (b7) {
+                                        case 0:
+                                            if (!fv2Var2.Q.g()) {
+                                                r69Var3.K(86);
+                                                fv2Var2.E.e.d();
+                                                break;
+                                            } else {
+                                                r69Var3.I(0, false, false);
+                                                break;
+                                            }
+                                        default:
+                                            if (!fv2Var2.Q.g()) {
+                                                r69Var3.K(85);
+                                                fv2Var2.y.e.d();
+                                                break;
+                                            } else {
+                                                r69Var3.I(0, false, false);
+                                                break;
+                                            }
+                                    }
+                                }
+                            }, 1);
+                            r69Var2.H(0);
+                            r69Var2.K(43);
+                            fv2Var.E.e.d();
+                            break;
                     }
                 }
-                if (wv2Var.n0 == i) {
-                    if (!hashMap.isEmpty()) {
-                        boolean z7 = z;
-                        wv2Var.getMessagesStorage().a1(hashMap, z7, z7);
-                    }
-                    Utilities.d.c(new us6(wv2Var, hashMap3, hashMap2, z3, hashMap4, arrayList, hashMap5, zArr));
-                    break;
+            });
+            vpb vpbVar3 = new vpb(context, ysbVar);
+            this.E = vpbVar3;
+            vpbVar3.o(R.drawable.msg_addphoto, ve6.a0(null, null, 2131743326, X1.first_name), false);
+            this.E.setBackground(ctb.K0(ysbVar, true));
+            this.E.g(i2, i3);
+            final r69 r69Var2 = new r69(R.raw.camera_outline, gl.M(50.0f), gl.M(50.0f), false, null);
+            this.E.e.setTranslationX(-gl.M(8.0f));
+            this.E.e.setAnimation(r69Var2);
+            this.E.setOnClickListener(new View.OnClickListener(this) { // from class: av2
+                public final /* synthetic */ fv2 b;
+
+                {
+                    this.b = this;
                 }
-                break;
-            default:
-                LaunchActivity launchActivity = (LaunchActivity) this.d;
-                qi5 qi5Var = (qi5) this.e;
-                boolean z8 = this.b;
-                Long l = (Long) this.f;
-                m01 m01Var = (m01) this.g;
-                Long l2 = (Long) this.h;
-                Integer num = (Integer) this.i;
-                Integer num2 = (Integer) this.j;
-                byte[] bArr = (byte[]) this.k;
-                e eVar = (e) this.l;
-                int i6 = this.c;
-                Bundle bundle = (Bundle) this.m;
-                String str = LaunchActivity.C1;
-                hl.d3(new o26(launchActivity, qi5Var, tLObject, z8, l, m01Var, l2, num, num2, bArr, eVar, i6, bundle));
-                break;
+
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    byte b4 = b;
+                    final r69 r69Var22 = r69Var2;
+                    TLRPC.User user = X1;
+                    final fv2 fv2Var = this.b;
+                    final byte b5 = 1;
+                    final byte b6 = 0;
+                    switch (b4) {
+                        case 0:
+                            fv2Var.S = (byte) 1;
+                            zq5 zq5Var = fv2Var.Q;
+                            zq5Var.M = user;
+                            TLRPC.UserProfilePhoto userProfilePhoto = user.photo;
+                            zq5Var.n((userProfilePhoto != null ? userProfilePhoto.photo_small : null) != null, new jc((byte) 10), new DialogInterface.OnDismissListener() { // from class: wu2
+                                @Override // android.content.DialogInterface.OnDismissListener
+                                public final void onDismiss(DialogInterface dialogInterface) {
+                                    byte b7 = b5;
+                                    r69 r69Var3 = r69Var22;
+                                    fv2 fv2Var2 = fv2Var;
+                                    switch (b7) {
+                                        case 0:
+                                            if (!fv2Var2.Q.g()) {
+                                                r69Var3.K(86);
+                                                fv2Var2.E.e.d();
+                                                break;
+                                            } else {
+                                                r69Var3.I(0, false, false);
+                                                break;
+                                            }
+                                        default:
+                                            if (!fv2Var2.Q.g()) {
+                                                r69Var3.K(85);
+                                                fv2Var2.y.e.d();
+                                                break;
+                                            } else {
+                                                r69Var3.I(0, false, false);
+                                                break;
+                                            }
+                                    }
+                                }
+                            }, 2);
+                            r69Var22.H(0);
+                            r69Var22.K(43);
+                            fv2Var.y.e.d();
+                            break;
+                        default:
+                            fv2Var.S = (byte) 2;
+                            zq5 zq5Var2 = fv2Var.Q;
+                            zq5Var2.M = user;
+                            TLRPC.UserProfilePhoto userProfilePhoto2 = user.photo;
+                            zq5Var2.n((userProfilePhoto2 != null ? userProfilePhoto2.photo_small : null) != null, new jc((byte) 10), new DialogInterface.OnDismissListener() { // from class: wu2
+                                @Override // android.content.DialogInterface.OnDismissListener
+                                public final void onDismiss(DialogInterface dialogInterface) {
+                                    byte b7 = b6;
+                                    r69 r69Var3 = r69Var22;
+                                    fv2 fv2Var2 = fv2Var;
+                                    switch (b7) {
+                                        case 0:
+                                            if (!fv2Var2.Q.g()) {
+                                                r69Var3.K(86);
+                                                fv2Var2.E.e.d();
+                                                break;
+                                            } else {
+                                                r69Var3.I(0, false, false);
+                                                break;
+                                            }
+                                        default:
+                                            if (!fv2Var2.Q.g()) {
+                                                r69Var3.K(85);
+                                                fv2Var2.y.e.d();
+                                                break;
+                                            } else {
+                                                r69Var3.I(0, false, false);
+                                                break;
+                                            }
+                                    }
+                                }
+                            }, 1);
+                            r69Var22.H(0);
+                            r69Var22.K(43);
+                            fv2Var.E.e.d();
+                            break;
+                    }
+                }
+            });
+            this.V = new ne0(context);
+            this.F = new dv2(this, context, ysbVar);
+            bc0 bc0Var = this.n;
+            if (bc0Var == null) {
+                bc0Var = new bc0(0, X1);
+                this.n = bc0Var;
+            }
+            this.V.g(X1.photo, bc0Var);
+            this.F.addView(this.V, uxe.d(30, 30.0f, 16, 21.0f, 0.0f, 21.0f, 0.0f));
+            this.F.k(ve6.M0(2131745807, null), false);
+            this.F.getImageView().setVisibility(0);
+            this.F.setBackground(ctb.K0(ysbVar, true));
+            this.F.g(i2, i3);
+            this.F.setOnClickListener(new c0(this, context, X1, (byte) 26));
+            vpb vpbVar4 = new vpb(context, ysbVar);
+            this.G = vpbVar4;
+            vpbVar4.o(R.drawable.menu_birthday, ve6.a0(null, null, 2131743325, new Object[0]), false);
+            this.G.setBackground(ctb.K0(ysbVar, true));
+            this.G.g(i2, i3);
+            this.G.setNeedDivider(true);
+            this.G.e.setTranslationX(gl.M(4.0f));
+            this.G.setOnClickListener(new fc1((Object) this, (Object) X1, (byte) 24));
+            TLRPC.UserFull Y1 = getMessagesController().Y1(this.I);
+            if (Y1 != null) {
+                TLRPC.Photo photo = Y1.profile_photo;
+                this.U = photo;
+                if (photo == null) {
+                    this.U = Y1.fallback_photo;
+                }
+            }
+            j0();
+        }
+        tec tecVar = new tec(this, new o92(this, (byte) 10), new ku2(this, b), null);
+        this.X = tecVar;
+        tecVar.x1();
+        this.X.setSectionsDrawBackground(true);
+        this.X.setOnScrollListener(new pj1(this, frameLayout, b3));
+        frameLayout.addView(this.X, uxe.e(-1, -1, nr7.D1));
+        if (this.J && this.L) {
+            this.Y = true;
+        }
+        this.X.g3.O(false);
+        this.fragmentView = frameLayout;
+        return frameLayout;
+    }
+
+    @Override // yq5
+    public final boolean d() {
+        return this.T != 1;
+    }
+
+    public final void d0() {
+        if (this.a0 != null) {
+            ArrayList arrayList = new ArrayList();
+            arrayList.add(Integer.valueOf(this.a0.e1()));
+            nr7.f(this.currentAccount).k(nr7.v, arrayList, 0L, Boolean.FALSE);
         }
     }
 
-    public /* synthetic */ fv2(LaunchActivity launchActivity, qi5 qi5Var, boolean z, Long l, m01 m01Var, Long l2, Integer num, Integer num2, byte[] bArr, e eVar, int i, Bundle bundle) {
-        this.d = launchActivity;
-        this.e = qi5Var;
-        this.b = z;
-        this.f = l;
-        this.g = m01Var;
-        this.h = l2;
-        this.i = num;
-        this.j = num2;
-        this.k = bArr;
-        this.l = eVar;
-        this.c = i;
-        this.m = bundle;
+    @Override // jr7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        of7 of7Var;
+        if (i == 2) {
+            int intValue = ((Integer) objArr[0]).intValue();
+            int i3 = fg7.s5;
+            if ((intValue & 2) == 0 && (intValue & 4) == 0) {
+                return;
+            }
+            i0();
+            return;
+        }
+        if (i == nr7.f3 && (of7Var = (of7) objArr[0]) == this.H) {
+            ArrayList arrayList = new ArrayList(of7Var.b);
+            int i4 = 0;
+            while (i4 < arrayList.size()) {
+                if (arrayList.get(i4) == null) {
+                    arrayList.remove(i4);
+                    i4--;
+                }
+                i4++;
+            }
+            if (arrayList.size() > 0) {
+                this.U = (TLRPC.Photo) arrayList.get(0);
+                j0();
+            }
+        }
+    }
+
+    public final void e0(TLRPC.PhotoSize photoSize, TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, TLRPC.PhotoSize photoSize2, TLRPC.VideoSize videoSize, double d, boolean z) {
+        zq5 zq5Var = this.Q;
+        if (zq5Var.U) {
+            return;
+        }
+        byte b = this.T;
+        if (b == 2) {
+            this.R = photoSize.location;
+        } else if (b == 1 && getParentLayout() != null) {
+            xn5 parentLayout = getParentLayout();
+            e lastFragment = getParentLayout().getLastFragment();
+            List fragmentStack = lastFragment.getParentLayout().getFragmentStack();
+            ArrayList arrayList = new ArrayList();
+            int size = parentLayout.getFragmentStack().size() - 1;
+            while (true) {
+                if (size < 0) {
+                    break;
+                }
+                e eVar = (e) fragmentStack.get(size);
+                if (eVar instanceof ov1) {
+                    ov1 ov1Var = (ov1) eVar;
+                    e eVar2 = lastFragment;
+                    if (ov1Var.a() == this.I && ov1Var.g4 == 0) {
+                        ov1Var.rb(false, null);
+                        int size2 = arrayList.size() - 1;
+                        while (size2 >= 0) {
+                            e eVar3 = eVar2;
+                            if (arrayList.get(size2) != eVar3) {
+                                ((e) arrayList.get(size2)).removeSelfFromStack();
+                            }
+                            size2--;
+                            eVar2 = eVar3;
+                        }
+                        eVar2.finishFragment();
+                    } else {
+                        lastFragment = eVar2;
+                    }
+                }
+                arrayList.add((e) fragmentStack.get(size));
+                size--;
+            }
+        }
+        if (inputFile == null && inputFile2 == null) {
+            this.e.n(jq5.e(this.R), "50_50", this.n, getMessagesController().X1(Long.valueOf(this.I)));
+            if (this.T == 2) {
+                h0(true, false);
+            } else {
+                TLRPC.TL_messageService tL_messageService = new TLRPC.TL_messageService();
+                nca.B(this.currentAccount);
+                tL_messageService.random_id = nca.D();
+                tL_messageService.dialog_id = this.I;
+                tL_messageService.unread = true;
+                tL_messageService.out = true;
+                int i = getUserConfig().i();
+                tL_messageService.id = i;
+                tL_messageService.local_id = i;
+                TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
+                tL_messageService.from_id = tL_peerUser;
+                tL_peerUser.user_id = getUserConfig().e();
+                tL_messageService.flags |= 256;
+                TLRPC.TL_peerUser tL_peerUser2 = new TLRPC.TL_peerUser();
+                tL_messageService.peer_id = tL_peerUser2;
+                tL_peerUser2.user_id = this.I;
+                tL_messageService.date = getConnectionsManager().getCurrentTime();
+                TLRPC.TL_messageActionSuggestProfilePhoto tL_messageActionSuggestProfilePhoto = new TLRPC.TL_messageActionSuggestProfilePhoto();
+                tL_messageService.action = tL_messageActionSuggestProfilePhoto;
+                TLRPC.TL_photo tL_photo = new TLRPC.TL_photo();
+                tL_messageActionSuggestProfilePhoto.photo = tL_photo;
+                tL_photo.sizes.add(photoSize);
+                tL_messageActionSuggestProfilePhoto.photo.sizes.add(photoSize2);
+                tL_messageActionSuggestProfilePhoto.video = z;
+                tL_messageActionSuggestProfilePhoto.photo.file_reference = new byte[0];
+                ArrayList arrayList2 = new ArrayList();
+                a87 a87Var = new a87(this.currentAccount, tL_messageService, false, false);
+                this.a0 = a87Var;
+                arrayList2.add(a87Var);
+                new ArrayList().add(tL_messageService);
+                fg7.s1(this.currentAccount).z5(0, this.I, arrayList2);
+                getMessagesController().n4.put(tL_messageService.local_id, zq5Var);
+            }
+        } else {
+            TLRPC.User X1 = getMessagesController().X1(Long.valueOf(this.I));
+            if (this.a0 == null && X1 != null) {
+                boolean z2 = inputFile2 != null;
+                X1.flags |= 32;
+                TLRPC.TL_userProfilePhoto tL_userProfilePhoto = new TLRPC.TL_userProfilePhoto();
+                X1.photo = tL_userProfilePhoto;
+                tL_userProfilePhoto.personal = true;
+                tL_userProfilePhoto.photo_id = 0L;
+                tL_userProfilePhoto.has_video = z2;
+                if (photoSize != null) {
+                    tL_userProfilePhoto.photo_small = photoSize.location;
+                }
+                if (photoSize2 != null) {
+                    tL_userProfilePhoto.photo_big = photoSize2.location;
+                }
+                ArrayList arrayList3 = new ArrayList();
+                arrayList3.add(X1);
+                getMessagesStorage().n1(arrayList3, null, false, true);
+                getNotificationCenter().k(nr7.c0, new Object[0]);
+                nr7 notificationCenter = getNotificationCenter();
+                int i2 = fg7.s5;
+                notificationCenter.k(2, 2);
+            }
+            g0(this.R, photoSize2.location, inputFile, inputFile2, videoSize, d, this.T);
+            h0(false, true);
+        }
+        j0();
+    }
+
+    public final void f0(TLRPC.FileLocation fileLocation, TLRPC.InputFile inputFile, TLObject tLObject, TLRPC.FileLocation fileLocation2, int i) {
+        if (this.a0 == null) {
+            if ((fileLocation == null && inputFile == null) || tLObject == null) {
+                return;
+            }
+            TLRPC.TL_photos_photo tL_photos_photo = (TLRPC.TL_photos_photo) tLObject;
+            ArrayList<TLRPC.PhotoSize> arrayList = tL_photos_photo.photo.sizes;
+            TLRPC.User X1 = getMessagesController().X1(Long.valueOf(this.I));
+            TLRPC.UserFull Y1 = fg7.s1(this.currentAccount).Y1(this.I);
+            if (Y1 != null) {
+                Y1.personal_photo = tL_photos_photo.photo;
+                Y1.flags |= TLObject.FLAG_21;
+                getMessagesStorage().l2(Y1, true);
+            }
+            if (X1 != null) {
+                TLRPC.PhotoSize x = vd4.x(arrayList, 100, false, null, false);
+                TLRPC.PhotoSize x2 = vd4.x(arrayList, 1000, false, null, false);
+                if (x != null && fileLocation != null) {
+                    vd4.H(this.currentAccount);
+                    File L = vd4.L(x, null, true, true);
+                    vd4.H(this.currentAccount);
+                    vd4.L(fileLocation, null, true, true).renameTo(L);
+                    StringBuilder sb = new StringBuilder();
+                    sb.append(fileLocation.volume_id);
+                    sb.append("_");
+                    String k = mm9.k(sb, fileLocation.local_id, "@50_50");
+                    StringBuilder sb2 = new StringBuilder();
+                    sb2.append(x.location.volume_id);
+                    sb2.append("_");
+                    iq5.z().O(k, mm9.k(sb2, x.location.local_id, "@50_50"), jq5.l(this.currentAccount, 1, X1));
+                }
+                if (x2 != null && fileLocation2 != null) {
+                    vd4.H(this.currentAccount);
+                    File L2 = vd4.L(x2, null, true, true);
+                    vd4.H(this.currentAccount);
+                    vd4.L(fileLocation2, null, true, true).renameTo(L2);
+                }
+                de8.a(tL_photos_photo.photo, X1, true);
+                ArrayList arrayList2 = new ArrayList();
+                arrayList2.add(X1);
+                getMessagesStorage().n1(arrayList2, null, false, true);
+                getMessagesController().U0(this.I);
+                getNotificationCenter().k(nr7.c0, new Object[0]);
+                getNotificationCenter().k(2, 2);
+                if (getParentActivity() != null) {
+                    if (i == 2) {
+                        p31.b0(this).V(arrayList2, gl.T2(ve6.a0("UserCustomPhotoSeted", null, 2131743390, X1.first_name)), null, null).j();
+                    } else {
+                        p31.b0(this).V(arrayList2, gl.T2(ve6.a0("UserCustomPhotoSeted", null, 2131743390, X1.first_name)), null, null).j();
+                    }
+                }
+            }
+            this.R = null;
+            j0();
+        }
+    }
+
+    public final void g0(final TLRPC.FileLocation fileLocation, final TLRPC.FileLocation fileLocation2, TLRPC.InputFile inputFile, final TLRPC.InputFile inputFile2, TLRPC.VideoSize videoSize, double d, final int i) {
+        TLRPC.TL_photos_uploadContactProfilePhoto tL_photos_uploadContactProfilePhoto = new TLRPC.TL_photos_uploadContactProfilePhoto();
+        tL_photos_uploadContactProfilePhoto.user_id = getMessagesController().o1(this.I);
+        if (inputFile != null) {
+            tL_photos_uploadContactProfilePhoto.file = inputFile;
+            tL_photos_uploadContactProfilePhoto.flags |= 1;
+        }
+        if (inputFile2 != null) {
+            tL_photos_uploadContactProfilePhoto.video = inputFile2;
+            int i2 = tL_photos_uploadContactProfilePhoto.flags;
+            tL_photos_uploadContactProfilePhoto.video_start_ts = d;
+            tL_photos_uploadContactProfilePhoto.flags = i2 | 6;
+        }
+        if (videoSize != null) {
+            tL_photos_uploadContactProfilePhoto.flags |= 32;
+            tL_photos_uploadContactProfilePhoto.video_emoji_markup = videoSize;
+        }
+        if (i == 1) {
+            tL_photos_uploadContactProfilePhoto.suggest = true;
+            tL_photos_uploadContactProfilePhoto.flags |= 8;
+        } else {
+            tL_photos_uploadContactProfilePhoto.save = true;
+            tL_photos_uploadContactProfilePhoto.flags |= 16;
+        }
+        getConnectionsManager().sendRequest(tL_photos_uploadContactProfilePhoto, new RequestDelegate() { // from class: xu2
+            @Override // org.telegram.tgnet.RequestDelegate
+            public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+                gl.d3(new zu2(fv2.this, fileLocation, inputFile2, tLObject, fileLocation2, i));
+            }
+        });
+    }
+
+    @Override // yq5
+    public final rh8 getCloseIntoObject() {
+        return null;
+    }
+
+    @Override // yq5
+    public final String getInitialSearchString() {
+        return null;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final tb9 getListViewForSimpleGlass() {
+        return this.X;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final ysb getResourceProvider() {
+        return this.r;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final ArrayList getThemeDescriptions() {
+        return new ArrayList();
+    }
+
+    public final void h0(boolean z, boolean z2) {
+        if (this.s == null) {
+            return;
+        }
+        AnimatorSet animatorSet = this.x;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+            this.x = null;
+        }
+        if (!z2) {
+            RadialProgressView radialProgressView = this.s;
+            if (z) {
+                radialProgressView.setAlpha(1.0f);
+                this.s.setVisibility(0);
+                this.w.setAlpha(1.0f);
+                this.w.setVisibility(0);
+                return;
+            }
+            radialProgressView.setAlpha(0.0f);
+            this.s.setVisibility(4);
+            this.w.setAlpha(0.0f);
+            this.w.setVisibility(4);
+            return;
+        }
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        this.x = animatorSet2;
+        RadialProgressView radialProgressView2 = this.s;
+        if (z) {
+            radialProgressView2.setVisibility(0);
+            this.w.setVisibility(0);
+            AnimatorSet animatorSet3 = this.x;
+            RadialProgressView radialProgressView3 = this.s;
+            Property property = View.ALPHA;
+            animatorSet3.playTogether(ObjectAnimator.ofFloat(radialProgressView3, (Property<RadialProgressView, Float>) property, 1.0f), ObjectAnimator.ofFloat(this.w, (Property<m81, Float>) property, 1.0f));
+        } else {
+            Property property2 = View.ALPHA;
+            animatorSet2.playTogether(ObjectAnimator.ofFloat(radialProgressView2, (Property<RadialProgressView, Float>) property2, 0.0f), ObjectAnimator.ofFloat(this.w, (Property<m81, Float>) property2, 0.0f));
+        }
+        this.x.setDuration(180L);
+        this.x.addListener(new y7((byte) 24, (Object) this, z));
+        this.x.start();
+    }
+
+    public final void i0() {
+        TLRPC.User X1;
+        if (this.f == null || (X1 = getMessagesController().X1(Long.valueOf(this.I))) == null) {
+            return;
+        }
+        boolean isEmpty = TextUtils.isEmpty(a0());
+        TextView textView = this.f;
+        if (isEmpty) {
+            textView.setText(ve6.M0(2131748156, null));
+        } else {
+            textView.setText(ob8.f().e("+" + a0()));
+        }
+        this.h.setText(ve6.d0(this.currentAccount, X1, null, null));
+        if (this.R == null) {
+            ne0 ne0Var = this.e;
+            bc0 bc0Var = new bc0(0, X1);
+            this.n = bc0Var;
+            ne0Var.g(X1, bc0Var);
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    public final void j0() {
+        TLRPC.Photo photo;
+        if (this.J) {
+            return;
+        }
+        TLRPC.User X1 = getMessagesController().X1(Long.valueOf(this.I));
+        TLRPC.UserProfilePhoto userProfilePhoto = X1.photo;
+        if (userProfilePhoto != null && userProfilePhoto.personal && (photo = this.U) != null) {
+            this.V.n(jq5.i(vd4.x(photo.sizes, 1000, false, null, false), this.U), "50_50", this.n, null);
+        }
+        bc0 bc0Var = this.n;
+        if (bc0Var == null) {
+            bc0Var = new bc0(0, X1);
+            this.n = bc0Var;
+        }
+        TLRPC.FileLocation fileLocation = this.R;
+        ne0 ne0Var = this.e;
+        if (fileLocation == null) {
+            ne0Var.g(X1, bc0Var);
+        } else {
+            ne0Var.n(jq5.e(fileLocation), "50_50", this.n, getMessagesController().X1(Long.valueOf(this.I)));
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        getNotificationCenter().b(this, 2);
+        getNotificationCenter().b(this, nr7.f3);
+        this.I = getArguments().getLong("user_id", 0L);
+        this.M = getArguments().getString("phone");
+        this.N = getArguments().getString("first_name_card");
+        this.O = getArguments().getString("last_name_card");
+        this.J = getArguments().getBoolean("addContact", false);
+        this.K = getArguments().getBoolean("focus_notes", false);
+        this.L = fg7.s1(this.currentAccount).X3.getBoolean("dialog_bar_exception" + this.I, false);
+        TLRPC.User X1 = this.I != 0 ? getMessagesController().X1(Long.valueOf(this.I)) : null;
+        zq5 zq5Var = this.Q;
+        if (zq5Var != null) {
+            zq5Var.a = this;
+            zq5Var.b = this;
+        }
+        this.H = fg7.s1(this.currentAccount).U0(this.I);
+        return X1 != null && super.onFragmentCreate();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        getNotificationCenter().n(this, 2);
+        getNotificationCenter().n(this, nr7.f3);
+        zq5 zq5Var = this.Q;
+        if (zq5Var != null) {
+            zq5Var.c();
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onPause() {
+        super.onPause();
+        this.Q.i();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onResume() {
+        super.onResume();
+        i0();
+        this.Q.k();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onThemeColorsChanged() {
+        TLRPC.User X1;
+        try {
+            super.onThemeColorsChanged();
+            if (this.e == null || (X1 = getMessagesController().X1(Long.valueOf(this.I))) == null) {
+                return;
+            }
+            this.n.q(X1);
+            this.e.invalidate();
+        } catch (Exception e) {
+            ae4.g(e, true);
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        return true;
+    }
+
+    @Override // yq5
+    public final boolean x() {
+        return false;
+    }
+
+    public fv2(Bundle bundle) {
+        super(bundle);
+        this.Y = false;
+        this.Z = true;
+        this.Q = new zq5(0, true, true);
     }
 }

@@ -1,24 +1,53 @@
 // default package
 
+import android.app.Activity;
 import android.view.View;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class a99 extends odc {
-    public final /* synthetic */ int n3;
+public final class a99 extends h6a {
+    public final /* synthetic */ c99 f2;
+    public final /* synthetic */ x5a[] g2;
+    public final /* synthetic */ d99 h2;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a99(e eVar, z89 z89Var, int i) {
-        super(eVar, z89Var, null, null);
-        this.n3 = i;
+    public a99(d99 d99Var, d99 d99Var2, Activity activity, Integer num, c99 c99Var, x5a[] x5aVarArr) {
+        super(d99Var2, activity, false, num, 2, null);
+        this.h2 = d99Var;
+        this.f2 = c99Var;
+        this.g2 = x5aVarArr;
     }
 
-    @Override // ra9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int min = Math.min(hl.M(220.0f), View.MeasureSpec.getSize(i));
-        View.MeasureSpec.getSize(i2);
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(min, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hl.M(xxe.b(this.n3, 1, 5) * 48), TLObject.FLAG_30));
+    @Override // h6a
+    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
+        int i;
+        if (l != null) {
+            d99 d99Var = this.h2;
+            i = ((e) d99Var).currentAccount;
+            ov6.d0(i).d2("animated_" + l);
+            this.f2.a(true);
+            x5a x5aVar = this.g2[0];
+            if (x5aVar != null) {
+                d99Var.n = null;
+                x5aVar.dismiss();
+            }
+        }
+    }
+
+    @Override // h6a
+    public final void q(q5a q5aVar, m99 m99Var) {
+        int i;
+        d99 d99Var = this.h2;
+        i = ((e) d99Var).currentAccount;
+        ov6.d0(i).d2(m99Var.f);
+        this.f2.a(true);
+        x5a x5aVar = this.g2[0];
+        if (x5aVar != null) {
+            d99Var.n = null;
+            x5aVar.dismiss();
+        }
     }
 }

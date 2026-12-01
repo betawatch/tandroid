@@ -1,96 +1,95 @@
 // default package
 
-import java.util.AbstractSet;
 import java.util.Iterator;
-import java.util.Map;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class ls extends AbstractSet {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Map b;
+public final class ls implements Iterator {
+    public int a;
+    public int b;
+    public boolean c;
+    public final /* synthetic */ byte d;
+    public final /* synthetic */ Object e;
 
-    public /* synthetic */ ls(Map map, byte b) {
-        this.a = b;
-        this.b = map;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean add(Object obj) {
-        switch (this.a) {
+    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
+    public ls(os osVar, byte b) {
+        this(osVar.c);
+        this.d = b;
+        switch (b) {
             case 1:
-                Map.Entry entry = (Map.Entry) obj;
-                if (contains(entry)) {
-                    return false;
-                }
-                ((jra) this.b).put((Comparable) entry.getKey(), entry.getValue());
-                return true;
-            default:
-                return super.add(obj);
-        }
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final void clear() {
-        switch (this.a) {
-            case 1:
-                ((jra) this.b).clear();
+                this.e = osVar;
+                this(osVar.c);
                 break;
             default:
-                super.clear();
+                this.e = osVar;
                 break;
         }
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        switch (this.a) {
-            case 1:
-                Map.Entry entry = (Map.Entry) obj;
-                Object obj2 = ((jra) this.b).get(entry.getKey());
-                Object value = entry.getValue();
-                return obj2 == value || (obj2 != null && obj2.equals(value));
-            default:
-                return super.contains(obj);
-        }
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return this.b < this.a;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        byte b = this.a;
-        Map map = this.b;
+    @Override // java.util.Iterator
+    public final Object next() {
+        Object f;
+        if (!hasNext()) {
+            b95.m();
+            return null;
+        }
+        int i = this.b;
+        byte b = this.d;
+        Object obj = this.e;
         switch (b) {
             case 0:
-                return new os((ps) map);
-            default:
-                return new lra((jra) map);
-        }
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean remove(Object obj) {
-        switch (this.a) {
+                f = ((os) obj).f(i);
+                break;
             case 1:
-                Map.Entry entry = (Map.Entry) obj;
-                if (!contains(entry)) {
-                    return false;
-                }
-                ((jra) this.b).remove(entry.getKey());
-                return true;
+                f = ((os) obj).i(i);
+                break;
             default:
-                return super.remove(obj);
+                f = ((qs) obj).b[i];
+                break;
         }
+        this.b++;
+        this.c = true;
+        return f;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        byte b = this.a;
-        Map map = this.b;
+    @Override // java.util.Iterator
+    public final void remove() {
+        if (!this.c) {
+            qmb.g("Call next() before removing an element.");
+            return;
+        }
+        int i = this.b - 1;
+        this.b = i;
+        byte b = this.d;
+        Object obj = this.e;
         switch (b) {
             case 0:
-                return ((ps) map).c;
+                ((os) obj).g(i);
+                break;
+            case 1:
+                ((os) obj).g(i);
+                break;
             default:
-                return ((jra) map).size();
+                ((qs) obj).h(i);
+                break;
         }
+        this.a--;
+        this.c = false;
+    }
+
+    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
+    public ls(qs qsVar) {
+        this(qsVar.c);
+        this.d = (byte) 2;
+        this.e = qsVar;
+    }
+
+    public ls(int i) {
+        this.a = i;
     }
 }

@@ -1,34 +1,22 @@
 // default package
 
-import android.view.animation.Interpolator;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class uf3 {
+    public final tpb a;
+    public final char b;
+    public final boolean c;
+    public final boolean d;
+    public uf3 e;
+    public uf3 f;
+    public int g = 1;
+    public int h = 1;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class uf3 implements Interpolator {
-    public final /* synthetic */ byte a;
-
-    public /* synthetic */ uf3(byte b) {
-        this.a = b;
-    }
-
-    @Override // android.animation.TimeInterpolator
-    public final float getInterpolation(float f) {
-        switch (this.a) {
-            case 0:
-                if (f < 0.33f) {
-                    return (f / 0.33f) * 0.1f;
-                }
-                float f2 = f - 0.33f;
-                return f2 < 0.33f ? jl9.x(f2, 0.34f, 0.15f, 0.1f) : (((f2 - 0.34f) / 0.33f) * 0.05f) - 0.05f;
-            case 1:
-                return f * f * f * f * f;
-            case 2:
-            case 3:
-            default:
-                float f3 = f - 1.0f;
-                return (f3 * f3 * f3 * f3 * f3) + 1.0f;
-            case 4:
-                return (float) Math.pow(f, 2.0d);
-        }
+    public uf3(tpb tpbVar, char c, boolean z, boolean z2, uf3 uf3Var) {
+        this.a = tpbVar;
+        this.b = c;
+        this.c = z;
+        this.d = z2;
+        this.e = uf3Var;
     }
 }

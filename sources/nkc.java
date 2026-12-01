@@ -1,116 +1,151 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.net.Uri;
+import java.io.File;
+import java.net.URLEncoder;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class nkc extends View {
-    public ShapeDrawable a;
-    public Drawable b;
-    public StaticLayout c;
-    public TextPaint d;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class nkc {
+    public int a;
+    public boolean b;
+    public long c;
+    public Uri d;
     public long e;
-    public float f;
-    public float h;
-    public boolean n;
-    public int r;
+    public Uri f;
+    public TLRPC.Document g;
+    public TLRPC.Document h;
+    public int i;
+    public int j;
+    public long k;
+    public double l;
+    public String m;
 
-    public final void a(boolean z) {
-        this.n = z;
-        invalidate();
+    public static Uri a(int i, int i2, TLRPC.Document document) {
+        StringBuilder l = mm9.l(i, "?account=", "&id=");
+        l.append(document.id);
+        l.append("&hash=");
+        l.append(document.access_hash);
+        l.append("&dc=");
+        l.append(document.dc_id);
+        l.append("&size=");
+        l.append(document.size);
+        l.append("&mime=");
+        l.append(URLEncoder.encode(document.mime_type, "UTF-8"));
+        l.append("&rid=");
+        l.append(i2);
+        l.append("&name=");
+        l.append(URLEncoder.encode(vd4.C(document), "UTF-8"));
+        l.append("&reference=");
+        byte[] bArr = document.file_reference;
+        if (bArr == null) {
+            bArr = new byte[0];
+        }
+        l.append(Utilities.f(bArr));
+        return Uri.parse("tg://" + vd4.s(null, document) + l.toString());
     }
 
-    public final void b() {
-        int i;
-        Drawable drawable = this.b;
-        this.d.setColor(xrb.w0(null, xrb.gg, false));
-        ShapeDrawable shapeDrawable = this.a;
-        if (shapeDrawable != null) {
-            i = xrb.hg;
-            xrb.A1(xrb.w0(null, i, false), shapeDrawable);
-        } else {
-            int M = hl.M(5.0f);
-            i = xrb.hg;
-            this.a = xrb.b0(M, xrb.w0(null, i, false));
-        }
-        int w0 = xrb.w0(null, i, false);
-        if (w0 != this.r || drawable.getColorFilter() == null) {
-            this.r = w0;
-            drawable.setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.MULTIPLY));
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Drawable drawable = this.b;
-        if (this.c != null) {
-            boolean z = this.n;
-            float f = this.h;
-            if (!z) {
-                if (f != 0.0f) {
-                    float f2 = f - 0.12f;
-                    this.h = f2;
-                    if (f2 < 0.0f) {
-                        this.h = 0.0f;
-                    }
-                    invalidate();
-                }
-                if (this.h == 0.0f) {
-                    return;
-                }
-            } else if (f != 1.0f) {
-                float f3 = f + 0.12f;
-                this.h = f3;
-                if (f3 > 1.0f) {
-                    this.h = 1.0f;
-                }
-                invalidate();
+    public static nkc d(int i, TLRPC.Document document, TLRPC.Document document2, int i2, boolean z) {
+        TLRPC.TL_documentAttributeVideo tL_documentAttributeVideo;
+        String str;
+        nkc nkcVar = new nkc();
+        int i3 = 0;
+        while (true) {
+            if (i3 >= document.attributes.size()) {
+                tL_documentAttributeVideo = null;
+                break;
             }
-            float f4 = this.h;
-            int i = (int) ((f4 > 0.5f ? 1.0f : f4 / 0.5f) * 255.0f);
-            canvas.save();
-            float f5 = this.h;
-            canvas.scale(f5, f5, this.f, getMeasuredHeight());
-            canvas.translate(this.f - (this.c.getWidth() / 2.0f), 0.0f);
-            this.a.setBounds(-hl.M(8.0f), 0, hl.M(8.0f) + this.c.getWidth(), (int) (hl.O(4.0f) + this.c.getHeight()));
-            drawable.setBounds(dp1.A(2, this.c.getWidth() / 2, drawable), (int) (hl.O(4.0f) + this.c.getHeight()), dp1.w(2, this.c.getWidth() / 2, drawable), drawable.getIntrinsicHeight() + ((int) (hl.O(4.0f) + this.c.getHeight())));
-            drawable.setAlpha(i);
-            this.a.setAlpha(i);
-            this.d.setAlpha(i);
-            drawable.draw(canvas);
-            this.a.draw(canvas);
-            canvas.translate(0.0f, hl.O(1.0f));
-            this.c.draw(canvas);
-            canvas.restore();
+            TLRPC.DocumentAttribute documentAttribute = document.attributes.get(i3);
+            if (documentAttribute instanceof TLRPC.TL_documentAttributeVideo) {
+                tL_documentAttributeVideo = (TLRPC.TL_documentAttributeVideo) documentAttribute;
+                break;
+            }
+            i3++;
         }
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(this.b.getIntrinsicHeight() + hl.M(4.0f) + this.c.getHeight(), TLObject.FLAG_30));
-    }
-
-    public void setCx(float f) {
-        this.f = f;
-        invalidate();
-    }
-
-    public void setTime(int i) {
-        long j = i;
-        if (j != this.e) {
-            this.e = j;
-            String h0 = hl.h0(i, false, false);
-            TextPaint textPaint = this.d;
-            this.c = new StaticLayout(h0, textPaint, (int) textPaint.measureText(h0), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, true);
+        String lowerCase = (tL_documentAttributeVideo == null || (str = tL_documentAttributeVideo.video_codec) == null) ? null : str.toLowerCase();
+        nkcVar.a = i;
+        nkcVar.g = document;
+        nkcVar.c = document.id;
+        nkcVar.d = a(i, i2, document);
+        if (document2 != null) {
+            nkcVar.h = document2;
+            nkcVar.e = document2.id;
+            nkcVar.f = a(i, i2, document2);
+            vd4.H(i);
+            File L = vd4.L(document2, null, false, z);
+            if (L == null || !L.exists()) {
+                vd4.H(i);
+                File L2 = vd4.L(document2, null, true, z);
+                if (L2 != null && L2.exists()) {
+                    nkcVar.f = Uri.fromFile(L2);
+                }
+            } else {
+                nkcVar.f = Uri.fromFile(L);
+            }
         }
+        nkcVar.m = lowerCase;
+        long j = document.size;
+        nkcVar.k = j;
+        if (tL_documentAttributeVideo != null) {
+            double d = tL_documentAttributeVideo.duration;
+            nkcVar.i = tL_documentAttributeVideo.w;
+            nkcVar.j = tL_documentAttributeVideo.h;
+            nkcVar.l = j / d;
+        }
+        vd4.H(i);
+        File L3 = vd4.L(document, null, false, z);
+        if (L3 != null && L3.exists()) {
+            nkcVar.d = Uri.fromFile(L3);
+            return nkcVar;
+        }
+        vd4.H(i);
+        File L4 = vd4.L(document, null, true, z);
+        if (L4 != null && L4.exists()) {
+            nkcVar.d = Uri.fromFile(L4);
+        }
+        return nkcVar;
+    }
+
+    public final boolean b() {
+        Uri uri = this.d;
+        return uri != null && "file".equalsIgnoreCase(uri.getScheme());
+    }
+
+    public final boolean c() {
+        Uri uri = this.f;
+        return uri != null && "file".equalsIgnoreCase(uri.getScheme());
+    }
+
+    public final void e(boolean z) {
+        if (!b() && this.g != null) {
+            vd4.H(this.a);
+            File L = vd4.L(this.g, null, false, z);
+            if (L == null || !L.exists()) {
+                vd4.H(this.a);
+                File L2 = vd4.L(this.g, null, true, z);
+                if (L2 != null && L2.exists()) {
+                    this.d = Uri.fromFile(L2);
+                }
+            } else {
+                this.d = Uri.fromFile(L);
+            }
+        }
+        if (c() || this.h == null) {
+            return;
+        }
+        vd4.H(this.a);
+        File L3 = vd4.L(this.h, null, false, z);
+        if (L3 != null && L3.exists()) {
+            this.f = Uri.fromFile(L3);
+            return;
+        }
+        vd4.H(this.a);
+        File L4 = vd4.L(this.h, null, true, z);
+        if (L4 == null || !L4.exists()) {
+            return;
+        }
+        this.f = Uri.fromFile(L4);
     }
 }

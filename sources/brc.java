@@ -1,25 +1,31 @@
 // default package
 
-import android.graphics.Canvas;
-import android.view.View;
+import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class brc extends View {
-    public rra a;
-    public boolean b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class brc implements lhc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ VoIPService b;
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        rra rraVar;
-        if (this.b || (rraVar = this.a) == null) {
-            return;
-        }
-        rraVar.b(canvas, this);
+    public /* synthetic */ brc(VoIPService voIPService, byte b) {
+        this.a = b;
+        this.b = voIPService;
     }
 
-    public void setState(boolean z) {
-        this.b = z;
-        invalidate();
+    @Override // lhc
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        VoIPService voIPService = this.b;
+        Boolean bool = (Boolean) obj;
+        Boolean bool2 = (Boolean) obj2;
+        switch (b) {
+            case 0:
+                voIPService.lambda$switchToSpeaker$88(bool, bool2);
+                break;
+            default:
+                voIPService.lambda$toggleSpeakerphoneOrShowRouteSheet$92(bool, bool2);
+                break;
+        }
     }
 }

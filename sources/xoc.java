@@ -1,43 +1,47 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.animation.ValueAnimator;
+import android.view.ViewTreeObserver;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class xoc extends hy5 {
-    public final /* synthetic */ TLRPC.User m1;
-    public final /* synthetic */ TLRPC.Chat n1;
-    public final /* synthetic */ String o1;
-    public final /* synthetic */ TLRPC.InputPeer p1;
-    public final /* synthetic */ boolean q1;
-    public final /* synthetic */ boolean r1;
-    public final /* synthetic */ boolean s1;
-    public final /* synthetic */ Activity t1;
-    public final /* synthetic */ e u1;
-    public final /* synthetic */ k5 v1;
-    public final /* synthetic */ boolean w1;
+public final class xoc implements ViewTreeObserver.OnPreDrawListener {
+    public final /* synthetic */ float a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ zoc c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xoc(Context context, TLRPC.Chat chat, TLRPC.User user, TLRPC.Chat chat2, String str, TLRPC.InputPeer inputPeer, boolean z, boolean z2, boolean z3, Activity activity, e eVar, k5 k5Var, boolean z4) {
-        super(context, chat);
-        this.m1 = user;
-        this.n1 = chat2;
-        this.o1 = str;
-        this.p1 = inputPeer;
-        this.q1 = z;
-        this.r1 = z2;
-        this.s1 = z3;
-        this.t1 = activity;
-        this.u1 = eVar;
-        this.v1 = k5Var;
-        this.w1 = z4;
+    public xoc(zoc zocVar, float f, float f2) {
+        this.c = zocVar;
+        this.a = f;
+        this.b = f2;
     }
 
-    @Override // hy5
-    public final void E0() {
-        yoc.b(this.m1, this.n1, this.o1, this.p1, false, this.q1, this.r1, this.s1, this.t1, this.u1, this.v1, false, true, this.w1);
+    @Override // android.view.ViewTreeObserver.OnPreDrawListener
+    public final boolean onPreDraw() {
+        zoc zocVar = this.c;
+        if (zocVar.Q) {
+            zocVar.N = false;
+            zocVar.requestLayout();
+            return false;
+        }
+        ValueAnimator valueAnimator = zocVar.e0;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(zocVar.K, 0.0f);
+        zocVar.e0 = ofFloat;
+        ofFloat.addUpdateListener(zocVar.f0);
+        zocVar.e0.setDuration(300L);
+        zocVar.e0.start();
+        float measuredWidth = this.a - ((zocVar.getMeasuredWidth() - (zocVar.getMeasuredWidth() * 0.23f)) / 2.0f);
+        float measuredHeight = this.b - ((zocVar.getMeasuredHeight() - (zocVar.getMeasuredHeight() * 0.23f)) / 2.0f);
+        zocVar.getViewTreeObserver().removeOnPreDrawListener(this);
+        zocVar.setTranslationX(measuredWidth);
+        zocVar.setTranslationY(measuredHeight);
+        zocVar.setScaleX(0.23f);
+        zocVar.setScaleY(0.23f);
+        zocVar.animate().setListener(null).cancel();
+        zocVar.animate().setListener(new qeb(this, (byte) 20)).scaleX(1.0f).scaleY(1.0f).translationX(0.0f).translationY(0.0f).alpha(1.0f).setDuration(300L).setStartDelay(0L).setInterpolator(q53.f).start();
+        return false;
     }
 }

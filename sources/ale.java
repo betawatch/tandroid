@@ -1,23 +1,41 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class ale extends c4 {
-    public static final Parcelable.Creator<ale> CREATOR = new w7e((byte) 18);
-    public final int a;
+public final class ale implements gv7 {
+    public static final ale a = new ale();
+    public static final qc4 b = new qc4("appId", m00.n(nsb.o(rhd.class, new ogd(1))));
+    public static final qc4 c = new qc4("appVersion", m00.n(nsb.o(rhd.class, new ogd(2))));
+    public static final qc4 d = new qc4("firebaseProjectId", m00.n(nsb.o(rhd.class, new ogd(3))));
+    public static final qc4 e = new qc4("mlSdkVersion", m00.n(nsb.o(rhd.class, new ogd(4))));
+    public static final qc4 f = new qc4("tfliteSchemaVersion", m00.n(nsb.o(rhd.class, new ogd(5))));
+    public static final qc4 g = new qc4("gcmSenderId", m00.n(nsb.o(rhd.class, new ogd(6))));
+    public static final qc4 h = new qc4("apiKey", m00.n(nsb.o(rhd.class, new ogd(7))));
+    public static final qc4 i = new qc4("languages", m00.n(nsb.o(rhd.class, new ogd(8))));
+    public static final qc4 j = new qc4("mlSdkInstanceId", m00.n(nsb.o(rhd.class, new ogd(9))));
+    public static final qc4 k = new qc4("isClearcutClient", m00.n(nsb.o(rhd.class, new ogd(10))));
+    public static final qc4 l = new qc4("isStandaloneMlkit", m00.n(nsb.o(rhd.class, new ogd(11))));
+    public static final qc4 m = new qc4("isJsonLogging", m00.n(nsb.o(rhd.class, new ogd(12))));
+    public static final qc4 n = new qc4("buildLevel", m00.n(nsb.o(rhd.class, new ogd(13))));
+    public static final qc4 o = new qc4("optionalModuleVersion", m00.n(nsb.o(rhd.class, new ogd(14))));
 
-    public ale(int i) {
-        this.a = i;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        u2f.s(parcel, r);
+    @Override // u44
+    public final void a(Object obj, Object obj2) {
+        x6f x6fVar = (x6f) obj;
+        hv7 hv7Var = (hv7) obj2;
+        hv7Var.a(b, x6fVar.a);
+        hv7Var.a(c, x6fVar.b);
+        hv7Var.a(d, null);
+        hv7Var.a(e, x6fVar.c);
+        hv7Var.a(f, x6fVar.d);
+        hv7Var.a(g, null);
+        hv7Var.a(h, null);
+        hv7Var.a(i, x6fVar.e);
+        hv7Var.a(j, x6fVar.f);
+        hv7Var.a(k, x6fVar.g);
+        hv7Var.a(l, x6fVar.h);
+        hv7Var.a(m, x6fVar.i);
+        hv7Var.a(n, x6fVar.j);
+        hv7Var.a(o, x6fVar.k);
     }
 }

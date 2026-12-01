@@ -1,32 +1,40 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.graphics.RectF;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.IdentityHashMap;
+import java.util.function.ToIntFunction;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class yn1 implements Runnable {
+public final /* synthetic */ class yn1 implements ToIntFunction {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ cv1 b;
-    public final /* synthetic */ TLRPC.User c;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ yn1(cv1 cv1Var, TLRPC.User user, byte b) {
+    public /* synthetic */ yn1(Object obj, byte b) {
         this.a = b;
-        this.b = cv1Var;
-        this.c = user;
+        this.b = obj;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // java.util.function.ToIntFunction
+    public final int applyAsInt(Object obj) {
         byte b = this.a;
-        TLRPC.User user = this.c;
-        cv1 cv1Var = this.b;
+        Object obj2 = this.b;
         switch (b) {
             case 0:
-                cv1Var.presentFragment(cv1.fa(user.id));
-                break;
+                return ((Integer) ((HashMap) obj2).get((View) obj)).intValue();
+            case 1:
+                RectF rectF = ProfileActivity.Z6;
+                return ((Integer) ((ArrayList) obj2).get(((Integer) obj).intValue())).intValue();
+            case 2:
+                return ((SpannableStringBuilder) obj2).getSpanStart((wp9) obj);
             default:
-                cv1Var.Ba(user);
-                break;
+                return ((int[]) ((IdentityHashMap) obj2).get((TL_iv.pageTableCell) obj))[1];
         }
     }
 }

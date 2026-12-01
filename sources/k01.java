@@ -1,45 +1,26 @@
 // default package
 
-import android.content.DialogInterface;
-import java.util.Iterator;
-import java.util.Map;
-import org.telegram.tgnet.ConnectionsManager;
+import j$.util.function.BiFunction$-CC;
+import java.util.function.BiFunction;
+import java.util.function.Function;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class k01 implements DialogInterface.OnCancelListener {
+public final /* synthetic */ class k01 implements BiFunction {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
 
-    public /* synthetic */ k01(int i, byte b) {
-        this.a = b;
-        this.b = i;
+    public final /* synthetic */ BiFunction andThen(Function function) {
+        byte b = this.a;
+        return BiFunction$-CC.$default$andThen(this, function);
     }
 
-    @Override // android.content.DialogInterface.OnCancelListener
-    public final void onCancel(DialogInterface dialogInterface) {
-        byte b = this.a;
-        int i = this.b;
-        switch (b) {
+    @Override // java.util.function.BiFunction
+    public final Object apply(Object obj, Object obj2) {
+        switch (this.a) {
             case 0:
-                ConnectionsManager.getInstance(wec.t0).cancelRequest(i, true);
-                break;
+                return Long.valueOf(Math.max(((Long) obj).longValue(), ((Long) obj2).longValue()));
             default:
-                xd6 D0 = xd6.D0();
-                if (i != 0) {
-                    Iterator it = D0.T.entrySet().iterator();
-                    while (it.hasNext()) {
-                        td6 td6Var = (td6) ((Map.Entry) it.next()).getValue();
-                        if (td6Var.c == i) {
-                            ConnectionsManager.getInstance(td6Var.d).cancelRequest(i, true);
-                            it.remove();
-                            td6Var.a();
-                            break;
-                        }
-                    }
-                    break;
-                }
-                break;
+                return Integer.valueOf(((Integer) obj2).intValue() + ((Integer) obj).intValue());
         }
     }
 }

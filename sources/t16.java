@@ -1,91 +1,82 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class t16 extends c4 {
-    public static final Parcelable.Creator<t16> CREATOR = new cpf((byte) 2);
-    public final long a;
-    public final int b;
-    public final boolean c;
-    public final String d;
-    public final hwd e;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class t16 extends i54 {
+    public final Paint h;
+    public long n;
+    public float r;
+    public float s;
+    public final /* synthetic */ tg8 w;
 
-    public t16(long j, int i, boolean z, String str, hwd hwdVar) {
-        this.a = j;
-        this.b = i;
-        this.c = z;
-        this.d = str;
-        this.e = hwdVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public t16(tg8 tg8Var, Context context, uh4 uh4Var) {
+        super(context, uh4Var);
+        this.w = tg8Var;
+        Paint paint = new Paint();
+        this.h = paint;
+        setWillNotDraw(false);
+        paint.setStrokeWidth(gl.M(2.0f));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setColor(-1);
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof t16)) {
-            return false;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int i;
+        int i2;
+        Canvas canvas2;
+        super.onDraw(canvas);
+        long min = Math.min(16L, System.currentTimeMillis() - this.n);
+        this.n = System.currentTimeMillis();
+        tg8 tg8Var = this.w;
+        p54 p54Var = tg8Var.I0;
+        if (p54Var == null || p54Var.r || !p54Var.n) {
+            i = 0;
+            i2 = 0;
+        } else {
+            i = p54Var.getStickyX();
+            i2 = tg8Var.I0.getStickyY();
         }
-        t16 t16Var = (t16) obj;
-        return this.a == t16Var.a && this.b == t16Var.b && this.c == t16Var.c && nze.a(this.d, t16Var.d) && nze.a(this.e, t16Var.e);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Long.valueOf(this.a), Integer.valueOf(this.b), Boolean.valueOf(this.c)});
-    }
-
-    public final String toString() {
-        String str;
-        StringBuilder s = se4.s("LastLocationRequest[");
-        long j = this.a;
-        if (j != Long.MAX_VALUE) {
-            s.append("maxAge=");
-            yyd.a(j, s);
-        }
-        int i = this.b;
+        float f = this.r;
         if (i != 0) {
-            s.append(", ");
-            if (i == 0) {
-                str = "GRANULARITY_PERMISSION_LEVEL";
-            } else if (i == 1) {
-                str = "GRANULARITY_COARSE";
-            } else {
-                if (i != 2) {
-                    vd8.d();
-                    return null;
-                }
-                str = "GRANULARITY_FINE";
+            if (f != 1.0f) {
+                this.r = sw6.A(min, 150.0f, f, 1.0f);
+                invalidate();
             }
-            s.append(str);
+        } else if (f != 0.0f) {
+            this.r = pp1.x(min, 150.0f, f, 0.0f);
+            invalidate();
         }
-        if (this.c) {
-            s.append(", bypass");
+        float f2 = this.s;
+        if (i2 != 0) {
+            if (f2 != 1.0f) {
+                this.s = sw6.A(min, 150.0f, f2, 1.0f);
+                invalidate();
+            }
+        } else if (f2 != 0.0f) {
+            this.s = pp1.x(min, 150.0f, f2, 0.0f);
+            invalidate();
         }
-        String str2 = this.d;
-        if (str2 != null) {
-            s.append(", moduleId=");
-            s.append(str2);
+        float f3 = this.s;
+        Paint paint = this.h;
+        if (f3 != 0.0f) {
+            paint.setAlpha((int) (f3 * 255.0f));
+            float measuredHeight = getMeasuredHeight() / 2.0f;
+            canvas2 = canvas;
+            canvas2.drawLine(0.0f, measuredHeight, getMeasuredWidth(), measuredHeight, paint);
+        } else {
+            canvas2 = canvas;
         }
-        hwd hwdVar = this.e;
-        if (hwdVar != null) {
-            s.append(", impersonation=");
-            s.append(hwdVar);
+        float f4 = this.r;
+        if (f4 != 0.0f) {
+            paint.setAlpha((int) (f4 * 255.0f));
+            float measuredWidth = getMeasuredWidth() / 2.0f;
+            canvas2.drawLine(measuredWidth, 0.0f, measuredWidth, getMeasuredHeight(), paint);
         }
-        s.append(']');
-        return s.toString();
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.q(parcel, 1, 8);
-        parcel.writeLong(this.a);
-        u2f.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        u2f.q(parcel, 3, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        u2f.l(parcel, 4, this.d);
-        u2f.k(parcel, 5, this.e, i);
-        u2f.s(parcel, r);
     }
 }

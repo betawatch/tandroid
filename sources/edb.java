@@ -1,28 +1,33 @@
 // default package
 
-import android.content.Context;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes3.dex */
-public final class edb extends LinearLayout {
-    public final TextView a;
-    public final TextView b;
+public final class edb {
+    public final va8 a;
+    public final lm b;
+    public final TextPaint c;
+    public final StaticLayout d;
+    public final float e;
+    public final float f;
+    public float g;
+    public boolean h;
+    public int i;
 
-    public edb(trb trbVar, Context context, boolean z) {
-        super(context);
-        setOrientation(1);
-        TextView textView = new TextView(context);
-        this.a = textView;
-        se4.x(textView, xrb.j5, trbVar, 1, 20.0f);
-        addView(textView, rwe.t(-1, -2, 55, 27, 16, 27, z ? 4 : 13));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        vsb.X(textView2, xrb.q5, trbVar);
-        textView2.setTextSize(1, 14.0f);
-        if (z) {
-            addView(textView2, rwe.t(-1, -2, 55, 27, 0, 27, 13));
-        }
+    public edb(xa8 xa8Var, va8 va8Var) {
+        this.a = va8Var;
+        this.b = new lm(xa8Var, 0L, 360L, q53.h);
+        TextPaint textPaint = new TextPaint(1);
+        this.c = textPaint;
+        textPaint.setTextSize(gl.M(14.0f));
+        textPaint.setColor(-1);
+        textPaint.setShadowLayer(gl.M(3.0f), 0.0f, gl.M(1.0f), 805306368);
+        StaticLayout staticLayout = new StaticLayout(ve6.M0(2131744126, null), textPaint, gl.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        this.d = staticLayout;
+        this.e = staticLayout.getLineCount() > 0 ? staticLayout.getLineLeft(0) : 0.0f;
+        this.f = staticLayout.getLineCount() > 0 ? staticLayout.getLineWidth(0) : 0.0f;
     }
 }

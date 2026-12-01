@@ -2,155 +2,32 @@
 
 import android.app.Activity;
 import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.SpannableStringBuilder;
-import android.view.MotionEvent;
+import android.graphics.RectF;
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.Components.AnimatedArrowDrawable;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class ou extends View implements Drawable.Callback, xpb {
-    public final al5 a;
-    public final dx b;
-    public bw c;
-    public int d;
-    public int e;
-    public final AnimatedArrowDrawable f;
-    public TL_iv.pageBlockDetails h;
+public final class ou extends View {
+    public final RectF a;
 
-    public ou(Activity activity, al5 al5Var, dx dxVar) {
+    public ou(Activity activity) {
         super(activity);
-        this.a = al5Var;
-        this.b = dxVar;
-        this.f = new AnimatedArrowDrawable(xrb.w0(null, xrb.y6, false), true);
-    }
-
-    @Override // android.view.View, android.graphics.drawable.Drawable.Callback
-    public final void invalidateDrawable(Drawable drawable) {
-        invalidate();
-    }
-
-    @Override // xpb
-    public final void k(ArrayList arrayList) {
-        bw bwVar = this.c;
-        if (bwVar != null) {
-            arrayList.add(bwVar);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        bw bwVar = this.c;
-        if (bwVar != null) {
-            bwVar.k(this);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        bw bwVar = this.c;
-        if (bwVar != null) {
-            bwVar.h(this);
-        }
+        this.a = new RectF();
+        setImportantForAccessibility(2);
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
-        if (this.h == null) {
-            return;
-        }
-        canvas.save();
-        al5 al5Var = this.a;
-        al5Var.getClass();
-        canvas.translate(hl.M(18.0f), ((getMeasuredHeight() - hl.M(13.0f)) - 1) / 2);
-        this.f.draw(canvas);
-        canvas.restore();
-        if (this.c != null) {
-            canvas.save();
-            canvas.translate(this.d, this.e);
-            o.s(al5Var, canvas, this, 0);
-            this.c.d(canvas, this);
-            canvas.restore();
-        }
-        float measuredHeight = getMeasuredHeight() - 1;
-        canvas.drawLine(0.0f, measuredHeight, getMeasuredWidth(), measuredHeight, o.t1);
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        CharSequence g;
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.TextView");
-        accessibilityNodeInfo.setEnabled(true);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        bw bwVar = this.c;
-        if (bwVar != null && (g = o.g(this.a, this.b, bwVar)) != null) {
-            spannableStringBuilder.append(g).append((CharSequence) ", ");
-        }
-        spannableStringBuilder.append((CharSequence) xd6.M0(2131754864, null)).append((CharSequence) ", ");
-        TL_iv.pageBlockDetails pageblockdetails = this.h;
-        spannableStringBuilder.append((CharSequence) xd6.M0((pageblockdetails == null || !pageblockdetails.open) ? 2131754865 : 2131754861, null));
-        accessibilityNodeInfo.setText(spannableStringBuilder);
+        int measuredWidth = getMeasuredWidth() / 3;
+        float M = gl.M(10.0f);
+        RectF rectF = this.a;
+        rectF.set(measuredWidth, gl.M(8.0f), measuredWidth << 1, M);
+        canvas.drawRoundRect(rectF, gl.M(1.0f), gl.M(1.0f), o.t1);
     }
 
     @Override // android.view.View
     public final void onMeasure(int i, int i2) {
-        ou ouVar;
-        int size = View.MeasureSpec.getSize(i);
-        int M = hl.M(39.0f);
-        this.d = hl.M(50.0f);
-        this.e = hl.M(11.0f) + 1;
-        TL_iv.pageBlockDetails pageblockdetails = this.h;
-        if (pageblockdetails != null) {
-            TL_iv.RichText richText = pageblockdetails.title;
-            al5 al5Var = this.a;
-            int h = tn8.h(al5Var, 54.0f, size);
-            TL_iv.pageBlockDetails pageblockdetails2 = this.h;
-            dx dxVar = this.b;
-            ouVar = this;
-            bw n = o.n(al5Var, ouVar, null, richText, h, 0, pageblockdetails2, (dxVar == null || !dxVar.H) ? Layout.Alignment.ALIGN_NORMAL : i4b.a(), 0, this.b);
-            ouVar.c = n;
-            if (n != null) {
-                M = Math.max(M, ouVar.c.d.getHeight() + hl.M(21.0f));
-                int M2 = ((hl.M(21.0f) + ouVar.c.d.getHeight()) - ouVar.c.d.getHeight()) / 2;
-                ouVar.e = M2;
-                bw bwVar = ouVar.c;
-                bwVar.s = ouVar.d;
-                bwVar.w = M2;
-            }
-        } else {
-            ouVar = this;
-        }
-        ouVar.setMeasuredDimension(size, M + 1);
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return o.i(this.a, this.b, motionEvent, this, this.c, this.d, this.e) || super.onTouchEvent(motionEvent);
-    }
-
-    public void setBlock(TL_iv.pageBlockDetails pageblockdetails) {
-        this.h = pageblockdetails;
-        float f = pageblockdetails.open ? 0.0f : 1.0f;
-        AnimatedArrowDrawable animatedArrowDrawable = this.f;
-        animatedArrowDrawable.setAnimationProgress(f);
-        animatedArrowDrawable.setCallback(this);
-        requestLayout();
-    }
-
-    @Override // android.view.View, android.graphics.drawable.Drawable.Callback
-    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
-    }
-
-    @Override // android.view.View, android.graphics.drawable.Drawable.Callback
-    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), gl.M(18.0f));
     }
 }

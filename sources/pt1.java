@@ -1,181 +1,64 @@
 // default package
 
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.r;
-import org.telegram.ui.LaunchActivity;
+import android.text.style.CharacterStyle;
+import android.view.View;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class pt1 extends hb {
-    public final /* synthetic */ qt1 x;
+public final class pt1 extends x01 {
+    public final /* synthetic */ byte d = 0;
+    public final /* synthetic */ View e;
+    public final /* synthetic */ Object f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pt1(qt1 qt1Var, qt1 qt1Var2) {
-        super(qt1Var2);
-        this.x = qt1Var;
+    public pt1(st1 st1Var, rl1 rl1Var) {
+        this.f = st1Var;
+        this.e = rl1Var;
     }
 
-    @Override // hb
-    public final boolean b() {
-        boolean z;
-        boolean z2;
-        boolean z3;
-        cv1 cv1Var = this.x.D0;
-        zm5 parentLayout = cv1Var.getParentLayout();
-        if (cv1Var.ob) {
-            return false;
-        }
-        z = ((e) cv1Var).inPreviewMode;
-        if (z) {
-            return false;
-        }
-        z2 = ((e) cv1Var).inBubbleMode;
-        if (z2 || hl.E || parentLayout == null || cv1Var.Oa > 0 || System.currentTimeMillis() - cv1Var.da < 250) {
-            return false;
-        }
-        if ((cv1Var == parentLayout.getLastFragment() && ((ActionBarLayout) parentLayout).z()) || ((ActionBarLayout) parentLayout).n) {
-            return false;
-        }
-        z3 = ((e) cv1Var).isPaused;
-        if (z3 || !cv1Var.f6) {
-            return false;
-        }
-        g41 g41Var = cv1Var.Y1;
-        if (g41Var != null && g41Var.isShowing()) {
-            return false;
-        }
-        pr1 pr1Var = cv1Var.a0;
-        return pr1Var == null || pr1Var.getTrendingStickersAlert() == null || !cv1Var.a0.getTrendingStickersAlert().isShowing();
-    }
-
-    @Override // hb
-    public final void e(float f, float f2, boolean z) {
-        a aVar;
-        ni5 ni5Var;
-        qt1 qt1Var = this.x;
-        cv1 cv1Var = qt1Var.D0;
-        if (cv1Var.getParentLayout() == null || !((ActionBarLayout) cv1Var.getParentLayout()).n) {
-            cv1Var.V9 = f;
-            cv1Var.W9 = f2;
-            g41 g41Var = cv1Var.Y1;
-            if (g41Var == null || !g41Var.isShowing()) {
-                aVar = ((e) cv1Var).actionBar;
-                aVar.setTranslationY(f);
-                is1 is1Var = cv1Var.Qb;
-                if (is1Var != null) {
-                    is1Var.setTranslationY(cv1Var.V9 + (cv1Var.D1 != null ? r1.getCurrentHeight() : 0));
+    @Override // x01
+    public final void c(boolean z) {
+        byte b = this.d;
+        View view = this.e;
+        switch (b) {
+            case 0:
+                if (!z) {
+                    gl.e3(new xj1(this, (rl1) view, (byte) 21), 250L);
+                    break;
                 }
-                ni5 ni5Var2 = cv1Var.L1;
-                if (ni5Var2 != null) {
-                    ni5Var2.setTranslationY(f);
+                break;
+            default:
+                if (!z) {
+                    gl.e3(new gg7((t96) view, (byte) 11), 240L);
+                    break;
                 }
-                ni5 ni5Var3 = cv1Var.K1;
-                if (ni5Var3 != null) {
-                    ni5Var3.setTranslationY(f);
-                }
-                FrameLayout frameLayout = cv1Var.f1;
-                if (frameLayout != null) {
-                    frameLayout.setTranslationY(f / 2.0f);
-                }
-                cv1Var.R.setTranslationY(f / 2.0f);
-                int i = (int) f;
-                cv1Var.m1.setBackgroundTranslation(i);
-                r rVar = cv1Var.q3;
-                if (rVar != null) {
-                    float f3 = 0.5f * f;
-                    rVar.y0 = f3;
-                    rVar.w.setTranslationY(rVar.z0 + f3);
-                }
-                b81 b81Var = cv1Var.N2;
-                if (b81Var != null) {
-                    wk0 wk0Var = (wk0) b81Var.b;
-                    wk0Var.u = f;
-                    wk0Var.d.invalidate();
-                }
-                cv1Var.setFragmentPanTranslationOffset(i);
-                cv1Var.M7();
-                cv1Var.O7();
-            } else {
-                qt1Var.setNonNoveTranslation(f);
-            }
-            cv1Var.A0.invalidate();
-            w21 w21Var = w21.x;
-            if (w21Var != null && cv1Var.Wc != null) {
-                w21Var.l();
-            }
-            if (hl.P1() && (cv1Var.getParentActivity() instanceof LaunchActivity)) {
-                e lastFragment = ((LaunchActivity) cv1Var.getParentActivity()).N().getLastFragment();
-                if (lastFragment instanceof gk3) {
-                    gk3 gk3Var = (gk3) lastFragment;
-                    gk3Var.x1 = f;
-                    gk3Var.t5();
-                }
-            }
-            ni5 ni5Var4 = cv1Var.H2;
-            if (ni5Var4 != null && ni5Var4.W) {
-                ni5Var4.y(cv1Var.a0.getAudioVideoButtonContainer(), false);
-            }
-            jr1 jr1Var = cv1Var.m2;
-            if (jr1Var == null || (ni5Var = jr1Var.B0) == null) {
-                return;
-            }
-            ni5Var.z();
+                break;
         }
     }
 
-    @Override // hb
-    public final void f() {
-        pv1 pv1Var;
-        cv1 cv1Var = this.x.D0;
-        pr1 pr1Var = cv1Var.a0;
-        if (pr1Var != null && (pv1Var = pr1Var.v0) != null) {
-            pv1Var.run();
-            pr1Var.v0 = null;
-        }
-        ni5 ni5Var = cv1Var.H2;
-        if (ni5Var == null || !ni5Var.W) {
-            return;
-        }
-        ni5Var.y(cv1Var.a0.getAudioVideoButtonContainer(), false);
-    }
-
-    @Override // hb
-    public final void g(int i, boolean z) {
-        iw1 iw1Var;
-        cv1 cv1Var = this.x.D0;
-        cv1Var.R4 = true;
-        pr1 pr1Var = cv1Var.a0;
-        if (pr1Var != null) {
-            if (z && (iw1Var = pr1Var.W) != null) {
-                hl.r(iw1Var);
-                pr1Var.W.run();
-            }
-            lj1 lj1Var = pr1Var.a0;
-            if (lj1Var != null) {
-                hl.r(lj1Var);
-                pr1Var.a0.run();
-            }
-        }
-        ni5 ni5Var = cv1Var.u2;
-        if (ni5Var != null) {
-            ni5Var.f(false);
-        }
-        ni5 ni5Var2 = cv1Var.P1;
-        if (ni5Var2 != null) {
-            ni5Var2.f(true);
+    @Override // x01
+    public final void d() {
+        byte b = this.d;
+        Object obj = this.f;
+        View view = this.e;
+        switch (b) {
+            case 0:
+                xt1 xt1Var = ((st1) obj).a;
+                rl1 rl1Var = (rl1) view;
+                xt1Var.R.pc = rl1Var.getMessageObject().e1();
+                ov1 ov1Var = xt1Var.R;
+                ov1Var.qc = 4;
+                ov1Var.rc = null;
+                rl1Var.getMessageObject().r = true;
+                rl1Var.invalidate();
+                break;
+            default:
+                ((t96) view).setLoading((CharacterStyle) obj);
+                break;
         }
     }
 
-    @Override // hb
-    public final int i() {
-        qt1 qt1Var = this.x;
-        cv1 cv1Var = qt1Var.D0;
-        if (qt1Var.getKeyboardHeight() > hl.M(20.0f) || !cv1Var.a0.U0()) {
-            return 0;
-        }
-        return cv1Var.a0.getEmojiPadding();
+    public pt1(t96 t96Var, CharacterStyle characterStyle) {
+        this.e = t96Var;
+        this.f = characterStyle;
     }
 }

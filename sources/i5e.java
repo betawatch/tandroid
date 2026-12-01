@@ -1,242 +1,138 @@
 // default package
 
+import java.io.Serializable;
+import java.util.Iterator;
 import java.util.Locale;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class i5e {
-    public static final Logger e = Logger.getLogger(i5e.class.getName());
-    public static final boolean f = toe.e;
-    public eb9 a;
+public class i5e implements Iterable, Serializable {
+    public static final i5e c = new i5e(qde.b);
+    public int a = 0;
     public final byte[] b;
-    public final int c;
-    public int d;
 
-    public i5e(int i, byte[] bArr) {
-        int length = bArr.length;
-        if (((length - i) | i) < 0) {
-            Locale locale = Locale.US;
-            wd6.i(b00.h(length, i, "Array range is invalid. Buffer.length=", ", offset=0, length="));
-            throw null;
-        }
+    static {
+        int i = m2e.a;
+    }
+
+    public i5e(byte[] bArr) {
+        bArr.getClass();
         this.b = bArr;
-        this.d = 0;
-        this.c = i;
     }
 
-    public static int a(String str) {
-        int length;
-        try {
-            length = ipe.c(str);
-        } catch (dpe unused) {
-            length = str.getBytes(oce.a).length;
+    public static int k(int i, int i2, int i3) {
+        int i4 = i2 - i;
+        if ((i | i2 | i4 | (i3 - i2)) >= 0) {
+            return i4;
         }
-        return b(length) + length;
-    }
-
-    public static int b(int i) {
-        return (352 - (Integer.numberOfLeadingZeros(i) * 9)) >>> 6;
-    }
-
-    public static int c(long j) {
-        return (640 - (Long.numberOfLeadingZeros(j) * 9)) >>> 6;
-    }
-
-    public static int r(int i, y0e y0eVar, hke hkeVar) {
-        return y0eVar.b(hkeVar) + (b(i << 3) << 1);
-    }
-
-    public final void d(int i, byte[] bArr) {
-        try {
-            System.arraycopy(bArr, 0, this.b, this.d, i);
-            this.d += i;
-        } catch (IndexOutOfBoundsException e2) {
-            throw new gl2(this.d, this.c, i, e2);
+        if (i < 0) {
+            et3.g(of4.o(i, "Beginning index: ", " < 0"));
+            return 0;
         }
-    }
-
-    public final void e(int i, f4e f4eVar) {
-        o((i << 3) | 2);
-        o(f4eVar.j());
-        d(f4eVar.j(), f4eVar.b);
-    }
-
-    public final void f(int i, int i2) {
-        o((i << 3) | 5);
-        g(i2);
-    }
-
-    public final void g(int i) {
-        int i2 = this.d;
-        try {
-            byte[] bArr = this.b;
-            bArr[i2] = (byte) i;
-            bArr[i2 + 1] = (byte) (i >> 8);
-            bArr[i2 + 2] = (byte) (i >> 16);
-            bArr[i2 + 3] = (byte) (i >> 24);
-            this.d = i2 + 4;
-        } catch (IndexOutOfBoundsException e2) {
-            throw new gl2(i2, this.c, 4, e2);
+        if (i2 < i) {
+            et3.g(m00.h(i, i2, "Beginning index larger than ending index: ", ", "));
+            return 0;
         }
+        et3.g(m00.h(i2, i3, "End index: ", " >= "));
+        return 0;
     }
 
-    public final void h(int i, long j) {
-        o((i << 3) | 1);
-        i(j);
+    public static i5e l(int i, int i2, byte[] bArr) {
+        k(i, i + i2, bArr.length);
+        byte[] bArr2 = new byte[i2];
+        System.arraycopy(bArr, i, bArr2, 0, i2);
+        return new i5e(bArr2);
     }
 
-    public final void i(long j) {
-        int i = this.d;
-        try {
-            byte[] bArr = this.b;
-            bArr[i] = (byte) j;
-            bArr[i + 1] = (byte) (j >> 8);
-            bArr[i + 2] = (byte) (j >> 16);
-            bArr[i + 3] = (byte) (j >> 24);
-            bArr[i + 4] = (byte) (j >> 32);
-            bArr[i + 5] = (byte) (j >> 40);
-            bArr[i + 6] = (byte) (j >> 48);
-            bArr[i + 7] = (byte) (j >> 56);
-            this.d = i + 8;
-        } catch (IndexOutOfBoundsException e2) {
-            throw new gl2(i, this.c, 8, e2);
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
+        if ((obj instanceof i5e) && j() == ((i5e) obj).j()) {
+            if (j() == 0) {
+                return true;
+            }
+            if (!(obj instanceof i5e)) {
+                return obj.equals(this);
+            }
+            i5e i5eVar = (i5e) obj;
+            int i = this.a;
+            int i2 = i5eVar.a;
+            if (i == 0 || i2 == 0 || i == i2) {
+                int j = j();
+                if (j > i5eVar.j()) {
+                    s5d.c(j, j());
+                    return false;
+                }
+                if (j > i5eVar.j()) {
+                    ue6.j(m00.h(j, i5eVar.j(), "Ran off end of other: 0, ", ", "));
+                    return false;
+                }
+                byte[] bArr = i5eVar.b;
+                int i3 = 0;
+                int i4 = 0;
+                while (i3 < j) {
+                    if (this.b[i3] == bArr[i4]) {
+                        i3++;
+                        i4++;
+                    }
+                }
+                return true;
+            }
+        }
+        return false;
     }
 
-    public final void j(int i, int i2) {
-        o(i << 3);
-        k(i2);
+    public byte h(int i) {
+        return this.b[i];
     }
 
-    public final void k(int i) {
-        if (i >= 0) {
-            o(i);
+    public final int hashCode() {
+        int i = this.a;
+        if (i != 0) {
+            return i;
+        }
+        int j = j();
+        int i2 = j;
+        for (int i3 = 0; i3 < j; i3++) {
+            i2 = (i2 * 31) + this.b[i3];
+        }
+        if (i2 == 0) {
+            i2 = 1;
+        }
+        this.a = i2;
+        return i2;
+    }
+
+    public byte i(int i) {
+        return this.b[i];
+    }
+
+    @Override // java.lang.Iterable
+    public final /* synthetic */ Iterator iterator() {
+        return new w51(this);
+    }
+
+    public int j() {
+        return this.b.length;
+    }
+
+    public final String toString() {
+        String concat;
+        Locale locale = Locale.ROOT;
+        String hexString = Integer.toHexString(System.identityHashCode(this));
+        int j = j();
+        if (j() <= 50) {
+            concat = tcf.a(this);
         } else {
-            q(i);
+            int k = k(0, 47, j());
+            concat = tcf.a(k == 0 ? c : new n4e(k, this.b)).concat("...");
         }
-    }
-
-    public final void l(int i, String str) {
-        o((i << 3) | 2);
-        int i2 = this.d;
-        try {
-            int b = b(str.length() * 3);
-            int b2 = b(str.length());
-            int i3 = this.c;
-            byte[] bArr = this.b;
-            if (b2 != b) {
-                o(ipe.c(str));
-                int i4 = this.d;
-                this.d = ipe.b(str, bArr, i4, i3 - i4);
-            } else {
-                int i5 = i2 + b2;
-                this.d = i5;
-                int b3 = ipe.b(str, bArr, i5, i3 - i5);
-                this.d = i2;
-                o((b3 - i2) - b2);
-                this.d = b3;
-            }
-        } catch (dpe e2) {
-            this.d = i2;
-            e.logp(Level.WARNING, "com.google.protobuf.CodedOutputStream", "inefficientWriteStringNoTag", "Converting ill-formed UTF-16. Your Protocol Buffer will not round trip correctly!", (Throwable) e2);
-            byte[] bytes = str.getBytes(oce.a);
-            try {
-                int length = bytes.length;
-                o(length);
-                d(length, bytes);
-            } catch (IndexOutOfBoundsException e3) {
-                throw new gl2(e3);
-            }
-        } catch (IndexOutOfBoundsException e4) {
-            throw new gl2(e4);
-        }
-    }
-
-    public final void m(int i, int i2) {
-        o((i << 3) | i2);
-    }
-
-    public final void n(int i, int i2) {
-        o(i << 3);
-        o(i2);
-    }
-
-    public final void o(int i) {
-        IndexOutOfBoundsException indexOutOfBoundsException;
-        int i2 = this.d;
-        while (true) {
-            int i3 = i & (-128);
-            try {
-                byte[] bArr = this.b;
-                int i4 = i2 + 1;
-                if (i3 == 0) {
-                    bArr[i2] = (byte) i;
-                    this.d = i4;
-                    return;
-                }
-                try {
-                    bArr[i2] = (byte) (i | 128);
-                    i >>>= 7;
-                    i2 = i4;
-                } catch (IndexOutOfBoundsException e2) {
-                    indexOutOfBoundsException = e2;
-                    i2 = i4;
-                }
-                indexOutOfBoundsException = e2;
-                i2 = i4;
-            } catch (IndexOutOfBoundsException e3) {
-                indexOutOfBoundsException = e3;
-            }
-            throw new gl2(i2, this.c, 1, indexOutOfBoundsException);
-        }
-    }
-
-    public final void p(int i, long j) {
-        o(i << 3);
-        q(j);
-    }
-
-    public final void q(long j) {
-        int i;
-        int i2 = this.d;
-        boolean z = f;
-        byte[] bArr = this.b;
-        int i3 = this.c;
-        if (!z || i3 - i2 < 10) {
-            int i4 = i2;
-            long j2 = j;
-            while ((j2 & (-128)) != 0) {
-                int i5 = i4 + 1;
-                try {
-                    bArr[i4] = (byte) (((int) j2) | 128);
-                    j2 >>>= 7;
-                    i4 = i5;
-                } catch (IndexOutOfBoundsException e2) {
-                    e = e2;
-                    i = i5;
-                    throw new gl2(i, i3, 1, e);
-                }
-            }
-            i = i4 + 1;
-            try {
-                bArr[i4] = (byte) j2;
-            } catch (IndexOutOfBoundsException e3) {
-                e = e3;
-                throw new gl2(i, i3, 1, e);
-            }
-        } else {
-            int i6 = i2;
-            long j3 = j;
-            while ((j3 & (-128)) != 0) {
-                toe.c.u(bArr, toe.f + i6, (byte) (((int) j3) | 128));
-                j3 >>>= 7;
-                i6++;
-            }
-            i = i6 + 1;
-            toe.c.u(bArr, toe.f + i6, (byte) j3);
-        }
-        this.d = i;
+        StringBuilder sb = new StringBuilder("<ByteString@");
+        sb.append(hexString);
+        sb.append(" size=");
+        sb.append(j);
+        sb.append(" contents=\"");
+        return m00.k(sb, concat, "\">");
     }
 }

@@ -1,44 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class y39 {
-    public final Class a;
-    public final Class b;
+import org.telegram.ui.ActionBar.e;
 
-    public y39(Class cls, Class cls2) {
-        this.a = cls;
-        this.b = cls2;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class y39 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ shc c;
+    public final /* synthetic */ e d;
+
+    public /* synthetic */ y39(String str, shc shcVar, e eVar) {
+        this.b = str;
+        this.c = shcVar;
+        this.d = eVar;
     }
 
-    public static y39 a(Class cls) {
-        return new y39(x39.class, cls);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        e eVar = this.d;
+        shc shcVar = this.c;
+        String str = this.b;
+        switch (b) {
+            case 0:
+                a49.p(eVar, 0, new y39(str, shcVar, eVar));
+                break;
+            default:
+                if (str == null) {
+                    p31.b0(eVar).N(ve6.M0(2131745581, null), ve6.M0(2131751062, null)).j();
+                    break;
+                } else {
+                    shcVar.a(str);
+                    break;
+                }
+        }
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || y39.class != obj.getClass()) {
-            return false;
-        }
-        y39 y39Var = (y39) obj;
-        if (this.b.equals(y39Var.b)) {
-            return this.a.equals(y39Var.a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode() + (this.b.hashCode() * 31);
-    }
-
-    public final String toString() {
-        Class cls = this.b;
-        Class cls2 = this.a;
-        if (cls2 == x39.class) {
-            return cls.getName();
-        }
-        return "@" + cls2.getName() + " " + cls.getName();
+    public /* synthetic */ y39(e eVar, String str, shc shcVar) {
+        this.d = eVar;
+        this.b = str;
+        this.c = shcVar;
     }
 }

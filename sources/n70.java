@@ -1,57 +1,21 @@
 // default package
 
-import android.app.Activity;
-import android.app.FragmentTransaction;
-import android.app.PendingIntent;
-import android.content.Intent;
-import android.os.Bundle;
-import android.os.SystemClock;
-import android.util.Log;
-import com.google.android.gms.tasks.Task;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class n70 {
-    public static final long a = SystemClock.elapsedRealtime();
-    public static final /* synthetic */ int b = 0;
+public final class n70 implements gv7 {
+    public static final n70 a = new n70();
+    public static final qc4 b = new qc4("window", m00.n(m00.m(f19.class, new ux(1))));
+    public static final qc4 c = new qc4("logSourceMetrics", m00.n(m00.m(f19.class, new ux(2))));
+    public static final qc4 d = new qc4("globalMetrics", m00.n(m00.m(f19.class, new ux(3))));
+    public static final qc4 e = new qc4("appNamespace", m00.n(m00.m(f19.class, new ux(4))));
 
-    public static void a(Task task, Activity activity) {
-        kqd kqdVar = new kqd();
-        int incrementAndGet = kqd.f.incrementAndGet();
-        kqdVar.a = incrementAndGet;
-        kqd.e.put(incrementAndGet, kqdVar);
-        kqd.d.postDelayed(kqdVar, 600000L);
-        task.addOnCompleteListener(kqdVar);
-        FragmentTransaction beginTransaction = activity.getFragmentManager().beginTransaction();
-        int i = kqdVar.a;
-        Bundle bundle = new Bundle();
-        bundle.putInt("resolveCallId", i);
-        bundle.putInt("requestCode", 991);
-        bundle.putLong("initializationElapsedRealtime", a);
-        nwd nwdVar = new nwd();
-        nwdVar.setArguments(bundle);
-        int i2 = kqdVar.a;
-        StringBuilder sb = new StringBuilder(58);
-        sb.append("com.google.android.gms.wallet.AutoResolveHelper");
-        sb.append(i2);
-        beginTransaction.add(nwdVar, sb.toString()).commit();
-    }
-
-    public static void b(Activity activity, int i, int i2, Intent intent) {
-        PendingIntent createPendingResult = activity.createPendingResult(i, intent, TLObject.FLAG_30);
-        if (createPendingResult == null) {
-            if (Log.isLoggable("AutoResolveHelper", 5)) {
-                Log.w("AutoResolveHelper", "Null pending result returned when trying to deliver task result!");
-            }
-        } else {
-            try {
-                createPendingResult.send(i2);
-            } catch (PendingIntent.CanceledException e) {
-                if (Log.isLoggable("AutoResolveHelper", 6)) {
-                    Log.e("AutoResolveHelper", "Exception sending pending result", e);
-                }
-            }
-        }
+    @Override // u44
+    public final void a(Object obj, Object obj2) {
+        kk2 kk2Var = (kk2) obj;
+        hv7 hv7Var = (hv7) obj2;
+        hv7Var.a(b, kk2Var.a);
+        hv7Var.a(c, kk2Var.b);
+        hv7Var.a(d, kk2Var.c);
+        hv7Var.a(e, kk2Var.d);
     }
 }

@@ -1,67 +1,158 @@
 // default package
 
 import android.content.Context;
-import android.text.InputFilter;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
 import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.RadialProgressView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class k44 extends LinearLayout {
-    public final lu3 a;
+public final class k44 extends FrameLayout {
+    public final ysb a;
     public final TextView b;
-    public j44 c;
+    public final RadialProgressView c;
+    public final u69 d;
+    public boolean e;
+    public int f;
 
-    public k44(Context context, trb trbVar) {
+    public k44(Context context, ysb ysbVar) {
         super(context);
-        setOrientation(0);
-        lu3 lu3Var = new lu3(context, trbVar);
-        this.a = lu3Var;
-        lu3Var.setLines(1);
-        lu3Var.setSingleLine(true);
-        InputFilter[] inputFilterArr = {new i44(this)};
-        lu3Var.setInputType(TLObject.FLAG_14);
-        lu3Var.setFilters(inputFilterArr);
-        lu3Var.setTextSize(1, 16.0f);
-        vsb.X(lu3Var, xrb.Le, trbVar);
-        vsb.G(lu3Var, xrb.Yc, trbVar);
-        vsb.C(lu3Var, xrb.lg, trbVar);
-        int i = xrb.Me;
-        vsb.l(lu3Var, 34, i, trbVar);
-        vsb.D(lu3Var, i, trbVar);
-        vsb.l(lu3Var, 30, xrb.Ne, trbVar);
-        vsb.l(lu3Var, 36, xrb.mg, trbVar);
-        lu3Var.setBackground(null);
-        lu3Var.setHint(xd6.M0(2131753462, null));
-        lu3Var.addTextChangedListener(new b7(this, (byte) 22));
-        lu3Var.setImeOptions(6);
+        this.a = ysbVar;
+        RadialProgressView radialProgressView = new RadialProgressView(context, null);
+        addView(radialProgressView, uxe.c(-2.0f, -2));
+        this.c = radialProgressView;
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setPadding(gl.M(20.0f), 0, gl.M(20.0f), 0);
+        linearLayout.setGravity(1);
+        linearLayout.setClipChildren(false);
+        linearLayout.setClipToPadding(false);
+        linearLayout.setOrientation(1);
+        u69 u69Var = new u69(context);
+        this.d = u69Var;
+        u69Var.setScaleType(ImageView.ScaleType.FIT_XY);
+        u69Var.setImportantForAccessibility(2);
+        u69Var.setVisibility(8);
+        linearLayout.addView(u69Var, uxe.t(nr7.f2, nr7.f2, 17, 0, 0, 0, 20));
         TextView textView = new TextView(context);
         this.b = textView;
-        textView.setTextSize(1, 16.0f);
-        vsb.X(textView, xrb.j5, trbVar);
-        if (!xd6.a0) {
-            addView(textView, rwe.t(-2, -2, 16, 20, 0, 0, 0));
-            addView(lu3Var, rwe.t(-1, -2, 16, 36, 0, 20, 0));
-        } else {
-            LinearLayout.LayoutParams t = rwe.t(-1, -2, 16, 20, 0, 36, 0);
-            t.weight = 1.0f;
-            addView(lu3Var, t);
-            addView(textView, rwe.t(-2, -2, 16, 0, 0, 20, 0));
+        textView.setTextSize(1, 20.0f);
+        aub.X(textView, ctb.c7, ysbVar);
+        mm9.p(textView, 1, null, 2131747890);
+        linearLayout.addView(textView, uxe.r(-2, -2, 17));
+        addView(linearLayout, uxe.c(-2.0f, -2));
+        gl.U3(textView, false, 2.0f, true, false);
+        gl.U3(radialProgressView, false, 1.0f, true, false);
+        setOnTouchListener(new q02((byte) 9));
+    }
+
+    public final void a(int i, int i2, int i3) {
+        int i4 = i != 0 ? 0 : 8;
+        u69 u69Var = this.d;
+        u69Var.setVisibility(i4);
+        if (i != 0) {
+            u69Var.f(i, i2, i3, null);
+            u69Var.d();
         }
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hl.M(50.0f), TLObject.FLAG_30));
+    public final void b() {
+        gl.U3(this.b, false, 0.9f, true, true);
+        gl.U3(this.c, true, 1.0f, true, true);
     }
 
-    public void setAfterTextChangedListener(j44 j44Var) {
-        this.c = j44Var;
+    public final void c() {
+        gl.U3(this.b, true, 0.9f, true, true);
+        gl.U3(this.c, false, 1.0f, true, true);
     }
 
-    public void setCount(int i) {
-        this.b.setText(String.valueOf(i));
+    @Override // android.view.View
+    public final boolean hasOverlappingRendering() {
+        return false;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int measuredHeight;
+        int paddingTop;
+        this.e = true;
+        int i5 = i3 - i;
+        int i6 = i4 - i2;
+        int childCount = getChildCount();
+        for (int i7 = 0; i7 < childCount; i7++) {
+            View childAt = getChildAt(i7);
+            if (childAt.getVisibility() != 8) {
+                int measuredWidth = (i5 - childAt.getMeasuredWidth()) / 2;
+                int i8 = this.f;
+                if (i8 == 2) {
+                    measuredHeight = (gl.M(100.0f) - childAt.getMeasuredHeight()) / 2;
+                    paddingTop = getPaddingTop();
+                } else if (i8 == 1) {
+                    measuredHeight = ((i6 / 2) - childAt.getMeasuredHeight()) / 2;
+                    paddingTop = getPaddingTop();
+                } else {
+                    measuredHeight = (i6 - childAt.getMeasuredHeight()) / 2;
+                    paddingTop = getPaddingTop();
+                }
+                int i9 = paddingTop + measuredHeight;
+                childAt.layout(measuredWidth, i9, childAt.getMeasuredWidth() + measuredWidth, childAt.getMeasuredHeight() + i9);
+            }
+        }
+        this.e = false;
+    }
+
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.e) {
+            return;
+        }
+        super.requestLayout();
+    }
+
+    public void setProgressBarColor(int i) {
+        RadialProgressView radialProgressView = this.c;
+        if (yo8.A(radialProgressView)) {
+            radialProgressView.setProgressColor(i);
+        }
+    }
+
+    public void setShowAtCenter(boolean z) {
+        this.f = z ? 1 : 0;
+    }
+
+    public void setShowAtTop(boolean z) {
+        this.f = z ? 2 : 0;
+    }
+
+    public void setText(String str) {
+        this.b.setText(str);
+    }
+
+    public void setTextColor(int i) {
+        TextView textView = this.b;
+        aub.q(textView);
+        textView.setTextColor(i);
+    }
+
+    public void setTextSize(int i) {
+        this.b.setTextSize(1, i);
+    }
+
+    public void setTopImage(int i) {
+        TextView textView = this.b;
+        if (i == 0) {
+            textView.setCompoundDrawablesWithIntrinsicBounds((Drawable) null, (Drawable) null, (Drawable) null, (Drawable) null);
+            return;
+        }
+        Drawable mutate = getContext().getResources().getDrawable(i).mutate();
+        if (mutate != null) {
+            aub.x(this, mutate, ctb.c7, this.a, PorterDuff.Mode.MULTIPLY);
+        }
+        textView.setCompoundDrawablesWithIntrinsicBounds((Drawable) null, mutate, (Drawable) null, (Drawable) null);
+        textView.setCompoundDrawablePadding(gl.M(1.0f));
     }
 }

@@ -1,207 +1,115 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.ServiceConnection;
-import android.os.Build;
-import android.os.IBinder;
-import android.os.Messenger;
-import android.os.RemoteException;
+import android.graphics.PointF;
 import android.util.Log;
-import java.util.ArrayList;
-import java.util.List;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class uc9 extends hy6 implements ServiceConnection {
-    public static final /* synthetic */ int H = 0;
-    public oc9 E;
-    public boolean F;
-    public o28 G;
-    public final ComponentName r;
-    public final qc9 s;
-    public final ArrayList w;
-    public boolean x;
-    public boolean y;
+public abstract class uc9 {
+    public int a = -1;
+    public RecyclerView b;
+    public jc9 c;
+    public boolean d;
+    public boolean e;
+    public View f;
+    public final tc9 g;
+    public boolean h;
 
-    static {
-        Log.isLoggable("MediaRouteProviderProxy", 3);
+    public uc9() {
+        tc9 tc9Var = new tc9();
+        tc9Var.d = -1;
+        tc9Var.f = false;
+        tc9Var.g = 0;
+        tc9Var.a = 0;
+        tc9Var.b = 0;
+        tc9Var.c = TLObject.FLAG_31;
+        tc9Var.e = null;
+        this.g = tc9Var;
     }
 
-    public uc9(Context context, ComponentName componentName) {
-        super(context, new yj3((Object) componentName, (byte) 20));
-        this.w = new ArrayList();
-        this.r = componentName;
-        this.s = new qc9();
+    public static void b(PointF pointF) {
+        float f = pointF.x;
+        float f2 = pointF.y;
+        float sqrt = (float) Math.sqrt((f2 * f2) + (f * f));
+        pointF.x /= sqrt;
+        pointF.y /= sqrt;
     }
 
-    @Override // hy6
-    public final fy6 c(String str) {
-        if (str == null) {
-            wd6.i("initialMemberRouteId cannot be null.");
-            return null;
+    public PointF a(int i) {
+        jc9 jc9Var = this.c;
+        if (jc9Var instanceof b86) {
+            return ((b86) jc9Var).D0(i);
         }
-        ip4 ip4Var = (ip4) this.n;
-        if (ip4Var != null) {
-            List list = ip4Var.b;
-            int size = list.size();
-            for (int i = 0; i < size; i++) {
-                if (((kx6) list.get(i)).d().equals(str)) {
-                    sc9 sc9Var = new sc9(this, str);
-                    this.w.add(sc9Var);
-                    if (this.F) {
-                        sc9Var.b(this.E);
-                    }
-                    r();
-                    return sc9Var;
-                }
-            }
-        }
+        Log.w("RecyclerView", "You should override computeScrollVectorForPosition when the LayoutManager does not implement " + b86.class.getCanonicalName());
         return null;
     }
 
-    @Override // hy6
-    public final gy6 d(String str) {
-        if (str != null) {
-            return o(str, null);
+    public final void c(int i, int i2) {
+        PointF a;
+        RecyclerView recyclerView = this.b;
+        if (this.a == -1 || recyclerView == null) {
+            h();
         }
-        wd6.i("routeId cannot be null");
-        return null;
-    }
-
-    @Override // hy6
-    public final gy6 e(String str, String str2) {
-        if (str == null) {
-            wd6.i("routeId cannot be null");
-            return null;
-        }
-        if (str2 != null) {
-            return o(str, str2);
-        }
-        wd6.i("routeGroupId cannot be null");
-        return null;
-    }
-
-    @Override // hy6
-    public final void f(mx6 mx6Var) {
-        if (this.F) {
-            oc9 oc9Var = this.E;
-            int i = oc9Var.d;
-            oc9Var.d = i + 1;
-            oc9Var.b(10, i, 0, mx6Var != null ? mx6Var.a : null, null);
-        }
-        r();
-    }
-
-    public final void n() {
-        if (this.y) {
-            return;
-        }
-        Intent intent = new Intent("android.media.MediaRouteProviderService");
-        intent.setComponent(this.r);
-        try {
-            this.y = this.a.bindService(intent, this, Build.VERSION.SDK_INT >= 29 ? 4097 : 1);
-        } catch (SecurityException unused) {
-        }
-    }
-
-    public final tc9 o(String str, String str2) {
-        ip4 ip4Var = (ip4) this.n;
-        if (ip4Var == null) {
-            return null;
-        }
-        List list = ip4Var.b;
-        int size = list.size();
-        for (int i = 0; i < size; i++) {
-            if (((kx6) list.get(i)).d().equals(str)) {
-                tc9 tc9Var = new tc9(this, str, str2);
-                this.w.add(tc9Var);
-                if (this.F) {
-                    tc9Var.b(this.E);
-                }
-                r();
-                return tc9Var;
+        if (this.d && this.f == null && this.c != null && (a = a(this.a)) != null) {
+            float f = a.x;
+            if (f != 0.0f || a.y != 0.0f) {
+                recyclerView.y0((int) Math.signum(f), (int) Math.signum(a.y), null);
             }
         }
-        return null;
-    }
-
-    @Override // android.content.ServiceConnection
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        if (this.y) {
-            p();
-            Messenger messenger = iBinder != null ? new Messenger(iBinder) : null;
-            if (messenger != null) {
-                try {
-                    if (messenger.getBinder() != null) {
-                        oc9 oc9Var = new oc9(this, messenger);
-                        int i = oc9Var.d;
-                        oc9Var.d = i + 1;
-                        oc9Var.h = i;
-                        if (oc9Var.b(1, i, 4, null, null)) {
-                            try {
-                                oc9Var.a.getBinder().linkToDeath(oc9Var, 0);
-                                this.E = oc9Var;
-                                return;
-                            } catch (RemoteException unused) {
-                                oc9Var.binderDied();
-                                return;
-                            }
-                        }
-                        return;
-                    }
-                } catch (NullPointerException unused2) {
-                }
+        this.d = false;
+        View view = this.f;
+        tc9 tc9Var = this.g;
+        if (view != null) {
+            this.b.getClass();
+            if (RecyclerView.T(view) == this.a) {
+                View view2 = this.f;
+                vc9 vc9Var = recyclerView.v0;
+                g(view2, tc9Var);
+                tc9Var.a(recyclerView);
+                h();
+            } else {
+                Log.e("RecyclerView", "Passed over target position while smooth scrolling.");
+                this.f = null;
             }
-            Log.e("MediaRouteProviderProxy", this + ": Service returned invalid messenger binder");
         }
-    }
-
-    @Override // android.content.ServiceConnection
-    public final void onServiceDisconnected(ComponentName componentName) {
-        p();
-    }
-
-    public final void p() {
-        if (this.E != null) {
-            g(null);
-            this.F = false;
-            ArrayList arrayList = this.w;
-            int size = arrayList.size();
-            for (int i = 0; i < size; i++) {
-                ((pc9) arrayList.get(i)).c();
-            }
-            oc9 oc9Var = this.E;
-            oc9Var.b(2, 0, 0, null, null);
-            oc9Var.b.b.clear();
-            oc9Var.a.getBinder().unlinkToDeath(oc9Var, 0);
-            oc9Var.r.s.post(new nc9(oc9Var, (byte) 0));
-            this.E = null;
-        }
-    }
-
-    public final void q() {
-        if (this.y) {
-            this.y = false;
-            p();
-            try {
-                this.a.unbindService(this);
-            } catch (IllegalArgumentException e) {
-                Log.e("MediaRouteProviderProxy", this + ": unbindService failed", e);
+        if (this.e) {
+            vc9 vc9Var2 = recyclerView.v0;
+            d(i, i2, tc9Var);
+            boolean z = tc9Var.d >= 0;
+            tc9Var.a(recyclerView);
+            if (z && this.e) {
+                this.d = true;
+                recyclerView.s0.a();
             }
         }
     }
 
-    public final void r() {
-        if (!this.x || (((mx6) this.h) == null && this.w.isEmpty())) {
-            q();
-        } else {
-            n();
+    public abstract void d(int i, int i2, tc9 tc9Var);
+
+    public abstract void f();
+
+    public abstract void g(View view, tc9 tc9Var);
+
+    public final void h() {
+        if (this.e) {
+            this.e = false;
+            f();
+            this.b.v0.a = -1;
+            this.f = null;
+            this.a = -1;
+            this.d = false;
+            jc9 jc9Var = this.c;
+            if (jc9Var.e == this) {
+                jc9Var.e = null;
+            }
+            this.c = null;
+            this.b = null;
         }
     }
 
-    public final String toString() {
-        return "Service connection " + this.r.flattenToShortString();
+    public void e() {
     }
 }

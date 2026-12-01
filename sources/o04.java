@@ -1,57 +1,40 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.widget.FrameLayout;
+import android.graphics.Rect;
+import android.text.method.TransformationMethod;
+import android.view.View;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class o04 extends FrameLayout {
-    public final Paint a;
-    public final /* synthetic */ a34 b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class o04 implements TransformationMethod {
+    public final TransformationMethod a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public o04(a34 a34Var, Context context) {
-        super(context);
-        this.b = a34Var;
-        this.a = new Paint();
+    public o04(TransformationMethod transformationMethod) {
+        this.a = transformationMethod;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        a34 a34Var = this.b;
-        n04 n04Var = a34Var.C0;
-        float M = hl.M(50.0f) * a34Var.u1.o();
-        if (M > getMeasuredHeight()) {
-            return;
+    @Override // android.text.method.TransformationMethod
+    public final CharSequence getTransformation(CharSequence charSequence, View view) {
+        if (view.isInEditMode()) {
+            return charSequence;
         }
-        canvas.save();
-        if (M != 0.0f) {
-            canvas.clipRect(0.0f, M, getMeasuredWidth(), getMeasuredHeight());
+        TransformationMethod transformationMethod = this.a;
+        if (transformationMethod != null) {
+            charSequence = transformationMethod.getTransformation(charSequence, view);
         }
-        int x = a34Var.x(xrb.zf);
-        Paint paint = this.a;
-        paint.setColor(x);
-        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), n04Var.getExpandedOffset() + hl.M(36.0f), paint);
-        super.dispatchDraw(canvas);
-        if (n04Var.s != null) {
-            canvas.save();
-            float f = n04Var.d0 - n04Var.e0;
-            float f2 = n04Var.w;
-            if (f2 > 0.0f) {
-                f = ((n04Var.s.getX() - n04Var.getScrollX()) * n04Var.w) + ((1.0f - f2) * f);
-            }
-            canvas.translate(f, 0.0f);
-            n04Var.s.draw(canvas);
-            canvas.restore();
+        if (charSequence == null || qy3.a().b() != 1) {
+            return charSequence;
         }
-        canvas.restore();
+        qy3 a = qy3.a();
+        a.getClass();
+        return a.e(0, charSequence.length(), charSequence);
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.b.Z();
+    @Override // android.text.method.TransformationMethod
+    public final void onFocusChanged(View view, CharSequence charSequence, boolean z, int i, Rect rect) {
+        TransformationMethod transformationMethod = this.a;
+        if (transformationMethod != null) {
+            transformationMethod.onFocusChanged(view, charSequence, z, i, rect);
+        }
     }
 }

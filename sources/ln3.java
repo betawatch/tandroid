@@ -1,34 +1,126 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import android.util.Log;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Dictation.DictationAsr;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ln3 implements Runnable {
     public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ ngc c;
+    public final /* synthetic */ float[] b;
+    public final /* synthetic */ vn3 c;
+    public final /* synthetic */ v7c d;
+    public final /* synthetic */ boolean[] e;
 
-    public /* synthetic */ ln3(ngc ngcVar, String str) {
-        this.c = ngcVar;
-        this.b = str;
+    public /* synthetic */ ln3(float[] fArr, vn3 vn3Var, v7c v7cVar, boolean[] zArr) {
+        this.b = fArr;
+        this.c = vn3Var;
+        this.d = v7cVar;
+        this.e = zArr;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        ngc ngcVar = this.c;
-        String str = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                ngcVar.a(str);
+                final boolean[] zArr = this.e;
+                final vn3 vn3Var = this.c;
+                final v7c v7cVar = this.d;
+                final float[] fArr = this.b;
+                tn3[] tn3VarArr = DictationAsr.a;
+                if (!zArr[0]) {
+                    if (vn3Var != null) {
+                        tn3 tn3Var = (tn3) vn3Var.b;
+                        final Runnable[] runnableArr = {null};
+                        if (!DictationAsr.B(tn3Var) && !DictationAsr.z(tn3Var) && !DictationAsr.Q(tn3Var)) {
+                            jc7 jc7Var = new jc7(runnableArr, zArr, vn3Var, v7cVar, io3.t(vn3Var.u()), new long[2]);
+                            runnableArr[0] = jc7Var;
+                            DictationAsr.i(jc7Var);
+                        }
+                        DictationAsr.l0(tn3Var, false, new un3() { // from class: nn3
+                            @Override // un3
+                            public final void a(boolean z) {
+                                Runnable[] runnableArr2 = runnableArr;
+                                v7c v7cVar2 = v7cVar;
+                                boolean[] zArr2 = zArr;
+                                vn3 vn3Var2 = vn3Var;
+                                float[] fArr2 = fArr;
+                                tn3[] tn3VarArr2 = DictationAsr.a;
+                                Runnable runnable = runnableArr2[0];
+                                if (runnable != null) {
+                                    DictationAsr.W(runnable);
+                                    runnableArr2[0] = null;
+                                    v7cVar2.b(false, null, 0L, 0L);
+                                }
+                                if (zArr2[0]) {
+                                    return;
+                                }
+                                if (z) {
+                                    new Thread(new ln3(fArr2, vn3Var2, v7cVar2, zArr2), "DictationAsrFile").start();
+                                    return;
+                                }
+                                if (!DictationAsr.Q((tn3) vn3Var2.b)) {
+                                    v7cVar2.a(null, null, true);
+                                    return;
+                                }
+                                HashMap hashMap = x7c.U;
+                                Integer num = v7cVar2.a;
+                                hashMap.remove(num);
+                                x7c.T.remove(num);
+                                x7c.s(v7cVar2.b);
+                            }
+                        });
+                        break;
+                    } else {
+                        a87 a87Var = v7cVar.b;
+                        Integer valueOf = Integer.valueOf(x7c.v(a87Var));
+                        int i = a87Var.K1;
+                        x7c.q(valueOf);
+                        x7c.T.remove(valueOf);
+                        x7c.U.remove(valueOf);
+                        HashMap hashMap = x7c.Q;
+                        if (hashMap != null) {
+                            hashMap.remove(valueOf);
+                        }
+                        if (r11.a) {
+                            ae4.b("local transcription of msg_id=" + a87Var.e1() + ": unknown language, no words");
+                        }
+                        TLRPC.Message message = a87Var.k;
+                        message.voiceTranscription = "";
+                        message.voiceTranscriptionWords = null;
+                        message.voiceTranscriptionLocal = true;
+                        message.voiceTranscriptionFinal = true;
+                        message.voiceTranscriptionOpen = true;
+                        message.voiceTranscriptionId = 0L;
+                        x7c.u(a87Var);
+                        nr7 f = nr7.f(i);
+                        Boolean bool = Boolean.TRUE;
+                        f.k(nr7.A1, a87Var, null, null, bool, bool);
+                        break;
+                    }
+                }
                 break;
             default:
-                hl.d3(new c39(ngcVar, g29.c(str, hl.M(240.0f), d54.c, 0.75f, null), (byte) 5));
-                break;
+                float[] fArr2 = this.b;
+                vn3 vn3Var2 = this.c;
+                v7c v7cVar2 = this.d;
+                boolean[] zArr2 = this.e;
+                try {
+                    DictationAsr.g0(fArr2, vn3Var2, v7cVar2, zArr2);
+                    break;
+                } catch (Throwable th) {
+                    Log.e("Dictation", "tinyasr: transcription failed", th);
+                    gl.d3(new kn3(zArr2, v7cVar2, (byte) 1));
+                }
         }
     }
 
-    public /* synthetic */ ln3(String str, ngc ngcVar) {
-        this.b = str;
-        this.c = ngcVar;
+    public /* synthetic */ ln3(boolean[] zArr, vn3 vn3Var, v7c v7cVar, float[] fArr) {
+        this.e = zArr;
+        this.c = vn3Var;
+        this.d = v7cVar;
+        this.b = fArr;
     }
 }

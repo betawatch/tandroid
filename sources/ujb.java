@@ -1,35 +1,13 @@
 // default package
 
-import org.webrtc.SurfaceTextureHelper;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public interface ujb {
+    void B(byte[] bArr, int i, int i2, tjb tjbVar, ru2 ru2Var);
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ujb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ SurfaceTextureHelper b;
+    int L();
 
-    public /* synthetic */ ujb(SurfaceTextureHelper surfaceTextureHelper, byte b) {
-        this.a = b;
-        this.b = surfaceTextureHelper;
-    }
+    void reset();
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        SurfaceTextureHelper surfaceTextureHelper = this.b;
-        switch (b) {
-            case 0:
-                surfaceTextureHelper.lambda$stopListening$1();
-                break;
-            case 1:
-                surfaceTextureHelper.lambda$dispose$6();
-                break;
-            case 2:
-                surfaceTextureHelper.lambda$returnTextureFrame$5();
-                break;
-            default:
-                surfaceTextureHelper.lambda$forceFrame$3();
-                break;
-        }
-    }
+    kjb s(int i, int i2, byte[] bArr);
 }

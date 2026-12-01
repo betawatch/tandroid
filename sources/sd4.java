@@ -1,35 +1,21 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class sd4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zd4 b;
-    public final /* synthetic */ TLRPC.TL_messages_sendMedia c;
-    public final /* synthetic */ Object[] d;
+public final class sd4 {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ vd4 d;
 
-    public /* synthetic */ sd4(zd4 zd4Var, TLRPC.TL_messages_sendMedia tL_messages_sendMedia, Object[] objArr, byte b) {
-        this.a = b;
-        this.b = zd4Var;
-        this.c = tL_messages_sendMedia;
-        this.d = objArr;
+    public sd4(vd4 vd4Var, boolean z, String str, boolean z2) {
+        this.d = vd4Var;
+        this.a = z;
+        this.b = str;
+        this.c = z2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Object[] objArr = this.d;
-        zd4 zd4Var = this.b;
-        switch (b) {
-            case 0:
-                zd4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (vaa) objArr[4], ((Boolean) objArr[5]).booleanValue());
-                break;
-            default:
-                zd4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (vaa) objArr[4], ((Boolean) objArr[5]).booleanValue());
-                break;
-        }
+    public final void a() {
+        vd4.K.c(new pa1(this, this.a, this.b, this.c, (byte) 2));
     }
 }

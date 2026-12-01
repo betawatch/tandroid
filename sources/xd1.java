@@ -1,409 +1,67 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.os.RemoteException;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class xd1 extends fe1 {
-    public final byte i;
-    public final boolean j;
-    public final boolean k;
-    public List o;
-    public List p;
-    public byte q;
-    public byte r;
-    public boolean s;
-    public boolean t;
-    public byte u;
-    public byte v;
-    public boolean x;
-    public long y;
-    public static final int[] z = {11, 1, 3, 12, 14, 5, 7, 9};
-    public static final int[] A = {0, 4, 8, 12, 16, 20, 24, 28};
-    public static final int[] B = {-1, -16711936, -16776961, -16711681, -65536, -256, -65281};
-    public static final int[] C = {32, 33, 34, 35, 36, 37, 38, 39, 40, 41, lq7.B3, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, lq7.I3, 93, lq7.L3, lq7.R3, lq7.Y3, 97, 98, 99, 100, 101, lq7.m1, lq7.n1, lq7.o1, lq7.p1, lq7.q1, lq7.r1, lq7.s1, lq7.t1, lq7.u1, lq7.v1, lq7.w1, lq7.x1, lq7.y1, lq7.z1, lq7.A1, lq7.B1, lq7.C1, lq7.D1, lq7.E1, 121, lq7.F1, lq7.G3, lq7.V3, lq7.m3, lq7.P3, 9632};
-    public static final int[] D = {lq7.D2, lq7.F2, lq7.S2, lq7.U2, 8482, lq7.r2, lq7.s2, 9834, lq7.A3, 32, lq7.H3, lq7.C3, lq7.J3, lq7.M3, lq7.S3, lq7.Z3};
-    public static final int[] E = {lq7.W2, lq7.e3, lq7.n3, lq7.u3, lq7.w3, lq7.a4, 8216, lq7.q2, 42, 39, 8212, lq7.y2, 8480, 8226, 8220, 8221, lq7.V2, lq7.X2, lq7.c3, lq7.d3, lq7.f3, 203, lq7.K3, lq7.j3, lq7.k3, lq7.N3, lq7.o3, lq7.t3, lq7.X3, lq7.v3, lq7.A2, lq7.Q2};
-    public static final int[] F = {lq7.Y2, lq7.D3, lq7.i3, lq7.h3, TLRPC.LAYER, 210, lq7.Q3, lq7.p3, lq7.T3, lq7.G1, lq7.I1, 92, 94, 95, lq7.H1, lq7.J1, lq7.Z2, lq7.E3, lq7.q3, lq7.U3, lq7.z3, lq7.u2, lq7.t2, 9474, lq7.a3, 229, lq7.s3, lq7.W3, 9484, 9488, 9492, 9496};
-    public static final boolean[] G = {false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false};
-    public final i18 h = new i18();
-    public final ArrayList m = new ArrayList();
-    public wd1 n = new wd1(0, 4);
-    public int w = 0;
-    public final long l = 16000000;
+public final class xd1 extends c4 {
+    public final String a;
+    public final String b;
+    public final nld c;
+    public final ts7 d;
+    public final boolean e;
+    public final boolean f;
+    public static final ph6 h = new ph6("CastMediaOptions", null);
+    public static final Parcelable.Creator<xd1> CREATOR = new kbd((byte) 28);
 
-    public xd1(String str, int i) {
-        this.i = "application/x-mp4-cea-608".equals(str) ? (byte) 2 : (byte) 3;
-        if (i == 1) {
-            this.k = false;
-            this.j = false;
-        } else if (i == 2) {
-            this.k = true;
-            this.j = false;
-        } else if (i == 3) {
-            this.k = false;
-            this.j = true;
-        } else if (i != 4) {
-            xjd.f("Cea608Decoder", "Invalid channel. Defaulting to CC1.");
-            this.k = false;
-            this.j = false;
+    public xd1(String str, String str2, IBinder iBinder, ts7 ts7Var, boolean z, boolean z2) {
+        nld nldVar;
+        this.a = str;
+        this.b = str2;
+        if (iBinder == null) {
+            nldVar = null;
         } else {
-            this.k = true;
-            this.j = true;
+            IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cast.framework.media.IImagePicker");
+            nldVar = queryLocalInterface instanceof nld ? (nld) queryLocalInterface : new nld(iBinder, "com.google.android.gms.cast.framework.media.IImagePicker", (byte) 3);
         }
-        l(0);
-        k();
-        this.x = true;
-        this.y = -9223372036854775807L;
+        this.c = nldVar;
+        this.d = ts7Var;
+        this.e = z;
+        this.f = z2;
     }
 
-    @Override // fe1
-    public final o15 f() {
-        List list = this.o;
-        this.p = list;
-        list.getClass();
-        return new o15(list);
-    }
-
-    @Override // fe1, z93
-    public final void flush() {
-        super.flush();
-        this.o = null;
-        this.p = null;
-        l(0);
-        this.r = (byte) 4;
-        this.n.h = (byte) 4;
-        k();
-        this.s = false;
-        this.t = false;
-        this.u = (byte) 0;
-        this.v = (byte) 0;
-        this.w = 0;
-        this.x = true;
-        this.y = -9223372036854775807L;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:160:0x007b A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:37:0x0082 A[SYNTHETIC] */
-    @Override // fe1
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void g(de1 de1Var) {
-        boolean z2;
-        ByteBuffer byteBuffer = de1Var.c;
-        byteBuffer.getClass();
-        byte[] array = byteBuffer.array();
-        int limit = byteBuffer.limit();
-        i18 i18Var = this.h;
-        i18Var.L(limit, array);
-        boolean z3 = false;
-        while (true) {
-            int a = i18Var.a();
-            byte b = this.i;
-            if (a < b) {
-                if (z3) {
-                    byte b2 = this.q;
-                    if (b2 == 1 || b2 == 3) {
-                        this.o = j();
-                        this.y = this.e;
-                        return;
-                    }
-                    return;
+    public final void b() {
+        nld nldVar = this.c;
+        if (nldVar != null) {
+            try {
+                Parcel T = nldVar.T(nldVar.R(), 2);
+                bo5 T2 = iv7.T(T.readStrongBinder());
+                T.recycle();
+                if (iv7.U(T2) != null) {
+                    throw new ClassCastException();
                 }
-                return;
-            }
-            int A2 = b == 2 ? -4 : i18Var.A();
-            int A3 = i18Var.A();
-            int A4 = i18Var.A();
-            if ((A2 & 2) == 0 && (A2 & 1) == this.j) {
-                byte b3 = (byte) (A3 & lq7.K1);
-                byte b4 = (byte) (A4 & lq7.K1);
-                if (b3 != 0 || b4 != 0) {
-                    boolean z4 = this.s;
-                    if ((A2 & 4) == 4) {
-                        boolean[] zArr = G;
-                        if (zArr[A3] && zArr[A4]) {
-                            z2 = true;
-                            this.s = z2;
-                            if (z2 || (b3 & 240) != 16) {
-                                this.t = false;
-                            } else if (this.t && this.u == b3 && this.v == b4) {
-                                this.t = false;
-                            } else {
-                                this.t = true;
-                                this.u = b3;
-                                this.v = b4;
-                            }
-                            if (!z2) {
-                                if (1 <= b3 && b3 <= 15) {
-                                    this.x = false;
-                                } else if ((b3 & 246) == 20) {
-                                    if (b4 != 32 && b4 != 47) {
-                                        switch (b4) {
-                                            default:
-                                                switch (b4) {
-                                                    case 42:
-                                                    case 43:
-                                                        this.x = false;
-                                                        break;
-                                                }
-                                            case 37:
-                                            case 38:
-                                            case 39:
-                                                this.x = true;
-                                                break;
-                                        }
-                                    }
-                                    this.x = true;
-                                }
-                                if (this.x) {
-                                    int i = b3 & 224;
-                                    if (i == 0) {
-                                        this.w = (b3 >> 3) & 1;
-                                    }
-                                    if (this.w == this.k) {
-                                        if (i == 0) {
-                                            int i2 = b3 & 247;
-                                            if (i2 == 17 && (b4 & 240) == 48) {
-                                                this.n.a((char) D[b4 & 15]);
-                                            } else {
-                                                int i3 = b3 & 246;
-                                                if (i3 == 18 && (b4 & 224) == 32) {
-                                                    this.n.b();
-                                                    int i4 = b4 & 31;
-                                                    this.n.a((char) ((b3 & 1) == 0 ? E[i4] : F[i4]));
-                                                } else if (i2 == 17 && (b4 & 240) == 32) {
-                                                    this.n.a(' ');
-                                                    boolean z5 = (b4 & 1) == 1;
-                                                    wd1 wd1Var = this.n;
-                                                    wd1Var.a.add(new vd1((b4 >> 1) & 7, wd1Var.c.length(), z5));
-                                                } else if ((b3 & 240) == 16 && (b4 & 192) == 64) {
-                                                    int i5 = z[b3 & 7];
-                                                    if ((b4 & 32) != 0) {
-                                                        i5++;
-                                                    }
-                                                    wd1 wd1Var2 = this.n;
-                                                    if (i5 != wd1Var2.d) {
-                                                        if (this.q != 1 && !wd1Var2.e()) {
-                                                            wd1 wd1Var3 = new wd1(this.q, this.r);
-                                                            this.n = wd1Var3;
-                                                            this.m.add(wd1Var3);
-                                                        }
-                                                        wd1Var2 = this.n;
-                                                        wd1Var2.d = i5;
-                                                    }
-                                                    boolean z6 = (b4 & 16) == 16;
-                                                    boolean z7 = (b4 & 1) == 1;
-                                                    int i6 = (b4 >> 1) & 7;
-                                                    wd1Var2.a.add(new vd1(z6 ? 8 : i6, wd1Var2.c.length(), z7));
-                                                    if (z6) {
-                                                        this.n.e = A[i6];
-                                                    }
-                                                } else if (i2 == 23 && b4 >= 33 && b4 <= 35) {
-                                                    this.n.f = b4 - 32;
-                                                } else if (i3 == 20 && (b4 & 240) == 32) {
-                                                    if (b4 == 32) {
-                                                        l(2);
-                                                    } else if (b4 != 41) {
-                                                        switch (b4) {
-                                                            case 37:
-                                                                l(1);
-                                                                this.r = (byte) 2;
-                                                                this.n.h = (byte) 2;
-                                                                break;
-                                                            case 38:
-                                                                l(1);
-                                                                this.r = (byte) 3;
-                                                                this.n.h = (byte) 3;
-                                                                break;
-                                                            case 39:
-                                                                l(1);
-                                                                this.r = (byte) 4;
-                                                                this.n.h = (byte) 4;
-                                                                break;
-                                                            default:
-                                                                byte b5 = this.q;
-                                                                if (b5 != 0) {
-                                                                    if (b4 == 33) {
-                                                                        this.n.b();
-                                                                        break;
-                                                                    } else {
-                                                                        switch (b4) {
-                                                                            case 44:
-                                                                                this.o = Collections.EMPTY_LIST;
-                                                                                if (b5 == 1 || b5 == 3) {
-                                                                                    k();
-                                                                                    break;
-                                                                                }
-                                                                            case 45:
-                                                                                if (b5 == 1 && !this.n.e()) {
-                                                                                    wd1 wd1Var4 = this.n;
-                                                                                    ArrayList arrayList = wd1Var4.b;
-                                                                                    arrayList.add(wd1Var4.d());
-                                                                                    wd1Var4.c.setLength(0);
-                                                                                    wd1Var4.a.clear();
-                                                                                    int min = Math.min((int) wd1Var4.h, wd1Var4.d);
-                                                                                    while (arrayList.size() >= min) {
-                                                                                        arrayList.remove(0);
-                                                                                    }
-                                                                                    break;
-                                                                                }
-                                                                                break;
-                                                                            case 46:
-                                                                                k();
-                                                                                break;
-                                                                            case 47:
-                                                                                this.o = j();
-                                                                                k();
-                                                                                break;
-                                                                        }
-                                                                    }
-                                                                }
-                                                                break;
-                                                        }
-                                                    } else {
-                                                        l(3);
-                                                    }
-                                                }
-                                            }
-                                        } else {
-                                            wd1 wd1Var5 = this.n;
-                                            int[] iArr = C;
-                                            wd1Var5.a((char) iArr[(b3 & Byte.MAX_VALUE) - 32]);
-                                            if ((b4 & 224) != 0) {
-                                                this.n.a((char) iArr[(b4 & Byte.MAX_VALUE) - 32]);
-                                            }
-                                        }
-                                        z3 = true;
-                                    }
-                                }
-                            } else if (z4) {
-                                k();
-                                z3 = true;
-                            }
-                        }
-                    }
-                    z2 = false;
-                    this.s = z2;
-                    if (z2) {
-                    }
-                    this.t = false;
-                    if (!z2) {
-                    }
-                }
+            } catch (RemoteException e) {
+                h.a(e, "Unable to call %s on %s.", "getWrappedClientObject", nld.class.getSimpleName());
             }
         }
     }
 
-    @Override // z93
-    public final String getName() {
-        return "Cea608Decoder";
-    }
-
-    @Override // fe1, z93
-    /* renamed from: h */
-    public final mib c() {
-        mib mibVar;
-        mib c = super.c();
-        if (c != null) {
-            return c;
-        }
-        long j = this.l;
-        if (j == -9223372036854775807L) {
-            return null;
-        }
-        long j2 = this.y;
-        if (j2 == -9223372036854775807L || this.e - j2 < j || (mibVar = (mib) this.b.pollFirst()) == null) {
-            return null;
-        }
-        this.o = Collections.EMPTY_LIST;
-        this.y = -9223372036854775807L;
-        o15 f = f();
-        long j3 = this.e;
-        mibVar.timeUs = j3;
-        mibVar.a = f;
-        mibVar.b = j3;
-        return mibVar;
-    }
-
-    @Override // fe1
-    public final boolean i() {
-        return this.o != this.p;
-    }
-
-    public final ArrayList j() {
-        ArrayList arrayList = this.m;
-        int size = arrayList.size();
-        ArrayList arrayList2 = new ArrayList(size);
-        int i = 2;
-        for (int i2 = 0; i2 < size; i2++) {
-            x43 c = ((wd1) arrayList.get(i2)).c(TLObject.FLAG_31);
-            arrayList2.add(c);
-            if (c != null) {
-                i = Math.min(i, c.i);
-            }
-        }
-        ArrayList arrayList3 = new ArrayList(size);
-        for (int i3 = 0; i3 < size; i3++) {
-            x43 x43Var = (x43) arrayList2.get(i3);
-            if (x43Var != null) {
-                if (x43Var.i != i) {
-                    x43Var = ((wd1) arrayList.get(i3)).c(i);
-                    x43Var.getClass();
-                }
-                arrayList3.add(x43Var);
-            }
-        }
-        return arrayList3;
-    }
-
-    public final void k() {
-        wd1 wd1Var = this.n;
-        wd1Var.g = this.q;
-        wd1Var.a.clear();
-        wd1Var.b.clear();
-        wd1Var.c.setLength(0);
-        wd1Var.d = 15;
-        wd1Var.e = 0;
-        wd1Var.f = 0;
-        ArrayList arrayList = this.m;
-        arrayList.clear();
-        arrayList.add(this.n);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void l(int i) {
-        byte b = this.q;
-        if (b == i) {
-            return;
-        }
-        this.q = i;
-        if (i != 3) {
-            k();
-            if (b == 3 || i == 1 || i == 0) {
-                this.o = Collections.EMPTY_LIST;
-                return;
-            }
-            return;
-        }
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.m;
-            if (i2 >= arrayList.size()) {
-                return;
-            }
-            ((wd1) arrayList.get(i2)).g = i;
-            i2++;
-        }
-    }
-
-    @Override // fe1, z93
-    public final void release() {
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        x3f.l(parcel, 2, this.a);
+        x3f.l(parcel, 3, this.b);
+        nld nldVar = this.c;
+        x3f.f(parcel, 4, nldVar == null ? null : nldVar.b);
+        x3f.k(parcel, 5, this.d, i);
+        x3f.q(parcel, 6, 4);
+        parcel.writeInt(this.e ? 1 : 0);
+        x3f.q(parcel, 7, 4);
+        parcel.writeInt(this.f ? 1 : 0);
+        x3f.s(parcel, r);
     }
 }

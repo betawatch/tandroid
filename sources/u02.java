@@ -1,128 +1,259 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.TextUtils;
-import android.view.ActionMode;
-import android.view.Menu;
-import android.view.MotionEvent;
+import android.content.ContentValues;
+import android.database.sqlite.SQLiteDatabase;
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
+import android.os.Bundle;
+import android.os.SystemClock;
+import android.util.Pair;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ResultCallback;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import org.telegram.ui.Components.FragmentContextView;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class u02 extends vu3 {
-    public boolean W;
-    public int a0;
-    public int b0;
-    public ValueAnimator c0;
-    public final /* synthetic */ s12 d0;
+public final /* synthetic */ class u02 implements gj, ed, gn3, oq5, xf6, t27, uw9, ti7, mf5, ni7, l83 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ Object c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public u02(s12 s12Var, Context context, f12 f12Var, trb trbVar) {
-        super(context, f12Var, null, 1, true, trbVar);
-        this.d0 = s12Var;
+    public /* synthetic */ u02(long j, db0 db0Var) {
+        this.a = (byte) 10;
+        this.b = j;
+        this.c = db0Var;
     }
 
-    @Override // vu3
-    public final void c(float f) {
-        s12 s12Var = this.d0;
-        s12Var.d4 = f;
-        p02 p02Var = s12Var.A2;
-        p02Var.setTranslationY(f);
-        p02Var.invalidate();
-        s12Var.O0();
-        s12Var.I1(s12Var.v2, 0);
+    @Override // oq5
+    public final void B0(int i, Drawable drawable) {
+        byte b = this.a;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.W) {
-            lu3 editText = this.d0.B2.getEditText();
-            editText.setOffsetY(editText.getOffsetY() - ((this.b0 - editText.getScrollY()) + (this.a0 - editText.getMeasuredHeight())));
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(editText.getOffsetY(), 0.0f);
-            ofFloat.addUpdateListener(new lk(this, editText, (byte) 7));
-            ValueAnimator valueAnimator = this.c0;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-            }
-            this.c0 = ofFloat;
-            ofFloat.setDuration(200L);
-            ofFloat.setInterpolator(v43.f);
-            ofFloat.start();
-            this.W = false;
+    @Override // oq5
+    public final void L(ImageReceiver imageReceiver) {
+        byte b = this.a;
+    }
+
+    @Override // ti7
+    public final void a(String str) {
+        teb tebVar = (teb) this.c;
+        fg7.s1(tebVar.a0.a).O1().q(this.b, str, new keb(tebVar, (byte) 2));
+    }
+
+    @Override // uw9
+    public final Object apply(Object obj) {
+        db0 db0Var = (db0) this.c;
+        SQLiteDatabase sQLiteDatabase = (SQLiteDatabase) obj;
+        ContentValues contentValues = new ContentValues();
+        contentValues.put("next_request_ms", Long.valueOf(this.b));
+        String str = db0Var.a;
+        gr8 gr8Var = db0Var.c;
+        if (sQLiteDatabase.update("transport_contexts", contentValues, "backend_name = ? and priority = ?", new String[]{str, String.valueOf(hr8.a(gr8Var))}) < 1) {
+            contentValues.put("backend_name", str);
+            contentValues.put("priority", Integer.valueOf(hr8.a(gr8Var)));
+            sQLiteDatabase.insert("transport_contexts", null, contentValues);
         }
-        super.dispatchDraw(canvas);
+        return null;
     }
 
-    @Override // vu3
-    public final void e() {
-        super/*nx0*/.dismiss();
-    }
-
-    @Override // vu3
-    public final void f() {
-        super.f();
-        a34 emojiView = getEmojiView();
-        if (emojiView != null) {
-            emojiView.x0 = false;
-            emojiView.x2 = false;
-            emojiView.setShouldDrawBackground(false);
-            emojiView.setBottomInset(hl.n);
+    @Override // xf6
+    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
+            case 6:
+                float[] fArr = FragmentContextView.W0;
+                nca.B(((og6) obj).h.K1).q0(lca.d(messageMedia, this.b, null, null, null, null, true, 0));
+                break;
+            default:
+                String str = LaunchActivity.C1;
+                nca.B(((int[]) obj)[0]).q0(lca.d(messageMedia, this.b, null, null, null, null, true, 0));
+                break;
         }
     }
 
-    @Override // vu3
-    public final void i(ActionMode actionMode, Menu menu) {
-        e eVar = this.d0.Z1;
-        if (eVar instanceof cv1) {
-            cv1.D6(menu, ((cv1) eVar).h, true, true, true, true);
+    @Override // oq5
+    public final void b0(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        switch (this.a) {
+            case 4:
+                t01 t01Var = (t01) this.c;
+                long j = this.b;
+                mq5 p = imageReceiver.p();
+                if (z && p != null) {
+                    Bitmap bitmap = p.c;
+                    if (bitmap == null) {
+                        Drawable drawable = p.d;
+                        if (drawable instanceof BitmapDrawable) {
+                            bitmap = ((BitmapDrawable) drawable).getBitmap();
+                        }
+                    }
+                    t01Var.onComplete(new Pair(Long.valueOf(j), bitmap));
+                    break;
+                }
+                break;
+            default:
+                ResultCallback resultCallback = (ResultCallback) this.c;
+                long j2 = this.b;
+                mq5 p2 = imageReceiver.p();
+                if (z && p2 != null && !p2.c.isRecycled()) {
+                    Bitmap bitmap2 = p2.c;
+                    if (bitmap2 == null) {
+                        Drawable drawable2 = p2.d;
+                        if (drawable2 instanceof BitmapDrawable) {
+                            bitmap2 = ((BitmapDrawable) drawable2).getBitmap();
+                        }
+                    }
+                    if (bitmap2 == null) {
+                        if (resultCallback != null) {
+                            resultCallback.onComplete(null);
+                            break;
+                        }
+                    } else {
+                        if (resultCallback != null) {
+                            resultCallback.onComplete(new Pair(Long.valueOf(j2), bitmap2));
+                        }
+                        Utilities.e.c(new zf2(j2, bitmap2, (byte) 1));
+                        break;
+                    }
+                }
+                break;
         }
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        s12 s12Var = this.d0;
-        u02 u02Var = s12Var.B2;
-        if (!s12Var.r3) {
-            if (motionEvent.getX() <= u02Var.getEditText().getLeft() || motionEvent.getX() >= u02Var.getEditText().getRight() || motionEvent.getY() <= u02Var.getEditText().getTop() || motionEvent.getY() >= u02Var.getEditText().getBottom()) {
-                s12Var.d1(u02Var.getEditText(), false);
-            } else {
-                s12Var.d1(u02Var.getEditText(), true);
-            }
+    @Override // gn3
+    public final void c(TLRPC.TL_error tL_error, String str) {
+        shc shcVar = (shc) this.c;
+        if (str == null) {
+            io3.K(tL_error);
         }
-        return super.onInterceptTouchEvent(motionEvent);
+        gl.e3(new eo3(shcVar, str), Math.max(0L, (this.b + 1200) - SystemClock.uptimeMillis()));
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.d0.F1();
+    @Override // l83
+    public final n83 createDataSource() {
+        return new kkc(((okc) this.c).h.createDataSource(), this.b);
     }
 
-    @Override // vu3
-    public final void q(int i, int i2) {
-        s12 s12Var = this.d0;
-        p02 p02Var = s12Var.A2;
-        boolean z = false;
-        if (TextUtils.isEmpty(getEditText().getText())) {
-            getEditText().animate().cancel();
-            getEditText().setOffsetY(0.0f);
-            this.W = false;
+    @Override // mf5
+    public final void g(int i, ArrayList arrayList) {
+        h4c h4cVar = (h4c) this.c;
+        e eVar = h4cVar.b;
+        int size = arrayList.size();
+        int[] iArr = new int[1];
+        TLRPC.TL_messages_invitedUsers tL_messages_invitedUsers = new TLRPC.TL_messages_invitedUsers();
+        tL_messages_invitedUsers.updates = new TLRPC.TL_updates();
+        int i2 = 0;
+        while (i2 < size) {
+            TLRPC.User user = (TLRPC.User) arrayList.get(i2);
+            fg7 messagesController = eVar.getMessagesController();
+            jc jcVar = new jc((byte) 10);
+            long j = this.b;
+            messagesController.j(j, user, i, null, eVar, false, jcVar, null, new rg1(h4cVar, tL_messages_invitedUsers, iArr, size, arrayList, j), false);
+            i2++;
+            size = size;
+            iArr = iArr;
+            tL_messages_invitedUsers = tL_messages_invitedUsers;
+        }
+    }
+
+    @Override // ni7
+    public final void i(boolean z) {
+        ov1 ov1Var = ((o6c) this.c).s;
+        if (yo8.A(ov1Var)) {
+            ov1Var.Ga(this.b, false);
+        }
+    }
+
+    @Override // t27
+    public final Object n(c17 c17Var, b07 b07Var, int i) {
+        try {
+            return c17Var.o(b07Var, pr5.u(jw6.a(b07Var.c, (Bundle) this.c)), 0, this.b);
+        } catch (RuntimeException e) {
+            ald.g("MediaSessionStub", "Ignoring malformed Bundle for MediaItem", e);
+            return ete.b(e);
+        }
+    }
+
+    @Override // ed
+    public final void r(hd hdVar, int i) {
+        byte b = this.a;
+        long j = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 1:
+                b2a b2aVar = ((yk3) obj).D0.e0;
+                xm3 xm3Var = (xm3) b2aVar.y0.f(j);
+                if (xm3Var != null) {
+                    b2aVar.y0.l(j);
+                    b2aVar.u0.remove(xm3Var);
+                    b2aVar.w0.remove(xm3Var);
+                    b2aVar.v0.remove(xm3Var);
+                    b2aVar.f();
+                    vi7.a0(b2aVar.t0).a.c(new ht((Object) b2aVar, j, (byte) 15));
+                    break;
+                }
+                break;
+            default:
+                ((hk3) obj).a.getMediaDataController().R1(j);
+                break;
+        }
+    }
+
+    @Override // gj
+    public final void y(int i, int i2, boolean z) {
+        boolean R0;
+        j22 j22Var = (j22) this.c;
+        x12 x12Var = j22Var.H1;
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = j22Var.p1;
+        long j = this.b;
+        if (x12Var == chatAttachAlertPhotoLayout || x12Var == j22Var.w1) {
+            R0 = j22Var.R0(z, i, i2, j, j22Var.w0());
         } else {
-            this.W = true;
-            this.a0 = getEditText().getMeasuredHeight();
-            this.b0 = getEditText().getScrollY();
-            invalidate();
-        }
-        if (!s12Var.W1) {
-            if (i2 > 2 && !TextUtils.isEmpty(getEditText().getText().toString().trim())) {
-                z = true;
+            if (!x12Var.W(z, i, i2, j, j22Var.w0())) {
+                j22Var.F4 = true;
+                j22Var.dismiss();
             }
-            s12Var.x1(z);
+            R0 = false;
         }
-        s12Var.T3 = p02Var.getTop() + s12Var.S3;
-        p02Var.invalidate();
-        s12Var.F1();
+        dy1 dy1Var = j22Var.m1;
+        if (dy1Var != null) {
+            dy1Var.f(!R0);
+            j22Var.m1 = null;
+        }
+    }
+
+    public /* synthetic */ u02(io3 io3Var, long j, shc shcVar) {
+        this.a = (byte) 3;
+        this.b = j;
+        this.c = shcVar;
+    }
+
+    public /* synthetic */ u02(Object obj, long j, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = j;
+    }
+
+    private final void h(ImageReceiver imageReceiver) {
+    }
+
+    private final void j(ImageReceiver imageReceiver) {
+    }
+
+    @Override // mf5
+    public final void f(TLRPC.User user) {
+    }
+
+    private final void d(int i, Drawable drawable) {
+    }
+
+    private final void e(int i, Drawable drawable) {
     }
 }

@@ -1,84 +1,21 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.style.ReplacementSpan;
+import android.view.accessibility.AccessibilityEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class nb6 extends ReplacementSpan {
-    public final /* synthetic */ byte a;
-    public final Object b;
-    public final Paint c;
-    public final mob d;
-
-    public nb6(byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = new RectF();
-                this.c = new Paint(1);
-                this.d = new mob(xd6.M0(2131748571, null), 9.0f, hl.o());
-                break;
-            default:
-                this.b = new RectF();
-                this.c = new Paint(1);
-                this.d = new mob(xd6.M0(2131748571, null), 8.0f, hl.o());
-                break;
-        }
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class nb6 extends lqb {
+    @Override // lqb, android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setEnabled(true);
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        byte b = this.a;
-        mob mobVar = this.d;
-        Object obj = this.b;
-        Paint paint2 = this.c;
-        switch (b) {
-            case 0:
-                float M = ((i3 + i5) / 2.0f) + hl.M(0.0f);
-                RectF rectF = (RectF) obj;
-                rectF.set(f, M - hl.M(6.0f), mobVar.j() + f + hl.M(8.0f), hl.M(6.0f) + M);
-                paint2.setColor(-572850);
-                canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, paint2);
-                this.d.c(hl.M(4.0f) + f, M, 1.0f, -1, canvas);
-                break;
-            case 1:
-                float M2 = ((i3 + i5) / 2.0f) + hl.M(1.33f);
-                RectF rectF2 = (RectF) obj;
-                rectF2.set(f, M2 - hl.M(7.0f), mobVar.j() + f + hl.M(12.0f), hl.M(7.0f) + M2);
-                paint2.setColor(-572850);
-                canvas.drawRoundRect(rectF2, rectF2.height() / 2.0f, rectF2.height() / 2.0f, paint2);
-                this.d.c(hl.M(6.0f) + f, M2, 1.0f, -1, canvas);
-                break;
-            default:
-                float M3 = ((i3 + i5) / 2.0f) + hl.M(1.0f);
-                paint2.setColor(xrb.v0(xrb.Fi, (trb) obj));
-                RectF rectF3 = hl.P;
-                rectF3.set(f, M3 - hl.M(9.0f), hl.M(16.0f) + f + mobVar.c, hl.M(9.0f) + M3);
-                canvas.drawRoundRect(rectF3, hl.M(9.0f), hl.M(9.0f), paint2);
-                this.d.c(f + hl.M(8.0f), M3, 1.0f, -1, canvas);
-                break;
-        }
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        switch (this.a) {
-            case 0:
-                return (int) (this.d.j() + hl.M(8.0f));
-            case 1:
-                return (int) (this.d.j() + hl.M(12.0f));
-            default:
-                return (int) (hl.M(16.0f) + this.d.c);
-        }
-    }
-
-    public nb6(trb trbVar) {
-        this.a = (byte) 2;
-        this.b = trbVar;
-        this.d = new mob(xd6.M0(2131744886, null), 12.0f, hl.o());
-        this.c = new Paint(1);
+    @Override // android.view.View
+    public final void onPopulateAccessibilityEvent(AccessibilityEvent accessibilityEvent) {
+        super.onPopulateAccessibilityEvent(accessibilityEvent);
+        accessibilityEvent.setContentDescription(getTextView().getText());
+        setContentDescription(getTextView().getText());
     }
 }

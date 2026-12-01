@@ -1,9 +1,48 @@
 // default package
 
-import android.media.MediaFormat;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public interface ric {
-    void b(long j, long j2, np4 np4Var, MediaFormat mediaFormat);
+public abstract class ric extends qic {
+    public y58[] a;
+    public String b;
+    public int c;
+
+    public ric(ric ricVar) {
+        this.a = null;
+        this.c = 0;
+        this.b = ricVar.b;
+        this.a = f1f.e(ricVar.a);
+    }
+
+    public y58[] getPathData() {
+        return this.a;
+    }
+
+    public String getPathName() {
+        return this.b;
+    }
+
+    public void setPathData(y58[] y58VarArr) {
+        if (!f1f.a(this.a, y58VarArr)) {
+            this.a = f1f.e(y58VarArr);
+            return;
+        }
+        y58[] y58VarArr2 = this.a;
+        for (int i = 0; i < y58VarArr.length; i++) {
+            y58VarArr2[i].a = y58VarArr[i].a;
+            int i2 = 0;
+            while (true) {
+                float[] fArr = y58VarArr[i].b;
+                if (i2 < fArr.length) {
+                    y58VarArr2[i].b[i2] = fArr[i2];
+                    i2++;
+                }
+            }
+        }
+    }
+
+    public ric() {
+        this.a = null;
+        this.c = 0;
+    }
 }

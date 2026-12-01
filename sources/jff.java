@@ -2,32 +2,69 @@
 
 import android.os.Parcel;
 import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
 public final class jff extends c4 {
-    public static final Parcelable.Creator<jff> CREATOR = new i9f((byte) 10);
+    public static final Parcelable.Creator<jff> CREATOR = new kaf((byte) 14);
     public final String a;
-    public final float b;
-    public final String c;
-    public final int d;
+    public final String b;
+    public final iwe c;
+    public final String d;
+    public final String e;
+    public final Float f;
+    public final enf h;
 
-    public jff(float f, int i, String str, String str2) {
+    public jff(String str, String str2, iwe iweVar, String str3, String str4, Float f, enf enfVar) {
         this.a = str;
-        this.b = f;
-        this.c = str2;
-        this.d = i;
+        this.b = str2;
+        this.c = iweVar;
+        this.d = str3;
+        this.e = str4;
+        this.f = f;
+        this.h = enfVar;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && jff.class == obj.getClass()) {
+            jff jffVar = (jff) obj;
+            if (mef.a(this.a, jffVar.a) && mef.a(this.b, jffVar.b) && mef.a(this.c, jffVar.c) && mef.a(this.d, jffVar.d) && mef.a(this.e, jffVar.e) && mef.a(this.f, jffVar.f) && mef.a(this.h, jffVar.h)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d, this.e, this.f, this.h});
+    }
+
+    public final String toString() {
+        String valueOf = String.valueOf(this.h);
+        String valueOf2 = String.valueOf(this.c);
+        StringBuilder m = nsb.m("AppParcelable{title='", this.b, "', developerName='", this.d, "', formattedPrice='");
+        m.append(this.e);
+        m.append("', starRating=");
+        m.append(this.f);
+        m.append(", wearDetails=");
+        sw6.v(m, valueOf, ", deepLinkUri='", this.a, "', icon=");
+        return m00.k(m, valueOf2, "}");
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.l(parcel, 1, this.a);
-        u2f.q(parcel, 2, 4);
-        parcel.writeFloat(this.b);
-        u2f.l(parcel, 3, this.c);
-        u2f.q(parcel, 4, 4);
-        parcel.writeInt(this.d);
-        u2f.s(parcel, r);
+        int r = x3f.r(parcel, 20293);
+        x3f.l(parcel, 1, this.a);
+        x3f.l(parcel, 2, this.b);
+        x3f.k(parcel, 3, this.c, i);
+        x3f.l(parcel, 4, this.d);
+        x3f.l(parcel, 5, this.e);
+        x3f.e(parcel, 6, this.f);
+        x3f.k(parcel, 7, this.h, i);
+        x3f.s(parcel, r);
     }
 }

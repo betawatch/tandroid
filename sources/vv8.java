@@ -1,97 +1,43 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class vv8 extends Drawable {
-    public final hn a;
-    public final Paint b;
-    public int c;
-    public float d;
-    public float e;
-    public final mj1 f;
-    public fl1 g;
+public final /* synthetic */ class vv8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wv8 b;
 
-    public vv8(String str) {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.d = 1.0f;
-        this.e = 1.0f;
-        this.f = new mj1(this);
-        hn hnVar = new hn(false, false, false);
-        this.a = hnVar;
-        hnVar.setCallback(new jn(this, (byte) 7));
-        hnVar.t(str, true, true);
-        hnVar.w(hl.M(11.0f));
-        hnVar.b = 17;
-        paint.setColor(520093696);
+    public /* synthetic */ vv8(wv8 wv8Var, byte b) {
+        this.a = b;
+        this.b = wv8Var;
     }
 
-    public final void a(int i) {
-        Paint paint = this.b;
-        if (paint.getColor() != i) {
-            paint.setColor(i);
-            invalidateSelf();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        wv8 wv8Var = this.b;
+        switch (b) {
+            case 0:
+                ProfileActivity profileActivity = wv8Var.t0;
+                jv8 jv8Var = profileActivity.T5;
+                if (jv8Var != null) {
+                    jv8Var.dismiss();
+                    profileActivity.T5 = null;
+                    break;
+                }
+                break;
+            default:
+                try {
+                    tb9 currentListView = wv8Var.n0.O.getCurrentListView();
+                    if (currentListView != null && currentListView.getAdapter() != null) {
+                        currentListView.getAdapter().f();
+                        break;
+                    }
+                } catch (Throwable unused) {
+                    return;
+                }
+                break;
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        float f = this.d * this.e;
-        if (f <= 0.0f) {
-            return;
-        }
-        RectF rectF = hl.P;
-        rectF.set(getBounds());
-        canvas.save();
-        float a = this.f.a(0.1f);
-        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
-        Paint paint = this.b;
-        int alpha = paint.getAlpha();
-        paint.setAlpha((int) (alpha * f));
-        canvas.drawRoundRect(rectF, hl.M(20.0f), hl.M(20.0f), paint);
-        paint.setAlpha(alpha);
-        int i = this.c;
-        hn hnVar = this.a;
-        hnVar.u(i);
-        hnVar.C = (int) (f * 255.0f);
-        hnVar.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
-        hnVar.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getAlpha() {
-        return (int) (this.d * 255.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return hl.M(17.33f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return (int) (this.a.d + hl.M(11.0f));
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.d = i / 255.0f;
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

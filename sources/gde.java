@@ -1,26 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public enum gde {
-    b(Void.class),
-    c(Integer.class),
-    d(Long.class),
-    e(Float.class),
-    f(Double.class),
-    h(Boolean.class),
-    n(String.class),
-    r(f4e.class),
-    s(Integer.class),
-    w(Object.class);
-
-    public final Class a;
+public final class gde implements gv7 {
+    public static final gde a = new gde();
 
     static {
-        f4e f4eVar = f4e.c;
+        nsb.z(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, new ogd(1)), 2)), 3)), 4)), 5)));
     }
 
-    gde(Class cls) {
-        this.a = cls;
+    @Override // u44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

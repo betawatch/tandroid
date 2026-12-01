@@ -1,624 +1,192 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Typeface;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.os.RemoteException;
-import android.os.SystemClock;
-import android.text.TextUtils;
-import android.util.Log;
-import android.util.Xml;
-import androidx.sharetarget.ShortcutInfoCompatSaverImpl;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.io.BufferedOutputStream;
-import java.io.File;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.lang.ref.ReferenceQueue;
 import java.lang.reflect.Method;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Set;
-import java.util.concurrent.Callable;
-import java.util.concurrent.ExecutionException;
-import java.util.concurrent.Future;
-import org.xmlpull.v1.XmlSerializer;
+import java.lang.reflect.Modifier;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeSet;
+import org.scilab.forge.jlatexmath.TeXFormulaSettingsParser;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class avd implements Runnable {
-    public final /* synthetic */ byte a;
-    public Object b;
-    public final Object c;
-
-    public /* synthetic */ avd(Object obj, Parcelable parcelable, Object obj2, byte b) {
-        this.a = b;
-        this.b = parcelable;
-        this.c = obj2;
+public abstract class avd {
+    public static final String a(String str) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < str.length(); i++) {
+            char charAt = str.charAt(i);
+            if (Character.isUpperCase(charAt)) {
+                sb.append("_");
+            }
+            sb.append(Character.toLowerCase(charAt));
+        }
+        return sb.toString();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        Throwable d;
-        Exception exc;
-        FileOutputStream u0;
-        int i;
-        zk5 zk5Var;
-        zk5 pnfVar;
-        boolean z;
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        boolean z5;
-        boolean z6;
-        boolean z7;
-        FileOutputStream fileOutputStream = null;
+    public static final void b(StringBuilder sb, int i, String str, Object obj) {
+        if (obj instanceof List) {
+            Iterator it = ((List) obj).iterator();
+            while (it.hasNext()) {
+                b(sb, i, str, it.next());
+            }
+            return;
+        }
+        if (obj instanceof Map) {
+            Iterator it2 = ((Map) obj).entrySet().iterator();
+            while (it2.hasNext()) {
+                b(sb, i, str, (Map.Entry) it2.next());
+            }
+            return;
+        }
+        sb.append('\n');
         int i2 = 0;
-        switch (this.a) {
-            case 0:
-                y08 y08Var = (y08) this.c;
-                ewd ewdVar = (ewd) this.b;
-                if ((ewdVar instanceof gtd) && (d = ((gtd) ewdVar).d()) != null) {
-                    y08Var.b(d);
-                    return;
-                }
-                try {
-                    if (!ewdVar.isDone()) {
-                        throw new IllegalStateException(o9f.a("Future was expected to be done: %s", ewdVar));
-                    }
-                    boolean z8 = false;
-                    while (true) {
-                        try {
-                            Object obj = ewdVar.get();
-                            if (z8) {
-                                Thread.currentThread().interrupt();
-                            }
-                            Integer num = (Integer) obj;
-                            int intValue = num.intValue();
-                            rrd rrdVar = (rrd) y08Var.d;
-                            if (intValue <= 0) {
-                                ((Runnable) y08Var.c).run();
-                                return;
-                            }
-                            byte b = y08Var.a;
-                            gi0 a = wsd.a(num.intValue(), "Billing override value was set by a license tester.");
-                            rrdVar.E(93, b, a);
-                            ((yt2) y08Var.b).accept(a);
-                            return;
-                        } catch (InterruptedException unused) {
-                            z8 = true;
-                        } catch (Throwable th) {
-                            if (z8) {
-                                Thread.currentThread().interrupt();
-                            }
-                            throw th;
-                        }
-                    }
-                } catch (ExecutionException e) {
-                    y08Var.b(e.getCause());
-                    return;
-                } catch (Throwable th2) {
-                    y08Var.b(th2);
-                    return;
-                }
-                break;
-            case 1:
-                ((o9) this.b).a = this.c;
-                return;
-            case 2:
-                Object obj2 = this.c;
-                Object obj3 = this.b;
-                try {
-                    Method method = p9.d;
-                    if (method != null) {
-                        method.invoke(obj3, obj2, Boolean.FALSE, "AppCompat recreation");
-                    } else {
-                        p9.e.invoke(obj3, obj2, Boolean.FALSE);
-                    }
-                    return;
-                } catch (RuntimeException e2) {
-                    if (e2.getClass() == RuntimeException.class && e2.getMessage() != null && e2.getMessage().startsWith("Unable to stop")) {
-                        throw e2;
-                    }
-                    return;
-                } catch (Throwable th3) {
-                    Log.e("ActivityRecreator", "Exception while invoking performStopActivity", th3);
-                    return;
-                }
-            case 3:
-                ((iq) ((es8) this.b).b).h((Typeface) this.c);
-                return;
-            case 4:
-                jb2 jb2Var = (jb2) this.c;
-                ArrayList arrayList = (ArrayList) this.b;
-                int size = arrayList.size();
-                while (i2 < size) {
-                    Object obj4 = arrayList.get(i2);
-                    i2++;
-                    jb2Var.B((jc3) obj4);
-                }
-                arrayList.clear();
-                jb2Var.v.remove(arrayList);
-                return;
-            case 5:
-                ((xa1) this.b).C((ng5) this.c);
-                return;
-            case 6:
-                t66 t66Var = (t66) this.c;
-                ay2 ay2Var = t66Var.d;
-                while (true) {
-                    try {
-                        ((Runnable) this.b).run();
-                    } catch (Throwable th4) {
-                        tie.a(g34.a, th4);
-                    }
-                    Runnable f = t66Var.f();
-                    if (f == null) {
-                        return;
-                    }
-                    this.b = f;
-                    i2++;
-                    if (i2 >= 16 && ay2Var.d(t66Var)) {
-                        ay2Var.c(t66Var, this);
-                        return;
-                    }
-                }
-                break;
-            case 7:
-                nx nxVar = (nx) this.c;
-                Object obj5 = this.b;
-                boolean z9 = nxVar.c.get();
-                cdd cddVar = nxVar.e;
-                if (z9) {
-                    if (cddVar.h == nxVar) {
-                        SystemClock.uptimeMillis();
-                        cddVar.h = null;
-                        cddVar.a();
-                    }
-                } else if (cddVar.g != nxVar) {
-                    if (cddVar.h == nxVar) {
-                        SystemClock.uptimeMillis();
-                        cddVar.h = null;
-                        cddVar.a();
-                    }
-                } else if (!cddVar.c) {
-                    SystemClock.uptimeMillis();
-                    cddVar.g = null;
-                    ad6 ad6Var = cddVar.a;
-                    if (ad6Var != null) {
-                        if (Looper.myLooper() == Looper.getMainLooper()) {
-                            ad6Var.i(obj5);
-                        } else {
-                            ad6Var.g(obj5);
-                        }
-                    }
-                }
-                nxVar.b = 3;
-                return;
-            case 8:
-                ((xa1) this.c).C((a64) this.b);
-                return;
-            case 9:
-                ShortcutInfoCompatSaverImpl shortcutInfoCompatSaverImpl = (ShortcutInfoCompatSaverImpl) this.c;
-                ArrayList arrayList2 = (ArrayList) this.b;
-                shortcutInfoCompatSaverImpl.e(arrayList2);
-                File file = shortcutInfoCompatSaverImpl.f;
-                wz6 wz6Var = new wz6(file);
-                File file2 = (File) wz6Var.c;
-                try {
-                    u0 = wz6Var.u0();
-                } catch (Exception e3) {
-                    exc = e3;
-                }
-                try {
-                    BufferedOutputStream bufferedOutputStream = new BufferedOutputStream(u0);
-                    XmlSerializer newSerializer = Xml.newSerializer();
-                    newSerializer.setOutput(bufferedOutputStream, "UTF_8");
-                    newSerializer.startDocument(null, Boolean.TRUE);
-                    newSerializer.startTag(null, "share_targets");
-                    int size2 = arrayList2.size();
-                    int i3 = 0;
-                    while (i3 < size2) {
-                        Object obj6 = arrayList2.get(i3);
-                        i3++;
-                        p3f.e(newSerializer, (goa) obj6);
-                        i2 = i2;
-                    }
-                    int i4 = i2;
-                    newSerializer.endTag(null, "share_targets");
-                    newSerializer.endDocument();
-                    bufferedOutputStream.flush();
-                    u0.flush();
-                    try {
-                        u0.getFD().sync();
-                        i = 1;
-                    } catch (IOException unused2) {
-                        i = i4;
-                    }
-                    if (i == 0) {
-                        Log.e("AtomicFile", "Failed to sync file output stream");
-                    }
-                    try {
-                        u0.close();
-                    } catch (IOException e4) {
-                        Log.e("AtomicFile", "Failed to close file output stream", e4);
-                    }
-                    wz6.i0(file2, file);
-                    return;
-                } catch (Exception e5) {
-                    exc = e5;
-                    fileOutputStream = u0;
-                    Log.e("ShortcutInfoCompatSaver", "Failed to write to file " + file, exc);
-                    if (fileOutputStream != null) {
-                        try {
-                            fileOutputStream.getFD().sync();
-                        } catch (IOException unused3) {
-                            Log.e("AtomicFile", "Failed to sync file output stream");
-                        }
-                        try {
-                            fileOutputStream.close();
-                        } catch (IOException e6) {
-                            Log.e("AtomicFile", "Failed to close file output stream", e6);
-                        }
-                        if (!file2.delete()) {
-                            Log.e("AtomicFile", "Failed to delete new file " + file2);
-                        }
-                    }
-                    bv9.g("Failed to write to file ", file, exc);
-                    return;
-                }
-            case 10:
-                ShortcutInfoCompatSaverImpl shortcutInfoCompatSaverImpl2 = (ShortcutInfoCompatSaverImpl) this.c;
-                ps psVar = shortcutInfoCompatSaverImpl2.b;
-                try {
-                    ShortcutInfoCompatSaverImpl.f((File) this.b);
-                    ShortcutInfoCompatSaverImpl.f(shortcutInfoCompatSaverImpl2.g);
-                    psVar.putAll(p3f.b(shortcutInfoCompatSaverImpl2.f, shortcutInfoCompatSaverImpl2.a));
-                    shortcutInfoCompatSaverImpl2.e(new ArrayList(psVar.values()));
-                    return;
-                } catch (Exception e7) {
-                    Log.w("ShortcutInfoCompatSaver", "ShortcutInfoCompatSaver started with an exceptions ", e7);
-                    return;
-                }
-            case 11:
-                Bitmap bitmap = (Bitmap) this.b;
-                String str = (String) this.c;
-                if (TextUtils.isEmpty(str)) {
-                    wd6.i("path is empty");
-                    return;
-                }
-                try {
-                    FileOutputStream fileOutputStream2 = new FileOutputStream(new File(str));
-                    try {
-                        if (bitmap.compress(Bitmap.CompressFormat.PNG, 100, fileOutputStream2)) {
-                            fileOutputStream2.close();
-                            return;
-                        }
-                        Log.wtf("ShortcutInfoCompatSaver", "Unable to compress bitmap");
-                        throw new RuntimeException("Unable to compress bitmap for saving " + str);
-                    } finally {
-                    }
-                } catch (IOException | OutOfMemoryError | RuntimeException e8) {
-                    Log.wtf("ShortcutInfoCompatSaver", "Unable to write bitmap to file", e8);
-                    fhc.g(b00.i("Unable to write bitmap to file ", str), e8);
-                    return;
-                }
-            case 12:
-                gt2 gt2Var = (gt2) this.b;
-                cbd cbdVar = (cbd) this.c;
-                e25 e25Var = cbdVar.f;
-                v15 v15Var = cbdVar.a;
-                abd abdVar = (abd) e25Var.s.get(cbdVar.b);
-                if (abdVar != null) {
-                    if (!gt2Var.c()) {
-                        abdVar.l(gt2Var, null);
-                        return;
-                    }
-                    cbdVar.e = true;
-                    if (v15Var.w()) {
-                        if (!cbdVar.e || (zk5Var = cbdVar.c) == null) {
-                            return;
-                        }
-                        v15Var.j(zk5Var, cbdVar.d);
-                        return;
-                    }
-                    try {
-                        v15Var.j(null, v15Var.w() ? v15Var.E : Collections.EMPTY_SET);
-                        return;
-                    } catch (SecurityException e9) {
-                        Log.e("GoogleApiManager", "Failed to get service from broker. ", e9);
-                        v15Var.d("Failed to get service from broker.");
-                        abdVar.l(new gt2(10, null, null), null);
-                        return;
-                    }
-                }
-                return;
-            case 13:
-                obd obdVar = (obd) this.c;
-                icd icdVar = (icd) this.b;
-                gt2 gt2Var2 = icdVar.b;
-                if (gt2Var2.c()) {
-                    rcd rcdVar = icdVar.c;
-                    r0f.h(rcdVar);
-                    gt2 gt2Var3 = rcdVar.c;
-                    if (!gt2Var3.c()) {
-                        Log.wtf("SignInCoordinator", "Sign-in succeeded with resolve account failure: ".concat(String.valueOf(gt2Var3)), new Exception());
-                        obdVar.k.b(gt2Var3);
-                        obdVar.j.c();
-                        return;
-                    }
-                    cbd cbdVar2 = obdVar.k;
-                    IBinder iBinder = rcdVar.b;
-                    if (iBinder == null) {
-                        pnfVar = null;
-                    } else {
-                        int i5 = f5.b;
-                        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.IAccountAccessor");
-                        pnfVar = queryLocalInterface instanceof zk5 ? (zk5) queryLocalInterface : new pnf(iBinder, "com.google.android.gms.common.internal.IAccountAccessor", (byte) 4);
-                    }
-                    Set set = obdVar.f;
-                    cbdVar2.getClass();
-                    if (pnfVar == null || set == null) {
-                        Log.wtf("GoogleApiManager", "Received null response from onSignInSuccess", new Exception());
-                        cbdVar2.b(new gt2(4, null, null));
-                    } else {
-                        cbdVar2.c = pnfVar;
-                        cbdVar2.d = set;
-                        if (cbdVar2.e) {
-                            cbdVar2.a.j(pnfVar, set);
-                        }
-                    }
-                } else {
-                    obdVar.k.b(gt2Var2);
-                }
-                obdVar.j.c();
-                return;
-            case 14:
-                Future future = (Future) this.b;
-                if (future.isDone() || future.isCancelled()) {
-                    return;
-                }
-                Runnable runnable = (Runnable) this.c;
-                future.cancel(true);
-                dqd.h("BillingClient", "Async task is taking too long, cancel it!");
-                if (runnable != null) {
-                    runnable.run();
-                    return;
-                }
-                return;
-            case 15:
-                vh0 vh0Var = (vh0) this.b;
-                tg0 tg0Var = (tg0) this.c;
-                gi0 gi0Var = wsd.i;
-                vh0Var.x(24, 7, gi0Var);
-                ynd yndVar = kod.b;
-                ((ci0) tg0Var.b).c(gi0Var, tqd.e);
-                return;
-            case 16:
-                ReferenceQueue referenceQueue = (ReferenceQueue) this.b;
-                while (!((Set) this.c).isEmpty()) {
-                    try {
-                        pwd pwdVar = (pwd) referenceQueue.remove();
-                        if (pwdVar.a.remove(pwdVar)) {
-                            pwdVar.clear();
-                            pwdVar.b.getClass();
-                        }
-                    } catch (InterruptedException unused4) {
-                    }
-                }
-                return;
-            case 17:
-                god godVar = ((znd) this.b).c;
-                ued uedVar = (ued) this.c;
-                rg6 rg6Var = god.H;
-                wr wrVar = uedVar.d;
-                jjd jjdVar = uedVar.f;
-                wr wrVar2 = godVar.u;
-                zqf zqfVar = godVar.E;
-                if (!sd1.d(wrVar, wrVar2)) {
-                    godVar.u = wrVar;
-                    zqfVar.c();
-                }
-                double d2 = uedVar.a;
-                if (Double.isNaN(d2) || Math.abs(d2 - godVar.w) <= 1.0E-7d) {
-                    z = false;
-                } else {
-                    godVar.w = d2;
-                    z = true;
-                }
-                boolean z10 = uedVar.b;
-                if (z10 != godVar.x) {
-                    godVar.x = z10;
-                    z = true;
-                }
-                rg6 rg6Var2 = god.H;
-                rg6Var2.b("hasVolumeChanged=%b, mFirstDeviceStatusUpdate=%b", Boolean.valueOf(z), Boolean.valueOf(godVar.n));
-                if (zqfVar != null && (z || godVar.n)) {
-                    zqfVar.f();
-                }
-                Double.isNaN(uedVar.h);
-                int i6 = uedVar.c;
-                if (i6 != godVar.y) {
-                    godVar.y = i6;
-                    z2 = true;
-                } else {
-                    z2 = false;
-                }
-                rg6Var2.b("hasActiveInputChanged=%b, mFirstDeviceStatusUpdate=%b", Boolean.valueOf(z2), Boolean.valueOf(godVar.n));
-                if (zqfVar != null && (z2 || godVar.n)) {
-                    zqfVar.a();
-                }
-                int i7 = uedVar.e;
-                if (i7 != godVar.z) {
-                    godVar.z = i7;
-                    z3 = true;
-                } else {
-                    z3 = false;
-                }
-                rg6Var2.b("hasStandbyStateChanged=%b, mFirstDeviceStatusUpdate=%b", Boolean.valueOf(z3), Boolean.valueOf(godVar.n));
-                if (zqfVar != null && (z3 || godVar.n)) {
-                    zqfVar.e();
-                }
-                if (!sd1.d(godVar.A, jjdVar)) {
-                    godVar.A = jjdVar;
-                }
-                godVar.n = false;
-                return;
-            case 18:
-                Callable callable = (Callable) this.b;
-                TaskCompletionSource taskCompletionSource = (TaskCompletionSource) this.c;
-                try {
-                    taskCompletionSource.setResult(callable.call());
-                    return;
-                } catch (vi7 e10) {
-                    taskCompletionSource.setException(e10);
-                    return;
-                } catch (Exception e11) {
-                    taskCompletionSource.setException(new vi7("Internal error has occurred when executing ML Kit tasks", e11));
-                    return;
-                }
-            case 19:
-                dj7 dj7Var = (dj7) this.b;
-                TaskCompletionSource taskCompletionSource2 = (TaskCompletionSource) this.c;
-                int decrementAndGet = dj7Var.b.decrementAndGet();
-                r0f.k(decrementAndGet >= 0);
-                if (decrementAndGet == 0) {
-                    dj7Var.c();
-                    dj7Var.c.set(false);
-                }
-                klf.a.clear();
-                gnf.a.clear();
-                taskCompletionSource2.setResult(null);
-                return;
-            case 20:
-                oee oeeVar = (oee) this.b;
-                y6e y6eVar = (y6e) this.c;
-                oeeVar.getClass();
-                try {
-                    y6eVar.getClass();
-                    Parcel obtain = Parcel.obtain();
-                    obtain.writeInterfaceToken(y6eVar.c);
-                    int i8 = hqd.a;
-                    obtain.writeInt(0);
-                    obtain.writeByteArray(null);
-                    try {
-                        y6eVar.b.transact(1, obtain, null, 1);
-                        obtain.recycle();
-                        return;
-                    } catch (Throwable th5) {
-                        obtain.recycle();
-                        throw th5;
-                    }
-                } catch (RemoteException e12) {
-                    Log.e("WearableLS", "Failed to send a response back", e12);
-                    return;
-                }
-            case 21:
-                dqf dqfVar = (dqf) this.b;
-                ued uedVar2 = (ued) this.c;
-                rg6 rg6Var3 = dqf.X;
-                wr wrVar3 = uedVar2.d;
-                jjd jjdVar2 = uedVar2.f;
-                wr wrVar4 = dqfVar.F;
-                zqf zqfVar2 = dqfVar.H;
-                if (!sd1.d(wrVar3, wrVar4)) {
-                    dqfVar.F = wrVar3;
-                    zqfVar2.c();
-                }
-                double d3 = uedVar2.a;
-                if (Double.isNaN(d3) || Math.abs(d3 - dqfVar.P) <= 1.0E-7d) {
-                    z4 = false;
-                } else {
-                    dqfVar.P = d3;
-                    z4 = true;
-                }
-                boolean z11 = uedVar2.b;
-                if (z11 != dqfVar.M) {
-                    dqfVar.M = z11;
-                    z4 = true;
-                }
-                Double.isNaN(uedVar2.h);
-                rg6 rg6Var4 = dqf.X;
-                rg6Var4.b("hasVolumeChanged=%b, mFirstDeviceStatusUpdate=%b", Boolean.valueOf(z4), Boolean.valueOf(dqfVar.O));
-                if (zqfVar2 != null && (z4 || dqfVar.O)) {
-                    zqfVar2.f();
-                }
-                int i9 = uedVar2.c;
-                if (i9 != dqfVar.R) {
-                    dqfVar.R = i9;
-                    z5 = true;
-                } else {
-                    z5 = false;
-                }
-                rg6Var4.b("hasActiveInputChanged=%b, mFirstDeviceStatusUpdate=%b", Boolean.valueOf(z5), Boolean.valueOf(dqfVar.O));
-                if (zqfVar2 != null && (z5 || dqfVar.O)) {
-                    zqfVar2.a();
-                }
-                int i10 = uedVar2.e;
-                if (i10 != dqfVar.S) {
-                    dqfVar.S = i10;
-                    z6 = true;
-                } else {
-                    z6 = false;
-                }
-                rg6Var4.b("hasStandbyStateChanged=%b, mFirstDeviceStatusUpdate=%b", Boolean.valueOf(z6), Boolean.valueOf(dqfVar.O));
-                if (zqfVar2 != null && (z6 || dqfVar.O)) {
-                    zqfVar2.e();
-                }
-                if (!sd1.d(dqfVar.Q, jjdVar2)) {
-                    dqfVar.Q = jjdVar2;
-                }
-                dqfVar.O = false;
-                return;
-            default:
-                dqf dqfVar2 = (dqf) this.b;
-                ied iedVar = (ied) this.c;
-                rg6 rg6Var5 = dqf.X;
-                String str2 = iedVar.a;
-                if (sd1.d(str2, dqfVar2.L)) {
-                    z7 = false;
-                } else {
-                    dqfVar2.L = str2;
-                    z7 = true;
-                }
-                dqf.X.b("hasChanged=%b, mFirstApplicationStatusUpdate=%b", Boolean.valueOf(z7), Boolean.valueOf(dqfVar2.N));
-                zqf zqfVar3 = dqfVar2.H;
-                if (zqfVar3 != null && (z7 || dqfVar2.N)) {
-                    zqfVar3.d();
-                }
-                dqfVar2.N = false;
-                return;
+        for (int i3 = 0; i3 < i; i3++) {
+            sb.append(' ');
         }
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 0:
-                er9 er9Var = new er9(avd.class.getSimpleName(), (byte) 23);
-                y08 y08Var = (y08) this.c;
-                gbb gbbVar = new gbb((byte) 15, false);
-                ((gbb) er9Var.d).c = gbbVar;
-                er9Var.d = gbbVar;
-                gbbVar.b = y08Var;
-                return er9Var.toString();
-            default:
-                return super.toString();
+        sb.append(str);
+        if (obj instanceof String) {
+            sb.append(": \"");
+            ate ateVar = ate.c;
+            sb.append(zdf.a(new ate(((String) obj).getBytes(pye.a))));
+            sb.append('\"');
+            return;
         }
+        if (obj instanceof ate) {
+            sb.append(": \"");
+            sb.append(zdf.a((ate) obj));
+            sb.append('\"');
+            return;
+        }
+        if (obj instanceof wxe) {
+            sb.append(" {");
+            c((wxe) obj, sb, i + 2);
+            sb.append("\n");
+            while (i2 < i) {
+                sb.append(' ');
+                i2++;
+            }
+            sb.append("}");
+            return;
+        }
+        if (!(obj instanceof Map.Entry)) {
+            sb.append(": ");
+            sb.append(obj.toString());
+            return;
+        }
+        sb.append(" {");
+        Map.Entry entry = (Map.Entry) obj;
+        int i4 = i + 2;
+        b(sb, i4, "key", entry.getKey());
+        b(sb, i4, "value", entry.getValue());
+        sb.append("\n");
+        while (i2 < i) {
+            sb.append(' ');
+            i2++;
+        }
+        sb.append("}");
     }
 
-    public /* synthetic */ avd(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-    }
-
-    public /* synthetic */ avd(Object obj, Object obj2, boolean z, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = obj2;
+    /* JADX WARN: Code restructure failed: missing block: B:103:0x01f7, code lost:
+    
+        if (((java.lang.Double) r4).doubleValue() == 0.0d) goto L115;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:81:0x01c5, code lost:
+    
+        if (((java.lang.Boolean) r4).booleanValue() == false) goto L115;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:91:0x0230, code lost:
+    
+        r6 = true;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:95:0x01d4, code lost:
+    
+        if (((java.lang.Integer) r4).intValue() == 0) goto L115;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:99:0x01e5, code lost:
+    
+        if (((java.lang.Float) r4).floatValue() == 0.0f) goto L115;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static void c(wxe wxeVar, StringBuilder sb, int i) {
+        boolean equals;
+        HashMap hashMap = new HashMap();
+        HashMap hashMap2 = new HashMap();
+        TreeSet treeSet = new TreeSet();
+        for (Method method : wxeVar.getClass().getDeclaredMethods()) {
+            hashMap2.put(method.getName(), method);
+            if (method.getParameterTypes().length == 0) {
+                hashMap.put(method.getName(), method);
+                if (method.getName().startsWith("get")) {
+                    treeSet.add(method.getName());
+                }
+            }
+        }
+        Iterator it = treeSet.iterator();
+        while (it.hasNext()) {
+            String str = (String) it.next();
+            String substring = str.startsWith("get") ? str.substring(3) : str;
+            boolean z = true;
+            if (substring.endsWith("List") && !substring.endsWith("OrBuilderList") && !substring.equals("List")) {
+                String valueOf = String.valueOf(substring.substring(0, 1).toLowerCase());
+                String m = et2.m(4, 1, substring);
+                String concat = m.length() != 0 ? valueOf.concat(m) : new String(valueOf);
+                Method method2 = (Method) hashMap.get(str);
+                if (method2 != null && method2.getReturnType().equals(List.class)) {
+                    b(sb, i, a(concat), wxe.e(method2, wxeVar, new Object[0]));
+                }
+            }
+            if (substring.endsWith(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL) && !substring.equals(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL)) {
+                String valueOf2 = String.valueOf(substring.substring(0, 1).toLowerCase());
+                String m2 = et2.m(3, 1, substring);
+                String concat2 = m2.length() != 0 ? valueOf2.concat(m2) : new String(valueOf2);
+                Method method3 = (Method) hashMap.get(str);
+                if (method3 != null && method3.getReturnType().equals(Map.class) && !method3.isAnnotationPresent(Deprecated.class) && Modifier.isPublic(method3.getModifiers())) {
+                    b(sb, i, a(concat2), wxe.e(method3, wxeVar, new Object[0]));
+                }
+            }
+            if (((Method) hashMap2.get(substring.length() != 0 ? "set".concat(substring) : new String("set"))) != null) {
+                if (substring.endsWith("Bytes")) {
+                    String m3 = et2.m(5, 0, substring);
+                    if (!hashMap.containsKey(m3.length() != 0 ? "get".concat(m3) : new String("get"))) {
+                    }
+                }
+                String valueOf3 = String.valueOf(substring.substring(0, 1).toLowerCase());
+                String substring2 = substring.substring(1);
+                String concat3 = substring2.length() != 0 ? valueOf3.concat(substring2) : new String(valueOf3);
+                Method method4 = (Method) hashMap.get(substring.length() != 0 ? "get".concat(substring) : new String("get"));
+                Method method5 = (Method) hashMap.get(substring.length() != 0 ? "has".concat(substring) : new String("has"));
+                if (method4 != null) {
+                    Object e = wxe.e(method4, wxeVar, new Object[0]);
+                    if (method5 == null) {
+                        if (!(e instanceof Boolean)) {
+                            if (!(e instanceof Integer)) {
+                                if (!(e instanceof Float)) {
+                                    if (!(e instanceof Double)) {
+                                        equals = e instanceof String ? e.equals("") : e instanceof ate ? e.equals(ate.c) : !(e instanceof yne) ? false : false;
+                                    }
+                                }
+                            }
+                        }
+                        if (equals) {
+                            z = false;
+                        }
+                    } else {
+                        z = ((Boolean) wxe.e(method5, wxeVar, new Object[0])).booleanValue();
+                    }
+                    if (z) {
+                        b(sb, i, a(concat3), e);
+                    }
+                }
+            }
+        }
+        y9f y9fVar = wxeVar.zzb;
+        if (y9fVar != null) {
+            for (int i2 = 0; i2 < y9fVar.a; i2++) {
+                b(sb, i, String.valueOf(y9fVar.b[i2] >>> 3), y9fVar.c[i2]);
+            }
+        }
     }
 }

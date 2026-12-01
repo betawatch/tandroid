@@ -1,35 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class cx0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mpa b;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ cx0(mpa mpaVar, byte b) {
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class cx0 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dx0 b;
+
+    public /* synthetic */ cx0(dx0 dx0Var, byte b) {
         this.a = b;
-        this.b = mpaVar;
+        this.b = dx0Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        mpa mpaVar = this.b;
+        dx0 dx0Var = this.b;
         switch (b) {
             case 0:
-                mpaVar.a(true);
-                break;
-            case 1:
-                mpaVar.a(true);
-                break;
-            case 2:
-                if (!mpaVar.I && mpaVar.U) {
-                    mpaVar.c();
-                    break;
+                ix0 ix0Var = dx0Var.d;
+                if (tLObject instanceof TLRPC.TL_updates) {
+                    fg7.s1(ix0Var.I).Y3((TLRPC.TL_updates) tLObject, false);
                 }
+                gl.d3(new hw0(ix0Var, (byte) 16));
                 break;
             default:
-                mpaVar.a(true);
+                gl.d3(new fv0(dx0Var, tLObject, tL_error, (byte) 2));
                 break;
         }
     }

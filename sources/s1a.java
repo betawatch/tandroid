@@ -1,67 +1,82 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.ObjectAnimator;
-import android.transition.Fade;
-import android.transition.TransitionValues;
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import android.view.TouchDelegate;
 import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.ui.SecretMediaViewer;
+import android.view.ViewConfiguration;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class s1a extends Fade {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ SecretMediaViewer d;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class s1a extends TouchDelegate {
+    public final View a;
+    public final Rect b;
+    public final Rect c;
+    public final Rect d;
+    public final int e;
+    public boolean f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public s1a(SecretMediaViewer secretMediaViewer, boolean z, boolean z2, byte b) {
-        super(1);
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.d = secretMediaViewer;
-                this.b = z;
-                this.c = z2;
-                super(2);
-                break;
-            default:
-                this.d = secretMediaViewer;
-                this.b = z;
-                this.c = z2;
-                break;
-        }
+    public s1a(Rect rect, Rect rect2, View view) {
+        super(rect, view);
+        int scaledTouchSlop = ViewConfiguration.get(view.getContext()).getScaledTouchSlop();
+        this.e = scaledTouchSlop;
+        Rect rect3 = new Rect();
+        this.b = rect3;
+        Rect rect4 = new Rect();
+        this.d = rect4;
+        Rect rect5 = new Rect();
+        this.c = rect5;
+        rect3.set(rect);
+        rect4.set(rect);
+        int i = -scaledTouchSlop;
+        rect4.inset(i, i);
+        rect5.set(rect2);
+        this.a = view;
     }
 
-    @Override // android.transition.Fade, android.transition.Visibility
-    public final Animator onAppear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
-        switch (this.a) {
-            case 0:
-                Animator onAppear = super.onAppear(viewGroup, view, transitionValues, transitionValues2);
-                if (this.b && !this.c && view == this.d.Y) {
-                    onAppear.addListener(new gs9((Object) this, (byte) 4));
-                    ((ObjectAnimator) onAppear).addUpdateListener(new q79(this, (byte) 13));
+    @Override // android.view.TouchDelegate
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        boolean z;
+        boolean z2;
+        int x = (int) motionEvent.getX();
+        int y = (int) motionEvent.getY();
+        int action = motionEvent.getAction();
+        boolean z3 = true;
+        if (action != 0) {
+            if (action == 1 || action == 2) {
+                z2 = this.f;
+                if (z2 && !this.d.contains(x, y)) {
+                    z3 = z2;
+                    z = false;
                 }
-                return onAppear;
-            default:
-                return super.onAppear(viewGroup, view, transitionValues, transitionValues2);
-        }
-    }
-
-    @Override // android.transition.Fade, android.transition.Visibility
-    public final Animator onDisappear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
-        switch (this.a) {
-            case 1:
-                Animator onDisappear = super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
-                if (!this.b && this.c && view == this.d.Y) {
-                    onDisappear.addListener(new gs9((Object) this, (byte) 5));
-                    ((ObjectAnimator) onDisappear).addUpdateListener(new q79(this, (byte) 14));
+            } else {
+                if (action == 3) {
+                    z2 = this.f;
+                    this.f = false;
                 }
-                return onDisappear;
-            default:
-                return super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
+                z = true;
+                z3 = false;
+            }
+            z3 = z2;
+            z = true;
+        } else {
+            if (this.b.contains(x, y)) {
+                this.f = true;
+                z = true;
+            }
+            z = true;
+            z3 = false;
         }
+        if (!z3) {
+            return false;
+        }
+        Rect rect = this.c;
+        View view = this.a;
+        if (!z || rect.contains(x, y)) {
+            motionEvent.setLocation(x - rect.left, y - rect.top);
+        } else {
+            motionEvent.setLocation(view.getWidth() / 2, view.getHeight() / 2);
+        }
+        return view.dispatchTouchEvent(motionEvent);
     }
 }

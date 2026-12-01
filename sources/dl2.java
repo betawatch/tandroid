@@ -1,491 +1,227 @@
 // default package
 
-import java.util.Arrays;
-import org.telegram.tgnet.ConnectionsManager;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class dl2 extends fl2 {
-    public final byte[] c;
-    public int d;
-    public int e;
-    public int f;
-    public final int g;
-    public int h;
-    public int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public abstract class dl2 extends LinearLayout {
+    public final Paint a;
+    public final Paint b;
+    public float c;
+    public boolean d;
+    public boolean e;
+    public rl2[] f;
 
-    public dl2(byte[] bArr, int i, int i2, boolean z) {
-        this.c = bArr;
-        this.d = i2 + i;
-        this.f = i;
-        this.g = i;
+    public dl2(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Paint(1);
+        paint.setStyle(Paint.Style.STROKE);
+        setOrientation(0);
     }
 
-    public final long A() {
-        int i = this.f;
-        if (this.d - i < 8) {
-            throw eu5.e();
-        }
-        this.f = i + 8;
-        byte[] bArr = this.c;
-        return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24) | ((bArr[i + 4] & 255) << 32) | ((bArr[i + 5] & 255) << 40) | ((bArr[i + 6] & 255) << 48) | ((bArr[i + 7] & 255) << 56);
-    }
+    public abstract void a();
 
-    /* JADX WARN: Code restructure failed: missing block: B:33:0x0066, code lost:
-    
-        if (r3[r2] < 0) goto L32;
-     */
+    /* JADX WARN: Removed duplicated region for block: B:26:0x00ad  */
+    /* JADX WARN: Removed duplicated region for block: B:29:0x00af  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final int B() {
-        int i;
-        int i2 = this.f;
-        int i3 = this.d;
-        if (i3 != i2) {
-            int i4 = i2 + 1;
-            byte[] bArr = this.c;
-            byte b = bArr[i2];
-            if (b >= 0) {
-                this.f = i4;
-                return b;
-            }
-            if (i3 - i4 >= 9) {
-                int i5 = i2 + 2;
-                int i6 = b ^ (bArr[i4] << 7);
-                if (i6 < 0) {
-                    i = i6 ^ (-128);
-                } else {
-                    int i7 = i2 + 3;
-                    int i8 = i6 ^ (bArr[i5] << 14);
-                    if (i8 >= 0) {
-                        i = i8 ^ 16256;
-                    } else {
-                        i5 = i2 + 4;
-                        int i9 = i8 ^ (bArr[i7] << 21);
-                        if (i9 < 0) {
-                            i = i9 ^ (-2080896);
-                        } else {
-                            i7 = i2 + 5;
-                            byte b2 = bArr[i5];
-                            i = (i9 ^ (b2 << 28)) ^ 266354560;
-                            if (b2 < 0) {
-                                i5 = i2 + 6;
-                                if (bArr[i7] < 0) {
-                                    i7 = i2 + 7;
-                                    if (bArr[i5] < 0) {
-                                        i5 = i2 + 8;
-                                        if (bArr[i7] < 0) {
-                                            i7 = i2 + 9;
-                                            if (bArr[i5] < 0) {
-                                                i5 = i2 + 10;
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    i5 = i7;
+    public final void b(int i, int i2) {
+        int i3;
+        int i4;
+        int i5;
+        rl2[] rl2VarArr = this.f;
+        int i6 = 0;
+        if (rl2VarArr != null) {
+            if (rl2VarArr.length != i) {
+                for (rl2 rl2Var : rl2VarArr) {
+                    removeView(rl2Var);
                 }
-                this.f = i5;
-                return i;
-            }
-        }
-        return (int) D();
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:40:0x00ad, code lost:
-    
-        if (r3[r2] < 0) goto L39;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final long C() {
-        long j;
-        long j2;
-        long j3;
-        long j4;
-        int i;
-        int i2 = this.f;
-        int i3 = this.d;
-        if (i3 != i2) {
-            int i4 = i2 + 1;
-            byte[] bArr = this.c;
-            byte b = bArr[i2];
-            if (b >= 0) {
-                this.f = i4;
-                return b;
-            }
-            if (i3 - i4 >= 9) {
-                int i5 = i2 + 2;
-                int i6 = b ^ (bArr[i4] << 7);
-                if (i6 >= 0) {
-                    int i7 = i2 + 3;
-                    int i8 = i6 ^ (bArr[i5] << 14);
-                    if (i8 >= 0) {
-                        j4 = i8 ^ 16256;
-                    } else {
-                        i5 = i2 + 4;
-                        int i9 = i8 ^ (bArr[i7] << 21);
-                        if (i9 < 0) {
-                            i = i9 ^ (-2080896);
-                        } else {
-                            i7 = i2 + 5;
-                            long j5 = i9 ^ (bArr[i5] << 28);
-                            if (j5 < 0) {
-                                i5 = i2 + 6;
-                                long j6 = j5 ^ (bArr[i7] << 35);
-                                if (j6 < 0) {
-                                    j2 = -34093383808L;
-                                } else {
-                                    i7 = i2 + 7;
-                                    j5 = j6 ^ (bArr[i5] << 42);
-                                    if (j5 >= 0) {
-                                        j3 = 4363953127296L;
-                                    } else {
-                                        i5 = i2 + 8;
-                                        j6 = j5 ^ (bArr[i7] << 49);
-                                        if (j6 >= 0) {
-                                            long j7 = (j6 ^ (bArr[i5] << 56)) ^ 71499008037633920L;
-                                            i5 = j7 < 0 ? i2 + 10 : i2 + 9;
-                                            j = j7;
-                                            this.f = i5;
-                                            return j;
-                                        }
-                                        j2 = -558586000294016L;
-                                    }
-                                }
-                                j = j2 ^ j6;
-                                this.f = i5;
-                                return j;
-                            }
-                            j3 = 266354560;
-                            j4 = j3 ^ j5;
-                        }
+            } else {
+                while (true) {
+                    rl2[] rl2VarArr2 = this.f;
+                    if (i6 >= rl2VarArr2.length) {
+                        return;
                     }
-                    i5 = i7;
-                    j = j4;
-                    this.f = i5;
-                    return j;
+                    rl2VarArr2[i6].setText("");
+                    i6++;
                 }
-                i = i6 ^ (-128);
-                j = i;
-                this.f = i5;
-                return j;
             }
         }
-        return D();
-    }
-
-    public final long D() {
-        long j = 0;
-        for (int i = 0; i < 64; i += 7) {
-            int i2 = this.f;
-            if (i2 == this.d) {
-                throw eu5.e();
-            }
-            this.f = i2 + 1;
-            j |= (r3 & Byte.MAX_VALUE) << i;
-            if ((this.c[i2] & 128) == 0) {
-                return j;
-            }
-        }
-        throw eu5.c();
-    }
-
-    public final void E() {
-        int i = this.d + this.e;
-        this.d = i;
-        int i2 = i - this.g;
-        int i3 = this.i;
-        if (i2 <= i3) {
-            this.e = 0;
-            return;
-        }
-        int i4 = i2 - i3;
-        this.e = i4;
-        this.d = i - i4;
-    }
-
-    public final void F(int i) {
-        if (i < 0) {
-            throw eu5.d();
-        }
-        int i2 = this.d;
-        int i3 = this.f;
-        if (i > i2 - i3) {
-            throw eu5.e();
-        }
-        this.f = i3 + i;
-    }
-
-    @Override // fl2
-    public final void a(int i) {
-        if (this.h != i) {
-            throw new eu5("Protocol message end-group tag did not match expected tag.");
-        }
-    }
-
-    @Override // fl2
-    public final int b() {
-        return this.f - this.g;
-    }
-
-    @Override // fl2
-    public final boolean c() {
-        return this.f == this.d;
-    }
-
-    @Override // fl2
-    public final void d(int i) {
-        this.i = i;
-        E();
-    }
-
-    @Override // fl2
-    public final int e(int i) {
-        if (i < 0) {
-            throw eu5.d();
-        }
-        int b = b() + i;
-        if (b < 0) {
-            throw new eu5("Failed to parse the message.");
-        }
-        int i2 = this.i;
-        if (b > i2) {
-            throw eu5.e();
-        }
-        this.i = b;
-        E();
-        return i2;
-    }
-
-    @Override // fl2
-    public final boolean f() {
-        return C() != 0;
-    }
-
-    @Override // fl2
-    public final o51 g() {
-        byte[] bArr;
-        int B = B();
-        byte[] bArr2 = this.c;
-        if (B > 0) {
-            int i = this.d;
-            int i2 = this.f;
-            if (B <= i - i2) {
-                o51 j = o51.j(i2, B, bArr2);
-                this.f += B;
-                return j;
-            }
-        }
-        if (B == 0) {
-            return o51.c;
-        }
-        if (B > 0) {
-            int i3 = this.d;
-            int i4 = this.f;
-            if (B > i3 - i4) {
-                throw eu5.e();
-            }
-            int i5 = B + i4;
-            this.f = i5;
-            bArr = Arrays.copyOfRange(bArr2, i4, i5);
-        } else {
-            if (B != 0) {
-                throw eu5.d();
-            }
-            bArr = st5.b;
-        }
-        o51 o51Var = o51.c;
-        return new o51(bArr);
-    }
-
-    @Override // fl2
-    public final double h() {
-        return Double.longBitsToDouble(A());
-    }
-
-    @Override // fl2
-    public final int i() {
-        return B();
-    }
-
-    @Override // fl2
-    public final int j() {
-        return z();
-    }
-
-    @Override // fl2
-    public final long k() {
-        return A();
-    }
-
-    @Override // fl2
-    public final float l() {
-        return Float.intBitsToFloat(z());
-    }
-
-    @Override // fl2
-    public final int m() {
-        return B();
-    }
-
-    @Override // fl2
-    public final long n() {
-        return C();
-    }
-
-    @Override // fl2
-    public final int o() {
-        return z();
-    }
-
-    @Override // fl2
-    public final long p() {
-        return A();
-    }
-
-    @Override // fl2
-    public final int q() {
-        int B = B();
-        return (B >>> 1) ^ (-(B & 1));
-    }
-
-    @Override // fl2
-    public final long r() {
-        long C = C();
-        return (C >>> 1) ^ (-(C & 1));
-    }
-
-    @Override // fl2
-    public final String s() {
-        int B = B();
-        if (B > 0) {
-            int i = this.d;
-            int i2 = this.f;
-            if (B <= i - i2) {
-                String str = new String(this.c, i2, B, st5.a);
-                this.f += B;
-                return str;
-            }
-        }
-        if (B == 0) {
-            return "";
-        }
-        if (B < 0) {
-            throw eu5.d();
-        }
-        throw eu5.e();
-    }
-
-    @Override // fl2
-    public final String t() {
-        int B = B();
-        if (B > 0) {
-            int i = this.d;
-            int i2 = this.f;
-            if (B <= i - i2) {
-                String a = dgc.a.a(i2, B, this.c);
-                this.f += B;
-                return a;
-            }
-        }
-        if (B == 0) {
-            return "";
-        }
-        if (B <= 0) {
-            throw eu5.d();
-        }
-        throw eu5.e();
-    }
-
-    @Override // fl2
-    public final int u() {
-        if (c()) {
-            this.h = 0;
-            return 0;
-        }
-        int B = B();
-        this.h = B;
-        if ((B >>> 3) != 0) {
-            return B;
-        }
-        throw new eu5("Protocol message contained an invalid tag (zero).");
-    }
-
-    @Override // fl2
-    public final int v() {
-        return B();
-    }
-
-    @Override // fl2
-    public final long w() {
-        return C();
-    }
-
-    @Override // fl2
-    public final boolean x(int i) {
-        int i2 = i & 7;
-        int i3 = 0;
-        if (i2 != 0) {
-            if (i2 == 1) {
-                F(8);
-                return true;
-            }
-            if (i2 == 2) {
-                F(B());
-                return true;
-            }
+        this.f = new rl2[i];
+        int i7 = 0;
+        while (i7 < i) {
+            this.f[i7] = new bl2(this, getContext(), i7, i);
+            this.f[i7].setImeOptions(268435461);
+            this.f[i7].setTextSize(1, 20.0f);
+            this.f[i7].setMaxLines(1);
+            this.f[i7].setTypeface(gl.o());
+            this.f[i7].setPadding(0, 0, 0, 0);
+            this.f[i7].setGravity(17);
+            rl2[] rl2VarArr3 = this.f;
             if (i2 == 3) {
-                y();
-                a(((i >>> 3) << 3) | 4);
-                return true;
+                rl2VarArr3[i7].setEnabled(false);
+                this.f[i7].setInputType(0);
+                this.f[i7].setVisibility(8);
+            } else {
+                rl2VarArr3[i7].setInputType(3);
             }
-            if (i2 == 4) {
-                return false;
+            int i8 = 42;
+            int i9 = 10;
+            if (i2 == 10) {
+                i3 = 47;
+            } else {
+                i3 = 34;
+                if (i2 == 11) {
+                    i8 = 28;
+                    i9 = 5;
+                } else {
+                    i9 = 7;
+                    i4 = 42;
+                    i5 = 34;
+                    addView(this.f[i7], uxe.t(i5, i4, 1, 0, 0, i7 == i + (-1) ? i9 : 0, 0));
+                    this.f[i7].addTextChangedListener(new cl2(this, i7, i));
+                    this.f[i7].setOnEditorActionListener(new j(this, (byte) 9));
+                    i7++;
+                }
             }
-            if (i2 != 5) {
-                throw eu5.b();
+            i5 = i8;
+            i4 = i3;
+            addView(this.f[i7], uxe.t(i5, i4, 1, 0, 0, i7 == i + (-1) ? i9 : 0, 0));
+            this.f[i7].addTextChangedListener(new cl2(this, i7, i));
+            this.f[i7].setOnEditorActionListener(new j(this, (byte) 9));
+            i7++;
+        }
+    }
+
+    public final void c(String str, boolean z) {
+        if (this.f != null) {
+            int i = 0;
+            if (z) {
+                int i2 = 0;
+                while (true) {
+                    rl2[] rl2VarArr = this.f;
+                    if (i2 >= rl2VarArr.length) {
+                        break;
+                    }
+                    if (rl2VarArr[i2].isFocused()) {
+                        i = i2;
+                        break;
+                    }
+                    i2++;
+                }
             }
-            F(4);
+            for (int i3 = i; i3 < Math.min(this.f.length, str.length() + i); i3++) {
+                this.f[i3].setText(Character.toString(str.charAt(i3 - i)));
+            }
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        for (int i = 0; i < getChildCount(); i++) {
+            View childAt = getChildAt(i);
+            if (childAt instanceof rl2) {
+                rl2 rl2Var = (rl2) childAt;
+                if (!this.e) {
+                    if (childAt.isFocused()) {
+                        rl2Var.B(1.0f);
+                    } else if (!childAt.isFocused()) {
+                        rl2Var.B(0.0f);
+                    }
+                }
+                float successProgress = rl2Var.getSuccessProgress();
+                int f = yn2.f(successProgress, yn2.f(rl2Var.getErrorProgress(), yn2.f(rl2Var.getFocusedProgress(), ctb.w0(null, ctb.k6, false), ctb.w0(null, ctb.l6, false)), ctb.w0(null, ctb.q7, false)), ctb.w0(null, ctb.i7, false));
+                Paint paint = this.a;
+                paint.setColor(f);
+                RectF rectF = gl.P;
+                rectF.set(childAt.getLeft(), childAt.getTop(), childAt.getRight(), childAt.getBottom());
+                float f2 = this.c;
+                rectF.inset(f2, f2);
+                if (successProgress != 0.0f) {
+                    float f3 = -Math.max(0.0f, (rl2Var.getSuccessScaleProgress() - 1.0f) * this.c);
+                    rectF.inset(f3, f3);
+                }
+                canvas.drawRoundRect(rectF, gl.M(4.0f), gl.M(4.0f), paint);
+            }
+        }
+        super.dispatchDraw(canvas);
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (!(view instanceof rl2)) {
+            return super.drawChild(canvas, view, j);
+        }
+        rl2 rl2Var = (rl2) view;
+        canvas.save();
+        float f = rl2Var.W1;
+        RectF rectF = gl.P;
+        rectF.set(view.getX(), view.getY(), view.getX() + view.getMeasuredWidth(), view.getY() + view.getMeasuredHeight());
+        float f2 = this.c;
+        rectF.inset(f2, f2);
+        canvas.clipRect(rectF);
+        if (rl2Var.Y1) {
+            float f3 = (f * 0.5f) + 0.5f;
+            view.setAlpha(f);
+            canvas.scale(f3, f3, (rl2Var.getMeasuredWidth() / 2.0f) + rl2Var.getX(), (rl2Var.getMeasuredHeight() / 2.0f) + rl2Var.getY());
+        } else {
+            view.setAlpha(1.0f);
+            canvas.translate(0.0f, (1.0f - f) * view.getMeasuredHeight());
+        }
+        super.drawChild(canvas, view, j);
+        canvas.restore();
+        float f4 = rl2Var.X1;
+        if (f4 >= 1.0f) {
             return true;
         }
-        int i4 = this.d - this.f;
-        byte[] bArr = this.c;
-        if (i4 >= 10) {
-            while (i3 < 10) {
-                int i5 = this.f;
-                this.f = i5 + 1;
-                if (bArr[i5] < 0) {
-                    i3++;
-                }
-            }
-            throw eu5.c();
-        }
-        while (i3 < 10) {
-            int i6 = this.f;
-            if (i6 == this.d) {
-                throw eu5.e();
-            }
-            this.f = i6 + 1;
-            if (bArr[i6] < 0) {
-                i3++;
-            }
-        }
-        throw eu5.c();
+        canvas.save();
+        float f5 = 1.0f - f4;
+        float f6 = (f5 * 0.5f) + 0.5f;
+        canvas.scale(f6, f6, (rl2Var.getMeasuredWidth() / 2.0f) + rl2Var.getX(), (rl2Var.getMeasuredHeight() / 2.0f) + rl2Var.getY());
+        Paint paint = this.b;
+        paint.setAlpha((int) (f5 * 255.0f));
+        canvas.drawBitmap(rl2Var.Z1, rl2Var.getX(), rl2Var.getY(), paint);
+        canvas.restore();
         return true;
     }
 
-    public final int z() {
-        int i = this.f;
-        if (this.d - i < 4) {
-            throw eu5.e();
+    public String getCode() {
+        if (this.f == null) {
+            return "";
         }
-        this.f = i + 4;
-        byte[] bArr = this.c;
-        return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
+        StringBuilder sb = new StringBuilder();
+        int i = 0;
+        while (true) {
+            rl2[] rl2VarArr = this.f;
+            if (i >= rl2VarArr.length) {
+                return sb.toString();
+            }
+            sb.append(ob8.h(rl2VarArr[i].getText().toString(), false));
+            i++;
+        }
+    }
+
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        float M = gl.M(1.5f);
+        this.c = M;
+        this.a.setStrokeWidth(M);
+    }
+
+    public void setCode(String str) {
+        this.f[0].setText(str);
+    }
+
+    public void setText(String str) {
+        c(str, false);
     }
 }

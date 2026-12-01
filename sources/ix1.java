@@ -1,44 +1,63 @@
 // default package
 
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import org.telegram.messenger.beta.R;
 import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.l;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class ix1 implements k99, hj {
-    public final /* synthetic */ ChatActivityEnterView a;
+public final class ix1 extends wz1 {
+    public final /* synthetic */ ChatActivityEnterView G;
 
-    public /* synthetic */ ix1(ChatActivityEnterView chatActivityEnterView) {
-        this.a = chatActivityEnterView;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ix1(ChatActivityEnterView chatActivityEnterView, Activity activity) {
+        super(activity);
+        this.G = chatActivityEnterView;
     }
 
-    public final void a(boolean z) {
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        kc kcVar = chatActivityEnterView.W1;
-        l lVar = chatActivityEnterView.D2;
-        if (lVar != null) {
-            lVar.invalidate();
-        }
-        if (z) {
+    @Override // wz1, android.widget.ImageView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        ChatActivityEnterView chatActivityEnterView = this.G;
+        Paint paint = chatActivityEnterView.F2;
+        float[] fArr = chatActivityEnterView.f7;
+        float[] fArr2 = chatActivityEnterView.e7;
+        int i = ChatActivityEnterView.X7;
+        if (!chatActivityEnterView.r0()) {
+            super.onDraw(canvas);
+            if (getTag() == null || chatActivityEnterView.e2 == null || chatActivityEnterView.X0 || this.x || ov6.d0(chatActivityEnterView.R).v0[0].isEmpty() || paint == null) {
+                return;
+            }
+            canvas.drawCircle(gl.M(9.0f) + (getWidth() / 2), (getHeight() / 2) - gl.M(8.0f), gl.M(5.0f), paint);
             return;
         }
-        fsc fscVar = chatActivityEnterView.S1;
-        if (fscVar != null) {
-            l99 l99Var = chatActivityEnterView.i1;
-            fscVar.c(Math.round(Math.max(1.0f, (l99Var.w - l99Var.s) * l99Var.r)));
+        if (chatActivityEnterView.d7 == null) {
+            r69 r69Var = new r69(R.raw.chat_audio_record_delete_outline, gl.M(28.0f), gl.M(28.0f), false, null);
+            chatActivityEnterView.d7 = r69Var;
+            r69Var.E(true);
+            chatActivityEnterView.d7.p0 = false;
+            int J0 = chatActivityEnterView.J0(ctb.Vf);
+            r69 r69Var2 = chatActivityEnterView.d7;
+            r69Var2.a0 = true;
+            r69Var2.L(J0, "Cup Grey");
+            chatActivityEnterView.d7.L(J0, "Box_Grey 2");
+            chatActivityEnterView.d7.L(J0, "Box Grey");
+            chatActivityEnterView.d7.j();
+            chatActivityEnterView.d7.M(this);
+            chatActivityEnterView.d7.O(true, 0.0f);
         }
-        hl.r(kcVar);
-        hl.e3(kcVar, 300L);
-    }
-
-    @Override // hj
-    public final void y(int i, int i2, boolean z) {
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        chatActivityEnterView.F1(z, i, i2, 0L, true);
-        z87 z87Var = chatActivityEnterView.M0;
-        if (z87Var != null) {
-            z87Var.g();
-            chatActivityEnterView.M0 = null;
+        r69 r69Var3 = chatActivityEnterView.d7;
+        float width = getWidth() / 2.0f;
+        float height = getHeight() / 2.0f;
+        float scaleX = getScaleX() != 0.0f ? getScaleX() : 1.0f;
+        float scaleY = getScaleY() != 0.0f ? getScaleY() : 1.0f;
+        if (chatActivityEnterView.l0(chatActivityEnterView.a2, fArr2) && chatActivityEnterView.l0(this, fArr)) {
+            width = pp1.z(fArr2[0], fArr[0], scaleX, width);
         }
+        float M = gl.M(14.0f) / scaleX;
+        float M2 = gl.M(14.0f) / scaleY;
+        r69Var3.setBounds(Math.round(width - M), Math.round(height - M2), Math.round(width + M), Math.round(height + M2));
+        r69Var3.draw(canvas);
     }
 }

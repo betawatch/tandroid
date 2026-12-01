@@ -1,20 +1,23 @@
 // default package
 
-import java.nio.charset.Charset;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class mk1 {
-    public static final Charset a;
+public final class mk1 extends tk1 {
+    public final tk1 a;
+    public final tk1 b;
 
-    static {
-        Charset forName = Charset.forName("UTF-8");
-        forName.getClass();
-        a = forName;
-        Charset.forName("UTF-16").getClass();
-        Charset.forName("UTF-16BE").getClass();
-        Charset.forName("UTF-16LE").getClass();
-        Charset.forName("US-ASCII").getClass();
-        Charset.forName("ISO-8859-1").getClass();
+    public mk1(tk1 tk1Var, tk1 tk1Var2) {
+        this.a = tk1Var;
+        tk1Var2.getClass();
+        this.b = tk1Var2;
+    }
+
+    @Override // tk1
+    public final boolean b(char c) {
+        return this.a.b(c) && this.b.b(c);
+    }
+
+    public final String toString() {
+        return "CharMatcher.and(" + this.a + ", " + this.b + ")";
     }
 }

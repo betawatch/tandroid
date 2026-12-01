@@ -1,37 +1,33 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes3.dex */
-public interface cm9 {
-    void B(mk0 mk0Var);
+public final /* synthetic */ class cm9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hn9 b;
+    public final /* synthetic */ gc9 c;
 
-    void D(int i);
+    public /* synthetic */ cm9(hn9 hn9Var, gc9 gc9Var, byte b) {
+        this.a = b;
+        this.b = hn9Var;
+        this.c = gc9Var;
+    }
 
-    void J(dm9 dm9Var, View view);
-
-    void L();
-
-    jw5 N(View view);
-
-    void O();
-
-    void P(bm9 bm9Var, View view);
-
-    boolean a(float f);
-
-    void b(aq9 aq9Var, String str);
-
-    void f(int i);
-
-    void i();
-
-    void onContentChanged();
-
-    void s();
-
-    void u(tj9 tj9Var, boolean z);
-
-    void z();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        gc9 gc9Var = this.c;
+        hn9 hn9Var = this.b;
+        switch (b) {
+            case 0:
+                hn9Var.setItemAnimator(gc9Var);
+                break;
+            case 1:
+                hn9Var.setItemAnimator(gc9Var);
+                break;
+            default:
+                hn9Var.setItemAnimator(gc9Var);
+                break;
+        }
+    }
 }

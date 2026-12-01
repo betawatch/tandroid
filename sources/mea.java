@@ -1,34 +1,38 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.SessionsActivity;
+import java.io.FileInputStream;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class mea extends UndoView {
-    public final /* synthetic */ SessionsActivity k0;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class mea implements pda {
+    public final wea a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mea(SessionsActivity sessionsActivity, Context context) {
-        super(context);
-        this.k0 = sessionsActivity;
+    public mea(wea weaVar) {
+        weaVar.getClass();
+        this.a = weaVar;
     }
 
-    @Override // org.telegram.ui.Components.UndoView
-    public final void d(int i, boolean z) {
-        int i2;
-        if (!z && getCurrentInfoObject() != null) {
-            TLRPC.TL_authorization tL_authorization = (TLRPC.TL_authorization) getCurrentInfoObject();
-            TL_account.resetAuthorization resetauthorization = new TL_account.resetAuthorization();
-            resetauthorization.hash = tL_authorization.hash;
-            i2 = ((e) this.k0).currentAccount;
-            ConnectionsManager.getInstance(i2).sendRequest(resetauthorization, new bo7(this, tL_authorization, (byte) 22));
+    @Override // pda
+    public final Object e() {
+        return new lea(this.a.a(null), null, null);
+    }
+
+    @Override // pda
+    public final void k(Object obj, sdc sdcVar) {
+        byte[] bytes = sz5.d.b(lea.Companion.serializer(), (lea) obj).getBytes(yk1.a);
+        bytes.getClass();
+        sdcVar.a.write(bytes);
+    }
+
+    @Override // pda
+    public final Object o(FileInputStream fileInputStream) {
+        try {
+            sz5 sz5Var = sz5.d;
+            String str = new String(t0e.b(fileInputStream), yk1.a);
+            jpf jpfVar = sz5Var.b;
+            return (lea) sz5Var.a(lea.Companion.serializer(), str);
+        } catch (Exception e) {
+            throw new dz2("Cannot parse session data", e);
         }
-        super.d(i, z);
     }
 }

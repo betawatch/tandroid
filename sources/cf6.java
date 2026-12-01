@@ -1,322 +1,97 @@
 // default package
 
 import android.content.Context;
-import android.text.InputFilter;
-import android.text.TextUtils;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
+import android.util.SparseArray;
+import android.util.SparseIntArray;
+import java.io.BufferedInputStream;
+import java.io.IOException;
+import org.telegram.tgnet.SerializedData;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class cf6 extends e implements hq7 {
-    public boolean E;
-    public int F;
-    public boolean G;
-    public odc a;
-    public fpa b;
-    public boolean c;
-    public FrameLayout d;
-    public k42 e;
-    public FrameLayout f;
-    public ue6 h;
-    public sj2 n;
-    public mb0 r;
-    public boolean s;
-    public TLRPC.TL_businessLocation w;
-    public TLRPC.GeoPoint x;
-    public String y;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class cf6 {
+    public static SparseIntArray b;
+    public static final cf6 c = new cf6();
+    public final SparseArray a;
 
-    public cf6() {
-        super(null);
-        this.F = -4;
+    public cf6(bf6 bf6Var) {
+        SparseArray sparseArray = bf6Var.a;
+        this.a = sparseArray == null ? new SparseArray() : sparseArray;
     }
 
-    public final void Y(boolean z) {
-        if (this.b != null) {
-            this.b.a(Z(), z);
-            odc odcVar = this.a;
-            if (odcVar == null || odcVar.g3 == null) {
-                return;
-            }
-            if (this.G != ((this.w == null || (this.x == null && TextUtils.isEmpty(this.y))) ? false : true)) {
-                this.a.g3.O(true);
-            }
-        }
-    }
-
-    public final boolean Z() {
-        TLRPC.GeoPoint geoPoint;
-        if (((this.x == null && TextUtils.isEmpty(this.y)) ? false : true) != (this.w != null)) {
-            return true;
-        }
-        boolean z = (this.x == null && TextUtils.isEmpty(this.y)) ? false : true;
-        TLRPC.TL_businessLocation tL_businessLocation = this.w;
-        if (z != ((tL_businessLocation == null || (tL_businessLocation.geo_point instanceof TLRPC.TL_geoPointEmpty)) ? false : true)) {
-            return true;
-        }
-        if (!TextUtils.equals(this.y, tL_businessLocation != null ? tL_businessLocation.address : "")) {
-            return true;
-        }
-        TLRPC.GeoPoint geoPoint2 = this.x;
-        boolean z2 = geoPoint2 != null;
-        TLRPC.TL_businessLocation tL_businessLocation2 = this.w;
-        if (z2 != ((tL_businessLocation2 == null || tL_businessLocation2.geo_point == null) ? false : true)) {
-            return true;
-        }
-        return geoPoint2 != null && (tL_businessLocation2 == null || (geoPoint = tL_businessLocation2.geo_point) == null || !((geoPoint instanceof TLRPC.TL_geoPointEmpty) || (geoPoint2.lat == geoPoint.lat && geoPoint2._long == geoPoint._long)));
-    }
-
-    public final void a0() {
-        if (this.b.y.f) {
-            return;
-        }
-        byte b = 0;
-        boolean z = this.x == null && TextUtils.isEmpty(this.y);
-        if (!z) {
-            if (!Z()) {
-                finishFragment();
-                return;
-            }
-            String str = this.y;
-            String trim = str == null ? "" : str.trim();
-            if (TextUtils.isEmpty(trim) || trim.length() > 96) {
-                yw0.E.a();
-                k42 k42Var = this.e;
-                int i = -this.F;
-                this.F = i;
-                hl.B3(i, k42Var, null);
-                return;
-            }
-        }
-        this.b.b(true);
-        TLRPC.UserFull Y1 = getMessagesController().Y1(getUserConfig().e());
-        TL_account.updateBusinessLocation updatebusinesslocation = new TL_account.updateBusinessLocation();
-        if (!z) {
-            if (this.x != null) {
-                updatebusinesslocation.flags |= 2;
-                TLRPC.TL_inputGeoPoint tL_inputGeoPoint = new TLRPC.TL_inputGeoPoint();
-                updatebusinesslocation.geo_point = tL_inputGeoPoint;
-                TLRPC.GeoPoint geoPoint = this.x;
-                tL_inputGeoPoint.lat = geoPoint.lat;
-                tL_inputGeoPoint._long = geoPoint._long;
-            }
-            updatebusinesslocation.flags |= 1;
-            updatebusinesslocation.address = this.y;
-            if (Y1 != null) {
-                Y1.flags2 |= 2;
-                TLRPC.TL_businessLocation tL_businessLocation = new TLRPC.TL_businessLocation();
-                Y1.business_location = tL_businessLocation;
-                tL_businessLocation.address = this.y;
-                if (this.x != null) {
-                    tL_businessLocation.flags |= 1;
-                    tL_businessLocation.geo_point = new TLRPC.TL_geoPoint();
-                    TLRPC.GeoPoint geoPoint2 = Y1.business_location.geo_point;
-                    TLRPC.GeoPoint geoPoint3 = this.x;
-                    geoPoint2.lat = geoPoint3.lat;
-                    geoPoint2._long = geoPoint3._long;
+    public static SparseArray c(Context context, String str, SparseArray sparseArray) {
+        BufferedInputStream bufferedInputStream = new BufferedInputStream(context.getAssets().open(str));
+        try {
+            SerializedData serializedData = new SerializedData(bufferedInputStream);
+            int readInt32 = serializedData.readInt32(true);
+            int i = 0;
+            if (sparseArray == null) {
+                sparseArray = new SparseArray(readInt32);
+                while (i < readInt32) {
+                    sparseArray.append(serializedData.readInt32(true), serializedData.readString(true));
+                    i++;
+                }
+            } else {
+                while (i < readInt32) {
+                    sparseArray.put(serializedData.readInt32(true), serializedData.readString(true));
+                    i++;
                 }
             }
-        } else if (Y1 != null) {
-            Y1.flags2 &= -3;
-            Y1.business_location = null;
-        }
-        getConnectionsManager().sendRequest(updatebusinesslocation, new pe6(this, b));
-        getMessagesStorage().l2(Y1, false);
-    }
-
-    public final void b0() {
-        String str;
-        jdc jdcVar;
-        if (this.s) {
-            return;
-        }
-        TLRPC.UserFull Y1 = getMessagesController().Y1(getUserConfig().e());
-        if (Y1 == null) {
-            getMessagesController().o3(getClassGuid(), getUserConfig().f(), true);
-            return;
-        }
-        TLRPC.TL_businessLocation tL_businessLocation = Y1.business_location;
-        this.w = tL_businessLocation;
-        if (tL_businessLocation != null) {
-            this.x = tL_businessLocation.geo_point;
-            str = tL_businessLocation.address;
-            this.y = str;
-        } else {
-            this.x = null;
-            str = "";
-            this.y = "";
-        }
-        k42 k42Var = this.e;
-        if (k42Var != null) {
-            this.c = true;
-            k42Var.setText(str);
-            k42 k42Var2 = this.e;
-            k42Var2.setSelection(k42Var2.getText().length());
-            this.c = false;
-        }
-        c0();
-        odc odcVar = this.a;
-        if (odcVar != null && (jdcVar = odcVar.g3) != null) {
-            jdcVar.O(true);
-        }
-        this.s = true;
-    }
-
-    public final void c0() {
-        mb0 mb0Var;
-        ue6 ue6Var = this.h;
-        if (ue6Var == null || (mb0Var = this.r) == null) {
-            return;
-        }
-        if (this.x == null) {
-            mb0Var.setImageBitmap(null);
-            return;
-        }
-        ue6Var.setAlpha(0.0f);
-        this.h.setTranslationY(-hl.M(12.0f));
-        int measuredWidth = this.r.getMeasuredWidth() <= 0 ? hl.q.x : this.r.getMeasuredWidth();
-        float f = hl.p;
-        int i = (int) (measuredWidth / f);
-        int min = Math.min(2, (int) Math.ceil(f));
-        mb0 mb0Var2 = this.r;
-        TLRPC.GeoPoint geoPoint = this.x;
-        mb0Var2.q(mp5.p(y1d.a(geoPoint.lat, geoPoint._long, 0L, min * i, min * lq7.O3, 15, min)), dp1.n(i, "_240"), this.n, null);
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.simpleActionBar.setTitle(xd6.M0(2131752671, null));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new co5(this, (byte) 5));
-        this.b = this.simpleActionBar.t(xd6.M0(2131745666, null));
-        byte b = 0;
-        Y(false);
-        FrameLayout frameLayout = new FrameLayout(context);
-        k42 k42Var = new k42(this, getParentActivity());
-        this.e = k42Var;
-        k42Var.setTextSize(1, 17.0f);
-        vsb.D(this.e, xrb.H6, null);
-        k42 k42Var2 = this.e;
-        int i = xrb.G6;
-        vsb.X(k42Var2, i, null);
-        this.e.setBackgroundDrawable(null);
-        this.e.setMaxLines(5);
-        this.e.setSingleLine(false);
-        this.e.setPadding(0, 0, hl.M(42.0f), 0);
-        this.e.setGravity((xd6.a0 ? (byte) 5 : (byte) 3) | 48);
-        this.e.setInputType(180225);
-        this.e.setHint(xd6.M0(2131752670, null));
-        vsb.v(this.e, i, null);
-        this.e.setCursorSize(hl.M(19.0f));
-        this.e.setCursorWidth(1.5f);
-        this.e.addTextChangedListener(new b7(this, (byte) 26));
-        this.e.setFilters(new InputFilter[]{new se6((byte) 0)});
-        FrameLayout frameLayout2 = new FrameLayout(context);
-        this.d = frameLayout2;
-        frameLayout2.addView(this.e, rwe.d(-1, -1.0f, 48, 21.0f, 15.0f, 21.0f, 15.0f));
-        FrameLayout frameLayout3 = this.d;
-        int i2 = xrb.d6;
-        vsb.h(i2, getResourceProvider(), frameLayout3);
-        k42 k42Var3 = this.e;
-        if (k42Var3 != null) {
-            this.c = true;
-            k42Var3.setText(this.y);
-            k42 k42Var4 = this.e;
-            k42Var4.setSelection(k42Var4.getText().length());
-            this.c = false;
-        }
-        this.r = new mb0((byte) 6, context, this);
-        dkb c = yp3.c(0.2f, xrb.Gc);
-        trb resourceProvider = getResourceProvider();
-        c.m = i;
-        c.o = resourceProvider;
-        c.t = true;
-        c.k = this.r.getImageReceiver();
-        sj2 sj2Var = new sj2(c);
-        this.n = sj2Var;
-        sj2Var.setCallback(this.r);
-        vsb.h(i2, getResourceProvider(), this.r);
-        this.h = new ue6(this, context);
-        FrameLayout frameLayout4 = new FrameLayout(context);
-        this.f = frameLayout4;
-        frameLayout4.addView(this.r, rwe.c(-1.0f, -1));
-        this.f.addView(this.h, rwe.d(-2, -2.0f, 17, 0.0f, -31.0f, 0.0f, 0.0f));
-        c0();
-        odc odcVar = new odc(this, new iv4((Object) this, (byte) 15), new ie6(this, b), null);
-        this.a = odcVar;
-        odcVar.u1();
-        this.a.setSectionsDrawBackground(true);
-        odc odcVar2 = this.a;
-        odcVar2.g3.r = false;
-        frameLayout.addView(odcVar2, rwe.c(-1.0f, -1));
-        b0();
-        this.fragmentView = frameLayout;
-        return frameLayout;
-    }
-
-    @Override // hq7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == lq7.E0) {
-            b0();
+            bufferedInputStream.close();
+            return sparseArray;
+        } catch (Throwable th) {
+            try {
+                bufferedInputStream.close();
+            } catch (Throwable th2) {
+                th.addSuppressed(th2);
+            }
+            throw th;
         }
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final ra9 getListViewForSimpleGlass() {
-        return this.a;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSwipeBackEnabled(MotionEvent motionEvent) {
-        return !Z();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onBackPressed(boolean z) {
-        byte b = 1;
-        boolean z2 = this.x == null && TextUtils.isEmpty(this.y);
-        if (!Z() || z2) {
-            return super.onBackPressed(z);
+    public final String a(String str) {
+        if (str == null) {
+            return null;
         }
-        if (z) {
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-            String M0 = xd6.M0(2131743482, null);
-            id idVar = alertDialog$Builder.a;
-            idVar.S = M0;
-            idVar.U = xd6.M0(2131752663, null);
-            alertDialog$Builder.j(xd6.M0(2131754201, null), new ie6(this, b));
-            alertDialog$Builder.g(xd6.M0(2131747299, null), new ie6(this, (byte) 2));
-            showDialog(idVar);
+        return (String) this.a.get(str.hashCode());
+    }
+
+    public final String b(int i, Context context, String str) {
+        String a = str != null ? a(str) : null;
+        if (a != null || i == 0) {
+            return a;
         }
-        return false;
+        if (context != null && i != 0) {
+            SparseIntArray sparseIntArray = b;
+            if (sparseIntArray == null) {
+                try {
+                    BufferedInputStream bufferedInputStream = new BufferedInputStream(context.getResources().getAssets().open("string_resource_ids.bin"));
+                    try {
+                        SerializedData serializedData = new SerializedData(bufferedInputStream);
+                        int readInt32 = serializedData.readInt32(true);
+                        SparseIntArray sparseIntArray2 = new SparseIntArray(readInt32);
+                        for (int i2 = 0; i2 < readInt32; i2++) {
+                            sparseIntArray2.append(serializedData.readInt32(true), serializedData.readInt32(true));
+                        }
+                        bufferedInputStream.close();
+                        b = sparseIntArray2;
+                        sparseIntArray = sparseIntArray2;
+                    } finally {
+                    }
+                } catch (IOException e) {
+                    qmb.h(e);
+                    return null;
+                }
+            }
+            int i3 = sparseIntArray.get(i);
+            if (i3 != 0) {
+                return (String) this.a.get(i3);
+            }
+        }
+        return null;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        getNotificationCenter().b(this, lq7.E0);
-        return super.onFragmentCreate();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        getNotificationCenter().n(this, lq7.E0);
-        super.onFragmentDestroy();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        return true;
+    public cf6() {
+        this.a = new SparseArray();
     }
 }

@@ -1,25 +1,60 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class v94 {
-    public final byte a;
-    public final int b;
-    public final String c;
-    public final String d;
-    public final byte e;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public v94(int i, int i2, String str, String str2) {
-        this.a = (byte) 1;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class v94 implements TextWatcher {
+    public boolean a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ t94 c;
+    public final /* synthetic */ TextView[] d;
+    public final /* synthetic */ TLRPC.TL_factCheck e;
+
+    public v94(int i, t94 t94Var, TextView[] textViewArr, TLRPC.TL_factCheck tL_factCheck) {
         this.b = i;
-        this.c = str;
-        this.d = str2;
-        this.e = i2;
+        this.c = t94Var;
+        this.d = textViewArr;
+        this.e = tL_factCheck;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public v94(int i) {
-        this.a = i;
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        if (this.a) {
+            return;
+        }
+        int length = editable.length();
+        boolean z = true;
+        int i = this.b;
+        if (length > i) {
+            this.a = true;
+            editable.delete(i, editable.length());
+            t94 t94Var = this.c;
+            gl.A3(t94Var);
+            try {
+                t94Var.performHapticFeedback(3, 2);
+            } catch (Exception unused) {
+            }
+            this.a = false;
+        }
+        TextView[] textViewArr = this.d;
+        if (textViewArr[0] != null) {
+            if (editable.length() <= 0 && this.e != null) {
+                z = false;
+            }
+            textViewArr[0].setText(ve6.M0(z ? 2131751311 : 2131746040, null));
+            textViewArr[0].setTextColor(ctb.w0(null, z ? ctb.H5 : ctb.q7, false));
+        }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

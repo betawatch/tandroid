@@ -1,267 +1,144 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.text.SpannableStringBuilder;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.RectF;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class iy3 implements ax2 {
-    public final /* synthetic */ xy3 a;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final class iy3 extends View {
+    public final RectF E;
+    public final RectF F;
+    public float G;
+    public ex3 H;
+    public int I;
+    public final TextPaint a;
+    public final Paint b;
+    public StaticLayout c;
+    public float d;
+    public float e;
+    public StaticLayout f;
+    public float h;
+    public float n;
+    public StaticLayout r;
+    public float s;
+    public float w;
+    public final RectF x;
+    public final RectF y;
 
-    public iy3(xy3 xy3Var) {
-        this.a = xy3Var;
+    public iy3(Context context) {
+        super(context);
+        this.a = new TextPaint(1);
+        this.b = new Paint(1);
+        this.x = new RectF();
+        this.y = new RectF();
+        this.E = new RectF();
+        this.F = new RectF();
     }
 
-    @Override // ax2
-    public final boolean A() {
-        return false;
-    }
-
-    @Override // ax2
-    public final boolean B(TLRPC.Document document) {
-        return wec.h(wec.t0).p() && a77.H2(document);
-    }
-
-    @Override // ax2
-    public final String E(boolean z) {
-        return null;
-    }
-
-    @Override // ax2
-    public final void G(TLRPC.Document document) {
-        SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(a77.U(document));
-        valueOf.setSpan(new hm(document, (Paint.FontMetricsInt) null), 0, valueOf.length(), 33);
-        if (hl.g(valueOf)) {
-            xy3 xy3Var = this.a;
-            new e31((FrameLayout) xy3Var.b, xy3Var.J0).i(xd6.M0(2131751141, null)).j();
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.drawColor(-14737633);
+        Paint paint = this.b;
+        paint.setColor(-13224394);
+        float f = this.G;
+        int i = (int) f;
+        RectF rectF = this.E;
+        RectF rectF2 = this.y;
+        RectF rectF3 = this.x;
+        RectF rectF4 = i <= 0 ? rectF3 : i == 1 ? rectF2 : rectF;
+        int ceil = (int) Math.ceil(f);
+        RectF rectF5 = ceil <= 0 ? rectF3 : ceil == 1 ? rectF2 : rectF;
+        float f2 = this.G;
+        RectF rectF6 = this.F;
+        gl.W1(f2 - ((int) f2), rectF4, rectF5, rectF6);
+        canvas.drawRoundRect(rectF6, gl.M(20.0f), gl.M(20.0f), paint);
+        StaticLayout staticLayout = this.c;
+        TextPaint textPaint = this.a;
+        if (staticLayout != null) {
+            canvas.save();
+            canvas.translate((rectF3.left + gl.M(12.0f)) - this.e, pp1.z(rectF3.height(), this.c.getHeight(), 2.0f, rectF3.top));
+            textPaint.setColor(yn2.f(Utilities.i(1.0f - Math.abs(this.G - 0.0f), 1.0f, 0.0f), -8158333, -1));
+            this.c.draw(canvas);
+            canvas.restore();
+        }
+        if (this.f != null) {
+            canvas.save();
+            canvas.translate((rectF2.left + gl.M(12.0f)) - this.n, pp1.z(rectF2.height(), this.f.getHeight(), 2.0f, rectF2.top));
+            textPaint.setColor(yn2.f(Utilities.i(1.0f - Math.abs(this.G - 1.0f), 1.0f, 0.0f), -8158333, -1));
+            this.f.draw(canvas);
+            canvas.restore();
+        }
+        if (this.r != null) {
+            canvas.save();
+            canvas.translate((rectF.left + gl.M(12.0f)) - this.w, pp1.z(rectF.height(), this.r.getHeight(), 2.0f, rectF.top));
+            textPaint.setColor(yn2.f(Utilities.i(1.0f - Math.abs(this.G - 2.0f), 1.0f, 0.0f), -8158333, -1));
+            this.r.draw(canvas);
+            canvas.restore();
         }
     }
 
-    @Override // ax2
-    public final boolean H() {
-        return false;
-    }
-
-    @Override // ax2
-    public final jw5 J(ViewGroup viewGroup) {
-        return null;
-    }
-
-    @Override // ax2
-    public final boolean M() {
-        return false;
-    }
-
-    @Override // ax2
-    public final boolean Q(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override // ax2
-    public final Boolean T(TLRPC.Document document) {
-        TLRPC.User f;
-        if (!wec.h(wec.t0).p() || !a77.H2(document) || (f = wec.h(wec.t0).f()) == null) {
-            return null;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), gl.M(40.0f) + gl.n);
+        if (getMeasuredWidth() != this.I || this.c == null) {
+            float M = gl.M(14.0f);
+            TextPaint textPaint = this.a;
+            textPaint.setTextSize(M);
+            textPaint.setTypeface(gl.o());
+            String N0 = ve6.N0("Emoji");
+            int measuredWidth = getMeasuredWidth();
+            Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
+            StaticLayout staticLayout = new StaticLayout(N0, textPaint, measuredWidth, alignment, 1.0f, 0.0f, false);
+            this.c = staticLayout;
+            this.d = staticLayout.getLineCount() >= 1 ? this.c.getLineWidth(0) : 0.0f;
+            this.e = this.c.getLineCount() >= 1 ? this.c.getLineLeft(0) : 0.0f;
+            StaticLayout staticLayout2 = new StaticLayout(ve6.N0("AccDescrStickers"), textPaint, getMeasuredWidth(), alignment, 1.0f, 0.0f, false);
+            this.f = staticLayout2;
+            this.h = staticLayout2.getLineCount() >= 1 ? this.f.getLineWidth(0) : 0.0f;
+            this.n = this.f.getLineCount() >= 1 ? this.f.getLineLeft(0) : 0.0f;
+            StaticLayout staticLayout3 = new StaticLayout(ve6.M0(2131754875, null), textPaint, getMeasuredWidth(), alignment, 1.0f, 0.0f, false);
+            this.r = staticLayout3;
+            this.s = staticLayout3.getLineCount() >= 1 ? this.r.getLineWidth(0) : 0.0f;
+            this.w = this.r.getLineCount() >= 1 ? this.r.getLineLeft(0) : 0.0f;
+            float M2 = gl.M(14.0f) / 2.0f;
+            float M3 = gl.M(66.0f) / 2.0f;
+            float measuredWidth2 = (getMeasuredWidth() - ((((((gl.M(12.0f) + this.d) + gl.M(36.0f)) + this.h) + gl.M(36.0f)) + this.s) + gl.M(12.0f))) / 2.0f;
+            this.x.set(measuredWidth2, M2, this.d + measuredWidth2 + gl.M(24.0f), M3);
+            float M4 = this.d + gl.M(36.0f) + measuredWidth2;
+            this.y.set(M4, M2, this.h + M4 + gl.M(24.0f), M3);
+            float M5 = this.h + gl.M(36.0f) + M4;
+            this.E.set(M5, M2, this.s + M5 + gl.M(24.0f), M3);
+            gl.M(36.0f);
         }
-        Long i = jfc.i(f);
-        return Boolean.valueOf(document != null && (i == null || i.longValue() != document.id));
+        this.I = getMeasuredWidth();
     }
 
-    @Override // ax2
-    public final boolean U() {
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() != 0) {
+            if (motionEvent.getAction() != 1 || this.H == null) {
+                return super.onTouchEvent(motionEvent);
+            }
+            if (this.x.contains(motionEvent.getX(), motionEvent.getY())) {
+                this.H.a(0);
+                return true;
+            }
+            if (this.y.contains(motionEvent.getX(), motionEvent.getY())) {
+                this.H.a(1);
+                return true;
+            }
+            if (this.E.contains(motionEvent.getX(), motionEvent.getY())) {
+                this.H.a(2);
+            }
+        }
         return true;
-    }
-
-    @Override // ax2
-    public final long a() {
-        return 0L;
-    }
-
-    @Override // ax2
-    public final boolean b() {
-        return false;
-    }
-
-    @Override // ax2
-    public final boolean c() {
-        e eVar = this.a.m1;
-        if (eVar instanceof cv1) {
-            return ((cv1) eVar).V7();
-        }
-        return false;
-    }
-
-    @Override // ax2
-    public final TLRPC.TL_messageMediaPoll d() {
-        return null;
-    }
-
-    @Override // ax2
-    public final boolean e(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override // ax2
-    public final boolean f() {
-        return false;
-    }
-
-    @Override // ax2
-    public final TLRPC.PollAnswer g() {
-        return null;
-    }
-
-    @Override // ax2
-    public final boolean h() {
-        return true;
-    }
-
-    @Override // ax2
-    public final boolean i() {
-        return false;
-    }
-
-    @Override // ax2
-    public final boolean j(int i) {
-        e eVar = this.a.m1;
-        if (!(eVar instanceof cv1) || !((cv1) eVar).M4()) {
-            return false;
-        }
-        if (wec.h(wec.t0).p()) {
-            return true;
-        }
-        return ((cv1) eVar).i() != null && jfc.D(((cv1) eVar).i());
-    }
-
-    @Override // ax2
-    public final boolean n() {
-        return false;
-    }
-
-    @Override // ax2
-    public final void r(TLRPC.Document document) {
-        TLRPC.EmojiStatus emojiStatus;
-        if (document == null) {
-            emojiStatus = new TLRPC.TL_emojiStatusEmpty();
-        } else {
-            TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
-            tL_emojiStatus.document_id = document.id;
-            emojiStatus = tL_emojiStatus;
-        }
-        TLRPC.User f = wec.h(wec.t0).f();
-        Object tL_emojiStatusEmpty = f == null ? new TLRPC.TL_emojiStatusEmpty() : f.emoji_status;
-        xy3 xy3Var = this.a;
-        ef7.s1(xy3Var.a).v5(emojiStatus, null);
-        hy3 hy3Var = new hy3(this, tL_emojiStatusEmpty, (byte) 0);
-        if (document != null) {
-            new e31((FrameLayout) xy3Var.b, xy3Var.J0).r(document, xd6.M0(2131745265, null), xd6.M0(2131743532, null), hy3Var).j();
-            return;
-        }
-        o21 o21Var = new o21(xy3Var.getContext(), xy3Var.J0);
-        o21Var.b.setText(xd6.M0(2131746006, null));
-        o21Var.a.setImageResource(R.drawable.msg_settings_premium);
-        u21 u21Var = new u21(xy3Var.J0, xy3Var.getContext(), true);
-        u21Var.b = hy3Var;
-        o21Var.setButton(u21Var);
-        w21.f((FrameLayout) xy3Var.b, o21Var, 1500).j();
-    }
-
-    @Override // ax2
-    public final boolean u() {
-        return true;
-    }
-
-    @Override // ax2
-    public final a77 x() {
-        return null;
-    }
-
-    @Override // ax2
-    public final boolean y() {
-        return false;
-    }
-
-    @Override // ax2
-    public final void z(TLRPC.Document document) {
-        xy3 xy3Var = this.a;
-        e eVar = xy3Var.m1;
-        if (eVar instanceof cv1) {
-            ((cv1) eVar).xb(document);
-        }
-        xy3Var.H0();
-        xy3Var.dismiss();
-    }
-
-    @Override // ax2
-    public final void D(TLRPC.Document document) {
-    }
-
-    @Override // ax2
-    public final void K(dba dbaVar) {
-    }
-
-    @Override // ax2
-    public final void N() {
-    }
-
-    @Override // ax2
-    public final void O() {
-    }
-
-    @Override // ax2
-    public final void S(String str) {
-    }
-
-    @Override // ax2
-    public final void l(String str) {
-    }
-
-    @Override // ax2
-    public final void m(TLRPC.Document document) {
-    }
-
-    @Override // ax2
-    public final void o(TLRPC.Document document) {
-    }
-
-    @Override // ax2
-    public final void p() {
-    }
-
-    @Override // ax2
-    public final void q() {
-    }
-
-    @Override // ax2
-    public final void w(String str) {
-    }
-
-    @Override // ax2
-    public final void L(Object obj, Object obj2) {
-    }
-
-    @Override // ax2
-    public final void P(TLRPC.InputStickerSet inputStickerSet, boolean z) {
-    }
-
-    @Override // ax2
-    public final void t(TLRPC.StickerSet stickerSet, String str) {
-    }
-
-    @Override // ax2
-    public final void F(CharSequence charSequence, String str, ux1 ux1Var) {
-    }
-
-    @Override // ax2
-    public final void v(Object obj, Object obj2, boolean z, int i, int i2) {
-    }
-
-    @Override // ax2
-    public final void k(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
     }
 }

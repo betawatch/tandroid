@@ -1,49 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class lfd implements ogd {
-    public final byte a;
+public final class lfd extends c4 {
+    public static final Parcelable.Creator<lfd> CREATOR = new ujd(16);
+    public final String a;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public lfd(int i) {
-        this.a = i;
+    public lfd(String str) {
+        this.a = str;
     }
 
-    @Override // java.lang.annotation.Annotation
-    public final Class annotationType() {
-        return ogd.class;
-    }
-
-    @Override // java.lang.annotation.Annotation
     public final boolean equals(Object obj) {
-        if (this == obj) {
+        if (obj == this) {
             return true;
         }
-        if (!(obj instanceof ogd)) {
-            return false;
+        if (obj instanceof lfd) {
+            return ee1.d(this.a, ((lfd) obj).a);
         }
-        ogd ogdVar = (ogd) obj;
-        return this.a == ogdVar.zza() && ggd.a.equals(ogdVar.zzb());
+        return false;
     }
 
-    @Override // java.lang.annotation.Annotation
     public final int hashCode() {
-        return (this.a ^ 14552422) + (ggd.a.hashCode() ^ 2041407134);
+        return Arrays.hashCode(new Object[]{this.a});
     }
 
-    @Override // java.lang.annotation.Annotation
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + ggd.a + ')';
-    }
-
-    @Override // ogd
-    public final int zza() {
-        return this.a;
-    }
-
-    @Override // ogd
-    public final ggd zzb() {
-        return ggd.a;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        x3f.l(parcel, 2, this.a);
+        x3f.s(parcel, r);
     }
 }

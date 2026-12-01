@@ -1,94 +1,109 @@
 // default package
 
-import android.content.SharedPreferences;
+import android.text.TextUtils;
 import android.util.Log;
-import java.io.File;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.TimeUnit;
-import org.telegram.messenger.voip.OpusDred;
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
+import org.json.JSONArray;
+import org.json.JSONObject;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
 import org.telegram.ui.Dictation.DictationAsr;
-import org.telegram.ui.Dictation.DictationLid;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wn3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ File b;
+public final class wn3 {
+    public final yn3 a;
+    public final tn3 b;
+    public final String c;
+    public final af d;
+    public volatile int[] g;
+    public int i;
+    public boolean j;
+    public volatile boolean k;
+    public volatile boolean l;
+    public volatile String n;
+    public ap3 o;
+    public final StringBuilder e = new StringBuilder();
+    public final ArrayList f = new ArrayList();
+    public String h = "";
+    public volatile int m = -1;
 
-    public /* synthetic */ wn3(File file, byte b) {
-        this.a = b;
-        this.b = file;
+    public wn3(yn3 yn3Var, vn3 vn3Var, af afVar) {
+        this.a = yn3Var;
+        this.b = (tn3) vn3Var.b;
+        this.c = (String) vn3Var.c;
+        this.d = afVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        int c;
-        byte b = this.a;
-        File file = this.b;
-        switch (b) {
-            case 0:
-                ExecutorService executorService = DictationLid.a;
-                SharedPreferences e1 = ef7.e1();
-                boolean z = true;
-                long[] jArr = {0};
-                try {
-                    CountDownLatch e = do3.e();
-                    if (e != null) {
-                        try {
-                            e.await(20000L, TimeUnit.MILLISECONDS);
-                        } catch (InterruptedException unused) {
-                        }
-                    }
-                    TLRPC.TL_transcriptionModel f = do3.f(do3.a(), "tinylid");
-                    if (f == null && !file.exists()) {
-                        Log.d("Dictation", "tinylid: not on the server");
-                    }
-                    if (do3.i(f, file)) {
-                        Log.d("Dictation", "tinylid: a newer model on the server, updating");
-                    }
-                    c = do3.c(f, file, true, new hu2(jArr, (byte) 26));
-                    if (c >= 0) {
-                        e1.edit().putLong("tinylid_checked", System.currentTimeMillis()).apply();
-                    }
-                } catch (Throwable th) {
-                    th = th;
-                    z = false;
-                }
-                if (c > 0) {
-                    DictationLid.e = true;
-                    DictationLid.g = true;
-                    try {
-                        DictationLid.a.execute(new wn3(file, (byte) 2));
-                    } catch (Throwable th2) {
-                        th = th2;
-                        try {
-                            Log.d("Dictation", "tinylid: download failed: " + th);
-                            break;
-                        } finally {
-                            if (!z) {
-                                DictationLid.h = false;
-                            }
-                            DictationLid.f = false;
-                            DictationLid.g();
-                            DictationAsr.K("tinylid.bin");
-                        }
-                    }
-                    return;
-                }
-                return;
-            case 1:
-                DictationLid.f(file);
-                return;
-            case 2:
-                DictationLid.f(file);
-                DictationLid.h = false;
-                DictationLid.g();
-                return;
-            default:
-                OpusDred.lambda$loadDocument$10(file);
-                return;
+    /* JADX WARN: Removed duplicated region for block: B:40:0x00db  */
+    /* JADX WARN: Removed duplicated region for block: B:43:? A[RETURN, SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a(String str) {
+        int i;
+        if (str == null || str.length() <= 2) {
+            return;
         }
+        int i2 = 0;
+        try {
+            JSONArray jSONArray = new JSONArray(str);
+            i = 0;
+            while (i2 < jSONArray.length()) {
+                try {
+                    JSONObject jSONObject = jSONArray.getJSONObject(i2);
+                    String optString = jSONObject.optString(TeXSymbolParser.TYPE_ATTR);
+                    int hashCode = optString.hashCode();
+                    if (hashCode != -1613589672) {
+                        if (hashCode != -1354815177) {
+                            if (hashCode == -792934015 && optString.equals("partial")) {
+                                StringBuilder sb = new StringBuilder();
+                                this.j = DictationAsr.w(jSONObject.optJSONArray("open"), jSONObject.optJSONArray("tail"));
+                                DictationAsr.m(sb, jSONObject.optJSONArray("open"), null);
+                                this.i = sb.length();
+                                DictationAsr.m(sb, jSONObject.optJSONArray("tail"), null);
+                                this.h = sb.toString();
+                                i = 1;
+                            }
+                        } else if (optString.equals("commit")) {
+                            DictationAsr.m(this.e, jSONObject.optJSONArray("words"), this.f);
+                            i = 1;
+                        }
+                    } else if (optString.equals("language")) {
+                        String optString2 = jSONObject.optString("lang");
+                        Log.d("Dictation", "tinyasr: language → " + optString2);
+                        if (!TextUtils.isEmpty(optString2)) {
+                            this.n = DictationAsr.n(optString2);
+                        }
+                    }
+                    i2++;
+                } catch (Exception e) {
+                    e = e;
+                    i2 = i;
+                    Log.e("Dictation", "tinyasr: unreadable events (" + str.length() + " chars)", e);
+                    i = i2;
+                    if (i == 0) {
+                    }
+                }
+            }
+        } catch (Exception e2) {
+            e = e2;
+        }
+        if (i == 0) {
+            b(null);
+        }
+    }
+
+    public final void b(Runnable runnable) {
+        String sb = this.e.toString();
+        String str = this.h;
+        boolean z = this.j;
+        int i = this.i;
+        ArrayList arrayList = this.f;
+        int size = arrayList.size();
+        int[] iArr = new int[size];
+        for (int i2 = 0; i2 < size; i2++) {
+            iArr[i2] = ((Integer) arrayList.get(i2)).intValue();
+        }
+        gl.d3(new ct(this, iArr, sb, str, z, i, runnable));
     }
 }

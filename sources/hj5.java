@@ -1,19 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class hj5 {
-    public final long a;
-    public final boolean b;
-    public final long c;
-    public final long d;
-    public final boolean e;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
 
-    public hj5(long j, boolean z, long j2, long j3, boolean z2) {
-        this.a = j;
-        this.b = z;
-        this.c = j2;
-        this.d = j3;
-        this.e = z2;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final class hj5 extends View implements pm4 {
+    public final gn a;
+
+    public hj5(Activity activity) {
+        super(activity);
+        gn gnVar = new gn(true, true, true);
+        this.a = gnVar;
+        gnVar.n(0.35f, 300L, q53.h);
+        gnVar.u(-1);
+        gnVar.w(gl.M(14.0f));
+        gnVar.s(gl.M(1.4f), gl.M(0.4f), 1275068416);
+        gnVar.b = 1;
+        gnVar.setCallback(this);
+        gnVar.N = gl.q.x;
+    }
+
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        super.draw(canvas);
+        int width = getWidth();
+        int height = getHeight();
+        gn gnVar = this.a;
+        gnVar.setBounds(0, 0, width, height);
+        gnVar.draw(canvas);
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.a.N = getMeasuredWidth();
+    }
+
+    @Override // pm4
+    public void setInvert(float f) {
+        this.a.u(yn2.f(f, -1, -16777216));
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.a || super.verifyDrawable(drawable);
     }
 }

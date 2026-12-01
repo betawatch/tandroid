@@ -1,19 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class v7f implements cu7 {
-    public static final v7f a = new v7f();
-
-    static {
-        irb.z(irb.q(mrd.class, irb.u(irb.q(mrd.class, new hpd(1)), 2)));
-    }
-
-    @Override // x34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class v7f {
+    public static final Object a(cz9 cz9Var, cz9 cz9Var2, hu4 hu4Var) {
+        Object br2Var;
+        Object C;
+        try {
+            ucc.a(2, hu4Var);
+            br2Var = hu4Var.invoke(cz9Var2, cz9Var);
+        } catch (Throwable th) {
+            br2Var = new br2(th, false);
         }
-        throw null;
+        zy2 zy2Var = zy2.a;
+        if (br2Var == zy2Var || (C = cz9Var.C(br2Var)) == vkd.b) {
+            return zy2Var;
+        }
+        if (C instanceof br2) {
+            throw ((br2) C).a;
+        }
+        return vkd.a(C);
     }
 }

@@ -1,46 +1,39 @@
 // default package
 
-import java.util.Random;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class gsc extends gk0 {
-    public final void g(float f, float f2) {
-        if (!oa6.e(this.r)) {
-            return;
-        }
-        int i = 0;
-        while (true) {
-            float f3 = i;
-            float f4 = this.n;
-            if (f3 >= f4) {
-                return;
-            }
-            float[] fArr = this.i;
-            float f5 = fArr[i];
-            float[] fArr2 = this.j;
-            float f6 = fArr2[i];
-            float f7 = (f6 * f * 8.2f * 1.0f) + (0.8f * f6) + f5;
-            fArr[i] = f7;
-            if (f7 >= 1.0f) {
-                fArr[i] = 0.0f;
-                float[] fArr3 = this.g;
-                this.e[i] = fArr3[i];
-                float[] fArr4 = this.h;
-                this.f[i] = fArr4[i];
-                if (f2 < 1.0f) {
-                    float f8 = 360.0f / f4;
-                    float f9 = this.b;
-                    float f10 = this.a;
-                    Random random = this.m;
-                    fArr3[i] = (Math.abs((random.nextInt() % 100.0f) / 100.0f) * (f9 - f10) * f2) + f10;
-                    fArr4[i] = ((((random.nextInt() * f2) % 100.0f) / 100.0f) * 0.05f * f8) + (f8 * f3);
-                    fArr2[i] = (float) (((Math.abs(random.nextInt() % 100.0f) / 100.0f) * 0.003d) + 0.017d);
-                } else {
-                    c(fArr3, fArr4, i);
-                }
-            }
-            i++;
+public final /* synthetic */ class gsc implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jsc b;
+
+    public /* synthetic */ gsc(jsc jscVar, byte b) {
+        this.a = b;
+        this.b = jscVar;
+    }
+
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        jsc jscVar = this.b;
+        switch (b) {
+            case 0:
+                jscVar.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                jscVar.invalidate();
+                break;
+            case 1:
+                jscVar.x = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                jscVar.invalidate();
+                break;
+            case 2:
+                jscVar.s = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                jscVar.invalidate();
+                break;
+            default:
+                jscVar.r = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                jscVar.invalidate();
+                break;
         }
     }
 }

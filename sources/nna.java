@@ -1,98 +1,117 @@
 // default package
 
-import android.util.Log;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import java.util.Calendar;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class nna extends vjb implements kt4 {
-    public final /* synthetic */ byte a;
-    public boolean b;
-    public final /* synthetic */ rna c;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class nna extends sb9 {
+    public final Context c;
+    public final int d;
+    public final ysb e;
+    public final lna f;
+    public final ArrayList h = new ArrayList(10);
+    public final ArrayList n = new ArrayList();
+    public jla r;
+    public final /* synthetic */ eoa s;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ nna(rna rnaVar, kx2 kx2Var, byte b) {
-        super(2, kx2Var);
-        this.a = b;
-        this.c = rnaVar;
+    public nna(eoa eoaVar, Context context, int i, ysb ysbVar) {
+        this.s = eoaVar;
+        this.c = context;
+        this.d = i;
+        this.e = ysbVar;
+        this.f = new lna(this, i, ysbVar);
+        E();
     }
 
-    @Override // qf0
-    public final kx2 create(Object obj, kx2 kx2Var) {
-        byte b = this.a;
-        rna rnaVar = this.c;
-        switch (b) {
-            case 0:
-                return new nna(rnaVar, kx2Var, (byte) 0);
-            default:
-                return new nna(rnaVar, kx2Var, (byte) 1);
+    @Override // sb9
+    public final boolean D(yc9 yc9Var) {
+        return false;
+    }
+
+    public final void E() {
+        ArrayList arrayList = this.n;
+        arrayList.clear();
+        ArrayList c = this.s.w1[8].c();
+        int i = 0;
+        for (int i2 = 0; i2 < c.size(); i2++) {
+            a87 a87Var = (a87) c.get(i2);
+            if (a87Var.X != i) {
+                int i3 = a87Var.k.date;
+                TLRPC.TL_message tL_message = new TLRPC.TL_message();
+                long j = i3;
+                tL_message.message = ve6.u(j, false);
+                tL_message.id = 0;
+                Calendar calendar = Calendar.getInstance();
+                calendar.setTimeInMillis(j * 1000);
+                calendar.set(11, 0);
+                calendar.set(12, 0);
+                calendar.set(13, 0);
+                calendar.set(14, 0);
+                tL_message.date = (int) (calendar.getTimeInMillis() / 1000);
+                a87 a87Var2 = new a87(this.d, tL_message, false, false);
+                a87Var2.D = 10;
+                a87Var2.U = 1;
+                a87Var2.l0 = true;
+                arrayList.add(a87Var2);
+                i = a87Var.X;
+            }
+            arrayList.add(a87Var);
         }
     }
 
-    @Override // kt4
-    public final Object invoke(Object obj, Object obj2) {
-        byte b = this.a;
-        edc edcVar = edc.a;
-        fy2 fy2Var = (fy2) obj;
-        kx2 kx2Var = (kx2) obj2;
-        switch (b) {
-        }
-        return ((nna) create(fy2Var, kx2Var)).invokeSuspend(edcVar);
+    @Override // bc9
+    public final int b() {
+        return this.n.size();
     }
 
-    @Override // qf0
-    public final Object invokeSuspend(Object obj) {
-        byte b = this.a;
-        Object obj2 = edc.a;
-        byte b2 = 0;
-        Object obj3 = gy2.a;
-        rna rnaVar = this.c;
-        kx2 kx2Var = null;
-        switch (b) {
-            case 0:
-                boolean z = this.b;
-                if (z) {
-                    if (z) {
-                        e2f.b(obj);
-                        return obj2;
-                    }
-                    llb.g("call to 'resume' before 'invoke' with coroutine");
-                    return null;
+    @Override // bc9
+    public final int d(int i) {
+        if (i < 0) {
+            return 0;
+        }
+        ArrayList arrayList = this.n;
+        if (i < arrayList.size()) {
+            return ((a87) arrayList.get(i)).U;
+        }
+        return 0;
+    }
+
+    @Override // bc9
+    public final void f() {
+        E();
+        super.f();
+    }
+
+    @Override // bc9
+    public final void t(yc9 yc9Var, int i) {
+        if (i >= 0) {
+            ArrayList arrayList = this.n;
+            if (i < arrayList.size()) {
+                a87 a87Var = (a87) arrayList.get(i);
+                int i2 = yc9Var.f;
+                View view = yc9Var.a;
+                if (i2 == 0) {
+                    ((yc2) view).z3(a87Var, null, false, false, false, false);
+                } else {
+                    ((rl1) view).setMessageObject(a87Var);
                 }
-                e2f.b(obj);
-                wn4 wn4Var = new wn4(rnaVar.e.getData(), new mna(rnaVar, null), b2);
-                l83 l83Var = new l83(rnaVar, (byte) 2);
-                this.b = true;
-                return wn4Var.j(l83Var, this) == obj3 ? obj3 : obj2;
-            default:
-                boolean z2 = this.b;
-                try {
-                    if (!z2) {
-                        e2f.b(obj);
-                        a83 a83Var = rnaVar.e;
-                        pna pnaVar = new pna(rnaVar, kx2Var, b2);
-                        this.b = true;
-                        if (a83Var.a(pnaVar, this) == obj3) {
-                            obj2 = obj3;
-                        }
-                    } else {
-                        if (!z2) {
-                            llb.g("call to 'resume' before 'invoke' with coroutine");
-                            return null;
-                        }
-                        e2f.b(obj);
-                    }
-                    return obj2;
-                } catch (Exception e) {
-                    Log.d("FirebaseSessions", "App backgrounded, failed to update data. Message: " + e.getMessage());
-                    hda hdaVar = rnaVar.h;
-                    if (hdaVar == null) {
-                        xt5.e("localSessionData");
-                        throw null;
-                    }
-                    rnaVar.d.getClass();
-                    rnaVar.h = hda.a(hdaVar, null, pvb.a(), null, 5);
-                    return obj2;
-                }
+            }
         }
+    }
+
+    @Override // bc9
+    public final yc9 x(ViewGroup viewGroup, int i) {
+        if (i != 0) {
+            return new db9(new rl1(this.e, this.c, false));
+        }
+        ysb ysbVar = this.e;
+        mna mnaVar = new mna(this.c, this.d, false, null, ysbVar);
+        mnaVar.setDelegate(this.f);
+        return new db9(mnaVar);
     }
 }

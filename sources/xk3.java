@@ -1,47 +1,99 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_bots;
+import android.content.Context;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class xk3 {
-    public final int a;
-    public final tk3 b;
-    public boolean c;
-    public boolean d;
-    public boolean e;
-    public long f;
-    public String g;
-    public final ArrayList h = new ArrayList();
-    public boolean i = false;
+public final class xk3 extends FrameLayout {
+    public static final /* synthetic */ int M = 0;
+    public xa9 E;
+    public boolean F;
+    public oj3 G;
+    public jl3 H;
+    public boolean I;
+    public final yi3 J;
+    public final yi3 K;
+    public final /* synthetic */ yk3 L;
+    public uk3 a;
+    public jp b;
+    public zi3 c;
+    public dj3 d;
+    public ox5 e;
+    public wk3 f;
+    public int h;
+    public cj3 n;
+    public lz6 r;
+    public int s;
+    public byte w;
+    public sm4 x;
+    public xi3 y;
 
-    public xk3(int i, tk3 tk3Var) {
-        this.a = i;
-        this.b = tk3Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xk3(yk3 yk3Var, Context context) {
+        super(context);
+        this.L = yk3Var;
+        this.J = new yi3(this, (byte) 1);
+        this.K = new yi3(this, (byte) 2);
     }
 
-    public final void a() {
-        if (this.c || this.e) {
+    public final boolean a() {
+        int i = this.s;
+        return i == 0 || i == 7 || i == 8;
+    }
+
+    public final void b(boolean z) {
+        boolean z2;
+        z2 = ((e) this.L).isPaused;
+        if (z2) {
             return;
         }
-        this.c = true;
-        boolean z = this.d;
-        int i = this.a;
-        if (!z) {
-            wk3 wk3Var = new wk3(this, (byte) 0);
-            uh7 a0 = uh7.a0(i);
-            a0.a.c(new nv2(this, a0, wk3Var, (byte) 7));
-            return;
+        yi3 yi3Var = this.K;
+        if (z) {
+            gl.r(yi3Var);
+            this.a.setItemAnimator(this.y);
+            yi3Var.run();
+        } else {
+            if (this.I) {
+                return;
+            }
+            this.I = true;
+            if (!this.y.k()) {
+                this.a.setItemAnimator(null);
+            }
+            gl.e3(yi3Var, 36L);
         }
-        TL_bots.getPopularAppBots getpopularappbots = new TL_bots.getPopularAppBots();
-        getpopularappbots.limit = 20;
-        String str = this.g;
-        if (str == null) {
-            str = "";
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        ((FrameLayout.LayoutParams) this.a.getLayoutParams()).bottomMargin = 0;
+        super.onMeasure(i, i2);
+    }
+
+    @Override // android.view.View
+    public void setTranslationX(float f) {
+        k15 k15Var;
+        xk3 xk3Var;
+        if (getTranslationX() != f) {
+            super.setTranslationX(f);
+            yk3 yk3Var = this.L;
+            if (yk3Var.j3 && (xk3Var = yk3Var.f0[0]) == this) {
+                yk3Var.A0.j(Math.abs(xk3Var.getTranslationX()) / yk3Var.f0[0].getMeasuredWidth(), yk3Var.f0[1].h);
+            }
+            k15Var = ((e) yk3Var).glassEngine;
+            k15Var.g();
         }
-        getpopularappbots.offset = str;
-        ConnectionsManager.getInstance(i).sendRequest(getpopularappbots, new ye(this, (byte) 18));
+    }
+
+    @Override // android.view.View
+    public void setTranslationY(float f) {
+        k15 k15Var;
+        if (getTranslationY() != f) {
+            k15Var = ((e) this.L).glassEngine;
+            k15Var.g();
+        }
+        super.setTranslationY(f);
     }
 }

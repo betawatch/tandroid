@@ -1,21 +1,27 @@
 // default package
 
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class tca implements View.OnClickListener {
-    public final /* synthetic */ TLRPC.TL_authorization a;
-    public final /* synthetic */ yca b;
+public final class tca extends oc9 {
+    public final /* synthetic */ xx1 a;
 
-    public tca(yca ycaVar, TLRPC.TL_authorization tL_authorization) {
-        this.b = ycaVar;
-        this.a = tL_authorization;
+    public tca(xx1 xx1Var) {
+        this.a = xx1Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        this.b.E0(this.a.ip);
+    @Override // oc9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        xx1 xx1Var = this.a;
+        View view = xx1Var.u;
+        boolean z = xx1Var.w.H0() != 0;
+        Boolean bool = xx1Var.x;
+        if (bool == null || z != bool.booleanValue()) {
+            view.animate().cancel();
+            view.animate().alpha(z ? 1.0f : 0.0f).setDuration(150L).start();
+            xx1Var.x = Boolean.valueOf(z);
+        }
     }
 }

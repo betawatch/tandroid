@@ -1,75 +1,50 @@
 // default package
 
-import android.app.Activity;
 import android.content.Context;
-import android.view.OrientationEventListener;
-import org.telegram.ui.PhotoViewer;
+import android.graphics.Canvas;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class ov3 extends OrientationEventListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class ov3 extends x34 {
+    public int V2;
+    public boolean W2;
+    public boolean X2;
+    public final /* synthetic */ uv3 Y2;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ov3(byte b, Context context, Object obj) {
-        super(context);
-        this.a = b;
-        this.b = obj;
+    public ov3(uv3 uv3Var, e eVar, boolean z, Context context, boolean z2, boolean z3, ysb ysbVar, boolean z4) {
+        super(eVar, z, false, false, context, z2, null, null, z3, ysbVar, false, z4);
+        this.Y2 = uv3Var;
     }
 
-    @Override // android.view.OrientationEventListener
-    public final void onOrientationChanged(int i) {
-        Activity activity;
-        lf8 lf8Var;
-        Activity activity2;
-        byte b;
-        byte b2 = this.a;
-        Object obj = this.b;
-        switch (b2) {
-            case 0:
-                uv3 uv3Var = (uv3) obj;
-                w2d w2dVar = uv3Var.m1;
-                if (uv3Var.z1 != null && w2dVar.getVisibility() == 0 && (activity = uv3Var.s1) != null && w2dVar.U && uv3Var.G1) {
-                    if (i >= 240 && i <= 300) {
-                        uv3Var.H1 = true;
-                        break;
-                    } else if (uv3Var.H1 && i > 0) {
-                        if (i >= 330 || i <= 30) {
-                            activity.setRequestedOrientation(uv3Var.F1);
-                            uv3Var.G1 = false;
-                            uv3Var.H1 = false;
-                            break;
-                        }
-                    }
-                }
-                break;
-            default:
-                PhotoViewer photoViewer = (PhotoViewer) obj;
-                if (photoViewer.W3 != null && (lf8Var = photoViewer.z2) != null && lf8Var.getVisibility() == 0 && (activity2 = photoViewer.E) != null && (b = photoViewer.Y3) != 0) {
-                    if (b != 1) {
-                        if (i > 0 && (i >= 330 || i <= 30)) {
-                            photoViewer.Z3 = true;
-                            break;
-                        } else if (photoViewer.Z3 && i >= 240 && i <= 300) {
-                            activity2.setRequestedOrientation(photoViewer.X3);
-                            photoViewer.Y3 = (byte) 0;
-                            photoViewer.Z3 = false;
-                            break;
-                        }
-                    } else if (i >= 240 && i <= 300) {
-                        photoViewer.Z3 = true;
-                        break;
-                    } else if (photoViewer.Z3 && i > 0) {
-                        if (i >= 330 || i <= 30) {
-                            activity2.setRequestedOrientation(photoViewer.X3);
-                            photoViewer.Y3 = (byte) 0;
-                            photoViewer.Z3 = false;
-                            break;
-                        }
-                    }
-                }
-                break;
+    @Override // x34, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        uv3 uv3Var = this.Y2;
+        int i = uv3Var.L;
+        if (i == 2 || i == 3) {
+            uv3Var.h(canvas, this);
+        }
+        super.dispatchDraw(canvas);
+    }
+
+    @Override // x34, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        super.onLayout(z, i, i2, i3, i4);
+        uv3 uv3Var = this.Y2;
+        if (uv3Var.b()) {
+            int i6 = i4 - i2;
+            if (!this.W2 && uv3Var.y) {
+                this.X2 = true;
+            }
+            if (this.X2 && (i5 = this.V2) > 0 && i6 > 0 && i6 != i5) {
+                setTranslationY(i6 - i5);
+                yo8.t(animate().translationY(0.0f), gb.w, 250L);
+                this.X2 = false;
+            }
+            this.W2 = uv3Var.y;
+            this.V2 = i6;
         }
     }
 }

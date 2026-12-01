@@ -1,54 +1,53 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
+import android.os.Build;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class o11 extends FrameLayout {
-    public final /* synthetic */ p11 a;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public abstract class o11 {
+    public static final /* synthetic */ int a = 0;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public o11(p11 p11Var, Context context) {
-        super(context);
-        this.a = p11Var;
-    }
-
-    @Override // android.view.ViewGroup
-    public final void addView(View view) {
-        super.addView(view);
-        this.a.show();
-    }
-
-    public WindowManager.LayoutParams getLayout() {
-        return this.a.b;
-    }
-
-    @Override // android.view.ViewGroup, android.view.ViewManager
-    public final void removeView(View view) {
-        p11 p11Var = this.a;
-        super.removeView(view);
-        try {
-            p11Var.dismiss();
-        } catch (Exception unused) {
+    static {
+        if (Build.VERSION.SDK_INT >= 30) {
+            mpa.f(30);
+            mpa.f(31);
+            mpa.f(33);
+            mpa.f(1000000);
         }
-        w21.h(p11Var.a);
     }
 
-    public void setTouchable(boolean z) {
-        p11 p11Var = this.a;
-        WindowManager.LayoutParams layoutParams = p11Var.b;
-        if (layoutParams == null) {
-            return;
+    public static final boolean a() {
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 33) {
+            return true;
         }
-        int i = layoutParams.flags;
-        if (z) {
-            layoutParams.flags = i & (-17);
-        } else {
-            layoutParams.flags = i | 16;
+        if (i >= 32) {
+            String str = Build.VERSION.CODENAME;
+            str.getClass();
+            if (!"REL".equals(str)) {
+                Locale locale = Locale.ROOT;
+                String upperCase = str.toUpperCase(locale);
+                upperCase.getClass();
+                Integer num = upperCase.equals("BAKLAVA") ? r1 : null;
+                String upperCase2 = "Tiramisu".toUpperCase(locale);
+                upperCase2.getClass();
+                r1 = upperCase2.equals("BAKLAVA") ? 0 : null;
+                if (num != null) {
+                    if (r1 == null || num.intValue() >= r1.intValue()) {
+                        return true;
+                    }
+                } else if (r1 == null) {
+                    String upperCase3 = str.toUpperCase(locale);
+                    upperCase3.getClass();
+                    String upperCase4 = "Tiramisu".toUpperCase(locale);
+                    upperCase4.getClass();
+                    if (upperCase3.compareTo(upperCase4) >= 0) {
+                        return true;
+                    }
+                }
+            }
         }
-        p11Var.getWindow().setAttributes(layoutParams);
+        return false;
     }
 }

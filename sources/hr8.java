@@ -1,45 +1,40 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import java.util.Iterator;
+import android.util.SparseArray;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class hr8 implements fw4, ha9, oe5 {
-    public final /* synthetic */ jr8 a;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public abstract class hr8 {
+    public static final SparseArray a = new SparseArray();
+    public static final HashMap b;
 
-    public /* synthetic */ hr8(jr8 jr8Var) {
-        this.a = jr8Var;
+    static {
+        HashMap hashMap = new HashMap();
+        b = hashMap;
+        hashMap.put(gr8.a, 0);
+        hashMap.put(gr8.b, 1);
+        hashMap.put(gr8.c, 2);
+        for (gr8 gr8Var : hashMap.keySet()) {
+            a.append(((Integer) b.get(gr8Var)).intValue(), gr8Var);
+        }
     }
 
-    @Override // oe5
-    public final void a(ArrayList arrayList, boolean z, boolean z2) {
-        Iterator it = arrayList.iterator();
-        if (it.hasNext()) {
-            throw null;
+    public static int a(gr8 gr8Var) {
+        Integer num = (Integer) b.get(gr8Var);
+        if (num != null) {
+            return num.intValue();
         }
-        this.a.Z();
+        kk4.h(gr8Var, "PriorityMapping is missing known Priority value ");
+        return 0;
     }
 
-    @Override // ha9
-    public final boolean d(int i, View view) {
-        jr8 jr8Var = this.a;
-        if (i < jr8Var.r || i >= jr8Var.s) {
-            return false;
+    public static gr8 b(int i) {
+        gr8 gr8Var = (gr8) a.get(i);
+        if (gr8Var != null) {
+            return gr8Var;
         }
-        if (!jr8Var.E) {
-            throw null;
-        }
-        jr8Var.Y(Long.valueOf(jr8Var.getMessagesController().x0.keyAt(i - jr8Var.r)), view);
-        return true;
-    }
-
-    @Override // fw4
-    public final Object k(Object obj) {
-        if (((Integer) obj).intValue() == this.a.x) {
-            return Integer.valueOf(xrb.p1(0.12f, xrb.w0(null, xrb.p7, false)));
-        }
+        ue6.j(mm9.j(i, "Unknown Priority for value "));
         return null;
     }
 }

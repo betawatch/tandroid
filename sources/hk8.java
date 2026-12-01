@@ -1,236 +1,307 @@
 // default package
 
-import android.graphics.RectF;
-import android.os.SystemClock;
-import android.view.ViewGroup;
-import androidx.recyclerview.widget.RecyclerView;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import com.google.android.gms.tasks.Tasks;
-import com.google.firebase.messaging.FirebaseMessaging;
-import java.util.ArrayList;
-import org.telegram.messenger.a;
-import org.telegram.messenger.b;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.Components.RLottieNative;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.ProfileActivity;
-import org.telegram.ui.Stories.ProfileStoriesView;
-import org.telegram.ui.b0;
+import android.content.Context;
+import android.os.Build;
+import android.os.Looper;
+import android.os.Trace;
+import android.util.Pair;
+import android.view.Surface;
+import java.util.List;
+import java.util.Locale;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class hk8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class hk8 implements jlc {
+    public pr5 a;
+    public kq4 b;
+    public long c;
+    public int d;
+    public Executor e;
+    public final /* synthetic */ lk8 f;
 
-    public /* synthetic */ hk8(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public hk8(lk8 lk8Var, Context context) {
+        this.f = lk8Var;
+        jhc.O(context);
+        nr5 nr5Var = pr5.b;
+        this.a = ce9.e;
+        this.e = lk8.q;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        FirebaseMessaging firebaseMessaging;
-        Task task;
-        byte b = this.a;
-        int i = 0;
-        byte b2 = 1;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                hl.F3(((ik8) obj).a);
-                return;
-            case 1:
-                s59 s59Var = ((zn8) obj).G;
-                s59Var.getAnimatedDrawable().I(0, true, false);
-                s59Var.d();
-                return;
-            case 2:
-                ((io8) ((fo8) obj).c).E0();
-                return;
-            case 3:
-                PremiumPreviewFragment premiumPreviewFragment = ((b0) obj).c;
-                premiumPreviewFragment.showDialog(new zf5(premiumPreviewFragment.getParentActivity(), premiumPreviewFragment.getResourceProvider(), (y0) null));
-                return;
-            case 4:
-                qp8 qp8Var = (qp8) obj;
-                int size = 1073741823 - (1073741823 % qp8Var.f3.size());
-                e76 e76Var = qp8Var.g3;
-                qp8Var.t3 = size;
-                e76Var.g1(size, (qp8Var.getMeasuredHeight() - qp8Var.getChildAt(0).getMeasuredHeight()) >> 1);
-                qp8Var.C1(null, false);
-                return;
-            case 5:
-                fs8 fs8Var = (fs8) obj;
-                p56 p56Var = fs8Var.f;
-                if (fs8Var.b == 0) {
-                    fs8Var.c = true;
-                    p56Var.e(d56.ON_PAUSE);
-                }
-                if (fs8Var.a == 0 && fs8Var.c) {
-                    p56Var.e(d56.ON_STOP);
-                    fs8Var.d = true;
-                    return;
-                }
-                return;
-            case 6:
-                RectF rectF = ProfileActivity.Z6;
-                ((rs8) obj).a(0);
-                return;
-            case 7:
-                ot8 ot8Var = (ot8) obj;
-                ot8Var.G.getNotificationCenter().j(ot8Var.F);
-                return;
-            case 8:
-                ProfileActivity profileActivity = (ProfileActivity) ((st) obj).c;
-                if (profileActivity.t5 != 1.0f) {
-                    xt8 xt8Var = profileActivity.o0;
-                    while (xt8Var.E0.k(i) != xt8Var.getRealCount() - 1) {
-                        i++;
-                    }
-                    xt8Var.x(i, true);
-                    return;
-                }
-                return;
-            case 9:
-                ProfileActivity profileActivity2 = ((ru8) obj).b;
-                RectF rectF2 = ProfileActivity.Z6;
-                profileActivity2.getMessagesController().r5(profileActivity2.e1, 0, true, new yo2(profileActivity2, true, b2));
-                return;
-            case 10:
-                vu8 vu8Var = (vu8) obj;
-                vu8Var.T0(vu8Var.getTabProgress());
-                return;
-            case 11:
-                ((nv8) obj).c();
-                return;
-            case 12:
-                ((cw8) obj).a();
-                return;
-            case 13:
-                zv8 zv8Var = (zv8) obj;
-                zv8Var.f.add(zv8Var.c);
-                zv8Var.a();
-                return;
-            case 14:
-                Runnable[] runnableArr = (Runnable[]) obj;
-                runnableArr[0].run();
-                runnableArr[0] = null;
-                return;
-            case 15:
-                ((py8) obj).invalidate();
-                return;
-            case 16:
-                qy8 qy8Var = (qy8) obj;
-                if (qy8Var.getParent() instanceof ra9) {
-                    ((ra9) qy8Var.getParent()).getOnItemClickListener().d(RecyclerView.S(qy8Var), qy8Var);
-                    return;
-                } else {
-                    qy8Var.callOnClick();
-                    return;
-                }
-            case 17:
-                ((o9b) obj).e();
-                return;
-            case 18:
-                int i2 = ProfileStoriesView.t0;
-                hl.X3((ProfileStoriesView) obj);
-                return;
-            case 19:
-                try {
-                    q09 q09Var = ((p09) obj).b;
-                    if (q09Var.getParent() instanceof ViewGroup) {
-                        ((ViewGroup) q09Var.getParent()).removeView(q09Var);
-                    }
-                    q09Var.R.run();
-                    return;
-                } catch (Exception e) {
-                    ed4.g(e, true);
-                    return;
-                }
-            case 20:
-                x09 x09Var = (x09) obj;
-                x09Var.a = true;
-                int i3 = wec.t0;
-                int i4 = 0;
-                boolean z = false;
-                while (true) {
-                    ArrayList arrayList = qia.v1;
-                    if (i4 >= arrayList.size()) {
-                        if (z) {
-                            return;
-                        }
-                        x09Var.a = false;
-                        x09Var.a();
-                        return;
-                    }
-                    pia piaVar = (pia) arrayList.get(i4);
-                    if (!piaVar.c && SystemClock.elapsedRealtime() - piaVar.e >= 120000) {
-                        piaVar.c = true;
-                        ConnectionsManager.getInstance(i3).checkProxy(piaVar.a, new u09(piaVar, b2));
-                        z = true;
-                    }
-                    i4++;
-                }
-                break;
-            case 21:
-                b bVar = (b) obj;
-                try {
-                    qia.h = SystemClock.elapsedRealtime();
-                    mj4.f(a.b);
-                    synchronized (FirebaseMessaging.class) {
-                        firebaseMessaging = FirebaseMessaging.getInstance(mj4.c());
-                    }
-                    if (firebaseMessaging.d.r()) {
-                        task = Tasks.forException(new IllegalStateException("API disabled. Please use {@link #register()} instead or enable this API by removing {@code <meta-data android:name=\"firebase_messaging_installation_id_enabled\" android:value=\"true\" />} from your app's manifest."));
-                    } else {
-                        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
-                        firebaseMessaging.g.execute(new vf4(firebaseMessaging, taskCompletionSource, (byte) 5));
-                        task = taskCompletionSource.getTask();
-                    }
-                    task.addOnCompleteListener(new vd8(bVar, (byte) 11));
-                    return;
-                } catch (Throwable th) {
-                    ed4.g(th, true);
-                    return;
-                }
-            case 22:
-                ((ku0) obj).a(Boolean.FALSE);
-                return;
-            case 23:
-                lq7.f(((p49) obj).a).k(lq7.F1, new Object[0]);
-                return;
-            case 24:
-                ((RLottieNative) obj).d();
-                return;
-            case 25:
-                w79 w79Var = (w79) obj;
-                w79Var.y0 = null;
-                w79Var.g();
-                v79 v79Var = w79Var.h0;
-                if (v79Var != null) {
-                    v79Var.n();
-                    return;
-                }
-                return;
-            case 26:
-                ((t79) obj).I.a.setVisibility(4);
-                return;
-            case 27:
-                ((f99) obj).c.g3.O(true);
-                return;
-            case 28:
-                ((e99) obj).a();
-                return;
-            default:
-                i99 i99Var = (i99) ((dy0) obj).q;
-                i99Var.R = System.currentTimeMillis();
-                i99Var.S = 0L;
-                i99Var.s0 = true;
-                ((qeb) i99Var.a).a.K0.a(0L, true);
-                i99Var.invalidate();
-                return;
+    @Override // jlc
+    public final boolean a() {
+        return false;
+    }
+
+    @Override // jlc
+    public final void b(tq3 tq3Var) {
+        this.e = tp3.a;
+    }
+
+    @Override // jlc
+    public final Surface c() {
+        x1f.p(false);
+        throw null;
+    }
+
+    @Override // jlc
+    public final void d(Surface surface, qra qraVar) {
+        lk8 lk8Var = this.f;
+        Pair pair = lk8Var.l;
+        if (pair != null && ((Surface) pair.first).equals(surface) && ((qra) lk8Var.l.second).equals(qraVar)) {
+            return;
         }
+        lk8Var.l = Pair.create(surface, qraVar);
+        int i = qraVar.a;
+    }
+
+    @Override // jlc
+    public final void e(float f) {
+        lk8 lk8Var = this.f;
+        lk8Var.i.c(f);
+        lk8Var.e.e(f);
+    }
+
+    @Override // jlc
+    public final void f() {
+        lk8 lk8Var = this.f;
+        if (lk8Var.d) {
+            lk8Var.e.f();
+        }
+    }
+
+    @Override // jlc
+    public final void g() {
+        lk8 lk8Var = this.f;
+        if (lk8Var.d) {
+            lk8Var.e.g();
+        }
+    }
+
+    @Override // jlc
+    public final void h(kq4 kq4Var, long j, int i, List list) {
+        x1f.p(false);
+        this.a = pr5.q(list);
+        this.b = kq4Var;
+        jq4 a = kq4Var.a();
+        en2 en2Var = kq4Var.L;
+        if (en2Var == null || !en2Var.d()) {
+            en2Var = en2.h;
+        }
+        a.K = en2Var;
+        new kq4(a);
+        throw null;
+    }
+
+    @Override // jlc
+    public final void i(long j) {
+        this.c = j;
+    }
+
+    @Override // jlc
+    public final void j() {
+        lk8 lk8Var = this.f;
+        if (lk8Var.o >= -9223372036854775807L) {
+            lk8Var.e.j();
+        }
+    }
+
+    @Override // jlc
+    public final void k(int i) {
+        this.f.e.k(i);
+    }
+
+    @Override // jlc
+    public final void l() {
+        int i = qra.c.a;
+        this.f.l = null;
+    }
+
+    @Override // jlc
+    public final boolean m(long j, eq6 eq6Var) {
+        int i;
+        x1f.p(false);
+        long j2 = j + this.c;
+        lk8 lk8Var = this.f;
+        zjc zjcVar = lk8Var.i;
+        long j3 = zjcVar.a == -9223372036854775807L ? -9223372036854775807L : (long) (((j2 - r3) * zjcVar.c) + zjcVar.b);
+        if (j3 != -9223372036854775807L) {
+            long j4 = lk8Var.h;
+            if (j4 != -9223372036854775807L && j3 < j4 && (i = this.d) < 2) {
+                this.d = i + 1;
+                hq6 hq6Var = eq6Var.c;
+                pp6 pp6Var = eq6Var.a;
+                int i2 = eq6Var.b;
+                Trace.beginSection("dropVideoBuffer");
+                pp6Var.c(i2);
+                Trace.endSection();
+                hq6Var.Y0(0, 1);
+                return true;
+            }
+        }
+        int i3 = lk8Var.p;
+        if (i3 == -1 || i3 != 0) {
+            return false;
+        }
+        throw null;
+    }
+
+    @Override // jlc
+    public final boolean n(kq4 kq4Var) {
+        lk8 lk8Var = this.f;
+        boolean z = true;
+        x1f.p(lk8Var.n == 0);
+        en2 en2Var = kq4Var.L;
+        if (en2Var == null || !en2Var.d()) {
+            en2Var = en2.h;
+        }
+        int i = en2Var.c;
+        if (i == 7) {
+            try {
+                int i2 = Build.VERSION.SDK_INT;
+                if (i2 < 34) {
+                    if (i2 >= 33 && kte.b("EGL_EXT_gl_colorspace_bt2020_pq")) {
+                        xlb xlbVar = lk8Var.f;
+                        Looper myLooper = Looper.myLooper();
+                        myLooper.getClass();
+                        lk8Var.k = xlbVar.a(myLooper, null);
+                        lk8Var.b.a();
+                        throw null;
+                    }
+                }
+            } catch (v05 e) {
+                throw new ilc(e, kq4Var);
+            }
+        }
+        if (i == 6) {
+            if (Build.VERSION.SDK_INT < 33 || !kte.b("EGL_EXT_gl_colorspace_bt2020_pq")) {
+                z = false;
+            }
+        } else if (i == 7) {
+            z = kte.b("EGL_EXT_gl_colorspace_bt2020_hlg");
+        }
+        if (!z && Build.VERSION.SDK_INT >= 29) {
+            Locale locale = Locale.US;
+            ald.f("PlaybackVidGraphWrapper", "Color transfer " + i + " is not supported. Falling back to OpenGl tone mapping.");
+            en2 en2Var2 = en2.h;
+        } else if (i == 2 || i == 10) {
+            en2 en2Var3 = en2.h;
+        }
+        xlb xlbVar2 = lk8Var.f;
+        Looper myLooper2 = Looper.myLooper();
+        myLooper2.getClass();
+        lk8Var.k = xlbVar2.a(myLooper2, null);
+        lk8Var.b.a();
+        throw null;
+    }
+
+    @Override // jlc
+    public final void o(boolean z) {
+        hq hqVar;
+        lk8 lk8Var = this.f;
+        we3 we3Var = lk8Var.e;
+        if (lk8Var.n == 1) {
+            lk8Var.m++;
+            we3Var.o(z);
+            while (true) {
+                int s = lk8Var.j.s();
+                hqVar = lk8Var.j;
+                if (s <= 1) {
+                    break;
+                } else {
+                    hqVar.l();
+                }
+            }
+            if (hqVar.s() == 1) {
+                ((kk8) lk8Var.j.l()).getClass();
+                throw null;
+            }
+            lk8Var.o = -9223372036854775807L;
+            zlb zlbVar = lk8Var.k;
+            zlbVar.getClass();
+            zlbVar.e(new a78(lk8Var, (byte) 29));
+        }
+    }
+
+    @Override // jlc
+    public final void p(List list) {
+        if (this.a.equals(list)) {
+            return;
+        }
+        this.a = pr5.q(list);
+        kq4 kq4Var = this.b;
+        if (kq4Var == null) {
+            return;
+        }
+        jq4 a = kq4Var.a();
+        en2 en2Var = kq4Var.L;
+        if (en2Var == null || !en2Var.d()) {
+            en2Var = en2.h;
+        }
+        a.K = en2Var;
+        new kq4(a);
+        throw null;
+    }
+
+    @Override // jlc
+    public final void q(long j, long j2) {
+        this.f.e.q(j + this.c, j2);
+    }
+
+    @Override // jlc
+    public final void r(boolean z) {
+        lk8 lk8Var = this.f;
+        if (lk8Var.d) {
+            lk8Var.e.r(z);
+        }
+    }
+
+    @Override // jlc
+    public final void release() {
+        lk8 lk8Var = this.f;
+        if (lk8Var.n == 2) {
+            return;
+        }
+        zlb zlbVar = lk8Var.k;
+        if (zlbVar != null) {
+            zlbVar.f();
+        }
+        lk8Var.l = null;
+        lk8Var.n = (byte) 2;
+    }
+
+    @Override // jlc
+    public final boolean s(boolean z) {
+        return this.f.e.a.b(false);
+    }
+
+    @Override // jlc
+    public final void t(wjc wjcVar) {
+        this.f.e.k = wjcVar;
+    }
+
+    @Override // jlc
+    public final boolean v() {
+        return false;
+    }
+
+    @Override // jlc
+    public final void w() {
+        lk8 lk8Var = this.f;
+        if (lk8Var.j.s() == 0) {
+            lk8Var.e.w();
+            return;
+        }
+        hq hqVar = new hq();
+        if (lk8Var.j.s() <= 0) {
+            lk8Var.j = hqVar;
+        } else {
+            ((kk8) lk8Var.j.l()).getClass();
+            throw null;
+        }
+    }
+
+    @Override // jlc
+    public final void u() {
     }
 }

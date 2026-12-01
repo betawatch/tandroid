@@ -1,15 +1,24 @@
 // default package
 
-import java.io.File;
-import org.telegram.messenger.Utilities;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class s60 implements gv7 {
+    public static final s60 a = new s60();
+    public static final qc4 b = qc4.c("pc");
+    public static final qc4 c = qc4.c("symbol");
+    public static final qc4 d = qc4.c("file");
+    public static final qc4 e = qc4.c("offset");
+    public static final qc4 f = qc4.c("importance");
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class s60 extends w51 {
-    public final long e;
-
-    public s60(File file) {
-        super(file);
-        this.e = Utilities.getLastUsageFileTime(file.getAbsolutePath());
+    @Override // u44
+    public final void a(Object obj, Object obj2) {
+        r03 r03Var = (r03) obj;
+        hv7 hv7Var = (hv7) obj2;
+        hv7Var.g(b, ((m90) r03Var).a);
+        m90 m90Var = (m90) r03Var;
+        hv7Var.a(c, m90Var.b);
+        hv7Var.a(d, m90Var.c);
+        hv7Var.g(e, m90Var.d);
+        hv7Var.e(f, m90Var.e);
     }
 }

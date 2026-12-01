@@ -1,74 +1,41 @@
 // default package
 
-import android.content.Intent;
-import android.os.Bundle;
-import android.os.CancellationSignal;
-import android.os.Parcel;
-import android.os.ResultReceiver;
-import androidx.credentials.playservices.CredentialProviderPlayServicesImpl;
-import java.util.Collections;
-import java.util.LinkedHashSet;
-import java.util.Set;
-import java.util.concurrent.Executor;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public abstract class b33 {
-    public static final w23 a = new w23();
-    public static final Set b;
-    public static final boolean c;
-    public static final /* synthetic */ int d = 0;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class b33 extends edc {
+    public static final /* synthetic */ int b = 0;
 
     static {
-        Set set;
-        Integer[] numArr = {7, 20};
-        int length = numArr.length;
-        if (length == 0) {
-            set = m34.a;
-        } else if (length != 1) {
-            set = new LinkedHashSet(dn6.b(numArr.length));
-            for (Integer num : numArr) {
-                set.add(num);
-            }
-        } else {
-            set = Collections.singleton(numArr[0]);
-            set.getClass();
-        }
-        b = set;
-        c = true;
+        edc.h(new b33());
     }
 
-    public static void a(ResultReceiver resultReceiver, Intent intent, String str) {
-        resultReceiver.getClass();
-        intent.putExtra("TYPE", str);
-        intent.putExtra("ACTIVITY_REQUEST_CODE", c ? 1 : 0);
-        intent.putExtra("RESULT_RECEIVER", c(resultReceiver));
-        intent.setFlags(65536);
+    @Override // edc
+    public final void b(View view, fdc fdcVar, boolean z, oec oecVar, tec tecVar) {
+        fqb fqbVar = (fqb) view;
+        fqbVar.c(fdcVar.m, fdcVar.o, !fdcVar.j);
+        rua ruaVar = fqbVar.a;
+        if (fdcVar.m instanceof SpannableStringBuilder) {
+            ruaVar.setTextSize(1, 13.0f);
+            ruaVar.setTranslationY(gl.M(2.0f));
+            ruaVar.setTypeface(gl.o1("fonts/rmono.ttf"));
+        }
     }
 
-    public static boolean b(Bundle bundle, kt4 kt4Var, Executor executor, s23 s23Var, CancellationSignal cancellationSignal) {
-        executor.getClass();
-        s23Var.getClass();
-        if (!bundle.getBoolean("FAILURE_RESPONSE")) {
-            return false;
-        }
-        Object invoke = kt4Var.invoke(bundle.getString("EXCEPTION_TYPE"), bundle.getString("EXCEPTION_MESSAGE"));
-        CredentialProviderPlayServicesImpl.Companion.getClass();
-        if (o33.a(cancellationSignal)) {
-            return true;
-        }
-        executor.execute(new mv2((Object) s23Var, invoke, (byte) 18));
-        return true;
-    }
-
-    public static ResultReceiver c(ResultReceiver resultReceiver) {
-        Parcel obtain = Parcel.obtain();
-        obtain.getClass();
-        resultReceiver.getClass();
-        resultReceiver.writeToParcel(obtain, 0);
-        obtain.setDataPosition(0);
-        ResultReceiver resultReceiver2 = (ResultReceiver) ResultReceiver.CREATOR.createFromParcel(obtain);
-        obtain.recycle();
-        return resultReceiver2;
+    @Override // edc
+    public final View d(Context context, tb9 tb9Var, int i, ysb ysbVar) {
+        fqb fqbVar = new fqb(ysbVar, context, true);
+        aub.h(ctb.d6, ysbVar, fqbVar);
+        Drawable mutate = context.getDrawable(R.drawable.msg_copy).mutate();
+        aub.x(fqbVar, mutate, ctb.L6, ysbVar, PorterDuff.Mode.MULTIPLY);
+        fqbVar.setImage(mutate);
+        fqbVar.setImageClickListener(new fc1(this, context, fqbVar));
+        return fqbVar;
     }
 }

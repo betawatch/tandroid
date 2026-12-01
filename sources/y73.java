@@ -1,22 +1,27 @@
 // default package
 
-import android.net.Uri;
-import java.util.Map;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class y73 {
-    public Uri a;
-    public byte b;
-    public byte[] c;
-    public Map d;
-    public long e;
-    public long f;
-    public String g;
-    public byte h;
+public enum y73 implements qu7 {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(0),
+    b(1),
+    c(2),
+    d(3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF43(4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF51(5);
 
-    public final z73 a() {
-        u0f.l(this.a, "The uri must be set.");
-        return new z73(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h);
+    public final byte a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    y73(int i) {
+        this.a = i;
+    }
+
+    @Override // qu7
+    public final int a() {
+        return this.a;
     }
 }

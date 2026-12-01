@@ -1,62 +1,73 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes3.dex */
-public final class czc extends Drawable {
-    public final Paint a = new Paint(1);
-    public final boolean b;
-    public final int c;
+public final /* synthetic */ class czc implements lhc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nzc b;
 
-    public czc(int i, boolean z) {
-        this.b = z;
-        this.c = i;
+    public /* synthetic */ czc(nzc nzcVar, byte b) {
+        this.a = b;
+        this.b = nzcVar;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        float exactCenterX = bounds.exactCenterX();
-        float exactCenterY = bounds.exactCenterY();
-        float min = Math.min(bounds.width(), bounds.height()) / 2.0f;
-        Paint paint = this.a;
-        paint.setColor(-1);
-        canvas.drawCircle(exactCenterX, exactCenterY, min, paint);
-        paint.setColor(this.c);
-        float f = 0.5f * min;
-        float max = Math.max(hl.M(1.0f), min * 0.22f) / 2.0f;
-        canvas.drawRoundRect(exactCenterX - f, exactCenterY - max, exactCenterX + f, exactCenterY + max, max, max, paint);
-        if (this.b) {
-            canvas.drawRoundRect(exactCenterX - max, exactCenterY - f, exactCenterX + max, exactCenterY + f, max, max, paint);
+    @Override // lhc
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        nzc nzcVar = this.b;
+        switch (b) {
+            case 0:
+                nzcVar.p0((TL_wallet.walletUserAddress) obj);
+                break;
+            case 1:
+                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
+                if (wallettransaction != null) {
+                    nzcVar.f0 = wallettransaction.fee;
+                    nzcVar.C0();
+                    break;
+                }
+                break;
+            case 2:
+                TL_wallet.walletUserAddress walletuseraddress = (TL_wallet.walletUserAddress) obj;
+                nzcVar.r = false;
+                if (!TextUtils.equals((String) obj2, "WALLET_USER_UNAVAILABLE")) {
+                    nzcVar.e = walletuseraddress;
+                    if (walletuseraddress != null) {
+                        nzcVar.h = walletuseraddress.address;
+                    }
+                    va vaVar = nzcVar.a;
+                    if (vaVar != null) {
+                        vaVar.g3.O(true);
+                    }
+                    nzcVar.B0();
+                    nzcVar.r0();
+                    vyc vycVar = nzcVar.w;
+                    if (vycVar != null) {
+                        vycVar.a(nzcVar.h, nzcVar.f);
+                        break;
+                    }
+                } else {
+                    nzcVar.finishFragment();
+                    break;
+                }
+                break;
+            case 3:
+                nzcVar.h0 = (String) obj;
+                nzcVar.i0 = ((Boolean) obj2).booleanValue();
+                nzcVar.Q.setText(nzcVar.h0);
+                nzcVar.Q.setVisibility(TextUtils.isEmpty(nzcVar.h0) ? 8 : 0);
+                nzcVar.D0();
+                break;
+            default:
+                nzcVar.h0 = (String) obj;
+                nzcVar.i0 = ((Boolean) obj2).booleanValue();
+                nzcVar.Q.setText(nzcVar.h0);
+                nzcVar.Q.setVisibility(TextUtils.isEmpty(nzcVar.h0) ? 8 : 0);
+                nzcVar.D0();
+                break;
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return hl.M(20.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return hl.M(20.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

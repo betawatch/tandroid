@@ -1,35 +1,36 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class qua extends oy0 {
-    public yk3 S1;
+public final /* synthetic */ class qua implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rua b;
+    public final /* synthetic */ int c;
 
-    public qua(Context context) {
-        super(context, null, true, false, null);
-        J();
-        this.y1 = true;
-        this.x1 = true;
-        U0();
-        ra9 ra9Var = this.n1;
-        int i = this.u0;
-        ra9Var.setPadding(i, 0, i, 0);
-        this.n1.j(new jc8(this, (byte) 24));
-        this.n1.setOnItemClickListener(new h79(this, (byte) 10));
+    public /* synthetic */ qua(rua ruaVar, int i, byte b) {
+        this.a = b;
+        this.b = ruaVar;
+        this.c = i;
     }
 
-    @Override // oy0
-    public final qa9 H0(ra9 ra9Var) {
-        yk3 yk3Var = new yk3(ra9Var, getContext(), this.a, 0, true, this.J0);
-        this.S1 = yk3Var;
-        yk3Var.r = false;
-        return yk3Var;
-    }
-
-    @Override // oy0
-    public final CharSequence K0() {
-        return xd6.M0(2131745541, null);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 1;
+        int i = this.c;
+        rua ruaVar = this.b;
+        switch (b) {
+            case 0:
+                ruaVar.post(new qua(ruaVar, i, b2));
+                break;
+            default:
+                if (i == ruaVar.h) {
+                    ruaVar.f = false;
+                    ruaVar.d = true;
+                    ruaVar.b();
+                    break;
+                }
+                break;
+        }
     }
 }

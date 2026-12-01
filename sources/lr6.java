@@ -1,22 +1,84 @@
 // default package
 
-import android.os.Binder;
-import android.os.IBinder;
-import android.os.IInterface;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public abstract class lr6 extends Binder implements jm5 {
-    public static jm5 a(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public abstract class lr6 {
+    public kr6 A;
+    public CharSequence a;
+    public boolean b;
+    public String c;
+    public long d;
+    public TLRPC.Photo e;
+    public a87 f;
+    public String g;
+    public String h;
+    public String i;
+    public String j;
+    public String k;
+    public String l;
+    public long m;
+    public ArrayList n;
+    public ur6 o;
+    public ArrayList p;
+    public ArrayList q;
+    public ArrayList r;
+    public sjc s;
+    public long t;
+    public boolean u;
+    public boolean v;
+    public boolean w;
+    public int x;
+    public long y;
+    public Boolean z;
+
+    public abstract String a();
+
+    public final boolean b() {
+        ArrayList arrayList;
+        if (!this.b) {
+            return false;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("androidx.media3.session.IMediaController");
-        if (queryLocalInterface != null && (queryLocalInterface instanceof jm5)) {
-            return (jm5) queryLocalInterface;
+        sjc sjcVar = this.s;
+        if (sjcVar != null && (sjcVar.t || sjcVar.a > 0 || sjcVar.b > 0)) {
+            return true;
         }
-        im5 im5Var = new im5();
-        im5Var.a = iBinder;
-        return im5Var;
+        kr6 kr6Var = this.A;
+        return ((kr6Var == null || kr6Var.b()) && this.o == null && this.j == null && ((arrayList = this.p) == null || arrayList.isEmpty()) && this.g == null) ? false : true;
+    }
+
+    public final boolean c() {
+        Boolean bool = this.z;
+        return bool == null ? vja.d1 : bool.booleanValue();
+    }
+
+    public boolean d() {
+        return (this instanceof sr6) && ((sr6) this).d();
+    }
+
+    public void e() {
+        this.a = null;
+        this.g = null;
+        this.e = null;
+        this.f = null;
+        this.c = null;
+        this.i = null;
+        this.h = null;
+        this.j = null;
+        this.l = null;
+        this.k = null;
+        this.u = false;
+        this.v = false;
+        this.w = false;
+        this.x = 0;
+        this.p = null;
+        this.s = null;
+        this.n = null;
+        this.o = null;
+        this.r = null;
+        this.A = null;
+        this.z = null;
     }
 }

@@ -2,32 +2,10 @@
 
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class qe2 implements mub {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ re2 b;
+public interface qe2 {
+    void a(TLRPC.User user);
 
-    public /* synthetic */ qe2(re2 re2Var, byte b) {
-        this.a = b;
-        this.b = re2Var;
-    }
-
-    @Override // mub
-    public final void a(TLRPC.WallPaper wallPaper) {
-        byte b = this.a;
-        re2 re2Var = this.b;
-        switch (b) {
-            case 0:
-                ye2 ye2Var = re2Var.a;
-                ye2Var.R1.H();
-                ye2Var.dismiss();
-                break;
-            default:
-                ye2 ye2Var2 = re2Var.a;
-                ye2Var2.R1.H();
-                ye2Var2.dismiss();
-                break;
-        }
-    }
+    void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str);
 }

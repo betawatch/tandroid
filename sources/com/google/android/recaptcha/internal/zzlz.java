@@ -4,13 +4,13 @@ import android.os.Build;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
 public final class zzlz {
     public static final Map zza() {
-        v08[] v08VarArr = {new v08(-4, zzcd.zzo), new v08(-12, zzcd.zzp), new v08(-6, zzcd.zzk), new v08(-11, zzcd.zzm), new v08(-13, zzcd.zzq), new v08(-14, zzcd.zzr), new v08(-2, zzcd.zzl), new v08(-7, zzcd.zzs), new v08(-5, zzcd.zzt), new v08(-9, zzcd.zzu), new v08(-8, zzcd.zzE), new v08(-15, zzcd.zzn), new v08(-1, zzcd.zzv), new v08(-3, zzcd.zzx), new v08(-10, zzcd.zzy)};
-        LinkedHashMap linkedHashMap = new LinkedHashMap(dn6.b(15));
-        dn6.d(linkedHashMap, v08VarArr);
+        z18[] z18VarArr = {new z18(-4, zzcd.zzo), new z18(-12, zzcd.zzp), new z18(-6, zzcd.zzk), new z18(-11, zzcd.zzm), new z18(-13, zzcd.zzq), new z18(-14, zzcd.zzr), new z18(-2, zzcd.zzl), new z18(-7, zzcd.zzs), new z18(-5, zzcd.zzt), new z18(-9, zzcd.zzu), new z18(-8, zzcd.zzE), new z18(-15, zzcd.zzn), new z18(-1, zzcd.zzv), new z18(-3, zzcd.zzx), new z18(-10, zzcd.zzy)};
+        LinkedHashMap linkedHashMap = new LinkedHashMap(bo6.b(15));
+        bo6.d(linkedHashMap, z18VarArr);
         int i = Build.VERSION.SDK_INT;
         if (i >= 26) {
             linkedHashMap.put(-16, zzcd.zzw);

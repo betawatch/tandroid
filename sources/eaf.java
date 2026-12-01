@@ -1,102 +1,72 @@
 // default package
 
-import android.content.Context;
-import android.content.pm.PackageManager;
-import android.os.IBinder;
-import android.os.IInterface;
+import android.os.Bundle;
 import android.os.Parcel;
-import android.os.RemoteException;
-import android.util.Log;
+import android.os.Parcelable;
+import java.util.ArrayList;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class eaf {
-    public static Context a;
-    public static o2e b;
+public final class eaf extends c4 {
+    public static final Parcelable.Creator<eaf> CREATOR = new kaf((byte) 6);
+    public final int a;
+    public final Bundle b;
 
-    public static o2e a(Context context) {
-        o2e o2eVar;
-        r0f.h(context);
-        Log.d("eaf", "preferredRenderer: null");
-        o2e o2eVar2 = b;
-        if (o2eVar2 != null) {
-            return o2eVar2;
-        }
-        int i = u25.e;
-        int c = u25.c(context, 13400000);
-        if (c != 0) {
-            throw new t25(c);
-        }
-        Log.i("eaf", "Making Creator dynamically");
-        ClassLoader classLoader = b(context).getClassLoader();
-        try {
-            r0f.h(classLoader);
-            Class<?> loadClass = classLoader.loadClass("com.google.android.gms.maps.internal.CreatorImpl");
-            try {
-                try {
-                    IBinder iBinder = (IBinder) loadClass.newInstance();
-                    if (iBinder == null) {
-                        o2eVar = null;
-                    } else {
-                        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.maps.internal.ICreator");
-                        o2eVar = queryLocalInterface instanceof o2e ? (o2e) queryLocalInterface : new o2e(iBinder, "com.google.android.gms.maps.internal.ICreator", (byte) 6);
-                    }
-                    b = o2eVar;
-                    try {
-                        Context b2 = b(context);
-                        b2.getClass();
-                        eu7 eu7Var = new eu7(b2.getResources());
-                        Parcel R = o2eVar.R();
-                        ypd.c(R, eu7Var);
-                        R.writeInt(12451000);
-                        o2eVar.V(R, 6);
-                        return b;
-                    } catch (RemoteException e) {
-                        p4d.k(e);
-                        return null;
-                    }
-                } catch (InstantiationException unused) {
-                    throw new IllegalStateException("Unable to instantiate the dynamic class ".concat(loadClass.getName()));
-                }
-            } catch (IllegalAccessException unused2) {
-                throw new IllegalStateException("Unable to call the default constructor of ".concat(loadClass.getName()));
-            }
-        } catch (ClassNotFoundException unused3) {
-            llb.g("Unable to find dynamic class com.google.android.gms.maps.internal.CreatorImpl");
-            return null;
-        }
+    public eaf(int i, Bundle bundle) {
+        this.a = i;
+        this.b = bundle;
     }
 
-    public static Context b(Context context) {
-        Context context2;
-        Context context3 = a;
-        if (context3 != null) {
-            return context3;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        context.getApplicationContext();
-        try {
-            context2 = jt3.c(context, jt3.b, "com.google.android.gms.maps_dynamite").a;
-        } catch (Exception e) {
-            try {
-                if ("com.google.android.gms.maps_dynamite".equals("com.google.android.gms.maps_dynamite")) {
-                    Log.e("eaf", "Failed to load maps module, use pre-Chimera", e);
-                    int i = u25.e;
-                    context2 = context.createPackageContext("com.google.android.gms", 3);
-                } else {
-                    try {
-                        Log.d("eaf", "Attempting to load maps_dynamite again.");
-                        context2 = jt3.c(context, jt3.b, "com.google.android.gms.maps_dynamite").a;
-                    } catch (Exception e2) {
-                        Log.e("eaf", "Failed to load maps module, use pre-Chimera", e2);
-                        int i2 = u25.e;
-                        context2 = context.createPackageContext("com.google.android.gms", 3);
-                    }
-                }
-            } catch (PackageManager.NameNotFoundException unused) {
-                context2 = null;
+        if (!(obj instanceof eaf)) {
+            return false;
+        }
+        eaf eafVar = (eaf) obj;
+        Bundle bundle = eafVar.b;
+        if (this.a != eafVar.a) {
+            return false;
+        }
+        Bundle bundle2 = this.b;
+        if (bundle2 == null) {
+            return bundle == null;
+        }
+        if (bundle == null || bundle2.size() != bundle.size()) {
+            return false;
+        }
+        for (String str : bundle2.keySet()) {
+            if (!bundle.containsKey(str) || !r0f.a(bundle2.getString(str), bundle.getString(str))) {
+                return false;
             }
         }
-        a = context2;
-        return context2;
+        return true;
+    }
+
+    public final int hashCode() {
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(Integer.valueOf(this.a));
+        Bundle bundle = this.b;
+        if (bundle != null) {
+            for (String str : bundle.keySet()) {
+                arrayList.add(str);
+                String string = bundle.getString(str);
+                if (string != null) {
+                    arrayList.add(string);
+                }
+            }
+        }
+        return Arrays.hashCode(arrayList.toArray(new Object[0]));
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        x3f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        x3f.b(parcel, 2, this.b);
+        x3f.s(parcel, r);
     }
 }

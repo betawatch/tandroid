@@ -1,40 +1,35 @@
 // default package
 
-import android.view.View;
-import org.telegram.messenger.beta.R;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class d88 implements View.OnLongClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ t98 b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class d88 extends oc9 {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ j88 b;
 
-    public /* synthetic */ d88(t98 t98Var, byte b) {
-        this.a = b;
-        this.b = t98Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public d88(j88 j88Var, int i) {
+        this.b = j88Var;
+        this.a = i;
     }
 
-    @Override // android.view.View.OnLongClickListener
-    public final boolean onLongClick(View view) {
-        byte b = this.a;
-        t98 t98Var = this.b;
-        switch (b) {
-            case 0:
-                if (!t98Var.v0(true)) {
-                    jw5 I = jw5.I(t98Var.z0.w, t98Var.r0, view);
-                    I.b(R.drawable.msg_edit, xd6.M0(2131748556, null), new a88(t98Var, (byte) 6), false);
-                    I.l(R.drawable.menu_delete_paid, xd6.M0(2131748555, null), new a88(t98Var, (byte) 7), t98Var.A3 > 0);
-                    I.Y(5);
-                    I.f0 = true;
-                    I.c0();
-                    break;
-                } else {
-                    break;
-                }
-            default:
-                t98Var.B0.j(t98Var.v0(false));
-                break;
+    @Override // oc9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        j88 j88Var = this.b;
+        j88Var.h();
+        if (j88Var.L != null) {
+            if (j88Var.K == null || !j88Var.b()) {
+                return;
+            }
+            j88Var.K.o(false);
+            return;
         }
-        return true;
+        q88 q88Var = j88Var.q0;
+        z1b z1bVar = this.a ? q88Var.c : q88Var.b;
+        if (z1bVar == null || !j88Var.b()) {
+            return;
+        }
+        z1bVar.a();
     }
 }

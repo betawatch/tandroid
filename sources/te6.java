@@ -1,49 +1,148 @@
 // default package
 
-import android.content.Context;
-import java.util.ArrayList;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class te6 {
+    public final /* synthetic */ byte a;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class te6 extends ef6 {
-    public boolean e0;
-    public final /* synthetic */ df6 f0;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public te6(df6 df6Var, Context context, int i, long j, trb trbVar, boolean z, boolean z2) {
-        super(context, i, j, false, trbVar, false, z, z2);
-        this.f0 = df6Var;
-        this.e0 = true;
-    }
-
-    @Override // ef6
-    public final void J() {
-        this.f0.A0(null);
-    }
-
-    @Override // ef6
-    public final void N(ArrayList arrayList) {
-        int i;
-        df6 df6Var = this.f0;
-        a77 a77Var = df6Var.J0;
-        if (a77Var != null && a77Var.C3()) {
-            if (arrayList != null) {
-                i = 0;
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    ye6 ye6Var = (ye6) arrayList.get(i2);
-                    if (ye6Var != null && !jfc.D(ye6Var.c)) {
-                        i++;
-                    }
+    public final int a(int i) {
+        switch (this.a) {
+            case 0:
+                int i2 = i % 100;
+                if (i == 0) {
+                    return 1;
                 }
-            } else {
-                i = 0;
-            }
-            if (this.e0 && i == 1) {
-                df6Var.q0 = ((ye6) arrayList.get(0)).a;
-            }
-            this.e0 = false;
-            df6Var.W.setVisibility(i != 1 ? 8 : 0);
+                if (i == 1) {
+                    return 2;
+                }
+                if (i == 2) {
+                    return 4;
+                }
+                if (i2 < 3 || i2 > 10) {
+                    return (i2 < 11 || i2 > 99) ? 0 : 16;
+                }
+                return 8;
+            case 1:
+                int i3 = i % 100;
+                int i4 = i % 10;
+                if (i4 == 1 && i3 != 11) {
+                    return 2;
+                }
+                if (i4 < 2 || i4 > 4 || (i3 >= 12 && i3 <= 14)) {
+                    return (i4 == 0 || (i4 >= 5 && i4 <= 9) || (i3 >= 11 && i3 <= 14)) ? 16 : 0;
+                }
+                return 8;
+            case 2:
+                if (i == 0) {
+                    return 1;
+                }
+                if (i == 1) {
+                    return 2;
+                }
+                if (i == 2) {
+                    return 4;
+                }
+                if (i == 3) {
+                    return 8;
+                }
+                return i == 6 ? 16 : 0;
+            case 3:
+                if (i != 1) {
+                    return (i < 2 || i > 4) ? 0 : 8;
+                }
+                return 2;
+            case 4:
+                return (i < 0 || i >= 2) ? 0 : 2;
+            case 5:
+                if (i != 0) {
+                    return i == 1 ? 2 : 0;
+                }
+                return 1;
+            case 6:
+                if (i != 0) {
+                    return (i % 10 != 1 || i % 100 == 11) ? 0 : 2;
+                }
+                return 1;
+            case 7:
+                int i5 = i % 100;
+                int i6 = i % 10;
+                if (i6 != 1 || (i5 >= 11 && i5 <= 19)) {
+                    return (i6 < 2 || i6 > 9 || (i5 >= 11 && i5 <= 19)) ? 0 : 8;
+                }
+                return 2;
+            case 8:
+                return (i % 10 != 1 || i == 11) ? 0 : 2;
+            case 9:
+                int i7 = i % 100;
+                if (i == 1) {
+                    return 2;
+                }
+                if (i == 0 || (i7 >= 2 && i7 <= 10)) {
+                    return 8;
+                }
+                return (i7 < 11 || i7 > 19) ? 0 : 16;
+            case 10:
+                return 0;
+            case 11:
+                return i == 1 ? 2 : 0;
+            case 12:
+                int i8 = i % 100;
+                int i9 = i % 10;
+                if (i == 1) {
+                    return 2;
+                }
+                if (i9 < 2 || i9 > 4 || (i8 >= 12 && i8 <= 14)) {
+                    return ((i9 < 0 || i9 > 1) && (i9 < 5 || i9 > 9) && (i8 < 12 || i8 > 14)) ? 0 : 16;
+                }
+                return 8;
+            case 13:
+                int i10 = i % 100;
+                if (i == 1) {
+                    return 2;
+                }
+                return (i == 0 || (i10 >= 1 && i10 <= 19)) ? 8 : 0;
+            case 14:
+                int i11 = i % 100;
+                int i12 = i % 10;
+                if (i12 != 1 || i11 == 11) {
+                    return (i12 < 2 || i12 > 4 || (i11 >= 12 && i11 <= 14)) ? 0 : 8;
+                }
+                return 2;
+            case 15:
+                int i13 = i % 100;
+                if (i13 == 1) {
+                    return 2;
+                }
+                if (i13 == 2) {
+                    return 4;
+                }
+                return (i13 < 3 || i13 > 4) ? 0 : 8;
+            case 16:
+                if (i < 0 || i > 1) {
+                    return (i < 2 || i > 10) ? 0 : 8;
+                }
+                return 2;
+            case 17:
+                if (i != 1) {
+                    return i == 2 ? 4 : 0;
+                }
+                return 2;
+            case 18:
+                if (i == 0) {
+                    return 1;
+                }
+                if (i == 1) {
+                    return 2;
+                }
+                if (i == 2) {
+                    return 4;
+                }
+                if (i == 3) {
+                    return 8;
+                }
+                return i == 6 ? 16 : 0;
+            default:
+                return (i == 0 || i == 1) ? 2 : 0;
         }
-        super.N(arrayList);
     }
 }

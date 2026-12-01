@@ -1,30 +1,23 @@
 // default package
 
-import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class y04 extends f76 {
-    public final /* synthetic */ int r;
+public final class y04 implements View.OnFocusChangeListener {
+    public final /* synthetic */ x34 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public y04(Context context, int i) {
-        super(context);
-        this.r = i;
+    public y04(x34 x34Var) {
+        this.a = x34Var;
     }
 
-    @Override // f76
-    public final int i(int i, int i2, int i3, int i4, int i5) {
-        return super.i(i, i2, i3, i4, i5) + this.r;
-    }
-
-    @Override // f76
-    public final int m(int i) {
-        return super.m(i) << 4;
-    }
-
-    @Override // f76
-    public final int p() {
-        return -1;
+    @Override // android.view.View.OnFocusChangeListener
+    public final void onFocusChange(View view, boolean z) {
+        if (z) {
+            String[] G0 = gl.G0();
+            x34 x34Var = this.a;
+            x34Var.X0 = G0;
+            ov6.d0(x34Var.d1).O(x34Var.X0, false);
+        }
     }
 }

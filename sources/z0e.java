@@ -1,50 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class z0e extends t0e {
-    public static final z0e e = new z0e(0, new Object[0]);
-    public final transient Object[] c;
-    public final transient int d;
+public final class z0e implements gv7 {
+    public static final z0e a = new z0e();
 
-    public z0e(int i, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
+    static {
+        nsb.z(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, new ogd(1)), 2)));
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        saf.a(i, this.d);
-        Object obj = this.c[i];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override // t0e, g0e
-    public final int h(Object[] objArr) {
-        Object[] objArr2 = this.c;
-        int i = this.d;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override // g0e
-    public final int i() {
-        return this.d;
-    }
-
-    @Override // g0e
-    public final boolean k() {
-        return false;
-    }
-
-    @Override // g0e
-    public final Object[] l() {
-        return this.c;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.d;
+    @Override // u44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

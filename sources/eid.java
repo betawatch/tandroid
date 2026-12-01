@@ -1,99 +1,101 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class eid {
-    public static final int[] a = {4, 6, 6, 8, 8, 8, 8, 8, 8, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12};
-
-    public static void a(rj0 rj0Var, int i, int i2) {
-        for (int i3 = 0; i3 < i2; i3 += 2) {
-            int i4 = i - i3;
-            int i5 = i4;
-            while (true) {
-                int i6 = i + i3;
-                if (i5 <= i6) {
-                    rj0Var.c(i5, i4);
-                    rj0Var.c(i5, i6);
-                    rj0Var.c(i4, i5);
-                    rj0Var.c(i6, i5);
-                    i5++;
-                }
-            }
-        }
-        int i7 = i - i2;
-        rj0Var.c(i7, i7);
-        int i8 = i7 + 1;
-        rj0Var.c(i8, i7);
-        rj0Var.c(i7, i8);
-        int i9 = i + i2;
-        rj0Var.c(i9, i7);
-        rj0Var.c(i9, i8);
-        rj0Var.c(i9, i9 - 1);
+public final class eid extends n9d implements pid {
+    public final Bundle Z(String str, String str2, Bundle bundle) {
+        Parcel X = X();
+        X.writeInt(9);
+        X.writeString(str);
+        X.writeString(str2);
+        int i = mjd.a;
+        X.writeInt(1);
+        bundle.writeToParcel(X, 0);
+        Parcel Y = Y(X, 12);
+        Parcelable.Creator creator = Bundle.CREATOR;
+        Bundle bundle2 = (Bundle) mjd.a(Y);
+        Y.recycle();
+        return bundle2;
     }
 
-    public static qj0 b(qj0 qj0Var, int i, int i2) {
-        dw4 dw4Var;
-        int i3 = qj0Var.b / i2;
-        if (i2 == 4) {
-            dw4Var = dw4.k;
-        } else if (i2 == 6) {
-            dw4Var = dw4.j;
-        } else if (i2 == 8) {
-            dw4Var = dw4.m;
-        } else if (i2 == 10) {
-            dw4Var = dw4.i;
-        } else {
-            if (i2 != 12) {
-                wd6.i(jl9.j(i2, "Unsupported word size "));
-                return null;
-            }
-            dw4Var = dw4.h;
-        }
-        wn4 wn4Var = new wn4(dw4Var);
-        int i4 = i / i2;
-        int[] iArr = new int[i4];
-        int i5 = qj0Var.b / i2;
-        for (int i6 = 0; i6 < i5; i6++) {
-            int i7 = 0;
-            for (int i8 = 0; i8 < i2; i8++) {
-                i7 |= qj0Var.d((i6 * i2) + i8) ? 1 << ((i2 - i8) - 1) : 0;
-            }
-            iArr[i6] = i7;
-        }
-        wn4Var.T(iArr, i4 - i3);
-        qj0 qj0Var2 = new qj0();
-        qj0Var2.b(0, i % i2);
-        for (int i9 = 0; i9 < i4; i9++) {
-            qj0Var2.b(iArr[i9], i2);
-        }
-        return qj0Var2;
+    public final Bundle a0(String str, String str2, String str3) {
+        Parcel X = X();
+        X.writeInt(3);
+        X.writeString(str);
+        X.writeString(str2);
+        X.writeString(str3);
+        X.writeString(null);
+        Parcel Y = Y(X, 3);
+        Parcelable.Creator creator = Bundle.CREATOR;
+        Bundle bundle = (Bundle) mjd.a(Y);
+        Y.recycle();
+        return bundle;
     }
 
-    public static qj0 c(qj0 qj0Var, int i) {
-        qj0 qj0Var2 = new qj0();
-        int i2 = qj0Var.b;
-        int i3 = (1 << i) - 2;
-        int i4 = 0;
-        while (i4 < i2) {
-            int i5 = 0;
-            for (int i6 = 0; i6 < i; i6++) {
-                int i7 = i4 + i6;
-                if (i7 >= i2 || qj0Var.d(i7)) {
-                    i5 |= 1 << ((i - 1) - i6);
-                }
-            }
-            int i8 = i5 & i3;
-            if (i8 == i3) {
-                qj0Var2.b(i8, i);
-            } else if (i8 == 0) {
-                qj0Var2.b(i5 | 1, i);
-            } else {
-                qj0Var2.b(i5, i);
-                i4 += i;
-            }
-            i4--;
-            i4 += i;
-        }
-        return qj0Var2;
+    public final Bundle b0(int i, String str, String str2, String str3, Bundle bundle) {
+        Parcel X = X();
+        X.writeInt(i);
+        X.writeString(str);
+        X.writeString(str2);
+        X.writeString(str3);
+        X.writeString(null);
+        int i2 = mjd.a;
+        X.writeInt(1);
+        bundle.writeToParcel(X, 0);
+        Parcel Y = Y(X, 8);
+        Parcelable.Creator creator = Bundle.CREATOR;
+        Bundle bundle2 = (Bundle) mjd.a(Y);
+        Y.recycle();
+        return bundle2;
+    }
+
+    public final Bundle c0(String str, String str2, String str3) {
+        Parcel X = X();
+        X.writeInt(3);
+        X.writeString(str);
+        X.writeString(str2);
+        X.writeString(str3);
+        Parcel Y = Y(X, 4);
+        Parcelable.Creator creator = Bundle.CREATOR;
+        Bundle bundle = (Bundle) mjd.a(Y);
+        Y.recycle();
+        return bundle;
+    }
+
+    public final Bundle d0(int i, String str, String str2, String str3, Bundle bundle) {
+        Parcel X = X();
+        X.writeInt(i);
+        X.writeString(str);
+        X.writeString(str2);
+        X.writeString(str3);
+        int i2 = mjd.a;
+        X.writeInt(1);
+        bundle.writeToParcel(X, 0);
+        Parcel Y = Y(X, 11);
+        Parcelable.Creator creator = Bundle.CREATOR;
+        Bundle bundle2 = (Bundle) mjd.a(Y);
+        Y.recycle();
+        return bundle2;
+    }
+
+    public final Bundle e0(int i, String str, String str2, Bundle bundle, Bundle bundle2) {
+        Parcel X = X();
+        X.writeInt(i);
+        X.writeString(str);
+        X.writeString(str2);
+        int i2 = mjd.a;
+        X.writeInt(1);
+        bundle.writeToParcel(X, 0);
+        X.writeInt(1);
+        bundle2.writeToParcel(X, 0);
+        Parcel Y = Y(X, 901);
+        Parcelable.Creator creator = Bundle.CREATOR;
+        Bundle bundle3 = (Bundle) mjd.a(Y);
+        Y.recycle();
+        return bundle3;
     }
 }

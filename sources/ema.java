@@ -1,60 +1,62 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class ema extends gg8 {
-    public final /* synthetic */ fma a;
+public final class ema extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ eoa b;
 
-    public ema(fma fmaVar) {
-        this.a = fmaVar;
+    public /* synthetic */ ema(eoa eoaVar, byte b) {
+        this.a = b;
+        this.b = eoaVar;
     }
 
-    @Override // gg8, mg8
-    public final boolean K() {
-        return true;
-    }
-
-    @Override // gg8, mg8
-    public final ng8 M(a77 a77Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        ImageReceiver imageReceiver;
-        fc2 fc2Var;
-        a77 messageObject;
-        hma hmaVar = this.a.c;
-        dka dkaVar = hmaVar.r;
-        if (dkaVar != null) {
-            int childCount = dkaVar.getChildCount();
-            for (int i2 = 0; i2 < childCount; i2++) {
-                View childAt = hmaVar.r.getChildAt(i2);
-                if (!(childAt instanceof fc2) || a77Var == null || (messageObject = (fc2Var = (fc2) childAt).getMessageObject()) == null || messageObject.e1() != a77Var.e1()) {
-                    imageReceiver = null;
-                } else {
-                    ArrayList arrayList = messageObject.s0;
-                    imageReceiver = (arrayList == null || i < 0 || i >= arrayList.size()) ? fc2Var.V1(i) : fc2Var.V1(((Integer) messageObject.s0.get(i)).intValue());
-                }
-                if (imageReceiver != null) {
-                    int[] iArr = new int[2];
-                    childAt.getLocationInWindow(iArr);
-                    ng8 ng8Var = new ng8();
-                    ng8Var.b = iArr[0];
-                    ng8Var.c = childAt.getPaddingTop() + iArr[1];
-                    ng8Var.d = hmaVar.r;
-                    ng8Var.m = null;
-                    ng8Var.a = imageReceiver;
-                    if (z) {
-                        ng8Var.e = imageReceiver.p();
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        eoa eoaVar = this.b;
+        switch (b) {
+            case 0:
+                eoaVar.O0 = null;
+                break;
+            default:
+                r7 r7Var = eoaVar.q0;
+                eoaVar.i1 = null;
+                boolean z = eoaVar.l1;
+                zma[] zmaVarArr = eoaVar.n0;
+                if (z) {
+                    zmaVarArr[1].setVisibility(8);
+                    if (r7Var == null || eoaVar.q()) {
+                        eoaVar.r0 = eoaVar.V(0.0f);
+                        eoaVar.K1(0.0f);
+                    } else {
+                        eoaVar.setSearchItemVisibility(eoaVar.s0() ? 8 : 4);
+                        eoaVar.r0 = 0.0f;
                     }
-                    ng8Var.h = imageReceiver.z();
-                    ng8Var.j = 0;
-                    ng8Var.i = 0;
-                    return ng8Var;
+                    eoaVar.G1(false);
+                    eoaVar.A0 = (byte) 0;
+                } else {
+                    zma zmaVar = zmaVarArr[0];
+                    zmaVarArr[0] = zmaVarArr[1];
+                    zmaVarArr[1] = zmaVar;
+                    zmaVar.setVisibility(8);
+                    if (r7Var != null && eoaVar.A0 == 2) {
+                        eoaVar.setSearchItemVisibility(eoaVar.s0() ? 8 : 4);
+                    }
+                    eoaVar.A0 = (byte) 0;
+                    eoaVar.g1(1.0f, zmaVarArr[0].F);
+                    eoaVar.S0();
+                    eoaVar.q1();
                 }
-            }
+                eoaVar.j1 = false;
+                eoaVar.B1 = false;
+                eoaVar.A1 = false;
+                eoaVar.setHeaderEnabled(true);
+                eoaVar.L0.setEnabled(true);
+                break;
         }
-        return null;
     }
 }

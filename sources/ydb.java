@@ -1,159 +1,199 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Rect;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.view.MotionEvent;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes3.dex */
-public final class ydb extends qcb {
-    public final k89 J;
-    public final xdb K;
-    public final d79 L;
-    public final ImageReceiver M;
-    public final mm N;
-    public final hn O;
-    public boolean P;
+public abstract class ydb extends FrameLayout implements pm4 {
+    public final xdb a;
+    public final FrameLayout b;
+    public final TextView c;
+    public final FrameLayout d;
+    public final TextView e;
+    public final FrameLayout f;
+    public final TextView h;
+    public float n;
+    public float r;
+    public int s;
+    public ValueAnimator w;
+    public shc x;
+    public shc y;
 
-    public ydb(Context context, scb scbVar, TL_stories.TL_mediaAreaSuggestedReaction tL_mediaAreaSuggestedReaction, fw3 fw3Var) {
-        super(context, scbVar, tL_mediaAreaSuggestedReaction);
-        TLRPC.TL_availableReaction tL_availableReaction;
-        ArrayList arrayList;
-        xdb xdbVar = new xdb(this);
-        this.K = xdbVar;
-        d79 d79Var = new d79(this);
-        this.L = d79Var;
-        this.M = new ImageReceiver(this);
-        this.N = new mm(this);
-        this.O = new hn(false, false, false);
-        k89 d = k89.d(tL_mediaAreaSuggestedReaction.reaction);
-        this.J = d;
-        if (tL_mediaAreaSuggestedReaction.flipped) {
-            xdbVar.b(true, false);
-        }
-        xdbVar.c(getScaleX());
-        d79Var.e(d);
-        fw3Var.getClass();
-        String str = d.f;
-        str = str == null ? a77.U(wl.e(fw3Var.b, d.g)) : str;
-        if (str != null && (arrayList = (ArrayList) fw3Var.e.get(str)) != null && !arrayList.isEmpty()) {
-            int min = Math.min(1, arrayList.size());
-            for (int i = 0; i < min; i++) {
-                fw3Var.m((TLRPC.Document) arrayList.get(i));
+    public ydb(Activity activity) {
+        super(activity);
+        xdb xdbVar = new xdb(this, activity);
+        this.a = xdbVar;
+        final byte b = 0;
+        xdbVar.setOrientation(0);
+        FrameLayout frameLayout = new FrameLayout(activity);
+        this.b = frameLayout;
+        TextView textView = new TextView(activity);
+        this.c = textView;
+        final byte b2 = 1;
+        textView.setTextSize(1, 14.0f);
+        textView.setTypeface(gl.o());
+        textView.setTextColor(-1);
+        textView.setText(ve6.M0(2131744277, null));
+        frameLayout.addView(textView, uxe.d(-2, -2.0f, 80, 16.0f, 0.0f, 16.0f, 7.0f));
+        xdbVar.addView(frameLayout, uxe.s(-2, -1, nr7.w1, 0.0f, 0.0f, 6.66f, 0.0f));
+        frameLayout.setOnClickListener(new View.OnClickListener(this) { // from class: wdb
+            public final /* synthetic */ ydb b;
+
+            {
+                this.b = this;
             }
-        }
-        if (this.J.f != null && (tL_availableReaction = (TLRPC.TL_availableReaction) qu6.d0(wec.t0).r.get(this.J.f)) != null) {
-            this.M.d0(mp5.b(tL_availableReaction.center_icon), "40_40_lastreactframe", null, "webp", tL_availableReaction, 1);
-        }
-        hn hnVar = this.O;
-        hnVar.b = 17;
-        hnVar.x(hl.o1("fonts/rcondensedbold.ttf"));
-        this.O.w(hl.M(18.0f));
-        this.O.N = hl.q.x;
-        if (tL_mediaAreaSuggestedReaction.dark) {
-            this.K.a();
-            this.O.u(-1);
-        }
-    }
 
-    @Override // qcb
-    public final void a(Canvas canvas) {
-        int measuredWidth = getMeasuredWidth();
-        int measuredHeight = getMeasuredHeight();
-        xdb xdbVar = this.K;
-        xdbVar.setBounds(0, 0, measuredWidth, measuredHeight);
-        xdbVar.draw(canvas);
-        float measuredWidth2 = ((int) (getMeasuredWidth() * 0.61f)) / 2.0f;
-        float centerX = xdbVar.getBounds().centerX() - measuredWidth2;
-        float centerY = xdbVar.getBounds().centerY() - measuredWidth2;
-        float centerX2 = xdbVar.getBounds().centerX() + measuredWidth2;
-        float centerY2 = xdbVar.getBounds().centerY() + measuredWidth2;
-        float height = (xdbVar.getBounds().height() * 0.427f) + xdbVar.getBounds().top;
-        float f = height - measuredWidth2;
-        float f2 = height + measuredWidth2;
-        float e = this.N.e(false, this.P ? 1.0f : 0.0f);
-        Rect rect = hl.Q;
-        rect.set((int) centerX, (int) hl.S1(centerY, f, e), (int) centerX2, (int) hl.S1(centerY2, f2, e));
-        int i = xdbVar.a == 1 ? -1 : -16777216;
-        d79 d79Var = this.L;
-        d79Var.d(i);
-        d79Var.c(rect);
-        d79Var.a(canvas);
-        float height2 = (xdbVar.getBounds().height() * 0.839f) + xdbVar.getBounds().top;
-        hn hnVar = this.O;
-        hnVar.setBounds(xdbVar.getBounds().left, (int) (height2 - hl.M(10.0f)), xdbVar.getBounds().right, (int) (hl.M(10.0f) + height2));
-        canvas.save();
-        canvas.scale(e, e, xdbVar.getBounds().centerX(), height2);
-        hnVar.draw(canvas);
-        canvas.restore();
-    }
-
-    public final void c(TL_stories.StoryViews storyViews, boolean z) {
-        mm mmVar = this.N;
-        if (storyViews != null) {
-            for (int i = 0; i < storyViews.reactions.size(); i++) {
-                if (n89.c(storyViews.reactions.get(i).reaction, this.J)) {
-                    boolean z2 = z && this.P;
-                    this.P = storyViews.reactions.get(i).count > 0;
-                    this.O.t(hl.p0(storyViews.reactions.get(i).count, 0), z2, true);
-                    if (z) {
-                        return;
-                    }
-                    mmVar.e(true, this.P ? 1.0f : 0.0f);
-                    return;
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b3 = b;
+                ydb ydbVar = this.b;
+                switch (b3) {
+                    case 0:
+                        ydbVar.b(-1);
+                        break;
+                    case 1:
+                        ydbVar.b(0);
+                        break;
+                    default:
+                        ydbVar.b(1);
+                        break;
                 }
             }
-        }
-        this.P = false;
-        invalidate();
-        if (z) {
+        });
+        f4f.a(frameLayout);
+        FrameLayout frameLayout2 = new FrameLayout(activity);
+        this.d = frameLayout2;
+        TextView textView2 = new TextView(activity);
+        this.e = textView2;
+        textView2.setTextSize(1, 14.0f);
+        textView2.setTypeface(gl.o());
+        textView2.setTextColor(-1);
+        textView2.setText(ve6.M0(2131744231, null));
+        frameLayout2.addView(textView2, uxe.d(-2, -2.0f, 80, 16.0f, 0.0f, 16.0f, 7.0f));
+        xdbVar.addView(frameLayout2, uxe.s(-2, -1, nr7.w1, 0.0f, 0.0f, 6.66f, 0.0f));
+        frameLayout2.setOnClickListener(new View.OnClickListener(this) { // from class: wdb
+            public final /* synthetic */ ydb b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b3 = b2;
+                ydb ydbVar = this.b;
+                switch (b3) {
+                    case 0:
+                        ydbVar.b(-1);
+                        break;
+                    case 1:
+                        ydbVar.b(0);
+                        break;
+                    default:
+                        ydbVar.b(1);
+                        break;
+                }
+            }
+        });
+        f4f.a(frameLayout2);
+        FrameLayout frameLayout3 = new FrameLayout(activity);
+        this.f = frameLayout3;
+        TextView textView3 = new TextView(activity);
+        this.h = textView3;
+        textView3.setTextSize(1, 14.0f);
+        textView3.setTypeface(gl.o());
+        textView3.setTextColor(-1);
+        textView3.setText(ve6.M0(2131744096, null));
+        frameLayout3.addView(textView3, uxe.d(-2, -2.0f, 80, 16.0f, 0.0f, 16.0f, 7.0f));
+        xdbVar.addView(frameLayout3, uxe.t(-2, -1, nr7.w1, 0, 0, 0, 0));
+        final byte b3 = 2;
+        frameLayout3.setOnClickListener(new View.OnClickListener(this) { // from class: wdb
+            public final /* synthetic */ ydb b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b32 = b3;
+                ydb ydbVar = this.b;
+                switch (b32) {
+                    case 0:
+                        ydbVar.b(-1);
+                        break;
+                    case 1:
+                        ydbVar.b(0);
+                        break;
+                    default:
+                        ydbVar.b(1);
+                        break;
+                }
+            }
+        });
+        f4f.a(frameLayout3);
+        addView(xdbVar, uxe.e(-2, -1, nr7.x1));
+    }
+
+    public final void a(int i) {
+        if (this.s == i) {
             return;
         }
-        mmVar.e(true, this.P ? 1.0f : 0.0f);
+        this.s = i;
+        ValueAnimator valueAnimator = this.w;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.r, i);
+        this.w = ofFloat;
+        ofFloat.addUpdateListener(new mia(this, (byte) 21));
+        this.w.setDuration(320L);
+        this.w.setInterpolator(q53.h);
+        this.w.start();
     }
 
-    public wl getAnimatedEmojiDrawable() {
-        return this.L.b;
+    public final void b(int i) {
+        if (this.s != i) {
+            a(i);
+            shc shcVar = this.x;
+            if (shcVar != null) {
+                shcVar.a(Integer.valueOf(i));
+            }
+        }
     }
 
-    @Override // android.view.View
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (((rfb) this).E.H()) {
+            return false;
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override // android.view.View, pm4
     public final void invalidate() {
         super.invalidate();
-        if (getParent() instanceof View) {
-            ((View) getParent()).invalidate();
-        }
+        this.a.invalidate();
     }
 
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.L.b(true);
-        this.M.I();
+    @Override // pm4
+    public void setInvert(float f) {
+        this.n = f;
+        this.c.setTextColor(yn2.f(f, -1, -16777216));
+        this.e.setTextColor(yn2.f(f, -1, -16777216));
+        this.h.setTextColor(yn2.f(f, -1, -16777216));
     }
 
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.L.b(false);
-        this.M.K();
+    public void setOnSwitchModeListener(shc shcVar) {
+        this.x = shcVar;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.O.w(Math.min(hl.M(18.0f), getMeasuredHeight() * 0.156f));
-    }
-
-    @Override // android.view.View
-    public void setScaleX(float f) {
-        if (getScaleX() != f) {
-            this.K.c(f);
-            super.setScaleX(f);
-        }
+    public void setOnSwitchingModeListener(shc shcVar) {
+        this.y = shcVar;
     }
 }

@@ -1,22 +1,41 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.Set;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class re9 extends FrameLayout {
-    public View a;
-    public TextView b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class re9 {
+    public final HashMap a = new HashMap();
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.M(80.0f), TLObject.FLAG_30));
+    public re9(Set set) {
+        Iterator it = set.iterator();
+        while (it.hasNext()) {
+            qe9 qe9Var = (qe9) it.next();
+            HashMap hashMap = this.a;
+            qe9Var.getClass();
+            hashMap.put(t63.class, qe9Var.a);
+        }
     }
 
-    public void setText(CharSequence charSequence) {
-        this.b.setText(charSequence);
+    public final void a(Runnable runnable) {
+        Runnable runnable2 = (Runnable) this.a.remove(runnable);
+        if (runnable2 != null) {
+            gl.r(runnable2);
+        }
+    }
+
+    public final void b() {
+        HashMap hashMap = this.a;
+        Iterator it = hashMap.entrySet().iterator();
+        while (it.hasNext()) {
+            gl.r((Runnable) ((Map.Entry) it.next()).getValue());
+        }
+        hashMap.clear();
+    }
+
+    public re9() {
     }
 }

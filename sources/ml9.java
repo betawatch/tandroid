@@ -1,20 +1,131 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class ml9 {
-    public final /* synthetic */ em9 a;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.ViewPropertyAnimator;
+import android.widget.ImageView;
+import java.util.HashSet;
 
-    public ml9(em9 em9Var) {
-        this.a = em9Var;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final class ml9 extends ImageView implements vsb {
+    public final int a;
+    public int b;
+    public boolean c;
+    public boolean d;
+    public byte e;
+    public int f;
+    public final ysb h;
+    public boolean n;
+    public boolean r;
+    public boolean s;
+
+    public ml9(int i, ysb ysbVar, Context context) {
+        super(context);
+        this.e = (byte) 20;
+        this.f = ctb.d6;
+        this.n = true;
+        this.s = true;
+        this.b = i;
+        this.a = i;
+        this.h = ysbVar;
+        if (i != 0) {
+            setImageResource(i);
+        }
+        setScaleType(ImageView.ScaleType.CENTER);
+        f4f.a(this);
+        updateColors();
     }
 
     public final void a() {
-        em9 em9Var = this.a;
-        rk9 rk9Var = em9Var.R3;
-        if (rk9Var != null) {
-            rk9Var.g();
+        e(this.a);
+    }
+
+    @Override // vsb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(ctb.Fi));
+        hashSet.add(Integer.valueOf(ctb.G6));
+        hashSet.add(Integer.valueOf(ctb.i6));
+        hashSet.add(Integer.valueOf(this.f));
+    }
+
+    public final void b() {
+        if (this.s) {
+            this.s = false;
+            updateColors();
         }
-        em9Var.p3.onContentChanged();
+    }
+
+    public final void c(int i) {
+        if (this.f == i) {
+            return;
+        }
+        this.f = i;
+        updateColors();
+    }
+
+    public final void d() {
+        this.c = true;
+        ol9 ol9Var = new ol9(getContext(), this.b);
+        ol9Var.d = this.f;
+        ol9Var.a(this.d);
+        setImageDrawable(ol9Var);
+    }
+
+    public final void e(int i) {
+        if (this.b == i) {
+            return;
+        }
+        this.b = i;
+        if (!this.c) {
+            gl.M3(this, i);
+            return;
+        }
+        ol9 ol9Var = new ol9(getContext(), i);
+        ol9Var.d = this.f;
+        ol9Var.a(this.d);
+        gl.N3(this, ol9Var);
+    }
+
+    @Override // android.view.View
+    public void setEnabled(boolean z) {
+        if (this.n == z) {
+            return;
+        }
+        setClickable(z);
+        ViewPropertyAnimator animate = animate();
+        this.n = z;
+        animate.alpha(z ? 1.0f : 0.5f).setDuration(320L).setInterpolator(q53.h).start();
+    }
+
+    public void setPremiumLocked(boolean z) {
+        this.d = z;
+        if (getDrawable() instanceof ol9) {
+            ((ol9) getDrawable()).a(z);
+        }
+    }
+
+    @Override // android.widget.ImageView, android.view.View
+    public void setSelected(boolean z) {
+        if (this.r == z) {
+            return;
+        }
+        this.r = z;
+        updateColors();
+    }
+
+    @Override // vsb
+    public final void updateColors() {
+        boolean z = this.r;
+        ysb ysbVar = this.h;
+        if (!z) {
+            setBackground(ctb.Z(ctb.v0(this.f, ysbVar), ctb.v0(ctb.i6, ysbVar), gl.M(this.e), gl.M(this.e)));
+            setColorFilter(new PorterDuffColorFilter(ctb.v0(ctb.G6, ysbVar), PorterDuff.Mode.SRC_IN));
+        } else {
+            int w0 = ctb.w0(null, this.s ? ctb.Fi : ctb.G6, false);
+            setBackground(ctb.Z(ctb.v(ctb.v0(this.f, ysbVar), ctb.p1(0.1f, w0)), ctb.p1(0.1f, w0), gl.M(this.e), gl.M(this.e)));
+            setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.SRC_IN));
+        }
     }
 }

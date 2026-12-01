@@ -1,88 +1,126 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.FrameLayout;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class dnb extends FrameLayout {
-    public final fnb a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class dnb extends y1 {
+    public final ArrayList c;
+    public final ArrayList d;
+    public final cnb a = new cnb();
+    public final ArrayList b = new ArrayList();
+    public boolean e = true;
 
-    public dnb(fnb fnbVar, View view, boolean z) {
-        super(fnbVar.getContext());
-        this.a = fnbVar;
-        setWillNotDraw(false);
-        if (!z) {
-            setPadding(hl.M(12.66f), hl.M(9.33f), hl.M(12.66f), hl.M(9.33f));
-        }
-        addView(view, rwe.c(-1.0f, -1));
+    public dnb(ArrayList arrayList, ArrayList arrayList2) {
+        this.c = arrayList;
+        this.d = arrayList2;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        Path path;
-        Path path2;
-        Path path3;
-        Path path4;
-        boolean z = this.c;
-        fnb fnbVar = this.a;
-        if (z || this.d) {
-            canvas2 = canvas;
-            float M = hl.M(10.0f);
-            float[] fArr = fnbVar.c;
-            float f = fnbVar.h;
-            boolean z2 = this.c;
-            float f2 = z2 ? M : 0.0f;
-            fArr[1] = f2;
-            fArr[0] = f2;
-            float f3 = z2 ? M : 0.0f;
-            fArr[3] = f3;
-            fArr[2] = f3;
-            boolean z3 = this.d;
-            float f4 = z3 ? M : 0.0f;
-            fArr[5] = f4;
-            fArr[4] = f4;
-            if (!z3) {
-                M = 0.0f;
-            }
-            fArr[7] = M;
-            fArr[6] = M;
-            path = fnbVar.b;
-            path.rewind();
-            RectF rectF = hl.P;
-            rectF.set(f, f, getWidth() - f, ((this.d ? -1.0f : 1.0f) * f) + getHeight());
-            path2 = fnbVar.b;
-            path2.addRoundRect(rectF, fnbVar.c, Path.Direction.CW);
-            if (this.b) {
-                path4 = fnbVar.b;
-                canvas2.drawPath(path4, fnbVar.d);
-            }
-            path3 = fnbVar.b;
-            canvas2.drawPath(path3, fnbVar.e);
-        } else {
-            if (this.b) {
-                float f5 = fnbVar.h;
-                float f6 = fnbVar.h;
-                canvas2 = canvas;
-                canvas2.drawRect(f5, f5, getWidth() + f6, getHeight() + f6, fnbVar.d);
+    public static ArrayList i(CharSequence charSequence) {
+        String trim = charSequence.toString().trim();
+        if (trim.startsWith("|")) {
+            trim = trim.substring(1);
+        }
+        ArrayList arrayList = new ArrayList();
+        StringBuilder sb = new StringBuilder();
+        int i = 0;
+        while (i < trim.length()) {
+            char charAt = trim.charAt(i);
+            if (charAt == '\\') {
+                int i2 = i + 1;
+                if (i2 >= trim.length() || trim.charAt(i2) != '|') {
+                    sb.append('\\');
+                } else {
+                    sb.append('|');
+                    i = i2;
+                }
+            } else if (charAt != '|') {
+                sb.append(charAt);
             } else {
-                canvas2 = canvas;
+                arrayList.add(sb.toString());
+                sb.setLength(0);
             }
-            float f7 = fnbVar.h;
-            float f8 = fnbVar.h;
-            canvas2.drawRect(f7, f7, getWidth() - f8, getHeight() + f8, fnbVar.e);
+            i++;
         }
-        super.onDraw(canvas2);
+        if (sb.length() > 0) {
+            arrayList.add(sb.toString());
+        }
+        return arrayList;
     }
 
-    public void setFilled(boolean z) {
-        this.b = z;
+    @Override // y1
+    public final void a(CharSequence charSequence) {
+        if (this.e) {
+            this.e = false;
+        } else {
+            this.b.add(charSequence);
+        }
+    }
+
+    @Override // y1
+    public final sk0 e() {
+        return this.a;
+    }
+
+    @Override // y1
+    public final void g(ts5 ts5Var) {
+        ArrayList arrayList;
+        ArrayList arrayList2 = this.d;
+        int size = arrayList2.size();
+        nnb nnbVar = new nnb();
+        cnb cnbVar = this.a;
+        cnbVar.b(nnbVar);
+        fm6 eobVar = new eob();
+        nnbVar.b(eobVar);
+        int i = 0;
+        while (true) {
+            arrayList = this.c;
+            if (i >= size) {
+                break;
+            }
+            String str = (String) arrayList2.get(i);
+            lnb lnbVar = new lnb();
+            if (i < arrayList.size()) {
+                lnbVar.h = (jnb) arrayList.get(i);
+            }
+            ts5Var.a(str.trim(), lnbVar);
+            lnbVar.g = true;
+            eobVar.b(lnbVar);
+            i++;
+        }
+        ArrayList arrayList3 = this.b;
+        int size2 = arrayList3.size();
+        fm6 fm6Var = null;
+        int i2 = 0;
+        while (i2 < size2) {
+            Object obj = arrayList3.get(i2);
+            i2++;
+            ArrayList i3 = i((CharSequence) obj);
+            fm6 eobVar2 = new eob();
+            int i4 = 0;
+            while (i4 < size) {
+                String str2 = i4 < i3.size() ? (String) i3.get(i4) : "";
+                lnb lnbVar2 = new lnb();
+                if (i4 < arrayList.size()) {
+                    lnbVar2.h = (jnb) arrayList.get(i4);
+                }
+                ts5Var.a(str2.trim(), lnbVar2);
+                eobVar2.b(lnbVar2);
+                i4++;
+            }
+            if (fm6Var == null) {
+                fm6Var = new enb();
+                cnbVar.b(fm6Var);
+            }
+            fm6Var.b(eobVar2);
+        }
+    }
+
+    @Override // y1
+    public final tl2 h(uq3 uq3Var) {
+        if (uq3Var.a.toString().contains("|")) {
+            return tl2.a(uq3Var.b);
+        }
+        return null;
     }
 }

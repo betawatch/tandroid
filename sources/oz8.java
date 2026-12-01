@@ -1,147 +1,84 @@
 // default package
 
-import android.net.Uri;
-import java.io.InterruptedIOException;
-import java.util.Collections;
-import java.util.List;
-import java.util.Map;
+import android.content.SharedPreferences;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class oz8 implements wc6 {
-    public final /* synthetic */ rz8 E;
-    public final Uri b;
-    public final v5b c;
-    public final wz6 d;
-    public final rz8 e;
-    public final yr2 f;
-    public volatile boolean n;
-    public long s;
-    public v5c x;
-    public boolean y;
-    public final w11 h = new w11();
-    public boolean r = true;
-    public final long a = rc6.h.getAndIncrement();
-    public z73 w = b(0, null);
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class oz8 extends d6 {
+    public final /* synthetic */ String a;
+    public final /* synthetic */ rz8 b;
 
-    public oz8(rz8 rz8Var, Uri uri, t73 t73Var, wz6 wz6Var, rz8 rz8Var2, yr2 yr2Var) {
-        this.E = rz8Var;
-        this.b = uri;
-        this.c = new v5b(t73Var);
-        this.d = wz6Var;
-        this.e = rz8Var2;
-        this.f = yr2Var;
+    public oz8(rz8 rz8Var, String str) {
+        this.b = rz8Var;
+        this.a = str;
     }
 
-    @Override // wc6
-    public final void a() {
-        l73 l73Var;
-        p84 p84Var;
-        int i;
-        int i2 = 0;
-        String str = null;
-        while (i2 == 0 && !this.n) {
-            try {
-                long j = this.h.a;
-                z73 b = b(j, str);
-                this.w = b;
-                long open = this.c.open(b);
-                if (this.n) {
-                    return;
-                }
-                List list = (List) this.c.a.getResponseHeaders().get("ETag");
-                str = (list == null || list.isEmpty()) ? null : (String) list.get(0);
-                if (open != -1) {
-                    open += j;
-                    rz8 rz8Var = this.E;
-                    rz8Var.I.post(new lz8(rz8Var, (byte) 0));
-                }
-                long j2 = open;
-                this.E.K = un5.d(this.c.a.getResponseHeaders());
-                v5b v5bVar = this.c;
-                un5 un5Var = this.E.K;
-                if (un5Var == null || (i = un5Var.f) == -1) {
-                    l73Var = v5bVar;
-                } else {
-                    l73Var = new sn5(v5bVar, i, this);
-                    v5c y = this.E.y(new qz8(0, true));
-                    this.x = y;
-                    y.g(rz8.m0);
-                }
-                this.d.V(l73Var, this.b, this.c.a.getResponseHeaders(), j, j2, this.e);
-                if (this.E.K != null && (p84Var = (p84) this.d.c) != null) {
-                    p84 a = p84Var.a();
-                    if (a instanceof ck7) {
-                        ((ck7) a).t = true;
+    @Override // d6
+    public final void b(int i) {
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        rz8 rz8Var = this.b;
+        long j = rz8Var.h;
+        long j2 = rz8Var.f;
+        String str = this.a;
+        if (i == -1) {
+            if (!rz8Var.n && rz8Var.r) {
+                i8 = ((e) rz8Var).currentAccount;
+                fg7.s1(i8).X3.edit().putInt("notify2_" + str, 0).apply();
+            }
+        } else if (i == 1) {
+            i2 = ((e) rz8Var).currentAccount;
+            SharedPreferences sharedPreferences = fg7.s1(i2).X3;
+            SharedPreferences.Editor edit = sharedPreferences.edit();
+            edit.putBoolean("custom_" + str, true);
+            i3 = ((e) rz8Var).currentAccount;
+            TLRPC.Dialog dialog = (TLRPC.Dialog) fg7.s1(i3).R.f(j2);
+            if (rz8Var.r) {
+                edit.putInt("notify2_" + str, 0);
+                if (j == 0) {
+                    i7 = ((e) rz8Var).currentAccount;
+                    vi7.a0(i7).G1(j2, 0L);
+                    if (dialog != null) {
+                        dialog.notify_settings = new TLRPC.TL_peerNotifySettings();
                     }
                 }
-                if (this.r) {
-                    wz6 wz6Var = this.d;
-                    long j3 = this.s;
-                    p84 p84Var2 = (p84) wz6Var.c;
-                    p84Var2.getClass();
-                    p84Var2.d(j, j3);
-                    this.r = false;
-                }
-                while (i2 == 0 && !this.n) {
-                    try {
-                        yr2 yr2Var = this.f;
-                        synchronized (yr2Var) {
-                            while (!yr2Var.b) {
-                                yr2Var.a.getClass();
-                                yr2Var.wait();
-                            }
-                        }
-                        wz6 wz6Var2 = this.d;
-                        w11 w11Var = this.h;
-                        p84 p84Var3 = (p84) wz6Var2.c;
-                        p84Var3.getClass();
-                        ob3 ob3Var = (ob3) wz6Var2.d;
-                        ob3Var.getClass();
-                        i2 = p84Var3.b(ob3Var, w11Var);
-                        long N = this.d.N();
-                        if (N > this.E.s + j) {
-                            this.f.d();
-                            rz8 rz8Var2 = this.E;
-                            rz8Var2.I.post(rz8Var2.H);
-                            j = N;
-                        }
-                    } catch (InterruptedException unused) {
-                        throw new InterruptedIOException();
+            } else {
+                edit.putInt("notify2_" + str, 2);
+                if (j == 0) {
+                    i4 = ((e) rz8Var).currentAccount;
+                    ot7.n(i4).N(j2);
+                    i5 = ((e) rz8Var).currentAccount;
+                    vi7.a0(i5).G1(j2, 1L);
+                    if (dialog != null) {
+                        TLRPC.TL_peerNotifySettings tL_peerNotifySettings = new TLRPC.TL_peerNotifySettings();
+                        dialog.notify_settings = tL_peerNotifySettings;
+                        tL_peerNotifySettings.mute_until = ConnectionsManager.DEFAULT_DATACENTER_ID;
                     }
                 }
-                if (i2 == 1) {
-                    i2 = 0;
-                } else if (this.d.N() != -1) {
-                    this.h.a = this.d.N();
+            }
+            edit.apply();
+            i6 = ((e) rz8Var).currentAccount;
+            ot7.n(i6).c0(rz8Var.f, rz8Var.h, true);
+            if (rz8Var.s != null) {
+                cu7 cu7Var = new cu7();
+                cu7Var.d = j2;
+                cu7Var.b = true;
+                int g = sw6.g("notify2_", str, sharedPreferences, 0);
+                cu7Var.c = g;
+                if (g != 0) {
+                    cu7Var.a = sw6.g("notifyuntil_", str, sharedPreferences, 0);
                 }
-                tle.a(this.c);
-            } finally {
-                if (i2 != 1 && this.d.N() != -1) {
-                    this.h.a = this.d.N();
-                }
-                tle.a(this.c);
+                rz8Var.s.e(cu7Var);
             }
         }
-    }
-
-    public final z73 b(long j, String str) {
-        Map map = rz8.l0;
-        if (str != null && !str.startsWith("W/")) {
-            kp kpVar = new kp(4);
-            kpVar.y(map.entrySet());
-            kpVar.x("If-Range", str);
-            map = kpVar.e();
-        }
-        Map map2 = Collections.EMPTY_MAP;
-        String str2 = this.E.r;
-        Uri uri = this.b;
-        u0f.l(uri, "The uri must be set.");
-        return new z73(uri, 1, null, map, j, -1L, str2, 6);
-    }
-
-    @Override // wc6
-    public final void c() {
-        this.n = true;
+        rz8Var.finishFragment();
     }
 }

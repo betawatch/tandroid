@@ -1,21 +1,30 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class qn4 extends lx2 {
-    public pn4 a;
-    public hs8 b;
-    public z01 c;
-    public boolean d;
-    public /* synthetic */ Object e;
-    public int f;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final class qn4 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xn4 b;
 
-    @Override // qf0
-    public final Object invokeSuspend(Object obj) {
-        this.e = obj;
-        this.f |= TLObject.FLAG_31;
-        return qqe.a(null, null, false, this);
+    public /* synthetic */ qn4(xn4 xn4Var, byte b) {
+        this.a = b;
+        this.b = xn4Var;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        xn4 xn4Var = this.b;
+        switch (b) {
+            case 0:
+                xn4Var.a.c(false, true);
+                break;
+            default:
+                xn4Var.y = null;
+                break;
+        }
     }
 }

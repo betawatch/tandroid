@@ -1,19 +1,45 @@
 // default package
 
-import java.util.Set;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public interface ar2 {
-    Object a(Class cls);
+public final class ar2 implements dy2 {
+    public static final ar2 b = new ar2(0);
+    public static final ar2 c = new ar2(1);
+    public final /* synthetic */ byte a;
 
-    Set c(y39 y39Var);
+    public /* synthetic */ ar2(byte b2) {
+        this.a = b2;
+    }
 
-    k09 d(Class cls);
+    @Override // dy2
+    public final qy2 getContext() {
+        switch (this.a) {
+            case 0:
+                throw new IllegalStateException("This continuation is already complete");
+            default:
+                return d44.a;
+        }
+    }
 
-    dx7 f(y39 y39Var);
+    @Override // dy2
+    public final void resumeWith(Object obj) {
+        switch (this.a) {
+            case 0:
+                throw new IllegalStateException("This continuation is already complete");
+            default:
+                return;
+        }
+    }
 
-    k09 g(y39 y39Var);
+    public final String toString() {
+        switch (this.a) {
+            case 0:
+                return "This continuation is already complete";
+            default:
+                return super.toString();
+        }
+    }
 
-    Object h(y39 y39Var);
+    private final void a(Object obj) {
+    }
 }

@@ -1,123 +1,47 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import android.telephony.PhoneNumberUtils;
+import j$.util.function.Predicate$-CC;
+import java.util.function.Predicate;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class o26 implements Runnable {
-    public final /* synthetic */ Object E;
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ LaunchActivity b;
-    public final /* synthetic */ Bundle c;
-    public final /* synthetic */ Long d;
-    public final /* synthetic */ qi5 e;
-    public final /* synthetic */ boolean f;
-    public final /* synthetic */ m01 h;
-    public final /* synthetic */ Long n;
-    public final /* synthetic */ Integer r;
-    public final /* synthetic */ Integer s;
-    public final /* synthetic */ byte[] w;
-    public final /* synthetic */ e x;
-    public final /* synthetic */ int y;
+public final /* synthetic */ class o26 implements Predicate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ String b;
 
-    public /* synthetic */ o26(LaunchActivity launchActivity, qi5 qi5Var, TLObject tLObject, boolean z, Long l, m01 m01Var, Long l2, Integer num, Integer num2, byte[] bArr, e eVar, int i, Bundle bundle) {
-        this.b = launchActivity;
-        this.e = qi5Var;
-        this.E = tLObject;
-        this.f = z;
-        this.d = l;
-        this.h = m01Var;
-        this.n = l2;
-        this.r = num;
-        this.s = num2;
-        this.w = bArr;
-        this.x = eVar;
-        this.y = i;
-        this.c = bundle;
+    public /* synthetic */ o26(String str, byte b) {
+        this.a = b;
+        this.b = str;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    public final /* synthetic */ Predicate and(Predicate predicate) {
         byte b = this.a;
-        Object obj = this.E;
+        return Predicate$-CC.$default$and(this, predicate);
+    }
+
+    public final /* synthetic */ Predicate negate() {
+        byte b = this.a;
+        return Predicate$-CC.$default$negate(this);
+    }
+
+    public final /* synthetic */ Predicate or(Predicate predicate) {
+        byte b = this.a;
+        return Predicate$-CC.$default$or(this, predicate);
+    }
+
+    @Override // java.util.function.Predicate
+    public final boolean test(Object obj) {
+        byte b = this.a;
+        String str = this.b;
+        String str2 = (String) obj;
         switch (b) {
             case 0:
-                qi5 qi5Var = this.e;
-                TLObject tLObject = (TLObject) obj;
-                String str = LaunchActivity.C1;
-                try {
-                    qi5Var.run();
-                } catch (Exception e) {
-                    ed4.g(e, true);
-                }
-                boolean z = tLObject instanceof TLRPC.TL_messages_chats;
-                LaunchActivity launchActivity = this.b;
-                if (z) {
-                    TLRPC.TL_messages_chats tL_messages_chats = (TLRPC.TL_messages_chats) tLObject;
-                    if (!tL_messages_chats.chats.isEmpty()) {
-                        ef7.s1(launchActivity.P).c4(tL_messages_chats.chats, false);
-                        TLRPC.Chat chat = tL_messages_chats.chats.get(0);
-                        Long l = this.d;
-                        if (chat != null && this.f && gd2.R(chat)) {
-                            launchActivity.w0(Long.valueOf(-l.longValue()), null, this.h, null);
-                        } else if (chat != null && chat.forum) {
-                            Long l2 = this.n;
-                            Integer num = this.s;
-                            byte[] bArr = this.w;
-                            if (l2 != null) {
-                                launchActivity.l0(-l.longValue(), this.r, null, num, bArr, null, 0, -1);
-                            } else {
-                                launchActivity.l0(-l.longValue(), null, null, num, bArr, null, 0, -1);
-                            }
-                        }
-                        e eVar = this.x;
-                        Bundle bundle = this.c;
-                        if (eVar == null || ef7.s1(this.y).C(bundle, eVar, null, null)) {
-                            ((ActionBarLayout) launchActivity.N()).S(new cv1(bundle));
-                            break;
-                        }
-                    }
-                }
-                launchActivity.F0(jj.E(launchActivity, xd6.M0(2131751411, null), xd6.M0(2131748641, null)));
-                break;
+                return str2 != null && str2.equals(str);
+            case 1:
+                return PhoneNumberUtils.compare(str, str2);
             default:
-                int[] iArr = (int[]) obj;
-                String str2 = LaunchActivity.C1;
-                LaunchActivity launchActivity2 = this.b;
-                zm5 N = launchActivity2.N();
-                Bundle bundle2 = this.c;
-                if (!((ActionBarLayout) N).S(new cv1(bundle2))) {
-                    TLRPC.TL_channels_getChannels tL_channels_getChannels = new TLRPC.TL_channels_getChannels();
-                    TLRPC.TL_inputChannel tL_inputChannel = new TLRPC.TL_inputChannel();
-                    Long l3 = this.d;
-                    tL_inputChannel.channel_id = l3.longValue();
-                    tL_channels_getChannels.id.add(tL_inputChannel);
-                    iArr[0] = ConnectionsManager.getInstance(launchActivity2.P).sendRequest(tL_channels_getChannels, new fv2(launchActivity2, this.e, this.f, l3, this.h, this.n, this.r, this.s, this.w, this.x, this.y, bundle2));
-                    break;
-                }
-                break;
+                return str2 != null && str2.equals(str);
         }
-    }
-
-    public /* synthetic */ o26(LaunchActivity launchActivity, Bundle bundle, Long l, int[] iArr, qi5 qi5Var, boolean z, m01 m01Var, Long l2, Integer num, Integer num2, byte[] bArr, e eVar, int i) {
-        this.b = launchActivity;
-        this.c = bundle;
-        this.d = l;
-        this.E = iArr;
-        this.e = qi5Var;
-        this.f = z;
-        this.h = m01Var;
-        this.n = l2;
-        this.r = num;
-        this.s = num2;
-        this.w = bArr;
-        this.x = eVar;
-        this.y = i;
     }
 }

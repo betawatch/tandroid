@@ -1,39 +1,42 @@
 // default package
 
-import android.animation.ValueAnimator;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ol1 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ cv1 b;
-    public final /* synthetic */ fl1 c;
+public interface ol1 {
+    void C(rl1 rl1Var, int i);
 
-    public /* synthetic */ ol1(cv1 cv1Var, fl1 fl1Var, byte b) {
-        this.a = b;
-        this.b = cv1Var;
-        this.c = fl1Var;
-    }
+    void I(long j);
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        fl1 fl1Var = this.c;
-        cv1 cv1Var = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                cv1Var.Z9 = hl.M(30.0f) * floatValue;
-                cv1Var.M7();
-                fl1Var.setAlpha(floatValue);
-                break;
-            default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                cv1Var.Z9 = hl.M(30.0f) * floatValue2;
-                cv1Var.M7();
-                cv1Var.O7();
-                fl1Var.setAlpha(floatValue2);
-                break;
-        }
-    }
+    void J(rl1 rl1Var);
+
+    long a();
+
+    void b0(rl1 rl1Var);
+
+    long c();
+
+    boolean g();
+
+    void g0(rl1 rl1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str);
+
+    void i(rl1 rl1Var);
+
+    boolean j0(rl1 rl1Var, float f, float f2);
+
+    void k(rl1 rl1Var, String str);
+
+    void n(rl1 rl1Var, int i, int i2);
+
+    void o(rl1 rl1Var);
+
+    void r(rl1 rl1Var, TLRPC.Document document, TLRPC.VideoSize videoSize);
+
+    e w();
+
+    void x(TLRPC.TL_chatInviteExported tL_chatInviteExported);
+
+    void y(rl1 rl1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2);
 }

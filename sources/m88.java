@@ -1,231 +1,317 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.app.Activity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.graphics.RectF;
-import android.text.Spannable;
-import android.text.TextPaint;
-import android.view.Menu;
 import android.view.MotionEvent;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.NumberTextView;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class m88 extends ChatActivityEnterView {
-    public ValueAnimator Y7;
-    public int Z7;
-    public int a8;
-    public int b8;
-    public final /* synthetic */ t98 c8;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class m88 extends View implements vsb {
+    public final ysb a;
+    public final Paint b;
+    public final byte c;
+    public final int d;
+    public boolean e;
+    public l88[] f;
+    public final int[] h;
+    public final Paint n;
+    public boolean r;
+    public int s;
+    public shc w;
+    public l88 x;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m88(t98 t98Var, Activity activity, t98 t98Var2, pu0 pu0Var) {
-        super(activity, t98Var2, null, true, pu0Var);
-        this.c8 = t98Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public m88(int i, int i2, ysb ysbVar, Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.b = paint;
+        paint.setStyle(Paint.Style.STROKE);
+        this.h = new int[]{5, 3, 1, 0, 2, 4, 6, -1};
+        this.n = new Paint(1);
+        this.r = true;
+        this.s = 0;
+        this.c = i;
+        this.d = i2;
+        this.a = ysbVar;
     }
 
-    @Override // org.telegram.ui.Components.ChatActivityEnterView
-    public final void D2(int i, boolean z) {
-        super.D2(i, z);
-        X2();
+    public final void a(int i, boolean z) {
+        this.s = i;
+        if (this.f == null) {
+            return;
+        }
+        int i2 = 0;
+        while (true) {
+            l88[] l88VarArr = this.f;
+            if (i2 >= l88VarArr.length) {
+                return;
+            }
+            l88 l88Var = l88VarArr[i2];
+            boolean z2 = l88Var.o == i;
+            l88Var.m = z2;
+            if (!z) {
+                l88Var.n.f(z2, true);
+            }
+            l88Var.r.invalidate();
+            i2++;
+        }
     }
 
-    @Override // org.telegram.ui.Components.ChatActivityEnterView
-    public final boolean E1() {
-        long messageMinPrice;
-        int i;
-        if (this.p2.getAlpha() < 0.5f) {
-            o1();
-            return false;
-        }
-        t98 t98Var = this.c8;
-        if (!t98Var.E1.f) {
-            return super.E1();
-        }
-        long j = t98Var.A3;
-        messageMinPrice = t98Var.getMessageMinPrice();
-        long max = Math.max(j, messageMinPrice);
-        TLRPC.TL_textWithEntities textWithEntities = getTextWithEntities();
-        CharSequence j0 = a77.j0(textWithEntities, false, false, new TextPaint());
-        int length = j0.length();
-        int[] iArr = ef7.s1(t98Var.s2).U3;
-        if (length > ((iArr == null || iArr.length <= 2) ? 400 : iArr[2])) {
-            NumberTextView numberTextView = this.c0;
-            if (numberTextView != null) {
-                hl.B3(3.5f, numberTextView, null);
-                try {
-                    this.c0.performHapticFeedback(3, 2);
-                } catch (Exception unused) {
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        if (this.f != null) {
+            int i = 0;
+            while (true) {
+                l88[] l88VarArr = this.f;
+                if (i >= l88VarArr.length) {
+                    break;
                 }
-            }
-            return false;
-        }
-        if (!t98Var.v0(true)) {
-            if (j0 instanceof Spannable) {
-                Spannable spannable = (Spannable) j0;
-                i = ((hm[]) spannable.getSpans(0, j0.length(), hm.class)).length + ((yv3[]) spannable.getSpans(0, j0.length(), yv3.class)).length;
-            } else {
-                i = 0;
-            }
-            int i2 = (int) max;
-            if (i > gi5.b(t98Var.s2, i2, 2) || j0.length() > gi5.b(t98Var.s2, i2, 1)) {
-                t98Var.H0();
-                return false;
+                l88VarArr[i].a(canvas);
+                i++;
             }
         }
-        t98Var.B0.n(textWithEntities, max);
-        this.F0.setText("");
-        hl.u1(this);
-        t98Var.A3 = 0L;
-        t98Var.h0(true);
-        P(true);
-        return true;
-    }
-
-    @Override // org.telegram.ui.Components.ChatActivityEnterView
-    public final void F0(Menu menu) {
-        cv1.D6(menu, null, false, !this.c8.E1.f, true, true);
-    }
-
-    @Override // org.telegram.ui.Components.ChatActivityEnterView
-    public final boolean F1(boolean z, int i, int i2, long j, boolean z2) {
-        t98 t98Var = this.c8;
-        if (!ef7.s1(t98Var.s2).x2()) {
-            return super.F1(z, i, i2, j, z2);
+        if (this.r) {
+            int v0 = ctb.v0(ctb.d7, this.a);
+            Paint paint = this.n;
+            paint.setColor(v0);
+            canvas.drawRect(gl.M(21.0f), getMeasuredHeight() - 1, getMeasuredWidth() - gl.M(21.0f), getMeasuredHeight(), paint);
         }
-        i5.b(t98Var.s2);
-        return false;
     }
 
-    @Override // org.telegram.ui.Components.ChatActivityEnterView
-    public final void I2(boolean z) {
-        t98 t98Var = this.c8;
-        J2(t98Var.v1 || t98Var.w1, z);
-    }
-
-    @Override // org.telegram.ui.Components.ChatActivityEnterView
-    public final void S1(float f, float f2, float f3, boolean z) {
-        LinearLayout linearLayout = this.c8.W1;
-        if (linearLayout != null) {
-            linearLayout.setTranslationX((1.0f - f3) * f);
-        }
-        super.S1(f, f2, f3, z);
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:14:0x002a  */
-    /* JADX WARN: Removed duplicated region for block: B:20:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:13:0x002e  */
+    /* JADX WARN: Removed duplicated region for block: B:22:0x0045  */
+    @Override // android.view.View
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void X2() {
-        boolean z;
-        uw1 uw1Var;
-        t98 t98Var = this.c8;
-        boolean z2 = t98Var.w2;
-        if (!t98Var.R1.X0()) {
-            m88 m88Var = t98Var.R1;
-            if ((m88Var.Z2 || m88Var.d5 <= 0.0f) && ((uw1Var = this.f1) == null || uw1Var.getVisibility() != 0)) {
-                z = false;
-                t98Var.w2 = z;
-                if (z2 == z) {
-                    if (t98Var.A1) {
-                        jgb jgbVar = ((agb) t98Var.G1).d;
-                        jgbVar.I0 = z;
-                        jgbVar.U();
-                    }
-                    invalidate();
-                    t98Var.S0.invalidate();
-                    return;
-                }
-                return;
-            }
-        }
-        z = true;
-        t98Var.w2 = z;
-        if (z2 == z) {
-        }
-    }
-
-    @Override // org.telegram.ui.Components.ChatActivityEnterView
-    public final void Y0() {
-        X2();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        TextView textView;
-        TextView textView2;
-        if (isEnabled()) {
-            return super.dispatchTouchEvent(motionEvent);
-        }
-        RectF rectF = hl.P;
-        float width = getWidth();
-        t98 t98Var = this.c8;
-        rectF.set(0.0f, 0.0f, width + (t98Var.Y1 != null ? this.E * 1.5f : 0.0f), getHeight());
-        boolean contains = rectF.contains(motionEvent.getX(), motionEvent.getY());
-        if (motionEvent.getAction() == 0) {
-            if (contains && (textView2 = t98Var.Y1) != null) {
-                textView2.setPressed(true);
-            }
-        } else if (motionEvent.getAction() == 1) {
-            TextView textView3 = t98Var.Y1;
-            if (textView3 != null) {
-                if (contains && textView3.isPressed()) {
-                    t98Var.Y0();
+        l88 l88Var;
+        l88 l88Var2;
+        shc shcVar;
+        shc shcVar2;
+        if (this.f != null) {
+            int i = 0;
+            while (true) {
+                l88[] l88VarArr = this.f;
+                if (i >= l88VarArr.length) {
+                    break;
                 }
-                t98Var.Y1.setPressed(false);
+                if (l88VarArr[i].q.contains(motionEvent.getX(), motionEvent.getY())) {
+                    l88Var = this.f[i];
+                    break;
+                }
+                i++;
             }
-        } else if (motionEvent.getAction() == 3 && (textView = t98Var.Y1) != null) {
-            textView.setPressed(false);
+            if (motionEvent.getAction() != 0) {
+                this.x = l88Var;
+                if (l88Var != null) {
+                    l88Var.l.c(true);
+                }
+                if (getParent() != null) {
+                    getParent().requestDisallowInterceptTouchEvent(true);
+                    return true;
+                }
+            } else if (motionEvent.getAction() == 2) {
+                l88 l88Var3 = this.x;
+                if (l88Var3 != l88Var) {
+                    if (l88Var3 != null) {
+                        l88Var3.l.c(false);
+                    }
+                    if (l88Var != null) {
+                        l88Var.l.c(true);
+                    }
+                    if (this.x != null && l88Var != null && (shcVar2 = this.w) != null) {
+                        shcVar2.a(Integer.valueOf(l88Var.o));
+                    }
+                    this.x = l88Var;
+                    return true;
+                }
+            } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                if (motionEvent.getAction() == 1 && (l88Var2 = this.x) != null && (shcVar = this.w) != null) {
+                    shcVar.a(Integer.valueOf(l88Var2.o));
+                }
+                if (this.f != null) {
+                    int i2 = 0;
+                    while (true) {
+                        l88[] l88VarArr2 = this.f;
+                        if (i2 >= l88VarArr2.length) {
+                            break;
+                        }
+                        l88VarArr2[i2].l.c(false);
+                        i2++;
+                    }
+                }
+                this.x = null;
+                return true;
+            }
+            return true;
         }
-        TextView textView4 = t98Var.Y1;
-        return textView4 != null && textView4.isPressed();
-    }
-
-    @Override // org.telegram.ui.Components.ChatActivityEnterView
-    public final boolean g2(Runnable runnable) {
-        this.c8.d0(runnable);
+        l88Var = null;
+        if (motionEvent.getAction() != 0) {
+        }
         return true;
     }
 
-    @Override // org.telegram.ui.Components.ChatActivityEnterView
-    public final int getMessagesCount() {
-        if (this.c8.E1.f) {
-            return 1;
-        }
-        return super.getMessagesCount();
+    public int getColorId() {
+        return this.s;
     }
 
-    @Override // org.telegram.ui.Components.ChatActivityEnterView
-    public final long getStarsPrice() {
-        long messageMinPrice;
-        t98 t98Var = this.c8;
-        if (!t98Var.E1.f) {
-            return super.getStarsPrice();
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        int size = View.MeasureSpec.getSize(i);
+        fg7 s1 = fg7.s1(this.d);
+        byte b = this.c;
+        wf7 wf7Var = b == 1 ? s1.F3 : s1.G3;
+        int size2 = wf7Var == null ? 0 : wf7Var.c.size();
+        int i4 = 8;
+        byte b2 = 2;
+        if (b == 2) {
+            size2 = 8;
         }
-        messageMinPrice = t98Var.getMessageMinPrice();
-        return Math.max(messageMinPrice, t98Var.A3);
+        if (b != 2 && b == 1) {
+            i4 = 7;
+        }
+        float f = size;
+        float f2 = i4;
+        float f3 = i4 + 1;
+        float min = Math.min(gl.M(54.0f), f / ((f3 * 0.28947f) + f2));
+        float min2 = Math.min(0.28947f * min, gl.M(8.0f));
+        float min3 = Math.min(0.31578946f * min, gl.M(11.33f));
+        boolean z = true;
+        setMeasuredDimension(size, (int) (((r15 + 1) * min3) + ((size2 / i4) * min)));
+        l88[] l88VarArr = this.f;
+        if (l88VarArr == null || l88VarArr.length != size2) {
+            this.f = new l88[size2];
+            int i5 = 0;
+            while (i5 < size2) {
+                this.f[i5] = new l88(this);
+                if (b == b2) {
+                    l88 l88Var = this.f[i5];
+                    int i6 = this.h[i5];
+                    l88Var.o = i6;
+                    l88Var.h = i6 < 0;
+                    if (i6 < 0) {
+                        i3 = ctb.c8;
+                    } else {
+                        int[] iArr = ctb.r8;
+                        i3 = iArr[i6 % iArr.length];
+                    }
+                    int v0 = ctb.v0(i3, this.a);
+                    l88Var.g = false;
+                    l88Var.f = false;
+                    l88Var.a.setColor(v0);
+                } else if (wf7Var != null) {
+                    ArrayList arrayList = wf7Var.c;
+                    if (i5 >= 0 && i5 < arrayList.size()) {
+                        this.f[i5].o = ((vf7) arrayList.get(i5)).c;
+                        this.f[i5].b((vf7) arrayList.get(i5));
+                    }
+                }
+                i5++;
+                b2 = 2;
+            }
+        }
+        float f4 = ((f - ((f3 * min2) + (f2 * min))) / 2.0f) + min2;
+        if (this.f != null) {
+            int i7 = 0;
+            float f5 = f4;
+            float f6 = min3;
+            while (i7 < this.f.length) {
+                RectF rectF = gl.P;
+                rectF.set(f5, f6, f5 + min, f6 + min);
+                this.f[i7].p.set(rectF);
+                rectF.inset((-min2) / 2.0f, (-min3) / 2.0f);
+                this.f[i7].q.set(rectF);
+                l88 l88Var2 = this.f[i7];
+                boolean z2 = l88Var2.o == this.s ? z : false;
+                l88Var2.m = z2;
+                boolean z3 = z;
+                l88Var2.n.f(z2, z3);
+                l88Var2.r.invalidate();
+                if (i7 % i4 == i4 - 1) {
+                    f6 += min + min3;
+                    f5 = f4;
+                } else {
+                    f5 = min + min2 + f5;
+                }
+                i7++;
+                z = z3;
+            }
+        }
     }
 
-    @Override // org.telegram.ui.Components.ChatActivityEnterView
-    public final void h1(int i, int i2) {
-        t98 t98Var = this.c8;
-        if (t98Var.R1 != null) {
-            this.c4 = true;
-            this.a8 = this.F0.getMeasuredHeight();
-            this.b8 = this.F0.getScrollY();
-            invalidate();
-            t98Var.invalidate();
-            this.Z7 = t98Var.R1.getBackgroundTop();
+    public void setCloseAsLock(boolean z) {
+        this.e = z;
+    }
+
+    public void setDivider(boolean z) {
+        this.r = z;
+        invalidate();
+    }
+
+    public void setOnColorClick(shc shcVar) {
+        this.w = shcVar;
+    }
+
+    @Override // vsb
+    public final void updateColors() {
+        int i;
+        if (this.f == null) {
+            return;
+        }
+        fg7 s1 = fg7.s1(this.d);
+        byte b = this.c;
+        wf7 wf7Var = b == 1 ? s1.F3 : s1.G3;
+        int i2 = 0;
+        while (true) {
+            l88[] l88VarArr = this.f;
+            if (i2 >= l88VarArr.length) {
+                invalidate();
+                return;
+            }
+            ysb ysbVar = this.a;
+            int[] iArr = this.h;
+            if (b == 2) {
+                l88 l88Var = l88VarArr[i2];
+                int i3 = iArr[i2];
+                l88Var.o = i3;
+                l88Var.h = i3 < 0;
+                if (i3 < 0) {
+                    i = ctb.c8;
+                } else {
+                    int[] iArr2 = ctb.r8;
+                    i = iArr2[i3 % iArr2.length];
+                }
+                int v0 = ctb.v0(i, ysbVar);
+                l88Var.g = false;
+                l88Var.f = false;
+                l88Var.a.setColor(v0);
+            } else if (i2 < 7 && b == 1) {
+                l88 l88Var2 = l88VarArr[i2];
+                int i4 = iArr[i2];
+                l88Var2.o = i4;
+                int v02 = ctb.v0(ctb.r8[i4], ysbVar);
+                l88Var2.g = false;
+                l88Var2.f = false;
+                l88Var2.a.setColor(v02);
+            } else if (wf7Var != null) {
+                ArrayList arrayList = wf7Var.c;
+                if (i2 >= 0 && i2 < arrayList.size()) {
+                    this.f[i2].o = ((vf7) arrayList.get(i2)).c;
+                    this.f[i2].b((vf7) arrayList.get(i2));
+                }
+            }
+            i2++;
         }
     }
 
-    @Override // org.telegram.ui.Components.ChatActivityEnterView
-    public final boolean v() {
-        return this.c8.v0(true);
+    @Override // vsb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

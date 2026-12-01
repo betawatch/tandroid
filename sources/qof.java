@@ -1,20 +1,29 @@
 // default package
 
-import android.os.Parcel;
+import android.content.Context;
+import java.lang.ref.WeakReference;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class qof extends k8d {
-    public final yof Z(eu7 eu7Var, kof kofVar) {
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken(this.c);
-        int i = cqd.a;
-        obtain.writeStrongBinder(eu7Var);
-        obtain.writeInt(1);
-        kofVar.writeToParcel(obtain, 0);
-        Parcel T = T(obtain, 3);
-        yof createFromParcel = T.readInt() == 0 ? null : yof.CREATOR.createFromParcel(T);
-        T.recycle();
-        return createFromParcel;
+public final class qof {
+    public static WeakReference b;
+    public final oc4 a;
+
+    public qof(Context context) {
+        this.a = new oc4(context, l3e.a, vn.g, new lof((byte) 19));
+    }
+
+    public static synchronized qof a(LaunchActivity launchActivity) {
+        qof qofVar;
+        synchronized (qof.class) {
+            WeakReference weakReference = b;
+            qofVar = weakReference == null ? null : (qof) weakReference.get();
+            if (qofVar == null) {
+                qofVar = new qof(launchActivity.getApplicationContext());
+                b = new WeakReference(qofVar);
+            }
+        }
+        return qofVar;
     }
 }

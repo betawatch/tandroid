@@ -1,120 +1,405 @@
 // default package
 
+import android.app.Activity;
+import android.app.Dialog;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.util.Pair;
+import android.util.SparseIntArray;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.b;
-import org.telegram.ui.Wallet.c;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class c45 implements igc {
-    public final /* synthetic */ c a;
-    public final /* synthetic */ co1 b;
-    public final /* synthetic */ kba c;
-    public final /* synthetic */ a77 d;
-    public final /* synthetic */ TL_wallet.walletTransaction e;
-    public final /* synthetic */ String f;
-    public final /* synthetic */ b g;
-    public final /* synthetic */ long h;
-    public final /* synthetic */ TLRPC.User i;
-    public final /* synthetic */ s45 j;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public abstract class c45 extends e {
+    public or0 E;
+    public int F;
+    public b86 G;
+    public boolean H;
+    public boolean I;
+    public int J;
+    public int K;
+    public final Paint L;
+    public int M;
+    public boolean N;
+    public int O;
+    public int P;
+    public int Q;
+    public int R;
+    public final z35 a;
+    public final z35 b;
+    public tb9 c;
+    public Drawable d;
+    public d0b e;
+    public boolean f;
+    public boolean h;
+    public float n;
+    public int r;
+    public b45 s;
+    public float w;
+    public final Canvas x;
+    public float y;
 
-    public /* synthetic */ c45(c cVar, co1 co1Var, kba kbaVar, a77 a77Var, TL_wallet.walletTransaction wallettransaction, String str, b bVar, long j, TLRPC.User user, s45 s45Var) {
-        this.a = cVar;
-        this.b = co1Var;
-        this.c = kbaVar;
-        this.d = a77Var;
-        this.e = wallettransaction;
-        this.f = str;
-        this.g = bVar;
-        this.h = j;
-        this.i = user;
-        this.j = s45Var;
+    public c45() {
+        super(null);
+        int i = ctb.Gk;
+        int i2 = ctb.Hk;
+        int i3 = ctb.Ik;
+        int i4 = ctb.Jk;
+        this.a = new z35(i, i2, i3, i4, null, (byte) 0);
+        z35 z35Var = new z35(i, i2, i3, i4, null, (byte) 1);
+        this.b = z35Var;
+        this.x = new Canvas(Bitmap.createBitmap(100, 100, Bitmap.Config.ARGB_8888));
+        this.F = -1;
+        this.H = true;
+        this.L = new Paint();
+        z35Var.n = true;
+        this.Q = -1;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:22:0x00b1  */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x00dd  */
-    /* JADX WARN: Removed duplicated region for block: B:28:0x00b3  */
-    @Override // igc
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(Object obj, Object obj2, Object obj3) {
-        boolean z;
-        c cVar = this.a;
-        co1 co1Var = this.b;
-        kba kbaVar = this.c;
-        a77 a77Var = this.d;
-        TL_wallet.walletTransaction wallettransaction = this.e;
-        String str = this.f;
-        b bVar = this.g;
-        long j = this.h;
-        TLRPC.User user = this.i;
-        s45 s45Var = this.j;
-        TL_wallet.sendTransfer sendtransfer = (TL_wallet.sendTransfer) obj;
-        String str2 = (String) obj2;
-        String str3 = (String) obj3;
-        if (sendtransfer == null) {
-            co1Var.run();
-            kbaVar.k(a77Var, null, false);
-            if (str3 == null) {
-                str3 = "NULL_ERROR";
+    @Override // org.telegram.ui.ActionBar.e
+    public View createView(Context context) {
+        this.hasOwnBackground = true;
+        Rect rect = new Rect();
+        Drawable mutate = context.getDrawable(R.drawable.sheet_shadow_round).mutate();
+        this.d = mutate;
+        int themedColor = getThemedColor(ctb.h5);
+        this.P = themedColor;
+        mutate.setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.MULTIPLY));
+        this.d.getPadding(rect);
+        xn5 xn5Var = this.parentLayout;
+        this.J = (xn5Var == null || !((ActionBarLayout) xn5Var).T0) ? gl.m : 0;
+        this.s = new b45(this, getParentActivity());
+        if (this.simpleActionBar == null) {
+            xn5 xn5Var2 = this.parentLayout;
+            if (xn5Var2 != null && ((ActionBarLayout) xn5Var2).T0) {
+                this.actionBar.setOccupyStatusBar(false);
             }
-            c.m("failed sending: ".concat(str3));
+            this.actionBar.setAddToContainer(false);
+        }
+        this.c = new tb9(context, null);
+        b86 k0 = k0(context);
+        this.G = k0;
+        this.c.setLayoutManager(k0);
+        b86 b86Var = this.G;
+        if (b86Var instanceof rf4) {
+            ((rf4) b86Var).R = true;
+        }
+        bc9 j0 = j0();
+        this.c.setAdapter(j0);
+        boolean z = j0 instanceof oec;
+        tb9 tb9Var = this.c;
+        if (z) {
+            l22 l22Var = new l22(this, (byte) 2);
+            int M = gl.M(12.0f);
+            float M2 = gl.M(16.0f);
+            tb9Var.getClass();
+            SparseIntArray sparseIntArray = new SparseIntArray();
+            Pair pair = new Pair(new r(tb9Var, l22Var, sparseIntArray, (byte) 3), new l22(sparseIntArray, (byte) 7));
+            tb9Var.z1((thc) pair.first, (thc) pair.second, M, M2, true);
+        } else {
+            tb9Var.setSections(true);
+        }
+        this.c.setClipToPadding(false);
+        this.c.j(new tp2(this, (byte) 16));
+        this.E = new or0(context);
+        b45 b45Var = this.s;
+        d0b l0 = l0();
+        this.e = l0;
+        b45Var.addView(l0, uxe.c(-2.0f, -1));
+        this.s.addView(this.E, uxe.c(-2.0f, -1));
+        h0();
+        this.s.addView(o0());
+        this.fragmentView = this.s;
+        ro2 ro2Var = new ro2(this, (byte) 21);
+        kqa kqaVar = this.simpleActionBar;
+        if (kqaVar != null) {
+            kqaVar.setBackground(null);
+            this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
+            this.simpleActionBar.setActionBarMenuOnItemClick(ro2Var);
+            this.simpleActionBar.setForceSkipTouches(true);
+        } else {
+            this.actionBar.setBackground(null);
+            this.actionBar.setCastShadows(false);
+            this.actionBar.setBackButtonImage(R.drawable.ic_ab_back);
+            this.actionBar.setActionBarMenuOnItemClick(ro2Var);
+            this.actionBar.setForceSkipTouches(true);
+        }
+        w0();
+        return this.fragmentView;
+    }
+
+    public void g0() {
+        tb9 tb9Var = this.c;
+        if (tb9Var == null || this.G == null || this.Q < 0) {
             return;
         }
-        if (str2 != null) {
-            wallettransaction.comment = str2;
-            wallettransaction.comment_encrypted = true;
+        int i = this.R;
+        tb9Var.L(0);
+        this.G.g1(this.Q, i);
+        this.Q = -1;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final ArrayList getThemeDescriptions() {
+        return v4f.a(new e10(this, (byte) 7), ctb.Ck, ctb.Dk, ctb.Ek, ctb.Fk, ctb.Gk, ctb.Hk, ctb.Ik, ctb.Jk, ctb.Kk, ctb.Mk, ctb.Nk, ctb.Lk, ctb.Qk);
+    }
+
+    public void h0() {
+        this.s.addView(this.c, uxe.c(-1.0f, -1));
+    }
+
+    public final void i0(String str, CharSequence charSequence, FrameLayout frameLayout, to0 to0Var) {
+        or0 or0Var = this.E;
+        FrameLayout frameLayout2 = (FrameLayout) or0Var.e;
+        ((TextView) or0Var.b).setText(str);
+        t96 t96Var = (t96) or0Var.c;
+        t96Var.setText(charSequence);
+        t96Var.setMaxWidth(lj5.a(t96Var.getText(), t96Var.getPaint()));
+        FrameLayout frameLayout3 = (FrameLayout) or0Var.d;
+        if (frameLayout != null) {
+            frameLayout3.removeAllViews();
+            frameLayout3.addView(frameLayout, uxe.e(-1, -2, 1));
+            frameLayout3.setClickable(frameLayout.isClickable());
+        } else {
+            frameLayout3.setClickable(false);
         }
-        if (c.b(cVar.y(), str)) {
-            sendtransfer.data_gasless = null;
+        if (to0Var != null) {
+            frameLayout2.removeAllViews();
+            frameLayout2.addView(to0Var, uxe.e(-1, -2, 1));
+            frameLayout2.setClickable(to0Var.isClickable());
+        } else {
+            frameLayout2.setClickable(false);
         }
-        wallettransaction.comment_encrypted_preparing = false;
-        String str4 = wallettransaction.comment;
-        boolean z2 = wallettransaction.comment_encrypted;
-        if (a77Var != null) {
-            TLRPC.MessageAction messageAction = a77Var.k.action;
-            if (messageAction instanceof TLRPC.TL_messageActionGramTransfer) {
-                TLRPC.TL_messageActionGramTransfer tL_messageActionGramTransfer = (TLRPC.TL_messageActionGramTransfer) messageAction;
-                tL_messageActionGramTransfer.comment = str4;
-                tL_messageActionGramTransfer.comment_encrypted = z2;
-                tL_messageActionGramTransfer.comment_encrypted_preparing = false;
-                a77Var.M1 = true;
-                ArrayList arrayList = new ArrayList();
-                arrayList.add(a77Var.k);
-                kbaVar.getMessagesStorage().k1(arrayList, false, true, false, 0, false, 0, 0L);
-                z = false;
-                kbaVar.getNotificationCenter().k(lq7.m0, Long.valueOf(a77.B0(a77Var.k)), se4.u(a77Var));
-                wallettransaction.gasless = sendtransfer.data_gasless == null ? true : z;
-                wallettransaction.gaslessMessageBodyHash = sendtransfer.gaslessMessageBodyHash;
-                wallettransaction.normalMessageBodyHash = sendtransfer.normalMessageBodyHash;
-                bVar.l();
-                bVar.j();
-                sendtransfer.random_id = j;
-                sendtransfer.user_id = ef7.s1(cVar.a).q1(user);
-                cVar.d0();
-                c.S("prepared sendTransfer, sending");
-                if (s45Var != null) {
-                    s45Var.m = true;
-                }
-                ConnectionsManager.getInstance(cVar.a).sendRequestTyped(sendtransfer, new ic(z ? (byte) 1 : (byte) 0), new rm1(cVar, wallettransaction, kbaVar, a77Var, co1Var, (byte) 4));
+        or0Var.requestLayout();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isActionBarCrossfadeEnabled() {
+        return false;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isLightStatusBar() {
+        return this.N && !ctb.I.o();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public boolean isSwipeBackEnabled(MotionEvent motionEvent) {
+        return true;
+    }
+
+    public abstract bc9 j0();
+
+    public b86 k0(Context context) {
+        return this.H ? new rf4((gl.M(68.0f) + this.J) - gl.M(16.0f), this.c) : new b86();
+    }
+
+    public d0b l0() {
+        return new ub(getParentActivity(), (byte) 3);
+    }
+
+    public boolean m0() {
+        return !(this instanceof l4b);
+    }
+
+    public View n0(Context context) {
+        sb sbVar = new sb((byte) 14, (Activity) context, this);
+        sbVar.setTag(-33024);
+        return sbVar;
+    }
+
+    public final FrameLayout o0() {
+        kqa kqaVar = this.simpleActionBar;
+        return kqaVar != null ? kqaVar : this.actionBar;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onDialogDismiss(Dialog dialog) {
+        super.onDialogDismiss(dialog);
+        x0(false);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public void onInsets(int i, int i2, int i3, int i4) {
+        this.c.setPadding(0, 0, 0, i4);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public void onPause() {
+        super.onPause();
+        d0b d0bVar = this.e;
+        if (d0bVar != null) {
+            d0bVar.setPaused(true);
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public void onResume() {
+        super.onResume();
+        this.e.setPaused(false);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onThemeColorsChanged() {
+        super.onThemeColorsChanged();
+        try {
+            int themedColor = getThemedColor(ctb.h5);
+            Drawable drawable = this.d;
+            if (drawable != null && themedColor != this.P) {
+                this.P = themedColor;
+                drawable.setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.MULTIPLY));
             }
+            d0b d0bVar = this.e;
+            if (d0bVar == null || d0bVar.a == null || this.s == null) {
+                return;
+            }
+            w0();
+        } catch (Exception e) {
+            ae4.g(e, true);
         }
-        z = false;
-        wallettransaction.gasless = sendtransfer.data_gasless == null ? true : z;
-        wallettransaction.gaslessMessageBodyHash = sendtransfer.gaslessMessageBodyHash;
-        wallettransaction.normalMessageBodyHash = sendtransfer.normalMessageBodyHash;
-        bVar.l();
-        bVar.j();
-        sendtransfer.random_id = j;
-        sendtransfer.user_id = ef7.s1(cVar.a).q1(user);
-        cVar.d0();
-        c.S("prepared sendTransfer, sending");
-        if (s45Var != null) {
+    }
+
+    public float p0() {
+        return 0.0f;
+    }
+
+    public View q0() {
+        return this.c;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final Dialog showDialog(Dialog dialog) {
+        Dialog showDialog = super.showDialog(dialog);
+        x0(showDialog != null);
+        return showDialog;
+    }
+
+    public void t0() {
+        View view;
+        int i;
+        tb9 tb9Var = this.c;
+        if (tb9Var == null || tb9Var.getChildCount() <= 0) {
+            return;
         }
-        ConnectionsManager.getInstance(cVar.a).sendRequestTyped(sendtransfer, new ic(z ? (byte) 1 : (byte) 0), new rm1(cVar, wallettransaction, kbaVar, a77Var, co1Var, (byte) 4));
+        int i2 = 0;
+        while (true) {
+            if (i2 >= this.c.getChildCount()) {
+                view = null;
+                i = -1;
+                break;
+            }
+            view = this.c.getChildAt(i2);
+            this.c.getClass();
+            i = RecyclerView.S(view);
+            if (i >= 0 && view.getTop() < Integer.MAX_VALUE) {
+                view.getTop();
+                break;
+            }
+            i2++;
+        }
+        if (view != null) {
+            this.Q = i;
+            this.R = view.getTop();
+        }
+    }
+
+    public final Paint u0(float f, float f2) {
+        int measuredWidth = this.s.getMeasuredWidth();
+        int measuredHeight = this.s.getMeasuredHeight();
+        z35 z35Var = this.b;
+        z35Var.d(0, (-f) - ((this.s.getMeasuredWidth() * 0.1f) * this.n), 0, measuredWidth, -f2, measuredHeight);
+        return z35Var.f;
+    }
+
+    public final void v0() {
+        if (this.s.getMeasuredWidth() == 0 || this.s.getMeasuredHeight() == 0 || this.E == null) {
+            return;
+        }
+        int measuredWidth = this.s.getMeasuredWidth();
+        int measuredHeight = this.s.getMeasuredHeight();
+        z35 z35Var = this.a;
+        z35Var.d(0, 0.0f, 0, measuredWidth, 0.0f, measuredHeight);
+        Canvas canvas = this.x;
+        canvas.save();
+        canvas.scale(100.0f / this.s.getMeasuredWidth(), 100.0f / this.s.getMeasuredHeight());
+        canvas.drawRect(0.0f, 0.0f, this.s.getMeasuredWidth(), this.s.getMeasuredHeight(), z35Var.f);
+        canvas.restore();
+    }
+
+    public final void w0() {
+        if (this.E != null) {
+            if (this.actionBar == null && this.simpleActionBar == null) {
+                return;
+            }
+            this.L.setColor(getThemedColor(ctb.h5));
+            if (this.actionBar != null) {
+                int w0 = ctb.w0(null, ctb.Kk, false);
+                if (w0 != this.O) {
+                    this.O = w0;
+                    this.actionBar.L(w0, false);
+                }
+                int o = yn2.o(w0, 60);
+                a aVar = this.actionBar;
+                if (aVar.q0 != o) {
+                    aVar.K(o, false);
+                }
+            }
+            this.e.a.g();
+            or0 or0Var = this.E;
+            if (or0Var != null) {
+                boolean z = this.N;
+                TextView textView = (TextView) or0Var.b;
+                if (z) {
+                    int i = ctb.G6;
+                    textView.setTextColor(ctb.w0(null, i, false));
+                    ((t96) this.E.c).setTextColor(ctb.w0(null, i, false));
+                    ((t96) this.E.c).setLinkTextColor(ctb.w0(null, ctb.Xc, false));
+                } else {
+                    int i2 = ctb.Kk;
+                    textView.setTextColor(ctb.w0(null, i2, false));
+                    ((t96) this.E.c).setTextColor(ctb.w0(null, i2, false));
+                    ((t96) this.E.c).setLinkTextColor(ctb.w0(null, ctb.Xc, false));
+                }
+            }
+            v0();
+        }
+    }
+
+    public final void x0(boolean z) {
+        if (z != this.f) {
+            this.f = z;
+            this.e.setPaused(z);
+            this.s.invalidate();
+        }
+    }
+
+    public boolean y0() {
+        return this instanceof l4b;
+    }
+
+    public void r0(boolean z) {
+    }
+
+    public void s0(float f) {
     }
 }

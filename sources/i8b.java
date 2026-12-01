@@ -1,59 +1,254 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Bitmap;
+import android.graphics.BlurMaskFilter;
+import android.graphics.Canvas;
+import android.graphics.CornerPathEffect;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PathMeasure;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+import android.view.View;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class i8b extends ow5 {
-    public int f;
-    public final /* synthetic */ p8b g;
+public final class i8b {
+    public boolean b;
+    public int c;
+    public Bitmap d;
+    public Bitmap e;
+    public Bitmap f;
+    public Bitmap g;
+    public float j;
+    public float k;
+    public int n;
+    public float[] o;
+    public final Paint r;
+    public final Paint s;
+    public final /* synthetic */ l8b t;
+    public final lm a = new lm(0.0f, (View) null, 0, 320, q53.h);
+    public final RectF h = new RectF();
+    public final RectF i = new RectF();
+    private final Path l = new Path();
+    private final Path m = new Path();
+    public final Paint p = new Paint(1);
+    public final Paint q = new Paint(1);
 
-    public i8b(p8b p8bVar) {
-        this.g = p8bVar;
-        this.e = (byte) 15;
-        this.f = -1;
+    public i8b(l8b l8bVar) {
+        this.t = l8bVar;
+        new Paint(1);
+        this.r = new Paint(1);
+        this.s = new Paint(1);
     }
 
-    @Override // mw5
-    public final boolean o(RecyclerView recyclerView, ub9 ub9Var, ub9 ub9Var2) {
-        int i = ub9Var.f;
-        if (i == 3 || i != ub9Var2.f) {
-            return false;
+    public final void b(Canvas canvas, float f, float f2, View view) {
+        int width;
+        int height;
+        float f3;
+        this.a.a = view;
+        if (this.t.J == null || f2 <= 0.0f) {
+            return;
         }
-        p8b p8bVar = this.g;
-        if (p8bVar.M1 == null) {
-            return false;
+        float S1 = gl.S1(1.0f, 1.05f, this.a.d(this.b)) * gl.S1(1.0f, 1.065f, f2);
+        int i = (this.c / 90) % 2;
+        Bitmap bitmap = this.t.J;
+        if (i != 0) {
+            width = bitmap.getHeight();
+            height = this.t.J.getWidth();
+        } else {
+            width = bitmap.getWidth();
+            height = this.t.J.getHeight();
         }
-        int b = ub9Var.b();
-        int b2 = ub9Var2.b();
-        p8bVar.M1.documents.add(b2, p8bVar.M1.documents.remove(b));
-        p8bVar.n1.j(b, b2);
-        this.f = b2;
-        return true;
-    }
-
-    @Override // mw5
-    public final void q(ub9 ub9Var, int i) {
-        p8b p8bVar = this.g;
-        if (i != 0 || p8bVar.p1 == null || this.f <= 0) {
-            if (i == 2) {
-                p8bVar.p1 = ((s6b) ub9Var.a).getSticker();
+        canvas.save();
+        float f4 = width;
+        float centerX = this.i.centerX() / f4;
+        float f5 = this.j;
+        float f6 = (centerX * f5) - (f5 / 2.0f);
+        float f7 = height;
+        float centerY = this.i.centerY() / f7;
+        float f8 = this.k;
+        canvas.scale(S1, S1, f6, (centerY * f8) - (f8 / 2.0f));
+        float f9 = 0.6f;
+        if (this.o != null) {
+            float f10 = this.n;
+            int i2 = (int) (f * f10);
+            int min = Math.min(500, (int) (f10 * 0.6f)) + i2;
+            if (this.n > 0) {
+                while (i2 <= min) {
+                    float f11 = 1.0f - ((min - i2) / this.n);
+                    if (f11 > 0.0f) {
+                        this.s.setAlpha((int) (f11 * 10.2f * f2));
+                        f3 = f9;
+                        canvas.drawPoints(this.o, (i2 % this.n) << 1, 2, this.s);
+                    } else {
+                        f3 = f9;
+                    }
+                    i2++;
+                    f9 = f3;
+                }
+            }
+        }
+        float f12 = f9;
+        if (e() != null) {
+            canvas.save();
+            canvas.rotate(this.c);
+            canvas.scale((1.0f / f4) * this.j, (1.0f / f7) * this.k);
+            canvas.drawBitmap(e(), (-this.t.J.getWidth()) / 2.0f, (-this.t.J.getHeight()) / 2.0f, (Paint) null);
+            canvas.restore();
+        }
+        if (this.o != null) {
+            float f13 = this.n;
+            int i3 = (int) (f * f13);
+            int min2 = Math.min(500, (int) (f13 * f12)) + i3;
+            if (this.n > 0) {
+                for (int i4 = i3; i4 <= min2; i4++) {
+                    float f14 = (i4 - i3) / (min2 - i3);
+                    this.r.setAlpha((int) (Math.min(1.0f, Math.min(f14, 1.0f - f14) * 4.0f) * 255.0f * f2));
+                    canvas.drawPoints(this.o, (i4 % this.n) << 1, 2, this.r);
+                }
             }
         } else {
-            TLRPC.TL_stickers_changeStickerPosition tL_stickers_changeStickerPosition = new TLRPC.TL_stickers_changeStickerPosition();
-            tL_stickers_changeStickerPosition.position = this.f;
-            tL_stickers_changeStickerPosition.sticker = qu6.c0(p8bVar.p1, "").document;
-            this.f = -1;
-            p8bVar.p1 = null;
+            this.t.n.setPath(this.l, false);
+            this.m.reset();
+            float length = this.t.n.getLength();
+            if (length == 0.0f) {
+                return;
+            }
+            this.t.h.setAlpha((int) (255.0f * f2));
+            this.t.f.setAlpha((int) (f2 * 64.0f));
+            canvas.drawPath(this.m, this.t.f);
+            float f15 = f + 0.2f;
+            this.t.n.getSegment(length * f, length * f15, this.m, true);
+            canvas.drawPath(this.m, this.t.h);
+            canvas.drawPath(this.m, this.t.h);
+            if (f15 > 1.0f) {
+                this.m.reset();
+                this.t.n.setPath(this.l, false);
+                this.t.n.getSegment(0.0f, (f15 - 1.0f) * length, this.m, true);
+                canvas.drawPath(this.m, this.t.h);
+                canvas.drawPath(this.m, this.t.h);
+            }
+        }
+        canvas.restore();
+    }
+
+    public final void c(float f, float f2, Canvas canvas, boolean z) {
+        if (this.t.l0 == null) {
+            return;
+        }
+        canvas.save();
+        canvas.clipPath(this.t.l0);
+        if (this.t.J != null) {
+            Paint paint = z ? this.q : this.p;
+            paint.setAlpha((int) (f2 * 255.0f));
+            paint.setStrokeWidth(gl.M(f));
+            canvas.drawPath(this.l, paint);
+            if (this.t.l0 != null && z) {
+                canvas.clipPath(this.l);
+                paint.setStrokeWidth(gl.M(f * 2.0f));
+                canvas.drawPath(this.t.l0, paint);
+            }
+        }
+        canvas.restore();
+    }
+
+    public final Bitmap d() {
+        Bitmap bitmap = this.g;
+        return bitmap != null ? bitmap : this.f;
+    }
+
+    public final Bitmap e() {
+        Bitmap bitmap = this.e;
+        return bitmap != null ? bitmap : this.d;
+    }
+
+    public final void f() {
+        PathMeasure pathMeasure = new PathMeasure();
+        pathMeasure.setPath(this.l, true);
+        float length = pathMeasure.getLength();
+        int ceil = (int) Math.ceil(length / gl.M(2.0f));
+        this.n = ceil;
+        this.o = new float[ceil << 1];
+        float[] fArr = new float[2];
+        int i = 0;
+        while (true) {
+            int i2 = this.n;
+            if (i >= i2) {
+                Paint.Style style = Paint.Style.FILL;
+                Paint paint = this.p;
+                paint.setStyle(style);
+                paint.setColor(-1);
+                Paint.Join join = Paint.Join.ROUND;
+                paint.setStrokeJoin(join);
+                Paint.Cap cap = Paint.Cap.ROUND;
+                paint.setStrokeCap(cap);
+                paint.setPathEffect(new CornerPathEffect(gl.M(10.0f)));
+                Paint.Style style2 = Paint.Style.STROKE;
+                Paint paint2 = this.q;
+                paint2.setStyle(style2);
+                paint2.setColor(-1);
+                paint2.setStrokeJoin(join);
+                paint2.setStrokeCap(cap);
+                paint2.setPathEffect(new CornerPathEffect(gl.M(10.0f)));
+                Paint paint3 = this.r;
+                paint3.setStyle(style2);
+                paint3.setStrokeWidth(gl.M(4.0f));
+                paint3.setColor(-1);
+                paint3.setStrokeCap(cap);
+                float M = gl.M(0.33f);
+                BlurMaskFilter.Blur blur = BlurMaskFilter.Blur.NORMAL;
+                paint3.setMaskFilter(new BlurMaskFilter(M, blur));
+                Paint paint4 = this.s;
+                paint4.setStyle(style2);
+                paint4.setColor(ctb.p1(0.04f, -1));
+                paint4.setStrokeCap(cap);
+                paint4.setStrokeWidth(gl.M(20.0f));
+                paint4.setColor(ctb.p1(0.04f, -1));
+                paint4.setMaskFilter(new BlurMaskFilter(gl.M(60.0f), blur));
+                return;
+            }
+            pathMeasure.getPosTan(((i / i2) * length) % length, fArr, null);
+            float[] fArr2 = this.o;
+            int i3 = i << 1;
+            fArr2[i3] = fArr[0];
+            fArr2[i3 + 1] = fArr[1];
+            i++;
         }
     }
 
-    @Override // mw5
-    public final void r(ub9 ub9Var) {
+    public final Bitmap g() {
+        Bitmap createBitmap = Bitmap.createBitmap(e().getWidth(), e().getHeight(), Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(createBitmap);
+        canvas.drawColor(-16777216);
+        Paint paint = new Paint(3);
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+        canvas.drawBitmap(e(), 0.0f, 0.0f, paint);
+        return createBitmap;
     }
 
-    @Override // mw5
-    public final void p(RecyclerView recyclerView, ub9 ub9Var, ub9 ub9Var2, int i, int i2, int i3) {
+    public final void h() {
+        this.l.reset();
+        Bitmap bitmap = this.e;
+        if (bitmap != null) {
+            bitmap.recycle();
+            this.e = null;
+        }
+        Bitmap bitmap2 = this.d;
+        if (bitmap2 != null) {
+            bitmap2.recycle();
+            this.d = null;
+        }
+        Bitmap bitmap3 = this.g;
+        if (bitmap3 != null) {
+            bitmap3.recycle();
+            this.g = null;
+        }
+        Bitmap bitmap4 = this.f;
+        if (bitmap4 != null) {
+            bitmap4.recycle();
+            this.f = null;
+        }
     }
 }

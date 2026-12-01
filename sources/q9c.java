@@ -1,50 +1,64 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class q9c extends ra9 {
-    public final /* synthetic */ x9c f3;
-    public final /* synthetic */ aac g3;
+public final /* synthetic */ class q9c implements lhc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dac b;
+    public final /* synthetic */ phc c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ String f;
+    public final /* synthetic */ long g;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public q9c(aac aacVar, Context context, x9c x9cVar) {
-        super(context, null);
-        this.g3 = aacVar;
-        this.f3 = x9cVar;
+    public /* synthetic */ q9c(dac dacVar, phc phcVar, boolean z, int i, String str, long j, byte b) {
+        this.a = b;
+        this.b = dacVar;
+        this.c = phcVar;
+        this.d = z;
+        this.e = i;
+        this.f = str;
+        this.g = j;
     }
 
-    @Override // ra9
-    public final boolean H0(float f) {
-        return f >= ((float) (hl.M(58.0f) + this.g3.F));
-    }
-
-    @Override // ra9, android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        this.g3.G = true;
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override // ra9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return super.onInterceptTouchEvent(motionEvent) || this.f3.d(this, motionEvent);
-    }
-
-    @Override // ra9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (this.g3.M != null) {
-            return false;
+    @Override // lhc
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        long j = this.g;
+        String str = this.f;
+        int i = this.e;
+        boolean z = this.d;
+        phc phcVar = this.c;
+        dac dacVar = this.b;
+        switch (b) {
+            case 0:
+                String str2 = (String) obj;
+                Boolean bool = (Boolean) obj2;
+                if (str2 == null) {
+                    dacVar.K(j, false);
+                    nr7.e().k(nr7.S4, 1, ve6.M0(bool.booleanValue() ? 2131743594 : 2131743593, null));
+                    break;
+                } else {
+                    TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
+                    tL_textWithEntities.text = str2;
+                    phcVar.a(Boolean.valueOf(z), Integer.valueOf(i), tL_textWithEntities, str);
+                    break;
+                }
+            default:
+                String str3 = (String) obj;
+                Boolean bool2 = (Boolean) obj2;
+                if (str3 == null) {
+                    dacVar.K(j, false);
+                    nr7.e().k(nr7.S4, 1, ve6.M0(bool2.booleanValue() ? 2131743594 : 2131743593, null));
+                    break;
+                } else {
+                    TLRPC.TL_textWithEntities tL_textWithEntities2 = new TLRPC.TL_textWithEntities();
+                    tL_textWithEntities2.text = str3;
+                    phcVar.a(Boolean.valueOf(z), Integer.valueOf(i), tL_textWithEntities2, str);
+                    break;
+                }
         }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    @Override // ra9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.g3.I) {
-            return;
-        }
-        super.requestLayout();
     }
 }

@@ -1,238 +1,199 @@
 // default package
 
-import android.media.MediaCodec;
-import android.os.Build;
-import java.nio.ByteBuffer;
+import android.net.Uri;
+import android.os.Handler;
+import android.os.HandlerThread;
+import android.os.SystemClock;
+import java.util.ArrayDeque;
 import java.util.Arrays;
-import java.util.HashMap;
+import java.util.Collections;
+import java.util.List;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class lw9 {
-    public final wz6 a;
-    public final int b;
-    public final i18 c;
-    public uy0 d;
-    public uy0 e;
-    public uy0 f;
-    public long g;
+public final class lw9 implements yz0 {
+    public final HandlerThread a;
+    public final Handler b;
+    public final u01 c;
+    public final fw9 d;
+    public final j01 e;
+    public z74 f;
+    public kw9 g;
+    public boolean h;
+    public boolean l;
+    public float i = 1.0f;
+    public final ArrayDeque j = new ArrayDeque();
+    public long k = -1;
+    public int m = -1;
+    public final av9 n = new av9(this, 2);
+    public boolean o = true;
+    public long p = -1;
+    public long q = -1;
 
-    public lw9(wz6 wz6Var) {
-        this.a = wz6Var;
-        synchronized (wz6Var) {
-            cf0 cf0Var = ((qc3) wz6Var.d).c;
-        }
-        this.b = 65536;
-        this.c = new i18(32);
-        uy0 uy0Var = new uy0(0L, 65536);
-        this.d = uy0Var;
-        this.e = uy0Var;
-        this.f = uy0Var;
+    public lw9(int i, TLRPC.InputGroupCall inputGroupCall, int i2, fw9 fw9Var) {
+        this.d = fw9Var;
+        HandlerThread handlerThread = new HandlerThread("RtmpStreamPlayer");
+        this.a = handlerThread;
+        handlerThread.start();
+        this.b = new Handler(handlerThread.getLooper());
+        this.c = new u01(i, inputGroupCall, i2, true, new sf2(this, (byte) 6), new fg9(this, (byte) 15));
+        this.e = new j01(this, false);
     }
 
-    public static uy0 d(uy0 uy0Var, long j, ByteBuffer byteBuffer, int i) {
-        while (j >= uy0Var.b) {
-            uy0Var = (uy0) uy0Var.d;
+    @Override // yz0
+    public final void a(float f) {
+        z74 z74Var = this.f;
+        if (z74Var != null) {
+            z74Var.c(new ck8(f));
         }
-        while (i > 0) {
-            int min = Math.min(i, (int) (uy0Var.b - j));
-            nj njVar = (nj) uy0Var.c;
-            byteBuffer.put(njVar.a, ((int) (j - uy0Var.a)) + njVar.b, min);
-            i -= min;
-            j += min;
-            if (j == uy0Var.b) {
-                uy0Var = (uy0) uy0Var.d;
+    }
+
+    @Override // yz0
+    public final void b(f01 f01Var) {
+        int i;
+        cc3 cc3Var;
+        ew6 ew6Var;
+        cc3 A;
+        xs3 xs3Var;
+        ArrayDeque arrayDeque = this.j;
+        if (this.f != null) {
+            byte[] bArr = f01Var.c;
+            int i2 = f01Var.b;
+            long j = f01Var.a;
+            bd0 a = bd0.a(f01Var.d, bArr);
+            if (a == null || (i = a.c) <= 0) {
+                c("bad part " + j);
+                return;
             }
-        }
-        return uy0Var;
-    }
-
-    public static uy0 e(uy0 uy0Var, long j, byte[] bArr, int i) {
-        while (j >= uy0Var.b) {
-            uy0Var = (uy0) uy0Var.d;
-        }
-        int i2 = i;
-        while (i2 > 0) {
-            int min = Math.min(i2, (int) (uy0Var.b - j));
-            nj njVar = (nj) uy0Var.c;
-            System.arraycopy(njVar.a, ((int) (j - uy0Var.a)) + njVar.b, bArr, i - i2, min);
-            i2 -= min;
-            j += min;
-            if (j == uy0Var.b) {
-                uy0Var = (uy0) uy0Var.d;
-            }
-        }
-        return uy0Var;
-    }
-
-    public static uy0 f(uy0 uy0Var, ea3 ea3Var, td1 td1Var, i18 i18Var) {
-        if (ea3Var.getFlag(TLObject.FLAG_30)) {
-            long j = td1Var.b;
-            int i = 1;
-            i18Var.K(1);
-            uy0 e = e(uy0Var, j, i18Var.a, 1);
-            long j2 = j + 1;
-            byte b = i18Var.a[0];
-            boolean z = (b & 128) != 0;
-            int i2 = b & Byte.MAX_VALUE;
-            r43 r43Var = ea3Var.b;
-            byte[] bArr = r43Var.a;
-            if (bArr == null) {
-                r43Var.a = new byte[16];
+            byte[] bArr2 = f01Var.c;
+            int i3 = a.b;
+            q51 q51Var = new q51(Arrays.copyOfRange(bArr2, i3, i + i3));
+            d38 d38Var = new d38(new dw9((byte) 0), (byte) 22);
+            Object obj = new Object();
+            qcf qcfVar = new qcf((byte) 17);
+            Uri parse = Uri.parse("tgstream://part/" + j);
+            jw6 jw6Var = jw6.g;
+            xv6 xv6Var = new xv6();
+            aw6 aw6Var = new aw6();
+            List list = Collections.EMPTY_LIST;
+            nr5 nr5Var = pr5.b;
+            ce9 ce9Var = ce9.e;
+            cw6 cw6Var = new cw6();
+            fw6 fw6Var = fw6.d;
+            x1f.p(aw6Var.b == null || aw6Var.a != null);
+            if (parse != null) {
+                bw6 bw6Var = aw6Var.a != null ? new bw6(aw6Var) : null;
+                cc3Var = null;
+                ew6Var = new ew6(parse, null, bw6Var, null, list, null, ce9Var, -9223372036854775807L);
             } else {
-                Arrays.fill(bArr, (byte) 0);
+                cc3Var = null;
+                ew6Var = null;
             }
-            uy0Var = e(e, j2, r43Var.a, i2);
-            long j3 = j2 + i2;
-            if (z) {
-                i18Var.K(2);
-                uy0Var = e(uy0Var, j3, i18Var.a, 2);
-                j3 += 2;
-                i = i18Var.H();
-            }
-            int[] iArr = r43Var.d;
-            if (iArr == null || iArr.length < i) {
-                iArr = new int[i];
-            }
-            int[] iArr2 = r43Var.e;
-            if (iArr2 == null || iArr2.length < i) {
-                iArr2 = new int[i];
-            }
-            if (z) {
-                int i3 = i * 6;
-                i18Var.K(i3);
-                uy0Var = e(uy0Var, j3, i18Var.a, i3);
-                j3 += i3;
-                i18Var.N(0);
-                for (int i4 = 0; i4 < i; i4++) {
-                    iArr[i4] = i18Var.H();
-                    iArr2[i4] = i18Var.E();
+            jw6 jw6Var2 = new jw6("", new zv6(xv6Var), ew6Var, new dw6(cw6Var), rw6.M, fw6Var);
+            jw6Var2.b.getClass();
+            jw6Var2.b.getClass();
+            bw6 bw6Var2 = jw6Var2.b.c;
+            if (bw6Var2 == null) {
+                xs3Var = xs3.u;
+            } else {
+                synchronized (obj) {
+                    A = !bw6Var2.equals(cc3Var) ? v07.A(bw6Var2) : cc3Var;
+                    A.getClass();
                 }
-            } else {
-                iArr[0] = 0;
-                iArr2[0] = td1Var.a - ((int) (j3 - td1Var.b));
+                xs3Var = A;
             }
-            u5c u5cVar = (u5c) td1Var.c;
-            String str = egc.a;
-            byte[] bArr2 = u5cVar.b;
-            byte[] bArr3 = r43Var.a;
-            byte b2 = u5cVar.a;
-            int i5 = u5cVar.c;
-            int i6 = u5cVar.d;
-            r43Var.f = i;
-            r43Var.d = iArr;
-            r43Var.e = iArr2;
-            r43Var.b = bArr2;
-            r43Var.a = bArr3;
-            r43Var.c = b2;
-            r43Var.g = i5;
-            r43Var.h = i6;
-            MediaCodec.CryptoInfo cryptoInfo = r43Var.i;
-            cryptoInfo.numSubSamples = i;
-            cryptoInfo.numBytesOfClearData = iArr;
-            cryptoInfo.numBytesOfEncryptedData = iArr2;
-            cryptoInfo.key = bArr2;
-            cryptoInfo.iv = bArr3;
-            cryptoInfo.mode = b2;
-            if (Build.VERSION.SDK_INT >= 24) {
-                q43 q43Var = r43Var.j;
-                q43Var.getClass();
-                q43Var.a(i5, i6);
+            w09 w09Var = new w09(jw6Var2, q51Var, d38Var, xs3Var, qcfVar, TLObject.FLAG_20, null);
+            if (i2 != this.m) {
+                StringBuilder sb = new StringBuilder("quality ");
+                et2.v(sb, this.m, " -> ", i2, " at ");
+                sb.append(j);
+                c(sb.toString());
+                this.m = i2;
             }
-            long j4 = td1Var.b;
-            int i7 = (int) (j3 - j4);
-            td1Var.b = j4 + i7;
-            td1Var.a -= i7;
+            boolean isEmpty = arrayDeque.isEmpty();
+            z74 z74Var = this.f;
+            z74Var.y1();
+            List singletonList = Collections.singletonList(w09Var);
+            z74Var.y1();
+            z74Var.Q0(z74Var.p.size(), singletonList);
+            arrayDeque.addLast(Long.valueOf(j));
+            if (!isEmpty) {
+                if (this.l) {
+                    this.l = false;
+                    this.f.j1(arrayDeque.size() - 1, 0L, false);
+                    return;
+                }
+                return;
+            }
+            long j2 = this.k;
+            long max = j2 >= 0 ? Math.max(0L, j2 - j) : 0L;
+            this.k = -1L;
+            this.f.j1(0, max, false);
+            this.f.a();
         }
-        if (!ea3Var.hasSupplementalData()) {
-            ea3Var.c(td1Var.a);
-            return d(uy0Var, td1Var.b, ea3Var.c, td1Var.a);
-        }
-        i18Var.K(4);
-        uy0 e2 = e(uy0Var, td1Var.b, i18Var.a, 4);
-        int E = i18Var.E();
-        td1Var.b += 4;
-        td1Var.a -= 4;
-        ea3Var.c(E);
-        uy0 d = d(e2, td1Var.b, ea3Var.c, E);
-        td1Var.b += E;
-        int i8 = td1Var.a - E;
-        td1Var.a = i8;
-        ByteBuffer byteBuffer = ea3Var.f;
-        if (byteBuffer == null || byteBuffer.capacity() < i8) {
-            ea3Var.f = ByteBuffer.allocate(i8);
-        } else {
-            ea3Var.f.clear();
-        }
-        return d(d, td1Var.b, ea3Var.f, td1Var.a);
     }
 
-    public final void a(uy0 uy0Var) {
-        if (((nj) uy0Var.c) == null) {
+    @Override // yz0
+    public final void c(String str) {
+        if (r11.a) {
+            ae4.b("[RtmpStream] ".concat(str));
+        }
+    }
+
+    @Override // yz0
+    public final void d(long j) {
+        if (this.f == null) {
             return;
         }
-        wz6 wz6Var = this.a;
-        synchronized (wz6Var) {
-            ((qc3) wz6Var.d).c.z(uy0Var);
-            uy0 uy0Var2 = uy0Var;
-            while (uy0Var2 != null) {
-                nj njVar = (nj) uy0Var2.c;
-                njVar.getClass();
-                wz6Var.d0(njVar);
-                uy0Var2 = (uy0) uy0Var2.d;
-                if (uy0Var2 == null || ((nj) uy0Var2.c) == null) {
-                    uy0Var2 = null;
-                }
-            }
-        }
-        uy0Var.c = null;
-        uy0Var.d = null;
+        this.j.clear();
+        this.f.t();
+        this.k = j;
     }
 
-    public final void b(long j) {
-        uy0 uy0Var;
-        if (j != -1) {
-            while (true) {
-                uy0Var = this.d;
-                if (j < uy0Var.b) {
-                    break;
-                }
-                wz6 wz6Var = this.a;
-                nj njVar = (nj) uy0Var.c;
-                synchronized (wz6Var) {
-                    ((qc3) wz6Var.d).c.y(njVar);
-                    wz6Var.d0(njVar);
-                }
-                uy0 uy0Var2 = this.d;
-                uy0Var2.c = null;
-                uy0 uy0Var3 = (uy0) uy0Var2.d;
-                uy0Var2.d = null;
-                this.d = uy0Var3;
-            }
-            if (this.e.a < uy0Var.a) {
-                this.e = uy0Var;
-            }
+    @Override // yz0
+    public final void e(pz0 pz0Var) {
+        this.c.b(pz0Var);
+    }
+
+    @Override // yz0
+    public final void f() {
+        fw9 fw9Var = this.d;
+        if (fw9Var != null) {
+            fw9Var.onRejoinRequested();
         }
     }
 
-    public final int c(int i) {
-        nj a;
-        uy0 uy0Var = this.f;
-        if (((nj) uy0Var.c) == null) {
-            wz6 wz6Var = this.a;
-            synchronized (wz6Var) {
-                a = ((qc3) wz6Var.d).c.a();
-                ((HashMap) wz6Var.b).put(a, (sj8) wz6Var.c);
-                pc3 pc3Var = (pc3) ((qc3) wz6Var.d).o.get((sj8) wz6Var.c);
-                if (pc3Var != null) {
-                    pc3Var.a();
-                }
-            }
-            uy0 uy0Var2 = new uy0(this.f.b, this.b);
-            uy0Var.c = a;
-            uy0Var.d = uy0Var2;
+    @Override // yz0
+    public final long h() {
+        return SystemClock.elapsedRealtime();
+    }
+
+    @Override // yz0
+    public final vg i(c01 c01Var, b01 b01Var) {
+        return this.c.a(c01Var, b01Var);
+    }
+
+    @Override // yz0
+    public final xz0 j(Runnable runnable, long j) {
+        ew9 ew9Var = new ew9(this, runnable, (byte) 0);
+        this.b.postDelayed(ew9Var, Math.max(0L, j));
+        return new vc8((Object) this, (Object) ew9Var, (byte) 27);
+    }
+
+    public final void k(boolean z) {
+        this.b.post(new a88((byte) 9, (Object) this, z));
+    }
+
+    public final void l(kw9 kw9Var, Runnable runnable) {
+        if (this.b.post(new os9((Object) this, (Object) kw9Var, (Object) runnable, (byte) 5)) || runnable == null) {
+            return;
         }
-        return Math.min(i, (int) (this.f.b - this.g));
+        runnable.run();
+    }
+
+    @Override // yz0
+    public final void g(long j, int i, long j2) {
     }
 }

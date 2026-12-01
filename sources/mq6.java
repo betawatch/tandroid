@@ -1,148 +1,84 @@
 // default package
 
-import android.graphics.Matrix;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.a;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class mq6 extends TLObject {
-    public Matrix B;
-    public boolean C;
-    public float a;
-    public float b;
-    public float d;
-    public int i;
-    public int j;
-    public int k;
-    public boolean l;
-    public float m;
-    public float o;
-    public Matrix r;
-    public int s;
-    public int t;
-    public boolean u;
-    public float v;
-    public int z;
-    public float c = 1.0f;
-    public float e = 1.0f;
-    public float f = 1.0f;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class mq6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ Object e;
 
-    /* renamed from: a, reason: merged with bridge method [inline-methods] */
-    public final mq6 clone() {
-        mq6 mq6Var = new mq6();
-        mq6Var.a = this.a;
-        mq6Var.b = this.b;
-        mq6Var.c = this.c;
-        mq6Var.d = this.d;
-        mq6Var.e = this.e;
-        mq6Var.f = this.f;
-        mq6Var.i = this.i;
-        mq6Var.j = this.j;
-        mq6Var.k = this.k;
-        mq6Var.l = this.l;
-        mq6Var.m = this.m;
-        mq6Var.o = this.o;
-        mq6Var.r = this.r;
-        mq6Var.s = this.s;
-        mq6Var.t = this.t;
-        mq6Var.u = this.u;
-        mq6Var.v = this.v;
-        mq6Var.z = this.z;
-        mq6Var.C = this.C;
-        mq6Var.B = this.B;
-        return mq6Var;
+    public /* synthetic */ mq6(Object obj, int i, long j, int i2, byte b) {
+        this.a = b;
+        this.e = obj;
+        this.b = i;
+        this.c = j;
+        this.d = i2;
     }
 
-    public final boolean b() {
-        Matrix matrix = this.r;
-        if (matrix != null && !matrix.isIdentity()) {
-            return false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                MediaController mediaController = (MediaController) this.e;
+                int i = this.b;
+                long j = this.c;
+                int i2 = this.d;
+                ConcurrentHashMap concurrentHashMap = MediaController.W1;
+                mediaController.H1 = null;
+                if (mediaController.I1) {
+                    MediaController.l0(true);
+                    TLRPC.TL_document tL_document = new TLRPC.TL_document();
+                    mediaController.g1 = tL_document;
+                    tL_document.file_reference = new byte[0];
+                    tL_document.dc_id = TLObject.FLAG_31;
+                    tL_document.id = vja.p();
+                    mediaController.g1.user_id = bgc.h(i).e();
+                    mediaController.g1.mime_type = "audio/ogg";
+                    vja.x();
+                    try {
+                        e30 e30Var = new e30(a.b, vd4.A(1), new yq6(mediaController));
+                        mediaController.G1 = e30Var;
+                        if (!e30Var.c()) {
+                            throw new IllegalStateException("Unable to start AudioRecorderV2");
+                        }
+                        if (r11.a) {
+                            ae4.b("AudioRecorderV2 selected: account=" + i + ", dialog=" + j + ", guid=" + i2);
+                            return;
+                        }
+                        return;
+                    } catch (Exception e) {
+                        ae4.e("AudioRecorderV2 failed", e);
+                        nr7.f(mediaController.i1).k(nr7.m2, Integer.valueOf(mediaController.h1));
+                        mediaController.u(false);
+                        return;
+                    }
+                }
+                return;
+            default:
+                vi7 vi7Var = (vi7) this.e;
+                int i3 = this.b;
+                long j2 = this.c;
+                int i4 = this.d;
+                try {
+                    SQLiteDatabase sQLiteDatabase = vi7Var.b;
+                    Locale locale = Locale.US;
+                    sQLiteDatabase.executeFast("UPDATE OR REPLACE widget_state SET mid = " + i3 + " WHERE uid = " + j2 + " AND mid = " + i4).stepThis().dispose();
+                    vi7Var.b.executeFast("UPDATE OR REPLACE widget_heights SET mid = " + i3 + " WHERE uid = " + j2 + " AND mid = " + i4).stepThis().dispose();
+                    return;
+                } catch (Exception e2) {
+                    vi7Var.p(e2, true);
+                    return;
+                }
         }
-        Matrix matrix2 = this.B;
-        return (matrix2 == null || matrix2.isIdentity()) && this.e == 1.0f && this.f == 1.0f && this.c == 1.0f && this.d == 0.0f && this.i == 0 && this.j == 0 && this.k == 0 && !this.l && this.m == 0.0f && this.o == 0.0f && this.s == 0 && this.t == 0 && !this.u && this.v == 0.0f;
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.a = inputSerializedData.readFloat(z);
-        this.b = inputSerializedData.readFloat(z);
-        this.c = inputSerializedData.readFloat(z);
-        this.d = inputSerializedData.readFloat(z);
-        this.e = inputSerializedData.readFloat(z);
-        this.f = inputSerializedData.readFloat(z);
-        this.i = inputSerializedData.readInt32(z);
-        this.j = inputSerializedData.readInt32(z);
-        this.k = inputSerializedData.readInt32(z);
-        this.l = inputSerializedData.readBool(z);
-        this.m = inputSerializedData.readFloat(z);
-        this.o = inputSerializedData.readFloat(z);
-        float[] fArr = new float[9];
-        for (int i = 0; i < 9; i++) {
-            fArr[i] = inputSerializedData.readFloat(z);
-        }
-        Matrix matrix = new Matrix();
-        this.r = matrix;
-        matrix.setValues(fArr);
-        this.s = inputSerializedData.readInt32(z);
-        this.t = inputSerializedData.readInt32(z);
-        this.u = inputSerializedData.readBool(z);
-        this.v = inputSerializedData.readFloat(z);
-        if (inputSerializedData.readInt32(z) == 178403937) {
-            for (int i2 = 0; i2 < 9; i2++) {
-                fArr[i2] = inputSerializedData.readFloat(z);
-            }
-            Matrix matrix2 = new Matrix();
-            this.B = matrix2;
-            matrix2.setValues(fArr);
-        }
-        this.C = inputSerializedData.readBool(z);
-        this.z = inputSerializedData.readInt32(z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1151577037);
-        outputSerializedData.writeFloat(this.a);
-        outputSerializedData.writeFloat(this.b);
-        outputSerializedData.writeFloat(this.c);
-        outputSerializedData.writeFloat(this.d);
-        outputSerializedData.writeFloat(this.e);
-        outputSerializedData.writeFloat(this.f);
-        outputSerializedData.writeInt32(this.i);
-        outputSerializedData.writeInt32(this.j);
-        outputSerializedData.writeInt32(this.k);
-        outputSerializedData.writeBool(this.l);
-        outputSerializedData.writeFloat(this.m);
-        outputSerializedData.writeFloat(this.o);
-        float[] fArr = new float[9];
-        Matrix matrix = this.r;
-        if (matrix != null) {
-            matrix.getValues(fArr);
-        } else {
-            for (int i = 0; i < 9; i++) {
-                fArr[i] = 0.0f;
-            }
-        }
-        for (int i2 = 0; i2 < 9; i2++) {
-            outputSerializedData.writeFloat(fArr[i2]);
-        }
-        outputSerializedData.writeInt32(this.s);
-        outputSerializedData.writeInt32(this.t);
-        outputSerializedData.writeBool(this.u);
-        outputSerializedData.writeFloat(this.v);
-        if (this.B == null) {
-            outputSerializedData.writeInt32(TLRPC.TL_null.constructor);
-        } else {
-            outputSerializedData.writeInt32(178403937);
-            this.B.getValues(fArr);
-            for (int i3 = 0; i3 < 9; i3++) {
-                outputSerializedData.writeFloat(fArr[i3]);
-            }
-        }
-        outputSerializedData.writeBool(this.C);
-        outputSerializedData.writeInt32(this.z);
     }
 }

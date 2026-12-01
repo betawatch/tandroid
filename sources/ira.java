@@ -1,63 +1,18 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class ira implements di7 {
-    public final ArrayList a;
-
-    public ira(ArrayList arrayList) {
-        this.a = arrayList;
-        boolean z = false;
-        if (!arrayList.isEmpty()) {
-            long j = ((hra) arrayList.get(0)).b;
-            int i = 1;
-            while (true) {
-                if (i >= arrayList.size()) {
-                    break;
-                }
-                if (((hra) arrayList.get(i)).a < j) {
-                    z = true;
-                    break;
-                } else {
-                    j = ((hra) arrayList.get(i)).b;
-                    i++;
-                }
-            }
-        }
-        u0f.f(!z);
+public final class ira extends alb implements hu4 {
+    @Override // ag0
+    public final dy2 create(Object obj, dy2 dy2Var) {
+        return new ira(2, dy2Var);
     }
 
-    @Override // di7
-    public final np4 a() {
-        return null;
-    }
-
-    @Override // di7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || ira.class != obj.getClass()) {
-            return false;
-        }
-        return this.a.equals(((ira) obj).a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return "SlowMotion: segments=" + this.a;
-    }
-
-    @Override // di7
-    public final void b(rv6 rv6Var) {
+    @Override // hu4
+    public final Object invoke(Object obj, Object obj2) {
+        ira iraVar = (ira) create((no4) obj, (dy2) obj2);
+        jec jecVar = jec.a;
+        iraVar.invokeSuspend(jecVar);
+        return jecVar;
     }
 }

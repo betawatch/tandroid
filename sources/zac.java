@@ -2,8 +2,27 @@
 
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public interface zac {
-    void g(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP);
+public final class zac implements q9b {
+    public final /* synthetic */ fbc a;
+
+    public zac(fbc fbcVar) {
+        this.a = fbcVar;
+    }
+
+    @Override // q9b
+    public final boolean b() {
+        return this.a.b.a();
+    }
+
+    @Override // q9b
+    public final boolean c() {
+        return this.a.b.c();
+    }
+
+    @Override // q9b
+    public final void e(TLRPC.Document document, String str, Object obj, w77 w77Var, boolean z, boolean z2, int i, int i2) {
+        this.a.b.f(i, obj, document, z2);
+    }
 }

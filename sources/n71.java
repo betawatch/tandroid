@@ -1,97 +1,97 @@
 // default package
 
-import android.view.ViewGroup;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+import android.util.Pair;
+import java.util.HashMap;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class n71 extends j71 {
-    public final ArrayList f;
-    public final /* synthetic */ x71 h;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public abstract class n71 {
+    public final long a;
+    public HashMap b;
+    public HashMap c;
+    public HashMap d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public n71(x71 x71Var) {
-        super(0);
-        this.h = x71Var;
-        this.f = new ArrayList();
+    public n71() {
+        this(240000);
     }
 
-    @Override // qa9
-    public final boolean D(ub9 ub9Var) {
+    public final void a(Pair pair, Object obj) {
+        if (j(pair.second)) {
+            HashMap hashMap = this.b;
+            if (hashMap == null) {
+                hashMap = new HashMap();
+                this.b = hashMap;
+            }
+            hashMap.put(pair, obj);
+        }
+    }
+
+    public boolean b(Object obj) {
+        return false;
+    }
+
+    public final void c(int i, Object obj, shc shcVar) {
+        Pair pair = new Pair(Integer.valueOf(i), obj);
+        HashMap hashMap = this.c;
+        byte b = 10;
+        if (hashMap != null && hashMap.get(pair) != null) {
+            gl.d3(new fv0(this, pair, shcVar, b));
+            return;
+        }
+        HashMap hashMap2 = this.b;
+        Object obj2 = hashMap2 == null ? null : hashMap2.get(pair);
+        if (obj2 != null && !i(pair)) {
+            shcVar.a(obj2);
+        } else {
+            gl.d3(new fv0(this, pair, shcVar, b));
+            e(i, obj, new f((Object) this, (Object) pair, obj, i, (byte) 4));
+        }
+    }
+
+    public final void d(int i, Integer num) {
+        if (this.d != null) {
+            Pair pair = new Pair(Integer.valueOf(i), num);
+            this.d.remove(pair);
+            if (this instanceof ff7) {
+                h(pair.hashCode(), 0L);
+            }
+        }
+    }
+
+    public void e(int i, Object obj, lhc lhcVar) {
+        ((f) lhcVar).a(0L, null);
+    }
+
+    public void f(int i, Object obj, long j, m71 m71Var) {
+        TLRPC.TL_messages_searchCustomEmoji tL_messages_searchCustomEmoji = new TLRPC.TL_messages_searchCustomEmoji();
+        tL_messages_searchCustomEmoji.emoticon = (String) obj;
+        tL_messages_searchCustomEmoji.hash = j;
+        ConnectionsManager.getInstance(i).sendRequest(tL_messages_searchCustomEmoji, new cf7(m71Var, (byte) 3));
+    }
+
+    public final boolean i(Pair pair) {
+        HashMap hashMap = this.d;
+        Long l = hashMap != null ? (Long) hashMap.get(pair) : null;
+        if ((this instanceof ff7) && l == null) {
+            int hashCode = pair.hashCode();
+            l = Long.valueOf(((ff7) this).e.Y3.getLong("effects_last_" + hashCode, 0L));
+        }
+        return l == null || System.currentTimeMillis() - l.longValue() >= this.a;
+    }
+
+    public boolean j(Object obj) {
         return true;
     }
 
-    @Override // j71
-    public final void F() {
-        ArrayList arrayList = this.f;
-        arrayList.clear();
-        ArrayList arrayList2 = this.e;
-        arrayList.addAll(arrayList2);
-        arrayList2.clear();
-        x71 x71Var = this.h;
-        if (x71Var.h != null) {
-            for (int i = 0; i < x71Var.h.b.size(); i++) {
-                u61 u61Var = (u61) x71Var.h.b.get(i);
-                q71 q71Var = new q71(1, true);
-                q71Var.c = u61Var;
-                arrayList2.add(q71Var);
-            }
-        }
-        E(arrayList, arrayList2);
+    public n71(int i) {
+        this.a = i;
     }
 
-    @Override // xa9
-    public final void t(ub9 ub9Var, int i) {
-        String G;
-        if (ub9Var.f == 1) {
-            z61 z61Var = (z61) ub9Var.a;
-            ArrayList arrayList = this.e;
-            u61 u61Var = ((q71) arrayList.get(i)).c;
-            x71 x71Var = this.h;
-            TLObject b2 = x71Var.e.getMessagesController().b2(u61Var.a);
-            u61 u61Var2 = z61Var.a;
-            boolean z = u61Var2 != null && u61Var2.a == u61Var.a;
-            if (u61Var.a == Long.MAX_VALUE) {
-                G = xd6.M0(2131752620, null);
-                z61Var.getImageView().getAvatarDrawable().f(14);
-                z61Var.getImageView().g(null, z61Var.getImageView().getAvatarDrawable());
-            } else {
-                de0 imageView = z61Var.getImageView();
-                G = imageView != null ? ig3.G(imageView.getImageReceiver(), imageView.getAvatarDrawable(), b2) : ig3.G(null, null, b2);
-            }
-            z61Var.a = u61Var;
-            z61Var.getImageView().setRoundRadius(hl.M(((b2 instanceof TLRPC.Chat) && ((TLRPC.Chat) b2).forum) ? 12.0f : 19.0f));
-            String j0 = hl.j0(u61Var.c, false, false);
-            boolean z2 = i < arrayList.size() - 1;
-            TextView textView = z61Var.c;
-            textView.setText(bw3.m(G, textView.getPaint().getFontMetricsInt(), false, null, 0));
-            in inVar = z61Var.d;
-            inVar.c(j0, false, true);
-            inVar.setVisibility(0);
-            z61Var.f = z2;
-            z61Var.setWillNotDraw(!z2);
-            z61Var.requestLayout();
-            boolean contains = x71Var.h.l.contains(Long.valueOf(u61Var.a));
-            if (z61Var.n == null) {
-                if (!contains) {
-                    return;
-                }
-                yg2 yg2Var = new yg2(21, z61Var.b, z61Var.getContext());
-                z61Var.n = yg2Var;
-                yg2Var.b(-1, xrb.d6, xrb.k7);
-                z61Var.n.setDrawUnchecked(false);
-                z61Var.n.setDrawBackgroundAsArc(3);
-                z61Var.addView(z61Var.n, rwe.d(24, 24.0f, (xd6.a0 ? 5 : 3) | 48, 38.0f, 25.0f, 38.0f, 0.0f));
-            }
-            z61Var.n.a(contains, z);
-        }
+    public void h(int i, long j) {
     }
 
-    @Override // xa9
-    public final ub9 x(ViewGroup viewGroup, int i) {
-        return new ba9(i == 1 ? new z61(this.h.getContext(), null) : null);
+    public void g(int i, Object obj, Object obj2) {
     }
 }

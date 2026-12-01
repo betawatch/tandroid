@@ -1,24 +1,24 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class ld9 extends c4 {
-    public static final Parcelable.Creator<ld9> CREATOR = new rz6((byte) 17);
-    public final Bundle a;
-    public ps b;
+public abstract class ld9 {
+    public static final md9 a;
 
-    public ld9(Bundle bundle) {
-        this.a = bundle;
+    static {
+        md9 md9Var = null;
+        try {
+            md9Var = (md9) Class.forName("kotlin.reflect.jvm.internal.ReflectionFactoryImpl").newInstance();
+        } catch (ClassCastException | ClassNotFoundException | IllegalAccessException | InstantiationException unused) {
+        }
+        if (md9Var == null) {
+            md9Var = new md9();
+        }
+        a = md9Var;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.b(parcel, 2, this.a);
-        u2f.s(parcel, r);
+    public static mj2 a(Class cls) {
+        a.getClass();
+        return new mj2(cls);
     }
 }

@@ -1,39 +1,25 @@
 // default package
 
-import android.view.View;
-import android.view.ViewTreeObserver;
+import java.util.Map;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class uz5 implements View.OnAttachStateChangeListener {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ View b;
-    public final /* synthetic */ vz5 c;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class uz5 implements gv7 {
+    public final /* synthetic */ byte a;
 
-    public uz5(vz5 vz5Var, boolean z, View view) {
-        this.c = vz5Var;
-        this.a = z;
-        this.b = view;
-    }
-
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewAttachedToWindow(View view) {
-        boolean z = this.a;
-        vz5 vz5Var = this.c;
-        if (z) {
-            vz5Var.b = view.getRootView();
+    @Override // u44
+    public final void a(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                throw new x44("Couldn't find encoder for type " + obj.getClass().getCanonicalName());
+            case 1:
+                Map.Entry entry = (Map.Entry) obj;
+                hv7 hv7Var = (hv7) obj2;
+                hv7Var.a(i19.f, entry.getKey());
+                hv7Var.a(i19.g, entry.getValue());
+                return;
+            default:
+                throw new x44("Couldn't find encoder for type " + obj.getClass().getCanonicalName());
         }
-        View view2 = this.b;
-        view2.getViewTreeObserver().addOnGlobalLayoutListener(vz5Var.j);
-        view2.addOnLayoutChangeListener(vz5Var.i);
-    }
-
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewDetachedFromWindow(View view) {
-        View view2 = this.b;
-        ViewTreeObserver viewTreeObserver = view2.getViewTreeObserver();
-        vz5 vz5Var = this.c;
-        viewTreeObserver.removeOnGlobalLayoutListener(vz5Var.j);
-        view2.removeOnLayoutChangeListener(vz5Var.i);
     }
 }

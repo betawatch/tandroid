@@ -1,37 +1,95 @@
 // default package
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public interface o64 {
-    Map b(byte[] bArr);
+public final class o64 implements tx9 {
+    public final kq4 a;
+    public long[] c;
+    public boolean d;
+    public p64 e;
+    public boolean f;
+    public int h;
+    public final ni2 b = new ni2((byte) 27);
+    public long n = -9223372036854775807L;
 
-    n64 d();
+    public o64(p64 p64Var, kq4 kq4Var, boolean z) {
+        this.a = kq4Var;
+        this.e = p64Var;
+        this.c = p64Var.b;
+        b(p64Var, z);
+    }
 
-    qs4 g(byte[] bArr);
+    @Override // tx9
+    public final int a() {
+        return 0;
+    }
 
-    byte[] h();
+    public final void b(p64 p64Var, boolean z) {
+        int i = this.h;
+        long j = -9223372036854775807L;
+        long j2 = i == 0 ? -9223372036854775807L : this.c[i - 1];
+        this.d = z;
+        this.e = p64Var;
+        long[] jArr = p64Var.b;
+        this.c = jArr;
+        long j3 = this.n;
+        if (j3 == -9223372036854775807L) {
+            if (j2 != -9223372036854775807L) {
+                this.h = jhc.b(jArr, j2, false);
+            }
+        } else {
+            int b = jhc.b(jArr, j3, true);
+            this.h = b;
+            if (this.d && b == this.c.length) {
+                j = j3;
+            }
+            this.n = j;
+        }
+    }
 
-    void i(byte[] bArr, byte[] bArr2);
+    @Override // tx9
+    public final boolean i() {
+        return true;
+    }
 
-    void k(byte[] bArr);
+    @Override // tx9
+    public final int m(long j) {
+        int max = Math.max(this.h, jhc.b(this.c, j, true));
+        int i = max - this.h;
+        this.h = max;
+        return i;
+    }
 
-    byte[] l(byte[] bArr, byte[] bArr2);
+    @Override // tx9
+    public final int p(jl4 jl4Var, ya3 ya3Var, int i) {
+        int i2 = this.h;
+        boolean z = i2 == this.c.length;
+        if (z && !this.d) {
+            ya3Var.setFlags(4);
+            return -4;
+        }
+        if ((i & 2) != 0 || !this.f) {
+            jl4Var.c = this.a;
+            this.f = true;
+            return -5;
+        }
+        if (z) {
+            return -3;
+        }
+        if ((i & 1) == 0) {
+            this.h = i2 + 1;
+        }
+        if ((i & 4) == 0) {
+            byte[] p = this.b.p(this.e.a[i2]);
+            ya3Var.b(p.length);
+            ya3Var.c.put(p);
+        }
+        ya3Var.e = this.c[i2];
+        ya3Var.setFlags(1);
+        return -4;
+    }
 
-    void m(o15 o15Var);
-
-    void o(byte[] bArr);
-
-    void release();
-
-    m64 s(byte[] bArr, List list, int i, HashMap hashMap);
-
-    int t();
-
-    void u(byte[] bArr, sj8 sj8Var);
-
-    boolean w(String str, byte[] bArr);
+    @Override // tx9
+    public final void g() {
+    }
 }

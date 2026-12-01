@@ -1,72 +1,85 @@
 // default package
 
-import java.nio.ByteBuffer;
+import java.util.ArrayList;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class qw9 extends h2 {
-    public static final /* synthetic */ yj3 n;
-    public static final /* synthetic */ yj3 r;
-    public static final /* synthetic */ yj3 s;
-    public static final /* synthetic */ yj3 w;
-    public long e;
-    public long[] f;
-    public int h;
+public final class qw9 {
+    public static final Pattern c = Pattern.compile("[0-9]+");
+    public int a;
+    public ArrayList b;
 
-    static {
-        f94 f94Var = new f94(qw9.class, "SampleSizeBox.java");
-        n = f94Var.e(f94Var.d("getSampleSize", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "long"));
-        f94Var.e(f94Var.d("setSampleSize", "com.coremedia.iso.boxes.SampleSizeBox", "long", "sampleSize", "void"));
-        f94Var.e(f94Var.d("getSampleSizeAtIndex", "com.coremedia.iso.boxes.SampleSizeBox", "int", "index", "long"));
-        r = f94Var.e(f94Var.d("getSampleCount", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "long"));
-        f94Var.e(f94Var.d("getSampleSizes", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "[J"));
-        s = f94Var.e(f94Var.d("setSampleSizes", "com.coremedia.iso.boxes.SampleSizeBox", "[J", "sampleSizes", "void"));
-        w = f94Var.e(f94Var.d("toString", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "java.lang.String"));
-    }
-
-    @Override // h2, z1
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        this.e = tue.g(byteBuffer);
-        int a = zzd.a(tue.g(byteBuffer));
-        this.h = a;
-        if (this.e == 0) {
-            this.f = new long[a];
-            for (int i = 0; i < this.h; i++) {
-                this.f[i] = tue.g(byteBuffer);
+    public final String a(String str, String str2, String str3, boolean z) {
+        int length = str.length();
+        int i = this.a;
+        if (length < i) {
+            return null;
+        }
+        int i2 = 0;
+        Matcher matcher = c.matcher(str.substring(0, i));
+        int parseInt = matcher.find() ? Integer.parseInt(matcher.group(0)) : 0;
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        int i3 = 0;
+        while (i3 < size) {
+            Object obj = arrayList.get(i3);
+            i3++;
+            pb8 pb8Var = (pb8) obj;
+            if (parseInt >= pb8Var.a && parseInt <= pb8Var.b && str.length() <= pb8Var.c) {
+                if (z) {
+                    int i4 = pb8Var.d;
+                    if (((i4 & 3) == 0 && str3 == null && str2 == null) || ((str3 != null && (i4 & 1) != 0) || (str2 != null && (i4 & 2) != 0))) {
+                        return pb8Var.a(str, str2, str3);
+                    }
+                } else if (str3 == null) {
+                    if (str2 == null) {
+                        return pb8Var.a(str, str2, str3);
+                    }
+                    if (str2 != null && (pb8Var.d & 2) != 0) {
+                        return pb8Var.a(str, str2, str3);
+                    }
+                } else {
+                    if ((pb8Var.d & 1) != 0) {
+                        return pb8Var.a(str, str2, str3);
+                    }
+                    if (str2 != null) {
+                        return pb8Var.a(str, str2, str3);
+                    }
+                    continue;
+                }
             }
         }
-    }
-
-    @Override // h2, z1
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        byteBuffer.putInt((int) this.e);
-        if (this.e != 0) {
-            byteBuffer.putInt(this.h);
-            return;
+        if (z) {
+            return null;
         }
-        byteBuffer.putInt(this.f.length);
-        long[] jArr = this.f;
-        for (long j : jArr) {
-            byteBuffer.putInt((int) j);
+        if (str2 != null) {
+            ArrayList arrayList2 = this.b;
+            int size2 = arrayList2.size();
+            while (i2 < size2) {
+                Object obj2 = arrayList2.get(i2);
+                i2++;
+                pb8 pb8Var2 = (pb8) obj2;
+                if (parseInt >= pb8Var2.a && parseInt <= pb8Var2.b && str.length() <= pb8Var2.c && (str3 == null || (pb8Var2.d & 1) != 0)) {
+                    return pb8Var2.a(str, str2, str3);
+                }
+            }
+            return null;
         }
-    }
-
-    @Override // z1
-    public final long getContentSize() {
-        return (this.e == 0 ? this.f.length << 2 : 0) + 12;
-    }
-
-    public final String toString() {
-        a3d b = f94.b(w, this, this);
-        qf9.a().getClass();
-        qf9.b(b);
-        StringBuilder sb = new StringBuilder("SampleSizeBox[sampleSize=");
-        dp1.r(f94.b(n, this, this));
-        sb.append(this.e);
-        sb.append(";sampleCount=");
-        dp1.r(f94.b(r, this, this));
-        return uv6.q(sb, this.e > 0 ? this.h : this.f.length, "]");
+        if (str3 == null) {
+            return null;
+        }
+        ArrayList arrayList3 = this.b;
+        int size3 = arrayList3.size();
+        while (i2 < size3) {
+            Object obj3 = arrayList3.get(i2);
+            i2++;
+            pb8 pb8Var3 = (pb8) obj3;
+            if (parseInt >= pb8Var3.a && parseInt <= pb8Var3.b && str.length() <= pb8Var3.c && (str2 == null || (pb8Var3.d & 2) != 0)) {
+                return pb8Var3.a(str, str2, str3);
+            }
+        }
+        return null;
     }
 }

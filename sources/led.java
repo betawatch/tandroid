@@ -1,80 +1,55 @@
 // default package
 
-import java.util.AbstractSet;
-import java.util.Collection;
-import java.util.Iterator;
+import android.os.IInterface;
+import android.os.Parcel;
+import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class led extends yea {
-    public final vp2 b;
-    public final /* synthetic */ rgd c;
+public final class led extends m9d implements IInterface {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ oed c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public led(rgd rgdVar, vp2 vp2Var) {
-        super((byte) 2);
-        this.c = rgdVar;
-        vp2Var.getClass();
-        this.b = vp2Var;
+    public led(oed oedVar, byte b) {
+        super("com.google.android.gms.auth.api.signin.internal.ISignInCallbacks", (byte) 2);
+        this.b = b;
+        this.c = oedVar;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final void clear() {
-        Iterator it = iterator();
-        while (true) {
-            d3 d3Var = (d3) it;
-            if (!d3Var.hasNext()) {
-                return;
-            }
-            d3Var.next();
-            d3Var.remove();
+    @Override // m9d
+    public final boolean c(int i, Parcel parcel, Parcel parcel2) {
+        oed oedVar = this.c;
+        byte b = this.b;
+        switch (i) {
+            case 101:
+                fed.b(parcel);
+                s5d.b();
+                return false;
+            case nr7.m1 /* 102 */:
+                Status status = (Status) fed.a(parcel, Status.CREATOR);
+                fed.b(parcel);
+                switch (b) {
+                    case 0:
+                        oedVar.a(status);
+                        break;
+                    default:
+                        throw new UnsupportedOperationException();
+                }
+            case nr7.n1 /* 103 */:
+                Status status2 = (Status) fed.a(parcel, Status.CREATOR);
+                fed.b(parcel);
+                switch (b) {
+                    case 1:
+                        oedVar.a(status2);
+                        break;
+                    default:
+                        throw new UnsupportedOperationException();
+                }
+            default:
+                return false;
         }
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        return this.b.containsKey(obj);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean containsAll(Collection collection) {
-        return this.b.keySet().containsAll(collection);
-    }
-
-    @Override // java.util.AbstractSet, java.util.Collection, java.util.Set
-    public final boolean equals(Object obj) {
-        return this == obj || this.b.keySet().equals(obj);
-    }
-
-    @Override // java.util.AbstractSet, java.util.Collection, java.util.Set
-    public final int hashCode() {
-        return this.b.keySet().hashCode();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean isEmpty() {
-        return this.b.isEmpty();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        return new d3((AbstractSet) this, this.b.entrySet().iterator(), (byte) 7);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean remove(Object obj) {
-        Collection collection = (Collection) this.b.remove(obj);
-        if (collection == null) {
-            return false;
-        }
-        int size = collection.size();
-        collection.clear();
-        this.c.d -= size;
-        return size > 0;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.b.size();
+        parcel2.writeNoException();
+        return true;
     }
 }

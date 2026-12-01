@@ -1,53 +1,46 @@
 // default package
 
-import j$.util.Objects;
+import android.content.Context;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class ygd extends igd {
-    public static final ygd w = new ygd(0, new Object[0]);
-    public final transient Object[] r;
-    public final transient int s;
+public final class ygd extends t25 {
+    public final Context F;
 
-    public ygd(int i, Object[] objArr) {
-        super((byte) 3);
-        this.r = objArr;
-        this.s = i;
+    public ygd(ef4 ef4Var, a35 a35Var, b35 b35Var, Context context, Looper looper) {
+        super(45, ef4Var, a35Var, b35Var, context, looper);
+        this.F = context;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        mdf.a(i, this.s);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
+    @Override // sg0
+    public final /* bridge */ /* synthetic */ IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.safetynet.internal.ISafetyNetService");
+        return queryLocalInterface instanceof pme ? (pme) queryLocalInterface : new pme(iBinder);
     }
 
-    @Override // q8d
-    public final Object[] r() {
-        return this.r;
+    @Override // sg0
+    public final int i() {
+        return 12200000;
     }
 
-    @Override // q8d
-    public final int s() {
-        return 0;
+    @Override // sg0
+    public final String l() {
+        return "com.google.android.gms.safetynet.internal.ISafetyNetService";
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s;
+    @Override // sg0
+    public final String n() {
+        return "com.google.android.gms.safetynet.service.START";
     }
 
-    @Override // q8d
-    public final int t() {
-        return this.s;
-    }
-
-    @Override // igd, q8d
-    public final int w(Object[] objArr) {
-        Object[] objArr2 = this.r;
-        int i = this.s;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
+    @Override // sg0
+    public final boolean x() {
+        return true;
     }
 }

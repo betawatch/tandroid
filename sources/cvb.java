@@ -1,13 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class cvb {
-    public final Object[] a;
-    public final tx2[] b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class cvb extends svb {
+    public final /* synthetic */ ov1 m2;
+    public final /* synthetic */ boolean n2;
 
-    public cvb(int i, xx2 xx2Var) {
-        this.a = new Object[i];
-        this.b = new tx2[i];
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cvb(Object obj, ov1 ov1Var, boolean z) {
+        super(obj, null, true);
+        this.m2 = ov1Var;
+        this.n2 = z;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onFragmentClosed() {
+        super.onFragmentClosed();
+        mv1 mv1Var = this.m2.Da;
+        mv1Var.q(mv1Var.f, mv1Var.g, false, Boolean.valueOf(this.n2), false);
     }
 }

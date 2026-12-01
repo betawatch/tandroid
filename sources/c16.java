@@ -1,49 +1,28 @@
 // default package
 
-import j$.util.Objects;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class c16 implements su2 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ tg8 b;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class c16 {
-    public static final String c;
-    public static final String d;
-    public final String a;
-    public final String b;
-
-    static {
-        String str = egc.a;
-        c = "0";
-        d = "1";
+    public /* synthetic */ c16(tg8 tg8Var, byte b) {
+        this.a = b;
+        this.b = tg8Var;
     }
 
-    public c16(String str, String str2) {
-        this.a = egc.U(str);
-        this.b = str2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // su2
+    public final void accept(Object obj) {
+        byte b = this.a;
+        tg8 tg8Var = this.b;
+        Integer num = (Integer) obj;
+        switch (b) {
+            case 0:
+                tg8Var.n0(num);
+                break;
+            default:
+                tg8Var.m0(num);
+                break;
         }
-        if (obj != null && c16.class == obj.getClass()) {
-            c16 c16Var = (c16) obj;
-            if (Objects.equals(this.a, c16Var.a) && Objects.equals(this.b, c16Var.b)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int hashCode = this.b.hashCode() * 31;
-        String str = this.a;
-        return hashCode + (str != null ? str.hashCode() : 0);
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("{ lang=");
-        sb.append(this.a);
-        sb.append(", '");
-        return b00.k(sb, this.b, "' }");
     }
 }

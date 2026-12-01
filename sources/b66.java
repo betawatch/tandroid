@@ -1,66 +1,61 @@
 // default package
 
-import android.view.ViewGroup;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PremiumPreviewFragment;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class b66 {
+    private static final /* synthetic */ b66[] $VALUES;
+    public static final z56 Companion;
+    public static final b66 ON_ANY;
+    public static final b66 ON_CREATE;
+    public static final b66 ON_DESTROY;
+    public static final b66 ON_PAUSE;
+    public static final b66 ON_RESUME;
+    public static final b66 ON_START;
+    public static final b66 ON_STOP;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class b66 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ s66 b;
-
-    public /* synthetic */ b66(s66 s66Var, byte b) {
-        this.a = b;
-        this.b = s66Var;
+    static {
+        b66 b66Var = new b66("ON_CREATE", 0);
+        ON_CREATE = b66Var;
+        b66 b66Var2 = new b66("ON_START", 1);
+        ON_START = b66Var2;
+        b66 b66Var3 = new b66("ON_RESUME", 2);
+        ON_RESUME = b66Var3;
+        b66 b66Var4 = new b66("ON_PAUSE", 3);
+        ON_PAUSE = b66Var4;
+        b66 b66Var5 = new b66("ON_STOP", 4);
+        ON_STOP = b66Var5;
+        b66 b66Var6 = new b66("ON_DESTROY", 5);
+        ON_DESTROY = b66Var6;
+        b66 b66Var7 = new b66("ON_ANY", 6);
+        ON_ANY = b66Var7;
+        $VALUES = new b66[]{b66Var, b66Var2, b66Var3, b66Var4, b66Var5, b66Var6, b66Var7};
+        Companion = new z56();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        s66 s66Var = this.b;
-        switch (b) {
-            case 0:
-                if (LaunchActivity.Q() != null) {
-                    bg0 bg0Var = new bg0();
-                    bg0Var.a = true;
-                    s66Var.F2.showAsSheet(new PremiumPreviewFragment(0, "noncontacts"), bg0Var);
-                    break;
-                }
-                break;
+    public static b66 valueOf(String str) {
+        return (b66) Enum.valueOf(b66.class, str);
+    }
+
+    public static b66[] values() {
+        return (b66[]) $VALUES.clone();
+    }
+
+    public final c66 a() {
+        switch (a66.a[ordinal()]) {
             case 1:
-                s66Var.s2.h(s66Var.W1, false);
-                s66Var.l1();
-                break;
             case 2:
-                HashSet hashSet = s66Var.t2;
-                e31 Y = e31.Y();
-                if (Y != null) {
-                    b00.v(hashSet.size() == 1 ? xd6.a0(null, null, 2131748889, wv2.p((TLRPC.User) hashSet.iterator().next())) : xd6.G(hashSet.size(), "InviteLinkSent", Integer.valueOf(hashSet.size())), Y, R.raw.voip_invite, 36);
-                    break;
-                }
-                break;
+                return c66.c;
             case 3:
-                d51 d51Var = s66Var.N2;
-                TLRPC.ChatFull N0 = ef7.s1(s66Var.a).N0(-s66Var.V1);
-                d51Var.c(Math.max(N0.boosts_unrestrict - N0.boosts_applied, 0), false);
-                break;
+            case 4:
+                return c66.d;
+            case 5:
+                return c66.e;
+            case 6:
+                return c66.a;
             default:
-                if (gd2.N(s66Var.f1())) {
-                    if (s66Var.z2.getParent() != null) {
-                        ((ViewGroup) s66Var.z2.getParent()).removeView(s66Var.z2);
-                    }
-                    tb tbVar = s66Var.G2;
-                    if (tbVar != null && tbVar.getParent() != null) {
-                        ((ViewGroup) s66Var.G2.getParent()).removeView(s66Var.G2);
-                    }
-                    s66Var.n1.setPadding(0, 0, 0, 0);
-                    break;
-                }
-                break;
+                throw new IllegalArgumentException(this + " has no target state");
         }
     }
 }

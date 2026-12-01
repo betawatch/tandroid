@@ -1,295 +1,215 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Bitmap;
-import android.os.Build;
-import android.text.TextUtils;
-import java.io.File;
-import java.io.FileOutputStream;
-import java.util.ArrayList;
-import org.telegram.messenger.a;
-import org.telegram.messenger.camera.CameraController;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.view.TextureView;
+import android.view.WindowManager;
+import org.telegram.messenger.voip.OrientationHelper;
+import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes3.dex */
-public final class qeb implements h99 {
-    public final /* synthetic */ qfb a;
+public final class qeb extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public qeb(qfb qfbVar) {
-        this.a = qfbVar;
+    public /* synthetic */ qeb(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final void a() {
-        zbb a;
-        qfb qfbVar = this.a;
-        ArrayList<zbb> content = qfbVar.B0.getContent();
-        int i = 0;
-        if (content.size() == 1) {
-            a = content.get(0);
-            qfbVar.L1 = a;
-        } else {
-            a = zbb.a(qfbVar.B0.getLayout(), qfbVar.B0.getContent());
-            qfbVar.L1 = a;
-        }
-        if (a != null && a.K) {
-            i = 1;
-        }
-        qfbVar.P1 = i;
-        neb nebVar = qfbVar.R0;
-        if (nebVar != null) {
-            nebVar.a(i);
-        }
-        wdb.a(qfbVar.c, qfbVar.L1);
-        qfbVar.J(1, true);
-    }
-
-    public final void b() {
-        ArrayList arrayList;
-        qfb qfbVar = this.a;
-        veb vebVar = qfbVar.C0;
-        if (vebVar == null || qfbVar.T1 || qfbVar.Q1 || !vebVar.isInited()) {
-            return;
-        }
-        qfb qfbVar2 = this.a;
-        if (qfbVar2.g0 == 0) {
-            ni5 ni5Var = qfbVar2.n1;
-            if (ni5Var != null) {
-                ni5Var.f(true);
-            }
-            if (this.a.q0() && (arrayList = this.a.v2) != null && !arrayList.isEmpty()) {
-                qfb qfbVar3 = this.a;
-                a.b.getSharedPreferences("camera", 0).edit().putString("flashMode", (String) qfbVar3.v2.get(qfbVar3.u2)).commit();
-            }
-            this.a.C0.switchCamera();
-            ef7.e1().edit().putBoolean("stories_camera", this.a.C0.isFrontface()).apply();
-            boolean q0 = this.a.q0();
-            sl4 sl4Var = this.a.s;
-            if (q0) {
-                sl4Var.c(null);
-            } else {
-                sl4Var.d();
-            }
-        }
-    }
-
-    public final void c() {
-        boolean z;
-        boolean z2;
-        qfb qfbVar = this.a;
-        if (qfbVar.g0 != 0 || qfbVar.Q1 || qfbVar.R1) {
-            return;
-        }
-        Activity activity = qfbVar.b;
-        if (activity != null) {
-            if (Build.VERSION.SDK_INT >= 33) {
-                z2 = (activity.checkSelfPermission("android.permission.READ_MEDIA_IMAGES") == 0 && activity.checkSelfPermission("android.permission.READ_MEDIA_VIDEO") == 0) ? false : true;
-                if (z2) {
-                    activity.requestPermissions(new String[]{"android.permission.READ_MEDIA_IMAGES", "android.permission.READ_MEDIA_VIDEO"}, lq7.y1);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        switch (this.a) {
+            case 0:
+                reb rebVar = (reb) this.b;
+                rebVar.setTranslationY(0.0f);
+                rebVar.d = null;
+                break;
+            case 1:
+                ((jjb) this.b).e = false;
+                break;
+            case 2:
+                ((srb) this.b).setVisibility(4);
+                break;
+            case 3:
+                svb svbVar = ((hvb) this.b).a;
+                if (!svbVar.r1.b()) {
+                    svbVar.T1.setVisibility(8);
+                    break;
                 }
-            } else {
-                z2 = activity.checkSelfPermission("android.permission.READ_EXTERNAL_STORAGE") != 0;
-                if (z2) {
-                    activity.requestPermissions(new String[]{"android.permission.READ_EXTERNAL_STORAGE"}, lq7.y1);
+                break;
+            case 4:
+                super.onAnimationEnd(animator);
+                dn3 dn3Var = (dn3) ((fb) this.b).b;
+                ((uvb) dn3Var.b).getTransitionParams().e();
+                ((uvb) dn3Var.b).getTransitionParams().h = false;
+                ((uvb) dn3Var.b).getTransitionParams().L1 = 1.0f;
+                break;
+            case 5:
+                ((p2c) this.b).setVisibility(8);
+                break;
+            case 6:
+                super.onAnimationEnd(animator);
+                ((z2c) this.b).d = null;
+                break;
+            case 7:
+                super.onAnimationEnd(animator);
+                ((u4c) this.b).setScrollEnabled(true);
+                break;
+            case 8:
+                vn4 vn4Var = ((j6c) this.b).f;
+                vn4Var.setScaleX(1.0f);
+                vn4Var.setScaleY(1.0f);
+                vn4Var.invalidate();
+                break;
+            case 9:
+                n6c n6cVar = (n6c) this.b;
+                n6cVar.M = 1.0f;
+                n6cVar.h.invalidate();
+                break;
+            case 10:
+                ((o7c) this.b).P = null;
+                break;
+            case 11:
+                ((fbc) this.b).M = null;
+                break;
+            case 12:
+                scc sccVar = ((rcc) this.b).d;
+                if (animator.equals(sccVar.L)) {
+                    sccVar.L = null;
+                    break;
                 }
-            }
-            z = !z2;
-        } else {
-            z = true;
-        }
-        if (z) {
-            qfbVar.d(true);
-        }
-    }
-
-    public final void d() {
-        veb vebVar;
-        qfb qfbVar = this.a;
-        if (qfbVar.Q1 || qfbVar.T1 || qfbVar.g0 != 0 || (vebVar = qfbVar.C0) == null || !vebVar.isInited()) {
-            return;
-        }
-        qfbVar.X0.f(true);
-        File file = qfbVar.H1;
-        if (file != null) {
-            try {
-                file.delete();
-            } catch (Exception unused) {
-            }
-            qfbVar.H1 = null;
-        }
-        jc1 jc1Var = qfbVar.D0;
-        if (jc1Var != null) {
-            jc1Var.g(true);
-        }
-        qfbVar.H1 = zbb.w(qfbVar.c, "jpg");
-        qfbVar.Q1 = true;
-        qfbVar.n();
-        byte b = 0;
-        qfbVar.d2 = false;
-        if (qfbVar.C0.isFrontface() && qfbVar.u2 == 1) {
-            qfbVar.o();
-        }
-        if (!qfbVar.q0()) {
-            h(null);
-            return;
-        }
-        sl4 sl4Var = qfbVar.s;
-        hl9 hl9Var = new hl9(this, (byte) 18);
-        sl4Var.h(sl4Var.p);
-        sl4Var.e(1.0f, 320L, new nl4(sl4Var, hl9Var, b));
-    }
-
-    public final void e(boolean z) {
-        qfb qfbVar = this.a;
-        if (qfbVar.S1 || !qfbVar.R1) {
-            return;
-        }
-        qfbVar.S1 = true;
-        hl.e3(new oeb(this, (byte) 0), z ? 0L : 400L);
-    }
-
-    public final void f(Runnable runnable, boolean z) {
-        veb vebVar;
-        qfb qfbVar = this.a;
-        if (qfbVar.R1 || qfbVar.S1 || qfbVar.T1 || qfbVar.g0 != 0 || (vebVar = qfbVar.C0) == null || vebVar.getCameraSession() == null) {
-            return;
-        }
-        ni5 ni5Var = qfbVar.m1;
-        if (ni5Var != null) {
-            ni5Var.f(true);
-        }
-        ni5 ni5Var2 = qfbVar.n1;
-        if (ni5Var2 != null) {
-            ni5Var2.f(true);
-        }
-        qfbVar.X0.f(true);
-        qfbVar.R1 = true;
-        jc1 jc1Var = qfbVar.D0;
-        if (jc1Var != null) {
-            jc1Var.g(true);
-        }
-        File file = qfbVar.H1;
-        if (file != null) {
-            try {
-                file.delete();
-            } catch (Exception unused) {
-            }
-            qfbVar.H1 = null;
-        }
-        qfbVar.H1 = zbb.w(qfbVar.c, "mp4");
-        qfbVar.n();
-        qfbVar.d2 = false;
-        if (qfbVar.C0.isFrontface() && qfbVar.u2 == 1) {
-            qfbVar.o();
-        }
-        if (qfbVar.q0()) {
-            qfbVar.s.c(new peb(this, z, runnable));
-        } else {
-            g(runnable, z);
-        }
-    }
-
-    public final void g(Runnable runnable, boolean z) {
-        qfb qfbVar = this.a;
-        if (qfbVar.C0 != null) {
-            CameraController.getInstance().recordVideo(qfbVar.C0.getCameraSessionObject(), qfbVar.H1, false, new bna(this, (byte) 20), new peb(this, runnable, z), qfbVar.C0, true);
-            if (qfbVar.P1 != 1) {
-                qfbVar.P1 = 1;
-                qfbVar.J0.a(false, true);
-                qfbVar.i0(qfbVar.P1 == 1, true);
-                qfbVar.R0.a(qfbVar.P1);
-                i99 i99Var = qfbVar.P0;
-                boolean z2 = qfbVar.P1 == 1;
-                i99Var.o0 = -1.0f;
-                i99Var.p0 = z2;
-                i99Var.invalidate();
-            }
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:22:0x007a  */
-    /* JADX WARN: Removed duplicated region for block: B:28:0x009b  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void h(ngc ngcVar) {
-        boolean z;
-        FileOutputStream fileOutputStream;
-        qfb qfbVar = this.a;
-        int i = qfbVar.c;
-        byte b = 1;
-        if (!qfbVar.q0()) {
-            qfbVar.C0.startTakePictureAnimation(true);
-        }
-        if ((qfbVar.C0.isDual() && TextUtils.equals(qfbVar.C0.getCameraSession().getCurrentFlashMode(), "off")) || qfbVar.B0.i()) {
-            if (!qfbVar.B0.i()) {
-                qfbVar.C0.pauseAsTakingPicture();
-            }
-            Bitmap bitmap = qfbVar.C0.getTextureView().getBitmap();
-            try {
-                fileOutputStream = new FileOutputStream(qfbVar.H1.getAbsoluteFile());
-                try {
-                    bitmap.compress(Bitmap.CompressFormat.JPEG, 100, fileOutputStream);
-                } finally {
+                break;
+            case 13:
+                UndoView undoView = (UndoView) this.b;
+                undoView.setVisibility(4);
+                undoView.setScaleX(1.0f);
+                undoView.setScaleY(1.0f);
+                undoView.setAlpha(1.0f);
+                break;
+            case 14:
+                nfc nfcVar = (nfc) this.b;
+                if (nfcVar.a.getTag() == null) {
+                    nfcVar.a.setVisibility(4);
+                    break;
                 }
-            } catch (Exception e) {
-                e = e;
-                z = false;
-            }
-            try {
-                fileOutputStream.close();
-                z = true;
-            } catch (Exception e2) {
-                e = e2;
-                z = true;
-                ed4.g(e, true);
-                bitmap.recycle();
-                if (z) {
+                break;
+            case 15:
+                super.onAnimationEnd(animator);
+                ygc ygcVar = (ygc) this.b;
+                ygcVar.b = 0.0f;
+                ygcVar.setTranslationY(0.0f);
+                ygcVar.a = null;
+                break;
+            case 16:
+                fhc fhcVar = (fhc) this.b;
+                fhcVar.d = null;
+                fhcVar.a = null;
+                fhcVar.b = false;
+                fhcVar.f.c.setAllowDrawCursor(true);
+                break;
+            case 17:
+                clc clcVar = (clc) ((lm2) this.b).b;
+                clcVar.G = true;
+                clcVar.invalidate();
+                break;
+            case 18:
+                wnc wncVar = (wnc) this.b;
+                wncVar.K = false;
+                wncVar.setEnabled(true);
+                vnc vncVar = wncVar.E;
+                if (vncVar != null) {
+                    vncVar.a(1.0f);
                 }
-            }
-            bitmap.recycle();
-        } else {
-            z = false;
+                wncVar.invalidate();
+                break;
+            case 19:
+                noc nocVar = (noc) this.b;
+                nocVar.i = false;
+                nocVar.l.setAlpha(35);
+                nocVar.k.setAlpha(nr7.m1);
+                nocVar.j.setAlpha(35);
+                nocVar.c();
+                break;
+            case 20:
+                zoc zocVar = ((xoc) this.b).c;
+                zocVar.P = false;
+                zocVar.requestLayout();
+                break;
+            case 21:
+                nrc nrcVar = (nrc) this.b;
+                nrcVar.O = 0.0f;
+                nrcVar.P = 0.0f;
+                mrc mrcVar = nrcVar.d;
+                mrcVar.setScaleX(nrcVar.U);
+                mrcVar.setScaleY(nrcVar.U);
+                TextureView textureView = nrcVar.e;
+                if (textureView != null) {
+                    textureView.setScaleX(nrcVar.V);
+                    textureView.setScaleY(nrcVar.V);
+                }
+                nrcVar.setTranslationY(0.0f);
+                nrcVar.setTranslationX(0.0f);
+                nrcVar.a0 = nrcVar.W;
+                nrcVar.c0 = null;
+                break;
+            case 22:
+                qrc qrcVar = (qrc) this.b;
+                qrcVar.R = qrcVar.Q ? 1.0f : 0.0f;
+                qrcVar.a(qrcVar.S, qrcVar.T);
+                break;
+            case 23:
+                ((wrc) this.b).c.e();
+                gl.L3(((wrc) this.b).a);
+                if (((wrc) this.b).getParent() != null) {
+                    WindowManager windowManager = (WindowManager) ((wrc) this.b).a.getSystemService("window");
+                    ((wrc) this.b).setVisibility(8);
+                    try {
+                        windowManager.removeView((wrc) this.b);
+                    } catch (Exception unused) {
+                    }
+                    OrientationHelper.cameraRotationDisabled = false;
+                    break;
+                }
+                break;
+            case 24:
+                csc cscVar = (csc) this.b;
+                AnimatorSet animatorSet = cscVar.R;
+                cscVar.K = false;
+                cscVar.U.e = false;
+                if (cscVar.V && animatorSet != null) {
+                    animatorSet.cancel();
+                    animatorSet.start();
+                }
+                cscVar.c();
+                break;
+            case 25:
+                ((ksc) this.b).e.setVisibility(8);
+                break;
+            case 26:
+                ((guc) this.b).f();
+                break;
+            case 27:
+                cwc cwcVar = (cwc) this.b;
+                if (cwcVar.S0 == animator) {
+                    cwcVar.S0 = null;
+                    break;
+                }
+                break;
+            case 28:
+                awc awcVar = (awc) this.b;
+                awcVar.n = false;
+                awcVar.r = null;
+                awcVar.c.setLayerType(0, null);
+                break;
+            default:
+                iwc iwcVar = (iwc) this.b;
+                iwcVar.O = 0.0f;
+                iwcVar.P = 0.0f;
+                iwcVar.c0 = null;
+                break;
         }
-        if (z) {
-            jc1 jc1Var = qfbVar.D0;
-            if (jc1Var != null) {
-                jc1Var.g(true);
-            }
-            qfbVar.Q1 = CameraController.getInstance().takePicture(qfbVar.H1, true, qfbVar.C0.getCameraSessionObject(), new wu9(this, ngcVar, (byte) 16));
-            return;
-        }
-        qfbVar.Q1 = false;
-        jc1 jc1Var2 = qfbVar.D0;
-        if (jc1Var2 != null) {
-            jc1Var2.g(false);
-        }
-        zbb m = zbb.m(qfbVar.H1, 0);
-        m.J0 = qfbVar.w0;
-        m.K0 = qfbVar.x0;
-        if (!qfbVar.B0.i()) {
-            qfbVar.L1 = m;
-            wdb.a(i, m);
-            qfbVar.M1 = false;
-            if (ngcVar != null) {
-                ngcVar.a(new oeb(this, b));
-                return;
-            } else {
-                qfbVar.J(1, true);
-                return;
-            }
-        }
-        qfbVar.H1 = null;
-        if (qfbVar.B0.l(m)) {
-            zbb a = zbb.a(qfbVar.B0.getLayout(), qfbVar.B0.getContent());
-            qfbVar.L1 = a;
-            wdb.a(i, a);
-            qfbVar.M1 = false;
-            if (ngcVar != null) {
-                ngcVar.a(null);
-            }
-        } else if (ngcVar != null) {
-            ngcVar.a(null);
-        }
-        qfbVar.m0(true);
     }
 }

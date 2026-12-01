@@ -1,12 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
 public final class ja0 {
-    public final Integer a;
+    public final String a;
+    public final long b;
+    public final long c;
 
-    public ja0(Integer num) {
-        this.a = num;
+    public ja0(long j, long j2, String str) {
+        this.a = str;
+        this.b = j;
+        this.c = j2;
     }
 
     public final boolean equals(Object obj) {
@@ -14,16 +18,27 @@ public final class ja0 {
             return true;
         }
         if (obj instanceof ja0) {
-            return this.a.equals(((ja0) obj).a);
+            ja0 ja0Var = (ja0) obj;
+            if (this.a.equals(ja0Var.a) && this.b == ja0Var.b && this.c == ja0Var.c) {
+                return true;
+            }
         }
         return false;
     }
 
     public final int hashCode() {
-        return 1000003 ^ this.a.hashCode();
+        int hashCode = (this.a.hashCode() ^ 1000003) * 1000003;
+        long j = this.b;
+        long j2 = this.c;
+        return ((hashCode ^ ((int) ((j >>> 32) ^ j))) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2));
     }
 
     public final String toString() {
-        return "ProductData{productId=" + this.a + "}";
+        StringBuilder sb = new StringBuilder("InstallationTokenResult{token=");
+        sb.append(this.a);
+        sb.append(", tokenExpirationTimestamp=");
+        sb.append(this.b);
+        sb.append(", tokenCreationTimestamp=");
+        return sw6.q(sb, this.c, "}");
     }
 }

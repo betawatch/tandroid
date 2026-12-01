@@ -2,30 +2,37 @@
 
 import java.util.List;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class k90 extends h03 {
-    public final List a;
+public final class k90 extends s03 {
+    public final String a;
+    public final int b;
+    public final List c;
 
-    public k90(List list) {
-        this.a = list;
+    public k90(String str, int i, List list) {
+        this.a = str;
+        this.b = i;
+        this.c = list;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof h03)) {
-            return false;
+        if (obj instanceof s03) {
+            k90 k90Var = (k90) ((s03) obj);
+            if (this.a.equals(k90Var.a) && this.b == k90Var.b && this.c.equals(k90Var.c)) {
+                return true;
+            }
         }
-        return this.a.equals(((k90) ((h03) obj)).a);
+        return false;
     }
 
     public final int hashCode() {
-        return 1000003 ^ this.a.hashCode();
+        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b) * 1000003) ^ this.c.hashCode();
     }
 
     public final String toString() {
-        return "RolloutsState{rolloutAssignments=" + this.a + "}";
+        return "Thread{name=" + this.a + ", importance=" + this.b + ", frames=" + this.c + "}";
     }
 }

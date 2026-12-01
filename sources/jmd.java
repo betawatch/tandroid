@@ -1,42 +1,61 @@
 // default package
 
-import java.util.concurrent.TimeUnit;
+import android.os.Parcel;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract /* synthetic */ class jmd {
-    public static final /* synthetic */ int[] a;
+public final /* synthetic */ class jmd implements le9 {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ kpd b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ oe9 d;
 
-    static {
-        int[] iArr = new int[TimeUnit.values().length];
-        a = iArr;
-        try {
-            iArr[TimeUnit.NANOSECONDS.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
+    public /* synthetic */ jmd(kpd kpdVar, oe9 oe9Var, String str) {
+        this.b = kpdVar;
+        this.d = oe9Var;
+        this.c = str;
+    }
+
+    @Override // le9
+    public final void accept(Object obj, Object obj2) {
+        byte b = this.a;
+        oe9 oe9Var = this.d;
+        String str = this.c;
+        kpd kpdVar = this.b;
+        srf srfVar = (srf) obj;
+        TaskCompletionSource taskCompletionSource = (TaskCompletionSource) obj2;
+        switch (b) {
+            case 0:
+                w1f.j("Not active connection", kpdVar.G != 1);
+                if (oe9Var != null) {
+                    ihd ihdVar = (ihd) srfVar.k();
+                    Parcel R = ihdVar.R();
+                    R.writeString(str);
+                    ihdVar.W(R, 12);
+                }
+                taskCompletionSource.setResult(null);
+                break;
+            default:
+                w1f.j("Not active connection", kpdVar.G != 1);
+                ihd ihdVar2 = (ihd) srfVar.k();
+                Parcel R2 = ihdVar2.R();
+                R2.writeString(str);
+                ihdVar2.W(R2, 12);
+                if (oe9Var != null) {
+                    ihd ihdVar3 = (ihd) srfVar.k();
+                    Parcel R3 = ihdVar3.R();
+                    R3.writeString(str);
+                    ihdVar3.W(R3, 11);
+                }
+                taskCompletionSource.setResult(null);
+                break;
         }
-        try {
-            a[TimeUnit.MICROSECONDS.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
-        try {
-            a[TimeUnit.MILLISECONDS.ordinal()] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
-        try {
-            a[TimeUnit.SECONDS.ordinal()] = 4;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            a[TimeUnit.MINUTES.ordinal()] = 5;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            a[TimeUnit.HOURS.ordinal()] = 6;
-        } catch (NoSuchFieldError unused6) {
-        }
-        try {
-            a[TimeUnit.DAYS.ordinal()] = 7;
-        } catch (NoSuchFieldError unused7) {
-        }
+    }
+
+    public /* synthetic */ jmd(kpd kpdVar, String str, oe9 oe9Var) {
+        this.b = kpdVar;
+        this.c = str;
+        this.d = oe9Var;
     }
 }

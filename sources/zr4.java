@@ -1,688 +1,114 @@
 // default package
 
-import android.app.Activity;
 import android.content.Context;
-import android.content.res.Resources;
-import android.os.BadParcelableException;
-import android.os.Bundle;
+import android.content.res.TypedArray;
+import android.util.AttributeSet;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.ViewParent;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class zr4 {
-    public final wn4 a;
-    public final nca b;
-    public final jq4 c;
-    public boolean d = false;
-    public int e = -1;
+public final class zr4 implements LayoutInflater.Factory2 {
+    public final js4 a;
 
-    public zr4(wn4 wn4Var, nca ncaVar, ClassLoader classLoader, gr4 gr4Var, Bundle bundle) {
-        this.a = wn4Var;
-        this.b = ncaVar;
-        yr4 yr4Var = (yr4) bundle.getParcelable("state");
-        jq4 a = gr4Var.a(yr4Var.a);
-        a.e = yr4Var.b;
-        a.E = yr4Var.c;
-        a.G = yr4Var.d;
-        a.H = true;
-        a.O = yr4Var.e;
-        a.P = yr4Var.f;
-        a.Q = yr4Var.h;
-        a.T = yr4Var.n;
-        a.x = yr4Var.r;
-        a.S = yr4Var.s;
-        a.R = yr4Var.w;
-        a.d0 = e56.values()[yr4Var.x];
-        a.n = yr4Var.y;
-        a.r = yr4Var.E;
-        a.Y = yr4Var.F;
-        this.c = a;
-        a.b = bundle;
-        Bundle bundle2 = bundle.getBundle("arguments");
-        if (bundle2 != null) {
-            bundle2.setClassLoader(classLoader);
-        }
-        a.N(bundle2);
-        if (mr4.K(2)) {
-            Log.v("FragmentManager", "Instantiated fragment " + a);
-        }
+    public zr4(js4 js4Var) {
+        this.a = js4Var;
     }
 
-    public final void a() {
-        boolean K = mr4.K(3);
-        jq4 jq4Var = this.c;
-        if (K) {
-            Log.d("FragmentManager", "moveto ACTIVITY_CREATED: " + jq4Var);
+    @Override // android.view.LayoutInflater.Factory2
+    public final View onCreateView(View view, String str, Context context, AttributeSet attributeSet) {
+        boolean z;
+        ws4 g;
+        boolean equals = kr4.class.getName().equals(str);
+        js4 js4Var = this.a;
+        if (equals) {
+            return new kr4(context, attributeSet, js4Var);
         }
-        Bundle bundle = jq4Var.b;
-        if (bundle != null) {
-            bundle.getBundle("savedInstanceState");
-        }
-        jq4Var.M.R();
-        jq4Var.a = 3;
-        jq4Var.V = false;
-        jq4Var.w();
-        if (!jq4Var.V) {
-            oj4.f(jq4Var, " did not call through to super.onActivityCreated()");
-            return;
-        }
-        if (mr4.K(3)) {
-            Log.d("FragmentManager", "moveto RESTORE_VIEW_STATE: " + jq4Var);
-        }
-        jq4Var.b = null;
-        nr4 nr4Var = jq4Var.M;
-        nr4Var.H = false;
-        nr4Var.I = false;
-        nr4Var.O.g = false;
-        nr4Var.u(4);
-        this.a.b(jq4Var, false);
-    }
-
-    public final void b() {
-        boolean K = mr4.K(3);
-        jq4 jq4Var = this.c;
-        if (K) {
-            Log.d("FragmentManager", "moveto ATTACHED: " + jq4Var);
-        }
-        jq4 jq4Var2 = jq4Var.h;
-        zr4 zr4Var = null;
-        nca ncaVar = this.b;
-        if (jq4Var2 != null) {
-            zr4 zr4Var2 = (zr4) ((HashMap) ncaVar.b).get(jq4Var2.e);
-            if (zr4Var2 == null) {
-                StringBuilder sb = new StringBuilder("Fragment ");
-                sb.append(jq4Var);
-                jq4 jq4Var3 = jq4Var.h;
-                sb.append(" declared target fragment ");
-                sb.append(jq4Var3);
-                sb.append(" that does not belong to this FragmentManager!");
-                throw new IllegalStateException(sb.toString());
+        if ("fragment".equals(str)) {
+            String attributeValue = attributeSet.getAttributeValue(null, "class");
+            TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, k69.a);
+            if (attributeValue == null) {
+                attributeValue = obtainStyledAttributes.getString(0);
             }
-            jq4Var.n = jq4Var.h.e;
-            jq4Var.h = null;
-            zr4Var = zr4Var2;
-        } else {
-            String str = jq4Var.n;
-            if (str != null && (zr4Var = (zr4) ((HashMap) ncaVar.b).get(str)) == null) {
-                StringBuilder sb2 = new StringBuilder("Fragment ");
-                sb2.append(jq4Var);
-                sb2.append(" declared target fragment ");
-                llb.g(b00.k(sb2, jq4Var.n, " that does not belong to this FragmentManager!"));
-                return;
-            }
-        }
-        if (zr4Var != null) {
-            zr4Var.j();
-        }
-        mr4 mr4Var = jq4Var.K;
-        jq4Var.L = mr4Var.w;
-        jq4Var.N = mr4Var.y;
-        wn4 wn4Var = this.a;
-        wn4Var.I(jq4Var, false);
-        ArrayList arrayList = jq4Var.i0;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((gq4) obj).a();
-        }
-        arrayList.clear();
-        jq4Var.M.b(jq4Var.L, jq4Var.h(), jq4Var);
-        jq4Var.a = 0;
-        jq4Var.V = false;
-        jq4Var.y(jq4Var.L.b);
-        if (!jq4Var.V) {
-            oj4.f(jq4Var, " did not call through to super.onAttach()");
-            return;
-        }
-        Iterator it = jq4Var.K.p.iterator();
-        while (it.hasNext()) {
-            ((qr4) it.next()).a();
-        }
-        nr4 nr4Var = jq4Var.M;
-        nr4Var.H = false;
-        nr4Var.I = false;
-        nr4Var.O.g = false;
-        nr4Var.u(0);
-        wn4Var.g(jq4Var, false);
-    }
-
-    public final int c() {
-        fd3 fd3Var;
-        jq4 jq4Var = this.c;
-        if (jq4Var.K == null) {
-            return jq4Var.a;
-        }
-        int i = this.e;
-        int ordinal = jq4Var.d0.ordinal();
-        if (ordinal == 1) {
-            i = Math.min(i, 0);
-        } else if (ordinal == 2) {
-            i = Math.min(i, 1);
-        } else if (ordinal == 3) {
-            i = Math.min(i, 5);
-        } else if (ordinal != 4) {
-            i = Math.min(i, -1);
-        }
-        if (jq4Var.E) {
-            boolean z = jq4Var.F;
-            int i2 = this.e;
-            i = z ? Math.max(i2, 2) : i2 < 4 ? Math.min(i, jq4Var.a) : Math.min(i, 1);
-        }
-        if (jq4Var.G && jq4Var.W == null) {
-            i = Math.min(i, 4);
-        }
-        if (!jq4Var.w) {
-            i = Math.min(i, 1);
-        }
-        ViewGroup viewGroup = jq4Var.W;
-        if (viewGroup != null) {
-            jq4Var.p().I().getClass();
-            Object tag = viewGroup.getTag(R.id.special_effects_controller_view_tag);
-            if (tag instanceof fd3) {
-                fd3Var = (fd3) tag;
-            } else {
-                fd3Var = new fd3(viewGroup);
-                viewGroup.setTag(R.id.special_effects_controller_view_tag, fd3Var);
-            }
-            Iterator it = fd3Var.b.iterator();
-            if (it.hasNext()) {
-                throw null;
-            }
-            Iterator it2 = fd3Var.c.iterator();
-            if (it2.hasNext()) {
-                throw null;
-            }
-        }
-        if (jq4Var.x) {
-            i = jq4Var.v() ? Math.min(i, 1) : Math.min(i, -1);
-        }
-        if (jq4Var.X && jq4Var.a < 5) {
-            i = Math.min(i, 4);
-        }
-        if (jq4Var.y) {
-            i = Math.max(i, 3);
-        }
-        if (mr4.K(2)) {
-            Log.v("FragmentManager", "computeExpectedState() of " + i + " for " + jq4Var);
-        }
-        return i;
-    }
-
-    public final void d() {
-        boolean K = mr4.K(3);
-        jq4 jq4Var = this.c;
-        if (K) {
-            Log.d("FragmentManager", "moveto CREATED: " + jq4Var);
-        }
-        Bundle bundle = jq4Var.b;
-        Bundle bundle2 = bundle != null ? bundle.getBundle("savedInstanceState") : null;
-        if (jq4Var.b0) {
-            jq4Var.a = 1;
-            jq4Var.L();
-            return;
-        }
-        wn4 wn4Var = this.a;
-        wn4Var.J(jq4Var, false);
-        jq4Var.M.R();
-        jq4Var.a = 1;
-        jq4Var.V = false;
-        jq4Var.e0.a(new hq4());
-        jq4Var.z(bundle2);
-        jq4Var.b0 = true;
-        if (!jq4Var.V) {
-            oj4.f(jq4Var, " did not call through to super.onCreate()");
-        } else {
-            jq4Var.e0.e(d56.ON_CREATE);
-            wn4Var.i(jq4Var, false);
-        }
-    }
-
-    public final void e() {
-        String str;
-        jq4 jq4Var = this.c;
-        if (jq4Var.E) {
-            return;
-        }
-        if (mr4.K(3)) {
-            Log.d("FragmentManager", "moveto CREATE_VIEW: " + jq4Var);
-        }
-        Bundle bundle = jq4Var.b;
-        ViewGroup viewGroup = null;
-        Bundle bundle2 = bundle != null ? bundle.getBundle("savedInstanceState") : null;
-        LayoutInflater D = jq4Var.D(bundle2);
-        ViewGroup viewGroup2 = jq4Var.W;
-        if (viewGroup2 != null) {
-            viewGroup = viewGroup2;
-        } else {
-            int i = jq4Var.P;
-            if (i != 0) {
-                if (i == -1) {
-                    throw new IllegalArgumentException("Cannot create fragment " + jq4Var + " for a container view with no id");
+            int resourceId = obtainStyledAttributes.getResourceId(1, -1);
+            String string = obtainStyledAttributes.getString(2);
+            obtainStyledAttributes.recycle();
+            if (attributeValue != null) {
+                try {
+                    z = gr4.class.isAssignableFrom(ds4.b(context.getClassLoader(), attributeValue));
+                } catch (ClassNotFoundException unused) {
+                    z = false;
                 }
-                viewGroup = (ViewGroup) jq4Var.K.x.b(i);
-                if (viewGroup == null) {
-                    if (!jq4Var.H && !jq4Var.G) {
-                        try {
-                            str = jq4Var.K().getResources().getResourceName(jq4Var.P);
-                        } catch (Resources.NotFoundException unused) {
-                            str = "unknown";
+                if (z) {
+                    int id = view != null ? view.getId() : 0;
+                    if (id == -1 && resourceId == -1 && string == null) {
+                        throw new IllegalArgumentException(attributeSet.getPositionDescription() + ": Must specify unique android:id, android:tag, or have a parent with an id for " + attributeValue);
+                    }
+                    gr4 C = resourceId != -1 ? js4Var.C(resourceId) : null;
+                    if (C == null && string != null) {
+                        C = js4Var.D(string);
+                    }
+                    if (C == null && id != -1) {
+                        C = js4Var.C(id);
+                    }
+                    if (C == null) {
+                        ds4 H = js4Var.H();
+                        context.getClassLoader();
+                        C = H.a(attributeValue);
+                        C.E = true;
+                        C.O = resourceId != 0 ? resourceId : id;
+                        C.P = id;
+                        C.Q = string;
+                        C.F = true;
+                        C.K = js4Var;
+                        ir4 ir4Var = js4Var.w;
+                        C.L = ir4Var;
+                        Context context2 = ir4Var.b;
+                        C.V = true;
+                        if ((ir4Var == null ? null : ir4Var.a) != null) {
+                            C.V = true;
                         }
-                        throw new IllegalArgumentException("No view found for id 0x" + Integer.toHexString(jq4Var.P) + " (" + str + ") for fragment " + jq4Var);
-                    }
-                } else if (!(viewGroup instanceof nq4)) {
-                    as4 as4Var = bs4.a;
-                    bs4.b(new rr4(jq4Var, "Attempting to add fragment " + jq4Var + " to container " + viewGroup + " which is not a FragmentContainerView"));
-                    bs4.a(jq4Var).getClass();
-                }
-            }
-        }
-        jq4Var.W = viewGroup;
-        jq4Var.J(D, viewGroup, bundle2);
-        jq4Var.a = 2;
-    }
-
-    public final void f() {
-        jq4 o;
-        boolean K = mr4.K(3);
-        jq4 jq4Var = this.c;
-        if (K) {
-            Log.d("FragmentManager", "movefrom CREATED: " + jq4Var);
-        }
-        boolean z = true;
-        int i = 0;
-        boolean z2 = jq4Var.x && !jq4Var.v();
-        nca ncaVar = this.b;
-        if (z2) {
-            ncaVar.I(jq4Var.e, null);
-        } else {
-            pr4 pr4Var = (pr4) ncaVar.d;
-            if (!((pr4Var.b.containsKey(jq4Var.e) && pr4Var.e) ? pr4Var.f : true)) {
-                String str = jq4Var.n;
-                if (str != null && (o = ncaVar.o(str)) != null && o.T) {
-                    jq4Var.h = o;
-                }
-                jq4Var.a = 0;
-                return;
-            }
-        }
-        lq4 lq4Var = jq4Var.L;
-        if (lq4Var != null) {
-            z = ((pr4) ncaVar.d).f;
-        } else {
-            Context context = lq4Var.b;
-            if (context instanceof Activity) {
-                z = true ^ ((Activity) context).isChangingConfigurations();
-            }
-        }
-        if (z2 || z) {
-            ((pr4) ncaVar.d).c(jq4Var, false);
-        }
-        jq4Var.M.l();
-        jq4Var.e0.e(d56.ON_DESTROY);
-        jq4Var.a = 0;
-        jq4Var.V = false;
-        jq4Var.b0 = false;
-        jq4Var.A();
-        if (!jq4Var.V) {
-            oj4.f(jq4Var, " did not call through to super.onDestroy()");
-            return;
-        }
-        this.a.w(jq4Var, false);
-        ArrayList s = ncaVar.s();
-        int size = s.size();
-        while (i < size) {
-            Object obj = s.get(i);
-            i++;
-            zr4 zr4Var = (zr4) obj;
-            if (zr4Var != null) {
-                jq4 jq4Var2 = zr4Var.c;
-                if (jq4Var.e.equals(jq4Var2.n)) {
-                    jq4Var2.h = jq4Var;
-                    jq4Var2.n = null;
-                }
-            }
-        }
-        String str2 = jq4Var.n;
-        if (str2 != null) {
-            jq4Var.h = ncaVar.o(str2);
-        }
-        ncaVar.z(this);
-    }
-
-    public final void g() {
-        boolean K = mr4.K(3);
-        jq4 jq4Var = this.c;
-        if (K) {
-            Log.d("FragmentManager", "movefrom CREATE_VIEW: " + jq4Var);
-        }
-        jq4Var.M.u(1);
-        jq4Var.a = 1;
-        jq4Var.V = false;
-        jq4Var.B();
-        if (!jq4Var.V) {
-            oj4.f(jq4Var, " did not call through to super.onDestroyView()");
-            return;
-        }
-        fsa fsaVar = ((bd6) new du8(jq4Var.f(), bd6.d).j(bd6.class)).b;
-        int i = fsaVar.c;
-        for (int i2 = 0; i2 < i; i2++) {
-            ((ad6) fsaVar.b[i2]).j();
-        }
-        jq4Var.I = false;
-        this.a.R(jq4Var, false);
-        jq4Var.W = null;
-        jq4Var.f0.i(null);
-        jq4Var.F = false;
-    }
-
-    public final void h() {
-        boolean K = mr4.K(3);
-        jq4 jq4Var = this.c;
-        if (K) {
-            Log.d("FragmentManager", "movefrom ATTACHED: " + jq4Var);
-        }
-        jq4Var.a = -1;
-        jq4Var.V = false;
-        jq4Var.C();
-        if (!jq4Var.V) {
-            oj4.f(jq4Var, " did not call through to super.onDetach()");
-            return;
-        }
-        nr4 nr4Var = jq4Var.M;
-        if (!nr4Var.J) {
-            nr4Var.l();
-            jq4Var.M = new nr4();
-        }
-        this.a.G(jq4Var, false);
-        jq4Var.a = -1;
-        jq4Var.L = null;
-        jq4Var.N = null;
-        jq4Var.K = null;
-        if (!jq4Var.x || jq4Var.v()) {
-            pr4 pr4Var = (pr4) this.b.d;
-            if (!((pr4Var.b.containsKey(jq4Var.e) && pr4Var.e) ? pr4Var.f : true)) {
-                return;
-            }
-        }
-        if (mr4.K(3)) {
-            Log.d("FragmentManager", "initState called for fragment: " + jq4Var);
-        }
-        jq4Var.s();
-    }
-
-    public final void i() {
-        jq4 jq4Var = this.c;
-        if (jq4Var.E && jq4Var.F && !jq4Var.I) {
-            if (mr4.K(3)) {
-                Log.d("FragmentManager", "moveto CREATE_VIEW: " + jq4Var);
-            }
-            Bundle bundle = jq4Var.b;
-            Bundle bundle2 = bundle != null ? bundle.getBundle("savedInstanceState") : null;
-            jq4Var.J(jq4Var.D(bundle2), null, bundle2);
-        }
-    }
-
-    public final void j() {
-        nca ncaVar = this.b;
-        boolean z = this.d;
-        jq4 jq4Var = this.c;
-        if (z) {
-            if (mr4.K(2)) {
-                Log.v("FragmentManager", "Ignoring re-entrant call to moveToExpectedState() for " + jq4Var);
-                return;
-            }
-            return;
-        }
-        try {
-            this.d = true;
-            boolean z2 = false;
-            while (true) {
-                int c = c();
-                int i = jq4Var.a;
-                if (c == i) {
-                    if (!z2 && i == -1 && jq4Var.x && !jq4Var.v()) {
-                        if (mr4.K(3)) {
-                            Log.d("FragmentManager", "Cleaning up state of never attached fragment: " + jq4Var);
+                        g = js4Var.a(C);
+                        if (js4.K(2)) {
+                            Log.v("FragmentManager", "Fragment " + C + " has been inflated via the <fragment> tag: id=0x" + Integer.toHexString(resourceId));
                         }
-                        ((pr4) ncaVar.d).c(jq4Var, true);
-                        ncaVar.z(this);
-                        if (mr4.K(3)) {
-                            Log.d("FragmentManager", "initState called for fragment: " + jq4Var);
+                    } else {
+                        if (C.F) {
+                            throw new IllegalArgumentException(attributeSet.getPositionDescription() + ": Duplicate id 0x" + Integer.toHexString(resourceId) + ", tag " + string + ", or parent id 0x" + Integer.toHexString(id) + " with another fragment for " + attributeValue);
                         }
-                        jq4Var.s();
-                    }
-                    if (jq4Var.a0) {
-                        mr4 mr4Var = jq4Var.K;
-                        if (mr4Var != null && jq4Var.w && mr4.L(jq4Var)) {
-                            mr4Var.G = true;
+                        C.F = true;
+                        C.K = js4Var;
+                        ir4 ir4Var2 = js4Var.w;
+                        C.L = ir4Var2;
+                        Context context3 = ir4Var2.b;
+                        C.V = true;
+                        if ((ir4Var2 == null ? null : ir4Var2.a) != null) {
+                            C.V = true;
                         }
-                        jq4Var.a0 = false;
-                        jq4Var.M.o();
+                        g = js4Var.g(C);
+                        if (js4.K(2)) {
+                            Log.v("FragmentManager", "Retained Fragment " + C + " has been re-attached via the <fragment> tag: id=0x" + Integer.toHexString(resourceId));
+                        }
                     }
-                    return;
+                    ViewGroup viewGroup = (ViewGroup) view;
+                    xs4 xs4Var = ys4.a;
+                    ys4.b(new os4(C, "Attempting to use <fragment> tag to add fragment " + C + " to container " + viewGroup));
+                    ys4.a(C).getClass();
+                    C.W = viewGroup;
+                    g.j();
+                    g.i();
+                    qmb.g(sw6.o("Fragment ", attributeValue, " did not create a view."));
+                    return null;
                 }
-                if (c <= i) {
-                    switch (i - 1) {
-                        case -1:
-                            h();
-                            break;
-                        case 0:
-                            f();
-                            break;
-                        case 1:
-                            g();
-                            jq4Var.a = 1;
-                            break;
-                        case 2:
-                            jq4Var.F = false;
-                            jq4Var.a = 2;
-                            break;
-                        case 3:
-                            if (mr4.K(3)) {
-                                Log.d("FragmentManager", "movefrom ACTIVITY_CREATED: " + jq4Var);
-                            }
-                            jq4Var.a = 3;
-                            break;
-                        case 4:
-                            o();
-                            break;
-                        case 5:
-                            jq4Var.a = 5;
-                            break;
-                        case 6:
-                            k();
-                            break;
-                    }
-                } else {
-                    switch (i + 1) {
-                        case 0:
-                            b();
-                            break;
-                        case 1:
-                            d();
-                            break;
-                        case 2:
-                            i();
-                            e();
-                            break;
-                        case 3:
-                            a();
-                            break;
-                        case 4:
-                            jq4Var.a = 4;
-                            break;
-                        case 5:
-                            n();
-                            break;
-                        case 6:
-                            jq4Var.a = 6;
-                            break;
-                        case 7:
-                            m();
-                            break;
-                    }
-                }
-                z2 = true;
-            }
-        } finally {
-            this.d = false;
-        }
-    }
-
-    public final void k() {
-        boolean K = mr4.K(3);
-        jq4 jq4Var = this.c;
-        if (K) {
-            Log.d("FragmentManager", "movefrom RESUMED: " + jq4Var);
-        }
-        jq4Var.M.u(5);
-        jq4Var.e0.e(d56.ON_PAUSE);
-        jq4Var.a = 6;
-        jq4Var.V = false;
-        jq4Var.E();
-        if (jq4Var.V) {
-            this.a.H(jq4Var, false);
-        } else {
-            oj4.f(jq4Var, " did not call through to super.onPause()");
-        }
-    }
-
-    public final void l(ClassLoader classLoader) {
-        jq4 jq4Var = this.c;
-        Bundle bundle = jq4Var.b;
-        if (bundle != null) {
-            bundle.setClassLoader(classLoader);
-            if (jq4Var.b.getBundle("savedInstanceState") == null) {
-                jq4Var.b.putBundle("savedInstanceState", new Bundle());
-            }
-            try {
-                jq4Var.c = jq4Var.b.getSparseParcelableArray("viewState");
-                jq4Var.d = jq4Var.b.getBundle("viewRegistryState");
-                yr4 yr4Var = (yr4) jq4Var.b.getParcelable("state");
-                if (yr4Var != null) {
-                    jq4Var.n = yr4Var.y;
-                    jq4Var.r = yr4Var.E;
-                    jq4Var.Y = yr4Var.F;
-                }
-                if (jq4Var.Y) {
-                    return;
-                }
-                jq4Var.X = true;
-            } catch (BadParcelableException e) {
-                throw new IllegalStateException("Failed to restore view hierarchy state for fragment " + jq4Var, e);
             }
         }
+        return null;
     }
 
-    public final void m() {
-        boolean K = mr4.K(3);
-        jq4 jq4Var = this.c;
-        if (K) {
-            Log.d("FragmentManager", "moveto RESUMED: " + jq4Var);
-        }
-        iq4 iq4Var = jq4Var.Z;
-        View view = iq4Var == null ? null : iq4Var.i;
-        if (view != null) {
-            for (ViewParent parent = view.getParent(); parent != null; parent = parent.getParent()) {
-            }
-        }
-        jq4Var.j().i = null;
-        jq4Var.M.R();
-        jq4Var.M.A(true);
-        jq4Var.a = 7;
-        jq4Var.V = false;
-        jq4Var.F();
-        if (!jq4Var.V) {
-            oj4.f(jq4Var, " did not call through to super.onResume()");
-            return;
-        }
-        jq4Var.e0.e(d56.ON_RESUME);
-        nr4 nr4Var = jq4Var.M;
-        nr4Var.H = false;
-        nr4Var.I = false;
-        nr4Var.O.g = false;
-        nr4Var.u(7);
-        this.a.L(jq4Var, false);
-        this.b.I(jq4Var.e, null);
-        jq4Var.b = null;
-        jq4Var.c = null;
-        jq4Var.d = null;
-    }
-
-    public final void n() {
-        boolean K = mr4.K(3);
-        jq4 jq4Var = this.c;
-        if (K) {
-            Log.d("FragmentManager", "moveto STARTED: " + jq4Var);
-        }
-        jq4Var.M.R();
-        jq4Var.M.A(true);
-        jq4Var.a = 5;
-        jq4Var.V = false;
-        jq4Var.H();
-        if (!jq4Var.V) {
-            oj4.f(jq4Var, " did not call through to super.onStart()");
-            return;
-        }
-        jq4Var.e0.e(d56.ON_START);
-        nr4 nr4Var = jq4Var.M;
-        nr4Var.H = false;
-        nr4Var.I = false;
-        nr4Var.O.g = false;
-        nr4Var.u(5);
-        this.a.O(jq4Var, false);
-    }
-
-    public final void o() {
-        boolean K = mr4.K(3);
-        jq4 jq4Var = this.c;
-        if (K) {
-            Log.d("FragmentManager", "movefrom STARTED: " + jq4Var);
-        }
-        nr4 nr4Var = jq4Var.M;
-        nr4Var.I = true;
-        nr4Var.O.g = true;
-        nr4Var.u(4);
-        jq4Var.e0.e(d56.ON_STOP);
-        jq4Var.a = 4;
-        jq4Var.V = false;
-        jq4Var.I();
-        if (jq4Var.V) {
-            this.a.P(jq4Var, false);
-        } else {
-            oj4.f(jq4Var, " did not call through to super.onStop()");
-        }
-    }
-
-    public zr4(wn4 wn4Var, nca ncaVar, jq4 jq4Var) {
-        this.a = wn4Var;
-        this.b = ncaVar;
-        this.c = jq4Var;
-    }
-
-    public zr4(wn4 wn4Var, nca ncaVar, jq4 jq4Var, Bundle bundle) {
-        this.a = wn4Var;
-        this.b = ncaVar;
-        this.c = jq4Var;
-        jq4Var.c = null;
-        jq4Var.d = null;
-        jq4Var.J = 0;
-        jq4Var.F = false;
-        jq4Var.w = false;
-        jq4 jq4Var2 = jq4Var.h;
-        jq4Var.n = jq4Var2 != null ? jq4Var2.e : null;
-        jq4Var.h = null;
-        jq4Var.b = bundle;
-        jq4Var.f = bundle.getBundle("arguments");
+    @Override // android.view.LayoutInflater.Factory
+    public final View onCreateView(String str, Context context, AttributeSet attributeSet) {
+        return onCreateView(null, str, context, attributeSet);
     }
 }

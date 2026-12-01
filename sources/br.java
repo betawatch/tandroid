@@ -1,64 +1,41 @@
 // default package
 
+import android.R;
 import android.content.Context;
-import android.content.ContextWrapper;
+import android.util.AttributeSet;
 import android.view.View;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
+import java.lang.reflect.Constructor;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class br implements View.OnClickListener {
-    public final View a;
-    public final String b;
-    public Method c;
-    public Context d;
+public final class br {
+    public static final Class[] b = {Context.class, AttributeSet.class};
+    public static final int[] c = {R.attr.onClick};
+    public static final int[] d = {R.attr.accessibilityHeading};
+    public static final int[] e = {R.attr.accessibilityPaneTitle};
+    public static final int[] f = {R.attr.screenReaderFocusable};
+    public static final String[] g = {"android.widget.", "android.view.", "android.webkit."};
+    public static final uqa h = new uqa(0);
+    public final Object[] a = new Object[2];
 
-    public br(View view, String str) {
-        this.a = view;
-        this.b = str;
-    }
-
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        String str;
-        Method method;
-        Method method2 = this.c;
-        if (method2 == null) {
-            View view2 = this.a;
-            Context context = view2.getContext();
-            while (true) {
-                String str2 = this.b;
-                if (context == null) {
-                    int id = view2.getId();
-                    if (id == -1) {
-                        str = "";
-                    } else {
-                        str = " with id '" + view2.getContext().getResources().getResourceEntryName(id) + "'";
-                    }
-                    StringBuilder p = tn8.p("Could not find method ", str2, "(View) in a parent or ancestor Context for android:onClick attribute defined on view ");
-                    p.append(view2.getClass());
-                    p.append(str);
-                    throw new IllegalStateException(p.toString());
-                }
+    public final View a(Context context, String str, String str2) {
+        String concat;
+        uqa uqaVar = h;
+        Constructor constructor = (Constructor) uqaVar.get(str);
+        if (constructor == null) {
+            if (str2 != null) {
                 try {
-                    if (!context.isRestricted() && (method = context.getClass().getMethod(str2, View.class)) != null) {
-                        this.c = method;
-                        this.d = context;
-                        method2 = method;
-                        break;
-                    }
-                } catch (NoSuchMethodException unused) {
+                    concat = str2.concat(str);
+                } catch (Exception unused) {
+                    return null;
                 }
-                context = context instanceof ContextWrapper ? ((ContextWrapper) context).getBaseContext() : null;
+            } else {
+                concat = str;
             }
+            constructor = Class.forName(concat, false, context.getClassLoader()).asSubclass(View.class).getConstructor(b);
+            uqaVar.put(str, constructor);
         }
-        try {
-            method2.invoke(this.d, view);
-        } catch (IllegalAccessException e) {
-            js3.f("Could not execute non-public method for android:onClick", e);
-        } catch (InvocationTargetException e2) {
-            js3.f("Could not execute method for android:onClick", e2);
-        }
+        constructor.setAccessible(true);
+        return (View) constructor.newInstance(this.a);
     }
 }

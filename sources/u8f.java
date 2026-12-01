@@ -1,59 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class u8f {
-    public static int a(Object obj, Object obj2, int i, Object obj3, int[] iArr, Object[] objArr, Object[] objArr2) {
-        int i2;
-        int i3;
-        int a = v8f.a(obj);
-        int i4 = a & i;
-        int b = b(i4, obj3);
-        if (b != 0) {
-            int i5 = ~i;
-            int i6 = a & i5;
-            int i7 = -1;
-            while (true) {
-                i2 = b - 1;
-                int i8 = iArr[i2];
-                i3 = i8 & i;
-                if ((i8 & i5) != i6 || !vaf.a(obj, objArr[i2]) || (objArr2 != null && !vaf.a(obj2, objArr2[i2]))) {
-                    if (i3 == 0) {
-                        break;
-                    }
-                    i7 = i2;
-                    b = i3;
-                }
-            }
-            if (i7 == -1) {
-                d(i4, i3, obj3);
-                return i2;
-            }
-            iArr[i7] = (iArr[i7] & i5) | (i3 & i);
-            return i2;
-        }
-        return -1;
+public final class u8f implements gv7 {
+    public static final u8f a = new u8f();
+
+    static {
+        nsb.z(nsb.q(qsd.class, new kqd(1)));
     }
 
-    public static int b(int i, Object obj) {
-        return obj instanceof byte[] ? ((byte[]) obj)[i] & 255 : obj instanceof short[] ? (char) ((short[]) obj)[i] : ((int[]) obj)[i];
-    }
-
-    public static Object c(int i) {
-        if (i >= 2 && i <= 1073741824 && Integer.highestOneBit(i) == i) {
-            return i <= 256 ? new byte[i] : i <= 65536 ? new short[i] : new int[i];
+    @Override // u44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        wd6.i(jl9.j(i, "must be power of 2 between 2^1 and 2^30: "));
-        return null;
-    }
-
-    public static void d(int i, int i2, Object obj) {
-        if (obj instanceof byte[]) {
-            ((byte[]) obj)[i] = (byte) i2;
-        } else if (obj instanceof short[]) {
-            ((short[]) obj)[i] = (short) i2;
-        } else {
-            ((int[]) obj)[i] = i2;
-        }
+        throw null;
     }
 }

@@ -1,30 +1,31 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stories;
+import android.view.View;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class k7a {
-    public final byte a;
-    public final TL_stories.StoryView b;
-    public final TL_stories.StoryReaction c;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class k7a implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ o7a b;
 
-    public k7a(TL_stories.StoryView storyView) {
-        this.a = (byte) 1;
-        this.b = storyView;
-        this.c = null;
+    public /* synthetic */ k7a(o7a o7aVar, byte b) {
+        this.a = b;
+        this.b = o7aVar;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public k7a(int i) {
-        this.a = i;
-        this.b = null;
-        this.c = null;
-    }
-
-    public k7a(TL_stories.StoryReaction storyReaction) {
-        this.a = (byte) 1;
-        this.b = null;
-        this.c = storyReaction;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        o7a o7aVar = this.b;
+        switch (b) {
+            case 0:
+                o7aVar.V1.clear();
+                o7aVar.P1.d.b(true);
+                o7aVar.d1(true, false);
+                break;
+            default:
+                o7aVar.Y0(false);
+                break;
+        }
     }
 }

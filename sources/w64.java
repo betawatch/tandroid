@@ -1,38 +1,107 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import java.util.concurrent.CancellationException;
+import java.util.concurrent.Executor;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.RejectedExecutionException;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class w64 implements ha6, t17 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+public final class w64 extends v64 implements cf3 {
+    public final Executor c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ w64(int i, mj8 mj8Var, mj8 mj8Var2) {
-        this.a = i;
-        this.b = mj8Var;
-        this.c = mj8Var2;
+    public w64(Executor executor) {
+        this.c = executor;
+        if (executor instanceof ScheduledThreadPoolExecutor) {
+            ((ScheduledThreadPoolExecutor) executor).setRemoveOnCancelPolicy(true);
+        }
     }
 
-    @Override // t17
-    public final void a(cz6 cz6Var, int i) {
-        ((x17) this.b).S(cz6Var, i, this.a, (u17) this.c);
+    @Override // cf3
+    public final lq3 a(long j, qxb qxbVar, qy2 qy2Var) {
+        Executor executor = this.c;
+        ScheduledFuture<?> scheduledFuture = null;
+        ScheduledExecutorService scheduledExecutorService = executor instanceof ScheduledExecutorService ? (ScheduledExecutorService) executor : null;
+        if (scheduledExecutorService != null) {
+            try {
+                scheduledFuture = scheduledExecutorService.schedule(qxbVar, j, TimeUnit.MILLISECONDS);
+            } catch (RejectedExecutionException e) {
+                CancellationException cancellationException = new CancellationException("The task was rejected");
+                cancellationException.initCause(e);
+                hy5 hy5Var = (hy5) qy2Var.get(qi5.c);
+                if (hy5Var != null) {
+                    hy5Var.cancel(cancellationException);
+                }
+            }
+        }
+        return scheduledFuture != null ? new kq3(scheduledFuture) : gc3.w.a(j, qxbVar, qy2Var);
     }
 
-    @Override // ha6
-    public final void invoke(Object obj) {
-        mj8 mj8Var = (mj8) this.b;
-        mj8 mj8Var2 = (mj8) this.c;
-        lj8 lj8Var = (lj8) obj;
-        byte b = this.a;
-        lj8Var.f(b);
-        lj8Var.A(b, mj8Var, mj8Var2);
+    @Override // cf3
+    public final void b(long j, jb1 jb1Var) {
+        Executor executor = this.c;
+        ScheduledFuture<?> scheduledFuture = null;
+        ScheduledExecutorService scheduledExecutorService = executor instanceof ScheduledExecutorService ? (ScheduledExecutorService) executor : null;
+        if (scheduledExecutorService != null) {
+            dwd dwdVar = new dwd(this, jb1Var, (byte) 8);
+            qy2 qy2Var = jb1Var.e;
+            try {
+                scheduledFuture = scheduledExecutorService.schedule(dwdVar, j, TimeUnit.MILLISECONDS);
+            } catch (RejectedExecutionException e) {
+                CancellationException cancellationException = new CancellationException("The task was rejected");
+                cancellationException.initCause(e);
+                hy5 hy5Var = (hy5) qy2Var.get(qi5.c);
+                if (hy5Var != null) {
+                    hy5Var.cancel(cancellationException);
+                }
+            }
+        }
+        if (scheduledFuture != null) {
+            jb1Var.v(new eb1(scheduledFuture, (byte) 0));
+        } else {
+            gc3.w.b(j, jb1Var);
+        }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ w64(x17 x17Var, int i, u17 u17Var) {
-        this.b = x17Var;
-        this.a = i;
-        this.c = u17Var;
+    @Override // ty2
+    public final void c(qy2 qy2Var, Runnable runnable) {
+        try {
+            this.c.execute(runnable);
+        } catch (RejectedExecutionException e) {
+            CancellationException cancellationException = new CancellationException("The task was rejected");
+            cancellationException.initCause(e);
+            hy5 hy5Var = (hy5) qy2Var.get(qi5.c);
+            if (hy5Var != null) {
+                hy5Var.cancel(cancellationException);
+            }
+            wd3 wd3Var = iq3.a;
+            wc3.c.c(qy2Var, runnable);
+        }
+    }
+
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
+        Executor executor = this.c;
+        ExecutorService executorService = executor instanceof ExecutorService ? (ExecutorService) executor : null;
+        if (executorService != null) {
+            executorService.shutdown();
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        return (obj instanceof w64) && ((w64) obj).c == this.c;
+    }
+
+    public final int hashCode() {
+        return System.identityHashCode(this.c);
+    }
+
+    @Override // ty2
+    public final String toString() {
+        return this.c.toString();
     }
 }

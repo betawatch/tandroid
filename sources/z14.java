@@ -1,25 +1,29 @@
 // default package
 
-import java.util.LinkedHashSet;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class z14 implements Runnable {
-    public final /* synthetic */ a24 a;
+public final class z14 extends xo {
+    public final /* synthetic */ x34 c;
 
-    public z14(a24 a24Var) {
-        this.a = a24Var;
+    public z14(x34 x34Var) {
+        this.c = x34Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        LinkedHashSet linkedHashSet = new LinkedHashSet();
-        String str = this.a.w;
-        hy3 hy3Var = new hy3(this, str, (byte) 5);
-        if (bw3.d(str)) {
-            o6b.G3.c(wec.t0, str, new ux1((Object) linkedHashSet, (Object) hy3Var, (byte) 17));
-        } else {
-            hy3Var.run();
+    @Override // xo
+    public final int i(int i) {
+        x34 x34Var = this.c;
+        h24 h24Var = x34Var.S;
+        y14 y14Var = x34Var.R;
+        bc9 adapter = x34Var.Q.getAdapter();
+        x24 x24Var = x34Var.T;
+        if (adapter == x24Var) {
+            int d = x24Var.d(i);
+            if (d == 1 || d == 3 || d == 2 || d == 4 || d == 5) {
+                return y14Var.J;
+            }
+        } else if ((x34Var.e0 && i == 0) || i == h24Var.d || i == h24Var.c || i == h24Var.f || h24Var.r.indexOfKey(i) >= 0 || h24Var.w.indexOfKey(i) >= 0) {
+            return y14Var.J;
         }
+        return 1;
     }
 }

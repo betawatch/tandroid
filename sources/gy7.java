@@ -1,36 +1,118 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
+import android.content.Intent;
+import android.text.TextUtils;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class gy7 extends View {
-    public final Paint a;
-    public float b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public abstract class gy7 {
+    public static final ha4[] a = new ha4[0];
+    public static final ha4 b;
+    public static final ha4 c;
+    public static final gjd d;
 
-    public gy7(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeWidth(hl.M(2.0f));
+    static {
+        ha4 ha4Var = new ha4("vision.barcode", 1L);
+        ha4 ha4Var2 = new ha4("vision.custom.ica", 1L);
+        ha4 ha4Var3 = new ha4("vision.face", 1L);
+        ha4 ha4Var4 = new ha4("vision.ica", 1L);
+        ha4 ha4Var5 = new ha4("vision.ocr", 1L);
+        ha4 ha4Var6 = new ha4("mlkit.langid", 1L);
+        b = ha4Var6;
+        ha4 ha4Var7 = new ha4("mlkit.nlclassifier", 1L);
+        ha4 ha4Var8 = new ha4("tflite_dynamite", 1L);
+        ha4 ha4Var9 = new ha4("mlkit.barcode.ui", 1L);
+        ha4 ha4Var10 = new ha4("mlkit.smartreply", 1L);
+        c = new ha4("mlkit.segmentation.subject", 1L);
+        jp jpVar = new jp((byte) 18);
+        jpVar.C("barcode", ha4Var);
+        jpVar.C("custom_ica", ha4Var2);
+        jpVar.C("face", ha4Var3);
+        jpVar.C("ica", ha4Var4);
+        jpVar.C("ocr", ha4Var5);
+        jpVar.C("langid", ha4Var6);
+        jpVar.C("nlclassifier", ha4Var7);
+        jpVar.C("tflite_dynamite", ha4Var8);
+        jpVar.C("barcode_ui", ha4Var9);
+        jpVar.C("smart_reply", ha4Var10);
+        ghd ghdVar = (ghd) jpVar.d;
+        if (ghdVar != null) {
+            throw ghdVar.a();
+        }
+        gjd c2 = gjd.c(jpVar.b, (Object[]) jpVar.c, jpVar);
+        ghd ghdVar2 = (ghd) jpVar.d;
+        if (ghdVar2 != null) {
+            throw ghdVar2.a();
+        }
+        d = c2;
+        jp jpVar2 = new jp((byte) 18);
+        jpVar2.C("com.google.android.gms.vision.barcode", ha4Var);
+        jpVar2.C("com.google.android.gms.vision.custom.ica", ha4Var2);
+        jpVar2.C("com.google.android.gms.vision.face", ha4Var3);
+        jpVar2.C("com.google.android.gms.vision.ica", ha4Var4);
+        jpVar2.C("com.google.android.gms.vision.ocr", ha4Var5);
+        jpVar2.C("com.google.android.gms.mlkit.langid", ha4Var6);
+        jpVar2.C("com.google.android.gms.mlkit.nlclassifier", ha4Var7);
+        jpVar2.C("com.google.android.gms.tflite_dynamite", ha4Var8);
+        jpVar2.C("com.google.android.gms.mlkit_smartreply", ha4Var10);
+        ghd ghdVar3 = (ghd) jpVar2.d;
+        if (ghdVar3 != null) {
+            throw ghdVar3.a();
+        }
+        gjd.c(jpVar2.b, (Object[]) jpVar2.c, jpVar2);
+        ghd ghdVar4 = (ghd) jpVar2.d;
+        if (ghdVar4 != null) {
+            throw ghdVar4.a();
+        }
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        Paint paint = this.a;
-        canvas.drawLine((getWidth() / 2.0f) + hl.M(hl.S1(-5.33f, -4.0f, this.b)), (getHeight() / 2.0f) + hl.M(hl.S1(5.33f, 0.0f, this.b)), (getWidth() / 2.0f) + hl.M(hl.S1(5.33f, 3.0f, this.b)), (getHeight() / 2.0f) + hl.M(hl.S1(-5.33f, -7.0f, this.b)), paint);
-        canvas.drawLine((getWidth() / 2.0f) + hl.M(hl.S1(5.33f, 3.0f, this.b)), (getHeight() / 2.0f) + hl.M(hl.S1(5.33f, 7.0f, this.b)), (getWidth() / 2.0f) + hl.M(hl.S1(-5.33f, -4.0f, this.b)), (getHeight() / 2.0f) + hl.M(hl.S1(-5.33f, 0.0f, this.b)), paint);
+    public static void a(Context context) {
+        mgd mgdVar = chd.n;
+        Object[] objArr = {"ica"};
+        w9f.a(1, objArr);
+        mid midVar = new mid(1, objArr);
+        z25.b.getClass();
+        if (s35.a(context) < 221500000) {
+            Intent intent = new Intent();
+            intent.setClassName("com.google.android.gms", "com.google.android.gms.vision.DependencyBroadcastReceiverProxy");
+            intent.setAction("com.google.android.gms.vision.DEPENDENCY");
+            intent.putExtra("com.google.android.gms.vision.DEPENDENCIES", TextUtils.join(",", midVar));
+            intent.putExtra("requester_app_package", context.getApplicationInfo().packageName);
+            context.sendBroadcast(intent);
+            return;
+        }
+        int i = midVar.s;
+        ha4[] ha4VarArr = new ha4[i];
+        for (int i2 = 0; i2 < i; i2++) {
+            ha4 ha4Var = (ha4) d.get(midVar.get(i2));
+            w1f.h(ha4Var);
+            ha4VarArr[i2] = ha4Var;
+        }
+        b(context, ha4VarArr);
     }
 
-    public void setProgress(float f) {
-        this.b = f;
-        invalidate();
+    public static void b(Context context, ha4[] ha4VarArr) {
+        Task e;
+        ArrayList arrayList = new ArrayList();
+        boolean z = false;
+        arrayList.add(new lff(ha4VarArr, (byte) 0));
+        w1f.a("APIs must not be empty.", !arrayList.isEmpty());
+        oc4 oc4Var = new oc4(context, oc4.p, vn.g, w25.c);
+        eo b2 = eo.b(arrayList, true);
+        if (b2.a.isEmpty()) {
+            e = Tasks.forResult(new jk7(0, false));
+        } else {
+            zob b3 = apb.b();
+            b3.c = new ha4[]{lod.a};
+            b3.b = true;
+            b3.d = (char) 27304;
+            b3.a = new whb(oc4Var, b2, z, (byte) 10);
+            e = oc4Var.e(0, b3.a());
+        }
+        e.addOnFailureListener(new kfd((byte) 4));
     }
 }

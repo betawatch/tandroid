@@ -1,38 +1,39 @@
 // default package
 
-import android.view.View;
-import java.io.Serializable;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class sg2 implements fd, lgc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wg2 b;
+public final class sg2 extends fd3 {
+    public final on F = new on((int[]) null);
+    public final /* synthetic */ eh2 G;
 
-    public /* synthetic */ sg2(wg2 wg2Var, byte b) {
-        this.a = b;
-        this.b = wg2Var;
+    public sg2(eh2 eh2Var) {
+        this.G = eh2Var;
     }
 
-    @Override // lgc
-    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.b.d0((acc) obj, (View) obj2);
+    @Override // fd3
+    public final void N() {
+        this.F.e();
     }
 
-    @Override // fd
-    public final void u(id idVar, int i) {
-        byte b = this.a;
-        wg2 wg2Var = this.b;
-        switch (b) {
-            case 0:
-                wg2Var.e0();
-                break;
-            case 1:
-                wg2Var.finishFragment();
-                break;
-            default:
-                wg2Var.e0();
-                break;
+    @Override // fd3
+    public final void O() {
+        this.G.c.invalidate();
+    }
+
+    @Override // fd3
+    public final void P(yc9 yc9Var) {
+        this.G.c.invalidate();
+    }
+
+    @Override // fd3, gc9
+    public final void m() {
+        boolean isEmpty = this.p.isEmpty();
+        boolean isEmpty2 = this.r.isEmpty();
+        boolean isEmpty3 = this.s.isEmpty();
+        boolean isEmpty4 = this.q.isEmpty();
+        if (!isEmpty || !isEmpty2 || !isEmpty4 || !isEmpty3) {
+            this.F.d();
         }
+        super.m();
     }
 }

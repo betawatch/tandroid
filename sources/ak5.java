@@ -1,59 +1,69 @@
 // default package
 
-import android.text.TextUtils;
-import j$.util.DesugarCollections;
+import android.net.Uri;
+import j$.util.Objects;
 import java.util.ArrayList;
-import java.util.List;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class ak5 implements di7 {
+public final class ak5 {
     public final String a;
-    public final String b;
-    public final List c;
+    public final Uri b;
+    public final Uri c;
+    public final long d;
+    public final long e;
+    public final long f;
+    public final long g;
+    public final ArrayList h;
+    public final boolean i;
+    public final long j;
+    public final long k;
+    public final pr5 l;
+    public final pr5 m;
+    public final ce9 n;
+    public final boolean o;
+    public final String p;
+    public final String q;
+    public final long r;
+    public final long s;
+    public final String t;
 
-    public ak5(String str, String str2, List list) {
+    public ak5(String str, Uri uri, Uri uri2, long j, long j2, long j3, long j4, ArrayList arrayList, boolean z, long j5, long j6, ArrayList arrayList2, ArrayList arrayList3, ArrayList arrayList4, boolean z2, String str2, String str3, long j7, long j8, String str4) {
+        x1f.f(uri == null ? uri2 != null : uri2 == null);
         this.a = str;
-        this.b = str2;
-        this.c = DesugarCollections.unmodifiableList(new ArrayList(list));
-    }
-
-    @Override // di7
-    public final np4 a() {
-        return null;
-    }
-
-    @Override // di7
-    public final byte[] c() {
-        return null;
+        this.b = uri;
+        this.c = uri2;
+        this.d = j;
+        this.e = j2;
+        this.f = j3;
+        this.g = j4;
+        this.h = arrayList;
+        this.i = z;
+        this.j = j5;
+        this.k = j6;
+        this.l = pr5.q(arrayList2);
+        this.m = pr5.q(arrayList3);
+        this.n = pr5.w(new i13((byte) 25), arrayList4);
+        this.o = z2;
+        this.p = str2;
+        this.q = str3;
+        this.r = j7;
+        this.s = j8;
+        this.t = str4;
     }
 
     public final boolean equals(Object obj) {
         if (this == obj) {
             return true;
         }
-        if (obj != null && ak5.class == obj.getClass()) {
-            ak5 ak5Var = (ak5) obj;
-            if (TextUtils.equals(this.a, ak5Var.a) && TextUtils.equals(this.b, ak5Var.b) && this.c.equals(ak5Var.c)) {
-                return true;
-            }
+        if (!(obj instanceof ak5)) {
+            return false;
         }
-        return false;
+        ak5 ak5Var = (ak5) obj;
+        return this.d == ak5Var.d && this.e == ak5Var.e && this.f == ak5Var.f && this.g == ak5Var.g && this.i == ak5Var.i && this.j == ak5Var.j && this.k == ak5Var.k && this.o == ak5Var.o && this.r == ak5Var.r && this.s == ak5Var.s && this.a.equals(ak5Var.a) && Objects.equals(this.b, ak5Var.b) && Objects.equals(this.c, ak5Var.c) && this.h.equals(ak5Var.h) && Objects.equals(this.l, ak5Var.l) && Objects.equals(this.m, ak5Var.m) && Objects.equals(this.n, ak5Var.n) && Objects.equals(this.p, ak5Var.p) && Objects.equals(this.q, ak5Var.q) && Objects.equals(this.t, ak5Var.t);
     }
 
     public final int hashCode() {
-        String str = this.a;
-        int hashCode = (str != null ? str.hashCode() : 0) * 31;
-        String str2 = this.b;
-        return this.c.hashCode() + ((hashCode + (str2 != null ? str2.hashCode() : 0)) * 31);
-    }
-
-    public final String toString() {
-        String str = this.a;
-        return "HlsTrackMetadataEntry".concat(str != null ? b00.k(tn8.p(" [", str, ", "), this.b, "]") : "");
-    }
-
-    @Override // di7
-    public final void b(rv6 rv6Var) {
+        return Objects.hash(this.a, this.b, this.c, Long.valueOf(this.d), Long.valueOf(this.e), Long.valueOf(this.f), Long.valueOf(this.g), this.h, Boolean.valueOf(this.i), Long.valueOf(this.j), Long.valueOf(this.k), this.l, this.m, this.n, Boolean.valueOf(this.o), this.p, this.q, Long.valueOf(this.r), Long.valueOf(this.s), this.t);
     }
 }

@@ -1,81 +1,109 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
+import j$.time.LocalDate;
+import j$.time.Period;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class cx8 extends Drawable {
-    public final /* synthetic */ byte a;
-    public final ShapeDrawable b;
-    public final Rect c;
+public final class cx8 {
+    public final int a;
+    public boolean b;
+    public ex8 c;
+    public final boolean[] g;
+    public boolean i;
+    public final ArrayList d = new ArrayList();
+    public final ArrayList e = new ArrayList();
+    public final ArrayList f = new ArrayList();
+    public final ArrayList h = new ArrayList();
+    public final ArrayList j = new ArrayList();
 
-    public cx8(yja yjaVar) {
-        this.a = (byte) 1;
-        int M = hl.M(16.0f);
-        int M2 = hl.M(16.0f);
-        int i = xrb.d6;
-        trb trbVar = yjaVar.c;
-        this.b = xrb.c0(M, M2, xrb.v(xrb.v0(i, trbVar), xrb.p1(0.04f, xrb.v0(xrb.G6, trbVar))));
-        this.c = new Rect();
+    public cx8(int i, int i2) {
+        boolean[] zArr = new boolean[2];
+        this.g = zArr;
+        this.a = i2;
+        if (i2 <= 0) {
+            zArr[0] = true;
+        } else {
+            ArrayList arrayList = new ArrayList();
+            HashSet hashSet = new HashSet();
+            String valueOf = String.valueOf(i2);
+            for (int i3 = 0; i3 < valueOf.length(); i3++) {
+                int charAt = valueOf.charAt(i3) - '0';
+                if (charAt >= 0 && charAt <= 9) {
+                    arrayList.add(Integer.valueOf(charAt));
+                    hashSet.add(Integer.valueOf(charAt));
+                }
+            }
+            TLRPC.TL_inputStickerSetShortName tL_inputStickerSetShortName = new TLRPC.TL_inputStickerSetShortName();
+            String[] strArr = fx8.s;
+            tL_inputStickerSetShortName.short_name = "FestiveFontEmoji";
+            ov6.d0(i).m0(tL_inputStickerSetShortName, 0, false, false, new lq7((Object) this, (Object) hashSet, (Object) arrayList, (byte) 5));
+        }
+        String str = fx8.s[Utilities.b.nextInt(3)];
+        TLRPC.TL_inputStickerSetShortName tL_inputStickerSetShortName2 = new TLRPC.TL_inputStickerSetShortName();
+        tL_inputStickerSetShortName2.short_name = "EmojiAnimations";
+        ov6.d0(i).m0(tL_inputStickerSetShortName2, 0, false, false, new a65(this, str, (byte) 23));
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        byte b = this.a;
-        ShapeDrawable shapeDrawable = this.b;
-        Rect rect = this.c;
-        switch (b) {
-            case 0:
-                rect.set(getBounds());
-                rect.inset(hl.M(2.0f), hl.M(8.0f));
-                shapeDrawable.setBounds(rect);
-                shapeDrawable.draw(canvas);
-                break;
-            default:
-                rect.set(getBounds());
-                rect.inset(hl.M(2.0f), hl.M(8.0f));
-                shapeDrawable.setBounds(rect);
-                shapeDrawable.draw(canvas);
-                break;
+    public static cx8 c(int i, TLRPC.UserFull userFull, cx8 cx8Var) {
+        TL_account.TL_birthday tL_birthday;
+        if (!mb6.e(2) || !ak0.d(userFull)) {
+            if (cx8Var == null) {
+                return null;
+            }
+            cx8Var.b(false);
+            return null;
+        }
+        int years = (userFull == null || (tL_birthday = userFull.birthday) == null || (tL_birthday.flags & 1) == 0) ? 0 : Period.between(LocalDate.of(tL_birthday.year, tL_birthday.month, tL_birthday.day), LocalDate.now()).getYears();
+        if (cx8Var != null) {
+            if (cx8Var.a == years) {
+                return cx8Var;
+            }
+            cx8Var.b(false);
+        }
+        return new cx8(i, years);
+    }
+
+    public final void a() {
+        if (this.b || this.f.size() < this.e.size()) {
+            return;
+        }
+        boolean[] zArr = this.g;
+        int i = 0;
+        if (zArr[0] && zArr[1]) {
+            this.b = true;
+            ArrayList arrayList = this.h;
+            int size = arrayList.size();
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                ((Runnable) obj).run();
+            }
+            arrayList.clear();
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        byte b = this.a;
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        switch (this.a) {
-            case 0:
-                this.b.setAlpha(i);
-                break;
-            default:
-                this.b.setAlpha(i);
-                break;
+    public final void b(boolean z) {
+        if (!z && !this.j.isEmpty()) {
+            this.i = true;
+            return;
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        byte b = this.a;
-    }
-
-    private final void a(ColorFilter colorFilter) {
-    }
-
-    private final void b(ColorFilter colorFilter) {
-    }
-
-    public cx8(wja wjaVar) {
-        this.a = (byte) 0;
-        this.b = xrb.c0(hl.M(16.0f), hl.M(16.0f), 0);
-        this.c = new Rect();
+        this.h.clear();
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.e;
+            if (i >= arrayList.size()) {
+                arrayList.clear();
+                return;
+            } else {
+                ((ex8) arrayList.get(i)).K();
+                i++;
+            }
+        }
     }
 }

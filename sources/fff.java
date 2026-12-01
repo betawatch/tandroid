@@ -1,57 +1,51 @@
 // default package
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class fff {
-    public static String a(String str, Object... objArr) {
-        int length;
-        int indexOf;
-        StringBuilder sb = new StringBuilder(str.length() + (objArr.length << 4));
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            length = objArr.length;
-            if (i >= length || (indexOf = str.indexOf("%s", i2)) == -1) {
-                break;
-            }
-            sb.append((CharSequence) str, i2, indexOf);
-            sb.append(b(objArr[i]));
-            i2 = indexOf + 2;
-            i++;
-        }
-        sb.append((CharSequence) str, i2, str.length());
-        if (i < length) {
-            String str2 = " [";
-            while (i < objArr.length) {
-                sb.append(str2);
-                sb.append(b(objArr[i]));
-                i++;
-                str2 = ", ";
-            }
-            sb.append(']');
-        }
-        return sb.toString();
+public final class fff extends nhf {
+    public final transient int h;
+    public final transient int n;
+    public final /* synthetic */ nhf r;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fff(nhf nhfVar, int i, int i2) {
+        super((byte) 2);
+        this.r = nhfVar;
+        this.h = i;
+        this.n = i2;
     }
 
-    public static String b(Object obj) {
-        if (obj == null) {
-            return "null";
-        }
-        try {
-            return obj.toString();
-        } catch (Exception e) {
-            String name = obj.getClass().getName();
-            String hexString = Integer.toHexString(System.identityHashCode(obj));
-            String p = uv6.p(name, "@", hexString, new StringBuilder(name.length() + 1 + String.valueOf(hexString).length()));
-            Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(p), (Throwable) e);
-            String name2 = e.getClass().getName();
-            StringBuilder sb = new StringBuilder(p.length() + 8 + name2.length() + 1);
-            uv6.v(sb, "<", p, " threw ", name2);
-            sb.append(">");
-            return sb.toString();
-        }
+    @Override // java.util.List
+    public final Object get(int i) {
+        dcf.a(i, this.n);
+        return this.r.get(i + this.h);
+    }
+
+    @Override // ijd
+    public final int i() {
+        return this.r.j() + this.h + this.n;
+    }
+
+    @Override // ijd
+    public final int j() {
+        return this.r.j() + this.h;
+    }
+
+    @Override // ijd
+    public final Object[] k() {
+        return this.r.k();
+    }
+
+    @Override // nhf, java.util.List
+    /* renamed from: l */
+    public final nhf subList(int i, int i2) {
+        dcf.b(i, i2, this.n);
+        int i3 = this.h;
+        return this.r.subList(i + i3, i2 + i3);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.n;
     }
 }

@@ -1,71 +1,9 @@
 // default package
 
-import android.graphics.Typeface;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class wb6 {
-    public int a;
-    public long b;
-    public int c;
-    public long d;
-    public int e;
-    public ArrayList f;
-
-    public final float a() {
-        int currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime();
-        ArrayList arrayList = this.f;
-        int size = arrayList.size();
-        int i = currentTime;
-        int i2 = 0;
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj = arrayList.get(i3);
-            i3++;
-            vb6 vb6Var = (vb6) obj;
-            if (vb6Var.g > 0) {
-                i = Math.min(i, vb6Var.d);
-                i2 = Math.max(i2, gi5.b(this.a, (int) vb6Var.g, 0) + vb6Var.d);
-            }
-        }
-        Typeface typeface = hl.a;
-        return (currentTime - i2) / (i - i2);
-    }
-
-    public final int b() {
-        int currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime();
-        ArrayList arrayList = this.f;
-        int size = arrayList.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            vb6 vb6Var = (vb6) obj;
-            long j = vb6Var.g;
-            if (j > 0 && currentTime - vb6Var.d <= gi5.b(this.a, (int) j, 0)) {
-                i += (int) vb6Var.g;
-            }
-        }
-        this.d = Math.max(this.d, i);
-        return i;
-    }
-
-    public final void c() {
-        int currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime();
-        ArrayList arrayList = this.f;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            vb6 vb6Var = (vb6) obj;
-            if (vb6Var.g > 0) {
-                currentTime = Math.min(currentTime, vb6Var.d);
-            }
-        }
-        this.c = currentTime;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class wb6 implements un3 {
+    @Override // un3
+    public final void a(boolean z) {
     }
 }

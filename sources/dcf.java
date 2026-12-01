@@ -1,43 +1,38 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class dcf {
-    public final String a;
-    public final String b;
-    public final boolean c;
-
-    public dcf(String str, String str2, boolean z) {
-        r0f.f(str);
-        this.a = str;
-        r0f.f(str2);
-        this.b = str2;
-        this.c = z;
+public abstract class dcf {
+    public static void a(int i, int i2) {
+        String a;
+        if (i < 0 || i >= i2) {
+            if (i < 0) {
+                a = lcf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+            } else {
+                if (i2 < 0) {
+                    ue6.j(mm9.j(i2, "negative size: "));
+                    return;
+                }
+                a = lcf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+            }
+            throw new IndexOutOfBoundsException(a);
+        }
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public static void b(int i, int i2, int i3) {
+        if (i < 0 || i2 < i || i2 > i3) {
+            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? c(i, i3, "start index") : (i2 < 0 || i2 > i3) ? c(i2, i3, "end index") : lcf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
         }
-        if (!(obj instanceof dcf)) {
-            return false;
-        }
-        dcf dcfVar = (dcf) obj;
-        return nze.a(this.a, dcfVar.a) && nze.a(this.b, dcfVar.b) && nze.a(null, null) && this.c == dcfVar.c;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, 4225, Boolean.valueOf(this.c)});
-    }
-
-    public final String toString() {
-        String str = this.a;
-        if (str != null) {
-            return str;
+    public static String c(int i, int i2, String str) {
+        if (i < 0) {
+            return lcf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
         }
-        r0f.h(null);
-        throw null;
+        if (i2 >= 0) {
+            return lcf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        }
+        ue6.j(mm9.j(i2, "negative size: "));
+        return null;
     }
 }

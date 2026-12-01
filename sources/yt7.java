@@ -1,53 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class yt7 {
-    public final Object a;
-    public int b;
-    public final /* synthetic */ zt7 c;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-    public yt7(zt7 zt7Var, int i) {
-        this.c = zt7Var;
-        this.a = zt7Var.a[i];
-        this.b = i;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class yt7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zt7 b;
+    public final /* synthetic */ String c;
+
+    public /* synthetic */ yt7(zt7 zt7Var, String str, byte b) {
+        this.a = b;
+        this.b = zt7Var;
+        this.c = str;
     }
 
-    public final int a() {
-        int i = this.b;
-        Object obj = this.a;
-        zt7 zt7Var = this.c;
-        if (i == -1 || i >= zt7Var.c || !mze.a(obj, zt7Var.a[i])) {
-            this.b = zt7Var.c(obj);
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                zt7 zt7Var = this.b;
+                String str = this.c;
+                zt7Var.getClass();
+                gl.d3(new yt7(zt7Var, str, r1));
+                break;
+            default:
+                zt7 zt7Var2 = this.b;
+                String str2 = this.c;
+                l0a l0aVar = zt7Var2.h;
+                int i = zt7Var2.n.s;
+                l0aVar.g(str2, true, (i == 1 || i == 3) ? (byte) 0 : (byte) 1, true, false, 0L, false, 0, 0);
+                Utilities.g.c(new zg7(zt7Var2, str2, new ArrayList(zt7Var2.n.x), (byte) 16));
+                break;
         }
-        int i2 = this.b;
-        if (i2 == -1) {
-            return 0;
-        }
-        return zt7Var.b[i2];
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof yt7) {
-            yt7 yt7Var = (yt7) obj;
-            if (a() == yt7Var.a() && mze.a(this.a, yt7Var.a)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        Object obj = this.a;
-        return (obj == null ? 0 : obj.hashCode()) ^ a();
-    }
-
-    public final String toString() {
-        String valueOf = String.valueOf(this.a);
-        int a = a();
-        if (a == 1) {
-            return valueOf;
-        }
-        return valueOf + " x " + a;
     }
 }

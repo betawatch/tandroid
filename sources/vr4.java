@@ -1,33 +1,30 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.text.TextUtils;
+import org.telegram.messenger.voip.GroupCallMessage;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class vr4 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wr4 b;
+public final class vr4 implements bg3 {
+    public final b6 a;
+    public final wc5 b;
 
-    public /* synthetic */ vr4(wr4 wr4Var, byte b) {
-        this.a = b;
-        this.b = wr4Var;
+    public vr4(b6 b6Var, GroupCallMessage groupCallMessage) {
+        wc5 wc5Var = new wc5(b6Var.getContext());
+        this.b = wc5Var;
+        wc5Var.setBackgroundColor(yn2.o(-16777216, 34));
+        rua ruaVar = wc5Var.w;
+        ruaVar.setMaxLines(1);
+        ruaVar.setSingleLine(true);
+        ruaVar.setEllipsize(TextUtils.TruncateAt.END);
+        wc5Var.set(groupCallMessage);
+        wc5Var.setAlpha(0.0f);
+        this.a = b6Var;
+        b6Var.addView(wc5Var);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        wr4 wr4Var = this.b;
-        switch (b) {
-            case 0:
-                lq7.f(wr4Var.r.a).j(wr4Var.f);
-                wr4Var.requestLayout();
-                break;
-            default:
-                wr4Var.d = null;
-                wr4Var.a = null;
-                wr4Var.b = false;
-                break;
-        }
+    @Override // bg3
+    public final void a() {
+        this.a.removeView(this.b);
     }
 }

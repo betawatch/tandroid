@@ -2,70 +2,109 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
 import android.view.View;
 import android.widget.FrameLayout;
-import org.telegram.messenger.Utilities;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class cp2 extends FrameLayout {
-    public final mm a;
-    public float b;
-    private final Path c;
-    public final /* synthetic */ hp2 d;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class cp2 extends FrameLayout implements vsb {
+    public final ysb a;
+    public final ne0 b;
+    public final TextView c;
+    public final TextView d;
+    public final ImageView e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cp2(hp2 hp2Var, Context context) {
+    public cp2(Context context, ysb ysbVar) {
         super(context);
-        this.d = hp2Var;
-        this.a = new mm(250L, this, v43.h);
-        this.c = new Path();
+        this.a = ysbVar;
+        ne0 ne0Var = new ne0(context);
+        this.b = ne0Var;
+        ne0Var.setRoundRadius(gl.M(7.3125f));
+        addView(ne0Var, uxe.d(26, 26.0f, 19, 16.0f, 0.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        linearLayout.setGravity(16);
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setTextSize(1, 16.0f);
+        textView.setSingleLine(true);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        linearLayout.addView(textView, uxe.o(-1, -2));
+        TextView textView2 = new TextView(context);
+        this.d = textView2;
+        textView2.setTextSize(1, 13.0f);
+        textView2.setSingleLine(true);
+        textView2.setEllipsize(truncateAt);
+        linearLayout.addView(textView2, uxe.k(0.0f, 2.0f, 0.0f, 0.0f, -1, -2));
+        addView(linearLayout, uxe.d(-1, -2.0f, 19, 58.0f, 0.0f, 48.0f, 1.0f));
+        ImageView imageView = new ImageView(context);
+        this.e = imageView;
+        imageView.setImageResource(R.drawable.msg_inputarrow);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        addView(imageView, uxe.d(24, 24.0f, 21, 0.0f, 0.0f, 11.0f, 0.0f));
+        updateColors();
+    }
+
+    public final void a(int i, TLRPC.Chat chat) {
+        if (chat == null) {
+            return;
+        }
+        TLRPC.ChatFull N0 = fg7.s1(i).N0(chat.id);
+        setTitle(bh3.t(chat));
+        setSubtitle(ve6.G(N0 != null ? N0.linked_peers.size() : 0, "CommunityWithChats", new Object[0]));
+        this.b.g(chat, new bc0(chat));
+    }
+
+    @Override // vsb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(ctb.z6));
+        hashSet.add(Integer.valueOf(ctb.G6));
     }
 
     @Override // android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
-        hp2 hp2Var = this.d;
-        View[] viewPages = hp2Var.n1.getViewPages();
-        this.b = 0.0f;
-        for (View view : viewPages) {
-            if (view != null) {
-                fp2 fp2Var = (fp2) view;
-                this.b = (fp2Var.b() * Utilities.i(1.0f - Math.abs(fp2Var.getTranslationX() / fp2Var.getMeasuredWidth()), 1.0f, 0.0f)) + this.b;
-                if (fp2Var.getVisibility() == 0) {
-                    fp2Var.c();
-                }
-            }
-        }
-        float e = this.a.e(false, this.b <= ((float) hl.m) ? 1.0f : 0.0f);
-        float max = (Math.max(hl.m, this.b) - (hl.m * e)) - (hl.M(10.0f) * Math.max(hp2Var.l1.e, hp2Var.m1.e));
-        this.b = max;
-        RectF rectF = hl.P;
-        rectF.set(hp2Var.u0, max, getWidth() - hp2Var.u0, hl.M(8.0f) + getHeight());
-        float V1 = hl.V1(e, hl.M(14.0f), 0);
-        canvas.drawRoundRect(rectF, V1, V1, hp2Var.J1);
-        canvas.save();
-        this.c.rewind();
-        this.c.addRoundRect(rectF, V1, V1, Path.Direction.CW);
-        canvas.clipPath(this.c);
+        Drawable drawable = ctb.R0;
+        ne0 ne0Var = this.b;
+        js3.a(canvas, drawable, (ne0Var.getWidth() / 2.0f) + ne0Var.getLeft(), (ne0Var.getHeight() / 2.0f) + ne0Var.getTop(), ne0Var.getHeight());
         super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() != 0 || motionEvent.getY() >= this.b) {
-            return super.dispatchTouchEvent(motionEvent);
+        ysb ysbVar = this.a;
+        Paint e = ysbVar != null ? ysbVar.e("paintDivider") : null;
+        if (e == null) {
+            e = ctb.j0;
         }
-        this.d.dismiss();
-        return true;
+        canvas.drawLine(gl.M(58.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, e);
     }
 
     @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_30));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(56.0f), TLObject.FLAG_30));
+    }
+
+    public void setSubtitle(CharSequence charSequence) {
+        this.d.setText(charSequence);
+    }
+
+    public void setTitle(CharSequence charSequence) {
+        this.c.setText(charSequence);
+    }
+
+    @Override // vsb
+    public final void updateColors() {
+        int i = ctb.z6;
+        ysb ysbVar = this.a;
+        this.e.setColorFilter(ctb.v0(i, ysbVar));
+        this.c.setTextColor(ctb.v0(ctb.G6, ysbVar));
+        this.d.setTextColor(ctb.v0(i, ysbVar));
     }
 }

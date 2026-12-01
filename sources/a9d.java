@@ -1,6 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import android.content.Context;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public interface a9d extends b9d {
+public final class a9d {
+    public static final a9d b;
+    public b43 a;
+
+    static {
+        a9d a9dVar = new a9d();
+        a9dVar.a = null;
+        b = a9dVar;
+    }
+
+    public static b43 a(Context context) {
+        b43 b43Var;
+        a9d a9dVar = b;
+        synchronized (a9dVar) {
+            b43Var = a9dVar.a;
+            if (b43Var == null) {
+                if (context.getApplicationContext() != null) {
+                    context = context.getApplicationContext();
+                }
+                b43Var = new b43(context, (byte) 1);
+                a9dVar.a = b43Var;
+            }
+        }
+        return b43Var;
+    }
 }

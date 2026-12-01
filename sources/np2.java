@@ -1,114 +1,119 @@
 // default package
 
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_communities;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class np2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ Object d;
+public final class np2 extends LinearLayout implements vsb {
+    public final ysb a;
+    public final x87 b;
+    public final FrameLayout c;
+    public final ImageView d;
+    public final TextView e;
+    public final TextView f;
+    public final boolean h;
+    public boolean n;
 
-    public /* synthetic */ np2(hq7 hq7Var, boolean z, long j, byte b) {
-        this.a = b;
-        this.d = hq7Var;
-        this.b = z;
-        this.c = j;
+    public np2(ysb ysbVar, Context context, boolean z) {
+        super(context);
+        this.a = ysbVar;
+        this.h = z;
+        setOrientation(0);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.c = frameLayout;
+        x87 x87Var = new x87((byte) 1);
+        this.b = x87Var;
+        frameLayout.setBackground(x87Var);
+        ImageView imageView = new ImageView(context);
+        this.d = imageView;
+        imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        frameLayout.addView(imageView, uxe.e(24, 24, 17));
+        LinearLayout i = mm9.i(context, 1);
+        TextView textView = new TextView(context);
+        this.e = textView;
+        textView.setTextSize(1, 16.0f);
+        TextView m = yo8.m(i, textView, uxe.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2), context);
+        this.f = m;
+        m.setGravity(17);
+        m.setMinWidth(gl.M(20.66f));
+        m.setPadding(gl.M(6.33f), 0, gl.M(6.33f), 0);
+        m.setTextSize(1, 16.0f);
+        if (ve6.a0) {
+            addView(m, uxe.j(13.33f, 0.0f));
+            addView(i, uxe.q(0, -2, 1.0f, 23, 20, 0, z ? 12 : 16, 0));
+            addView(frameLayout, uxe.t(28, 28, 21, 0, 0, z ? 9 : 14, 0));
+        } else {
+            addView(frameLayout, uxe.t(28, 28, 19, z ? 9 : 14, 0, 0, 0));
+            addView(i, uxe.q(0, -2, 1.0f, 23, z ? 12 : 16, 0, 20, 0));
+            addView(m, uxe.j(0.0f, 13.33f));
+        }
+        updateColors();
+        setUnreadMode(true);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 2;
-        byte b3 = 0;
-        boolean z = this.b;
-        long j = this.c;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                pp2 pp2Var = (pp2) obj;
-                pp2Var.i = null;
-                pp2Var.g.l(j);
-                for (int size = pp2Var.j.size() - 1; size >= 0; size--) {
-                    if (ig3.n(((TL_communities.CommunityPeerRequest) pp2Var.j.get(size)).peer) == j) {
-                        pp2Var.j.remove(size);
-                    }
-                }
-                pp2Var.a();
-                op2 op2Var = pp2Var.h;
-                if (op2Var != null) {
-                    op2Var.V();
-                }
-                ef7 s1 = ef7.s1(pp2Var.d);
-                long j2 = pp2Var.e;
-                mp2 mp2Var = new mp2(pp2Var, b2);
-                TL_communities.TL_communities_togglePeerLinkRequestApproval tL_communities_togglePeerLinkRequestApproval = new TL_communities.TL_communities_togglePeerLinkRequestApproval();
-                tL_communities_togglePeerLinkRequestApproval.community = s1.h1(j2);
-                tL_communities_togglePeerLinkRequestApproval.peer = s1.j1(j);
-                tL_communities_togglePeerLinkRequestApproval.reject = !z;
-                s1.getConnectionsManager().sendRequestTyped(tL_communities_togglePeerLinkRequestApproval, new ic(b3), new ax4((Object) s1, j2, (Object) mp2Var, (byte) 3));
-                break;
-            case 1:
-                HashSet hashSet = ((ls7) obj).y;
-                if (z) {
-                    hashSet.add(Long.valueOf(j));
-                    break;
-                } else {
-                    hashSet.remove(Long.valueOf(j));
-                    break;
-                }
-            case 2:
-                y3b y3bVar = (y3b) obj;
-                y3bVar.z1 = j;
-                y3bVar.y1 = j;
-                if (z) {
-                    vb6 vb6Var = y3bVar.A1;
-                    vb6Var.c = j;
-                    y3bVar.B1.set(vb6Var);
-                }
-                y3bVar.I0();
-                y3bVar.D1.a(true, true);
-                x3b x3bVar = y3bVar.x1;
-                if (x3bVar != null) {
-                    x3bVar.setMyPrivacy(y3bVar.y1);
-                    break;
-                }
-                break;
-            case 3:
-                pdb pdbVar = (pdb) obj;
-                udb udbVar = pdbVar.a0;
-                if (z) {
-                    int i = udb.X1;
-                    ef7.s1(udbVar.a).c3(Long.valueOf(j), new oz3(pdbVar, j, b2), lq7.d3);
-                    break;
-                } else {
-                    int i2 = udb.X1;
-                    ef7.s1(udbVar.a).e3(0, j, true);
-                    break;
-                }
-            default:
-                p2c p2cVar = (p2c) obj;
-                p2cVar.getUserConfig().j().edit().remove("topics_end_reached_" + j).apply();
-                p2cVar.a.l(j);
-                p2cVar.b.l(j);
-                p2cVar.d.delete(j);
-                p2cVar.s.l(j);
-                TLRPC.Chat M0 = p2cVar.getMessagesController().M0(Long.valueOf(j));
-                if (M0 != null && (M0.forum || M0.monoforum)) {
-                    p2cVar.n(0, j, z);
-                }
-                p2cVar.y(j, true);
-                break;
+    public final void a(int i, int i2, int i3, CharSequence charSequence, CharSequence charSequence2, boolean z) {
+        this.c.setVisibility(i3 != 0 ? 0 : 8);
+        this.e.setTranslationX(i3 == 0 ? gl.M(2.0f) : 0.0f);
+        this.b.b(i, i2);
+        this.d.setImageResource(i3);
+        setTitle(charSequence);
+        setValue(charSequence2);
+        setUnreadMode(z);
+    }
+
+    @Override // vsb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(ctb.G6));
+        hashSet.add(Integer.valueOf(ctb.U8));
+    }
+
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(this.h ? 44.0f : 50.0f), TLObject.FLAG_30));
+    }
+
+    public void setTitle(CharSequence charSequence) {
+        this.e.setText(charSequence);
+    }
+
+    public void setUnreadMode(boolean z) {
+        if (this.n != z) {
+            this.n = z;
+            float f = z ? 13.0f : 16.0f;
+            TextView textView = this.f;
+            textView.setTextSize(1, f);
+            textView.setTypeface(z ? gl.o() : null);
+            int i = z ? ctb.W8 : ctb.n6;
+            ysb ysbVar = this.a;
+            aub.X(textView, i, ysbVar);
+            textView.setBackground(z ? ctb.b0(gl.M(10.33f), ctb.v0(ctb.U8, ysbVar)) : null);
         }
     }
 
-    public /* synthetic */ np2(Object obj, long j, boolean z, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.c = j;
-        this.b = z;
+    public void setValue(CharSequence charSequence) {
+        int i = !TextUtils.isEmpty(charSequence) ? 0 : 8;
+        TextView textView = this.f;
+        textView.setVisibility(i);
+        textView.setText(charSequence);
+    }
+
+    @Override // vsb
+    public final void updateColors() {
+        int i = ctb.G6;
+        ysb ysbVar = this.a;
+        this.e.setTextColor(ctb.v0(i, ysbVar));
+        int v0 = ctb.v0(this.n ? ctb.W8 : ctb.n6, ysbVar);
+        TextView textView = this.f;
+        textView.setTextColor(v0);
+        textView.setBackground(this.n ? ctb.b0(gl.M(10.33f), ctb.v0(ctb.U8, ysbVar)) : null);
+        this.b.b = ysbVar != null ? ysbVar.b() : ctb.I.o();
     }
 }

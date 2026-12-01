@@ -1,40 +1,22 @@
 // default package
 
-import android.os.Bundle;
-import android.os.ResultReceiver;
-import org.telegram.tgnet.ConnectionsManager;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class w23 {
-    public static g13 a(String str, String str2) {
-        return xt5.a(str, "CREATE_CANCELED") ? new e13(str2) : xt5.a(str, "CREATE_INTERRUPTED") ? new i13(str2) : new f13(str2, (byte) 2);
-    }
+public final class w23 extends z13 {
+    public static final /* synthetic */ int b = 0;
+    public static final /* synthetic */ int c = 0;
 
-    public static qw4 b(String str, String str2) {
-        if (str != null) {
-            int hashCode = str.hashCode();
-            if (hashCode != -1567968963) {
-                if (hashCode != -154594663) {
-                    if (hashCode == 1996705159 && str.equals("GET_NO_CREDENTIALS")) {
-                        return new qp7(str2);
-                    }
-                } else if (str.equals("GET_INTERRUPTED")) {
-                    return new rw4(str2);
-                }
-            } else if (str.equals("GET_CANCELED_TAG")) {
-                return new nw4(str2);
-            }
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public w23(i1 i1Var, String str) {
+        super(str, r2);
+        String concat = "androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/".concat(i1Var.a);
+        if (concat.length() > 0) {
+            return;
         }
-        return new pw4(str2, (byte) 2);
-    }
-
-    public static void c(ResultReceiver resultReceiver, String str, String str2) {
-        resultReceiver.getClass();
-        Bundle bundle = new Bundle();
-        bundle.putBoolean("FAILURE_RESPONSE", true);
-        bundle.putString("EXCEPTION_TYPE", str);
-        bundle.putString("EXCEPTION_MESSAGE", str2);
-        resultReceiver.send(ConnectionsManager.DEFAULT_DATACENTER_ID, bundle);
+        ue6.j("type must not be empty");
+        throw null;
     }
 }

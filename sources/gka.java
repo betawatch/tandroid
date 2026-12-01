@@ -1,39 +1,33 @@
 // default package
 
-import android.graphics.Rect;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class gka extends db9 {
-    public final /* synthetic */ aka a;
+public final /* synthetic */ class gka implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zma b;
+    public final /* synthetic */ int c;
 
-    public gka(aka akaVar) {
-        this.a = akaVar;
+    public /* synthetic */ gka(zma zmaVar, int i, byte b) {
+        this.a = b;
+        this.b = zmaVar;
+        this.c = i;
     }
 
-    @Override // db9
-    public final void d(Rect rect, View view, RecyclerView recyclerView, rb9 rb9Var) {
-        if (!(view instanceof cna)) {
-            rect.left = 0;
-            rect.top = 0;
-            rect.bottom = 0;
-            rect.right = 0;
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        zma zmaVar = this.b;
+        switch (b) {
+            case 0:
+                zmaVar.h.scrollBy(0, i);
+                break;
+            case 1:
+                zmaVar.h.scrollBy(0, i);
+                break;
+            default:
+                zmaVar.h.scrollBy(0, i);
+                break;
         }
-        cna cnaVar = (cna) view;
-        aka akaVar = this.a;
-        akaVar.n.getClass();
-        int S = RecyclerView.S(cnaVar);
-        int i = akaVar.r.J;
-        cnaVar.b0 = S < i;
-        int i2 = S % i;
-        cnaVar.W = i2 == 0;
-        cnaVar.a0 = i2 == i - 1;
-        rect.left = 0;
-        rect.top = 0;
-        rect.bottom = 0;
-        rect.right = 0;
     }
 }

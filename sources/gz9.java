@@ -1,53 +1,80 @@
 // default package
 
+import java.io.Serializable;
 import java.util.ArrayList;
-import java.util.Collections;
+import java.util.Date;
 import java.util.HashMap;
-import org.telegram.SQLite.SQLiteCursor;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class gz9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jz9 b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class gz9 extends i33 {
+    public long b;
+    public long[] c;
+    public long[] d;
 
-    public /* synthetic */ gz9(jz9 jz9Var, byte b) {
-        this.a = b;
-        this.b = jz9Var;
+    public static Serializable h(int i, m28 m28Var) {
+        if (i == 0) {
+            return Double.valueOf(Double.longBitsToDouble(m28Var.u()));
+        }
+        if (i == 1) {
+            return Boolean.valueOf(m28Var.A() == 1);
+        }
+        if (i == 2) {
+            return j(m28Var);
+        }
+        if (i != 3) {
+            if (i == 8) {
+                return i(m28Var);
+            }
+            if (i != 10) {
+                if (i != 11) {
+                    return null;
+                }
+                Date date = new Date((long) Double.longBitsToDouble(m28Var.u()));
+                m28Var.O(2);
+                return date;
+            }
+            int E = m28Var.E();
+            ArrayList arrayList = new ArrayList(E);
+            for (int i2 = 0; i2 < E; i2++) {
+                Serializable h = h(m28Var.A(), m28Var);
+                if (h != null) {
+                    arrayList.add(h);
+                }
+            }
+            return arrayList;
+        }
+        HashMap hashMap = new HashMap();
+        while (true) {
+            String j = j(m28Var);
+            int A = m28Var.A();
+            if (A == 9) {
+                return hashMap;
+            }
+            Serializable h2 = h(A, m28Var);
+            if (h2 != null) {
+                hashMap.put(j, h2);
+            }
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        jz9 jz9Var = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    SQLiteCursor queryFinalized = uh7.a0(jz9Var.m).b.queryFinalized("SELECT id, date FROM hashtag_recent_v2 WHERE 1", new Object[0]);
-                    ArrayList arrayList = new ArrayList();
-                    HashMap hashMap = new HashMap();
-                    while (queryFinalized.next()) {
-                        hz9 hz9Var = new hz9();
-                        hz9Var.a = queryFinalized.stringValue(0);
-                        hz9Var.b = queryFinalized.intValue(1);
-                        arrayList.add(hz9Var);
-                        hashMap.put(hz9Var.a, hz9Var);
-                    }
-                    queryFinalized.dispose();
-                    Collections.sort(arrayList, new xo7((byte) 20));
-                    hl.d3(new oq9((Object) jz9Var, (Object) arrayList, (Object) hashMap, (byte) 8));
-                    break;
-                } catch (Exception e) {
-                    ed4.g(e, true);
-                    return;
-                }
-            default:
-                try {
-                    uh7.a0(jz9Var.m).b.executeFast("DELETE FROM hashtag_recent_v2 WHERE 1").stepThis().dispose();
-                    break;
-                } catch (Exception e2) {
-                    ed4.g(e2, true);
-                }
+    public static HashMap i(m28 m28Var) {
+        int E = m28Var.E();
+        HashMap hashMap = new HashMap(E);
+        for (int i = 0; i < E; i++) {
+            String j = j(m28Var);
+            Serializable h = h(m28Var.A(), m28Var);
+            if (h != null) {
+                hashMap.put(j, h);
+            }
         }
+        return hashMap;
+    }
+
+    public static String j(m28 m28Var) {
+        int H = m28Var.H();
+        int i = m28Var.b;
+        m28Var.O(H);
+        return new String(m28Var.a, i, H);
     }
 }

@@ -1,19 +1,55 @@
 // default package
 
-import java.io.IOException;
+import java.util.List;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public interface e27 {
-    void O(int i, a27 a27Var, rc6 rc6Var, pv6 pv6Var, int i2);
+public final /* synthetic */ class e27 implements q27, r27 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ w27 b;
+    public final /* synthetic */ int c;
 
-    void j(int i, a27 a27Var, pv6 pv6Var);
+    public /* synthetic */ e27(w27 w27Var, int i, byte b) {
+        this.a = b;
+        this.b = w27Var;
+        this.c = i;
+    }
 
-    void k(int i, a27 a27Var, pv6 pv6Var);
+    @Override // r27
+    public final void b(cl8 cl8Var, b07 b07Var, List list) {
+        byte b = this.a;
+        int i = this.c;
+        w27 w27Var = this.b;
+        switch (b) {
+            case 1:
+                cl8Var.Z(w27Var.f(b07Var, cl8Var, i), list);
+                break;
+            case 2:
+                if (list.size() != 1) {
+                    cl8Var.r0(list, w27Var.f(b07Var, cl8Var, i), w27Var.f(b07Var, cl8Var, i + 1));
+                    break;
+                } else {
+                    cl8Var.A0(w27Var.f(b07Var, cl8Var, i), (jw6) list.get(0));
+                    break;
+                }
+            default:
+                cl8Var.Z(w27Var.f(b07Var, cl8Var, i), list);
+                break;
+        }
+    }
 
-    void s(int i, a27 a27Var, rc6 rc6Var, pv6 pv6Var);
-
-    void u(int i, a27 a27Var, rc6 rc6Var, pv6 pv6Var);
-
-    void w(int i, a27 a27Var, rc6 rc6Var, pv6 pv6Var, IOException iOException, boolean z);
+    @Override // q27
+    public final void f(cl8 cl8Var, b07 b07Var) {
+        byte b = this.a;
+        int i = this.c;
+        w27 w27Var = this.b;
+        switch (b) {
+            case 0:
+                cl8Var.W(w27Var.f(b07Var, cl8Var, i));
+                break;
+            default:
+                cl8Var.O(w27Var.f(b07Var, cl8Var, i));
+                break;
+        }
+    }
 }

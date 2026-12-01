@@ -1,319 +1,60 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextUtils;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.concurrent.atomic.AtomicReference;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class x67 implements el7 {
-    public float E;
-    public a77 F;
-    public int G;
-    public w41 H;
-    public boolean I;
-    public boolean J;
-    public boolean K;
-    public String L;
-    public mob M;
-    public int N;
-    public boolean O;
-    public int P;
-    public Drawable Q;
-    public mob R;
-    public int S;
-    public hf0 T;
-    public Paint U;
-    public boolean V;
-    public Paint W;
-    public boolean a;
-    public boolean b;
-    public int c;
-    public StaticLayout e;
-    public int f;
-    public int h;
-    public int n;
-    public int r;
-    public int s;
-    public int w;
-    public byte x;
-    public final AtomicReference d = new AtomicReference();
-    public final ArrayList y = new ArrayList();
-
-    public static String b(String str) {
-        if (str == null) {
-            return null;
-        }
-        String replaceAll = str.toLowerCase().replaceAll("\\W|lang$", "");
-        replaceAll.getClass();
-        switch (replaceAll) {
-            case "actionscript":
-                return "ActionScript";
-            case "aspnet":
-                return "ASP.NET";
-            case "bbcode":
-                return "BBCode";
-            case "csharp":
-            case "cs":
-                return "C#";
-            case "fsharp":
-                return "F#";
-            case "matlab":
-            case "r":
-            case "tl":
-            case "asm":
-            case "css":
-            case "csv":
-            case "ini":
-            case "jsx":
-            case "php":
-            case "qml":
-            case "sql":
-            case "tsx":
-            case "xml":
-            case "yml":
-            case "glsl":
-            case "hlsl":
-            case "html":
-            case "http":
-            case "json":
-            case "less":
-            case "nasm":
-            case "sass":
-            case "scss":
-            case "wasm":
-            case "yaml":
-            case "cobol":
-            case "json5":
-            case "jsonp":
-                return str.toUpperCase();
-            case "python":
-            case "py":
-                return "Python";
-            case "typescript":
-            case "ts":
-                return "TypeScript";
-            case "js":
-            case "javascript":
-                return "JavaScript";
-            case "md":
-            case "markdown":
-                return "Markdown";
-            case "rb":
-            case "ruby":
-                return "Ruby";
-            case "cpp":
-                return "C++";
-            case "tlb":
-            case "tl-b":
-                return "TL-B";
-            case "func":
-                return "FunC";
-            case "objc":
-            case "objectivec":
-                return "Objective-C";
-            case "vbnet":
-                return "VB.NET";
-            case "autohotkey":
-                return "AutoHotKey";
-            case "visual-basic":
-                return "Visual Basic";
-            case "gdscript":
-                return "GDScript";
-            default:
-                return str.substring(0, 1).toUpperCase() + str.substring(1).toLowerCase();
-        }
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public abstract class x67 {
+    public static void a(TLRPC.Message message, TLRPC.TL_message tL_message) {
+        tL_message.voiceTranscription = message.voiceTranscription;
+        tL_message.voiceTranscriptionOpen = message.voiceTranscriptionOpen;
+        tL_message.voiceTranscriptionFinal = message.voiceTranscriptionFinal;
+        tL_message.voiceTranscriptionForce = message.voiceTranscriptionForce;
+        tL_message.voiceTranscriptionRated = message.voiceTranscriptionRated;
+        tL_message.voiceTranscriptionId = message.voiceTranscriptionId;
+        tL_message.voiceTranscriptionLocal = message.voiceTranscriptionLocal;
+        tL_message.voiceTranscriptionWords = message.voiceTranscriptionWords;
+        tL_message.premiumEffectWasPlayed = message.premiumEffectWasPlayed;
+        tL_message.originalLanguage = message.originalLanguage;
+        tL_message.translatedToLanguage = message.translatedToLanguage;
+        tL_message.translatedPoll = message.translatedPoll;
+        tL_message.translatedText = message.translatedText;
+        tL_message.translatedRichMessage = message.translatedRichMessage;
+        tL_message.errorAllowedPriceStars = message.errorAllowedPriceStars;
+        tL_message.errorNewPriceStars = message.errorNewPriceStars;
+        tL_message.translatedVoiceTranscription = message.translatedVoiceTranscription;
+        tL_message.summarizedOpen = message.summarizedOpen;
+        tL_message.summaryText = message.summaryText;
+        tL_message.translatedSummaryText = message.translatedSummaryText;
+        tL_message.translatedSummaryLanguage = message.translatedSummaryLanguage;
     }
 
-    @Override // el7
-    public final Layout a() {
-        return this.e;
-    }
-
-    public final int c() {
-        return hl.M(this.V ? 28.0f : 15.0f);
-    }
-
-    public final float d(mc2 mc2Var) {
-        boolean h;
-        if (mc2Var.f3) {
-            HashSet hashSet = mc2Var.e3;
-            h = true;
-            if (hashSet != null && hashSet.contains(Integer.valueOf(this.c))) {
-                h = false;
-            }
-        } else {
-            h = h();
-        }
-        return hl.S1(h ? 1.0f : 0.0f, h() ? 1.0f : 0.0f, mc2Var.L1);
-    }
-
-    @Override // el7
-    public final boolean e() {
-        return false;
-    }
-
-    @Override // el7
-    public final View f() {
-        return null;
-    }
-
-    @Override // el7
-    public final String g() {
-        return null;
-    }
-
-    public final boolean h() {
-        HashSet hashSet;
-        a77 a77Var = this.F;
-        return a77Var == null || (hashSet = a77Var.K0) == null || !hashSet.contains(Integer.valueOf(this.c));
-    }
-
-    public final int i() {
-        return hl.M(this.M != null ? 32.0f : 12.0f);
-    }
-
-    public final int j() {
-        StaticLayout staticLayout;
-        return (this.M != null || (staticLayout = this.e) == null || staticLayout.getLineCount() == 0) ? hl.M(8.0f) + (-i()) : Math.round(((this.e.getLineBottom(0) + this.e.getLineTop(0)) / 2.0f) - (hl.M(18.0f) / 2.0f));
-    }
-
-    public final void k(Canvas canvas, float f, int i, int i2, boolean z, float f2) {
-        Canvas canvas2;
-        int i3;
-        float f3;
-        Paint paint = this.W;
-        if (paint == null) {
-            paint = new Paint(1);
-            this.W = paint;
-        }
-        paint.setColor(xrb.p1(f2, i));
-        RectF rectF = hl.P;
-        rectF.set(0.0f, -i(), f, hl.M(12.0f) + this.w);
-        canvas.drawRoundRect(rectF, hl.M(12.0f), hl.M(12.0f), this.W);
-        int M = this.O ? hl.M(28.0f) : 0;
-        mob mobVar = this.M;
-        if (mobVar != null) {
-            mobVar.p = uv6.y(26.0f, (int) f, M);
-            canvas2 = canvas;
-            i3 = i2;
-            f3 = f2;
-            mobVar.c(hl.M(14.0f), hl.M(17.0f) + (-i()), f3, i3, canvas2);
-        } else {
-            canvas2 = canvas;
-            i3 = i2;
-            f3 = f2;
-        }
-        if (this.O) {
-            if (this.P != i3) {
-                Drawable drawable = this.Q;
-                this.P = i3;
-                drawable.setColorFilter(new PorterDuffColorFilter(i3, PorterDuff.Mode.SRC_IN));
-            }
-            this.Q.setAlpha((int) (f3 * 255.0f * (z ? 0.5f : 1.0f)));
-            int M2 = ((int) f) - hl.M(10.0f);
-            int j = j();
-            this.Q.setBounds(M2 - hl.M(18.0f), j, M2, hl.M(18.0f) + j);
-            this.Q.draw(canvas2);
-        }
-    }
-
-    public final int l(mc2 mc2Var) {
-        boolean z = this.K;
-        int i = this.w;
-        if (!z) {
-            return i;
-        }
-        return hl.V1(d(mc2Var), i, this.G);
-    }
-
-    public final boolean m(float f, float f2, float f3) {
-        if (!this.O || f < f3 - hl.M(38.0f) || f > f3 || f2 < (-i())) {
-            return false;
-        }
-        return f2 <= ((float) (hl.M(26.0f) + j()));
-    }
-
-    public final boolean n() {
-        byte b = this.x;
-        return (b & 1) != 0 && (b & 2) == 0;
-    }
-
-    public final void o(int i, String str, boolean z) {
-        boolean z2 = i >= 75 && !z;
-        this.O = z2;
-        if (z2) {
-            this.R = new mob(xd6.M0(2131751722, null).toUpperCase(), qia.S0 - 3, hl.o());
-            Drawable e = b00.e(a.b, R.drawable.msg_copy);
-            this.Q = e;
-            e.setColorFilter(new PorterDuffColorFilter(this.P, PorterDuff.Mode.SRC_IN));
-            this.T = xrb.a0(this.S, 0, 0, Math.min(5, qia.U0), 0);
-            this.U = new Paint(1);
-        }
-        if (TextUtils.isEmpty(str)) {
-            this.L = null;
-            this.M = null;
+    public static void b(TLRPC.Message message, NativeByteBuffer nativeByteBuffer) {
+        if (nativeByteBuffer == null) {
             return;
         }
-        this.L = str;
-        String b = b(str);
-        int i2 = qia.S0 - 1;
-        jq8 jq8Var = wk2.a;
-        mob mobVar = new mob(b, i2 - ((i <= 120 ? i > 50 ? 3 : 2 : 5) / 2), hl.o());
-        this.M = mobVar;
-        this.N = hl.M(4.0f) + ((int) (mobVar.a.getTextSize() * 1.714f));
+        int readInt32 = nativeByteBuffer.readInt32(true);
+        if (readInt32 == 1) {
+            new w67(message).readParams(nativeByteBuffer, true);
+        } else {
+            kk4.j(mm9.j(readInt32, "can't read params version = "));
+        }
     }
 
-    public final void p(String str, boolean z) {
-        this.V = true;
-        this.O = !z;
-        if (!z) {
-            Drawable e = b00.e(a.b, R.drawable.msg_copy);
-            this.Q = e;
-            e.setColorFilter(new PorterDuffColorFilter(this.P, PorterDuff.Mode.SRC_IN));
-            this.T = xrb.a0(this.S, 0, 0, Math.min(5, qia.U0), 0);
+    public static NativeByteBuffer c(TLRPC.Message message) {
+        TLRPC.MessageAction messageAction = message.action;
+        if (!((messageAction instanceof TLRPC.TL_messageActionGramTransfer) && ((TLRPC.TL_messageActionGramTransfer) messageAction).comment_encrypted_preparing) && message.voiceTranscription == null && message.translatedVoiceTranscription == null && !message.voiceTranscriptionOpen && !message.summarizedOpen && message.summaryText == null && message.translatedSummaryLanguage == null && message.translatedSummaryText == null && !message.voiceTranscriptionFinal && !message.voiceTranscriptionRated && !message.voiceTranscriptionForce && message.voiceTranscriptionId == 0 && !message.voiceTranscriptionLocal && message.voiceTranscriptionWords == null && !message.premiumEffectWasPlayed && message.originalLanguage == null && message.translatedToLanguage == null && message.translatedPoll == null && message.translatedText == null && message.translatedRichMessage == null && message.errorAllowedPriceStars == 0 && message.errorNewPriceStars == 0) {
+            return null;
         }
-        if (TextUtils.isEmpty(str)) {
-            str = null;
+        w67 w67Var = new w67(message);
+        try {
+            NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(w67Var.getObjectSize());
+            w67Var.serializeToStream(nativeByteBuffer);
+            return nativeByteBuffer;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
         }
-        this.L = str;
-        this.M = str != null ? new mob(str, Math.max(8, qia.S0 - 4), null) : null;
-        this.N = 0;
-    }
-
-    public final float q(ArrayList arrayList) {
-        x67 x67Var;
-        if (arrayList == null) {
-            return 0.0f;
-        }
-        int i = 0;
-        for (int i2 = 0; i2 < arrayList.size() && (x67Var = (x67) arrayList.get(i2)) != this; i2++) {
-            i += ((x67Var.K && x67Var.h()) ? x67Var.G : x67Var.w) + x67Var.f + x67Var.h;
-        }
-        return i;
-    }
-
-    public final float r(ArrayList arrayList, mc2 mc2Var) {
-        x67 x67Var;
-        if (arrayList == null) {
-            return 0.0f;
-        }
-        int i = 0;
-        for (int i2 = 0; i2 < arrayList.size() && (x67Var = (x67) arrayList.get(i2)) != this; i2++) {
-            i += x67Var.l(mc2Var) + x67Var.f + x67Var.h;
-        }
-        return i;
     }
 }

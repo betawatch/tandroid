@@ -1,953 +1,1573 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
+import android.graphics.Bitmap;
+import android.graphics.Rect;
 import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Messenger;
+import android.os.Parcel;
+import android.os.PowerManager;
+import android.os.RemoteException;
+import android.os.WorkSource;
 import android.text.TextUtils;
+import android.text.style.CharacterStyle;
+import android.util.Log;
+import android.util.SparseIntArray;
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+import com.google.android.gms.location.LocationRequest;
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import j$.util.DesugarCollections;
+import j$.util.Objects;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.HashSet;
-import org.telegram.messenger.ImageReceiver;
+import java.util.Map;
+import java.util.WeakHashMap;
+import java.util.concurrent.atomic.AtomicLong;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.Switch;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_keyboard;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public class pob extends FrameLayout implements qrb {
-    public static final /* synthetic */ int W = 0;
-    public boolean E;
-    public final trb F;
-    public boolean G;
-    public byte H;
-    public boolean I;
-    public float J;
-    public float K;
-    public ul L;
-    public int M;
-    public boolean N;
-    public boolean O;
-    public int P;
-    public PorterDuffColorFilter Q;
-    public CharSequence R;
-    public boolean S;
-    public Paint T;
-    public boolean U;
-    public int V;
-    public final xpa a;
-    public final xpa b;
-    public final in c;
-    public final xpa d;
-    public final s59 e;
-    public Switch f;
-    public final ImageView h;
-    public byte n;
-    public boolean r;
-    public int s;
-    public byte w;
-    public int x;
-    public boolean y;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class pob implements sc2, uv7, ujb, z94, le9, qjd, v44, OnCompleteListener, ntd, ifd, Continuation {
+    public final /* synthetic */ byte a;
+    public Object b;
+    public Object c;
+
+    public pob(byte b) {
+        this.a = b;
+        switch (b) {
+            case 6:
+                this.b = DesugarCollections.synchronizedMap(new WeakHashMap());
+                this.c = DesugarCollections.synchronizedMap(new WeakHashMap());
+                break;
+            case 11:
+                this.b = new HashMap();
+                this.c = new HashMap();
+                break;
+            default:
+                this.b = new m28();
+                this.c = new b5d();
+                break;
+        }
+    }
 
     /* JADX WARN: Multi-variable type inference failed */
-    public pob(int i, trb trbVar, Context context, boolean z, boolean z2) {
-        super(context);
-        this.s = 71;
-        this.w = (byte) 50;
-        this.x = 21;
-        this.F = trbVar;
-        this.n = i;
-        xpa xpaVar = new xpa(context);
-        this.a = xpaVar;
-        vsb.W(xpaVar, z ? xrb.j5 : xrb.G6, trbVar);
-        xpaVar.setTextSize(16);
-        xpaVar.setGravity(xd6.a0 ? 5 : 3);
-        xpaVar.setImportantForAccessibility(2);
-        addView(xpaVar, rwe.c(-1.0f, -2));
-        xpa xpaVar2 = new xpa(context);
-        this.b = xpaVar2;
-        vsb.W(xpaVar2, z ? xrb.p5 : xrb.y6, trbVar);
-        xpaVar2.setTextSize(13);
-        xpaVar2.setGravity(xd6.a0 ? 5 : 3);
-        xpaVar2.setImportantForAccessibility(2);
-        addView(xpaVar2, rwe.c(-1.0f, -2));
-        in inVar = new in(context, false, true, true);
-        this.c = inVar;
-        vsb.U(inVar, z ? xrb.n5 : xrb.I6, trbVar);
-        inVar.setPadding(0, hl.M(18.0f), 0, hl.M(18.0f));
-        inVar.setTextSize(hl.M(16.0f));
-        inVar.setGravity(xd6.a0 ? 3 : 5);
-        inVar.setImportantForAccessibility(2);
-        inVar.setTranslationY(hl.M(-2.0f));
-        addView(inVar);
-        xpa xpaVar3 = new xpa(context);
-        this.d = xpaVar3;
-        Boolean bool = Boolean.FALSE;
-        if (!xpaVar3.Q) {
-            xpaVar3.o0 = true;
-            xpaVar3.q0 = bool;
-            xpaVar3.m();
-            xpaVar3.b();
-        }
-        xpaVar3.r0 = 18;
-        xpaVar3.m();
-        vsb.W(xpaVar3, z ? xrb.n5 : xrb.I6, trbVar);
-        xpaVar3.setGravity(xd6.a0 ? 3 : 5);
-        xpaVar3.setTextSize(16);
-        xpaVar3.setImportantForAccessibility(2);
-        xpaVar3.setVisibility(8);
-        addView(xpaVar3);
-        s59 s59Var = new s59(context);
-        this.e = s59Var;
-        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
-        s59Var.setScaleType(scaleType);
-        vsb.s(s59Var, z ? xrb.J5 : xrb.m6, trbVar, PorterDuff.Mode.SRC_IN);
-        addView(s59Var);
-        ImageView imageView = new ImageView(context);
-        this.h = imageView;
-        imageView.setScaleType(scaleType);
-        addView(imageView);
-        if (z2) {
-            Switch r3 = new Switch(context, trbVar);
-            this.f = r3;
-            int i2 = xrb.M6;
-            int i3 = xrb.N6;
-            int i4 = xrb.d6;
-            r3.d(i2, i3, i4, i4);
-            addView(this.f, rwe.d(37, 20.0f, (xd6.a0 ? 3 : 5) | 16, 22.0f, 0.0f, 22.0f, 0.0f));
-        }
-        setFocusable(true);
-    }
-
-    public static SpannableStringBuilder b(String str) {
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str);
-        spannableStringBuilder.append((CharSequence) "  d");
-        og4 og4Var = new og4();
-        og4Var.f = xrb.w0(null, xrb.Ck, false);
-        og4Var.n = false;
-        spannableStringBuilder.setSpan(og4Var, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 0);
-        return spannableStringBuilder;
-    }
-
-    public final void a() {
-        xpa xpaVar = this.a;
-        int intValue = xpaVar.getTag() instanceof Integer ? ((Integer) xpaVar.getTag()).intValue() : xrb.G6;
-        trb trbVar = this.F;
-        int v0 = xrb.v0(intValue, trbVar);
-        if (intValue != xrb.j5 && intValue != xrb.G6) {
-            v0 = e(v0);
-        }
-        if (this.N) {
-            xpaVar.setTextColor(v0);
-        }
-        if (this.O) {
-            s59 s59Var = this.e;
-            if (s59Var.getTag() instanceof Integer) {
-                int intValue2 = ((Integer) s59Var.getTag()).intValue();
-                int v02 = xrb.v0(intValue2, trbVar);
-                if (intValue2 != xrb.J5 && intValue2 != xrb.m6) {
-                    v02 = e(v02);
+    /* JADX WARN: Removed duplicated region for block: B:18:0x0051 A[EXC_TOP_SPLITTER, SYNTHETIC] */
+    /* JADX WARN: Type inference failed for: r11v15 */
+    /* JADX WARN: Type inference failed for: r11v16, types: [int] */
+    /* JADX WARN: Type inference failed for: r11v18 */
+    /* JADX WARN: Type inference failed for: r11v2 */
+    /* JADX WARN: Type inference failed for: r11v3 */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    private final void e(Object obj, Object obj2) {
+        boolean z;
+        uqa uqaVar;
+        nwd nwdVar;
+        uqa uqaVar2;
+        ha4 ha4Var;
+        px pxVar = (px) this.b;
+        LocationRequest locationRequest = (LocationRequest) this.c;
+        ayd aydVar = (ayd) obj;
+        TaskCompletionSource taskCompletionSource = (TaskCompletionSource) obj2;
+        aydVar.getClass();
+        eb6 j = pxVar.j();
+        cb6 cb6Var = j.b;
+        cb6Var.getClass();
+        gxe gxeVar = aydVar.B;
+        ha4[] ha4VarArr = gxeVar == null ? null : gxeVar.b;
+        if (ha4VarArr != null) {
+            int length = ha4VarArr.length;
+            ?? r11 = 0;
+            while (true) {
+                if (r11 >= length) {
+                    ha4Var = null;
+                    break;
                 }
-                if (v02 != this.P || s59Var.getColorFilter() != this.Q) {
-                    this.P = v02;
-                    PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(v02, PorterDuff.Mode.SRC_IN);
-                    this.Q = porterDuffColorFilter;
-                    s59Var.setColorFilter(porterDuffColorFilter);
+                ha4Var = ha4VarArr[r11];
+                if ("location_updates_with_callback".equals(ha4Var.a)) {
+                    break;
+                } else {
+                    r11++;
+                }
+            }
+            if (ha4Var != null && ha4Var.b() >= 1) {
+                z = true;
+                uqaVar = aydVar.G;
+                synchronized (uqaVar) {
+                    try {
+                        try {
+                            nwd nwdVar2 = (nwd) aydVar.G.get(cb6Var);
+                            if (nwdVar2 == null || z) {
+                                nwdVar = new nwd(pxVar);
+                                aydVar.G.put(cb6Var, nwdVar);
+                            } else {
+                                nwdVar2.U(j);
+                                nwdVar = nwdVar2;
+                                nwdVar2 = null;
+                            }
+                            int identityHashCode = System.identityHashCode(cb6Var.a);
+                            String str = cb6Var.b;
+                            StringBuilder sb = new StringBuilder(str.length() + 1 + String.valueOf(identityHashCode).length());
+                            sb.append(str);
+                            sb.append("@");
+                            sb.append(identityHashCode);
+                            String sb2 = sb.toString();
+                            if (z) {
+                                hdf hdfVar = (hdf) aydVar.k();
+                                if (nwdVar2 == null) {
+                                    nwdVar2 = null;
+                                }
+                                lud ludVar = new lud(null, taskCompletionSource);
+                                Parcel R = hdfVar.R();
+                                int i = ard.a;
+                                R.writeInt(1);
+                                int r = x3f.r(R, 20293);
+                                x3f.q(R, 1, 4);
+                                R.writeInt(2);
+                                x3f.f(R, 2, nwdVar2);
+                                x3f.f(R, 3, nwdVar);
+                                x3f.l(R, 6, sb2);
+                                x3f.s(R, r);
+                                R.writeInt(1);
+                                locationRequest.writeToParcel(R, 0);
+                                ard.c(R, ludVar);
+                                hdfVar.V(R, 88);
+                                uqaVar2 = uqaVar;
+                            } else {
+                                hdf hdfVar2 = (hdf) aydVar.k();
+                                int i2 = locationRequest.a;
+                                uqaVar2 = uqaVar;
+                                long j2 = locationRequest.b;
+                                long j3 = locationRequest.c;
+                                long j4 = locationRequest.d;
+                                long j5 = locationRequest.e;
+                                int i3 = locationRequest.f;
+                                float f = locationRequest.h;
+                                boolean z2 = locationRequest.n;
+                                long j6 = locationRequest.r;
+                                int i4 = locationRequest.s;
+                                int i5 = locationRequest.w;
+                                String str2 = locationRequest.x;
+                                boolean z3 = locationRequest.y;
+                                WorkSource workSource = locationRequest.E;
+                                kxd kxdVar = locationRequest.F;
+                                String str3 = Build.VERSION.SDK_INT < 30 ? null : str2;
+                                if (j3 == -1) {
+                                    j3 = j2;
+                                } else if (i2 != 105) {
+                                    j3 = Math.min(j3, j2);
+                                }
+                                syd sydVar = new syd(new LocationRequest(i2, j2, j3, Math.max(j4, j2), Long.MAX_VALUE, j5, i3, f, z2, j6 == -1 ? j2 : j6, i4, i5, str3, z3, new WorkSource(workSource), kxdVar), null, false, false, null, false, false, null, Long.MAX_VALUE);
+                                gvd gvdVar = new gvd(taskCompletionSource, nwdVar);
+                                int i6 = nwd.c;
+                                IInterface queryLocalInterface = nwdVar.queryLocalInterface("com.google.android.gms.location.ILocationCallback");
+                                IInterface shfVar = queryLocalInterface instanceof ilf ? (ilf) queryLocalInterface : new shf(nwdVar, "com.google.android.gms.location.ILocationCallback", (byte) 5);
+                                IInterface queryLocalInterface2 = gvdVar.queryLocalInterface("com.google.android.gms.location.internal.IFusedLocationProviderCallback");
+                                IInterface eseVar = queryLocalInterface2 instanceof p2f ? (p2f) queryLocalInterface2 : new ese(gvdVar, "com.google.android.gms.location.internal.IFusedLocationProviderCallback", (byte) 5);
+                                Parcel R2 = hdfVar2.R();
+                                int i7 = ard.a;
+                                R2.writeInt(1);
+                                int r2 = x3f.r(R2, 20293);
+                                x3f.q(R2, 1, 4);
+                                R2.writeInt(1);
+                                x3f.k(R2, 2, sydVar, 0);
+                                x3f.f(R2, 5, shfVar.asBinder());
+                                x3f.f(R2, 6, eseVar.asBinder());
+                                x3f.l(R2, 8, sb2);
+                                x3f.s(R2, r2);
+                                hdfVar2.V(R2, 59);
+                            }
+                            return;
+                        } catch (Throwable th) {
+                            th = th;
+                            throw th;
+                        }
+                    } catch (Throwable th2) {
+                        th = th2;
+                        r11 = uqaVar;
+                        throw th;
+                    }
                 }
             }
         }
-        this.b.setTextColor(e(xrb.v0(xrb.y6, trbVar)));
-        int i = xrb.I6;
-        this.c.setTextColor(e(xrb.v0(i, trbVar)));
-        this.d.setTextColor(e(xrb.v0(i, trbVar)));
+        z = false;
+        uqaVar = aydVar.G;
+        synchronized (uqaVar) {
+        }
     }
 
-    public final int c(boolean z) {
-        return this.S ? z ? 52 : 58 : z ? 65 : 71;
+    @Override // sc2
+    public final boolean A0(long j) {
+        return ((vob) this.c).w;
     }
 
-    public final boolean d() {
-        Switch r0 = this.f;
-        return r0 != null && r0.h;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public void dispatchDraw(Canvas canvas) {
-        float f;
-        if (this.I || this.K != 0.0f) {
-            if (this.T == null) {
-                Paint paint = new Paint(1);
-                this.T = paint;
-                paint.setColor(xrb.v0(xrb.O5, this.F));
+    /* JADX WARN: Code restructure failed: missing block: B:203:0x037e, code lost:
+    
+        r1.addAll(r12);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:223:0x0110, code lost:
+    
+        if (")".equals(b5d.b(r11, r6)) == false) goto L58;
+     */
+    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r0v12 */
+    /* JADX WARN: Type inference failed for: r0v13 */
+    /* JADX WARN: Type inference failed for: r0v16 */
+    /* JADX WARN: Type inference failed for: r0v27 */
+    /* JADX WARN: Type inference failed for: r0v28 */
+    /* JADX WARN: Type inference failed for: r0v29, types: [int] */
+    /* JADX WARN: Type inference failed for: r0v30 */
+    /* JADX WARN: Type inference failed for: r0v47 */
+    /* JADX WARN: Type inference failed for: r14v11, types: [java.util.regex.Matcher] */
+    /* JADX WARN: Type inference failed for: r4v32, types: [java.util.regex.Matcher] */
+    /* JADX WARN: Type inference failed for: r9v0 */
+    /* JADX WARN: Type inference failed for: r9v1, types: [int] */
+    /* JADX WARN: Type inference failed for: r9v3 */
+    @Override // ujb
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void B(byte[] bArr, int i, int i2, tjb tjbVar, ru2 ru2Var) {
+        d5d d5dVar;
+        String str;
+        ?? r0;
+        String sb;
+        int i3;
+        char c;
+        pob pobVar = this;
+        m28 m28Var = (m28) pobVar.b;
+        m28Var.L(i + i2, bArr);
+        m28Var.N(i);
+        ArrayList arrayList = new ArrayList();
+        try {
+            k5d.d(m28Var);
+            while (!TextUtils.isEmpty(m28Var.n(StandardCharsets.UTF_8))) {
             }
-            boolean z = this.U;
-            float f2 = this.J;
-            if (z) {
-                f = f2 + 0.016f;
-                this.J = f;
-                if (f > 1.0f) {
-                    this.J = 1.0f;
-                    this.U = false;
-                    f = 1.0f;
-                }
-            } else {
-                f = f2 - 0.016f;
-                this.J = f;
-                if (f < 0.0f) {
-                    this.J = 0.0f;
-                    this.U = true;
-                    f = 0.0f;
-                }
-            }
-            int i = this.V;
-            if (i > 0) {
-                this.V = i - 15;
-            } else {
-                boolean z2 = this.I;
-                float f3 = this.K;
-                if (z2) {
-                    if (f3 != 1.0f) {
-                        float f4 = f3 + 0.10666667f;
-                        this.K = f4;
-                        if (f4 > 1.0f) {
-                            this.K = 1.0f;
+            ArrayList arrayList2 = new ArrayList();
+            while (true) {
+                boolean z = false;
+                int i4 = -1;
+                int i5 = 0;
+                char c2 = 65535;
+                while (true) {
+                    ?? r9 = 1;
+                    if (c2 == 65535) {
+                        i5 = m28Var.b;
+                        String n = m28Var.n(StandardCharsets.UTF_8);
+                        c2 = n == null ? (char) 0 : "STYLE".equals(n) ? (char) 2 : n.startsWith("NOTE") ? (char) 1 : (char) 3;
+                    } else {
+                        m28Var.N(i5);
+                        if (c2 == 0) {
+                            cye.b(new gs9(arrayList2), tjbVar, ru2Var);
+                            return;
+                        }
+                        if (c2 == 1) {
+                            while (!TextUtils.isEmpty(m28Var.n(StandardCharsets.UTF_8))) {
+                            }
+                        } else {
+                            String str2 = null;
+                            if (c2 == 2) {
+                                if (!arrayList2.isEmpty()) {
+                                    ue6.j("A style block was found after the first cue.");
+                                    return;
+                                }
+                                m28Var.n(StandardCharsets.UTF_8);
+                                b5d b5dVar = (b5d) pobVar.c;
+                                m28 m28Var2 = b5dVar.a;
+                                StringBuilder sb2 = b5dVar.b;
+                                sb2.setLength(0);
+                                int i6 = m28Var.b;
+                                while (!TextUtils.isEmpty(m28Var.n(StandardCharsets.UTF_8))) {
+                                }
+                                m28Var2.L(m28Var.b, m28Var.a);
+                                m28Var2.N(i6);
+                                ArrayList arrayList3 = new ArrayList();
+                                while (true) {
+                                    b5d.c(m28Var2);
+                                    if (m28Var2.a() >= 5 && "::cue".equals(m28Var2.y(5, StandardCharsets.UTF_8))) {
+                                        int i7 = m28Var2.b;
+                                        String b = b5d.b(m28Var2, sb2);
+                                        if (b != null) {
+                                            if ("{".equals(b)) {
+                                                m28Var2.N(i7);
+                                                str = "";
+                                            } else if ("(".equals(b)) {
+                                                int i8 = m28Var2.b;
+                                                int i9 = m28Var2.c;
+                                                boolean z2 = z ? 1 : 0;
+                                                while (i8 < i9 && z2 == 0) {
+                                                    int i10 = i8 + 1;
+                                                    z2 = ((char) m28Var2.a[i8]) == ')' ? r9 : z ? 1 : 0;
+                                                    i8 = i10;
+                                                }
+                                                str = m28Var2.y((i8 - 1) - m28Var2.b, StandardCharsets.UTF_8).trim();
+                                            } else {
+                                                str = str2;
+                                            }
+                                            if (str == null && "{".equals(b5d.b(m28Var2, sb2))) {
+                                                c5d c5dVar = new c5d();
+                                                c5dVar.a = "";
+                                                c5dVar.b = "";
+                                                c5dVar.c = Collections.EMPTY_SET;
+                                                c5dVar.d = "";
+                                                c5dVar.e = str2;
+                                                c5dVar.g = z;
+                                                c5dVar.i = z;
+                                                c5dVar.j = i4;
+                                                c5dVar.k = i4;
+                                                c5dVar.l = i4;
+                                                c5dVar.m = i4;
+                                                c5dVar.n = i4;
+                                                c5dVar.p = i4;
+                                                c5dVar.q = z;
+                                                if (!str.isEmpty()) {
+                                                    int indexOf = str.indexOf(91);
+                                                    if (indexOf != i4) {
+                                                        ?? matcher = b5d.c.matcher(str.substring(indexOf));
+                                                        if (matcher.matches()) {
+                                                            String group = matcher.group(r9);
+                                                            group.getClass();
+                                                            c5dVar.d = group;
+                                                        }
+                                                        str = str.substring(z ? 1 : 0, indexOf);
+                                                    }
+                                                    String str3 = jhc.a;
+                                                    String[] split = str.split("\\.", i4);
+                                                    String str4 = split[z ? 1 : 0];
+                                                    int indexOf2 = str4.indexOf(35);
+                                                    if (indexOf2 != i4) {
+                                                        c5dVar.b = str4.substring(z ? 1 : 0, indexOf2);
+                                                        c5dVar.a = str4.substring(indexOf2 + 1);
+                                                    } else {
+                                                        c5dVar.b = str4;
+                                                    }
+                                                    if (split.length > r9) {
+                                                        int length = split.length;
+                                                        x1f.f(length <= split.length ? r9 : z ? 1 : 0);
+                                                        c5dVar.c = new HashSet(Arrays.asList((String[]) Arrays.copyOfRange(split, (int) r9, length)));
+                                                    }
+                                                }
+                                                boolean z3 = z ? 1 : 0;
+                                                String str5 = str2;
+                                                boolean z4 = r9;
+                                                while (z3 == 0) {
+                                                    int i11 = m28Var2.b;
+                                                    str5 = b5d.b(m28Var2, sb2);
+                                                    boolean z5 = (str5 == null || "}".equals(str5)) ? z4 : z;
+                                                    if (z5 == 0) {
+                                                        m28Var2.N(i11);
+                                                        b5d.c(m28Var2);
+                                                        String a = b5d.a(m28Var2, sb2);
+                                                        if (!a.isEmpty() && ":".equals(b5d.b(m28Var2, sb2))) {
+                                                            b5d.c(m28Var2);
+                                                            StringBuilder sb3 = new StringBuilder();
+                                                            boolean z6 = false;
+                                                            while (true) {
+                                                                if (z6) {
+                                                                    sb = sb3.toString();
+                                                                } else {
+                                                                    int i12 = m28Var2.b;
+                                                                    String b2 = b5d.b(m28Var2, sb2);
+                                                                    if (b2 == null) {
+                                                                        sb = null;
+                                                                    } else if ("}".equals(b2) || ";".equals(b2)) {
+                                                                        m28Var2.N(i12);
+                                                                        z6 = true;
+                                                                    } else {
+                                                                        sb3.append(b2);
+                                                                    }
+                                                                }
+                                                            }
+                                                            if (sb != null && !sb.isEmpty()) {
+                                                                int i13 = m28Var2.b;
+                                                                String b3 = b5d.b(m28Var2, sb2);
+                                                                if (!";".equals(b3)) {
+                                                                    if ("}".equals(b3)) {
+                                                                        m28Var2.N(i13);
+                                                                    }
+                                                                }
+                                                                if ("color".equals(a)) {
+                                                                    i3 = 1;
+                                                                    c5dVar.f = fn2.a(sb, true);
+                                                                    c5dVar.g = true;
+                                                                } else {
+                                                                    i3 = 1;
+                                                                    if ("background-color".equals(a)) {
+                                                                        c5dVar.h = fn2.a(sb, true);
+                                                                        c5dVar.i = true;
+                                                                    } else {
+                                                                        if ("ruby-position".equals(a)) {
+                                                                            if ("over".equals(sb)) {
+                                                                                c5dVar.p = 1;
+                                                                            } else if ("under".equals(sb)) {
+                                                                                c5dVar.p = 2;
+                                                                            }
+                                                                        } else if ("text-combine-upright".equals(a)) {
+                                                                            c5dVar.q = "all".equals(sb) || sb.startsWith("digits");
+                                                                        } else if ("text-decoration".equals(a)) {
+                                                                            if ("underline".equals(sb)) {
+                                                                                i3 = 1;
+                                                                                c5dVar.k = 1;
+                                                                            }
+                                                                        } else if ("font-family".equals(a)) {
+                                                                            c5dVar.e = gxd.c(sb);
+                                                                        } else if (!"font-weight".equals(a)) {
+                                                                            i3 = 1;
+                                                                            if ("font-style".equals(a)) {
+                                                                                if ("italic".equals(sb)) {
+                                                                                    c5dVar.m = 1;
+                                                                                }
+                                                                            } else if ("font-size".equals(a)) {
+                                                                                ?? matcher2 = b5d.d.matcher(gxd.c(sb));
+                                                                                if (matcher2.matches()) {
+                                                                                    String group2 = matcher2.group(2);
+                                                                                    group2.getClass();
+                                                                                    switch (group2.hashCode()) {
+                                                                                        case 37:
+                                                                                            if (group2.equals("%")) {
+                                                                                                c = 0;
+                                                                                                break;
+                                                                                            }
+                                                                                            break;
+                                                                                        case 3240:
+                                                                                            if (group2.equals("em")) {
+                                                                                                c = 1;
+                                                                                                break;
+                                                                                            }
+                                                                                            break;
+                                                                                        case 3592:
+                                                                                            if (group2.equals("px")) {
+                                                                                                c = 2;
+                                                                                                break;
+                                                                                            }
+                                                                                            break;
+                                                                                    }
+                                                                                    c = 65535;
+                                                                                    switch (c) {
+                                                                                        case 0:
+                                                                                            r0 = 1;
+                                                                                            c5dVar.n = 3;
+                                                                                            break;
+                                                                                        case 1:
+                                                                                            r0 = 1;
+                                                                                            c5dVar.n = 2;
+                                                                                            break;
+                                                                                        case 2:
+                                                                                            r0 = 1;
+                                                                                            c5dVar.n = 1;
+                                                                                            break;
+                                                                                        default:
+                                                                                            qmb.c();
+                                                                                            return;
+                                                                                    }
+                                                                                    String group3 = matcher2.group(r0);
+                                                                                    group3.getClass();
+                                                                                    c5dVar.o = Float.parseFloat(group3);
+                                                                                } else {
+                                                                                    ald.f("WebvttCssParser", "Invalid font-size: '" + sb + "'.");
+                                                                                }
+                                                                            }
+                                                                        } else if ("bold".equals(sb)) {
+                                                                            i3 = 1;
+                                                                            c5dVar.l = 1;
+                                                                        }
+                                                                        z4 = r0;
+                                                                        z3 = z5;
+                                                                        z = false;
+                                                                    }
+                                                                }
+                                                                r0 = i3;
+                                                                z4 = r0;
+                                                                z3 = z5;
+                                                                z = false;
+                                                            }
+                                                            r0 = 1;
+                                                            z4 = r0;
+                                                            z3 = z5;
+                                                            z = false;
+                                                        }
+                                                    }
+                                                    r0 = z4;
+                                                    z4 = r0;
+                                                    z3 = z5;
+                                                    z = false;
+                                                }
+                                                boolean z7 = z4;
+                                                if ("}".equals(str5)) {
+                                                    arrayList3.add(c5dVar);
+                                                }
+                                                r9 = z7;
+                                                z = false;
+                                                i4 = -1;
+                                                str2 = null;
+                                            }
+                                        }
+                                    }
+                                    str = str2;
+                                    if (str == null) {
+                                    }
+                                }
+                            } else if (c2 == 3) {
+                                Pattern pattern = i5d.a;
+                                Charset charset = StandardCharsets.UTF_8;
+                                String n2 = m28Var.n(charset);
+                                if (n2 == null) {
+                                    d5dVar = null;
+                                } else {
+                                    Pattern pattern2 = i5d.a;
+                                    Matcher matcher3 = pattern2.matcher(n2);
+                                    if (matcher3.matches()) {
+                                        d5dVar = i5d.d(null, matcher3, m28Var, arrayList);
+                                    } else {
+                                        d5dVar = null;
+                                        String n3 = m28Var.n(charset);
+                                        if (n3 != null) {
+                                            Matcher matcher4 = pattern2.matcher(n3);
+                                            if (matcher4.matches()) {
+                                                d5dVar = i5d.d(n2.trim(), matcher4, m28Var, arrayList);
+                                            }
+                                        }
+                                    }
+                                }
+                                if (d5dVar != null) {
+                                    arrayList2.add(d5dVar);
+                                }
+                            }
+                            pobVar = this;
                         }
                     }
-                } else if (f3 != 0.0f) {
-                    float f5 = f3 - 0.10666667f;
-                    this.K = f5;
-                    if (f5 < 0.0f) {
-                        this.K = 0.0f;
-                    }
                 }
             }
-            this.T.setAlpha((int) (((f * 0.4f) + 0.6f) * this.K * 255.0f));
-            int measuredHeight = getMeasuredHeight() >> 1;
-            RectF rectF = hl.P;
-            rectF.set((getMeasuredWidth() - hl.M(21.0f)) - hl.M(this.H), measuredHeight - hl.M(3.0f), getMeasuredWidth() - hl.M(21.0f), hl.M(3.0f) + measuredHeight);
-            if (xd6.a0) {
-                rectF.left = getMeasuredWidth() - rectF.left;
-                rectF.right = getMeasuredWidth() - rectF.right;
+        } catch (p28 e) {
+            throw new IllegalArgumentException(e);
+        }
+    }
+
+    public final void C(i0f i0fVar) {
+        try {
+            z31 z31Var = (z31) this.c;
+            uye t = cze.t();
+            t.c((uve) this.b);
+            t.b();
+            cze.r((cze) t.b, i0fVar);
+            z31Var.o((cze) t.a());
+        } catch (Throwable th) {
+            grd.i("BillingLogger", "Unable to log.", th);
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:12:0x002f  */
+    @Override // z94
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void D(float f, int i) {
+        boolean z;
+        o8d o8dVar = (o8d) this.c;
+        boolean z2 = true;
+        if ((o8dVar.c() == 0.0f && o8dVar.s == 2) || o8dVar.s == 3) {
+            o8dVar.s = (byte) 1;
+            z = true;
+        } else {
+            z = false;
+        }
+        if (f == 1.0f) {
+            int i2 = o8dVar.x;
+            int i3 = o8dVar.w;
+            if (i2 != i3) {
+                o8dVar.x = i3;
+                if (z2) {
+                    ((Runnable) this.b).run();
+                }
+                o8dVar.a();
             }
-            canvas.drawRoundRect(rectF, hl.M(3.0f), hl.M(3.0f), this.T);
-            invalidate();
         }
-        float f6 = 1.0f - this.K;
-        ul ulVar = this.L;
-        this.c.setAlpha(f6 * (ulVar == null ? 1.0f : 1.0f - ulVar.e()) * (isEnabled() ? 1.0f : 0.5f));
-        float f7 = 1.0f - this.K;
-        ul ulVar2 = this.L;
-        this.d.setAlpha(f7 * (ulVar2 == null ? 1.0f : 1.0f - ulVar2.e()) * (isEnabled() ? 1.0f : 0.5f));
-        super.dispatchDraw(canvas);
-        ul ulVar3 = this.L;
-        if (ulVar3 != null) {
-            ulVar3.setBounds((getWidth() - this.L.s) - hl.M(18.0f), (getHeight() - this.L.s) / 2, getWidth() - hl.M(18.0f), (getHeight() + this.L.s) / 2);
-            this.L.draw(canvas);
+        z2 = z;
+        if (z2) {
+        }
+        o8dVar.a();
+    }
+
+    @Override // sc2
+    public final boolean D1(gm gmVar) {
+        return false;
+    }
+
+    @Override // sc2
+    public final boolean E(yc2 yc2Var, TLRPC.TodoItem todoItem) {
+        return false;
+    }
+
+    public final void I(x0f x0fVar) {
+        if (x0fVar == null) {
+            return;
+        }
+        try {
+            uye t = cze.t();
+            t.c((uve) this.b);
+            t.b();
+            cze.s((cze) t.b, x0fVar);
+            ((z31) this.c).o((cze) t.a());
+        } catch (Throwable th) {
+            grd.i("BillingLogger", "Unable to log.", th);
         }
     }
 
-    public final void f(int i, int i2, int i3) {
-        this.s = c(true);
-        s59 s59Var = this.e;
-        s59Var.setVisibility(0);
-        s59Var.setPadding(hl.M(2.0f), hl.M(2.0f), hl.M(2.0f), hl.M(2.0f));
-        s59Var.setTranslationX(hl.M(xd6.a0 ? 0.0f : -3.0f));
-        s59Var.setImageResource(i3);
-        this.O = false;
-        s59Var.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        trb trbVar = this.F;
-        boolean a = trbVar != null ? trbVar.a() : xrb.I.o();
-        w77 w77Var = new w77((byte) 1);
-        w77Var.b(i, i2);
-        w77Var.b = a;
-        s59Var.setBackground(w77Var);
-    }
-
-    public final void g(int i, int i2) {
-        trb trbVar = this.F;
-        int v0 = xrb.v0(i2, trbVar);
-        xpa xpaVar = this.a;
-        xpaVar.setTextColor(v0);
-        xpaVar.setTag(Integer.valueOf(i2));
-        this.N = true;
-        if (i >= 0) {
-            PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(xrb.v0(i, trbVar), PorterDuff.Mode.SRC_IN);
-            s59 s59Var = this.e;
-            s59Var.setColorFilter(porterDuffColorFilter);
-            s59Var.setTag(Integer.valueOf(i));
-            this.O = true;
+    public final void J(nre nreVar, uve uveVar) {
+        if (nreVar == null) {
+            return;
         }
-        a();
+        try {
+            uye t = cze.t();
+            t.c(uveVar);
+            t.b();
+            cze.n((cze) t.b, nreVar);
+            ((z31) this.c).o((cze) t.a());
+        } catch (Throwable th) {
+            grd.i("BillingLogger", "Unable to log.", th);
+        }
     }
 
-    public Switch getCheckBox() {
-        return this.f;
+    @Override // sc2
+    public final boolean J0(yc2 yc2Var, TLRPC.TodoItem todoItem, boolean z) {
+        return false;
     }
 
-    public int getDefaultImageLeft() {
-        return this.S ? 16 : 21;
+    @Override // sc2
+    public final boolean K() {
+        return false;
     }
 
-    public s59 getImageView() {
-        return this.e;
+    @Override // ujb
+    public final int L() {
+        return 1;
     }
 
-    public xpa getTextView() {
-        return this.a;
+    @Override // sc2
+    public final ri8 M1() {
+        return null;
     }
 
-    public ImageView getValueImageView() {
-        return this.h;
+    @Override // sc2
+    public final boolean N() {
+        return false;
     }
 
-    public in getValueTextView() {
-        return this.c;
+    @Override // sc2
+    public final int O() {
+        return 0;
+    }
+
+    @Override // sc2
+    public final boolean O1(long j) {
+        return ((vob) this.c).s;
+    }
+
+    @Override // sc2
+    public final String P0(yc2 yc2Var) {
+        return null;
+    }
+
+    @Override // sc2
+    public final int Q(yc2 yc2Var) {
+        return 0;
+    }
+
+    @Override // sc2
+    public final xv1 S() {
+        return null;
+    }
+
+    @Override // sc2
+    public final boolean S0(yc2 yc2Var, TL_iv.PageBlock pageBlock) {
+        return false;
+    }
+
+    @Override // sc2
+    public final boolean U1(a87 a87Var) {
+        return true;
+    }
+
+    public final void V(nse nseVar, uve uveVar) {
+        try {
+            uye t = cze.t();
+            t.c(uveVar);
+            t.b();
+            cze.o((cze) t.b, nseVar);
+            ((z31) this.c).o((cze) t.a());
+        } catch (Throwable th) {
+            grd.i("BillingLogger", "Unable to log.", th);
+        }
+    }
+
+    @Override // sc2
+    public final boolean Y1(yc2 yc2Var, TLRPC.User user) {
+        return false;
+    }
+
+    @Override // sc2
+    public final boolean Z() {
+        return false;
+    }
+
+    @Override // sc2
+    public final boolean Z1(yc2 yc2Var) {
+        return false;
+    }
+
+    @Override // v44
+    public final /* bridge */ /* synthetic */ v44 a(Class cls, gv7 gv7Var) {
+        ((HashMap) this.b).put(cls, gv7Var);
+        ((HashMap) this.c).remove(cls);
+        return this;
+    }
+
+    @Override // sc2
+    public final CharacterStyle a0(yc2 yc2Var) {
+        return null;
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    public final void h(int i, boolean z, boolean z2) {
-        this.I = z;
-        this.H = i;
-        if (!z2) {
-            this.K = z ? 1.0f : 0.0f;
-        }
-        invalidate();
-    }
-
-    public final void i(boolean z, boolean z2) {
-        super.setEnabled(z);
-        Switch r5 = this.f;
-        if (r5 != null) {
-            r5.setEnabled(z);
-        }
-        this.a.animate().alpha(z ? 1.0f : 0.5f).start();
-        this.b.animate().alpha(z ? 1.0f : 0.5f).start();
-        this.c.animate().alpha(z ? 1.0f : 0.5f).start();
-        this.d.animate().alpha(z ? 1.0f : 0.5f).start();
-    }
-
-    public final void j(int i) {
-        xpa xpaVar = this.a;
-        if (i <= 0) {
-            xpaVar.i(null);
-            return;
-        }
-        xpaVar.i(new hc(i, this.F, getContext(), false));
-        xpaVar.setDrawablePadding(hl.M(6.0f));
-    }
-
-    public final void k(CharSequence charSequence, boolean z) {
-        this.x = getDefaultImageLeft();
-        xpa xpaVar = this.a;
-        xpaVar.l(charSequence, false);
-        xpaVar.i(null);
-        this.R = null;
-        in inVar = this.c;
-        inVar.c(null, false, true);
-        this.e.setVisibility(8);
-        inVar.setVisibility(8);
-        this.d.setVisibility(8);
-        this.h.setVisibility(8);
-        this.r = z;
-        setWillNotDraw(!z);
-        ul ulVar = this.L;
-        if (ulVar != null) {
-            ulVar.g(null, false);
+    @Override // le9
+    public final void accept(Object obj, Object obj2) {
+        Object[] objArr = 0;
+        switch (this.a) {
+            case 8:
+                idd iddVar = new idd((oc4) this.b, (TaskCompletionSource) obj2, objArr == true ? 1 : 0);
+                zcd zcdVar = (zcd) ((wdd) obj).k();
+                eo eoVar = (eo) this.c;
+                Parcel c = zcdVar.c();
+                ncd.c(c, iddVar);
+                ncd.b(c, eoVar);
+                zcdVar.d(c, 1);
+                return;
+            case 12:
+                e(obj, obj2);
+                return;
+            default:
+                kpd kpdVar = (kpd) this.b;
+                String str = (String) this.c;
+                srf srfVar = (srf) obj;
+                TaskCompletionSource taskCompletionSource = (TaskCompletionSource) obj2;
+                w1f.j("Not connected to device", kpdVar.G == 2);
+                ihd ihdVar = (ihd) srfVar.k();
+                Parcel R = ihdVar.R();
+                R.writeString(str);
+                ihdVar.W(R, 5);
+                synchronized (kpdVar.t) {
+                    if (kpdVar.q != null) {
+                        taskCompletionSource.setException(qwd.a(new Status(2001, null, null, null)));
+                        return;
+                    } else {
+                        kpdVar.q = taskCompletionSource;
+                        return;
+                    }
+                }
         }
     }
 
-    public final void l(CharSequence charSequence, boolean z, boolean z2) {
-        this.x = getDefaultImageLeft();
-        this.s = c(false);
-        xpa xpaVar = this.a;
-        xpaVar.l(charSequence, false);
-        xpaVar.i(null);
-        this.e.setVisibility(8);
-        this.h.setVisibility(8);
-        this.r = z2;
-        Switch r6 = this.f;
-        if (r6 != null) {
-            r6.setVisibility(0);
-            this.f.c(z, false);
-        }
-        setWillNotDraw(!this.r);
-        ul ulVar = this.L;
-        if (ulVar != null) {
-            ulVar.g(null, false);
+    @Override // sc2
+    public final boolean b() {
+        return false;
+    }
+
+    @Override // ifd
+    public final void c(Bitmap bitmap) {
+        whb whbVar = (whb) this.b;
+        whbVar.c = bitmap;
+        kff kffVar = (kff) this.c;
+        kffVar.l = whbVar;
+        kffVar.b();
+    }
+
+    @Override // qjd
+    public final void c0(String str, long j, int i, cjd cjdVar, long j2, long j3) {
+        ((jjd) this.c).g = null;
+        qjd qjdVar = (qjd) this.b;
+        if (qjdVar != null) {
+            qjdVar.c0(str, j, i, cjdVar, j2, j3);
         }
     }
 
-    public final void m(String str, boolean z, int i, int i2, boolean z2) {
-        this.x = getDefaultImageLeft();
-        this.s = c(false);
-        xpa xpaVar = this.a;
-        xpaVar.l(str, false);
-        xpaVar.i(null);
-        this.c.setVisibility(8);
-        this.d.setVisibility(8);
-        this.h.setVisibility(8);
-        f(i2, i2, i);
-        if (this.f == null) {
-            Switch r11 = new Switch(getContext(), this.F);
-            this.f = r11;
-            int i3 = xrb.M6;
-            int i4 = xrb.N6;
-            int i5 = xrb.d6;
-            r11.d(i3, i4, i5, i5);
-            addView(this.f, rwe.d(37, 20.0f, (xd6.a0 ? 3 : 5) | 16, 22.0f, 0.0f, 22.0f, 0.0f));
-        }
-        Switch r112 = this.f;
-        if (r112 != null) {
-            r112.setVisibility(0);
-            this.f.c(z, false);
-        }
-        this.r = z2;
-        setWillNotDraw(!z2);
-        ul ulVar = this.L;
-        if (ulVar != null) {
-            ulVar.g(null, false);
-        }
+    @Override // sc2
+    public final boolean d0() {
+        return false;
     }
 
-    public final void n(int i, String str, boolean z) {
-        this.x = getDefaultImageLeft();
-        this.s = c(false);
-        xpa xpaVar = this.a;
-        xpaVar.l(str, false);
-        xpaVar.i(null);
-        this.c.setVisibility(8);
-        this.d.setVisibility(8);
-        this.h.setVisibility(8);
-        Switch r1 = this.f;
-        if (r1 != null) {
-            r1.setVisibility(0);
-            this.f.c(z, false);
-        }
-        s59 s59Var = this.e;
-        s59Var.setVisibility(0);
-        s59Var.setPadding(0, hl.M(7.0f), 0, 0);
-        s59Var.setImageResource(i);
-        this.r = false;
-        setWillNotDraw(true);
-        ul ulVar = this.L;
-        if (ulVar != null) {
-            ulVar.g(null, false);
-        }
-    }
-
-    public final void o(int i, CharSequence charSequence, boolean z) {
-        this.x = getDefaultImageLeft();
-        this.s = c(false);
-        xpa xpaVar = this.a;
-        xpaVar.l(charSequence, false);
-        xpaVar.i(null);
-        this.R = null;
-        in inVar = this.c;
-        inVar.c(null, false, true);
-        s59 s59Var = this.e;
-        s59Var.setImageResource(i);
-        s59Var.setVisibility(0);
-        inVar.setVisibility(8);
-        this.d.setVisibility(8);
-        this.h.setVisibility(8);
-        s59Var.setPadding(0, hl.M(7.0f), 0, 0);
-        this.r = z;
-        setWillNotDraw(!z);
-        ul ulVar = this.L;
-        if (ulVar != null) {
-            ulVar.g(null, false);
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.G = true;
-        ul ulVar = this.L;
-        if (ulVar != null) {
-            ulVar.a();
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.G = false;
-        ul ulVar = this.L;
-        if (ulVar != null) {
-            ulVar.b();
-        }
-    }
-
-    @Override // android.view.View
-    public void onDraw(Canvas canvas) {
-        if (this.r) {
-            trb trbVar = this.F;
-            Paint d = trbVar != null ? trbVar.d("paintDivider") : null;
-            if (d == null) {
-                d = xrb.j0;
+    public final View f(int i, int i2, int i3, int i4) {
+        f22 f22Var = (f22) this.c;
+        xlc xlcVar = (xlc) this.b;
+        int D = xlcVar.D();
+        int N = xlcVar.N();
+        int i5 = i2 > i ? 1 : -1;
+        View view = null;
+        while (i != i2) {
+            View X = xlcVar.X(i);
+            int t = xlcVar.t(X);
+            int a0 = xlcVar.a0(X);
+            f22Var.b = D;
+            f22Var.c = N;
+            f22Var.d = t;
+            f22Var.e = a0;
+            if (i3 != 0) {
+                f22Var.a = i3;
+                if (f22Var.a()) {
+                    return X;
+                }
             }
-            Paint paint = d;
-            int M = hl.M(this.e.getVisibility() == 0 ? this.y ? 72 : this.s : this.n);
-            float f = xd6.a0 ? 0.0f : M;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (!xd6.a0) {
-                M = 0;
+            if (i4 != 0) {
+                f22Var.a = i4;
+                if (f22Var.a()) {
+                    view = X;
+                }
             }
-            canvas.drawLine(f, measuredHeight, measuredWidth - M, getMeasuredHeight() - 1, paint);
+            i += i5;
         }
+        return view;
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        xpa xpaVar = this.a;
-        CharSequence text = xpaVar.getText();
-        boolean isEmpty = TextUtils.isEmpty(text);
-        in inVar = this.c;
-        if (!isEmpty) {
-            CharSequence text2 = inVar.getText();
-            if (!TextUtils.isEmpty(text2)) {
-                text = TextUtils.concat(text, ": ", text2);
-            }
-        }
-        if (this.f != null) {
-            accessibilityNodeInfo.setClassName("android.widget.Switch");
-            accessibilityNodeInfo.setCheckable(true);
-            accessibilityNodeInfo.setChecked(this.f.h);
-            StringBuilder sb = new StringBuilder();
-            sb.append(xpaVar.getText());
-            if (!TextUtils.isEmpty(inVar.getText())) {
-                sb.append('\n');
-                sb.append(inVar.getText());
-            }
-            accessibilityNodeInfo.setContentDescription(sb);
-        } else if (!TextUtils.isEmpty(text)) {
-            accessibilityNodeInfo.setText(text);
-        }
-        accessibilityNodeInfo.addAction(16);
+    @Override // sc2
+    public final boolean g() {
+        return true;
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int M;
-        int i5 = i4 - i2;
-        int i6 = i3 - i;
-        xpa xpaVar = this.d;
-        int textHeight = xpaVar.getTextHeight();
-        in inVar = this.c;
-        int max = ((i5 - Math.max(textHeight, inVar.getTextHeight())) / 2) + 1;
-        int M2 = xd6.a0 ? hl.M(this.n - 6) : (i6 - inVar.getMeasuredWidth()) - hl.M(this.n - 6);
-        if (this.E && !xd6.a0) {
-            M2 = (i6 - inVar.getMeasuredWidth()) - hl.M(this.n);
-        }
-        inVar.layout(M2, max, inVar.getMeasuredWidth() + M2, inVar.getMeasuredHeight() + max);
-        int M3 = xd6.a0 ? hl.M(this.n - 6) : (i6 - xpaVar.getMeasuredWidth()) - hl.M(this.n - 6);
-        xpaVar.layout(M3, max, xpaVar.getMeasuredWidth() + M3, xpaVar.getMeasuredHeight() + max);
-        boolean z2 = xd6.a0;
-        s59 s59Var = this.e;
-        xpa xpaVar2 = this.a;
-        if (z2) {
-            M = (getMeasuredWidth() - xpaVar2.getMeasuredWidth()) - hl.M(s59Var.getVisibility() == 0 ? this.s : this.n);
-        } else {
-            M = hl.M(s59Var.getVisibility() == 0 ? this.s : this.n);
-        }
-        xpa xpaVar3 = this.b;
-        if (xpaVar3.getVisibility() == 0) {
-            float f = this.w > 50 ? 4 : 2;
-            int M4 = hl.M(1.0f) + tn8.D(f, (i5 - xpaVar2.getTextHeight()) - xpaVar3.getTextHeight(), 2);
-            xpaVar2.layout(M, M4, xpaVar2.getMeasuredWidth() + M, xpaVar2.getMeasuredHeight() + M4);
-            int M5 = hl.M(f) + xpaVar2.getTextHeight() + M4;
-            xpaVar3.layout(M, M5, xpaVar3.getMeasuredWidth() + M, xpaVar3.getMeasuredHeight() + M5);
-        } else {
-            int M6 = hl.M(1.0f) + ((i5 - xpaVar2.getTextHeight()) / 2);
-            xpaVar2.layout(M, M6, xpaVar2.getMeasuredWidth() + M, xpaVar2.getMeasuredHeight() + M6);
-        }
-        if (s59Var.getVisibility() == 0) {
-            int M7 = hl.M(1.0f) + ((((i5 - s59Var.getMeasuredHeight()) / 2) + hl.M(this.w > 50 ? 0.0f : 2.0f)) - s59Var.getPaddingTop());
-            int M8 = !xd6.a0 ? hl.M(this.x) : (i6 - s59Var.getMeasuredWidth()) - hl.M(this.x);
-            s59Var.layout(M8, M7, s59Var.getMeasuredWidth() + M8, s59Var.getMeasuredHeight() + M7);
-        }
-        ImageView imageView = this.h;
-        if (imageView.getVisibility() == 0) {
-            int M9 = hl.M(1.0f) + ((i5 - imageView.getMeasuredHeight()) / 2);
-            int M10 = xd6.a0 ? hl.M(23.0f) : (i6 - imageView.getMeasuredWidth()) - hl.M(23.0f);
-            imageView.layout(M10, M9, imageView.getMeasuredWidth() + M10, imageView.getMeasuredHeight() + M9);
-        }
-        Switch r9 = this.f;
-        if (r9 == null || r9.getVisibility() != 0) {
-            return;
-        }
-        int measuredHeight = (i5 - this.f.getMeasuredHeight()) / 2;
-        int M11 = xd6.a0 ? hl.M(22.0f) : (i6 - this.f.getMeasuredWidth()) - hl.M(22.0f);
-        Switch r10 = this.f;
-        r10.layout(M11, measuredHeight, r10.getMeasuredWidth() + M11, this.f.getMeasuredHeight() + measuredHeight);
+    public final boolean i(View view) {
+        f22 f22Var = (f22) this.c;
+        xlc xlcVar = (xlc) this.b;
+        int D = xlcVar.D();
+        int N = xlcVar.N();
+        int t = xlcVar.t(view);
+        int a0 = xlcVar.a0(view);
+        f22Var.b = D;
+        f22Var.c = N;
+        f22Var.d = t;
+        f22Var.e = a0;
+        f22Var.a = 24579;
+        return f22Var.a();
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public void onMeasure(int i, int i2) {
-        CharSequence charSequence;
-        int size = View.MeasureSpec.getSize(i);
-        int M = hl.M(this.w);
-        int i3 = this.M;
-        in inVar = this.c;
-        if (i3 != 0 && i3 != size && (charSequence = this.R) != null) {
-            inVar.c(TextUtils.ellipsize(charSequence, inVar.getPaint(), hl.q.x / 2.5f, TextUtils.TruncateAt.END), false, true);
-        }
-        this.M = size;
-        boolean z = this.E;
-        byte b = this.n;
-        xpa xpaVar = this.b;
-        xpa xpaVar2 = this.d;
-        xpa xpaVar3 = this.a;
+    public final synchronized void j(boolean z, boolean z2) {
+        boolean z3 = false;
         if (z) {
-            xpaVar3.measure(tn8.f(b + 71, size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(hl.M(20.0f), TLObject.FLAG_30));
-            xpaVar.measure(tn8.f(this.n + 71, size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(hl.M(20.0f), TLObject.FLAG_30));
-            inVar.measure(View.MeasureSpec.makeMeasureSpec((size - hl.M(this.n + 103)) - xpaVar3.getTextWidth(), xd6.a0 ? Integer.MIN_VALUE : 1073741824), View.MeasureSpec.makeMeasureSpec(hl.M(20.0f), TLObject.FLAG_30));
-            xpaVar2.measure(View.MeasureSpec.makeMeasureSpec((size - hl.M(this.n + 103)) - xpaVar3.getTextWidth(), xd6.a0 ? Integer.MIN_VALUE : 1073741824), View.MeasureSpec.makeMeasureSpec(hl.M(20.0f), TLObject.FLAG_30));
-        } else {
-            inVar.measure(View.MeasureSpec.makeMeasureSpec(size - hl.M(b), xd6.a0 ? Integer.MIN_VALUE : 1073741824), View.MeasureSpec.makeMeasureSpec(hl.M(20.0f), TLObject.FLAG_30));
-            xpaVar2.measure(View.MeasureSpec.makeMeasureSpec(size - hl.M(this.n), xd6.a0 ? Integer.MIN_VALUE : 1073741824), View.MeasureSpec.makeMeasureSpec(hl.M(20.0f), TLObject.FLAG_30));
-            int max = Math.max(inVar.d(), xpaVar2.getTextWidth());
-            xpaVar3.measure(View.MeasureSpec.makeMeasureSpec(Math.max(0, (size - hl.M(this.n + 71)) - max), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(hl.M(20.0f), TLObject.FLAG_30));
-            xpaVar.measure(View.MeasureSpec.makeMeasureSpec((size - hl.M(this.n + 71)) - max, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(hl.M(20.0f), TLObject.FLAG_30));
-        }
-        s59 s59Var = this.e;
-        if (s59Var.getVisibility() == 0) {
-            s59Var.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_31));
-        }
-        ImageView imageView = this.h;
-        if (imageView.getVisibility() == 0) {
-            imageView.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_31));
-        }
-        Switch r0 = this.f;
-        if (r0 != null) {
-            r0.measure(View.MeasureSpec.makeMeasureSpec(hl.M(37.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hl.M(20.0f), TLObject.FLAG_30));
-        }
-        setMeasuredDimension(size, M + (this.r ? 1 : 0));
-    }
-
-    public final void p(CharSequence charSequence, Drawable drawable, boolean z) {
-        this.s = c(false);
-        this.x = 18;
-        xpa xpaVar = this.a;
-        xpaVar.l(charSequence, false);
-        xpaVar.i(null);
-        this.R = null;
-        in inVar = this.c;
-        inVar.c(null, false, true);
-        s59 s59Var = this.e;
-        s59Var.setColorFilter((ColorFilter) null);
-        if (drawable instanceof p59) {
-            s59Var.setAnimation((p59) drawable);
-        } else {
-            s59Var.setImageDrawable(drawable);
-        }
-        s59Var.setVisibility(0);
-        inVar.setVisibility(8);
-        this.h.setVisibility(8);
-        s59Var.setPadding(0, hl.M(6.0f), 0, 0);
-        this.r = z;
-        setWillNotDraw(!z);
-        ul ulVar = this.L;
-        if (ulVar != null) {
-            ulVar.g(null, false);
-        }
-    }
-
-    public final void q(CharSequence charSequence, CharSequence charSequence2, boolean z, boolean z2) {
-        this.x = getDefaultImageLeft();
-        this.s = c(false);
-        xpa xpaVar = this.a;
-        xpaVar.l(charSequence, false);
-        xpaVar.i(null);
-        this.R = charSequence2;
-        in inVar = this.c;
-        inVar.c(charSequence2 == null ? null : TextUtils.ellipsize(charSequence2, inVar.getPaint(), hl.q.x / 2.5f, TextUtils.TruncateAt.END), z, true);
-        inVar.setVisibility(0);
-        this.d.setVisibility(8);
-        this.e.setVisibility(8);
-        this.h.setVisibility(8);
-        this.r = z2;
-        setWillNotDraw(!z2);
-        Switch r7 = this.f;
-        if (r7 != null) {
-            r7.setVisibility(8);
-        }
-        ul ulVar = this.L;
-        if (ulVar != null) {
-            ulVar.g(null, false);
-        }
-    }
-
-    public final void r(String str, String str2, boolean z, int i, int i2, int i3, boolean z2) {
-        this.x = getDefaultImageLeft();
-        this.s = c(false);
-        xpa xpaVar = this.a;
-        xpaVar.l(str, false);
-        xpaVar.i(null);
-        this.R = str2;
-        in inVar = this.c;
-        inVar.c(TextUtils.ellipsize(str2, inVar.getPaint(), hl.q.x / 2.5f, TextUtils.TruncateAt.END), z, true);
-        inVar.setVisibility(0);
-        this.d.setVisibility(8);
-        f(i2, i3, i);
-        this.h.setVisibility(8);
-        this.r = z2;
-        setWillNotDraw(!z2);
-        Switch r7 = this.f;
-        if (r7 != null) {
-            r7.setVisibility(8);
-        }
-        ul ulVar = this.L;
-        if (ulVar != null) {
-            ulVar.g(null, false);
-        }
-    }
-
-    public final void s(CharSequence charSequence, CharSequence charSequence2, int i, boolean z) {
-        u(charSequence, charSequence2, false, i, z);
-    }
-
-    public void setChecked(boolean z) {
-        this.f.c(z, true);
-    }
-
-    public void setCompactLayout(boolean z) {
-        this.S = z;
-    }
-
-    @Override // android.view.View
-    public void setEnabled(boolean z) {
-        i(z, true);
-    }
-
-    public void setImageLeft(int i) {
-        this.x = i;
-    }
-
-    public void setNeedDivider(boolean z) {
-        if (this.r != z) {
-            this.r = z;
-            setWillNotDraw(!z);
-            invalidate();
-        }
-    }
-
-    public void setOffsetFromImage(int i) {
-        this.s = i;
-    }
-
-    public void setPrioritizeTitleOverValue(boolean z) {
-        if (this.E != z) {
-            this.E = z;
-            requestLayout();
-        }
-    }
-
-    public void setSubtitle(CharSequence charSequence) {
-        boolean isEmpty = TextUtils.isEmpty(charSequence);
-        xpa xpaVar = this.b;
-        if (isEmpty) {
-            xpaVar.setVisibility(8);
-        } else {
-            xpaVar.setVisibility(0);
-            xpaVar.l(charSequence, false);
-        }
-    }
-
-    public void setTextColor(int i) {
-        this.N = false;
-        this.a.setTextColor(i);
-    }
-
-    public void setValueSticker(String str) {
-        if (this.L == null) {
-            ul ulVar = new ul(hl.M(30.0f), this);
-            this.L = ulVar;
-            if (this.G) {
-                ulVar.a();
+            if (((PowerManager.WakeLock) this.c) == null) {
+                if (((Context) this.b).checkSelfPermission("android.permission.WAKE_LOCK") != 0) {
+                    ald.f("WakeLockManager", "WAKE_LOCK permission not granted, can't acquire wake lock for playback");
+                    return;
+                }
+                PowerManager powerManager = (PowerManager) ((Context) this.b).getSystemService("power");
+                if (powerManager == null) {
+                    ald.f("WakeLockManager", "PowerManager is null, therefore not creating the WakeLock.");
+                    return;
+                } else {
+                    PowerManager.WakeLock newWakeLock = powerManager.newWakeLock(1, "ExoPlayer:WakeLockManager");
+                    this.c = newWakeLock;
+                    newWakeLock.setReferenceCounted(false);
+                }
             }
         }
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        if (isAttachedToWindow()) {
-            imageReceiver.I();
+        PowerManager.WakeLock wakeLock = (PowerManager.WakeLock) this.c;
+        if (wakeLock == null) {
+            return;
         }
-        addOnAttachStateChangeListener(new qk8(imageReceiver, (byte) 1));
-        imageReceiver.e0(str, "30_30", null, null, 0L);
-        this.L.g(new mi5(imageReceiver, (byte) 7), true);
-        invalidate();
-    }
-
-    public final void t(CharSequence charSequence, CharSequence charSequence2, Drawable drawable, boolean z) {
-        this.s = c(false);
-        this.x = 18;
-        xpa xpaVar = this.a;
-        xpaVar.l(charSequence, false);
-        xpaVar.i(null);
-        this.R = charSequence2;
-        in inVar = this.c;
-        inVar.c(charSequence2, false, true);
-        s59 s59Var = this.e;
-        s59Var.setColorFilter((ColorFilter) null);
-        if (drawable instanceof p59) {
-            s59Var.setAnimation((p59) drawable);
+        if (z && z2) {
+            z3 = true;
+        }
+        if (z3) {
+            wakeLock.acquire();
         } else {
-            s59Var.setImageDrawable(drawable);
-        }
-        s59Var.setVisibility(0);
-        inVar.setVisibility(0);
-        this.h.setVisibility(8);
-        s59Var.setPadding(0, hl.M(6.0f), 0, 0);
-        this.r = z;
-        setWillNotDraw(!z);
-        ul ulVar = this.L;
-        if (ulVar != null) {
-            ulVar.g(null, false);
+            wakeLock.release();
         }
     }
 
-    public final void u(CharSequence charSequence, CharSequence charSequence2, boolean z, int i, boolean z2) {
-        this.x = getDefaultImageLeft();
-        this.s = c(false);
-        xpa xpaVar = this.a;
-        xpaVar.l(charSequence, false);
-        xpaVar.i(null);
-        s59 s59Var = this.e;
-        s59Var.setVisibility(0);
-        in inVar = this.c;
-        if (charSequence2 != null) {
-            int max = (int) Math.max(1.0f, hl.q.x - ((ni5.h(charSequence, xpaVar.getTextPaint()) + hl.M(this.s)) + hl.M(16.0f)));
-            this.R = charSequence2;
-            inVar.c(TextUtils.ellipsize(charSequence2, inVar.getPaint(), max, TextUtils.TruncateAt.END), z, true);
-        } else {
-            inVar.c("", z, true);
+    public final int k(Context context, t25 t25Var) {
+        w1f.h(context);
+        w1f.h(t25Var);
+        int i = 0;
+        if (!t25Var.v()) {
+            return 0;
         }
-        inVar.setVisibility(0);
-        this.d.setVisibility(8);
-        this.h.setVisibility(8);
-        s59Var.setTranslationX(0.0f);
-        s59Var.setTranslationY(0.0f);
-        s59Var.setPadding(0, hl.M(7.0f), 0, 0);
-        s59Var.setImageResource(i);
-        this.r = z2;
-        setWillNotDraw(!z2);
-        Switch r9 = this.f;
-        if (r9 != null) {
-            r9.setVisibility(8);
+        int i2 = t25Var.i();
+        int n = n(i2);
+        if (n != -1) {
+            return n;
         }
-        ul ulVar = this.L;
-        if (ulVar != null) {
-            ulVar.g(null, false);
-        }
-    }
-
-    @Override // qrb
-    public final void updateColors() {
-        trb trbVar = this.F;
-        if (this.N || this.O) {
-            try {
-                a();
-                return;
-            } catch (Exception e) {
-                ed4.g(e, true);
-                return;
+        SparseIntArray sparseIntArray = (SparseIntArray) this.b;
+        synchronized (sparseIntArray) {
+            int i3 = 0;
+            while (true) {
+                if (i3 >= sparseIntArray.size()) {
+                    i = -1;
+                    break;
+                }
+                int keyAt = sparseIntArray.keyAt(i3);
+                if (keyAt > i2 && sparseIntArray.get(keyAt) == 0) {
+                    break;
+                }
+                i3++;
             }
-        }
-        try {
-            int v0 = xrb.v0(xrb.y6, trbVar);
-            int v02 = xrb.v0(xrb.I6, trbVar);
-            int e2 = e(v0);
-            int e3 = e(v02);
-            if (e2 == v0 && e3 == v02) {
-                return;
+            if (i == -1) {
+                i = ((z25) this.c).c(context, i2);
             }
-            this.b.setTextColor(e2);
-            this.c.setTextColor(e3);
-            this.d.setTextColor(e3);
-        } catch (Exception e4) {
-            ed4.g(e4, true);
+            sparseIntArray.put(i2, i);
         }
-    }
-
-    public final void v(CharSequence charSequence, Drawable drawable, boolean z) {
-        this.x = getDefaultImageLeft();
-        this.s = c(false);
-        xpa xpaVar = this.a;
-        xpaVar.l(charSequence, false);
-        xpaVar.i(null);
-        this.R = null;
-        in inVar = this.c;
-        inVar.c(null, false, true);
-        ImageView imageView = this.h;
-        imageView.setVisibility(0);
-        imageView.setImageDrawable(drawable);
-        inVar.setVisibility(8);
-        this.d.setVisibility(8);
-        s59 s59Var = this.e;
-        s59Var.setVisibility(8);
-        s59Var.setPadding(0, hl.M(7.0f), 0, 0);
-        this.r = z;
-        setWillNotDraw(!z);
-        Switch r7 = this.f;
-        if (r7 != null) {
-            r7.setVisibility(8);
-        }
-        ul ulVar = this.L;
-        if (ulVar != null) {
-            ulVar.g(null, false);
-        }
-    }
-
-    public final void w(CharSequence charSequence, boolean z) {
-        CharSequence ellipsize;
-        in inVar = this.c;
-        if (charSequence == null) {
-            ellipsize = "";
-        } else {
-            this.R = charSequence;
-            ellipsize = TextUtils.ellipsize(charSequence, inVar.getPaint(), hl.q.x / 2.5f, TextUtils.TruncateAt.END);
-        }
-        inVar.c(ellipsize, z, true);
-    }
-
-    @Override // qrb
-    public final void addColorKeys(HashSet hashSet) {
-    }
-
-    public int e(int i) {
         return i;
     }
 
-    public void setValueSticker(TLRPC.Document document) {
-        if (this.L == null) {
-            ul ulVar = new ul(hl.M(30.0f), this);
-            this.L = ulVar;
-            if (this.G) {
-                ulVar.a();
+    @Override // sc2
+    public final boolean l0(yc2 yc2Var, boolean z) {
+        return false;
+    }
+
+    @Override // sc2
+    public final boolean l1() {
+        return false;
+    }
+
+    @Override // sc2
+    public final /* synthetic */ boolean m1(a87 a87Var) {
+        return pp1.a(a87Var);
+    }
+
+    @Override // sc2
+    public final boolean m2(int i) {
+        return false;
+    }
+
+    public final int n(int i) {
+        int i2;
+        SparseIntArray sparseIntArray = (SparseIntArray) this.b;
+        synchronized (sparseIntArray) {
+            i2 = sparseIntArray.get(i, -1);
+        }
+        return i2;
+    }
+
+    @Override // sc2
+    public final boolean n1(yc2 yc2Var, int i) {
+        return false;
+    }
+
+    @Override // sc2
+    public final boolean n2(yc2 yc2Var, a87 a87Var) {
+        return false;
+    }
+
+    public final void o(Status status, boolean z) {
+        HashMap hashMap;
+        HashMap hashMap2;
+        Map map = (Map) this.b;
+        synchronized (map) {
+            hashMap = new HashMap(map);
+        }
+        Map map2 = (Map) this.c;
+        synchronized (map2) {
+            hashMap2 = new HashMap(map2);
+        }
+        for (Map.Entry entry : hashMap.entrySet()) {
+            if (z || ((Boolean) entry.getValue()).booleanValue()) {
+                ((BasePendingResult) entry.getKey()).e(status);
             }
         }
-        this.L.h(document, 1, true);
-        invalidate();
+        for (Map.Entry entry2 : hashMap2.entrySet()) {
+            if (z || ((Boolean) entry2.getValue()).booleanValue()) {
+                ((TaskCompletionSource) entry2.getKey()).trySetException(new zn(status));
+            }
+        }
     }
 
-    public pob(Context context, trb trbVar) {
-        this(20, trbVar, context, false, false);
+    @Override // com.google.android.gms.tasks.OnCompleteListener
+    public final void onComplete(Task task) {
+        boolean z;
+        zd1 zd1Var;
+        and andVar = (and) this.b;
+        zd1 zd1Var2 = (zd1) this.c;
+        pz6 pz6Var = andVar.b;
+        ph6 ph6Var = and.i;
+        if (task.isSuccessful()) {
+            Bundle bundle = (Bundle) task.getResult();
+            boolean z2 = bundle != null && bundle.containsKey("com.google.android.gms.cast.FLAG_OUTPUT_SWITCHER_ENABLED");
+            ph6Var.b("The module-to-client output switcher flag %s", true != z2 ? "not existed" : "existed");
+            if (z2) {
+                z = bundle.getBoolean("com.google.android.gms.cast.FLAG_OUTPUT_SWITCHER_ENABLED");
+                Log.i(ph6Var.a, ph6Var.d("Set up output switcher flags: %b (from module), %b (from CastOptions)", Boolean.valueOf(z), Boolean.valueOf(zd1Var2.y)));
+                boolean z3 = !z && zd1Var2.y;
+                if (pz6Var != null || (zd1Var = andVar.c) == null) {
+                }
+                boolean z4 = zd1Var.w;
+                boolean z5 = zd1Var.s;
+                qz6 qz6Var = new qz6();
+                if (Build.VERSION.SDK_INT >= 30) {
+                    qz6Var.b = z3;
+                    qz6Var.d = z4;
+                    qz6Var.c = z5;
+                }
+                pz6.i(new rz6(qz6Var));
+                Log.i(ph6Var.a, ph6Var.d("media transfer = %b, session transfer = %b, transfer to local = %b, in-app output switcher = %b", Boolean.valueOf(andVar.f), Boolean.valueOf(z3), Boolean.valueOf(z4), Boolean.valueOf(z5)));
+                if (z4) {
+                    iod iodVar = andVar.e;
+                    w1f.h(iodVar);
+                    gmd gmdVar = new gmd(iodVar);
+                    pz6.b();
+                    pz6.c().f = gmdVar;
+                    qff.a(sbf.c0);
+                    return;
+                }
+                return;
+            }
+        }
+        z = true;
+        Log.i(ph6Var.a, ph6Var.d("Set up output switcher flags: %b (from module), %b (from CastOptions)", Boolean.valueOf(z), Boolean.valueOf(zd1Var2.y)));
+        if (z) {
+        }
+        if (pz6Var != null) {
+        }
     }
 
-    public pob(int i, Context context, boolean z) {
-        this(i, null, context, z, false);
+    public final void p(nre nreVar) {
+        try {
+            J(nreVar, (uve) this.b);
+        } catch (Throwable th) {
+            grd.i("BillingLogger", "Unable to log.", th);
+        }
     }
 
-    public pob(Context context) {
-        this(20, null, context, false, false);
+    @Override // sc2
+    public final boolean p0(yc2 yc2Var, TLRPC.Chat chat) {
+        return false;
+    }
+
+    @Override // sc2
+    public final frb p2() {
+        return null;
+    }
+
+    @Override // uv7
+    public final e8d q0(View view, e8d e8dVar) {
+        hnc hncVar = (hnc) this.c;
+        e8d i = lmc.i(view, e8dVar);
+        if (i.a.n()) {
+            return i;
+        }
+        Rect rect = (Rect) this.b;
+        rect.left = i.b();
+        rect.top = i.d();
+        rect.right = i.c();
+        rect.bottom = i.a();
+        int childCount = hncVar.getChildCount();
+        for (int i2 = 0; i2 < childCount; i2++) {
+            e8d b = lmc.b(hncVar.getChildAt(i2), i);
+            rect.left = Math.min(b.b(), rect.left);
+            rect.top = Math.min(b.d(), rect.top);
+            rect.right = Math.min(b.c(), rect.right);
+            rect.bottom = Math.min(b.a(), rect.bottom);
+        }
+        return i.f(rect.left, rect.top, rect.right, rect.bottom);
+    }
+
+    public final void r(nre nreVar, int i, long j) {
+        try {
+            jve jveVar = (jve) ((uve) this.b).g();
+            jveVar.b();
+            uve.p((uve) jveVar.b, i);
+            uve uveVar = (uve) jveVar.a();
+            this.b = uveVar;
+            if (j != 0) {
+                jve jveVar2 = (jve) uveVar.g();
+                jveVar2.b();
+                uve.r((uve) jveVar2.b, j);
+                uveVar = (uve) jveVar2.a();
+            }
+            J(nreVar, uveVar);
+        } catch (Throwable th) {
+            grd.i("BillingLogger", "Unable to log.", th);
+        }
+    }
+
+    @Override // ujb
+    public final /* synthetic */ kjb s(int i, int i2, byte[] bArr) {
+        return mm9.c(this, bArr, i2);
+    }
+
+    @Override // sc2
+    public final String t(long j) {
+        String trim = ((EditTextBoldCursor) this.b).getText().toString().trim();
+        if (trim.length() > 16) {
+            trim = trim.substring(0, 16);
+        }
+        if (((vob) this.c).s || !TextUtils.isEmpty(trim)) {
+            return trim;
+        }
+        return null;
+    }
+
+    @Override // sc2
+    public final boolean t0(yc2 yc2Var, TLRPC.PollAnswer pollAnswer) {
+        return false;
+    }
+
+    @Override // com.google.android.gms.tasks.Continuation
+    public final Object then(Task task) {
+        nu9 nu9Var = (nu9) this.b;
+        Bundle bundle = (Bundle) this.c;
+        if (!task.isSuccessful()) {
+            return task;
+        }
+        Bundle bundle2 = (Bundle) task.getResult();
+        return (bundle2 == null || !bundle2.containsKey("google.messenger")) ? task : nu9Var.d(bundle).onSuccessTask(up3.d, pgd.a);
+    }
+
+    @Override // qjd
+    public final void u0(String str, long j, long j2, long j3) {
+        qjd qjdVar = (qjd) this.b;
+        if (qjdVar != null) {
+            qjdVar.u0(str, j, j2, j3);
+        }
+    }
+
+    @Override // z94
+    public final void v(int i, float f, float f2, aa4 aa4Var) {
+        o8d o8dVar = (o8d) this.c;
+        o8dVar.c.a(f);
+        o8dVar.d.a(f);
+        o8dVar.b.a(f);
+        ((Runnable) this.b).run();
+    }
+
+    public final void w(nre nreVar, long j, boolean z) {
+        try {
+            bre breVar = (bre) nreVar.g();
+            oxe oxeVar = (oxe) nreVar.o().g();
+            oxeVar.b();
+            oye.n((oye) oxeVar.b, z);
+            breVar.b();
+            nre.r((nre) breVar.b, (oye) oxeVar.a());
+            nre nreVar2 = (nre) breVar.a();
+            uve uveVar = (uve) this.b;
+            if (j != 0) {
+                jve jveVar = (jve) uveVar.g();
+                jveVar.b();
+                uve.r((uve) jveVar.b, j);
+                uveVar = (uve) jveVar.a();
+            }
+            J(nreVar2, uveVar);
+        } catch (Throwable th) {
+            grd.i("BillingLogger", "Unable to log.", th);
+        }
+    }
+
+    public final void x(nre nreVar, int i, long j, boolean z) {
+        try {
+            jve jveVar = (jve) ((uve) this.b).g();
+            jveVar.b();
+            uve.p((uve) jveVar.b, i);
+            this.b = (uve) jveVar.a();
+            bre breVar = (bre) nreVar.g();
+            oxe oxeVar = (oxe) nreVar.o().g();
+            oxeVar.b();
+            oye.n((oye) oxeVar.b, z);
+            breVar.b();
+            nre.r((nre) breVar.b, (oye) oxeVar.a());
+            nre nreVar2 = (nre) breVar.a();
+            uve uveVar = (uve) this.b;
+            if (j != 0) {
+                jve jveVar2 = (jve) uveVar.g();
+                jveVar2.b();
+                uve.r((uve) jveVar2.b, j);
+                uveVar = (uve) jveVar2.a();
+            }
+            J(nreVar2, uveVar);
+        } catch (Throwable th) {
+            grd.i("BillingLogger", "Unable to log.", th);
+        }
+    }
+
+    @Override // sc2
+    public final boolean x0(yc2 yc2Var) {
+        return false;
+    }
+
+    @Override // sc2
+    public final void x1(yc2 yc2Var, TLRPC.WebPage webPage, String str, boolean z) {
+        y01.u(yc2Var.getContext(), str);
+    }
+
+    public final void y(eue eueVar) {
+        try {
+            uye t = cze.t();
+            t.c((uve) this.b);
+            t.b();
+            cze.p((cze) t.b, eueVar);
+            ((z31) this.c).o((cze) t.a());
+        } catch (Throwable th) {
+            grd.i("BillingLogger", "Unable to log.", th);
+        }
+    }
+
+    @Override // sc2
+    public final boolean z1() {
+        return false;
+    }
+
+    @Override // sc2
+    public final void C1() {
+    }
+
+    @Override // sc2
+    public final void T0() {
+    }
+
+    @Override // sc2
+    public final void d() {
+    }
+
+    @Override // sc2
+    public final void g2() {
+    }
+
+    @Override // sc2
+    public final void h() {
+    }
+
+    @Override // sc2
+    public final void o2() {
+    }
+
+    @Override // sc2
+    public final void q() {
+    }
+
+    @Override // ujb
+    public final void reset() {
+    }
+
+    @Override // sc2
+    public final void s0() {
+    }
+
+    @Override // sc2
+    public final void A(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void F0(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void G(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void J1(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void L1(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void M0(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void P(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void Q0(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void Q1(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void R(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void T(a87 a87Var) {
+    }
+
+    @Override // sc2
+    public final void U0(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void X0(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void Y(int i) {
+    }
+
+    @Override // sc2
+    public final void Z0(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void e0(a87 a87Var) {
+    }
+
+    @Override // sc2
+    public final void h0(String str) {
+    }
+
+    @Override // sc2
+    public final void i2(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void k0(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void k1(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void l(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void q1(x77 x77Var) {
+    }
+
+    @Override // sc2
+    public final void q2(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void y1(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void B1(yc2 yc2Var, tq0 tq0Var) {
+    }
+
+    @Override // sc2
+    public final void D0(yc2 yc2Var, boolean z) {
+    }
+
+    @Override // sc2
+    public final void L0(yc2 yc2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+    }
+
+    @Override // sc2
+    public final void N1(String str, String str2) {
+    }
+
+    @Override // sc2
+    public final void P1(yc2 yc2Var, a88 a88Var) {
+    }
+
+    @Override // sc2
+    public final void U(yc2 yc2Var, TLRPC.MessageExtendedMedia messageExtendedMedia) {
+    }
+
+    @Override // sc2
+    public final void X1(yc2 yc2Var, TL_keyboard.KeyboardInlineButton keyboardInlineButton) {
+    }
+
+    @Override // sc2
+    public final void i0(yc2 yc2Var, int i) {
+    }
+
+    @Override // sc2
+    public final void m0(yc2 yc2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+    }
+
+    @Override // sc2
+    public final void o1(yc2 yc2Var, boolean z) {
+    }
+
+    @Override // sc2
+    public final void t1(yc2 yc2Var, int i) {
+    }
+
+    @Override // sc2
+    public final void v0(yc2 yc2Var, long j) {
+    }
+
+    public /* synthetic */ pob(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = obj2;
+    }
+
+    public /* synthetic */ pob(Object obj, Object obj2, boolean z, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+    }
+
+    public pob(Context context, uve uveVar) {
+        this.a = (byte) 15;
+        z31 z31Var = new z31((byte) 12);
+        try {
+            kac.b(context);
+            z31Var.c = kac.a().c(c61.e).a("PLAY_BILLING_LIBRARY", new w44("proto"), new jgd());
+        } catch (Throwable unused) {
+            z31Var.b = true;
+        }
+        this.c = z31Var;
+        this.b = uveVar;
+    }
+
+    @Override // sc2
+    public final void F(yc2 yc2Var, TLRPC.Document document, RectF rectF) {
+    }
+
+    @Override // sc2
+    public final void I1(yc2 yc2Var, TLObject tLObject, boolean z) {
+    }
+
+    @Override // sc2
+    public final void M(yc2 yc2Var, CharacterStyle characterStyle, boolean z) {
+    }
+
+    @Override // sc2
+    public final void N0(yc2 yc2Var, float f, float f2) {
+    }
+
+    @Override // sc2
+    public final void d2(yc2 yc2Var, float f, float f2) {
+    }
+
+    @Override // sc2
+    public final void i1(yc2 yc2Var, float f, float f2) {
+    }
+
+    @Override // sc2
+    public final void l2(yc2 yc2Var, boolean z, boolean z2) {
+    }
+
+    @Override // sc2
+    public final void o0(yc2 yc2Var, int i, int i2) {
+    }
+
+    @Override // sc2
+    public final void u(yc2 yc2Var, float f, float f2) {
+    }
+
+    @Override // sc2
+    public final void u1(yc2 yc2Var, boolean z, boolean z2) {
+    }
+
+    public pob(IBinder iBinder) {
+        this.a = (byte) 22;
+        String interfaceDescriptor = iBinder.getInterfaceDescriptor();
+        if (Objects.equals(interfaceDescriptor, "android.os.IMessenger")) {
+            this.b = new Messenger(iBinder);
+            this.c = null;
+        } else if (Objects.equals(interfaceDescriptor, "com.google.android.gms.iid.IMessengerCompat")) {
+            this.c = new rxd(iBinder);
+            this.b = null;
+        } else {
+            Log.w("MessengerIpcClient", "Invalid interface descriptor: ".concat(String.valueOf(interfaceDescriptor)));
+            throw new RemoteException();
+        }
+    }
+
+    public pob(mxd mxdVar) {
+        this.a = (byte) 20;
+        this.c = new y2f();
+        this.b = mxdVar;
+        qcf.O3();
+    }
+
+    public pob(z25 z25Var) {
+        this.a = (byte) 7;
+        this.b = new SparseIntArray();
+        w1f.h(z25Var);
+        this.c = z25Var;
+    }
+
+    public /* synthetic */ pob(byte b, boolean z) {
+        this.a = b;
+    }
+
+    public pob(xlc xlcVar) {
+        this.a = (byte) 1;
+        this.b = xlcVar;
+        f22 f22Var = new f22();
+        f22Var.a = 0;
+        this.c = f22Var;
+    }
+
+    public pob(Context context, byte b) {
+        this.a = b;
+        switch (b) {
+            case 23:
+                this.c = new AtomicLong(-1L);
+                this.b = new oc4(context, oc4.o, new mpb("mlkit:vision"), w25.c);
+                break;
+            default:
+                this.b = context;
+                break;
+        }
+    }
+
+    public pob(hnc hncVar) {
+        this.a = (byte) 2;
+        this.c = hncVar;
+        this.b = new Rect();
+    }
+
+    @Override // sc2
+    public final void W(yc2 yc2Var, TLRPC.User user, float f, float f2) {
+    }
+
+    @Override // sc2
+    public final void m(yc2 yc2Var, TLRPC.PollAnswer pollAnswer, TLRPC.MessageMedia messageMedia, int i) {
+    }
+
+    @Override // sc2
+    public final void r0(yc2 yc2Var, float f, float f2, boolean z) {
+    }
+
+    @Override // sc2
+    public final void z(yc2 yc2Var, TLRPC.User user, TLRPC.Document document, String str) {
+    }
+
+    @Override // sc2
+    public final void H(yc2 yc2Var, int i, float f, float f2, boolean z) {
+    }
+
+    @Override // sc2
+    public final void V0(yc2 yc2Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
+    }
+
+    @Override // sc2
+    public final void b1(yc2 yc2Var, ArrayList arrayList, int i, int i2, int i3) {
+    }
+
+    @Override // sc2
+    public final void W1(yc2 yc2Var, TLRPC.Chat chat, int i, float f, float f2, boolean z) {
+    }
+
+    @Override // sc2
+    public final void w1(a87 a87Var, String str, String str2, String str3, String str4, int i, int i2) {
     }
 }

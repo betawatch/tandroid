@@ -1,53 +1,56 @@
 // default package
 
-import android.content.Intent;
-import org.telegram.messenger.voip.VoIPService;
+import java.nio.ByteBuffer;
+import java.nio.channels.WritableByteChannel;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class loc implements n4 {
-    public final /* synthetic */ noc a;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class loc extends d4 {
+    public int f;
+    public int h;
+    public String n;
+    public final long[] r;
 
-    public loc(noc nocVar) {
-        this.a = nocVar;
+    public loc(String str) {
+        super(str);
+        this.n = "";
+        this.r = new long[3];
     }
 
-    public final void a() {
-        noc nocVar = this.a;
-        if (nocVar.p0 != 17) {
-            if (nocVar.b.checkSelfPermission("android.permission.RECORD_AUDIO") != 0) {
-                nocVar.b.requestPermissions(new String[]{"android.permission.RECORD_AUDIO"}, 101);
-                return;
-            } else {
-                if (VoIPService.getSharedState() != null) {
-                    nocVar.i(new y1c(this, (byte) 29));
-                    return;
-                }
-                return;
-            }
+    @Override // b2, cz0
+    public final void getBox(WritableByteChannel writableByteChannel) {
+        writableByteChannel.write(d());
+        ByteBuffer allocate = ByteBuffer.allocate(78);
+        allocate.position(6);
+        yve.d(1, allocate);
+        yve.d(0, allocate);
+        yve.d(0, allocate);
+        long[] jArr = this.r;
+        allocate.putInt((int) jArr[0]);
+        allocate.putInt((int) jArr[1]);
+        allocate.putInt((int) jArr[2]);
+        yve.d(this.f, allocate);
+        yve.d(this.h, allocate);
+        yve.b(allocate, 72.0d);
+        yve.b(allocate, 72.0d);
+        allocate.putInt(0);
+        yve.d(1, allocate);
+        allocate.put((byte) (e8f.b(this.n) & nr7.d4));
+        allocate.put(e8f.a(this.n));
+        int b = e8f.b(this.n);
+        while (b < 31) {
+            b++;
+            allocate.put((byte) 0);
         }
-        Intent intent = new Intent(nocVar.b, (Class<?>) VoIPService.class);
-        intent.putExtra("user_id", nocVar.d.id);
-        intent.putExtra("is_outgoing", true);
-        intent.putExtra("start_incall_activity", false);
-        intent.putExtra("video_call", nocVar.U0);
-        intent.putExtra("can_video_call", nocVar.U0);
-        intent.putExtra("account", nocVar.a);
-        try {
-            nocVar.b.startService(intent);
-        } catch (Throwable th) {
-            ed4.g(th, true);
-        }
+        yve.d(24, allocate);
+        yve.d(65535, allocate);
+        writableByteChannel.write((ByteBuffer) allocate.rewind());
+        c(writableByteChannel);
     }
 
-    public final void b() {
-        noc nocVar = this.a;
-        if (nocVar.p0 == 17) {
-            nocVar.u0.b();
-        } else if (VoIPService.getSharedState() != null) {
-            VoIPService.getSharedState().declineIncomingCall();
-        } else {
-            nocVar.u0.b();
-        }
+    @Override // b2, cz0
+    public final long getSize() {
+        long b = b();
+        return 78 + b + (b + 86 >= 4294967296L ? 16 : 8);
     }
 }

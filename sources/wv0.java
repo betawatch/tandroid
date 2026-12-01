@@ -1,139 +1,24 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Paint;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
+import android.webkit.WebView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class wv0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xw0 b;
+public final class wv0 implements WebView.FindListener {
+    public final /* synthetic */ yv0 a;
 
-    public /* synthetic */ wv0(xw0 xw0Var, byte b) {
-        this.a = b;
-        this.b = xw0Var;
+    public wv0(yv0 yv0Var) {
+        this.a = yv0Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 1;
-        xw0 xw0Var = this.b;
-        switch (b) {
-            case 0:
-                xw0Var.q();
-                break;
-            case 1:
-                if (!xw0Var.e0 && xw0Var.L != 0) {
-                    TLRPC.TL_messages_prolongWebView tL_messages_prolongWebView = new TLRPC.TL_messages_prolongWebView();
-                    tL_messages_prolongWebView.bot = ef7.s1(xw0Var.I).o1(xw0Var.J);
-                    tL_messages_prolongWebView.peer = ef7.s1(xw0Var.I).j1(xw0Var.K);
-                    tL_messages_prolongWebView.query_id = xw0Var.L;
-                    tL_messages_prolongWebView.silent = false;
-                    if (xw0Var.M != 0) {
-                        kba.B(xw0Var.I);
-                        int i = xw0Var.M;
-                        TLRPC.TL_inputReplyToMessage tL_inputReplyToMessage = new TLRPC.TL_inputReplyToMessage();
-                        tL_inputReplyToMessage.reply_to_msg_id = i;
-                        tL_messages_prolongWebView.reply_to = tL_inputReplyToMessage;
-                        if (xw0Var.N != 0) {
-                            tL_inputReplyToMessage.monoforum_peer_id = ef7.s1(xw0Var.I).j1(xw0Var.N);
-                            tL_messages_prolongWebView.reply_to.flags |= 32;
-                        }
-                        tL_messages_prolongWebView.flags |= 1;
-                    } else if (xw0Var.N != 0) {
-                        TLRPC.TL_inputReplyToMonoForum tL_inputReplyToMonoForum = new TLRPC.TL_inputReplyToMonoForum();
-                        tL_messages_prolongWebView.reply_to = tL_inputReplyToMonoForum;
-                        tL_inputReplyToMonoForum.monoforum_peer_id = ef7.s1(xw0Var.I).j1(xw0Var.N);
-                        tL_messages_prolongWebView.flags |= 1;
-                    }
-                    ConnectionsManager.getInstance(xw0Var.I).sendRequest(tL_messages_prolongWebView, new tv0(xw0Var, b2));
-                    break;
-                }
-                break;
-            case 2:
-                xw0Var.I();
-                break;
-            case 3:
-                xw0Var.x.requestLayout();
-                break;
-            case 4:
-                if (!xw0Var.E.A()) {
-                    xw0Var.v();
-                    break;
-                }
-                break;
-            case 5:
-                xw0Var.z0 = true;
-                xw0Var.m(true);
-                break;
-            case 6:
-                xw0Var.w();
-                break;
-            case 7:
-                ow0 ow0Var = xw0Var.x;
-                float swipeOffsetY = ow0Var.getSwipeOffsetY();
-                Paint paint = xw0Var.Q;
-                if (swipeOffsetY > 0.0f) {
-                    paint.setAlpha((int) ((1.0f - xxe.a(ow0Var.getSwipeOffsetY() / ow0Var.getHeight(), 0.0f, 1.0f)) * 64.0f));
-                } else {
-                    paint.setAlpha(64);
-                }
-                xw0Var.f.invalidate();
-                xw0Var.E.l(false, false);
-                if (xw0Var.d != null) {
-                    float f = (1.0f - (Math.min(ow0Var.getTopActionBarOffsetY(), ow0Var.getTranslationY() - ow0Var.getTopActionBarOffsetY()) / ow0Var.getTopActionBarOffsetY()) > 0.5f ? 1 : 0) * 100.0f;
-                    pta ptaVar = xw0Var.d;
-                    qta qtaVar = ptaVar.m;
-                    if (((float) qtaVar.i) != f) {
-                        qtaVar.i = f;
-                        ptaVar.h();
-                    }
-                }
-                if (xw0Var.f0) {
-                    int i2 = xw0Var.n.bottom;
-                } else {
-                    ow0Var.getSwipeOffsetY();
-                }
-                System.currentTimeMillis();
-                break;
-            case 8:
-                xw0Var.E.l(true, false);
-                break;
-            case 9:
-                Activity activity = xw0Var.m0;
-                if (activity instanceof LaunchActivity) {
-                    ((LaunchActivity) activity).t0(cv1.fa(xw0Var.J));
-                }
-                xw0Var.m(true);
-                break;
-            case 10:
-                pw0 pw0Var = xw0Var.E;
-                pw0Var.getClass();
-                pw0Var.Q = System.currentTimeMillis();
-                pw0Var.v("settings_button_pressed", null);
-                break;
-            case 11:
-                qu6.d0(xw0Var.I).z0(xw0Var.J, qu6.f2 ? 1 : 0, null);
-                break;
-            case 12:
-                n01.u(xw0Var.getContext(), xd6.M0(2131752866, null));
-                break;
-            case 13:
-                ef9.F0(xw0Var.I, xw0Var.getContext(), new e31(p11.a(xw0Var.getContext()), xw0Var.G), xw0Var.J);
-                break;
-            case 14:
-                xw0.l(xw0Var.I, xw0Var.J, new wv0(xw0Var, (byte) 15));
-                break;
-            case 15:
-                xw0Var.m(false);
-                break;
-            default:
-                xw0Var.m(false);
-                break;
+    @Override // android.webkit.WebView.FindListener
+    public final void onFindResultReceived(int i, int i2, boolean z) {
+        yv0 yv0Var = this.a;
+        yv0Var.H = i;
+        yv0Var.I = i2;
+        Runnable runnable = yv0Var.J;
+        if (runnable != null) {
+            runnable.run();
         }
     }
 }

@@ -1,75 +1,23 @@
 // default package
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class k8f {
-    public static d8f a;
+public final class k8f implements gv7 {
+    public static final k8f a = new k8f();
+    public static final qc4 b = new qc4("isForegroundConfidenceMaskEnabled", m00.n(nsb.q(qsd.class, new kqd(1))));
+    public static final qc4 c = new qc4("isForegroundBitmapEnabled", m00.n(nsb.q(qsd.class, new kqd(2))));
+    public static final qc4 d = new qc4("isMultipleSubjectsEnabled", m00.n(nsb.q(qsd.class, new kqd(3))));
+    public static final qc4 e = new qc4("isSubjectConfidenceMaskEnabled", m00.n(nsb.q(qsd.class, new kqd(4))));
+    public static final qc4 f = new qc4("isSubjectBitmapEnabled", m00.n(nsb.q(qsd.class, new kqd(5))));
 
-    public static String a(String str, Object... objArr) {
-        int length;
-        int length2;
-        int indexOf;
-        String j;
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            length = objArr.length;
-            if (i2 >= length) {
-                break;
-            }
-            Object obj = objArr[i2];
-            if (obj == null) {
-                j = "null";
-            } else {
-                try {
-                    j = obj.toString();
-                } catch (Exception e) {
-                    String o = uv6.o(obj.getClass().getName(), "@", Integer.toHexString(System.identityHashCode(obj)));
-                    Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(o), (Throwable) e);
-                    j = b00.j("<", o, " threw ", e.getClass().getName(), ">");
-                }
-            }
-            objArr[i2] = j;
-            i2++;
-        }
-        StringBuilder sb = new StringBuilder(str.length() + (length << 4));
-        int i3 = 0;
-        while (true) {
-            length2 = objArr.length;
-            if (i >= length2 || (indexOf = str.indexOf("%s", i3)) == -1) {
-                break;
-            }
-            sb.append((CharSequence) str, i3, indexOf);
-            sb.append(objArr[i]);
-            i++;
-            i3 = indexOf + 2;
-        }
-        sb.append((CharSequence) str, i3, str.length());
-        if (i < length2) {
-            sb.append(" [");
-            sb.append(objArr[i]);
-            for (int i4 = i + 1; i4 < objArr.length; i4++) {
-                sb.append(", ");
-                sb.append(objArr[i4]);
-            }
-            sb.append(']');
-        }
-        return sb.toString();
-    }
-
-    public static synchronized z6f b(n5f n5fVar) {
-        z6f z6fVar;
-        synchronized (k8f.class) {
-            d8f d8fVar = a;
-            if (d8fVar == null) {
-                d8fVar = new d8f((byte) 0);
-                a = d8fVar;
-            }
-            z6fVar = (z6f) d8fVar.c(n5fVar);
-        }
-        return z6fVar;
+    @Override // u44
+    public final void a(Object obj, Object obj2) {
+        vmf vmfVar = (vmf) obj;
+        hv7 hv7Var = (hv7) obj2;
+        hv7Var.a(b, vmfVar.a);
+        hv7Var.a(c, vmfVar.b);
+        hv7Var.a(d, vmfVar.c);
+        hv7Var.a(e, vmfVar.d);
+        hv7Var.a(f, vmfVar.e);
     }
 }

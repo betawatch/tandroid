@@ -1,335 +1,354 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class pj7 {
-    public final float[] a;
-    public final float[] b;
-    public final float c;
-    public final float d;
-    public final float e;
-    public final boolean f;
-    public final float[] g;
-    public final float[] h;
-    public final float[] i;
-    public final float[] j = new float[3];
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import org.webrtc.MediaStreamTrack;
 
-    public pj7(float[] fArr, float[] fArr2, float f, float f2, float f3) {
-        this.a = fArr;
-        this.b = fArr2;
-        this.c = f;
-        this.d = f2;
-        this.e = f3;
-        this.f = f2 > f;
-        this.g = new float[fArr.length];
-        this.h = new float[fArr.length];
-        this.i = new float[fArr.length];
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public abstract class pj7 {
+    public static final ArrayList a = new ArrayList();
+    public static final Pattern b = Pattern.compile("^mp4a\\.([a-zA-Z0-9]{2})(?:\\.([0-9]{1,2}))?$");
+
+    public static boolean a(String str, String str2) {
+        c59 f;
+        int a2;
+        if (str == null) {
+            return false;
+        }
+        switch (str) {
+            case "audio/mp4a-latm":
+                if (str2 != null && (f = f(str2)) != null && (a2 = f.a()) != 0 && a2 != 16) {
+                }
+                break;
+        }
+        return false;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:75:0x01ab  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(int[] iArr, int[] iArr2, float f, qj7 qj7Var, boolean z) {
-        float[] fArr;
-        float[] fArr2;
-        float[] fArr3;
-        float[] fArr4;
-        int i;
-        int i2;
-        float f2;
-        int i3;
-        int i4;
-        float[] fArr5;
-        float f3;
-        float min;
-        int i5;
-        float f4;
-        float f5;
-        int i6;
-        int i7;
-        pj7 pj7Var = this;
-        int length = iArr.length;
-        int length2 = iArr2.length;
-        int i8 = 0;
-        int i9 = 0;
-        float f6 = 0.0f;
-        while (true) {
-            fArr = pj7Var.h;
-            fArr2 = pj7Var.a;
-            fArr3 = pj7Var.g;
-            if (i8 >= length2) {
-                break;
-            }
-            int i10 = iArr2[i8];
-            int i11 = 0;
-            int i12 = 0;
-            double d = 0.0d;
-            while (i12 < i10) {
-                float[] fArr6 = fArr3;
-                float f7 = fArr2[iArr[i9 + i12]];
-                if (f7 > 0.0f) {
-                    i6 = i8;
-                    i7 = i9;
-                    i11++;
-                    d = Math.log(f7) + d;
-                } else {
-                    i6 = i8;
-                    i7 = i9;
+    public static String b(String str, String str2) {
+        if (str != null && str2 != null) {
+            String[] e0 = jhc.e0(str);
+            StringBuilder sb = new StringBuilder();
+            for (String str3 : e0) {
+                if (str2.equals(d(str3))) {
+                    if (sb.length() > 0) {
+                        sb.append(",");
+                    }
+                    sb.append(str3);
                 }
-                i12++;
-                i8 = i6;
-                fArr3 = fArr6;
-                i9 = i7;
             }
-            float[] fArr7 = fArr3;
-            int i13 = i8;
-            int i14 = i9;
-            float exp = i11 > 0 ? (float) Math.exp(d / i11) : 1.0f;
-            float f8 = 0.0f;
-            int i15 = 0;
-            while (i15 < i10) {
-                int i16 = i14 + i15;
-                float f9 = fArr2[iArr[i16]];
-                if (f9 > 0.0f) {
-                    i5 = i15;
-                    f4 = f8;
-                    f5 = uv6.x(f9, exp, 1.22f, 0.8196721f);
-                } else {
-                    i5 = i15;
-                    f4 = f8;
-                    f5 = 1.0f;
-                }
-                fArr7[i16] = f5;
-                f8 = f4 + f5;
-                i15 = i5 + 1;
+            if (sb.length() > 0) {
+                return sb.toString();
             }
-            float f10 = f8;
-            for (int i17 = 0; i17 < i10; i17++) {
-                int i18 = i14 + i17;
-                fArr7[i18] = fArr7[i18] / f10;
-            }
-            float f11 = 1.0f / (exp * f10);
-            fArr[i13] = f11;
-            f6 += f11;
-            i9 = i14 + iArr2[i13];
-            i8 = i13 + 1;
         }
-        float f12 = 1.0f;
-        int i19 = 0;
-        while (i19 <= 8) {
-            float f13 = 8.0f;
-            float f14 = i19 / 8.0f;
-            float f15 = 0.0f;
-            int i20 = 0;
-            while (true) {
-                fArr4 = pj7Var.i;
-                if (i20 >= length2) {
-                    break;
+        return null;
+    }
+
+    public static int c(String str, String str2) {
+        c59 f;
+        str.getClass();
+        switch (str) {
+            case "audio/eac3-joc":
+                return 18;
+            case "audio/vnd.dts.hd;profile=lbr":
+                return 8;
+            case "audio/vnd.dts":
+                return 7;
+            case "audio/mp4a-latm":
+                if (str2 == null || (f = f(str2)) == null) {
+                    return 0;
                 }
-                float f16 = f13;
-                int i21 = i20;
-                int i22 = length;
-                float pow = (float) (Math.pow(iArr2[i20] / length, f14) * Math.pow(fArr[i20] / f6, f12 - f14));
-                fArr4[i21] = pow;
-                f15 += pow;
-                i20 = i21 + 1;
-                i19 = i19;
-                f13 = f16;
-                length = i22;
-                f6 = f6;
-                fArr = fArr;
+                return f.a();
+            case "audio/ac3":
+                return 5;
+            case "audio/ac4":
+                return 17;
+            case "audio/dsd":
+                return 31;
+            case "audio/vnd.dts.uhd;profile=p2":
+                return 30;
+            case "audio/eac3":
+                return 6;
+            case "audio/mpeg":
+                return 9;
+            case "audio/opus":
+                return 20;
+            case "audio/vnd.dts.hd":
+                return 8;
+            case "audio/true-hd":
+                return 14;
+            default:
+                return 0;
+        }
+    }
+
+    public static String d(String str) {
+        c59 f;
+        String str2 = null;
+        if (str != null) {
+            String c = gxd.c(str.trim());
+            if (c.startsWith("avc1") || c.startsWith("avc3")) {
+                return "video/avc";
             }
-            int i23 = length;
-            int i24 = i19;
-            float f17 = f13;
-            float f18 = f6;
-            float[] fArr8 = fArr;
-            for (int i25 = 0; i25 < length2; i25++) {
-                fArr4[i25] = fArr4[i25] / f15;
+            if (c.startsWith("hev1") || c.startsWith("hvc1")) {
+                return "video/hevc";
             }
-            float f19 = pj7Var.e;
-            float[] fArr9 = pj7Var.b;
-            boolean z2 = pj7Var.f;
-            float f20 = pj7Var.c;
-            float[] fArr10 = pj7Var.j;
-            if (z2) {
-                int i26 = 0;
-                int i27 = 0;
-                double d2 = 0.0d;
-                double d3 = 0.0d;
-                i2 = 1;
-                while (i26 < iArr2.length) {
-                    int i28 = 0;
-                    while (i28 < iArr2[i26]) {
-                        int i29 = iArr[i27];
-                        float f21 = fArr2[i29];
-                        int i30 = i26;
-                        int i31 = length2;
-                        double d4 = f21 > 0.0f ? fArr9[i29] : 0.3f;
-                        if (f21 <= 0.0f) {
-                            f21 = f12;
-                        }
-                        d2 = (Math.log((f21 * fArr4[i30]) / fArr3[i27]) * d4) + d2;
-                        d3 += d4;
-                        i28++;
-                        i27++;
-                        length2 = i31;
-                        i26 = i30;
-                    }
-                    i26++;
+            if (c.startsWith("vvc1") || c.startsWith("vvi1")) {
+                return "video/vvc";
+            }
+            if (c.startsWith("dvav") || c.startsWith("dva1") || c.startsWith("dvhe") || c.startsWith("dvh1") || c.startsWith("dav1")) {
+                return "video/dolby-vision";
+            }
+            if (c.startsWith("av01")) {
+                return "video/av01";
+            }
+            if (c.startsWith("vp9") || c.startsWith("vp09")) {
+                return "video/x-vnd.on2.vp9";
+            }
+            if (c.startsWith("vp8") || c.startsWith("vp08")) {
+                return "video/x-vnd.on2.vp8";
+            }
+            if (c.startsWith("mp4a")) {
+                if (c.startsWith("mp4a.") && (f = f(c)) != null) {
+                    str2 = e(f.b);
                 }
-                i = length2;
-                f2 = 0.3f;
-                float exp2 = (float) Math.exp(d2 / d3);
-                float f22 = pj7Var.d;
-                fArr10[0] = Math.max(f20, Math.min(f22, exp2));
-                if (f19 >= f20 && f19 <= f22) {
-                    fArr10[1] = f19;
-                    i3 = 2;
-                    i4 = 0;
-                    while (i4 < i3) {
-                        float f23 = fArr10[i4];
-                        int i32 = i3;
-                        int i33 = i4;
-                        float log = (float) Math.log(f23);
-                        if (f19 > 0.0f) {
-                            fArr5 = fArr9;
-                            f3 = (Math.abs(log - ((float) Math.log(f19))) * 0.08f) + 0.0f;
-                        } else {
-                            fArr5 = fArr9;
-                            f3 = 0.0f;
-                        }
-                        if (z2) {
-                            f3 = b00.x(log, 0.4f, log, f3);
-                        }
-                        float f24 = f + f3;
-                        int length3 = iArr.length;
-                        float f25 = Float.MAX_VALUE;
-                        float[] fArr11 = fArr5;
-                        float f26 = 0.0f;
-                        float f27 = 0.0f;
-                        int i34 = 0;
-                        int i35 = 0;
-                        while (i34 < iArr2.length) {
-                            float f28 = fArr4[i34];
-                            int i36 = i35;
-                            int i37 = i34;
-                            float f29 = f26;
-                            int i38 = i36;
-                            float f30 = f19;
-                            int i39 = 0;
-                            while (i39 < iArr2[i37]) {
-                                float f31 = fArr3[i38] * f28;
-                                f25 = Math.min(f25, f31);
-                                float max = Math.max(f29, f31);
-                                float f32 = fArr2[iArr[i38]];
-                                int i40 = i39;
-                                float f33 = (fArr3[i38] * f23) / f28;
-                                if (f32 > 0.0f) {
-                                    float min2 = f12 - (Math.min(f32, f33) / Math.max(f32, f33));
-                                    min = (((min2 * 1.5f * min2) + min2) * fArr11[iArr[i38]]) + f27;
-                                } else {
-                                    float f34 = f12;
-                                    min = ((f34 - (Math.min(f34, f33) / Math.max(f34, f33))) * f2) + f27;
-                                }
-                                float f35 = min;
-                                float log2 = (float) Math.log(f31 * length3);
-                                f27 = b00.x(log2, f2, log2, f35);
-                                i39 = i40 + 1;
-                                i38++;
-                                f29 = max;
-                                f12 = 1.0f;
-                            }
-                            int i41 = i37 + 1;
-                            i35 = i38;
-                            f19 = f30;
-                            f12 = 1.0f;
-                            f26 = f29;
-                            i34 = i41;
-                        }
-                        float f36 = f19;
-                        float log3 = (float) Math.log((f26 / f25) / 1.5f);
-                        if (log3 > 0.0f) {
-                            f27 = (log3 * f17) + f27;
-                        }
-                        float f37 = f24 + f27;
-                        if (f37 < qj7Var.f - 1.0E-5f) {
-                            int length4 = iArr.length;
-                            qj7Var.f = f37;
-                            qj7Var.d = z;
-                            qj7Var.c = (int[]) iArr.clone();
-                            qj7Var.e = (int[]) iArr2.clone();
-                            f12 = 1.0f;
-                            qj7Var.a = z ? 1.0f / f23 : f23;
-                            qj7Var.b = new float[length4 << 2];
-                            float f38 = 0.0f;
-                            int i42 = 0;
-                            int i43 = 0;
-                            while (i42 < iArr2.length) {
-                                float f39 = i42 == iArr2.length + (-1) ? 1.0f : fArr4[i42] + f38;
-                                float f40 = 0.0f;
-                                int i44 = 0;
-                                while (true) {
-                                    int i45 = iArr2[i42];
-                                    if (i44 < i45) {
-                                        float f41 = i44 == i45 + (-1) ? 1.0f : f40 + fArr3[i43];
-                                        int i46 = iArr[i43];
-                                        int i47 = i42;
-                                        float[] fArr12 = qj7Var.b;
-                                        int i48 = i46 << 2;
-                                        if (z) {
-                                            fArr12[i48] = f38;
-                                            fArr12[i48 + 1] = f40;
-                                            fArr12[i48 + 2] = f39;
-                                            fArr12[i48 + 3] = f41;
-                                        } else {
-                                            fArr12[i48] = f40;
-                                            fArr12[i48 + 1] = f38;
-                                            fArr12[i48 + 2] = f41;
-                                            fArr12[i48 + 3] = f39;
-                                        }
-                                        i44++;
-                                        i43++;
-                                        f40 = f41;
-                                        i42 = i47;
-                                    }
-                                }
-                                i42++;
-                                f38 = f39;
-                            }
-                        } else {
-                            f12 = 1.0f;
-                        }
-                        i4 = i33 + 1;
-                        f2 = 0.3f;
-                        i3 = i32;
-                        fArr9 = fArr11;
-                        f19 = f36;
-                    }
-                    i19 = i24 + 1;
-                    pj7Var = this;
-                    length = i23;
-                    f6 = f18;
-                    fArr = fArr8;
-                    length2 = i;
+                return str2 == null ? "audio/mp4a-latm" : str2;
+            }
+            if (c.startsWith("mha1")) {
+                return "audio/mha1";
+            }
+            if (c.startsWith("mhm1")) {
+                return "audio/mhm1";
+            }
+            if (c.startsWith("ac-3") || c.startsWith("dac3")) {
+                return "audio/ac3";
+            }
+            if (c.startsWith("ec-3") || c.startsWith("dec3")) {
+                return "audio/eac3";
+            }
+            if (c.startsWith("ec+3")) {
+                return "audio/eac3-joc";
+            }
+            if (c.startsWith("ac-4") || c.startsWith("dac4")) {
+                return "audio/ac4";
+            }
+            if (c.startsWith("dtsc")) {
+                return "audio/vnd.dts";
+            }
+            if (c.startsWith("dtse")) {
+                return "audio/vnd.dts.hd;profile=lbr";
+            }
+            if (c.startsWith("dtsh") || c.startsWith("dtsl")) {
+                return "audio/vnd.dts.hd";
+            }
+            if (c.startsWith("dtsx")) {
+                return "audio/vnd.dts.uhd;profile=p2";
+            }
+            if (c.startsWith("opus")) {
+                return "audio/opus";
+            }
+            if (c.startsWith("vorbis")) {
+                return "audio/vorbis";
+            }
+            if (c.startsWith("flac")) {
+                return "audio/flac";
+            }
+            if (c.startsWith("stpp")) {
+                return "application/ttml+xml";
+            }
+            if (c.startsWith("wvtt")) {
+                return "text/vtt";
+            }
+            if (c.contains("cea708")) {
+                return "application/cea-708";
+            }
+            if (c.contains("eia608") || c.contains("cea608")) {
+                return "application/cea-608";
+            }
+            ArrayList arrayList = a;
+            if (arrayList.size() > 0) {
+                arrayList.get(0).getClass();
+                kic.d();
+                return null;
+            }
+        }
+        return null;
+    }
+
+    public static String e(int i) {
+        if (i == 32) {
+            return "video/mp4v-es";
+        }
+        if (i == 33) {
+            return "video/avc";
+        }
+        if (i == 35) {
+            return "video/hevc";
+        }
+        if (i == 64) {
+            return "audio/mp4a-latm";
+        }
+        if (i == 163) {
+            return "video/wvc1";
+        }
+        if (i == 177) {
+            return "video/x-vnd.on2.vp9";
+        }
+        if (i == 221) {
+            return "audio/vorbis";
+        }
+        if (i == 165) {
+            return "audio/ac3";
+        }
+        if (i == 166) {
+            return "audio/eac3";
+        }
+        switch (i) {
+            case 96:
+            case nr7.h1 /* 97 */:
+            case nr7.i1 /* 98 */:
+            case nr7.j1 /* 99 */:
+            case nr7.k1 /* 100 */:
+            case 101:
+                return "video/mpeg2";
+            case nr7.m1 /* 102 */:
+            case nr7.n1 /* 103 */:
+            case nr7.o1 /* 104 */:
+                return "audio/mp4a-latm";
+            case nr7.p1 /* 105 */:
+            case nr7.r1 /* 107 */:
+                return "audio/mpeg";
+            case nr7.q1 /* 106 */:
+                return "video/mpeg";
+            case nr7.s1 /* 108 */:
+                return "image/jpeg";
+            default:
+                switch (i) {
+                    case nr7.y2 /* 169 */:
+                    case nr7.B2 /* 172 */:
+                        return "audio/vnd.dts";
+                    case nr7.z2 /* 170 */:
+                    case nr7.A2 /* 171 */:
+                        return "audio/vnd.dts.hd";
+                    case nr7.C2 /* 173 */:
+                        return "audio/opus";
+                    case nr7.D2 /* 174 */:
+                        return "audio/ac4";
+                    default:
+                        return null;
                 }
-            } else {
-                i = length2;
-                i2 = 1;
-                f2 = 0.3f;
-                fArr10[0] = f20;
-            }
-            i3 = i2;
-            i4 = 0;
-            while (i4 < i3) {
-            }
-            i19 = i24 + 1;
-            pj7Var = this;
-            length = i23;
-            f6 = f18;
-            fArr = fArr8;
-            length2 = i;
+        }
+    }
+
+    public static c59 f(String str) {
+        Matcher matcher = b.matcher(str);
+        if (!matcher.matches()) {
+            return null;
+        }
+        String group = matcher.group(1);
+        group.getClass();
+        String group2 = matcher.group(2);
+        try {
+            return new c59(Integer.parseInt(group, 16), group2 != null ? Integer.parseInt(group2) : 0, (byte) 2);
+        } catch (NumberFormatException unused) {
+            return null;
+        }
+    }
+
+    public static String g(String str) {
+        int indexOf;
+        if (str == null || (indexOf = str.indexOf(47)) == -1) {
+            return null;
+        }
+        return str.substring(0, indexOf);
+    }
+
+    public static int h(String str) {
+        if (TextUtils.isEmpty(str)) {
+            return -1;
+        }
+        if (i(str)) {
+            return 1;
+        }
+        if (m(str)) {
+            return 2;
+        }
+        if (l(str)) {
+            return 3;
+        }
+        if (k(str)) {
+            return 4;
+        }
+        if ("application/id3".equals(str) || "application/x-emsg".equals(str) || "application/x-scte35".equals(str) || "application/x-icy".equals(str) || "application/vnd.dvb.ait".equals(str) || "application/meta".equals(str) || "application/x-itut-t35".equals(str)) {
+            return 5;
+        }
+        if ("application/x-camera-motion".equals(str)) {
+            return 6;
+        }
+        ArrayList arrayList = a;
+        if (arrayList.size() <= 0) {
+            return -1;
+        }
+        arrayList.get(0).getClass();
+        kic.d();
+        return 0;
+    }
+
+    public static boolean i(String str) {
+        return MediaStreamTrack.AUDIO_TRACK_KIND.equals(g(str));
+    }
+
+    public static boolean j(String str, String str2) {
+        if (str == null) {
+            return false;
+        }
+        if (str.startsWith("dvhe") || str.startsWith("dvh1") || str.startsWith("dav1")) {
+            return true;
+        }
+        if (str2 == null) {
+            return false;
+        }
+        return (str2.startsWith("dvhe") && str.startsWith("hev1")) || (str2.startsWith("dvh1") && str.startsWith("hvc1")) || ((str2.startsWith("dvav") && str.startsWith("avc3")) || ((str2.startsWith("dva1") && str.startsWith("avc1")) || (str2.startsWith("dav1") && str.startsWith("av01"))));
+    }
+
+    public static boolean k(String str) {
+        return "image".equals(g(str)) || "application/x-image-uri".equals(str);
+    }
+
+    public static boolean l(String str) {
+        return "text".equals(g(str)) || "application/x-media3-cues".equals(str) || "application/cea-608".equals(str) || "application/cea-708".equals(str) || "application/x-mp4-cea-608".equals(str) || "application/x-subrip".equals(str) || "application/ttml+xml".equals(str) || "application/x-quicktime-tx3g".equals(str) || "application/x-mp4-vtt".equals(str) || "application/x-rawcc".equals(str) || "application/vobsub".equals(str) || "application/pgs".equals(str) || "application/dvbsubs".equals(str);
+    }
+
+    public static boolean m(String str) {
+        return MediaStreamTrack.VIDEO_TRACK_KIND.equals(g(str));
+    }
+
+    public static String n(String str) {
+        String c;
+        if (str == null) {
+            return null;
+        }
+        c = gxd.c(str);
+        c.getClass();
+        switch (c) {
+            case "video/x-mvhevc":
+                return "video/mv-hevc";
+            case "audio/x-flac":
+                return "audio/flac";
+            case "application/x-mpegurl":
+                return "application/x-mpegURL";
+            case "audio/x-wav":
+                return "audio/wav";
+            case "audio/mpeg-l1":
+                return "audio/mpeg-L1";
+            case "audio/mpeg-l2":
+                return "audio/mpeg-L2";
+            case "audio/mp3":
+                return "audio/mpeg";
+            default:
+                return c;
         }
     }
 }

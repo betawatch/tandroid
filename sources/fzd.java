@@ -1,19 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class fzd implements cu7 {
-    public static final fzd a = new fzd();
+public final class fzd implements x0e {
+    public x0e[] a;
 
-    static {
-        irb.z(irb.p(qhd.class, irb.t(irb.p(qhd.class, new jgd(1)), 2)));
+    @Override // x0e
+    public final boolean zza(Class cls) {
+        for (x0e x0eVar : this.a) {
+            if (x0eVar.zza(cls)) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override // x34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // x0e
+    public final o4e zzb(Class cls) {
+        for (x0e x0eVar : this.a) {
+            if (x0eVar.zza(cls)) {
+                return x0eVar.zzb(cls);
+            }
         }
-        throw null;
+        String name = cls.getName();
+        throw new UnsupportedOperationException(name.length() != 0 ? "No factory is available for message type: ".concat(name) : new String("No factory is available for message type: "));
     }
 }

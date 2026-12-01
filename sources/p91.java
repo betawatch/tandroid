@@ -1,46 +1,33 @@
 // default package
 
-import android.os.SystemClock;
-import android.view.ViewGroup;
-import org.webrtc.VideoFrame;
-import org.webrtc.VideoSink;
+import android.content.Context;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class p91 implements VideoSink {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ViewGroup b;
+public final class p91 extends ija {
+    public final /* synthetic */ yx0 Q2;
 
-    public /* synthetic */ p91(ViewGroup viewGroup, byte b) {
-        this.a = b;
-        this.b = viewGroup;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public p91(Context context, String str, String str2, ysb ysbVar, yx0 yx0Var) {
+        super(context, null, str, false, str2, false, ysbVar);
+        this.Q2 = yx0Var;
     }
 
-    @Override // org.webrtc.VideoSink
-    public final void onFrame(VideoFrame videoFrame) {
-        switch (this.a) {
-            case 0:
-                boolean z = SystemClock.elapsedRealtime() - ((q91) this.b).r > 1000;
-                ((q91) this.b).r = SystemClock.elapsedRealtime();
-                ((q91) this.b).s = videoFrame.getRotatedWidth();
-                ((q91) this.b).w = videoFrame.getRotatedHeight();
-                ((q91) this.b).b.d.onFrame(videoFrame);
-                if (z && !((q91) this.b).x) {
-                    ((q91) this.b).x = true;
-                    hl.d3(((q91) this.b).y);
-                    break;
-                }
-                break;
-            default:
-                ((dd5) this.b).s = SystemClock.elapsedRealtime();
-                ((dd5) this.b).w = videoFrame.getRotatedWidth();
-                ((dd5) this.b).x = videoFrame.getRotatedHeight();
-                kqc kqcVar = ((dd5) this.b).c;
-                if (kqcVar != null) {
-                    kqcVar.d.onFrame(videoFrame);
-                    break;
-                }
-                break;
+    @Override // ija
+    public final void G0(gl6 gl6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        String a0;
+        if (z) {
+            if (gl6Var == null || gl6Var.m() != 1) {
+                a0 = ve6.a0(null, null, 2131748933, ve6.G(gl6Var == null ? 1 : gl6Var.m(), "Chats", new Object[0]));
+            } else {
+                long j = ((TLRPC.Dialog) gl6Var.n(0)).id;
+                a0 = (j == 0 || j == bgc.h(this.a).e()) ? ve6.M0(2131748931, null) : ve6.a0(null, null, 2131748930, fg7.s1(this.a).A1(j, true));
+            }
+            h31 Q = new p31(this.Q2.E, this.H0).Q(R.raw.forward, 36, gl.T2(a0));
+            Q.s = false;
+            Q.j();
         }
     }
 }

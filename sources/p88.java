@@ -1,43 +1,128 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Canvas;
 import android.graphics.Paint;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class p88 implements e47 {
-    public final /* synthetic */ t98 a;
+public final class p88 extends FrameLayout {
+    public int E;
+    public int F;
+    public y78 G;
+    public ul0 H;
+    public ul0 I;
+    public boolean J;
+    private Path K;
+    public int L;
+    public final eu a;
+    public final b86 b;
+    public final ir c;
+    public int d;
+    public final lm e;
+    public final ArrayList f;
+    public b88 h;
+    public final RectF n;
+    public final RectF r;
+    public final RectF s;
+    public final Paint w;
+    public final Paint x;
+    public int y;
 
-    public p88(t98 t98Var) {
-        this.a = t98Var;
+    public p88(Context context, ysb ysbVar) {
+        super(context);
+        this.f = new ArrayList();
+        this.n = new RectF();
+        this.r = new RectF();
+        this.s = new RectF();
+        this.w = new Paint(1);
+        this.x = new Paint(1);
+        this.K = new Path();
+        this.L = TLObject.FLAG_31;
+        eu euVar = new eu(this, context, ysbVar, (byte) 27);
+        this.a = euVar;
+        euVar.setClipToPadding(false);
+        euVar.setClipChildren(false);
+        euVar.setPadding(gl.M(4.0f), gl.M(4.0f), gl.M(4.0f), gl.M(4.0f));
+        euVar.setOverScrollMode(2);
+        euVar.setHorizontalScrollBarEnabled(false);
+        euVar.setItemAnimator(null);
+        b86 b86Var = new b86(0, false);
+        this.b = b86Var;
+        euVar.setLayoutManager(b86Var);
+        ir irVar = new ir(this, (byte) 6);
+        this.c = irVar;
+        euVar.setAdapter(irVar);
+        euVar.setOnItemClickListener(new bj4(this, (byte) 17));
+        addView(euVar, uxe.e(-1, -1, nr7.D1));
+        setHorizontalScrollBarEnabled(false);
+        setClipToPadding(false);
+        setClipChildren(false);
+        this.e = new lm(euVar, 0L, 320L, q53.h);
     }
 
-    @Override // e47
-    public final void B0(TLRPC.TL_document tL_document, String str, Object obj) {
-        t98 t98Var = this.a;
-        jj.X(t98Var.s2, t98Var.r1, 1, new ku0(this, tL_document, str, obj, (byte) 13));
+    public final void a(int i, boolean z) {
+        int i2 = this.d;
+        this.d = i;
+        if (!z) {
+            this.e.e(true, i);
+        }
+        b(i2);
+        if (i != i2) {
+            b(i);
+        }
+        ArrayList arrayList = this.f;
+        boolean isEmpty = arrayList.isEmpty();
+        eu euVar = this.a;
+        if (!isEmpty) {
+            int j = Utilities.j(i, arrayList.size() - 1, 0);
+            if (z) {
+                euVar.C0(j);
+            } else {
+                euVar.z0(j);
+            }
+        }
+        euVar.invalidate();
     }
 
-    @Override // e47
-    public final void W0(int i, int i2, CharSequence charSequence, boolean z) {
-        this.a.R1.y1(i, i2, charSequence, z);
+    public final void b(int i) {
+        View m = this.b.m(i);
+        if (m instanceof TextView) {
+            ((TextView) m).setTextColor(i == this.d ? this.F : this.E);
+            m.invalidate();
+        }
     }
 
-    @Override // e47
-    public final void e1(String str) {
-        m88 m88Var = this.a.R1;
-        m88Var.a0();
-        m88Var.V0.d(str);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        js3.g(this.H, 0, 0, getWidth(), getHeight());
+        js3.g(this.I, 0, 0, getWidth(), getHeight());
+        (this.J ? this.I : this.H).draw(canvas);
+        canvas.save();
+        canvas.clipPath(this.K);
+        super.dispatchDraw(canvas);
+        canvas.restore();
     }
 
-    @Override // e47
-    public final Paint.FontMetricsInt p0() {
-        return this.a.R1.getEditField().getPaint().getFontMetricsInt();
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
     }
 
-    @Override // e47
-    public final void v(TLRPC.BotInlineResult botInlineResult, boolean z, int i) {
-        t98 t98Var = this.a;
-        jj.X(t98Var.s2, t98Var.r1, 1, new l32(this, i, botInlineResult, z, (byte) 1));
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        int M = gl.M(3.0f);
+        this.K.rewind();
+        float f = M;
+        this.K.addRoundRect(f, f, i - M, i2 - M, gl.M(18.0f) - M, gl.M(18.0f) - M, Path.Direction.CW);
     }
 }

@@ -1,186 +1,46 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.Map;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class vb4 {
-    public static final /* synthetic */ int c = 0;
-    public final jra a = jra.g();
-    public boolean b;
+public final /* synthetic */ class vb4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ fc4 c;
 
-    static {
-        new vb4(0);
+    public /* synthetic */ vb4(String str, fc4 fc4Var, byte b) {
+        this.a = b;
+        this.b = str;
+        this.c = fc4Var;
     }
 
-    public vb4(int i) {
-        a();
-        a();
-    }
-
-    public static void b(hl2 hl2Var, p7d p7dVar, int i, Object obj) {
-        if (p7dVar == p7d.d) {
-            hl2Var.A(i, 3);
-            ((p3) obj).b(hl2Var);
-            hl2Var.A(i, 4);
-        }
-        hl2Var.A(i, p7dVar.b);
-        switch (p7dVar.ordinal()) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        fc4 fc4Var = this.c;
+        String str = this.b;
+        switch (b) {
             case 0:
-                hl2Var.t(Double.doubleToRawLongBits(((Double) obj).doubleValue()));
-                break;
-            case 1:
-                hl2Var.r(Float.floatToRawIntBits(((Float) obj).floatValue()));
-                break;
-            case 2:
-                hl2Var.E(((Long) obj).longValue());
-                break;
-            case 3:
-                hl2Var.E(((Long) obj).longValue());
-                break;
-            case 4:
-                hl2Var.v(((Integer) obj).intValue());
-                break;
-            case 5:
-                hl2Var.t(((Long) obj).longValue());
-                break;
-            case 6:
-                hl2Var.r(((Integer) obj).intValue());
-                break;
-            case 7:
-                hl2Var.l(((Boolean) obj).booleanValue() ? (byte) 1 : (byte) 0);
-                break;
-            case 8:
-                if (!(obj instanceof o51)) {
-                    hl2Var.z((String) obj);
-                    break;
-                } else {
-                    hl2Var.p((o51) obj);
-                    break;
+                hc4 h = cc4.h(str);
+                h.b();
+                fc4 fc4Var2 = h.l;
+                if (fc4Var2 != null && fc4Var2.c == fc4Var.c) {
+                    h.l = null;
                 }
-            case 9:
-                ((p3) obj).b(hl2Var);
-                break;
-            case 10:
-                p3 p3Var = (p3) obj;
-                hl2Var.C(((bw4) p3Var).a(null));
-                p3Var.b(hl2Var);
-                break;
-            case 11:
-                if (!(obj instanceof o51)) {
-                    byte[] bArr = (byte[]) obj;
-                    int length = bArr.length;
-                    hl2Var.C(length);
-                    hl2Var.m(bArr, 0, length);
-                    break;
-                } else {
-                    hl2Var.p((o51) obj);
-                    break;
+                h.b.add(fc4Var);
+                h.c();
+                if (h.h) {
+                    cc4.e.cancelRunnable(h.d);
+                    h.g = false;
+                    h.h = false;
                 }
-            case 12:
-                hl2Var.C(((Integer) obj).intValue());
+                h.d(1000L);
                 break;
-            case 13:
-                hl2Var.v(((Integer) obj).intValue());
-                break;
-            case 14:
-                hl2Var.r(((Integer) obj).intValue());
-                break;
-            case 15:
-                hl2Var.t(((Long) obj).longValue());
-                break;
-            case 16:
-                int intValue = ((Integer) obj).intValue();
-                hl2Var.C((intValue << 1) ^ (intValue >> 31));
-                break;
-            case 17:
-                long longValue = ((Long) obj).longValue();
-                hl2Var.E((longValue << 1) ^ (longValue >> 63));
+            default:
+                hc4 h2 = cc4.h(str);
+                h2.b();
+                h2.l = fc4Var;
+                h2.c();
                 break;
         }
-    }
-
-    public final void a() {
-        if (this.b) {
-            return;
-        }
-        jra jraVar = this.a;
-        int size = jraVar.a.size();
-        for (int i = 0; i < size; i++) {
-            Map.Entry d = jraVar.d(i);
-            if (d.getValue() instanceof bw4) {
-                bw4 bw4Var = (bw4) d.getValue();
-                bw4Var.getClass();
-                d09 d09Var = d09.c;
-                d09Var.getClass();
-                d09Var.a(bw4Var.getClass()).c(bw4Var);
-                bw4Var.h();
-            }
-        }
-        if (!jraVar.c) {
-            if (jraVar.a.size() > 0) {
-                jraVar.d(0).getKey().getClass();
-                fhc.d();
-                return;
-            } else {
-                Iterator it = jraVar.e().iterator();
-                if (it.hasNext()) {
-                    ((Map.Entry) it.next()).getKey().getClass();
-                    fhc.d();
-                    return;
-                }
-            }
-        }
-        if (!jraVar.c) {
-            jraVar.b = jraVar.b.isEmpty() ? Collections.EMPTY_MAP : DesugarCollections.unmodifiableMap(jraVar.b);
-            jraVar.e = jraVar.e.isEmpty() ? Collections.EMPTY_MAP : DesugarCollections.unmodifiableMap(jraVar.e);
-            jraVar.c = true;
-        }
-        this.b = true;
-    }
-
-    public final Object clone() {
-        vb4 vb4Var = new vb4();
-        jra jraVar = this.a;
-        if (jraVar.a.size() > 0) {
-            Map.Entry d = jraVar.d(0);
-            if (d.getKey() != null) {
-                fhc.d();
-                return null;
-            }
-            d.getValue();
-            throw null;
-        }
-        Iterator it = jraVar.e().iterator();
-        if (!it.hasNext()) {
-            return vb4Var;
-        }
-        Map.Entry entry = (Map.Entry) it.next();
-        if (entry.getKey() != null) {
-            fhc.d();
-            return null;
-        }
-        entry.getValue();
-        throw null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof vb4) {
-            return this.a.equals(((vb4) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public vb4() {
     }
 }

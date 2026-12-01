@@ -1,42 +1,65 @@
 // default package
 
-import android.location.Location;
-import org.telegram.messenger.Utilities;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class kf6 implements yt2 {
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class kf6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ rf6 b;
+    public final /* synthetic */ bg6 b;
 
-    public /* synthetic */ kf6(rf6 rf6Var, byte b) {
+    public /* synthetic */ kf6(bg6 bg6Var, byte b) {
         this.a = b;
-        this.b = rf6Var;
+        this.b = bg6Var;
     }
 
-    @Override // yt2
-    public final void accept(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        rf6 rf6Var = this.b;
+        byte b2 = 1;
+        bg6 bg6Var = this.b;
         switch (b) {
             case 0:
-                rf6Var.m((Location) obj);
+                bg6Var.t0();
                 break;
-            default:
-                Integer num = (Integer) obj;
-                rf6Var.getClass();
-                int intValue = num.intValue();
-                boolean z = true;
-                if (intValue == 0) {
-                    Utilities.d.c(new vec((byte) 25, rf6Var, z));
-                    break;
-                } else if (intValue == 1) {
-                    Utilities.d.c(new lf6(rf6Var, num, (byte) 0));
-                    break;
-                } else if (intValue == 2) {
-                    Utilities.d.c(new if6(rf6Var, (byte) 3));
+            case 1:
+                tm5 tm5Var = bg6Var.G;
+                if (tm5Var != null) {
+                    bg6Var.F.h(tm5Var);
+                    bg6Var.G = null;
                     break;
                 }
+                break;
+            case 2:
+                bg6Var.w0();
+                break;
+            case 3:
+                bg6Var.getLocationController().o(0, bg6Var.m0, true);
+                bg6Var.y = false;
+                break;
+            case 4:
+                n35 n35Var = bg6Var.F;
+                if (n35Var != null) {
+                    n35Var.n(gl.M(70.0f), 0, gl.M(70.0f), bg6Var.n0());
+                }
+                if (!bg6Var.O.getRadiusSet()) {
+                    double d = bg6Var.M;
+                    jl4 jl4Var = bg6Var.L;
+                    if (d > 0.0d) {
+                        jl4Var.C(d);
+                    } else if (jl4Var != null) {
+                        jl4Var.z();
+                        bg6Var.L = null;
+                    }
+                }
+                bg6Var.O = null;
+                break;
+            case 5:
+                bg6Var.C0();
+                break;
+            case 6:
+                bg6Var.C0();
+                break;
+            default:
+                gl.d3(new kf6(bg6Var, b2));
                 break;
         }
     }

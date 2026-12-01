@@ -1,13 +1,18 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public interface vkd {
-    ArrayList a(ms5 ms5Var);
+public abstract class vkd {
+    public static final yd3 a = new yd3("COMPLETING_ALREADY", (byte) 2);
+    public static final yd3 b = new yd3("COMPLETING_WAITING_CHILDREN", (byte) 2);
+    public static final yd3 c = new yd3("COMPLETING_RETRY", (byte) 2);
+    public static final yd3 d = new yd3("TOO_LATE_TO_CANCEL", (byte) 2);
+    public static final yd3 e = new yd3("SEALED", (byte) 2);
+    public static final z34 f = new z34(false);
+    public static final z34 g = new z34(true);
 
-    void zzb();
-
-    void zzc();
+    public static final Object a(Object obj) {
+        is5 is5Var = obj instanceof is5 ? (is5) obj : null;
+        return is5Var != null ? is5Var.a : obj;
+    }
 }

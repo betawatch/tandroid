@@ -1,19 +1,71 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class uc6 {
-    public final byte a;
-    public final long b;
+import android.graphics.Typeface;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public uc6(int i, long j) {
-        this.a = i;
-        this.b = j;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final class uc6 {
+    public int a;
+    public long b;
+    public int c;
+    public long d;
+    public int e;
+    public ArrayList f;
+
+    public final float a() {
+        int currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime();
+        ArrayList arrayList = this.f;
+        int size = arrayList.size();
+        int i = currentTime;
+        int i2 = 0;
+        int i3 = 0;
+        while (i3 < size) {
+            Object obj = arrayList.get(i3);
+            i3++;
+            tc6 tc6Var = (tc6) obj;
+            if (tc6Var.g > 0) {
+                i = Math.min(i, tc6Var.d);
+                i2 = Math.max(i2, ej5.b(this.a, (int) tc6Var.g, 0) + tc6Var.d);
+            }
+        }
+        Typeface typeface = gl.a;
+        return (currentTime - i2) / (i - i2);
     }
 
-    public final boolean a() {
-        byte b = this.a;
-        return b == 0 || b == 1;
+    public final int b() {
+        int currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime();
+        ArrayList arrayList = this.f;
+        int size = arrayList.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            tc6 tc6Var = (tc6) obj;
+            long j = tc6Var.g;
+            if (j > 0 && currentTime - tc6Var.d <= ej5.b(this.a, (int) j, 0)) {
+                i += (int) tc6Var.g;
+            }
+        }
+        this.d = Math.max(this.d, i);
+        return i;
+    }
+
+    public final void c() {
+        int currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime();
+        ArrayList arrayList = this.f;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            tc6 tc6Var = (tc6) obj;
+            if (tc6Var.g > 0) {
+                currentTime = Math.min(currentTime, tc6Var.d);
+            }
+        }
+        this.c = currentTime;
     }
 }

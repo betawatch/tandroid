@@ -1,17 +1,75 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public interface d43 {
-    boolean a();
+import android.credentials.CreateCredentialException;
+import android.credentials.CreateCredentialResponse;
+import android.credentials.Credential;
+import android.credentials.GetCredentialException;
+import android.credentials.GetCredentialResponse;
+import android.os.Bundle;
+import android.os.OutcomeReceiver;
+import android.util.Log;
 
-    void b();
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class d43 implements OutcomeReceiver {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ l33 b;
 
-    void c();
+    public d43(l33 l33Var, e43 e43Var) {
+        this.b = l33Var;
+    }
 
-    boolean d();
+    public final void onError(Throwable th) {
+        byte b = this.a;
+        l33 l33Var = this.b;
+        switch (b) {
+            case 0:
+                CreateCredentialException createCredentialException = (CreateCredentialException) th;
+                createCredentialException.getClass();
+                Log.i("CredManProvService", "CreateCredentialResponse error returned from framework");
+                String type = createCredentialException.getType();
+                type.getClass();
+                ((yl6) l33Var).a(eje.a(createCredentialException.getMessage(), type));
+                break;
+            default:
+                GetCredentialException getCredentialException = (GetCredentialException) th;
+                getCredentialException.getClass();
+                Log.i("CredManProvService", "GetCredentialResponse error returned from framework");
+                String type2 = getCredentialException.getType();
+                type2.getClass();
+                l33Var.a(eje.b(getCredentialException.getMessage(), type2));
+                break;
+        }
+    }
 
-    void e();
+    public final void onResult(Object obj) {
+        byte b = this.a;
+        l33 l33Var = this.b;
+        switch (b) {
+            case 0:
+                CreateCredentialResponse createCredentialResponse = (CreateCredentialResponse) obj;
+                createCredentialResponse.getClass();
+                Log.i("CredManProvService", "Create Result returned from framework: ");
+                Bundle data = createCredentialResponse.getData();
+                data.getClass();
+                ((yl6) l33Var).onResult(tke.a("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", data));
+                break;
+            default:
+                GetCredentialResponse getCredentialResponse = (GetCredentialResponse) obj;
+                getCredentialResponse.getClass();
+                Log.i("CredManProvService", "GetCredentialResponse returned from framework");
+                Credential credential = getCredentialResponse.getCredential();
+                credential.getClass();
+                String type = credential.getType();
+                type.getClass();
+                Bundle data2 = credential.getData();
+                data2.getClass();
+                l33Var.onResult(new qx4(kle.a(type, data2)));
+                break;
+        }
+    }
 
-    void f(float f);
+    public d43(yl6 yl6Var, x23 x23Var, e43 e43Var) {
+        this.b = yl6Var;
+    }
 }

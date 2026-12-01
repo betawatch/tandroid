@@ -1,142 +1,124 @@
 // default package
 
-import j$.lang.Iterable$-CC;
-import j$.util.Collection;
-import j$.util.Spliterator;
-import j$.util.Spliterators;
-import j$.util.stream.Stream;
-import java.io.Serializable;
-import java.util.AbstractCollection;
-import java.util.Arrays;
-import java.util.Spliterator;
-import java.util.function.Consumer;
-import java.util.function.IntFunction;
-import java.util.function.Predicate;
-import java.util.stream.Stream;
+import android.os.Parcel;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class tnd extends AbstractCollection implements Serializable, Collection {
-    public static final Object[] a = new Object[0];
+public final class tnd extends m9d {
+    public final zea b;
+    public final Class c;
 
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean add(Object obj) {
-        throw new UnsupportedOperationException();
+    public tnd(zea zeaVar) {
+        super("com.google.android.gms.cast.framework.ISessionManagerListener", (byte) 4);
+        this.b = zeaVar;
+        this.c = ae1.class;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean addAll(java.util.Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final void clear() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.lang.Iterable, j$.util.Collection
-    public final /* synthetic */ void forEach(Consumer consumer) {
-        Iterable$-CC.$default$forEach(this, consumer);
-    }
-
-    public abstract int h(Object[] objArr);
-
-    public int i() {
-        throw new UnsupportedOperationException();
-    }
-
-    public int j() {
-        throw new UnsupportedOperationException();
-    }
-
-    public abstract kod k();
-
-    public abstract boolean l();
-
-    public Object[] m() {
-        return null;
-    }
-
-    @Override // java.util.Collection
-    public final /* synthetic */ Stream parallelStream() {
-        return Stream.Wrapper.convert(parallelStream());
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean remove(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean removeAll(java.util.Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Collection, j$.util.Collection
-    public final /* synthetic */ boolean removeIf(Predicate predicate) {
-        return Collection.-CC.$default$removeIf(this, predicate);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean retainAll(java.util.Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Collection, java.lang.Iterable
-    public final /* synthetic */ Spliterator spliterator() {
-        return Spliterator.Wrapper.convert(spliterator());
-    }
-
-    @Override // java.util.Collection
-    public final /* synthetic */ java.util.stream.Stream stream() {
-        return Stream.Wrapper.convert(stream());
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final Object[] toArray(Object[] objArr) {
-        objArr.getClass();
-        int size = size();
-        int length = objArr.length;
-        if (length < size) {
-            Object[] m = m();
-            if (m != null) {
-                return Arrays.copyOfRange(m, j(), i(), objArr.getClass());
-            }
-            if (length != 0) {
-                objArr = Arrays.copyOf(objArr, 0);
-            }
-            objArr = Arrays.copyOf(objArr, size);
-        } else if (length > size) {
-            objArr[size] = null;
+    @Override // m9d
+    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
+        Class cls = this.c;
+        zea zeaVar = this.b;
+        switch (i) {
+            case 1:
+                iv7 iv7Var = new iv7(zeaVar);
+                parcel2.writeNoException();
+                sqd.d(parcel2, iv7Var);
+                return true;
+            case 2:
+                bo5 T = iv7.T(parcel.readStrongBinder());
+                sqd.b(parcel);
+                sda sdaVar = (sda) iv7.U(T);
+                if (cls.isInstance(sdaVar) && zeaVar != null) {
+                    zeaVar.q((sda) cls.cast(sdaVar));
+                }
+                parcel2.writeNoException();
+                return true;
+            case 3:
+                bo5 T2 = iv7.T(parcel.readStrongBinder());
+                String readString = parcel.readString();
+                sqd.b(parcel);
+                sda sdaVar2 = (sda) iv7.U(T2);
+                if (cls.isInstance(sdaVar2) && zeaVar != null) {
+                    zeaVar.S((sda) cls.cast(sdaVar2), readString);
+                }
+                parcel2.writeNoException();
+                return true;
+            case 4:
+                bo5 T3 = iv7.T(parcel.readStrongBinder());
+                int readInt = parcel.readInt();
+                sqd.b(parcel);
+                sda sdaVar3 = (sda) iv7.U(T3);
+                if (cls.isInstance(sdaVar3) && zeaVar != null) {
+                    zeaVar.L((sda) cls.cast(sdaVar3), readInt);
+                }
+                parcel2.writeNoException();
+                return true;
+            case 5:
+                bo5 T4 = iv7.T(parcel.readStrongBinder());
+                sqd.b(parcel);
+                sda sdaVar4 = (sda) iv7.U(T4);
+                if (cls.isInstance(sdaVar4) && zeaVar != null) {
+                    zeaVar.C((sda) cls.cast(sdaVar4));
+                }
+                parcel2.writeNoException();
+                return true;
+            case 6:
+                bo5 T5 = iv7.T(parcel.readStrongBinder());
+                int readInt2 = parcel.readInt();
+                sqd.b(parcel);
+                sda sdaVar5 = (sda) iv7.U(T5);
+                if (cls.isInstance(sdaVar5) && zeaVar != null) {
+                    zeaVar.o((sda) cls.cast(sdaVar5), readInt2);
+                }
+                parcel2.writeNoException();
+                return true;
+            case 7:
+                bo5 T6 = iv7.T(parcel.readStrongBinder());
+                String readString2 = parcel.readString();
+                sqd.b(parcel);
+                sda sdaVar6 = (sda) iv7.U(T6);
+                if (cls.isInstance(sdaVar6) && zeaVar != null) {
+                    zeaVar.Q((sda) cls.cast(sdaVar6), readString2);
+                }
+                parcel2.writeNoException();
+                return true;
+            case 8:
+                bo5 T7 = iv7.T(parcel.readStrongBinder());
+                int i2 = sqd.a;
+                boolean z = parcel.readInt() != 0;
+                sqd.b(parcel);
+                sda sdaVar7 = (sda) iv7.U(T7);
+                if (cls.isInstance(sdaVar7) && zeaVar != null) {
+                    zeaVar.E((sda) cls.cast(sdaVar7), z);
+                }
+                parcel2.writeNoException();
+                return true;
+            case 9:
+                bo5 T8 = iv7.T(parcel.readStrongBinder());
+                int readInt3 = parcel.readInt();
+                sqd.b(parcel);
+                sda sdaVar8 = (sda) iv7.U(T8);
+                if (cls.isInstance(sdaVar8) && zeaVar != null) {
+                    zeaVar.F((sda) cls.cast(sdaVar8), readInt3);
+                }
+                parcel2.writeNoException();
+                return true;
+            case 10:
+                bo5 T9 = iv7.T(parcel.readStrongBinder());
+                int readInt4 = parcel.readInt();
+                sqd.b(parcel);
+                sda sdaVar9 = (sda) iv7.U(T9);
+                if (cls.isInstance(sdaVar9) && zeaVar != null) {
+                    zeaVar.r((sda) cls.cast(sdaVar9), readInt4);
+                }
+                parcel2.writeNoException();
+                return true;
+            case 11:
+                parcel2.writeNoException();
+                parcel2.writeInt(12451000);
+                return true;
+            default:
+                return false;
         }
-        h(objArr);
-        return objArr;
-    }
-
-    @Override // java.util.Collection, j$.util.Collection
-    public final /* synthetic */ j$.util.stream.Stream parallelStream() {
-        return Collection.-CC.$default$parallelStream(this);
-    }
-
-    @Override // java.util.Collection, java.lang.Iterable, j$.util.Collection, java.util.Set
-    public final j$.util.Spliterator spliterator() {
-        return Spliterators.spliterator(this, 1296);
-    }
-
-    @Override // java.util.Collection, j$.util.Collection
-    public final /* synthetic */ j$.util.stream.Stream stream() {
-        return Collection.-CC.$default$stream(this);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final Object[] toArray() {
-        return toArray(a);
-    }
-
-    @Override // java.util.Collection, j$.util.Collection
-    public final /* synthetic */ Object[] toArray(IntFunction intFunction) {
-        Object[] array;
-        array = toArray((Object[]) intFunction.apply(0));
-        return array;
     }
 }

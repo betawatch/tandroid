@@ -1,29 +1,41 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class qs0 implements ggc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ at0 b;
+public final class qs0 implements jr7 {
+    public final /* synthetic */ long a;
+    public final /* synthetic */ jr7[] b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ ns0 d;
 
-    public /* synthetic */ qs0(at0 at0Var, byte b) {
-        this.a = b;
-        this.b = at0Var;
+    public qs0(long j, jr7[] jr7VarArr, int i, ns0 ns0Var) {
+        this.a = j;
+        this.b = jr7VarArr;
+        this.c = i;
+        this.d = ns0Var;
     }
 
-    @Override // ggc
-    public final void a(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                this.b.o0(false, 0L, (TLRPC.InputCheckPasswordSRP) obj, (TwoStepVerificationActivity) obj2);
-                break;
-            default:
-                this.b.n0((ArrayList) obj);
-                break;
+    @Override // jr7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        gl6 gl6Var;
+        int i3 = nr7.w0;
+        if (i != i3 || (gl6Var = (gl6) objArr[0]) == null) {
+            return;
+        }
+        long j = this.a;
+        if (gl6Var.d(j)) {
+            TLRPC.WebPage webPage = (TLRPC.WebPage) gl6Var.f(j);
+            jr7[] jr7VarArr = this.b;
+            if (jr7VarArr[0] != null) {
+                nr7.f(this.c).n(jr7VarArr[0], i3);
+                jr7VarArr[0] = null;
+            }
+            if (!(webPage instanceof TLRPC.TL_webPage)) {
+                webPage = null;
+            }
+            this.d.a(webPage);
         }
     }
 }

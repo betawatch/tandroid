@@ -1,325 +1,124 @@
 // default package
 
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Outline;
 import android.graphics.Paint;
-import android.graphics.RecordingCanvas;
 import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.RenderNode;
-import android.os.Build;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class hl0 extends yxd {
-    public final float a = hl.O(0.55f);
-    public final Outline b = new Outline();
-    public final Rect c = new Rect();
-    public final RenderNode d;
-    public final RenderNode e;
-    public final Paint f;
-    public c96 g;
-    public boolean h;
-    public boolean i;
-    public final RectF j;
-    public final /* synthetic */ jl0 k;
+public final class hl0 {
+    public bq3 a;
+    public final boolean b;
+    public final View c;
+    public final m81 d;
+    public Bitmap[] e;
+    public Bitmap[] f;
+    public Bitmap[] g;
+    public Canvas[] h;
+    public Canvas[] i;
+    public Canvas[] j;
+    public boolean k;
+    public float m;
+    public boolean n;
+    public boolean o;
+    public int q;
+    public int r;
+    public int s;
+    public boolean t;
+    public float u;
+    public final Paint x;
+    public final ysb y;
+    public boolean l = true;
+    public boolean p = true;
+    public gl0 v = new gl0(this);
+    public final Paint w = new Paint(2);
 
-    public hl0(jl0 jl0Var) {
-        this.k = jl0Var;
-        RenderNode renderNode = new RenderNode("BlurredNode");
-        this.d = renderNode;
-        this.e = new RenderNode("BlurredFill");
-        Paint paint = new Paint(1);
-        this.f = paint;
-        this.h = true;
-        this.i = true;
-        this.j = new RectF();
-        renderNode.setClipToOutline(true);
-        renderNode.setClipToBounds(true);
-        paint.setColor(0);
+    public hl0(View view, m81 m81Var, ysb ysbVar) {
+        Paint paint = new Paint();
+        this.x = paint;
+        this.b = true;
+        this.c = view;
+        this.d = m81Var;
+        this.y = ysbVar;
+        paint.setColor(-16777216);
     }
 
-    @Override // yxd
     public final void a() {
-        this.d.discardDisplayList();
-        this.e.discardDisplayList();
-        this.h = true;
-    }
-
-    @Override // yxd
-    public final void b(Canvas canvas, e15 e15Var) {
-        jl0 jl0Var = this.k;
-        il0 il0Var = jl0Var.S;
-        if (!this.d.hasDisplayList() || this.h) {
-            e();
+        Bitmap[] bitmapArr = this.g;
+        if (bitmapArr == null) {
+            bitmapArr = new Bitmap[2];
+            this.g = bitmapArr;
+            this.h = new Canvas[2];
         }
-        int p1 = xrb.p1(this.d.getAlpha() * jl0Var.X, jl0Var.x);
-        int alpha = Color.alpha(p1);
-        Paint paint = this.f;
-        if (alpha != 0) {
-            paint.setShadowLayer(jl0Var.V, 0.0f, jl0Var.W, p1);
-            il0Var.d(canvas, paint, jl0Var.U);
+        if (this.e == null) {
+            this.e = new Bitmap[2];
+            this.j = new Canvas[2];
         }
-        int p12 = xrb.p1(this.d.getAlpha() * jl0Var.X, jl0Var.G);
-        if (Color.alpha(p12) != 0) {
-            paint.setShadowLayer(this.a, 0.0f, 0.0f, p12);
-            il0Var.d(canvas, paint, jl0Var.U);
-        }
-        Rect rect = il0Var.m;
-        canvas.save();
-        if (il0Var.e()) {
-            canvas.clipPath(il0Var.k);
-        }
-        canvas.translate(rect.left, rect.top);
-        canvas.drawRenderNode(this.d);
-        canvas.restore();
-    }
-
-    public final boolean c() {
-        return this.d.hasDisplayList();
-    }
-
-    public final void d() {
-        il0 il0Var = this.k.S;
-        Rect rect = il0Var.m;
-        int width = rect.width();
-        int height = rect.height();
-        Rect rect2 = this.c;
-        boolean z = false;
-        rect2.set(0, 0, width, height);
-        float[] fArr = il0Var.b;
-        Outline outline = this.b;
-        jl0.l(outline, rect2, fArr);
-        outline.setAlpha(1.0f);
-        if (rect.isEmpty()) {
-            return;
-        }
-        this.e.setPosition(0, 0, rect.width(), rect.height());
-        this.d.setPosition(0, 0, rect.width(), rect.height());
-        this.d.setOutline(outline);
-        RenderNode renderNode = this.d;
-        if (this.i && !il0Var.e()) {
-            z = true;
-        }
-        renderNode.setClipToOutline(z);
-        this.h = true;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:11:0x0049  */
-    /* JADX WARN: Removed duplicated region for block: B:40:0x0165  */
-    /* JADX WARN: Removed duplicated region for block: B:46:0x01f4  */
-    /* JADX WARN: Removed duplicated region for block: B:49:0x022f  */
-    /* JADX WARN: Removed duplicated region for block: B:53:0x0235  */
-    /* JADX WARN: Removed duplicated region for block: B:58:0x0208  */
-    /* JADX WARN: Removed duplicated region for block: B:59:0x0168  */
-    /* JADX WARN: Removed duplicated region for block: B:73:0x0083  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void e() {
-        int i;
-        jl0 jl0Var;
-        int i2;
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        jl0 jl0Var2;
-        float f5;
-        float f6;
-        int i3;
-        float f7;
-        this.h = false;
-        jl0 jl0Var3 = this.k;
-        il0 il0Var = jl0Var3.S;
-        Rect rect = il0Var.m;
-        float f8 = rect.left;
-        float f9 = jl0Var3.d;
-        float f10 = f8 + f9;
-        float f11 = rect.top;
-        float f12 = jl0Var3.e;
-        float f13 = f11 + f12;
-        float f14 = rect.right + f9;
-        float f15 = rect.bottom + f12;
-        if (this.g != null && Build.VERSION.SDK_INT >= 33) {
-            e15 e15Var = jl0Var3.r;
-            if (e15Var instanceof o05) {
-                o05 o05Var = (o05) e15Var;
-                if (o05Var.h()) {
-                    i = Math.max(o05Var.f(), 1);
-                    if (i <= 1) {
-                        o05 o05Var2 = (o05) jl0Var3.r;
-                        float f16 = i;
-                        float k = t05.k(f10, o05Var2.g(), i) - f16;
-                        f2 = t05.k(f13, o05Var2.a(), i) - f16;
-                        i2 = 1;
-                        jl0Var = jl0Var3;
-                        this.e.setPosition(0, 0, ((int) Math.ceil((f14 - k) / f16)) + 1, ((int) Math.ceil((f15 - f2) / f16)) + 1);
-                        f = k;
-                    } else {
-                        jl0Var = jl0Var3;
-                        i2 = 1;
-                        this.e.setPosition(0, 0, rect.width(), rect.height());
-                        f = f10;
-                        f2 = f13;
-                    }
-                    this.e.setPivotX(0.0f);
-                    this.e.setPivotY(0.0f);
-                    float f17 = i;
-                    this.e.setScaleX(f17);
-                    this.e.setScaleY(f17);
-                    float f18 = f - f10;
-                    this.e.setTranslationX(f18);
-                    float f19 = f2 - f13;
-                    this.e.setTranslationY(f19);
-                    if (this.g != null || Build.VERSION.SDK_INT < 33) {
-                        f3 = f;
-                        f4 = f2;
-                        jl0Var2 = jl0Var;
-                    } else {
-                        RectF rectF = il0Var.s;
-                        int i4 = il0Var.f;
-                        if (i4 <= 0) {
-                            i4 = hl.M(11.0f);
-                        }
-                        int max = Math.max(Math.min(i4, (int) (Math.min(rectF.width(), rectF.height()) / 5.0f)), i2);
-                        if (il0Var.e()) {
-                            float f20 = il0Var.u;
-                            f3 = f;
-                            f4 = f2;
-                            float max2 = Math.max(f20, Math.min(max + f20 + 1.0f, Math.min(il0Var.v, il0Var.w)));
-                            c96 c96Var = this.g;
-                            RectF rectF2 = il0Var.s;
-                            int i5 = il0Var.n;
-                            if (i5 == 0) {
-                                f5 = rectF2.left;
-                            } else if (i5 != 1) {
-                                f5 = rectF2.right;
-                                if (i5 != 2) {
-                                    f5 -= il0Var.t;
-                                }
-                            } else {
-                                f5 = rectF2.left + il0Var.t;
-                            }
-                            float centerX = f5 - rectF.centerX();
-                            RectF rectF3 = il0Var.s;
-                            int i6 = il0Var.n;
-                            if (i6 == 1) {
-                                f6 = rectF3.top;
-                            } else if (i6 != 2) {
-                                f6 = rectF3.bottom;
-                                if (i6 != 3) {
-                                    f6 -= il0Var.t;
-                                }
-                            } else {
-                                f6 = rectF3.top + il0Var.t;
-                            }
-                            float centerY = f6 - rectF.centerY();
-                            int i7 = il0Var.n;
-                            if (i7 == 0) {
-                                f7 = -1.0f;
-                            } else if (i7 == 2) {
-                                f7 = 1.0f;
-                            } else {
-                                i3 = 1;
-                                f7 = 0.0f;
-                                float f21 = i7 != i3 ? -1.0f : i7 == 3 ? 1.0f : 0.0f;
-                                float f22 = il0Var.p;
-                                c96Var.a(centerX, centerY, f7, f21, f22, Math.min(il0Var.q, f22), il0Var.r, max2);
-                            }
-                            i3 = 1;
-                            if (i7 != i3) {
-                            }
-                            float f222 = il0Var.p;
-                            c96Var.a(centerX, centerY, f7, f21, f222, Math.min(il0Var.q, f222), il0Var.r, max2);
-                        } else {
-                            f3 = f;
-                            f4 = f2;
-                            this.g.a(0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
-                        }
-                        c96 c96Var2 = this.g;
-                        float width = rectF.width();
-                        float height = rectF.height();
-                        float f23 = rectF.left - rect.left;
-                        float f24 = rectF.top - rect.top;
-                        float[] fArr = il0Var.c;
-                        jl0Var2 = jl0Var;
-                        int i8 = i;
-                        c96Var2.b(width, height, f23, f24, fArr[0], fArr[2], fArr[4], fArr[6], max, il0Var.g, il0Var.h, jl0Var2.y, f18, f19, i8);
-                        i = i8;
-                    }
-                    RecordingCanvas beginRecording = this.e.beginRecording();
-                    if (i <= 1) {
-                        RectF rectF4 = this.j;
-                        rectF4.set(f10, f13, f14, f15);
-                        ((o05) jl0Var2.r).d(f3, f4, i, beginRecording, rectF4);
-                    } else {
-                        beginRecording.save();
-                        beginRecording.translate(-f10, -f13);
-                        jl0Var2.r.e(f10, f13, f14, f15, beginRecording);
-                        beginRecording.restore();
-                    }
-                    this.e.endRecording();
-                    RecordingCanvas beginRecording2 = this.d.beginRecording();
-                    if (Color.alpha(jl0Var2.y) != 255) {
-                        beginRecording2.drawColor(jl0Var2.y);
-                    } else {
-                        beginRecording2.drawRenderNode(this.e);
-                        if (this.g == null && Color.alpha(jl0Var2.y) != 0) {
-                            beginRecording2.drawColor(jl0Var2.y);
-                        }
-                    }
-                    this.d.endRecording();
+        this.v.a = true;
+        this.v = new gl0(this);
+        for (int i = 0; i < 2; i++) {
+            m81 m81Var = this.d;
+            int measuredHeight = m81Var.getMeasuredHeight();
+            int measuredWidth = m81Var.getMeasuredWidth();
+            int M = gl.M(200.0f) + gl.m;
+            this.s = M;
+            if (i != 0) {
+                M = measuredHeight;
+            }
+            Bitmap bitmap = bitmapArr[i];
+            if (bitmap == null || bitmap.getHeight() != M || bitmapArr[i].getWidth() != m81Var.getMeasuredWidth()) {
+                bq3 bq3Var = this.a;
+                if (bq3Var != null) {
+                    bq3Var.cleanupQueue();
                 }
+                Bitmap[] bitmapArr2 = this.e;
+                int i2 = (int) (measuredWidth / 15.0f);
+                Bitmap.Config config = Bitmap.Config.ARGB_8888;
+                bitmapArr2[i] = Bitmap.createBitmap(i2, (int) (M / 15.0f), config);
+                ysb ysbVar = this.y;
+                if (i == 1) {
+                    this.e[i].eraseColor(ctb.v0(ctb.d6, ysbVar));
+                }
+                this.j[i] = new Canvas(this.e[i]);
+                if (i == 0) {
+                    measuredHeight = this.s;
+                }
+                this.g[i] = Bitmap.createBitmap(i2, (int) (measuredHeight / 15.0f), config);
+                this.h[i] = new Canvas(this.g[i]);
+                this.h[i].scale(this.g[i].getWidth() / this.e[i].getWidth(), this.g[i].getHeight() / this.e[i].getHeight());
+                this.j[i].save();
+                this.j[i].scale(0.06666667f, 0.06666667f, 0.0f, 0.0f);
+                View view = this.c;
+                Drawable background = view.getBackground();
+                if (background == null) {
+                    background = ysbVar instanceof mv1 ? ((mv1) ysbVar).l() : ctb.s0();
+                }
+                view.setTag(67108867, Integer.valueOf(i));
+                if (i == 0) {
+                    this.j[i].translate(0.0f, -this.u);
+                    view.draw(this.j[i]);
+                }
+                if (i == 1) {
+                    Rect bounds = background.getBounds();
+                    background.setBounds(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
+                    background.draw(this.j[i]);
+                    background.setBounds(bounds);
+                    view.draw(this.j[i]);
+                }
+                view.setTag(67108867, null);
+                this.j[i].restore();
+                Utilities.stackBlurBitmap(this.e[i], 15);
+                Paint paint = this.w;
+                paint.setAlpha(nr7.d4);
+                if (i == 1) {
+                    this.g[i].eraseColor(ctb.v0(ctb.d6, ysbVar));
+                }
+                this.h[i].drawBitmap(this.e[i], 0.0f, 0.0f, paint);
             }
         }
-        i = 1;
-        if (i <= 1) {
-        }
-        this.e.setPivotX(0.0f);
-        this.e.setPivotY(0.0f);
-        float f172 = i;
-        this.e.setScaleX(f172);
-        this.e.setScaleY(f172);
-        float f182 = f - f10;
-        this.e.setTranslationX(f182);
-        float f192 = f2 - f13;
-        this.e.setTranslationY(f192);
-        if (this.g != null) {
-        }
-        f3 = f;
-        f4 = f2;
-        jl0Var2 = jl0Var;
-        RecordingCanvas beginRecording3 = this.e.beginRecording();
-        if (i <= 1) {
-        }
-        this.e.endRecording();
-        RecordingCanvas beginRecording22 = this.d.beginRecording();
-        if (Color.alpha(jl0Var2.y) != 255) {
-        }
-        this.d.endRecording();
-    }
-
-    public final void f(float f) {
-        this.d.setAlpha(f);
-    }
-
-    public final void g(boolean z) {
-        this.i = z;
-        this.d.setClipToOutline(z && !this.k.S.e());
-    }
-
-    public final void h(boolean z) {
-        if (z == (this.g != null) || Build.VERSION.SDK_INT < 33) {
-            return;
-        }
-        if (z) {
-            this.g = new c96(this.e);
-        } else {
-            this.g = null;
-            this.e.setRenderEffect(null);
-        }
-        this.h = true;
     }
 }

@@ -1,89 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class lp3 extends np3 implements hy2, kx2 {
-    public static final /* synthetic */ long n = ex.a.objectFieldOffset(lp3.class.getDeclaredField("_reusableCancellableContinuation$volatile"));
-    private volatile /* synthetic */ Object _reusableCancellableContinuation$volatile;
-    public final ay2 d;
-    public final lx2 e;
-    public Object f;
-    public final Object h;
+import android.graphics.Color;
+import android.os.SystemClock;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import android.text.style.UpdateAppearance;
 
-    public lp3(ay2 ay2Var, lx2 lx2Var) {
-        super(-1);
-        this.d = ay2Var;
-        this.e = lx2Var;
-        this.f = pbc.a;
-        this.h = smd.b(lx2Var.getContext());
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class lp3 extends CharacterStyle implements UpdateAppearance {
+    public final long a;
+    public long b;
+    public final int c;
+    public final int d;
+    public boolean e;
+
+    public lp3(long j, int i, int i2) {
+        this.a = j;
+        this.c = i;
+        this.d = i2;
     }
 
-    @Override // hy2
-    public final hy2 getCallerFrame() {
-        return this.e;
-    }
-
-    @Override // kx2
-    public final xx2 getContext() {
-        return this.e.getContext();
-    }
-
-    @Override // np3
-    public final Object i() {
-        Object obj = this.f;
-        this.f = pbc.a;
-        return obj;
-    }
-
-    @Override // kx2
-    public final void resumeWith(Object obj) {
-        Throwable a = yh9.a(obj);
-        Object iq2Var = a == null ? obj : new iq2(a, false);
-        lx2 lx2Var = this.e;
-        xx2 context = lx2Var.getContext();
-        ay2 ay2Var = this.d;
-        if (ay2Var.d(context)) {
-            this.f = iq2Var;
-            this.c = 0;
-            ay2Var.c(lx2Var.getContext(), this);
-            return;
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        long uptimeMillis = SystemClock.uptimeMillis();
+        textPaint.setColor(yn2.f(op3.b(Math.max(0.0f, Math.min(1.0f, (uptimeMillis - this.a) / 750.0f))), this.c, this.d));
+        if (this.b > 0) {
+            float max = 1.0f - Math.max(0.0f, Math.min(1.0f, (uptimeMillis - r5) / 220.0f));
+            textPaint.setAlpha((int) (Color.alpha(r2) * pp1.v(max, max, max, 1.0f)));
         }
-        k54 a2 = avb.a();
-        if (a2.c >= 4294967296L) {
-            this.f = iq2Var;
-            this.c = 0;
-            ks ksVar = a2.e;
-            if (ksVar == null) {
-                ksVar = new ks();
-                a2.e = ksVar;
-            }
-            ksVar.addLast(this);
-            return;
-        }
-        a2.g(true);
-        try {
-            xx2 context2 = lx2Var.getContext();
-            Object c = smd.c(context2, this.h);
-            try {
-                lx2Var.resumeWith(obj);
-                while (a2.i()) {
-                }
-            } finally {
-                smd.a(context2, c);
-            }
-        } finally {
-            try {
-            } finally {
-            }
-        }
-    }
-
-    public final String toString() {
-        return "DispatchedContinuation[" + this.d + ", " + x93.d(this.e) + ']';
-    }
-
-    @Override // np3
-    public final kx2 d() {
-        return this;
     }
 }

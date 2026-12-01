@@ -1,39 +1,81 @@
 // default package
 
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class o9a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kba b;
-    public final /* synthetic */ TLRPC.Message c;
-    public final /* synthetic */ int d;
-
-    public /* synthetic */ o9a(kba kbaVar, TLRPC.Message message, int i, byte b) {
-        this.a = b;
-        this.b = kbaVar;
-        this.c = message;
-        this.d = i;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class o9a implements ol1 {
+    @Override // ol1
+    public final long a() {
+        return 0L;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.d;
-        TLRPC.Message message = this.c;
-        kba kbaVar = this.b;
-        switch (b) {
-            case 0:
-                message.send_state = 2;
-                kbaVar.getNotificationCenter().k(23, Integer.valueOf(message.id));
-                kbaVar.c0(message.id);
-                kbaVar.h0(message.id, i != 0);
-                break;
-            default:
-                message.send_state = 0;
-                kbaVar.getNotificationCenter().k(20, Integer.valueOf(i));
-                break;
-        }
+    @Override // ol1
+    public final long c() {
+        return 0L;
+    }
+
+    @Override // ol1
+    public final boolean g() {
+        return true;
+    }
+
+    @Override // ol1
+    public final boolean j0(rl1 rl1Var, float f, float f2) {
+        return false;
+    }
+
+    @Override // ol1
+    public final e w() {
+        return null;
+    }
+
+    @Override // ol1
+    public final void I(long j) {
+    }
+
+    @Override // ol1
+    public final void J(rl1 rl1Var) {
+    }
+
+    @Override // ol1
+    public final void b0(rl1 rl1Var) {
+    }
+
+    @Override // ol1
+    public final void i(rl1 rl1Var) {
+    }
+
+    @Override // ol1
+    public final void o(rl1 rl1Var) {
+    }
+
+    @Override // ol1
+    public final void x(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
+    }
+
+    @Override // ol1
+    public final void C(rl1 rl1Var, int i) {
+    }
+
+    @Override // ol1
+    public final void k(rl1 rl1Var, String str) {
+    }
+
+    @Override // ol1
+    public final void g0(rl1 rl1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
+    }
+
+    @Override // ol1
+    public final void n(rl1 rl1Var, int i, int i2) {
+    }
+
+    @Override // ol1
+    public final void r(rl1 rl1Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
+    }
+
+    @Override // ol1
+    public final void y(rl1 rl1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
     }
 }

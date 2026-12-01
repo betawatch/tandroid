@@ -1,14 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public abstract class fyd implements ix0 {
-    @Override // ix0
-    public boolean x() {
-        return true;
-    }
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
-    @Override // ix0
-    public void w() {
+/* loaded from: classes.dex */
+public final class fyd extends cxd {
+    public static final Class c = DesugarCollections.unmodifiableList(Collections.EMPTY_LIST).getClass();
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // cxd
+    public final void b(ftd ftdVar, ftd ftdVar2, long j) {
+        ArrayList arrayList;
+        List list = (List) dae.l(j, ftdVar2);
+        int size = list.size();
+        List list2 = (List) dae.l(j, ftdVar);
+        if (list2.isEmpty()) {
+            list2 = list2 instanceof xwd ? new mwd(size) : new ArrayList(size);
+            dae.d(j, ftdVar, list2);
+        } else {
+            if (c.isAssignableFrom(list2.getClass())) {
+                ArrayList arrayList2 = new ArrayList(list2.size() + size);
+                arrayList2.addAll(list2);
+                arrayList = arrayList2;
+            } else if (list2 instanceof n9e) {
+                n9e n9eVar = (n9e) list2;
+                mwd mwdVar = new mwd(n9eVar.a.size() + size);
+                mwdVar.addAll(n9eVar);
+                arrayList = mwdVar;
+            }
+            dae.d(j, ftdVar, arrayList);
+            list2 = arrayList;
+        }
+        int size2 = list2.size();
+        int size3 = list.size();
+        if (size2 > 0 && size3 > 0) {
+            list2.addAll(list);
+        }
+        if (size2 > 0) {
+            list = list2;
+        }
+        dae.d(j, ftdVar, list);
     }
 }

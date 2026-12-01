@@ -1,28 +1,72 @@
 // default package
 
-import java.util.concurrent.Executor;
+import j$.util.Base64;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.tl.TL_aicompose;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ic implements Executor {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class ic {
+    public final int a;
+    public long c;
+    public boolean d;
+    public boolean e;
+    public final ArrayList b = new ArrayList();
+    public int f = -1;
+    public long g = 0;
 
-    public /* synthetic */ ic(byte b) {
-        this.a = b;
+    public ic(int i) {
+        this.a = i;
     }
 
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        switch (this.a) {
-            case 0:
-                hl.d3(runnable);
-                break;
-            case 1:
-                runnable.run();
-                break;
+    public final void a() {
+        this.g = 0L;
+        if (this.d) {
+            b();
         }
     }
 
-    private final void a(Runnable runnable) {
+    public final void b() {
+        ArrayList arrayList = this.b;
+        boolean z = this.e;
+        int i = this.a;
+        if (!z) {
+            this.e = true;
+            try {
+                String string = fg7.s1(i).Y3.getString("ai_styles", null);
+                if (string != null) {
+                    SerializedData serializedData = new SerializedData(Base64.getDecoder().decode(string));
+                    TL_aicompose.Tones TLdeserialize = TL_aicompose.Tones.TLdeserialize(serializedData, serializedData.readInt32(true), true);
+                    if (TLdeserialize instanceof TL_aicompose.TL_tones) {
+                        this.c = ((TL_aicompose.TL_tones) TLdeserialize).hash;
+                        arrayList.clear();
+                        arrayList.addAll(((TL_aicompose.TL_tones) TLdeserialize).tones);
+                    }
+                }
+            } catch (Exception e) {
+                ae4.g(e, true);
+            }
+        }
+        if (this.f >= 0 || System.currentTimeMillis() - this.g < 1800000) {
+            return;
+        }
+        TL_aicompose.getTones gettones = new TL_aicompose.getTones();
+        gettones.hash = this.c;
+        this.f = ConnectionsManager.getInstance(i).sendRequestTyped(gettones, new hc((byte) 0), new c(this, (byte) 9));
+    }
+
+    public final void c() {
+        nr7.f(this.a).k(nr7.a4, this);
+    }
+
+    public final void d() {
+        TL_aicompose.TL_tones tL_tones = new TL_aicompose.TL_tones();
+        tL_tones.hash = this.c;
+        tL_tones.tones.addAll(this.b);
+        SerializedData serializedData = new SerializedData(tL_tones.getObjectSize());
+        tL_tones.serializeToStream(serializedData);
+        fg7.s1(this.a).Y3.edit().putString("ai_styles", Base64.getEncoder().encodeToString(serializedData.toByteArray())).apply();
     }
 }

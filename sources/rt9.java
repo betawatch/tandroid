@@ -1,22 +1,115 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPService;
-import org.webrtc.VideoFrame;
+import java.io.File;
+import org.telegram.messenger.MediaController;
+import org.telegram.ui.Components.r;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class rt9 extends VoIPService.ProxyVideoSink {
-    public final /* synthetic */ ut9 a;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class rt9 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ cu9 b;
+    public final /* synthetic */ yt9 c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ File e;
+    public final /* synthetic */ boolean f;
 
-    public rt9(ut9 ut9Var) {
-        this.a = ut9Var;
+    public /* synthetic */ rt9(cu9 cu9Var, yt9 yt9Var, long j, File file, boolean z) {
+        this.b = cu9Var;
+        this.c = yt9Var;
+        this.d = j;
+        this.e = file;
+        this.f = z;
     }
 
-    @Override // org.telegram.messenger.voip.VoIPService.ProxyVideoSink, org.webrtc.VideoSink
-    public final synchronized void onFrame(VideoFrame videoFrame) {
-        super.onFrame(videoFrame);
-        if (this.a.r) {
-            hl.d3(new j99(this, (byte) 19));
+    private final void a() {
+        cu9 cu9Var = this.b;
+        yt9 yt9Var = this.c;
+        File file = this.e;
+        long j = this.d;
+        boolean z = this.f;
+        synchronized (cu9Var.g) {
+            if (cu9Var.I || yt9Var.d || yt9Var.e) {
+                return;
+            }
+            yt9Var.e = true;
+            ((kpb) cu9Var.e).b(yt9Var.a, file.length(), file);
+            cu9Var.i.post(new rt9(cu9Var, yt9Var, j, file, z));
         }
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        jpb jpbVar;
+        jpb jpbVar2;
+        switch (this.a) {
+            case 0:
+                a();
+                return;
+            default:
+                cu9 cu9Var = this.b;
+                yt9 yt9Var = this.c;
+                long j = this.d;
+                File file = this.e;
+                boolean z = this.f;
+                int i = cu9Var.b0;
+                if (i == 10 || i == 9) {
+                    return;
+                }
+                cu9Var.x(8);
+                cu9Var.m.b("output completed: generation=" + yt9Var.a + ", durationMs=" + j + ", size=" + file.length() + ", hasAudio=" + z);
+                cu9Var.m("completed");
+                uh4 uh4Var = cu9Var.d;
+                long j2 = yt9Var.a;
+                r rVar = (r) uh4Var.b;
+                xt5 xt5Var = rVar.W;
+                if (xt5Var != null) {
+                    rVar.W = null;
+                    rVar.m0 = true;
+                    kpb kpbVar = rVar.U;
+                    if (kpbVar == null) {
+                        jpbVar2 = null;
+                    } else {
+                        synchronized (kpbVar) {
+                            ipb ipbVar = (ipb) kpbVar.c.get(Long.valueOf(j2));
+                            if (ipbVar == null || ipbVar.e) {
+                                jpbVar = new jpb(file.length(), null, null, null, null);
+                            } else {
+                                jpbVar = new jpb(Math.max(ipbVar.c, file.length()), ipbVar.f, ipbVar.g, ipbVar.h, ipbVar.i);
+                            }
+                        }
+                        jpbVar2 = jpbVar;
+                    }
+                    sjc i2 = rVar.i(file, j, jpbVar2);
+                    i2.t = !z;
+                    sr6 sr6Var = new sr6(0, file.getAbsolutePath(), 0, true, 0, 0);
+                    sr6Var.x = xt5Var.c;
+                    sr6Var.y = xt5Var.d;
+                    rVar.f.G(sr6Var, i2, xt5Var.a, xt5Var.b, false, xt5Var.e);
+                    kpb kpbVar2 = rVar.U;
+                    if (kpbVar2 != null) {
+                        kpbVar2.d(false);
+                    }
+                    rVar.U = null;
+                    MediaController.z().b0(false);
+                    if (rVar.b0) {
+                        rVar.b0 = false;
+                        rVar.Q = null;
+                    }
+                }
+                if (cu9Var.H) {
+                    cu9Var.s();
+                    return;
+                }
+                return;
+        }
+    }
+
+    public /* synthetic */ rt9(cu9 cu9Var, yt9 yt9Var, File file, long j, boolean z) {
+        this.b = cu9Var;
+        this.c = yt9Var;
+        this.e = file;
+        this.d = j;
+        this.f = z;
     }
 }

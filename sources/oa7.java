@@ -1,80 +1,172 @@
 // default package
 
-import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class oa7 implements ggc {
+public final /* synthetic */ class oa7 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ef7 b;
+    public final /* synthetic */ fg7 b;
+    public final /* synthetic */ long c;
 
-    public /* synthetic */ oa7(ef7 ef7Var, byte b) {
+    public /* synthetic */ oa7(fg7 fg7Var, long j, byte b) {
         this.a = b;
-        this.b = ef7Var;
+        this.b = fg7Var;
+        this.c = j;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // ggc
-    public final void a(Object obj, Object obj2) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        byte b2 = 1;
-        int i = 0;
-        Object[] objArr = 0;
-        ef7 ef7Var = this.b;
+        long j = this.c;
+        fg7 fg7Var = this.b;
         switch (b) {
             case 0:
-                hl.d3(new xa7(ef7Var, (TL_account.TL_webBrowserSettings) obj2, b2));
+                if (tLObject instanceof TLRPC.TL_channels_channelParticipants) {
+                    fg7Var.S3(j, (TLRPC.TL_channels_channelParticipants) tLObject);
+                    break;
+                }
                 break;
             case 1:
-                TL_account.WebBrowserSettings webBrowserSettings = (TL_account.WebBrowserSettings) obj;
-                if (webBrowserSettings instanceof TL_account.TL_webBrowserSettings) {
-                    ef7Var.e5((TL_account.TL_webBrowserSettings) webBrowserSettings);
+                if (tL_error == null) {
+                    fg7Var.Y3((TLRPC.Updates) tLObject, false);
+                }
+                if (j != 0) {
+                    fg7Var.getMessagesStorage().r1(j);
                     break;
                 }
                 break;
             case 2:
-                TLRPC.Updates updates = (TLRPC.Updates) obj;
-                if (updates != null) {
-                    ef7Var.Y3(updates, false);
+                if (tL_error == null) {
+                    fg7Var.Y3((TLRPC.Updates) tLObject, false);
                 }
-                hl.d3(new zc7(ef7Var, b2));
+                if (j != 0) {
+                    fg7Var.getMessagesStorage().r1(j);
+                    break;
+                }
                 break;
             case 3:
-                TLRPC.Updates updates2 = (TLRPC.Updates) obj;
-                if (updates2 != null) {
-                    ef7Var.Y3(updates2, false);
+                if (tL_error == null) {
+                    TLRPC.TL_messages_affectedMessages tL_messages_affectedMessages = (TLRPC.TL_messages_affectedMessages) tLObject;
+                    fg7Var.W3(tL_messages_affectedMessages.pts, -1, tL_messages_affectedMessages.pts_count);
                 }
-                hl.d3(new zc7(ef7Var, objArr == true ? 1 : 0));
+                if (j != 0) {
+                    fg7Var.getMessagesStorage().r1(j);
+                    break;
+                }
                 break;
             case 4:
-                TL_account.WebBrowserSettings webBrowserSettings2 = (TL_account.WebBrowserSettings) obj;
-                if (webBrowserSettings2 instanceof TL_account.TL_webBrowserSettings) {
-                    ef7Var.e5((TL_account.TL_webBrowserSettings) webBrowserSettings2);
+                if (j != 0) {
+                    fg7Var.getMessagesStorage().r1(j);
                     break;
                 }
                 break;
             case 5:
-                TLRPC.EmojiGameInfo emojiGameInfo = (TLRPC.EmojiGameInfo) obj;
-                if (emojiGameInfo != null) {
-                    ef7Var.m5 = emojiGameInfo;
+                if (tL_error == null) {
+                    TLRPC.TL_messages_affectedMessages tL_messages_affectedMessages2 = (TLRPC.TL_messages_affectedMessages) tLObject;
+                    fg7Var.W3(tL_messages_affectedMessages2.pts, -1, tL_messages_affectedMessages2.pts_count);
                 }
-                ArrayList arrayList = ef7Var.l5;
-                int size = arrayList.size();
-                while (i < size) {
-                    Object obj3 = arrayList.get(i);
-                    i++;
-                    ((ngc) obj3).a(Boolean.valueOf(ef7Var.m5 instanceof TLRPC.TL_emojiGameDiceInfo));
-                }
-                ef7Var.l5 = null;
-                break;
-            default:
-                TLRPC.Updates updates3 = (TLRPC.Updates) obj;
-                if (updates3 != null) {
-                    ef7Var.Y3(updates3, false);
+                if (j != 0) {
+                    fg7Var.getMessagesStorage().r1(j);
                     break;
                 }
+                break;
+            case 6:
+                if (tL_error == null) {
+                    gl.d3(new fc7(fg7Var, tLObject, j));
+                    break;
+                }
+                break;
+            case 7:
+                if (j == 0) {
+                    fg7Var.getClass();
+                    break;
+                } else {
+                    fg7Var.getMessagesStorage().r1(j);
+                    break;
+                }
+            case 8:
+                if (j == 0) {
+                    fg7Var.getClass();
+                    break;
+                } else {
+                    fg7Var.getMessagesStorage().r1(j);
+                    break;
+                }
+            case 9:
+                if (j != 0) {
+                    fg7Var.getMessagesStorage().r1(j);
+                    break;
+                }
+                break;
+            case 10:
+                fg7Var.getMessagesStorage().r1(j);
+                break;
+            case 11:
+                if (tL_error == null) {
+                    fg7Var.Y3((TLRPC.Updates) tLObject, false);
+                }
+                if (j != 0) {
+                    fg7Var.getMessagesStorage().r1(j);
+                    break;
+                }
+                break;
+            case 12:
+                if (tLObject != null) {
+                    TLRPC.TL_chatOnlines tL_chatOnlines = (TLRPC.TL_chatOnlines) tLObject;
+                    fg7 fg7Var2 = this.b;
+                    vi7 messagesStorage = fg7Var2.getMessagesStorage();
+                    int i = tL_chatOnlines.onlines;
+                    aq3 aq3Var = messagesStorage.a;
+                    long j2 = this.c;
+                    aq3Var.c(new tg7(messagesStorage, i, j2, (byte) 7));
+                    gl.d3(new gt6((Object) fg7Var2, j2, (Object) tL_chatOnlines, (byte) 2));
+                    break;
+                }
+                break;
+            case 13:
+                if (tL_error == null) {
+                    fg7Var.getMessagesController().Y3((TLRPC.Updates) tLObject, false);
+                    gl.e3(new db7(fg7Var, j, (byte) 21), 1000L);
+                    break;
+                }
+                break;
+            case 14:
+                if (tL_error != null) {
+                    fg7Var.getClass();
+                    break;
+                } else {
+                    fg7Var.getMessagesController().Y3((TLRPC.Updates) tLObject, false);
+                    gl.e3(new db7(fg7Var, j, (byte) 20), 1000L);
+                    break;
+                }
+            case 15:
+                if (j != 0) {
+                    fg7Var.getMessagesStorage().r1(j);
+                }
+                if (tLObject != null) {
+                    fg7Var.Y3((TLRPC.Updates) tLObject, false);
+                    break;
+                }
+                break;
+            case 16:
+                if (!(tLObject instanceof TLRPC.TL_boolTrue)) {
+                    if (tL_error != null && tL_error.code == 400) {
+                        fg7Var.e3(0, -j, true);
+                        break;
+                    }
+                } else {
+                    long j3 = -j;
+                    if (fg7Var.N0(j3) == null) {
+                        fg7Var.e3(0, j3, true);
+                        break;
+                    }
+                }
+                break;
+            default:
+                gl.d3(new fc7(fg7Var, j, tLObject));
                 break;
         }
     }

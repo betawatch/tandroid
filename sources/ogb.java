@@ -1,42 +1,41 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.tl.TL_stories;
+import android.graphics.Canvas;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes3.dex */
-public final class ogb extends qp5 {
-    public final ArrayList a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
+public final class ogb extends pgb {
+    public final /* synthetic */ th3 g;
+    public final /* synthetic */ float h;
 
-    public ogb(TL_stories.StoryItem storyItem) {
-        for (int i = 0; i < storyItem.media_areas.size(); i++) {
-            if (storyItem.media_areas.get(i) instanceof TL_stories.TL_mediaAreaSuggestedReaction) {
-                if (this.a == null) {
-                    this.a = new ArrayList();
-                }
-                this.a.add(new lgb(this, (TL_stories.TL_mediaAreaSuggestedReaction) storyItem.media_areas.get(i)));
-            } else if (storyItem.media_areas.get(i) instanceof TL_stories.TL_mediaAreaWeather) {
-                if (this.a == null) {
-                    this.a = new ArrayList();
-                }
-                this.a.add(new ngb(this, (TL_stories.TL_mediaAreaWeather) storyItem.media_areas.get(i)));
-            }
-        }
+    public ogb(th3 th3Var, float f) {
+        this.g = th3Var;
+        this.h = f;
     }
 
-    @Override // qp5
-    public final void a(ImageReceiver imageReceiver) {
-        ArrayList arrayList = this.a;
-        if (arrayList != null) {
-            for (int i = 0; i < arrayList.size(); i++) {
-                ((kgb) arrayList.get(i)).c(imageReceiver.e);
-                ((kgb) arrayList.get(i)).b(true);
-            }
+    @Override // pgb
+    public final void a(Canvas canvas, float f) {
+        float pow = (float) Math.pow(f, 16.0d);
+        th3 th3Var = this.g;
+        float f2 = this.h;
+        th3Var.c(canvas, f2, f2, pow);
+    }
+
+    @Override // pgb
+    public final void e() {
+        th3 th3Var = this.g;
+        th3Var.post(new sh3(th3Var, (byte) 1));
+    }
+
+    @Override // pgb
+    public final void f(boolean z) {
+        th3 th3Var = this.g;
+        th3Var.x = true;
+        th3Var.invalidate();
+        if (z) {
+            th3Var.getLocationInWindow(new int[2]);
+            LaunchActivity.a0((th3Var.getWidth() / 2.0f) + r5[0], (th3Var.getHeight() / 2.0f) + r5[1], 1.0f);
         }
     }
 }

@@ -1,41 +1,85 @@
 // default package
 
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_aicompose;
+import org.telegram.tgnet.tl.TL_bots;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public class nmb {
-    public int a;
-    public int b;
-    public int c;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class nmb implements Vector.TLDeserializer {
+    public final /* synthetic */ byte a;
 
-    public nmb() {
-        c();
+    public /* synthetic */ nmb(byte b) {
+        this.a = b;
     }
 
-    public int a(wmb wmbVar, pmb pmbVar, imb imbVar, int i, boolean z) {
-        return this.a - imbVar.a(pmbVar, i);
-    }
-
-    public void b(int i, int i2) {
-        this.a = Math.max(this.a, i);
-        this.b = Math.max(this.b, i2);
-    }
-
-    public void c() {
-        this.a = TLObject.FLAG_31;
-        this.b = TLObject.FLAG_31;
-        this.c = 2;
-    }
-
-    public int d(boolean z) {
-        if (!z) {
-            int i = this.c;
-            imb imbVar = wmb.U;
-            if ((i & 2) != 0) {
-                return 100000;
-            }
+    @Override // org.telegram.tgnet.Vector.TLDeserializer
+    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        switch (this.a) {
+            case 0:
+                return TLRPC.TL_messageReportOption.TLdeserialize(inputSerializedData, i, z);
+            case 1:
+                return TLRPC.SecureRequiredType.TLdeserialize(inputSerializedData, i, z);
+            case 2:
+                return TLRPC.SecureFile.TLdeserialize(inputSerializedData, i, z);
+            case 3:
+                return TLRPC.TL_shareThemeBackdropOption.TLdeserialize(inputSerializedData, i, z);
+            case 4:
+                return TLRPC.TL_themeSettings.TLdeserialize(inputSerializedData, i, z);
+            case 5:
+                return TLRPC.TL_topPeer.TLdeserialize(inputSerializedData, i, z);
+            case 6:
+                return TLRPC.Update.TLdeserialize(inputSerializedData, i, z);
+            case 7:
+                return TLRPC.EncryptedMessage.TLdeserialize(inputSerializedData, i, z);
+            case 8:
+                return TLRPC.TL_fileHash.TLdeserialize(inputSerializedData, i, z);
+            case 9:
+                return TLRPC.TL_premiumGiftOption.TLdeserialize(inputSerializedData, i, z);
+            case 10:
+                return TLRPC.WebPageAttribute.TLdeserialize(inputSerializedData, i, z);
+            case 11:
+                return TL_account.Passkey.TLdeserialize(inputSerializedData, i, z);
+            case 12:
+                return TL_account.TL_businessWeeklyOpen.TLdeserialize(inputSerializedData, i, z);
+            case 13:
+                return TLRPC.EmojiStatus.TLdeserialize(inputSerializedData, i, z);
+            case 14:
+                return TLRPC.Theme.TLdeserialize(inputSerializedData, i, z);
+            case 15:
+                return TLRPC.WallPaper.TLdeserialize(inputSerializedData, i, z);
+            case 16:
+                return TL_account.WebDomainException.TLdeserialize(inputSerializedData, i, z);
+            case 17:
+                return TLRPC.ChatTheme.TLdeserialize(inputSerializedData, i, z);
+            case 18:
+                return TLRPC.TL_secureValue.TLdeserialize(inputSerializedData, i, z);
+            case 19:
+                return TLRPC.SecureValueError.TLdeserialize(inputSerializedData, i, z);
+            case 20:
+                return TLRPC.TL_authorization.TLdeserialize(inputSerializedData, i, z);
+            case 21:
+                return TL_account.TL_businessChatLink.TLdeserialize(inputSerializedData, i, z);
+            case 22:
+                return TL_account.TL_connectedBot.TLdeserialize(inputSerializedData, i, z);
+            case 23:
+                return TL_account.TL_contactBirthday.TLdeserialize(inputSerializedData, i, z);
+            case 24:
+                return TL_account.RequirementToContact.TLdeserialize(inputSerializedData, i, z);
+            case 25:
+                return TLRPC.PrivacyRule.TLdeserialize(inputSerializedData, i, z);
+            case 26:
+                return TLRPC.TL_webAuthorization.TLdeserialize(inputSerializedData, i, z);
+            case 27:
+                return TL_aicompose.AiComposeTone.TLdeserialize(inputSerializedData, i, z);
+            case 28:
+                return TLRPC.BotCommand.TLdeserialize(inputSerializedData, i, z);
+            default:
+                return TL_bots.botPreviewMedia.TLdeserialize(inputSerializedData, i, z);
         }
-        return this.a + this.b;
     }
 }

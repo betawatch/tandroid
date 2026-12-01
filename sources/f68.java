@@ -1,16 +1,52 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public interface f68 {
-    void a(TL_account.Password password);
+public final /* synthetic */ class f68 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ p b;
 
-    void b();
+    public /* synthetic */ f68(p pVar, byte b) {
+        this.a = b;
+        this.b = pVar;
+    }
 
-    boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard);
-
-    void d(TLRPC.TL_payments_validateRequestedInfo tL_payments_validateRequestedInfo);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        p pVar = this.b;
+        switch (b) {
+            case 0:
+                pVar.f[0].requestFocus();
+                gl.F3(pVar.f[0]);
+                break;
+            case 1:
+                if (pVar.e0 != null) {
+                    pVar.z0();
+                    pVar.e0 = null;
+                    break;
+                }
+                break;
+            case 2:
+                pVar.h0();
+                break;
+            default:
+                pVar.getMessagesController().c4 = null;
+                if (pVar.g1 == 3 && !pVar.isFinishing()) {
+                    pVar.g1 = 4;
+                    j78 j78Var = pVar.a1;
+                    if (j78Var != null) {
+                        j78Var.c(4);
+                    }
+                    pVar.finishFragment();
+                    break;
+                } else if (pVar.g1 == 1 && !pVar.isFinishing()) {
+                    pVar.finishFragment();
+                    break;
+                }
+                break;
+        }
+    }
 }

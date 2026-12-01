@@ -1,11 +1,61 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class edc {
-    public static final edc a = new edc();
+import android.content.Context;
+import android.util.LongSparseArray;
+import android.view.View;
+import java.util.HashMap;
 
-    public final String toString() {
-        return "kotlin.Unit";
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public abstract class edc {
+    public final int a;
+
+    public edc() {
+        int i = fdc.K;
+        fdc.K = i + 1;
+        this.a = i;
+    }
+
+    public static void h(edc edcVar) {
+        if (fdc.M == null) {
+            fdc.M = new HashMap();
+        }
+        if (fdc.L == null) {
+            fdc.L = new LongSparseArray();
+        }
+        Class<?> cls = edcVar.getClass();
+        if (fdc.M.containsKey(cls)) {
+            return;
+        }
+        fdc.M.put(cls, edcVar);
+        fdc.L.put(edcVar.a, edcVar);
+    }
+
+    public boolean c(fdc fdcVar, fdc fdcVar2) {
+        return fdcVar.J(fdcVar2);
+    }
+
+    public View d(Context context, tb9 tb9Var, int i, ysb ysbVar) {
+        o5 o5Var = new o5(i, ysbVar, context);
+        o5Var.setLayoutParams(uxe.c(-2.0f, -1));
+        return o5Var;
+    }
+
+    public boolean e(fdc fdcVar, fdc fdcVar2) {
+        return fdcVar.K(fdcVar2);
+    }
+
+    public boolean f() {
+        return !(this instanceof qo9);
+    }
+
+    public boolean g() {
+        return this instanceof r22;
+    }
+
+    public void a(tb9 tb9Var, View view, fdc fdcVar) {
+    }
+
+    public void b(View view, fdc fdcVar, boolean z, oec oecVar, tec tecVar) {
     }
 }

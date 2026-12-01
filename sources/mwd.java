@@ -1,38 +1,141 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import j$.util.DesugarCollections;
+import java.util.AbstractList;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
 /* loaded from: classes.dex */
-public final class mwd extends c4 {
-    public static final Parcelable.Creator<mwd> CREATOR = new xyd((byte) 15);
-    public final long a;
-    public final qg5[] b;
-    public final int c;
-    public final boolean d;
+public final class mwd extends okd implements xwd, RandomAccess {
+    public final ArrayList b;
 
-    public mwd(long j, qg5[] qg5VarArr, int i, boolean z) {
-        this.a = j;
-        this.b = qg5VarArr;
-        this.d = z;
-        if (z) {
-            this.c = i;
-        } else {
-            this.c = -1;
-        }
+    static {
+        new mwd(10).a = false;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.q(parcel, 2, 8);
-        parcel.writeLong(this.a);
-        u2f.o(parcel, 3, this.b, i);
-        u2f.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        u2f.q(parcel, 5, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        u2f.s(parcel, r);
+    public mwd(int i) {
+        this(new ArrayList(i));
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final /* synthetic */ void add(int i, Object obj) {
+        h();
+        this.b.add(i, (String) obj);
+        ((AbstractList) this).modCount++;
+    }
+
+    @Override // okd, java.util.AbstractList, java.util.List
+    public final boolean addAll(int i, Collection collection) {
+        h();
+        if (collection instanceof xwd) {
+            collection = ((xwd) collection).c();
+        }
+        boolean addAll = this.b.addAll(i, collection);
+        ((AbstractList) this).modCount++;
+        return addAll;
+    }
+
+    @Override // xwd
+    public final List c() {
+        return DesugarCollections.unmodifiableList(this.b);
+    }
+
+    @Override // okd, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final void clear() {
+        h();
+        this.b.clear();
+        ((AbstractList) this).modCount++;
+    }
+
+    @Override // wud
+    public final wud f(int i) {
+        ArrayList arrayList = this.b;
+        if (i < arrayList.size()) {
+            ze8.d();
+            return null;
+        }
+        ArrayList arrayList2 = new ArrayList(i);
+        arrayList2.addAll(arrayList);
+        return new mwd(arrayList2);
+    }
+
+    @Override // xwd
+    public final xwd g() {
+        return this.a ? new n9e(this) : this;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:18:0x0053, code lost:
+    
+        if (uae.a.b(r0, 0, r0.length) != false) goto L17;
+     */
+    @Override // java.util.AbstractList, java.util.List
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object get(int i) {
+        String str;
+        ArrayList arrayList = this.b;
+        Object obj = arrayList.get(i);
+        if (obj instanceof String) {
+            return (String) obj;
+        }
+        if (obj instanceof ond) {
+            ond ondVar = (ond) obj;
+            str = ondVar.size() == 0 ? "" : new String(ondVar.b, ondVar.h(), ondVar.size(), otd.a);
+            int h = ondVar.h();
+            if (!uae.a.b(ondVar.b, h, ondVar.size() + h)) {
+                return str;
+            }
+        } else {
+            byte[] bArr = (byte[]) obj;
+            str = new String(bArr, otd.a);
+        }
+        arrayList.set(i, str);
+        return str;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final Object remove(int i) {
+        h();
+        Object remove = this.b.remove(i);
+        ((AbstractList) this).modCount++;
+        if (remove instanceof String) {
+            return (String) remove;
+        }
+        if (!(remove instanceof ond)) {
+            return new String((byte[]) remove, otd.a);
+        }
+        ond ondVar = (ond) remove;
+        return ondVar.size() == 0 ? "" : new String(ondVar.b, ondVar.h(), ondVar.size(), otd.a);
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final Object set(int i, Object obj) {
+        h();
+        Object obj2 = this.b.set(i, (String) obj);
+        if (obj2 instanceof String) {
+            return (String) obj2;
+        }
+        if (!(obj2 instanceof ond)) {
+            return new String((byte[]) obj2, otd.a);
+        }
+        ond ondVar = (ond) obj2;
+        return ondVar.size() == 0 ? "" : new String(ondVar.b, ondVar.h(), ondVar.size(), otd.a);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.b.size();
+    }
+
+    public mwd(ArrayList arrayList) {
+        this.b = arrayList;
+    }
+
+    @Override // okd, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean addAll(Collection collection) {
+        return addAll(this.b.size(), collection);
     }
 }

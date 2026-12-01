@@ -1,49 +1,30 @@
 // default package
 
-import android.os.Parcel;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class tod {
-    public byte a;
-    public Object b;
+public final class tod extends lkd {
+    public final transient Object[] h;
+    public final transient boolean n;
+    public final transient boolean r;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ tod(int i, Object obj) {
-        this.a = i;
-        this.b = obj;
+    public tod(int i, Object[] objArr) {
+        super((byte) 0);
+        this.h = objArr;
+        this.n = i;
+        this.r = true;
     }
 
-    public final String a(ngf ngfVar) {
-        rrd rrdVar = (rrd) this.b;
-        byte b = this.a;
-        try {
-            if (rrdVar.E == null) {
-                throw null;
-            }
-            hjd hjdVar = rrdVar.E;
-            String packageName = rrdVar.C.getPackageName();
-            String str = b != 2 ? b != 3 ? b != 4 ? b != 5 ? b != 6 ? "QUERY_PRODUCT_DETAILS_ASYNC" : "START_CONNECTION" : "IS_FEATURE_SUPPORTED" : "CONSUME_ASYNC" : "ACKNOWLEDGE_PURCHASE" : "LAUNCH_BILLING_FLOW";
-            brd brdVar = new brd(ngfVar);
-            lid lidVar = (lid) hjdVar;
-            Parcel X = lidVar.X();
-            X.writeString(packageName);
-            X.writeString(str);
-            int i = jid.a;
-            X.writeStrongBinder(brdVar);
-            try {
-                lidVar.b.transact(1, X, null, 1);
-                X.recycle();
-                return "billingOverrideService.getBillingOverride";
-            } catch (Throwable th) {
-                X.recycle();
-                throw th;
-            }
-        } catch (Exception e) {
-            rrdVar.E(95, 28, wsd.p);
-            dqd.i("BillingClientTesting", "An error occurred while retrieving billing override.", e);
-            ngfVar.a(0);
-            return "billingOverrideService.getBillingOverride";
-        }
+    @Override // java.util.List
+    public final Object get(int i) {
+        zcf.a(i, this.r ? 1 : 0);
+        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
+        obj.getClass();
+        return obj;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.r ? 1 : 0;
     }
 }

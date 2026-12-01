@@ -1,16 +1,38 @@
 // default package
 
-import android.os.Handler;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class je0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pw4 b;
+    public final /* synthetic */ Object c;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class je0 {
-    public final Handler a;
-    public final qa3 b;
-    public boolean c;
+    public /* synthetic */ je0(pw4 pw4Var, Object obj, byte b) {
+        this.a = b;
+        this.b = pw4Var;
+        this.c = obj;
+    }
 
-    public je0(Handler handler, qa3 qa3Var) {
-        this.a = handler;
-        this.b = qa3Var;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Object obj = this.c;
+        pw4 pw4Var = this.b;
+        switch (b) {
+            case 0:
+                if (pw4Var.a == 0) {
+                    pw4Var.t(obj);
+                    break;
+                }
+                break;
+            default:
+                int i = pw4Var.a - 1;
+                pw4Var.a = i;
+                if (i == 0) {
+                    pw4Var.t(obj);
+                    break;
+                }
+                break;
+        }
     }
 }

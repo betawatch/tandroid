@@ -1,29 +1,88 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
+import java.io.File;
+import java.util.ArrayList;
+import java.util.logging.Level;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
 public final class si2 {
-    public static final si2 a;
-    public static final /* synthetic */ si2[] b;
+    public final ArrayList a;
 
-    /* JADX INFO: Fake field, exist only in values array */
-    si2 EF0;
-
-    static {
-        si2 si2Var = new si2("NONE", 0);
-        si2 si2Var2 = new si2("ALL_JSON_OBJECTS", 1);
-        si2 si2Var3 = new si2("POLYMORPHIC", 2);
-        a = si2Var3;
-        b = new si2[]{si2Var, si2Var2, si2Var3};
+    public si2(byte b) {
+        switch (b) {
+            case 2:
+                File file = new File(System.getProperty("java.io.tmpdir"));
+                if (!file.exists()) {
+                    file.mkdirs();
+                }
+                this.a = new ArrayList();
+                break;
+            default:
+                this.a = new ArrayList();
+                break;
+        }
     }
 
-    public static si2 valueOf(String str) {
-        return (si2) Enum.valueOf(si2.class, str);
+    public final void a() {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (obj != null) {
+                kic.d();
+                return;
+            } else {
+                try {
+                    throw null;
+                } catch (Exception e) {
+                    ao7.d.log(Level.WARNING, "could not delete file ", (Throwable) e);
+                }
+            }
+        }
+        arrayList.clear();
     }
 
-    public static si2[] values() {
-        return (si2[]) b.clone();
+    public final ri2 b(int i) {
+        return (ri2) this.a.get(i);
+    }
+
+    public final ArrayList c(int i, int i2, int i3, boolean z) {
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = this.a;
+        ArrayList arrayList3 = new ArrayList(arrayList2);
+        int size = arrayList3.size();
+        int i4 = 0;
+        while (i4 < size) {
+            Object obj = arrayList3.get(i4);
+            i4++;
+            int[] iArr = (int[]) obj;
+            if (!z || iArr[2] != 0) {
+                if (i3 != 0) {
+                    if (iArr[2] <= i3) {
+                        arrayList.add(iArr);
+                        arrayList2.remove(iArr);
+                    }
+                } else if (iArr[0] == i) {
+                    if (i2 != 0 && iArr[1] != i2) {
+                    }
+                    arrayList.add(iArr);
+                    arrayList2.remove(iArr);
+                }
+            }
+        }
+        return arrayList;
+    }
+
+    public si2(ri2 ri2Var) {
+        ArrayList arrayList = new ArrayList(1);
+        this.a = arrayList;
+        arrayList.add(ri2Var);
+    }
+
+    public si2(ArrayList arrayList) {
+        this.a = arrayList;
     }
 }

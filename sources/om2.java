@@ -1,76 +1,62 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Point;
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.Components.p;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class om2 extends EditTextBoldCursor {
-    public final /* synthetic */ byte N1;
-    public final /* synthetic */ int O1;
-    public final /* synthetic */ p P1;
+public final class om2 extends FrameLayout {
+    public final hn a;
+    public final View b;
+    public final ysb c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ om2(p pVar, Context context, int i, byte b) {
+    public om2(Context context, ysb ysbVar) {
         super(context);
-        this.N1 = b;
-        this.P1 = pVar;
-        this.O1 = i;
+        this.c = ysbVar;
+        hn hnVar = new hn(context, false, false, false);
+        this.a = hnVar;
+        int i = ctb.G6;
+        aub.U(hnVar, i, ysbVar);
+        hnVar.setTextSize(gl.M(14.0f));
+        hnVar.setGravity(ve6.a0 ? 5 : 3);
+        hnVar.setImportantForAccessibility(2);
+        hnVar.setOnWidthUpdatedListener(new od2(this, (byte) 9));
+        addView(hnVar, uxe.i(-2.0f, -2.0f, 8388627, 21.0f, 0.0f, 38.0f, 3.0f));
+        View view = new View(context);
+        this.b = view;
+        Drawable mutate = getContext().getResources().getDrawable(R.drawable.arrow_more).mutate();
+        aub.x(this, mutate, i, ysbVar, PorterDuff.Mode.MULTIPLY);
+        view.setBackground(mutate);
+        addView(view, uxe.i(14.0f, 14.0f, 8388627, 21.0f, 1.0f, 0.0f, 3.0f));
     }
 
-    @Override // android.view.View
-    public final boolean getGlobalVisibleRect(Rect rect, Point point) {
-        switch (this.N1) {
-            case 1:
-                boolean globalVisibleRect = super.getGlobalVisibleRect(rect, point);
-                rect.bottom = hl.M(40.0f) + rect.bottom;
-                return globalVisibleRect;
-            default:
-                return super.getGlobalVisibleRect(rect, point);
+    public final void a() {
+        float c = this.a.getDrawable().c() + gl.M(1.0f);
+        boolean z = ve6.a0;
+        View view = this.b;
+        if (z) {
+            view.setTranslationX(-c);
+        } else {
+            view.setTranslationX(c);
         }
     }
 
-    @Override // android.view.View
-    public final void invalidate() {
-        switch (this.N1) {
-            case 1:
-                super.invalidate();
-                this.P1.F[this.O1 - 1].invalidate();
-                break;
-            default:
-                super.invalidate();
-                break;
-        }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(46.0f), TLObject.FLAG_30));
+        a();
     }
 
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.N1) {
-            case 0:
-                EditTextBoldCursor[] editTextBoldCursorArr = this.P1.F;
-                if (getAlpha() == 1.0f && motionEvent.getAction() == 0) {
-                    int i = this.O1 + 1;
-                    if (editTextBoldCursorArr[i].isFocused()) {
-                        hl.F3(editTextBoldCursorArr[i]);
-                    } else {
-                        editTextBoldCursorArr[i].requestFocus();
-                    }
-                }
-                return false;
-            default:
-                if (getAlpha() != 1.0f) {
-                    return false;
-                }
-                if (isFocused()) {
-                    hl.F3(this);
-                    return super.onTouchEvent(motionEvent);
-                }
-                requestFocus();
-                return false;
-        }
+    public void setColor(int i) {
+        ysb ysbVar = this.c;
+        int v0 = ctb.v0(i, ysbVar);
+        aub.U(this.a, i, ysbVar);
+        this.b.getBackground().setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.MULTIPLY));
     }
 }

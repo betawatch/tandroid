@@ -1,54 +1,44 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Looper;
-import j$.util.DesugarCollections;
-import java.util.Map;
+import org.telegram.ui.Components.RadialProgressView;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class zh8 {
-    public byte a;
-    public Object b;
-    public Object c;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class zh8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bi8 b;
 
-    public zh8() {
-        this.b = DesugarCollections.synchronizedMap(new ps(0));
-        this.a = (byte) 0;
+    public /* synthetic */ zh8(bi8 bi8Var, byte b) {
+        this.a = b;
+        this.b = bi8Var;
     }
 
-    public final void a(String str, h56 h56Var) {
-        Map map = (Map) this.b;
-        if (map.containsKey(str)) {
-            wd6.i(uv6.p("LifecycleCallback with tag ", str, " already added to this fragment.", new StringBuilder(str.length() + 59)));
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        bi8 bi8Var = this.b;
+        switch (b) {
+            case 0:
+                zg8 zg8Var = bi8Var.a;
+                RadialProgressView radialProgressView = zg8Var.n;
+                a8 a8Var = zg8Var.r;
+                radialProgressView.setVisibility(4);
+                if (zg8Var.G) {
+                    zg8Var.G = false;
+                    zg8Var.setPlaybackSpeed(zg8Var.F);
+                }
+                a8Var.setEnabled(true);
+                a8Var.setAlpha(1.0f);
+                PhotoViewer photoViewer = zg8Var.b;
+                if (photoViewer != null) {
+                    photoViewer.s();
+                    break;
+                }
+                break;
+            default:
+                bi8Var.a.h.setVisibility(4);
+                break;
         }
-        map.put(str, h56Var);
-        if (this.a > 0) {
-            new qc9(Looper.getMainLooper(), (byte) 4).post(new xy1((Object) this, (Object) h56Var, (Object) str, (byte) 5));
-        }
-    }
-
-    public final void b(Bundle bundle) {
-        this.a = (byte) 1;
-        this.c = bundle;
-        for (Map.Entry entry : ((Map) this.b).entrySet()) {
-            ((h56) entry.getValue()).onCreate(bundle != null ? bundle.getBundle((String) entry.getKey()) : null);
-        }
-    }
-
-    public final void c(Bundle bundle) {
-        if (bundle != null) {
-            for (Map.Entry entry : ((Map) this.b).entrySet()) {
-                Bundle bundle2 = new Bundle();
-                ((h56) entry.getValue()).onSaveInstanceState(bundle2);
-                bundle.putBundle((String) entry.getKey(), bundle2);
-            }
-        }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public zh8(int i) {
-        this.a = i;
     }
 }

@@ -1,23 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public interface vda {
-    void c(oca ocaVar, int i);
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-    void d(oca ocaVar);
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class vda implements View.OnClickListener {
+    public final /* synthetic */ TLRPC.TL_authorization a;
+    public final /* synthetic */ cea b;
 
-    void e(oca ocaVar, int i);
+    public vda(cea ceaVar, TLRPC.TL_authorization tL_authorization) {
+        this.b = ceaVar;
+        this.a = tL_authorization;
+    }
 
-    void h(oca ocaVar);
-
-    void j(oca ocaVar, boolean z);
-
-    void l(oca ocaVar, int i);
-
-    void m(oca ocaVar, int i);
-
-    void p(oca ocaVar, String str);
-
-    void q(oca ocaVar, String str);
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        this.b.y0(this.a.country);
+    }
 }

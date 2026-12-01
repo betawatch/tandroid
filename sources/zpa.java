@@ -1,103 +1,21 @@
 // default package
 
-import android.net.Uri;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class zpa extends xvb {
-    public static final Object r = new Object();
-    public final long e;
-    public final long f;
-    public final long g = -9223372036854775807L;
-    public final long h;
-    public final long i;
-    public final long j;
-    public final long k;
-    public final boolean l;
-    public final boolean m;
-    public final boolean n;
-    public final obf o;
-    public final lv6 p;
-    public final fv6 q;
+public final class zpa implements vn {
+    public static final zpa a = new zpa();
 
-    static {
-        yu6 yu6Var = new yu6();
-        yu6Var.a = "SinglePeriodTimeline";
-        yu6Var.b = Uri.EMPTY;
-        yu6Var.a();
-    }
-
-    public zpa(long j, long j2, long j3, long j4, long j5, long j6, boolean z, boolean z2, boolean z3, obf obfVar, lv6 lv6Var, fv6 fv6Var) {
-        this.e = j;
-        this.f = j2;
-        this.h = j3;
-        this.i = j4;
-        this.j = j5;
-        this.k = j6;
-        this.l = z;
-        this.m = z2;
-        this.n = z3;
-        this.o = obfVar;
-        lv6Var.getClass();
-        this.p = lv6Var;
-        this.q = fv6Var;
-    }
-
-    @Override // xvb
-    public final int b(Object obj) {
-        return r != obj ? -1 : 0;
-    }
-
-    @Override // xvb
-    public final uvb f(int i, uvb uvbVar, boolean z) {
-        u0f.j(i, 1);
-        Object obj = z ? r : null;
-        long j = -this.j;
-        ea eaVar = ea.c;
-        uvbVar.h(null, obj, 0, this.h, j, false);
-        return uvbVar;
-    }
-
-    @Override // xvb
-    public final int h() {
-        return 1;
-    }
-
-    @Override // xvb
-    public final Object l(int i) {
-        u0f.j(i, 1);
-        return r;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x0027, code lost:
-    
-        if (r1 > r3) goto L12;
-     */
-    @Override // xvb
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final wvb m(int i, wvb wvbVar, long j) {
-        long j2;
-        u0f.j(i, 1);
-        long j3 = this.k;
-        boolean z = this.m;
-        if (z && !this.n && j != 0) {
-            long j4 = this.i;
-            if (j4 != -9223372036854775807L) {
-                j3 += j;
-            }
-            j2 = -9223372036854775807L;
-            wvbVar.b(wvb.p, this.p, this.o, this.e, this.f, this.g, this.l, z, this.q, j2, this.i, 0, 0, this.j);
-            return wvbVar;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        j2 = j3;
-        wvbVar.b(wvb.p, this.p, this.o, this.e, this.f, this.g, this.l, z, this.q, j2, this.i, 0, 0, this.j);
-        return wvbVar;
+        return (obj instanceof zpa) && r0f.a(null, null) && r0f.a(null, null) && r0f.a(null, null) && r0f.a(null, null) && r0f.a(null, null);
     }
 
-    @Override // xvb
-    public final int o() {
-        return 1;
+    public final int hashCode() {
+        Boolean bool = Boolean.FALSE;
+        return Arrays.hashCode(new Object[]{bool, bool, null, bool, bool, null, null, null, null});
     }
 }

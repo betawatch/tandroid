@@ -1,53 +1,46 @@
 // default package
 
-import java.util.Arrays;
+import android.content.Context;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.Locale;
+import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class noe extends yoe {
-    public final String a;
-
-    public noe(String str) {
-        this.a = str;
-    }
-
-    @Override // java.lang.Comparable
-    public final /* bridge */ /* synthetic */ int compareTo(Object obj) {
-        yoe yoeVar = (yoe) obj;
-        int zza = yoeVar.zza();
-        int c = yoe.c((byte) 96);
-        if (c != zza) {
-            return c - yoeVar.zza();
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public abstract class noe {
+    public static boolean a(Context context) {
+        if (context != null && DictationAsr.F()) {
+            ArrayList arrayList = new ArrayList();
+            HashMap hashMap = po3.a;
+            LinkedHashMap linkedHashMap = new LinkedHashMap();
+            po3.b(linkedHashMap, context);
+            ArrayList arrayList2 = new ArrayList(linkedHashMap.values());
+            int size = arrayList2.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList2.get(i);
+                i++;
+                String language = Locale.forLanguageTag((String) obj).getLanguage();
+                if (!TextUtils.isEmpty(language) && !arrayList.contains(language)) {
+                    arrayList.add(language);
+                }
+            }
+            if (arrayList.size() > 1) {
+                arrayList.remove("en");
+            }
+            int size2 = arrayList.size();
+            int i2 = 0;
+            while (i2 < size2) {
+                Object obj2 = arrayList.get(i2);
+                i2++;
+                if (DictationAsr.N((String) obj2) != null) {
+                    return true;
+                }
+            }
         }
-        String str = ((noe) yoeVar).a;
-        int length = str.length();
-        String str2 = this.a;
-        if (str2.length() == length) {
-            return str2.compareTo(str);
-        }
-        return str2.length() - str.length();
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || noe.class != obj.getClass()) {
-            return false;
-        }
-        return this.a.equals(((noe) obj).a);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(yoe.c((byte) 96)), this.a});
-    }
-
-    public final String toString() {
-        return b00.k(new StringBuilder("\""), this.a, "\"");
-    }
-
-    @Override // yoe
-    public final int zza() {
-        return yoe.c((byte) 96);
+        return false;
     }
 }

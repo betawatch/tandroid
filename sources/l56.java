@@ -1,16 +1,32 @@
 // default package
 
-import android.app.Activity;
-import android.content.Intent;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public interface l56 {
-    void a(String str, h56 h56Var);
+public final class l56 implements n19 {
+    public static final Object c = new Object();
+    public volatile Object a = c;
+    public volatile n19 b;
 
-    h56 b(Class cls, String str);
+    public l56(n19 n19Var) {
+        this.b = n19Var;
+    }
 
-    Activity e();
-
-    void startActivityForResult(Intent intent, int i);
+    @Override // n19
+    public final Object get() {
+        Object obj;
+        Object obj2 = this.a;
+        Object obj3 = c;
+        if (obj2 != obj3) {
+            return obj2;
+        }
+        synchronized (this) {
+            obj = this.a;
+            if (obj == obj3) {
+                obj = this.b.get();
+                this.a = obj;
+                this.b = null;
+            }
+        }
+        return obj;
+    }
 }

@@ -1,71 +1,116 @@
 // default package
 
-import android.app.Activity;
-import android.view.View;
-import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stats;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class fj1 extends mmc {
-    public final Activity a;
-    public final int b;
-    public final int c;
-    public final trb d;
-    public final ArrayList e = new ArrayList();
-    public final /* synthetic */ gj1 f;
+public final /* synthetic */ class fj1 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wj1 b;
 
-    public fj1(gj1 gj1Var, Activity activity, int i, long j, int i2, trb trbVar) {
-        this.f = gj1Var;
-        this.a = activity;
-        this.b = i;
-        this.c = i2;
-        this.d = trbVar;
-        i();
+    public /* synthetic */ fj1(wj1 wj1Var, byte b) {
+        this.a = b;
+        this.b = wj1Var;
     }
 
-    @Override // mmc
-    public final void b(View view, int i, int i2) {
-        this.f.b.M(view);
-    }
-
-    @Override // mmc
-    public final View d(int i) {
-        return new ej1(this.f, this.a, i, this.b, this.c, new zd((Object) this, i, (byte) 13), this.d);
-    }
-
-    @Override // mmc
-    public final int e() {
-        return this.e.size();
-    }
-
-    @Override // mmc
-    public final CharSequence g(int i) {
-        int h = h(i);
-        return h != 0 ? h != 1 ? "" : xd6.M0(2131748098, null) : xd6.M0(2131748099, null);
-    }
-
-    @Override // mmc
-    public final int h(int i) {
-        if (i < 0) {
-            return 1;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final byte b2 = 0;
+        final wj1 wj1Var = this.b;
+        switch (b) {
+            case 0:
+                if (tL_error == null) {
+                    if (tLObject instanceof TLRPC.Updates) {
+                        gl.d3(new bj1(wj1Var, (byte) 3));
+                        fg7.s1(wj1Var.o0).Y3((TLRPC.Updates) tLObject, false);
+                        break;
+                    }
+                } else {
+                    gl.d3(new hj1(tL_error, (byte) 0));
+                    break;
+                }
+                break;
+            case 1:
+                gl.d3(new Runnable() { // from class: ij1
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        TLObject tLObject2 = tLObject;
+                        wj1 wj1Var2 = wj1Var;
+                        switch (b3) {
+                            case 0:
+                                if (tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats) {
+                                    TLRPC.TL_payments_starsRevenueStats tL_payments_starsRevenueStats = (TLRPC.TL_payments_starsRevenueStats) tLObject2;
+                                    wj1Var2.l1 = v6b.f0(tL_payments_starsRevenueStats.top_hours_graph, ve6.M0(2131748148, null), 0, false);
+                                    TL_stats.StatsGraph statsGraph = tL_payments_starsRevenueStats.revenue_graph;
+                                    if (statsGraph != null) {
+                                        statsGraph.rate = (float) (1.0E7d / tL_payments_starsRevenueStats.usd_rate);
+                                    }
+                                    wj1Var2.m1 = v6b.f0(statsGraph, ve6.M0(2131748147, null), 2, false);
+                                    h6b h6bVar = wj1Var2.l1;
+                                    if (h6bVar != null) {
+                                        h6bVar.n = true;
+                                    }
+                                    wj1Var2.g1 = tL_payments_starsRevenueStats.usd_rate;
+                                    wj1Var2.M(true, tL_payments_starsRevenueStats.status);
+                                    wj1Var2.Y0.animate().alpha(0.0f).setDuration(380L).setInterpolator(q53.h).withEndAction(new bj1(wj1Var2, (byte) 5)).start();
+                                    wj1Var2.F();
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats) {
+                                    wj1Var2.E((TLRPC.TL_payments_starsRevenueStats) tLObject2);
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+                break;
+            default:
+                final byte b3 = 1;
+                gl.d3(new Runnable() { // from class: ij1
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        TLObject tLObject2 = tLObject;
+                        wj1 wj1Var2 = wj1Var;
+                        switch (b32) {
+                            case 0:
+                                if (tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats) {
+                                    TLRPC.TL_payments_starsRevenueStats tL_payments_starsRevenueStats = (TLRPC.TL_payments_starsRevenueStats) tLObject2;
+                                    wj1Var2.l1 = v6b.f0(tL_payments_starsRevenueStats.top_hours_graph, ve6.M0(2131748148, null), 0, false);
+                                    TL_stats.StatsGraph statsGraph = tL_payments_starsRevenueStats.revenue_graph;
+                                    if (statsGraph != null) {
+                                        statsGraph.rate = (float) (1.0E7d / tL_payments_starsRevenueStats.usd_rate);
+                                    }
+                                    wj1Var2.m1 = v6b.f0(statsGraph, ve6.M0(2131748147, null), 2, false);
+                                    h6b h6bVar = wj1Var2.l1;
+                                    if (h6bVar != null) {
+                                        h6bVar.n = true;
+                                    }
+                                    wj1Var2.g1 = tL_payments_starsRevenueStats.usd_rate;
+                                    wj1Var2.M(true, tL_payments_starsRevenueStats.status);
+                                    wj1Var2.Y0.animate().alpha(0.0f).setDuration(380L).setInterpolator(q53.h).withEndAction(new bj1(wj1Var2, (byte) 5)).start();
+                                    wj1Var2.F();
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats) {
+                                    wj1Var2.E((TLRPC.TL_payments_starsRevenueStats) tLObject2);
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+                break;
         }
-        ArrayList arrayList = this.e;
-        if (i < arrayList.size()) {
-            return ((acc) arrayList.get(i)).A;
-        }
-        return 1;
-    }
-
-    public final void i() {
-        ArrayList arrayList = this.e;
-        arrayList.clear();
-        gj1 gj1Var = this.f;
-        if (!gj1Var.n.isEmpty()) {
-            arrayList.add(acc.D(1));
-        }
-        if (gj1Var.r.isEmpty()) {
-            return;
-        }
-        arrayList.add(acc.D(0));
     }
 }

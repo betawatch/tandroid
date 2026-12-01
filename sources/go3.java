@@ -1,34 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class go3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ po3 b;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.text.style.ReplacementSpan;
 
-    public /* synthetic */ go3(po3 po3Var, byte b) {
-        this.a = b;
-        this.b = po3Var;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class go3 extends ReplacementSpan {
+    public final Paint a;
+    private final Path b;
+    public final float c;
+
+    public go3() {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Path();
+        this.c = 3.25f;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(gl.O(1.25f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        po3 po3Var = this.b;
-        switch (b) {
-            case 0:
-                po3Var.d(null);
-                break;
-            case 1:
-                po3Var.g = true;
-                po3Var.d(null);
-                break;
-            case 2:
-                po3Var.d(null);
-                break;
-            default:
-                po3Var.f(2, "I recorded it this morning on my way to the office.");
-                break;
-        }
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        float M = f + gl.M(3.0f);
+        float textSize = i4 - (paint.getTextSize() * 0.36f);
+        int color = paint.getColor();
+        Paint paint2 = this.a;
+        paint2.setColor(color);
+        this.b.rewind();
+        Path path = this.b;
+        float f2 = this.c;
+        path.moveTo(M, textSize - gl.M(f2));
+        this.b.lineTo(gl.M(f2) + M, textSize);
+        this.b.lineTo(M, textSize + gl.M(f2));
+        canvas.drawPath(this.b, paint2);
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return gl.M(this.c + 3.0f + 1.0f);
     }
 }

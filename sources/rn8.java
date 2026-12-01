@@ -1,95 +1,230 @@
 // default package
 
-import java.nio.charset.Charset;
+import android.view.View;
 import java.util.ArrayList;
-import java.util.Set;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.PopupNotificationActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class rn8 extends bw4 {
-    private static final rn8 DEFAULT_INSTANCE;
-    private static volatile k18 PARSER = null;
-    public static final int STRINGS_FIELD_NUMBER = 1;
-    private rt5 strings_ = e09.d;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class rn8 implements mz1 {
+    public final /* synthetic */ PopupNotificationActivity a;
 
-    static {
-        rn8 rn8Var = new rn8();
-        DEFAULT_INSTANCE = rn8Var;
-        bw4.j(rn8.class, rn8Var);
+    public rn8(PopupNotificationActivity popupNotificationActivity) {
+        this.a = popupNotificationActivity;
     }
 
-    public static rn8 m() {
-        return DEFAULT_INSTANCE;
+    @Override // mz1
+    public final int B0() {
+        return 0;
     }
 
-    public static qn8 o() {
-        return (qn8) ((zv4) DEFAULT_INSTANCE.c(5));
+    @Override // mz1
+    public final TL_stories.StoryItem C0() {
+        return null;
     }
 
-    @Override // bw4
-    public final Object c(int i) {
-        k18 k18Var;
-        switch (tn8.F(i)) {
-            case 0:
-                return (byte) 1;
-            case 1:
-                return null;
-            case 2:
-                return new j69(DEFAULT_INSTANCE, "\u0001\u0001\u0000\u0000\u0001\u0001\u0001\u0000\u0001\u0000\u0001\u001a", new Object[]{"strings_"});
-            case 3:
-                return new rn8();
-            case 4:
-                return new qn8(DEFAULT_INSTANCE);
-            case 5:
-                return DEFAULT_INSTANCE;
-            case 6:
-                k18 k18Var2 = PARSER;
-                if (k18Var2 != null) {
-                    return k18Var2;
-                }
-                synchronized (rn8.class) {
-                    k18Var = PARSER;
-                    if (k18Var == null) {
-                        k18Var = new aw4();
-                        PARSER = k18Var;
-                    }
-                }
-                return k18Var;
-            default:
-                p4d.b();
-                return null;
+    @Override // mz1
+    public final boolean E0(long j) {
+        return false;
+    }
+
+    @Override // mz1
+    public final boolean G0() {
+        return false;
+    }
+
+    @Override // mz1
+    public final dv1 J() {
+        return null;
+    }
+
+    @Override // mz1
+    public final boolean K0() {
+        return false;
+    }
+
+    @Override // mz1
+    public final boolean b0() {
+        return true;
+    }
+
+    @Override // mz1
+    public final boolean d1() {
+        return false;
+    }
+
+    @Override // mz1
+    public final boolean i() {
+        return false;
+    }
+
+    @Override // mz1
+    public final int j() {
+        return 0;
+    }
+
+    @Override // mz1
+    public final void j1() {
+        PopupNotificationActivity popupNotificationActivity = this.a;
+        a87 a87Var = popupNotificationActivity.R;
+        if (a87Var != null) {
+            fg7.s1(a87Var.K1).P4(0, popupNotificationActivity.L, a87.B0(popupNotificationActivity.R.k), 0L, null);
         }
     }
 
-    public final void l(Set set) {
-        rt5 rt5Var = this.strings_;
-        boolean z = ((t3) rt5Var).a;
-        rt5 rt5Var2 = rt5Var;
-        if (!z) {
-            int size = rt5Var.size();
-            e09 j = ((e09) rt5Var).j(size == 0 ? 10 : size << 1);
-            this.strings_ = j;
-            rt5Var2 = j;
-        }
-        Charset charset = st5.a;
-        if (rt5Var2 instanceof ArrayList) {
-            ((ArrayList) rt5Var2).ensureCapacity(set.size() + rt5Var2.size());
-        }
-        int size2 = rt5Var2.size();
-        for (Object obj : set) {
-            if (obj == null) {
-                String str = "Element at index " + (rt5Var2.size() - size2) + " is null.";
-                for (int size3 = rt5Var2.size() - 1; size3 >= size2; size3--) {
-                    rt5Var2.remove(size3);
-                }
-                p4d.j(str);
-                return;
-            }
-            rt5Var2.add(obj);
-        }
+    @Override // mz1
+    public final TLRPC.Peer k() {
+        return null;
     }
 
-    public final rt5 n() {
-        return this.strings_;
+    @Override // mz1
+    public final void w(CharSequence charSequence, boolean z, int i, int i2, long j) {
+        PopupNotificationActivity popupNotificationActivity = this.a;
+        ArrayList arrayList = popupNotificationActivity.b0;
+        if (popupNotificationActivity.R == null) {
+            return;
+        }
+        int i3 = popupNotificationActivity.T;
+        if (i3 >= 0 && i3 < arrayList.size()) {
+            arrayList.remove(popupNotificationActivity.T);
+        }
+        fg7.s1(popupNotificationActivity.R.K1).r3(a87.B0(popupNotificationActivity.R.k), popupNotificationActivity.R.e1(), Math.max(0, popupNotificationActivity.R.e1()), popupNotificationActivity.R.k.date, true, 0L, 0, true, 0);
+        popupNotificationActivity.R = null;
+        popupNotificationActivity.f();
+    }
+
+    @Override // mz1
+    public final TLRPC.TL_channels_sendAsPeers x() {
+        return null;
+    }
+
+    @Override // mz1
+    public final void A1() {
+    }
+
+    @Override // mz1
+    public final void B() {
+    }
+
+    @Override // mz1
+    public final void C(boolean z) {
+    }
+
+    @Override // mz1
+    public final void E1(boolean z) {
+    }
+
+    @Override // mz1
+    public final void G1() {
+    }
+
+    @Override // mz1
+    public final void H1() {
+    }
+
+    @Override // mz1
+    public final void I() {
+    }
+
+    @Override // mz1
+    public final void I0() {
+    }
+
+    @Override // mz1
+    public final void L() {
+    }
+
+    @Override // mz1
+    public final void O0() {
+    }
+
+    @Override // mz1
+    public final void R1() {
+    }
+
+    @Override // mz1
+    public final void W0() {
+    }
+
+    @Override // mz1
+    public final void Y0() {
+    }
+
+    @Override // mz1
+    public final void a() {
+    }
+
+    @Override // mz1
+    public final void c0() {
+    }
+
+    @Override // mz1
+    public final void c1(CharSequence charSequence) {
+    }
+
+    @Override // mz1
+    public final void e() {
+    }
+
+    @Override // mz1
+    public final void e1() {
+    }
+
+    @Override // mz1
+    public final void f0() {
+    }
+
+    @Override // mz1
+    public final void n() {
+    }
+
+    @Override // mz1
+    public final void n0() {
+    }
+
+    @Override // mz1
+    public final void o(float f) {
+    }
+
+    @Override // mz1
+    public final void p(boolean z) {
+    }
+
+    @Override // mz1
+    public final void r() {
+    }
+
+    @Override // mz1
+    public final void s1() {
+    }
+
+    @Override // mz1
+    public final void v() {
+    }
+
+    @Override // mz1
+    public final void v1(int i) {
+    }
+
+    @Override // mz1
+    public final void z0(int i) {
+    }
+
+    @Override // mz1
+    public final void y(float f, int i) {
+    }
+
+    @Override // mz1
+    public final void H0(CharSequence charSequence, boolean z, boolean z2) {
+    }
+
+    @Override // mz1
+    public final void a1(View view, CharSequence charSequence, boolean z) {
+    }
+
+    @Override // mz1
+    public final void F1(int i, int i2, int i3, long j, long j2, boolean z) {
     }
 }

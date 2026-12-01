@@ -1,119 +1,24 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.TextPaint;
-import android.view.MotionEvent;
-import android.view.View;
+import android.media.MediaFormat;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class og8 extends View {
-    public final Paint a;
-    public final TextPaint b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public final String h;
-    public final String n;
-    public int r;
-    public final /* synthetic */ PhotoViewer s;
+public final class og8 implements wjc {
+    public final /* synthetic */ PhotoViewer a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public og8(Context context, PhotoViewer photoViewer) {
-        super(context);
-        this.s = photoViewer;
-        this.a = new Paint(1);
-        TextPaint textPaint = new TextPaint(1);
-        this.b = textPaint;
-        textPaint.setTextSize(hl.M(14.0f));
-        textPaint.setColor(-3289651);
-        this.h = xd6.M0(2131754732, "AccDescrVideoCompressLow");
-        this.n = xd6.M0(2131754733, "AccDescrVideoCompressHigh");
-        setImportantForAccessibility(1);
-        setFocusable(true);
-        setAccessibilityDelegate(new sa6(this, (byte) 1));
+    public og8(PhotoViewer photoViewer) {
+        this.a = photoViewer;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.s.f8 != 1) {
-            this.f = (((getMeasuredWidth() - (this.c * this.s.f8)) - (((this.s.f8 << 1) - 2) * this.d)) - (this.e << 1)) / (this.s.f8 - 1);
-        } else {
-            this.f = ((getMeasuredWidth() - (this.c * this.s.f8)) - (this.d << 1)) - (this.e << 1);
+    @Override // wjc
+    public final void b(long j, long j2, kq4 kq4Var, MediaFormat mediaFormat) {
+        okc okcVar;
+        PhotoViewer photoViewer = this.a;
+        if (!photoViewer.I4 || (okcVar = photoViewer.G2) == null) {
+            return;
         }
-        int M = hl.M(6.0f) + (getMeasuredHeight() / 2);
-        int i = 0;
-        while (i < this.s.f8) {
-            int i2 = this.e;
-            int i3 = this.f + (this.d << 1);
-            int i4 = this.c;
-            int i5 = (i4 / 2) + ((i3 + i4) * i) + i2;
-            int i6 = this.s.e8;
-            Paint paint = this.a;
-            if (i <= i6) {
-                paint.setColor(-11292945);
-            } else {
-                paint.setColor(1728053247);
-            }
-            canvas.drawCircle(i5, M, i == this.s.e8 ? hl.M(6.0f) : this.c / 2, this.a);
-            if (i != 0) {
-                canvas.drawRect((i == this.s.e8 + 1 ? hl.O(2.0f) : 0.0f) + (((i5 - (this.c / 2)) - this.d) - this.f), M - hl.M(1.0f), (r4 + this.f) - (i == this.s.e8 ? hl.O(2.0f) : 0.0f), hl.M(2.0f) + M, this.a);
-            }
-            i++;
-        }
-        canvas.drawText(this.h, this.e, M - hl.M(16.0f), this.b);
-        canvas.drawText(this.n, (getMeasuredWidth() - this.e) - this.b.measureText(this.n), M - hl.M(16.0f), this.b);
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.c = hl.M(8.0f);
-        this.d = hl.M(2.0f);
-        this.e = hl.M(18.0f);
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        float x = motionEvent.getX();
-        if (motionEvent.getAction() == 0) {
-            this.r = this.s.e8;
-            getParent().requestDisallowInterceptTouchEvent(true);
-        }
-        int i = 0;
-        if (motionEvent.getAction() == 0 || motionEvent.getAction() == 2) {
-            while (true) {
-                if (i >= this.s.f8) {
-                    break;
-                }
-                int i2 = this.e;
-                int i3 = this.f;
-                int i4 = this.d;
-                int i5 = this.c;
-                int i6 = (((i4 << 1) + i3 + i5) * i) + i2;
-                int i7 = i5 / 2;
-                int i8 = i6 + i7;
-                int i9 = (i3 / 2) + i7 + i4;
-                if (x <= i8 - i9 || x >= i8 + i9) {
-                    i++;
-                } else if (this.s.e8 != i) {
-                    this.s.e8 = i;
-                    this.s.N();
-                    invalidate();
-                    return true;
-                }
-            }
-        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            if (this.s.e8 != this.r) {
-                this.s.x1(1);
-            }
-            this.s.K6 = false;
-            return true;
-        }
-        return true;
+        gl.d3(new l68(this, okcVar, (byte) 13));
     }
 }

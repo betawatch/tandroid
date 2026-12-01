@@ -1,145 +1,206 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Rect;
-import android.graphics.SurfaceTexture;
-import android.view.Choreographer;
 import android.view.MotionEvent;
-import android.view.Surface;
-import android.view.TextureView;
 import android.view.View;
+import android.view.ViewConfiguration;
+import android.view.animation.DecelerateInterpolator;
+import android.widget.Scroller;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public abstract class yvc extends TextureView implements TextureView.SurfaceTextureListener, Choreographer.FrameCallback {
-    public static final vvc[] y = new vvc[3];
-    public final vvc a;
-    public final Rect b;
-    public final Runnable c;
-    public final short d;
-    public xvc e;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final class yvc extends mc9 {
+    public va a;
+    public va c;
+    public boolean d;
+    public boolean e;
     public boolean f;
-    public boolean h;
-    public boolean n;
-    public float r;
-    public float s;
-    public boolean w;
-    public boolean x;
+    public float g;
+    public float h;
+    public final /* synthetic */ cwc j;
+    public final l62 b = new l62(this);
+    public final kpc i = new kpc(this, (byte) 13);
 
-    public yvc(Context context, Runnable runnable, int i) {
-        super(context);
-        this.b = new Rect();
-        this.h = true;
-        this.c = runnable;
-        vvc[] vvcVarArr = y;
-        if (vvcVarArr[i] == null) {
-            vvcVarArr[i] = new vvc(context.getApplicationContext(), i);
+    public yvc(cwc cwcVar) {
+        this.j = cwcVar;
+    }
+
+    public static int d(b86 b86Var, int i) {
+        View m = b86Var.m(i);
+        return m != null ? new int[]{0, jc9.y(m) - b86Var.E()}[1] : i < b86Var.K0() ? -1073741824 : 1073741823;
+    }
+
+    @Override // mc9
+    public final boolean a(int i, int i2) {
+        int minFlingVelocity;
+        int i3;
+        boolean z = this.f;
+        if (z) {
+            if (z) {
+                this.d = true;
+            }
+            jc9 layoutManager = this.a.getLayoutManager();
+            if (layoutManager != null && this.a.getAdapter() != null && ((Math.abs(i2) > (minFlingVelocity = this.a.getMinFlingVelocity()) || Math.abs(i) > minFlingVelocity) && (layoutManager instanceof b86))) {
+                ssa ssaVar = new ssa(this, this.a.getContext());
+                if (this.c != null && this.f && Math.abs(i2) >= gl.M(600.0f)) {
+                    cwc cwcVar = this.j;
+                    if (cwcVar.s0()) {
+                        int i4 = i2 > 0 ? 1 : -1;
+                        tec q0 = cwcVar.q0();
+                        if (this.c.canScrollVertically(i4) && (i4 >= 0 || q0 == null || !q0.canScrollVertically(-1))) {
+                            int[] h = h(layoutManager);
+                            if (i4 > 0) {
+                                int length = h.length;
+                                for (int i5 = 0; i5 < length; i5++) {
+                                    i3 = h[i5];
+                                    if (d((b86) layoutManager, i3) > gl.M(2.0f)) {
+                                        break;
+                                    }
+                                }
+                            } else {
+                                for (int length2 = h.length - 1; length2 >= 0; length2--) {
+                                    if (d((b86) layoutManager, h[length2]) < (-gl.M(2.0f))) {
+                                        i3 = h[length2];
+                                        break;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                i3 = -1;
+                if (i3 != -1) {
+                    ssaVar.a = i3;
+                    layoutManager.v0(ssaVar);
+                    return true;
+                }
+            }
         }
-        vvc vvcVar = vvcVarArr[i];
-        this.a = vvcVar;
-        vvcVar.getClass();
-        this.d = (short) 378;
-        setOpaque(false);
-        setSurfaceTextureListener(this);
-    }
-
-    public abstract void a();
-
-    @Override // android.view.Choreographer.FrameCallback
-    public final void doFrame(long j) {
-        if (!this.f || this.h) {
-            return;
-        }
-        this.c.run();
-        if (this.e != null) {
-            boolean z = isShown() && getWindowVisibility() == 0 && getGlobalVisibleRect(this.b);
-            this.e.e = z ? new wvc(this.r, this.s, this.w, this.x) : null;
-            this.a.c();
-        }
-        Choreographer.getInstance().postFrameCallback(this);
-    }
-
-    @Override // android.view.TextureView, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.f = true;
-        setPaused(this.h);
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        this.n = false;
-        this.f = false;
-        Choreographer.getInstance().removeFrameCallback(this);
-        super.onDetachedFromWindow();
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        this.n = false;
-        short s = this.d;
-        surfaceTexture.setDefaultBufferSize(s, s);
-        xvc xvcVar = new xvc(this, new Surface(surfaceTexture), this.d);
-        this.e = xvcVar;
-        vvc vvcVar = this.a;
-        vvcVar.e.add(xvcVar);
-        vvcVar.f = (xvc[]) vvcVar.e.toArray(new xvc[0]);
-        vvcVar.c();
-        setPaused(this.h);
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        this.n = false;
-        xvc xvcVar = this.e;
-        this.e = null;
-        if (xvcVar == null) {
-            return true;
-        }
-        vvc vvcVar = this.a;
-        vvcVar.getClass();
-        xvcVar.c = false;
-        vvcVar.e.remove(xvcVar);
-        vvcVar.f = (xvc[]) vvcVar.e.toArray(new xvc[0]);
-        vvcVar.b.post(new nnc(vvcVar, xvcVar, (byte) 23));
-        return true;
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        short s = this.d;
-        surfaceTexture.setDefaultBufferSize(s, s);
-    }
-
-    public void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        xvc xvcVar;
-        short s = this.d;
-        surfaceTexture.setDefaultBufferSize(s, s);
-        if (this.n || (xvcVar = this.e) == null || !xvcVar.d) {
-            return;
-        }
-        this.n = true;
-        if (getParent() instanceof View) {
-            ((View) getParent()).invalidate();
-        }
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
         return false;
     }
 
-    public void setPaused(boolean z) {
-        this.h = z;
-        Choreographer.getInstance().removeFrameCallback(this);
-        if (this.f && !z) {
-            Choreographer.getInstance().postFrameCallback(this);
+    public final void b(va vaVar) {
+        va vaVar2 = this.c;
+        if (vaVar2 != null) {
+            vaVar2.removeCallbacks(this.i);
+        }
+        this.c = vaVar;
+        va vaVar3 = this.a;
+        if (vaVar3 != vaVar) {
+            l62 l62Var = this.b;
+            if (vaVar3 != null) {
+                vaVar3.u0(l62Var);
+                this.a.setOnFlingListener(null);
+            }
+            this.a = vaVar;
+            if (vaVar != null) {
+                if (vaVar.getOnFlingListener() != null) {
+                    qmb.g("An instance of OnFlingListener already set.");
+                    return;
+                }
+                this.a.j(l62Var);
+                this.a.setOnFlingListener(this);
+                new Scroller(this.a.getContext(), new DecelerateInterpolator());
+                g();
+            }
+        }
+    }
+
+    public final void c() {
+        this.e = false;
+        this.f = false;
+        this.d = false;
+        va vaVar = this.c;
+        if (vaVar != null) {
+            vaVar.removeCallbacks(this.i);
+        }
+    }
+
+    public final View e(jc9 jc9Var) {
+        va vaVar;
+        cwc cwcVar;
+        tec q0;
+        int abs;
+        View view = null;
+        if (!this.e && (vaVar = this.c) != null && vaVar.getScrollState() == 0 && (((q0 = (cwcVar = this.j).q0()) == null || q0.getScrollState() == 0) && this.d)) {
+            this.d = false;
+            if (cwcVar.s0()) {
+                int[] h = h(jc9Var);
+                int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
+                for (int i2 : h) {
+                    View m = jc9Var.m(i2);
+                    if (m != null && (abs = Math.abs(new int[]{0, jc9.y(m) - jc9Var.E()}[1])) < i) {
+                        view = m;
+                        i = abs;
+                    }
+                }
+            }
+        }
+        return view;
+    }
+
+    public final void f(MotionEvent motionEvent) {
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked == 0) {
+            c();
+            this.e = true;
+            this.g = motionEvent.getX();
+            this.h = motionEvent.getY();
             return;
         }
-        xvc xvcVar = this.e;
-        if (xvcVar != null) {
-            xvcVar.e = null;
-            this.a.c();
+        if (actionMasked == 3) {
+            c();
+            return;
         }
+        if (actionMasked == 2 || actionMasked == 1) {
+            float abs = Math.abs(motionEvent.getX() - this.g);
+            float abs2 = Math.abs(motionEvent.getY() - this.h);
+            boolean z = abs2 > ((float) ViewConfiguration.get(this.c.getContext()).getScaledTouchSlop()) && abs2 > abs * 1.5f;
+            this.f = z;
+            if (!z) {
+                this.d = false;
+            }
+            if (actionMasked == 1) {
+                this.e = false;
+            }
+        }
+    }
+
+    public final void g() {
+        jc9 layoutManager;
+        View e;
+        va vaVar = this.a;
+        if (vaVar == null || (layoutManager = vaVar.getLayoutManager()) == null || (e = e(layoutManager)) == null) {
+            return;
+        }
+        int[] iArr = {0, jc9.y(e) - layoutManager.E()};
+        int i = iArr[0];
+        if (i == 0 && iArr[1] == 0) {
+            return;
+        }
+        this.a.A0(i, iArr[1], null);
+    }
+
+    public final int[] h(jc9 jc9Var) {
+        va vaVar;
+        int A = jc9Var.A() - 1;
+        cwc cwcVar = this.j;
+        int i = -1;
+        if (cwcVar.d0 && cwcVar.c0 != null && (vaVar = this.c) != null && vaVar.g3 != null) {
+            int i2 = 0;
+            while (true) {
+                if (i2 < this.c.g3.E.size()) {
+                    fdc G = this.c.g3.G(i2);
+                    if (G != null && G.c == cwcVar.c0) {
+                        i = i2;
+                        break;
+                    }
+                    i2++;
+                } else {
+                    break;
+                }
+            }
+        }
+        return (i <= 0 || i >= A) ? new int[]{0, A} : new int[]{0, i, A};
     }
 }

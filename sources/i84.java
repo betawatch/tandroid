@@ -1,18 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class i84 {
-    public static final h84 a = new h84();
-    public static final h84 b;
+public final class i84 {
+    public final cxb a;
+    public final int b;
+    public final long c;
 
-    static {
-        d09 d09Var = d09.c;
-        h84 h84Var = null;
-        try {
-            h84Var = (h84) Class.forName("androidx.datastore.preferences.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
-        }
-        b = h84Var;
+    public i84(cxb cxbVar, int i, long j) {
+        this.a = cxbVar;
+        this.b = i;
+        this.c = j;
     }
 }

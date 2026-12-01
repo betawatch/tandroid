@@ -1,6 +1,50 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public class nj4 extends ij4 {
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class nj4 extends soe {
+    public final /* synthetic */ sj4 a;
+
+    public nj4(sj4 sj4Var) {
+        this.a = sj4Var;
+    }
+
+    @Override // soe
+    public final boolean b(int i, int i2) {
+        sj4 sj4Var = this.a;
+        qj4 qj4Var = (qj4) sj4Var.g3.get(i);
+        qj4 qj4Var2 = (qj4) sj4Var.f3.get(i2);
+        if (!qj4Var.b(qj4Var2)) {
+            return false;
+        }
+        byte b = qj4Var.d;
+        if (b != 4) {
+            return b == 6 ? qj4Var.c.equals(qj4Var2.c) : b == 7;
+        }
+        TLObject tLObject = qj4Var.f;
+        if (tLObject instanceof TLRPC.User) {
+            TLObject tLObject2 = qj4Var2.f;
+            if (tLObject2 instanceof TLRPC.User) {
+                return ((TLRPC.User) tLObject).id == ((TLRPC.User) tLObject2).id;
+            }
+        }
+        if (!(tLObject instanceof TLRPC.Chat)) {
+            return false;
+        }
+        TLObject tLObject3 = qj4Var2.f;
+        return (tLObject3 instanceof TLRPC.Chat) && ((TLRPC.Chat) tLObject).id == ((TLRPC.Chat) tLObject3).id;
+    }
+
+    @Override // soe
+    public final int c() {
+        return this.a.f3.size();
+    }
+
+    @Override // soe
+    public final int d() {
+        return this.a.g3.size();
+    }
 }

@@ -1,44 +1,35 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.os.Build;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public enum ay implements Parcelable {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF7("platform"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF17("cross-platform");
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class ay extends o8d {
+    public final /* synthetic */ byte J;
+    public final /* synthetic */ Object K;
 
-    public static final Parcelable.Creator<ay> CREATOR = new had((byte) 26);
-    public final String a;
-
-    ay(String str) {
-        this.a = str;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ay(Object obj, Runnable runnable, byte b) {
+        super(runnable);
+        this.J = b;
+        this.K = obj;
     }
 
-    public static ay a(String str) {
-        for (ay ayVar : values()) {
-            if (str.equals(ayVar.a)) {
-                return ayVar;
-            }
+    @Override // o8d
+    public final e8d b(e8d e8dVar) {
+        byte b = this.J;
+        Object obj = this.K;
+        switch (b) {
+            case 0:
+                if (e8dVar == null || ((jy) obj).i(e8dVar)) {
+                    return e8dVar;
+                }
+                int i = Build.VERSION.SDK_INT;
+                u7d t7dVar = i >= 34 ? new t7d(e8dVar) : i >= 30 ? new s7d(e8dVar) : i >= 29 ? new r7d(e8dVar) : new q7d(e8dVar);
+                t7dVar.c(8, lt5.e);
+                return t7dVar.b();
+            default:
+                return ((ov1) obj).P6(e8dVar);
         }
-        throw new zx(uv6.o("Attachment ", str, " not supported"));
-    }
-
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override // java.lang.Enum
-    public final String toString() {
-        return this.a;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
     }
 }

@@ -1,39 +1,90 @@
 // default package
 
-import sun.misc.Unsafe;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.os.SystemClock;
+import android.text.Spanned;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class mp3 extends ay9 {
-    public static final /* synthetic */ long f = ex.a.objectFieldOffset(mp3.class.getDeclaredField("_decision$volatile"));
-    private volatile /* synthetic */ int _decision$volatile;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class mp3 extends ReplacementSpan {
+    public final long a;
+    public final int b;
+    public int c;
 
-    @Override // ay9, wx5
-    public final void f(Object obj) {
-        g(obj);
+    public mp3(long j, int i) {
+        this.a = j;
+        this.b = i;
     }
 
-    @Override // ay9, wx5
-    public final void g(Object obj) {
-        while (true) {
-            Unsafe unsafe = ex.a;
-            long j = f;
-            int intVolatile = unsafe.getIntVolatile(this, j);
-            if (intVolatile != 0) {
-                if (intVolatile == 1) {
-                    pbc.c(pue.a(this.e), d3e.a(obj));
-                    return;
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        float f2;
+        float f3;
+        mp3 mp3Var = this;
+        CharSequence charSequence2 = charSequence;
+        long uptimeMillis = SystemClock.uptimeMillis();
+        int color = paint.getColor();
+        float f4 = i4;
+        float textSize = f4 - (paint.getTextSize() * 0.35f);
+        int i6 = mp3Var.b;
+        paint.setColor(i6);
+        int i7 = i;
+        while (i7 < i2) {
+            int charCount = Character.charCount(Character.codePointAt(charSequence2, i7)) + i7;
+            while (charCount < i2 && Character.getType(charSequence2.charAt(charCount)) == 6) {
+                charCount++;
+            }
+            float f5 = f4;
+            float x = sw6.x((uptimeMillis - mp3Var.a) - ((i7 - i) * 22), 320.0f, 1.0f, 0.0f);
+            if (x > 0.0f) {
+                float measureText = paint.measureText(charSequence2, i, i7) + f;
+                float measureText2 = paint.measureText(charSequence2, i7, charCount);
+                float f6 = x - 1.0f;
+                float f7 = (((1.4f * f6 * f6) + (2.4f * f6 * f6 * f6) + 1.0f) * 0.39999998f) + 0.6f;
+                float alpha = Color.alpha(i6);
+                float min = 1.0f - Math.min(1.0f, x * 1.6f);
+                float f8 = (1.0f - ((min * min) * min)) * alpha;
+                if (charSequence2 instanceof Spanned) {
+                    f2 = f8;
+                    kp3[] kp3VarArr = (kp3[]) ((Spanned) charSequence2).getSpans(i7, i7 + 1, kp3.class);
+                    int length = kp3VarArr.length;
+                    int i8 = 0;
+                    float f9 = 1.0f;
+                    while (i8 < length) {
+                        kp3[] kp3VarArr2 = kp3VarArr;
+                        f9 *= kp3VarArr2[i8].a(uptimeMillis);
+                        i8++;
+                        kp3VarArr = kp3VarArr2;
+                    }
+                    f3 = f9;
                 } else {
-                    llb.g("Already resumed");
-                    return;
+                    f2 = f8;
+                    f3 = 1.0f;
                 }
-            }
-            mp3 mp3Var = this;
-            if (unsafe.compareAndSwapInt(mp3Var, j, 0, 2)) {
-                return;
+                paint.setAlpha((int) (f2 * f3));
+                canvas.save();
+                canvas.scale(f7, f7, (measureText2 / 2.0f) + measureText, textSize);
+                f4 = f5;
+                canvas.drawText(charSequence2, i7, charCount, measureText, f4, paint);
+                canvas.restore();
             } else {
-                this = mp3Var;
+                f4 = f5;
             }
+            mp3Var = this;
+            charSequence2 = charSequence;
+            i7 = charCount;
         }
+        paint.setColor(color);
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        if (fontMetricsInt != null) {
+            paint.getFontMetricsInt(fontMetricsInt);
+        }
+        return Math.round(paint.measureText(charSequence, i, i2));
     }
 }

@@ -1,212 +1,47 @@
 // default package
 
-import android.text.TextUtils;
-import android.view.View;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class j98 implements View.OnClickListener {
+public final /* synthetic */ class j98 implements shc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ o98 b;
+    public final /* synthetic */ xa8 b;
 
-    public /* synthetic */ j98(o98 o98Var, byte b) {
+    public /* synthetic */ j98(xa8 xa8Var, byte b) {
         this.a = b;
-        this.b = o98Var;
+        this.b = xa8Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    @Override // shc
+    public final void a(Object obj) {
         byte b = this.a;
-        o98 o98Var = this.b;
+        xa8 xa8Var = this.b;
         switch (b) {
             case 0:
-                t98 t98Var = o98Var.x;
-                y9b y9bVar = t98Var.E1.b;
-                if (y9bVar != null) {
-                    y9bVar.a();
-                    t98Var.h1();
-                }
-                o98 o98Var2 = t98Var.j1;
-                if (o98Var2 != null) {
-                    o98Var2.a();
-                    break;
-                }
-                break;
-            case 1:
-                t98 t98Var2 = o98Var.x;
-                t98Var2.u0();
-                o98 o98Var3 = t98Var2.j1;
-                if (o98Var3 != null) {
-                    o98Var3.a();
-                    break;
-                }
-                break;
-            case 2:
-                o98Var.x.t3.b();
-                break;
-            case 3:
-                t98 t98Var3 = o98Var.x;
-                qu6.d0(t98Var3.s2).R1(t98Var3.r1);
-                t98Var3.I1.l0(t98Var3.r1, true, false);
-                o98 o98Var4 = t98Var3.j1;
-                if (o98Var4 != null) {
-                    o98Var4.a();
-                    break;
-                }
-                break;
-            case 4:
-                t98 t98Var4 = o98Var.x;
-                t98Var4.a1(t98Var4.r1);
-                o98 o98Var5 = t98Var4.j1;
-                if (o98Var5 != null) {
-                    o98Var5.a();
-                    break;
-                }
-                break;
-            case 5:
-                t98 t98Var5 = o98Var.x;
-                t98Var5.a1(t98Var5.r1);
-                o98 o98Var6 = t98Var5.j1;
-                if (o98Var6 != null) {
-                    o98Var6.a();
-                    break;
-                }
-                break;
-            case 6:
-                t98 t98Var6 = o98Var.x;
-                t98Var6.M0();
-                o98 o98Var7 = t98Var6.j1;
-                if (o98Var7 != null) {
-                    o98Var7.a();
-                    break;
-                }
-                break;
-            case 7:
-                t98 t98Var7 = o98Var.x;
-                hl.g(t98Var7.E1.b());
-                t98Var7.I0();
-                o98 o98Var8 = t98Var7.j1;
-                if (o98Var8 != null) {
-                    o98Var8.a();
-                    break;
-                }
-                break;
-            case 8:
-                t98 t98Var8 = o98Var.x;
-                t98Var8.T0(false);
-                o98 o98Var9 = t98Var8.j1;
-                if (o98Var9 != null) {
-                    o98Var9.a();
-                    break;
-                }
-                break;
-            case 9:
-                t98 t98Var9 = o98Var.x;
-                s98 s98Var = t98Var9.E1;
-                s98Var.a.translated = false;
-                kab kabVar = ef7.s1(t98Var9.s2).O1().k;
-                TL_stories.StoryItem storyItem = s98Var.a;
-                kabVar.k(storyItem.dialogId, storyItem);
-                t98Var9.f0();
-                t98Var9.c1(false);
-                o98 o98Var10 = t98Var9.j1;
-                if (o98Var10 != null) {
-                    o98Var10.a();
-                    break;
-                }
-                break;
-            case 10:
-                t98 t98Var10 = o98Var.x;
-                s98 s98Var2 = t98Var10.E1;
-                s98Var2.a.translated = true;
-                t98Var10.f0();
-                p98 p98Var = t98Var10.G1;
+                xa8Var.getClass();
+                xa8Var.A3 = ((Long) obj).longValue();
+                p98 p98Var = xa8Var.R1;
                 if (p98Var != null) {
-                    jgb jgbVar = ((agb) p98Var).d;
-                    jgbVar.Z0 = true;
-                    jgbVar.U();
+                    p98Var.Q(true);
+                    xa8Var.R1.J2();
                 }
-                kab kabVar2 = ef7.s1(t98Var10.s2).O1().k;
-                TL_stories.StoryItem storyItem2 = s98Var2.a;
-                kabVar2.k(storyItem2.dialogId, storyItem2);
-                long currentTimeMillis = System.currentTimeMillis();
-                e98 e98Var = new e98(o98Var, (byte) 0);
-                y8c y8cVar = ef7.s1(t98Var10.s2).j4;
-                TL_stories.StoryItem storyItem3 = s98Var2.a;
-                jt jtVar = new jt(e98Var, currentTimeMillis, (byte) 24);
-                HashSet hashSet = y8cVar.K;
-                if (storyItem3 != null) {
-                    w8c w8cVar = new w8c();
-                    String H0 = p7c.H0();
-                    if (storyItem3.translatedText != null && TextUtils.equals(storyItem3.translatedLng, H0)) {
-                        jtVar.run();
-                    } else if (hashSet.contains(w8cVar)) {
-                        jtVar.run();
-                    } else {
-                        hashSet.add(w8cVar);
-                        TLRPC.TL_messages_translateText tL_messages_translateText = new TLRPC.TL_messages_translateText();
-                        tL_messages_translateText.flags |= 2;
-                        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
-                        tL_textWithEntities.text = storyItem3.caption;
-                        tL_textWithEntities.entities = storyItem3.entities;
-                        tL_messages_translateText.text.add(tL_textWithEntities);
-                        tL_messages_translateText.to_lang = y8c.D(H0);
-                        y8cVar.getConnectionsManager().sendRequest(tL_messages_translateText, new mn0((Object) y8cVar, (Object) storyItem3, (Object) H0, (Object) w8cVar, (Object) jtVar, (Object) tL_textWithEntities, (byte) 6));
-                    }
-                }
-                t98Var10.c1(false);
-                t98Var10.X2 = true;
-                t98Var10.A0.E(true);
-                o98 o98Var11 = t98Var10.j1;
-                if (o98Var11 != null) {
-                    o98Var11.a();
-                    break;
-                }
-                break;
-            case 11:
-                t98 t98Var11 = o98Var.x;
-                t98Var11.M0();
-                o98 o98Var12 = t98Var11.j1;
-                if (o98Var12 != null) {
-                    o98Var12.a();
-                    break;
-                }
-                break;
-            case 12:
-                t98 t98Var12 = o98Var.x;
-                hl.g(t98Var12.E1.b());
-                t98Var12.I0();
-                o98 o98Var13 = t98Var12.j1;
-                if (o98Var13 != null) {
-                    o98Var13.a();
-                    break;
-                }
-                break;
-            case 13:
-                t98 t98Var13 = o98Var.x;
-                t98Var13.T0(false);
-                o98 o98Var14 = t98Var13.j1;
-                if (o98Var14 != null) {
-                    o98Var14.a();
-                    break;
-                }
-                break;
-            case 14:
-                fc6 fc6Var = fc6.N;
-                if (fc6Var != null) {
-                    fc6Var.H();
-                }
-                o98 o98Var15 = o98Var.x.j1;
-                if (o98Var15 != null) {
-                    o98Var15.a();
-                    break;
-                }
+                xa8Var.h0(true);
                 break;
             default:
-                o98Var.x.u3.b();
+                TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = (TL_stories.TL_premium_boostsStatus) obj;
+                if (tL_premium_boostsStatus != null) {
+                    xa8Var.y3 = tL_premium_boostsStatus;
+                    fg7.s1(xa8Var.s2).G0().b(xa8Var.r1, tL_premium_boostsStatus, new a65(xa8Var, tL_premium_boostsStatus, (byte) 19));
+                    break;
+                } else {
+                    nhb nhbVar = xa8Var.z0;
+                    if (nhbVar != null) {
+                        nhbVar.k1 = false;
+                        nhbVar.U();
+                        break;
+                    }
+                }
                 break;
         }
     }

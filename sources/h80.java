@@ -1,35 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class h80 extends nz2 {
-    public final String a;
-    public final String b;
+public final class h80 {
+    public final int a;
+    public final long b;
 
-    public h80(String str, String str2) {
-        this.a = str;
-        this.b = str2;
+    public h80(int i, long j) {
+        if (i == 0) {
+            s5d.j("Null status");
+            throw null;
+        }
+        this.a = i;
+        this.b = j;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof nz2)) {
+        if (!(obj instanceof h80)) {
             return false;
         }
-        h80 h80Var = (h80) ((nz2) obj);
-        return this.a.equals(h80Var.a) && this.b.equals(h80Var.b);
+        h80 h80Var = (h80) obj;
+        return yo8.c(this.a, h80Var.a) && this.b == h80Var.b;
     }
 
     public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
+        int F = (yo8.F(this.a) ^ 1000003) * 1000003;
+        long j = this.b;
+        return F ^ ((int) ((j >>> 32) ^ j));
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("CustomAttribute{key=");
-        sb.append(this.a);
-        sb.append(", value=");
-        return b00.k(sb, this.b, "}");
+        StringBuilder sb = new StringBuilder("BackendResponse{status=");
+        int i = this.a;
+        sb.append(i != 1 ? i != 2 ? i != 3 ? i != 4 ? "null" : "INVALID_PAYLOAD" : "FATAL_ERROR" : "TRANSIENT_ERROR" : "OK");
+        sb.append(", nextRequestWaitMillis=");
+        return sw6.q(sb, this.b, "}");
     }
 }

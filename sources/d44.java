@@ -1,55 +1,40 @@
 // default package
 
-import android.animation.TimeInterpolator;
-import android.app.Activity;
-import android.transition.TransitionManager;
-import android.transition.TransitionSet;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class d44 extends FrameLayout {
-    public final c44 a;
-    public final TransitionSet b;
-    public boolean c;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class d44 implements qy2, Serializable {
+    public static final d44 a = new d44();
 
-    public d44(Activity activity) {
-        super(activity);
-        this.c = false;
-        setWillNotDraw(false);
-        c44 c44Var = new c44(activity);
-        this.a = c44Var;
-        addView(c44Var, rwe.e(52, 52, 5));
-        TransitionSet transitionSet = new TransitionSet();
-        this.b = transitionSet;
-        transitionSet.setOrdering(0);
-        transitionSet.addTransition(new a6((byte) 1));
-        transitionSet.setDuration(500L);
-        transitionSet.setInterpolator((TimeInterpolator) v43.f);
+    @Override // qy2
+    public final oy2 get(py2 py2Var) {
+        py2Var.getClass();
+        return null;
     }
 
-    public final void a(View.OnClickListener onClickListener, boolean z) {
-        if (this.c) {
-            return;
-        }
-        this.c = true;
-        if (z) {
-            TransitionManager.beginDelayedTransition(this, this.b);
-        }
-        c44 c44Var = this.a;
-        c44Var.w = lq7.d4;
-        c44Var.n = -1;
-        c44Var.s = 0;
-        c44Var.r = hl.M(8.0f);
-        ViewGroup.LayoutParams layoutParams = c44Var.getLayoutParams();
-        layoutParams.width = -1;
-        c44Var.setLayoutParams(layoutParams);
-        hl.e3(new hy3(this, onClickListener, (byte) 8), 500L);
+    public final int hashCode() {
+        return 0;
     }
 
-    public c44 getEndCloseView() {
-        return this.a;
+    @Override // qy2
+    public final qy2 minusKey(py2 py2Var) {
+        py2Var.getClass();
+        return this;
+    }
+
+    @Override // qy2
+    public final qy2 plus(qy2 qy2Var) {
+        qy2Var.getClass();
+        return qy2Var;
+    }
+
+    public final String toString() {
+        return "EmptyCoroutineContext";
+    }
+
+    @Override // qy2
+    public final Object fold(Object obj, hu4 hu4Var) {
+        return obj;
     }
 }

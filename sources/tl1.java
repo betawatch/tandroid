@@ -1,29 +1,42 @@
 // default package
 
-import android.content.DialogInterface;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class tl1 implements DialogInterface.OnShowListener {
+public final /* synthetic */ class tl1 implements khc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ cv1 b;
+    public final /* synthetic */ ov1 b;
 
-    public /* synthetic */ tl1(cv1 cv1Var, byte b) {
+    public /* synthetic */ tl1(ov1 ov1Var, byte b) {
         this.a = b;
-        this.b = cv1Var;
+        this.b = ov1Var;
     }
 
-    @Override // android.content.DialogInterface.OnShowListener
-    public final void onShow(DialogInterface dialogInterface) {
+    @Override // khc
+    public final Object run() {
         byte b = this.a;
-        cv1 cv1Var = this.b;
+        ov1 ov1Var = this.b;
         switch (b) {
             case 0:
-                cv1Var.oc(false);
-                break;
+                return ov1Var.getSimpleMenuOverlay();
             default:
-                cv1Var.oc(false);
-                break;
+                if (mb6.e(65536) && ksb.c()) {
+                    ksb ksbVar = ov1Var.y0;
+                    if (ksbVar == null || ksbVar.e) {
+                        if (ov1Var.getParentActivity() != null && ksb.c() && ov1Var.A0 != null && ov1Var.m1 != null) {
+                            ksb ksbVar2 = ov1Var.y0;
+                            if (ksbVar2 != null) {
+                                gl.C2(ksbVar2);
+                            }
+                            ksb ksbVar3 = new ksb(ov1Var.getParentActivity(), new xj1(ov1Var, r1, (byte) 4));
+                            ov1Var.y0 = ksbVar3;
+                            ksb[] ksbVarArr = {ksbVar3};
+                            cu1 cu1Var = ov1Var.m1;
+                            cu1Var.addView(ksbVar3, cu1Var.indexOfChild(ov1Var.A0) + 1, uxe.c(-1.0f, -1));
+                        }
+                    }
+                    return ov1Var.y0;
+                }
+                return null;
         }
     }
 }

@@ -1,100 +1,62 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.widget.LinearLayout;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final class h88 extends xb6 {
-    public final /* synthetic */ jgb i0;
-    public final /* synthetic */ t98 j0;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class h88 extends LinearLayout implements vsb {
+    public final t96 a;
+    public final t96 b;
+    public final /* synthetic */ j88 c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public h88(t98 t98Var, Context context, jgb jgbVar, yfb yfbVar, View view, FrameLayout frameLayout, jgb jgbVar2) {
-        super(context, jgbVar, yfbVar, view, frameLayout);
-        this.j0 = t98Var;
-        this.i0 = jgbVar2;
+    public h88(j88 j88Var, Context context) {
+        super(context);
+        ysb ysbVar;
+        ysb ysbVar2;
+        this.c = j88Var;
+        setOrientation(1);
+        int i = ctb.d6;
+        q88 q88Var = j88Var.q0;
+        aub.h(i, q88Var.getResourceProvider(), this);
+        ne0 ne0Var = new ne0(getContext());
+        ne0Var.setImageDrawable(new r69(R.raw.utyan_draw, gl.M(120.0f), gl.M(120.0f)));
+        addView(ne0Var, uxe.t(nr7.E1, nr7.E1, 1, 0, 6, 0, 0));
+        Context context2 = getContext();
+        int i2 = ctb.y6;
+        ysbVar = ((e) q88Var).resourceProvider;
+        t96 a = u5f.a(context2, 14.0f, i2, false, ysbVar);
+        this.a = a;
+        a.setGravity(17);
+        a.setText(ve6.M0(!j88Var.n0 ? 2131750033 : 2131750032, null));
+        addView(a, uxe.t(-1, -2, 1, 64, 8, 64, 8));
+        Context context3 = getContext();
+        int i3 = ctb.Xc;
+        ysbVar2 = ((e) q88Var).resourceProvider;
+        t96 a2 = u5f.a(context3, 14.0f, i3, false, ysbVar2);
+        this.b = a2;
+        a2.setGravity(17);
+        a2.setText(gl.G2(gl.O2(ve6.M0(2131750034, null), -1, 0, new a78(this, (byte) 3), null), true, gl.M(2.6666667f), gl.M(1.33f), 1.0f, R.drawable.msg_mini_forumarrow));
+        addView(a2, uxe.t(-1, -2, 1, 32, 4, 32, 24));
     }
 
-    @Override // xb6
-    public final void g(long j) {
-        ey7 ey7Var = this.j0.O1;
-        if (ey7Var != null) {
-            ArrayList arrayList = ey7Var.h;
-            for (int i = 0; i < arrayList.size(); i++) {
-                if (((dy7) arrayList.get(i)).a == j) {
-                    ((dy7) arrayList.get(i)).h = true;
-                }
-            }
-        }
+    @Override // vsb
+    public final void updateColors() {
+        q88 q88Var = this.c.q0;
+        setBackgroundColor(q88Var.getThemedColor(ctb.d6));
+        this.a.setTextColor(q88Var.getThemedColor(ctb.y6));
+        int i = ctb.Xc;
+        int themedColor = q88Var.getThemedColor(i);
+        t96 t96Var = this.b;
+        t96Var.setTextColor(themedColor);
+        t96Var.setLinkTextColor(q88Var.getThemedColor(i));
     }
 
-    @Override // xb6
-    public final TLRPC.Peer getDefaultSendAs() {
-        fc6 fc6Var = this.i0.B0;
-        if (fc6Var != null) {
-            return fc6Var.l();
-        }
-        return null;
-    }
-
-    @Override // xb6
-    public final void h(int i, int i2, long j) {
-        ey7 ey7Var = this.j0.O1;
-        if (ey7Var == null) {
-            return;
-        }
-        int i3 = ey7Var.a;
-        ArrayList arrayList = ey7Var.h;
-        arrayList.add(new dy7(ey7Var, ey7Var, i3, j, i2, arrayList.size() < 5));
-        ey7Var.invalidate();
-    }
-
-    @Override // xb6
-    public final void i() {
-        t98 t98Var = this.j0;
-        t98Var.P1.setCount((int) getStarsCount());
-        t98Var.P1.setFilled(this.a0 != null);
-    }
-
-    @Override // xb6
-    public final void p(boolean z, boolean z2) {
-        if (!z2 || this.g0 != z) {
-            this.g0 = z;
-            ValueAnimator valueAnimator = this.f0;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.f0 = null;
-            }
-            fu fuVar = this.c;
-            fuVar.invalidate();
-            if (z2) {
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(fuVar.getAlpha(), z ? 0.0f : 1.0f);
-                this.f0 = ofFloat;
-                ofFloat.addUpdateListener(new gi4((Object) this, (byte) 20));
-                this.f0.addListener(new jg4((byte) 11, this, z));
-                this.f0.setDuration(420L);
-                this.f0.setInterpolator(v43.h);
-                this.f0.start();
-            } else {
-                this.a.setAlpha(z ? 0.0f : 0.5f);
-                fuVar.setAlpha(z ? 0.0f : 1.0f);
-            }
-            invalidate();
-        }
-        nn2 nn2Var = this.j0.N1;
-        if (nn2Var != null) {
-            nn2Var.a(z, z2);
-        }
-    }
-
-    @Override // android.view.View
-    public final void setVisibility(int i) {
-        super.setVisibility(i);
-        this.j0.C0.setVisibility(i);
+    @Override // vsb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

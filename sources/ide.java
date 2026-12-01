@@ -1,14 +1,19 @@
 // default package
 
-import java.io.Serializable;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class ide extends nde implements Serializable {
-    public final byte[] b;
+public final class ide implements gv7 {
+    public static final ide a = new ide();
+    public static final qc4 b = new qc4("logEventKey", m00.n(nsb.q(qsd.class, new kqd(1))));
+    public static final qc4 c = new qc4("eventCount", m00.n(nsb.q(qsd.class, new kqd(2))));
+    public static final qc4 d = new qc4("inferenceDurationStats", m00.n(nsb.q(qsd.class, new kqd(3))));
 
-    public ide(byte[] bArr) {
-        bArr.getClass();
-        this.b = bArr;
+    @Override // u44
+    public final void a(Object obj, Object obj2) {
+        a3e a3eVar = (a3e) obj;
+        hv7 hv7Var = (hv7) obj2;
+        hv7Var.a(b, a3eVar.a);
+        hv7Var.a(c, a3eVar.b);
+        hv7Var.a(d, a3eVar.c);
     }
 }

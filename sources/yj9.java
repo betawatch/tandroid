@@ -1,34 +1,37 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class yj9 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nk9 b;
+public final class yj9 extends edc {
+    public static final /* synthetic */ int b = 0;
 
-    public /* synthetic */ yj9(nk9 nk9Var, byte b) {
-        this.a = b;
-        this.b = nk9Var;
+    static {
+        edc.h(new yj9());
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        nk9 nk9Var = this.b;
-        switch (b) {
-            case 0:
-                nk9Var.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                nk9Var.z0();
-                nk9Var.Q.setTranslationX(hl.V1(nk9Var.J, nk9Var.H[0] - nk9Var.I[0], 0));
-                nk9Var.Q.setTranslationY(hl.V1(nk9Var.J, nk9Var.H[1] - nk9Var.I[1], 0));
-                nk9Var.P.invalidate();
-                break;
-            default:
-                nk9Var.R0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                nk9Var.b0();
-                break;
-        }
+    @Override // edc
+    public final void b(View view, fdc fdcVar, boolean z, oec oecVar, tec tecVar) {
+        zj9 zj9Var = (zj9) view;
+        xk0 xk0Var = (xk0) fdcVar.H;
+        xj9 xj9Var = (xj9) fdcVar.I;
+        zj9Var.a = xk0Var;
+        zj9Var.F = xj9Var;
+        zj9Var.c(xk0Var);
+        zj9Var.i();
+    }
+
+    @Override // edc
+    public final View d(Context context, tb9 tb9Var, int i, ysb ysbVar) {
+        zj9 zj9Var = new zj9(i, ysbVar, context);
+        zj9Var.setBackground(new nl9(ctb.v0(ctb.d6, ysbVar)));
+        return zj9Var;
+    }
+
+    @Override // edc
+    public final boolean f() {
+        return false;
     }
 }

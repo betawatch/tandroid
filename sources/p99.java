@@ -1,71 +1,104 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.ui.Components.CheckBoxSquare;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class p99 extends FrameLayout {
-    public final s86 a;
-    public final v86 b;
-    public final CheckBoxSquare c;
-
-    public p99(Context context, trb trbVar) {
-        super(context);
-        CheckBoxSquare checkBoxSquare = new CheckBoxSquare(null, context, false);
-        this.c = checkBoxSquare;
-        checkBoxSquare.setDuplicateParentStateEnabled(false);
-        checkBoxSquare.setFocusable(false);
-        checkBoxSquare.setFocusableInTouchMode(false);
-        checkBoxSquare.setClickable(false);
-        addView(checkBoxSquare, rwe.d(18, 18.0f, (xd6.a0 ? 5 : 3) | 16, 21.0f, 0.0f, 21.0f, 0.0f));
-        s86 s86Var = new s86(this);
-        this.a = s86Var;
-        v86 v86Var = new v86(context, s86Var, trbVar);
-        this.b = v86Var;
-        vsb.X(v86Var, xrb.G6, trbVar);
-        vsb.G(v86Var, xrb.J6, trbVar);
-        v86Var.setTextSize(1, 15.0f);
-        v86Var.setMaxLines(2);
-        v86Var.setGravity((xd6.a0 ? 5 : 3) | 16);
-        v86Var.setEllipsize(TextUtils.TruncateAt.END);
-        boolean z = xd6.a0;
-        addView(v86Var, rwe.d(-1, -1.0f, (z ? 5 : 3) | 48, z ? 16.0f : 58.0f, 21.0f, z ? 58.0f : 16.0f, 21.0f));
-        setWillNotDraw(false);
-    }
-
-    public CheckBoxSquare getCheckBox() {
-        return this.c;
-    }
-
-    public TextView getTextView() {
-        return this.b;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        s86 s86Var = this.a;
-        if (s86Var != null) {
-            canvas.save();
-            v86 v86Var = this.b;
-            canvas.translate(v86Var.getLeft(), v86Var.getTop());
-            if (s86Var.g(canvas)) {
-                invalidate();
-            }
-            canvas.restore();
+public abstract class p99 {
+    public static void a(TLRPC.TL_availableReaction tL_availableReaction, LinkedHashMap linkedHashMap, ArrayList arrayList, SpannableStringBuilder spannableStringBuilder, s92 s92Var, Paint.FontMetricsInt fontMetricsInt) {
+        TLRPC.Document document = tL_availableReaction.activate_animation;
+        long j = document.id;
+        gm e = e(document, Long.valueOf(j), fontMetricsInt);
+        linkedHashMap.put(Long.valueOf(j), e);
+        arrayList.add(Long.valueOf(j));
+        SpannableString spannableString = new SpannableString(tL_availableReaction.reaction);
+        spannableString.setSpan(e, 0, spannableString.length(), 33);
+        spannableStringBuilder.append((CharSequence) spannableString);
+        if (s92Var != null) {
+            s92Var.x(Long.valueOf(j), false);
         }
     }
 
-    public void setChecked(boolean z) {
-        this.c.a(z, true);
+    public static void b(TLRPC.Reaction reaction, TLRPC.Reaction reaction2, TL_stories.StoryViews storyViews) {
+        if (storyViews != null) {
+            int i = 0;
+            boolean z = false;
+            while (i < storyViews.reactions.size()) {
+                TLRPC.ReactionCount reactionCount = storyViews.reactions.get(i);
+                if (reaction != null && d(reactionCount.reaction, reaction)) {
+                    int i2 = reactionCount.count - 1;
+                    reactionCount.count = i2;
+                    if (i2 <= 0) {
+                        storyViews.reactions.remove(i);
+                        i--;
+                        i++;
+                    }
+                }
+                if (reaction2 != null && d(reactionCount.reaction, reaction2)) {
+                    reactionCount.count++;
+                    z = true;
+                }
+                i++;
+            }
+            if (z) {
+                return;
+            }
+            TLRPC.TL_reactionCount tL_reactionCount = new TLRPC.TL_reactionCount();
+            tL_reactionCount.count = 1;
+            tL_reactionCount.reaction = reaction2;
+            storyViews.reactions.add(tL_reactionCount);
+        }
     }
 
-    public void setText(CharSequence charSequence) {
-        this.b.setText(charSequence);
+    public static boolean c(TLRPC.Reaction reaction, m99 m99Var) {
+        if ((reaction instanceof TLRPC.TL_reactionEmoji) && m99Var.g == 0 && TextUtils.equals(((TLRPC.TL_reactionEmoji) reaction).emoticon, m99Var.f)) {
+            return true;
+        }
+        if (!(reaction instanceof TLRPC.TL_reactionCustomEmoji)) {
+            return false;
+        }
+        long j = m99Var.g;
+        return j != 0 && ((TLRPC.TL_reactionCustomEmoji) reaction).document_id == j;
+    }
+
+    public static boolean d(TLRPC.Reaction reaction, TLRPC.Reaction reaction2) {
+        if ((reaction instanceof TLRPC.TL_reactionEmoji) && (reaction2 instanceof TLRPC.TL_reactionEmoji) && TextUtils.equals(((TLRPC.TL_reactionEmoji) reaction).emoticon, ((TLRPC.TL_reactionEmoji) reaction2).emoticon)) {
+            return true;
+        }
+        return (reaction instanceof TLRPC.TL_reactionCustomEmoji) && (reaction2 instanceof TLRPC.TL_reactionCustomEmoji) && ((TLRPC.TL_reactionCustomEmoji) reaction).document_id == ((TLRPC.TL_reactionCustomEmoji) reaction2).document_id;
+    }
+
+    public static gm e(TLRPC.Document document, Long l, Paint.FontMetricsInt fontMetricsInt) {
+        gm gmVar;
+        if (document != null) {
+            gmVar = new gm(document.id, 1.0f, fontMetricsInt);
+            gmVar.document = document;
+        } else {
+            gmVar = new gm(l.longValue(), 1.0f, fontMetricsInt);
+        }
+        gmVar.cacheType = vl.f();
+        return gmVar;
+    }
+
+    public static void f(long j, int i, TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus) {
+        e Q = LaunchActivity.Q();
+        if (Q == null || tL_premium_boostsStatus == null) {
+            return;
+        }
+        p76 p76Var = new p76(21, bgc.t0, Q.getResourceProvider(), Q.getContext(), Q);
+        p76Var.I2 = i;
+        p76Var.l1(tL_premium_boostsStatus, true);
+        p76Var.n1(j);
+        p76Var.H2 = new o99(Q, j);
+        p76Var.show();
     }
 }

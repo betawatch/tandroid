@@ -1,86 +1,58 @@
 // default package
 
-import java.lang.reflect.Modifier;
-import java.nio.ByteBuffer;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Map;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import android.content.SharedPreferences;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.NotificationsSettingsActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public abstract class bu7 {
-    public static final Logger a = Logger.getLogger(bu7.class.getName());
-    public static final HashMap b = new HashMap();
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class bu7 implements Runnable {
+    public final /* synthetic */ NotificationsSettingsActivity a;
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ zs7 d;
+    public final /* synthetic */ int e;
 
-    static {
-        HashSet hashSet = new HashSet();
-        hashSet.add(ja3.class);
-        hashSet.add(qv9.class);
-        hashSet.add(tf0.class);
-        hashSet.add(d84.class);
-        hashSet.add(au7.class);
-        hashSet.add(ey8.class);
-        hashSet.add(y30.class);
-        hashSet.add(e84.class);
-        hashSet.add(ot3.class);
-        hashSet.add(aa3.class);
-        Iterator it = hashSet.iterator();
-        while (it.hasNext()) {
-            Class cls = (Class) it.next();
-            ef3 ef3Var = (ef3) cls.getAnnotation(ef3.class);
-            int[] tags = ef3Var.tags();
-            int objectTypeIndication = ef3Var.objectTypeIndication();
-            Map map = (Map) b.get(Integer.valueOf(objectTypeIndication));
-            if (map == null) {
-                map = new HashMap();
-            }
-            for (int i : tags) {
-                map.put(Integer.valueOf(i), cls);
-            }
-            b.put(Integer.valueOf(objectTypeIndication), map);
-        }
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ bu7(NotificationsSettingsActivity notificationsSettingsActivity, int i, boolean z, zs7 zs7Var, int i2) {
+        this.a = notificationsSettingsActivity;
+        this.b = i;
+        this.c = z;
+        this.d = zs7Var;
+        this.e = i2;
     }
 
-    public static tf0 a(int i, ByteBuffer byteBuffer) {
-        tf0 pdcVar;
-        int i2 = tue.i(byteBuffer);
-        Integer valueOf = Integer.valueOf(i);
-        HashMap hashMap = b;
-        Map map = (Map) hashMap.get(valueOf);
-        if (map == null) {
-            map = (Map) hashMap.get(-1);
-        }
-        Class cls = (Class) map.get(Integer.valueOf(i2));
-        Logger logger = a;
-        if (cls == null || cls.isInterface() || Modifier.isAbstract(cls.getModifiers())) {
-            logger.warning("No ObjectDescriptor found for objectTypeIndication " + Integer.toHexString(i) + " and tag " + Integer.toHexString(i2) + " found: " + cls);
-            pdcVar = new pdc();
-        } else {
-            try {
-                pdcVar = (tf0) cls.newInstance();
-            } catch (Exception e) {
-                logger.log(Level.SEVERE, "Couldn't instantiate BaseDescriptor class " + cls + " for objectTypeIndication " + i + " and tag " + i2, (Throwable) e);
-                llb.h(e);
-                return null;
+    @Override // java.lang.Runnable
+    public final void run() {
+        NotificationsSettingsActivity notificationsSettingsActivity = this.a;
+        notificationsSettingsActivity.getClass();
+        byte b = this.b;
+        boolean z = this.c;
+        if (b == 3) {
+            SharedPreferences.Editor edit = notificationsSettingsActivity.getNotificationsSettings().edit();
+            if (z) {
+                edit.remove("EnableAllStories");
+            } else {
+                edit.putBoolean("EnableAllStories", true);
             }
+            edit.apply();
+            notificationsSettingsActivity.getNotificationsController().b0(b);
+        } else if (b == 4 || b == 5) {
+            SharedPreferences.Editor edit2 = notificationsSettingsActivity.getNotificationsSettings().edit();
+            if (z) {
+                edit2.putBoolean("EnableReactionsMessages", false);
+                edit2.putBoolean("EnableReactionsStories", false);
+            } else {
+                edit2.putBoolean("EnableReactionsMessages", true);
+                edit2.putBoolean("EnableReactionsStories", true);
+            }
+            edit2.apply();
+            notificationsSettingsActivity.getNotificationsController().b0(b);
+            notificationsSettingsActivity.getNotificationsController().g(b);
+        } else {
+            notificationsSettingsActivity.getNotificationsController().U(b, !z ? 0 : ConnectionsManager.DEFAULT_DATACENTER_ID);
         }
-        pdcVar.a = i2;
-        int a2 = tue.a(byteBuffer.get());
-        pdcVar.b = a2 & lq7.K1;
-        int i3 = 1;
-        while ((a2 >>> 7) == 1) {
-            a2 = tue.a(byteBuffer.get());
-            i3++;
-            pdcVar.b = (pdcVar.b << 7) | (a2 & lq7.K1);
-        }
-        pdcVar.c = i3;
-        ByteBuffer slice = byteBuffer.slice();
-        slice.limit(pdcVar.b);
-        pdcVar.b(slice);
-        byteBuffer.position(byteBuffer.position() + pdcVar.b);
-        return pdcVar;
+        this.d.e.b(0, !z, true);
+        notificationsSettingsActivity.c.g(this.e);
     }
 }

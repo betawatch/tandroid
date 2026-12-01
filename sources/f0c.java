@@ -1,38 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public enum f0c extends p0c {
+public enum f0c extends v1c {
     public f0c() {
-        super("BeforeDoctypeSystemIdentifier", 61);
+        super("ScriptDataDoubleEscapeEnd", 32);
     }
 
-    @Override // p0c
-    public final void c(zxb zxbVar, kk1 kk1Var) {
-        char d = kk1Var.d();
-        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
-            return;
-        }
-        if (d == '\"') {
-            zxbVar.c = p0c.A0;
-            return;
-        }
-        if (d == '\'') {
-            zxbVar.c = p0c.B0;
-            return;
-        }
-        kyb kybVar = p0c.a;
-        if (d == '>') {
-            zxbVar.m(this);
-            zxbVar.j();
-            zxbVar.c = kybVar;
-        } else if (d != 65535) {
-            zxbVar.m(this);
-            zxbVar.c = p0c.D0;
-        } else {
-            zxbVar.l(this);
-            zxbVar.j();
-            zxbVar.c = kybVar;
-        }
+    @Override // v1c
+    public final void c(fzb fzbVar, wk1 wk1Var) {
+        v1c.a(fzbVar, wk1Var, v1c.L, v1c.S);
     }
 }

@@ -1,29 +1,32 @@
 // default package
 
 import android.content.Context;
-import java.lang.ref.WeakReference;
-import org.telegram.ui.LaunchActivity;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
 public final class onf {
-    public static WeakReference b;
-    public final sb4 a;
+    public static final gjd b = gjd.c(1, new Object[]{"optional-module-barcode", "com.google.android.gms.vision.barcode"}, null);
+    public final String a;
 
-    public onf(Context context) {
-        this.a = new sb4(context, j2e.a, wn.g, new jnf((byte) 19));
-    }
-
-    public static synchronized onf a(LaunchActivity launchActivity) {
-        onf onfVar;
-        synchronized (onf.class) {
-            WeakReference weakReference = b;
-            onfVar = weakReference == null ? null : (onf) weakReference.get();
-            if (onfVar == null) {
-                onfVar = new onf(launchActivity.getApplicationContext());
-                b = new WeakReference(onfVar);
+    public onf(Context context, koa koaVar) {
+        context.getPackageName();
+        ko2.a(context);
+        synchronized (lof.class) {
+            byte b2 = 0;
+            if (lof.b == null) {
+                lof.b = new lof(b2);
             }
         }
-        return onfVar;
+        this.a = "common";
+        yl6.I0();
+        yl6.O0(new fk7(this, (byte) 8));
+        yl6.I0();
+        Objects.requireNonNull(koaVar);
+        yl6.O0(new q7f(koaVar, (byte) 3));
+        gjd gjdVar = b;
+        if (gjdVar.containsKey("common")) {
+            eu3.d(context, (String) gjdVar.get("common"), false);
+        }
     }
 }

@@ -1,41 +1,28 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.WalletEngine2;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class fwc implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ WalletEngine2 b;
-    public final /* synthetic */ ggc c;
-    public final /* synthetic */ TL_wallet.sendTransfer d;
-    public final /* synthetic */ String e;
+    public final /* synthetic */ iwc b;
 
-    public /* synthetic */ fwc(WalletEngine2 walletEngine2, ggc ggcVar, TL_wallet.sendTransfer sendtransfer, String str, byte b) {
+    public /* synthetic */ fwc(iwc iwcVar, byte b) {
         this.a = b;
-        this.b = walletEngine2;
-        this.c = ggcVar;
-        this.d = sendtransfer;
-        this.e = str;
+        this.b = iwcVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        String str = this.e;
-        TL_wallet.sendTransfer sendtransfer = this.d;
-        ggc ggcVar = this.c;
-        WalletEngine2 walletEngine2 = this.b;
+        iwc iwcVar = this.b;
         switch (b) {
             case 0:
-                walletEngine2.lambda$prepareTonConnectTransfer$4(ggcVar, sendtransfer, str);
-                break;
-            case 1:
-                walletEngine2.lambda$prepareTonConnectTransferPair$7(ggcVar, sendtransfer, str);
+                iwcVar.performClick();
                 break;
             default:
-                walletEngine2.lambda$prepareSendNFT$28(ggcVar, sendtransfer, str);
+                iwcVar.h.invalidate();
+                iwcVar.n.invalidate();
+                iwcVar.e.invalidate();
                 break;
         }
     }

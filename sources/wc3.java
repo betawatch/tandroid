@@ -1,38 +1,34 @@
 // default package
 
-import java.math.BigInteger;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class wc3 implements r2a {
-    public final /* synthetic */ xc3 a;
+public final class wc3 extends v64 implements Executor {
+    public static final wc3 c = new wc3();
+    public static final ty2 d;
 
-    public wc3(xc3 xc3Var) {
-        this.a = xc3Var;
+    static {
+        xec xecVar = xec.c;
+        int i = emb.a;
+        if (64 >= i) {
+            i = 64;
+        }
+        d = xecVar.e(m5f.b(i, 12, "kotlinx.coroutines.io.parallelism"));
     }
 
-    @Override // r2a
-    public final boolean c() {
-        return true;
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
+        throw new IllegalStateException("Cannot be invoked on Dispatchers.IO");
     }
 
-    @Override // r2a
-    public final boolean d() {
-        return false;
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        c(d44.a, runnable);
     }
 
-    @Override // r2a
-    public final q2a e(long j) {
-        xc3 xc3Var = this.a;
-        long j2 = xc3Var.b;
-        BigInteger valueOf = BigInteger.valueOf((xc3Var.d.i * j) / 1000000);
-        long j3 = xc3Var.c;
-        t2a t2aVar = new t2a(j, egc.j((valueOf.multiply(BigInteger.valueOf(j3 - j2)).divide(BigInteger.valueOf(xc3Var.f)).longValue() + j2) - 30000, xc3Var.b, j3 - 1));
-        return new q2a(t2aVar, t2aVar);
-    }
-
-    @Override // r2a
-    public final long h() {
-        return (this.a.f * 1000000) / r5.d.i;
+    @Override // ty2
+    public final String toString() {
+        return "Dispatchers.IO";
     }
 }

@@ -1,217 +1,213 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.messenger.Utilities;
+import org.json.JSONException;
+import org.json.JSONObject;
+import org.telegram.messenger.voip.VoIPPreNotificationService;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_stats;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class fxa extends FrameLayout {
-    public final RectF a;
-    public final Paint b;
-    private final Path c;
-    public final /* synthetic */ sya d;
+public final /* synthetic */ class fxa implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fxa(sya syaVar, Context context) {
-        super(context);
-        this.d = syaVar;
-        this.a = new RectF();
-        this.b = new Paint(1);
-        this.c = new Path();
-        setWillNotDraw(false);
-        setClipChildren(false);
-        setClipToPadding(false);
+    public /* synthetic */ fxa(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    public final float a() {
-        sya syaVar = this.d;
-        return (syaVar.W2.a(3) * syaVar.y2.getMeasuredHeight()) + (syaVar.W2.a(2) * syaVar.w2.getMeasuredHeight()) + (syaVar.W2.a(1) * syaVar.n2.getMeasuredHeight()) + (syaVar.W2.a(0) * syaVar.b2.getMeasuredHeight()) + syaVar.a2.getRealHeight() + 0.0f;
-    }
-
-    public final float b() {
-        uxa uxaVar;
-        float max = Math.max(0.0f, getHeight() - a());
-        sya syaVar = this.d;
-        ra9 ra9Var = syaVar.n1;
-        int childCount = ra9Var.getChildCount() - 1;
-        while (true) {
-            if (childCount < 0) {
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:83:0x0200  */
+    @Override // org.telegram.tgnet.RequestDelegate
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        String str;
+        String str2;
+        String str3;
+        JSONException jSONException;
+        cl1 e0;
+        long[] jArr;
+        byte b = this.a;
+        byte b2 = 4;
+        byte b3 = 3;
+        byte b4 = 1;
+        Object obj = this.c;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                wza wzaVar = (wza) obj2;
+                TL_stars.InputSavedStarGift inputSavedStarGift = (TL_stars.InputSavedStarGift) obj;
+                if (tLObject instanceof TLRPC.Updates) {
+                    TLRPC.Updates updates = (TLRPC.Updates) tLObject;
+                    fg7.s1(wzaVar.a).j4(updates.users, false);
+                    fg7.s1(wzaVar.a).c4(updates.chats, false);
+                }
+                gl.d3(new gxa((Object) wzaVar, (Object) tL_error, (Object) tLObject, (Object) inputSavedStarGift, (byte) 0));
                 break;
-            }
-            View childAt = ra9Var.getChildAt(childCount);
-            ra9Var.getClass();
-            int S = RecyclerView.S(childAt);
-            if (S >= 0) {
-                if (S == 2) {
-                    max = childAt.getHeight() + childAt.getTranslationY() + childAt.getTop();
+            case 1:
+                gl.d3(new pxa(tLObject, (f) obj2, (String) obj, b3));
+                break;
+            case 2:
+                gl.d3(new pxa(obj2, (Object) tLObject, (Runnable) obj, b2));
+                break;
+            case 3:
+                gl.d3(new jh1((i2b) obj2, tLObject, tL_error, (shc) obj));
+                break;
+            case 4:
+                h6b h6bVar = (h6b) obj2;
+                khc khcVar = (khc) obj;
+                byte b5 = h6bVar.i;
+                String str4 = null;
+                if (tL_error == null) {
+                    if (tLObject instanceof TL_stats.TL_statsGraph) {
+                        try {
+                            e0 = v6b.e0(new JSONObject(((TL_stats.TL_statsGraph) tLObject).json.data), b5, h6bVar.m);
+                        } catch (JSONException e) {
+                            jSONException = e;
+                            str3 = null;
+                        }
+                        try {
+                            str4 = ((TL_stats.TL_statsGraph) tLObject).zoom_token;
+                            if (b5 == 4 && (jArr = e0.a) != null && jArr.length > 0) {
+                                long j = jArr[jArr.length - 1];
+                                h6bVar.e = new gva(e0, j);
+                                h6bVar.c = j;
+                            }
+                            str3 = str4;
+                            str4 = e0;
+                        } catch (JSONException e2) {
+                            jSONException = e2;
+                            str3 = str4;
+                            str4 = e0;
+                            jSONException.printStackTrace();
+                            if (tLObject instanceof TL_stats.TL_statsGraphError) {
+                            }
+                            str = str4;
+                            str2 = str3;
+                            gl.d3(new gxa((Object) h6bVar, (Object) str, (Object) str2, (Object) khcVar, (byte) 3));
+                            return;
+                        }
+                    } else {
+                        str3 = null;
+                    }
+                    if (tLObject instanceof TL_stats.TL_statsGraphError) {
+                        h6bVar.l = false;
+                        h6bVar.a = true;
+                        h6bVar.b = ((TL_stats.TL_statsGraphError) tLObject).error;
+                    }
+                    str = str4;
+                    str2 = str3;
+                } else {
+                    str = null;
+                    str2 = null;
+                }
+                gl.d3(new gxa((Object) h6bVar, (Object) str, (Object) str2, (Object) khcVar, (byte) 3));
+                break;
+            case 5:
+                gl.d3(new gxa(obj2, tLObject, obj, tL_error, (byte) 4));
+                break;
+            case 6:
+                gl.d3(new gxa(obj2, (Object) tL_error, (Object) tLObject, obj, (byte) 7));
+                break;
+            case 7:
+                gl.d3(new gxa(obj2, (Object) tL_error, (Object) tLObject, obj, (byte) 6));
+                break;
+            case 8:
+                z9b z9bVar = (z9b) obj2;
+                TLRPC.TL_messages_searchStickerSets tL_messages_searchStickerSets = (TLRPC.TL_messages_searchStickerSets) obj;
+                if (tLObject instanceof TLRPC.TL_messages_foundStickerSets) {
+                    gl.d3(new pxa((Object) z9bVar, (Object) tL_messages_searchStickerSets, tLObject, (byte) 12));
                     break;
                 }
-                if (S == 1) {
-                    max = childAt.getY();
+                break;
+            case 9:
+                gl.d3(new pxa(obj2, (Object) tLObject, (Runnable) obj, (byte) 14));
+                break;
+            case 10:
+                gl.d3(new gxa(obj2, tLObject, obj, tL_error, (byte) 8));
+                break;
+            case 11:
+                gl.d3(new pxa(obj2, (Object) tLObject, obj, (byte) 19));
+                break;
+            case 12:
+                gl.d3(new gxa((rpb) obj2, (hd) obj, tLObject, tL_error));
+                break;
+            case 13:
+                gl.d3(new pxa(obj2, (Object) tLObject, obj, (byte) 25));
+                break;
+            case 14:
+                gl.d3(new pxa(obj2, obj, (Object) tL_error, (byte) 27));
+                break;
+            case 15:
+                awb awbVar = (awb) obj2;
+                TL_account.updateTheme updatetheme = (TL_account.updateTheme) obj;
+                awbVar.getClass();
+                if (!(tLObject instanceof TLRPC.TL_theme)) {
+                    gl.d3(new pxa((Object) awbVar, (Object) tL_error, (Object) updatetheme, (byte) 26));
+                    break;
+                } else {
+                    gl.d3(new sdb((Object) awbVar, tLObject, (byte) 13));
                     break;
                 }
-                if (S == 0) {
-                    max = childAt.getY() - syaVar.a2.getRealHeight();
+            case 16:
+                gl.d3(new pxa(obj2, (Object) tLObject, obj, (byte) 29));
+                break;
+            case 17:
+                gl.d3(new jyb((s4c) obj2, (String) obj, tLObject, b3));
+                break;
+            case 18:
+                gl.d3(new gxa(obj2, (Object) tL_error, (Object) tLObject, obj, (byte) 16));
+                break;
+            case 19:
+                gl.d3(new gxa(obj2, tLObject, obj, tL_error, (byte) 20));
+                break;
+            case 20:
+                scc sccVar = (scc) obj2;
+                byte[] bArr = (byte[]) obj;
+                if (tL_error != null) {
+                    gl.d3(new ncc(sccVar, tL_error, b3));
+                    break;
+                } else {
+                    gl.d3(new lcc(sccVar, bArr, b4));
                     break;
                 }
-            }
-            childCount--;
-        }
-        float a = (syaVar.W2.a(4) * syaVar.O()) + max;
-        Float f = syaVar.V2;
-        return (f == null || (uxaVar = syaVar.W2) == null || uxaVar.c >= 1.0f) ? a : hl.S1(f.floatValue(), a, syaVar.W2.c);
-    }
-
-    public final void c() {
-        float b = b();
-        sya syaVar = this.d;
-        dxa dxaVar = syaVar.Z1;
-        dxaVar.setTranslationY(b - dxaVar.getHeight());
-        float l = Utilities.l(hl.y1(b - dxaVar.getHeight(), 0.0f, hl.M(32.0f)));
-        dxaVar.setAlpha(syaVar.W2.a(0) * l);
-        dxaVar.setScaleX(hl.S1(0.5f, 1.0f, l));
-        dxaVar.setScaleY(hl.S1(0.5f, 1.0f, l));
-        oya oyaVar = syaVar.a2;
-        oyaVar.setTranslationY(b);
-        syaVar.b2.setTranslationY(oyaVar.getRealHeight() + b);
-        syaVar.n2.setTranslationY(oyaVar.getRealHeight() + b);
-        syaVar.w2.setTranslationY(oyaVar.getRealHeight() + b);
-        syaVar.y2.setTranslationY(oyaVar.getRealHeight() + b);
-        FrameLayout frameLayout = syaVar.F;
-        if (frameLayout != null) {
-            frameLayout.setTranslationY((getTranslationY() - a()) - hl.n);
-        }
-        hl.S3(syaVar.j2, syaVar.n1.canScrollVertically(1));
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        sya syaVar = this.d;
-        ky0 ky0Var = syaVar.o1;
-        FrameLayout frameLayout = syaVar.g2;
-        syaVar.S0(canvas, this);
-        canvas.save();
-        float b = b();
-        float M = hl.M(12.0f);
-        RectF rectF = this.a;
-        rectF.set(syaVar.u0, b, getWidth() - syaVar.u0, getHeight() + M);
-        int v0 = xrb.v0(xrb.h5, syaVar.J0);
-        Paint paint = this.b;
-        paint.setColor(v0);
-        this.c.rewind();
-        this.c.addRoundRect(rectF, M, M, Path.Direction.CW);
-        canvas.drawPath(this.c, paint);
-        super.dispatchDraw(canvas);
-        if (getPaddingBottom() > 0 && frameLayout.getVisibility() == 0 && frameLayout.getAlpha() > 0.0f) {
-            paint.setAlpha((int) (frameLayout.getAlpha() * 255.0f));
-            canvas.drawRect(syaVar.u0, getHeight() - getPaddingBottom(), getWidth() - syaVar.u0, getHeight(), paint);
-            paint.setAlpha(lq7.d4);
-        }
-        c();
-        canvas.restore();
-        if (ky0Var != null && ky0Var.getVisibility() == 0 && ky0Var.getAlpha() > 0.0f) {
-            if (ky0Var.getAlpha() < 1.0f) {
-                canvas.saveLayerAlpha(ky0Var.getX(), ky0Var.getY(), ky0Var.getMeasuredWidth() + ky0Var.getX(), ky0Var.getMeasuredHeight() + ky0Var.getY(), (int) (ky0Var.getAlpha() * 255.0f), 31);
-            } else {
-                canvas.save();
-                canvas.clipRect(ky0Var.getX(), ky0Var.getY(), ky0Var.getX() + ky0Var.getMeasuredWidth(), ky0Var.getY() + ky0Var.getMeasuredHeight());
-            }
-            canvas.translate(ky0Var.getX(), ky0Var.getY());
-            ky0Var.draw(canvas);
-            canvas.restore();
-        }
-        syaVar.R0(canvas, this);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0 && motionEvent.getY() < b()) {
-            sya syaVar = this.d;
-            if (syaVar.b.isAttachedToWindow()) {
-                syaVar.dismiss();
-                return true;
-            }
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        sya syaVar = this.d;
-        if (view == syaVar.o1) {
-            return false;
-        }
-        if (view == syaVar.Z1) {
-            return super.drawChild(canvas, view, j);
-        }
-        canvas.save();
-        canvas.clipPath(this.c);
-        boolean drawChild = super.drawChild(canvas, view, j);
-        canvas.restore();
-        return drawChild;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        sya syaVar = this.d;
-        FrameLayout frameLayout = syaVar.i2;
-        ox0 ox0Var = syaVar.O2;
-        if (ox0Var != null) {
-            ox0Var.H(syaVar.a2.getFinalHeight(), syaVar.q1() + ((syaVar.W2.d(1) && frameLayout.getVisibility() == 0) ? frameLayout.getMeasuredHeight() : 0));
-        }
-        syaVar.P1();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        sya syaVar = this.d;
-        FrameLayout frameLayout = syaVar.i2;
-        int O = syaVar.O();
-        int i3 = 0;
-        setPadding(0, 0, 0, O);
-        oya oyaVar = syaVar.a2;
-        oyaVar.N.setPadding(0, 0, 0, O);
-        int size = View.MeasureSpec.getSize(i2);
-        syaVar.q1 = size;
-        int size2 = View.MeasureSpec.getSize(i);
-        for (int i4 = 0; i4 < getChildCount(); i4++) {
-            View childAt = getChildAt(i4);
-            if (childAt instanceof ni5) {
-                childAt.measure(i, View.MeasureSpec.makeMeasureSpec(hl.M(100.0f), TLObject.FLAG_30));
-            } else if (childAt == syaVar.n1) {
-                childAt.measure(i, View.MeasureSpec.makeMeasureSpec(size - O, TLObject.FLAG_30));
-            } else {
-                childAt.measure(i, View.MeasureSpec.makeMeasureSpec((childAt.getLayoutParams() == null || childAt.getLayoutParams().height != -1) ? 9999 : size, TLObject.FLAG_31));
-            }
-        }
-        setMeasuredDimension(size2, size);
-        ox0 ox0Var = syaVar.O2;
-        if (ox0Var != null) {
-            int finalHeight = oyaVar.getFinalHeight();
-            int q1 = syaVar.q1();
-            if (syaVar.W2.d(1) && frameLayout.getVisibility() == 0) {
-                i3 = frameLayout.getMeasuredHeight();
-            }
-            ox0Var.H(finalHeight, q1 + i3);
-        }
-    }
-
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        FrameLayout frameLayout = this.d.F;
-        if (frameLayout != null) {
-            frameLayout.setTranslationY((getTranslationY() - a()) - hl.n);
+            case 21:
+                gl.e3(new gxa((ngc) obj2, (String) obj, tL_error, tLObject), 2L);
+                break;
+            case 22:
+                gl.d3(new jyb((koc) obj2, tLObject, (TL_stories.TL_stories_getStoriesViews) obj, (byte) 17));
+                break;
+            case 23:
+                VoIPPreNotificationService.lambda$acknowledge$3((Context) obj2, (Runnable) obj, tLObject, tL_error);
+                break;
+            case 24:
+                ((VoIPService) obj2).lambda$startGroupCheckShortpoll$67((TL_phone.checkGroupCall) obj, tLObject, tL_error);
+                break;
+            case 25:
+                ((VoIPService) obj2).lambda$startOutgoingCall$10((byte[]) obj, tLObject, tL_error);
+                break;
+            case 26:
+                ((VoIPService) obj2).lambda$startConferenceGroupCall$35((k5) obj, tLObject, tL_error);
+                break;
+            case 27:
+                gl.d3(new puc((b1d) obj2, tLObject, (a1d) obj, tL_error, (byte) 7));
+                break;
+            default:
+                gl.d3(new xzc((m1d) obj2, (int[]) obj, b4));
+                break;
         }
     }
 }

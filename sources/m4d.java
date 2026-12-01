@@ -1,72 +1,155 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
+import java.io.UnsupportedEncodingException;
+import java.security.SecureRandom;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
 public final class m4d {
-    public final ByteBuffer a;
-    public final int b;
-    public final boolean c;
-    public final int d;
-    public final int[] e;
-    public final int[] f;
-    public final String[] g;
+    public boolean a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public int e;
+    public boolean f;
+    public byte[] g;
 
-    public m4d(ByteBuffer byteBuffer, int i, boolean z, int i2, int[] iArr, int[] iArr2) {
-        this.a = byteBuffer;
-        this.b = i;
-        this.c = z;
-        this.d = i2;
-        this.e = iArr;
-        this.f = iArr2;
-        this.g = new String[iArr.length];
+    public static m4d a(int i, String str) {
+        m4d m4dVar = new m4d();
+        m4dVar.a = true;
+        m4dVar.e = 8;
+        byte[] bArr = {3, (byte) (i & nr7.d4)};
+        if (str == null || str.length() == 0) {
+            m4dVar.c(bArr);
+            return m4dVar;
+        }
+        byte[] a = tj7.a(str);
+        byte[] bArr2 = new byte[a.length + 2];
+        System.arraycopy(bArr, 0, bArr2, 0, 2);
+        System.arraycopy(a, 0, bArr2, 2, a.length);
+        m4dVar.c(bArr2);
+        return m4dVar;
     }
 
-    public static IllegalArgumentException a() {
-        return new IllegalArgumentException("Display list");
+    public final int b() {
+        byte[] bArr = this.g;
+        if (bArr == null || bArr.length < 2) {
+            return 1005;
+        }
+        return ((bArr[0] & 255) << 8) | (bArr[1] & 255);
     }
 
-    public static m4d b(byte[] bArr) {
-        if (bArr.length < 24 || (bArr.length & 3) != 0) {
-            throw a();
+    public final void c(byte[] bArr) {
+        if (bArr != null && bArr.length == 0) {
+            bArr = null;
         }
-        ByteBuffer order = ByteBuffer.wrap(bArr).order(ByteOrder.LITTLE_ENDIAN);
-        if (order.getInt(0) != 1279547220 || order.getInt(4) != 1) {
-            throw a();
-        }
-        int i = order.getInt(8);
-        int i2 = order.getInt(12);
-        long j = order.getInt(16) << 2;
-        if (i < 0 || i > 200000 || j < 20 || 4 + j > bArr.length) {
-            throw a();
-        }
-        int i3 = (int) j;
-        int i4 = order.getInt(i3);
-        int i5 = i3 + 4;
-        if (i4 < 0 || i4 > i || i4 > (bArr.length - i5) / 4) {
-            throw a();
-        }
-        int[] iArr = new int[i4];
-        int i6 = i5;
-        int[] iArr2 = new int[i4];
-        for (int i7 = 0; i7 < i4; i7++) {
-            int i8 = i6 + 4;
-            if (i8 > bArr.length) {
-                throw a();
+        this.g = bArr;
+    }
+
+    public final String toString() {
+        String str;
+        StringBuilder s = of4.s("WebSocketFrame(FIN=");
+        s.append(this.a ? "1" : "0");
+        s.append(",RSV1=");
+        s.append(this.b ? "1" : "0");
+        s.append(",RSV2=");
+        s.append(this.c ? "1" : "0");
+        s.append(",RSV3=");
+        s.append(this.d ? "1" : "0");
+        s.append(",Opcode=");
+        int i = this.e;
+        SecureRandom secureRandom = tj7.a;
+        if (i == 0) {
+            str = "CONTINUATION";
+        } else if (i == 1) {
+            str = "TEXT";
+        } else if (i != 2) {
+            switch (i) {
+                case 8:
+                    str = "CLOSE";
+                    break;
+                case 9:
+                    str = "PING";
+                    break;
+                case 10:
+                    str = "PONG";
+                    break;
+                default:
+                    if (1 <= i && i <= 7) {
+                        str = String.format("DATA(0x%X)", Integer.valueOf(i));
+                        break;
+                    } else if (8 <= i && i <= 15) {
+                        str = String.format("CONTROL(0x%X)", Integer.valueOf(i));
+                        break;
+                    } else {
+                        str = String.format("0x%X", Integer.valueOf(i));
+                        break;
+                    }
+                    break;
             }
-            int i9 = order.getInt(i6);
-            if (i9 < 0 || i9 > (bArr.length - i6) - 4) {
-                throw a();
+        } else {
+            str = "BINARY";
+        }
+        s.append(str);
+        s.append(",Length=");
+        byte[] bArr = this.g;
+        s.append(bArr == null ? 0 : bArr.length);
+        int i2 = this.e;
+        String str2 = null;
+        if (i2 == 1) {
+            s.append(",Payload=");
+            if (this.g == null) {
+                s.append("null");
+            } else if (this.b) {
+                s.append("compressed");
+            } else {
+                s.append("\"");
+                byte[] bArr2 = this.g;
+                if (bArr2 != null) {
+                    try {
+                        str2 = new String(bArr2, 0, bArr2.length, "UTF-8");
+                    } catch (UnsupportedEncodingException | IndexOutOfBoundsException unused) {
+                    }
+                }
+                s.append(str2);
+                s.append("\"");
             }
-            iArr[i7] = i8;
-            iArr2[i7] = i9;
-            i6 += ((i9 + 3) & (-4)) + 4;
+        } else if (i2 == 2) {
+            s.append(",Payload=");
+            if (this.g == null) {
+                s.append("null");
+            } else if (this.b) {
+                s.append("compressed");
+            } else {
+                int i3 = 0;
+                while (true) {
+                    byte[] bArr3 = this.g;
+                    if (i3 < bArr3.length) {
+                        s.append(String.format("%02X ", Integer.valueOf(bArr3[i3] & 255)));
+                        i3++;
+                    } else if (bArr3.length != 0) {
+                        s.setLength(s.length() - 1);
+                    }
+                }
+            }
+        } else if (i2 == 8) {
+            s.append(",CloseCode=");
+            s.append(b());
+            s.append(",Reason=");
+            byte[] bArr4 = this.g;
+            if (bArr4 != null && bArr4.length >= 3) {
+                try {
+                    str2 = new String(bArr4, 2, bArr4.length - 2, "UTF-8");
+                } catch (UnsupportedEncodingException | IndexOutOfBoundsException unused2) {
+                }
+            }
+            if (str2 == null) {
+                s.append("null");
+            } else {
+                yo8.z("\"", str2, "\"", s);
+            }
         }
-        if (i6 <= bArr.length) {
-            return new m4d(order, i, (i2 & 1) != 0, i3, iArr, iArr2);
-        }
-        throw a();
+        s.append(")");
+        return s.toString();
     }
 }

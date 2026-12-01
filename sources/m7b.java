@@ -1,33 +1,34 @@
 // default package
 
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class m7b extends LinearLayout {
-    public TextView a;
-    public boolean b;
+public final /* synthetic */ class m7b implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ p7b b;
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        View view;
-        int measuredHeight;
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
-        if (!this.b || (view = (View) getParent()) == null || getMeasuredHeight() >= (measuredHeight = ((view.getMeasuredHeight() - view.getPaddingBottom()) - view.getPaddingTop()) - hl.M(24.0f))) {
-            return;
+    public /* synthetic */ m7b(p7b p7bVar, byte b) {
+        this.a = b;
+        this.b = p7bVar;
+    }
+
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        p7b p7bVar = this.b;
+        switch (b) {
+            case 0:
+                p7bVar.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                p7bVar.invalidate();
+                break;
+            case 1:
+                p7bVar.m(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            default:
+                p7bVar.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                p7bVar.invalidate();
+                break;
         }
-        setMeasuredDimension(getMeasuredWidth(), measuredHeight);
-    }
-
-    public void setAddOnClickListener(View.OnClickListener onClickListener) {
-        this.a.setOnClickListener(onClickListener);
-    }
-
-    public void setIsLast(boolean z) {
-        this.b = z;
-        requestLayout();
     }
 }

@@ -1,26 +1,57 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import java.io.InputStream;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class r83 extends lx2 {
-    public a93 a;
-    public int b;
-    public /* synthetic */ Object c;
-    public final /* synthetic */ a93 d;
-    public int e;
+public final class r83 extends InputStream {
+    public final n83 a;
+    public final t83 b;
+    public boolean d = false;
+    public boolean e = false;
+    public final byte[] c = new byte[1];
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public r83(a93 a93Var, lx2 lx2Var) {
-        super(lx2Var);
-        this.d = a93Var;
+    public r83(n83 n83Var, t83 t83Var) {
+        this.a = n83Var;
+        this.b = t83Var;
     }
 
-    @Override // qf0
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= TLObject.FLAG_31;
-        return this.d.f(this);
+    @Override // java.io.InputStream, java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
+        if (this.e) {
+            return;
+        }
+        this.a.close();
+        this.e = true;
+    }
+
+    @Override // java.io.InputStream
+    public final int read(byte[] bArr, int i, int i2) {
+        x1f.p(!this.e);
+        boolean z = this.d;
+        n83 n83Var = this.a;
+        if (!z) {
+            n83Var.open(this.b);
+            this.d = true;
+        }
+        int read = n83Var.read(bArr, i, i2);
+        if (read == -1) {
+            return -1;
+        }
+        return read;
+    }
+
+    @Override // java.io.InputStream
+    public final int read(byte[] bArr) {
+        return read(bArr, 0, bArr.length);
+    }
+
+    @Override // java.io.InputStream
+    public final int read() {
+        byte[] bArr = this.c;
+        if (read(bArr, 0, bArr.length) == -1) {
+            return -1;
+        }
+        return bArr[0] & 255;
     }
 }

@@ -1,24 +1,28 @@
 // default package
 
-import android.media.AudioManager;
-import android.os.Handler;
-import android.os.Looper;
+import android.media.AudioDeviceCallback;
+import android.media.AudioDeviceInfo;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class e00 implements AudioManager.OnAudioFocusChangeListener {
-    public final Handler a;
-    public final AudioManager.OnAudioFocusChangeListener b;
+public final class e00 extends AudioDeviceCallback {
+    public final /* synthetic */ g00 a;
 
-    public e00(AudioManager.OnAudioFocusChangeListener onAudioFocusChangeListener, Handler handler) {
-        this.b = onAudioFocusChangeListener;
-        Looper looper = handler.getLooper();
-        String str = egc.a;
-        this.a = new Handler(looper, null);
+    public e00(g00 g00Var) {
+        this.a = g00Var;
     }
 
-    @Override // android.media.AudioManager.OnAudioFocusChangeListener
-    public final void onAudioFocusChange(int i) {
-        egc.X(this.a, new zd((Object) this, i, (byte) 3));
+    @Override // android.media.AudioDeviceCallback
+    public final void onAudioDevicesAdded(AudioDeviceInfo[] audioDeviceInfoArr) {
+        this.a.o();
+    }
+
+    @Override // android.media.AudioDeviceCallback
+    public final void onAudioDevicesRemoved(AudioDeviceInfo[] audioDeviceInfoArr) {
+        g00 g00Var = this.a;
+        if (jhc.l(audioDeviceInfoArr, (AudioDeviceInfo) g00Var.s)) {
+            g00Var.s = null;
+        }
+        g00Var.o();
     }
 }

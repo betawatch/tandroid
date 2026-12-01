@@ -1,341 +1,400 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.DashPathEffect;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.os.Bundle;
-import android.text.TextPaint;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import org.telegram.tgnet.TLObject;
+import java.util.Arrays;
+import java.util.Map;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class uqa extends View {
-    public float E;
-    public int F;
-    public String[] G;
-    public int[] H;
-    public Drawable[] I;
-    public int J;
-    public int K;
-    public float L;
-    public final mm M;
-    public final mm N;
-    public tqa O;
-    public final trb P;
-    public final sa6 a;
-    public final Paint b;
-    public final Paint c;
-    public final TextPaint d;
-    public int e;
-    public int f;
-    public int h;
-    public int n;
-    public int r;
-    public int s;
-    public boolean w;
-    public boolean x;
-    public float y;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public class uqa {
+    public int[] a;
+    public Object[] b;
+    public int c;
 
-    public uqa(Context context, trb trbVar) {
-        super(context);
-        this.s = -1;
-        this.K = TLObject.FLAG_31;
-        v43 v43Var = v43.f;
-        this.M = new mm(120L, this, v43Var);
-        this.N = new mm(150L, this, v43Var);
-        this.P = trbVar;
-        this.b = new Paint(1);
-        TextPaint textPaint = new TextPaint(1);
-        this.d = textPaint;
-        Paint paint = new Paint(1);
-        this.c = paint;
-        paint.setStrokeWidth(hl.M(2.0f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        textPaint.setTextSize(hl.M(13.0f));
-        this.a = new sa6(this, (byte) 2);
+    public uqa(int i) {
+        this.a = i == 0 ? xr3.c : new int[i];
+        this.b = i == 0 ? xr3.e : new Object[i << 1];
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    public void setOption(int i) {
-        if (this.J != i) {
-            hl.X3(this);
-        }
-        this.J = i;
-        tqa tqaVar = this.O;
-        if (tqaVar != null) {
-            tqaVar.l(i);
-        }
-        invalidate();
-    }
-
-    public final void b(int i, Drawable[] drawableArr, String... strArr) {
-        this.G = strArr;
-        this.I = drawableArr;
-        this.J = i;
-        this.H = new int[strArr.length];
-        int i2 = 0;
-        while (true) {
-            if (i2 >= this.G.length) {
-                break;
+    public final int b(Object obj) {
+        int i = this.c << 1;
+        Object[] objArr = this.b;
+        if (obj == null) {
+            for (int i2 = 1; i2 < i; i2 += 2) {
+                if (objArr[i2] == null) {
+                    return i2 >> 1;
+                }
             }
-            this.H[i2] = (int) Math.ceil(this.d.measureText(r7[i2]));
+            return -1;
+        }
+        for (int i3 = 1; i3 < i; i3 += 2) {
+            if (obj.equals(objArr[i3])) {
+                return i3 >> 1;
+            }
+        }
+        return -1;
+    }
+
+    public final int c(int i, Object obj) {
+        int i2 = this.c;
+        if (i2 == 0) {
+            return -1;
+        }
+        int a = xr3.a(i2, i, this.a);
+        if (a < 0 || vu5.a(obj, this.b[a << 1])) {
+            return a;
+        }
+        int i3 = a + 1;
+        while (i3 < i2 && this.a[i3] == i) {
+            if (vu5.a(obj, this.b[i3 << 1])) {
+                return i3;
+            }
+            i3++;
+        }
+        for (int i4 = a - 1; i4 >= 0 && this.a[i4] == i; i4--) {
+            if (vu5.a(obj, this.b[i4 << 1])) {
+                return i4;
+            }
+        }
+        return ~i3;
+    }
+
+    public final void clear() {
+        int i = this.c;
+        if (i > 0) {
+            this.a = xr3.c;
+            this.b = xr3.e;
+            i = 0;
+            this.c = 0;
+        }
+        if (i <= 0) {
+            return;
+        }
+        ag.b();
+    }
+
+    public final boolean containsKey(Object obj) {
+        return d(obj) >= 0;
+    }
+
+    public final boolean containsValue(Object obj) {
+        return b(obj) >= 0;
+    }
+
+    public final int d(Object obj) {
+        return obj == null ? e() : c(obj.hashCode(), obj);
+    }
+
+    public final int e() {
+        int i = this.c;
+        if (i == 0) {
+            return -1;
+        }
+        int a = xr3.a(i, 0, this.a);
+        if (a < 0 || this.b[a << 1] == null) {
+            return a;
+        }
+        int i2 = a + 1;
+        while (i2 < i && this.a[i2] == 0) {
+            if (this.b[i2 << 1] == null) {
+                return i2;
+            }
             i2++;
         }
-        Drawable[] drawableArr2 = this.I;
-        if (drawableArr2 != null) {
-            for (Drawable drawable : drawableArr2) {
-                drawable.setBounds(0, 0, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight());
+        for (int i3 = a - 1; i3 >= 0 && this.a[i3] == 0; i3--) {
+            if (this.b[i3 << 1] == null) {
+                return i3;
             }
         }
-        requestLayout();
+        return ~i2;
     }
 
-    public int getSelectedIndex() {
-        return this.J;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        int i;
-        float f;
-        float f2;
-        int i2;
-        Canvas canvas2 = canvas;
-        boolean z = false;
-        float e = this.M.e(false, this.J);
-        float f3 = 0.0f;
-        float f4 = 1.0f;
-        float e2 = this.N.e(false, this.w ? 1.0f : 0.0f);
-        int i3 = 2;
-        int M = hl.M(11.0f) + (getMeasuredHeight() / 2);
-        int i4 = 0;
-        while (true) {
-            int length = this.G.length;
-            int i5 = this.n;
-            int i6 = this.r;
-            trb trbVar = this.P;
-            Paint paint = this.b;
-            if (i4 >= length) {
-                int i7 = i6 + (this.h << 1);
-                int i8 = this.f;
-                float f5 = ((i7 + i8) * e) + i5 + (i8 / 2);
-                int i9 = xrb.N6;
-                paint.setColor(fn2.o(xrb.v0(i9, trbVar), 80));
-                float f6 = M;
-                canvas2.drawCircle(f5, f6, hl.M(e2 * 12.0f), paint);
-                paint.setColor(xrb.v0(i9, trbVar));
-                canvas2.drawCircle(f5, f6, hl.M(6.0f), paint);
-                return;
-            }
-            int i10 = i6 + (this.h << 1);
-            int i11 = this.f;
-            int i12 = (i11 / i3) + ((i10 + i11) * i4) + i5;
-            float f7 = i4;
-            float f8 = f7 - e;
-            boolean z2 = z;
-            float max = Math.max(f3, f4 - Math.abs(f8));
-            float a = xxe.a((e - f7) + f4, f3, f4);
-            int v0 = xrb.v0(xrb.M6, trbVar);
-            float f9 = f4;
-            int v02 = xrb.v0(xrb.N6, trbVar);
-            int i13 = this.K;
-            int i14 = i3;
-            int f10 = fn2.f(a, v0, xrb.p1((i13 == Integer.MIN_VALUE || i4 > i13) ? f9 : 0.5f, v02));
-            paint.setColor(f10);
-            Paint paint2 = this.c;
-            paint2.setColor(f10);
-            float f11 = M;
-            canvas2.drawCircle(i12, f11, hl.V1(max, this.f / 2, hl.M(6.0f)), paint);
-            if (i4 != 0) {
-                int i15 = (i12 - (this.f / 2)) - this.h;
-                int i16 = this.r;
-                int i17 = i15 - i16;
-                f = 3.0f;
-                int i18 = this.s;
-                if (i18 == -1 || i4 - 1 < i18) {
-                    i = i12;
-                    float f12 = f8 - f9;
-                    float a2 = xxe.a(f9 - Math.abs(f12), 0.0f, f9);
-                    int M2 = (int) (i16 - (hl.M(3.0f) * xxe.a(f9 - Math.min(Math.abs(f8), Math.abs(f12)), 0.0f, f9)));
-                    f9 = 1.0f;
-                    canvas2 = canvas;
-                    canvas2.drawRect((int) ((hl.M(3.0f) * a2) + i17), M - hl.M(1.0f), M2 + r2, hl.M(1.0f) + M, paint);
-                } else {
-                    int M3 = hl.M(3.0f) + i17;
-                    int M4 = (i16 - hl.M(3.0f)) / hl.M(13.0f);
-                    if (this.e != M4) {
-                        i2 = M3;
-                        i = i12;
-                        float[] fArr = new float[i14];
-                        fArr[z2 ? 1 : 0] = hl.M(6.0f);
-                        fArr[1] = (r15 - (hl.M(8.0f) * M4)) / (M4 - 1);
-                        paint2.setPathEffect(new DashPathEffect(fArr, 0.0f));
-                        this.e = M4;
-                    } else {
-                        i2 = M3;
-                        i = i12;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        try {
+            if (obj instanceof uqa) {
+                int i = this.c;
+                if (i != ((uqa) obj).c) {
+                    return false;
+                }
+                uqa uqaVar = (uqa) obj;
+                for (int i2 = 0; i2 < i; i2++) {
+                    Object f = f(i2);
+                    Object i3 = i(i2);
+                    Object obj2 = uqaVar.get(f);
+                    if (i3 == null) {
+                        if (obj2 != null || !uqaVar.containsKey(f)) {
+                            return false;
+                        }
+                    } else if (!i3.equals(obj2)) {
+                        return false;
                     }
-                    canvas2 = canvas;
-                    canvas2.drawLine(hl.M(f9) + i2, f11, (i2 + r15) - hl.M(f9), f11, paint2);
                 }
-            } else {
-                i = i12;
-                f = 3.0f;
+                return true;
             }
-            int i19 = this.H[i4];
-            String str = this.G[i4];
-            int f13 = fn2.f(max, xrb.v0(xrb.y6, trbVar), xrb.v0(xrb.n6, trbVar));
-            TextPaint textPaint = this.d;
-            textPaint.setColor(f13);
-            if (this.I != null) {
-                canvas2.save();
-                if (i4 == 0) {
-                    canvas2.translate(hl.M(12.0f), hl.M(15.5f));
-                } else if (i4 == this.G.length - 1) {
-                    canvas2.translate(((getMeasuredWidth() - i19) - hl.M(22.0f)) - hl.M(10.0f), hl.M(28.0f) - hl.M(12.5f));
-                } else {
-                    canvas2.translate((i - (i19 / 2)) - hl.M(10.0f), hl.M(28.0f) - hl.M(12.5f));
-                }
-                this.I[i4].setColorFilter(textPaint.getColor(), PorterDuff.Mode.MULTIPLY);
-                this.I[i4].draw(canvas2);
-                canvas2.restore();
-                canvas2.save();
-                f2 = 0.0f;
-                canvas2.translate((this.I[i4].getIntrinsicWidth() / 2.0f) - hl.M(i4 == 0 ? f : 2.0f), 0.0f);
-            } else {
-                f2 = 0.0f;
+            if (!(obj instanceof Map) || this.c != ((Map) obj).size()) {
+                return false;
             }
-            if (i4 == 0) {
-                canvas2.drawText(str, hl.M(22.0f), hl.M(28.0f), textPaint);
-            } else if (i4 == this.G.length - 1) {
-                canvas2.drawText(str, (getMeasuredWidth() - i19) - hl.M(22.0f), hl.M(28.0f), textPaint);
-            } else {
-                canvas2.drawText(str, i - (i19 / 2), hl.M(28.0f), textPaint);
-            }
-            if (this.I != null) {
-                canvas2.restore();
-            }
-            i4++;
-            f3 = f2;
-            z = z2 ? 1 : 0;
-            f4 = f9;
-            i3 = 2;
-        }
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        this.a.e(this, accessibilityNodeInfo);
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.M(74.0f), TLObject.FLAG_30));
-        this.f = hl.M(6.0f);
-        this.h = hl.M(2.0f);
-        this.n = hl.M(22.0f);
-        int measuredWidth = getMeasuredWidth();
-        int i3 = this.f;
-        String[] strArr = this.G;
-        this.r = (((measuredWidth - (i3 * strArr.length)) - ((strArr.length - 1) * (this.h << 1))) - (this.n << 1)) / Math.max(1, strArr.length - 1);
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        float x = motionEvent.getX();
-        float y = motionEvent.getY();
-        float a = xxe.a(((this.f / 2.0f) + (x - this.n)) / ((this.r + (this.h << 1)) + r3), 0.0f, this.G.length - 1);
-        boolean z = Math.abs(a - ((float) Math.round(a))) < 0.35f;
-        if (z) {
-            a = Math.round(a);
-        }
-        int i = this.K;
-        if (i != Integer.MIN_VALUE) {
-            a = Math.max(a, i);
-        }
-        if (motionEvent.getAction() == 0) {
-            this.y = x;
-            this.E = y;
-            this.L = a;
-            this.F = this.J;
-            this.x = true;
-            invalidate();
-            return true;
-        }
-        if (motionEvent.getAction() == 2) {
-            if (!this.w && Math.abs(this.y - x) > Math.abs(this.E - y)) {
-                getParent().requestDisallowInterceptTouchEvent(true);
-            }
-            if (this.x && Math.abs(this.y - x) >= hl.e) {
-                this.w = true;
-                this.x = false;
-            }
-            if (this.w) {
-                this.L = a;
-                invalidate();
-                if (Math.round(this.L) != this.J && z) {
-                    setOption(Math.round(this.L));
+            int i4 = this.c;
+            for (int i5 = 0; i5 < i4; i5++) {
+                Object f2 = f(i5);
+                Object i6 = i(i5);
+                Object obj3 = ((Map) obj).get(f2);
+                if (i6 == null) {
+                    if (obj3 != null || !((Map) obj).containsKey(f2)) {
+                        return false;
+                    }
+                } else if (!i6.equals(obj3)) {
+                    return false;
                 }
             }
-            invalidate();
             return true;
+        } catch (ClassCastException | NullPointerException unused) {
         }
-        if (motionEvent.getAction() != 1 && motionEvent.getAction() != 3) {
-            return true;
+        return false;
+    }
+
+    public final Object f(int i) {
+        if (i >= 0 && i < this.c) {
+            return this.b[i << 1];
         }
-        if (this.w) {
-            int i2 = this.J;
-            if (i2 != this.F) {
-                setOption(i2);
+        vka.i(mm9.j(i, "Expected index to be within 0..size()-1, but was "));
+        return null;
+    }
+
+    public final Object g(int i) {
+        int i2;
+        if (i < 0 || i >= (i2 = this.c)) {
+            vka.i(mm9.j(i, "Expected index to be within 0..size()-1, but was "));
+            return null;
+        }
+        Object[] objArr = this.b;
+        int i3 = i << 1;
+        Object obj = objArr[i3 + 1];
+        if (i2 <= 1) {
+            clear();
+            return obj;
+        }
+        int i4 = i2 - 1;
+        int[] iArr = this.a;
+        if (iArr.length <= 8 || i2 >= iArr.length / 3) {
+            if (i < i4) {
+                int i5 = i + 1;
+                rs.b(i, i5, i2, iArr, iArr);
+                Object[] objArr2 = this.b;
+                rs.c(i3, i5 << 1, i2 << 1, objArr2, objArr2);
             }
+            Object[] objArr3 = this.b;
+            int i6 = i4 << 1;
+            objArr3[i6] = null;
+            objArr3[i6 + 1] = null;
         } else {
-            this.L = a;
-            if (motionEvent.getAction() == 1 && Math.round(this.L) != this.J) {
-                setOption(Math.round(this.L));
+            int i7 = i2 > 8 ? i2 + (i2 >> 1) : 8;
+            this.a = Arrays.copyOf(iArr, i7);
+            this.b = Arrays.copyOf(this.b, i7 << 1);
+            if (i2 != this.c) {
+                ag.b();
+                return null;
+            }
+            if (i > 0) {
+                rs.b(0, 0, i, iArr, this.a);
+                rs.c(0, 0, i3, objArr, this.b);
+            }
+            if (i < i4) {
+                int i8 = i + 1;
+                rs.b(i, i8, i2, iArr, this.a);
+                rs.c(i3, i8 << 1, i2 << 1, objArr, this.b);
             }
         }
-        tqa tqaVar = this.O;
-        if (tqaVar != null) {
-            tqaVar.o();
+        if (i2 == this.c) {
+            this.c = i4;
+            return obj;
         }
-        this.x = false;
-        this.w = false;
-        invalidate();
-        getParent().requestDisallowInterceptTouchEvent(false);
+        ag.b();
+        return null;
+    }
+
+    public final Object get(Object obj) {
+        int d = d(obj);
+        if (d >= 0) {
+            return this.b[(d << 1) + 1];
+        }
+        return null;
+    }
+
+    public final Object getOrDefault(Object obj, Object obj2) {
+        int d = d(obj);
+        return d >= 0 ? this.b[(d << 1) + 1] : obj2;
+    }
+
+    public final Object h(int i, Object obj) {
+        if (i < 0 || i >= this.c) {
+            vka.i(mm9.j(i, "Expected index to be within 0..size()-1, but was "));
+            return null;
+        }
+        int i2 = (i << 1) + 1;
+        Object[] objArr = this.b;
+        Object obj2 = objArr[i2];
+        objArr[i2] = obj;
+        return obj2;
+    }
+
+    public final int hashCode() {
+        int[] iArr = this.a;
+        Object[] objArr = this.b;
+        int i = this.c;
+        int i2 = 1;
+        int i3 = 0;
+        int i4 = 0;
+        while (i3 < i) {
+            Object obj = objArr[i2];
+            i4 += iArr[i3] ^ (obj != null ? obj.hashCode() : 0);
+            i3++;
+            i2 += 2;
+        }
+        return i4;
+    }
+
+    public final Object i(int i) {
+        if (i >= 0 && i < this.c) {
+            return this.b[(i << 1) + 1];
+        }
+        vka.i(mm9.j(i, "Expected index to be within 0..size()-1, but was "));
+        return null;
+    }
+
+    public final boolean isEmpty() {
+        return this.c <= 0;
+    }
+
+    public final Object put(Object obj, Object obj2) {
+        int e;
+        int i;
+        int i2 = this.c;
+        if (obj != null) {
+            i = obj.hashCode();
+            e = c(i, obj);
+        } else {
+            e = e();
+            i = 0;
+        }
+        if (e >= 0) {
+            int i3 = (e << 1) + 1;
+            Object[] objArr = this.b;
+            Object obj3 = objArr[i3];
+            objArr[i3] = obj2;
+            return obj3;
+        }
+        int i4 = ~e;
+        int[] iArr = this.a;
+        if (i2 >= iArr.length) {
+            int i5 = 8;
+            if (i2 >= 8) {
+                i5 = (i2 >> 1) + i2;
+            } else if (i2 < 4) {
+                i5 = 4;
+            }
+            this.a = Arrays.copyOf(iArr, i5);
+            this.b = Arrays.copyOf(this.b, i5 << 1);
+            if (i2 != this.c) {
+                ag.b();
+                return null;
+            }
+        }
+        if (i4 < i2) {
+            int[] iArr2 = this.a;
+            int i6 = i4 + 1;
+            rs.b(i6, i4, i2, iArr2, iArr2);
+            Object[] objArr2 = this.b;
+            rs.c(i6 << 1, i4 << 1, this.c << 1, objArr2, objArr2);
+        }
+        int i7 = this.c;
+        if (i2 == i7) {
+            int[] iArr3 = this.a;
+            if (i4 < iArr3.length) {
+                iArr3[i4] = i;
+                Object[] objArr3 = this.b;
+                int i8 = i4 << 1;
+                objArr3[i8] = obj;
+                objArr3[i8 + 1] = obj2;
+                this.c = i7 + 1;
+                return null;
+            }
+        }
+        ag.b();
+        return null;
+    }
+
+    public final Object putIfAbsent(Object obj, Object obj2) {
+        Object obj3 = get(obj);
+        return obj3 == null ? put(obj, obj2) : obj3;
+    }
+
+    public final boolean remove(Object obj, Object obj2) {
+        int d = d(obj);
+        if (d < 0 || !vu5.a(obj2, i(d))) {
+            return false;
+        }
+        g(d);
         return true;
     }
 
-    @Override // android.view.View
-    public final boolean performAccessibilityAction(int i, Bundle bundle) {
-        return super.performAccessibilityAction(i, bundle) || this.a.g(this, i, bundle);
-    }
-
-    public void setCallback(tqa tqaVar) {
-        this.O = tqaVar;
-    }
-
-    public void setDashedFrom(int i) {
-        this.s = i;
-    }
-
-    public void setMinAllowedIndex(int i) {
-        String[] strArr;
-        if (i != -1 && (strArr = this.G) != null) {
-            i = Math.min(i, strArr.length - 1);
+    public final boolean replace(Object obj, Object obj2, Object obj3) {
+        int d = d(obj);
+        if (d < 0 || !vu5.a(obj2, i(d))) {
+            return false;
         }
-        if (this.K != i) {
-            this.K = i;
-            if (this.J < i) {
-                this.J = i;
+        h(d, obj3);
+        return true;
+    }
+
+    public final int size() {
+        return this.c;
+    }
+
+    public final String toString() {
+        if (isEmpty()) {
+            return "{}";
+        }
+        StringBuilder sb = new StringBuilder(this.c * 28);
+        sb.append('{');
+        int i = this.c;
+        for (int i2 = 0; i2 < i; i2++) {
+            if (i2 > 0) {
+                sb.append(", ");
             }
-            invalidate();
+            Object f = f(i2);
+            if (f != sb) {
+                sb.append(f);
+            } else {
+                sb.append("(this Map)");
+            }
+            sb.append('=');
+            Object i3 = i(i2);
+            if (i3 != sb) {
+                sb.append(i3);
+            } else {
+                sb.append("(this Map)");
+            }
         }
+        sb.append('}');
+        return sb.toString();
+    }
+
+    public final Object remove(Object obj) {
+        int d = d(obj);
+        if (d >= 0) {
+            return g(d);
+        }
+        return null;
+    }
+
+    public final Object replace(Object obj, Object obj2) {
+        int d = d(obj);
+        if (d >= 0) {
+            return h(d, obj2);
+        }
+        return null;
     }
 }

@@ -1,489 +1,104 @@
 // default package
 
+import android.app.Activity;
 import android.content.Context;
-import android.os.Bundle;
+import android.text.TextUtils;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
 import java.util.ArrayList;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.messenger.beta.R;
+import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class nd2 extends e implements hq7 {
-    public w59 E;
-    public final ArrayList F;
-    public TLRPC.Chat a;
-    public TLRPC.ChatFull b;
-    public final long c;
-    public ArrayList d;
-    public FrameLayout e;
-    public ra9 f;
-    public md2 h;
-    public final ArrayList n;
-    public LinearLayout r;
-    public int s;
-    public byte w;
-    public w59 x;
-    public w59 y;
+public final /* synthetic */ class nd2 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
 
-    public nd2(Bundle bundle) {
-        super(bundle);
-        this.d = new ArrayList();
-        this.n = new ArrayList();
-        this.s = -1;
-        this.F = new ArrayList();
-        this.c = bundle.getLong("chat_id", 0L);
+    public /* synthetic */ nd2(Object obj, Object obj2, Object obj3, int i, Object obj4, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.e = obj3;
+        this.b = i;
+        this.f = obj4;
     }
 
-    public final void Z(int i, boolean z) {
-        if (this.s != i) {
-            this.s = i;
-            int i2 = 0;
-            while (true) {
-                ArrayList arrayList = this.F;
-                boolean z2 = true;
-                if (i2 >= arrayList.size()) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
+        Object obj4 = this.c;
+        switch (b) {
+            case 0:
+                ((rd2) obj4).a();
+                ij.D((Context) obj3, (ysb) obj2, new vg(this.b, (qd2) obj, (byte) 4));
+                break;
+            case 1:
+                io3 io3Var = (io3) obj4;
+                String str = (String) obj3;
+                hn3 hn3Var = (hn3) obj2;
+                oy4 oy4Var = (oy4) obj;
+                io3Var.getClass();
+                ArrayList arrayList = new ArrayList();
+                ArrayList arrayList2 = new ArrayList();
+                HashSet hashSet = new HashSet();
+                ArrayList arrayList3 = new ArrayList();
+                ArrayList arrayList4 = new ArrayList();
+                if (!TextUtils.isEmpty(str)) {
+                    hashSet.add(str);
+                    arrayList3.add(str);
+                    arrayList4.add(hn3Var.a());
+                }
+                ArrayList n = dac.n(null);
+                int size = n.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj5 = n.get(i);
+                    i++;
+                    w9c w9cVar = (w9c) obj5;
+                    if (w9cVar != null && hashSet.add(w9cVar.a)) {
+                        arrayList3.add(w9cVar.a);
+                        arrayList4.add(w9cVar.b);
+                    }
+                }
+                ArrayList m = dac.m();
+                int size2 = m.size();
+                int i2 = 0;
+                while (i2 < size2) {
+                    Object obj6 = m.get(i2);
+                    i2++;
+                    w9c w9cVar2 = (w9c) obj6;
+                    if (w9cVar2 != null && hashSet.add(w9cVar2.a)) {
+                        arrayList3.add(w9cVar2.a);
+                        arrayList4.add(w9cVar2.b);
+                    }
+                }
+                hn3 hn3Var2 = io3Var.K;
+                boolean z = (hn3Var2 == null || hn3Var2.e == null || io3Var.J == null) ? false : true;
+                for (int i3 = 0; i3 < arrayList3.size(); i3++) {
+                    String str2 = (String) arrayList3.get(i3);
+                    arrayList.add(new k7(io3Var.h, (CharSequence) arrayList4.get(i3), null, this.b, z && str2.equals(io3Var.K.e)));
+                    arrayList2.add(new co3(io3Var, str2, (byte) 1));
+                }
+                oy4Var.h(arrayList, arrayList2);
+                break;
+            default:
+                qh2 qh2Var = (qh2) obj2;
+                TLRPC.TL_inputGroupCallSlug tL_inputGroupCallSlug = (TLRPC.TL_inputGroupCallSlug) obj;
+                ((yx0) obj4).dismiss();
+                Activity X = gl.X((Activity) obj3);
+                if (X != null) {
+                    fg7.e1().edit().putBoolean("callmiconstart", qh2Var.a.q).apply();
+                    dqc.g(X, this.b, tL_inputGroupCallSlug, false, null, null);
                     break;
                 }
-                w59 w59Var = (w59) arrayList.get(i2);
-                if (i != i2) {
-                    z2 = false;
-                }
-                w59Var.a(z2, z);
-                i2++;
-            }
-            ArrayList arrayList2 = this.n;
-            if (i == 1) {
-                if (z) {
-                    this.d.clear();
-                    int size = arrayList2.size();
-                    int i3 = 0;
-                    while (i3 < size) {
-                        Object obj = arrayList2.get(i3);
-                        i3++;
-                        TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) obj;
-                        if (tL_availableReaction.reaction.equals("👍") || tL_availableReaction.reaction.equals("👎")) {
-                            this.d.add(tL_availableReaction.reaction);
-                        }
-                    }
-                    if (this.d.isEmpty() && arrayList2.size() >= 2) {
-                        this.d.add(((TLRPC.TL_availableReaction) arrayList2.get(0)).reaction);
-                        this.d.add(((TLRPC.TL_availableReaction) arrayList2.get(1)).reaction);
-                    }
-                }
-                md2 md2Var = this.h;
-                if (md2Var != null && z) {
-                    md2Var.p(2, arrayList2.size() + 1);
-                }
-            } else if (!this.d.isEmpty()) {
-                this.d.clear();
-                md2 md2Var2 = this.h;
-                if (md2Var2 != null && z) {
-                    md2Var2.q(2, arrayList2.size() + 1);
-                }
-            }
-            md2 md2Var3 = this.h;
-            if (md2Var3 != null && z) {
-                md2Var3.g(1);
-            }
-            md2 md2Var4 = this.h;
-            if (md2Var4 == null || z) {
-                return;
-            }
-            md2Var4.f();
+                break;
         }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        final byte b = 1;
-        setHasOwnBackground(true);
-        this.simpleActionBar.setTitle(xd6.M0(2131746106, null));
-        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 27));
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.n.addAll(getMediaDataController().n);
-        oh5 oh5Var = new oh5(context);
-        oh5Var.setText(xd6.M0(2131753744, null));
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.r = linearLayout;
-        linearLayout.setOrientation(1);
-        this.r.setClickable(true);
-        w59 w59Var = new w59(context, null);
-        this.x = w59Var;
-        final byte b2 = 0;
-        w59Var.c(xd6.M0(2131754276, null), false, true);
-        w59 w59Var2 = new w59(context, null);
-        this.y = w59Var2;
-        w59Var2.c(xd6.M0(2131745012, null), false, true);
-        w59 w59Var3 = new w59(context, null);
-        this.E = w59Var3;
-        w59Var3.c(xd6.M0(2131747898, null), false, false);
-        this.r.addView(oh5Var, rwe.o(-1, -2));
-        this.r.addView(this.x, rwe.o(-1, -2));
-        this.r.addView(this.y, rwe.o(-1, -2));
-        this.r.addView(this.E, rwe.o(-1, -2));
-        ArrayList arrayList = this.F;
-        arrayList.clear();
-        arrayList.add(this.x);
-        arrayList.add(this.y);
-        arrayList.add(this.E);
-        this.x.setOnClickListener(new View.OnClickListener(this) { // from class: kd2
-            public final /* synthetic */ nd2 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b3 = b2;
-                final nd2 nd2Var = this.b;
-                switch (b3) {
-                    case 0:
-                        final byte b4 = 2;
-                        hl.d3(new Runnable() { // from class: ld2
-                            @Override // java.lang.Runnable
-                            public final void run() {
-                                byte b5 = b4;
-                                nd2 nd2Var2 = nd2Var;
-                                switch (b5) {
-                                    case 0:
-                                        nd2Var2.Z(2, true);
-                                        break;
-                                    case 1:
-                                        nd2Var2.Z(1, true);
-                                        break;
-                                    default:
-                                        nd2Var2.Z(0, true);
-                                        break;
-                                }
-                            }
-                        });
-                        break;
-                    case 1:
-                        final byte b5 = 1;
-                        hl.d3(new Runnable() { // from class: ld2
-                            @Override // java.lang.Runnable
-                            public final void run() {
-                                byte b52 = b5;
-                                nd2 nd2Var2 = nd2Var;
-                                switch (b52) {
-                                    case 0:
-                                        nd2Var2.Z(2, true);
-                                        break;
-                                    case 1:
-                                        nd2Var2.Z(1, true);
-                                        break;
-                                    default:
-                                        nd2Var2.Z(0, true);
-                                        break;
-                                }
-                            }
-                        });
-                        break;
-                    default:
-                        final byte b6 = 0;
-                        hl.d3(new Runnable() { // from class: ld2
-                            @Override // java.lang.Runnable
-                            public final void run() {
-                                byte b52 = b6;
-                                nd2 nd2Var2 = nd2Var;
-                                switch (b52) {
-                                    case 0:
-                                        nd2Var2.Z(2, true);
-                                        break;
-                                    case 1:
-                                        nd2Var2.Z(1, true);
-                                        break;
-                                    default:
-                                        nd2Var2.Z(0, true);
-                                        break;
-                                }
-                            }
-                        });
-                        break;
-                }
-            }
-        });
-        this.y.setOnClickListener(new View.OnClickListener(this) { // from class: kd2
-            public final /* synthetic */ nd2 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b3 = b;
-                final nd2 nd2Var = this.b;
-                switch (b3) {
-                    case 0:
-                        final byte b4 = 2;
-                        hl.d3(new Runnable() { // from class: ld2
-                            @Override // java.lang.Runnable
-                            public final void run() {
-                                byte b52 = b4;
-                                nd2 nd2Var2 = nd2Var;
-                                switch (b52) {
-                                    case 0:
-                                        nd2Var2.Z(2, true);
-                                        break;
-                                    case 1:
-                                        nd2Var2.Z(1, true);
-                                        break;
-                                    default:
-                                        nd2Var2.Z(0, true);
-                                        break;
-                                }
-                            }
-                        });
-                        break;
-                    case 1:
-                        final byte b5 = 1;
-                        hl.d3(new Runnable() { // from class: ld2
-                            @Override // java.lang.Runnable
-                            public final void run() {
-                                byte b52 = b5;
-                                nd2 nd2Var2 = nd2Var;
-                                switch (b52) {
-                                    case 0:
-                                        nd2Var2.Z(2, true);
-                                        break;
-                                    case 1:
-                                        nd2Var2.Z(1, true);
-                                        break;
-                                    default:
-                                        nd2Var2.Z(0, true);
-                                        break;
-                                }
-                            }
-                        });
-                        break;
-                    default:
-                        final byte b6 = 0;
-                        hl.d3(new Runnable() { // from class: ld2
-                            @Override // java.lang.Runnable
-                            public final void run() {
-                                byte b52 = b6;
-                                nd2 nd2Var2 = nd2Var;
-                                switch (b52) {
-                                    case 0:
-                                        nd2Var2.Z(2, true);
-                                        break;
-                                    case 1:
-                                        nd2Var2.Z(1, true);
-                                        break;
-                                    default:
-                                        nd2Var2.Z(0, true);
-                                        break;
-                                }
-                            }
-                        });
-                        break;
-                }
-            }
-        });
-        final byte b3 = 2;
-        this.E.setOnClickListener(new View.OnClickListener(this) { // from class: kd2
-            public final /* synthetic */ nd2 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b32 = b3;
-                final nd2 nd2Var = this.b;
-                switch (b32) {
-                    case 0:
-                        final byte b4 = 2;
-                        hl.d3(new Runnable() { // from class: ld2
-                            @Override // java.lang.Runnable
-                            public final void run() {
-                                byte b52 = b4;
-                                nd2 nd2Var2 = nd2Var;
-                                switch (b52) {
-                                    case 0:
-                                        nd2Var2.Z(2, true);
-                                        break;
-                                    case 1:
-                                        nd2Var2.Z(1, true);
-                                        break;
-                                    default:
-                                        nd2Var2.Z(0, true);
-                                        break;
-                                }
-                            }
-                        });
-                        break;
-                    case 1:
-                        final byte b5 = 1;
-                        hl.d3(new Runnable() { // from class: ld2
-                            @Override // java.lang.Runnable
-                            public final void run() {
-                                byte b52 = b5;
-                                nd2 nd2Var2 = nd2Var;
-                                switch (b52) {
-                                    case 0:
-                                        nd2Var2.Z(2, true);
-                                        break;
-                                    case 1:
-                                        nd2Var2.Z(1, true);
-                                        break;
-                                    default:
-                                        nd2Var2.Z(0, true);
-                                        break;
-                                }
-                            }
-                        });
-                        break;
-                    default:
-                        final byte b6 = 0;
-                        hl.d3(new Runnable() { // from class: ld2
-                            @Override // java.lang.Runnable
-                            public final void run() {
-                                byte b52 = b6;
-                                nd2 nd2Var2 = nd2Var;
-                                switch (b52) {
-                                    case 0:
-                                        nd2Var2.Z(2, true);
-                                        break;
-                                    case 1:
-                                        nd2Var2.Z(1, true);
-                                        break;
-                                    default:
-                                        nd2Var2.Z(0, true);
-                                        break;
-                                }
-                            }
-                        });
-                        break;
-                }
-            }
-        });
-        w59 w59Var4 = this.x;
-        int i = xrb.d6;
-        int w0 = xrb.w0(null, i, false);
-        int i2 = xrb.i6;
-        vsb.R(w59Var4, xrb.g0(w0, xrb.w0(null, i2, false)), vsb.M(i), vsb.M(i2), null);
-        vsb.R(this.y, xrb.g0(xrb.w0(null, i, false), xrb.w0(null, i2, false)), vsb.M(i), vsb.M(i2), null);
-        vsb.R(this.E, xrb.g0(xrb.w0(null, i, false), xrb.w0(null, i2, false)), vsb.M(i), vsb.M(i2), null);
-        Z(this.w, false);
-        ra9 ra9Var = new ra9(context, null);
-        this.f = ra9Var;
-        ra9Var.setLayoutManager(new e76());
-        ra9 ra9Var2 = this.f;
-        md2 md2Var = new md2(this, context);
-        this.h = md2Var;
-        ra9Var2.setAdapter(md2Var);
-        this.f.setOnItemClickListener(new u(this, (byte) 11));
-        frameLayout.addView(this.f, rwe.g());
-        this.f.u1();
-        this.f.setSectionsDrawBackground(true);
-        this.e = frameLayout;
-        this.fragmentView = frameLayout;
-        this.h.f();
-        return this.e;
-    }
-
-    @Override // hq7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i2 == this.currentAccount) {
-            if (i == lq7.Y4) {
-                ArrayList arrayList = this.n;
-                arrayList.clear();
-                arrayList.addAll(getMediaDataController().n);
-                this.h.f();
-                return;
-            }
-            if (i == lq7.y1 && ((Long) objArr[0]).longValue() == (-this.c)) {
-                zm5 zm5Var = this.parentLayout;
-                if (zm5Var == null || zm5Var.getLastFragment() != this) {
-                    removeSelfFromStack();
-                } else {
-                    finishFragment();
-                }
-            }
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final ra9 getListViewForSimpleGlass() {
-        return this.f;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final ArrayList getThemeDescriptions() {
-        return s3f.a(new t00(this, (byte) 4), xrb.d6, xrb.G6, xrb.z6, xrb.i6, xrb.a7, xrb.B6, xrb.p7, xrb.f6, xrb.g6, xrb.O6, xrb.P6, xrb.Q6, xrb.R6);
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        ef7 messagesController = getMessagesController();
-        long j = this.c;
-        TLRPC.Chat M0 = messagesController.M0(Long.valueOf(j));
-        this.a = M0;
-        if (M0 == null) {
-            TLRPC.Chat Q = uh7.a0(this.currentAccount).Q(j);
-            this.a = Q;
-            if (Q == null) {
-                return false;
-            }
-            getMessagesController().a4(this.a, true);
-            if (this.b == null) {
-                TLRPC.ChatFull F0 = uh7.a0(this.currentAccount).F0(this.c, gd2.T(this.a), new CountDownLatch(1), false, false, 0);
-                this.b = F0;
-                if (F0 == null) {
-                    return false;
-                }
-            }
-        }
-        getNotificationCenter().b(this, lq7.Y4);
-        getNotificationCenter().b(this, lq7.y1);
-        return super.onFragmentCreate();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        ef7 messagesController = getMessagesController();
-        int i = this.s;
-        ArrayList arrayList = this.d;
-        messagesController.getClass();
-        TLRPC.TL_messages_setChatAvailableReactions tL_messages_setChatAvailableReactions = new TLRPC.TL_messages_setChatAvailableReactions();
-        long j = this.c;
-        tL_messages_setChatAvailableReactions.peer = messagesController.j1(-j);
-        if (i == 2) {
-            tL_messages_setChatAvailableReactions.available_reactions = new TLRPC.TL_chatReactionsNone();
-        } else if (i == 0) {
-            tL_messages_setChatAvailableReactions.available_reactions = new TLRPC.TL_chatReactionsAll();
-        } else {
-            TLRPC.TL_chatReactionsSome tL_chatReactionsSome = new TLRPC.TL_chatReactionsSome();
-            tL_messages_setChatAvailableReactions.available_reactions = tL_chatReactionsSome;
-            for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                TLRPC.TL_reactionEmoji tL_reactionEmoji = new TLRPC.TL_reactionEmoji();
-                tL_reactionEmoji.emoticon = (String) arrayList.get(i2);
-                tL_chatReactionsSome.reactions.add(tL_reactionEmoji);
-            }
-        }
-        messagesController.getConnectionsManager().sendRequest(tL_messages_setChatAvailableReactions, new za7(messagesController, j, tL_messages_setChatAvailableReactions, (byte) 5));
-        getNotificationCenter().n(this, lq7.Y4);
-        getNotificationCenter().n(this, lq7.y1);
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        return true;
     }
 }

@@ -1,120 +1,241 @@
 // default package
 
-import android.text.TextUtils;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 import java.util.ArrayList;
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.tgnet.NativeByteBuffer;
+import java.util.HashSet;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.RadialProgressView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class f2c implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ p2c b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ ArrayList d;
-    public final /* synthetic */ boolean e;
-    public final /* synthetic */ long f;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class f2c extends e {
+    public ValueAnimator E;
+    public float F;
+    public RadialProgressView G;
+    public int H;
+    public final int I;
+    public final zoa J;
+    public final k89 K;
+    public final yxb L;
+    public PorterDuffColorFilter M;
+    public int N;
+    public int O;
+    public boolean P;
+    public tb9 a;
+    public tb9 b;
+    public TextView c;
+    public c2c d;
+    public e2c e;
+    public final ArrayList f;
+    public final ArrayList h;
+    public aw8 n;
+    public k44 r;
+    public FrameLayout s;
+    public int w;
+    public final HashSet x;
+    public g2c y;
 
-    public /* synthetic */ f2c(p2c p2cVar, long j, ArrayList arrayList, boolean z, long j2, byte b) {
-        this.a = b;
-        this.b = p2cVar;
-        this.c = j;
-        this.d = arrayList;
-        this.e = z;
-        this.f = j2;
+    public f2c(int i) {
+        super(null);
+        this.f = new ArrayList();
+        this.h = new ArrayList();
+        this.x = new HashSet();
+        this.I = gl.M(64.0f);
+        this.J = new zoa(this, (byte) 10);
+        this.K = new k89(this, (byte) 23);
+        this.L = new yxb(this, (byte) 2);
+        this.arguments = sw6.j(i, TeXSymbolParser.TYPE_ATTR);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:46:0x0173  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        ArrayList arrayList;
-        ArrayList arrayList2;
-        NativeByteBuffer byteBufferValue;
-        switch (this.a) {
-            case 0:
-                p2c p2cVar = this.b;
-                p2cVar.getMessagesStorage().a.c(new f2c(p2cVar, this.c, this.d, this.e, this.f, (byte) 1));
-                break;
-            default:
-                long j = this.c;
-                ArrayList arrayList3 = this.d;
-                long j2 = this.f;
-                p2c p2cVar2 = this.b;
-                ik6 ik6Var = p2cVar2.e;
-                try {
-                    SQLiteDatabase sQLiteDatabase = p2cVar2.getMessagesStorage().b;
-                    Locale locale = Locale.US;
-                    SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized("SELECT topic_id, top_message FROM topics WHERE did = " + j + " AND top_message IN (" + TextUtils.join(",", arrayList3) + ")", new Object[0]);
-                    ArrayList arrayList4 = null;
-                    while (queryFinalized.next()) {
-                        try {
-                            if (arrayList4 == null) {
-                                arrayList4 = new ArrayList();
-                            }
-                            TLRPC.TL_forumTopic tL_forumTopic = new TLRPC.TL_forumTopic();
-                            tL_forumTopic.id = queryFinalized.intValue(0);
-                            tL_forumTopic.top_message = queryFinalized.intValue(1);
-                            if (this.e) {
-                                tL_forumTopic.from_id = p2cVar2.getMessagesController().y1(tL_forumTopic.id);
-                            } else {
-                                tL_forumTopic.from_id = p2cVar2.getMessagesController().y1(p2cVar2.getUserConfig().e());
-                            }
-                            tL_forumTopic.notify_settings = new TLRPC.TL_peerNotifySettings();
-                            arrayList4.add(tL_forumTopic);
-                        } catch (Exception e) {
-                            e = e;
-                            arrayList = arrayList4;
-                            e.printStackTrace();
-                            arrayList2 = arrayList;
-                            p2cVar2.getMessagesStorage().J0(arrayList2, j);
-                            if (arrayList2 == null) {
-                                return;
-                            }
-                        }
-                    }
-                    queryFinalized.dispose();
-                    if (arrayList4 != null) {
-                        for (int i = 0; i < arrayList4.size(); i++) {
-                            TLRPC.TL_forumTopic tL_forumTopic2 = (TLRPC.TL_forumTopic) arrayList4.get(i);
-                            SQLiteDatabase sQLiteDatabase2 = p2cVar2.getMessagesStorage().b;
-                            Locale locale2 = Locale.US;
-                            SQLiteCursor queryFinalized2 = sQLiteDatabase2.queryFinalized("SELECT mid, data FROM messages_topics WHERE uid = " + j + " AND topic_id = " + tL_forumTopic2.id + " ORDER BY mid DESC LIMIT 1", new Object[0]);
-                            if (queryFinalized2.next() && (byteBufferValue = queryFinalized2.byteBufferValue(1)) != null) {
-                                TLRPC.Message TLdeserialize = TLRPC.Message.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
-                                TLdeserialize.readAttachPath(byteBufferValue, p2cVar2.getUserConfig().n);
-                                byteBufferValue.reuse();
-                                ik6Var.l(p2c.p(tL_forumTopic2.top_message, j2));
-                                int i2 = TLdeserialize.id;
-                                tL_forumTopic2.top_message = i2;
-                                tL_forumTopic2.topMessage = TLdeserialize;
-                                tL_forumTopic2.groupedMessages = null;
-                                ik6Var.k(p2c.p(i2, j2), tL_forumTopic2);
-                            }
-                            queryFinalized2.dispose();
-                        }
-                        for (int i3 = 0; i3 < arrayList4.size(); i3++) {
-                            SQLiteDatabase sQLiteDatabase3 = p2cVar2.getMessagesStorage().b;
-                            Locale locale3 = Locale.US;
-                            sQLiteDatabase3.executeFast("UPDATE topics SET top_message = " + ((TLRPC.TL_forumTopic) arrayList4.get(i3)).top_message + " WHERE did = " + j + " AND topic_id = " + ((TLRPC.TL_forumTopic) arrayList4.get(i3)).id).stepThis().dispose();
-                        }
-                    }
-                    arrayList2 = arrayList4;
-                } catch (Exception e2) {
-                    e = e2;
-                    arrayList = null;
+    public final void Y() {
+        int w0;
+        if (this.c != null && ((w0 = ctb.w0(null, ctb.Fi, false)) != this.O || this.P != ctb.I.o())) {
+            this.P = ctb.I.o();
+            this.O = w0;
+            ctb.F1(this.c.getBackground(), w0, false);
+            ctb.F1(this.c.getBackground(), usb.b(w0), true);
+        }
+        RadialProgressView radialProgressView = this.G;
+        if (radialProgressView != null) {
+            radialProgressView.setProgressColor(ctb.w0(null, ctb.h6, false));
+        }
+    }
+
+    public final void Z() {
+        try {
+            if (this.a != null) {
+                int w0 = ctb.w0(null, ctb.b7, false);
+                if (this.M == null || this.N != w0) {
+                    this.N = w0;
+                    this.M = new PorterDuffColorFilter(w0, PorterDuff.Mode.MULTIPLY);
                 }
-                p2cVar2.getMessagesStorage().J0(arrayList2, j);
-                if (arrayList2 == null) {
-                    hl.d3(new g9b(p2cVar2, arrayList2, j2, (byte) 8));
-                    break;
+                for (int i = 0; i < this.a.getChildCount(); i++) {
+                    View childAt = this.a.getChildAt(i);
+                    if ((childAt instanceof oha) && (childAt.getBackground() instanceof co2)) {
+                        ctb.z1(childAt.getBackground(), ctb.w0(null, ctb.a7, false), false);
+                        Drawable drawable = ((co2) childAt.getBackground()).b;
+                        if (drawable != null) {
+                            drawable.setColorFilter(this.M);
+                        }
+                        childAt.invalidate();
+                    }
                 }
-                break;
+            }
+        } catch (Exception e) {
+            ae4.g(e, true);
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void addThemeColorKeys(HashSet hashSet) {
+        super.addThemeColorKeys(hashSet);
+        hashSet.add(Integer.valueOf(ctb.p7));
+        hashSet.add(Integer.valueOf(ctb.Hi));
+        hashSet.add(Integer.valueOf(ctb.U7));
+        hashSet.add(Integer.valueOf(ctb.T7));
+        hashSet.add(Integer.valueOf(ctb.S7));
+        hashSet.add(Integer.valueOf(ctb.R7));
+        hashSet.add(Integer.valueOf(ctb.Q7));
+        hashSet.add(Integer.valueOf(ctb.P7));
+        hashSet.add(Integer.valueOf(ctb.O7));
+        hashSet.add(Integer.valueOf(ctb.J7));
+        hashSet.add(Integer.valueOf(ctb.y6));
+        hashSet.add(Integer.valueOf(ctb.G6));
+        hashSet.add(Integer.valueOf(ctb.L6));
+        hashSet.add(Integer.valueOf(ctb.a7));
+        hashSet.add(Integer.valueOf(ctb.b7));
+        hashSet.add(Integer.valueOf(ctb.g9));
+        hashSet.add(Integer.valueOf(ctb.m9));
+        hashSet.add(Integer.valueOf(ctb.A8));
+        hashSet.add(Integer.valueOf(ctb.v8));
+        hashSet.add(Integer.valueOf(ctb.t8));
+        hashSet.add(Integer.valueOf(ctb.s8));
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        this.H = this.arguments.getInt(TeXSymbolParser.TYPE_ATTR, 0);
+        this.actionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        this.actionBar.setAllowOverlayTitle(true);
+        this.actionBar.setTitle(ve6.M0(2131748724, null));
+        this.actionBar.setActionBarMenuOnItemClick(new ls8(this, (byte) 21));
+        r7 a = this.actionBar.x().a(0, R.drawable.outline_header_search);
+        a.N();
+        a.I = new a2c(this);
+        a.setContentDescription(ve6.M0(2131745556, null));
+        a.setSearchFieldHint(ve6.M0(2131745556, null));
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.fragmentView = frameLayout;
+        tb9 tb9Var = new tb9(context, null);
+        this.a = tb9Var;
+        tb9Var.setLayoutManager(new b86());
+        tb9 tb9Var2 = this.a;
+        c2c c2cVar = new c2c(this);
+        this.d = c2cVar;
+        tb9Var2.setAdapter(c2cVar);
+        this.a.setClipToPadding(false);
+        tb9 tb9Var3 = this.a;
+        k89 k89Var = this.K;
+        tb9Var3.setOnItemClickListener(k89Var);
+        tb9 tb9Var4 = this.a;
+        yxb yxbVar = this.L;
+        tb9Var4.setOnItemLongClickListener(yxbVar);
+        tb9 tb9Var5 = new tb9(context, null);
+        this.b = tb9Var5;
+        tb9Var5.setLayoutManager(new b86());
+        tb9 tb9Var6 = this.b;
+        e2c e2cVar = new e2c(this);
+        this.e = e2cVar;
+        tb9Var6.setAdapter(e2cVar);
+        this.b.setOnItemClickListener(k89Var);
+        this.b.setOnItemLongClickListener(yxbVar);
+        this.b.setOnScrollListener(new w5b(this, (byte) 5));
+        k44 k44Var = new k44(context, null);
+        this.r = k44Var;
+        k44Var.setShowAtCenter(true);
+        this.r.setText(ve6.M0(2131747890, null));
+        this.r.c();
+        RadialProgressView radialProgressView = new RadialProgressView(context, null);
+        this.G = radialProgressView;
+        frameLayout.addView(radialProgressView, uxe.c(-2.0f, -2));
+        this.d.E();
+        this.G.setVisibility(8);
+        frameLayout.addView(this.a);
+        FrameLayout frameLayout2 = new FrameLayout(context);
+        this.s = frameLayout2;
+        frameLayout2.addView(this.b);
+        this.s.addView(this.r);
+        this.s.setVisibility(8);
+        frameLayout.addView(this.s);
+        this.d.f();
+        this.F = 0.0f;
+        gl.e3(this.J, 500L);
+        getConnectionsManager().sendRequest(new TLRPC.TL_channels_getInactiveChannels(), new ru9(this, (byte) 14));
+        View view = this.fragmentView;
+        int i = ctb.d6;
+        aub.h(i, null, view);
+        aw8 aw8Var = new aw8(context, (byte) 17);
+        this.n = aw8Var;
+        aw8Var.setWillNotDraw(false);
+        TextView textView = new TextView(context);
+        this.c = textView;
+        aub.X(textView, ctb.Ji, null);
+        this.c.setGravity(17);
+        this.c.setTextSize(1, 14.0f);
+        this.c.setTypeface(gl.o());
+        this.c.setBackground(usb.f(ctb.Fi, 4.0f));
+        frameLayout.addView(this.n, uxe.e(-1, 64, 80));
+        aub.h(i, null, this.n);
+        this.n.addView(this.c, uxe.d(-1, -1.0f, 0, 16.0f, 12.0f, 16.0f, 12.0f));
+        this.n.setVisibility(8);
+        this.c.setOnClickListener(new mxa(this, (byte) 20));
+        return this.fragmentView;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final ArrayList getThemeDescriptions() {
+        ArrayList arrayList = new ArrayList();
+        e10 e10Var = new e10(this, (byte) 23);
+        arrayList.add(new cub(this.actionBar, TLObject.FLAG_27, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, ctb.C8));
+        arrayList.add(new cub(this.actionBar, 67108864, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, ctb.D8));
+        int i = ctb.Ri;
+        arrayList.add(new cub(this.a, 4, new Class[]{bg5.class}, new String[]{"textView"}, (Drawable[]) null, (bub) null, i));
+        int i2 = ctb.i7;
+        arrayList.add(new cub(this.a, 4, new Class[]{bg5.class}, new String[]{"checkBox"}, (Drawable[]) null, (bub) null, i2));
+        int i3 = ctb.j7;
+        arrayList.add(new cub(this.a, 4, new Class[]{bg5.class}, new String[]{"checkBox"}, (Drawable[]) null, (bub) null, i3));
+        int i4 = ctb.k7;
+        arrayList.add(new cub(this.a, 4, new Class[]{bg5.class}, new String[]{"checkBox"}, (Drawable[]) null, (bub) null, i4));
+        arrayList.add(new cub(this.b, 4, new Class[]{bg5.class}, new String[]{"textView"}, (Drawable[]) null, (bub) null, i));
+        arrayList.add(new cub(this.b, 4, new Class[]{bg5.class}, new String[]{"checkBox"}, (Drawable[]) null, (bub) null, i2));
+        arrayList.add(new cub(this.b, 4, new Class[]{bg5.class}, new String[]{"checkBox"}, (Drawable[]) null, (bub) null, i3));
+        arrayList.add(new cub(this.b, 4, new Class[]{bg5.class}, new String[]{"checkBox"}, (Drawable[]) null, (bub) null, i4));
+        arrayList.add(new cub(this.r, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, ctb.c7));
+        arrayList.add(new cub(this.c, 0, (Class[]) null, (Paint) null, (Drawable[]) null, e10Var, ctb.Fi));
+        arrayList.add(new cub(this.c, 0, (Class[]) null, (Paint) null, (Drawable[]) null, e10Var, ctb.Hi));
+        return arrayList;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onThemeColorsChanged() {
+        try {
+            super.onThemeColorsChanged();
+            Y();
+            Z();
+        } catch (Exception e) {
+            ae4.g(e, true);
         }
     }
 }

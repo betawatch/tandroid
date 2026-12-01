@@ -1,68 +1,171 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Typeface;
-import android.text.TextUtils;
-import android.widget.TextView;
-import org.telegram.ui.Components.FragmentContextView;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class vq4 implements pk8 {
+    public final pk8 a;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class vq4 extends c20 {
-    public final /* synthetic */ byte E;
-    public final /* synthetic */ Context F;
-    public final /* synthetic */ FragmentContextView G;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ vq4(FragmentContextView fragmentContextView, Context context, Context context2, byte b) {
-        super(context);
-        this.E = b;
-        this.G = fragmentContextView;
-        this.F = context2;
+    public vq4(cl8 cl8Var, pk8 pk8Var) {
+        this.a = pk8Var;
     }
 
-    @Override // c20
-    public final TextView a() {
-        byte b = this.E;
-        FragmentContextView fragmentContextView = this.G;
-        Context context = this.F;
-        switch (b) {
-            case 0:
-                TextView textView = new TextView(context);
-                textView.setMaxLines(1);
-                textView.setLines(1);
-                textView.setSingleLine(true);
-                textView.setEllipsize(TextUtils.TruncateAt.END);
-                textView.setTextSize(1, 15.0f);
-                textView.setGravity(19);
-                trb trbVar = fragmentContextView.q0;
-                int i = fragmentContextView.U;
-                if (i == 0 || i == 2) {
-                    textView.setGravity(19);
-                    textView.setTypeface(Typeface.DEFAULT);
-                    textView.setTextSize(1, 15.0f);
-                } else if (i == 4) {
-                    textView.setGravity(51);
-                    vsb.X(textView, xrb.t7, trbVar);
-                    textView.setTypeface(hl.o());
-                    textView.setTextSize(1, 15.0f);
-                } else if (i == 1 || i == 3) {
-                    textView.setGravity(19);
-                    vsb.X(textView, xrb.A7, trbVar);
-                    textView.setTypeface(hl.o());
-                    textView.setTextSize(1, 14.0f);
-                }
-                return textView;
-            default:
-                TextView textView2 = new TextView(context);
-                textView2.setMaxLines(1);
-                textView2.setLines(1);
-                textView2.setSingleLine(true);
-                textView2.setEllipsize(TextUtils.TruncateAt.END);
-                textView2.setGravity(3);
-                textView2.setTextSize(1, 13.0f);
-                vsb.X(textView2, xrb.x7, fragmentContextView.q0);
-                return textView2;
-        }
+    @Override // pk8
+    public final void A(int i, qk8 qk8Var, qk8 qk8Var2) {
+        this.a.A(i, qk8Var, qk8Var2);
+    }
+
+    @Override // pk8
+    public final void B(rw6 rw6Var) {
+        this.a.B(rw6Var);
+    }
+
+    @Override // pk8
+    public final void C(rw6 rw6Var) {
+        this.a.C(rw6Var);
+    }
+
+    @Override // pk8
+    public final void D(cxb cxbVar, int i) {
+        this.a.D(cxbVar, i);
+    }
+
+    @Override // pk8
+    public final void E(l74 l74Var) {
+        this.a.E(l74Var);
+    }
+
+    @Override // pk8
+    public final void F(l74 l74Var) {
+        this.a.F(l74Var);
+    }
+
+    @Override // pk8
+    public final void G(ce9 ce9Var) {
+        this.a.G(ce9Var);
+    }
+
+    @Override // pk8
+    public final void H(int i, boolean z) {
+        this.a.H(i, z);
+    }
+
+    @Override // pk8
+    public final void J(ck8 ck8Var) {
+        this.a.J(ck8Var);
+    }
+
+    @Override // pk8
+    public final void K(nk8 nk8Var) {
+        this.a.K(nk8Var);
+    }
+
+    @Override // pk8
+    public final void L(gj7 gj7Var) {
+        this.a.L(gj7Var);
+    }
+
+    @Override // pk8
+    public final void M(int i, int i2) {
+        this.a.M(i, i2);
+    }
+
+    @Override // pk8
+    public final void P(boolean z) {
+        this.a.P(z);
+    }
+
+    @Override // pk8
+    public final void a(klc klcVar) {
+        this.a.a(klcVar);
+    }
+
+    @Override // pk8
+    public final void b(int i) {
+        this.a.b(i);
+    }
+
+    @Override // pk8
+    public final void c(ok8 ok8Var) {
+        this.a.c(ok8Var);
+    }
+
+    @Override // pk8
+    public final void d(boolean z) {
+        this.a.o(z);
+    }
+
+    @Override // pk8
+    public final void e(int i) {
+        this.a.e(i);
+    }
+
+    @Override // pk8
+    public final void f(int i) {
+        this.a.f(i);
+    }
+
+    @Override // pk8
+    public final void g(int i) {
+        this.a.g(i);
+    }
+
+    @Override // pk8
+    public final void i(boolean z) {
+        this.a.i(z);
+    }
+
+    @Override // pk8
+    public final void l(a00 a00Var) {
+        this.a.l(a00Var);
+    }
+
+    @Override // pk8
+    public final void m(f7c f7cVar) {
+        this.a.m(f7cVar);
+    }
+
+    @Override // pk8
+    public final void o(boolean z) {
+        this.a.o(z);
+    }
+
+    @Override // pk8
+    public final void onRenderedFirstFrame() {
+        this.a.onRenderedFirstFrame();
+    }
+
+    @Override // pk8
+    public final void p(int i, boolean z) {
+        this.a.p(i, z);
+    }
+
+    @Override // pk8
+    public final void q(float f) {
+        this.a.q(f);
+    }
+
+    @Override // pk8
+    public final void r(int i, jw6 jw6Var) {
+        this.a.r(i, jw6Var);
+    }
+
+    @Override // pk8
+    public final void t(int i) {
+        this.a.t(i);
+    }
+
+    @Override // pk8
+    public final void v(boolean z) {
+        this.a.v(z);
+    }
+
+    @Override // pk8
+    public final void x(t53 t53Var) {
+        this.a.x(t53Var);
+    }
+
+    @Override // pk8
+    public final void z(i7c i7cVar) {
+        this.a.z(i7cVar);
     }
 }

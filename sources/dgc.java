@@ -1,54 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public abstract class dgc {
-    public static final bgc a;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.UserInfoActivity;
 
-    static {
-        a = (bec.e && bec.d && !xj.a()) ? new bgc((byte) 1) : new bgc((byte) 0);
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class dgc implements shc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ UserInfoActivity b;
+
+    public /* synthetic */ dgc(UserInfoActivity userInfoActivity, byte b) {
+        this.a = b;
+        this.b = userInfoActivity;
     }
 
-    public static int a(String str) {
-        int length = str.length();
-        int i = 0;
-        while (i < length && str.charAt(i) < 128) {
-            i++;
-        }
-        int i2 = length;
-        while (true) {
-            if (i >= length) {
-                break;
-            }
-            char charAt = str.charAt(i);
-            if (charAt < 2048) {
-                i2 += (127 - charAt) >>> 31;
-                i++;
-            } else {
-                int length2 = str.length();
-                int i3 = 0;
-                while (i < length2) {
-                    char charAt2 = str.charAt(i);
-                    if (charAt2 < 2048) {
-                        i3 += (127 - charAt2) >>> 31;
-                    } else {
-                        i3 += 2;
-                        if (55296 <= charAt2 && charAt2 <= 57343) {
-                            if (Character.codePointAt(str, i) < 65536) {
-                                throw new cgc(i, length2);
-                            }
-                            i++;
-                        }
-                    }
-                    i++;
+    @Override // shc
+    public final void a(Object obj) {
+        byte b = this.a;
+        UserInfoActivity userInfoActivity = this.b;
+        switch (b) {
+            case 0:
+                userInfoActivity.K = (TL_account.TL_birthday) obj;
+                va vaVar = userInfoActivity.y;
+                if (vaVar != null) {
+                    vaVar.g3.O(true);
                 }
-                i2 += i3;
-            }
+                userInfoActivity.e0(true);
+                break;
+            default:
+                TLRPC.Chat chat = (TLRPC.Chat) obj;
+                if (userInfoActivity.L != chat) {
+                    userInfoActivity.L = chat;
+                    if (chat != null) {
+                        et2.u(null, 2131751190, p31.b0(userInfoActivity), R.raw.contact_check, 36);
+                    }
+                    userInfoActivity.e0(true);
+                    va vaVar2 = userInfoActivity.y;
+                    if (vaVar2 != null) {
+                        vaVar2.g3.O(true);
+                        break;
+                    }
+                }
+                break;
         }
-        if (i2 >= length) {
-            return i2;
-        }
-        p4d.i(i2 + 4294967296L);
-        return 0;
     }
 }

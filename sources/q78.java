@@ -1,32 +1,52 @@
 // default package
 
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnection;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class q78 implements NativeLifecycleLock.NativeRunnable {
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class q78 implements lhc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ PeerConnection b;
-    public final /* synthetic */ boolean c;
+    public final /* synthetic */ TL_stars.TL_starGiftUnique b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ jr7 d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
 
-    public /* synthetic */ q78(PeerConnection peerConnection, boolean z, byte b) {
+    public /* synthetic */ q78(jr7 jr7Var, Object obj, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, Object obj2, byte b) {
         this.a = b;
-        this.b = peerConnection;
-        this.c = z;
+        this.d = jr7Var;
+        this.e = obj;
+        this.b = tL_starGiftUnique;
+        this.c = j;
+        this.f = obj2;
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativeRunnable
-    public final void run() {
+    @Override // lhc
+    public final void a(Object obj, Object obj2) {
         byte b = this.a;
-        boolean z = this.c;
-        PeerConnection peerConnection = this.b;
+        Object obj3 = this.f;
+        Object obj4 = this.e;
+        jr7 jr7Var = this.d;
         switch (b) {
             case 0:
-                peerConnection.lambda$setAudioRecording$11(z);
+                ((q88) jr7Var).G0((boolean[]) obj4, this.b, this.c, (n78) obj3, (zya) obj, (x01) obj2);
                 break;
             default:
-                peerConnection.lambda$setAudioPlayout$10(z);
+                wza wzaVar = (wza) jr7Var;
+                wy4 wy4Var = (wy4) obj3;
+                ((x01) obj4).b();
+                if (((Boolean) obj).booleanValue()) {
+                    iya iyaVar = wzaVar.I2;
+                    if (iyaVar != null) {
+                        iyaVar.a(this.b, this.c, wy4Var != null);
+                    }
+                    if (wy4Var != null) {
+                        gl.d3(new py4(wy4Var, (byte) 3));
+                        wzaVar.M0 = true;
+                    }
+                    wzaVar.dismiss();
+                    break;
+                }
                 break;
         }
     }

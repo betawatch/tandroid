@@ -1,109 +1,63 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Handler;
-import android.os.IBinder;
-import android.os.Message;
-import android.support.v4.media.MediaMetadataCompat;
-import android.support.v4.media.session.PlaybackStateCompat;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class ex6 implements IBinder.DeathRecipient {
-    public final cr6 a = new cr6(this);
-    public db3 b;
-    public dr6 c;
-    public final /* synthetic */ byte d;
-    public final /* synthetic */ dp e;
+public final class ex6 {
+    public final z27 a;
+    public final long b;
+    public final long c;
+    public final long d;
+    public final long e;
+    public final boolean f;
+    public final boolean g;
+    public final boolean h;
+    public final boolean i;
 
-    public ex6(dp dpVar, byte b) {
-        this.d = b;
-        this.e = dpVar;
-    }
-
-    public final void a(MediaMetadataCompat mediaMetadataCompat) {
-        byte b = this.d;
-        dp dpVar = this.e;
-        switch (b) {
-            case 0:
-                hx6 hx6Var = (hx6) dpVar;
-                hx6Var.m0 = mediaMetadataCompat != null ? mediaMetadataCompat.a() : null;
-                hx6Var.r();
-                hx6Var.q(false);
-                break;
-            default:
-                cy6 cy6Var = (cy6) dpVar;
-                cy6Var.c0 = mediaMetadataCompat != null ? mediaMetadataCompat.a() : null;
-                cy6Var.f();
-                cy6Var.k();
-                break;
+    public ex6(z27 z27Var, long j, long j2, long j3, long j4, boolean z, boolean z2, boolean z3, boolean z4) {
+        boolean z5 = true;
+        x1f.f(!z4 || z2);
+        x1f.f(!z3 || z2);
+        if (z && (z2 || z3 || z4)) {
+            z5 = false;
         }
+        x1f.f(z5);
+        this.a = z27Var;
+        this.b = j;
+        this.c = j2;
+        this.d = j3;
+        this.e = j4;
+        this.f = z;
+        this.g = z2;
+        this.h = z3;
+        this.i = z4;
     }
 
-    public final void b(PlaybackStateCompat playbackStateCompat) {
-        switch (this.d) {
-            case 0:
-                hx6 hx6Var = (hx6) this.e;
-                hx6Var.l0 = playbackStateCompat;
-                hx6Var.q(false);
-                break;
+    public final ex6 a(long j) {
+        if (j == this.d) {
+            return this;
         }
+        return new ex6(this.a, this.b, this.c, j, this.e, this.f, this.g, this.h, this.i);
     }
 
-    @Override // android.os.IBinder.DeathRecipient
-    public final void binderDied() {
-        e(8, null, null);
-    }
-
-    public final void d() {
-        byte b = this.d;
-        dp dpVar = this.e;
-        switch (b) {
-            case 0:
-                hx6 hx6Var = (hx6) dpVar;
-                wn4 wn4Var = hx6Var.j0;
-                if (wn4Var != null) {
-                    wn4Var.e0(hx6Var.k0);
-                    hx6Var.j0 = null;
-                    break;
-                }
-                break;
-            default:
-                cy6 cy6Var = (cy6) dpVar;
-                wn4 wn4Var2 = cy6Var.a0;
-                if (wn4Var2 != null) {
-                    wn4Var2.e0(cy6Var.b0);
-                    cy6Var.a0 = null;
-                    break;
-                }
-                break;
+    public final ex6 b(long j, long j2) {
+        if (j == this.b && j2 == this.c) {
+            return this;
         }
+        return new ex6(this.a, j, j2, this.d, this.e, this.f, this.g, this.h, this.i);
     }
 
-    public final void e(int i, Object obj, Bundle bundle) {
-        db3 db3Var = this.b;
-        if (db3Var != null) {
-            Message obtainMessage = db3Var.obtainMessage(i, obj);
-            obtainMessage.setData(bundle);
-            obtainMessage.sendToTarget();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-    }
-
-    public final void f(Handler handler) {
-        if (handler != null) {
-            db3 db3Var = new db3(this, handler.getLooper());
-            this.b = db3Var;
-            db3Var.b = true;
-        } else {
-            db3 db3Var2 = this.b;
-            if (db3Var2 != null) {
-                db3Var2.b = false;
-                db3Var2.removeCallbacksAndMessages(null);
-                this.b = null;
-            }
+        if (obj == null || ex6.class != obj.getClass()) {
+            return false;
         }
+        ex6 ex6Var = (ex6) obj;
+        return this.b == ex6Var.b && this.d == ex6Var.d && this.e == ex6Var.e && this.f == ex6Var.f && this.g == ex6Var.g && this.h == ex6Var.h && this.i == ex6Var.i && this.a.equals(ex6Var.a);
     }
 
-    public final void c(PlaybackStateCompat playbackStateCompat) {
+    public final int hashCode() {
+        return ((((((((((((((this.a.hashCode() + 527) * 31) + ((int) this.b)) * 31) + ((int) this.d)) * 31) + ((int) this.e)) * 31) + (this.f ? 1 : 0)) * 31) + (this.g ? 1 : 0)) * 31) + (this.h ? 1 : 0)) * 31) + (this.i ? 1 : 0);
     }
 }

@@ -1,38 +1,51 @@
 // default package
 
-import android.content.DialogInterface;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.util.SparseIntArray;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class hf4 implements DialogInterface.OnShowListener {
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class hf4 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ EditTextBoldCursor b;
+    public final /* synthetic */ lf4 b;
 
-    public /* synthetic */ hf4(EditTextBoldCursor editTextBoldCursor, byte b) {
+    public /* synthetic */ hf4(lf4 lf4Var, byte b) {
         this.a = b;
-        this.b = editTextBoldCursor;
+        this.b = lf4Var;
     }
 
-    @Override // android.content.DialogInterface.OnShowListener
-    public final void onShow(DialogInterface dialogInterface) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        EditTextBoldCursor editTextBoldCursor = this.b;
+        int i = 0;
+        lf4 lf4Var = this.b;
         switch (b) {
             case 0:
-                hl.d3(new l(editTextBoldCursor, (byte) 1));
+                lf4Var.L = a.b.getSharedPreferences("uploadinfo", 0);
+                lf4Var.i = a.p();
+                if (r11.a) {
+                    ae4.b("start upload on slow network = " + lf4Var.i);
+                }
+                int i2 = lf4Var.i ? 1 : 8;
+                while (i < i2) {
+                    lf4Var.d();
+                    i++;
+                }
+                lf4Var.e();
                 break;
             case 1:
-                editTextBoldCursor.requestFocus();
-                hl.F3(editTextBoldCursor);
-                editTextBoldCursor.setSelection(0, editTextBoldCursor.length());
+                SparseIntArray sparseIntArray = lf4Var.p;
+                while (i < sparseIntArray.size()) {
+                    ConnectionsManager.getInstance(lf4Var.a).cancelRequest(sparseIntArray.valueAt(i), true);
+                    i++;
+                }
                 break;
             case 2:
-                editTextBoldCursor.requestFocus();
-                hl.F3(editTextBoldCursor);
+                lf4Var.q.clear();
                 break;
             default:
-                hl.d3(new l(editTextBoldCursor, (byte) 7));
+                lf4Var.e();
                 break;
         }
     }

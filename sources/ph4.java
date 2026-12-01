@@ -1,89 +1,125 @@
 // default package
 
-import android.text.TextUtils;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import android.graphics.SurfaceTexture;
+import android.opengl.GLES20;
+import android.os.Looper;
+import android.view.Surface;
+import java.nio.Buffer;
+import java.nio.FloatBuffer;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class ph4 extends kb9 {
-    public final /* synthetic */ ci4 a;
+public final /* synthetic */ class ph4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rh4 b;
 
-    public ph4(ci4 ci4Var) {
-        this.a = ci4Var;
+    public /* synthetic */ ph4(rh4 rh4Var, byte b) {
+        this.a = b;
+        this.b = rh4Var;
     }
 
-    @Override // kb9
-    public final void a(RecyclerView recyclerView, int i) {
-        if (i == 1) {
-            hl.u1(this.a.L.getCurrentFocus());
-        }
-    }
-
-    @Override // kb9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        ci4 ci4Var = this.a;
-        sh4 sh4Var = ci4Var.n0;
-        e76 e76Var = ci4Var.k0;
-        fm0 fm0Var = ci4Var.a;
-        xw3 xw3Var = ci4Var.o0;
-        if (recyclerView.getAdapter() == null || ci4Var.d == null) {
-            return;
-        }
-        int K0 = e76Var.K0();
-        int M0 = e76Var.M0();
-        int abs = Math.abs(M0 - K0) + 1;
-        int b = recyclerView.getAdapter().b();
-        if (!ci4Var.N && abs > 0 && M0 >= b - 10 && !ci4Var.O) {
-            hl.d3(new xw3(this, (byte) 24));
-        }
-        if (ci4Var.d != ci4Var.V) {
-            View pinnedHeader = ci4Var.b.getPinnedHeader();
-            if (pinnedHeader instanceof p75) {
-                p75 p75Var = (p75) pinnedHeader;
-                CharSequence text = p75Var.getText();
-                if (!TextUtils.isEmpty(text) && p75Var.getAlpha() > 0.0f) {
-                    String charSequence = text.toString();
-                    if (!TextUtils.equals(sh4Var.c, charSequence)) {
-                        sh4Var.c = charSequence;
-                        sh4Var.a.t(charSequence, true, true);
-                    }
-                    if (i2 != 0) {
-                        hl.r(xw3Var);
-                        hl.e3(xw3Var, 1650L);
-                        fm0Var.a(true, true);
-                        return;
-                    }
-                    return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        th4 th4Var;
+        byte b = this.a;
+        rh4 rh4Var = this.b;
+        switch (b) {
+            case 0:
+                rh4Var.finish();
+                Looper myLooper = Looper.myLooper();
+                if (myLooper != null) {
+                    myLooper.quit();
+                    break;
                 }
-            }
-            hl.r(xw3Var);
-            fm0Var.a(false, true);
-            return;
-        }
-        if (i2 != 0 && !ci4Var.f.isEmpty() && TextUtils.isEmpty(ci4Var.R)) {
-            hl.r(xw3Var);
-            hl.e3(xw3Var, 1650L);
-            fm0Var.a(true, true);
-        }
-        ub9 L = recyclerView.L(K0);
-        if (L == null || L.f != 0) {
-            return;
-        }
-        View view = L.a;
-        if (view instanceof dna) {
-            dna dnaVar = (dna) view;
-            a77 a77Var = dnaVar.e <= 0 ? null : dnaVar.b[0];
-            if (a77Var != null) {
-                int i3 = a77Var.k.date;
-                sh4Var.getClass();
-                String u = xd6.u(i3, false);
-                if (TextUtils.equals(sh4Var.c, u)) {
-                    return;
+                break;
+            case 1:
+                if (rh4Var.f) {
+                    rh4Var.a();
+                    if (rh4Var.y) {
+                        rh4Var.x.updateTexImage();
+                        rh4Var.x.getTransformMatrix(rh4Var.E);
+                        rh4Var.d();
+                        rh4Var.y = false;
+                        vh4 vh4Var = rh4Var.K;
+                        vh4Var.P0 = rh4Var.E;
+                        vh4Var.W0 = false;
+                        rh4Var.G = true;
+                    }
+                    if (rh4Var.a0) {
+                        if (!rh4Var.h || ((th4Var = rh4Var.K.f1) != null && !th4Var.z())) {
+                            if (rh4Var.c0 == null || rh4Var.G) {
+                                GLES20.glViewport(0, 0, rh4Var.V, rh4Var.W);
+                                rh4Var.K.f();
+                                rh4Var.K.d();
+                                if (rh4Var.c0 == null) {
+                                    rh4Var.K.e();
+                                }
+                                rh4Var.K.c();
+                                rh4Var.U = rh4Var.K.b();
+                                rh4Var.d0 = true;
+                            }
+                            if (rh4Var.d0) {
+                                GLES20.glViewport(0, 0, rh4Var.n, rh4Var.r);
+                                GLES20.glBindFramebuffer(36160, 0);
+                                int g = rh4Var.K.g(!rh4Var.U ? 1 : 0);
+                                GLES20.glUseProgram(rh4Var.L);
+                                GLES20.glActiveTexture(33984);
+                                GLES20.glBindTexture(3553, g);
+                                GLES20.glUniform1i(rh4Var.O, 0);
+                                GLES20.glEnableVertexAttribArray(rh4Var.N);
+                                int i = rh4Var.N;
+                                FloatBuffer floatBuffer = rh4Var.Z;
+                                if (floatBuffer == null) {
+                                    floatBuffer = rh4Var.K.a1;
+                                }
+                                GLES20.glVertexAttribPointer(i, 2, 5126, false, 8, (Buffer) floatBuffer);
+                                GLES20.glEnableVertexAttribArray(rh4Var.M);
+                                GLES20.glVertexAttribPointer(rh4Var.M, 2, 5126, false, 8, (Buffer) rh4Var.K.Z0);
+                                GLES20.glDrawArrays(5, 0, 4);
+                                rh4Var.b.eglSwapBuffers(rh4Var.c, rh4Var.e);
+                                jm0 jm0Var = rh4Var.J;
+                                if (jm0Var != null) {
+                                    jm0Var.a(g, rh4Var.V, rh4Var.W, null);
+                                    break;
+                                }
+                            }
+                        } else {
+                            GLES20.glViewport(0, 0, rh4Var.n, rh4Var.r);
+                            GLES20.glBindFramebuffer(36160, 0);
+                            GLES20.glUseProgram(rh4Var.P);
+                            GLES20.glActiveTexture(33984);
+                            GLES20.glBindTexture(36197, rh4Var.F[0]);
+                            GLES20.glUniform1i(rh4Var.T, 0);
+                            GLES20.glEnableVertexAttribArray(rh4Var.S);
+                            int i2 = rh4Var.S;
+                            FloatBuffer floatBuffer2 = rh4Var.Z;
+                            if (floatBuffer2 == null) {
+                                floatBuffer2 = rh4Var.K.a1;
+                            }
+                            GLES20.glVertexAttribPointer(i2, 2, 5126, false, 8, (Buffer) floatBuffer2);
+                            GLES20.glEnableVertexAttribArray(rh4Var.Q);
+                            GLES20.glVertexAttribPointer(rh4Var.Q, 2, 5126, false, 8, (Buffer) rh4Var.K.b1);
+                            GLES20.glUniformMatrix4fv(rh4Var.R, 1, false, rh4Var.E, 0);
+                            GLES20.glDrawArrays(5, 0, 4);
+                            rh4Var.b.eglSwapBuffers(rh4Var.c, rh4Var.e);
+                            jm0 jm0Var2 = rh4Var.J;
+                            if (jm0Var2 != null) {
+                                jm0Var2.a(rh4Var.F[0], rh4Var.X, rh4Var.Y, rh4Var.E);
+                                break;
+                            }
+                        }
+                    }
                 }
-                sh4Var.c = u;
-                sh4Var.a.t(u, true, true);
-            }
+                break;
+            default:
+                yxb yxbVar = rh4Var.c0;
+                SurfaceTexture surfaceTexture = rh4Var.x;
+                ojc ojcVar = (ojc) yxbVar.b;
+                if (ojcVar.a != null) {
+                    ojcVar.a.x0(new Surface(surfaceTexture));
+                    break;
+                }
+                break;
         }
     }
 }

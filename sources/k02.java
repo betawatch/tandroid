@@ -1,50 +1,158 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class k02 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ s12 b;
-    public final /* synthetic */ boolean c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.ui.Components.FragmentContextView;
 
-    public /* synthetic */ k02(s12 s12Var, boolean z, byte b) {
-        this.a = b;
-        this.b = s12Var;
-        this.c = z;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class k02 extends om {
+    public ul0 s;
+    private final Path w;
+    public final RectF x;
+    public FragmentContextView y;
+
+    public k02(Context context) {
+        super(context);
+        this.w = new Path();
+        this.x = new RectF();
+        setOrientation(1);
+        ul0 ul0Var = this.s;
+        if (ul0Var != null) {
+            ul0Var.updateColors();
+        }
+        ctb.w0(null, ctb.d6, false);
+        invalidate();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        s12 s12Var = this.b;
-        switch (b) {
-            case 0:
-                if (!z) {
-                    s12Var.Z2.setVisibility(8);
-                    break;
-                }
-                break;
-            case 1:
-                if (!z) {
-                    s12Var.v1.setVisibility(8);
-                    break;
-                }
-                break;
-            case 2:
-                if (!z) {
-                    s12Var.x1.setVisibility(8);
-                    break;
-                }
-                break;
-            default:
-                if (!z) {
-                    s12Var.getClass();
-                    break;
-                } else {
-                    s12Var.u3.setVisibility(4);
-                    break;
-                }
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        boolean z;
+        FragmentContextView fragmentContextView;
+        int currentStyle;
+        FragmentContextView fragmentContextView2;
+        Canvas canvas2 = canvas;
+        if (getMetadata().c.a == 0.0f) {
+            return;
         }
+        ul0 ul0Var = this.s;
+        if (ul0Var != null) {
+            ul0Var.draw(canvas2);
+        }
+        FragmentContextView fragmentContextView3 = this.y;
+        fa6 fa6Var = this.c;
+        if (fragmentContextView3 == null || !((currentStyle = fragmentContextView3.getCurrentStyle()) == 3 || currentStyle == 1)) {
+            z = false;
+        } else {
+            int entriesCount = getEntriesCount();
+            boolean z2 = false;
+            for (int i = 0; i < entriesCount; i++) {
+                ca6 i2 = fa6Var.i(i);
+                float paddingTop = getPaddingTop() + i2.b().top;
+                View view = ((nm) i2.a).a;
+                float c = i2.c();
+                if (c > 0.0f && ((fragmentContextView2 = this.y) == view || fragmentContextView2.getParent() == view)) {
+                    qb1 capsuleBlobDrawable = this.y.getCapsuleBlobDrawable();
+                    int M = gl.M(1.0f) + ((int) capsuleBlobDrawable.d());
+                    int i3 = -M;
+                    capsuleBlobDrawable.setBounds(getPaddingLeft() - M, i3, (getMeasuredWidth() - getPaddingRight()) + M, gl.M(36.0f) + (M << 1) + i3);
+                    capsuleBlobDrawable.setAlpha((int) (c * 255.0f));
+                    canvas2.save();
+                    canvas2.translate(0.0f, paddingTop);
+                    capsuleBlobDrawable.draw(canvas2);
+                    canvas2.restore();
+                    z2 = true;
+                }
+            }
+            z = z2;
+        }
+        canvas2.save();
+        canvas2.clipPath(this.w);
+        int entriesCount2 = getEntriesCount();
+        int i4 = 0;
+        while (i4 < entriesCount2) {
+            ca6 i5 = fa6Var.i(i4);
+            float paddingTop2 = getPaddingTop() + i5.b().top;
+            View view2 = ((nm) i5.a).a;
+            float min = Math.min(1.0f, i5.c.a) * i5.c();
+            if (min > 0.0f && (!z || (fragmentContextView = this.y) == null || (fragmentContextView != view2 && fragmentContextView.getParent() != view2))) {
+                int alpha = ctb.j0.getAlpha();
+                ctb.j0.setAlpha((int) (alpha * min));
+                float f = 1.0f - min;
+                canvas2.drawLine(getPaddingLeft() + (gl.M(16.0f) * f), paddingTop2, getWidth() - ((gl.M(16.0f) * f) + getPaddingRight()), paddingTop2, ctb.j0);
+                ctb.j0.setAlpha(alpha);
+            }
+            i4++;
+            canvas2 = canvas;
+        }
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        ul0 ul0Var;
+        if (super.dispatchTouchEvent(motionEvent)) {
+            return true;
+        }
+        return motionEvent.getAction() == 0 && (ul0Var = this.s) != null && ul0Var.getBounds().contains((int) motionEvent.getX(), (int) motionEvent.getY());
+    }
+
+    @Override // om
+    public final void e() {
+        k();
+        invalidate();
+    }
+
+    public final void k() {
+        float f = getMetadata().g.a;
+        float f2 = getMetadata().c.a;
+        RectF rectF = this.x;
+        rectF.set(getPaddingLeft(), getPaddingTop(), getMeasuredWidth() - getPaddingRight(), getPaddingTop() + f);
+        float min = Math.min(gl.M(18.0f), Math.min(rectF.width(), rectF.height()) / 2.0f);
+        this.w.rewind();
+        this.w.addRoundRect(rectF, min, min, Path.Direction.CW);
+        ul0 ul0Var = this.s;
+        if (ul0Var != null) {
+            ul0Var.setAlpha((int) (f2 * 255.0f));
+            this.s.setBounds(getPaddingLeft() - gl.M(7.0f), 0, gl.M(7.0f) + (getMeasuredWidth() - getPaddingRight()), getPaddingBottom() + getPaddingTop() + ((int) f));
+            this.s.s(Math.min(gl.M(18.0f), f / 2.0f));
+        }
+    }
+
+    @Override // om, android.widget.LinearLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        k();
+    }
+
+    public void setBlurredBackground(ul0 ul0Var) {
+        this.s = ul0Var;
+    }
+
+    public void setCallFragmentContextView(FragmentContextView fragmentContextView) {
+        this.y = fragmentContextView;
+        fragmentContextView.getCapsuleBlobDrawable().setCallback(this);
+    }
+
+    @Override // android.view.View
+    public final void setPadding(int i, int i2, int i3, int i4) {
+        super.setPadding(i, i2, i3, i4);
+        k();
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (super.verifyDrawable(drawable)) {
+            return true;
+        }
+        FragmentContextView fragmentContextView = this.y;
+        return fragmentContextView != null && fragmentContextView.getCapsuleBlobDrawable() == drawable;
     }
 }

@@ -1,42 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import android.app.Activity;
+import android.app.FragmentTransaction;
+import android.app.PendingIntent;
+import android.content.Intent;
+import android.os.Bundle;
+import android.os.SystemClock;
+import android.util.Log;
+import com.google.android.gms.tasks.Task;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class x70 {
-    public final int a;
-    public final long b;
+public abstract class x70 {
+    public static final long a = SystemClock.elapsedRealtime();
+    public static final /* synthetic */ int b = 0;
 
-    public x70(int i, long j) {
-        if (i == 0) {
-            p4d.j("Null status");
-            throw null;
-        }
-        this.a = i;
-        this.b = j;
+    public static void a(Task task, Activity activity) {
+        nrd nrdVar = new nrd();
+        int incrementAndGet = nrd.f.incrementAndGet();
+        nrdVar.a = incrementAndGet;
+        nrd.e.put(incrementAndGet, nrdVar);
+        nrd.d.postDelayed(nrdVar, 600000L);
+        task.addOnCompleteListener(nrdVar);
+        FragmentTransaction beginTransaction = activity.getFragmentManager().beginTransaction();
+        int i = nrdVar.a;
+        Bundle bundle = new Bundle();
+        bundle.putInt("resolveCallId", i);
+        bundle.putInt("requestCode", 991);
+        bundle.putLong("initializationElapsedRealtime", a);
+        qxd qxdVar = new qxd();
+        qxdVar.setArguments(bundle);
+        int i2 = nrdVar.a;
+        StringBuilder sb = new StringBuilder(58);
+        sb.append("com.google.android.gms.wallet.AutoResolveHelper");
+        sb.append(i2);
+        beginTransaction.add(qxdVar, sb.toString()).commit();
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public static void b(Activity activity, int i, int i2, Intent intent) {
+        PendingIntent createPendingResult = activity.createPendingResult(i, intent, TLObject.FLAG_30);
+        if (createPendingResult == null) {
+            if (Log.isLoggable("AutoResolveHelper", 5)) {
+                Log.w("AutoResolveHelper", "Null pending result returned when trying to deliver task result!");
+            }
+        } else {
+            try {
+                createPendingResult.send(i2);
+            } catch (PendingIntent.CanceledException e) {
+                if (Log.isLoggable("AutoResolveHelper", 6)) {
+                    Log.e("AutoResolveHelper", "Exception sending pending result", e);
+                }
+            }
         }
-        if (!(obj instanceof x70)) {
-            return false;
-        }
-        x70 x70Var = (x70) obj;
-        return tn8.c(this.a, x70Var.a) && this.b == x70Var.b;
-    }
-
-    public final int hashCode() {
-        int F = (tn8.F(this.a) ^ 1000003) * 1000003;
-        long j = this.b;
-        return F ^ ((int) ((j >>> 32) ^ j));
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("BackendResponse{status=");
-        int i = this.a;
-        sb.append(i != 1 ? i != 2 ? i != 3 ? i != 4 ? "null" : "INVALID_PAYLOAD" : "FATAL_ERROR" : "TRANSIENT_ERROR" : "OK");
-        sb.append(", nextRequestWaitMillis=");
-        return uv6.q(sb, this.b, "}");
     }
 }

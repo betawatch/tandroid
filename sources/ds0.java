@@ -1,139 +1,320 @@
 // default package
 
 import android.content.Context;
-import android.os.SystemClock;
-import java.io.File;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.FrameLayout;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.Arrays;
+import java.util.Locale;
 import org.json.JSONObject;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.tl.TL_bots;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ds0 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ TLObject f;
-    public final /* synthetic */ Object h;
-    public final /* synthetic */ Object n;
-    public final /* synthetic */ Object r;
-    public final /* synthetic */ Object s;
+public final class ds0 extends FrameLayout implements n6d, zl5 {
+    public boolean E;
+    public boolean F;
+    public boolean G;
+    public final int a;
+    public final long b;
+    public final ysb c;
+    public final zr0 d;
+    public final o6d e;
+    public final xc f;
+    public final sb h;
+    public final FrameLayout n;
+    public final o51 r;
+    public final int s;
+    public j6d w;
+    public final Rect x;
+    public int y;
 
-    public /* synthetic */ ds0(id idVar, Context context, int i, long j, TLRPC.TL_messages_preparedInlineMessage tL_messages_preparedInlineMessage, File[] fileArr, trb trbVar, bu0 bu0Var, p pVar) {
-        this.d = idVar;
-        this.e = context;
-        this.c = i;
+    public ds0(Context context, int i, long j, ysb ysbVar, zr0 zr0Var) {
+        super(context);
+        this.x = new Rect();
+        this.F = true;
+        this.a = i;
         this.b = j;
-        this.f = tL_messages_preparedInlineMessage;
-        this.h = fileArr;
-        this.n = trbVar;
-        this.r = bu0Var;
-        this.s = pVar;
+        this.c = ysbVar;
+        this.d = zr0Var;
+        this.e = new o6d(this, gl.p);
+        this.s = ctb.v0(ctb.d6, ysbVar);
+        xc xcVar = new xc(context, zr0Var);
+        this.f = xcVar;
+        xcVar.setFillViewport(true);
+        xcVar.setVerticalScrollBarEnabled(false);
+        xcVar.setOverScrollMode(2);
+        sb sbVar = new sb((byte) 2, context, this);
+        this.h = sbVar;
+        xcVar.addView(sbVar, new FrameLayout.LayoutParams(-1, -2));
+        addView(xcVar, uxe.c(-1.0f, -1));
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.n = frameLayout;
+        o51 i2 = nsb.i(24, ysbVar, context, true);
+        this.r = i2;
+        i2.setOnClickListener(new k1(this, (byte) 22));
+        frameLayout.addView(i2, uxe.d(-1, 48.0f, nr7.D1, 16.0f, 12.0f, 16.0f, 12.0f));
+        addView(frameLayout, uxe.e(-1, -2, 80));
+        j();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        String h;
-        w65 w65Var;
-        byte b = this.a;
-        Object obj = this.s;
-        Object obj2 = this.r;
-        Object obj3 = this.e;
-        Object obj4 = this.n;
-        Object obj5 = this.h;
-        TLObject tLObject = this.f;
-        Object obj6 = this.d;
-        switch (b) {
-            case 0:
-                ((id) obj6).dismiss();
-                new ls0((Context) obj3, this.c, this.b, (TLRPC.TL_messages_preparedInlineMessage) tLObject, ((File[]) obj5)[0], null, (trb) obj4, (bu0) obj2, (p) obj).show();
-                break;
-            case 1:
-                a75 a75Var = (a75) obj6;
-                TL_wallet.tonConnectPending tonconnectpending = (TL_wallet.tonConnectPending) obj3;
-                TL_wallet.tonConnectRequest tonconnectrequest = (TL_wallet.tonConnectRequest) tLObject;
-                u45 u45Var = (u45) obj5;
-                String str = (String) obj4;
-                byte[] bArr = (byte[]) obj2;
-                af2 af2Var = (af2) obj;
-                a75Var.getClass();
-                try {
-                } catch (Exception e) {
-                    e = e;
-                }
-                try {
-                    JSONObject f = a75.f(u45Var, tonconnectpending.session, str, bArr, tonconnectrequest.body, a75Var.f.getCurrentTime());
-                    u45Var = u45Var;
-                    h = null;
-                    w65Var = new w65(tonconnectpending, tonconnectrequest, f, str, bArr);
-                } catch (Exception e2) {
-                    e = e2;
-                    u45Var = u45Var;
-                    h = a75.h("decode request", e);
-                    w65Var = null;
-                    hl.d3(new qe(a75Var, w65Var, af2Var, h, this.b, this.c, u45Var, (byte) 1));
-                    return;
-                }
-                hl.d3(new qe(a75Var, w65Var, af2Var, h, this.b, this.c, u45Var, (byte) 1));
-            default:
-                k5 k5Var = (k5) obj5;
-                dy5 dy5Var = (dy5) obj4;
-                Context context = (Context) obj3;
-                e eVar = (e) obj2;
-                TLRPC.Peer peer = (TLRPC.Peer) obj;
-                try {
-                    ((id) obj6).dismiss();
-                } catch (Exception e3) {
-                    ed4.g(e3, true);
-                }
-                if (tLObject != null) {
-                    TL_phone.joinAsPeers joinaspeers = (TL_phone.joinAsPeers) tLObject;
-                    if (joinaspeers.peers.size() != 1) {
-                        fy5.C1 = joinaspeers.peers;
-                        long j = this.b;
-                        fy5.E1 = j;
-                        fy5.D1 = SystemClock.elapsedRealtime();
-                        int i = k5Var.a;
-                        fy5.F1 = i;
-                        ef7.s1(i).c4(joinaspeers.chats, false);
-                        ef7.s1(k5Var.a).j4(joinaspeers.users, false);
-                        fy5.G0(context, j, joinaspeers.peers, eVar, this.c, peer, dy5Var);
-                        break;
-                    } else {
-                        dy5Var.a(ef7.s1(k5Var.a).j1(a77.B1(joinaspeers.peers.get(0))), false, false, false);
-                        break;
-                    }
-                }
-                break;
+    @Override // zl5
+    public final void a(tjb tjbVar, RectF rectF) {
+        tjbVar.b = true;
+    }
+
+    @Override // n6d
+    public final void b(boolean z) {
+        this.f.requestDisallowInterceptTouchEvent(z);
+    }
+
+    public final void c() {
+        g();
+        j6d j6dVar = this.w;
+        if (j6dVar != null) {
+            z5d g = d6d.g(j6dVar);
+            if (g != null) {
+                g.p = null;
+            }
+            j6d j6dVar2 = this.w;
+            z5d g2 = d6d.g(j6dVar2);
+            if (g2 != null && g2.o) {
+                d6d.i();
+                g2.p = null;
+                d6d.a.remove(g2.a);
+                j6dVar2.n();
+                j6dVar2.f = null;
+                j6dVar2.g = null;
+                j6dVar2.d = null;
+                d6d.F();
+            }
+            this.w = null;
+        }
+        this.e.r();
+    }
+
+    @Override // zl5
+    public final void e(Canvas canvas, RectF rectF) {
+        canvas.drawColor(this.s);
+        if (canvas.isHardwareAccelerated()) {
+            canvas.save();
+            sb sbVar = this.h;
+            int left = sbVar.getLeft();
+            xc xcVar = this.f;
+            canvas.translate(left - xcVar.getScrollX(), sbVar.getTop() - xcVar.getScrollY());
+            this.e.c(canvas, sbVar.getWidth());
+            canvas.restore();
         }
     }
 
-    public /* synthetic */ ds0(id idVar, TLObject tLObject, k5 k5Var, dy5 dy5Var, long j, Context context, e eVar, int i, TLRPC.Peer peer) {
-        this.d = idVar;
-        this.f = tLObject;
-        this.h = k5Var;
-        this.n = dy5Var;
-        this.b = j;
-        this.e = context;
-        this.r = eVar;
-        this.c = i;
-        this.s = peer;
+    public final void f() {
+        String d;
+        if (this.G || this.w == null || !this.E || !this.F || getWidth() <= 0 || getHeight() <= 0) {
+            return;
+        }
+        this.G = true;
+        this.w.m(getWidth());
+        h();
+        j6d j6dVar = this.w;
+        int[] iArr = v6d.a;
+        ysb ysbVar = this.c;
+        boolean b = ysbVar != null ? ysbVar.b() : ctb.I.o();
+        try {
+            JSONObject jSONObject = new JSONObject();
+            jSONObject.put("colorScheme", b ? "dark" : "light");
+            JSONObject u = ix0.u(ysbVar, true);
+            if (u != null) {
+                jSONObject.put("params", u);
+            }
+            JSONObject f = v6d.f();
+            f.put("padding", "8px 16px");
+            jSONObject.put("text", f);
+            d = jSONObject.toString();
+        } catch (Exception e) {
+            ae4.g(e, true);
+            d = v6d.d(b);
+        }
+        j6dVar.k(d);
+        j6d j6dVar2 = this.w;
+        o6d o6dVar = this.e;
+        o6dVar.b(j6dVar2);
+        o6dVar.q(true);
+        z5d g = d6d.g(this.w);
+        if (g != null) {
+            g.p = this;
+        }
+        d6d.u(this.w);
+        sb sbVar = this.h;
+        sbVar.requestLayout();
+        sbVar.invalidate();
     }
 
-    public /* synthetic */ ds0(a75 a75Var, TL_wallet.tonConnectPending tonconnectpending, TL_wallet.tonConnectRequest tonconnectrequest, u45 u45Var, String str, byte[] bArr, af2 af2Var, long j, int i) {
-        this.d = a75Var;
-        this.e = tonconnectpending;
-        this.f = tonconnectrequest;
-        this.h = u45Var;
-        this.n = str;
-        this.r = bArr;
-        this.s = af2Var;
-        this.b = j;
-        this.c = i;
+    public final void g() {
+        if (this.G) {
+            this.G = false;
+            o6d o6dVar = this.e;
+            o6dVar.q(false);
+            o6dVar.r();
+            j6d j6dVar = this.w;
+            if (j6dVar != null) {
+                d6d.r(j6dVar);
+            }
+        }
+    }
+
+    public View getBottomBar() {
+        return this.n;
+    }
+
+    public View getWidgetView() {
+        return this.h;
+    }
+
+    public final void h() {
+        if (this.w == null || getHeight() <= 0) {
+            return;
+        }
+        float f = gl.p;
+        float M = gl.M(72.0f);
+        j6d j6dVar = this.w;
+        Rect rect = this.x;
+        float f2 = rect.top / f;
+        float f3 = rect.bottom / f;
+        float f4 = rect.left / f;
+        float f5 = rect.right / f;
+        float f6 = this.y / f;
+        float f7 = M / f;
+        float height = getHeight() / f;
+        synchronized (j6dVar) {
+            String format = String.format(Locale.US, "{\"device\":{\"top\":%.2f,\"right\":%.2f,\"bottom\":%.2f,\"left\":%.2f},\"content\":{\"top\":%.2f,\"right\":0,\"bottom\":%.2f,\"left\":0,\"cornerLeft\":0,\"cornerRight\":0},\"viewportHeight\":%.2f}", Float.valueOf(f2), Float.valueOf(f5), Float.valueOf(f3), Float.valueOf(f4), Float.valueOf(f6), Float.valueOf(f7), Float.valueOf(height));
+            if (format.equals(j6dVar.w)) {
+                return;
+            }
+            j6dVar.w = format;
+            j6dVar.x = true;
+            gl.d3(new i6d(j6dVar, (byte) 1));
+        }
+    }
+
+    @Override // n6d
+    public final void i() {
+        this.h.invalidate();
+        this.d.a();
+    }
+
+    public final void j() {
+        String M0;
+        zr0 zr0Var = this.d;
+        cs0 cs0Var = zr0Var.a;
+        TLRPC.Dialog S0 = cs0Var.getMessagesController().S0(cs0Var.a);
+        if (S0 == null || S0.top_message == 0 || zr0Var.a.d0()) {
+            M0 = ve6.M0(2131744564, null);
+        } else {
+            cs0 cs0Var2 = zr0Var.a;
+            TLRPC.User X1 = cs0Var2.getMessagesController().X1(Long.valueOf(cs0Var2.a));
+            M0 = (X1 == null || !X1.bot_has_main_app) ? ve6.M0(2131752985, null) : ve6.M0(2131746427, null);
+        }
+        this.r.i(M0, false, true);
+    }
+
+    @Override // n6d
+    public final void k() {
+        this.h.requestLayout();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.E = true;
+        f();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.E = false;
+        g();
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        j6d j6dVar = this.w;
+        if (j6dVar != null && this.G) {
+            j6dVar.m(i);
+            h();
+        }
+        gl.d3(new rz(this, (byte) 26));
+    }
+
+    public void setActive(boolean z) {
+        if (this.F == z) {
+            return;
+        }
+        this.F = z;
+        if (z) {
+            f();
+        } else {
+            g();
+        }
+    }
+
+    public void setChromeTop(int i) {
+        if (this.y == i) {
+            return;
+        }
+        this.y = i;
+        h();
+    }
+
+    public void setWidget(TL_bots.TL_botProfileWidget tL_botProfileWidget) {
+        j6d j6dVar;
+        ConcurrentHashMap concurrentHashMap = d6d.a;
+        if (tL_botProfileWidget == null || tL_botProfileWidget.payload == null) {
+            j6dVar = null;
+        } else {
+            StringBuilder sb = new StringBuilder("tg-widget:profile/");
+            int i = this.a;
+            sb.append(i);
+            sb.append("/");
+            long j = this.b;
+            sb.append(j);
+            sb.append("/");
+            sb.append(Arrays.hashCode(tL_botProfileWidget.payload));
+            sb.append("/");
+            sb.append(tL_botProfileWidget.can_query ? 1 : 0);
+            sb.append(tL_botProfileWidget.background_query ? 1 : 0);
+            String sb2 = sb.toString();
+            ConcurrentHashMap concurrentHashMap2 = d6d.a;
+            z5d z5dVar = (z5d) concurrentHashMap2.get(sb2);
+            if (z5dVar == null) {
+                z5d z5dVar2 = new z5d(sb2, i, j, tL_botProfileWidget);
+                concurrentHashMap2.put(sb2, z5dVar2);
+                vi7 a0 = vi7.a0(z5dVar2.b);
+                a0.a.c(new xzc(a0, z5dVar2, (byte) 17));
+            } else {
+                z5dVar.s = tL_botProfileWidget.public_data_hash;
+                d6d.a(z5dVar, d6d.D(tL_botProfileWidget.chat_data), d6d.D(tL_botProfileWidget.public_data));
+            }
+            j6dVar = d6d.h(sb2);
+        }
+        if (j6dVar == this.w) {
+            return;
+        }
+        c();
+        this.w = j6dVar;
+        f();
+    }
+
+    @Override // n6d
+    public final void d() {
+    }
+
+    @Override // n6d
+    public void setCursor(String str) {
     }
 }

@@ -1,39 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class ar3 implements wq3 {
-    public long a;
-    public long b;
-    public final String c;
-    public final /* synthetic */ br3 d;
+public final class ar3 extends cl1 {
+    public float[] l;
 
-    public ar3(br3 br3Var, String str) {
-        this.d = br3Var;
-        this.c = str;
-    }
-
-    @Override // wq3
-    public final int getObserverTag() {
-        return 0;
-    }
-
-    @Override // wq3
-    public final void h(long j, long j2) {
-        this.b = j;
-        this.a = j2;
-        this.d.b();
-    }
-
-    @Override // wq3
-    public final void A(boolean z) {
-    }
-
-    @Override // wq3
-    public final void M(String str) {
-    }
-
-    @Override // wq3
-    public final void l(long j, long j2) {
+    @Override // cl1
+    public final void e() {
+        super.e();
+        int size = this.d.size();
+        long j = 0;
+        for (int i = 0; i < size; i++) {
+            long j2 = ((bl1) this.d.get(i)).e;
+            if (j2 > j) {
+                j = j2;
+            }
+        }
+        this.l = new float[size];
+        for (int i2 = 0; i2 < size; i2++) {
+            long j3 = ((bl1) this.d.get(i2)).e;
+            float[] fArr = this.l;
+            if (j == j3) {
+                fArr[i2] = 1.0f;
+            } else {
+                fArr[i2] = j / j3;
+            }
+        }
     }
 }

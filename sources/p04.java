@@ -1,63 +1,70 @@
 // default package
 
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.util.Property;
-import android.view.MotionEvent;
-import android.view.ViewGroup;
+import android.os.Bundle;
+import android.util.SparseIntArray;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class p04 extends emc {
-    public final /* synthetic */ a34 x0;
+public final /* synthetic */ class p04 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ x34 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public p04(a34 a34Var, Context context) {
-        super(context);
-        this.x0 = a34Var;
+    public /* synthetic */ p04(x34 x34Var, byte b) {
+        this.a = b;
+        this.b = x34Var;
     }
 
-    @Override // emc, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (this.x0.f) {
-            return false;
-        }
-        if (getParent() != null) {
-            getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
-        }
-        try {
-            return super.onInterceptTouchEvent(motionEvent);
-        } catch (IllegalArgumentException unused) {
-            return false;
-        }
-    }
-
-    @Override // emc
-    public final void x(int i, boolean z) {
-        a34 a34Var = this.x0;
-        f14 f14Var = a34Var.J;
-        a34Var.Q(i == 1);
-        if (i != getCurrentItem()) {
-            super.x(i, z);
-            return;
-        }
-        if (i != 0) {
-            if (i == 1) {
-                a34Var.i0.B0(0);
-                return;
-            } else {
-                a34Var.E0.B0(1);
-                return;
-            }
-        }
-        a34Var.R0[1] = 0;
-        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(f14Var, (Property<f14, Float>) ViewGroup.TRANSLATION_Y, 0.0f);
-        ofFloat.setDuration(150L);
-        ofFloat.setInterpolator(v43.h);
-        ofFloat.start();
-        a34Var.E(1, 0);
-        if (f14Var != null) {
-            f14Var.j(0, true);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        x34 x34Var = this.b;
+        switch (b) {
+            case 0:
+                x34Var.Y(false);
+                x34Var.C();
+                break;
+            case 1:
+                h24 h24Var = x34Var.S;
+                if (h24Var != null) {
+                    h24Var.F(true);
+                    break;
+                }
+                break;
+            case 2:
+                y24 y24Var = x34Var.u1;
+                if (y24Var != null) {
+                    y24Var.s(x34Var.S.h);
+                    break;
+                }
+                break;
+            case 3:
+                ArrayList<l24> emojipacks = x34Var.getEmojipacks();
+                for (int i = 0; i < emojipacks.size(); i++) {
+                    if (emojipacks.get(i).i) {
+                        SparseIntArray sparseIntArray = x34Var.S.s;
+                        char[] cArr = ty3.a;
+                        int i2 = sparseIntArray.get(i + 8);
+                        x34Var.Q.G0();
+                        x34Var.V(i2);
+                        x34Var.F(i2, gl.M(-9.0f));
+                        x34Var.j(0, null);
+                    }
+                }
+                break;
+            case 4:
+                y24 y24Var2 = x34Var.u1;
+                if (y24Var2 != null) {
+                    y24Var2.p();
+                    break;
+                }
+                break;
+            default:
+                x34Var.getClass();
+                Bundle bundle = new Bundle();
+                bundle.putLong("user_id", bgc.h(x34Var.d1).e());
+                x34Var.Z1.presentFragment(new w14(bundle));
+                break;
         }
     }
 }

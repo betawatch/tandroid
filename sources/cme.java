@@ -1,23 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class cme implements cu7 {
-    public static final cme a = new cme();
-    public static final ub4 b = new ub4("detectorOptions", b00.n(irb.r(qtd.class, new isd(1))));
-    public static final ub4 c = new ub4("errorCodes", b00.n(irb.r(qtd.class, new isd(2))));
-    public static final ub4 d = new ub4("totalInitializationMs", b00.n(irb.r(qtd.class, new isd(3))));
-    public static final ub4 e = new ub4("loggingInitializationMs", b00.n(irb.r(qtd.class, new isd(4))));
-    public static final ub4 f = new ub4("otherErrors", b00.n(irb.r(qtd.class, new isd(5))));
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    @Override // x34
-    public final void a(Object obj, Object obj2) {
-        h6f h6fVar = (h6f) obj;
-        du7 du7Var = (du7) obj2;
-        du7Var.a(b, h6fVar.a);
-        du7Var.a(c, h6fVar.b);
-        du7Var.a(d, null);
-        du7Var.a(e, null);
-        du7Var.a(f, null);
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class cme extends c4 {
+    public static final Parcelable.Creator<cme> CREATOR = new z8e((byte) 18);
+    public final int a;
+
+    public cme(int i) {
+        this.a = i;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        x3f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        x3f.s(parcel, r);
     }
 }

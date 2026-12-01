@@ -1,19 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class t3e implements cu7 {
-    public static final t3e a = new t3e();
+public final class t3e extends i33 {
+    public final vj7 b;
 
-    static {
-        irb.z(irb.o(ogd.class, irb.s(irb.o(ogd.class, irb.s(irb.o(ogd.class, irb.s(irb.o(ogd.class, new lfd(1)), 2)), 3)), 4)));
+    public t3e(vj7 vj7Var) {
+        super((byte) 4);
+        this.b = vj7Var;
     }
 
-    @Override // x34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // i33
+    public final Object a(Object obj) {
+        zof b = hpf.b();
+        vj7 vj7Var = this.b;
+        return new exe(vj7Var, (gjb) obj, b, new pob(vj7Var.b(), (byte) 23));
     }
 }

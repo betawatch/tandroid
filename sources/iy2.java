@@ -1,28 +1,58 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Set;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class iy2 {
-    public static final iy2 a;
-    public static final iy2 b;
-    public static final /* synthetic */ iy2[] c;
+public final class iy2 implements Iterable {
+    public final Object a = new Object();
+    public final HashMap b = new HashMap();
+    public Set c = Collections.EMPTY_SET;
+    public List d = Collections.EMPTY_LIST;
 
-    static {
-        iy2 iy2Var = new iy2("DEFAULT", 0);
-        a = iy2Var;
-        iy2 iy2Var2 = new iy2("LAZY", 1);
-        iy2 iy2Var3 = new iy2("ATOMIC", 2);
-        b = iy2Var3;
-        c = new iy2[]{iy2Var, iy2Var2, iy2Var3, new iy2("UNDISPATCHED", 3)};
+    public final int h(us3 us3Var) {
+        int intValue;
+        synchronized (this.a) {
+            intValue = this.b.containsKey(us3Var) ? ((Integer) this.b.get(us3Var)).intValue() : 0;
+        }
+        return intValue;
     }
 
-    public static iy2 valueOf(String str) {
-        return (iy2) Enum.valueOf(iy2.class, str);
+    public final void i(us3 us3Var) {
+        synchronized (this.a) {
+            Integer num = (Integer) this.b.get(us3Var);
+            if (num == null) {
+                return;
+            }
+            ArrayList arrayList = new ArrayList(this.d);
+            arrayList.remove(us3Var);
+            this.d = DesugarCollections.unmodifiableList(arrayList);
+            int intValue = num.intValue();
+            HashMap hashMap = this.b;
+            if (intValue == 1) {
+                hashMap.remove(us3Var);
+                HashSet hashSet = new HashSet(this.c);
+                hashSet.remove(us3Var);
+                this.c = DesugarCollections.unmodifiableSet(hashSet);
+            } else {
+                hashMap.put(us3Var, Integer.valueOf(num.intValue() - 1));
+            }
+        }
     }
 
-    public static iy2[] values() {
-        return (iy2[]) c.clone();
+    @Override // java.lang.Iterable
+    public final Iterator iterator() {
+        Iterator it;
+        synchronized (this.a) {
+            it = this.d.iterator();
+        }
+        return it;
     }
 }

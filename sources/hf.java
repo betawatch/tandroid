@@ -1,109 +1,236 @@
 // default package
 
-import android.view.KeyEvent;
+import android.app.Activity;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.graphics.RectF;
 import android.view.View;
-import android.widget.TextView;
-import org.telegram.ui.TwoStepVerificationActivity;
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicReference;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.c;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class hf implements TextView.OnEditorActionListener {
+public final /* synthetic */ class hf implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ int b;
     public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
 
-    public /* synthetic */ hf(Object obj, Object obj2, byte b) {
+    public /* synthetic */ hf(Object obj, int i, Object obj2, Object obj3, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
+        this.c = obj;
+        this.b = i;
+        this.d = obj2;
+        this.e = obj3;
     }
 
-    @Override // android.widget.TextView.OnEditorActionListener
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        ub9 U;
-        int b;
-        int b2;
-        byte b3 = this.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
-        byte b4 = 1;
-        switch (b3) {
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        Object[] objArr = 0;
+        int i = this.b;
+        final byte b2 = 1;
+        Object obj = this.e;
+        Object obj2 = this.d;
+        Object obj3 = this.c;
+        switch (b) {
             case 0:
-                id idVar = (id) obj2;
-                ff ffVar = (ff) obj;
-                if ((i == 6 || keyEvent.getKeyCode() == 66) && idVar.isShowing()) {
-                    ffVar.u(idVar, 0);
-                    break;
+                int[] iArr = (int[]) obj3;
+                AlertDialog$Builder alertDialog$Builder = (AlertDialog$Builder) obj2;
+                rt7 rt7Var = (rt7) obj;
+                iArr[0] = ((Integer) view.getTag()).intValue();
+                SharedPreferences.Editor edit = fg7.s1(bgc.t0).X3.edit();
+                if (i == 1) {
+                    edit.putInt("popupAll", iArr[0]);
+                } else if (i == 0) {
+                    edit.putInt("popupGroup", iArr[0]);
+                } else {
+                    edit.putInt("popupChannel", iArr[0]);
                 }
+                edit.commit();
+                alertDialog$Builder.a.M0.run();
+                rt7Var.run();
                 break;
             case 1:
-                kj1 kj1Var = (kj1) obj2;
-                q5b q5bVar = (q5b) obj;
-                if (i == 5) {
-                    TwoStepVerificationActivity twoStepVerificationActivity = new TwoStepVerificationActivity();
-                    ri1 ri1Var = new ri1(kj1Var, twoStepVerificationActivity, b4);
-                    twoStepVerificationActivity.a0 = (byte) 1;
-                    twoStepVerificationActivity.c0 = ri1Var;
-                    kj1Var.G0.setLoading(true);
-                    twoStepVerificationActivity.w0(new si1(kj1Var, q5bVar, twoStepVerificationActivity, b4));
-                    break;
-                }
+                ((kg1) obj3).R0(i, (ArrayList) obj2, (Integer) obj);
                 break;
             case 2:
-                f72 f72Var = (f72) obj;
-                h72 h72Var = (h72) ((s20) obj2).e;
-                nsb nsbVar = h72Var.s;
-                if (i == 5) {
-                    View G = nsbVar.G(f72Var);
-                    U = G != null ? nsbVar.U(G) : null;
-                    if (U != null && (b = U.b()) != -1) {
-                        int i2 = b - h72Var.u0;
-                        int i3 = h72Var.N;
-                        if (i2 != i3 - 1) {
-                            ub9 L = nsbVar.L(b + 1);
-                            if (L != null) {
-                                View view = L.a;
-                                if (view instanceof kl8) {
-                                    ((kl8) view).getTextView().requestFocus();
-                                }
+                c cVar = (c) obj3;
+                final wsc wscVar = (wsc) obj2;
+                ArrayList arrayList = wscVar.b;
+                ni8 ni8Var = (ni8) obj;
+                cVar.getClass();
+                ArrayList arrayList2 = new ArrayList();
+                ArrayList arrayList3 = new ArrayList();
+                final int i2 = 0;
+                while (i2 < arrayList.size()) {
+                    Context context = cVar.a.getContext();
+                    CharSequence charSequence = (CharSequence) arrayList.get(i2);
+                    boolean z = i2 == wscVar.c;
+                    q53 q53Var = io3.J0;
+                    arrayList2.add(new k7(context, charSequence, null, this.b, z));
+                    final Object[] objArr2 = objArr == true ? 1 : 0;
+                    arrayList3.add(new Runnable() { // from class: ry1
+                        @Override // java.lang.Runnable
+                        public final void run() {
+                            byte b3 = objArr2;
+                            int i3 = i2;
+                            wsc wscVar2 = wscVar;
+                            switch (b3) {
+                                case 0:
+                                    wscVar2.d.a(Integer.valueOf(i3));
+                                    break;
+                                default:
+                                    wscVar2.d.a(Integer.valueOf(i3));
+                                    break;
                             }
-                        } else if (i3 < h72Var.K) {
-                            h72Var.O();
-                        } else {
-                            hl.u1(f72Var.getTextView());
                         }
+                    });
+                    i2++;
+                }
+                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = ni8Var.s;
+                Activity activity = ni8Var.a;
+                ysb ysbVar = ni8Var.r;
+                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout2 = new ActionBarPopupWindow$ActionBarPopupWindowLayout(R.drawable.popup_fixed_alert2, 0, ysbVar, activity);
+                r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout2, R.drawable.msg_arrow_back, ve6.M0(2131753741, null), false, ni8Var.r).setOnClickListener(new xu7(ni8Var, (byte) 18));
+                actionBarPopupWindow$ActionBarPopupWindowLayout2.a(new j8(activity, ysbVar), uxe.o(-1, 8));
+                for (int i3 = 0; i3 < arrayList2.size(); i3++) {
+                    View view2 = (View) arrayList2.get(i3);
+                    Runnable runnable = (Runnable) arrayList3.get(i3);
+                    view2.setBackground(ctb.f0(ctb.p1(0.12f, ctb.v0(ctb.E8, ysbVar)), 2, -1));
+                    view2.setMinimumWidth(gl.M(220.0f));
+                    view2.setOnClickListener(new mi8(ni8Var, runnable, (byte) 1));
+                    actionBarPopupWindow$ActionBarPopupWindowLayout2.a(view2, uxe.o(-1, 44));
+                }
+                actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().e(actionBarPopupWindow$ActionBarPopupWindowLayout.b(actionBarPopupWindow$ActionBarPopupWindowLayout2));
+                break;
+            case 3:
+                c cVar2 = (c) obj3;
+                final wsc wscVar2 = (wsc) obj2;
+                ArrayList arrayList4 = wscVar2.b;
+                oy4 oy4Var = (oy4) obj;
+                cVar2.getClass();
+                ArrayList arrayList5 = new ArrayList();
+                ArrayList arrayList6 = new ArrayList();
+                final int i4 = 0;
+                while (i4 < arrayList4.size()) {
+                    Context context2 = cVar2.a.getContext();
+                    CharSequence charSequence2 = (CharSequence) arrayList4.get(i4);
+                    boolean z2 = i4 == wscVar2.c;
+                    q53 q53Var2 = io3.J0;
+                    arrayList5.add(new k7(context2, charSequence2, null, this.b, z2));
+                    arrayList6.add(new Runnable() { // from class: ry1
+                        @Override // java.lang.Runnable
+                        public final void run() {
+                            byte b3 = b2;
+                            int i32 = i4;
+                            wsc wscVar22 = wscVar2;
+                            switch (b3) {
+                                case 0:
+                                    wscVar22.d.a(Integer.valueOf(i32));
+                                    break;
+                                default:
+                                    wscVar22.d.a(Integer.valueOf(i32));
+                                    break;
+                            }
+                        }
+                    });
+                    i4++;
+                }
+                oy4Var.h(arrayList5, arrayList6);
+                break;
+            case 4:
+                jc5 jc5Var = (jc5) obj3;
+                ArrayList arrayList7 = (ArrayList) obj2;
+                TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) obj;
+                if (i < arrayList7.size()) {
+                    TLRPC.GroupCallParticipant groupCallParticipant2 = (TLRPC.GroupCallParticipant) jc5Var.P2.d.f(a87.B1(groupCallParticipant.peer));
+                    if (groupCallParticipant2 != null) {
+                        groupCallParticipant = groupCallParticipant2;
                     }
+                    jc5Var.m1(groupCallParticipant, a87.B1(groupCallParticipant.peer), ((Integer) arrayList7.get(i)).intValue());
+                    nb5 nb5Var = jc5Var.Q4;
+                    if (nb5Var != null) {
+                        nb5Var.dismiss();
+                        break;
+                    } else if (((Integer) arrayList7.get(i)).intValue() != 9 && ((Integer) arrayList7.get(i)).intValue() != 10 && ((Integer) arrayList7.get(i)).intValue() != 11) {
+                        jc5Var.O0(true);
+                        break;
+                    }
+                }
+                break;
+            case 5:
+                o51 o51Var = (o51) obj3;
+                Context context3 = (Context) obj2;
+                yx0 yx0Var = (yx0) obj;
+                if (!o51Var.R) {
+                    o51Var.setLoading(true);
+                    int i5 = this.b;
+                    y38.a(context3, i5, new f((Object) o51Var, (Object) context3, (Object) yx0Var, i5, (byte) 8));
                     break;
                 }
                 break;
-            default:
-                el8 el8Var = (el8) obj;
-                hl8 hl8Var = ((fl8) obj2).d;
-                if (i == 5) {
-                    nsb nsbVar2 = hl8Var.c;
-                    View G2 = nsbVar2.G(el8Var);
-                    U = G2 != null ? nsbVar2.U(G2) : null;
-                    if (U != null && (b2 = U.b()) != -1) {
-                        int i4 = b2 - hl8Var.o0;
-                        int i5 = hl8Var.E;
-                        if (i4 != i5 - 1) {
-                            ub9 L2 = hl8Var.c.L(b2 + 1);
-                            if (L2 != null) {
-                                View view2 = L2.a;
-                                if (view2 instanceof kl8) {
-                                    ((kl8) view2).getTextView().requestFocus();
-                                }
-                            }
-                        } else if (i5 < hl8Var.n) {
-                            hl8Var.g0();
-                        } else {
-                            hl.u1(el8Var.getTextView());
-                        }
+            case 6:
+                ProfileActivity profileActivity = (ProfileActivity) obj3;
+                String str = (String) obj;
+                RectF rectF = ProfileActivity.Z6;
+                ((m8) ((AtomicReference) obj2).get()).dismiss();
+                try {
+                    gl.g(str);
+                    if (i == profileActivity.P3) {
+                        p31.b0(profileActivity).i(ve6.M0(2131752734, null)).j();
+                    } else {
+                        p31.b0(profileActivity).i(ve6.M0(2131752666, null)).j();
                     }
+                    break;
+                } catch (Exception e) {
+                    ae4.g(e, true);
+                    return;
+                }
+            default:
+                w4c w4cVar = (w4c) obj3;
+                TLRPC.TL_forumTopic tL_forumTopic = (TLRPC.TL_forumTopic) obj2;
+                ActionBarPopupWindow$ActionBarPopupWindowLayout[] actionBarPopupWindow$ActionBarPopupWindowLayoutArr = (ActionBarPopupWindow$ActionBarPopupWindowLayout[]) obj;
+                fg7 messagesController = w4cVar.getMessagesController();
+                long j = -w4cVar.a;
+                if (messagesController.p2(j, tL_forumTopic.id, null)) {
+                    w4cVar.getNotificationsController().G(j, tL_forumTopic.id, false);
+                    w4cVar.finishPreviewFragment();
+                    if (p31.a(w4cVar)) {
+                        p31.z(w4cVar, 4, 0, w4cVar.getResourceProvider()).j();
+                        break;
+                    }
+                } else {
+                    actionBarPopupWindow$ActionBarPopupWindowLayoutArr[0].getSwipeBack().e(i);
                     break;
                 }
                 break;
         }
-        return false;
+    }
+
+    public /* synthetic */ hf(Object obj, Object obj2, int i, Object obj3, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = i;
+        this.e = obj3;
+    }
+
+    public /* synthetic */ hf(e eVar, Object obj, Serializable serializable, int i, byte b) {
+        this.a = b;
+        this.c = eVar;
+        this.d = obj;
+        this.e = serializable;
+        this.b = i;
     }
 }

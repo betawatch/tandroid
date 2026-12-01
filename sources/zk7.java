@@ -1,47 +1,111 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.CornerPathEffect;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class zk7 extends d51 {
-    public final /* synthetic */ byte m0;
-    public final /* synthetic */ oy0 n0;
+public final class zk7 extends Drawable {
+    private final Path a;
+    public final Paint b;
+    public final Paint c;
+    public final Paint d;
+    public boolean e;
+    public final lm f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ zk7(oy0 oy0Var, Context context, trb trbVar, byte b) {
-        super(trbVar, context, true);
-        this.m0 = b;
-        this.n0 = oy0Var;
+    public zk7() {
+        Path path = new Path();
+        this.a = path;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        Paint paint2 = new Paint(1);
+        this.c = paint2;
+        Paint paint3 = new Paint(1);
+        this.d = paint3;
+        this.f = new lm(new gg7(this, (byte) 2), 320L, q53.h, 0);
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        paint.setColor(-1);
+        paint2.setPathEffect(new CornerPathEffect(gl.O(2.0f)));
+        paint2.setColor(-1);
+        paint3.setStyle(style);
+        paint3.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+        path.moveTo(-gl.O(3.75f), -gl.O(5.4166f));
+        path.lineTo(gl.O(3.75f), 0.0f);
+        path.lineTo(-gl.O(3.75f), gl.O(5.4166f));
+        path.close();
     }
 
-    @Override // d51
-    public final float b(float f, float f2) {
-        boolean z;
-        byte b = this.m0;
-        oy0 oy0Var = this.n0;
-        switch (b) {
-            case 0:
-                bl7 bl7Var = (bl7) oy0Var;
-                z = bl7Var.i2 == 0.0f;
-                bl7Var.i2 = f;
-                if (z) {
-                    bl7Var.j2 = new dh2(bl7Var, (byte) 2);
-                    bl7Var.a1(false);
-                    break;
-                }
-                break;
-            default:
-                qfc qfcVar = (qfc) oy0Var;
-                z = qfcVar.n2 == 0.0f;
-                qfcVar.n2 = f;
-                if (z) {
-                    qfcVar.o2 = new dh2(qfcVar, (byte) 4);
-                    qfcVar.f1(false);
-                    break;
-                }
-                break;
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Canvas canvas2;
+        float O = gl.O(1.66f);
+        Paint paint = this.b;
+        paint.setStrokeWidth(O);
+        float O2 = gl.O(3.32f);
+        Paint paint2 = this.d;
+        paint2.setStrokeWidth(O2);
+        float d = this.f.d(this.e);
+        float centerX = getBounds().centerX();
+        float centerY = getBounds().centerY();
+        float O3 = gl.O(10.66f);
+        RectF rectF = gl.P;
+        rectF.set(centerX - O3, centerY - O3, centerX + O3, O3 + centerY);
+        canvas.drawRoundRect(rectF, gl.O(8.33f), gl.O(8.33f), paint);
+        if (d > 0.0f) {
+            canvas.saveLayerAlpha(rectF, nr7.d4, 31);
+        } else {
+            canvas.save();
         }
-        return f;
+        canvas.save();
+        canvas.translate(gl.O(1.0f) + centerX, centerY - gl.O(0.5f));
+        canvas.drawPath(this.a, this.c);
+        canvas.restore();
+        if (d <= 0.0f) {
+            canvas2 = canvas;
+        } else if (this.e) {
+            canvas2 = canvas;
+            canvas2.drawLine(centerX - gl.O(8.33f), centerY - gl.O(8.33f), pp1.e(16.66f, d, centerX - gl.O(8.33f)), pp1.e(16.66f, d, centerY - gl.O(8.33f)), paint2);
+            canvas2.drawLine(centerX - gl.O(8.33f), centerY - gl.O(8.33f), pp1.e(16.66f, d, centerX - gl.O(8.33f)), pp1.e(16.66f, d, centerY - gl.O(8.33f)), paint);
+        } else {
+            canvas2 = canvas;
+            canvas2.drawLine(gl.O(8.33f) + centerX, gl.O(8.33f) + centerY, (gl.O(8.33f) + centerX) - (gl.O(16.66f) * d), (gl.O(8.33f) + centerY) - (gl.O(16.66f) * d), paint2);
+            canvas2.drawLine(gl.O(8.33f) + centerX, gl.O(8.33f) + centerY, (gl.O(8.33f) + centerX) - (gl.O(16.66f) * d), (gl.O(8.33f) + centerY) - (gl.O(16.66f) * d), paint);
+        }
+        canvas2.restore();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return gl.M(24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return gl.M(24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.b.setAlpha(i);
+        this.c.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.c.setColorFilter(colorFilter);
+        this.b.setColorFilter(colorFilter);
     }
 }

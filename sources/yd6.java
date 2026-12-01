@@ -1,14 +1,64 @@
 // default package
 
-import java.util.Locale;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class yd6 {
-    public static final /* synthetic */ int a = 0;
+public final class yd6 extends cn7 {
+    public final eed l;
+    public l66 m;
+    public z31 n;
 
-    static {
-        new Locale("en", "XA");
-        new Locale("ar", "XB");
+    public yd6(eed eedVar) {
+        this.l = eedVar;
+        if (eedVar.a == null) {
+            eedVar.a = this;
+        } else {
+            qmb.g("There is already a listener registered");
+            throw null;
+        }
+    }
+
+    @Override // cn7
+    public final void e() {
+        eed eedVar = this.l;
+        eedVar.b = true;
+        eedVar.d = false;
+        eedVar.c = false;
+        eedVar.i.drainPermits();
+        eedVar.c();
+    }
+
+    @Override // cn7
+    public final void f() {
+        this.l.b = false;
+    }
+
+    @Override // cn7
+    public final void h(jv7 jv7Var) {
+        super.h(jv7Var);
+        this.m = null;
+        this.n = null;
+    }
+
+    public final void j() {
+        l66 l66Var = this.m;
+        z31 z31Var = this.n;
+        if (l66Var == null || z31Var == null) {
+            return;
+        }
+        super.h(z31Var);
+        d(l66Var, z31Var);
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder(64);
+        sb.append("LoaderInfo{");
+        sb.append(Integer.toHexString(System.identityHashCode(this)));
+        sb.append(" #0 : ");
+        Class<?> cls = this.l.getClass();
+        sb.append(cls.getSimpleName());
+        sb.append("{");
+        sb.append(Integer.toHexString(System.identityHashCode(cls)));
+        sb.append("}}");
+        return sb.toString();
     }
 }

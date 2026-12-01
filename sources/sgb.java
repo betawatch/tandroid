@@ -1,52 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public abstract class sgb {
-    public v5c b;
-    public r84 c;
-    public ou7 d;
-    public long e;
-    public long f;
-    public long g;
-    public byte h;
-    public int i;
-    public long k;
-    public boolean l;
-    public boolean m;
-    public final mu7 a = new mu7();
-    public gbb j = new gbb((byte) 1, false);
+import android.view.ScaleGestureDetector;
+import org.telegram.messenger.Utilities;
 
-    public void a(long j) {
-        this.g = j;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes3.dex */
+public final class sgb extends ScaleGestureDetector.SimpleOnScaleGestureListener {
+    public final /* synthetic */ tgb a;
+
+    public sgb(tgb tgbVar) {
+        this.a = tgbVar;
     }
 
-    public long b(i18 i18Var) {
-        byte[] bArr = i18Var.a;
-        if (bArr[0] != -1) {
-            return -1L;
+    @Override // android.view.ScaleGestureDetector.SimpleOnScaleGestureListener, android.view.ScaleGestureDetector.OnScaleGestureListener
+    public final boolean onScale(ScaleGestureDetector scaleGestureDetector) {
+        zfb zfbVar;
+        tgb tgbVar = this.a;
+        ugb ugbVar = tgbVar.u0;
+        if (!tgbVar.q0 || (zfbVar = ugbVar.C0) == null || ugbVar.g0 != 0 || zfbVar.s || ugbVar.B0.getFilledProgress() >= 1.0f) {
+            return false;
         }
-        int i = (bArr[2] & 255) >> 4;
-        if (i == 6 || i == 7) {
-            i18Var.O(4);
-            i18Var.I();
+        float scaleFactor = ugbVar.U1 + ((scaleGestureDetector.getScaleFactor() - 1.0f) * 0.75f);
+        ugbVar.U1 = scaleFactor;
+        ugbVar.U1 = Utilities.i(scaleFactor, 1.0f, 0.0f);
+        ugbVar.C0.setZoom(ugbVar.U1);
+        j9d j9dVar = ugbVar.W0;
+        if (j9dVar != null) {
+            j9dVar.b(false, ugbVar.U1);
         }
-        int b = cqe.b(i, i18Var);
-        i18Var.N(0);
-        return b;
+        ugbVar.j0(true);
+        return true;
     }
 
-    public abstract boolean c(i18 i18Var, long j, gbb gbbVar);
-
-    public void d(boolean z) {
-        if (z) {
-            this.j = new gbb((byte) 1, false);
-            this.f = 0L;
-            this.h = (byte) 0;
-        } else {
-            this.h = (byte) 1;
+    @Override // android.view.ScaleGestureDetector.SimpleOnScaleGestureListener, android.view.ScaleGestureDetector.OnScaleGestureListener
+    public final boolean onScaleBegin(ScaleGestureDetector scaleGestureDetector) {
+        tgb tgbVar = this.a;
+        ugb ugbVar = tgbVar.u0;
+        if (ugbVar.C0 == null || ugbVar.g0 != 0 || ugbVar.L0) {
+            return false;
         }
-        this.e = -1L;
-        this.g = 0L;
+        tgbVar.q0 = true;
+        return super.onScaleBegin(scaleGestureDetector);
+    }
+
+    @Override // android.view.ScaleGestureDetector.SimpleOnScaleGestureListener, android.view.ScaleGestureDetector.OnScaleGestureListener
+    public final void onScaleEnd(ScaleGestureDetector scaleGestureDetector) {
+        tgb tgbVar = this.a;
+        tgbVar.q0 = false;
+        ugb ugbVar = tgbVar.u0;
+        ugbVar.d(false);
+        ugbVar.c();
+        super.onScaleEnd(scaleGestureDetector);
     }
 }

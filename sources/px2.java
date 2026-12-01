@@ -1,58 +1,26 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Set;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class px2 implements Iterable {
-    public final Object a = new Object();
-    public final HashMap b = new HashMap();
-    public Set c = Collections.EMPTY_SET;
-    public List d = Collections.EMPTY_LIST;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class px2 extends m8 {
+    public final /* synthetic */ rx2 o;
 
-    public final int h(zr3 zr3Var) {
-        int intValue;
-        synchronized (this.a) {
-            intValue = this.b.containsKey(zr3Var) ? ((Integer) this.b.get(zr3Var)).intValue() : 0;
-        }
-        return intValue;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public px2(rx2 rx2Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+        this.o = rx2Var;
     }
 
-    public final void i(zr3 zr3Var) {
-        synchronized (this.a) {
-            Integer num = (Integer) this.b.get(zr3Var);
-            if (num == null) {
-                return;
-            }
-            ArrayList arrayList = new ArrayList(this.d);
-            arrayList.remove(zr3Var);
-            this.d = DesugarCollections.unmodifiableList(arrayList);
-            int intValue = num.intValue();
-            HashMap hashMap = this.b;
-            if (intValue == 1) {
-                hashMap.remove(zr3Var);
-                HashSet hashSet = new HashSet(this.c);
-                hashSet.remove(zr3Var);
-                this.c = DesugarCollections.unmodifiableSet(hashSet);
-            } else {
-                hashMap.put(zr3Var, Integer.valueOf(num.intValue() - 1));
-            }
+    @Override // m8, android.widget.PopupWindow
+    public final void dismiss() {
+        d(true);
+        vx2 vx2Var = this.o.a;
+        vx2Var.k = null;
+        vx2Var.K = false;
+        if (vx2Var.R) {
+            vx2Var.b();
         }
-    }
-
-    @Override // java.lang.Iterable
-    public final Iterator iterator() {
-        Iterator it;
-        synchronized (this.a) {
-            it = this.d.iterator();
-        }
-        return it;
     }
 }

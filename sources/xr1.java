@@ -1,39 +1,34 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.widget.FrameLayout;
+import android.content.Context;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class xr1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ cv1 b;
+public final class xr1 extends we2 {
+    public final /* synthetic */ ov1 f;
 
-    public /* synthetic */ xr1(cv1 cv1Var, byte b) {
-        this.a = b;
-        this.b = cv1Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xr1(ov1 ov1Var, Context context) {
+        super(context);
+        this.f = ov1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        zz1 zz1Var;
-        FrameLayout frameLayout;
-        byte b = this.a;
-        cv1 cv1Var = this.b;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = cv1Var.ua;
-                if (animatorSet != null && !animatorSet.isRunning()) {
-                    cv1Var.ua.start();
-                    break;
-                }
-                break;
-            default:
-                if (cv1Var.d3 == this && (zz1Var = cv1Var.b1) != null && (frameLayout = cv1Var.c3) != null) {
-                    zz1Var.j(frameLayout, false, true);
-                    break;
-                }
-                break;
+    @Override // we2
+    public final void a(boolean z) {
+        ov1 ov1Var = this.f;
+        ov1Var.E5();
+        ov1Var.C5();
+        ov1Var.F5();
+        ov1Var.G5();
+        us1 us1Var = ov1Var.Qb;
+        if (us1Var != null) {
+            us1Var.setTranslationY(ov1Var.V9 + getCurrentHeight());
+        }
+        if (!z) {
+            ov1Var.M7();
+        } else {
+            ov1Var.ca = true;
+            ov1Var.Pc();
         }
     }
 }

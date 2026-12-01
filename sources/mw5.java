@@ -1,187 +1,252 @@
 // default package
 
-import android.graphics.Canvas;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.util.Property;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.WeakHashMap;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public abstract class mw5 {
-    public static final uf3 c = new uf3(1);
-    public static final uf3 d = new uf3(2);
-    public final /* synthetic */ byte a;
-    public int b;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class mw5 extends ViewGroup {
+    public boolean a;
+    public final ArrayList b;
+    public ag5 c;
+    public boolean d;
+    public final /* synthetic */ nw5 e;
 
-    public mw5() {
-        this.a = (byte) 0;
-        this.b = -1;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mw5(nw5 nw5Var, Context context) {
+        super(context);
+        this.e = nw5Var;
+        this.b = new ArrayList();
     }
 
-    public static int c(int i, int i2) {
-        int i3 = i & 789516;
-        if (i3 == 0) {
-            return i;
+    public final void a(ag5 ag5Var, boolean z) {
+        byte b = 1;
+        this.d = true;
+        nw5 nw5Var = this.e;
+        nw5Var.V1.k(ag5Var.getUid(), ag5Var);
+        AnimatorSet animatorSet = nw5Var.T1;
+        if (animatorSet != null) {
+            animatorSet.setupEndValues();
+            nw5Var.T1.cancel();
         }
-        int i4 = i & (~i3);
-        if (i2 != 0) {
-            int i5 = i3 << 1;
-            i4 |= (-789517) & i5;
-            i3 = i5 & 789516;
+        this.a = false;
+        if (z) {
+            AnimatorSet animatorSet2 = new AnimatorSet();
+            nw5Var.T1 = animatorSet2;
+            animatorSet2.addListener(new lw5(this, b));
+            nw5Var.T1.setDuration(150L);
+            nw5Var.T1.setInterpolator(q53.f);
+            ArrayList arrayList = this.b;
+            arrayList.clear();
+            arrayList.add(ObjectAnimator.ofFloat(ag5Var, (Property<ag5, Float>) View.SCALE_X, 0.01f, 1.0f));
+            arrayList.add(ObjectAnimator.ofFloat(ag5Var, (Property<ag5, Float>) View.SCALE_Y, 0.01f, 1.0f));
+            arrayList.add(ObjectAnimator.ofFloat(ag5Var, (Property<ag5, Float>) View.ALPHA, 0.0f, 1.0f));
         }
-        return i4 | (i3 << 2);
+        addView(ag5Var);
     }
 
-    public static String e(int i) {
-        return "" + ((char) ((i >> 24) & lq7.d4)) + ((char) ((i >> 16) & lq7.d4)) + ((char) ((i >> 8) & lq7.d4)) + ((char) (i & lq7.d4));
-    }
-
-    public static int m(int i, int i2) {
-        return i2 | i | (i2 << 8) | (i << 16);
-    }
-
-    public static void t(StringBuilder sb) {
-        sb.delete(0, sb.length());
-    }
-
-    public void a(RecyclerView recyclerView, ub9 ub9Var) {
-        View view = ub9Var.a;
-        Object tag = view.getTag();
-        if (tag instanceof Float) {
-            float floatValue = ((Float) tag).floatValue();
-            WeakHashMap weakHashMap = hlc.a;
-            zkc.h(view, floatValue);
+    public final void b(ag5 ag5Var) {
+        this.d = false;
+        nw5 nw5Var = this.e;
+        nw5Var.V1.l(ag5Var.getUid());
+        ag5Var.setOnClickListener(null);
+        AnimatorSet animatorSet = nw5Var.T1;
+        if (animatorSet != null) {
+            animatorSet.setupEndValues();
+            nw5Var.T1.cancel();
         }
-        view.setTag(null);
-        view.setTranslationX(0.0f);
-        view.setTranslationY(0.0f);
+        this.a = false;
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        nw5Var.T1 = animatorSet2;
+        animatorSet2.addListener(new v5(this, ag5Var, (byte) 27));
+        nw5Var.T1.setDuration(150L);
+        this.c = ag5Var;
+        ArrayList arrayList = this.b;
+        arrayList.clear();
+        arrayList.add(ObjectAnimator.ofFloat(this.c, (Property<ag5, Float>) View.SCALE_X, 1.0f, 0.01f));
+        arrayList.add(ObjectAnimator.ofFloat(this.c, (Property<ag5, Float>) View.SCALE_Y, 1.0f, 0.01f));
+        arrayList.add(ObjectAnimator.ofFloat(this.c, (Property<ag5, Float>) View.ALPHA, 1.0f, 0.0f));
+        requestLayout();
     }
 
-    public int b(int i, int i2) {
-        int i3 = i & 3158064;
-        if (i3 == 0) {
-            return i;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int childCount = getChildCount();
+        for (int i5 = 0; i5 < childCount; i5++) {
+            View childAt = getChildAt(i5);
+            childAt.layout(0, 0, childAt.getMeasuredWidth(), childAt.getMeasuredHeight());
         }
-        int i4 = i & (~i3);
-        if (i2 != 0) {
-            int i5 = i3 >> 1;
-            i4 |= (-3158065) & i5;
-            i3 = i5 & 3158064;
-        }
-        return i4 | (i3 >> 2);
     }
 
-    public long d(RecyclerView recyclerView, int i, float f, float f2) {
-        cb9 itemAnimator = recyclerView.getItemAnimator();
-        return itemAnimator == null ? i == 8 ? 200L : 250L : i == 8 ? itemAnimator.j() : itemAnimator.d;
-    }
-
-    public int f(RecyclerView recyclerView, ub9 ub9Var) {
-        return ub9Var.f != 3 ? m(0, 0) : m(3, 0);
-    }
-
-    public float h() {
-        return 0.5f;
-    }
-
-    public final int j(int i, int i2, long j) {
-        int i3 = this.b;
-        if (i3 == -1) {
-            i3 = hl.M(20.0f);
-            this.b = i3;
-        }
-        int interpolation = (int) (c.getInterpolation(j <= 500 ? j / 500.0f : 1.0f) * ((int) (d.getInterpolation(Math.min(1.0f, (Math.abs(i2) * 1.0f) / i)) * ((int) Math.signum(i2)) * i3)));
-        return interpolation == 0 ? i2 > 0 ? 1 : -1 : interpolation;
-    }
-
-    public boolean k() {
-        return true;
-    }
-
-    public boolean l() {
-        return !(this instanceof cv3);
-    }
-
-    public void n(Canvas canvas, RecyclerView recyclerView, ub9 ub9Var, float f, float f2, int i, boolean z) {
-        View view = ub9Var.a;
-        if (z && view.getTag() == null) {
-            WeakHashMap weakHashMap = hlc.a;
-            Float valueOf = Float.valueOf(zkc.e(view));
-            int childCount = recyclerView.getChildCount();
-            float f3 = 0.0f;
-            for (int i2 = 0; i2 < childCount; i2++) {
-                View childAt = recyclerView.getChildAt(i2);
-                if (childAt != view) {
-                    WeakHashMap weakHashMap2 = hlc.a;
-                    float e = zkc.e(childAt);
-                    if (e > f3) {
-                        f3 = e;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        ArrayList arrayList;
+        yc9 L;
+        AnimatorSet animatorSet;
+        xc xcVar;
+        int i3;
+        nw5 nw5Var = this.e;
+        xc xcVar2 = nw5Var.L1;
+        b1a b1aVar = nw5Var.j1;
+        int childCount = getChildCount();
+        int size = View.MeasureSpec.getSize(i);
+        int M = size - gl.M(26.0f);
+        int M2 = gl.M(10.0f);
+        int M3 = gl.M(10.0f);
+        int i4 = 0;
+        int i5 = 0;
+        int i6 = 0;
+        while (true) {
+            arrayList = this.b;
+            if (i4 >= childCount) {
+                break;
+            }
+            View childAt = getChildAt(i4);
+            if (childAt instanceof ag5) {
+                xcVar = xcVar2;
+                childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(gl.M(32.0f), TLObject.FLAG_30));
+                if (childAt != this.c && childAt.getMeasuredWidth() + i5 > M) {
+                    M2 = mm9.v(8.0f, childAt.getMeasuredHeight(), M2);
+                    i5 = 0;
+                }
+                if (childAt.getMeasuredWidth() + i6 > M) {
+                    M3 = mm9.v(8.0f, childAt.getMeasuredHeight(), M3);
+                    i6 = 0;
+                }
+                int M4 = gl.M(13.0f) + i5;
+                if (!this.a) {
+                    ag5 ag5Var = this.c;
+                    if (childAt == ag5Var) {
+                        childAt.setTranslationX(gl.M(13.0f) + i6);
+                        childAt.setTranslationY(M3);
+                    } else if (ag5Var != null) {
+                        float f = M4;
+                        if (childAt.getTranslationX() != f) {
+                            i3 = 1;
+                            arrayList.add(ObjectAnimator.ofFloat(childAt, (Property<View, Float>) View.TRANSLATION_X, f));
+                        } else {
+                            i3 = 1;
+                        }
+                        float f2 = M2;
+                        if (childAt.getTranslationY() != f2) {
+                            float[] fArr = new float[i3];
+                            fArr[0] = f2;
+                            arrayList.add(ObjectAnimator.ofFloat(childAt, (Property<View, Float>) View.TRANSLATION_Y, fArr));
+                        }
+                    } else {
+                        childAt.setTranslationX(M4);
+                        childAt.setTranslationY(M2);
                     }
                 }
+                if (childAt != this.c) {
+                    i5 = mm9.v(9.0f, childAt.getMeasuredWidth(), i5);
+                }
+                i6 = mm9.v(9.0f, childAt.getMeasuredWidth(), i6);
+            } else {
+                xcVar = xcVar2;
             }
-            zkc.h(view, f3 + 1.0f);
-            view.setTag(valueOf);
+            i4++;
+            xcVar2 = xcVar;
         }
-        view.setTranslationX(f);
-        view.setTranslationY(f2);
-    }
-
-    public abstract boolean o(RecyclerView recyclerView, ub9 ub9Var, ub9 ub9Var2);
-
-    public void p(RecyclerView recyclerView, ub9 ub9Var, ub9 ub9Var2, int i, int i2, int i3) {
-        View view = ub9Var2.a;
-        fb9 layoutManager = recyclerView.getLayoutManager();
-        if (layoutManager instanceof e76) {
-            ((e76) layoutManager).a1(ub9Var.a, view, i2, i3);
-            return;
-        }
-        if (layoutManager.d()) {
-            if (fb9.w(view) <= recyclerView.getPaddingLeft()) {
-                recyclerView.y0(i);
-            }
-            if (fb9.x(view) >= recyclerView.getWidth() - recyclerView.getPaddingRight()) {
-                recyclerView.y0(i);
-            }
-        }
-        if (layoutManager.e()) {
-            if (fb9.y(view) <= recyclerView.getPaddingTop()) {
-                recyclerView.y0(i);
-            }
-            if (fb9.v(view) >= recyclerView.getHeight() - recyclerView.getPaddingBottom()) {
-                recyclerView.y0(i);
+        xc xcVar3 = xcVar2;
+        int M5 = gl.M(42.0f) + M3;
+        final int M6 = gl.M(42.0f) + M2;
+        int min = nw5Var.c2 != null ? nw5Var.W1 ? Math.min(nw5Var.i2, M6) : 0 : m00.d(52.0f, Math.min(nw5Var.i2, M6), 0);
+        int i7 = nw5Var.k2;
+        int M7 = (nw5Var.c2 != null || nw5Var.V1.m() <= 0) ? 0 : gl.M(56.0f);
+        nw5Var.k2 = M7;
+        if (min != nw5Var.e2 || i7 != M7) {
+            nw5Var.e2 = min;
+            if (b1aVar.getAdapter() != null && b1aVar.getAdapter().b() > 0 && (L = b1aVar.L(0)) != null) {
+                b1aVar.getAdapter().g(0);
+                nw5Var.H1.g1(0, L.a.getTop() - b1aVar.getPaddingTop());
+                if (b1aVar.getItemAnimator() != null) {
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                    ofFloat.addUpdateListener(new me0(this, (byte) 6));
+                    ofFloat.setDuration(b1aVar.getItemAnimator().i()).start();
+                }
             }
         }
-    }
-
-    public String toString() {
-        switch (this.a) {
-            case 1:
-                return e(this.b);
-            default:
-                return super.toString();
+        int min2 = Math.min(nw5Var.i2, M6);
+        int i8 = nw5Var.a2;
+        if (i8 != min2) {
+            ValueAnimator ofInt = ValueAnimator.ofInt(i8, min2);
+            ofInt.addUpdateListener(new dh4((Object) this, (byte) 17));
+            arrayList.add(ofInt);
         }
-    }
+        if (this.d) {
+            if (M6 > nw5Var.i2) {
+                final byte b = 0;
+                gl.d3(new Runnable(this) { // from class: kw5
+                    public final /* synthetic */ mw5 b;
 
-    public /* synthetic */ mw5(int i, byte b) {
-        this.a = b;
-        this.b = i;
-    }
+                    {
+                        this.b = this;
+                    }
 
-    public mw5 s() {
-        return this;
-    }
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b2 = b;
+                        int i9 = M6;
+                        mw5 mw5Var = this.b;
+                        switch (b2) {
+                            case 0:
+                                nw5 nw5Var2 = mw5Var.e;
+                                nw5Var2.L1.smoothScrollTo(0, i9 - nw5Var2.i2);
+                                break;
+                            default:
+                                nw5 nw5Var3 = mw5Var.e;
+                                nw5Var3.L1.smoothScrollTo(0, i9 - nw5Var3.i2);
+                                break;
+                        }
+                    }
+                });
+            }
+        } else if (xcVar3.getMeasuredHeight() + xcVar3.getScrollY() > M6) {
+            final byte b2 = 1;
+            gl.d3(new Runnable(this) { // from class: kw5
+                public final /* synthetic */ mw5 b;
 
-    public float g(float f) {
-        return f;
-    }
+                {
+                    this.b = this;
+                }
 
-    public float i(float f) {
-        return f;
-    }
-
-    public void r(ub9 ub9Var) {
-    }
-
-    public void q(ub9 ub9Var, int i) {
+                @Override // java.lang.Runnable
+                public final void run() {
+                    byte b22 = b2;
+                    int i9 = M6;
+                    mw5 mw5Var = this.b;
+                    switch (b22) {
+                        case 0:
+                            nw5 nw5Var2 = mw5Var.e;
+                            nw5Var2.L1.smoothScrollTo(0, i9 - nw5Var2.i2);
+                            break;
+                        default:
+                            nw5 nw5Var3 = mw5Var.e;
+                            nw5Var3.L1.smoothScrollTo(0, i9 - nw5Var3.i2);
+                            break;
+                    }
+                }
+            });
+        }
+        if (!this.a && (animatorSet = nw5Var.T1) != null) {
+            animatorSet.playTogether(arrayList);
+            nw5Var.T1.addListener(new lw5(this, (byte) 0));
+            nw5Var.T1.start();
+            this.a = true;
+        }
+        if (nw5Var.T1 == null) {
+            nw5Var.a2 = min2;
+            nw5Var.b.invalidate();
+        }
+        setMeasuredDimension(size, Math.max(M6, M5));
+        b1aVar.setTranslationY(0.0f);
     }
 }

@@ -1,34 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class z34 {
-    public final String a;
+public final class z34 implements hs5 {
+    public final boolean a;
 
-    public z34(String str) {
-        if (str != null) {
-            this.a = str;
-        } else {
-            p4d.j("name is null");
-            throw null;
-        }
+    public z34(boolean z) {
+        this.a = z;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof z34)) {
-            return false;
-        }
-        return this.a.equals(((z34) obj).a);
+    @Override // hs5
+    public final uq7 b() {
+        return null;
     }
 
-    public final int hashCode() {
-        return this.a.hashCode() ^ 1000003;
+    @Override // hs5
+    public final boolean isActive() {
+        return this.a;
     }
 
     public final String toString() {
-        return b00.k(new StringBuilder("Encoding{name=\""), this.a, "\"}");
+        StringBuilder sb = new StringBuilder("Empty{");
+        sb.append(this.a ? "Active" : "New");
+        sb.append('}');
+        return sb.toString();
     }
 }

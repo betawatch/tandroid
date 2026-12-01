@@ -1,74 +1,23 @@
 // default package
 
-import android.content.Intent;
-import android.net.Uri;
-import org.telegram.messenger.a;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.content.Context;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class a38 implements fd, uy2 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ g48 b;
+public final class a38 extends FrameLayout {
+    public final u69 a;
 
-    public /* synthetic */ a38(g48 g48Var, byte b) {
-        this.a = b;
-        this.b = g48Var;
-    }
-
-    @Override // fd
-    public final void u(id idVar, int i) {
-        byte b = this.a;
-        g48 g48Var = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-                    g48Var.getParentActivity().startActivity(intent);
-                    break;
-                } catch (Exception e) {
-                    ed4.g(e, true);
-                    return;
-                }
-            case 1:
-                g48Var.finishFragment();
-                break;
-            case 2:
-            case 3:
-            default:
-                g48Var.p1();
-                break;
-            case 4:
-                g48Var.q1();
-                break;
-        }
-    }
-
-    @Override // uy2
-    public final void v(ry2 ry2Var) {
-        byte b = this.a;
-        g48 g48Var = this.b;
-        switch (b) {
-            case 2:
-                g48Var.Z[5].setText(ry2Var.a);
-                g48Var.s = ry2Var.d;
-                break;
-            default:
-                g48Var.Z[0].setText(ry2Var.a);
-                if (g48Var.V0.indexOf(ry2Var.a) != -1) {
-                    g48Var.a1 = true;
-                    String str = (String) g48Var.W0.get(ry2Var.a);
-                    g48Var.Z[1].setText(str);
-                    String str2 = (String) g48Var.Y0.get(str);
-                    g48Var.Z[2].setHintText(str2 != null ? str2.replace('X', (char) 8211) : null);
-                    g48Var.a1 = false;
-                }
-                hl.e3(new x28(g48Var, (byte) 3), 300L);
-                g48Var.Z[2].requestFocus();
-                EditTextBoldCursor editTextBoldCursor = g48Var.Z[2];
-                editTextBoldCursor.setSelection(editTextBoldCursor.length());
-                break;
-        }
+    public a38(Context context) {
+        super(context);
+        u69 u69Var = new u69(context);
+        this.a = u69Var;
+        u69Var.setOnClickListener(new xu7(this, (byte) 5));
+        int M = gl.M(120.0f);
+        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(M, M);
+        layoutParams.gravity = 1;
+        addView(u69Var, layoutParams);
+        setPadding(0, gl.M(32.0f), 0, 0);
+        setLayoutParams(new kc9(-1, -2));
     }
 }

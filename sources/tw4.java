@@ -1,11 +1,94 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class tw4 {
-    public final o23 a;
+import java.nio.ShortBuffer;
+import org.telegram.messenger.video.AudioBufferConverter;
+import org.telegram.messenger.video.AudioConversions;
+import org.telegram.messenger.video.AudioDecoder;
 
-    public tw4(o23 o23Var) {
-        this.a = o23Var;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class tw4 extends s00 {
+    public final AudioDecoder b;
+    public final AudioBufferConverter c = new AudioBufferConverter();
+    public long d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public ShortBuffer i;
+    public boolean j;
+
+    public tw4(String str) {
+        this.b = new AudioDecoder(str);
+    }
+
+    @Override // s00
+    public final short a() {
+        if (!this.j) {
+            kk4.j("Audio input has no remaining value.");
+            return (short) 0;
+        }
+        int i = this.f;
+        if (i < this.e) {
+            this.f = i + 1;
+            return (short) 0;
+        }
+        f();
+        ShortBuffer shortBuffer = this.i;
+        short s = (shortBuffer == null || shortBuffer.remaining() <= 0) ? (short) 0 : this.i.get();
+        f();
+        ShortBuffer shortBuffer2 = this.i;
+        if (shortBuffer2 != null && shortBuffer2.remaining() >= 1) {
+            return s;
+        }
+        this.j = false;
+        return s;
+    }
+
+    @Override // s00
+    public final int b() {
+        return this.b.getSampleRate();
+    }
+
+    @Override // s00
+    public final boolean c() {
+        return this.j;
+    }
+
+    @Override // s00
+    public final void d() {
+        this.i = null;
+        this.j = false;
+        AudioDecoder audioDecoder = this.b;
+        audioDecoder.stop();
+        audioDecoder.release();
+    }
+
+    @Override // s00
+    public final void e(int i, int i2) {
+        this.g = i;
+        this.h = i2;
+        this.j = true;
+        this.b.start();
+        this.e = AudioConversions.usToShorts(this.d, this.g, this.h);
+        this.f = 0;
+    }
+
+    public final void f() {
+        ShortBuffer shortBuffer = this.i;
+        if (shortBuffer == null || shortBuffer.remaining() <= 0) {
+            AudioDecoder audioDecoder = this.b;
+            AudioDecoder.DecodedBufferData decode = audioDecoder.decode();
+            if (decode.index < 0) {
+                this.i = null;
+                return;
+            }
+            this.i = this.c.convert(decode.byteBuffer.asShortBuffer(), audioDecoder.getSampleRate(), audioDecoder.getChannelCount(), this.g, this.h);
+            audioDecoder.releaseOutputBuffer(decode.index);
+        }
+    }
+
+    public tw4(String str, int i) {
+        this.b = new AudioDecoder(str, i);
     }
 }

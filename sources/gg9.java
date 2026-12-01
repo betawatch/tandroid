@@ -1,17 +1,26 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import android.text.Editable;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class gg9 extends a8 {
-    @Override // a8, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
-            size = hl.M(250.0f);
+public final class gg9 extends iv3 {
+    public final /* synthetic */ hg9 F;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gg9(hg9 hg9Var, Context context, ysb ysbVar) {
+        super(context, "", true, false, 1024, ysbVar);
+        this.F = hg9Var;
+    }
+
+    @Override // iv3
+    public final void b(Editable editable) {
+        hg9 hg9Var = this.F;
+        o51 o51Var = hg9Var.s;
+        if (o51Var != null) {
+            o51Var.setEnabled(hg9Var.d.optional || !TextUtils.isEmpty(hg9Var.n.getText()));
         }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), i2);
     }
 }

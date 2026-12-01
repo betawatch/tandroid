@@ -1,7 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public interface ia6 {
-    void a(Object obj, ml4 ml4Var);
+public final class ia6 extends y1 {
+    public final ga6 a;
+    public boolean b;
+    public int c;
+
+    public ia6(ga6 ga6Var) {
+        this.a = ga6Var;
+    }
+
+    @Override // y1
+    public final boolean b(sk0 sk0Var) {
+        if (!(sk0Var instanceof na6)) {
+            return false;
+        }
+        if (this.b && this.c == 1) {
+            this.b = false;
+        }
+        return true;
+    }
+
+    @Override // y1
+    public final sk0 e() {
+        return this.a;
+    }
+
+    @Override // y1
+    public final boolean f() {
+        return true;
+    }
+
+    @Override // y1
+    public final tl2 h(uq3 uq3Var) {
+        if (uq3Var.h) {
+            this.b = true;
+            this.c = 0;
+        } else if (this.b) {
+            this.c++;
+        }
+        return tl2.a(uq3Var.b);
+    }
 }

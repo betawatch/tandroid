@@ -1,82 +1,78 @@
 // default package
 
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import android.view.TouchDelegate;
-import android.view.View;
-import android.view.ViewConfiguration;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class p0a extends TouchDelegate {
-    public final View a;
-    public final Rect b;
-    public final Rect c;
-    public final Rect d;
-    public final int e;
-    public boolean f;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class p0a extends soe {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ ArrayList f;
+    public final /* synthetic */ int g;
+    public final /* synthetic */ int h;
+    public final /* synthetic */ ArrayList i;
+    public final /* synthetic */ t0a j;
 
-    public p0a(Rect rect, Rect rect2, View view) {
-        super(rect, view);
-        int scaledTouchSlop = ViewConfiguration.get(view.getContext()).getScaledTouchSlop();
-        this.e = scaledTouchSlop;
-        Rect rect3 = new Rect();
-        this.b = rect3;
-        Rect rect4 = new Rect();
-        this.d = rect4;
-        Rect rect5 = new Rect();
-        this.c = rect5;
-        rect3.set(rect);
-        rect4.set(rect);
-        int i = -scaledTouchSlop;
-        rect4.inset(i, i);
-        rect5.set(rect2);
-        this.a = view;
+    public p0a(t0a t0aVar, int i, int i2, int i3, int i4, int i5, ArrayList arrayList, int i6, int i7, ArrayList arrayList2) {
+        this.j = t0aVar;
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = i5;
+        this.f = arrayList;
+        this.g = i6;
+        this.h = i7;
+        this.i = arrayList2;
     }
 
-    @Override // android.view.TouchDelegate
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        boolean z;
-        boolean z2;
-        int x = (int) motionEvent.getX();
-        int y = (int) motionEvent.getY();
-        int action = motionEvent.getAction();
-        boolean z3 = true;
-        if (action != 0) {
-            if (action == 1 || action == 2) {
-                z2 = this.f;
-                if (z2 && !this.d.contains(x, y)) {
-                    z3 = z2;
-                    z = false;
-                }
-            } else {
-                if (action == 3) {
-                    z2 = this.f;
-                    this.f = false;
-                }
-                z = true;
-                z3 = false;
+    @Override // soe
+    public final boolean a(int i, int i2) {
+        return b(i, i2);
+    }
+
+    @Override // soe
+    public final boolean b(int i, int i2) {
+        a87 a87Var;
+        t0a t0aVar = this.j;
+        if (i >= 0 && i2 >= 0) {
+            if (i == this.b && i2 == t0aVar.s) {
+                return true;
             }
-            z3 = z2;
-            z = true;
-        } else {
-            if (this.b.contains(x, y)) {
-                this.f = true;
-                z = true;
+            if (i == this.c && i2 == t0aVar.y) {
+                return true;
             }
-            z = true;
-            z3 = false;
         }
-        if (!z3) {
-            return false;
-        }
-        Rect rect = this.c;
-        View view = this.a;
-        if (!z || rect.contains(x, y)) {
-            motionEvent.setLocation(x - rect.left, y - rect.top);
+        a87 a87Var2 = null;
+        int i3 = this.d;
+        if (i < i3 || i >= this.e) {
+            int i4 = this.g;
+            a87Var = (i < i4 || i >= this.h) ? null : (a87) this.i.get(i - i4);
         } else {
-            motionEvent.setLocation(view.getWidth() / 2, view.getHeight() / 2);
+            a87Var = (a87) this.f.get(i - i3);
         }
-        return view.dispatchTouchEvent(motionEvent);
+        int i5 = t0aVar.w;
+        if (i2 < i5 || i2 >= t0aVar.x) {
+            int i6 = t0aVar.E;
+            if (i2 >= i6 && i2 < t0aVar.F) {
+                a87Var2 = (a87) t0aVar.f.get(i2 - i6);
+            }
+        } else {
+            a87Var2 = (a87) t0aVar.e.get(i2 - i5);
+        }
+        return (a87Var2 == null || a87Var == null || a87Var2.F0() == null || a87Var.F0() == null || a87Var2.F0().id != a87Var.F0().id) ? false : true;
+    }
+
+    @Override // soe
+    public final int c() {
+        return this.j.r;
+    }
+
+    @Override // soe
+    public final int d() {
+        return this.a;
     }
 }

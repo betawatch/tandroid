@@ -1,35 +1,39 @@
 // default package
 
 import android.content.Context;
+import android.widget.ImageView;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class rx1 extends z87 {
-    public final /* synthetic */ byte E0;
-    public final /* synthetic */ Object F0;
+public final class rx1 extends ImageView {
+    public float a;
+    public final /* synthetic */ ChatActivityEnterView b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ rx1(Object obj, Context context, trb trbVar, byte b) {
-        super(context, trbVar);
-        this.E0 = b;
-        this.F0 = obj;
+    public rx1(ChatActivityEnterView chatActivityEnterView, Context context) {
+        super(context);
+        this.b = chatActivityEnterView;
     }
 
-    @Override // z87
-    public final void m(long j) {
-        byte b = this.E0;
-        Object obj = this.F0;
-        switch (b) {
-            case 0:
-                ((ChatActivityEnterView) obj).setEffectId(j);
-                break;
-            default:
-                s12 s12Var = (s12) obj;
-                z02 z02Var = s12Var.F2;
-                s12Var.K2 = j;
-                z02Var.setEffect(j);
-                break;
-        }
+    @Override // android.view.View
+    public final float getTranslationX() {
+        return this.a;
+    }
+
+    @Override // android.view.View
+    public final void setTranslationX(float f) {
+        this.a = f;
+        float M = gl.M(-44.0f) + this.a;
+        ChatActivityEnterView chatActivityEnterView = this.b;
+        float f2 = M + chatActivityEnterView.E + chatActivityEnterView.y;
+        kx1 kx1Var = chatActivityEnterView.z2;
+        float M2 = gl.M((kx1Var == null || kx1Var.getVisibility() != 0) ? 0.0f : -44.0f);
+        kx1 kx1Var2 = chatActivityEnterView.z2;
+        float alpha = (M2 * (kx1Var2 == null ? 0.0f : kx1Var2.getAlpha())) + f2;
+        kx1 kx1Var3 = chatActivityEnterView.m2;
+        float M3 = gl.M((kx1Var3 == null || kx1Var3.getVisibility() != 0) ? 0.0f : -44.0f);
+        kx1 kx1Var4 = chatActivityEnterView.m2;
+        super.setTranslationX((M3 * (kx1Var4 != null ? kx1Var4.getAlpha() : 0.0f)) + alpha);
     }
 }

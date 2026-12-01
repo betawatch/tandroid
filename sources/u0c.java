@@ -1,34 +1,30 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class u0c extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ y0c b;
-
-    public /* synthetic */ u0c(y0c y0cVar, byte b) {
-        this.a = b;
-        this.b = y0cVar;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public enum u0c extends v1c {
+    public u0c() {
+        super("Comment", 46);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        y0c y0cVar = this.b;
-        switch (b) {
-            case 0:
-                y0cVar.w = 0;
-                y0cVar.n.setVisibility(8);
-                break;
-            case 1:
-                y0cVar.w = 0;
-                break;
-            default:
-                y0cVar.G.setVisibility(8);
-                break;
+    @Override // v1c
+    public final void c(fzb fzbVar, wk1 wk1Var) {
+        vyb vybVar = fzbVar.n;
+        char i = wk1Var.i();
+        if (i == 0) {
+            fzbVar.m(this);
+            wk1Var.a();
+            vybVar.e.append((char) 65533);
+        } else if (i == '-') {
+            fzbVar.a(v1c.l0);
+        } else {
+            if (i != 65535) {
+                vybVar.e.append(wk1Var.g('-', 0));
+                return;
+            }
+            fzbVar.l(this);
+            fzbVar.i();
+            fzbVar.c = v1c.a;
         }
     }
 }

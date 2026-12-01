@@ -1,76 +1,86 @@
 // default package
 
-import java.nio.charset.StandardCharsets;
-import java.util.Arrays;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.webkit.CookieManager;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.ui.Components.RadialProgressView;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class zg8 implements di7 {
-    public final int a;
-    public final String b;
-    public final String c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final int g;
-    public final byte[] h;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final class zg8 extends ci8 {
+    public final Rect N;
+    public final /* synthetic */ PhotoViewer O;
 
-    public zg8(int i, String str, String str2, int i2, int i3, int i4, int i5, byte[] bArr) {
-        this.a = i;
-        this.b = str;
-        this.c = str2;
-        this.d = i2;
-        this.e = i3;
-        this.f = i4;
-        this.g = i5;
-        this.h = bArr;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zg8(PhotoViewer photoViewer, PhotoViewer photoViewer2, Context context, a8 a8Var) {
+        super(context);
+        this.O = photoViewer;
+        this.a = bgc.t0;
+        this.w = new ArrayList();
+        this.M = new a78(this, (byte) 25);
+        this.b = photoViewer2;
+        this.r = a8Var;
+        ow3 ow3Var = new ow3(this, context, context, (byte) 1);
+        this.f = ow3Var;
+        ow3Var.getSettings().setJavaScriptEnabled(true);
+        ow3Var.getSettings().setDomStorageEnabled(true);
+        ow3Var.getSettings().setMediaPlaybackRequiresUserGesture(false);
+        ow3Var.getSettings().setMixedContentMode(0);
+        CookieManager.getInstance().setAcceptThirdPartyCookies(ow3Var, true);
+        ow3Var.setWebViewClient(new ru(this, (byte) 2));
+        addView(ow3Var, uxe.e(-1, -1, 51));
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.c = linearLayout;
+        linearLayout.setOrientation(1);
+        linearLayout.setGravity(17);
+        linearLayout.setVisibility(8);
+        addView(linearLayout, uxe.e(-2, -2, 17));
+        TextView textView = new TextView(context);
+        this.d = textView;
+        textView.setTextSize(1, 16.0f);
+        aub.X(textView, ctb.y6, null);
+        textView.setGravity(17);
+        linearLayout.addView(textView, uxe.r(-2, -2, 1));
+        TextView textView2 = new TextView(context);
+        this.e = textView2;
+        textView2.setTextSize(1, 16.0f);
+        int i = ctb.n6;
+        aub.X(textView2, i, null);
+        textView2.setPadding(gl.M(12.0f), gl.M(8.0f), gl.M(12.0f), gl.M(8.0f));
+        int i2 = usb.a;
+        textView2.setBackground(usb.d(0, usb.b(ctb.w0(null, i, false)), 12.0f));
+        textView2.setVisibility(8);
+        linearLayout.addView(textView2, uxe.t(-2, -2, 1, 0, 8, 0, 0));
+        sb sbVar = new sb((byte) 28, context, this);
+        this.h = sbVar;
+        sbVar.setBackgroundColor(-16777216);
+        sbVar.setVisibility(4);
+        addView(sbVar, uxe.c(-1.0f, -1));
+        RadialProgressView radialProgressView = new RadialProgressView(context, null);
+        this.n = radialProgressView;
+        radialProgressView.setVisibility(4);
+        addView(radialProgressView, uxe.e(-2, -2, 17));
+        this.N = new Rect();
     }
 
-    public static zg8 d(i18 i18Var) {
-        int m = i18Var.m();
-        String n = oi7.n(i18Var.y(i18Var.m(), StandardCharsets.US_ASCII));
-        String y = i18Var.y(i18Var.m(), StandardCharsets.UTF_8);
-        int m2 = i18Var.m();
-        int m3 = i18Var.m();
-        int m4 = i18Var.m();
-        int m5 = i18Var.m();
-        int m6 = i18Var.m();
-        byte[] bArr = new byte[m6];
-        i18Var.k(0, m6, bArr);
-        return new zg8(m, n, y, m2, m3, m4, m5, bArr);
-    }
-
-    @Override // di7
-    public final np4 a() {
-        return null;
-    }
-
-    @Override // di7
-    public final void b(rv6 rv6Var) {
-        rv6Var.a(this.a, this.h);
-    }
-
-    @Override // di7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void j(Canvas canvas, int i, int i2) {
+        Bitmap n = this.O.B4.n();
+        if (n != null) {
+            float min = Math.min(i / n.getWidth(), i2 / n.getHeight());
+            int width = (int) (n.getWidth() * min);
+            int height = (int) (n.getHeight() * min);
+            int i3 = (i2 - height) / 2;
+            int i4 = (i - width) / 2;
+            Rect rect = this.N;
+            rect.set(i4, i3, width + i4, height + i3);
+            canvas.drawBitmap(n, (Rect) null, rect, (Paint) null);
         }
-        if (obj == null || zg8.class != obj.getClass()) {
-            return false;
-        }
-        zg8 zg8Var = (zg8) obj;
-        return this.a == zg8Var.a && this.b.equals(zg8Var.b) && this.c.equals(zg8Var.c) && this.d == zg8Var.d && this.e == zg8Var.e && this.f == zg8Var.f && this.g == zg8Var.g && Arrays.equals(this.h, zg8Var.h);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(this.h) + ((((((((ls2.j(ls2.j((527 + this.a) * 31, 31, this.b), 31, this.c) + this.d) * 31) + this.e) * 31) + this.f) * 31) + this.g) * 31);
-    }
-
-    public final String toString() {
-        return "Picture: mimeType=" + this.b + ", description=" + this.c;
     }
 }

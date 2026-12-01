@@ -1,71 +1,111 @@
 // default package
 
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.Rect;
+import android.graphics.Matrix;
+import android.graphics.RectF;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class fl0 extends yxd {
-    public final Paint a = new Paint(1);
-    public final Paint b;
-    public final /* synthetic */ jl0 c;
+public abstract class fl0 {
+    public static final Matrix a = new Matrix();
+    public static final RectF b = new RectF();
+    public static final RectF c = new RectF();
+    public static final ArrayList d = new ArrayList();
+    public static final Matrix e = new Matrix();
+    public static int f;
 
-    public fl0(jl0 jl0Var) {
-        this.c = jl0Var;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setColor(0);
+    public static void a(zl5 zl5Var, Canvas canvas, RectF rectF, View view, ViewGroup viewGroup) {
+        b(zl5Var, canvas, rectF, view, viewGroup, nr7.d4);
     }
 
-    @Override // yxd
-    public final void b(Canvas canvas, e15 e15Var) {
-        jl0 jl0Var = this.c;
-        il0 il0Var = jl0Var.S;
-        int i = jl0Var.c;
-        if (i != 0) {
-            int p1 = xrb.p1(i / 255.0f, jl0Var.y);
-            if (Color.alpha(jl0Var.x) > 0 && i == 255) {
-                float f = jl0Var.X;
-                if (f > 0.0f) {
-                    float f2 = jl0Var.V;
-                    float f3 = jl0Var.W;
-                    int p12 = xrb.p1(f, jl0Var.x);
-                    Paint paint = this.b;
-                    paint.setShadowLayer(f2, 0.0f, f3, p12);
-                    il0Var.d(canvas, paint, jl0Var.U);
-                }
-            }
-            Rect rect = il0Var.m;
-            float f4 = rect.left;
-            float f5 = jl0Var.d;
-            float f6 = f4 + f5;
-            float f7 = rect.top;
-            float f8 = jl0Var.e;
-            float f9 = f7 + f8;
-            float f10 = rect.right;
-            float f11 = f10 + f5;
-            float f12 = rect.bottom;
-            float f13 = f12 + f8;
-            boolean z = i != 255;
+    public static void b(zl5 zl5Var, Canvas canvas, RectF rectF, View view, ViewGroup viewGroup, int i) {
+        if (i <= 0 || zl5Var == null) {
+            return;
+        }
+        RectF rectF2 = c;
+        if (aoc.c(view, viewGroup, rectF2)) {
+            float f2 = rectF2.left;
+            float f3 = rectF2.top;
+            RectF rectF3 = b;
+            rectF3.set(rectF);
+            rectF3.offset(-f2, -f3);
+            boolean z = (f2 == 0.0f && f3 == 0.0f) ? false : true;
+            boolean z2 = i != 255;
             if (z) {
-                canvas.saveLayerAlpha(f4, f7, f10, f12, i);
+                canvas.save();
+                canvas.translate(f2, f3);
             }
-            canvas.save();
-            canvas.clipPath(il0Var.k);
-            canvas.translate(rect.left, rect.top);
-            canvas.translate(-f6, -f9);
-            e15Var.e(f6, f9, f11, f13, canvas);
-            canvas.restore();
-            if (Color.alpha(p1) > 0) {
-                Paint paint2 = this.a;
-                paint2.setColor(p1);
-                il0Var.c(canvas, paint2);
+            if (z2) {
+                canvas.saveLayerAlpha(rectF3, i);
+            }
+            zl5Var.e(canvas, rectF3);
+            if (z2) {
+                canvas.restore();
             }
             if (z) {
                 canvas.restore();
             }
         }
+    }
+
+    public static void c(Canvas canvas, RectF rectF, View view, w12 w12Var) {
+        if (view.getVisibility() != 0 || view.getAlpha() <= 0.0f) {
+            return;
+        }
+        int i = f;
+        ArrayList arrayList = d;
+        if (i == arrayList.size()) {
+            arrayList.add(new RectF());
+        }
+        int i2 = f;
+        f = i2 + 1;
+        RectF rectF2 = (RectF) arrayList.get(i2);
+        int save = canvas.save();
+        try {
+            canvas.translate(view.getLeft(), view.getTop());
+            rectF2.set(rectF);
+            rectF2.offset(-view.getLeft(), -view.getTop());
+            Matrix matrix = view.getMatrix();
+            if (!matrix.isIdentity()) {
+                canvas.concat(matrix);
+                Matrix matrix2 = e;
+                if (matrix.invert(matrix2)) {
+                    matrix2.mapRect(rectF2);
+                }
+            }
+            int scrollX = view.getScrollX();
+            int scrollY = view.getScrollY();
+            if (scrollX != 0 || scrollY != 0) {
+                canvas.translate(-scrollX, -scrollY);
+                rectF2.offset(scrollX, scrollY);
+            }
+            float alpha = view.getAlpha();
+            if (alpha < 1.0f) {
+                canvas.saveLayerAlpha(rectF2, (int) (alpha * 255.0f));
+            }
+            w12Var.a(canvas, rectF2);
+        } finally {
+            canvas.restoreToCount(save);
+            f--;
+        }
+    }
+
+    public static void d(d25 d25Var, View view) {
+        Bitmap bitmap;
+        if (d25Var == null || view == null || view.getWidth() == 0 || view.getHeight() == 0 || (bitmap = d25Var.d) == null || bitmap.isRecycled() || bitmap.getWidth() == 0 || bitmap.getHeight() == 0) {
+            return;
+        }
+        Matrix matrix = a;
+        matrix.reset();
+        matrix.setScale(view.getWidth() / bitmap.getWidth(), view.getHeight() / bitmap.getHeight());
+        d25Var.b.set(matrix);
+    }
+
+    public static el0 e(ul0 ul0Var, int i, int i2) {
+        return new el0(i, i2, ul0Var);
     }
 }

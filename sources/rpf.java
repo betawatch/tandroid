@@ -1,72 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class rpf implements ypf {
-    public final omf a;
-    public final iqf b;
+public final class rpf extends nhf {
+    public static final rpf r = new rpf(0, new Object[0]);
+    public final transient Object[] h;
+    public final transient int n;
 
-    public rpf(iqf iqfVar, tnf tnfVar, omf omfVar) {
-        this.b = iqfVar;
-        this.a = omfVar;
+    public rpf(int i, Object[] objArr) {
+        super((byte) 2);
+        this.h = objArr;
+        this.n = i;
     }
 
-    @Override // ypf
-    public final void a(Object obj) {
-        this.b.getClass();
-        hqf hqfVar = ((aof) obj).zzc;
-        if (hqfVar.d) {
-            hqfVar.d = false;
-        }
+    @Override // java.util.List
+    public final Object get(int i) {
+        dcf.a(i, this.n);
+        Object obj = this.h[i];
         obj.getClass();
-        throw new ClassCastException();
+        return obj;
     }
 
-    @Override // ypf
-    public final boolean b(aof aofVar, aof aofVar2) {
-        this.b.getClass();
-        return aofVar.zzc.equals(aofVar2.zzc);
+    @Override // nhf, ijd
+    public final int h(Object[] objArr) {
+        Object[] objArr2 = this.h;
+        int i = this.n;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
     }
 
-    @Override // ypf
-    public final void c(Object obj, Object obj2) {
-        zpf.o(this.b, obj, obj2);
+    @Override // ijd
+    public final int i() {
+        return this.n;
     }
 
-    @Override // ypf
-    public final int d(aof aofVar) {
-        this.b.getClass();
-        hqf hqfVar = aofVar.zzc;
-        int i = hqfVar.c;
-        if (i != -1) {
-            return i;
-        }
-        hqfVar.c = 0;
+    @Override // ijd
+    public final int j() {
         return 0;
     }
 
-    @Override // ypf
-    public final void e(Object obj, fge fgeVar) {
-        ls2.t(obj);
-        throw null;
+    @Override // ijd
+    public final Object[] k() {
+        return this.h;
     }
 
-    @Override // ypf
-    public final int f(aof aofVar) {
-        this.b.getClass();
-        aofVar.zzc.getClass();
-        return 506991;
-    }
-
-    @Override // ypf
-    public final boolean g(Object obj) {
-        ls2.t(obj);
-        throw null;
-    }
-
-    @Override // ypf
-    public final aof zzc() {
-        omf omfVar = this.a;
-        return omfVar instanceof aof ? (aof) ((aof) omfVar).h(4, null) : ((znf) ((aof) omfVar).h(5, null)).b();
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.n;
     }
 }

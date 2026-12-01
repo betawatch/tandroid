@@ -1,41 +1,28 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes2.dex */
-public final class bz2 extends zbc {
-    public static final /* synthetic */ int b = 0;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes.dex */
+public final class bz2 {
+    public static final bz2 a;
+    public static final bz2 b;
+    public static final /* synthetic */ bz2[] c;
 
     static {
-        zbc.h(new bz2());
+        bz2 bz2Var = new bz2("DEFAULT", 0);
+        a = bz2Var;
+        bz2 bz2Var2 = new bz2("LAZY", 1);
+        bz2 bz2Var3 = new bz2("ATOMIC", 2);
+        b = bz2Var3;
+        c = new bz2[]{bz2Var, bz2Var2, bz2Var3, new bz2("UNDISPATCHED", 3)};
     }
 
-    @Override // zbc
-    public final void b(View view, acc accVar, boolean z, jdc jdcVar, odc odcVar) {
-        n6a n6aVar = (n6a) view;
-        n6aVar.w = (TLRPC.TL_help_country) accVar.H;
-        n6aVar.f();
-        n6aVar.setDivider(z);
-        n6aVar.c(accVar.e, false);
+    public static bz2 valueOf(String str) {
+        return (bz2) Enum.valueOf(bz2.class, str);
     }
 
-    @Override // zbc
-    public final boolean c(acc accVar, acc accVar2) {
-        return accVar.I(accVar2);
-    }
-
-    @Override // zbc
-    public final View d(Context context, ra9 ra9Var, int i, trb trbVar) {
-        n6a n6aVar = new n6a(context, trbVar);
-        n6aVar.setBackground(null);
-        return n6aVar;
-    }
-
-    @Override // zbc
-    public final boolean e(acc accVar, acc accVar2) {
-        return accVar.J(accVar2);
+    public static bz2[] values() {
+        return (bz2[]) c.clone();
     }
 }

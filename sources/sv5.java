@@ -1,31 +1,55 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
+import android.app.Activity;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
-/* loaded from: classes.dex */
-public final class sv5 extends c4 {
-    public static final Parcelable.Creator<sv5> CREATOR = new i9f((byte) 16);
-    public ArrayList a;
-    public String b;
-    public String c;
-    public ArrayList d;
-    public boolean e;
-    public String f;
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class sv5 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ TLRPC.User b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ boolean e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ sb9 h;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.h(parcel, 2, this.a);
-        u2f.l(parcel, 4, this.b);
-        u2f.l(parcel, 5, this.c);
-        u2f.h(parcel, 6, this.d);
-        boolean z = this.e;
-        u2f.q(parcel, 7, 4);
-        parcel.writeInt(z ? 1 : 0);
-        u2f.l(parcel, 8, this.f);
-        u2f.s(parcel, r);
+    public /* synthetic */ sv5(sb9 sb9Var, TLRPC.User user, String str, boolean z, boolean z2, boolean z3, byte b) {
+        this.a = b;
+        this.h = sb9Var;
+        this.b = user;
+        this.c = str;
+        this.d = z;
+        this.e = z2;
+        this.f = z3;
+    }
+
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        int i;
+        ysb ysbVar;
+        byte b = this.a;
+        sb9 sb9Var = this.h;
+        switch (b) {
+            case 0:
+                dw5 dw5Var = ((yv5) sb9Var).c;
+                vob.b(dw5Var.getContext(), dw5Var.a, -dw5Var.W1, this.b, this.c, this.d, this.e, this.f, dw5Var.H0);
+                break;
+            case 1:
+                ProfileActivity profileActivity = ((ow8) sb9Var).e;
+                Activity parentActivity = profileActivity.getParentActivity();
+                i = ((e) profileActivity).currentAccount;
+                long a = profileActivity.a();
+                ysbVar = ((e) profileActivity).resourceProvider;
+                vob.b(parentActivity, i, a, this.b, this.c, this.d, this.e, this.f, ysbVar);
+                break;
+            default:
+                eoa eoaVar = ((rma) sb9Var).f;
+                vob.b(eoaVar.getContext(), eoaVar.y1.getCurrentAccount(), eoaVar.m1, this.b, this.c, this.d, this.e, this.f, eoaVar.I1);
+                break;
+        }
     }
 }

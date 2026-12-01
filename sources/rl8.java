@@ -1,153 +1,137 @@
 // default package
 
-import android.app.Activity;
 import android.graphics.Canvas;
-import android.view.KeyEvent;
+import android.graphics.drawable.Drawable;
+import android.net.Uri;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
+import java.io.File;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.RadialProgress2;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class rl8 extends FrameLayout {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ul8 b;
+public final class rl8 extends ol8 {
+    public final String b;
+    public final Uri c;
+    public final String d;
+    public final long e;
+    public final String f;
+    public final Drawable h;
+    public final StaticLayout n;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ rl8(ul8 ul8Var, Activity activity, byte b) {
-        super(activity);
-        this.a = b;
-        this.b = ul8Var;
+    public rl8(String str) {
+        long j;
+        this.b = str;
+        this.c = null;
+        File file = new File(str);
+        try {
+            j = file.length();
+        } catch (Throwable unused) {
+            j = 0;
+        }
+        this.e = j;
+        String name = file.getName();
+        this.d = name;
+        String[] split = name.split("\\.");
+        String str2 = split.length > 1 ? split[split.length - 1] : "?";
+        this.f = str2;
+        int m1 = gl.m1(name, false);
+        if (m1 != 0) {
+            this.h = a.b.getResources().getDrawable(m1);
+        } else {
+            this.h = null;
+        }
+        if (TextUtils.isEmpty(str2)) {
+            this.n = null;
+            return;
+        }
+        TextPaint textPaint = new TextPaint(1);
+        mm9.o(textPaint, gl.M(13.0f));
+        textPaint.setColor(ctb.w0(null, ctb.sj, false));
+        this.n = new StaticLayout(TextUtils.ellipsize(str2, textPaint, gl.M(34.0f), TextUtils.TruncateAt.END), textPaint, gl.M(34.0f), Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        fc2 fc2Var;
-        switch (this.a) {
-            case 0:
-                ul8 ul8Var = this.b;
-                if (ul8Var.E <= 0.0f || ul8Var.x == null) {
-                    canvas2 = canvas;
+    public static ql8 d(View view, String str, String str2, TLRPC.Document document, a87 a87Var) {
+        ql8 ql8Var = new ql8();
+        ql8Var.a.setColor(ctb.w0(null, ctb.G6, false));
+        ql8Var.b.setColor(ctb.w0(null, ctb.y6, false));
+        ql8Var.d = true;
+        RadialProgress2 radialProgress2 = new RadialProgress2(view, null);
+        ql8Var.c = radialProgress2;
+        radialProgress2.setCircleRadius(gl.M(21.0f));
+        ql8Var.c.g(ctb.Ze, ctb.af, ctb.ld, ctb.md);
+        if (a87.J3(document)) {
+            if (a87.W2(document)) {
+                TLRPC.PhotoSize x = vd4.x(document.thumbs, gl.M(22.0f), true, null, false);
+                ql8Var.c.j(vd4.x(document.thumbs, gl.M(44.0f), true, x, true), x, document, a87Var);
+            } else {
+                String t0 = a87.t0(document, true);
+                boolean isEmpty = TextUtils.isEmpty(t0);
+                RadialProgress2 radialProgress22 = ql8Var.c;
+                if (isEmpty) {
+                    radialProgress22.i(null, null, null);
                 } else {
-                    ul8Var.y.reset();
-                    float width = getWidth() / ul8Var.s.getWidth();
-                    ul8Var.y.postScale(width, width);
-                    ul8Var.w.setLocalMatrix(ul8Var.y);
-                    ul8Var.x.setAlpha((int) (ul8Var.E * 255.0f));
-                    canvas2 = canvas;
-                    canvas2.drawRect(0.0f, 0.0f, getWidth(), getHeight(), ul8Var.x);
+                    radialProgress22.h(t0);
                 }
-                if (ul8Var.P && (fc2Var = ul8Var.M) != null) {
-                    fc2Var.d6 = ul8Var.Q;
-                    fc2Var.invalidate();
-                    ul8Var.P = false;
-                }
-                super.dispatchDraw(canvas2);
-                break;
-            default:
-                super.dispatchDraw(canvas);
-                break;
+            }
+            ql8Var.c.setIcon(0, false, false);
+        } else {
+            ql8Var.c.setIcon(5, false, false);
+        }
+        if (str == null) {
+            str = "";
+        }
+        ql8Var.e = str;
+        ql8Var.f = str2;
+        ql8Var.m = -1;
+        ql8Var.g = null;
+        ql8Var.h = null;
+        ql8Var.invalidateSelf();
+        view.addOnAttachStateChangeListener(new pl8(ql8Var));
+        return ql8Var;
+    }
+
+    @Override // ol8
+    public final void c(Canvas canvas, int i, int i2) {
+        Drawable drawable = this.h;
+        if (drawable != null) {
+            drawable.setBounds(0, 0, i, i2);
+            drawable.draw(canvas);
+            canvas.save();
+            canvas.translate((i - gl.M(34.0f)) / 2.0f, gl.M(15.0f));
+            this.n.draw(canvas);
+            canvas.restore();
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchKeyEventPreIme(KeyEvent keyEvent) {
-        switch (this.a) {
-            case 0:
-                if (keyEvent == null || keyEvent.getKeyCode() != 4 || keyEvent.getAction() != 1) {
-                    return super.dispatchKeyEventPreIme(keyEvent);
-                }
-                this.b.b(true);
-                return true;
-            default:
-                return super.dispatchKeyEventPreIme(keyEvent);
+    public rl8(Uri uri) {
+        this.b = null;
+        this.c = uri;
+        String y = MediaController.y(uri);
+        this.d = y;
+        String[] split = y.split("\\.");
+        String str = split.length > 1 ? split[split.length - 1] : "?";
+        this.f = str;
+        this.e = 0L;
+        int m1 = gl.m1(y, false);
+        if (m1 != 0) {
+            this.h = a.b.getResources().getDrawable(m1);
+        } else {
+            this.h = null;
         }
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        switch (this.a) {
-            case 1:
-                ul8 ul8Var = this.b;
-                if (view != ul8Var.L && view != ul8Var.K) {
-                    return super.drawChild(canvas, view, j);
-                }
-                canvas.save();
-                canvas.clipRect(0.0f, hl.S1(ul8Var.N, 0.0f, ul8Var.E), getWidth(), hl.S1(ul8Var.O, getHeight(), ul8Var.E));
-                boolean drawChild = super.drawChild(canvas, view, j);
-                canvas.restore();
-                return drawChild;
-            default:
-                return super.drawChild(canvas, view, j);
+        if (!TextUtils.isEmpty(str)) {
+            TextPaint textPaint = new TextPaint(1);
+            mm9.o(textPaint, gl.M(13.0f));
+            textPaint.setColor(ctb.w0(null, ctb.sj, false));
+            this.n = new StaticLayout(TextUtils.ellipsize(str, textPaint, gl.M(34.0f), TextUtils.TruncateAt.END), textPaint, gl.M(34.0f), Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
+            return;
         }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 0:
-                super.onLayout(z, i, i2, i3, i4);
-                this.b.d();
-                break;
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                break;
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 2:
-                int size = View.MeasureSpec.getSize(i);
-                int size2 = View.MeasureSpec.getSize(i2);
-                ul8 ul8Var = this.b;
-                ul8Var.e();
-                for (int i3 = 0; i3 < getChildCount(); i3++) {
-                    View childAt = getChildAt(i3);
-                    ViewGroup viewGroup = ul8Var.U;
-                    if (childAt == viewGroup) {
-                        float f = ul8Var.V;
-                        if (f > 0.0f) {
-                            viewGroup.measure(View.MeasureSpec.makeMeasureSpec(Math.min(size, (int) f), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_31));
-                        }
-                    }
-                    ViewGroup viewGroup2 = ul8Var.S;
-                    if (childAt == viewGroup2) {
-                        float f2 = ul8Var.T;
-                        if (f2 > 0.0f) {
-                            viewGroup2.measure(View.MeasureSpec.makeMeasureSpec(Math.min(size, (int) f2), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_31));
-                        }
-                    }
-                    w79 w79Var = ul8Var.R;
-                    if (childAt == w79Var) {
-                        childAt.measure(View.MeasureSpec.makeMeasureSpec(w79Var.getTotalWidth(), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_31));
-                    } else {
-                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_31));
-                    }
-                }
-                setMeasuredDimension(size, size2);
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 0:
-                super.onSizeChanged(i, i2, i3, i4);
-                ul8 ul8Var = this.b;
-                uk0.c(ul8Var.G, ul8Var.c);
-                ul8Var.H.d();
-                break;
-            default:
-                super.onSizeChanged(i, i2, i3, i4);
-                break;
-        }
+        this.n = null;
     }
 }

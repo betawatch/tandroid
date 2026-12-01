@@ -1,19 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+import android.os.Build;
+import android.text.TextUtils;
+import android.view.View;
+
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class i6f implements cu7 {
-    public static final i6f a = new i6f();
-
-    static {
-        irb.z(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, new hpd(1)), 2)), 3)), 4)), 5)), 6)));
-    }
-
-    @Override // x34
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class i6f {
+    public static void a(View view, CharSequence charSequence) {
+        if (Build.VERSION.SDK_INT >= 26) {
+            q2c.a(view, charSequence);
+            return;
         }
-        throw null;
+        s2c s2cVar = s2c.w;
+        if (s2cVar != null && s2cVar.a == view) {
+            s2c.b(null);
+        }
+        if (!TextUtils.isEmpty(charSequence)) {
+            new s2c(view, charSequence);
+            return;
+        }
+        s2c s2cVar2 = s2c.x;
+        if (s2cVar2 != null && s2cVar2.a == view) {
+            s2cVar2.a();
+        }
+        view.setOnLongClickListener(null);
+        view.setLongClickable(false);
+        view.setOnHoverListener(null);
     }
 }

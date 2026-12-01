@@ -1,183 +1,243 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.graphics.Shader;
-import android.os.Build;
-import android.view.View;
-import android.widget.ScrollView;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
+import android.text.TextUtils;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.regex.Pattern;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes3.dex */
-public abstract class rdb extends ScrollView implements qrb {
-    public final mm E;
-    public final LinearGradient F;
-    public final Paint G;
-    public final Matrix H;
-    public boolean I;
-    public int J;
-    public float K;
-    public int L;
-    public boolean M;
-    public final trb a;
-    public final l7 b;
-    public final int c;
-    public final s6a d;
-    public final ArrayList e;
-    public bf5 f;
-    public final gdb h;
-    public boolean n;
-    public ngc r;
-    public final mm s;
-    public final LinearGradient w;
-    public final Paint x;
-    public final Matrix y;
+public final class rdb extends zy0 implements jr7 {
+    public p84 O1;
+    public final iv3 P1;
+    public final iv3 Q1;
+    public final FrameLayout R1;
+    public final o51 S1;
+    public boolean T1;
+    public boolean U1;
+    public a65 V1;
+    public long W1;
+    public TLRPC.WebPage X1;
+    public boolean Y1;
+    public int Z1;
+    public String a2;
+    public final ndb b2;
+    public Pattern c2;
+    public boolean d2;
+    public boolean e2;
+    public boolean f2;
 
-    public rdb(Context context, trb trbVar, gdb gdbVar) {
-        super(context);
-        this.e = new ArrayList();
-        v43 v43Var = v43.h;
-        this.s = new mm(this, 0L, 300L, v43Var);
-        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, hl.M(8.0f), new int[]{-16777216, 0}, new float[]{0.0f, 1.0f}, tileMode);
-        this.w = linearGradient;
-        Paint paint = new Paint(1);
-        this.x = paint;
-        this.y = new Matrix();
-        this.E = new mm(this, 0L, 300L, v43Var);
-        LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, 0.0f, hl.M(8.0f), new int[]{0, -16777216}, new float[]{0.0f, 1.0f}, tileMode);
-        this.F = linearGradient2;
-        Paint paint2 = new Paint(1);
-        this.G = paint2;
-        this.H = new Matrix();
-        paint.setShader(linearGradient);
-        PorterDuff.Mode mode = PorterDuff.Mode.DST_OUT;
-        paint.setXfermode(new PorterDuffXfermode(mode));
-        paint2.setShader(linearGradient2);
-        paint2.setXfermode(new PorterDuffXfermode(mode));
-        this.a = trbVar;
-        this.h = gdbVar;
-        setVerticalScrollBarEnabled(false);
-        hl.v3(this, xrb.w0(null, xrb.d6, false));
-        s6a s6aVar = new s6a(this, context);
-        this.d = s6aVar;
-        addView(s6aVar, rwe.c(-2.0f, -1));
-        l7 l7Var = new l7((byte) 8, context, this);
-        this.b = l7Var;
-        if (Build.VERSION.SDK_INT >= 25) {
-            l7Var.setRevealOnFocusHint(false);
+    public rdb(Context context, vn5 vn5Var, jgb jgbVar, a65 a65Var) {
+        super(context, null, true, true, 2, vn5Var);
+        this.b2 = new ndb(this, (byte) 0);
+        this.V1 = a65Var;
+        G();
+        O0();
+        this.y1 = gl.M(4.0f);
+        this.z1 = gl.M(-15.0f);
+        iv3 iv3Var = new iv3(context, ve6.M0(2131744278, null), true, false, -1, vn5Var);
+        this.P1 = iv3Var;
+        byte b = 1;
+        ndb ndbVar = new ndb(this, b);
+        hv3 hv3Var = iv3Var.d;
+        hv3Var.setImeOptions(6);
+        byte b2 = 2;
+        hv3Var.setOnEditorActionListener(new ky1(ndbVar, b2));
+        hv3Var.setHandlesColor(-12476440);
+        hv3Var.setCursorColor(-11230757);
+        hv3Var.setText("https://");
+        hv3Var.setSelection(8);
+        TextView textView = new TextView(getContext());
+        textView.setTextSize(1, 12.0f);
+        textView.setTypeface(gl.o());
+        textView.setText(ve6.M0(2131747154, null));
+        textView.setPadding(gl.M(10.0f), 0, gl.M(10.0f), 0);
+        textView.setGravity(17);
+        int i = ctb.o6;
+        int v0 = ctb.v0(i, this.H0);
+        aub.X(textView, i, vn5Var);
+        int M = gl.M(6.0f);
+        int p1 = ctb.p1(0.12f, v0);
+        int p12 = ctb.p1(0.15f, v0);
+        rf0 i0 = ctb.i0(M, M, M, M, p1, p12, p12);
+        wtb K = aub.K(0.12f, i);
+        wtb K2 = aub.K(0.15f, i);
+        textView.setBackground(i0);
+        aub.j(textView, i0, K, K2, vn5Var);
+        f4f.b(textView, 0.1f, 1.5f);
+        iv3Var.addView(textView, uxe.d(-2, 26.0f, 21, 0.0f, 4.0f, 24.0f, 3.0f));
+        y1b y1bVar = new y1b(this, textView, (byte) 29);
+        textView.setOnClickListener(new e29(this, y1bVar, (byte) 27));
+        y1bVar.run();
+        hv3Var.addTextChangedListener(new cz(this, y1bVar, (byte) 18));
+        iv3 iv3Var2 = new iv3(context, ve6.M0(2131744282, null), true, false, -1, vn5Var);
+        this.Q1 = iv3Var2;
+        ndb ndbVar2 = new ndb(this, b);
+        hv3 hv3Var2 = iv3Var2.d;
+        hv3Var2.setImeOptions(6);
+        hv3Var2.setOnEditorActionListener(new ky1(ndbVar2, b2));
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.R1 = frameLayout;
+        o51 o51Var = new o51(vn5Var, context, true);
+        this.S1 = o51Var;
+        o51Var.i(ve6.M0(2131744291, null), false, true);
+        o51Var.setOnClickListener(new mdb(this, (byte) 1));
+        o51Var.setEnabled(V0(iv3Var.getText().toString()));
+        frameLayout.addView(o51Var, uxe.d(-1, 48.0f, nr7.D1, 10.0f, 10.0f, 10.0f, 10.0f));
+        this.q1 = 0.2f;
+        this.E1 = true;
+        this.O0 = true;
+        this.P0 = true;
+        odb odbVar = new odb(this);
+        odbVar.m = false;
+        odbVar.C = false;
+        odbVar.o(q53.h);
+        odbVar.n(350L);
+        this.j1.setItemAnimator(odbVar);
+        tb9 tb9Var = this.j1;
+        int i2 = this.s0;
+        tb9Var.setPadding(i2, 0, i2, 0);
+        this.j1.setOnItemClickListener(new hr((jr7) this, context, (Object) jgbVar, (byte) 5));
+        p84 p84Var = this.O1;
+        if (p84Var != null) {
+            p84Var.O(false);
         }
-        l7Var.setTextSize(1, 16.0f);
-        vsb.l(l7Var, 34, xrb.Oi, trbVar);
-        vsb.X(l7Var, xrb.G6, trbVar);
-        int i = xrb.Pi;
-        vsb.l(l7Var, 30, i, trbVar);
-        vsb.l(l7Var, 36, i, trbVar);
-        l7Var.setCursorWidth(1.5f);
-        l7Var.setInputType(l7Var.getInputType() | lq7.F2);
-        l7Var.setSingleLine(true);
-        l7Var.setBackgroundDrawable(null);
-        l7Var.setVerticalScrollBarEnabled(false);
-        l7Var.setHorizontalScrollBarEnabled(false);
-        l7Var.setTextIsSelectable(false);
-        l7Var.setPadding(0, 0, 0, 0);
-        l7Var.setImeOptions(268435462);
-        l7Var.setGravity((xd6.a0 ? 5 : 3) | 16);
-        s6aVar.addView(l7Var);
-        l7Var.setHintText(xd6.M0(2131745556, null));
-        this.c = (int) l7Var.getPaint().measureText(xd6.M0(2131745556, null));
-        l7Var.addTextChangedListener(new xj6(this, (byte) 15));
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float scrollY = getScrollY();
-        canvas.saveLayerAlpha(0.0f, scrollY, getWidth(), getHeight() + r0, lq7.d4, 31);
-        super.dispatchDraw(canvas);
-        canvas.save();
-        float d = this.s.d(canScrollVertically(-1));
-        Matrix matrix = this.y;
-        matrix.reset();
-        matrix.postTranslate(0.0f, scrollY);
-        this.w.setLocalMatrix(matrix);
-        Paint paint = this.x;
-        paint.setAlpha((int) (d * 255.0f));
-        canvas.drawRect(0.0f, scrollY, getWidth(), hl.M(8.0f) + r0, paint);
-        float d2 = this.E.d(canScrollVertically(1));
-        Matrix matrix2 = this.H;
-        matrix2.reset();
-        matrix2.postTranslate(0.0f, (getHeight() + r0) - hl.M(8.0f));
-        this.F.setLocalMatrix(matrix2);
-        Paint paint2 = this.G;
-        paint2.setAlpha((int) (d2 * 255.0f));
-        canvas.drawRect(0.0f, (getHeight() + r0) - hl.M(8.0f), getWidth(), getHeight() + r0, paint2);
-        canvas.restore();
-        canvas.restore();
+    public static boolean W0(TLRPC.WebPage webPage) {
+        if (webPage instanceof TLRPC.TL_webPagePending) {
+            return true;
+        }
+        return TextUtils.isEmpty(webPage.title) && TextUtils.isEmpty(webPage.description);
     }
 
-    @Override // android.widget.ScrollView, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hl.M(150.0f), TLObject.FLAG_31));
+    @Override // zy0
+    public final sb9 B0(tb9 tb9Var) {
+        p84 p84Var = new p84(this.j1, getContext(), this.a, 0, true, new g9b(this, (byte) 1), this.H0, (byte) 1);
+        this.O1 = p84Var;
+        return p84Var;
     }
 
-    @Override // android.widget.ScrollView, android.view.ViewGroup, android.view.ViewParent
-    public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
-        if (this.I) {
-            this.I = false;
+    @Override // zy0
+    public final CharSequence E0() {
+        return ve6.M0(2131744288, null);
+    }
+
+    public final void T0(String str) {
+        if (str == null || TextUtils.equals(str, this.a2)) {
+            return;
+        }
+        this.a2 = str;
+        boolean V0 = V0(str);
+        ndb ndbVar = this.b2;
+        gl.r(ndbVar);
+        boolean z = this.Y1;
+        if (V0) {
+            if (!z || this.X1 != null) {
+                this.Y1 = true;
+                this.X1 = null;
+                p84 p84Var = this.O1;
+                if (p84Var != null) {
+                    p84Var.O(true);
+                }
+            }
+            gl.e3(ndbVar, 700L);
+        } else if (z || this.X1 != null) {
+            this.Y1 = false;
+            this.X1 = null;
+            if (this.Z1 != 0) {
+                ConnectionsManager.getInstance(this.a).cancelRequest(this.Z1, true);
+                this.Z1 = 0;
+            }
+            p84 p84Var2 = this.O1;
+            if (p84Var2 != null) {
+                p84Var2.O(true);
+            }
+        }
+        this.S1.setEnabled(V0);
+    }
+
+    public final void U0() {
+        this.Y1 = false;
+        this.X1 = null;
+        if (this.Z1 != 0) {
+            ConnectionsManager.getInstance(this.a).cancelRequest(this.Z1, true);
+            this.Z1 = 0;
+        }
+        p84 p84Var = this.O1;
+        if (p84Var != null) {
+            p84Var.O(true);
+        }
+    }
+
+    public final boolean V0(String str) {
+        if (TextUtils.isEmpty(str)) {
             return false;
         }
-        rect.offset(view.getLeft() - view.getScrollX(), view.getTop() - view.getScrollY());
-        rect.top = jl9.v(20.0f, this.J, rect.top);
-        rect.bottom = jl9.v(50.0f, this.J, rect.bottom);
-        return super.requestChildRectangleOnScreen(view, rect, z);
+        Pattern pattern = this.c2;
+        if (pattern == null) {
+            pattern = Pattern.compile("((https?)://|(www|ftp)\\.)?[a-z0-9-]+(\\.[a-z0-9-]+)+([/?]?.+)");
+            this.c2 = pattern;
+        }
+        return pattern.matcher(str).find();
     }
 
-    public void setContainerHeight(float f) {
-        this.K = f;
-        s6a s6aVar = this.d;
-        if (s6aVar != null) {
-            s6aVar.requestLayout();
+    public final void X0() {
+        if (this.S1.e0) {
+            if (this.V1 != null) {
+                k96 k96Var = new k96();
+                k96Var.c = this.P1.d.getText().toString();
+                k96Var.b = this.d2 ? this.Q1.d.getText().toString() : null;
+                k96Var.d = this.X1;
+                k96Var.e = this.f2;
+                k96Var.f = this.e2;
+                this.V1.a(k96Var);
+                this.V1 = null;
+            }
+            dismiss();
         }
     }
 
-    public void setOnSearchTextChange(ngc ngcVar) {
-        this.r = ngcVar;
-    }
-
-    public void setText(CharSequence charSequence) {
-        this.n = true;
-        this.b.setText(charSequence);
-        this.n = false;
-    }
-
-    @Override // qrb
-    public final void updateColors() {
-        trb trbVar = this.a;
-        l7 l7Var = this.b;
-        if (l7Var != null) {
-            try {
-                l7Var.setHintColor(xrb.v0(xrb.Oi, trbVar));
-                int i = xrb.Pi;
-                l7Var.setCursorColor(xrb.v0(i, trbVar));
-                l7Var.setHandlesColor(xrb.v0(i, trbVar));
-            } catch (Exception e) {
-                ed4.g(e, true);
+    @Override // jr7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i != nr7.w0 || this.W1 == 0) {
+            return;
+        }
+        gl6 gl6Var = (gl6) objArr[0];
+        for (int i3 = 0; i3 < gl6Var.m(); i3++) {
+            TLRPC.WebPage webPage = (TLRPC.WebPage) gl6Var.n(i3);
+            if (webPage != null && this.W1 == webPage.id) {
+                if (W0(webPage)) {
+                    webPage = null;
+                }
+                this.X1 = webPage;
+                this.Y1 = false;
+                this.W1 = 0L;
+                p84 p84Var = this.O1;
+                if (p84Var != null) {
+                    p84Var.O(true);
+                    return;
+                }
                 return;
             }
         }
-        hl.v3(this, xrb.w0(null, xrb.d6, false));
     }
 
-    @Override // qrb
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // yx0, android.app.Dialog, android.content.DialogInterface, kg0
+    public final void dismiss() {
+        gl.u1(this.P1.d);
+        gl.u1(this.Q1.d);
+        super.dismiss();
+        nr7.f(this.a).n(this, nr7.w0);
+    }
+
+    @Override // yx0, android.app.Dialog
+    public final void show() {
+        super.show();
+        nr7.f(this.a).b(this, nr7.w0);
+        gl.e3(new ndb(this, (byte) 2), 150L);
     }
 }

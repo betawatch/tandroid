@@ -1,126 +1,57 @@
 // default package
 
-import android.graphics.Color;
-import org.telegram.tgnet.TLObject;
+import android.app.Activity;
+import android.view.View;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public class cl0 implements bl0 {
-    public final trb a;
-    public final int b;
-    public final float c;
-    public int d;
-    public int e;
-    public int f;
-    public int h;
-    public int n;
-    public int r;
+public final /* synthetic */ class cl0 implements View.OnClickListener {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ dl0 b;
 
-    public cl0(trb trbVar, int i, float f) {
-        this.n = -1;
-        this.r = vsb.b;
-        this.a = trbVar;
-        this.b = i;
-        this.c = f;
-        d();
+    public /* synthetic */ cl0(dl0 dl0Var) {
+        this.b = dl0Var;
     }
 
-    @Override // bl0
-    public final float B0() {
-        if (b()) {
-            return hl.O(1.0f);
-        }
-        return -1.0f;
-    }
-
-    @Override // bl0
-    public final float D0() {
-        if (b()) {
-            return hl.O(2.25f);
-        }
-        return -1.0f;
-    }
-
-    @Override // bl0
-    public int Q1() {
-        a();
-        return this.d;
-    }
-
-    @Override // bl0
-    public int X() {
-        a();
-        if (!b() || Color.alpha(xrb.v0(this.n, this.a)) == 0) {
-            return this.f;
-        }
-        return 0;
-    }
-
-    public final void a() {
-        if (this.r != vsb.b) {
-            d();
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        dl0 dl0Var = this.b;
+        switch (b) {
+            case 0:
+                int i = dl0Var.w + 1;
+                dl0Var.w = i;
+                if (i >= 10) {
+                    dl0Var.setVisibility(8);
+                    vja.f1 = null;
+                    vja.x();
+                    break;
+                }
+                break;
+            default:
+                a.t();
+                boolean z = r11.a;
+                if (a.a.b(dl0Var.getContext())) {
+                    TLRPC.TL_help_appUpdate tL_help_appUpdate = dl0Var.n;
+                    if (!(tL_help_appUpdate.document instanceof TLRPC.TL_document)) {
+                        if (tL_help_appUpdate.url != null) {
+                            y01.u(dl0Var.getContext(), dl0Var.n.url);
+                            break;
+                        }
+                    } else if (!a.a.u((Activity) dl0Var.getContext(), dl0Var.n.document)) {
+                        vd4.H(dl0Var.s).Z(dl0Var.n.document, "update", 3, 1);
+                        dl0Var.a(true);
+                        break;
+                    }
+                }
+                break;
         }
     }
 
-    public final boolean b() {
-        return this.n >= 0 && xrb.g1(this.a);
-    }
-
-    public boolean c() {
-        return hl.B(xrb.v0(this.b, this.a)) < 0.721f;
-    }
-
-    public final void d() {
-        this.r = vsb.b;
-        this.d = xrb.p1(this.c, xrb.v0(this.b, this.a));
-        if (c()) {
-            this.f = 687865855;
-            this.h = 352321535;
-            this.e = 0;
-        } else {
-            this.f = -1;
-            this.h = -1;
-            this.e = TLObject.FLAG_29;
-        }
-    }
-
-    @Override // bl0
-    public final float m1() {
-        return hl.O(0.6f);
-    }
-
-    @Override // bl0
-    public final int p0() {
-        if (b()) {
-            return xrb.v0(this.n, this.a);
-        }
-        return 0;
-    }
-
-    @Override // bl0
-    public final int p1() {
-        if (b()) {
-            return xrb.v0(xrb.ya, this.a);
-        }
-        return 0;
-    }
-
-    @Override // bl0
-    public int x0() {
-        a();
-        if (!b() || Color.alpha(xrb.v0(this.n, this.a)) == 0) {
-            return this.h;
-        }
-        return 0;
-    }
-
-    @Override // bl0
-    public int x1() {
-        a();
-        return b() ? xrb.v0(xrb.xa, this.a) : this.e;
-    }
-
-    public cl0(int i, trb trbVar) {
-        this(trbVar, i, oa6.e(262144) ? 0.85f : 0.76f);
+    public /* synthetic */ cl0(dl0 dl0Var, LaunchActivity launchActivity) {
+        this.b = dl0Var;
     }
 }

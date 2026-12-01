@@ -1,52 +1,166 @@
 // default package
 
-import android.content.Context;
-import android.widget.LinearLayout;
-import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.SessionsActivity;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class lfa extends LinearLayout implements qrb {
-    public final trb a;
-    public final v86 b;
-    public final v86 c;
-    public final d51 d;
-    public final d51 e;
+public final /* synthetic */ class lfa implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ SessionsActivity b;
 
-    public lfa(Context context, trb trbVar) {
-        super(context);
-        this.a = trbVar;
-        setOrientation(1);
-        int i = xrb.G6;
-        v86 a = r4f.a(context, 15.0f, i, true, trbVar);
-        this.b = a;
-        a.setGravity(17);
-        addView(a, rwe.t(-1, -2, 55, 32, 20, 32, 0));
-        v86 a2 = r4f.a(context, 13.0f, i, false, trbVar);
-        this.c = a2;
-        a2.setGravity(17);
-        addView(a2, rwe.s(-1, -2, 55, 32.0f, 9.33f, 32.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(0);
-        d51 i2 = irb.i(24, trbVar, context, true);
-        this.d = i2;
-        d51 i3 = irb.i(24, trbVar, context, true);
-        this.e = i3;
-        linearLayout.addView(i2, rwe.q(0, 42, 1.0f, lq7.w1, 0, 0, 12, 0));
-        linearLayout.addView(i3, rwe.q(0, 42, 1.0f, lq7.w1, 0, 0, 0, 0));
-        addView(linearLayout, rwe.t(-1, -2, 55, 24, 18, 24, 16));
+    public /* synthetic */ lfa(SessionsActivity sessionsActivity, byte b) {
+        this.a = b;
+        this.b = sessionsActivity;
     }
 
-    @Override // qrb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(xrb.G6));
-    }
-
-    @Override // qrb
-    public final void updateColors() {
-        int i = xrb.G6;
-        trb trbVar = this.a;
-        this.b.setTextColor(xrb.v0(i, trbVar));
-        this.c.setTextColor(xrb.v0(i, trbVar));
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final byte b2 = 0;
+        final SessionsActivity sessionsActivity = this.b;
+        switch (b) {
+            case 0:
+                gl.d3(new w0a(sessionsActivity, (byte) 20));
+                break;
+            case 1:
+                final byte b3 = 1;
+                gl.d3(new Runnable() { // from class: nfa
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b4 = b3;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        SessionsActivity sessionsActivity2 = sessionsActivity;
+                        switch (b4) {
+                            case 0:
+                                if (sessionsActivity2.getParentActivity() != null) {
+                                    if (tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
+                                        et2.u(null, 2131754270, p31.b0(sessionsActivity2), R.raw.contact_check, 36);
+                                    } else {
+                                        et2.u(null, 2131743526, p31.b0(sessionsActivity2), R.raw.error, 36);
+                                    }
+                                    sessionsActivity2.o0(false);
+                                    break;
+                                }
+                                break;
+                            case 1:
+                                if (sessionsActivity2.getParentActivity() != null && tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
+                                    et2.u(null, 2131754275, p31.b0(sessionsActivity2), R.raw.contact_check, 36);
+                                    sessionsActivity2.o0(false);
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (sessionsActivity2.getParentActivity() != null && tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
+                                    et2.u(null, 2131754275, p31.b0(sessionsActivity2), R.raw.contact_check, 36);
+                                    sessionsActivity2.o0(false);
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+                for (int i = 0; i < 4; i++) {
+                    bgc h = bgc.h(i);
+                    if (h.o()) {
+                        h.d = false;
+                        h.u(false);
+                        fg7.s1(i).k4(vja.e, vja.f);
+                        ConnectionsManager.getInstance(i).setUserId(h.e());
+                    }
+                }
+                break;
+            case 2:
+                final byte b4 = 2;
+                gl.d3(new Runnable() { // from class: nfa
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b42 = b4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        SessionsActivity sessionsActivity2 = sessionsActivity;
+                        switch (b42) {
+                            case 0:
+                                if (sessionsActivity2.getParentActivity() != null) {
+                                    if (tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
+                                        et2.u(null, 2131754270, p31.b0(sessionsActivity2), R.raw.contact_check, 36);
+                                    } else {
+                                        et2.u(null, 2131743526, p31.b0(sessionsActivity2), R.raw.error, 36);
+                                    }
+                                    sessionsActivity2.o0(false);
+                                    break;
+                                }
+                                break;
+                            case 1:
+                                if (sessionsActivity2.getParentActivity() != null && tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
+                                    et2.u(null, 2131754275, p31.b0(sessionsActivity2), R.raw.contact_check, 36);
+                                    sessionsActivity2.o0(false);
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (sessionsActivity2.getParentActivity() != null && tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
+                                    et2.u(null, 2131754275, p31.b0(sessionsActivity2), R.raw.contact_check, 36);
+                                    sessionsActivity2.o0(false);
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+                for (int i2 = 0; i2 < 4; i2++) {
+                    bgc h2 = bgc.h(i2);
+                    if (h2.o()) {
+                        h2.d = false;
+                        h2.u(false);
+                        fg7.s1(i2).k4(vja.e, vja.f);
+                        ConnectionsManager.getInstance(i2).setUserId(h2.e());
+                    }
+                }
+                break;
+            default:
+                gl.d3(new Runnable() { // from class: nfa
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b42 = b2;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        SessionsActivity sessionsActivity2 = sessionsActivity;
+                        switch (b42) {
+                            case 0:
+                                if (sessionsActivity2.getParentActivity() != null) {
+                                    if (tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
+                                        et2.u(null, 2131754270, p31.b0(sessionsActivity2), R.raw.contact_check, 36);
+                                    } else {
+                                        et2.u(null, 2131743526, p31.b0(sessionsActivity2), R.raw.error, 36);
+                                    }
+                                    sessionsActivity2.o0(false);
+                                    break;
+                                }
+                                break;
+                            case 1:
+                                if (sessionsActivity2.getParentActivity() != null && tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
+                                    et2.u(null, 2131754275, p31.b0(sessionsActivity2), R.raw.contact_check, 36);
+                                    sessionsActivity2.o0(false);
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (sessionsActivity2.getParentActivity() != null && tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
+                                    et2.u(null, 2131754275, p31.b0(sessionsActivity2), R.raw.contact_check, 36);
+                                    sessionsActivity2.o0(false);
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+                break;
+        }
     }
 }

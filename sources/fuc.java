@@ -1,48 +1,61 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.c;
+import android.content.Context;
+import android.graphics.SurfaceTexture;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes3.dex */
-public final class fuc implements hq7 {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ TL_wallet.walletTransaction[] b;
-    public final /* synthetic */ ei5 c;
+public final class fuc extends bxc {
+    public final /* synthetic */ byte E = 0;
+    public final /* synthetic */ Object F;
 
-    public fuc(int i, TL_wallet.walletTransaction[] wallettransactionArr, ei5 ei5Var) {
-        this.a = i;
-        this.b = wallettransactionArr;
-        this.c = ei5Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fuc(tyc tycVar, Context context, kpc kpcVar) {
+        super(context, kpcVar, 0);
+        this.F = tycVar;
     }
 
-    @Override // hq7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        TL_wallet.walletTransaction[] wallettransactionArr;
-        TL_wallet.walletTransaction wallettransaction;
-        if (i == lq7.c4 || i == lq7.d4) {
-            ArrayList arrayList = c.D(this.a).H().c;
-            int size = arrayList.size();
-            int i3 = 0;
-            while (true) {
-                wallettransactionArr = this.b;
-                if (i3 >= size) {
-                    wallettransaction = null;
-                    break;
-                }
-                Object obj = arrayList.get(i3);
-                i3++;
-                wallettransaction = (TL_wallet.walletTransaction) obj;
-                TL_wallet.walletTransaction wallettransaction2 = wallettransactionArr[0];
-                if (wallettransaction == wallettransaction2 || c.z0(wallettransaction2, wallettransaction)) {
-                    break;
-                }
-            }
-            if (wallettransaction != null) {
-                wallettransactionArr[0] = wallettransaction;
-                this.c.a(wallettransaction);
-            }
+    @Override // bxc
+    public final void a() {
+        byte b = this.E;
+        Object obj = this.F;
+        switch (b) {
+            case 0:
+                guc gucVar = (guc) obj;
+                gucVar.o = true;
+                setPaused(true);
+                setVisibility(8);
+                gucVar.a.invalidate();
+                break;
+            default:
+                setPaused(true);
+                setVisibility(8);
+                ((tyc) obj).a.setVisibility(0);
+                break;
         }
+    }
+
+    @Override // bxc, android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        switch (this.E) {
+            case 1:
+                ImageView imageView = ((tyc) this.F).a;
+                super.onSurfaceTextureUpdated(surfaceTexture);
+                if (this.n && imageView.getVisibility() == 0) {
+                    imageView.setVisibility(4);
+                    break;
+                }
+                break;
+            default:
+                super.onSurfaceTextureUpdated(surfaceTexture);
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fuc(guc gucVar, Context context, cuc cucVar) {
+        super(context, cucVar, 2);
+        this.F = gucVar;
     }
 }

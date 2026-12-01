@@ -1,30 +1,38 @@
 // default package
 
-import android.content.DialogInterface;
-import org.telegram.ui.o;
+import android.view.View;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class kt implements DialogInterface.OnDismissListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ o b;
+public final /* synthetic */ class kt implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ aw b;
+    public final /* synthetic */ View c;
 
-    public /* synthetic */ kt(o oVar, byte b) {
-        this.a = b;
-        this.b = oVar;
+    public /* synthetic */ kt(aw awVar, View view) {
+        this.b = awVar;
+        this.c = view;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        o oVar = this.b;
+        View view = this.c;
+        aw awVar = this.b;
         switch (b) {
             case 0:
-                oVar.l0 = null;
+                view.post(new kt(awVar, view));
                 break;
             default:
-                oVar.c.e(true);
+                awVar.J.clear();
+                awVar.L.set(null);
+                view.invalidate();
                 break;
         }
+    }
+
+    public /* synthetic */ kt(View view, aw awVar) {
+        this.c = view;
+        this.b = awVar;
     }
 }

@@ -1,27 +1,68 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.text.TextUtils;
+import android.util.LongSparseArray;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public final class r34 extends zbc {
-    public static final /* synthetic */ int b = 0;
+public final class r34 implements Runnable {
+    public String a;
+    public int b;
+    public final ArrayList c = new ArrayList();
+    public final HashMap d = new HashMap();
+    public final HashMap e = new HashMap();
+    public final HashMap f = new HashMap();
+    public final ArrayList h = new ArrayList();
+    public final ArrayList n = new ArrayList();
+    public final ArrayList r = new ArrayList(0);
+    public final ArrayList s = new ArrayList(0);
+    public final LongSparseArray w = new LongSparseArray(0);
+    public final /* synthetic */ s34 x;
 
-    static {
-        zbc.h(new r34());
+    public r34(s34 s34Var) {
+        this.x = s34Var;
     }
 
-    @Override // zbc
-    public final void b(View view, acc accVar, boolean z, jdc jdcVar, odc odcVar) {
-        s34 s34Var = (s34) view;
-        s34Var.n = (ngc) accVar.H;
-        s34Var.r = accVar;
-        s34Var.b(accVar.A, false);
+    public final void a(Runnable runnable, boolean z) {
+        String[] G0 = gl.G0();
+        ov6.d0(this.x.R.d1).c2(false, G0.length == 0 ? "" : G0[0], this.a, new b62((Object) this, z, (Object) runnable, (byte) 1), z);
     }
 
-    @Override // zbc
-    public final View d(Context context, ra9 ra9Var, int i, trb trbVar) {
-        return new s34(context, trbVar);
+    @Override // java.lang.Runnable
+    public final void run() {
+        s34 s34Var = this.x;
+        x34 x34Var = s34Var.R;
+        if (TextUtils.isEmpty(s34Var.O)) {
+            bc9 adapter = x34Var.E0.getAdapter();
+            p34 p34Var = x34Var.z0;
+            if (adapter != p34Var) {
+                x34Var.E0.setAdapter(p34Var);
+            }
+            s34Var.f();
+            return;
+        }
+        byte b = 1;
+        int i = s34Var.N + 1;
+        s34Var.N = i;
+        this.b = i;
+        this.a = s34Var.O;
+        s34Var.E = false;
+        this.c.clear();
+        this.d.clear();
+        this.e.clear();
+        this.f.clear();
+        this.h.clear();
+        this.r.clear();
+        this.s.clear();
+        this.w.clear();
+        x34Var.H0.d(true);
+        if ("premium".equalsIgnoreCase(this.a)) {
+            Utilities.B(new e14(this, b), new q34(this, b));
+        } else {
+            Utilities.B(new e14(this, b), new q34(this, (byte) 2), new q34(this, (byte) 3), new q34(this, (byte) 4), new q34(this, (byte) 5), new q34(this, (byte) 6), new q34(this, (byte) 7));
+        }
     }
 }

@@ -1,615 +1,93 @@
 // default package
 
-import android.app.Activity;
-import android.app.Application;
-import android.content.ComponentCallbacks;
-import android.content.Context;
-import android.content.ContextWrapper;
-import android.content.Intent;
-import android.content.res.Configuration;
-import android.os.Bundle;
-import android.util.Log;
-import android.util.SparseArray;
-import android.view.ContextMenu;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-import java.io.FileDescriptor;
-import java.io.PrintWriter;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-import java.util.UUID;
+import java.util.List;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public abstract class jq4 implements ComponentCallbacks, View.OnCreateContextMenuListener, n56, rlc, rg5, mx9 {
-    public static final Object k0 = new Object();
-    public boolean E;
-    public boolean F;
+public final class jq4 {
+    public int A;
+    public int B;
+    public int C;
+    public int D;
+    public float E;
+    public int F;
     public boolean G;
-    public boolean H;
-    public boolean I;
+    public float H;
+    public byte[] I;
     public int J;
-    public mr4 K;
-    public lq4 L;
-    public jq4 N;
+    public en2 K;
+    public int L;
+    public int M;
+    public int N;
     public int O;
     public int P;
-    public String Q;
-    public boolean R;
-    public boolean S;
-    public boolean T;
-    public boolean V;
-    public ViewGroup W;
-    public boolean X;
-    public iq4 Z;
-    public boolean a0;
-    public Bundle b;
-    public boolean b0;
-    public SparseArray c;
-    public String c0;
-    public Bundle d;
-    public e56 d0;
-    public p56 e0;
-    public Bundle f;
-    public final cm7 f0;
-    public nx9 g0;
-    public jq4 h;
-    public qx h0;
-    public final ArrayList i0;
-    public final gq4 j0;
-    public int r;
-    public boolean w;
-    public boolean x;
+    public int Q;
+    public int R;
+    public int S;
+    public int T;
+    public int U;
+    public int V;
+    public int W;
+    public String a;
+    public String b;
+    public pr5 c;
+    public String d;
+    public int e;
+    public int f;
+    public float g;
+    public int h;
+    public int i;
+    public int j;
+    public String k;
+    public gj7 l;
+    public String m;
+    public boolean n;
+    public long o;
+    public String p;
+    public int q;
+    public String r;
+    public String s;
+    public int t;
+    public int u;
+    public List v;
+    public ps3 w;
+    public long x;
     public boolean y;
-    public int a = -1;
-    public String e = UUID.randomUUID().toString();
-    public String n = null;
-    public Boolean s = null;
-    public nr4 M = new nr4();
-    public final boolean U = true;
-    public boolean Y = true;
+    public int z;
 
     public jq4() {
-        new l04(this, (byte) 6);
-        this.d0 = e56.e;
-        this.f0 = new cm7();
-        this.i0 = new ArrayList();
-        this.j0 = new gq4(this);
-        r();
+        nr5 nr5Var = pr5.b;
+        this.c = ce9.e;
+        this.g = -1.0f;
+        this.i = -1;
+        this.j = -1;
+        this.t = -1;
+        this.u = -1;
+        this.x = Long.MAX_VALUE;
+        this.z = -1;
+        this.A = -1;
+        this.B = -1;
+        this.C = -1;
+        this.D = -1;
+        this.E = -1.0f;
+        this.H = 1.0f;
+        this.J = -1;
+        this.L = -1;
+        this.M = -1;
+        this.N = -1;
+        this.O = -1;
+        this.P = -1;
+        this.S = -1;
+        this.T = 1;
+        this.U = -1;
+        this.V = -1;
+        this.W = 0;
+        this.h = 0;
+        this.n = false;
     }
 
-    public void A() {
-        this.V = true;
-    }
-
-    public void B() {
-        this.V = true;
-    }
-
-    public void C() {
-        this.V = true;
-    }
-
-    public LayoutInflater D(Bundle bundle) {
-        lq4 lq4Var = this.L;
-        if (lq4Var == null) {
-            llb.g("onGetLayoutInflater() cannot be executed until the Fragment is attached to the FragmentManager.");
-            return null;
-        }
-        mq4 mq4Var = lq4Var.e;
-        LayoutInflater cloneInContext = mq4Var.getLayoutInflater().cloneInContext(mq4Var);
-        cloneInContext.setFactory2(this.M.f);
-        return cloneInContext;
-    }
-
-    public void E() {
-        this.V = true;
-    }
-
-    public void F() {
-        this.V = true;
-    }
-
-    public abstract void H();
-
-    public abstract void I();
-
-    public void J(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
-        this.M.R();
-        this.I = true;
-        f();
-    }
-
-    public final Context K() {
-        Context n = n();
-        if (n != null) {
-            return n;
-        }
-        oj4.g(this, " not attached to a context.", "Fragment ");
-        return null;
-    }
-
-    public final void L() {
-        Bundle bundle;
-        Bundle bundle2 = this.b;
-        if (bundle2 == null || (bundle = bundle2.getBundle("childFragmentManager")) == null) {
-            return;
-        }
-        this.M.X(bundle);
-        nr4 nr4Var = this.M;
-        nr4Var.H = false;
-        nr4Var.I = false;
-        nr4Var.O.g = false;
-        nr4Var.u(1);
-    }
-
-    public final void M(int i, int i2, int i3, int i4) {
-        if (this.Z == null && i == 0 && i2 == 0 && i3 == 0 && i4 == 0) {
-            return;
-        }
-        j().b = i;
-        j().c = i2;
-        j().d = i3;
-        j().e = i4;
-    }
-
-    public final void N(Bundle bundle) {
-        mr4 mr4Var = this.K;
-        if (mr4Var != null) {
-            if (mr4Var == null ? false : mr4Var.P()) {
-                llb.g("Fragment already added and state has been saved");
-                return;
-            }
-        }
-        this.f = bundle;
-    }
-
-    @Override // rg5
-    public final plc c() {
-        Application application = null;
-        if (this.K == null) {
-            llb.g("Can't access ViewModels from detached fragment");
-            return null;
-        }
-        nx9 nx9Var = this.g0;
-        if (nx9Var != null) {
-            return nx9Var;
-        }
-        Context applicationContext = K().getApplicationContext();
-        while (true) {
-            if (!(applicationContext instanceof ContextWrapper)) {
-                break;
-            }
-            if (applicationContext instanceof Application) {
-                application = (Application) applicationContext;
-                break;
-            }
-            applicationContext = ((ContextWrapper) applicationContext).getBaseContext();
-        }
-        if (application == null && mr4.K(3)) {
-            Log.d("FragmentManager", "Could not find Application instance from Context " + K().getApplicationContext() + ", you will need CreationExtras to use AndroidViewModel with the default ViewModelProvider.Factory");
-        }
-        nx9 nx9Var2 = new nx9(application, this, this.f);
-        this.g0 = nx9Var2;
-        return nx9Var2;
-    }
-
-    @Override // rg5
-    public final am7 d() {
-        Application application;
-        Context applicationContext = K().getApplicationContext();
-        while (true) {
-            if (!(applicationContext instanceof ContextWrapper)) {
-                application = null;
-                break;
-            }
-            if (applicationContext instanceof Application) {
-                application = (Application) applicationContext;
-                break;
-            }
-            applicationContext = ((ContextWrapper) applicationContext).getBaseContext();
-        }
-        if (application == null && mr4.K(3)) {
-            Log.d("FragmentManager", "Could not find Application instance from Context " + K().getApplicationContext() + ", you will not be able to use AndroidViewModel with the default ViewModelProvider.Factory");
-        }
-        am7 am7Var = new am7();
-        LinkedHashMap linkedHashMap = (LinkedHashMap) am7Var.a;
-        if (application != null) {
-            linkedHashMap.put(olc.I, application);
-        }
-        linkedHashMap.put(amd.a, this);
-        linkedHashMap.put(amd.b, this);
-        Bundle bundle = this.f;
-        if (bundle != null) {
-            linkedHashMap.put(amd.c, bundle);
-        }
-        return am7Var;
-    }
-
-    public final Activity e() {
-        return k();
-    }
-
-    public final boolean equals(Object obj) {
-        return this == obj;
-    }
-
-    @Override // rlc
-    public final qlc f() {
-        if (this.K == null) {
-            llb.g("Can't access ViewModels from detached fragment");
-            return null;
-        }
-        if (o() == 1) {
-            llb.g("Calling getViewModelStore() before a Fragment reaches onCreate() when using setMaxLifecycle(INITIALIZED) is not supported");
-            return null;
-        }
-        HashMap hashMap = this.K.O.d;
-        qlc qlcVar = (qlc) hashMap.get(this.e);
-        if (qlcVar != null) {
-            return qlcVar;
-        }
-        qlc qlcVar2 = new qlc();
-        hashMap.put(this.e, qlcVar2);
-        return qlcVar2;
-    }
-
-    @Override // mx9
-    public final oo g() {
-        return (oo) this.h0.d;
-    }
-
-    public vre h() {
-        return new eg3(this);
-    }
-
-    public void i(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
-        String str2;
-        printWriter.print(str);
-        printWriter.print("mFragmentId=#");
-        printWriter.print(Integer.toHexString(this.O));
-        printWriter.print(" mContainerId=#");
-        printWriter.print(Integer.toHexString(this.P));
-        printWriter.print(" mTag=");
-        printWriter.println(this.Q);
-        printWriter.print(str);
-        printWriter.print("mState=");
-        printWriter.print(this.a);
-        printWriter.print(" mWho=");
-        printWriter.print(this.e);
-        printWriter.print(" mBackStackNesting=");
-        printWriter.println(this.J);
-        printWriter.print(str);
-        printWriter.print("mAdded=");
-        printWriter.print(this.w);
-        printWriter.print(" mRemoving=");
-        printWriter.print(this.x);
-        printWriter.print(" mFromLayout=");
-        printWriter.print(this.E);
-        printWriter.print(" mInLayout=");
-        printWriter.println(this.F);
-        printWriter.print(str);
-        printWriter.print("mHidden=");
-        printWriter.print(this.R);
-        printWriter.print(" mDetached=");
-        printWriter.print(this.S);
-        printWriter.print(" mMenuVisible=");
-        printWriter.print(this.U);
-        printWriter.print(" mHasMenu=");
-        printWriter.println(false);
-        printWriter.print(str);
-        printWriter.print("mRetainInstance=");
-        printWriter.print(this.T);
-        printWriter.print(" mUserVisibleHint=");
-        printWriter.println(this.Y);
-        if (this.K != null) {
-            printWriter.print(str);
-            printWriter.print("mFragmentManager=");
-            printWriter.println(this.K);
-        }
-        if (this.L != null) {
-            printWriter.print(str);
-            printWriter.print("mHost=");
-            printWriter.println(this.L);
-        }
-        if (this.N != null) {
-            printWriter.print(str);
-            printWriter.print("mParentFragment=");
-            printWriter.println(this.N);
-        }
-        if (this.f != null) {
-            printWriter.print(str);
-            printWriter.print("mArguments=");
-            printWriter.println(this.f);
-        }
-        if (this.b != null) {
-            printWriter.print(str);
-            printWriter.print("mSavedFragmentState=");
-            printWriter.println(this.b);
-        }
-        if (this.c != null) {
-            printWriter.print(str);
-            printWriter.print("mSavedViewState=");
-            printWriter.println(this.c);
-        }
-        if (this.d != null) {
-            printWriter.print(str);
-            printWriter.print("mSavedViewRegistryState=");
-            printWriter.println(this.d);
-        }
-        jq4 jq4Var = this.h;
-        if (jq4Var == null) {
-            mr4 mr4Var = this.K;
-            jq4Var = (mr4Var == null || (str2 = this.n) == null) ? null : mr4Var.c.o(str2);
-        }
-        if (jq4Var != null) {
-            printWriter.print(str);
-            printWriter.print("mTarget=");
-            printWriter.print(jq4Var);
-            printWriter.print(" mTargetRequestCode=");
-            printWriter.println(this.r);
-        }
-        printWriter.print(str);
-        printWriter.print("mPopDirection=");
-        iq4 iq4Var = this.Z;
-        printWriter.println(iq4Var == null ? false : iq4Var.a);
-        iq4 iq4Var2 = this.Z;
-        if ((iq4Var2 == null ? 0 : iq4Var2.b) != 0) {
-            printWriter.print(str);
-            printWriter.print("getEnterAnim=");
-            iq4 iq4Var3 = this.Z;
-            printWriter.println(iq4Var3 == null ? 0 : iq4Var3.b);
-        }
-        iq4 iq4Var4 = this.Z;
-        if ((iq4Var4 == null ? 0 : iq4Var4.c) != 0) {
-            printWriter.print(str);
-            printWriter.print("getExitAnim=");
-            iq4 iq4Var5 = this.Z;
-            printWriter.println(iq4Var5 == null ? 0 : iq4Var5.c);
-        }
-        iq4 iq4Var6 = this.Z;
-        if ((iq4Var6 == null ? 0 : iq4Var6.d) != 0) {
-            printWriter.print(str);
-            printWriter.print("getPopEnterAnim=");
-            iq4 iq4Var7 = this.Z;
-            printWriter.println(iq4Var7 == null ? 0 : iq4Var7.d);
-        }
-        iq4 iq4Var8 = this.Z;
-        if ((iq4Var8 == null ? 0 : iq4Var8.e) != 0) {
-            printWriter.print(str);
-            printWriter.print("getPopExitAnim=");
-            iq4 iq4Var9 = this.Z;
-            printWriter.println(iq4Var9 != null ? iq4Var9.e : 0);
-        }
-        if (this.W != null) {
-            printWriter.print(str);
-            printWriter.print("mContainer=");
-            printWriter.println(this.W);
-        }
-        if (n() != null) {
-            new ao4(this, f()).v(str, printWriter);
-        }
-        printWriter.print(str);
-        printWriter.println("Child " + this.M + ":");
-        this.M.w(str.concat("  "), fileDescriptor, printWriter, strArr);
-    }
-
-    public final iq4 j() {
-        iq4 iq4Var = this.Z;
-        if (iq4Var != null) {
-            return iq4Var;
-        }
-        iq4 iq4Var2 = new iq4();
-        Object obj = k0;
-        iq4Var2.f = obj;
-        iq4Var2.g = obj;
-        iq4Var2.h = obj;
-        iq4Var2.i = null;
-        this.Z = iq4Var2;
-        return iq4Var2;
-    }
-
-    public final mq4 k() {
-        lq4 lq4Var = this.L;
-        if (lq4Var == null) {
-            return null;
-        }
-        return (mq4) lq4Var.a;
-    }
-
-    public final mr4 l() {
-        if (this.L != null) {
-            return this.M;
-        }
-        oj4.g(this, " has not been attached yet.", "Fragment ");
-        return null;
-    }
-
-    @Override // n56
-    public final p56 m() {
-        return this.e0;
-    }
-
-    public final Context n() {
-        lq4 lq4Var = this.L;
-        if (lq4Var == null) {
-            return null;
-        }
-        return lq4Var.b;
-    }
-
-    public final int o() {
-        e56 e56Var = this.d0;
-        return (e56Var == e56.b || this.N == null) ? e56Var.ordinal() : Math.min(e56Var.ordinal(), this.N.o());
-    }
-
-    @Override // android.content.ComponentCallbacks
-    public void onConfigurationChanged(Configuration configuration) {
-        this.V = true;
-    }
-
-    @Override // android.view.View.OnCreateContextMenuListener
-    public final void onCreateContextMenu(ContextMenu contextMenu, View view, ContextMenu.ContextMenuInfo contextMenuInfo) {
-        mq4 k = k();
-        if (k != null) {
-            k.onCreateContextMenu(contextMenu, view, contextMenuInfo);
-        } else {
-            oj4.g(this, " not attached to an activity.", "Fragment ");
-        }
-    }
-
-    @Override // android.content.ComponentCallbacks
-    public final void onLowMemory() {
-        this.V = true;
-    }
-
-    public final mr4 p() {
-        mr4 mr4Var = this.K;
-        if (mr4Var != null) {
-            return mr4Var;
-        }
-        oj4.g(this, " not associated with a fragment manager.", "Fragment ");
-        return null;
-    }
-
-    public final String q(int i) {
-        return K().getResources().getString(i);
-    }
-
-    public final void r() {
-        this.e0 = new p56(this);
-        this.h0 = new qx(this);
-        this.g0 = null;
-        ArrayList arrayList = this.i0;
-        gq4 gq4Var = this.j0;
-        if (arrayList.contains(gq4Var)) {
-            return;
-        }
-        if (this.a >= 0) {
-            gq4Var.a();
-        } else {
-            arrayList.add(gq4Var);
-        }
-    }
-
-    public final void s() {
-        r();
-        this.c0 = this.e;
-        this.e = UUID.randomUUID().toString();
-        this.w = false;
-        this.x = false;
-        this.E = false;
-        this.F = false;
-        this.H = false;
-        this.J = 0;
-        this.K = null;
-        this.M = new nr4();
-        this.L = null;
-        this.O = 0;
-        this.P = 0;
-        this.Q = null;
-        this.R = false;
-        this.S = false;
-    }
-
-    public final void startActivityForResult(Intent intent, int i) {
-        if (this.L == null) {
-            oj4.g(this, " not attached to Activity", "Fragment ");
-            return;
-        }
-        mr4 p = p();
-        if (p.C != null) {
-            String str = this.e;
-            ir4 ir4Var = new ir4();
-            ir4Var.a = str;
-            ir4Var.b = i;
-            p.F.addLast(ir4Var);
-            p.C.a(intent);
-            return;
-        }
-        lq4 lq4Var = p.w;
-        lq4Var.getClass();
-        intent.getClass();
-        if (i == -1) {
-            lq4Var.b.startActivity(intent, null);
-        } else {
-            llb.g("Starting activity with a requestCode requires a FragmentActivity host");
-        }
-    }
-
-    public final boolean t() {
-        return this.L != null && this.w;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder(128);
-        sb.append(getClass().getSimpleName());
-        sb.append("{");
-        sb.append(Integer.toHexString(System.identityHashCode(this)));
-        sb.append("} (");
-        sb.append(this.e);
-        if (this.O != 0) {
-            sb.append(" id=0x");
-            sb.append(Integer.toHexString(this.O));
-        }
-        if (this.Q != null) {
-            sb.append(" tag=");
-            sb.append(this.Q);
-        }
-        sb.append(")");
-        return sb.toString();
-    }
-
-    public final boolean u() {
-        if (this.R) {
-            return true;
-        }
-        if (this.K != null) {
-            jq4 jq4Var = this.N;
-            if (jq4Var == null ? false : jq4Var.u()) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final boolean v() {
-        return this.J > 0;
-    }
-
-    public void w() {
-        this.V = true;
-    }
-
-    public void x(int i, int i2, Intent intent) {
-        if (mr4.K(2)) {
-            Log.v("FragmentManager", "Fragment " + this + " received the following in onActivityResult(): requestCode: " + i + " resultCode: " + i2 + " data: " + intent);
-        }
-    }
-
-    public void y(Context context) {
-        this.V = true;
-        lq4 lq4Var = this.L;
-        if ((lq4Var == null ? null : lq4Var.a) != null) {
-            this.V = true;
-        }
-    }
-
-    public void z(Bundle bundle) {
-        this.V = true;
-        L();
-        nr4 nr4Var = this.M;
-        if (nr4Var.v >= 1) {
-            return;
-        }
-        nr4Var.H = false;
-        nr4Var.I = false;
-        nr4Var.O.g = false;
-        nr4Var.u(1);
-    }
-
-    public void G(Bundle bundle) {
+    public final void a(float f) {
+        x1f.f(f == -1.0f || f > 0.0f);
+        this.E = f;
     }
 }

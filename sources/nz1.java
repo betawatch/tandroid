@@ -1,31 +1,46 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.l;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public interface nz1 {
-    rqa C();
+public final /* synthetic */ class nz1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ l b;
+    public final /* synthetic */ rz1 c;
 
-    void I(int i, int i2, int i3, int i4, boolean z, boolean z2);
+    public /* synthetic */ nz1(l lVar, rz1 rz1Var, byte b) {
+        this.a = b;
+        this.b = lVar;
+        this.c = rz1Var;
+    }
 
-    boolean J();
-
-    long L();
-
-    long a();
-
-    long c();
-
-    TLRPC.Chat e();
-
-    ed2 getGroupCall();
-
-    TLRPC.User i();
-
-    boolean n();
-
-    m82 p();
-
-    void r();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        rz1 rz1Var = this.c;
+        l lVar = this.b;
+        switch (b) {
+            case 0:
+                lVar.removeView(rz1Var);
+                break;
+            case 1:
+                lVar.removeView(rz1Var);
+                break;
+            case 2:
+                lVar.removeView(rz1Var);
+                if (lVar.a == rz1Var) {
+                    lVar.a = null;
+                    break;
+                }
+                break;
+            default:
+                lVar.removeView(rz1Var);
+                if (lVar.b == rz1Var) {
+                    lVar.b = null;
+                    break;
+                }
+                break;
+        }
+    }
 }

@@ -1,123 +1,49 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import org.telegram.messenger.Utilities;
+import android.location.Location;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes2.dex */
-public class g35 {
-    public boolean a;
-    public boolean b;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public Shader i;
-    public boolean m;
-    public final Paint c = new Paint(1);
-    public final RectF h = new RectF();
-    public final Matrix j = new Matrix();
-    public Bitmap k = null;
-    public final int[] l = new int[4];
+public final /* synthetic */ class g35 implements OnCompleteListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ su2 b;
 
-    public final int a() {
-        int i = this.d;
-        int i2 = this.e;
-        if (i2 != 0) {
-            i = fn2.f(0.5f, i, i2);
-        }
-        int i3 = this.f;
-        if (i3 != 0) {
-            i = fn2.f(0.5f, i, i3);
-        }
-        int i4 = this.g;
-        return i4 != 0 ? fn2.f(0.5f, i, i4) : i;
+    public /* synthetic */ g35(su2 su2Var, byte b) {
+        this.a = b;
+        this.b = su2Var;
     }
 
-    public final void b(float f, float f2, float f3, float f4) {
-        RectF rectF = hl.P;
-        rectF.set(f, f2, f3, f4);
-        c(rectF);
-    }
-
-    public final void c(RectF rectF) {
-        RectF rectF2 = this.h;
-        if (rectF2.top == rectF.top && rectF2.bottom == rectF.bottom && rectF2.left == rectF.left && rectF2.right == rectF.right) {
-            return;
+    @Override // com.google.android.gms.tasks.OnCompleteListener
+    public final void onComplete(Task task) {
+        byte b = this.a;
+        su2 su2Var = this.b;
+        switch (b) {
+            case 0:
+                if (task.getException() == null) {
+                    su2Var.accept((Location) task.getResult());
+                    break;
+                }
+                break;
+            default:
+                try {
+                    task.getResult(zn.class);
+                    su2Var.accept(0);
+                    break;
+                } catch (zn e) {
+                    int statusCode = e.getStatusCode();
+                    if (statusCode == 6) {
+                        su2Var.accept(1);
+                        return;
+                    } else {
+                        if (statusCode == 8502) {
+                            su2Var.accept(2);
+                            return;
+                        }
+                        return;
+                    }
+                }
         }
-        rectF2.set(rectF);
-        e();
-    }
-
-    public final void d(int i, int i2, int i3, int i4) {
-        if (this.i != null && this.d == i && this.e == i2 && this.f == i3 && this.g == i4) {
-            return;
-        }
-        this.d = i;
-        int[] iArr = this.l;
-        iArr[0] = i;
-        this.e = i2;
-        iArr[1] = i2;
-        this.f = i3;
-        iArr[2] = i3;
-        this.g = i4;
-        iArr[3] = i4;
-        Paint paint = this.c;
-        if (i2 == 0) {
-            this.i = null;
-            paint.setShader(null);
-            paint.setColor(i);
-        } else if (i3 == 0) {
-            if (this.a && this.b) {
-                LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 80.0f, 80.0f, new int[]{i, i2}, (float[]) null, Shader.TileMode.CLAMP);
-                this.i = linearGradient;
-                paint.setShader(linearGradient);
-            } else {
-                LinearGradient linearGradient2 = new LinearGradient(this.a ? 80.0f : 0.0f, 0.0f, 0.0f, 80.0f, new int[]{i, i2}, (float[]) null, Shader.TileMode.CLAMP);
-                this.i = linearGradient2;
-                paint.setShader(linearGradient2);
-            }
-        } else if (!this.m) {
-            Bitmap bitmap = this.k;
-            if (bitmap == null) {
-                bitmap = Bitmap.createBitmap(60, 80, Bitmap.Config.ARGB_8888);
-                this.k = bitmap;
-            }
-            Utilities.generateGradient(bitmap, 0, 0.0f, iArr);
-            Bitmap bitmap2 = this.k;
-            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-            BitmapShader bitmapShader = new BitmapShader(bitmap2, tileMode, tileMode);
-            this.i = bitmapShader;
-            paint.setShader(bitmapShader);
-        } else if (this.a && this.b) {
-            LinearGradient linearGradient3 = new LinearGradient(0.0f, 0.0f, 80.0f, 80.0f, new int[]{i, i2, i3}, (float[]) null, Shader.TileMode.CLAMP);
-            this.i = linearGradient3;
-            paint.setShader(linearGradient3);
-        } else {
-            LinearGradient linearGradient4 = new LinearGradient(this.a ? 80.0f : 0.0f, 0.0f, 0.0f, 80.0f, new int[]{i, i2, i3}, (float[]) null, Shader.TileMode.CLAMP);
-            this.i = linearGradient4;
-            paint.setShader(linearGradient4);
-        }
-        e();
-    }
-
-    public void e() {
-        if (this.i == null) {
-            return;
-        }
-        RectF rectF = this.h;
-        float width = rectF.width() / 60.0f;
-        float height = rectF.height() / 80.0f;
-        Matrix matrix = this.j;
-        matrix.reset();
-        matrix.postTranslate(rectF.left, rectF.top);
-        matrix.preScale(width, height);
-        this.i.setLocalMatrix(matrix);
     }
 }

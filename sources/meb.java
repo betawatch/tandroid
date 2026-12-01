@@ -1,33 +1,42 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
+import android.content.Context;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-3add1f9a697af1b90a51a104c1d33d7a17d78b4e6d0fbd30b77c0ba26513afc3 */
+/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes3.dex */
-public final class meb extends yl7 {
-    private final Path O;
-    public final /* synthetic */ qfb P;
+public final class meb extends veb {
+    public final /* synthetic */ teb N;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public meb(qfb qfbVar, Activity activity, j63 j63Var, tl0 tl0Var) {
-        super(activity, j63Var, tl0Var);
-        this.P = qfbVar;
-        this.O = new Path();
+    public meb(teb tebVar, Context context, ysb ysbVar, jeb jebVar) {
+        super(context, ysbVar, jebVar);
+        this.N = tebVar;
     }
 
-    @Override // yl7
-    public final void a(xl0 xl0Var, Canvas canvas, RectF rectF, float f) {
-        if (canvas.isHardwareAccelerated()) {
-            canvas.save();
-            this.O.rewind();
-            this.O.addRoundRect(rectF, f, f, Path.Direction.CW);
-            canvas.clipPath(this.O);
-            canvas.translate(0.0f, 0.0f);
-            xl0Var.b(canvas, true);
-            canvas.restore();
+    @Override // veb
+    public final void setContainerHeight(float f) {
+        super.setContainerHeight(f);
+        teb tebVar = this.N;
+        n85 n85Var = tebVar.E;
+        float y = getY();
+        FrameLayout frameLayout = tebVar.e;
+        n85Var.setTranslationY((Math.min(gl.M(150.0f), this.K) + (y - (frameLayout == null ? 0 : frameLayout.getPaddingTop()))) - 1.0f);
+        if (frameLayout != null) {
+            frameLayout.invalidate();
+        }
+    }
+
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        teb tebVar = this.N;
+        n85 n85Var = tebVar.E;
+        float y = getY();
+        FrameLayout frameLayout = tebVar.e;
+        n85Var.setTranslationY((Math.min(gl.M(150.0f), this.K) + (y - (frameLayout == null ? 0 : frameLayout.getPaddingTop()))) - 1.0f);
+        if (frameLayout != null) {
+            frameLayout.invalidate();
         }
     }
 }
